@@ -50,6 +50,25 @@ first in, piloted and checked it, and re-cut the plans. Nothing was dispatched o
 * **The checks** (15.5) pass on the final twin tree `895a2d7`, every plan is re-cut on it, and the commands to run
   are in 15.6.
 
+**Round 6e (section 16).** Sterling answered round 6d's three decisions the same day (PR 427). This job built all
+three in, piloted and checked them, re-wrote round 6c's GP reference and re-cut every plan. Nothing was dispatched or
+submitted.
+
+* **The consumables sized from each lab's own use** (16.1): each one's planning rate is the most its campaign used in
+  any 52 weeks of every run measured with its own policy, never above the full rate, or 1.5 times its recent rate when
+  that is higher (metal's margin). They still never run out and are still tracked. The automated lab opens with
+  $0.72M of them with the heuristic and funnel ($1.01-1.05M with the networks) instead of $1.73M, the conventional
+  lab with $75k instead of $186k.
+* **`nocons`** (16.2): the grid with the consumables allowed to run out, 96 runs in tier 2, paired by seed.
+* **The lab learns from cold melts** (switch `cold`, 16.3): a failed run it reads as a freeze raises the melt of that
+  alloy, and of alloys like it, to at least 75 K above the melt that froze, never above the furnace's 1,300 degC.
+  Seed 1's aluminum trap is gone: 6 % of its runs failed in 400 days instead of 56 %, and no seed of four fell in.
+* **The pilot** (16.4): nothing waited, metal or consumable, in either lab at two, three or five years, with either
+  sizing. Sizing from the lab's own use, the automated lab bought $154-210k less of aluminum's consumables and
+  $349-544k less of copper's by each readout, and did the same work.
+* **The checks** (16.5) pass on the final twin tree `4080d34`, every plan is re-cut on it, and the commands to run are
+  in 16.6. Issue 551's SAASBO branch merges onto it without conflicts (16.7).
+
 **In short (tier 1).**
 
 Everything below is simulated, and every number from the grid is **tier 1's** (twin tree `e3d828c`, every Dec 4
@@ -2347,6 +2366,357 @@ wave of every plan in flight. The two network decade plans go to ORC instead (15
 * **The cold-melt trap** (15.2): the heuristic sets the melt by the open database's liquidus, which is too low for
   zirconium-bearing aluminium alloys, and it doesn't learn from a cold melt. Whether the lab should (a higher
   superheat after a cold melt, or Thermo-Calc's liquidus for alloys with zirconium) is a model decision, not made here.
+* **Option D** (14.9) and **the market** (14.11) as before.
+
+Nothing in `twin/` may change before a plan's last wave (or its last ORC task), or that plan has to be re-cut (14.11).
+
+## 16. Sterling's answers to round 6d's decisions: round 6e (PR 427, 2026-12-09, second job)
+
+Sterling answered round 6d's open decisions (its final comment on PR 427, and 15.7) the same day, to be built before
+the grid is dispatched:
+
+1. **Size the consumables' stock from the lab's own use.** Argon, the atomizer's plates, the crucibles and the hBN
+   nozzles still never run out, and their use, stock, reorders and spend are still tracked, but each one's reorder
+   point and order size are planned from the lab's own rate of use, not from metal's cap. Round 6d's rule put about
+   $1.2M of copper's plates and nozzles on the automated lab's shelf while the lab used about a third of that.
+2. **Add `nocons` to tier 2:** the grid's settings with the consumables allowed to run out, as before round 6d,
+   paired by seed, 16 seeds, like `nostock` for metal.
+3. **The cold-melt trap: the lab learns from cold melts.** A melt that fails cold is data, the way a real lab would
+   treat it: the policy learns that the region fails, and the furnace setpoint may be raised for alloys like it,
+   within the furnace's real limit. Check it against seed 1's aluminum, where the trap showed (15.2).
+
+Then the same six steps as round 6d: the switch, the pilot, the reference, both GP checks, the tests and the re-cut
+of every plan, with the supercomputer's write-up kept current. Every arm keeps at least 12 seeds (the grid 16) and
+runs to its horizon's end. This job built all three, checked them, piloted them, re-wrote round 6c's GP reference
+and re-cut every plan. Nothing was dispatched or submitted. Everything is simulated.
+
+### 16.1 The consumables sized from each lab's own use
+
+`consum` (15.1) keeps its items, its tracking and its shape: a reorder point covering the lead's 99th percentile
+drawn whole, an order up to 30 more days, the opening stock on the shelf at t = 0. What changes is the planning rate
+those are multiples of (`round6c.CONS_USE`, rule `use`, the grid's; round 6d's rule stays as `cons_rule=cap`, run id
+suffix `_cons_rule-cap`, for pilots):
+
+* **Each policy's own use.** The planning rate is the most the campaign used of the item in any 52 weeks of every
+  run measured with its own policy: tier 1's 32 two-year runs a lab and policy (16 seeds, both stock rules) and, for
+  the heuristic and the funnel, round 6d's two five-year pilot runs, which never waited for a consumable
+  ([`checks/r6e/cons_use.md`](../out/twin6/checks/r6e/cons_use.md), made by `cons_use.py`). It is never above the full
+  rate, the atomizer running that campaign every cycle: tier 1 took a consumable when it booked the work, and its
+  queue had no end (12.5, 13.2), so the automated lab's copper with BOFN shows a busiest year of 9.9 plates a day
+  against an atomizer that can use 7.1. A policy nothing measured (the SAASBO branch's, 16.7) takes the most of the
+  three.
+* **1.5 times the lab's own recent rate** replaces it when higher, as for metal (round 5's estimate: the last 60 days
+  blended with the prior, or the last 30 days if higher). At t = 0 that estimate is its prior, a month of round 2's
+  standing stock, which is what sets most of the conventional lab's consumables (its measured use is lower still).
+* **Why the margin stays.** It was left out at first, and the pilot on that tree (`f460531`) showed why it is needed:
+  in seed 1 the automated lab's copper waited 0.9 charge-days for argon in year four. An order placed on day 1,326
+  took 47 days, past the 43-day 99th percentile, while use ran near the planning rate, so a reorder point of the
+  planning rate times the 99th percentile ran out before it arrived. Metal's rule has always planned on 1.5 times the
+  recent rate, which covers a lead that long; round 6d's rule for the consumables had it too, so the identity (16.5)
+  is unaffected.
+* **Why by policy.** A first version took every policy's rate from round 6d's pilot, which ran only the heuristic and
+  the funnel. Tier 1 shows the automated lab's copper using about 1.6 times the funnel's plates, nozzles, crucibles
+  and argon with BOFN and pKGFN, so a network arm with the funnel's stock could have run short in its first months,
+  before its own rate caught up. That would have broken "never run out", which the pilot (heuristic and funnel only)
+  could not have shown.
+
+| Automated lab, a day | Heuristic or funnel | BOFN | pKGFN | Round 6d (every policy) | Full rate |
+|---|---|---|---|---|---|
+| Copper: plates, hBN nozzles | 4.55 | 7.15 | 7.15 | 10.72 | 7.15 |
+| Copper: crucibles | 0.76 | 1.65 | 1.31 | 2.78 | 1.85 |
+| Copper: argon cylinders | 0.81 | 1.47 | 1.40 | 2.21 | 1.47 |
+| Aluminum: plates | 1.39 | 1.46 | 1.23 | 3.26 | 2.17 |
+| Aluminum: crucibles | 0.58 | 0.61 | 0.51 | 1.70 | 1.41 |
+| Aluminum: argon cylinders | 3.01 | 1.11 | 1.18 | 6.57 | 4.73 |
+
+**What each lab now holds at t = 0** ([`checks/r6e/holdings.md`](../out/twin6/checks/r6e/holdings.md): each lab's twin
+built at t = 0 with each rule, no day simulated):
+
+| Lab | Policy | Opening stock, round 6e | Round 6d | 6e / 6d |
+|---|---|---|---|---|
+| automated | heuristic and funnel | $717k | $1,725k | 0.42 |
+| automated | BOFN | $1,045k | $1,725k | 0.61 |
+| automated | pKGFN | $1,013k | $1,725k | 0.59 |
+| conventional | any of the three | $75k | $186k | 0.40 |
+
+The automated lab's copper plates go from 2,767 ($969k) to 1,173 ($411k) with the funnel and 1,844 ($646k) with
+BOFN, and its hBN nozzles from 2,447 ($294k) to 1,037 ($124k) and 1,631 ($196k). The margin leaves the automated
+lab's opening stock as it was without it (its busiest-year rates are above 1.5 times its prior) and raises the
+conventional lab's from $50k to $75k.
+
+### 16.2 `nocons` in tier 2
+
+`bench6.EXPERIMENTS["nocons"]`: the grid's settings (both labs, the three policies, 16 seeds, generous stock for
+metal, every switch on) with `consum` off (`r6c="no-consum"`): the consumables back on round 5's reorder rule,
+allowed to run out as before round 6d. Two years (`SENS_DAYS`), paired by seed with the grid's two-year readout,
+which its runs equal to the day they first differ (round 6c's runs are prefix-identical). It prices the consumables'
+stock rule as `nostock` prices metal's: 96 runs, run ids ending `_no6c-consum_d730`, tier 2 (`TIERS["nocons"] = 2`),
+now `plans`, `hpc`, `nostock` and `nocons`.
+
+### 16.3 The lab learns from cold melts (switch `cold`)
+
+`twin/round6c.py` has a fifth switch, `cold`, on for the grid (`R6C = ("used", "hetero", "stock", "consum", "cold")`;
+`r6c="no-cold"` turns it off alone, run id suffix `no6c-cold`). The model (`COLD`, `Campaign6c._cold_read`,
+`_melt_tl`; the hooks are in round 6b's atomizer routine, where round 6b itself draws and changes nothing):
+
+* **Reading a freeze.** The lab sets a melt at the liquidus it believes (its best simulation: Thermo-Calc's if run,
+  else the open database's) plus the design's superheat. A failed run that round 6b's diagnosis reads as caused by
+  its inputs (80 % accurate, 12.2) is checked for a freeze: it froze with the chance the cold-melt term of
+  `physics.atomize` (0.55 / (1 + exp((superheat - 70) / 14))) makes of the run's failure chance less round 6b's chance
+  failure, drawn from a stream of its own. A run read as transient is redone as before, at the same temperature; one
+  read as caused by its inputs but not a freeze (flooding, wear) stops the lot as before.
+* **What a freeze teaches.** From then on the lab melts that alloy, and every alloy like it, at least 75 K hotter
+  than the melt that froze (`step_K`, assumed: about half the 150 K superheat the lab designs to). Each freeze it reads
+  raises that floor again. The induction module's real limit caps it: the AMAZEMET rePOWDER melts to about 1,300 degC
+  under argon (DAL's Edison assessment, `edison-trajectories/ultrasonic-atomization-temperature-assessment.md` at
+  `535d3dd`); `physics.atomize` already wears copper's crucible and plate above it. A pour uses only the freezes read
+  before it, so nothing learned later reaches back.
+* **Alloys like it** carry at least as much of every element that raises the liquidus as the alloy that froze, less
+  20 % of that element's range (`like_frac`, assumed). For aluminum those are its primary-phase formers
+  (`thermo.AL_PRIMARY`: Zr, Sc, Ti, Cr, Mn, Fe and Er); for copper, Ni (a full solid solution to nickel's 1,455 degC)
+  and the peritectic or high-melting additions Fe, Cr, Nb and Ti (Al, Mn and Si lower copper's liquidus). The
+  liquidus rises with each, so an alloy with more of all of them melts no lower.
+* **This lot:** a freeze read is redone with a new cup poured at the new floor, instead of the lot stopping (round
+  6b's one redo). If the hotter cup freezes too, the lot stops ("froze again after a hotter redo").
+* **The policies:** the frozen run stays in the atomize node's data (a run read as transient is the only one left
+  out, 12.2), so BOFN's and pKGFN's atomize nodes learn that the region fails until the lab melts it hotter. The
+  heuristic searches around its best alloy as before; with the melt raised, the alloys it keeps choosing now melt.
+* **Each row reports it** (`r6.r6c.cold`, by campaign: the freezes read with their day, design and temperature, the
+  melts raised, those the limit capped, the hotter redos and the stops; each readout's `cold_reads`).
+
+**Checked against seed 1's aluminum** ([`checks/r6e/README.md`](../out/twin6/checks/r6e/README.md), `al_cold.py`: four
+seeds, 400 days, the automated lab, `cold` on and off, as `checks/r6d/al_fails.md` ran them, on twin tree
+`4080d34`):
+
+| Seed | Failed share, `cold` on / off | Freezes read | Hottest melt, degC | Prints, on / off | New alloys tested, on / off | Best, on / off |
+|---|---|---|---|---|---|---|
+| 0 | 6 % / 18 % | 12 | 1,108 | 469 / 367 | 288 / 203 | 0.745 / 0.653 |
+| 1 | 6 % / 56 % | 12 | 1,108 | 577 / 191 | 346 / 119 | 0.769 / 0.673 |
+| 2 | 6 % / 58 % | 10 | 1,033 | 539 / 138 | 329 / 88 | 0.667 / 0.000 |
+| 3 | 7 % / 10 % | 7 | 1,033 | 363 / 410 | 219 / 229 | 0.657 / 0.737 |
+
+* **With `cold` off, each seed does exactly what round 6d's did** (the same failed share and prints), so round 6e's
+  sizing changes nothing else here, and the trap is the same one.
+* **With `cold` on, no seed falls into it.** Seed 1's lab read two freezes at 808 degC on day 37 and one at 958 degC on
+  day 51, and from then on melted alloys like those at 1,033 degC or more. In 400 days it printed 577 lots instead of
+  191 and tested 346 new alloys instead of 119.
+* **The limit never binds for aluminum** (hottest melt 1,108 degC). The rule is conservative: most of the
+  heuristic's later alloys are melted hotter than they need (in seed 0 nearly every one at 1,108 degC), which in
+  `physics.atomize` costs only oxygen, 2.5 ppm a kelvin of superheat.
+* **It doesn't make the search better in general.** Seed 3, which wasn't trapped, made fewer aluminum runs with
+  `cold` on (794 against 938) and its best at 400 days is lower (0.657 against 0.737): from the first freeze the lab
+  reads, the run takes another path, and the atomizer is shared with copper, whose lab read 2-5 freezes a seed and
+  raised 189-434 melts, the limit capping 4-42. Four seeds show the trap gone, not how much `cold` moves the
+  comparison; the grid's 16 seeds will.
+
+### 16.4 The pilot
+
+Round 6d's pilot was run again on round 6e's engine: two seeds of the heuristic (aluminum) and the funnel (copper),
+both labs, HPC scale 1, 20 runs on twin tree `4080d34`, each in a fresh interpreter
+([`checks/r6c/pilot.md`](../out/twin6/checks/r6c/pilot.md), `pilot.py`; round 6d's own pilot moved to
+[`checks/r6c/pilot_6d/`](../out/twin6/checks/r6c/pilot_6d/pilot.md)). `main` is the grid as it now runs: every switch
+on, the consumables sized from the lab's own use, five years, read at two, three and five. `cap` is the same run with
+round 6d's sizing (`cons_rule=cap`), on the same draws. The two-year runs are against `main`'s two-year readout:
+`on2y` (every switch on), `no-cold`, and `no-consum` (round 5's reorder rule for the consumables, tier 2's `nocons`).
+Two seeds show what the changes do, not how big their effects are. A first pilot on the tree without the margin was
+stopped at the wait it found (16.1).
+
+* **Nothing waits.** No charge or screen waited for metal or for a consumable at two, three or five years, in any run
+  of either lab or campaign, with either sizing. With the consumables allowed to run out (`no-consum`, the same
+  draws), the automated lab's aluminum waited 4,469 and 6,684 charge-days in two years and its copper 1,319 and
+  1,662; the conventional lab's 534-630 and 66-656.
+* **What the change does to spend.** The consumables bought by each readout, the opening stock included, with the
+  lab's own use and with round 6d's sizing (seeds 0 and 1):
+
+  | Lab | Campaign | By 2 years: own use / round 6d's | By 3 years | By 5 years | Less, own use |
+  |---|---|---|---|---|---|
+  | automated | aluminum | $461-490k / $639-644k | $638-672k / $847-848k | $1.00-1.06M / $1.19-1.22M | $154-210k |
+  | automated | copper | $1.66-1.94M / $2.20-2.37M | $2.57-2.60M / $2.91-3.04M | $4.19M / $4.56-4.71M | $349-544k |
+  | conventional | aluminum | $62-70k / $72-73k | $78-85k / $96-98k | $125-130k / $134-140k | $4-17k |
+  | conventional | copper | $134-143k / $212-228k | $182-232k / $254-268k | $273-299k / $347-360k | $22-86k |
+
+  The saving is mostly at the start, the smaller opening stock, and it stays: by five years the automated lab's
+  campaigns had spent $2.97M (aluminum) and $6.75-6.81M (copper) in all, against $3.14-3.16M and $7.18-7.25M.
+* **What each lab holds.** The opening stock and what is on the shelf later, all consumables, seeds 0 and 1:
+
+  | Lab | Campaign | At t = 0: own use / round 6d's | At 2 years | At 3 years | At 5 years |
+  |---|---|---|---|---|---|
+  | automated | aluminum | $158k / $378k | $141-179k / $332-339k | $137-139k / $305-346k | $154-165k / $314-340k |
+  | automated | copper | $559k / $1,347k | $617-666k / $992k-1,157k | $709-864k / $1,124-1,232k | $684-795k / $1,129-1,283k |
+  | conventional | aluminum | $22k / $35k | $21-25k / $27-33k | $17-23k / $30-32k | $17-19k / $32-34k |
+  | conventional | copper | $53k / $152k | $53-66k / $133-140k | $52-55k / $135-141k | $52-88k / $138-139k |
+
+  The automated lab's copper plates open at 1,173 ($411k) instead of 2,767 ($969k), and its hBN nozzles at 1,037
+  ($124k) instead of 2,447 ($294k). In seed 0 the lab used 6,133 of each in five years (3.4 a day), and its lowest
+  week still had 964 plates and 816 nozzles on the shelf (1,898 and 1,542 with round 6d's sizing): the reorder point
+  covers the plates' 228-day 99th-percentile lead. Copper's shelf grows after the opening stock, to $617-864k, because
+  1.5 times its recent rate overtakes the funnel's busiest year as its use ramps up; aluminum's stays near its
+  opening stock. The conventional lab's argon and BN spray are planned from round 5's estimate under either rule
+  (their measured use is lower), so only its plates, nozzles and crucibles change.
+* **Both sizings do the same work** to every readout, in all four lab-seed pairs: the same best new alloy, new alloys
+  tested, metal's waits, and money for the work itself (the consumables a run uses, partners and services, the lab's
+  stages). Metal's own money moves by up to 3 %, either way: the market draws every order's lead, office delay,
+  backorder and fees from one stream (`supply.Market.rng`), so different consumable orders move metal's later draws.
+* **A two-year run is still the five-year run's first two years**, in all four lab-seed pairs: the results and the
+  money as before, each consumable's use, money, stock, its value and its waits, metal's and the consumables' money,
+  and now the freezes read before day 730 (13 checks a pair). A two-year run also reads freezes after day 730, in
+  atomizer runs it booked before then, and its own total counts them (one, in the conventional lab's seed 0).
+* **Learning from cold melts, two years** (`on2y` against `no-cold`, the same draws):
+
+  | Lab | Seed | Campaign | Freezes read | Melts raised (capped at 1,300 degC) | Best new: on / off | New alloys tested: on / off |
+  |---|---|---|---|---|---|---|
+  | automated | 0 | aluminum | 13 | 2,283 (0) | 0.745 / 0.653 | 675 / 495 |
+  | automated | 1 | aluminum | 13 | 2,262 (0) | 0.772 / 0.673 | 675 / 186 |
+  | automated | 0 | copper | 4 | 767 (37) | 0.719 / 0.716 | 286 / 288 |
+  | automated | 1 | copper | 3 | 783 (340) | 0.767 / 0.740 | 335 / 327 |
+  | conventional | 0 | aluminum | 10 | 423 (0) | 0.744 / 0.621 | 123 / 109 |
+  | conventional | 1 | aluminum | 7 | 436 (0) | 0.679 / 0.673 | 123 / 120 |
+  | conventional | 0 | copper | 1 | 0 (0) | 0.700 / 0.698 | 7 / 5 |
+  | conventional | 1 | copper | 2 | 61 (0) | 0.551 / 0.551 | 8 / 5 |
+
+  Seed 1's automated aluminum, the trap of 15.2, tested 675 new alloys in two years instead of 186; seed 0's 675
+  instead of 495. Both read their first freeze at 808 degC, on day 50 (seed 0) and day 37 (seed 1). Copper read 3-4
+  freezes in the automated lab, at 1,128-1,259 degC, and moved little. Its alloys like those that froze near 1,250
+  degC need a floor past the 1,300 degC limit, so the limit caps them: over five years 1,278-1,285 of the automated
+  lab's 3,273-3,510 raised copper melts were capped. A hotter redo that froze too stopped 0-4 lots a campaign in five
+  years.
+* **The consumables allowed to run out** (`no-consum`, two years): besides the waits above, the automated lab bought
+  $49-125k less of aluminum's consumables and $507-751k less of copper's than `on2y`, and held $32-137k on the shelf
+  at two years instead of $141-666k. The results moved both ways (aluminum's best 0.747 and 0.796 against 0.745 and
+  0.772; copper's 0.721 and 0.747 against 0.719 and 0.767): two seeds can't price the waits, which is what `nocons`
+  is for.
+* **The CPU it costs.** Seed 0's two years took 1.16 times round 6d's engine's CPU on the same runner in the automated
+  lab and 1.02 times in the conventional (`../r6e/identity_<lab>.json`, both two runs at a time). Most of that is
+  `cold`: 1.13 and 1.02 times the same runs without it, because aluminum out of the trap does more work (675 new
+  alloys against 495 and 186). The sizing costs nothing measurable (five years: 818 CPU s with the lab's own use, 805
+  with round 6d's). The five-year runs took 4.7 times the two-year runs' CPU in the automated lab and 2.8 in the
+  conventional. The plans' estimates don't apply these factors, as before (14.9).
+
+### 16.5 Checks, the reference and the re-cut
+
+* **The engine is final at twin tree `4080d34`** (commit `d17392b`). Round 6e changed four files under `twin/`:
+  `round6c.py` (`CONS_USE` by lab, campaign and policy, the `use` rule and `cons_rule`, the switch `cold` with `COLD`,
+  `_cold_read`, `_melt_tl` and its report), `round6b.py` (the two hooks, `_cold_read` and `_melt_tl`, which round 6b
+  itself leaves inert, and the redo after a freeze read), `bench6.py` (`cold` in `R6C_KEYS`, `nocons` in
+  `EXPERIMENTS` and tier 2) and `test_round6c.py`. Every commit since changed only `out/` and `notes/`.
+* **The tests.** `test_round6c.py` gains three: each consumable's rule at t = 0 under both sizings, round 6d's
+  ordering at least as much of each and more of the plates and nozzles (`test_consum_sizing_levels`); the likeness
+  rule, the floor, the step and the 1,300 degC cap (`test_cold_like_and_floor`); and seed 1's automated lab for 45
+  days, which with `cold` on reads its aluminum's first freeze on day 37 and pours the lot's next cup at least a step
+  hotter, and with it off reads none and never draws the cold stream (`test_cold_learns_and_pours_hotter`).
+  `test_consum_rates` now checks every policy's rates against `CONS_USE` and the full rate, the fallback for a policy
+  nothing measured, and round 6d's rule; the switch and run-id tests cover `cold` and `cons_rule`, and the grid's test
+  `nocons`. All 68 tests of round 6's suites (`test_round6`, `test_round6b`, `test_round6c`, `test_like6` and
+  `test_market6`; round 6d's 65 and these three) pass on the final tree `4080d34`, in 985 s beside the GP
+  reference and check on this job's EPYC 7763.
+* **Off is round 6d** ([`checks/r6e/`](../out/twin6/checks/r6e/README.md)): with `cold` off and round 6d's sizing,
+  round 6e's engine gives round 6d's row and event log, both labs, two years: 59,206 bookings and 7,802 results in
+  the automated lab, 8,310 and 1,153 in the conventional, every one the same.
+* **The GP check's round 6c reference** ([`checks/gpcheck_r6c.json`](../out/twin6/checks/gpcheck_r6c.json)) was
+  written again with `python -m twin.gpcheck6 write-r6c` on the final tree (commit `f1e6af7`), in 509 s
+  on this job's EPYC 7763. Its three short BOFN and pKGFN runs now run with round 6e's sizing and `cold` on, so
+  their rows, logs and GP states differ from round 6d's, as they should. Its kernel probe equals tier 1's reference
+  (made on an EPYC 9V45) in all seven groups, which is what makes it a reference for any CPU, as before. Tier 1's and
+  round 6b's references are unchanged: `cold` and the sizing are round 6c switches, and their runs have neither.
+* **The check** (`python -m twin.gpcheck6`, every job's first step, on Actions and on ORC) exits 0 with no problems
+  on the final tree `4080d34` (commit `f7e7d77`, clean), against all three references, in 1,028 s on this
+  job's EPYC 7763, beside the resume check for its first eight minutes. The kernel probe, the nine short runs (tier
+  1's, round 6b's and round 6c's, three each) and the two late runs each equal their reference
+  ([`checks/gpcheck_check_f7e7d77.json`](../out/twin6/checks/gpcheck_check_f7e7d77.json)). It had passed
+  once before, in 1,044 s, on commit `a5ec210`, with the new reference written but not yet committed; the record kept
+  is the run on the commit that has it.
+* **The resume check** (`python -m twin.gpcheck6 resume`) exits 0 on the same commit in 1,075 s, beside the check
+  ([`checks/gpcheck_resume_f7e7d77.json`](../out/twin6/checks/gpcheck_resume_f7e7d77.json)). Each of its
+  11 runs, round 6c's three with round 6e's switches included, was stopped part way, saved with its new state (the
+  freezes read, the policy's name) and carried on in a fresh interpreter, and its row, log and GP state match its
+  reference.
+* **The re-cut.** `TWIN_PIN=portable PYTHONHASHSEED=0 out/twin6/slices/cut_r6c.sh` from `vertical-lab` made all eight
+  plans on twin tree `4080d34` (commit `8b998c7`, `twin/` clean).
+  [`checks/r6e/plans_check.py`](../out/twin6/checks/r6e/plans_check.py) checks them the way the workflow will use
+  them: the workflow's own steps accept every one (`ci/twin_slices.py check-tree`, `jobs` and `ids`), each plan's run
+  ids are exactly its experiments' in `bench6`, each once, and none is among the 192 runs already folded.
+
+  | Plan | Runs | CPU-hours (9V45) | Jobs | Waves (9V45 / 7763) | Where |
+  |---|---|---|---|---|---|
+  | `tier1b.json` | 96 | 1,463 | 8 | 9 / 19 | Actions |
+  | `tier2.json` | 576 | 1,197 | 20 | 3 / 7 | Actions |
+  | `tier3.json` | 96 | 441 | 16 | 2 / 4 | Actions |
+  | `tier4.json` | 288 | 926 | 18 | 3 / 6 | Actions |
+  | `tier5.json` | 96 | 340 | 9 | 2 / 4 | Actions |
+  | `decade.json` | 48 | 102 | 12 | 1 / 2 | Actions |
+  | `decade_pkgfn3.json` | 12 | 1,296 | 3 | 5 / 10 tasks of 23 h | ORC |
+  | `decade_bofn3.json` | 12 | 1,225 | 3 | 5 / 10 tasks of 23 h | ORC |
+
+  Tier 2 gained `nocons`: 576 runs and 1,197 CPU-hours, 480 and 955 before. Tier 1b, tiers 3-5 and the three
+  decade plans changed only their tree, their commit and their notes, which now give round 6e's CPU factor for the
+  heuristic and funnel (16.4, not applied).
+  [`checks/r6c/budget.md`](../out/twin6/checks/r6c/budget.md) prices each piece, with where it runs.
+
+
+### 16.6 To run
+
+On Actions, from the workflow on `main`, with the branch's final tree (`4080d34`, the plans' `twin_tree`). Give each
+plan its own `jobs` list, so the two run side by side (the workflow's concurrency group is the branch and `jobs`).
+Tier 1b's 8 jobs and the decade's 12 fill the 20 a wave can run at once.
+
+```bash
+gh workflow run twin-slices.yml --repo vertical-cloud-lab/byu-vcl --ref main \
+  -f branch=claude/twin-round6 -f plan=out/twin6/slices/tier1b.json -f jobs=1,2,3,4,5,6,7,8
+gh workflow run twin-slices.yml --repo vertical-cloud-lab/byu-vcl --ref main \
+  -f branch=claude/twin-round6 -f plan=out/twin6/slices/decade.json -f jobs=1,2,3,4,5,6,7,8,9,10,11,12
+```
+
+Each next wave: the same command with `-f resume_run_id=<the previous wave's run id>` added, until
+`out/twin6/slices/<plan>/status.md` lists nothing (tier 1b about 9 waves on 9V45 runners and 19 on 7763s; the
+decade's cheap arms 1 or 2). Then `python -m twin.bench6 fold`. Nothing under `vertical-lab/twin/` may change until
+the last wave of every plan in flight (so issue 551's SAASBO branch runs from its own branch, 16.7). The two network
+decade plans go to ORC instead (15.4), never also to Actions.
+
+### 16.7 What issue 551's SAASBO branch needs to rebase onto round 6e
+
+`claude/issue-551-20261209-0414` (15 commits, head `c90d08e` at 09:00 UTC) starts from `8abda27`, round 6c's cut
+script, twin tree `87e6095`: round 6c's tree, not round 6d's. Rebasing it onto round 6e's final commit brings in
+rounds 6d and 6e at once. Checked here without changing that branch (`git merge-tree` against this branch's head; its
+own notes, `twin_saas6.md` section 6, checked a merge with round 6e before the margin, 16.1):
+
+* **No textual conflicts.** Its changes under `twin/` (`bench6.py`: the SAAS experiments, their tiers 8 and 9,
+  `make_policies` and `timings`; `opt/policies3.py`; the new `opt/saas6.py`, `opt/saas6_cost.py` and
+  `tests/test_saas6.py`; one line each in `test_round6.py`'s and `test_round6c.py`'s grid tests) merge cleanly with
+  6d's and 6e's.
+* **Its arms inherit round 6e's engine**, since `_arms6c` builds them with every switch on: the consumables never
+  run out, sized by the fallback rate (`CONS_USE[...]["*"]`, the most of the three measured policies, since GP-BO,
+  SAASBO and BOFN-SAAS have no measured use), and the lab learns from cold melts. To size them by their own use
+  instead, add their measured rates to `CONS_USE` once a run of each exists (by adding their rows to
+  `cons_use.py`'s sources, which then reports the table to paste).
+* **Its five rows** (the automated lab's SAASBO at 180 and 330 days and GP-BO at five years, the conventional lab's
+  SAASBO at two years and BOFN-SAAS at one) and the cost model calibrated on them were made on round 6c's engine.
+  Round 6d changed the heuristic's and funnel's CPU by 1.01-1.24 times and round 6e by 1.02-1.16 (15.2, 16.4),
+  neither measured for SAASBO: re-time one short run after the rebase before cutting its plans.
+* **Its plans are its own.** Merging it into `claude/twin-round6` while tier 1b, `decade.json` or the ORC decade
+  plans are in flight would change `twin/` under them (14.11): rebase it onto round 6e's final commit and cut and run
+  its plans from its own branch (`-f branch=claude/issue-551-...`), or merge it only after the last wave.
+* **After the rebase:** `test_round6`, `test_round6c` and `test_saas6` (the last needs `requirements-saas.txt`), and
+  the GP check, which its experiments don't touch.
+
+### 16.8 Left for later
+
+* **Dispatching** `tier1b.json` and `decade.json` (16.6; the local session chains the waves), then tiers 2-5, `nocons`
+  in tier 2.
+* **The supercomputer's two decade plans** (15.4, the slices README): an ORC session, Sterling's.
+* **`like6` and `tables6` for round 6c's rows**, after the grid's waves (14.11). They will need the consumables'
+  columns beside metal's and the cold-melt counts; the rows carry both.
+* **The consumables' rates for policies nothing measured** (the SAASBO branch's GP-BO, SAASBO and BOFN-SAAS): the
+  fallback is the most of the three measured. Once their runs exist, their rows can be added to `cons_use.py`'s
+  sources (16.7).
+* **Bulk liquid argon** instead of cylinders (15.7): not built.
+* **How conservative the cold rule is.** Alloys like one that froze are melted at least 75 K above it, so most of the
+  heuristic's later aluminum melts are hotter than they need (16.3), which costs only oxygen in this model. A rule
+  that tracks each alloy's own liquidus (Thermo-Calc's for zirconium-bearing alloys) would be closer to a real lab;
+  the 75 K step and the 20 % likeness are assumed.
+* **Copper at the furnace's limit.** Copper's freezes come at 1,128-1,259 degC, so the floor for alloys like them is
+  past 1,300 degC and the limit caps it: over five years about 1,280 of the automated lab's 3,300-3,500 raised copper
+  melts were capped (16.4). Those alloys are melted at the limit and may freeze again; a lab might stop choosing them
+  instead, which the policies don't do. Few lots stopped (2-3 a seed), so it is left as it is.
 * **Option D** (14.9) and **the market** (14.11) as before.
 
 Nothing in `twin/` may change before a plan's last wave (or its last ORC task), or that plan has to be re-cut (14.11).
