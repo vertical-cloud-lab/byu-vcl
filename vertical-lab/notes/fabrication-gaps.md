@@ -547,8 +547,8 @@ machining stations, are being checked and follow here.)
 - **Of the 22 characterization and preparation entries,** 4 are ready, 2 need a driver written, 10 need a workaround and
   5 wait on the maker's answer; the tray glovebox is the lab's own. Of the robots and building systems, only the
   Kardex's interface is unknown.
-- **No SiLA 2 or LADS for any of the bought instruments.** UniteLabs' hub of SiLA 2 connectors (214 devices on
-  2026-12-09) lists none of them, and no maker here announces LADS. The only SiLA 2 servers in reach are CubOS's and a
+- **No SiLA 2 or LADS for any of the bought instruments.** UniteLabs' [catalog](https://unitelabs.io/hub/) of SiLA 2 connectors
+  lists none of them (searched 2026-12-09), and no maker here announces LADS. The only SiLA 2 servers in reach are CubOS's and a
   community one for the OT-2. [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) (main at `bc808f7`) covers the OT-2
   and no other instrument here. So every driver is the lab's to write or buy, and the station contract is what makes
   them interchangeable.
