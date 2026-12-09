@@ -69,6 +69,46 @@ submitted.
 * **The checks** (16.5) pass on the final twin tree `4080d34`, every plan is re-cut on it, and the commands to run are
   in 16.6. Issue 551's SAASBO branch merges onto it without conflicts (16.7).
 
+**Round 6f (section 17).** Sterling asked for four changes the same day (PR 427): GPs learn from every result,
+SAASBO joins the grid, suggestion time costs simulated time, and the heavy arms go to BYU's supercomputer. This job
+built all four, piloted and checked them, re-wrote round 6c's GP reference and re-cut every plan. Nothing was
+dispatched or submitted.
+
+* **Every GP keeps all its rows** (switch `uncap`, 17.1). The 600-row cap had frozen each GP for good at its first
+  fit past the cap. With `uncap` and `think` off, the engine is round 6e's, to the GP state.
+* **The timing study first** (17.2): 119 rows in PR 552's record, at n = 600-2,000 in both campaigns' inputs. At
+  2,000 rows a MAP fit takes about 17 minutes on the reference machine, a NUTS chain 4.6 hours and a network
+  decision 0.5-2 minutes. A network run's memory grows as its rows squared.
+* **Suggestion time is simulated time** (switch `think`, 17.3). Each fit, chain and acquisition is charged its time
+  on one core of an EPYC 9V74 (by the laws fitted to the timings, not the clock), and the lab's next actions wait for
+  it. SAASBO's GP becomes the default GP once a suggestion would take more than **0.5 h**, about a quarter of the
+  atomizer's aluminum run. The automated lab's aluminum gets there at about 898 rows in year four; the conventional
+  lab's never does in five years. `saas_max` runs 0.25 h and 1 h (17.4).
+* **SAASBO and GP-BO join the grid** at 16 seeds and five years (`saas`, PR 552 merged). BOFN-SAAS runs in the
+  conventional lab only: the automated lab's would take about 1,900 CPU-hours a run (17.5).
+* **What it costs** (17.6). Uncapped, the automated lab's five-year runs take about:
+
+  | Arm | CPU-hours a run | Hours the lab waits for suggestions | Capped, the same |
+  |---|---|---|---|
+  | GP-BO | 37 | 34 | 1.3 |
+  | SAASBO | 175 | 172 | 50 |
+  | BOFN | 726 | 704 | 20 |
+  | pKGFN | 1,005 | 983 | 24 |
+
+  Nearly all of a run's CPU goes to its GPs, and the same hours are what the simulated lab waits. The conventional
+  lab's arms wait at most 11 hours in five years (BOFN-SAAS 105).
+* **A memory leak in SAASBO, fixed** (17.7): each NUTS chain kept about 220 MB of JAX's compiled programs. A
+  five-year run would have needed about 300 GB.
+* **The pilot** (17.8): at a lowered threshold, the automated lab's SAASBO switched when the law said it would and
+  carried on with the default GP, and the conventional lab's SAASBO waited 0.24 hours in two years. The NUTS chains
+  took 1.02-1.07 times the law's charge.
+* **The checks** (17.9) pass on the final twin tree `619127a`, with round 6c's GP reference re-written on round 6f's engine. Every
+  plan is re-cut on it, and the commands to run are in 17.11. All 87 tests of round 6's and 6f's suites pass on
+  it, and a check outside the tests forces suggestions past the hour and a checkpoint with one pending.
+* **Where it runs** (17.10). Every GP arm of the automated lab and every SAAS arm go to ORC, 8 plans and about 62,000
+  CPU-hours. The rest stays on Actions, 7 plans and about 540 CPU-hours. The two network decade plans are about
+  85,000-109,000 CPU-hours each and can't run as cut; 17.12 has the options, which are Sterling's call.
+
 **In short (tier 1).**
 
 Everything below is simulated, and every number from the grid is **tier 1's** (twin tree `e3d828c`, every Dec 4
@@ -2720,3 +2760,541 @@ own notes, `twin_saas6.md` section 6, checked a merge with round 6e before the m
 * **Option D** (14.9) and **the market** (14.11) as before.
 
 Nothing in `twin/` may change before a plan's last wave (or its last ORC task), or that plan has to be re-cut (14.11).
+
+## 17. Sterling's round 6f: GPs learn from every result, SAASBO joins the grid, and suggestion time costs simulated time (PR 427, 2026-12-09, third job)
+
+Sterling, on PR 427 (2026-12-09), starting from round 6e (twin tree `4080d34`):
+
+1. **Remove the 600-row cap.** `gp.Node.fit` kept the first rows past its cap and never changed again. Fit every GP
+   on all its data: the default GP, BOFN's and pKGFN's nodes, SAASBO's. Time the uncapped fits first (fit plus
+   acquisition at n = 600, 1,000, 1,500 and 2,000, in both campaigns' dimensions, for each model), record them in
+   PR 552's timing record, then re-estimate every plan's CPU-hours and wall time.
+2. **Merge PR 552** (SAASBO at BoTorch's defaults) and add SAASBO arms to the grid for both labs at 16 seeds and
+   five years; BOFN-SAAS too if its cost allows.
+3. **Suggestion time is simulated time, and SAASBO falls back to the default GP when it gets slow.** Each fit's and
+   acquisition's time on a stated reference machine holds back the next experiment. SAASBO switches to the default
+   GP once that would delay the lab enough to matter: propose the threshold, run a small sensitivity, and record when
+   each run switched, at what n and why. Every GP arm pays for its time, and each arm's total delay is reported.
+4. **Route any arm too slow for 6-hour waves** (SAASBO's, and the network decades already) to BYU's supercomputer,
+   with the same write-up as the decade plans.
+
+Then the six steps again: the pilot, the reference, both GP checks, the tests and the re-cut of every plan. Every arm
+keeps at least 12 seeds (the grid 16) and runs to its horizon's end. This job did all of it. Nothing was dispatched
+or submitted. Everything is simulated.
+
+**Read this first: the automated lab's GP arms now cost 10-50 times what they did.** Once its GPs stop being frozen
+at 600 rows, its nodes grow to thousands of rows: aluminum's print node to about 4,900 rows in five years and
+copper's DED node to about 6,800-7,500. A network decision then takes minutes, and a five-year BOFN or pKGFN run about
+700-1,000 CPU-hours (20-24 capped). That is also 700-1,000 hours the simulated lab waits for its suggestions. A
+network run needs about 25 GB of memory by year five and 100 GB by year ten. The grid's runnable plans come to about
+540 CPU-hours on Actions and 62,000 on ORC. The two network decade plans are about 85,000 and 109,000 CPU-hours,
+close to a year of 23-hour tasks back to back: they are cut, but can't run as they stand. 17.12 sets out what could
+bring them back within reach; that is Sterling's call.
+
+### 17.1 The cap, and the switch `uncap`
+
+**What the cap did.** `gp.Node(max_n=600)` (300-400 for a network's nodes, `policies2.BOFN`) subsampled its rows to
+`max_n` once it had more: the newest half and a random half of the rest, drawn from a generator seeded with the row
+count. The very next line returned early whenever the subsample's length equaled the model's `n`. Past the cap that
+length is always `max_n`, so from its first fit past the cap a GP never changed again: no refit, no rebuild, nothing
+learned from any later result. In round 6 that froze every GP the automated lab had within its first year: copper's
+PIP and screen nodes in months (2,250 PIPs and 1,950 screens in two years, PR 552's note), aluminum's print node
+(9 rows a print) in weeks.
+
+**The switch.** `uncap` is round 6c's sixth switch, on for the grid (`R6C = ("used", "hetero", "stock", "consum",
+"cold", "uncap", "think")`; `r6c="no-uncap"` turns it off alone, run id suffix `no6c-uncap`). With it, `Twin6c` sets
+every GP node's `max_n` to `None` when it builds the policies, and `Node.fit` (and `SaasNode.fit`) skip the subsample
+when `max_n` is `None`. Every GP then fits on all its rows: GP-BO's and SAASBO's GP, and every node of BOFN, pKGFN
+and BOFN-SAAS. Nothing else changes: each refits its hyperparameters on the same schedule as before (GP-BO every 4
+new results, a network node at its `refit_every` and 40 % growth, a SAAS GP at every new result), and is rebuilt with
+its last hyperparameters in between.
+
+**Off is round 6e.** With `uncap` and `think` off, round 6f's engine gives round 6e's GP reference runs exactly
+([`checks/r6f/identity.json`](../out/twin6/checks/r6f/identity.json), `identity.py`): each of round 6c's three short
+BOFN and pKGFN runs, in a fresh interpreter, has the same row, event log and GP state as the committed reference. That
+is 462 results and 4,806 bookings for the automated lab's BOFN, and 141 results and 1,876-1,968 bookings for the
+conventional lab's two.
+
+### 17.2 What a fit and a suggestion cost: the timing study
+
+Before anything else in the engine changed, each model was timed uncapped on this job's runner: one core of an AMD
+EPYC 9V74 (a GitHub-hosted 4-vCPU runner), round 6's pin, torch 2.15.0, BoTorch 0.18.1, gpytorch 1.15.2, and JAX 0.9.2
+in float32 for NUTS ([`checks/r6f/timing.py`](../out/twin6/checks/r6f/timing.py)). The 119 rows went into PR 552's
+record, [`saas/timings.jsonl`](../out/twin6/saas/timings.jsonl), in its schema, with a `model` field
+(`gp_map`, `saas_nuts`, `net_bofn3`, `net_pkgfn3`) and three new events: `bench_acq`, `bench_grad` and `bench_mem`
+([`saas/README.md`](../out/twin6/saas/README.md); the table is in [`saas/timings.md`](../out/twin6/saas/timings.md)).
+Each model was timed at n = 600, 1,000, 1,500 and 2,000, in aluminum's 23 inputs and copper's 14:
+
+* **The default GP** (GP-BO's, and SAASBO's after it switches): a MAP fit of its hyperparameters and a rebuild with
+  them, then GP-BO's acquisition over 384 candidates. A full fit runs until L-BFGS-B stops, which took 34
+  evaluations (aluminum, 600 rows), 199 (copper, 600) and 305 (copper, 1,000). Aluminum's at 1,000 rows passed 1,400
+  in 11 minutes and was stopped. So past those, a fit was stopped after 12 evaluations and timed per evaluation. The
+  law charges a fit 199 evaluations, the median of the three full fits, at the per-evaluation cost.
+* **SAAS** (SAASBO's GP): one leapfrog gradient of NUTS's potential at each n, and full chains at BoTorch's defaults
+  (512 warm-up, 256 samples, thinning 16) at n = 100-600. Also SAASBO's acquisition over the 16 kept draws.
+* **The networks** (BOFN and pKGFN): round 6's committed day-300 checkpoints of the automated lab
+  (`checks/late/`), every node of both campaigns grown to n rows. Each node is rebuilt on its rows, then a whole
+  decision is made (`_candidates`) and the new designs are valued alone (`_refresh_new`). The process's memory is
+  read after each.
+
+**The laws** (`twin/opt/think6.py`, `LAWS`; fitted by [`checks/r6f/laws.py`](../out/twin6/checks/r6f/laws.py), with
+each law's errors in `laws.json`): non-negative polynomials in n / 1000 (and n²d for the kernel), seconds on the
+reference machine. What they give:
+
+| One call, seconds on the reference machine | n = 600 | 1,000 | 1,500 | 2,000 |
+|---|---|---|---|---|
+| Default GP: MAP fit (199 evaluations) | 28 | 128 | 433 | 1,026 |
+| Default GP: rebuild | 0.07 | 0.28 | 0.9 | 2.1 |
+| GP-BO's acquisition | 0.65 | 1.1 | 2.5 | 5.3 |
+| SAAS: one NUTS chain, aluminum (copper) | 620 (533) | 2,392 (2,149) | 7,331 (6,786) | 16,527 (15,558) |
+| SAASBO's acquisition | 6 | 19 | 50 | 99 |
+| A network's whole decision, every node at n (BOFN and pKGFN, measured) | 5-14 | 14-30 | 30-77 | 31-113 |
+
+A chain is JAX's compile (15.7 s) plus 15,375 gradient-equivalents (the warm-up's and the samples' leapfrog steps,
+fitted to the full chains) at the gradient law. At 4.6 hours for 2,000 rows, each of the automated lab's aluminum
+results, about one a day, would hold the lab back that long.
+At 4,000 rows a network decision takes 163-505 s and at 7,000 rows 462-1,837 s. **The memory** of the networks' process
+grew from 1.1 GB with every node of both campaigns at 600 rows to 2.2, 4.1 and 6.9 GB at 1,000, 1,500 and 2,000:
+about 0.6 GB plus 78 bytes for each row squared, per output (20 outputs at n), read after a decision. Between
+decisions a run keeps about half that (17.10).
+
+### 17.3 Suggestion time is simulated time (switch `think`)
+
+`think` is round 6c's seventh switch, on for the grid (`r6c="no-think"` turns it off alone, run id suffix
+`no6c-think`). The lab's computer is a stated reference machine: **one core of an AMD EPYC 9V74 under round 6's pin**,
+the runner the timing study ran on (`think6.REF`). Each GP's work is charged what it takes there:
+
+* **What is charged.** Each policy has one ledger, shared by its GP nodes (`think6.attach`). It is charged:
+  * every hyperparameter fit (`map_fit_s`) and every rebuild (`rebuild_s`) of a default GP or a network node, at its
+    rows and inputs;
+  * every NUTS chain of a SAAS GP (`nuts_s`);
+  * every acquisition: GP-BO's (`gpbo_acq_s`), SAASBO's on its mixture (`saas_acq_s`), and a network's whole decision
+    or its new designs alone (`net_acq_s`, at its nodes' sizes).
+
+  The heuristic and the funnel have no GP and are charged nothing. A call's charge is the ledger after it less
+  before it.
+* **What it delays.** The twin asks a campaign's policy for its next experiments at hour g. If that call was charged
+  s hours, its actions go in at g + s, not g. Under the twin's one-hour step they go in within the same step;
+  longer, they are held until the step that holds g + s, and the policy isn't asked again meanwhile: the lab is
+  waiting for its computer. A pending suggestion is part of the run's state (`_loop["thk"]`), so a run stopped
+  and carried on by checkpoint holds it too.
+* **Laws, not the clock.** The charge is the law's seconds at the call's n and d, not the wall time of the machine
+  running the twin. A row is the same on any CPU that passes the GP check, and a faster or busier runner doesn't
+  change what the simulated lab waits. The CPU-hours a run costs are a separate matter (17.6).
+* **What a row reports** (`r6.r6c.r6f`, `round6c.report6f`). By campaign:
+  * the GP outputs and their rows (largest and in all), and any cap;
+  * the hours charged and their delay, by kind (fits, rebuilds, NUTS chains, acquisitions, with counts);
+  * the calls charged, those held past the hour, and those over 0.25, 1, 4 and 24 hours;
+  * the hours by week;
+  * for SAASBO and BOFN-SAAS, the SAAS nodes, their NUTS fits and each switch (17.4).
+
+  Each readout (two, three and five years, ten for the decade) carries the hours charged by its day (`think_h`), so a
+  shorter run's readout equals the longer run's, as round 6c's readouts do.
+
+The delay is an upper bound on what thinking costs the lab: a suggestion that is late while nothing could start
+anyway costs nothing. Comparing a run with `think` on and off on the same draws would price it.
+
+### 17.4 SAASBO's switch to the default GP, and its threshold
+
+**The rule** (`SaasNode.fit`, `_switch`). Before each NUTS chain, a SAAS GP predicts how long the suggestion it is
+about to make would take on the reference machine: a chain at its rows and inputs plus SAASBO's acquisition
+(`think6.saas_suggest_s`). Past the threshold, it becomes the default GP it stands in for, for good. For SAASBO that
+is GP-BO's (`gp.Node('gp', refit_every=4)`); for a BOFN-SAAS node, the network node's own refit rule. Its first fit is a
+fresh hyperparameter fit on every row. The node records `switched`: the simulated day, n and d, the predicted hours,
+the threshold, its NUTS fits until then and the reason ("the next SAAS suggestion would take 0.52 h on the
+reference machine (a NUTS chain at n = 898 and the acquisition), more than 0.5 h"). The row reports it by campaign.
+From then on SAASBO's posterior in numpy is the default GP's (`TinyGP`) instead of the SAAS mixture's (`TinySAAS`):
+`SAASBO6.TINY` picks by the node's kind.
+
+**The threshold: 0.5 hours a suggestion** (`round6c.SAAS_MAX_H`, the run option `saas_max_h`). The experiment
+cycle that binds both labs is the atomizer's run: 2.2 hours for aluminum and 3.4 for copper in the automated lab
+(`round5.ATOM_RUN_H`). Half an hour is about a quarter of aluminum's run and a sixth of copper's. A suggestion that
+takes longer holds the lab's bottleneck idle for a large share of a run every time the next run waits on it, and in
+the automated lab a result comes in every hour or two. The SAAS GP reaches it at 898 rows with aluminum's 23 inputs
+and 936 with copper's 14 (0.50 h; 0.17 h at 600 rows, 0.67 h at 1,000).
+
+* **In the automated lab** (the cost model, 17.6): aluminum's GP gets there around day 1,295, in year four. Copper's
+  stays below it for five years (502 rows) and reaches it around day 3,568.
+* **In the conventional lab**: aluminum reaches 898 rows only around day 3,224 of the decade (about 500 rows in five
+  years), and copper never gets close.
+
+One threshold serves both labs, so the two run the same policy.
+
+**The sensitivity** (`saas_max`, `bench6.SAAS_MAX_SENS`): the automated lab's SAASBO with the switch at 0.25 h and at
+1 h, 12 seeds each, five years (24 runs, run ids ending `_saas_max_h-0.25` and `_saas_max_h-1.0`). They are paired by
+seed with the grid's SAASBO at 0.5 h (`saas`, seeds 0-11). At 0.25 h the switch comes at 691 rows (aluminum) and 727
+(copper), about day 1,194 for aluminum. At 1 h it comes at 1,159 and 1,198, about day 1,464. The conventional lab
+isn't in it: its SAAS GP reaches none of the three thresholds in five years.
+
+### 17.5 SAASBO and GP-BO in the grid, and BOFN-SAAS in the conventional lab only
+
+**PR 552 is merged** (commit `57fb8e6`, no conflicts). It brings issue 551's SAAS comparison:
+* the policies (`twin/opt/saas6.py`): SAASBO at BoTorch's defaults (512 warm-up, 256 samples, thinning 16, a chain
+  at every new result), GP-BO with BoTorch's default GP (round 2's pair, which round 6 lacked), and BOFN-SAAS;
+* the timing record and its cost model (`saas6_cost.py`), and its notes ([`twin_saas6.md`](twin_saas6.md)).
+
+Its experiments are now built on round 6f's engine, every switch on (`uncap` and `think` included):
+
+* **`saas`**: both labs' GP-BO and SAASBO, **16 seeds, five years** like the grid's arms (64 runs; 12 seeds in PR 552),
+  read at two, three and five years. SAASBO switches at 0.5 h (17.4).
+* **`saas_max`**: the threshold's sensitivity (17.4), 24 runs.
+* **`saas_bofn`, the conventional lab only.** BOFN-SAAS puts a SAAS GP on each node BOFN builds with its node kind:
+  aluminum's print, section and pip nodes, copper's ded, pip and screen. Each runs a chain for each output at every
+  decision that brings the node rows, until the node switches at the same threshold. Priced by round 6f's cost model
+  (`think6_cost`, BOFN's rates and decisions with those chains, decisions at BOFN's law, a lower bound):
+  * **The automated lab: 1,254 hours a run by two years, 1,913 by five, 8,273 by ten.** Copper's three nodes reach
+    the threshold in their first year (ded on day 247, pip 306, screen 355). Until then each runs a chain an output
+    at almost every decision, about 1,000 hours of NUTS in copper alone. Twelve seeds would be about 23,000
+    CPU-hours, and each run about 80 days on one core. **Its cost doesn't allow it.**
+  * **The conventional lab: 9 hours a run by two years and 105 by five.** No node reaches the threshold in five years;
+    aluminum's print node gets there around day 2,416 of a decade. Twelve seeds are about 1,250 CPU-hours, about 5
+    tasks of 23 hours a run on ORC. **It runs**: 12 seeds, five years, paired by seed with the grid's conventional
+    BOFN (`arms`), on ORC (17.10).
+
+  So `saas_bofn` has the conventional lab's 12 runs (`EXPERIMENTS["saas_bofn"]`, `test_saas6` and `test_think6` check
+  it). It still answers whether SAAS nodes help BOFN, in the lab where their cost allows it. It doesn't compare the
+  two labs with BOFN-SAAS.
+* **`decade_saas`** (PR 552's: both labs' GP-BO and SAASBO, ten years) **is not cut**. Sterling asked for five
+  years, and uncapped, the automated lab's runs would take about 2,850 CPU-hours a run (GP-BO) and 3,100 (SAASBO).
+  The conventional lab's would take 5 and 75.
+
+**The consumables** of GP-BO, SAASBO and BOFN-SAAS are planned on the fallback rate, the most of the three measured
+policies (16.7), until their own runs exist.
+
+### 17.6 What each arm's suggestions cost and delay
+
+[`checks/r6f/cost6f.md`](../out/twin6/checks/r6f/cost6f.md) (`python -m twin.opt.think6_cost`) prices one run of
+each GP arm from the laws. It uses how big each GP gets by when:
+* **GP-BO's and SAASBO's GP**: the results by day of round 6c's kept GP-BO runs (the automated lab's five-year run,
+  the conventional lab's pilot). SAASBO's chains per new result are as its own runs made them.
+* **A network's nodes**: tier 1's step counts (the median run's, linear in days) times each node's rows a step,
+  from round 6's day-300 checkpoints. Each node refits on its own rule and is rebuilt at each decision that brings it
+  rows, and each decision is charged at the nodes' sizes.
+
+Its hours are the suggestions' time on the reference machine. That is what the simulated lab waits (`think`), and
+on a runner like the reference it is also the CPU time the run spends on its GPs. `capped` is the same with round 6e's
+rule. A plan's run is priced as round 6e's estimate plus the uncapped GP work less the capped
+(`bench6.timings`, which reads `cost6f.json`'s `groups`); GP-BO and SAASBO are priced as the SAAS cost model's engine
+plus their uncapped GP work.
+
+| Arm | Lab | Hours of suggestions a run: 2 y / 5 y / 10 y | Capped, 5 y | A five-year run, CPU-hours (high) | GP rows at 5 y |
+|---|---|---|---|---|---|
+| GP-BO | automated | 0.2 / 34 / 2,839 | 1.3 | 37 (56) | aluminum 1,950 |
+| GP-BO | conventional | 0.2 / 0.7 / 3.8 | 0.7 | 1.3 (1.9) | aluminum 500 |
+| SAASBO, 0.5 h | automated | 4.1 / 172 / 3,089 | 50 | 175 (263) | switched at 898 (day 1,295) |
+| SAASBO, 0.25 h | automated | 4.1 / 98 / 2,940 | 50 | 101 (152) | switched at 691 (day 1,194) |
+| SAASBO, 1 h | automated | 4.1 / 357 / 3,286 | 50 | 360 (540) | switched at 1,159 (day 1,464) |
+| SAASBO, 0.5 h | conventional | 0.9 / 10 / 73 | 10 | 11 (16) | aluminum 500, no switch |
+| BOFN | automated | 44 / 704 / 7,044 | 20 | 726 (1,073) | print 4,896; ded 6,841 |
+| BOFN | conventional | 0.8 / 2.3 / 7.1 | 2.1 | 1.4 (1.5) | print 675; ded 225 |
+| pKGFN | automated | 67 / 983 / 8,995 | 24 | 1,005 (1,492) | print 4,030; ded 7,504 |
+| pKGFN | conventional | 0.1 / 1.0 / 5.5 | 0.7 | 1.6 (1.8) | print 630; ded 225 |
+| BOFN-SAAS, 0.5 h | automated | 1,254 / 1,913 / 8,273 | 69 | not cut | ded, pip, screen switched in year one |
+| BOFN-SAAS, 0.5 h | conventional | 9.3 / 105 / 295 | 18 | 104 (155) | print 675, no switch |
+
+* **Each arm's total delay** is its hours of suggestions: what the simulated lab waits for its computer, at most.
+  The automated lab's networks wait about 700 and 1,000 hours over five years, a month or more, most of it in years
+  three to five. Late in a run a decision takes about 10-30 minutes, many times a day. GP-BO waits 34 hours, and
+  SAASBO 172 hours before and after its switch. The conventional lab's arms wait at most 11 hours in five years
+  (BOFN-SAAS 105).
+* **Where it goes.** In the automated lab, mostly decisions (the networks' 425-704 hours), NUTS chains (SAASBO's 137
+  hours before its switch) and fits (GP-BO's 32 hours of MAP fits at 1,000-2,000 rows). A GP-BO fit at aluminum's
+  1,950 rows takes about 15 minutes, every 4 results.
+* **The rows the grid makes will say** what each run actually waited: `r6.r6c.r6f`, its hours, held calls and the
+  calls over an hour.
+* **Rough where it says so.** Node rows are linear in days. The networks' law is the automated lab's day-300
+  decision, so with fewer candidates the conventional lab's decisions are likely overcharged, by hours over five
+  years. That shows as think hours above the run's own CPU-hours, as for the conventional BOFN. A fit is charged the median full fit's 199 evaluations, but the optimizer's count varies widely. Aluminum's
+  full fit at 1,000 rows passed 1,400 evaluations (13 minutes) and was stopped. So a run's real CPU in fits could
+  be several times the estimate, mostly GP-BO's, whose GP work is fits. The lab's wait stays the law's, the same
+  on every CPU. Below 600 rows, every law is an extrapolation.
+
+### 17.7 SAASBO's chains kept their memory: fixed
+
+The first pilot (17.8) showed it: the conventional lab's SAASBO run grew by about 200 MB each time its GP ran a NUTS
+chain. [`checks/r6f/jax_cache.py`](../out/twin6/checks/r6f/jax_cache.py) isolates it
+([`jax_cache.json`](../out/twin6/checks/r6f/jax_cache.json)). Ten `saas6.fit_nuts` chains at n = 20-56, each in the
+same process, left it **222 MB larger after each chain**: JAX keeps every program it compiles, and each chain compiles
+anew, with new data in a new model. A five-year SAASBO run in the automated lab runs about 1,400 chains before and
+after its switch (aluminum's 898 and copper's 500). At 222 MB a chain that is about 300 GB, more than any runner or
+ORC task has. The conventional lab's would have stopped a hosted runner within a year. PR 552's runs were short
+enough (95 chains at most) not to show it.
+
+**The fix** (`saas6.fit_nuts`, commit `78ca9de`): `jax.clear_caches()` after each chain. The same ten chains then
+leave the process 5.6 MB larger each. Compiling is deterministic, so the draws don't change. The model's state after
+each of four chains (the fourth repeating the second) hashes the same with and without the fix, each in a fresh
+interpreter. A chain compiles a few seconds longer (about 12 s against 9 s on that busy core), and the laws already
+charge a whole compile at every chain (15.7 s, timed in fresh processes). `test_think6` checks that each fit clears
+the caches. The first pilot was stopped and run again on the fixed engine.
+
+### 17.8 The pilot
+
+[`checks/r6f/pilot.py`](../out/twin6/checks/r6f/pilot.py) runs seed 0 of the grid's config, shortened, one run a
+process under round 6's pin, on this job's runner (an EPYC 9V74, the reference machine's kind): every round 6c switch
+on, with `uncap` and `think`. [`pilot.md`](../out/twin6/checks/r6f/pilot.md) has the table; the rows and the timing
+record of every SAAS chain and acquisition are in [`pilot_rows/`](../out/twin6/checks/r6f/pilot_rows/). All four
+runs were on the fixed engine (17.7); the SAASBO runs' first tries were stopped.
+
+| Run | Days | Threshold | Aluminum's GP | Charged (both campaigns) | Longest | Switched | Wall-clock |
+|---|---|---|---|---|---|---|---|
+| The automated lab's SAASBO | 365 | 0.0055 h (19.8 s) | 147 rows; 37 chains, then 26 MAP fits and 74 rebuilds | 0.24 h | 19.8 s | day 263.75, n = 44 | 29 min |
+| The conventional lab's SAASBO | 730 | 0.5 h (the grid's) | 77 rows; 43 chains | 0.24 h | 23 s | no | 43 min |
+| The automated lab's GP-BO | 365 | - | 183 rows; 44 MAP fits, 118 rebuilds | 0.066 h | 1.4 s | - | 16 min |
+| The conventional lab's BOFN | 730 | - | largest node 288 rows | 0.44 h | 10 s | - | 28 min |
+
+* **The switch works.** At the grid's 0.5 h the automated lab's aluminum switches at about 898 rows in year four, past
+  a pilot's reach, so this run's threshold was lowered until the law put the switch within the year (n = 43; a chain
+  is at least JAX's 15.7 s compile). On day 263.75, with 44 rows, the next suggestion was predicted at 0.0055 h, over
+  the threshold: the GP became the default GP, and the run recorded the day, n, the predicted hours, the threshold,
+  the 37 chains before it and the reason. It carried on to day 365 on the default GP (26 MAP fits, 74 rebuilds).
+  Copper's GP had 4 rows by then, after one chain.
+* **No suggestion was held past the hour** in either run, and each moved later the actions that waited for it: 1,310
+  in the automated lab and 855 in the conventional lab. Copper's campaign gave the conventional lab's GP no rows
+  in two years.
+* **The NUTS law holds.** The 81 chains, at 4-77 rows, took a median 1.05-1.07 times the CPU time the law charges
+  (1.02-1.04 in total). The acquisition laws, fitted at 600-2,000 rows, are off at these few rows: SAAS's
+  acquisitions took about 0.2 s each against the law's 0.01-0.02 s, and the default GP's about 0.1 s against 0.5 s.
+  Over a year either way that is under two minutes.
+* **One thing to watch:** the conventional lab's SAASBO made 77 aluminum results in two years. PR 552's run made 115
+  on round 6c's engine. The cost model says about 196, from the conventional lab's stand-in rates (round 6c's
+  pilot's fast arm, until a five-year GP-BO run is kept). Rounds 6d and 6e changed the conventional lab's stock and
+  consumables since, and SAASBO may choose differently from that arm; I haven't traced it. Fewer rows means the cost
+  model overstates this arm's charges rather than understating them.
+* **The other arms' charges.** The automated lab's GP-BO, over a year: aluminum's GP reached 183 rows (the cost
+  model's source run, round 6c's GP-BO, had about 170 by day 365), and its 44 MAP fits, 118 rebuilds and 429
+  acquisitions were charged 0.066 hours, none held. The conventional lab's BOFN, over two years: its largest
+  aluminum node reached 288 rows (the cost model has 270), and its 352 suggestions were charged 0.44 hours, nearly
+  all of it decisions, the longest 10 s. The cost model charges that arm 0.8 hours by two years, so it overstates
+  the conventional networks, as 17.6 expected.
+
+The pilot doesn't cover a five-year run or the automated lab's networks. 17.6's charges for those come from the
+laws, checked here only at small n.
+
+### 17.9 The reference, the checks, the tests and the plans
+
+Everything here ran on this job's EPYC 9V74 under round 6's pin. Round 6f's final twin tree is `619127a`. It differs
+from `71bb2c7`, on which the reference was written, only in one test (below), so the engine is the same.
+
+* **Round 6c's GP reference, re-written** ([`checks/gpcheck_r6c.json`](../out/twin6/checks/gpcheck_r6c.json),
+  `python -m twin.gpcheck6 write-r6c`, commit `8e905f2`, 621 s). Its three short runs have every round 6c switch on,
+  so from round 6f they keep every GP row and wait for their suggestions. Its kernel probe equals tier 1's.
+
+  | Short run | Days | Results (round 6e's reference) | Bookings | GP fits |
+  |---|---|---|---|---|
+  | The conventional lab's BOFN | 290 | 155 (141) | 1,986 (1,876) | 31 (31) |
+  | The conventional lab's pKGFN | 290 | 144 (141) | 1,938 (1,968) | 31 (31) |
+  | The automated lab's BOFN | 270 | 512 (462) | 6,162 (4,806) | 60 (55) |
+
+  Each run changes because each suggestion now takes simulated time, and the automated BOFN also because its nodes
+  pass the old cap within the run.
+* **Both GP checks match**, on `71bb2c7` (commit `8e905f2`) and again on the final tree `619127a` (commit `8ceda91`):
+  * `python -m twin.gpcheck6` ([`gpcheck_check_8ceda91.json`](../out/twin6/checks/gpcheck_check_8ceda91.json),
+    1,261 s; 1,285 s on `71bb2c7`): the kernel probe, the short runs against all three references (round 6's, the
+    Dec 4 switches' and round 6c's), and the day-300 network states. No problems; no versions differ.
+  * `python -m twin.gpcheck6 resume` ([`gpcheck_resume_8ceda91.json`](../out/twin6/checks/gpcheck_resume_8ceda91.json),
+    1,341 s; 1,316 s on `71bb2c7`): all 11 runs, stopped at a checkpoint (days 100-145, or day 301 for the day-300
+    states), saved, loaded in a new process and carried on, give their uninterrupted runs' rows, logs and GP states.
+    Their checkpoints were 0.7-1.9 MB, and 10.8-13.2 MB from day 300.
+
+  Neither check runs a SAAS GP: JAX is outside them (17.10, 17.12).
+* **A suggestion held past the hour** ([`checks/r6f/hold.py`](../out/twin6/checks/r6f/hold.py), [`hold.json`](../out/twin6/checks/r6f/hold.json)).
+  No test or pilot reaches it: the grid's runs get there only late, with GPs of thousands of rows.
+  So the check runs the GP check's short run of the conventional lab's BOFN (290 days) with `think6.charge` patched
+  to charge 20,000 times the law, three times in fresh interpreters. 83 of its 111 charged suggestions were held,
+  the longest 32.9 hours, and no campaign was asked again before its held suggestion was ready. Stopped on day 155
+  with aluminum's 9 actions pending, saved and carried on in a new process, the run gave the uninterrupted run's
+  row, event log and GP state. At 3,000 times, 94 suggestions were held (up to 4.8 hours), but none was still
+  pending at a midnight, where a checkpoint is taken.
+* **The tests.** Round 6's suites and round 6f's, in two processes: `test_round6`, `test_round6b`, `test_like6` and
+  `test_market6` (48 tests), and `test_round6c`, `test_saas6` and `test_think6` (39). On `71bb2c7` 86 passed and one
+  failed: PR 552's `test_policies` still asked for SAASBO's posterior in numpy as the bare `TinySAAS` class, and
+  round 6f's SAASBO uses `TinySAAS` before its switch and `TinyGP` after (17.4). The test now checks both (commit
+  `adf3b41`), the only change from `71bb2c7` to the final tree `619127a`. On `619127a` all 87 pass: the 39 in 482 s,
+  the 48 in 944 s. `test_think6` (8 tests) covers the laws, the ledger and its charges, the cap that
+  froze a GP and `uncap`, SAASBO's switch and its record, the grid's new experiments and where each runs, the cost
+  model, and that each NUTS fit clears JAX's caches. No test reaches a suggestion held past the hour; `hold.py`
+  checks it (above).
+* **The plans** (`slices/cut_r6c.sh`): all 17 cut on `71bb2c7` (commit `29ae139`), and again on the final tree
+  `619127a` (commit `8ceda91`), where each differs only in its tree and commit, and a third time on `619127a` with each
+  ORC plan cut for its `HOURS` (17.10; committed in `c60c4c9`, the plans record commit `54b34a1`).
+  [`checks/r6f/plans_check.py`](../out/twin6/checks/r6f/plans_check.py) checks that each plan is one side of its
+  experiments' split and that every one of their runs is in exactly one plan: 1,324 runs, each plan's tree the branch head's
+  ([`plans_check.json`](../out/twin6/checks/r6f/plans_check.json)). `bench6.job_waves` had refused a plan past 100
+  waves as a run that never ends; the decade networks need 309-394 tasks a job, so it now allows 20,000.
+  [`checks/r6f/budget.md`](../out/twin6/checks/r6f/budget.md) tabulates the plans (17.10).
+
+### 17.10 Where each plan runs, and what ORC needs
+
+Sterling asked for any arm too slow for 6-hour waves to go to BYU's supercomputer. Uncapped, that is every GP arm of
+the automated lab. So `bench6.heavy` splits each experiment:
+
+* **To ORC**, every GP arm of the automated lab (GP-BO, SAASBO, BOFN, pKGFN) and every SAAS arm in either lab.
+* **To Actions**, the heuristic, the funnel, and the conventional lab's GP-BO, BOFN and pKGFN.
+
+The SAAS arms go to ORC even where they are small (the conventional lab's SAASBO is about 11 CPU-hours a run),
+because their draws come from JAX. An ORC plan stays on one CPU family; an Actions run carried across waves may not
+(17.12). `cut_r6c.sh` cuts each experiment's two sides as `<plan>.json` (`--where light`) and `<plan>_orc.json`
+(`--where heavy`, `--hours` the plan's `HOURS`: 19-22, or 23 for the two decade network plans), 17 plans in all. The slices README
+([`slices/README.md`](../out/twin6/slices/README.md#round-6f-every-gp-on-all-its-rows-and-where-each-plan-runs-sterling-2026-12-09))
+has the write-up for ORC, in the form of the decade plans' (15.4), and the steps.
+
+| Plan | Runs | CPU-hours (9V45) | Jobs | Hours a wave or task | Waves or tasks (9V45 / 7763) | Where | `MEM` a task |
+|---|---|---|---|---|---|---|---|
+| [`tier1b.json`](../out/twin6/slices/tier1b.json) | 64 | 76 | 16 | 5.2 | 1 / 1 | Actions | - |
+| [`tier2.json`](../out/twin6/slices/tier2.json) | 352 | 89 | 20 | 5.2 | 1 / 1 | Actions | - |
+| [`tier3.json`](../out/twin6/slices/tier3.json) | 32 | 12 | 8 | 5.2 | 1 / 1 | Actions | - |
+| [`tier4.json`](../out/twin6/slices/tier4.json) | 160 | 66 | 20 | 5.2 | 1 / 1 | Actions | - |
+| [`tier5.json`](../out/twin6/slices/tier5.json) | 64 | 93 | 16 | 5.2 | 1 / 1 | Actions | - |
+| [`decade.json`](../out/twin6/slices/decade.json) | 48 | 179 | 8 | 5.2 | 2 / 3 | Actions | - |
+| [`saas.json`](../out/twin6/slices/saas.json) | 16 | 20 | 4 | 5.2 | 1 / 1 | Actions | - |
+| [`tier1b_orc.json`](../out/twin6/slices/tier1b_orc.json) | 32 | 27,689 | 8 | 19 | 53 / 112 | ORC | 192G |
+| [`tier2_orc.json`](../out/twin6/slices/tier2_orc.json) | 224 | 11,784 | 20 | 22 | 8 / 16 | ORC | 48G |
+| [`tier3_orc.json`](../out/twin6/slices/tier3_orc.json) | 64 | 3,480 | 16 | 22 | 4 / 7 | ORC | 48G |
+| [`tier4_orc.json`](../out/twin6/slices/tier4_orc.json) | 128 | 6,960 | 16 | 22 | 5 / 11 | ORC | 48G |
+| [`tier5_orc.json`](../out/twin6/slices/tier5_orc.json) | 32 | 1,772 | 8 | 22 | 4 / 7 | ORC | 48G |
+| [`saas_orc.json`](../out/twin6/slices/saas_orc.json) | 48 | 3,569 | 6 | 22 | 8 / 17 | ORC | 16G |
+| [`saas_max.json`](../out/twin6/slices/saas_max.json) | 24 | 5,532 | 4 | 21 | 18 / 36 | ORC | 16G |
+| [`saas_bofn.json`](../out/twin6/slices/saas_bofn.json) | 12 | 1,244 | 3 | 22 | 5 / 10 | ORC | 16G |
+| [`decade_pkgfn3.json`](../out/twin6/slices/decade_pkgfn3.json) | 12 | 108,590 | 3 | 23 | 394 / 827 | ORC, not runnable as cut | - |
+| [`decade_bofn3.json`](../out/twin6/slices/decade_bofn3.json) | 12 | 85,253 | 3 | 23 | 309 / 649 | ORC, not runnable as cut | - |
+
+* **Actions: 7 plans, 736 runs, 536 CPU-hours.** Each tier is now one wave; the decade's cheap arms take 2-3.
+* **ORC: 8 plans, 564 runs, about 62,000 CPU-hours**, 81 tasks a wave if all were submitted at once.
+  `tier1b_orc.json` is the longest: 53 tasks of 19 hours a job at the 9V45's speed, 112 at the 7763's.
+* **The two network decade plans** are cut as asked, but can't run as they stand (17.12).
+
+**What an ORC task must hold, late in an uncapped run.** A task runs its job's four runs at once until `HOURS`, then
+lets each finish its simulated day and save. Uncapped, both of those grow with the GPs:
+
+* **The last day.** Late in a five-year run, a day of the automated lab's networks is 1.1 hours of GP work (BOFN) or
+  1.5 (pKGFN) on the reference machine (the cost model's last week), so 2.3-3.2 hours on Zen 3. At two years it is
+  0.15-0.24 hours. SAASBO's chains are up to 0.5 hours each (1 hour at `saas_max`'s 1 h), about one a day.
+* **The save.** [`checks/r6f/ckpt_size.py`](../out/twin6/checks/r6f/ckpt_size.py) grows every node of both campaigns of
+  round 6's day-300 network state to 600, 1,000 and 1,500 rows, then pickles and compresses it as `ckpt6.save` does
+  ([`ckpt_size.json`](../out/twin6/checks/r6f/ckpt_size.json)). A checkpoint holds about 33 bytes for each output's
+  rows squared, 19 after xz. At 1,500 rows that is 1.4 GB, 0.8 GB on disk, and xz takes 221 s on the 9V74. A
+  five-year automated network run's is about 11 GB (6 GB on disk), and xz takes about 30 minutes on the 9V74 and an
+  hour on Zen 3. A two-year run's is about 1 GB.
+* **Memory.** The live run holds about 39 bytes per output-row squared plus 0.6 GB. Its decisions peak at about 78
+  (17.2). Its save peaks at about 105, because `ckpt6.save` builds the whole pickle in memory and copies it once. That
+  is about 6 GB a run at two years and 36 GB at five, and the four runs of a task save together.
+
+So each ORC plan is cut for the `HOURS` its submit line sets, below `TIME=24:00:00` by the GP check, the loads, the
+last day and the save:
+
+| Plan | `HOURS` | `MEM` a task | Why |
+|---|---|---|---|
+| `tier1b_orc.json` | 19 | 192G | five-year networks: a last day of up to 3.2 hours and an hour's save on Zen 3; four saves of about 36 GB |
+| `tier2_orc.json` ... `tier5_orc.json` | 22 | 48G | two-year networks: four saves of about 6 GB |
+| `saas_orc.json`, `saas_bofn.json` | 22 | 16G | chains of up to 0.5 hours; one GP a campaign, under 1 GB a run |
+| `saas_max.json` | 21 | 16G | chains of up to an hour at its 1 h threshold |
+
+orc.sh's own default (`TIME` less an hour) would end `tier1b_orc.json`'s late tasks mid-save, losing the task each
+time. `tier1b_orc.json`'s 32 checkpoints come to about 200 GB on disk by its last task. Whether m12's nodes have 192 GB
+free for a task is for `sinfo -p m12 -o '%P %m'` to say; nothing here measured ORC.
+
+**The environment:** `out/twin6/requirements.txt` now pins JAX 0.9.2, jaxlib 0.9.2 and NumPyro 0.22.0 (and their
+three small dependencies). Neither the workflow nor `orc.sh setup twin` would have installed them before, and
+SAASBO's runs would have failed at their first chain. Both install the file, so re-run `setup twin` on ORC.
+
+### 17.11 To run
+
+**On Actions**, from the workflow on `main`, with the branch's final tree (`619127a`, the plans' `twin_tree`). The
+workflow's concurrency group is the branch and `jobs`. A pending run with the same group is cancelled when a third
+arrives, so give plans that run side by side different `jobs` lists, and keep them to the 20 jobs a wave can run.
+Tier 1b and the SAAS comparison's GP-BO first (16 + 4 jobs, one wave each):
+
+```bash
+gh workflow run twin-slices.yml --repo vertical-cloud-lab/byu-vcl --ref main \
+  -f branch=claude/twin-round6 -f plan=out/twin6/slices/tier1b.json -f jobs=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16
+gh workflow run twin-slices.yml --repo vertical-cloud-lab/byu-vcl --ref main \
+  -f branch=claude/twin-round6 -f plan=out/twin6/slices/saas.json -f jobs=1,2,3,4
+```
+
+then, as those finish:
+
+```bash
+gh workflow run twin-slices.yml --repo vertical-cloud-lab/byu-vcl --ref main \
+  -f branch=claude/twin-round6 -f plan=out/twin6/slices/decade.json -f jobs=1,2,3,4,5,6,7,8
+gh workflow run twin-slices.yml --repo vertical-cloud-lab/byu-vcl --ref main \
+  -f branch=claude/twin-round6 -f plan=out/twin6/slices/tier3.json -f jobs=8,7,6,5,4,3,2,1
+```
+
+and the remaining tiers one at a time (`-f plan=out/twin6/slices/tier2.json -f jobs=1,...,20`, `tier4.json` with
+`jobs=1,...,20`, `tier5.json` with `jobs=1,...,16`). Each next wave of a plan is the same command with
+`-f resume_run_id=<the previous wave's run id>`, until `out/twin6/slices/<plan>/status.md` lists nothing. Then
+`python -m twin.bench6 fold`.
+
+**On ORC**, from an ORC session (Sterling's; the slices README has the details):
+
+```bash
+ORC=~/byu-vcl/hpc/byu_rc/orc.sh
+bash $ORC setup twin
+CONSTRAINT=zen3 MEM=192G HOURS=19 bash $ORC submit twin out/twin6/slices/tier1b_orc.json
+for t in 2 3 4 5; do CONSTRAINT=zen3 MEM=48G HOURS=22 bash $ORC submit twin out/twin6/slices/tier${t}_orc.json; done
+CONSTRAINT=zen3 HOURS=22 bash $ORC submit twin out/twin6/slices/saas_orc.json
+CONSTRAINT=zen3 HOURS=21 bash $ORC submit twin out/twin6/slices/saas_max.json
+CONSTRAINT=zen3 HOURS=22 bash $ORC submit twin out/twin6/slices/saas_bofn.json
+```
+
+then one cron line a plan with the same settings (e.g. `17 */3 * * * bash -lc 'CONSTRAINT=zen3 MEM=192G HOURS=19 bash
+~/byu-vcl/hpc/byu_rc/orc.sh submit twin out/twin6/slices/tier1b_orc.json' >> ~/vcl_hpc/logs/cron.log 2>&1`), and
+`fetch` as each finishes. Every submit and cron line sets its plan's `HOURS` (17.10): orc.sh's default, `TIME` less
+an hour, would end the late five-year network tasks mid-save. Not `decade_pkgfn3.json` or `decade_bofn3.json` until
+Sterling decides (17.12). Submit every ORC plan before anything in `twin/` changes: `submit`'s first call refuses
+unless the branch head's `twin/` is the plan's tree.
+
+### 17.12 Left for later, and what Sterling decides
+
+**Decisions for Sterling.**
+
+1. **The automated lab's networks, uncapped.** As cut they are most of the bill:
+   * `tier1b_orc.json`: 27,700 CPU-hours, 53 tasks of 19 hours a job at the 9V45's speed (about 6 weeks back to back)
+     and 112 at the 7763's;
+   * tiers 2-5's automated BOFN and pKGFN: 24,000 more, two-year runs of 39-68 CPU-hours each;
+   * memory: about 25 GB a five-year run, 36 GB while it saves, and a 6 GB checkpoint that takes an hour to save on
+     Zen 3 (17.10).
+
+   In the simulated lab, a five-year network run waits 700-1,000 hours for its suggestions. That is the cost Sterling
+   asked the slow models to pay, and the rows will show it. Four ways to bring the CPU down, none built:
+   * **(a) Run as cut** on ORC. About 62,000 CPU-hours in all, and weeks of tasks.
+   * **(b) A suggestion-time switch for every GP, like SAASBO's.** Past a threshold, a node fits on a fixed number of
+     rows: the newest half and a random half of the rest, drawn afresh at each refit. Unlike the old cap, it keeps
+     learning from each new result, at a bounded cost (about round 6e's capped estimate, 20-25 hours a five-year
+     network run). It is a switch of the same kind as `uncap`, and its threshold needs the same argument as SAASBO's.
+   * **(c) Sparse GPs for the large nodes** (inducing points, as gpytorch's SGPR, at 500-1,000 of them). Every row is
+     used, at about n m² instead of n³, but it changes the networks' model and needs its own validation against the
+     exact GP.
+   * **(d) A shorter horizon for the automated lab's networks** than the grid's five years, which the comparison of
+     the labs at five years would lose.
+2. **The two network decade plans** are not runnable as cut: about 85,000 and 109,000 CPU-hours, 309-394 tasks of 23
+   hours a job, and about 100 GB a run by year ten. They need (b) or (c), or to be dropped, before anything is
+   submitted.
+3. **SAASBO's threshold**, 0.5 hours a suggestion (17.4), with `saas_max` at 0.25 and 1 hour. The proposal ties it to
+   the atomizer's run, the lab's bottleneck. A threshold as a fraction of each lab's own cycle would let the
+   conventional lab keep its SAAS GP longer, but it would no longer be one policy in both labs.
+4. **BOFN-SAAS in the automated lab**: not cut (17.5). `saas_bofn` has the conventional lab only.
+
+**Left for later.**
+
+* **Dispatching and submitting** (17.11): nothing was.
+* **JAX across CPUs.** The GP check covers torch's GPs, not JAX's NUTS, so every SAAS arm runs on ORC with one
+  `CONSTRAINT`. Whether a SAASBO row is the same on a 7763, a 9V45 and a 9V74 isn't known. XLA compiles for the
+  host's instruction set, so it may not be. A SAAS run in the GP check, or an XLA flag that caps the instruction set
+  like round 6's pin, would settle it.
+* **The laws below 600 rows** are extrapolations. The network law is the automated lab's day-300 decision, so the
+  conventional lab's charges are likely overstated, by hours over five years (17.6). A pilot of the conventional
+  networks with `think` on and off would show how much.
+* **Checkpoints of uncapped runs** are measured to 1,500 rows a node (17.10) and extrapolated past that. `ckpt6.save`
+  builds the whole pickle in memory before compressing it, so a save's peak is about 105 bytes per output-row squared
+  against the live run's 39. A save that streams the pickle into xz would bring the peak down near the live run's,
+  and `tier1b_orc.json`'s `MEM` from 192G to about 128G. It is an engine change (`twin/`), so it isn't made here.
+  The first ORC tasks will say how big the checkpoints really get (`ls -l` in a job's `out/twin6/checkpoints/`).
+* **A held suggestion** (past the hour) is checked by `checks/r6f/hold.py` (17.9), not by a test; a test would change
+  the tree.
+* **The consumables' rates** for GP-BO, SAASBO and BOFN-SAAS are the fallback, until their runs exist (16.7, 16.8).
+* **`like6` and `tables6` for round 6c's rows** will need the `r6f` columns: each run's hours charged, held calls and
+  SAAS switches.
+* The rest of 16.8 stands.
+
+Nothing in `twin/` may change before a plan's last wave, or its last ORC task, or that plan has to be re-cut (14.11).
