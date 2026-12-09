@@ -1,0 +1,400 @@
+setrlimit() failed with error 22 (Invalid argument)
+- Max per-process value allowed is 0 (we wanted infinity).
+Using musl
+Opening shared memory
+Existing instance is the same age or newer
+- Existing per-process limit (soft=131072, hard=131072) is enough for us (need only 131072)
+Increasing per-process limit of core file size to infinity.
+LogInit: Running DelayedAutoRegister Phase StartOfEnginePreInit
+LogInit: Display: Running engine for game: Lpbf
+LogCore: UTS: Unreal Trace Server launched successfully
+LogTrace: Initializing trace...
+LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+LogCore: No trace connection. Tracing to in-memory cache.
+LogTrace: Display: Control listening on port 38962
+LogTrace: Finished trace initialization.
+LogCsvProfiler: Display: Metadata set : platform="Linux"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58902052"
+LogCsvProfiler: Display: Metadata set : engineversion="5.8.4-58902052+++UE5+Release-5.8"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.4"
+LogCsvProfiler: Display: Metadata set : os="Red Hat Enterprise Linux 9.8 (Plow) 5.14.0-687.67.1.el9_8.x86_64"
+LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|INTEL(R) XEON(R) PLATINUM 8562Y+"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" ~/vcl_hpc/lpbf_work/lpbf/project/Lpbf.uproject /Game/Lpbf/video1_intro/L_video1_intro -game -MoviePipelineConfig=/Game/Lpbf/video1_intro/Q_video1_intro.Q_video1_intro -windowed -resx=1920 -resy=1080 -NoLoadingScreen -notexturestreaming -log -RenderOffscreen -unattended -nosplash -nosound -nopause -stdout -FullStdOutLogOutput""
+LogCsvProfiler: Display: Metadata set : loginid="<loginid>"
+LogCsvProfiler: Display: Metadata set : llm="0"
+Failed to find game directory: ~/vcl_hpc/lpbf_work/ue/UnrealEngine/Lpbf/Binaries
+LogModuleManager: InternalLoadLibrary: 'StorageServerClient' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-StorageServerClient.so')
+LogModuleManager: InternalLoadLibrary: 'CookOnTheFly' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-CookOnTheFly.so')
+LogModuleManager: InternalLoadLibrary: 'StreamingFile' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-StreamingFile.so')
+LogModuleManager: InternalLoadLibrary: 'NetworkFile' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-NetworkFile.so')
+LogModuleManager: InternalLoadLibrary: 'PakFile' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-PakFile.so')
+LogModuleManager: InternalLoadLibrary: 'RSA' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-RSA.so')
+LogModuleManager: InternalLoadLibrary: 'SandboxFile' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-SandboxFile.so')
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogInit: Running DelayedAutoRegister Phase FileSystemReady
+LogInit: Running DelayedAutoRegister Phase TaskGraphSystemReady
+LogStats: Stats thread started at 0.266256
+LogInit: Running DelayedAutoRegister Phase StatSystemReady
+LogModuleManager: InternalLoadLibrary: 'CoreUObject' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-CoreUObject.so')
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogModuleManager: InternalLoadLibrary: 'Engine' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-Engine.so')
+LogModuleManager: InternalLoadLibrary: 'UniversalObjectLocator' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-UniversalObjectLocator.so')
+LogModuleManager: InternalLoadLibrary: 'Renderer' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-Renderer.so')
+LogModuleManager: InternalLoadLibrary: 'AnimGraphRuntime' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-AnimGraphRuntime.so')
+LogModuleManager: InternalLoadLibrary: 'OpenGLDrv' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-OpenGLDrv.so')
+LogModuleManager: InternalLoadLibrary: 'SlateRHIRenderer' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-SlateRHIRenderer.so')
+LogModuleManager: InternalLoadLibrary: 'Landscape' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-Landscape.so')
+LogModuleManager: InternalLoadLibrary: 'RHICore' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-RHICore.so')
+LogModuleManager: InternalLoadLibrary: 'RenderCore' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-RenderCore.so')
+LogModuleManager: InternalLoadLibrary: 'TextureCompressor' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-TextureCompressor.so')
+LogModuleManager: InternalLoadLibrary: 'OpenColorIOWrapper' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-OpenColorIOWrapper.so')
+LogModuleManager: InternalLoadLibrary: 'Virtualization' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-Virtualization.so')
+LogModuleManager: InternalLoadLibrary: 'MessageLog' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-MessageLog.so')
+LogModuleManager: InternalLoadLibrary: 'AudioEditor' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-AudioEditor.so')
+LogModuleManager: InternalLoadLibrary: 'PropertyEditor' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-PropertyEditor.so')
+LogModuleManager: InternalLoadLibrary: 'AudioExtensions' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-AudioExtensions.so')
+LogModuleManager: InternalLoadLibrary: 'SignalProcessing' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-SignalProcessing.so')
+LogModuleManager: InternalLoadLibrary: 'AudioMixerCore' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-AudioMixerCore.so')
+LogModuleManager: InternalLoadLibrary: 'AnimationModifiers' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-AnimationModifiers.so')
+LogICUInternationalization: ICU TimeZone Detection - Raw Offset: -7:00, Platform Override: ''
+LogInit: Session CrashGUID >====================================================
+         Session CrashGUID >   UECC-Linux-01A258D7C86E77BEB17291614600B56A
+         Session CrashGUID >====================================================
+LogConfig: No local boot hotfix file found at: [../../../../../lpbf/project/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Running DelayedAutoRegister Phase IniSystemReady
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogModuleManager: InternalLoadLibrary: 'TelemetryUtils' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-TelemetryUtils.so')
+LogPluginManager: Looking for build plugins target receipt
+LogPluginManager: Unable to find target receipt in path: ../../../../../lpbf/project/Binaries/Linux/*.target
+LogPluginManager: Found matching target receipt: ../../../Engine/Binaries/Linux/UnrealEditor.target
+LogPluginManager: Looking for enabled plugins target receipt
+LogPluginManager: Unable to find target receipt in path: ../../../../../lpbf/project/Binaries/Linux/*.target
+LogPluginManager: Found matching target receipt: ../../../Engine/Binaries/Linux/UnrealEditor.target
+LogConfig: Display: Loading Android ini files took 0.97 seconds
+LogConfig: Display: Loading IOS ini files took 1.24 seconds
+LogConfig: Display: Loading VulkanPC ini files took 1.84 seconds
+LogConfig: Display: Loading Linux ini files took 1.87 seconds
+LogConfig: Display: Loading Unix ini files took 1.97 seconds
+LogConfig: Display: Loading Windows ini files took 2.89 seconds
+LogConfig: Display: Loading Mac ini files took 3.01 seconds
+LogConfig: Display: Loading TVOS ini files took 3.32 seconds
+LogConfig: Display: Loading VisionOS ini files took 3.58 seconds
+LogConfig: Display: Loading LinuxArm64 ini files took 3.88 seconds
+LogPluginManager: Mounting Engine plugin AudioInsightsRuntime
+LogPluginManager: Mounting Engine plugin AudioInsights
+LogPluginManager: Mounting Engine plugin AudioModulationInsights
+LogPluginManager: Mounting Engine plugin BaseMaterial
+LogPluginManager: Mounting Engine plugin ChaosCloth
+LogPluginManager: Mounting Engine plugin ChaosClothAsset
+LogPluginManager: Mounting Engine plugin ChaosInsights
+LogPluginManager: Mounting Engine plugin ChaosVD
+LogPluginManager: Mounting Engine plugin CmdLinkServer
+LogPluginManager: Mounting Engine plugin DerivedDataBuildController
+LogPluginManager: Mounting Engine plugin Dataflow
+LogPluginManager: Mounting Engine plugin EnhancedInput
+LogPluginManager: Mounting Engine plugin MassInsights
+LogPluginManager: Mounting Engine plugin IoStoreInsights
+LogPluginManager: Mounting Engine plugin MeshPainting
+LogPluginManager: Mounting Engine plugin Mutable
+LogPluginManager: Mounting Engine plugin RenderGraphInsights
+LogPluginManager: Mounting Engine plugin RenderTraceInsights
+LogPluginManager: Mounting Engine plugin PCG
+LogPluginManager: Mounting Engine plugin TraceUtilities
+LogPluginManager: Mounting Engine plugin UbaController
+LogPluginManager: Mounting Engine plugin WorldMetrics
+LogPluginManager: Mounting Engine plugin XGEController
+LogPluginManager: Mounting Engine plugin AISupport
+LogPluginManager: Mounting Engine plugin EnvironmentQueryEditor
+LogPluginManager: Mounting Engine plugin AnimationData
+LogPluginManager: Mounting Engine plugin AnimationModifierLibrary
+LogPluginManager: Mounting Engine plugin ACLPlugin
+LogPluginManager: Mounting Engine plugin AlembicImporter
+LogPluginManager: Mounting Engine plugin AnimatorKit
+LogPluginManager: Mounting Engine plugin EaseCurveTool
+LogPluginManager: Mounting Engine plugin ControlRig
+LogPluginManager: Mounting Engine plugin ControlRigSpline
+LogPluginManager: Mounting Engine plugin DeformerGraph
+LogPluginManager: Mounting Engine plugin ControlRigModules
+LogPluginManager: Mounting Engine plugin GameplayInsights
+LogPluginManager: Mounting Engine plugin BlendSpaceMotionAnalysis
+LogPluginManager: Mounting Engine plugin IKRig
+LogPluginManager: Mounting Engine plugin RigLogic
+LogPluginManager: Mounting Engine plugin SkeletalMeshModelingTools
+LogPluginManager: Mounting Engine plugin PhysicsControl
+LogPluginManager: Mounting Engine plugin TweeningUtils
+LogPluginManager: Mounting Engine plugin AdvancedRenamer
+LogPluginManager: Mounting Engine plugin BackChannel
+LogPluginManager: Mounting Engine plugin AutomationUtils
+LogPluginManager: Mounting Engine plugin ChaosCaching
+LogPluginManager: Mounting Engine plugin Buoyancy
+LogPluginManager: Mounting Engine plugin ChaosEditor
+LogPluginManager: Mounting Engine plugin ChaosNiagara
+LogPluginManager: Mounting Engine plugin CharacterAI
+LogPluginManager: Mounting Engine plugin ChaosSolverPlugin
+LogPluginManager: Mounting Engine plugin ChaosUserDataPT
+LogPluginManager: Mounting Engine plugin ControlRigPhysics
+LogPluginManager: Mounting Engine plugin EditorDataStorage
+LogPluginManager: Mounting Engine plugin EditorDataStorageFeatures
+LogPluginManager: Mounting Engine plugin EditorTelemetry
+LogPluginManager: Mounting Engine plugin EditorTRSGizmo
+LogPluginManager: Mounting Engine plugin EditorPerformance
+LogPluginManager: Mounting Engine plugin Fracture
+LogPluginManager: Mounting Engine plugin FullBodyIK
+LogPluginManager: Mounting Engine plugin GeometryFlow
+LogPluginManager: Mounting Engine plugin HttpInsights
+LogPluginManager: Mounting Engine plugin GeometryCollectionPlugin
+LogPluginManager: Mounting Engine plugin GizmoFramework
+LogPluginManager: Mounting Engine plugin GlobalConfigurationData
+LogPluginManager: Mounting Engine plugin GeometryDataflow
+LogPluginManager: Mounting Engine plugin LevelSequenceNavigatorBridge
+LogPluginManager: Mounting Engine plugin LowLevelNetTrace
+LogPluginManager: Mounting Engine plugin LocalizableMessage
+LogPluginManager: Mounting Engine plugin Landmass
+LogPluginManager: Mounting Engine plugin MeshModelingToolsetExp
+LogPluginManager: Mounting Engine plugin MutableAssetUserData
+LogPluginManager: Mounting Engine plugin NFORDenoise
+LogPluginManager: Mounting Engine plugin PlanarCut
+LogPluginManager: Mounting Engine plugin PlatformCrypto
+LogPluginManager: Mounting Engine plugin PythonScriptPlugin
+LogPluginManager: Mounting Engine plugin RuntimeTelemetry
+LogPluginManager: Mounting Engine plugin SequenceNavigator
+LogPluginManager: Mounting Engine plugin SkeletalReduction
+LogPluginManager: Mounting Engine plugin ToolPresets
+LogPluginManager: Mounting Engine plugin Water
+LogPluginManager: Mounting Engine plugin NNEDenoiser
+LogPluginManager: Mounting Engine plugin NNERuntimeORT
+LogPluginManager: Mounting Engine plugin InterchangeTests
+LogPluginManager: Mounting Engine plugin GameplayCameras
+LogPluginManager: Mounting Engine plugin EngineCameras
+LogPluginManager: Mounting Engine plugin CameraShakePreviewer
+LogPluginManager: Mounting Engine plugin DatasmithContent
+LogPluginManager: Mounting Engine plugin GLTFExporter
+LogPluginManager: Mounting Engine plugin VariantManagerContent
+LogPluginManager: Mounting Engine plugin VariantManager
+LogPluginManager: Mounting Engine plugin TcpMessaging
+LogPluginManager: Mounting Engine plugin UdpMessaging
+LogPluginManager: Mounting Engine plugin ActorLayerUtilities
+LogPluginManager: Mounting Engine plugin AndroidDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin AndroidFileServer
+LogPluginManager: Mounting Engine plugin AppleMoviePlayer
+LogPluginManager: Mounting Engine plugin AndroidPermission
+LogPluginManager: Mounting Engine plugin AndroidMoviePlayer
+LogPluginManager: Mounting Engine plugin AppleImageUtils
+LogPluginManager: Mounting Engine plugin ArchVisCharacter
+LogPluginManager: Mounting Engine plugin AssetTags
+LogPluginManager: Mounting Engine plugin AudioWidgets
+LogPluginManager: Mounting Engine plugin AudioSynesthesia
+LogPluginManager: Mounting Engine plugin AudioCapture
+LogPluginManager: Mounting Engine plugin ChunkDownloader
+LogPluginManager: Mounting Engine plugin CableComponent
+LogPluginManager: Mounting Engine plugin CustomMeshComponent
+LogPluginManager: Mounting Engine plugin ComputeFramework
+LogPluginManager: Mounting Engine plugin ExampleDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin GooglePAD
+LogPluginManager: Mounting Engine plugin GoogleCloudMessaging
+LogPluginManager: Mounting Engine plugin GeometryCache
+LogPluginManager: Mounting Engine plugin GeometryProcessing
+LogPluginManager: Mounting Engine plugin GeometryScripting
+LogPluginManager: Mounting Engine plugin HairStrands
+LogPluginManager: Mounting Engine plugin InputDebugging
+LogPluginManager: Mounting Engine plugin IOSDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin LocationServicesBPLibrary
+LogPluginManager: Mounting Engine plugin LinuxDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin ModelViewViewModel
+LogPluginManager: Mounting Engine plugin MsQuic
+LogPluginManager: Mounting Engine plugin MobilePatchingUtils
+LogPluginManager: Mounting Engine plugin MeshModelingToolset
+LogPluginManager: Mounting Engine plugin PropertyBindingUtils
+LogPluginManager: Mounting Engine plugin ProceduralMeshComponent
+LogPluginManager: Mounting Engine plugin ResonanceAudio
+LogPluginManager: Mounting Engine plugin RigVM
+LogPluginManager: Mounting Engine plugin SoundFields
+LogPluginManager: Mounting Engine plugin SkeletalMerging
+LogPluginManager: Mounting Engine plugin StateTree
+LogPluginManager: Mounting Engine plugin WaveTable
+LogPluginManager: Mounting Engine plugin Synthesis
+LogPluginManager: Mounting Engine plugin WebMMoviePlayer
+LogPluginManager: Mounting Engine plugin WindowsDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin WindowsMoviePlayer
+LogPluginManager: Mounting Engine plugin LauncherChunkInstaller
+LogPluginManager: Mounting Engine plugin OodleNetwork
+LogPluginManager: Mounting Engine plugin Metasound
+LogUnixPlatformFile: FUnixFileMapper::MapCaseInsensitiveFile: Lookup:~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Runtime/Metasound/Config/DefaultMetasound.ini Found:~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Runtime/Metasound/Config/DefaultMetaSound.ini
+
+LogUnixPlatformFile: FUnixFileMapper::OpenCaseInsensitiveRead: '~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Runtime/Metasound/Config/DefaultMetasound.ini' to '~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Runtime/Metasound/Config/DefaultMetaSound.ini'
+LogPluginManager: Mounting Engine plugin SignificanceManager
+LogPluginManager: Mounting Engine plugin PropertyAccessEditor
+LogPluginManager: Mounting Engine plugin Takes
+LogPluginManager: Mounting Engine plugin EOSShared
+LogPluginManager: Mounting Engine plugin OnlineBase
+LogPluginManager: Mounting Engine plugin OnlineServices
+LogPluginManager: Mounting Engine plugin OnlineSubsystem
+LogPluginManager: Mounting Engine plugin OnlineSubsystemNull
+LogPluginManager: Mounting Engine plugin OnlineSubsystemUtils
+LogPluginManager: Mounting Engine plugin AutomatedPerfTestTools
+LogPluginManager: Mounting Engine plugin MetaHumanSDK
+LogPluginManager: Mounting Engine plugin InterchangeAssets
+LogPluginManager: Mounting Engine plugin InterchangeEditor
+LogPluginManager: Mounting Engine plugin CompositeCore
+LogPluginManager: Mounting Engine plugin OpenColorIO
+LogPluginManager: Mounting Engine plugin Cascade
+LogPluginManager: Mounting Engine plugin Niagara
+LogPluginManager: Mounting Engine plugin ActorSequence
+LogPluginManager: Mounting Engine plugin NiagaraSimCaching
+LogPluginManager: Mounting Engine plugin LevelSequenceEditor
+LogPluginManager: Mounting Engine plugin MovieRenderPipeline
+LogPluginManager: Mounting Engine plugin SequenceValidator
+LogPluginManager: Mounting Engine plugin SequencerScripting
+LogPluginManager: Mounting Engine plugin Interchange
+LogPluginManager: Mounting Engine plugin TemplateSequence
+LogPluginManager: Mounting Engine plugin AndroidMedia
+LogPluginManager: Mounting Engine plugin AvfMedia
+LogPluginManager: Mounting Engine plugin ImgMedia
+LogPluginManager: Mounting Engine plugin MediaCompositing
+LogPluginManager: Mounting Engine plugin MP4Utilities
+LogPluginManager: Mounting Engine plugin MediaPlate
+LogPluginManager: Mounting Engine plugin MediaPlayerEditor
+LogPluginManager: Mounting Engine plugin TmvMedia
+LogPluginManager: Mounting Engine plugin WmfMedia
+LogPluginManager: Mounting Engine plugin CodeLiteSourceCodeAccess
+LogPluginManager: Mounting Engine plugin WebMMedia
+LogPluginManager: Mounting Engine plugin CLionSourceCodeAccess
+LogPluginManager: Mounting Engine plugin AnimationSharing
+LogPluginManager: Mounting Engine plugin DumpGPUServices
+LogPluginManager: Mounting Engine plugin GitSourceControl
+LogPluginManager: Mounting Engine plugin KDevelopSourceCodeAccess
+LogPluginManager: Mounting Engine plugin GPUReshape
+LogPluginManager: Mounting Engine plugin NamingTokens
+LogPluginManager: Mounting Engine plugin N10XSourceCodeAccess
+LogPluginManager: Mounting Engine plugin NullSourceCodeAccess
+LogPluginManager: Mounting Engine plugin PerforceSourceControl
+LogPluginManager: Mounting Engine plugin PixWinPlugin
+LogPluginManager: Mounting Engine plugin PluginUtils
+LogPluginManager: Mounting Engine plugin PlasticSourceControl
+LogPluginManager: Mounting Engine plugin ProjectLauncher
+LogPluginManager: Mounting Engine plugin PropertyAccessNode
+LogPluginManager: Mounting Engine plugin RenderDocPlugin
+LogPluginManager: Mounting Engine plugin RiderSourceCodeAccess
+LogPluginManager: Mounting Engine plugin SubversionSourceControl
+LogPluginManager: Mounting Engine plugin VisualStudioCodeSourceCodeAccess
+LogPluginManager: Mounting Engine plugin UObjectPlugin
+LogPluginManager: Mounting Engine plugin XCodeSourceCodeAccess
+LogPluginManager: Mounting Engine plugin AssetManagerEditor
+LogPluginManager: Mounting Engine plugin BlueprintHeaderView
+LogPluginManager: Mounting Engine plugin ChangelistReview
+LogPluginManager: Mounting Engine plugin BlueprintMaterialTextureNodes
+LogPluginManager: Mounting Engine plugin ColorGrading
+LogPluginManager: Mounting Engine plugin CryptoKeys
+LogPluginManager: Mounting Engine plugin NiagaraInsights
+LogPluginManager: Mounting Engine plugin CurveEditorTools
+LogPluginManager: Mounting Engine plugin EditorDebugTools
+LogPluginManager: Mounting Engine plugin EditorScriptingUtilities
+LogPluginManager: Mounting Engine plugin NiagaraPreviewContent
+LogPluginManager: Mounting Engine plugin GeometryMode
+LogPluginManager: Mounting Engine plugin GameplayTagsEditor
+LogPluginManager: Mounting Engine plugin MacGraphicsSwitching
+LogPluginManager: Mounting Engine plugin MeshLODToolset
+LogPluginManager: Mounting Engine plugin MaterialAnalyzer
+LogPluginManager: Mounting Engine plugin MobileLauncherProfileWizard
+LogPluginManager: Mounting Engine plugin ModelingToolsEditorMode
+LogPluginManager: Mounting Engine plugin PluginBrowser
+LogPluginManager: Mounting Engine plugin ProxyLODPlugin
+LogPluginManager: Mounting Engine plugin ConsoleVariables
+LogPluginManager: Mounting Engine plugin EngineAssetDefinitions
+LogPluginManager: Mounting Engine plugin SequencerAnimTools
+LogPluginManager: Mounting Engine plugin FacialAnimation
+LogPluginManager: Mounting Engine plugin SpeedTreeImporter
+LogPluginManager: Mounting Engine plugin UVEditor
+LogPluginManager: Mounting Engine plugin StylusInput
+LogPluginManager: Mounting Engine plugin VisualStudioSourceCodeAccess
+LogPluginManager: Mounting Engine plugin DataValidation
+LogPluginManager: Mounting Engine plugin WorldPartitionHLODUtilities
+LogPluginManager: Mounting Engine plugin Paper2D
+LogPluginManager: Mounting Engine plugin MaterialAssetWizard
+LogPluginManager: Mounting Engine plugin UMGWidgetPreview
+LogPluginManager: Mounting Engine plugin OnlineSubsystemGooglePlay
+LogPluginManager: Mounting Engine plugin Scribble
+LogPluginManager: Mounting Engine plugin PortableObjectFileDataSource
+LogPluginManager: Mounting Engine plugin LightMixer
+LogPluginManager: Mounting Engine plugin BaseCharacterFXEditor
+LogPluginManager: Mounting Engine plugin ObjectMixer
+LogPluginManager: Mounting Engine plugin SQLiteCore
+LogPluginManager: Mounting Engine plugin FileSandbox
+LogPluginManager: Mounting Engine plugin ContentBrowserAssetDataSource
+LogPluginManager: Mounting Engine plugin ContentBrowserFileDataSource
+LogPluginManager: Mounting Engine plugin ContentBrowserClassDataSource
+LogPluginManager: Mounting Engine plugin InterchangeAxfAssets
+LogUnixPlatformFile: FUnixFileMapper::MapCaseInsensitiveFile: Lookup:~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/InterchangeAxF/Assets/Config/DefaultInterchangeAxfAssets.ini Found:~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/InterchangeAxF/Assets/Config/DefaultInterchangeAxFAssets.ini
+
+LogUnixPlatformFile: FUnixFileMapper::OpenCaseInsensitiveRead: '~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/InterchangeAxF/Assets/Config/DefaultInterchangeAxfAssets.ini' to '~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/InterchangeAxF/Assets/Config/DefaultInterchangeAxFAssets.ini'
+LogPluginManager: Mounting Engine plugin XInputDevice
+LogPluginManager: Mounting Engine plugin OnlineSubsystemIOS
+LogPluginManager: Mounting Engine plugin ConcertMain
+LogPluginManager: Mounting Engine plugin ConcertSharedSlate
+LogPluginManager: Mounting Engine plugin ConcertSyncClient
+LogPluginManager: Mounting Engine plugin ConcertSyncCore
+LogModuleManager: InternalLoadLibrary: 'PlatformCrypto' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/PlatformCrypto/Binaries/Linux/libUnrealEditor-PlatformCrypto.so')
+LogModuleManager: InternalLoadLibrary: 'PlatformCryptoTypes' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/PlatformCrypto/Binaries/Linux/libUnrealEditor-PlatformCryptoTypes.so')
+LogModuleManager: InternalLoadLibrary: 'PlatformCryptoContext' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/PlatformCrypto/Binaries/Linux/libUnrealEditor-PlatformCryptoContext.so')
+LogModuleManager: InternalLoadLibrary: 'PythonScriptPluginPreload' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/PythonScriptPlugin/Binaries/Linux/libUnrealEditor-PythonScriptPluginPreload.so')
+LogModuleManager: InternalLoadLibrary: 'PerforceSourceControl' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Developer/PerforceSourceControl/Binaries/Linux/libUnrealEditor-PerforceSourceControl.so')
+LogModuleManager: InternalLoadLibrary: 'SourceControl' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-SourceControl.so')
+SourceControl: Revision control is disabled
+SourceControl: Revision control is disabled
+LogModuleManager: InternalLoadLibrary: 'PlasticSourceControl' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Developer/PlasticSourceControl/Binaries/Linux/libUnrealEditor-PlasticSourceControl.so')
+SourceControl: Revision control is disabled
+LogInit: Running DelayedAutoRegister Phase EarliestPossiblePluginsLoaded
+LogModuleManager: InternalLoadLibrary: 'ChaosCloth' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/ChaosCloth/Binaries/Linux/libUnrealEditor-ChaosCloth.so')
+LogModuleManager: InternalLoadLibrary: 'PCGCompute' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/PCG/Binaries/Linux/libUnrealEditor-PCGCompute.so')
+LogModuleManager: InternalLoadLibrary: 'AISupportModule' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/AI/AISupport/Binaries/Linux/libUnrealEditor-AISupportModule.so')
+LogModuleManager: InternalLoadLibrary: 'ACLPlugin' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Animation/ACLPlugin/Binaries/Linux/libUnrealEditor-ACLPlugin.so')
+LogModuleManager: InternalLoadLibrary: 'OptimusSettings' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Animation/DeformerGraph/Binaries/Linux/libUnrealEditor-OptimusSettings.so')
+LogModuleManager: InternalLoadLibrary: 'Buoyancy' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/Buoyancy/Binaries/Linux/libUnrealEditor-Buoyancy.so')
+LogModuleManager: InternalLoadLibrary: 'NFORDenoise' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/NFORDenoise/Binaries/Linux/libUnrealEditor-NFORDenoise.so')
+LogNFORDenoise: NFORDenoise function starting up
+LogModuleManager: InternalLoadLibrary: 'RuntimeTelemetry' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/RuntimeTelemetry/Binaries/Linux/libUnrealEditor-RuntimeTelemetry.so')
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogModuleManager: InternalLoadLibrary: 'Analytics' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-Analytics.so')
+LogStudioTelemetry: Started StudioTelemetry Session
+LogModuleManager: InternalLoadLibrary: 'Water' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Experimental/Water/Binaries/Linux/libUnrealEditor-Water.so')
+LogModuleManager: InternalLoadLibrary: 'NNEDenoiserShaders' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/NNE/NNEDenoiser/Binaries/Linux/libUnrealEditor-NNEDenoiserShaders.so')
+LogModuleManager: InternalLoadLibrary: 'DatasmithContent' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Enterprise/DatasmithContent/Binaries/Linux/libUnrealEditor-DatasmithContent.so')
+LogModuleManager: InternalLoadLibrary: 'GLTFExporter' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Enterprise/GLTFExporter/Binaries/Linux/libUnrealEditor-GLTFExporter.so')
+LogModuleManager: InternalLoadLibrary: 'VariantManagerContent' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Enterprise/VariantManagerContent/Binaries/Linux/libUnrealEditor-VariantManagerContent.so')
+LogModuleManager: InternalLoadLibrary: 'ChunkDownloader' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Runtime/ChunkDownloader/Binaries/Linux/libUnrealEditor-ChunkDownloader.so')
+LogModuleManager: InternalLoadLibrary: 'ComputeFramework' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Runtime/ComputeFramework/Binaries/Linux/libUnrealEditor-ComputeFramework.so')
+LogModuleManager: InternalLoadLibrary: 'ExampleDeviceProfileSelector' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Runtime/ExampleDeviceProfileSelector/Binaries/Linux/libUnrealEditor-ExampleDeviceProfileSelector.so')
+LogModuleManager: InternalLoadLibrary: 'HairStrandsCore' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Runtime/HairStrands/Binaries/Linux/libUnrealEditor-HairStrandsCore.so')
+LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=4716MiB, MaxMemoryAvailable=523543MiB
+LogModuleManager: InternalLoadLibrary: 'LinuxDeviceProfileSelector' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Runtime/LinuxDeviceProfileSelector/Binaries/Linux/libUnrealEditor-LinuxDeviceProfileSelector.so')
+LogModuleManager: InternalLoadLibrary: 'LauncherChunkInstaller' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Portal/LauncherChunkInstaller/Binaries/Linux/libUnrealEditor-LauncherChunkInstaller.so')
+LogModuleManager: InternalLoadLibrary: 'EOSShared' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Online/EOSShared/Binaries/Linux/libUnrealEditor-EOSShared.so')
+Shutdown handler: initialize.
+LogEOSShared: Initialize Initializing EOSSDK Version:1.19.2.1-58105819
+LogModuleManager: InternalLoadLibrary: 'OnlineServicesInterface' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Online/OnlineServices/Binaries/Linux/libUnrealEditor-OnlineServicesInterface.so')
+LogModuleManager: InternalLoadLibrary: 'OnlineServicesCommon' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Online/OnlineServices/Binaries/Linux/libUnrealEditor-OnlineServicesCommon.so')
+LogModuleManager: InternalLoadLibrary: 'OnlineServicesCommonEngineUtils' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Online/OnlineServices/Binaries/Linux/libUnrealEditor-OnlineServicesCommonEngineUtils.so')
+LogModuleManager: InternalLoadLibrary: 'OnlineSubsystem' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Plugins/Online/OnlineSubsystem/Binaries/Linux/libUnrealEditor-OnlineSubsystem.so')
+LogModuleManager: InternalLoadLibrary: 'HTTP' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-HTTP.so')
+LogModuleManager: InternalLoadLibrary: 'SSL' ('~/vcl_hpc/lpbf_work/ue/UnrealEngine/Engine/Binaries/Linux/libUnrealEditor-SSL.so')
+LogInit: Using libcurl 8.15.0
+LogInit:  - built for x86_64-unknown-linux-gnu
+LogInit:  - supports SSL with OpenSSL/1.1.1t
+LogInit:  - supports HTTP deflate (compression) using libz 1.3
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_TLSAUTH_SRP

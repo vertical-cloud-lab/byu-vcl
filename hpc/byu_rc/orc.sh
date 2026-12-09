@@ -13,27 +13,34 @@
 #   bash orc.sh handoff key | open BLOCK                 the engine link's encrypted handoff: a one-time key pair
 #                                                        (prints the certificate to post), then the posted CMS block
 #                                                        (a file, or - for stdin) decrypted to ~/vcl_hpc/handoff/ue.curl
-#   bash orc.sh unpack lpbf                              the CPU job that unzips the engine (setup lpbf submits it)
+#   bash orc.sh unpack lpbf [ZIP]                        the CPU job that unzips the engine (setup lpbf submits it)
+#   bash orc.sh keep lpbf                                a CPU job copying engine.zip and the unpacked engine to the
+#                                                        group directory (UE_KEEP), checked with sha256sum and a
+#                                                        file count; setup lpbf and the render use that copy when
+#                                                        ~/vcl_hpc/lpbf_work has no engine, before asking for a link
 #   bash orc.sh smoke                                    a CPU job array of 4 tasks and one GPU job (nvidia-smi,
 #                                                        a PyTorch CUDA check, a headless Blender render)
 #   bash orc.sh submit twin PLAN [BRANCH]                a round 6 plan's jobs with runs left, as one job array
 #                                                        (PLAN relative to vertical-lab/, e.g.
 #                                                        out/twin6/slices/tier1b.json; BRANCH claude/twin-round6)
-#   bash orc.sh submit lpbf [SCENE ...]                  one GPU job rendering the LPBF videos in Unreal
+#   bash orc.sh submit lpbf [SCENE ...]                  one GPU job rendering the LPBF videos in Unreal: with no
+#                                                        scenes, both lanes less the scenes already in out/
 #   bash orc.sh status [smoke | twin PLAN | lpbf]        queue, GPU types, node features, quota; then the smoke
 #                                                        results, what each of a plan's jobs has left, or where the
 #                                                        engine and the renders stand
-#   bash orc.sh pack smoke | twin PLAN | lpbf [SCENE]    what fetch brings back, as one tarball, home paths and
-#                                                        the username scrubbed (fetch calls it)
-#   bash orc.sh fetch smoke | twin PLAN | lpbf [SCENE]   ON THE RUNNER, in this repo's checkout: pack over the open
-#                                                        connection, copy, unpack; for the twin, fold the rows in
-#                                                        with vertical-lab/ci/twin_slices.py fold; for lpbf, the
-#                                                        timings, the jobs and 6 frames of the scene (no video)
+#   bash orc.sh pack smoke | twin PLAN | lpbf [SCENE ...]   what fetch brings back, as one tarball, home paths
+#                                                        and the username scrubbed (fetch calls it)
+#   bash orc.sh fetch smoke | twin PLAN | lpbf [SCENE ...]  ON THE RUNNER, in this repo's checkout: pack over the
+#                                                        open connection, copy, unpack; for the twin, fold the rows
+#                                                        in with vertical-lab/ci/twin_slices.py fold; for lpbf, this
+#                                                        run's jobs and timings, and per scene a contact sheet and
+#                                                        the video's size and sha256 (no video)
 #
 # submit is safe to repeat and is how preempted tasks get rerun: a task that was cancelled rather than requeued,
 # hit its time limit or failed still has runs to do and is no longer queued, so it goes back in. Settings come
 # from the environment: QOS, TIME, MEM, CPUS, GPUS, CONSTRAINT, EXCLUDE, THROTTLE, HOURS, plus REPO (default
-# ~/byu-vcl), VCL_HPC_DIR (default ~/vcl_hpc), GPU_ENV, TWIN_ENV and BLENDER_VERSION. README.md lists them.
+# ~/byu-vcl), VCL_HPC_DIR (default ~/vcl_hpc), GPU_ENV, TWIN_ENV, BLENDER_VERSION, VCL_GROUP and UE_KEEP. README.md
+# lists them.
 
 set -eo pipefail
 
@@ -56,6 +63,9 @@ ORC_REPO_PATH="${ORC_REPO_PATH:-~/byu-vcl}"   # fetch: where the clone is on ORC
 # PR 488's eleven cooked scenes, public on Hugging Face (the URLs in lpbf-videos/README.md)
 LPBF_BUNDLES_URL="${LPBF_BUNDLES_URL:-https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal}"
 export FFMPEG_MODULE="${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}"   # the one of ORC's two ffmpeg builds with libx264
+# The engine's lasting copy (keep lpbf): in the lab's group directory, which ORC links at ~/groups/<group>
+VCL_GROUP="${VCL_GROUP:-grp_vertical_cloud_lab}"
+export UE_KEEP="${UE_KEEP:-$HOME/groups/$VCL_GROUP/unreal/5.8.4}"
 LPBF_SCENES="${LPBF_SCENES:-video1_intro video1_kit video1_chamber video1_parts video1_module video1_process video1_tray
              video2_install video3_robots video4a_powder video4b_print}"
 
@@ -170,6 +180,12 @@ lpbf_env() {
     BOX="$LPBF_WORK/lpbf/byu-vcl/lpbf-videos/unreal/box"
     ZIP="$LPBF_WORK/ue/engine.zip"
     UE_EDITOR="$LPBF_WORK/ue/UnrealEngine/Engine/Binaries/Linux/UnrealEditor-Cmd"
+    KEPT_EDITOR="$UE_KEEP/UnrealEngine/Engine/Binaries/Linux/UnrealEditor-Cmd"
+}
+
+kept() {  # PATH -> the same, with the group directory and home as the thread may see them
+    local g; g="$(dirname "$(dirname "$UE_KEEP")")"
+    echo "$1" | sed -e "s#$(readlink -f "$g" 2>/dev/null || echo "$g")#<group dir>#g" -e "s#$g#<group dir>#g" -e "s#$HOME#~#g"
 }
 
 lpbf_job() {  # KIND JOBID: remembered for status and pack
@@ -188,16 +204,33 @@ setup_lpbf() {  # PR 488's GPU computer, without root: lpbf-videos/unreal at REF
     for s in $LPBF_SCENES; do urls+=("$LPBF_BUNDLES_URL/$s.tar.zst"); done
     bash "$BOX/fetch.sh" "${urls[@]}" | scrub          # about 1.1 GB; a bundle already there is kept
     # the unversioned "module load ffmpeg" is 7.0.1-pzg5pll, which has no libx264; the render job loads this one too
-    if module load "$FFMPEG_MODULE" 2>/dev/null && ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then
+    # grep -c, not -q: -q stops reading at the first match, ffmpeg dies of SIGPIPE, and pipefail calls that a failure
+    if module load "$FFMPEG_MODULE" 2>/dev/null && ffmpeg -hide_banner -encoders 2>/dev/null | grep -c libx264 > /dev/null; then
         echo "ffmpeg: $FFMPEG_MODULE, with libx264"
     else
         echo "no ffmpeg with libx264 in $FFMPEG_MODULE: encode.sh will fail; set FFMPEG_MODULE"
     fi
-    if [ -n "$conf" ]; then
+    # the engine: one already unpacked here, else the kept copy (used in place), else the kept zip (unpacked here),
+    # and only then Epic's link
+    if [ -x "$UE_EDITOR" ] || [ -x "$KEPT_EDITOR" ] || [ -s "$UE_KEEP/engine.zip" ]; then
+        if [ -x "$UE_EDITOR" ]; then
+            echo "engine: already unpacked in ${LPBF_WORK/#"$HOME"/\~}/ue/UnrealEngine"
+        elif [ -x "$KEPT_EDITOR" ]; then
+            echo "engine: the kept copy, $(kept "$UE_KEEP")/UnrealEngine; the render uses it in place (no link needed)"
+        else
+            echo "engine: unpacking the kept $(kept "$UE_KEEP")/engine.zip (no link needed)"
+            unpack_lpbf "$UE_KEEP/engine.zip"
+        fi
+        if [ -n "$conf" ]; then
+            rm -f "$conf"
+            case "$conf" in "$WORK/handoff/"*) rm -f "$WORK/handoff/key.pem" "$WORK/handoff/block.pem" ;; esac
+            echo "the link wasn't needed: its curl config is deleted"
+        fi
+    elif [ -n "$conf" ]; then
         download_lpbf "$conf"
         unpack_lpbf
-    elif [ ! -x "$UE_EDITOR" ]; then
-        echo "no engine yet: hand the link over (README, section 3) and run setup lpbf $ref ~/vcl_hpc/handoff/ue.curl"
+    else
+        echo "no engine yet, here or kept in $(kept "$UE_KEEP"): hand the link over (README, section 3) and run setup lpbf $ref ~/vcl_hpc/handoff/ue.curl"
     fi
 }
 
@@ -242,9 +275,10 @@ download_lpbf() {
 # Unzipping is a CPU job (72 GB, about 300,000 files, 16 minutes on one thread on 12-01; a login-node process may
 # use an hour of CPU). The unzip runs in the job itself: box/engine.sh ZIP detaches it, and Slurm ends a job's
 # processes when its script ends, which would have killed the unzip the moment the job began.
-unpack_lpbf() {
+unpack_lpbf() {  # [ZIP]: by default ~/vcl_hpc/lpbf_work/ue/engine.zip
     lpbf_env
-    [ -s "$ZIP" ] || die "no ${ZIP/#"$HOME"/\~}: setup lpbf REF CURL_CONFIG first"
+    ZIP="${1:-$ZIP}"
+    [ -s "$ZIP" ] || die "no $(kept "$ZIP"): setup lpbf REF CURL_CONFIG first"
     [ -d "$BOX" ] || die "no lpbf-videos/unreal yet: setup lpbf REF first"
     mkdir -p "$WORK/logs"
     cd "$WORK"
@@ -258,6 +292,23 @@ echo \"unzip done at \$(date -u +%T) UTC: \$(du -sh . | cut -f1)\"
 bash '$BOX/engine.sh'")"
     lpbf_job unpack "$job"
     echo "unpack job $job (logs/lpbf-unpack_$job.out); then: bash orc.sh submit lpbf [SCENE ...]"
+}
+
+# The lasting copy: engine.zip and the unpacked engine copied to UE_KEEP in a CPU job (keep_engine.sbatch), checked
+# with sha256sum (the zip) and a file count and listing (the engine), and made group-readable.
+keep_lpbf() {
+    local job g
+    lpbf_env
+    g="$(dirname "$(dirname "$UE_KEEP")")"
+    [ -s "$ZIP" ] || die "no ${ZIP/#"$HOME"/\~} to keep"
+    [ -x "$UE_EDITOR" ] || die "no unpacked engine in ${LPBF_WORK/#"$HOME"/\~}/ue to keep"
+    [ -d "$g" ] && [ -w "$g" ] || die "no group directory to write to at $(kept "$g") (ls ~/groups; set VCL_GROUP or UE_KEEP)"
+    mkdir -p "$WORK/logs"
+    cd "$WORK"
+    job="$(sbatch --parsable ${QOS:+--qos="$QOS"} \
+        --export="ALL,KEEP_SRC=$LPBF_WORK/ue,KEEP_DEST=$UE_KEEP,KEEP_GROUP_DIR=$g" "$HERE/keep_engine.sbatch")"
+    lpbf_job keep "$job"
+    echo "keep job $job: engine.zip and UnrealEngine/ to $(kept "$UE_KEEP") (logs/lpbf-keep_$job.out)"
 }
 
 # The engine link's handoff, for a session that must never see the link: the session posts the certificate, the
@@ -401,7 +452,8 @@ submit_lpbf() {  # the scenes, in PR 488's two lanes unless named
     # an unpack still queued or running: start after it
     last="$(awk '$2 == "unpack" {j = $1} END {print j}' "$LPBF_WORK/jobs.txt" 2> /dev/null)"
     if [ -n "$last" ] && squeue -h -j "$last" 2> /dev/null | grep -q .; then dep="afterok:$last"; fi
-    [ -n "$dep" ] || [ -x "$UE_EDITOR" ] || die "no engine in ${LPBF_WORK/#"$HOME"/\~}/ue/UnrealEngine yet: README, section 3"
+    [ -n "$dep" ] || [ -x "$UE_EDITOR" ] || [ -x "$KEPT_EDITOR" ] ||
+        die "no engine in ${LPBF_WORK/#"$HOME"/\~}/ue/UnrealEngine or kept in $(kept "$UE_KEEP") yet: README, section 3"
     TIME="${TIME:-04:00:00}" QOS="${QOS-}"   # none: m13l admits only gpu, gstandby and standby; ORC picks gpu
     mkdir -p "$WORK/logs"
     cd "$WORK"
@@ -425,9 +477,29 @@ status_lpbf() {
     if [ -e "$ZIP" ]; then
         echo "engine.zip: $(du -h "$ZIP" | cut -f1)$(pgrep -u "$(id -u)" -f "curl .*-o $ZIP" > /dev/null && echo ', downloading')"
     fi
-    if [ -x "$UE_EDITOR" ]; then echo "engine: unpacked ($(du -sh "$LPBF_WORK/ue/UnrealEngine" 2> /dev/null | cut -f1))"; fi
-    [ -d "$BOX" ] && bash "$BOX/status.sh" 4 2>&1 | scrub
-    echo "space: $(du -sh "$LPBF_WORK" 2> /dev/null | cut -f1) in ${LPBF_WORK/#"$HOME"/\~}"
+    # no du over the engine or the work folder: its 300,000 files take minutes to walk on NFS (2026-12-09: over 90 s for
+    # the engine alone, and status lpbf did it twice). The orcquota above has the home's total.
+    if [ -x "$UE_EDITOR" ]; then echo "engine: unpacked in ${LPBF_WORK/#"$HOME"/\~}/ue/UnrealEngine"; fi
+    if [ -s "$UE_KEEP/MANIFEST.txt" ]; then
+        echo "kept copy, $(kept "$UE_KEEP"):"
+        kept "$(cat "$UE_KEEP/MANIFEST.txt")" | sed 's/^/  /'
+    elif [ -d "$UE_KEEP" ]; then
+        echo "kept copy, $(kept "$UE_KEEP"): being made, or not checked yet (no MANIFEST.txt)"
+    fi
+    if [ -d "$BOX" ]; then
+        # box/status.sh checks each step's pid with kill -0, which only answers on the node the render runs on: from the
+        # login node every running step read "gone without an exit code" (2026-12-09), and the GPU line was empty
+        local run
+        run="$(squeue --me -h -t R -n lpbf-render -o %i 2> /dev/null | head -n 1)"
+        # || true: under set -e and pipefail, a job that ends between squeue and srun would end status here
+        if [ -n "$run" ]; then
+            srun --jobid="$run" --overlap bash "$BOX/status.sh" 4 2>&1 | scrub || true
+        else
+            bash "$BOX/status.sh" 4 2>&1 | scrub || true
+        fi
+    fi
+    echo "videos: $(ls "$LPBF_WORK"/lpbf/out/*.mp4 2> /dev/null | wc -l), $(du -ch "$LPBF_WORK"/lpbf/out/*.mp4 2> /dev/null |
+        tail -n 1 | cut -f1) in ${LPBF_WORK/#"$HOME"/\~}/lpbf/out (orcquota above has the home's total)"
 }
 
 # ------------------------------------------------------------------------------------------------- status
@@ -469,8 +541,8 @@ pack() {  # smoke | twin PLAN -> prints the tarball's path under the home direct
         mkdir -p "$tmp/rows"
         cp -r "$(twin_dir "$3")/stage/." "$tmp/rows/"
         ;;
-    lpbf) pack_lpbf "$tmp/lpbf" "${3:-video2_install}" "$stamp" ;;
-    *) die "usage: orc.sh pack smoke | twin PLAN | lpbf [SCENE]" ;;
+    lpbf) pack_lpbf "$tmp/lpbf" "$stamp" "${@:3}" ;;
+    *) die "usage: orc.sh pack smoke | twin PLAN | lpbf [SCENE ...]" ;;
     esac
     python3 "$HERE/twin_orc.py" scrub "$tmp" >&2
     out="$WORK/fetch/$WHAT-$stamp.tar.gz"
@@ -479,44 +551,80 @@ pack() {  # smoke | twin PLAN -> prints the tarball's path under the home direct
     echo "${out#"$HOME"/}"
 }
 
-# DIR SCENE STAMP: one scene's render brought back without its video: the jobs' accounting and logs, chain.sh's
-# timing.tsv, the build's result, the head, notes and tail of each Unreal log (the whole logs run to megabytes),
-# 6 evenly spaced frames, and the video's size and length (it stays on ORC)
+# DIR STAMP [SCENE ...]: a render brought back without its videos. This run's jobs, which are those submitted since
+# LPBF_SINCE (YYYYMMDD; by default the UTC day of the newest job in jobs.txt): their accounting and logs, chain.sh's
+# timing rows and log since then, and the kept engine's MANIFEST.txt. Then for each scene (by default each one
+# timing.tsv has a row for since then): a contact sheet of 6 evenly spaced frames (contact.jpg, 640x360 each), when
+# the first and last frame were written, the video's size, sha256 and stream (it stays on ORC), the build's result,
+# and the head, notes and tail of each Unreal log (the whole logs run to megabytes). FRAMES=1 adds the 6 frames as
+# full-size PNGs (about 2.5 MB each, so not by default).
 pack_lpbf() {
-    local d="$1" scene="$2" root id ids f
+    local d="$1" stamp="$2" since since_epoch ids id last
+    shift 2
     lpbf_env
-    root="$LPBF_WORK/lpbf"
-    [ -d "$root" ] || die "no ${root/#"$HOME"/\~}: setup lpbf first"
-    mkdir -p "$d/logs" "$d/frames"
-    echo "$scene" > "$d/scene.txt"
-    echo "$3" > "$d/stamp.txt"
+    LPBF_ROOT="$LPBF_WORK/lpbf"
+    [ -d "$LPBF_ROOT" ] || die "no ${LPBF_ROOT/#"$HOME"/\~}: setup lpbf first"
+    mkdir -p "$d/logs"
+    since="${LPBF_SINCE:-$(awk 'END {print substr($3, 1, 8)}' "$LPBF_WORK/jobs.txt" 2> /dev/null)}"
+    [[ $since =~ ^[0-9]{8}$ ]] || since=19700101
+    since_epoch="$(date -u -d "${since:0:4}-${since:4:2}-${since:6:2}" +%s)"
     if [ -s "$LPBF_WORK/jobs.txt" ]; then
-        cp "$LPBF_WORK/jobs.txt" "$d/jobs.txt"
-        ids="$(awk '{print $1}' "$LPBF_WORK/jobs.txt" | paste -sd, -)"
-        # Eligible too: a render submitted behind the unpack waits for it, which isn't time in the queue
-        SLURM_TIME_FORMAT=%s sacct -X -n -P -j "$ids" \
-            --format=JobID,JobName,Partition,QOS,State,ExitCode,Submit,Start,End,Elapsed,NodeList,Eligible \
-            > "$d/sacct.txt" 2> /dev/null || rm -f "$d/sacct.txt"
-        for id in $(awk '{print $1}' "$LPBF_WORK/jobs.txt"); do
-            cp "$WORK"/logs/lpbf-*_"$id".out "$d/logs/" 2> /dev/null || true
-        done
+        awk -v s="$since" 'substr($3, 1, 8) >= s' "$LPBF_WORK/jobs.txt" > "$d/jobs.txt"
+        # the results' folder is named for this run's newest render submission, so fetching again refreshes it
+        last="$(awk '$2 == "render" {s = $3} END {print s}' "$d/jobs.txt")"
+        [[ $last =~ ^[0-9]{8}T[0-9]{6}Z$ ]] && stamp="$last"
+        ids="$(awk '{print $1}' "$d/jobs.txt" | paste -sd, -)"
+        if [ -n "$ids" ]; then
+            # Eligible too: a render submitted behind the unpack waits for it, which isn't time in the queue
+            SLURM_TIME_FORMAT=%s sacct -X -n -P -j "$ids" \
+                --format=JobID,JobName,Partition,QOS,State,ExitCode,Submit,Start,End,Elapsed,NodeList,Eligible \
+                > "$d/sacct.txt" 2> /dev/null || rm -f "$d/sacct.txt"
+            for id in $(awk '{print $1}' "$d/jobs.txt"); do
+                cp "$WORK"/logs/lpbf-*_"$id".out "$d/logs/" 2> /dev/null || true
+            done
+        fi
     fi
-    cp "$root/out/timing.tsv" "$root/out/status.txt" "$d/" 2> /dev/null || true
-    cp "$root/bundles/$scene/build_result.json" "$d/" 2> /dev/null || true
-    for f in "$root/logs/chain.log" "$root/logs/build_$scene.log"; do
-        [ -f "$f" ] && cp "$f" "$d/logs/"
-    done
-    for f in "$root/logs/ue_build_$scene.log" "$root/logs/ue_render_$scene.log"; do
+    echo "$stamp" > "$d/stamp.txt"
+    echo "$since" > "$d/since.txt"
+    awk -F'\t' -v e="$since_epoch" '$3 >= e' "$LPBF_ROOT/out/timing.tsv" > "$d/timing.tsv" 2> /dev/null || true
+    cp "$LPBF_ROOT/out/status.txt" "$d/" 2> /dev/null || true
+    tail -n 600 "$LPBF_ROOT/logs/chain.log" > "$d/logs/chain.log" 2> /dev/null || true
+    if [ -s "$UE_KEEP/MANIFEST.txt" ]; then kept "$(cat "$UE_KEEP/MANIFEST.txt")" > "$d/engine_kept.txt"; fi
+    if [ "$#" -eq 0 ]; then   # every scene with a timing row since then, in the order they started
+        # shellcheck disable=SC2046  # scene names have no spaces
+        set -- $(awk -F'\t' '!seen[$2]++ {print $2}' "$d/timing.tsv")
+    fi
+    [ "$#" -gt 0 ] || die "no scene has run since $since (LPBF_SINCE=YYYYMMDD, or name the scenes)"
+    module load "$FFMPEG_MODULE" 2> /dev/null || true
+    for id in "$@"; do pack_scene "$d/$id" "$id"; done
+    printf '%s\n' "$@" > "$d/scenes.txt"
+}
+
+# DIR SCENE: one scene's part of pack lpbf
+pack_scene() {
+    local o="$1" s="$2" f id n i lay filt inputs=() pk=()
+    mkdir -p "$o/logs"
+    cp "$LPBF_ROOT/bundles/$s/build_result.json" "$o/" 2> /dev/null || true
+    cp "$LPBF_ROOT/bundles/$s/scene.json" "$o/.scene.json" 2> /dev/null || true
+    if [ -s "$o/.scene.json" ]; then   # the record's frame count and rate, not its meshes and keys
+        python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); json.dump({k: d.get(k) for k in ("name", "fps", "size", "n_frames", "meshes", "triangles", "materials") if not isinstance(d.get(k), (list, dict))}, open(sys.argv[2], "w"))' \
+            "$o/.scene.json" "$o/record.json" 2> /dev/null || true
+        rm -f "$o/.scene.json"
+    fi
+    if [ -f "$LPBF_ROOT/logs/build_$s.log" ]; then cp "$LPBF_ROOT/logs/build_$s.log" "$o/logs/"; fi
+    for f in "$LPBF_ROOT/logs/ue_build_$s.log" "$LPBF_ROOT/logs/ue_render_$s.log"; do
         [ -f "$f" ] || continue
         id="$(basename "$f" .log)"
-        head -n 400 "$f" | cut -c1-400 > "$d/logs/$id.head.txt"
+        head -n 400 "$f" | cut -c1-400 > "$o/logs/$id.head.txt"
         grep -anE "Error|Fatal|Warning: .*(RHI|Vulkan|GPU|Lumen|Ray)|LogVulkanRHI|LogRHI|RayTracing|LogMovieRenderPipeline: (Display|Warning|Error)" "$f" \
-            | grep -v "LogMovieRenderPipeline: Display: .*Frame:" | tail -n 300 | cut -c1-400 > "$d/logs/$id.notes.txt" || true
-        tail -n 300 "$f" | cut -c1-400 > "$d/logs/$id.tail.txt"
-        echo "$(wc -l < "$f") lines, $(du -h "$f" | cut -f1)" > "$d/logs/$id.size.txt"
+            | grep -v "LogMovieRenderPipeline: Display: .*Frame:" | tail -n 300 | cut -c1-400 > "$o/logs/$id.notes.txt" || true
+        tail -n 300 "$f" | cut -c1-400 > "$o/logs/$id.tail.txt"
+        echo "$(wc -l < "$f") lines, $(du -h "$f" | cut -f1)" > "$o/logs/$id.size.txt"
     done
-    python3 - "$root/frames/$scene" "$d/frames" << 'PY'
-import os, re, shutil, sys
+    # 6 evenly spaced frames, and when the first and last were written: the render's own pace, without the editor's
+    # start-up
+    mapfile -t pk < <(python3 - "$LPBF_ROOT/frames/$s" "$o" << 'PY'
+import json, os, re, sys
 src, dst = sys.argv[1:3]
 fr = {}
 for r, _, fs in os.walk(src):
@@ -527,20 +635,38 @@ for r, _, fs in os.walk(src):
 ks = sorted(fr)
 if ks:
     pick = sorted({ks[round(i * (len(ks) - 1) / 5)] for i in range(6)})
-    for k in pick:
-        shutil.copy(fr[k], os.path.join(dst, "frame_%05d.png" % k))
-    print("frames: %d rendered, kept %s" % (len(ks), pick), file=sys.stderr)
-    # when the first and the last frame were written: the render's own pace, without the editor's start-up
     t = sorted(os.path.getmtime(p) for p in fr.values())
-    with open(os.path.join(os.path.dirname(dst), "frames.json"), "w") as fh:
-        fh.write('{"count": %d, "first": %.1f, "last": %.1f}\n' % (len(t), t[0], t[-1]))
+    json.dump({"count": len(t), "first": round(t[0], 1), "last": round(t[-1], 1), "picked": pick},
+              open(os.path.join(dst, "frames.json"), "w"))
+    for k in pick:
+        print(fr[k])
 PY
-    f="$root/out/$scene.mp4"
+    )
+    n="${#pk[@]}"
+    if [ "$n" -gt 0 ]; then
+        # a 3-wide grid of 640x360 tiles with a 4 px gap, as the 2026-12-06 contact sheet (1936x732 for 6)
+        lay=""
+        filt=""
+        for i in "${!pk[@]}"; do
+            inputs+=(-i "${pk[$i]}")
+            filt+="[$i:v]scale=640:360,pad=644:364:2:2:black[t$i];"
+            lay+="${lay:+|}$(( (i % 3) * 644 ))_$(( (i / 3) * 364 ))"
+            if [ -n "${FRAMES:-}" ]; then cp "${pk[$i]}" "$o/frame_$(basename "${pk[$i]}")"; fi
+        done
+        for i in "${!pk[@]}"; do filt+="[t$i]"; done
+        if [ "$n" -gt 1 ]; then
+            filt+="xstack=inputs=$n:layout=$lay:fill=black,pad=iw+4:ih+4:2:2:black"
+        else
+            filt+="pad=iw+4:ih+4:2:2:black"
+        fi
+        ffmpeg -nostdin -v error -y "${inputs[@]}" -filter_complex "$filt" -frames:v 1 -q:v 3 "$o/contact.jpg" ||
+            echo "$s: no contact sheet (ffmpeg failed)" >&2
+    fi
+    f="$LPBF_ROOT/out/$s.mp4"
     if [ -f "$f" ]; then
-        module load "$FFMPEG_MODULE" 2> /dev/null || true
-        { echo "path: ${f/#"$HOME"/\~}"; echo "bytes: $(stat -c %s "$f")"
+        { echo "path: ${f/#"$HOME"/\~}"; echo "bytes: $(stat -c %s "$f")"; echo "sha256: $(sha256sum "$f" | cut -c1-64)"
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
-              -show_entries format=duration -of default=nw=1 "$f" 2> /dev/null || true; } > "$d/video.txt"
+              -show_entries format=duration -of default=nw=1 "$f" 2> /dev/null || true; } > "$o/video.txt"
     fi
 }
 
@@ -567,8 +693,8 @@ fetch() {  # on the runner
         [ -f "$top/vertical-lab/$plan" ] || die "usage: orc.sh fetch twin out/twin6/slices/<plan>.json (on the plan's branch)"
         remote="$(orc_pack twin "$plan")" || die "pack failed on ORC"
         ;;
-    lpbf) remote="$(orc_pack lpbf "${plan:-video2_install}")" || die "pack failed on ORC" ;;
-    *) die "usage: orc.sh fetch smoke | twin PLAN | lpbf [SCENE]" ;;
+    lpbf) remote="$(orc_pack lpbf "${@:3}")" || die "pack failed on ORC" ;;
+    *) die "usage: orc.sh fetch smoke | twin PLAN | lpbf [SCENE ...]" ;;
     esac
     case "$remote" in vcl_hpc/fetch/*.tar.gz | */fetch/*.tar.gz) ;; *) die "pack failed on ORC" ;; esac
     tmp="$(mktemp -d)"
@@ -621,8 +747,14 @@ setup)
 handoff) handoff "${2:-}" "${3:-}" ;;
 unpack)
     case "$WHAT" in
-    lpbf) unpack_lpbf ;;
-    *) die "usage: bash orc.sh unpack lpbf" ;;
+    lpbf) unpack_lpbf "${3:-}" ;;
+    *) die "usage: bash orc.sh unpack lpbf [ZIP]" ;;
+    esac
+    ;;
+keep)
+    case "$WHAT" in
+    lpbf) keep_lpbf ;;
+    *) die "usage: bash orc.sh keep lpbf" ;;
     esac
     ;;
 smoke) smoke ;;
@@ -637,7 +769,7 @@ status) status "$@" ;;
 pack) pack "$@" ;;
 fetch) fetch "$@" ;;
 *)
-    echo "usage: bash orc.sh {setup|handoff|unpack|smoke|submit|status|pack|fetch} ...; see the top of this file" >&2
+    echo "usage: bash orc.sh {setup|handoff|unpack|keep|smoke|submit|status|pack|fetch} ...; see the top of this file" >&2
     exit 2
     ;;
 esac

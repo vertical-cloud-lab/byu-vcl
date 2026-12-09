@@ -41,7 +41,7 @@ job's own `contains()` checks in the workflow are the one place it is written ou
 | [`../.github/scripts/orc_askpass.sh`](../.github/scripts/orc_askpass.sh) | `SSH_ASKPASS` helper: the code for the verification prompt, the password for the password prompt, nothing else |
 | [`../.github/scripts/orc_known_hosts`](../.github/scripts/orc_known_hosts) | `ssh.rc.byu.edu`'s host keys (`StrictHostKeyChecking yes`) |
 | [`../.github/scripts/claude_tag.sh`](../.github/scripts/claude_tag.sh) | The model selector, as a script that reads the ORC handle as well as the plain one |
-| [`byu_rc/`](byu_rc/README.md) | `orc.sh {setup\|smoke\|submit\|status\|fetch}` and the Slurm jobs: the smoke test, the twin's plans, the LPBF render |
+| [`byu_rc/`](byu_rc/README.md) | `orc.sh {setup\|keep\|smoke\|submit\|status\|fetch}` and the Slurm jobs: the smoke test, the twin's plans, the LPBF render and the engine's lasting copy |
 
 ## What changed from matsci-opt-benchmarks
 
@@ -99,10 +99,11 @@ own `byu-rc` environment and secrets, and add the handle to the exclusions in th
 
 ## Not covered
 
-- **The twin and the LPBF render on ORC.** The connect step, `setup smoke`, `smoke`, `status smoke` and
-  `fetch smoke` ran on 2026-12-06 and needed three fixes (the smoke test's QOS, `fetch` reading the tarball's path
-  past the login banner's color codes, and the UID in Blender's log). `setup twin`, `submit twin`, `fetch twin`,
-  `setup lpbf` and `submit lpbf` have still not run there.
+- **The twin on ORC.** The connect step, `setup smoke`, `smoke`, `status smoke` and `fetch smoke` ran on 2026-12-06
+  and needed three fixes (the smoke test's QOS, `fetch` reading the tarball's path past the login banner's color
+  codes, and the UID in Blender's log). The LPBF render ran too: one scene on 2026-12-06, the other ten on 2026-12-09
+  ([`byu_rc/README.md`](byu_rc/README.md), section 3). `setup twin`, `submit twin` and `fetch twin` have still not
+  run there.
 - **ORC's rules** were not looked up again (as asked). The limits and policies quoted come from matsci-opt-benchmarks'
   README, which cites ORC's documentation.
 - `.github/scripts/dispatch_claude.py`'s `BLOCKED_TAGS` doesn't list the ORC handle (that would write it out once

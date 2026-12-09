@@ -1,0 +1,300 @@
+[2026.12.09-03.50.07:262][704]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:272][704]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00637.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:272][704]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:272][704]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:282][704]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:285][705]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:295][706]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:304][707]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:313][708]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:320][709]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:327][710]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:334][711]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:341][712]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:491][713]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.07:499][714]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.09:681][715]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:107][716]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00638.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:107][716]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00638.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:108][716]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:108][716]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:117][716]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:454][717]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00639.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:455][717]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:455][717]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:464][717]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:941][718]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00640.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:941][718]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:941][718]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:950][718]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00641.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:951][718]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:951][718]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.10:960][718]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.11:337][719]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.11:763][720]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00642.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.11:763][720]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.11:763][720]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.11:772][720]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.12:192][721]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00643.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.12:192][721]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.12:192][721]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.12:201][721]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.12:628][722]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00644.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.12:628][722]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.12:628][722]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.12:638][722]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00645.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.12:638][722]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.12:638][722]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.12:647][722]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.13:014][723]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.13:445][724]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00646.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.13:445][724]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.13:445][724]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.13:454][724]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.13:874][725]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00647.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.13:874][725]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.13:874][725]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.13:883][725]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.14:342][726]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00648.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.14:342][726]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.14:342][726]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.14:343][726]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00649.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.14:343][726]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.14:343][726]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.14:352][726]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.14:725][727]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.15:150][728]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00650.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.15:150][728]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.15:150][728]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.15:160][728]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.15:571][729]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00651.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.15:571][729]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.15:571][729]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.15:580][729]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:059][730]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00652.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:059][730]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:059][730]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:070][730]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00653.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:070][730]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:070][730]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:079][730]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:403][731]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:836][732]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00654.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:836][732]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:836][732]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.16:845][732]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.17:268][733]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00655.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.17:269][733]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.17:269][733]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.17:278][733]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.17:781][734]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00656.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.17:781][734]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.17:781][734]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.17:791][734]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00657.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.17:791][734]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.17:791][734]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.17:800][734]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.18:144][735]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber.{ext}'): errno=2 (No such file or directory)
+[2026.12.09-03.50.18:146][736]LogMovieRenderPipeline: [736] Finished processing Camera Cut [8/8].
+[2026.12.09-03.50.19:049][736]LogMovieRenderPipeline: [736] Finished rendering last shot. Moving to Finalize to finish writing items to disk.
+[2026.12.09-03.50.19:050][736]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00658.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.19:050][736]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.19:050][736]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.19:060][736]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00659.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.19:060][736]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.19:060][736]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.19:070][736]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/00660.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.19:070][736]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/{frame_placeholder}.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.19:070][736]LogCore: Warning: Unable to statfs('~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber/.png'): errno=2 (No such file or directory)
+[2026.12.09-03.50.19:454][971]LogMovieRenderPipeline: Restoring Game Override quality settings and cvars.
+[2026.12.09-03.50.19:456][971]LogConsoleManager: Display: Trying to Replace Cvar=r.Water.WaterInfo.RenderMethod Set By Constructor Value implicitly by calling SetWithCurrentPriority or ReplaceCurrentPriorityAndTag.
+This is not allowed, possible solutions:
+1. Use SetWithCurrentPriority or ReplaceCurrentPriorityAndTag with explicit MinPriority and MaxPriority values, with MinPriority >= ECVF_SetByScalability.
+2. Use explicit Set, Cvar->Set(<Value>, <SetByPriority>)
+[2026.12.09-03.50.19:456][971]LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
+[2026.12.09-03.50.19:456][971]LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.FXAA.Quality:4]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
+[2026.12.09-03.50.19:456][971]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:2048]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:8]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:4]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.MegaLights.DownsampleMode:2]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SpecularOnly:1]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SoftShadows:0]]
+[2026.12.09-03.50.19:456][971]LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.TexturedRectLights:0]]
+[2026.12.09-03.50.19:456][971]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+[2026.12.09-03.50.19:458][971]LogRenderer: Forcing update for all mesh draw commands: SkyLight real-time capture change
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:150]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:100]]
+[2026.12.09-03.50.19:468][971]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.SSR.Quality:3]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
+[2026.12.09-03.50.19:468][971]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.DepthOfFieldQuality:2]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.LensFlareQuality:2]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.LUT.Shaper:0]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.LUT.Size:32]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
+[2026.12.09-03.50.19:468][971]LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
+[2026.12.09-03.50.19:468][971]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:16.0]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:512]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Precision:0]]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
+[2026.12.09-03.50.19:468][971]LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[pcg.Quality:3]]
+[2026.12.09-03.50.19:468][971]LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
+[2026.12.09-03.50.19:468][971]LogRenderer: Forcing update for all mesh draw commands: SkyLight real-time capture change
+[2026.12.09-03.50.19:468][971]LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
+[2026.12.09-03.50.19:469][971]LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
+[2026.12.09-03.50.19:469][971]LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
+[2026.12.09-03.50.19:469][971]LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+[2026.12.09-03.50.19:477][971]LogRenderer: Forcing update for all mesh draw commands: SkyLight real-time capture change
+[2026.12.09-03.50.19:484][971]LogMovieRenderPipeline: Restoring CVar "r.Lumen.HardwareRayTracing" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.Lumen.Reflections.HardwareRayTracing" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.Lumen.TranslucencyReflections.FrontLayer.Enable" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.09-03.50.19:485][971]LogRenderer: Forcing update for all mesh draw commands: SkyLight real-time capture change
+[2026.12.09-03.50.19:549][971]Scene texture extent history reset. Next scene render will reallocate textures at the requested size.
+[2026.12.09-03.50.19:549][971]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:04:50.186
+[2026.12.09-03.50.19:550][971]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:04:52.037.
+[2026.12.09-03.50.19:550][971]LogCore: FUnixPlatformMisc::RequestExit(bForce=false, ReturnCode=0, CallSite=<NoCallSiteInfo>)
+[2026.12.09-03.50.19:550][971]LogCore: FUnixPlatformMisc::RequestExit(0, <NoCallSiteInfo>)
+[2026.12.09-03.50.19:550][971]LogGenericPlatformMisc: FPlatformMisc::RequestExit(0, <NoCallSiteInfo>)
+[2026.12.09-03.50.19:550][971]LogCore: Engine exit requested (reason: GenericPlatform RequestExit)
+[2026.12.09-03.50.19:553][972]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2026.12.09-03.50.19:556][972]LogRenderer: Display: Recreating Shadow.Virtual.PhysicalPagePool due to size or flags change. This will also drop any cached pages.
+[2026.12.09-03.50.19:597][972]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
+[2026.12.09-03.50.19:597][972]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
+[2026.12.09-03.50.19:597][972]LogInit: Display: PreExit Game.
+[2026.12.09-03.50.19:597][972]LogWorld: BeginTearingDown for /Game/Lpbf/video1_chamber/L_video1_chamber
+[2026.12.09-03.50.19:599][972]LogWorld: UWorld::CleanupWorld for L_video1_chamber, bSessionEnded=true, bCleanupResources=true
+[2026.12.09-03.50.19:610][972]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.09-03.50.19:611][972]LogRuntimeTelemetry: Recording EnginePreExit events
+[2026.12.09-03.50.19:635][972]LogSlate: Window 'Lpbf (64-bit Development SF_VULKAN_SM6) ' being destroyed
+[2026.12.09-03.50.19:637][972]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+[2026.12.09-03.50.19:637][972]LogExit: Preparing to exit.
+[2026.12.09-03.50.19:842][972]LogUObjectHash: Compacting FUObjectHashTables data took   0.76ms
+[2026.12.09-03.50.19:851][972]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.12.09-03.50.19:851][972]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.09-03.50.19:853][972]LogEditorDataStorage: Deinitializing
+[2026.12.09-03.50.19:853][972]LogEditorDataStorage: De-initializing TEDS Compatibility.
+[2026.12.09-03.50.19:853][972]LogEditorDataStorage: De-initialized TEDS Compatibility.
+[2026.12.09-03.50.19:853][972]LogEditorDataStorage: De-initializing TEDS Core.
+[2026.12.09-03.50.19:853][972]LogEditorDataStorage: Resetting TEDS Core.
+[2026.12.09-03.50.19:853][972]LogEditorDataStorage: Reset TEDS Core.
+[2026.12.09-03.50.19:853][972]LogEditorDataStorage: De-initialized TEDS Core.
+[2026.12.09-03.50.19:877][972]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.09-03.50.19:889][972]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2026.12.09-03.50.19:910][972]LogExit: Game engine shut down
+[2026.12.09-03.50.19:922][972]LogRenderer: Forcing update for all mesh draw commands: SkyLight real-time capture change
+[2026.12.09-03.50.20:188][972]LogEditorDataStorage: Destroyed TEDS Core.
+[2026.12.09-03.50.20:188][972]LogEditorDataStorage: Destroyed TEDS Compatibility.
+[2026.12.09-03.50.20:192][972]LogEditorDataStorage: Destroyed TEDS Core.
+[2026.12.09-03.50.20:192][972]LogEditorDataStorage: Destroyed TEDS Compatibility.
+[2026.12.09-03.50.20:259][972]LogExit: Object subsystem successfully closed.
+[2026.12.09-03.50.20:299][972]LogShaderCompilers: Display: Exiting ShaderCompilingThread
+[2026.12.09-03.50.21:846][972]LogChaosDD: Chaos Debug Draw Shutdown
+[2026.12.09-03.50.21:882][972]LogEOSShared: Shutdown EOS_Shutdown Result=[EOS_Success]
+[2026.12.09-03.50.21:882][972]RenderDocPlugin: plugin has been unloaded.
+[2026.12.09-03.50.21:888][972]LogNFORDenoise: NFORDenoise function shutting down
+[2026.12.09-03.50.21:896][972]LogPakFile: Destroying PakPlatformFile
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Warning: Found 1 unfreed allocations!
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display: /******************************************* Device Memory ********************************************\
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display: Max memory allocations 4294967295.
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display: 2 Device Memory Heaps:
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display:   0: Flags 0x1 - Size 48305799168 (46068.00 MB) - Used 3637248 (0.01%) - DeviceLocal - PrimaryHeap
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display:   1: Flags 0x0 - Size 405289076736 (386513.78 MB) - Used 0 (0.00%)
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display: 5 Device Memory Types (Not unified):
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display:   1: Flags 0x00001 - Heap  0 - VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display:   4: Flags 0x00007 - Heap  0 - VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT|VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display:   0: Flags 0x00000 - Heap  1 - 
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display:   2: Flags 0x00006 - Heap  1 - VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display:   3: Flags 0x0000e - Heap  1 - VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT|VK_MEMORY_PROPERTY_HOST_CACHED_BIT
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display: Memory Budget Extension:
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display: 	         | Usage                     | Budget          | Size            |
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display: 	 HEAP 00 |   9.87% /       4545.00 MB |      39341.88 MB |      46068.00 MB |
+[2026.12.09-03.50.22:057][972]LogVulkanRHI: Display: 	 HEAP 01 |   0.03% /        126.30 MB |     386513.78 MB |     386513.78 MB |
+[2026.12.09-03.50.22:058][972]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+[2026.12.09-03.50.22:058][972]LogVulkanRHI: Display: Device Memory: 1 allocations on 2 heaps
+[2026.12.09-03.50.22:058][972]LogVulkanRHI: Display: 	Heap 0, 1 allocations
+[2026.12.09-03.50.22:058][972]LogVulkanRHI: Display: 		Alloc AllocSize(MB) TotalSize(MB)    Handle
+[2026.12.09-03.50.22:058][972]LogVulkanRHI: Display: 		    0         3.469         0.000 0x7fd73015d190
+[2026.12.09-03.50.22:058][972]LogVulkanRHI: Display: 		Total Allocated 3.47 MB, Peak 4998.97 MB
+[2026.12.09-03.50.22:058][972]LogVulkanRHI: Display: 	Heap 1, 0 allocations
+[2026.12.09-03.50.22:058][972]LogVulkanRHI: Display: 		Total Allocated 0.00 MB, Peak 296.00 MB
+[2026.12.09-03.50.22:058][972]LogVulkanRHI: Display: Blocks Kept alive Current Frame (-1) 
+[2026.12.09-03.50.22:058][972]LogVulkanRHI: Display: Free Blocks in Allocations:
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Warning: Found 1 unfreed allocations!
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: /******************************************* Device Memory ********************************************\
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: Max memory allocations 4294967295.
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 2 Device Memory Heaps:
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display:   0: Flags 0x1 - Size 48305799168 (46068.00 MB) - Used 3637248 (0.01%) - DeviceLocal - PrimaryHeap
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display:   1: Flags 0x0 - Size 405289076736 (386513.78 MB) - Used 0 (0.00%)
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 5 Device Memory Types (Not unified):
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display:   1: Flags 0x00001 - Heap  0 - VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display:   4: Flags 0x00007 - Heap  0 - VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT|VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display:   0: Flags 0x00000 - Heap  1 - 
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display:   2: Flags 0x00006 - Heap  1 - VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display:   3: Flags 0x0000e - Heap  1 - VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT|VK_MEMORY_PROPERTY_HOST_CACHED_BIT
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: Memory Budget Extension:
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 	         | Usage                     | Budget          | Size            |
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 	 HEAP 00 |   9.87% /       4545.00 MB |      39341.88 MB |      46068.00 MB |
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 	 HEAP 01 |   0.03% /        126.30 MB |     386513.78 MB |     386513.78 MB |
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: Device Memory: 0 allocations on 2 heaps
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 	Heap 0, 1 allocations
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 		Alloc AllocSize(MB) TotalSize(MB)    Handle
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 		    0         3.469         0.000 0x7fd73015d190
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 		Total Allocated 3.47 MB, Peak 4998.97 MB
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 	Heap 1, 0 allocations
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: 		Total Allocated 0.00 MB, Peak 296.00 MB
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: Blocks Kept alive Current Frame (-1) 
+[2026.12.09-03.50.22:250][972]LogVulkanRHI: Display: Free Blocks in Allocations:
+[2026.12.09-03.50.22:307][972]LogExit: Exiting.
+[2026.12.09-03.50.22:307][972]LogInit: Tearing down SDL.
+Shutdown handler: cleanup.

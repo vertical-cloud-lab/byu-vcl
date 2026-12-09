@@ -277,9 +277,31 @@ RTX_PRO_6000 = {
 }
 
 
+LPBF_ORDER = ["video1_intro", "video1_kit", "video1_chamber", "video1_parts", "video1_module", "video1_process",
+              "video1_tray", "video1_build", "video2_install", "video3_robots", "video4a_powder", "video4b_print"]
+
+
+def video_info(v: Path) -> dict:
+    """a pack's video.txt: path, bytes, sha256, then ffprobe's key=value lines"""
+    if not v.exists():
+        return {}
+    return dict(line.split(": ", 1) if ": " in line else line.split("=", 1) for line in v.read_text().splitlines()
+                if ": " in line or "=" in line)
+
+
+def mb(kv: dict) -> str:
+    return f"{int(kv['bytes']) / 1e6:.1f} MB" if kv.get("bytes", "").isdigit() else "?"
+
+
+def secs(kv: dict) -> str:
+    return f"{float(kv['duration']):.1f} s" if kv.get("duration", "").replace(".", "", 1).isdigit() else "?"
+
+
 def cmd_lpbf_summary(d: Path):
     d = Path(d)
-    scene = (d / "scene.txt").read_text().strip() if (d / "scene.txt").exists() else "?"
+    if not (d / "scene.txt").exists():
+        return lpbf_summary_run(d)
+    scene = (d / "scene.txt").read_text().strip()
     print(f"## LPBF render on ORC, {d.resolve().name}: `{scene}`\n")
     print_jobs(d / "sacct.txt")
     t = d / "timing.tsv"                    # chain.sh: step, scene, start, end (epoch s), exit code
@@ -314,6 +336,131 @@ def cmd_lpbf_summary(d: Path):
         res = load(r)
         flat = {k: v for k, v in res.items() if isinstance(v, (str, int, float, bool)) and len(str(v)) < 120}
         print("**Build result:** " + ", ".join(f"{k} = {v}" for k, v in flat.items()) + "\n")
+
+
+def lpbf_summary_run(d: Path):
+    """orc.sh pack lpbf's layout since 2026-12-09: the run's jobs and timings at the top, a folder per scene"""
+    stamp = d.resolve().name
+    scenes = [p.name for p in d.iterdir() if p.is_dir() and p.name != "logs"]
+    scenes.sort(key=lambda n: (LPBF_ORDER.index(n) if n in LPBF_ORDER else len(LPBF_ORDER), n))
+    renders = [n for n in scenes if n != "video1_build"]   # video1_build is the chapters joined, not a render
+    joined = ", and video 1's chapters joined" if "video1_build" in scenes else ""
+    print(f"## LPBF renders on ORC, {stamp}: {len(renders)} scenes{joined}\n")
+    print_jobs(d / "sacct.txt")
+    lane = {}
+    log = d / "logs" / "chain.log"
+    if log.exists():
+        for m in re.finditer(r"chain(?:\[(\w+)\])?: build (\S+)", log.read_text(errors="replace")):
+            lane[m.group(2)] = m.group(1) or "a"
+    steps = {}                                  # scene -> step -> [(start, end, exit)]
+    t = d / "timing.tsv"
+    for line in (t.read_text().splitlines() if t.exists() else []):
+        f = line.split("\t")
+        if len(f) == 5 and f[2].isdigit() and f[3].isdigit():
+            steps.setdefault(f[1], {}).setdefault(f[0], []).append((int(f[2]), int(f[3]), f[4]))
+
+    def span(rows):
+        if not rows:
+            return ""
+        out = [took(b - a) + ("" if code == "0" else f" (exit {code})") for a, b, code in rows]
+        return ", then ".join(out)
+
+    # each scene's rendering window (its first frame to its last): a frame takes several times longer while the other
+    # lane renders on the same card, so the pace is labeled alone or beside
+    win = {}
+    for n in scenes:
+        fj = load(d / n / "frames.json") if (d / n / "frames.json").exists() else {}
+        if fj.get("count", 0) > 1:
+            win[n] = (fj["first"], fj["last"])
+
+    def shared(n) -> float:
+        """the share of n's rendering window during which another scene was rendering too"""
+        a, b = win[n]
+        iv = sorted((max(a, c), min(b, e)) for m, (c, e) in win.items() if m != n and min(b, e) > max(a, c))
+        tot, cs, ce = 0.0, None, None
+        for x, y in iv:
+            if ce is None or x > ce:
+                tot += (ce - cs) if ce is not None else 0.0
+                cs, ce = x, y
+            else:
+                ce = max(ce, y)
+        tot += (ce - cs) if ce is not None else 0.0
+        return tot / (b - a) if b > a else 0.0
+
+    def beside(n) -> str:
+        f = shared(n)
+        return "alone" if f < 0.05 else f"the other lane rendering {f:.0%} of the time"
+
+    print("**Scenes** (`chain.sh`'s `timing.tsv`, the frames' own times, and the videos; times UTC):\n")
+    print("| Scene | Lane | Frames | Build | Render | To the first frame | A frame | Encode | Video |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    total_frames, first, last, per = 0, None, None, []
+    for n in scenes:
+        sd = d / n
+        st = steps.get(n, {})
+        fj = load(sd / "frames.json") if (sd / "frames.json").exists() else {}
+        rec = load(sd / "record.json") if (sd / "record.json").exists() else {}
+        kv = video_info(sd / "video.txt")
+        count = fj.get("count", 0)
+        frames = f"{count:,}" + (f" of {rec['n_frames']:,}" if rec.get("n_frames") and rec["n_frames"] != count else "")
+        if not count:
+            frames = ""
+        total_frames += count
+        ren = st.get("render", [])
+        to_first = per_frame = ""
+        if ren and count:
+            a = ren[-1][0]
+            to_first = took(fj["first"] - a)
+            if count > 1:
+                pf = (fj["last"] - fj["first"]) / (count - 1)
+                per_frame = f"{pf:.3f} s, {beside(n)}"
+                per.append((count, pf, shared(n)))
+        enc = st.get("encode", []) or st.get("join", [])
+        video = f"{mb(kv)}, {secs(kv)}" if kv else ""
+        build = span(st.get("build", []) + st.get("rebuild", []))
+        print(f"| `{n}` | {lane.get(n, '' if n == 'video1_build' else '?')} | {frames} | {build} | {span(ren)} | "
+              f"{to_first} | {per_frame} | {span(enc)} | {video} |")
+        for rows in st.values():
+            for a, b, _ in rows:
+                first = a if first is None else min(first, a)
+                last = b if last is None else max(last, b)
+    print()
+    if first is not None:
+        print(f"From the first step's start ({utc(str(first), '%H:%M:%S')}) to the last step's end "
+              f"({utc(str(last), '%H:%M:%S')}): {took(last - first)}, {total_frames:,} frames in all. ", end="")
+        groups = (("Scenes that rendered alone took", [(c, pf) for c, pf, f in per if f < 0.05]),
+                  ("Scenes that rendered while the other lane did too, for most of their time, took",
+                   [(c, pf) for c, pf, f in per if f > 0.5]),
+                  ("The rest, beside the other lane for part of their time, took",
+                   [(c, pf) for c, pf, f in per if 0.05 <= f <= 0.5]))
+        for what, rows in groups:
+            if rows:
+                w = sum(c * pf for c, pf in rows) / sum(c for c, _ in rows)
+                print(f"{what} {w:.3f} s a frame ({sum(c for c, _ in rows):,} frames). ", end="")
+        print("On 2026-12-01, PR 488's two lanes on a rented RTX PRO 6000 took about 1 h to 1 h 55 min for all eleven "
+              "scenes, and on 2026-12-06 `video2_install` alone rendered on this kind of card at 0.123 s a frame.\n")
+    vids = [(n, video_info(d / n / "video.txt")) for n in scenes]
+    vids = [(n, kv) for n, kv in vids if kv]
+    if vids:
+        print("**Videos** (left on ORC; size and sha256 as there):\n")
+        print("| Video | Path on ORC | Stream | Length | Bytes | sha256 |")
+        print("|---|---|---|---|---|---|")
+        for n, kv in vids:
+            stream = f"{kv.get('codec_name', '?')} {kv.get('width', '?')}x{kv.get('height', '?')} at {kv.get('r_frame_rate', '?')} fps"
+            print(f"| `{n}.mp4` | `{kv.get('path', '?')}` | {stream} | {secs(kv)} | {kv.get('bytes', '?')} | "
+                  f"`{kv.get('sha256', '?')}` |")
+        print()
+    k = d / "engine_kept.txt"
+    if k.exists():
+        print("**The engine's lasting copy** (`MANIFEST.txt` beside it):\n")
+        print("```\n" + k.read_text().rstrip() + "\n```\n")
+    sheets = [n for n in scenes if (d / n / "contact.jpg").exists()]
+    if sheets:
+        print("**Contact sheets** (6 evenly spaced frames each):\n")
+        for n in sheets:
+            fj = load(d / n / "frames.json") if (d / n / "frames.json").exists() else {}
+            pick = ", ".join(str(x) for x in fj.get("picked", []))
+            print(f"`{n}`" + (f", frames {pick}" if pick else "") + f":\n\n![{n}]({n}/contact.jpg)\n")
 
 
 def cmd_smoke_summary(d: Path):

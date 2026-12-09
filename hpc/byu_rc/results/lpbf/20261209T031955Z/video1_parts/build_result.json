@@ -1,0 +1,70 @@
+{
+ "ok": true,
+ "stage": "done",
+ "notes": [
+  "parameter keys: call form 2 for this engine"
+ ],
+ "fallbacks": [],
+ "engine": "5.8.4-58902052+++UE5+Release-5.8",
+ "name": "video1_parts",
+ "relight": false,
+ "material_keys": true,
+ "meshes": 267,
+ "calibration": {
+  "min": [
+   0.0,
+   -20.0,
+   0.0
+  ],
+  "max": [
+   10.0,
+   0.0,
+   30.000001907348633
+  ],
+  "a": 1.0000000211927624,
+  "P": [
+   [
+    0,
+    1.0
+   ],
+   [
+    1,
+    1.0
+   ],
+   [
+    2,
+    1.0
+   ]
+  ],
+  "identity": true
+ },
+ "materials": 28,
+ "objects": {
+  "actors": 377,
+  "bound": 377,
+  "transform_keys": 1096,
+  "visibility_keys": 1063,
+  "material_keys": 704,
+  "material_tracks_failed": 0
+ },
+ "camera": {
+  "keys": 142,
+  "shots": 3
+ },
+ "fill": null,
+ "job_settings": [
+  "MoviePipelineAntiAliasingSetting",
+  "MoviePipelineConsoleVariableSetting",
+  "MoviePipelineDeferredPassBase",
+  "MoviePipelineGameOverrideSetting",
+  "MoviePipelineImageSequenceOutput_PNG",
+  "MoviePipelineOutputSetting"
+ ],
+ "queue": {
+  "asset": "/Game/Lpbf/video1_parts/Q_video1_parts.Q_video1_parts",
+  "manifest": "MovieRenderPipeline/Q_video1_parts.utxt",
+  "jobs": 1,
+  "frames_dir": "~/vcl_hpc/lpbf_work/lpbf/frames/video1_parts"
+ },
+ "seconds": 26.1
+}

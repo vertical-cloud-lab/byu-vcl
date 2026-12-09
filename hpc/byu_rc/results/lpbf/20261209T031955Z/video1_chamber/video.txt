@@ -1,0 +1,9 @@
+path: ~/vcl_hpc/lpbf_work/lpbf/out/video1_chamber.mp4
+bytes: 7557063
+sha256: e8da90130275d9fadd98794c0cf9ab3b51c88c5838b7a63fbed7801fb92b06a2
+codec_name=h264
+width=1920
+height=1080
+r_frame_rate=30/1
+nb_frames=661
+duration=22.033333

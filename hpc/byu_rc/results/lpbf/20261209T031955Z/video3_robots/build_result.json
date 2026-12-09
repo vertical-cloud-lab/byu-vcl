@@ -1,0 +1,70 @@
+{
+ "ok": true,
+ "stage": "done",
+ "notes": [
+  "parameter keys: call form 2 for this engine"
+ ],
+ "fallbacks": [],
+ "engine": "5.8.4-58902052+++UE5+Release-5.8",
+ "name": "video3_robots",
+ "relight": false,
+ "material_keys": true,
+ "meshes": 783,
+ "calibration": {
+  "min": [
+   0.0,
+   -20.0,
+   0.0
+  ],
+  "max": [
+   10.0,
+   0.0,
+   30.000001907348633
+  ],
+  "a": 1.0000000211927624,
+  "P": [
+   [
+    0,
+    1.0
+   ],
+   [
+    1,
+    1.0
+   ],
+   [
+    2,
+    1.0
+   ]
+  ],
+  "identity": true
+ },
+ "materials": 227,
+ "objects": {
+  "actors": 895,
+  "bound": 280,
+  "transform_keys": 553881,
+  "visibility_keys": 550,
+  "material_keys": 820,
+  "material_tracks_failed": 0
+ },
+ "camera": {
+  "keys": 3903,
+  "shots": 10
+ },
+ "fill": null,
+ "job_settings": [
+  "MoviePipelineAntiAliasingSetting",
+  "MoviePipelineConsoleVariableSetting",
+  "MoviePipelineDeferredPassBase",
+  "MoviePipelineGameOverrideSetting",
+  "MoviePipelineImageSequenceOutput_PNG",
+  "MoviePipelineOutputSetting"
+ ],
+ "queue": {
+  "asset": "/Game/Lpbf/video3_robots/Q_video3_robots.Q_video3_robots",
+  "manifest": "MovieRenderPipeline/Q_video3_robots.utxt",
+  "jobs": 1,
+  "frames_dir": "~/vcl_hpc/lpbf_work/lpbf/frames/video3_robots"
+ },
+ "seconds": 96.0
+}
