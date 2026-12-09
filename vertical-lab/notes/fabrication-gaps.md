@@ -175,8 +175,8 @@ Two add-ons, each worth its cost only after the dry tests pass:
 3. **When the coupling arrives (week 4-8, Stäubli's lead time is unknown):** crimp and fit the modules, plumb the
    fluid lines, and run the tests below.
 
-One student at about 10 hours a week builds it; someone who can sign off the wiring checks it before the first stroke.
-About 150-200 hours of work, 8-10 weeks on the calendar, most of it waiting for Stäubli.
+About 150-200 hours of work: one student at about 20 hours a week, or two at 10, with someone who can sign off the
+wiring checking it before the first stroke. 8-10 weeks on the calendar, most of it waiting for Stäubli.
 
 ### The test plan
 
@@ -246,7 +246,7 @@ untested is the lab's fingers and pads, which item 5 takes.
 - **The candidate rooms are drawings and listings.** PR [#344](https://github.com/vertical-cloud-lab/byu-vcl/pull/344)
   laid out 3,000, 6,000 and 10,000 ft² high bays, and found 36 ft buildings in Springville, Bluffdale and Herriman; PR
   [#489](https://github.com/vertical-cloud-lab/byu-vcl/pull/489) looked at a small high bay and co-location. CB 154 is
-  known from its annotated floor plan (`cb154-annotated.pdf`) and PR
+  known from its annotated floor plan ([`cb154-annotated.pdf`](https://github.com/vertical-cloud-lab/byu-vcl/blob/9c49a13/cb154-annotated.pdf)) and PR
   [#441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441)'s true-scale three.js model, which draws every
   position without direct evidence dashed and marked "≈".
 - **A part scanner is coming.** A Bambu Lab S1 ($1,699) has been on an ME order since 2026-11-26
@@ -290,7 +290,64 @@ routes.
 
 ## 3. Instrument integration standards
 
-(Being written.)
+(The per-instrument table and what is already decided are being filled in.)
+
+### The integration layer we recommend
+
+**One station contract, whatever each instrument speaks underneath.** Every station (an instrument with its driver,
+one of the lab's own devices, a dock, a Shuttle) offers the scheduler the same few calls:
+
+| Call | What it does |
+|---|---|
+| `Status` | a state (offline, idle, busy, error, maintenance) with an error code and message, observable |
+| `ReadyToLoad`, `ReadyToUnload` | whether an arm may reach in: doors open, motion stopped, interlocks made |
+| `Start(protocol, parameters) → run` | starts a run; the same `run` id twice does nothing the second time |
+| `Progress(run)`, `Abort(run)` | an observable run, and a safe stop |
+| `Results(run)` | files (by URI) and their metadata, with timestamps |
+| `Door(open/close)`, `Lid(...)` | where the station has one, or where the lab adds one |
+| `Identity` | maker, model, serial, firmware, calibration dates |
+
+Two rules come from the vertical lab itself:
+
+- **A run survives the tray's transit.** A tray loses its network for about 12 s each way (item 4). Calls are
+  idempotent and runs resumable, so a dropped connection is a retry, not a failure. The tray agent buffers what the
+  instruments write while the tray is unplugged.
+- **Simulated and real stations answer the same calls.** The digital twin (PR
+  [#427](https://github.com/vertical-cloud-lab/byu-vcl/pull/427)) already models each station (`twin/facility.py`,
+  `twin/instruments/`). If the twin's stations and the real drivers share the contract, the scheduler that the twin
+  runs is the one the lab runs, and real stations can replace simulated ones one at a time.
+
+**The transport: SiLA 2 for the instruments, OPC UA for the machinery, one gateway between them.**
+
+- **SiLA 2** for lab instruments and the lab's own devices. It was made for this: commands, observable commands for
+  long runs, properties, errors and discovery over gRPC, with a maintained Python implementation
+  ([`sila2`](https://pypi.org/project/sila2/), sila_python) that generates server and client code from a feature
+  definition. It is free.
+- **OPC UA** for the Shuttles, PLCs and machine tools, which speak it (or MTConnect, read-only) already. LADS, the OPC
+  UA companion specification for laboratory and analytical devices (OPC 30500-1), has been usable since December 2023
+  ([SPECTARIS](https://analytik.news/en/press/2023/255.html)), but few instruments ship it yet. Where one does, the
+  gateway maps it onto the same contract.
+- **MQTT stays for telemetry,** as the lab already uses it (HiveMQ): states, sensor readings and camera events to
+  dashboards and logs. Commands don't go over MQTT, because it has no request-and-reply or errors of its own.
+- **The orchestrator:** before writing one, try [MADSci](https://github.com/AD-SDL/MADSci) (Argonne's modular
+  framework for autonomous labs: workcell, experiment, resource, data and event managers; JOSS 2026), with a thin
+  bridge from its device nodes to SiLA 2. Its resource manager is the kind of thing the vertical lab's 1,506 jars and
+  eighteen trays need. It is still a pre-release, so the trial is part of the work.
+
+**Networking.** The tailnet grants devices only `tcp:22`, and new services on a Pi should listen on `127.0.0.1`
+(CLAUDE.md, "Tailscale"). So a SiLA 2 server on a lab Pi is reached over an SSH tunnel, or its port is added to that
+tag's grant in `vertical-cloud-lab/tailscale-policy` by pull request.
+
+### What the lab's own devices should expose
+
+| Device | Today | What it should expose |
+|---|---|---|
+| **CubXL** (CubOS on its Pi) | CubOS listens on `127.0.0.1:8742`. A run is `cubos/tools/cubxl_run.py` over SSH: checks, gates (`validate_setup`, `run_protocol --mock`, `passive_shadow`), the run, post-run, and `summary.json`, with exit codes 0-3 | A SiLA 2 server on the Pi wrapping exactly that: `Start(gantry, deck, protocol)` as an observable command whose stages are its progress; exit code 2 (a check refused, nothing moved) and 1 (it ran and failed) as distinct errors; `summary.json` and the camera and plunger traces as results; `ReadyToLoad` from the gantry's park and the capper; and a safe `Abort` (feed hold, plunger stop), which CubOS needs anyway. Offer it upstream as a CubOS feature through the fork (CLAUDE.md, "Contributing to CubOS") |
+| **Powder doser** (Pico firmware, a Pi runner, an A&D balance on RS-232) | Claude doses from pull-request comments over SSH ([powder-doser#166](https://github.com/vertical-cloud-lab/powder-doser/pull/166)) | `Dose(powder, target_mg, tolerance_mg, vessel)` as an observable command with its phases (bulk, trickle, tap) and the mass trace as progress; `Tare`; `Balance` (stable, drift, last check weight); for the multi-doser, `SelectModule` and each module's powder level, which the orchestrator's resource manager tracks |
+| **Atomizer** (AMAZEMET rePowder; Weintek cMT2166X HMI) | A person presses the HMI's keys (DAL's SOP, steps 1-35). AMAZEMET's newer units have an "Advanced Control Cabinet" with a PLC and an API ([DAL#151](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/151)) | Read-only first: chamber pressure, temperatures, the generator's power, the lid's and door's locks, from AMAZEMET's interface if it allows one, else a camera on the HMI ("a camera positioned above the HMI is probably the quickest way", DAL#151) feeding `Status` and `ReadyToUnload` (atmosphere reached). `Start` only through AMAZEMET's API, with a person's acknowledgment, and the main isolator stays manual ([`atomizer_automation.md`](atomizer_automation.md)) |
+
+The three, with the OT-2 (whose HTTP API is documented), are the place to prove the contract: a scheduler running a
+small corrosion-and-dosing loop across them in CB 154, before any vertical-lab instrument is bought.
 
 ## 4. Custom electronics
 
