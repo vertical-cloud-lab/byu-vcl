@@ -1,6 +1,6 @@
 # Round 6f's compute budget: the plans as cut
 
-Made by `python out/twin6/checks/r6f/budget.py` from the plans (twin tree `71bb2c7`, commit `8e905f2`). CPU-hours on the EPYC 9V45; waves on Actions are workflow dispatches of 5.2 h of runs, on ORC Slurm tasks of 23 h; wall-clock is a plan's waves back to back, its jobs side by side, the gaps between waves not counted. Everything is simulated.
+Made by `python out/twin6/checks/r6f/budget.py` from the plans (twin tree `619127a`, commit `adf3b41`). CPU-hours on the EPYC 9V45; waves on Actions are workflow dispatches of 5.2 h of runs, on ORC Slurm tasks of 23 h; wall-clock is a plan's waves back to back, its jobs side by side, the gaps between waves not counted. Everything is simulated.
 
 | Plan | Where | Runs | CPU-hours | Jobs | Waves or tasks (9V45 / 7763) | Wall-clock h (9V45 / 7763) | `MEM` a task |
 |---|---|---|---|---|---|---|---|

@@ -18,8 +18,8 @@
     "7763": 3.65
    },
    "mem": null,
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "tier2",
@@ -38,8 +38,8 @@
     "7763": 2.65
    },
    "mem": null,
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "tier3",
@@ -58,8 +58,8 @@
     "7763": 1.01
    },
    "mem": null,
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "tier4",
@@ -78,8 +78,8 @@
     "7763": 2.11
    },
    "mem": null,
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "tier5",
@@ -98,8 +98,8 @@
     "7763": 3.62
    },
    "mem": null,
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "decade",
@@ -118,8 +118,8 @@
     "7763": 13.97
    },
    "mem": null,
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "saas",
@@ -138,8 +138,8 @@
     "7763": 2.93
    },
    "mem": null,
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "tier1b_orc",
@@ -158,8 +158,8 @@
     "7763": 2133.45
    },
    "mem": "128G",
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "tier2_orc",
@@ -178,8 +178,8 @@
     "7763": 354.31
    },
    "mem": "32G",
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "tier3_orc",
@@ -198,8 +198,8 @@
     "7763": 143.57
    },
    "mem": "32G",
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "tier4_orc",
@@ -218,8 +218,8 @@
     "7763": 230.88
    },
    "mem": "32G",
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "tier5_orc",
@@ -238,8 +238,8 @@
     "7763": 145.69
    },
    "mem": "32G",
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "saas_orc",
@@ -258,8 +258,8 @@
     "7763": 371.71
    },
    "mem": "16G",
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "saas_max",
@@ -278,8 +278,8 @@
     "7763": 763.6
    },
    "mem": "16G",
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "saas_bofn",
@@ -298,8 +298,8 @@
     "7763": 220.29
    },
    "mem": "16G",
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "decade_pkgfn3",
@@ -318,8 +318,8 @@
     "7763": 19209.96
    },
    "mem": null,
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   },
   {
    "plan": "decade_bofn3",
@@ -338,8 +338,8 @@
     "7763": 15081.54
    },
    "mem": null,
-   "twin_tree": "71bb2c7",
-   "commit": "8e905f2"
+   "twin_tree": "619127a",
+   "commit": "adf3b41"
   }
  ],
  "totals": {
