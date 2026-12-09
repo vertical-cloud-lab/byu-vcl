@@ -179,6 +179,8 @@ class GPBO3(P2.GPBO):
             return acts + [dict(a) for a in self._cache[:n - len(acts)]]
         X = np.array([self.space.encode(v["design_inputs"][d]) for d, _ in obs])
         y = np.array([u for _, u in obs])
+        if getattr(self.node, "bound", None) is not None:  # round 6g: the simulated hour, for the record of its switch
+            self.node.sim_h = v.get("now_h") if isinstance(v, dict) else None
         self.node.fit(X, y)
         g = self.TINY(self.node)
         Xp = np.array(list(self.inflight_x.values())) if self.inflight_x else np.zeros((0, X.shape[1]))
@@ -205,7 +207,9 @@ class GPBO3(P2.GPBO):
         if led is not None:                    # round 6f (``think``): the acquisition's time on the reference machine
             from twin.opt import think6
             acq = think6.saas_acq_s if getattr(self.node, "kind", "gp") == "saas_nuts" else think6.gpbo_acq_s
-            think6.charge(led, "acq", acq(len(y), X.shape[1]))
+            # round 6g: a bounded GP's acquisition is on its subset's rows (``TINY`` holds those)
+            n_acq = int(self.node.n) if getattr(self.node, "bounded", None) is not None else len(y)
+            think6.charge(led, "acq", acq(n_acq, X.shape[1]))
         return acts[:n]
 
 

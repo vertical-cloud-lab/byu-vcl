@@ -114,13 +114,21 @@ NOTES6E = dict(t="2026-12-09", pr=427, by="sgbaird", comment=7543220913,
                     "cold is data, the policy learns that the region fails, and the furnace setpoint may be raised "
                     "for alloys like it, within the furnace's real limit")
 
-R6C = ("used", "hetero", "stock", "consum", "cold", "uncap", "think")
+R6C = ("used", "hetero", "stock", "consum", "cold", "uncap", "think", "bound")
 # Round 6f's threshold: SAASBO keeps its SAAS GP while a suggestion takes at most this many hours on the reference
 # machine (twin/opt/think6.py ``REF``), and switches to the default GP for good once the next one would take longer
 # (notes/twin_round6.md, section 17). Half an hour is about a quarter of the automated atomizer's aluminum run
 # (2.2 h, round5.ATOM_RUN_H) and a sixth of its copper run (3.4 h): a suggestion longer than that holds the lab's
 # bottleneck idle for a large share of a run whenever the next run waits on it
 SAAS_MAX_H = 0.5
+# Round 6g's threshold (Sterling, issue 557, 2026-12-09: "a suggestion-time switch for every GP, like SAASBO's"):
+# a default GP (GP-BO's, SAASBO's after its switch, each node of BOFN, pKGFN and BOFN-SAAS) fits on all its rows
+# while a suggestion that refits it would take at most this many hours on the reference machine, and past that on a
+# fixed number of them, chosen afresh at every fit (twin/opt/think6.py ``attach_bound``, twin/opt/gp.py
+# ``subset_rows``). The same half hour as SAASBO's, tied to the same cycle: the automated atomizer's run (2.2 h for
+# aluminum, 3.4 h for copper), and the networks are asked about as often as it runs (copper's 8.6 times a day against
+# 7 runs; aluminum's 3.3 against 11). One threshold for every GP in the grid (notes/twin_round6.md, section 18)
+BOUND_H = 0.5
 DRAW_DAYS = 3652                # every round 6c run draws ten years of market and breakdowns (prefix-identical runs)
 READOUT_DAYS = (730, 1096, 1826, 3652)          # two, three, five and ten years
 WITHIN = (0.05, 0.02, 0.01)       # the decade run: within 5, 2 and 1 % of the oracle's best
@@ -1233,6 +1241,9 @@ class Twin6c(R6B.Twin6b):
         self.think_on = bool(self.r6c.get("think"))
         self._think_marks = tuple(d * H for d in READOUT_DAYS)
         self.saas_max_h = float((opts or {}).get("saas_max_h", SAAS_MAX_H))
+        # round 6g (Sterling, issue 557, 2026-12-09): past ``bound_h`` hours a suggestion, a default GP fits on a fixed
+        # number of its rows that keeps refreshing (``bound``)
+        self.bound_h = float((opts or {}).get("bound_h", BOUND_H)) if self.r6c.get("bound") else None
         for pol in policies.values():
             nds = think6.nodes_of(pol)
             if self.r6c.get("uncap"):
@@ -1243,6 +1254,8 @@ class Twin6c(R6B.Twin6b):
                 for nd in nds:
                     if isinstance(nd, SaasNode):
                         nd.fallback_h = self.saas_max_h
+            if self.bound_h is not None:
+                think6.attach_bound(pol, self.bound_h)
 
     def report6(self) -> dict:
         r = super().report6()
@@ -1297,7 +1310,7 @@ def report6c(tw) -> dict:
     pre = (getattr(tw, "opts", None) or {}).get("pre0")
     if pre:
         out["pre0"] = dict(days=float(pre.get("days", PRE0["days"])), items=list(pre.get("items", PRE0["items"])))
-    if tw.r6c.get("uncap") or tw.r6c.get("think"):
+    if tw.r6c.get("uncap") or tw.r6c.get("think") or tw.r6c.get("bound"):
         out["r6f"] = report6f(tw)
     return out
 
@@ -1332,6 +1345,13 @@ def report6f(tw) -> dict:
             r["saas"] = dict(nodes=sum(1 for nd in nds if isinstance(nd, SaasNode)),
                              nuts_fits=sum(getattr(nd, "fits", 0) for nd in nds if isinstance(nd, SaasNode)),
                              switched=[x for x in sw if x is not None])
+        if getattr(tw, "bound_h", None) is not None:    # round 6g: each GP bounded, when, at what n and why
+            bnd = [nd for nd in nds if getattr(nd, "bound", None) is not None]
+            r["bound"] = dict(threshold_h=tw.bound_h,
+                              rows_max={str((nd.bound or {}).get("node")): (nd.bound or {}).get("m") for nd in bnd},
+                              rows_all={str(nd.bound.get("node")): int(getattr(nd, "rows", nd.n) or 0)
+                                        for nd in bnd if nd.ready()},
+                              switched=[dict(nd.bounded) for nd in bnd if getattr(nd, "bounded", None) is not None])
         out["campaigns"][k] = r
     return out
 

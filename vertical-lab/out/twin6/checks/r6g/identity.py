@@ -1,0 +1,78 @@
+"""Round 6g's switch off gives round 6f's runs exactly (round 6's standard: a new switch, off, changes nothing).
+
+    python out/twin6/checks/r6g/identity.py [REFERENCE]   # from vertical-lab; writes identity.json beside this file
+
+Round 6c's short GP-check runs (``twin.gpcheck6``'s ``runs_r6c``: the conventional lab's BOFN and pKGFN and the
+automated lab's BOFN, each in its own pinned interpreter, as the check runs them) on this tree, with round 6g's switch
+``bound`` left out of ``round6c.R6C`` (so ``r6c=True`` asks for exactly round 6f's switches), against the reference
+round 6f wrote on its own engine (``out/twin6/checks/gpcheck_r6c.json`` as committed in dfe40ab, before round 6g
+re-writes it): each run's row, event log and GP state must hash the same.
+
+``--on`` runs them with ``bound`` on instead, at the grid's threshold (``round6c.BOUND_H``), and reports the same
+three hashes against round 6f's: none of these runs reaches the threshold (their largest node has at most about 1,000
+rows by day 290), so the event log and the GP state must be round 6f's, and only the row, which reports the switch's
+settings, may differ.
+
+Everything is simulated.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+VL = HERE.parents[3]
+if str(VL) not in sys.path:
+    sys.path.insert(0, str(VL))
+OFF = ("bound",)
+
+
+def one(name: str, on: bool) -> dict:
+    from twin import round6c
+    if not on:
+        round6c.R6C = tuple(k for k in round6c.R6C if k not in OFF)
+    from twin import gpcheck6 as G
+    r = G.run(name)
+    return r
+
+
+def main(argv) -> int:
+    if len(argv) > 2 and argv[0] == "_one":
+        print(json.dumps(one(argv[1], argv[2] == "on")))
+        return 0
+    on = "--on" in argv
+    argv = [a for a in argv if a != "--on"]
+    from twin import gpcheck6 as G
+    ref_file = Path(argv[0]) if argv else G.REF_R6C
+    raw = Path(ref_file).read_bytes()
+    ref = json.loads(raw)["runs_r6c"]
+    out = dict(what=("round 6g's switch (bound) on, at round6c.BOUND_H" if on else "round 6g's switch (bound) off")
+               + ": round 6c's short GP-check runs against round 6f's reference",
+               reference="out/twin6/checks/gpcheck_r6c.json as committed in dfe40ab (round 6f)",
+               reference_sha256=hashlib.sha256(raw).hexdigest(), runs={})
+    ok = True
+    for name in sorted(ref):
+        p = subprocess.run([sys.executable, str(Path(__file__).resolve()), "_one", name, "on" if on else "off"],
+                           cwd=VL, env=G._env(), capture_output=True, text=True)
+        lines = [ln for ln in p.stdout.splitlines() if ln.startswith("{")]
+        if p.returncode != 0 or not lines:
+            out["runs"][name] = dict(error=(p.stderr or p.stdout)[-1500:])
+            ok = False
+            continue
+        r = json.loads(lines[-1])
+        same = {k: r[k] == ref[name][k] for k in ("row", "log", "gp")}
+        ok &= (same["log"] and same["gp"]) if on else all(same.values())
+        out["runs"][name] = dict(same=same, seconds=r.get("seconds"), n_results=r.get("n_results"),
+                                 n_bookings=r.get("n_bookings"))
+        print(name, same, r.get("seconds"), flush=True)
+    out["ok"] = ok
+    (HERE / ("identity_on.json" if on else "identity.json")).write_text(json.dumps(out, indent=1) + "\n")
+    print("identity:", "the same" if ok else "DIFFERENT")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

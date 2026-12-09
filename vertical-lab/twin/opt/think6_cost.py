@@ -92,12 +92,16 @@ def daily_counts(runs: list, days: int) -> list:
     return [float(st.median(col)) for col in zip(*per)]
 
 
-def gp_campaign(policy: str, counts: list, d: int, saas_max_h=None, fit_ratio=1.0, cap=None) -> dict:
+def gp_campaign(policy: str, counts: list, d: int, saas_max_h=None, fit_ratio=1.0, cap=None, bound_h=None) -> dict:
     """One campaign of a GP-BO or SAASBO run: the seconds on ``REF`` of its fits, rebuilds, NUTS chains and
-    acquisitions as its results grow (``counts``: results by day), uncapped, or capped at ``cap`` (round 6e's rule)."""
+    acquisitions as its results grow (``counts``: results by day), uncapped, or capped at ``cap`` (round 6e's rule).
+    ``bound_h`` (round 6g, ``bound``): past ``bound_rows`` its default GP fits on that many rows, refit on its own rule
+    counted in all its rows (``gp.Node.fit``); SAASBO's GP until its own switch is SAAS's, unbounded."""
     s = dict(fit=0.0, rebuild=0.0, nuts=0.0, acq=0.0)
     n_prev, n_fit, switched, nuts_acc = 0, 0, None, 0.0
     saas = policy == "saasbo"
+    mb = None if bound_h is None else T.bound_rows(lambda k: T.gp_suggest_s(k, d), bound_h)
+    bounded = None
     for day, c in enumerate(counts, start=1):
         n = int(c)
         live = n if cap is None else min(n, cap)
@@ -119,18 +123,24 @@ def gp_campaign(policy: str, counts: list, d: int, saas_max_h=None, fit_ratio=1.
                         nuts_acc -= 1.0
                     s["acq"] += T.saas_acq_s(m, d)
                     continue
-            elif m >= n_fit + GPBO_REFIT or n_fit == 0:
-                s["fit"] += T.map_fit_s(m, d)
+            k = m
+            if mb is not None and m > mb:              # round 6g: on its subset of mb rows
+                if bounded is None:
+                    bounded = dict(n=m, day=day, m=mb, predicted_h=round(T.gp_suggest_s(m, d) / 3600.0, 3))
+                k = mb
+            if m >= n_fit + GPBO_REFIT or n_fit == 0:
+                s["fit"] += T.map_fit_s(k, d)
                 n_fit = m
             else:
-                s["rebuild"] += T.rebuild_s(m, d)
-            s["acq"] += T.gpbo_acq_s(m, d)
+                s["rebuild"] += T.rebuild_s(k, d)
+            s["acq"] += T.gpbo_acq_s(k, d)
         if live >= 3:                                  # a day's own ask (24 h without a new result)
-            s["acq"] += (T.saas_acq_s if saas and switched is None else T.gpbo_acq_s)(live, d)
+            k = live if mb is None or bounded is None else min(live, mb)
+            s["acq"] += (T.saas_acq_s if saas and switched is None else T.gpbo_acq_s)(k, d)
         n_prev = n
     tot = sum(s.values())
     return dict(seconds=round(tot, 1), by={k: round(v, 1) for k, v in s.items()}, results=int(counts[-1]) if counts else 0,
-                switched=switched)
+                switched=switched, bounded=bounded)
 
 
 # ------------------------------------------------------------------------------------------------- BOFN and pKGFN
@@ -155,16 +165,23 @@ def tier1_rates(policy: str, lab: str) -> dict:
                     new=float(st.median(a["new"]))) for k, a in acc.items()}
 
 
-def net_campaign(policy: str, key: str, rates: dict, days: int, cap=None, saas=(), saas_max_h=None) -> dict:
+def net_campaign(policy: str, key: str, rates: dict, days: int, cap=None, saas=(), saas_max_h=None,
+                 bound_h=None) -> dict:
     """One campaign of a BOFN or pKGFN run over ``days``: its nodes' refits and rebuilds and its decisions, seconds
     on ``REF``, uncapped or capped at ``cap`` (round 6e's: past it a node is frozen). ``saas``: the nodes that are SAAS
     nodes (BOFN-SAAS), a NUTS chain an output at each decision that brings them rows until the next suggestion would
-    take longer than ``saas_max_h`` (``SaasNode._switch``), then BOFN's default GP."""
+    take longer than ``saas_max_h`` (``SaasNode._switch``), then BOFN's default GP. ``bound_h`` (round 6g, ``bound``):
+    each node's default GP past ``bound_rows`` of its law (``think6.node_suggest_s``) fits on that many rows, refit on
+    its own rule counted in all its rows, and the decisions are charged at those sizes."""
     s = dict(fit=0.0, rebuild=0.0, nuts=0.0, acq=0.0)
     nodes = NET_NODES[key]
     per_day = {nd: rates["done"].get(step, 0.0) * ratio for nd, (_, _, step, ratio, _) in nodes.items()}
     fitted = {nd: 0.0 for nd in nodes}
     switched = {}
+    bounded = {}
+    mb = {nd: (None if bound_h is None else
+               T.bound_rows(lambda k, _o=outs, _d=d: T.node_suggest_s(policy, key, k, _d, _o), bound_h))
+          for nd, (outs, d, _, _, _) in nodes.items()}
     dec_all, dec_new = rates["all"], rates["new"]
     for day in range(1, days + 1):
         sizes = []
@@ -172,6 +189,11 @@ def net_campaign(policy: str, key: str, rates: dict, days: int, cap=None, saas=(
             n = per_day[nd] * day
             n_prev = per_day[nd] * (day - 1)
             live = n if cap is None else min(n, cap)
+            if mb[nd] is not None and live > mb[nd] and not (nd in saas and nd not in switched):
+                if nd not in bounded:
+                    bounded[nd] = dict(n=round(live), day=day, m=mb[nd],
+                                       predicted_h=round(T.node_suggest_s(policy, key, live, d, outs) / 3600.0, 3))
+                live = mb[nd]
             sizes += [live] * outs
             if n < 3 or (cap is not None and n_prev >= cap):
                 continue                                         # too few rows, or frozen past the cap
@@ -192,15 +214,15 @@ def net_campaign(policy: str, key: str, rates: dict, days: int, cap=None, saas=(
         s["acq"] += dec_all * T.net_acq_s(policy, key, sizes, "all") + dec_new * T.net_acq_s(policy, key, sizes, "new")
     nmax = {nd: round(per_day[nd] * days) for nd in nodes}
     return dict(seconds=round(sum(s.values()), 1), by={k: round(v, 1) for k, v in s.items()}, rows=nmax,
-                switched=switched or None)
+                switched=switched or None, bounded=bounded or None)
 
 
 # ------------------------------------------------------------------------------------------------- the arms
-def arm(policy: str, lab: str, days: int, saas_max_h=None) -> dict:
+def arm(policy: str, lab: str, days: int, saas_max_h=None, bound_h=None) -> dict:
     """One run of a GP arm: each campaign's GP seconds uncapped and capped, their difference (``extra``), in CPU
     seconds on ``REF`` (and so the lab's hours of waiting for suggestions, ``think_h``)."""
     from twin.opt import saas6_cost as SC
-    out = dict(policy=policy, lab=lab, days=days, saas_max_h=saas_max_h, campaigns={})
+    out = dict(policy=policy, lab=lab, days=days, saas_max_h=saas_max_h, bound_h=bound_h, campaigns={})
     if policy in ("gpbo", "saasbo"):
         res, how = SC.results(lab)
         out["rows_from"] = how
@@ -213,7 +235,7 @@ def arm(policy: str, lab: str, days: int, saas_max_h=None) -> dict:
             out["fits_per_result"] = ratio
         for k, d in D.items():
             cnt = daily_counts(res[k], days)
-            u = gp_campaign(policy, cnt, d, saas_max_h=saas_max_h, fit_ratio=ratio)
+            u = gp_campaign(policy, cnt, d, saas_max_h=saas_max_h, fit_ratio=ratio, bound_h=bound_h)
             c = gp_campaign(policy, cnt, d, saas_max_h=None, fit_ratio=ratio, cap=CAP_GPBO)
             out["campaigns"][k] = dict(uncapped=u, capped=c, extra_s=round(u["seconds"] - c["seconds"], 1))
     else:
@@ -225,7 +247,7 @@ def arm(policy: str, lab: str, days: int, saas_max_h=None) -> dict:
             if k not in rates:
                 continue
             sv = dict(saas=SAAS_NET[k], saas_max_h=saas_max_h) if policy == "bofn3_saas" else {}
-            u = net_campaign(net, k, rates[k], days, **sv)
+            u = net_campaign(net, k, rates[k], days, bound_h=bound_h, **sv)
             c = net_campaign(net, k, rates[k], days, cap=CAP_NET, **sv)
             out["campaigns"][k] = dict(uncapped=u, capped=c, extra_s=round(u["seconds"] - c["seconds"], 1),
                                        decisions_a_day=dict(all=round(rates[k]["all"], 2), new=round(rates[k]["new"], 2)))

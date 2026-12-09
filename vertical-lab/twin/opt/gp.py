@@ -29,6 +29,66 @@ def _hyper(state: dict) -> dict:
             and "input_transform" not in k}
 
 
+# ------------------------------------------------------------------------------------------------- round 6g: the subset
+# Sterling, issue 557 (2026-12-09): once a GP's predicted fit-plus-acquisition time passes a threshold
+# (twin/opt/think6.py ``attach_bound``), "it fits on a fixed-size subset of its rows that keeps refreshing, instead of
+# all of them". The subset's shares (of m rows): the newest, the best of the rest, and a space-filling spread of what is
+# left (out/twin6/checks/r6g/subset.py tests the rule against fitting on every row).
+SUBSET = dict(new=0.25, best=0.25, spread=0.5)
+
+
+def subset_rows(X, y, m: int, ls=None, tail: str = "top") -> np.ndarray:
+    """Which ``m`` of a GP's rows it fits on once it is bounded, chosen afresh at every fit (round 6g):
+
+    * **the newest** quarter: the last rows of its data, so every new result is learned from as it comes;
+    * **the best** quarter of the rest: the highest values (a utility GP's best results, ``tail="top"``), or, for a
+      network node's output, whose good direction the node doesn't know, the highest and the lowest eighth
+      (``tail="both"``);
+    * **a space-filling spread** of what is left, the remaining half: farthest-point sampling (greedy max-min distance)
+      from the rows already kept, in the inputs scaled by the GP's lengthscales (``ls``, its last fit's), so that the
+      spread is in the distances the GP itself sees.
+
+    Deterministic (a tie goes to the earlier row). Returns the kept rows' indices in their original order."""
+    X = np.asarray(X, float)
+    y = np.asarray(y, float).reshape(-1)
+    n = len(y)
+    m = int(m)
+    if n <= m:
+        return np.arange(n)
+    keep = np.zeros(n, bool)
+    n_new = min(int(round(m * SUBSET["new"])), m)
+    keep[n - n_new:] = True
+    n_best = min(int(round(m * SUBSET["best"])), m - n_new)
+    rest = np.flatnonzero(~keep)
+    if tail == "both":
+        hi = n_best // 2
+        top = rest[np.argsort(-y[rest], kind="stable")][:hi]
+        keep[top] = True
+        rest = np.flatnonzero(~keep)
+        keep[rest[np.argsort(y[rest], kind="stable")][:n_best - hi]] = True
+    else:
+        keep[rest[np.argsort(-y[rest], kind="stable")][:n_best]] = True
+    n_spread = m - int(keep.sum())
+    if n_spread > 0:
+        Z = X / np.asarray(ls, float).reshape(1, -1) if ls is not None else X
+        cand = np.flatnonzero(~keep)
+        Zc = Z[cand]
+        zc2 = (Zc * Zc).sum(1)
+        dmin = np.full(len(cand), np.inf)
+        K = Z[keep]
+        for i in range(0, len(K), 512):                    # each candidate's squared distance to the nearest kept row
+            B = K[i:i + 512]
+            d2 = zc2[:, None] + (B * B).sum(1)[None, :] - 2.0 * Zc @ B.T
+            dmin = np.minimum(dmin, d2.min(1))
+        dmin = np.maximum(dmin, 0.0)
+        for _ in range(n_spread):
+            j = int(np.argmax(dmin))
+            keep[cand[j]] = True
+            dmin = np.minimum(dmin, ((Zc - Zc[j]) ** 2).sum(1))
+            dmin[j] = -1.0
+    return np.flatnonzero(keep)
+
+
 class Node:
     def __init__(self, kind: str = "gp", refit_every: int = 8, max_n: int = 600, nuts=(128, 128, 8), seed=0,
                  nuts_growth: float = 1.5):
@@ -41,6 +101,33 @@ class Node:
 
     def ready(self) -> bool:
         return self.model is not None
+
+    def _bound_switch(self, rows: int, d: int, bd: dict):
+        """Round 6g: from here on this GP fits on ``bd['m']`` of its rows, chosen afresh at every fit
+        (``subset_rows``), keeping its refit rule counted in all its rows. Records when, at what n and why."""
+        from twin.opt import think6
+        t_h = think6.suggest_s(bd, rows, d) / 3600.0
+        what = (f"{int(bd.get('outs', 1))} output{'s' if int(bd.get('outs', 1)) > 1 else ''} refit at {rows} rows and "
+                f"the network's decision with every output at {rows}" if bd.get("law") == "net"
+                else f"its MAP fit at {rows} rows and GP-BO's acquisition")
+        sim_h = getattr(self, "sim_h", None)
+        self.bounded = dict(node=bd.get("node"), n=int(rows), d=int(d),
+                            sim_day=None if sim_h is None else round(float(sim_h) / 24.0, 3),
+                            predicted_h=round(t_h, 4), threshold_h=float(bd["h"]), m=int(bd["m"]),
+                            n_fit_before=int(self.n_fit), fits=0, rebuilds=0,
+                            reason=f"a suggestion that refits this GP at n = {rows} would take {t_h:.4g} h on the "
+                                   f"reference machine ({what}), more than {float(bd['h']):g} h: from here on it fits "
+                                   f"on {int(bd['m'])} of its rows (the newest quarter, the best quarter of the rest, "
+                                   f"a space-filling half of what is left), chosen afresh at every fit")
+        self.rows_fit, self.rows = int(self.n_fit), int(self.n)
+
+    def _lengthscales(self, d: int):
+        """The last fitted model's ARD lengthscales (d,), or None."""
+        try:
+            ls = self.model.covar_module.lengthscale.detach().numpy().reshape(-1).astype(float)
+        except Exception:
+            return None
+        return ls if ls.shape == (d,) and np.all(np.isfinite(ls)) and np.all(ls > 0) else None
 
     def fit(self, X, y, rng=None):
         X = np.asarray(X, float)
@@ -56,12 +143,36 @@ class Node:
             old = r.choice(len(y) - self.max_n // 2, self.max_n - self.max_n // 2, replace=False)
             idx = np.concatenate([old, keep_new])
             X, y = X[idx], y[idx]
-        if self.model is not None and len(y) == self.n:
+        bd = getattr(self, "bound", None) if self.kind == "gp" else None
+        rows = len(y)
+        if bd is not None:                            # round 6g (``bound``): past the threshold, a subset of the rows
+            from twin.opt import think6
+            if bd.get("m") is None:
+                bd["m"] = think6.bound_rows(lambda k, _d=X.shape[1]: think6.suggest_s(bd, k, _d), bd["h"])
+            if getattr(self, "bounded", None) is None and rows > bd["m"]:
+                self._bound_switch(rows, X.shape[1], bd)
+            if getattr(self, "bounded", None) is not None:
+                if self.model is not None and rows == getattr(self, "rows", None):
+                    return                            # nothing new (counted in all its rows, not the subset's)
+                idx = subset_rows(X, y, bd["m"], ls=self._lengthscales(X.shape[1]), tail=bd.get("tail", "top"))
+                X, y = X[idx], y[idx]
+            else:
+                bd = None
+        if bd is None and self.model is not None and len(y) == self.n:
             return
         self.ymean, self.ystd = float(y.mean()), float(y.std() + 1e-6)
         Xt = torch.tensor(X, dtype=DT)
         Yt = torch.tensor(((y - self.ymean) / self.ystd).reshape(-1, 1), dtype=DT)
-        need_fit = self.state is None or len(y) >= max(self.n_fit + self.refit_every, math.ceil(self.n_fit * self.growth))
+        if bd is not None:                            # round 6g: the GP's own refit rule, counted in all its rows
+            need_fit = self.state is None or rows >= max(self.rows_fit + self.refit_every,
+                                                         math.ceil(self.rows_fit * self.growth))
+            self.rows = rows
+            if need_fit:
+                self.rows_fit = rows
+            self.bounded["fits" if need_fit else "rebuilds"] += 1
+        else:
+            need_fit = self.state is None or len(y) >= max(self.n_fit + self.refit_every,
+                                                           math.ceil(self.n_fit * self.growth))
         t0 = time.time()
         if self.kind == "saas_nuts":
             # NUTS on a geometric schedule: a fresh chain when the data have grown by refit_every points and by the
