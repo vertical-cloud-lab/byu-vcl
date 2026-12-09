@@ -786,9 +786,11 @@ class Twin6(R5.Twin5):
             keys = list(self.campaigns)
             held = {k: {"review": [], "meeting": []} for k in keys}
             g, step = 0.0, 0
+            thk = {k: None for k in keys} if getattr(self, "think_on", False) else None
         else:
             q, ends, dirty, last, keys, held, g, step = (st[x] for x in ("q", "ends", "dirty", "last", "keys",
                                                                           "held", "g", "step"))
+            thk = st.get("thk")
         for r in F.res.values():
             r.on_commit = lambda e, _ends=ends: heapq.heappush(_ends, e)
         tot_b = sum(REFERENCE_USD.get(k, 1.0) for k in self.campaigns)
@@ -803,6 +805,8 @@ class Twin6(R5.Twin5):
         while g <= self.h + 1e-9:
             if self._stop is not None and self._stop(g):
                 self._loop = dict(q=q, ends=ends, dirty=dirty, last=last, keys=keys, held=held, g=g, step=step)
+                if thk is not None:
+                    self._loop["thk"] = thk
                 return None
             F.now = g
             while q and q[0][0] <= g + 1e-9:
@@ -851,33 +855,78 @@ class Twin6(R5.Twin5):
                 c = self.campaigns[k]
                 D = self._day(k, g)
                 D["held"] = max(D["held"], len(held[k]["review"]) + len(held[k]["meeting"]))
+                if thk is not None and thk.get(k) is not None:
+                    # round 6f (``think``): the policy is still computing the suggestion it was asked for; its actions
+                    # go in at the hour the suggestion is ready, and it is asked again from the next step
+                    t_ready, acts_h = thk[k][0], thk[k][1]
+                    if t_ready < g + self.DT_H - 1e-9:
+                        thk[k] = None
+                        self._submit_acts(k, c, D, acts_h, max(t_ready, g))
+                        flush(k, c)
+                    continue
                 if not (dirty[k] or freed or g - last[k] >= 24.0):
                     continue
                 dirty[k], last[k] = False, g
                 v = c.view(g)
+                if thk is not None:
+                    led = getattr(c.policy, "think", None)
+                    s0 = led["s"] if led is not None else 0.0
                 acts = c.policy.propose(v, self.N_ASK) or []
                 D["asked"] += 1
                 D["proposed"] += len(acts)
-                for a in acts:
-                    before = dict(c.status_log)
-                    st = c.submit3(a, g)
-                    if st == "capacity":
-                        if c.status_log.get("signoff", 0) > before.get("signoff", 0):
-                            st = "signoff"
-                        elif c.status_log.get("kanban", 0) > before.get("kanban", 0):
-                            st = "kanban"
-                    D["st"][st] = D["st"].get(st, 0) + 1
-                    ok = st == "ok"
-                    if ok:
-                        self._keep_visible(k, c, a, g)
-                    cb = getattr(c.policy, "admitted" if ok else "rejected", None)
-                    if cb is not None:
-                        cb(a) if ok else cb(a, "capacity" if st in ("signoff", "kanban") else st)
+                now = g
+                if thk is not None and led is not None:
+                    s_h = (led["s"] - s0) / 3600.0
+                    if s_h > 0.0:
+                        self._think_note(k, g, s_h, len(acts))
+                        now = g + s_h
+                        if now >= g + self.DT_H - 1e-9:   # ready in a later hour: held until then, not asked meanwhile
+                            thk[k] = (now, acts)
+                            continue
+                self._submit_acts(k, c, D, acts, now)
                 flush(k, c)
             g += self.DT_H
             step += 1
         self._held_end = {k: {cls: len(v) for cls, v in held[k].items()} for k in keys}
         return self.summary()
+
+    def _submit_acts(self, k, c, D, acts, now):
+        """A policy's actions submitted at hour ``now``: each one's status counted for the day, the stream's candidate
+        kept visible, and the policy told what was admitted and what was turned away (and why)."""
+        for a in acts:
+            before = dict(c.status_log)
+            st = c.submit3(a, now)
+            if st == "capacity":
+                if c.status_log.get("signoff", 0) > before.get("signoff", 0):
+                    st = "signoff"
+                elif c.status_log.get("kanban", 0) > before.get("kanban", 0):
+                    st = "kanban"
+            D["st"][st] = D["st"].get(st, 0) + 1
+            ok = st == "ok"
+            if ok:
+                self._keep_visible(k, c, a, now)
+            cb = getattr(c.policy, "admitted" if ok else "rejected", None)
+            if cb is not None:
+                cb(a) if ok else cb(a, "capacity" if st in ("signoff", "kanban") else st)
+
+    def _think_note(self, k, g, s_h, n_acts):
+        """Round 6f: one charged call of a campaign's policy (``think``): the hours it computed, by week."""
+        T = self.__dict__.setdefault("_think", {}).setdefault(k, dict(calls=0, hours=0.0, max_h=0.0, held=0, acts=0,
+                                                                       weeks={}, over={}, to={}))
+        for m in getattr(self, "_think_marks", ()):      # the hours charged by each readout day (round 6c's readouts)
+            if g <= m + 1e-9:
+                T["to"][str(int(round(m / H)))] = T["to"].get(str(int(round(m / H))), 0.0) + s_h
+        T["calls"] += 1
+        T["hours"] += s_h
+        T["max_h"] = max(T["max_h"], s_h)
+        T["acts"] += n_acts
+        if s_h >= self.DT_H:
+            T["held"] += 1
+        w = str(int(g // WEEK))
+        T["weeks"][w] = T["weeks"].get(w, 0.0) + s_h
+        for lim in (0.25, 1.0, 4.0, 24.0):
+            if s_h > lim:
+                T["over"][f"{lim:g}"] = T["over"].get(f"{lim:g}", 0) + 1
 
     # ------------------------------------------------------------------------------------------ item 4: the stream
     GRACE_H = 24.0                                   # a candidate out of the pool is kept this long before it is dropped

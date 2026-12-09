@@ -76,6 +76,26 @@ class _Six:
         for k in ("new_calls", "new_offered", "new_none_free", "new_none_eligible", "new_low_ei", "prescreened"):
             self.counts[k] = 0
 
+    # ------------------------------------------------------------------------------------------ round 6f: think
+    def _think_charge(self, what):
+        """Round 6f (``think``): a decision's computing time on the reference machine, from its nodes' sizes."""
+        led = getattr(self, "think", None)
+        if led is not None:
+            from twin.opt import think6
+            sizes = [nd.n for nodes in self.nodes.values() for nd in nodes if nd.ready()]
+            fam = "pkgfn3" if self.acq == "kg" else "bofn3"
+            think6.charge(led, "acq", think6.net_acq_s(fam, self.key, sizes, what))
+
+    def _candidates(self, v, P):
+        out = super()._candidates(v, P)
+        self._think_charge("all")
+        return out
+
+    def _refresh_new(self, v, P):
+        out = super()._refresh_new(v, P)
+        self._think_charge("new")
+        return out
+
     # ------------------------------------------------------------------------------------------ no money rules
     def can_start_new(self, v):
         return True

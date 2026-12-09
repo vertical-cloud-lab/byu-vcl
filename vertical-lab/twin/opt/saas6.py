@@ -456,8 +456,29 @@ class SaasNode(Node):
         self.ctx = dict(ctx or {})
         self.fits = 0
         self.sim_h = None                 # the simulated hour of the decision that asked for the fit (for the record)
+        self.fallback_h = None            # round 6f: switch to the default GP past this many hours a suggestion
+        self.switched = None              # round 6f: when, at what n and why it switched (None: still SAAS)
+        self.fallback_cfg = dict(refit_every=4, growth=1.0)   # round 6f: the default GP it becomes (GP-BO's)
+
+    def _switch(self, n, d, t_h):
+        """Round 6f: from here on this node is the default GP it stands in for (``fallback_cfg``: GP-BO's
+        ``gp.Node('gp', refit_every=4)``, or a network node's own refit rule), its first fit a fresh hyperparameter
+        fit on every row it has."""
+        self.switched = dict(n=int(n), d=int(d), sim_day=None if self.sim_h is None else round(self.sim_h / 24.0, 3),
+                             predicted_h=round(t_h, 4), threshold_h=self.fallback_h, nuts_fits=self.fits,
+                             reason=f"the next SAAS suggestion would take {t_h:.2f} h on the reference machine "
+                                    f"(a NUTS chain at n = {n} and the acquisition), more than {self.fallback_h:g} h")
+        keep = dict(ctx=self.ctx, fits=self.fits, sim_h=self.sim_h, fallback_h=self.fallback_h, switched=self.switched,
+                    think=getattr(self, "think", None), chunk=getattr(self, "chunk", None),
+                    fallback_cfg=self.fallback_cfg)
+        cfg = self.fallback_cfg
+        Node.__init__(self, "gp", refit_every=int(cfg.get("refit_every", 4)), max_n=self.max_n, seed=self.seed)
+        self.growth = float(cfg.get("growth", 1.0))
+        self.__dict__.update({k: v for k, v in keep.items() if v is not None or k in ("sim_h", "chunk")})
 
     def fit(self, X, y, rng=None):
+        if self.switched is not None:                 # round 6f: the default GP now
+            return Node.fit(self, X, y, rng)
         X = np.asarray(X, float)
         y = np.asarray(y, float).reshape(-1)
         ok = np.isfinite(y) & np.all(np.isfinite(X), axis=1)
@@ -466,7 +487,7 @@ class SaasNode(Node):
             self.model = None
             return
         n_all = len(y)
-        if len(y) > self.max_n:                       # keep the newest half and a random half of the rest (Node's)
+        if self.max_n is not None and len(y) > self.max_n:   # the newest half and a random half of the rest (Node's)
             keep_new = np.arange(len(y) - self.max_n // 2, len(y))
             r = np.random.default_rng(len(y))
             old = r.choice(len(y) - self.max_n // 2, self.max_n - self.max_n // 2, replace=False)
@@ -474,6 +495,12 @@ class SaasNode(Node):
             X, y = X[idx], y[idx]
         if self.model is not None and len(y) == self.n:
             return
+        if self.fallback_h is not None:               # round 6f: would this suggestion delay the lab too long?
+            from twin.opt import think6
+            t_h = think6.saas_suggest_s(len(y), X.shape[1]) / 3600.0
+            if t_h > self.fallback_h:
+                self._switch(len(y), X.shape[1], t_h)
+                return Node.fit(self, X, y, rng)
         self.ymean, self.ystd = float(y.mean()), float(y.std() + 1e-6)
         m = saas_model(X, (y - self.ymean) / self.ystd)
         cfg = nuts_setting()
@@ -481,6 +508,10 @@ class SaasNode(Node):
                        thinning=cfg["thinning"], max_tree_depth=cfg["max_tree_depth"])
         self.model, self.n, self.n_fit, self.state, self.mcmc = m, len(y), len(y), None, None
         self.fits += 1
+        led = getattr(self, "think", None)
+        if led is not None:                           # round 6f (``think``): the chain's time on the reference machine
+            from twin.opt import think6
+            think6.charge(led, "nuts", think6.nuts_s(len(y), X.shape[1]))
         STATS["nuts"] += 1
         STATS["nuts_s"] += res["wall_s"]
         REC.nuts_wall += res["wall_s"]
@@ -495,6 +526,8 @@ class SaasNode(Node):
         a posterior's shape (``MCMC_DIM = -3``: (..., draws, points, 1)), so it is the first only for (M, d) inputs;
         ``gp.Node._predict`` averages over the first, which mixes up batch and draws for the networks' (S, M, d)
         inputs. Here the average is over the draws' own dimension, which gives ``Node``'s numbers for (M, d)."""
+        if self.switched is not None:                 # round 6f: the default GP now
+            return Node._predict(self, X)
         import torch
         Xt = torch.as_tensor(np.asarray(X, float), dtype=torch.double)
         with torch.no_grad():
@@ -611,10 +644,16 @@ def _saasbo_cls():
     from twin.opt import policies3 as P3
 
     class SAASBO6(P3.GPBO3):
-        """Round 3's GP-BO with a fully Bayesian SAAS GP refit at every new result (BoTorch's default NUTS)."""
+        """Round 3's GP-BO with a fully Bayesian SAAS GP refit at every new result (BoTorch's default NUTS). Round 6f:
+        past ``node.fallback_h`` hours a suggestion, its node becomes the default GP (``SaasNode._switch``), and the
+        posterior in numpy is ``TinyGP``'s from then on."""
         name = "saasbo"
         kind = "saas_nuts"
-        TINY = TinySAAS
+
+        @staticmethod
+        def TINY(node):
+            from twin.opt.tinygp import TinyGP
+            return TinySAAS(node) if node.kind == "saas_nuts" else TinyGP(node)
 
         def __init__(self, key, seed=0, crucible=None):
             super().__init__(key, seed, crucible)
@@ -653,6 +692,7 @@ def _bofn_cls():
                     s = SaasNode(max_n=nd.max_n, seed=seed, ctx=dict(campaign=key, policy=self.name, node=k,
                                                                       output=i))
                     s.growth, s.chunk = nd.growth, getattr(nd, "chunk", None)
+                    s.fallback_cfg = dict(refit_every=nd.refit_every, growth=nd.growth)
                     nodes[i] = s
 
         def _saas_nodes(self):
@@ -806,7 +846,7 @@ def summary(rows=None) -> str:
     out = ["# The SAAS timing record, summarized", "",
            f"{len(rows)} rows in `timings.jsonl` (schema {SCHEMA}; `README.md` has the fields). Seconds are per fit.",
            ""]
-    b = [r for r in rows if r["event"] == "bench_fit"]
+    b = [r for r in rows if r["event"] == "bench_fit" and r.get("model", "saas_nuts") == "saas_nuts" and "nuts" in r]
     if b:
         out += ["## Timing fits (`bench_fit`): one NUTS fit at BoTorch's defaults", "",
                 "| where | CPU | CPUs allowed | device | precision | campaign | d | n | wall s | CPU s | compile s "
@@ -833,6 +873,29 @@ def summary(rows=None) -> str:
             ns = [r["n"] for r in rs]
             out.append(f"| {k[0]} | {k[1]} | {k[2]} | {k[3]} | {len(rs)} | {min(ns)}-{max(ns)} | "
                        f"{np.median([r['wall_s'] for r in rs]):.1f} | {sum(r['cpu_s'] for r in rs):.0f} | {k[4]} |")
+        out.append("")
+    g6 = [r for r in rows if r["event"] in ("bench_fit", "bench_acq", "bench_grad") and r.get("model")
+          and not (r["event"] == "bench_fit" and r.get("model") == "saas_nuts")]
+    if g6:
+        out += ["## Round 6f's timing rows: every GP uncapped (`out/twin6/checks/r6f/timing.py`)", "",
+                "One CPU each, seconds of wall time. `map`: a default GP's hyperparameter fit (its optimizer's "
+                "evaluations of the marginal likelihood, in full, or stopped and timed per evaluation); `rebuild`: "
+                "the GP rebuilt on its rows with the fitted hyperparameters, and its first prediction; `grad`: one "
+                "leapfrog step of the SAAS GP's NUTS chain; `acq`: one acquisition (GP-BO's on the default GP or "
+                "SAASBO's on the SAAS mixture; a network's whole decision, `all`, or its new designs, `new`).", "",
+                "| CPU | model | event | campaign | d | n | wall s | detail |", "|---|---|---|---|---|---|---|---|"]
+        for r in sorted(g6, key=lambda r: (r["hw"]["cpu"], r["model"], r["event"], r.get("fit", ""),
+                                           r["campaign"], r["n"], r["t_utc"])):
+            ev = {"bench_fit": r.get("fit", "fit"), "bench_acq": "acq", "bench_grad": "grad"}[r["event"]]
+            det = ""
+            if r.get("evals"):
+                det = f"{r['evals']} evaluations ({'full' if r.get('full') else 'stopped'}), {r['eval_s']:.3f} s each"
+            elif r["event"] == "bench_acq" and (r.get("acq") or {}).get("what"):
+                det = f"{r['acq']['what']}"
+            elif r["event"] == "bench_grad":
+                det = f"median of {r.get('reps')}"
+            out.append(f"| {r['hw']['cpu']} | {r['model']} | {ev} | {r['campaign']} | {r['d']} | {r['n']} | "
+                       f"{r['wall_s']:.3f} | {det} |")
         out.append("")
     a = [r for r in rows if r["event"] == "acq_opt"]
     if a:

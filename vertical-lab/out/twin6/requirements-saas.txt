@@ -1,7 +1,7 @@
 # Round 6's environment plus what the SAAS arm needs (issue 551, twin/opt/saas6.py). BoTorch 0.18.1 fits its fully
-# Bayesian models with NumPyro's NUTS on JAX (botorch[fully_bayesian]), not with Pyro, and requirements.txt has no
-# JAX. Install it the way requirements.txt is installed (its torch is the CPU wheel). On a GPU, add jax[cuda12]==0.9.2
-# (hpc/byu_rc/saas_orc.sh does).
+# Bayesian models with NumPyro's NUTS on JAX (botorch[fully_bayesian]), not with Pyro. Since round 6f (the grid runs
+# SAASBO, notes 17) requirements.txt pins these too, so twin-slices.yml and orc.sh's setup install them, and this
+# file is the same environment. On a GPU, add jax[cuda12]==0.9.2 (hpc/byu_rc/saas_orc.sh does).
 -r requirements.txt
 jax==0.9.2
 jaxlib==0.9.2

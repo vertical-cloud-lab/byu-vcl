@@ -50,7 +50,7 @@ class Node:
         if len(y) < 3:
             self.model = None
             return
-        if len(y) > self.max_n:                       # keep the newest half and a random half of the rest
+        if self.max_n is not None and len(y) > self.max_n:   # keep the newest half and a random half of the rest
             keep_new = np.arange(len(y) - self.max_n // 2, len(y))
             r = np.random.default_rng(len(y))
             old = r.choice(len(y) - self.max_n // 2, self.max_n - self.max_n // 2, replace=False)
@@ -120,6 +120,11 @@ class Node:
                 pass
         m.eval()
         self.model, self.n = m, len(y)
+        led = getattr(self, "think", None)
+        if led is not None:                           # round 6f (``think``): the fit's time on the reference machine
+            from twin.opt import think6
+            think6.charge(led, "fit" if need_fit else "rebuild",
+                          (think6.map_fit_s if need_fit else think6.rebuild_s)(len(y), X.shape[1]))
 
     def predict(self, X):
         """Posterior mean and standard deviation (original units) at X (..., d).

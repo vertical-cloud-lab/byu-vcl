@@ -1,8 +1,14 @@
 botorch==0.18.1
 gpytorch==1.15.2
+jax==0.9.2
+jaxlib==0.9.2
 linear_operator==0.6.1
 matplotlib==3.11.2
+ml_dtypes==0.7.0
+multipledispatch==1.0.0
 numpy==2.5.5
+numpyro==0.22.0
+opt_einsum==3.4.0
 pandas==3.1.1
 pillow==13.0.0
 pycalphad==0.12.0

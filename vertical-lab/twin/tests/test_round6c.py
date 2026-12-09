@@ -34,10 +34,13 @@ def _short(cfg, days):
 def test_switches_and_ids():
     assert B6.R6C_KEYS == R6C.R6C
     assert R6C.r6c_of(None) == {} and R6C.r6c_of({"r6c": True}) == {k: True for k in R6C.R6C}
-    assert R6C.r6c_of({"r6c": {"used": False}}) == dict(used=False, hetero=True, stock=True, consum=True, cold=True)
-    assert R6C.r6c_of({"r6c": {"consum": False}}) == dict(used=True, hetero=True, stock=True, consum=False, cold=True)
-    assert R6C.r6c_of({"r6c": {"cold": False}}) == dict(used=True, hetero=True, stock=True, consum=True, cold=False)
+    on = dict(used=True, hetero=True, stock=True, consum=True, cold=True, uncap=True, think=True)
+    assert R6C.r6c_of({"r6c": {"used": False}}) == dict(on, used=False)
+    assert R6C.r6c_of({"r6c": {"consum": False}}) == dict(on, consum=False)
+    assert R6C.r6c_of({"r6c": {"cold": False}}) == dict(on, cold=False)
+    assert R6C.r6c_of({"r6c": {"uncap": False, "think": False}}) == dict(on, uncap=False, think=False)
     assert B6._r6c("no-consum") == {"consum": False} and B6._r6c("no-cold") == {"cold": False}
+    assert B6._r6c("no-uncap,no-think") == {"uncap": False, "think": False}
     assert B6._r6c("no-used,no-hetero") == {"used": False, "hetero": False}
     assert B6._r6c("true") is True and B6._r6c("off") is None and B6._r6c(dict(used=True)) is True
     with pytest.raises(ValueError):

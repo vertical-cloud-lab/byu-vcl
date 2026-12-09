@@ -187,9 +187,9 @@ def test_grid():
     for name, cfgs in B6.EXPERIMENTS.items():
         for c in cfgs:
             groups.setdefault((name, B6.group_key(c)), []).append(c["seed"])
-    # 16 seeds for every arm; the decade run's 12 (round 6c, 2026-12-05: Sterling's "at least 12"), and the SAAS
-    # comparison's (issue 551: 12 seeds)
-    short = lambda name: name.startswith("decade") or name in B6.SAAS_EXPERIMENTS
+    # 16 seeds for every arm (the SAAS comparison's too, from round 6f); the decade run's 12 (round 6c, 2026-12-05:
+    # Sterling's "at least 12"), SAASBO's threshold sensitivity's and BOFN-SAAS's
+    short = lambda name: name.startswith("decade") or (name in B6.SAAS_EXPERIMENTS and name != "saas")
     assert all(sorted(s) == list(range(B6.FLOOR if short(name) else 16))
                for (name, _), s in groups.items())
     for name in B6.EXPERIMENTS:                                              # every sensitivity with all three

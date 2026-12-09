@@ -137,7 +137,8 @@ def _supply(v):
 # 6d's rule stays as ``cons_rule=cap``, run ids ending ``_cons_rule-cap``, for pilots only), adds ``nocons`` to tier 2
 # (the grid with the consumables allowed to run out, paired by seed) and a fifth switch, ``cold``: the lab learns from
 # cold melts (``no-cold`` turns it off).
-R6C_KEYS = ("used", "hetero", "stock", "consum", "cold")  # twin.round6c.R6C (a test holds them equal)
+R6C_KEYS = ("used", "hetero", "stock", "consum", "cold", "uncap", "think")  # twin.round6c.R6C (a test holds them
+#                                                                                        equal)
 DAYS6C = 1826                          # the grid's horizon from round 6c: five years (Sterling, PR 427, 2026-12-05)
 DECADE = 3652                          # the decade run's
 ARMS6C = (("vertical", "parallel", "generous"), ("conventional", "external", "generous"))
@@ -230,7 +231,11 @@ _V = ARMS[:2]
 _V6 = ARMS6C[:1]
 _DS = range(FLOOR)                     # the decade run's seeds: 12 an arm (Sterling: at least 12)
 SAAS_POLICIES = ("gpbo", "saasbo")     # the SAAS comparison's pair (twin/opt/saas6.py)
-SAAS_EXPERIMENTS = ("saas", "saas_bofn", "decade_saas")
+SAAS_EXPERIMENTS = ("saas", "saas_max", "saas_bofn", "decade_saas")
+# round 6f (Sterling, PR 427, 2026-12-09): SAASBO's switch to the default GP, at round6c.SAAS_MAX_H (0.5 h) in the
+# grid; its sensitivity runs the automated lab's SAASBO at these thresholds instead (the conventional lab's SAAS GP
+# never gets slow enough to switch at any of them: notes 17.4)
+SAAS_MAX_SENS = (0.25, 1.0)
 SENS_DAYS = 730                        # round 6c's sensitivities: two years, paired with the grid's two-year readout
 EXPERIMENTS = {
     # tier 1 as it ran (finished 2026-11-29): round 6 before the Dec 4 notes (ids r6_...), two years, both stock rules
@@ -245,10 +250,14 @@ EXPERIMENTS = {
     "decade_pkgfn3": _arms6c(_DS, _V6, ("pkgfn3",), days=DECADE),
     "decade_bofn3": _arms6c(_DS, _V6, ("bofn3",), days=DECADE),
     # the SAAS comparison (issue 551; twin/opt/saas6.py): SAASBO at BoTorch's default NUTS settings, a fresh chain at
-    # every new result, against GP-BO with BoTorch's default GP (round 2's pair, which round 6 lacked), both labs, 12
-    # seeds, five years; BOFN with SAAS nodes against the grid's bofn3 (``arms``, the same seeds); and the decade, whose
-    # first five years are the five-year runs (round 6c's runs are prefix-identical)
-    "saas": _arms6c(_DS, policies=SAAS_POLICIES),
+    # every new result, against GP-BO with BoTorch's default GP (round 2's pair, which round 6 lacked), both labs, 16
+    # seeds and five years like the grid's arms (round 6f; 12 before), every GP on all its rows and its suggestions'
+    # time charged (round 6f's switches, in r6c=True), SAASBO's GP becoming the default GP past SAAS_MAX_H; the
+    # threshold's sensitivity (``saas_max``: the automated lab's SAASBO at SAAS_MAX_SENS, 12 seeds); BOFN with SAAS
+    # nodes against the grid's bofn3 (``arms``, the same seeds); and the decade, whose first five years are the
+    # five-year runs (round 6c's runs are prefix-identical)
+    "saas": _arms6c(_S, policies=SAAS_POLICIES),
+    "saas_max": [c for h in SAAS_MAX_SENS for c in _arms6c(_DS, _V6, ("saasbo",), saas_max_h=h)],
     "saas_bofn": _arms6c(_DS, policies=("bofn3_saas",)),
     "decade_saas": _arms6c(_DS, policies=SAAS_POLICIES, days=DECADE),
     # the sensitivities, two years each (``SENS_DAYS``), against the grid's two-year readout of the same seeds (the
@@ -288,7 +297,7 @@ EXPERIMENTS = {
 # the order of work: the comparison first, then what it rests on, then the sensitivities, then the decade run
 TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "nostock": 2, "nocons": 2, "noused": 3, "crucibles_late": 3,
          "atom": 4, "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7,
-         "decade_bofn3": 7, "saas": 8, "saas_bofn": 9, "decade_saas": 9}
+         "decade_bofn3": 7, "saas": 8, "saas_max": 8, "saas_bofn": 9, "decade_saas": 9}
 
 
 def run_id(cfg):
@@ -726,7 +735,7 @@ def _secs(rec) -> float:
     return float(rec.get("cpu_seconds") or rec["seconds"])
 
 
-def timings(groups=None, k=None, dec4f=None, saas=None) -> dict:
+def timings(groups=None, k=None, dec4f=None, saas=None, r6f=None) -> dict:
     """Seconds a two-year run of each group takes, with how each was found (``checks/smoke.json``). A run's time is
     its work plus the HPC stream's, which grows with the scale and not with anything else the grid varies: about
     ``k`` seconds a simulated day per unit of scale (``stream_cost``, measured by the pilot). So:
@@ -742,7 +751,10 @@ def timings(groups=None, k=None, dec4f=None, saas=None) -> dict:
     * a group with the Dec 4 notes (``r6b_``): its own two-year run, else all of the above for the same group without
       them (what ``smoke.json`` timed), times the notes' measured factor (``dec4_factor``; 1 where not measured);
     * the SAAS comparison's groups (issue 551), which nothing above times: the SAAS cost model's estimate (``saas``;
-      by default, when ``groups`` is read from ``smoke.json``, ``saas_costs()``).
+      by default, when ``groups`` is read from ``smoke.json``, ``saas_costs()``);
+    * round 6f (every GP on all its rows): each GP arm's group as round 6f's cost model gives it (``r6f``; by default,
+      when ``groups`` is read from ``smoke.json``, ``r6f_costs()``): the above plus the GP work the cap left out, or,
+      for GP-BO and SAASBO, the engine plus the GP work uncapped (twin/opt/think6_cost.py).
     """
     if groups is None:
         p = CHECKS / "smoke.json"
@@ -750,6 +762,7 @@ def timings(groups=None, k=None, dec4f=None, saas=None) -> dict:
         groups = rec.get("groups", {})
         k = stream_cost(rec) if k is None else k
         saas = saas_costs() if saas is None else saas
+        r6f = r6f_costs() if r6f is None else r6f
     k = k or {}
     cfgs, real = {}, {}                           # groups as timed (without the Dec 4 notes); each group's timed key
     for name, cs in EXPERIMENTS.items():
@@ -845,7 +858,18 @@ def timings(groups=None, k=None, dec4f=None, saas=None) -> dict:
     for g, (g0, c) in real.items():
         if g not in out and g in (saas or {}):
             out[g] = dict(saas[g])
+    # round 6f: every GP arm with its GPs uncapped (``python -m twin.opt.think6_cost``: out/twin6/checks/r6f/cost6f.json)
+    for g, v in (r6f or {}).items():
+        if g in real:
+            out[g] = dict(v)
     return out
+
+
+def r6f_costs() -> dict:
+    """Seconds of each GP arm's group with round 6f's switches on (``seconds_2y``, ``seconds``, ``seconds_high``,
+    ``how``), as round 6f's cost model gives them (out/twin6/checks/r6f/cost6f.json, ``groups``)."""
+    p = CHECKS / "r6f" / "cost6f.json"
+    return (json.loads(p.read_text()).get("groups") or {}) if p.exists() else {}
 
 
 def saas_costs() -> dict:
@@ -1091,8 +1115,22 @@ def _plan_eval(bins, speed, workers, hours, overhead, concurrency):
                 job_waves=[len(w) for w in walls])
 
 
+# Round 6f (every GP on all its rows): the runs whose GPs grow to thousands of rows, too slow and too big for 6-hour
+# waves on a hosted runner's 16 GB, go to BYU's supercomputer: the automated lab's networks and its SAASBO and
+# BOFN-SAAS (notes 17; GP-BO's one GP stays small enough for Actions). ``plan(..., where="heavy")`` cuts those alone,
+# ``where="light"`` the rest, so that one experiment can be split between an ORC plan and an Actions plan.
+HEAVY_POLICIES = ("bofn3", "pkgfn3", "saasbo", "bofn3_saas")
+
+
+def heavy(cfg) -> bool:
+    """Round 6f: does this run go to ORC (the automated lab's networks, SAASBO and BOFN-SAAS, every GP uncapped)?"""
+    r6c = (cfg.get("opts") or {}).get("r6c")
+    uncap = bool(r6c) and not (isinstance(r6c, dict) and r6c.get("uncap") is False)
+    return uncap and cfg["lab"] == "vertical" and cfg["policy"] in HEAVY_POLICIES
+
+
 def plan(groups, name, jobs=None, speeds=None, hours=PLAN_HOURS, workers=4, overhead=PLAN_OVERHEAD_H,
-         concurrency=PLAN_CONCURRENCY, out=None, note=None):
+         concurrency=PLAN_CONCURRENCY, out=None, note=None, where=None):
     """A plan of jobs for a workflow (vertical-lab/ci/twin-slices.yml): the runs left in ``groups`` (experiments or
     tiers) packed into jobs by LPT on their estimated seconds (``timings``), each job a list of run ids that one
     runner works through with ``ids --hours``, wave after wave, a run longer than a wave carried over by checkpoint.
@@ -1104,8 +1142,12 @@ def plan(groups, name, jobs=None, speeds=None, hours=PLAN_HOURS, workers=4, over
     todo = order(_left())
     want = set(groups)
     todo = [t for t in todo if t[0] in want or f"tier{TIERS.get(t[0], 9)}" in want]
+    if where is not None:                  # round 6f: one side of the split (``heavy``)
+        if where not in ("heavy", "light"):
+            raise SystemExit(f"--where {where}: heavy or light")
+        todo = [t for t in todo if heavy(t[1]) == (where == "heavy")]
     if not todo:
-        raise SystemExit(f"no runs left in {sorted(want)}")
+        raise SystemExit(f"no runs left in {sorted(want)}" + (f" ({where})" if where else ""))
     missing = [run_id(c) for _, c in todo if est_seconds(c, tm) is None]
     if missing:
         raise SystemExit(f"no time estimate for {missing[:5]}")
@@ -1133,7 +1175,8 @@ def plan(groups, name, jobs=None, speeds=None, hours=PLAN_HOURS, workers=4, over
               f"on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its "
               f"run ids with `ids --hours {hours:g}`, a wave at a time, a run still going at {hours:g} h carried on "
               f"by the same job of the next wave from its checkpoint. Everything is simulated."),
-        made_by=f"python -m twin.bench6 plan {' '.join(groups)} --name {name}" + (f" --jobs {jobs}" if jobs else ""),
+        made_by=f"python -m twin.bench6 plan {' '.join(groups)} --name {name}" + (f" --jobs {jobs}" if jobs else "")
+                + (f" --where {where}" if where else ""), where=where,
         twin_tree=code.get("twin_tree"), commit=code.get("commit"), twin_dirty=code.get("twin_dirty"),
         hours=hours, workers=workers, overhead_h=overhead, concurrency=concurrency, speeds=speeds,
         n_runs=len(est), cpu_hours=round(total / 3600.0, 1),
@@ -1324,6 +1367,7 @@ def main(argv):
         slices(int(argv[1]), argv[2:])
         return 0
     if argv[0] == "plan":                  # plan GROUP ... --name NAME [--jobs N] [--speed LABEL=F ...] [--note TEXT]
+        #                                    [--hours H] [--where heavy|light]
         args, opt = [], {"speed": []}
         it = iter(argv[1:])
         for a in it:
@@ -1338,7 +1382,7 @@ def main(argv):
         sp = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in opt["speed"]} or None
         plan(args, opt.get("name", "plan"), int(opt["jobs"]) if "jobs" in opt else None, sp,
              hours=float(opt.get("hours", PLAN_HOURS)), concurrency=int(opt.get("concurrency", PLAN_CONCURRENCY)),
-             note=opt.get("note"))
+             note=opt.get("note"), where=opt.get("where"))
         return 0
     if argv[0] == "smoke":
         days = None if len(argv) < 2 or argv[1] in ("full", "730") else int(argv[1])

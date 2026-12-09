@@ -1,0 +1,2710 @@
+{
+ "made": "2026-12-09T16:17:17Z",
+ "ref": "one core of an AMD EPYC 9V74 (a GitHub-hosted runner, 4 vCPUs), round 6's pin (TWIN_PIN=portable: one thread for OpenMP, OpenBLAS and MKL); torch 2.15.0 (CPU), BoTorch 0.18.1, gpytorch 1.15.2; JAX 0.9.2 in float32 (BoTorch's default) for the SAAS GP's NUTS, pinned to one CPU",
+ "laws": {
+  "map_fit": {
+   "c0": 0.0,
+   "c2d": 0.0,
+   "c3": 0.644431,
+   "evals": 199.0
+  },
+  "rebuild": {
+   "c0": 0.0151256,
+   "c2d": 0.000475133,
+   "c3": 0.254683
+  },
+  "gpbo_acq": {
+   "c0": 0.524491,
+   "c1": 0.0,
+   "c2": 0.0,
+   "c3": 0.598312
+  },
+  "saas_acq": {
+   "c0": 0.0,
+   "c1": 0.0,
+   "c2": 13.6099,
+   "c3": 5.58426
+  },
+  "nuts_grad": {
+   "c0": 0.000183143,
+   "c2": 0.0,
+   "c2d": 0.0017507,
+   "c3": 0.114083
+  },
+  "nuts": {
+   "compile_s": 15.682,
+   "leapfrog": 15374.6,
+   "per_step_s": 0.0
+  },
+  "net_acq": {
+   "bofn3:flaime_al:all": {
+    "c0": 5.68837,
+    "c1": 0.0,
+    "c2": 22.9406,
+    "c3": 2.06242
+   },
+   "bofn3:flaime_al:new": {
+    "c0": 4.33894,
+    "c1": 0.0,
+    "c2": 25.1478,
+    "c3": 1.01686
+   },
+   "bofn3:onr_cu:all": {
+    "c0": 0.0,
+    "c1": 6.94112,
+    "c2": 8.4314,
+    "c3": 0.0
+   },
+   "bofn3:onr_cu:new": {
+    "c0": 0.0,
+    "c1": 1.97292,
+    "c2": 11.9703,
+    "c3": 0.0
+   },
+   "pkgfn3:flaime_al:all": {
+    "c0": 0.0,
+    "c1": 4.02142,
+    "c2": 26.4225,
+    "c3": 0.0
+   },
+   "pkgfn3:flaime_al:new": {
+    "c0": 0.0,
+    "c1": 10.6821,
+    "c2": 21.9551,
+    "c3": 0.0
+   },
+   "pkgfn3:onr_cu:all": {
+    "c0": 0.0,
+    "c1": 12.0364,
+    "c2": 16.1673,
+    "c3": 0.0
+   },
+   "pkgfn3:onr_cu:new": {
+    "c0": 0.0,
+    "c1": 10.7681,
+    "c2": 17.1808,
+    "c3": 0.0
+   }
+  }
+ },
+ "arms": {
+  "gpbo/vertical/2y": {
+   "policy": "gpbo",
+   "lab": "vertical",
+   "days": 730,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 423.4,
+      "by": {
+       "fit": 25.3,
+       "rebuild": 2.9,
+       "nuts": 0.0,
+       "acq": 395.2
+      },
+      "results": 238,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 423.4,
+      "by": {
+       "fit": 25.3,
+       "rebuild": 2.9,
+       "nuts": 0.0,
+       "acq": 395.2
+      },
+      "results": 238,
+      "switched": null
+     },
+     "extra_s": 0.0
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 327.5,
+      "by": {
+       "fit": 17.8,
+       "rebuild": 2.5,
+       "nuts": 0.0,
+       "acq": 307.2
+      },
+      "results": 216,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 327.5,
+      "by": {
+       "fit": 17.8,
+       "rebuild": 2.5,
+       "nuts": 0.0,
+       "acq": 307.2
+      },
+      "results": 216,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "think_h": 0.21,
+   "think_h_capped": 0.21,
+   "extra_h": 0.0
+  },
+  "gpbo/vertical/5y": {
+   "policy": "gpbo",
+   "lab": "vertical",
+   "days": 1826,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 121482.1,
+      "by": {
+       "fit": 115652.7,
+       "rebuild": 734.3,
+       "nuts": 0.0,
+       "acq": 5095.1
+      },
+      "results": 1950,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 3224.8,
+      "by": {
+       "fit": 1045.7,
+       "rebuild": 13.6,
+       "nuts": 0.0,
+       "acq": 2165.6
+      },
+      "results": 1950,
+      "switched": null
+     },
+     "extra_s": 118257.3
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 1590.4,
+      "by": {
+       "fit": 504.9,
+       "rebuild": 8.9,
+       "nuts": 0.0,
+       "acq": 1076.5
+      },
+      "results": 502,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 1590.4,
+      "by": {
+       "fit": 504.9,
+       "rebuild": 8.9,
+       "nuts": 0.0,
+       "acq": 1076.5
+      },
+      "results": 502,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "think_h": 34.19,
+   "think_h_capped": 1.34,
+   "extra_h": 32.85
+  },
+  "gpbo/vertical/10y": {
+   "policy": "gpbo",
+   "lab": "vertical",
+   "days": 3652,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 10211269.9,
+      "by": {
+       "fit": 9877859.3,
+       "rebuild": 59459.9,
+       "nuts": 0.0,
+       "acq": 273950.7
+      },
+      "results": 5924,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 7016.4,
+      "by": {
+       "fit": 1045.7,
+       "rebuild": 13.6,
+       "nuts": 0.0,
+       "acq": 5957.2
+      },
+      "results": 5924,
+      "switched": null
+     },
+     "extra_s": 10204253.5
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 9627.7,
+      "by": {
+       "fit": 6722.9,
+       "rebuild": 52.2,
+       "nuts": 0.0,
+       "acq": 2852.7
+      },
+      "results": 956,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 3612.1,
+      "by": {
+       "fit": 1045.7,
+       "rebuild": 13.3,
+       "nuts": 0.0,
+       "acq": 2553.0
+      },
+      "results": 956,
+      "switched": null
+     },
+     "extra_s": 6015.6
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "think_h": 2839.14,
+   "think_h_capped": 2.95,
+   "extra_h": 2836.19
+  },
+  "gpbo/conventional/2y": {
+   "policy": "gpbo",
+   "lab": "conventional",
+   "days": 730,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 459.6,
+      "by": {
+       "fit": 12.1,
+       "rebuild": 2.3,
+       "nuts": 0.0,
+       "acq": 445.2
+      },
+      "results": 196,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 459.6,
+      "by": {
+       "fit": 12.1,
+       "rebuild": 2.3,
+       "nuts": 0.0,
+       "acq": 445.2
+      },
+      "results": 196,
+      "switched": null
+     },
+     "extra_s": 0.0
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 209.3,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 0.0,
+       "acq": 209.3
+      },
+      "results": 7,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 209.3,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 0.0,
+       "acq": 209.3
+      },
+      "results": 7,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept",
+   "think_h": 0.19,
+   "think_h_capped": 0.19,
+   "extra_h": 0.0
+  },
+  "gpbo/conventional/5y": {
+   "policy": "gpbo",
+   "lab": "conventional",
+   "days": 1826,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 1735.4,
+      "by": {
+       "fit": 504.9,
+       "rebuild": 9.0,
+       "nuts": 0.0,
+       "acq": 1221.4
+      },
+      "results": 500,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 1735.4,
+      "by": {
+       "fit": 504.9,
+       "rebuild": 9.0,
+       "nuts": 0.0,
+       "acq": 1221.4
+      },
+      "results": 500,
+      "switched": null
+     },
+     "extra_s": 0.0
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 790.6,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.2,
+       "nuts": 0.0,
+       "acq": 790.4
+      },
+      "results": 19,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 790.6,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.2,
+       "nuts": 0.0,
+       "acq": 790.4
+      },
+      "results": 19,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept",
+   "think_h": 0.7,
+   "think_h_capped": 0.7,
+   "extra_h": 0.0
+  },
+  "gpbo/conventional/10y": {
+   "policy": "gpbo",
+   "lab": "conventional",
+   "days": 3652,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 11914.2,
+      "by": {
+       "fit": 8709.8,
+       "rebuild": 65.9,
+       "nuts": 0.0,
+       "acq": 3138.5
+      },
+      "results": 1019,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 3800.6,
+      "by": {
+       "fit": 1045.7,
+       "rebuild": 13.6,
+       "nuts": 0.0,
+       "acq": 2741.4
+      },
+      "results": 1019,
+      "switched": null
+     },
+     "extra_s": 8113.6
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 1761.8,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.5,
+       "nuts": 0.0,
+       "acq": 1761.3
+      },
+      "results": 44,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 1761.8,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.5,
+       "nuts": 0.0,
+       "acq": 1761.3
+      },
+      "results": 44,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept",
+   "think_h": 3.8,
+   "think_h_capped": 1.55,
+   "extra_h": 2.25
+  },
+  "saasbo/vertical/2y/0.5h": {
+   "policy": "saasbo",
+   "lab": "vertical",
+   "days": 730,
+   "saas_max_h": 0.5,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 8721.4,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 8420.9,
+       "acq": 300.5
+      },
+      "results": 238,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 8721.4,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 8420.9,
+       "acq": 300.5
+      },
+      "results": 238,
+      "switched": null
+     },
+     "extra_s": 0.0
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 6185.7,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 6052.3,
+       "acq": 133.4
+      },
+      "results": 216,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 6185.7,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 6052.3,
+       "acq": 133.4
+      },
+      "results": 216,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "fits_per_result": 0.98,
+   "think_h": 4.14,
+   "think_h_capped": 4.14,
+   "extra_h": 0.0
+  },
+  "saasbo/vertical/5y/0.5h": {
+   "policy": "saasbo",
+   "lab": "vertical",
+   "days": 1826,
+   "saas_max_h": 0.5,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 564706.7,
+      "by": {
+       "fit": 111200.7,
+       "rebuild": 689.6,
+       "nuts": 441959.6,
+       "acq": 10856.8
+      },
+      "results": 1950,
+      "switched": {
+       "n": 898,
+       "day": 1295,
+       "predicted_h": 0.501
+      }
+     },
+     "capped": {
+      "seconds": 125567.9,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 110783.4,
+       "acq": 14784.5
+      },
+      "results": 1950,
+      "switched": null
+     },
+     "extra_s": 439138.8
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 55010.9,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 51901.1,
+       "acq": 3109.8
+      },
+      "results": 502,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 55010.9,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 51901.1,
+       "acq": 3109.8
+      },
+      "results": 502,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "fits_per_result": 0.98,
+   "think_h": 172.14,
+   "think_h_capped": 50.16,
+   "extra_h": 121.98
+  },
+  "saasbo/vertical/10y/0.5h": {
+   "policy": "saasbo",
+   "lab": "vertical",
+   "days": 3652,
+   "saas_max_h": 0.5,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 10647128.8,
+      "by": {
+       "fit": 9866026.6,
+       "rebuild": 59430.0,
+       "nuts": 441959.6,
+       "acq": 279712.5
+      },
+      "results": 5924,
+      "switched": {
+       "n": 898,
+       "day": 1295,
+       "predicted_h": 0.501
+      }
+     },
+     "capped": {
+      "seconds": 160981.3,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 110783.4,
+       "acq": 50197.9
+      },
+      "results": 5924,
+      "switched": null
+     },
+     "extra_s": 10486147.5
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 471655.9,
+      "by": {
+       "fit": 651.5,
+       "rebuild": 3.6,
+       "nuts": 447124.1,
+       "acq": 23876.7
+      },
+      "results": 956,
+      "switched": {
+       "n": 936,
+       "day": 3568,
+       "predicted_h": 0.501
+      }
+     },
+     "capped": {
+      "seconds": 110134.6,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 93607.6,
+       "acq": 16526.9
+      },
+      "results": 956,
+      "switched": null
+     },
+     "extra_s": 361521.3
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "fits_per_result": 0.98,
+   "think_h": 3088.55,
+   "think_h_capped": 75.31,
+   "extra_h": 3013.24
+  },
+  "saasbo/vertical/2y/0.25h": {
+   "policy": "saasbo",
+   "lab": "vertical",
+   "days": 730,
+   "saas_max_h": 0.25,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 8721.4,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 8420.9,
+       "acq": 300.5
+      },
+      "results": 238,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 8721.4,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 8420.9,
+       "acq": 300.5
+      },
+      "results": 238,
+      "switched": null
+     },
+     "extra_s": 0.0
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 6185.7,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 6052.3,
+       "acq": 133.4
+      },
+      "results": 216,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 6185.7,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 6052.3,
+       "acq": 133.4
+      },
+      "results": 216,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "fits_per_result": 0.98,
+   "think_h": 4.14,
+   "think_h_capped": 4.14,
+   "extra_h": 0.0
+  },
+  "saasbo/vertical/5y/0.25h": {
+   "policy": "saasbo",
+   "lab": "vertical",
+   "days": 1826,
+   "saas_max_h": 0.25,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 299075.4,
+      "by": {
+       "fit": 113846.5,
+       "rebuild": 714.7,
+       "nuts": 176971.9,
+       "acq": 7542.3
+      },
+      "results": 1950,
+      "switched": {
+       "n": 691,
+       "day": 1194,
+       "predicted_h": 0.25
+      }
+     },
+     "capped": {
+      "seconds": 125567.9,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 110783.4,
+       "acq": 14784.5
+      },
+      "results": 1950,
+      "switched": null
+     },
+     "extra_s": 173507.5
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 55010.9,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 51901.1,
+       "acq": 3109.8
+      },
+      "results": 502,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 55010.9,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 51901.1,
+       "acq": 3109.8
+      },
+      "results": 502,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "fits_per_result": 0.98,
+   "think_h": 98.36,
+   "think_h_capped": 50.16,
+   "extra_h": 48.2
+  },
+  "saasbo/vertical/10y/0.25h": {
+   "policy": "saasbo",
+   "lab": "vertical",
+   "days": 3652,
+   "saas_max_h": 0.25,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 10388863.3,
+      "by": {
+       "fit": 9876053.1,
+       "rebuild": 59440.3,
+       "nuts": 176971.9,
+       "acq": 276398.0
+      },
+      "results": 5924,
+      "switched": {
+       "n": 691,
+       "day": 1194,
+       "predicted_h": 0.25
+      }
+     },
+     "capped": {
+      "seconds": 160981.3,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 110783.4,
+       "acq": 50197.9
+      },
+      "results": 5924,
+      "switched": null
+     },
+     "extra_s": 10227882.0
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 196054.6,
+      "by": {
+       "fit": 4508.5,
+       "rebuild": 30.0,
+       "nuts": 180025.2,
+       "acq": 11490.9
+      },
+      "results": 956,
+      "switched": {
+       "n": 727,
+       "day": 2730,
+       "predicted_h": 0.25
+      }
+     },
+     "capped": {
+      "seconds": 110134.6,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 93607.6,
+       "acq": 16526.9
+      },
+      "results": 956,
+      "switched": null
+     },
+     "extra_s": 85920.0
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "fits_per_result": 0.98,
+   "think_h": 2940.25,
+   "think_h_capped": 75.31,
+   "extra_h": 2864.95
+  },
+  "saasbo/vertical/2y/1h": {
+   "policy": "saasbo",
+   "lab": "vertical",
+   "days": 730,
+   "saas_max_h": 1.0,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 8721.4,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 8420.9,
+       "acq": 300.5
+      },
+      "results": 238,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 8721.4,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 8420.9,
+       "acq": 300.5
+      },
+      "results": 238,
+      "switched": null
+     },
+     "extra_s": 0.0
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 6185.7,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 6052.3,
+       "acq": 133.4
+      },
+      "results": 216,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 6185.7,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 6052.3,
+       "acq": 133.4
+      },
+      "results": 216,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "fits_per_result": 0.98,
+   "think_h": 4.14,
+   "think_h_capped": 4.14,
+   "extra_h": 0.0
+  },
+  "saasbo/vertical/5y/1h": {
+   "policy": "saasbo",
+   "lab": "vertical",
+   "days": 1826,
+   "saas_max_h": 1.0,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 1229201.1,
+      "by": {
+       "fit": 101289.9,
+       "rebuild": 630.7,
+       "nuts": 1108111.1,
+       "acq": 19169.4
+      },
+      "results": 1950,
+      "switched": {
+       "n": 1159,
+       "day": 1464,
+       "predicted_h": 1.002
+      }
+     },
+     "capped": {
+      "seconds": 125567.9,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 110783.4,
+       "acq": 14784.5
+      },
+      "results": 1950,
+      "switched": null
+     },
+     "extra_s": 1103633.2
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 55010.9,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 51901.1,
+       "acq": 3109.8
+      },
+      "results": 502,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 55010.9,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 51901.1,
+       "acq": 3109.8
+      },
+      "results": 502,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "fits_per_result": 0.98,
+   "think_h": 356.73,
+   "think_h_capped": 50.16,
+   "extra_h": 306.56
+  },
+  "saasbo/vertical/10y/1h": {
+   "policy": "saasbo",
+   "lab": "vertical",
+   "days": 3652,
+   "saas_max_h": 1.0,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 11318989.0,
+      "by": {
+       "fit": 9863496.5,
+       "rebuild": 59356.3,
+       "nuts": 1108111.1,
+       "acq": 288025.1
+      },
+      "results": 5924,
+      "switched": {
+       "n": 1159,
+       "day": 1464,
+       "predicted_h": 1.002
+      }
+     },
+     "capped": {
+      "seconds": 160981.3,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 110783.4,
+       "acq": 50197.9
+      },
+      "results": 5924,
+      "switched": null
+     },
+     "extra_s": 11158007.7
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 509467.5,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 483908.1,
+       "acq": 25559.4
+      },
+      "results": 956,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 110134.6,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 93607.6,
+       "acq": 16526.9
+      },
+      "results": 956,
+      "switched": null
+     },
+     "extra_s": 399332.9
+    }
+   },
+   "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
+   "fits_per_result": 0.98,
+   "think_h": 3285.68,
+   "think_h_capped": 75.31,
+   "extra_h": 3210.37
+  },
+  "saasbo/conventional/2y/0.5h": {
+   "policy": "saasbo",
+   "lab": "conventional",
+   "days": 730,
+   "saas_max_h": 0.5,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 3209.1,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 3051.1,
+       "acq": 158.0
+      },
+      "results": 196,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 3209.1,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 3051.1,
+       "acq": 158.0
+      },
+      "results": 196,
+      "switched": null
+     },
+     "extra_s": 0.0
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 37.2,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 37.0,
+       "acq": 0.1
+      },
+      "results": 7,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 37.2,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 37.0,
+       "acq": 0.1
+      },
+      "results": 7,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept",
+   "fits_per_result": 0.53,
+   "think_h": 0.9,
+   "think_h_capped": 0.9,
+   "extra_h": 0.0
+  },
+  "saasbo/conventional/5y/0.5h": {
+   "policy": "saasbo",
+   "lab": "conventional",
+   "days": 1826,
+   "saas_max_h": 0.5,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 35993.5,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 32995.1,
+       "acq": 2998.4
+      },
+      "results": 500,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 35993.5,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 32995.1,
+       "acq": 2998.4
+      },
+      "results": 500,
+      "switched": null
+     },
+     "extra_s": 0.0
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 169.8,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 167.1,
+       "acq": 2.7
+      },
+      "results": 19,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 169.8,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 167.1,
+       "acq": 2.7
+      },
+      "results": 19,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept",
+   "fits_per_result": 0.53,
+   "think_h": 10.05,
+   "think_h_capped": 10.05,
+   "extra_h": 0.0
+  },
+  "saasbo/conventional/10y/0.5h": {
+   "policy": "saasbo",
+   "lab": "conventional",
+   "days": 3652,
+   "saas_max_h": 0.5,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 261929.2,
+      "by": {
+       "fit": 3510.0,
+       "rebuild": 22.8,
+       "nuts": 238885.9,
+       "acq": 19510.6
+      },
+      "results": 1019,
+      "switched": {
+       "n": 898,
+       "day": 3224,
+       "predicted_h": 0.501
+      }
+     },
+     "capped": {
+      "seconds": 76327.1,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 59481.8,
+       "acq": 16845.3
+      },
+      "results": 1019,
+      "switched": null
+     },
+     "extra_s": 185602.1
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 443.4,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 413.9,
+       "acq": 29.4
+      },
+      "results": 44,
+      "switched": null
+     },
+     "capped": {
+      "seconds": 443.4,
+      "by": {
+       "fit": 0.0,
+       "rebuild": 0.0,
+       "nuts": 413.9,
+       "acq": 29.4
+      },
+      "results": 44,
+      "switched": null
+     },
+     "extra_s": 0.0
+    }
+   },
+   "rows_from": "round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept",
+   "fits_per_result": 0.53,
+   "think_h": 72.88,
+   "think_h_capped": 21.33,
+   "extra_h": 51.56
+  },
+  "bofn3/vertical/2y": {
+   "policy": "bofn3",
+   "lab": "vertical",
+   "days": 730,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 32397.0,
+      "by": {
+       "fit": 1532.5,
+       "rebuild": 1566.6,
+       "acq": 29297.8
+      },
+      "rows": {
+       "atomize": 724,
+       "print": 1957,
+       "section": 108,
+       "pip": 109,
+       "test": 104
+      }
+     },
+     "capped": {
+      "seconds": 14101.1,
+      "by": {
+       "fit": 15.7,
+       "rebuild": 23.4,
+       "acq": 14062.0
+      },
+      "rows": {
+       "atomize": 724,
+       "print": 1957,
+       "section": 108,
+       "pip": 109,
+       "test": 104
+      }
+     },
+     "extra_s": 18295.9,
+     "decisions_a_day": {
+      "all": 2.07,
+      "new": 1.26
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 124983.3,
+      "by": {
+       "fit": 11021.7,
+       "rebuild": 17976.1,
+       "acq": 95985.5
+      },
+      "rows": {
+       "atomize": 411,
+       "ded": 2735,
+       "pip": 2253,
+       "screen": 1946,
+       "tensile": 264,
+       "immersion": 43,
+       "imm_cond": 553
+      }
+     },
+     "capped": {
+      "seconds": 11369.4,
+      "by": {
+       "fit": 40.5,
+       "rebuild": 56.9,
+       "acq": 11272.0
+      },
+      "rows": {
+       "atomize": 411,
+       "ded": 2735,
+       "pip": 2253,
+       "screen": 1946,
+       "tensile": 264,
+       "immersion": 43,
+       "imm_cond": 553
+      }
+     },
+     "extra_s": 113613.9,
+     "decisions_a_day": {
+      "all": 5.74,
+      "new": 2.85
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 43.72,
+   "think_h_capped": 7.08,
+   "extra_h": 36.64
+  },
+  "bofn3/vertical/5y": {
+   "policy": "bofn3",
+   "lab": "vertical",
+   "days": 1826,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 400333.5,
+      "by": {
+       "fit": 31764.2,
+       "rebuild": 57862.7,
+       "acq": 310706.6
+      },
+      "rows": {
+       "atomize": 1810,
+       "print": 4896,
+       "section": 271,
+       "pip": 273,
+       "test": 259
+      }
+     },
+     "capped": {
+      "seconds": 37712.6,
+      "by": {
+       "fit": 28.8,
+       "rebuild": 42.9,
+       "acq": 37640.9
+      },
+      "rows": {
+       "atomize": 1810,
+       "print": 4896,
+       "section": 271,
+       "pip": 273,
+       "test": 259
+      }
+     },
+     "extra_s": 362620.9,
+     "decisions_a_day": {
+      "all": 2.07,
+      "new": 1.26
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 2133602.8,
+      "by": {
+       "fit": 228398.4,
+       "rebuild": 686847.8,
+       "acq": 1218356.5
+      },
+      "rows": {
+       "atomize": 1028,
+       "ded": 6841,
+       "pip": 5636,
+       "screen": 4866,
+       "tensile": 662,
+       "immersion": 108,
+       "imm_cond": 1383
+      }
+     },
+     "capped": {
+      "seconds": 32326.0,
+      "by": {
+       "fit": 47.2,
+       "rebuild": 60.4,
+       "acq": 32218.4
+      },
+      "rows": {
+       "atomize": 1028,
+       "ded": 6841,
+       "pip": 5636,
+       "screen": 4866,
+       "tensile": 662,
+       "immersion": 108,
+       "imm_cond": 1383
+      }
+     },
+     "extra_s": 2101276.8,
+     "decisions_a_day": {
+      "all": 5.74,
+      "new": 2.85
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 703.87,
+   "think_h_capped": 19.46,
+   "extra_h": 684.42
+  },
+  "bofn3/vertical/10y": {
+   "policy": "bofn3",
+   "lab": "vertical",
+   "days": 3652,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 3692119.2,
+      "by": {
+       "fit": 239431.1,
+       "rebuild": 918402.3,
+       "acq": 2534285.7
+      },
+      "rows": {
+       "atomize": 3620,
+       "print": 9793,
+       "section": 543,
+       "pip": 545,
+       "test": 518
+      }
+     },
+     "capped": {
+      "seconds": 82357.0,
+      "by": {
+       "fit": 42.0,
+       "rebuild": 47.7,
+       "acq": 82267.3
+      },
+      "rows": {
+       "atomize": 3620,
+       "print": 9793,
+       "section": 543,
+       "pip": 545,
+       "test": 518
+      }
+     },
+     "extra_s": 3609762.2,
+     "decisions_a_day": {
+      "all": 2.07,
+      "new": 1.26
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 21666905.1,
+      "by": {
+       "fit": 1721993.3,
+       "rebuild": 10953567.4,
+       "acq": 8991344.4
+      },
+      "rows": {
+       "atomize": 2056,
+       "ded": 13682,
+       "pip": 11271,
+       "screen": 9733,
+       "tensile": 1323,
+       "immersion": 215,
+       "imm_cond": 2767
+      }
+     },
+     "capped": {
+      "seconds": 68160.9,
+      "by": {
+       "fit": 49.5,
+       "rebuild": 63.9,
+       "acq": 68047.4
+      },
+      "rows": {
+       "atomize": 2056,
+       "ded": 13682,
+       "pip": 11271,
+       "screen": 9733,
+       "tensile": 1323,
+       "immersion": 215,
+       "imm_cond": 2767
+      }
+     },
+     "extra_s": 21598744.2,
+     "decisions_a_day": {
+      "all": 5.74,
+      "new": 2.85
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 7044.17,
+   "think_h_capped": 41.81,
+   "extra_h": 7002.36
+  },
+  "bofn3/conventional/2y": {
+   "policy": "bofn3",
+   "lab": "conventional",
+   "days": 730,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 2806.4,
+      "by": {
+       "fit": 4.4,
+       "rebuild": 13.2,
+       "acq": 2788.8
+      },
+      "rows": {
+       "atomize": 190,
+       "print": 270,
+       "section": 18,
+       "pip": 18,
+       "test": 17
+      }
+     },
+     "capped": {
+      "seconds": 2806.4,
+      "by": {
+       "fit": 4.4,
+       "rebuild": 13.2,
+       "acq": 2788.8
+      },
+      "rows": {
+       "atomize": 190,
+       "print": 270,
+       "section": 18,
+       "pip": 18,
+       "test": 17
+      }
+     },
+     "extra_s": 0.0,
+     "decisions_a_day": {
+      "all": 0.37,
+      "new": 0.37
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 26.4,
+      "by": {
+       "fit": 0.2,
+       "rebuild": 5.5,
+       "acq": 20.7
+      },
+      "rows": {
+       "atomize": 11,
+       "ded": 90,
+       "pip": 15,
+       "screen": 15,
+       "tensile": 9,
+       "immersion": 4,
+       "imm_cond": 24
+      }
+     },
+     "capped": {
+      "seconds": 26.4,
+      "by": {
+       "fit": 0.2,
+       "rebuild": 5.5,
+       "acq": 20.7
+      },
+      "rows": {
+       "atomize": 11,
+       "ded": 90,
+       "pip": 15,
+       "screen": 15,
+       "tensile": 9,
+       "immersion": 4,
+       "imm_cond": 24
+      }
+     },
+     "extra_s": 0.0,
+     "decisions_a_day": {
+      "all": 0.14,
+      "new": 0.14
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 0.79,
+   "think_h_capped": 0.79,
+   "extra_h": 0.0
+  },
+  "bofn3/conventional/5y": {
+   "policy": "bofn3",
+   "lab": "conventional",
+   "days": 1826,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 8179.9,
+      "by": {
+       "fit": 75.1,
+       "rebuild": 64.0,
+       "acq": 8040.8
+      },
+      "rows": {
+       "atomize": 475,
+       "print": 675,
+       "section": 44,
+       "pip": 44,
+       "test": 43
+      }
+     },
+     "capped": {
+      "seconds": 7407.1,
+      "by": {
+       "fit": 12.2,
+       "rebuild": 19.5,
+       "acq": 7375.4
+      },
+      "rows": {
+       "atomize": 475,
+       "print": 675,
+       "section": 44,
+       "pip": 44,
+       "test": 43
+      }
+     },
+     "extra_s": 772.8,
+     "decisions_a_day": {
+      "all": 0.37,
+      "new": 0.37
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 160.6,
+      "by": {
+       "fit": 3.7,
+       "rebuild": 15.3,
+       "acq": 141.6
+      },
+      "rows": {
+       "atomize": 27,
+       "ded": 225,
+       "pip": 38,
+       "screen": 38,
+       "tensile": 23,
+       "immersion": 11,
+       "imm_cond": 61
+      }
+     },
+     "capped": {
+      "seconds": 160.6,
+      "by": {
+       "fit": 3.7,
+       "rebuild": 15.3,
+       "acq": 141.6
+      },
+      "rows": {
+       "atomize": 27,
+       "ded": 225,
+       "pip": 38,
+       "screen": 38,
+       "tensile": 23,
+       "immersion": 11,
+       "imm_cond": 61
+      }
+     },
+     "extra_s": 0.0,
+     "decisions_a_day": {
+      "all": 0.14,
+      "new": 0.14
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 2.32,
+   "think_h_capped": 2.1,
+   "extra_h": 0.21
+  },
+  "bofn3/conventional/10y": {
+   "policy": "bofn3",
+   "lab": "conventional",
+   "days": 3652,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 24960.8,
+      "by": {
+       "fit": 565.8,
+       "rebuild": 560.8,
+       "acq": 23834.2
+      },
+      "rows": {
+       "atomize": 950,
+       "print": 1351,
+       "section": 88,
+       "pip": 88,
+       "test": 85
+      }
+     },
+     "capped": {
+      "seconds": 15173.7,
+      "by": {
+       "fit": 12.6,
+       "rebuild": 24.1,
+       "acq": 15137.1
+      },
+      "rows": {
+       "atomize": 950,
+       "print": 1351,
+       "section": 88,
+       "pip": 88,
+       "test": 85
+      }
+     },
+     "extra_s": 9787.1,
+     "decisions_a_day": {
+      "all": 0.37,
+      "new": 0.37
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 713.1,
+      "by": {
+       "fit": 27.9,
+       "rebuild": 38.7,
+       "acq": 646.5
+      },
+      "rows": {
+       "atomize": 54,
+       "ded": 450,
+       "pip": 75,
+       "screen": 75,
+       "tensile": 45,
+       "immersion": 23,
+       "imm_cond": 123
+      }
+     },
+     "capped": {
+      "seconds": 594.3,
+      "by": {
+       "fit": 10.4,
+       "rebuild": 25.1,
+       "acq": 558.7
+      },
+      "rows": {
+       "atomize": 54,
+       "ded": 450,
+       "pip": 75,
+       "screen": 75,
+       "tensile": 45,
+       "immersion": 23,
+       "imm_cond": 123
+      }
+     },
+     "extra_s": 118.8,
+     "decisions_a_day": {
+      "all": 0.14,
+      "new": 0.14
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 7.13,
+   "think_h_capped": 4.38,
+   "extra_h": 2.75
+  },
+  "pkgfn3/vertical/2y": {
+   "policy": "pkgfn3",
+   "lab": "vertical",
+   "days": 730,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 21153.8,
+      "by": {
+       "fit": 1640.5,
+       "rebuild": 931.5,
+       "acq": 18581.8
+      },
+      "rows": {
+       "atomize": 762,
+       "print": 1611,
+       "section": 111,
+       "pip": 110,
+       "test": 101
+      }
+     },
+     "capped": {
+      "seconds": 4157.3,
+      "by": {
+       "fit": 15.1,
+       "rebuild": 25.3,
+       "acq": 4116.9
+      },
+      "rows": {
+       "atomize": 762,
+       "print": 1611,
+       "section": 111,
+       "pip": 110,
+       "test": 101
+      }
+     },
+     "extra_s": 16996.5,
+     "decisions_a_day": {
+      "all": 2.1,
+      "new": 1.36
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 219678.8,
+      "by": {
+       "fit": 10868.9,
+       "rebuild": 19198.1,
+       "acq": 189611.8
+      },
+      "rows": {
+       "atomize": 386,
+       "ded": 3000,
+       "pip": 1890,
+       "screen": 1560,
+       "tensile": 274,
+       "immersion": 46,
+       "imm_cond": 535
+      }
+     },
+     "capped": {
+      "seconds": 25409.4,
+      "by": {
+       "fit": 41.5,
+       "rebuild": 57.4,
+       "acq": 25310.5
+      },
+      "rows": {
+       "atomize": 386,
+       "ded": 3000,
+       "pip": 1890,
+       "screen": 1560,
+       "tensile": 274,
+       "immersion": 46,
+       "imm_cond": 535
+      }
+     },
+     "extra_s": 194269.4,
+     "decisions_a_day": {
+      "all": 5.43,
+      "new": 4.11
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 66.9,
+   "think_h_capped": 8.21,
+   "extra_h": 58.68
+  },
+  "pkgfn3/vertical/5y": {
+   "policy": "pkgfn3",
+   "lab": "vertical",
+   "days": 1826,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 276063.5,
+      "by": {
+       "fit": 12387.1,
+       "rebuild": 33405.1,
+       "acq": 230271.3
+      },
+      "rows": {
+       "atomize": 1906,
+       "print": 4030,
+       "section": 276,
+       "pip": 275,
+       "test": 253
+      }
+     },
+     "capped": {
+      "seconds": 14965.6,
+      "by": {
+       "fit": 39.9,
+       "rebuild": 44.9,
+       "acq": 14880.7
+      },
+      "rows": {
+       "atomize": 1906,
+       "print": 4030,
+       "section": 276,
+       "pip": 275,
+       "test": 253
+      }
+     },
+     "extra_s": 261097.9,
+     "decisions_a_day": {
+      "all": 2.1,
+      "new": 1.36
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 3263586.3,
+      "by": {
+       "fit": 225113.3,
+       "rebuild": 735009.3,
+       "acq": 2303463.7
+      },
+      "rows": {
+       "atomize": 966,
+       "ded": 7504,
+       "pip": 4728,
+       "screen": 3901,
+       "tensile": 687,
+       "immersion": 116,
+       "imm_cond": 1338
+      }
+     },
+     "capped": {
+      "seconds": 72578.2,
+      "by": {
+       "fit": 41.8,
+       "rebuild": 60.6,
+       "acq": 72475.7
+      },
+      "rows": {
+       "atomize": 966,
+       "ded": 7504,
+       "pip": 4728,
+       "screen": 3901,
+       "tensile": 687,
+       "immersion": 116,
+       "imm_cond": 1338
+      }
+     },
+     "extra_s": 3191008.1,
+     "decisions_a_day": {
+      "all": 5.43,
+      "new": 4.11
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 983.24,
+   "think_h_capped": 24.32,
+   "extra_h": 958.92
+  },
+  "pkgfn3/vertical/10y": {
+   "policy": "pkgfn3",
+   "lab": "vertical",
+   "days": 3652,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 2302658.9,
+      "by": {
+       "fit": 93358.4,
+       "rebuild": 528266.7,
+       "acq": 1681033.8
+      },
+      "rows": {
+       "atomize": 3811,
+       "print": 8059,
+       "section": 553,
+       "pip": 550,
+       "test": 505
+      }
+     },
+     "capped": {
+      "seconds": 41367.0,
+      "by": {
+       "fit": 39.9,
+       "rebuild": 49.6,
+       "acq": 41277.5
+      },
+      "rows": {
+       "atomize": 3811,
+       "print": 8059,
+       "section": 553,
+       "pip": 550,
+       "test": 505
+      }
+     },
+     "extra_s": 2261291.9,
+     "decisions_a_day": {
+      "all": 2.1,
+      "new": 1.36
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 30080147.3,
+      "by": {
+       "fit": 1696148.0,
+       "rebuild": 11723656.6,
+       "acq": 16660342.7
+      },
+      "rows": {
+       "atomize": 1931,
+       "ded": 15008,
+       "pip": 9455,
+       "screen": 7802,
+       "tensile": 1373,
+       "immersion": 233,
+       "imm_cond": 2676
+      }
+     },
+     "capped": {
+      "seconds": 153461.0,
+      "by": {
+       "fit": 44.3,
+       "rebuild": 64.5,
+       "acq": 153352.2
+      },
+      "rows": {
+       "atomize": 1931,
+       "ded": 15008,
+       "pip": 9455,
+       "screen": 7802,
+       "tensile": 1373,
+       "immersion": 233,
+       "imm_cond": 2676
+      }
+     },
+     "extra_s": 29926686.3,
+     "decisions_a_day": {
+      "all": 5.43,
+      "new": 4.11
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 8995.22,
+   "think_h_capped": 54.12,
+   "extra_h": 8941.11
+  },
+  "pkgfn3/conventional/2y": {
+   "policy": "pkgfn3",
+   "lab": "conventional",
+   "days": 730,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 381.9,
+      "by": {
+       "fit": 4.5,
+       "rebuild": 12.9,
+       "acq": 364.5
+      },
+      "rows": {
+       "atomize": 193,
+       "print": 252,
+       "section": 21,
+       "pip": 21,
+       "test": 20
+      }
+     },
+     "capped": {
+      "seconds": 381.9,
+      "by": {
+       "fit": 4.5,
+       "rebuild": 12.9,
+       "acq": 364.5
+      },
+      "rows": {
+       "atomize": 193,
+       "print": 252,
+       "section": 21,
+       "pip": 21,
+       "test": 20
+      }
+     },
+     "extra_s": 0.0,
+     "decisions_a_day": {
+      "all": 0.4,
+      "new": 0.41
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 60.1,
+      "by": {
+       "fit": 0.2,
+       "rebuild": 5.6,
+       "acq": 54.3
+      },
+      "rows": {
+       "atomize": 10,
+       "ded": 90,
+       "pip": 16,
+       "screen": 16,
+       "tensile": 8,
+       "immersion": 5,
+       "imm_cond": 25
+      }
+     },
+     "capped": {
+      "seconds": 60.1,
+      "by": {
+       "fit": 0.2,
+       "rebuild": 5.6,
+       "acq": 54.3
+      },
+      "rows": {
+       "atomize": 10,
+       "ded": 90,
+       "pip": 16,
+       "screen": 16,
+       "tensile": 8,
+       "immersion": 5,
+       "imm_cond": 25
+      }
+     },
+     "extra_s": 0.0,
+     "decisions_a_day": {
+      "all": 0.14,
+      "new": 0.15
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 0.12,
+   "think_h_capped": 0.12,
+   "extra_h": 0.0
+  },
+  "pkgfn3/conventional/5y": {
+   "policy": "pkgfn3",
+   "lab": "conventional",
+   "days": 1826,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 3163.5,
+      "by": {
+       "fit": 76.2,
+       "rebuild": 57.0,
+       "acq": 3030.2
+      },
+      "rows": {
+       "atomize": 482,
+       "print": 630,
+       "section": 53,
+       "pip": 53,
+       "test": 49
+      }
+     },
+     "capped": {
+      "seconds": 2043.5,
+      "by": {
+       "fit": 12.5,
+       "rebuild": 20.3,
+       "acq": 2010.6
+      },
+      "rows": {
+       "atomize": 482,
+       "print": 630,
+       "section": 53,
+       "pip": 53,
+       "test": 49
+      }
+     },
+     "extra_s": 1120.0,
+     "decisions_a_day": {
+      "all": 0.4,
+      "new": 0.41
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 379.7,
+      "by": {
+       "fit": 3.7,
+       "rebuild": 15.4,
+       "acq": 360.6
+      },
+      "rows": {
+       "atomize": 25,
+       "ded": 225,
+       "pip": 40,
+       "screen": 40,
+       "tensile": 20,
+       "immersion": 13,
+       "imm_cond": 63
+      }
+     },
+     "capped": {
+      "seconds": 379.7,
+      "by": {
+       "fit": 3.7,
+       "rebuild": 15.4,
+       "acq": 360.6
+      },
+      "rows": {
+       "atomize": 25,
+       "ded": 225,
+       "pip": 40,
+       "screen": 40,
+       "tensile": 20,
+       "immersion": 13,
+       "imm_cond": 63
+      }
+     },
+     "extra_s": 0.0,
+     "decisions_a_day": {
+      "all": 0.14,
+      "new": 0.15
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 0.98,
+   "think_h_capped": 0.67,
+   "extra_h": 0.31
+  },
+  "pkgfn3/conventional/10y": {
+   "policy": "pkgfn3",
+   "lab": "conventional",
+   "days": 3652,
+   "saas_max_h": null,
+   "campaigns": {
+    "flaime_al": {
+     "uncapped": {
+      "seconds": 18156.2,
+      "by": {
+       "fit": 574.5,
+       "rebuild": 457.7,
+       "acq": 17124.0
+      },
+      "rows": {
+       "atomize": 964,
+       "print": 1261,
+       "section": 105,
+       "pip": 105,
+       "test": 98
+      }
+     },
+     "capped": {
+      "seconds": 5119.4,
+      "by": {
+       "fit": 13.6,
+       "rebuild": 25.8,
+       "acq": 5079.9
+      },
+      "rows": {
+       "atomize": 964,
+       "print": 1261,
+       "section": 105,
+       "pip": 105,
+       "test": 98
+      }
+     },
+     "extra_s": 13036.8,
+     "decisions_a_day": {
+      "all": 0.4,
+      "new": 0.41
+     }
+    },
+    "onr_cu": {
+     "uncapped": {
+      "seconds": 1647.7,
+      "by": {
+       "fit": 27.9,
+       "rebuild": 39.0,
+       "acq": 1580.8
+      },
+      "rows": {
+       "atomize": 51,
+       "ded": 450,
+       "pip": 80,
+       "screen": 80,
+       "tensile": 40,
+       "immersion": 25,
+       "imm_cond": 125
+      }
+     },
+     "capped": {
+      "seconds": 1419.0,
+      "by": {
+       "fit": 10.5,
+       "rebuild": 25.4,
+       "acq": 1383.2
+      },
+      "rows": {
+       "atomize": 51,
+       "ded": 450,
+       "pip": 80,
+       "screen": 80,
+       "tensile": 40,
+       "immersion": 25,
+       "imm_cond": 125
+      }
+     },
+     "extra_s": 228.7,
+     "decisions_a_day": {
+      "all": 0.14,
+      "new": 0.15
+     }
+    }
+   },
+   "rows_from": "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days",
+   "think_h": 5.5,
+   "think_h_capped": 1.82,
+   "extra_h": 3.68
+  }
+ },
+ "groups": {
+  "r6c_vertical_parallel_bofn3_generous": {
+   "seconds_2y": 148398.0,
+   "seconds": 2612035.6,
+   "seconds_high": 3860870.0,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 684.4 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous": {
+   "seconds_2y": 1754.9,
+   "seconds": 5145.7,
+   "seconds_high": 5523.7,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous": {
+   "seconds_2y": 243112.0,
+   "seconds": 3617907.2,
+   "seconds_high": 5371801.6,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 122.2 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 147.6, gives seconds_high); round 6f: plus 958.9 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous": {
+   "seconds_2y": 1881.7,
+   "seconds": 5822.8,
+   "seconds_high": 6380.8,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_d3652": {
+   "seconds_2y": 1754.9,
+   "seconds": 18679.3,
+   "seconds_high": 23629.3,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 3652/730 days; round 6f: plus 2.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_d3652": {
+   "seconds_2y": 1881.7,
+   "seconds": 22661.7,
+   "seconds_high": 29285.7,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 3652/730 days; round 6f: plus 3.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_d3652": {
+   "seconds_2y": 243112.0,
+   "seconds": 32576928.4,
+   "seconds_high": 48745145.2,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 122.2 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 147.6, gives seconds_high); round 6f: plus 8941.1 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_d3652": {
+   "seconds_2y": 148398.0,
+   "seconds": 25575922.2,
+   "seconds_high": 38225169.0,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 2922 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 7002.4 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_gpbo_generous": {
+   "seconds_2y": 5014.1,
+   "seconds": 133735.1,
+   "seconds_high": 200602.7,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_gpbo_generous": {
+   "seconds_2y": 1541.3,
+   "seconds": 4664.3,
+   "seconds_high": 6996.5,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.2 CPU s a day, plus the GP's work uncapped at think6's laws (0.7 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous": {
+   "seconds_2y": 19162.1,
+   "seconds": 630355.1,
+   "seconds_high": 945532.7,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous": {
+   "seconds_2y": 4097.3,
+   "seconds": 38324.3,
+   "seconds_high": 57486.5,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.2 CPU s a day, plus the GP's work uncapped at think6's laws (10.1 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_saas_max_h-0.25": {
+   "seconds_2y": 19162.1,
+   "seconds": 364747.1,
+   "seconds_high": 547120.7,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (98.4 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.25 h a suggestion: switched {'flaime_al': {'n': 691, 'day': 1194, 'predicted_h': 0.25}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_saas_max_h-1.0": {
+   "seconds_2y": 19162.1,
+   "seconds": 1294879.1,
+   "seconds_high": 1942318.7,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (356.7 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 1 h a suggestion: switched {'flaime_al': {'n': 1159, 'day': 1464, 'predicted_h': 1.002}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_d3652": {
+   "seconds_2y": 5014.1,
+   "seconds": 10242206.2,
+   "seconds_high": 15363309.3,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (2839.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_gpbo_generous_d3652": {
+   "seconds_2y": 1541.3,
+   "seconds": 17968.7,
+   "seconds_high": 26953.0,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.2 CPU s a day, plus the GP's work uncapped at think6's laws (3.8 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_d3652": {
+   "seconds_2y": 19162.1,
+   "seconds": 11140082.2,
+   "seconds_high": 16710123.3,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (3088.6 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': {'n': 936, 'day': 3568, 'predicted_h': 0.501}}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_d3652": {
+   "seconds_2y": 4097.3,
+   "seconds": 266656.7,
+   "seconds_high": 399985.0,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.2 CPU s a day, plus the GP's work uncapped at think6's laws (72.9 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 3224, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_bofn3_reorder_no6c-stock_d730": {
+   "seconds_2y": 148398.0,
+   "seconds": 148398.0,
+   "seconds_high": 214350.0,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_reorder_no6c-stock_d730": {
+   "seconds_2y": 1754.9,
+   "seconds": 1754.9,
+   "seconds_high": 1754.9,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_reorder_no6c-stock_d730": {
+   "seconds_2y": 243112.0,
+   "seconds": 243112.0,
+   "seconds_high": 348736.0,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_reorder_no6c-stock_d730": {
+   "seconds_2y": 1881.7,
+   "seconds": 1881.7,
+   "seconds_high": 1881.7,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_no6c-consum_d730": {
+   "seconds_2y": 148398.0,
+   "seconds": 148398.0,
+   "seconds_high": 214350.0,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_no6c-consum_d730": {
+   "seconds_2y": 1754.9,
+   "seconds": 1754.9,
+   "seconds_high": 1754.9,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_no6c-consum_d730": {
+   "seconds_2y": 243112.0,
+   "seconds": 243112.0,
+   "seconds_high": 348736.0,
+   "how": "extrapolated from day 480 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 17,934-31,864 s; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_no6c-consum_d730": {
+   "seconds_2y": 1881.7,
+   "seconds": 1881.7,
+   "seconds_high": 1881.7,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_wait_bofn3_generous_d730": {
+   "seconds_2y": 139334.3,
+   "seconds": 139334.3,
+   "seconds_high": 205286.3,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_external_bofn3_generous_d730": {
+   "seconds_2y": 141914.3,
+   "seconds": 141914.3,
+   "seconds_high": 207866.3,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_wait_pkgfn3_generous_d730": {
+   "seconds_2y": 224930.5,
+   "seconds": 224930.5,
+   "seconds_high": 330554.5,
+   "how": "its arms group's two years at 64x, its work x round 5's wait ratio (0.41); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_external_pkgfn3_generous_d730": {
+   "seconds_2y": 230106.0,
+   "seconds": 230106.0,
+   "seconds_high": 335730.0,
+   "how": "its arms group's two years at 64x, its work x round 5's external ratio (0.58); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_dec-none_d730": {
+   "seconds_2y": 148398.0,
+   "seconds": 148398.0,
+   "seconds_high": 214350.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_dec-none_d730": {
+   "seconds_2y": 1754.9,
+   "seconds": 1754.9,
+   "seconds_high": 1754.9,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_dec-none_d730": {
+   "seconds_2y": 243112.0,
+   "seconds": 243112.0,
+   "seconds_high": 348736.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_dec-none_d730": {
+   "seconds_2y": 1881.7,
+   "seconds": 1881.7,
+   "seconds_high": 1881.7,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_dec-slow_d730": {
+   "seconds_2y": 148398.0,
+   "seconds": 148398.0,
+   "seconds_high": 214350.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_dec-slow_d730": {
+   "seconds_2y": 1754.9,
+   "seconds": 1754.9,
+   "seconds_high": 1754.9,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_dec-slow_d730": {
+   "seconds_2y": 243112.0,
+   "seconds": 243112.0,
+   "seconds_high": 348736.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_dec-slow_d730": {
+   "seconds_2y": 1881.7,
+   "seconds": 1881.7,
+   "seconds_high": 1881.7,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_atom-3h_d730": {
+   "seconds_2y": 148398.0,
+   "seconds": 148398.0,
+   "seconds_high": 214350.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_atom-3h_d730": {
+   "seconds_2y": 243112.0,
+   "seconds": 243112.0,
+   "seconds_high": 348736.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_atom-slow_d730": {
+   "seconds_2y": 148398.0,
+   "seconds": 148398.0,
+   "seconds_high": 214350.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_atom-slow_d730": {
+   "seconds_2y": 243112.0,
+   "seconds": 243112.0,
+   "seconds_high": 348736.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_late240_d730": {
+   "seconds_2y": 148398.0,
+   "seconds": 148398.0,
+   "seconds_high": 214350.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_late240_d730": {
+   "seconds_2y": 243112.0,
+   "seconds": 243112.0,
+   "seconds_high": 348736.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_noused_d730": {
+   "seconds_2y": 148398.0,
+   "seconds": 148398.0,
+   "seconds_high": 214350.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_noused_d730": {
+   "seconds_2y": 243112.0,
+   "seconds": 243112.0,
+   "seconds_high": 348736.0,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_hpc1_d730": {
+   "seconds_2y": 146051.2,
+   "seconds": 146051.2,
+   "seconds_high": 212003.2,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_hpc1_d730": {
+   "seconds_2y": 476.4,
+   "seconds": 476.4,
+   "seconds_high": 476.4,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_hpc1_d730": {
+   "seconds_2y": 231098.2,
+   "seconds": 231098.2,
+   "seconds_high": 336722.2,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 1x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_hpc1_d730": {
+   "seconds_2y": 603.2,
+   "seconds": 603.2,
+   "seconds_high": 603.2,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 1x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_hpc4_d730": {
+   "seconds_2y": 146108.2,
+   "seconds": 146108.2,
+   "seconds_high": 212060.2,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_hpc4_d730": {
+   "seconds_2y": 537.3,
+   "seconds": 537.3,
+   "seconds_high": 537.3,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_hpc4_d730": {
+   "seconds_2y": 231155.2,
+   "seconds": 231155.2,
+   "seconds_high": 336779.2,
+   "how": "its arms group's two years at 16x, the stream's cost moved to 4x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_hpc4_d730": {
+   "seconds_2y": 664.1,
+   "seconds": 664.1,
+   "seconds_high": 664.1,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 4x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_hpc16_d730": {
+   "seconds_2y": 146336.0,
+   "seconds": 146336.0,
+   "seconds_high": 212288.0,
+   "how": "extrapolated from day 510 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,779-14,432 s; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_hpc16_d730": {
+   "seconds_2y": 780.8,
+   "seconds": 780.8,
+   "seconds_high": 780.8,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_hpc16_d730": {
+   "seconds_2y": 231383.0,
+   "seconds": 231383.0,
+   "seconds_high": 337007.0,
+   "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.861 (64-point GP calls, measured) after day 200 (checks/batch.md): 15,174-20,135 s; the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_hpc16_d730": {
+   "seconds_2y": 907.6,
+   "seconds": 907.6,
+   "seconds_high": 907.6,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 16x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_hpc256_d730": {
+   "seconds_2y": 152043.6,
+   "seconds": 152043.6,
+   "seconds_high": 217995.6,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 256x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 36.6 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_hpc256_d730": {
+   "seconds_2y": 5651.3,
+   "seconds": 5651.3,
+   "seconds_high": 5651.3,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 256x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_pkgfn3_generous_hpc256_d730": {
+   "seconds_2y": 246757.6,
+   "seconds": 246757.6,
+   "seconds_high": 352381.6,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 256x (0.0260 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 58.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_hpc256_d730": {
+   "seconds_2y": 5778.1,
+   "seconds": 5778.1,
+   "seconds_high": 5778.1,
+   "how": "its arms group's two years at 64x, the stream's cost moved to 256x (0.0278 s a day per unit of scale); the Dec 4 notes' factor not measured (taken as 1); round 6f: plus 0.0 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  }
+ }
+}

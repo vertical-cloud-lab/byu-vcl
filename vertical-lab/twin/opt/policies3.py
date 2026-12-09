@@ -201,6 +201,11 @@ class GPBO3(P2.GPBO):
             g = g.with_rows(Xc[j:j + 1], mu[j:j + 1])
             cost[j] = np.inf
         self._cache_state, self._cache = state, [dict(a) for a in acts[n0:]]
+        led = getattr(self, "think", None)
+        if led is not None:                    # round 6f (``think``): the acquisition's time on the reference machine
+            from twin.opt import think6
+            acq = think6.saas_acq_s if getattr(self.node, "kind", "gp") == "saas_nuts" else think6.gpbo_acq_s
+            think6.charge(led, "acq", acq(len(y), X.shape[1]))
         return acts[:n]
 
 

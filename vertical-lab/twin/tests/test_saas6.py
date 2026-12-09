@@ -261,11 +261,12 @@ def test_policies():
 
 def test_grid_saas_experiments():
     E = B6.EXPERIMENTS
-    for name, pols, days in (("saas", {"gpbo", "saasbo"}, B6.DAYS6C), ("saas_bofn", {"bofn3_saas"}, B6.DAYS6C),
-                             ("decade_saas", {"gpbo", "saasbo"}, B6.DECADE)):
+    for name, pols, days, seeds in (("saas", {"gpbo", "saasbo"}, B6.DAYS6C, 16),       # 16 from round 6f
+                                    ("saas_bofn", {"bofn3_saas"}, B6.DAYS6C, B6.FLOOR),
+                                    ("decade_saas", {"gpbo", "saasbo"}, B6.DECADE, B6.FLOOR)):
         cs = E[name]
-        assert len(cs) == 2 * len(pols) * B6.FLOOR
-        assert {c["policy"] for c in cs} == pols and {c["seed"] for c in cs} == set(range(B6.FLOOR))
+        assert len(cs) == 2 * len(pols) * seeds
+        assert {c["policy"] for c in cs} == pols and {c["seed"] for c in cs} == set(range(seeds))
         assert {(c["lab"], c["plan"], c["stock"]) for c in cs} == set(B6.ARMS6C)
         assert all(c["days"] == days and c["opts"]["r6c"] is True and c["opts"]["dec4"] is True for c in cs)
     # BOFN-SAAS is paired with the grid's bofn3, seed by seed

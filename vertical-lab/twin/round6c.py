@@ -114,7 +114,13 @@ NOTES6E = dict(t="2026-12-09", pr=427, by="sgbaird", comment=7543220913,
                     "cold is data, the policy learns that the region fails, and the furnace setpoint may be raised "
                     "for alloys like it, within the furnace's real limit")
 
-R6C = ("used", "hetero", "stock", "consum", "cold")
+R6C = ("used", "hetero", "stock", "consum", "cold", "uncap", "think")
+# Round 6f's threshold: SAASBO keeps its SAAS GP while a suggestion takes at most this many hours on the reference
+# machine (twin/opt/think6.py ``REF``), and switches to the default GP for good once the next one would take longer
+# (notes/twin_round6.md, section 17). Half an hour is about a quarter of the automated atomizer's aluminum run
+# (2.2 h, round5.ATOM_RUN_H) and a sixth of its copper run (3.4 h): a suggestion longer than that holds the lab's
+# bottleneck idle for a large share of a run whenever the next run waits on it
+SAAS_MAX_H = 0.5
 DRAW_DAYS = 3652                # every round 6c run draws ten years of market and breakdowns (prefix-identical runs)
 READOUT_DAYS = (730, 1096, 1826, 3652)          # two, three, five and ten years
 WITHIN = (0.05, 0.02, 0.01)       # the decade run: within 5, 2 and 1 % of the oracle's best
@@ -1219,6 +1225,24 @@ class Twin6c(R6B.Twin6b):
         self.h = horizon_days * H
         self.horizon_days = horizon_days
         self.r6c = r6c_of(opts)
+        # round 6f (Sterling, PR 427, 2026-12-09): every GP keeps all its rows (``uncap``), and a suggestion's computing
+        # time on the reference machine holds back the actions it proposes (``think``); SAASBO's GP becomes the default
+        # GP once a suggestion would take longer than ``saas_max_h`` hours (``SAAS_MAX_H``)
+        from twin.opt import think6
+        from twin.opt.saas6 import SaasNode
+        self.think_on = bool(self.r6c.get("think"))
+        self._think_marks = tuple(d * H for d in READOUT_DAYS)
+        self.saas_max_h = float((opts or {}).get("saas_max_h", SAAS_MAX_H))
+        for pol in policies.values():
+            nds = think6.nodes_of(pol)
+            if self.r6c.get("uncap"):
+                for nd in nds:
+                    nd.max_n = None
+            if self.think_on:
+                think6.attach(pol)
+                for nd in nds:
+                    if isinstance(nd, SaasNode):
+                        nd.fallback_h = self.saas_max_h
 
     def report6(self) -> dict:
         r = super().report6()
@@ -1273,6 +1297,42 @@ def report6c(tw) -> dict:
     pre = (getattr(tw, "opts", None) or {}).get("pre0")
     if pre:
         out["pre0"] = dict(days=float(pre.get("days", PRE0["days"])), items=list(pre.get("items", PRE0["items"])))
+    if tw.r6c.get("uncap") or tw.r6c.get("think"):
+        out["r6f"] = report6f(tw)
+    return out
+
+
+def report6f(tw) -> dict:
+    """Round 6f in one run: each campaign's GP rows (``uncap``: every row kept), the hours its policy's suggestions
+    were charged on the reference machine and the delays they caused (``think``), by kind of work and by week, and,
+    for SAASBO, when its GP became the default GP, at what n and why."""
+    from twin.opt import think6
+    from twin.opt.saas6 import SaasNode
+    out = dict(note="2026-12-09", uncap=bool(tw.r6c.get("uncap")), think=bool(tw.r6c.get("think")),
+               ref=think6.REF["machine"], saas_max_h=getattr(tw, "saas_max_h", None), campaigns={})
+    T = getattr(tw, "_think", {}) or {}
+    for k, c in tw.campaigns.items():
+        pol = c.policy
+        led = getattr(pol, "think", None)
+        nds = think6.nodes_of(pol)
+        rows = [int(nd.n) for nd in nds if nd.ready()]
+        r = dict(gp_outputs=len(nds), gp_rows_max=max(rows) if rows else 0, gp_rows_total=int(sum(rows)),
+                 capped=sorted({nd.max_n for nd in nds if nd.max_n is not None}))
+        if led is not None:
+            t = T.get(k, {})
+            r.update(charged_h=round(led["s"] / 3600.0, 4), max_call_h=round(t.get("max_h", 0.0), 4),
+                     delay_h=round(t.get("hours", 0.0), 4), calls_charged=t.get("calls", 0),
+                     calls_held=t.get("held", 0), calls_over_h=dict(t.get("over", {})),
+                     acts_delayed=t.get("acts", 0),
+                     by={w: dict(h=round(led.get(f"{w}_s", 0.0) / 3600.0, 4), n=led.get(f"n_{w}", 0))
+                         for w in ("fit", "rebuild", "nuts", "acq")},
+                     weeks_h={w: round(h, 4) for w, h in sorted(t.get("weeks", {}).items(), key=lambda x: int(x[0]))})
+        sw = [nd.switched for nd in nds if isinstance(nd, SaasNode)]
+        if sw or any(isinstance(nd, SaasNode) for nd in nds):
+            r["saas"] = dict(nodes=sum(1 for nd in nds if isinstance(nd, SaasNode)),
+                             nuts_fits=sum(getattr(nd, "fits", 0) for nd in nds if isinstance(nd, SaasNode)),
+                             switched=[x for x in sw if x is not None])
+        out["campaigns"][k] = r
     return out
 
 
@@ -1338,6 +1398,10 @@ def readouts(tw, out: dict, oracle: dict | None = None) -> dict:
                                        metal_wait_days=w.get("metal_wait_days"), other_wait_days=w.get("other_wait_days"))
             if getattr(c, "_cold_on", False):        # round 6e: the freezes read by then
                 row["campaigns"][k]["cold_reads"] = sum(1 for th, _, _, _ in c._cold if th < D * H)
+            if getattr(tw, "think_on", False):        # round 6f: the suggestions' delay by then (exact, as a run
+                # that ended that day would count it: every charged call at or before the day's last step)
+                to = ((getattr(tw, "_think", None) or {}).get(k) or {}).get("to", {})
+                row["campaigns"][k]["think_h"] = round(to.get(str(int(D)), 0.0), 4)
             if hasattr(c, "cons_report"):           # round 6d: the consumables beside metal, as of that day
                 tr = c.cons_report(D)
                 row["campaigns"][k].update(
