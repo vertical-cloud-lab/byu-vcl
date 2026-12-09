@@ -314,9 +314,9 @@ def test_consum_rates():
 
 
 def test_consum_sizing_levels():
-    """The opening order of each consumable brings it to the order-up-to level of its rule at t = 0 (the lab's own
-    rate times the lead's 99th percentile plus 30 days); round 6d's rule orders more of every one; an unknown rule
-    is refused."""
+    """The opening order of each consumable brings it to the order-up-to level of its rule at t = 0 (the planning
+    rate, or 1.5 times round 5's estimate if higher, times the lead's 99th percentile plus 30 days); round 6d's rule
+    orders at least as much of every one and more of the plates and nozzles; an unknown rule is refused."""
     on, tw = _t0_orders(True)
     cap, tw6d = _t0_orders(True, cons_rule="cap")
     for k, c in tw.campaigns.items():
@@ -324,11 +324,12 @@ def test_consum_sizing_levels():
         assert c._cons_rule == "use" and c6._cons_rule == "cap"
         for it, (d, s, S) in c._lev0.items():
             assert s == pytest.approx(d * R6C.lead99_d(it, c.market, 0.0)) and S == pytest.approx(s + 30.0 * d)
-            assert d == pytest.approx(max(c._genc[it], c._rate(it, 0.0)))
+            assert d == pytest.approx(max(c._genc[it], R6C.GEN["mult"] * c._rate(it, 0.0)))
+            assert c6._lev0[it][0] == pytest.approx(max(c6._genc[it], R6C.GEN["mult"] * c6._rate(it, 0.0)))
             q = sum(o.qty for o in c.stores.orders if o.item == it and o.placed_day == 0.0)
             q6 = sum(o.qty for o in c6.stores.orders if o.item == it and o.placed_day == 0.0)
             assert q == pytest.approx(max(S, 0.0), rel=1e-6) or q >= supply_moq(it)
-            assert q6 > q
+            assert q6 >= q - 1e-9 and (q6 > q or it not in ("cc_plate", "bn_nozzle"))
     with pytest.raises(ValueError):
         _t0_orders(True, cons_rule="plenty")
 

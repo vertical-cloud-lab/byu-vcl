@@ -44,11 +44,11 @@ adds a fifth switch:
 
 * **The consumables are sized from the lab's own use** (``CONS_USE``, ``consum``'s rule ``use``): each one's planning
   rate is the most that lab's campaign used of it in any 52 weeks of every run measured with its policy (tier 1's,
-  and round 6d's pilot for the heuristic and the funnel), never above the full rate, or the lab's own recent rate
-  when that is higher (round 5's ``_rate``: the last 60 days blended with the prior, or the last 30 days if higher),
-  with no margin. The reorder point still covers the lead's 99th percentile and the opening stock is still on the
-  shelf at t = 0. Round 6d's rule (1.5 times tier 1's busiest month, capped at 1.5 times the full rate) stays as
-  ``opts['cons_rule'] = 'cap'``, so a pilot can price the change on the same draws.
+  and round 6d's pilot for the heuristic and the funnel), never above the full rate, or 1.5 times the lab's own
+  recent rate when that is higher (metal's margin on round 5's ``_rate``: the last 60 days blended with the prior,
+  or the last 30 days if higher). The reorder point still covers the lead's 99th percentile and the opening stock is
+  still on the shelf at t = 0. Round 6d's rule (1.5 times tier 1's busiest month, capped at 1.5 times the full rate)
+  stays as ``opts['cons_rule'] = 'cap'``, so a pilot can price the change on the same draws.
 * **The lab learns from cold melts** (``cold``, ``COLD``): a failed atomizer run the lab reads as caused by its inputs
   (round 6b's diagnosis) is checked for a freeze, the cold-melt term's share of its failure chance
   (``physics.atomize``), drawn from a stream of its own. A freeze read as a cold melt is data: the lab melts that alloy,
@@ -713,12 +713,12 @@ CONS_USE = {
 CONS_RULES = ("use", "cap")       # round 6e's (the grid's) and round 6d's; opts['cons_rule'], 'use' unless given
 CONS_USE_SRC = ("round 6e: each consumable's planning rate is the lab's own rate of use: the most its campaign "
                 "used in any 52 weeks of every run measured with its policy (tier 1's, and round 6d's pilot for the "
-                "heuristic and the funnel), never above the full rate, or its own recent rate when higher (round 5's "
-                "estimate: the last 60 days blended with round 2's standing stock, or the last 30 days if higher); "
-                "no margin; the reorder point covers the lead's 99th percentile drawn whole (lead99_d), an order "
-                "brings the position up to 30 more days of that rate, and the opening stock, the crucibles in "
-                "rotation with it, is on the shelf at t = 0. An item a campaign could use but didn't plans at a "
-                "tenth of its full rate (GEN['floor_frac'])")
+                "heuristic and the funnel), never above the full rate, or 1.5 times its own recent rate when higher "
+                "(metal's margin on round 5's estimate: the last 60 days blended with round 2's standing stock, or "
+                "the last 30 days if higher); the reorder point covers the lead's 99th percentile drawn whole "
+                "(lead99_d), an order brings the position up to 30 more days of that rate, and the opening stock, "
+                "the crucibles in rotation with it, is on the shelf at t = 0. An item a campaign could use but "
+                "didn't plans at a tenth of its full rate (GEN['floor_frac'])")
 
 
 def full_rate_cons(lab: str, key: str) -> dict:
@@ -924,8 +924,11 @@ class Campaign6c(R6B.Campaign6b):
     def _levels(self, key, day):
         genc = getattr(self, "_genc", None)
         if genc and key in genc:                    # round 6d: a consumable, stocked as metal is
-            r = self._rate(key, day)               # round 6e: the lab's own rate, no margin; round 6d: 1.5 times
-            d = max(genc[key], r if self._cons_rule == "use" else GEN["mult"] * r)
+            # the planning rate (round 6e's: the lab's own busiest year; round 6d's: 1.5 times tier 1's busiest
+            # month, capped), or 1.5 times the lab's recent rate when higher, as metal's (``GEN``): the margin covers
+            # a lead past its 99th percentile while use runs at the recent rate (round 6e's pilot without it: copper's
+            # argon waited 0.9 charge-days in year four, an order 47 days out against a 43-day 99th percentile)
+            d = max(genc[key], GEN["mult"] * self._rate(key, day))
             s = d * lead99_d(key, self.market, day)
             S = s + d * GEN["cover_d"]
             if day == 0.0 and key not in self._lev0:
