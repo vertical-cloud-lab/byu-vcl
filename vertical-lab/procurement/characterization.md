@@ -80,6 +80,9 @@ only what is specific to the product. The machine-readable list is [`characteriz
 - **Size and mass:** 620 W x 722 H x 460 D mm, 80 kg (Rigaku's page; the model uses 456 D).
 - **Utilities:** single-phase 100-240 V, 50/60 Hz. **Cooling is not stated on the page.** **[to confirm]**
 - **Interfaces:** an external Windows PC with **SmartLab Studio II**. Remote control or an API is **not published**.
+  **Update (#555, 2026-12-09):** it is now. The Rigaku Automation Interface (RAI) lists the MiniFlex: "You can run
+  experiments directly from your own Python code", results over Ethernet (TCP/IP); no price
+  ([RAI](https://rigaku.com/products/lablinc-studio/rai)). See `notes/fabrication-gaps.md`, item 3.
 - **Robot loading and door:** a front door with a door lock button. **Door actuation is not published.** The MiniFlex XpC
   has a robot loader but a different housing (rejected, `notes/refine_xrd.md`).
 - **Automation kits:** the 8-position changer only.
@@ -358,7 +361,9 @@ From `notes/instruments_char.md` ("Ask Bruker for the open height") and `notes/r
   `notes/instruments_lab.md`).
 - **Utilities:** the model uses the PlusIII's 500 VA (the II's figure was **not found**); a 100-240 V outlet.
 - **Interfaces:** a PC with Hitachi's software; remote operation or an API is **not published**. Hitachi lists **no EBSD
-  option for the TM4000 series**.
+  option for the TM4000 series**. **Update (#555, 2026-12-09):** true of the PlusII only; the current PlusIII adds
+  recipes and "writing Python programs to control the TM4000PlusIII"
+  ([Hitachi, 2026-02-24](https://hte.hitachi-hightech.com/blog/introducing-the-tm4000plusiii-tabletop-microscope)).
 - **Robot loading and door:** a front drawer; **drawer actuation is not published** and the model adds an actuator
   (the "EVAC" pump-down is started from the software or a button).
 - **Automation kits:** none found; an auto-feeder is not part of the series.
@@ -784,6 +789,9 @@ From `notes/instruments_r7.md` ("To check with Keyence"):
   dual-frame parallel testing, and "contact us" for standards compatibility. **Instron's AT2/AT3/AT6 handling details
   could not be verified from the literature**; the videos are the source (`notes/alloy_workflow.md`).
 - **Interfaces:** Bluehill Universal. An **API, remote command set and OPC UA are not published** in what we read.
+  **Update (#555, 2026-12-09):** an API is: "The Bluehill API is included with the standard purchase of Bluehill
+  Universal" (Visual Studio .NET; exporting, importing, starting a test)
+  ([API sheet](https://www.instron.com/wp-content/uploads/2024/07/bluehill-universal-application-programming-interface-2.pdf)).
 - **Door actuation:** **not published**; the model assumes an actuator on the 3119 door.
 
 ### 3. Contact
@@ -881,7 +889,10 @@ From `notes/alloy_workflow.md`, `notes/instruments_r7.md` and the user's request
 - **Horizontal use:** "can be operated in **vertical or horizontal position** as required, and can be swiveled 180 degrees
   in horizontal mode" (ZwickRoell's copy, quoted in the notes).
 - **Interfaces and automation:** testXpert software; **roboTest** is ZwickRoell's robot cell (the Edison R8 reference used a
-  Z100 with roboTest L, 148 valid tests). Robot or API **hooks for the Z5.0** are not published.
+  Z100 with roboTest L, 148 valid tests). Robot or API **hooks for the Z5.0** are not published. **Update (#555,
+  2026-12-09):** the hook is ZwickRoell's autoEdition3, "used in all our automated testing systems": "ASCII or ODBC as
+  standard... OPC, REST, or Oracle can also be implemented upon request"; price not published
+  ([autoEdition3](https://www.zwickroell.com/en/testing-software/autoedition3)).
 
 ### 3. Contact
 - **ZwickRoell LP, 1009 Market Center Drive NW, Kennesaw, GA 30144**, **+1 770 420 6555**; hotline **+1 678 695 5757**
@@ -1118,7 +1129,9 @@ share of the 1,420 tests a year, 208 V or 120 V **[to confirm]**.
 - **Size:** **470 x 790 x 460 mm**, **60 kg**, **15 L**, chamber **295 x 340 x 170 mm**; **650 C**; **2.8 kW, single phase**;
   heat-up to Tmax about 40 minutes; **uniformity plus or minus 5 C (DIN 17052-1)**.
 - **Interfaces:** the B510 and C550 have a **USB** port for NTLog Basic and NTGraph. A **Modbus or RS-232 interface for the
-  NAT 15/65 was not found**.
+  NAT 15/65 was not found**. **Update (#555, 2026-12-09):** the controllers' optional Ethernet module gives "Modbus
+  TCP" to a superordinate system, with the register map from Nabertherm Service
+  ([manual M03.0022](https://nabertherm.com/sites/default/files/noindex/2024-05/M03.0022_Englisch_2024-04.pdf), §15).
 - **Door:** a hinged door with a white fibre plug and a bar handle (the video); **door actuation is not published**.
 - **Utilities:** 1-phase **voltage options for the US (208 or 240 V) are [to confirm]**.
 

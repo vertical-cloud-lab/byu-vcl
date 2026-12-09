@@ -470,7 +470,81 @@ A table of every instrument's interface, a decision on the layer they all plug i
 each one that has no published interface. The table below is the first; the next two sections are the second and what
 the lab's own devices should do.
 
-(The per-instrument table is being filled in.)
+### Every instrument and its control interface
+
+*Ready* means a documented interface a driver can use now. *Driver to write* means a documented protocol and no
+driver. *Workaround* means no remote interface: GUI automation on the instrument's PC, a KVM, a contact input, or the
+arm pressing a button. *Ask vendor* means the answer decides between those. *Ours* means the lab designs it. Checked
+on 2026-12-09; *snippet* marks a figure from a search result only.
+
+**Characterization, preparation and test**
+
+| Instrument (tray) | What the maker documents | Standard | Open driver | Verdict |
+|---|---|---|---|---|
+| Hitachi TM4000PlusII SEM, Oxford AZtecOne EDS (D) | PC software; nothing remote published for the II. The current PlusIII adds recipes and "writing Python programs to control the TM4000PlusIII" ([Hitachi, 2026-02-24](https://hte.hitachi-hightech.com/blog/introducing-the-tm4000plusiii-tabletop-microscope)). AZtec queues unattended runs inside itself, with no external API; its H5OINA files are HDF5 | none published | none (h5py reads H5OINA) | **ask vendor:** the PlusIII's scripting, a network trigger, AZtec remote |
+| Rigaku MiniFlex 6G XRD (D) | The Rigaku Automation Interface (RAI): "You can run experiments directly from your own Python code", and the host "requests bulk results over Ethernet using TCP/IP"; the MiniFlex is listed; no price ([RAI](https://rigaku.com/products/lablinc-studio/rai)). LabLinc Studio also offers robot-compatible enclosure doors ([LabLinc Studio](https://rigaku.com/products/lablinc-studio)) | Rigaku's own, over TCP/IP | Rigaku's | **ready:** buy RAI |
+| Plastometrex PLX-Benchtop (E) | PLX software; AutoStage (Q4 2026) queues tests from the GUI; no API ([TCT](https://www.tctmagazine.com/plastometrex-to-roll-out-plx-autostage-for-automated-pip-testing-later-this-year/), snippet) | none | none | **ask vendor** |
+| KLA iMicro nanoindenter (E) | InView, with in-app "experiment scripting"; no external API ([brochure](https://www.kla.com/wp-content/uploads/iMicro.pdf)) | none | none | **workaround:** GUI automation of InView on its PC; ask KLA |
+| Malvern Mastersizer 3000 + Aero S (E) | SOPs and SOP playlists, export to a LIMS; the Auto-Lab autosampler is for wet dispersion only; no API (snippets) | none | none | **workaround:** GUI automation of an SOP; ask Malvern |
+| Keyence VHX-7000 (K) | LAN, USB, DisplayPort and an "External remote input: Pause/recording non-voltage input"; no API or remote desktop ([datasheet](https://boisestate.edu/coen-imfl/wp-content/uploads/sites/690/2023/12/VHX-7000_Datasheet.pdf)) | a contact input | PiKVM (the lab's plan) | **workaround:** PiKVM and the contact input |
+| ZwickRoell zwickiLine Z5.0 + testXpert III (L) | No remote API for testXpert. autoEdition3 "is used in all our automated testing systems": "ASCII or ODBC as standard... OPC, REST, or Oracle can also be implemented upon request" ([autoEdition3](https://www.zwickroell.com/en/testing-software/autoedition3)) | OPC or REST, made to order | none | **workaround:** ZwickRoell's autoEdition3, price not published |
+| Mitutoyo HM-220 Type D + AVPAK (L) | AVPAK on a PC; RS-232, Digimatic and USB as data outputs; a "Form EIO" robot interface through a PLC is described for the HR-600 and HR-620, not the HM-200 (snippets) | RS-232, data out | none | **ask vendor:** a start and a done signal for the HM-220 |
+| Bruker S2 PUMA Series 2 XRF (M) | SPECTRA.ELEMENTS can be "controlled remotely or via an external PC"; AXSCOM talks "with process control units"; an Automation version takes samples from a conveyor or a robot at the back ([Bruker](https://www.bruker.com/en/products-and-solutions/elemental-analyzers/xrf-spectrometers/s2-puma-series2.html)). AXSCOM's protocol isn't published | AXSCOM, Bruker's own | none | **ask vendor:** AXSCOM's spec and the Automation version's handshake |
+| Instron 68SC-2 and 68FM-100 + Bluehill Universal (floor) | "The Bluehill API is included with the standard purchase of Bluehill Universal": Visual Studio .NET, for "exporting, importing, starting, etc." ([API sheet](https://www.instron.com/wp-content/uploads/2024/07/bluehill-universal-application-programming-interface-2.pdf)) | .NET | none | **ready:** a thin .NET bridge to Python |
+| A&D HR-202i balance (B, under the multi-doser) | RS-232C commands Q, S, SI, SIR, R (re-zero), TR (tare) and CAL ([manual](https://www.aandd.jp/products/manual/balances/hr-i.pdf), pp. 32, 45, 50) | RS-232C | the lab's own [`chain_rig.py`](https://github.com/vertical-cloud-lab/powder-doser/blob/831f0cb/cad/chain-carousel-v12/test/chain_rig.py) | **ready** |
+| NuVant EZstat Pro (A, with the CubXL) | EZware (LabVIEW) only; inside is an NI USB-6221 OEM ([`ezware-map.md`](../../potentiostat/ezstat-pro/ezware-map.md), §5) | NI-DAQmx over USB | [nidaqmx-python](https://github.com/ni/nidaqmx-python) | **driver to write,** on an x86 host (NI has no ARM build); Remote Desktop works today |
+| Opentrons OT-2 (A) | an HTTP API on port 31950 with an OpenAPI schema; the Python Protocol API ([docs](https://docs.opentrons.com/http/api_reference.html)) | HTTP; a community SiLA 2 server | [PyLabRobot](https://github.com/PyLabRobot/pylabrobot/tree/bc808f7/pylabrobot/opentrons/ot2), [ot2-controller](https://github.com/FlorianBauer/ot2-controller) (SiLA 2, last pushed 2023), [AD-SDL ot2_module](https://github.com/AD-SDL/ot2_module) | **ready,** once it has a network link again (none since 2026-11-10, CLAUDE.md) |
+| LECO PX500 polisher, MX400 mounting press (F) | touchscreens with stored methods; the PX500 has a "two-point start"; no remote, network or I/O published ([PX series](https://www.leco.com/instrument/px-series-grinder-polishers/), [presses](https://www.leco.com/instrument/mounting-presses/)) | none | none | **workaround:** the arm presses Start (check what the two-point start allows); ask LECO |
+| Nabertherm NAT 15/65 furnace, B510 or C550 controller (F) | USB for NTLog; an optional Ethernet module gives "Modbus TCP" to a superordinate system, with the register map from Nabertherm Service ([manual M03.0022](https://nabertherm.com/sites/default/files/noindex/2024-05/M03.0022_Englisch_2024-04.pdf), §15) | Modbus TCP | [nabertherm](https://github.com/srinath-chakravarthy/nabertherm) (pymodbus, for the older Series 400 map) | **driver to write:** buy the module, ask for the map |
+| Retsch AS 200 control sieve shaker (sieving cell, floor) | USB to EasySieve, which runs "the necessary measurement and weighing procedures"; protocol unpublished ([Retsch](https://www.retsch.com/products/sieving/sieve-shakers/as-200-control/)) | USB, unpublished | none | **workaround:** EasySieve GUI automation, or the arm presses Start; ask Retsch |
+| Inert PureLab HE glovebox (floor) | a PLC and color HMI, an automatic antechamber option; the manual names no network ([manual](https://www.nist.gov/document/innovative-technology-inert-purelab-glove-boxmanual)); a 2018 article: a Siemens S7-1200, and "Remote access is available" ([3DPrint](https://3dprint.com/202115/inert-siemens-glovebox/amp/)) | none published | none | **ask vendor:** remote access, the tag map, Modbus TCP or OPC UA |
+| The tray glovebox (K) | our PLC | our choice | n/a | **ours:** specify Modbus TCP or OPC UA in its design |
+| Agilent 7850 ICP-MS + SPS 4 (ICP-MS station) | MassHunter runs the SPS 4's queues; no API; a remote start signal only for laser ablation or "Other" sample introduction ([help](https://icp-ms.help.agilent.com/en/HowTo/Help/IC_Dialog-Box/Settings_dialog_box_IC.htm)); ICP Go, a paid option, runs predefined batches from a browser ([ICP Go](https://www.agilent.com/en/p/spectroscopy/atomic/icp-ms/software/go), snippet) | none published | none | **workaround:** browser automation of ICP Go; ask Agilent |
+| SCP DigiPREP hot block (ICP-MS station) | Go2Temp over RS-485 to USB, up to 8 blocks (snippet) | RS-485, unpublished | none | **workaround:** Go2Temp's GUI; ask SCP |
+| HORIBA QPrep acid dilutor (ICP-MS station) | Windows software over USB builds batch files (snippet) | USB, unpublished | none | **workaround:** GUI automation; ask HORIBA |
+| Specac Atlas Autotouch 15T press + Edwards RV3 pump (B) | a touchscreen with six stored programs; no PC or remote listed ([Specac](https://specac.com/product/autotouch-press-high-throughput-xrf-press/)); the pump has an on/off switch | none | none | **workaround:** the arm presses Start; the pump on a switched outlet that stays off after an outage |
+
+**Robots, storage and the building's systems**
+
+| Equipment | What the maker documents | Standard | Open driver | Verdict |
+|---|---|---|---|---|
+| Kardex Shuttle XP 500, two (floor) | Kardex's own control software with a host connection; what an API looks like is not published; the dealers said software integration is possible (`procurement/infrastructure.md` §1, [#53](https://github.com/vertical-cloud-lab/byu-vcl/issues/53)) | not published | none | **ask vendor:** the host interface, and a shutter and tray-state signal the robot can read (already in the drafted questions) |
+| UR12e arms, on the MiR250s | RTDE, Modbus, the Dashboard server, ROS drivers (`procurement/infrastructure.md` §4) | Modbus TCP; UR's RTDE | [ur_rtde](https://gitlab.com/sdurobotics/ur_rtde) | **ready** |
+| MiR250s | a REST API and an I/O module; to a top module only REST and Modbus (§4; PR [#374](https://github.com/vertical-cloud-lab/byu-vcl/pull/374)) | REST, Modbus | none needed | **ready** |
+| Robotiq 2F-85 grippers | Modbus RTU through the UR's wrist (§5) | Modbus RTU | through the UR | **ready** |
+| Stack lights (Patlite LA6, PoE) | "directly over HTTP or Modbus/TCP" (PR [#377](https://github.com/vertical-cloud-lab/byu-vcl/pull/377#issuecomment-7074809137)) | Modbus TCP | none needed | **ready** |
+| Tray UPSs (Vertiv, RDU120 card) | SNMP; NUT ([`ups.md`](ups.md)) | SNMP | NUT | **ready** |
+| Docks and Shuttle controllers (item 4) | our PLC and controller | Modbus TCP; OPC UA from the Shuttle controller | n/a | **ours** |
+
+**The lab's own devices** (the next section says what each should expose)
+
+| Device (tray) | Today | Standard | Driver | Verdict |
+|---|---|---|---|---|
+| CubXL (A) | CubOS's HTTP API on `127.0.0.1:8742`; its SiLA 2 server exists upstream, not yet on the Pi | SiLA 2 | CubOS's | **ready, once installed** |
+| Multi-doser (B) | its Pico over USB serial behind a Pi, driven over SSH ([powder-doser#132](https://github.com/vertical-cloud-lab/powder-doser/issues/132#issuecomment-5063728957)) | none yet | ours | **ours:** a SiLA 2 server modeled on CubOS's |
+| rePowder atomizer (floor) | the HMI, by hand; Ethernet on the HMI, Modbus RTU on the generator, RS-232 on the furnace; an API only on the post-2025 cabinet ([DAL#151](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/151#issuecomment-6353384452)) | none published | none | **workaround:** read-only first, a camera on the HMI; ask AMAZEMET |
+
+(The fabrication trays and floor machines, trays C, G, H and I, the Carvera on M, and the LPBF, DED, EDM and
+machining stations, are being checked and follow here.)
+
+**What the tables say:**
+
+- **No SiLA 2 or LADS for any of the bought instruments.** UniteLabs' hub of SiLA 2 connectors (214 devices on
+  2026-12-09) lists none of them, and no maker here announces LADS. The only SiLA 2 servers in reach are CubOS's and a
+  community one for the OT-2. [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) (main at `bc808f7`) covers the OT-2
+  and no other instrument here. So every driver is the lab's to write or buy, and the station contract is what makes
+  them interchangeable.
+- **Rigaku is the only maker with a published Python API.** Instron's .NET API comes with Bluehill. Nabertherm's
+  furnace speaks Modbus TCP with a module.
+- **Five paid automation layers to quote together,** none priced: Rigaku's RAI, ZwickRoell's autoEdition3, Bruker's
+  AXSCOM with the S2 PUMA's Automation version, Mitutoyo's Form EIO (if it fits the HM-220), and Agilent's ICP Go
+  (whether it runs on OpenLab ICP-MS isn't stated, and it is sold in North America and Western Europe only, snippet).
+  They belong in the same requests for quotation as the instruments.
+- **Where a person's button is the interface** (the LECO pair, the Specac press, the Retsch shaker), the arm presses it
+  and a camera or a contact input confirms the start. That is a workaround to test on one instrument before it is
+  assumed for all of them.
+- **`procurement/characterization.md` was out of date in five places** (Rigaku, Instron, Nabertherm, Hitachi and
+  ZwickRoell); this pull request updates them.
 
 ### The integration layer we recommend
 
