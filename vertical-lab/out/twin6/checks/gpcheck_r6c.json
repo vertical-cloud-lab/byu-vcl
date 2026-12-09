@@ -3,8 +3,8 @@
  "pin": "portable",
  "env": {
   "python": "3.14.4",
-  "cpu": "AMD EPYC 7763 64-Core Processor",
-  "avx512": false,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "avx512": true,
   "pin": "portable",
   "pin_late": false,
   "hash_pinned": true,
@@ -16,6 +16,12 @@
   "linear_operator": "0.6.1",
   "blas": [
    {
+    "api": "openblas",
+    "version": "0.3.31.dev",
+    "arch": "Haswell",
+    "threads": 1
+   },
+   {
     "api": "openmp",
     "version": null,
     "arch": null,
@@ -24,12 +30,6 @@
    {
     "api": "openblas",
     "version": "0.3.34.237.2",
-    "arch": "Haswell",
-    "threads": 1
-   },
-   {
-    "api": "openblas",
-    "version": "0.3.31.dev",
     "arch": "Haswell",
     "threads": 1
    }
@@ -76,8 +76,8 @@
  },
  "problems": [],
  "code": {
-  "commit": "a8794a5914cf4e9fe02a13baac463975448dbd77",
-  "twin_tree": "6264e08fb99232b14f0138beb2032ff4755b20d4",
+  "commit": "f3ccee77e9352eb9396403a601cbb4007bc90b60",
+  "twin_tree": "895a2d759771b31fc4dd07790d22ba88050c7b5e",
   "twin_dirty": false
  },
  "probe": {
@@ -89,7 +89,7 @@
   "torch_blas": "8f887b2e2a4771e4bf0535a238f780a511121aec3903e117df6cc9a130e69bac",
   "torch_math": "ddb6e49ff850454dbb64ca3ce8fe0b0bb245fdbefe0468c0c050f32983f91378"
  },
- "probe_seconds": 14.3,
+ "probe_seconds": 18.4,
  "errors": {},
  "runs": {},
  "runs_r6c": {
@@ -97,55 +97,55 @@
    "run_id": "r6c_conventional_external_bofn3_generous_s0_hpc4",
    "days": 290,
    "engine": "twin.bench6",
-   "row": "5826abd853410182d4ca53b8301ef17f50f17c36d85a186982427384f9ffac54",
-   "log": "a85f9f026d3a57aa7b9a9c5759e0cde3f63c7a01b139cac82f99feb8ffac72ef",
-   "gp": "b8fa5560e2ac8c9fa01cccd0d51bdc5edca7219873fa7b7f59549725f81b80f6",
+   "row": "60087c8d60b303e2e4774c4682e8d4ab8709fd5e7522815e3a1ddd2b4abdd024",
+   "log": "66ae7d5280f6ac984e81280cc07269f38fbe7d24d64348d33010fba4f72f85d9",
+   "gp": "61b8a22b8017dfdf81909f0d34eee494fcb6be0215c104089ae21ec145897e2f",
    "gp_nodes_fitted": {
     "flaime_al": 10,
     "onr_cu": 5
    },
-   "gp_fits": 24,
-   "n_bookings": 2094,
-   "n_results": 160,
+   "gp_fits": 27,
+   "n_bookings": 2156,
+   "n_results": 175,
    "torch_rng_used": false,
-   "seconds": 118.3
+   "seconds": 143.4
   },
   "conventional_pkgfn3_r6c": {
    "run_id": "r6c_conventional_external_pkgfn3_generous_s0_hpc4",
    "days": 290,
    "engine": "twin.bench6",
-   "row": "c7dffd7b22fa90759669d0b5c6fbb2af1424fe093402c2e913a62584aae4375c",
-   "log": "30eb3628c05eaa1576c427fdddc372b9cf40c15de62e059216c3f5b4208baa26",
-   "gp": "a10593f641a9e8b8b248d13ffe7ad6856deb16572f6fb10fa2f845724223f3e7",
+   "row": "e21a4544caf66674edb59b18a89c64964fd166122b266dd942ea517712130312",
+   "log": "859c3edb01b8510ed53426232271b62e3d5de617829f2f72df7edbe92c10e764",
+   "gp": "98a4f2964d3b37cadec2e0dd459779f0f90b56d2164b1efd27ec86c7e98d58c6",
    "gp_nodes_fitted": {
     "flaime_al": 10,
     "onr_cu": 5
    },
    "gp_fits": 24,
-   "n_bookings": 2116,
-   "n_results": 162,
+   "n_bookings": 2226,
+   "n_results": 173,
    "torch_rng_used": false,
-   "seconds": 119.5
+   "seconds": 149.2
   },
   "automated_bofn3_r6c": {
    "run_id": "r6c_vertical_parallel_bofn3_generous_s0_hpc4",
    "days": 270,
    "engine": "twin.bench6",
-   "row": "eb490c9a60f1fb59d56a065ec5fcbd02527457c911aef1a33ab6e2388e2cbbe2",
-   "log": "6b93ab37a26b2d4a25dd5ac1bc5545ca60af0bea737f00d28de5c0dbb20fb486",
-   "gp": "9aee958ff80d93d070a9c887f305b12c98324210ee8c9cef6b3d6501522a43f2",
+   "row": "420f56052814a1514daefdd3efaa0e7c8acc4b6c61df0c460fbcbf735010a052",
+   "log": "9b6af1d5c573e208222a23191f0f3865d3cb79f3c90c7c8afe9f1cc4a3fffdaa",
+   "gp": "d7e427676a192d8776822503d2d5d26a14cb51a14b4b4d648ea79df4c1078b67",
    "gp_nodes_fitted": {
     "flaime_al": 10,
-    "onr_cu": 4
+    "onr_cu": 5
    },
-   "gp_fits": 29,
-   "n_bookings": 4218,
-   "n_results": 319,
+   "gp_fits": 68,
+   "n_bookings": 5652,
+   "n_results": 601,
    "torch_rng_used": false,
-   "seconds": 181.4
+   "seconds": 242.0
   }
  },
  "engine": "twin.bench6",
  "late": {},
- "seconds": 301.1
+ "seconds": 387.2
 }
