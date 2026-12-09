@@ -5,18 +5,70 @@ bounced light and reflections. The machines, their motion and every camera move 
 modelled or animated again here. Each stage-1 script is recorded, the record is cooked into meshes and per-frame
 keys, and an Unreal script rebuilds the scene from those.
 
-**Status (2026-12-01): all eleven scenes build and render in Unreal Engine 5.8.4** on a rented RTX PRO 6000. The
+**Status (2026-12-09): rendered again on BYU's supercomputer.** The 2026-12-05 bundles (this branch at `ad7a2a1`,
+the printer from digital-alloy-lab PR 266 at `61c286c`) were rendered headless in Unreal Engine 5.8.4 on one NVIDIA
+L40S of BYU's Office of Research Computing (issue #519, PR #553). Those videos supersede the 2026-12-01 uploads,
+apart from video 1's labeled cut: see [Rendered on BYU's supercomputer](#rendered-on-byus-supercomputer-2026-12-09).
+
+**2026-12-01: all eleven scenes build and render in Unreal Engine 5.8.4** on a rented RTX PRO 6000. The
 engine got onto the computer without anyone signing in to Epic there: Sterling signed in on his own computer and
 passed the download's link along. [What happened on 2026-12-01](#what-happened-on-2026-12-01) has the measured
 times and everything that had to be fixed on first contact with a real engine; [How to run it again](#how-to-run-it-again)
 is the short version.
 
-| | Unreal render (unlisted) | Stage 1 |
-| --- | --- | --- |
-| 1, machining and assembly | [wp_GlFkqbk0](https://www.youtube.com/watch?v=wp_GlFkqbk0); labelled: [BnfyI0YvbG4](https://www.youtube.com/watch?v=BnfyI0YvbG4) | [QySOu-Z70ek](https://www.youtube.com/watch?v=QySOu-Z70ek); [UOckkXVEs0Q](https://www.youtube.com/watch?v=UOckkXVEs0Q) |
-| 2, installation in the enclosure | [L1aFSqDeqPw](https://www.youtube.com/watch?v=L1aFSqDeqPw) | [l5EZh3lH9eE](https://www.youtube.com/watch?v=l5EZh3lH9eE) |
-| 3, the arms arrive | [khfDIKXM-Ro](https://www.youtube.com/watch?v=khfDIKXM-Ro) | [5DeY5Aw2YLs](https://www.youtube.com/watch?v=5DeY5Aw2YLs) |
-| 4, one full cycle | [1sH-XdKgwCQ](https://www.youtube.com/watch?v=1sH-XdKgwCQ) | [tAYo-XzkM8I](https://www.youtube.com/watch?v=tAYo-XzkM8I) |
+| | Unreal, BYU's supercomputer, 2026-12-09 (unlisted) | Unreal, 2026-12-01 (superseded) | Stage 1 |
+| --- | --- | --- | --- |
+| 1, machining and assembly | [WoKNLrSTmJY](https://www.youtube.com/watch?v=WoKNLrSTmJY); labeled: none yet | [wp_GlFkqbk0](https://www.youtube.com/watch?v=wp_GlFkqbk0); labeled, still the current one: [BnfyI0YvbG4](https://www.youtube.com/watch?v=BnfyI0YvbG4) | [QySOu-Z70ek](https://www.youtube.com/watch?v=QySOu-Z70ek); [UOckkXVEs0Q](https://www.youtube.com/watch?v=UOckkXVEs0Q) |
+| 2, installation in the enclosure | [NqLht3o8TIQ](https://www.youtube.com/watch?v=NqLht3o8TIQ) (rendered 2026-12-06) | [L1aFSqDeqPw](https://www.youtube.com/watch?v=L1aFSqDeqPw) | [l5EZh3lH9eE](https://www.youtube.com/watch?v=l5EZh3lH9eE) |
+| 3, the arms arrive | [RlTw97RoaZA](https://www.youtube.com/watch?v=RlTw97RoaZA) | [khfDIKXM-Ro](https://www.youtube.com/watch?v=khfDIKXM-Ro) | [5DeY5Aw2YLs](https://www.youtube.com/watch?v=5DeY5Aw2YLs) |
+| 4, one full cycle | 4a: [fQC7X5z7hN0](https://www.youtube.com/watch?v=fQC7X5z7hN0); 4b: [crRA2z5okK0](https://www.youtube.com/watch?v=crRA2z5okK0) | [1sH-XdKgwCQ](https://www.youtube.com/watch?v=1sH-XdKgwCQ) (4a and 4b joined) | [tAYo-XzkM8I](https://www.youtube.com/watch?v=tAYo-XzkM8I) |
+
+## Rendered on BYU's supercomputer (2026-12-09)
+
+ORC rendered all eleven 2026-12-05 bundles on one NVIDIA L40S: video 2 on 2026-12-06 (Slurm job 16105690), and the
+other ten scenes and video 1's join on 2026-12-09 (job 16207489: 26,402 frames in 1 h 48 min). The jobs, the timings
+and a contact sheet per scene are on `main` in
+[`hpc/byu_rc/results/lpbf/20261209T031955Z/summary.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/9c49a13/hpc/byu_rc/results/lpbf/20261209T031955Z/summary.md)
+(video 2: [`20261206T062408Z`](https://github.com/vertical-cloud-lab/byu-vcl/blob/9c49a13/hpc/byu_rc/results/lpbf/20261206T062408Z/summary.md)).
+The printer has changed since those scenes were cooked (digital-alloy-lab PR 266: brush powder recovery, the overflow
+bin, closed-loop-ready monitoring, tensile-bar modules), so a re-render will follow.
+
+**All twelve files are kept** in the dataset's
+[`renders/orc-2026-12-09/`](https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/tree/main/renders/orc-2026-12-09)
+(dataset commit `e3ab010`), with a `README.md` and a `SHA256SUMS`. They came off ORC through a draft GitHub release.
+Each file's sha256 matched ORC's own record on `main`, the release notes and GitHub's digest of the release asset,
+and the hub's sha256 of the uploaded file matches too. All are h264, 1920 × 1080 at 30 frames/s.
+
+| File in `renders/orc-2026-12-09/` | Length | sha256 | YouTube (unlisted) | Supersedes (2026-12-01) |
+| --- | --- | --- | --- | --- |
+| `video1_build.mp4`: video 1, the seven chapters joined with 0.4 s cross-fades | 121.4 s | `9a42d40faef5446818e1128d3278d555765e96df9d524503fe16b6c7761c2dc0` | [WoKNLrSTmJY](https://www.youtube.com/watch?v=WoKNLrSTmJY) | [wp_GlFkqbk0](https://www.youtube.com/watch?v=wp_GlFkqbk0) |
+| `video2_install.mp4` | 118.4 s | `61505c0f61498592aa34dfaaff636f44138257aacffc0af0cefd164f5a241808` | [NqLht3o8TIQ](https://www.youtube.com/watch?v=NqLht3o8TIQ) | [L1aFSqDeqPw](https://www.youtube.com/watch?v=L1aFSqDeqPw) |
+| `video3_robots.mp4` | 98.0 s | `47f35dc0f94aeeda965e01a728393bc336fd226fddbe90ab3e9623996da03e44` | [RlTw97RoaZA](https://www.youtube.com/watch?v=RlTw97RoaZA) | [khfDIKXM-Ro](https://www.youtube.com/watch?v=khfDIKXM-Ro) |
+| `video4a_powder.mp4` | 443.6 s | `1f9b6f0bd0cdb51750991bf938fbe99bbaece6a29e2259677fba532a51e4f6ea` | [fQC7X5z7hN0](https://www.youtube.com/watch?v=fQC7X5z7hN0) | [1sH-XdKgwCQ](https://www.youtube.com/watch?v=1sH-XdKgwCQ), with 4b |
+| `video4b_print.mp4` | 214.7 s | `b27f93af05b08955e5451d6e53f8fb5db93e0360c478884359633b28a349c4de` | [crRA2z5okK0](https://www.youtube.com/watch?v=crRA2z5okK0) | [1sH-XdKgwCQ](https://www.youtube.com/watch?v=1sH-XdKgwCQ), with 4a |
+| `video1_intro.mp4`: video 1, chapter 1 of 7 | 4.0 s | `1cf0fa8189c47a3767ef62037caec173da902fd601f6c06b09de950ef2a3d5bf` | not uploaded | |
+| `video1_kit.mp4`: chapter 2 | 10.3 s | `183b6331fbcc7633c6ae40f4e394041a89422202e0fd6868154a527a2fddacad` | not uploaded | |
+| `video1_chamber.mp4`: chapter 3 | 22.0 s | `e8da90130275d9fadd98794c0cf9ab3b51c88c5838b7a63fbed7801fb92b06a2` | not uploaded | |
+| `video1_parts.mp4`: chapter 4 | 6.7 s | `aa49bd4f3238bd1335fc988c3314fdeab6fa61915031134abddd454d8da5c2d8` | not uploaded | |
+| `video1_module.mp4`: chapter 5 | 20.4 s | `89bc4be119478049d19688f31d651dbd154e25df6dd7cbcf3caa2e36c2831719` | not uploaded | |
+| `video1_process.mp4`: chapter 6 | 38.8 s | `454d2149a5694f6e8d73f9abd4f529b9dd60e6991d5a9b52fe1f3a9132d56e6a` | not uploaded | |
+| `video1_tray.mp4`: chapter 7 | 21.5 s | `53d8f3fb2b2cd41a8a864af7cddc3bd3ee1a8b9b74b6b1303ad8ae3e1f71fca2` | not uploaded | |
+
+**The uploads** (2026-12-09, 07:17 UTC): unlisted, with `notifySubscribers=False`, through `youtube/yt_service.py`'s
+upload-only credential. Before upload, `../check_text.py --every 2.0` found no text in the five videos. Its one hit, "ing" in
+4b at 211 s, is the tool holders on arm 1's cabinet, checked by eye. Each title ends "(Unreal Engine 5, rendered on BYU's
+supercomputer, *date*)". The date is the day the video was rendered, so video 2's is 2026-12-06. YouTube allows
+100 characters in a title, so the part before that is shorter than in the 12-01 titles. Each description names this
+PR's commit (`ad7a2a1`), the digital-alloy-lab commit (`61c286c`), how the printer has changed since, and the upload
+it replaces. The 2026-12-01 uploads are still up: the upload-only credential can't unlist or delete them, so that
+needs a `@claude-youtube` run.
+
+**No labeled cut of this render yet.** The release had none. To make one (see [`../labels/README.md`](../labels/README.md)):
+`python labels/overlay.py draw --base video1_build.mp4 --out video1_build_labeled.mp4`. The join has 3,641 frames
+where `v1_overlay.json` expects 3,640, because `video1_tray.mp4` came out of `encode.sh` one frame longer than its
+record (646 frames against 645). `draw` warns about that, but it moves a label by one frame at most. The labels were
+placed at digital-alloy-lab `7a92220`. The tray chapter's person has moved since then, so run
+`labels/track_v1.py all` and `overlay.py resolve` again first.
 
 ## The route
 

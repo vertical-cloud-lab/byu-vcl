@@ -54,6 +54,25 @@ stay out of the repo (`.gitignore`).
   builds the model without its two logo debosses.
 - PR 441's labels are HTML over its canvas, so `export_cb154.mjs` never sees them.
 
+## Unreal renders on BYU's supercomputer (2026-12-09)
+
+The 2026-12-05 bundles, rendered headless in Unreal Engine 5.8.4 on one NVIDIA L40S of BYU's Office of Research
+Computing (issue #519, PR #553), from this branch at `ad7a2a1` with the printer from DAL PR 266 at `61c286c`, and
+uploaded unlisted. They supersede the 2026-12-01 Unreal uploads, apart from video 1's labeled cut, which has not been
+made from this render. All twelve files (the five videos and video 1's seven chapters) are kept with their sha256 in
+the dataset's [`renders/orc-2026-12-09/`](https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/tree/main/renders/orc-2026-12-09).
+[`unreal/README.md`](unreal/README.md#rendered-on-byus-supercomputer-2026-12-09) has the files, the checks and how the
+uploads were made. The printer has changed since (DAL PR 266: brush powder recovery, the overflow bin,
+closed-loop-ready monitoring, tensile-bar modules), so a re-render will follow.
+
+| Video | Length | Unreal, 2026-12-09 (unlisted) | Supersedes (Unreal, 2026-12-01) | Stage-1 preview (2026-12-05) |
+| --- | --- | --- | --- | --- |
+| 1, machining and assembly | 121.4 s | [WoKNLrSTmJY](https://www.youtube.com/watch?v=WoKNLrSTmJY) | [wp_GlFkqbk0](https://www.youtube.com/watch?v=wp_GlFkqbk0) (the labeled cut, [BnfyI0YvbG4](https://www.youtube.com/watch?v=BnfyI0YvbG4), is not superseded) | [fDnfb-WJl4A](https://www.youtube.com/watch?v=fDnfb-WJl4A) |
+| 2, the printer installed in CB154 | 118.4 s | [NqLht3o8TIQ](https://www.youtube.com/watch?v=NqLht3o8TIQ) (rendered 2026-12-06) | [L1aFSqDeqPw](https://www.youtube.com/watch?v=L1aFSqDeqPw) | [pWMJBOHxw8w](https://www.youtube.com/watch?v=pWMJBOHxw8w) |
+| 3, the two arms arrive | 98.0 s | [RlTw97RoaZA](https://www.youtube.com/watch?v=RlTw97RoaZA) | [khfDIKXM-Ro](https://www.youtube.com/watch?v=khfDIKXM-Ro) | [I0uVFJBE2yI](https://www.youtube.com/watch?v=I0uVFJBE2yI) |
+| 4a, the powder made | 443.6 s | [fQC7X5z7hN0](https://www.youtube.com/watch?v=fQC7X5z7hN0) | [1sH-XdKgwCQ](https://www.youtube.com/watch?v=1sH-XdKgwCQ) (video 4, 4a and 4b joined), with 4b | [EFTFO29aHCs](https://www.youtube.com/watch?v=EFTFO29aHCs) |
+| 4b, the print and the turnaround | 214.7 s | [crRA2z5okK0](https://www.youtube.com/watch?v=crRA2z5okK0) | [1sH-XdKgwCQ](https://www.youtube.com/watch?v=1sH-XdKgwCQ), with 4a | not yet (below) |
+
 ## Stage-1 previews at 1080p30 (2026-12-05)
 
 Rendered from this branch at 1920×1080 and 30 frames/s, checked with `check_text.py` and uploaded unlisted. OCR found no
@@ -103,14 +122,16 @@ dataset [`byu-vcl/lpbf-videos-stage2`](https://huggingface.co/datasets/byu-vcl/l
 **Done on 2026-12-01: all four videos are rendered in Unreal Engine 5.8.4** on a rented GPU, through the route in
 [`unreal/`](unreal/README.md) (the record cooked into a bundle, an Unreal script that rebuilds the scene from it,
 Movie Render Queue). That README lists the uploads, what had to be fixed on first contact with the engine, the
-measured times and credits, and how to run it again. The labelled cut of video 1 is PR 449's overlay
-(`labels/overlay.py draw`) over the Unreal render.
+measured times and credits, and how to run it again. The labeled cut of video 1 is PR 449's overlay
+(`labels/overlay.py draw`) over the Unreal render. The 2026-12-09 renders on BYU's supercomputer
+([above](#unreal-renders-on-byus-supercomputer-2026-12-09)) supersede these uploads, apart from that labeled cut.
 
 ### The next GPU render: commands and time (2026-12-05 bundles)
 
-The renders above are stage 1. All eleven scenes have been recorded again from this branch, then cooked, checked
+The 2026-12-05 previews above are stage 1. All eleven scenes have been recorded again from this branch, then cooked, checked
 (`check.py`: all checks passed) and packed to the dataset's `unreal/` folder, so the GPU step only builds, renders and
-encodes. They replace the 2026-12-01 bundles of the same names. What to send the rented computer, one step at a time
+encodes. They replace the 2026-12-01 bundles of the same names. BYU's supercomputer rendered these bundles on
+2026-12-06 and 2026-12-09 ([above](#unreal-renders-on-byus-supercomputer-2026-12-09)). What to send a rented computer, one step at a time
 ([`unreal/box/AGENT.md`](unreal/box/AGENT.md); `W` is `/workspace`, `B` is `W/lpbf/byu-vcl/lpbf-videos/unreal/box`):
 
 ```bash
