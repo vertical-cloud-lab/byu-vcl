@@ -7,7 +7,8 @@
 #     graphics hardware. The L40S is (48 GB, with RT cores); the A100, H100, H200 and B200 are compute cards without
 #     RT cores, so stay on GPUS=l40s:1.
 #   - Unreal Engine 5.8.4 for Linux in $LPBF_WORK/ue/UnrealEngine (a 37 GiB zip, 72 GB and about 300,000 files
-#     unpacked), from Epic's pre-signed link handed over encrypted (orc.sh handoff, setup lpbf, unpack lpbf);
+#     unpacked), or else its lasting copy in the group directory (UE_KEEP, orc.sh keep lpbf), used in place. Only
+#     with neither does it take Epic's pre-signed link, handed over encrypted (orc.sh handoff, setup lpbf, unpack lpbf);
 #   - the eleven bundles (setup lpbf fetches them), ffmpeg with libx264 (FFMPEG_MODULE), and room for the frames
 #     (29,953 PNGs at 1080p for all eleven, about 2.5 MB each).
 # With no scenes named, the lanes of PR 488's README: lane a builds video 1's seven chapters and joins them, then
@@ -62,7 +63,14 @@ ulimit -n "$(ulimit -Hn)" 2>/dev/null || true
 module load "${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}" 2>/dev/null || true
 ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264 \
     || echo "no ffmpeg with libx264 (FFMPEG_MODULE=${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}): encode.sh will fail"
-bash "$B/engine.sh"                     # which engine is in use; points the project at it
+# The engine: ~/vcl_hpc/lpbf_work/ue/UnrealEngine, else the lasting copy in the group directory, used in place
+# (UE_KEEP, made by orc.sh keep lpbf; README, section 3)
+if [ -z "${LPBF_UE:-}" ] && [ ! -x "$LPBF_WORK/ue/UnrealEngine/Engine/Binaries/Linux/UnrealEditor-Cmd" ] &&
+    [ -x "${UE_KEEP:-/nonexistent}/UnrealEngine/Engine/Binaries/Linux/UnrealEditor-Cmd" ]; then
+    export LPBF_UE="$UE_KEEP/UnrealEngine"
+    echo "engine: the kept copy in the group directory, in place"
+fi
+bash "$B/engine.sh" | sed -e "s#$HOME#~#g" -e "s#${UE_KEEP:-/nonexistent}#<kept copy>#g"   # which engine; points the project at it
 
 # With no scenes named, a scene whose video is already in out/ is left out (REDO=1 renders it again), so that
 # submit lpbf finishes whatever is left, as submit twin does: chain.sh renders everything it is given, and stops a

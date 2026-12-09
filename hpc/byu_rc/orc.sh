@@ -13,13 +13,18 @@
 #   bash orc.sh handoff key | open BLOCK                 the engine link's encrypted handoff: a one-time key pair
 #                                                        (prints the certificate to post), then the posted CMS block
 #                                                        (a file, or - for stdin) decrypted to ~/vcl_hpc/handoff/ue.curl
-#   bash orc.sh unpack lpbf                              the CPU job that unzips the engine (setup lpbf submits it)
+#   bash orc.sh unpack lpbf [ZIP]                        the CPU job that unzips the engine (setup lpbf submits it)
+#   bash orc.sh keep lpbf                                a CPU job copying engine.zip and the unpacked engine to the
+#                                                        group directory (UE_KEEP), checked with sha256sum and a
+#                                                        file count; setup lpbf and the render use that copy when
+#                                                        ~/vcl_hpc/lpbf_work has no engine, before asking for a link
 #   bash orc.sh smoke                                    a CPU job array of 4 tasks and one GPU job (nvidia-smi,
 #                                                        a PyTorch CUDA check, a headless Blender render)
 #   bash orc.sh submit twin PLAN [BRANCH]                a round 6 plan's jobs with runs left, as one job array
 #                                                        (PLAN relative to vertical-lab/, e.g.
 #                                                        out/twin6/slices/tier1b.json; BRANCH claude/twin-round6)
-#   bash orc.sh submit lpbf [SCENE ...]                  one GPU job rendering the LPBF videos in Unreal
+#   bash orc.sh submit lpbf [SCENE ...]                  one GPU job rendering the LPBF videos in Unreal: with no
+#                                                        scenes, both lanes less the scenes already in out/
 #   bash orc.sh status [smoke | twin PLAN | lpbf]        queue, GPU types, node features, quota; then the smoke
 #                                                        results, what each of a plan's jobs has left, or where the
 #                                                        engine and the renders stand
@@ -33,7 +38,8 @@
 # submit is safe to repeat and is how preempted tasks get rerun: a task that was cancelled rather than requeued,
 # hit its time limit or failed still has runs to do and is no longer queued, so it goes back in. Settings come
 # from the environment: QOS, TIME, MEM, CPUS, GPUS, CONSTRAINT, EXCLUDE, THROTTLE, HOURS, plus REPO (default
-# ~/byu-vcl), VCL_HPC_DIR (default ~/vcl_hpc), GPU_ENV, TWIN_ENV and BLENDER_VERSION. README.md lists them.
+# ~/byu-vcl), VCL_HPC_DIR (default ~/vcl_hpc), GPU_ENV, TWIN_ENV, BLENDER_VERSION, VCL_GROUP and UE_KEEP. README.md
+# lists them.
 
 set -eo pipefail
 
@@ -56,6 +62,9 @@ ORC_REPO_PATH="${ORC_REPO_PATH:-~/byu-vcl}"   # fetch: where the clone is on ORC
 # PR 488's eleven cooked scenes, public on Hugging Face (the URLs in lpbf-videos/README.md)
 LPBF_BUNDLES_URL="${LPBF_BUNDLES_URL:-https://huggingface.co/datasets/byu-vcl/lpbf-videos-stage2/resolve/main/unreal}"
 export FFMPEG_MODULE="${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}"   # the one of ORC's two ffmpeg builds with libx264
+# The engine's lasting copy (keep lpbf): in the lab's group directory, which ORC links at ~/groups/<group>
+VCL_GROUP="${VCL_GROUP:-grp_vertical_cloud_lab}"
+export UE_KEEP="${UE_KEEP:-$HOME/groups/$VCL_GROUP/unreal/5.8.4}"
 LPBF_SCENES="${LPBF_SCENES:-video1_intro video1_kit video1_chamber video1_parts video1_module video1_process video1_tray
              video2_install video3_robots video4a_powder video4b_print}"
 
@@ -170,6 +179,12 @@ lpbf_env() {
     BOX="$LPBF_WORK/lpbf/byu-vcl/lpbf-videos/unreal/box"
     ZIP="$LPBF_WORK/ue/engine.zip"
     UE_EDITOR="$LPBF_WORK/ue/UnrealEngine/Engine/Binaries/Linux/UnrealEditor-Cmd"
+    KEPT_EDITOR="$UE_KEEP/UnrealEngine/Engine/Binaries/Linux/UnrealEditor-Cmd"
+}
+
+kept() {  # PATH -> the same, with the group directory and home as the thread may see them
+    local g; g="$(dirname "$(dirname "$UE_KEEP")")"
+    echo "$1" | sed -e "s#$(readlink -f "$g" 2>/dev/null || echo "$g")#<group dir>#g" -e "s#$g#<group dir>#g" -e "s#$HOME#~#g"
 }
 
 lpbf_job() {  # KIND JOBID: remembered for status and pack
@@ -193,11 +208,27 @@ setup_lpbf() {  # PR 488's GPU computer, without root: lpbf-videos/unreal at REF
     else
         echo "no ffmpeg with libx264 in $FFMPEG_MODULE: encode.sh will fail; set FFMPEG_MODULE"
     fi
-    if [ -n "$conf" ]; then
+    # the engine: one already unpacked here, else the kept copy (used in place), else the kept zip (unpacked here),
+    # and only then Epic's link
+    if [ -x "$UE_EDITOR" ] || [ -x "$KEPT_EDITOR" ] || [ -s "$UE_KEEP/engine.zip" ]; then
+        if [ -x "$UE_EDITOR" ]; then
+            echo "engine: already unpacked in ${LPBF_WORK/#"$HOME"/\~}/ue/UnrealEngine"
+        elif [ -x "$KEPT_EDITOR" ]; then
+            echo "engine: the kept copy, $(kept "$UE_KEEP")/UnrealEngine; the render uses it in place (no link needed)"
+        else
+            echo "engine: unpacking the kept $(kept "$UE_KEEP")/engine.zip (no link needed)"
+            unpack_lpbf "$UE_KEEP/engine.zip"
+        fi
+        if [ -n "$conf" ]; then
+            rm -f "$conf"
+            case "$conf" in "$WORK/handoff/"*) rm -f "$WORK/handoff/key.pem" "$WORK/handoff/block.pem" ;; esac
+            echo "the link wasn't needed: its curl config is deleted"
+        fi
+    elif [ -n "$conf" ]; then
         download_lpbf "$conf"
         unpack_lpbf
-    elif [ ! -x "$UE_EDITOR" ]; then
-        echo "no engine yet: hand the link over (README, section 3) and run setup lpbf $ref ~/vcl_hpc/handoff/ue.curl"
+    else
+        echo "no engine yet, here or kept in $(kept "$UE_KEEP"): hand the link over (README, section 3) and run setup lpbf $ref ~/vcl_hpc/handoff/ue.curl"
     fi
 }
 
@@ -242,9 +273,10 @@ download_lpbf() {
 # Unzipping is a CPU job (72 GB, about 300,000 files, 16 minutes on one thread on 12-01; a login-node process may
 # use an hour of CPU). The unzip runs in the job itself: box/engine.sh ZIP detaches it, and Slurm ends a job's
 # processes when its script ends, which would have killed the unzip the moment the job began.
-unpack_lpbf() {
+unpack_lpbf() {  # [ZIP]: by default ~/vcl_hpc/lpbf_work/ue/engine.zip
     lpbf_env
-    [ -s "$ZIP" ] || die "no ${ZIP/#"$HOME"/\~}: setup lpbf REF CURL_CONFIG first"
+    ZIP="${1:-$ZIP}"
+    [ -s "$ZIP" ] || die "no $(kept "$ZIP"): setup lpbf REF CURL_CONFIG first"
     [ -d "$BOX" ] || die "no lpbf-videos/unreal yet: setup lpbf REF first"
     mkdir -p "$WORK/logs"
     cd "$WORK"
@@ -258,6 +290,23 @@ echo \"unzip done at \$(date -u +%T) UTC: \$(du -sh . | cut -f1)\"
 bash '$BOX/engine.sh'")"
     lpbf_job unpack "$job"
     echo "unpack job $job (logs/lpbf-unpack_$job.out); then: bash orc.sh submit lpbf [SCENE ...]"
+}
+
+# The lasting copy: engine.zip and the unpacked engine copied to UE_KEEP in a CPU job (keep_engine.sbatch), checked
+# with sha256sum (the zip) and a file count and listing (the engine), and made group-readable.
+keep_lpbf() {
+    local job g
+    lpbf_env
+    g="$(dirname "$(dirname "$UE_KEEP")")"
+    [ -s "$ZIP" ] || die "no ${ZIP/#"$HOME"/\~} to keep"
+    [ -x "$UE_EDITOR" ] || die "no unpacked engine in ${LPBF_WORK/#"$HOME"/\~}/ue to keep"
+    [ -d "$g" ] && [ -w "$g" ] || die "no group directory to write to at $(kept "$g") (ls ~/groups; set VCL_GROUP or UE_KEEP)"
+    mkdir -p "$WORK/logs"
+    cd "$WORK"
+    job="$(sbatch --parsable ${QOS:+--qos="$QOS"} \
+        --export="ALL,KEEP_SRC=$LPBF_WORK/ue,KEEP_DEST=$UE_KEEP,KEEP_GROUP_DIR=$g" "$HERE/keep_engine.sbatch")"
+    lpbf_job keep "$job"
+    echo "keep job $job: engine.zip and UnrealEngine/ to $(kept "$UE_KEEP") (logs/lpbf-keep_$job.out)"
 }
 
 # The engine link's handoff, for a session that must never see the link: the session posts the certificate, the
@@ -401,7 +450,8 @@ submit_lpbf() {  # the scenes, in PR 488's two lanes unless named
     # an unpack still queued or running: start after it
     last="$(awk '$2 == "unpack" {j = $1} END {print j}' "$LPBF_WORK/jobs.txt" 2> /dev/null)"
     if [ -n "$last" ] && squeue -h -j "$last" 2> /dev/null | grep -q .; then dep="afterok:$last"; fi
-    [ -n "$dep" ] || [ -x "$UE_EDITOR" ] || die "no engine in ${LPBF_WORK/#"$HOME"/\~}/ue/UnrealEngine yet: README, section 3"
+    [ -n "$dep" ] || [ -x "$UE_EDITOR" ] || [ -x "$KEPT_EDITOR" ] ||
+        die "no engine in ${LPBF_WORK/#"$HOME"/\~}/ue/UnrealEngine or kept in $(kept "$UE_KEEP") yet: README, section 3"
     TIME="${TIME:-04:00:00}" QOS="${QOS-}"   # none: m13l admits only gpu, gstandby and standby; ORC picks gpu
     mkdir -p "$WORK/logs"
     cd "$WORK"
@@ -426,6 +476,12 @@ status_lpbf() {
         echo "engine.zip: $(du -h "$ZIP" | cut -f1)$(pgrep -u "$(id -u)" -f "curl .*-o $ZIP" > /dev/null && echo ', downloading')"
     fi
     if [ -x "$UE_EDITOR" ]; then echo "engine: unpacked ($(du -sh "$LPBF_WORK/ue/UnrealEngine" 2> /dev/null | cut -f1))"; fi
+    if [ -s "$UE_KEEP/MANIFEST.txt" ]; then
+        echo "kept copy, $(kept "$UE_KEEP"):"
+        kept "$(cat "$UE_KEEP/MANIFEST.txt")" | sed 's/^/  /'
+    elif [ -d "$UE_KEEP" ]; then
+        echo "kept copy, $(kept "$UE_KEEP"): being made, or not checked yet (no MANIFEST.txt)"
+    fi
     [ -d "$BOX" ] && bash "$BOX/status.sh" 4 2>&1 | scrub
     echo "space: $(du -sh "$LPBF_WORK" 2> /dev/null | cut -f1) in ${LPBF_WORK/#"$HOME"/\~}"
 }
@@ -621,8 +677,14 @@ setup)
 handoff) handoff "${2:-}" "${3:-}" ;;
 unpack)
     case "$WHAT" in
-    lpbf) unpack_lpbf ;;
-    *) die "usage: bash orc.sh unpack lpbf" ;;
+    lpbf) unpack_lpbf "${3:-}" ;;
+    *) die "usage: bash orc.sh unpack lpbf [ZIP]" ;;
+    esac
+    ;;
+keep)
+    case "$WHAT" in
+    lpbf) keep_lpbf ;;
+    *) die "usage: bash orc.sh keep lpbf" ;;
     esac
     ;;
 smoke) smoke ;;
@@ -637,7 +699,7 @@ status) status "$@" ;;
 pack) pack "$@" ;;
 fetch) fetch "$@" ;;
 *)
-    echo "usage: bash orc.sh {setup|handoff|unpack|smoke|submit|status|pack|fetch} ...; see the top of this file" >&2
+    echo "usage: bash orc.sh {setup|handoff|unpack|keep|smoke|submit|status|pack|fetch} ...; see the top of this file" >&2
     exit 2
     ;;
 esac
