@@ -343,7 +343,9 @@ def lpbf_summary_run(d: Path):
     stamp = d.resolve().name
     scenes = [p.name for p in d.iterdir() if p.is_dir() and p.name != "logs"]
     scenes.sort(key=lambda n: (LPBF_ORDER.index(n) if n in LPBF_ORDER else len(LPBF_ORDER), n))
-    print(f"## LPBF renders on ORC, {stamp}: {len(scenes)} scenes\n")
+    renders = [n for n in scenes if n != "video1_build"]   # video1_build is the chapters joined, not a render
+    joined = ", and video 1's chapters joined" if "video1_build" in scenes else ""
+    print(f"## LPBF renders on ORC, {stamp}: {len(renders)} scenes{joined}\n")
     print_jobs(d / "sacct.txt")
     lane = {}
     log = d / "logs" / "chain.log"
@@ -362,6 +364,32 @@ def lpbf_summary_run(d: Path):
             return ""
         out = [took(b - a) + ("" if code == "0" else f" (exit {code})") for a, b, code in rows]
         return ", then ".join(out)
+
+    # each scene's rendering window (its first frame to its last): a frame takes several times longer while the other
+    # lane renders on the same card, so the pace is labeled alone or beside
+    win = {}
+    for n in scenes:
+        fj = load(d / n / "frames.json") if (d / n / "frames.json").exists() else {}
+        if fj.get("count", 0) > 1:
+            win[n] = (fj["first"], fj["last"])
+
+    def shared(n) -> float:
+        """the share of n's rendering window during which another scene was rendering too"""
+        a, b = win[n]
+        iv = sorted((max(a, c), min(b, e)) for m, (c, e) in win.items() if m != n and min(b, e) > max(a, c))
+        tot, cs, ce = 0.0, None, None
+        for x, y in iv:
+            if ce is None or x > ce:
+                tot += (ce - cs) if ce is not None else 0.0
+                cs, ce = x, y
+            else:
+                ce = max(ce, y)
+        tot += (ce - cs) if ce is not None else 0.0
+        return tot / (b - a) if b > a else 0.0
+
+    def beside(n) -> str:
+        f = shared(n)
+        return "alone" if f < 0.05 else f"the other lane rendering {f:.0%} of the time"
 
     print("**Scenes** (`chain.sh`'s `timing.tsv`, the frames' own times, and the videos; times UTC):\n")
     print("| Scene | Lane | Frames | Build | Render | To the first frame | A frame | Encode | Video |")
@@ -385,8 +413,8 @@ def lpbf_summary_run(d: Path):
             to_first = took(fj["first"] - a)
             if count > 1:
                 pf = (fj["last"] - fj["first"]) / (count - 1)
-                per_frame = f"{pf:.3f} s"
-                per.append((count, pf))
+                per_frame = f"{pf:.3f} s, {beside(n)}"
+                per.append((count, pf, shared(n)))
         enc = st.get("encode", []) or st.get("join", [])
         video = f"{mb(kv)}, {secs(kv)}" if kv else ""
         build = span(st.get("build", []) + st.get("rebuild", []))
@@ -400,9 +428,15 @@ def lpbf_summary_run(d: Path):
     if first is not None:
         print(f"From the first step's start ({utc(str(first), '%H:%M:%S')}) to the last step's end "
               f"({utc(str(last), '%H:%M:%S')}): {took(last - first)}, {total_frames:,} frames in all. ", end="")
-        if per:
-            w = sum(c * pf for c, pf in per) / sum(c for c, _ in per)
-            print(f"A frame took {w:.3f} s on average while rendering (two lanes shared the card for much of it). ", end="")
+        groups = (("Scenes that rendered alone took", [(c, pf) for c, pf, f in per if f < 0.05]),
+                  ("Scenes that rendered while the other lane did too, for most of their time, took",
+                   [(c, pf) for c, pf, f in per if f > 0.5]),
+                  ("The rest, beside the other lane for part of their time, took",
+                   [(c, pf) for c, pf, f in per if 0.05 <= f <= 0.5]))
+        for what, rows in groups:
+            if rows:
+                w = sum(c * pf for c, pf in rows) / sum(c for c, _ in rows)
+                print(f"{what} {w:.3f} s a frame ({sum(c for c, _ in rows):,} frames). ", end="")
         print("On 2026-12-01, PR 488's two lanes on a rented RTX PRO 6000 took about 1 h to 1 h 55 min for all eleven "
               "scenes, and on 2026-12-06 `video2_install` alone rendered on this kind of card at 0.123 s a frame.\n")
     vids = [(n, video_info(d / n / "video.txt")) for n in scenes]

@@ -1,0 +1,9 @@
+path: ~/vcl_hpc/lpbf_work/lpbf/out/video3_robots.mp4
+bytes: 42344577
+sha256: 47f35dc0f94aeeda965e01a728393bc336fd226fddbe90ab3e9623996da03e44
+codec_name=h264
+width=1920
+height=1080
+r_frame_rate=30/1
+nb_frames=2941
+duration=98.033333

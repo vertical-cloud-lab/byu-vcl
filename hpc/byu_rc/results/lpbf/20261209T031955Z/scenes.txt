@@ -6,3 +6,6 @@ video1_parts
 video1_module
 video1_process
 video1_tray
+video1_build
+video4b_print
+video3_robots
