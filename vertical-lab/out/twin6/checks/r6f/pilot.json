@@ -1,0 +1,351 @@
+{
+ "saasbo_auto_switch": {
+  "cfg": {
+   "lab": "vertical",
+   "plan": "parallel",
+   "policy": "saasbo",
+   "stock": "generous",
+   "seed": 0,
+   "days": 365,
+   "opts": {
+    "lab": "vertical",
+    "decisions": "nominal",
+    "atom": "derived",
+    "used": true,
+    "hpc": {
+     "scale": 64
+    },
+    "dec4": true,
+    "r6c": true,
+    "saas_max_h": 0.0055
+   }
+  },
+  "r6f": {
+   "note": "2026-12-09",
+   "uncap": true,
+   "think": true,
+   "ref": "one core of an AMD EPYC 9V74 (a GitHub-hosted runner, 4 vCPUs), round 6's pin (TWIN_PIN=portable: one thread for OpenMP, OpenBLAS and MKL); torch 2.15.0 (CPU), BoTorch 0.18.1, gpytorch 1.15.2; JAX 0.9.2 in float32 (BoTorch's default) for the SAAS GP's NUTS, pinned to one CPU",
+   "saas_max_h": 0.0055,
+   "campaigns": {
+    "flaime_al": {
+     "gp_outputs": 1,
+     "gp_rows_max": 147,
+     "gp_rows_total": 147,
+     "capped": [],
+     "charged_h": 0.2391,
+     "max_call_h": 0.0055,
+     "delay_h": 0.2391,
+     "calls_charged": 397,
+     "calls_held": 0,
+     "calls_over_h": {},
+     "acts_delayed": 1310,
+     "by": {
+      "fit": {
+       "h": 0.001,
+       "n": 26
+      },
+      "rebuild": {
+       "h": 0.0003,
+       "n": 74
+      },
+      "nuts": {
+       "h": 0.1946,
+       "n": 37
+      },
+      "acq": {
+       "h": 0.0431,
+       "n": 397
+      }
+     },
+     "weeks_h": {
+      "22": 0.0103,
+      "24": 0.0103,
+      "25": 0.0,
+      "26": 0.0,
+      "27": 0.0,
+      "28": 0.0155,
+      "29": 0.0052,
+      "30": 0.0155,
+      "31": 0.0,
+      "32": 0.0052,
+      "33": 0.0208,
+      "34": 0.0367,
+      "35": 0.0107,
+      "36": 0.043,
+      "37": 0.022,
+      "38": 0.0012,
+      "39": 0.0014,
+      "40": 0.0033,
+      "41": 0.0045,
+      "42": 0.0048,
+      "43": 0.0055,
+      "44": 0.0038,
+      "45": 0.0025,
+      "46": 0.0027,
+      "47": 0.0021,
+      "48": 0.004,
+      "49": 0.0016,
+      "50": 0.0032,
+      "51": 0.0026,
+      "52": 0.0011
+     },
+     "saas": {
+      "nodes": 1,
+      "nuts_fits": 37,
+      "switched": [
+       {
+        "n": 44,
+        "d": 23,
+        "sim_day": 263.75,
+        "predicted_h": 0.0055,
+        "threshold_h": 0.0055,
+        "nuts_fits": 37,
+        "reason": "the next SAAS suggestion would take 0.01 h on the reference machine (a NUTS chain at n = 44 and the acquisition), more than 0.0055 h"
+       }
+      ]
+     }
+    },
+    "onr_cu": {
+     "gp_outputs": 1,
+     "gp_rows_max": 4,
+     "gp_rows_total": 4,
+     "capped": [],
+     "charged_h": 0.0051,
+     "max_call_h": 0.0051,
+     "delay_h": 0.0051,
+     "calls_charged": 7,
+     "calls_held": 0,
+     "calls_over_h": {},
+     "acts_delayed": 67,
+     "by": {
+      "fit": {
+       "h": 0.0,
+       "n": 0
+      },
+      "rebuild": {
+       "h": 0.0,
+       "n": 0
+      },
+      "nuts": {
+       "h": 0.0051,
+       "n": 1
+      },
+      "acq": {
+       "h": 0.0,
+       "n": 7
+      }
+     },
+     "weeks_h": {
+      "50": 0.0051,
+      "51": 0.0,
+      "52": 0.0
+     },
+     "saas": {
+      "nodes": 1,
+      "nuts_fits": 1,
+      "switched": []
+     }
+    }
+   }
+  },
+  "pilot": {
+   "label": "saasbo_auto_switch",
+   "run_id": "r6c_vertical_parallel_saasbo_generous_s0_saas_max_h-0.0055_d365",
+   "wall_s": 1734.2,
+   "cpu_s": 1731.0,
+   "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "best": {
+   "flaime_al": 0.7912917999170006,
+   "onr_cu": 0.5543780443101909
+  }
+ },
+ "saasbo_conv": {
+  "cfg": {
+   "lab": "conventional",
+   "plan": "external",
+   "policy": "saasbo",
+   "stock": "generous",
+   "seed": 0,
+   "days": 730,
+   "opts": {
+    "lab": "conventional",
+    "decisions": "nominal",
+    "atom": "derived",
+    "used": true,
+    "hpc": {
+     "scale": 64
+    },
+    "dec4": true,
+    "r6c": true
+   }
+  },
+  "r6f": {
+   "note": "2026-12-09",
+   "uncap": true,
+   "think": true,
+   "ref": "one core of an AMD EPYC 9V74 (a GitHub-hosted runner, 4 vCPUs), round 6's pin (TWIN_PIN=portable: one thread for OpenMP, OpenBLAS and MKL); torch 2.15.0 (CPU), BoTorch 0.18.1, gpytorch 1.15.2; JAX 0.9.2 in float32 (BoTorch's default) for the SAAS GP's NUTS, pinned to one CPU",
+   "saas_max_h": 0.5,
+   "campaigns": {
+    "flaime_al": {
+     "gp_outputs": 1,
+     "gp_rows_max": 77,
+     "gp_rows_total": 77,
+     "capped": [],
+     "charged_h": 0.2369,
+     "max_call_h": 0.0064,
+     "delay_h": 0.2369,
+     "calls_charged": 164,
+     "calls_held": 0,
+     "calls_over_h": {},
+     "acts_delayed": 855,
+     "by": {
+      "fit": {
+       "h": 0.0,
+       "n": 0
+      },
+      "rebuild": {
+       "h": 0.0,
+       "n": 0
+      },
+      "nuts": {
+       "h": 0.2361,
+       "n": 43
+      },
+      "acq": {
+       "h": 0.0008,
+       "n": 164
+      }
+     },
+     "weeks_h": {
+      "27": 0.0051,
+      "28": 0.0,
+      "30": 0.0,
+      "31": 0.0,
+      "32": 0.0051,
+      "33": 0.0,
+      "34": 0.0,
+      "35": 0.0,
+      "36": 0.0,
+      "37": 0.0051,
+      "38": 0.0,
+      "39": 0.0,
+      "40": 0.0,
+      "41": 0.0,
+      "42": 0.0,
+      "43": 0.0,
+      "44": 0.0051,
+      "45": 0.0,
+      "46": 0.0,
+      "47": 0.0,
+      "48": 0.0,
+      "49": 0.0051,
+      "50": 0.0,
+      "51": 0.0052,
+      "52": 0.0,
+      "53": 0.0052,
+      "54": 0.0,
+      "55": 0.0,
+      "56": 0.0,
+      "58": 0.0052,
+      "59": 0.0,
+      "61": 0.0,
+      "63": 0.0,
+      "65": 0.0,
+      "66": 0.0,
+      "67": 0.0052,
+      "68": 0.0052,
+      "69": 0.0052,
+      "70": 0.0052,
+      "72": 0.0052,
+      "73": 0.0052,
+      "74": 0.0052,
+      "75": 0.0052,
+      "76": 0.0052,
+      "77": 0.0053,
+      "78": 0.0053,
+      "79": 0.0053,
+      "80": 0.0053,
+      "81": 0.0054,
+      "82": 0.0054,
+      "83": 0.0054,
+      "84": 0.0055,
+      "85": 0.0055,
+      "86": 0.0056,
+      "87": 0.0056,
+      "88": 0.0056,
+      "89": 0.0056,
+      "90": 0.0057,
+      "91": 0.0057,
+      "92": 0.0057,
+      "93": 0.0058,
+      "94": 0.0,
+      "95": 0.0059,
+      "96": 0.0059,
+      "97": 0.006,
+      "98": 0.006,
+      "99": 0.0061,
+      "100": 0.0062,
+      "101": 0.0063,
+      "102": 0.0064,
+      "103": 0.0064,
+      "104": 0.0
+     },
+     "saas": {
+      "nodes": 1,
+      "nuts_fits": 43,
+      "switched": []
+     }
+    },
+    "onr_cu": {
+     "gp_outputs": 1,
+     "gp_rows_max": 0,
+     "gp_rows_total": 0,
+     "capped": [],
+     "charged_h": 0.0,
+     "max_call_h": 0.0,
+     "delay_h": 0.0,
+     "calls_charged": 0,
+     "calls_held": 0,
+     "calls_over_h": {},
+     "acts_delayed": 0,
+     "by": {
+      "fit": {
+       "h": 0.0,
+       "n": 0
+      },
+      "rebuild": {
+       "h": 0.0,
+       "n": 0
+      },
+      "nuts": {
+       "h": 0.0,
+       "n": 0
+      },
+      "acq": {
+       "h": 0.0,
+       "n": 0
+      }
+     },
+     "weeks_h": {},
+     "saas": {
+      "nodes": 1,
+      "nuts_fits": 0,
+      "switched": []
+     }
+    }
+   }
+  },
+  "pilot": {
+   "label": "saasbo_conv",
+   "run_id": "r6c_conventional_external_saasbo_generous_s0_d730",
+   "wall_s": 2591.2,
+   "cpu_s": 2587.8,
+   "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "best": {
+   "flaime_al": 0.7348180017169436,
+   "onr_cu": 0.5634305255225577
+  }
+ }
+}

@@ -88,8 +88,8 @@ def summary() -> int:
         for k, v in (r6f.get("campaigns") or {}).items():
             by = v.get("by", {})
             sw = (v.get("saas") or {}).get("switched") or []
-            swt = "; ".join(f"day {x['sim_day']}, n = {x['n']} ({x['predicted_h']:.3f} h > {x['threshold_h']:g} h)"
-                            for x in sw) or "-"
+            swt = "; ".join(f"day {x['sim_day']}, n = {x['n']} (predicted {x['predicted_h']:.4g} h, threshold "
+                            f"{x['threshold_h']:g} h)" for x in sw) or "-"
             thr = r6f.get('saas_max_h') if c['policy'] in ('saasbo', 'bofn3_saas') else '-'
             ov = v.get('calls_over_h') or {}
             L.append(f"| {label} | {c['lab']} | {c['policy']} | {c['days']} | {thr} | {k} | "
