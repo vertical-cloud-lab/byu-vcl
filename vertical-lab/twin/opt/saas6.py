@@ -490,6 +490,21 @@ class SaasNode(Node):
                        wall_s=res["wall_s"], cpu_s=res["cpu_s"], nuts=res["nuts"],
                        defaults=os.environ.get("TWIN_SAAS_NUTS") is None, **self.ctx))
 
+    def _predict(self, X):
+        """The mixture over the kept draws, for any batch shape. BoTorch puts the draws' dimension third from the end of
+        a posterior's shape (``MCMC_DIM = -3``: (..., draws, points, 1)), so it is the first only for (M, d) inputs;
+        ``gp.Node._predict`` averages over the first, which mixes up batch and draws for the networks' (S, M, d)
+        inputs. Here the average is over the draws' own dimension, which gives ``Node``'s numbers for (M, d)."""
+        import torch
+        Xt = torch.as_tensor(np.asarray(X, float), dtype=torch.double)
+        with torch.no_grad():
+            post = self.model.posterior(Xt)
+            mu = post.mean.squeeze(-1)
+            var = post.variance.squeeze(-1)
+            m = mu.mean(-2)
+            v = (var + mu ** 2).mean(-2) - m ** 2
+        return m.numpy() * self.ystd + self.ymean, np.sqrt(np.clip(v.numpy(), 1e-12, None)) * self.ystd
+
 
 # ------------------------------------------------------------------------------------------------- the posterior in numpy
 class TinySAAS:

@@ -149,6 +149,34 @@ def test_saas_node_checkpoints(rec, tmp_path):
     assert a.fits == b.fits == 2 and a.n == b.n == 9
 
 
+def test_saas_node_predicts_batches(rec):
+    """The mixture is over the draws for every input shape: the networks predict (S, M, d) at once, and each of the S
+    rows must be what (M, d) gives alone (BoTorch puts the draws' dimension third from the end, not first). And
+    ``sample`` returns (S, M) for both, as ``gp.Node`` does."""
+    X, y = _data(10)
+    nd = S.SaasNode(seed=2)
+    nd.fit(X, y)
+    U = np.random.default_rng(4).random((5, 7, X.shape[1]))
+    m3, s3 = nd.predict(U)
+    assert m3.shape == s3.shape == (5, 7)
+    for i in range(5):
+        m2, s2 = nd.predict(U[i])
+        np.testing.assert_allclose(m3[i], m2, rtol=1e-10, atol=1e-12)
+        np.testing.assert_allclose(s3[i], s2, rtol=1e-10, atol=1e-12)
+    m2, s2 = nd.predict(U[0])
+    g = G.Node("gp")
+    g.model, g.kind, g.ymean, g.ystd = nd.model, "saas_nuts", nd.ymean, nd.ystd   # gp.Node's own reading, (M, d)
+    gm, gs = g.predict(U[0])
+    np.testing.assert_allclose(m2, gm, rtol=1e-10)
+    np.testing.assert_allclose(s2, gs, rtol=1e-10)
+    rng = np.random.default_rng(0)
+    assert nd.sample(U, 5, rng).shape == (5, 7) and nd.sample(U[0], 24, rng).shape == (24, 7)
+    nd.chunk = 3                                                     # net6's points in pieces: the same numbers
+    mc, sc = nd.predict(U)
+    np.testing.assert_allclose(mc, m3, rtol=1e-10)
+    np.testing.assert_allclose(sc, s3, rtol=1e-10)
+
+
 def test_tinysaas_is_the_node(rec):
     """``TinySAAS`` predicts what the node predicts (the mixture over its draws), and ``with_rows`` is the model with
     the extra rows at the same draws (BoTorch's own model, the samples loaded on the longer data)."""
