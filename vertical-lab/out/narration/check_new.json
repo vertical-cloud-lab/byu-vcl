@@ -1,0 +1,482 @@
+{
+ "voice": "Kokoro v1.0 af_heart, speed 0.96",
+ "recognizers": [
+  "faster-whisper base.en",
+  "faster-whisper small.en"
+ ],
+ "say": {
+  "MiR250": "MiR two-fifty",
+  "OT-2": "O T two",
+  "UPS": "U P S",
+  "SEM": "S E M",
+  "BYU": "B Y U",
+  "EDM": "E D M",
+  "VLM": "V L M",
+  "ICP-MS": "I C P M S",
+  "ICP-OES": "I C P O E S",
+  "ICP": "I C P",
+  "CubXL": "Cub X L",
+  "MX-Lab": "M X Lab",
+  "UR12e": "U R twelve E",
+  "UR10e": "U R ten E",
+  "HNO3": "nitric acid",
+  "HCl": "hydrochloric acid",
+  "PTFE": "P T F E",
+  "AirGradient": "Air Gradient",
+  "aluminium": "aluminum",
+  "PTZ": "P T Z"
+ },
+ "ipa": {
+  "MiR": "mˈiːɹ",
+  "MiRs": "mˈiːɹz",
+  "potentiostat": "pətˌɛnʃiəstˈæt",
+  "doser": "dˈoʊsɚ",
+  "doser's": "dˈoʊsɚz",
+  "dosers": "dˈoʊsɚz",
+  "Vertiv": "vˈɜːtɪv",
+  "depowdered": "dˌiːpˈaʊdɚd",
+  "Instron": "ˈɪnstɹɑːn",
+  "Stäubli": "ʃtˈɔɪbli",
+  "CombiTac": "kˈɑːmbitˌæk",
+  "Haas": "hˈɑːs",
+  "IPA": "ˌaɪpˌiːˈeɪ"
+ },
+ "lines": [
+  {
+   "i": 0,
+   "chapter": "checks",
+   "part": "collisions/round21_table.png",
+   "text": "This video's own check: every clip but the time-lapse was checked frame by frame as it rendered this round. The table lists, clip by clip, the frames where something still touches.",
+   "spoken": "This video's own check: every clip but the time-lapse was checked frame by frame as it rendered this round. The table lists, clip by clip, the frames where something still touches.",
+   "phonemes": "ðɪs vˈɪdɪoʊz ˈoʊn tʃˈɛk: ˈɛvɹi klˈɪp bˌʌt ðə tˈaɪmlˈæps wʌz tʃˈɛkt fɹˈeɪm baɪ fɹˈeɪm æz ɪt ɹˈɛndɚd ðɪs ɹˈaʊnd. ðə tˈeɪbəl lˈɪsts, klˈɪp baɪ klˈɪp, ðə fɹˈeɪmz wˌɛɹ sˈʌmθɪŋ stˈɪl tˈʌtʃᵻz.",
+   "seconds": 10.82,
+   "base.en": {
+    "heard": "This video's own check. Every clip but the time-lapse was checked frame by frame as it rendered this round. The table lists clip by clip, the frames where something still touches.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "clip",
+      0.41
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "This video's own check. Every clip but the time lapse was checked frame by frame as it rendered this round. The table lists clip by clip, the frames where something still touches.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   }
+  },
+  {
+   "i": 1,
+   "chapter": "floorspace",
+   "part": "card",
+   "text": "How much floor does the vertical lab really save, and is it worth it?",
+   "spoken": "How much floor does the vertical lab really save, and is it worth it?",
+   "phonemes": "hˌaʊ mˈʌtʃ flˈɔːɹ dˈʌz ðə vˈɜːɾɪkəl lˈæb ɹˈiəli sˈeɪv, ænd ɪz ɪt wˈɜːθ ɪt?",
+   "seconds": 3.82,
+   "base.en": {
+    "heard": "How much floor does the vertical lab really save, and is it worth it?",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "How much floor does the vertical lab really save, and is it worth it?",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   }
+  },
+  {
+   "i": 2,
+   "chapter": "floorspace",
+   "part": "floorspace_textfree_silent.mp4",
+   "text": "Forty-three instruments, laid out three ways. These are design layouts, not built labs.",
+   "spoken": "Forty-three instruments, laid out three ways. These are design layouts, not built labs.",
+   "phonemes": "fˈɔːɹɾiθɹˈiː ˈɪnstɹəmənts, lˈeɪd ˈaʊt θɹˈiː wˈeɪz. ðiːz ɑːɹ dɪzˈaɪn lˈeɪaʊts, nˌɑːt bˈɪlt lˈæbz.",
+   "seconds": 5.18,
+   "base.en": {
+    "heard": "43 instruments laid out three ways. These are design layouts not built labs.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "43 instruments laid out three ways. These are design layouts, not built labs.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   }
+  },
+  {
+   "i": 3,
+   "chapter": "floorspace",
+   "part": "floorspace_textfree_silent.mp4",
+   "text": "First, a conventional materials lab, grouped by workflow: rooms for powder, the metal printers, the machine shop, the furnace and the SEM, and open benches for the rest.",
+   "spoken": "First, a conventional materials lab, grouped by workflow: rooms for powder, the metal printers, the machine shop, the furnace and the S E M, and open benches for the rest.",
+   "phonemes": "fˈɜːst, ɐ kənvˈɛnʃənəl mətˈɪɹiəlz lˈæb, ɡɹˈuːpt baɪ wˈɜːkfloʊ: ɹˈuːmz fɔːɹ pˈaʊdɚ, ðə mˈɛɾəl pɹˈɪntɚz, ðə məʃˈiːn ʃˈɑːp, ðə fˈɜːnɪs ænd ðɪ ˈɛs ˈiː ˈɛm, ænd ˈoʊpən bˈɛntʃᵻz fɚðə ɹˈɛst.",
+   "seconds": 11.01,
+   "base.en": {
+    "heard": "First, a conventional materials lab grouped by workflow. Rooms for powder, the metal printers, the machine shop, the furnace and the SEM, and open benches for the rest.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "First, a conventional materials lab, grouped by workflow. Rooms for powder, the metal printers, the machine shop, the furnace and the SEM, and open benches for the rest.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   }
+  },
+  {
+   "i": 4,
+   "chapter": "floorspace",
+   "part": "floorspace_textfree_silent.mp4",
+   "text": "Benches are thirty inches deep and aisles five feet wide, with service space behind every floor machine. Measured to its walls, it comes to 4,280 square feet.",
+   "spoken": "Benches are thirty inches deep and aisles five feet wide, with service space behind every floor machine. Measured to its walls, it comes to 4,280 square feet.",
+   "phonemes": "bˈɛntʃᵻz ɑːɹ θˈɜːɾi ˈɪntʃᵻz dˈiːp ænd ˈaɪəlz fˈaɪv fˈiːt wˈaɪd, wɪð sˈɜːvɪs spˈeɪs bᵻhˌaɪnd ˈɛvɹi flˈɔːɹ məʃˈiːn. mˈɛʒɚd tʊ ɪts wˈɔːlz, ɪt kˈʌmz tə fˈɔːɹ,tˈuːhˈʌndɹɪd ˈeɪɾi skwˈɛɹ fˈiːt.",
+   "seconds": 11.33,
+   "base.en": {
+    "heard": "Benches are 30 inches deep and isles 5 feet wide, with service space behind every floor machine. Measured to its walls, it comes to 4,280 square feet.",
+    "wer": 0.031,
+    "diffs": [
+     [
+      "substitute",
+      "aisles",
+      "isles"
+     ]
+    ],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Benches are 30 inches deep and aisles five feet wide, with service space behind every floor machine. Measured to its walls, it comes to 4,280 square feet.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "five",
+      0.49
+     ]
+    ]
+   }
+  },
+  {
+   "i": 5,
+   "chapter": "floorspace",
+   "part": "floorspace_textfree_silent.mp4",
+   "text": "Next, the same floor plan, automated. Mobile robots drive the routes people walked, with fixed arms, docking targets and sample racks at the stations.",
+   "spoken": "Next, the same floor plan, automated. Mobile robots drive the routes people walked, with fixed arms, docking targets and sample racks at the stations.",
+   "phonemes": "nˈɛkst, ðə sˈeɪm flˈɔːɹ plˈæn, ˈɔːɾəmˌeɪɾᵻd. mˈoʊbəl ɹˈoʊbɑːts dɹˈaɪv ðə ɹˈaʊts pˈiːpəl wˈɔːkt, wɪð fˈɪkst ˈɑːɹmz, dˈɑːkɪŋ tˈɑːɹɡɪts ænd sˈæmpəl ɹˈæks æt ðə stˈeɪʃənz.",
+   "seconds": 10.05,
+   "base.en": {
+    "heard": "Next, the same floor plan, automated. Mobile robots drive the routes people walked, with fixed arms, docking targets, and sample racks at the stations.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Next, the same floor plan, automated. Mobile robots drive the routes people walked, with fixed arms, docking targets, and sample racks at the stations.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   }
+  },
+  {
+   "i": 6,
+   "chapter": "floorspace",
+   "part": "floorspace_textfree_silent.mp4",
+   "text": "The floor area stays the same. And a robot docked in a five-foot aisle leaves too little room for another to pass.",
+   "spoken": "The floor area stays the same. And a robot docked in a five-foot aisle leaves too little room for another to pass.",
+   "phonemes": "ðə flˈɔːɹ ˈɛɹiə stˈeɪz ðə sˈeɪm. ænd ɐ ɹˈoʊbɑːt dˈɑːkt ɪn ɐ fˈaɪvfˈʊt ˈaɪəl lˈiːvz tˈuː lˈɪɾəl ɹˈuːm fɔːɹ ɐnˈʌðɚ tə pˈæs.",
+   "seconds": 6.78,
+   "base.en": {
+    "heard": "The floor area stays the same, and a robot docked in a five-foot aisle leaves too little room for another to pass.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "the floor area stays the same. And a robot docked in a five-foot aisle leaves too little room for another to pass.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "the",
+      0.36
+     ]
+    ]
+   }
+  },
+  {
+   "i": 7,
+   "chapter": "floorspace",
+   "part": "floorspace_textfree_silent.mp4",
+   "text": "The vertical lab. Two Kardex Shuttles come in, and every benchtop instrument moves onto a tray.",
+   "spoken": "The vertical lab. Two Kardex Shuttles come in, and every benchtop instrument moves onto a tray.",
+   "phonemes": "ðə vˈɜːɾɪkəl lˈæb. tˈuː kˈɑːɹdɛks ʃˈʌɾəlz kˈʌm ˈɪn, ænd ˈɛvɹi bˈɛntʃtɑːp ˈɪnstɹəmənt mˈuːvz ˌɑːntʊ ɐ tɹˈeɪ.",
+   "seconds": 5.82,
+   "base.en": {
+    "heard": "The vertical lab, two cardiac shuttles come in, and every benchtop instrument moves onto a tray.",
+    "wer": 0.062,
+    "diffs": [
+     [
+      "substitute",
+      "kardex",
+      "cardiac"
+     ]
+    ],
+    "unsure": [
+     [
+      "cardiac",
+      0.29
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "The vertical lab. Two cardiac shuttles come in, and every benchtop instrument moves onto a tray.",
+    "wer": 0.062,
+    "diffs": [
+     [
+      "substitute",
+      "kardex",
+      "cardiac"
+     ]
+    ],
+    "unsure": [
+     [
+      "cardiac",
+      0.34
+     ]
+    ]
+   }
+  },
+  {
+   "i": 8,
+   "chapter": "floorspace",
+   "part": "floorspace_textfree_silent.mp4",
+   "text": "The floor machines rearrange along one robot aisle, and the floor area falls to 3,145 square feet, with room for the safety rules: working space behind each Shuttle, and at least two meters wherever robots and people share an aisle.",
+   "spoken": "The floor machines rearrange along one robot aisle, and the floor area falls to 3,145 square feet, with room for the safety rules: working space behind each Shuttle, and at least two meters wherever robots and people share an aisle.",
+   "phonemes": "ðə flˈɔːɹ məʃˈiːnz ɹˌiːɚɹˈeɪndʒ ɐlˈɔŋ wˈʌn ɹˈoʊbɑːt ˈaɪəl, ænd ðə flˈɔːɹ ˈɛɹiə fˈɔːlz tə θɹˈiː,wˈʌnhˈʌndɹɪd fˈɔːɹɾi fˈaɪv skwˈɛɹ fˈiːt, wɪð ɹˈuːm fɚðə sˈeɪfti ɹˈuːlz: wˈɜːkɪŋ spˈeɪs bᵻhˌaɪnd ˈiːtʃ ʃˈʌɾəl, ænd æt lˈiːst tˈuː mˈiːɾɚz wɛɹˈɛvɚ ɹˈoʊbɑːts ænd pˈiːpəl ʃˈɛɹ ɐn ˈaɪəl.",
+   "seconds": 15.68,
+   "base.en": {
+    "heard": "The floor machines rearrange along one robot aisle, and the floor area falls to 3,145 square feet, with room for the safety rules. Working space behind each shuttle, and at least two meters, wherever robots and people share an aisle.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "The floor machines rearrange along one robot aisle, and the floor area falls to 3,145 square feet, with room for the safety rules, working space behind each shuttle, and at least two meters wherever robots and people share an aisle.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   }
+  },
+  {
+   "i": 9,
+   "chapter": "floorspace",
+   "part": "floorspace_textfree_silent.mp4",
+   "text": "Side by side, the vertical lab needs 27 percent less floor: 13.7 instruments per thousand square feet, against 10.0.",
+   "spoken": "Side by side, the vertical lab needs 27 percent less floor: 13.7 instruments per thousand square feet, against 10.0.",
+   "phonemes": "sˈaɪd baɪ sˈaɪd, ðə vˈɜːɾɪkəl lˈæb nˈiːdz twˈɛnti sˈɛvən pɚsˈɛnt lˈɛs flˈɔːɹ: θˈɜːtiːn.sˈɛvən ˈɪnstɹəmənts pɜː θˈaʊzənd skwˈɛɹ fˈiːt, ɐɡˈɛnst tˈɛn.zˈiəɹoʊ.",
+   "seconds": 9.43,
+   "base.en": {
+    "heard": "Side by side, the vertical lab needs 27% less floor, 13.7 instruments per 1,000 square feet against 10.0.",
+    "wer": 0.045,
+    "diffs": [
+     [
+      "insert",
+      "",
+      "one"
+     ]
+    ],
+    "unsure": [
+     [
+      "1",
+      0.47
+     ],
+     [
+      "against",
+      0.26
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "Side by side, the vertical lab needs 27% less floor, 13.7 instruments per thousand square feet, against 10.0.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   }
+  },
+  {
+   "i": 10,
+   "chapter": "floorspace",
+   "part": "floorspace_textfree_silent.mp4",
+   "text": "Laid out so robots can dock and pass, a flat lab needs 4,290 square feet. And by capacity, the Shuttles hold 45 trays: 14.3 tray positions per thousand square feet, against 7.1 laid out flat.",
+   "spoken": "Laid out so robots can dock and pass, a flat lab needs 4,290 square feet. And by capacity, the Shuttles hold 45 trays: 14.3 tray positions per thousand square feet, against 7.1 laid out flat.",
+   "phonemes": "lˈeɪd ˈaʊt sˌoʊ ɹˈoʊbɑːts kæn dˈɑːk ænd pˈæs, ɐ flˈæt lˈæb nˈiːdz fˈɔːɹ,tˈuːhˈʌndɹɪd nˈaɪnti skwˈɛɹ fˈiːt. ænd baɪ kəpˈæsᵻɾi, ðə ʃˈʌɾəlz hˈoʊld fˈɔːɹɾi fˈaɪv tɹˈeɪz: fˈɔːɹtiːn.θɹˈiː tɹˈeɪ pəzˈɪʃənz pɜː θˈaʊzənd skwˈɛɹ fˈiːt, ɐɡˈɛnst sˈɛvən.wˈʌn lˈeɪd ˈaʊt flˈæt.",
+   "seconds": 16.49,
+   "base.en": {
+    "heard": "Laid out so robots can dock and pass, a flat lab needs 4,290 square feet. And by capacity, the shuttles hold 45 trays, 14.3-tray positions per 1,000 square feet against 7.1 laid out flat.",
+    "wer": 0.022,
+    "diffs": [
+     [
+      "insert",
+      "",
+      "one"
+     ]
+    ],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Laid out so robots can dock and pass, a flat lab needs 4,290 square feet. And by capacity, the shuttles hold 45 trays, 14.3 tray positions per thousand square feet against 7.1 laid out flat.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "against",
+      0.45
+     ]
+    ]
+   }
+  },
+  {
+   "i": 11,
+   "chapter": "floorspace",
+   "part": "floorspace_textfree_silent.mp4",
+   "text": "In the vertical lab, most of the floor goes to the floor machines, their clearances and the robot aisle, the same as in the flat layouts for robots. And the Shuttles stand 9.15 meters tall, so it needs a high bay.",
+   "spoken": "In the vertical lab, most of the floor goes to the floor machines, their clearances and the robot aisle, the same as in the flat layouts for robots. And the Shuttles stand 9.15 meters tall, so it needs a high bay.",
+   "phonemes": "ɪnðə vˈɜːɾɪkəl lˈæb, mˈoʊst əv ðə flˈɔːɹ ɡoʊz tə ðə flˈɔːɹ məʃˈiːnz, ðɛɹ klˈɪɹənsᵻz ænd ðə ɹˈoʊbɑːt ˈaɪəl, ðə sˈeɪm æz ɪnðə flˈæt lˈeɪaʊts fɔːɹ ɹˈoʊbɑːts. ænd ðə ʃˈʌɾəlz stˈænd nˈaɪn.fˈɪftiːn mˈiːɾɚz tˈɔːl, sˌoʊ ɪt nˈiːdz ɐ hˈaɪ bˈeɪ.",
+   "seconds": 13.95,
+   "base.en": {
+    "heard": "In the vertical lab, most of the floor goes to the floor machines, their clearances and the robot aisle, the same as in the flat layouts for robots, and the shuttles stand 9.15 meters tall so it needs a high bay.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "In the vertical lab, most of the floor goes to the floor machines, their clearances and the robot aisle, the same as in the flat layouts for robots. And the shuttles stand 9.15 meters tall, so it needs a high bay.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   }
+  },
+  {
+   "i": 12,
+   "chapter": "floorspace",
+   "part": "longform_verdict.png",
+   "text": "Is the vertical lab worth it? A queue model that replays the twin's year answers: for the lab it simulates, no.",
+   "spoken": "Is the vertical lab worth it? A queue model that replays the twin's year answers: for the lab it simulates, no.",
+   "phonemes": "ɪz ðə vˈɜːɾɪkəl lˈæb wˈɜːθ ɪt? ɐ kjˈuː mˈɑːdəl ðæt ɹˈiːpleɪz ðə twˈɪnz jˈɪɹ ˈænsɚz: fɚðə lˈæb ɪt sˈɪmjʊlˌeɪts, nˈoʊ.",
+   "seconds": 6.89,
+   "base.en": {
+    "heard": "Is the vertical lab worth it? A Q-model that replays the twin's year answers. For the lab, it simulates no.",
+    "wer": 0.048,
+    "diffs": [
+     [
+      "substitute",
+      "queue",
+      "q"
+     ]
+    ],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Is the vertical lab worth it? A Q model that replays the twins' year answers. For the lab it simulates, no.",
+    "wer": 0.048,
+    "diffs": [
+     [
+      "substitute",
+      "queue",
+      "q"
+     ]
+    ],
+    "unsure": []
+   }
+  },
+  {
+   "i": 13,
+   "chapter": "floorspace",
+   "part": "longform_verdict.png",
+   "text": "The robots are one to two percent busy, so moving trays never binds; money, the atomizer, the printers and people's decisions do. Floor is the one real gain, about a quarter less.",
+   "spoken": "The robots are one to two percent busy, so moving trays never binds; money, the atomizer, the printers and people's decisions do. Floor is the one real gain, about a quarter less.",
+   "phonemes": "ðə ɹˈoʊbɑːts ɑːɹ wˈʌn tə tˈuː pɚsˈɛnt bˈɪzi, sˌoʊ mˈuːvɪŋ tɹˈeɪz nˈɛvɚ bˈaɪndz; mˈʌni, ðɪ ˈæɾəmˌaɪzɚ, ðə pɹˈɪntɚz ænd pˈiːpəlz dᵻsˈɪʒənz dˈuː. flˈɔːɹ ɪz ðə wˈʌn ɹˈiːəl ɡˈeɪn, ɐbˌaʊt ɐ kwˈɔːɹɾɚ lˈɛs.",
+   "seconds": 12.16,
+   "base.en": {
+    "heard": "The robots are 1 to 2% busy, so moving trays never binds. Money, the atomizer, the printers and people's decisions do. Floor is the one real gain about a quarter less.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "to",
+      0.48
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "The robots are 1 to 2% busy, so moving trays never binds. Money, the atomizer, the printers and people's decisions do. Floor is the one real gain, about a quarter less.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "%",
+      0.43
+     ]
+    ]
+   }
+  },
+  {
+   "i": 14,
+   "chapter": "floorspace",
+   "part": "longform_verdict.png",
+   "text": "With outside users, instruments sharing a tray wait on each other, and over ten years the Shuttles cost more than another robot. A lift module is best as a store for powder jars and samples.",
+   "spoken": "With outside users, instruments sharing a tray wait on each other, and over ten years the Shuttles cost more than another robot. A lift module is best as a store for powder jars and samples.",
+   "phonemes": "wɪð aʊtsˈaɪd jˈuːzɚz, ˈɪnstɹəmənts ʃˈɛɹɪŋ ɐ tɹˈeɪ wˈeɪt ˌɔn ˈiːtʃ ˈʌðɚ, ænd ˌoʊvɚ tˈɛn jˈɪɹz ðə ʃˈʌɾəlz kˈɔst mˈɔːɹ ðɐn ɐnˈʌðɚ ɹˈoʊbɑːt. ɐ lˈɪft mˈɑːdʒuːl ɪz bˈɛst æz ɐ stˈɔːɹ fɔːɹ pˈaʊdɚ dʒˈɑːɹz ænd sˈæmpəlz.",
+   "seconds": 12.03,
+   "base.en": {
+    "heard": "With outside users, instruments sharing a tray weight on each other, and over ten years the shuttles cost more than another robot. A lift module is best as a store for powder jars and samples.",
+    "wer": 0.029,
+    "diffs": [
+     [
+      "substitute",
+      "wait",
+      "weight"
+     ]
+    ],
+    "unsure": [
+     [
+      "weight",
+      0.47
+     ],
+     [
+      "ten",
+      0.43
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "With outside users, instruments sharing a tray weight on each other, and over ten years the shuttles cost more than another robot. A lift module is best as a store for powder jars and samples.",
+    "wer": 0.029,
+    "diffs": [
+     [
+      "substitute",
+      "wait",
+      "weight"
+     ]
+    ],
+    "unsure": [
+     [
+      "ten",
+      0.4
+     ],
+     [
+      "lift",
+      0.45
+     ]
+    ]
+   }
+  }
+ ]
+}

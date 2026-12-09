@@ -1,0 +1,602 @@
+{
+ "what": "Automatic floor cleaning: what each cleaner reaches on setup_lab's floor plan, its pass times, and its year on upkeep.py's schedule (floor_cleaning.py; notes/floor_cleaning.md). A model.",
+ "grid_mm": 25.0,
+ "floor_mm": {
+  "x": [
+   -11833.0,
+   11833.0
+  ],
+  "y": [
+   -12800.0,
+   2800.0
+  ]
+ },
+ "zone_pad_mm": 600.0,
+ "vacuum_station_mm": [
+  -5868.0,
+  -4505.0,
+  -1222.0,
+  -60.0
+ ],
+ "bay": {
+  "charger": [
+   -3411.0,
+   -2789.0,
+   -6725.0,
+   -6238.0
+  ],
+  "park": [
+   -3100.0,
+   -5818.0,
+   -90.0
+  ]
+ },
+ "point_of_use_mm": {
+  "atomizer": [
+   -5380.0,
+   -714.0
+  ],
+  "printer line": [
+   5500.0,
+   -1300.0
+  ]
+ },
+ "robots": {
+  "disc": {
+   "label": "Roomba-class disc",
+   "shape": "disc",
+   "d": 350.0,
+   "clear": 10.0,
+   "cleans": [
+    "disc",
+    175.0
+   ],
+   "w_eff": 0.2,
+   "v": 0.25,
+   "k": 1.6,
+   "fixed_min": 1.0,
+   "source": "iRobot Roomba 900-class: about 350 mm across and 92 mm tall (assumed from its class; no model is picked). Bumps along edges; side brush to the edge. None is rated for combustible dust"
+  },
+  "pad": {
+   "label": "commercial vacuum robot (Gausium Vacuum 40 class)",
+   "shape": "rect",
+   "L": 800.0,
+   "W": 690.0,
+   "clear": 30.0,
+   "cleans": [
+    "front",
+    690.0,
+    1.0
+   ],
+   "w_eff": 0.65,
+   "v": 0.35,
+   "k": 1.3,
+   "fixed_min": 1.0,
+   "source": "Gausium Vacuum 40: 800 x 690 x 890 mm, 91 kg, a 720 mm path with its side brushes, 3 h (gausium.com specs; $42,000 at RobotLAB, 2026-11-20). The KIRA CV 60/1 is bigger: 50 x 30 x 52 in, 850 lb, a 24 in path (kaercher.com). 0.35 m/s is ours, slow for fine powder. None is rated for combustible dust"
+  },
+  "mir": {
+   "label": "MiR250 + floor nozzle",
+   "shape": "rect",
+   "L": 880.0,
+   "W": 580.0,
+   "clear": 50.0,
+   "cleans": [
+    "rear",
+    560.0,
+    80.0
+   ],
+   "w_eff": 0.5,
+   "v": 0.2,
+   "k": 1.3,
+   "fixed_min": 3.0,
+   "source": "MiR250 800 x 580 mm (warehouse.MIR250) with a 560 mm nozzle across its back (ours, 80 mm deep: a full-width squeegee nozzle, as the 118EXP's floor squeegee 01768800 does by hand); 0.2 m/s is slow for fine powder (assumed); 3 min a job for the continuity check, run-on and settle (vacuum SOP 1, 4.1-4.3)"
+  },
+  "mir_arm": {
+   "label": "MiR250 + UR12e, vacuum on board",
+   "shape": "rect",
+   "L": 800.0,
+   "W": 580.0,
+   "clear": 50.0,
+   "cleans": [
+    "arm",
+    1300.0
+   ],
+   "w_eff": 0.3,
+   "v": 0.15,
+   "k": 1.25,
+   "fixed_min": 4.0,
+   "source": "MiR250 + UR10e; the 14 in (356 mm) floor tool on the wand, 0.30 m a stroke with overlap; the floor 1.3 m from the robot's centre at most (the UR10e's 1300 mm reach from a base about 600 mm up, plus the wand: assumed); 0.15 m/s strokes; 4 min a job (continuity on the fixture, as atom_vacuum)"
+  },
+  "units_pou": {
+   "label": "an arm + the stations' vacuums (C or D)",
+   "shape": "rect",
+   "L": 800.0,
+   "W": 580.0,
+   "clear": 50.0,
+   "cleans": [
+    "arm_hose",
+    1300.0,
+    7000.0
+   ],
+   "w_eff": 0.3,
+   "v": 0.15,
+   "k": 1.25,
+   "fixed_min": 4.0,
+   "source": "the two existing MiR250 + UR10e units, taking the wand of a 118EXP at one of two stations (POU), as arm 2 does at the atomizer (atom_vacuum); a 25 ft (7.6 m) conductive hose, 7.0 m of reach in a straight line (Ruwac's EXP151525CB kit has one); arm reach as above"
+  },
+  "person": {
+   "label": "a person with the 118EXP",
+   "shape": "disc",
+   "d": 450.0,
+   "clear": 0.0,
+   "cleans": [
+    "arm",
+    1000.0
+   ],
+   "w_eff": 0.3,
+   "v": 0.3,
+   "k": 1.3,
+   "fixed_min": 10.0,
+   "source": "the lab's practice: the 118EXP by hand (vacuum SOP); a person stands where a 450 mm circle fits and the wand reaches 1.0 m; 10 min a job for the SOP's continuity check, area checks and liner check"
+  }
+ },
+ "coverage": {
+  "zones": {
+   "atomizer": {
+    "area_m2": 6.21,
+    "rect_mm": [
+     -5545.0,
+     -1445.0,
+     -3760.0,
+     -100.0
+    ],
+    "why": "the rePowder: container off, chamber vacuumed, liners, the crucible hour",
+    "reached": {
+     "disc": 0.959,
+     "pad": 0.789,
+     "mir": 0.748,
+     "mir_arm": 1.0,
+     "units_pou": 1.0,
+     "person": 1.0
+    }
+   },
+   "sieving": {
+    "area_m2": 1.42,
+    "rect_mm": [
+     -3130.0,
+     -835.0,
+     -2177.0,
+     -347.0
+    ],
+    "why": "the sieving cell: jars, sieves and the tipper on its downdraft bench",
+    "reached": {
+     "disc": 0.922,
+     "pad": 0.496,
+     "mir": 0.45,
+     "mir_arm": 1.0,
+     "units_pou": 1.0,
+     "person": 1.0
+    }
+   },
+   "midi": {
+    "area_m2": 5.04,
+    "rect_mm": [
+     5114.0,
+     8786.0,
+     -2162.0,
+     272.0
+    ],
+    "why": "the Aconity MIDI: the 55 mm kit's powder change, unloading, the depowdering lance and box",
+    "reached": {
+     "disc": 0.875,
+     "pad": 0.738,
+     "mir": 0.694,
+     "mir_arm": 1.0,
+     "units_pou": 1.0,
+     "person": 1.0
+    }
+   },
+   "opening 1": {
+    "area_m2": 2.09,
+    "rect_mm": [
+     -1098.0,
+     1098.0,
+     -2562.0,
+     -1612.0
+    ],
+    "why": "Shuttle 1's opening: powder trays B (the multi-doser), D (XRD and SEM prep), E (the Mastersizer) presented",
+    "reached": {
+     "disc": 1.0,
+     "pad": 1.0,
+     "mir": 1.0,
+     "mir_arm": 1.0,
+     "units_pou": 1.0,
+     "person": 1.0
+    }
+   },
+   "opening 2": {
+    "area_m2": 2.07,
+    "rect_mm": [
+     2532.0,
+     4728.0,
+     -2562.0,
+     -1612.0
+    ],
+    "why": "Shuttle 2's opening: tray M (the XRF's powder) presented",
+    "reached": {
+     "disc": 1.0,
+     "pad": 1.0,
+     "mir": 1.0,
+     "mir_arm": 1.0,
+     "units_pou": 1.0,
+     "person": 1.0
+    }
+   },
+   "glovebox": {
+    "area_m2": 1.41,
+    "rect_mm": [
+     -8302.0,
+     -6298.0,
+     -1762.0,
+     -562.0
+    ],
+    "why": "the glovebox's antechamber end, where powder goes in and out",
+    "reached": {
+     "disc": 0.812,
+     "pad": 0.58,
+     "mir": 0.53,
+     "mir_arm": 1.0,
+     "units_pou": 1.0,
+     "person": 1.0
+    }
+   },
+   "DED": {
+    "area_m2": 3.33,
+    "rect_mm": [
+     2638.0,
+     5161.0,
+     -7615.0,
+     -5638.0
+    ],
+    "why": "the powder-fed DED (InssTek MX-Lab class)",
+    "reached": {
+     "disc": 0.906,
+     "pad": 0.799,
+     "mir": 0.75,
+     "mir_arm": 1.0,
+     "units_pou": 1.0,
+     "person": 1.0
+    }
+   },
+   "EOS": {
+    "area_m2": 6.8,
+    "rect_mm": [
+     -12140.0,
+     -6760.0,
+     -12106.0,
+     -9163.0
+    ],
+    "why": "the EOS M 400-4: powder by the 100 kg, handled by people (no MiR dock)",
+    "reached": {
+     "disc": 0.888,
+     "pad": 0.749,
+     "mir": 0.768,
+     "mir_arm": 1.0,
+     "units_pou": 0.0,
+     "person": 0.993
+    }
+   },
+   "aisle": {
+    "area_m2": 59.02,
+    "rect_mm": [
+     -10200.0,
+     10200.0,
+     -5400.0,
+     -2400.0
+    ],
+    "why": "the aisle the units carry jars, cups and plates along",
+    "reached": {
+     "disc": 1.0,
+     "pad": 0.998,
+     "mir": 0.996,
+     "mir_arm": 1.0,
+     "units_pou": 1.0,
+     "person": 1.0
+    }
+   }
+  },
+  "total": {
+   "floor_m2": 268.8,
+   "zones_m2": 82.1,
+   "reached_floor": {
+    "disc": 0.973,
+    "pad": 0.909,
+    "mir": 0.901,
+    "mir_arm": 0.994,
+    "units_pou": 0.665,
+    "person": 0.995
+   },
+   "reached_zones": {
+    "disc": 0.972,
+    "pad": 0.931,
+    "mir": 0.924,
+    "mir_arm": 1.0,
+    "units_pou": 0.917,
+    "person": 0.999
+   },
+   "edge_band_m2": 16.3,
+   "reached_edge_band": {
+    "disc": 0.861,
+    "pad": 0.659,
+    "mir": 0.616,
+    "mir_arm": 1.0,
+    "units_pou": 0.725,
+    "person": 0.997
+   },
+   "robot_zones": "every zone but the EOS",
+   "robot_zones_m2": 75.3,
+   "robot_edge_band_m2": 11.8,
+   "reached_robot_zones": {
+    "disc": 0.98,
+    "pad": 0.947,
+    "mir": 0.938,
+    "mir_arm": 1.0,
+    "units_pou": 1.0,
+    "person": 1.0
+   },
+   "reached_robot_edge_band": {
+    "disc": 0.873,
+    "pad": 0.667,
+    "mir": 0.605,
+    "mir_arm": 1.0,
+    "units_pou": 1.0,
+    "person": 1.0
+   }
+  }
+ },
+ "jobs": {
+  "disc": {
+   "zone_min": {
+    "atomizer": 4.2,
+    "sieving": 1.7,
+    "midi": 3.4,
+    "opening 1": 2.1,
+    "opening 2": 2.1,
+    "glovebox": 1.6,
+    "DED": 2.6,
+    "EOS": 4.2,
+    "aisle": 32.5
+   },
+   "night_min": 45.2,
+   "night_area_m2": 79.9
+  },
+  "pad": {
+   "zone_min": {
+    "atomizer": 1.5,
+    "sieving": 1.1,
+    "midi": 1.4,
+    "opening 1": 1.2,
+    "opening 2": 1.2,
+    "glovebox": 1.1,
+    "DED": 1.3,
+    "EOS": 1.5,
+    "aisle": 6.6
+   },
+   "night_min": 9.9,
+   "night_area_m2": 76.5
+  },
+  "mir": {
+   "zone_min": {
+    "atomizer": 4.0,
+    "sieving": 3.1,
+    "midi": 3.8,
+    "opening 1": 3.5,
+    "opening 2": 3.4,
+    "glovebox": 3.2,
+    "DED": 3.5,
+    "EOS": 4.1,
+    "aisle": 15.7
+   },
+   "night_min": 21.0,
+   "night_area_m2": 75.9
+  },
+  "mir_arm": {
+   "zone_min": {
+    "atomizer": 6.9,
+    "sieving": 4.7,
+    "midi": 6.3,
+    "opening 1": 5.0,
+    "opening 2": 5.0,
+    "glovebox": 4.7,
+    "DED": 5.5,
+    "EOS": 7.1,
+    "aisle": 31.3
+   },
+   "night_min": 43.6,
+   "night_area_m2": 82.1
+  },
+  "units_pou": {
+   "zone_min": {
+    "atomizer": 6.9,
+    "sieving": 4.7,
+    "midi": 6.3,
+    "opening 1": 5.0,
+    "opening 2": 5.0,
+    "glovebox": 4.7,
+    "DED": 5.5,
+    "EOS": 4.0,
+    "aisle": 31.3
+   },
+   "night_min": 40.5,
+   "night_area_m2": 75.3
+  },
+  "person": {
+   "zone_min": {
+    "atomizer": 11.5,
+    "sieving": 10.3,
+    "midi": 11.2,
+    "opening 1": 10.5,
+    "opening 2": 10.5,
+    "glovebox": 10.3,
+    "DED": 10.8,
+    "EOS": 11.6,
+    "aisle": 24.2
+   },
+   "night_min": 31.3,
+   "night_area_m2": 82.1
+  }
+ },
+ "year": {
+  "baseline": {
+   "tested": 309,
+   "tested_planned_only": 324,
+   "person": {
+    "mean_h": 31.9,
+    "max_h": 38.9,
+    "floor_mean_h": 0.0,
+    "weeks_over_40": 0,
+    "slid_past_year_end_h": 1.5
+   },
+   "unit_transfer_h": [
+    709.3,
+    309.0
+   ],
+   "what": "upkeep.py's year (seed 303, upkeep and failures): no floor cleaning booked"
+  },
+  "triggers_per_year": {
+   "atomizer": 668,
+   "sieving": 600,
+   "midi": 339
+  },
+  "person": {
+   "tested": 309,
+   "tested_planned_only": 324,
+   "latency": {
+    "median_h": 18.97,
+    "p95_h": 97.36,
+    "max_h": 142.4,
+    "n": 1607
+   },
+   "passes": 1607,
+   "person": {
+    "mean_h": 39.0,
+    "max_h": 43.2,
+    "floor_mean_h": 9.1,
+    "weeks_over_40": 13,
+    "slid_past_year_end_h": 118.6
+   },
+   "unbooked": 8,
+   "tested_change_seeds_1_8": [
+    2,
+    1,
+    -1,
+    0,
+    0,
+    -1,
+    0,
+    0
+   ]
+  },
+  "units_pou": {
+   "tested": 309,
+   "tested_planned_only": 324,
+   "latency": {
+    "median_h": 0.0,
+    "p95_h": 0.0,
+    "max_h": 0.4,
+    "n": 1607
+   },
+   "passes": 1607,
+   "unit_transfer_h": [
+    674.3,
+    344.0
+   ],
+   "floor_unit_h_week": 7.8,
+   "tested_change_seeds_1_8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "disc": {
+   "latency": {
+    "median_h": 0.0,
+    "p95_h": 1.0,
+    "max_h": 1.1,
+    "n": 1607
+   },
+   "busy_h_day": 0.98,
+   "passes": 1607,
+   "waited_for_dock": 7,
+   "waited_for_person": 419,
+   "tested": 309
+  },
+  "pad": {
+   "latency": {
+    "median_h": 0.0,
+    "p95_h": 1.0,
+    "max_h": 1.1,
+    "n": 1607
+   },
+   "busy_h_day": 0.26,
+   "passes": 1607,
+   "waited_for_dock": 7,
+   "waited_for_person": 419,
+   "tested": 309
+  },
+  "mir": {
+   "latency": {
+    "median_h": 0.0,
+    "p95_h": 1.0,
+    "max_h": 1.1,
+    "n": 1607
+   },
+   "busy_h_day": 0.62,
+   "passes": 1607,
+   "waited_for_dock": 7,
+   "waited_for_person": 419,
+   "tested": 309,
+   "energy_kwh_day": 1.07,
+   "battery_kwh": 1.63,
+   "charge_min_day": 43.0,
+   "top_module_w": 480.0
+  },
+  "mir_arm": {
+   "latency": {
+    "median_h": 0.0,
+    "p95_h": 1.0,
+    "max_h": 1.1,
+    "n": 1607
+   },
+   "busy_h_day": 1.17,
+   "passes": 1607,
+   "waited_for_dock": 7,
+   "waited_for_person": 419,
+   "tested": 309,
+   "energy_kwh_day": 2.03,
+   "battery_kwh": 1.63,
+   "charge_min_day": 81.0,
+   "top_module_w": 480.0
+  },
+  "unit3": {
+   "latency": {
+    "median_h": 0.0,
+    "p95_h": 1.0,
+    "max_h": 1.1,
+    "n": 1607
+   },
+   "busy_h_day": 1.11,
+   "passes": 1607,
+   "waited_for_dock": 7,
+   "waited_for_person": 419,
+   "tested": 309,
+   "energy_kwh_day": 0.44,
+   "charge_min_day": 18.0
+  }
+ }
+}

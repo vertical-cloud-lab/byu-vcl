@@ -1,0 +1,730 @@
+{
+ "voice": "Kokoro v1.0 af_heart, speed 0.96",
+ "recognizers": [
+  "faster-whisper base.en",
+  "faster-whisper small.en"
+ ],
+ "note": "Every line is new for this cut (none is in narration.json word for word), so every line is heard back: from its own WAV by both recognizers, and from the finished MP4 over its subtitle time by the larger.",
+ "say": {
+  "MiR250": "MiR two-fifty",
+  "OT-2": "O T two",
+  "UPS": "U P S",
+  "SEM": "S E M",
+  "BYU": "B Y U",
+  "EDM": "E D M",
+  "VLM": "V L M",
+  "ICP-MS": "I C P M S",
+  "ICP-OES": "I C P O E S",
+  "ICP": "I C P",
+  "CubXL": "Cub X L",
+  "MX-Lab": "M X Lab",
+  "UR12e": "U R twelve E",
+  "UR10e": "U R ten E",
+  "HNO3": "nitric acid",
+  "HCl": "hydrochloric acid",
+  "PTFE": "P T F E",
+  "AirGradient": "Air Gradient",
+  "aluminium": "aluminum",
+  "PTZ": "P T Z"
+ },
+ "ipa": {
+  "MiR": "mˈiːɹ",
+  "MiRs": "mˈiːɹz",
+  "potentiostat": "pətˌɛnʃiəstˈæt",
+  "doser": "dˈoʊsɚ",
+  "doser's": "dˈoʊsɚz",
+  "dosers": "dˈoʊsɚz",
+  "Vertiv": "vˈɜːtɪv",
+  "depowdered": "dˌiːpˈaʊdɚd",
+  "Instron": "ˈɪnstɹɑːn",
+  "Stäubli": "ʃtˈɔɪbli",
+  "CombiTac": "kˈɑːmbitˌæk",
+  "Haas": "hˈɑːs",
+  "IPA": "ˌaɪpˌiːˈeɪ"
+ },
+ "lines": [
+  {
+   "i": 0,
+   "part": "title card",
+   "text": "The vertical cloud lab, as of December 2026.",
+   "spoken": "The vertical cloud lab, as of December 2026.",
+   "phonemes": "ðə vˈɜːɾɪkəl klˈaʊd lˈæb, æz ʌv dᵻsˈɛmbɚ tˈuː θˈaʊzənd twˈɛnti sˈɪks.",
+   "seconds": 3.84,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    0.6,
+    4.44
+   ],
+   "base.en": {
+    "heard": "the Vertical Cloud Lab as of December 2026.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "the",
+      0.45
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "the Vertical Cloud Lab, as of December 2026.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "The Vertical Cloud Lab, as of December 2026.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 1,
+   "part": "charge",
+   "text": "First, the charge. The arm sets an empty aluminum cup on the doser's shuttle; the silicon module docks, and its auger doses into the cup on the balance.",
+   "spoken": "First, the charge. The arm sets an empty aluminum cup on the doser's shuttle; the silicon module docks, and its auger doses into the cup on the balance.",
+   "phonemes": "fˈɜːst, ðə tʃˈɑːɹdʒ. ðɪ ˈɑːɹm sˈɛts ɐn ˈɛmpti ɐlˈuːmɪnəm kˈʌp ɔnðə dˈoʊsɚz ʃˈʌɾəl; ðə sˈɪlɪkən mˈɑːdʒuːl dˈɑːks, ænd ɪts ˈɔːɡɚ dˈoʊsᵻz ˌɪntʊ ðə kˈʌp ɔnðə bˈæləns.",
+   "seconds": 9.81,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    5.04,
+    14.853
+   ],
+   "base.en": {
+    "heard": "First, the charge. The arm sets an empty aluminum cup on the dozer's shuttle, the silicon module docks, and its auger doses into the cup on the balance.",
+    "wer": 0.036,
+    "diffs": [
+     [
+      "substitute",
+      "dosers",
+      "dozers"
+     ]
+    ],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "First, the charge. The arm sets an empty aluminum cup on the doser's shuttle, the silicon module docks, and its auger doses into the cup on the balance.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "First, the charge. The arm sets an empty aluminum cup on the doser's shuttle, the silicon module docks, and its auger doses into the cup on the balance.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 2,
+   "part": "atomize",
+   "text": "Both arms work the atomizer. The melt pours onto the vibrating plate, and the droplets freeze into powder in the argon.",
+   "spoken": "Both arms work the atomizer. The melt pours onto the vibrating plate, and the droplets freeze into powder in the argon.",
+   "phonemes": "bˈoʊθ ˈɑːɹmz wˈɜːk ðɪ ˈæɾəmˌaɪzɚ. ðə mˈɛlt pˈɔːɹz ˌɑːntʊ ðə vˈaɪbɹeɪɾɪŋ plˈeɪt, ænd ðə dɹˈɑːplɪts fɹˈiːz ˌɪntʊ pˈaʊdɚɹ ɪnðɪ ˈɑːɹɡɑːn.",
+   "seconds": 7.25,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    21.25,
+    28.503
+   ],
+   "base.en": {
+    "heard": "Both arms work the atomizer. The melt pours onto the vibrating plate and the droplets freeze into powder in the argon.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Both arms work the atomizer. The melt pours onto the vibrating plate, and the droplets freeze into powder in the argon.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "Both arms work the atomizer. The melt pours onto the vibrating plate, and the droplets freeze into powder in the argon.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 3,
+   "part": "sieve",
+   "text": "The arm runs the sieve shaker on its own. Each size fraction stays on its sieve, and the fine cut goes to the printer.",
+   "spoken": "The arm runs the sieve shaker on its own. Each size fraction stays on its sieve, and the fine cut goes to the printer.",
+   "phonemes": "ðɪ ˈɑːɹm ɹˈʌnz ðə sˈɪv ʃˈeɪkɚɹ ˌɔn ɪts ˈoʊn. ˈiːtʃ sˈaɪz fɹˈækʃən stˈeɪz ˌɔn ɪts sˈɪv, ænd ðə fˈaɪn kˈʌt ɡoʊz tə ðə pɹˈɪntɚ.",
+   "seconds": 7.34,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    33.35,
+    40.689
+   ],
+   "base.en": {
+    "heard": "The arm runs the sieve shaker on its own. Each size fraction stays on its sieve, and the fine cut goes to the printer. Enter.",
+    "wer": 0.042,
+    "diffs": [
+     [
+      "insert",
+      "",
+      "enter"
+     ]
+    ],
+    "unsure": [
+     [
+      "Enter.",
+      0.12
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "the arm runs the sieve shaker on its own. Each size fraction stays on its sieve and the fine cut goes to the printer.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "the",
+      0.38
+     ],
+     [
+      "and",
+      0.5
+     ]
+    ]
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "The arm runs the sieve shaker on its own. Each size fraction stays on its sieve, and the fine cut goes to the printer.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 4,
+   "part": "powder",
+   "text": "A sample of the powder goes into the X-ray diffractometer. The pattern shown is computed, not measured.",
+   "spoken": "A sample of the powder goes into the X-ray diffractometer. The pattern shown is computed, not measured.",
+   "phonemes": "ɐ sˈæmpəl ʌvðə pˈaʊdɚ ɡoʊz ˌɪntʊ ðɪ ˈɛksɹˈeɪ dᵻfɹæktˈɑːmɪɾɚ. ðə pˈætɚn ʃˈoʊn ɪz kəmpjˈuːɾᵻd, nˌɑːt mˈɛʒɚd.",
+   "seconds": 6.23,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    44.85,
+    51.079
+   ],
+   "base.en": {
+    "heard": "A sample of the powder goes into the X-ray diffractometer. The pattern shown is computed, not measured.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "A sample of the powder goes into the X-ray diffractometer. The pattern shown is computed, not measured.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "A sample of the powder goes into the x-ray diffractometer. The pattern shown is computed, not measured.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 5,
+   "part": "tensile",
+   "text": "The printed bars are cut off, heat treated and pulled apart. The stress-strain curve is illustrative, from a data sheet.",
+   "spoken": "The printed bars are cut off, heat treated and pulled apart. The stress-strain curve is illustrative, from a data sheet.",
+   "phonemes": "ðə pɹˈɪntᵻd bˈɑːɹz ɑːɹ kˈʌt ˈɔf, hˈiːt tɹˈiːɾᵻd ænd pˈʊld ɐpˈɑːɹt. ðə stɹˈɛsstɹˈeɪn kˈɜːv ɪz ˈɪləstɹətˌɪv, fɹʌm ɐ dˈeɪɾə ʃˈiːt.",
+   "seconds": 7.17,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    57.817,
+    64.985
+   ],
+   "base.en": {
+    "heard": "The printed bars are cut off, heat treated, and pulled apart. The stress strain curve is illustrative from a datasheet.",
+    "wer": 0.095,
+    "diffs": [
+     [
+      "substitute",
+      "data",
+      "datasheet"
+     ],
+     [
+      "delete",
+      "sheet",
+      ""
+     ]
+    ],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "The printed bars are cut off, heat treated, and pulled apart. The stress-strain curve is illustrative from a data sheet.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "The printed bars are cut off, heat treated, and pulled apart. The stress-strain curve is illustrative from a data sheet.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 6,
+   "part": "prep",
+   "text": "Sections are mounted and polished. Each grit gets its own disc, since no robot has been shown re-papering one.",
+   "spoken": "Sections are mounted and polished. Each grit gets its own disc, since no robot has been shown re-papering one.",
+   "phonemes": "sˈɛkʃənz ɑːɹ mˈaʊntᵻd ænd pˈɑːlɪʃt. ˈiːtʃ ɡɹˈɪt ɡˈɛts ɪts ˈoʊn dˈɪsk, sˈɪns nˈoʊ ɹˈoʊbɑːt hˈæzbiːn ʃˈoʊn ɹˌiːpˈeɪpɚɹɪŋ wˌʌn.",
+   "seconds": 7.0,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    69.783,
+    76.78
+   ],
+   "base.en": {
+    "heard": "sections are mounted and polished. Each grit gets its own disc since no robot has been shown repapering one.",
+    "wer": 0.1,
+    "diffs": [
+     [
+      "substitute",
+      "re",
+      "repapering"
+     ],
+     [
+      "delete",
+      "papering",
+      ""
+     ]
+    ],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Sections are mounted and polished. Each grit gets its own disk, since no robot has been shown repapering one.",
+    "wer": 0.15,
+    "diffs": [
+     [
+      "substitute",
+      "disc",
+      "disk"
+     ],
+     [
+      "substitute",
+      "re",
+      "repapering"
+     ],
+     [
+      "delete",
+      "papering",
+      ""
+     ]
+    ],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "Sections are mounted and polished. Each grit gets its own disk, since no robot has been shown repapering one.",
+    "wer": 0.15
+   }
+  },
+  {
+   "i": 7,
+   "part": "characterize",
+   "text": "Then the electron microscope: the arm sets the mount in its grounded cup, and the chamber pumps down for imaging.",
+   "spoken": "Then the electron microscope: the arm sets the mount in its grounded cup, and the chamber pumps down for imaging.",
+   "phonemes": "ðˈɛn ðɪ ᵻlˈɛktɹɑːn mˈaɪkɹəskˌoʊp: ðɪ ˈɑːɹm sˈɛts ðə mˈaʊnt ɪn ɪts ɡɹˈaʊndᵻd kˈʌp, ænd ðə tʃˈeɪmbɚ pˈʌmps dˌaʊn fɔːɹ ˈɪmɪdʒɪŋ.",
+   "seconds": 7.15,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    81.483,
+    88.63
+   ],
+   "base.en": {
+    "heard": "Then the electron microscope. The arm sets the mount in its grounded cup and the chamber pumps down for imaging.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Then the electron microscope. The arm sets the mount in its grounded cup, and the chamber pumps down for imaging.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "Then, the electron microscope. The arm sets the mount in its grounded cup, and the chamber pumps down for imaging.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 8,
+   "part": "real",
+   "text": "This part is real: the lab's own atomizer in October, the melt through the furnace port, the jet atomizing, and its powder, sieved.",
+   "spoken": "This part is real: the lab's own atomizer in October, the melt through the furnace port, the jet atomizing, and its powder, sieved.",
+   "phonemes": "ðɪs pˈɑːɹt ɪz ɹˈiːəl: ðə lˈæbz ˈoʊn ˈæɾəmˌaɪzɚɹ ɪn ɑːktˈoʊbɚ, ðə mˈɛlt θɹuː ðə fˈɜːnɪs pˈɔːɹt, ðə dʒˈɛt ˈæɾəmˌaɪzɪŋ, ænd ɪts pˈaʊdɚ, sˈɪvd.",
+   "seconds": 8.26,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    92.983,
+    101.239
+   ],
+   "base.en": {
+    "heard": "This part is real. The lab's own atomizer in October, the melt through the furnace port, the jet atomizing, and its powder sieved.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "This part is real. The lab's own atomizer in October, the melt through the furnace port, the jet atomizing, and its powder sieved.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "This part is real. The lab's own atomizer in October, the melt through the furnace port, the jet atomizing, and its powder sieved.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 9,
+   "part": "plate",
+   "text": "Between runs, an arm swaps the atomizer's ultrasonic plate: the old one slides off its stud, and a coated one goes on.",
+   "spoken": "Between runs, an arm swaps the atomizer's ultrasonic plate: the old one slides off its stud, and a coated one goes on.",
+   "phonemes": "bᵻtwˌiːn ɹˈʌnz, ɐn ˈɑːɹm swˈɑːps ðɪ ˈæɾəmˌaɪzɚz ˌʊltɹɐsˈɑːnɪk plˈeɪt: ðɪ ˈoʊld wˈʌn slˈaɪdz ˈɔf ɪts stˈʌd, ænd ɐ kˈoʊɾᵻd wˈʌn ɡoʊz ˈɔn.",
+   "seconds": 7.85,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    103.483,
+    111.334
+   ],
+   "base.en": {
+    "heard": "Between runs, an arm swaps the atomizer's ultrasonic plate. The old one slides off its stud, and a coated one goes on.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Between runs, an arm swaps the atomizer's ultrasonic plate. The old one slides off its stud, and a coated one goes on.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "Between runs, an arm swaps the atomizer's ultrasonic plate. The old one slides off its stud, and a coated one goes on.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 10,
+   "part": "coupling",
+   "text": "Each tray docks to its services. Earth makes first, and power is switched on only once every contact is home.",
+   "spoken": "Each tray docks to its services. Earth makes first, and power is switched on only once every contact is home.",
+   "phonemes": "ˈiːtʃ tɹˈeɪ dˈɑːks tʊ ɪts sˈɜːvɪsᵻz. ˈɜːθ mˌeɪks fˈɜːst, ænd pˈaʊɚɹ ɪz swˈɪtʃt ˌɔn ˈoʊnli wˈʌns ˈɛvɹi kˈɑːntækt ɪz hˈoʊm.",
+   "seconds": 7.06,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    114.25,
+    121.311
+   ],
+   "base.en": {
+    "heard": "Each tray docks to its services. Earth makes first, and power is switched on only once every contact is home.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "each tray docks to its services. Earth makes first, and power is switched on only once every contact is home.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "each",
+      0.45
+     ]
+    ]
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "Each tray docks to its services. Earth makes first, and power is switched on only once every contact is home.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 11,
+   "part": "safety",
+   "text": "A metal powder fire needs a Class D extinguisher, so every mobile base carries one, and so does each powder station.",
+   "spoken": "A metal powder fire needs a Class D extinguisher, so every mobile base carries one, and so does each powder station.",
+   "phonemes": "ɐ mˈɛɾəl pˈaʊdɚ fˈaɪɚ nˈiːdz ɐ klˈæs dˈiː ɛkstˈɪŋɡwɪʃɚ, sˌoʊ ˈɛvɹi mˈoʊbəl bˈeɪs kˈæɹiz wˌʌn, ænd sˌoʊ dˈʌz ˈiːtʃ pˈaʊdɚ stˈeɪʃən.",
+   "seconds": 7.36,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    124.75,
+    132.11
+   ],
+   "base.en": {
+    "heard": "A metal powder fire needs a class D extinguisher, so every mobile base carries one, and so does each powder station.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "A metal powder fire needs a class de-extinguisher, so every mobile base carries one, and so does each powder station.",
+    "wer": 0.048,
+    "diffs": [
+     [
+      "substitute",
+      "d",
+      "de"
+     ]
+    ],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "A metal powder fire needs a class de-extinguisher, so every mobile base carries one, and so does each powder station.",
+    "wer": 0.048
+   }
+  },
+  {
+   "i": 12,
+   "part": "batch",
+   "text": "Eighteen more safety topics share one floor layout: the exits, the gas cylinders, the chemical cabinets and a bay for visitors.",
+   "spoken": "Eighteen more safety topics share one floor layout: the exits, the gas cylinders, the chemical cabinets and a bay for visitors.",
+   "phonemes": "ˈeɪtiːn mˈɔːɹ sˈeɪfti tˈɑːpɪks ʃˈɛɹ wˈʌn flˈɔːɹ lˈeɪaʊt: ðɪ ˈɛɡzɪts, ðə ɡˈæs sˈɪlɪndɚz, ðə kˈɛmɪkəl kˈæbᵻnəts ænd ɐ bˈeɪ fɔːɹ vˈɪzɪɾɚz.",
+   "seconds": 8.06,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    135.25,
+    143.314
+   ],
+   "base.en": {
+    "heard": "18 more safety topics share one floor layout, the exits, the gas cylinders, the chemical cabinets, and a bay for visitors.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "cabinets,",
+      0.06
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "Eighteen more safety topics share one floor layout. The exits, the gas cylinders, the chemical cabinets, and a bay for visitors.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "18 more safety topics share one floor layout – the exits, the gas cylinders, the chemical cabinets and a bay for visitors.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 13,
+   "part": "floor",
+   "text": "A third unit cleans the floor along the atomizer's front. A visible spill stays a person's job.",
+   "spoken": "A third unit cleans the floor along the atomizer's front. A visible spill stays a person's job.",
+   "phonemes": "ɐ θˈɜːd jˈuːnɪt klˈiːnz ðə flˈɔːɹ ɐlˈɔŋ ðɪ ˈæɾəmˌaɪzɚz fɹˈʌnt. ɐ vˈɪzᵻbəl spˈɪl stˈeɪz ɐ pˈɜːsənz dʒˈɑːb.",
+   "seconds": 5.93,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    146.75,
+    152.681
+   ],
+   "base.en": {
+    "heard": "A third unit cleans the floor along the atomizer's front. A visible spill stays a person's job.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "A third unit cleans the floor along the atomizer's front. A visible spill stays a person's job.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "Third unit cleans the floor along the atomizer's front a visible spill stays a person's job",
+    "wer": 0.059
+   }
+  },
+  {
+   "i": 14,
+   "part": "waste",
+   "text": "Changing the vacuum's liner is a person's job too: sealed where it is, then set in its pail. Powder never rides a robot.",
+   "spoken": "Changing the vacuum's liner is a person's job too: sealed where it is, then set in its pail. Powder never rides a robot.",
+   "phonemes": "tʃˈeɪndʒɪŋ ðə vˈækjuːmz lˈaɪnɚɹ ɪz ɐ pˈɜːsənz dʒˈɑːb tˈuː: sˈiːld wˌɛɹ ɪɾ ˈɪz, ðˈɛn sˈɛt ɪn ɪts pˈeɪl. pˈaʊdɚ nˈɛvɚ ɹˈaɪdz ɐ ɹˈoʊbɑːt.",
+   "seconds": 7.89,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    157.25,
+    165.143
+   ],
+   "base.en": {
+    "heard": "Changing the vacuum's liner is a person's job, too, sealed where it is, then set in its pale. Powder never rides a robot.",
+    "wer": 0.043,
+    "diffs": [
+     [
+      "substitute",
+      "pail",
+      "pale"
+     ]
+    ],
+    "unsure": [
+     [
+      "pale.",
+      0.5
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "Changing the vacuum's liner is a person's job, too. Sealed where it is, then set in its pail. Powder never rides a robot.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "Changing the vacuum's liner is a person's job too, sealed where it is, then set in its pail. Powder never rides a robot.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 15,
+   "part": "scaleup",
+   "text": "An alloy that passes the route goes on to a large printer with four lasers, here building two antenna brackets.",
+   "spoken": "An alloy that passes the route goes on to a large printer with four lasers, here building two antenna brackets.",
+   "phonemes": "ɐn ˈælɔɪ ðæt pˈæsᵻz ðə ɹˈaʊt ɡoʊz ˌɔn tʊ ɐ lˈɑːɹdʒ pɹˈɪntɚ wɪð fˈɔːɹ lˈeɪzɚz, hˈɪɹ bˈɪldɪŋ tˈuː æntˈɛnə bɹˈækɪts.",
+   "seconds": 6.93,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    167.75,
+    174.683
+   ],
+   "base.en": {
+    "heard": "An alloy that passes the route goes on to a large printer with four lasers, here building two antenna brackets.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "two",
+      0.1
+     ]
+    ]
+   },
+   "small.en": {
+    "heard": "An alloy that passes the route goes on to a large printer with four lasers, here building two antenna brackets.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "An alloy that passes the route goes on to a large printer with four lasers, here building two antenna brackets.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 16,
+   "part": "floorspace",
+   "text": "Side by side, the vertical lab needs twenty-seven percent less floor for the same instruments, but its lift modules need a high bay.",
+   "spoken": "Side by side, the vertical lab needs twenty-seven percent less floor for the same instruments, but its lift modules need a high bay.",
+   "phonemes": "sˈaɪd baɪ sˈaɪd, ðə vˈɜːɾɪkəl lˈæb nˈiːdz twˈɛntisˈɛvən pɚsˈɛnt lˈɛs flˈɔːɹ fɚðə sˈeɪm ˈɪnstɹəmənts, bˌʌt ɪts lˈɪft mˈɑːdʒuːlz nˈiːd ɐ hˈaɪ bˈeɪ.",
+   "seconds": 8.06,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    178.25,
+    186.314
+   ],
+   "base.en": {
+    "heard": "Side by side, the vertical lab needs 27% less floor for the same instruments, but its lift modules need a high bay.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Side by side, the vertical lab needs 27% less floor for the same instruments, but its lift modules need a high bay.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "Side-by-side, the vertical lab needs 27% less floor for the same instruments, but its lift modules need a high bay.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 17,
+   "part": "verdict",
+   "text": "Is it worth it? For the lab the twin simulates, a queue model says no. The robots are rarely busy, and floor is the one real gain.",
+   "spoken": "Is it worth it? For the lab the twin simulates, a queue model says no. The robots are rarely busy, and floor is the one real gain.",
+   "phonemes": "ɪz ɪt wˈɜːθ ɪt? fɚðə lˈæb ðə twˈɪn sˈɪmjʊlˌeɪts, ɐ kjˈuː mˈɑːdəl sˈɛz nˈoʊ. ðə ɹˈoʊbɑːts ɑːɹ ɹˈɛɹli bˈɪzi, ænd flˈɔːɹ ɪz ðə wˈʌn ɹˈiːəl ɡˈeɪn.",
+   "seconds": 8.45,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    189.75,
+    198.198
+   ],
+   "base.en": {
+    "heard": "Is it worth it? For the lab the twin simulates, a Q-model says no. The robots are rarely busy, and floor is the one real gain.",
+    "wer": 0.037,
+    "diffs": [
+     [
+      "substitute",
+      "queue",
+      "q"
+     ]
+    ],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Is it worth it? For the lab the twin simulates, a Q model says no. The robots are rarely busy, and floor is the one real gain.",
+    "wer": 0.037,
+    "diffs": [
+     [
+      "substitute",
+      "queue",
+      "q"
+     ]
+    ],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "Is it worth it? For the lab the twin simulates, a Q model says no. The robots are rarely busy, and floor is the one real gain.",
+    "wer": 0.037
+   }
+  },
+  {
+   "i": 18,
+   "part": "lab",
+   "text": "The whole lab at speed: a model year, month by month. All of it is a model, not a measurement, and the code is public.",
+   "spoken": "The whole lab at speed: a model year, month by month. All of it is a model, not a measurement, and the code is public.",
+   "phonemes": "ðə hˈoʊl lˈæb æt spˈiːd: ɐ mˈɑːdəl jˈɪɹ, mˈʌnθ baɪ mˈʌnθ. ˈɔːl ʌv ɪɾ ɪz ɐ mˈɑːdəl, nˌɑːɾə mˈɛʒɚmənt, ænd ðə kˈoʊd ɪz pˈʌblɪk.",
+   "seconds": 7.25,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    202.25,
+    209.503
+   ],
+   "base.en": {
+    "heard": "The whole lab at speed, a model year, month by month. All of it is a model, not a measurement, and the code is public.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "The whole lab at speed. A model year, month by month. All of it is a model, not a measurement, and the code is public.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "The whole lab at speed. A model year, month by month. All of it is a model, not a measurement, and the code is public.",
+    "wer": 0.0
+   }
+  }
+ ]
+}

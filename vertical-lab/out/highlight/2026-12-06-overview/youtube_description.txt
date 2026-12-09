@@ -1,0 +1,22 @@
+BYU's vertical cloud lab in under a minute and a half: the whole lab and its floor, laid out for safety; the stations along its alloy route; then the lab at speed. A 3-D animation of a design study, not footage of a working lab. Narrated.
+
+It replaces every earlier overview, the newest the 2 December cut, from an older long-form: https://www.youtube.com/watch?v=RR4JHfYZnk0
+
+0:00 The vertical cloud lab and its safety layout
+0:16 Charge and atomize
+0:28 Sieve and print
+0:39 Powder checks, machining and tensile
+0:52 Sample prep and characterization
+1:05 The whole lab at speed
+
+Instruments sit on powered trays inside Kardex vertical lift modules, which bring a tray to an opening when it is needed; robot arms on mobile bases work at the openings and at the machines on the floor. The alloy route runs from weighing out powders to atomizing, sieving and printing, checking the powder, machining and testing, sample prep and characterization.
+
+The safety layout on the floor (exits, a bank of gas cylinders, extinguishers for metal fires, chemical cabinets, a visitors' bay) is a design, not an installation. The narration is a synthetic voice (Kokoro, an open text-to-speech model).
+
+The full tour, station by station (round 21): https://www.youtube.com/watch?v=x6InOLb7cOE
+
+Cut with https://github.com/vertical-cloud-lab/byu-vcl/blob/ef5320a/vertical-lab/highlight_r21.py from the clip files that video plays (byu-vcl/vertical-lab-renders, round 21); the closing shot is rendered from the 3-D lab (round 16's scene) with https://github.com/vertical-cloud-lab/byu-vcl/blob/ef5320a/vertical-lab/overview_speed.py
+Code and notes: https://github.com/vertical-cloud-lab/byu-vcl/tree/ef5320a/vertical-lab
+PR: https://github.com/vertical-cloud-lab/byu-vcl/pull/318
+
+Requested in https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7459179665

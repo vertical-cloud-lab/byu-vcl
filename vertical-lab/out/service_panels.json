@@ -1,0 +1,201 @@
+{
+ "Shuttle 1, west": {
+  "skin_x": -1415,
+  "800": {
+   "clear": [
+    [
+     -937,
+     1562
+    ]
+   ],
+   "clear_mm": 2499,
+   "blocked_by": [
+    "sieve_cell"
+   ],
+   "mir_traffic_held_off": []
+  },
+  "914": {
+   "clear": [
+    [
+     -937,
+     1562
+    ]
+   ],
+   "clear_mm": 2499,
+   "blocked_by": [
+    "sieve_cell"
+   ],
+   "mir_traffic_held_off": []
+  },
+  "1000": {
+   "clear": [
+    [
+     -937,
+     1562
+    ]
+   ],
+   "clear_mm": 2499,
+   "blocked_by": [
+    "sieve_cell"
+   ],
+   "mir_traffic_held_off": []
+  }
+ },
+ "Shuttle 1, east (the gap)": {
+  "skin_x": 1415,
+  "800": {
+   "clear": [
+    [
+     -1012,
+     -412
+    ],
+    [
+     -187,
+     1562
+    ]
+   ],
+   "clear_mm": 2349,
+   "blocked_by": [
+    "Class D unit (#379)",
+    "n2 generator o2wall"
+   ],
+   "mir_traffic_held_off": [
+    "pivot vlm",
+    "pivot vlm2"
+   ]
+  },
+  "914": {
+   "clear": [],
+   "clear_mm": 0,
+   "blocked_by": [
+    "Class D unit (#379)",
+    "n2 generator o2wall",
+    "the other Shuttle (the gap is 800 mm)"
+   ],
+   "mir_traffic_held_off": [
+    "pivot vlm",
+    "pivot vlm2"
+   ]
+  },
+  "1000": {
+   "clear": [],
+   "clear_mm": 0,
+   "blocked_by": [
+    "Class D unit (#379)",
+    "n2 generator o2wall",
+    "the other Shuttle (the gap is 800 mm)"
+   ],
+   "mir_traffic_held_off": [
+    "pivot vlm",
+    "pivot vlm2"
+   ]
+  }
+ },
+ "Shuttle 2, west (the gap)": {
+  "skin_x": 2215,
+  "800": {
+   "clear": [
+    [
+     -1012,
+     -412
+    ],
+    [
+     -187,
+     1562
+    ]
+   ],
+   "clear_mm": 2349,
+   "blocked_by": [
+    "Class D unit (#379)",
+    "n2 generator o2wall"
+   ],
+   "mir_traffic_held_off": [
+    "pivot vlm",
+    "pivot vlm2"
+   ]
+  },
+  "914": {
+   "clear": [],
+   "clear_mm": 0,
+   "blocked_by": [
+    "Class D unit (#379)",
+    "n2 generator o2wall",
+    "the other Shuttle (the gap is 800 mm)"
+   ],
+   "mir_traffic_held_off": [
+    "pivot vlm",
+    "pivot vlm2"
+   ]
+  },
+  "1000": {
+   "clear": [],
+   "clear_mm": 0,
+   "blocked_by": [
+    "Class D unit (#379)",
+    "n2 generator o2wall",
+    "the other Shuttle (the gap is 800 mm)"
+   ],
+   "mir_traffic_held_off": [
+    "pivot vlm",
+    "pivot vlm2"
+   ]
+  }
+ },
+ "Shuttle 2, east": {
+  "skin_x": 5045,
+  "800": {
+   "clear": [
+    [
+     -312,
+     1562
+    ]
+   ],
+   "clear_mm": 1874,
+   "blocked_by": [
+    "Class D unit (#379)",
+    "aconity"
+   ],
+   "mir_traffic_held_off": []
+  },
+  "914": {
+   "clear": [
+    [
+     -312,
+     -212
+    ],
+    [
+     838,
+     1562
+    ]
+   ],
+   "clear_mm": 824,
+   "blocked_by": [
+    "Class D unit (#379)",
+    "aconity",
+    "point_of_use ESD stand, MIDI",
+    "point_of_use ESD stand, MIDI (user's floor)"
+   ],
+   "mir_traffic_held_off": []
+  },
+  "1000": {
+   "clear": [
+    [
+     -312,
+     -212
+    ],
+    [
+     838,
+     1562
+    ]
+   ],
+   "clear_mm": 824,
+   "blocked_by": [
+    "Class D unit (#379)",
+    "aconity",
+    "point_of_use ESD stand, MIDI",
+    "point_of_use ESD stand, MIDI (user's floor)"
+   ],
+   "mir_traffic_held_off": []
+  }
+ }
+}
