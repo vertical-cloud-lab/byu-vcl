@@ -1,0 +1,738 @@
+job 16207489 on m13l-2-2 from 03:22:48 UTC, partition m13l, QOS gpu
+NVIDIA L40S, 46068 MiB, 580.196.07
+vulkan: 	apiVersion         = 1.4.312
+vulkan: 	deviceName         = NVIDIA L40S
+vulkan: 	driverInfo         = 580.196.07
+no ffmpeg with libx264 (FFMPEG_MODULE=ffmpeg/7.0.1-3nxkwho): encode.sh will fail
+engine: ~/vcl_hpc/lpbf_work/ue/UnrealEngine
+engine: version 5.8.4
+engine: project set to engine 5.8
+skipping video2_install: out/video2_install.mp4 is there (REDO=1 renders it again)
+chain: started (pid 3281536), log ~/vcl_hpc/lpbf_work/lpbf/logs/chain.log, status in ~/vcl_hpc/lpbf_work/lpbf/out/status.txt
+chain: started (pid 3281617), log ~/vcl_hpc/lpbf_work/lpbf/logs/chain.log, status in ~/vcl_hpc/lpbf_work/lpbf/out/status.txt
+chain: started (pid 3281681), log ~/vcl_hpc/lpbf_work/lpbf/logs/chain.log, status in ~/vcl_hpc/lpbf_work/lpbf/out/status.txt
+[2026.12.06-06.09.49:473][131]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:07:38.240
+[2026.12.06-06.09.49:476][131]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:07:44.649.
+--- ue_build_video1_intro.log (11789 lines)
+[2026.12.09-03.27.25:274][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot (No existing shot found in the job).
+[2026.12.09-03.27.25:274][  2]LogMovieRenderPipeline: Registering range: [0,96000) (InnerName: ShotCamera OuterName: no shot)
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+--- ue_build_video4a_powder.log (41269 lines)
+[2026.12.09-03.24.44:781][  0]LogDerivedDataCache: Display: ZenLocal: Unable to reach ZenServer HTTP service at localhost with namespace ue.ddc. ErrorCode: Connect, Error: , Status: 0, Response: .
+frames video1_intro: 0
+frames video2_install: 3551
+out video2_install.mp4 50.6 MB
+gpu 26 %, 3886 MiB
+disk 1896G free; load 7.75 7.51 5.62
+[2026.12.09-03.33.47:991][  2]LogMovieRenderPipeline: Registering range: [0,246400) (InnerName: ShotCamera OuterName: no shot)
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+--- ue_build_video4a_powder.log (55013 lines)
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_intro: 120
+frames video1_kit: 0
+frames video2_install: 3551
+frames video4a_powder: 84
+out video1_intro.mp4 1.4 MB
+out video2_install.mp4 50.6 MB
+gpu 55 %, 6257 MiB
+disk 1895G free; load 7.72 7.30 6.08
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+--- ue_build_video4a_powder.log (55013 lines)
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_intro: 120
+frames video1_kit: 308
+frames video2_install: 3551
+frames video4a_powder: 1534
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video2_install.mp4 50.6 MB
+gpu 69 %, 5787 MiB
+disk 1891G free; load 12.33 10.21 7.65
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+--- ue_build_video4a_powder.log (55013 lines)
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_chamber: 0
+frames video1_intro: 120
+frames video1_kit: 308
+frames video2_install: 3551
+frames video4a_powder: 3744
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video2_install.mp4 50.6 MB
+gpu 80 %, 5743 MiB
+disk 1886G free; load 13.29 12.92 9.61
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+--- ue_build_video4a_powder.log (55013 lines)
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_chamber: 636
+frames video1_intro: 120
+frames video1_kit: 308
+frames video2_install: 3551
+frames video4a_powder: 4500
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video2_install.mp4 50.6 MB
+gpu 97 %, 10583 MiB
+disk 1883G free; load 10.96 11.49 9.90
+--- ue_build_video4a_powder.log (55013 lines)
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_chamber: 661
+frames video1_intro: 120
+frames video1_kit: 308
+frames video1_parts: 0
+frames video2_install: 3551
+frames video4a_powder: 6666
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video2_install.mp4 50.6 MB
+gpu 65 %, 5791 MiB
+disk 1877G free; load 12.35 12.99 11.07
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_chamber: 661
+frames video1_intro: 120
+frames video1_kit: 308
+frames video1_parts: 202
+frames video2_install: 3551
+frames video4a_powder: 8504
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_parts.mp4 1.5 MB
+out video2_install.mp4 50.6 MB
+gpu 65 %, 5747 MiB
+disk 1872G free; load 14.47 14.18 12.15
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_chamber: 661
+frames video1_intro: 120
+frames video1_kit: 308
+frames video1_module: 15
+frames video1_parts: 202
+frames video2_install: 3551
+frames video4a_powder: 10746
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_parts.mp4 1.5 MB
+out video2_install.mp4 50.6 MB
+gpu 97 %, 10909 MiB
+disk 1867G free; load 13.82 13.97 12.61
+frames video1_chamber: 661
+frames video1_intro: 120
+frames video1_kit: 308
+frames video1_module: 611
+frames video1_parts: 202
+frames video2_install: 3551
+frames video4a_powder: 11626
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video2_install.mp4 50.6 MB
+gpu 68 %, 5499 MiB
+disk 1864G free; load 17.03 16.50 14.04
+frames video1_kit: 308
+frames video1_module: 611
+frames video1_parts: 202
+frames video1_process: 0
+frames video2_install: 3551
+frames video4a_powder: 13308
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 7.1 MB
+gpu 0 %, 202 MiB
+disk 1859G free; load 9.29 13.61 13.58
+frames video1_module: 611
+frames video1_parts: 202
+frames video1_process: 1165
+frames video2_install: 3551
+frames video4a_powder: 13308
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 110.6 MB
+gpu 0 %, 206 MiB
+disk 1857G free; load 12.13 13.79 13.69
+frames video1_parts: 202
+frames video1_process: 1165
+frames video1_tray: 0
+frames video2_install: 3551
+frames video4a_powder: 13308
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 213.9 MB
+gpu 0 %, 206 MiB
+disk 1857G free; load 8.99 10.54 12.27
+frames video1_tray: 645
+frames video2_install: 3551
+frames video4a_powder: 13308
+out video1_build.mp4 49.5 MB
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video1_tray.mp4 11.0 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 241.8 MB
+gpu 0 %, 206 MiB
+disk 1856G free; load 5.51 9.22 11.41
+frames video2_install: 3551
+frames video4a_powder: 13308
+frames video4b_print: 0
+out video1_build.mp4 49.5 MB
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video1_tray.mp4 11.0 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 241.8 MB
+gpu 0 %, 206 MiB
+disk 1855G free; load 4.60 7.50 10.17
+frames video2_install: 3551
+frames video4a_powder: 13308
+frames video4b_print: 2242
+out video1_build.mp4 49.5 MB
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video1_tray.mp4 11.0 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 241.8 MB
+gpu 95 %, 5355 MiB
+disk 1850G free; load 13.57 11.05 10.93
+frames video2_install: 3551
+frames video4a_powder: 13308
+frames video4b_print: 4650
+out video1_build.mp4 49.5 MB
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video1_tray.mp4 11.0 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 241.8 MB
+gpu 82 %, 5350 MiB
+disk 1844G free; load 12.99 12.13 11.42
+frames video4a_powder: 13308
+frames video4b_print: 6441
+out video1_build.mp4 49.5 MB
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video1_tray.mp4 11.0 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 241.8 MB
+out video4b_print.mp4 20.2 MB
+gpu 0 %, 0 MiB
+disk 1840G free; load 8.20 10.97 11.24
+frames video4a_powder: 13308
+frames video4b_print: 6441
+out video1_build.mp4 49.5 MB
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video1_tray.mp4 11.0 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 241.8 MB
+out video4b_print.mp4 145.2 MB
+gpu 0 %, 0 MiB
+disk 1840G free; load 7.66 8.91 10.26
+frames video4a_powder: 13308
+frames video4b_print: 6441
+out video1_build.mp4 49.5 MB
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video1_tray.mp4 11.0 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 241.8 MB
+out video4b_print.mp4 146.1 MB
+gpu 0 %, 206 MiB
+disk 1839G free; load 7.57 7.83 9.31
+frames video4a_powder: 13308
+frames video4b_print: 6441
+out video1_build.mp4 49.5 MB
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video1_tray.mp4 11.0 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 241.8 MB
+out video4b_print.mp4 146.1 MB
+gpu 86 %, 5421 MiB
+disk 1836G free; load 13.99 10.14 9.68
+frames video4b_print: 6441
+out video1_build.mp4 49.5 MB
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video1_tray.mp4 11.0 MB
+out video2_install.mp4 50.6 MB
+out video3_robots.mp4 28.6 MB
+out video4a_powder.mp4 241.8 MB
+out video4b_print.mp4 146.1 MB
+gpu 0 %, 0 MiB
+disk 1833G free; load 7.80 9.95 9.90
+frames video4b_print: 6441
+out video1_build.mp4 49.5 MB
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video1_tray.mp4 11.0 MB
+out video2_install.mp4 50.6 MB
+out video3_robots.mp4 42.3 MB
+out video4a_powder.mp4 241.8 MB
+out video4b_print.mp4 146.1 MB
+gpu 0 %, 0 MiB
+disk 1833G free; load 3.88 6.20 8.30
+status at 05:15:23 UTC
+build_video1_chamber: finished, exit 0
+build_video1_intro: finished, exit 0
+build_video1_kit: finished, exit 0
+build_video1_module: finished, exit 0
+build_video1_parts: finished, exit 0
+build_video1_process: finished, exit 0
+build_video1_tray: finished, exit 0
+build_video2_install: finished, exit 0
+build_video3_robots: finished, exit 0
+build_video4a_powder: finished, exit 0
+build_video4b_print: finished, exit 0
+render_video1_chamber: finished, exit 0
+render_video1_intro: finished, exit 0
+render_video1_kit: finished, exit 0
+render_video1_module: finished, exit 0
+render_video1_parts: finished, exit 0
+render_video1_process: finished, exit 0
+render_video1_tray: finished, exit 0
+render_video2_install: finished, exit 0
+render_video3_robots: finished, exit 0
+render_video4a_powder: finished, exit 0
+render_video4b_print: finished, exit 0
+--- build_video1_chamber.log
+[lpbf   21.0s] objects: {'actors': 722, 'bound': 722, 'transform_keys': 4029, 'visibility_keys': 2154, 'material_keys': 0, 'material_tracks_failed': 0}
+[lpbf   21.0s] camera: 288 keys, 8 shots
+[lpbf   21.1s] light: backdrop, sky light, sun, lens
+[lpbf   50.1s] saved
+[lpbf   50.1s] job video1_chamber_00000_00661: frames 0..660, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf   50.2s] render queue: {'asset': '/Game/Lpbf/video1_chamber/Q_video1_chamber.Q_video1_chamber', 'manifest': 'MovieRenderPipeline/Q_video1_chamber.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video1_chamber'}
+[lpbf   50.5s] saved
+[lpbf   50.5s] result: ok=True stage=done, 0 fallbacks, 50 s
+--- build_video1_intro.log
+[lpbf   16.5s] objects: {'actors': 270, 'bound': 0, 'transform_keys': 0, 'visibility_keys': 0, 'material_keys': 0, 'material_tracks_failed': 0}
+[lpbf   16.5s] camera: 605 keys, 1 shots
+[lpbf   16.6s] light: backdrop, sky light, sun, lens
+[lpbf   30.1s] saved
+[lpbf   30.1s] job video1_intro_00000_00120: frames 0..119, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf   30.2s] render queue: {'asset': '/Game/Lpbf/video1_intro/Q_video1_intro.Q_video1_intro', 'manifest': 'MovieRenderPipeline/Q_video1_intro.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video1_intro'}
+[lpbf   30.4s] saved
+[lpbf   30.4s] result: ok=True stage=done, 0 fallbacks, 30 s
+--- build_video1_kit.log
+[lpbf   12.5s] objects: {'actors': 284, 'bound': 209, 'transform_keys': 0, 'visibility_keys': 418, 'material_keys': 0, 'material_tracks_failed': 0}
+[lpbf   12.5s] camera: 983 keys, 1 shots
+[lpbf   12.6s] light: backdrop, sky light, sun, lens
+[lpbf   25.8s] saved
+[lpbf   25.8s] job video1_kit_00000_00308: frames 0..307, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf   25.9s] render queue: {'asset': '/Game/Lpbf/video1_kit/Q_video1_kit.Q_video1_kit', 'manifest': 'MovieRenderPipeline/Q_video1_kit.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video1_kit'}
+[lpbf   26.0s] saved
+[lpbf   26.0s] result: ok=True stage=done, 0 fallbacks, 26 s
+--- build_video1_module.log
+[lpbf    3.1s] objects: {'actors': 65, 'bound': 65, 'transform_keys': 3795, 'visibility_keys': 151, 'material_keys': 475, 'material_tracks_failed': 0}
+[lpbf    3.1s] camera: 917 keys, 20 shots
+[lpbf    3.2s] light: backdrop, sky light, sun, lens
+[lpbf    6.2s] saved
+[lpbf    6.2s] job video1_module_00000_00611: frames 0..610, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf    6.3s] render queue: {'asset': '/Game/Lpbf/video1_module/Q_video1_module.Q_video1_module', 'manifest': 'MovieRenderPipeline/Q_video1_module.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video1_module'}
+[lpbf    6.5s] saved
+[lpbf    6.5s] result: ok=True stage=done, 0 fallbacks, 6 s
+--- build_video1_parts.log
+[lpbf   11.0s] objects: {'actors': 377, 'bound': 377, 'transform_keys': 1096, 'visibility_keys': 1063, 'material_keys': 704, 'material_tracks_failed': 0}
+[lpbf   11.0s] camera: 142 keys, 3 shots
+[lpbf   11.1s] light: backdrop, sky light, sun, lens
+[lpbf   25.8s] saved
+[lpbf   25.9s] job video1_parts_00000_00202: frames 0..201, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf   26.0s] render queue: {'asset': '/Game/Lpbf/video1_parts/Q_video1_parts.Q_video1_parts', 'manifest': 'MovieRenderPipeline/Q_video1_parts.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video1_parts'}
+[lpbf   26.1s] saved
+[lpbf   26.1s] result: ok=True stage=done, 0 fallbacks, 26 s
+--- build_video1_process.log
+[lpbf   10.6s] objects: {'actors': 366, 'bound': 366, 'transform_keys': 16788, 'visibility_keys': 841, 'material_keys': 3548, 'material_tracks_failed': 0}
+[lpbf   10.7s] camera: 2516 keys, 41 shots
+[lpbf   10.7s] light: backdrop, sky light, sun, lens
+[lpbf   22.3s] saved
+[lpbf   22.4s] job video1_process_00000_01165: frames 0..1164, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf   22.5s] render queue: {'asset': '/Game/Lpbf/video1_process/Q_video1_process.Q_video1_process', 'manifest': 'MovieRenderPipeline/Q_video1_process.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video1_process'}
+[lpbf   22.7s] saved
+[lpbf   22.7s] result: ok=True stage=done, 0 fallbacks, 23 s
+--- build_video1_tray.log
+[lpbf   10.4s] objects: {'actors': 330, 'bound': 102, 'transform_keys': 3508, 'visibility_keys': 242, 'material_keys': 1175, 'material_tracks_failed': 0}
+[lpbf   10.4s] camera: 1598 keys, 8 shots
+[lpbf   10.5s] light: backdrop, sky light, sun, lens
+[lpbf   26.0s] saved
+[lpbf   26.1s] job video1_tray_00000_00645: frames 0..644, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf   26.2s] render queue: {'asset': '/Game/Lpbf/video1_tray/Q_video1_tray.Q_video1_tray', 'manifest': 'MovieRenderPipeline/Q_video1_tray.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video1_tray'}
+[lpbf   26.4s] saved
+[lpbf   26.4s] result: ok=True stage=done, 0 fallbacks, 26 s
+--- build_video2_install.log
+[lpbf  103.3s] master material /Game/Lpbf/Shared/M_LpbfBackdrop
+[lpbf  103.5s] light: backdrop, sky light, sun, lens
+[lpbf  103.5s] fill light: 16 keys, up to 2.50 lux, frames 2410..3224
+[lpbf  186.8s] saved
+[lpbf  186.9s] job video2_install_00000_03551: frames 0..3550, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf  187.1s] render queue: {'asset': '/Game/Lpbf/video2_install/Q_video2_install.Q_video2_install', 'manifest': 'MovieRenderPipeline/Q_video2_install.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video2_install'}
+[lpbf  187.6s] saved
+[lpbf  187.6s] result: ok=True stage=done, 0 fallbacks, 188 s
+--- build_video3_robots.log
+[lpbf   53.5s] objects: {'actors': 895, 'bound': 280, 'transform_keys': 553881, 'visibility_keys': 550, 'material_keys': 820, 'material_tracks_failed': 0}
+[lpbf   53.6s] camera: 3903 keys, 10 shots
+[lpbf   53.7s] light: backdrop, sky light, sun, lens
+[lpbf   95.5s] saved
+[lpbf   95.5s] job video3_robots_00000_02941: frames 0..2940, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf   95.6s] render queue: {'asset': '/Game/Lpbf/video3_robots/Q_video3_robots.Q_video3_robots', 'manifest': 'MovieRenderPipeline/Q_video3_robots.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video3_robots'}
+[lpbf   96.0s] saved
+[lpbf   96.0s] result: ok=True stage=done, 0 fallbacks, 96 s
+--- build_video4a_powder.log
+[lpbf  162.7s] camera: 12731 keys, 3 shots
+[lpbf  165.6s] master material /Game/Lpbf/Shared/M_LpbfBackdrop
+[lpbf  165.7s] light: backdrop, sky light, sun, lens
+[lpbf  292.6s] saved
+[lpbf  292.6s] job video4a_powder_00000_13308: frames 0..13307, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf  292.7s] render queue: {'asset': '/Game/Lpbf/video4a_powder/Q_video4a_powder.Q_video4a_powder', 'manifest': 'MovieRenderPipeline/Q_video4a_powder.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video4a_powder'}
+[lpbf  293.4s] saved
+[lpbf  293.4s] result: ok=True stage=done, 0 fallbacks, 293 s
+--- build_video4b_print.log
+[lpbf   79.5s] camera: 11055 keys, 7 shots
+[lpbf   79.6s] light: backdrop, sky light, sun, lens
+[lpbf   79.6s] fill light: 80 keys, up to 2.50 lux, frames 1824..5072
+[lpbf  130.9s] saved
+[lpbf  130.9s] job video4b_print_00000_06441: frames 0..6440, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf  131.0s] render queue: {'asset': '/Game/Lpbf/video4b_print/Q_video4b_print.Q_video4b_print', 'manifest': 'MovieRenderPipeline/Q_video4b_print.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video4b_print'}
+[lpbf  131.5s] saved
+[lpbf  131.5s] result: ok=True stage=done, 0 fallbacks, 132 s
+--- ue_render_video1_chamber.log (7210 lines)
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-03.50.19:485][971]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.09-03.50.19:549][971]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:04:50.186
+[2026.12.09-03.50.19:550][971]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:04:52.037.
+--- ue_render_video1_intro.log (4293 lines)
+[2026.12.09-03.30.26:482][455]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-03.30.26:482][455]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.09-03.30.26:482][455]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.09-03.30.26:482][455]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-03.30.26:482][455]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-03.30.26:482][455]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.09-03.30.26:483][455]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:00:17.498
+[2026.12.09-03.30.26:483][455]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:00:18.419.
+--- ue_render_video1_kit.log (5067 lines)
+[2026.12.09-03.38.49:684][610]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-03.38.49:684][610]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.09-03.38.49:684][610]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.09-03.38.49:684][610]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-03.38.49:684][610]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-03.38.49:684][610]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.09-03.38.49:687][610]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:02:25.431
+[2026.12.09-03.38.49:688][610]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:02:26.420.
+--- ue_render_video1_module.log (6101 lines)
+[2026.12.09-04.09.28:382][ 77]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-04.09.28:382][ 77]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.09-04.09.28:382][ 77]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.09-04.09.28:382][ 77]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-04.09.28:382][ 77]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-04.09.28:382][ 77]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.09-04.09.28:411][ 77]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:04:27.857
+[2026.12.09-04.09.28:412][ 77]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:04:28.224.
+--- ue_render_video1_parts.log (4761 lines)
+[2026.12.09-03.58.41:357][513]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-03.58.41:357][513]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.09-03.58.41:357][513]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.09-03.58.41:357][513]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-03.58.41:357][513]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-03.58.41:357][513]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.09-03.58.41:371][513]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:01:23.524
+[2026.12.09-03.58.41:372][513]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:01:24.486.
+--- ue_render_video1_process.log (9317 lines)
+[2026.12.09-04.18.46:247][864]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-04.18.46:247][864]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.09-04.18.46:247][864]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.09-04.18.46:247][864]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-04.18.46:247][864]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-04.18.46:247][864]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.09-04.18.46:571][864]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:02:38.028
+[2026.12.09-04.18.46:572][864]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:02:38.947.
+--- ue_render_video1_tray.log (6660 lines)
+[2026.12.09-04.26.53:993][ 62]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-04.26.53:993][ 62]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.09-04.26.53:993][ 62]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.09-04.26.53:993][ 62]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-04.26.53:993][ 62]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-04.26.53:993][ 62]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.09-04.26.54:011][ 62]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:01:14.352
+[2026.12.09-04.26.54:011][ 62]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:01:15.408.
+--- ue_render_video2_install.log (20282 lines)
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.06-06.09.49:473][131]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:07:38.240
+[2026.12.06-06.09.49:476][131]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:07:44.649.
+--- ue_render_video3_robots.log (17030 lines)
+[2026.12.09-05.08.01:444][376]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-05.08.01:444][376]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.09-05.08.01:444][376]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.09-05.08.01:444][376]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-05.08.01:444][376]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-05.08.01:444][376]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.09-05.08.01:488][376]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:05:39.057
+[2026.12.09-05.08.01:492][376]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:05:41.809.
+--- ue_render_video4a_powder.log (61037 lines)
+[2026.12.09-04.13.56:390][625]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-04.13.56:390][625]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.09-04.13.56:390][625]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.09-04.13.56:390][625]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-04.13.56:390][625]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-04.13.56:390][625]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.09-04.13.56:449][625]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:39:04.333
+[2026.12.09-04.13.56:461][625]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:39:10.784.
+--- ue_render_video4b_print.log (31666 lines)
+[2026.12.09-04.48.53:574][798]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.09-04.48.53:574][798]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.09-04.48.53:574][798]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.09-04.48.53:574][798]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-04.48.53:574][798]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.09-04.48.53:575][798]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.09-04.48.53:652][798]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:13:03.784
+[2026.12.09-04.48.53:658][798]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:13:07.698.
+--- ue_build_video1_chamber.log (20208 lines)
+[2026.12.09-03.42.43:564][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(5) (No existing shot found in the job).
+[2026.12.09-03.42.43:564][  2]LogMovieRenderPipeline: Registering range: [340000,364800) (InnerName: ShotCamera OuterName: no shot(5))
+[2026.12.09-03.42.43:564][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(6) (No existing shot found in the job).
+[2026.12.09-03.42.43:564][  2]LogMovieRenderPipeline: Registering range: [364800,374400) (InnerName: ShotCamera OuterName: no shot(6))
+[2026.12.09-03.42.43:564][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(7) (No existing shot found in the job).
+[2026.12.09-03.42.43:564][  2]LogMovieRenderPipeline: Registering range: [374400,510400) (InnerName: ShotCamera OuterName: no shot(7))
+[2026.12.09-03.42.43:564][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(8) (No existing shot found in the job).
+[2026.12.09-03.42.43:564][  2]LogMovieRenderPipeline: Registering range: [510400,528800) (InnerName: ShotCamera OuterName: no shot(8))
+--- ue_build_video1_intro.log (11811 lines)
+[2026.12.09-03.25.15:024][  0]LogDerivedDataCache: Display: ZenLocal: Unable to reach ZenServer HTTP service at localhost with namespace ue.ddc. ErrorCode: Connect, Error: , Status: 0, Response: .
+[2026.12.09-03.27.25:274][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot (No existing shot found in the job).
+[2026.12.09-03.27.25:274][  2]LogMovieRenderPipeline: Registering range: [0,96000) (InnerName: ShotCamera OuterName: no shot)
+--- ue_build_video1_kit.log (12537 lines)
+[2026.12.09-03.32.32:217][  0]LogDerivedDataCache: Display: ZenLocal: Unable to reach ZenServer HTTP service at localhost with namespace ue.ddc. ErrorCode: Connect, Error: , Status: 0, Response: .
+[2026.12.09-03.33.47:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot (No existing shot found in the job).
+[2026.12.09-03.33.47:991][  2]LogMovieRenderPipeline: Registering range: [0,246400) (InnerName: ShotCamera OuterName: no shot)
+--- ue_build_video1_module.log (4694 lines)
+[2026.12.09-04.02.09:768][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(17) (No existing shot found in the job).
+[2026.12.09-04.02.09:768][  2]LogMovieRenderPipeline: Registering range: [371200,390400) (InnerName: ShotCamera OuterName: no shot(17))
+[2026.12.09-04.02.09:768][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.09-04.02.09:768][  2]LogMovieRenderPipeline: Registering range: [390400,402400) (InnerName: ShotCamera OuterName: no shot(18))
+[2026.12.09-04.02.09:768][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(19) (No existing shot found in the job).
+[2026.12.09-04.02.09:768][  2]LogMovieRenderPipeline: Registering range: [402400,421600) (InnerName: ShotCamera OuterName: no shot(19))
+[2026.12.09-04.02.09:768][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(20) (No existing shot found in the job).
+[2026.12.09-04.02.09:768][  2]LogMovieRenderPipeline: Registering range: [421600,488800) (InnerName: ShotCamera OuterName: no shot(20))
+--- ue_build_video1_parts.log (11911 lines)
+[2026.12.09-03.53.01:503][  0]LogDerivedDataCache: Display: ZenLocal: Unable to reach ZenServer HTTP service at localhost with namespace ue.ddc. ErrorCode: Connect, Error: , Status: 0, Response: .
+[2026.12.09-03.54.25:213][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(1) (No existing shot found in the job).
+[2026.12.09-03.54.25:213][  2]LogMovieRenderPipeline: Registering range: [0,86400) (InnerName: ShotCamera OuterName: no shot(1))
+[2026.12.09-03.54.25:213][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(2) (No existing shot found in the job).
+[2026.12.09-03.54.25:213][  2]LogMovieRenderPipeline: Registering range: [86400,133600) (InnerName: ShotCamera OuterName: no shot(2))
+[2026.12.09-03.54.25:213][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.54.25:213][  2]LogMovieRenderPipeline: Registering range: [133600,161600) (InnerName: ShotCamera OuterName: no shot(3))
+--- ue_build_video1_process.log (9251 lines)
+[2026.12.09-04.13.26:411][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(38) (No existing shot found in the job).
+[2026.12.09-04.13.26:411][  2]LogMovieRenderPipeline: Registering range: [814400,840000) (InnerName: ShotCamera OuterName: no shot(38))
+[2026.12.09-04.13.26:411][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(39) (No existing shot found in the job).
+[2026.12.09-04.13.26:411][  2]LogMovieRenderPipeline: Registering range: [840000,871200) (InnerName: ShotCamera OuterName: no shot(39))
+[2026.12.09-04.13.26:411][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(40) (No existing shot found in the job).
+[2026.12.09-04.13.26:411][  2]LogMovieRenderPipeline: Registering range: [871200,893600) (InnerName: ShotCamera OuterName: no shot(40))
+[2026.12.09-04.13.26:411][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(41) (No existing shot found in the job).
+[2026.12.09-04.13.26:411][  2]LogMovieRenderPipeline: Registering range: [893600,932000) (InnerName: ShotCamera OuterName: no shot(41))
+--- ue_build_video1_tray.log (7613 lines)
+[2026.12.09-04.22.58:817][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(5) (No existing shot found in the job).
+[2026.12.09-04.22.58:817][  2]LogMovieRenderPipeline: Registering range: [116800,166400) (InnerName: ShotCamera OuterName: no shot(5))
+[2026.12.09-04.22.58:817][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(6) (No existing shot found in the job).
+[2026.12.09-04.22.58:817][  2]LogMovieRenderPipeline: Registering range: [166400,194400) (InnerName: ShotCamera OuterName: no shot(6))
+[2026.12.09-04.22.58:817][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(7) (No existing shot found in the job).
+[2026.12.09-04.22.58:817][  2]LogMovieRenderPipeline: Registering range: [194400,218400) (InnerName: ShotCamera OuterName: no shot(7))
+[2026.12.09-04.22.58:817][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(8) (No existing shot found in the job).
+[2026.12.09-04.22.58:817][  2]LogMovieRenderPipeline: Registering range: [218400,516000) (InnerName: ShotCamera OuterName: no shot(8))
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(15) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [1762400,1928000) (InnerName: ShotCamera OuterName: no shot(15))
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(16) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [1928000,2580000) (InnerName: ShotCamera OuterName: no shot(16))
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(17) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2580000,2686400) (InnerName: ShotCamera OuterName: no shot(17))
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+--- ue_build_video3_robots.log (20486 lines)
+[2026.12.09-04.59.44:102][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(7) (No existing shot found in the job).
+[2026.12.09-04.59.44:102][  2]LogMovieRenderPipeline: Registering range: [1506400,1724000) (InnerName: ShotCamera OuterName: no shot(7))
+[2026.12.09-04.59.44:102][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(8) (No existing shot found in the job).
+[2026.12.09-04.59.44:102][  2]LogMovieRenderPipeline: Registering range: [1724000,1877600) (InnerName: ShotCamera OuterName: no shot(8))
+[2026.12.09-04.59.44:102][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(9) (No existing shot found in the job).
+[2026.12.09-04.59.44:102][  2]LogMovieRenderPipeline: Registering range: [1877600,2087200) (InnerName: ShotCamera OuterName: no shot(9))
+[2026.12.09-04.59.44:102][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(10) (No existing shot found in the job).
+[2026.12.09-04.59.44:102][  2]LogMovieRenderPipeline: Registering range: [2087200,2352800) (InnerName: ShotCamera OuterName: no shot(10))
+--- ue_build_video4a_powder.log (55013 lines)
+[2026.12.09-03.24.44:781][  0]LogDerivedDataCache: Display: ZenLocal: Unable to reach ZenServer HTTP service at localhost with namespace ue.ddc. ErrorCode: Connect, Error: , Status: 0, Response: .
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(1) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [0,112800) (InnerName: ShotCamera OuterName: no shot(1))
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(2) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [112800,203200) (InnerName: ShotCamera OuterName: no shot(2))
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+--- ue_build_video4b_print.log (36758 lines)
+[2026.12.09-04.32.59:497][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(4) (No existing shot found in the job).
+[2026.12.09-04.32.59:497][  2]LogMovieRenderPipeline: Registering range: [4824800,4860800) (InnerName: ShotCamera OuterName: no shot(4))
+[2026.12.09-04.32.59:497][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(5) (No existing shot found in the job).
+[2026.12.09-04.32.59:497][  2]LogMovieRenderPipeline: Registering range: [4860800,4947200) (InnerName: ShotCamera OuterName: no shot(5))
+[2026.12.09-04.32.59:497][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(6) (No existing shot found in the job).
+[2026.12.09-04.32.59:497][  2]LogMovieRenderPipeline: Registering range: [4947200,5080800) (InnerName: ShotCamera OuterName: no shot(6))
+[2026.12.09-04.32.59:497][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(7) (No existing shot found in the job).
+[2026.12.09-04.32.59:497][  2]LogMovieRenderPipeline: Registering range: [5080800,5152800) (InnerName: ShotCamera OuterName: no shot(7))
+frames video1_chamber: 661
+frames video1_intro: 120
+frames video1_kit: 308
+frames video1_module: 611
+frames video1_parts: 202
+frames video1_process: 1165
+frames video1_tray: 645
+frames video2_install: 3551
+frames video3_robots: 2941
+frames video4a_powder: 13308
+frames video4b_print: 6441
+out video1_build.mp4 49.5 MB
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video1_tray.mp4 11.0 MB
+out video2_install.mp4 50.6 MB
+out video3_robots.mp4 42.3 MB
+out video4a_powder.mp4 241.8 MB
+out video4b_print.mp4 146.1 MB
+gpu 0 %, 0 MiB
+disk 1833G free; load 4.13 6.22 8.30
+total 568163
+drwxrwxr-x 2 <user> <user>      4096 Dec  8 22:11 .
+drwxrwxr-x 2 <user> <user>      4096 Dec  8 20:23 ..
+-rw-rw-r-- 1 <user> <user>      1192 Dec  8 20:42 build_result_video1_chamber.json
+-rw-rw-r-- 1 <user> <user>      1172 Dec  8 20:27 build_result_video1_intro.json
+-rw-rw-r-- 1 <user> <user>      1164 Dec  8 20:33 build_result_video1_kit.json
+-rw-rw-r-- 1 <user> <user>      1234 Dec  8 21:02 build_result_video1_module.json
+-rw-rw-r-- 1 <user> <user>      1232 Dec  8 20:54 build_result_video1_parts.json
+-rw-rw-r-- 1 <user> <user>      1247 Dec  8 21:13 build_result_video1_process.json
+-rw-rw-r-- 1 <user> <user>      1227 Dec  8 21:23 build_result_video1_tray.json
+-rw-rw-r-- 1 <user> <user>      1312 Dec  5 22:58 build_result_video2_install.json
+-rw-rw-r-- 1 <user> <user>      1242 Dec  8 21:59 build_result_video3_robots.json
+-rw-rw-r-- 1 <user> <user>      1256 Dec  8 20:32 build_result_video4a_powder.json
+-rw-rw-r-- 1 <user> <user>      1309 Dec  8 21:33 build_result_video4b_print.json
+-rw-rw-r-- 1 <user> <user>      1471 Dec  8 20:42 build_video1_chamber.log
+-rw-rw-r-- 1 <user> <user>      1439 Dec  8 20:27 build_video1_intro.log
+-rw-rw-r-- 1 <user> <user>      1419 Dec  8 20:33 build_video1_kit.log
+-rw-rw-r-- 1 <user> <user>      1520 Dec  8 21:02 build_video1_module.log
+-rw-rw-r-- 1 <user> <user>      1513 Dec  8 20:54 build_video1_parts.log
+-rw-rw-r-- 1 <user> <user>      1542 Dec  8 21:13 build_video1_process.log
+-rw-rw-r-- 1 <user> <user>      1502 Dec  8 21:23 build_video1_tray.log
+-rw-rw-r-- 1 <user> <user>      1805 Dec  5 22:58 build_video2_install.log
+-rw-rw-r-- 1 <user> <user>      1532 Dec  8 21:59 build_video3_robots.log
+-rw-rw-r-- 1 <user> <user>      1868 Dec  8 20:32 build_video4a_powder.log
+-rw-rw-r-- 1 <user> <user>      1651 Dec  8 21:33 build_video4b_print.log
+-rw-rw-r-- 1 <user> <user>     28919 Dec  8 22:11 status.txt
+-rw-rw-r-- 1 <user> <user>      1553 Dec  8 22:10 timing.tsv
+-rw-rw-r-- 1 <user> <user>      7972 Dec  8 20:50 ue_render_video1_chamber_notes.txt
+-rw-rw-r-- 1 <user> <user>      5909 Dec  8 20:30 ue_render_video1_intro_notes.txt
+-rw-rw-r-- 1 <user> <user>      5904 Dec  8 20:38 ue_render_video1_kit_notes.txt
+-rw-rw-r-- 1 <user> <user>      8071 Dec  8 21:09 ue_render_video1_module_notes.txt
+-rw-rw-r-- 1 <user> <user>      8007 Dec  8 20:58 ue_render_video1_parts_notes.txt
+-rw-rw-r-- 1 <user> <user>      8104 Dec  8 21:18 ue_render_video1_process_notes.txt
+-rw-rw-r-- 1 <user> <user>      7972 Dec  8 21:26 ue_render_video1_tray_notes.txt
+-rw-rw-r-- 1 <user> <user>      8104 Dec  5 23:10 ue_render_video2_install_notes.txt
+-rw-rw-r-- 1 <user> <user>      8054 Dec  8 22:08 ue_render_video3_robots_notes.txt
+-rw-rw-r-- 1 <user> <user>      8021 Dec  8 21:14 ue_render_video4a_powder_notes.txt
+-rw-rw-r-- 1 <user> <user>      7976 Dec  8 21:49 ue_render_video4b_print_notes.txt
+-rw-rw-r-- 1 <user> <user>  49535936 Dec  8 21:27 video1_build.mp4
+-rw-rw-r-- 1 <user> <user>   7557063 Dec  8 20:51 video1_chamber.mp4
+-rw-rw-r-- 1 <user> <user>     63456 Dec  8 20:50 video1_chamber.txt
+-rw-rw-r-- 1 <user> <user>   1382808 Dec  8 20:30 video1_intro.mp4
+-rw-rw-r-- 1 <user> <user>     11280 Dec  8 20:30 video1_intro.txt
+-rw-rw-r-- 1 <user> <user>   5940874 Dec  8 20:39 video1_kit.mp4
+-rw-rw-r-- 1 <user> <user>     28336 Dec  8 20:38 video1_kit.txt
+-rw-rw-r-- 1 <user> <user>   3470330 Dec  8 21:09 video1_module.mp4
+-rw-rw-r-- 1 <user> <user>     58045 Dec  8 21:09 video1_module.txt
+-rw-rw-r-- 1 <user> <user>   1520328 Dec  8 20:59 video1_parts.mp4
+-rw-rw-r-- 1 <user> <user>     18988 Dec  8 20:58 video1_parts.txt
+-rw-rw-r-- 1 <user> <user>  17517214 Dec  8 21:19 video1_process.mp4
+-rw-rw-r-- 1 <user> <user>    111840 Dec  8 21:18 video1_process.txt
+-rw-rw-r-- 1 <user> <user>  11049223 Dec  8 21:27 video1_tray.mp4
+-rw-rw-r-- 1 <user> <user>     59985 Dec  8 21:26 video1_tray.txt
+-rw-rw-r-- 1 <user> <user>  50592463 Dec  5 23:14 video2_install.mp4
+-rw-rw-r-- 1 <user> <user>    340896 Dec  5 23:12 video2_install.txt
+-rw-rw-r-- 1 <user> <user>  42344577 Dec  8 22:10 video3_robots.mp4
+-rw-rw-r-- 1 <user> <user>    279395 Dec  8 22:08 video3_robots.txt
+-rw-rw-r-- 1 <user> <user> 241786579 Dec  8 21:26 video4a_powder.mp4
+-rw-rw-r-- 1 <user> <user>   1277568 Dec  8 21:14 video4a_powder.txt
+-rw-rw-r-- 1 <user> <user> 146080588 Dec  8 21:55 video4b_print.mp4
+-rw-rw-r-- 1 <user> <user>    611895 Dec  8 21:49 video4b_print.txt
+job 16207489 done at 05:15:24 UTC

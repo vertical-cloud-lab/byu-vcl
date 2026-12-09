@@ -1,0 +1,300 @@
+[2026.12.09-04.33.00:451][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0092 Validating asset
+[2026.12.09-04.33.00:451][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0093 Validating asset
+[2026.12.09-04.33.00:451][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0094 Validating asset
+[2026.12.09-04.33.00:451][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0095 Validating asset
+[2026.12.09-04.33.00:451][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0096 Validating asset
+[2026.12.09-04.33.00:451][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0097 Validating asset
+[2026.12.09-04.33.00:451][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0098 Validating asset
+[2026.12.09-04.33.00:451][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0099 Validating asset
+[2026.12.09-04.33.00:451][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0100 Validating asset
+[2026.12.09-04.33.00:451][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0101 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0102 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0103 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0104 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0105 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0106 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0107 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0108 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0109 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0110 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0111 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0112 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0113 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0114 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0115 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0116 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0117 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0118 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0119 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0120 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0121 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0122 Validating asset
+[2026.12.09-04.33.00:452][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0123 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0124 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0125 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0126 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0127 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0128 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0129 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0130 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0131 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0132 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0133 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0134 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0135 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0136 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0137 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0138 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0139 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0140 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0141 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0142 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0143 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0144 Validating asset
+[2026.12.09-04.33.00:453][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0145 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0146 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0147 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0148 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0149 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0150 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0151 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0152 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0153 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0154 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0155 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0156 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0157 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0158 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0159 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0160 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0161 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0162 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0163 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0164 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0165 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0166 Validating asset
+[2026.12.09-04.33.00:454][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0167 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0168 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0169 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0170 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0171 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0172 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0173 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0174 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0175 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0176 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0177 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0178 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0179 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0180 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0181 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0182 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0183 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0184 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0185 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0186 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0187 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0188 Validating asset
+[2026.12.09-04.33.00:455][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0189 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0190 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0191 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0192 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0193 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0194 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0195 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0196 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0197 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0198 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0199 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0200 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0201 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0202 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0203 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0204 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0205 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0206 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0207 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0208 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0209 Validating asset
+[2026.12.09-04.33.00:456][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0210 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0211 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0212 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0213 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0214 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0215 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0216 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0217 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0218 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0219 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0220 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0221 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0222 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0223 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0224 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0225 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0226 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0227 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0228 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0229 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0230 Validating asset
+[2026.12.09-04.33.00:457][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0231 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0232 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0233 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0234 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0235 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0236 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0237 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0238 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0239 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0240 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0241 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0242 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0243 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0244 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0245 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0246 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0247 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0248 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0249 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0250 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0251 Validating asset
+[2026.12.09-04.33.00:458][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0252 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0253 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0254 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0255 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0256 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0257 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0258 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0259 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0260 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0261 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0262 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0263 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0264 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0265 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0266 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0267 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0268 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0269 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0270 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0271 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_0272 Validating asset
+[2026.12.09-04.33.00:459][  3]AssetCheck: /Game/Lpbf/video4b_print/Mats/MI_Backdrop Validating asset
+[2026.12.09-04.33.00:460][  3]AssetCheck: /Game/Lpbf/video4b_print/Q_video4b_print Validating asset
+[2026.12.09-04.33.00:460][  3]LogContentValidation: Validated asset counts for 9 validators:
+[2026.12.09-04.33.00:460][  3]LogContentValidation:   /Script/DataValidation.DirtyFilesChangelistValidator : 0
+[2026.12.09-04.33.00:460][  3]LogContentValidation:   /Script/DataValidation.EditorValidator_ActionUtility : 0
+[2026.12.09-04.33.00:460][  3]LogContentValidation:   /Script/DataValidation.EditorValidator_Localization : 1291
+[2026.12.09-04.33.00:460][  3]LogContentValidation:   /Script/DataValidation.EditorValidator_Material : 0
+[2026.12.09-04.33.00:460][  3]LogContentValidation:   /Script/DataValidation.PackageFileValidator : 0
+[2026.12.09-04.33.00:460][  3]LogContentValidation:   /Script/DataValidation.WorldPartitionChangelistValidator : 0
+[2026.12.09-04.33.00:460][  3]LogContentValidation:   /Script/InputBlueprintNodes.EnhancedInputUserWidgetValidator : 0
+[2026.12.09-04.33.00:460][  3]LogContentValidation:   /Script/MutableValidation.AssetValidator_CustomizableObjects : 0
+[2026.12.09-04.33.00:460][  3]LogContentValidation:   /Script/MutableValidation.AssetValidator_ReferencedCustomizableObjects : 0
+[2026.12.09-04.33.00:826][  3]Cmd: QUIT_EDITOR
+[2026.12.09-04.33.00:826][  4]LogCore: Engine exit requested (reason: UUnrealEdEngine::CloseEditor())
+[2026.12.09-04.33.00:835][  4]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2026.12.09-04.33.00:847][  4]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
+[2026.12.09-04.33.00:847][  4]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
+[2026.12.09-04.33.00:869][  4]LogWorld: UWorld::CleanupWorld for L_video4b_print, bSessionEnded=true, bCleanupResources=true
+[2026.12.09-04.33.00:869][  4]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.09-04.33.00:870][  4]LogMovieScene: USequencerBakeSubsystem subsystem deinitialized.
+[2026.12.09-04.33.00:901][  4]LogTedsSettings: UTedsSettingsEditorSubsystem::Deinitialize
+[2026.12.09-04.33.00:918][  4]LogLevelSequenceEditor: LevelSequenceEditor subsystem deinitialized.
+[2026.12.09-04.33.00:922][  4]LogWorld: UWorld::CleanupWorld for World_0, bSessionEnded=true, bCleanupResources=true
+[2026.12.09-04.33.00:922][  4]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.09-04.33.00:923][  4]LogWorld: UWorld::CleanupWorld for World_1, bSessionEnded=true, bCleanupResources=true
+[2026.12.09-04.33.00:923][  4]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.09-04.33.00:924][  4]LogRuntimeTelemetry: Recording EnginePreExit events
+[2026.12.09-04.33.00:934][  4]LogAnalyticsSessionSummarySender: Sent summary session report for: AppId=UEEditor.Rocket.Release SessionId={01A25911-6341-7AFA-805C-70485129058C}
+[2026.12.09-04.33.00:968][  4]LogAnalytics: Display: [UEEditor.Rocket.Release] AnalyticsET::EndSession
+[2026.12.09-04.33.00:970][  4]LogSlate: Window 'Content Browser' being destroyed
+[2026.12.09-04.33.00:977][  4]LogSlate: Window 'Lpbf - Unreal Editor' being destroyed
+[2026.12.09-04.33.01:029][  4]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+[2026.12.09-04.33.01:029][  4]LogExit: Preparing to exit.
+[2026.12.09-04.33.01:287][  4]LogUObjectHash: Compacting FUObjectHashTables data took   0.83ms
+[2026.12.09-04.33.01:650][  4]LogDerivedDataCache: ~/.config/Epic/UnrealEngine/Common/DerivedDataCache: Maintenance finished in +00:01:07.514 and deleted 0 files with total size 0 MiB and 0 empty folders. Scanned 33127 files in 33483 folders with total size 295 MiB.
+[2026.12.09-04.33.02:480][  4]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.12.09-04.33.02:481][  4]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.09-04.33.02:485][  4]LogEditorDataStorage: Deinitializing
+[2026.12.09-04.33.02:486][  4]LogEditorDataStorage: De-initializing TEDS Compatibility.
+[2026.12.09-04.33.02:486][  4]LogEditorDataStorage: De-initialized TEDS Compatibility.
+[2026.12.09-04.33.02:486][  4]LogEditorDataStorage: De-initializing TEDS Core.
+[2026.12.09-04.33.02:486][  4]LogEditorDataStorage: Resetting TEDS Core.
+[2026.12.09-04.33.02:489][  4]LogEditorDataStorage: Reset TEDS Core.
+[2026.12.09-04.33.02:489][  4]LogEditorDataStorage: De-initialized TEDS Core.
+[2026.12.09-04.33.02:586][  4]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2026.12.09-04.33.02:721][  4]LogExit: Editor shut down
+[2026.12.09-04.33.02:737][  4]LogExit: Transaction tracking system shut down
+[2026.12.09-04.33.03:029][  4]LogEditorDataStorage: Destroyed TEDS Core.
+[2026.12.09-04.33.03:029][  4]LogEditorDataStorage: Destroyed TEDS Compatibility.
+[2026.12.09-04.33.03:038][  4]LogStall: Shutdown...
+[2026.12.09-04.33.03:038][  4]LogStall: Shutdown complete.
+[2026.12.09-04.33.03:043][  4]LogEditorDataStorage: Destroyed TEDS Core.
+[2026.12.09-04.33.03:043][  4]LogEditorDataStorage: Destroyed TEDS Compatibility.
+[2026.12.09-04.33.03:459][  4]LogExit: Object subsystem successfully closed.
+[2026.12.09-04.33.03:551][  4]LogShaderCompilers: Display: Exiting ShaderCompilingThread
+[2026.12.09-04.33.03:710][  4]LogHttp: Warning: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204
+[2026.12.09-04.33.03:943][  4]LogObjectProfiler: Shutdown
+[2026.12.09-04.33.03:943][  4]LogMemoryProfiler: Shutdown
+[2026.12.09-04.33.03:943][  4]LogNetworkingProfiler: Shutdown
+[2026.12.09-04.33.03:943][  4]LogLoadingProfiler: Shutdown
+[2026.12.09-04.33.03:943][  4]LogTimingProfiler: Shutdown
+[2026.12.09-04.33.03:943][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDGenericDebugDrawExtension] ...
+[2026.12.09-04.33.03:943][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDAccelerationStructuresExtension] ...
+[2026.12.09-04.33.03:943][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDCameraTracesExtension] ...
+[2026.12.09-04.33.03:943][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDParticleExtraDataExtension] ...
+[2026.12.09-04.33.03:943][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FPerformanceMetricsExtension] ...
+[2026.12.09-04.33.06:421][  4]LogChaosDD: Chaos Debug Draw Shutdown
+[2026.12.09-04.33.06:422][  4]RenderDocPlugin: plugin has been unloaded.
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: request failed, libcurl error: 7 (Could not connect to server)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 0 (Host datarouter.ol.epicgames.com:443 was resolved.)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 1 (IPv6: (none))
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 2 (IPv4: 50.17.176.46, 54.226.211.124, 35.171.224.110, 44.208.158.247, 100.26.105.101, 98.90.178.93, 54.221.208.76, 44.194.247.94)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 3 (  Trying 50.17.176.46:443...)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 4 (connect to 50.17.176.46 port 443 from 192.168.219.4 port 54812 failed: Network is unreachable)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 5 (  Trying 54.226.211.124:443...)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 6 (connect to 54.226.211.124 port 443 from 192.168.219.4 port 50988 failed: Network is unreachable)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 7 (  Trying 35.171.224.110:443...)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 8 (connect to 35.171.224.110 port 443 from 192.168.219.4 port 60002 failed: Network is unreachable)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 9 (  Trying 44.208.158.247:443...)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 10 (connect to 44.208.158.247 port 443 from 192.168.219.4 port 43798 failed: Network is unreachable)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 11 (  Trying 100.26.105.101:443...)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 12 (connect to 100.26.105.101 port 443 from 192.168.219.4 port 53326 failed: Network is unreachable)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 13 (  Trying 98.90.178.93:443...)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 14 (connect to 98.90.178.93 port 443 from 192.168.219.4 port 48764 failed: Network is unreachable)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 15 (  Trying 54.221.208.76:443...)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 16 (connect to 54.221.208.76 port 443 from 192.168.219.4 port 51022 failed: Network is unreachable)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 17 (  Trying 44.194.247.94:443...)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 18 (connect to 44.194.247.94 port 443 from 192.168.219.4 port 53726 failed: Network is unreachable)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 19 (Failed to connect to datarouter.ol.epicgames.com port 443 after 2093 ms: Could not connect to server)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00: libcurl info message cache 20 (closing connection #0)
+[2026.12.09-04.33.06:423][  4]LogHttp: Warning: 0x47754ce5b00 POST https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7B01A25911-6341-7AFA-805C-70485129058C%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.8.4-58902052%2B%2B%2BUE5%2BRelease-5.8&UserID=<loginid>&AppEnvironment=datacollector-binary&UploadTyp
+[2026.12.09-04.33.08:953][  4]LogEOSShared: Shutdown EOS_Shutdown Result=[EOS_Success]
+[2026.12.09-04.33.08:953][  4]LogNFORDenoise: NFORDenoise function shutting down
+[2026.12.09-04.33.08:972][  4]LogPakFile: Destroying PakPlatformFile
+[2026.12.09-04.33.09:691][  4]LogExit: Exiting.
+[2026.12.09-04.33.09:691][  4]LogInit: Tearing down SDL.
+Shutdown handler: cleanup.
+Opening shared memory
+Shared memory doesn't exist, checking legacy lock file
+Checking for a '/tmp/UnrealTraceServer.pid' lock file
+Forking process
+Opening shared memory
+Starting the store
+Reading settings from '~/UnrealEngine/UnrealTrace/Settings.ini'
+
+Unable to open settings file ~/UnrealEngine/UnrealTrace/Settings.ini.
+
+Store settings (~/UnrealEngine/UnrealTrace/Settings.ini):
+ - Store port: 1989
+ - Recorder port: 1981
+ - Thread count: 0
+ - Sponsored mode: 1
+ - Directory: '~/UnrealEngine/UnrealTrace/Store/001'
+Signalling parent 983875
+Terminating server, no sponsors or connections active.
+Listening cancelled, closing port...
+Listening cancelled, closing port...
+Received signal 15
+Daemon is exiting without errors.
