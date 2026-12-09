@@ -121,3 +121,17 @@ def test_cost_model_runs():
     s = C.arm("bofn3_saas", "conventional", 730, R6C.SAAS_MAX_H)  # BOFN's network and more: its nodes' NUTS chains
     assert s["think_h"] > C.arm("bofn3", "conventional", 730)["think_h"]
     assert any(v["uncapped"]["by"]["nuts"] > 0 for v in s["campaigns"].values())
+
+
+def test_nuts_fit_clears_jax_caches(monkeypatch):
+    """Each NUTS fit clears JAX's compile caches: each chain compiles anew, and JAX kept every program, about 220 MB
+    a chain, so a five-year SAASBO run would have outgrown any machine (round 6f). The draws are the same either way
+    (compiling is deterministic; checked on the runner, checks/r6f/README.md)."""
+    jax = pytest.importorskip("jax")
+    from twin.opt import saas6 as S
+    calls, real = [], jax.clear_caches
+    monkeypatch.setattr(jax, "clear_caches", lambda: (calls.append(1), real())[1])
+    X, y = _rows(12, d=4)
+    m = S.saas_model(X, (y - y.mean()) / y.std())
+    S.fit_nuts(m, seed=0, warmup=8, samples=8, thinning=4)
+    assert calls == [1]

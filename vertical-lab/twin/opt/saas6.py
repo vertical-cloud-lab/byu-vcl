@@ -382,6 +382,12 @@ def fit_nuts(model, seed: int = 0, warmup=None, samples=None, thinning=None, max
     model.load_mcmc_samples(mcmc_samples)
     model.eval()
     kept = int(next(iter(mcmc_samples.values())).shape[0])
+    del mcmc, nuts, raw, ex
+    # round 6f: JAX keeps every program it compiles, and each chain compiles anew (new data, a new model), about 220 MB
+    # a chain: a five-year SAASBO run's hundreds of chains would outgrow any machine. Compiling is deterministic, so
+    # clearing the caches changes no draw; it costs a few seconds of compiling a chain, which the laws already time
+    # (checks/r6f/README.md)
+    jax.clear_caches()
     wall, cpu = time.perf_counter() - t0, time.process_time() - c0
     diag.update(warmup=warmup, samples=samples, thinning=thinning, kept=kept, max_tree_depth=max_tree_depth,
                 dense_mass=True, progress_bar=False, seed=int(seed), compile_s=round(ct.s, 3),
