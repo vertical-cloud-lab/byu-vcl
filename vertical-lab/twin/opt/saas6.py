@@ -744,6 +744,34 @@ def bench(keys=("flaime_al", "onr_cu"), ns=BENCH_N, seed=0, source="runner", rep
     return rows
 
 
+def run(lab: str, policy: str, seed: int, days: int) -> dict:
+    """One round 6c run (the grid's options: ``bench6._cfg(..., r6c=True)``, generous stock) of ``policy``, its row
+    written to ``<out>/runs/<run id>.json.xz`` with when each campaign's results came back (``results_at``: the days,
+    in order, on which the GP-BO arms' GP gained a row). Returns a short summary."""
+    import lzma
+    from twin import bench6 as B6
+    plan = "parallel" if lab == "vertical" else "external"
+    cfg = B6._cfg(lab, plan, policy, "generous", seed, days=days, r6c=True)
+    rid = B6.run_id(cfg)
+    REC.ctx = dict(run_id=rid, lab=lab, plan=plan, seed=seed, days=days, source="campaign")
+    t0, c0 = time.time(), time.process_time()
+    out, tw = B6.simulate(cfg)
+    res = {}
+    for k, cr in out["campaigns"].items():
+        res[k] = sorted(round(d["t_h"] / 24.0, 3) for d in cr["demonstrated"])
+    out["results_at"] = res
+    out["saas_fits"] = {k: getattr(getattr(p, "node", None), "fits", None) for k, p in tw.policies.items()} \
+        if hasattr(tw, "policies") else None
+    d = out_dir() / "runs"
+    d.mkdir(parents=True, exist_ok=True)
+    with lzma.open(d / f"{rid}.json.xz", "wt") as fh:
+        json.dump(out, fh, default=_json)
+    return dict(run_id=rid, wall_s=round(time.time() - t0, 1), cpu_s=round(time.process_time() - c0, 1),
+                results={k: len(v) for k, v in res.items()}, gp=out["gp"],
+                at_year={k: [sum(1 for t in v if t <= 365.25 * y) for y in (1, 2, 3, 4, 5, 10) if y * 365.25 <= days + 1]
+                         for k, v in res.items()})
+
+
 # ------------------------------------------------------------------------------------------------- summaries
 def summary(rows=None) -> str:
     """The record as tables: the timing fits (by where they ran), then the arms' fits and acquisitions by n."""
@@ -807,6 +835,12 @@ def main(argv=None):
     b.add_argument("--cpus", default=None, help="CPU list to pin to before JAX loads, e.g. 0 or 0-3")
     b.add_argument("--device", choices=("cpu", "gpu"), default="cpu")
     b.add_argument("--x64", action="store_true", help="float64 in JAX (BoTorch's default is float32)")
+    r = sub.add_parser("run", help="one round 6c run of a policy, its row kept in out/twin6/saas/runs/")
+    r.add_argument("lab", choices=("vertical", "conventional"))
+    r.add_argument("policy")
+    r.add_argument("seed", type=int)
+    r.add_argument("days", type=int)
+    r.add_argument("--cpus", default=None)
     sub.add_parser("fold", help="merge the shards into timings.jsonl")
     sub.add_parser("summary", help="write timings.md")
     e = sub.add_parser("estimate", help="what a full SAASBO arm costs (cost.json, cost.md)")
@@ -824,6 +858,11 @@ def main(argv=None):
             sys.exit("no GPU for JAX: install jax[cuda12] (hpc/byu_rc/saas_orc.sh setup gpu)")
         bench(a.campaign, a.n, a.seed, a.source, a.reps, x64=a.x64 or None)
         print(f"rows in {REC.path}")
+    elif a.cmd == "run":
+        if a.cpus:
+            os.sched_setaffinity(0, {int(c) for c in a.cpus.split(",")})
+        os.environ.setdefault("JAX_PLATFORMS", "cpu")
+        print(json.dumps(run(a.lab, a.policy, a.seed, a.days)))
     elif a.cmd == "fold":
         print(json.dumps(fold()))
     elif a.cmd == "summary":
