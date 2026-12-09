@@ -10,7 +10,9 @@ against everything the lab's repos have used or considered. Its write-up is
 [`docs/mit-htmaa/inventory/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/dac6b5f/docs/mit-htmaa/inventory).
 Its gaps that matter here: no computer-controlled cutting, no 3D scanning yet (a Bambu Lab S1 arrives in January), one
 PCB designed and none made in-house, molding only as PDMS into printed caps, no CNC milling of the lab's own parts, and
-no oscilloscope. This note applies them to the vertical lab's automation.
+no oscilloscope. This note applies them to the vertical lab's automation. Its sibling for the desktop LPBF machine is
+[DAL#344](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/344), which shares the electronics and
+scanning questions.
 
 How #554's gaps land on the vertical lab:
 
@@ -76,7 +78,26 @@ and nobody has built it. *Snippet* means a figure came from a search result, not
 - **The grippers are bought, the fingers are ours.** Two Robotiq 2F-85s; `procurement/infrastructure.md` section 5
   asks Robotiq about "custom pads, ESD?" and "friction pads vs force". Item 5 below takes the pads.
 
-(Links from the issues and pull requests are being added: see the checklist on #555.)
+The record behind these, in the threads:
+
+- **Power by UPS, services by a disconnect in the bay.** Kardex told the lab it has no way to power a tray and offered a
+  quick connect ([#53, 2026-04-02](https://github.com/vertical-cloud-lab/byu-vcl/issues/53#issuecomment-4179678435)); Sterling: "using a UPS is very feasible"
+  ([04-03](https://github.com/vertical-cloud-lab/byu-vcl/issues/53#issuecomment-4184365004)). On PR #318 he asked for disconnects "only during transport, with an
+  automatic connect happening in the picking bay" ([11-03](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6613794646)), then "Assume UPS for
+  now" and dropped the retractable line ([11-04](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6638658450)). His "more real and
+  high-fidelity" (11-18) was answered in CAD, with questions left for Stäubli and Kardex
+  ([reply](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6991988622)); the vacuum pair answered his 11-20 ask
+  ([comment](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7046840630), [reply on the 14 mbar rating](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7047025219)).
+- **No bench test of anything on a tray has run.** PR #410 proposed timing a dock and putting an accelerometer on a
+  tray; both were "Still open" on 12-05 ([PR #410](https://github.com/vertical-cloud-lab/byu-vcl/pull/410#issuecomment-7442379674)). #407 found "No precedent:
+  nobody runs instruments inside a VLM" ([comment](https://github.com/vertical-cloud-lab/byu-vcl/issues/407#issuecomment-7212034341)). The only other bench test
+  proposed anywhere is PR [#353](https://github.com/vertical-cloud-lab/byu-vcl/pull/353)'s, with spare graphite, for the crucible's nut torques.
+- **The fingers.** "The 2F-85 can't load the cups as it is" ([11-04](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6622604608)); after
+  Sterling's "needs it's own tool/end effector" ([11-13](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6867635611)) the arm got specimen
+  fingers, caps over its own fingertips ([reply](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6867643108)). DAL PR #266 calls for "Stepped
+  fingertips" to reach into the LPBF machine ([comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7041099336)), and Sterling wants
+  "Custom end effector attachments, high-sensitivity force sensing (torque for example)" for the crucible work (the same
+  11-04 comment).
 
 ### What is missing
 
@@ -251,11 +272,28 @@ untested is the lab's fingers and pads, which item 5 takes.
   position without direct evidence dashed and marked "≈".
 - **A part scanner is coming.** A Bambu Lab S1 ($1,699) has been on an ME order since 2026-11-26
   ([byu-vcl#285](https://github.com/vertical-cloud-lab/byu-vcl/issues/285#issuecomment-7201652805)); Sterling expects
-  it in January ([#441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7277590163)).
+  it in January ([#441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7277590163)). It is a
+  pre-order that ships about December 21, with a blue laser rated "0.02 mm + 0.06 mm/m volumetric", and its software
+  needs a Windows PC with an Nvidia GPU of 6 GB or more; Sterling: "Approved"
+  ([11-28](https://github.com/vertical-cloud-lab/byu-vcl/issues/285#issuecomment-7237151711)).
+- **What photos of CB 154 gave.** The room is 25.78 × 31.38 ft inside, from the Facilities plan, which Gage's
+  tape-measured sketch matches ([#434](https://github.com/vertical-cloud-lab/byu-vcl/issues/434#issuecomment-7250146562), [#31](https://github.com/vertical-cloud-lab/byu-vcl/issues/31#issuecomment-3970009050)).
+  Sterling asked for a two-phone walk "to get a nice 3D reconstruction" (#441). It gave "still no single floor plan",
+  with the scale drifting about 4× along the walk ([11-30](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7288096655)); the lenses agree
+  to about 2%, but the stitched model "comes out 18–36% long and bent" ([12-01](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7299273592));
+  and after Sterling's "positioning of things is off", "The atomizer was 1.1 m too deep"
+  ([12-03](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7367133539)). "Two tape measurements would settle it"
+  ([12-01](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7301998314)).
+- **One clearance already waits on a measurement.** PR #441 draws a frame post in each strip doorway, leaving 0.77
+  and 0.75 m; "A unit with its extinguisher is 0.79 m across", and "If the real doorways are clear, PR 441's model
+  should lose the post" ([#444](https://github.com/vertical-cloud-lab/byu-vcl/issues/444#issuecomment-7279625191)).
+- **The candidate buildings:** "Nothing was checked with a landlord, broker, official or either university"
+  ([PR #489, 12-05](https://github.com/vertical-cloud-lab/byu-vcl/pull/489#issuecomment-7442656571)).
 
 ### What is missing
 
-Nothing in the vertical lab has been measured in a real room. The floor checks pass on a hall with no columns, a
+Nothing in the vertical lab has been measured in a real room, and no thread has considered phone LiDAR, a terrestrial
+scanner or the slab's flatness. The floor checks pass on a hall with no columns, a
 perfectly flat slab and a ceiling that is wherever it needs to be. For a lease, three things decide whether the design
 fits: columns and doors against the 30 mm MiR margins and the aisle, the lowest thing overhead (joists, sprinkler
 deflectors, lights, ducts) against 9,170 mm and the sprinkler rules, and the slab under the Shuttles and along the MiR
@@ -290,7 +328,59 @@ routes.
 
 ## 3. Instrument integration standards
 
-(The per-instrument table and what is already decided are being filled in.)
+### What is already decided
+
+- **Python, not ROS.** To the VLM dealers: "Ultimately, we just want to control the machine with Python … we can write
+  our own Python wrapper for it" ([#53, 2026-03-31](https://github.com/vertical-cloud-lab/byu-vcl/issues/53#issuecomment-4165082130)). Sterling, for the arms:
+  "we will probably end up using the python package directly rather than ROS or ROS2"
+  ([robot-arms#5](https://github.com/vertical-cloud-lab/robot-arms/issues/5#issuecomment-6089392760)).
+- **What the lab asks of every instrument** is written once, in
+  [`procurement/lab_answers.md`](../procurement/lab_answers.md), "Automation: what we need from an instrument",
+  ranked: (1) "Remote start and stop, and a status read-back, over Ethernet or RS-232 (an API, SDK, OPC UA, Modbus or a
+  documented command set), or at least digital I/O. A workflow scheduler drives everything"; (2) a sample position a
+  robot can reach; (3) doors and lids that open on command; (4) data export in an open format; (5) unattended
+  operation with readable error states and no pop-ups. Each vendor's section in `procurement/` records what it
+  publishes ("Interfaces:"), and most say "not published".
+- **One workaround is already in the design:** the Keyence VHX-7000's controller has no documented API or remote
+  desktop, so a PiKVM V4 Mini (HDMI capture and USB keyboard and mouse) sits on it ([`instruments_r7.md`](instruments_r7.md)),
+  after Sterling's "Probably has to be a windows x86 SBC" ([PR #318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6638658450)). The CubXL's
+  EZstat Pro has no clean API either: Remote Desktop, ActiveX, LabVIEW, or NI-DAQmx on x86
+  ([DAL#221](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/221#issuecomment-6644794557)).
+- **CubOS already speaks SiLA 2.** Upstream CubOS added an optional SiLA 2 server on 2026-10-20 (`33af837`), now in
+  the lab's fork ([`docs/sila.md`](https://github.com/vertical-cloud-lab/CubOS/blob/0f58bbe/docs/sila.md) at
+  `0f58bbe`): a status feature, an observable `ExecuteProtocol(ProtocolName, RunId)` with `CancelRun`, and run results
+  and artifacts, in front of CubOS's own HTTP API. Clients choose a preset; they can't send arbitrary motion. It is
+  "validated offline; physical validation is pending". The CubXL's Pi ran `496819c` (2026-09-14) on 11-26
+  ([PR #348](https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7184009601)), which predates it.
+- **The robots' interfaces are known:** the UR's RTDE, Modbus, Dashboard and ROS drivers, the MiR's REST API and I/O
+  module (`procurement/infrastructure.md` §4); the 2F-85 over Modbus RTU through the wrist (§5). The Kardex's host
+  interface is not published; the dealers in [#53](https://github.com/vertical-cloud-lab/byu-vcl/issues/53) said
+  software integration is possible (§1). Modula, the alternative, sells "OPC-UA Telemetry" (§2).
+- **The atomizer:** [DAL#151](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/151) asked AMAZEMET how a
+  PC talks to the rePowder ("Any API (REST, OPC UA, Modbus)? Does our unit have the Advanced Control Cabinet?").
+  Sterling, 2026-10-07, while AMAZEMET's answer on data export was awaited: "a camera positioned above the HMI is
+  probably the quickest way to get settings and readings into the run log". The Advanced Control Cabinet (an industrial
+  GPU and a high-speed PLC) was announced in November 2025 and the lab's manual is the 04/2023 revision, so "Assume our
+  unit is the pre-ACC generation and that the API does not apply to it" ([DAL#151](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/151#issuecomment-6353384327)).
+  The HMI has Ethernet, USB and serial; the ultrasonic generator 0-10 V outputs and RS-485 (Modbus RTU); the furnace's
+  controller RS-232 and Ethernet ([Sterling, 10-07](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/151#issuecomment-6353384452)). The capture plan's last
+  two steps wait for AMAZEMET's OK ([11-28](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/151#issuecomment-7237066318)). The lab computers it would hang off are
+  [#114](https://github.com/vertical-cloud-lab/byu-vcl/issues/114), [#122](https://github.com/vertical-cloud-lab/byu-vcl/issues/122)
+  and [#154](https://github.com/vertical-cloud-lab/byu-vcl/issues/154), all open.
+- **What the lab runs today:** MQTT on HiveMQ between the color sensor, the OT-2 and the Hugging Face Space
+  ([#194](https://github.com/vertical-cloud-lab/byu-vcl/pull/194)); the OT-2's HTTP API; the CubXL and the doser over
+  SSH from GitHub comments; the Bambu printers over LAN MQTT and FTPS, under the cloud lock CLAUDE.md describes.
+- **No scheduler has been chosen.** The digital twin (PR #427) schedules simulated stations; nothing drives a real
+  one. PR #377 has "The scheduler" drive the stack lights "directly over HTTP or Modbus/TCP"
+  ([comment](https://github.com/vertical-cloud-lab/byu-vcl/pull/377#issuecomment-7074809137)), and PR #474 names one too; neither says what it is.
+
+### What is missing
+
+A table of every instrument's interface, a decision on the layer they all plug into, and a driver or workaround for
+each one that has no published interface. The table below is the first; the next two sections are the second and what
+the lab's own devices should do.
+
+(The per-instrument table is being filled in.)
 
 ### The integration layer we recommend
 
@@ -342,12 +432,13 @@ tag's grant in `vertical-cloud-lab/tailscale-policy` by pull request.
 
 | Device | Today | What it should expose |
 |---|---|---|
-| **CubXL** (CubOS on its Pi) | CubOS listens on `127.0.0.1:8742`. A run is `cubos/tools/cubxl_run.py` over SSH: checks, gates (`validate_setup`, `run_protocol --mock`, `passive_shadow`), the run, post-run, and `summary.json`, with exit codes 0-3 | A SiLA 2 server on the Pi wrapping exactly that: `Start(gantry, deck, protocol)` as an observable command whose stages are its progress; exit code 2 (a check refused, nothing moved) and 1 (it ran and failed) as distinct errors; `summary.json` and the camera and plunger traces as results; `ReadyToLoad` from the gantry's park and the capper; and a safe `Abort` (feed hold, plunger stop), which CubOS needs anyway. Offer it upstream as a CubOS feature through the fork (CLAUDE.md, "Contributing to CubOS") |
+| **CubXL** (CubOS on its Pi) | CubOS listens on `127.0.0.1:8742`. A run is `cubos/tools/cubxl_run.py` over SSH: checks, gates (`validate_setup`, `run_protocol --mock`, `passive_shadow`), the run, post-run, and `summary.json`, with exit codes 0-3. CubOS's own SiLA 2 server exists upstream but isn't on the Pi | **Install CubOS's SiLA 2 server; don't write one.** It already has the contract's shape: status, an observable run keyed by a run id that resumes rather than repeats, cancel, results. What the lab adds: update the Pi's CubOS; make `cubxl_run.py`'s gates the admission check for a hardware preset (exit code 2, a check refused and nothing moved, as its own error); a `ReadyToLoad` from the gantry's park and the capper, offered upstream through the fork (CLAUDE.md, "Contributing to CubOS"); and the operator-led physical validation `docs/sila.md` asks for. It listens on `127.0.0.1:50051`, so the scheduler reaches it over SSH |
 | **Powder doser** (Pico firmware, a Pi runner, an A&D balance on RS-232) | Claude doses from pull-request comments over SSH ([powder-doser#166](https://github.com/vertical-cloud-lab/powder-doser/pull/166)) | `Dose(powder, target_mg, tolerance_mg, vessel)` as an observable command with its phases (bulk, trickle, tap) and the mass trace as progress; `Tare`; `Balance` (stable, drift, last check weight); for the multi-doser, `SelectModule` and each module's powder level, which the orchestrator's resource manager tracks |
 | **Atomizer** (AMAZEMET rePowder; Weintek cMT2166X HMI) | A person presses the HMI's keys (DAL's SOP, steps 1-35). AMAZEMET's newer units have an "Advanced Control Cabinet" with a PLC and an API ([DAL#151](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/151)) | Read-only first: chamber pressure, temperatures, the generator's power, the lid's and door's locks, from AMAZEMET's interface if it allows one, else a camera on the HMI ("a camera positioned above the HMI is probably the quickest way", DAL#151) feeding `Status` and `ReadyToUnload` (atmosphere reached). `Start` only through AMAZEMET's API, with a person's acknowledgment, and the main isolator stays manual ([`atomizer_automation.md`](atomizer_automation.md)) |
 
 The three, with the OT-2 (whose HTTP API is documented), are the place to prove the contract: a scheduler running a
-small corrosion-and-dosing loop across them in CB 154, before any vertical-lab instrument is bought.
+small corrosion-and-dosing loop across them in CB 154, before any vertical-lab instrument is bought. CubOS's server is
+also the template for the doser's: the same three features, with `Dose` in place of `ExecuteProtocol`.
 
 ## 4. Custom electronics
 
