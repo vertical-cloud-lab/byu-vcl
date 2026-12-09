@@ -187,16 +187,18 @@ def test_grid():
     for name, cfgs in B6.EXPERIMENTS.items():
         for c in cfgs:
             groups.setdefault((name, B6.group_key(c)), []).append(c["seed"])
-    # 16 seeds for every arm; the decade run's 12 (round 6c, 2026-12-05: Sterling's "at least 12")
-    assert all(sorted(s) == list(range(B6.FLOOR if name.startswith("decade") else 16))
+    # 16 seeds for every arm; the decade run's 12 (round 6c, 2026-12-05: Sterling's "at least 12"), and the SAAS
+    # comparison's (issue 551: 12 seeds)
+    short = lambda name: name.startswith("decade") or name in B6.SAAS_EXPERIMENTS
+    assert all(sorted(s) == list(range(B6.FLOOR if short(name) else 16))
                for (name, _), s in groups.items())
     for name in B6.EXPERIMENTS:                                              # every sensitivity with all three
-        if name.startswith("decade"):
+        if name.startswith("decade") or name in B6.SAAS_EXPERIMENTS:        # (the SAAS comparison: test_saas6.py)
             continue
         pols = {c["policy"] for c in B6.EXPERIMENTS[name]}
         assert pols == {"fast", "bofn3", "pkgfn3"}, name
-    assert {c["policy"] for n in B6.EXPERIMENTS if n.startswith("decade") for c in B6.EXPERIMENTS[n]} == \
-        {"fast", "bofn3", "pkgfn3"}                                          # the decade run, split three ways
+    assert {c["policy"] for n in B6.EXPERIMENTS if n.startswith("decade") and n not in B6.SAAS_EXPERIMENTS
+            for c in B6.EXPERIMENTS[n]} == {"fast", "bofn3", "pkgfn3"}     # the decade run, split three ways
     assert len(B6.EXPERIMENTS["arms_pre"]) == 4 * 3 * 16                     # tier 1: both stock rules
     assert len(B6.EXPERIMENTS["arms"]) == 2 * 3 * 16                         # round 6c: generous stock only
     assert set(B6.TIERS) == set(B6.EXPERIMENTS)

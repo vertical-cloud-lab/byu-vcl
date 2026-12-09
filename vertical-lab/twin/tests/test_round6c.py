@@ -68,7 +68,7 @@ def test_grid():
     assert {c["seed"] for c in dec} == set(range(B6.FLOOR))
     # every sensitivity runs two years, against the grid's two-year readout of the same seeds
     for n, cs in E.items():
-        if n not in ("arms_pre", "arms") and not n.startswith("decade"):
+        if n not in ("arms_pre", "arms") and not n.startswith("decade") and n not in B6.SAAS_EXPERIMENTS:
             assert all(c["days"] == B6.SENS_DAYS and c["opts"].get("r6c") for c in cs), n
     # round 6d: with the consumables' opening stock on the shelf at t = 0, pre60 is moot and leaves the grid
     assert "pre60" not in E and "pre60" not in B6.TIERS and set(B6.TIERS) == set(E)

@@ -229,6 +229,8 @@ _S = range(N_SEEDS)
 _V = ARMS[:2]
 _V6 = ARMS6C[:1]
 _DS = range(FLOOR)                     # the decade run's seeds: 12 an arm (Sterling: at least 12)
+SAAS_POLICIES = ("gpbo", "saasbo")     # the SAAS comparison's pair (twin/opt/saas6.py)
+SAAS_EXPERIMENTS = ("saas", "saas_bofn", "decade_saas")
 SENS_DAYS = 730                        # round 6c's sensitivities: two years, paired with the grid's two-year readout
 EXPERIMENTS = {
     # tier 1 as it ran (finished 2026-11-29): round 6 before the Dec 4 notes (ids r6_...), two years, both stock rules
@@ -242,6 +244,13 @@ EXPERIMENTS = {
     "decade": [c for c in _arms6c(_DS, days=DECADE) if not (c["lab"] == "vertical" and c["policy"] != "fast")],
     "decade_pkgfn3": _arms6c(_DS, _V6, ("pkgfn3",), days=DECADE),
     "decade_bofn3": _arms6c(_DS, _V6, ("bofn3",), days=DECADE),
+    # the SAAS comparison (issue 551; twin/opt/saas6.py): SAASBO at BoTorch's default NUTS settings, a fresh chain at
+    # every new result, against GP-BO with BoTorch's default GP (round 2's pair, which round 6 lacked), both labs, 12
+    # seeds, five years; BOFN with SAAS nodes against the grid's bofn3 (``arms``, the same seeds); and the decade, whose
+    # first five years are the five-year runs (round 6c's runs are prefix-identical)
+    "saas": _arms6c(_DS, policies=SAAS_POLICIES),
+    "saas_bofn": _arms6c(_DS, policies=("bofn3_saas",)),
+    "decade_saas": _arms6c(_DS, policies=SAAS_POLICIES, days=DECADE),
     # the sensitivities, two years each (``SENS_DAYS``), against the grid's two-year readout of the same seeds (the
     # same draws: round 6c's runs are prefix-identical)
     # decision 6's sensitivity, ``pre60`` (the plates and hBN nozzles ordered 60 days before t = 0), left the grid in
@@ -279,7 +288,7 @@ EXPERIMENTS = {
 # the order of work: the comparison first, then what it rests on, then the sensitivities, then the decade run
 TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "nostock": 2, "nocons": 2, "noused": 3, "crucibles_late": 3,
          "atom": 4, "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7,
-         "decade_bofn3": 7}
+         "decade_bofn3": 7, "saas": 8, "saas_bofn": 9, "decade_saas": 9}
 
 
 def run_id(cfg):
@@ -342,7 +351,9 @@ def pol_names(name):
 
 def make_policies(name, seed):
     from twin.opt import net6
-    return {k: net6.make6(v, k, seed) for k, v in pol_names(name).items()}
+    from twin.opt import saas6
+    return {k: (saas6.make(v, k, seed) if v in saas6.POLICIES else net6.make6(v, k, seed))
+            for k, v in pol_names(name).items()}
 
 
 def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
@@ -360,6 +371,9 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
     from twin.opt.gp import STATS
     rid = run_id(cfg)
     days = int(os.environ.get("TWIN6_DAYS", cfg.get("days", DAYS)))
+    from twin.opt import saas6                    # the SAAS arms' timing rows name the run they came from
+    saas6.REC.ctx = dict(run_id=rid, lab=cfg["lab"], plan=cfg["plan"], seed=cfg["seed"], days=days,
+                         source=saas6.REC.ctx.get("source", "campaign"))
     if ckpt is not None and Path(ckpt).exists():
         st = ckpt6.load(ckpt)
         if st["run_id"] != rid or st["days"] != days:
@@ -712,7 +726,7 @@ def _secs(rec) -> float:
     return float(rec.get("cpu_seconds") or rec["seconds"])
 
 
-def timings(groups=None, k=None, dec4f=None) -> dict:
+def timings(groups=None, k=None, dec4f=None, saas=None) -> dict:
     """Seconds a two-year run of each group takes, with how each was found (``checks/smoke.json``). A run's time is
     its work plus the HPC stream's, which grows with the scale and not with anything else the grid varies: about
     ``k`` seconds a simulated day per unit of scale (``stream_cost``, measured by the pilot). So:
@@ -726,13 +740,16 @@ def timings(groups=None, k=None, dec4f=None) -> dict:
       atomizer's cycle, late crucibles, all-new equipment) as its arms group, whose work it shares;
     * with no two-year run to go by, the shortened run scaled by days (a lower bound for BOFN and pKGFN);
     * a group with the Dec 4 notes (``r6b_``): its own two-year run, else all of the above for the same group without
-      them (what ``smoke.json`` timed), times the notes' measured factor (``dec4_factor``; 1 where not measured).
+      them (what ``smoke.json`` timed), times the notes' measured factor (``dec4_factor``; 1 where not measured);
+    * the SAAS comparison's groups (issue 551), which nothing above times: the SAAS cost model's estimate (``saas``;
+      by default, when ``groups`` is read from ``smoke.json``, ``saas_costs()``).
     """
     if groups is None:
         p = CHECKS / "smoke.json"
         rec = json.loads(p.read_text()) if p.exists() else {}
         groups = rec.get("groups", {})
         k = stream_cost(rec) if k is None else k
+        saas = saas_costs() if saas is None else saas
     k = k or {}
     cfgs, real = {}, {}                           # groups as timed (without the Dec 4 notes); each group's timed key
     for name, cs in EXPERIMENTS.items():
@@ -823,7 +840,19 @@ def timings(groups=None, k=None, dec4f=None) -> dict:
         else:
             out[g]["seconds"] = round(s2 * D / DAYS, 1)
             out[g]["how"] += f"; times {D}/{DAYS} days"
+    # the SAAS comparison's groups (issue 551), none of which has a timed run yet: the SAAS cost model's estimate
+    # (``python -m twin.opt.saas6 estimate``: out/twin6/saas/cost.json, from the runner's NUTS fits and a GP-BO run)
+    for g, (g0, c) in real.items():
+        if g not in out and g in (saas or {}):
+            out[g] = dict(saas[g])
     return out
+
+
+def saas_costs() -> dict:
+    """Seconds of each SAAS-comparison group's run (``seconds_2y``, ``seconds``, ``seconds_high``, ``how``), as the
+    SAAS cost model gives them (out/twin6/saas/cost.json, ``groups``)."""
+    p = HERE.parent / "out" / "twin6" / "saas" / "cost.json"
+    return (json.loads(p.read_text()).get("groups") or {}) if p.exists() else {}
 
 
 def late_rates() -> dict:
