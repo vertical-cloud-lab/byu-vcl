@@ -103,12 +103,12 @@ def test_switches_and_grid():
     assert all(c["lab"] == "vertical" and c["policy"] == "saasbo" for c in sens)
     assert min(sum(1 for c in sens if c["opts"]["saas_max_h"] == h) for h in B6.SAAS_MAX_SENS) >= B6.FLOOR
     assert all("saas_max_h" in B6.run_id(c) for c in sens)
-    # where each runs: every GP arm of the automated lab, and BOFN-SAAS (the conventional lab's only), on ORC
+    # where each runs: every GP arm of the automated lab, and every SAAS arm (JAX's draws, one CPU family), on ORC
     E = B6.EXPERIMENTS
     assert {c["lab"] for c in E["saas_bofn"]} == {"conventional"} and all(B6.heavy(c) for c in E["saas_bofn"])
     assert all(B6.heavy(c) == (c["lab"] == "vertical" and c["policy"] in ("bofn3", "pkgfn3"))
                for c in E["arms"] + E["decade"] + E["nostock"])
-    assert all(B6.heavy(c) == (c["lab"] == "vertical") for c in saas)
+    assert all(B6.heavy(c) == (c["lab"] == "vertical" or c["policy"] == "saasbo") for c in saas)
     assert not any(B6.heavy(c) for c in E["arms_pre"])               # tier 1's GPs kept their cap
 
 

@@ -1121,18 +1121,21 @@ def _plan_eval(bins, speed, workers, hours, overhead, concurrency):
 # Round 6f (every GP on all its rows): the runs too slow for 6-hour waves, or too big for a hosted runner's 16 GB, go
 # to BYU's supercomputer: every GP arm of the automated lab, whose GPs grow to thousands of rows (GP-BO about 37
 # CPU-hours a five-year run, SAASBO 175, BOFN 726, pKGFN 1,005; a network about 5 GB at two years and 25 at five), and
-# BOFN-SAAS in either lab (its NUTS chains: the conventional lab's about 105 CPU-hours a run); notes 17.
+# every SAAS arm in either lab (SAASBO, BOFN-SAAS: the conventional lab's BOFN-SAAS about 105 CPU-hours a run), whose
+# NUTS draws come from JAX, which the GP check doesn't cover, so that each such run stays on one CPU family (an ORC
+# plan's CONSTRAINT) instead of crossing whatever runners its Actions waves get; notes 17.10.
 # ``plan(..., where="heavy")`` cuts those alone, ``where="light"`` the rest, so that one experiment can be split between
 # an ORC plan and an Actions plan.
 HEAVY_POLICIES = ("gpbo", "bofn3", "pkgfn3", "saasbo", "bofn3_saas")
+SAAS_JAX = ("saasbo", "bofn3_saas")
 
 
 def heavy(cfg) -> bool:
-    """Round 6f: does this run go to ORC (every GP arm of the automated lab, and BOFN-SAAS in either lab, every GP
-    uncapped)?"""
+    """Round 6f: does this run go to ORC (every GP arm of the automated lab, and every SAAS arm in either lab, every
+    GP uncapped)?"""
     r6c = (cfg.get("opts") or {}).get("r6c")
     uncap = bool(r6c) and not (isinstance(r6c, dict) and r6c.get("uncap") is False)
-    return uncap and cfg["policy"] in HEAVY_POLICIES and (cfg["lab"] == "vertical" or cfg["policy"] == "bofn3_saas")
+    return uncap and cfg["policy"] in HEAVY_POLICIES and (cfg["lab"] == "vertical" or cfg["policy"] in SAAS_JAX)
 
 
 def plan(groups, name, jobs=None, speeds=None, hours=PLAN_HOURS, workers=4, overhead=PLAN_OVERHEAD_H,
