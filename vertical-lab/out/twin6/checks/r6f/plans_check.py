@@ -3,8 +3,8 @@
     python out/twin6/checks/r6f/plans_check.py        # plans_check.json beside it; exits 1 on any failure
 
 For each plan cut by ``slices/cut_r6c.sh`` (round 6f: tier1b, tier2-5 and saas split between Actions and ORC by
-``bench6.heavy``, as ``<plan>`` and ``<plan>_orc``; decade on Actions; decade_pkgfn3, decade_bofn3 and saas_max on
-ORC): its ``twin_tree`` is ``vertical-lab/twin`` at HEAD and ``twin_dirty`` is false; the workflow helper's own steps
+``bench6.heavy``, as ``<plan>`` and ``<plan>_orc``; decade on Actions; decade_pkgfn3, decade_bofn3, saas_max and
+saas_bofn on ORC): its ``twin_tree`` is ``vertical-lab/twin`` at HEAD and ``twin_dirty`` is false; the workflow helper's own steps
 accept it (``ci/twin_slices.py check-tree``, ``jobs``, and ``ids`` for every job; orc.sh runs the same helper); its
 run ids, over all jobs, are exactly the run ids of its experiments in ``twin/bench6.py`` (``TIERS``, or the named
 groups) on its side of the split, each once; over all plans, every run of those experiments is in exactly one plan;
@@ -26,7 +26,7 @@ PLANS = {"tier1b": (["arms"], "light"), "tier1b_orc": (["arms"], "heavy"),
          **{f"tier{t}{sfx}": (t, w) for t in (2, 3, 4, 5) for sfx, w in (("", "light"), ("_orc", "heavy"))},
          "decade": (["decade"], None), "decade_pkgfn3": (["decade_pkgfn3"], None),
          "decade_bofn3": (["decade_bofn3"], None), "saas": (["saas"], "light"), "saas_orc": (["saas"], "heavy"),
-         "saas_max": (["saas_max"], None)}
+         "saas_max": (["saas_max"], None), "saas_bofn": (["saas_bofn"], None)}
 
 
 def sh(*a):

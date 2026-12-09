@@ -103,6 +103,13 @@ def test_switches_and_grid():
     assert all(c["lab"] == "vertical" and c["policy"] == "saasbo" for c in sens)
     assert min(sum(1 for c in sens if c["opts"]["saas_max_h"] == h) for h in B6.SAAS_MAX_SENS) >= B6.FLOOR
     assert all("saas_max_h" in B6.run_id(c) for c in sens)
+    # where each runs: every GP arm of the automated lab, and BOFN-SAAS (the conventional lab's only), on ORC
+    E = B6.EXPERIMENTS
+    assert {c["lab"] for c in E["saas_bofn"]} == {"conventional"} and all(B6.heavy(c) for c in E["saas_bofn"])
+    assert all(B6.heavy(c) == (c["lab"] == "vertical" and c["policy"] in ("bofn3", "pkgfn3"))
+               for c in E["arms"] + E["decade"] + E["nostock"])
+    assert all(B6.heavy(c) == (c["lab"] == "vertical") for c in saas)
+    assert not any(B6.heavy(c) for c in E["arms_pre"])               # tier 1's GPs kept their cap
 
 
 def test_cost_model_runs():
@@ -111,3 +118,6 @@ def test_cost_model_runs():
     assert a["think_h"] >= 0 and set(a["campaigns"]) == {"flaime_al", "onr_cu"}
     b = C.arm("bofn3", "vertical", 730)
     assert b["extra_h"] >= 0 and b["think_h"] >= b["think_h_capped"] - 1e-9
+    s = C.arm("bofn3_saas", "conventional", 730, R6C.SAAS_MAX_H)  # BOFN's network and more: its nodes' NUTS chains
+    assert s["think_h"] > C.arm("bofn3", "conventional", 730)["think_h"]
+    assert any(v["uncapped"]["by"]["nuts"] > 0 for v in s["campaigns"].values())

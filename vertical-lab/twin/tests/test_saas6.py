@@ -261,16 +261,17 @@ def test_policies():
 
 def test_grid_saas_experiments():
     E = B6.EXPERIMENTS
-    for name, pols, days, seeds in (("saas", {"gpbo", "saasbo"}, B6.DAYS6C, 16),       # 16 from round 6f
-                                    ("saas_bofn", {"bofn3_saas"}, B6.DAYS6C, B6.FLOOR),
-                                    ("decade_saas", {"gpbo", "saasbo"}, B6.DECADE, B6.FLOOR)):
+    for name, pols, days, seeds, arms in (("saas", {"gpbo", "saasbo"}, B6.DAYS6C, 16, B6.ARMS6C),  # 16 from round 6f
+                                          ("saas_bofn", {"bofn3_saas"}, B6.DAYS6C, B6.FLOOR, B6.ARMS6C[1:]),
+                                          ("decade_saas", {"gpbo", "saasbo"}, B6.DECADE, B6.FLOOR, B6.ARMS6C)):
         cs = E[name]
-        assert len(cs) == 2 * len(pols) * seeds
+        assert len(cs) == len(arms) * len(pols) * seeds
         assert {c["policy"] for c in cs} == pols and {c["seed"] for c in cs} == set(range(seeds))
-        assert {(c["lab"], c["plan"], c["stock"]) for c in cs} == set(B6.ARMS6C)
+        assert {(c["lab"], c["plan"], c["stock"]) for c in cs} == set(arms)
         assert all(c["days"] == days and c["opts"]["r6c"] is True and c["opts"]["dec4"] is True for c in cs)
-    # BOFN-SAAS is paired with the grid's bofn3, seed by seed
-    want = {(c["lab"], c["seed"]) for c in E["arms"] if c["policy"] == "bofn3" and c["seed"] < B6.FLOOR}
+    # BOFN-SAAS is paired with the grid's bofn3, seed by seed, in the conventional lab (round 6f: notes 17.5)
+    want = {(c["lab"], c["seed"]) for c in E["arms"] if c["policy"] == "bofn3" and c["seed"] < B6.FLOOR
+            and c["lab"] == "conventional"}
     assert {(c["lab"], c["seed"]) for c in E["saas_bofn"]} == want
     assert B6.run_id(E["saas"][0]).startswith("r6c_") and "_gpbo_" in B6.run_id(E["saas"][0])
     assert len(B6.by_id()) == sum(len(v) for v in E.values())

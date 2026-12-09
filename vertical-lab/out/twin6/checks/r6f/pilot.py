@@ -7,9 +7,11 @@ From vertical-lab, under round 6's pin (TWIN_PIN=portable PYTHONHASHSEED=0), one
 the runner). Each run is the grid's config (``bench6._cfg``, ``r6c=True``: every round 6c switch on, round 6f's
 ``uncap`` and ``think`` with them), seed 0, shortened:
 
-* ``saasbo_auto_switch``: the automated lab's SAASBO for a year with the threshold at 0.01 h (36 s), so that its GP
-  switches within the year (at the grid's 0.5 h it switches in year three or four, past a pilot's reach): that the
-  switch happens, is recorded (when, at what n, why) and the run carries on with the default GP;
+* ``saasbo_auto_switch``: the automated lab's SAASBO for a year with the threshold at 0.0055 h (19.8 s; JAX's compile
+  alone is 15.7 s of a chain), so that its aluminum GP switches at n = 43, within the year (at the grid's 0.5 h it
+  switches in year three or four, past a pilot's reach; a first try at 0.01 h, n = 150, was still at n = 19 on day
+  232 and was stopped): that the switch happens, is recorded (when, at what n, why) and the run carries on with the
+  default GP;
 * ``saasbo_conv``: the conventional lab's SAASBO for two years at the grid's threshold: the hours its NUTS chains hold
   the lab back where results come slowly;
 * ``gpbo_auto``: the automated lab's GP-BO for a year: the default GP's charges where results come fast.
@@ -31,7 +33,7 @@ if str(VL) not in sys.path:
     sys.path.insert(0, str(VL))
 ROWS = HERE / "pilot_rows"
 RUNS = {
-    "saasbo_auto_switch": dict(lab="vertical", plan="parallel", policy="saasbo", days=365, saas_max_h=0.01),
+    "saasbo_auto_switch": dict(lab="vertical", plan="parallel", policy="saasbo", days=365, saas_max_h=0.0055),
     "saasbo_conv": dict(lab="conventional", plan="external", policy="saasbo", days=730),
     "gpbo_auto": dict(lab="vertical", plan="parallel", policy="gpbo", days=365),
 }

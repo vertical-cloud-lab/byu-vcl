@@ -258,7 +258,10 @@ EXPERIMENTS = {
     # five-year runs (round 6c's runs are prefix-identical)
     "saas": _arms6c(_S, policies=SAAS_POLICIES),
     "saas_max": [c for h in SAAS_MAX_SENS for c in _arms6c(_DS, _V6, ("saasbo",), saas_max_h=h)],
-    "saas_bofn": _arms6c(_DS, policies=("bofn3_saas",)),
+    # BOFN-SAAS in the conventional lab only (round 6f): in the automated lab its nodes' NUTS chains, one an output at
+    # every decision that brings rows, until each passes SAAS_MAX_H, put one run at about 1,250 CPU-hours by two years
+    # and 1,900 by five (notes 17.5, ``think6_cost``), which no plan can carry; the conventional lab's about 105
+    "saas_bofn": _arms6c(_DS, ARMS6C[1:], ("bofn3_saas",)),
     "decade_saas": _arms6c(_DS, policies=SAAS_POLICIES, days=DECADE),
     # the sensitivities, two years each (``SENS_DAYS``), against the grid's two-year readout of the same seeds (the
     # same draws: round 6c's runs are prefix-identical)
@@ -1083,7 +1086,7 @@ def job_waves(durs, workers=4, hours=PLAN_HOURS):
             end = max(end, free[w])
         walls.append(end)
         queue = nxt
-        if len(walls) > 100:
+        if len(walls) > 20000:             # round 6f: uncapped, a network decade run takes hundreds of 23-hour tasks
             raise RuntimeError("a run that never ends")
     return walls
 
@@ -1115,18 +1118,21 @@ def _plan_eval(bins, speed, workers, hours, overhead, concurrency):
                 job_waves=[len(w) for w in walls])
 
 
-# Round 6f (every GP on all its rows): the runs whose GPs grow to thousands of rows, too slow and too big for 6-hour
-# waves on a hosted runner's 16 GB, go to BYU's supercomputer: the automated lab's networks and its SAASBO and
-# BOFN-SAAS (notes 17; GP-BO's one GP stays small enough for Actions). ``plan(..., where="heavy")`` cuts those alone,
-# ``where="light"`` the rest, so that one experiment can be split between an ORC plan and an Actions plan.
-HEAVY_POLICIES = ("bofn3", "pkgfn3", "saasbo", "bofn3_saas")
+# Round 6f (every GP on all its rows): the runs too slow for 6-hour waves, or too big for a hosted runner's 16 GB, go
+# to BYU's supercomputer: every GP arm of the automated lab, whose GPs grow to thousands of rows (GP-BO about 37
+# CPU-hours a five-year run, SAASBO 175, BOFN 726, pKGFN 1,005; a network about 5 GB at two years and 25 at five), and
+# BOFN-SAAS in either lab (its NUTS chains: the conventional lab's about 105 CPU-hours a run); notes 17.
+# ``plan(..., where="heavy")`` cuts those alone, ``where="light"`` the rest, so that one experiment can be split between
+# an ORC plan and an Actions plan.
+HEAVY_POLICIES = ("gpbo", "bofn3", "pkgfn3", "saasbo", "bofn3_saas")
 
 
 def heavy(cfg) -> bool:
-    """Round 6f: does this run go to ORC (the automated lab's networks, SAASBO and BOFN-SAAS, every GP uncapped)?"""
+    """Round 6f: does this run go to ORC (every GP arm of the automated lab, and BOFN-SAAS in either lab, every GP
+    uncapped)?"""
     r6c = (cfg.get("opts") or {}).get("r6c")
     uncap = bool(r6c) and not (isinstance(r6c, dict) and r6c.get("uncap") is False)
-    return uncap and cfg["lab"] == "vertical" and cfg["policy"] in HEAVY_POLICIES
+    return uncap and cfg["policy"] in HEAVY_POLICIES and (cfg["lab"] == "vertical" or cfg["policy"] == "bofn3_saas")
 
 
 def plan(groups, name, jobs=None, speeds=None, hours=PLAN_HOURS, workers=4, overhead=PLAN_OVERHEAD_H,

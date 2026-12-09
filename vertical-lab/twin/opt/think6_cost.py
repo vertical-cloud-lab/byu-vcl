@@ -20,6 +20,12 @@ horizon, from the laws (``think6.LAWS``) and how big each GP gets when:
   most one a new row); each decision is charged the network's law at the nodes' sizes (``net_acq``), as many a day as
   tier 1's runs made (``recompute`` for a whole decision, ``new_recompute`` for the new designs).
 
+* **BOFN-SAAS** (``saas6.BOFN6SAAS``): BOFN's network, its rates and decisions, with a SAAS GP on each node BOFN
+  builds with its node kind (``SAAS_NET``: aluminum's print, section and pip, copper's ded, pip and screen). Each output
+  of those runs a NUTS chain at each decision that brings its node rows, each charged ``nuts_s``, until its next
+  suggestion would take longer than the threshold; then the node is BOFN's default GP at BOFN's refit rule. Its
+  decisions are charged BOFN's law, which leaves out the SAAS mixture's extra work: a lower bound.
+
 ``capped`` is the same with round 6e's rule (``gp.Node.fit`` before round 6f): a GP stops changing once its rows pass
 its cap (600 for GP-BO's GP and SAASBO's, 300 for the networks' nodes), so it is neither rebuilt nor refit, and its
 decisions cost what they cost at the cap. A run's cost in round 6f is round 6e's estimate (``bench6.timings``: the
@@ -61,6 +67,8 @@ NET_NODES = {
                "pip": (3, 12, "pip", 1.0, 4), "screen": (2, 12, "screen", 1.0, 4), "tensile": (2, 7, "tensile", 1.0, 3),
                "immersion": (2, 7, "immersion", 1.0, 3), "imm_cond": (1, 9, "imm_interim", 1.0, 4)},
 }
+# the nodes BOFN builds with its node kind (policies2.BOFN: ``Node(k, ...)``), which BOFN-SAAS makes SAAS nodes
+SAAS_NET = {"flaime_al": ("print", "section", "pip"), "onr_cu": ("ded", "pip", "screen")}
 
 
 # ------------------------------------------------------------------------------------------------- GP-BO and SAASBO
@@ -147,13 +155,16 @@ def tier1_rates(policy: str, lab: str) -> dict:
                     new=float(st.median(a["new"]))) for k, a in acc.items()}
 
 
-def net_campaign(policy: str, key: str, rates: dict, days: int, cap=None) -> dict:
+def net_campaign(policy: str, key: str, rates: dict, days: int, cap=None, saas=(), saas_max_h=None) -> dict:
     """One campaign of a BOFN or pKGFN run over ``days``: its nodes' refits and rebuilds and its decisions, seconds
-    on ``REF``, uncapped or capped at ``cap`` (round 6e's: past it a node is frozen)."""
-    s = dict(fit=0.0, rebuild=0.0, acq=0.0)
+    on ``REF``, uncapped or capped at ``cap`` (round 6e's: past it a node is frozen). ``saas``: the nodes that are SAAS
+    nodes (BOFN-SAAS), a NUTS chain an output at each decision that brings them rows until the next suggestion would
+    take longer than ``saas_max_h`` (``SaasNode._switch``), then BOFN's default GP."""
+    s = dict(fit=0.0, rebuild=0.0, nuts=0.0, acq=0.0)
     nodes = NET_NODES[key]
     per_day = {nd: rates["done"].get(step, 0.0) * ratio for nd, (_, _, step, ratio, _) in nodes.items()}
     fitted = {nd: 0.0 for nd in nodes}
+    switched = {}
     dec_all, dec_new = rates["all"], rates["new"]
     for day in range(1, days + 1):
         sizes = []
@@ -164,6 +175,15 @@ def net_campaign(policy: str, key: str, rates: dict, days: int, cap=None) -> dic
             sizes += [live] * outs
             if n < 3 or (cap is not None and n_prev >= cap):
                 continue                                         # too few rows, or frozen past the cap
+            if nd in saas and nd not in switched:
+                if saas_max_h is not None and T.saas_suggest_s(live, d) / 3600.0 > saas_max_h:
+                    switched[nd] = dict(n=round(live), day=day,
+                                        predicted_h=round(T.saas_suggest_s(live, d) / 3600.0, 3))
+                    s["fit"] += outs * T.map_fit_s(live, d)
+                    fitted[nd] = n
+                else:                                            # a chain an output at each decision with new rows
+                    s["nuts"] += outs * min(per_day[nd], dec_all) * T.nuts_s(live, d)
+                continue
             if n >= max(fitted[nd] + every, fitted[nd] * GROWTH):
                 s["fit"] += outs * T.map_fit_s(live, d)
                 fitted[nd] = n
@@ -171,7 +191,8 @@ def net_campaign(policy: str, key: str, rates: dict, days: int, cap=None) -> dic
                 s["rebuild"] += outs * min(per_day[nd], dec_all) * T.rebuild_s(live, d)
         s["acq"] += dec_all * T.net_acq_s(policy, key, sizes, "all") + dec_new * T.net_acq_s(policy, key, sizes, "new")
     nmax = {nd: round(per_day[nd] * days) for nd in nodes}
-    return dict(seconds=round(sum(s.values()), 1), by={k: round(v, 1) for k, v in s.items()}, rows=nmax)
+    return dict(seconds=round(sum(s.values()), 1), by={k: round(v, 1) for k, v in s.items()}, rows=nmax,
+                switched=switched or None)
 
 
 # ------------------------------------------------------------------------------------------------- the arms
@@ -196,13 +217,16 @@ def arm(policy: str, lab: str, days: int, saas_max_h=None) -> dict:
             c = gp_campaign(policy, cnt, d, saas_max_h=None, fit_ratio=ratio, cap=CAP_GPBO)
             out["campaigns"][k] = dict(uncapped=u, capped=c, extra_s=round(u["seconds"] - c["seconds"], 1))
     else:
-        rates = tier1_rates(policy, lab)
-        out["rows_from"] = "tier 1's two-year runs (arms_pre, stocked), the median run's step counts, linear in days"
+        net = "bofn3" if policy == "bofn3_saas" else policy        # BOFN-SAAS: BOFN's rates, decisions and law
+        rates = tier1_rates(net, lab)
+        out["rows_from"] = (f"tier 1's two-year runs of {net} (arms_pre, stocked), the median run's step counts, "
+                            "linear in days")
         for k in D:
             if k not in rates:
                 continue
-            u = net_campaign(policy, k, rates[k], days)
-            c = net_campaign(policy, k, rates[k], days, cap=CAP_NET)
+            sv = dict(saas=SAAS_NET[k], saas_max_h=saas_max_h) if policy == "bofn3_saas" else {}
+            u = net_campaign(net, k, rates[k], days, **sv)
+            c = net_campaign(net, k, rates[k], days, cap=CAP_NET, **sv)
             out["campaigns"][k] = dict(uncapped=u, capped=c, extra_s=round(u["seconds"] - c["seconds"], 1),
                                        decisions_a_day=dict(all=round(rates[k]["all"], 2), new=round(rates[k]["new"], 2)))
     out["think_h"] = round(sum(c["uncapped"]["seconds"] for c in out["campaigns"].values()) / 3600.0, 2)
@@ -226,7 +250,7 @@ def groups(tm=None) -> dict:
     out, cache = {}, {}
     for name, cfgs in B6.EXPERIMENTS.items():
         for c in cfgs:
-            if c["seed"] != 0 or c["policy"] not in ("gpbo", "saasbo", "bofn3", "pkgfn3"):
+            if c["seed"] != 0 or c["policy"] not in ("gpbo", "saasbo", "bofn3", "pkgfn3", "bofn3_saas"):
                 continue
             o = c.get("opts") or {}
             r6c = o.get("r6c")
@@ -234,7 +258,7 @@ def groups(tm=None) -> dict:
                 continue
             g = B6.group_key(c)
             lab, pol, days = c["lab"], c["policy"], int(c["days"])
-            h = o.get("saas_max_h", _saas_max_h()) if pol == "saasbo" else None
+            h = o.get("saas_max_h", _saas_max_h()) if pol in ("saasbo", "bofn3_saas") else None
             if (pol, lab, days, h) not in cache:
                 cache[(pol, lab, days, h)] = arm(pol, lab, days, h)
                 cache[(pol, lab, 730, h)] = cache.get((pol, lab, 730, h)) or arm(pol, lab, 730, h)
@@ -252,6 +276,20 @@ def groups(tm=None) -> dict:
                     how += f"; SAAS until {h:g} h a suggestion: switched {sw}"
                 out[g] = dict(seconds_2y=round(s2, 1), seconds=round(sec, 1), seconds_high=round(sec * 1.5, 1),
                               how=how + "; seconds_high: 1.5x (the optimizer's evaluations past their median)")
+            elif pol == "bofn3_saas":                     # BOFN's run, its capped GP work swapped for BOFN-SAAS's
+                base = tm.get(B6.group_key(dict(c, policy="bofn3")))
+                if base is None:
+                    continue
+                b = cache.setdefault(("bofn3", lab, days, None), arm("bofn3", lab, days))
+                b2 = cache.setdefault(("bofn3", lab, 730, None), arm("bofn3", lab, 730))
+                add, add2 = a["think_h"] - b["think_h_capped"], a2["think_h"] - b2["think_h_capped"]
+                sec = float(base.get("seconds", base["seconds_2y"])) + add * 3600.0
+                hi = float(base.get("seconds_high", base.get("seconds", base["seconds_2y"]))) + add * 5400.0
+                s2 = float(base["seconds_2y"]) + add2 * 3600.0
+                out[g] = dict(seconds_2y=round(s2, 1), seconds=round(sec, 1), seconds_high=round(hi, 1),
+                              how=f"round 6f's cost model (twin/opt/think6_cost.py): BOFN's estimate ({base['how']}) "
+                                  f"less its capped GP work ({b['think_h_capped']:.1f} h) plus BOFN-SAAS's uncapped "
+                                  f"({a['think_h']:.1f} h, NUTS until {h:g} h a suggestion; seconds_high 1.5x that)")
             else:
                 base = tm.get(g)
                 if base is None:
@@ -273,9 +311,11 @@ def _saas_max_h():
 def estimate() -> dict:
     out = dict(made=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), ref=T.REF["machine"], laws=T.LAWS, arms={})
     from twin import bench6 as B6
-    for pol in ("gpbo", "saasbo", "bofn3", "pkgfn3"):
+    for pol in ("gpbo", "saasbo", "bofn3", "pkgfn3", "bofn3_saas"):
         for lab in LABS:
             hs = [None]
+            if pol == "bofn3_saas":
+                hs = [_saas_max_h()]
             if pol == "saasbo":
                 hs = [_saas_max_h()] + [h for h in B6.SAAS_MAX_SENS if lab == "vertical"]
             for h in hs:
@@ -308,15 +348,20 @@ def markdown(c: dict) -> str:
             else:
                 big = max(u["rows"].items(), key=lambda kv: kv[1])
                 rows.append(f"{'al' if k == 'flaime_al' else 'cu'} {big[0]} {big[1]:,}")
-            if u.get("switched"):
-                sw.append(f"{'al' if k == 'flaime_al' else 'cu'} n = {u['switched']['n']:,} (day {u['switched']['day']})")
+            w = u.get("switched")
+            if w and "n" in w:
+                sw.append(f"{'al' if k == 'flaime_al' else 'cu'} n = {w['n']:,} (day {w['day']})")
+            elif w:                                          # BOFN-SAAS: by node
+                sw += [f"{'al' if k == 'flaime_al' else 'cu'} {nd} n = {x['n']:,} (day {x['day']})" for nd, x in w.items()]
         thr = "" if a.get("saas_max_h") is None else f"{a['saas_max_h']:g} h"
         L.append(f"| {pol} | {lab} | {hz} | {thr} | "
                  f"{a['think_h']:,.1f} | {by.get('fit', 0) / 3600:,.1f} | {by.get('rebuild', 0) / 3600:,.1f} | "
                  f"{by.get('nuts', 0) / 3600:,.1f} | {by.get('acq', 0) / 3600:,.1f} | {a['think_h_capped']:,.1f} | "
                  f"{a['extra_h']:,.1f} | {'; '.join(rows)} | {'; '.join(sw) or '-'} |")
     L += ["", "Rows at the end: GP-BO's and SAASBO's GP (results), or a network's largest node. Decisions: "
-          "acquisitions (GP-BO, SAASBO) or the network's decisions.", ""]
+          "acquisitions (GP-BO, SAASBO) or the network's decisions. BOFN-SAAS: BOFN's rates and decisions with a SAAS "
+          "GP on its print, section and pip nodes (aluminum) and ded, pip and screen nodes (copper), its decisions at "
+          "BOFN's law (a lower bound); capped, its nodes stop at the networks' cap.", ""]
     return "\n".join(L) + "\n"
 
 
