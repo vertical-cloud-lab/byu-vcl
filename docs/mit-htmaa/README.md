@@ -51,18 +51,18 @@ also numbered differently from the lectures (OCW's "Assignment 7" is a second co
 
 The assignments, as OCW numbers them (they don't follow the lecture topics):
 
-1. Design, model and render a computer interface usable by a large animal of your choosing, not a human. (The
-   syllabus adds "design and model a solution to a problem from ThinkCycle".)
-2. Render a threaded part with dimensions and machine it in aluminum. Extra credit: a fly-through in trueSpace, and
-   **model its fundamental mode in ANSYS and find the resonant frequency**.
-3. Machine a self-inverting top with your name engraved.
-4. Learn the laser cutter, the 3D printer and the waterjet, and make something with them, "ideally: a mockup of your
-   machine-that-makes-a-machine".
-5. Work with some cool materials and make packaging, pushing what "packaging" means.
-6. A web page for the semester project, "drawing on as many of the semester's units as possible".
-7. (The PDF is a second copy of the laser cutter tutorial.)
-8. Logistics for the wireless lab, plus Shannon's paper.
-10. FPGA: Pong or Breakout on an XESS XSA-100 board driving a VGA monitor, built in Xilinx WebPACK.
+- **1.** Design, model and render a computer interface usable by a large animal of your choosing, not a human. (The
+  syllabus adds "design and model a solution to a problem from ThinkCycle".)
+- **2.** Render a threaded part with dimensions and machine it in aluminum. Extra credit: a fly-through in trueSpace, and
+  **model its fundamental mode in ANSYS and find the resonant frequency**.
+- **3.** Machine a self-inverting top with your name engraved.
+- **4.** Learn the laser cutter, the 3D printer and the waterjet, and make something with them, "ideally: a mockup of your
+  machine-that-makes-a-machine".
+- **5.** Work with some cool materials and make packaging, pushing what "packaging" means.
+- **6.** A web page for the semester project, "drawing on as many of the semester's units as possible".
+- **7.** (The PDF is a second copy of the laser cutter tutorial.)
+- **8.** Logistics for the wireless lab, plus Shannon's paper.
+- **10.** FPGA: Pong or Breakout on an XESS XSA-100 board driving a VGA monitor, built in Xilinx WebPACK.
 
 Three things in the PDFs are still worth reading for us:
 
