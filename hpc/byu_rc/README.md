@@ -275,7 +275,7 @@ measured. Two ways to keep the overlap without the contention, both untested: on
 (a render lock in PR 488's `box/chain.sh`), or lane b as a second job on a second card (it already has its own copy
 of the project).
 
-The videos are on ORC in `~/vcl_hpc/lpbf_work/lpbf/out/`. All twelve of them (578 MB: the ten scenes, video 1 joined,
+The videos are on ORC in `~/vcl_hpc/lpbf_work/lpbf/out/`. All twelve of them (579 MB: the ten scenes, video 1 joined,
 and 12-06's `video2_install`) are also attached to the draft release `orc-lpbf-2026-12-09`, each checked by sha256 at
 both ends. The summary lists each one's size and sha256.
 
