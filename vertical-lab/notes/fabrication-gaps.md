@@ -45,7 +45,22 @@ and nobody has built it. *Snippet* means a figure came from a search result, not
 
 ## What to do first
 
-(Being written: the ranked list goes here once all five items are in.)
+Ranked by what each step unblocks against what it costs. Steps 1 to 4 don't depend on each other and can run in
+parallel; together they cost about **$10,500**.
+
+| Rank | Do | Cost | Time | Why in this place |
+|---|---|---|---|---|
+| 1 | **Send the questions and fix the budget.** Send the Stäubli e-mail in `procurement/infrastructure.md` §7, with question 7's mock-up kit; ask Kardex how repeatably a tray stops, and what its host interface is; and add the docks' own parts, about $50,000-56,000 for 14 (item 4), beside PR #410's $56,000 for the couplings | $0 | a day; answers in weeks | Every later step waits on these answers, and the budget is short by the docks' cost whatever else is decided |
+| 2 | **Build the coupling rig:** one tray corner and one dock on a bench, with the first dock controller (items 1 and 4) | about **$9,500** | 8-10 weeks; 150-200 hours | Nothing on a tray works without the coupling, and nobody has built one. The rig measures the six numbers the design assumes before about $0.5M of Shuttles and $56,000 of couplings are ordered, and its controller becomes the template for 14 docks |
+| 3 | **Prove the station contract on what the lab has:** CubOS's SiLA 2 server on the CubXL, a server for the doser, the OT-2 back on a network, and a scheduler (MADSci first) running a small loop across them in CB 154; and ask the fifteen makers in item 3's table their questions | about **$500** | 6-8 weeks; 200-300 hours | Cheap, uses only what the lab owns, and turns the twin's scheduler into one that drives real stations. The makers' answers decide which instruments need a KVM or an arm pressing a button, while that can still change a purchase |
+| 4 | **Measure CB 154 and fix `check_floor`** (item 2): a laser distance meter and a phone walk; MiR's own widths in the check | about **$500** | an afternoon, then 40-60 hours of code | Settles PR #441's "≈" positions and whether a MiR fits CB 154's doorways, and makes the floor check test the robot rather than its body |
+| 5 | **Gripper pads** (item 5): printed TPU, then urethane cast on the two or three fingers that carry load, tested on a 2F-85 | about $500 | 2-3 weeks | Cheap and independent, but it needs a 2F-85 to test on, so it starts with the first gripper |
+| 6 | **The rest of the controls** (item 4): the tray agent and the Shuttle controller on the rig, then the drawings for 14 docks and 12 trays | in item 4's $47,500, when trays are built | 300-400 hours | Waits for the rig's I/O list and program, which it copies |
+| 7 | **Scan the building before a lease** (item 2) | about $3,000-5,000 a building | a day on site, a week to process | Only once a lease is close; until then there is nothing to measure |
+
+Steps 2 to 5 also close #554's gaps in the order they matter here: the lab's first cut and milled parts (the rig's
+plates, crank and rod), its first use of a scope on its own hardware (the make and break), its first scanned room, and
+its first cast parts beyond PDMS.
 
 ## 1. A physical prototype of the tray coupling
 
@@ -529,6 +544,9 @@ machining stations, are being checked and follow here.)
 
 **What the tables say:**
 
+- **Of the 22 characterization and preparation entries,** 4 are ready, 2 need a driver written, 10 need a workaround and
+  5 wait on the maker's answer; the tray glovebox is the lab's own. Of the robots and building systems, only the
+  Kardex's interface is unknown.
 - **No SiLA 2 or LADS for any of the bought instruments.** UniteLabs' hub of SiLA 2 connectors (214 devices on
   2026-12-09) lists none of them, and no maker here announces LADS. The only SiLA 2 servers in reach are CubOS's and a
   community one for the OT-2. [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) (main at `bc808f7`) covers the OT-2
@@ -603,6 +621,15 @@ tag's grant in `vertical-cloud-lab/tailscale-policy` by pull request.
 The three, with the OT-2 (whose HTTP API is documented), are the place to prove the contract: a scheduler running a
 small corrosion-and-dosing loop across them in CB 154, before any vertical-lab instrument is bought. CubOS's server is
 also the template for the doser's: the same three features, with `Dose` in place of `ExecuteProtocol`.
+
+### Summary
+
+| | |
+|---|---|
+| Missing | a scheduler; a driver or workaround for every bought instrument (no maker here ships SiLA 2 or LADS, and only Rigaku a Python API); answers from about fifteen makers; SiLA 2 servers for the doser and the atomizer; CubOS's server on the CubXL's Pi |
+| Cost | about **$500** now (an x86 mini PC for the EZstat's NI-DAQmx route; the software is free). The paid automation layers (RAI, autoEdition3, AXSCOM, Form EIO, ICP Go) go into the instruments' quotes, unpriced |
+| Time | 200-300 hours to prove the contract on the CubXL, the doser and the OT-2 under one scheduler (6-8 weeks for one student); then about 40-80 hours per instrument driver or GUI workaround as each arrives, 600-1,000 hours in all |
+| What it proves | that one scheduler runs the lab's own devices through one contract, survives a dropped link and can swap a simulated station for a real one; and, from the makers' answers, which instruments will need a KVM or an arm pressing a button before they are bought |
 
 ## 4. Custom electronics
 
