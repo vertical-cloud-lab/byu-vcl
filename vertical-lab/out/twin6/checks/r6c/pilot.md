@@ -163,6 +163,7 @@ The pilot's own CPU seconds. Some of its runs shared this 4-vCPU runner (two cor
 
 * automated: two years with round 6d 101 CPU s, without `consum` 115, round 6b 102 (ratio to round 6b 1.00); five years 552 (5.45 times two years)
 * conventional: two years with round 6d 41 CPU s, without `consum` 34, round 6b 30 (ratio to round 6b 1.39); five years 93 (2.25 times two years)
+* timed again alone (`../r6d/retime.md`): round 6d's two-year runs took automated 1.01 times round 6b's CPU and 0.90 times the same runs without `consum`; conventional 1.24 times round 6b's CPU and 1.05 times the same runs without `consum`
 
 ## In one line
 
