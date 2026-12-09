@@ -92,7 +92,8 @@ supersede to the YouTube-admin table.
     [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0), [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs)
     and [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo). No earlier upload's privacy was changed, so
     b3kamYpyCpo is still public. All seven are in [the YouTube-admin table](#what-the-long-form-supersedes-and-what-is-still-up-round-21-part-3)
-    with their privacy as read back at 15:22 UTC.
+    with their privacy as read back at 15:22 UTC. (On 2026-12-09 [a `@claude-youtube` run](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7539057640)
+    unlisted b3kamYpyCpo, so all seven are unlisted now.)
 - **The files are kept** in `byu-vcl/vertical-lab-renders` (private) under `r21/v8/`, each read back from the dataset
   with the same sha256 and size ([`out/r21v8.json`](out/r21v8.json)). Both are also committed here, with their
   subtitles, records and descriptions as posted:
@@ -246,14 +247,16 @@ How to read the tables:
 
 - **The seven superseded uploads are still up,** one of them public (b3kamYpyCpo). The upload token can't change
   privacy. To resume: a `@claude-youtube` comment from Sterling, working from [the
-  table](#what-the-long-form-supersedes-and-what-is-still-up-round-21-part-3).
+  table](#what-the-long-form-supersedes-and-what-is-still-up-round-21-part-3). (Done on 2026-12-09 by [a
+  `@claude-youtube` run](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7539057640): b3kamYpyCpo is unlisted, so all seven are. None was deleted.)
 - **The overview's closing shot is still round 16's scene.** It is `speed_render.mp4` of 30 November, by
   `overview_speed.py`, as in the last two editions. To resume:
   1. Render `xvfb-run -a python3 overview_speed.py` on this branch. It writes over that file, so first point its
      output, and `SPEED` in `highlight_r21.py`, at a new path.
   2. Then `build`, `audit`, `narration-check`, `keep` and `upload` the overview again.
 - **The subtitles aren't on YouTube as captions.** The upload token's scopes (upload and read only) can't add them. The
-  SRT files are committed beside each MP4.
+  SRT files are committed beside each MP4. (Done on 2026-12-09 by [a `@claude-youtube` run](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7539057640): each SRT
+  is an English track on its video, byte for byte, beside YouTube's auto-generated one.)
 
 ### Running it (round 21, part 4)
 
@@ -282,7 +285,9 @@ verdict." Before that, merge Q1 and Q2 and fix the three small things their runs
   [IGm5YZ55c0I](https://www.youtube.com/watch?v=IGm5YZ55c0I) and every earlier long-form, 15 uploads in all. Round
   15's [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI) and round 12's
   [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) stay public: no earlier upload's privacy was changed (the
-  upload token can't change it).
+  upload token can't change it). (On 2026-12-09 [a `@claude-youtube` run](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7539057640) unlisted both, and added
+  [`out/longform_narration.srt`](out/longform_narration.srt) as the long-form's English captions, its 8 metric units
+  spelled the US way. `narration.json` has the US spellings since V9, so the next build's SRT will match.)
 - **The file is kept** in the lab's dataset as `r21/v5/vertical_lab_longform.mp4` (`byu-vcl/vertical-lab-renders`,
   private, revision `44ca6a2`), 864.0 MB, sha256
   `f6724ce093e96efa51625fc42d0f1d36561e5977d195c59fe73888a9f24fb547` (the dataset's own hash is the same). Its path
@@ -494,6 +499,8 @@ out of the table.
 - **The superseded uploads are still up,** two of them public (79FL6mTFSsI, G6_1FtXHmKI). The sixteen Q2 titles are
   still the file's name. The upload token can't change privacy or titles. To resume: a `@claude-youtube` comment from
   Sterling saying what to change, working from [the table at the end of this section](#what-the-long-form-supersedes-and-what-is-still-up-round-21-part-3).
+  (Done on 2026-12-09 by [a `@claude-youtube` run](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7539057640): both unlisted, so every superseded upload is,
+  and the sixteen retitled as proposed. None was deleted.)
 - **The machining route's dock camera still shows the south row's cable tray** (Q1's note, frames about 470 to 520
   and 740 to 790). It wasn't one of the three fixes asked for. To resume: aim the dock camera in
   [`mcell_route.py`](mcell_route.py) (its cameras block) below the tray, then `echo 2 > /tmp/vlab_slots/nslots &&
@@ -532,18 +539,23 @@ ARM_AUDIT=1 ARM_AUDIT_TAG=r21v5 VIZ3D_FPS=15 xvfb-run -a python3 audit_mir.py at
 
 ### What the long-form supersedes, and what is still up (round 21, part 3)
 
-For the `@claude-youtube` workflow, which can change privacy and titles (the upload token can't). The table has one
+For the `@claude-youtube` workflow, which can change privacy and titles (the upload token can't). It ran on
+2026-12-09 ([its report](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7539057640)): it unlisted the three rows that were public and gave the sixteen Q2 rows
+their proposed titles. The table has one
 row for each of the 54 uploads that round 21 superseded, and one row for each of Q2's sixteen uploads titled with only
 the file's name (Q2 said eleven). The superseded uploads are 15 long-forms, Q1's 6, Q2's 7, V2's 3, V3's 15, part
 3's 1 and part 4's 7 (four highlights and three overviews, added in part 4). V4's one upload replaced is among Q1's
 six, and V2's three include two of its own earlier ICP-MS uploads.
 
-- **Privacy** is as the channel reported it at 2026-12-06 15:22 UTC (`python3 youtube_upload.py status`, read only).
-  Part 4 read every row again. None had changed since 14:21. Every superseded upload is still up, and nothing was
-  changed. Three are public: G6_1FtXHmKI, 79FL6mTFSsI and b3kamYpyCpo.
-- **The proposed titles** are written from each clip's own captions, at most 100 characters each.
+- **Privacy** is as that run read it back at 2026-12-09 03:27 UTC, after its changes: every row is unlisted. The three
+  that were public, G6_1FtXHmKI, 79FL6mTFSsI and b3kamYpyCpo, were unlisted then. Nothing was deleted or set to
+  private. Before that, at 2026-12-06 15:22 UTC (`python3 youtube_upload.py status`, read only, and part 4's read of
+  every row), nothing had changed since 14:21.
+- **The proposed titles** are written from each clip's own captions, at most 100 characters each. The run set all
+  sixteen as proposed and read them back, so they are the videos' titles now. `out/youtube.json` has them, the old
+  ones as `title_at_upload`.
 
-| Superseded in | Video | What it is | Privacy now | Superseded by | Proposed title |
+| Superseded in | Video | What it is | Privacy now | Superseded by | Proposed title (set on 2026-12-09) |
 |---|---|---|---|---|---|
 | long-form | [c-xBEmRLq5k](https://www.youtube.com/watch?v=c-xBEmRLq5k) | the first long-form (rounds 1-6) | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
 | long-form | [myUrMHN7VBA](https://www.youtube.com/watch?v=myUrMHN7VBA) | long-form, round 7 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
@@ -551,9 +563,9 @@ six, and V2's three include two of its own earlier ICP-MS uploads.
 | long-form | [Y1cB7xoOZ_4](https://www.youtube.com/watch?v=Y1cB7xoOZ_4) | long-form, round 9 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
 | long-form | [aW5YoxPi0pM](https://www.youtube.com/watch?v=aW5YoxPi0pM) | long-form, round 10 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
 | long-form | [Dvtc3h4ZSkw](https://www.youtube.com/watch?v=Dvtc3h4ZSkw) | long-form, round 11 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
-| long-form | [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) | long-form, round 12 | **public** | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [G6_1FtXHmKI](https://www.youtube.com/watch?v=G6_1FtXHmKI) | long-form, round 12 | unlisted (public until 2026-12-09) | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
 | long-form | [ySiuvP9C190](https://www.youtube.com/watch?v=ySiuvP9C190) | long-form, round 13 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
-| long-form | [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI) | long-form, round 15 | **public** | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
+| long-form | [79FL6mTFSsI](https://www.youtube.com/watch?v=79FL6mTFSsI) | long-form, round 15 | unlisted (public until 2026-12-09) | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
 | long-form | [YWbplBXPC84](https://www.youtube.com/watch?v=YWbplBXPC84) | long-form, round 16 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
 | long-form | [cZq1quLN-gE](https://www.youtube.com/watch?v=cZq1quLN-gE) | long-form, round 17 (first upload) | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
 | long-form | [9H5qam-p6tA](https://www.youtube.com/watch?v=9H5qam-p6tA) | long-form, round 17 | unlisted | [x6InOLb7cOE](https://www.youtube.com/watch?v=x6InOLb7cOE) |  |
@@ -593,28 +605,28 @@ six, and V2's three include two of its own earlier ICP-MS uploads.
 | V3 | [Kt4l8KxMPhI](https://www.youtube.com/watch?v=Kt4l8KxMPhI) | `instruments/stream_cam.mp4` | unlisted | [EDnve1xio7k](https://www.youtube.com/watch?v=EDnve1xio7k) |  |
 | part 3 (V5) | [UQpwsU-9_V8](https://www.youtube.com/watch?v=UQpwsU-9_V8) | `r21/safety_batch.mp4`, M1's upload | unlisted | [K8-an125CDk](https://www.youtube.com/watch?v=K8-an125CDk) |  |
 | part 4 (V8) | [q08kX-WFmWQ](https://www.youtube.com/watch?v=q08kX-WFmWQ) | the highlight of 2026-12-01, cut from round 18's long-form | unlisted | [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) |  |
-| part 4 (V8) | [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) | the highlight of 2026-11-28, cut from round 16's long-form | **public** | [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) |  |
+| part 4 (V8) | [b3kamYpyCpo](https://www.youtube.com/watch?v=b3kamYpyCpo) | the highlight of 2026-11-28, cut from round 16's long-form | unlisted (public until 2026-12-09) | [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) |  |
 | part 4 (V8) | [lnpVq8JvnJM](https://www.youtube.com/watch?v=lnpVq8JvnJM) | the highlight of round 15 | unlisted | [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) |  |
 | part 4 (V8) | [Br2IlDjcysY](https://www.youtube.com/watch?v=Br2IlDjcysY) | the highlight of round 15, its first upload | unlisted | [ka0Jadq1s9I](https://www.youtube.com/watch?v=ka0Jadq1s9I) |  |
 | part 4 (V8) | [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0) | the overview of 2026-12-02, cut from round 19's long-form | unlisted | [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) |  |
 | part 4 (V8) | [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs) | the overview of 2026-11-30, cut from round 16's long-form | unlisted | [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) |  |
 | part 4 (V8) | [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo) | the overview of 2026-11-30, its first upload | unlisted | [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) |  |
-| Q2 (title) | [QyUM4MB69tw](https://www.youtube.com/watch?v=QyUM4MB69tw) | `r21/atom_bn.mp4`, titled "Vertical cloud lab: atom bn (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's crucible cleaned and recoated with boron nitride (3-D, round 21) |
-| Q2 (title) | [fdwR2OgieRs](https://www.youtube.com/watch?v=fdwR2OgieRs) | `r21/atom_cameras.mp4`, titled "Vertical cloud lab: atom cameras (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's three cameras, the top one swung aside to load (3-D, round 21) |
-| Q2 (title) | [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) | `r21/atom_container.mp4`, titled "Vertical cloud lab: atom container (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's powder brushed into its container, the valve shut (3-D, round 21) |
-| Q2 (title) | [DmaV5l0zZMA](https://www.youtube.com/watch?v=DmaV5l0zZMA) | `r21/atom_crucible_in.mp4`, titled "Vertical cloud lab: atom crucible in (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's furnace rebuilt by two arms, crucible to nut (3-D, round 21) |
-| Q2 (title) | [Cp-8TarX0oQ](https://www.youtube.com/watch?v=Cp-8TarX0oQ) | `r21/atom_crucible_out.mp4`, titled "Vertical cloud lab: atom crucible out (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's furnace taken apart by two arms (3-D, round 21) |
-| Q2 (title) | [QmXzucWW1hg](https://www.youtube.com/watch?v=QmXzucWW1hg) | `r21/atom_latch.mp4`, titled "Vertical cloud lab: atom latch (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's furnace lid unlatched, opened and clamped again (3-D, round 21) |
-| Q2 (title) | [bg8u_TNUbo4](https://www.youtube.com/watch?v=bg8u_TNUbo4) | `r21/atom_plate.mp4`, titled "Vertical cloud lab: atom plate (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's ultrasonic plate changed, checked and logged (3-D, round 21) |
-| Q2 (title) | [AIwBv4Kyq-c](https://www.youtube.com/watch?v=AIwBv4Kyq-c) | `r21/atom_vacuum.mp4`, titled "Vertical cloud lab: atom vacuum (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the atomizer's chamber vacuumed by an arm, a grounded Nilfisk (3-D, round 21) |
-| Q2 (title) | [HxonxsuIvO0](https://www.youtube.com/watch?v=HxonxsuIvO0) | `r21/base_cameras.mp4`, titled "Vertical cloud lab: base cameras (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: three cameras on each MiR250, at the VLM and the atomizer (3-D, round 21) |
-| Q2 (title) | [vwKEQFPcqsk](https://www.youtube.com/watch?v=vwKEQFPcqsk) | `r21/base_cameras_atomizer.mp4`, titled "Vertical cloud lab: base cameras atomizer (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: a MiR250's three cameras at the atomizer (3-D, round 21) |
-| Q2 (title) | [20CTNPXntMc](https://www.youtube.com/watch?v=20CTNPXntMc) | `r21/base_cameras_vlm.mp4`, titled "Vertical cloud lab: base cameras vlm (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: a MiR250's three cameras at the VLM's opening (3-D, round 21) |
-| Q2 (title) | [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) | `r21/icpms.mp4`, titled "Vertical cloud lab: icpms (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: an ICP-MS station on the floor, its acids in a fume hood (3-D, round 21) |
-| Q2 (title) | [sgwlCdliO3U](https://www.youtube.com/watch?v=sgwlCdliO3U) | `r21/machining_cell.mp4`, titled "Vertical cloud lab: machining cell (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: a charge cup turned, washed in IPA, dried, weighed and racked (3-D, round 21) |
-| Q2 (title) | [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) | `r21/scaleup.mp4`, titled "Vertical cloud lab: scaleup (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: scaling up: 400 mm builds on an EOS, a propeller rebuilt by DED (3-D, round 21) |
-| Q2 (title) | [z7xUmHLugHA](https://www.youtube.com/watch?v=z7xUmHLugHA) | `r21/timelapse.mp4`, titled "Vertical cloud lab: timelapse (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: the first year at speed, hour by hour to month by month (3-D, round 21) |
-| Q2 (title) | [FPCo0ZeeoQM](https://www.youtube.com/watch?v=FPCo0ZeeoQM) | `r21/upkeep_clip.mp4`, titled "Vertical cloud lab: upkeep clip (3-D animation) (round 21)" | unlisted | not superseded | Vertical cloud lab: upkeep in the workflow: a balance check, an indenter tip changed (3-D, round 21) |
+| Q2 (title) | [QyUM4MB69tw](https://www.youtube.com/watch?v=QyUM4MB69tw) | `r21/atom_bn.mp4`, titled "Vertical cloud lab: atom bn (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the atomizer's crucible cleaned and recoated with boron nitride (3-D, round 21) |
+| Q2 (title) | [fdwR2OgieRs](https://www.youtube.com/watch?v=fdwR2OgieRs) | `r21/atom_cameras.mp4`, titled "Vertical cloud lab: atom cameras (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the atomizer's three cameras, the top one swung aside to load (3-D, round 21) |
+| Q2 (title) | [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) | `r21/atom_container.mp4`, titled "Vertical cloud lab: atom container (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the atomizer's powder brushed into its container, the valve shut (3-D, round 21) |
+| Q2 (title) | [DmaV5l0zZMA](https://www.youtube.com/watch?v=DmaV5l0zZMA) | `r21/atom_crucible_in.mp4`, titled "Vertical cloud lab: atom crucible in (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the atomizer's furnace rebuilt by two arms, crucible to nut (3-D, round 21) |
+| Q2 (title) | [Cp-8TarX0oQ](https://www.youtube.com/watch?v=Cp-8TarX0oQ) | `r21/atom_crucible_out.mp4`, titled "Vertical cloud lab: atom crucible out (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the atomizer's furnace taken apart by two arms (3-D, round 21) |
+| Q2 (title) | [QmXzucWW1hg](https://www.youtube.com/watch?v=QmXzucWW1hg) | `r21/atom_latch.mp4`, titled "Vertical cloud lab: atom latch (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the atomizer's furnace lid unlatched, opened and clamped again (3-D, round 21) |
+| Q2 (title) | [bg8u_TNUbo4](https://www.youtube.com/watch?v=bg8u_TNUbo4) | `r21/atom_plate.mp4`, titled "Vertical cloud lab: atom plate (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the atomizer's ultrasonic plate changed, checked and logged (3-D, round 21) |
+| Q2 (title) | [AIwBv4Kyq-c](https://www.youtube.com/watch?v=AIwBv4Kyq-c) | `r21/atom_vacuum.mp4`, titled "Vertical cloud lab: atom vacuum (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the atomizer's chamber vacuumed by an arm, a grounded Nilfisk (3-D, round 21) |
+| Q2 (title) | [HxonxsuIvO0](https://www.youtube.com/watch?v=HxonxsuIvO0) | `r21/base_cameras.mp4`, titled "Vertical cloud lab: base cameras (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: three cameras on each MiR250, at the VLM and the atomizer (3-D, round 21) |
+| Q2 (title) | [vwKEQFPcqsk](https://www.youtube.com/watch?v=vwKEQFPcqsk) | `r21/base_cameras_atomizer.mp4`, titled "Vertical cloud lab: base cameras atomizer (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: a MiR250's three cameras at the atomizer (3-D, round 21) |
+| Q2 (title) | [20CTNPXntMc](https://www.youtube.com/watch?v=20CTNPXntMc) | `r21/base_cameras_vlm.mp4`, titled "Vertical cloud lab: base cameras vlm (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: a MiR250's three cameras at the VLM's opening (3-D, round 21) |
+| Q2 (title) | [dwLQOLSrB6E](https://www.youtube.com/watch?v=dwLQOLSrB6E) | `r21/icpms.mp4`, titled "Vertical cloud lab: icpms (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: an ICP-MS station on the floor, its acids in a fume hood (3-D, round 21) |
+| Q2 (title) | [sgwlCdliO3U](https://www.youtube.com/watch?v=sgwlCdliO3U) | `r21/machining_cell.mp4`, titled "Vertical cloud lab: machining cell (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: a charge cup turned, washed in IPA, dried, weighed and racked (3-D, round 21) |
+| Q2 (title) | [UHO9Vx1rgeg](https://www.youtube.com/watch?v=UHO9Vx1rgeg) | `r21/scaleup.mp4`, titled "Vertical cloud lab: scaleup (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: scaling up: 400 mm builds on an EOS, a propeller rebuilt by DED (3-D, round 21) |
+| Q2 (title) | [z7xUmHLugHA](https://www.youtube.com/watch?v=z7xUmHLugHA) | `r21/timelapse.mp4`, titled "Vertical cloud lab: timelapse (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the first year at speed, hour by hour to month by month (3-D, round 21) |
+| Q2 (title) | [FPCo0ZeeoQM](https://www.youtube.com/watch?v=FPCo0ZeeoQM) | `r21/upkeep_clip.mp4`, titled "Vertical cloud lab: upkeep clip (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: upkeep in the workflow: a balance check, an indenter tip changed (3-D, round 21) |
 
 ## Round 21's merged-scene renders, queue Q1 (2026-12-06)
 
