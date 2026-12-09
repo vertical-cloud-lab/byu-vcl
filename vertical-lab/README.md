@@ -72,6 +72,31 @@ six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they 
   1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
   90 % of two years' money in about a year and then idles.
 
+## Fabrication and integration gaps: what the MIT HTMAA crosswalk shows we haven't planned (#555, 2026-12-09)
+
+[`notes/fabrication-gaps.md`](notes/fabrication-gaps.md) applies
+[#554](https://github.com/vertical-cloud-lab/byu-vcl/issues/554)'s comparison with MIT's *How to Make (Almost)
+Anything* to the vertical lab. Everything here is still drawn, sourced or simulated; for five pieces it links what is
+decided, then gives what is missing, the cost, the time and what it would prove.
+
+- **1. A bench prototype of the tray coupling:** one tray corner and one dock with a real CombiTac, about $9,500 and
+  8-10 weeks, to measure the capture envelope, plugging force, make and break order, contact heating, leaks and life
+  that `coupling.py` and `upkeep.py` now assume.
+- **2. Scanning the rooms:** seven methods against the checks' 30 mm, 10 mm and 20 mm margins. Only a terrestrial
+  scanner holds the floor's; phone LiDAR is a sketch; the S1 is for parts. MiR's spec sheet asks 1,200-1,800 mm to
+  pivot where `check_floor` allows the body's 1,048 mm, and 800 mm or more for a doorway where PR #441 models CB 154's
+  at 0.75-0.77 m.
+- **3. Instrument integration:** every instrument with its interface and a verdict. None ships SiLA 2 or LADS; of
+  55 entries for bought equipment, 8 are ready and 21 need a workaround. One station contract over SiLA 2 for
+  instruments and OPC UA for machinery; CubOS already has a SiLA 2 server, so the CubXL installs it.
+- **4. Custom electronics:** bought PLCs and controllers, with a hardwired interlock; the only board of the lab's own
+  is a tray-ID chip. The docks' own parts, about $50,000-56,000 for 14, are in no budget.
+- **5. Molded and soft parts:** print gripper pads, then cast urethane on the fingers that carry load; buy every
+  standard seal.
+
+What to do first: send the Stäubli and Kardex questions and add the docks to the budget, build the coupling rig, prove
+the station contract on the CubXL, doser and OT-2, and measure CB 154: about $10,500 in all.
+
 ## Round 21, V9: the machining route's dock camera under the cable tray, and the records after the YouTube-admin run (2026-12-09)
 
 Sterling's `@claude-super` hand-off on PR #318 (2026-12-09): "Aim the camera below the tray, so the tray isn't in
