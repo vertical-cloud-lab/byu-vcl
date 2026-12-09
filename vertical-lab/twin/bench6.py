@@ -137,8 +137,8 @@ def _supply(v):
 # 6d's rule stays as ``cons_rule=cap``, run ids ending ``_cons_rule-cap``, for pilots only), adds ``nocons`` to tier 2
 # (the grid with the consumables allowed to run out, paired by seed) and a fifth switch, ``cold``: the lab learns from
 # cold melts (``no-cold`` turns it off).
-R6C_KEYS = ("used", "hetero", "stock", "consum", "cold", "uncap", "think", "bound")  # twin.round6c.R6C (a test holds them
-#                                                                                        equal)
+# twin.round6c.R6C (a test holds them equal)
+R6C_KEYS = ("used", "hetero", "stock", "consum", "cold", "uncap", "think", "bound")
 DAYS6C = 1826                          # the grid's horizon from round 6c: five years (Sterling, PR 427, 2026-12-05)
 DECADE = 3652                          # the decade run's
 ARMS6C = (("vertical", "parallel", "generous"), ("conventional", "external", "generous"))

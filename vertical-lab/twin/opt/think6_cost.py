@@ -469,15 +469,17 @@ def markdown6g(c: dict) -> str:
             if b and "n" in b:
                 bd.append(f"{cc} n = {b['n']:,}, day {b['day']}, {b['m']:,}")
             elif b:
-                bd += [f"{cc} {nd} day {x['day']}, {x['m']:,}" for nd, x in sorted(b.items(), key=lambda kv: kv[1]["day"])]
+                bd += [f"{cc} {nd} day {x['day']}, {x['m']:,}"
+                       for nd, x in sorted(b.items(), key=lambda kv: kv[1]["day"])]
         thr = "" if a.get("saas_max_h") is None else f"{a['saas_max_h']:g} h"
         L.append(f"| {pol} | {lab} | {hz} | {thr} | {a['bound_h']:g} h | "
                  f"{a['think_h']:,.1f} | {by.get('fit', 0) / 3600:,.1f} | {by.get('rebuild', 0) / 3600:,.1f} | "
                  f"{by.get('nuts', 0) / 3600:,.1f} | {by.get('acq', 0) / 3600:,.1f} | {a['think_h_unbounded']:,.1f} | "
                  f"{'; '.join(rows)} | {'; '.join(bd) or '-'} | {'; '.join(sw) or '-'} |")
-    L += ["", "Rows at the end: GP-BO's and SAASBO's results, or a network's largest node, all of them (the GP fits on "
-          "at most its bound's rows). Bounded: when its GP (GP-BO, SAASBO after its switch) or each network node passed "
-          "the threshold, and the rows it keeps from then on. Decisions: acquisitions (GP-BO, SAASBO) or the network's "
+    L += ["", "Rows at the end: GP-BO's and SAASBO's results, or a network's largest node, all of them (the GP fits "
+          "on at most its bound's rows). Bounded: when its GP (GP-BO, SAASBO after its switch) or each network node "
+          "passed the threshold, and the rows it keeps from then on; past it, a GP refits once its rows have grown by "
+          "gp.BOUND_GROWTH since its last refit. Decisions: acquisitions (GP-BO, SAASBO) or the network's "
           "decisions. BOFN-SAAS: BOFN's rates and decisions with a SAAS GP on its print, section and pip nodes "
           "(aluminum) and ded, pip and screen nodes (copper), its decisions at BOFN's law (a lower bound).", ""]
     return "\n".join(L) + "\n"
