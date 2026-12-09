@@ -47,7 +47,8 @@ WAVE_H = 5.2                                # hours of runs a GitHub-hosted job 
 # ------------------------------------------------------------------------------------------------- a fit's cost
 def fit_law(rows, key: str, source: str = "runner") -> dict:
     """``t_fit(n)`` for a campaign from the record's timing fits made at ``source`` (CPU seconds, one CPU)."""
-    b = [r for r in rows if r["event"] == "bench_fit" and r["campaign"] == key and r.get("source") == source
+    b = [r for r in rows if r["event"] == "bench_fit" and r.get("model", "saas_nuts") == "saas_nuts" and "nuts" in r
+         and r["campaign"] == key and r.get("source") == source
          and r.get("defaults", True) and r["hw"].get("cpus_allowed") == 1 and not r["sw"].get("jax_x64")]
     if not b:
         return {}

@@ -73,3 +73,20 @@ picks and the draws, or BOFN's nodes and their n. It also adds the run's context
 |---|---|
 | `wall_s`, `cpu_s` | The decision's own time, the NUTS fits it set off left out |
 | `nuts_in_call_s` | Seconds of NUTS fits inside the call (they have their own rows) |
+
+## Round 6f's rows: every GP uncapped (PR 427, 2026-12-09)
+
+Round 6f times what a GP's fit and acquisition cost once it keeps every row, for each model the twin uses, at n = 600,
+1,000, 1,500 and 2,000 in both campaigns' dimensions ([`checks/r6f/timing.py`](../checks/r6f/timing.py), one CPU, round
+6's pin), and adds the rows to this record with the fields above and these. The laws the twin charges a suggestion
+with are fitted to them ([`checks/r6f/laws.py`](../checks/r6f/laws.py), `twin/opt/think6.py`).
+
+| Field | Meaning |
+|---|---|
+| `event` | also `bench_acq` (a timed acquisition), `bench_grad` (one leapfrog step of the SAAS GP's NUTS chain: its potential and gradient, jitted, the median of `reps`) and `bench_mem` (a process's resident memory after a network's decision: `rss_mb`, and `hwm_mb`, its peak so far) |
+| `model` | `gp_map` (the default GP: GP-BO's, and each network node's kind), `saas_nuts` (SAASBO's SAAS GP), `net_bofn3`, `net_pkgfn3` (a network's whole decision). A row without it is a SAAS NUTS fit (PR 552's `bench_fit` rows) |
+| `fit` | `map` (a MAP fit of the hyperparameters, BoTorch's `fit_gpytorch_mll`) or `rebuild` (the GP rebuilt on its rows with the hyperparameters it has, plus its first prediction, which factors the kernel matrix) |
+| `evals`, `full`, `eval_s` | A `map` fit's optimizer evaluations of the marginal likelihood and its gradient, whether the fit ran to its end (`full: false`: stopped after `evals`, past n = 1,000, to time an evaluation), and the seconds an evaluation |
+| `nodes` | A network row's nodes: each node's rows (`n`), inputs (`d`), outputs and seconds (a `rebuild` row), or each node's rows (`bench_acq`, `bench_mem`) |
+| `acq` | A `bench_acq` row's acquisition: GP-BO's and SAASBO's `ei_per_usd_kb` (the kriging believer for `pending` designs in flight, then `picks` picks of EI per dollar over a `pool` of candidates; SAASBO's over its `draws`), or a network's (`what`: `all`, a whole decision, or `new`, its new designs alone) |
+| `data.kind` | also `late_ckpt_inflated`: a network's day-300 checkpoint (`ckpt`) with each node's rows grown to n by repeating its own rows with a 1 % jitter |
