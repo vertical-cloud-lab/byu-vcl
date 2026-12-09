@@ -1,0 +1,1935 @@
+{
+ "clip": "v1_tray",
+ "frames": 645,
+ "fps": 30.0,
+ "every": 1,
+ "frames_checked": 645,
+ "frames_moving": 272,
+ "frames_with_collisions": 58,
+ "runs": [
+  {
+   "label": "",
+   "first_frame": 40,
+   "last_frame": 40,
+   "frames": 1,
+   "depth_mm": 25.0,
+   "pairs": [
+    {
+     "mover": "a0004",
+     "body": "a0004",
+     "other": "a0201",
+     "other_group": "a0201",
+     "depth_mm": 25.0,
+     "body_label": "19 in. rack frame (12U, 580 mm tall)",
+     "other_label": "Process fiber (armoured, \u2265 70 mm bend radius, drawn at 75-77 mm)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 168,
+   "last_frame": 171,
+   "frames": 4,
+   "depth_mm": 12.0,
+   "pairs": [
+    {
+     "mover": "a0206",
+     "body": "a0206",
+     "other": "a0229",
+     "other_group": "a0229",
+     "depth_mm": 12.0,
+     "body_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "other_label": "Guard door rail (top + bottom)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 181,
+   "last_frame": 198,
+   "frames": 18,
+   "depth_mm": 12.0,
+   "pairs": [
+    {
+     "mover": "a0209",
+     "body": "a0209",
+     "other": "a0229",
+     "other_group": "a0229",
+     "depth_mm": 12.0,
+     "body_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "other_label": "Guard door rail (top + bottom)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 208,
+   "last_frame": 211,
+   "frames": 4,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 50.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 212,
+   "last_frame": 218,
+   "frames": 7,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 50.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 50.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 219,
+   "last_frame": 220,
+   "frames": 2,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 25.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 221,
+   "last_frame": 221,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 25.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 3.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 222,
+   "last_frame": 222,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 25.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 12.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 3.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 3.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 223,
+   "last_frame": 223,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 50.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 25.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0207",
+     "other_group": "a0207",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Filter inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0224",
+     "other_group": "a0224",
+     "depth_mm": 12.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Guard frame (20 mm T-slot)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0224",
+     "other_group": "a0224",
+     "depth_mm": 12.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Guard frame (20 mm T-slot)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 224,
+   "last_frame": 225,
+   "frames": 2,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 999.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 50.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 50.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0207",
+     "other_group": "a0207",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Filter inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0224",
+     "other_group": "a0224",
+     "depth_mm": 25.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Guard frame (20 mm T-slot)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0224",
+     "other_group": "a0224",
+     "depth_mm": 25.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Guard frame (20 mm T-slot)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0205",
+     "other_group": "a0205",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Pump inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 226,
+   "last_frame": 226,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0207",
+     "other_group": "a0207",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Filter inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 50.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 50.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0205",
+     "other_group": "a0205",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Pump inlet (KF-25)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 227,
+   "last_frame": 227,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0207",
+     "other_group": "a0207",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Filter inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 50.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 50.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0205",
+     "other_group": "a0205",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Pump inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0220",
+     "other_group": "a0220",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 228,
+   "last_frame": 228,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0207",
+     "other_group": "a0207",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Filter inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0205",
+     "other_group": "a0205",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Pump inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 50.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 25.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0220",
+     "other_group": "a0220",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 6.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 229,
+   "last_frame": 231,
+   "frames": 3,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0207",
+     "other_group": "a0207",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Filter inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0205",
+     "other_group": "a0205",
+     "depth_mm": 50.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Pump inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 50.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 50.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0211",
+     "other_group": "a0211",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Blower outlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0206",
+     "other_group": "a0206",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0220",
+     "other_group": "a0220",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 232,
+   "last_frame": 232,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 50.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0207",
+     "other_group": "a0207",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Filter inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0211",
+     "other_group": "a0211",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Blower outlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0205",
+     "other_group": "a0205",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Pump inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 25.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 25.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0220",
+     "other_group": "a0220",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0209",
+     "other_group": "a0209",
+     "depth_mm": 6.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 233,
+   "last_frame": 233,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 25.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0211",
+     "other_group": "a0211",
+     "depth_mm": 25.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Blower outlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 25.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 25.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0220",
+     "other_group": "a0220",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0207",
+     "other_group": "a0207",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Filter inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0205",
+     "other_group": "a0205",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Pump inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0219",
+     "body": "a0219",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0204",
+     "other_group": "a0204",
+     "depth_mm": 3.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 234,
+   "last_frame": 234,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 25.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0220",
+     "other_group": "a0220",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0211",
+     "other_group": "a0211",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Blower outlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0205",
+     "other_group": "a0205",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Pump inlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0219",
+     "body": "a0219",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0207",
+     "other_group": "a0207",
+     "depth_mm": 6.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Filter inlet (KF-25)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 235,
+   "last_frame": 235,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0220",
+     "other_group": "a0220",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0211",
+     "other_group": "a0211",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Blower outlet (KF-25)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0219",
+     "body": "a0219",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0223",
+     "body": "a0223",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 6.0,
+     "body_label": "O2 sample line (1/8 in. 316L)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0205",
+     "other_group": "a0205",
+     "depth_mm": 3.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Pump inlet (KF-25)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 236,
+   "last_frame": 236,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0219",
+     "body": "a0219",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0215",
+     "body": "a0215",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0220",
+     "other_group": "a0220",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0211",
+     "other_group": "a0211",
+     "depth_mm": 3.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Blower outlet (KF-25)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 237,
+   "last_frame": 237,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0219",
+     "body": "a0219",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 25.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0215",
+     "body": "a0215",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0220",
+     "other_group": "a0220",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 6.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 238,
+   "last_frame": 238,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0215",
+     "body": "a0215",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 25.0,
+     "body_label": "Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0219",
+     "body": "a0219",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 25.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 12.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    },
+    {
+     "mover": "a0215",
+     "body": "a0215",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0218",
+     "body": "a0218",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 6.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 239,
+   "last_frame": 239,
+   "frames": 1,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0215",
+     "body": "a0215",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 25.0,
+     "body_label": "Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0219",
+     "body": "a0219",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 25.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0215",
+     "body": "a0215",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 12.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    },
+    {
+     "mover": "a0220",
+     "body": "a0220",
+     "other": "a0087",
+     "other_group": "a0087",
+     "depth_mm": 3.0,
+     "body_label": "Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)",
+     "other_label": "Vacuum port (KF-25, stub welded into the adapter plate)",
+     "kind": null
+    }
+   ]
+  },
+  {
+   "label": "",
+   "first_frame": 240,
+   "last_frame": 242,
+   "frames": 3,
+   "depth_mm": 999.0,
+   "pairs": [
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 999.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0219",
+     "body": "a0219",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 50.0,
+     "body_label": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0215",
+     "body": "a0215",
+     "other": "a0225",
+     "other_group": "a0225",
+     "depth_mm": 25.0,
+     "body_label": "Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)",
+     "other_label": "Laser guard panels (1.5 mm aluminium)",
+     "kind": null
+    },
+    {
+     "mover": "a0222",
+     "body": "a0222",
+     "other": "a0071",
+     "other_group": "a0071",
+     "depth_mm": 25.0,
+     "body_label": "Argon line (1/4 in. 316L)",
+     "other_label": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+     "kind": null
+    },
+    {
+     "mover": "a0215",
+     "body": "a0215",
+     "other": "a0221",
+     "other_group": "a0221",
+     "depth_mm": 12.0,
+     "body_label": "Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)",
+     "other_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "kind": null
+    },
+    {
+     "mover": "a0221",
+     "body": "a0221",
+     "other": "a0189",
+     "other_group": "a0189",
+     "depth_mm": 12.0,
+     "body_label": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+     "other_label": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+     "kind": null
+    }
+   ]
+  }
+ ],
+ "expected_frames": 0,
+ "expected_kinds": {},
+ "fcl_pairs_checked": 4914,
+ "seconds": 4.6,
+ "rules": "A group \"moves\" in a frame when its world matrix changed since the last audited frame (by more than 1e-6). Groups that moved by the same rigid motion (a MiR with its cabinet, its holders and the parts on them) form one cluster and are not checked against each other: their relative poses didn't change, so no new contact can appear between them. Every visible body of a moving group is checked against every other visible body except its own group's subtree and ancestors, the arms and what they hold (the arm checks do those), liquids, and the floor with its markings (anything whose top is within FLOOR_MM, 6 mm, of z = 0: tape is paint, and a MiR's skirt is drawn down to the floor): world boxes first, all at once, then FCL on the meshes of the pairs whose boxes overlap (BVHs built only for those). The contacts a group had at its last pose before it started moving are its baseline and are left out while it keeps moving, until that pair comes apart; a new contact counts if depth() puts it deeper than DEPTH_MM (1.5 mm), so a tray set down on a table or a MiR rolling onto a floor plate isn't reported.",
+ "method": "lpbfvid.audit_record: the stage-2 record replayed into PR 318's collide.Movers, every frame",
+ "note": "the machining's own contacts are counted by kind in expected_kinds; the full list is in lpbfvid.audit_record's own output"
+}

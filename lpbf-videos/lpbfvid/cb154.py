@@ -306,9 +306,16 @@ class Room:
                             h=hi[2] - lo[2]))
             self.names.setdefault(f"enclosure:side:{side}", []).append(name)
 
-    def push_strips(self, side, xy, half_width=420.0, reach=900.0, height=1300.0):
+    def push_strips(self, side, xy, half_width=420.0, reach=900.0, height=1300.0, going=None, cap=72.0):
         """Part strip curtain `side` (0: the page-bottom face's doorway, 1: the page-right face's) around something at
-        world xy: strips within half_width of it sideways swing up and away, more the nearer it is to the doorway."""
+        world xy: strips within half_width of it sideways swing up and away, more the nearer it is to the doorway.
+
+        going: the way it travels through the doorway, +1 or -1 along world y (side 0) or x (side 1). The strips then
+        swing that way on both sides of the doorway, trailing behind it; None swings them away from the side it is on
+        (so they swing back towards it once it is through). cap: the most a strip swings (deg). The strips are drawn
+        rigid and 2 m long: swung 64 deg (height 1700 mm, as video 2's lift table has them) they reach 1.86 m into the
+        enclosure, onto the multi-doser's table; 40 deg keeps them 0.4 m short of it and off the printer's bench
+        (video 4b's STRIP_CAP). They are soft for the audits (vinyl; they bend round what passes)."""
         x, y = float(xy[0]), float(xy[1])
         for s in self.strips.get(side, []):
             top = s["top"]
@@ -321,8 +328,11 @@ class Room:
             near = max(0.0, 1.0 - abs(through) / reach) * max(0.0, 1.0 - max(0.0, abs(lateral) - half_width * 0.6) / (half_width * 0.6))
             # the strip is pushed in the direction of travel: it trails behind whatever passes
             lift = math.degrees(math.atan2(height, max(abs(through), 150.0))) * 0.75
-            ang = near * min(72.0, lift)
-            sign = 1.0 if through >= 0 else -1.0
+            ang = near * min(72.0, cap, lift)
+            if going is None:
+                sign = 1.0 if through >= 0 else -1.0
+            else:
+                sign = -1.0 if going > 0 else 1.0
             if s["along_x"]:
                 sign = -sign
             self.sc.gmat[s["group"]] = R(axis, sign * ang, tuple(top)) if ang > 0.2 else np.eye(4)

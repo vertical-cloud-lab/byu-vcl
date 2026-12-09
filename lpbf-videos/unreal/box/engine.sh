@@ -21,6 +21,9 @@ case "${1:-}" in
     zip="$1"
     [[ -f "$zip" ]] || { echo "engine: no file $zip"; exit 1; }
     mkdir -p "$LPBF_WORK/ue/UnrealEngine"
+    # start() unpacks as ue4 when this is root, so the folder has to be ue4's (2026-12-01: left as root's, every one
+    # of the zip's 299,956 files was refused and unzip ended with exit 50)
+    if [[ "$(id -u)" == "0" ]]; then chown "$UE_USER" "$LPBF_WORK/ue" "$LPBF_WORK/ue/UnrealEngine"; fi
     if [[ -e "$ROOT/ue_path" ]]; then mv -f "$ROOT/ue_path" "$ROOT/ue_path.prev"; fi
     start engine "$LOGS/engine.log" "cd '$LPBF_WORK/ue/UnrealEngine' && unzip -q -o '$zip' && echo unpacked"
     exit 0

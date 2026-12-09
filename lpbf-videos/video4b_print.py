@@ -1,19 +1,27 @@
 """Video 4, second half: one iteration of the cycle at the desktop LPBF printer.
 
-    cd lpbf-videos; export PATH=/tmp/bin:$PATH
+    cd lpbf-videos; export PATH=/tmp/venv/bin:$PATH
     xvfb-run -a -s "-screen 0 1920x1080x24" python video4b_print.py          # -> out/clean/video4b_print.mp4
     VIZ3D_SIZE=640x360 VIZ3D_FPS=10 ...                                         # a draft
-    python video4b_print.py audit                                               # the two drives' floor clearances only
+    python video4b_print.py audit                                               # the drives' floor clearances only
+    ARM_AUDIT=1 python video4b_print.py         # the arms' collision audit, nothing rendered (collide.py's report)
+    V4B_STOP=7 (stop after beat 7)  V4B_TRACE=1 (each move with its time)  V4B_DIAG=1 V4B_DIAG_POSES="x,y,z[,yaw];
+    c x,y,z[,ax,ay]" (every IK branch at plate-finger poses in the printer, or on arm 2's cabinet, and what it hits)
 
-Text-free. In the shared set's enclosure layout (lpbfvid/stage.py): the printer stands on its bench inside the
-atomizer enclosure, against the wall that faces the atomizer. It starts where video4a_powder.py ends: the
-rePowder's container stands on that bench at its free right-hand end (lpbfvid.powdercan.HANDOFF_AT), arm 1 waits
-arm-folded on the open floor right of the bench (powdercan.A1_END) and arm 2 is on its charger outside
-(powdercan.A2_WAIT).
+Text-free. In the shared set's enclosure layout (lpbfvid/stage.py, lpbfvid/places.py): the printer stands on its
+bench inside the atomizer enclosure, against the wall that faces the atomizer, and the charge station is inside too
+(the multi-doser on a table by the page-right wall, the vacuum press and the cup rack between the rePowder and the
+argon rack: lpbfvid.chargestation). It starts where video4a_powder.py ends: the rePowder's container stands on the
+printer's bench at its free right-hand end (lpbfvid.powdercan.HANDOFF_AT), arm 1 waits arm-folded on the open floor
+right of the bench (powdercan.A1_END) and arm 2 is on its charger outside (powdercan.A2_WAIT); the furnace's lid
+is shut and latched and its top camera arm parked for loading (lpbfvid.furnace.Furnace dresses it, with the tong and
+the pin's rest on arm 1's cabinet), a clean container is on the outlet, clamped and its valve open, and video 4a's
+lift (ours, invented: drawn here from the same few lines) is home under it (dress_enclosure, dress_arm1). The full
+container's valve is shut (its lever pulled down, PR 318's atom_container), as video 4a left it.
 
-   1  arm 1 backs out through the strip doorway in the enclosure's page-bottom face and goes round to the
-      multi-doser on the prep table outside (powdercan.DOSER_STOP); arm 2 leaves its charger, comes in through the
-      page-right doorway and drives up to the printer
+   1  arm 1 drives out through the strip doorway in the enclosure's page-right face to its charger (stage.PARK[0],
+      where video 4a starts it); arm 2 leaves its charger, comes in through the same doorway and drives into the
+      aisle to the printer
    2  arm 2 slides the guard door open and takes the printer's reservoir out on its dovetail
    3  the reservoir goes into a fill dock on the bench's front edge, at its free end; the container is turned
       valve-down onto the dock's funnel, the valve is opened and the powder runs across; container back, reservoir
@@ -21,15 +29,19 @@ arm-folded on the open floor right of the bench (powdercan.A1_END) and arm 2 is 
    4  guard door shut, argon purge
    5  the print: dose, spread, laser, piston down; two layers at their own pace, then the build runs fast
    6  cool; guard door open; arm 2 pulls the chamber door down
-   7  the piston lifts the plate; arm 2 vacuums the loose powder away in three lanes
-   8  plate fingers on; the plate comes off its bayonet (two 30 degree turns), out through the door, onto the
-      rack on the MiR; a fresh plate goes in and is locked; plate fingers off
-   9  overflow jar out by its fin and a clean one in; cover-slide drawer out and back
-  10  chamber door shut, guard door shut; the room, with arm 1 at the multi-doser again
+   7  the piston lifts the plate; plate fingers on; the plate comes off its bayonet (four 15 degree turns, the
+      fingers letting go and taking it again between them), out through the door, onto the rack on the MiR
+   8  the brush (a plate blank with a bristle pad, taken by the same plate fingers from its well at the far end of
+      the cabinet) sweeps the loose powder along the floor, lane by lane, into the overflow trough, which runs the
+      floor's whole width (ours)
+   9  a fresh plate goes in and is locked (four 15 degree turns); plate fingers off
+  10  cover-slide drawer out and back; arm 2 shuts the chamber door by its handle; the overflow jar out by its fin,
+      holding the run's swept powder, and a clean one in
+  11  guard door shut; arm 2 drives back out through the page-right doorway to its charger; the room
 
-The printer and its motions are digital-alloy-lab PR 266's (cad/lpbf_low.py); the plate fingers and the vacuum
-wand are that PR's own (analysis/robot/eoat.py). What is assumed or simplified is in NOTES below and printed at
-the end of a run.
+The printer and its motions are digital-alloy-lab PR 266's (cad/lpbf_low.py); the plate fingers are that PR's own
+(analysis/robot/eoat.py). The brush and the widened overflow trough are ours (lpbfvid/brush.py says why). What is
+assumed or simplified is in NOTES below and printed at the end of a run.
 """
 from __future__ import annotations
 
@@ -42,7 +54,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lpbfvid import base, stage, robots, printer, powdercan     # noqa: E402
+from lpbfvid import base, stage, robots, printer, powdercan, places, chargestation, brush     # noqa: E402
 from lpbfvid.base import R, S, T                                 # noqa: E402
 
 import pyvista as pv            # noqa: E402
@@ -67,19 +79,55 @@ NOTES = [
     "Arm 2 works the whole cycle from one stop in the enclosure's aisle, in front of the atomizer: 400 mm right of the "
     "printer's centre, as it stood at the island, and 949 mm in front of it (103 mm nearer than at the island, so its "
     "MiR clears the heat exchanger by 66 mm; 117 mm off the bench).",
-    "Arm 1 backs out through the page-bottom strip doorway and arm 2 comes in through the page-right one, one after "
-    "the other; neither doorway has room for two. Both doorways are drawn without the frame post PR 441 puts in each "
-    "opening (see lpbfvid/cb154.py).",
+    "The charge station is inside the enclosure (lpbfvid.places): the multi-doser's table by the page-right wall and "
+    "the press table beside the rePowder leave one way into the aisle, between the bench's end and the doser's table. "
+    "A unit parked at the multi-doser closes it (its outline comes within 667 mm of the bench there; a MiR250 with its "
+    "Class D unit is 790 mm across), so arm 1 does not wait at the doser in this half: it goes out to its charger, "
+    "where video 4a starts it, and arm 2 comes in after it. Both use the page-right doorway, one after the other; it "
+    "is drawn without the frame post PR 441 puts in the opening (see lpbfvid/cb154.py).",
+    "Least clearances on the floor (v3_plan's outlines: the MiR250 with its camera posts and Class D unit): arm 1 out "
+    "70 mm (to arm 2's unit on its charger, as the two chargers stand), arm 2 in 70 mm (the bench's end and the doser's "
+    "table are 69-71 mm off on the way), 66 mm at its stop (the heat exchanger), arm 2 home the same as in.",
     "Plates, jars and the tools ride on a rack on arm 2's cabinet top (DAL PR 266: tools on a stand on the MiR; where "
     "fresh and finished plates are kept is not documented).",
-    "Order of work after the build: vacuum first, then the plate swap, then jar and drawer, so the fresh plate goes "
-    "onto a clean bayonet.",
-    "The vacuum wand is DAL PR 266's (eoat.WAND); its hose and the vacuum it runs to are not drawn.",
+    "Order of work after the build: the finished plate out first, so nothing stands on the floor when it is brushed; "
+    "then the brush, over the bayonet too, so the fresh plate goes onto a swept bayonet; then the drawer; then the "
+    "chamber door, shut by arm 2 by its handle, since open it hangs over the overflow jar; then the jar, which by then "
+    "holds the run's swept powder.",
+    "The plate's bayonet is turned in four 15 degree steps, the fingers letting go and taking the plate again between "
+    "them: in 30 degree steps the wrist reaches the guard door and the fingers the sides of the door opening.",
+    "The brush is ours (lpbfvid/brush.py): a blank of the printer's own M50 build plate with a 12 mm pad of conductive "
+    "carbon-fibre bristles under it, so the plate fingers take it by the plate's rim groove with no tool change. One "
+    "pad per alloy, not washed (as PR 318's disposable brush heads). DAL PR 266's vacuum wand is not used: a vacuum "
+    "shared between runs carries powder from one alloy to the next in its hose and filter, where it can't be seen. The "
+    "brush sends the loose powder where the printer already sends its excess, the overflow jar, which is changed every "
+    "run: a run's powder all ends up in that run's jar, and the pad that touched it is that alloy's.",
+    "The brush waits pad-down in a well at the far end of arm 2's cabinet from the plates and is taken from beyond the "
+    "cabinet's end, along the MiR's length (taken from the arm's side, like the plates, the gripper folds onto the arm "
+    "that near its base). In the two back lanes it is turned about its pad as it goes (up to 35 degrees), so the plate "
+    "fingers keep to the middle of the door opening; the pad sweeps the same lane. The pad can't reach the last "
+    "8-15 mm of floor beside the parked blade and the recoater's ball nut: that strip is drawn swept too.",
+    "The overflow trough is ours, a change to DAL PR 266's printer: the overflow slot, 114 mm long under the end of the "
+    "recoater's stroke, runs the floor's whole usable width (180 mm, at the same x), and the funnel block under the "
+    "floor is widened to match, into the same KF-40 port and jar. The recoater still pushes its excess into it.",
+    "The swept powder is drawn going into the trough; the stream inside the floor and the jar's fill are not drawn.",
     "The overflow jar's KF-40 toggle clamp is not animated: DAL PR 266 lists opening it as not yet possible for the arm.",
     "The cover-slide drawer is pulled out and pushed back (the robot job PR 266 defines); exchanging the slide itself is not drawn.",
     "The printed part is a stand-in (a hub with six fins, 28 mm tall). Layer steps are drawn 0.5 mm so they can be seen.",
     "Chamber, lid, door and guard are drawn see-through during the build; the real ones are opaque aluminium.",
     "Argon is drawn as a faint tint.",
+    "Seated parts the arms' collision audit leaves out (sc.soft, as PR 318 leaves out an O-ring drawn uncompressed): "
+    "the build plate's bayonet spigot, which DAL PR 266 draws overlapping the heater block's socket by 6 mm, and the "
+    "overflow jar's KF-40 flange, drawn overlapping its toggle clamp by 6 mm. The plates are drawn 0.4 mm under their "
+    "25.25 mm radius, so that, turned on the bayonet, the plate's polygon stays off the module's bore.",
+    "The chamber door's grasp turns with the door over its last 20 degrees (75 to 95): held square, the handle's bar "
+    "would turn in the closed fingers until the door's panel came down onto the upper finger. At the open door the "
+    "fingers open only to 19 mm on the bar: opened fully, the upper fingertip swings into the door's panel.",
+    "The build plate's rim wiper (a split PTFE ring in the piston, DAL PR 266's part 028) is also left out of the "
+    "audit, as it wipes the plate's rim by design.",
+    "The page-right doorway's strips swing away from a unit going through, the way it travels, and no further than 40 "
+    "degrees (drawn rigid, 2 m strips swung further would reach the bench). The strips, the loose powder, argon and "
+    "the beam are left out of the arms' collision audit.",
 ]
 
 # ---------------------------------------------------------------------------------------------- places (world, mm)
@@ -88,46 +136,59 @@ NOTES = [
 # MiR's corner clears the heat exchanger (station hx, x 1133..1733, y -1402..-797) by 66 mm; 117 mm off the bench.
 DOCK2 = (stage.PRINTER_XY[0] + 400.0, -1760.0, 180.0)
 A1_START = powdercan.A1_END             # where video4a leaves arm 1 (read here, video4a owns it)
-A1_SPOT = powdercan.DOSER_STOP          # arm 1's stop at the multi-doser, in front of the prep table outside
+A1_SPOT = tuple(stage.PARK[0])          # arm 1's charger outside the page-right wall, where video4a starts it
 A2_START = powdercan.A2_WAIT            # arm 2 on its charger outside
 # fill dock: the reservoir's base centre when docked, at the bench's free right-hand end (x 2600..2950), its front edge
 BR = np.array([2760.0, EDGE + 70.0, TOP + 12.0])
-# the strip doorways (posts left out, lpbfvid.cb154): the page-bottom one (x 3018..3993) and the page-right one
-# (y -2865..-1890): a MiR250 with its Class D unit (0.79 m across) centred in either has 92 mm each side
-DOOR_S_X = 3410.0                       # heading +-90 through the page-bottom doorway, centred
-DOOR_E_Y = -2481.0                      # heading 180 through the page-right doorway, centred
-A1_TURN = (DOOR_S_X, -2550.0)           # in front of the page-bottom doorway, inside
-A1_OUT_Y = -3900.0                      # outside, past the doorway
-A2_TURN_X = 3600.0                      # inside the page-right doorway, where arm 2 turns north
+# the page-right strip doorway (y -2865..-1890; its post left out, lpbfvid.cb154): a MiR250 with its Class D unit
+# (0.79 m across) centred in it has 92 mm each side. Heading 180 the Class D unit rides on the +y side, heading 0 on
+# the -y side, so the two directions are centred on different lines.
+DOOR_E_Y = -2481.0                      # heading 180 (arm 2 in), centred
+A1_EXIT_Y = -2274.0                     # heading 0 (arm 1 out), centred
+A1_BACK = (3600.0, A1_EXIT_Y)           # arm 1 backs off its stop to here, then drives out east
+# arm 2 in: west through the doorway to A2_IN_X, then diagonally up between the bench's end (x 2950, y -2169) and the
+# doser's table (x 3515, y -1380) to A2_BEND, then west along the aisle (lpbfvid.places; searched with v3_plan's
+# outlines, 2026-12-03: 70 mm on the way)
+A2_IN_X = 3750.0
+A2_BEND = (3050.0, -1750.0)
+DOOR_E = (4267.0, -2377.5)              # the page-right doorway's centre
+STRIP_CAP = 40.0                        # the most its strips swing (deg): rigid, 2 m long, they would reach the bench
 
 
-def a1_legs(a1_spot=None):
-    """Arm 1 from A1_START out to the multi-doser: [(points, end heading, reverse the first leg), ...]. It backs
-    through the page-bottom doorway (its Class D unit then rides on the side away from the bench and the prep table),
-    goes on backing down the lane right of the prep table and turns in front of it."""
-    sx, sy, sh = A1_SPOT if a1_spot is None else a1_spot
-    return [([A1_TURN], 90.0, True), ([(DOOR_S_X, A1_OUT_Y)], None, True), ([(DOOR_S_X, sy)], None, True),
-            ([(sx, sy)], sh, True)]
+def a1_legs():
+    """Arm 1 from A1_START out to its charger: [(points, end heading, reverse the first leg), ...]. It backs down
+    off its stop toward the page-right doorway, drives out east through it (its Class D unit on the -y side), and up
+    the floor outside to the charger beside arm 2's."""
+    return [([A1_BACK], None, True), ([(A1_SPOT[0], A1_EXIT_Y)], None, False), ([A1_SPOT[:2]], A1_SPOT[2], False)]
 
 
 def a2_legs():
-    """Arm 2 from its charger to DOCK2: backing out of the charger, west through the page-right doorway, north on
-    the open floor right of the bench, then west along the aisle in front of the atomizer."""
-    return [([(A2_START[0], DOOR_E_Y)], None, True), ([(A2_TURN_X, DOOR_E_Y)], None, False),
-            ([(A2_TURN_X, DOCK2[1]), DOCK2[:2]], DOCK2[2], False)]
+    """Arm 2 from its charger to DOCK2: backing out of the charger, west through the page-right doorway, diagonally
+    up past the bench's end, then west along the aisle in front of the atomizer."""
+    return [([(A2_START[0], DOOR_E_Y)], None, True), ([(A2_IN_X, DOOR_E_Y)], None, False), ([A2_BEND], None, False),
+            ([DOCK2[:2]], DOCK2[2], False)]
+
+
+def a2_home_legs():
+    """Arm 2 from DOCK2 back to its charger: backing out of the aisle the way it came (it can't turn round between
+    the bench and the heat exchanger) and on down to arm 1's line through the doorway (heading 0 the Class D unit is
+    on the -y side), then forward out through the doorway and up into the charger."""
+    return [([A2_BEND], None, True), ([A1_BACK], None, True), ([(A2_START[0], A1_EXIT_Y)], None, False),
+            ([A2_START[:2]], A2_START[2], False)]
 
 
 def print_audit():
     import v3_plan
     obs = v3_plan.obstacles()
-    d1 = v3_plan.audit(A1_START, a1_legs(), obs)
-    d2 = v3_plan.audit(A2_START, a2_legs(), obs, v3_plan.unit_box(tuple(A1_SPOT)) if A1_SPOT[2] % 90 == 0 else ())
-    for nm, (d, what, pose, end) in (("arm 1 out", d1), ("arm 2 in", d2)):
+    d1 = v3_plan.audit(A1_START, a1_legs(), obs, v3_plan.unit_box(tuple(A2_START)))
+    d2 = v3_plan.audit(A2_START, a2_legs(), obs, v3_plan.unit_box(tuple(A1_SPOT)))
+    d3 = v3_plan.audit(DOCK2, a2_home_legs(), obs, v3_plan.unit_box(tuple(A1_SPOT)))
+    for nm, (d, what, pose, end) in (("arm 1 out", d1), ("arm 2 in", d2), ("arm 2 home", d3)):
         print(f"{nm:10s} least clearance {d:5.0f} mm to {what} at ({pose[0]:.0f}, {pose[1]:.0f}, {pose[2] % 360:.0f} deg); "
               f"ends at ({end[0]:.0f}, {end[1]:.0f}, {end[2] % 360:.0f} deg)", flush=True)
     pts, rects = v3_plan.footprint()
     print("arm 2 at DOCK2:", v3_plan.clearance(DOCK2, obs, pts, rects))
-    return min(d1[0], d2[0])
+    return min(d1[0], d2[0], d3[0])
 
 
 PART_H = 28.0
@@ -137,7 +198,8 @@ LAYER = 0.5
 SEAT_Z = P.AMR_TOP + 8.0
 PLATE_SEATS = [(255.0, -75.0), (255.0, -165.0)]      # 0: fresh plate waiting, 1: empty, takes the finished plate
 JAR_SEATS = [(115.0, -75.0), (115.0, -165.0)]        # 0: clean jar waiting, 1: empty, takes the used jar
-WAND_AT = (300.0, 60.0)                               # holster for the vacuum wand, nozzle down
+BRUSH_SEAT = tuple(float(v) for v in os.environ.get("V4B_BRUSH_SEAT", "-250,100").split(","))  # the brush's well (ours)
+BRUSH_Z = SEAT_Z + 21.0                               # the brush's top face there: its pad on the well's floor
 CAPS_AT = (-250.0, -20.0)                             # where the plate fingers stand
 
 
@@ -216,9 +278,10 @@ def main():
         p = next(v for k, v in part_by.items() if sub in k)
         return base.poly(p["v"], p["f"]), base.rgb(p["color"])
 
+    dressing = None
     if dressed:
         try:
-            dress_enclosure(sc, room, atomizer)
+            dressing = dress_enclosure(sc, room, atomizer)
         except Exception as e:
             print(f"video4b: enclosure dressing failed ({e!r})", flush=True)
 
@@ -231,9 +294,15 @@ def main():
 
     hints = sc.__dict__.setdefault("hints", {})
 
+    # for the audit (collide): the strip curtains are vinyl and bend round what passes (drawn rigid, swung about their
+    # tops); loose powder, the pour and the laser's light are not obstacles
+    sc.soft = set(getattr(sc, "soft", ())) | {n for n in sc.actors if "/strip/" in n}
+
     # ------------------------------------------------------------------------------------------ the arms
     a1 = robots.MobileArm(sc, "arm1", A1_START)
     a2 = robots.MobileArm(sc, "arm2", DOCK2)             # at its work spot while the cabinet's rack is laid out
+    if dressing:
+        dress_arm1(sc, a1, *dressing)
     rb = a2.rb
     cab = a2.cab
 
@@ -243,7 +312,7 @@ def main():
     sc.alpha["can/powder"] = 0.0                       # PR 318's heap lies at the base; the pour is drawn below
     sc.group_of["can/handle"] = "can:lever"            # the valve lever turns on its stem
     sc.parent["can:lever"] = "can"
-    sc.gmat["can:lever"] = np.eye(4)
+    sc.gmat["can:lever"] = powdercan.lever(1.0)        # shut (pulled down), as video4a leaves it
     sc.add("can/pour", cyl(57.0, 0.0, 1.0), (0.62, 0.63, 0.66), "can:pour", specular=0.05, ambient=0.3, shown=False)
     sc.parent["can:pour"] = "can"
 
@@ -290,9 +359,22 @@ def main():
     for n in pr.names("Build plate M50"):
         sc.alpha[n] = 0.0
     plate_mesh, plate_col = part_mesh("Build plate M50")
+    # the bayonet spigot under the plate (z -14..-10) as an actor of its own, soft for the audit (collide: sc.soft, as
+    # PR 318 leaves out an O-ring drawn uncompressed): DAL PR 266 draws it seated in the heater block's socket, the
+    # two overlapping there by collide.depth's 6 mm, so every frame the arm holds a seated plate read as a collision
+    plate_body = plate_mesh.clip(normal=(0, 0, 1), origin=(0, 0, -10.25), invert=False).extract_surface().triangulate()
+    plate_body.points[:, :2] *= 0.984                   # 0.4 mm under its 25.25 radius: turned on the bayonet, the plate's
+                                                         # 48-gon grazed the module's bore by 0.3 mm
+    plate_spig = plate_mesh.clip(normal=(0, 0, 1), origin=(0, 0, -10.25), invert=True).extract_surface().triangulate()
     for key in ("A", "B"):
-        sc.add(f"v4b/plate{key}", plate_mesh.copy(), plate_col, f"v4b:plate{key}", specular=0.5)
-        hints[f"v4b/plate{key}"] = dict(metal=0.9, rough=0.38, emit=0.0, mat="al6061")
+        sc.add(f"v4b/plate{key}", plate_body.copy(), plate_col, f"v4b:plate{key}", specular=0.5)
+        sc.add(f"v4b/plate{key} spigot", plate_spig.copy(), plate_col, f"v4b:plate{key}", specular=0.5)
+        for nm in (f"v4b/plate{key}", f"v4b/plate{key} spigot"):
+            hints[nm] = dict(metal=0.9, rough=0.38, emit=0.0, mat="al6061")
+    sc.soft = set(getattr(sc, "soft", ())) | {"v4b/plateA spigot", "v4b/plateB spigot"}
+    # the plate's rim wiper (DAL PR 266's 028, a split PTFE ring in the piston that wipes the plate's rim) touches the
+    # plate by design: as the plate is lifted off it or set into it, the held plate read 3 mm into it (2026-12-05 audit)
+    sc.soft |= {n for n in sc.actors if "Plate rim wiper" in n}
     sc.parent["v4b:plateA"] = PISTON
     sc.gmat["v4b:plateA"] = np.eye(4)
     Mcab = lambda p: T((p[0], p[1], SEAT_Z + 10.0))     # a plate's frame (its top face) on a rack seat   # noqa: E731
@@ -401,36 +483,58 @@ def main():
         return pv.PolyData(pts, np.array(faces).ravel())
 
     loose = merge([mound_mesh(), film0.translate((0, 0, 0.05), inplace=False)])
-    regions = {"mid": loose.clip_box((-30.0, 30.0, -96.0, -27.0, -1.0, 40.0), invert=False).extract_surface().triangulate(),
-               "left": loose.clip(normal=(1, 0, 0), origin=(0, 0, 0), invert=True).triangulate(),
-               "right": loose.clip(normal=(1, 0, 0), origin=(0, 0, 0), invert=False).triangulate()}
-    for k in ("left", "right"):          # the front-middle patch belongs to the middle lane
-        m = regions[k]
-        cc = m.cell_centers().points
-        keep = ~((np.abs(cc[:, 0]) < 30.0) & (cc[:, 1] < -27.0))
-        regions[k] = m.extract_cells(np.where(keep)[0]).extract_surface().triangulate()
-    N_V = 22
-    ys_v = np.linspace(-96.0, 96.0, N_V + 1)
-    vac = {}
-    for k, m in regions.items():
+    # the brush's four lanes across the floor (printer frame): (the pad's centre y, the band of powder it takes, the
+    # pad's start x). Each lane is swept along +x into the trough (x 88..113). The two middle lanes start where the
+    # plate fingers' left lip clears the parked recoater blade's holder (x -97); the back one where it clears the
+    # recoater's ball nut (x -74, y 57..87); the pad covers y yc -23.5..yc +23.5, the mound reaches y 78.
+    LANES = [(-70.0, (-94.0, -46.5), -62.0), (-23.0, (-46.5, 0.0), -62.0), (23.0, (0.0, 45.0), -55.0),
+             (58.0, (45.0, 91.0), -45.0)]
+    X_END = 92.0                                          # the pad's centre at the end of a stroke: over the trough
+
+    def lane_yaw(x, yc):
+        """The back lanes: the tool turned about the pad's axis so the fingers pass through the middle of the door
+        opening (x -93..93, y -111), whose sides they would meet otherwise (V4B_DIAG). The pad is round, so its
+        stroke is the same."""
+        return 0.0 if yc < 0.0 else -math.degrees(math.atan2(x, yc + 111.0))
+    N_B = 44
+    xs_b = np.linspace(-95.0, 125.0, N_B + 1)
+    swept = {}
+    for k, (yc, (y0, y1), xs0) in enumerate(LANES):
+        m = loose.clip_box((-200.0, 200.0, y0, y1, -1.0, 40.0), invert=False).extract_surface().triangulate()
         lst = [m]
-        for y in ys_v[1:]:
-            c = m.clip(normal=(0, 1, 0), origin=(0, y, 0), invert=False)
+        for x in xs_b[1:]:
+            c = m.clip(normal=(1, 0, 0), origin=(x, 0, 0), invert=False)
             lst.append(c.triangulate() if c.n_cells else empty)
-        vac[k] = lst
+        swept[k] = lst
         sc.add(f"v4b/loose {k}", m, POW, "v4b:loose", specular=0.03, ambient=0.32, shown=False)
     sc.parent["v4b:loose"] = PROC
+    # the powder the pad pushes ahead of it: a low ridge across the lane, growing as it goes, tipped into the trough
+    sc.add("v4b/wave", box(0.0, 1.0, 0.0, 1.0, 0.0, 1.0), POW, "v4b:wave", specular=0.03, ambient=0.32, shown=False)
+    sc.parent["v4b:wave"] = PROC
 
     def loose_show(a):
-        for k in regions:
+        for k in range(len(LANES)):
             sc.alpha[f"v4b/loose {k}"] = a
 
     def loose_scale(f):
         sc.gmat["v4b:loose"] = S((1.0, 1.0, max(f, 0.02)))
 
-    def vacuumed(k, tip_y):
-        i = int(np.clip(np.searchsorted(ys_v, tip_y + 6.0) - 1, 0, N_V))
-        sc.set_mesh(f"v4b/loose {k}", vac[k][i])
+    def brushed(k, x_lead):
+        i = int(np.clip(np.searchsorted(xs_b, x_lead) - 1, 0, N_B))
+        sc.set_mesh(f"v4b/loose {k}", swept[k][i])
+
+    def wave(x_lead, y0, y1, x_from):
+        """The ridge ahead of the pad's leading edge x_lead, for a stroke that began with it at x_from."""
+        tx0, tx1 = brush.TROUGH_X
+        grow = min(1.0, max(0.0, (x_lead - x_from) / max(tx0 - x_from, 1.0)))
+        fall = min(1.0, max(0.0, (x_lead - tx0) / (tx1 - tx0)))
+        h = (0.6 + 3.4 * grow) * (1.0 - fall)
+        sc.alpha["v4b/wave"] = 1.0 if h > 0.15 else 0.0
+        sc.gmat["v4b:wave"] = T((x_lead, y0 + 2.0, 0.0)) @ S((5.0, (y1 - y0) - 4.0, max(h, 0.05)))
+
+    sc.fluids = set(getattr(sc, "fluids", ())) | {f"v4b/loose {k}" for k in range(len(LANES))} | {
+        "v4b/wave", "v4b/film", "v4b/cover", "v4b/ridge", "v4b/bed column", "v4b/reservoir powder", "v4b/stream",
+        "can/pour", "v4b/beam", "v4b/spot", "v4b/argon"}
 
     # ------------------------------------------------------------------------------------------ overflow jars
     for n in pr.names("Overflow jar (KF-40", "Overflow jar grip fin"):
@@ -438,9 +542,15 @@ def main():
     jar_mesh, jar_col = part_mesh("Overflow jar (KF-40")
     fin_mesh, fin_col = part_mesh("Overflow jar grip fin")
     JAR0 = np.array([94.0, -46.0, -129.0])              # the cup's base centre, printer frame
+    # the jar's KF-40 flange (its top 11 mm) as an actor of its own, soft for the audit like the plates' spigots: DAL PR
+    # 266 draws it seated in the toggle clamp, the two overlapping by collide.depth's 6 mm where it hangs
+    jar_body = jar_mesh.clip(normal=(0, 0, 1), origin=(0, 0, -93.0), invert=True).extract_surface().triangulate()
+    jar_flange = jar_mesh.clip(normal=(0, 0, 1), origin=(0, 0, -93.0), invert=False).extract_surface().triangulate()
     for key in ("A", "B"):
-        sc.add(f"v4b/jar{key}", jar_mesh.copy(), jar_col, f"v4b:jar{key}", specular=0.5)
+        sc.add(f"v4b/jar{key}", jar_body.copy(), jar_col, f"v4b:jar{key}", specular=0.5)
+        sc.add(f"v4b/jar{key} flange", jar_flange.copy(), jar_col, f"v4b:jar{key}", specular=0.5)
         sc.add(f"v4b/jar{key} fin", fin_mesh.copy(), fin_col, f"v4b:jar{key}", specular=0.3)
+    sc.soft = set(getattr(sc, "soft", ())) | {"v4b/jarA flange", "v4b/jarB flange"}
     sc.parent["v4b:jarA"] = PROC
     sc.gmat["v4b:jarA"] = np.eye(4)
     # a jar on a rack seat: turned so its fin points to MiR-local -x (the arm comes in along +x)
@@ -449,13 +559,17 @@ def main():
     sc.gmat["v4b:jarB"] = jar_seat(JAR_SEATS[0])
 
     # ------------------------------------------------------------------------------------------ the rack on arm 2
-    rack = [box(205, 305, -215, -25, P.AMR_TOP - 20, SEAT_Z - 4)]
+    bxs, bys = BRUSH_SEAT
+    rack = [box(205, 305, -215, 50, P.AMR_TOP - 20, SEAT_Z - 4),
+            box(bxs - 40, bxs + 40, bys - 40, bys + 40, P.AMR_TOP - 20, SEAT_Z - 4)]   # and under the brush's well
+    pp = np.asarray(plate_mesh.points)
+    r_spigot = float(np.hypot(pp[pp[:, 2] < -10.5, 0], pp[pp[:, 2] < -10.5, 1]).max())     # under the plate's underside
     for s in PLATE_SEATS:
         rack.append(ring(26.5, 31.0, SEAT_Z - 4, SEAT_Z + 3, s[0], s[1]))
-        rack.append(cyl(26.5, SEAT_Z - 4, SEAT_Z, s[0], s[1]))
+        rack.append(ring(r_spigot + 1.0, 26.5, SEAT_Z - 4, SEAT_Z, s[0], s[1]))    # the plate's underside rests on it
     rack.append(box(70, 160, -215, -25, P.AMR_TOP, SEAT_Z - 4))
     for s in JAR_SEATS:
-        rack.append(ring(33.5, 38.0, SEAT_Z - 4, SEAT_Z + 6, s[0], s[1]))
+        rack.append(ring(33.5, 38.0, SEAT_Z - 4, SEAT_Z + 3.5, s[0], s[1]))       # under the fin's tab (+4)
     sc.add("v4b/rack", merge(rack), dark, "v4b:rack", specular=0.3)
     sc.parent["v4b:rack"] = cab
 
@@ -468,10 +582,6 @@ def main():
         sc.add(f"v4b/cap parked {tip}", base.poly(v, f), capc, f"v4b:capstand:{tip}", specular=0.4)
         sc.parent[f"v4b:capstand:{tip}"] = cab
     OFF = T((0.0, -float(spec["grasp_y"]), -(float(spec["grasp_z"]) - eoat.PAD_Z)))      # the lips' centre -> the pads' centre, tool frame
-    (wv, wf), wtip = eoat.wand_mesh()
-    sc.add("v4b/wand", base.poly(wv, wf), (0.16, 0.17, 0.19), "v4b:wand", specular=0.35)
-    sc.parent["v4b:wand"] = cab
-
     def cab_pt(p):
         """A MiR-local point -> world, for where arm 2 stands when it is called."""
         return (sc.world(a2.name) @ np.r_[np.asarray(p, float), 1.0])[:3]
@@ -479,14 +589,30 @@ def main():
     def cab_dir(d):
         return sc.world(a2.name)[:3, :3] @ np.asarray(d, float)
 
-    # the wand stands nozzle down in a holster: its TCP frame has z down, the tube on the arm's far side
-    wand_local = T((WAND_AT[0], WAND_AT[1], P.AMR_TOP + 250.0)) @ np.array([[1.0, 0, 0, 0], [0, -1.0, 0, 0], [0, 0, -1.0, 0], [0, 0, 0, 1.0]])
-    sc.gmat["v4b:wand"] = wand_local
-    wy = WAND_AT[1] - float(eoat.WAND["axis_y"])                        # the tube's axis, MiR-local y
-    hol = merge([box(WAND_AT[0] - 32, WAND_AT[0] + 32, wy - 62, wy + 28, P.AMR_TOP - 20, P.AMR_TOP + 7),
-                 box(WAND_AT[0] + 24, WAND_AT[0] + 32, wy - 8, wy + 8, P.AMR_TOP + 7, P.AMR_TOP + 135),
-                 ring(20.0, 24.5, P.AMR_TOP + 120, P.AMR_TOP + 135, WAND_AT[0], wy)])
-    sc.add("v4b/wand holster", hol, dark, "v4b:rack", specular=0.3)
+    # ------------------------------------------------------------------------------------------ the brush (ours)
+    # A blank of the printer's own M50 build plate with a bristle pad under it (lpbfvid/brush.py): the plate fingers
+    # take it by the plate's rim groove. It waits pad-down in a well on the rack, beside the plates.
+    sc.add("v4b/brush plate", plate_mesh.copy(), plate_col, "v4b:brush", specular=0.5)
+    hints["v4b/brush plate"] = dict(metal=0.9, rough=0.38, emit=0.0, mat="al6061")
+    for k, (m, col) in brush.puck_meshes().items():
+        sc.add(f"v4b/brush {k}", m, col, "v4b:brush", specular=0.1 if k == "bristles" else 0.3)
+        hints[f"v4b/brush {k}"] = dict(metal=0.0, rough=0.9 if k == "bristles" else 0.5, emit=0.0,
+                                       mat="carbon bristles" if k == "bristles" else "ferrule")
+    sc.soft = set(getattr(sc, "soft", ())) | {"v4b/brush bristles"}       # bristles bend: the audit leaves them out
+    sc.parent["v4b:brush"] = cab
+    sc.gmat["v4b:brush"] = T((BRUSH_SEAT[0], BRUSH_SEAT[1], BRUSH_Z))
+    tips = BRUSH_Z + brush.PLATE_UNDER - brush.PAD_H                      # the pad's tips on the well's floor
+    well = brush.seat_mesh(tips, BRUSH_Z + brush.PLATE_UNDER - 2.0).translate((BRUSH_SEAT[0], BRUSH_SEAT[1], 0.0),
+                                                                              inplace=False)
+    sc.add("v4b/brush well", well, dark, "v4b:rack", specular=0.3)
+    # the overflow trough (ours): the slot across the floor's whole width, and the funnel block under it widened
+    for n in pr.names("Overflow funnel block"):
+        sc.alpha[n] = 0.0
+        sc.base_alpha[n] = 0.0
+    for k, (m, col) in brush.trough_meshes().items():
+        sc.add(f"v4b/trough {k}", m, col, PROC, specular=0.05 if k == "opening" else 0.5)
+        hints[f"v4b/trough {k}"] = dict(metal=0.0 if k == "opening" else 0.9, rough=0.9 if k == "opening" else 0.35,
+                                        emit=0.0, mat="trough opening" if k == "opening" else "316L")
 
     def camtest(var):
         """V4B_CAMTEST0 / V4B_CAMTEST="name:ex,ey,ez:tx,ty,tz:fov;...": stills from extra cameras (drafting only)."""
@@ -538,7 +664,14 @@ def main():
         if err > 3.0:
             print(f"  !! {what}: the tool is {err:.0f} mm from its target (out of reach?)", flush=True)
 
+    TRACE = bool(os.environ.get("V4B_TRACE"))
+
+    def tr(what):
+        if TRACE:
+            print(f"  @{sc.n / FPS:7.2f} {what}", flush=True)
+
     def J(Tw, secs, what="", also=None, cam=None, fov=None, plan=True, hold=0.0):
+        tr(f"J {what}")
         try:
             up = rb.joint_to(Tw=Tw, check=plan and PLAN)
         except Exception as e:
@@ -547,10 +680,88 @@ def main():
         step(secs, base.both(up, also), cam=cam, fov=fov, hold=hold)
         check(Tw, what or "joint move")
 
+    # IK branches found with V4B_DIAG: into the chamber, the shoulder turned to the printer and the elbow under the
+    # forearm, which keeps the upper arm and forearm off the bench's top (the arm's base is 57 mm below it); at the rack
+    # on the cabinet, the same shoulder with the elbow folded
+    Q_IN = np.radians([-290.0, -104.0, -112.0, -145.0, 250.0, 180.0])
+    Q_RACK = np.radians([-298.0, -112.0, -153.0, -95.0, 62.0, 180.0])
+    Q_BRUSH = np.radians([-162.0, -124.0, -117.0, -119.0, -252.0, 180.0])     # at the brush's well, from the cabinet's end
+
+    def branch_free(Tws):
+        """The IK branch (collide.ik_all at Tws[0]) whose solutions there and at Tws[1:] (each solved from the one
+        before, as L goes) leave the arm's links clear of everything and of each other, nearest the arm's joints now;
+        None if there is none. The gripper and what it holds are left out: where they are is the tool pose's, not the
+        branch's."""
+        import collide
+        chk = rb.checker()
+        world = chk.snapshot()
+        Tb0 = np.linalg.inv(sc.world(rb.root)) @ Tws[0]
+
+        def bad(q):
+            return [h for h in chk.collisions(q, rb.close, world) if h[0] in ("arm", "self")]
+        best = None
+        for q0 in collide.ik_all(rb.model, Tb0, rb.q):
+            q = np.array(q0, float)
+            for j in (0, 3, 4, 5):
+                q[j] += 2.0 * np.pi * round((rb.q[j] - q[j]) / (2.0 * np.pi))
+            if bad(q):
+                continue
+            n_bad, qs = 0, q
+            for Tw in Tws[1:]:
+                try:
+                    qs = rb.solve(Tw, qs)
+                except Exception:
+                    n_bad += 10
+                    break
+                n_bad += len(bad(qs))
+            key = (n_bad, float(np.abs(q - rb.q).sum()))
+            if best is None or key < best[0]:
+                best = (key, q)
+        if best is not None and best[0][0]:
+            print(f"  .. branch with {best[0][0]} contact(s) at the moves after, the fewest", flush=True)
+        return None if best is None else best[1]
+
+    def JA(Tws, secs, what="", also=None, cam=None, fov=None, hold=0.0):
+        """A joint move to Tws[0] in the branch branch_free picks (J's nearest branch if none is free), planned round
+        anything in the way."""
+        tr(f"JA {what}")
+        q = None
+        try:
+            q = branch_free(list(Tws))
+        except Exception as e:
+            print(f"  !! {what}: branch search failed ({str(e)[:90]})", flush=True)
+        if q is None:
+            print(f"  !! {what}: no branch free of contact; J's nearest", flush=True)
+            return J(Tws[0], secs, what, also=also, cam=cam, fov=fov, hold=hold)
+        try:
+            up = rb.joint_to(q1=q, check=PLAN)
+        except Exception as e:
+            print(f"  !! {what}: {str(e)[:110]}; skipped", flush=True)
+            up = None
+        step(secs, base.both(up, also), cam=cam, fov=fov, hold=hold)
+        check(Tws[0], what)
+
+    def JS(Tw, seed, secs, what="", also=None, cam=None, fov=None, hold=0.0):
+        """A joint move to the IK solution of Tw in seed's branch, planned round anything in the way; the base and
+        wrist joints wound by whole turns toward where they are."""
+        tr(f"JS {what}")
+        try:
+            q = rb.solve(Tw, seed)
+            for j in (0, 3, 4, 5):
+                q[j] += 2.0 * np.pi * round((rb.q[j] - q[j]) / (2.0 * np.pi))
+            up = rb.joint_to(q1=q, check=PLAN)
+        except Exception as e:
+            print(f"  !! {what}: {str(e)[:110]}; skipped", flush=True)
+            up = None
+        step(secs, base.both(up, also), cam=cam, fov=fov, hold=hold)
+        check(Tw, what or "joint move")
+
     def Jq(q, secs, also=None, cam=None, fov=None, plan=True, hold=0.0):
+        tr("Jq")
         step(secs, base.both(rb.joint_to(q1=np.asarray(q, float), check=plan), also), cam=cam, fov=fov, hold=hold)
 
     def L(Tw, secs, what="", also=None, cam=None, fov=None, hold=0.0):
+        tr(f"L {what}")
         try:
             up = rb.line_to(Tw)
         except Exception as e:
@@ -568,6 +779,7 @@ def main():
 
     def follow(pose_of, secs, also=None, cam=None, fov=None):
         """Move the tool along pose_of(u) (a world tool pose for u 0..1), IK solved each frame from the last."""
+        tr("follow")
         def up(u):
             try:
                 rb.set(rb.solve(pose_of(u), rb.q))
@@ -600,7 +812,6 @@ def main():
 
     GRIP_BAR = ur_arm.close_for(12.3)
     GRIP_FIN = ur_arm.close_for(8.3)
-    GRIP_WAND = ur_arm.close_for(30.3)
     OPEN = 0.25
     PLATE_OPEN, PLATE_GRIP = ur_arm.close_for(66.0), ur_arm.close_for(55.6)
     PARK = robots.PARK
@@ -642,8 +853,8 @@ def main():
     # (world mm; the printer stands on its bench against the enclosure's page-bottom wall, centre x 1600, its front
     # to +y; arm 2 works from DOCK2 in the aisle; the fill dock and the container are on the bench's right-hand end)
     C_WIDE = cam_at((7500, -6900, 5400), (3300, -2800, 600))          # high, from the room's south-east: both doorways
-    C_WIDE2 = cam_at((6700, -5700, 4500), (3300, -2600, 700))         # the same, nearer (still outside the enclosure)
-    C_IN2 = cam_at((4050, -1350, 2150), (2500, -2150, 850))           # inside the enclosure, by its page-right wall
+    C_WIDE2 = cam_at((7000, -6200, 4900), (3600, -2300, 600))         # the same, nearer: the doorway and both chargers
+    C_IN2 = cam_at((3000, -1200, 2300), (3900, -2350, 700))           # inside, over the press table: the doorway, the bend
     C_FRONT = cam_at((950, -1200, 2250), (1900, -2350, 1050))         # arm 2 at the printer, from the left (its mast out of view)
     C_GUARD = cam_at((1150, -1300, 1800), (1700, -2400, 1200))        # the guard door, from the left, over the hx
     C_FILL = cam_at((3450, -1550, 1300), (2740, -2180, 1020))         # the fill dock, low, from the open floor
@@ -657,16 +868,23 @@ def main():
     # the bayonet turns: higher and further left than C_SWAP, over the arm's wrist (from C_SWAP the wrist filled the
     # frame for three seconds), looking down through the shell, which turns see-through as it does for the build
     C_BAYO = cam_p((160, -380, 300), (0, -30, 8))
+    C_BRUSH = cam_p((160, -380, 300), (10, 0, 5))                    # the brush's strokes, the whole floor in view
     C_RACK = cam_at((877, -1046, 1900), (1827, -2046, 1050))          # arm 2's cabinet rack, from the left
+    C_TOOLS = cam_at((2850, -1450, 1100), (2260, -1850, 860))          # the brush's well, at the cabinet's far end
+    C_AISLE = cam_at((1250, -1100, 2250), (2600, -1850, 750))          # the aisle from over the heat exchanger
     C_JAR = cam_p((430, -620, 60), (80, -120, -50))
-    C_END = cam_at((7600, -4600, 5600), (2200, -2900, 400))           # the room: the enclosure and the prep table
+    C_END = cam_at((7900, -6300, 5600), (3200, -2200, 500))           # the room: the enclosure, both arms on their chargers
+
+    if os.environ.get("V4B_DIAG"):                      # drafting: every IK branch at the floor-level poses
+        _diag(sc, rb, a2, pr, PF, OFF, caps, PLATE_OPEN, PLATE_GRIP)
+        return None
 
     # ============================================================================================ 1
     sc.cam = C_WIDE
     sc.view_angle = 40.0
     a2.set(A2_START)                                     # on its charger outside, arm folded
     camtest("V4B_CAMTEST0")
-    if mark("arm 1 out to the multi-doser; arm 2 in to the printer"):
+    if mark("arm 1 out to its charger; arm 2 in to the printer"):
         return finish(sc, marks)
 
     def legs_track(arm, legs, on_move=None):
@@ -686,14 +904,36 @@ def main():
             t += secs / speedup
         return t
 
-    tr1 = legs_track(a1, a1_legs(), on_move=lambda pose: room.push_strips(0, pose[:2]))
-    tr2 = legs_track(a2, a2_legs(), on_move=lambda pose: room.push_strips(1, pose[:2]))
+    outbound = {a1.name: True, a2.name: False}           # which way each unit goes through the doorway
+
+    def strips(sc_):
+        """Both units use the page-right strip doorway: the curtain parts round whichever is nearer it, swung the way
+        that unit is going (cb154 swings the strips away from the side of the doorway a unit is on, so a unit going
+        out is given as if it were still inside), and by no more than STRIP_CAP, so that the strips, which are drawn
+        rigid, don't reach the printer's bench 1.3 m in (they are soft for the audit: vinyl, they bend)."""
+        arm = min((a1, a2), key=lambda m: math.hypot(m.pose[0] - DOOR_E[0], m.pose[1] - DOOR_E[1]))
+        x, y = arm.pose[:2]
+        d = abs(x - DOOR_E[0])
+        room.push_strips(1, (DOOR_E[0] - d if outbound[arm.name] else DOOR_E[0] + d, y))
+        for st_ in room.strips.get(1, []):
+            M4 = sc.gmat[st_["group"]]
+            if st_["along_x"]:
+                axis, th = (1, 0, 0), math.degrees(math.atan2(M4[2, 1], M4[1, 1]))
+            else:
+                axis, th = (0, 1, 0), math.degrees(math.atan2(M4[0, 2], M4[0, 0]))
+            if abs(th) > STRIP_CAP:
+                sc.gmat[st_["group"]] = R(axis, math.copysign(STRIP_CAP, th), tuple(st_["top"]))
+
+    tr1 = legs_track(a1, a1_legs())
+    tr2 = legs_track(a2, a2_legs())
     room.rest_strips()
-    # arm 1 backs out first; arm 2 leaves its charger when arm 1 is through the doorway (it reaches the page-right
-    # doorway well after that): both drives shown 2.4x
+    sc.frame_hooks.append(strips)
+    # arm 1 backs out first, through the doorway and up the floor outside; arm 2 leaves its charger once arm 1 has
+    # turned north beside it (the two pass 70 mm apart, as the chargers stand), and reaches the doorway after arm 1
+    # is clear of it: both drives shown 2.4x
     sp = 2.4
     t1_end = queue(tr1, 0.3, sp)
-    t2_0 = 0.3 + sum(secs for _, secs in tr1[:2]) / sp
+    t2_0 = 0.3 + (tr1[0][1] + tr1[1][1] + 0.45 * tr1[2][1]) / sp
     t2_end = queue(tr2, t2_0, sp)
     near = {"d": 1e9}
     fp_pts, fp_rects = _footprint()
@@ -702,9 +942,9 @@ def main():
         near["d"] = min(near["d"], _unit_gap(a1.pose, a2.pose, fp_pts, fp_rects))
     sc.frame_hooks.append(nearest)
     t_end = max(t1_end, t2_end)
-    # outside: a slow push in while arm 1 backs out and arm 2 drives round to the page-right doorway; cut inside as
-    # arm 2 comes through it; cut to the printer for its last metres (cuts, so the camera never flies through a panel)
-    t_door = t2_0 + (tr2[0][1] + 0.55 * tr2[1][1]) / sp
+    # outside: a slow push in while arm 1 drives out and arm 2 backs down to the doorway; cut inside as arm 2 comes
+    # through it; cut to the printer for its last metres (cuts, so the camera never flies through a panel)
+    t_door = t2_0 + (tr2[0][1] + 0.6 * tr2[1][1]) / sp
     t_dock = max(t_door + 2.0, t2_end - 2.4)
     step(0.8, None)
     step(t_door - 0.8, None, cam=C_WIDE2, fov=40.0)
@@ -713,6 +953,7 @@ def main():
     cut(C_FRONT, 38.0)
     step(max(t_end - t_dock, 0.6), None, hold=0.3)
     sc.frame_hooks.remove(nearest)
+    sc.frame_hooks.remove(strips)
     a1.set(A1_SPOT)
     a2.set(DOCK2)
     room.rest_strips()
@@ -736,6 +977,7 @@ def main():
     L(T(PF[:3, :3] @ np.array([0, -125.0, 0])) @ rt0, 0.9, "reservoir out on its dovetail", also=pr.to(cartridge=-125.0))
     rb.grasp(CART)
     L(T(PF[:3, :3] @ np.array([0, -350.0, 0])) @ rt0, 0.9, "reservoir clear of the guard")
+    q_clear = rb.q.copy()                               # the arm's joints here, to bring the reservoir back by (beat 3)
 
     # ============================================================================================ 3
     if mark("reservoir into the fill dock; container valve-down onto the funnel; powder across"):
@@ -748,9 +990,10 @@ def main():
     rb.release(None)
     G(OPEN)
     L(T((0, 120, 0)) @ rdock, 0.5, "off the tab")
+    q_tab = rb.q.copy()                                 # the arm's joints here, to come back to (see below)
     # the container, by its valve lever
     Tcan0 = sc.world("can")
-    g0 = powdercan.grasp(Tcan0)
+    g0 = powdercan.grasp(Tcan0, shut=True)
     J(g0 @ T((0, 0, -110)), 2.2, "at the container's lever", also=rb.grip_to(can["open"]), cam=C_CAN, fov=40.0)
     L(g0, 0.6, "onto the lever")
     G(can["grip"])
@@ -760,7 +1003,7 @@ def main():
     off = np.linalg.inv(g0) @ Tcan0                                   # the can's frame in the tool's
     gi = g0 @ R((0, 0, 1), 180.0)
     face = (gi @ off @ np.array([0.0, 0.0, 228.0, 1.0]))[:3]
-    seat = np.array([port[0], port[1], zc1])
+    seat = np.array([port[0], port[1], zc1 + 2.5])     # the valve's face on the collar, not 3 mm into it
     g_dock = T(seat - face) @ gi
     lift0 = T((0, 0, 190)) @ g0
     # drawn back toward the aisle, upright, clear of the rack module's front (world y -2355 up to z 1437)
@@ -770,25 +1013,25 @@ def main():
     J(via2, 1.5, "container across, turning", cam=C_FILL, fov=38.0, plan=False)
     J(T((0, 0, 70)) @ g_dock, 1.5, "container over the funnel, valve down", plan=False)
     L(g_dock, 0.8, "valve onto the collar", cam=C_FILL2, fov=34.0)
-    # open the valve: the lever turns a quarter on its stem (the can's -y axis through the lever's root)
+    # open the valve: the lever turns a quarter back up on its stem (the can's y axis through the lever's root;
+    # powdercan.lever: 90 deg is shut, pulled down, as PR 318's atom_container has it, 0 open)
     Wcan = sc.world("can")
-    stem = (0.0, -94.0, 215.0)
     rb.release(None)
     sc.gmat["can"] = Wcan
 
     def lever(th):
-        return R((0, 1, 0), th, stem)
+        return powdercan.lever(th / 90.0)
 
-    g_lev = rb.tcp_world()
+    g_lev = rb.tcp_world()                              # on the lever, shut
 
     def turn(th0, th1):
         def pose(u):
-            return Wcan @ lever(th0 + (th1 - th0) * u) @ np.linalg.inv(Wcan) @ g_lev
+            return Wcan @ lever(th0 + (th1 - th0) * u - 90.0) @ np.linalg.inv(Wcan) @ g_lev
         def also(u):
             sc.gmat["can:lever"] = lever(th0 + (th1 - th0) * u)
         return pose, also
 
-    pose, also = turn(0.0, 90.0)
+    pose, also = turn(90.0, 0.0)
     follow(pose, 0.9, also=also)
     sc.alpha["v4b/stream"] = 1.0
     sc.alpha["can/pour"] = 1.0
@@ -802,7 +1045,7 @@ def main():
     sc.alpha["v4b/stream"] = 0.0
     sc.alpha["can/pour"] = 0.0
     step(0.4, fade(see, 1.0))
-    pose, also = turn(90.0, 0.0)
+    pose, also = turn(0.0, 90.0)
     follow(pose, 0.8, also=also)
     rb.grasp("can")
     L(T((0, 0, 80)) @ g_dock, 0.6, "container off the funnel")
@@ -813,14 +1056,21 @@ def main():
     rb.release(None)
     G(can["open"])
     L(g0 @ T((0, 0, -110)), 0.5, "off the lever")
-    # the reservoir back into the printer
-    J(T((0, 120, 0)) @ rdock, 2.0, "back at the reservoir", also=rb.grip_to(OPEN), cam=C_FILL, fov=38.0)
+    # the reservoir back into the printer, by the joints the arm had at the same pose before the container: the shut
+    # lever is taken with the fingers closing level, a quarter turn of the wrist from the open one's, and J's nearest
+    # branch from there put the forearm into the bench's top on the way back in (2026-12-05 audit, 56-59 s)
+    Jq(q_tab, 2.0, also=rb.grip_to(OPEN), cam=C_FILL, fov=38.0)
+    check(T((0, 120, 0)) @ rdock, "back at the reservoir")
     L(rdock, 0.5, "onto the tab")
     G(GRIP_FIN)
     rb.grasp(CART)
     L(T((0, 150, 0)) @ rdock, 0.7, "reservoir out of the dock")
     rin = T(PF[:3, :3] @ np.array([0, -125.0, 0])) @ rt0
-    J(T(PF[:3, :3] @ np.array([0, -350.0, 0])) @ rt0, 2.0, "reservoir to the printer", cam=C_GUARD, fov=36.0)
+    # by the joints it took the reservoir out with (beat 2): J's nearest branch here put the forearm and upper arm
+    # into the bench's top for the way in (2026-12-05 audit, 56-59 s)
+    tr("Jq reservoir to the printer")
+    Jq(q_clear, 2.0, cam=C_GUARD, fov=36.0)
+    check(T(PF[:3, :3] @ np.array([0, -350.0, 0])) @ rt0, "reservoir to the printer")
     L(rin, 0.8, "onto the dovetail")
     rb.release(PROC)
     pr.set(cartridge=-125.0)
@@ -831,7 +1081,7 @@ def main():
     # ============================================================================================ 4
     if mark("guard door shut; argon purge"):
         return finish(sc, marks)
-    J(hg1 @ T((0, 0, -110)), 1.3, "at the guard door's handle")
+    JA([hg1 @ T((0, 0, -110)), hg1, hg0, hg0 @ T((0, 0, -HG0_BACK))], 1.3, "at the guard door's handle")
     L(hg1, 0.5, "onto the handle")
     G(GRIP_BAR)
     L(hg0, 1.6, "guard door shut", also=pr.to(gdoor=0.0))
@@ -959,18 +1209,24 @@ def main():
     L(PF @ Mbar, 0.5, "onto the door's handle")
     G(GRIP_BAR)
 
+    DOOR_HOLD = 75.0     # deg (55 put the wrist into the bench's top, 2026-12-05 audit)
+    # the fingers open on the bar only this far: opened fully (OPEN), the 2F-85's fingertips swing out on their
+    # linkage, and at 95 deg the upper one went 12 to 25 mm into the door's panel (2026-12-05 audit)
+    BAR_FREE = ur_arm.close_for(19.0)
+
     def door_pose(u):
         th = 95.0 * u
         c = (R((1, 0, 0), th, (0.0, hy, hz)) @ np.r_[bar0, 1.0])[:3]
         M4 = Mbar.copy()
-        M4[:3, 3] = c
-        return PF @ M4
+        M4[:3, :3] = R((1, 0, 0), max(th - DOOR_HOLD, 0.0))[:3, :3] @ Mbar[:3, :3]   # past DOOR_HOLD the grasp turns
+        M4[:3, 3] = c                                                                # with the door: its panel comes
+        return PF @ M4                                                               # over the bar, onto the finger
     follow(door_pose, 2.2, also=lambda u: pr.set(door=95.0 * u))
-    G(OPEN)
+    G(BAR_FREE)
     L(T(PF[:3, :3] @ np.array([0, -110.0, 0])) @ rb.tcp_world(), 0.5, "off the door's handle")
 
     # ============================================================================================ 7
-    if mark("plate up; loose powder vacuumed away"):
+    if mark("plate up; plate fingers on; plate out onto the rack"):
         return finish(sc, marks)
     loose_show(1.0)
     loose_scale(0.02)
@@ -984,48 +1240,8 @@ def main():
         loose_scale(u)
     step(2.6, lift, cam=C_SWAP, fov=32.0, hold=0.5)
     column(0.0)
-    # the wand out of its holster
-    Tw_w = sc.world("v4b:wand")
-    J(T((0, 0, 60)) @ Tw_w, 1.6, "over the wand", also=rb.grip_to(OPEN), cam=C_RACK, fov=40.0)
-    L(Tw_w, 0.5, "onto the wand's fin")
-    G(GRIP_WAND)
-    rb.grasp("v4b:wand")
-    L(T((0, 0, 150)) @ Tw_w, 0.6, "wand up")
-    tipv = np.asarray(wtip, float)                                        # the nozzle's tip in the tool frame
-
-    def wand_at(x, y, z=6.0):
-        """Tool pose with the wand level, pointing into the chamber, its nozzle tip at printer-frame (x, y, z). The
-        wand is rolled 6 degrees about its own tube: with no roll, one of its axes stands exactly upright, and the
-        Unreal export's Euler angles lose 0.1-0.2 mm near that (unreal/check.py, importer 'x forward')."""
-        M4 = P.tcp_frame((0, 0, 0), (0, 1, 0), 6.0)
-        M4[:3, 3] = np.array([x, y, z]) - M4[:3, :3] @ tipv
-        return PF @ M4
-
-    lanes = [("mid", 0.0, -30.0), ("left", -48.0, 88.0), ("right", 48.0, 88.0)]
-    J(wand_at(0.0, -150.0), 1.8, "wand to the door", cam=C_SWAP, fov=32.0)
-    for k, x, y_end in lanes:
-        L(wand_at(x, -100.0), 0.5, f"wand to the {k} lane")
-        p0, p1 = wand_at(x, -100.0), wand_at(x, y_end)
-        up = rb.line_to(p1)
-
-        def lane(u, k=k, y_end=y_end, up=up):
-            up(u)
-            vacuumed(k, -100.0 + (y_end + 100.0) * u)
-        step(1.3 if k != "mid" else 0.7, lane)
-        sc.alpha[f"v4b/loose {k}"] = 0.0
-        L(p0, 0.6, "wand back")
-    L(wand_at(0.0, -180.0), 0.5, "wand out")
-    J(T((0, 0, 150)) @ Tw_w, 1.6, "wand to its holster", cam=C_RACK, fov=40.0)
-    L(Tw_w, 0.6, "wand down")
-    rb.release(cab)
-    G(OPEN)
-    L(T((0, 0, 80)) @ Tw_w, 0.4, "off the wand")
-
-    # ============================================================================================ 8
-    if mark("plate fingers on; plate out; fresh plate in"):
-        return finish(sc, marks)
     cp = cap_pose()
-    J(T((0, 0, 110)) @ cp, 1.5, "over the plate fingers", also=rb.grip_to(PLATE_OPEN))
+    J(T((0, 0, 110)) @ cp, 1.6, "over the plate fingers", also=rb.grip_to(PLATE_OPEN), cam=C_RACK, fov=40.0)
     L(cp, 0.6, "into the plate fingers")
     caps(True)
     L(T((0, 0, 160)) @ cp, 0.6, "plate fingers on")
@@ -1035,62 +1251,166 @@ def main():
         return PF @ R((0, 0, 1), yaw, (p[0], p[1], 0.0)) @ P.tcp_frame(p, (0, 1, 0), 0.0) @ OFF
 
     GZ = 3.0                                             # the rim groove's height over the floor with the plate at +8
-    J(lips((0, -210, GZ + 30)), 1.8, "plate fingers at the door", cam=C_SWAP, fov=30.0)
+    JS(lips((0, -420, GZ + 250)), Q_IN, 1.2, "plate fingers up, toward the door")   # by way of the open air: the
+    JS(lips((0, -210, GZ + 30)), Q_IN, 1.2, "plate fingers at the door", cam=C_SWAP, fov=30.0)   # planner finds no
+    # path straight from the stand (the clean jar stands in the way)
     L(lips((0, -150, GZ)), 0.5, "down to the floor's level")
+
     def unxray():
         return base.both(*[fade([n], base_a[n]) for n in SHELL])
 
     L(lips((0, 0, GZ)), 0.9, "lips at the plate's rim", also=xray(SHELL, 0.12), cam=C_BAYO, fov=30.0)
-    for k in range(2):                                   # the bayonet: two turns of 30 degrees
+    # the bayonet: 60 degrees in four turns of 15 (at 30 a turn, every IK branch takes the wrist into the open guard
+    # door or the fingers into the door opening's side: V4B_DIAG)
+    TURN, N_TURN = 15.0, 4
+    for k in range(N_TURN):
         G(PLATE_GRIP, 0.25)
         rb.grasp("v4b:plateA")
-        follow(lambda u: lips((0, 0, GZ), 30.0 * u), 0.8)
-        if k == 0:
+        follow(lambda u: lips((0, 0, GZ), TURN * u), 0.55)
+        if k < N_TURN - 1:
             rb.release(PISTON)
             G(PLATE_OPEN, 0.25)
-            follow(lambda u: lips((0, 0, GZ), 30.0 * (1.0 - u)), 0.6)
-    L(lips((0, 0, GZ + 22), 30.0), 0.6, "plate up off the bayonet")
-    follow(lambda u: lips((0, -240 * u, GZ + 22), 30.0 * (1.0 - u)), 1.4, also=unxray(), cam=C_SWAP, fov=30.0)
+            follow(lambda u: lips((0, 0, GZ), TURN * (1.0 - u)), 0.4)
+    L(lips((0, 0, GZ + 22), TURN), 0.6, "plate up off the bayonet")
+    follow(lambda u: lips((0, -240 * u, GZ + 22), TURN * (1.0 - u)), 1.4, also=unxray(), cam=C_SWAP, fov=30.0)
+
     # onto the rack: the plate's top face 10 mm over the seat, the tool level along MiR-local -y
     def seat_pose(s, dz=0.0):
         c = cab_pt((s[0], s[1], SEAT_Z + 10.0 - 5.0 + dz))               # the groove's centre: 5 mm under the top face
         return P.tcp_frame(c, tuple(cab_dir((0, -1, 0))), 0.0) @ OFF
 
+    def backed(Tw, back=70.0, up=40.0):
+        """Tool pose Tw backed off along MiR-local +y and lifted (off a seat, out of its way)."""
+        return T(cab_dir((0, back, 0)) + np.array([0, 0, up])) @ Tw
+
+    def brush_pose(dz=0.0, back=0.0):
+        """The plate fingers on the brush's groove in its well, coming in along MiR-local +x from beyond the cabinet's
+        end (along -y, as at the plates, the gripper folds onto the arm this near the base)."""
+        c = cab_pt((BRUSH_SEAT[0] - back, BRUSH_SEAT[1], BRUSH_Z - 5.0 + dz))
+        return P.tcp_frame(c, tuple(cab_dir((1, 0, 0))), 0.0) @ OFF
+
     s1 = PLATE_SEATS[1]
-    J(seat_pose(s1, 60.0), 2.0, "finished plate over the rack", cam=C_RACK, fov=38.0)
-    L(seat_pose(s1), 0.6, "finished plate down")
+    JS(backed(seat_pose(s1), up=25.0), Q_RACK, 2.0, "finished plate over the rack", cam=C_RACK, fov=38.0)
+    L(seat_pose(s1, 9.0), 0.6, "finished plate in over its seat")
+    L(seat_pose(s1), 0.3, "finished plate down")
     rb.release(cab)
     G(PLATE_OPEN, 0.25)
-    L(T(cab_dir((0, 70, 0)) + np.array([0, 0, 40.0])) @ seat_pose(s1), 0.5, "off the finished plate")
+    L(backed(seat_pose(s1), up=25.0), 0.5, "off the finished plate")
+
+    # ============================================================================================ 8
+    if mark("the brush sweeps the floor into the overflow trough"):
+        return finish(sc, marks)
+    # The brush (ours, lpbfvid/brush.py) is a plate blank: the same lips take it by the same rim groove. With its top
+    # face at z the pad's tips are at z - 22, so lips at 17 just touch the floor; at 16 the bristles bear on it.
+    BZ = 16.0
+    BZ_UP = BZ + 18.0                                    # between strokes: the tips 17 mm up, over the mound (15 mm)
+
+    def up_z(yc):
+        """Lifted at a lane: the back lane's plate blank keeps under the recoater's ball screw (y 66..78, z 34..46)."""
+        return BZ + 10.0 if yc > 40.0 else BZ_UP
+    bs = brush_pose()
+    JS(brush_pose(40.0, 70.0), Q_BRUSH, 2.0, "to the brush", cam=C_TOOLS, fov=38.0)
+    L(bs, 0.5, "onto the brush")
+    G(PLATE_GRIP, 0.25)
+    rb.grasp("v4b:brush")
+    L(T((0, 0, 25.0)) @ bs, 0.5, "brush up out of its well")
+    JS(lips((0, -210, BZ_UP + 10)), Q_IN, 2.0, "brush at the door", cam=C_SWAP, fov=30.0)
+    x0, yc0 = LANES[0][2], LANES[0][0]
+    L(lips((x0, yc0, BZ_UP)), 0.9, "brush in over the first lane", also=xray(SHELL, 0.12), cam=C_BRUSH, fov=34.0)
+
+    def glide(p0, p1, z):
+        """The tool from p0 to p1 (printer x, y) at lips' height z, turned as lane_yaw asks all the way."""
+        def pose(u):
+            x, y = p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u
+            return lips((x, y, z), lane_yaw(x, y))
+        return pose
+
+    here = (x0, yc0)
+    for k, (yc, (ya, yb), xs0) in enumerate(LANES):
+        if k:                                            # by way of the middle: along x, across, along x
+            zk = min(up_z(here[1]), up_z(yc))
+            follow(glide(here, (0.0, here[1]), up_z(here[1])), 0.45)
+            L(lips((0.0, here[1], zk)), 0.15, "down to the next lane's height")
+            L(lips((0.0, yc, zk)), 0.3, "across to the next lane")
+            xa = xs0 + 30.0 if xs0 < -50.0 else xs0       # the dose chute (x -96..-84, y -50..50) comes down to z 37:
+            follow(glide((0.0, yc), (xa, yc), zk), 0.45)  # the last 30 mm go in low, the pad's tips 5 mm up
+            if xa != xs0:
+                L(lips((xs0, yc, BZ + 6.0), lane_yaw(xs0, yc)), 0.2, "in low under the dose chute")
+        L(lips((xs0, yc, BZ), lane_yaw(xs0, yc)), 0.35, "pad down onto the floor")
+
+        def stroke(u, k=k, ya=ya, yb=yb, xs0=xs0):
+            xl = xs0 + (X_END - xs0) * u + brush.PAD_R           # the pad's leading edge
+            brushed(k, xl)
+            wave(xl, ya, yb, xs0 + brush.PAD_R)
+            if k == 0:                                   # the bristles take on the powder's grey
+                sc.color["v4b/brush bristles"] = base.lerp(brush.BRISTLE, brush.BRISTLE_USED, u)
+        follow(glide((xs0, yc), (X_END, yc), BZ), 1.7, also=stroke)
+        sc.alpha[f"v4b/loose {k}"] = 0.0
+        sc.alpha["v4b/wave"] = 0.0
+        L(lips((X_END, yc, up_z(yc)), lane_yaw(X_END, yc)), 0.35, "pad up over the trough")
+        here = (X_END, yc)
+    follow(glide(here, (0.0, here[1]), up_z(here[1])), 0.5)
+    L(lips((0.0, 0.0, BZ_UP)), 0.5, "brush to the middle")
+    L(lips((0.0, -210.0, BZ_UP + 10)), 1.0, "brush out", also=unxray(), cam=C_SWAP, fov=30.0)
+    JS(T((0, 0, 25.0)) @ bs, Q_BRUSH, 2.0, "brush over its well", cam=C_TOOLS, fov=38.0)
+    L(bs, 0.6, "brush down into its well")
+    rb.release(cab)
+    G(PLATE_OPEN, 0.25)
+    L(brush_pose(40.0, 70.0), 0.5, "off the brush")
+
+    # ============================================================================================ 9
+    if mark("fresh plate in and locked; plate fingers off"):
+        return finish(sc, marks)
     s0 = PLATE_SEATS[0]
-    L(T(cab_dir((0, 70, 0)) + np.array([0, 0, 40.0])) @ seat_pose(s0), 0.6, "to the fresh plate")
+    JS(backed(seat_pose(s0), back=20.0, up=25.0), Q_RACK, 1.8, "to the fresh plate")     # further back, the wrist meets the bench
     L(seat_pose(s0), 0.5, "onto the fresh plate")
     G(PLATE_GRIP, 0.25)
     rb.grasp("v4b:plateB")
-    L(seat_pose(s0, 60.0), 0.5, "fresh plate up")
-    J(lips((0, -240, GZ + 22)), 2.0, "fresh plate at the door", cam=C_SWAP, fov=30.0)
+    L(seat_pose(s0, 25.0), 0.5, "fresh plate up")
+    JS(lips((0, -240, GZ + 22)), Q_IN, 2.0, "fresh plate at the door", cam=C_SWAP, fov=30.0)
     L(lips((0, 0, GZ + 22)), 1.0, "fresh plate over the bayonet", also=xray(SHELL, 0.12), cam=C_BAYO, fov=30.0)
     L(lips((0, 0, GZ)), 0.5, "fresh plate down")
-    for k in range(2):
-        follow(lambda u: lips((0, 0, GZ), -30.0 * u), 0.8)
+    for k in range(N_TURN):
+        follow(lambda u: lips((0, 0, GZ), -TURN * u), 0.55)
         rb.release(PISTON)
         G(PLATE_OPEN, 0.25)
-        if k == 0:
-            follow(lambda u: lips((0, 0, GZ), -30.0 * (1.0 - u)), 0.6)
+        if k < N_TURN - 1:
+            follow(lambda u: lips((0, 0, GZ), -TURN * (1.0 - u)), 0.4)
             G(PLATE_GRIP, 0.25)
             rb.grasp("v4b:plateB")
-    follow(lambda u: lips((0, -210 * u, GZ + 30 * u), -30.0 * (1.0 - u)), 1.2, also=unxray(), cam=C_SWAP, fov=30.0)
+    follow(lambda u: lips((0, -210 * u, GZ + 30 * u), -TURN * (1.0 - u)), 1.2, also=unxray(), cam=C_SWAP, fov=30.0)
     step(0.8, pr.to(piston=0.0))
-    J(T((0, 0, 160)) @ cp, 1.8, "back over the stand", cam=C_RACK, fov=38.0)
+    JS(lips((0, -420, GZ + 250)), Q_IN, 1.0, "plate fingers up, from the door")
+    J(T((0, 0, 160)) @ cp, 1.6, "back over the stand", cam=C_RACK, fov=38.0)
     L(cp, 0.6, "plate fingers into the stand")
     caps(False)
     L(T((0, 0, 110)) @ cp, 0.5, "plate fingers off")
 
-    # ============================================================================================ 9
-    if mark("overflow jar swapped; cover-slide drawer out and back"):
+    # ============================================================================================ 10
+    if mark("cover-slide drawer out and back; chamber door shut; overflow jar swapped"):
         return finish(sc, marks)
+    # the cover-slide drawer: pulled out by its tab, pushed back
+    dt = tl((0, -134, 127), spin=90.0)                  # 7 mm out from the tab's root: the fingertips off the chamber
+    J(dt @ T((0, 0, -100)), 1.5, "at the drawer's tab", also=rb.grip_to(ur_arm.close_for(34.0)), cam=C_DOOR, fov=34.0)
+    L(dt, 0.5, "onto the drawer's tab")
+    G(ur_arm.close_for(18.3))
+    L(T(PF[:3, :3] @ np.array([0, -120.0, 0])) @ dt, 0.9, "drawer out", also=pr.to(drawer=-120.0), hold=0.7)
+    L(dt, 0.9, "drawer in", also=pr.to(drawer=0.0))
+    G(OPEN)
+    L(dt @ T((0, 0, -100)), 0.5, "off the drawer")
+
+    # the chamber door, shut by its handle (beat 6 backwards) before the jar: open, it hangs over the jar's fin
+    open_bar = door_pose(1.0)
+    JA([T(PF[:3, :3] @ np.array([0, -110.0, 0])) @ open_bar, open_bar], 1.4, "at the open door's handle",
+       also=rb.grip_to(BAR_FREE))
+    L(open_bar, 0.5, "onto the door's handle")
+    G(GRIP_BAR)
+    follow(lambda u: door_pose(1.0 - u), 2.0, also=lambda u: pr.set(door=95.0 * (1.0 - u)))
+    G(OPEN)
+    L(PF @ Mbar @ T((0, 0, -100)), 0.5, "off the door's handle")
     jf = tl((121, -148, -95))
-    J(jf @ T((0, 0, -110)), 1.8, "at the jar's fin", also=rb.grip_to(OPEN), cam=C_JAR, fov=34.0)
+    JA([jf @ T((0, 0, -110)), jf, T((0, 0, -8)) @ jf], 1.8, "at the jar's fin", also=rb.grip_to(ur_arm.close_for(22.0)),
+       cam=C_JAR, fov=34.0)
     L(jf, 0.5, "onto the fin")
     G(GRIP_FIN)
     rb.grasp("v4b:jarA")
@@ -1102,7 +1422,10 @@ def main():
         Wj = sc.world(cab) @ jar_seat(s)
         return T((0, 0, dz)) @ Wj @ np.linalg.inv(PF) @ jf
 
-    J(jar_pose(JAR_SEATS[1], 70.0), 2.0, "used jar over the rack", cam=C_RACK, fov=38.0)
+    back = T(cab_dir((-90, 0, 0)))
+    JA([jar_pose(JAR_SEATS[1], 70.0), jar_pose(JAR_SEATS[1]), back @ jar_pose(JAR_SEATS[1]),
+        back @ jar_pose(JAR_SEATS[0]), jar_pose(JAR_SEATS[0]), jar_pose(JAR_SEATS[0], 70.0)], 2.0,
+       "used jar over the rack", cam=C_RACK, fov=38.0)
     L(jar_pose(JAR_SEATS[1]), 0.5, "used jar down")
     rb.release(cab)
     G(OPEN)
@@ -1112,35 +1435,42 @@ def main():
     G(GRIP_FIN)
     rb.grasp("v4b:jarB")
     L(jar_pose(JAR_SEATS[0], 70.0), 0.5, "clean jar up")
-    J(T(PF[:3, :3] @ np.array([0, -170.0, 0]) + np.array([0, 0, -8.0])) @ jf, 2.0, "clean jar at the printer", cam=C_JAR, fov=34.0)
+    JA([T(PF[:3, :3] @ np.array([0, -170.0, 0]) + np.array([0, 0, -8.0])) @ jf, T((0, 0, -8)) @ jf, jf], 2.0,
+       "clean jar at the printer", cam=C_JAR, fov=34.0)
     L(T((0, 0, -8)) @ jf, 0.8, "clean jar in under the port")
     L(jf, 0.3, "clean jar up onto its flange")
     rb.release(PROC)
     G(OPEN)
     L(jf @ T((0, 0, -110)), 0.5, "off the fin")
-    # the cover-slide drawer: pulled out by its tab, pushed back
-    dt = tl((0, -127, 127), spin=90.0)
-    J(dt @ T((0, 0, -100)), 1.5, "at the drawer's tab", cam=C_DOOR, fov=34.0)
-    L(dt, 0.5, "onto the drawer's tab")
-    G(ur_arm.close_for(18.3))
-    L(T(PF[:3, :3] @ np.array([0, -120.0, 0])) @ dt, 0.9, "drawer out", also=pr.to(drawer=-120.0), hold=0.7)
-    L(dt, 0.9, "drawer in", also=pr.to(drawer=0.0))
-    G(OPEN)
-    L(dt @ T((0, 0, -100)), 0.5, "off the drawer")
 
-    # ============================================================================================ 10
-    if mark("doors shut; the room"):
+    # ============================================================================================ 11
+    if mark("guard door shut; arm 2 back out to its charger; the room"):
         return finish(sc, marks)
-    Jq(PARK, 1.6, also=pr.to(door=0.0), cam=C_FRONT, fov=38.0)
+    Jq(PARK, 1.6, cam=C_FRONT, fov=38.0)
     J(hg1 @ T((0, 0, -110)), 1.3, "at the guard door's handle")
     L(hg1, 0.5, "onto the handle")
     G(GRIP_BAR)
     L(hg0, 1.5, "guard door shut", also=pr.to(gdoor=0.0))
     G(OPEN)
     L(hg0 @ T((0, 0, -HG0_BACK)), 0.5, "off the handle")
-    a1.set(A1_SPOT)
-    room.rest_strips()
     Jq(PARK, 1.8)
+    # arm 2 home, the way it came in (a2_home_legs), shown 2.4x: inside while it backs out of the aisle, from the
+    # room's corner as it goes out through the strip doorway and up into its charger beside arm 1's
+    tr_home = legs_track(a2, a2_home_legs())
+    outbound[a2.name] = True
+    sc.frame_hooks.append(strips)
+    t_home = queue(tr_home, 0.2, sp)
+    t_door2 = 0.2 + (tr_home[0][1] + tr_home[1][1] + 0.35 * tr_home[2][1]) / sp
+    t_bend2 = 0.2 + 0.8 * tr_home[0][1] / sp                 # backing out along the aisle, toward the bend
+    cut(C_AISLE, 44.0)
+    step(t_bend2, None)
+    cut(C_IN2, 44.0)
+    step(max(t_door2 - t_bend2, 0.3), None)
+    cut(C_WIDE, 40.0)
+    step(max(t_home - t_door2, 0.6), None, hold=0.3)
+    sc.frame_hooks.remove(strips)
+    a2.set(A2_START)
+    room.rest_strips()
     cut(C_END, 42.0)
     step(3.0, None)
     camtest("V4B_CAMTEST")
@@ -1149,41 +1479,140 @@ def main():
 
 
 def dress_enclosure(sc, room, atomizer):
-    """The enclosure as video4a leaves it: PR 318's rePowder at the atomizer's spot, its container gone (it stands on
-    the printer's bench in this half), and the multi-doser on the prep table, which the shared set has turned round
-    and stood outside the enclosure (stage.PREP_AT); video4a places the rig the same way. The loose items that stood
-    in the MiRs' way are moved by the shared set (stage.AISLE_PROPS)."""
-    atom = atomizer.Atomizer(sc, room, effects=False)
-    for n in list(sc.actors):
-        if sc.group_of.get(n) == atom.container_group:
-            sc.alpha[n] = 0.0
-    # the rack of ready crucibles on the prep table, as video4a draws it (its RACK_X, RACK_Y, RACK_T), less the one
-    # this cycle took (video4a's crucible 3, now in the furnace)
-    table = room.station("doser")["elev"]
-    rack_x, rack_y, rack_t = (1520.0, 1625.0, 1730.0, 1835.0), -2450.0, 15.0
-    rack = pv.Box(bounds=(rack_x[0] - 60, rack_x[-1] + 60, rack_y - 60, rack_y + 60, table, table + rack_t)).triangulate()
-    sc.add("v4b/crucible rack", rack, (0.72, 0.74, 0.77), "v4b:crucibles", specular=0.4)
-    sc.parent["v4b:crucibles"] = room.group
-    sc.gmat["v4b:crucibles"] = stage.PREP_AT
-    cr_mesh = atom.crucible_mesh()
-    for k, x in enumerate(rack_x[:3]):
-        grp = f"v4b:cr{k}"
-        sc.add(f"v4b/crucible{k}", cr_mesh.copy(), atomizer.M.GRAPHITE, grp,
-               specular=0.25)
-        sc.gmat[grp] = stage.PREP_AT @ T((x, rack_y, table + rack_t))
-        sc.parent[grp] = room.group
+    """The enclosure as video4a leaves it: PR 318's rePowder at the atomizer's spot, dressed as video4a's furnace
+    work dresses it (atom_latch's redrawn latch, the joints at atmosphere, DAL PR 189's three camera units and their
+    displays), a clean container on its outlet, clamped, its valve open (video4a puts it on: it is the model's own
+    container, as drawn; the full one stands on the printer's bench in this half); and the charge station
+    (lpbfvid.chargestation: the multi-doser on its table by the page-right wall, the vacuum press and #222's rack on
+    theirs), its cups gone (they went into the furnace in video4a). The loose items that stood in the MiRs' way are
+    moved by the shared set (stage.AISLE_PROPS)."""
+    atom = atomizer.Atomizer(sc, room, effects=False)     # the container on and clamped, its lever up: valve open
+    # video4a's lift under the container's spot (ours; copied from video4a_powder.py, not imported): back home, its
+    # platform's top 1 mm under where the container's base hung
+    cb = atom.container_base()
+    plate = pv.Box(bounds=(-95, 95, -95, 95, 3.0, 13.0)).triangulate()
+    rails = pv.Box(bounds=(-68, -52, -V4A_LIFT_OUT - 110, 110, 0.0, 2.0)).triangulate().merge(
+        pv.Box(bounds=(52, 68, -V4A_LIFT_OUT - 110, 110, 0.0, 2.0)).triangulate())
+    column = pv.Cylinder(center=(0, 0, 0.5), direction=(0, 0, 1), radius=16.0, height=1.0, resolution=24).triangulate()
+    platform = pv.Cylinder(center=(0, 0, -6.0), direction=(0, 0, 1), radius=V4A_LIFT_R, height=12.0,
+                           resolution=48).triangulate()
+    sc.add("v4a/lift rails", rails, (0.55, 0.57, 0.60), "v4a:rails", specular=0.4)
+    sc.add("v4a/lift plate", plate, (0.30, 0.32, 0.36), "v4a:lift", specular=0.3)
+    sc.add("v4a/lift column", column, (0.62, 0.64, 0.68), "v4a:lift col", specular=0.5)
+    sc.add("v4a/lift platform", platform, (0.30, 0.32, 0.36), "v4a:lift top", specular=0.3)
+    sc.parent["v4a:lift"] = sc.parent["v4a:rails"] = room.group
+    sc.gmat["v4a:lift"] = sc.gmat["v4a:rails"] = T((float(cb[0]), float(cb[1]), 0.0))
+    sc.parent["v4a:lift col"] = sc.parent["v4a:lift top"] = "v4a:lift"
+    z_top = float(cb[2]) - 1.0
+    sc.gmat["v4a:lift top"] = T((0, 0, z_top))
+    sc.gmat["v4a:lift col"] = T((0, 0, 13.0)) @ S((1.0, 1.0, max(z_top - 25.0, 1.0)))
+    cs = None
     try:
-        import carousel as CA
-        CA.STATION = "pan"
-        CA.SEAT_Z = 160.0
-        CA.PORT = (-8.0, 75.0, 100.0, 300.0)
-        dx, dy = room.station("doser")["xy"]                          # PR 441's spot, before the table was moved
-        table = room.station("doser")["elev"]
-        sc.gmat["md"] = stage.PREP_AT @ T((dx, -2822.0, table)) @ R((0, 0, 1), 180.0)
-        sc.parent["md"] = room.group
-        CA.Carousel(sc, "md", shuttle=1.0)
+        cs = chargestation.Station(sc, room.group, cups=False)
     except Exception as e:
-        print(f"video4b: the multi-doser did not load ({e!r}); the prep table stands empty", flush=True)
+        print(f"video4b: the charge station did not load ({e!r}); its tables stand empty", flush=True)
+    return atom, cs
+
+
+V4A_LIFT_R, V4A_LIFT_OUT = 70.0, 235.0          # video4a_powder.LIFT_R and LIFT_OUT
+
+
+def dress_arm1(sc, a1, atom, cs):
+    """The rePowder's furnace and arm 1 as video4a leaves them: lpbfvid.furnace.Furnace's own dressing (the lever's
+    safety pin, atom_latch's redrawn latch, the lid shut and latched, DAL PR 189's camera units with the top one parked
+    for loading, the tong in its sleeve and the pin's rest on arm 1's cabinet), arm 1's cup carrier, empty, and
+    video4a's two cradles on its cabinet, both empty now (the full container on the bench, the clean one on the
+    rePowder)."""
+    try:
+        from lpbfvid import furnace
+        furnace.Furnace(sc, atom, a1, lambda *a, **k: None)
+    except Exception as e:
+        print(f"video4b: lpbfvid.furnace did not load ({e!r}); the furnace dressed by hand", flush=True)
+        try:
+            import atom_base as AB
+            import atom_cams as CAMS
+            import atom_latch as AL
+            AL.swap_latch(sc)
+            AB.set_joints(sc, lid=0.0, latch=0.0, loop=0.0, bolt=1.0, door=0.0, clamp0=0.0, clamp1=0.0)
+            CAMS.add_units(sc)
+            CAMS.set_top_arm(sc, 1.0)
+        except Exception as e2:
+            print(f"video4b: the rePowder's latch and camera units did not load ({e2!r})", flush=True)
+    try:
+        if cs is not None:
+            cs.carrier(a1)
+        import alloy_atomize as AA
+        cradle_local = np.array([AA.CRADLE_AT[0], AA.CRADLE_AT[1], P.AMR_TOP - 20.0])
+        ring = pv.Disc(center=(0, 0, 0), inner=powdercan.RADIUS + 3.0, outer=powdercan.RADIUS + 12.0,
+                       normal=(0, 0, 1), c_res=48).extrude((0, 0, AA.CRADLE_H), capping=True).triangulate()
+        sc.add("v4a/cradle", ring, (0.30, 0.32, 0.35), "v4a:cradle", specular=0.3)
+        sc.gmat["v4a:cradle"] = T(cradle_local)
+        sc.parent["v4a:cradle"] = a1.cab
+        sc.add("v4a/cradle 2", ring, (0.30, 0.32, 0.35), "v4a:cradle2", specular=0.3)   # the clean container's
+        sc.gmat["v4a:cradle2"] = T((powdercan.CRADLE2[0], powdercan.CRADLE2[1], powdercan.CRADLE2_Z))
+        sc.parent["v4a:cradle2"] = a1.cab
+    except Exception as e:
+        print(f"video4b: arm 1's carrier and cradle did not load ({e!r})", flush=True)
+
+
+def _diag(sc, rb, a2, pr, PF, OFF, caps, PLATE_OPEN, PLATE_GRIP):
+    """V4B_DIAG=1: arm 2 at DOCK2, the printer open, the plate fingers on; for each pose, every IK branch and what it
+    hits (collide.Checker)."""
+    import collide
+    a2.set(DOCK2)
+    pr.set(door=95.0, gdoor=515.0, piston=8.0)
+    caps(True)
+    rb.set(robots.PARK)
+    rb.close = float(PLATE_GRIP)
+
+    def lips(p, yaw=0.0):
+        return PF @ R((0, 0, 1), yaw, (p[0], p[1], 0.0)) @ P.tcp_frame(p, (0, 1, 0), 0.0) @ OFF
+
+    chk = rb.checker()
+    world = chk.snapshot()
+    spec = os.environ.get("V4B_DIAG_POSES", "0,-150,3;0,0,3;-62,-70,16;92,-70,16;-62,-23,16;92,-23,16;-62,23,16;"
+                                            "92,23,16;-45,67,16;92,67,16;0,-210,52")
+    for item in spec.split(";"):
+        local = item.startswith("c")              # "c x,y,z[,ax,ay]": a pose on arm 2's cabinet, MiR-local, approaching
+        vals = [float(v) for v in item.lstrip("c").split(",")]     # along (ax, ay, 0) (default -y)
+        x, y, z = vals[:3]
+        if local:
+            Wm = sc.world(a2.name)
+            c = (Wm @ np.r_[x, y, z, 1.0])[:3]
+            ax, ay = (vals[3], vals[4]) if len(vals) > 3 else (0.0, -1.0)
+            Tw = P.tcp_frame(c, tuple(Wm[:3, :3] @ np.array([ax, ay, 0.0])), 0.0) @ OFF
+        else:
+            Tw = lips((x, y, z), vals[3] if len(vals) > 3 else 0.0)
+        Tb = np.linalg.inv(sc.world(rb.root)) @ Tw
+        cands = collide.ik_all(rb.model, Tb, rb.q)
+        print(f"{'cab' if local else 'lips'} {item}: {len(cands)} branches", flush=True)
+        if item == spec.split(";")[0] and cands:            # the gripper's parts at the first pose, printer frame
+            rb.set(cands[0])
+            Pi = np.linalg.inv(PF)
+            for nm in sorted(n for n in sc.actors if n.startswith(("v4b/cap ", f"{rb.prefix}_gr", "arm2ur/gripper"))
+                             and "parked" not in n):
+                try:
+                    pts = pv.wrap(sc.actors[nm].GetMapper().GetInput()).points
+                except Exception:
+                    continue
+                Wn = Pi @ sc.world(sc.group_of[nm])
+                w = (Wn[:3, :3] @ np.asarray(pts).T).T + Wn[:3, 3]
+                print(f"   part {nm[-30:]:30s} x {w[:, 0].min():6.0f} {w[:, 0].max():6.0f}  y {w[:, 1].min():6.0f} "
+                      f"{w[:, 1].max():6.0f}  z {w[:, 2].min():6.0f} {w[:, 2].max():6.0f}", flush=True)
+            for sub in os.environ.get("V4B_DIAG_PARTS", "Dose chute").split(";"):     # printer parts, printer frame
+                for nm in pr.names(sub):
+                    try:
+                        pts = pv.wrap(sc.actors[nm].GetMapper().GetInput()).points
+                    except Exception:
+                        continue
+                    Wn = Pi @ sc.world(sc.group_of[nm])
+                    w = (Wn[:3, :3] @ np.asarray(pts).T).T + Wn[:3, 3]
+                    print(f"   printer {nm[-30:]:30s} x {w[:, 0].min():6.0f} {w[:, 0].max():6.0f}  y {w[:, 1].min():6.0f} "
+                          f"{w[:, 1].max():6.0f}  z {w[:, 2].min():6.0f} {w[:, 2].max():6.0f}", flush=True)
+        for k, q in enumerate(cands):
+            hits = chk.collisions(q, rb.close, world)
+            tags = sorted({f"{h[0]}:{h[1]}/{h[2][-38:]}" for h in hits})
+            print(f"   {k}: q {np.round(np.degrees(q)).astype(int).tolist()}  hits {len(hits)} {tags[:8]}", flush=True)
 
 
 def _footprint():
