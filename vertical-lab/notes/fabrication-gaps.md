@@ -224,11 +224,137 @@ untested is the lab's fingers and pads, which item 5 takes.
 
 ## 4. Custom electronics
 
-(Being written.)
+### What is already decided
+
+- **What each dock switches** ([`services.md`](services.md), "The dock's valves"; [`coupling.md`](coupling.md)): a
+  24 V worm gearmotor, two M8 end sensors, the mains contactor and "the relay on the LMFB loop that allows it to
+  close", a solenoid valve and a pressure sensor on each of air, N₂ and chilled water in and out, an RJ45 coupler, and
+  on the bays and the slots of trays B, K and M a vacuum block (an isolation valve, an N₂ vent valve, a Pirani-piezo
+  gauge). The sequence is written down: valves shut and vent and read 0 bar, the contactor opens, then the head pulls
+  back; mating is the reverse, with the contactor closing only once the LMFB pair has made.
+- **What each tray carries** ([`ups.md`](ups.md), [`tray_plan.md`](tray_plan.md)): a distribution box at the back
+  right with a backed branch (through the UPS) and an unbacked one (straight from the dock), a network switch of the
+  Ubiquiti USW-Lite-8-PoE class, two or three Pi 5 stream cameras, an AirGradient ONE on the UPS, and on trays B, K
+  and M a normally closed vacuum valve with its own gauge. `ups.md` adds that "the unbacked branch should come back
+  through a contactor once the dock has seated, with the heavy loads staggered".
+- **The exhausted trays' duct dock** (#480,
+  [`../safety/exhausted-enclosures-combitac-exhaust.md`](../safety/exhausted-enclosures-combitac-exhaust.md)) runs in
+  the same docking cycle: "the tray's exhaust class comes over the coupling's Ethernet, its interlock is local to the
+  tray, its cylinders use the dock's own air".
+- **Cabling** (`services.md`, "Cabling"; [`out/cabling.json`](../out/cabling.json)): an overhead ladder tray, two
+  service risers per Shuttle in the side cavity, a PoE+ switch on the Shuttle's side, and an igus E2 micro chain under
+  each dock. The tether was dropped (item 1).
+- **The UPS is bought** and monitored through Vertiv's IntelliSlot RDU120 card, "SNMP, or NUT for the lab's own
+  monitoring" (`ups.md`).
+
+### What is missing
+
+- **Nothing controls the dock yet.** The sequence exists as prose and in a clip (`services.py hookups`), but there is
+  no controller, no wiring diagram, no I/O list and no program. The LMFB interlock is described as a relay, not drawn
+  as a circuit.
+- **Nothing on a tray runs the tray.** Each tray has cameras, a switch and a UPS, but no device that owns the tray's
+  own valves, damper, switched outlets and staggered restart, or that keeps instruments' data while the tray is
+  unplugged in transit.
+- **The docks are in no budget.** PR #410's hand-off counts the CombiTac parts, "14 × $4k (estimate)". The dock's
+  mechanics, its valve bank and its controls are priced nowhere: item 1's prototype puts them at about $3,500-4,000 a
+  dock, so about **$50,000-56,000 for the 14**, on top of the couplings.
+- **The two spare poles** of each CT-E3-2+PE are blind-plugged. Stäubli question 8 asks whether they can carry a
+  bond loop; nothing uses them for a tray's identity, so a dock can't tell which tray it has mated before it opens the
+  vacuum or closes the contactor.
+
+### Bought or custom, part by part
+
+| Part | Decision | What | Why | Cost (nearest $500) |
+|---|---|---|---|---|
+| **Dock controller** (14) | **Bought** | A small PLC in each valve bank's DIN rail (an AutomationDirect CLICK PLUS class CPU, about $255-277, with I/O and analog modules), a motor driver, and a safety relay. The LMFB pair, the E-stop chain and the guard are wired in series with the contactor's coil and the motor's enable, so no program can close the contactor without the LMFB pair. The PLC runs the sequence on its own and talks Modbus TCP to the Shuttle's controller | A dock is a machine with a 300 N head, mains and pressurized lines. Listed parts, ladder logic an electrician can read, and a hardwired interlock pass inspection; a board of our own would not. At 14 units a custom board would save about $500-800 a dock in parts against 150-250 hours of design and bring-up | **$1,500 a dock**, $21,000 for 14 (valves, sensors and contactor are the valve bank's, item 1) |
+| **Shuttle controller** (2) | **Bought** | A Linux industrial controller (a Kunbus RevPi Connect 4 class, about $610-690) per Shuttle that sequences its seven docks, reads Kardex's interface, and serves the Shuttle to the scheduler (item 3) | One place per Shuttle that knows which tray is where and which dock is mated | **$1,500**, both |
+| **Tray agent** (12) | **Bought** | A RevPi Connect 4 with a DIO module (14 in, 14 out, about $220-250) or a Pi 5 with an industrial I/O HAT; a switched outlet strip with a REST API for the 120 V loads (a Digital Loggers Web Power Switch Pro, 8 switched outlets, about $200); contactors for the 208 V loads of trays C, F, G, H and I. It owns the tray's vacuum valve and gauge, the exhaust damper and interlock, the doors and lids the lab adds (item 3), the staggered restart of the unbacked branch, NUT for the UPS, and a buffer for data while the tray is unplugged | The tray loses its network at every transit: about 6 s of travel plus each dock's own cycle, about 3 s at each end by `services.md`'s estimate. Something on the tray has to keep working through that, and it should not be a vendor's Windows PC | **$1,500 a tray**, $18,000 for 12 |
+| **Tray identity and bond check** | **Custom, small** | A 1-Wire ID chip (a DS28E07 class EEPROM) on the tray's side of one spare pole, read by the dock before it closes the contactor; the other spare pole as Stäubli question 8's bond loop | Lets the dock refuse a tray in the wrong slot, open vacuum only to B, K and M, and count mates per tray for `upkeep.py`. A few dollars a tray; about a week of design. Mixing low-voltage signals into a mains module needs Stäubli's agreement: otherwise a small signal module (CombiTac's signal contacts run from Ø0.6 to Ø1.5 mm, catalogue pp. 32-38) | under $500 for all |
+| **Power and signal through the coupling** | **Bought** | Stäubli's modules (item 1), their crimp contacts and tool, Cat 6A | Nothing to design but the harness | in the couplings' $4,000 each |
+| **Per-tray UPS** (12) | **Bought** | Vertiv, as `ups.md` picked them, with the RDU120 card. The tray agent runs NUT, tells the scheduler when a tray is on battery, and starts the shutdowns `ups.md` describes for a stranded tray | Already chosen. The only new work is software, tested in item 1's UPS stage | in `ups.md`'s $29,500-31,000 |
+| **Cable management** | **Bought, drawn by us** | igus readychain (the E2 micro chain delivered with chainflex cables, per dock); cable ladder in the risers (as designed); raceway, strain reliefs and glands on each tray | The custom part is paperwork: a wire-level cable schedule (every conductor, gauge, color and terminal) grown from `out/cabling.json`, harness drawings and labels | **$500 a dock** for the chains, $7,000 for 14 |
+
+So the electronics for the 14 docks and 12 trays come to about **$47,500** in bought parts (docks $21,000, Shuttles
+$1,500, trays $18,000, chains $7,000), plus the valve banks' parts (item 1: about $1,500 a dock, $21,000). None of it
+is a printed circuit board of the lab's own except the tray's ID chip.
+
+### The design path
+
+1. **On item 1's rig first.** The rig's controller is one dock's controller: the same PLC, safety relay, motor driver
+   and valve bank. Its I/O list, wiring diagram and program are written for the rig and copied 14 times.
+2. **Schematics** in KiCad (the lab's tool since the doser's board) or QElectroTech, one sheet per dock, per tray and
+   per Shuttle panel; the safety chain drawn and reviewed on its own.
+3. **Review.** The docks, trays and Shuttle panels are industrial machinery under NFPA 79, and a panel built in the lab
+   may need a UL 508A shop's label for the building's inspector. Ask BYU's electrical shop first; a 508A shop can
+   build the 14 dock panels from the lab's drawings.
+4. **Software:** the PLC's sequence (ladder or structured text), the tray agent's service (item 3's station
+   interface, NUT, the outlet strip's REST calls), and the Shuttle controller's.
+
+**Effort:** about 300-400 hours: 40-80 for the I/O lists and schematics, 80-120 for the PLC program and its tests on
+the rig, 80-120 for the tray agent and Shuttle controller software, 40-80 for the cable schedule and harness drawings.
+One electrical engineering student for a semester, with someone who signs off mains wiring.
+
+### Summary
+
+| | |
+|---|---|
+| Missing | the controllers, the interlock circuit, the I/O lists, a wire-level cable schedule, and any budget for the docks' own parts |
+| Cost | about **$47,500** for 14 docks and 12 trays (with $21,000 of valve-bank parts on top); for the prototype, inside item 1's $9,500 |
+| Time | 300-400 hours; the first dock in the 8-10 weeks of item 1 |
+| What it proves | that the docking sequence runs on its own, safely, with an interlock no program can bypass, and that a tray keeps working while it is unplugged |
 
 ## 5. Molded and soft parts
 
-(Being written.)
+### What is already decided
+
+- **PDMS is the only casting so far:** Sylgard 184 into 3D-printed vial caps
+  ([byu-vcl#174](https://github.com/vertical-cloud-lab/byu-vcl/pull/174#issuecomment-5273961075)). The H2D co-prints
+  PLA with TPU ([tensegrity-optimization#39](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/39)).
+- **The fingers are ours, the pads are open.** The 2F-85's pads are 38 mm long ([`alloy_charge.md`](alloy_charge.md));
+  the sieve tab "has to be stiff and the pads must not slip" ([`alloy_print.md`](alloy_print.md)); the design friction
+  figure is 141 N against a 200 N load ([`alloy_atomize.md`](alloy_atomize.md)). Robotiq is to be asked about "custom
+  pads, ESD?" (`procurement/infrastructure.md` §5).
+- **The arm's covers are bought.** For the ICP-MS work, "a PTFE-laminate robot suit for the UR12e (Roboworld Robosuit
+  class)", quote only ([`icpms.md`](icpms.md)). For the atomizer's powder, a sleeve cut from a bought anti-static jacket
+  (Robo-Gear, Botprotek, Roboworld) with the lab's own cuff and hand end ([`atom_sleeve.md`](atom_sleeve.md), #353).
+  No boot for the 2F-85 is sold, "only Robotiq's pinch-point finger protectors".
+- **The coupling's seals are Stäubli's:** NBR O-rings in the UCT08 pair, flat-face couplings that close on both sides
+  ([`coupling.md`](coupling.md)). The vacuum line uses KF16 and DN25 parts.
+
+### Where molding pays off, and where buying is simpler
+
+| Part | Decision | Why |
+|---|---|---|
+| **Gripper pads for the lab's fingers** (jars, cups and plugs, tensile bars, sieve tabs, stubs) | **Print first, then cast urethane** on the two or three finger designs that carry real load | Printed TPU (85-95A) pads are a day's iteration on the H2D, so they settle each finger's shape. For the fingers that grip glass jars and tensile bars, a cast urethane (Shore 40-60A) overmolded onto the finger, in a mold printed on a Formlabs printer, grips better and wears longer than printed TPU, and can be textured. Silicone grips well but leaves siloxane on what it touches, which shows up in SEM, XRF and ICP-MS, so it stays off sample-contacting pads |
+| **Pads on the powder trays** | **Bought or printed in a static-dissipative material** (conductive TPU filament, or a carbon-filled urethane) | Fine aluminum's minimum ignition energy is 3-5 mJ (GESTIS-DUST-EX, as [`atom_sleeve.md`](atom_sleeve.md) quotes it): a pad that can't hold a charge matters more there than its friction |
+| **O-rings, KF seals, glovebox gloves and port seals** | **Buy** | Catalog parts in every size the design uses, and the spares Stäubli and the glovebox maker sell. Molding a standard seal never pays |
+| **Gaskets for the lab's own enclosures** (the tray glovebox's lid, the camera boxes, the doser's draft shield, printed covers over powder) | **Buy extruded cord or foam; cast only an odd shape** | Cord and foam tape cover straight runs. A printed enclosure with a curved or stepped joint takes a silicone or urethane gasket cast in place in a printed mold, as the PDMS caps already are |
+| **A dust cover for the tray half's face** on the powder trays (B, and D's prep station) | **Design, then print or vacuum-form** | The sockets are touch-safe and the fluid couplings close flat, but nothing keeps aluminum fines out of a socket between dockings. A sprung flap or a brush strip in front of the plate, which the dock's pins push aside, is a printed part; a cover the arm takes off is vacuum-formed if there are many |
+| **Nests and trays for the stores** (1,506 jars; cups, plugs, vials, tubes, stubs, coupons and bars) | **Rout from sheet; vacuum-form only for many identical nests** | Pockets routed in HDPE or acetal sheet (the Carvera, or a shop) are tough, cleanable and chemically resistant. Vacuum-forming pays off only for dozens of identical, disposable inserts |
+| **Covers for the arms** | **Buy** (sewn by the maker, cut and cuffed by us) | Already the plan (`icpms.md`, `atom_sleeve.md`). Fabric, not molding |
+| **Anything injection-molded** | **No** | MAS.863's 2002 advice stands: avoid it unless you need many parts. Nothing here comes in thousands |
+
+### What it takes
+
+- **Casting urethane pads:** a urethane rubber in two hardnesses (Smooth-On VytaFlex 40 and 60 class), mold release,
+  and a vacuum chamber to degas (if the lab doesn't have one). Molds printed in a rigid resin on a Formlabs printer, as the BYU
+  Prototyping Lab printed the 384-well plate ([byu-vcl#98](https://github.com/vertical-cloud-lab/byu-vcl/pull/98)). About **$500** in materials and a chamber; two to three weeks of iteration for the first two finger
+  designs, a day per batch after that.
+- **Static-dissipative pads:** conductive TPU filament for the H2D, about **$100**.
+- **A vacuum former** (a desktop unit), only if the dust covers or the store nests multiply: about **$1,000**. Not
+  needed now.
+- **The test:** each pad design on a Robotiq 2F-85 (borrowed, or the lab's own once bought), pulling the real objects
+  out of the grip on a force gauge, dry and with aluminum fines on them, before and after 10,000 grasps. That gives
+  the friction figure the design assumes (141 N) a measured value.
+
+### Summary
+
+| | |
+|---|---|
+| Missing | pads designed for each finger, a pad material for the powder trays, a dust cover for the coupling's face, and any test of grip |
+| Cost | about **$500** to cast urethane pads (+$100 for static-dissipative filament; +$1,000 for a vacuum former, not yet) |
+| Time | two to three weeks for the first finger designs |
+| What it proves | that the fingers hold the jars, bars and cups with the friction the design assumes, clean and dusty, for a year of grasps |
 
 ## Sources
 
@@ -237,3 +363,11 @@ untested is the lab's fingers and pads, which item 5 takes.
 - Mark-10, [2026 price list](https://mark-10.com/downloads/catalogs-brochures-pricelists/Price_List_2026.pdf) (M5-200,
   $1,410; snippet); ScalesGalore, [ESM303](https://www.scalesgalore.com/Mark10-ESM303-Motorized-Test-Stand.cfm) ($3,595;
   snippet, undated).
+- Stäubli, [CombiTac uniq signal modules](https://www.staubli.com/en/electrical-connectors/modular-connector-combitac/combitac-uniq/products/signal-modules/)
+  (Ø0.6-1.5 mm signal contacts; snippet, 2026-12-09).
+- AutomationDirect, [CLICK PLUS features](https://automationdirect.com/clickplcs/clickplus/features) (C2-03CPU-2,
+  $255-277, Modbus TCP on every CPU; snippet, undated); Kunbus RevPi Connect 4 at
+  [TME](https://www.tme.eu/gb/katalog/p,kunbus_1494/) ($610-690) and RevPi DIO PR100197 at
+  [DigiKey](https://www.digikey.com.br/en/products/detail/kunbus-gmbh/PR100197/10388704) ($251) (snippets,
+  2026-12-09); Digital Loggers, [Web Power Switch Pro](https://digital-loggers.com/pro.html) (8 switched outlets, REST
+  API) and [REST API](https://digital-loggers.com/rest.html), about $200 at resellers (snippets, 2026-12-09).
