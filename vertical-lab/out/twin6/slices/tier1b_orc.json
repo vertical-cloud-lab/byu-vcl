@@ -1,12 +1,12 @@
 {
  "name": "tier1b_orc",
- "what": "round 6's compute plan 'tier1b_orc': the runs of arms packed into 8 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 23`, a wave at a time, a run still going at 23 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
+ "what": "round 6's compute plan 'tier1b_orc': the runs of arms packed into 8 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 19`, a wave at a time, a run still going at 19 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
  "made_by": "python -m twin.bench6 plan arms --name tier1b_orc --jobs 8 --where heavy",
  "where": "heavy",
  "twin_tree": "619127a99b1b87baae07c952d61d7f83116c9273",
- "commit": "adf3b41b5d3afecbbf74dc621dcdb9562804dd0e",
+ "commit": "54b34a1aa32ce1a6c7af5a6b9fa1d531311e8253",
  "twin_dirty": false,
- "hours": 23.0,
+ "hours": 19.0,
  "workers": 4,
  "overhead_h": 0.25,
  "concurrency": 20,
@@ -18,905 +18,1050 @@
  "cpu_hours": 27688.6,
  "expected": {
   "9V45": {
-   "waves": 44,
-   "wall_h": 1015.97,
-   "runner_h": 8127.8,
+   "waves": 53,
+   "wall_h": 1018.22,
+   "runner_h": 8145.8,
    "per_wave": [
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 16.22,
-     "runner_h": 129.8
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 17.22,
+     "runner_h": 137.8
     }
    ],
-   "least_waves": 44
+   "least_waves": 53
   },
   "7763": {
-   "waves": 92,
-   "wall_h": 2133.45,
-   "runner_h": 17067.6,
+   "waves": 112,
+   "wall_h": 2138.45,
+   "runner_h": 17107.6,
    "per_wave": [
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 23.25,
-     "runner_h": 186.0
+     "wall_h": 19.25,
+     "runner_h": 154.0
     },
     {
      "jobs": 8,
-     "wall_h": 17.7,
-     "runner_h": 141.6
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 19.25,
+     "runner_h": 154.0
+    },
+    {
+     "jobs": 8,
+     "wall_h": 1.7,
+     "runner_h": 13.6
     }
    ],
-   "least_waves": 92
+   "least_waves": 112
   }
  },
  "alternatives": {
   "4": {
    "9V45": {
-    "waves": 76,
-    "wall_h": 1749.54,
-    "runner_h": 6998.2
+    "waves": 92,
+    "wall_h": 1753.54,
+    "runner_h": 7014.2
    },
    "7763": {
-    "waves": 159,
-    "wall_h": 3673.88,
-    "runner_h": 14695.5
+    "waves": 192,
+    "wall_h": 3682.13,
+    "runner_h": 14728.5
    }
   },
   "5": {
    "9V45": {
-    "waves": 76,
-    "wall_h": 1749.54,
-    "runner_h": 8743.9
+    "waves": 92,
+    "wall_h": 1753.54,
+    "runner_h": 8763.1
    },
    "7763": {
-    "waves": 159,
-    "wall_h": 3673.88,
-    "runner_h": 18361.5
+    "waves": 192,
+    "wall_h": 3682.13,
+    "runner_h": 18401.1
    }
   },
   "6": {
    "9V45": {
-    "waves": 64,
-    "wall_h": 1467.13,
-    "runner_h": 8802.8
+    "waves": 77,
+    "wall_h": 1470.38,
+    "runner_h": 8822.3
    },
    "7763": {
-    "waves": 133,
-    "wall_h": 3080.62,
-    "runner_h": 18483.7
+    "waves": 161,
+    "wall_h": 3087.62,
+    "runner_h": 18525.7
    }
   },
   "7": {
    "9V45": {
-    "waves": 64,
-    "wall_h": 1467.13,
-    "runner_h": 8918.6
+    "waves": 77,
+    "wall_h": 1470.38,
+    "runner_h": 8938.8
    },
    "7763": {
-    "waves": 133,
-    "wall_h": 3080.62,
-    "runner_h": 18727.4
+    "waves": 161,
+    "wall_h": 3087.62,
+    "runner_h": 18771.4
    }
   },
   "8": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 8127.8
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 8145.8
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 17067.6
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 17107.6
    }
   },
   "9": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 9141.6
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 9161.4
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 19196.5
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 19240.5
    }
   },
   "10": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 10159.7
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 10182.2
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 21334.5
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 21384.5
    }
   },
   "11": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 11177.9
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 11203.1
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 23472.5
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 23528.5
    }
   },
   "12": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 12191.7
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 12218.7
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 25601.4
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 25661.4
    }
   },
   "13": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 13205.5
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 13234.3
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 27730.2
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 27794.2
    }
   },
   "14": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 14223.6
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 14255.1
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 29868.2
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 29938.2
    }
   },
   "15": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 15241.8
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 15276.0
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 32006.2
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 32082.2
    }
   },
   "16": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 16255.6
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 16291.6
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 34135.1
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 34215.1
    }
   },
   "17": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 16987.6
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 17025.0
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 35672.2
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 35755.0
    }
   },
   "18": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 17722.7
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 17762.2
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 37216.0
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 37303.0
    }
   },
   "19": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 18457.8
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 18499.4
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 38759.7
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 38850.9
    }
   },
   "20": {
    "9V45": {
-    "waves": 44,
-    "wall_h": 1015.97,
-    "runner_h": 19189.9
+    "waves": 53,
+    "wall_h": 1018.22,
+    "runner_h": 19232.9
    },
    "7763": {
-    "waves": 92,
-    "wall_h": 2133.45,
-    "runner_h": 40296.8
+    "waves": 112,
+    "wall_h": 2138.45,
+    "runner_h": 40390.8
    }
   }
  },
@@ -926,8 +1071,8 @@
    "est_cpu_h": 3461.08,
    "n_runs": 4,
    "waves": {
-    "9V45": 44,
-    "7763": 92
+    "9V45": 53,
+    "7763": 112
    },
    "runs": [
     "r6c_vertical_parallel_pkgfn3_generous_s0",
@@ -941,8 +1086,8 @@
    "est_cpu_h": 3461.08,
    "n_runs": 4,
    "waves": {
-    "9V45": 44,
-    "7763": 92
+    "9V45": 53,
+    "7763": 112
    },
    "runs": [
     "r6c_vertical_parallel_pkgfn3_generous_s1",
@@ -956,8 +1101,8 @@
    "est_cpu_h": 3461.08,
    "n_runs": 4,
    "waves": {
-    "9V45": 44,
-    "7763": 92
+    "9V45": 53,
+    "7763": 112
    },
    "runs": [
     "r6c_vertical_parallel_pkgfn3_generous_s10",
@@ -971,8 +1116,8 @@
    "est_cpu_h": 3461.08,
    "n_runs": 4,
    "waves": {
-    "9V45": 44,
-    "7763": 92
+    "9V45": 53,
+    "7763": 112
    },
    "runs": [
     "r6c_vertical_parallel_pkgfn3_generous_s11",
@@ -986,8 +1131,8 @@
    "est_cpu_h": 3461.08,
    "n_runs": 4,
    "waves": {
-    "9V45": 44,
-    "7763": 92
+    "9V45": 53,
+    "7763": 112
    },
    "runs": [
     "r6c_vertical_parallel_pkgfn3_generous_s12",
@@ -1001,8 +1146,8 @@
    "est_cpu_h": 3461.08,
    "n_runs": 4,
    "waves": {
-    "9V45": 44,
-    "7763": 92
+    "9V45": 53,
+    "7763": 112
    },
    "runs": [
     "r6c_vertical_parallel_pkgfn3_generous_s13",
@@ -1016,8 +1161,8 @@
    "est_cpu_h": 3461.08,
    "n_runs": 4,
    "waves": {
-    "9V45": 44,
-    "7763": 92
+    "9V45": 53,
+    "7763": 112
    },
    "runs": [
     "r6c_vertical_parallel_pkgfn3_generous_s14",
@@ -1031,8 +1176,8 @@
    "est_cpu_h": 3461.08,
    "n_runs": 4,
    "waves": {
-    "9V45": 44,
-    "7763": 92
+    "9V45": 53,
+    "7763": 112
    },
    "runs": [
     "r6c_vertical_parallel_pkgfn3_generous_s15",
@@ -1204,5 +1349,5 @@
    "how": "extrapolated from day 500 of a two-year run (seed 0) on the timing runs' engine, x 0.92 (the faster trial settings) x 0.860 (64-point GP calls, measured) after day 200 (checks/batch.md): 13,727-16,494 s; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 684.4 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
   }
  },
- "note": "Tier 1b's heavy part, for BYU's supercomputer (round 6f, notes 17 and slices/README.md), its runs too slow for 5.2-hour waves: every GP keeps all its rows, so the automated lab's GP arms grow GPs of thousands of rows (minutes to hours a decision late in a run, and a network's memory past a hosted runner's 16 GB), and BOFN-SAAS runs a NUTS chain for each output of its SAAS nodes at every decision that brings them rows. A wave here is one Slurm task of orc.sh's twin_slices.sbatch, TIME=24:00:00 and --hours 23, each job's next task carrying its runs on from the checkpoints in its own worktree; 7763 is Zen 3, the family of ORC's m12 nodes (CONSTRAINT=zen3), whose own speed isn't measured. The automated lab's BOFN and pKGFN, 16 seeds (32 runs), five years, read at two, three and five years; every Dec 4 switch and every round 6c switch (used, hetero, stock, consum, round 6e's cold, and round 6f's uncap and think: every GP keeps all its rows, and a suggestion's computing time on the reference machine holds back its actions) on, the supply limit off; ids r6c_... Past two years: tier 1's median late rate a day for the automated lab's BOFN and pKGFN from day 560 on (checks/r6c/cost.json), by days for everything else (the heuristic's work grows faster than its days, but at scale 64 its HPC stream, which doesn't, is most of its time: notes 14.7). Seconds: CPU seconds on the EPYC 9V45 that timed round 6 (left.md). To two years as tier 1b's estimates were: the Dec 4 notes' factor on a heuristic or funnel run's work less its HPC stream (checks/dec4_pilot.json), BOFN and pKGFN taken as 1. Round 6c's, 6d's and 6e's own factor, measured for the heuristic and funnel at two years (round 6c's in checks/r6c/pilot_6c/pilot_summary.json: 1.07 automated, 1.17 conventional; round 6d's, with the consumables stocked too, in checks/r6c/pilot_6d/pilot_summary.json, timed alone in checks/r6d/retime.md: 1.01 automated, 1.24 conventional; round 6e's, with the consumables sized from the lab's own use and the lab learning from cold melts, against round 6d's engine on the same runner, in checks/r6c/pilot_summary.json: 1.16 automated, 1.02 conventional), is not applied, and BOFN's and pKGFN's is not measured: a run still going at a wave's end is carried on by checkpoint. Round 6f (notes 17): every GP keeps all its rows and a suggestion's computing time is simulated time; a run of a GP arm (BOFN, pKGFN, GP-BO, SAASBO) is its round 6e estimate plus the GP work the cap left out, or, for GP-BO and SAASBO, the SAAS cost model's engine plus its GP work uncapped (twin/opt/think6_cost.py, checks/r6f/cost6f.md), priced by think6's laws in seconds on the reference machine (one core of an EPYC 9V74, round 6's pin), taken as the 9V45's. 7763: 2.1 x slower for the same code (checks/batch.md). Overhead: set-up, the GP check (tier 1's, round 6b's and round 6c's references; round 6c's re-written on round 6f's engine) and uploads, 0.25 h a job. Wall-clock: the jobs of a wave at once, plus the time between a wave's end and the next dispatch, not counted. Everything is simulated."
+ "note": "Tier 1b's heavy part, for BYU's supercomputer (round 6f, notes 17 and slices/README.md), its runs too slow for 5.2-hour waves: every GP keeps all its rows, so the automated lab's GP arms grow GPs of thousands of rows (minutes to hours a decision late in a run, and a network's memory past a hosted runner's 16 GB), and BOFN-SAAS runs a NUTS chain for each output of its SAAS nodes at every decision that brings them rows. A wave here is one Slurm task of orc.sh's twin_slices.sbatch, TIME=24:00:00 and the plan's hours as HOURS (round 6f, notes 17.10: below TIME by the GP check, the last simulated day, which late in an uncapped run takes hours, and the save), each job's next task carrying its runs on from the checkpoints in its own worktree; 7763 is Zen 3, the family of ORC's m12 nodes (CONSTRAINT=zen3), whose own speed isn't measured. The automated lab's BOFN and pKGFN, 16 seeds (32 runs), five years, read at two, three and five years; every Dec 4 switch and every round 6c switch (used, hetero, stock, consum, round 6e's cold, and round 6f's uncap and think: every GP keeps all its rows, and a suggestion's computing time on the reference machine holds back its actions) on, the supply limit off; ids r6c_... Past two years: tier 1's median late rate a day for the automated lab's BOFN and pKGFN from day 560 on (checks/r6c/cost.json), by days for everything else (the heuristic's work grows faster than its days, but at scale 64 its HPC stream, which doesn't, is most of its time: notes 14.7). Seconds: CPU seconds on the EPYC 9V45 that timed round 6 (left.md). To two years as tier 1b's estimates were: the Dec 4 notes' factor on a heuristic or funnel run's work less its HPC stream (checks/dec4_pilot.json), BOFN and pKGFN taken as 1. Round 6c's, 6d's and 6e's own factor, measured for the heuristic and funnel at two years (round 6c's in checks/r6c/pilot_6c/pilot_summary.json: 1.07 automated, 1.17 conventional; round 6d's, with the consumables stocked too, in checks/r6c/pilot_6d/pilot_summary.json, timed alone in checks/r6d/retime.md: 1.01 automated, 1.24 conventional; round 6e's, with the consumables sized from the lab's own use and the lab learning from cold melts, against round 6d's engine on the same runner, in checks/r6c/pilot_summary.json: 1.16 automated, 1.02 conventional), is not applied, and BOFN's and pKGFN's is not measured: a run still going at a wave's end is carried on by checkpoint. Round 6f (notes 17): every GP keeps all its rows and a suggestion's computing time is simulated time; a run of a GP arm (BOFN, pKGFN, GP-BO, SAASBO) is its round 6e estimate plus the GP work the cap left out, or, for GP-BO and SAASBO, the SAAS cost model's engine plus its GP work uncapped (twin/opt/think6_cost.py, checks/r6f/cost6f.md), priced by think6's laws in seconds on the reference machine (one core of an EPYC 9V74, round 6's pin), taken as the 9V45's. 7763: 2.1 x slower for the same code (checks/batch.md). Overhead: set-up, the GP check (tier 1's, round 6b's and round 6c's references; round 6c's re-written on round 6f's engine) and uploads, 0.25 h a job. Wall-clock: the jobs of a wave at once, plus the time between a wave's end and the next dispatch, not counted. Everything is simulated."
 }

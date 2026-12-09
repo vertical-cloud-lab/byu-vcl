@@ -19,7 +19,7 @@
    },
    "mem": null,
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "tier2",
@@ -39,7 +39,7 @@
    },
    "mem": null,
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "tier3",
@@ -59,7 +59,7 @@
    },
    "mem": null,
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "tier4",
@@ -79,7 +79,7 @@
    },
    "mem": null,
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "tier5",
@@ -99,7 +99,7 @@
    },
    "mem": null,
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "decade",
@@ -119,7 +119,7 @@
    },
    "mem": null,
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "saas",
@@ -139,7 +139,7 @@
    },
    "mem": null,
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "tier1b_orc",
@@ -148,18 +148,18 @@
    "runs": 32,
    "cpu_hours": 27688.6,
    "jobs": 8,
-   "hours": 23.0,
+   "hours": 19.0,
    "waves": {
-    "9V45": 44,
-    "7763": 92
+    "9V45": 53,
+    "7763": 112
    },
    "wall_h": {
-    "9V45": 1015.97,
-    "7763": 2133.45
+    "9V45": 1018.22,
+    "7763": 2138.45
    },
-   "mem": "128G",
+   "mem": "192G",
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "tier2_orc",
@@ -168,7 +168,7 @@
    "runs": 224,
    "cpu_hours": 11784.2,
    "jobs": 20,
-   "hours": 23.0,
+   "hours": 22.0,
    "waves": {
     "9V45": 8,
     "7763": 16
@@ -177,9 +177,9 @@
     "9V45": 168.82,
     "7763": 354.31
    },
-   "mem": "32G",
+   "mem": "48G",
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "tier3_orc",
@@ -188,18 +188,18 @@
    "runs": 64,
    "cpu_hours": 3480.1,
    "jobs": 16,
-   "hours": 23.0,
+   "hours": 22.0,
    "waves": {
-    "9V45": 3,
+    "9V45": 4,
     "7763": 7
    },
    "wall_h": {
-    "9V45": 68.28,
+    "9V45": 68.53,
     "7763": 143.57
    },
-   "mem": "32G",
+   "mem": "48G",
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "tier4_orc",
@@ -208,18 +208,18 @@
    "runs": 128,
    "cpu_hours": 6960.2,
    "jobs": 16,
-   "hours": 23.0,
+   "hours": 22.0,
    "waves": {
     "9V45": 5,
-    "7763": 10
+    "7763": 11
    },
    "wall_h": {
     "9V45": 110.0,
-    "7763": 230.88
+    "7763": 231.13
    },
-   "mem": "32G",
+   "mem": "48G",
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "tier5_orc",
@@ -228,18 +228,18 @@
    "runs": 32,
    "cpu_hours": 1772.4,
    "jobs": 8,
-   "hours": 23.0,
+   "hours": 22.0,
    "waves": {
-    "9V45": 3,
+    "9V45": 4,
     "7763": 7
    },
    "wall_h": {
-    "9V45": 69.29,
+    "9V45": 69.54,
     "7763": 145.69
    },
-   "mem": "32G",
+   "mem": "48G",
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "saas_orc",
@@ -248,18 +248,18 @@
    "runs": 48,
    "cpu_hours": 3568.7,
    "jobs": 6,
-   "hours": 23.0,
+   "hours": 22.0,
    "waves": {
     "9V45": 8,
-    "7763": 16
+    "7763": 17
    },
    "wall_h": {
     "9V45": 177.1,
-    "7763": 371.71
+    "7763": 371.96
    },
    "mem": "16G",
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "saas_max",
@@ -268,18 +268,18 @@
    "runs": 24,
    "cpu_hours": 5532.1,
    "jobs": 4,
-   "hours": 23.0,
+   "hours": 21.0,
    "waves": {
-    "9V45": 16,
-    "7763": 33
+    "9V45": 18,
+    "7763": 36
    },
    "wall_h": {
-    "9V45": 363.69,
-    "7763": 763.6
+    "9V45": 364.19,
+    "7763": 764.35
    },
    "mem": "16G",
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "saas_bofn",
@@ -288,7 +288,7 @@
    "runs": 12,
    "cpu_hours": 1244.5,
    "jobs": 3,
-   "hours": 23.0,
+   "hours": 22.0,
    "waves": {
     "9V45": 5,
     "7763": 10
@@ -299,7 +299,7 @@
    },
    "mem": "16G",
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "decade_pkgfn3",
@@ -319,7 +319,7 @@
    },
    "mem": null,
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   },
   {
    "plan": "decade_bofn3",
@@ -339,7 +339,7 @@
    },
    "mem": null,
    "twin_tree": "619127a",
-   "commit": "adf3b41"
+   "commit": "54b34a1"
   }
  ],
  "totals": {

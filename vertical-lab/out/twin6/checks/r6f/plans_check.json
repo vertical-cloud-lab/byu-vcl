@@ -36,7 +36,7 @@
    "cpu_hours": 76.4,
    "jobs": 16,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -56,12 +56,12 @@
     "arms"
    ],
    "where": "heavy",
-   "hours": 23.0,
+   "hours": 19.0,
    "n_runs": 32,
    "cpu_hours": 27688.6,
    "jobs": 8,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -71,8 +71,8 @@
    "each_once": true,
    "none_folded": true,
    "waves": {
-    "9V45": 44,
-    "7763": 92
+    "9V45": 53,
+    "7763": 112
    },
    "ok": true
   },
@@ -89,7 +89,7 @@
    "cpu_hours": 89.0,
    "jobs": 20,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -112,12 +112,12 @@
     "nocons"
    ],
    "where": "heavy",
-   "hours": 23.0,
+   "hours": 22.0,
    "n_runs": 224,
    "cpu_hours": 11784.2,
    "jobs": 20,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -143,7 +143,7 @@
    "cpu_hours": 11.6,
    "jobs": 8,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -164,12 +164,12 @@
     "crucibles_late"
    ],
    "where": "heavy",
-   "hours": 23.0,
+   "hours": 22.0,
    "n_runs": 64,
    "cpu_hours": 3480.1,
    "jobs": 16,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -179,7 +179,7 @@
    "each_once": true,
    "none_folded": true,
    "waves": {
-    "9V45": 3,
+    "9V45": 4,
     "7763": 7
    },
    "ok": true
@@ -196,7 +196,7 @@
    "cpu_hours": 66.0,
    "jobs": 20,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -218,12 +218,12 @@
     "dec_slow"
    ],
    "where": "heavy",
-   "hours": 23.0,
+   "hours": 22.0,
    "n_runs": 128,
    "cpu_hours": 6960.2,
    "jobs": 16,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -234,7 +234,7 @@
    "none_folded": true,
    "waves": {
     "9V45": 5,
-    "7763": 10
+    "7763": 11
    },
    "ok": true
   },
@@ -248,7 +248,7 @@
    "cpu_hours": 93.0,
    "jobs": 16,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -268,12 +268,12 @@
     "hpc256"
    ],
    "where": "heavy",
-   "hours": 23.0,
+   "hours": 22.0,
    "n_runs": 32,
    "cpu_hours": 1772.4,
    "jobs": 8,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -283,7 +283,7 @@
    "each_once": true,
    "none_folded": true,
    "waves": {
-    "9V45": 3,
+    "9V45": 4,
     "7763": 7
    },
    "ok": true
@@ -298,7 +298,7 @@
    "cpu_hours": 179.3,
    "jobs": 8,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -323,7 +323,7 @@
    "cpu_hours": 108589.8,
    "jobs": 3,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -348,7 +348,7 @@
    "cpu_hours": 85253.1,
    "jobs": 3,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -373,7 +373,7 @@
    "cpu_hours": 20.4,
    "jobs": 4,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -393,12 +393,12 @@
     "saas"
    ],
    "where": "heavy",
-   "hours": 23.0,
+   "hours": 22.0,
    "n_runs": 48,
    "cpu_hours": 3568.7,
    "jobs": 6,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -409,7 +409,7 @@
    "none_folded": true,
    "waves": {
     "9V45": 8,
-    "7763": 16
+    "7763": 17
    },
    "ok": true
   },
@@ -418,12 +418,12 @@
     "saas_max"
    ],
    "where": null,
-   "hours": 23.0,
+   "hours": 21.0,
    "n_runs": 24,
    "cpu_hours": 5532.1,
    "jobs": 4,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,
@@ -433,8 +433,8 @@
    "each_once": true,
    "none_folded": true,
    "waves": {
-    "9V45": 16,
-    "7763": 33
+    "9V45": 18,
+    "7763": 36
    },
    "ok": true
   },
@@ -443,12 +443,12 @@
     "saas_bofn"
    ],
    "where": null,
-   "hours": 23.0,
+   "hours": 22.0,
    "n_runs": 12,
    "cpu_hours": 1244.5,
    "jobs": 3,
    "twin_tree": "619127a",
-   "commit": "adf3b41",
+   "commit": "54b34a1",
    "tree_is_head": true,
    "twin_dirty": false,
    "check_tree": true,

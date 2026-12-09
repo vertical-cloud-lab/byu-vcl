@@ -4,7 +4,7 @@
  "made_by": "python -m twin.bench6 plan saas --name saas --jobs 4 --where light",
  "where": "light",
  "twin_tree": "619127a99b1b87baae07c952d61d7f83116c9273",
- "commit": "adf3b41b5d3afecbbf74dc621dcdb9562804dd0e",
+ "commit": "54b34a1aa32ce1a6c7af5a6b9fa1d531311e8253",
  "twin_dirty": false,
  "hours": 5.2,
  "workers": 4,

@@ -1,6 +1,6 @@
 """Round 6f: a suggestion that takes the lab more than an hour (switch ``think``) is held, and a checkpoint keeps it.
 
-    python out/twin6/checks/r6f/hold.py [--k 3000] [--stop-day 150]      # hold.json beside it
+    python out/twin6/checks/r6f/hold.py [--k 20000] [--stop-day 150]     # hold.json beside it
 
 From ``vertical-lab/`` under round 6's pin (``TWIN_PIN=portable PYTHONHASHSEED=0``). When a policy's suggestion takes
 the reference machine past the hour it was asked in (``Twin6.DT_H``), round 6f's loop holds its actions until the hour
@@ -85,7 +85,8 @@ def child(what: str, k: float, ckpt: str, stop_day: float | None) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--k", type=float, default=3000.0)
+    ap.add_argument("--k", type=float, default=20000.0)  # at 3,000 none was still pending at a midnight,
+                                                         # where a checkpoint is taken
     ap.add_argument("--stop-day", type=float, default=150.0)
     a = ap.parse_args(argv)
     env = dict(os.environ, TWIN_PIN=os.environ.get("TWIN_PIN", "portable"),
