@@ -121,6 +121,11 @@ So SAASBO's GP and GP-BO's GP see the same rows at every decision (`test_saas_no
 `SaasNode` runs a fresh chain whenever its row count changes, ignoring `refit_every` and the growth factor that space
 the default GP's hyperparameter refits. That is the "refit at every new result" asked for. Nothing else is cut.
 
+The GP is refit when the policy is asked to decide, though, and results that come back between two decisions share a
+fit. In the conventional lab's two-year SAASBO run (§5), aluminum gained 112 results past its third and got 59
+chains: the data grew by 1 at 19 of them, by 2 at 30, by 3 at 7 and by 4 at 3. That is the default GP's schedule
+too: it is rebuilt at the same calls.
+
 ### 2.3 The cap: a GP stops learning once its data pass `max_n` (pre-existing, both arms)
 
 `gp.Node.fit` subsamples to `max_n` rows when the data exceed it (600 for GP-BO, 300 for the networks' nodes), and
@@ -139,7 +144,7 @@ whose GP passed its cap, so it is reported here, not fixed. In round 6c:
   round 6's network results, not just this arm.
 
 It also sets the SAAS arm's cost. As the code stands, fits stop at the cap. If the rule is fixed to take in each new
-result, a SAASBO run fits a chain at n = 600 for every result past the cap, and the arm costs 3 to 7 times more
+result, a SAASBO run fits a chain at n = 600 at every decision past the cap, and the arm costs 5 to 7 times more
 (§4, `refresh_past_cap`).
 
 ## 3. How many results a five-year campaign reaches
@@ -198,50 +203,71 @@ No chain reached the maximum tree depth of 6, and none diverged. The work per ch
 3,700 leapfrog steps). What grows is each step, which factors an n-by-n kernel. Past compiling, a chain's CPU
 seconds grow as about n^2.15 (aluminum) and n^2.33 (copper) between n = 50 and 200.
 
-### 4.2 A full SAASBO arm
+### 4.2 What the arm's own run says
+
+The conventional lab's two-year SAASBO run (§5) is the arm at BoTorch's defaults on round 6c's engine. Over its two
+years:
+
+* **Fits:** 59 chains for aluminum, at n = 4 to 115: 845 CPU s, a median of 12.6 s each. Copper had 3 results, so
+  no chain. A fit cost 1.21 times what the timing fits' law gives at the same n. JAX's compile time was 9-10 s, not
+  8.3 s. The chains went deeper on the arm's data: a mean tree depth of 4 to 5 at small n, against 3.3 to 3.9 in the
+  timing fits. And the run shared the runner with a GP-BO run on the other core.
+* **Acquisitions:** 179 calls, 31 CPU s in all: a median of 0.17 s and at most 0.6 s. This is EI per dollar over the
+  pool, with the 16 draws' kriging believer.
+* **The engine:** 857 CPU s, acquisitions included, or 1.17 CPU s a simulated day. GP-BO's engine scores pools and
+  keys every observed design at every call, so it costs about 18 times the fast arm's 0.065 s a day in the same lab.
+  It is still small beside the fits.
+* **Pace:** 28 aluminum results in the first year and 115 by the second. That is fewer than the pilot's fast arm
+  (73-84 and 163-168), but it is one seed of a different policy, not a comparison.
+
+### 4.3 A full SAASBO arm
 
 [`twin/opt/saas6_cost.py`](../twin/opt/saas6_cost.py) prices a run as follows (output in
 [`out/twin6/saas/cost.md`](../out/twin6/saas/cost.md)):
 
 * The engine.
-* Plus a fit at each new result, from n = 4 up to the cap. Each fit costs compile seconds plus the chain's power law.
-  Past n = 200, `low` extrapolates the law, and `high` grows the chain as n^3, as a Cholesky factor would.
+* Plus the fits, from n = 4 up to the cap. There are 0.53 fits per new result, each at 1.21 times the timing fits'
+  law (compile plus a power law in n), both calibrated on §4.2's run. Past n = 200, `low` extrapolates the law, and
+  `high` grows the chain as n^3, as a Cholesky factor would.
 * Plus the acquisitions.
 
 Results come from §3. Both labs, 12 seeds, CPU-hours on one runner CPU:
 
-| Horizon | CPU-hours (low-high) | Automated lab | Conventional lab | One automated-lab run |
-|---|---|---|---|---|
-| Two years | 286-531 | 277-522 | 9 | 23-44 h |
-| **Five years** | **524-930** | 462-850 | 62-80 | **39-71 h** |
-| The decade | 725-1,358 | 464-852 | 261-505 | 39-71 h |
-| Five years, the cap fixed (`refresh_past_cap`) | 2,968-6,854 | 2,906-6,774 | 62-80 | 242-565 h |
+| Horizon | CPU-hours (low-high) | Automated lab | Conventional lab | One automated-lab run (wall) | Hosted waves |
+|---|---|---|---|---|---|
+| Two years | 186-343 | 178-335 | 8 | 15-28 h | 3-6 |
+| **Five years** | **344-604** | 297-545 | 47-58 | **25-46 h** | 5-9 |
+| The decade | 480-885 | 299-548 | 181-337 | 25-46 h | 5-9 |
+| Five years, a fit at every result (`every_result`) | 643-1,137 | 561-1,033 | 82-104 | 47-86 h | 9-17 |
+| Five years, the cap fixed (`refresh_past_cap`) | 1,908-4,397 | 1,862-4,338 | 47-58 | 155-362 h | 30-70 |
 
 Some readings of the table:
 
 * **The automated lab is most of the cost**, and nearly all of that is fits at n > 200: about 95 % of its NUTS time.
-  So most of the low-to-high range is the extrapolation past 200, which only the ORC study measures.
+  So most of the low-to-high range is the extrapolation past 200, which only the ORC study measures. Its fits per
+  result are taken from the conventional lab's run. The automated lab returns more results between decisions, which
+  would make its ratio lower, so `every_result` is the bound.
 * **A run is serial.** One fit follows another, and more threads barely help, at least at n = 50 (§1.1). The arm's
-  wall time is its longest run: an automated-lab run of 39 to 71 hours, if its 24 runs go in parallel, one core
+  wall time is its longest run: an automated-lab run of 25 to 46 hours, if its 24 runs go in parallel, one core
   each. The decade adds little for the automated lab, whose fits stop at the cap. The conventional lab's
-  decade-long run reaches about 22 to 42 hours.
-* **GP-BO's side of `saas`** is the engine plus cheap MAP refits. It is being measured by the five-year GP-BO runs
-  below. Until those land, the model prices it from the pilot's engine.
+  decade-long run reaches about 15 to 28 hours.
+* **GP-BO's side of `saas`** is the engine plus cheap MAP refits. It is measured by the five-year GP-BO run of the
+  automated lab (§5) when that finishes. Until then, the model prices it from the pilot's engine.
 * **BOFN-SAAS (`saas_bofn`) is rough:** about 57 to 61 CPU-hours a five-year automated-lab run and 2.5 in the
   conventional lab, so about 720 to 760 CPU-hours for 12 seeds. It is round 6's BOFN engine plus a chain per SAAS
-  node output at every new row up to 300, with tier 1's row rates.
+  node output at every new row up to 300, with tier 1's row rates. It is not calibrated: no BOFN-SAAS run was made.
 
-### 4.3 Where it can run
+### 4.4 Where it can run
 
 A GitHub-hosted job allows about 5.2 hours of runs per wave (`ci/twin-slices.yml`). A five-year SAASBO run in the
-automated lab therefore needs 8 to 14 waves, carried across by round 6's checkpoints, which the SAAS node survives
+automated lab therefore needs 5 to 9 waves, carried across by round 6's checkpoints, which the SAAS node survives
 (§1.4). The conventional lab's five-year runs need 1 or 2.
 
-On ORC, 24 one-core runs fit on one zen3 node, and the arm would finish in about 2 to 3 days of wall time if the QOS
-allows jobs that long (the ORC study measures a zen3 core against the runner's). Either way, the arm is affordable:
-an order of magnitude below the round 6c grid's network arms, as long as the cap stays as it is.
+On ORC, 24 one-core runs fit on one zen3 node, and the arm would finish in about 1 to 2 days of wall time if the QOS
+allows jobs that long (the ORC study measures a zen3 core against the runner's). Either way, the arm is affordable as
+long as the cap stays as it is: a few hundred CPU-hours.
 
-### 4.4 How the ORC study refines it
+### 4.5 How the ORC study refines it
 
 [`hpc/byu_rc/saas6.md`](../../hpc/byu_rc/saas6.md) describes the study, with scripts `saas_orc.sh` and
 `saas_timing.sbatch`. It runs one fit per campaign at n = 25, 50, 100, 200, 300, 400, 500 and 600, two of each, in
@@ -254,7 +280,7 @@ three settings:
 The rows go into the same record, and `saas_orc.sh fetch` re-runs the estimate. That refines it in four ways:
 
 1. **n = 300 to 600 measured, not extrapolated.** `low` and `high` then agree, which removes most of the five-year
-   range (524-930 CPU-hours).
+   range (344-604 CPU-hours).
 2. **A zen3 core against the runner's core.** `estimate --source orc-cpu` reprices the arm from ORC's one-CPU fits.
 3. **Four CPUs against one at large n.** If four CPUs pay off, an automated-lab run's wall time, the arm's critical
    path, shrinks with them.
@@ -265,12 +291,16 @@ The study was not run: this session had no ORC connection.
 
 ## 5. Runs made here
 
-| Run | Days | Results (aluminum, copper) | NUTS fits | CPU s |
-|---|---|---|---|---|
-| `r6c_vertical_parallel_saasbo_generous_s0_d180` | 180 | 1, 0 | 0 | 200 |
+Round 6c, generous stock, seed 0, on the runner, one CPU each. Each is kept in
+[`out/twin6/saas/runs/`](../out/twin6/saas/runs/), its fits and acquisitions in the record.
 
-GP-BO five-year runs of both labs (seed 0) and a two-year SAASBO run of the conventional lab (seed 0) were still going
-when this was written. §6 says where they stand.
+| Run | Days | Results (aluminum, copper) | NUTS fits (CPU s) | Acquisitions (CPU s) | Run CPU s |
+|---|---|---|---|---|---|
+| `r6c_vertical_parallel_saasbo_generous_s0_d180` | 180 | 1, 0 | 0 | 0 | 200 |
+| `r6c_conventional_external_saasbo_generous_s0_d730` | 730 | 115, 3 | 59 (845) | 179 (31) | 1,702 |
+
+A five-year GP-BO run of the automated lab (seed 0) was still going when this was written. A five-year GP-BO run of
+the conventional lab was stopped after 27 CPU-minutes to give its core to the SAASBO run.
 
 ## 6. Not done, and open
 

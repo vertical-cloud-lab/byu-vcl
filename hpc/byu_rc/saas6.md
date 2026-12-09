@@ -85,13 +85,18 @@ The settings are environment variables, listed at the top of `saas_orc.sh`. The 
 The cost estimate is `vertical-lab/out/twin6/saas/cost.md`, made by `twin/opt/saas6_cost.py`. It prices a run as:
 
 * the engine;
-* plus a fit at each new result, from n = 3 up to the cap;
+* plus the fits, from n = 4 up to the cap;
 * plus the acquisitions.
 
-Each fit's CPU seconds come from the timing fits: compile plus a power law in n. From the runner's fits alone, a
-full SAASBO arm costs about 520 to 930 CPU-hours over five years (both labs, 12 seeds), and 730 to 1,360 over the
-decade. The range is almost all about n above 200, which only ORC's fits measure: `low` extrapolates the power law,
-and `high` grows the chain as n^3. The ORC rows refine the estimate in four ways:
+Each fit's CPU seconds come from the timing fits: compile plus a power law in n. Two calibrations come from a
+two-year SAASBO run in the conventional lab: 0.53 fits per new result, since results between two decisions share a
+fit, and 1.21 times the law's cost per fit. From the runner's numbers, a full SAASBO arm (both labs, 12 seeds) costs:
+
+* about 340 to 600 CPU-hours over five years, or up to about 1,140 if every result got its own fit;
+* 480 to 890 CPU-hours over the decade.
+
+The range is almost all about n above 200, which only ORC's fits measure: `low` extrapolates the power law, and
+`high` grows the chain as n^3. The ORC rows refine the estimate in four ways:
 
 1. **n = 300 to 600 measured, not extrapolated.** With fits up to the cap, `low` and `high` agree, and most of the
    five-year range goes away. That is because about 95 % of an automated-lab run's NUTS time is at n > 200.
