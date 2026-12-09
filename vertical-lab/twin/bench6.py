@@ -711,7 +711,7 @@ def _secs(rec) -> float:
     return float(rec.get("cpu_seconds") or rec["seconds"])
 
 
-def timings(groups=None, k=None, dec4f=None) -> dict:
+def timings(groups=None, k=None, dec4f=None, saas=None) -> dict:
     """Seconds a two-year run of each group takes, with how each was found (``checks/smoke.json``). A run's time is
     its work plus the HPC stream's, which grows with the scale and not with anything else the grid varies: about
     ``k`` seconds a simulated day per unit of scale (``stream_cost``, measured by the pilot). So:
@@ -725,13 +725,16 @@ def timings(groups=None, k=None, dec4f=None) -> dict:
       atomizer's cycle, late crucibles, all-new equipment) as its arms group, whose work it shares;
     * with no two-year run to go by, the shortened run scaled by days (a lower bound for BOFN and pKGFN);
     * a group with the Dec 4 notes (``r6b_``): its own two-year run, else all of the above for the same group without
-      them (what ``smoke.json`` timed), times the notes' measured factor (``dec4_factor``; 1 where not measured).
+      them (what ``smoke.json`` timed), times the notes' measured factor (``dec4_factor``; 1 where not measured);
+    * the SAAS comparison's groups (issue 551), which nothing above times: the SAAS cost model's estimate (``saas``;
+      by default, when ``groups`` is read from ``smoke.json``, ``saas_costs()``).
     """
     if groups is None:
         p = CHECKS / "smoke.json"
         rec = json.loads(p.read_text()) if p.exists() else {}
         groups = rec.get("groups", {})
         k = stream_cost(rec) if k is None else k
+        saas = saas_costs() if saas is None else saas
     k = k or {}
     cfgs, real = {}, {}                           # groups as timed (without the Dec 4 notes); each group's timed key
     for name, cs in EXPERIMENTS.items():
@@ -824,10 +827,9 @@ def timings(groups=None, k=None, dec4f=None) -> dict:
             out[g]["how"] += f"; times {D}/{DAYS} days"
     # the SAAS comparison's groups (issue 551), none of which has a timed run yet: the SAAS cost model's estimate
     # (``python -m twin.opt.saas6 estimate``: out/twin6/saas/cost.json, from the runner's NUTS fits and a GP-BO run)
-    sc = saas_costs()
     for g, (g0, c) in real.items():
-        if g not in out and g in sc:
-            out[g] = dict(sc[g])
+        if g not in out and g in (saas or {}):
+            out[g] = dict(saas[g])
     return out
 
 
