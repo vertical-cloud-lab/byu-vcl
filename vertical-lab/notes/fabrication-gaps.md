@@ -484,7 +484,7 @@ stand in for an instrument's model in the tray plan's FCL check.
 ### What is missing
 
 A table of every instrument's interface, a decision on the layer they all plug into, and a driver or workaround for
-each one that has no published interface. The table below is the first; the next two sections are the second and what
+each one that has no published interface. The tables below are the first; the next two sections are the second and what
 the lab's own devices should do.
 
 ### Every instrument and its control interface
@@ -520,28 +520,6 @@ on 2026-12-09; *snippet* marks a figure from a search result only.
 | SCP DigiPREP hot block (ICP-MS station) | Go2Temp over RS-485 to USB, up to 8 blocks (snippet) | RS-485, unpublished | none | **workaround:** Go2Temp's GUI; ask SCP |
 | HORIBA QPrep acid dilutor (ICP-MS station) | Windows software over USB builds batch files (snippet) | USB, unpublished | none | **workaround:** GUI automation; ask HORIBA |
 | Specac Atlas Autotouch 15T press + Edwards RV3 pump (B) | a touchscreen with six stored programs; no PC or remote listed ([Specac](https://specac.com/product/autotouch-press-high-throughput-xrf-press/)); the pump has an on/off switch | none | none | **workaround:** the arm presses Start; the pump on a switched outlet that stays off after an outage |
-
-**Robots, storage and the building's systems**
-
-| Equipment | What the maker documents | Standard | Open driver | Verdict |
-|---|---|---|---|---|
-| Kardex Shuttle XP 500, two (floor) | Since 2025 the TIC control, with an "Intralogistics Application Programming Interface (ILA)" that has no public documents, and the JMIF Java middleware ([Kardex](https://kardex.com/en/company/news/kardex-introduces-the-upgraded-vertical-lift-module), [JMIF](https://kardex.com/en/kardex-jmif)); no published robot interface; the dealers said software integration is possible ([#53](https://github.com/vertical-cloud-lab/byu-vcl/issues/53)) | not published | none | **ask vendor:** ILA's documents, and a shutter and tray-state signal the robot can read (in the drafted questions, `procurement/infrastructure.md` §1) |
-| Modula Lift (the alternative) | "OPC-UA Telemetry": cycles, picks, trays and errors; robot and AMR integration through its WMS Premium ([Modula](https://modula.us/solutions/modula-opc-ua-telemetry/), snippet; [MiR and Modula](https://mobile-industrial-robots.com/products/mir-go/modula-vlm-amr-integration)) | OPC UA, telemetry only | none | status **ready** over OPC UA; **ask vendor** for commands |
-| UR12e arms, on the MiR250s | RTDE, the primary and real-time interfaces, XML-RPC, Modbus TCP, EtherNet/IP, PROFINET, ROS 2 ([UR](https://universal-robots.com/developer/communication-protocol)). On PolyScope X, release 10.11 replaced the Dashboard server with a REST Robot API (release notes, snippet), and ur_rtde isn't officially tested there | Modbus TCP; UR's RTDE | [UR's ROS 2 driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver), [ur_rtde](https://gitlab.com/sdurobotics/ur_rtde) | **ready;** check which PolyScope the arms ship with |
-| MiR250s | a REST API (documents behind a login), Modbus TCP mission triggers, an I/O module, MiR Fleet; to a top module only REST and Modbus (§4; PR [#374](https://github.com/vertical-cloud-lab/byu-vcl/pull/374)) | REST, Modbus TCP | [mir_robot](https://github.com/DFKI-NI/mir_robot) (ROS) | **ready** |
-| Robotiq 2F-85 grippers | Modbus RTU over RS-485 through the UR's wrist; a URCap (§5) | Modbus RTU | [pyRobotiqGripper](https://github.com/castetsb/pyRobotiqGripper) | **ready** |
-| RealSense D405 cameras, on the wrists | USB 3; librealsense, pyrealsense2 and a ROS 2 wrapper | n/a | [librealsense](https://github.com/realsenseai/librealsense) | **ready** |
-| Stack lights (Patlite LA6, PoE) | "directly over HTTP or Modbus/TCP" (PR [#377](https://github.com/vertical-cloud-lab/byu-vcl/pull/377#issuecomment-7074809137)) | Modbus TCP | none needed | **ready** |
-| Tray UPSs (Vertiv GXT5 and PSI5, RDU120 card) | the card: web, SNMP v3, Modbus, BACnet and a "Standard RESTful API" ([datasheet](https://www.vertiv.com/4913ae/globalassets/shared/vertiv-liebert-intellislot-rdu120-communications-card-data-sheet-av-49574.pdf)) | SNMP, Modbus | NUT (it lists the PSI5 over USB, [NUT](https://networkupstools.org/ddl/Liebert/PSI5.html); the GXT5 through the card's SNMP) | **ready** |
-| Docks and Shuttle controllers (item 4) | our PLC and controller | Modbus TCP; OPC UA from the Shuttle controller | n/a | **ours** |
-
-**The lab's own devices** (the next section says what each should expose)
-
-| Device (tray) | Today | Standard | Driver | Verdict |
-|---|---|---|---|---|
-| CubXL (A) | CubOS's HTTP API on `127.0.0.1:8742`; its SiLA 2 server exists upstream, not yet on the Pi | SiLA 2 | CubOS's | **ready, once installed** |
-| Multi-doser (B) | its Pico over USB serial behind a Pi, driven over SSH ([powder-doser#132](https://github.com/vertical-cloud-lab/powder-doser/issues/132#issuecomment-5063728957)) | none yet | ours | **ours:** a SiLA 2 server modeled on CubOS's |
-| rePowder atomizer (floor) | the HMI, by hand. The Weintek HMI has a view-only VNC "monitor mode" and exports its logs over EasyWeb 2.0 or FTP, with a password AMAZEMET holds; it has no OPC UA, and MQTT needs AMAZEMET to edit its project. The STG1 generator speaks Modbus RTU (address 170) to AMAZEMET's controls, so the lab can't also poll it ([DAL#151, 10-07](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/151#issuecomment-6353384551)). The API cabinet is for new builds | none published | none | **workaround:** read-only first (VNC, the logs, an isolated tap on the generator's 0-10 V power output, as DAL#151's capture plan has it); ask AMAZEMET |
 
 **Fabrication, PCB assembly and the floor's machines**
 
@@ -586,16 +564,38 @@ on 2026-12-09; *snippet* marks a figure from a search result only.
 | Uline H-190 impulse sealer | no electrical interface | none | none | **workaround:** the arm presses its bar |
 | The docks' sensors and valves (SMC, Festo) | IO-Link sensors and valve terminals; an IO-Link master (ifm AL1350) serves JSON over HTTP, and the AL1340 adds Modbus TCP (snippets) | IO-Link | none | **driver to write,** in the dock controller (item 4) |
 
+**Robots, storage and the building's systems**
+
+| Equipment | What the maker documents | Standard | Open driver | Verdict |
+|---|---|---|---|---|
+| Kardex Shuttle XP 500, two (floor) | Since 2025 the TIC control, with an "Intralogistics Application Programming Interface (ILA)" that has no public documents, and the JMIF Java middleware ([Kardex](https://kardex.com/en/company/news/kardex-introduces-the-upgraded-vertical-lift-module), [JMIF](https://kardex.com/en/kardex-jmif)); no published robot interface; the dealers said software integration is possible ([#53](https://github.com/vertical-cloud-lab/byu-vcl/issues/53)) | not published | none | **ask vendor:** ILA's documents, and a shutter and tray-state signal the robot can read (in the drafted questions, `procurement/infrastructure.md` §1) |
+| Modula Lift (the alternative) | "OPC-UA Telemetry": cycles, picks, trays and errors; robot and AMR integration through its WMS Premium ([Modula](https://modula.us/solutions/modula-opc-ua-telemetry/), snippet; [MiR and Modula](https://mobile-industrial-robots.com/products/mir-go/modula-vlm-amr-integration)) | OPC UA, telemetry only | none | status **ready** over OPC UA; **ask vendor** for commands |
+| UR12e arms, on the MiR250s | RTDE, the primary and real-time interfaces, XML-RPC, Modbus TCP, EtherNet/IP, PROFINET, ROS 2 ([UR](https://universal-robots.com/developer/communication-protocol)). On PolyScope X, release 10.11 replaced the Dashboard server with a REST Robot API (release notes, snippet), and ur_rtde isn't officially tested there | Modbus TCP; UR's RTDE | [UR's ROS 2 driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver), [ur_rtde](https://gitlab.com/sdurobotics/ur_rtde) | **ready;** check which PolyScope the arms ship with |
+| MiR250s | a REST API (documents behind a login), Modbus TCP mission triggers, an I/O module, MiR Fleet; to a top module only REST and Modbus (§4; PR [#374](https://github.com/vertical-cloud-lab/byu-vcl/pull/374)) | REST, Modbus TCP | [mir_robot](https://github.com/DFKI-NI/mir_robot) (ROS) | **ready** |
+| Robotiq 2F-85 grippers | Modbus RTU over RS-485 through the UR's wrist; a URCap (§5) | Modbus RTU | [pyRobotiqGripper](https://github.com/castetsb/pyRobotiqGripper) | **ready** |
+| RealSense D405 cameras, on the wrists | USB 3; librealsense, pyrealsense2 and a ROS 2 wrapper | n/a | [librealsense](https://github.com/realsenseai/librealsense) | **ready** |
+| Stack lights (Patlite LA6, PoE) | "directly over HTTP or Modbus/TCP" (PR [#377](https://github.com/vertical-cloud-lab/byu-vcl/pull/377#issuecomment-7074809137)) | Modbus TCP | none needed | **ready** |
+| Tray UPSs (Vertiv GXT5 and PSI5, RDU120 card) | the card: web, SNMP v3, Modbus, BACnet and a "Standard RESTful API" ([datasheet](https://www.vertiv.com/4913ae/globalassets/shared/vertiv-liebert-intellislot-rdu120-communications-card-data-sheet-av-49574.pdf)) | SNMP, Modbus | NUT (it lists the PSI5 over USB, [NUT](https://networkupstools.org/ddl/Liebert/PSI5.html); the GXT5 through the card's SNMP) | **ready** |
+| Docks and Shuttle controllers (item 4) | our PLC and controller | Modbus TCP; OPC UA from the Shuttle controller | n/a | **ours** |
+
+**The lab's own devices** (the next section says what each should expose)
+
+| Device (tray) | Today | Standard | Driver | Verdict |
+|---|---|---|---|---|
+| CubXL (A) | CubOS's HTTP API on `127.0.0.1:8742`; its SiLA 2 server exists upstream, not yet on the Pi | SiLA 2 | CubOS's | **ready, once installed** |
+| Multi-doser (B) | its Pico over USB serial behind a Pi, driven over SSH ([powder-doser#132](https://github.com/vertical-cloud-lab/powder-doser/issues/132#issuecomment-5063728957)) | none yet | ours | **ours:** a SiLA 2 server modeled on CubOS's |
+| rePowder atomizer (floor) | the HMI, by hand. The Weintek HMI has a view-only VNC "monitor mode" and exports its logs over EasyWeb 2.0 or FTP, with a password AMAZEMET holds; it has no OPC UA, and MQTT needs AMAZEMET to edit its project. The STG1 generator speaks Modbus RTU (address 170) to AMAZEMET's controls, so the lab can't also poll it ([DAL#151, 10-07](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/151#issuecomment-6353384551)). The API cabinet is for new builds | none published | none | **workaround:** read-only first (VNC, the logs, an isolated tap on the generator's 0-10 V power output, as DAL#151's capture plan has it); ask AMAZEMET |
+
 **What the tables say:**
 
 - **Of the 55 entries in the three tables of bought equipment** (characterization, fabrication, utilities), **8 are
   ready, 11 need a driver written, 21 need a workaround and 13 wait on the maker's answer;** two (the tray glovebox and
   the air knife's valve) are the lab's own. Characterization alone: 4, 2, 10 and 5. The last five fabrication rows are
-  from `procurement/production.md`, not re-checked against the makers. Of the robots and building systems, only the Kardex's interface is
-  unknown.
+  from `procurement/production.md`, not re-checked against the makers. Of the robots and building systems, only the
+  Kardex's interface is unknown.
 - **The Bambu printers are the one case where the maker blocks automation outright.** Bound to Bambu's cloud they
   refuse an unsigned start; the open route, LAN-only with Developer Mode, gives up the cloud and Bambu's support. The
-  lab has to choose. The Form 4s' API, likewise, runs only on Windows or macOS.
+  lab has to choose. The Form 4s' API runs only on Windows or macOS, so they need a host that isn't a Pi.
 - **The machine tools speak MTConnect or OPC UA, through software sold separately** (FANUC's MTConnect Server and FASOPC,
   EOS's EOSCONNECT Core; Haas builds MTConnect in), with the start and the door through a robot interface's I/O. None
   claims LADS or the additive-manufacturing companion specification (OPC 40540).
@@ -607,11 +607,13 @@ on 2026-12-09; *snippet* marks a figure from a search result only.
 - **Published APIs are few.** Rigaku is the only characterization maker with a Python API; among the fabrication
   tools, Formlabs has an SDK and Aconity a client. Instron's .NET API comes with Bluehill. Nabertherm's furnace speaks
   Modbus TCP with a module.
-- **Five paid automation layers to quote together,** none priced: Rigaku's RAI, ZwickRoell's autoEdition3, Bruker's
-  AXSCOM with the S2 PUMA's Automation version, Mitutoyo's Form EIO (if it fits the HM-220), and Agilent's ICP Go
-  (whether it runs on OpenLab ICP-MS isn't stated, and it is sold in North America and Western Europe only, snippet).
-  They belong in the same requests for quotation as the instruments.
-- **Where a person's button is the interface** (the LECO pair, the Specac press, the Retsch shaker), the arm presses it
+- **Paid automation layers to quote with the equipment,** none priced: Rigaku's RAI, ZwickRoell's autoEdition3,
+  Bruker's AXSCOM with the S2 PUMA's Automation version, Mitutoyo's Form EIO (if it fits the HM-220) and Agilent's ICP
+  Go (whether it runs on OpenLab ICP-MS isn't stated, and it is sold in North America and Western Europe only,
+  snippet); and for the machines, EOS's EOSCONNECT Core, FANUC's FOCAS2, MTConnect Server or FASOPC, and VersaBuilt's
+  URCap for the Haas. They belong in the same requests for quotation as the equipment.
+- **Where a person's button is the interface** (the LECO pair, the Specac press, the Retsch shaker, the Form Wash and
+  Cure, the stencil printer, the impulse sealer), the arm presses it
   and a camera or a contact input confirms the start. That is a workaround to test on one instrument before it is
   assumed for all of them.
 - **`procurement/characterization.md` was out of date in five places** (Rigaku, Instron, Nabertherm, Hitachi and
