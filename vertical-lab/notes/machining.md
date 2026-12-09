@@ -152,6 +152,18 @@ the south row's cable tray (`setup_lab.utilities`: z 3200-3300 at y -6838) on it
 because the window camera's eye is just under it. The clip now cuts to that camera and back. The stills below are
 frames 240, 522, 592 and 736.
 
+**Round 21, V9 (2026-12-09): the dock camera under the cable tray.** Q1's render still showed the tray from the dock
+camera, whose eye was 4.3 m up, over it (frames 470-520 and 740-790). The dock's cameras are now under it, each eye
+below 2.85 m and looking down by more than half the view angle, so nothing higher than the eye is in frame: a cut to
+`CAM_DOCK0` at the corridor's west end, a move in to `CAM_DOCK` while the unit backs on, and on the way out a cut back
+to `CAM_DOCK` and a climb to the wide view on a curve (`out_cam`) that goes south over the fence before it turns
+north-west. Counting the pixels that change when the trays are hidden, the tray is in none of the frames checked from
+438 to 785 (Q1's cameras: all of them, up to 17.2 % of the frame), and comes in from the frame's left edge on the climb
+from frame 786, at most 7.9 %. Re-rendered (963 frames, audits unchanged at 0), kept as `r21/v9/machining_route.mp4`
+and uploaded unlisted as [54MON9RMxmA](https://www.youtube.com/watch?v=54MON9RMxmA): README, "Round 21, V9".
+
+![Q1's dock camera and V9's at the same frames, and V9's climb to the wide view](../out/r21v9_checks/machining_route_tray.jpg)
+
 ![Down the lane between the Instron 68FM-100 and the EOS M 400-4, the arm turned in for the drive](../out/r21v4_stills/machining_route_lane.png)
 
 ![Backed onto the dock beside the cell's fence; the cassette on its riser behind the front window](../out/r21v4_stills/machining_route_dock.png)

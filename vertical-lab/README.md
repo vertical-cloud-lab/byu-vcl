@@ -72,6 +72,68 @@ six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they 
   1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
   90 % of two years' money in about a year and then idles.
 
+## Round 21, V9: the machining route's dock camera under the cable tray, and the records after the YouTube-admin run (2026-12-09)
+
+Sterling's `@claude-super` hand-off on PR #318 (2026-12-09): "Aim the camera below the tray, so the tray isn't in
+frame. Re-render `machining_route` only ... Keep it in the dataset and upload it **unlisted** with `r21_keep.py` under
+`R21_RUN=v9`." Then bring the records up to date with [the YouTube-admin run's report](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7539057640), and fix the
+8 British spellings of metric units in `narration.json`.
+
+- **The dock cameras are under the tray now** ([`mcell_route.py`](mcell_route.py), its cameras block). Q1's
+  `CAM_DOCK` had its eye 4.3 m up, over the south row's cable tray (z 3.2-3.3 m), so the tray crossed the top right of
+  its frame, as Q1 and V4 noted.
+  - **Backing onto the dock** (frames 438-530): a cut to `CAM_DOCK0`, its eye 2.8 m up at the corridor's west end,
+    then a move in to `CAM_DOCK`, 2.75 m up just behind the 68FM-100. Both look down by more than half the view angle
+    (the frame's top edge at least 12.9° below level), so nothing higher than the eye is in frame. It is a cut because
+    a move down from the corridor camera, 4.5 m up, would pass the tray's west end and the argon line under it at
+    0.2-0.3 m.
+  - **The way out** (frames 740-962): a cut back to `CAM_DOCK`, then the climb to the wide view on a curve
+    (`out_cam`): south and up over the corridor and the fence first, then north-west. A straight move would take the
+    eye through the tray.
+  - **Chosen** from a gallery of six eyes, rendered at frames 440, 490, 530 and 760 before the render.
+- **Measured** by drawing each checked frame twice, with the cable trays and without, and counting the pixels that
+  change, so a tray hidden behind a machine doesn't count. The share is of the 1280 x 720 frame, both rows' trays,
+  their cables and hangers:
+
+  | Frames | Q1's cameras | V9's |
+  | --- | --- | --- |
+  | 438-530, backing onto the dock | in all 32 frames checked, up to 17.2 % (frame 480) | in none of 47 |
+  | 740-785, the way out, at the dock | in all 18, up to 15.0 % (740) | in none of 24 |
+  | 786-962, the climb to the wide view | in all 59, up to 10.1 % (788) | in all 89, coming in at the left: up to 7.9 % (812) |
+
+  The climb can't keep the tray out: the unit drives under it at the lane, and the clip ends on the wide view, which
+  has both rows' trays in it (4.9 % of its frame, as before).
+- **The render:** 1280 x 720 at 15 fps, 963 frames, 64.2 s, 21.0 MB, with `VIZ3D_AUDIT=1` (`render_r21.py queue
+  machining_route`, about 7 min). Its sub-steps are Q1's frame for frame, so the long-form's narration anchors still
+  hold.
+- **Audits, against Q1's** (`r21m1`): the inline audit, arm 0 and moving parts 0 of 911 frames (Q1: 0 and 0 of 911);
+  the audit-only pass of `audit_baycam.py audit_mir.py`, tagged `r21v9`, MiR250 bodies 0 of 911 (Q1: 0) and bay
+  cameras 0 arm and 0 moving-part frames, none in range (Q1 didn't write that file). A camera can't change these, and
+  none changed.
+- **Kept** in `byu-vcl/vertical-lab-renders` as `r21/v9/machining_route.mp4`, revision `0bc9b43`, 20,959,574 bytes,
+  sha256 `9b5561ffa0b1628ef9d3cd411475c133bcf9ffc6539296c462209073646c7b5a` (the dataset's own hash the same):
+  [`out/r21v9.json`](out/r21v9.json), and `kept` in `out/clean/machining_route.json`.
+- **On YouTube, unlisted,** subscribers not notified: [Vertical cloud lab: the machining cell's MiR250, in and out
+  with the cassette (3-D, round 21)](https://www.youtube.com/watch?v=54MON9RMxmA), with that title rather than the
+  file's name. It supersedes Q1's [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) in
+  [`out/youtube.json`](out/youtube.json) and [`out/youtube.md`](out/youtube.md). Its description links the code at
+  `0465aa9`, the branch's head when it went up, two minutes before the cameras were committed (`83a0db8`). The upload
+  token can't edit a description.
+- **The long-form isn't rebuilt:** x6InOLb7cOE still has Q1's render of this clip.
+- **The records:** [`out/youtube.json`](out/youtube.json) and [`out/youtube.md`](out/youtube.md) have what the
+  YouTube-admin run changed, as it read them back at 03:27 UTC. The three public superseded uploads are unlisted,
+  `also_public` is empty, the sixteen titles are set (the old ones are kept as `title_at_upload`), and three
+  caption tracks were added. [The table](#what-the-long-form-supersedes-and-what-is-still-up-round-21-part-3) and the
+  part 3 and part 4 notes say so too. A read of the whole record was refused (`quotaExceeded`, on and off), so at
+  05:01 UTC this run read back just the 24 videos the records changed: privacy and titles as recorded.
+- **`narration.json`:** millimeters (x4), millimeter, hundred-millimeter, centimeter and microliters, in 7 lines.
+  Respelling the same words in the committed SRT gives the caption track's sha256 (`47a30d1e…`), so the next build's
+  SRT will match it. The TTS cache doesn't change: its key is the voice, speed and espeak's phonemes, and all 7 lines
+  give the same phonemes either way, so nothing is synthesized again. The committed SRT is left as its build wrote
+  it.
+
+![Q1's dock camera at frames 480, 500, 760 and 780, V9's at the same frames, and V9's climb to the wide view](out/r21v9_checks/machining_route_tray.jpg)
+
 ## Round 21, part 4: the highlight and the overview, recut from the kept files (2026-12-06)
 
 Sterling on PR #318 (2026-12-06): "Round 21, part 4: recut the 3:46 highlight and the one-minute overview from round
@@ -505,7 +567,8 @@ out of the table.
   and 740 to 790). It wasn't one of the three fixes asked for. To resume: aim the dock camera in
   [`mcell_route.py`](mcell_route.py) (its cameras block) below the tray, then `echo 2 > /tmp/vlab_slots/nslots &&
   python3 render_r21.py queue machining_route`, and when it is done `R21_RUN=v5 python3 r21_keep.py hf
-  machining_route.mp4 && R21_RUN=v5 python3 r21_keep.py youtube machining_route.mp4`.
+  machining_route.mp4 && R21_RUN=v5 python3 r21_keep.py youtube machining_route.mp4`. (Done in
+  [V9](#round-21-v9-the-machining-routes-dock-camera-under-the-cable-tray-and-the-records-after-the-youtube-admin-run-2026-12-09), kept as `r21/v9/` and uploaded as [54MON9RMxmA](https://www.youtube.com/watch?v=54MON9RMxmA).)
 - **The description's closing credits** (the real VLM is Sterling Baird's video, the doser drop is powder-doser's
   render, the floor-space cut is PR #406's) don't fit beside 75 chapter lines, as in round 19. They are on screen in
   the parts' badges. To resume: fewer chapter lines in `longform.youtube_chapters` before the next upload (an upload
@@ -542,9 +605,9 @@ ARM_AUDIT=1 ARM_AUDIT_TAG=r21v5 VIZ3D_FPS=15 xvfb-run -a python3 audit_mir.py at
 For the `@claude-youtube` workflow, which can change privacy and titles (the upload token can't). It ran on
 2026-12-09 ([its report](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7539057640)): it unlisted the three rows that were public and gave the sixteen Q2 rows
 their proposed titles. The table has one
-row for each of the 54 uploads that round 21 superseded, and one row for each of Q2's sixteen uploads titled with only
+row for each of the 55 uploads that round 21 superseded, and one row for each of Q2's sixteen uploads titled with only
 the file's name (Q2 said eleven). The superseded uploads are 15 long-forms, Q1's 6, Q2's 7, V2's 3, V3's 15, part
-3's 1 and part 4's 7 (four highlights and three overviews, added in part 4). V4's one upload replaced is among Q1's
+3's 1, part 4's 7 (four highlights and three overviews, added in part 4) and V9's 1 (added in V9). V4's one upload replaced is among Q1's
 six, and V2's three include two of its own earlier ICP-MS uploads.
 
 - **Privacy** is as that run read it back at 2026-12-09 03:27 UTC, after its changes: every row is unlisted. The three
@@ -611,6 +674,7 @@ six, and V2's three include two of its own earlier ICP-MS uploads.
 | part 4 (V8) | [RR4JHfYZnk0](https://www.youtube.com/watch?v=RR4JHfYZnk0) | the overview of 2026-12-02, cut from round 19's long-form | unlisted | [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) |  |
 | part 4 (V8) | [Wv_pjhXhscs](https://www.youtube.com/watch?v=Wv_pjhXhscs) | the overview of 2026-11-30, cut from round 16's long-form | unlisted | [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) |  |
 | part 4 (V8) | [-TYKu-9WcVo](https://www.youtube.com/watch?v=-TYKu-9WcVo) | the overview of 2026-11-30, its first upload | unlisted | [hhlSLno8VHI](https://www.youtube.com/watch?v=hhlSLno8VHI) |  |
+| V9 | [nEEeoOs6UJ8](https://www.youtube.com/watch?v=nEEeoOs6UJ8) | `r21/machining_route.mp4`, Q1's upload, titled "Vertical cloud lab: machining route (3-D animation) (round 21)" | unlisted | [54MON9RMxmA](https://www.youtube.com/watch?v=54MON9RMxmA) |  |
 | Q2 (title) | [QyUM4MB69tw](https://www.youtube.com/watch?v=QyUM4MB69tw) | `r21/atom_bn.mp4`, titled "Vertical cloud lab: atom bn (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the atomizer's crucible cleaned and recoated with boron nitride (3-D, round 21) |
 | Q2 (title) | [fdwR2OgieRs](https://www.youtube.com/watch?v=fdwR2OgieRs) | `r21/atom_cameras.mp4`, titled "Vertical cloud lab: atom cameras (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the atomizer's three cameras, the top one swung aside to load (3-D, round 21) |
 | Q2 (title) | [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) | `r21/atom_container.mp4`, titled "Vertical cloud lab: atom container (3-D animation) (round 21)" until 2026-12-09 | unlisted | not superseded | Vertical cloud lab: the atomizer's powder brushed into its container, the valve shut (3-D, round 21) |
@@ -750,7 +814,9 @@ Nothing needs fixing before the long-form, but two things are worth the long-for
   [K8-an125CDk](https://www.youtube.com/watch?v=K8-an125CDk).
 - **The machining route, frames about 470 to 520 and 740 to 790.** From the dock camera, the south row's cable tray
   crosses the upper right of the frame diagonally, as V4 noted. Frames 480, 500, 760 and 780:
-  [`out/r21m1_checks/machining_route_tray.jpg`](out/r21m1_checks/machining_route_tray.jpg).
+  [`out/r21m1_checks/machining_route_tray.jpg`](out/r21m1_checks/machining_route_tray.jpg). Fixed in
+  [V9](#round-21-v9-the-machining-routes-dock-camera-under-the-cable-tray-and-the-records-after-the-youtube-admin-run-2026-12-09): the dock cameras are under the tray, re-rendered and uploaded as
+  [54MON9RMxmA](https://www.youtube.com/watch?v=54MON9RMxmA).
 
 Chapter 5's drive to the wire EDM (frames 1,124 to 1,402) pulls out and then pans with the MiR, as the merge made it.
 
@@ -1638,7 +1704,7 @@ Every one of them, and every clip of round 19's eleven. [`render_r21.py`](render
   dropped comb's left arm sits inside the lower wire guide at the chapter's start (seen, not changed).
 - **The route:** the cassette is not carried level (that needs more poses round the arm's base); the unit leaving its
   charger and the tray J end of the trip are not drawn; from the dock camera the south row's cable tray shows as a
-  band at the top right.
+  band at the top right (fixed in [V9](#round-21-v9-the-machining-routes-dock-camera-under-the-cable-tray-and-the-records-after-the-youtube-admin-run-2026-12-09)).
 
 ### Running it (round 21, V4)
 

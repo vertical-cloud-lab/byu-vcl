@@ -1282,7 +1282,8 @@
     "replaces": [
      "nEEeoOs6UJ8"
     ],
-    "hf": "r21/v9/machining_route.mp4"
+    "hf": "r21/v9/machining_route.mp4",
+    "code_note": "Its description links the code at 0465aa9 (commit), the branch's head when it was uploaded; the dock cameras it was drawn with were committed two minutes later, in 83a0db8 (mcell_route.py). The upload token can't edit a description."
    }
   ],
   "../r21/safety.mp4": [
