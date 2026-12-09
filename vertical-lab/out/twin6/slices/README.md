@@ -8,11 +8,14 @@ file here, made by `python -m twin.bench6 plan`.
 | Path | What |
 |---|---|
 | `tier1.json` | tier 1's plan: the 12 `arms` groups x 16 seeds (192 runs) in jobs, made by `bench6 plan` (below) |
-| `tier1b.json` | tier 1b's plan, now round 6c's grid (Sterling's answers of 2026-12-05, notes section 14, and of 2026-12-09, sections 15 and 16): both labs x three policies x 16 seeds, five years, generous stock for metal and the consumables, the consumables sized from each lab's own use (round 6e), every Dec 4 and round 6c switch on, `consum` and `cold` (the lab learns from cold melts) included (96 runs, ids `r6c_...`), cut on round 6e's final twin tree `4080d34` (commit `8b998c7`). Round 6d's cut was on `895a2d7` (`517b98b`), round 6c's on `87e6095` (`d53f89f`). Its earlier cuts (round 6b's 192 two-year runs, ids `r6b_...`, last on `4dcbd5c`, notes 13.14) are in the history |
-| `tier2.json` ... `tier5.json` | round 6c's sensitivities, two years each against the grid's two-year readout, one plan a tier (`bench6.TIERS`), cut on `4080d34`. Tier 2 includes `nostock`, the grid's arms with round 5's reorder rule for metal (the consumables still generous), which prices metal's generous stock (notes 14.4), and, from round 6e, `nocons`, the grid's arms with round 5's reorder rule for the consumables, allowed to run out as before round 6d (metal still generous), which prices theirs (notes 16.2); round 6d took `pre60` out, moot with the consumables' opening stock on the shelf at t = 0 (notes 15.3) |
-| `decade.json` | the decade run's cheap arms: both labs' heuristic and funnel and the conventional lab's BOFN and pKGFN, ten years, 12 seeds (48 runs, one wave; notes 14.9, option A), on Actions beside the grid (round 6d, notes 15.4), every switch as the grid's, cut on `4080d34` |
-| `decade_pkgfn3.json`, `decade_bofn3.json` | the decade run's automated pKGFN and BOFN, 12 seeds each, for BYU's supercomputer (round 6d, notes 15.4 and [below](#round-6d-where-each-plan-runs-sterling-2026-12-09)): cut for its 24-hour tasks (`--hours 23`), about 10 tasks a job on Zen 3 nodes, 5 at the 9V45's speed; every switch as the grid's, cut on `4080d34` |
-| `cut_r6c.sh` | the commands and notes that cut round 6c's eight plans, as round 6e left them (`TWIN_PIN=portable PYTHONHASHSEED=0 out/twin6/slices/cut_r6c.sh` from `vertical-lab`); on the same twin tree it reproduces them but for the commit |
+| `tier1b.json`, `tier1b_orc.json` | tier 1b's plan, now round 6c's grid (Sterling's answers of 2026-12-05, notes section 14, and of 2026-12-09, sections 15-17): both labs x three policies x 16 seeds, five years, generous stock for metal and the consumables, the consumables sized from each lab's own use (round 6e), every Dec 4 and round 6c switch on, `consum`, `cold` (the lab learns from cold melts), `uncap` (every GP keeps all its rows) and `think` (a suggestion's computing time is simulated time) included (96 runs, ids `r6c_...`). From round 6f it is split by where it runs (`bench6.heavy`, [below](#round-6f-every-gp-on-all-its-rows-and-where-each-plan-runs-sterling-2026-12-09)): `tier1b.json` (Actions) has both labs' heuristic and funnel and the conventional lab's BOFN and pKGFN (64 runs), `tier1b_orc.json` (ORC) the automated lab's BOFN and pKGFN (32). Cut on round 6f's final twin tree `619127a` (commit `54b34a1`). Round 6e's cut was on `4080d34` (`8b998c7`), round 6d's on `895a2d7` (`517b98b`), round 6c's on `87e6095` (`d53f89f`). Its earlier cuts (round 6b's 192 two-year runs, ids `r6b_...`, last on `4dcbd5c`, notes 13.14) are in the history |
+| `tier2.json` ... `tier5.json`, `tier2_orc.json` ... `tier5_orc.json` | round 6c's sensitivities, two years each against the grid's two-year readout, one plan a tier (`bench6.TIERS`), from round 6f each split by where it runs: the automated lab's BOFN and pKGFN runs in `tier<t>_orc.json` (ORC), the rest in `tier<t>.json` (Actions); cut on `619127a`. Tier 2 includes `nostock`, the grid's arms with round 5's reorder rule for metal (the consumables still generous), which prices metal's generous stock (notes 14.4), and, from round 6e, `nocons`, the grid's arms with round 5's reorder rule for the consumables, allowed to run out as before round 6d (metal still generous), which prices theirs (notes 16.2); round 6d took `pre60` out, moot with the consumables' opening stock on the shelf at t = 0 (notes 15.3) |
+| `decade.json` | the decade run's cheap arms: both labs' heuristic and funnel and the conventional lab's BOFN and pKGFN, ten years, 12 seeds (48 runs; notes 14.9, option A), on Actions beside the grid (round 6d, notes 15.4), every switch as the grid's, cut on `619127a` |
+| `decade_pkgfn3.json`, `decade_bofn3.json` | the decade run's automated pKGFN and BOFN, 12 seeds each, for BYU's supercomputer (round 6d, notes 15.4 and [below](#round-6d-where-each-plan-runs-sterling-2026-12-09)): cut for its 24-hour tasks (`--hours 23`); every switch as the grid's, cut on `619127a`. **Uncapped (round 6f) they are not runnable as cut**: about 7,100 and 9,000 CPU-hours a run, 309-394 tasks a job at the 9V45's speed, and about 100 GB a run by year ten ([below](#round-6f-every-gp-on-all-its-rows-and-where-each-plan-runs-sterling-2026-12-09)) |
+| `cut_r6c.sh` | the commands and notes that cut round 6c's plans, 17 from round 6f (`TWIN_PIN=portable PYTHONHASHSEED=0 out/twin6/slices/cut_r6c.sh` from `vertical-lab`); on the same twin tree it reproduces them but for the commit |
+| `saas.json`, `saas_orc.json` | round 6f's SAAS comparison (issue 551, PR 552): GP-BO with BoTorch's default GP and SAASBO with a fully Bayesian SAAS GP (BoTorch's default NUTS at every new result, switching to the default GP once a suggestion would take more than 0.5 h), both labs, 16 seeds, five years; the conventional lab's GP-BO on Actions (16 runs), the automated lab's GP-BO and both labs' SAASBO on ORC (48); cut on `619127a` |
+| `saas_max.json` | SAASBO's switch at 0.25 h and at 1 h instead of 0.5 h, the automated lab, 12 seeds each (24 runs), five years, on ORC; cut on `619127a` |
+| `saas_bofn.json` | BOFN-SAAS (PR 552: BOFN with SAAS GPs on its high-dimensional nodes), the conventional lab only (in the automated lab a run would take about 1,900 CPU-hours by five years), 12 seeds, five years, on ORC; cut on `619127a` |
 | `<plan>/job-<k>/` | what each job of the latest wave left: its GP check (`gpcheck.json`), its `ids` log, its `manifest.json` (each run: a row, a checkpoint and the day it stopped at, not started, or neither) |
 | `<plan>/status.md` | after each wave: runs with rows, runs waiting on a checkpoint, runs with neither, and how to carry on |
 | `workflow_test/` | the workflow's steps run on two short runs, and its fold on fabricated artifacts (`ci/test_twin_slices.sh`) |
@@ -142,3 +145,86 @@ then the cron lines above, and `fetch` from a later session. With both plans at 
 cores for about ten days plus the gaps between tasks (up to 3 hours with the cron line, plus the queue): about
 5,400 core-hours at the plans' estimates (1,340 hours of 4-CPU tasks on Zen 3 at 2.1 times the 9V45, each task's
 GP check included), about 6,200 at the 'high' late rate. The gaps hold no cores. Everything is simulated.
+
+## Round 6f: every GP on all its rows, and where each plan runs (Sterling, 2026-12-09)
+
+Round 6f (notes 17) turns on two switches for every plan: `uncap` (each GP keeps all its rows; before, a GP stopped
+changing at 600 rows, 300-400 for a network's nodes) and `think` (a suggestion's computing time on a reference machine
+is simulated time the lab waits). It also adds the SAAS comparison to the grid: `saas`, `saas_max` and `saas_bofn`.
+Uncapped, the automated lab's GPs grow to thousands of rows, and its GP arms outgrow 5.2-hour waves:
+
+* a five-year run takes about 37 CPU-hours with GP-BO, 175 with SAASBO, 726 with BOFN and 1,005 with pKGFN;
+* a network run takes about 5 GB of memory at two years and 25 GB at five, past a hosted runner's 16 GB.
+
+So each experiment is split by `bench6.heavy`. **Every GP arm of the automated lab (GP-BO, SAASBO, BOFN, pKGFN), and
+every SAAS arm (SAASBO, BOFN-SAAS) in either lab, runs on ORC; the rest runs on Actions** (`bench6 plan ... --where
+heavy` or `--where light`, `cut_r6c.sh`). The SAAS arms go to ORC even where they are small, because their NUTS draws
+come from JAX, which the GP check doesn't cover. An ORC plan stays on one CPU family (`CONSTRAINT=zen3`). An Actions
+run carried across waves may land on a 9V45, a 9V74 or a 7763, and nothing has shown that JAX's draws agree across
+them. All 17 plans were cut on twin tree `619127a` (commit `54b34a1`), and
+[`../checks/r6f/plans_check.py`](../checks/r6f/plans_check.py) checks them as round 6e's were checked ([`plans_check.json`](../checks/r6f/plans_check.json): 1,324 runs; [`budget.md`](../checks/r6f/budget.md) tabulates the plans). Each plan is
+one side of its experiments' split, and every run of those experiments is in exactly one plan.
+
+| Plan | Runs | CPU-hours (9V45) | Jobs | Hours a wave (Actions) or task (ORC, `HOURS`) | Waves or tasks (9V45 / 7763) | Where | `MEM` a task |
+|---|---|---|---|---|---|---|---|
+| [`tier1b.json`](tier1b.json) | 64 | 76 | 16 | 5.2 | 1 / 1 | Actions | - |
+| [`tier2.json`](tier2.json) | 352 | 89 | 20 | 5.2 | 1 / 1 | Actions | - |
+| [`tier3.json`](tier3.json) | 32 | 12 | 8 | 5.2 | 1 / 1 | Actions | - |
+| [`tier4.json`](tier4.json) | 160 | 66 | 20 | 5.2 | 1 / 1 | Actions | - |
+| [`tier5.json`](tier5.json) | 64 | 93 | 16 | 5.2 | 1 / 1 | Actions | - |
+| [`decade.json`](decade.json) | 48 | 179 | 8 | 5.2 | 2 / 3 | Actions | - |
+| [`saas.json`](saas.json) | 16 | 20 | 4 | 5.2 | 1 / 1 | Actions | - |
+| [`tier1b_orc.json`](tier1b_orc.json) | 32 | 27,689 | 8 | 19 | 53 / 112 | ORC | 192G |
+| [`tier2_orc.json`](tier2_orc.json) | 224 | 11,784 | 20 | 22 | 8 / 16 | ORC | 48G |
+| [`tier3_orc.json`](tier3_orc.json) | 64 | 3,480 | 16 | 22 | 4 / 7 | ORC | 48G |
+| [`tier4_orc.json`](tier4_orc.json) | 128 | 6,960 | 16 | 22 | 5 / 11 | ORC | 48G |
+| [`tier5_orc.json`](tier5_orc.json) | 32 | 1,772 | 8 | 22 | 4 / 7 | ORC | 48G |
+| [`saas_orc.json`](saas_orc.json) | 48 | 3,569 | 6 | 22 | 8 / 17 | ORC | 16G |
+| [`saas_max.json`](saas_max.json) | 24 | 5,532 | 4 | 21 | 18 / 36 | ORC | 16G |
+| [`saas_bofn.json`](saas_bofn.json) | 12 | 1,244 | 3 | 22 | 5 / 10 | ORC | 16G |
+| [`decade_pkgfn3.json`](decade_pkgfn3.json) | 12 | 108,590 | 3 | 23 | 394 / 827 | ORC, not runnable as cut | - |
+| [`decade_bofn3.json`](decade_bofn3.json) | 12 | 85,253 | 3 | 23 | 309 / 649 | ORC, not runnable as cut | - |
+| **Actions** | **736** | **536** | **92** | | | | |
+| **ORC** | **564** | **62,031** | **81** | | | | |
+| **ORC, not runnable as cut** | **24** | **193,843** | **6** | | | | |
+
+Waves and tasks run back to back, each job's next one carrying its runs on from their checkpoints. On ORC that means
+**about 6 weeks of tasks for `tier1b_orc.json` at the 9V45's speed (53 tasks of 19 hours a job), and 13 weeks at the
+7763's (112)**, plus queue time. The other ORC plans take 4-36 tasks. ORC's own speed isn't measured; `orc.sh status` shows the first task's
+seconds a simulated day.
+
+**The two network decade plans are not runnable as cut.** Uncapped, a run of either takes 7,100-9,000 CPU-hours: 309
+to 394 tasks a job at the 9V45's speed, close to a year of tasks back to back. It would need about 100 GB of memory
+by year ten. They are cut, as asked, so the numbers are on record. Don't submit them until Sterling has chosen what
+to do (notes 17.11).
+
+**What changes on ORC, beyond the round 6d table above:**
+
+| | What | Why |
+|---|---|---|
+| **The environment** | Run `bash $ORC setup twin` again if it ran before round 6f | `out/twin6/requirements.txt` now pins JAX 0.9.2, jaxlib 0.9.2 and NumPyro 0.22.0 (with ml_dtypes, opt_einsum and multipledispatch), which SAASBO and BOFN-SAAS need. `setup twin` installs the file from the branch, so it picks them up |
+| **`HOURS`, on every submit** | `HOURS=19` for `tier1b_orc.json`, `HOURS=22` for `tier2_orc.json` ... `tier5_orc.json`, `saas_orc.json` and `saas_bofn.json`, and `HOURS=21` for `saas_max.json`, each with `TIME=24:00:00` (the plans' `hours`) | orc.sh's default is `TIME` less an hour, and that hour must hold the GP check, loading the checkpoints, the last simulated day after `HOURS` and the save. Uncapped, the automated lab's late days are long. At five years a network's day is 1.1-1.5 hours of GP work on the reference machine (the last week of a five-year run in `twin/opt/think6_cost.py`), so 2.3-3.2 hours on Zen 3 at the 7763's 2.1 times. Its save takes about an hour on Zen 3 (below). A task that runs out of `TIME` mid-save loses its runs' whole task, and the next task does it again. At two years a network's day is 0.15-0.24 hours. SAASBO's chains are up to 0.5 hours (1 hour at `saas_max`'s 1 h), about one a day before the switch |
+| **Memory** | `MEM=192G` for `tier1b_orc.json`, `MEM=48G` for `tier2_orc.json` ... `tier5_orc.json`, and the default 16G for `saas_orc.json`, `saas_max.json` and `saas_bofn.json` | A task runs its job's 4 runs at once, and they reach `HOURS` together, so they save together. A network run holds about 39 bytes for each output's rows squared, plus 0.6 GB (`../checks/r6f/ckpt_size.json`, the memory before each save). Its decisions peak at about 78 (`../saas/timings.md`, the `bench_mem` rows). Its save peaks at about 105, because `ckpt6.save` builds the whole pickle in memory and copies it once. That is about 6 GB a run at two years and 36 GB at five (`cost6f.json`'s rows), so about 25 and 145 GB a task. SAASBO's and GP-BO's one GP a campaign stays under 2,000 rows (under 1 GB a run). BOFN-SAAS in the conventional lab stays under 700 rows a node. Before round 6f's fix, each NUTS chain also kept about 220 MB of JAX's compiled programs (`../checks/r6f/jax_cache.json`), which would have outgrown any `MEM`. Slurm stops a task past its `MEM`, and the run then loses everything since its last checkpoint, so ask for the peak. Check that m12's nodes have it: `sinfo -p m12 -o '%P %m'` |
+| **Checkpoints** | One a run in progress, in its job's worktree, deleted when the run ends | A checkpoint is the pickled twin with every GP's caches: about 33 bytes per output-row squared, 19 after xz (`../checks/r6f/ckpt_size.json`; at 1,500 rows a node of both campaigns, 1.4 GB, 0.8 GB on disk, xz 221 s on the 9V74). A five-year automated network run's is about 11 GB, 6 GB on disk; xz takes about 30 minutes on the 9V74 and an hour on Zen 3. `tier1b_orc.json`'s 32 runs come to about 200 GB on disk by their last task, plus a run's `.tmp` while it saves. A two-year network run's is about 1 GB. Check the quota of the file system the worktrees are on |
+| **The family** | `CONSTRAINT=zen3`, as before | The GP check (round 6c's reference re-written on round 6f's engine) clears a CPU for the GP rows. It doesn't cover JAX: no SAAS run is in it. A SAASBO run's NUTS draws are reproducible on one CPU family under the pin (PR 552); keeping each plan on one family keeps each run's checkpoint chain on one |
+| **Resubmitting** | One cron line a plan, as before, with the plan's `MEM` and `HOURS` | e.g. `17 */3 * * * bash -lc 'CONSTRAINT=zen3 MEM=192G HOURS=19 bash ~/byu-vcl/hpc/byu_rc/orc.sh submit twin out/twin6/slices/tier1b_orc.json' >> ~/vcl_hpc/logs/cron.log 2>&1`. A submit without `MEM` gets 16G, and one without `HOURS` gets 23 |
+| **The plan's commit** | As before: the first submit fixes each plan to the branch head, and refuses unless its `vertical-lab/twin` is `619127a` | First-submit every ORC plan before anything in `twin/` changes, or re-cut after |
+
+**The steps, in an ORC session** (only Sterling can start one; nothing was submitted):
+
+```bash
+ORC=~/byu-vcl/hpc/byu_rc/orc.sh
+bash $ORC setup twin                                                                     # again: JAX and NumPyro
+sacctmgr -n show qos normal format=MaxWall; sinfo -p m12 -o '%P %l %m'                   # wall time and memory a node (read-only)
+CONSTRAINT=zen3 MEM=192G HOURS=19 bash $ORC submit twin out/twin6/slices/tier1b_orc.json # 8 tasks of 4 CPUs
+for t in 2 3 4 5; do CONSTRAINT=zen3 MEM=48G HOURS=22 bash $ORC submit twin out/twin6/slices/tier${t}_orc.json; done
+CONSTRAINT=zen3 HOURS=22 bash $ORC submit twin out/twin6/slices/saas_orc.json            # 6 tasks
+CONSTRAINT=zen3 HOURS=21 bash $ORC submit twin out/twin6/slices/saas_max.json            # 4 tasks
+CONSTRAINT=zen3 HOURS=22 bash $ORC submit twin out/twin6/slices/saas_bofn.json           # 3 tasks
+bash $ORC status twin out/twin6/slices/tier1b_orc.json                                   # after the first GP check
+```
+
+then one cron line a plan, with its `MEM` and `HOURS`, and `fetch` from a later session as before. If everything
+were submitted at once, it would be 81 tasks of 4 CPUs: 324 cores and 4.6 TB of memory (8 x 192 GB, 60 x 48 GB, 13 x
+16 GB). That is about 62,000 CPU-hours at the plans' estimates (9V45), and more on Zen 3. `THROTTLE=k` holds a plan to
+k tasks at a time (orc.sh). Everything is simulated.
