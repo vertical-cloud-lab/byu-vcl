@@ -484,7 +484,17 @@ status_lpbf() {
     elif [ -d "$UE_KEEP" ]; then
         echo "kept copy, $(kept "$UE_KEEP"): being made, or not checked yet (no MANIFEST.txt)"
     fi
-    [ -d "$BOX" ] && bash "$BOX/status.sh" 4 2>&1 | scrub
+    if [ -d "$BOX" ]; then
+        # box/status.sh checks each step's pid with kill -0, which only answers on the node the render runs on: from the
+        # login node every running step read "gone without an exit code" (2026-12-09), and the GPU line was empty
+        local run
+        run="$(squeue --me -h -t R -n lpbf-render -o %i 2> /dev/null | head -n 1)"
+        if [ -n "$run" ]; then
+            srun --jobid="$run" --overlap bash "$BOX/status.sh" 4 2>&1 | scrub
+        else
+            bash "$BOX/status.sh" 4 2>&1 | scrub
+        fi
+    fi
     echo "space: $(du -sh "$LPBF_WORK" 2> /dev/null | cut -f1) in ${LPBF_WORK/#"$HOME"/\~}"
 }
 
