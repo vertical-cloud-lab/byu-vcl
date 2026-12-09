@@ -1,5 +1,5 @@
 {
- "what": "Round 6c's compute budget: what each piece of the grid costs, and what each cut saves.",
+ "what": "Round 6c's compute budget (rounds 6c to 6e): what each piece of the grid costs, and what each cut saves.",
  "made_by": "python out/twin6/checks/r6c/budget.py",
  "speeds": {
   "9V45": 1.0,
@@ -108,6 +108,7 @@
     "plans",
     "hpc",
     "nostock",
+    "nocons",
     "noused",
     "crucibles_late",
     "atom",
@@ -117,21 +118,21 @@
    ],
    "where": "Actions",
    "wave_h": 5.2,
-   "n_runs": 960,
-   "cpu_hours": 2662.7,
-   "cpu_hours_high": 2662.7,
+   "n_runs": 1056,
+   "cpu_hours": 2904.8,
+   "cpu_hours_high": 2904.8,
    "longest_run_h": 9.9,
-   "jobs": 33,
+   "jobs": 35,
    "expected": {
     "9V45": {
-     "waves": 4,
-     "wall_h": 42.38,
-     "runner_h": 699.3
+     "waves": 5,
+     "wall_h": 43.82,
+     "runner_h": 763.4
     },
     "7763": {
      "waves": 9,
-     "wall_h": 89.31,
-     "runner_h": 1473.5
+     "wall_h": 91.79,
+     "runner_h": 1606.8
     }
    }
   },
@@ -139,25 +140,26 @@
    "groups": [
     "plans",
     "hpc",
-    "nostock"
+    "nostock",
+    "nocons"
    ],
    "where": "Actions",
    "wave_h": 5.2,
-   "n_runs": 480,
-   "cpu_hours": 955.2,
-   "cpu_hours_high": 955.2,
+   "n_runs": 576,
+   "cpu_hours": 1197.4,
+   "cpu_hours_high": 1197.4,
    "longest_run_h": 8.9,
    "jobs": 20,
    "expected": {
     "9V45": {
      "waves": 3,
-     "wall_h": 13.4,
-     "runner_h": 266.6
+     "wall_h": 15.77,
+     "runner_h": 314.8
     },
     "7763": {
-     "waves": 6,
-     "wall_h": 28.07,
-     "runner_h": 557.4
+     "waves": 7,
+     "wall_h": 33.29,
+     "runner_h": 664.6
     }
    }
   },
@@ -241,6 +243,7 @@
     "plans",
     "hpc",
     "nostock",
+    "nocons",
     "noused",
     "crucibles_late",
     "atom",
@@ -249,9 +252,9 @@
     "hpc256"
    ],
    "where": "-",
-   "n_runs": 960,
-   "cpu_hours": 18355.2,
-   "cpu_hours_high": 20938.8,
+   "n_runs": 1056,
+   "cpu_hours": 19818.4,
+   "cpu_hours_high": 22600.8,
    "longest_run_h": 47.1
   }
  }

@@ -8,11 +8,11 @@ file here, made by `python -m twin.bench6 plan`.
 | Path | What |
 |---|---|
 | `tier1.json` | tier 1's plan: the 12 `arms` groups x 16 seeds (192 runs) in jobs, made by `bench6 plan` (below) |
-| `tier1b.json` | tier 1b's plan, now round 6c's grid (Sterling's answers of 2026-12-05, notes section 14, and of 2026-12-09, section 15): both labs x three policies x 16 seeds, five years, generous stock for metal and the consumables, every Dec 4 and round 6c switch on, `consum` included (96 runs, ids `r6c_...`), cut on round 6d's final twin tree `895a2d7` (commit `517b98b`). Round 6c's cut was on `87e6095` (`d53f89f`). Its earlier cuts (round 6b's 192 two-year runs, ids `r6b_...`, last on `4dcbd5c`, notes 13.14) are in the history |
-| `tier2.json` ... `tier5.json` | round 6c's sensitivities, two years each against the grid's two-year readout, one plan a tier (`bench6.TIERS`), cut on `895a2d7`. Tier 2 includes `nostock`, the grid's arms with round 5's reorder rule for metal (the consumables still generous), which prices metal's generous stock (notes 14.4); round 6d took `pre60` out, moot with the consumables' opening stock on the shelf at t = 0 (notes 15.3) |
-| `decade.json` | the decade run's cheap arms: both labs' heuristic and funnel and the conventional lab's BOFN and pKGFN, ten years, 12 seeds (48 runs, one wave; notes 14.9, option A), on Actions beside the grid (round 6d, notes 15.4) |
-| `decade_pkgfn3.json`, `decade_bofn3.json` | the decade run's automated pKGFN and BOFN, 12 seeds each, for BYU's supercomputer (round 6d, notes 15.4 and [below](#round-6d-where-each-plan-runs-sterling-2026-12-09)): cut for its 24-hour tasks (`--hours 23`), about 10 tasks a job on Zen 3 nodes, 5 at the 9V45's speed |
-| `cut_r6c.sh` | the commands and notes that cut round 6c's eight plans, as round 6d left them (`TWIN_PIN=portable PYTHONHASHSEED=0 out/twin6/slices/cut_r6c.sh` from `vertical-lab`); on the same twin tree it reproduces them but for the commit |
+| `tier1b.json` | tier 1b's plan, now round 6c's grid (Sterling's answers of 2026-12-05, notes section 14, and of 2026-12-09, sections 15 and 16): both labs x three policies x 16 seeds, five years, generous stock for metal and the consumables, the consumables sized from each lab's own use (round 6e), every Dec 4 and round 6c switch on, `consum` and `cold` (the lab learns from cold melts) included (96 runs, ids `r6c_...`), cut on round 6e's final twin tree `4080d34` (commit `8b998c7`). Round 6d's cut was on `895a2d7` (`517b98b`), round 6c's on `87e6095` (`d53f89f`). Its earlier cuts (round 6b's 192 two-year runs, ids `r6b_...`, last on `4dcbd5c`, notes 13.14) are in the history |
+| `tier2.json` ... `tier5.json` | round 6c's sensitivities, two years each against the grid's two-year readout, one plan a tier (`bench6.TIERS`), cut on `4080d34`. Tier 2 includes `nostock`, the grid's arms with round 5's reorder rule for metal (the consumables still generous), which prices metal's generous stock (notes 14.4), and, from round 6e, `nocons`, the grid's arms with round 5's reorder rule for the consumables, allowed to run out as before round 6d (metal still generous), which prices theirs (notes 16.2); round 6d took `pre60` out, moot with the consumables' opening stock on the shelf at t = 0 (notes 15.3) |
+| `decade.json` | the decade run's cheap arms: both labs' heuristic and funnel and the conventional lab's BOFN and pKGFN, ten years, 12 seeds (48 runs, one wave; notes 14.9, option A), on Actions beside the grid (round 6d, notes 15.4), every switch as the grid's, cut on `4080d34` |
+| `decade_pkgfn3.json`, `decade_bofn3.json` | the decade run's automated pKGFN and BOFN, 12 seeds each, for BYU's supercomputer (round 6d, notes 15.4 and [below](#round-6d-where-each-plan-runs-sterling-2026-12-09)): cut for its 24-hour tasks (`--hours 23`), about 10 tasks a job on Zen 3 nodes, 5 at the 9V45's speed; every switch as the grid's, cut on `4080d34` |
+| `cut_r6c.sh` | the commands and notes that cut round 6c's eight plans, as round 6e left them (`TWIN_PIN=portable PYTHONHASHSEED=0 out/twin6/slices/cut_r6c.sh` from `vertical-lab`); on the same twin tree it reproduces them but for the commit |
 | `<plan>/job-<k>/` | what each job of the latest wave left: its GP check (`gpcheck.json`), its `ids` log, its `manifest.json` (each run: a row, a checkpoint and the day it stopped at, not started, or neither) |
 | `<plan>/status.md` | after each wave: runs with rows, runs waiting on a checkpoint, runs with neither, and how to carry on |
 | `workflow_test/` | the workflow's steps run on two short runs, and its fold on fabricated artifacts (`ci/test_twin_slices.sh`) |
@@ -85,13 +85,30 @@ Decision 2 of round 6c (the decade) is option B split by where it runs (notes 15
   the decade's cheap arms (`decade.json`, ten years, 12 seeds, one wave). Tier 1b's 8 jobs and the decade's 12 run
   side by side within the 20 a wave can run at once. Give each dispatch its own `jobs` list: the workflow's
   concurrency group is the branch and `jobs`, so two dispatches with `jobs` empty would queue one behind the other.
-  The exact commands are in the notes (15.6) and in round 6d's report on PR 427.
+  The exact commands are in the notes (16.6) and in round 6e's report on PR 427.
 * **On BYU's supercomputer (ORC)**: the automated lab's two network decade plans, `decade_pkgfn3.json` and
   `decade_bofn3.json`, through `hpc/byu_rc/orc.sh` on `main` ([its README](https://github.com/vertical-cloud-lab/byu-vcl/blob/4549479/hpc/byu_rc/README.md),
   section 2), which runs a plan's jobs as one Slurm job array, each task the steps of this workflow's slice job, and
   brings the rows back in the same layout. They are cut for its tasks (`bench6 plan ... --hours 23`), not for
   5.2-hour waves; a plan's `hours` sets only its estimates. Nothing was submitted, and nothing about the connection
   was changed.
+
+### Round 6e: the same plans on round 6e's engine (Sterling, 2026-12-09)
+
+Round 6e (notes 16) changed the engine under all eight plans and re-cut them on twin tree `4080d34` (commit
+`8b998c7`): the consumables are sized from each lab's own use (still never running out), tier 2 gains `nocons`, and
+the lab learns from cold melts (switch `cold`, on for every plan). For the two network decade plans nothing about how
+they run on ORC changes: the same 3 jobs and 12 runs each, the same settings (`CONSTRAINT=zen3`, `TIME=24:00:00`,
+`--hours 23`), the same steps below. What changed:
+
+* **Their `twin_tree` is `4080d34`.** `submit`'s first call refuses unless the branch head's `vertical-lab/twin` is that
+  tree, so submit both before anything in `twin/` changes, or re-cut them after (as before).
+* **The GP check** each task runs first compares against round 6c's reference as re-written on round 6e's engine
+  (`../checks/gpcheck_r6c.json`, notes 16.5), and against tier 1's and round 6b's, which round 6e left unchanged.
+* **Their estimates are unchanged.** They price BOFN and pKGFN at tier 1's speed, a factor of 1, as before. Round 6e's
+  factor is measured for the heuristic and the funnel only (notes 16.4) and is not applied. The consumables are planned
+  on BOFN's and pKGFN's own measured use (`CONS_USE`, from tier 1's runs of each), and with `cold` on a run that reads
+  a freeze melts alloys like it hotter, up to the induction module's 1,300 degC.
 
 ### What the two network decade plans need on ORC
 
