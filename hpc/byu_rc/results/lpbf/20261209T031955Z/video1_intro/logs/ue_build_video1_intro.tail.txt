@@ -1,0 +1,300 @@
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00133 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00134 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00135 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00136 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00137 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00138 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00139 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00140 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00141 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00142 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00143 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00144 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00145 Validating asset
+[2026.12.09-03.27.25:751][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00146 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00147 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00148 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00149 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00150 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00151 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00152 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00153 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00154 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00155 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00156 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00157 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00158 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00159 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00160 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00161 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00162 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00163 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00164 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00165 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00166 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00167 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00168 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00169 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00170 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00171 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00172 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00173 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00174 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00175 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00176 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00177 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00178 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00179 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00180 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00181 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00182 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00183 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00184 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00185 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00186 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00187 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00188 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00189 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00190 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00191 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00192 Validating asset
+[2026.12.09-03.27.25:752][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00193 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00194 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00195 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00196 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00197 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00198 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00199 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00200 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00201 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00202 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00203 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00204 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00205 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00206 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00207 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00208 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00209 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00210 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00211 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00212 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00213 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00214 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00215 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00216 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00217 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00218 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00219 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00220 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00221 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00222 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00223 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00224 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00225 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00226 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00227 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00228 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00229 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00230 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00231 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00232 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00233 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00234 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00235 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00236 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00237 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00238 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00239 Validating asset
+[2026.12.09-03.27.25:753][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00240 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00241 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00242 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00243 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00244 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00245 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00246 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00247 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00248 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00249 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00250 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00251 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00252 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00253 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00254 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00255 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00256 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00257 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00258 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00259 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00260 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00261 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00262 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00263 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00264 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00265 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00266 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00267 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00268 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Meshes/meshes/StaticMeshes/m00269 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0000 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0001 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0002 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0003 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0004 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0005 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0006 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0007 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0008 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0009 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0010 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0011 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0012 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0013 Validating asset
+[2026.12.09-03.27.25:754][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0014 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0015 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0016 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0017 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0018 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0019 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0020 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0021 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0022 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0023 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0024 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0025 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0026 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0027 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0028 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0029 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0030 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0031 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0032 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0033 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0034 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0035 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0036 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0037 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0038 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0039 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0040 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0041 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0042 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_0043 Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/S_video1_intro Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Mats/MI_Backdrop Validating asset
+[2026.12.09-03.27.25:755][  3]AssetCheck: /Game/Lpbf/video1_intro/Q_video1_intro Validating asset
+[2026.12.09-03.27.25:755][  3]LogContentValidation: Validated asset counts for 9 validators:
+[2026.12.09-03.27.25:755][  3]LogContentValidation:   /Script/DataValidation.DirtyFilesChangelistValidator : 0
+[2026.12.09-03.27.25:755][  3]LogContentValidation:   /Script/DataValidation.EditorValidator_ActionUtility : 0
+[2026.12.09-03.27.25:755][  3]LogContentValidation:   /Script/DataValidation.EditorValidator_Localization : 319
+[2026.12.09-03.27.25:755][  3]LogContentValidation:   /Script/DataValidation.EditorValidator_Material : 0
+[2026.12.09-03.27.25:755][  3]LogContentValidation:   /Script/DataValidation.PackageFileValidator : 0
+[2026.12.09-03.27.25:755][  3]LogContentValidation:   /Script/DataValidation.WorldPartitionChangelistValidator : 0
+[2026.12.09-03.27.25:755][  3]LogContentValidation:   /Script/InputBlueprintNodes.EnhancedInputUserWidgetValidator : 0
+[2026.12.09-03.27.25:755][  3]LogContentValidation:   /Script/MutableValidation.AssetValidator_CustomizableObjects : 0
+[2026.12.09-03.27.25:755][  3]LogContentValidation:   /Script/MutableValidation.AssetValidator_ReferencedCustomizableObjects : 0
+[2026.12.09-03.27.26:055][  3]Cmd: QUIT_EDITOR
+[2026.12.09-03.27.26:055][  4]LogCore: Engine exit requested (reason: UUnrealEdEngine::CloseEditor())
+[2026.12.09-03.27.26:064][  4]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2026.12.09-03.27.26:067][  4]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
+[2026.12.09-03.27.26:067][  4]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
+[2026.12.09-03.27.26:075][  4]LogWorld: UWorld::CleanupWorld for L_video1_intro, bSessionEnded=true, bCleanupResources=true
+[2026.12.09-03.27.26:075][  4]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.09-03.27.26:076][  4]LogMovieScene: USequencerBakeSubsystem subsystem deinitialized.
+[2026.12.09-03.27.26:110][  4]LogTedsSettings: UTedsSettingsEditorSubsystem::Deinitialize
+[2026.12.09-03.27.26:126][  4]LogLevelSequenceEditor: LevelSequenceEditor subsystem deinitialized.
+[2026.12.09-03.27.26:131][  4]LogWorld: UWorld::CleanupWorld for World_0, bSessionEnded=true, bCleanupResources=true
+[2026.12.09-03.27.26:131][  4]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.09-03.27.26:131][  4]LogWorld: UWorld::CleanupWorld for World_1, bSessionEnded=true, bCleanupResources=true
+[2026.12.09-03.27.26:132][  4]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.09-03.27.26:133][  4]LogRuntimeTelemetry: Recording EnginePreExit events
+[2026.12.09-03.27.26:145][  4]LogAnalyticsSessionSummarySender: Sent summary session report for: AppId=UEEditor.Rocket.Release SessionId={01A258D6-DB39-76BA-A970-A2A5380E40F6}
+[2026.12.09-03.27.26:166][  4]LogAnalytics: Display: [UEEditor.Rocket.Release] AnalyticsET::EndSession
+[2026.12.09-03.27.26:168][  4]LogSlate: Window 'Content Browser' being destroyed
+[2026.12.09-03.27.26:172][  4]LogSlate: Window 'Lpbf - Unreal Editor' being destroyed
+[2026.12.09-03.27.26:211][  4]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+[2026.12.09-03.27.26:212][  4]LogExit: Preparing to exit.
+[2026.12.09-03.27.26:400][  4]LogUObjectHash: Compacting FUObjectHashTables data took   0.64ms
+[2026.12.09-03.27.26:992][  4]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.12.09-03.27.26:992][  4]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.09-03.27.26:996][  4]LogEditorDataStorage: Deinitializing
+[2026.12.09-03.27.26:996][  4]LogEditorDataStorage: De-initializing TEDS Compatibility.
+[2026.12.09-03.27.26:996][  4]LogEditorDataStorage: De-initialized TEDS Compatibility.
+[2026.12.09-03.27.26:996][  4]LogEditorDataStorage: De-initializing TEDS Core.
+[2026.12.09-03.27.26:996][  4]LogEditorDataStorage: Resetting TEDS Core.
+[2026.12.09-03.27.26:998][  4]LogEditorDataStorage: Reset TEDS Core.
+[2026.12.09-03.27.26:998][  4]LogEditorDataStorage: De-initialized TEDS Core.
+[2026.12.09-03.27.27:094][  4]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2026.12.09-03.27.27:129][  4]LogExit: Editor shut down
+[2026.12.09-03.27.27:131][  4]LogExit: Transaction tracking system shut down
+[2026.12.09-03.27.27:256][  4]LogEditorDataStorage: Destroyed TEDS Core.
+[2026.12.09-03.27.27:256][  4]LogEditorDataStorage: Destroyed TEDS Compatibility.
+[2026.12.09-03.27.27:262][  4]LogStall: Shutdown...
+[2026.12.09-03.27.27:265][  4]LogStall: Shutdown complete.
+[2026.12.09-03.27.27:268][  4]LogEditorDataStorage: Destroyed TEDS Core.
+[2026.12.09-03.27.27:268][  4]LogEditorDataStorage: Destroyed TEDS Compatibility.
+[2026.12.09-03.27.27:364][  4]LogExit: Object subsystem successfully closed.
+[2026.12.09-03.27.27:428][  4]LogShaderCompilers: Display: Exiting ShaderCompilingThread
+[2026.12.09-03.27.27:715][  4]LogObjectProfiler: Shutdown
+[2026.12.09-03.27.27:715][  4]LogMemoryProfiler: Shutdown
+[2026.12.09-03.27.27:717][  4]LogNetworkingProfiler: Shutdown
+[2026.12.09-03.27.27:717][  4]LogLoadingProfiler: Shutdown
+[2026.12.09-03.27.27:717][  4]LogTimingProfiler: Shutdown
+[2026.12.09-03.27.27:722][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDGenericDebugDrawExtension] ...
+[2026.12.09-03.27.27:722][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDAccelerationStructuresExtension] ...
+[2026.12.09-03.27.27:722][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDCameraTracesExtension] ...
+[2026.12.09-03.27.27:722][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDParticleExtraDataExtension] ...
+[2026.12.09-03.27.27:722][  4]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FPerformanceMetricsExtension] ...
+[2026.12.09-03.27.27:986][  4]LogDerivedDataCache: ~/.config/Epic/UnrealEngine/Common/DerivedDataCache: Maintenance finished in +00:00:12.824 and deleted 0 files with total size 0 MiB and 0 empty folders. Scanned 6064 files in 7792 folders with total size 75 MiB.
+[2026.12.09-03.27.28:271][  4]LogChaosDD: Chaos Debug Draw Shutdown
+[2026.12.09-03.27.28:272][  4]RenderDocPlugin: plugin has been unloaded.
+[2026.12.09-03.27.28:272][  4]LogNFORDenoise: NFORDenoise function shutting down
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: request failed, libcurl error: 7 (Could not connect to server)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 0 (Host www.google.com:443 was resolved.)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 1 (IPv6: (none))
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 2 (IPv4: 142.251.151.119, 142.251.153.119, 142.251.157.119, 142.251.150.119, 142.251.155.119, 142.251.152.119, 142.251.154.119, 142.251.156.119)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 3 (  Trying 142.251.151.119:443...)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 4 (connect to 142.251.151.119 port 443 from 192.168.219.4 port 48916 failed: Network is unreachable)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 5 (  Trying 142.251.153.119:443...)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 6 (connect to 142.251.153.119 port 443 from 192.168.219.4 port 55820 failed: Network is unreachable)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 7 (  Trying 142.251.157.119:443...)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 8 (connect to 142.251.157.119 port 443 from 192.168.219.4 port 45532 failed: Network is unreachable)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 9 (  Trying 142.251.150.119:443...)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 10 (connect to 142.251.150.119 port 443 from 192.168.219.4 port 45138 failed: Network is unreachable)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 11 (  Trying 142.251.155.119:443...)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 12 (connect to 142.251.155.119 port 443 from 192.168.219.4 port 48854 failed: Network is unreachable)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 13 (  Trying 142.251.152.119:443...)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 14 (connect to 142.251.152.119 port 443 from 192.168.219.4 port 45106 failed: Network is unreachable)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 15 (  Trying 142.251.154.119:443...)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 16 (connect to 142.251.154.119 port 443 from 192.168.219.4 port 58198 failed: Network is unreachable)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 17 (  Trying 142.251.156.119:443...)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 18 (connect to 142.251.156.119 port 443 from 192.168.219.4 port 54302 failed: Network is unreachable)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 19 (Failed to connect to www.google.com port 443 after 2708 ms: Could not connect to server)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800: libcurl info message cache 20 (closing connection #0)
+[2026.12.09-03.27.28:774][  4]LogHttp: Warning: 0x6e94dc23800 GET https://www.google.com/generate_204 completed with reason 'ConnectionError' after 2.71s
+[2026.12.09-03.27.30:822][  4]LogEOSShared: Shutdown EOS_Shutdown Result=[EOS_Success]
+[2026.12.09-03.27.30:836][  4]LogPakFile: Destroying PakPlatformFile
+[2026.12.09-03.27.31:327][  4]LogExit: Exiting.
+[2026.12.09-03.27.31:327][  4]LogInit: Tearing down SDL.
+Shutdown handler: cleanup.
+Opening shared memory
+Shared memory doesn't exist, checking legacy lock file
+Checking for a '/tmp/UnrealTraceServer.pid' lock file
+Forking process
+Opening shared memory
+Starting the store
+Reading settings from '~/UnrealEngine/UnrealTrace/Settings.ini'
+
+Unable to open settings file ~/UnrealEngine/UnrealTrace/Settings.ini.
+
+Store settings (~/UnrealEngine/UnrealTrace/Settings.ini):
+ - Store port: 1989
+ - Recorder port: 1981
+ - Thread count: 0
+ - Sponsored mode: 1
+ - Directory: '~/UnrealEngine/UnrealTrace/Store/001'
+Signalling parent 3281851
+Terminating server, no sponsors or connections active.
+Listening cancelled, closing port...
+Listening cancelled, closing port...
+Received signal 15
+Daemon is exiting without errors.

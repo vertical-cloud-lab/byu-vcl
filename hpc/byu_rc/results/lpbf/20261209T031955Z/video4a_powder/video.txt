@@ -1,0 +1,9 @@
+path: ~/vcl_hpc/lpbf_work/lpbf/out/video4a_powder.mp4
+bytes: 241786579
+sha256: 1f9b6f0bd0cdb51750991bf938fbe99bbaece6a29e2259677fba532a51e4f6ea
+codec_name=h264
+width=1920
+height=1080
+r_frame_rate=30/1
+nb_frames=13308
+duration=443.600000

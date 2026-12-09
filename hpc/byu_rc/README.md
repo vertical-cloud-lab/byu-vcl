@@ -288,17 +288,18 @@ Since 2026-12-09 the engine is on ORC twice, so no run has to fetch it from Epic
 | `MANIFEST.txt` | the version, the checks below, and when and from where it was copied |
 
 `orc.sh keep lpbf` made it, in a CPU job ([`keep_engine.sbatch`](keep_engine.sbatch), 8 CPUs on `m8`). On
-2026-12-09 that job took about 30 minutes:
+2026-12-09 that job (16207719) took 41 minutes, nearly all of it NFS working through 300,000 small files:
 
-1. **The zip**, copied and checked with `sha256sum` against the source (3 minutes).
-2. **The engine**, folders first and then the files and links with 8 copy streams. One stream unzipping onto NFS took
-   65 minutes on 2026-12-06; the 8 streams took 19. It was checked by its file count and by a listing of every file's
-   path, size and type: 300,025 in the source and in the copy, and the two listings are identical. It was also checked
-   against the zip's own list, which has 299,959 files, none of them missing. The other 66 are Python's
-   `__pycache__`, which the editor wrote on its first start.
-3. **`chmod -R g+rX`**, and `MANIFEST.txt`. The copies are in the group directory's group, since the directory is
-   setgid and `cp` doesn't carry over the source's group, which is the user's own and would hide them from the rest of
-   the group.
+1. **The zip**, copied in 2 min 18 s, then checked with `sha256sum` against the source, both sums at once
+   (3 minutes more). It ran beside step 2.
+2. **The engine.** Listing it took 5 minutes. The folders went first, then the files and links with 8 copy streams:
+   19 minutes, where one stream unzipping onto NFS had taken 65 on 2026-12-06. It was checked by its file count and
+   by a listing of every file's path, size and type: 300,025 in the source and in the copy, and the two listings are
+   identical. It was also checked against the zip's own list, which has 299,959 files, none of them missing. The
+   other 66 are Python's `__pycache__`, which the editor wrote on its first start.
+3. **`chmod -R g+rX`** (14 minutes), and `MANIFEST.txt`. Everything is in the group directory's group: folders
+   `drwxr-sr-x`, files `rw-r--r--`, programs `rwxr-xr-x`. The directory is setgid, and `cp` doesn't carry over the
+   source's group, which is the user's own and would hide the copy from the rest of the group.
 
 `setup lpbf` looks for an engine in this order, and asks for Epic's link only when it finds none:
 `~/vcl_hpc/lpbf_work/ue/UnrealEngine`; then the kept `UnrealEngine/`, used in place; then the kept `engine.zip`,

@@ -1,0 +1,193 @@
+job 16207489 on m13l-2-2 from 03:22:48 UTC, partition m13l, QOS gpu
+NVIDIA L40S, 46068 MiB, 580.196.07
+vulkan: 	apiVersion         = 1.4.312
+vulkan: 	deviceName         = NVIDIA L40S
+vulkan: 	driverInfo         = 580.196.07
+no ffmpeg with libx264 (FFMPEG_MODULE=ffmpeg/7.0.1-3nxkwho): encode.sh will fail
+engine: ~/vcl_hpc/lpbf_work/ue/UnrealEngine
+engine: version 5.8.4
+engine: project set to engine 5.8
+skipping video2_install: out/video2_install.mp4 is there (REDO=1 renders it again)
+chain: started (pid 3281536), log ~/vcl_hpc/lpbf_work/lpbf/logs/chain.log, status in ~/vcl_hpc/lpbf_work/lpbf/out/status.txt
+chain: started (pid 3281617), log ~/vcl_hpc/lpbf_work/lpbf/logs/chain.log, status in ~/vcl_hpc/lpbf_work/lpbf/out/status.txt
+chain: started (pid 3281681), log ~/vcl_hpc/lpbf_work/lpbf/logs/chain.log, status in ~/vcl_hpc/lpbf_work/lpbf/out/status.txt
+[2026.12.06-06.09.49:473][131]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:07:38.240
+[2026.12.06-06.09.49:476][131]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:07:44.649.
+--- ue_build_video1_intro.log (11789 lines)
+[2026.12.09-03.27.25:274][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot (No existing shot found in the job).
+[2026.12.09-03.27.25:274][  2]LogMovieRenderPipeline: Registering range: [0,96000) (InnerName: ShotCamera OuterName: no shot)
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+--- ue_build_video4a_powder.log (41269 lines)
+[2026.12.09-03.24.44:781][  0]LogDerivedDataCache: Display: ZenLocal: Unable to reach ZenServer HTTP service at localhost with namespace ue.ddc. ErrorCode: Connect, Error: , Status: 0, Response: .
+frames video1_intro: 0
+frames video2_install: 3551
+out video2_install.mp4 50.6 MB
+gpu 26 %, 3886 MiB
+disk 1896G free; load 7.75 7.51 5.62
+[2026.12.09-03.33.47:991][  2]LogMovieRenderPipeline: Registering range: [0,246400) (InnerName: ShotCamera OuterName: no shot)
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+--- ue_build_video4a_powder.log (55013 lines)
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_intro: 120
+frames video1_kit: 0
+frames video2_install: 3551
+frames video4a_powder: 84
+out video1_intro.mp4 1.4 MB
+out video2_install.mp4 50.6 MB
+gpu 55 %, 6257 MiB
+disk 1895G free; load 7.72 7.30 6.08
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+--- ue_build_video4a_powder.log (55013 lines)
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_intro: 120
+frames video1_kit: 308
+frames video2_install: 3551
+frames video4a_powder: 1534
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video2_install.mp4 50.6 MB
+gpu 69 %, 5787 MiB
+disk 1891G free; load 12.33 10.21 7.65
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+--- ue_build_video4a_powder.log (55013 lines)
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_chamber: 0
+frames video1_intro: 120
+frames video1_kit: 308
+frames video2_install: 3551
+frames video4a_powder: 3744
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video2_install.mp4 50.6 MB
+gpu 80 %, 5743 MiB
+disk 1886G free; load 13.29 12.92 9.61
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+--- ue_build_video4a_powder.log (55013 lines)
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_chamber: 636
+frames video1_intro: 120
+frames video1_kit: 308
+frames video2_install: 3551
+frames video4a_powder: 4500
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video2_install.mp4 50.6 MB
+gpu 97 %, 10583 MiB
+disk 1883G free; load 10.96 11.49 9.90
+--- ue_build_video4a_powder.log (55013 lines)
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_chamber: 661
+frames video1_intro: 120
+frames video1_kit: 308
+frames video1_parts: 0
+frames video2_install: 3551
+frames video4a_powder: 6666
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video2_install.mp4 50.6 MB
+gpu 65 %, 5791 MiB
+disk 1877G free; load 12.35 12.99 11.07
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(3) (No existing shot found in the job).
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_chamber: 661
+frames video1_intro: 120
+frames video1_kit: 308
+frames video1_parts: 202
+frames video2_install: 3551
+frames video4a_powder: 8504
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_parts.mp4 1.5 MB
+out video2_install.mp4 50.6 MB
+gpu 65 %, 5747 MiB
+disk 1872G free; load 14.47 14.18 12.15
+[2026.12.09-03.31.48:336][  2]LogMovieRenderPipeline: Registering range: [203200,10646400) (InnerName: ShotCamera OuterName: no shot(3))
+frames video1_chamber: 661
+frames video1_intro: 120
+frames video1_kit: 308
+frames video1_module: 15
+frames video1_parts: 202
+frames video2_install: 3551
+frames video4a_powder: 10746
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_parts.mp4 1.5 MB
+out video2_install.mp4 50.6 MB
+gpu 97 %, 10909 MiB
+disk 1867G free; load 13.82 13.97 12.61
+frames video1_chamber: 661
+frames video1_intro: 120
+frames video1_kit: 308
+frames video1_module: 611
+frames video1_parts: 202
+frames video2_install: 3551
+frames video4a_powder: 11626
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video2_install.mp4 50.6 MB
+gpu 68 %, 5499 MiB
+disk 1864G free; load 17.03 16.50 14.04
+frames video1_kit: 308
+frames video1_module: 611
+frames video1_parts: 202
+frames video1_process: 0
+frames video2_install: 3551
+frames video4a_powder: 13308
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 7.1 MB
+gpu 0 %, 202 MiB
+disk 1859G free; load 9.29 13.61 13.58
+frames video1_module: 611
+frames video1_parts: 202
+frames video1_process: 1165
+frames video2_install: 3551
+frames video4a_powder: 13308
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 110.6 MB
+gpu 0 %, 206 MiB
+disk 1857G free; load 12.13 13.79 13.69
+frames video1_parts: 202
+frames video1_process: 1165
+frames video1_tray: 0
+frames video2_install: 3551
+frames video4a_powder: 13308
+out video1_chamber.mp4 7.6 MB
+out video1_intro.mp4 1.4 MB
+out video1_kit.mp4 5.9 MB
+out video1_module.mp4 3.5 MB
+out video1_parts.mp4 1.5 MB
+out video1_process.mp4 17.5 MB
+out video2_install.mp4 50.6 MB
+out video4a_powder.mp4 213.9 MB
+gpu 0 %, 206 MiB
+disk 1857G free; load 8.99 10.54 12.27

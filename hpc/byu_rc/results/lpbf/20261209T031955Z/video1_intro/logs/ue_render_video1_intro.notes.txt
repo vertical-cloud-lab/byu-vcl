@@ -1,0 +1,300 @@
+1102:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_external_memory_fd
+1103:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_external_semaphore
+1104:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_external_semaphore_fd
+1105:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_format_feature_flags2
+1106:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_fragment_shader_barycentric
+1107:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_fragment_shading_rate
+1108:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_KHR_get_memory_requirements2
+1109:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_global_priority
+1110:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_KHR_image_format_list
+1111:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_imageless_framebuffer
+1112:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_incremental_present
+1113:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_index_type_uint8
+1114:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_line_rasterization
+1115:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_load_store_op_none
+1116:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_maintenance1
+1117:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_maintenance2
+1118:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_maintenance3
+1119:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_KHR_maintenance4
+1120:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_maintenance5
+1121:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_maintenance6
+1122:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_maintenance7
+1123:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_maintenance8
+1124:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_map_memory2
+1125:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_KHR_multiview
+1126:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_pipeline_binary
+1127:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_pipeline_executable_properties
+1128:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_pipeline_library
+1129:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_present_id
+1130:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_present_wait
+1131:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_push_descriptor
+1132:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_ray_query
+1133:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_ray_tracing_maintenance1
+1134:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_ray_tracing_pipeline
+1135:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_ray_tracing_position_fetch
+1136:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_relaxed_block_layout
+1137:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_sampler_mirror_clamp_to_edge
+1138:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_KHR_sampler_ycbcr_conversion
+1139:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_KHR_separate_depth_stencil_layouts
+1140:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_KHR_shader_atomic_int64
+1141:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_bfloat16
+1142:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_clock
+1143:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_draw_parameters
+1144:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_expect_assume
+1145:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_shader_float16_int8
+1146:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_KHR_shader_float_controls
+1147:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_float_controls2
+1148:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_integer_dot_product
+1149:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_maximal_reconvergence
+1150:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_non_semantic_info
+1151:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_quad_control
+1152:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_relaxed_extended_instruction
+1153:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_subgroup_extended_types
+1154:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_subgroup_rotate
+1155:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_subgroup_uniform_control_flow
+1156:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shader_terminate_invocation
+1157:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_shared_presentable_image
+1158:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_KHR_spirv_1_4
+1159:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_storage_buffer_storage_class
+1160:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_KHR_swapchain
+1161:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_swapchain_mutable_format
+1162:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_KHR_synchronization2
+1163:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_KHR_timeline_semaphore
+1164:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_uniform_buffer_standard_layout
+1165:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_variable_pointers
+1166:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_vertex_attribute_divisor
+1167:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_decode_av1
+1168:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_decode_h264
+1169:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_decode_h265
+1170:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_decode_queue
+1171:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_decode_vp9
+1172:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_encode_av1
+1173:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_encode_h264
+1174:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_encode_h265
+1175:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_encode_quantization_map
+1176:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_encode_queue
+1177:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_maintenance1
+1178:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_maintenance2
+1179:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_video_queue
+1180:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_vulkan_memory_model
+1181:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_workgroup_memory_explicit_layout
+1182:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_KHR_zero_initialize_workgroup_memory
+1183:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NVX_binary_import
+1184:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NVX_image_view_handle
+1185:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NVX_multiview_per_view_attributes
+1186:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_clip_space_w_scaling
+1187:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_cluster_acceleration_structure
+1188:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_compute_shader_derivatives
+1189:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_cooperative_matrix
+1190:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_cooperative_matrix2
+1191:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_cooperative_vector
+1192:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_copy_memory_indirect
+1193:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_corner_sampled_image
+1194:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_coverage_reduction_mode
+1195:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_cuda_kernel_launch
+1196:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_dedicated_allocation
+1197:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_dedicated_allocation_image_aliasing
+1198:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_descriptor_pool_overallocation
+1199:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_NV_device_diagnostic_checkpoints
+1200:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   + VK_NV_device_diagnostics_config
+1201:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_device_generated_commands
+1202:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_device_generated_commands_compute
+1203:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_disk_cache_utils
+1204:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_extended_sparse_address_space
+1205:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_fill_rectangle
+1206:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_fragment_coverage_to_color
+1207:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_fragment_shader_barycentric
+1208:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_fragment_shading_rate_enums
+1209:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_framebuffer_mixed_samples
+1210:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_geometry_shader_passthrough
+1211:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_inherited_viewport_scissor
+1212:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_internal_nvpresent
+1213:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_linear_color_attachment
+1214:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_low_latency
+1215:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_low_latency2
+1216:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_memory_decompression
+1217:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_mesh_shader
+1218:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_optical_flow
+1219:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_partitioned_acceleration_structure
+1220:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_present_barrier
+1221:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_present_metering
+1222:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_raw_access_chains
+1223:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_ray_tracing
+1224:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_ray_tracing_invocation_reorder
+1225:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_ray_tracing_motion_blur
+1226:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_representative_fragment_test
+1227:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_sample_mask_override_coverage
+1228:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_scissor_exclusive
+1229:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_shader_atomic_float16_vector
+1230:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_shader_image_footprint
+1231:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_shader_sm_builtins
+1232:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_shader_subgroup_partitioned
+1233:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_shading_rate_image
+1234:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_viewport_array2
+1235:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   - VK_NV_viewport_swizzle
+1236:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display: Device Layer VK_LAYER_MESA_device_select provides 0 extensions:
+1237:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display: Found 1 available device layers :
+1238:[2026.12.09-03.28.00:524][  0]LogVulkanRHI: Display:   * VK_LAYER_MESA_device_select
+1239:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Vulkan Physical Device Driver Properties:
+1240:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: - driverName: NVIDIA
+1241:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: - driverInfo: 580.196.07
+1242:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Vulkan Variable Rate Shading choice: 0.
+1243:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Fragment Shading Rate was requested and is available.
+1244:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Device properties: Geometry 1 BufferAtomic64 1 ImageAtomic64 1
+1245:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Enabling Vulkan Descriptor Buffers with: allowSamplerImageViewPostSubmitCreation=0, maxDescriptorBufferBindings=32, maxSamplerDescriptorBufferBindings=32, maxResourceDescriptorBufferBindings=32, samplerDescriptorBufferAddressSpaceSize=1099511627776, resourceDescriptorBufferAddressSpaceSize=1099511627776, maxSamplerDescriptorBufferRange=1099
+1246:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Found 6 Queue Families
+1247:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Initializing Queue Family 0: 16 queues Gfx Compute Xfer Sparse
+1248:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Skipping unnecessary Queue Family 1: 2 queues Xfer Sparse
+1249:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Skipping unnecessary Queue Family 2: 8 queues Compute Xfer Sparse
+1250:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Skipping unnecessary Queue Family 3: 3 queues Xfer Sparse
+1251:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Skipping unnecessary Queue Family 4: 3 queues Xfer Sparse
+1252:[2026.12.09-03.28.00:526][  0]LogVulkanRHI: Display: Skipping unnecessary Queue Family 5: 1 queues Xfer Sparse
+1253:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: TimestampValidBits=64
+1254:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: Using 0 device layers.
+1255:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: Using 55 device extensions:
+1256:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_swapchain
+1257:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_EXT_memory_budget
+1258:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_EXT_memory_priority
+1259:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_create_renderpass2
+1260:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_deferred_host_operations
+1261:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_spirv_1_4
+1262:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_shader_float_controls
+1263:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_image_format_list
+1264:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_EXT_load_store_op_none
+1265:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_EXT_tooling_info
+1266:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_pipeline_library
+1267:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_push_descriptor
+1268:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_driver_properties
+1269:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_maintenance4
+1270:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_maintenance5
+1271:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_maintenance6
+1272:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_maintenance7
+1273:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_shader_atomic_int64
+1274:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_EXT_shader_image_atomic_int64
+1275:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_EXT_scalar_block_layout
+1276:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_EXT_shader_viewport_index_layer
+1277:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_separate_depth_stencil_layouts
+1278:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_synchronization2
+1279:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_fragment_shading_rate
+1280:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_multiview
+1281:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_KHR_get_memory_requirements2
+1282:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_EXT_descriptor_indexing
+1283:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_EXT_host_query_reset
+1284:[2026.12.09-03.28.01:019][  0]LogVulkanRHI: Display: * VK_EXT_subgroup_size_control
+1285:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_EXT_calibrated_timestamps
+1286:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_EXT_descriptor_buffer
+1287:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_EXT_device_fault
+1288:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_EXT_shader_demote_to_helper_invocation
+1289:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_16bit_storage
+1290:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_shader_float16_int8
+1291:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_depth_stencil_resolve
+1292:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_EXT_image_robustness
+1293:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_EXT_pipeline_creation_cache_control
+1294:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_fragment_shader_barycentric
+1295:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_compute_shader_derivatives
+1296:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_sampler_ycbcr_conversion
+1297:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_timeline_semaphore
+1298:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_EXT_mesh_shader
+1299:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_EXT_mutable_descriptor_type
+1300:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_dynamic_rendering
+1301:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_dynamic_rendering_local_read
+1302:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_EXT_dynamic_rendering_unused_attachments
+1303:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_buffer_device_address
+1304:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_acceleration_structure
+1305:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_ray_tracing_pipeline
+1306:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_ray_query
+1307:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_ray_tracing_position_fetch
+1308:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_AMD_buffer_marker
+1309:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_external_semaphore_fd
+1310:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: * VK_KHR_external_memory_fd
+1311:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: Vulkan debug markers support: resource names disabled, begin/end labels disabled.
+1312:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: Max memory allocations 4294967295.
+1313:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: 2 Device Memory Heaps:
+1314:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display:   0: Flags 0x1 - Size 48305799168 (46068.00 MB) - Used 0 (0.00%) - DeviceLocal - PrimaryHeap
+1315:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display:   1: Flags 0x0 - Size 405289076736 (386513.78 MB) - Used 0 (0.00%)
+1316:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: 5 Device Memory Types (Not unified):
+1317:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display:   1: Flags 0x00001 - Heap  0 - VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT
+1318:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display:   4: Flags 0x00007 - Heap  0 - VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT|VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
+1319:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display:   0: Flags 0x00000 - Heap  1 - 
+1320:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display:   2: Flags 0x00006 - Heap  1 - VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
+1321:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display:   3: Flags 0x0000e - Heap  1 - VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT|VK_MEMORY_PROPERTY_HOST_CACHED_BIT
+1322:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: Memory Budget Extension:
+1323:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: 	         | Usage                     | Budget          | Size            |
+1324:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+1325:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: 	 HEAP 00 |   0.04% /         16.31 MB |      43796.50 MB |      46068.00 MB |
+1326:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: 	 HEAP 01 |   0.01% /         45.29 MB |     386513.78 MB |     386513.78 MB |
+1327:[2026.12.09-03.28.01:020][  0]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+1328:[2026.12.09-03.28.01:020][  0]LogRHI: Display: Bindless will use VK_EXT_descriptor_buffer extension.
+1329:[2026.12.09-03.28.01:020][  0]LogRHI: Warning: Dynamic Uniform Buffers are enabled, but they will not be used with Vulkan bindless.
+1330:[2026.12.09-03.28.01:020][  0]LogRHI: Warning: Memory defrag is enabled, but it will not be used with Vulkan bindless.
+1331:[2026.12.09-03.28.01:035][  0]LogVulkanRHI: Display: FVulkanPipelineStateCacheManager: Binary pipeline cache '../../../../../lpbf/project/Saved/VulkanPSO.cache.10de.26b9' not found.
+1332:[2026.12.09-03.28.01:035][  0]LogVulkanRHI: Display: Vulkan Async Compute has been DISABLED.
+1333:[2026.12.09-03.28.01:035][  0]LogVulkanRHI: Display: Wave Operations have been ENABLED (wave size: min=32 max=32).
+1334:[2026.12.09-03.28.01:035][  0]LogVulkanRHI: Integrated GPU (iGPU): false
+1336:[2026.12.09-03.28.01:057][  0]LogRHI: Texture pool is 32247 MB (70% of 46068 MB)
+1337:[2026.12.09-03.28.01:057][  0]LogRHI: Render tracing channels set: 'Submission' -> 0xf
+1411:[2026.12.09-03.28.02:183][  0]LogRendererCore: Ray tracing is enabled (dynamic). Reason: r.RayTracing=1 and r.RayTracing.EnableOnDemand=1.
+2330:[2026.12.09-03.29.36:008][  0]LogDerivedDataCache: Display: ZenLocal: Unable to reach ZenServer HTTP service at localhost with namespace ue.ddc. ErrorCode: Connect, Error: , Status: 0, Response: .
+2739:[2026.12.09-03.30.02:576][  0]LogTemp: Error test: UE::UnifiedErrorTest::Empty: [Empty error]
+2740:[2026.12.09-03.30.02:576][  0]LogTemp: Error with param: UE::UnifiedErrorTest::WithInt: [Error with int -7]
+2741:[2026.12.09-03.30.02:576][  0]LogTemp: Error with context: UE::UnifiedErrorTest::Empty: [Empty error]
+2742:[2026.12.09-03.30.02:576][  0]LogTemp: FError that has been invalidated: ::: []
+2743:[2026.12.09-03.30.02:576][  0]LogTemp: FError that has been moved from: ::: []
+3583:[2026.12.09-03.30.08:908][  2]LogMovieRenderPipeline: Applying CVar "r.Lumen.HardwareRayTracing" PreviousValue: 1.000000 NewValue: 1.000000
+3584:[2026.12.09-03.30.08:908][  2]LogMovieRenderPipeline: Applying CVar "r.Lumen.Reflections.HardwareRayTracing" PreviousValue: 1.000000 NewValue: 1.000000
+4183:[2026.12.09-03.30.26:482][455]LogMovieRenderPipeline: Restoring CVar "r.Lumen.HardwareRayTracing" PreviousValue: 1.000000 NewValue: 1.000000
+4184:[2026.12.09-03.30.26:482][455]LogMovieRenderPipeline: Restoring CVar "r.Lumen.Reflections.HardwareRayTracing" PreviousValue: 1.000000 NewValue: 1.000000
+4237:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Warning: Found 1 unfreed allocations!
+4238:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: /******************************************* Device Memory ********************************************\
+4239:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: Max memory allocations 4294967295.
+4240:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 2 Device Memory Heaps:
+4241:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display:   0: Flags 0x1 - Size 48305799168 (46068.00 MB) - Used 3637248 (0.01%) - DeviceLocal - PrimaryHeap
+4242:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display:   1: Flags 0x0 - Size 405289076736 (386513.78 MB) - Used 0 (0.00%)
+4243:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 5 Device Memory Types (Not unified):
+4244:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display:   1: Flags 0x00001 - Heap  0 - VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT
+4245:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display:   4: Flags 0x00007 - Heap  0 - VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT|VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
+4246:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display:   0: Flags 0x00000 - Heap  1 - 
+4247:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display:   2: Flags 0x00006 - Heap  1 - VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
+4248:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display:   3: Flags 0x0000e - Heap  1 - VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT|VK_MEMORY_PROPERTY_HOST_CACHED_BIT
+4249:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: Memory Budget Extension:
+4250:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 	         | Usage                     | Budget          | Size            |
+4251:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+4252:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 	 HEAP 00 |   9.89% /       4557.50 MB |      41471.69 MB |      46068.00 MB |
+4253:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 	 HEAP 01 |   0.04% /        157.30 MB |     386513.78 MB |     386513.78 MB |
+4254:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+4255:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: Device Memory: 1 allocations on 2 heaps
+4256:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 	Heap 0, 1 allocations
+4257:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 		Alloc AllocSize(MB) TotalSize(MB)    Handle
+4258:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 		    0         3.469         0.000 0x7f68c00b43e0
+4259:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 		Total Allocated 3.47 MB, Peak 5275.74 MB
+4260:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 	Heap 1, 0 allocations
+4261:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: 		Total Allocated 0.00 MB, Peak 297.00 MB
+4262:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: Blocks Kept alive Current Frame (-1) 
+4263:[2026.12.09-03.30.27:481][456]LogVulkanRHI: Display: Free Blocks in Allocations:
+4264:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Warning: Found 1 unfreed allocations!
+4265:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: /******************************************* Device Memory ********************************************\
+4266:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: Max memory allocations 4294967295.
+4267:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 2 Device Memory Heaps:
+4268:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display:   0: Flags 0x1 - Size 48305799168 (46068.00 MB) - Used 3637248 (0.01%) - DeviceLocal - PrimaryHeap
+4269:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display:   1: Flags 0x0 - Size 405289076736 (386513.78 MB) - Used 0 (0.00%)
+4270:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 5 Device Memory Types (Not unified):
+4271:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display:   1: Flags 0x00001 - Heap  0 - VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT
+4272:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display:   4: Flags 0x00007 - Heap  0 - VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT|VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
+4273:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display:   0: Flags 0x00000 - Heap  1 - 
+4274:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display:   2: Flags 0x00006 - Heap  1 - VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
+4275:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display:   3: Flags 0x0000e - Heap  1 - VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT|VK_MEMORY_PROPERTY_HOST_CACHED_BIT
+4276:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: Memory Budget Extension:
+4277:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 	         | Usage                     | Budget          | Size            |
+4278:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+4279:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 	 HEAP 00 |   9.89% /       4557.50 MB |      41471.69 MB |      46068.00 MB |
+4280:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 	 HEAP 01 |   0.04% /        157.30 MB |     386513.78 MB |     386513.78 MB |
+4281:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 	---------|------------------------------------------------------------------|
+4282:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: Device Memory: 0 allocations on 2 heaps
+4283:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 	Heap 0, 1 allocations
+4284:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 		Alloc AllocSize(MB) TotalSize(MB)    Handle
+4285:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 		    0         3.469         0.000 0x7f68c00b43e0
+4286:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 		Total Allocated 3.47 MB, Peak 5275.74 MB
+4287:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 	Heap 1, 0 allocations
+4288:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: 		Total Allocated 0.00 MB, Peak 297.00 MB
+4289:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: Blocks Kept alive Current Frame (-1) 
+4290:[2026.12.09-03.30.27:647][456]LogVulkanRHI: Display: Free Blocks in Allocations:

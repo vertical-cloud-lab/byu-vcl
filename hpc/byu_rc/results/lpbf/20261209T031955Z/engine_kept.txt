@@ -1,0 +1,8 @@
+Unreal Engine for Linux, 5.8.4, changelist 58902052, ++UE5+Release-5.8: kept for byu-vcl's LPBF renders (hpc/byu_rc/README.md, section 3).
+engine.zip     sha256 cdff1e0c02010eb4fcf9c38d293cfd0f1afda09272256c146d73db52f570f607, 39819212076 bytes: Epic's Linux_Unreal_Engine_5.8.4.zip, downloaded 2026-12-06
+UnrealEngine/  300025 files and links, 76969550711 bytes; listing sha256 62ed87edfefba70d8e4bb88df713fb73abdc3b8109609f33b49bf343f1fda847
+               (find UnrealEngine ! -type d -printf '%P\t%s\t%y\n' | LC_ALL=C sort | sha256sum)
+               299959 files from the zip, all present: yes; 66 more written by the editor (Python's __pycache__)
+copied         2026-12-09T04:17Z by Slurm job 16207719, from ~/vcl_hpc/lpbf_work/ue
+use            the render takes UnrealEngine/ in place when ~/vcl_hpc/lpbf_work/ue has no engine;
+               orc.sh setup lpbf unpacks engine.zip from here if UnrealEngine/ is gone
