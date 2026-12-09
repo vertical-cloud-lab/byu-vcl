@@ -10,13 +10,14 @@
     "commit": "3710709",
     "uploaded": "2026-11-28T08:40:52Z",
     "title": "The vertical cloud lab, November 2026: the alloy route, what's new, and the digital twin (3-D)",
-    "privacy": "public",
+    "privacy": "unlisted",
     "superseded_by": "q08kX-WFmWQ",
     "notified_subscribers": true,
     "kind": "highlight",
     "seconds": 218,
     "cut_from": "round 16's long-form (YWbplBXPC84) and the twin's round-5 preview (Ty6njW-GF74)",
-    "record": "out/highlight/2026-11-28/highlight.json"
+    "record": "out/highlight/2026-11-28/highlight.json",
+    "unlisted": "2026-12-09 (it was public), by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../highlight/2026-11-30-overview/vertical_lab_overview_2026-11-30.mp4": [
@@ -107,7 +108,8 @@
      "-TYKu-9WcVo"
     ],
     "current": true,
-    "newest_public": true
+    "newest_public": true,
+    "captions": "an English track, unnamed, added 2026-12-09 by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC, from out/highlight/2026-12-06-overview/vertical_lab_overview_2026-12-06.srt at 8ec8451, byte for byte (8 cues); YouTube's auto-generated track is still there"
    }
   ],
   "../highlight/2026-12-06/vertical_lab_highlight_2026-12-06.mp4": [
@@ -133,7 +135,8 @@
      "Br2IlDjcysY"
     ],
     "current": true,
-    "newest_public": true
+    "newest_public": true,
+    "captions": "an English track, unnamed, added 2026-12-09 by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC, from out/highlight/2026-12-06/vertical_lab_highlight_2026-12-06.srt at 8ec8451, byte for byte (19 cues); YouTube's auto-generated track is still there"
    }
   ],
   "../highlight/vertical_lab_highlight_r15.mp4": [
@@ -312,7 +315,7 @@
     "bytes": 11486087,
     "commit": "3f6c471",
     "uploaded": "2026-12-06T10:32:17Z",
-    "title": "Vertical cloud lab: atom bn (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: the atomizer's crucible cleaned and recoated with boron nitride (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -320,7 +323,9 @@
     "seconds": 155,
     "file": "out/r21/atom_bn.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_bn.mp4)",
     "replaces": [],
-    "hf": "r21/m2/atom_bn.mp4"
+    "hf": "r21/m2/atom_bn.mp4",
+    "title_at_upload": "Vertical cloud lab: atom bn (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/atom_cameras.mp4": [
@@ -330,7 +335,7 @@
     "bytes": 12672393,
     "commit": "939466d",
     "uploaded": "2026-12-06T09:55:38Z",
-    "title": "Vertical cloud lab: atom cameras (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: the atomizer's three cameras, the top one swung aside to load (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -338,7 +343,9 @@
     "seconds": 105,
     "file": "out/r21/atom_cameras.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_cameras.mp4)",
     "replaces": [],
-    "hf": "r21/m2/atom_cameras.mp4"
+    "hf": "r21/m2/atom_cameras.mp4",
+    "title_at_upload": "Vertical cloud lab: atom cameras (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/atom_container.mp4": [
@@ -348,7 +355,7 @@
     "bytes": 8762843,
     "commit": "38298b6",
     "uploaded": "2026-12-06T10:38:19Z",
-    "title": "Vertical cloud lab: atom container (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: the atomizer's powder brushed into its container, the valve shut (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -356,7 +363,9 @@
     "seconds": 62,
     "file": "out/r21/atom_container.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_container.mp4)",
     "replaces": [],
-    "hf": "r21/m2/atom_container.mp4"
+    "hf": "r21/m2/atom_container.mp4",
+    "title_at_upload": "Vertical cloud lab: atom container (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/atom_crucible_in.mp4": [
@@ -366,7 +375,7 @@
     "bytes": 23792611,
     "commit": "505e046",
     "uploaded": "2026-12-06T10:28:58Z",
-    "title": "Vertical cloud lab: atom crucible in (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: the atomizer's furnace rebuilt by two arms, crucible to nut (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -374,7 +383,9 @@
     "seconds": 148,
     "file": "out/r21/atom_crucible_in.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_crucible_in.mp4)",
     "replaces": [],
-    "hf": "r21/m2/atom_crucible_in.mp4"
+    "hf": "r21/m2/atom_crucible_in.mp4",
+    "title_at_upload": "Vertical cloud lab: atom crucible in (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/atom_crucible_out.mp4": [
@@ -384,7 +395,7 @@
     "bytes": 25353428,
     "commit": "52404eb",
     "uploaded": "2026-12-06T10:20:19Z",
-    "title": "Vertical cloud lab: atom crucible out (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: the atomizer's furnace taken apart by two arms (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -392,7 +403,9 @@
     "seconds": 113,
     "file": "out/r21/atom_crucible_out.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_crucible_out.mp4)",
     "replaces": [],
-    "hf": "r21/m2/atom_crucible_out.mp4"
+    "hf": "r21/m2/atom_crucible_out.mp4",
+    "title_at_upload": "Vertical cloud lab: atom crucible out (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/atom_latch.mp4": [
@@ -402,7 +415,7 @@
     "bytes": 9249916,
     "commit": "67eabe2",
     "uploaded": "2026-12-06T10:37:07Z",
-    "title": "Vertical cloud lab: atom latch (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: the atomizer's furnace lid unlatched, opened and clamped again (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -410,7 +423,9 @@
     "seconds": 93,
     "file": "out/r21/atom_latch.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_latch.mp4)",
     "replaces": [],
-    "hf": "r21/m2/atom_latch.mp4"
+    "hf": "r21/m2/atom_latch.mp4",
+    "title_at_upload": "Vertical cloud lab: atom latch (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/atom_plate.mp4": [
@@ -420,7 +435,7 @@
     "bytes": 31886484,
     "commit": "9a21601",
     "uploaded": "2026-12-06T10:13:48Z",
-    "title": "Vertical cloud lab: atom plate (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: the atomizer's ultrasonic plate changed, checked and logged (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -428,7 +443,9 @@
     "seconds": 152,
     "file": "out/r21/atom_plate.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_plate.mp4)",
     "replaces": [],
-    "hf": "r21/m2/atom_plate.mp4"
+    "hf": "r21/m2/atom_plate.mp4",
+    "title_at_upload": "Vertical cloud lab: atom plate (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/atom_vacuum.mp4": [
@@ -438,7 +455,7 @@
     "bytes": 19100292,
     "commit": "9289e39",
     "uploaded": "2026-12-06T10:05:04Z",
-    "title": "Vertical cloud lab: atom vacuum (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: the atomizer's chamber vacuumed by an arm, a grounded Nilfisk (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -446,7 +463,9 @@
     "seconds": 149,
     "file": "out/r21/atom_vacuum.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/atom_vacuum.mp4)",
     "replaces": [],
-    "hf": "r21/m2/atom_vacuum.mp4"
+    "hf": "r21/m2/atom_vacuum.mp4",
+    "title_at_upload": "Vertical cloud lab: atom vacuum (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/base_cameras.mp4": [
@@ -456,7 +475,7 @@
     "bytes": 13154391,
     "commit": "c8dfa94",
     "uploaded": "2026-12-06T10:38:56Z",
-    "title": "Vertical cloud lab: base cameras (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: three cameras on each MiR250, at the VLM and the atomizer (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -464,7 +483,9 @@
     "seconds": 46,
     "file": "out/r21/base_cameras.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/base_cameras.mp4)",
     "replaces": [],
-    "hf": "r21/m2/base_cameras.mp4"
+    "hf": "r21/m2/base_cameras.mp4",
+    "title_at_upload": "Vertical cloud lab: base cameras (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/base_cameras_atomizer.mp4": [
@@ -474,7 +495,7 @@
     "bytes": 5615271,
     "commit": "e80c0f6",
     "uploaded": "2026-12-06T10:38:32Z",
-    "title": "Vertical cloud lab: base cameras atomizer (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: a MiR250's three cameras at the atomizer (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -482,7 +503,9 @@
     "seconds": 21,
     "file": "out/r21/base_cameras_atomizer.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/base_cameras_atomizer.mp4)",
     "replaces": [],
-    "hf": "r21/m2/base_cameras_atomizer.mp4"
+    "hf": "r21/m2/base_cameras_atomizer.mp4",
+    "title_at_upload": "Vertical cloud lab: base cameras atomizer (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/base_cameras_vlm.mp4": [
@@ -492,7 +515,7 @@
     "bytes": 6301042,
     "commit": "072d695",
     "uploaded": "2026-12-06T09:40:46Z",
-    "title": "Vertical cloud lab: base cameras vlm (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: a MiR250's three cameras at the VLM's opening (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -500,7 +523,9 @@
     "seconds": 25,
     "file": "out/r21/base_cameras_vlm.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/base_cameras_vlm.mp4)",
     "replaces": [],
-    "hf": "r21/m2/base_cameras_vlm.mp4"
+    "hf": "r21/m2/base_cameras_vlm.mp4",
+    "title_at_upload": "Vertical cloud lab: base cameras vlm (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/bay_camera.mp4": [
@@ -924,7 +949,7 @@
     "bytes": 10158742,
     "commit": "4254d9d",
     "uploaded": "2026-12-06T10:51:20Z",
-    "title": "Vertical cloud lab: icpms (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: an ICP-MS station on the floor, its acids in a fume hood (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -934,7 +959,9 @@
     "replaces": [
      "60EEvdaVir4"
     ],
-    "hf": "r21/m2/icpms.mp4"
+    "hf": "r21/m2/icpms.mp4",
+    "title_at_upload": "Vertical cloud lab: icpms (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/instruments/cubxl_corrosion.mp4": [
@@ -1206,7 +1233,7 @@
     "bytes": 11773941,
     "commit": "dd4b5db",
     "uploaded": "2026-12-06T10:35:11Z",
-    "title": "Vertical cloud lab: machining cell (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: a charge cup turned, washed in IPA, dried, weighed and racked (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -1214,7 +1241,9 @@
     "seconds": 156,
     "file": "out/r21/machining_cell.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/machining_cell.mp4)",
     "replaces": [],
-    "hf": "r21/m2/machining_cell.mp4"
+    "hf": "r21/m2/machining_cell.mp4",
+    "title_at_upload": "Vertical cloud lab: machining cell (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/machining_route.mp4": [
@@ -1335,7 +1364,7 @@
     "bytes": 19690602,
     "commit": "b7d2b1e",
     "uploaded": "2026-12-06T10:46:50Z",
-    "title": "Vertical cloud lab: scaleup (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: scaling up: 400 mm builds on an EOS, a propeller rebuilt by DED (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -1345,7 +1374,9 @@
     "replaces": [
      "HE3rKBqXDlU"
     ],
-    "hf": "r21/m2/scaleup.mp4"
+    "hf": "r21/m2/scaleup.mp4",
+    "title_at_upload": "Vertical cloud lab: scaleup (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/setup_lab.mp4": [
@@ -1375,7 +1406,7 @@
     "bytes": 43585002,
     "commit": "943d417",
     "uploaded": "2026-12-06T10:25:33Z",
-    "title": "Vertical cloud lab: timelapse (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: the first year at speed, hour by hour to month by month (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -1383,7 +1414,9 @@
     "seconds": 88,
     "file": "out/r21/timelapse.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/timelapse.mp4)",
     "replaces": [],
-    "hf": "r21/m2/timelapse.mp4"
+    "hf": "r21/m2/timelapse.mp4",
+    "title_at_upload": "Vertical cloud lab: timelapse (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/upkeep_clip.mp4": [
@@ -1393,7 +1426,7 @@
     "bytes": 19107188,
     "commit": "7da5090",
     "uploaded": "2026-12-06T09:33:56Z",
-    "title": "Vertical cloud lab: upkeep clip (3-D animation) (round 21)",
+    "title": "Vertical cloud lab: upkeep in the workflow: a balance check, an indenter tip changed (3-D, round 21)",
     "privacy": "unlisted",
     "notified_subscribers": false,
     "round": 21,
@@ -1401,7 +1434,9 @@
     "seconds": 126,
     "file": "out/r21/upkeep_clip.mp4 (git-ignored; kept in byu-vcl/vertical-lab-renders, r21/m2/upkeep_clip.mp4)",
     "replaces": [],
-    "hf": "r21/m2/upkeep_clip.mp4"
+    "hf": "r21/m2/upkeep_clip.mp4",
+    "title_at_upload": "Vertical cloud lab: upkeep clip (3-D animation) (round 21)",
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    }
   ],
   "../r21/vlm_cabling.mp4": [
@@ -2480,10 +2515,11 @@
     "commit": "28c80fa",
     "uploaded": "2026-11-20T09:05:04Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM, its instruments and the alloy route (3-D)",
-    "privacy": "public",
+    "privacy": "unlisted",
     "round": "round 12",
     "seconds": 4756,
-    "superseded_by": "ySiuvP9C190"
+    "superseded_by": "ySiuvP9C190",
+    "unlisted": "2026-12-09 (it was public), by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    },
    {
     "id": "ySiuvP9C190",
@@ -2504,11 +2540,12 @@
     "commit": "4f9ec11",
     "uploaded": "2026-11-24T01:38:32Z",
     "title": "The vertical cloud lab, start to finish: a Kardex VLM and the alloy route (3-D, round 15)",
-    "privacy": "public",
+    "privacy": "unlisted",
     "notified_subscribers": true,
     "round": "round 15",
     "seconds": 5336,
-    "superseded_by": "YWbplBXPC84"
+    "superseded_by": "YWbplBXPC84",
+    "unlisted": "2026-12-09 (it was public), by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
    },
    {
     "id": "YWbplBXPC84",
@@ -2625,7 +2662,8 @@
      "revision": "44ca6a2"
     },
     "file": "vertical-lab/out/mp4/vertical_lab_longform.mp4 (git-ignored); kept as r21/v5/vertical_lab_longform.mp4",
-    "replaces_note": "Every earlier long-form: round 19's IGm5YZ55c0I and the 14 before it. Each earlier record's superseded_by is the upload that came next; this one supersedes them all. 79FL6mTFSsI (round 15) and G6_1FtXHmKI (round 12) are public; none had its privacy changed."
+    "replaces_note": "Every earlier long-form: round 19's IGm5YZ55c0I and the 14 before it. Each earlier record's superseded_by is the upload that came next; this one supersedes them all. 79FL6mTFSsI (round 15) and G6_1FtXHmKI (round 12) are public; none had its privacy changed.",
+    "captions": "an English track, unnamed, added 2026-12-09 by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC, from out/longform_narration.srt at 8ec8451, its 8 metric units respelled the US way (97 cues); YouTube's auto-generated track is still there"
    }
   ],
   "vlm_assembly.mp4": [
@@ -2884,26 +2922,22 @@
    }
   ]
  },
- "status_read_at": "2026-12-06T15:22:44Z",
+ "status_read_at": "2026-12-09T03:27Z",
+ "status_note": "2026-12-09: privacy as the @claude-youtube run (actions run 48197614033) read it back at 03:27 UTC, after it unlisted G6_1FtXHmKI, 79FL6mTFSsI and b3kamYpyCpo and retitled 16 round 21 clips. It read every upload here that is marked superseded, the README's round 21 table and the three current videos (the long-form, highlight and overview), so all of youtube.md's first two tables. The rest (current clip uploads, elsewhere) are as read at 2026-12-06T15:22:44Z, and that run changed none of them. A read of the whole record (youtube_upload.py status) on 2026-12-09 was refused: the API's daily quota was used up.",
  "longform": {
   "current": "x6InOLb7cOE",
   "current_round": "round 21",
   "current_privacy": "public",
   "newest_public": "x6InOLb7cOE",
   "newest_public_round": "round 21",
-  "also_public": [
-   "79FL6mTFSsI",
-   "G6_1FtXHmKI"
-  ],
-  "note": "The newest long-form (round 21, x6InOLb7cOE) is public, uploaded with subscribers not notified. It supersedes every earlier long-form. Two of those are still public, round 15's 79FL6mTFSsI and round 12's G6_1FtXHmKI, and rounds 16-19 are unlisted: the upload token can't change a video's privacy (youtube/README.md), so they stay as they are until a @claude-youtube run changes them."
+  "also_public": [],
+  "note": "The newest long-form (round 21, x6InOLb7cOE) is public, uploaded with subscribers not notified. It supersedes every earlier long-form, and all of them are unlisted: the last two that were still public, round 15's 79FL6mTFSsI and round 12's G6_1FtXHmKI, were unlisted on 2026-12-09 by a @claude-youtube run (actions run 48197614033), which read them back. The upload token can't change a video's privacy (youtube/README.md)."
  },
  "highlight": {
   "current": "ka0Jadq1s9I",
   "newest_public": "ka0Jadq1s9I",
-  "also_public": [
-   "b3kamYpyCpo"
-  ],
-  "note": "Round 21, part 4 (2026-12-06): the highlight, recut from round 21's kept clip files (highlight_r21.py), is ka0Jadq1s9I, public, subscribers not notified. It supersedes q08kX-WFmWQ, b3kamYpyCpo, lnpVq8JvnJM, Br2IlDjcysY, each left as it was (b3kamYpyCpo still public): the upload token can't change a video's privacy, so a @claude-youtube run would."
+  "also_public": [],
+  "note": "Round 21, part 4 (2026-12-06): the highlight, recut from round 21's kept clip files (highlight_r21.py), is ka0Jadq1s9I, public, subscribers not notified. It supersedes q08kX-WFmWQ, b3kamYpyCpo, lnpVq8JvnJM and Br2IlDjcysY, all unlisted: b3kamYpyCpo, the last one still public, was unlisted on 2026-12-09 by a @claude-youtube run (actions run 48197614033), which read it back."
  },
  "overview": {
   "current": "hhlSLno8VHI",
