@@ -98,7 +98,8 @@ round-2 network used them: its BOFN-SAAS was `saas_map`.
 Their run times come from the cost model (§4) through `out/twin6/saas/cost.json` (`bench6.saas_costs`), so the
 grid's `timings` and `test_grid` cover them.
 
-[`twin/tests/test_saas6.py`](../twin/tests/test_saas6.py) has 11 tests, all passing:
+[`twin/tests/test_saas6.py`](../twin/tests/test_saas6.py) has 11 tests, all passing. The whole twin suite passes
+too, but for two narration tests that need `soundfile`, which the runner lacks. The 11 tests cover:
 
 * the defaults are BoTorch's, and the draws equal BoTorch's;
 * a chain at every new result, and none when nothing changed;
@@ -385,6 +386,10 @@ record.
 * **No full SAASBO arm has run**, so there is no comparison yet. The `saas` experiment is ready to cut into a plan
   and run from this branch's tree. Merging this branch into `claude/twin-round6` changes `vertical-lab/twin`'s tree,
   so a plan cut before the merge has to be cut again after it. The existing arms behave exactly as before.
+* **The base has moved on to rounds 6d and 6e** (9 commits since this branch left it at `8abda27`). The branch merges
+  without conflicts. On the merged tree, `test_saas6`, `test_round6` and `test_round6c` pass (54 tests). There,
+  `r6c=True` also turns on round 6d and 6e's switches (`consum`, `cold`), so the SAAS experiments would run on the
+  base's current engine. The runs and calibrations here are round 6c's.
 * **The ORC study** is written but not run.
 * **The cap (§2.3)** is reported, not changed. Deciding it comes before the comparison runs, since it decides what
   both arms learn from in the automated lab, and what SAASBO costs.
