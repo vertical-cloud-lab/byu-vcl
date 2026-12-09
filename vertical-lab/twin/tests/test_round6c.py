@@ -1,4 +1,5 @@
-"""Round 6c (twin/round6c.py): Sterling's answers to round 6's six decisions behind ``opts['r6c']``. Short runs only."""
+"""Round 6c (twin/round6c.py): Sterling's answers to round 6's six decisions behind ``opts['r6c']``, and round 6d's
+fourth switch (``consum``: the consumables never run out, and are tracked). Short runs only."""
 from __future__ import annotations
 
 import json
@@ -32,7 +33,9 @@ def _short(cfg, days):
 def test_switches_and_ids():
     assert B6.R6C_KEYS == R6C.R6C
     assert R6C.r6c_of(None) == {} and R6C.r6c_of({"r6c": True}) == {k: True for k in R6C.R6C}
-    assert R6C.r6c_of({"r6c": {"used": False}}) == dict(used=False, hetero=True, stock=True)
+    assert R6C.r6c_of({"r6c": {"used": False}}) == dict(used=False, hetero=True, stock=True, consum=True)
+    assert R6C.r6c_of({"r6c": {"consum": False}}) == dict(used=True, hetero=True, stock=True, consum=False)
+    assert B6._r6c("no-consum") == {"consum": False}
     assert B6._r6c("no-used,no-hetero") == {"used": False, "hetero": False}
     assert B6._r6c("true") is True and B6._r6c("off") is None and B6._r6c(dict(used=True)) is True
     with pytest.raises(ValueError):
@@ -62,7 +65,8 @@ def test_grid():
     for n, cs in E.items():
         if n not in ("arms_pre", "arms") and not n.startswith("decade"):
             assert all(c["days"] == B6.SENS_DAYS and c["opts"].get("r6c") for c in cs), n
-    assert all(c["opts"]["pre0"] == dict(days=60.0) for c in E["pre60"])
+    # round 6d: with the consumables' opening stock on the shelf at t = 0, pre60 is moot and leaves the grid
+    assert "pre60" not in E and "pre60" not in B6.TIERS and set(B6.TIERS) == set(E)
     # decision 3's cost: the grid's arms with the reorder rule for metal, paired by seed with its two-year readout
     ns = E["nostock"]
     assert len(ns) == 2 * 3 * B6.N_SEEDS and all(c["stock"] == "reorder" and c["opts"]["r6c"] == dict(stock=False)
@@ -90,7 +94,7 @@ def test_timings_past_two_years(monkeypatch):
     assert e["seconds_high"] == 1000.0 + 150.0 * (1826 - 730)
     assert tm["r6c_vertical_parallel_fast_generous"]["seconds"] == pytest.approx(100.0 * 1826 / 730, abs=0.1)
     assert tm["r6c_vertical_parallel_bofn3_generous_d3652"]["seconds"] == 1000.0 + 100.0 * (3652 - 730)
-    assert "seconds" not in tm["r6c_vertical_parallel_fast_generous_pre60_d730"]
+    assert "seconds" not in tm["r6c_vertical_parallel_fast_reorder_no6c-stock_d730"]
 
 
 # ------------------------------------------------------------------------------------------------- the pieces
@@ -218,26 +222,107 @@ def test_r6c_run_reports(prefix_runs):
     assert t1.h == 40 * H and all(c.horizon_h == R6C.DRAW_DAYS * H for c in t1.campaigns.values())
 
 
-def test_pre0_moves_the_plates_and_nozzles():
+def _t0_orders(r6c, pre=None, late=None):
+    """Each campaign's orders placed at t = 0 of a two-day run (item, why) -> arrival day, and its crucible pools."""
     from twin import bench2 as B2
     from twin import campaign as C
-    out = {}
-    for pre in (None, 60):
-        cfg = B6._cfg("conventional", "external", "fast", "generous", 0, hpc=dict(scale=1), r6c=True, pre0=pre)
-        specs = {k: C.Spec(k, R6.REFERENCE_USD[k], B2.WIP[k], 0, 1.0, stock="generous") for k in ("flaime_al",
-                                                                                                  "onr_cu")}
-        tw = R6C.Twin6c(specs, B6.make_policies("fast", 0), plan="external", seed=0, horizon_days=2,
-                        opts=cfg["opts"], pol_names=B6.pol_names("fast"))
-        out[pre] = {k: {(key, w): a for d, key, q, u, w, a in c.stock_orders if d == 0.0}
-                    for k, c in tw.campaigns.items()}
-    n = 0
-    for k in out[None]:
-        for (key, w), a in out[None][k].items():
-            b = out[60][k][(key, w)]
-            if key in R6C.PRE0["items"] and w == "initial":
-                assert b == pytest.approx(max(a - 60.0, 0.0), abs=0.011)
-                n += 1
-            else:
-                assert b == a
-    assert n >= 1
-    assert np.isfinite(n)
+    kw = dict(hpc=dict(scale=1), r6c=r6c, pre0=pre)
+    if late:
+        kw["late"] = late
+    stock = "reorder" if (isinstance(r6c, str) and "no-stock" in r6c) else "generous"
+    cfg = B6._cfg("conventional", "external", "fast", stock, 0, **kw)
+    specs = {k: C.Spec(k, R6.REFERENCE_USD[k], B2.WIP[k], 0, 1.0, stock=stock) for k in ("flaime_al", "onr_cu")}
+    tw = R6C.Twin6c(specs, B6.make_policies("fast", 0), plan="external", seed=0, horizon_days=2,
+                    opts=cfg["opts"], pol_names=B6.pol_names("fast"))
+    return {k: {(key, w): a for d, key, q, u, w, a in c.stock_orders if d == 0.0}
+            for k, c in tw.campaigns.items()}, tw
+
+
+def test_pre0_moves_the_plates_and_nozzles():
+    """With the consumables on round 5's reorder rule (``no-consum``), pre0 brings the plates' and nozzles' opening
+    orders 60 days sooner; with ``consum`` on they are on the shelf at t = 0 with or without it (pre60 is moot)."""
+    for r6c, moot in (("no-consum", False), (True, True)):
+        a0, _ = _t0_orders(r6c)
+        a60, _ = _t0_orders(r6c, pre=60)
+        n = 0
+        for k in a0:
+            for (key, w), a in a0[k].items():
+                b = a60[k][(key, w)]
+                if key in R6C.PRE0["items"] and w == "initial":
+                    if moot:
+                        assert a == b == 0.0
+                    else:
+                        assert a > 0.0 and b == pytest.approx(max(a - 60.0, 0.0), abs=0.011)
+                    n += 1
+                else:
+                    assert b == a
+        assert n >= 1 and np.isfinite(n)
+
+
+# ------------------------------------------------------------------------------------------------- round 6d: consum
+def test_consum_rates():
+    """Each consumable's planning rate is 1.5 times tier 1's busiest month, capped at the full rate; aluminium never
+    takes BN spray or nozzles, so it has no rule for them."""
+    for lab in ("vertical", "conventional"):
+        for key in ("flaime_al", "onr_cu"):
+            cap = R6C.full_rate_cons(lab, key)
+            assert set(cap) <= set(R6C.CONSUM) and all(v > 0 for v in cap.values())
+            assert "bn_spray" not in cap if key == "flaime_al" else {"bn_nozzle", "bn_spray"} <= set(cap)
+            camp = R6C.Campaign6c.__new__(R6C.Campaign6c)
+            rates = camp._cons_rates(lab, key)
+            assert set(rates) == set(cap)
+            for it, r in rates.items():
+                peak = R6C.STOCK_PEAK_CONS[lab][key].get(it, cap[it] * 30.0 * R6C.GEN["floor_frac"]) / 30.0
+                assert r == pytest.approx(R6C.GEN["mult"] * min(peak, cap[it]))
+    # the automated lab's copper plates: tier 1's inflated month (19 a day) is capped at the atomizer's cycle
+    cu = R6C.full_rate_cons("vertical", "onr_cu")
+    assert cu["cc_plate"] == pytest.approx(24.0 / R6C.R5.ATOM_RUN_H["onr_cu"], rel=1e-9)    # a plate a run
+    assert R6C.full_rate_cons("vertical", "flaime_al")["argon"] > R6C.GEN["builds_per_d"]   # the builds' argon
+
+
+def test_consum_opening_stock_and_pools():
+    """``consum``: every consumable's opening order is on the shelf at t = 0, and so are the crucibles in rotation
+    (``late_d`` after it in the late-crucible sensitivity); off, the pools arrive after their order's lead."""
+    on, tw = _t0_orders(True)
+    for k, d in on.items():
+        assert any(key in R6C.CONSUM for key, w in d)
+        for (key, w), a in d.items():
+            if w in ("initial", "crucible pool") and key in R6C.CONSUM:
+                assert a == 0.0, (k, key, w)
+    for fam, rec in tw.fac4.crucibles.items():
+        assert rec["arrive_h"] == 0.0 and rec["on_shelf_t0"] and rec["lead_h"] > 0.0
+        assert tw.fac4.pools[fam].arrive_h == 0.0 and tw.fac4.res["atomizer"].pools[fam] is tw.fac4.pools[fam]
+    off, tw0 = _t0_orders("no-consum")
+    for fam, rec in tw0.fac4.crucibles.items():
+        assert rec["arrive_h"] == pytest.approx(tw.fac4.crucibles[fam]["lead_h"]) and "on_shelf_t0" not in rec
+    assert any(a > 0.0 for d in off.values() for (key, w), a in d.items() if key in R6C.CONSUM and w == "initial")
+    _, twl = _t0_orders(True, late=240)
+    assert all(r["arrive_h"] == 240.0 * H for r in twl.fac4.crucibles.values())
+    with pytest.raises(ValueError):                 # the consumables' rule needs a reorder rule, not lean
+        _short(B6._cfg("conventional", "external", "fast", "lean", 0, days=3, hpc=dict(scale=1), r6c="no-stock"), 3)
+
+
+def test_consum_tracked_and_never_waited(prefix_runs):
+    """A run's rows record each consumable (use, stock at every week's end, orders, money, waits) beside metal's money;
+    with ``consum`` on nothing waits for one; and a readout of a longer run is the shorter run's report."""
+    (o1, t1), (o2, t2) = prefix_runs
+    r = o1["r6"]["r6c"]
+    cons = r["consumables"]["campaigns"]
+    assert set(cons) == {"flaime_al", "onr_cu"} and r["consumables"]["items"] == list(R6C.CONSUM)
+    for k, cr in cons.items():
+        st = r["stock"][k]
+        assert st["cons_rule"] == "generous" and st["cons_wait_days"] == 0.0 and st["n_cons_waits"] == 0
+        assert {"argon", "cc_plate", "crucible_coated"} <= set(cr["items"])
+        for it, x in cr["items"].items():
+            assert len(x["on_hand_weekly"]) == cr["weeks"] == 6 and x["wait_days"] == 0.0
+            if x["rule"] == "generous":
+                assert min(x["on_hand_weekly"]) > 0.0 and x["orders"] and x["orders"][0][3] == 0.0
+                assert x["reorder_point"] == pytest.approx(x["rate_d"] * x["lead99_d"], rel=1e-3)
+        assert cr["cons"]["bought_usd"] > 0.0 and cr["metal"]["bought_usd"] > 0.0
+        assert o1["r6"]["stock"][k]["cons_wait_days"] == 0.0
+    D = 40.0
+    for k in t1.campaigns:
+        a = t1.campaigns[k].cons_report(D)
+        b = t2.campaigns[k].cons_report(D)
+        assert a == b
+        assert t2.campaigns[k].cons_waits(D * H) == t1.campaigns[k].cons_waits(D * H)

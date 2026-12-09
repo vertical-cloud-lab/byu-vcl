@@ -129,8 +129,11 @@ def _supply(v):
 # ``generous`` (the lean rule leaves the grid), its horizon five years (``DAYS6C``: no stopping rule, read at two, three
 # and five), and the decade run ten (``DECADE``). Round 6c draws every run's market and breakdowns over ten years, so
 # that a seed's 2-, 3-, 5- and 10-year runs are one run stopped at different days. ``pre0=60`` (decision 6, a
-# sensitivity) orders the atomizer's plates and hBN nozzles 60 days before t = 0; run ids end ``_pre60``.
-R6C_KEYS = ("used", "hetero", "stock")  # twin.round6c.R6C (a test holds them equal)
+# sensitivity) orders the atomizer's plates and hBN nozzles 60 days before t = 0; run ids end ``_pre60``. Round 6d
+# (Sterling, PR 427, 2026-12-09) adds a fourth switch, ``consum``: argon, the plates, the crucibles, the hBN nozzles and
+# the BN spray never run out either (``r6c=True`` turns it on with the rest; ``no-consum`` turns it off). With their
+# opening stock on the shelf at t = 0, ``pre0`` changes nothing, so the experiment ``pre60`` leaves the grid.
+R6C_KEYS = ("used", "hetero", "stock", "consum")  # twin.round6c.R6C (a test holds them equal)
 DAYS6C = 1826                          # the grid's horizon from round 6c: five years (Sterling, PR 427, 2026-12-05)
 DECADE = 3652                          # the decade run's
 ARMS6C = (("vertical", "parallel", "generous"), ("conventional", "external", "generous"))
@@ -237,9 +240,11 @@ EXPERIMENTS = {
     "decade_bofn3": _arms6c(_DS, _V6, ("bofn3",), days=DECADE),
     # the sensitivities, two years each (``SENS_DAYS``), against the grid's two-year readout of the same seeds (the
     # same draws: round 6c's runs are prefix-identical)
-    # decision 6: the atomizer's plates and hBN nozzles ordered 60 days before t = 0
-    "pre60": _arms6c(_S, days=SENS_DAYS, pre0=60),
-    # decision 3's cost: the same arms with round 5's reorder rule for metal (every other round 6c switch on): the
+    # decision 6's sensitivity, ``pre60`` (the plates and hBN nozzles ordered 60 days before t = 0), left the grid in
+    # round 6d: with ``consum`` on their opening stock is on the shelf at t = 0 anyway, and a pre60 run is the same
+    # run (checks/r6c/pilot.md); ``pre0`` stays an option (with ``r6c=no-consum`` it still moves them)
+    # decision 3's cost: the same arms with round 5's reorder rule for metal (every other round 6c switch on, the
+    # consumables' stock rule included, so the pair differs in metal's rule alone): the
     # extra stock's cost and what it buys, paired by seed with the grid's two-year readout; stocking as its own effect
     # (standard 3) within round 6c
     "nostock": [_cfg(lab, plan, p, "reorder", s, days=SENS_DAYS, r6c="no-stock")
@@ -262,7 +267,7 @@ EXPERIMENTS = {
     f"hpc{HPC_SCALES[-1]}": _arms6c(_S, days=SENS_DAYS, hpc=dict(scale=HPC_SCALES[-1])),
 }
 # the order of work: the comparison first, then what it rests on, then the sensitivities, then the decade run
-TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "pre60": 2, "nostock": 2, "noused": 3, "crucibles_late": 3,
+TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "nostock": 2, "noused": 3, "crucibles_late": 3,
          "atom": 4, "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7,
          "decade_bofn3": 7}
 

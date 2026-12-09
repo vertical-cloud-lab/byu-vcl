@@ -26,7 +26,18 @@ change the grid (twin/bench6.py); one is a sensitivity:
    channel included) at 1.5 times the most any tier 1 run used in a month, capped at what the atomizer and the DED
    can consume at full rate (``GEN``, ``STOCK_PEAK``); the opening stock is on the shelf at t = 0. The lean rule, which
    orders each charge's metal when the charge needs it, waits by construction and leaves the grid. The atomizer's
-   plates and hBN nozzles, the crucibles and argon keep round 5's reorder rule (decision 6 is about the first two).
+   plates and hBN nozzles, the crucibles and argon keep round 5's reorder rule unless ``consum`` is on (below).
+
+**Round 6d** (Sterling's answers to round 6c's three open decisions, PR 427, 2026-12-09) adds a fourth switch:
+
+4. **The consumables never run out either** (``consum``, ``CONSUM``): argon, the atomizer's plates, the coated
+   crucibles, the hBN nozzles and the BN spray are stocked the way ``stock`` stocks metal (a reorder point at the 99th
+   percentile of the whole lead, 1.5 times tier 1's busiest month capped at the full rate, ``STOCK_PEAK_CONS`` and
+   ``full_rate_cons``), with the opening stock on the shelf at t = 0, the crucibles in rotation included
+   (``Facility6c._pool_on_shelf``). Every round 6c run records each consumable's use, stock over time, orders, money
+   and waits (``Campaign6c.cons_report``, ``report6c``'s ``consumables``, each readout's), beside metal's. The BN spray
+   is the pilot's fifth item short (automated copper), so it is in. With the opening plates and nozzles on the shelf at
+   t = 0, buying them 60 days earlier (``pre0``) changes nothing: decision 6's sensitivity is moot and leaves the grid.
 
 ``T3`` stays (decision 4). **No stopping rule** (decision 5): each lab runs to the end of its horizon, five years for
 the grid and ten for the decade run (twin/bench6.py ``DAYS6C``, ``DECADE``). So that a run's first two years are the
@@ -69,8 +80,16 @@ NOTES6C = dict(t="2026-12-05", pr=427, by="sgbaird", comment=7445722713,
                     "4. keep T3; 5. no stopping rule: five years reported at 2, 3 and 5, and a decade run to 1, 2 and "
                     "5 % of the oracle's best; 6. buying plates and nozzles 60 days before t = 0 as a sensitivity")
 
-R6C = ("used", "hetero", "stock")
-DRAW_DAYS = 3652                  # every round 6c run draws ten years of market and breakdowns (prefix-identical runs)
+NOTES6D = dict(t="2026-12-09", pr=427, by="sgbaird",
+               text="Round 6d: the remaining consumables never run out (argon, the atomizer's plates, the crucibles "
+                    "and the hBN nozzles), treated as decision 3 treats metal: reordered at the 99th percentile of "
+                    "the whole lead, the opening stock on the shelf at t = 0; their use, stock over time, reorders "
+                    "and spend tracked in each row and reported beside metal; pre60 stays a sensitivity unless this "
+                    "makes it moot; the decade's cheap arms on Actions and the automated networks' on BYU's "
+                    "supercomputer; like6/tables6 for round 6c after the grid's waves")
+
+R6C = ("used", "hetero", "stock", "consum")
+DRAW_DAYS = 3652                 # every round 6c run draws ten years of market and breakdowns (prefix-identical runs)
 READOUT_DAYS = (730, 1096, 1826, 3652)          # two, three, five and ten years
 WITHIN = (0.05, 0.02, 0.01)       # the decade run: within 5, 2 and 1 % of the oracle's best
 
@@ -597,6 +616,60 @@ def lead99_d(key: str, market, day: float = 0.0) -> float:
     return float(np.quantile(L, GEN["q"]))
 
 
+# ------------------------------------------------------------------------------------------------- 4: consumables
+# Round 6d (Sterling, PR 427, 2026-12-09): what ``stock`` does for metal, for the rest of what a charge, a run or a
+# build takes from the stores, the items still short in round 6c's pilot once metal never waited: argon (each
+# atomizer run, and each LPBF build on the lab's own machine), the atomizer's plates (Mo for aluminium, W-coated C/C for
+# copper), the coated crucibles (each melt wears 1/life of one: round 6's ``crucible_coated``), the hBN nozzles and
+# sealing rods (copper), and the BN spray (copper; aluminium's charges take none since round 6b).
+CONSUM = ("argon", "bn_nozzle", "bn_spray", "cc_plate", "crucible_coated")
+# The most each campaign used of each in any 30 days in tier 1, the 95th percentile over each lab's 96 rows
+# (out/twin6/checks/r6c/inputs.json, ``stock_peak_30d``, made with STOCK_PEAK). The automated lab's copper peaks are
+# inflated by tier 1's queues without an end (575 plates in 30 days is 19 copper runs a day on one atomizer); the
+# full-rate cap bounds them, as it does copper's metal.
+STOCK_PEAK_CONS = {
+    "vertical": {"flaime_al": {"argon": 131.3686, "cc_plate": 81.4286, "crucible_coated": 33.9286},
+                 "onr_cu": {"argon": 102.9523, "bn_nozzle": 575.0893, "bn_spray": 1.917, "cc_plate": 575.0893,
+                            "crucible_coated": 95.8482}},
+    "conventional": {"flaime_al": {"argon": 2.1207, "cc_plate": 6.8571, "crucible_coated": 2.8571},
+                     "onr_cu": {"argon": 4.4116, "bn_nozzle": 24.6429, "bn_spray": 0.0821, "cc_plate": 24.6429,
+                                "crucible_coated": 4.1071}}}
+CONS = dict(build_argon=1.0, crucibles_cm3=(225, 400),
+            source="as GEN for metal: the reorder point covers the lead's 99th percentile drawn whole (lead99_d) at "
+                   "1.5 times the most any tier 1 run used in 30 days, capped at the full rate: the atomizer every "
+                   "cycle (GEN['runs_per_d']), each run taking the larger crucible's consumables "
+                   "(instruments/atomize_yield.charge_plan at 225 and 400 cm3: argon by the run's minutes, the "
+                   "400's crucible wear by its price), and for aluminium an argon cylinder for each of 4 LPBF builds a "
+                   "day (Campaign5's build bill); an order brings the position up to 30 more days of that rate; the "
+                   "opening stock, the crucibles in rotation with it, is on the shelf at t = 0 (ordered ahead, "
+                   "charged at t = 0)")
+
+
+def full_rate_cons(lab: str, key: str) -> dict:
+    """The most of each consumable (``CONSUM``) a campaign could use a day: the atomizer at its full cycle, a run taking
+    the larger crucible's consumables, and (aluminium) an argon cylinder a build at 4 builds a day."""
+    from twin.instruments import atomize_yield as AY
+    per = {}
+    for cm3 in CONS["crucibles_cm3"]:
+        for it, q in AY.charge_plan(key, cm3)["consumables"].items():
+            it = R6.ITEM.key if it == "graphite_crucible" else it
+            per[it] = max(per.get(it, 0.0), float(q))
+    if key == "flaime_al":
+        per.pop("bn_spray", None)                   # round 6b's aluminium charge takes no BN spray
+    runs = GEN["runs_per_d"][lab][key]
+    out = {it: runs * q for it, q in per.items() if it in CONSUM}
+    if key == "flaime_al":
+        out["argon"] = out.get("argon", 0.0) + GEN["builds_per_d"] * CONS["build_argon"]
+    return out
+
+
+def _cum_at(days: list, qty: list, x: float) -> float:
+    """The sum of ``qty`` over the entries with day <= x (``days`` sorted)."""
+    import bisect
+    i = bisect.bisect_right(days, x + 1e-9)
+    return qty[i - 1] if i else 0.0
+
+
 # ------------------------------------------------------------------------------------------------- 6: before day 0
 PRE0 = dict(days=60.0, items=("cc_plate", "bn_nozzle"),
             source="Sterling on PR 427 (2026-12-05): 'what allowing the long-lead items (plates, hBN nozzles) 60 days "
@@ -617,6 +690,22 @@ class Facility6c(R6B.Facility6b):
         if self._m6c is not None:
             self.market_used = self._m6c
             self.market_sha = market6c_sha256()
+        if self.r6c.get("consum"):
+            self._pool_on_shelf()
+
+    def _pool_on_shelf(self):
+        """``consum``: the crucibles in rotation are part of the crucibles' opening stock, so they are on the shelf at
+        t = 0 (``late_d`` days after it in the late-crucible sensitivity) instead of after their order's lead. Each
+        family's pool is remade with that date; its draw (round 6's own generator) is kept as ``lead_h``."""
+        for fam, p in list(self.pools.items()):
+            rec = self.crucibles[fam]
+            late_h = float(rec.get("late_d", 0.0)) * H
+            rec["lead_h"] = rec["arrive_h"] - late_h
+            rec["arrive_h"] = late_h
+            rec["on_shelf_t0"] = True
+            self.pools[fam] = R6.CruciblePool(fam, p.n0, p.n, late_h, p.turnaround_h)
+        if getattr(self.res.get("atomizer"), "pools", None) is not self.pools:
+            raise RuntimeError("the atomizer's crucible pools are not the facility's")
 
     def schedule(self, seed, plan) -> dict:
         if getattr(self, "_m6c", None) is not None:
@@ -636,6 +725,12 @@ class Campaign6c(R6B.Campaign6b):
         self._hrng_n = 0
         self._edge_part = {}
         self._atom_edge = 0.0
+        self._genc, self._lev0 = {}, {}             # round 6d: the consumables' planning rates, their t = 0 levels
+        if self.r6c.get("consum"):
+            if spec.stock not in ("generous", "reorder"):
+                raise ValueError("the consumables' stock rule ('consum') needs a reorder rule ('generous' or "
+                                 f"'reorder'), not {spec.stock!r}")
+            self._genc = self._cons_rates(lab, spec.key)
         if spec.stock == "generous" and not self.generous:
             raise ValueError("the generous stock rule is round 6c's 'stock' switch: turn it on, or give 'reorder'")
         if self.generous:
@@ -673,7 +768,29 @@ class Campaign6c(R6B.Campaign6b):
             out[it] = GEN["mult"] * (min(p, c) if c is not None else p)
         return out
 
+    def _cons_rates(self, lab, key) -> dict:
+        """Round 6d: each consumable's planning rate a day, as ``_gen_rates`` for metal: 1.5 times tier 1's busiest
+        month, capped at the full rate (``CONS``); none for what the campaign never uses (aluminium's BN spray)."""
+        cap = full_rate_cons(lab, key)
+        peak = STOCK_PEAK_CONS.get(lab, {}).get(key, {})
+        out = {}
+        for it in sorted(set(cap) | set(peak)):
+            c = cap.get(it)
+            if it not in supply.ITEMS or not c:
+                continue
+            p = peak.get(it, c * 30.0 * GEN["floor_frac"]) / 30.0
+            out[it] = GEN["mult"] * min(p, c)
+        return out
+
     def _levels(self, key, day):
+        genc = getattr(self, "_genc", None)
+        if genc and key in genc:                    # round 6d: a consumable, stocked as metal is
+            d = max(genc[key], GEN["mult"] * self._rate(key, day))
+            s = d * lead99_d(key, self.market, day)
+            S = s + d * GEN["cover_d"]
+            if day == 0.0 and key not in self._lev0:
+                self._lev0[key] = (d, s, S)
+            return d, s, S
         if not getattr(self, "generous", False) or key not in self._gen:
             return super()._levels(key, day)
         d = max(self._gen[key], GEN["mult"] * self._rate(key, day))
@@ -681,12 +798,95 @@ class Campaign6c(R6B.Campaign6b):
         return d, s, s + d * GEN["cover_d"]
 
     def _reorder(self, day, keys=None, initial=False):
-        if getattr(self, "generous", False):
+        gen, genc = getattr(self, "generous", False), getattr(self, "_genc", None)
+        if gen or genc:
             ks = set(keys) if keys is not None else (set(self.prior_d) | set(self.use_log))
             if initial:
-                ks |= set(self._gen)
+                if gen:
+                    ks |= set(self._gen)
+                if genc:
+                    ks |= set(genc)
             return super()._reorder(day, keys=sorted(ks), initial=initial)
         return super()._reorder(day, keys=keys, initial=initial)
+
+    def _place(self, key, q, day, why):
+        """Round 6d: a consumable's opening order is on the shelf at t = 0 (ordered ahead, charged at t = 0)."""
+        o = super()._place(key, q, day, why)
+        genc = getattr(self, "_genc", None)
+        if genc and key in genc and why == "initial" and day == 0.0 and o.arrival_day > 0.0:
+            o.arrival_day = 0.0
+            d, k, qq, u, w, _ = self.stock_orders[-1]
+            self.stock_orders[-1] = (d, k, qq, u, w, 0.0)
+        return o
+
+    # ---------------------------------------------------------------------------------------- 4: tracking
+    def cons_waits(self, t_end_h: float) -> dict:
+        """Charges and screens that waited for a consumable (any of ``CONSUM`` short), as ``metal_waits`` counts
+        metal's; a wait for both is in both."""
+        day = t_end_h / H
+        cw = [(d, ks, w) for d, ks, w in self.stockouts if d < day and any(k in CONSUM for k in ks) and w > 1e-9]
+        return dict(cons_wait_days=round(sum(w for _, _, w in cw), 2), n_cons_waits=len(cw),
+                    cons_items_short=sorted({k for _, ks, _ in cw for k in ks if k in CONSUM}))
+
+    def _item_track(self, k: str, day: float, weeks=None) -> dict | None:
+        """One item as a run that ended on ``day`` saw it: its use, the orders placed by then and what they cost,
+        the stock on hand (arrived less used: negative while a charge took what hadn't come yet) and its value at
+        that day's price, and the charge-days waited with it short; with ``weeks``, the stock at each of those days
+        and every order. Only what happened by ``day`` counts, so a readout of a longer run is exactly the shorter
+        run's report (the loop steps by the hour, and every entry a later step makes is dated after it)."""
+        it = supply.ITEMS.get(k)
+        if it is None:
+            return None
+        orders = [o for o in self.stores.orders if o.item == k]
+        uses = self.use_log.get(k, [])
+        if not orders and not uses:
+            return None
+        arr = sorted((o.arrival_day, o.qty) for o in orders)
+        a_d, a_q = [a for a, _ in arr], list(np.cumsum([q for _, q in arr])) if arr else []
+        us = sorted(uses)
+        u_d, u_q = [d for d, _ in us], list(np.cumsum([q for _, q in us])) if us else []
+        placed = [o for o in orders if 0.0 <= o.placed_day <= day + 1e-9]
+        on = _cum_at(a_d, a_q, day) - _cum_at(u_d, u_q, day)
+        rec = dict(used=round(float(_cum_at(u_d, u_q, day)), 4), n_orders=len(placed),
+                   bought=round(float(sum(o.qty for o in placed)), 4),
+                   bought_usd=round(float(sum(o.cost for o in placed)), 2), on_hand=round(float(on), 4),
+                   left_usd=round(max(float(on), 0.0) * self.market.price(it, day), 2),
+                   wait_days=round(sum(w for d, ks, w in self.stockouts if d < day and k in ks and w > 1e-9), 2))
+        if weeks is not None:
+            rec["on_hand_weekly"] = [round(float(_cum_at(a_d, a_q, x) - _cum_at(u_d, u_q, x)), 3) for x in weeks]
+            rec["orders"] = [[round(o.placed_day, 3), round(o.qty, 4), round(o.cost, 2), round(o.arrival_day, 3)]
+                             for o in sorted(placed, key=lambda o: (o.placed_day, o.arrival_day))]
+        return rec
+
+    def cons_report(self, day: float, full: bool = False) -> dict:
+        """Round 6d's tracking: each consumable (``CONSUM``) as a run that ended on ``day`` saw it (``_item_track``),
+        and metal's money beside it (``METAL``: bought, and on the shelf). With ``full``, each consumable's stock at
+        every week's end and its orders, and its rule (``generous``: the planning rate, the reorder point and the
+        order-up-to level at t = 0, in units and days of the planning rate)."""
+        weeks = [min(7.0 * i, day) for i in range(1, int(math.ceil(day / 7.0 - 1e-9)) + 1)] if full else None
+        items = {}
+        for k in CONSUM:
+            r = self._item_track(k, day, weeks)
+            if r is None:
+                continue
+            if full:
+                lv = self._lev0.get(k)
+                r["rule"] = "generous" if k in self._genc else "reorder"
+                if lv is not None:
+                    d, s, S = lv
+                    r.update(rate_d=round(d, 5), reorder_point=round(s, 3), order_up_to=round(S, 3),
+                             lead99_d=round(s / d, 2) if d > 0 else None)
+            items[k] = r
+        metal = [self._item_track(k, day) for k in METAL]
+        metal = [m for m in metal if m is not None]
+        out = dict(day=round(day, 3), items=items,
+                   cons=dict(bought_usd=round(sum(r["bought_usd"] for r in items.values()), 2),
+                             left_usd=round(sum(r["left_usd"] for r in items.values()), 2)),
+                   metal=dict(bought_usd=round(sum(m["bought_usd"] for m in metal), 2),
+                              left_usd=round(sum(m["left_usd"] for m in metal), 2)))
+        if full:
+            out["weeks"] = len(weeks)
+        return out
 
     def metal_waits(self, t_end_h: float) -> dict:
         """Charges and screens that waited for metal (any metal item short), and for anything else."""
@@ -794,6 +994,11 @@ class Campaign6c(R6B.Campaign6b):
             r["mode"] = "generous"
             r["generous_rate_d"] = {k: round(v, 5) for k, v in sorted(self._gen.items())}
         r.update(self.metal_waits(t_end_h))
+        genc = getattr(self, "_genc", None)
+        r["cons_rule"] = "generous" if genc else "reorder"
+        if genc:
+            r["cons_rate_d"] = {k: round(v, 5) for k, v in sorted(genc.items())}
+        r.update(self.cons_waits(t_end_h))
         return r
 
 
@@ -824,7 +1029,9 @@ class Twin6c(R6B.Twin6b):
 
 def report6c(tw) -> dict:
     """What round 6c's switches did in one run: the used purchases (how, duds), the metal waits and the stock's
-    money, the noise's spread, and the plates bought early."""
+    money, the noise's spread, and the plates bought early; and round 6d's tracking of the consumables (each one's
+    use, stock at every week's end, orders, money and waits, with metal's money beside them: ``consumables``) and the
+    crucible pools' dates."""
     F = tw.fac4
     sch = F.sched
     used = sch.get("used", {})
@@ -834,13 +1041,29 @@ def report6c(tw) -> dict:
                          duds=sorted(k for k, v in used.items() if v.get("dud")),
                          usd_saved=round(sum(v.get("usd_saved", 0.0) for v in used.values()), 2),
                          days_bought={k: v.get("days_bought") for k, v in sorted(used.items())}))
-    st = {}
+    st, cons = {}, {}
     for k, c in tw.campaigns.items():
         w = c.metal_waits(tw.h) if hasattr(c, "metal_waits") else {}
         stock_usd = sum(u for t, u, cat, _ in c.cash if cat == "stock" and t <= tw.h)
         st[k] = dict(w, rule=getattr(c, "stock_rule", c.stock_mode), stock_usd=round(stock_usd, 2),
                      left_usd=c.stock_report(tw.h)["left_usd"])
+        if hasattr(c, "cons_report"):               # round 6d: each consumable tracked, metal's money beside it
+            cr = c.cons_report(tw.h / H, full=True)
+            st[k].update(c.cons_waits(tw.h), cons_rule="generous" if c._genc else "reorder",
+                         cons_usd=cr["cons"]["bought_usd"], cons_left_usd=cr["cons"]["left_usd"],
+                         metal_usd=cr["metal"]["bought_usd"], metal_left_usd=cr["metal"]["left_usd"])
+            cons[k] = cr
     out["stock"] = st
+    if cons:
+        out["consumables"] = dict(items=list(CONSUM), rule=dict(GEN=dict((kk, v) for kk, v in GEN.items()
+                                                                          if kk != "source"),
+                                                                CONS=CONS, peak=STOCK_PEAK_CONS),
+                                  campaigns=cons)
+    pools = {fam: dict(on_shelf_t0=bool(r.get("on_shelf_t0")), arrive_d=round(r["arrive_h"] / H, 2),
+                       lead_d=None if r.get("lead_h") is None else round(r["lead_h"] / H, 2))
+             for fam, r in getattr(F, "crucibles", {}).items()}
+    if pools:
+        out["crucible_pools"] = pools
     if tw.d4.get("noise"):
         out["hetero"] = dict(on=bool(tw.r6c.get("hetero")), scales={k: v.get("what") for k, v in HETERO.items()},
                              readings_with_floor={k: getattr(c, "_hrng_n", 0) for k, c in tw.campaigns.items()})
@@ -884,7 +1107,8 @@ def at_day(out: dict, day: float) -> dict:
 def readouts(tw, out: dict, oracle: dict | None = None) -> dict:
     """The run read at two, three, five and ten years (those within its horizon), each exactly as a run that ended
     that day reports it: each campaign's best new alloy and new alloys tested (what was known by then, ``at_day``),
-    its money and the lab's by category (``spend_as_of``) and its metal waits; and, for the decade question, the first
+    its money and the lab's by category (``spend_as_of``), its metal waits, and (round 6d) its consumables' waits, use,
+    orders and stock beside metal's money (``Campaign6c.cons_report``); and, for the decade question, the first
     day its best new alloy was within 5, 2 and 1 % of the oracle's best (on the curve's days, the measurement times,
     as round 6's targets are)."""
     if oracle is None:
@@ -909,5 +1133,14 @@ def readouts(tw, out: dict, oracle: dict | None = None) -> dict:
             row["campaigns"][k] = dict(best_new=known[k]["best_new"], n_new_alloys=known[k]["n_new_alloys"],
                                        spend={kk: round(v, 2) for kk, v in at["campaigns"][k].items()},
                                        metal_wait_days=w.get("metal_wait_days"), other_wait_days=w.get("other_wait_days"))
+            if hasattr(c, "cons_report"):           # round 6d: the consumables beside metal, as of that day
+                tr = c.cons_report(D)
+                row["campaigns"][k].update(
+                    cons_wait_days=c.cons_waits(D * H)["cons_wait_days"],
+                    metal_usd=tr["metal"]["bought_usd"], metal_left_usd=tr["metal"]["left_usd"],
+                    cons_usd=tr["cons"]["bought_usd"], cons_left_usd=tr["cons"]["left_usd"],
+                    consumables={it: {kk: v for kk, v in r.items() if kk in ("used", "bought_usd", "on_hand",
+                                                                            "left_usd", "wait_days")}
+                                 for it, r in tr["items"].items()})
         res["at"][str(D)] = row
     return res
