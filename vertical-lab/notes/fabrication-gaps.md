@@ -106,7 +106,7 @@ The record behind these, in the threads:
 - **No bench test of anything on a tray has run.** PR #410 proposed timing a dock and putting an accelerometer on a
   tray; both were "Still open" on 12-05 ([PR #410](https://github.com/vertical-cloud-lab/byu-vcl/pull/410#issuecomment-7442379674)). #407 found "No precedent:
   nobody runs instruments inside a VLM" ([comment](https://github.com/vertical-cloud-lab/byu-vcl/issues/407#issuecomment-7212034341)). The only other bench test
-  proposed anywhere is PR [#353](https://github.com/vertical-cloud-lab/byu-vcl/pull/353)'s, with spare graphite, for the crucible's nut torques.
+  the search found is PR [#353](https://github.com/vertical-cloud-lab/byu-vcl/pull/353)'s, with spare graphite, for the crucible's nut torques.
 - **The fingers.** "The 2F-85 can't load the cups as it is" ([11-04](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6622604608)); after
   Sterling's "needs it's own tool/end effector" ([11-13](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6867635611)) the arm got specimen
   fingers, caps over its own fingertips ([reply](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6867643108)). DAL PR #266 calls for "Stepped
