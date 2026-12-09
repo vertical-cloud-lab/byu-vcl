@@ -520,6 +520,16 @@ class Campaign6b(R6.Campaign6):
         return True
 
     # ---------------------------------------------------------------------------------------- the atomizer's routine
+    def _cold_read(self, r, did, cause, diag, t) -> bool:
+        """Whether the lab reads a failed run (ended at ``t``) as a cold melt and learns from it (round 6e, round6c's
+        ``cold``); round 6b never does, and draws nothing."""
+        return False
+
+    def _melt_tl(self, did, TL, t_pour) -> float:
+        """The liquidus a run poured at ``t_pour`` is melted by: the lot's (``believed_liquidus``); round 6e raises it
+        by what the lab has learned from cold melts by then."""
+        return TL
+
     def _do_powder(self, a, now_h):
         fon, non = bool(self.d4.get("failures")), bool(self.d4.get("noise"))
         if not (fon or non):
@@ -565,7 +575,7 @@ class Campaign6b(R6.Campaign6):
                                      tag=dict(tag, run=len(runs)))
                 usd += u
                 t = t_r
-                r = self.truth.atomize(comp, proc, TL, self.rng)
+                r = self.truth.atomize(comp, proc, self._melt_tl(did, TL, t - run_h), self.rng)
                 by_add = False
                 if p_add > 0 and not r["failed"] and self.rng.random() < p_add:
                     r = dict(r, failed=True, usable_frac=0.0)
@@ -591,7 +601,12 @@ class Campaign6b(R6.Campaign6):
                                                                     else "intrinsic")
                 r["cause"], r["diag"] = cause, diag
                 rec.update(cause=cause, diag=diag)
-                if diag == "transient" and att < FAIL["redo"]:
+                if not by_add and self._cold_read(r, did, cause, diag, t):
+                    # round 6e (round6c ``cold``): a freeze read as a cold melt is data: the lab raises the melt for
+                    # this alloy and alloys like it (``_melt_tl``), and pours the next cup hotter instead of stopping
+                    diag = r["diag"] = "cold"
+                    rec.update(diag="cold", T_melt_C=round(float(r.get("T_melt_C", 0.0)), 1))
+                if diag in ("transient", "cold") and att < FAIL["redo"]:
                     rec["then"] = "redo"
                     self.atom_ledger.append(rec)
                     t1 = self._materials(dict(one), t)
@@ -600,7 +615,8 @@ class Campaign6b(R6.Campaign6):
                     usd += u
                     t = t_r
                     continue
-                stopped = "read as caused by its inputs" if diag == "intrinsic" else "failed again after a redo"
+                stopped = {"intrinsic": "read as caused by its inputs",
+                           "cold": "froze again after a hotter redo"}.get(diag, "failed again after a redo")
                 rec["then"] = "stop"
                 self.atom_ledger.append(rec)
                 break

@@ -1,5 +1,6 @@
-"""Round 6c (twin/round6c.py): Sterling's answers to round 6's six decisions behind ``opts['r6c']``, and round 6d's
-fourth switch (``consum``: the consumables never run out, and are tracked). Short runs only."""
+"""Round 6c (twin/round6c.py): Sterling's answers to round 6's six decisions behind ``opts['r6c']``, round 6d's
+fourth switch (``consum``: the consumables never run out, and are tracked), and round 6e's (the consumables sized from
+the lab's own use; ``cold``: the lab learns from cold melts). Short runs only."""
 from __future__ import annotations
 
 import json
@@ -33,9 +34,10 @@ def _short(cfg, days):
 def test_switches_and_ids():
     assert B6.R6C_KEYS == R6C.R6C
     assert R6C.r6c_of(None) == {} and R6C.r6c_of({"r6c": True}) == {k: True for k in R6C.R6C}
-    assert R6C.r6c_of({"r6c": {"used": False}}) == dict(used=False, hetero=True, stock=True, consum=True)
-    assert R6C.r6c_of({"r6c": {"consum": False}}) == dict(used=True, hetero=True, stock=True, consum=False)
-    assert B6._r6c("no-consum") == {"consum": False}
+    assert R6C.r6c_of({"r6c": {"used": False}}) == dict(used=False, hetero=True, stock=True, consum=True, cold=True)
+    assert R6C.r6c_of({"r6c": {"consum": False}}) == dict(used=True, hetero=True, stock=True, consum=False, cold=True)
+    assert R6C.r6c_of({"r6c": {"cold": False}}) == dict(used=True, hetero=True, stock=True, consum=True, cold=False)
+    assert B6._r6c("no-consum") == {"consum": False} and B6._r6c("no-cold") == {"cold": False}
     assert B6._r6c("no-used,no-hetero") == {"used": False, "hetero": False}
     assert B6._r6c("true") is True and B6._r6c("off") is None and B6._r6c(dict(used=True)) is True
     with pytest.raises(ValueError):
@@ -47,6 +49,9 @@ def test_switches_and_ids():
     assert B6.run_id(c) == "r6c_vertical_parallel_fast_generous_s3_no6c-used_pre60_d730"
     assert B6.run_id(B6._cfg("conventional", "external", "bofn3", "generous", 0, days=B6.DECADE, r6c=True)) \
         == "r6c_conventional_external_bofn3_generous_s0_d3652"
+    # round 6e: round 6d's sizing of the consumables is an option for pilots, named in the id
+    assert B6.run_id(B6._cfg("vertical", "parallel", "fast", "generous", 0, r6c="no-cold", cons_rule="cap")) \
+        == "r6c_vertical_parallel_fast_generous_s0_no6c-cold_cons_rule-cap"
     # round 6b's and tier 1's ids and configs are untouched
     assert B6._cfg("vertical", "parallel", "fast", "reorder", 0)["days"] == 730
     assert B6.run_id(B6._cfg("vertical", "parallel", "fast", "reorder", 0)) == "r6b_vertical_parallel_fast_reorder_s0"
@@ -74,6 +79,12 @@ def test_grid():
     want = {(c["lab"], c["policy"], c["seed"]) for c in arms}
     assert {(c["lab"], c["policy"], c["seed"]) for c in ns} == want
     assert all(B6.run_id(c).endswith("_no6c-stock_d730") for c in ns)
+    # round 6e: the consumables' cost, the grid's arms with the consumables allowed to run out (round 5's rule)
+    nc = E["nocons"]
+    assert len(nc) == 2 * 3 * B6.N_SEEDS and B6.TIERS["nocons"] == 2
+    assert all(c["stock"] == "generous" and c["opts"]["r6c"] == dict(consum=False) for c in nc)
+    assert {(c["lab"], c["policy"], c["seed"]) for c in nc} == want
+    assert all(B6.run_id(c).endswith("_no6c-consum_d730") for c in nc)
     assert len(B6.by_id()) == sum(len(v) for v in E.values())
     # every group has a time, and the five-year arms are priced past two years
     tm = B6.timings()
@@ -222,13 +233,15 @@ def test_r6c_run_reports(prefix_runs):
     assert t1.h == 40 * H and all(c.horizon_h == R6C.DRAW_DAYS * H for c in t1.campaigns.values())
 
 
-def _t0_orders(r6c, pre=None, late=None):
+def _t0_orders(r6c, pre=None, late=None, cons_rule=None):
     """Each campaign's orders placed at t = 0 of a two-day run (item, why) -> arrival day, and its crucible pools."""
     from twin import bench2 as B2
     from twin import campaign as C
     kw = dict(hpc=dict(scale=1), r6c=r6c, pre0=pre)
     if late:
         kw["late"] = late
+    if cons_rule:
+        kw["cons_rule"] = cons_rule
     stock = "reorder" if (isinstance(r6c, str) and "no-stock" in r6c) else "generous"
     cfg = B6._cfg("conventional", "external", "fast", stock, 0, **kw)
     specs = {k: C.Spec(k, R6.REFERENCE_USD[k], B2.WIP[k], 0, 1.0, stock=stock) for k in ("flaime_al", "onr_cu")}
@@ -261,23 +274,57 @@ def test_pre0_moves_the_plates_and_nozzles():
 
 # ------------------------------------------------------------------------------------------------- round 6d: consum
 def test_consum_rates():
-    """Each consumable's planning rate is 1.5 times tier 1's busiest month, capped at the full rate; aluminium never
-    takes BN spray or nozzles, so it has no rule for them."""
+    """Round 6e (the grid's rule, ``use``): each consumable's planning rate is the lab's own use in its busiest year
+    (``CONS_USE``), a tenth of the full rate for one it could use but didn't. Round 6d's (``cap``): 1.5 times tier 1's
+    busiest month, capped at the full rate. Aluminum never takes BN spray or nozzles, so it has no rule for them."""
     for lab in ("vertical", "conventional"):
         for key in ("flaime_al", "onr_cu"):
             cap = R6C.full_rate_cons(lab, key)
             assert set(cap) <= set(R6C.CONSUM) and all(v > 0 for v in cap.values())
             assert "bn_spray" not in cap if key == "flaime_al" else {"bn_nozzle", "bn_spray"} <= set(cap)
             camp = R6C.Campaign6c.__new__(R6C.Campaign6c)
-            rates = camp._cons_rates(lab, key)
-            assert set(rates) == set(cap)
+            rates = camp._cons_rates(lab, key)                      # no rule given: round 6e's
+            assert set(rates) == set(cap) and set(R6C.CONS_USE[lab][key]) <= set(rates)
             for it, r in rates.items():
+                assert r == pytest.approx(R6C.CONS_USE[lab][key].get(it, cap[it] * R6C.GEN["floor_frac"]))
+                assert r < cap[it]                                  # below the atomizer's full rate, every one
+            camp._cons_rule = "cap"
+            rates6d = camp._cons_rates(lab, key)
+            assert set(rates6d) == set(cap)
+            for it, r in rates6d.items():
                 peak = R6C.STOCK_PEAK_CONS[lab][key].get(it, cap[it] * 30.0 * R6C.GEN["floor_frac"]) / 30.0
                 assert r == pytest.approx(R6C.GEN["mult"] * min(peak, cap[it]))
-    # the automated lab's copper plates: tier 1's inflated month (19 a day) is capped at the atomizer's cycle
+    # the automated lab's copper plates: tier 1's inflated month (19 a day) was capped at the atomizer's cycle; the
+    # lab's own busiest year is under half of that
     cu = R6C.full_rate_cons("vertical", "onr_cu")
     assert cu["cc_plate"] == pytest.approx(24.0 / R6C.R5.ATOM_RUN_H["onr_cu"], rel=1e-9)    # a plate a run
+    assert R6C.CONS_USE["vertical"]["onr_cu"]["cc_plate"] < 0.5 * R6C.GEN["mult"] * cu["cc_plate"]
     assert R6C.full_rate_cons("vertical", "flaime_al")["argon"] > R6C.GEN["builds_per_d"]   # the builds' argon
+
+
+def test_consum_sizing_levels():
+    """The opening order of each consumable brings it to the order-up-to level of its rule at t = 0 (the lab's own
+    rate times the lead's 99th percentile plus 30 days); round 6d's rule orders more of every one; an unknown rule
+    is refused."""
+    on, tw = _t0_orders(True)
+    cap, tw6d = _t0_orders(True, cons_rule="cap")
+    for k, c in tw.campaigns.items():
+        c6 = tw6d.campaigns[k]
+        assert c._cons_rule == "use" and c6._cons_rule == "cap"
+        for it, (d, s, S) in c._lev0.items():
+            assert s == pytest.approx(d * R6C.lead99_d(it, c.market, 0.0)) and S == pytest.approx(s + 30.0 * d)
+            assert d == pytest.approx(max(c._genc[it], c._rate(it, 0.0)))
+            q = sum(o.qty for o in c.stores.orders if o.item == it and o.placed_day == 0.0)
+            q6 = sum(o.qty for o in c6.stores.orders if o.item == it and o.placed_day == 0.0)
+            assert q == pytest.approx(max(S, 0.0), rel=1e-6) or q >= supply_moq(it)
+            assert q6 > q
+    with pytest.raises(ValueError):
+        _t0_orders(True, cons_rule="plenty")
+
+
+def supply_moq(it):
+    from twin import supply
+    return supply.ITEMS[it].moq
 
 
 def test_consum_opening_stock_and_pools():
@@ -312,6 +359,7 @@ def test_consum_tracked_and_never_waited(prefix_runs):
     for k, cr in cons.items():
         st = r["stock"][k]
         assert st["cons_rule"] == "generous" and st["cons_wait_days"] == 0.0 and st["n_cons_waits"] == 0
+        assert st["cons_sizing"] == "use"
         assert {"argon", "cc_plate", "crucible_coated"} <= set(cr["items"])
         for it, x in cr["items"].items():
             assert len(x["on_hand_weekly"]) == cr["weeks"] == 6 and x["wait_days"] == 0.0
@@ -326,3 +374,79 @@ def test_consum_tracked_and_never_waited(prefix_runs):
         b = t2.campaigns[k].cons_report(D)
         assert a == b
         assert t2.campaigns[k].cons_waits(D * H) == t1.campaigns[k].cons_waits(D * H)
+
+
+# ------------------------------------------------------------------------------------------------- round 6e: cold
+def test_cold_like_and_floor():
+    """Alloys like one that froze carry at least as much of every liquidus raiser, less 20 % of its range; the lab
+    then melts them a step above the melt that froze, raising it again at each freeze, never above the induction
+    module's limit; with ``cold`` off the liquidus is round 6d's."""
+    assert R6C.COLD["raisers"]["flaime_al"] == tuple(sorted(R6C.thermo.AL_PRIMARY))
+    for key, rs in R6C.COLD["raisers"].items():
+        assert set(rs) <= set(spaces.SPACES[key].bounds)
+    al = spaces.SPACES["flaime_al"]
+    ux = R6C.raisers_u("flaime_al", {"Zr": 0.8, "Sc": 0.12, "Mg": 4.0})
+    assert len(ux) == len(R6C.COLD["raisers"]["flaime_al"])
+    assert R6C.like(R6C.raisers_u("flaime_al", {"Zr": 0.9, "Sc": 0.2}), ux)              # more of each
+    assert R6C.like(R6C.raisers_u("flaime_al", {"Zr": 0.61, "Sc": 0.0}), ux)             # within 20 % of the range
+    assert not R6C.like(R6C.raisers_u("flaime_al", {"Zr": 0.55, "Sc": 0.12}), ux)        # Zr: 0.25 of its range less
+    assert R6C.like(R6C.raisers_u("flaime_al", {"Zr": 0.8, "Sc": 0.12, "Mg": 0.0}), ux)   # Mg lowers the liquidus
+    assert al.bounds["Zr"] == (0, 1.0)
+    assert R6C.p_cold(-50.0) == pytest.approx(0.55, abs=1e-3) and R6C.p_cold(70.0) == pytest.approx(0.275)
+
+    class _C(R6C.Campaign6c):
+        def __init__(self, on):
+            self.key, self._cold_on, self._cold = "flaime_al", on, []
+            self._cold_n = dict(reads=0, melts_raised=0, capped=0)
+            self.designs = {1: dict(composition={"Zr": 0.8, "Al": 99.2}, design={"superheat_K": 150.0}),
+                            2: dict(composition={"Zr": 0.7, "Al": 99.3}, design={"superheat_K": 150.0}),
+                            3: dict(composition={"Mg": 4.0, "Al": 96.0}, design={"superheat_K": 150.0})}
+
+    u = lambda c, d: R6C.raisers_u("flaime_al", c.designs[d]["composition"])
+    c = _C(True)
+    TL = 659.0                                                  # the open database's liquidus for Al-0.8Zr
+    assert c._melt_tl(1, TL, 100.0 * H) == TL                   # nothing learned yet
+    c._cold.append((10.0 * H, 1, 809.0, u(c, 1)))
+    step = R6C.COLD["step_K"]
+    assert c._melt_tl(1, TL, 9.0 * H) == TL                     # a pour before the freeze knows nothing of it
+    assert c._melt_tl(1, TL, 11.0 * H) == pytest.approx(809.0 + step - 150.0)      # the melt: 809 + step
+    assert c._melt_tl(2, TL, 11.0 * H) == pytest.approx(809.0 + step - 150.0)      # an alloy like it
+    assert c._melt_tl(3, TL, 11.0 * H) == TL                                       # not like it: no zirconium
+    assert c._melt_tl(1, 900.0, 11.0 * H) == 900.0               # already hotter than the floor: unchanged
+    c._cold.append((12.0 * H, 2, 809.0 + step, u(c, 2)))
+    assert c._melt_tl(1, TL, 13.0 * H) == pytest.approx(809.0 + 2 * step - 150.0)  # a second freeze, a second step
+    c._cold.append((13.0 * H, 1, 1290.0, u(c, 1)))
+    assert c._melt_tl(1, TL, 14.0 * H) == pytest.approx(R6C.COLD["t_max_C"] - 150.0)   # never above the limit
+    assert c._cold_n["capped"] >= 1 and c._cold_n["melts_raised"] >= 4
+    off = _C(False)
+    off._cold = list(c._cold)
+    assert off._melt_tl(1, TL, 14.0 * H) == TL
+
+
+@pytest.fixture(scope="module")
+def cold_runs():
+    """Seed 1's automated lab, 45 days at HPC scale 1, ``cold`` on and off: its aluminum's first freeze is on day 37."""
+    out = {}
+    for r6c in (True, "no-cold"):
+        cfg = B6._cfg("vertical", "parallel", "fast", "generous", 1, hpc=dict(scale=1), r6c=r6c)
+        out[r6c] = _short(cfg, 45)
+    return out
+
+
+def test_cold_learns_and_pours_hotter(cold_runs):
+    """With ``cold`` on, the lab reads a freeze and pours the lot's next cup at least a step hotter (a redo, where
+    round 6d stopped the lot); with it off nothing is read as a cold melt and the cold stream is never drawn."""
+    (o1, t1), (o0, t0) = cold_runs[True], cold_runs["no-cold"]
+    c1, c0 = t1.campaigns["flaime_al"], t0.campaigns["flaime_al"]
+    rep = o1["r6"]["r6c"]["cold"]["flaime_al"]
+    assert rep["on"] and rep["reads"] >= 1 and rep["redos"] >= 1 and rep["melts_raised"] >= 1
+    assert o1["r6"]["r6c"]["switches"]["cold"] and not o0["r6"]["r6c"]["switches"]["cold"]
+    assert "cold" not in o0["r6"]["r6c"] and not any(x.get("diag") == "cold" for x in c0.atom_ledger)
+    st0 = np.random.default_rng([1, 280, 6, 1]).bit_generator.state
+    assert c0._crng.bit_generator.state == st0 and c0._cold == []
+    red = [x for x in c1.atom_ledger if x.get("diag") == "cold" and x.get("then") == "redo"]
+    x = red[0]
+    runs = c1._lot_truth[x["lot"]]["runs"]
+    i = next(j for j, r in enumerate(runs) if r["failed"] and abs(r["T_melt_C"] - x["T_melt_C"]) < 0.06)
+    assert runs[i]["true_superheat_K"] < 70.0
+    assert runs[i + 1]["T_melt_C"] >= x["T_melt_C"] + R6C.COLD["step_K"] - 0.06

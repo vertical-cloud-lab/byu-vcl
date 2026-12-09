@@ -133,7 +133,11 @@ def _supply(v):
 # (Sterling, PR 427, 2026-12-09) adds a fourth switch, ``consum``: argon, the plates, the crucibles, the hBN nozzles and
 # the BN spray never run out either (``r6c=True`` turns it on with the rest; ``no-consum`` turns it off). With their
 # opening stock on the shelf at t = 0, ``pre0`` changes nothing, so the experiment ``pre60`` leaves the grid.
-R6C_KEYS = ("used", "hetero", "stock", "consum")  # twin.round6c.R6C (a test holds them equal)
+# Round 6e (Sterling, PR 427, 2026-12-09) sizes the consumables' stock from the lab's own use (``consum``'s rule; round
+# 6d's rule stays as ``cons_rule=cap``, run ids ending ``_cons_rule-cap``, for pilots only), adds ``nocons`` to tier 2
+# (the grid with the consumables allowed to run out, paired by seed) and a fifth switch, ``cold``: the lab learns from
+# cold melts (``no-cold`` turns it off).
+R6C_KEYS = ("used", "hetero", "stock", "consum", "cold")  # twin.round6c.R6C (a test holds them equal)
 DAYS6C = 1826                          # the grid's horizon from round 6c: five years (Sterling, PR 427, 2026-12-05)
 DECADE = 3652                          # the decade run's
 ARMS6C = (("vertical", "parallel", "generous"), ("conventional", "external", "generous"))
@@ -249,6 +253,12 @@ EXPERIMENTS = {
     # (standard 3) within round 6c
     "nostock": [_cfg(lab, plan, p, "reorder", s, days=SENS_DAYS, r6c="no-stock")
                 for s in _S for p in POLICIES for lab, plan, _ in ARMS6C],
+    # round 6e (Sterling, PR 427, 2026-12-09): the consumables' cost, as nostock prices metal's: the grid's settings
+    # with argon, the plates, the crucibles, the hBN nozzles and the BN spray on round 5's reorder rule (allowed to run
+    # out, as before round 6d; every other switch on, metal still never waited for), paired by seed with the grid's
+    # two-year readout
+    "nocons": [_cfg(lab, plan, p, "generous", s, days=SENS_DAYS, r6c="no-consum")
+               for s in _S for p in POLICIES for lab, plan, _ in ARMS6C],
     # comparison 2: round 4's three plans (parallel is "arms")
     "plans": [_cfg("vertical", pl, p, "generous", s, days=SENS_DAYS, r6c=True)
               for s in _S for p in POLICIES for pl in ("wait", "external")],
@@ -267,7 +277,7 @@ EXPERIMENTS = {
     f"hpc{HPC_SCALES[-1]}": _arms6c(_S, days=SENS_DAYS, hpc=dict(scale=HPC_SCALES[-1])),
 }
 # the order of work: the comparison first, then what it rests on, then the sensitivities, then the decade run
-TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "nostock": 2, "noused": 3, "crucibles_late": 3,
+TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "nostock": 2, "nocons": 2, "noused": 3, "crucibles_late": 3,
          "atom": 4, "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7,
          "decade_bofn3": 7}
 

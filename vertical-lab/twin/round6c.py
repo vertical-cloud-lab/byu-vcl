@@ -39,6 +39,23 @@ change the grid (twin/bench6.py); one is a sensitivity:
    is the pilot's fifth item short (automated copper), so it is in. With the opening plates and nozzles on the shelf at
    t = 0, buying them 60 days earlier (``pre0``) changes nothing: decision 6's sensitivity is moot and leaves the grid.
 
+**Round 6e** (Sterling's answers to round 6d's decisions, PR 427, 2026-12-09) changes what ``consum`` stocks to and
+adds a fifth switch:
+
+* **The consumables are sized from the lab's own use** (``CONS_USE``, ``consum``'s rule ``use``): each one's planning
+  rate is the most that lab's campaign used of it in any 52 weeks of round 6d's pilot (its larger seed), or the lab's
+  own recent rate when that is higher (round 5's ``_rate``: the last 60 days blended with the prior, or the last 30
+  days if higher), with no margin and no full-rate cap. The reorder point still covers the lead's 99th percentile and
+  the opening stock is still on the shelf at t = 0. Round 6d's rule (1.5 times tier 1's busiest month, capped at the
+  full rate) stays as ``opts['cons_rule'] = 'cap'``, so a pilot can price the change on the same draws.
+* **The lab learns from cold melts** (``cold``, ``COLD``): a failed atomizer run the lab reads as caused by its inputs
+  (round 6b's diagnosis) is checked for a freeze, the cold-melt term's share of its failure chance
+  (``physics.atomize``), drawn from a stream of its own. A freeze read as a cold melt is data: the lab melts that alloy,
+  and every alloy like it, at least 75 K hotter than the melt that froze, raising the floor again at each freeze it
+  reads, never above the induction module's 1,300 degC (``_melt_tl``: only freezes seen before each pour count); the
+  lot's next cup is poured hotter (a redo) instead of the lot stopping; the frozen run stays in the atomize node's
+  data. Alloys like it carry at least as much of each element that raises the liquidus, less 20 % of its range.
+
 ``T3`` stays (decision 4). **No stopping rule** (decision 5): each lab runs to the end of its horizon, five years for
 the grid and ten for the decade run (twin/bench6.py ``DAYS6C``, ``DECADE``). So that a run's first two years are the
 same whatever its length, every round 6c run draws its market and its breakdowns as if it ran ten years
@@ -64,7 +81,7 @@ from twin import round4 as R4
 from twin import round5 as R5
 from twin import round6 as R6
 from twin import round6b as R6B
-from twin import spaces, supply
+from twin import spaces, supply, thermo
 
 H, WEEK = 24.0, 168.0
 HERE = Path(__file__).resolve().parent
@@ -88,8 +105,16 @@ NOTES6D = dict(t="2026-12-09", pr=427, by="sgbaird",
                     "makes it moot; the decade's cheap arms on Actions and the automated networks' on BYU's "
                     "supercomputer; like6/tables6 for round 6c after the grid's waves")
 
-R6C = ("used", "hetero", "stock", "consum")
-DRAW_DAYS = 3652                 # every round 6c run draws ten years of market and breakdowns (prefix-identical runs)
+NOTES6E = dict(t="2026-12-09", pr=427, by="sgbaird", comment=7543220913,
+               text="Round 6e: the consumables (argon, the atomizer's plates, the crucibles, the hBN nozzles) still "
+                    "never run out and are still tracked, but each one's reorder point and order size are planned "
+                    "from the lab's own rate of use, not metal's cap; nocons in tier 2 (the grid with consumables "
+                    "allowed to run out, paired by seed, 16 seeds); the lab learns from cold melts: a melt that fails "
+                    "cold is data, the policy learns that the region fails, and the furnace setpoint may be raised "
+                    "for alloys like it, within the furnace's real limit")
+
+R6C = ("used", "hetero", "stock", "consum", "cold")
+DRAW_DAYS = 3652                # every round 6c run draws ten years of market and breakdowns (prefix-identical runs)
 READOUT_DAYS = (730, 1096, 1826, 3652)          # two, three, five and ten years
 WITHIN = (0.05, 0.02, 0.01)       # the decade run: within 5, 2 and 1 % of the oracle's best
 
@@ -645,6 +670,29 @@ CONS = dict(build_argon=1.0, crucibles_cm3=(225, 400),
                    "charged at t = 0)")
 
 
+# Round 6e (Sterling, PR 427, 2026-12-09: 'plan each one's reorder point and order size from the lab's own rate of
+# use, not from metal's cap'): the most each lab's campaign used of each consumable in any 52 weeks of round 6d's
+# pilot, a day, the larger of its two seeds (the heuristic on aluminum and the funnel on copper, five years, every
+# switch on, the queue rule bounding the bookings; out/twin6/checks/r6e/cons_use.py reads them from
+# checks/r6c/pilot_6d/pilot_rows.jsonl.xz). The automated lab's copper used 3.5-3.8 plates a day over five years and
+# 4.5 in its busiest year, against round 6d's planning rate of 10.7 (the atomizer on copper 24/7, times 1.5).
+CONS_USE = {
+    "vertical": {"flaime_al": {"argon": 2.0915, "cc_plate": 1.0143, "crucible_coated": 0.4226},
+                 "onr_cu": {"argon": 0.8144, "bn_nozzle": 4.5495, "bn_spray": 0.0152, "cc_plate": 4.5495,
+                            "crucible_coated": 0.7582}},
+    "conventional": {"flaime_al": {"argon": 0.0464, "cc_plate": 0.15, "crucible_coated": 0.0625},
+                     "onr_cu": {"argon": 0.0477, "bn_nozzle": 0.2665, "bn_spray": 0.0009, "cc_plate": 0.2665,
+                                "crucible_coated": 0.0444}}}
+CONS_RULES = ("use", "cap")       # round 6e's (the grid's) and round 6d's; opts['cons_rule'], 'use' unless given
+CONS_USE_SRC = ("round 6e: each consumable's planning rate is the lab's own rate of use, the most its campaign used in "
+                "any 52 weeks of round 6d's pilot (the larger seed), or its own recent rate when higher (round 5's "
+                "estimate: the last 60 days blended with round 2's standing stock, or the last 30 days if higher); "
+                "no margin and no full-rate cap; the reorder point covers the lead's 99th percentile drawn whole "
+                "(lead99_d), an order brings the position up to 30 more days of that rate, and the opening stock, the "
+                "crucibles in rotation with it, is on the shelf at t = 0. An item a campaign could use but didn't in "
+                "the pilot plans at a tenth of its full rate (GEN['floor_frac'])")
+
+
 def full_rate_cons(lab: str, key: str) -> dict:
     """The most of each consumable (``CONSUM``) a campaign could use a day: the atomizer at its full cycle, a run taking
     the larger crucible's consumables, and (aluminium) an argon cylinder a build at 4 builds a day."""
@@ -675,6 +723,52 @@ PRE0 = dict(days=60.0, items=("cc_plate", "bn_nozzle"),
             source="Sterling on PR 427 (2026-12-05): 'what allowing the long-lead items (plates, hBN nozzles) 60 days "
                    "before t = 0 would change, as a sensitivity'; their opening orders are placed 60 days early "
                    "(paid at t = 0) and arrive 60 days sooner, on the shelf at t = 0 if that is earlier")
+
+
+# ------------------------------------------------------------------------------------------------- 7: cold melts
+# Round 6e (Sterling, PR 427, 2026-12-09: 'a melt that fails cold is data, the way a real lab would treat it. The
+# policy learns that the region fails, and the furnace setpoint may be raised for alloys like it, within the furnace's
+# real limit'). The lab sets a melt at the liquidus it believes (its best simulation: Thermo-Calc's if run, else the
+# open database's) plus the design's superheat. A run that freezes on the plate says that alloy melted too cold; from
+# then on the lab melts it, and every alloy like it, at least a step hotter than the melt that froze. Each freeze it
+# reads raises that floor again; the induction module's real limit caps it.
+COLD = dict(t_max_C=1300.0, like_frac=0.2, step_K=75.0,
+            raisers={"flaime_al": tuple(sorted(thermo.AL_PRIMARY)), "onr_cu": ("Cr", "Fe", "Nb", "Ni", "Ti")},
+            src_limit="the AMAZEMET rePOWDER induction module melts to about 1,300 degC under argon (DAL's Edison "
+                      "assessment, edison-trajectories/ultrasonic-atomization-temperature-assessment.md at 535d3dd: "
+                      "Ukabhai et al. 2025); physics.atomize already wears copper's crucible and plate above it",
+            src_read="a failed run the lab reads as caused by its inputs (round 6b's 80 %-accurate diagnosis) froze "
+                     "with the chance the cold-melt term (physics.atomize: 0.55 / (1 + exp((superheat - 70) / 14)))"
+                     " makes of its failure chance less round 6b's chance failure (P_CHANCE), drawn from its own "
+                     "stream; a run read as transient is redone as before, at the same temperature",
+            src_like="alloys like it: at least as much of every element that raises the liquidus as the alloy that "
+                     "froze, less like_frac of that element's range: aluminum's primary-phase formers "
+                     "(thermo.AL_PRIMARY: Al3Zr, Al3Sc, Al3Ti, Al13Cr2, Al6Mn, Al13Fe4, Al3Er), copper's Ni (one "
+                     "solid solution to Ni's 1,455 degC) and its peritectic or high-melting additions Fe, Cr, Nb and "
+                     "Ti (Al, Mn and Si lower copper's liquidus); the liquidus rises with each, so an alloy with more "
+                     "of all of them melts no lower; like_frac (20 %) is assumed",
+            src_floor="the floor is the melt that froze plus step_K (75 K, assumed: about half the 150 K superheat "
+                      "the lab designs to; a freeze is likely below about 70 K of true superheat, physics.atomize), "
+                      "and it only rises, so a second freeze raises it another step; a redo after a freeze pours the "
+                      "lot's next cup at it")
+
+
+def p_cold(superheat_K: float) -> float:
+    """The cold-melt term of ``physics.atomize``'s failure chance (the superheat it was given)."""
+    return 0.55 / (1 + math.exp((superheat_K - 70.0) / 14.0))
+
+
+def raisers_u(key: str, comp: dict) -> tuple:
+    """A composition's contents of the elements that raise its liquidus (``COLD['raisers']``), each as a share of
+    its range in the campaign's space."""
+    sp = spaces.SPACES[key]
+    return tuple(float(comp.get(e, 0.0)) / sp.bounds[e][1] for e in COLD["raisers"][key] if e in sp.bounds)
+
+
+def like(u_y: tuple, u_x: tuple) -> bool:
+    """Whether an alloy (``u_y``) is like one that froze (``u_x``): at least as much of every liquidus raiser, less
+    ``COLD['like_frac']`` of its range."""
+    return all(a >= b - COLD["like_frac"] - 1e-12 for a, b in zip(u_y, u_x))
 
 
 # ------------------------------------------------------------------------------------------------- facility
@@ -726,6 +820,14 @@ class Campaign6c(R6B.Campaign6b):
         self._edge_part = {}
         self._atom_edge = 0.0
         self._genc, self._lev0 = {}, {}             # round 6d: the consumables' planning rates, their t = 0 levels
+        self._cons_rule = str((getattr(facility, "opts", None) or {}).get("cons_rule", "use"))
+        if self._cons_rule not in CONS_RULES:
+            raise ValueError(f"cons_rule: {self._cons_rule!r} (give one of {CONS_RULES})")
+        # round 6e: what the lab has learned from cold melts (``cold``): each freeze read as one, and its own stream
+        self._cold_on = bool(self.r6c.get("cold"))
+        self._cold = []                             # (day, design id, melt degC, the raisers' contents)
+        self._cold_n = dict(reads=0, melts_raised=0, capped=0)
+        self._crng = np.random.default_rng([int(spec.seed), 280, 6, 1 if spec.key == "flaime_al" else 2])
         if self.r6c.get("consum"):
             if spec.stock not in ("generous", "reorder"):
                 raise ValueError("the consumables' stock rule ('consum') needs a reorder rule ('generous' or "
@@ -769,9 +871,15 @@ class Campaign6c(R6B.Campaign6b):
         return out
 
     def _cons_rates(self, lab, key) -> dict:
-        """Round 6d: each consumable's planning rate a day, as ``_gen_rates`` for metal: 1.5 times tier 1's busiest
-        month, capped at the full rate (``CONS``); none for what the campaign never uses (aluminium's BN spray)."""
+        """Each consumable's planning rate a day; none for what the campaign never uses (aluminum's BN spray). Round
+        6e (``cons_rule`` 'use', the grid's): the lab's own rate of use, the most it used in a year (``CONS_USE``).
+        Round 6d ('cap'): as ``_gen_rates`` for metal, 1.5 times tier 1's busiest month, capped at the full rate
+        (``CONS``)."""
         cap = full_rate_cons(lab, key)
+        if getattr(self, "_cons_rule", "use") == "use":
+            use = CONS_USE.get(lab, {}).get(key, {})
+            return {it: float(use.get(it, c * GEN["floor_frac"])) for it, c in sorted(cap.items())
+                    if it in supply.ITEMS and c}
         peak = STOCK_PEAK_CONS.get(lab, {}).get(key, {})
         out = {}
         for it in sorted(set(cap) | set(peak)):
@@ -785,7 +893,8 @@ class Campaign6c(R6B.Campaign6b):
     def _levels(self, key, day):
         genc = getattr(self, "_genc", None)
         if genc and key in genc:                    # round 6d: a consumable, stocked as metal is
-            d = max(genc[key], GEN["mult"] * self._rate(key, day))
+            r = self._rate(key, day)               # round 6e: the lab's own rate, no margin; round 6d: 1.5 times
+            d = max(genc[key], r if self._cons_rule == "use" else GEN["mult"] * r)
             s = d * lead99_d(key, self.market, day)
             S = s + d * GEN["cover_d"]
             if day == 0.0 and key not in self._lev0:
@@ -872,6 +981,8 @@ class Campaign6c(R6B.Campaign6b):
             if full:
                 lv = self._lev0.get(k)
                 r["rule"] = "generous" if k in self._genc else "reorder"
+                if k in self._genc:
+                    r["sizing"] = self._cons_rule
                 if lv is not None:
                     d, s, S = lv
                     r.update(rate_d=round(d, 5), reorder_point=round(s, 3), order_up_to=round(S, 3),
@@ -897,6 +1008,59 @@ class Campaign6c(R6B.Campaign6b):
                     metal_items_short=sorted({k for _, ks, _ in mw for k in ks if k in METAL}),
                     other_wait_days=round(sum(w for _, _, w in ow), 2), n_other_waits=len(ow),
                     other_items_short=sorted({k for _, ks, _ in ow for k in ks}))
+
+    # ---------------------------------------------------------------------------------------- 5: cold melts
+    def _cold_floor(self, did, t_h):
+        """The lowest melt the lab allows for design ``did`` at ``t_h``: a step (``COLD['step_K']``) above the hottest
+        melt of an alloy like it (``like``) that it had seen freeze by then, or None."""
+        u = raisers_u(self.key, self.designs[did]["composition"])
+        fl = [T for th, _, T, ux in self._cold if th <= t_h + 1e-9 and like(u, ux)]
+        return max(fl) + COLD["step_K"] if fl else None
+
+    def _melt_tl(self, did, TL, t_pour) -> float:
+        """Round 6e (``cold``): the liquidus a run poured at ``t_pour`` is melted by, raised so that the melt (this plus
+        the design's superheat) is at least what the lab had learned from cold melts by then (``_cold_floor``), never
+        above the induction module's limit (``COLD['t_max_C']``)."""
+        if not getattr(self, "_cold_on", False) or not self._cold:
+            return TL
+        f = self._cold_floor(did, t_pour)
+        if f is None:
+            return TL
+        sh = float((self.designs[did].get("design") or {}).get("superheat_K", 0.0))
+        if f > COLD["t_max_C"]:
+            self._cold_n["capped"] += 1
+        T = min(f, COLD["t_max_C"])
+        if T - sh > TL:
+            self._cold_n["melts_raised"] += 1
+            return T - sh
+        return TL
+
+    def _cold_read(self, r, did, cause, diag, t) -> bool:
+        """Round 6e (``cold``): whether a failed run the lab read as caused by its inputs froze, and if so, what it
+        learns (``COLD``). Draws only from its own stream, and only for such runs."""
+        if not getattr(self, "_cold_on", False) or not r.get("failed") or cause != "intrinsic" or diag != "intrinsic":
+            return False
+        sh = float(r.get("true_superheat_K", 1e9))
+        if self.key == "flaime_al":                 # truth_al gives physics.atomize the superheat floored at -50 K
+            sh = max(sh, -50.0)
+        p_in = max(float(r.get("p_fail", R6B.P_CHANCE)) - R6B.P_CHANCE, 1e-12)
+        if not self._crng.random() < min(p_cold(sh) / p_in, 1.0):
+            return False                            # caused by its inputs, but not a freeze: flooding or wear
+        T = float(r["T_melt_C"])
+        self._cold.append((float(t), did, T, raisers_u(self.key, self.designs[did]["composition"])))
+        self._cold_n["reads"] += 1
+        return True
+
+    def cold_report(self) -> dict:
+        """What the lab learned from cold melts: each freeze it read (day, design, the temperature that froze), the
+        melts it raised and those the furnace's limit capped, and the lots poured hotter after a freeze."""
+        led = getattr(self, "atom_ledger", [])
+        return dict(on=bool(getattr(self, "_cold_on", False)), reads=self._cold_n["reads"],
+                    melts_raised=self._cold_n["melts_raised"], capped=self._cold_n["capped"],
+                    redos=sum(1 for x in led if x.get("diag") == "cold" and x.get("then") == "redo"),
+                    stops=sum(1 for x in led if x.get("diag") == "cold" and x.get("then") == "stop"),
+                    t_max_C=COLD["t_max_C"], like_frac=COLD["like_frac"], raisers=list(COLD["raisers"][self.key]),
+                    freezes=[[round(th / H, 3), i, round(T, 1)] for th, i, T, _ in self._cold[:400]])
 
     # ---------------------------------------------------------------------------------------- 2: heteroscedastic
     def _hetero(self) -> bool:
@@ -997,6 +1161,7 @@ class Campaign6c(R6B.Campaign6b):
         genc = getattr(self, "_genc", None)
         r["cons_rule"] = "generous" if genc else "reorder"
         if genc:
+            r["cons_sizing"] = self._cons_rule     # round 6e: 'use' (the lab's own use) or round 6d's 'cap'
             r["cons_rate_d"] = {k: round(v, 5) for k, v in sorted(genc.items())}
         r.update(self.cons_waits(t_end_h))
         return r
@@ -1036,6 +1201,7 @@ def report6c(tw) -> dict:
     sch = F.sched
     used = sch.get("used", {})
     out = dict(switches=tw.r6c, note=NOTES6C["t"], draw_days=DRAW_DAYS,
+               cons_rule=(getattr(tw, "opts", None) or {}).get("cons_rule", "use"),
                used=dict(rule=dict(TRADE, p_dud=P_DUD, kind=KIND, recovery=RECOVERY, bind=BIND),
                          bought=sorted(used), collected=sorted(k for k, v in used.items() if v.get("how") == "pickup"),
                          duds=sorted(k for k, v in used.items() if v.get("dud")),
@@ -1050,6 +1216,7 @@ def report6c(tw) -> dict:
         if hasattr(c, "cons_report"):               # round 6d: each consumable tracked, metal's money beside it
             cr = c.cons_report(tw.h / H, full=True)
             st[k].update(c.cons_waits(tw.h), cons_rule="generous" if c._genc else "reorder",
+                         cons_sizing=c._cons_rule if c._genc else None,
                          cons_usd=cr["cons"]["bought_usd"], cons_left_usd=cr["cons"]["left_usd"],
                          metal_usd=cr["metal"]["bought_usd"], metal_left_usd=cr["metal"]["left_usd"])
             cons[k] = cr
@@ -1057,8 +1224,10 @@ def report6c(tw) -> dict:
     if cons:
         out["consumables"] = dict(items=list(CONSUM), rule=dict(GEN=dict((kk, v) for kk, v in GEN.items()
                                                                           if kk != "source"),
-                                                                CONS=CONS, peak=STOCK_PEAK_CONS),
+                                                                CONS=CONS, peak=STOCK_PEAK_CONS, use=CONS_USE),
                                   campaigns=cons)
+    if tw.r6c.get("cold"):                          # round 6e: what each campaign learned from cold melts
+        out["cold"] = {k: c.cold_report() for k, c in tw.campaigns.items() if hasattr(c, "cold_report")}
     pools = {fam: dict(on_shelf_t0=bool(r.get("on_shelf_t0")), arrive_d=round(r["arrive_h"] / H, 2),
                        lead_d=None if r.get("lead_h") is None else round(r["lead_h"] / H, 2))
              for fam, r in getattr(F, "crucibles", {}).items()}
@@ -1133,6 +1302,8 @@ def readouts(tw, out: dict, oracle: dict | None = None) -> dict:
             row["campaigns"][k] = dict(best_new=known[k]["best_new"], n_new_alloys=known[k]["n_new_alloys"],
                                        spend={kk: round(v, 2) for kk, v in at["campaigns"][k].items()},
                                        metal_wait_days=w.get("metal_wait_days"), other_wait_days=w.get("other_wait_days"))
+            if getattr(c, "_cold_on", False):        # round 6e: the freezes read by then
+                row["campaigns"][k]["cold_reads"] = sum(1 for th, _, _, _ in c._cold if th < D * H)
             if hasattr(c, "cons_report"):           # round 6d: the consumables beside metal, as of that day
                 tr = c.cons_report(D)
                 row["campaigns"][k].update(
