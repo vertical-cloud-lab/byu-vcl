@@ -1,0 +1,942 @@
+{
+ "what": "What each lab holds of the consumables at t = 0 under round 6e's sizing and round 6d's, for every policy of the grid.",
+ "made_by": "python out/twin6/checks/r6e/holdings.py",
+ "opening": {
+  "vertical/fast/use": {
+   "flaime_al": {
+    "argon": {
+     "policy": "heuristic",
+     "rate_d": 3.0108,
+     "lead99_d": 42.9,
+     "reorder_point": 129.171,
+     "order_up_to": 219.495,
+     "units": 216.495,
+     "usd": 19484.57
+    },
+    "cc_plate": {
+     "policy": "heuristic",
+     "rate_d": 1.3857,
+     "lead99_d": 228.24,
+     "reorder_point": 316.277,
+     "order_up_to": 357.848,
+     "units": 353.848,
+     "usd": 123846.76
+    },
+    "crucible_coated": {
+     "policy": "heuristic",
+     "rate_d": 0.5774,
+     "lead99_d": 95.82,
+     "reorder_point": 55.326,
+     "order_up_to": 72.648,
+     "units": 70.648,
+     "usd": 14129.61
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "tiered",
+     "rate_d": 0.8144,
+     "lead99_d": 42.9,
+     "reorder_point": 34.94,
+     "order_up_to": 59.372,
+     "units": 57.372,
+     "usd": 5163.47
+    },
+    "bn_nozzle": {
+     "policy": "tiered",
+     "rate_d": 4.5495,
+     "lead99_d": 198.37,
+     "reorder_point": 902.497,
+     "order_up_to": 1038.982,
+     "units": 1036.982,
+     "usd": 124437.83
+    },
+    "bn_spray": {
+     "policy": "tiered",
+     "rate_d": 0.06667,
+     "lead99_d": 45.89,
+     "reorder_point": 3.059,
+     "order_up_to": 5.059,
+     "units": 4.059,
+     "usd": 260.14
+    },
+    "cc_plate": {
+     "policy": "tiered",
+     "rate_d": 4.5495,
+     "lead99_d": 228.24,
+     "reorder_point": 1038.393,
+     "order_up_to": 1174.878,
+     "units": 1172.878,
+     "usd": 410507.42
+    },
+    "crucible_coated": {
+     "policy": "tiered",
+     "rate_d": 0.7582,
+     "lead99_d": 95.82,
+     "reorder_point": 72.65,
+     "order_up_to": 95.396,
+     "units": 94.396,
+     "usd": 18879.23
+    }
+   }
+  },
+  "vertical/fast/cap": {
+   "flaime_al": {
+    "argon": {
+     "policy": "heuristic",
+     "rate_d": 6.56843,
+     "lead99_d": 42.9,
+     "reorder_point": 281.803,
+     "order_up_to": 478.856,
+     "units": 475.856,
+     "usd": 42827.02
+    },
+    "cc_plate": {
+     "policy": "heuristic",
+     "rate_d": 3.25939,
+     "lead99_d": 228.24,
+     "reorder_point": 743.935,
+     "order_up_to": 841.717,
+     "units": 837.717,
+     "usd": 293200.89
+    },
+    "crucible_coated": {
+     "policy": "heuristic",
+     "rate_d": 1.69643,
+     "lead99_d": 95.82,
+     "reorder_point": 162.551,
+     "order_up_to": 213.444,
+     "units": 211.444,
+     "usd": 42288.71
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "tiered",
+     "rate_d": 2.21248,
+     "lead99_d": 42.9,
+     "reorder_point": 94.921,
+     "order_up_to": 161.295,
+     "units": 159.295,
+     "usd": 14336.58
+    },
+    "bn_nozzle": {
+     "policy": "tiered",
+     "rate_d": 10.72386,
+     "lead99_d": 198.37,
+     "reorder_point": 2127.322,
+     "order_up_to": 2449.038,
+     "units": 2447.038,
+     "usd": 293644.52
+    },
+    "bn_spray": {
+     "policy": "tiered",
+     "rate_d": 0.1,
+     "lead99_d": 45.89,
+     "reorder_point": 4.589,
+     "order_up_to": 7.589,
+     "units": 6.589,
+     "usd": 394.21
+    },
+    "cc_plate": {
+     "policy": "tiered",
+     "rate_d": 10.72386,
+     "lead99_d": 228.24,
+     "reorder_point": 2447.65,
+     "order_up_to": 2769.366,
+     "units": 2767.366,
+     "usd": 968578.17
+    },
+    "crucible_coated": {
+     "policy": "tiered",
+     "rate_d": 2.78026,
+     "lead99_d": 95.82,
+     "reorder_point": 266.402,
+     "order_up_to": 349.81,
+     "units": 348.81,
+     "usd": 69762.04
+    }
+   }
+  },
+  "vertical/bofn3/use": {
+   "flaime_al": {
+    "argon": {
+     "policy": "bofn3",
+     "rate_d": 1.1088,
+     "lead99_d": 42.9,
+     "reorder_point": 47.57,
+     "order_up_to": 80.834,
+     "units": 77.834,
+     "usd": 7005.1
+    },
+    "cc_plate": {
+     "policy": "bofn3",
+     "rate_d": 1.4615,
+     "lead99_d": 228.24,
+     "reorder_point": 333.578,
+     "order_up_to": 377.423,
+     "units": 373.423,
+     "usd": 130697.95
+    },
+    "crucible_coated": {
+     "policy": "bofn3",
+     "rate_d": 0.609,
+     "lead99_d": 95.82,
+     "reorder_point": 58.354,
+     "order_up_to": 76.624,
+     "units": 74.624,
+     "usd": 14924.78
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "bofn3",
+     "rate_d": 1.47498,
+     "lead99_d": 42.9,
+     "reorder_point": 63.281,
+     "order_up_to": 107.53,
+     "units": 105.53,
+     "usd": 9497.72
+    },
+    "bn_nozzle": {
+     "policy": "bofn3",
+     "rate_d": 7.1492,
+     "lead99_d": 198.37,
+     "reorder_point": 1418.207,
+     "order_up_to": 1632.683,
+     "units": 1630.682,
+     "usd": 195681.91
+    },
+    "bn_spray": {
+     "policy": "bofn3",
+     "rate_d": 0.06667,
+     "lead99_d": 45.89,
+     "reorder_point": 3.059,
+     "order_up_to": 5.059,
+     "units": 4.059,
+     "usd": 260.14
+    },
+    "cc_plate": {
+     "policy": "bofn3",
+     "rate_d": 7.1492,
+     "lead99_d": 228.24,
+     "reorder_point": 1631.758,
+     "order_up_to": 1846.234,
+     "units": 1844.234,
+     "usd": 645481.8
+    },
+    "crucible_coated": {
+     "policy": "bofn3",
+     "rate_d": 1.6511,
+     "lead99_d": 95.82,
+     "reorder_point": 158.207,
+     "order_up_to": 207.74,
+     "units": 206.74,
+     "usd": 41348.03
+    }
+   }
+  },
+  "vertical/bofn3/cap": {
+   "flaime_al": {
+    "argon": {
+     "policy": "bofn3",
+     "rate_d": 6.56843,
+     "lead99_d": 42.9,
+     "reorder_point": 281.803,
+     "order_up_to": 478.856,
+     "units": 475.856,
+     "usd": 42827.02
+    },
+    "cc_plate": {
+     "policy": "bofn3",
+     "rate_d": 3.25939,
+     "lead99_d": 228.24,
+     "reorder_point": 743.935,
+     "order_up_to": 841.717,
+     "units": 837.717,
+     "usd": 293200.89
+    },
+    "crucible_coated": {
+     "policy": "bofn3",
+     "rate_d": 1.69643,
+     "lead99_d": 95.82,
+     "reorder_point": 162.551,
+     "order_up_to": 213.444,
+     "units": 211.444,
+     "usd": 42288.71
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "bofn3",
+     "rate_d": 2.21248,
+     "lead99_d": 42.9,
+     "reorder_point": 94.921,
+     "order_up_to": 161.295,
+     "units": 159.295,
+     "usd": 14336.58
+    },
+    "bn_nozzle": {
+     "policy": "bofn3",
+     "rate_d": 10.72386,
+     "lead99_d": 198.37,
+     "reorder_point": 2127.322,
+     "order_up_to": 2449.038,
+     "units": 2447.038,
+     "usd": 293644.52
+    },
+    "bn_spray": {
+     "policy": "bofn3",
+     "rate_d": 0.1,
+     "lead99_d": 45.89,
+     "reorder_point": 4.589,
+     "order_up_to": 7.589,
+     "units": 6.589,
+     "usd": 394.21
+    },
+    "cc_plate": {
+     "policy": "bofn3",
+     "rate_d": 10.72386,
+     "lead99_d": 228.24,
+     "reorder_point": 2447.65,
+     "order_up_to": 2769.366,
+     "units": 2767.366,
+     "usd": 968578.17
+    },
+    "crucible_coated": {
+     "policy": "bofn3",
+     "rate_d": 2.78026,
+     "lead99_d": 95.82,
+     "reorder_point": 266.402,
+     "order_up_to": 349.81,
+     "units": 348.81,
+     "usd": 69762.04
+    }
+   }
+  },
+  "vertical/pkgfn3/use": {
+   "flaime_al": {
+    "argon": {
+     "policy": "pkgfn3",
+     "rate_d": 1.1764,
+     "lead99_d": 42.9,
+     "reorder_point": 50.471,
+     "order_up_to": 85.763,
+     "units": 82.763,
+     "usd": 7448.64
+    },
+    "cc_plate": {
+     "policy": "pkgfn3",
+     "rate_d": 1.2308,
+     "lead99_d": 228.24,
+     "reorder_point": 280.922,
+     "order_up_to": 317.846,
+     "units": 313.846,
+     "usd": 109846.09
+    },
+    "crucible_coated": {
+     "policy": "pkgfn3",
+     "rate_d": 0.5128,
+     "lead99_d": 95.82,
+     "reorder_point": 49.136,
+     "order_up_to": 64.52,
+     "units": 62.52,
+     "usd": 12504.02
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "pkgfn3",
+     "rate_d": 1.4031,
+     "lead99_d": 42.9,
+     "reorder_point": 60.197,
+     "order_up_to": 102.29,
+     "units": 100.29,
+     "usd": 9026.07
+    },
+    "bn_nozzle": {
+     "policy": "pkgfn3",
+     "rate_d": 7.1492,
+     "lead99_d": 198.37,
+     "reorder_point": 1418.207,
+     "order_up_to": 1632.683,
+     "units": 1630.682,
+     "usd": 195681.91
+    },
+    "bn_spray": {
+     "policy": "pkgfn3",
+     "rate_d": 0.06667,
+     "lead99_d": 45.89,
+     "reorder_point": 3.059,
+     "order_up_to": 5.059,
+     "units": 4.059,
+     "usd": 260.14
+    },
+    "cc_plate": {
+     "policy": "pkgfn3",
+     "rate_d": 7.1492,
+     "lead99_d": 228.24,
+     "reorder_point": 1631.758,
+     "order_up_to": 1846.234,
+     "units": 1844.234,
+     "usd": 645481.8
+    },
+    "crucible_coated": {
+     "policy": "pkgfn3",
+     "rate_d": 1.3063,
+     "lead99_d": 95.82,
+     "reorder_point": 125.169,
+     "order_up_to": 164.358,
+     "units": 163.358,
+     "usd": 32671.54
+    }
+   }
+  },
+  "vertical/pkgfn3/cap": {
+   "flaime_al": {
+    "argon": {
+     "policy": "pkgfn3",
+     "rate_d": 6.56843,
+     "lead99_d": 42.9,
+     "reorder_point": 281.803,
+     "order_up_to": 478.856,
+     "units": 475.856,
+     "usd": 42827.02
+    },
+    "cc_plate": {
+     "policy": "pkgfn3",
+     "rate_d": 3.25939,
+     "lead99_d": 228.24,
+     "reorder_point": 743.935,
+     "order_up_to": 841.717,
+     "units": 837.717,
+     "usd": 293200.89
+    },
+    "crucible_coated": {
+     "policy": "pkgfn3",
+     "rate_d": 1.69643,
+     "lead99_d": 95.82,
+     "reorder_point": 162.551,
+     "order_up_to": 213.444,
+     "units": 211.444,
+     "usd": 42288.71
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "pkgfn3",
+     "rate_d": 2.21248,
+     "lead99_d": 42.9,
+     "reorder_point": 94.921,
+     "order_up_to": 161.295,
+     "units": 159.295,
+     "usd": 14336.58
+    },
+    "bn_nozzle": {
+     "policy": "pkgfn3",
+     "rate_d": 10.72386,
+     "lead99_d": 198.37,
+     "reorder_point": 2127.322,
+     "order_up_to": 2449.038,
+     "units": 2447.038,
+     "usd": 293644.52
+    },
+    "bn_spray": {
+     "policy": "pkgfn3",
+     "rate_d": 0.1,
+     "lead99_d": 45.89,
+     "reorder_point": 4.589,
+     "order_up_to": 7.589,
+     "units": 6.589,
+     "usd": 394.21
+    },
+    "cc_plate": {
+     "policy": "pkgfn3",
+     "rate_d": 10.72386,
+     "lead99_d": 228.24,
+     "reorder_point": 2447.65,
+     "order_up_to": 2769.366,
+     "units": 2767.366,
+     "usd": 968578.17
+    },
+    "crucible_coated": {
+     "policy": "pkgfn3",
+     "rate_d": 2.78026,
+     "lead99_d": 95.82,
+     "reorder_point": 266.402,
+     "order_up_to": 349.81,
+     "units": 348.81,
+     "usd": 69762.04
+    }
+   }
+  },
+  "conventional/fast/use": {
+   "flaime_al": {
+    "argon": {
+     "policy": "heuristic",
+     "rate_d": 0.23333,
+     "lead99_d": 42.9,
+     "reorder_point": 10.011,
+     "order_up_to": 17.011,
+     "units": 14.011,
+     "usd": 1260.95
+    },
+    "cc_plate": {
+     "policy": "heuristic",
+     "rate_d": 0.15,
+     "lead99_d": 228.24,
+     "reorder_point": 34.237,
+     "order_up_to": 38.737,
+     "units": 34.736,
+     "usd": 12157.78
+    },
+    "crucible_coated": {
+     "policy": "heuristic",
+     "rate_d": 0.07,
+     "lead99_d": 95.82,
+     "reorder_point": 6.707,
+     "order_up_to": 8.807,
+     "units": 6.807,
+     "usd": 1361.47
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "tiered",
+     "rate_d": 0.23333,
+     "lead99_d": 42.9,
+     "reorder_point": 10.011,
+     "order_up_to": 17.011,
+     "units": 15.011,
+     "usd": 1350.95
+    },
+    "bn_nozzle": {
+     "policy": "tiered",
+     "rate_d": 0.2802,
+     "lead99_d": 198.37,
+     "reorder_point": 55.584,
+     "order_up_to": 63.99,
+     "units": 61.99,
+     "usd": 7438.81
+    },
+    "bn_spray": {
+     "policy": "tiered",
+     "rate_d": 0.04667,
+     "lead99_d": 45.89,
+     "reorder_point": 2.141,
+     "order_up_to": 3.541,
+     "units": 2.541,
+     "usd": 179.7
+    },
+    "cc_plate": {
+     "policy": "tiered",
+     "rate_d": 0.2802,
+     "lead99_d": 228.24,
+     "reorder_point": 63.954,
+     "order_up_to": 72.36,
+     "units": 70.36,
+     "usd": 24625.93
+    },
+    "crucible_coated": {
+     "policy": "tiered",
+     "rate_d": 0.07,
+     "lead99_d": 95.82,
+     "reorder_point": 6.707,
+     "order_up_to": 8.807,
+     "units": 7.807,
+     "usd": 1561.47
+    }
+   }
+  },
+  "conventional/fast/cap": {
+   "flaime_al": {
+    "argon": {
+     "policy": "heuristic",
+     "rate_d": 0.35,
+     "lead99_d": 42.9,
+     "reorder_point": 15.016,
+     "order_up_to": 25.516,
+     "units": 22.516,
+     "usd": 2026.43
+    },
+    "cc_plate": {
+     "policy": "heuristic",
+     "rate_d": 0.34286,
+     "lead99_d": 228.24,
+     "reorder_point": 78.254,
+     "order_up_to": 88.54,
+     "units": 84.54,
+     "usd": 29589.01
+    },
+    "crucible_coated": {
+     "policy": "heuristic",
+     "rate_d": 0.14286,
+     "lead99_d": 95.82,
+     "reorder_point": 13.688,
+     "order_up_to": 17.974,
+     "units": 15.974,
+     "usd": 3194.78
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "tiered",
+     "rate_d": 0.35,
+     "lead99_d": 42.9,
+     "reorder_point": 15.016,
+     "order_up_to": 25.516,
+     "units": 23.516,
+     "usd": 2116.43
+    },
+    "bn_nozzle": {
+     "policy": "tiered",
+     "rate_d": 1.23215,
+     "lead99_d": 198.37,
+     "reorder_point": 244.424,
+     "order_up_to": 281.388,
+     "units": 279.388,
+     "usd": 33526.6
+    },
+    "bn_spray": {
+     "policy": "tiered",
+     "rate_d": 0.07,
+     "lead99_d": 45.89,
+     "reorder_point": 3.212,
+     "order_up_to": 5.312,
+     "units": 4.312,
+     "usd": 273.54
+    },
+    "cc_plate": {
+     "policy": "tiered",
+     "rate_d": 1.23215,
+     "lead99_d": 228.24,
+     "reorder_point": 281.229,
+     "order_up_to": 318.193,
+     "units": 316.193,
+     "usd": 110667.66
+    },
+    "crucible_coated": {
+     "policy": "tiered",
+     "rate_d": 0.20535,
+     "lead99_d": 95.82,
+     "reorder_point": 19.677,
+     "order_up_to": 25.838,
+     "units": 24.838,
+     "usd": 4967.52
+    }
+   }
+  },
+  "conventional/bofn3/use": {
+   "flaime_al": {
+    "argon": {
+     "policy": "bofn3",
+     "rate_d": 0.23333,
+     "lead99_d": 42.9,
+     "reorder_point": 10.011,
+     "order_up_to": 17.011,
+     "units": 14.011,
+     "usd": 1260.95
+    },
+    "cc_plate": {
+     "policy": "bofn3",
+     "rate_d": 0.1582,
+     "lead99_d": 228.24,
+     "reorder_point": 36.108,
+     "order_up_to": 40.854,
+     "units": 36.854,
+     "usd": 12898.94
+    },
+    "crucible_coated": {
+     "policy": "bofn3",
+     "rate_d": 0.07,
+     "lead99_d": 95.82,
+     "reorder_point": 6.707,
+     "order_up_to": 8.807,
+     "units": 6.807,
+     "usd": 1361.47
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "bofn3",
+     "rate_d": 0.23333,
+     "lead99_d": 42.9,
+     "reorder_point": 10.011,
+     "order_up_to": 17.011,
+     "units": 15.011,
+     "usd": 1350.95
+    },
+    "bn_nozzle": {
+     "policy": "bofn3",
+     "rate_d": 0.28,
+     "lead99_d": 198.37,
+     "reorder_point": 55.544,
+     "order_up_to": 63.944,
+     "units": 61.944,
+     "usd": 7433.32
+    },
+    "bn_spray": {
+     "policy": "bofn3",
+     "rate_d": 0.04667,
+     "lead99_d": 45.89,
+     "reorder_point": 2.141,
+     "order_up_to": 3.541,
+     "units": 2.541,
+     "usd": 179.7
+    },
+    "cc_plate": {
+     "policy": "bofn3",
+     "rate_d": 0.28,
+     "lead99_d": 228.24,
+     "reorder_point": 63.908,
+     "order_up_to": 72.308,
+     "units": 70.308,
+     "usd": 24607.85
+    },
+    "crucible_coated": {
+     "policy": "bofn3",
+     "rate_d": 0.07,
+     "lead99_d": 95.82,
+     "reorder_point": 6.707,
+     "order_up_to": 8.807,
+     "units": 7.807,
+     "usd": 1561.47
+    }
+   }
+  },
+  "conventional/bofn3/cap": {
+   "flaime_al": {
+    "argon": {
+     "policy": "bofn3",
+     "rate_d": 0.35,
+     "lead99_d": 42.9,
+     "reorder_point": 15.016,
+     "order_up_to": 25.516,
+     "units": 22.516,
+     "usd": 2026.43
+    },
+    "cc_plate": {
+     "policy": "bofn3",
+     "rate_d": 0.34286,
+     "lead99_d": 228.24,
+     "reorder_point": 78.254,
+     "order_up_to": 88.54,
+     "units": 84.54,
+     "usd": 29589.01
+    },
+    "crucible_coated": {
+     "policy": "bofn3",
+     "rate_d": 0.14286,
+     "lead99_d": 95.82,
+     "reorder_point": 13.688,
+     "order_up_to": 17.974,
+     "units": 15.974,
+     "usd": 3194.78
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "bofn3",
+     "rate_d": 0.35,
+     "lead99_d": 42.9,
+     "reorder_point": 15.016,
+     "order_up_to": 25.516,
+     "units": 23.516,
+     "usd": 2116.43
+    },
+    "bn_nozzle": {
+     "policy": "bofn3",
+     "rate_d": 1.23215,
+     "lead99_d": 198.37,
+     "reorder_point": 244.424,
+     "order_up_to": 281.388,
+     "units": 279.388,
+     "usd": 33526.6
+    },
+    "bn_spray": {
+     "policy": "bofn3",
+     "rate_d": 0.07,
+     "lead99_d": 45.89,
+     "reorder_point": 3.212,
+     "order_up_to": 5.312,
+     "units": 4.312,
+     "usd": 273.54
+    },
+    "cc_plate": {
+     "policy": "bofn3",
+     "rate_d": 1.23215,
+     "lead99_d": 228.24,
+     "reorder_point": 281.229,
+     "order_up_to": 318.193,
+     "units": 316.193,
+     "usd": 110667.66
+    },
+    "crucible_coated": {
+     "policy": "bofn3",
+     "rate_d": 0.20535,
+     "lead99_d": 95.82,
+     "reorder_point": 19.677,
+     "order_up_to": 25.838,
+     "units": 24.838,
+     "usd": 4967.52
+    }
+   }
+  },
+  "conventional/pkgfn3/use": {
+   "flaime_al": {
+    "argon": {
+     "policy": "pkgfn3",
+     "rate_d": 0.23333,
+     "lead99_d": 42.9,
+     "reorder_point": 10.011,
+     "order_up_to": 17.011,
+     "units": 14.011,
+     "usd": 1260.95
+    },
+    "cc_plate": {
+     "policy": "pkgfn3",
+     "rate_d": 0.1582,
+     "lead99_d": 228.24,
+     "reorder_point": 36.108,
+     "order_up_to": 40.854,
+     "units": 36.854,
+     "usd": 12898.94
+    },
+    "crucible_coated": {
+     "policy": "pkgfn3",
+     "rate_d": 0.07,
+     "lead99_d": 95.82,
+     "reorder_point": 6.707,
+     "order_up_to": 8.807,
+     "units": 6.807,
+     "usd": 1361.47
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "pkgfn3",
+     "rate_d": 0.23333,
+     "lead99_d": 42.9,
+     "reorder_point": 10.011,
+     "order_up_to": 17.011,
+     "units": 15.011,
+     "usd": 1350.95
+    },
+    "bn_nozzle": {
+     "policy": "pkgfn3",
+     "rate_d": 0.28,
+     "lead99_d": 198.37,
+     "reorder_point": 55.544,
+     "order_up_to": 63.944,
+     "units": 61.944,
+     "usd": 7433.32
+    },
+    "bn_spray": {
+     "policy": "pkgfn3",
+     "rate_d": 0.04667,
+     "lead99_d": 45.89,
+     "reorder_point": 2.141,
+     "order_up_to": 3.541,
+     "units": 2.541,
+     "usd": 179.7
+    },
+    "cc_plate": {
+     "policy": "pkgfn3",
+     "rate_d": 0.28,
+     "lead99_d": 228.24,
+     "reorder_point": 63.908,
+     "order_up_to": 72.308,
+     "units": 70.308,
+     "usd": 24607.85
+    },
+    "crucible_coated": {
+     "policy": "pkgfn3",
+     "rate_d": 0.07,
+     "lead99_d": 95.82,
+     "reorder_point": 6.707,
+     "order_up_to": 8.807,
+     "units": 7.807,
+     "usd": 1561.47
+    }
+   }
+  },
+  "conventional/pkgfn3/cap": {
+   "flaime_al": {
+    "argon": {
+     "policy": "pkgfn3",
+     "rate_d": 0.35,
+     "lead99_d": 42.9,
+     "reorder_point": 15.016,
+     "order_up_to": 25.516,
+     "units": 22.516,
+     "usd": 2026.43
+    },
+    "cc_plate": {
+     "policy": "pkgfn3",
+     "rate_d": 0.34286,
+     "lead99_d": 228.24,
+     "reorder_point": 78.254,
+     "order_up_to": 88.54,
+     "units": 84.54,
+     "usd": 29589.01
+    },
+    "crucible_coated": {
+     "policy": "pkgfn3",
+     "rate_d": 0.14286,
+     "lead99_d": 95.82,
+     "reorder_point": 13.688,
+     "order_up_to": 17.974,
+     "units": 15.974,
+     "usd": 3194.78
+    }
+   },
+   "onr_cu": {
+    "argon": {
+     "policy": "pkgfn3",
+     "rate_d": 0.35,
+     "lead99_d": 42.9,
+     "reorder_point": 15.016,
+     "order_up_to": 25.516,
+     "units": 23.516,
+     "usd": 2116.43
+    },
+    "bn_nozzle": {
+     "policy": "pkgfn3",
+     "rate_d": 1.23215,
+     "lead99_d": 198.37,
+     "reorder_point": 244.424,
+     "order_up_to": 281.388,
+     "units": 279.388,
+     "usd": 33526.6
+    },
+    "bn_spray": {
+     "policy": "pkgfn3",
+     "rate_d": 0.07,
+     "lead99_d": 45.89,
+     "reorder_point": 3.212,
+     "order_up_to": 5.312,
+     "units": 4.312,
+     "usd": 273.54
+    },
+    "cc_plate": {
+     "policy": "pkgfn3",
+     "rate_d": 1.23215,
+     "lead99_d": 228.24,
+     "reorder_point": 281.229,
+     "order_up_to": 318.193,
+     "units": 316.193,
+     "usd": 110667.66
+    },
+    "crucible_coated": {
+     "policy": "pkgfn3",
+     "rate_d": 0.20535,
+     "lead99_d": 95.82,
+     "reorder_point": 19.677,
+     "order_up_to": 25.838,
+     "units": 24.838,
+     "usd": 4967.52
+    }
+   }
+  }
+ }
+}

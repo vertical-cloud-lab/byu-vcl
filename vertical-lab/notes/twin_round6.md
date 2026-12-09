@@ -1865,7 +1865,7 @@ policies, 16 seeds, two years.
 ### 14.7 The pilot
 
 [`checks/r6c/pilot_6c/pilot.md`](../out/twin6/checks/r6c/pilot_6c/pilot.md) has the tables (moved there by round 6d,
-whose own pilot is `checks/r6c/pilot.md`, 15.2). The set-up:
+whose own pilot is now `checks/r6c/pilot_6d/pilot.md`, 15.2). The set-up:
 
 * two seeds of the heuristic (aluminium) and the funnel (copper), in both labs, at HPC scale 1, as round 6b's pilot
   was;
@@ -2151,8 +2151,8 @@ Everything is simulated.
 
 Round 6c's pilot was run again with `consum` in: two seeds of the heuristic (aluminium) and the funnel (copper), both
 labs, HPC scale 1, 30 runs on twin tree `895a2d7`, each in a fresh interpreter
-([`checks/r6c/pilot.md`](../out/twin6/checks/r6c/pilot.md); round 6c's own pilot is now in
-[`checks/r6c/pilot_6c/`](../out/twin6/checks/r6c/pilot_6c/pilot.md)). `main` is the grid as it now runs (every
+([`checks/r6c/pilot_6d/pilot.md`](../out/twin6/checks/r6c/pilot_6d/pilot.md), moved there by round 6e, 16.4; round 6c's
+own pilot is in [`checks/r6c/pilot_6c/`](../out/twin6/checks/r6c/pilot_6c/pilot.md)). `main` is the grid as it now runs (every
 switch on, five years, read at two, three and five), the two-year runs are against its two-year readout, and two runs
 are new: `no-consum` (round 5's reorder rule for the consumables, metal still generous) and `pre60` with `consum` on.
 Two seeds show what the switch does, not how big its effects are.

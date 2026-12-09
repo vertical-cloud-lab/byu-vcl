@@ -5,8 +5,8 @@ Round 6e (Sterling's answers to round 6d's decisions, PR 427, 2026-12-09) change
 
 1. **The consumables are sized from each lab's own use.** Argon, the atomizer's plates, the crucibles, the hBN nozzles
    and the BN spray still never run out (`consum`) and are still tracked, but each one's planning rate is the lab's own
-   rate of use (`CONS_USE`), not 1.5 times tier 1's busiest month capped at the full rate. Round 6d's rule stays as
-   `cons_rule=cap`.
+   rate of use with the campaign's policy (`CONS_USE`), not 1.5 times tier 1's busiest month capped at the full rate.
+   Round 6d's rule stays as `cons_rule=cap`.
 2. **`nocons` in tier 2:** the grid's settings with the consumables allowed to run out (`r6c=no-consum`), 16 seeds,
    paired by seed with the grid's two-year readout.
 3. **The lab learns from cold melts** (a fifth switch, `cold`).
@@ -15,17 +15,44 @@ The checks here:
 
 | File | What it checks |
 |---|---|
-| [`cons_use.py`](cons_use.py), [`cons_use.md`](cons_use.md), [`cons_use.json`](cons_use.json) | Where `CONS_USE` comes from: the busiest 52 weeks of round 6d's pilot, by lab, campaign and item, beside the five-year mean and round 6d's rate. Exits 1 if `CONS_USE` differs. |
+| [`cons_use.py`](cons_use.py), [`cons_use.md`](cons_use.md), [`cons_use.json`](cons_use.json) | Where `CONS_USE` comes from: by lab, campaign, policy and item, the busiest 52 weeks of every run measured with that policy (tier 1's, and round 6d's pilot for the heuristic and the funnel), never above the full rate, beside round 6d's rate. Exits 1 if `CONS_USE` differs. |
 | [`identity.py`](identity.py), `identity_<lab>.json` | With `cold` off and round 6d's sizing, round 6e does exactly what round 6d did. |
 | [`al_cold.py`](al_cold.py), [`al_cold_table.md`](al_cold_table.md), `al_cold.jsonl` | `cold` against aluminum's cold-melt trap (`../r6d/al_fails.md`), four seeds, 400 days. |
 
 The pilot is [`../r6c/pilot.md`](../r6c/pilot.md) (`../r6c/pilot.py`). Everything is simulated.
 
+## The planning rates: each lab's own use, by policy
+
+Each consumable's planning rate a day is the most the campaign used of it in any 52 weeks of every run measured with
+its own policy, never above the full rate (the atomizer running that campaign every cycle). The runs are tier 1's 32
+two-year runs a lab and policy (`../../runs/arms_pre.jsonl.xz`; the consumables on round 5's reorder rule) and, for
+the heuristic and the funnel, round 6d's two five-year pilot runs (`../r6c/pilot_6d/`; the consumables never
+waiting). A policy nothing measured takes the most of the three. The lab's own recent rate (round 5's estimate) still
+raises it when higher, and the reorder point still covers the lead's 99th percentile.
+
+A first version took every policy's rate from round 6d's pilot, which ran only the heuristic and the funnel. Tier 1
+shows the automated lab's copper using about 1.6 times the funnel's plates, nozzles, crucibles and argon with BOFN
+and pKGFN (their busiest years up to 9.9 plates a day, the funnel's 3.9), so the network arms could have run short
+early on. Tier 1 took a consumable when it booked the work, and its queue had no end (notes 12.5 and 13.2), which is
+how its busiest year can exceed what the atomizer could use: the full rate caps it.
+
+| Automated lab, a day | Heuristic or funnel | BOFN | pKGFN | Round 6d (every policy) | Full rate |
+|---|---|---|---|---|---|
+| Copper: plates, hBN nozzles | 4.55 | 7.15 | 7.15 | 10.72 | 7.15 |
+| Copper: crucibles | 0.76 | 1.65 | 1.31 | 2.78 | 1.85 |
+| Copper: argon cylinders | 0.81 | 1.47 | 1.40 | 2.21 | 1.47 |
+| Aluminum: plates | 1.39 | 1.46 | 1.23 | 3.26 | 2.17 |
+| Aluminum: crucibles | 0.58 | 0.61 | 0.51 | 1.70 | 1.41 |
+| Aluminum: argon cylinders | 3.01 | 1.11 | 1.18 | 6.57 | 4.73 |
+
+The conventional lab's rates are between a hundredth (the BN spray) and a half of round 6d's (`cons_use.md`). The policies on the SAASBO
+branch (issue 551) aren't measured, so they take the most of the three.
+
 ## Identity: `cold` off with round 6d's sizing is round 6d
 
 [`identity.py`](identity.py) runs the heuristic on aluminum and the funnel on copper (seed 0, HPC scale 1, generous
 metal stock, two years) twice. The first run uses round 6d's engine (twin tree `895a2d7`, commit `98a0dc0`, a worktree
-of that commit, `r6c=True`). The second uses round 6e's (twin tree `6ee9750`, commit `0b3f226`, `r6c=no-cold`,
+of that commit, `r6c=True`). The second uses round 6e's (twin tree `f460531`, commit `df13ed6`, `r6c=no-cold`,
 `cons_rule=cap`). Each writes its row (without the config, code, timing and environment) and its event log (the
 bookings, the results, and round 6's stock, cash, crucible and held-results logs). The two are then compared key by
 key. Round 6e's new report fields (the sizing rule's name, the fifth switch, `CONS_USE` beside round 6d's rule) are
@@ -40,11 +67,12 @@ python out/twin6/checks/r6e/identity.py compare old.json new.json identity_verti
 
 | Lab | Row equal | Event log equal | Bookings | Results | Differences | CPU s, round 6d / 6e | Record |
 |---|---|---|---|---|---|---|---|
-| automated | yes | yes | 59,206 | 7,802 | none | 146 / 143 | [`identity_vertical.json`](identity_vertical.json) |
-| conventional | yes | yes | 8,310 | 1,153 | none | 48 / 48 | [`identity_conventional.json`](identity_conventional.json) |
+| automated | yes | yes | 59,206 | 7,802 | none | 143 / 144 | [`identity_vertical.json`](identity_vertical.json) |
+| conventional | yes | yes | 8,310 | 1,153 | none | 48 / 49 | [`identity_conventional.json`](identity_conventional.json) |
 
 So with `cold` off and round 6d's sizing, round 6e is round 6d, and every round 6d number in notes section 15 stands
 for that pair of settings. The CPU seconds are from an EPYC 7763 runner with the two engines running side by side.
+The same check on round 6e's first tree (`6ee9750`, before the planning rates were made per policy) gave the same.
 
 ## Aluminum's cold-melt trap, with the lab learning from cold melts
 
@@ -88,4 +116,5 @@ TWIN_PIN=portable PYTHONHASHSEED=0 python out/twin6/checks/r6e/al_cold.py run --
 python out/twin6/checks/r6e/al_cold.py table
 ```
 
-Eight runs in 225 s on an EPYC 7763 runner, two at a time, twin tree `6ee9750`. Everything is simulated.
+Eight runs in 225 s on an EPYC 7763 runner, two at a time, on twin tree `f460531` (commit `df13ed6`); on round 6e's first
+tree (`6ee9750`) every run gave the same. Everything is simulated.
