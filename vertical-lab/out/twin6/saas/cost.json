@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09T04:58:54Z",
+ "made": "2026-12-09T05:45:58Z",
  "seeds": 12,
  "cap": 600,
  "laws": {
@@ -59,10 +59,10 @@
   }
  },
  "acq": {
-  "cpu_s": 0.0,
-  "per_day": 0.0,
-  "n_rows": 0,
-  "how": "no acquisition rows yet: taken as 0"
+  "cpu_s": 0.1654,
+  "per_day": 0.32972599585539947,
+  "n_rows": 179,
+  "how": "the median saasbo call's CPU seconds and calls a simulated day (179 rows)"
  },
  "results": {
   "vertical": {
@@ -232,10 +232,10 @@
    "how": "round 6c's pilot (the fast arm, five years)"
   },
   "conventional": {
-   "cpu_s_per_day": 0.06492332968236583,
-   "days": 1826,
-   "acq_included": false,
-   "how": "round 6c's pilot (the fast arm, five years)"
+   "cpu_s_per_day": 1.1743301369863013,
+   "days": 730,
+   "acq_included": true,
+   "how": "the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'"
   }
  },
  "runs": {
@@ -249,9 +249,339 @@
         "results": 974,
         "results_lo": 831,
         "results_hi": 1118,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 49923.6,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 268,
+        "results_lo": 268,
+        "results_hi": 268,
+        "fits": 140,
+        "n_max": 268,
+        "nuts_cpu_s": 3210.4,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 39.8,
+      "run_cpu_s": 53421.7,
+      "run_cpu_h": 14.84
+     },
+     "conventional": {
+      "engine_cpu_s": 857.3,
+      "campaigns": {
+       "flaime_al": {
+        "results": 166,
+        "results_lo": 163,
+        "results_hi": 168,
+        "fits": 86,
+        "n_max": 166,
+        "nuts_cpu_s": 1680.5,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 6,
+        "results_lo": 6,
+        "results_hi": 7,
+        "fits": 2,
+        "n_max": 6,
+        "nuts_cpu_s": 7.6,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 2545.4,
+      "run_cpu_h": 0.71
+     }
+    },
+    "5y": {
+     "vertical": {
+      "engine_cpu_s": 620.2,
+      "campaigns": {
+       "flaime_al": {
+        "results": 2133,
+        "results_lo": 1969,
+        "results_hi": 2297,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 49923.6,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 1016,
+        "results_lo": 1011,
+        "results_hi": 1022,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 38532.6,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 99.6,
+      "run_cpu_s": 89176.0,
+      "run_cpu_h": 24.77
+     },
+     "conventional": {
+      "engine_cpu_s": 2144.3,
+      "campaigns": {
+       "flaime_al": {
+        "results": 367,
+        "results_lo": 327,
+        "results_hi": 407,
+        "fits": 193,
+        "n_max": 367,
+        "nuts_cpu_s": 11864.1,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 22,
+        "results_lo": 21,
+        "results_hi": 24,
+        "fits": 10,
+        "n_max": 22,
+        "nuts_cpu_s": 48.4,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 14056.8,
+      "run_cpu_h": 3.9
+     }
+    },
+    "10y": {
+     "vertical": {
+      "engine_cpu_s": 1240.4,
+      "campaigns": {
+       "flaime_al": {
+        "results": 3828,
+        "results_lo": 3134,
+        "results_hi": 4522,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 49923.6,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 2251,
+        "results_lo": 2221,
+        "results_hi": 2282,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 38532.6,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 199.2,
+      "run_cpu_s": 89895.8,
+      "run_cpu_h": 24.97
+     },
+     "conventional": {
+      "engine_cpu_s": 4288.7,
+      "campaigns": {
+       "flaime_al": {
+        "results": 642,
+        "results_lo": 522,
+        "results_hi": 762,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 49923.6,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 55,
+        "results_lo": 54,
+        "results_hi": 56,
+        "fits": 28,
+        "n_max": 55,
+        "nuts_cpu_s": 144.1,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 54356.4,
+      "run_cpu_h": 15.1
+     }
+    }
+   },
+   "high": {
+    "2y": {
+     "vertical": {
+      "engine_cpu_s": 247.9,
+      "campaigns": {
+       "flaime_al": {
+        "results": 974,
+        "results_lo": 831,
+        "results_hi": 1118,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 96937.2,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 268,
+        "results_lo": 268,
+        "results_hi": 268,
+        "fits": 140,
+        "n_max": 268,
+        "nuts_cpu_s": 3406.9,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 39.8,
+      "run_cpu_s": 100631.8,
+      "run_cpu_h": 27.95
+     },
+     "conventional": {
+      "engine_cpu_s": 857.3,
+      "campaigns": {
+       "flaime_al": {
+        "results": 166,
+        "results_lo": 163,
+        "results_hi": 168,
+        "fits": 86,
+        "n_max": 166,
+        "nuts_cpu_s": 1680.5,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 6,
+        "results_lo": 6,
+        "results_hi": 7,
+        "fits": 2,
+        "n_max": 6,
+        "nuts_cpu_s": 7.6,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 2545.4,
+      "run_cpu_h": 0.71
+     }
+    },
+    "5y": {
+     "vertical": {
+      "engine_cpu_s": 620.2,
+      "campaigns": {
+       "flaime_al": {
+        "results": 2133,
+        "results_lo": 1969,
+        "results_hi": 2297,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 96937.2,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 1016,
+        "results_lo": 1011,
+        "results_hi": 1022,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 66214.0,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 99.6,
+      "run_cpu_s": 163871.0,
+      "run_cpu_h": 45.52
+     },
+     "conventional": {
+      "engine_cpu_s": 2144.3,
+      "campaigns": {
+       "flaime_al": {
+        "results": 367,
+        "results_lo": 327,
+        "results_hi": 407,
+        "fits": 193,
+        "n_max": 367,
+        "nuts_cpu_s": 15345.7,
+        "extrapolated": false
+       },
+       "onr_cu": {
+        "results": 22,
+        "results_lo": 21,
+        "results_hi": 24,
+        "fits": 10,
+        "n_max": 22,
+        "nuts_cpu_s": 48.4,
+        "extrapolated": false
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 17538.4,
+      "run_cpu_h": 4.87
+     }
+    },
+    "10y": {
+     "vertical": {
+      "engine_cpu_s": 1240.4,
+      "campaigns": {
+       "flaime_al": {
+        "results": 3828,
+        "results_lo": 3134,
+        "results_hi": 4522,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 96937.2,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 2251,
+        "results_lo": 2221,
+        "results_hi": 2282,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 66214.0,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 199.2,
+      "run_cpu_s": 164590.8,
+      "run_cpu_h": 45.72
+     },
+     "conventional": {
+      "engine_cpu_s": 4288.7,
+      "campaigns": {
+       "flaime_al": {
+        "results": 642,
+        "results_lo": 522,
+        "results_hi": 762,
+        "fits": 316,
+        "n_max": 600,
+        "nuts_cpu_s": 96937.2,
+        "extrapolated": true
+       },
+       "onr_cu": {
+        "results": 55,
+        "results_lo": 54,
+        "results_hi": 56,
+        "fits": 28,
+        "n_max": 55,
+        "nuts_cpu_s": 144.1,
+        "extrapolated": true
+       }
+      },
+      "acq_cpu_s": 0.0,
+      "run_cpu_s": 101370.0,
+      "run_cpu_h": 28.16
+     }
+    }
+   }
+  },
+  "every_result": {
+   "low": {
+    "2y": {
+     "vertical": {
+      "engine_cpu_s": 247.9,
+      "campaigns": {
+       "flaime_al": {
+        "results": 974,
+        "results_lo": 831,
+        "results_hi": 1118,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 77847.4,
+        "nuts_cpu_s": 94195.4,
         "extrapolated": false
        },
        "onr_cu": {
@@ -260,16 +590,16 @@
         "results_hi": 268,
         "fits": 265,
         "n_max": 268,
-        "nuts_cpu_s": 5006.1,
+        "nuts_cpu_s": 6057.4,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 83101.4,
-      "run_cpu_h": 23.08
+      "acq_cpu_s": 39.8,
+      "run_cpu_s": 100540.5,
+      "run_cpu_h": 27.93
      },
      "conventional": {
-      "engine_cpu_s": 47.4,
+      "engine_cpu_s": 857.3,
       "campaigns": {
        "flaime_al": {
         "results": 166,
@@ -277,7 +607,7 @@
         "results_hi": 168,
         "fits": 163,
         "n_max": 166,
-        "nuts_cpu_s": 2620.5,
+        "nuts_cpu_s": 3170.8,
         "extrapolated": false
        },
        "onr_cu": {
@@ -286,13 +616,13 @@
         "results_hi": 7,
         "fits": 3,
         "n_max": 6,
-        "nuts_cpu_s": 11.8,
+        "nuts_cpu_s": 14.2,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 2679.7,
-      "run_cpu_h": 0.74
+      "run_cpu_s": 4042.3,
+      "run_cpu_h": 1.12
      }
     },
     "5y": {
@@ -305,7 +635,7 @@
         "results_hi": 2297,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 77847.4,
+        "nuts_cpu_s": 94195.4,
         "extrapolated": false
        },
        "onr_cu": {
@@ -314,16 +644,16 @@
         "results_hi": 1022,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 60085.1,
+        "nuts_cpu_s": 72702.9,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 138552.7,
-      "run_cpu_h": 38.49
+      "acq_cpu_s": 99.6,
+      "run_cpu_s": 167618.1,
+      "run_cpu_h": 46.56
      },
      "conventional": {
-      "engine_cpu_s": 118.6,
+      "engine_cpu_s": 2144.3,
       "campaigns": {
        "flaime_al": {
         "results": 367,
@@ -331,7 +661,7 @@
         "results_hi": 407,
         "fits": 364,
         "n_max": 367,
-        "nuts_cpu_s": 18500.1,
+        "nuts_cpu_s": 22385.1,
         "extrapolated": false
        },
        "onr_cu": {
@@ -340,13 +670,13 @@
         "results_hi": 24,
         "fits": 19,
         "n_max": 22,
-        "nuts_cpu_s": 75.5,
+        "nuts_cpu_s": 91.4,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 18694.2,
-      "run_cpu_h": 5.19
+      "run_cpu_s": 24620.8,
+      "run_cpu_h": 6.84
      }
     },
     "10y": {
@@ -359,7 +689,7 @@
         "results_hi": 4522,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 77847.4,
+        "nuts_cpu_s": 94195.4,
         "extrapolated": true
        },
        "onr_cu": {
@@ -368,16 +698,16 @@
         "results_hi": 2282,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 60085.1,
+        "nuts_cpu_s": 72702.9,
         "extrapolated": true
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 139172.9,
-      "run_cpu_h": 38.66
+      "acq_cpu_s": 199.2,
+      "run_cpu_s": 168337.9,
+      "run_cpu_h": 46.76
      },
      "conventional": {
-      "engine_cpu_s": 237.1,
+      "engine_cpu_s": 4288.7,
       "campaigns": {
        "flaime_al": {
         "results": 642,
@@ -385,7 +715,7 @@
         "results_hi": 762,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 77847.4,
+        "nuts_cpu_s": 94195.4,
         "extrapolated": true
        },
        "onr_cu": {
@@ -394,13 +724,13 @@
         "results_hi": 56,
         "fits": 52,
         "n_max": 55,
-        "nuts_cpu_s": 224.8,
+        "nuts_cpu_s": 272.0,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 78309.3,
-      "run_cpu_h": 21.75
+      "run_cpu_s": 98756.1,
+      "run_cpu_h": 27.43
      }
     }
    },
@@ -415,7 +745,7 @@
         "results_hi": 1118,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 151157.4,
+        "nuts_cpu_s": 182900.4,
         "extrapolated": false
        },
        "onr_cu": {
@@ -424,16 +754,16 @@
         "results_hi": 268,
         "fits": 265,
         "n_max": 268,
-        "nuts_cpu_s": 5312.6,
+        "nuts_cpu_s": 6428.2,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 156717.9,
-      "run_cpu_h": 43.53
+      "acq_cpu_s": 39.8,
+      "run_cpu_s": 189616.3,
+      "run_cpu_h": 52.67
      },
      "conventional": {
-      "engine_cpu_s": 47.4,
+      "engine_cpu_s": 857.3,
       "campaigns": {
        "flaime_al": {
         "results": 166,
@@ -441,7 +771,7 @@
         "results_hi": 168,
         "fits": 163,
         "n_max": 166,
-        "nuts_cpu_s": 2620.5,
+        "nuts_cpu_s": 3170.8,
         "extrapolated": false
        },
        "onr_cu": {
@@ -450,13 +780,13 @@
         "results_hi": 7,
         "fits": 3,
         "n_max": 6,
-        "nuts_cpu_s": 11.8,
+        "nuts_cpu_s": 14.2,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 2679.7,
-      "run_cpu_h": 0.74
+      "run_cpu_s": 4042.3,
+      "run_cpu_h": 1.12
      }
     },
     "5y": {
@@ -469,7 +799,7 @@
         "results_hi": 2297,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 151157.4,
+        "nuts_cpu_s": 182900.4,
         "extrapolated": false
        },
        "onr_cu": {
@@ -478,16 +808,16 @@
         "results_hi": 1022,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 103249.6,
+        "nuts_cpu_s": 124932.0,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 255027.2,
-      "run_cpu_h": 70.84
+      "acq_cpu_s": 99.6,
+      "run_cpu_s": 308552.2,
+      "run_cpu_h": 85.71
      },
      "conventional": {
-      "engine_cpu_s": 118.6,
+      "engine_cpu_s": 2144.3,
       "campaigns": {
        "flaime_al": {
         "results": 367,
@@ -495,7 +825,7 @@
         "results_hi": 407,
         "fits": 364,
         "n_max": 367,
-        "nuts_cpu_s": 23929.1,
+        "nuts_cpu_s": 28954.2,
         "extrapolated": false
        },
        "onr_cu": {
@@ -504,13 +834,13 @@
         "results_hi": 24,
         "fits": 19,
         "n_max": 22,
-        "nuts_cpu_s": 75.5,
+        "nuts_cpu_s": 91.4,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 24123.2,
-      "run_cpu_h": 6.7
+      "run_cpu_s": 31189.9,
+      "run_cpu_h": 8.66
      }
     },
     "10y": {
@@ -523,7 +853,7 @@
         "results_hi": 4522,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 151157.4,
+        "nuts_cpu_s": 182900.4,
         "extrapolated": true
        },
        "onr_cu": {
@@ -532,16 +862,16 @@
         "results_hi": 2282,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 103249.6,
+        "nuts_cpu_s": 124932.0,
         "extrapolated": true
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 255647.4,
-      "run_cpu_h": 71.01
+      "acq_cpu_s": 199.2,
+      "run_cpu_s": 309272.0,
+      "run_cpu_h": 85.91
      },
      "conventional": {
-      "engine_cpu_s": 237.1,
+      "engine_cpu_s": 4288.7,
       "campaigns": {
        "flaime_al": {
         "results": 642,
@@ -549,7 +879,7 @@
         "results_hi": 762,
         "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 151157.4,
+        "nuts_cpu_s": 182900.4,
         "extrapolated": true
        },
        "onr_cu": {
@@ -558,13 +888,13 @@
         "results_hi": 56,
         "fits": 52,
         "n_max": 55,
-        "nuts_cpu_s": 224.8,
+        "nuts_cpu_s": 272.0,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 151619.3,
-      "run_cpu_h": 42.12
+      "run_cpu_s": 187461.1,
+      "run_cpu_h": 52.07
      }
     }
    }
@@ -579,50 +909,50 @@
         "results": 974,
         "results_lo": 831,
         "results_hi": 1118,
-        "fits": 971,
+        "fits": 515,
         "n_max": 600,
-        "nuts_cpu_s": 223921.5,
+        "nuts_cpu_s": 143600.8,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 268,
         "results_lo": 268,
         "results_hi": 268,
-        "fits": 265,
+        "fits": 140,
         "n_max": 268,
-        "nuts_cpu_s": 5006.1,
+        "nuts_cpu_s": 3210.4,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 229175.5,
-      "run_cpu_h": 63.66
+      "acq_cpu_s": 39.8,
+      "run_cpu_s": 147098.9,
+      "run_cpu_h": 40.86
      },
      "conventional": {
-      "engine_cpu_s": 47.4,
+      "engine_cpu_s": 857.3,
       "campaigns": {
        "flaime_al": {
         "results": 166,
         "results_lo": 163,
         "results_hi": 168,
-        "fits": 163,
+        "fits": 86,
         "n_max": 166,
-        "nuts_cpu_s": 2620.5,
+        "nuts_cpu_s": 1680.5,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 6,
         "results_lo": 6,
         "results_hi": 7,
-        "fits": 3,
+        "fits": 2,
         "n_max": 6,
-        "nuts_cpu_s": 11.8,
+        "nuts_cpu_s": 7.6,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 2679.7,
-      "run_cpu_h": 0.74
+      "run_cpu_s": 2545.4,
+      "run_cpu_h": 0.71
      }
     },
     "5y": {
@@ -633,50 +963,50 @@
         "results": 2133,
         "results_lo": 1969,
         "results_hi": 2297,
-        "fits": 2130,
+        "fits": 1129,
         "n_max": 600,
-        "nuts_cpu_s": 676594.7,
+        "nuts_cpu_s": 433900.2,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 1016,
         "results_lo": 1011,
         "results_hi": 1022,
-        "fits": 1013,
+        "fits": 537,
         "n_max": 600,
-        "nuts_cpu_s": 194548.4,
+        "nuts_cpu_s": 124763.9,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 871763.3,
-      "run_cpu_h": 242.16
+      "acq_cpu_s": 99.6,
+      "run_cpu_s": 559383.9,
+      "run_cpu_h": 155.38
      },
      "conventional": {
-      "engine_cpu_s": 118.6,
+      "engine_cpu_s": 2144.3,
       "campaigns": {
        "flaime_al": {
         "results": 367,
         "results_lo": 327,
         "results_hi": 407,
-        "fits": 364,
+        "fits": 193,
         "n_max": 367,
-        "nuts_cpu_s": 18500.1,
+        "nuts_cpu_s": 11864.1,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 22,
         "results_lo": 21,
         "results_hi": 24,
-        "fits": 19,
+        "fits": 10,
         "n_max": 22,
-        "nuts_cpu_s": 75.5,
+        "nuts_cpu_s": 48.4,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 18694.2,
-      "run_cpu_h": 5.19
+      "run_cpu_s": 14056.8,
+      "run_cpu_h": 3.9
      }
     },
     "10y": {
@@ -687,50 +1017,50 @@
         "results": 3828,
         "results_lo": 3134,
         "results_hi": 4522,
-        "fits": 3825,
+        "fits": 2027,
         "n_max": 600,
-        "nuts_cpu_s": 1338614.6,
+        "nuts_cpu_s": 858453.6,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 2251,
         "results_lo": 2221,
         "results_hi": 2282,
-        "fits": 2248,
+        "fits": 1191,
         "n_max": 600,
-        "nuts_cpu_s": 593736.6,
+        "nuts_cpu_s": 380763.3,
         "extrapolated": true
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 1933591.6,
-      "run_cpu_h": 537.11
+      "acq_cpu_s": 199.2,
+      "run_cpu_s": 1240656.5,
+      "run_cpu_h": 344.63
      },
      "conventional": {
-      "engine_cpu_s": 237.1,
+      "engine_cpu_s": 4288.7,
       "campaigns": {
        "flaime_al": {
         "results": 642,
         "results_lo": 522,
         "results_hi": 762,
-        "fits": 639,
+        "fits": 339,
         "n_max": 600,
-        "nuts_cpu_s": 94251.5,
+        "nuts_cpu_s": 60443.5,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 55,
         "results_lo": 54,
         "results_hi": 56,
-        "fits": 52,
+        "fits": 28,
         "n_max": 55,
-        "nuts_cpu_s": 224.8,
+        "nuts_cpu_s": 144.1,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 94713.4,
-      "run_cpu_h": 26.31
+      "run_cpu_s": 64876.3,
+      "run_cpu_h": 18.02
      }
     }
    },
@@ -743,50 +1073,50 @@
         "results": 974,
         "results_lo": 831,
         "results_hi": 1118,
-        "fits": 971,
+        "fits": 515,
         "n_max": 600,
-        "nuts_cpu_s": 516440.6,
+        "nuts_cpu_s": 331193.4,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 268,
         "results_lo": 268,
         "results_hi": 268,
-        "fits": 265,
+        "fits": 140,
         "n_max": 268,
-        "nuts_cpu_s": 5312.6,
+        "nuts_cpu_s": 3406.9,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 522001.1,
-      "run_cpu_h": 145.0
+      "acq_cpu_s": 39.8,
+      "run_cpu_s": 334888.0,
+      "run_cpu_h": 93.02
      },
      "conventional": {
-      "engine_cpu_s": 47.4,
+      "engine_cpu_s": 857.3,
       "campaigns": {
        "flaime_al": {
         "results": 166,
         "results_lo": 163,
         "results_hi": 168,
-        "fits": 163,
+        "fits": 86,
         "n_max": 166,
-        "nuts_cpu_s": 2620.5,
+        "nuts_cpu_s": 1680.5,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 6,
         "results_lo": 6,
         "results_hi": 7,
-        "fits": 3,
+        "fits": 2,
         "n_max": 6,
-        "nuts_cpu_s": 11.8,
+        "nuts_cpu_s": 7.6,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 2679.7,
-      "run_cpu_h": 0.74
+      "run_cpu_s": 2545.4,
+      "run_cpu_h": 0.71
      }
     },
     "5y": {
@@ -797,50 +1127,50 @@
         "results": 2133,
         "results_lo": 1969,
         "results_hi": 2297,
-        "fits": 2130,
+        "fits": 1129,
         "n_max": 600,
-        "nuts_cpu_s": 1648428.0,
+        "nuts_cpu_s": 1057136.9,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 1016,
         "results_lo": 1011,
         "results_hi": 1022,
-        "fits": 1013,
+        "fits": 537,
         "n_max": 600,
-        "nuts_cpu_s": 383112.5,
+        "nuts_cpu_s": 245690.1,
         "extrapolated": false
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 2032160.7,
-      "run_cpu_h": 564.49
+      "acq_cpu_s": 99.6,
+      "run_cpu_s": 1303546.8,
+      "run_cpu_h": 362.1
      },
      "conventional": {
-      "engine_cpu_s": 118.6,
+      "engine_cpu_s": 2144.3,
       "campaigns": {
        "flaime_al": {
         "results": 367,
         "results_lo": 327,
         "results_hi": 407,
-        "fits": 364,
+        "fits": 193,
         "n_max": 367,
-        "nuts_cpu_s": 23929.1,
+        "nuts_cpu_s": 15345.7,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 22,
         "results_lo": 21,
         "results_hi": 24,
-        "fits": 19,
+        "fits": 10,
         "n_max": 22,
-        "nuts_cpu_s": 75.5,
+        "nuts_cpu_s": 48.4,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 24123.2,
-      "run_cpu_h": 6.7
+      "run_cpu_s": 17538.4,
+      "run_cpu_h": 4.87
      }
     },
     "10y": {
@@ -851,50 +1181,50 @@
         "results": 3828,
         "results_lo": 3134,
         "results_hi": 4522,
-        "fits": 3825,
+        "fits": 2027,
         "n_max": 600,
-        "nuts_cpu_s": 3303923.0,
+        "nuts_cpu_s": 2118805.8,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 2251,
         "results_lo": 2221,
         "results_hi": 2282,
-        "fits": 2248,
+        "fits": 1191,
         "n_max": 600,
-        "nuts_cpu_s": 1213955.7,
+        "nuts_cpu_s": 778509.8,
         "extrapolated": true
        }
       },
-      "acq_cpu_s": 0.0,
-      "run_cpu_s": 4519119.1,
-      "run_cpu_h": 1255.31
+      "acq_cpu_s": 199.2,
+      "run_cpu_s": 2898755.2,
+      "run_cpu_h": 805.21
      },
      "conventional": {
-      "engine_cpu_s": 237.1,
+      "engine_cpu_s": 4288.7,
       "campaigns": {
        "flaime_al": {
         "results": 642,
         "results_lo": 522,
         "results_hi": 762,
-        "fits": 639,
+        "fits": 339,
         "n_max": 600,
-        "nuts_cpu_s": 192178.5,
+        "nuts_cpu_s": 123244.1,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 55,
         "results_lo": 54,
         "results_hi": 56,
-        "fits": 52,
+        "fits": 28,
         "n_max": 55,
-        "nuts_cpu_s": 224.8,
+        "nuts_cpu_s": 144.1,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 192640.4,
-      "run_cpu_h": 53.51
+      "run_cpu_s": 127676.9,
+      "run_cpu_h": 35.47
      }
     }
    }
@@ -904,59 +1234,119 @@
   "as_is": {
    "low": {
     "2y": {
-     "cpu_h": 285.9,
-     "longest_run_h": 23.1,
-     "hosted_waves": 5,
+     "cpu_h": 186.6,
+     "longest_run_h": 14.8,
+     "hosted_waves": 3,
      "by_lab_cpu_h": {
-      "vertical": 277.0,
-      "conventional": 8.9
+      "vertical": 178.1,
+      "conventional": 8.5
      }
     },
     "5y": {
-     "cpu_h": 524.2,
-     "longest_run_h": 38.5,
-     "hosted_waves": 8,
+     "cpu_h": 344.1,
+     "longest_run_h": 24.8,
+     "hosted_waves": 5,
      "by_lab_cpu_h": {
-      "vertical": 461.8,
-      "conventional": 62.3
+      "vertical": 297.3,
+      "conventional": 46.9
      }
     },
     "10y": {
-     "cpu_h": 724.9,
-     "longest_run_h": 38.7,
-     "hosted_waves": 8,
+     "cpu_h": 480.8,
+     "longest_run_h": 25.0,
+     "hosted_waves": 5,
      "by_lab_cpu_h": {
-      "vertical": 463.9,
-      "conventional": 261.0
+      "vertical": 299.7,
+      "conventional": 181.2
      }
     }
    },
    "high": {
     "2y": {
-     "cpu_h": 531.3,
-     "longest_run_h": 43.5,
-     "hosted_waves": 9,
+     "cpu_h": 343.9,
+     "longest_run_h": 27.9,
+     "hosted_waves": 6,
      "by_lab_cpu_h": {
-      "vertical": 522.4,
-      "conventional": 8.9
+      "vertical": 335.4,
+      "conventional": 8.5
      }
     },
     "5y": {
-     "cpu_h": 930.5,
-     "longest_run_h": 70.8,
-     "hosted_waves": 14,
+     "cpu_h": 604.7,
+     "longest_run_h": 45.5,
+     "hosted_waves": 9,
      "by_lab_cpu_h": {
-      "vertical": 850.1,
-      "conventional": 80.4
+      "vertical": 546.2,
+      "conventional": 58.5
      }
     },
     "10y": {
-     "cpu_h": 1357.6,
-     "longest_run_h": 71.0,
-     "hosted_waves": 14,
+     "cpu_h": 886.5,
+     "longest_run_h": 45.7,
+     "hosted_waves": 9,
      "by_lab_cpu_h": {
-      "vertical": 852.2,
-      "conventional": 505.4
+      "vertical": 548.6,
+      "conventional": 337.9
+     }
+    }
+   }
+  },
+  "every_result": {
+   "low": {
+    "2y": {
+     "cpu_h": 348.6,
+     "longest_run_h": 27.9,
+     "hosted_waves": 6,
+     "by_lab_cpu_h": {
+      "vertical": 335.1,
+      "conventional": 13.5
+     }
+    },
+    "5y": {
+     "cpu_h": 640.8,
+     "longest_run_h": 46.6,
+     "hosted_waves": 9,
+     "by_lab_cpu_h": {
+      "vertical": 558.7,
+      "conventional": 82.1
+     }
+    },
+    "10y": {
+     "cpu_h": 890.3,
+     "longest_run_h": 46.8,
+     "hosted_waves": 9,
+     "by_lab_cpu_h": {
+      "vertical": 561.1,
+      "conventional": 329.2
+     }
+    }
+   },
+   "high": {
+    "2y": {
+     "cpu_h": 645.5,
+     "longest_run_h": 52.7,
+     "hosted_waves": 11,
+     "by_lab_cpu_h": {
+      "vertical": 632.1,
+      "conventional": 13.5
+     }
+    },
+    "5y": {
+     "cpu_h": 1132.5,
+     "longest_run_h": 85.7,
+     "hosted_waves": 17,
+     "by_lab_cpu_h": {
+      "vertical": 1028.5,
+      "conventional": 104.0
+     }
+    },
+    "10y": {
+     "cpu_h": 1655.8,
+     "longest_run_h": 85.9,
+     "hosted_waves": 17,
+     "by_lab_cpu_h": {
+      "vertical": 1030.9,
+      "conventional": 624.9
      }
     }
    }
@@ -964,59 +1354,59 @@
   "refresh_past_cap": {
    "low": {
     "2y": {
-     "cpu_h": 772.9,
-     "longest_run_h": 63.7,
-     "hosted_waves": 13,
+     "cpu_h": 498.8,
+     "longest_run_h": 40.9,
+     "hosted_waves": 8,
      "by_lab_cpu_h": {
-      "vertical": 763.9,
-      "conventional": 8.9
+      "vertical": 490.3,
+      "conventional": 8.5
      }
     },
     "5y": {
-     "cpu_h": 2968.2,
-     "longest_run_h": 242.2,
-     "hosted_waves": 47,
+     "cpu_h": 1911.5,
+     "longest_run_h": 155.4,
+     "hosted_waves": 30,
      "by_lab_cpu_h": {
-      "vertical": 2905.9,
-      "conventional": 62.3
+      "vertical": 1864.6,
+      "conventional": 46.9
      }
     },
     "10y": {
-     "cpu_h": 6761.0,
-     "longest_run_h": 537.1,
-     "hosted_waves": 104,
+     "cpu_h": 4351.8,
+     "longest_run_h": 344.6,
+     "hosted_waves": 67,
      "by_lab_cpu_h": {
-      "vertical": 6445.3,
-      "conventional": 315.7
+      "vertical": 4135.5,
+      "conventional": 216.3
      }
     }
    },
    "high": {
     "2y": {
-     "cpu_h": 1748.9,
-     "longest_run_h": 145.0,
-     "hosted_waves": 28,
+     "cpu_h": 1124.8,
+     "longest_run_h": 93.0,
+     "hosted_waves": 18,
      "by_lab_cpu_h": {
-      "vertical": 1740.0,
-      "conventional": 8.9
+      "vertical": 1116.3,
+      "conventional": 8.5
      }
     },
     "5y": {
-     "cpu_h": 6854.3,
-     "longest_run_h": 564.5,
-     "hosted_waves": 109,
+     "cpu_h": 4403.6,
+     "longest_run_h": 362.1,
+     "hosted_waves": 70,
      "by_lab_cpu_h": {
-      "vertical": 6773.9,
-      "conventional": 80.4
+      "vertical": 4345.2,
+      "conventional": 58.5
      }
     },
     "10y": {
-     "cpu_h": 15705.9,
-     "longest_run_h": 1255.3,
-     "hosted_waves": 242,
+     "cpu_h": 10088.1,
+     "longest_run_h": 805.2,
+     "hosted_waves": 155,
      "by_lab_cpu_h": {
-      "vertical": 15063.7,
-      "conventional": 642.1
+      "vertical": 9662.5,
+      "conventional": 425.6
      }
     }
    }
@@ -1030,22 +1420,22 @@
    "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (round 6c's pilot (the fast arm, five years)); seconds_high doubles it"
   },
   "r6c_conventional_external_gpbo_generous": {
-   "seconds_2y": 47.4,
-   "seconds": 118.6,
-   "seconds_high": 237.1,
-   "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (round 6c's pilot (the fast arm, five years)); seconds_high doubles it"
+   "seconds_2y": 857.3,
+   "seconds": 2144.3,
+   "seconds_high": 4288.7,
+   "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'); seconds_high doubles it"
   },
   "r6c_vertical_parallel_saasbo_generous": {
-   "seconds_2y": 83101.4,
-   "seconds": 138552.7,
-   "seconds_high": 255027.2,
-   "how": "the SAAS cost model (2026-12-09T04:58:54Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "seconds_2y": 53421.7,
+   "seconds": 89176.0,
+   "seconds_high": 308552.2,
+   "how": "the SAAS cost model (2026-12-09T05:45:58Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.53 a new result at 1.21x t_fit (from the runner's timing fits on one CPU); the engine (round 6c's pilot (the fast arm, five years)); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
   },
   "r6c_conventional_external_saasbo_generous": {
-   "seconds_2y": 2679.7,
-   "seconds": 18694.2,
-   "seconds_high": 24123.2,
-   "how": "the SAAS cost model (2026-12-09T04:58:54Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "seconds_2y": 2545.4,
+   "seconds": 14056.8,
+   "seconds_high": 31189.9,
+   "how": "the SAAS cost model (2026-12-09T05:45:58Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.53 a new result at 1.21x t_fit (from the runner's timing fits on one CPU); the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
   },
   "r6c_vertical_parallel_bofn3_saas_generous": {
    "seconds_2y": 101241.8,
@@ -1066,23 +1456,32 @@
    "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (round 6c's pilot (the fast arm, five years)); seconds_high doubles it"
   },
   "r6c_conventional_external_gpbo_generous_d3652": {
-   "seconds_2y": 47.4,
-   "seconds": 237.1,
-   "seconds_high": 474.2,
-   "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (round 6c's pilot (the fast arm, five years)); seconds_high doubles it"
+   "seconds_2y": 857.3,
+   "seconds": 4288.7,
+   "seconds_high": 8577.3,
+   "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'); seconds_high doubles it"
   },
   "r6c_vertical_parallel_saasbo_generous_d3652": {
-   "seconds_2y": 83101.4,
-   "seconds": 139172.9,
-   "seconds_high": 255647.4,
-   "how": "the SAAS cost model (2026-12-09T04:58:54Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "seconds_2y": 53421.7,
+   "seconds": 89895.8,
+   "seconds_high": 309272.0,
+   "how": "the SAAS cost model (2026-12-09T05:45:58Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.53 a new result at 1.21x t_fit (from the runner's timing fits on one CPU); the engine (round 6c's pilot (the fast arm, five years)); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
   },
   "r6c_conventional_external_saasbo_generous_d3652": {
-   "seconds_2y": 2679.7,
-   "seconds": 78309.3,
-   "seconds_high": 151619.3,
-   "how": "the SAAS cost model (2026-12-09T04:58:54Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "seconds_2y": 2545.4,
+   "seconds": 54356.4,
+   "seconds_high": 187461.1,
+   "how": "the SAAS cost model (2026-12-09T05:45:58Z, twin/opt/saas6_cost.py): NUTS fits to the cap of 600, 0.53 a new result at 1.21x t_fit (from the runner's timing fits on one CPU); the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'); seconds_high: a fit at every result, the chain growing as n^3 past the largest n timed"
   }
+ },
+ "calibration": {
+  "fit_ratio": 0.53,
+  "fit_scale": 1.21,
+  "fits": 59,
+  "runs": [
+   "r6c_conventional_external_saasbo_generous_s0_d730 flaime_al (59 fits to n = 115)"
+  ],
+  "how": "the kept SAASBO runs' fits: 59 fits for 112 new results, 845 CPU s against t_fit's 695 s at the same n"
  },
  "bofn3_saas": {
   "vertical": {

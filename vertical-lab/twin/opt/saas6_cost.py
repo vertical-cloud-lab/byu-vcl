@@ -178,28 +178,60 @@ def acq_law(rows, policy: str = "saasbo") -> dict:
 
 
 # ------------------------------------------------------------------------------------------------- the estimate
-def arm_cost(key, law, res_runs, horizon, cap=CAP, refresh=False, bound="low") -> dict:
-    """One run's NUTS CPU seconds for one campaign over ``horizon`` days: a fit at each new result from n = 4 (GP-BO
-    proposes space-filling designs until it has 4 results) up to the cap, after which the GP is kept as it is
-    (``gp.Node.fit``'s rule). ``refresh``: as if the cap's rule refit at
-    every further result (a fit at n = cap each), the cost should that rule change."""
+def calibration(rows, laws) -> dict:
+    """What the arm's own runs say about its fits (the kept SAASBO runs' ``nuts_fit`` rows at the defaults, each
+    campaign that reached n = 20): ``fit_ratio``, fits per new result past the third (the policy refits when it is
+    asked to decide, so results that come back between two decisions share a fit), and ``fit_scale``, a fit's CPU
+    seconds against ``t_fit`` at the same n (the arm's data, and the run's other work beside it). Without such rows: a
+    fit at every new result, at the timing fits' cost."""
+    by = {}
+    for r in rows:
+        if r["event"] == "nuts_fit" and r.get("policy") == "saasbo" and r.get("defaults") and r.get("campaign") in laws:
+            by.setdefault((r.get("run_id"), r["campaign"]), []).append(r)
+    fitted = steps = 0
+    act = pred = 0.0
+    used = []
+    for (rid, k), rs in sorted(by.items(), key=str):
+        ns = sorted(x["n"] for x in rs)
+        if ns[-1] < 20:
+            continue
+        fitted += len(ns)
+        steps += ns[-1] - 3
+        act += sum(x["cpu_s"] for x in rs)
+        pred += sum(t_fit(laws[k], x["n"]) for x in rs)
+        used.append(f"{rid} {k} ({len(ns)} fits to n = {ns[-1]})")
+    if not fitted:
+        return dict(fit_ratio=1.0, fit_scale=1.0, fits=0, runs=[],
+                    how="no SAASBO run in the record yet: a fit at every new result, at the timing fits' cost")
+    ratio, scale = round(fitted / steps, 2), round(act / pred, 2)
+    return dict(fit_ratio=ratio, fit_scale=scale, fits=fitted, runs=used,
+                how=(f"the kept SAASBO runs' fits: {fitted} fits for {steps} new results, {act:,.0f} CPU s against "
+                     f"t_fit's {pred:,.0f} s at the same n"))
+
+
+def arm_cost(key, law, res_runs, horizon, cap=CAP, refresh=False, bound="low", ratio=1.0, scale=1.0) -> dict:
+    """One run's NUTS CPU seconds for one campaign over ``horizon`` days: fits from n = 4 (GP-BO proposes
+    space-filling designs until it has 4 results) up to the cap, ``ratio`` of them a new result (``calibration``),
+    each ``scale`` times ``t_fit``; past the cap the GP is kept as it is (``gp.Node.fit``'s rule). ``refresh``: as if
+    the cap's rule took in further results, a fit at n = cap at the same ratio, the cost should that rule change."""
     c = counts_by_day(res_runs, horizon)
     N = int(round(c["median"]))
     ns = list(range(4, min(N, cap) + 1))
     extra = max(N - cap, 0) if refresh else 0
-    cpu = sum(t_fit(law, n, bound) for n in ns) + extra * t_fit(law, cap, bound)
-    return dict(results=N, results_lo=round(c["lo"]), results_hi=round(c["hi"]), fits=len(ns) + extra,
-                n_max=min(N, cap), nuts_cpu_s=round(cpu, 1), extrapolated=c["extrapolated"])
+    cpu = scale * ratio * (sum(t_fit(law, n, bound) for n in ns) + extra * t_fit(law, cap, bound))
+    return dict(results=N, results_lo=round(c["lo"]), results_hi=round(c["hi"]),
+                fits=round(ratio * (len(ns) + extra)), n_max=min(N, cap), nuts_cpu_s=round(cpu, 1),
+                extrapolated=c["extrapolated"])
 
 
-def run_cost(laws, res, eng, acq, days, refresh=False, bound="low") -> dict:
+def run_cost(laws, res, eng, acq, days, refresh=False, bound="low", ratio=1.0, scale=1.0) -> dict:
     """One SAASBO run of a lab over ``days``: the engine, each campaign's NUTS fits, and SAASBO's acquisitions (in the
     engine's figure when that came from a SAASBO run)."""
     out = dict(engine_cpu_s=round(eng["cpu_s_per_day"] * days, 1), campaigns={},
                acq_cpu_s=0.0 if eng["acq_included"] else round(acq["cpu_s"] * acq["per_day"] * days, 1))
     tot = out["engine_cpu_s"] + out["acq_cpu_s"]
     for k in D:
-        c = arm_cost(k, laws[k], res[k], days, refresh=refresh, bound=bound)
+        c = arm_cost(k, laws[k], res[k], days, refresh=refresh, bound=bound, ratio=ratio, scale=scale)
         out["campaigns"][k] = c
         tot += c["nuts_cpu_s"]
     out["run_cpu_s"] = round(tot, 1)
@@ -237,10 +269,13 @@ def estimate(source: str = "runner") -> dict:
                                                             (("1y", 365), ("2y", 730), ("3y", 1096), ("5y", FIVE),
                                                              ("10y", 3652))} for k in D})
         out["engine"][lab] = engine(lab, rows)
-    for scen, refresh in (("as_is", False), ("refresh_past_cap", True)):
+    cal = out["calibration"] = calibration(rows, laws)
+    R, K = cal["fit_ratio"], cal["fit_scale"]
+    for scen, refresh, ratio in (("as_is", False, R), ("every_result", False, 1.0), ("refresh_past_cap", True, R)):
         for bound in ("low", "high"):
             for h, days in HORIZONS.items():
-                per = {lab: run_cost(laws, res[lab], out["engine"][lab], acq, days, refresh, bound) for lab in LABS}
+                per = {lab: run_cost(laws, res[lab], out["engine"][lab], acq, days, refresh, bound, ratio, K)
+                       for lab in LABS}
                 out["runs"].setdefault(scen, {}).setdefault(bound, {})[h] = per
                 out["arms"].setdefault(scen, {}).setdefault(bound, {})[h] = dict(
                     cpu_h=round(sum(p["run_cpu_s"] for p in per.values()) * SEEDS / 3600, 1),
@@ -258,12 +293,13 @@ def estimate(source: str = "runner") -> dict:
             lab = c["lab"]
             eng = out["engine"][lab]
             if c["policy"] == "saasbo":
-                s2 = run_cost(laws, res[lab], eng, acq, 730)["run_cpu_s"]
-                lo = run_cost(laws, res[lab], eng, acq, c["days"])["run_cpu_s"]
-                hi = run_cost(laws, res[lab], eng, acq, c["days"], bound="high")["run_cpu_s"]
-                how = (f"the SAAS cost model ({out['made']}, twin/opt/saas6_cost.py): a NUTS fit at each new result "
-                       f"to the cap of {CAP}, t_fit from the {source}'s timing fits on one CPU; the engine "
-                       f"({eng['how']}); seconds_high grows the chain as n^3 past the largest n timed")
+                s2 = run_cost(laws, res[lab], eng, acq, 730, ratio=R, scale=K)["run_cpu_s"]
+                lo = run_cost(laws, res[lab], eng, acq, c["days"], ratio=R, scale=K)["run_cpu_s"]
+                hi = run_cost(laws, res[lab], eng, acq, c["days"], bound="high", scale=K)["run_cpu_s"]
+                how = (f"the SAAS cost model ({out['made']}, twin/opt/saas6_cost.py): NUTS fits to the cap of {CAP}, "
+                       f"{R:.2f} a new result at {K:.2f}x t_fit (from the {source}'s timing fits on one CPU); the "
+                       f"engine ({eng['how']}); seconds_high: a fit at every result, the chain growing as n^3 past "
+                       f"the largest n timed")
             elif c["policy"] == "gpbo":
                 g_runs = [r for r in _runs(lab, "gpbo") if r["days_run"] >= c["days"]] or _runs(lab, "gpbo")
                 if g_runs:
@@ -345,9 +381,12 @@ def markdown(c: dict) -> str:
     L += [""] + [f"* {lab}: {v['how']}." for lab, v in c["results"].items()]
     L += ["", "The median of the runs (their range in brackets); \\* past the runs' own days, at their last year's rate.",
           "", "## A full SAASBO arm (both labs, 12 seeds)", "",
-          "`as_is`: the GP is kept as it is once its rows pass the cap (`gp.Node.fit`'s rule, the default GP's too). "
-          "`refresh_past_cap`: a fit at n = 600 at every further result instead. `low` extrapolates the chain's power "
-          "law past the largest n timed; `high` grows it as n^3 from there. A run is serial (one fit after another), "
+          f"`as_is`: fits as the arm's own run made them ({c['calibration']['fit_ratio']:.2f} a new result, each "
+          f"{c['calibration']['fit_scale']:.2f}x the timing fits' cost: {c['calibration']['how']}), and the GP kept "
+          "as it is once its rows pass the cap (`gp.Node.fit`'s rule, the default GP's too). `every_result`: the same, "
+          "but a fit at every new result. `refresh_past_cap`: `as_is`, and past the cap a fit at n = 600 for further "
+          "results instead. `low` extrapolates the chain's power law past the largest n timed; `high` grows it as n^3 "
+          "from there. A run is serial (one fit after another), "
           "so the arm's wall time is its longest run's, every run on its own core; on GitHub-hosted runners that run "
           f"is carried across waves of {WAVE_H} h by round 6's checkpoints.", "",
           "| scenario | chain past the n timed | horizon | CPU-hours | automated lab | conventional lab "
