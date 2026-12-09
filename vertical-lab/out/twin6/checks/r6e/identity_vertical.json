@@ -1,0 +1,21 @@
+{
+ "a": {
+  "run_id": "r6c_vertical_parallel_fast_generous_s0_hpc1_d730",
+  "tree": "895a2d759771b31fc4dd07790d22ba88050c7b5e",
+  "commit": "98a0dc0ed648ae439e4499438f3b09f69f74b6b4",
+  "dirty": false,
+  "cpu_seconds": 146.2
+ },
+ "b": {
+  "run_id": "r6c_vertical_parallel_fast_generous_s0_no6c-cold_hpc1_cons_rule-cap_d730",
+  "tree": "6ee97501457a3ce91b4ecbf9177c0fc0c5719906",
+  "commit": "0b3f226e1c6f3c1c5c4538f032c7418afc1469a0",
+  "dirty": false,
+  "cpu_seconds": 142.5
+ },
+ "row_equal": true,
+ "log_equal": true,
+ "n_bookings": 59206,
+ "n_results": 7802,
+ "differences": []
+}

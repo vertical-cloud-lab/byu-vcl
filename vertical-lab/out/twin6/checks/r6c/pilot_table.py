@@ -1,5 +1,6 @@
-"""pilot.md from pilot.jsonl (out/twin6/checks/r6c/pilot.py): round 6d's pilot, round 6c's grid with the consumables
-never run out (``consum``). Round 6c's own pilot and its table are in ``pilot_6c/``. Everything is simulated."""
+"""pilot.md from pilot.jsonl (out/twin6/checks/r6c/pilot.py): round 6e's pilot, round 6d's grid with the consumables
+sized from each lab's own use and the lab learning from cold melts (``cold``). Round 6d's own pilot and its table are
+in ``pilot_6d/``, round 6c's in ``pilot_6c/``. Everything is simulated."""
 from __future__ import annotations
 
 import json
@@ -26,14 +27,9 @@ def _usd(x):
     return "-" if x is None else f"${x / 1e3:,.0f}k"
 
 
-def _st(r, k, src="r6c"):
-    """A run's stock record for campaign ``k``: round 6c's (``r6c.stock``: waits by kind and money by kind) or round
-    5's (``stock``)."""
-    if r is None:
-        return {}
-    if src == "r6c":
-        return (((r.get("r6c") or {}).get("stock") or {}).get(k)) or {}
-    return ((r.get("stock") or {}).get(k)) or {}
+def _st(r, k):
+    """A run's round 6c stock record for campaign ``k`` (``r6c.stock``: waits by kind and money by kind)."""
+    return ((((r or {}).get("r6c") or {}).get("stock") or {}).get(k)) or {}
 
 
 def _cons(r, k):
@@ -42,6 +38,10 @@ def _cons(r, k):
 
 def _at(r, d, k):
     return ((((r or {}).get("readouts") or {}).get("at") or {}).get(d, {}).get("campaigns") or {}).get(k) or {}
+
+
+def _cold(r, k):
+    return ((((r or {}).get("r6c") or {}).get("cold") or {}).get(k)) or {}
 
 
 def openings() -> dict:
@@ -65,18 +65,21 @@ def openings() -> dict:
     return out
 
 
-def same_run(a, b) -> bool:
-    """Two two-year runs that did the same: best new alloy, new alloys tested, every campaign's and the lab's money by
-    category, the stock's money and waits."""
+def same_work(a, b, days=READ) -> bool:
+    """Whether two runs did the same work to each readout: best new alloy, new alloys tested, and every campaign's
+    money other than the stock (prints, tests, powder, partners)."""
     if not (a and b):
         return False
-    ok = a["spend"] == b["spend"]
-    for k in CAMPS:
-        ca, cb = a["campaigns"][k], b["campaigns"][k]
-        ok &= ca["best_new"] == cb["best_new"] and ca["n_new_alloys"] == cb["n_new_alloys"] and ca["spent"] == cb["spent"]
-        sa, sb = _st(a, k), _st(b, k)
-        ok &= all(sa.get(x) == sb.get(x) for x in ("metal_wait_days", "cons_wait_days", "metal_usd", "cons_usd",
-                                                     "metal_left_usd", "cons_left_usd"))
+    ok = True
+    for d in days:
+        for k in CAMPS:
+            x, y = _at(a, d, k), _at(b, d, k)
+            if not (x and y):
+                return False
+            ok &= x.get("best_new") == y.get("best_new") and x.get("n_new_alloys") == y.get("n_new_alloys")
+            ok &= x.get("metal_usd") == y.get("metal_usd") and x.get("metal_wait_days") == y.get("metal_wait_days")
+            sx, sy = x.get("spend") or {}, y.get("spend") or {}
+            ok &= all(abs(sx.get(c, 0.0) - sy.get(c, 0.0)) < 0.02 for c in set(sx) | set(sy) if c != "consumables")
     return bool(ok)
 
 
@@ -86,113 +89,116 @@ def main():
     labs = [l for l in ("vertical", "conventional") if any(k[0] == l for k in by)]
     seeds = sorted({k[1] for k in by})
     trees = sorted({r["code"]["twin_tree"][:7] for r in recs if r.get("code", {}).get("twin_tree")})
-    L = ["# Round 6d's pilot: round 6c with the consumables never run out", "",
+    summ = dict(labs={})
+    L = ["# Round 6e's pilot: the consumables sized from each lab's own use, and learning from cold melts", "",
          "Made by `python out/twin6/checks/r6c/pilot.py table` from `pilot.jsonl` (`pilot.py run`), on twin tree "
-         f"{', '.join(f'`{t}`' for t in trees)}. Two seeds of the heuristic (aluminium) and the funnel (copper), both "
-         "labs, HPC scale 1. `main` is the grid as it now runs: every round 6c switch on, round 6d's `consum` "
-         "included (argon, the plates, the crucibles, the hBN nozzles and the BN spray stocked as metal is), generous "
-         "stock, five years, read at 2, 3 and 5 years. The two-year runs are against its two-year readout. Round "
-         "6c's own pilot (before `consum`) is in [`pilot_6c/`](pilot_6c/pilot.md). Everything is simulated.", ""]
+         f"{', '.join(f'`{t}`' for t in trees)}. Two seeds of the heuristic (aluminum) and the funnel (copper), both "
+         "labs, HPC scale 1. `main` is the grid as it now runs: every switch on (`used`, `hetero`, `stock`, `consum`, "
+         "`cold`), the consumables (argon, the plates, the crucibles, the hBN nozzles, the BN spray) sized from the "
+         "lab's own use, generous stock, five years, read at 2, 3 and 5 years. `cap` is the same with round 6d's "
+         "sizing (`cons_rule=cap`), on the same draws. The two-year runs are against `main`'s two-year readout. "
+         "Round 6d's pilot is in [`pilot_6d/`](pilot_6d/pilot.md), round 6c's in [`pilot_6c/`](pilot_6c/pilot.md). "
+         "Everything is simulated.", ""]
     # 1. waits
-    L += ["## 1. What waited: metal and the consumables", "",
-          "Charge-days waited (each charge or screen's wait, summed; several can wait at once) for a metal item and "
-          "for a consumable, to each readout of `main`; the items short in five years; and the consumables' waits "
-          "with round 5's reorder rule for them instead (`no-consum`, two years, the same draws).", "",
-          "| Lab | Seed | Campaign | Metal: charge-days at 2 / 3 / 5 y | Consumables: charge-days at 2 / 3 / 5 y | "
-          "Items short in 5 y | `no-consum`: consumables' charge-days at 2 y (items short) |",
+    L += ["## 1. What waited", "",
+          "Charge-days waited (each charge or screen's wait, summed; several can wait at once) for metal and for a "
+          "consumable, to each readout, with each sizing; and the consumables' waits with round 5's reorder rule for "
+          "them instead (`no-consum`, tier 2's `nocons`, two years, the same draws).", "",
+          "| Lab | Seed | Campaign | Metal at 2 / 3 / 5 y | Consumables, own use, at 2 / 3 / 5 y | "
+          "Consumables, round 6d's sizing, at 2 / 3 / 5 y | `no-consum`: consumables at 2 y (items short) |",
+          "|---|---|---|---|---|---|---|"]
+    waits = []
+    for lab in labs:
+        for s in seeds:
+            m, cp, nc = (by.get((lab, s, x)) for x in ("main", "cap", "no-consum"))
+            for k in CAMPS:
+                mw = [_at(m, d, k).get("metal_wait_days") for d in READ]
+                cw = [_at(m, d, k).get("cons_wait_days") for d in READ]
+                pw = [_at(cp, d, k).get("cons_wait_days") for d in READ]
+                waits += [w for w in mw + cw + pw if w is not None]
+                n = _st(nc, k)
+                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {' / '.join(_f(w, 1) for w in mw)} | "
+                         f"{' / '.join(_f(w, 1) for w in cw)} | {' / '.join(_f(w, 1) for w in pw)} | "
+                         f"{_f(n.get('cons_wait_days'), 0)} ({', '.join(n.get('cons_items_short') or []) or '-'}) |")
+    # 2. what each lab holds
+    op = openings()
+    L += ["", "## 2. What each lab holds", "",
+          "Each consumable's rule at t = 0 (the planning rate a day, the lead's 99th percentile drawn whole, the "
+          "reorder point and the order-up-to level), the opening stock (everything ordered at t = 0 and on the shelf "
+          "then; for the crucibles, the pool in rotation included), the stock's value on the shelf at 2, 3 and 5 "
+          "years, and the lowest stock at any week's end in five years, with the lab's own use (round 6e) and round "
+          "6d's sizing on the same draws. Seed 0 (seed 1's rules are the same; its stock is in the rows).", "",
+          "| Lab | Campaign | Item | Sizing | Rate a day / lead99, d / reorder point / order-up-to | Opening stock "
+          "(units, $) | On the shelf at 2 / 3 / 5 y | Lowest week (units) | Used in 5 y |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for lab in labs:
+        for k in CAMPS:
+            for it in CONSUM:
+                for lbl, nm in (("main", "own use"), ("cap", "round 6d")):
+                    m = by.get((lab, 0, lbl))
+                    x = (_cons(m, k).get("items") or {}).get(it)
+                    if not x or x.get("rule") != "generous":
+                        continue
+                    o = ((op.get((lab, 0, lbl)) or {}).get(k) or {}).get(it)
+                    rule = (f"{x['rate_d']:.3g} / {x['lead99_d']:.0f} / {x['reorder_point']:,.0f} / "
+                            f"{x['order_up_to']:,.0f}")
+                    sh = " / ".join(_usd(((_at(m, d, k).get("consumables") or {}).get(it) or {}).get("left_usd"))
+                                    for d in READ)
+                    L.append(f"| {LN[lab]} | {CN[k]} | {IN[it]} | {nm} | {rule} | "
+                             f"{_f(o[0], 0) if o else '-'} ({_usd(o[1]) if o else '-'}) | {sh} | "
+                             f"{_f(x.get('min_on_hand'), 1)} | {_f(x['used'], 1)} |")
+    L += ["", "The consumables' value on the shelf, all items, each campaign (seeds 0 and 1):", "",
+          "| Lab | Seed | Campaign | Opening stock: own use / round 6d's | On the shelf at 2 y | At 3 y | At 5 y |",
           "|---|---|---|---|---|---|---|"]
     for lab in labs:
         for s in seeds:
-            m, nc = by.get((lab, s, "main")), by.get((lab, s, "no-consum"))
             for k in CAMPS:
-                mw = " / ".join(_f(_at(m, d, k).get("metal_wait_days"), 1) for d in READ)
-                cw = " / ".join(_f(_at(m, d, k).get("cons_wait_days"), 1) for d in READ)
-                s5 = _st(m, k)
-                short = sorted(set(s5.get("metal_items_short") or []) | set(s5.get("cons_items_short") or [])
-                               | set(s5.get("other_items_short") or []))
-                n = _st(nc, k)
-                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {mw} | {cw} | {', '.join(short) or 'none'} | "
-                         f"{_f(n.get('cons_wait_days'), 0)} ({', '.join(n.get('cons_items_short') or []) or '-'}) |")
-    # 2. money
-    L += ["", "## 2. What the stock costs: metal and the consumables", "",
-          "Bought by two years and on the shelf at two years, never waiting (`on2y`, the five-year run's first two "
-          "years) against round 5's reorder rule with the same draws (`no-stock` for metal, `no-consum` for the "
-          "consumables, each with the other kind still never waiting); and bought by five years and on the shelf at "
-          "five (`main`). 'Extra' is the difference in what was bought by two years.", "",
-          "| Lab | Seed | Campaign | Metal: bought / left at 2 y | Reorder rule: bought / left | Extra | "
-          "Consumables: bought / left at 2 y | Reorder rule: bought / left | Extra | 5 y: metal bought / left | "
-          "5 y: consumables bought / left |",
-          "|---|---|---|---|---|---|---|---|---|---|---|"]
-    extra = []
+                a = sum(v[1] for v in ((op.get((lab, s, "main")) or {}).get(k) or {}).values())
+                b = sum(v[1] for v in ((op.get((lab, s, "cap")) or {}).get(k) or {}).values())
+                cells = []
+                for d in READ:
+                    x, y = _at(by.get((lab, s, "main")), d, k), _at(by.get((lab, s, "cap")), d, k)
+                    cells.append(f"{_usd(x.get('cons_left_usd'))} / {_usd(y.get('cons_left_usd'))}")
+                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {_usd(a)} / {_usd(b)} | " + " | ".join(cells) + " |")
+                summ["labs"].setdefault(lab, {}).setdefault(str(s), {})[k] = dict(
+                    opening_usd=dict(use=round(a, 2), cap=round(b, 2)),
+                    left_usd={d: dict(use=_at(by.get((lab, s, "main")), d, k).get("cons_left_usd"),
+                                      cap=_at(by.get((lab, s, "cap")), d, k).get("cons_left_usd")) for d in READ},
+                    bought_usd={d: dict(use=_at(by.get((lab, s, "main")), d, k).get("cons_usd"),
+                                        cap=_at(by.get((lab, s, "cap")), d, k).get("cons_usd")) for d in READ})
+    # 3. spend
+    L += ["", "## 3. What the change does to spend", "",
+          "The consumables bought by each readout (the opening stock included) with each sizing, and the change; and "
+          "the campaign's own money in all (stock, consumables, partners and services, the lab's stages: the row's "
+          "`spend`), with each sizing. Same work: whether the two runs did the same work to five years (best new "
+          "alloy, new alloys tested, metal's money and waits, and all money but the consumables'). The lab's shared "
+          "money (equipment, staff, buildings) doesn't depend on the sizing.", "",
+          "| Lab | Seed | Campaign | Consumables bought at 2 y: own use / round 6d's (change) | At 3 y | At 5 y | "
+          "Campaign's money at 5 y: own use / round 6d's | Same work |", "|---|---|---|---|---|---|---|---|"]
+    chg = {}
     for lab in labs:
         for s in seeds:
-            o2, ns, nc, m = (by.get((lab, s, x)) for x in ("on2y", "no-stock", "no-consum", "main"))
+            m, cp = by.get((lab, s, "main")), by.get((lab, s, "cap"))
+            sw = same_work(m, cp)
             for k in CAMPS:
-                g, n, c, g5 = _st(o2, k), _st(ns, k), _st(nc, k), _st(m, k)
-                exm = (g["metal_usd"] - n["metal_usd"]) if ("metal_usd" in g and "metal_usd" in n) else None
-                exc = (g["cons_usd"] - c["cons_usd"]) if ("cons_usd" in g and "cons_usd" in c) else None
-                extra.append((lab, k, exm, exc, (g.get("metal_left_usd", 0) - n.get("metal_left_usd", 0)),
-                               (g.get("cons_left_usd", 0) - c.get("cons_left_usd", 0)), g5))
-                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {_usd(g.get('metal_usd'))} / {_usd(g.get('metal_left_usd'))} | "
-                         f"{_usd(n.get('metal_usd'))} / {_usd(n.get('metal_left_usd'))} | {_usd(exm)} | "
-                         f"{_usd(g.get('cons_usd'))} / {_usd(g.get('cons_left_usd'))} | "
-                         f"{_usd(c.get('cons_usd'))} / {_usd(c.get('cons_left_usd'))} | {_usd(exc)} | "
-                         f"{_usd(g5.get('metal_usd'))} / {_usd(g5.get('metal_left_usd'))} | "
-                         f"{_usd(g5.get('cons_usd'))} / {_usd(g5.get('cons_left_usd'))} |")
-    # 3. each consumable
-    L += ["", "## 3. Each consumable over five years (`main`)", "",
-          "The rule (the planning rate a day, the lead's 99th percentile drawn whole and the reorder point, at "
-          "t = 0), the opening stock (everything ordered at t = 0 and on the shelf then; for the crucibles, the pool in "
-          "rotation included), what five years used, the orders (the opening ones included) and their money, what is "
-          "on the shelf at "
-          "the end, and the lowest stock at any week's end. Every row also carries the stock at each week's end and "
-          "every order (`pilot_rows.jsonl.xz`, `r6.r6c.consumables`).", "",
-          "| Lab | Seed | Campaign | Item | Rate a day / lead99, d / reorder point | Opening stock (units, $) | "
-          "Used in 5 y | Orders | Bought in 5 y (opening stock included) | On the shelf at 5 y (units, $) | Lowest week |",
-          "|---|---|---|---|---|---|---|---|---|---|---|"]
-    op = openings()
-    for lab in labs:
-        for s in seeds:
-            m = by.get((lab, s, "main"))
-            for k in CAMPS:
-                items = _cons(m, k).get("items") or {}
-                for it in CONSUM:
-                    x = items.get(it)
-                    if not x or (x.get("rule") != "generous" and not x.get("used")):
-                        continue
-                    o = ((op.get((lab, s, "main")) or {}).get(k) or {}).get(it)
-                    rule = (f"{x['rate_d']:.3g} / {x['lead99_d']:.0f} / {x['reorder_point']:,.0f}"
-                            if x.get("rule") == "generous" and x.get("rate_d") else "reorder rule")
-                    L.append(f"| {LN[lab]} | {s} | {CN[k]} | {IN[it]} | {rule} | "
-                             f"{_f(o[0], 0) if o else '-'} ({_usd(o[1]) if o else '-'}) | {_f(x['used'], 1)} | "
-                             f"{x['n_orders']} | {_usd(x['bought_usd'])} | {_f(x['on_hand'], 0)} ({_usd(x['left_usd'])}) | "
-                             f"{_f(x.get('min_on_hand'), 1)} |")
-    # 4. readouts
-    L += ["", "## 4. The five-year runs, read at 2, 3 and 5 years", "",
-          "Best new alloy (utility) and new alloys tested by each readout; the decade question's first day within 5, "
-          "2 and 1 % of the oracle's best (none: not within five years); the lab's money at five years.", "",
-          "| Lab | Seed | Campaign | Best new at 2 / 3 / 5 y | New alloys at 2 / 3 / 5 y | Day within 5 / 2 / 1 % | "
-          "Lab's money at 5 y |", "|---|---|---|---|---|---|---|"]
-    for lab in labs:
-        for s in seeds:
-            m = by.get((lab, s, "main"))
-            if not m:
-                continue
-            ro = m.get("readouts") or {}
-            for k in CAMPS:
-                bn = " / ".join(_f(_at(m, d, k).get("best_new"), 3) for d in READ)
-                nn = " / ".join(_f(_at(m, d, k).get("n_new_alloys"), 0) for d in READ)
-                w = (ro.get("within") or {}).get(k) or {}
-                wd = " / ".join(_f(w.get(p), 0) for p in ("0.05", "0.02", "0.01"))
-                lab5 = (ro.get("at") or {}).get("1826", {}).get("lab") or {}
-                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {bn} | {nn} | {wd} | "
-                         f"{_usd(sum(lab5.values())) if lab5 else '-'} |")
-    # 5. prefix identity
-    L += ["", "## 5. A two-year run is the five-year run's first two years", "",
+                cells = []
+                for d in READ:
+                    x, y = _at(m, d, k).get("cons_usd"), _at(cp, d, k).get("cons_usd")
+                    if x is not None and y is not None:
+                        chg.setdefault((lab, k, d), []).append(x - y)
+                    cells.append(f"{_usd(x)} / {_usd(y)} ({_usd(None if x is None or y is None else x - y)})")
+                t5 = sum((_at(m, "1826", k).get("spend") or {}).values()) if _at(m, "1826", k) else None
+                c5 = sum((_at(cp, "1826", k).get("spend") or {}).values()) if _at(cp, "1826", k) else None
+                L.append(f"| {LN[lab]} | {s} | {CN[k]} | " + " | ".join(cells) + f" | {_usd(t5)} / {_usd(c5)} | "
+                         f"{'yes' if sw else 'no'} |")
+            summ["labs"].setdefault(lab, {}).setdefault(str(s), {})["same_work_main_cap"] = sw
+    # 4. prefix identity
+    L += ["", "## 4. A two-year run is the five-year run's first two years", "",
           "`on2y` (two years) against `main`'s two-year readout: best new alloy, new alloys tested, the money by "
-          "campaign and category, and (round 6d) each consumable's use, money bought, stock, its value and its "
-          "waits, and metal's and the consumables' money. They should be equal.", "",
-          "| Lab | Seed | Results and money | Consumables and stock money |", "|---|---|---|---|"]
+          "campaign and category, each consumable's use, money bought, stock, its value and its waits, metal's and "
+          "the consumables' money, and (round 6e) the freezes read. They should be equal.", "",
+          "| Lab | Seed | Results and money | Consumables, stock money, freezes |", "|---|---|---|---|"]
+    prefix = []
     for lab in labs:
         for s in seeds:
             o2, m = by.get((lab, s, "on2y")), by.get((lab, s, "main"))
@@ -213,132 +219,122 @@ def main():
                 g = _st(o2, k)
                 okc.append(all(g.get(f) == c.get(f) for f in ("metal_usd", "metal_left_usd", "cons_usd",
                                                               "cons_left_usd", "cons_wait_days", "metal_wait_days")))
+                okc.append(c.get("cold_reads") == _cold(o2, k).get("reads"))
             ok.append(all(abs((at.get("lab") or {}).get(cat, 0.0) - v) < 0.02 for cat, v in o2["spend"]["lab"].items()))
+            prefix.append(all(ok) and bool(okc) and all(okc))
             L.append(f"| {LN[lab]} | {s} | {'yes' if all(ok) else 'NO: ' + str(ok)} | "
                      f"{'yes (' + str(len(okc)) + ' checks)' if okc and all(okc) else 'NO: ' + str(okc)} |")
-    # 6. each switch alone
-    L += ["", "## 6. Each switch off alone, and the plates bought early (two years, the same draws)", "",
-          "Best new alloy and new alloys tested at two years, against `on2y`, and whether the run did exactly what "
-          "`on2y` did (results, money by category, stock money and waits). `pre60` should: with `consum` on, the "
-          "plates' and nozzles' opening stock is on the shelf at t = 0 anyway.", "",
-          "| Lab | Seed | Run | Al best / tested | Cu best / tested | Same as `on2y` | CPU s |",
-          "|---|---|---|---|---|---|---|"]
-    moot = []
+    # 5. cold melts
+    L += ["", "## 5. Learning from cold melts (`cold`), two years", "",
+          "`on2y` (`cold` on) against `no-cold` (off, the same draws): the freezes the lab read, the melts it raised "
+          "(pours set hotter than the believed liquidus plus the design's superheat), those the furnace's 1,300 degC "
+          "capped, the lots poured hotter after a freeze and those stopped after a second freeze; and each campaign's "
+          "best new alloy and new alloys tested with `cold` on and off.", "",
+          "| Lab | Seed | Campaign | Freezes read | Melts raised | Capped | Hotter redos / stops | First freezes (day, "
+          "degC) | Best new: on / off | Tested: on / off |", "|---|---|---|---|---|---|---|---|---|---|"]
     for lab in labs:
         for s in seeds:
-            o2 = by.get((lab, s, "on2y"))
-            for lbl in ("on2y", "no-used", "no-hetero", "no-stock", "no-consum", "pre60", "r6b"):
-                r = by.get((lab, s, lbl))
-                if not r:
-                    continue
-                c = r["campaigns"]
-                same = "-" if lbl in ("on2y", "r6b") else ("yes" if same_run(r, o2) else "no")
-                if lbl == "pre60":
-                    moot.append(same == "yes")
-                L.append(f"| {LN[lab]} | {s} | {lbl} | {c['flaime_al']['best_new']:.3f} / "
-                         f"{c['flaime_al']['n_new_alloys']} | {c['onr_cu']['best_new']:.3f} / "
-                         f"{c['onr_cu']['n_new_alloys']} | {same} | {r['cpu_seconds']:,.0f} |")
-    # 7. crucible pools
-    L += ["", "## 7. The crucibles in rotation", "",
-          "With `consum` on, each family's pool is part of the opening stock, on the shelf at t = 0; with it off it "
-          "arrives after its order's lead (BYU's purchase order and a 21-day median). Runs that waited for a crucible "
-          "and the hours they waited, two years.", "",
-          "| Lab | Seed | Family | `on2y`: pool in on day / runs waited / hours | `no-consum`: pool in on day / runs "
-          "waited / hours |", "|---|---|---|---|---|"]
+            o2, nc = by.get((lab, s, "on2y")), by.get((lab, s, "no-cold"))
+            for k in CAMPS:
+                c = _cold(o2, k)
+                fz = ", ".join(f"{d:.0f}: {T:,.0f}" for d, _, T in (c.get("freezes") or [])[:4]) or "-"
+                a, b = (o2 or {}).get("campaigns", {}).get(k) or {}, (nc or {}).get("campaigns", {}).get(k) or {}
+                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {c.get('reads', '-')} | {c.get('melts_raised', '-')} | "
+                         f"{c.get('capped', '-')} | {c.get('redos', '-')} / {c.get('stops', '-')} | {fz} | "
+                         f"{_f(a.get('best_new'), 3)} / {_f(b.get('best_new'), 3)} | "
+                         f"{a.get('n_new_alloys', '-')} / {b.get('n_new_alloys', '-')} |")
+    L += ["", "And over five years (`main`): freezes read and melts raised to each readout.", "",
+          "| Lab | Seed | Campaign | Freezes read by 2 / 3 / 5 y | Melts raised in 5 y | Capped | Hotter redos / stops |",
+          "|---|---|---|---|---|---|---|"]
+    for lab in labs:
+        for s in seeds:
+            m = by.get((lab, s, "main"))
+            for k in CAMPS:
+                c = _cold(m, k)
+                fr = " / ".join(_f(_at(m, d, k).get("cold_reads"), 0) for d in READ)
+                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {fr} | {c.get('melts_raised', '-')} | {c.get('capped', '-')} | "
+                         f"{c.get('redos', '-')} / {c.get('stops', '-')} |")
+    # 6. nocons
+    L += ["", "## 6. The consumables allowed to run out (`no-consum`, tier 2's `nocons`), two years", "",
+          "`no-consum` against `on2y` (the same draws): what waited for a consumable, what was bought and left on the "
+          "shelf, and the results.", "",
+          "| Lab | Seed | Campaign | Charge-days waited (items short) | Consumables bought / left: `no-consum` | "
+          "`on2y` | Best new: `no-consum` / `on2y` | Tested |", "|---|---|---|---|---|---|---|---|"]
     for lab in labs:
         for s in seeds:
             o2, nc = by.get((lab, s, "on2y")), by.get((lab, s, "no-consum"))
             for k in CAMPS:
-                a = ((o2 or {}).get("crucibles") or {}).get(k) or {}
-                b = ((nc or {}).get("crucibles") or {}).get(k) or {}
-                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {_f(a.get('arrive_d'), 1)} / {a.get('runs_waited', '-')} / "
-                         f"{_f(a.get('wait_h_total'), 0)} | {_f(b.get('arrive_d'), 1)} / {b.get('runs_waited', '-')} / "
-                         f"{_f(b.get('wait_h_total'), 0)} |")
-    # 8. used equipment
-    L += ["", "## 8. What the automated lab bought used (round 6c's trade-off)", ""]
-    for s in seeds:
-        m = by.get(("vertical", s, "main"))
-        if not m:
-            continue
-        u = (m.get("r6c") or {}).get("used") or {}
-        L.append(f"* seed {s}: bought used {', '.join(u.get('bought') or []) or 'nothing'}; collected ourselves "
-                 f"{', '.join(u.get('collected') or []) or 'none'}; duds {', '.join(u.get('duds') or []) or 'none'}; "
-                 f"saved {_usd(u.get('usd_saved'))} in all")
-    # 9. noise
-    L += ["", "## 9. Heteroscedastic noise", ""]
+                g, n = _st(o2, k), _st(nc, k)
+                a, b = (nc or {}).get("campaigns", {}).get(k) or {}, (o2 or {}).get("campaigns", {}).get(k) or {}
+                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {_f(n.get('cons_wait_days'), 0)} "
+                         f"({', '.join(n.get('cons_items_short') or []) or '-'}) | {_usd(n.get('cons_usd'))} / "
+                         f"{_usd(n.get('cons_left_usd'))} | {_usd(g.get('cons_usd'))} / {_usd(g.get('cons_left_usd'))} | "
+                         f"{_f(a.get('best_new'), 3)} / {_f(b.get('best_new'), 3)} | "
+                         f"{a.get('n_new_alloys', '-')} / {b.get('n_new_alloys', '-')} |")
+    # 7. readouts
+    L += ["", "## 7. The five-year runs, read at 2, 3 and 5 years", "",
+          "Best new alloy (utility) and new alloys tested by each readout; the decade question's first day within 5, "
+          "2 and 1 % of the oracle's best (none: not within five years); the lab's money at five years.", "",
+          "| Lab | Seed | Campaign | Best new at 2 / 3 / 5 y | New alloys at 2 / 3 / 5 y | Day within 5 / 2 / 1 % | "
+          "Lab's money at 5 y |", "|---|---|---|---|---|---|---|"]
     for lab in labs:
         for s in seeds:
             m = by.get((lab, s, "main"))
             if not m:
                 continue
-            h = (m.get("r6c") or {}).get("hetero") or {}
-            n = (m.get("noise") or {}).get("counts")
-            L.append(f"* {LN[lab]}, seed {s}: readings given the absolute floor {json.dumps(h.get('readings_with_floor'))};"
-                     f" round 6b's counts (parts, sessions, runs, gas lots) {json.dumps(n)}")
-    # 10. CPU
-    L += ["", "## 10. CPU", "",
-          "The pilot's own CPU seconds. Some of its runs shared this 4-vCPU runner (two cores, two threads each) with "
-          "a third process (round 6d's identity check while the automated lab's five-year runs went, then the "
-          "diagnosis in `../r6d/al_fails.md` during seed 1's two-year runs), which puts two runs on one core and "
-          "raises their CPU seconds. [`../r6d/retime.md`](../r6d/retime.md) times the two-year runs again with nothing "
-          "else running; its factors are the ones `pilot_summary.json` keeps.", ""]
-    fac, f5 = {}, {}
+            ro = m.get("readouts") or {}
+            for k in CAMPS:
+                bn = " / ".join(_f(_at(m, d, k).get("best_new"), 3) for d in READ)
+                nn = " / ".join(_f(_at(m, d, k).get("n_new_alloys"), 0) for d in READ)
+                w = (ro.get("within") or {}).get(k) or {}
+                wd = " / ".join(_f(w.get(p), 0) for p in ("0.05", "0.02", "0.01"))
+                lab5 = (ro.get("at") or {}).get("1826", {}).get("lab") or {}
+                L.append(f"| {LN[lab]} | {s} | {CN[k]} | {bn} | {nn} | {wd} | "
+                         f"{_usd(sum(lab5.values())) if lab5 else '-'} |")
+    # 8. CPU
+    rd = HERE.parent / "r6e"
+    idt = {lab: json.loads((rd / f"identity_{lab}.json").read_text()) for lab in labs
+           if (rd / f"identity_{lab}.json").exists()}
+    L += ["", "## 8. CPU", "",
+          "The pilot's own CPU seconds on an EPYC 7763 runner (4 vCPU, two runs at a time), about 2.1 times a 9V45's "
+          "for the same code (`../batch.md`). Round 6d's two-year run of seed 0 on the same runner is "
+          "`../r6e/identity_<lab>.json`'s (round 6d's engine; also two at a time).", ""]
+    fac = {}
     for lab in labs:
-        on = [by[(lab, s, "on2y")]["cpu_seconds"] for s in seeds if (lab, s, "on2y") in by]
-        b6 = [by[(lab, s, "r6b")]["cpu_seconds"] for s in seeds if (lab, s, "r6b") in by]
-        nc = [by[(lab, s, "no-consum")]["cpu_seconds"] for s in seeds if (lab, s, "no-consum") in by]
-        m5 = [by[(lab, s, "main")]["cpu_seconds"] for s in seeds if (lab, s, "main") in by]
-        if on and b6:
-            fac[lab] = st.median(on) / st.median(b6)
-        if m5 and on:
-            f5[lab] = st.median(m5) / st.median(on)
-        L.append(f"* {LN[lab]}: two years with round 6d {_f(st.median(on) if on else None, 0)} CPU s, without `consum` "
-                 f"{_f(st.median(nc) if nc else None, 0)}, round 6b {_f(st.median(b6) if b6 else None, 0)} (ratio to "
-                 f"round 6b {_f(fac.get(lab), 2)}); five years {_f(st.median(m5) if m5 else None, 0)} "
-                 f"({_f(f5.get(lab), 2)} times two years)")
-    rt = HERE.parent / "r6d" / "retime.json"
-    clean = json.loads(rt.read_text())["factors"] if rt.exists() else {}
-    if clean:
-        L.append("* timed again alone (`../r6d/retime.md`): round 6d's two-year runs took "
-                 + "; ".join(f"{LN[lab]} {clean[lab]['r6d_over_r6b']:.2f} times round 6b's CPU and "
-                             f"{clean[lab]['consum_over_none']:.2f} times the same runs without `consum`"
-                             for lab in labs if lab in clean))
+        def med(lbl):
+            v = [by[(lab, s, lbl)]["cpu_seconds"] for s in seeds if (lab, s, lbl) in by]
+            return st.median(v) if v else None
+        on, nc, ncs, m5, cp5 = med("on2y"), med("no-cold"), med("no-consum"), med("main"), med("cap")
+        o0 = (by.get((lab, 0, "on2y")) or {}).get("cpu_seconds")
+        r6d = ((idt.get(lab) or {}).get("a") or {}).get("cpu_seconds")
+        fac[lab] = dict(cold_over_none=on / nc if on and nc else None, five_over_two=m5 / on if m5 and on else None,
+                        r6e_over_r6d_seed0=o0 / r6d if o0 and r6d else None,
+                        cap_over_use_5y=cp5 / m5 if cp5 and m5 else None)
+        L.append(f"* {LN[lab]}: two years {_f(on, 0)} CPU s (median of the seeds), without `cold` {_f(nc, 0)} "
+                 f"({_f(fac[lab]['cold_over_none'], 2)} with it), with the consumables allowed to run out {_f(ncs, 0)}; "
+                 f"five years {_f(m5, 0)} ({_f(fac[lab]['five_over_two'], 2)} times two years), with round 6d's sizing "
+                 f"{_f(cp5, 0)}; seed 0's two years against round 6d's engine on the same runner: "
+                 f"{_f(fac[lab]['r6e_over_r6d_seed0'], 2)}")
     # in one line
-    L += ["", "## In one line", ""]
-    if moot:
-        L.append(f"* `pre60` did exactly what `on2y` did in {sum(moot)} of {len(moot)} lab-seed pairs: with the "
-                 "consumables' opening stock on the shelf at t = 0, buying plates and nozzles 60 days earlier changes "
-                 "nothing.")
+    L += ["", "## In one line", "",
+          f"* Waits: {'none' if not any(waits) else 'SOME (see section 1)'}: no metal or consumable waited in either "
+          "lab at 2, 3 or 5 years with either sizing" if not any(waits) else
+          "* Waits: some consumable or metal waited (section 1)",
+          f"* Prefix identity: {sum(prefix)} of {len(prefix)} lab-seed pairs equal"]
     for lab in labs:
         for k in CAMPS:
-            v = [e for e in extra if e[0] == lab and e[1] == k]
-            em = [e[2] for e in v if e[2] is not None]
-            ec = [e[3] for e in v if e[3] is not None]
-            lm = [e[4] for e in v]
-            lc = [e[5] for e in v]
-            c5 = [e[6].get("cons_usd") for e in v if e[6].get("cons_usd") is not None]
-            l5 = [e[6].get("cons_left_usd") for e in v if e[6].get("cons_left_usd") is not None]
-            if em or ec:
-                L.append(f"* {LN[lab]} {CN[k]} (medians of the seeds): never waiting for metal bought "
-                         f"{_usd(st.median(em) if em else None)} more by two years than round 5's rule "
-                         f"({_usd(st.median(lm))} more of it on the shelf); for the consumables "
-                         f"{_usd(st.median(ec) if ec else None)} more ({_usd(st.median(lc))} more on the shelf); "
-                         f"consumables bought in five years {_usd(st.median(c5) if c5 else None)}, "
-                         f"{_usd(st.median(l5) if l5 else None)} of it still on the shelf at the end")
-    af = HERE.parent / "r6d" / "al_fails.md"
-    L += ["", "## 11. Seed 1's aluminium in the automated lab", "",
-          "With every switch on, seed 1's aluminium tested 186 new alloys in two years (round 6c's same seed: 685; "
-          "with `consum` on and any one other switch off: 602-639). From about day 150 most of its atomizer runs "
-          "failed as cold melts: the heuristic chose zirconium-bearing alloys and set the melt by the open "
-          "database's liquidus, which is below theirs, so its lots seldom reached the 30 g a print takes. "
-          + ("[`../r6d/al_fails.md`](../r6d/al_fails.md) runs it down, and whether `consum` makes it likelier."
-             if af.exists() else "")]
+            for d in READ:
+                v = chg.get((lab, k, d))
+                if v and d == "1826":
+                    L.append(f"* {LN[lab]} {CN[k]}: sizing the consumables from the lab's own use changes what they "
+                             f"cost by {_usd(st.median(v))} by five years (median of the seeds; "
+                             + ", ".join(f"{_usd(st.median(chg[(lab, k, dd)]))} by {int(dd) // 365} y"
+                                         for dd in READ[:2] if chg.get((lab, k, dd))) + ")")
     (HERE / "pilot.md").write_text("\n".join(L) + "\n")
-    (HERE / "pilot_summary.json").write_text(json.dumps(dict(
-        time_factor_fast=clean and {lab: clean[lab]["r6d_over_r6b"] for lab in clean} or fac,
-        time_factor_fast_pilot=fac, consum_cpu_factor={lab: clean[lab]["consum_over_none"] for lab in clean},
-        timed="checks/r6d/retime.json (alone)" if clean else "the pilot's own (some runs shared the runner)",
-        five_over_two_years_pilot=f5, pre60_same_as_on2y=moot), indent=1) + "\n")
+    summ.update(waits_any=bool(any(waits)), prefix_equal=prefix, cpu=fac,
+                change_usd={f"{lab}/{k}/{d}": v for (lab, k, d), v in chg.items()},
+                timed="the pilot's own, two runs at a time on an EPYC 7763")
+    (HERE / "pilot_summary.json").write_text(json.dumps(summ, indent=1) + "\n")
     print("\n".join(L))
 
 

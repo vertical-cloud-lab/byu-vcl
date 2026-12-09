@@ -1,0 +1,106 @@
+{
+ "what": "Round 6e's planning rates for the consumables (``twin/round6c.py`` ``CONS_USE``), from round 6d's pilot.",
+ "made_by": "python out/twin6/checks/r6e/cons_use.py",
+ "source": "checks/r6c/pilot_6d/pilot_rows.jsonl.xz",
+ "seeds": {
+  "vertical": [
+   1,
+   0
+  ],
+  "conventional": [
+   0,
+   1
+  ]
+ },
+ "busiest_52_weeks_per_day": {
+  "vertical": {
+   "flaime_al": {
+    "argon": 2.0915,
+    "cc_plate": 1.0143,
+    "crucible_coated": 0.4226
+   },
+   "onr_cu": {
+    "argon": 0.8144,
+    "bn_nozzle": 4.5495,
+    "bn_spray": 0.0152,
+    "cc_plate": 4.5495,
+    "crucible_coated": 0.7582
+   }
+  },
+  "conventional": {
+   "flaime_al": {
+    "argon": 0.0464,
+    "cc_plate": 0.15,
+    "crucible_coated": 0.0625
+   },
+   "onr_cu": {
+    "argon": 0.0477,
+    "bn_nozzle": 0.2665,
+    "bn_spray": 0.0009,
+    "cc_plate": 0.2665,
+    "crucible_coated": 0.0444
+   }
+  }
+ },
+ "five_year_mean_per_day": {
+  "vertical": {
+   "flaime_al": {
+    "argon": 1.5802,
+    "cc_plate": 0.8009,
+    "crucible_coated": 0.3337
+   },
+   "onr_cu": {
+    "argon": 0.6752,
+    "bn_nozzle": 3.7716,
+    "bn_spray": 0.0126,
+    "cc_plate": 3.7716,
+    "crucible_coated": 0.6286
+   }
+  },
+  "conventional": {
+   "flaime_al": {
+    "argon": 0.0409,
+    "cc_plate": 0.1321,
+    "crucible_coated": 0.055
+   },
+   "onr_cu": {
+    "argon": 0.0414,
+    "bn_nozzle": 0.2311,
+    "bn_spray": 0.0008,
+    "cc_plate": 0.2311,
+    "crucible_coated": 0.0385
+   }
+  }
+ },
+ "round6d_planning_rate_t0": {
+  "vertical": {
+   "flaime_al": {
+    "argon": 6.56843,
+    "cc_plate": 3.25939,
+    "crucible_coated": 1.69643
+   },
+   "onr_cu": {
+    "argon": 2.21248,
+    "bn_nozzle": 10.72386,
+    "bn_spray": 0.1,
+    "cc_plate": 10.72386,
+    "crucible_coated": 2.78026
+   }
+  },
+  "conventional": {
+   "flaime_al": {
+    "argon": 0.35,
+    "cc_plate": 0.34286,
+    "crucible_coated": 0.14286
+   },
+   "onr_cu": {
+    "argon": 0.35,
+    "bn_nozzle": 1.23215,
+    "bn_spray": 0.07,
+    "cc_plate": 1.23215,
+    "crucible_coated": 0.20535
+   }
+  }
+ },
+ "equals_round6c_CONS_USE": true
+}

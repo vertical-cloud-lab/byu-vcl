@@ -1,22 +1,22 @@
-"""Round 6c's pilot (Sterling's answers, PR 427, 2026-12-05), run again for round 6d (2026-12-09: the switch
-``consum``, the consumables never run out): two seeds of the cheap policies (the heuristic on aluminium and the funnel
-on copper), both labs, at HPC scale 1, as round 6b's pilot was. Round 6c's own pilot is in ``pilot_6c/``.
+"""Round 6c's pilot (Sterling's answers, PR 427, 2026-12-05), run again for round 6e (2026-12-09: the consumables
+sized from each lab's own use, and the switch ``cold``, the lab learning from cold melts): two seeds of the cheap
+policies (the heuristic on aluminum and the funnel on copper), both labs, at HPC scale 1, as round 6b's pilot was.
+Round 6d's own pilot is in ``pilot_6d/``, round 6c's in ``pilot_6c/``.
 
     TWIN_PIN=portable PYTHONHASHSEED=0 python out/twin6/checks/r6c/pilot.py run [--lab LAB] [--workers N]
     python out/twin6/checks/r6c/pilot.py table        # pilot.md from pilot.jsonl
 
 Per lab and seed:
 
-* ``main``: round 6c as the grid runs it (every switch on, ``consum`` included, generous stock), five years, read at
-  two, three and five;
-* ``on2y``: the same, two years: its row must equal ``main``'s two-year readout (prefix identity at a real length);
-* ``r6b``: round 6b as tier 1b would have run it (the Dec 4 notes, the reorder rule), two years: what the answers
-  change, and the CPU they add (not the same draws: round 6b draws two years of market, round 6c ten);
-* ``pre60``: decision 6's sensitivity, the plates and hBN nozzles ordered 60 days before t = 0, two years: with
-  ``consum`` on it should be ``on2y`` exactly (their opening stock is on the shelf at t = 0 anyway);
-* ``no-hetero``, ``no-stock`` (round 5's reorder rule for metal), ``no-consum`` (round 5's reorder rule for the
-  consumables) and, in the automated lab, ``no-used``: each switch off alone, two years, against ``on2y`` (the same
-  draws).
+* ``main``: round 6e as the grid runs it (every switch on, ``cold`` included, the consumables sized from the lab's own
+  use, generous stock), five years, read at two, three and five;
+* ``cap``: the same with round 6d's sizing of the consumables (``cons_rule=cap``), five years: what the new sizing
+  does to the stock on the shelf and the money at two, three and five years, on the same draws;
+* ``on2y``: ``main``, two years: its row must equal ``main``'s two-year readout (prefix identity at a real length);
+* ``no-cold``: ``cold`` off (round 6d's lab, with round 6e's sizing), two years: what learning from cold melts
+  changes, against ``on2y`` (the same draws);
+* ``no-consum``: the consumables on round 5's reorder rule (allowed to run out), two years: tier 2's ``nocons``,
+  against ``on2y``.
 
 Each run goes in a fresh interpreter. ``pilot.jsonl`` keeps a summary of each; ``pilot_rows.jsonl.xz`` the rows.
 Everything is simulated.
@@ -50,14 +50,11 @@ def cfgs(labs=None):
         for s in SEEDS:
             h = dict(hpc=dict(scale=SCALE))
             out.append(("main", B._cfg(lab, plan, "fast", "generous", s, days=B.DAYS6C, r6c=True, **h)))
+            out.append(("cap", B._cfg(lab, plan, "fast", "generous", s, days=B.DAYS6C, r6c=True, cons_rule="cap",
+                                      **h)))
             out.append(("on2y", B._cfg(lab, plan, "fast", "generous", s, days=730, r6c=True, **h)))
-            out.append(("r6b", B._cfg(lab, plan, "fast", "reorder", s, days=730, **h)))
-            out.append(("pre60", B._cfg(lab, plan, "fast", "generous", s, days=730, r6c=True, pre0=60, **h)))
-            out.append(("no-hetero", B._cfg(lab, plan, "fast", "generous", s, days=730, r6c="no-hetero", **h)))
-            out.append(("no-stock", B._cfg(lab, plan, "fast", "reorder", s, days=730, r6c="no-stock", **h)))
+            out.append(("no-cold", B._cfg(lab, plan, "fast", "generous", s, days=730, r6c="no-cold", **h)))
             out.append(("no-consum", B._cfg(lab, plan, "fast", "generous", s, days=730, r6c="no-consum", **h)))
-            if lab == "vertical":
-                out.append(("no-used", B._cfg(lab, plan, "fast", "generous", s, days=730, r6c="no-used", **h)))
     return out
 
 
@@ -73,7 +70,7 @@ def _summary(label, cfg, out) -> dict:
                spend=r6["spend"]["totals"], stock={k: {kk: v.get(kk) for kk in (
                    "mode", "n_charges", "n_stockouts", "days_waited", "stock_usd", "left_usd", "metal_wait_days",
                    "n_metal_waits", "metal_items_short", "other_wait_days", "other_items_short", "cons_rule",
-                   "cons_wait_days", "n_cons_waits", "cons_items_short")}
+                   "cons_sizing", "cons_wait_days", "n_cons_waits", "cons_items_short")}
                    for k, v in r6["stock"].items()},
                used=r6.get("used", {}).get("items"), noise=r6.get("dec4", {}).get("noise") if isinstance(
                    r6.get("dec4"), dict) else None)
@@ -84,7 +81,10 @@ def _summary(label, cfg, out) -> dict:
             for it, x in cr.get("items", {}).items():
                 w = x.pop("on_hand_weekly", None) or []
                 o = x.pop("orders", None) or []
-                x.update(min_on_hand=min(w) if w else None, first_order=o[0] if o else None)
+                x.update(min_on_hand=min(w) if w else None, first_order=o[0] if o else None,
+                         mean_on_hand=sum(w) / len(w) if w else None)
+        for cr in (rc.get("cold") or {}).values():   # round 6e: the first freezes stay here, all of them in the rows
+            cr["freezes"] = cr.get("freezes", [])[:20]
         rec["r6c"] = rc
         rec["crucibles"] = {f: {kk: v.get(kk) for kk in ("arrive_d", "melts", "runs_waited", "wait_h_total",
                                                           "wait_h_max", "most_in_use", "n")}
