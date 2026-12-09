@@ -66,8 +66,11 @@ def openings() -> dict:
 
 
 def same_work(a, b, days=READ) -> bool:
-    """Whether two runs did the same work to each readout: best new alloy, new alloys tested, and every campaign's
-    money other than the stock (prints, tests, powder, partners)."""
+    """Whether two runs did the same work to each readout: best new alloy, new alloys tested, metal's waits, and the
+    campaign's money for the work itself (the consumables a run uses, partners and services, the lab's stages). Not
+    the stock (``spend['stock']``, metal and the consumables bought on the stock rule): the market draws every order's
+    lead, office delay, backorder and fees from one stream (``supply.Market.rng``), so a different consumable order
+    moves metal's later draws, and with them its money by a little (neither waits)."""
     if not (a and b):
         return False
     ok = True
@@ -77,9 +80,9 @@ def same_work(a, b, days=READ) -> bool:
             if not (x and y):
                 return False
             ok &= x.get("best_new") == y.get("best_new") and x.get("n_new_alloys") == y.get("n_new_alloys")
-            ok &= x.get("metal_usd") == y.get("metal_usd") and x.get("metal_wait_days") == y.get("metal_wait_days")
+            ok &= x.get("metal_wait_days") == y.get("metal_wait_days")
             sx, sy = x.get("spend") or {}, y.get("spend") or {}
-            ok &= all(abs(sx.get(c, 0.0) - sy.get(c, 0.0)) < 0.02 for c in set(sx) | set(sy) if c != "consumables")
+            ok &= all(abs(sx.get(c, 0.0) - sy.get(c, 0.0)) < 0.02 for c in set(sx) | set(sy) if c != "stock")
     return bool(ok)
 
 
@@ -170,11 +173,15 @@ def main():
     L += ["", "## 3. What the change does to spend", "",
           "The consumables bought by each readout (the opening stock included) with each sizing, and the change; and "
           "the campaign's own money in all (stock, consumables, partners and services, the lab's stages: the row's "
-          "`spend`), with each sizing. Same work: whether the two runs did the same work to five years (best new "
-          "alloy, new alloys tested, metal's money and waits, and all money but the consumables'). The lab's shared "
+          "`spend`), with each sizing. Same work: whether the two runs did the same work to each readout (best new "
+          "alloy, new alloys tested, metal's waits, and the money for the work itself: the consumables a run uses, "
+          "partners and services, the lab's stages). Metal's money is beside it: the market draws every order's "
+          "lead, office delay, backorder and fees from one stream, so the consumables' different orders move metal's "
+          "later draws, and its money by a little; no metal waited with either sizing (section 1). The lab's shared "
           "money (equipment, staff, buildings) doesn't depend on the sizing.", "",
           "| Lab | Seed | Campaign | Consumables bought at 2 y: own use / round 6d's (change) | At 3 y | At 5 y | "
-          "Campaign's money at 5 y: own use / round 6d's | Same work |", "|---|---|---|---|---|---|---|---|"]
+          "Campaign's money at 5 y: own use / round 6d's | Metal bought at 5 y: own use / round 6d's | Same work |",
+          "|---|---|---|---|---|---|---|---|---|"]
     chg = {}
     for lab in labs:
         for s in seeds:
@@ -189,14 +196,17 @@ def main():
                     cells.append(f"{_usd(x)} / {_usd(y)} ({_usd(None if x is None or y is None else x - y)})")
                 t5 = sum((_at(m, "1826", k).get("spend") or {}).values()) if _at(m, "1826", k) else None
                 c5 = sum((_at(cp, "1826", k).get("spend") or {}).values()) if _at(cp, "1826", k) else None
+                m5, mc5 = _at(m, "1826", k).get("metal_usd"), _at(cp, "1826", k).get("metal_usd")
                 L.append(f"| {LN[lab]} | {s} | {CN[k]} | " + " | ".join(cells) + f" | {_usd(t5)} / {_usd(c5)} | "
-                         f"{'yes' if sw else 'no'} |")
+                         f"{_usd(m5)} / {_usd(mc5)} | {'yes' if sw else 'no'} |")
             summ["labs"].setdefault(lab, {}).setdefault(str(s), {})["same_work_main_cap"] = sw
     # 4. prefix identity
     L += ["", "## 4. A two-year run is the five-year run's first two years", "",
           "`on2y` (two years) against `main`'s two-year readout: best new alloy, new alloys tested, the money by "
           "campaign and category, each consumable's use, money bought, stock, its value and its waits, metal's and "
-          "the consumables' money, and (round 6e) the freezes read. They should be equal.", "",
+          "the consumables' money, and (round 6e) the freezes read before day 730 (a two-year run also reads freezes "
+          "after day 730, in atomizer runs it booked before then, and its own total counts them). They should be "
+          "equal.", "",
           "| Lab | Seed | Results and money | Consumables, stock money, freezes |", "|---|---|---|---|"]
     prefix = []
     for lab in labs:
@@ -219,7 +229,10 @@ def main():
                 g = _st(o2, k)
                 okc.append(all(g.get(f) == c.get(f) for f in ("metal_usd", "metal_left_usd", "cons_usd",
                                                               "cons_left_usd", "cons_wait_days", "metal_wait_days")))
-                okc.append(c.get("cold_reads") == _cold(o2, k).get("reads"))
+                cr = _cold(o2, k)                   # the freezes read before day 730: a two-year run also reads
+                fz = cr.get("freezes") or []        # some after it, in runs it booked before, which its own total
+                n2 = sum(1 for f in fz if f[0] < 730) if len(fz) == cr.get("reads") else cr.get("reads")   # counts
+                okc.append(c.get("cold_reads") == n2)
             ok.append(all(abs((at.get("lab") or {}).get(cat, 0.0) - v) < 0.02 for cat, v in o2["spend"]["lab"].items()))
             prefix.append(all(ok) and bool(okc) and all(okc))
             L.append(f"| {LN[lab]} | {s} | {'yes' if all(ok) else 'NO: ' + str(ok)} | "
