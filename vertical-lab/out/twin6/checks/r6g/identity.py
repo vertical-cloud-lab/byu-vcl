@@ -1,6 +1,6 @@
 """Round 6g's switch off gives round 6f's runs exactly (round 6's standard: a new switch, off, changes nothing).
 
-    python out/twin6/checks/r6g/identity.py [REFERENCE]   # from vertical-lab; writes identity.json beside this file
+    python out/twin6/checks/r6g/identity.py [--on] [REFERENCE]   # from vertical-lab; identity.json (identity_on.json)
 
 Round 6c's short GP-check runs (``twin.gpcheck6``'s ``runs_r6c``: the conventional lab's BOFN and pKGFN and the
 automated lab's BOFN, each in its own pinned interpreter, as the check runs them) on this tree, with round 6g's switch
@@ -8,10 +8,11 @@ automated lab's BOFN, each in its own pinned interpreter, as the check runs them
 round 6f wrote on its own engine (``out/twin6/checks/gpcheck_r6c.json`` as committed in dfe40ab, before round 6g
 re-writes it): each run's row, event log and GP state must hash the same.
 
-``--on`` runs them with ``bound`` on instead, at the grid's threshold (``round6c.BOUND_H``), and reports the same
-three hashes against round 6f's: none of these runs reaches the threshold (their largest node has at most about 1,000
-rows by day 290), so the event log and the GP state must be round 6f's, and only the row, which reports the switch's
-settings, may differ.
+``--on`` runs them with ``bound`` on instead, at the grid's threshold (``round6c.BOUND_H``), with the one thing the
+switch adds to a row, its report (``r6.r6c.r6f.campaigns.<campaign>.bound``: the threshold, each GP's bound and rows,
+and its switches), left out of the row: none of these runs reaches the threshold (their largest node has at most
+about 1,000 rows by day 290), so the row, the event log and the GP state must all be round 6f's, which shows that the
+re-written reference (``gpcheck_r6c.json``, whose rows carry the report) differs from round 6f's in that report alone.
 
 Everything is simulated.
 """
@@ -28,12 +29,22 @@ VL = HERE.parents[3]
 if str(VL) not in sys.path:
     sys.path.insert(0, str(VL))
 OFF = ("bound",)
+BASE = "dfe40ab"                                   # round 6f's head, which round 6g started from
 
 
 def one(name: str, on: bool) -> dict:
     from twin import round6c
     if not on:
         round6c.R6C = tuple(k for k in round6c.R6C if k not in OFF)
+    else:                                          # the switch's report left out of the row
+        f6 = round6c.report6f
+
+        def report6f(tw, _f=f6):
+            out = _f(tw)
+            for v in out.get("campaigns", {}).values():
+                v.pop("bound", None)
+            return out
+        round6c.report6f = report6f
     from twin import gpcheck6 as G
     r = G.run(name)
     return r
@@ -46,10 +57,14 @@ def main(argv) -> int:
     on = "--on" in argv
     argv = [a for a in argv if a != "--on"]
     from twin import gpcheck6 as G
-    ref_file = Path(argv[0]) if argv else G.REF_R6C
-    raw = Path(ref_file).read_bytes()
+    if argv:
+        raw = Path(argv[0]).read_bytes()
+    else:                                          # round 6f's, as committed before round 6g re-wrote it
+        raw = subprocess.run(["git", "show", f"{BASE}:vertical-lab/out/twin6/checks/gpcheck_r6c.json"], cwd=VL,
+                             capture_output=True, check=True).stdout
     ref = json.loads(raw)["runs_r6c"]
-    out = dict(what=("round 6g's switch (bound) on, at round6c.BOUND_H" if on else "round 6g's switch (bound) off")
+    out = dict(what=("round 6g's switch (bound) on, at round6c.BOUND_H, its report left out of the row" if on
+                     else "round 6g's switch (bound) off")
                + ": round 6c's short GP-check runs against round 6f's reference",
                reference="out/twin6/checks/gpcheck_r6c.json as committed in dfe40ab (round 6f)",
                reference_sha256=hashlib.sha256(raw).hexdigest(), runs={})
@@ -64,7 +79,7 @@ def main(argv) -> int:
             continue
         r = json.loads(lines[-1])
         same = {k: r[k] == ref[name][k] for k in ("row", "log", "gp")}
-        ok &= (same["log"] and same["gp"]) if on else all(same.values())
+        ok &= all(same.values())
         out["runs"][name] = dict(same=same, seconds=r.get("seconds"), n_results=r.get("n_results"),
                                  n_bookings=r.get("n_bookings"))
         print(name, same, r.get("seconds"), flush=True)

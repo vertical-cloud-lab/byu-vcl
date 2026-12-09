@@ -230,6 +230,48 @@ def markdown_net(res, min_rows=190) -> str:
     return "\n".join(L) + "\n"
 
 
+def tally() -> str:
+    """The network-node studies together (subset_net_bofn3.json, subset_net_pkgfn3.json): each rule's mean rank among
+    the subset rules, case by case (a node output at one m), on the next results' RMSE and log density and on the rank
+    correlation with the full GP's mean. Writes subset_net.md and subset_net.json."""
+    rules = ("6g", "6g_both", "6g_spread", "newest", "half", "random")
+    mets = (("next_rmse", 1, "RMSE"), ("next_lpd", -1, "log density"), ("rank_corr_full", -1, "rank corr."))
+    tot = {r: {k: 0.0 for _, _, k in mets} for r in rules}
+    cases = []
+    for pol in ("bofn3", "pkgfn3"):
+        R = json.loads((HERE / f"subset_net_{pol}.json").read_text())
+        for s_ in R["nodes"]:
+            by = {}
+            for r in s_["runs"]:
+                if r["rule"] != "full":
+                    by.setdefault(r["m"], []).append(r)
+            for m, rs in by.items():
+                cases.append(dict(policy=pol, node=s_["node"], output=s_["output"], N=s_["N"], m=m))
+                for key, sign, lab in mets:
+                    for i, r in enumerate(sorted(rs, key=lambda r: sign * r[key])):
+                        tot[r["rule"]][lab] += i + 1
+    n = len(cases)
+    res = {r: {k: round(v / n, 2) for k, v in t.items()} for r, t in tot.items()}
+    for r in res:
+        res[r]["all"] = round(sum(res[r][k] for _, _, k in mets) / len(mets), 2)
+    L = ["# Round 6g: which rows a network's node keeps", "",
+         f"Both network studies together (`subset_net_bofn3.md`, `subset_net_pkgfn3.md`): {n} cases (a node output "
+         "at half and a quarter of its rows), each rule ranked 1-6 among the six on the next results' RMSE and log "
+         "density and on its mean's rank correlation with the full GP's; the mean rank, lower is better. Made by "
+         "`subset.py --tally`. Everything is simulated.", "",
+         "| rule | RMSE | log density | rank corr. | all |", "|---|---|---|---|---|"]
+    for r in sorted(res, key=lambda r: res[r]["all"]):
+        v = res[r]
+        L.append(f"| {r} | {v['RMSE']:.2f} | {v['log density']:.2f} | {v['rank corr.']:.2f} | {v['all']:.2f} |")
+    L += ["", "`half` is round 6e's cap rule at m: the newest half and a random half of the rest (gp.recent_rows). "
+          "`6g` keeps the newest quarter, the best quarter of the rest and a space-filling half (gp.subset_rows, "
+          "tail top), `6g_both` the best eighth and the worst eighth instead of the best quarter, `6g_spread` no best "
+          "share (the newest quarter and a space-filling three quarters)."]
+    (HERE / "subset_net.json").write_text(json.dumps(dict(cases=cases, mean_rank=res), indent=1) + "\n")
+    (HERE / "subset_net.md").write_text("\n".join(L) + "\n")
+    return "\n".join(L)
+
+
 def markdown(res) -> str:
     L = ["# Round 6g: the bounded GP's subset rule against fitting on every row", "",
          f"Made {res['made']} by `out/twin6/checks/r6g/subset.py` on {res['machine']}. A GP-BO GP fitted on the first "
@@ -256,7 +298,11 @@ def main(argv=None) -> int:
     ap.add_argument("--evals", type=int, default=600)
     ap.add_argument("--net", default=None, help="bofn3 or pkgfn3: the network's nodes instead (subset_net.json)")
     ap.add_argument("--min-rows", type=int, default=190)
+    ap.add_argument("--tally", action="store_true", help="the network studies together (subset_net.md)")
     a = ap.parse_args(argv)
+    if a.tally:
+        print(tally())
+        return 0
     if a.net:
         from twin import repro as R
         res = dict(made=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
