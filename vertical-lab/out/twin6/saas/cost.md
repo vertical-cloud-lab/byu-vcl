@@ -1,6 +1,6 @@
 # What the SAAS comparison costs: the SAAS cost model
 
-Made 2026-12-09T06:40:39Z by `python -m twin.opt.saas6 estimate` (`twin/opt/saas6_cost.py`) from `timings.jsonl`. CPU-hours on one CPU of the timing fits' machine; 12 seeds; the GP's cap 600. Everything is simulated.
+Made 2026-12-09T07:35:39Z by `python -m twin.opt.saas6 estimate` (`twin/opt/saas6_cost.py`) from `timings.jsonl`. CPU-hours on one CPU of the timing fits' machine; 12 seeds; the GP's cap 600. Everything is simulated.
 
 ## A fit's cost
 
@@ -15,12 +15,12 @@ CPU seconds of one NUTS fit at BoTorch's defaults: JAX's compile (the median) pl
 
 | lab | campaign | 1 y | 2 y | 3 y | 5 y | 10 y |
 |---|---|---|---|---|---|---|
-| vertical | flaime_al | 372 (313-431) | 974 (831-1,118) | 1,455 (1,405-1,505) | 2,133 (1,969-2,297) | 3,828 (3,134-4,522)* |
-| vertical | onr_cu | 26 (3-50) | 268 (268-268) | 506 (496-515) | 1,016 (1,011-1,022) | 2,251 (2,221-2,282)* |
+| vertical | flaime_al | 163 (163-163) | 238 (238-238) | 537 (537-537) | 1,950 (1,950-1,950) | 5,924 (5,924-5,924)* |
+| vertical | onr_cu | 5 (5-5) | 216 (216-216) | 317 (317-317) | 502 (502-502) | 957 (957-957)* |
 | conventional | flaime_al | 78 (73-84) | 166 (163-168) | 247 (243-251) | 367 (327-407) | 642 (522-762)* |
 | conventional | onr_cu | 2 (1-2) | 6 (6-7) | 12 (11-13) | 22 (21-24) | 55 (54-56)* |
 
-* vertical: round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept.
+* vertical: round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/).
 * conventional: round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept.
 
 The median of the runs (their range in brackets); \* past the runs' own days, at their last year's rate.
@@ -31,24 +31,24 @@ The median of the runs (their range in brackets); \* past the runs' own days, at
 
 | scenario | chain past the n timed | horizon | CPU-hours | automated lab | conventional lab | wall time: the longest run (h) | hosted waves |
 |---|---|---|---|---|---|---|---|
-| as_is | low | 2y | 330 | 321 | 8 | 26.8 | 6 |
-| as_is | low | 5y | 583 | 536 | 47 | 44.6 | 9 |
-| as_is | low | 10y | 721 | 540 | 181 | 45.0 | 9 |
-| as_is | high | 2y | 613 | 605 | 8 | 50.4 | 10 |
-| as_is | high | 5y | 1,043 | 985 | 58 | 82.1 | 16 |
-| as_is | high | 10y | 1,327 | 989 | 338 | 82.4 | 16 |
-| every_result | low | 2y | 341 | 328 | 14 | 27.3 | 6 |
-| every_result | low | 5y | 629 | 547 | 82 | 45.6 | 9 |
-| every_result | low | 10y | 880 | 551 | 329 | 45.9 | 9 |
-| every_result | high | 2y | 631 | 617 | 14 | 51.4 | 10 |
-| every_result | high | 5y | 1,109 | 1,005 | 104 | 83.7 | 17 |
-| every_result | high | 10y | 1,634 | 1,009 | 625 | 84.1 | 17 |
-| refresh_past_cap | low | 2y | 893 | 884 | 8 | 73.7 | 15 |
-| refresh_past_cap | low | 5y | 3,409 | 3,362 | 47 | 280.2 | 54 |
-| refresh_past_cap | low | 10y | 7,673 | 7,457 | 216 | 621.4 | 120 |
-| refresh_past_cap | high | 2y | 2,021 | 2,013 | 8 | 167.7 | 33 |
-| refresh_past_cap | high | 5y | 7,894 | 7,835 | 58 | 652.9 | 126 |
-| refresh_past_cap | high | 10y | 17,849 | 17,423 | 426 | 1,451.9 | 280 |
+| as_is | low | 2y | 57 | 48 | 8 | 4.0 | 1 |
+| as_is | low | 5y | 515 | 468 | 47 | 39.0 | 8 |
+| as_is | low | 10y | 788 | 607 | 181 | 50.6 | 10 |
+| as_is | high | 2y | 58 | 49 | 8 | 4.1 | 1 |
+| as_is | high | 5y | 878 | 819 | 58 | 68.2 | 14 |
+| as_is | high | 10y | 1,394 | 1,056 | 338 | 88.0 | 17 |
+| every_result | low | 2y | 63 | 49 | 14 | 4.1 | 1 |
+| every_result | low | 5y | 559 | 477 | 82 | 39.8 | 8 |
+| every_result | low | 10y | 947 | 618 | 329 | 51.5 | 10 |
+| every_result | high | 2y | 63 | 50 | 14 | 4.2 | 1 |
+| every_result | high | 5y | 939 | 835 | 104 | 69.6 | 14 |
+| every_result | high | 10y | 1,701 | 1,076 | 625 | 89.7 | 18 |
+| refresh_past_cap | low | 2y | 57 | 48 | 8 | 4.0 | 1 |
+| refresh_past_cap | low | 5y | 2,548 | 2,501 | 47 | 208.4 | 41 |
+| refresh_past_cap | low | 10y | 9,283 | 9,067 | 216 | 755.6 | 146 |
+| refresh_past_cap | high | 2y | 58 | 49 | 8 | 4.1 | 1 |
+| refresh_past_cap | high | 5y | 5,960 | 5,902 | 58 | 491.8 | 95 |
+| refresh_past_cap | high | 10y | 22,451 | 22,026 | 426 | 1,835.5 | 353 |
 
 ## Calibration: the fits as the arm's own runs made them
 
@@ -61,22 +61,22 @@ The median of the runs (their range in brackets); \* past the runs' own days, at
 
 | horizon | lab | engine CPU-h | acquisitions CPU-h | campaign | results | fits | NUTS CPU-h | run CPU-h |
 |---|---|---|---|---|---|---|---|---|
-| 2y | vertical | 0.07 | 0.07 | flaime_al | 974 | 585 | 25.01 | 26.75 |
-| 2y | vertical | 0.07 | 0.07 | onr_cu | 268 | 260 | 1.61 | 26.75 |
+| 2y | vertical | 1.18 | 0.07 | flaime_al | 238 | 230 | 1.90 | 4.04 |
+| 2y | vertical | 1.18 | 0.07 | onr_cu | 216 | 209 | 0.89 | 4.04 |
 | 2y | conventional | 0.24 | 0.00 | flaime_al | 166 | 86 | 0.47 | 0.71 |
 | 2y | conventional | 0.24 | 0.00 | onr_cu | 6 | 2 | 0.00 | 0.71 |
-| 5y | vertical | 0.17 | 0.17 | flaime_al | 2,133 | 585 | 25.01 | 44.65 |
-| 5y | vertical | 0.17 | 0.17 | onr_cu | 1,016 | 585 | 19.30 | 44.65 |
+| 5y | vertical | 2.96 | 0.17 | flaime_al | 1,950 | 585 | 25.01 | 39.02 |
+| 5y | vertical | 2.96 | 0.17 | onr_cu | 502 | 489 | 10.88 | 39.02 |
 | 5y | conventional | 0.60 | 0.00 | flaime_al | 367 | 193 | 3.30 | 3.90 |
 | 5y | conventional | 0.60 | 0.00 | onr_cu | 22 | 10 | 0.01 | 3.90 |
-| 10y | vertical | 0.34 | 0.34 | flaime_al | 3,828 | 585 | 25.01 | 45.00 |
-| 10y | vertical | 0.34 | 0.34 | onr_cu | 2,251 | 585 | 19.30 | 45.00 |
+| 10y | vertical | 5.92 | 0.34 | flaime_al | 5,924 | 585 | 25.01 | 50.57 |
+| 10y | vertical | 5.92 | 0.34 | onr_cu | 957 | 585 | 19.30 | 50.57 |
 | 10y | conventional | 1.19 | 0.00 | flaime_al | 642 | 316 | 13.87 | 15.10 |
 | 10y | conventional | 1.19 | 0.00 | onr_cu | 55 | 28 | 0.04 | 15.10 |
 
 ## The engine, outside the NUTS fits
 
-* vertical: 0.34 CPU s a simulated day, from round 6c's pilot (the fast arm, five years).
+* vertical: 5.83 CPU s a simulated day, from the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'.
 * conventional: 1.17 CPU s a simulated day, from the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'.
 * SAASBO's acquisitions: the median saasbo call's CPU seconds and calls a simulated day (408 rows): 0.267 CPU s a call, 1.27 calls a day.
 
@@ -93,13 +93,13 @@ the SAAS cost model (twin/opt/saas6_cost.py, rough): tier 1's bofn3 engine by da
 
 | group | two years (CPU s) | its days (CPU s) | high |
 |---|---|---|---|
-| `r6c_vertical_parallel_gpbo_generous` | 248 | 620 | 1,240 |
+| `r6c_vertical_parallel_gpbo_generous` | 4,363 | 10,913 | 10,913 |
 | `r6c_conventional_external_gpbo_generous` | 857 | 2,144 | 4,289 |
-| `r6c_vertical_parallel_saasbo_generous` | 96,308 | 160,746 | 301,441 |
+| `r6c_vertical_parallel_saasbo_generous` | 14,538 | 140,470 | 250,482 |
 | `r6c_conventional_external_saasbo_generous` | 2,545 | 14,057 | 31,190 |
 | `r6c_vertical_parallel_bofn3_saas_generous` | 101,242 | 205,936 | 218,189 |
 | `r6c_conventional_external_bofn3_saas_generous` | 3,376 | 9,001 | 9,001 |
-| `r6c_vertical_parallel_gpbo_generous_d3652` | 248 | 1,240 | 2,481 |
+| `r6c_vertical_parallel_gpbo_generous_d3652` | 4,363 | 21,826 | 21,826 |
 | `r6c_conventional_external_gpbo_generous_d3652` | 857 | 4,289 | 8,577 |
-| `r6c_vertical_parallel_saasbo_generous_d3652` | 96,308 | 161,987 | 302,682 |
+| `r6c_vertical_parallel_saasbo_generous_d3652` | 14,538 | 182,049 | 322,744 |
 | `r6c_conventional_external_saasbo_generous_d3652` | 2,545 | 54,356 | 187,461 |
