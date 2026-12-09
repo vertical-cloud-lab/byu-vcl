@@ -28,12 +28,13 @@
 #   bash orc.sh status [smoke | twin PLAN | lpbf]        queue, GPU types, node features, quota; then the smoke
 #                                                        results, what each of a plan's jobs has left, or where the
 #                                                        engine and the renders stand
-#   bash orc.sh pack smoke | twin PLAN | lpbf [SCENE]    what fetch brings back, as one tarball, home paths and
-#                                                        the username scrubbed (fetch calls it)
-#   bash orc.sh fetch smoke | twin PLAN | lpbf [SCENE]   ON THE RUNNER, in this repo's checkout: pack over the open
-#                                                        connection, copy, unpack; for the twin, fold the rows in
-#                                                        with vertical-lab/ci/twin_slices.py fold; for lpbf, the
-#                                                        timings, the jobs and 6 frames of the scene (no video)
+#   bash orc.sh pack smoke | twin PLAN | lpbf [SCENE ...]   what fetch brings back, as one tarball, home paths
+#                                                        and the username scrubbed (fetch calls it)
+#   bash orc.sh fetch smoke | twin PLAN | lpbf [SCENE ...]  ON THE RUNNER, in this repo's checkout: pack over the
+#                                                        open connection, copy, unpack; for the twin, fold the rows
+#                                                        in with vertical-lab/ci/twin_slices.py fold; for lpbf, this
+#                                                        run's jobs and timings, and per scene a contact sheet and
+#                                                        the video's size and sha256 (no video)
 #
 # submit is safe to repeat and is how preempted tasks get rerun: a task that was cancelled rather than requeued,
 # hit its time limit or failed still has runs to do and is no longer queued, so it goes back in. Settings come
@@ -203,7 +204,8 @@ setup_lpbf() {  # PR 488's GPU computer, without root: lpbf-videos/unreal at REF
     for s in $LPBF_SCENES; do urls+=("$LPBF_BUNDLES_URL/$s.tar.zst"); done
     bash "$BOX/fetch.sh" "${urls[@]}" | scrub          # about 1.1 GB; a bundle already there is kept
     # the unversioned "module load ffmpeg" is 7.0.1-pzg5pll, which has no libx264; the render job loads this one too
-    if module load "$FFMPEG_MODULE" 2>/dev/null && ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264; then
+    # grep -c, not -q: -q stops reading at the first match, ffmpeg dies of SIGPIPE, and pipefail calls that a failure
+    if module load "$FFMPEG_MODULE" 2>/dev/null && ffmpeg -hide_banner -encoders 2>/dev/null | grep -c libx264 > /dev/null; then
         echo "ffmpeg: $FFMPEG_MODULE, with libx264"
     else
         echo "no ffmpeg with libx264 in $FFMPEG_MODULE: encode.sh will fail; set FFMPEG_MODULE"
@@ -525,8 +527,8 @@ pack() {  # smoke | twin PLAN -> prints the tarball's path under the home direct
         mkdir -p "$tmp/rows"
         cp -r "$(twin_dir "$3")/stage/." "$tmp/rows/"
         ;;
-    lpbf) pack_lpbf "$tmp/lpbf" "${3:-video2_install}" "$stamp" ;;
-    *) die "usage: orc.sh pack smoke | twin PLAN | lpbf [SCENE]" ;;
+    lpbf) pack_lpbf "$tmp/lpbf" "$stamp" "${@:3}" ;;
+    *) die "usage: orc.sh pack smoke | twin PLAN | lpbf [SCENE ...]" ;;
     esac
     python3 "$HERE/twin_orc.py" scrub "$tmp" >&2
     out="$WORK/fetch/$WHAT-$stamp.tar.gz"
@@ -535,44 +537,80 @@ pack() {  # smoke | twin PLAN -> prints the tarball's path under the home direct
     echo "${out#"$HOME"/}"
 }
 
-# DIR SCENE STAMP: one scene's render brought back without its video: the jobs' accounting and logs, chain.sh's
-# timing.tsv, the build's result, the head, notes and tail of each Unreal log (the whole logs run to megabytes),
-# 6 evenly spaced frames, and the video's size and length (it stays on ORC)
+# DIR STAMP [SCENE ...]: a render brought back without its videos. This run's jobs, which are those submitted since
+# LPBF_SINCE (YYYYMMDD; by default the UTC day of the newest job in jobs.txt): their accounting and logs, chain.sh's
+# timing rows and log since then, and the kept engine's MANIFEST.txt. Then for each scene (by default each one
+# timing.tsv has a row for since then): a contact sheet of 6 evenly spaced frames (contact.jpg, 640x360 each), when
+# the first and last frame were written, the video's size, sha256 and stream (it stays on ORC), the build's result,
+# and the head, notes and tail of each Unreal log (the whole logs run to megabytes). FRAMES=1 adds the 6 frames as
+# full-size PNGs (about 2.5 MB each, so not by default).
 pack_lpbf() {
-    local d="$1" scene="$2" root id ids f
+    local d="$1" stamp="$2" since since_epoch ids id last
+    shift 2
     lpbf_env
-    root="$LPBF_WORK/lpbf"
-    [ -d "$root" ] || die "no ${root/#"$HOME"/\~}: setup lpbf first"
-    mkdir -p "$d/logs" "$d/frames"
-    echo "$scene" > "$d/scene.txt"
-    echo "$3" > "$d/stamp.txt"
+    LPBF_ROOT="$LPBF_WORK/lpbf"
+    [ -d "$LPBF_ROOT" ] || die "no ${LPBF_ROOT/#"$HOME"/\~}: setup lpbf first"
+    mkdir -p "$d/logs"
+    since="${LPBF_SINCE:-$(awk 'END {print substr($3, 1, 8)}' "$LPBF_WORK/jobs.txt" 2> /dev/null)}"
+    [[ $since =~ ^[0-9]{8}$ ]] || since=19700101
+    since_epoch="$(date -u -d "${since:0:4}-${since:4:2}-${since:6:2}" +%s)"
     if [ -s "$LPBF_WORK/jobs.txt" ]; then
-        cp "$LPBF_WORK/jobs.txt" "$d/jobs.txt"
-        ids="$(awk '{print $1}' "$LPBF_WORK/jobs.txt" | paste -sd, -)"
-        # Eligible too: a render submitted behind the unpack waits for it, which isn't time in the queue
-        SLURM_TIME_FORMAT=%s sacct -X -n -P -j "$ids" \
-            --format=JobID,JobName,Partition,QOS,State,ExitCode,Submit,Start,End,Elapsed,NodeList,Eligible \
-            > "$d/sacct.txt" 2> /dev/null || rm -f "$d/sacct.txt"
-        for id in $(awk '{print $1}' "$LPBF_WORK/jobs.txt"); do
-            cp "$WORK"/logs/lpbf-*_"$id".out "$d/logs/" 2> /dev/null || true
-        done
+        awk -v s="$since" 'substr($3, 1, 8) >= s' "$LPBF_WORK/jobs.txt" > "$d/jobs.txt"
+        # the results' folder is named for this run's newest render submission, so fetching again refreshes it
+        last="$(awk '$2 == "render" {s = $3} END {print s}' "$d/jobs.txt")"
+        [[ $last =~ ^[0-9]{8}T[0-9]{6}Z$ ]] && stamp="$last"
+        ids="$(awk '{print $1}' "$d/jobs.txt" | paste -sd, -)"
+        if [ -n "$ids" ]; then
+            # Eligible too: a render submitted behind the unpack waits for it, which isn't time in the queue
+            SLURM_TIME_FORMAT=%s sacct -X -n -P -j "$ids" \
+                --format=JobID,JobName,Partition,QOS,State,ExitCode,Submit,Start,End,Elapsed,NodeList,Eligible \
+                > "$d/sacct.txt" 2> /dev/null || rm -f "$d/sacct.txt"
+            for id in $(awk '{print $1}' "$d/jobs.txt"); do
+                cp "$WORK"/logs/lpbf-*_"$id".out "$d/logs/" 2> /dev/null || true
+            done
+        fi
     fi
-    cp "$root/out/timing.tsv" "$root/out/status.txt" "$d/" 2> /dev/null || true
-    cp "$root/bundles/$scene/build_result.json" "$d/" 2> /dev/null || true
-    for f in "$root/logs/chain.log" "$root/logs/build_$scene.log"; do
-        [ -f "$f" ] && cp "$f" "$d/logs/"
-    done
-    for f in "$root/logs/ue_build_$scene.log" "$root/logs/ue_render_$scene.log"; do
+    echo "$stamp" > "$d/stamp.txt"
+    echo "$since" > "$d/since.txt"
+    awk -F'\t' -v e="$since_epoch" '$3 >= e' "$LPBF_ROOT/out/timing.tsv" > "$d/timing.tsv" 2> /dev/null || true
+    cp "$LPBF_ROOT/out/status.txt" "$d/" 2> /dev/null || true
+    tail -n 600 "$LPBF_ROOT/logs/chain.log" > "$d/logs/chain.log" 2> /dev/null || true
+    if [ -s "$UE_KEEP/MANIFEST.txt" ]; then kept "$(cat "$UE_KEEP/MANIFEST.txt")" > "$d/engine_kept.txt"; fi
+    if [ "$#" -eq 0 ]; then   # every scene with a timing row since then, in the order they started
+        # shellcheck disable=SC2046  # scene names have no spaces
+        set -- $(awk -F'\t' '!seen[$2]++ {print $2}' "$d/timing.tsv")
+    fi
+    [ "$#" -gt 0 ] || die "no scene has run since $since (LPBF_SINCE=YYYYMMDD, or name the scenes)"
+    module load "$FFMPEG_MODULE" 2> /dev/null || true
+    for id in "$@"; do pack_scene "$d/$id" "$id"; done
+    printf '%s\n' "$@" > "$d/scenes.txt"
+}
+
+# DIR SCENE: one scene's part of pack lpbf
+pack_scene() {
+    local o="$1" s="$2" f id n i lay filt inputs=() pk=()
+    mkdir -p "$o/logs"
+    cp "$LPBF_ROOT/bundles/$s/build_result.json" "$o/" 2> /dev/null || true
+    cp "$LPBF_ROOT/bundles/$s/scene.json" "$o/.scene.json" 2> /dev/null || true
+    if [ -s "$o/.scene.json" ]; then   # the record's frame count and rate, not its meshes and keys
+        python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); json.dump({k: d.get(k) for k in ("name", "fps", "size", "n_frames", "meshes", "triangles", "materials") if not isinstance(d.get(k), (list, dict))}, open(sys.argv[2], "w"))' \
+            "$o/.scene.json" "$o/record.json" 2> /dev/null || true
+        rm -f "$o/.scene.json"
+    fi
+    if [ -f "$LPBF_ROOT/logs/build_$s.log" ]; then cp "$LPBF_ROOT/logs/build_$s.log" "$o/logs/"; fi
+    for f in "$LPBF_ROOT/logs/ue_build_$s.log" "$LPBF_ROOT/logs/ue_render_$s.log"; do
         [ -f "$f" ] || continue
         id="$(basename "$f" .log)"
-        head -n 400 "$f" | cut -c1-400 > "$d/logs/$id.head.txt"
+        head -n 400 "$f" | cut -c1-400 > "$o/logs/$id.head.txt"
         grep -anE "Error|Fatal|Warning: .*(RHI|Vulkan|GPU|Lumen|Ray)|LogVulkanRHI|LogRHI|RayTracing|LogMovieRenderPipeline: (Display|Warning|Error)" "$f" \
-            | grep -v "LogMovieRenderPipeline: Display: .*Frame:" | tail -n 300 | cut -c1-400 > "$d/logs/$id.notes.txt" || true
-        tail -n 300 "$f" | cut -c1-400 > "$d/logs/$id.tail.txt"
-        echo "$(wc -l < "$f") lines, $(du -h "$f" | cut -f1)" > "$d/logs/$id.size.txt"
+            | grep -v "LogMovieRenderPipeline: Display: .*Frame:" | tail -n 300 | cut -c1-400 > "$o/logs/$id.notes.txt" || true
+        tail -n 300 "$f" | cut -c1-400 > "$o/logs/$id.tail.txt"
+        echo "$(wc -l < "$f") lines, $(du -h "$f" | cut -f1)" > "$o/logs/$id.size.txt"
     done
-    python3 - "$root/frames/$scene" "$d/frames" << 'PY'
-import os, re, shutil, sys
+    # 6 evenly spaced frames, and when the first and last were written: the render's own pace, without the editor's
+    # start-up
+    mapfile -t pk < <(python3 - "$LPBF_ROOT/frames/$s" "$o" << 'PY'
+import json, os, re, sys
 src, dst = sys.argv[1:3]
 fr = {}
 for r, _, fs in os.walk(src):
@@ -583,20 +621,38 @@ for r, _, fs in os.walk(src):
 ks = sorted(fr)
 if ks:
     pick = sorted({ks[round(i * (len(ks) - 1) / 5)] for i in range(6)})
-    for k in pick:
-        shutil.copy(fr[k], os.path.join(dst, "frame_%05d.png" % k))
-    print("frames: %d rendered, kept %s" % (len(ks), pick), file=sys.stderr)
-    # when the first and the last frame were written: the render's own pace, without the editor's start-up
     t = sorted(os.path.getmtime(p) for p in fr.values())
-    with open(os.path.join(os.path.dirname(dst), "frames.json"), "w") as fh:
-        fh.write('{"count": %d, "first": %.1f, "last": %.1f}\n' % (len(t), t[0], t[-1]))
+    json.dump({"count": len(t), "first": round(t[0], 1), "last": round(t[-1], 1), "picked": pick},
+              open(os.path.join(dst, "frames.json"), "w"))
+    for k in pick:
+        print(fr[k])
 PY
-    f="$root/out/$scene.mp4"
+    )
+    n="${#pk[@]}"
+    if [ "$n" -gt 0 ]; then
+        # a 3-wide grid of 640x360 tiles with a 4 px gap, as the 2026-12-06 contact sheet (1936x732 for 6)
+        lay=""
+        filt=""
+        for i in "${!pk[@]}"; do
+            inputs+=(-i "${pk[$i]}")
+            filt+="[$i:v]scale=640:360,pad=644:364:2:2:black[t$i];"
+            lay+="${lay:+|}$(( (i % 3) * 644 ))_$(( (i / 3) * 364 ))"
+            if [ -n "${FRAMES:-}" ]; then cp "${pk[$i]}" "$o/frame_$(basename "${pk[$i]}")"; fi
+        done
+        for i in "${!pk[@]}"; do filt+="[t$i]"; done
+        if [ "$n" -gt 1 ]; then
+            filt+="xstack=inputs=$n:layout=$lay:fill=black,pad=iw+4:ih+4:2:2:black"
+        else
+            filt+="pad=iw+4:ih+4:2:2:black"
+        fi
+        ffmpeg -nostdin -v error -y "${inputs[@]}" -filter_complex "$filt" -frames:v 1 -q:v 3 "$o/contact.jpg" ||
+            echo "$s: no contact sheet (ffmpeg failed)" >&2
+    fi
+    f="$LPBF_ROOT/out/$s.mp4"
     if [ -f "$f" ]; then
-        module load "$FFMPEG_MODULE" 2> /dev/null || true
-        { echo "path: ${f/#"$HOME"/\~}"; echo "bytes: $(stat -c %s "$f")"
+        { echo "path: ${f/#"$HOME"/\~}"; echo "bytes: $(stat -c %s "$f")"; echo "sha256: $(sha256sum "$f" | cut -c1-64)"
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames \
-              -show_entries format=duration -of default=nw=1 "$f" 2> /dev/null || true; } > "$d/video.txt"
+              -show_entries format=duration -of default=nw=1 "$f" 2> /dev/null || true; } > "$o/video.txt"
     fi
 }
 
@@ -623,8 +679,8 @@ fetch() {  # on the runner
         [ -f "$top/vertical-lab/$plan" ] || die "usage: orc.sh fetch twin out/twin6/slices/<plan>.json (on the plan's branch)"
         remote="$(orc_pack twin "$plan")" || die "pack failed on ORC"
         ;;
-    lpbf) remote="$(orc_pack lpbf "${plan:-video2_install}")" || die "pack failed on ORC" ;;
-    *) die "usage: orc.sh fetch smoke | twin PLAN | lpbf [SCENE]" ;;
+    lpbf) remote="$(orc_pack lpbf "${@:3}")" || die "pack failed on ORC" ;;
+    *) die "usage: orc.sh fetch smoke | twin PLAN | lpbf [SCENE ...]" ;;
     esac
     case "$remote" in vcl_hpc/fetch/*.tar.gz | */fetch/*.tar.gz) ;; *) die "pack failed on ORC" ;; esac
     tmp="$(mktemp -d)"

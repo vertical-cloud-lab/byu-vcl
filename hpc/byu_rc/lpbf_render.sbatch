@@ -61,7 +61,9 @@ ulimit -n "$(ulimit -Hn)" 2>/dev/null || true
 # ffmpeg with libx264 for encode.sh. ORC has two builds of ffmpeg 7.0.1, and the unversioned "module load ffmpeg"
 # gives 7.0.1-pzg5pll, which has no libx264: the 2026-12-06 encode failed with "Unrecognized option 'preset'".
 module load "${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}" 2>/dev/null || true
-ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264 \
+# grep -c, not -q: under pipefail, -q's early exit kills ffmpeg with SIGPIPE, and the check failed on 2026-12-09
+# although the module had libx264 (the encodes worked)
+ffmpeg -hide_banner -encoders 2>/dev/null | grep -c libx264 > /dev/null \
     || echo "no ffmpeg with libx264 (FFMPEG_MODULE=${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}): encode.sh will fail"
 # The engine: ~/vcl_hpc/lpbf_work/ue/UnrealEngine, else the lasting copy in the group directory, used in place
 # (UE_KEEP, made by orc.sh keep lpbf; README, section 3)
