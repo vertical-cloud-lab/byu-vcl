@@ -63,6 +63,14 @@ PR's commit (`ad7a2a1`), the digital-alloy-lab commit (`61c286c`), how the print
 it replaces. The 2026-12-01 uploads are still up: the upload-only credential can't unlist or delete them, so that
 needs a `@claude-youtube` run.
 
+**Video 4b's chamber shots came out dark again** (mean brightness, sampled twice a second). The 2026-12-05 notes
+flagged its fill light for a second look. Its shots inside the printer from about 108 s to 194 s sit at 35 to 75 out of 255,
+against a median of 104 for the whole video. `look.json`'s fill keys for `video4b_print` were made from the
+2026-12-01 render, and 4b's cameras have changed since. Before the re-render, make them again from this render:
+`python unreal/fill_keys.py video4b_print.mp4 > keys.json`, cut to the dark shots, and put them under `fill.keys`.
+Video 2 has no dark stretch: its darkest sample is 92. Video 4a's dip at 129 to 140 s is a black screen
+in the foreground, filling a third of the frame, not the light.
+
 **No labeled cut of this render yet.** The release had none. To make one (see [`../labels/README.md`](../labels/README.md)):
 `python labels/overlay.py draw --base video1_build.mp4 --out video1_build_labeled.mp4`. The join has 3,641 frames
 where `v1_overlay.json` expects 3,640, because `video1_tray.mp4` came out of `encode.sh` one frame longer than its
