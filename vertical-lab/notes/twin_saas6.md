@@ -306,7 +306,10 @@ Some readings of the table:
   five-year `saas` experiment comes to about 560 to 920 CPU-hours.
 * **BOFN-SAAS (`saas_bofn`) is rough:** about 57 to 61 CPU-hours a five-year automated-lab run and 2.5 in the
   conventional lab, so about 720 to 760 CPU-hours for 12 seeds. It is round 6's BOFN engine plus a chain per SAAS
-  node output at every new row up to 300, with tier 1's row rates. It is not calibrated on a BOFN-SAAS run (§5).
+  node output at every new row up to 300, with tier 1's row rates. It is not calibrated. The one BOFN-SAAS run (§5),
+  a year of the conventional lab, cost 782 CPU s; the model gives about twice that for the same year. Its chains
+  were fewer than the model's (results between decisions share a chain, as in SAASBO), and its acquisitions cost as
+  much as its chains.
 
 ### 4.4 Where it can run
 
@@ -344,15 +347,38 @@ The study was not run: this session had no ORC connection.
 ## 5. Runs made here
 
 Round 6c, generous stock, seed 0, on the runner, one CPU each. Each is kept in
-[`out/twin6/saas/runs/`](../out/twin6/saas/runs/), its fits and acquisitions in the record.
+[`out/twin6/saas/runs/`](../out/twin6/saas/runs/), its fits and acquisitions in the record. The default GP's fits are
+MAP fits, not NUTS, and GP-BO's acquisitions are not recorded.
 
-| Run | Days | Results (aluminum, copper) | NUTS fits (CPU s) | Acquisitions (CPU s) | Run CPU s |
+| Run | Arm | Days | Results (aluminum, copper) | NUTS fits (CPU s) | Acquisitions (CPU s) | Run CPU s |
+|---|---|---|---|---|---|---|
+| `r6c_vertical_parallel_saasbo_generous_s0_d180` | SAASBO | 180 | 1, 0 | 0 | 0 | 200 |
+| `r6c_vertical_parallel_saasbo_generous_s0_d330` | SAASBO | 330 | 100, 1 | 95 (1,225) | 229 (107) | 1,724 |
+| `r6c_conventional_external_saasbo_generous_s0_d730` | SAASBO | 730 | 115, 3 | 59 (845) | 179 (31) | 1,702 |
+| `r6c_vertical_parallel_gpbo_generous_s0` | GP-BO | 1,826 | 1,950, 502 | none (274 MAP fits, 262 s) | | 10,914 |
+| `r6c_conventional_external_bofn3_saas_generous_s0_d365` | BOFN-SAAS | 365 | 5, 3 | 33 (185) | 200 (207) | 782 |
+
+A five-year GP-BO run of the conventional lab was stopped after 27 CPU-minutes to give its core to a SAASBO run.
+
+**BOFN-SAAS's year in the conventional lab.** Its 33 chains, one per output of a node each time the node had gained
+rows when the network was fitted:
+
+| Node | d | Outputs | Chains | Rows (n) | CPU s |
 |---|---|---|---|---|---|
-| `r6c_vertical_parallel_saasbo_generous_s0_d180` | 180 | 1, 0 | 0 | 0 | 200 |
-| `r6c_conventional_external_saasbo_generous_s0_d730` | 730 | 115, 3 | 59 (845) | 179 (31) | 1,702 |
+| aluminum print | 24 | 2 | 12 | 18-63 | 95 |
+| aluminum section | 17 | 2 | 6 | 3-5 | 29 |
+| aluminum PIP | 19 | 3 | 9 | 3-5 | 34 |
+| copper DED | 17 | 3 | 6 | 4-8 | 27 |
 
-A five-year GP-BO run of the automated lab (seed 0) was still going when this was written. A five-year GP-BO run of
-the conventional lab was stopped after 27 CPU-minutes to give its core to the SAASBO run.
+The print node gained 45 rows and was refit 6 times, since many prints come back between two decisions. A node's
+first output pays JAX's compile; its other outputs have the same shapes and reuse it, so they cost about 3.3 s a
+chain at these n against 7 to 11 s for the first. The network's acquisitions (time-aware EI over the network's
+samples) took a median of 1.8 s a call in aluminum and 0.3 s in copper, at most 3.7 s, so in BOFN-SAAS they cost
+about as much as the chains in the first year. One chain in 33 had a divergence.
+
+The first BOFN-SAAS run crashed at day 177, at its first full network (§1.3). The fixed run repeats its 11 chains
+before the crash with the same seed, so the crashed run's 85 rows (11 chains, 74 acquisitions) were left out of the
+record.
 
 ## 6. Not done, and open
 

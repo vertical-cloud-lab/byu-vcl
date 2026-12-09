@@ -1,6 +1,6 @@
 # The SAAS timing record, summarized
 
-570 rows in `timings.jsonl` (schema 1; `README.md` has the fields). Seconds are per fit.
+803 rows in `timings.jsonl` (schema 1; `README.md` has the fields). Seconds are per fit.
 
 ## Timing fits (`bench_fit`): one NUTS fit at BoTorch's defaults
 
@@ -19,6 +19,16 @@
 
 | lab | policy | campaign | node | fits | n range | wall s (median) | CPU s (sum) | defaults |
 |---|---|---|---|---|---|---|---|---|
+| conventional | bofn3_saas | flaime_al | pip[0] | 3 | 3-5 | 4.0 | 15 | True |
+| conventional | bofn3_saas | flaime_al | pip[1] | 3 | 3-5 | 3.3 | 10 | True |
+| conventional | bofn3_saas | flaime_al | pip[2] | 3 | 3-5 | 3.3 | 10 | True |
+| conventional | bofn3_saas | flaime_al | print[0] | 6 | 18-63 | 10.6 | 63 | True |
+| conventional | bofn3_saas | flaime_al | print[1] | 6 | 18-63 | 5.2 | 32 | True |
+| conventional | bofn3_saas | flaime_al | section[0] | 3 | 3-5 | 7.2 | 19 | True |
+| conventional | bofn3_saas | flaime_al | section[1] | 3 | 3-5 | 3.2 | 10 | True |
+| conventional | bofn3_saas | onr_cu | ded[0] | 2 | 4-8 | 7.1 | 14 | True |
+| conventional | bofn3_saas | onr_cu | ded[1] | 2 | 4-8 | 3.2 | 6 | True |
+| conventional | bofn3_saas | onr_cu | ded[2] | 2 | 4-8 | 3.3 | 7 | True |
 | conventional | saasbo | flaime_al | utility[0] | 59 | 4-115 | 12.6 | 845 | True |
 | vertical | saasbo | flaime_al | utility[0] | 95 | 4-100 | 12.7 | 1225 | True |
 
@@ -26,6 +36,8 @@
 
 | lab | policy | campaign | calls | wall s (median) | wall s (max) | CPU s (sum) |
 |---|---|---|---|---|---|---|
+| conventional | bofn3_saas | flaime_al | 151 | 1.765 | 3.709 | 192.4 |
+| conventional | bofn3_saas | onr_cu | 49 | 0.338 | 0.893 | 14.5 |
 | conventional | saasbo | flaime_al | 179 | 0.166 | 0.601 | 30.9 |
 | vertical | saasbo | flaime_al | 229 | 0.469 | 0.864 | 106.5 |
 

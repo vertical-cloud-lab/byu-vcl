@@ -1,6 +1,6 @@
 # What the SAAS comparison costs: the SAAS cost model
 
-Made 2026-12-09T07:35:39Z by `python -m twin.opt.saas6 estimate` (`twin/opt/saas6_cost.py`) from `timings.jsonl`. CPU-hours on one CPU of the timing fits' machine; 12 seeds; the GP's cap 600. Everything is simulated.
+Made 2026-12-09T07:46:04Z by `python -m twin.opt.saas6 estimate` (`twin/opt/saas6_cost.py`) from `timings.jsonl`. CPU-hours on one CPU of the timing fits' machine; 12 seeds; the GP's cap 600. Everything is simulated.
 
 ## A fit's cost
 
