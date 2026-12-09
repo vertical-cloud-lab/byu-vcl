@@ -1,6 +1,6 @@
 # What the SAAS comparison costs: the SAAS cost model
 
-Made 2026-12-09T04:52:50Z by `python -m twin.opt.saas6 estimate` (`twin/opt/saas6_cost.py`) from `timings.jsonl`. CPU-hours on one CPU of the timing fits' machine; 12 seeds; the GP's cap 600. Everything is simulated.
+Made 2026-12-09T04:57:32Z by `python -m twin.opt.saas6 estimate` (`twin/opt/saas6_cost.py`) from `timings.jsonl`. CPU-hours on one CPU of the timing fits' machine; 12 seeds; the GP's cap 600. Everything is simulated.
 
 ## A fit's cost
 
@@ -35,7 +35,7 @@ The median of the runs (their range in brackets); \* past the runs' own days, at
 | as_is | low | 5y | 524 | 462 | 62 | 38.5 |
 | as_is | low | 10y | 725 | 464 | 261 | 38.7 |
 | as_is | high | 2y | 531 | 522 | 9 | 43.5 |
-| as_is | high | 5y | 931 | 850 | 80 | 70.8 |
+| as_is | high | 5y | 930 | 850 | 80 | 70.8 |
 | as_is | high | 10y | 1,358 | 852 | 505 | 71.0 |
 | refresh_past_cap | low | 2y | 773 | 764 | 9 | 63.7 |
 | refresh_past_cap | low | 5y | 2,968 | 2,906 | 62 | 242.2 |
@@ -48,18 +48,18 @@ The median of the runs (their range in brackets); \* past the runs' own days, at
 
 | horizon | lab | engine CPU-h | acquisitions CPU-h | campaign | results | fits | NUTS CPU-h | run CPU-h |
 |---|---|---|---|---|---|---|---|---|
-| 2y | vertical | 0.07 | 0.00 | flaime_al | 974 | 598 | 21.63 | 23.09 |
-| 2y | vertical | 0.07 | 0.00 | onr_cu | 268 | 266 | 1.39 | 23.09 |
-| 2y | conventional | 0.01 | 0.00 | flaime_al | 166 | 164 | 0.73 | 0.75 |
-| 2y | conventional | 0.01 | 0.00 | onr_cu | 6 | 4 | 0.00 | 0.75 |
-| 5y | vertical | 0.17 | 0.00 | flaime_al | 2,133 | 598 | 21.63 | 38.49 |
-| 5y | vertical | 0.17 | 0.00 | onr_cu | 1,016 | 598 | 16.69 | 38.49 |
-| 5y | conventional | 0.03 | 0.00 | flaime_al | 367 | 365 | 5.14 | 5.20 |
-| 5y | conventional | 0.03 | 0.00 | onr_cu | 22 | 20 | 0.02 | 5.20 |
-| 10y | vertical | 0.34 | 0.00 | flaime_al | 3,828 | 598 | 21.63 | 38.66 |
-| 10y | vertical | 0.34 | 0.00 | onr_cu | 2,251 | 598 | 16.69 | 38.66 |
-| 10y | conventional | 0.07 | 0.00 | flaime_al | 642 | 598 | 21.63 | 21.76 |
-| 10y | conventional | 0.07 | 0.00 | onr_cu | 55 | 53 | 0.06 | 21.76 |
+| 2y | vertical | 0.07 | 0.00 | flaime_al | 974 | 597 | 21.62 | 23.08 |
+| 2y | vertical | 0.07 | 0.00 | onr_cu | 268 | 265 | 1.39 | 23.08 |
+| 2y | conventional | 0.01 | 0.00 | flaime_al | 166 | 163 | 0.73 | 0.74 |
+| 2y | conventional | 0.01 | 0.00 | onr_cu | 6 | 3 | 0.00 | 0.74 |
+| 5y | vertical | 0.17 | 0.00 | flaime_al | 2,133 | 597 | 21.62 | 38.49 |
+| 5y | vertical | 0.17 | 0.00 | onr_cu | 1,016 | 597 | 16.69 | 38.49 |
+| 5y | conventional | 0.03 | 0.00 | flaime_al | 367 | 364 | 5.14 | 5.19 |
+| 5y | conventional | 0.03 | 0.00 | onr_cu | 22 | 19 | 0.02 | 5.19 |
+| 10y | vertical | 0.34 | 0.00 | flaime_al | 3,828 | 597 | 21.62 | 38.66 |
+| 10y | vertical | 0.34 | 0.00 | onr_cu | 2,251 | 597 | 16.69 | 38.66 |
+| 10y | conventional | 0.07 | 0.00 | flaime_al | 642 | 597 | 21.62 | 21.75 |
+| 10y | conventional | 0.07 | 0.00 | onr_cu | 55 | 52 | 0.06 | 21.75 |
 
 ## The engine, outside the NUTS fits
 
@@ -82,11 +82,11 @@ the SAAS cost model (twin/opt/saas6_cost.py, rough): tier 1's bofn3 engine by da
 |---|---|---|---|
 | `r6c_vertical_parallel_gpbo_generous` | 248 | 620 | 1,240 |
 | `r6c_conventional_external_gpbo_generous` | 47 | 119 | 237 |
-| `r6c_vertical_parallel_saasbo_generous` | 83,114 | 138,565 | 255,039 |
-| `r6c_conventional_external_saasbo_generous` | 2,692 | 18,706 | 24,135 |
+| `r6c_vertical_parallel_saasbo_generous` | 83,101 | 138,553 | 255,027 |
+| `r6c_conventional_external_saasbo_generous` | 2,680 | 18,694 | 24,123 |
 | `r6c_vertical_parallel_bofn3_saas_generous` | 101,242 | 205,936 | 218,189 |
 | `r6c_conventional_external_bofn3_saas_generous` | 3,376 | 9,001 | 9,001 |
 | `r6c_vertical_parallel_gpbo_generous_d3652` | 248 | 1,240 | 2,481 |
 | `r6c_conventional_external_gpbo_generous_d3652` | 47 | 237 | 474 |
-| `r6c_vertical_parallel_saasbo_generous_d3652` | 83,114 | 139,185 | 255,660 |
-| `r6c_conventional_external_saasbo_generous_d3652` | 2,692 | 78,322 | 151,631 |
+| `r6c_vertical_parallel_saasbo_generous_d3652` | 83,101 | 139,173 | 255,647 |
+| `r6c_conventional_external_saasbo_generous_d3652` | 2,680 | 78,309 | 151,619 |

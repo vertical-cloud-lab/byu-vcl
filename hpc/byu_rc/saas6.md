@@ -19,13 +19,13 @@ GP stops growing (`gp.Node.max_n`). Five years of round 6c reach well past 300 i
 results the GP gains: round 6c's pilot, the fast arm, two seeds; `out/twin6/saas/cost.md` updates them from the
 GP-BO runs:
 
-| Lab | Aluminium at 2 / 5 y | Copper at 2 / 5 y |
+| Lab | Aluminum at 2 / 5 y | Copper at 2 / 5 y |
 |---|---|---|
 | Automated | about 970 / 2,100 | about 270 / 1,000 |
 | Conventional | about 165 / 370 | about 6 / 22 |
 
-So the automated lab's GP reaches its cap of 600 in both campaigns (aluminium in its second year, copper in its
-fourth), and the conventional lab's aluminium GP holds about 370 results at five years and nears the cap only in the
+So the automated lab's GP reaches its cap of 600 in both campaigns (aluminum in its second year, copper in its
+fourth), and the conventional lab's aluminum GP holds about 370 results at five years and nears the cap only in the
 decade.
 
 Each fit is a row of `vertical-lab/out/twin6/saas/timings.jsonl`, the record the runner's fits are in
@@ -44,7 +44,7 @@ Each fit is a row of `vertical-lab/out/twin6/saas/timings.jsonl`, the record the
 | `saas6-cpu4` | 16 | four CPUs: does JAX's thread pool shorten a large fit? |
 | `saas6-gpu` | 2: one a campaign, every n | one L40S (`GPUS=l40s:1`), 4 CPUs, 2 fits per n |
 
-On the runner's Xeon 6975P-C, one CPU, a fit at n = 200 took 43 s (aluminium) and 30 s (copper). The chain grew as
+On the runner's Xeon 6975P-C, one CPU, a fit at n = 200 took 43 s (aluminum) and 30 s (copper). The chain grew as
 about n^2.2, which puts n = 600 at 5 to 7 minutes, and up to about 16 minutes if it grows as n^3 past 200. Two
 fits of every n on one CPU take half an hour to an hour a campaign. The CPU arrays need roughly 5 to 10
 core-hours in all, and the GPU array 2 jobs of an hour or two. `TIME` defaults to 3 hours (CPU) and 4 hours (GPU).

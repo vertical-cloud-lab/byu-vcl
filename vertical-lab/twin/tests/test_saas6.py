@@ -131,6 +131,26 @@ def test_saas_node_keeps_the_default_gps_data():
 
 
 # ------------------------------------------------------------------------------------------------- the posterior
+def test_saas_node_checkpoints(rec, tmp_path):
+    """A fitted ``SaasNode`` goes through round 6's checkpoint (twin/ckpt6.py: cloudpickle, as a run that spans several
+    jobs is saved at a job's end) and comes back the same: the same predictions, and the next fit draws what an
+    unbroken run's next fit draws (a chain's seed is the node's seed plus n; no generator is carried between fits)."""
+    from twin import ckpt6
+    X, y = _data(9)
+    a = S.SaasNode(seed=3)
+    a.fit(X[:8], y[:8])
+    ckpt6.save(tmp_path / "node.ckpt.xz", dict(node=a))
+    b = ckpt6.load(tmp_path / "node.ckpt.xz")["node"]
+    U = np.random.default_rng(2).random((5, X.shape[1]))
+    for pa, pb in zip(a.predict(U), b.predict(U)):
+        np.testing.assert_array_equal(pa, pb)
+    a.fit(X, y)
+    b.fit(X, y)
+    for pa, pb in zip(a.predict(U), b.predict(U)):
+        np.testing.assert_array_equal(pa, pb)
+    assert a.fits == b.fits == 2 and a.n == b.n == 9
+
+
 def test_tinysaas_is_the_node(rec):
     """``TinySAAS`` predicts what the node predicts (the mixture over its draws), and ``with_rows`` is the model with
     the extra rows at the same draws (BoTorch's own model, the samples loaded on the longer data)."""

@@ -20,7 +20,7 @@ Round 6 had no SAAS arm. Here:
   same algebra over the mixture of the 16 kept hyperparameter draws. ``gpbo`` is the same policy with BoTorch's
   default GP, so the comparison runs both on round 6c's engine (``bench6.EXPERIMENTS['saas']``).
 * ``BOFN6SAAS`` (``bofn3_saas``): round 6's BOFN (``net6.Net6``) with ``SaasNode`` on the nodes round 2's BOFN-SAAS
-  put the SAAS prior on, the high-dimensional ones (print, section and PIP for aluminium; DED, PIP and screen for
+  put the SAAS prior on, the high-dimensional ones (print, section and PIP for aluminum; DED, PIP and screen for
   copper). The atomize, test, tensile, immersion and interim-immersion nodes keep the default GP. Each output of a
   node is its own GP with its own chain.
 * **The record.** Every NUTS fit and every acquisition is a row: wall and CPU seconds, n, d, the campaign, the NUTS

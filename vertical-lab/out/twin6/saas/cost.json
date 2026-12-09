@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09T04:52:50Z",
+ "made": "2026-12-09T04:57:32Z",
  "seeds": 12,
  "cap": 600,
  "laws": {
@@ -249,24 +249,24 @@
         "results": 974,
         "results_lo": 831,
         "results_hi": 1118,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 77855.7,
+        "nuts_cpu_s": 77847.4,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 268,
         "results_lo": 268,
         "results_hi": 268,
-        "fits": 266,
+        "fits": 265,
         "n_max": 268,
-        "nuts_cpu_s": 5010.0,
+        "nuts_cpu_s": 5006.1,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 83113.6,
-      "run_cpu_h": 23.09
+      "run_cpu_s": 83101.4,
+      "run_cpu_h": 23.08
      },
      "conventional": {
       "engine_cpu_s": 47.4,
@@ -275,24 +275,24 @@
         "results": 166,
         "results_lo": 163,
         "results_hi": 168,
-        "fits": 164,
+        "fits": 163,
         "n_max": 166,
-        "nuts_cpu_s": 2628.7,
+        "nuts_cpu_s": 2620.5,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 6,
         "results_lo": 6,
         "results_hi": 7,
-        "fits": 4,
+        "fits": 3,
         "n_max": 6,
-        "nuts_cpu_s": 15.7,
+        "nuts_cpu_s": 11.8,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 2691.8,
-      "run_cpu_h": 0.75
+      "run_cpu_s": 2679.7,
+      "run_cpu_h": 0.74
      }
     },
     "5y": {
@@ -303,23 +303,23 @@
         "results": 2133,
         "results_lo": 1969,
         "results_hi": 2297,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 77855.7,
+        "nuts_cpu_s": 77847.4,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 1016,
         "results_lo": 1011,
         "results_hi": 1022,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 60089.0,
+        "nuts_cpu_s": 60085.1,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 138564.9,
+      "run_cpu_s": 138552.7,
       "run_cpu_h": 38.49
      },
      "conventional": {
@@ -329,24 +329,24 @@
         "results": 367,
         "results_lo": 327,
         "results_hi": 407,
-        "fits": 365,
+        "fits": 364,
         "n_max": 367,
-        "nuts_cpu_s": 18508.4,
+        "nuts_cpu_s": 18500.1,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 22,
         "results_lo": 21,
         "results_hi": 24,
-        "fits": 20,
+        "fits": 19,
         "n_max": 22,
-        "nuts_cpu_s": 79.4,
+        "nuts_cpu_s": 75.5,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 18706.4,
-      "run_cpu_h": 5.2
+      "run_cpu_s": 18694.2,
+      "run_cpu_h": 5.19
      }
     },
     "10y": {
@@ -357,23 +357,23 @@
         "results": 3828,
         "results_lo": 3134,
         "results_hi": 4522,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 77855.7,
+        "nuts_cpu_s": 77847.4,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 2251,
         "results_lo": 2221,
         "results_hi": 2282,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 60089.0,
+        "nuts_cpu_s": 60085.1,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 139185.1,
+      "run_cpu_s": 139172.9,
       "run_cpu_h": 38.66
      },
      "conventional": {
@@ -383,24 +383,24 @@
         "results": 642,
         "results_lo": 522,
         "results_hi": 762,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 77855.7,
+        "nuts_cpu_s": 77847.4,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 55,
         "results_lo": 54,
         "results_hi": 56,
-        "fits": 53,
+        "fits": 52,
         "n_max": 55,
-        "nuts_cpu_s": 228.7,
+        "nuts_cpu_s": 224.8,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 78321.5,
-      "run_cpu_h": 21.76
+      "run_cpu_s": 78309.3,
+      "run_cpu_h": 21.75
      }
     }
    },
@@ -413,24 +413,24 @@
         "results": 974,
         "results_lo": 831,
         "results_hi": 1118,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 151165.6,
+        "nuts_cpu_s": 151157.4,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 268,
         "results_lo": 268,
         "results_hi": 268,
-        "fits": 266,
+        "fits": 265,
         "n_max": 268,
-        "nuts_cpu_s": 5316.5,
+        "nuts_cpu_s": 5312.6,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 156730.0,
-      "run_cpu_h": 43.54
+      "run_cpu_s": 156717.9,
+      "run_cpu_h": 43.53
      },
      "conventional": {
       "engine_cpu_s": 47.4,
@@ -439,24 +439,24 @@
         "results": 166,
         "results_lo": 163,
         "results_hi": 168,
-        "fits": 164,
+        "fits": 163,
         "n_max": 166,
-        "nuts_cpu_s": 2628.7,
+        "nuts_cpu_s": 2620.5,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 6,
         "results_lo": 6,
         "results_hi": 7,
-        "fits": 4,
+        "fits": 3,
         "n_max": 6,
-        "nuts_cpu_s": 15.7,
+        "nuts_cpu_s": 11.8,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 2691.8,
-      "run_cpu_h": 0.75
+      "run_cpu_s": 2679.7,
+      "run_cpu_h": 0.74
      }
     },
     "5y": {
@@ -467,23 +467,23 @@
         "results": 2133,
         "results_lo": 1969,
         "results_hi": 2297,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 151165.6,
+        "nuts_cpu_s": 151157.4,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 1016,
         "results_lo": 1011,
         "results_hi": 1022,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 103253.5,
+        "nuts_cpu_s": 103249.6,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 255039.3,
+      "run_cpu_s": 255027.2,
       "run_cpu_h": 70.84
      },
      "conventional": {
@@ -493,23 +493,23 @@
         "results": 367,
         "results_lo": 327,
         "results_hi": 407,
-        "fits": 365,
+        "fits": 364,
         "n_max": 367,
-        "nuts_cpu_s": 23937.3,
+        "nuts_cpu_s": 23929.1,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 22,
         "results_lo": 21,
         "results_hi": 24,
-        "fits": 20,
+        "fits": 19,
         "n_max": 22,
-        "nuts_cpu_s": 79.4,
+        "nuts_cpu_s": 75.5,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 24135.3,
+      "run_cpu_s": 24123.2,
       "run_cpu_h": 6.7
      }
     },
@@ -521,24 +521,24 @@
         "results": 3828,
         "results_lo": 3134,
         "results_hi": 4522,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 151165.6,
+        "nuts_cpu_s": 151157.4,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 2251,
         "results_lo": 2221,
         "results_hi": 2282,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 103253.5,
+        "nuts_cpu_s": 103249.6,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 255659.5,
-      "run_cpu_h": 71.02
+      "run_cpu_s": 255647.4,
+      "run_cpu_h": 71.01
      },
      "conventional": {
       "engine_cpu_s": 237.1,
@@ -547,23 +547,23 @@
         "results": 642,
         "results_lo": 522,
         "results_hi": 762,
-        "fits": 598,
+        "fits": 597,
         "n_max": 600,
-        "nuts_cpu_s": 151165.6,
+        "nuts_cpu_s": 151157.4,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 55,
         "results_lo": 54,
         "results_hi": 56,
-        "fits": 53,
+        "fits": 52,
         "n_max": 55,
-        "nuts_cpu_s": 228.7,
+        "nuts_cpu_s": 224.8,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 151631.4,
+      "run_cpu_s": 151619.3,
       "run_cpu_h": 42.12
      }
     }
@@ -579,23 +579,23 @@
         "results": 974,
         "results_lo": 831,
         "results_hi": 1118,
-        "fits": 972,
+        "fits": 971,
         "n_max": 600,
-        "nuts_cpu_s": 223929.7,
+        "nuts_cpu_s": 223921.5,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 268,
         "results_lo": 268,
         "results_hi": 268,
-        "fits": 266,
+        "fits": 265,
         "n_max": 268,
-        "nuts_cpu_s": 5010.0,
+        "nuts_cpu_s": 5006.1,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 229187.6,
+      "run_cpu_s": 229175.5,
       "run_cpu_h": 63.66
      },
      "conventional": {
@@ -605,24 +605,24 @@
         "results": 166,
         "results_lo": 163,
         "results_hi": 168,
-        "fits": 164,
+        "fits": 163,
         "n_max": 166,
-        "nuts_cpu_s": 2628.7,
+        "nuts_cpu_s": 2620.5,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 6,
         "results_lo": 6,
         "results_hi": 7,
-        "fits": 4,
+        "fits": 3,
         "n_max": 6,
-        "nuts_cpu_s": 15.7,
+        "nuts_cpu_s": 11.8,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 2691.8,
-      "run_cpu_h": 0.75
+      "run_cpu_s": 2679.7,
+      "run_cpu_h": 0.74
      }
     },
     "5y": {
@@ -633,23 +633,23 @@
         "results": 2133,
         "results_lo": 1969,
         "results_hi": 2297,
-        "fits": 2131,
+        "fits": 2130,
         "n_max": 600,
-        "nuts_cpu_s": 676602.9,
+        "nuts_cpu_s": 676594.7,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 1016,
         "results_lo": 1011,
         "results_hi": 1022,
-        "fits": 1014,
+        "fits": 1013,
         "n_max": 600,
-        "nuts_cpu_s": 194552.4,
+        "nuts_cpu_s": 194548.4,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 871775.5,
+      "run_cpu_s": 871763.3,
       "run_cpu_h": 242.16
      },
      "conventional": {
@@ -659,24 +659,24 @@
         "results": 367,
         "results_lo": 327,
         "results_hi": 407,
-        "fits": 365,
+        "fits": 364,
         "n_max": 367,
-        "nuts_cpu_s": 18508.4,
+        "nuts_cpu_s": 18500.1,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 22,
         "results_lo": 21,
         "results_hi": 24,
-        "fits": 20,
+        "fits": 19,
         "n_max": 22,
-        "nuts_cpu_s": 79.4,
+        "nuts_cpu_s": 75.5,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 18706.4,
-      "run_cpu_h": 5.2
+      "run_cpu_s": 18694.2,
+      "run_cpu_h": 5.19
      }
     },
     "10y": {
@@ -687,23 +687,23 @@
         "results": 3828,
         "results_lo": 3134,
         "results_hi": 4522,
-        "fits": 3826,
+        "fits": 3825,
         "n_max": 600,
-        "nuts_cpu_s": 1338622.9,
+        "nuts_cpu_s": 1338614.6,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 2251,
         "results_lo": 2221,
         "results_hi": 2282,
-        "fits": 2249,
+        "fits": 2248,
         "n_max": 600,
-        "nuts_cpu_s": 593740.5,
+        "nuts_cpu_s": 593736.6,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 1933603.8,
+      "run_cpu_s": 1933591.6,
       "run_cpu_h": 537.11
      },
      "conventional": {
@@ -713,23 +713,23 @@
         "results": 642,
         "results_lo": 522,
         "results_hi": 762,
-        "fits": 640,
+        "fits": 639,
         "n_max": 600,
-        "nuts_cpu_s": 94259.7,
+        "nuts_cpu_s": 94251.5,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 55,
         "results_lo": 54,
         "results_hi": 56,
-        "fits": 53,
+        "fits": 52,
         "n_max": 55,
-        "nuts_cpu_s": 228.7,
+        "nuts_cpu_s": 224.8,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 94725.5,
+      "run_cpu_s": 94713.4,
       "run_cpu_h": 26.31
      }
     }
@@ -743,23 +743,23 @@
         "results": 974,
         "results_lo": 831,
         "results_hi": 1118,
-        "fits": 972,
+        "fits": 971,
         "n_max": 600,
-        "nuts_cpu_s": 516448.9,
+        "nuts_cpu_s": 516440.6,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 268,
         "results_lo": 268,
         "results_hi": 268,
-        "fits": 266,
+        "fits": 265,
         "n_max": 268,
-        "nuts_cpu_s": 5316.5,
+        "nuts_cpu_s": 5312.6,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 522013.3,
+      "run_cpu_s": 522001.1,
       "run_cpu_h": 145.0
      },
      "conventional": {
@@ -769,24 +769,24 @@
         "results": 166,
         "results_lo": 163,
         "results_hi": 168,
-        "fits": 164,
+        "fits": 163,
         "n_max": 166,
-        "nuts_cpu_s": 2628.7,
+        "nuts_cpu_s": 2620.5,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 6,
         "results_lo": 6,
         "results_hi": 7,
-        "fits": 4,
+        "fits": 3,
         "n_max": 6,
-        "nuts_cpu_s": 15.7,
+        "nuts_cpu_s": 11.8,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 2691.8,
-      "run_cpu_h": 0.75
+      "run_cpu_s": 2679.7,
+      "run_cpu_h": 0.74
      }
     },
     "5y": {
@@ -797,23 +797,23 @@
         "results": 2133,
         "results_lo": 1969,
         "results_hi": 2297,
-        "fits": 2131,
+        "fits": 2130,
         "n_max": 600,
-        "nuts_cpu_s": 1648436.3,
+        "nuts_cpu_s": 1648428.0,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 1016,
         "results_lo": 1011,
         "results_hi": 1022,
-        "fits": 1014,
+        "fits": 1013,
         "n_max": 600,
-        "nuts_cpu_s": 383116.5,
+        "nuts_cpu_s": 383112.5,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 2032173.0,
+      "run_cpu_s": 2032160.7,
       "run_cpu_h": 564.49
      },
      "conventional": {
@@ -823,23 +823,23 @@
         "results": 367,
         "results_lo": 327,
         "results_hi": 407,
-        "fits": 365,
+        "fits": 364,
         "n_max": 367,
-        "nuts_cpu_s": 23937.3,
+        "nuts_cpu_s": 23929.1,
         "extrapolated": false
        },
        "onr_cu": {
         "results": 22,
         "results_lo": 21,
         "results_hi": 24,
-        "fits": 20,
+        "fits": 19,
         "n_max": 22,
-        "nuts_cpu_s": 79.4,
+        "nuts_cpu_s": 75.5,
         "extrapolated": false
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 24135.3,
+      "run_cpu_s": 24123.2,
       "run_cpu_h": 6.7
      }
     },
@@ -851,23 +851,23 @@
         "results": 3828,
         "results_lo": 3134,
         "results_hi": 4522,
-        "fits": 3826,
+        "fits": 3825,
         "n_max": 600,
-        "nuts_cpu_s": 3303931.2,
+        "nuts_cpu_s": 3303923.0,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 2251,
         "results_lo": 2221,
         "results_hi": 2282,
-        "fits": 2249,
+        "fits": 2248,
         "n_max": 600,
-        "nuts_cpu_s": 1213959.6,
+        "nuts_cpu_s": 1213955.7,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 4519131.2,
+      "run_cpu_s": 4519119.1,
       "run_cpu_h": 1255.31
      },
      "conventional": {
@@ -877,23 +877,23 @@
         "results": 642,
         "results_lo": 522,
         "results_hi": 762,
-        "fits": 640,
+        "fits": 639,
         "n_max": 600,
-        "nuts_cpu_s": 192186.7,
+        "nuts_cpu_s": 192178.5,
         "extrapolated": true
        },
        "onr_cu": {
         "results": 55,
         "results_lo": 54,
         "results_hi": 56,
-        "fits": 53,
+        "fits": 52,
         "n_max": 55,
-        "nuts_cpu_s": 228.7,
+        "nuts_cpu_s": 224.8,
         "extrapolated": true
        }
       },
       "acq_cpu_s": 0.0,
-      "run_cpu_s": 192652.5,
+      "run_cpu_s": 192640.4,
       "run_cpu_h": 53.51
      }
     }
@@ -904,45 +904,45 @@
   "as_is": {
    "low": {
     "2y": {
-     "cpu_h": 286.0,
+     "cpu_h": 285.9,
      "longest_run_h": 23.1,
      "by_lab_cpu_h": {
       "vertical": 277.0,
-      "conventional": 9.0
+      "conventional": 8.9
      }
     },
     "5y": {
      "cpu_h": 524.2,
      "longest_run_h": 38.5,
      "by_lab_cpu_h": {
-      "vertical": 461.9,
-      "conventional": 62.4
+      "vertical": 461.8,
+      "conventional": 62.3
      }
     },
     "10y": {
-     "cpu_h": 725.0,
+     "cpu_h": 724.9,
      "longest_run_h": 38.7,
      "by_lab_cpu_h": {
-      "vertical": 464.0,
-      "conventional": 261.1
+      "vertical": 463.9,
+      "conventional": 261.0
      }
     }
    },
    "high": {
     "2y": {
-     "cpu_h": 531.4,
+     "cpu_h": 531.3,
      "longest_run_h": 43.5,
      "by_lab_cpu_h": {
       "vertical": 522.4,
-      "conventional": 9.0
+      "conventional": 8.9
      }
     },
     "5y": {
-     "cpu_h": 930.6,
+     "cpu_h": 930.5,
      "longest_run_h": 70.8,
      "by_lab_cpu_h": {
       "vertical": 850.1,
-      "conventional": 80.5
+      "conventional": 80.4
      }
     },
     "10y": {
@@ -961,50 +961,50 @@
      "cpu_h": 772.9,
      "longest_run_h": 63.7,
      "by_lab_cpu_h": {
-      "vertical": 764.0,
-      "conventional": 9.0
+      "vertical": 763.9,
+      "conventional": 8.9
      }
     },
     "5y": {
-     "cpu_h": 2968.3,
+     "cpu_h": 2968.2,
      "longest_run_h": 242.2,
      "by_lab_cpu_h": {
       "vertical": 2905.9,
-      "conventional": 62.4
+      "conventional": 62.3
      }
     },
     "10y": {
-     "cpu_h": 6761.1,
+     "cpu_h": 6761.0,
      "longest_run_h": 537.1,
      "by_lab_cpu_h": {
       "vertical": 6445.3,
-      "conventional": 315.8
+      "conventional": 315.7
      }
     }
    },
    "high": {
     "2y": {
-     "cpu_h": 1749.0,
+     "cpu_h": 1748.9,
      "longest_run_h": 145.0,
      "by_lab_cpu_h": {
       "vertical": 1740.0,
-      "conventional": 9.0
+      "conventional": 8.9
      }
     },
     "5y": {
-     "cpu_h": 6854.4,
+     "cpu_h": 6854.3,
      "longest_run_h": 564.5,
      "by_lab_cpu_h": {
       "vertical": 6773.9,
-      "conventional": 80.5
+      "conventional": 80.4
      }
     },
     "10y": {
      "cpu_h": 15705.9,
      "longest_run_h": 1255.3,
      "by_lab_cpu_h": {
-      "vertical": 15063.8,
-      "conventional": 642.2
+      "vertical": 15063.7,
+      "conventional": 642.1
      }
     }
    }
@@ -1024,16 +1024,16 @@
    "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (round 6c's pilot (the fast arm, five years)); seconds_high doubles it"
   },
   "r6c_vertical_parallel_saasbo_generous": {
-   "seconds_2y": 83113.6,
-   "seconds": 138564.9,
-   "seconds_high": 255039.3,
-   "how": "the SAAS cost model (2026-12-09T04:52:50Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "seconds_2y": 83101.4,
+   "seconds": 138552.7,
+   "seconds_high": 255027.2,
+   "how": "the SAAS cost model (2026-12-09T04:57:32Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   },
   "r6c_conventional_external_saasbo_generous": {
-   "seconds_2y": 2691.8,
-   "seconds": 18706.4,
-   "seconds_high": 24135.3,
-   "how": "the SAAS cost model (2026-12-09T04:52:50Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "seconds_2y": 2679.7,
+   "seconds": 18694.2,
+   "seconds_high": 24123.2,
+   "how": "the SAAS cost model (2026-12-09T04:57:32Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   },
   "r6c_vertical_parallel_bofn3_saas_generous": {
    "seconds_2y": 101241.8,
@@ -1060,16 +1060,16 @@
    "how": "the SAAS cost model: no GP-BO run kept yet, so the engine alone (round 6c's pilot (the fast arm, five years)); seconds_high doubles it"
   },
   "r6c_vertical_parallel_saasbo_generous_d3652": {
-   "seconds_2y": 83113.6,
-   "seconds": 139185.1,
-   "seconds_high": 255659.5,
-   "how": "the SAAS cost model (2026-12-09T04:52:50Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "seconds_2y": 83101.4,
+   "seconds": 139172.9,
+   "seconds_high": 255647.4,
+   "how": "the SAAS cost model (2026-12-09T04:57:32Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   },
   "r6c_conventional_external_saasbo_generous_d3652": {
-   "seconds_2y": 2691.8,
-   "seconds": 78321.5,
-   "seconds_high": 151631.4,
-   "how": "the SAAS cost model (2026-12-09T04:52:50Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
+   "seconds_2y": 2679.7,
+   "seconds": 78309.3,
+   "seconds_high": 151619.3,
+   "how": "the SAAS cost model (2026-12-09T04:57:32Z, twin/opt/saas6_cost.py): a NUTS fit at each new result to the cap of 600, t_fit from the runner's timing fits on one CPU; the engine (round 6c's pilot (the fast arm, five years)); seconds_high grows the chain as n^3 past the largest n timed"
   }
  },
  "bofn3_saas": {

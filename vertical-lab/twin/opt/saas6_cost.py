@@ -4,7 +4,7 @@ cost.md, and the run times ``bench6.timings`` gives the SAAS experiments' groups
 A run of an arm costs the engine's own work, plus each of its NUTS fits, plus each acquisition. So, for each lab
 and campaign:
 
-* **The fits.** SAASBO runs a fresh chain each time its GP gains a result, so the fits are at n = 3, 4, ... up to the
+* **The fits.** SAASBO runs a fresh chain each time its GP gains a result, so the fits are at n = 4, 5, ... up to the
   results the campaign has by then, and stop at the GP's cap (``gp.Node.max_n``, 600: past it the model is kept as it
   is, ``SaasNode``'s rule and the default GP's alike; ``refresh_past_cap`` prices the other reading). A fit at n
   costs ``t_fit``: JAX's compile seconds (nearly constant: the median of the campaign's timing fits) plus the chain's,
@@ -178,12 +178,13 @@ def acq_law(rows, policy: str = "saasbo") -> dict:
 
 # ------------------------------------------------------------------------------------------------- the estimate
 def arm_cost(key, law, res_runs, horizon, cap=CAP, refresh=False, bound="low") -> dict:
-    """One run's NUTS CPU seconds for one campaign over ``horizon`` days: a fit at each new result from n = 3 up to
-    the cap, after which the GP is kept as it is (``gp.Node.fit``'s rule). ``refresh``: as if the cap's rule refit at
+    """One run's NUTS CPU seconds for one campaign over ``horizon`` days: a fit at each new result from n = 4 (GP-BO
+    proposes space-filling designs until it has 4 results) up to the cap, after which the GP is kept as it is
+    (``gp.Node.fit``'s rule). ``refresh``: as if the cap's rule refit at
     every further result (a fit at n = cap each), the cost should that rule change."""
     c = counts_by_day(res_runs, horizon)
     N = int(round(c["median"]))
-    ns = list(range(3, min(N, cap) + 1))
+    ns = list(range(4, min(N, cap) + 1))
     extra = max(N - cap, 0) if refresh else 0
     cpu = sum(t_fit(law, n, bound) for n in ns) + extra * t_fit(law, cap, bound)
     return dict(results=N, results_lo=round(c["lo"]), results_hi=round(c["hi"]), fits=len(ns) + extra,
