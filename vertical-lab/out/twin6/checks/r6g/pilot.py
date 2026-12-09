@@ -10,11 +10,12 @@ the runner). Each run is the grid's config (``bench6._cfg``, ``r6c=True``: every
 networks' runs take hours of GP work a simulated year even bounded (``checks/r6g/cost6g.md``), past a pilot's reach, so
 these runs lower the threshold until the law (``think6.bound_rows``) puts the switches early:
 
-* ``bofn3_auto_b``: the automated lab's BOFN for 120 days at 0.002 h a suggestion (7.2 s), which bounds aluminum's
-  print node at about 155 rows and copper's ded, pip and screen nodes at about 235-265 (days 58-100 by the cost model):
-  that each switch happens where the law puts it and is recorded (the day, n, the predicted hours and why), that the
-  nodes keep learning from new rows on their refreshed rows, and what it does to the hours charged and the longest
-  suggestion;
+* ``bofn3_auto_b``: the automated lab's BOFN for a year at 0.002 h a suggestion (7.2 s), which bounds aluminum's
+  nodes at 140-180 rows (its print node, of two outputs, at 154) and copper's at 236-318: that each switch happens where
+  the law puts it and is recorded (the day, n, the predicted hours and why), that the nodes keep learning from new rows
+  on their refreshed rows, and what it does to the hours charged and the longest suggestion. The cost model, on tier
+  1's rates, put the first switches on days 58-100, but a first try over 120 days switched nothing: by day 120 aluminum
+  had 12 atomize results and no other node had rows;
 * ``bofn3_conv_b``: the conventional lab's BOFN for two years at the same 0.002 h: aluminum's print node passes it in
   the second year (the conventional lab's nodes never reach the grid's 0.5 h in ten years);
 * ``gpbo_auto_b``: the automated lab's GP-BO for a year at 0.00018 h (0.65 s), which bounds its GP at about 100 rows,
@@ -38,7 +39,7 @@ if str(VL) not in sys.path:
     sys.path.insert(0, str(VL))
 ROWS = HERE / "pilot_rows"
 RUNS = {
-    "bofn3_auto_b": dict(lab="vertical", plan="parallel", policy="bofn3", days=120, bound_h=0.002),
+    "bofn3_auto_b": dict(lab="vertical", plan="parallel", policy="bofn3", days=365, bound_h=0.002),
     "bofn3_conv_b": dict(lab="conventional", plan="external", policy="bofn3", days=730, bound_h=0.002),
     "gpbo_auto_b": dict(lab="vertical", plan="parallel", policy="gpbo", days=365, bound_h=0.00018),
 }
@@ -86,7 +87,8 @@ def summary() -> int:
          "simulated.", "",
          "| run | policy | threshold h | campaign | switched (node: day, n, predicted h, rows kept; fits / rebuilds on "
          "the subset since) | GP rows at the end, all (kept) | suggestions charged | hours charged | of which fits / "
-         "rebuilds / acquisitions | the longest (h) | held past the hour | results (new alloys) | best new | run's wall s |",
+         "rebuilds / acquisitions | the longest (h) | held past the hour | results (new alloys) | best new | "
+         "run's wall s |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     J = {}
     for label, row in rows.items():
@@ -121,10 +123,12 @@ def summary() -> int:
                 m = T.bound_rows(lambda n, _b=bd, _d=x["d"]: T.suggest_s(_b, n, _d), bd["h"])
                 chk.append(dict(run=label, campaign=k, node=x["node"], n=x["n"], m=x["m"], law_m=m,
                                 m_is_law=x["m"] == m, n_past_m=x["n"] > m,
-                                predicted_is_law=abs(x["predicted_h"] - T.suggest_s(bd, x["n"], x["d"]) / 3600) < 1e-4))
+                                predicted_is_law=abs(x["predicted_h"] - T.suggest_s(bd, x["n"], x["d"]) / 3600)
+                                < 1e-4))
     ok = all(c["m_is_law"] and c["n_past_m"] and c["predicted_is_law"] for c in chk)
     L += ["", f"Each switch against the law (`think6.bound_rows`, `suggest_s`): {len(chk)} switches, "
-          f"{'every one' if ok else 'NOT every one'} kept the law's rows, came past them and predicted the law's hours."]
+          f"{'every one' if ok else 'NOT every one'} kept the law's rows, came past them and predicted the law's "
+          "hours."]
     (HERE / "pilot.md").write_text("\n".join(L) + "\n")
     (HERE / "pilot.json").write_text(json.dumps(dict(runs=J, switches_vs_law=dict(ok=ok, switches=chk)), indent=1)
                                      + "\n")

@@ -51,8 +51,8 @@ This check is how a machine shows that it computes what the reference machine co
   runs, and its GP-BO, with every GP's row bound fixed at ``R6G_M`` rows (``bound_m``) instead of found from the
   grid's threshold, so that its GPs switch to a subset of their rows within the run and keep fitting on a subset that
   refreshes (a node's ``gp.recent_rows``, GP-BO's ``gp.subset_rows``), against their own reference (``REF_R6G``).
-  At the grid's threshold the short runs never get there (the bounds are 200-300 rows even at ten seconds a
-  suggestion, and a short run's nodes stay smaller).
+  At the grid's threshold the short runs never get there (its bounds are 1,650-2,400 rows), and at ten seconds a
+  suggestion only aluminum's largest nodes would, late in the run, and copper's never.
 
 Every part runs in a fresh interpreter started with the pin's environment and nothing else that could steer the
 libraries (``MKL_*``, ``OPENBLAS_*``, ``NPY_*``, ``ATEN_*``, ``ONEDNN_*``, ``OMP_*`` and similar are dropped first).
@@ -80,8 +80,9 @@ R6C_SFX = "_r6c"                        # ... with round 6c's switches on (and t
 # Round 6g (issue 557): the automated lab's BOFN and GP-BO with round 6c's switches on and every GP's row bound fixed
 # at R6G_M (``bound_m``), so that they switch within the run and the check covers fitting on rows that keep refreshing
 # (gp.recent_rows, gp.subset_rows), which the grid's runs reach only late, with nodes of thousands of rows. A lowered
-# threshold would not do: at ten seconds a suggestion the bounds are still 200-290 rows (think6.node_suggest_s;
-# aluminum's decision alone is 5.7 s at any n), more than a short run's nodes reach. Their own reference
+# threshold would not do: at ten seconds a suggestion the bounds are still 205-366 rows a node (think6.node_suggest_s;
+# aluminum's decision alone is 5.7 s at any n) and 418 for GP-BO's GP, which copper's GPs never reach in a short run
+# and aluminum's only in its largest nodes, late. Their own reference
 REF_R6G = HERE.parent / "out" / "twin6" / "checks" / "gpcheck_r6g.json"
 R6G_SFX = "_r6g"
 R6G_RUNS = ("automated_bofn3", "automated_gpbo")
@@ -89,10 +90,11 @@ R6G_RUNS = ("automated_bofn3", "automated_gpbo")
 # spread; a node keeps gp.recent_rows), so the check runs the automated lab's GP-BO as well, in round 6g only
 # 450 days with round 6b's 70 (by day 270 its copper had fitted no GP). BOFN's stays at 270: past that its network
 # values candidates, which the late runs cover, and a longer run would lengthen the GP check every ORC task starts with;
-# in 270 days its copper nodes stay under the bound (12 rows at most), so GP-BO's run covers copper's switch
+# in 270 days its copper nodes never pass the bound (8 rows at most), so GP-BO's run covers copper's switch
 R6G_EXTRA = (("automated_gpbo", "vertical", "parallel", "gpbo", "reorder", 0, 380),)
-# rows: the newest 2, the best and the worst of the rest, a spread of 4. Copper's nodes reach 12 rows in the run (its
-# ded node; aluminum's print node 603), so any bound above 11 leaves copper's GPs unbounded
+# At 8 rows a node keeps its newest 4 and a random 4 of the rest, GP-BO's GP its newest 2, the best 2 of the rest and a
+# spread of 4. In BOFN's run copper's largest node has 8 rows by day 270 (aluminum's print node 531) and in GP-BO's run
+# copper's GP 60 by day 450, so a larger bound would leave copper unbounded in BOFN's run and switch it later in GP-BO's
 R6G_M = 8
 VARIANTS = {DEC4: "runs_dec4", R6C_SFX: "runs_r6c", R6G_SFX: "runs_r6g"}
 

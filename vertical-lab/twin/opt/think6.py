@@ -129,7 +129,8 @@ def saas_suggest_s(n: int, d: int) -> float:
 # fit-plus-acquisition time passes a threshold, it fits on a fixed-size subset of its rows that keeps refreshing,
 # instead of all of them." A default GP (GP-BO's, SAASBO's after its own switch, each node of BOFN, pKGFN and
 # BOFN-SAAS) predicts, before each fit, what a suggestion that refits it would take on ``REF``; past the threshold it
-# fits from then on on ``bound_rows`` of its rows, chosen afresh at every fit (``gp.subset_rows``).
+# fits from then on on ``bound_rows`` of its rows, chosen afresh at every fit (a utility GP's ``gp.subset_rows``, a
+# network node's ``gp.recent_rows``).
 def gp_suggest_s(n: int, d: int) -> float:
     """A suggestion that refits a default GP of one campaign (GP-BO's, or SAASBO's after its switch) at n rows: the
     MAP fit, then GP-BO's acquisition."""

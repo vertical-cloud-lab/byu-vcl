@@ -10,9 +10,10 @@ re-writes it): each run's row, event log and GP state must hash the same.
 
 ``--on`` runs them with ``bound`` on instead, at the grid's threshold (``round6c.BOUND_H``), with the one thing the
 switch adds to a row, its report (``r6.r6c.r6f.campaigns.<campaign>.bound``: the threshold, each GP's bound and rows,
-and its switches), left out of the row: none of these runs reaches the threshold (their largest node has at most
-about 1,000 rows by day 290), so the row, the event log and the GP state must all be round 6f's, which shows that the
-re-written reference (``gpcheck_r6c.json``, whose rows carry the report) differs from round 6f's in that report alone.
+and its switches), left out of the row and kept aside: none of these runs reaches the threshold (its bounds are
+1,650-2,400 rows; each GP's rows at the end are recorded, and a switch fails the check), so the row, the event log and
+the GP state must all be round 6f's, which shows that the re-written reference (``gpcheck_r6c.json``, whose rows carry
+the report) differs from round 6f's in that report alone.
 
 Everything is simulated.
 """
@@ -34,19 +35,23 @@ BASE = "dfe40ab"                                   # round 6f's head, which roun
 
 def one(name: str, on: bool) -> dict:
     from twin import round6c
+    seen = {}
     if not on:
         round6c.R6C = tuple(k for k in round6c.R6C if k not in OFF)
-    else:                                          # the switch's report left out of the row
+    else:                                          # the switch's report left out of the row, and kept aside
         f6 = round6c.report6f
 
         def report6f(tw, _f=f6):
             out = _f(tw)
-            for v in out.get("campaigns", {}).values():
-                v.pop("bound", None)
+            for k, v in out.get("campaigns", {}).items():
+                b = v.pop("bound", None) or {}
+                seen[k] = dict(rows_all=b.get("rows_all"), rows_max=b.get("rows_max"), switched=b.get("switched"))
             return out
         round6c.report6f = report6f
     from twin import gpcheck6 as G
     r = G.run(name)
+    if on:
+        r["bound"] = seen
     return r
 
 
@@ -82,7 +87,13 @@ def main(argv) -> int:
         ok &= all(same.values())
         out["runs"][name] = dict(same=same, seconds=r.get("seconds"), n_results=r.get("n_results"),
                                  n_bookings=r.get("n_bookings"))
-        print(name, same, r.get("seconds"), flush=True)
+        if on:                                     # each GP's rows and bound at the end, and no switch
+            bnd = r.get("bound") or {}
+            out["runs"][name]["bound"] = bnd
+            out["runs"][name]["rows_most"] = max((v for b in bnd.values() for v in (b.get("rows_all") or {}).values()),
+                                                 default=0)
+            ok &= bool(bnd) and not any(b.get("switched") for b in bnd.values())
+        print(name, same, r.get("seconds"), out["runs"][name].get("rows_most", ""), flush=True)
     out["ok"] = ok
     (HERE / ("identity_on.json" if on else "identity.json")).write_text(json.dumps(out, indent=1) + "\n")
     print("identity:", "the same" if ok else "DIFFERENT")
