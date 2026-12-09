@@ -12,6 +12,18 @@ Its gaps that matter here: no computer-controlled cutting, no 3D scanning yet (a
 PCB designed and none made in-house, molding only as PDMS into printed caps, no CNC milling of the lab's own parts, and
 no oscilloscope. This note applies them to the vertical lab's automation.
 
+How #554's gaps land on the vertical lab:
+
+| #554's gap | Where it bites here | Item |
+|---|---|---|
+| No computer-controlled cutting | the coupling rig's plates, cut from `coupling.py`'s own geometry: the lab's first cut part (a cutting service such as SendCutSend, which DAL #266 already quoted, or BYU's waterjet in CTB 108) | 1 |
+| No CNC milling of the lab's own parts | the dock's crank and rod, with reamed pin bores (the ME Prototyping Lab's mills, or a machining service) | 1 |
+| No oscilloscope, no designed analog front end | timing the coupling's make and break, and bringing up the dock's controller: a Pico logger does it on the rig, and a bench scope (about $500) would help item 4 | 1, 4 |
+| No 3D scanning yet (the S1 arrives in January) | the rooms, the as-built dock and the lab's own instruments | 2 |
+| PCBs designed once, never made in-house | the docks and trays need no board of the lab's own, only a tray-ID chip | 4 |
+| Molding only as PDMS into printed caps | the grippers' pads, gaskets for printed enclosures, a dust cover for the coupling's face | 5 |
+| (Not a gap in the course, but in the lab) every instrument driven by its own software | one station interface for dozens of instruments | 3 |
+
 Everything in the vertical lab is still drawn, sourced or simulated. Nothing on a tray, a dock or a gripper has been
 built or measured. For each of the five items the issue names, this note says what is already decided (with links),
 what is missing, what it costs (to the nearest $500), how long it takes, and what it would prove.
@@ -216,7 +228,65 @@ untested is the lab's fingers and pads, which item 5 takes.
 
 ## 2. Scanning the real rooms
 
-(Being written.)
+### What is already decided
+
+- **The vertical lab's floor is a design floor, not a room.** `setup_lab.FLOOR_PLAN` puts every station on
+  `warehouse.py`'s open hall: a 3.0 m aisle along x from -10,200 to 10,200 mm (two MiR250s passing), the north row's
+  fronts at y = -1,562 and the south row's at -6,238 ([`tray_plan.md`](tray_plan.md), "The floor"). No building's
+  walls, columns, doors, drains or ceiling are in it.
+- **The checks a scan would have to feed** are in [`setup_lab.py`](../setup_lab.py):
+  - `check_floor`: each docked MiR250 (800 × 580 mm), its approach lane and its pivot circle (494 mm radius) against
+    every machine's plan rectangle and every target post's foot, with **30 mm** to spare; the aisle against all of
+    them; `check_stops` does the same for the ICP-MS and BN stations' stops;
+  - `check_trays`: on a tray, **10 mm** between two things solid to solid (`CLEAR_MM`), **5 mm** from the tray's lines
+    and plate (`CLEAR_LINES_MM`);
+  - the room: the Shuttles are 9,150 mm, so the room must be at least 9,170 mm (Kardex: the unit plus 20 mm), and
+    31.5 ft to the sprinkler deflectors under NFPA 13's 18 in, or 33.0 ft under ESFR's 36 in
+    ([`kardex_height.md`](kardex_height.md), `procurement/lab_answers.md`).
+- **The candidate rooms are drawings and listings.** PR [#344](https://github.com/vertical-cloud-lab/byu-vcl/pull/344)
+  laid out 3,000, 6,000 and 10,000 ft² high bays, and found 36 ft buildings in Springville, Bluffdale and Herriman; PR
+  [#489](https://github.com/vertical-cloud-lab/byu-vcl/pull/489) looked at a small high bay and co-location. CB 154 is
+  known from its annotated floor plan (`cb154-annotated.pdf`) and PR
+  [#441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441)'s true-scale three.js model, which draws every
+  position without direct evidence dashed and marked "≈".
+- **A part scanner is coming.** A Bambu Lab S1 ($1,699) has been on an ME order since 2026-11-26
+  ([byu-vcl#285](https://github.com/vertical-cloud-lab/byu-vcl/issues/285#issuecomment-7201652805)); Sterling expects
+  it in January ([#441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7277590163)).
+
+### What is missing
+
+Nothing in the vertical lab has been measured in a real room. The floor checks pass on a hall with no columns, a
+perfectly flat slab and a ceiling that is wherever it needs to be. For a lease, three things decide whether the design
+fits: columns and doors against the 30 mm MiR margins and the aisle, the lowest thing overhead (joists, sprinkler
+deflectors, lights, ducts) against 9,170 mm and the sprinkler rules, and the slab under the Shuttles and along the MiR
+routes.
+
+### How a scan checks `setup_lab.py`'s floor and the MiR routes
+
+1. **Register the scan to the design's frame.** Pick the origin where the first Shuttle will stand and line x up with
+   the aisle, using three or more surveyed control points (column centers or targets). The registration error goes
+   straight into every margin, so it is reported with the check.
+2. **Cut the cloud into the slices the checks need:**
+   - **a plan slice at the MiR's scanners' height** (the safety scanners sit low on the MiR250's corners): walls,
+     columns, door frames, drains' covers, anything a MiR's own map would see;
+   - **a plan slice at 1.0-2.0 m:** panels, eyewash stations, extinguishers, door swings, what an arm or a person
+     meets;
+   - **the ceiling:** the underside of joists, deflectors, lights, ducts and cable trays over each Shuttle's
+     footprint and the scissor lift's bay;
+   - **the floor:** an elevation map on a 50-100 mm grid, for slope, steps at joints and trench drains, and
+     flatness under each Shuttle's feet.
+3. **Turn the slices into obstacles in `setup_lab.py`'s frame** (a new `ROOM` table of polygons beside
+   `FLOOR_PLAN`), and add them to `machine_rects()`, so `check_floor` and `check_stops` run their 30 mm tests against
+   the real room with no change to their logic. A new `check_room()` adds what the hall never needed: each footprint
+   inside the walls, the panels' NEC 110.26 working space, egress widths, the Shuttles' height under the lowest
+   overhead obstruction, and the slab's slope and steps along every MiR lane against MiR's published floor limits.
+4. **The MiR's own map.** A MiR250 maps a room with its own scanners. Until one is in the room, the scan's low slice
+   is the same picture: the routes `check_floor` draws (dock, lane, pivot) can be checked against it, and
+   `audit_mir.py` re-run on the real floor.
+5. **For CB 154**, the scan replaces PR #441's "≈" positions with measured ones, and gives the true room the
+   vertical lab's first pieces (the coupling rig, the first tray) will be tested in.
+
+(The comparison of methods, with their accuracy against these margins, is being filled in.)
 
 ## 3. Instrument integration standards
 
