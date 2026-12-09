@@ -1,22 +1,25 @@
-"""Round 6g's pilot: every GP bounded past a threshold (``bound``), and the threshold's small sensitivity.
+"""Round 6g's pilot: every GP bounded past a threshold (``bound``), in real runs of the twin.
 
     python out/twin6/checks/r6g/pilot.py run <label> [...]   # each run in this interpreter, its row to pilot_rows/
     python out/twin6/checks/r6g/pilot.py summary             # pilot.md and pilot.json from pilot_rows/
 
 From vertical-lab, under round 6's pin (TWIN_PIN=portable PYTHONHASHSEED=0), one run a process (at most two at once on
 the runner). Each run is the grid's config (``bench6._cfg``, ``r6c=True``: every round 6c switch on, round 6f's
-``uncap`` and ``think`` and round 6g's ``bound`` with them), seed 0, shortened to a year. At the grid's threshold
-(``round6c.BOUND_H``, 0.5 h) the automated lab's first node to pass it is copper's ded node, around day 440, past a
-pilot's reach, so these runs lower it until the law puts the switch within the year:
+``uncap`` and ``think`` and round 6g's ``bound`` with them), seed 0, shortened. At the grid's threshold
+(``round6c.BOUND_H``, 0.5 h) the automated lab's first node to pass it is copper's ded node, around day 440, and its
+networks' runs take hours of GP work a simulated year even bounded (``checks/r6g/cost6g.md``), past a pilot's reach, so
+these runs lower the threshold until the law (``think6.bound_rows``) puts the switches early:
 
-* ``bofn3_auto_b005``, ``bofn3_auto_b01``, ``bofn3_auto_b02``: the automated lab's BOFN at 0.005, 0.01 and 0.02 h
-  a suggestion (18, 36 and 72 s), which bound its large nodes at about 335-460-605 rows (aluminum's print node) and
-  360-430-555 (copper's ded node): that each switch happens where the law puts it and is recorded (the day, n, the
-  predicted hours and why), that the nodes keep learning from new rows on their refreshed subsets, what each
-  threshold does to the hours charged and the longest suggestion, and the year's results at each (the small
-  sensitivity);
-* ``gpbo_auto_b``: the automated lab's GP-BO at 0.00018 h (0.65 s), which bounds its GP at 100 rows, about half way
-  through the year: GP-BO's switch, its acquisition charged on the subset's rows.
+* ``bofn3_auto_b``: the automated lab's BOFN for 120 days at 0.002 h a suggestion (7.2 s), which bounds aluminum's
+  print node at about 155 rows and copper's ded, pip and screen nodes at about 235-265 (days 58-100 by the cost model):
+  that each switch happens where the law puts it and is recorded (the day, n, the predicted hours and why), that the
+  nodes keep learning from new rows on their refreshed rows, and what it does to the hours charged and the longest
+  suggestion;
+* ``bofn3_conv_b``: the conventional lab's BOFN for two years at the same 0.002 h: aluminum's print node passes it in
+  the second year (the conventional lab's nodes never reach the grid's 0.5 h in ten years);
+* ``gpbo_auto_b``: the automated lab's GP-BO for a year at 0.00018 h (0.65 s), which bounds its GP at about 100 rows,
+  late in the year: GP-BO's switch, its subset (``gp.subset_rows``), its acquisition charged on the subset's rows and
+  its refits past the switch on ``gp.BOUND_GROWTH``.
 
 Everything is simulated.
 """
@@ -35,9 +38,8 @@ if str(VL) not in sys.path:
     sys.path.insert(0, str(VL))
 ROWS = HERE / "pilot_rows"
 RUNS = {
-    "bofn3_auto_b005": dict(lab="vertical", plan="parallel", policy="bofn3", days=365, bound_h=0.005),
-    "bofn3_auto_b01": dict(lab="vertical", plan="parallel", policy="bofn3", days=365, bound_h=0.01),
-    "bofn3_auto_b02": dict(lab="vertical", plan="parallel", policy="bofn3", days=365, bound_h=0.02),
+    "bofn3_auto_b": dict(lab="vertical", plan="parallel", policy="bofn3", days=120, bound_h=0.002),
+    "bofn3_conv_b": dict(lab="conventional", plan="external", policy="bofn3", days=730, bound_h=0.002),
     "gpbo_auto_b": dict(lab="vertical", plan="parallel", policy="gpbo", days=365, bound_h=0.00018),
 }
 
@@ -78,9 +80,9 @@ def _cpu() -> str:
 def summary() -> int:
     from twin.opt import think6 as T
     rows = {p.name.split(".")[0]: json.loads(lzma.open(p, "rt").read()) for p in sorted(ROWS.glob("*.json.xz"))}
-    L = ["# Round 6g's pilot", "", "Seed 0 of the grid's config, a year (`pilot.py`): every round 6c switch on, round "
-         "6f's `uncap` and `think` and round 6g's `bound` with them, the bound's threshold lowered so that the switch "
-         "comes within the year. Hours are the reference machine's (`twin/opt/think6.py`, `REF`). Everything is "
+    L = ["# Round 6g's pilot", "", "Seed 0 of the grid's config, shortened (`pilot.py`): every round 6c switch on, "
+         "round 6f's `uncap` and `think` and round 6g's `bound` with them, the bound's threshold lowered so that the "
+         "switches come within the run. Hours are the reference machine's (`twin/opt/think6.py`, `REF`). Everything is "
          "simulated.", "",
          "| run | policy | threshold h | campaign | switched (node: day, n, predicted h, rows kept; fits / rebuilds on "
          "the subset since) | GP rows at the end, all (kept) | suggestions charged | hours charged | of which fits / "

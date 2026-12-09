@@ -99,7 +99,8 @@ def gp_campaign(policy: str, counts: list, d: int, saas_max_h=None, fit_ratio=1.
     """One campaign of a GP-BO or SAASBO run: the seconds on ``REF`` of its fits, rebuilds, NUTS chains and
     acquisitions as its results grow (``counts``: results by day), uncapped, or capped at ``cap`` (round 6e's rule).
     ``bound_h`` (round 6g, ``bound``): past ``bound_rows`` its default GP fits on that many rows, refit on its own rule
-    counted in all its rows (``gp.Node.fit``); SAASBO's GP until its own switch is SAAS's, unbounded."""
+    counted in all its rows and at least ``GROWTH``'s (``gp.Node.fit``, ``gp.BOUND_GROWTH``); SAASBO's GP until its
+    own switch is SAAS's, unbounded."""
     s = dict(fit=0.0, rebuild=0.0, nuts=0.0, acq=0.0)
     n_prev, n_fit, switched, nuts_acc = 0, 0, None, 0.0
     saas = policy == "saasbo"
@@ -131,7 +132,8 @@ def gp_campaign(policy: str, counts: list, d: int, saas_max_h=None, fit_ratio=1.
                 if bounded is None:
                     bounded = dict(n=m, day=day, m=mb, predicted_h=round(T.gp_suggest_s(m, d) / 3600.0, 3))
                 k = mb
-            if m >= n_fit + GPBO_REFIT or n_fit == 0:
+            if m >= (n_fit + GPBO_REFIT if bounded is None else max(n_fit + GPBO_REFIT, math.ceil(n_fit * GROWTH))) \
+                    or n_fit == 0:                    # past the switch, at least gp.BOUND_GROWTH (= GROWTH)
                 s["fit"] += T.map_fit_s(k, d)
                 n_fit = m
             else:

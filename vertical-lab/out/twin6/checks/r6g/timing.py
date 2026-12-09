@@ -9,15 +9,15 @@ its schema (``out/twin6/saas/timings.d/`` shards; ``python -m twin.opt.saas6 fol
 ``net_<policy>_bound``, the rows the GP holds (``n_rows``), the rows it fits on (``n``) and the threshold (``bound_h``):
 
 * **GP-BO's default GP** (``gp_map_bound``) on PR 552's timing data (``saas6.bench_data``, the first n alloys a real
-  campaign tested) at n rows, bounded at the grid's threshold (``think6.bound_rows`` of ``gp_suggest_s``): the
-  ``bench_subset`` row is choosing the subset (``gp.subset_rows``); the ``bench_fit`` rows are the MAP fit on the
+  campaign tested) at n rows, bounded at the threshold (``think6.bound_rows`` of ``gp_suggest_s``): the
+  ``bench_subset`` row is choosing the subset (``gp.subset_rows``, in the lengthscales of a fit on 600 rows); the ``bench_fit`` rows are the MAP fit on the
   subset (stopped after 12 evaluations past 1,000 rows and timed per evaluation, as round 6f's past 1,000) and the
   rebuild; ``bench_acq`` is GP-BO's acquisition on the subset's posterior.
 * **The networks** (``net_<policy>_bound``): round 6's committed day-300 checkpoint of the automated lab
   (``checks/late/``), every node's data grown to n rows (round 6f's ``timing.inflate``), every node bounded at the
-  grid's threshold (``think6.attach_bound``), each fitted as a bounded node is (its subset chosen, then rebuilt on it
-  with the hyperparameters it had), then a whole decision and the new designs alone. Also ``bench_subset`` (each
-  node's choosing), ``bench_mem`` (the process's memory) and ``bench_ckpt`` (the policy pickled as ``ckpt6.save``
+  grid's threshold (``think6.attach_bound``), each fitted as a bounded node is (its rows chosen, ``gp.recent_rows``,
+  then rebuilt on them with the hyperparameters it had), then a whole decision and the new designs alone. Also
+  ``bench_subset`` (each node's choosing), ``bench_mem`` (the process's memory) and ``bench_ckpt`` (the policy pickled as ``ckpt6.save``
   pickles it, then xz at its preset 1: bytes and seconds).
 
 Everything is simulated.
@@ -63,7 +63,8 @@ def time_gp(keys, n, hs, seed=0, evals=12):
             t = T6F._clock()
             idx = subset_rows(X, y, m, ls=ls, tail="top")
             ws, cs = T6F._since(t)
-            S6.REC.write(dict(event="bench_subset", model="gp_map_bound", wall_s=ws, cpu_s=cs, tail="top", **base))
+            S6.REC.write(dict(event="bench_subset", model="gp_map_bound", wall_s=ws, cpu_s=cs, rule="subset", tail="top",
+                              **base))
             Xs, ys = X[idx], y[idx]
             mm, k, full, w, c = T6F.map_fit(Xs, ys, None if m <= 1000 else evals)
             ev = T.LAWS["map_fit"]["evals"]
@@ -125,16 +126,16 @@ def time_net(policy, n, hs, seed=0):
                     nd.model, nd.n = None, 0
             per, sel = {}, {}
             import twin.opt.gp as GP
-            orig = GP.subset_rows
+            orig = GP.recent_rows                         # a network node's rule past its bound
 
-            def timed(X, y, m, ls=None, tail="top", _o=orig, _s=sel):
+            def timed(n_, m_, _o=orig, _s=sel):
                 t0 = time.perf_counter()
-                r = _o(X, y, m, ls=ls, tail=tail)
+                r = _o(n_, m_)
                 _s.setdefault("s", 0.0)
                 _s["s"] += time.perf_counter() - t0
                 _s["calls"] = _s.get("calls", 0) + 1
                 return r
-            GP.subset_rows = timed
+            GP.recent_rows = timed
             t = T6F._clock()
             try:
                 for k, (X, Ys) in D.items():
@@ -153,14 +154,14 @@ def time_net(policy, n, hs, seed=0):
                                   outputs=len(pol.nodes[k]), wall_s=T6F._since(tk)[0],
                                   select_s=round(sel.get("s", 0.0) - s0, 4))
             finally:
-                GP.subset_rows = orig
+                GP.recent_rows = orig
             w, cpu = T6F._since(t)
             sizes = {k: v["n"] for k, v in per.items()}
             base = dict(source="runner", campaign=key, n=int(max(sizes.values())), n_rows=int(n), d=None,
                         bound_h=float(h), data=dict(kind="late_ckpt_inflated", ckpt=T6F.LATE[policy],
                                                     day=round(g / 24.0, 3), seed=seed))
             S6.REC.write(dict(event="bench_subset", model=f"net_{policy}_bound", wall_s=round(sel.get("s", 0.0), 4),
-                              cpu_s=None, calls=sel.get("calls", 0), tail="both", nodes=per, **base))
+                              cpu_s=None, calls=sel.get("calls", 0), rule="recent", nodes=per, **base))
             S6.REC.write(dict(event="bench_fit", model=f"net_{policy}_bound", fit="rebuild", wall_s=w, cpu_s=cpu,
                               nodes=per, **base))
             P = pol._pend(v)

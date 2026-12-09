@@ -1,6 +1,6 @@
 # Round 6g: what each GP arm's suggestions cost, every GP bounded
 
-Made 2026-12-09T22:57:50Z by `python -m twin.opt.think6_cost 6g` (`twin/opt/think6_cost.py`), from `think6.LAWS` (seconds on the reference machine: one core of an AMD EPYC 9V74 (a GitHub-hosted runner, 4 vCPUs), round 6's pin (TWIN_PIN=portable: one thread for OpenMP, OpenBLAS and MKL); torch 2.15.0 (CPU), BoTorch 0.18.1, gpytorch 1.15.2; JAX 0.9.2 in float32 (BoTorch's default) for the SAAS GP's NUTS, pinned to one CPU). One run of each arm: the hours its suggestions take on that machine, which the lab waits for (`think`) and the run spends computing, with round 6g's bound (a default GP fits on all its rows until a suggestion that refits it would take longer than the threshold, then on that many rows: `think6.bound_rows`) at the grid's 0.5 h and, for the automated lab's GP-BO, BOFN and pKGFN, at 0.1, 0.25, 1 h; beside each, the same arm unbounded (round 6f's). Everything is simulated.
+Made 2026-12-09T23:05:43Z by `python -m twin.opt.think6_cost 6g` (`twin/opt/think6_cost.py`), from `think6.LAWS` (seconds on the reference machine: one core of an AMD EPYC 9V74 (a GitHub-hosted runner, 4 vCPUs), round 6's pin (TWIN_PIN=portable: one thread for OpenMP, OpenBLAS and MKL); torch 2.15.0 (CPU), BoTorch 0.18.1, gpytorch 1.15.2; JAX 0.9.2 in float32 (BoTorch's default) for the SAAS GP's NUTS, pinned to one CPU). One run of each arm: the hours its suggestions take on that machine, which the lab waits for (`think`) and the run spends computing, with round 6g's bound (a default GP fits on all its rows until a suggestion that refits it would take longer than the threshold, then on that many rows: `think6.bound_rows`) at the grid's 0.5 h and, for the automated lab's GP-BO, BOFN and pKGFN, at 0.1, 0.25, 1 h; beside each, the same arm unbounded (round 6f's). Everything is simulated.
 
 | arm | lab | horizon | SAAS threshold | bound | think h | of which fits | rebuilds | NUTS | decisions | unbounded (6f) | rows at the end | bounded (n, day, rows kept) | SAAS switched |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -9,25 +9,25 @@ Made 2026-12-09T22:57:50Z by `python -m twin.opt.think6_cost 6g` (`twin/opt/thin
 | gpbo | vertical | 2y |  | 0.25 h | 0.2 | 0.0 | 0.0 | 0.0 | 0.2 | 0.2 | al 238; cu 216 | - | - |
 | gpbo | vertical | 2y |  | 1 h | 0.2 | 0.0 | 0.0 | 0.0 | 0.2 | 0.2 | al 238; cu 216 | - | - |
 | gpbo | vertical | 5y |  | 0.5 h | 34.2 | 32.3 | 0.2 | 0.0 | 1.7 | 34.2 | al 1,950; cu 502 | - | - |
-| gpbo | vertical | 5y |  | 0.1 h | 23.9 | 22.3 | 0.1 | 0.0 | 1.4 | 34.2 | al 1,950; cu 502 | al n = 1,408, day 1564, 1,407 | - |
-| gpbo | vertical | 5y |  | 0.25 h | 34.1 | 32.2 | 0.2 | 0.0 | 1.7 | 34.2 | al 1,950; cu 502 | al n = 1,912, day 1802, 1,911 | - |
+| gpbo | vertical | 5y |  | 0.1 h | 10.5 | 8.9 | 0.2 | 0.0 | 1.4 | 34.2 | al 1,950; cu 502 | al n = 1,408, day 1564, 1,407 | - |
+| gpbo | vertical | 5y |  | 0.25 h | 31.9 | 30.0 | 0.2 | 0.0 | 1.7 | 34.2 | al 1,950; cu 502 | al n = 1,912, day 1802, 1,911 | - |
 | gpbo | vertical | 5y |  | 1 h | 34.2 | 32.3 | 0.2 | 0.0 | 1.7 | 34.2 | al 1,950; cu 502 | - | - |
-| gpbo | vertical | 10y |  | 0.5 h | 533.3 | 514.1 | 3.1 | 0.0 | 16.1 | 2,839.1 | al 5,924; cu 956 | al n = 2,409, day 2037, 2,408 | - |
-| gpbo | vertical | 10y |  | 0.1 h | 128.9 | 122.7 | 0.8 | 0.0 | 5.5 | 2,839.1 | al 5,924; cu 956 | al n = 1,408, day 1564, 1,407 | - |
-| gpbo | vertical | 10y |  | 0.25 h | 292.6 | 281.0 | 1.7 | 0.0 | 9.8 | 2,839.1 | al 5,924; cu 956 | al n = 1,912, day 1802, 1,911 | - |
-| gpbo | vertical | 10y |  | 1 h | 942.0 | 909.6 | 5.5 | 0.0 | 26.9 | 2,839.1 | al 5,924; cu 956 | al n = 3,035, day 2325, 3,034 | - |
+| gpbo | vertical | 10y |  | 0.5 h | 98.0 | 77.8 | 4.0 | 0.0 | 16.1 | 2,839.1 | al 5,924; cu 956 | al n = 2,409, day 2037, 2,408 | - |
+| gpbo | vertical | 10y |  | 0.1 h | 17.5 | 11.0 | 1.0 | 0.0 | 5.5 | 2,839.1 | al 5,924; cu 956 | al n = 1,408, day 1564, 1,407 | - |
+| gpbo | vertical | 10y |  | 0.25 h | 44.5 | 32.4 | 2.2 | 0.0 | 9.8 | 2,839.1 | al 5,924; cu 956 | al n = 1,912, day 1802, 1,911 | - |
+| gpbo | vertical | 10y |  | 1 h | 225.1 | 191.3 | 7.0 | 0.0 | 26.9 | 2,839.1 | al 5,924; cu 956 | al n = 3,035, day 2325, 3,034 | - |
 | gpbo | conventional | 2y |  | 0.5 h | 0.2 | 0.0 | 0.0 | 0.0 | 0.2 | 0.2 | al 196; cu 7 | - | - |
 | gpbo | conventional | 5y |  | 0.5 h | 0.7 | 0.1 | 0.0 | 0.0 | 0.6 | 0.7 | al 500; cu 19 | - | - |
 | gpbo | conventional | 10y |  | 0.5 h | 3.8 | 2.4 | 0.0 | 0.0 | 1.4 | 3.8 | al 1,019; cu 44 | - | - |
 | saasbo | vertical | 2y | 0.5 h | 0.5 h | 4.1 | 0.0 | 0.0 | 4.0 | 0.1 | 4.1 | al 238; cu 216 | - | - |
 | saasbo | vertical | 5y | 0.5 h | 0.5 h | 172.1 | 30.9 | 0.2 | 137.2 | 3.9 | 172.1 | al 1,950; cu 502 | - | al n = 898 (day 1295) |
-| saasbo | vertical | 10y | 0.5 h | 0.5 h | 784.5 | 510.8 | 3.1 | 247.0 | 23.6 | 3,088.6 | al 5,924; cu 956 | al n = 2,409, day 2037, 2,408 | al n = 898 (day 1295); cu n = 936 (day 3568) |
+| saasbo | vertical | 10y | 0.5 h | 0.5 h | 349.1 | 74.6 | 4.0 | 247.0 | 23.6 | 3,088.6 | al 5,924; cu 956 | al n = 2,409, day 2037, 2,408 | al n = 898 (day 1295); cu n = 936 (day 3568) |
 | saasbo | vertical | 2y | 0.25 h | 0.5 h | 4.1 | 0.0 | 0.0 | 4.0 | 0.1 | 4.1 | al 238; cu 216 | - | - |
 | saasbo | vertical | 5y | 0.25 h | 0.5 h | 98.4 | 31.6 | 0.2 | 63.6 | 3.0 | 98.4 | al 1,950; cu 502 | - | al n = 691 (day 1194) |
-| saasbo | vertical | 10y | 0.25 h | 0.5 h | 634.4 | 512.9 | 3.1 | 99.2 | 19.2 | 2,940.3 | al 5,924; cu 956 | al n = 2,409, day 2037, 2,408 | al n = 691 (day 1194); cu n = 727 (day 2730) |
+| saasbo | vertical | 10y | 0.25 h | 0.5 h | 199.1 | 76.7 | 4.0 | 99.2 | 19.2 | 2,940.3 | al 5,924; cu 956 | al n = 2,409, day 2037, 2,408 | al n = 691 (day 1194); cu n = 727 (day 2730) |
 | saasbo | vertical | 2y | 1 h | 0.5 h | 4.1 | 0.0 | 0.0 | 4.0 | 0.1 | 4.1 | al 238; cu 216 | - | - |
 | saasbo | vertical | 5y | 1 h | 0.5 h | 356.7 | 28.1 | 0.2 | 322.2 | 6.2 | 356.7 | al 1,950; cu 502 | - | al n = 1,159 (day 1464) |
-| saasbo | vertical | 10y | 1 h | 0.5 h | 979.9 | 508.2 | 3.1 | 442.2 | 26.3 | 3,285.7 | al 5,924; cu 956 | al n = 2,409, day 2037, 2,408 | al n = 1,159 (day 1464) |
+| saasbo | vertical | 10y | 1 h | 0.5 h | 544.5 | 72.0 | 4.0 | 442.2 | 26.3 | 3,285.7 | al 5,924; cu 956 | al n = 2,409, day 2037, 2,408 | al n = 1,159 (day 1464) |
 | saasbo | conventional | 2y | 0.5 h | 0.5 h | 0.9 | 0.0 | 0.0 | 0.9 | 0.0 | 0.9 | al 196; cu 7 | - | - |
 | saasbo | conventional | 5y | 0.5 h | 0.5 h | 10.1 | 0.0 | 0.0 | 9.2 | 0.8 | 10.1 | al 500; cu 19 | - | - |
 | saasbo | conventional | 10y | 0.5 h | 0.5 h | 72.9 | 1.0 | 0.0 | 66.5 | 5.4 | 72.9 | al 1,019; cu 44 | - | al n = 898 (day 3224) |

@@ -87,6 +87,9 @@ R6G_RUNS = ("automated_bofn3", "automated_gpbo")
 # GP-BO's GP keeps a different subset from a network node's (gp.subset_rows: the newest, the best, a space-filling
 # spread; a node keeps gp.recent_rows), so the check runs the automated lab's GP-BO as well, in round 6g only
 R6G_EXTRA = (("automated_gpbo", "vertical", "parallel", "gpbo", "reorder", 0, 200),)
+# ... and 180 days longer than round 6c's (450 days): by day 270 the automated lab's copper had 12 rows in its largest
+# node and its GP-BO had fitted no GP
+R6G_DAYS = 180
 # rows: the newest 2, the best and the worst of the rest, a spread of 4. Copper's nodes reach 12 rows in the run (its
 # ded node; aluminum's print node 603), so any bound above 11 leaves copper's GPs unbounded
 R6G_M = 8
@@ -297,7 +300,10 @@ def gp_state(tw) -> dict:
     for k, c in tw.campaigns.items():
         pol = c.policy
         d = {}
-        for name, nodes in sorted((getattr(pol, "nodes", None) or {}).items()):
+        nets = getattr(pol, "nodes", None)
+        if not nets and getattr(pol, "node", None) is not None:   # GP-BO's one GP (round 6g's runs only)
+            nets = {"utility": [pol.node]}
+        for name, nodes in sorted((nets or {}).items()):
             for j, nd in enumerate(nodes):
                 hyp = {kk: [float(v).hex() for v in vv.detach().reshape(-1).double().tolist()]
                        for kk, vv in sorted((nd.state or {}).items())}
@@ -316,7 +322,7 @@ def run(name: str, ckpt=None, stop_day=None) -> dict:
     base, sfx = _variant(name)
     dec4, r6c = sfx in (DEC4, R6C_SFX, R6G_SFX), sfx in (R6C_SFX, R6G_SFX)
     _, lab, plan, policy, stock, seed, days = next(r for r in RUNS + R6G_EXTRA if r[0] == base)
-    days += DEC4_DAYS if dec4 else 0
+    days += (DEC4_DAYS if dec4 else 0) + (R6G_DAYS if sfx == R6G_SFX else 0)
     if r6c:
         stock = "generous"
     os.environ["TWIN6_DAYS"] = os.environ["TWIN5_DAYS"] = str(days)
@@ -610,7 +616,7 @@ def resume(stop_day=None, out_file=None) -> int:
     res = {}
     with tempfile.TemporaryDirectory(prefix="gpcheck6-") as tmp:
         def short(r, sfx=""):
-            name, days = r[0] + sfx, r[-1] + (DEC4_DAYS if sfx else 0)
+            name, days = r[0] + sfx, r[-1] + (DEC4_DAYS if sfx else 0) + (R6G_DAYS if sfx == R6G_SFX else 0)
             d = stop_day if stop_day is not None else float(days // 2)
             ck = str(Path(tmp) / f"{name}.ckpt.xz")
             first = _child_args(["split", name, ck, str(d)])

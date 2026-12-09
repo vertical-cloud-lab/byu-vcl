@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09T22:57:50Z",
+ "made": "2026-12-09T23:05:43Z",
  "ref": "one core of an AMD EPYC 9V74 (a GitHub-hosted runner, 4 vCPUs), round 6's pin (TWIN_PIN=portable: one thread for OpenMP, OpenBLAS and MKL); torch 2.15.0 (CPU), BoTorch 0.18.1, gpytorch 1.15.2; JAX 0.9.2 in float32 (BoTorch's default) for the SAAS GP's NUTS, pinned to one CPU",
  "laws": {
   "map_fit": {
@@ -443,10 +443,10 @@
    "campaigns": {
     "flaime_al": {
      "uncapped": {
-      "seconds": 84420.1,
+      "seconds": 36298.8,
       "by": {
-       "fit": 79812.2,
-       "rebuild": 515.1,
+       "fit": 31590.2,
+       "rebuild": 615.8,
        "nuts": 0.0,
        "acq": 4092.8
       },
@@ -471,7 +471,7 @@
       "switched": null,
       "bounded": null
      },
-     "extra_s": 81195.3
+     "extra_s": 33074.0
     },
     "onr_cu": {
      "uncapped": {
@@ -502,9 +502,9 @@
     }
    },
    "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
-   "think_h": 23.89,
+   "think_h": 10.52,
    "think_h_capped": 1.34,
-   "extra_h": 22.55,
+   "extra_h": 9.19,
    "think_h_unbounded": 34.19
   },
   "gpbo/vertical/5y/bound0.25h": {
@@ -516,10 +516,10 @@
    "campaigns": {
     "flaime_al": {
      "uncapped": {
-      "seconds": 121214.8,
+      "seconds": 113176.5,
       "by": {
-       "fit": 115396.5,
-       "rebuild": 732.5,
+       "fit": 107341.7,
+       "rebuild": 749.0,
        "nuts": 0.0,
        "acq": 5085.8
       },
@@ -544,7 +544,7 @@
       "switched": null,
       "bounded": null
      },
-     "extra_s": 117990.0
+     "extra_s": 109951.7
     },
     "onr_cu": {
      "uncapped": {
@@ -575,9 +575,9 @@
     }
    },
    "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
-   "think_h": 34.11,
+   "think_h": 31.88,
    "think_h_capped": 1.34,
-   "extra_h": 32.77,
+   "extra_h": 30.54,
    "think_h_unbounded": 34.19
   },
   "gpbo/vertical/5y/bound1h": {
@@ -657,10 +657,10 @@
    "campaigns": {
     "flaime_al": {
      "uncapped": {
-      "seconds": 1910321.0,
+      "seconds": 343151.0,
       "by": {
-       "fit": 1843871.8,
-       "rebuild": 11256.2,
+       "fit": 273514.3,
+       "rebuild": 14443.7,
        "nuts": 0.0,
        "acq": 55193.0
       },
@@ -685,7 +685,7 @@
       "switched": null,
       "bounded": null
      },
-     "extra_s": 1903304.6
+     "extra_s": 336134.6
     },
     "onr_cu": {
      "uncapped": {
@@ -716,9 +716,9 @@
     }
    },
    "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
-   "think_h": 533.32,
+   "think_h": 97.99,
    "think_h_capped": 2.95,
-   "extra_h": 530.37,
+   "extra_h": 95.04,
    "think_h_unbounded": 2839.14
   },
   "gpbo/vertical/10y/bound0.1h": {
@@ -730,10 +730,10 @@
    "campaigns": {
     "flaime_al": {
      "uncapped": {
-      "seconds": 454408.6,
+      "seconds": 53397.7,
       "by": {
-       "fit": 434869.3,
-       "rebuild": 2738.6,
+       "fit": 33019.0,
+       "rebuild": 3578.0,
        "nuts": 0.0,
        "acq": 16800.7
       },
@@ -758,7 +758,7 @@
       "switched": null,
       "bounded": null
      },
-     "extra_s": 447392.2
+     "extra_s": 46381.3
     },
     "onr_cu": {
      "uncapped": {
@@ -789,9 +789,9 @@
     }
    },
    "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
-   "think_h": 128.9,
+   "think_h": 17.51,
    "think_h_capped": 2.95,
-   "extra_h": 125.95,
+   "extra_h": 14.55,
    "think_h_unbounded": 2839.14
   },
   "gpbo/vertical/10y/bound0.25h": {
@@ -803,10 +803,10 @@
    "campaigns": {
     "flaime_al": {
      "uncapped": {
-      "seconds": 1043541.9,
+      "seconds": 150398.0,
       "by": {
-       "fit": 1005003.0,
-       "rebuild": 6193.2,
+       "fit": 110026.6,
+       "rebuild": 8025.6,
        "nuts": 0.0,
        "acq": 32345.8
       },
@@ -831,7 +831,7 @@
       "switched": null,
       "bounded": null
      },
-     "extra_s": 1036525.5
+     "extra_s": 143381.6
     },
     "onr_cu": {
      "uncapped": {
@@ -862,9 +862,9 @@
     }
    },
    "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
-   "think_h": 292.55,
+   "think_h": 44.45,
    "think_h_capped": 2.95,
-   "extra_h": 289.59,
+   "extra_h": 41.5,
    "think_h_unbounded": 2839.14
   },
   "gpbo/vertical/10y/bound1h": {
@@ -876,10 +876,10 @@
    "campaigns": {
     "flaime_al": {
      "uncapped": {
-      "seconds": 3381552.4,
+      "seconds": 800861.3,
       "by": {
-       "fit": 3267755.7,
-       "rebuild": 19826.9,
+       "fit": 681845.6,
+       "rebuild": 25045.9,
        "nuts": 0.0,
        "acq": 93969.7
       },
@@ -904,7 +904,7 @@
       "switched": null,
       "bounded": null
      },
-     "extra_s": 3374536.0
+     "extra_s": 793844.9
     },
     "onr_cu": {
      "uncapped": {
@@ -935,9 +935,9 @@
     }
    },
    "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
-   "think_h": 941.99,
+   "think_h": 225.14,
    "think_h_capped": 2.95,
-   "extra_h": 939.04,
+   "extra_h": 222.18,
    "think_h_unbounded": 2839.14
   },
   "gpbo/conventional/2y/bound0.5h": {
@@ -1295,10 +1295,10 @@
    "campaigns": {
     "flaime_al": {
      "uncapped": {
-      "seconds": 2352386.6,
+      "seconds": 785216.6,
       "by": {
-       "fit": 1838258.1,
-       "rebuild": 11214.2,
+       "fit": 267900.6,
+       "rebuild": 14401.7,
        "nuts": 441959.6,
        "acq": 60954.7
       },
@@ -1327,7 +1327,7 @@
       "switched": null,
       "bounded": null
      },
-     "extra_s": 2191405.3
+     "extra_s": 624235.3
     },
     "onr_cu": {
      "uncapped": {
@@ -1363,9 +1363,9 @@
    },
    "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
    "fits_per_result": 0.98,
-   "think_h": 784.46,
+   "think_h": 349.13,
    "think_h_capped": 75.31,
-   "extra_h": 709.15,
+   "extra_h": 273.82,
    "think_h_unbounded": 3088.55
   },
   "saasbo/vertical/2y/0.25h/bound0.5h": {
@@ -1519,10 +1519,10 @@
    "campaigns": {
     "flaime_al": {
      "uncapped": {
-      "seconds": 2087914.5,
+      "seconds": 520744.4,
       "by": {
-       "fit": 1842065.6,
-       "rebuild": 11236.7,
+       "fit": 271708.0,
+       "rebuild": 14424.2,
        "nuts": 176971.9,
        "acq": 57640.2
       },
@@ -1551,7 +1551,7 @@
       "switched": null,
       "bounded": null
      },
-     "extra_s": 1926933.2
+     "extra_s": 359763.1
     },
     "onr_cu": {
      "uncapped": {
@@ -1587,9 +1587,9 @@
    },
    "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
    "fits_per_result": 0.98,
-   "think_h": 634.44,
+   "think_h": 199.11,
    "think_h_capped": 75.31,
-   "extra_h": 559.13,
+   "extra_h": 123.8,
    "think_h_unbounded": 2940.26
   },
   "saasbo/vertical/2y/1h/bound0.5h": {
@@ -1743,10 +1743,10 @@
    "campaigns": {
     "flaime_al": {
      "uncapped": {
-      "seconds": 3018040.5,
+      "seconds": 1450870.4,
       "by": {
-       "fit": 1829509.0,
-       "rebuild": 11153.1,
+       "fit": 259151.4,
+       "rebuild": 14340.6,
        "nuts": 1108111.1,
        "acq": 69267.3
       },
@@ -1775,7 +1775,7 @@
       "switched": null,
       "bounded": null
      },
-     "extra_s": 2857059.2
+     "extra_s": 1289889.1
     },
     "onr_cu": {
      "uncapped": {
@@ -1807,9 +1807,9 @@
    },
    "rows_from": "round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)",
    "fits_per_result": 0.98,
-   "think_h": 979.86,
+   "think_h": 544.54,
    "think_h_capped": 75.31,
-   "extra_h": 904.55,
+   "extra_h": 469.23,
    "think_h_unbounded": 3285.68
   },
   "saasbo/conventional/2y/0.5h/bound0.5h": {
@@ -6758,9 +6758,9 @@
   },
   "r6c_vertical_parallel_gpbo_generous_d3652": {
    "seconds_2y": 5014.1,
-   "seconds": 1941254.2,
-   "seconds_high": 2911881.3,
-   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (533.3 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+   "seconds": 374066.2,
+   "seconds_high": 561099.3,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (98.0 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
   },
   "r6c_conventional_external_gpbo_generous_d3652": {
    "seconds_2y": 1541.3,
@@ -6770,9 +6770,9 @@
   },
   "r6c_vertical_parallel_saasbo_generous_d3652": {
    "seconds_2y": 19162.1,
-   "seconds": 2845358.2,
-   "seconds_high": 4268037.3,
-   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (784.5 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': {'n': 936, 'day': 3568, 'predicted_h': 0.501}}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+   "seconds": 1278170.2,
+   "seconds_high": 1917255.3,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (349.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': {'n': 936, 'day': 3568, 'predicted_h': 0.501}}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
   },
   "r6c_conventional_external_saasbo_generous_d3652": {
    "seconds_2y": 4097.3,

@@ -81,13 +81,15 @@ def test_node_switches_once_then_fits_a_refreshed_subset():
     n0 = led["n_fit"] + led["n_rebuild"]
     nd.fit(X[:33], y[:33])                                                   # nothing new: nothing charged
     assert led["n_fit"] + led["n_rebuild"] == n0
-    nd.fit(X[:34], y[:34])                                                   # a new row: refit (34 >= 30 + 4)
-    assert nd.n == 30 and nd.rows == 34 and nd.rows_fit == 34 and sw["fits"] == 1
-    assert led["fit_s"] == pytest.approx(T.map_fit_s(30, 3) * 2)            # 30 rows, then 30 again
+    nd.fit(X[:34], y[:34])                                                   # a new row: a rebuild on a refreshed
+    assert nd.n == 30 and nd.rows == 34 and nd.rows_fit == 30 and sw["rebuilds"] == 2      # subset (refit at 42)
     Xt = nd.model.train_inputs[0].numpy()
     assert np.any(np.all(np.isclose(Xt, X[33]), axis=1))                    # the newest row is in the subset
-    nd.fit(X[:35], y[:35])                                                   # a rebuild, the subset refreshed
-    assert sw["rebuilds"] == 2 and nd.rows_fit == 34 and nd.bounded is sw
+    nd.fit(X[:41], y[:41])
+    assert sw["fits"] == 0 and nd.rows_fit == 30
+    nd.fit(X[:42], y[:42])                                                   # 42 >= 30 x gp.BOUND_GROWTH: a refit
+    assert sw["fits"] == 1 and nd.rows_fit == 42 and nd.n == 30 and nd.bounded is sw
+    assert led["fit_s"] == pytest.approx(T.map_fit_s(30, 3) * 2)            # 30 rows, then 30 again
 
 
 def test_a_fixed_bound_for_the_gp_check():
@@ -170,7 +172,8 @@ def test_switch_grid_and_attach():
 
 
 def test_cost_model_bounds_the_networks():
-    from twin.opt import think6_cost as C
+    from twin.opt import gp, think6_cost as C
+    assert gp.BOUND_GROWTH == C.GROWTH
     for pol in ("bofn3", "pkgfn3"):
         free, b = C.arm(pol, "vertical", 1826), C.arm(pol, "vertical", 1826, bound_h=R6C.BOUND_H)
         assert b["think_h"] < 0.5 * free["think_h"]

@@ -35,6 +35,11 @@ def _hyper(state: dict) -> dict:
 # all of them". The subset's shares (of m rows): the newest, the best of the rest, and a space-filling spread of what is
 # left (out/twin6/checks/r6g/subset.py tests the rule against fitting on every row).
 SUBSET = dict(new=0.25, best=0.25, spread=0.5)
+# Past its switch a bounded GP refits (its hyperparameters optimized afresh) only once its rows, all of them, have grown
+# by this factor since its last refit, and by its own ``refit_every``; in between it is rebuilt on the refreshed subset
+# with the hyperparameters it has. The networks' nodes refit on this rule anyway (net3.GROWTH); GP-BO's GP refits every
+# 4 rows, which past the switch would mean a 0.5 h MAP fit every 4 results (about 410 h of a ten-year run's 530 h)
+BOUND_GROWTH = 1.4
 
 
 def recent_rows(n: int, m: int) -> np.ndarray:
@@ -117,7 +122,8 @@ class Node:
 
     def _bound_switch(self, rows: int, d: int, bd: dict):
         """Round 6g: from here on this GP fits on ``bd['m']`` of its rows, chosen afresh at every fit
-        (``subset_rows``), keeping its refit rule counted in all its rows. Records when, at what n and why."""
+        (``subset_rows`` or ``recent_rows``), refit on its own rule counted in all its rows and at least
+        ``BOUND_GROWTH``'s. Records when, at what n and why."""
         from twin.opt import think6
         t_h = think6.suggest_s(bd, rows, d) / 3600.0
         what = (f"{int(bd.get('outs', 1))} output{'s' if int(bd.get('outs', 1)) > 1 else ''} refit at {rows} rows and "
@@ -182,9 +188,9 @@ class Node:
         self.ymean, self.ystd = float(y.mean()), float(y.std() + 1e-6)
         Xt = torch.tensor(X, dtype=DT)
         Yt = torch.tensor(((y - self.ymean) / self.ystd).reshape(-1, 1), dtype=DT)
-        if bd is not None:                            # round 6g: the GP's own refit rule, counted in all its rows
-            need_fit = self.state is None or rows >= max(self.rows_fit + self.refit_every,
-                                                         math.ceil(self.rows_fit * self.growth))
+        if bd is not None:                            # round 6g: its refit rule counted in all its rows, at least
+            need_fit = self.state is None or rows >= max(self.rows_fit + self.refit_every,       # BOUND_GROWTH's
+                                                         math.ceil(self.rows_fit * max(self.growth, BOUND_GROWTH)))
             self.rows = rows
             if need_fit:
                 self.rows_fit = rows
