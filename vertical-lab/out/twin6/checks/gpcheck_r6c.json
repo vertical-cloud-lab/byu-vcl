@@ -3,8 +3,8 @@
  "pin": "portable",
  "env": {
   "python": "3.14.4",
-  "cpu": "AMD EPYC 9V74 80-Core Processor",
-  "avx512": true,
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "avx512": false,
   "pin": "portable",
   "pin_late": false,
   "hash_pinned": true,
@@ -76,8 +76,8 @@
  },
  "problems": [],
  "code": {
-  "commit": "f3ccee77e9352eb9396403a601cbb4007bc90b60",
-  "twin_tree": "895a2d759771b31fc4dd07790d22ba88050c7b5e",
+  "commit": "f1e6af790f1f38abf2d132c3f46ebff440c6dbe4",
+  "twin_tree": "4080d3410410326ad5cbe7c8d726ce0a18e7db14",
   "twin_dirty": false
  },
  "probe": {
@@ -89,7 +89,7 @@
   "torch_blas": "8f887b2e2a4771e4bf0535a238f780a511121aec3903e117df6cc9a130e69bac",
   "torch_math": "ddb6e49ff850454dbb64ca3ce8fe0b0bb245fdbefe0468c0c050f32983f91378"
  },
- "probe_seconds": 18.4,
+ "probe_seconds": 15.8,
  "errors": {},
  "runs": {},
  "runs_r6c": {
@@ -97,55 +97,55 @@
    "run_id": "r6c_conventional_external_bofn3_generous_s0_hpc4",
    "days": 290,
    "engine": "twin.bench6",
-   "row": "60087c8d60b303e2e4774c4682e8d4ab8709fd5e7522815e3a1ddd2b4abdd024",
-   "log": "66ae7d5280f6ac984e81280cc07269f38fbe7d24d64348d33010fba4f72f85d9",
-   "gp": "61b8a22b8017dfdf81909f0d34eee494fcb6be0215c104089ae21ec145897e2f",
+   "row": "8d474f3095c47c32c5249ae4232556993fac4f1ded8ce7601de8fea23cbee1e8",
+   "log": "3208035d737932103b8a9dfdfe38e4ed720e2722613d75115e2f701e50f76143",
+   "gp": "87136fd1fa7351adc99d6c08008ddf9fe8ac1f92a401cc20e4271b649b571658",
    "gp_nodes_fitted": {
     "flaime_al": 10,
-    "onr_cu": 5
+    "onr_cu": 10
    },
-   "gp_fits": 27,
-   "n_bookings": 2156,
-   "n_results": 175,
+   "gp_fits": 31,
+   "n_bookings": 1876,
+   "n_results": 141,
    "torch_rng_used": false,
-   "seconds": 143.4
+   "seconds": 113.4
   },
   "conventional_pkgfn3_r6c": {
    "run_id": "r6c_conventional_external_pkgfn3_generous_s0_hpc4",
    "days": 290,
    "engine": "twin.bench6",
-   "row": "e21a4544caf66674edb59b18a89c64964fd166122b266dd942ea517712130312",
-   "log": "859c3edb01b8510ed53426232271b62e3d5de617829f2f72df7edbe92c10e764",
-   "gp": "98a4f2964d3b37cadec2e0dd459779f0f90b56d2164b1efd27ec86c7e98d58c6",
+   "row": "bed5af5ff2e97e9990301f4a73cf1ff61278b1d35dd6b3b7c8c8f2ba471407cf",
+   "log": "b87b8cae8af7fd16055f34376e2c1a64ccef8852d5612b04779ccc0ef5727d22",
+   "gp": "55c92d48085ed877974ab5377480cc1d33e4f21c90ee675931f2cd145b46ddec",
    "gp_nodes_fitted": {
     "flaime_al": 10,
-    "onr_cu": 5
+    "onr_cu": 10
    },
-   "gp_fits": 24,
-   "n_bookings": 2226,
-   "n_results": 173,
+   "gp_fits": 31,
+   "n_bookings": 1968,
+   "n_results": 141,
    "torch_rng_used": false,
-   "seconds": 149.2
+   "seconds": 126.1
   },
   "automated_bofn3_r6c": {
    "run_id": "r6c_vertical_parallel_bofn3_generous_s0_hpc4",
    "days": 270,
    "engine": "twin.bench6",
-   "row": "420f56052814a1514daefdd3efaa0e7c8acc4b6c61df0c460fbcbf735010a052",
-   "log": "9b6af1d5c573e208222a23191f0f3865d3cb79f3c90c7c8afe9f1cc4a3fffdaa",
-   "gp": "d7e427676a192d8776822503d2d5d26a14cb51a14b4b4d648ea79df4c1078b67",
+   "row": "ded3d969356cc8d48979a19fa96031bf22ad5c8f5ed5c7fd829989293d29163d",
+   "log": "5444ea6ee02806399d51a1868052c8df30f59f3b83566640dbdcc724a894c434",
+   "gp": "b6bde32a9c78928ca1719b208ce1f0f215a9d2b80d5efaa4e5e76dcc630ace68",
    "gp_nodes_fitted": {
     "flaime_al": 10,
     "onr_cu": 5
    },
-   "gp_fits": 68,
-   "n_bookings": 5652,
-   "n_results": 601,
+   "gp_fits": 55,
+   "n_bookings": 4806,
+   "n_results": 462,
    "torch_rng_used": false,
-   "seconds": 242.0
+   "seconds": 250.4
   }
  },
  "engine": "twin.bench6",
  "late": {},
- "seconds": 387.2
+ "seconds": 509.0
 }
