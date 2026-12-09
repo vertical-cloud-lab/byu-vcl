@@ -14,7 +14,9 @@ the runner). Each run is the grid's config (``bench6._cfg``, ``r6c=True``: every
   default GP;
 * ``saasbo_conv``: the conventional lab's SAASBO for two years at the grid's threshold: the hours its NUTS chains hold
   the lab back where results come slowly;
-* ``gpbo_auto``: the automated lab's GP-BO for a year: the default GP's charges where results come fast.
+* ``gpbo_auto``: the automated lab's GP-BO for a year: the default GP's charges where results come fast;
+* ``bofn3_conv``: the conventional lab's BOFN for two years: a network's charges (its nodes' fits and rebuilds and
+  its decisions), in the one lab where a network run is cheap enough for a pilot.
 
 Everything is simulated.
 """
@@ -36,6 +38,7 @@ RUNS = {
     "saasbo_auto_switch": dict(lab="vertical", plan="parallel", policy="saasbo", days=365, saas_max_h=0.0055),
     "saasbo_conv": dict(lab="conventional", plan="external", policy="saasbo", days=730),
     "gpbo_auto": dict(lab="vertical", plan="parallel", policy="gpbo", days=365),
+    "bofn3_conv": dict(lab="conventional", plan="external", policy="bofn3", days=730),
 }
 
 
@@ -74,8 +77,8 @@ def summary() -> int:
          "round 6f's `uncap` and `think` with them. Hours are the reference machine's (`twin/opt/think6.py`, `REF`). "
          "Everything is simulated.", "",
          "| run | lab | policy | days | threshold h | campaign | GP rows at the end | suggestions charged | hours charged "
-         "| of which fits / rebuilds / NUTS / acquisitions | the longest (h) | held past the hour | switched | run's "
-         "wall s |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "| of which fits / rebuilds / NUTS / acquisitions | the longest (h) | held past the hour | over 0.25 h / 1 h "
+         "| switched | run's wall s |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     J = {}
     for label, row in rows.items():
         r6f = row["r6"]["r6c"].get("r6f", {})
@@ -87,10 +90,13 @@ def summary() -> int:
             sw = (v.get("saas") or {}).get("switched") or []
             swt = "; ".join(f"day {x['sim_day']}, n = {x['n']} ({x['predicted_h']:.3f} h > {x['threshold_h']:g} h)"
                             for x in sw) or "-"
-            L.append(f"| {label} | {c['lab']} | {c['policy']} | {c['days']} | {r6f.get('saas_max_h')} | {k} | "
+            thr = r6f.get('saas_max_h') if c['policy'] in ('saasbo', 'bofn3_saas') else '-'
+            ov = v.get('calls_over_h') or {}
+            L.append(f"| {label} | {c['lab']} | {c['policy']} | {c['days']} | {thr} | {k} | "
                      f"{v.get('gp_rows_max')} | {v.get('calls_charged')} | {v.get('charged_h')} | "
                      f"{' / '.join(str(by.get(w, {}).get('h', 0)) for w in ('fit', 'rebuild', 'nuts', 'acq'))} | "
-                     f"{v.get('max_call_h')} | {v.get('calls_held')} | {swt} | {row['pilot']['wall_s']} |")
+                     f"{v.get('max_call_h')} | {v.get('calls_held')} | {ov.get('0.25', 0)} / {ov.get('1', 0)} | "
+                     f"{swt} | {row['pilot']['wall_s']} |")
     (HERE / "pilot.md").write_text("\n".join(L) + "\n")
     (HERE / "pilot.json").write_text(json.dumps(J, indent=1) + "\n")
     print("\n".join(L))

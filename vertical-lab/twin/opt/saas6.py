@@ -472,7 +472,7 @@ class SaasNode(Node):
         fit on every row it has."""
         self.switched = dict(n=int(n), d=int(d), sim_day=None if self.sim_h is None else round(self.sim_h / 24.0, 3),
                              predicted_h=round(t_h, 4), threshold_h=self.fallback_h, nuts_fits=self.fits,
-                             reason=f"the next SAAS suggestion would take {t_h:.2f} h on the reference machine "
+                             reason=f"the next SAAS suggestion would take {t_h:.4g} h on the reference machine "
                                     f"(a NUTS chain at n = {n} and the acquisition), more than {self.fallback_h:g} h")
         keep = dict(ctx=self.ctx, fits=self.fits, sim_h=self.sim_h, fallback_h=self.fallback_h, switched=self.switched,
                     think=getattr(self, "think", None), chunk=getattr(self, "chunk", None),
