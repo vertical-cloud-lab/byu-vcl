@@ -234,13 +234,21 @@ def test_record_and_fold(rec):
 
 
 # ------------------------------------------------------------------------------------------------- the policies
-def test_policies():
+def test_policies(monkeypatch):
     from twin.opt import net6
     from twin.opt import policies3 as P3
+    from twin.opt import tinygp
     from twin.opt.tinygp import TinyGP
     assert P3.GPBO3.TINY is TinyGP                                   # gpbo itself is unchanged
     s = S.make("saasbo", "flaime_al", 2)
-    assert isinstance(s, P3.GPBO3) and isinstance(s.node, S.SaasNode) and s.TINY is S.TinySAAS
+    assert isinstance(s, P3.GPBO3) and isinstance(s.node, S.SaasNode)
+    # round 6f: the numpy posterior is TinySAAS's while the node is SAAS, TinyGP's once it has switched to the default GP
+    monkeypatch.setattr(S, "TinySAAS", lambda node: ("saas", node.kind))
+    monkeypatch.setattr(tinygp, "TinyGP", lambda node: ("gp", node.kind))
+    assert s.TINY(s.node) == ("saas", "saas_nuts")
+    s.node.kind = "gp"
+    assert s.TINY(s.node) == ("gp", "gp")
+    s.node.kind = "saas_nuts"
     assert s.name == "saasbo" and s.node.max_n == G.Node().max_n and s.node.ctx["campaign"] == "flaime_al"
     for key, saas in (("flaime_al", {"print", "section", "pip"}), ("onr_cu", {"ded", "pip", "screen"})):
         b = S.make("bofn3_saas", key, 1)
