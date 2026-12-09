@@ -1,0 +1,655 @@
+{
+ "name": "bound_max",
+ "what": "round 6's compute plan 'bound_max': the runs of bound_max packed into 6 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 20`, a wave at a time, a run still going at 20 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
+ "made_by": "python -m twin.bench6 plan bound_max --name bound_max --jobs 6",
+ "where": null,
+ "twin_tree": "f2c824c25f81dbd34d886b5c0915a11037694bb2",
+ "commit": "ed1781a28ebb728b7d3e138d0a0cb33da77b9912",
+ "twin_dirty": false,
+ "hours": 20.0,
+ "workers": 4,
+ "overhead_h": 0.25,
+ "concurrency": 20,
+ "speeds": {
+  "9V45": 1.0,
+  "7763": 2.1
+ },
+ "n_runs": 24,
+ "cpu_hours": 4330.6,
+ "expected": {
+  "9V45": {
+   "waves": 12,
+   "wall_h": 235.89,
+   "runner_h": 1415.3,
+   "per_wave": [
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 13.14,
+     "runner_h": 78.8
+    }
+   ],
+   "least_waves": 12
+  },
+  "7763": {
+   "waves": 25,
+   "wall_h": 495.31,
+   "runner_h": 2971.9,
+   "per_wave": [
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 20.25,
+     "runner_h": 121.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 9.31,
+     "runner_h": 55.9
+    }
+   ],
+   "least_waves": 25
+  }
+ },
+ "alternatives": {
+  "3": {
+   "9V45": {
+    "waves": 19,
+    "wall_h": 365.63,
+    "runner_h": 1097.8
+   },
+   "7763": {
+    "waves": 38,
+    "wall_h": 767.35,
+    "runner_h": 2303.9
+   }
+  },
+  "4": {
+   "9V45": {
+    "waves": 19,
+    "wall_h": 365.63,
+    "runner_h": 1462.5
+   },
+   "7763": {
+    "waves": 38,
+    "wall_h": 767.35,
+    "runner_h": 3069.4
+   }
+  },
+  "5": {
+   "9V45": {
+    "waves": 13,
+    "wall_h": 259.24,
+    "runner_h": 1272.3
+   },
+   "7763": {
+    "waves": 27,
+    "wall_h": 544.33,
+    "runner_h": 2671.4
+   }
+  },
+  "6": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 1415.3
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 2971.9
+   }
+  },
+  "7": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 1651.7
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 3468.4
+   }
+  },
+  "8": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 1887.1
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 3962.5
+   }
+  },
+  "9": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 2122.4
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 4456.6
+   }
+  },
+  "10": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 2358.9
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 4953.1
+   }
+  },
+  "11": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 2595.3
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 5449.6
+   }
+  },
+  "12": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 2830.6
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 5943.7
+   }
+  },
+  "13": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 2960.0
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 6215.3
+   }
+  },
+  "14": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 3090.1
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 6488.3
+   }
+  },
+  "15": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 3220.1
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 6761.2
+   }
+  },
+  "16": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 3349.6
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 7032.9
+   }
+  },
+  "17": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 3479.0
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 7304.5
+   }
+  },
+  "18": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 3609.1
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 7577.4
+   }
+  },
+  "19": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 3739.1
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 7850.4
+   }
+  },
+  "20": {
+   "9V45": {
+    "waves": 12,
+    "wall_h": 235.89,
+    "runner_h": 3868.6
+   },
+   "7763": {
+    "waves": 25,
+    "wall_h": 495.31,
+    "runner_h": 8122.0
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job": 1,
+   "est_cpu_h": 721.76,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 12,
+    "7763": 25
+   },
+   "runs": [
+    "r6c_vertical_parallel_bofn3_generous_s0_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s4_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s0_bound_h-0.25",
+    "r6c_vertical_parallel_bofn3_generous_s4_bound_h-0.25"
+   ]
+  },
+  {
+   "job": 2,
+   "est_cpu_h": 721.76,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 12,
+    "7763": 25
+   },
+   "runs": [
+    "r6c_vertical_parallel_bofn3_generous_s10_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s5_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s10_bound_h-0.25",
+    "r6c_vertical_parallel_bofn3_generous_s5_bound_h-0.25"
+   ]
+  },
+  {
+   "job": 3,
+   "est_cpu_h": 721.76,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 12,
+    "7763": 25
+   },
+   "runs": [
+    "r6c_vertical_parallel_bofn3_generous_s11_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s6_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s11_bound_h-0.25",
+    "r6c_vertical_parallel_bofn3_generous_s6_bound_h-0.25"
+   ]
+  },
+  {
+   "job": 4,
+   "est_cpu_h": 721.76,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 12,
+    "7763": 25
+   },
+   "runs": [
+    "r6c_vertical_parallel_bofn3_generous_s1_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s7_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s1_bound_h-0.25",
+    "r6c_vertical_parallel_bofn3_generous_s7_bound_h-0.25"
+   ]
+  },
+  {
+   "job": 5,
+   "est_cpu_h": 721.76,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 12,
+    "7763": 25
+   },
+   "runs": [
+    "r6c_vertical_parallel_bofn3_generous_s2_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s8_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s2_bound_h-0.25",
+    "r6c_vertical_parallel_bofn3_generous_s8_bound_h-0.25"
+   ]
+  },
+  {
+   "job": 6,
+   "est_cpu_h": 721.76,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 12,
+    "7763": 25
+   },
+   "runs": [
+    "r6c_vertical_parallel_bofn3_generous_s3_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s9_bound_h-1.0",
+    "r6c_vertical_parallel_bofn3_generous_s3_bound_h-0.25",
+    "r6c_vertical_parallel_bofn3_generous_s9_bound_h-0.25"
+   ]
+  }
+ ],
+ "runs": {
+  "r6c_vertical_parallel_bofn3_generous_s0_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s10_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s11_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s1_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s2_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s3_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s4_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s5_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s6_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s7_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s8_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s9_bound_h-1.0": {
+   "experiment": "bound_max",
+   "est_cpu_s": 838388,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 191.7 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s0_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s10_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s11_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s1_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s2_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s3_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s4_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s5_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s6_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s7_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s8_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_bofn3_generous_s9_bound_h-0.25": {
+   "experiment": "bound_max",
+   "est_cpu_s": 460784,
+   "how": "its arms group's two years at 64x; the Dec 4 notes' factor not measured (taken as 1); then 1096 days at 120.1 CPU-s a day (tier 1's median late rate for the arm; its 75th percentile, 135.5, gives seconds_high); round 6f: plus 86.8 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  }
+ },
+ "note": "The bound's threshold sensitivity (round 6g, issue 557, notes 18), for BYU's supercomputer (round 6g, notes 18 and slices/README.md), its runs too slow for 5.2-hour waves: the automated lab's GP arms grow GPs of thousands of rows, each bounded past 0.5 h a suggestion on the reference machine (1,650-2,400 rows: a network's nodes keep their newest half and a random half of the rest, GP-BO's and SAASBO's GP the newest quarter, the best quarter of the rest and a space-filling half of what is left, chosen afresh at every fit), and their decisions on those rows take a minute or two each, about 12 a day; BOFN-SAAS runs a NUTS chain for each output of its SAAS nodes at every decision that brings them rows. A wave here is one Slurm task of orc.sh's twin_slices.sbatch, TIME=24:00:00 and the plan's hours as HOURS (below TIME by the GP check, the last simulated day, which with a refit takes up to 2 h on Zen 3, and the save), each job's next task carrying its runs on from the checkpoints in its own worktree; 7763 is Zen 3, the family of ORC's m12 nodes (CONSTRAINT=zen3), whose own speed isn't measured. The automated lab's BOFN with every GP bounded at 0.25 h and at 1 h a suggestion instead of 0.5 h (ids ending _bound_h-0.25 and _bound_h-1.0), 12 seeds each (24 runs), five years, read at two, three and five years, paired by seed with tier1b_orc.json (BOFN at 0.5 h); at 1 h a refit of a node's outputs takes up to an hour on the reference machine, so its HOURS is 20; every Dec 4 switch and every round 6c switch (used, hetero, stock, consum, round 6e's cold, round 6f's uncap and think: a suggestion's computing time on the reference machine holds back its actions, and round 6g's bound: past 0.5 h a suggestion every default GP fits on a bounded number of its rows that keeps refreshing) on, the supply limit off. Past two years: tier 1's median late rate a day for the automated lab's BOFN and pKGFN from day 560 on (checks/r6c/cost.json), by days for everything else (the heuristic's work grows faster than its days, but at scale 64 its HPC stream, which doesn't, is most of its time: notes 14.7). Seconds: CPU seconds on the EPYC 9V45 that timed round 6 (left.md). To two years as tier 1b's estimates were: the Dec 4 notes' factor on a heuristic or funnel run's work less its HPC stream (checks/dec4_pilot.json), BOFN and pKGFN taken as 1. Round 6c's, 6d's and 6e's own factor, measured for the heuristic and funnel at two years (round 6c's in checks/r6c/pilot_6c/pilot_summary.json: 1.07 automated, 1.17 conventional; round 6d's, with the consumables stocked too, in checks/r6c/pilot_6d/pilot_summary.json, timed alone in checks/r6d/retime.md: 1.01 automated, 1.24 conventional; round 6e's, with the consumables sized from the lab's own use and the lab learning from cold melts, against round 6d's engine on the same runner, in checks/r6c/pilot_summary.json: 1.16 automated, 1.02 conventional), is not applied, and BOFN's and pKGFN's is not measured: a run still going at a wave's end is carried on by checkpoint. Round 6f (notes 17): a suggestion's computing time is simulated time; round 6g (notes 18): every GP bounded past 0.5 h a suggestion. A run of a GP arm (BOFN, pKGFN, GP-BO, SAASBO) is its round 6e estimate plus the GP work the cap left out, or, for GP-BO and SAASBO, the SAAS cost model's engine plus its GP work, bounded (twin/opt/think6_cost.py, checks/r6g/cost6g.md), priced by think6's laws in seconds on the reference machine (one core of an EPYC 9V74, round 6's pin), taken as the 9V45's. 7763: 2.1 x slower for the same code (checks/batch.md). Overhead: set-up, the GP check (tier 1's, round 6b's, round 6c's and round 6g's references, round 6c's re-written on round 6g's engine) and uploads, 0.25 h a job. Wall-clock: the jobs of a wave at once, plus the time between a wave's end and the next dispatch, not counted. Everything is simulated."
+}

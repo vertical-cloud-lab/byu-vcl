@@ -1,0 +1,506 @@
+{
+ "made": "2026-12-09T23:43:30Z",
+ "bytes": {
+  "save": 105.0,
+  "decide": 78.0,
+  "held": 39.0
+ },
+ "base_gb": 0.6,
+ "task_runs": 4,
+ "plans": [
+  {
+   "plan": "tier1b",
+   "where": "Actions",
+   "runs": 64,
+   "cpu_hours": 76.4,
+   "jobs": 16,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 1.87,
+    "7763": 3.65
+   },
+   "run_peak_gb": null,
+   "worst_arm": null,
+   "task_gb": null,
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1",
+   "round6f": null
+  },
+  {
+   "plan": "tier2",
+   "where": "Actions",
+   "runs": 352,
+   "cpu_hours": 89.0,
+   "jobs": 20,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 1.39,
+    "7763": 2.65
+   },
+   "run_peak_gb": null,
+   "worst_arm": null,
+   "task_gb": null,
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1",
+   "round6f": null
+  },
+  {
+   "plan": "tier3",
+   "where": "Actions",
+   "runs": 32,
+   "cpu_hours": 11.6,
+   "jobs": 8,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 0.61,
+    "7763": 1.01
+   },
+   "run_peak_gb": null,
+   "worst_arm": null,
+   "task_gb": null,
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1",
+   "round6f": null
+  },
+  {
+   "plan": "tier4",
+   "where": "Actions",
+   "runs": 160,
+   "cpu_hours": 66.0,
+   "jobs": 20,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 1.13,
+    "7763": 2.11
+   },
+   "run_peak_gb": null,
+   "worst_arm": null,
+   "task_gb": null,
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1",
+   "round6f": null
+  },
+  {
+   "plan": "tier5",
+   "where": "Actions",
+   "runs": 64,
+   "cpu_hours": 93.0,
+   "jobs": 16,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 1.86,
+    "7763": 3.62
+   },
+   "run_peak_gb": null,
+   "worst_arm": null,
+   "task_gb": null,
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1",
+   "round6f": null
+  },
+  {
+   "plan": "decade",
+   "where": "Actions",
+   "runs": 48,
+   "cpu_hours": 179.3,
+   "jobs": 8,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 2,
+    "7763": 3
+   },
+   "wall_h": {
+    "9V45": 6.79,
+    "7763": 13.97
+   },
+   "run_peak_gb": null,
+   "worst_arm": null,
+   "task_gb": null,
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1",
+   "round6f": null
+  },
+  {
+   "plan": "saas",
+   "where": "Actions",
+   "runs": 16,
+   "cpu_hours": 20.4,
+   "jobs": 4,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 1.53,
+    "7763": 2.93
+   },
+   "run_peak_gb": null,
+   "worst_arm": null,
+   "task_gb": null,
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1",
+   "round6f": null
+  },
+  {
+   "plan": "tier1b_orc",
+   "where": "ORC",
+   "runs": 32,
+   "cpu_hours": 6771.4,
+   "jobs": 8,
+   "hours": 21.0,
+   "waves": {
+    "9V45": 13,
+    "7763": 26
+   },
+   "wall_h": {
+    "9V45": 256.16,
+    "7763": 537.62
+   },
+   "run_peak_gb": 4.6,
+   "worst_arm": "bofn3/vertical/5y/bound0.5h",
+   "task_gb": 23.2,
+   "mem": "24G",
+   "twin_tree": "f2c824c",
+   "commit": "ed1781a",
+   "round6f": {
+    "cpu_hours": 27688.6,
+    "waves": {
+     "9V45": 53,
+     "7763": 112
+    },
+    "hours": 19.0
+   }
+  },
+  {
+   "plan": "tier2_orc",
+   "where": "ORC",
+   "runs": 224,
+   "cpu_hours": 9235.0,
+   "jobs": 21,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 6,
+    "7763": 12
+   },
+   "wall_h": {
+    "9V45": 236.0,
+    "7763": 495.3
+   },
+   "run_peak_gb": 4.0,
+   "worst_arm": "bofn3/vertical/2y/bound0.5h",
+   "task_gb": 19.8,
+   "mem": "24G",
+   "twin_tree": "f2c824c",
+   "commit": "ed1781a",
+   "round6f": {
+    "cpu_hours": 11784.2,
+    "waves": {
+     "9V45": 8,
+     "7763": 16
+    },
+    "hours": 22.0
+   }
+  },
+  {
+   "plan": "tier3_orc",
+   "where": "ORC",
+   "runs": 64,
+   "cpu_hours": 2751.8,
+   "jobs": 16,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 3,
+    "7763": 5
+   },
+   "wall_h": {
+    "9V45": 53.08,
+    "7763": 111.15
+   },
+   "run_peak_gb": 4.0,
+   "worst_arm": "bofn3/vertical/2y/bound0.5h",
+   "task_gb": 19.8,
+   "mem": "24G",
+   "twin_tree": "f2c824c",
+   "commit": "ed1781a",
+   "round6f": {
+    "cpu_hours": 3480.1,
+    "waves": {
+     "9V45": 4,
+     "7763": 7
+    },
+    "hours": 22.0
+   }
+  },
+  {
+   "plan": "tier4_orc",
+   "where": "ORC",
+   "runs": 128,
+   "cpu_hours": 5503.5,
+   "jobs": 16,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 4,
+    "7763": 9
+   },
+   "wall_h": {
+    "9V45": 86.99,
+    "7763": 182.83
+   },
+   "run_peak_gb": 4.0,
+   "worst_arm": "bofn3/vertical/2y/bound0.5h",
+   "task_gb": 19.8,
+   "mem": "24G",
+   "twin_tree": "f2c824c",
+   "commit": "ed1781a",
+   "round6f": {
+    "cpu_hours": 6960.2,
+    "waves": {
+     "9V45": 5,
+     "7763": 11
+    },
+    "hours": 22.0
+   }
+  },
+  {
+   "plan": "tier5_orc",
+   "where": "ORC",
+   "runs": 32,
+   "cpu_hours": 1408.3,
+   "jobs": 8,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "wall_h": {
+    "9V45": 54.09,
+    "7763": 113.52
+   },
+   "run_peak_gb": 4.0,
+   "worst_arm": "bofn3/vertical/2y/bound0.5h",
+   "task_gb": 19.8,
+   "mem": "24G",
+   "twin_tree": "f2c824c",
+   "commit": "ed1781a",
+   "round6f": {
+    "cpu_hours": 1772.4,
+    "waves": {
+     "9V45": 4,
+     "7763": 7
+    },
+    "hours": 22.0
+   }
+  },
+  {
+   "plan": "saas_orc",
+   "where": "ORC",
+   "runs": 48,
+   "cpu_hours": 3566.3,
+   "jobs": 6,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 8,
+    "7763": 17
+   },
+   "wall_h": {
+    "9V45": 177.1,
+    "7763": 371.96
+   },
+   "run_peak_gb": 1.0,
+   "worst_arm": "saasbo/vertical/5y/0.5h/bound0.5h",
+   "task_gb": 5.1,
+   "mem": "16G",
+   "twin_tree": "f2c824c",
+   "commit": "ed1781a",
+   "round6f": {
+    "cpu_hours": 3568.7,
+    "waves": {
+     "9V45": 8,
+     "7763": 17
+    },
+    "hours": 22.0
+   }
+  },
+  {
+   "plan": "saas_max",
+   "where": "ORC",
+   "runs": 24,
+   "cpu_hours": 5532.1,
+   "jobs": 4,
+   "hours": 21.0,
+   "waves": {
+    "9V45": 18,
+    "7763": 36
+   },
+   "wall_h": {
+    "9V45": 364.19,
+    "7763": 764.35
+   },
+   "run_peak_gb": 1.0,
+   "worst_arm": "saasbo/vertical/5y/1h/bound0.5h",
+   "task_gb": 5.1,
+   "mem": "16G",
+   "twin_tree": "f2c824c",
+   "commit": "ed1781a",
+   "round6f": {
+    "cpu_hours": 5532.1,
+    "waves": {
+     "9V45": 18,
+     "7763": 36
+    },
+    "hours": 21.0
+   }
+  },
+  {
+   "plan": "saas_bofn",
+   "where": "ORC",
+   "runs": 12,
+   "cpu_hours": 1244.5,
+   "jobs": 3,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 5,
+    "7763": 10
+   },
+   "wall_h": {
+    "9V45": 104.96,
+    "7763": 220.29
+   },
+   "run_peak_gb": 0.7,
+   "worst_arm": "bofn3_saas/conventional/5y/0.5h/bound0.5h",
+   "task_gb": 3.7,
+   "mem": "16G",
+   "twin_tree": "f2c824c",
+   "commit": "ed1781a",
+   "round6f": {
+    "cpu_hours": 1244.5,
+    "waves": {
+     "9V45": 5,
+     "7763": 10
+    },
+    "hours": 22.0
+   }
+  },
+  {
+   "plan": "bound_max",
+   "where": "ORC",
+   "runs": 24,
+   "cpu_hours": 4330.6,
+   "jobs": 6,
+   "hours": 20.0,
+   "waves": {
+    "9V45": 12,
+    "7763": 25
+   },
+   "wall_h": {
+    "9V45": 235.89,
+    "7763": 495.31
+   },
+   "run_peak_gb": 6.6,
+   "worst_arm": "bofn3/vertical/5y/bound1h",
+   "task_gb": 32.8,
+   "mem": "48G",
+   "twin_tree": "f2c824c",
+   "commit": "ed1781a",
+   "round6f": null
+  },
+  {
+   "plan": "decade_pkgfn3",
+   "where": "ORC",
+   "runs": 12,
+   "cpu_hours": 7824.4,
+   "jobs": 3,
+   "hours": 21.0,
+   "waves": {
+    "9V45": 32,
+    "7763": 66
+   },
+   "wall_h": {
+    "9V45": 660.04,
+    "7763": 1385.78
+   },
+   "run_peak_gb": 6.0,
+   "worst_arm": "pkgfn3/vertical/10y/bound0.5h",
+   "task_gb": 29.9,
+   "mem": "32G",
+   "twin_tree": "f2c824c",
+   "commit": "ed1781a",
+   "round6f": {
+    "cpu_hours": 108589.8,
+    "waves": {
+     "9V45": 394,
+     "7763": 827
+    },
+    "hours": 23.0
+   }
+  },
+  {
+   "plan": "decade_bofn3",
+   "where": "ORC",
+   "runs": 12,
+   "cpu_hours": 5252.1,
+   "jobs": 3,
+   "hours": 21.0,
+   "waves": {
+    "9V45": 21,
+    "7763": 44
+   },
+   "wall_h": {
+    "9V45": 442.92,
+    "7763": 930.11
+   },
+   "run_peak_gb": 6.0,
+   "worst_arm": "bofn3/vertical/10y/bound0.5h",
+   "task_gb": 30.2,
+   "mem": "32G",
+   "twin_tree": "f2c824c",
+   "commit": "ed1781a",
+   "round6f": {
+    "cpu_hours": 85253.1,
+    "waves": {
+     "9V45": 309,
+     "7763": 649
+    },
+    "hours": 23.0
+   }
+  }
+ ],
+ "totals": {
+  "Actions": {
+   "runs": 736,
+   "cpu_hours": 535.6999999999999
+  },
+  "ORC": {
+   "runs": 612,
+   "cpu_hours": 53420.0
+  }
+ }
+}

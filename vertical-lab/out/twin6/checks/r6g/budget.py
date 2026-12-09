@@ -13,8 +13,9 @@ every GP bounded (round 6g, notes 18). Their runs, CPU-hours on the EPYC 9V45 (t
 GPs at their horizon's end in the cost model (``checks/r6g/cost6g.json``: each node's rows, and the rows it keeps past
 its bound), at round 6f's measured bytes for each output's rows squared (``BYTES``: 105 at a save's peak, which
 ``ckpt6.save`` builds in memory and copies once; 78 in a decision; 39 held) plus 0.6 GB, rounded up to a size Slurm
-is asked for. Bounded, no GP holds more than its bound's rows, so a run's memory stops growing once its large nodes
-switch. ``HOURS``, the plan's hours, is what its submit line sets. Nothing is run. Everything is simulated.
+is asked for, with a quarter more (``MARGIN``: the timing study's bounded networks, every node of both campaigns at
+its bound, peaked at 8.2 GB in their save, 117 bytes an output-row squared with the 0.6 GB). Bounded, no GP holds more
+than its bound's rows, so a run's memory stops growing once its large nodes switch. ``HOURS``, the plan's hours, is what its submit line sets. Nothing is run. Everything is simulated.
 """
 from __future__ import annotations
 
@@ -34,6 +35,7 @@ BYTES = dict(save=105.0, decide=78.0, held=39.0)     # round 6f: checks/r6f/ckpt
 BASE_GB = 0.6
 SIZES = (16, 24, 32, 48, 64, 96, 128, 192, 256)
 TASK_RUNS = 4
+MARGIN = 1.25          # the timing study's bounded save peaked at 117 bytes an output-row squared, 0.6 GB included
 
 
 def _outs():
@@ -114,14 +116,25 @@ def main() -> int:
                 gb = run_gb(a, outs)
                 if gb > peak:
                     peak, worst = gb, ak
-        task_gb = TASK_RUNS * peak
+        task_gb = TASK_RUNS * peak * MARGIN
         mem = next((s for s in SIZES if s >= task_gb), SIZES[-1]) if where == "ORC" else None
+        b6f = None
+        if where == "ORC":                              # the same plan as round 6f cut it (claude/twin-round6)
+            import subprocess
+            t = subprocess.run(["git", "show", f"origin/claude/twin-round6:vertical-lab/out/twin6/slices/{name}.json"],
+                               cwd=VL, capture_output=True, text=True)
+            if t.returncode == 0:
+                q = json.loads(t.stdout)
+                b6f = dict(cpu_hours=round(q["cpu_hours"], 1), waves={sp: v.get("waves") for sp, v in
+                                                                      (q.get("expected") or {}).items()},
+                           hours=q.get("hours"))
         r = dict(plan=name, where=where, runs=p["n_runs"], cpu_hours=round(p["cpu_hours"], 1), jobs=len(p["jobs"]),
                  hours=p.get("hours"), waves={sp: v.get("waves") for sp, v in e.items()},
                  wall_h={sp: v.get("wall_h") for sp, v in e.items()},
                  run_peak_gb=round(peak, 1) if where == "ORC" else None, worst_arm=worst,
                  task_gb=round(task_gb, 1) if where == "ORC" else None,
-                 mem=f"{max(mem, 16)}G" if mem else None, twin_tree=p["twin_tree"][:7], commit=p["commit"][:7])
+                 mem=f"{max(mem, 16)}G" if mem else None, twin_tree=p["twin_tree"][:7], commit=p["commit"][:7],
+                 round6f=b6f)
         rows.append(r)
         t = tot.setdefault(where, dict(runs=0, cpu_hours=0.0))
         t["runs"] += r["runs"]
@@ -135,17 +148,23 @@ def main() -> int:
          "on this branch's tree, every GP bounded (notes 18). CPU-hours on the EPYC 9V45; waves and wall-clock as "
          "each plan's `expected` (on ORC a wave is one task of `TIME=24:00:00`, the plan's hours of runs). `MEM`: four "
          "runs a task saving at once, each run's GPs at its horizon's end in the cost model (`cost6g.json`) at 105 "
-         "bytes for each output's rows squared plus 0.6 GB. Everything is simulated.", "",
-         "| plan | where | runs | CPU-hours (9V45) | jobs | HOURS | waves (9V45 / 7763) | wall-clock h (9V45 / 7763) | "
-         "a run's peak GB | MEM | twin tree | commit |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "bytes for each output's rows squared plus 0.6 GB, and a quarter more. Round 6f's: the same plan as round 6f "
+         "cut it, unbounded. Everything is simulated.", "",
+         "| plan | where | runs | CPU-hours (9V45) | round 6f's | jobs | HOURS | waves (9V45 / 7763) | round 6f's | "
+         "wall-clock h (9V45 / 7763) | a run's peak GB | MEM | twin tree | commit |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        L.append(f"| {r['plan']} | {r['where']} | {r['runs']} | {r['cpu_hours']:,.0f} | {r['jobs']} | "
+        f6 = r.get("round6f") or {}
+        w6 = f6.get("waves") or {}
+        L.append(f"| {r['plan']} | {r['where']} | {r['runs']} | {r['cpu_hours']:,.0f} | "
+                 f"{format(f6['cpu_hours'], ',.0f') if f6 else '-'} | {r['jobs']} | "
                  f"{r['hours'] if r['where'] == 'ORC' else '-'} | {r['waves'].get('9V45')} / {r['waves'].get('7763')} | "
+                 f"{(str(w6.get('9V45')) + ' / ' + str(w6.get('7763'))) if f6 else '-'} | "
                  f"{r['wall_h'].get('9V45')} / {r['wall_h'].get('7763')} | "
                  f"{r['run_peak_gb'] if r['run_peak_gb'] is not None else '-'} | {r['mem'] or '-'} | "
                  f"{r['twin_tree']} | {r['commit']} |")
     for w, t in tot.items():
-        L.append(f"| **{w}** | | {t['runs']} | {t['cpu_hours']:,.0f} | | | | | | | | |")
+        L.append(f"| **{w}** | | {t['runs']} | {t['cpu_hours']:,.0f} | | | | | | | | | | |")
     (HERE / "budget.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return 0
