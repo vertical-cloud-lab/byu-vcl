@@ -22,7 +22,7 @@ How #554's gaps land on the vertical lab:
 | No CNC milling of the lab's own parts | the dock's crank and rod, with reamed pin bores (the ME Prototyping Lab's mills, or a machining service) | 1 |
 | No oscilloscope, no designed analog front end | timing the coupling's make and break, and bringing up the dock's controller: a Pico logger does it on the rig, and a bench scope (about $500) would help item 4 | 1, 4 |
 | No 3D scanning yet (the S1 arrives in January) | the rooms, the as-built dock and the lab's own instruments | 2 |
-| PCBs designed once, never made in-house | the docks and trays need no board of the lab's own, only a tray-ID chip | 4 |
+| PCBs designed once, never made in-house | the docks and trays need no board of the lab's own, only a tray-ID chip; tray H's PCB line would make it in-house | 4 |
 | Molding only as PDMS into printed caps | the grippers' pads, gaskets for printed enclosures, a dust cover for the coupling's face | 5 |
 | (Not a gap in the course, but in the lab) every instrument driven by its own software | one station interface for dozens of instruments | 3 |
 
@@ -627,7 +627,25 @@ also the template for the doser's: the same three features, with `Dose` in place
   service risers per Shuttle in the side cavity, a PoE+ switch on the Shuttle's side, and an igus E2 micro chain under
   each dock. The tether was dropped (item 1).
 - **The UPS is bought** and monitored through Vertiv's IntelliSlot RDU120 card, "SNMP, or NUT for the lab's own
-  monitoring" (`ups.md`).
+  monitoring" (`ups.md`). It "runs at least 10 minutes at the branch's typical draw", which is for a tray stranded off
+  its dock, "so the network card can tell the PCs to shut down cleanly" ([PR #318, 11-18](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6992025321));
+  Sterling pointed out that the models with the card built in end in N ([12-01](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7319480667)).
+  Not every tray fits one 120 V branch: "Tray D overloads one leg" ([11-20](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7047025219)).
+- **The dock brings power and one network line; PoE is made on the tray.** "Every powered tray already has a PoE switch
+  on its UPS-backed branch", and "The dock still brings only 120 V and one Ethernet line" (PR [#370](https://github.com/vertical-cloud-lab/byu-vcl/pull/370)).
+- **The computer on a tray is an industrial Pi 5.** Asked about industrial Linux PCs, #363 answered "For any computer
+  that rides inside a Shuttle, I'd buy an industrial-grade Pi 5": an EDATEC ED-IPC3020 class on PoE, about $264, and
+  on a tray whose computer runs an instrument, a CM5 controller (a Kunbus RevPi Connect 5, from €536, or a Seeed
+  R20xx) ([12-05](https://github.com/vertical-cloud-lab/byu-vcl/issues/363#issuecomment-7447740558)).
+- **Lockout and the emergency power-off already name the dock's controls.** PR [#474](https://github.com/vertical-cloud-lab/byu-vcl/pull/474) gives each tray's UPS
+  a lockable cut-off and lists the remote routes a lockout must block, among them the "dock controller" and the "UPS
+  card". PR [#481](https://github.com/vertical-cloud-lab/byu-vcl/pull/481) labels every powered tray "two sources" and wires the emergency power-off to "the UPSs'
+  remote-off inputs".
+- **PCB assembly is on a tray.** Sterling asked for "an automatic pick-and-place machine (i.e., for PCBs ...)"
+  ([PR #318, 11-03](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6613889845)), and tray H carries a DDM Novastar SPR-45VA stencil printer,
+  an Opulo LumenPnP v4.2 and a Puhui T-962A reflow oven ([`fab_pcb.py`](../fab_pcb.py), [`tray_plan.md`](tray_plan.md)).
+  The lab's own boards so far are the doser's, in KiCad (powder-doser PR [#61](https://github.com/vertical-cloud-lab/powder-doser/pull/61));
+  DAL#151's isolated tap on the atomizer's signals was designed, not built.
 
 ### What is missing
 
@@ -649,9 +667,9 @@ also the template for the doser's: the same three features, with `Dose` in place
 | Part | Decision | What | Why | Cost (nearest $500) |
 |---|---|---|---|---|
 | **Dock controller** (14) | **Bought** | A small PLC in each valve bank's DIN rail (an AutomationDirect CLICK PLUS class CPU, about $255-277, with I/O and analog modules), a motor driver, and a safety relay. The LMFB pair, the E-stop chain and the guard are wired in series with the contactor's coil and the motor's enable, so no program can close the contactor without the LMFB pair. The PLC runs the sequence on its own and talks Modbus TCP to the Shuttle's controller | A dock is a machine with a 300 N head, mains and pressurized lines. Listed parts, ladder logic an electrician can read, and a hardwired interlock pass inspection; a board of our own would not. At 14 units a custom board would save about $500-800 a dock in parts against 150-250 hours of design and bring-up | **$1,500 a dock**, $21,000 for 14 (valves, sensors and contactor are the valve bank's, item 1) |
-| **Shuttle controller** (2) | **Bought** | A Linux industrial controller (a Kunbus RevPi Connect 4 class, about $610-690) per Shuttle that sequences its seven docks, reads Kardex's interface, and serves the Shuttle to the scheduler (item 3) | One place per Shuttle that knows which tray is where and which dock is mated | **$1,500**, both |
-| **Tray agent** (12) | **Bought** | A RevPi Connect 4 with a DIO module (14 in, 14 out, about $220-250) or a Pi 5 with an industrial I/O HAT; a switched outlet strip with a REST API for the 120 V loads (a Digital Loggers Web Power Switch Pro, 8 switched outlets, about $200); contactors for the 208 V loads of trays C, F, G, H and I. It owns the tray's vacuum valve and gauge, the exhaust damper and interlock, the doors and lids the lab adds (item 3), the staggered restart of the unbacked branch, NUT for the UPS, and a buffer for data while the tray is unplugged | The tray loses its network at every transit: about 6 s of travel plus each dock's own cycle, about 3 s at each end by `services.md`'s estimate. Something on the tray has to keep working through that, and it should not be a vendor's Windows PC | **$1,500 a tray**, $18,000 for 12 |
-| **Tray identity and bond check** | **Custom, small** | A 1-Wire ID chip (a DS28E07 class EEPROM) on the tray's side of one spare pole, read by the dock before it closes the contactor; the other spare pole as Stäubli question 8's bond loop | Lets the dock refuse a tray in the wrong slot, open vacuum only to B, K and M, and count mates per tray for `upkeep.py`. A few dollars a tray; about a week of design. Mixing low-voltage signals into a mains module needs Stäubli's agreement: otherwise a small signal module (CombiTac's signal contacts run from Ø0.6 to Ø1.5 mm, catalogue pp. 32-38) | under $500 for all |
+| **Shuttle controller** (2) | **Bought** | A Linux industrial controller (the CM5 class #363 names: a Kunbus RevPi Connect 5, from €536, or a Connect 4, $610-690) per Shuttle that sequences its seven docks, reads Kardex's interface, and serves the Shuttle to the scheduler (item 3) | One place per Shuttle that knows which tray is where and which dock is mated | **$1,500**, both |
+| **Tray agent** (12) | **Bought** | #363's tray computer, given I/O: where a tray has valves, contactors or an instrument to run, the CM5 controller #363 proposes (a RevPi Connect 5 with a DIO module, 14 in and 14 out, about $220-250); elsewhere #363's industrial Pi 5; a switched outlet strip with a REST API for the 120 V loads (a Digital Loggers Web Power Switch Pro, 8 switched outlets, about $200); contactors for the 208 V loads of trays C, F, G, H and I. It owns the tray's vacuum valve and gauge, the exhaust damper and interlock, the doors and lids the lab adds (item 3), the staggered restart of the unbacked branch, NUT for the UPS, and a buffer for data while the tray is unplugged | The tray loses its network at every transit: about 6 s of travel plus each dock's own cycle, about 3 s at each end by `services.md`'s estimate. Something on the tray has to keep working through that, and it should not be a vendor's Windows PC | **$1,500 a tray**, $18,000 for 12 |
+| **Tray identity and bond check** | **Custom, small** | A 1-Wire ID chip (a DS28E07 class EEPROM) on the tray's side of one spare pole, read by the dock before it closes the contactor; the other spare pole as Stäubli question 8's bond loop | Lets the dock refuse a tray in the wrong slot, open vacuum only to B, K and M, and count mates per tray for `upkeep.py`. A few dollars a tray; about a week of design; boards from a PCB assembly service, or from tray H's line once it runs. Mixing low-voltage signals into a mains module needs Stäubli's agreement: otherwise a small signal module (CombiTac's signal contacts run from Ø0.6 to Ø1.5 mm, catalogue pp. 32-38) | under $500 for all |
 | **Power and signal through the coupling** | **Bought** | Stäubli's modules (item 1), their crimp contacts and tool, Cat 6A | Nothing to design but the harness | in the couplings' $4,000 each |
 | **Per-tray UPS** (12) | **Bought** | Vertiv, as `ups.md` picked them, with the RDU120 card. The tray agent runs NUT, tells the scheduler when a tray is on battery, and starts the shutdowns `ups.md` describes for a stranded tray | Already chosen. The only new work is software, tested in item 1's UPS stage | in `ups.md`'s $29,500-31,000 |
 | **Cable management** | **Bought, drawn by us** | igus readychain (the E2 micro chain delivered with chainflex cables, per dock); cable ladder in the risers (as designed); raceway, strain reliefs and glands on each tray | The custom part is paperwork: a wire-level cable schedule (every conductor, gauge, color and terminal) grown from `out/cabling.json`, harness drawings and labels | **$500 a dock** for the chains, $7,000 for 14 |
@@ -702,6 +720,18 @@ One electrical engineering student for a semester, with someone who signs off ma
   No boot for the 2F-85 is sold, "only Robotiq's pinch-point finger protectors".
 - **The coupling's seals are Stäubli's:** NBR O-rings in the UCT08 pair, flat-face couplings that close on both sides
   ([`coupling.md`](coupling.md)). The vacuum line uses KF16 and DN25 parts.
+- **The threads behind these.** The PDMS recipe: Sylgard 184 at 10:1 by weight, 2.6 mL a cap
+  ([PR #174](https://github.com/vertical-cloud-lab/byu-vcl/pull/174#issuecomment-5259880972)), after "You pour PDMS directly inside the cap and wait for it to
+  solidify" ([#147](https://github.com/vertical-cloud-lab/byu-vcl/issues/147#issuecomment-4995152281)). The arm's sleeve was Sterling's idea, "a whole sleeve that the arm fits into", like "a
+  shoulder length glove?" ([PR #353, 11-19](https://github.com/vertical-cloud-lab/byu-vcl/pull/353#issuecomment-7018521266)), answered with a static-dissipative fabric
+  ([reply](https://github.com/vertical-cloud-lab/byu-vcl/pull/353#issuecomment-7018532610)); for the ICP-MS, a PTFE-laminate cover
+  ([PR #318, 11-20](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7047027133)); for the anti-static brush, "one disposable head per run"
+  ([reply](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7047027146)). The lab's own seals so far: an O-ring on the vacuum die's punch
+  ([11-04](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6623038129)) and a "Face seal on a flat tray port" at the exhaust dock (PR
+  [#480](https://github.com/vertical-cloud-lab/byu-vcl/pull/480)). robot-arms PR #77 models "a 3.5 mm TPU pad on each gripping face" of the PiPER's finger sleeves
+  ([comment](https://github.com/vertical-cloud-lab/robot-arms/pull/77#issuecomment-6872965077)).
+- **Nothing in any thread** on casting urethane or silicone beyond the PDMS caps, on vacuum forming, on molded pads for
+  the 2F-85, or on a dust cover for the coupling's face.
 
 ### Where molding pays off, and where buying is simpler
 
