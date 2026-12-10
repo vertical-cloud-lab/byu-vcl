@@ -1,0 +1,805 @@
+From 1588db414d79871bddec6a6a79b4069fbc9dc558 Mon Sep 17 00:00:00 2001
+From: "claude[bot]" <41898282+claude[bot]@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 06:55:00 +0000
+Subject: [PATCH 6/6] Test the stirrer paths the diff-coverage gate found
+ uncovered
+
+CubOS's CI needs 90% of a PR's changed core lines covered. The first two
+commits reached 82% (74 of 420 lines missing). These 54 tests bring it to
+100%:
+
+- test_pawduino_stirrer.py: the pawduino vendor on a fake serial port:
+  connect and its failures (each releases the shared port), disconnect,
+  error mapping, parse_status, wait_until_stopped on a fake clock, and the
+  status poller, whose threads are always joined.
+- test_mock_sim_and_stir.py: rpm and seconds validation, the mock vendor,
+  the simulated ramp on an injected clock, and stir's edge cases (rpm 0 with
+  seconds, the stall warning, an overrun).
+- test_deck_mounted_paths.py: an invalid registry `mount`, the calibration
+  paths and setup validation skipping a stirrer while keeping instruments of
+  no or unknown type, and the bounds and home-pose checks flagging a camera
+  but not a stirrer with the same offsets.
+
+No source changes.
+
+Refs vertical-cloud-lab/byu-vcl#133
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../stirrer/test_deck_mounted_paths.py        | 298 ++++++++++++++++
+ .../stirrer/test_mock_sim_and_stir.py         | 121 +++++++
+ .../stirrer/test_pawduino_stirrer.py          | 329 ++++++++++++++++++
+ 3 files changed, 748 insertions(+)
+ create mode 100644 packages/core/tests/instruments/stirrer/test_deck_mounted_paths.py
+ create mode 100644 packages/core/tests/instruments/stirrer/test_mock_sim_and_stir.py
+ create mode 100644 packages/core/tests/instruments/stirrer/test_pawduino_stirrer.py
+
+diff --git a/packages/core/tests/instruments/stirrer/test_deck_mounted_paths.py b/packages/core/tests/instruments/stirrer/test_deck_mounted_paths.py
+new file mode 100644
+index 0000000..b842a12
+--- /dev/null
++++ b/packages/core/tests/instruments/stirrer/test_deck_mounted_paths.py
+@@ -0,0 +1,298 @@
++"""Head-geometry code skips deck-mounted instruments and keeps everything else."""
++
++from __future__ import annotations
++
++from textwrap import dedent
++
++import pytest
++
++from cubos.deck.deck import Deck
++from cubos.deck.labware.labware import Coordinate3D
++from cubos.deck.labware.vial import Vial
++from cubos.gantry.gantry_config import GantryConfig, GantryType, WorkingVolume
++from cubos.gantry.instrument_mount import InstrumentedGantry
++from cubos.gantry.offset_calibration import calibrate_instrument_offsets
++from cubos.instruments import registry as registry_module
++from cubos.instruments.camera.vendors.mount_only import MountOnlyCamera
++from cubos.instruments.stirrer.vendors.mock import MockStirrer
++from cubos.protocol_engine.protocol import Protocol, ProtocolStep
++from cubos.protocol_engine.setup_validator import run_setup_validation
++from cubos.tools import calibrate_gantry
++from cubos.tools.calibration import multi_instrument_calibration
++from cubos.validation.bounds import validate_gantry_positions
++from cubos.validation.protocol_semantics import validate_protocol_semantics
++
++UNKNOWN_TYPE = "not_a_registered_type"
++
++STIRRER_YAML = """\
++  stirrer_1:
++    type: stirrer
++    vendor: pawduino
++    port: /dev/ttyACM0
++"""
++
++
++def _write(path, text):
++    path.write_text(dedent(text), encoding="utf-8")
++    return path
++
++
++def _gantry_config(*, x_max, y_max, z_max):
++    return GantryConfig(
++        serial_port="/dev/ttyUSB0",
++        gantry_type=GantryType.CUB_XL,
++        factory_z_travel_mm=z_max,
++        working_volume=WorkingVolume(
++            x_min=0.0, x_max=x_max, y_min=0.0, y_max=y_max, z_min=0.0, z_max=z_max,
++        ),
++    )
++
++
++class TestRegistryMount:
++    @staticmethod
++    def _use_overlay(tmp_path, monkeypatch, mount):
++        overlay = _write(tmp_path / "registry.yaml", f"""\
++            instruments:
++              hotplate:
++                interface: cubos.instruments.stirrer.interface.StirrerInstrument
++                mount: {mount}
++                vendors:
++                  mock:
++                    module: cubos.instruments.stirrer.vendors.mock
++                    class_name: MockStirrer
++            """)
++        monkeypatch.setenv("CUBOS_INSTRUMENT_REGISTRY_PATHS", str(overlay))
++        monkeypatch.setattr(registry_module, "_entry_point_registries", lambda: [])
++        monkeypatch.setattr(registry_module, "_cache", None)
++
++    def test_overlay_with_an_invalid_mount_is_rejected(self, tmp_path, monkeypatch):
++        self._use_overlay(tmp_path, monkeypatch, "ceiling")
++        expected = r"'hotplate' has invalid mount 'ceiling'.*\['deck', 'head'\]"
++        with pytest.raises(ValueError, match=expected):
++            registry_module.load_registry()
++
++    @pytest.mark.parametrize("mount", ["deck", "head"])
++    def test_overlay_type_can_declare_its_mount(self, tmp_path, monkeypatch, mount):
++        self._use_overlay(tmp_path, monkeypatch, mount)
++        assert registry_module.get_mount("hotplate") == mount
++        assert registry_module.is_deck_mounted("hotplate") is (mount == "deck")
++
++
++class TestOffsetCalibration:
++    @staticmethod
++    def _config(probe_type):
++        probe = {"vendor": "acme", "offset_x": 0, "offset_y": 0}
++        if probe_type is not None:
++            probe["type"] = probe_type
++        return {
++            "instruments": {
++                "pipette": {"type": "pipette", "vendor": "opentrons", "offset_x": 55,
++                            "offset_y": 11, "depth": 0},
++                "probe": probe,
++                "stirrer_1": {"type": "stirrer", "vendor": "pawduino", "port": "/dev/ttyACM0"},
++            },
++        }
++
++    @pytest.mark.parametrize("probe_type", [None, UNKNOWN_TYPE])
++    def test_untyped_or_unknown_instrument_still_needs_a_capture(self, probe_type):
++        config = self._config(probe_type)
++        pipette_capture = {"x": 100, "y": 50, "z": 20}
++        with pytest.raises(ValueError, match="Record every contact instrument"):
++            calibrate_instrument_offsets(config, "pipette", {"pipette": pipette_capture})
++
++        result = calibrate_instrument_offsets(config, "pipette", {
++            "pipette": pipette_capture,
++            "probe": {"x": 90, "y": 55, "z": 25},
++        })
++        probe = result["instruments"]["probe"]
++        assert (probe["offset_x"], probe["offset_y"], probe["depth"]) == (65, 6, 5)
++        assert result["instruments"]["stirrer_1"] == config["instruments"]["stirrer_1"]
++
++
++class TestCalibrateGantryRouting:
++    @staticmethod
++    def _run(tmp_path, monkeypatch, instruments_yaml):
++        gantry = _write(tmp_path / "gantry.yaml", """\
++            serial_port: /dev/ttyUSB0
++            cnc:
++              factory_z_travel_mm: 100.0
++              y_axis_motion: head
++            working_volume:
++              x_min: 0.0
++              x_max: 400.0
++              y_min: 0.0
++              y_max: 300.0
++              z_min: 0.0
++              z_max: 100.0
++            instruments:
++            """)
++        with gantry.open("a", encoding="utf-8") as handle:
++            handle.write(instruments_yaml)
++        calls = []
++        monkeypatch.setattr(calibrate_gantry, "run_calibration",
++                            lambda *args, **kwargs: calls.append(("single", kwargs)) or "single")
++        monkeypatch.setattr(calibrate_gantry, "run_multi_instrument_calibration",
++                            lambda *args, **kwargs: calls.append(("multi", kwargs)) or "multi")
++        messages = []
++        result = calibrate_gantry.run_auto_calibration(
++            gantry,
++            output_gantry_path=tmp_path / "calibrated.yaml",
++            output=messages.append,
++            input_reader=lambda prompt: "",
++        )
++        return result, calls, messages
++
++    def test_stirrer_is_not_counted_as_a_mounted_instrument(self, tmp_path, monkeypatch):
++        result, calls, messages = self._run(
++            tmp_path, monkeypatch,
++            "  asmi:\n    type: asmi\n    vendor: vernier\n" + STIRRER_YAML,
++        )
++        assert result == "single"
++        assert calls[0][1]["instrument_name"] == "asmi"
++        assert "Detected instruments:    1" in messages
++        assert not any("stirrer_1" in message for message in messages)
++
++    def test_unknown_type_is_kept_for_validation_to_report(self, tmp_path, monkeypatch):
++        result, calls, messages = self._run(
++            tmp_path, monkeypatch,
++            "  asmi:\n    type: asmi\n    vendor: vernier\n"
++            f"  sprayer:\n    type: {UNKNOWN_TYPE}\n    vendor: acme\n",
++        )
++        assert result == "multi"
++        assert [name for name, _ in calls] == ["multi"]
++        assert f"  2. sprayer ({UNKNOWN_TYPE})" in messages
++
++
++class TestMultiInstrumentCalibration:
++    def test_instrument_names_skip_only_deck_mounted_entries(self):
++        raw_config = {
++            "instruments": {
++                "probe": {"type": "asmi", "vendor": "vernier"},
++                "stirrer_1": {"type": "stirrer", "vendor": "pawduino"},
++                "untyped": {"vendor": "acme"},
++                "mystery": {"type": UNKNOWN_TYPE},
++                "scalar": "not a mapping",
++            },
++        }
++        assert multi_instrument_calibration._instrument_names(raw_config) == (
++            "probe", "untyped", "mystery", "scalar",
++        )
++
++    def test_dry_run_never_offers_the_stirrer(self, tmp_path):
++        gantry = _write(tmp_path / "gantry.yaml", """\
++            serial_port: /dev/ttyUSB0
++            gantry_type: cub_xl
++            cnc:
++              factory_z_travel_mm: 100.0
++              calibration_block_height_mm: 12.5
++              y_axis_motion: head
++            working_volume:
++              x_min: 0.0
++              x_max: 400.0
++              y_min: 0.0
++              y_max: 300.0
++              z_min: 0.0
++              z_max: 100.0
++            instruments:
++              left_probe:
++                type: asmi
++                vendor: vernier
++                offline: true
++              stirrer_1:
++                type: stirrer
++                vendor: pawduino
++                port: /dev/ttyACM0
++              camera:
++                type: uv_curing
++                vendor: excelitas
++                offline: true
++            """)
++        answers = iter(["1", "y"])
++        messages = []
++        result = multi_instrument_calibration.run_multi_instrument_calibration(
++            gantry,
++            dry_run=True,
++            output=messages.append,
++            input_reader=lambda prompt: next(answers),
++        )
++        assert result is None
++        assert "  1. left_probe (asmi)" in messages
++        assert "  2. camera (uv_curing)" in messages
++        assert not any("stirrer_1" in message for message in messages)
++
++
++class TestValidation:
++    def test_setup_validation_lists_the_stirrer_as_deck_mounted(self, tmp_path):
++        gantry = _write(tmp_path / "gantry.yaml", """\
++            serial_port: /dev/ttyUSB0
++            gantry_type: cub_xl
++            cnc:
++              factory_z_travel_mm: 90.0
++            working_volume:
++              x_min: 0.0
++              x_max: 300.0
++              y_min: 0.0
++              y_max: 200.0
++              z_min: 0.0
++              z_max: 80.0
++            instruments:
++              pipette:
++                type: pipette
++                vendor: opentrons
++                offset_x: 5.0
++                offset_y: 0.0
++                depth: 0.0
++            """)
++        with gantry.open("a", encoding="utf-8") as handle:
++            handle.write(STIRRER_YAML)
++        deck = _write(tmp_path / "deck.yaml", "labware: {}\n")
++        protocol = _write(tmp_path / "protocol.yaml", """\
++            protocol:
++              - home:
++              - stir:
++                  instrument: stirrer_1
++                  rpm: 600
++                  seconds: 30
++            """)
++
++        result = run_setup_validation(gantry, deck, protocol)
++
++        assert result.passed is True, result.output
++        lines = result.output.splitlines()
++        assert "    stirrer_1: deck-mounted (no head offsets)" in lines
++        assert "    pipette: offset=(5.0, 0.0), depth=0.0" in lines
++
++    def test_gantry_positions_ignore_deck_mounted_offsets(self):
++        gantry = _gantry_config(x_max=300.0, y_max=200.0, z_max=80.0)
++        deck = Deck({
++            "vial_1": Vial(
++                name="vial_1", model_name="standard_vial", height=66.75, diameter=28.0,
++                location=Coordinate3D(x=30.0, y=40.0, z=20.0),
++                capacity_ul=1500.0, working_volume_ul=1200.0,
++            ),
++        })
++        instrumented = InstrumentedGantry(controller=None, instruments={
++            "stirrer_1": MockStirrer(offset_x=-500.0),
++            "head_twin": MountOnlyCamera(offset_x=-500.0),
++        })
++
++        violations = validate_gantry_positions(gantry, deck, instrumented)
++
++        assert violations
++        assert {violation.instrument_name for violation in violations} == {"head_twin"}
++
++    def test_home_pose_check_skips_deck_mounted_instruments(self):
++        gantry = _gantry_config(x_max=400.0, y_max=300.0, z_max=80.0)
++        instrumented = InstrumentedGantry(controller=None, instruments={
++            "stirrer_1": MockStirrer(offset_x=100.0),
++            "head_twin": MountOnlyCamera(offset_x=100.0),
++        })
++        protocol = Protocol([
++            ProtocolStep(index=0, command_name="home", handler=lambda *a, **k: None, args={}),
++        ])
++
++        violations = validate_protocol_semantics(protocol, instrumented, Deck({}), gantry)
++
++        messages = [violation.message for violation in violations]
++        assert any("home pose" in message and "'head_twin'" in message for message in messages)
++        assert not any("stirrer_1" in message for message in messages)
+diff --git a/packages/core/tests/instruments/stirrer/test_mock_sim_and_stir.py b/packages/core/tests/instruments/stirrer/test_mock_sim_and_stir.py
+new file mode 100644
+index 0000000..0f18347
+--- /dev/null
++++ b/packages/core/tests/instruments/stirrer/test_mock_sim_and_stir.py
+@@ -0,0 +1,121 @@
++"""Shared stirrer argument checks, the mock vendor, the simulation, and `stir` edge cases."""
++
++from __future__ import annotations
++
++import logging
++from types import SimpleNamespace
++
++import pytest
++
++from cubos.instruments.stirrer import StirrerParams
++from cubos.instruments.stirrer.exceptions import StirrerConfigError, StirrerTimeoutError
++from cubos.instruments.stirrer.vendors._sim import SimulatedStirrer
++from cubos.instruments.stirrer.vendors.mock import MockStirrer
++from cubos.protocol_engine.commands.stir import stir
++from cubos.protocol_engine.errors import ProtocolExecutionError
++from cubos.protocol_engine.runtime import ProtocolContext
++
++
++def _context(instruments):
++    return ProtocolContext(
++        gantry=SimpleNamespace(instruments=instruments, safe_z=100.0), deck=None,
++    )
++
++
++class _ScriptedWaitStirrer(MockStirrer):
++    """Mock stirrer whose blocking wait ends the way the test says."""
++
++    def __init__(self, outcome, **kwargs):
++        super().__init__(**kwargs)
++        self._outcome = outcome
++
++    def wait_until_stopped(self, timeout):
++        self.actuation_log.append(f"wait_until_stopped {timeout:g}")
++        if isinstance(self._outcome, Exception):
++            raise self._outcome
++        self._sim.stop()
++        return self._outcome
++
++
++class TestValidateStirrerParams:
++    @pytest.mark.parametrize("rpm", ["fast", None, [600]])
++    def test_rpm_must_be_a_number(self, rpm):
++        stirrer = MockStirrer()
++        with pytest.raises(StirrerConfigError, match="rpm must be a number"):
++            stirrer.set_stirrer_params(rpm)
++        assert stirrer.actuation_log == []
++
++    @pytest.mark.parametrize("seconds", ["a minute", [60]])
++    def test_seconds_must_be_a_number(self, seconds):
++        stirrer = MockStirrer()
++        with pytest.raises(StirrerConfigError, match="seconds must be a number"):
++            stirrer.set_stirrer_params(600, seconds)
++        assert stirrer.actuation_log == []
++
++    def test_nan_rpm_is_rejected(self):
++        with pytest.raises(StirrerConfigError, match="rpm must be >= 0"):
++            MockStirrer().validate_stirrer_params(float("nan"))
++
++
++class TestMockStirrer:
++    def test_connect_resets_to_stopped_and_reports_healthy(self, caplog):
++        caplog.set_level(logging.INFO)
++        stirrer = MockStirrer(name="stirrer_1")
++        stirrer.set_stirrer_params(600)
++        stirrer.connect()
++        assert not stirrer.get_stirrer_params().running
++        assert stirrer.health_check() is True
++        assert "MockStirrer connected (offline)" in caplog.messages
++
++    def test_disconnect_stops_a_timed_stir(self):
++        stirrer = MockStirrer()
++        stirrer.set_stirrer_params(600, 30)
++        assert stirrer.get_stirrer_params().seconds_left is not None
++        stirrer.disconnect()
++        assert stirrer.get_stirrer_params() == StirrerParams()
++
++
++class TestSimulatedStirrer:
++    def test_timed_stir_ramps_to_target_then_stops_itself(self):
++        now = [0.0]
++        sim = SimulatedStirrer(clock=lambda: now[0])
++        assert sim.set(600, 30) == 600.0
++        now[0] = 2.0
++        ramping = sim.status()
++        assert (ramping.setpoint_rpm, ramping.rpm, ramping.seconds_left) == (300.0, 300.0, 28.0)
++        now[0] = 10.0
++        assert sim.status().setpoint_rpm == 600.0
++        now[0] = 30.0
++        assert sim.status() == StirrerParams()
++        assert sim.target == 0.0
++
++
++class TestStirCommandEdgeCases:
++    @pytest.mark.parametrize("wait", [None, False])
++    def test_stop_with_seconds_is_rejected_before_any_command(self, wait):
++        stirrer = MockStirrer()
++        with pytest.raises(ProtocolExecutionError, match="`seconds` needs a non-zero rpm"):
++            stir(_context({"stirrer_1": stirrer}), instrument="stirrer_1",
++                 rpm=0, seconds=30, wait=wait)
++        assert stirrer.actuation_log == []
++
++    def test_stall_during_a_blocking_stir_is_logged(self, caplog):
++        stirrer = _ScriptedWaitStirrer(StirrerParams(stalled=True))
++        with caplog.at_level(logging.WARNING, logger="protocol"):
++            stir(_context({"stirrer_1": stirrer}), instrument="stirrer_1",
++                 rpm=600, seconds=45)
++        assert stirrer.actuation_log == ["set_stirrer_params 600 45s", "wait_until_stopped 55"]
++        assert "stir: stirrer_1 stalled during the stir and stopped itself." in caplog.messages
++
++    def test_blocking_stir_that_ends_cleanly_logs_no_warning(self, caplog):
++        stirrer = _ScriptedWaitStirrer(StirrerParams())
++        with caplog.at_level(logging.WARNING, logger="protocol"):
++            stir(_context({"stirrer_1": stirrer}), instrument="stirrer_1",
++                 rpm=600, seconds=45)
++        assert caplog.messages == []
++
++    def test_overrunning_stir_is_a_protocol_error(self):
++        stirrer = _ScriptedWaitStirrer(StirrerTimeoutError("still at target 600 rpm"))
++        with pytest.raises(ProtocolExecutionError, match="stir: still at target 600 rpm"):
++            stir(_context({"stirrer_1": stirrer}), instrument="stirrer_1",
++                 rpm=600, seconds=45)
+diff --git a/packages/core/tests/instruments/stirrer/test_pawduino_stirrer.py b/packages/core/tests/instruments/stirrer/test_pawduino_stirrer.py
+new file mode 100644
+index 0000000..d479e2f
+--- /dev/null
++++ b/packages/core/tests/instruments/stirrer/test_pawduino_stirrer.py
+@@ -0,0 +1,329 @@
++"""PawduinoStirrer over a faked serial link: commands sent, error mapping, polling."""
++
++from __future__ import annotations
++
++import logging
++import time
++from types import SimpleNamespace
++from unittest.mock import MagicMock
++
++import pytest
++import serial as real_serial
++
++from cubos.instruments.controllers import pawduino as link_module
++from cubos.instruments.controllers.pawduino import PawduinoLink
++from cubos.instruments.stirrer.exceptions import (
++    StirrerCommandError,
++    StirrerConnectionError,
++    StirrerTimeoutError,
++)
++from cubos.instruments.stirrer.vendors import pawduino as stirrer_module
++from cubos.instruments.stirrer.vendors.pawduino import PawduinoStirrer, parse_status
++
++PORT = "/dev/ttyACM0"
++HELLO = 'OK:{"msg":"Hello from Pawduino!"}'
++STIRRING_600 = 'OK:{"msg":"Stirring","v":[600.00,0.00]}'
++STIRRING_900 = 'OK:{"msg":"Stirring","v":[900.00,0.00]}'
++OFF = 'OK:{"msg":"Stirrer off"}'
++RUNNING = 'OK:{"target":600,"setpoint":600,"rpm":598.0,"duty":0.500,"stalled":0,"left_s":12}'
++STOPPED = 'OK:{"target":0,"setpoint":0,"rpm":0.0,"duty":0.000,"stalled":0,"left_s":-1}'
++STALLED = 'OK:{"target":0,"setpoint":0,"rpm":0.0,"duty":0.000,"stalled":1,"left_s":-1}'
++
++
++def _fake_serial(replies):
++    ser = MagicMock()
++    ser.is_open = True
++    ser.in_waiting = 0
++    ser.readline.side_effect = [reply.encode() + b"\n" for reply in replies]
++    return ser
++
++
++def _silent_after_hello(ser):
++    lines = iter([HELLO.encode() + b"\n"])
++    ser.readline.side_effect = lambda: next(lines, b"")
++
++
++def _sent(ser):
++    return [call.args[0].decode().strip() for call in ser.write.call_args_list]
++
++
++def _status_messages(caplog):
++    return [message for message in caplog.messages if message.startswith("Stirrer status:")]
++
++
++@pytest.fixture
++def linked():
++    """Build stirrers on an already-open fake link; stop their pollers afterwards."""
++    made = []
++
++    def make(replies, **kwargs):
++        stirrer = PawduinoStirrer(port=PORT, name="stirrer_1", **kwargs)
++        ser = _fake_serial(replies)
++        link = PawduinoLink.acquire(PORT)
++        link._serial = ser
++        link._holders = 1
++        stirrer._link = link
++        made.append(stirrer)
++        return stirrer, ser
++
++    yield make
++    for stirrer in made:
++        stirrer._stop_poller()
++
++
++@pytest.fixture
++def plug_in(monkeypatch):
++    """Let PawduinoLink.connect open a fake port that answers hello, then *replies*."""
++
++    def plug(replies=(), *, open_error=None):
++        ser = _fake_serial([HELLO, *replies])
++
++        def open_serial(**kwargs):
++            if open_error is not None:
++                raise open_error
++            return ser
++
++        monkeypatch.setattr(link_module.serial, "Serial", open_serial)
++        monkeypatch.setattr(
++            link_module, "time",
++            SimpleNamespace(sleep=lambda seconds: None, monotonic=time.monotonic),
++        )
++        return ser
++
++    return plug
++
++
++class _FakeClock:
++    def __init__(self):
++        self.now = 1000.0
++        self.sleeps = []
++
++    def monotonic(self):
++        return self.now
++
++    def sleep(self, seconds):
++        self.sleeps.append(seconds)
++        self.now += seconds
++
++
++@pytest.fixture
++def clock(monkeypatch):
++    fake = _FakeClock()
++    monkeypatch.setattr(stirrer_module, "time", fake)
++    return fake
++
++
++class TestParseStatus:
++    @pytest.mark.parametrize("reply", ["OK:not json", "no colon at all", "OK:"])
++    def test_unparseable_reply_is_a_command_error(self, reply):
++        with pytest.raises(StirrerCommandError, match="Unparseable stirrer status"):
++            parse_status(reply)
++
++    def test_stall_flag_and_untimed_stir(self):
++        status = parse_status(STALLED)
++        assert status.stalled is True
++        assert status.seconds_left is None
++        assert not status.running
++
++
++class TestConnect:
++    def test_connect_stops_the_stirrer_and_reads_status(self, plug_in, caplog):
++        caplog.set_level(logging.INFO)
++        ser = plug_in([OFF, STOPPED])
++        stirrer = PawduinoStirrer(port=PORT, name="stirrer_1")
++        stirrer.connect()
++        assert _sent(ser) == ["0", "30,0", "31"]
++        assert stirrer.health_check() is True
++        assert len(stirrer.readings) == 1
++        assert "Connected to stirrer on /dev/ttyACM0 (stopped; last rpm 0)" in caplog.messages
++
++    def test_port_that_cannot_open_is_a_connection_error(self, plug_in):
++        plug_in(open_error=real_serial.SerialException("busy"))
++        stirrer = PawduinoStirrer(port=PORT)
++        with pytest.raises(StirrerConnectionError, match="Cannot open serial port"):
++            stirrer.connect()
++        assert stirrer._link is None
++        assert stirrer.health_check() is False
++
++    def test_empty_port_is_a_connection_error(self):
++        stirrer = PawduinoStirrer(port="")
++        with pytest.raises(StirrerConnectionError, match="non-empty"):
++            stirrer.connect()
++        assert stirrer._link is None
++
++    def test_firmware_without_status_command_releases_the_port(self, plug_in):
++        ser = plug_in([OFF, "ERR:Unknown command"])
++        stirrer = PawduinoStirrer(port=PORT)
++        with pytest.raises(StirrerConnectionError, match="did not accept stirrer commands"):
++            stirrer.connect()
++        assert _sent(ser) == ["0", "30,0", "31"]
++        assert stirrer._link is None
++        ser.close.assert_called_once()
++
++    def test_board_silent_after_hello_times_out_and_releases_the_port(self, plug_in):
++        ser = plug_in()
++        _silent_after_hello(ser)
++        stirrer = PawduinoStirrer(port=PORT, command_timeout=0.05)
++        with pytest.raises(StirrerConnectionError, match="Timed out"):
++            stirrer.connect()
++        assert _sent(ser) == ["0", "30,0"]
++        assert stirrer._link is None
++        ser.close.assert_called_once()
++
++
++class TestDisconnect:
++    def test_disconnect_stops_poller_and_motor_then_closes_port(self, linked, caplog):
++        caplog.set_level(logging.INFO)
++        stirrer, ser = linked([STIRRING_600, OFF], status_poll_s=60)
++        stirrer.set_stirrer_params(600)
++        poller = stirrer._poller
++        stirrer.disconnect()
++        assert not poller.is_alive()
++        assert stirrer._poller is None
++        assert _sent(ser) == ["30,600.0", "30,0"]
++        ser.close.assert_called_once()
++        assert stirrer.health_check() is False
++        assert "Disconnected from stirrer" in caplog.messages
++
++    def test_failed_stop_is_logged_and_the_port_still_released(self, linked, caplog):
++        caplog.set_level(logging.WARNING)
++        stirrer, ser = linked(["ERR:busy"])
++        stirrer.disconnect()
++        assert any(
++            message.startswith("Stirrer stop on disconnect failed")
++            for message in caplog.messages
++        )
++        ser.close.assert_called_once()
++        assert stirrer._link is None
++
++    def test_disconnect_without_a_link_sends_nothing(self, caplog):
++        caplog.set_level(logging.INFO)
++        stirrer = PawduinoStirrer(port=PORT)
++        stirrer.disconnect()
++        assert stirrer.health_check() is False
++        assert "Disconnected from stirrer" in caplog.messages
++
++    def test_offline_is_always_healthy(self):
++        assert PawduinoStirrer(offline=True).health_check() is True
++
++
++class TestSetAndGet:
++    def test_offline_zero_rpm_stops_the_simulation(self):
++        stirrer = PawduinoStirrer(offline=True, status_poll_s=0.01)
++        stirrer.connect()
++        assert stirrer.set_stirrer_params(600) == 600.0
++        assert stirrer._poller is None
++        assert stirrer.get_stirrer_params().running
++        assert stirrer.set_stirrer_params(0) == 0.0
++        assert not stirrer.get_stirrer_params().running
++
++    @pytest.mark.parametrize("reply", [
++        "OK:Stirring",
++        'OK:{"msg":"Stirring"}',
++        'OK:{"msg":"Stirring","v":[]}',
++        'OK:{"msg":"Stirring","v":null}',
++    ])
++    def test_unparseable_set_reply_returns_requested_rpm(self, linked, reply):
++        stirrer, ser = linked([reply])
++        assert stirrer.set_stirrer_params(750) == 750.0
++        assert _sent(ser) == ["30,750.0"]
++
++    def test_firmware_error_is_a_command_error_and_starts_no_poller(self, linked):
++        stirrer, _ = linked(["ERR:Unknown command"], status_poll_s=60)
++        with pytest.raises(StirrerCommandError, match="Unknown command"):
++            stirrer.set_stirrer_params(600)
++        assert stirrer._poller is None
++
++    def test_command_without_a_link_is_a_command_error(self):
++        stirrer = PawduinoStirrer(port=PORT)
++        with pytest.raises(StirrerCommandError, match="Not connected"):
++            stirrer.get_stirrer_params()
++        assert stirrer.readings == []
++
++    def test_link_timeout_is_a_stirrer_timeout(self, linked):
++        stirrer, ser = linked([], command_timeout=0.05)
++        ser.readline.side_effect = None
++        ser.readline.return_value = b""
++        with pytest.raises(StirrerTimeoutError, match="Timed out"):
++            stirrer.get_stirrer_params()
++
++
++class TestWaitUntilStopped:
++    def test_reads_and_logs_status_each_second_until_stopped(self, linked, clock, caplog):
++        caplog.set_level(logging.INFO)
++        stirrer, ser = linked([RUNNING, RUNNING, STOPPED])
++        status = stirrer.wait_until_stopped(timeout=30)
++        assert not status.running
++        assert _sent(ser) == ["31", "31", "31"]
++        assert clock.sleeps == [1.0, 1.0]
++        assert [at for at, _ in stirrer.readings] == [1000.0, 1001.0, 1002.0]
++        assert _status_messages(caplog) == [
++            "Stirrer status: rpm 598, setpoint 600, target 600, duty 0.500, 12 s left",
++            "Stirrer status: rpm 598, setpoint 600, target 600, duty 0.500, 12 s left",
++            "Stirrer status: rpm 0, setpoint 0, target 0, duty 0.000",
++        ]
++
++    def test_still_running_at_the_deadline_times_out(self, linked, clock):
++        stirrer, ser = linked([RUNNING] * 4)
++        with pytest.raises(StirrerTimeoutError, match="still at target 600 rpm after 3 s"):
++            stirrer.wait_until_stopped(timeout=3)
++        assert _sent(ser) == ["31"] * 4
++        assert clock.sleeps == [1.0, 1.0, 1.0]
++
++    def test_stall_is_logged(self, linked, clock, caplog):
++        caplog.set_level(logging.INFO)
++        stirrer, _ = linked([STALLED])
++        status = stirrer.wait_until_stopped(timeout=30)
++        assert status.stalled
++        assert _status_messages(caplog) == [
++            "Stirrer status: rpm 0, setpoint 0, target 0, duty 0.000, STALLED",
++        ]
++        assert clock.sleeps == []
++
++    def test_wait_takes_over_from_the_background_poller(self, linked, clock):
++        stirrer, ser = linked([STIRRING_600, STOPPED], status_poll_s=60)
++        stirrer.set_stirrer_params(600)
++        poller = stirrer._poller
++        assert poller.is_alive()
++        stirrer.wait_until_stopped(timeout=30)
++        assert stirrer._poller is None
++        assert not poller.is_alive()
++        assert _sent(ser) == ["30,600.0", "31"]
++
++
++class TestStatusPoller:
++    def test_poller_logs_status_until_the_stir_ends(self, linked, caplog):
++        caplog.set_level(logging.INFO)
++        stirrer, ser = linked([STIRRING_600, RUNNING, STOPPED], status_poll_s=0.01)
++        stirrer.set_stirrer_params(600)
++        poller = stirrer._poller
++        assert poller.name == "stirrer_1-status" and poller.daemon
++        poller.join(timeout=5)
++        assert not poller.is_alive()
++        assert _sent(ser) == ["30,600.0", "31", "31"]
++        assert [status.running for _, status in stirrer.readings] == [True, False]
++        assert len(_status_messages(caplog)) == 2
++
++    def test_failed_poll_is_logged_and_polling_continues(self, linked, caplog):
++        caplog.set_level(logging.INFO)
++        stirrer, ser = linked([STIRRING_600, "ERR:busy", STOPPED], status_poll_s=0.01)
++        stirrer.set_stirrer_params(600)
++        stirrer._poller.join(timeout=5)
++        assert not stirrer._poller.is_alive()
++        assert _sent(ser) == ["30,600.0", "31", "31"]
++        assert any(
++            message.startswith("Stirrer status poll failed") and "busy" in message
++            for message in caplog.messages
++        )
++        assert len(stirrer.readings) == 1
++
++    def test_speed_change_keeps_one_poller_and_stop_ends_it(self, linked):
++        stirrer, ser = linked([STIRRING_600, STIRRING_900, OFF, STOPPED], status_poll_s=60)
++        stirrer.set_stirrer_params(600)
++        first = stirrer._poller
++        assert stirrer.set_stirrer_params(900) == 900.0
++        assert stirrer._poller is first and first.is_alive()
++        assert stirrer.set_stirrer_params(0) == 0.0
++        assert stirrer._poller is None
++        assert not first.is_alive()
++        assert _sent(ser) == ["30,600.0", "30,900.0", "30,0", "31"]
+-- 
+2.56.1
+

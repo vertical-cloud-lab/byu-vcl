@@ -1,0 +1,657 @@
+From 0ead2070f01342e64ae6ac35d1b71eea2d12390c Mon Sep 17 00:00:00 2001
+From: "claude[bot]" <41898282+claude[bot]@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 06:41:00 +0000
+Subject: [PATCH 4/6] Add the stirrer's PANDA Arduino firmware beside its
+ driver, and document it
+
+@alexc2684 asked (vertical-cloud-lab/byu-vcl#133, 2026-12-01) for the
+firmware to live in CubOS's driver layer, pointing to how the stir module
+is set up and built. It goes in stirrer/vendors/pawduino_firmware/, next to
+the pawduino vendor that sends its two commands:
+
+- include/Stirrer.h and src/Stirrer.cpp: the fan PWM on D10 (Timer1, 200 Hz),
+  the Hall-sensor speed loop on D2, the kick from rest, stall recovery and
+  timed runs. Commands 30,<rpm>[,<seconds>] and 31.
+- panda_arduino_228615b.patch: wires them into BU-KABlab/PANDA_Arduino at
+  228615b, and removes the second default for mixInPlace()'s dwell_ms,
+  without which 228615b does not compile.
+- README.md: the wiring, the commands, how to build and flash, and links to
+  byu-vcl's build guide for the module, including the under-deck version.
+
+Built with PlatformIO for the Uno: flash 16,308 -> 19,210 bytes, RAM
+1,415 -> 1,496.
+
+The stirrer and the stir command were not in the docs yet: docs/gantry-setup.md
+gets a stirrer entry, docs/protocol-yaml.md a stir section, and the
+instruments README a row.
+
+Refs vertical-cloud-lab/byu-vcl#133
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/gantry-setup.md                          |  27 ++-
+ docs/protocol-yaml.md                         |  43 ++++
+ packages/core/src/cubos/instruments/README.md |   4 +-
+ .../instruments/stirrer/vendors/pawduino.py   |   5 +-
+ .../vendors/pawduino_firmware/README.md       | 100 +++++++++
+ .../pawduino_firmware/include/Stirrer.h       |  41 ++++
+ .../panda_arduino_228615b.patch               | 104 +++++++++
+ .../vendors/pawduino_firmware/src/Stirrer.cpp | 198 ++++++++++++++++++
+ 8 files changed, 518 insertions(+), 4 deletions(-)
+ create mode 100644 packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/README.md
+ create mode 100644 packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/include/Stirrer.h
+ create mode 100644 packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/panda_arduino_228615b.patch
+ create mode 100644 packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/src/Stirrer.cpp
+
+diff --git a/docs/gantry-setup.md b/docs/gantry-setup.md
+index 9ad85f6..b709de4 100644
+--- a/docs/gantry-setup.md
++++ b/docs/gantry-setup.md
+@@ -52,7 +52,7 @@ instruments:
+   attached.
+ 
+ Supported types: `asmi`, `capper`, `filmetrics`, `lighting`, `pipette`,
+-`potentiostat`, `uv_curing`, `uvvis_ccs`, `camera`, `mounted_tool`.
++`potentiostat`, `stirrer`, `uv_curing`, `uvvis_ccs`, `camera`, `mounted_tool`.
+ 
+ Every instrument entry accepts these shared fields:
+ 
+@@ -324,6 +324,31 @@ retry engages and moves from centre to `+value` in Y, then `-value`, then back
+ to centre before retracting and checking again. The shimmy is never performed
+ during decapping or after a successful first capping attempt.
+ 
++**`stirrer` / `pawduino`** — a magnetic stir module that sits on the deck
++under a vial and runs off the same Arduino as the capper and pipette (same
++`port`). Its registry type is `mount: deck`: it doesn't ride on the head, so
++the entry has no `offset_x`, `offset_y`, `depth` or `motion_envelope` (the
++loader refuses them), and calibration skips it. If motion planning should
++avoid the module's body, add it to the deck file as a `wall`. It is driven by
++the [`stir` command](protocol-yaml.md#stir), and every stirrer is stopped at
++the end of a run. The firmware commands it needs, and a pointer to the
++module's build guide, are in
++`packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/`:
++
++```yaml
++instruments:
++  stirrer_1:
++    type: stirrer
++    vendor: pawduino
++    port: "COM8"
++    offline: true
++    status_poll_s: 1.0
++```
++
++`status_poll_s` is optional: while the stirrer runs, its status is read that
++often and logged. `vendor: mock` simulates the firmware's speed ramp for dry
++runs.
++
+ **`mounted_tool` / `mount_only`** — any other passive mounted tool tracked
+ for offsets only (no actuation, no sensor):
+ 
+diff --git a/docs/protocol-yaml.md b/docs/protocol-yaml.md
+index 9e360d1..78c5958 100644
+--- a/docs/protocol-yaml.md
++++ b/docs/protocol-yaml.md
+@@ -189,6 +189,7 @@ Commands available in YAML:
+ - `set_lights`
+ - `capture`
+ - `image_well`
++- `stir`
+ 
+ ### `home`
+ 
+@@ -708,6 +709,48 @@ Capture and lighting failures **log and continue** (an image is never
+ worth failing a run over) and the command returns the list of image paths
+ actually saved. Motion failures still fail the run.
+ 
++### Stirrer commands
++
++#### `stir`
++
++Start, change or stop a stirrer (`type: stirrer`). A stirrer sits on the deck
++under a vial, so `stir` moves nothing. See [Gantry Setup: Define
++Instruments](gantry-setup.md#define-instruments).
++
++- `instrument` *(str, required)* — stirrer instrument registered on the
++  gantry.
++- `rpm` *(float, required)* — target speed; `0` stops. The vendor's range
++  applies (`pawduino`: 100–2000 rpm).
++- `seconds` *(float, optional)* — stir this long, then the stirrer stops
++  itself. Without it, the stirrer runs until a later `stir` with `rpm: 0` or
++  the end of the run.
++- `wait` *(bool, optional)* — defaults to `true` when `seconds` is given:
++  the step returns once the stir has ended. With `wait: false` the step
++  returns at once and later steps run while it stirs; `seconds` is then a
++  limit the stirrer enforces itself, even if the run dies. `wait: true` needs
++  `seconds`.
++
++```yaml
++  - stir:                 # stir for 30 s, then go on
++      instrument: stirrer_1
++      rpm: 600
++      seconds: 30
++  - stir:                 # stir while the next steps run, for at most 120 s
++      instrument: stirrer_1
++      rpm: 600
++      seconds: 120
++      wait: false
++  # ... steps that run while it stirs ...
++  - stir:
++      instrument: stirrer_1
++      rpm: 0
++```
++
++At the end of every run, completed or aborted, every stirrer is stopped
++best-effort, as lights are turned off. CubOS doesn't know which vial is on a
++stirrer, so it doesn't stop a tip going into a vial that is being stirred:
++stop the stirrer first.
++
+ ### Compound liquid commands
+ 
+ `rinse_well`, `flush_pipette`, `purge_pipette`, and `clear_well` express
+diff --git a/packages/core/src/cubos/instruments/README.md b/packages/core/src/cubos/instruments/README.md
+index 20a0d39..07c1f79 100644
+--- a/packages/core/src/cubos/instruments/README.md
++++ b/packages/core/src/cubos/instruments/README.md
+@@ -14,13 +14,15 @@ that pair to choose the concrete class.
+ | `mounted_tool/` | `mount_only` | Mounted non-instrumented tool | Calibration-only stand-in for physical tools without control code |
+ | `pipette/` | `opentrons`, `sartorius` | OT-2 / Flex pipettes; Sartorius Picus 2 | `opentrons` drives a CubOS stepper on a bare pipette body via Arduino serial (Pawduino firmware) and commands plunger millimetres; `sartorius` commands microlitres to the pipette's own controller over USB serial |
+ | `potentiostat/` | `admiral` | Admiral potentiostat | Squidstat Python SDK |
++| `stirrer/` | `pawduino`, `mock` | Magnetic stir module | Deck-mounted (`mount: deck` in `registry.yaml`): no offsets, skipped by calibration and motion planning. Driven by `stir` and stopped at run end. `pawduino` needs firmware commands `30`/`31`: see `stirrer/vendors/pawduino_firmware/`, which also points to the module's build guide |
+ | `uv_curing/` | `excelitas` | OmniCure S1500 PRO | UV curing system via RS-232 serial |
+ | `uvvis_ccs/` | `thorlabs` | CCS100 / CCS175 / CCS200 | Compact CCD spectrometer for UV-Vis spectroscopy |
+ 
+ ## Shared Pawduino serial link
+ 
+ The PANDA-family Arduino serves several instruments over one serial port
+-(capper electromagnet + line-break sensor, pipette plunger, imaging lights).
++(capper electromagnet + line-break sensor, pipette plunger, imaging lights,
++magnetic stirrer).
+ Drivers must never open the port themselves: opening it toggles DTR and
+ resets the board mid-session, and interleaved reads steal each other's
+ responses. Instead every Pawduino-backed driver acquires
+diff --git a/packages/core/src/cubos/instruments/stirrer/vendors/pawduino.py b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino.py
+index 0c9f619..886b434 100644
+--- a/packages/core/src/cubos/instruments/stirrer/vendors/pawduino.py
++++ b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino.py
+@@ -1,7 +1,8 @@
+ """Pawduino magnetic stirrer: the VCL stir module on the PANDA Arduino.
+ 
+-The two high-level calls each send one firmware command (byu-vcl
+-``cubos/firmware/panda-arduino-stirrer.patch``):
++The two high-level calls each send one firmware command. The firmware, and
++where to find the module's build guide, are in ``pawduino_firmware/`` next to
++this file:
+ 
+ * :meth:`PawduinoStirrer.set_stirrer_params` sends ``30,<rpm>[,<seconds>]``:
+   stir at *rpm* (the firmware clamps 100-2000); with *seconds* the firmware
+diff --git a/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/README.md b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/README.md
+new file mode 100644
+index 0000000..0564dec
+--- /dev/null
++++ b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/README.md
+@@ -0,0 +1,100 @@
++# Stirrer firmware for the PANDA Arduino (`pawduino` vendor)
++
++The `pawduino` stirrer driver, [`../pawduino.py`](../pawduino.py), sends two commands to the
++PANDA Arduino: `30` to set the speed and `31` to read it back. The stock PANDA firmware doesn't
++have them. This directory adds them.
++
++| file | what it is |
++|---|---|
++| `include/Stirrer.h`, `src/Stirrer.cpp` | the stirrer: fan PWM, the Hall-sensor speed loop, the kick from rest, stall recovery and timed runs |
++| `panda_arduino_228615b.patch` | wires it into [BU-KABlab/PANDA_Arduino](https://github.com/BU-KABlab/PANDA_Arduino) at `228615b`: the two command codes, their cases in `processCommands()`, and `setupStirrer()`/`updateStirrer()` in the sketch. It also carries a one-line build fix for `228615b` (see below) |
++
++## Building the stir module
++
++The hardware is documented in byu-vcl:
++
++- [Build guide](https://github.com/vertical-cloud-lab/byu-vcl/blob/main/hardware/vial-stirrer-cubxl/BUILD.md):
++  parts, printing, wiring and the junction board, assembly, flashing, first spins, and adding the
++  vial to the deck file.
++- [Design notes](https://github.com/vertical-cloud-lab/byu-vcl/blob/main/hardware/vial-stirrer-cubxl/README.md),
++  including [the Uno wiring](https://github.com/vertical-cloud-lab/byu-vcl/blob/main/hardware/vial-stirrer-cubxl/README.md#driving-it-from-the-cubxls-arduino-uno).
++- [The under-deck version](https://github.com/vertical-cloud-lab/byu-vcl/blob/467ced4/hardware/vial-stirrer-cubxl/under-deck/README.md):
++  the drive hangs under the deck, and the 9 mm deck is the spacer between the magnets and the
++  vial. It holds speed better than the on-deck module and is the version to build now. It's on
++  byu-vcl PR #348 until that merges.
++
++## Wiring
++
++| Uno pin | goes to | for |
++|---|---|---|
++| D10 (OC1B) | the MOSFET gate, through 100 Ω (10 kΩ gate pull-down on the module) | fan PWM, 200 Hz |
++| D2 (INT0) | the US1881 Hall output (10 kΩ pull-up to 5 V on the module) | one pulse per turn |
++| 5 V, GND | the module | power |
++
++The PWM uses Timer1. The stock firmware touches Timer1 only when `EMAG` is pin 9 or 10, and it
++is 11.
++
++## Build and flash
++
++```bash
++git clone https://github.com/BU-KABlab/PANDA_Arduino.git && cd PANDA_Arduino
++git checkout 228615b
++cp -r <this directory>/include <this directory>/src .
++git apply <this directory>/panda_arduino_228615b.patch
++pio run -e uno                                   # build
++pio run -e uno -t upload --upload-port <port>    # flash
++```
++
++This replaces the board's whole firmware, so the capper, lights and pipette run on the new image
++too. Back up the old flash first (`avrdude -p atmega328p -c arduino -P <port> -b 115200 -U
++flash:r:backup.hex:i`), and check them again afterwards.
++
++Built with PlatformIO for the Uno on 2026-12-05: flash 16,308 → 19,210 bytes of 32,256, RAM
++1,415 → 1,496 of 2,048.
++
++`228615b` doesn't compile as it is: `mixInPlace()` gives `dwell_ms` a default in both
++`Pipette.h` and `Pipette.cpp`. The patch removes the one in `Pipette.cpp`.
++
++If the board already runs a modified PANDA firmware, apply the same changes to that tree.
++Command 29 is left free because the CubXL's build uses it for a pipette-driver status command.
++The CubXL's own version is byu-vcl's
++[`cubos/firmware/panda-arduino-stirrer.patch`](https://github.com/vertical-cloud-lab/byu-vcl/blob/main/cubos/firmware/panda-arduino-stirrer.patch).
++
++## Commands
++
++| send | does | replies |
++|---|---|---|
++| `30,<rpm>` | stirs at `rpm` (clamped to 100–2000) until told to stop | `OK:{"msg":"Stirring","v":[600.00]}` |
++| `30,<rpm>,<seconds>` | the same, and stops itself after `seconds` | `OK:{"msg":"Stirring","v":[600.00,20.00]}` |
++| `30,0` | stops | `OK:{"msg":"Stirrer off"}` |
++| `31` | reads the state | `OK:{"target":600,"setpoint":400,"rpm":387.0,"duty":0.312,"stalled":0,"left_s":120}`; `left_s` is -1 when the stir is untimed |
++
++The firmware never prints unprompted, so `PawduinoLink`'s one reply per command still holds. If
++no Hall pulse arrives for six control updates in a row, kicking the fan between them, it stops
++the fan and sets `stalled`. That takes about 12 s. Opening the serial port resets the board,
++which also stops the stirrer.
++
++## Checking it
++
++With the module plugged in, `31` should reply `"target":0`. `30,600,20` should bring `rpm` near
++600 within a few seconds (it updates every 2 s) and stop by itself at 20 s.
++
++In CubOS, the gantry YAML entry is
++
++```yaml
++  stirrer_1:
++    type: stirrer
++    vendor: pawduino
++    port: /dev/ttyACM0   # exactly the same string as every other pawduino instrument's
++```
++
++and `connect()` refuses a board whose firmware doesn't answer `30` and `31`.
++
++## Tuning
++
++The gain, the ramp, the kick length, the start duty and the number of stall retries are at the
++top of `Stirrer.h`. On the under-deck module, starts from rest were unreliable at
++`STIR_DC_START` 0.30, and byu-vcl's test record suggests about 0.45 or a 1 s kick. That change
++hasn't been tested, so it isn't made here.
++
++The firmware drives one stirrer per board.
+diff --git a/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/include/Stirrer.h b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/include/Stirrer.h
+new file mode 100644
+index 0000000..4ec49f5
+--- /dev/null
++++ b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/include/Stirrer.h
+@@ -0,0 +1,41 @@
++#ifndef STIRRER_H
++#define STIRRER_H
++
++#include <Arduino.h>
++
++// [VCL] Single-vial magnetic stirrer (byu-vcl hardware/vial-stirrer-cubxl):
++// a 2-wire 40 mm fan switched low-side by an N-MOSFET, two opposite-pole
++// magnets on its hub, and a US1881 Hall latch beside them that gives one
++// falling edge per turn. Closed-loop rpm, after the Pioreactor's stirring job.
++//
++// Pins: the only free hardware PWM pin and the free external interrupt.
++#define STIR_PWM_PIN 10        // OC1B -> 100 R -> MOSFET gate (10 k gate pull-down on the stirrer)
++#define STIR_HALL_PIN 2        // INT0 <- US1881 output (open drain, 10 k pull-up to 5 V on the stirrer)
++
++// Timer1 is otherwise unused by this firmware (EMAG is on pin 11, Timer2), so it
++// is set to phase-correct PWM with TOP = ICR1: 16 MHz / (2 * 64 * 625) = 200 Hz,
++// the Pioreactor's fan PWM frequency. D9 (pipette limit switch) shares Timer1
++// but stays a plain input: only OC1B is connected.
++#define STIR_PWM_TOP 625
++
++#define STIR_PULSES_PER_REV 1      // one latch toggle pair per turn
++#define STIR_MIN_EDGE_US 5000UL    // ignore edges closer than this (12,000 rpm): noise on the cable
++#define STIR_UPDATE_MS 2000UL      // control update period
++#define STIR_KP 0.0002f            // duty fraction per rpm of error, per update. Tune on the bench
++#define STIR_MAX_STEP 0.075f       // the Pioreactor clamps each update to 7.5 points of duty
++#define STIR_RAMP 100.0f           // setpoint ramp, rpm per second
++#define STIR_DC_START 0.30f        // Pioreactor initial_duty_cycle = 30
++#define STIR_RPM_MIN 100.0f        // Pioreactor: ~125 rpm practical floor
++#define STIR_RPM_MAX 2000.0f       // Pioreactor cap
++#define STIR_KICK_MS 500UL         // full power, to break the fan free
++#define STIR_PAUSE_MS 750UL        // off before a stall kick, as the Pioreactor does
++#define STIR_STALL_TRIES 5         // updates with no pulses before giving up
++#define STIR_STALL_DUTY_MAX 0.60f  // Pioreactor's "avoid the death spiral" cap
++
++void setupStirrer();
++void updateStirrer();                          // call from loop(); never blocks, never prints
++float setStirrer(float rpm, float seconds);    // rpm <= 0 stops; seconds <= 0 runs until stopped.
++                                               // Returns the target actually set (clamped)
++void sendStirrerStatusResponse();
++
++#endif // STIRRER_H
+diff --git a/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/panda_arduino_228615b.patch b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/panda_arduino_228615b.patch
+new file mode 100644
+index 0000000..100bf5a
+--- /dev/null
++++ b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/panda_arduino_228615b.patch
+@@ -0,0 +1,104 @@
++diff --git a/include/Interface.h b/include/Interface.h
++index d214fe9..59e6120 100644
++--- a/include/Interface.h
+++++ b/include/Interface.h
++@@ -34,7 +34,9 @@ enum CommandCodes
++     CMD_CONTACT_ON_20 = 25,
++     CMD_CONTACT_ON_10 = 26,
++     CMD_CONTACT_ON_5 = 27,
++-    CMD_EMAG_ON_GRAB = 28
+++    CMD_EMAG_ON_GRAB = 28,
+++    CMD_STIR = 30,                  // [VCL] magnetic stirrer: rpm[, seconds]; rpm 0 stops
+++    CMD_STIR_STATUS = 31            // [VCL] magnetic stirrer: target, rpm, duty, stalled
++ };
++ 
++ // Response codes are kept for backward compatibility and internal use
++diff --git a/src/Interface.cpp b/src/Interface.cpp
++index 1f563ee..a7a6795 100644
++--- a/src/Interface.cpp
+++++ b/src/Interface.cpp
++@@ -3,6 +3,7 @@
++ #include "Magnet.h"
++ #include "LineBreak.h"
++ #include "Pipette.h"
+++#include "Stirrer.h"
++ 
++ void setupInterface()
++ {
++@@ -358,6 +359,24 @@ void processCommands()
++             break;
++ 
++             
+++        case CMD_STIR:
+++            // [VCL] Usage: CMD_STIR,<rpm>[,<seconds>]
+++            //   rpm 0 stops. rpm is clamped to 100-2000. With seconds, the
+++            //   stirrer stops itself after that long; without, it runs until
+++            //   told to stop or the board resets (opening the port resets it).
+++            if (argCount < 1) {
+++                sendJsonErrorResponse("Missing stir rpm");
+++            } else {
+++                const float seconds = (argCount > 1 && args[1] > 0) ? args[1] : 0.0f;
+++                const float rpmSet = setStirrer(args[0], seconds);
+++                sendJsonResponse(true, rpmSet > 0 ? "Stirring" : "Stirrer off", rpmSet, seconds);
+++            }
+++            break;
+++
+++        case CMD_STIR_STATUS:
+++            sendStirrerStatusResponse();
+++            break;
+++
++         case CMD_MOVE_RELATIVE:
++             if (argCount < 3) {
++                 sendJsonErrorResponse("Missing relative move arguments (direction, steps, velocity)");
++diff --git a/src/Pipette.cpp b/src/Pipette.cpp
++index a04aa9d..338eb74 100644
++--- a/src/Pipette.cpp
+++++ b/src/Pipette.cpp
++@@ -352,7 +352,7 @@ bool dispenseRelative(float volume_uL, float velocity)  { return plungerMoveRela
++ 
++ // Mix in place by symmetric plunger strokes around the current position.
++ // 'stroke_uL' is the peak-to-peak volume of each cycle.
++-bool mixInPlace(int repetitions, float stroke_uL, float velocity, float dwell_ms = 20) {
+++bool mixInPlace(int repetitions, float stroke_uL, float velocity, float dwell_ms) {
++     if (repetitions <= 0 || stroke_uL <= 0) return true;
++ 
++     // Make sure we have headroom to swing ±halfStroke around center
++diff --git a/src/pawduino_v2.1.cpp b/src/pawduino_v2.1.cpp
++index f3c4ead..2f3883b 100644
++--- a/src/pawduino_v2.1.cpp
+++++ b/src/pawduino_v2.1.cpp
++@@ -8,6 +8,7 @@
++  - Electromagnet for vial cap handling
++  - Status LEDs for sample lighting, contact angle measurements, and feeback.
++  - OpenTrons pipette motor and limit switch control
+++ - [VCL] Single-vial magnetic stirrer: fan PWM on D10, Hall sensor on D2
++ 
++  Author: Gregory Robben
++  Last Updated: May 2025
++@@ -19,6 +20,7 @@
++ #include "Magnet.h"
++ #include "LineBreak.h"
++ #include "Pipette.h"
+++#include "Stirrer.h"
++ 
++ void setup()
++ {
++@@ -28,6 +30,7 @@ void setup()
++   setupMagnet();
++   setupLineBreak();
++   setupPipette();
+++  setupStirrer();   // [VCL] after setupMagnet(): it owns Timer1 from here on
++ 
++   Serial.println("OK:Ready");
++ }
++@@ -40,6 +43,9 @@ void loop()
++   // Check the magnet safety timer
++   checkMagnetTimer();
++ 
+++  // [VCL] Stirrer speed loop, timed runs and kicks
+++  updateStirrer();
+++
++   // Update line break LED based on sensor state
++   // updateLineBreakLED();
++ }
++\ No newline at end of file
+diff --git a/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/src/Stirrer.cpp b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/src/Stirrer.cpp
+new file mode 100644
+index 0000000..6922600
+--- /dev/null
++++ b/packages/core/src/cubos/instruments/stirrer/vendors/pawduino_firmware/src/Stirrer.cpp
+@@ -0,0 +1,198 @@
++#include "Stirrer.h"
++
++// [VCL] See Stirrer.h. Mirrors byu-vcl's XIAO RP2040 firmware for the same
++// stirrer (hardware/vial-stirrer-cubxl/firmware/main.py), which follows the
++// Pioreactor's stirring.py: an additive P loop, a full-power kick from rest,
++// and a pause-then-kick on stall. Two differences forced by sharing this board:
++//   - nothing here blocks: kicks and pauses are timed phases, and
++//   - nothing is printed unprompted, since every line on this port is a reply
++//     to a command. A stall shows up as `stalled` in the status reply.
++// Pipette moves block loop() for seconds at a time. The PWM and the pulse count
++// carry on in hardware meanwhile, so only the control update (and the end of a
++// kick or a timed run) waits for the move to finish.
++
++enum StirPhase { STIR_RUN, STIR_PAUSE, STIR_KICK };
++
++static volatile uint16_t hallCount = 0;
++static volatile unsigned long lastEdgeUs = 0;
++
++static float target = 0.0f;       // rpm asked for
++static float setpoint = 0.0f;     // ramped toward target
++static float duty = 0.0f;         // 0..1 while running
++static float rpm = 0.0f;          // last measurement
++static bool stalled = false;
++static uint8_t zeroUpdates = 0;
++static unsigned long stopAtMs = 0;    // end of a timed run; 0 = none
++static bool timed = false;
++static StirPhase phase = STIR_RUN;
++static unsigned long phaseUntilMs = 0;
++static unsigned long lastUpdateMs = 0;
++
++static void hallEdge()
++{
++    unsigned long now = micros();
++    if (now - lastEdgeUs >= STIR_MIN_EDGE_US) {
++        hallCount++;
++        lastEdgeUs = now;
++    }
++}
++
++static void applyDuty()
++{
++    uint16_t level;
++    if (target <= 0.0f || phase == STIR_PAUSE) {
++        level = 0;
++    } else if (phase == STIR_KICK) {
++        level = STIR_PWM_TOP;
++    } else {
++        level = (uint16_t)(constrain(duty, 0.0f, 1.0f) * STIR_PWM_TOP + 0.5f);
++    }
++    OCR1B = level;      // 0 holds the output low, TOP holds it high
++}
++
++static void startKick(bool pauseFirst)
++{
++    phase = pauseFirst ? STIR_PAUSE : STIR_KICK;
++    phaseUntilMs = millis() + (pauseFirst ? STIR_PAUSE_MS : STIR_KICK_MS);
++    applyDuty();
++}
++
++static void stopStirrer()
++{
++    target = 0.0f;
++    setpoint = 0.0f;
++    duty = 0.0f;
++    zeroUpdates = 0;
++    timed = false;
++    phase = STIR_RUN;
++    applyDuty();
++}
++
++void setupStirrer()
++{
++    digitalWrite(STIR_PWM_PIN, LOW);
++    pinMode(STIR_PWM_PIN, OUTPUT);
++
++    // Phase-correct PWM, TOP = ICR1 (mode 10), clk/64, non-inverting on OC1B only.
++    TCCR1B = 0;
++    TCCR1A = _BV(COM1B1) | _BV(WGM11);
++    ICR1 = STIR_PWM_TOP;
++    OCR1B = 0;
++    TCNT1 = 0;
++    TCCR1B = _BV(WGM13) | _BV(CS11) | _BV(CS10);
++
++    pinMode(STIR_HALL_PIN, INPUT_PULLUP);
++    attachInterrupt(digitalPinToInterrupt(STIR_HALL_PIN), hallEdge, FALLING);
++
++    stopStirrer();
++    stalled = false;
++    lastUpdateMs = millis();
++}
++
++float setStirrer(float rpmTarget, float seconds)
++{
++    if (!(rpmTarget > 0.0f)) {          // also catches NaN
++        stopStirrer();
++        return 0.0f;
++    }
++    target = constrain(rpmTarget, STIR_RPM_MIN, STIR_RPM_MAX);
++    stalled = false;
++    zeroUpdates = 0;
++    timed = seconds > 0.0f;
++    if (timed) {
++        stopAtMs = millis() + (unsigned long)(seconds * 1000.0f);
++    }
++    if (setpoint <= 0.0f) {             // from rest: start now rather than at the next update
++        setpoint = min(target, STIR_RPM_MIN);
++        duty = STIR_DC_START;
++        noInterrupts();
++        hallCount = 0;                  // count this run's turns only
++        interrupts();
++        lastUpdateMs = millis();
++        startKick(false);
++    } else {
++        applyDuty();
++    }
++    return target;
++}
++
++void updateStirrer()
++{
++    unsigned long now = millis();
++
++    if (timed && (long)(now - stopAtMs) >= 0) {
++        stopStirrer();
++    }
++    if (phase != STIR_RUN && (long)(now - phaseUntilMs) >= 0) {
++        if (phase == STIR_PAUSE) {
++            phase = STIR_KICK;
++            phaseUntilMs = now + STIR_KICK_MS;
++        } else {
++            phase = STIR_RUN;
++        }
++        applyDuty();
++    }
++
++    if (now - lastUpdateMs < STIR_UPDATE_MS) {
++        return;
++    }
++    float dt = (now - lastUpdateMs) / 1000.0f;
++    lastUpdateMs = now;
++
++    noInterrupts();
++    uint16_t n = hallCount;
++    hallCount = 0;
++    interrupts();
++    rpm = n / (float)STIR_PULSES_PER_REV / dt * 60.0f;
++
++    if (target <= 0.0f) {
++        return;
++    }
++    if (phase != STIR_RUN) {            // still kicking: judge it next update
++        return;
++    }
++    if (setpoint <= 0.0f) {             // starting from rest
++        setpoint = min(target, STIR_RPM_MIN);
++        duty = STIR_DC_START;
++        startKick(false);
++        return;
++    }
++
++    float step = STIR_RAMP * dt;
++    setpoint = (setpoint < target) ? min(target, setpoint + step) : max(target, setpoint - step);
++
++    if (rpm < 1.0f) {                   // no pulses: pause, kick, and give up after a few tries
++        if (++zeroUpdates > STIR_STALL_TRIES) {
++            stopStirrer();
++            stalled = true;
++            return;
++        }
++        duty = min(duty * 1.01f, STIR_STALL_DUTY_MAX);
++        startKick(true);
++        return;
++    }
++    zeroUpdates = 0;
++
++    float delta = constrain(STIR_KP * (setpoint - rpm), -STIR_MAX_STEP, STIR_MAX_STEP);
++    duty = constrain(duty + delta, 0.0f, 1.0f);
++    applyDuty();
++}
++
++void sendStirrerStatusResponse()
++{
++    // OK:{"target":600,"setpoint":400,"rpm":387.0,"duty":0.312,"stalled":0,"left_s":120}
++    Serial.print(F("OK:{\"target\":"));
++    Serial.print(target, 0);
++    Serial.print(F(",\"setpoint\":"));
++    Serial.print(setpoint, 0);
++    Serial.print(F(",\"rpm\":"));
++    Serial.print(rpm, 1);
++    Serial.print(F(",\"duty\":"));
++    Serial.print(target > 0.0f ? duty : 0.0f, 3);
++    Serial.print(F(",\"stalled\":"));
++    Serial.print(stalled ? 1 : 0);
++    Serial.print(F(",\"left_s\":"));
++    long left = timed ? (long)(stopAtMs - millis()) : -1000L;
++    Serial.print(timed ? (left > 0 ? left / 1000L : 0L) : -1L);
++    Serial.println(F("}"));
++}
+-- 
+2.56.1
+
