@@ -242,7 +242,7 @@ the automated lab's GPs stop growing without end, and **the two network decade p
 * a bounded network run holds at most about 6 GB, and its checkpoint is 1.3-1.5 GB on disk at its largest
   (`../checks/r6g/timing.py`, the timing study's bounded save).
 
-**Only the ORC plans are re-cut** (`cut_r6g.sh`), on twin tree `4e9d504` (commit `73aed8e`), with a new one,
+**Only the ORC plans are re-cut** (`cut_r6g.sh`), on twin tree `8a547b5` (commit `a4d66d4`), with a new one,
 `bound_max` (the automated lab's BOFN at 0.25 h and 1 h instead of 0.5 h, 12 seeds each, five years). **The Actions
 plans stay as round 6f cut them** (tree `619127a`, commit `54b34a1`), because they run from `claude/twin-round6` on
 round 6f's tree, and none of their runs reaches a bound: the conventional lab's largest node has about 1,350 rows by
