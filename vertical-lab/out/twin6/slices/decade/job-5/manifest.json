@@ -1,0 +1,26 @@
+{
+ "plan": "decade",
+ "job": 5,
+ "slice": "decade-5",
+ "runs": {
+  "r6c_conventional_external_pkgfn3_generous_s2_d3652": "checkpoint",
+  "r6c_conventional_external_bofn3_generous_s0_d3652": "no row, no checkpoint",
+  "r6c_conventional_external_bofn3_generous_s2_d3652": "no row, no checkpoint",
+  "r6c_vertical_parallel_fast_generous_s0_d3652": "row",
+  "r6c_vertical_parallel_fast_generous_s6_d3652": "checkpoint",
+  "r6c_conventional_external_fast_generous_s2_d3652": "not started"
+ },
+ "checkpoints": {
+  "r6c_conventional_external_pkgfn3_generous_s2_d3652": {
+   "day": 2648.0,
+   "bytes": 180299356
+  },
+  "r6c_vertical_parallel_fast_generous_s6_d3652": {
+   "day": 1621.0,
+   "bytes": 30831900
+  }
+ },
+ "errors": [],
+ "n_rows": 1,
+ "n_waiting": 5
+}
