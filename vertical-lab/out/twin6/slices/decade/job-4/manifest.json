@@ -3,24 +3,15 @@
  "job": 4,
  "slice": "decade-4",
  "runs": {
-  "r6c_conventional_external_pkgfn3_generous_s1_d3652": "checkpoint",
-  "r6c_conventional_external_pkgfn3_generous_s9_d3652": "row",
-  "r6c_conventional_external_bofn3_generous_s9_d3652": "checkpoint",
+  "r6c_conventional_external_pkgfn3_generous_s1_d3652": "row",
+  "r6c_conventional_external_pkgfn3_generous_s9_d3652": "row (an earlier wave)",
+  "r6c_conventional_external_bofn3_generous_s9_d3652": "row",
   "r6c_vertical_parallel_fast_generous_s5_d3652": "row (an earlier wave)",
-  "r6c_conventional_external_fast_generous_s1_d3652": "row",
-  "r6c_conventional_external_fast_generous_s9_d3652": "row"
+  "r6c_conventional_external_fast_generous_s1_d3652": "row (an earlier wave)",
+  "r6c_conventional_external_fast_generous_s9_d3652": "row (an earlier wave)"
  },
- "checkpoints": {
-  "r6c_conventional_external_bofn3_generous_s9_d3652": {
-   "day": 3054.0,
-   "bytes": 292767604
-  },
-  "r6c_conventional_external_pkgfn3_generous_s1_d3652": {
-   "day": 2979.0,
-   "bytes": 218398064
-  }
- },
+ "checkpoints": {},
  "errors": [],
- "n_rows": 3,
- "n_waiting": 2
+ "n_rows": 2,
+ "n_waiting": 0
 }

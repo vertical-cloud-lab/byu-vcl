@@ -3,8 +3,8 @@
  "pin": "portable",
  "env": {
   "python": "3.14.4",
-  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
-  "avx512": true,
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "avx512": false,
   "pin": "portable",
   "pin_late": false,
   "hash_pinned": true,
@@ -36,7 +36,7 @@
   ],
   "torch_cpu": "AVX2",
   "torch_threads": 1,
-  "cpu_vendor": "GenuineIntel",
+  "cpu_vendor": "AuthenticAMD",
   "glibc": "glibc-2.43",
   "numpy_simd": {
    "baseline": [
@@ -76,7 +76,7 @@
  },
  "problems": [],
  "code": {
-  "commit": "5ed05dd3f7da7e5cd5dee7021d645c95ca3dc99f",
+  "commit": "d75721bb5a85d3d570202077f8cbcd8449389c63",
   "twin_tree": "619127a99b1b87baae07c952d61d7f83116c9273",
   "twin_dirty": false
  },
@@ -86,10 +86,10 @@
   "numpy_math": "77f46d64266b12cd59842695e3258a9ce4bc230504d548dff5154b6dfe2fd77f",
   "numpy_reduce": "007eb7cd461c79d11f67c2c6ccbb1ede6ff3f97f6f31f9ce79560561f1e46d84",
   "scipy": "81db52e4e22b43851363bc252e31be8bac0301e615d9e74a0f8086f0c4624871",
-  "torch_blas": "41ade912ed02cd56d1c838047ed31c39e03ca2db6d58ef5229736b1350bb24bf",
-  "torch_math": "52a2ae205cfc88b95f1640354e2017c0588d0d749a49bf68b44c5596faa6e110"
+  "torch_blas": "8f887b2e2a4771e4bf0535a238f780a511121aec3903e117df6cc9a130e69bac",
+  "torch_math": "ddb6e49ff850454dbb64ca3ce8fe0b0bb245fdbefe0468c0c050f32983f91378"
  },
- "probe_seconds": 19.9,
+ "probe_seconds": 26.3,
  "errors": {},
  "runs": {
   "conventional_bofn3": {
@@ -107,7 +107,7 @@
    "n_bookings": 1346,
    "n_results": 75,
    "torch_rng_used": false,
-   "seconds": 88.9
+   "seconds": 112.3
   },
   "conventional_pkgfn3": {
    "run_id": "r6_conventional_external_pkgfn3_lean_s0_hpc4",
@@ -124,7 +124,7 @@
    "n_bookings": 1346,
    "n_results": 75,
    "torch_rng_used": false,
-   "seconds": 88.2
+   "seconds": 114.0
   },
   "automated_bofn3": {
    "run_id": "r6_vertical_parallel_bofn3_reorder_s0_hpc4",
@@ -141,7 +141,7 @@
    "n_bookings": 1568,
    "n_results": 571,
    "torch_rng_used": false,
-   "seconds": 89.6
+   "seconds": 118.9
   }
  },
  "runs_dec4": {
@@ -160,7 +160,7 @@
    "n_bookings": 1556,
    "n_results": 81,
    "torch_rng_used": false,
-   "seconds": 97.7
+   "seconds": 129.9
   },
   "conventional_pkgfn3_dec4": {
    "run_id": "r6b_conventional_external_pkgfn3_lean_s0_hpc4",
@@ -177,7 +177,7 @@
    "n_bookings": 1556,
    "n_results": 81,
    "torch_rng_used": false,
-   "seconds": 97.1
+   "seconds": 131.9
   },
   "automated_bofn3_dec4": {
    "run_id": "r6b_vertical_parallel_bofn3_reorder_s0_hpc4",
@@ -194,7 +194,7 @@
    "n_bookings": 3868,
    "n_results": 276,
    "torch_rng_used": false,
-   "seconds": 185.0
+   "seconds": 237.9
   }
  },
  "runs_r6c": {
@@ -204,7 +204,7 @@
    "engine": "twin.bench6",
    "row": "90398948f1a80fc008102d4e5944afd8abc81cd8d200ad829e58a056b87705e3",
    "log": "47ce4a1cd1af25c01c2d5d93ebc8fd3034ed18d06707440c77a7305769f1bb1c",
-   "gp": "8f7d1517ee051551d54aeefff215cc94647406e38cba091c321f53242d01be0a",
+   "gp": "15f35593cc117bdfa3ef57f54a25fd23982766e7d87e45885667286d1cc5b64f",
    "gp_nodes_fitted": {
     "flaime_al": 10,
     "onr_cu": 10
@@ -213,7 +213,7 @@
    "n_bookings": 1986,
    "n_results": 155,
    "torch_rng_used": false,
-   "seconds": 149.0
+   "seconds": 194.0
   },
   "conventional_pkgfn3_r6c": {
    "run_id": "r6c_conventional_external_pkgfn3_generous_s0_hpc4",
@@ -230,7 +230,7 @@
    "n_bookings": 1938,
    "n_results": 144,
    "torch_rng_used": false,
-   "seconds": 154.0
+   "seconds": 192.9
   },
   "automated_bofn3_r6c": {
    "run_id": "r6c_vertical_parallel_bofn3_generous_s0_hpc4",
@@ -247,7 +247,7 @@
    "n_bookings": 6162,
    "n_results": 512,
    "torch_rng_used": false,
-   "seconds": 287.1
+   "seconds": 367.0
   }
  },
  "engine": "twin.bench6",
@@ -272,7 +272,7 @@
    },
    "predict_calls": 2852,
    "calls_over_chunk": 208,
-   "seconds": 34.7
+   "seconds": 43.3
   },
   "automated_pkgfn3_late": {
    "run_id": "r6_vertical_parallel_pkgfn3_reorder_s0",
@@ -294,10 +294,10 @@
    },
    "predict_calls": 5377,
    "calls_over_chunk": 242,
-   "seconds": 31.2
+   "seconds": 36.9
   }
  },
- "seconds": 475.9,
+ "seconds": 614.2,
  "compared_with": [
   "out/twin6/checks/gpcheck.json",
   "out/twin6/checks/gpcheck_dec4.json",
@@ -310,8 +310,8 @@
    "numpy_math": true,
    "numpy_reduce": true,
    "scipy": true,
-   "torch_blas": false,
-   "torch_math": false
+   "torch_blas": true,
+   "torch_math": true
   },
   "runs": {
    "conventional_bofn3": {
@@ -351,7 +351,7 @@
    "conventional_bofn3_r6c": {
     "row": true,
     "log": true,
-    "gp": false
+    "gp": true
    },
    "conventional_pkgfn3_r6c": {
     "row": true,
@@ -378,6 +378,6 @@
    }
   },
   "versions_differ": {},
-  "match": false
+  "match": true
  }
 }
