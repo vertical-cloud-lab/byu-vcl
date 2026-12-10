@@ -1,0 +1,15 @@
+{
+ "plan": "saas",
+ "job": 3,
+ "slice": "saas-3",
+ "runs": {
+  "r6c_conventional_external_gpbo_generous_s10": "row",
+  "r6c_conventional_external_gpbo_generous_s14": "row",
+  "r6c_conventional_external_gpbo_generous_s4": "row",
+  "r6c_conventional_external_gpbo_generous_s8": "row"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 4,
+ "n_waiting": 0
+}
