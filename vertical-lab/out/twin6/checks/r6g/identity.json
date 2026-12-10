@@ -9,7 +9,7 @@
     "log": true,
     "gp": true
    },
-   "seconds": 183.3,
+   "seconds": 157.7,
    "n_results": 512,
    "n_bookings": 6162
   },
@@ -19,7 +19,7 @@
     "log": true,
     "gp": true
    },
-   "seconds": 59.6,
+   "seconds": 47.9,
    "n_results": 155,
    "n_bookings": 1986
   },
@@ -29,7 +29,7 @@
     "log": true,
     "gp": true
    },
-   "seconds": 61.9,
+   "seconds": 48.1,
    "n_results": 144,
    "n_bookings": 1938
   }

@@ -10,15 +10,16 @@ its schema (``out/twin6/saas/timings.d/`` shards; ``python -m twin.opt.saas6 fol
 
 * **GP-BO's default GP** (``gp_map_bound``) on PR 552's timing data (``saas6.bench_data``, the first n alloys a real
   campaign tested) at n rows, bounded at the threshold (``think6.bound_rows`` of ``gp_suggest_s``): the
-  ``bench_subset`` row is choosing the subset (``gp.subset_rows``, in the lengthscales of a fit on 600 rows); the ``bench_fit`` rows are the MAP fit on the
-  subset (stopped after 12 evaluations past 1,000 rows and timed per evaluation, as round 6f's past 1,000) and the
-  rebuild; ``bench_acq`` is GP-BO's acquisition on the subset's posterior.
+  ``bench_subset`` row is choosing the subset (``gp.subset_rows``, in the lengthscales of a fit on 600 rows); the
+  ``bench_fit`` rows are the MAP fit on the subset (stopped after 12 evaluations past 1,000 rows and timed per
+  evaluation, as round 6f's past 1,000) and the rebuild; ``bench_acq`` is GP-BO's acquisition on the subset's
+  posterior (in the 38 rows of round 6g, with numpy's BLAS on four threads: see the note above ``import numpy``).
 * **The networks** (``net_<policy>_bound``): round 6's committed day-300 checkpoint of the automated lab
   (``checks/late/``), every node's data grown to n rows (round 6f's ``timing.inflate``), every node bounded at the
   grid's threshold (``think6.attach_bound``), each fitted as a bounded node is (its rows chosen, ``gp.recent_rows``,
   then rebuilt on them with the hyperparameters it had), then a whole decision and the new designs alone. Also
-  ``bench_subset`` (each node's choosing), ``bench_mem`` (the process's memory) and ``bench_ckpt`` (the policy pickled as ``ckpt6.save``
-  pickles it, then xz at its preset 1: bytes and seconds).
+  ``bench_subset`` (each node's choosing), ``bench_mem`` (the process's memory) and ``bench_ckpt`` (the policy pickled
+  as ``ckpt6.save`` pickles it, then xz at its preset 1: bytes and seconds).
 
 Everything is simulated.
 """
@@ -30,7 +31,14 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
+# One thread for numpy's BLAS before numpy loads (round 6g, notes 18.3): the twin's pin sets it when the twin is
+# imported, which here is after numpy, so the 38 rows this script made ran GP-BO's acquisition (numpy) on the runner's
+# four threads, which only spun (checks/r6g/acq_threads.json). The fits and the networks' decisions (torch, one thread)
+# were unaffected
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_k, "1")
+
+import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 VL = HERE.parents[3]
@@ -63,7 +71,8 @@ def time_gp(keys, n, hs, seed=0, evals=12):
             t = T6F._clock()
             idx = subset_rows(X, y, m, ls=ls, tail="top")
             ws, cs = T6F._since(t)
-            S6.REC.write(dict(event="bench_subset", model="gp_map_bound", wall_s=ws, cpu_s=cs, rule="subset", tail="top",
+            S6.REC.write(dict(event="bench_subset", model="gp_map_bound", wall_s=ws, cpu_s=cs, rule="subset",
+                              tail="top",
                               **base))
             Xs, ys = X[idx], y[idx]
             mm, k, full, w, c = T6F.map_fit(Xs, ys, None if m <= 1000 else evals)

@@ -1,0 +1,89 @@
+{
+ "blas": [
+  {
+   "api": "openmp",
+   "threads": 1
+  },
+  {
+   "api": "openblas",
+   "threads": 4
+  }
+ ],
+ "runs": [
+  {
+   "campaign": "flaime_al",
+   "n": 2408,
+   "d": 23,
+   "blas_threads": "unlimited",
+   "wall_s": 3.038,
+   "cpu_s": 10.019,
+   "law_s": 8.879
+  },
+  {
+   "campaign": "flaime_al",
+   "n": 2408,
+   "d": 23,
+   "blas_threads": 1,
+   "wall_s": 2.702,
+   "cpu_s": 2.944,
+   "law_s": 8.879
+  },
+  {
+   "campaign": "flaime_al",
+   "n": 2408,
+   "d": 23,
+   "blas_threads": "unlimited",
+   "wall_s": 3.508,
+   "cpu_s": 11.444,
+   "law_s": 8.879
+  },
+  {
+   "campaign": "flaime_al",
+   "n": 2408,
+   "d": 23,
+   "blas_threads": 1,
+   "wall_s": 2.733,
+   "cpu_s": 2.964,
+   "law_s": 8.879
+  },
+  {
+   "campaign": "onr_cu",
+   "n": 2408,
+   "d": 14,
+   "blas_threads": "unlimited",
+   "wall_s": 3.665,
+   "cpu_s": 11.81,
+   "law_s": 8.879
+  },
+  {
+   "campaign": "onr_cu",
+   "n": 2408,
+   "d": 14,
+   "blas_threads": 1,
+   "wall_s": 2.846,
+   "cpu_s": 3.072,
+   "law_s": 8.879
+  },
+  {
+   "campaign": "onr_cu",
+   "n": 2408,
+   "d": 14,
+   "blas_threads": "unlimited",
+   "wall_s": 4.62,
+   "cpu_s": 14.653,
+   "law_s": 8.879
+  },
+  {
+   "campaign": "onr_cu",
+   "n": 2408,
+   "d": 14,
+   "blas_threads": 1,
+   "wall_s": 2.818,
+   "cpu_s": 3.051,
+   "law_s": 8.879
+  }
+ ],
+ "note": "numpy imported before the twin, as the timing scripts did; blas_threads 1 is threadpoolctl's limit on numpy's OpenBLAS, unlimited its default (this runner's four threads)",
+ "cpu": "AMD EPYC 9V45 96-Core Processor",
+ "made": "2026-12-10T00:50Z, run alongside one other pinned process (identity.py --on)"
+}
