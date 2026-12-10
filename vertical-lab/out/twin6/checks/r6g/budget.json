@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09T23:53:48Z",
+ "made": "2026-12-10T00:27:09Z",
  "bytes": {
   "save": 105.0,
   "decide": 78.0,
@@ -188,8 +188,8 @@
    "worst_arm": "bofn3/vertical/5y/bound0.5h",
    "task_gb": 23.2,
    "mem": "24G",
-   "twin_tree": "4e9d504",
-   "commit": "73aed8e",
+   "twin_tree": "8a547b5",
+   "commit": "a4d66d4",
    "round6f": {
     "cpu_hours": 27688.6,
     "waves": {
@@ -218,8 +218,8 @@
    "worst_arm": "bofn3/vertical/2y/bound0.5h",
    "task_gb": 19.8,
    "mem": "24G",
-   "twin_tree": "4e9d504",
-   "commit": "73aed8e",
+   "twin_tree": "8a547b5",
+   "commit": "a4d66d4",
    "round6f": {
     "cpu_hours": 11784.2,
     "waves": {
@@ -248,8 +248,8 @@
    "worst_arm": "bofn3/vertical/2y/bound0.5h",
    "task_gb": 19.8,
    "mem": "24G",
-   "twin_tree": "4e9d504",
-   "commit": "73aed8e",
+   "twin_tree": "8a547b5",
+   "commit": "a4d66d4",
    "round6f": {
     "cpu_hours": 3480.1,
     "waves": {
@@ -278,8 +278,8 @@
    "worst_arm": "bofn3/vertical/2y/bound0.5h",
    "task_gb": 19.8,
    "mem": "24G",
-   "twin_tree": "4e9d504",
-   "commit": "73aed8e",
+   "twin_tree": "8a547b5",
+   "commit": "a4d66d4",
    "round6f": {
     "cpu_hours": 6960.2,
     "waves": {
@@ -308,8 +308,8 @@
    "worst_arm": "bofn3/vertical/2y/bound0.5h",
    "task_gb": 19.8,
    "mem": "24G",
-   "twin_tree": "4e9d504",
-   "commit": "73aed8e",
+   "twin_tree": "8a547b5",
+   "commit": "a4d66d4",
    "round6f": {
     "cpu_hours": 1772.4,
     "waves": {
@@ -338,8 +338,8 @@
    "worst_arm": "saasbo/vertical/5y/0.5h/bound0.5h",
    "task_gb": 5.1,
    "mem": "16G",
-   "twin_tree": "4e9d504",
-   "commit": "73aed8e",
+   "twin_tree": "8a547b5",
+   "commit": "a4d66d4",
    "round6f": {
     "cpu_hours": 3568.7,
     "waves": {
@@ -368,8 +368,8 @@
    "worst_arm": "saasbo/vertical/5y/1h/bound0.5h",
    "task_gb": 5.1,
    "mem": "16G",
-   "twin_tree": "4e9d504",
-   "commit": "73aed8e",
+   "twin_tree": "8a547b5",
+   "commit": "a4d66d4",
    "round6f": {
     "cpu_hours": 5532.1,
     "waves": {
@@ -398,8 +398,8 @@
    "worst_arm": "bofn3_saas/conventional/5y/0.5h/bound0.5h",
    "task_gb": 3.7,
    "mem": "16G",
-   "twin_tree": "4e9d504",
-   "commit": "73aed8e",
+   "twin_tree": "8a547b5",
+   "commit": "a4d66d4",
    "round6f": {
     "cpu_hours": 1244.5,
     "waves": {
@@ -428,8 +428,8 @@
    "worst_arm": "bofn3/vertical/5y/bound1h",
    "task_gb": 32.8,
    "mem": "48G",
-   "twin_tree": "4e9d504",
-   "commit": "73aed8e",
+   "twin_tree": "8a547b5",
+   "commit": "a4d66d4",
    "round6f": null
   },
   {
@@ -451,8 +451,8 @@
    "worst_arm": "pkgfn3/vertical/10y/bound0.5h",
    "task_gb": 29.9,
    "mem": "32G",
-   "twin_tree": "4e9d504",
-   "commit": "73aed8e",
+   "twin_tree": "8a547b5",
+   "commit": "a4d66d4",
    "round6f": {
     "cpu_hours": 108589.8,
     "waves": {
@@ -481,8 +481,8 @@
    "worst_arm": "bofn3/vertical/10y/bound0.5h",
    "task_gb": 30.2,
    "mem": "32G",
-   "twin_tree": "4e9d504",
-   "commit": "73aed8e",
+   "twin_tree": "8a547b5",
+   "commit": "a4d66d4",
    "round6f": {
     "cpu_hours": 85253.1,
     "waves": {

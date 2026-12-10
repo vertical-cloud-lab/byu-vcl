@@ -8,12 +8,13 @@ automated lab's BOFN, each in its own pinned interpreter, as the check runs them
 round 6f wrote on its own engine (``out/twin6/checks/gpcheck_r6c.json`` as committed in dfe40ab, before round 6g
 re-writes it): each run's row, event log and GP state must hash the same.
 
-``--on`` runs them with ``bound`` on instead, at the grid's threshold (``round6c.BOUND_H``), with the one thing the
-switch adds to a row, its report (``r6.r6c.r6f.campaigns.<campaign>.bound``: the threshold, each GP's bound and rows,
-and its switches), left out of the row and kept aside: none of these runs reaches the threshold (its bounds are
-1,650-2,400 rows; each GP's rows at the end are recorded, and a switch fails the check), so the row, the event log and
-the GP state must all be round 6f's, which shows that the re-written reference (``gpcheck_r6c.json``, whose rows carry
-the report) differs from round 6f's in that report alone.
+``--on`` runs them with ``bound`` on instead, at the grid's threshold (``round6c.BOUND_H``), with the two things the
+switch adds to a row, its name among the switches on (``r6.r6c.switches.bound``) and its report
+(``r6.r6c.r6f.campaigns.<campaign>.bound``: the threshold, each GP's bound and rows, and its switches), left out of the
+row (the report kept aside): none of these runs reaches the threshold (its bounds are 1,650-2,400 rows; each GP's
+rows at the end are recorded, and a switch fails the check), so the row, the event log and the GP state must all be
+round 6f's, which shows that the re-written reference (``gpcheck_r6c.json``, whose rows carry both) differs from round
+6f's in those two alone.
 
 Everything is simulated.
 """
@@ -38,8 +39,8 @@ def one(name: str, on: bool) -> dict:
     seen = {}
     if not on:
         round6c.R6C = tuple(k for k in round6c.R6C if k not in OFF)
-    else:                                          # the switch's report left out of the row, and kept aside
-        f6 = round6c.report6f
+    else:                                          # the switch's name and report left out of the row (the report
+        f6, f6c = round6c.report6f, round6c.report6c   # kept aside)
 
         def report6f(tw, _f=f6):
             out = _f(tw)
@@ -47,7 +48,12 @@ def one(name: str, on: bool) -> dict:
                 b = v.pop("bound", None) or {}
                 seen[k] = dict(rows_all=b.get("rows_all"), rows_max=b.get("rows_max"), switched=b.get("switched"))
             return out
-        round6c.report6f = report6f
+
+        def report6c(tw, _f=f6c):
+            out = _f(tw)
+            out["switches"] = {k: v for k, v in out["switches"].items() if k != "bound"}
+            return out
+        round6c.report6f, round6c.report6c = report6f, report6c
     from twin import gpcheck6 as G
     r = G.run(name)
     if on:
