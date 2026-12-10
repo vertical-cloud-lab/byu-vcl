@@ -4,19 +4,14 @@
  "slice": "decade-8",
  "runs": {
   "r6c_conventional_external_pkgfn3_generous_s5_d3652": "no row, no checkpoint",
-  "r6c_conventional_external_bofn3_generous_s1_d3652": "row",
-  "r6c_conventional_external_bofn3_generous_s5_d3652": "row",
-  "r6c_vertical_parallel_fast_generous_s1_d3652": "row",
-  "r6c_vertical_parallel_fast_generous_s9_d3652": "row",
-  "r6c_conventional_external_fast_generous_s5_d3652": "checkpoint"
+  "r6c_conventional_external_bofn3_generous_s1_d3652": "row (an earlier wave)",
+  "r6c_conventional_external_bofn3_generous_s5_d3652": "row (an earlier wave)",
+  "r6c_vertical_parallel_fast_generous_s1_d3652": "row (an earlier wave)",
+  "r6c_vertical_parallel_fast_generous_s9_d3652": "row (an earlier wave)",
+  "r6c_conventional_external_fast_generous_s5_d3652": "row"
  },
- "checkpoints": {
-  "r6c_conventional_external_fast_generous_s5_d3652": {
-   "day": 2650.0,
-   "bytes": 23807056
-  }
- },
+ "checkpoints": {},
  "errors": [],
- "n_rows": 4,
- "n_waiting": 2
+ "n_rows": 1,
+ "n_waiting": 1
 }

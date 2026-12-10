@@ -1,7 +1,6 @@
-6 ids, 0 already done, 6 to run (0 carried on from a checkpoint)
-  decade r6c_vertical_parallel_fast_generous_s11_d3652: Al 0.792 Cu 0.753 (12243.4 s; 12277 s in)
-  decade r6c_vertical_parallel_fast_generous_s8_d3652: stopped at day 2116 and saved to out/twin6/checkpoints/r6c_vertical_parallel_fast_generous_s8_d3652.ckpt.xz (38.2 MB); the next job given this id carries it on
-  decade r6c_conventional_external_fast_generous_s4_d3652: not started (the job's time is up)
-  decade r6c_conventional_external_pkgfn3_generous_s4_d3652: stopped at day 3457 and saved to out/twin6/checkpoints/r6c_conventional_external_pkgfn3_generous_s4_d3652.ckpt.xz (213.8 MB); the next job given this id carries it on
-  decade r6c_conventional_external_bofn3_generous_s4_d3652: stopped at day 3316 and saved to out/twin6/checkpoints/r6c_conventional_external_bofn3_generous_s4_d3652.ckpt.xz (226.6 MB); the next job given this id carries it on
-  decade r6c_conventional_external_bofn3_generous_s11_d3652: stopped at day 3182 and saved to out/twin6/checkpoints/r6c_conventional_external_bofn3_generous_s11_d3652.ckpt.xz (200.7 MB); the next job given this id carries it on
+6 ids, 1 already done, 5 to run (4 carried on from a checkpoint)
+  decade r6c_conventional_external_pkgfn3_generous_s4_d3652: Al 0.841 Cu 0.742 (20158.9 s; 1454 s in)
+  decade r6c_conventional_external_bofn3_generous_s4_d3652: Al 0.854 Cu 0.715 (21368.7 s; 2660 s in)
+  decade r6c_conventional_external_bofn3_generous_s11_d3652: Al 0.842 Cu 0.751 (21982.8 s; 3103 s in)
+  decade r6c_vertical_parallel_fast_generous_s8_d3652: Al 0.829 Cu 0.754 (11291.8 s; 4885 s in)
+  decade r6c_conventional_external_fast_generous_s4_d3652: Al 0.762 Cu 0.756 (5674.9 s; 7136 s in)
