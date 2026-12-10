@@ -1,0 +1,5 @@
+4 ids, 0 already done, 4 to run (0 carried on from a checkpoint)
+  arms r6c_conventional_external_fast_generous_s8: Al 0.769 Cu 0.670 (6505.4 s; 6512 s in)
+  arms r6c_vertical_parallel_fast_generous_s8: Al 0.794 Cu 0.746 (7192.9 s; 7208 s in)
+  arms r6c_conventional_external_bofn3_generous_s8: Al 0.806 Cu 0.681 (7981.8 s; 7986 s in)
+  arms r6c_conventional_external_pkgfn3_generous_s8: Al 0.811 Cu 0.681 (8184.0 s; 8188 s in)
