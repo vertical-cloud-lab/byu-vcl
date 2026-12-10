@@ -119,7 +119,8 @@ def test_a_network_node_keeps_round_6e_s_cap_at_its_bound():
     nd.fit(X[:21], y[:21])
     nd.fit(X, y)
     assert nd.n == 20 and nd.rows == 50 and "newest half and a random half" in nd.bounded["reason"]
-    assert np.array_equal(np.sort(nd.model.train_inputs[0].numpy(), 0), np.sort(capped.model.train_inputs[0].numpy(), 0))
+    assert np.array_equal(np.sort(nd.model.train_inputs[0].numpy(), 0),
+                          np.sort(capped.model.train_inputs[0].numpy(), 0))
 
 
 def test_off_and_below_the_threshold_are_round_6f():
@@ -151,6 +152,8 @@ def test_switch_grid_and_attach():
     assert R6C.BOUND_H == R6C.SAAS_MAX_H == 0.5
     E = B6.EXPERIMENTS
     sens = E["bound_max"]
+    assert B6.BOUND_EXPERIMENTS == ("bound_max",) and B6.TIERS["bound_max"] == B6.TIERS["saas_max"]
+    assert {c["seed"] for c in sens} == set(range(B6.FLOOR)) and len(sens) == len(B6.BOUND_SENS) * B6.FLOOR
     assert {c["opts"]["bound_h"] for c in sens} == set(B6.BOUND_SENS) and R6C.BOUND_H not in B6.BOUND_SENS
     assert all(c["lab"] == "vertical" and c["policy"] == "bofn3" and c["days"] == B6.DAYS6C for c in sens)
     assert min(sum(1 for c in sens if c["opts"]["bound_h"] == h) for h in B6.BOUND_SENS) >= B6.FLOOR

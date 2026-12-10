@@ -240,6 +240,8 @@ SAAS_MAX_SENS = (0.25, 1.0)
 # sensitivity runs the automated lab's BOFN at these thresholds instead (``bound_max``, 12 seeds, five years, paired by
 # seed with tier1b_orc's BOFN at 0.5 h). The conventional lab's GPs never reach any of them (notes 18)
 BOUND_SENS = (0.25, 1.0)
+# round 6g's own experiments: like saas_max, a five-year threshold sensitivity of one policy, FLOOR seeds a threshold
+BOUND_EXPERIMENTS = ("bound_max",)
 SENS_DAYS = 730                        # round 6c's sensitivities: two years, paired with the grid's two-year readout
 EXPERIMENTS = {
     # tier 1 as it ran (finished 2026-11-29): round 6 before the Dec 4 notes (ids r6_...), two years, both stock rules
