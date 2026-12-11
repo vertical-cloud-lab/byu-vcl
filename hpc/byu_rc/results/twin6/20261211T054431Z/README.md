@@ -120,17 +120,26 @@ Each plan's status, from `orc.sh status twin`, is in [`jobs/`](jobs).
     from 09:19 to 09:43 another 5-12 GiB. So there is no plateau yet at about 100 min.
   - That is 10-16 GiB a run, against `slices/README.md`'s 4.6-6 GB at five to ten years and its measured bounded save
     of 8.2 GB.
+  - Where the README's figure comes from: round 6g's "a bounded network run holds at most about 6 GB" is
+    [`checks/r6g/timing.py`](../../../../../vertical-lab/out/twin6/checks/r6g/timing.py)'s bounded save. In
+    `timings.jsonl`, `bench_ckpt` holds 6.2-6.8 GB resident after the save, with a peak of 7.5-8.2 GB, and `bench_mem`
+    holds 1.9-3.0 GB after the decision alone. That is one policy, on round 6's day-300 checkpoint with every node's
+    data grown to 7,000 rows and bounded, measured for one decision and its save. It isn't a whole run, so anything else
+    a run builds up over its days isn't in it. The same README notes, for the SAAS plans, that "the event log and the
+    stock records grow with the days".
+  - Round 6f's unbounded model, in that README and in `twin/bench6.py`, was about 5 GB a network run at two years
+    and 25 GB at five. The runs on ORC are above even that for the two-year tiers.
   - By 09:46, three tasks had been OOM-killed at 64G, 85-115 min into their runs: `tier4_orc`'s jobs 14 (09:25, its
     largest) and 10 (09:45), and `tier2_orc`'s job 6 (09:33). Each goes back in at 128G at its plan's next cron minute.
-  - The two-year tiers (`tier2-5_orc`, runs to day 730) free a run's memory when it ends. The five- and ten-year plans
-    (`tier1b_orc`, `decade` ×2, `bound_max`) keep theirs growing. At about 0.06-0.12 GiB a minute a run, they would pass
-    128G and 192G a few hours into a task, before their first save at `HOURS`. If so, each such task loses its work
-    and goes back in every hour.
+  - The two-year tiers' runs (`tier2-5_orc`) stop at day 730, which caps their memory. The five- and ten-year runs
+    (`tier1b_orc`, `decade` ×2, `bound_max`) carry on for many tasks, so within a task theirs keeps growing. At about
+    0.06-0.12 GiB a minute a run, they would pass 128G and 192G a few hours into a task, before their first save at
+    `HOURS`. If so, each such task loses its work and goes back in every hour.
 - **Second raise, 09:03, for the resubmits.** The cron lines now ask for 128G (`tier1b_orc`, `tier2-5_orc`) and 192G
   (`decade` ×2, `bound_max`). Running tasks keep 64G and 96G, so the ones that OOM come back with the new values.
-- **Whether that holds through a whole task is not known.** It should for the two-year tiers. For the five- and
-  ten-year plans, it holds only if their memory levels off. The cron lines go on resubmitting until someone decides,
-  and the choice is Sterling's:
+- **Whether that holds through a whole task is not known.** It may for the two-year tiers, whose runs stop at day 730.
+  For the five- and ten-year plans, it holds only if their memory levels off. The cron lines go on resubmitting until
+  someone decides, and the choice is Sterling's:
   - bound the twin's memory;
   - run fewer runs at once in a task (`CPUS=1` or `2`, so a run has more of the task's memory);
   - ask for far more memory a task;
