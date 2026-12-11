@@ -137,8 +137,8 @@ def _supply(v):
 # 6d's rule stays as ``cons_rule=cap``, run ids ending ``_cons_rule-cap``, for pilots only), adds ``nocons`` to tier 2
 # (the grid with the consumables allowed to run out, paired by seed) and a fifth switch, ``cold``: the lab learns from
 # cold melts (``no-cold`` turns it off).
-R6C_KEYS = ("used", "hetero", "stock", "consum", "cold", "uncap", "think")  # twin.round6c.R6C (a test holds them
-#                                                                                        equal)
+# twin.round6c.R6C (a test holds them equal)
+R6C_KEYS = ("used", "hetero", "stock", "consum", "cold", "uncap", "think", "bound")
 DAYS6C = 1826                          # the grid's horizon from round 6c: five years (Sterling, PR 427, 2026-12-05)
 DECADE = 3652                          # the decade run's
 ARMS6C = (("vertical", "parallel", "generous"), ("conventional", "external", "generous"))
@@ -236,6 +236,12 @@ SAAS_EXPERIMENTS = ("saas", "saas_max", "saas_bofn", "decade_saas")
 # grid; its sensitivity runs the automated lab's SAASBO at these thresholds instead (the conventional lab's SAAS GP
 # never gets slow enough to switch at any of them: notes 17.4)
 SAAS_MAX_SENS = (0.25, 1.0)
+# round 6g (Sterling, issue 557, 2026-12-09): every default GP bounded past round6c.BOUND_H (0.5 h) a suggestion; its
+# sensitivity runs the automated lab's BOFN at these thresholds instead (``bound_max``, 12 seeds, five years, paired by
+# seed with tier1b_orc's BOFN at 0.5 h). The conventional lab's GPs never reach any of them (notes 18)
+BOUND_SENS = (0.25, 1.0)
+# round 6g's own experiments: like saas_max, a five-year threshold sensitivity of one policy, FLOOR seeds a threshold
+BOUND_EXPERIMENTS = ("bound_max",)
 SENS_DAYS = 730                        # round 6c's sensitivities: two years, paired with the grid's two-year readout
 EXPERIMENTS = {
     # tier 1 as it ran (finished 2026-11-29): round 6 before the Dec 4 notes (ids r6_...), two years, both stock rules
@@ -258,6 +264,9 @@ EXPERIMENTS = {
     # five-year runs (round 6c's runs are prefix-identical)
     "saas": _arms6c(_S, policies=SAAS_POLICIES),
     "saas_max": [c for h in SAAS_MAX_SENS for c in _arms6c(_DS, _V6, ("saasbo",), saas_max_h=h)],
+    # round 6g: the bound's threshold sensitivity, the automated lab's BOFN with every GP's switch to a subset of its
+    # rows at 0.25 h and 1 h a suggestion instead of the grid's 0.5 h (ids ending _bound_h-0.25 and _bound_h-1.0)
+    "bound_max": [c for h in BOUND_SENS for c in _arms6c(_DS, _V6, ("bofn3",), bound_h=h)],
     # BOFN-SAAS in the conventional lab only (round 6f): in the automated lab its nodes' NUTS chains, one an output at
     # every decision that brings rows, until each passes SAAS_MAX_H, put one run at about 1,250 CPU-hours by two years
     # and 1,900 by five (notes 17.5, ``think6_cost``), which no plan can carry; the conventional lab's about 105
@@ -300,7 +309,7 @@ EXPERIMENTS = {
 # the order of work: the comparison first, then what it rests on, then the sensitivities, then the decade run
 TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "nostock": 2, "nocons": 2, "noused": 3, "crucibles_late": 3,
          "atom": 4, "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7,
-         "decade_bofn3": 7, "saas": 8, "saas_max": 8, "saas_bofn": 9, "decade_saas": 9}
+         "decade_bofn3": 7, "saas": 8, "saas_max": 8, "saas_bofn": 9, "decade_saas": 9, "bound_max": 8}
 
 
 def run_id(cfg):
@@ -870,9 +879,13 @@ def timings(groups=None, k=None, dec4f=None, saas=None, r6f=None) -> dict:
 
 def r6f_costs() -> dict:
     """Seconds of each GP arm's group with round 6f's switches on (``seconds_2y``, ``seconds``, ``seconds_high``,
-    ``how``), as round 6f's cost model gives them (out/twin6/checks/r6f/cost6f.json, ``groups``)."""
-    p = CHECKS / "r6f" / "cost6f.json"
-    return (json.loads(p.read_text()).get("groups") or {}) if p.exists() else {}
+    ``how``), as round 6f's cost model gives them (out/twin6/checks/r6f/cost6f.json, ``groups``); from round 6g, with
+    every GP bounded (``bound``), as round 6g's gives them (out/twin6/checks/r6g/cost6g.json) where it has them."""
+    out = {}
+    for p in (CHECKS / "r6f" / "cost6f.json", CHECKS / "r6g" / "cost6g.json"):
+        if p.exists():
+            out.update(json.loads(p.read_text()).get("groups") or {})
+    return out
 
 
 def saas_costs() -> dict:

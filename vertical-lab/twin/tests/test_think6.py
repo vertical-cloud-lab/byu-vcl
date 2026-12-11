@@ -91,7 +91,7 @@ def test_saas_switch_records_when_and_why():
 
 
 def test_switches_and_grid():
-    assert R6C.R6C[-2:] == ("uncap", "think") and B6.R6C_KEYS == R6C.R6C
+    assert R6C.R6C[5:7] == ("uncap", "think") and B6.R6C_KEYS == R6C.R6C   # round 6g's "bound" follows them
     assert 0 < R6C.SAAS_MAX_H < 24
     saas = B6.EXPERIMENTS["saas"]
     assert len(saas) == 64 and {c["seed"] for c in saas} == set(range(16))

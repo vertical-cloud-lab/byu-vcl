@@ -1,0 +1,267 @@
+{
+ "what": "twin/gpcheck6.py: round 6g's short runs (Sterling's answers on and every node bounded at R6G_M rows, twin/round6c.py) under TWIN_PIN=portable; sha256 of each run's row, event log and GP state (and the kernel probe, which matched tier 1's reference)",
+ "pin": "portable",
+ "env": {
+  "python": "3.14.4",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "avx512": true,
+  "pin": "portable",
+  "pin_late": false,
+  "hash_pinned": true,
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cpu",
+  "botorch": "0.18.1",
+  "gpytorch": "1.15.2",
+  "linear_operator": "0.6.1",
+  "blas": [
+   {
+    "api": "openblas",
+    "version": "0.3.31.dev",
+    "arch": "Haswell",
+    "threads": 1
+   },
+   {
+    "api": "openmp",
+    "version": null,
+    "arch": null,
+    "threads": 1
+   },
+   {
+    "api": "openblas",
+    "version": "0.3.34.237.2",
+    "arch": "Haswell",
+    "threads": 1
+   }
+  ],
+  "torch_cpu": "AVX2",
+  "torch_threads": 1,
+  "cpu_vendor": "AuthenticAMD",
+  "glibc": "glibc-2.43",
+  "numpy_simd": {
+   "baseline": [
+    "X86_V2"
+   ],
+   "enabled": [
+    "X86_V3"
+   ],
+   "off": [
+    "X86_V4",
+    "AVX512_ICL",
+    "AVX512_SPR"
+   ]
+  },
+  "pin_env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "COMPATIBLE",
+   "MKL_DYNAMIC": "FALSE",
+   "MKL_ENABLE_INSTRUCTIONS": "AVX2",
+   "MKL_NUM_THREADS": "1",
+   "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR",
+   "NPY_ENABLE_CPU_FEATURES": null,
+   "OMP_DYNAMIC": "FALSE",
+   "OMP_NUM_THREADS": "1",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OPENBLAS_CORETYPE": "Haswell",
+   "OPENBLAS_L2_SIZE": "256",
+   "OPENBLAS_NUM_THREADS": "1",
+   "PYTHONHASHSEED": "0"
+  },
+  "mkl": {
+   "version": "oneMKL 2024.0 Update 2 Product build 20240605",
+   "branch": "Intel(R) Architecture processors",
+   "cnr": "COMPATIBLE",
+   "threads": 1
+  }
+ },
+ "problems": [],
+ "code": {
+  "commit": "0050f845f6737bae512ad4e79e17a4b433d5e93e",
+  "twin_tree": "f2c824c25f81dbd34d886b5c0915a11037694bb2",
+  "twin_dirty": false
+ },
+ "probe": {
+  "gp_fit": "69d9348c8ce9c6d47332e50cde0d1cf5631c1127e8654c18439e4dace2ae2985",
+  "numpy_blas": "e4f7b9afd421d4c5c42b61287a8ed93ee521b9db5dc7ff8d752d5ffe866a0e40",
+  "numpy_math": "77f46d64266b12cd59842695e3258a9ce4bc230504d548dff5154b6dfe2fd77f",
+  "numpy_reduce": "007eb7cd461c79d11f67c2c6ccbb1ede6ff3f97f6f31f9ce79560561f1e46d84",
+  "scipy": "81db52e4e22b43851363bc252e31be8bac0301e615d9e74a0f8086f0c4624871",
+  "torch_blas": "8f887b2e2a4771e4bf0535a238f780a511121aec3903e117df6cc9a130e69bac",
+  "torch_math": "ddb6e49ff850454dbb64ca3ce8fe0b0bb245fdbefe0468c0c050f32983f91378"
+ },
+ "probe_seconds": 10.0,
+ "errors": {},
+ "runs": {},
+ "runs_r6g": {
+  "automated_bofn3_r6g": {
+   "run_id": "r6c_vertical_parallel_bofn3_generous_s0_hpc4_bound_m-8",
+   "days": 270,
+   "engine": "twin.bench6",
+   "bounded": {
+    "flaime_al": [
+     {
+      "node": "atomize[0]",
+      "n": 9,
+      "m": 8,
+      "day": 82.0,
+      "fits": 7,
+      "rebuilds": 97
+     },
+     {
+      "node": "print[0]",
+      "n": 9,
+      "m": 8,
+      "day": 79.542,
+      "fits": 9,
+      "rebuilds": 50
+     },
+     {
+      "node": "print[1]",
+      "n": 9,
+      "m": 8,
+      "day": 79.542,
+      "fits": 9,
+      "rebuilds": 50
+     },
+     {
+      "node": "section[0]",
+      "n": 9,
+      "m": 8,
+      "day": 253.75,
+      "fits": 1,
+      "rebuilds": 3
+     },
+     {
+      "node": "section[1]",
+      "n": 9,
+      "m": 8,
+      "day": 253.75,
+      "fits": 1,
+      "rebuilds": 3
+     },
+     {
+      "node": "pip[0]",
+      "n": 9,
+      "m": 8,
+      "day": 253.833,
+      "fits": 1,
+      "rebuilds": 3
+     },
+     {
+      "node": "pip[1]",
+      "n": 9,
+      "m": 8,
+      "day": 253.833,
+      "fits": 1,
+      "rebuilds": 3
+     },
+     {
+      "node": "pip[2]",
+      "n": 9,
+      "m": 8,
+      "day": 253.833,
+      "fits": 1,
+      "rebuilds": 3
+     },
+     {
+      "node": "test[0]",
+      "n": 9,
+      "m": 8,
+      "day": 255.417,
+      "fits": 1,
+      "rebuilds": 3
+     },
+     {
+      "node": "test[1]",
+      "n": 9,
+      "m": 8,
+      "day": 255.417,
+      "fits": 1,
+      "rebuilds": 3
+     }
+    ],
+    "onr_cu": []
+   },
+   "bound_rows": {
+    "flaime_al": {
+     "atomize[0]": 114,
+     "print[0]": 531,
+     "print[1]": 531,
+     "section[0]": 12,
+     "section[1]": 12,
+     "pip[0]": 12,
+     "pip[1]": 12,
+     "pip[2]": 12,
+     "test[0]": 12,
+     "test[1]": 12
+    },
+    "onr_cu": {
+     "atomize[0]": 3,
+     "imm_cond[0]": 8
+    }
+   },
+   "row": "733085bf4a22465672419086d95c42be0c40fc9378d5455050c67b47bc94f6aa",
+   "log": "93ad444a17f16e489dc5027d09f3e5b7f2385a62be85e21a278c09f5f6c5d814",
+   "gp": "814cbedc36352666dc4df39631a5fccd1687f9e0a0ca5b26fb0df133083fdb10",
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 2
+   },
+   "gp_fits": 45,
+   "n_bookings": 4030,
+   "n_results": 390,
+   "torch_rng_used": false,
+   "seconds": 95.4
+  },
+  "automated_gpbo_r6g": {
+   "run_id": "r6c_vertical_parallel_gpbo_generous_s0_hpc4_bound_m-8",
+   "days": 450,
+   "engine": "twin.bench6",
+   "bounded": {
+    "flaime_al": [
+     {
+      "node": "utility",
+      "n": 9,
+      "m": 8,
+      "day": 186.417,
+      "fits": 11,
+      "rebuilds": 378
+     }
+    ],
+    "onr_cu": [
+     {
+      "node": "utility",
+      "n": 9,
+      "m": 8,
+      "day": 368.708,
+      "fits": 5,
+      "rebuilds": 46
+     }
+    ]
+   },
+   "bound_rows": {
+    "flaime_al": {
+     "utility": 411
+    },
+    "onr_cu": {
+     "utility": 60
+    }
+   },
+   "row": "099dcc3c0ef8542862ecdad0e1afe80aa1e4ccea51054548f9f98d2b192f7f7d",
+   "log": "fd6eb42703649fa91ba5ad961a98c760c3e85fab9ba1c3620c89b308a97d1ba9",
+   "gp": "b408c1fcaec132a8179da05ad8c2f5276351e4ea5744477bc0bac2b7db54bc59",
+   "gp_nodes_fitted": {
+    "flaime_al": 1,
+    "onr_cu": 1
+   },
+   "gp_fits": 20,
+   "n_bookings": 24004,
+   "n_results": 2769,
+   "torch_rng_used": false,
+   "seconds": 114.7
+  }
+ },
+ "engine": "twin.bench6",
+ "late": {},
+ "seconds": 223.2
+}
