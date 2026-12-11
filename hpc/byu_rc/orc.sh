@@ -476,8 +476,9 @@ submit_twin() {  # PLAN [BRANCH]
     hours="${HOURS:-$(hours_for "$TIME")}"
     cd "$WORK"
     echo "$name: submitting jobs $todo (TIME=$TIME, --hours $hours, CPUS=$CPUS, MEM=$MEM, QOS=${QOS:-default}${CONSTRAINT:+, CONSTRAINT=$CONSTRAINT}${sif:+, image $(basename "$sif")})"
+    # EXCLUDE too: e.g. a node whose /tmp is broken (m12-2-25 on 2026-12-11); its default, the A100 nodes, is harmless here
     sbatch --job-name="twin6-$name" --array="$todo${THROTTLE:+%$THROTTLE}" --time="$TIME" --cpus-per-task="$CPUS" \
-        --mem="$MEM" ${QOS:+--qos="$QOS"} ${CONSTRAINT:+--constraint="$CONSTRAINT"} \
+        --mem="$MEM" ${QOS:+--qos="$QOS"} ${CONSTRAINT:+--constraint="$CONSTRAINT"} ${EXCLUDE:+--exclude="$EXCLUDE"} \
         --export="ALL,PLAN_FILE=$d/$file,PLAN_NAME=$name,TWIN_DIR=$d,TWIN_HOURS=$hours,TWIN_ENV=$TWIN_ENV,TWIN_SIF=$sif,ORC_HERE=$HERE" \
         "$HERE/twin_slices.sbatch"
 }

@@ -70,7 +70,8 @@ python -c 'import sys; v = "%d.%d.%d" % sys.version_info[:3]; print("python", v)
 cd "$TWIN_DIR/jobs/job-$JOB/vertical-lab"
 python ci/twin_slices.py check-tree "$PLAN_FILE"
 mkdir -p "$OUTD"
-TMPD="$(mktemp -d)"
+# in the plan's directory if this node's /tmp refuses it (m12-2-25 on 2026-12-11: "mktemp: ... Permission denied")
+TMPD="$(mktemp -d 2>/dev/null || mktemp -d "$TWIN_DIR/.tmp.XXXXXX")"
 stage() {
     local st="$TWIN_DIR/stage/rows-$PLAN_NAME-$JOB"
     rm -rf "$st.tmp"

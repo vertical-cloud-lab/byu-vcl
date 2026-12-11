@@ -462,7 +462,7 @@ Environment variables for `orc.sh`, e.g. `QOS=standby TIME=04:00:00 bash orc.sh 
 | `CPUS`, `MEM` | 1, 1G / 4, 16G | `4`, `16G` | 16, 64G | per task (`--mem` is required on ORC) |
 | `GPUS` | `l40s:1` | | `l40s:1` | `orc.sh status` lists the type names |
 | `CONSTRAINT` | | | | `--constraint`, e.g. one CPU family for a whole plan |
-| `EXCLUDE` | A100 nodes | | A100 nodes | GPU jobs skip `cs-1-2,dw-1-5,dw-2-4`, whose jobs also see an eighth GPU outside Slurm (matsci-opt-benchmarks found two tasks on one); `EXCLUDE=` allows them |
+| `EXCLUDE` | A100 nodes | A100 nodes | A100 nodes | GPU jobs skip `cs-1-2,dw-1-5,dw-2-4`, whose jobs also see an eighth GPU outside Slurm (matsci-opt-benchmarks found two tasks on one); `EXCLUDE=` allows them. Twin tasks pass it too, to keep off a broken node (`m12-2-25`'s `/tmp` refused `mktemp` on 2026-12-11; a twin task falls back to the plan's directory) |
 | `THROTTLE` | | | | most tasks of an array running at once |
 | `REPO`, `VCL_HPC_DIR` | | | | `~/byu-vcl`, `~/vcl_hpc` |
 | `GPU_ENV`, `TWIN_ENV`, `BLENDER_VERSION`, `TORCH_INDEX` | | | | `vcl-gpu`, `twin6`, `5.2.5`, the CUDA 12.6 index |
