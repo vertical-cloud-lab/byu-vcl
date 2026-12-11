@@ -18,6 +18,12 @@
 # runs left, and sets PLAN_FILE, PLAN_NAME, TWIN_DIR, TWIN_HOURS, TWIN_ENV and ORC_HERE. Its TIME, CPUS, MEM, QOS and
 # CONSTRAINT override the lines below. --requeue is safe here: a requeued task starts again from step 1, on whatever
 # node it lands, and loses only what its runs did since their last save.
+#
+# TWIN_SIF (an Apptainer image, made by orc.sh setup twin-sif) runs every Python step inside that image, with the same
+# conda environment from the shared home. ORC's own glibc (RHEL 9, 2.34) gives numpy different last bits in exp2,
+# cbrt, hypot, arcsinh and arctanh than the GitHub runners' (Ubuntu 26.04's amd64v3 build of glibc 2.43), so the GP
+# check refuses every node natively (issue 557, 2026-12-11). The image is ubuntu:26.04 with the runners' own libc6
+# and git packages, and in it the GP check matches. README.md, section 2, "The image".
 
 #SBATCH --job-name=twin6
 #SBATCH --time=24:00:00
@@ -43,6 +49,22 @@ eval "$(conda shell.bash hook)"
 conda activate "${TWIN_ENV:-twin6}"
 # Round 6's pin, as in twin-slices.yml (bench6 and gpcheck6 set it themselves if unset, and refuse any other)
 export TWIN_PIN=portable PYTHONHASHSEED=0
+if [ -n "${TWIN_SIF:-}" ]; then
+    [ -f "$TWIN_SIF" ] || { echo "no image $TWIN_SIF: bash orc.sh setup twin-sif"; exit 2; }
+    module load "${APPTAINER_MODULE:-apptainer/1.4.5-hehrqcp}"
+    TWIN_PY="$(command -v python)"
+    # --cleanenv: nothing from RHEL's environment (LD_LIBRARY_PATH above all) reaches the image. What the twin reads
+    # is passed on by name: every TWIN* variable (the pin, TWIN_WORKERS, ...), PYTHONHASHSEED and XLA_FLAGS
+    # (the image sees $HOME, so the environment and the worktrees, and /tmp; a job TMPDIR elsewhere is bound too)
+    python() {
+        local pass="" v bind=()
+        for v in $(compgen -e | grep -E '^(TWIN[A-Z0-9_]*|PYTHONHASHSEED|XLA_FLAGS)$'); do pass="$pass${pass:+,}$v=${!v}"; done
+        case ",$pass," in *,TWIN_WORKERS=*) ;; *) [ -z "${TWIN_WORKERS:-}" ] || pass="$pass,TWIN_WORKERS=$TWIN_WORKERS" ;; esac
+        case "${TMPDIR:-/tmp}" in /tmp | /tmp/*) ;; *) bind=(--bind "$TMPDIR") ;; esac
+        apptainer exec --cleanenv "${bind[@]}" --env "$pass" "$TWIN_SIF" "$TWIN_PY" "$@"
+    }
+    echo "image: $(basename "$TWIN_SIF"), $(apptainer exec "$TWIN_SIF" ldd --version | head -n 1), $(apptainer exec "$TWIN_SIF" git --version)"
+fi
 python -c 'import sys; v = "%d.%d.%d" % sys.version_info[:3]; print("python", v); sys.exit(v != "3.14.4")'
 
 cd "$TWIN_DIR/jobs/job-$JOB/vertical-lab"

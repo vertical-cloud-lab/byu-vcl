@@ -6,6 +6,8 @@
 #
 #   bash orc.sh setup smoke|twin [BRANCH]                environments and downloads, on a login node (compute
 #                                                        nodes have no internet)
+#   bash orc.sh setup twin-sif                           the Apptainer image twin tasks run in when TWIN_SIF is set:
+#                                                        ubuntu:26.04 with the GitHub runners' own glibc and git
 #   bash orc.sh setup lpbf REF [CURL_CONFIG]             PR 488's lpbf-videos/unreal at REF and its eleven bundles;
 #                                                        with CURL_CONFIG (a mode-600 curl config holding Epic's
 #                                                        link, never the link itself), the engine download and the
@@ -39,8 +41,8 @@
 # submit is safe to repeat and is how preempted tasks get rerun: a task that was cancelled rather than requeued,
 # hit its time limit or failed still has runs to do and is no longer queued, so it goes back in. Settings come
 # from the environment: QOS, TIME, MEM, CPUS, GPUS, CONSTRAINT, EXCLUDE, THROTTLE, HOURS, plus REPO (default
-# ~/byu-vcl), VCL_HPC_DIR (default ~/vcl_hpc), GPU_ENV, TWIN_ENV, BLENDER_VERSION, VCL_GROUP and UE_KEEP. README.md
-# lists them.
+# ~/byu-vcl), VCL_HPC_DIR (default ~/vcl_hpc), GPU_ENV, TWIN_ENV, TWIN_SIF, APPTAINER_MODULE, BLENDER_VERSION,
+# VCL_GROUP and UE_KEEP. README.md lists them.
 
 set -eo pipefail
 
@@ -51,6 +53,14 @@ export REPO="${REPO:-$HOME/byu-vcl}"
 export WORK="${VCL_HPC_DIR:-$HOME/vcl_hpc}"
 export GPU_ENV="${GPU_ENV:-vcl-gpu}"
 export TWIN_ENV="${TWIN_ENV:-twin6}"
+export APPTAINER_MODULE="${APPTAINER_MODULE:-apptainer/1.4.5-hehrqcp}"
+# setup twin-sif: the image's base, by digest (Docker Hub's ubuntu:26.04 for amd64 on 2026-12-11), and two packages
+# of the GitHub runners' Ubuntu 26.04, their amd64v3 builds, from Launchpad, checked against the sha256 in Ubuntu's
+# index: libc6 (glibc 2.43 built for x86-64-v3, whose libm the GP check's references were made with) and git
+# (bench6 records the commit and twin tree in every row, and check-tree compares the tree)
+TWIN_SIF_BASE="docker://ubuntu@sha256:59ece4bf6b7ecc5850550e13c2703fd252715fa4b0108bddb402651f68274c4c"
+TWIN_SIF_DEBS="libc6_2.43-2ubuntu2.7_amd64v3.deb b6b335d6b9aedb0df54b717ce05fafda6908d4d4b8beeebd11a586a05eb58972
+               git_2.53.0-1ubuntu1.1_amd64v3.deb 979dbbc796e153b3f679691209b637139ccebaf68c4fe416f68651f97f3f6d33"
 BLENDER_VERSION="${BLENDER_VERSION:-5.2.5}"
 export BLENDER="${BLENDER:-$WORK/apps/blender-$BLENDER_VERSION-linux-x64/blender}"
 TWIN_BRANCH="claude/twin-round6"
@@ -171,6 +181,32 @@ setup_twin() {  # the pinned environment of twin-slices.yml: Python 3.14.4, torc
     # gpcheck6 compares these versions with the reference's, Python's included (twin-slices.yml checks 3.14.4)
     python -c 'import sys, numpy, scipy, torch, botorch, gpytorch; print("python", "%d.%d.%d" % sys.version_info[:3], "numpy", numpy.__version__, "scipy", scipy.__version__, "torch", torch.__version__, "botorch", botorch.__version__, "gpytorch", gpytorch.__version__); sys.exit(sys.version_info[:3] != (3, 14, 4))'
     rm -f "$req"
+}
+
+setup_twin_sif() {  # the image of twin_slices.sbatch's TWIN_SIF; README.md, section 2, "The image"
+    local out="${TWIN_SIF:-$WORK/apps/twin6-ubuntu26.04-amd64v3.sif}" tmp f sum
+    if [ -f "$out" ]; then
+        echo "image ${out/#"$HOME"/\~} exists; remove it to rebuild"
+    else
+        mkdir -p "$WORK/apps"
+        module load "$APPTAINER_MODULE"
+        tmp="$(mktemp -d "$WORK/apps/.sif.XXXXXX")"
+        while read -r f sum; do
+            curl -fsSL -o "$tmp/$f" "https://launchpad.net/ubuntu/+archive/primary/+files/$f"
+            echo "$sum  $tmp/$f" | sha256sum -c --quiet - || die "$f: sha256 differs from Ubuntu's index"
+        done <<< "$TWIN_SIF_DEBS"
+        apptainer -q pull "$tmp/base.sif" "$TWIN_SIF_BASE"
+        apptainer -q build --sandbox "$tmp/root" "$tmp/base.sif"
+        # unpacked by the base image's own dpkg-deb, over the sandbox (not from inside it: libc6 replaces its libc)
+        for f in "$tmp"/*.deb; do apptainer exec "$tmp/base.sif" dpkg-deb -x "$f" "$tmp/root"; done
+        apptainer -q build "$tmp/out.sif" "$tmp/root"
+        mv "$tmp/out.sif" "$out"
+        rm -rf "$tmp"
+    fi
+    module load "$APPTAINER_MODULE"
+    apptainer exec "$out" bash -c 'ldd --version | head -n 1; git --version' | sed 's/^/image: /'
+    echo "sha256 $(sha256sum "$out" | cut -c1-64)  ${out/#"$HOME"/\~}"
+    echo "use it: TWIN_SIF=${out/#"$HOME"/\~} bash orc.sh submit twin <plan> (the plan keeps it for later submits)"
 }
 
 # Every lpbf step sets LPBF_WORK first: without it, PR 488's box/common.sh falls back to $HOME and puts its
@@ -417,6 +453,14 @@ submit_twin() {  # PLAN [BRANCH]
     fi
     d="$WORK/twin6/$name"
     commit="$(cat "$d/commit")"
+    # The image (TWIN_SIF), like the commit, stays with the plan: set at any submit, it is kept for the later ones
+    local sif="${TWIN_SIF:-}"
+    if [ -n "$sif" ]; then
+        [ -f "$sif" ] || die "no image $sif: bash orc.sh setup twin-sif"
+        echo "$sif" > "$d/sif"
+    elif [ -f "$d/sif" ]; then
+        sif="$(cat "$d/sif")"
+    fi
     # One worktree a job, made here on the login node: a compute node can't fetch the files a checkout needs.
     for k in $(python3 "$HERE/twin_orc.py" jobs "$d/$file"); do
         [ -d "$d/jobs/job-$k" ] || git -C "$REPO" worktree add -q --detach "$d/jobs/job-$k" "$commit"
@@ -431,10 +475,10 @@ submit_twin() {  # PLAN [BRANCH]
     fi
     hours="${HOURS:-$(hours_for "$TIME")}"
     cd "$WORK"
-    echo "$name: submitting jobs $todo (TIME=$TIME, --hours $hours, CPUS=$CPUS, MEM=$MEM, QOS=${QOS:-default}${CONSTRAINT:+, CONSTRAINT=$CONSTRAINT})"
+    echo "$name: submitting jobs $todo (TIME=$TIME, --hours $hours, CPUS=$CPUS, MEM=$MEM, QOS=${QOS:-default}${CONSTRAINT:+, CONSTRAINT=$CONSTRAINT}${sif:+, image $(basename "$sif")})"
     sbatch --job-name="twin6-$name" --array="$todo${THROTTLE:+%$THROTTLE}" --time="$TIME" --cpus-per-task="$CPUS" \
         --mem="$MEM" ${QOS:+--qos="$QOS"} ${CONSTRAINT:+--constraint="$CONSTRAINT"} \
-        --export="ALL,PLAN_FILE=$d/$file,PLAN_NAME=$name,TWIN_DIR=$d,TWIN_HOURS=$hours,TWIN_ENV=$TWIN_ENV,ORC_HERE=$HERE" \
+        --export="ALL,PLAN_FILE=$d/$file,PLAN_NAME=$name,TWIN_DIR=$d,TWIN_HOURS=$hours,TWIN_ENV=$TWIN_ENV,TWIN_SIF=$sif,ORC_HERE=$HERE" \
         "$HERE/twin_slices.sbatch"
 }
 
@@ -740,8 +784,9 @@ setup)
     case "$WHAT" in
     smoke | "") setup_smoke ;;
     twin) setup_twin "${3:-}" ;;
+    twin-sif) setup_twin_sif ;;
     lpbf) setup_lpbf "${3:-}" "${4:-}" ;;
-    *) die "usage: bash orc.sh setup smoke|twin [BRANCH]|lpbf REF [CURL_CONFIG]" ;;
+    *) die "usage: bash orc.sh setup smoke|twin [BRANCH]|twin-sif|lpbf REF [CURL_CONFIG]" ;;
     esac
     ;;
 handoff) handoff "${2:-}" "${3:-}" ;;
