@@ -52,7 +52,99 @@ in 499-503 s ([`gpcheck/gpcheck_image_decade_pkgfn3_job1.json`](gpcheck/gpcheck_
 
 ## 2. The eleven plans
 
-In progress: the job table and cron lines go here when all eleven plans are submitted.
+All eleven plans run at full width (no `THROTTLE`), with `CONSTRAINT=zen3`. They are fixed at round 6g's `dbcb303`
+(twin tree `8a547b5`) and run in the image (`TWIN_SIF`). `orc.sh` comes from a pinned worktree of #559
+(`~/vcl_hpc/orc-sif`, at `0ca68fe` since 07:53).
+
+- Five plans were first submitted natively between 05:44 and 06:01, and failed their GP checks. They were only resubmitted:
+  `decade_pkgfn3`, `decade_bofn3`, `saas_max`, `tier1b_orc` and `bound_max`.
+- Six were first submitted in the image, at about 47 s a worktree: `saas_orc`, `tier2_orc`, `saas_bofn`, `tier4_orc`,
+  `tier5_orc` and `tier3_orc`.
+
+The scripts are [`scripts/r6g_submit_sif.sh`](scripts/r6g_submit_sif.sh) and
+[`scripts/r6g_resubmit_mem.sh`](scripts/r6g_resubmit_mem.sh), and their logs are in [`logs/`](logs). The queue at
+08:04 UTC ([`jobs/squeue.txt`](jobs/squeue.txt)):
+
+| Plan | Array jobs | Plan jobs | `MEM` | `HOURS` | Running | Pending | GP check in the image |
+|---|---|---|---|---|---|---|---|
+| `decade_pkgfn3` | 16276295 | 1-3 (3) | 96G | 21 | 3 | 0 | 3 matched |
+| `decade_bofn3` | 16276298 | 1-3 (3) | 96G | 21 | 3 | 0 | 3 matched |
+| `saas_max` | 16274917 | 1-4 (4) | 16G | 21 | 4 | 0 | 4 matched |
+| `tier1b_orc` | 16276301 | 1-8 (8) | 64G | 21 | 8 | 0 | 8 matched |
+| `bound_max` | 16276319 | 1-6 (6) | 96G | 20 | 6 | 0 | 6 matched |
+| `saas_orc` | 16275026 | 1-6 (6) | 16G | 22 | 6 | 0 | 6 matched |
+| `tier2_orc` | 16276352, 16276516 | 1-21 (21) | 64G | 22 | 21 | 0 | 21 matched (and 6 earlier tasks failed on `m12-2-25` before it) |
+| `saas_bofn` | 16275466 | 1-3 (3) | 16G | 22 | 3 | 0 | 3 matched |
+| `tier4_orc` | 16276373 | 1-16 (16) | 64G | 22 | 16 | 0 | 16 matched |
+| `tier5_orc` | 16276391, 16276523 | 1-8 (8) | 64G | 22 | 8 | 0 | 8 matched (and 6 earlier tasks failed on `m12-2-25` before it) |
+| `tier3_orc` | 16276400 | 1-16 (16) | 64G | 22 | 16 | 0 | 16 matched |
+| **All 11** | | **94** | | | **94** | **0** | **94 matched, 0 refused** |
+
+Each plan's status, from `orc.sh status twin`, is in [`jobs/`](jobs).
+
+**`MEM`: the README's values were too small for the network plans, so they were raised.**
+
+- Within their first hour, every network task neared its limit:
+  - `decade_bofn3` 28.5-31.6 GiB of 32;
+  - `tier1b_orc` 22.5-23.4 of 24;
+  - `tier2_orc` 19.1 GiB on average and up to 23.7 of 24, at 48 min;
+  - `bound_max` 27.3-33.0 of 48.
+- Eight tasks were OOM-killed at their limits: six of `tier1b_orc` (`MaxRSS` 24.0 GiB) and two of `decade_pkgfn3` (32.0
+  GiB), 35-60 min into their runs, before any save.
+- The memory is real heap:
+  - A running `tier1b_orc` task's cgroup held 23.2 GiB of anonymous memory, 40 MiB of file cache and 36 KiB of shmem.
+  - Its four single-threaded run processes held 8.4, 6.7, 4.7 and 3.8 GiB (2.4 a few minutes later).
+  - Transparent huge pages are `madvise` on the nodes, as on the runners, and only 6-8 MiB of each run was in them.
+- That is 6-8 GiB a run on average in the first hour, and up to 8.4 in one process. `slices/README.md`'s model is 4.6 GB at five years and 6 GB
+  at ten, plus a quarter, and its own timing study measured a bounded save at 8.2 GB.
+- So, at 07:50, the eight network arrays were cancelled. They had no checkpoints yet, so each lost at most its first
+  hour. They were resubmitted with more memory:
+  - 64G for `tier1b_orc` and `tier2-5_orc`, which had 24G;
+  - 96G for `decade_pkgfn3`, `decade_bofn3` and `bound_max`, which had 32G and 48G.
+- The SAAS plans use 5-7 GiB of their 16G and keep it.
+- That is about twice what the tasks reached in their first hour. Whether it holds through a whole task, with the
+  event logs and stock records still growing, is not yet known. The next check is due about an hour into the resubmitted runs, at about 09:00 UTC.
+- If `sacct -X -j <array> -o JobID%14,State%14,MaxRSS` shows `OUT_OF_MEMORY` again, raise `MEM` in that plan's cron
+  line (`~/vcl_hpc/r6g_cron_lines_sif.txt`, then `bash ~/vcl_hpc/r6g_cron_set_sif.sh`).
+- Whether the image itself changes memory use is untested: natively, no task got past the GP check.
+
+**A broken node.** `m12-2-25`'s `/tmp` refused `mktemp` ("Permission denied"). Twelve tasks of `tier2_orc` and
+`tier5_orc` landed there and failed in 30 s, before the GP check. #559 (`0ca68fe`) now does two things:
+
+- `submit twin` passes `EXCLUDE`.
+- A task makes its temporary directory in the plan's directory when `/tmp` refuses it.
+
+Every cron line carries `EXCLUDE=m12-2-25`, and the twelve tasks were resubmitted elsewhere (arrays 16276516 and
+16276523).
+
+**Cron lines.** These are on `login04`, one a plan, each at its own minute, so each task is resubmitted until it is done
+([`scripts/r6g_cron_lines_sif.txt`](scripts/r6g_cron_lines_sif.txt), installed by
+[`scripts/r6g_cron_set_sif.sh`](scripts/r6g_cron_set_sif.sh), which replaces the `# twin6-` lines and keeps the rest):
+
+```
+2 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=96G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/decade_pkgfn3.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-decade_pkgfn3
+7 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=96G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/decade_bofn3.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-decade_bofn3
+12 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=16G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/saas_max.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-saas_max
+17 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=64G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/tier1b_orc.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-tier1b_orc
+22 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=96G HOURS=20 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/bound_max.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-bound_max
+27 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=16G HOURS=22 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/saas_orc.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-saas_orc
+32 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=64G HOURS=22 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/tier2_orc.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-tier2_orc
+37 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=16G HOURS=22 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/saas_bofn.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-saas_bofn
+42 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=64G HOURS=22 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/tier4_orc.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-tier4_orc
+47 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=64G HOURS=22 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/tier5_orc.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-tier5_orc
+52 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=64G HOURS=22 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/tier3_orc.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-tier3_orc
+```
+
+They call #559's `orc.sh` from the pinned worktree. Once #559 is merged and `~/byu-vcl` is on it, they can call
+`~/byu-vcl/hpc/byu_rc/orc.sh` instead. Each plan keeps its image (`~/vcl_hpc/twin6/<plan>/sif`).
+
+**Bringing the rows back.** Round 6g's branch has no `hpc/byu_rc/orc.sh`, so take it and `twin_orc.py` from #559
+into a checkout of that branch without committing them. Then, for each plan, run
+`bash hpc/byu_rc/orc.sh fetch twin out/twin6/slices/<plan>.json`, which packs on ORC, copies the rows back and runs
+`ci/twin_slices.py fold`. After that, `python -m twin.bench6 fold` works as before.
+
+The home directory holds 415 GiB of 2 TiB and 1,302,137 of 2,000,000 files, after the eleven plans' 94 worktrees
+(about 5,060 files each). The checkpoints will add about 50 GB for `tier1b_orc` alone (`slices/README.md`).
 
 ## 3. The stuck decade run
 
@@ -120,9 +212,16 @@ and high agree, since its fits reach the GP's cap of 600 and nothing is extrapol
 - `checks.txt`: step 0's commands and output.
 - `gpcheck/`: the native failure, the per-function probes, the full check in the image, a plan task's check, and the
   scripts and job that made them.
-- `logs/`: job 16274611's log.
-- `scripts/`: the submit scripts and cron lines on ORC, home paths as `~`. `r6g_submit.sh` and `r6g_cron_lines.txt`
-  are the native first attempt, withdrawn. `r6g_submit_sif.sh` and `r6g_cron_lines_sif.txt` are what runs.
+- `jobs/`: the queue at the snapshot, the job table, and each plan's `orc.sh status twin`.
+- `logs/`: job 16274611's log and the submit logs:
+  - `r6g_submit_native.log`: the native first attempt, withdrawn;
+  - `r6g_submit_sif.log`: the eleven plans in the image;
+  - `r6g_resubmit_mem.log`: the network plans with more memory, and the twelve tasks moved off `m12-2-25`.
+- `scripts/`: the submit scripts and cron lines on ORC, home paths as `~`.
+  - `r6g_submit.sh`, `r6g_cron_lines.txt` and `r6g_cron_add.sh` are the native first attempt, withdrawn.
+  - `r6g_submit_sif.sh` and `r6g_cron_add_sif.sh` put the plans in the image.
+  - `r6g_resubmit_mem.sh` and `r6g_cron_set_sif.sh` raised the memory.
+  - `r6g_cron_lines_sif.txt` is what is installed now.
 - `saas6/`: the timing study's fetch and the ORC-CPU cost estimate.
 
 Home paths, the username and the user id are scrubbed from everything here.

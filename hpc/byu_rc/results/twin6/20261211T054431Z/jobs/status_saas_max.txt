@@ -1,0 +1,9 @@
+plan saas_max: commit dbcb303, 24 runs in 4 jobs (everything is simulated)
+| Job | Runs | Rows | Checkpoints | Last GP check | Staged |
+|---|---|---|---|---|---|
+| 1 | 6 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 6 waiting |
+| 2 | 6 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 6 waiting |
+| 3 | 6 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 6 waiting |
+| 4 | 6 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 6 waiting |
+
+0 of 24 runs have rows on ORC; jobs with runs left: 1-4
