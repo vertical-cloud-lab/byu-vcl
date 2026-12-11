@@ -83,8 +83,9 @@ The scripts are [`scripts/r6g_submit_sif.sh`](scripts/r6g_submit_sif.sh) and
 
 Each plan's status, from `orc.sh status twin`, is in [`jobs/`](jobs).
 
-**The queue at 10:11 UTC** ([`jobs/squeue_1011.txt`](jobs/squeue_1011.txt)). 87 of 94 tasks were running and none were
-pending. The other seven had been OOM-killed at 64G and were waiting for their plan's cron minute. "`MEM` of queued
+**The queue at 10:43 UTC** ([`jobs/squeue_1043.txt`](jobs/squeue_1043.txt)). 89 of 94 tasks were running and none were
+pending. The other five had been OOM-killed at 64G and were waiting for their plan's cron minute: `tier3_orc`'s jobs 1
+and 4 at 10:52, `tier1b_orc`'s jobs 2 and 7 at 11:17 (at 192G), and `tier2_orc`'s job 7 at 11:32. "`MEM` of queued
 tasks" is what each holds now, and "Cron `MEM`" is what a resubmit asks for.
 
 | Plan | Array jobs | Tasks | Running | Pending | Not in the queue | `MEM` of queued tasks | Cron `MEM` | `HOURS` |
@@ -92,15 +93,15 @@ tasks" is what each holds now, and "Cron `MEM`" is what a resubmit asks for.
 | `decade_pkgfn3` | 16276295 | 3 | 3 | 0 | 0 | 96G | 192G | 21 |
 | `decade_bofn3` | 16276298 | 3 | 3 | 0 | 0 | 96G | 192G | 21 |
 | `saas_max` | 16274917 | 4 | 4 | 0 | 0 | 16G | 16G | 21 |
-| `tier1b_orc` | 16276301 | 8 | 8 | 0 | 0 | 64G | 128G | 21 |
+| `tier1b_orc` | 16276301 | 8 | 6 | 0 | 2 | 64G | 192G | 21 |
 | `bound_max` | 16276319 | 6 | 6 | 0 | 0 | 96G | 192G | 20 |
 | `saas_orc` | 16275026 | 6 | 6 | 0 | 0 | 16G | 16G | 22 |
-| `tier2_orc` | 16276352, 16276516 | 21 | 17 | 0 | 4 | 64G | 128G | 22 |
+| `tier2_orc` | 16276352, 16276516, 16279457 | 21 | 20 | 0 | 1 | 64G x15, 128G x5 | 128G | 22 |
 | `saas_bofn` | 16275466 | 3 | 3 | 0 | 0 | 16G | 16G | 22 |
-| `tier4_orc` | 16276373, 16278624 | 16 | 13 | 0 | 3 | 64G x12, 128G x1 | 128G | 22 |
+| `tier4_orc` | 16276373, 16278624, 16279675 | 16 | 16 | 0 | 0 | 64G x12, 128G x4 | 128G | 22 |
 | `tier5_orc` | 16276391, 16276523 | 8 | 8 | 0 | 0 | 64G | 128G | 22 |
-| `tier3_orc` | 16276400 | 16 | 16 | 0 | 0 | 64G | 128G | 22 |
-| **All 11** | | **94** | **87** | **0** | **7** | | | |
+| `tier3_orc` | 16276400 | 16 | 14 | 0 | 2 | 64G | 128G | 22 |
+| **All 11** | | **94** | **89** | **0** | **5** | | | |
 
 **`MEM`: the network plans need much more than `slices/README.md` gives them.** This is the one open problem.
 
@@ -121,19 +122,19 @@ tasks" is what each holds now, and "Cron `MEM`" is what a resubmit asks for.
 - **Memory since then.** Each task's `MaxRSS`, mean / largest, in GiB, with the runs' minutes since they started after
   the GP check (`sstat`, [`jobs/memory.txt`](jobs/memory.txt)):
 
-| Plan | `MEM` | 08:13 (~13 min) | 08:28 (~28 min) | 08:43 (~43 min) | 09:00 (~60 min) | 09:19 (~79 min) | 09:43 (~103 min) | 09:57 (~117 min) | 10:11 (~131 min) |
-|---|---|---|---|---|---|---|---|---|---|
-| `tier1b_orc` | 64G | 4.3 / 5.7 | 14.2 / 19.6 | 22.5 / 27.7 | 35.9 / 46.5 | 40.2 / 52.4 | 48.1 / 62.0 | 51.2 / 62.0 | 52.7 / 63.2 |
-| `tier2_orc` | 64G | 6.6 / 10.0 | 18.3 / 26.2 | 28.4 / 35.3 | 39.5 / 54.4 | 46.4 / 60.6 | 51.9 / 63.1 | 54.5 / 63.1 | 55.1 / 63.9 |
-| `tier3_orc` | 64G | 3.6 / 4.5 | 13.5 / 20.3 | 24.0 / 34.6 | 35.0 / 44.9 | 40.0 / 51.4 | 45.3 / 57.1 | 48.5 / 62.0 | 50.6 / 64.0 |
-| `tier4_orc` | 64G | 3.8 / 5.3 | 17.2 / 23.7 | 28.3 / 38.6 | 41.1 / 55.2 | 47.1 / 63.9 | 50.6 / 64.0 | 51.5 / 63.3 | 51.9 / 60.9 |
-| `tier5_orc` | 64G | 3.1 / 3.3 | 3.5 / 3.6 | 4.8 / 5.4 | 9.5 / 12.1 | 13.9 / 16.8 | 21.5 / 25.5 | 23.6 / 30.5 | 24.8 / 30.8 |
-| `decade_pkgfn3` | 96G | 4.0 / 4.0 | 15.0 / 18.1 | 22.3 / 27.3 | 31.3 / 34.2 | 38.9 / 42.1 | 50.9 / 56.8 | 53.7 / 58.7 | 54.6 / 58.7 |
-| `decade_bofn3` | 96G | 4.2 / 5.4 | 12.1 / 13.4 | 19.3 / 21.5 | 28.3 / 31.3 | 32.7 / 38.7 | 40.1 / 43.3 | 42.7 / 48.1 | 44.6 / 49.1 |
-| `bound_max` | 96G | 5.1 / 6.4 | 13.7 / 17.3 | 22.1 / 29.0 | 28.9 / 34.4 | 34.6 / 40.4 | 40.1 / 43.9 | 42.2 / 50.3 | 43.2 / 50.3 |
-| `saas_max` | 16G | 6.9 / 7.1 | 6.9 / 7.2 | 7.0 / 7.3 | 7.1 / 7.4 | 7.2 / 7.5 | 7.3 / 7.6 | 7.3 / 7.6 | 7.4 / 7.6 |
-| `saas_orc` | 16G | 5.2 / 5.5 | 5.3 / 5.7 | 5.5 / 5.8 | 5.6 / 5.9 | 5.7 / 6.1 | 5.8 / 6.2 | 5.9 / 6.4 | 5.9 / 6.4 |
-| `saas_bofn` | 16G | 6.9 / 7.0 | 7.2 / 7.4 | 7.5 / 7.8 | 7.8 / 8.0 | 8.2 / 8.4 | 8.5 / 8.7 | 8.7 / 8.8 | 8.8 / 9.0 |
+| Plan | `MEM` | 08:13 (~13 min) | 08:28 (~28 min) | 08:43 (~43 min) | 09:00 (~60 min) | 09:19 (~79 min) | 09:43 (~103 min) | 09:57 (~117 min) | 10:11 (~131 min) | 10:33 (~153 min) | 10:43 (~163 min) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `tier1b_orc` | 64G | 4.3 / 5.7 | 14.2 / 19.6 | 22.5 / 27.7 | 35.9 / 46.5 | 40.2 / 52.4 | 48.1 / 62.0 | 51.2 / 62.0 | 52.7 / 63.2 | 52.6 / 62.6 | 51.8 / 62.0 |
+| `tier2_orc` | 64G | 6.6 / 10.0 | 18.3 / 26.2 | 28.4 / 35.3 | 39.5 / 54.4 | 46.4 / 60.6 | 51.9 / 63.1 | 54.5 / 63.1 | 55.1 / 63.9 | 43.6 / 63.9 | 43.0 / 63.9 |
+| `tier3_orc` | 64G | 3.6 / 4.5 | 13.5 / 20.3 | 24.0 / 34.6 | 35.0 / 44.9 | 40.0 / 51.4 | 45.3 / 57.1 | 48.5 / 62.0 | 50.6 / 64.0 | 50.9 / 62.0 | 51.3 / 62.0 |
+| `tier4_orc` | 64G | 3.8 / 5.3 | 17.2 / 23.7 | 28.3 / 38.6 | 41.1 / 55.2 | 47.1 / 63.9 | 50.6 / 64.0 | 51.5 / 63.3 | 51.9 / 60.9 | 55.6 / 61.5 | 46.8 / 61.5 |
+| `tier5_orc` | 64G | 3.1 / 3.3 | 3.5 / 3.6 | 4.8 / 5.4 | 9.5 / 12.1 | 13.9 / 16.8 | 21.5 / 25.5 | 23.6 / 30.5 | 24.8 / 30.8 | 27.7 / 33.0 | 28.9 / 35.5 |
+| `decade_pkgfn3` | 96G | 4.0 / 4.0 | 15.0 / 18.1 | 22.3 / 27.3 | 31.3 / 34.2 | 38.9 / 42.1 | 50.9 / 56.8 | 53.7 / 58.7 | 54.6 / 58.7 | 57.2 / 58.8 | 58.9 / 60.4 |
+| `decade_bofn3` | 96G | 4.2 / 5.4 | 12.1 / 13.4 | 19.3 / 21.5 | 28.3 / 31.3 | 32.7 / 38.7 | 40.1 / 43.3 | 42.7 / 48.1 | 44.6 / 49.1 | 46.2 / 50.2 | 46.6 / 50.2 |
+| `bound_max` | 96G | 5.1 / 6.4 | 13.7 / 17.3 | 22.1 / 29.0 | 28.9 / 34.4 | 34.6 / 40.4 | 40.1 / 43.9 | 42.2 / 50.3 | 43.2 / 50.3 | 44.5 / 50.3 | 44.7 / 51.4 |
+| `saas_max` | 16G | 6.9 / 7.1 | 6.9 / 7.2 | 7.0 / 7.3 | 7.1 / 7.4 | 7.2 / 7.5 | 7.3 / 7.6 | 7.3 / 7.6 | 7.4 / 7.6 | 7.4 / 7.7 | 7.4 / 7.8 |
+| `saas_orc` | 16G | 5.2 / 5.5 | 5.3 / 5.7 | 5.5 / 5.8 | 5.6 / 5.9 | 5.7 / 6.1 | 5.8 / 6.2 | 5.9 / 6.4 | 5.9 / 6.4 | 6.0 / 6.5 | 6.0 / 6.6 |
+| `saas_bofn` | 16G | 6.9 / 7.0 | 7.2 / 7.4 | 7.5 / 7.8 | 7.8 / 8.0 | 8.2 / 8.4 | 8.5 / 8.7 | 8.7 / 8.8 | 8.8 / 9.0 | 9.2 / 9.4 | 9.2 / 9.4 |
 
 - **What the readings show.**
   - The network tasks' means grew 8-13 GiB in each quarter hour at first. From 09:00 to 09:19 they grew 4-8 GiB, and
@@ -142,6 +143,11 @@ tasks" is what each holds now, and "Cron `MEM`" is what a resubmit asks for.
     and 0.9-2.1 GiB from 09:57 to 10:11. That's 0.06-0.15 GiB a minute a task at about 130 min, slowing but not level.
     These are `MaxRSS` readings, high-water marks, so they can't fall even if a run frees memory. (`tier2_orc`'s and
     `tier4_orc`'s means lose their largest tasks as those are killed.)
+  - From 10:11 to 10:43, the plans with no OOM kills in that time grew 0.05-0.13 GiB a minute a task: `decade_pkgfn3`
+    and `tier5_orc` about 0.13, `decade_bofn3` 0.06 and `bound_max` 0.05. The slowing stopped short of level.
+  - Suppose each plan's rate held to `HOURS`. Then a task would end at about 205 GiB for `decade_pkgfn3`, 105-205 for
+    `tier1b_orc` (its rate is blurred by its killed tasks), 115 for `decade_bofn3` and 95 for `bound_max`. So 192G is
+    likely short for `decade_pkgfn3`, and may be for `tier1b_orc`.
   - That is 10-16 GiB a run, against `slices/README.md`'s 4.6-6 GB at five to ten years and its measured bounded save
     of 8.2 GB.
   - Where the README's figure comes from: round 6g's "a bounded network run holds at most about 6 GB" is
@@ -153,17 +159,23 @@ tasks" is what each holds now, and "Cron `MEM`" is what a resubmit asks for.
     stock records grow with the days".
   - Round 6f's unbounded model, in that README and in `twin/bench6.py`, was about 5 GB a network run at two years
     and 25 GB at five. The runs on ORC are above even that for the two-year tiers.
-  - By 10:11, eight tasks had been OOM-killed at 64G, all of the two-year `tier2_orc` and `tier4_orc`, 1 h 35 min to 2 h
-    18 min into their tasks ([`jobs/oom_1011.txt`](jobs/oom_1011.txt)). They were `tier4_orc`'s jobs 14 (09:25), 10
-    (09:45), 13 (09:59) and 12 (10:07), and `tier2_orc`'s jobs 6 (09:33), 19 (09:51), 3 (09:58) and 18 (10:10). Each
-    goes back in at 128G at its plan's next cron minute, :32 for `tier2_orc` and :42 for `tier4_orc`. Job 14 did at
-    09:42. `tier1b_orc`'s and `tier3_orc`'s largest tasks are at 63.2 and 64.0 GiB of 64G.
+  - By 10:43, fourteen tasks had been OOM-killed at 64G, 1 h 35 min to 2 h 49 min into their tasks
+    ([`jobs/oom_1043.txt`](jobs/oom_1043.txt)):
+    - `tier2_orc`'s jobs 3, 4, 6, 7, 18 and 19;
+    - `tier4_orc`'s jobs 10, 12, 13 and 14;
+    - `tier3_orc`'s jobs 1 and 4;
+    - `tier1b_orc`'s jobs 2 and 7.
+  - Each goes back in at its plan's next cron minute. The GP check matched on `tier4_orc`'s job 14 (09:42) and on
+    `tier2_orc`'s five at 10:32. `tier4_orc`'s three at 10:42 were still checking at the last look.
   - The two-year tiers' runs (`tier2-5_orc`) stop at day 730, which caps their memory. The five- and ten-year runs
     (`tier1b_orc`, `decade` ×2, `bound_max`) carry on for many tasks, so within a task theirs keeps growing. At about
     0.06-0.12 GiB a minute a run, they would pass 128G and 192G a few hours into a task, before their first save at
     `HOURS`. If so, each such task loses its work and goes back in every hour.
 - **Second raise, 09:03, for the resubmits.** The cron lines now ask for 128G (`tier1b_orc`, `tier2-5_orc`) and 192G
   (`decade` ×2, `bound_max`). Running tasks keep 64G and 96G, so the ones that OOM come back with the new values.
+- **Third raise, 10:34, `tier1b_orc` alone:** its cron line now asks for 192G, round 6f's value for it. That came after
+  its first 64G OOM (job 2, 10:31), with its largest tasks at 62-63 GiB, and with the rate since 10:11 putting a 21-hour
+  task well past 128G (above). Running tasks keep their 64G.
 - **Whether that holds through a whole task is not known.** It may for the two-year tiers, whose runs stop at day 730.
   For the five- and ten-year plans, it holds only if their memory levels off. The cron lines go on resubmitting until
   someone decides, and the choice is Sterling's:
@@ -193,7 +205,7 @@ tasks" is what each holds now, and "Cron `MEM`" is what a resubmit asks for.
 Every cron line carries `EXCLUDE=m12-2-25`, and the twelve tasks were resubmitted elsewhere (arrays 16276516 and
 16276523).
 
-**Cron lines, as installed at 09:03.** These are on `login04`, one a plan, each at its own minute, so each task is resubmitted until it is done
+**Cron lines, as installed at 10:34** (`tier1b_orc`'s raised to 192G then, the rest as at 09:03). These are on `login04`, one a plan, each at its own minute, so each task is resubmitted until it is done
 ([`scripts/r6g_cron_lines_sif.txt`](scripts/r6g_cron_lines_sif.txt), installed by
 [`scripts/r6g_cron_set_sif.sh`](scripts/r6g_cron_set_sif.sh), which replaces the `# twin6-` lines and keeps the rest):
 
@@ -201,7 +213,7 @@ Every cron line carries `EXCLUDE=m12-2-25`, and the twelve tasks were resubmitte
 2 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=192G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/decade_pkgfn3.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-decade_pkgfn3
 7 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=192G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/decade_bofn3.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-decade_bofn3
 12 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=16G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/saas_max.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-saas_max
-17 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=128G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/tier1b_orc.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-tier1b_orc
+17 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=192G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/tier1b_orc.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-tier1b_orc
 22 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=192G HOURS=20 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/bound_max.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-bound_max
 27 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=16G HOURS=22 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/saas_orc.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-saas_orc
 32 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=128G HOURS=22 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/tier2_orc.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-tier2_orc
@@ -286,11 +298,15 @@ and high agree, since its fits reach the GP's cap of 600 and nothing is extrapol
 ## Not done, and how to resume
 
 1. **The network plans' `MEM` isn't settled. This one is Sterling's call.**
-   - If their memory doesn't level off, the five- and ten-year tasks will pass 128G and 192G before their first save
-     at `HOURS`. That's `tier1b_orc`, both `decade` plans and `bound_max`.
+   - The five- and ten-year plans now resubmit at 192G: `tier1b_orc` (since 10:34), both `decade` plans and
+     `bound_max`.
+   - Suppose each plan's rate from 10:11 to 10:43 held to `HOURS`. Then a task would end at about 205 GiB for
+     `decade_pkgfn3`, 105-205 for `tier1b_orc`, 115 for `decade_bofn3` and 95 for `bound_max`.
+   - So `decade_pkgfn3`, and maybe `tier1b_orc`, would pass 192G before their first save. A 192G resubmit would get
+     there about 19 h after it starts, not before about 11:00 UTC on 12 December, so there's time to decide.
    - Each such task would then lose its work and be resubmitted every hour.
-   - The two-year tiers' runs stop at day 730, so 128G may hold for them. Eight of their tasks have been OOM-killed at
-     64G so far, and go back in at 128G.
+   - The two-year tiers' runs stop at day 730, so 128G may hold for them. Twelve of their tasks have been OOM-killed
+     at 64G so far, and go back in at 128G.
    - The options:
      - bound the twin's memory;
      - ask for more memory;
@@ -300,7 +316,7 @@ and high agree, since its fits reach the GP's cap of 600 and nothing is extrapol
    On ORC (its clock is MST, UTC-7):
    ```bash
    sacct -X -S 2026-12-11T00:00 -o JobID%16,JobName%22,State%14,ReqMem,MaxRSS,Elapsed | grep twin6 | grep OUT_OF   # OOMs so far
-   sed -i '/# twin6-tier1b_orc$/s/MEM=[0-9]*G/MEM=256G/' ~/vcl_hpc/r6g_cron_lines_sif.txt   # e.g. raise one plan
+   sed -i '/# twin6-decade_pkgfn3$/s/MEM=[0-9]*G/MEM=256G/' ~/vcl_hpc/r6g_cron_lines_sif.txt   # e.g. raise one plan
    sed -i '/# twin6-tier1b_orc$/s/^/# /' ~/vcl_hpc/r6g_cron_lines_sif.txt                   # or pause it
    bash ~/vcl_hpc/r6g_cron_set_sif.sh                                                      # then reinstall the lines
    ```
@@ -339,7 +355,7 @@ and high agree, since its fits reach the GP's cap of 600 and nothing is extrapol
 - `gpcheck/`: the native failure, the per-function probes, the full check in the image, a plan task's check, and the
   scripts and job that made them.
 - `jobs/`: the queue at the 08:04 snapshot, the job table, each plan's `orc.sh status twin`, and `memory.txt`, the
-  tasks' `MaxRSS` readings. `squeue_1011.txt` and `jobtable_1011.md` are the queue at 10:11, and `oom_1011.txt` lists
+  tasks' `MaxRSS` readings. `squeue_1043.txt` and `jobtable_1043.md` are the queue at 10:43, and `oom_1043.txt` lists
   every OOM kill since 07:45 UTC.
 - `memtest/`: one run natively, in the image and on a GitHub runner, for its memory.
 - `logs/`: job 16274611's log and the submit logs:

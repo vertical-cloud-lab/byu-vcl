@@ -2,11 +2,17 @@
       16275356_6        twin6-tier2_orc  OUT_OF_MEMORY        24G   00:49:22 2026-12-11T00:47:05 
       16275356_8        twin6-tier2_orc  OUT_OF_MEMORY        24G   00:47:22 2026-12-11T00:45:05 
      16275356_18        twin6-tier2_orc  OUT_OF_MEMORY        24G   00:48:28 2026-12-11T00:46:11 
+      16276301_2       twin6-tier1b_orc  OUT_OF_MEMORY        64G   02:43:16 2026-12-11T03:31:43 
+      16276301_7       twin6-tier1b_orc  OUT_OF_MEMORY        64G   02:46:12 2026-12-11T03:34:39 
       16276352_3        twin6-tier2_orc  OUT_OF_MEMORY        64G   02:09:42 2026-12-11T02:58:54 
+      16276352_4        twin6-tier2_orc  OUT_OF_MEMORY        64G   02:30:26 2026-12-11T03:19:38 
       16276352_6        twin6-tier2_orc  OUT_OF_MEMORY        64G   01:43:42 2026-12-11T02:32:54 
+      16276352_7        twin6-tier2_orc  OUT_OF_MEMORY        64G   02:49:24 2026-12-11T03:38:36 
      16276373_10        twin6-tier4_orc  OUT_OF_MEMORY        64G   01:55:43 2026-12-11T02:45:23 
      16276373_12        twin6-tier4_orc  OUT_OF_MEMORY        64G   02:17:44 2026-12-11T03:07:24 
      16276373_13        twin6-tier4_orc  OUT_OF_MEMORY        64G   02:10:01 2026-12-11T02:59:41 
      16276373_14        twin6-tier4_orc  OUT_OF_MEMORY        64G   01:35:17 2026-12-11T02:24:57 
+      16276400_1        twin6-tier3_orc  OUT_OF_MEMORY        64G   02:27:44 2026-12-11T03:18:06 
+      16276400_4        twin6-tier3_orc  OUT_OF_MEMORY        64G   02:26:44 2026-12-11T03:17:07 
      16276516_18        twin6-tier2_orc  OUT_OF_MEMORY        64G   02:16:51 2026-12-11T03:10:32 
      16276516_19        twin6-tier2_orc  OUT_OF_MEMORY        64G   01:57:49 2026-12-11T02:51:30 
