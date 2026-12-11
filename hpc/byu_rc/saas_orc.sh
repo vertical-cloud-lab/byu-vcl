@@ -161,7 +161,7 @@ submit() {
             --mem="$m" --gpus="$GPUS" ${q:+--qos="$q"} ${EXCLUDE:+--exclude="$EXCLUDE"} \
             --export="ALL,TASKS_FILE=$tasks,SAAS_TREE=$SAAS/tree,SAAS_OUT=$SAAS/out,SAAS_ENV=$SAAS_GPU_ENV,DEVICE=gpu,REPS=$REPS,X64=${X64:-0}" \
             "$HERE/saas_timing.sbatch")"
-        jobs="$id"
+        jobs="$jobs $id"
         echo "GPU ($GPUS): array job $id, $n_tasks tasks, every n in each (TIME=$t, MEM=$m, QOS=${q:-left to ORC})"
         ;;
     *) die "usage: bash saas_orc.sh submit cpu|gpu" ;;

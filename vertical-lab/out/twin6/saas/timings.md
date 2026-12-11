@@ -1,11 +1,59 @@
 # The SAAS timing record, summarized
 
-960 rows in `timings.jsonl` (schema 1; `README.md` has the fields). Seconds are per fit.
+1008 rows in `timings.jsonl` (schema 1; `README.md` has the fields). Seconds are per fit.
 
 ## Timing fits (`bench_fit`): one NUTS fit at BoTorch's defaults
 
 | where | CPU | CPUs allowed | device | precision | campaign | d | n | wall s | CPU s | compile s | step size | tree depth mean (max) | leapfrog steps | divergences | n_eff min |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | flaime_al | 23 | 300 | 137.0 | 133.4 | 15.6 | 0.32 | 3.95 (5) | 3752 | 0 | 72.9 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | flaime_al | 23 | 300 | 115.9 | 195.3 | 14.9 | 0.32 | 3.95 (5) | 3752 | 0 | 72.9 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | flaime_al | 23 | 300 | 102.9 | 180.5 | 13.5 | 0.226 | 4.20 (6) | 4672 | 0 | 29.0 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | flaime_al | 23 | 300 | 134.3 | 132.9 | 16.8 | 0.226 | 4.20 (6) | 4672 | 0 | 29.0 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | flaime_al | 23 | 400 | 143.4 | 254.0 | 14.2 | 0.411 | 3.65 (5) | 3136 | 0 | 125.0 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | flaime_al | 23 | 400 | 203.7 | 199.6 | 15.3 | 0.411 | 3.65 (5) | 3136 | 0 | 125.0 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | flaime_al | 23 | 400 | 146.0 | 263.3 | 14.6 | 0.353 | 3.90 (5) | 3648 | 0 | 96.7 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | flaime_al | 23 | 400 | 222.7 | 220.5 | 17.1 | 0.353 | 3.90 (5) | 3648 | 0 | 96.7 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | flaime_al | 23 | 500 | 246.0 | 438.5 | 11.5 | 0.378 | 3.84 (5) | 3520 | 0 | 118.2 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | flaime_al | 23 | 500 | 353.2 | 347.7 | 15.4 | 0.378 | 3.84 (5) | 3520 | 0 | 118.2 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | flaime_al | 23 | 500 | 244.9 | 450.5 | 14.3 | 0.333 | 3.94 (4) | 3712 | 0 | 127.7 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | flaime_al | 23 | 500 | 323.7 | 320.0 | 16.0 | 0.333 | 3.94 (4) | 3712 | 0 | 127.7 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | flaime_al | 23 | 600 | 386.4 | 705.1 | 12.2 | 0.442 | 3.54 (5) | 2944 | 0 | 36.0 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | flaime_al | 23 | 600 | 281.2 | 510.1 | 11.9 | 0.43 | 3.56 (5) | 2936 | 0 | 85.2 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | flaime_al | 23 | 600 | 928.0 | 919.2 | 19.5 | 0.421 | 3.52 (5) | 2856 | 0 | 95.7 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | flaime_al | 23 | 600 | 1160.6 | 1153.4 | 27.4 | 0.185 | 4.72 (5) | 6784 | 0 | 77.5 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | onr_cu | 14 | 300 | 60.0 | 97.4 | 10.4 | 0.315 | 3.95 (5) | 3760 | 0 | 115.7 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | onr_cu | 14 | 300 | 50.8 | 88.0 | 11.0 | 0.424 | 3.55 (5) | 2928 | 0 | 110.6 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | onr_cu | 14 | 300 | 111.1 | 107.2 | 18.5 | 0.315 | 3.95 (5) | 3760 | 0 | 115.7 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | onr_cu | 14 | 300 | 118.3 | 117.6 | 20.1 | 0.424 | 3.55 (5) | 2928 | 0 | 110.6 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | onr_cu | 14 | 400 | 92.6 | 156.7 | 10.4 | 0.311 | 3.93 (4) | 3704 | 0 | 110.0 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | onr_cu | 14 | 400 | 90.4 | 158.3 | 10.8 | 0.378 | 3.68 (5) | 3208 | 0 | 78.8 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | onr_cu | 14 | 400 | 183.6 | 178.7 | 17.5 | 0.311 | 3.93 (4) | 3704 | 0 | 110.0 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | onr_cu | 14 | 400 | 191.3 | 189.9 | 17.4 | 0.378 | 3.68 (5) | 3208 | 0 | 78.8 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | onr_cu | 14 | 500 | 176.0 | 304.0 | 10.8 | 0.355 | 3.84 (5) | 3524 | 0 | 142.8 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | onr_cu | 14 | 500 | 176.1 | 312.6 | 11.1 | 0.317 | 3.91 (4) | 3648 | 0 | 95.2 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | onr_cu | 14 | 500 | 360.6 | 354.4 | 17.9 | 0.355 | 3.84 (5) | 3524 | 0 | 142.8 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | onr_cu | 14 | 500 | 310.5 | 308.4 | 17.7 | 0.317 | 3.91 (4) | 3648 | 0 | 95.2 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | onr_cu | 14 | 600 | 233.9 | 409.9 | 11.0 | 0.295 | 3.97 (5) | 3792 | 0 | 81.3 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 4 | cpu | float32 | onr_cu | 14 | 600 | 230.2 | 405.6 | 10.7 | 0.333 | 3.96 (5) | 3768 | 0 | 100.0 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | onr_cu | 14 | 600 | 480.8 | 474.3 | 17.9 | 0.361 | 3.80 (4) | 3424 | 0 | 110.3 |
+| orc-cpu | AMD EPYC 7763 64-Core Processor | 1 | cpu | float32 | onr_cu | 14 | 600 | 465.1 | 461.8 | 15.2 | 0.312 | 3.96 (4) | 3760 | 0 | 108.9 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | flaime_al | 23 | 300 | 28.8 | 24.8 | 13.4 | 0.302 | 3.97 (4) | 3776 | 0 | 56.8 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | flaime_al | 23 | 300 | 27.4 | 24.9 | 10.6 | 0.236 | 4.21 (5) | 4720 | 0 | 28.5 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | flaime_al | 23 | 400 | 24.1 | 22.1 | 12.3 | 0.359 | 3.87 (5) | 3576 | 0 | 113.7 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | flaime_al | 23 | 400 | 22.5 | 20.0 | 10.5 | 0.363 | 3.88 (5) | 3592 | 0 | 75.1 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | flaime_al | 23 | 500 | 29.1 | 25.9 | 14.2 | 0.335 | 3.94 (4) | 3728 | 0 | 96.0 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | flaime_al | 23 | 500 | 26.6 | 24.0 | 10.7 | 0.295 | 3.99 (4) | 3824 | 0 | 60.1 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | flaime_al | 23 | 600 | 31.8 | 28.7 | 14.2 | 0.435 | 3.56 (5) | 2960 | 0 | 143.4 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | flaime_al | 23 | 600 | 28.0 | 25.5 | 10.9 | 0.44 | 3.51 (5) | 2840 | 0 | 97.6 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | onr_cu | 14 | 300 | 26.5 | 22.2 | 13.3 | 0.31 | 3.94 (5) | 3760 | 0 | 79.5 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | onr_cu | 14 | 300 | 21.8 | 18.9 | 10.9 | 0.36 | 3.85 (5) | 3536 | 0 | 87.7 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | onr_cu | 14 | 400 | 23.0 | 20.7 | 12.7 | 0.335 | 3.81 (4) | 3440 | 0 | 115.3 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | onr_cu | 14 | 400 | 22.1 | 19.2 | 11.7 | 0.417 | 3.52 (5) | 2880 | 0 | 83.2 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | onr_cu | 14 | 500 | 26.9 | 23.9 | 13.9 | 0.364 | 3.73 (5) | 3308 | 0 | 99.6 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | onr_cu | 14 | 500 | 24.4 | 21.8 | 10.8 | 0.345 | 3.79 (5) | 3408 | 0 | 115.9 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | onr_cu | 14 | 600 | 30.1 | 28.1 | 13.6 | 0.343 | 3.90 (4) | 3624 | 0 | 132.0 |
+| orc-gpu | INTEL(R) XEON(R) PLATINUM 8562Y+ | 4 | NVIDIA L40S | float32 | onr_cu | 14 | 600 | 27.3 | 24.6 | 10.8 | 0.305 | 3.96 (4) | 3768 | 0 | 79.6 |
 | runner | AMD EPYC 9V74 80-Core Processor | 1 | cpu | float32 | flaime_al | 23 | 100 | 31.6 | 31.5 | 19.3 | 0.375 | 3.79 (5) | 3432 | 0 | 124.6 |
 | runner | AMD EPYC 9V74 80-Core Processor | 1 | cpu | float32 | flaime_al | 23 | 200 | 57.7 | 57.7 | 13.9 | 0.451 | 3.42 (5) | 2672 | 0 | 57.6 |
 | runner | AMD EPYC 9V74 80-Core Processor | 1 | cpu | float32 | flaime_al | 23 | 400 | 256.4 | 256.3 | 14.7 | 0.411 | 3.65 (5) | 3136 | 0 | 125.0 |
