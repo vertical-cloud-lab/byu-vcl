@@ -283,6 +283,56 @@ The same model fitted to ORC's 1-CPU rows (`source orc-cpu`) is in
 [`saas6/cost_orc-cpu.md`](saas6/cost_orc-cpu.md) and [`saas6/cost_orc-cpu.json`](saas6/cost_orc-cpu.json). There, low
 and high agree, since its fits reach the GP's cap of 600 and nothing is extrapolated past the n timed.
 
+## Not done, and how to resume
+
+1. **The network plans' `MEM` isn't settled. This one is Sterling's call.**
+   - If their memory doesn't level off, the five- and ten-year tasks will pass 128G and 192G before their first save
+     at `HOURS`. That's `tier1b_orc`, both `decade` plans and `bound_max`.
+   - Each such task would then lose its work and be resubmitted every hour.
+   - The two-year tiers' runs stop at day 730, so 128G may hold for them. Eight of their tasks have been OOM-killed at
+     64G so far, and go back in at 128G.
+   - The options:
+     - bound the twin's memory;
+     - ask for more memory;
+     - run fewer runs per task (`CPUS=2`, untested);
+     - pause the plan.
+
+   On ORC (its clock is MST, UTC-7):
+   ```bash
+   sacct -X -S 2026-12-11T00:00 -o JobID%16,JobName%22,State%14,ReqMem,MaxRSS,Elapsed | grep twin6 | grep OUT_OF   # OOMs so far
+   sed -i '/# twin6-tier1b_orc$/s/MEM=[0-9]*G/MEM=256G/' ~/vcl_hpc/r6g_cron_lines_sif.txt   # e.g. raise one plan
+   sed -i '/# twin6-tier1b_orc$/s/^/# /' ~/vcl_hpc/r6g_cron_lines_sif.txt                   # or pause it
+   bash ~/vcl_hpc/r6g_cron_set_sif.sh                                                      # then reinstall the lines
+   ```
+   A running task keeps the `MEM` it was given. `scancel` it as well if it has to change now.
+2. **No rows have been fetched, because no run has finished yet.**
+   - The first tasks reach `HOURS` and save at about 05:00-06:00 UTC on 12 December.
+   - Rows come back as runs finish, over many tasks.
+   - From an `@claude-orc` session:
+   ```bash
+   git checkout claude/issue-557-20261209-2227
+   git restore -s origin/claude/orc-twin-sif -W -- hpc/byu_rc/orc.sh hpc/byu_rc/twin_orc.py   # don't commit these
+   for p in decade_pkgfn3 decade_bofn3 saas_max tier1b_orc bound_max saas_orc tier2_orc saas_bofn tier4_orc tier5_orc tier3_orc; do
+     bash hpc/byu_rc/orc.sh fetch twin out/twin6/slices/$p.json; done
+   ```
+   - After that, `python -m twin.bench6 fold` works as before.
+3. **#559 isn't merged.** The cron lines run its `orc.sh` from a pinned worktree, `~/vcl_hpc/orc-sif` at `0ca68fe`, which
+   works as it is. Once #559 merges, on ORC:
+   ```bash
+   git -C ~/byu-vcl pull --ff-only
+   sed -i 's#~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh#~/byu-vcl/hpc/byu_rc/orc.sh#' ~/vcl_hpc/r6g_cron_lines_sif.txt && bash ~/vcl_hpc/r6g_cron_set_sif.sh
+   ```
+4. **`slices/README.md`'s `MEM` rows are still the round 6g values (24G, 32G, 48G).** They're on #557's branch, which I
+   didn't push to. To fix them, comment `@claude` on #558: "update `slices/README.md`'s `MEM` rows from
+   `hpc/byu_rc/results/twin6/20261211T054431Z/README.md`".
+5. **`m12-2-25`'s `/tmp` needs reporting to ORC support** (a person's e-mail). To see whether it's fixed:
+   `srun -p m12 -w m12-2-25 -t 1 --mem=1G mktemp -d`. Once it works, drop `EXCLUDE=m12-2-25` from the cron lines.
+6. **I left this session's scratch on ORC.** It isn't used by any plan. To remove it:
+   ```bash
+   for w in ~/vcl_hpc/r6g_container_test/wt ~/vcl_hpc/r6g_memtest/wt-native ~/vcl_hpc/r6g_memtest/wt-image; do git -C ~/byu-vcl worktree remove --force "$w"; done
+   rm ~/vcl_hpc/apps/ubuntu-26.04.sif ~/vcl_hpc/apps/ubuntu-26.04-amd64v3.sif   # not twin6-ubuntu26.04-amd64v3.sif, which the plans use
+   ```
+
 ## Files
 
 - `checks.txt`: step 0's commands and output.
