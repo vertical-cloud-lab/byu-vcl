@@ -120,8 +120,8 @@ Each plan's status, from `orc.sh status twin`, is in [`jobs/`](jobs).
     from 09:19 to 09:43 another 5-12 GiB. So there is no plateau yet at about 100 min.
   - That is 10-16 GiB a run, against `slices/README.md`'s 4.6-6 GB at five to ten years and its measured bounded save
     of 8.2 GB.
-  - Two tasks have been OOM-killed at 64G, 85-95 min into their runs: `tier4_orc`'s job 14 at 09:25, its largest, and
-    `tier2_orc`'s job 6 at 09:33.
+  - By 09:46, three tasks had been OOM-killed at 64G, 85-115 min into their runs: `tier4_orc`'s jobs 14 (09:25, its
+    largest) and 10 (09:45), and `tier2_orc`'s job 6 (09:33). Each goes back in at 128G at its plan's next cron minute.
   - The two-year tiers (`tier2-5_orc`, runs to day 730) free a run's memory when it ends. The five- and ten-year plans
     (`tier1b_orc`, `decade` ×2, `bound_max`) keep theirs growing. At about 0.06-0.12 GiB a minute a run, they would pass
     128G and 192G a few hours into a task, before their first save at `HOURS`. If so, each such task loses its work
