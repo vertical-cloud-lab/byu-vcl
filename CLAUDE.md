@@ -875,3 +875,47 @@ Name the handle in words only: never write it with its at-sign in a comment, com
   which holds the username.
 - Ask before anything that deletes files on ORC or cancels jobs you did not submit in this session.
 - The GitHub token rules above still apply: re-mint before minute 55 with `python scripts/refresh_github_app_token.py`.
+
+### Keep everything an ORC result depends on (provenance and archiving)
+
+Sterling's rule (2026-12-11): ORC runs keep full provenance and their intermediate data, not just summaries. ORC
+scratch and home are not the archive. A file counts as kept only when a copy with a matching sha256 exists off ORC.
+
+1. **What to keep:**
+   - the commit, inputs, Slurm script and seeds;
+   - the environment lock: `pip freeze` or `conda list --explicit`, `module list`, the container image's sha256, and
+     the CUDA version, driver and GPU model;
+   - model, potential and mesh files, with their sha256;
+   - Slurm logs, **every checkpoint and restart file** (not only the last: copy each save aside under a dated name
+     before the next one overwrites it);
+   - intermediates and trajectories or fields at a stated cadence;
+   - the analysis scripts and their outputs.
+
+   Save everything by default. Drop something only for size, and record what was dropped and why.
+2. **Records:**
+   - a `PROVENANCE.json` for each job: job id, partition and node type, start and end (UTC), commit, command,
+     env-lock hash, and every input and output with its size and sha256;
+   - a `MANIFEST.csv` for each campaign: every file, and every place a copy of it lives.
+3. **Where copies go, by size:**
+   - **In the repo:** up to about 50 MB a campaign: rows, tables, provenance, manifests and plots.
+   - **Bundles:** anything larger, packed per job with `tar --zstd`, at most about 5 GB a bundle.
+   - **Backup: BYU Box first, OneDrive too.** Every bundle goes to the lab's Box folder through an upload-only Box File
+     Request link. The small files (manifests, provenance, rows) also go to the lab OneDrive folder through its
+     upload-only Request-files link. Confirm BYU Box's quota and largest upload size with OIT before relying on it for
+     a large campaign.
+   - **Public archive:** a Zenodo dataset record for each campaign, up to 50 GB. Use a public Hugging Face dataset for
+     bigger or many-file sets. License both CC-BY-4.0, and put the DOI or URL in the manifest and the README.
+4. **The path:** bundles come back over the session's open `ssh orc` connection to the runner, in chunks that fit its
+   disk (check `df -h` first), and are uploaded from the runner. Never put a token or an upload link on ORC: the login
+   nodes are shared and command lines are visible.
+5. **Zenodo deposits stay drafts** (use the sandbox for a new pipeline): publishing mints a permanent DOI and is
+   Sterling's click. Hugging Face is public the moment it's pushed, so scrub first.
+6. **Scrub every bundle and record** of the ORC username, home paths, the numeric user ID and full hostnames.
+7. **End every ORC report with a data table:** what, size, sha256, and where each copy lives. List anything that is
+   still only on ORC.
+
+**Until the upload credentials exist:** the `byu-rc` environment holds only the ORC login. Creating the Box File Request
+link, the OneDrive Request-files link, a Hugging Face write token scoped to one lab dataset, and Zenodo draft access is
+Sterling's call, so don't create them. Until he adds them, bring the bundles to the runner and leave them as
+age-encrypted Actions artifacts (the transcript recipient key), listed in the manifest with their sha256, for his local
+session to archive. Say in the report which files are still only on ORC.
