@@ -165,8 +165,8 @@ tasks" is what each holds now, and "Cron `MEM`" is what a resubmit asks for.
     - `tier4_orc`'s jobs 10, 12, 13 and 14;
     - `tier3_orc`'s jobs 1 and 4;
     - `tier1b_orc`'s jobs 2 and 7.
-  - Each goes back in at its plan's next cron minute. The GP check matched on `tier4_orc`'s job 14 (09:42) and on
-    `tier2_orc`'s five at 10:32. `tier4_orc`'s three at 10:42 were still checking at the last look.
+  - Each goes back in at its plan's next cron minute. The GP check matched on every resubmit: `tier4_orc`'s job 14 at
+    09:42, `tier2_orc`'s five at 10:32, and `tier4_orc`'s three at 10:42.
   - The two-year tiers' runs (`tier2-5_orc`) stop at day 730, which caps their memory. The five- and ten-year runs
     (`tier1b_orc`, `decade` ×2, `bound_max`) carry on for many tasks, so within a task theirs keeps growing. At about
     0.06-0.12 GiB a minute a run, they would pass 128G and 192G a few hours into a task, before their first save at
