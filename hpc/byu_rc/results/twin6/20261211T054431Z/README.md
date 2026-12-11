@@ -44,8 +44,9 @@ PR #559 makes the image an opt-in for `orc.sh`:
 - With `TWIN_SIF` set, `twin_slices.sbatch` runs every Python step in the image, using the same conda environment.
 - The plan keeps the image, as it keeps its commit.
 
-The plans run from a pinned worktree of #559's commit `0821146` (`~/vcl_hpc/orc-sif`). The image is
-`~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif`, built by `setup twin-sif` from that commit, sha256 `0bf25689…`.
+The plans run from a pinned worktree of #559 (`~/vcl_hpc/orc-sif`): commit `0821146` at first, and `0ca68fe` since
+07:53. The image is `~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif`, built by `setup twin-sif` at `0821146`, sha256
+`0bf25689…`.
 
 Each task reruns the GP check in the image before it makes a row. `decade_pkgfn3`'s three tasks matched the same way,
 in 499-503 s ([`gpcheck/gpcheck_image_decade_pkgfn3_job1.json`](gpcheck/gpcheck_image_decade_pkgfn3_job1.json)).
@@ -82,6 +83,25 @@ The scripts are [`scripts/r6g_submit_sif.sh`](scripts/r6g_submit_sif.sh) and
 
 Each plan's status, from `orc.sh status twin`, is in [`jobs/`](jobs).
 
+**The queue at 10:11 UTC** ([`jobs/squeue_1011.txt`](jobs/squeue_1011.txt)). 87 of 94 tasks were running and none were
+pending. The other seven had been OOM-killed at 64G and were waiting for their plan's cron minute. "`MEM` of queued
+tasks" is what each holds now, and "Cron `MEM`" is what a resubmit asks for.
+
+| Plan | Array jobs | Tasks | Running | Pending | Not in the queue | `MEM` of queued tasks | Cron `MEM` | `HOURS` |
+|---|---|---|---|---|---|---|---|---|
+| `decade_pkgfn3` | 16276295 | 3 | 3 | 0 | 0 | 96G | 192G | 21 |
+| `decade_bofn3` | 16276298 | 3 | 3 | 0 | 0 | 96G | 192G | 21 |
+| `saas_max` | 16274917 | 4 | 4 | 0 | 0 | 16G | 16G | 21 |
+| `tier1b_orc` | 16276301 | 8 | 8 | 0 | 0 | 64G | 128G | 21 |
+| `bound_max` | 16276319 | 6 | 6 | 0 | 0 | 96G | 192G | 20 |
+| `saas_orc` | 16275026 | 6 | 6 | 0 | 0 | 16G | 16G | 22 |
+| `tier2_orc` | 16276352, 16276516 | 21 | 17 | 0 | 4 | 64G | 128G | 22 |
+| `saas_bofn` | 16275466 | 3 | 3 | 0 | 0 | 16G | 16G | 22 |
+| `tier4_orc` | 16276373, 16278624 | 16 | 13 | 0 | 3 | 64G x12, 128G x1 | 128G | 22 |
+| `tier5_orc` | 16276391, 16276523 | 8 | 8 | 0 | 0 | 64G | 128G | 22 |
+| `tier3_orc` | 16276400 | 16 | 16 | 0 | 0 | 64G | 128G | 22 |
+| **All 11** | | **94** | **87** | **0** | **7** | | | |
+
 **`MEM`: the network plans need much more than `slices/README.md` gives them.** This is the one open problem.
 
 - **At the README's values, every network task neared its limit within its first hour, and sixteen were OOM-killed.**
@@ -101,23 +121,27 @@ Each plan's status, from `orc.sh status twin`, is in [`jobs/`](jobs).
 - **Memory since then.** Each task's `MaxRSS`, mean / largest, in GiB, with the runs' minutes since they started after
   the GP check (`sstat`, [`jobs/memory.txt`](jobs/memory.txt)):
 
-| Plan | `MEM` | 08:13 (~13 min) | 08:28 (~28 min) | 08:43 (~43 min) | 09:00 (~60 min) | 09:19 (~79 min) | 09:43 (~103 min) |
-|---|---|---|---|---|---|---|---|
-| `tier1b_orc` | 64G | 4.3 / 5.7 | 14.2 / 19.6 | 22.5 / 27.7 | 35.9 / 46.5 | 40.2 / 52.4 | 48.1 / 62.0 |
-| `tier2_orc` | 64G | 6.6 / 10.0 | 18.3 / 26.2 | 28.4 / 35.3 | 39.5 / 54.4 | 46.4 / 60.6 | 51.9 / 63.1 |
-| `tier3_orc` | 64G | 3.6 / 4.5 | 13.5 / 20.3 | 24.0 / 34.6 | 35.0 / 44.9 | 40.0 / 51.4 | 45.3 / 57.1 |
-| `tier4_orc` | 64G | 3.8 / 5.3 | 17.2 / 23.7 | 28.3 / 38.6 | 41.1 / 55.2 | 47.1 / 63.9 | 50.6 / 64.0 |
-| `tier5_orc` | 64G | 3.1 / 3.3 | 3.5 / 3.6 | 4.8 / 5.4 | 9.5 / 12.1 | 13.9 / 16.8 | 21.5 / 25.5 |
-| `decade_pkgfn3` | 96G | 4.0 / 4.0 | 15.0 / 18.1 | 22.3 / 27.3 | 31.3 / 34.2 | 38.9 / 42.1 | 50.9 / 56.8 |
-| `decade_bofn3` | 96G | 4.2 / 5.4 | 12.1 / 13.4 | 19.3 / 21.5 | 28.3 / 31.3 | 32.7 / 38.7 | 40.1 / 43.3 |
-| `bound_max` | 96G | 5.1 / 6.4 | 13.7 / 17.3 | 22.1 / 29.0 | 28.9 / 34.4 | 34.6 / 40.4 | 40.1 / 43.9 |
-| `saas_max` | 16G | 6.9 / 7.1 | 6.9 / 7.2 | 7.0 / 7.3 | 7.1 / 7.4 | 7.2 / 7.5 | 7.3 / 7.6 |
-| `saas_orc` | 16G | 5.2 / 5.5 | 5.3 / 5.7 | 5.5 / 5.8 | 5.6 / 5.9 | 5.7 / 6.1 | 5.8 / 6.2 |
-| `saas_bofn` | 16G | 6.9 / 7.0 | 7.2 / 7.4 | 7.5 / 7.8 | 7.8 / 8.0 | 8.2 / 8.4 | 8.5 / 8.7 |
+| Plan | `MEM` | 08:13 (~13 min) | 08:28 (~28 min) | 08:43 (~43 min) | 09:00 (~60 min) | 09:19 (~79 min) | 09:43 (~103 min) | 09:57 (~117 min) | 10:11 (~131 min) |
+|---|---|---|---|---|---|---|---|---|---|
+| `tier1b_orc` | 64G | 4.3 / 5.7 | 14.2 / 19.6 | 22.5 / 27.7 | 35.9 / 46.5 | 40.2 / 52.4 | 48.1 / 62.0 | 51.2 / 62.0 | 52.7 / 63.2 |
+| `tier2_orc` | 64G | 6.6 / 10.0 | 18.3 / 26.2 | 28.4 / 35.3 | 39.5 / 54.4 | 46.4 / 60.6 | 51.9 / 63.1 | 54.5 / 63.1 | 55.1 / 63.9 |
+| `tier3_orc` | 64G | 3.6 / 4.5 | 13.5 / 20.3 | 24.0 / 34.6 | 35.0 / 44.9 | 40.0 / 51.4 | 45.3 / 57.1 | 48.5 / 62.0 | 50.6 / 64.0 |
+| `tier4_orc` | 64G | 3.8 / 5.3 | 17.2 / 23.7 | 28.3 / 38.6 | 41.1 / 55.2 | 47.1 / 63.9 | 50.6 / 64.0 | 51.5 / 63.3 | 51.9 / 60.9 |
+| `tier5_orc` | 64G | 3.1 / 3.3 | 3.5 / 3.6 | 4.8 / 5.4 | 9.5 / 12.1 | 13.9 / 16.8 | 21.5 / 25.5 | 23.6 / 30.5 | 24.8 / 30.8 |
+| `decade_pkgfn3` | 96G | 4.0 / 4.0 | 15.0 / 18.1 | 22.3 / 27.3 | 31.3 / 34.2 | 38.9 / 42.1 | 50.9 / 56.8 | 53.7 / 58.7 | 54.6 / 58.7 |
+| `decade_bofn3` | 96G | 4.2 / 5.4 | 12.1 / 13.4 | 19.3 / 21.5 | 28.3 / 31.3 | 32.7 / 38.7 | 40.1 / 43.3 | 42.7 / 48.1 | 44.6 / 49.1 |
+| `bound_max` | 96G | 5.1 / 6.4 | 13.7 / 17.3 | 22.1 / 29.0 | 28.9 / 34.4 | 34.6 / 40.4 | 40.1 / 43.9 | 42.2 / 50.3 | 43.2 / 50.3 |
+| `saas_max` | 16G | 6.9 / 7.1 | 6.9 / 7.2 | 7.0 / 7.3 | 7.1 / 7.4 | 7.2 / 7.5 | 7.3 / 7.6 | 7.3 / 7.6 | 7.4 / 7.6 |
+| `saas_orc` | 16G | 5.2 / 5.5 | 5.3 / 5.7 | 5.5 / 5.8 | 5.6 / 5.9 | 5.7 / 6.1 | 5.8 / 6.2 | 5.9 / 6.4 | 5.9 / 6.4 |
+| `saas_bofn` | 16G | 6.9 / 7.0 | 7.2 / 7.4 | 7.5 / 7.8 | 7.8 / 8.0 | 8.2 / 8.4 | 8.5 / 8.7 | 8.7 / 8.8 | 8.8 / 9.0 |
 
 - **What the readings show.**
   - The network tasks' means grew 8-13 GiB in each quarter hour at first. From 09:00 to 09:19 they grew 4-8 GiB, and
-    from 09:19 to 09:43 another 5-12 GiB. So there is no plateau yet at about 100 min.
+    from 09:19 to 09:43 another 5-12 GiB.
+  - Since then the growth has slowed. The plans with no OOM kills so far grew 2.1-3.2 GiB a task from 09:43 to 09:57,
+    and 0.9-2.1 GiB from 09:57 to 10:11. That's 0.06-0.15 GiB a minute a task at about 130 min, slowing but not level.
+    These are `MaxRSS` readings, high-water marks, so they can't fall even if a run frees memory. (`tier2_orc`'s and
+    `tier4_orc`'s means lose their largest tasks as those are killed.)
   - That is 10-16 GiB a run, against `slices/README.md`'s 4.6-6 GB at five to ten years and its measured bounded save
     of 8.2 GB.
   - Where the README's figure comes from: round 6g's "a bounded network run holds at most about 6 GB" is
@@ -129,8 +153,11 @@ Each plan's status, from `orc.sh status twin`, is in [`jobs/`](jobs).
     stock records grow with the days".
   - Round 6f's unbounded model, in that README and in `twin/bench6.py`, was about 5 GB a network run at two years
     and 25 GB at five. The runs on ORC are above even that for the two-year tiers.
-  - By 09:46, three tasks had been OOM-killed at 64G, 85-115 min into their runs: `tier4_orc`'s jobs 14 (09:25, its
-    largest) and 10 (09:45), and `tier2_orc`'s job 6 (09:33). Each goes back in at 128G at its plan's next cron minute.
+  - By 10:11, eight tasks had been OOM-killed at 64G, all of the two-year `tier2_orc` and `tier4_orc`, 1 h 35 min to 2 h
+    18 min into their tasks ([`jobs/oom_1011.txt`](jobs/oom_1011.txt)). They were `tier4_orc`'s jobs 14 (09:25), 10
+    (09:45), 13 (09:59) and 12 (10:07), and `tier2_orc`'s jobs 6 (09:33), 19 (09:51), 3 (09:58) and 18 (10:10). Each
+    goes back in at 128G at its plan's next cron minute, :32 for `tier2_orc` and :42 for `tier4_orc`. Job 14 did at
+    09:42. `tier1b_orc`'s and `tier3_orc`'s largest tasks are at 63.2 and 64.0 GiB of 64G.
   - The two-year tiers' runs (`tier2-5_orc`) stop at day 730, which caps their memory. The five- and ten-year runs
     (`tier1b_orc`, `decade` ×2, `bound_max`) carry on for many tasks, so within a task theirs keeps growing. At about
     0.06-0.12 GiB a minute a run, they would pass 128G and 192G a few hours into a task, before their first save at
@@ -261,8 +288,9 @@ and high agree, since its fits reach the GP's cap of 600 and nothing is extrapol
 - `checks.txt`: step 0's commands and output.
 - `gpcheck/`: the native failure, the per-function probes, the full check in the image, a plan task's check, and the
   scripts and job that made them.
-- `jobs/`: the queue at the snapshot, the job table, each plan's `orc.sh status twin`, and `memory.txt`, the tasks'
-  `MaxRSS` readings.
+- `jobs/`: the queue at the 08:04 snapshot, the job table, each plan's `orc.sh status twin`, and `memory.txt`, the
+  tasks' `MaxRSS` readings. `squeue_1011.txt` and `jobtable_1011.md` are the queue at 10:11, and `oom_1011.txt` lists
+  every OOM kill since 07:45 UTC.
 - `memtest/`: one run natively, in the image and on a GitHub runner, for its memory.
 - `logs/`: job 16274611's log and the submit logs:
   - `r6g_submit_native.log`: the native first attempt, withdrawn;

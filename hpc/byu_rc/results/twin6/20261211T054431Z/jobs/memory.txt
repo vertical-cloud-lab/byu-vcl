@@ -75,3 +75,37 @@ saas_bofn      MEM 16G     longest 2:42:41  tasks  3  MaxRSS GiB max   8.7 mean 
       1        twin6-tier4_orc  OUT_OF_MEMORY 
       6        twin6-tier5_orc         FAILED 
       1       twin6-tier1b_orc  OUT_OF_MEMORY 
+at 09:57
+decade_pkgfn3  MEM 96G     longest 2:09:25  tasks  3  MaxRSS GiB max  58.7 mean  53.7
+decade_bofn3   MEM 96G     longest 2:09:19  tasks  3  MaxRSS GiB max  48.1 mean  42.7
+tier1b_orc     MEM 64G     longest 2:09:06  tasks  8  MaxRSS GiB max  62.0 mean  51.2
+bound_max      MEM 96G     longest 2:08:57  tasks  6  MaxRSS GiB max  50.3 mean  42.2
+tier2_orc      MEM 64G     longest 2:08:22  tasks 19  MaxRSS GiB max  63.1 mean  54.5
+tier4_orc      MEM 128G/64G longest 2:07:55  tasks 15  MaxRSS GiB max  63.3 mean  51.5
+tier5_orc      MEM 64G     longest 2:07:42  tasks  8  MaxRSS GiB max  30.5 mean  23.6
+tier3_orc      MEM 64G     longest 2:07:14  tasks 16  MaxRSS GiB max  62.0 mean  48.5
+saas_max       MEM 16G     longest 3:23:22  tasks  4  MaxRSS GiB max   7.6 mean   7.3
+saas_orc       MEM 16G     longest 3:17:43  tasks  6  MaxRSS GiB max   6.4 mean   5.9
+saas_bofn      MEM 16G     longest 2:56:59  tasks  3  MaxRSS GiB max   8.8 mean   8.7
+      6        twin6-tier2_orc         FAILED 
+      5        twin6-tier2_orc  OUT_OF_MEMORY 
+      2        twin6-tier4_orc  OUT_OF_MEMORY 
+      6        twin6-tier5_orc         FAILED 
+      1       twin6-tier1b_orc  OUT_OF_MEMORY 
+at 10:11
+decade_pkgfn3  MEM 96G     longest 2:23:30  tasks  3  MaxRSS GiB max  58.7 mean  54.6
+decade_bofn3   MEM 96G     longest 2:23:24  tasks  3  MaxRSS GiB max  49.1 mean  44.6
+tier1b_orc     MEM 64G     longest 2:23:11  tasks  8  MaxRSS GiB max  63.2 mean  52.7
+bound_max      MEM 96G     longest 2:23:02  tasks  6  MaxRSS GiB max  50.3 mean  43.2
+tier2_orc      MEM 64G     longest 2:22:27  tasks 17  MaxRSS GiB max  63.9 mean  55.1
+tier4_orc      MEM 128G/64G longest 2:22:00  tasks 13  MaxRSS GiB max  60.9 mean  51.9
+tier5_orc      MEM 64G     longest 2:21:47  tasks  8  MaxRSS GiB max  30.8 mean  24.8
+tier3_orc      MEM 64G     longest 2:21:20  tasks 16  MaxRSS GiB max  64.0 mean  50.6
+saas_max       MEM 16G     longest 3:37:27  tasks  4  MaxRSS GiB max   7.6 mean   7.4
+saas_orc       MEM 16G     longest 3:31:48  tasks  6  MaxRSS GiB max   6.4 mean   5.9
+saas_bofn      MEM 16G     longest 3:11:04  tasks  3  MaxRSS GiB max   9.0 mean   8.8
+      6        twin6-tier2_orc         FAILED 
+      7        twin6-tier2_orc  OUT_OF_MEMORY 
+      4        twin6-tier4_orc  OUT_OF_MEMORY 
+      6        twin6-tier5_orc         FAILED 
+      1       twin6-tier1b_orc  OUT_OF_MEMORY 
