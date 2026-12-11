@@ -84,11 +84,11 @@ Each plan's status, from `orc.sh status twin`, is in [`jobs/`](jobs).
 
 **`MEM`: the network plans need much more than `slices/README.md` gives them.** This is the one open problem.
 
-- **At the README's values, every network task neared its limit within its first hour, and eight were OOM-killed.**
+- **At the README's values, every network task neared its limit within its first hour, and sixteen were OOM-killed.**
   - Near the limit: `decade_bofn3` held 28.5-31.6 GiB of 32, `tier1b_orc` 22.5-23.4 of 24, `tier2_orc` up to 23.7 of
     24 at 48 min, and `bound_max` 27.3-33.0 of 48.
-  - Killed: six of `tier1b_orc` (`MaxRSS` 24.0 GiB) and two of `decade_pkgfn3` (32.0 GiB), 35-60 min into their runs,
-    before any save.
+  - Killed: seven of `tier1b_orc` and seven of `tier2_orc` at 24G (`MaxRSS` 24.0 GiB), and two of `decade_pkgfn3` at
+    32G (32.0 GiB). That was 35-63 min into their runs, before any save.
 - **It is real heap.**
   - A running `tier1b_orc` task's cgroup held 23.2 GiB of anonymous memory, 40 MiB of file cache and 36 KiB of shmem.
   - Its four single-threaded run processes held 8.4, 6.7, 4.7 and 3.8 GiB.
@@ -101,33 +101,43 @@ Each plan's status, from `orc.sh status twin`, is in [`jobs/`](jobs).
 - **Memory since then.** Each task's `MaxRSS`, mean / largest, in GiB, with the runs' minutes since they started after
   the GP check (`sstat`, [`jobs/memory.txt`](jobs/memory.txt)):
 
-| Plan | `MEM` | 08:13 (~13 min) | 08:28 (~28 min) | 08:43 (~43 min) | 09:00 (~60 min) | 09:19 (~79 min) |
-|---|---|---|---|---|---|---|
-| `tier1b_orc` | 64G | 4.3 / 5.7 | 14.2 / 19.6 | 22.5 / 27.7 | 35.9 / 46.5 | 40.2 / 52.4 |
-| `tier2_orc` | 64G | 6.6 / 10.0 | 18.3 / 26.2 | 28.4 / 35.3 | 39.5 / 54.4 | 46.4 / 60.6 |
-| `tier3_orc` | 64G | 3.6 / 4.5 | 13.5 / 20.3 | 24.0 / 34.6 | 35.0 / 44.9 | 40.0 / 51.4 |
-| `tier4_orc` | 64G | 3.8 / 5.3 | 17.2 / 23.7 | 28.3 / 38.6 | 41.1 / 55.2 | 47.1 / 63.9 |
-| `tier5_orc` | 64G | 3.1 / 3.3 | 3.5 / 3.6 | 4.8 / 5.4 | 9.5 / 12.1 | 13.9 / 16.8 |
-| `decade_pkgfn3` | 96G | 4.0 / 4.0 | 15.0 / 18.1 | 22.3 / 27.3 | 31.3 / 34.2 | 38.9 / 42.1 |
-| `decade_bofn3` | 96G | 4.2 / 5.4 | 12.1 / 13.4 | 19.3 / 21.5 | 28.3 / 31.3 | 32.7 / 38.7 |
-| `bound_max` | 96G | 5.1 / 6.4 | 13.7 / 17.3 | 22.1 / 29.0 | 28.9 / 34.4 | 34.6 / 40.4 |
-| `saas_max` | 16G | 6.9 / 7.1 | 6.9 / 7.2 | 7.0 / 7.3 | 7.1 / 7.4 | 7.2 / 7.5 |
-| `saas_orc` | 16G | 5.2 / 5.5 | 5.3 / 5.7 | 5.5 / 5.8 | 5.6 / 5.9 | 5.7 / 6.1 |
-| `saas_bofn` | 16G | 6.9 / 7.0 | 7.2 / 7.4 | 7.5 / 7.8 | 7.8 / 8.0 | 8.2 / 8.4 |
+| Plan | `MEM` | 08:13 (~13 min) | 08:28 (~28 min) | 08:43 (~43 min) | 09:00 (~60 min) | 09:19 (~79 min) | 09:43 (~103 min) |
+|---|---|---|---|---|---|---|---|
+| `tier1b_orc` | 64G | 4.3 / 5.7 | 14.2 / 19.6 | 22.5 / 27.7 | 35.9 / 46.5 | 40.2 / 52.4 | 48.1 / 62.0 |
+| `tier2_orc` | 64G | 6.6 / 10.0 | 18.3 / 26.2 | 28.4 / 35.3 | 39.5 / 54.4 | 46.4 / 60.6 | 51.9 / 63.1 |
+| `tier3_orc` | 64G | 3.6 / 4.5 | 13.5 / 20.3 | 24.0 / 34.6 | 35.0 / 44.9 | 40.0 / 51.4 | 45.3 / 57.1 |
+| `tier4_orc` | 64G | 3.8 / 5.3 | 17.2 / 23.7 | 28.3 / 38.6 | 41.1 / 55.2 | 47.1 / 63.9 | 50.6 / 64.0 |
+| `tier5_orc` | 64G | 3.1 / 3.3 | 3.5 / 3.6 | 4.8 / 5.4 | 9.5 / 12.1 | 13.9 / 16.8 | 21.5 / 25.5 |
+| `decade_pkgfn3` | 96G | 4.0 / 4.0 | 15.0 / 18.1 | 22.3 / 27.3 | 31.3 / 34.2 | 38.9 / 42.1 | 50.9 / 56.8 |
+| `decade_bofn3` | 96G | 4.2 / 5.4 | 12.1 / 13.4 | 19.3 / 21.5 | 28.3 / 31.3 | 32.7 / 38.7 | 40.1 / 43.3 |
+| `bound_max` | 96G | 5.1 / 6.4 | 13.7 / 17.3 | 22.1 / 29.0 | 28.9 / 34.4 | 34.6 / 40.4 | 40.1 / 43.9 |
+| `saas_max` | 16G | 6.9 / 7.1 | 6.9 / 7.2 | 7.0 / 7.3 | 7.1 / 7.4 | 7.2 / 7.5 | 7.3 / 7.6 |
+| `saas_orc` | 16G | 5.2 / 5.5 | 5.3 / 5.7 | 5.5 / 5.8 | 5.6 / 5.9 | 5.7 / 6.1 | 5.8 / 6.2 |
+| `saas_bofn` | 16G | 6.9 / 7.0 | 7.2 / 7.4 | 7.5 / 7.8 | 7.8 / 8.0 | 8.2 / 8.4 | 8.5 / 8.7 |
 
 - **What the readings show.**
-  - The network tasks' means grew 8-13 GiB in each quarter hour at first, and 4-8 GiB in the 19 minutes from 09:00 to
-    09:19. So the growth is slowing.
-  - That is 10-16 GiB a run at about 80 min, against the README's model of 4.6-6 GB at five to ten years and its
-    measured bounded save of 8.2 GB.
-  - It fits GP state growing with rows squared until the GPs reach their bound, then levelling off. The event logs and
-    stock records still grow every day.
-  - At 09:19 the largest `tier4_orc` task held 63.9 GiB of its 64.
+  - The network tasks' means grew 8-13 GiB in each quarter hour at first. From 09:00 to 09:19 they grew 4-8 GiB, and
+    from 09:19 to 09:43 another 5-12 GiB. So there is no plateau yet at about 100 min.
+  - That is 10-16 GiB a run, against `slices/README.md`'s 4.6-6 GB at five to ten years and its measured bounded save
+    of 8.2 GB.
+  - Two tasks have been OOM-killed at 64G, 85-95 min into their runs: `tier4_orc`'s job 14 at 09:25, its largest, and
+    `tier2_orc`'s job 6 at 09:33.
+  - The two-year tiers (`tier2-5_orc`, runs to day 730) free a run's memory when it ends. The five- and ten-year plans
+    (`tier1b_orc`, `decade` ×2, `bound_max`) keep theirs growing. At about 0.06-0.12 GiB a minute a run, they would pass
+    128G and 192G a few hours into a task, before their first save at `HOURS`. If so, each such task loses its work
+    and goes back in every hour.
 - **Second raise, 09:03, for the resubmits.** The cron lines now ask for 128G (`tier1b_orc`, `tier2-5_orc`) and 192G
   (`decade` ×2, `bound_max`). Running tasks keep 64G and 96G, so the ones that OOM come back with the new values.
-- **Whether that holds through a whole task is not known.** If the growth keeps halving, the tier plans would level off
-  around 50-57 GiB on average and 70-75 at most, inside 128G.
-- **Checking it.** `sacct -X -S <day> -o JobName%22,State%14,MaxRSS | grep twin6` shows any `OUT_OF_MEMORY`. Then raise
+- **Whether that holds through a whole task is not known.** It should for the two-year tiers. For the five- and
+  ten-year plans, it holds only if their memory levels off. The cron lines go on resubmitting until someone decides,
+  and the choice is Sterling's:
+  - bound the twin's memory;
+  - run fewer runs at once in a task (`CPUS=1` or `2`, so a run has more of the task's memory);
+  - ask for far more memory a task;
+  - or pause those cron lines.
+- **The resubmits work.** At 09:42 the cron line resubmitted `tier4_orc`'s job 14 at 128G, in the image, as intended.
+- **Checking it.** `sacct -X -S <date>T00:00 -o JobName%22,State%14,ReqMem,MaxRSS | grep twin6` shows any
+  `OUT_OF_MEMORY`. ORC's clock is MST, UTC-7, and `-S` takes it. Then raise
   `MEM` in `~/vcl_hpc/r6g_cron_lines_sif.txt` and run `bash ~/vcl_hpc/r6g_cron_set_sif.sh`.
 - **The SAAS plans are fine:** 5-8 GiB of their 16G.
 - **Does the image itself use more memory?** [`memtest/`](memtest) ran one run of `tier1b_orc` alone on ORC, natively
