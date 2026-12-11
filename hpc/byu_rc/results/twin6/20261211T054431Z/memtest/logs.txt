@@ -1,0 +1,11 @@
+model name	: AMD EPYC 7763 64-Core Processor
+mode native on m12-2-6
+1 ids, 0 already done, 1 to run (0 carried on from a checkpoint)
+  arms r6c_vertical_parallel_pkgfn3_generous_s0: stopped at day 301 and saved to out/twin6/checkpoints/r6c_vertical_parallel_pkgfn3_generous_s0.ckpt.xz (26.5 MB); the next job given this id carries it on
+max RSS KiB: 1796978060 4666860
+====
+model name	: AMD EPYC 7763 64-Core Processor
+mode image on m12-3-18
+1 ids, 0 already done, 1 to run (0 carried on from a checkpoint)
+  arms r6c_vertical_parallel_pkgfn3_generous_s0: stopped at day 310 and saved to out/twin6/checkpoints/r6c_vertical_parallel_pkgfn3_generous_s0.ckpt.xz (44.9 MB); the next job given this id carries it on
+max RSS KiB: 1796978215 9168944
