@@ -596,17 +596,30 @@ def request_communities(call, record_id, slugs) -> None:
 
     Runs after publishing, through the records API, so it can only warn: a missing community (the
     sandbox has none of ours), an existing membership or a pending request never undoes a publish.
-    The community owner may have to accept the first request in the community's Requests tab.
+    The uploading account is a curator of its community, so it then accepts its own request; where
+    it isn't (403), the request waits for the community owner in the community's Requests tab.
     """
     for slug in slugs:
         r = call("POST", f"/records/{record_id}/communities", json={"communities": [{"id": slug}]},
                  ok=(200, 201, 400, 403, 404, 409, 422))
         body = r.text[:200].replace("\n", " ")
-        if r.status_code in (200, 201):
-            errs = (r.json() or {}).get("errors") or []
-            print(f"community {slug}: " + ("requested" if not errs else f"not requested ({str(errs)[:160]})"))
-        else:
+        if r.status_code not in (200, 201):
             print(f"community {slug}: not requested (HTTP {r.status_code}: {body})")
+            continue
+        out = r.json() or {}
+        errs = out.get("errors") or []
+        if errs:
+            print(f"community {slug}: not requested ({str(errs)[:160]})")
+            continue
+        for p in out.get("processed") or []:
+            req = p.get("request") or {}
+            rid = p.get("request_id") or req.get("id")
+            if not rid or req.get("status", "submitted") != "submitted":
+                print(f"community {slug}: requested ({req.get('status') or 'no request id'})")
+                continue
+            a = call("POST", f"/requests/{rid}/actions/accept", json={}, ok=(200, 201, 400, 403, 404, 409))
+            print(f"community {slug}: " + ("requested and accepted" if a.status_code in (200, 201) else
+                                           f"requested; waiting for the owner (accept: HTTP {a.status_code})"))
 
 
 DESCRIPTION = """<p>Transcripts of Claude Code sessions run by the {whose}, from the GitHub Actions
