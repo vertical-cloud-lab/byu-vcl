@@ -1,0 +1,15 @@
+{
+ "plan": "tier5",
+ "job": 1,
+ "slice": "tier5-1",
+ "runs": {
+  "r6c_conventional_external_pkgfn3_generous_s0_hpc256_d730": "row",
+  "r6c_conventional_external_bofn3_generous_s0_hpc256_d730": "row",
+  "r6c_vertical_parallel_fast_generous_s0_hpc256_d730": "row",
+  "r6c_conventional_external_fast_generous_s0_hpc256_d730": "row"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 4,
+ "n_waiting": 0
+}

@@ -1,0 +1,5 @@
+4 ids, 0 already done, 4 to run (0 carried on from a checkpoint)
+  hpc256 r6c_conventional_external_fast_generous_s6_hpc256_d730: Al 0.804 Cu 0.686 (8949.8 s; 8954 s in)
+  hpc256 r6c_vertical_parallel_fast_generous_s6_hpc256_d730: Al 0.830 Cu 0.733 (9431.1 s; 9440 s in)
+  hpc256 r6c_conventional_external_bofn3_generous_s6_hpc256_d730: Al 0.814 Cu 0.711 (9550.1 s; 9554 s in)
+  hpc256 r6c_conventional_external_pkgfn3_generous_s6_hpc256_d730: Al 0.804 Cu 0.676 (9808.8 s; 9812 s in)
