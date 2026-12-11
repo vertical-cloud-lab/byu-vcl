@@ -1,0 +1,1 @@
+Failed to scrape https://www.isomorphiclabs.com/articles/the-next-frontier-of-drug-discovery (HTTP 404). The website you target respond with an unexpected status code (>400) - The scrapped url: https://www.isomorphiclabs.com/articles/the-next-frontier-of-drug-discovery respond with 404 - Not Found: . Hint: The page may not be accessible.

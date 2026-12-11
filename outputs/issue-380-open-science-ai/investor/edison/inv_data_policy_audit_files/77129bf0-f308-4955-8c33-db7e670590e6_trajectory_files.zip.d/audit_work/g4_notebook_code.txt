@@ -1,0 +1,665 @@
+from pathlib import Path
+print(Path('/workspace/part4_preregistration.md').read_text())
+print('\nWORKSPACE', list(Path('/workspace/audit_work').glob('*')) if Path('/workspace/audit_work').exists() else 'none')
+
+# NEXT CELL
+
+from pathlib import Path
+p=Path('/workspace/part4_preregistration.md')
+print(p.read_text() if p.exists() else 'Requested preregistration is not present in this filesystem; using the explicit H16 rules in the task.')
+print('workspace:',[str(x) for x in Path('/workspace').iterdir()])
+Path('/workspace/audit_work').mkdir(exist_ok=True)
+
+# NEXT CELL
+
+import asyncio, json, re, httpx, datetime
+from e14c.web import web_search, fetch_parsed_page, save_citation, cite_doi
+queries=[
+'CHARM Therapeutics DragonFold proprietary data dataset open source',
+'"Anew Labs" drug discovery data ByteDance',
+'Chai Discovery Chai-1 Chai-2 dataset data availability license weights',
+'Metaphore Biotechnologies proprietary data dataset',
+'Nuritas proprietary peptide database open dataset data availability',
+'Holyvolt battery proprietary data dataset open']
+async def search(q):
+    try: return {'query':q,'results':await web_search(q,num_results=6)}
+    except Exception as e:return {'query':q,'error':str(e)}
+results=await asyncio.gather(*(search(q) for q in queries))
+Path('/workspace/audit_work/g4_searches.json').write_text(json.dumps(results,indent=2))
+for r in results:
+ print('\nQUERY',r['query'])
+ for x in r.get('results',[]): print(x['title'],x['url'],'\n',x.get('snippet','')[:850])
+
+# NEXT CELL
+
+for r in results[1:5]:
+ print('\nQUERY',r['query'])
+ for x in r.get('results',[]): print(x['title'],x['url'],'\n',x.get('snippet','')[:1400])
+
+# NEXT CELL
+
+for r in results[2:4]:
+ print('\nQUERY',r['query'])
+ for x in r.get('results',[]): print(x['title'],x['url'],'\n',x.get('snippet','')[:1300])
+print('\nANEW RESULTS URLS',[(x['title'],x['url']) for x in results[1]['results']])
+
+# NEXT CELL
+
+qs=['"Anew Labs" official AnewOmni dataset github','site:chaidiscovery.com proprietary data dataset open','site:metaphorebio.com data proprietary','site:nuritas.com "proprietary" "data"','site:holyvolt.com data proprietary','"CHARM Therapeutics" "data" "proprietary"']
+more=await asyncio.gather(*(search(q) for q in qs));results.extend(more)
+for r in more:
+ print('\n',r['query'])
+ for x in r.get('results',[]):print(x['url'],'\n',x.get('snippet','')[:1000])
+Path('/workspace/audit_work/g4_searches.json').write_text(json.dumps(results,indent=2))
+
+# NEXT CELL
+
+pages={}
+urls=['https://charmtx.com/dragon-a-top-performing-structure-prediction-model-for-small-molecule-discovery/','https://charmtx.com/integrating-dragonfold-with-fep-advancing-ai-driven-drug-discovery/','https://anewbt.com/','https://www.chaidiscovery.com/news/introducing-chai-1','https://www.chaidiscovery.com/news/introducing-chai-2','https://www.metaphorebio.com/','https://www.nuritas.com/','https://www.holyvolt.com/']
+async def page(u):
+ try:
+  t=await fetch_parsed_page(u);pages[u]=t;return u,t
+ except Exception as e:pages[u]='ERROR '+str(e);return u,pages[u]
+ps=await asyncio.gather(*(page(u) for u in urls))
+for u,t in ps:
+ print('\nURL',u,'CHARS',len(t))
+ print(t[:3500] if 'anew' in u or 'metaphore' in u or 'holyvolt' in u else '\n'.join([l for l in t.splitlines() if any(w in l.lower() for w in ['data','proprieta','open','weight','github','zenodo','paper'])])[:6500])
+Path('/workspace/audit_work/g4_pages.json').write_text(json.dumps(pages,indent=2))
+
+# NEXT CELL
+
+for u in ['https://anewbt.com/','https://www.chaidiscovery.com/news/introducing-chai-1','https://www.chaidiscovery.com/news/introducing-chai-2']:
+ print('\n',u,'\n',pages[u])
+for r in more[1:5]:
+ print('\n',r['query'])
+ for x in r['results'][:4]:print(x['url'],'\n',x.get('snippet','')[:1600])
+
+# NEXT CELL
+
+# Focused snippets from Chai pages
+for u in ['https://www.chaidiscovery.com/news/introducing-chai-1','https://www.chaidiscovery.com/news/introducing-chai-2']:
+ print(u)
+ for l in pages[u].splitlines():
+  if any(w in l.lower() for w in ['data','weight','open','report','github','zenodo','propriet']): print(l)
+print('\nMETAPHORE',more[2]['results'][0]['url'],more[2]['results'][0].get('snippet',''))
+print('\nNURITAS')
+for x in more[3]['results'][:3]:print(x['url'],x.get('snippet','')[:1800])
+
+# NEXT CELL
+
+qs=['"Chai Discovery" dataset license zenodo data availability','"AnewSampling" github dataset license','"AnewOmni" github data availability','"Nuritas" dataset zenodo figshare data availability','"Metaphore" dataset github data availability','"Holyvolt" "dataset" open','"CHARM-Tx" dataset license DragonFold']
+batch=await asyncio.gather(*(search(q) for q in qs));results.extend(batch)
+for r in batch:
+ print('\n',r['query'])
+ for x in r.get('results',[])[:5]:print(x['url'],'\n',x.get('snippet','')[:950])
+Path('/workspace/audit_work/g4_searches.json').write_text(json.dumps(results,indent=2))
+
+# NEXT CELL
+
+for r in batch[1:5]:
+ print('\n',r['query'])
+ for x in r.get('results',[]):print(x['url'],'\n',x.get('snippet','')[:1600])
+
+# NEXT CELL
+
+newurls=['https://anewbt.com/research/anewsampling','https://anewbt.com/research/anewomni','https://anewbt.com/research/scnext','https://anewbt.com/research/scpertbench','https://anewbt.com/research/immunoseq','https://anewbt.com/research/dpsa','https://anewbt.com/research/anewsynth','https://www.metaphorebio.com/science','https://www.nuritas.com/12-functional-food-beverage-trends/','https://github.com/bytedance/AnewOmni','https://github.com/chaidiscovery/chai-lab','https://github.com/CHARM-Tx/paper-DragonFold-FEP']
+ps2=await asyncio.gather(*(page(u) for u in newurls))
+for u,t in ps2:
+ print('\nURL',u,'CHARS',len(t))
+ for l in t.splitlines():
+  if any(w in l.lower() for w in ['data','licen','github','hugging','weight','proprie','biorxiv','doi.org','zenodo']):print(l[:2000])
+Path('/workspace/audit_work/g4_pages.json').write_text(json.dumps(pages,indent=2))
+
+# NEXT CELL
+
+for u in ['https://github.com/bytedance/AnewOmni','https://www.metaphorebio.com/science','https://anewbt.com/research/immunoseq','https://anewbt.com/research/dpsa','https://anewbt.com/research/anewsynth']:
+ t=pages[u]
+ if 'github.com' in u:t=t[t.find('# Anew'): ] if '# Anew' in t else t[-12000:]
+ print('\n',u,'\n',t[:10000])
+print('\nNuritas candidates:')
+for x in batch[3]['results']: print(x['url'],x.get('snippet','')[:1500])
+
+# NEXT CELL
+
+# Fetch compact raw repository material via GitHub's documented REST API.
+api={}
+async def getj(u):
+ async with httpx.AsyncClient(follow_redirects=True,timeout=45) as c:
+  r=await c.get(u,headers={'Accept':'application/vnd.github+json'});r.raise_for_status();api[u]=r.json();return r.json()
+repo_urls=['https://api.github.com/repos/bytedance/AnewOmni','https://api.github.com/repos/CHARM-Tx/paper-DragonFold-FEP','https://api.github.com/orgs/chaidiscovery/repos?per_page=100','https://api.github.com/orgs/CHARM-Tx/repos?per_page=100']
+for u in repo_urls:
+ try:
+  j=await getj(u)
+  print(u,[(x['name'],x.get('description'),x.get('license')) for x in j] if isinstance(j,list) else {k:j.get(k) for k in ['full_name','license','default_branch','homepage','description']})
+ except Exception as e:print(type(e).__name__,str(e)[:100])
+for u in ['https://github.com/bytedance/AnewOmni','https://www.metaphorebio.com/science']:
+ print('\n',u)
+ t=pages[u]
+ for l in t.splitlines():
+  if ('github' not in l.lower() or 'huggingface' in l.lower()) and any(w in l.lower() for w in ['licen','dataset','data','weight','huggingface','checkpoint']):print(l[:1800])
+Path('/workspace/audit_work/g4_api.json').write_text(json.dumps(api,indent=2))
+
+# NEXT CELL
+
+u='https://github.com/bytedance/AnewOmni';t=pages[u]
+for keyword in ['## Model Checkpoints','# License']:
+ k=t.find(keyword); print(t[k:k+2200])
+# Additional precision searches, including company-specific papers and datasets.
+qs=['site:chaidiscovery.com "proprietary" "data"','"Chai-2" "data availability"','"AnewOmni" "dataset" "license"','"Anew Labs" "proprietary" "data"','"Nuritas" "Data Availability Statement"','"Metaphore Biotechnologies" "dataset"','"Wildcat Discovery Technologies" dataset license repository']
+batch2=await asyncio.gather(*(search(q) for q in qs));results.extend(batch2)
+for r in batch2:
+ print('\n',r['query'])
+ for x in r.get('results',[])[:4]:print(x['url'],'\n',x.get('snippet','')[:1200])
+Path('/workspace/audit_work/g4_searches.json').write_text(json.dumps(results,indent=2))
+
+# NEXT CELL
+
+for r in batch2[:6]:
+ print('\n',r['query'])
+ for x in r.get('results',[])[:4]:print(x['url'],'\n',x.get('snippet','')[:1500])
+
+# NEXT CELL
+
+for i in [2,3,4]:
+ r=batch2[i];print('\n',r['query'])
+ for x in r['results'][:5]: print(x['url'],'\n',x.get('snippet','')[:1400])
+# Read paper HTML and repository release pages through the parsing service.
+paper_urls=['https://www.biorxiv.org/content/10.64898/2026.03.12.711044v1.full','https://www.biorxiv.org/content/10.64898/2026.03.10.710952v2.full','https://www.mdpi.com/2227-9059/9/3/276','https://github.com/bytedance/AnewOmni/releases/tag/init','https://huggingface.co/chaidiscovery/chai-1','https://www.biorxiv.org/content/10.1101/2024.10.10.615955v2.full']
+pp=await asyncio.gather(*(page(u) for u in paper_urls))
+for u,t in pp:
+ print('\nPAPER',u,len(t))
+ for m in re.finditer(r'(?i)data availability|data and code|code availability|proprietary|licen[cs]e|huggingface',t): print(t[max(0,m.start()-120):m.start()+900][:1020])
+Path('/workspace/audit_work/g4_pages.json').write_text(json.dumps(pages,indent=2))
+
+# NEXT CELL
+
+for u in paper_urls[:3]:
+ t=pages[u];print('\n',u,'CHARS',len(t))
+ for term in ['Data Availability','Data availability','Code Availability','Code availability','proprietary','available on request','confidential','AnewSampling-DB']:
+  matches=list(re.finditer(re.escape(term),t))
+  for m in matches[:3]:print(t[max(0,m.start()-100):m.start()+1100])
+for i in [3,4]:
+ r=batch2[i];print('\n',r['query'])
+ for x in r['results'][:4]: print(x['url'],x.get('snippet','')[:1400])
+
+# NEXT CELL
+
+for u in [paper_urls[1],paper_urls[2]]:
+ t=pages[u];print('\n',u)
+ for term in ['## Data','Data Availability Statement','proprietary','Code availability','AnewSampling-DB']:
+  ms=list(re.finditer(re.escape(term),t))
+  for m in ms[:2]:print(t[max(0,m.start()-100):m.start()+1400])
+print('\nANEW proprietary search')
+for x in batch2[3]['results'][:3]:print(x['url'],x.get('snippet','')[:2300])
+print('\nCHARM entire blog excerpt')
+t=pages[urls[0]];print(t[2500:7200])
+
+# NEXT CELL
+
+# Download the company-hosted Chai-2 technical report using streaming.
+out=Path('/workspace/audit_work/g4_sources');out.mkdir(exist_ok=True)
+download_log=[]
+async def download(u,dest):
+ async with httpx.AsyncClient(follow_redirects=True,timeout=90) as c:
+  async with c.stream('GET',u) as r:
+   r.raise_for_status()
+   with open(dest,'wb') as f:
+    async for chunk in r.aiter_bytes(): f.write(chunk)
+   download_log.append({'url':u,'file':str(dest),'retrieved_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'headers':dict(r.headers)})
+ await asyncio.sleep(0)
+ return str(dest)
+await download('https://chaiassets.com/chai-2/paper/technical_report.pdf',out/'chai2_technical_report.pdf')
+from e14c.read import read
+parsed=read(out/'chai2_technical_report.pdf')
+chai2=(parsed/'contents.md').read_text()
+print('Chai2 report',len(chai2))
+for term in ['proprietary','data availability','Data Availability','released','training data','dataset','sequences']:
+ print('\nTERM',term)
+ for m in list(re.finditer(re.escape(term),chai2,re.I))[:5]:print(chai2[max(0,m.start()-130):m.start()+650])
+Path('/workspace/audit_work/g4_sources/chai2_technical_report_extracted.md').write_text(chai2)
+
+# NEXT CELL
+
+qs=['"AnewDPSA" dataset github','"AnewSampling-DB" download license','"Anew Labs" "data" "proprietary" -site:ai4s.fyi -site:yourstory.com','"Chai Discovery" "proprietary data" -Pfizer -site:pharmexec.com','"CHARM Therapeutics" "proprietary structures"','"Nuritas" "dataset" "zenodo"','"Metaphore Biotechnologies" publication data availability repository']
+batch3=await asyncio.gather(*(search(q) for q in qs));results.extend(batch3)
+for r in batch3:
+ print('\n',r['query'])
+ for x in r.get('results',[])[:4]:print(x['url'],'\n',x.get('snippet','')[:1600])
+# Primary Nuritas newer paper
+await page('https://www.mdpi.com/2304-8158/14/7/1180')
+t=pages['https://www.mdpi.com/2304-8158/14/7/1180']; k=t.find('## Data Availability');print('\nNuritas paper availability:',t[k:k+1600])
+Path('/workspace/audit_work/g4_searches.json').write_text(json.dumps(results,indent=2))
+Path('/workspace/audit_work/g4_pages.json').write_text(json.dumps(pages,indent=2))
+
+# NEXT CELL
+
+# Investigate newly found Anew-authored dataset record carefully.
+zurl='https://zenodo.org/records/22249744'
+u,t=await page(zurl)
+print(t[:18000])
+print('\nOTHER PRIMARY PROPRIETARY HITS')
+for i in [2,3,4,5]:
+ print('\n',batch3[i]['query'])
+ for x in batch3[i]['results'][:3]:print(x['url'],x.get('snippet','')[:1600])
+Path('/workspace/audit_work/g4_pages.json').write_text(json.dumps(pages,indent=2))
+
+# NEXT CELL
+
+t=pages[zurl]
+print(t[6000:])
+print('\nAnew proprietary hits:')
+for x in batch3[2]['results'][:4]:print(x['url'],x.get('snippet','')[:2200])
+print('\nChai proprietary hits:')
+for x in batch3[3]['results'][:5]:print(x['url'],x.get('snippet','')[:1800])
+print('\nDPSA official page',pages['https://anewbt.com/research/dpsa'])
+
+# NEXT CELL
+
+print(pages[zurl][4300:6200])
+# Obtain data licence and file contents via Zenodo's linked REST API.
+zapi='https://zenodo.org/api/records/22249744'
+async with httpx.AsyncClient(timeout=60,follow_redirects=True) as c:
+ r=await c.get(zapi)
+ print('Zenodo API',r.status_code)
+ if r.is_success:
+  zj=r.json();api[zapi]=zj
+  print('rights',zj.get('metadata',{}).get('license'),zj.get('metadata',{}).get('rights'))
+  print('files',zj.get('files'))
+await download('https://zenodo.org/records/22249744/files/AnewDPSA_public_release.tar.gz?download=1',out/'AnewDPSA_public_release.tar.gz')
+import tarfile,hashlib
+p=out/'AnewDPSA_public_release.tar.gz'
+print('MD5',hashlib.md5(p.read_bytes()).hexdigest())
+with tarfile.open(p) as tar:
+ members=tar.getmembers();print('Files',len(members))
+ print([(m.name,m.size) for m in members][:65])
+ for m in members:
+  if m.isfile() and any(w in m.name.lower() for w in ['readme','license','manifest']):
+   print('\n',m.name,'\n',tar.extractfile(m).read().decode(errors='replace')[:16000])
+Path('/workspace/audit_work/g4_api.json').write_text(json.dumps(api,indent=2))
+
+# NEXT CELL
+
+qs=['site:chaidiscovery.com "data" "generate"','site:chaidiscovery.com "data" "experimental"','site:anewbt.com "in-house"','site:anewbt.com "proprietary"','site:charmtx.com "proprietary" "structures"','"Leveraging Alchemical Free Energy" "confidential"','"Nuritas" "data" "repository" -site:rankless.org -site:zenodo.org']
+batch4=await asyncio.gather(*(search(q) for q in qs));results.extend(batch4)
+for r in batch4:
+ print('\n',r['query'])
+ for x in r.get('results',[])[:4]:print(x['url'],'\n',x.get('snippet','')[:1600])
+Path('/workspace/audit_work/g4_searches.json').write_text(json.dumps(results,indent=2))
+
+# NEXT CELL
+
+for i in [2,3,4,5]:
+ print('\n',batch4[i]['query'])
+ for x in batch4[i]['results'][:4]:print(x['url'],x.get('snippet','')[:1800])
+# Inspect dataset dimensions without unpacking entire archive.
+import pandas as pd
+archive_info=[]
+with tarfile.open(out/'AnewDPSA_public_release.tar.gz') as tar:
+ for m in tar.getmembers():
+  if m.isfile() and m.name.endswith('.csv'):
+   df=pd.read_csv(tar.extractfile(m));archive_info.append({'file':m.name,'rows':len(df),'columns':len(df.columns),'first_columns':list(df.columns[:8])})
+print('\nAnew data table dimensions',archive_info)
+Path('/workspace/audit_work/g4_sources/anewdpsa_validation.json').write_text(json.dumps(archive_info,indent=2))
+
+# NEXT CELL
+
+# Read final essential primary sources.
+final_urls=['https://anewbt.com/research/','https://anewbt.com/research/folding','https://anewbt.com/research/design','https://anewbt.com/news/anewdde-agentic-drug-discovery-engine','https://www.biorxiv.org/content/10.64898/2026.01.06.697862v2.full','https://jobs.ashbyhq.com/chaidiscovery/f9536a79-5e81-4d88-be04-8a654c5082d5','https://github.com/CHARM-Tx','https://huggingface.co/chaidiscovery']
+last=await asyncio.gather(*(page(u) for u in final_urls))
+for u,t in last:
+ print('\n',u,'CHARS',len(t))
+ for l in t.splitlines():
+  if any(w in l.lower() for w in ['propriet','in-house','data avail','data generation','data platform','data continuously','open-source','license','weights']):print(l[:1800])
+# CHARM paper PDF
+try:
+ await download('https://chemrxiv.org/doi/pdf/10.26434/chemrxiv-2025-wv6z9-v2',out/'charm_dragonfold_fep.pdf')
+ d=read(out/'charm_dragonfold_fep.pdf');charmtext=(d/'contents.md').read_text();(out/'charm_dragonfold_fep_extracted.md').write_text(charmtext)
+ print('\nCHARM PAPER',len(charmtext))
+ for term in ['proprietary','in-house','data availability','data and code','available','internal']:
+  for m in list(re.finditer(term,charmtext,re.I))[:5]:print(charmtext[max(0,m.start()-100):m.start()+400])
+except Exception as e: print('CHARM paper retrieval limitation',str(e)[:200])
+Path('/workspace/audit_work/g4_pages.json').write_text(json.dumps(pages,indent=2))
+
+# NEXT CELL
+
+qs=['"Leveraging Alchemical Free Energy Calculations with Accurate Protein Structure Prediction"','site:charmtx.com "in-house" "data"','site:chaidiscovery.com "proprietary dataset"','"AnewSampling" "in-house" "data"']
+batch5=await asyncio.gather(*(search(q) for q in qs));results.extend(batch5)
+for r in batch5:
+ print('\n',r['query'])
+ for x in r['results'][:4]:print(x['url'],x.get('snippet','')[:1900])
+t=pages['https://www.biorxiv.org/content/10.64898/2026.03.10.710952v2.full']
+for m in list(re.finditer('in-house|self-curated|availability|available|proprietary',t,re.I))[:20]: print(t[max(0,m.start()-90):m.start()+350])
+Path('/workspace/audit_work/g4_searches.json').write_text(json.dumps(results,indent=2))
+
+# NEXT CELL
+
+s='Structures are cropped such as to only include groups of contiguous protein residues in proximity to the small molecule, and additional proprietary X-ray structure data can be incorporated into a base model via a fine-tuning procedure as needed.'
+print('CHARM quote words',len(s.split()))
+# Search specifically for shorter exact primary paper evidence.
+r=await search('"DragonFold" "proprietary" "data" "Target"');results.append(r)
+for x in r['results']:print(x['url'],x.get('snippet','')[:2400])
+# Extract precise sentences from Anew paper and Nuritas website.
+t=pages['https://www.biorxiv.org/content/10.64898/2026.03.10.710952v2.full'];k=t.find('#### In-house Dataset');print('\nANEW',t[k:k+1400])
+t=pages['https://www.nuritas.com/12-functional-food-beverage-trends/'];k=t.find('proprietary plant');print('\nNURITAS',t[k-180:k+600])
+# Check CHARM repo readme and licences via raw URL derived from observed file path.
+raw_urls=['https://raw.githubusercontent.com/CHARM-Tx/paper-DragonFold-FEP/main/README.md','https://raw.githubusercontent.com/bytedance/AnewOmni/main/LICENSE','https://raw.githubusercontent.com/chaidiscovery/chai-lab/main/README.md','https://raw.githubusercontent.com/chaidiscovery/chai-lab/main/LICENSE']
+async with httpx.AsyncClient(follow_redirects=True,timeout=45) as c:
+ for u in raw_urls:
+  rr=await c.get(u);print('\nRAW',u,rr.status_code)
+  if rr.is_success:
+   pages[u]=rr.text
+   print(rr.text[:800])
+Path('/workspace/audit_work/g4_searches.json').write_text(json.dumps(results,indent=2))
+
+# NEXT CELL
+
+qs=['"Leveraging Alchemical Free Energy" "Data availability"','"Leveraging Alchemical Free Energy" "github"','"Leveraging Alchemical Free Energy" "Target A" "proprietary"','"Metaphore Biotechnologies" "Hugging Face" OR "Zenodo" OR "figshare" OR "GitHub"','"Nuritas" "model weights" OR "Hugging Face" OR "GitHub"','"Holyvolt" "GitHub" OR "Hugging Face" OR "Zenodo" OR "figshare"']
+extra=await asyncio.gather(*(search(q) for q in qs));results.extend(extra)
+for r in extra:
+ print('\n',r['query'])
+ for x in r['results'][:3]:print(x['url'],x.get('snippet','')[:1400])
+# Anew own feature generation versus public-input data: read exact dataset licence and count.
+print('\nAnew paper ending',pages['https://www.biorxiv.org/content/10.64898/2026.01.06.697862v2.full'][50000:52000])
+Path('/workspace/audit_work/g4_searches.json').write_text(json.dumps(results,indent=2))
+
+# NEXT CELL
+
+print('Retrieval clock:',datetime.datetime.now(datetime.timezone.utc).isoformat())
+# Save bibliography for the company-authored papers and dataset.
+dois=['10.26434/chemrxiv-2025-wv6z9-v2','10.64898/2026.03.10.710952','10.64898/2026.03.12.711044','10.64898/2026.01.06.697862','10.5281/zenodo.22249744','10.1101/2024.10.10.615955','10.1101/2025.07.05.663018','10.3390/biomedicines9030276','10.3390/foods14071180']
+bibs={};citation_errors={}
+for doi in dois:
+ try:
+  bibs[doi]=await cite_doi(doi)
+  print(doi,bibs[doi][:240])
+ except Exception as e:citation_errors[doi]=str(e);print(doi,'CITATION FAILURE',str(e)[:150])
+Path('/workspace/audit_work/g4_bibtex_doi_results.json').write_text(json.dumps({'bibtex':bibs,'errors':citation_errors},indent=2))
+
+# NEXT CELL
+
+# Define exact verbatim basis sentences and cross-check word limits against retained evidence.
+basis={
+'CHARM Therapeutics':'Structures are cropped such as to only include groups of contiguous protein residues in proximity to the small molecule, and additional proprietary X-ray structure data can be incorporated into a base model via a fine-tuning procedure as needed.',
+'Anew Labs':'To further validate the real-world applicability and robustness of AnewSampling, we extended our evaluation to an independent, internal dataset comprising 17 structurally diverse protein-ligand complexes (similarity: [0.06, 0.62]) derived from active drug discovery pipelines.',
+'Chai Discovery':'You will set the vision and execute scaling of Chai’s lab-in-the-loop data platform, working hand-in-hand with our science and research teams.',
+'Metaphore Biotechnologies':'Metaphore starts with biology in living systems, using proprietary functional data and AI/ML to design antibodies with new capabilities.',
+'Nuritas':'Over the last seven years, we have built a proprietary plant-based peptide library in our laboratories and computing power that’s amassed over six million peptides with potential benefits, not yet used in nutrition.',
+'Holyvolt':'We combine AI with two decades of proprietary experimental knowledge and high-throughput physical laboratories to discover, test and validate new material science breakthroughs faster - beginning with battery chemistry.'
+}
+for c,s in basis.items():
+ # Markdown escapes are removed only for checking rendered visible text.
+ corpus='\n'.join(pages.values())+'\n'+'\n'.join(x.get('snippet','')+'\n'+x.get('full_text','') for r in results for x in r.get('results',[]))
+ print(c,len(s.split()),s in corpus.replace('\\[','[').replace('\\]',']'))
+# Inspect CHARM indexed evidence for exact quote retention.
+for r in results:
+ for x in r.get('results',[]):
+  if 'chemrxiv-2025-wv6z9' in x['url'] and basis['CHARM Therapeutics'] in (x.get('snippet','')+x.get('full_text','')):
+   print('CHARM exact evidence retained in query:',r['query'],'source',x['url'])
+
+# NEXT CELL
+
+rows=[
+{'company':'CHARM Therapeutics','data_class':'closed','data_basis':basis['CHARM Therapeutics'],'data_source':'https://chemrxiv.org/doi/pdf/10.26434/chemrxiv-2025-wv6z9-v2','open_datasets':'None qualifying found. Candidate: paper-DragonFold-FEP, public FEP input files for PFKFB3; no explicit open DATA licence found. https://github.com/CHARM-Tx/paper-DragonFold-FEP','open_weights':'unknown',
+'judgment':'Closed, with moderate confidence. The company-authored paper expressly identifies proprietary X-ray structure data used for model fine-tuning, and its website describes fine-tuning on discovery-program data. This is affirmative data-asset evidence, not an inference from a proprietary model alone. No substantial company-generated dataset with an explicit open data licence was found. Plausible alternate: unclear if the paper describes only an optional capability rather than the actual core data policy; partial would require a qualifying licensed release.',
+'evidence_notes':'Company attribution: the ChemRxiv paper lists CHARM Therapeutics authors and affiliation; DOI 10.26434/chemrxiv-2025-wv6z9-v2, version dated 16 March 2025. The exact basis sentence is preserved in multiple primary-paper search extracts in g4_searches.json. Direct PDF download returned HTTP 403, so a full independent examination of that paper\'s data-availability section was not possible. Company technology-team article https://charmtx.com/dragon-a-top-performing-structure-prediction-model-for-small-molecule-discovery/ says: "Finetuning of production-level DragonFold models on specific data from discovery programs – triggerable by anyone (and toward any subselection of data) in the science team." The same article discusses an internal target (Target A) and program-specific experimental potency data. This supports the connection to internal discovery data. The public CHARM-Tx repository README says exactly: "Input files for FEP calculations used by CHARM Tx." Its visible root contains PFKFB3 and README.md, with no licence file or separate data-licence grant found; this release is not qualifying merely because it is publicly downloadable. PDB and Runs-n-Poses are public external inputs/benchmarks, not company-generated open datasets. Company blog https://charmtx.com/integrating-dragonfold-with-fep-advancing-ai-driven-drug-discovery/ links the paper and calls DragonFold proprietary; model proprietariness is not itself treated as data evidence.',
+'weights_source':'https://charmtx.com/dragon-a-top-performing-structure-prediction-model-for-small-molecule-discovery/ ; https://github.com/CHARM-Tx ; https://github.com/CHARM-Tx/paper-DragonFold-FEP . No downloadable DragonFold checkpoint was located. Public input files and software repositories do not demonstrate released weights. Proprietary platform wording alone is not sufficient for a definitive no.',
+'search_notes':'Searched CHARM Therapeutics/DragonFold with proprietary data, structures, datasets, licence, GitHub, model release, and paper title plus data availability. Read two company technology articles, CHARM-Tx organisation and the paper repository/README; inspected primary-paper search excerpts. Searched targeted paper data availability; no qualifying open-data licence found. GitHub REST metadata endpoints returned HTTP 403; HTML and raw README were readable. This is a bounded search, not proof that no other dataset exists. No financial information was used.'},
+{'company':'Anew Labs','data_class':'partial','data_basis':basis['Anew Labs'],'data_source':'https://www.biorxiv.org/content/10.64898/2026.03.10.710952v2.full',
+'open_datasets':'AnewDPSA: Solvent-Conditioned Ensemble Representations for Regime-Aware Cyclic Peptide Permeability Prediction, version 1.0, 2026-09-02. Explicit data licence: Creative Commons Attribution 4.0 International (CC BY 4.0), Zenodo rights metadata. https://zenodo.org/records/22249744 ; https://doi.org/10.5281/zenodo.22249744 . Archive: https://zenodo.org/records/22249744/files/AnewDPSA_public_release.tar.gz?download=1 . Includes company-authored MD-derived features for roughly 2,473 training peptides and external validation, not merely redistributed public peptide labels.',
+'open_weights':'yes',
+'judgment':'Partial, with moderate confidence. Anew has a substantial explicitly open-licensed release of original molecular-dynamics-derived feature data, while its papers identify internal active-discovery data and a much larger in-house simulation database without a verified open-data release. Plausible alternate: unclear if internal research datasets are not accepted as evidence of a core retained/proprietary data asset. The public record does not establish that most generated data are open by default, so open is not justified.',
+'evidence_notes':'Entity resolution: official website https://anewbt.com/ identifies Anew Labs and claims the AnewDPSA/AnewSampling/AnewOmni platforms. Zenodo dataset creators are Yiping Yu and Zhiye Guo; both have an affiliation explicitly including "ByteDance AI Drug Discovery,Anew Therapeutics." The company research page https://anewbt.com/research/dpsa describes its own MD/ML study and links the company-affiliated paper DOI 10.64898/2026.01.06.697862. These links establish company attribution rather than assuming every ByteDance dataset belongs to the spin-off. Zenodo explicitly labels the record Dataset and CC BY 4.0; REST metadata licence id is cc-by-4.0. Downloaded 5,482,039-byte archive; MD5 f8156cab32a13f9f06b7cefd03e4f365 matches repository checksum. Inspected 48 archive members and read every CSV: main unnormalized MD feature table 2,470 rows x 106 columns; normalized table 2,473 x 214; external sets 6 and 38 rows. The 7,298-row CycPeptMPDB metadata table is an external-input resource and is NOT the qualifying contribution. The company-generated MD-derived descriptors are the qualifying data. Raw trajectories are expressly excluded from this deposit; README includes unfinished template text for licence and environment, so the verified licence is the Zenodo record-level CC BY 4.0, not an assumed MIT code grant. The discrepancy between 2,470 and 2,473 training rows is retained, not silently reconciled. The AnewSampling paper describes AnewSampling-DB as over 15 million conformations and 31,364 complexes and an internal 17-complex test set from active drug discovery; no open DATA licence/download was verified for those resources. Its paper licence is CC BY-NC and not a blanket open-data licence. AnewOmni full-text data availability lists public BioLiP2, CrossDocked2020, PDBbind, SIU, PepBench/ProtFrag and SAbDab, and a PCSK9 structure accession to be released; those are not counted as substantial own open data. Third-party HF repacks under Windsao/jck3114 are not company attribution. scPertBench standardizes external public perturbation datasets and scNext derives trajectories from public cells; neither is needed for the qualifying own-data finding.',
+'weights_source':'https://anewbt.com/research/folding explicitly states: "Except for model weights of Protenix-v2 which shall be closed source, other model weights, inference code, and training code are released under a permissive license (Apache 2.0), removing the access barrier around AlphaFold3 and correcting issues in its original implementation." Anew claims Protenix as part of its suite. Also https://github.com/bytedance/AnewOmni says: "The trained model checkpoint (`model.ckpt`) is provided at [github release]" and links https://github.com/bytedance/AnewOmni/releases/tag/init and the downloadable checkpoint. The project MIT licence was read at https://raw.githubusercontent.com/bytedance/AnewOmni/main/LICENSE . Yes means at least one released model, not all Anew models; Protenix-v2 is expressly an exception. No inference is drawn from the web demo alone.',
+'search_notes':'Read official homepage and research pages for AnewSampling, AnewOmni, AnewDPSA, scNext, scPertBench, ImmunoSeq, AnewSynth, AnewFold/Protenix, AnewDesign and the drug-discovery engine; read full AnewSampling v2, AnewOmni v1 and Delta PSA v2 papers; reviewed AnewOmni repository, checkpoint release and licence. Searched AnewSampling-DB download/licence, AnewDPSA repository and DOI, and proprietary/in-house-data terms. Downloaded and checksum-validated AnewDPSA, rather than counting the abstract alone. The preregistration file was unavailable; no numerical substantialness cutoff was supplied, so thousands of independently MD-derived feature rows are judged substantial. No financial information was used.'},
+{'company':'Chai Discovery','data_class':'unclear','data_basis':basis['Chai Discovery'],'data_source':'https://jobs.ashbyhq.com/chaidiscovery/f9536a79-5e81-4d88-be04-8a654c5082d5',
+'open_datasets':'None qualifying found. Chai-1 code and weights are Apache 2.0, but are not data. Chai-2 technical-report figures/tables and experimental validation do not establish a substantial separately open-licensed company dataset; its report is CC BY-NC 4.0. https://chaiassets.com/chai-2/paper/technical_report.pdf . https://huggingface.co/chaidiscovery lists no public datasets.',
+'open_weights':'yes',
+'judgment':'Unclear, with moderate confidence. There is affirmative company-authored evidence of a lab-in-the-loop data-generation platform, but the examined sources do not clearly state the ownership/licensing/default release policy for the company\'s core generated data. No qualifying substantial own open-licensed dataset was verified. Absence alone does not establish closed. Plausible alternate: closed if the retained lab-in-the-loop data platform is considered sufficient evidence of core in-house data as a company asset. Open model weights do not justify partial or open data.',
+'evidence_notes':'Company-authored primary job listing is titled Data Ops @ Chai Discovery and explains: "Data is vital to training frontier AI models, testing research hypotheses, and supporting our partners." The basis sentence follows it. The listing is positive evidence of data generation and operational value, but does not expressly say the core data are proprietary or unavailable. https://www.chaidiscovery.com/news/introducing-chai-2 reports designs against 52 diverse protein targets and experimental binding results, but offers early access to the model, not a licensed data repository. Downloaded the complete Chai-2 technical report DOI 10.1101/2025.07.05.663018 from its company-hosted URL and extracted the full text with e14c.read. It includes detailed experimental methods and supplementary tables; no separate Data Availability section or explicit open data grant was located. Its CC BY-NC 4.0 preprint licence restricts commercial reuse and is not a qualifying open-data licence. The Chai-1 full report DOI 10.1101/2024.10.10.615955 describes public structural inputs and a weights/inference release, not an own open experimental dataset. The official Hugging Face organisation exposes a model but states no public datasets. The company release https://www.chaidiscovery.com/news/introducing-chai-1 explicitly distinguishes model weights from code; the current repository Apache licence and raw README were checked. Historical search results show the earlier non-commercial community licence; the current company page and repository, rather than that historical version, support weights=yes. Partner-owned proprietary data mentioned in partnership search hits were not treated as Chai-owned data.',
+'weights_source':'https://www.chaidiscovery.com/news/introducing-chai-1 says exactly: "We are also releasing the model weights and inference code as a software library under an Apache 2.0 License." Current repository https://github.com/chaidiscovery/chai-lab and https://raw.githubusercontent.com/chaidiscovery/chai-lab/main/LICENSE corroborate Apache 2.0. https://huggingface.co/chaidiscovery/chai-1 is the official model repository. Yes is for Chai-1; Chai-2 access announcements do not demonstrate downloadable Chai-2 weights.',
+'search_notes':'Searched Chai Discovery own datasets, licence, Zenodo, Hugging Face, GitHub, proprietary data, data generation and Chai-2 data availability. Read both official launch pages, Chai-1 full report, downloaded/read Chai-2 complete technical report, current chai-lab README and licence, official HF model and organisation, and company-authored Data Ops vacancy. Explicitly excluded partner data, model files, code/API/demo access and paper non-commercial licensing. No financial information was used.'},
+{'company':'Metaphore Biotechnologies','data_class':'closed','data_basis':basis['Metaphore Biotechnologies'],'data_source':'https://www.metaphorebio.com/','open_datasets':'None qualifying found. No attributable substantial dataset release with an explicit open DATA licence was located on the company website or in targeted paper/repository searches.','open_weights':'unknown',
+'judgment':'Closed, with high confidence in the stated proprietary-data component and moderate confidence overall. The company explicitly identifies proprietary functional data from living systems as the foundation for antibody design. No qualifying own open dataset was found. Plausible alternate: partial if an unindexed company-attributable substantial openly licensed dataset exists; unclear if the website statement does not describe its current core data practice.',
+'evidence_notes':'The current company homepage provides the exact basis sentence and identifies a proprietary functional-data asset, not merely proprietary software or molecules. https://www.metaphorebio.com/science states: "Instead of relying on static protein structures, Metaphore starts with functional data from living systems." It then explains that functional data include receptor activation, downstream signaling and gene transcription, and that AI/ML models interpret these data. It states: "With each design cycle, our platform learns from new functional data, improving its ability to design antibodies for specific therapeutic actions." These are explicit in-house generation/use statements. Targeted searches for company-authored papers and data availability did not identify an attributable data release; no paper-derived open-data conclusion is asserted. Search hits for natural-language metaphor datasets are unrelated and excluded. Generic Flagship portfolio job listings naming other businesses were not used as company-specific evidence.',
+'weights_source':'https://www.metaphorebio.com/ ; https://www.metaphorebio.com/science . These describe AI/ML-enabled antibody design but neither demonstrate released checkpoints nor clearly state that weights are not released. Targeted GitHub/Hugging Face searches found no verified official model-weight release; therefore unknown rather than no.',
+'search_notes':'Read company homepage and science/platform page. Searched exact company name with dataset, data availability, publication, repository, GitHub, Hugging Face, Zenodo, figshare and proprietary data. No attributable company-authored paper with a qualifying data repository was surfaced. Avoided unrelated metaphor-language datasets, third-party job aggregation and generic Flagship disclosures. Negative search is supplementary to explicit proprietary-data evidence. No financial information was used.'},
+{'company':'Nuritas','data_class':'closed','data_basis':basis['Nuritas'],'data_source':'https://www.nuritas.com/12-functional-food-beverage-trends/',
+'open_datasets':'None substantial qualifying found. Candidate: Quantification of Peptides in Food Hydrolysate from Vicia faba (2025), article and supplementary material under CC BY 4.0, https://doi.org/10.3390/foods14071180 and https://www.mdpi.com/article/10.3390/foods14071180/s1 . This is a small three-peptide analytical-method study, not a substantial release of the company\'s peptide library. The 2021 anti-diabetic-peptide paper links Swiss-Prot public input data, not an own released dataset.',
+'open_weights':'unknown',
+'judgment':'Closed, with moderate-to-high confidence. Explicit company-site evidence identifies a proprietary multi-million-peptide library created in its laboratories; no substantial own open-licensed dataset was verified. Limited paper supplementary data were not equated with a substantial platform dataset. Plausible alternate: partial if small licensed paper/supplement tables are counted as substantial, or if a larger unlocated company dataset is documented.',
+'evidence_notes':'The exact basis sentence is a quotation attributed on the company website to Dr Andrew Franklyn-Miller, its Chief Medical and Innovation Officer. It specifically identifies a proprietary library and in-house construction. Company homepage https://www.nuritas.com/ identifies Magnifier as the proprietary AI platform, but that software claim alone was not used to infer data closure. Scrutinized company-authored Biomedicines paper DOI 10.3390/biomedicines9030276 (2021), all authors employees of Nuritas. Its Data Availability Statement reads: "Publicly available datasets were analyzed in this study." It then directs to https://www.uniprot.org/statistics/Swiss-Prot , an external public input, not a Nuritas data release. Scrutinized company-authored Foods paper DOI 10.3390/foods14071180 (2025), all authors Nuritas employees. Data Availability Statement: "The original contributions presented in this study are included in the article/Supplementary Materials." The study quantifies three non-tryptic peptides, with calibration curves and small analytical-method tables; article/supplement CC BY 4.0 does not establish a substantial release of the proprietary peptide library. This is transparently recorded as a small potentially open own-data candidate rather than asserting no published company data of any kind. Other scholarly search hits where a Nuritas employee was only an editor/reviewer were not attributed to the company as released datasets.',
+'weights_source':'https://www.nuritas.com/ ; https://www.mdpi.com/2227-9059/9/3/276 ; https://www.mdpi.com/2304-8158/14/7/1180 . No public Magnifier checkpoint or explicit statement of non-release was verified. Proprietary platform language is not enough for no; unknown is retained.',
+'search_notes':'Resolved official site to nuritas.com. Searched proprietary peptide library, dataset, data availability, Zenodo, figshare, GitHub, Hugging Face and model weights; read company library statement, homepage and full 2021 and 2025 company-authored papers, including availability/conflict statements and supplementary-material descriptions. Explicitly excluded Swiss-Prot and other public-input datasets. No financial information was used.'},
+{'company':'Holyvolt','data_class':'closed','data_basis':basis['Holyvolt'],'data_source':'https://www.holyvolt.com/','open_datasets':'None qualifying found. The company describes a large in-house experimental battery database, but no substantial downloadable own dataset with an explicit open DATA licence was verified. Public technical explanations, patents and customer-facing services do not qualify.','open_weights':'unknown',
+'judgment':'Closed, with high confidence in the proprietary-data asset and moderate-to-high confidence overall. The company explicitly ties proprietary experimental knowledge and accumulated physical testing data to its discovery engine. No qualifying own open-licensed dataset was found. Plausible alternate: partial if Wildcat/Holyvolt has an unlocated substantial openly licensed experimental release; unclear if the current website does not accurately reflect group-level data policy.',
+'evidence_notes':'Company homepage gives the exact basis sentence and describes a repeated Predict/Make/Test/Learn loop. Exact supporting statements include "Over 500K cells have been built and 165 million charge cycles tested under real conditions." and "Every result adds to nearly two decades and 500TB of data." These are scientific/data-scale descriptions, not financial classification inputs. The page states that every experiment widens its lead, making the strategic data-asset role explicit. https://www.holyvolt.com/about/ states: "Holyvolt’s 2026 acquisition of Wildcat created one platform to develop breakthroughs in materials science and battery manufacturing that will change how the world is powered." This supports searching Wildcat Discovery Technologies as part of the current company scope. Targeted Wildcat repository searches surfaced company technical explanations and commercial IP-licensing materials, not an explicit open-data grant. The terms licensing technology/IP, open-source AI algorithms, sharing data with customers and publishing figures do not imply an open licence over the experimental dataset.',
+'weights_source':'https://www.holyvolt.com/ . AI predictions are described, but neither downloadable model checkpoints nor a definite policy against releasing weights was identified. GitHub/Hugging Face searches for Holyvolt and Wildcat did not locate a verified official weights release. Unknown, not no.',
+'search_notes':'Read current Holyvolt company homepage and inspected official about-page search evidence. Searched Holyvolt and Wildcat Discovery Technologies with dataset, data licence, open data, GitHub, Hugging Face, Zenodo, figshare and data repository. Explicitly did not count academic battery datasets from unrelated organisations, customer-only data sharing, patents, articles, or open AI algorithms as company open data. No financial information was used.'}
+]
+# Save primary requested deliverable early, then finish supporting references and notes.
+Path('/workspace/audit_work/g4.json').write_text(json.dumps(rows,indent=2,ensure_ascii=False)+'\n')
+print([(r['company'],r['data_class'],r['open_weights']) for r in rows])
+
+# NEXT CELL
+
+# Read the official acquisition page directly, retaining full primary evidence.
+await page('https://www.holyvolt.com/about/')
+# Check the claimed Nuritas article licence and supplement scale in the retained text.
+t=pages['https://www.mdpi.com/2304-8158/14/7/1180']
+for term in ['Creative Commons','Supplementary Materials','three non-tryptic']:
+ k=t.find(term);print(term, t[max(0,k-180):k+550])
+print('\nOfficial Holyvolt attribution:',pages['https://www.holyvolt.com/about/'][:2000])
+# Verify direct Chai source exact weights wording in rendered text and preserve reproducible snapshots.
+print('Chai release verified:', 'We are also releasing the model weights and inference code as a [software library]' in pages['https://www.chaidiscovery.com/news/introducing-chai-1'])
+Path('/workspace/audit_work/g4_pages.json').write_text(json.dumps(pages,indent=2,ensure_ascii=False))
+Path('/workspace/audit_work/g4_searches.json').write_text(json.dumps(results,indent=2,ensure_ascii=False))
+Path('/workspace/audit_work/g4_api.json').write_text(json.dumps(api,indent=2,ensure_ascii=False))
+Path('/workspace/audit_work/g4_sources/download_log.json').write_text(json.dumps(download_log,indent=2))
+print('Supporting output sizes:',[(str(p),p.stat().st_size) for p in Path('/workspace/audit_work').rglob('*') if p.is_file()])
+
+# NEXT CELL
+
+# Save full web-source BibTeX using the required e14c function, and a local combined copy.
+from urllib.parse import urlparse
+web_bibs=[];source_registry=[]
+for i,(u,text) in enumerate(pages.items(),1):
+ if text.startswith('ERROR') or len(text.strip())<300: continue
+ host=urlparse(u).netloc
+ author=('CHARM Therapeutics' if 'charmtx' in host or 'CHARM-Tx' in u else 'Anew Labs' if 'anewbt.com' in host else 'ByteDance and AnewOmni contributors' if 'AnewOmni' in u else 'Chai Discovery' if 'chaidiscovery' in u else 'Metaphore Biotechnologies' if 'metaphorebio' in host else 'Nuritas' if 'nuritas' in host else 'Holyvolt' if 'holyvolt' in host else 'Yu, Yiping and Guo, Zhiye' if 'zenodo.org' in host else 'Company-affiliated authors')
+ title=text.splitlines()[0].strip('# ').strip()
+ if len(title)>200 or not title:title=urlparse(u).path.strip('/') or host
+ if 'raw.githubusercontent.com' in host:title=u.split('/')[-3]+' '+u.split('/')[-1]
+ title=title.replace('{','').replace('}','').replace('&',r'\&').replace('_',r'\_')
+ bib=f'@misc{{g4_web_{i:03d},\n  author = {{{{{author}}}}},\n  title = {{{title}}},\n  howpublished = {{Primary website or author-controlled repository}},\n  url = {{{u}}},\n  urldate = {{2026-12-02}},\n  note = {{Accessed 2 December 2026; retained parsed evidence in g4\_pages.json. No publication date inferred where not explicit.}}\n}}\n'
+ citation_path=save_citation(bib);web_bibs.append(bib);source_registry.append({'key':f'g4_web_{i:03d}','author':author,'title':title,'url':u})
+allbib='\n\n'.join(list(bibs.values())+web_bibs)
+Path('/workspace/audit_work/g4_sources.bib').write_text(allbib)
+Path('/workspace/audit_work/g4_source_registry.json').write_text(json.dumps({'retrieved_date':'2026-12-02','canonical_e14c_citation_file':str(citation_path),'web_sources':source_registry,'paper_and_dataset_dois':dois,'citation_errors':citation_errors},indent=2,ensure_ascii=False))
+print('Saved',len(web_bibs),'web references and',len(bibs),'DOI references.')
+print('Canonical e14c bibliography:',citation_path)
+print('Citation failures:',citation_errors)
+
+# NEXT CELL
+
+# Save research notes with the complete substantive audit, not only summary labels.
+notes='''# Independent data-policy evidence audit for six companies
+
+The audit was performed on 2 December 2026. The requested H16 preregistration file, `/workspace/part4_preregistration.md`, was not present in this execution filesystem. The explicit classification rules supplied in the task were therefore used, without inventing any additional preregistered threshold. The assigned company names are preserved exactly. No financial figure was used to classify any company.
+
+## Deliverables and reading guide
+
+`g4.json` is the analysis-ready supporting artifact: a JSON list with one row for each assigned company. The ten requested fields are present in every row. `data_basis` is a verbatim sentence of at most 40 whitespace-delimited words, and `data_source` is its exact source URL. `open_datasets` distinguishes qualifying releases from rejected candidates. `judgment` gives confidence and a plausible alternative classification. `evidence_notes`, `weights_source`, and `search_notes` preserve detailed reasoning and audit limitations.
+
+`g4_sources.bib` contains full DOI-sourced and website/repository BibTeX records, all saved using `e14c.web.cite_doi` or `e14c.web.save_citation`. The canonical e14c bibliography path is recorded in `g4_source_registry.json`. The DOI service supplied malformed leading author separators for the two Chai papers; those returned records were retained rather than silently replacing bibliographic authors. Their titles and DOIs were checked against the papers.
+
+`g4_pages.json` preserves parsed primary pages and raw README/licence files. `g4_searches.json` preserves exact queries and returned discovery extracts; search results are not all endorsed as evidence. Secondary coverage was used only to discover primary sources. It may incidentally contain financial text, but no financial value was used in a classification. `g4_api.json` retains the successful Zenodo API record. Direct GitHub REST calls returned HTTP 403; readable HTML and raw files were used instead.
+
+## Decision rules
+
+A substantial company-released dataset must contain usable scientific data and carry an explicit open data licence. An open-source software licence was not automatically transferred to data. Public model weights were recorded separately. Public external inputs, a web API, paper access, customer-only sharing, a promise to release, access on request, and data without an open licence do not qualify. Non-commercial Creative Commons licences were not considered open data licences.
+
+No numerical definition of substantial was supplied and the requested preregistration was unavailable. This audit treats thousands of company-generated molecular-dynamics feature records as substantial, but not a three-peptide analytical-method supplement. These boundary decisions are explicit and can be recoded if the orchestrator's actual preregistration defines substantial differently. Evidence that data are an internally generated company asset, rather than mere failure to find a public dataset, is required for closed. Where the ownership/default release policy is insufficiently established, unclear is retained.
+
+The label partial means both a core retained/in-house data asset and at least one substantial own explicitly open-licensed release were evidenced. Open would require evidence that most generated data are open by default, or that the business is built around publishing open data. None of the six met that stronger test. Yes for weights means at least one publicly released model checkpoint, not that every company model is released. No was not assigned when only an unsuccessful search was available.
+
+## Summary
+
+| Company | Data class | Open model weights | Main uncertainty |
+|---|---|---|---|
+| CHARM Therapeutics | closed | unknown | Paper PDF blocked direct retrieval; exact primary-paper passage available in indexed extracts. Public FEP input repository has no verified data licence. |
+| Anew Labs | partial | yes | AnewDPSA is a verified CC BY 4.0 own derived-data release; the precise group-wide retained-data policy remains less explicit. |
+| Chai Discovery | unclear | yes | Internal data generation is evidenced, but proprietary ownership/default data release policy is not explicit enough for a confident closed label. |
+| Metaphore Biotechnologies | closed | unknown | Explicit proprietary functional-data statement; no qualifying attributable release found. |
+| Nuritas | closed | unknown | Small CC BY paper data exist, but substantialness is not established for those three-peptide analytical tables. |
+| Holyvolt | closed | unknown | Explicit proprietary experimental knowledge/data loop; no verified openly licensed own dataset. |
+
+## Company-level evidence and decisions
+'''
+for r in rows:
+ notes+=f"\n### {r['company']}\n\n**Decision:** {r['data_class']}. **Open weights:** {r['open_weights']}.\n\n**Verbatim basis ({len(r['data_basis'].split())} words):**\n\n> {r['data_basis']}\n\nSource: {r['data_source']}\n\n**Datasets and licensing:** {r['open_datasets']}\n\n**Interpretation and alternate class:** {r['judgment']}\n\n**Supporting evidence and attribution:** {r['evidence_notes']}\n\n**Weights evidence:** {r['weights_source']}\n\n**Search coverage:** {r['search_notes']}\n"
+notes+='''
+## Important validation details
+
+The AnewDPSA Zenodo record is version 1.0 and reports publication on 2 September 2026; its technical creation timestamp is 14 September 2026. This is not a genome-coordinate dataset. Both creators have a ByteDance AI Drug Discovery/Anew Therapeutics affiliation on the deposited record. The current official Anew Labs site claims AnewDPSA as its work, which is the attribution bridge to the assigned name. The dataset's exact title differs from the earlier Delta PSA paper title; the relationship is the company-associated cyclic-peptide MD framework, not an assumption that every manuscript version is identical.
+
+The Zenodo archive was downloaded and its MD5 was verified against the repository: `f8156cab32a13f9f06b7cefd03e4f365`. All 48 archive members were listed and all CSV files were readable. The archive was inspected without arbitrary extraction. `g4_sources/anewdpsa_validation.json` records table dimensions. The original peptide labels are from external CycPeptMPDB and were not counted as the company's novel contribution. The released original MD-derived descriptors, rather than a mere aggregation of public inputs, are what qualifies. Some README sections remain template-like, including example code/data licence text. The explicit CC BY 4.0 licence comes from the actual Zenodo dataset record and successful API metadata, not the unfinished README. Raw trajectories are not included in this deposit. No molecular simulation or model inference was rerun.
+
+Chai-2's complete company-hosted PDF was downloaded, recognized as PDF, and read with `e14c.read.read`; the extracted text is retained. The report has a CC BY-NC 4.0 notice. That article licence does not satisfy the open-data criterion. Chai-1 has an explicit present-day Apache 2.0 weights release, independently of the data judgment and of its historical non-commercial licence. Anew's official folding page explicitly distinguishes released Protenix weights from closed Protenix-v2 weights. The AnewOmni repository also identifies an actual downloadable checkpoint, which is stronger evidence than code or a demo alone.
+
+The CHARM paper's full PDF request returned HTTP 403. The exact quoted sentence is present in the returned primary-paper indexed snippets saved with the search results, and the DOI resolves to the correct title and company authors. Its full data-availability section could not be independently read; this is a specific limitation, not a fabricated completed check. The readable CHARM-Tx FEP input repository does not show a licence file or an explicit data grant. The company technology blog independently supports use of discovery-program-specific internal data.
+
+No attributable Metaphore paper with a qualifying dataset repository was surfaced. This is stated as a search limitation rather than claiming examination of a nonexistent paper. Holyvolt's official about page establishes the current Wildcat affiliation and justifies extending the dataset search to that name.
+
+## Sensitivity checks for downstream coding
+
+1. A strict requirement for the word proprietary rather than an explicitly internal active-discovery dataset would move Anew Labs from partial to unclear, despite its verified own CC BY dataset. Its open-data release remains a positive finding under either treatment.
+2. Treating Chai's company-authored lab-in-the-loop data-platform statement as sufficient proof of a core in-house data asset would support closed instead of the conservative unclear label. It would not support partial or open because the required licensed data release was not located.
+3. Counting small CC BY article/supplement datasets as substantial would potentially move Nuritas to partial. This audit does not do so and flags the exact boundary case.
+4. A public repository without an open data licence does not move CHARM to partial. A proprietary model alone does not prove that its weights are unavailable; therefore its weights field remains unknown.
+
+## Reproduction and provenance
+
+Run `g4_retrieve.py` with Python in the same e14c-enabled notebook environment to rerun the recorded searches and refresh the exact primary URLs into a separate reproduction directory. It streams the downloaded archives/PDFs, validates the Anew archive checksum, and records citations using e14c. The manually reasoned labels should be re-reviewed rather than automatically copied if the websites have changed. `g4_source_registry.json` lists cited URLs and DOI identifiers. `g4_sources/download_log.json` retains successful binary-download URLs, response headers and UTC retrieval timestamps. The retrieved pages and their exact source URLs are retained together in `g4_pages.json`; exact queries are keys in `g4_searches.json`.
+
+These are supporting audit artifacts, not a root project deliverables manifest. No root manifest was created or edited.
+'''
+Path('/workspace/audit_work/g4_notes.md').write_text(notes)
+print('Research notes saved:',len(notes),'characters')
+
+# NEXT CELL
+
+script='''"""Re-retrieve the primary evidence for g4; review classifications manually after refresh.
+Run in a notebook: %run /workspace/audit_work/g4_retrieve.py
+or: python /workspace/audit_work/g4_retrieve.py
+"""
+import asyncio, hashlib, json
+from pathlib import Path
+import httpx
+from e14c.web import web_search, fetch_parsed_page, save_citation, cite_doi
+BASE = Path(__file__).resolve().parent
+DEST = BASE / "g4_reproduction"
+async def main():
+    DEST.mkdir(exist_ok=True)
+    original_pages = json.loads((BASE / "g4_pages.json").read_text())
+    source_registry = json.loads((BASE / "g4_source_registry.json").read_text())
+    original_searches = json.loads((BASE / "g4_searches.json").read_text())
+    pages, searches, errors = {}, [], []
+    async with httpx.AsyncClient(follow_redirects=True, timeout=120) as client:
+        for url in original_pages:
+            try:
+                if "raw.githubusercontent.com" in url:
+                    r = await client.get(url); r.raise_for_status(); pages[url] = r.text
+                else:
+                    pages[url] = await fetch_parsed_page(url)
+            except Exception as exc: errors.append({"url": url, "error": str(exc)})
+        for record in original_searches:
+            q = record["query"]
+            try: searches.append({"query": q, "results": await web_search(q, num_results=6)})
+            except Exception as exc: errors.append({"query": q, "error": str(exc)})
+        for url, name, expected_md5 in [
+            ("https://chaiassets.com/chai-2/paper/technical_report.pdf", "chai2_technical_report.pdf", None),
+            ("https://zenodo.org/records/22249744/files/AnewDPSA_public_release.tar.gz?download=1", "AnewDPSA_public_release.tar.gz", "f8156cab32a13f9f06b7cefd03e4f365"),
+        ]:
+            with (DEST / name).open("wb") as handle:
+                async with client.stream("GET", url) as response:
+                    response.raise_for_status()
+                    async for block in response.aiter_bytes(): handle.write(block)
+            if expected_md5:
+                assert hashlib.md5((DEST / name).read_bytes()).hexdigest() == expected_md5
+        r = await client.get("https://zenodo.org/api/records/22249744"); r.raise_for_status()
+        (DEST / "zenodo_record.json").write_text(json.dumps(r.json(), indent=2))
+    for doi in source_registry["paper_and_dataset_dois"]:
+        try: await cite_doi(doi)
+        except Exception as exc: errors.append({"doi": doi, "error": str(exc)})
+    # The original combined BibTeX was already saved through the required e14c functions.
+    # Save it again as one complete bibliography record stream for this reproduction.
+    save_citation((BASE / "g4_sources.bib").read_text())
+    (DEST / "pages.json").write_text(json.dumps(pages, indent=2, ensure_ascii=False))
+    (DEST / "searches.json").write_text(json.dumps(searches, indent=2, ensure_ascii=False))
+    (DEST / "errors.json").write_text(json.dumps(errors, indent=2))
+    from e14c.read import read
+    parsed = read(DEST / "chai2_technical_report.pdf")
+    (DEST / "chai2_technical_report_extracted.md").write_text((parsed / "contents.md").read_text())
+    print("Refreshed evidence:", DEST)
+if __name__ == "__main__":
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        asyncio.run(main())
+    else:
+        task = asyncio.create_task(main())
+        print("Notebook refresh scheduled; await task to wait for completion.")
+'''
+Path('/workspace/audit_work/g4_retrieve.py').write_text(script)
+compile(script,'/workspace/audit_work/g4_retrieve.py','exec')
+# Schema, exact names, citation and binary validation.
+expected_names=['CHARM Therapeutics','Anew Labs','Chai Discovery','Metaphore Biotechnologies','Nuritas','Holyvolt']
+expected_keys={'company','data_class','data_basis','data_source','open_datasets','open_weights','judgment','evidence_notes','weights_source','search_notes'}
+loaded=json.loads(Path('/workspace/audit_work/g4.json').read_text())
+assert [r['company'] for r in loaded]==expected_names
+for r in loaded:
+ assert set(r)==expected_keys
+ assert r['data_class'] in {'closed','partial','open','unclear'}
+ assert r['open_weights'] in {'yes','no','unknown'}
+ assert len(r['data_basis'].split())<=40
+ assert r['data_basis'] in corpus.replace('\\[','[').replace('\\]',']')
+assert (out/'chai2_technical_report.pdf').read_bytes()[:5]==b'%PDF-'
+assert hashlib.md5((out/'AnewDPSA_public_release.tar.gz').read_bytes()).hexdigest()=='f8156cab32a13f9f06b7cefd03e4f365'
+assert len(source_registry)==39
+assert not Path('/workspace/part4_preregistration.md').exists()
+print('Validated six rows; all exact basis quotes found, word limits respected, binaries readable and archive checksum matched.')
+print('Root manifest was not written.')
+
+# NEXT CELL
+
+# Add an exact output inventory and provenance to the research notes.
+base=Path('/workspace/audit_work')
+filemeta={
+'g4.json':('Analysis-ready, manually adjudicated six-company audit rows','Primary company pages, company-authored papers and repositories listed in each row; no financial inputs','Six assigned names; H16 rules supplied in task; quotes <=40 words; classification as of 2026-12-02'),
+'g4_notes.md':('Supporting research notes, limitations, sensitivity analysis and file inventory','Same primary sources as g4.json; exact URLs in company-level sections','Human-readable rendering and expanded audit protocol'),
+'g4_sources.bib':('Supporting full BibTeX bibliography','doi.org DOI content negotiation through e14c.web.cite_doi; primary URLs through e14c.web.save_citation','9 DOI entries and 39 website/repository entries; accessed 2026-12-02'),
+'g4_searches.json':('Discovery search log; not all hits are accepted evidence','e14c.web.web_search','Exact query stored per record; num_results=6; no financial query used for coding'),
+'g4_pages.json':('Supporting primary page and README/licence snapshots','Exact source URLs are JSON keys; e14c.web.fetch_parsed_page; raw.githubusercontent.com via HTTPS GET','Parsed Markdown or raw text; no scientific data altered'),
+'g4_api.json':('Supporting Zenodo metadata and file checksum','https://zenodo.org/api/records/22249744','HTTPS GET; unmodified JSON response, reserialized with indentation; dataset version 1.0'),
+'g4_bibtex_doi_results.json':('Supporting DOI citation retrieval results','https://doi.org/ for the nine DOI identifiers stored as keys','e14c.web.cite_doi; BibTeX strings and error dictionary; no errors'),
+'g4_source_registry.json':('Supporting citation keys, exact source URLs and canonical e14c bibliography path','Cited company/paper/repository sources; explicit URLs and DOI list within file','Access date 2026-12-02; no invented publication dates'),
+'g4_retrieve.py':('Supporting reproducible evidence retrieval script','Replays exact sources/queries from g4_pages.json, g4_searches.json and g4_source_registry.json','Python; validated by compile; full re-retrieval not rerun after creation; labels require manual review'),
+'g4_sources/chai2_technical_report.pdf':('Supporting company-hosted complete Chai-2 paper PDF','https://chaiassets.com/chai-2/paper/technical_report.pdf','HTTPS GET streamed; original PDF bytes; report DOI 10.1101/2025.07.05.663018, July 6 2025 version'),
+'g4_sources/chai2_technical_report_extracted.md':('Supporting full paper text extracted from PDF','https://chaiassets.com/chai-2/paper/technical_report.pdf','e14c.read.read PDF extraction; no manual content edits'),
+'g4_sources/AnewDPSA_public_release.tar.gz':('Usable scientific data supporting the partial finding: original MD-derived feature tables, external labels and reproducibility code','https://zenodo.org/records/22249744/files/AnewDPSA_public_release.tar.gz?download=1','Version 1.0; CC BY 4.0 record licence; streamed HTTPS GET; original archive; MD5 verified'),
+'g4_sources/anewdpsa_validation.json':('Supporting archive table dimensions and column names','https://zenodo.org/records/22249744/files/AnewDPSA_public_release.tar.gz?download=1','tarfile streaming and pandas.read_csv for all CSVs; row and column counts only; no data edits'),
+'g4_sources/download_log.json':('Supporting binary-download provenance','Company PDF and Zenodo archive URLs stored per record','Final response headers, UTC time and output path for two successful streamed downloads; failed CHARM download not misreported as complete'),
+}
+inv='\n## Complete artifact inventory and per-file provenance\n\n'
+for p in sorted(base.rglob('*')):
+ if not p.is_file():continue
+ rel=str(p.relative_to(base));desc,src,params=filemeta[rel]
+ inv+=f'- `{p}`: {desc}. Source or endpoint: {src}. Retrieval parameters, version and transformations: {params}.\n'
+inv+=f'\nThe required e14c citation calls additionally wrote `{citation_path}`. This is the canonical supporting BibTeX file generated by e14c; the local combined copy is `g4_sources.bib`. Sources are DOI metadata and cited primary URLs, as listed in the registry. No root deliverables manifest was written.\n'
+with (base/'g4_notes.md').open('a') as f:f.write(inv)
+# Reopen the requested files and summarize actual saved sizes.
+assert len(json.loads((base/'g4.json').read_text()))==6
+assert 'Complete artifact inventory' in (base/'g4_notes.md').read_text()
+for p in sorted(base.rglob('*')):
+ if p.is_file():print(str(p),p.stat().st_size)
+print('canonical bibliography',citation_path,Path(citation_path).stat().st_size)

@@ -1,0 +1,236 @@
+[
+  {
+    "company": "Asteromorph",
+    "url": "https://www.asteromorph.com/",
+    "path": "audit_work/website_snapshots/Asteromorph.md",
+    "nchar": 463,
+    "status": "ok"
+  },
+  {
+    "company": "Seismic Therapeutic",
+    "url": "https://seismictx.com",
+    "path": "audit_work/website_snapshots/Seismic_Therapeutic.md",
+    "nchar": 4412,
+    "status": "ok"
+  },
+  {
+    "company": "Medra",
+    "url": "https://www.medra.ai/",
+    "path": "audit_work/website_snapshots/Medra.md",
+    "nchar": 12525,
+    "status": "ok"
+  },
+  {
+    "company": "Earendil Labs",
+    "url": "",
+    "status": "missing input URL"
+  },
+  {
+    "company": "Insilico Medicine",
+    "url": "https://insilico.com",
+    "path": "audit_work/website_snapshots/Insilico_Medicine.md",
+    "nchar": 29115,
+    "status": "ok"
+  },
+  {
+    "company": "Lila Sciences",
+    "url": "https://www.lila.ai/",
+    "path": "audit_work/website_snapshots/Lila_Sciences.md",
+    "nchar": 9395,
+    "status": "ok"
+  },
+  {
+    "company": "MegaRobo",
+    "url": "https://www.megarobo.tech/",
+    "path": "audit_work/website_snapshots/MegaRobo.md",
+    "nchar": 18721,
+    "status": "ok"
+  },
+  {
+    "company": "LabGenius",
+    "url": "https://labgeni.us",
+    "path": "audit_work/website_snapshots/LabGenius.md",
+    "nchar": 7171,
+    "status": "ok"
+  },
+  {
+    "company": "Pinnacle Medicines",
+    "url": "",
+    "status": "missing input URL"
+  },
+  {
+    "company": "Orbital Materials (Orbital Industries)",
+    "url": "https://www.orbitalindustries.com/",
+    "path": "audit_work/website_snapshots/Orbital_Materials_Orbital_Industries.md",
+    "nchar": 17934,
+    "status": "ok"
+  },
+  {
+    "company": "Xellar Biosystems",
+    "url": "https://xellarbio.com",
+    "path": "audit_work/website_snapshots/Xellar_Biosystems.md",
+    "nchar": 11974,
+    "status": "ok"
+  },
+  {
+    "company": "MindRank AI",
+    "url": "https://www.mindrank.ai",
+    "path": "audit_work/website_snapshots/MindRank_AI.md",
+    "nchar": 5298,
+    "status": "ok"
+  },
+  {
+    "company": "Latent Labs",
+    "url": "https://www.latentlabs.com",
+    "path": "audit_work/website_snapshots/Latent_Labs.md",
+    "nchar": 4284,
+    "status": "ok"
+  },
+  {
+    "company": "Mirador Therapeutics",
+    "url": "https://www.miradortx.com",
+    "path": "audit_work/website_snapshots/Mirador_Therapeutics.md",
+    "nchar": 3494,
+    "status": "ok"
+  },
+  {
+    "company": "Evozyne",
+    "url": "https://evozyne.com",
+    "path": "audit_work/website_snapshots/Evozyne.md",
+    "nchar": 3601,
+    "status": "ok"
+  },
+  {
+    "company": "Osmo",
+    "url": "https://www.osmo.ai/",
+    "path": "audit_work/website_snapshots/Osmo.md",
+    "nchar": 15677,
+    "status": "ok"
+  },
+  {
+    "company": "Generate:Biomedicines",
+    "url": "https://generatebiomedicines.com",
+    "path": "audit_work/website_snapshots/Generate_Biomedicines.md",
+    "nchar": 6767,
+    "status": "ok"
+  },
+  {
+    "company": "Healx",
+    "url": "https://healx.ai",
+    "path": "audit_work/website_snapshots/Healx.md",
+    "nchar": 9534,
+    "status": "ok"
+  },
+  {
+    "company": "CHARM Therapeutics",
+    "url": "https://charmtx.com",
+    "path": "audit_work/website_snapshots/CHARM_Therapeutics.md",
+    "nchar": 2812,
+    "status": "ok"
+  },
+  {
+    "company": "Anew Labs",
+    "url": "",
+    "status": "missing input URL"
+  },
+  {
+    "company": "Chai Discovery",
+    "url": "https://www.chaidiscovery.com",
+    "path": "audit_work/website_snapshots/Chai_Discovery.md",
+    "nchar": 2927,
+    "status": "ok"
+  },
+  {
+    "company": "Metaphore Biotechnologies",
+    "url": "https://www.metaphorebio.com",
+    "path": "audit_work/website_snapshots/Metaphore_Biotechnologies.md",
+    "nchar": 3182,
+    "status": "ok"
+  },
+  {
+    "company": "Nuritas",
+    "url": "",
+    "status": "missing input URL"
+  },
+  {
+    "company": "Holyvolt",
+    "url": "https://www.holyvolt.com/",
+    "path": "audit_work/website_snapshots/Holyvolt.md",
+    "nchar": 2834,
+    "status": "ok"
+  },
+  {
+    "company": "Xaira Therapeutics",
+    "url": "https://www.xaira.com",
+    "path": "audit_work/website_snapshots/Xaira_Therapeutics.md",
+    "nchar": 5701,
+    "status": "ok"
+  },
+  {
+    "company": "ChemLex",
+    "url": "https://chemlex.com/",
+    "path": "audit_work/website_snapshots/ChemLex.md",
+    "nchar": 1275,
+    "status": "ok"
+  },
+  {
+    "company": "Network Bio",
+    "url": "",
+    "status": "missing input URL"
+  },
+  {
+    "company": "Cambium",
+    "url": "https://www.cambium-usa.com/",
+    "path": "audit_work/website_snapshots/Cambium.md",
+    "nchar": 8347,
+    "status": "ok"
+  },
+  {
+    "company": "Cradle",
+    "url": "https://www.cradle.bio",
+    "path": "audit_work/website_snapshots/Cradle.md",
+    "nchar": 12410,
+    "status": "ok"
+  },
+  {
+    "company": "Capable",
+    "url": "",
+    "status": "missing input URL"
+  },
+  {
+    "company": "Outpace Bio",
+    "url": "https://www.outpacebio.com",
+    "path": "audit_work/website_snapshots/Outpace_Bio.md",
+    "nchar": 21161,
+    "status": "ok"
+  },
+  {
+    "company": "CuspAI",
+    "url": "https://www.cusp.ai/",
+    "path": "audit_work/website_snapshots/CuspAI.md",
+    "nchar": 38964,
+    "status": "ok"
+  },
+  {
+    "company": "Enveda",
+    "url": "https://enveda.com",
+    "status": "Failed to scrape https://enveda.com (HTTP 422). The page is too large to convert or extract from - The page is too large to convert or extract from: 13514900 characters, the limit is 8000000. A scrape with neither returns it as it came.. Hint: Try calling e14c.web.scrape() with a higher cost_budget, up to 0.5."
+  },
+  {
+    "company": "Isomorphic Labs",
+    "url": "https://www.isomorphiclabs.com",
+    "path": "audit_work/website_snapshots/Isomorphic_Labs.md",
+    "nchar": 11532,
+    "status": "ok"
+  },
+  {
+    "company": "Cartography Biosciences",
+    "url": "",
+    "status": "missing input URL"
+  },
+  {
+    "company": "Character Biosciences",
+    "url": "",
+    "status": "missing input URL"
+  }
+]
