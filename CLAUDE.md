@@ -899,9 +899,10 @@ scratch and home are not the archive. A file counts as kept only when a copy wit
 3. **Where copies go, by size:**
    - **In the repo:** up to about 50 MB a campaign: rows, tables, provenance, manifests and plots.
    - **Bundles:** anything larger, packed per job with `tar --zstd`, at most about 5 GB a bundle.
-   - **Backup: BYU Box first, OneDrive too.** Every bundle goes to the lab's Box folder through an upload-only Box File
-     Request link. The small files (manifests, provenance, rows) also go to the lab OneDrive folder through its
-     upload-only Request-files link. Confirm BYU Box's quota and largest upload size with OIT before relying on it for
+   - **Backup: BYU Box first, OneDrive too.** Every bundle goes to the lab's Box folder through its upload-only link.
+     The small files (manifests, provenance, rows) also go to the lab OneDrive folder through its upload-only link.
+     Whether OneDrive takes the bundles too waits on Sterling's storage decision. Confirm BYU Box's quota and largest upload size with OIT before relying on
+     it for
      a large campaign.
    - **Public archive:** a Zenodo dataset record for each campaign, up to 50 GB. Use a public Hugging Face dataset for
      bigger or many-file sets. License both CC-BY-4.0, and put the DOI or URL in the manifest and the README.
@@ -914,8 +915,15 @@ scratch and home are not the archive. A file counts as kept only when a copy wit
 7. **End every ORC report with a data table:** what, size, sha256, and where each copy lives. List anything that is
    still only on ORC.
 
-**Until the upload credentials exist:** the `byu-rc` environment holds only the ORC login. Creating the Box File Request
-link, the OneDrive Request-files link, a Hugging Face write token scoped to one lab dataset, and Zenodo draft access is
-Sterling's call, so don't create them. Until he adds them, bring the bundles to the runner and leave them as
-age-encrypted Actions artifacts (the transcript recipient key), listed in the manifest with their sha256, for his local
-session to archive. Say in the report which files are still only on ORC.
+**Credentials (2026-12-11):** the `byu-rc` environment holds `BOX_ORC_UPLOAD_LINK` and `ONEDRIVE_ORC_UPLOAD_LINK`
+(upload-only request links), and `HF_TOKEN` is an organization secret. The ORC session uploads the Box and OneDrive
+copies itself, from the runner, never from ORC. Zenodo drafts (and, after Sterling publishes, the Hugging Face copy) go
+through the lab's reusable `zenodo-dataset.yml` in `vertical-cloud-lab/.github`:
+- pass it an artifact holding the bundles and a `MANIFEST.csv` with `file` and `sha256` columns;
+- the calling job needs `permissions: {contents: read, actions: read}`, or the run fails at startup;
+- never pass `byu-rc` as its `environment`;
+- the caller template is in the workflow's header. It finds the draft by title and never publishes.
+
+If a credential is missing or fails, leave the bundles as age-encrypted Actions artifacts (the transcript recipient key),
+listed in the manifest with their sha256, for Sterling's local session to archive. Say in the report which files are
+still only on ORC.
