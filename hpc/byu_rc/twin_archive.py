@@ -1,0 +1,496 @@
+#!/usr/bin/env python3
+"""twin_archive.py: round 6's twin data on ORC, measured, recorded and packed.
+
+Sterling's rule (2026-12-11, CLAUDE.md "Keep everything an ORC result depends on"): ORC runs keep full provenance and
+their intermediate data, every checkpoint included, and a file counts as kept only when a copy with a matching sha256
+exists off ORC. This runs on ORC's login node (Python 3.9, no packages) over ~/vcl_hpc/twin6, where orc.sh submit twin
+keeps each plan (its plan file, commit, one git worktree a job) and twin_keep.sh keeps every save (keep/).
+
+    python3 twin_archive.py inventory OUT.json [--hash] [--plans a,b]   every file the plans made, by kind
+    python3 twin_archive.py measure INV.json [PLANS_DIR]                 the per-plan table and the round's forecast
+    python3 twin_archive.py pack INV.json OUT_DIR [--env ENV_DIR]        PROVENANCE.json a job, scrubbed tar.zst
+                                                                         bundles of at most ~5 GB, MANIFEST.csv
+
+A file a plan made is what git calls untracked, ignored or modified under a worktree's vertical-lab/out (rows,
+events, checkpoints, the slice's ids.log and gpcheck.json), the kept saves and wave logs under keep/, the staged rows
+under stage/, and the Slurm logs in ~/vcl_hpc/logs. The worktrees themselves are the repo at the plan's commit, and
+aren't packed. Paths are written with ~ for the home directory; the username, user id and full hostnames are scrubbed
+from every text file packed, and every binary file packed is checked for them (a mention is reported, not changed).
+"""
+from __future__ import annotations
+
+import argparse
+import calendar
+import csv
+import getpass
+import hashlib
+import io
+import json
+import lzma
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import tarfile
+import time
+from pathlib import Path
+
+WORK = Path(os.environ.get("VCL_WORK", str(Path.home() / "vcl_hpc")))
+HOMES = sorted({h for h in (str(Path.home()), os.path.realpath(str(Path.home()))) if h and h != "/"},
+               key=len, reverse=True)
+USER = os.environ.get("USER") or getpass.getuser()
+UID = os.getuid()
+DOMAIN = socket.getfqdn().split(".", 1)[1] if "." in socket.getfqdn() else ""
+BUNDLE_MAX = int(float(os.environ.get("BUNDLE_MAX_GB", "5")) * 1e9)
+TEXT_SUFFIXES = {".out", ".log", ".json", ".jsonl", ".tsv", ".csv", ".txt", ".md", ".sh", ""}
+
+
+def tilde(p) -> str:
+    s = str(p)
+    for h in HOMES:
+        if s == h or s.startswith(h + "/"):
+            return "~" + s[len(h):]
+    return s
+
+
+def utc(ts: float) -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(ts))
+
+
+def stamp(ts: float) -> str:
+    return time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(ts))
+
+
+def sha256(path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for b in iter(lambda: fh.read(1 << 22), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def plan_dirs(top: Path, only=None) -> list:
+    out = [d for d in sorted(top.iterdir()) if d.is_dir() and (d / "commit").is_file()]
+    return [d for d in out if not only or d.name in only]
+
+
+def plan_file(d: Path) -> Path:
+    files = sorted(d.glob("*.json"))
+    if len(files) != 1:
+        raise SystemExit(f"expected one plan file in {d.name}, found {len(files)}")
+    return files[0]
+
+
+def job_dirs(d: Path) -> list:
+    return sorted((p for p in (d / "jobs").glob("job-*") if p.is_dir()), key=lambda p: int(p.name[4:]))
+
+
+def generated(wt: Path) -> list:
+    """Files under the worktree's vertical-lab/out that git doesn't have as they are: untracked, ignored or changed."""
+    r = subprocess.run(["git", "-C", str(wt), "status", "--porcelain=v1", "-z", "--untracked-files=all",
+                        "--ignored=matching", "--", "vertical-lab/out"], capture_output=True)
+    if r.returncode:
+        raise SystemExit(f"git status failed in {tilde(wt)}: {r.stderr.decode()[-300:]}")
+    out = []
+    for ent in r.stdout.decode().split("\0"):
+        if len(ent) < 4:
+            continue
+        p = wt / ent[3:]
+        if "__pycache__" in p.parts:
+            continue
+        if p.is_dir():
+            out += [q for q in p.rglob("*") if q.is_file() and "__pycache__" not in q.parts]
+        elif p.is_file():
+            out.append(p)
+    return out
+
+
+def kind_of(rel: str, plan: str) -> str:
+    if "/out/twin6/checkpoints/" in rel:
+        return "ckpt_tmp" if rel.endswith(".tmp") else "ckpt_live"
+    if "/out/twin6/runs/" in rel:
+        return "errors" if rel.endswith(".errors.jsonl") else "rows"
+    if "/out/twin6/events/" in rel:
+        return "events"
+    if f"/out/twin6/slices/{plan}/" in rel:
+        return "slice_logs"
+    return "other"
+
+
+def entry(path: Path, plan: str, job, kind: str, arc: str, want_hash: bool) -> dict:
+    st = path.stat()
+    e = dict(plan=plan, job=job, kind=kind, path=tilde(path), arc=arc, bytes=st.st_size, ino=st.st_ino,
+             nlink=st.st_nlink, mtime_utc=utc(st.st_mtime))
+    if want_hash:
+        e["sha256"] = sha256(path)
+    return e
+
+
+def cmd_inventory(out: Path, want_hash: bool, only=None, top: Path = WORK / "twin6"):
+    files = []
+    for d in plan_dirs(top, only):
+        name = d.name
+        for f in [plan_file(d)] + [d / x for x in ("commit", "branch", "sif") if (d / x).is_file()]:
+            files.append(entry(f, name, None, "plan", f"{name}/plan/{f.name}", want_hash))
+        if (d / "keep" / "index.tsv").is_file():
+            files.append(entry(d / "keep" / "index.tsv", name, None, "keep_index", f"{name}/plan/keep_index.tsv",
+                               want_hash))
+        for wt in job_dirs(d):
+            k = int(wt.name[4:])
+            seen = set()
+            for p in sorted((d / "keep" / "ckpt" / wt.name).glob("*/*.ckpt.xz")):
+                e = entry(p, name, k, "ckpt_kept", f"{name}/job-{k}/checkpoints/{p.parent.name}/{p.name}", want_hash)
+                seen.add(e["ino"])
+                files.append(e)
+            for p in generated(wt):
+                rel = str(p.relative_to(wt))
+                kind = kind_of(rel, name)
+                if kind == "ckpt_tmp":
+                    continue                                  # a save being written: the sweep keeps it once renamed
+                if kind == "ckpt_live":
+                    st = p.stat()
+                    if st.st_ino in seen:
+                        continue                              # kept already, under its save time
+                    arc = f"{name}/job-{k}/checkpoints/{p.name[:-len('.ckpt.xz')]}/{stamp(st.st_mtime)}.ckpt.xz"
+                elif kind in ("rows", "errors"):
+                    arc = f"{name}/job-{k}/runs/{p.name}"
+                elif kind == "events":
+                    arc = f"{name}/job-{k}/events/{p.name}"
+                elif kind == "slice_logs":
+                    arc = f"{name}/job-{k}/slice/{p.name}"
+                else:
+                    arc = f"{name}/job-{k}/other/{rel}"
+                files.append(entry(p, name, k, kind, arc, want_hash))
+            for p in sorted((d / "keep" / "logs" / wt.name).glob("*/*")):
+                files.append(entry(p, name, k, "wave_logs", f"{name}/job-{k}/waves/{p.parent.name}/{p.name}",
+                                   want_hash))
+            st_dir = d / "stage" / f"rows-{name}-{k}"
+            for p in sorted(q for q in st_dir.rglob("*") if q.is_file()):
+                files.append(entry(p, name, k, "stage", f"{name}/job-{k}/stage/{p.relative_to(st_dir)}", want_hash))
+            for p in sorted((WORK / "logs").glob(f"twin6-{name}_*_{k}.out")):
+                files.append(entry(p, name, k, "slurm_log", f"{name}/job-{k}/slurm/{p.name}", want_hash))
+    inv = dict(made_utc=utc(time.time()), top=tilde(top), hashed=want_hash, files=files)
+    out.write_text(json.dumps(inv, indent=1) + "\n")
+    print(f"inventory: {len(files)} files, {sum(f['bytes'] for f in files) / 1e9:.3f} GB (apparent), "
+          f"{len({f['ino'] for f in files})} inodes -> {out.name}")
+
+
+# ----------------------------------------------------------------------------------------------------------- measure
+KINDS = ["ckpt_kept", "ckpt_live", "rows", "errors", "events", "slice_logs", "wave_logs", "stage", "slurm_log",
+         "other", "plan", "keep_index"]
+
+
+def unique_bytes(fs) -> int:
+    seen, n = set(), 0
+    for f in fs:
+        if f["ino"] not in seen:
+            seen.add(f["ino"])
+            n += f["bytes"]
+    return n
+
+
+def cmd_measure(inv_path: Path, plans_dir=None):
+    inv = json.loads(inv_path.read_text())
+    files = inv["files"]
+    by = {}
+    for f in files:
+        by.setdefault(f["plan"], []).append(f)
+    out = dict(made_utc=inv["made_utc"], plans={})
+    for plan, fs in sorted(by.items()):
+        row = {}
+        for k in KINDS:
+            g = [f for f in fs if f["kind"] == k]
+            row[k] = dict(files=len(g), bytes=unique_bytes(g))
+        saves = [f for f in fs if f["kind"] in ("ckpt_kept", "ckpt_live")]
+        row["saves"] = len({f["ino"] for f in saves})
+        row["total_bytes"] = unique_bytes(fs)
+        if plans_dir:
+            p = json.loads((Path(plans_dir) / f"{plan}.json").read_text())
+            row["runs"] = sum(len(j["runs"]) for j in p["jobs"])
+            row["jobs"] = len(p["jobs"])
+        out["plans"][plan] = row
+    print(json.dumps(out, indent=1))
+
+
+# -------------------------------------------------------------------------------------------------------------- pack
+def scrub_text(text: str, json_like: bool) -> str:
+    for h in HOMES:
+        text = text.replace(h, "~")
+    if USER:
+        text = re.sub(r"\b" + re.escape(USER) + r"\b", "<user>", text)
+    if DOMAIN:
+        text = re.sub(r"\b([A-Za-z0-9-]+)\." + re.escape(DOMAIN) + r"\b", r"\1", text)
+    text = re.sub(r"/run/user/\d+", "/run/user/<uid>", text)
+    if not json_like:
+        text = re.sub(r"\b%d\b" % UID, "<uid>", text)
+    return text
+
+
+def mentions(data: bytes) -> list:
+    hit = [h for h in HOMES if h.encode() in data]
+    if USER and re.search(rb"(?<![A-Za-z0-9_])" + re.escape(USER.encode()) + rb"(?![A-Za-z0-9_])", data):
+        hit.append("username")
+    if DOMAIN and DOMAIN.encode() in data:
+        hit.append("domain")
+    return hit
+
+
+def xz_mentions(path: Path) -> list:
+    """Decompress an .xz file in pieces and look for the home path, the username or the domain."""
+    d = lzma.LZMADecompressor()
+    tail, hits = b"", set()
+    with open(path, "rb") as fh:
+        for b in iter(lambda: fh.read(1 << 22), b""):
+            chunk = tail + d.decompress(b)
+            hits.update(mentions(chunk))
+            tail = chunk[-256:]
+    return sorted(hits)
+
+
+def slurm_tasks(plans) -> dict:
+    """Every Slurm task of the plans' array jobs since 2026-12-10, with its batch step's MaxRSS."""
+    names = ",".join(f"twin6-{p}" for p in plans)
+    fmt = "JobID,JobIDRaw,JobName,State,ExitCode,Partition,NodeList,ReqMem,AllocCPUS,Timelimit,Submit,Start,End," \
+          "Elapsed,MaxRSS,Constraints"
+    env = dict(os.environ, SLURM_TIME_FORMAT="%s")
+    if not shutil.which("sacct"):
+        return {}
+    r = subprocess.run(["sacct", "-n", "-P", "-S", "2026-12-10T00:00", f"--name={names}", "-o", fmt],
+                       capture_output=True, text=True, env=env)
+    if r.returncode:                                          # an older sacct without Constraints
+        fmt = fmt.rsplit(",", 1)[0]
+        r = subprocess.run(["sacct", "-n", "-P", "-S", "2026-12-10T00:00", f"--name={names}", "-o", fmt],
+                           capture_output=True, text=True, env=env)
+    cols = fmt.split(",")
+    tasks, rss = {}, {}
+    for line in r.stdout.splitlines():
+        v = dict(zip(cols, line.split("|")))
+        jid = v["JobID"]
+        if jid.endswith(".batch"):
+            rss[jid[:-6]] = v.get("MaxRSS", "")
+            continue
+        if "." in jid or "_" not in jid or "[" in jid:
+            continue
+        tasks[jid] = v
+    out = {}
+    for jid, v in tasks.items():
+        plan = v["JobName"][len("twin6-"):]
+        job = int(jid.split("_")[1])
+
+        def t(x):
+            return utc(int(x)) if x and x.isdigit() else None
+
+        out.setdefault((plan, job), []).append(dict(
+            slurm_job=jid, raw_id=v["JobIDRaw"], state=v["State"], exit_code=v["ExitCode"],
+            partition=v["Partition"], node=v["NodeList"], constraint=v.get("Constraints") or None,
+            cpus=int(v["AllocCPUS"] or 0), req_mem=v["ReqMem"], time_limit=v["Timelimit"], submit_utc=t(v["Submit"]),
+            start_utc=t(v["Start"]), end_utc=t(v["End"]), elapsed=v["Elapsed"], max_rss=rss.get(jid, "") or None))
+    for k in out:
+        out[k].sort(key=lambda x: (x["submit_utc"] or "", x["slurm_job"]))
+    return out
+
+
+def cpu_of(log: Path) -> str | None:
+    try:
+        with open(log, errors="replace") as fh:
+            for line in fh:
+                if line.startswith("model name"):
+                    return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return None
+
+
+def cron_line(plan: str) -> str | None:
+    for f in (WORK / "r6g_cron_lines_sif.txt",):
+        if f.is_file():
+            for line in f.read_text().splitlines():
+                if line.endswith(f"# twin6-{plan}"):
+                    return scrub_text(line, False)
+    return None
+
+
+def cmd_pack(inv_path: Path, out: Path, env_dir=None):
+    inv = json.loads(inv_path.read_text())
+    if not inv.get("hashed"):
+        raise SystemExit("pack needs an inventory made with --hash")
+    files = inv["files"]
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "bundles").mkdir(exist_ok=True)
+    (out / "provenance").mkdir(exist_ok=True)
+    plans = sorted({f["plan"] for f in files})
+    tasks = slurm_tasks(plans)
+    env = {}
+    if env_dir:
+        for p in sorted(Path(env_dir).iterdir()):
+            if p.is_file():
+                env[p.name] = dict(bytes=p.stat().st_size, sha256=sha256(p))
+    env_hash = hashlib.sha256(json.dumps(env, sort_keys=True).encode()).hexdigest() if env else None
+    try:
+        tool_commit = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "HEAD"],
+                                     capture_output=True, text=True).stdout.strip()
+    except OSError:
+        tool_commit = ""
+    manifest, problems = [], []
+    groups = {}
+    for f in files:
+        groups.setdefault((f["plan"], f["job"]), []).append(f)
+    for (plan, job), fs in sorted(groups.items(), key=lambda x: (x[0][0], -1 if x[0][1] is None else x[0][1])):
+        d = WORK / "twin6" / plan
+        # the scrubbed copy of each text file, and a check of each binary one
+        # payload: (entry, source, data, sha256, bytes, scrubbed). A text file is read once, scrubbed, and packed from
+        # those bytes (a running task's log can grow meanwhile); a binary file (xz rows and saves, written once and
+        # renamed into place) is checked for mentions and packed from disk, re-hashed if it changed since the inventory
+        payload = []
+        for f in sorted(fs, key=lambda x: x["arc"]):
+            src = Path(HOMES[-1] + f["path"][1:]) if f["path"].startswith("~") else Path(f["path"])
+            if not src.exists():
+                problems.append(f"{f['arc']}: gone since the inventory (a finished run's save, kept under keep/)")
+                continue
+            if src.name.endswith(".xz"):
+                hits = xz_mentions(src)
+                if hits:
+                    problems.append(f"{f['arc']}: mentions {', '.join(hits)} (not changed)")
+                st = src.stat()
+                same = st.st_ino == f["ino"] and st.st_size == f["bytes"]
+                payload.append((f, src, None, f["sha256"] if same else sha256(src), st.st_size, False))
+                continue
+            raw = src.read_bytes()
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                hits = mentions(raw)
+                if hits:
+                    problems.append(f"{f['arc']}: binary, mentions {', '.join(hits)} (not changed)")
+                payload.append((f, src, raw, hashlib.sha256(raw).hexdigest(), len(raw), False))
+                continue
+            data = scrub_text(text, src.suffix in (".json", ".jsonl", ".tsv", ".csv")).encode()
+            payload.append((f, src, data, hashlib.sha256(data).hexdigest(), len(data), data != raw))
+        prov = None
+        if job is not None:
+            p = json.loads(plan_file(d).read_text())
+            runs = next((j["runs"] for j in p["jobs"] if int(j["job"]) == job), [])
+            ts = tasks.get((plan, job), [])
+            for t in ts:
+                aid, tid = t["slurm_job"].split("_")
+                t["cpu"] = cpu_of(WORK / "logs" / f"twin6-{plan}_{aid}_{tid}.out")
+            outs = []
+            for f, src, data, sha, nb, scrubbed in payload:
+                o = dict(path=f["arc"], kind=f["kind"], bytes=nb, sha256=sha, mtime_utc=f["mtime_utc"])
+                if scrubbed:
+                    o["scrubbed"] = True
+                outs.append(o)
+            prov = dict(
+                campaign="twin round 6g on ORC (issue 557)", plan=plan, job=job, runs=runs,
+                plan_file=dict(path=f"out/twin6/slices/{plan}.json", sha256=sha256(plan_file(d))),
+                commit=(d / "commit").read_text().strip(), branch=(d / "branch").read_text().strip(),
+                twin_tree=p.get("twin_tree"), hours=p.get("hours"), workers=p.get("workers"),
+                image=dict(name=Path((d / "sif").read_text().strip()).name) if (d / "sif").is_file() else None,
+                command=dict(
+                    submit=cron_line(plan),
+                    task=f"hpc/byu_rc/twin_slices.sbatch: python -m twin.bench6 ids <run ids> --slice {plan}-{job} "
+                         f"--workers $SLURM_CPUS_PER_TASK --hours $HOURS, after python -m twin.gpcheck6"),
+                env_lock=dict(sha256=env_hash, files=env) if env else None,
+                slurm=ts, outputs=outs, made_utc=utc(time.time()),
+                made_by=f"hpc/byu_rc/twin_archive.py pack ({tool_commit[:7]})",
+                note="Everything is simulated. Paths in outputs are inside this job's bundle; on ORC they live under "
+                     f"~/vcl_hpc/twin6/{plan}/ and ~/vcl_hpc/logs/.")
+            if prov["image"] and env.get("image.sha256"):
+                prov["image"]["sha256_file"] = "env/image.sha256"
+            pj = json.dumps(prov, indent=1).encode() + b"\n"
+            (out / "provenance" / f"{plan}-job-{job}.PROVENANCE.json").write_bytes(pj)
+        # bundles of at most BUNDLE_MAX bytes, whole files, in name order
+        parts, cur, size = [], [], 0
+        for item in payload:
+            b = item[4]
+            if cur and size + b > BUNDLE_MAX:
+                parts.append(cur)
+                cur, size = [], 0
+            cur.append(item)
+            size += b
+        if cur or prov:
+            parts.append(cur)
+        base = f"{plan}-job-{job}" if job is not None else f"{plan}-plan"
+        for i, part in enumerate(parts, 1):
+            name = f"{base}.tar.zst" if len(parts) == 1 else f"{base}.part{i:02d}.tar.zst"
+            tmp = out / "bundles" / (name + ".tar")
+            with tarfile.open(tmp, "w", format=tarfile.GNU_FORMAT) as tf:
+                def add_bytes(arc, data, mtime):
+                    ti = tarfile.TarInfo(arc)
+                    ti.size, ti.mtime, ti.mode = len(data), int(mtime), 0o644
+                    ti.uid = ti.gid = 0
+                    ti.uname = ti.gname = ""
+                    tf.addfile(ti, io.BytesIO(data))
+                if prov is not None and i == 1:
+                    add_bytes(f"{plan}/job-{job}/PROVENANCE.json", pj, time.time())
+                for f, src, data, sha, nb, scrubbed in part:
+                    mt = calendar.timegm(time.strptime(f["mtime_utc"], "%Y-%m-%dT%H:%M:%SZ"))
+                    if data is not None:
+                        add_bytes(f["arc"], data, mt)
+                    else:
+                        ti = tf.gettarinfo(str(src), arcname=f["arc"])
+                        ti.uid = ti.gid = 0
+                        ti.uname = ti.gname = ""
+                        ti.mode = 0o644
+                        with open(src, "rb") as fh:
+                            tf.addfile(ti, fh)
+            r = subprocess.run(["zstd", "-q", "-f", "--rm", "-T4", "-3", str(tmp), "-o", str(out / "bundles" / name)])
+            if r.returncode:
+                raise SystemExit(f"zstd failed on {name}")
+            bpath = out / "bundles" / name
+            bsum = sha256(bpath)
+            manifest.append(dict(file=f"bundles/{name}", bytes=bpath.stat().st_size, sha256=bsum, plan=plan,
+                                 job="" if job is None else job, kind="bundle", bundle="",
+                                 orc=tilde(bpath), box="", onedrive="", zenodo="", repo=""))
+            for f, src, data, sha, nb, scrubbed in part:
+                manifest.append(dict(
+                    file=f["arc"], bytes=nb, sha256=sha, plan=plan,
+                    job="" if job is None else job, kind=f["kind"], bundle=f"bundles/{name}", orc=f["path"],
+                    box="", onedrive="", zenodo="", repo=""))
+            if prov is not None and i == 1:
+                manifest.append(dict(file=f"{plan}/job-{job}/PROVENANCE.json", bytes=len(pj),
+                                     sha256=hashlib.sha256(pj).hexdigest(), plan=plan, job=job, kind="provenance",
+                                     bundle=f"bundles/{name}",
+                                     orc=tilde(out / "provenance" / f"{plan}-job-{job}.PROVENANCE.json"),
+                                     box="", onedrive="", zenodo="", repo=""))
+        print(f"packed {base}: {len(payload)} files in {len(parts)} bundle(s)", flush=True)
+    cols = ["file", "bytes", "sha256", "plan", "job", "kind", "bundle", "orc", "box", "onedrive", "zenodo", "repo"]
+    with open(out / "MANIFEST.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, cols)
+        w.writeheader()
+        w.writerows(manifest)
+    (out / "problems.txt").write_text("".join(x + "\n" for x in problems))
+    n_b = sum(1 for m in manifest if m["kind"] == "bundle")
+    print(f"pack: {n_b} bundles, {sum(m['bytes'] for m in manifest if m['kind'] == 'bundle') / 1e9:.3f} GB; "
+          f"{len(problems)} files with a mention (problems.txt)")
+
+
+def main(argv) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("inventory")
+    a.add_argument("out")
+    a.add_argument("--hash", action="store_true")
+    a.add_argument("--plans", default="")
+    a.add_argument("--top", default=str(WORK / "twin6"))
+    m = sub.add_parser("measure")
+    m.add_argument("inv")
+    m.add_argument("plans_dir", nargs="?")
+    p = sub.add_parser("pack")
+    p.add_argument("inv")
+    p.add_argument("out")
+    p.add_argument("--env")
+    args = ap.parse_args(argv)
+    if args.cmd == "inventory":
+        cmd_inventory(Path(args.out), args.hash, set(filter(None, args.plans.split(","))) or None, Path(args.top))
+    elif args.cmd == "measure":
+        cmd_measure(Path(args.inv), args.plans_dir)
+    else:
+        cmd_pack(Path(args.inv), Path(args.out), args.env)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
