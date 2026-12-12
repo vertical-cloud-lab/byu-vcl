@@ -7,7 +7,8 @@ exists off ORC. This runs on ORC's login node (Python 3.9, no packages) over ~/v
 keeps each plan (its plan file, commit, one git worktree a job) and twin_keep.sh keeps every save (keep/).
 
     python3 twin_archive.py inventory OUT.json [--hash] [--plans a,b]   every file the plans made, by kind
-    python3 twin_archive.py measure INV.json [PLANS_DIR]                 the per-plan table and the round's forecast
+    python3 twin_archive.py measure INV.json [PLANS_DIR]                 the per-plan table, files and bytes by kind
+    python3 twin_archive.py forecast INV.json                            every save the round will make, and its size
     python3 twin_archive.py pack INV.json OUT_DIR [--env ENV_DIR]        PROVENANCE.json a job, scrubbed tar.zst
                                                                          bundles of at most ~5 GB, MANIFEST.csv
 
@@ -27,6 +28,7 @@ import hashlib
 import io
 import json
 import lzma
+import math
 import os
 import re
 import shutil
@@ -211,6 +213,102 @@ def cmd_measure(inv_path: Path, plans_dir=None):
             row["runs"] = sum(len(j["runs"]) for j in p["jobs"])
             row["jobs"] = len(p["jobs"])
         out["plans"][plan] = row
+    print(json.dumps(out, indent=1))
+
+
+# ---------------------------------------------------------------------------------------------------------- forecast
+SAVE_RE = re.compile(r"(\S+): stopped at day ([0-9.]+) and saved to out/twin6/checkpoints/\S+ \(([0-9.]+) MB\)")
+
+
+def save_lines(top: Path) -> dict:
+    """Every save the plans' ids.log files report (the slice's own and the wave copies under keep/logs):
+    {(plan, run id, day): MB}."""
+    out = {}
+    for d in plan_dirs(top):
+        logs = list(d.glob("jobs/job-*/vertical-lab/out/twin6/slices/*/job-*/ids.log")) + \
+            list(d.glob("keep/logs/job-*/*/ids.log"))
+        for f in logs:
+            for line in f.read_text(errors="replace").splitlines():
+                m = SAVE_RE.search(line)
+                if m:
+                    out[(d.name, m.group(1), float(m.group(2)))] = float(m.group(3))
+    return out
+
+
+def fit_line(pts):
+    """Least squares MB = a + b * day over a plan's saves (b >= 0, a >= 0); one point: through the origin."""
+    if not pts:
+        return None
+    if len({d for d, _ in pts}) < 2:
+        d, mb = pts[0]
+        return 0.0, mb / d
+    n = len(pts)
+    mx = sum(d for d, _ in pts) / n
+    my = sum(m for _, m in pts) / n
+    sxx = sum((d - mx) ** 2 for d, _ in pts)
+    b = max(0.0, sum((d - mx) * (m - my) for d, m in pts) / sxx)
+    a = max(0.0, my - b * mx)
+    return a, b
+
+
+def horizon_of(rid: str) -> int:
+    m = re.search(r"_d(\d+)$", rid)
+    return int(m.group(1)) if m else 1826           # round 6c's grid: five years unless the id says otherwise
+
+
+def cmd_forecast(inv_path: Path, top: Path, speed_key: str = "7763"):
+    """Every save the round will make, and its size. A run needs W = est_cpu_s x speed / (hours - overhead) waves
+    (the plan's cost model) and is saved at the end of each but its last. Its first wave reached day d1 of horizon H,
+    so with cumulative cost growing as day^k, the s-th save is at H (s / W)^(1/k), k = ln(1/W) / ln(d1 / H), the
+    plan's median k for a run not yet saved. A save's size is the plan's line MB = a + b day through its first saves.
+    'low' puts the saves evenly in days (k = 1), 'high' all at the run's last day: they bracket the forecast."""
+    inv = json.loads(inv_path.read_text())
+    saves = save_lines(top)
+    out = dict(made_utc=utc(time.time()), inventory=inv_path.name, plans={}, method=cmd_forecast.__doc__.strip())
+    now_bytes = {}
+    for f in inv["files"]:
+        now_bytes.setdefault(f["plan"], {}).setdefault(f["kind"], {})[f["ino"]] = f["bytes"]
+    for d in plan_dirs(top):
+        name = d.name
+        p = json.loads(plan_file(d).read_text())
+        sp = p["speeds"][speed_key] / p["speeds"].get("9V45", 1.0)
+        wave_h = p["hours"] - p.get("overhead_h", 0.25)
+        obs = {rid: (day, mb) for (pl, rid, day), mb in saves.items() if pl == name}
+        line = fit_line(sorted(obs.values()))
+        ks = []
+        runs = {}
+        for rid, v in p["runs"].items():
+            W = v["est_cpu_s"] * sp / 3600.0 / wave_h
+            H = horizon_of(rid)
+            k = None
+            if rid in obs and W > 1.0 and 0 < obs[rid][0] < H:
+                k = math.log(1.0 / W) / math.log(obs[rid][0] / H)
+                ks.append(k)
+            runs[rid] = dict(W=W, H=H, k=k)
+        kmed = sorted(ks)[len(ks) // 2] if ks else 1.0
+        tot = dict(low=0.0, mid=0.0, high=0.0)
+        n_saves = 0
+        for rid, r in runs.items():
+            n = max(0, math.ceil(r["W"]) - 1)
+            n_saves += n
+            if not line or n == 0:
+                continue
+            a, b = line
+            k = r["k"] or kmed
+            for s_ in range(1, n + 1):
+                tot["low"] += a + b * r["H"] * s_ / r["W"]
+                tot["mid"] += a + b * r["H"] * (s_ / r["W"]) ** (1.0 / max(k, 1e-6))
+            tot["high"] += n * (a + b * r["H"])
+        nb = now_bytes.get(name, {})
+        other = {k_: sum(v.values()) for k_, v in nb.items()}
+        out["plans"][name] = dict(
+            runs=len(runs), jobs=len(p["jobs"]), saves_total=n_saves, saves_so_far=len(obs),
+            first_saves=dict(n=len(obs), mb_min=min((m for _, m in obs.values()), default=None),
+                             mb_max=max((m for _, m in obs.values()), default=None),
+                             day_min=min((d_ for d_, _ in obs.values()), default=None),
+                             day_max=max((d_ for d_, _ in obs.values()), default=None)),
+            line_mb=dict(a=line[0], b_per_day=line[1]) if line else None, k_median=kmed,
+            ckpt_gb={k_: v / 1e3 for k_, v in tot.items()}, now_bytes=other)
     print(json.dumps(out, indent=1))
 
 
@@ -526,6 +624,9 @@ def main(argv) -> int:
     m = sub.add_parser("measure")
     m.add_argument("inv")
     m.add_argument("plans_dir", nargs="?")
+    fc = sub.add_parser("forecast")
+    fc.add_argument("inv")
+    fc.add_argument("--top", default=str(WORK / "twin6"))
     p = sub.add_parser("pack")
     p.add_argument("inv")
     p.add_argument("out")
@@ -535,6 +636,8 @@ def main(argv) -> int:
         cmd_inventory(Path(args.out), args.hash, set(filter(None, args.plans.split(","))) or None, Path(args.top))
     elif args.cmd == "measure":
         cmd_measure(Path(args.inv), args.plans_dir)
+    elif args.cmd == "forecast":
+        cmd_forecast(Path(args.inv), Path(args.top))
     else:
         cmd_pack(Path(args.inv), Path(args.out), args.env)
     return 0
