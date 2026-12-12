@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BYU VCL: CB154 filled object by object</title>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #eef1f4; font-family: Lato, 'Liberation Sans', sans-serif; }
+  canvas { position: absolute; left: 0; top: 0; }
+  #overlay { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="overlay"></div>
+<script type="module" src="./populate.js"></script>
+</body>
+</html>
