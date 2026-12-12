@@ -891,10 +891,13 @@ copy with a matching sha256 exists off ORC.
   5 GB, brought back over `ssh orc` in chunks that fit the runner's disk, then uploaded from the runner to Box
   (`BOX_ORC_UPLOAD_LINK`) and OneDrive (`ONEDRIVE_ORC_UPLOAD_LINK`), both in `byu-rc`. Never put a token or upload
   link on ORC.
-- **Public copy:** a Zenodo draft per campaign (up to 50 GB, CC-BY-4.0) through `zenodo-dataset.yml` in
-  `vertical-cloud-lab/.github` (template in its header; `environment: orc-data`, never `byu-rc`; the caller needs
-  `permissions: {contents: read, actions: read}`). Artifacts are public, so `age`-encrypt them to
-  `ORC_DATA_AGE_RECIPIENT` and the transcript key. Bulk data past 50 GB goes only to Box and OneDrive. Publishing and
-  any Hugging Face copy are Sterling's click.
-- **Scrub** bundles and records of the ORC username, home paths, user ID and hostnames.
+- **Public copy, no click needed:** review the data against byu-vcl `transcripts-archive/REVIEW.md` (lab members'
+  and Sterling's names are fine), write `REVIEW.json`, and call `zenodo-dataset.yml` in `vertical-cloud-lab/.github`
+  with `mode: publish` (template in its header; `environment: orc-data`, never `byu-rc`; the caller needs
+  `permissions: {contents: read, actions: read}`). It publishes on Zenodo (up to 50 GB, CC-BY-4.0; past that
+  `zenodo: false` with `hf_repo`) only if its redaction gate passes, and otherwise leaves a draft. Artifacts are
+  public, so `age`-encrypt them to `ORC_DATA_AGE_RECIPIENT` and the transcript key. Bulk data past 50 GB that isn't
+  worth publishing goes only to Box and OneDrive.
+- **Scrub** bundles and records of the ORC username, home paths, user ID, hostnames and e-mail addresses (git
+  author lines too); any hit fails the gate.
 - **End each ORC report with a data table:** file, size, sha256, where each copy lives, and what is still only on ORC.
