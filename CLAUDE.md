@@ -866,6 +866,10 @@ Name the handle in words only: never write it with its at-sign in a comment, com
 - To run a branch's scripts while `~/byu-vcl` stays on `main`, give it a worktree:
   `git -C ~/byu-vcl worktree add -q --detach ~/vcl_hpc/<name> <commit>` (fetch inside the worktree to move it, since
   `FETCH_HEAD` is per worktree), and `ORC_REPO_PATH='~/vcl_hpc/<name>'` for `fetch`.
+- Sessions from different threads can run at once (one per thread), so each works in its own folder,
+  `~/vcl_hpc/runs/<thread>-<run id>` (the job's prompt names it), with its own worktree as above.
+  Never check out a branch in `~/byu-vcl` itself or change another session's folder; the kept installs
+  (Unreal, environments) are shared and stay where they are.
 - A secret a person has to hand to ORC (such as Epic's engine link for PR 488's Unreal renders) travels encrypted:
   `orc.sh handoff key` on ORC, post the certificate, wait for a block from that person alone
   (`hpc/byu_rc/handoff_watch.py`), open it on ORC with `orc.sh handoff open`, and use it from there
