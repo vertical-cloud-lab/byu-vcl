@@ -901,9 +901,8 @@ scratch and home are not the archive. A file counts as kept only when a copy wit
    - **Bundles:** anything larger, packed per job with `tar --zstd`, at most about 5 GB a bundle.
    - **Backup: BYU Box first, OneDrive too.** Every bundle goes to the lab's Box folder through its upload-only link.
      The small files (manifests, provenance, rows) also go to the lab OneDrive folder through its upload-only link.
-     Whether OneDrive takes the bundles too waits on Sterling's storage decision. Confirm BYU Box's quota and largest upload size with OIT before relying on
-     it for
-     a large campaign.
+     Whether OneDrive takes the bundles too waits on Sterling's storage decision. Confirm BYU Box's quota
+     and largest upload size with OIT before relying on it for a large campaign.
    - **Public archive:** a Zenodo dataset record for each campaign, up to 50 GB. Use a public Hugging Face dataset for
      bigger or many-file sets. License both CC-BY-4.0, and put the DOI or URL in the manifest and the README.
 4. **The path:** bundles come back over the session's open `ssh orc` connection to the runner, in chunks that fit its
