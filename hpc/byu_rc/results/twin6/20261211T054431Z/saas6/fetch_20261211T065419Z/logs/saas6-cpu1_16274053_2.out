@@ -1,0 +1,5 @@
+saas6 cpu: task 2 (flaime_al, n = 500, 2 rep(s)) of array job 16274053 on m12-1-9, 1 CPU(s)
+model name	: AMD EPYC 7763 64-Core Processor
+flaime_al n=500 d=23 rep 0: wall 353.2 s, CPU 347.7 s, compile 15.4 s, step 0.378, depth 3.84 (max 5), leapfrog 3520, div 0
+flaime_al n=500 d=23 rep 1: wall 323.7 s, CPU 320.0 s, compile 16.0 s, step 0.333, depth 3.94 (max 4), leapfrog 3712, div 0
+rows in ~/vcl_hpc/saas6/out/timings.d/20261211T055724Z-m12-1-9-3745817.jsonl

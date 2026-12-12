@@ -1,0 +1,65 @@
+$ sacctmgr -n show qos normal format=MaxWall
+ 7-00:00:00 
+
+$ sinfo -p m12 -o "%P %l %m"
+PARTITION TIMELIMIT MEMORY
+m12 3-00:00:00 524288
+
+$ sinfo -p m12 -o "%P %a %l %D %c %m %T"
+PARTITION AVAIL TIMELIMIT NODES CPUS MEMORY STATE
+m12 up 3-00:00:00 50 128 524288 draining$
+m12 up 3-00:00:00 4 128 524288 drained*
+m12 up 3-00:00:00 1 128 524288 down*
+m12 up 3-00:00:00 1 128 524288 reserved
+m12 up 3-00:00:00 27 128 524288 mixed
+m12 up 3-00:00:00 43 128 524288 allocated
+m12 up 3-00:00:00 10 128 524288 idle
+
+$ orcquota
+USER: <user>
+         USER HOME
+                 Path: ~
+                 Filesystem Type: nfs4
+                 Your Block Usage: 246.57 GiB (264750395131 bytes)
+                 Your Block Limit: 2.0 TiB (2199023255552 bytes)
+                 Your File Usage: 816994 files
+                 Your File Limit: 2000000 files
+         USER AUTODELETE
+                 Path: /nobackup/autodelete/usr/<user>
+                 Filesystem Type: nfs4
+                 Your Block Usage: 0 B
+                 Your Block Limit: 20.0 TiB (21990232555520 bytes)
+                 Your File Usage: 1 files
+                 Your File Limit: 2000000 files
+         USER ARCHIVE
+                 Path: /nobackup/archive/usr/<user>
+                 Filesystem Type: lustre
+                 Your Block Usage: 4.0 KiB (4096 bytes)
+                 Your Block Limit: 20.0 TiB (21990232555520 bytes)
+                 Your File Usage: 1 files
+                 Your File Limit: 1000000 files
+             
+GROUP: grp_vertical_cloud_lab
+         GROUP HOME
+                 Path: /grphome/grp_vertical_cloud_lab
+                 Filesystem Type: nfs4
+                 Your Block Usage: 149.01 GiB (159998078855 bytes)
+                 Your Block Limit: 2.0 TiB (2199023255552 bytes)
+                 Your File Usage: 642940 files
+                 Your File Limit: 2000000 files
+         GROUP AUTODELETE
+                 Path: /nobackup/autodelete/grp/grp_vertical_cloud_lab
+                 Filesystem Type: nfs4
+                 Your Block Usage: 964.0 B (964 bytes)
+                 Your Block Limit: 20.0 TiB (21990232555520 bytes)
+                 Your File Usage: 3 files
+                 Your File Limit: 2000000 files
+         GROUP ARCHIVE
+                 Path: /nobackup/archive/grp/grp_vertical_cloud_lab
+                 Filesystem Type: lustre
+                 Your Block Usage: 4.0 KiB (4096 bytes)
+                 Your Block Limit: 20.0 TiB (21990232555520 bytes)
+                 Your File Usage: 1 files
+                 Your File Limit: 1000000 files
+             
+(read 2026-12-11 05:52 UTC; the run started 05:11 UTC)

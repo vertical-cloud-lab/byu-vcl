@@ -1,0 +1,565 @@
+{
+ "what": "twin/gpcheck6.py: the kernel probe and short BOFN and pKGFN runs under TWIN_PIN=portable; sha256 of each probe group, and of each run's row, event log and GP state",
+ "pin": "portable",
+ "env": {
+  "python": "3.14.4",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "avx512": false,
+  "pin": "portable",
+  "pin_late": false,
+  "hash_pinned": true,
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cpu",
+  "botorch": "0.18.1",
+  "gpytorch": "1.15.2",
+  "linear_operator": "0.6.1",
+  "blas": [
+   {
+    "api": "openblas",
+    "version": "0.3.34.237.2",
+    "arch": "Haswell",
+    "threads": 1
+   },
+   {
+    "api": "openblas",
+    "version": "0.3.31.dev",
+    "arch": "Haswell",
+    "threads": 1
+   },
+   {
+    "api": "openmp",
+    "version": null,
+    "arch": null,
+    "threads": 1
+   }
+  ],
+  "torch_cpu": "AVX2",
+  "torch_threads": 1,
+  "cpu_vendor": "AuthenticAMD",
+  "glibc": "glibc-2.34",
+  "numpy_simd": {
+   "baseline": [
+    "X86_V2"
+   ],
+   "enabled": [
+    "X86_V3"
+   ],
+   "off": [
+    "X86_V4",
+    "AVX512_ICL",
+    "AVX512_SPR"
+   ]
+  },
+  "pin_env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "COMPATIBLE",
+   "MKL_DYNAMIC": "FALSE",
+   "MKL_ENABLE_INSTRUCTIONS": "AVX2",
+   "MKL_NUM_THREADS": "1",
+   "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR",
+   "NPY_ENABLE_CPU_FEATURES": null,
+   "OMP_DYNAMIC": "FALSE",
+   "OMP_NUM_THREADS": "1",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OPENBLAS_CORETYPE": "Haswell",
+   "OPENBLAS_L2_SIZE": "256",
+   "OPENBLAS_NUM_THREADS": "1",
+   "PYTHONHASHSEED": "0"
+  },
+  "mkl": {
+   "version": "oneMKL 2024.0 Update 2 Product build 20240605",
+   "branch": "Intel(R) Architecture processors",
+   "cnr": "COMPATIBLE",
+   "threads": 1
+  }
+ },
+ "problems": [],
+ "code": {
+  "commit": "dbcb3030b6e0d7343df75e4378e35dcf864137ee",
+  "twin_tree": "8a547b595f9508f937ffcf9c49fd9e0c0df64ddc",
+  "twin_dirty": false
+ },
+ "probe": {
+  "gp_fit": "69d9348c8ce9c6d47332e50cde0d1cf5631c1127e8654c18439e4dace2ae2985",
+  "numpy_blas": "e4f7b9afd421d4c5c42b61287a8ed93ee521b9db5dc7ff8d752d5ffe866a0e40",
+  "numpy_math": "a9d28f5290626788755b413d05a8e89f77bea2397bac421909231aaa4de794e0",
+  "numpy_reduce": "007eb7cd461c79d11f67c2c6ccbb1ede6ff3f97f6f31f9ce79560561f1e46d84",
+  "scipy": "81db52e4e22b43851363bc252e31be8bac0301e615d9e74a0f8086f0c4624871",
+  "torch_blas": "8f887b2e2a4771e4bf0535a238f780a511121aec3903e117df6cc9a130e69bac",
+  "torch_math": "ddb6e49ff850454dbb64ca3ce8fe0b0bb245fdbefe0468c0c050f32983f91378"
+ },
+ "probe_seconds": 33.9,
+ "errors": {},
+ "runs": {
+  "conventional_bofn3": {
+   "run_id": "r6_conventional_external_bofn3_lean_s0_hpc4",
+   "days": 220,
+   "engine": "twin.bench6",
+   "row": "f7794ffc98cb076ec7bbdd0407580b8e5d0fe4301c743f68d56f113472c28743",
+   "log": "0788aa0940954f95ff6afe19f1686c167ff1f811e8ea3d519d3ce3fa85428daf",
+   "gp": "8c484fcaccf1c9175934e7660e41ab2e402668012d8b00e612ec093e857f4404",
+   "gp_nodes_fitted": {
+    "flaime_al": 3,
+    "onr_cu": 4
+   },
+   "gp_fits": 9,
+   "n_bookings": 1346,
+   "n_results": 75,
+   "torch_rng_used": false,
+   "seconds": 86.2
+  },
+  "conventional_pkgfn3": {
+   "run_id": "r6_conventional_external_pkgfn3_lean_s0_hpc4",
+   "days": 220,
+   "engine": "twin.bench6",
+   "row": "36e9235f65fac87b38aad1f5bd2d56e28066a5515ff6dc7b70776ff08586c8e0",
+   "log": "b12b0aae065ae61acfdddaa31a841761dc49ec491c6bcdbd08e9c45336023201",
+   "gp": "8c484fcaccf1c9175934e7660e41ab2e402668012d8b00e612ec093e857f4404",
+   "gp_nodes_fitted": {
+    "flaime_al": 3,
+    "onr_cu": 4
+   },
+   "gp_fits": 9,
+   "n_bookings": 1346,
+   "n_results": 75,
+   "torch_rng_used": false,
+   "seconds": 78.0
+  },
+  "automated_bofn3": {
+   "run_id": "r6_vertical_parallel_bofn3_reorder_s0_hpc4",
+   "days": 200,
+   "engine": "twin.bench6",
+   "row": "5c09d4bcf8ab53e741d241e75833e3cd518003f665e2d2a706db83a5e14eec94",
+   "log": "99ab4b0d9b838fb244de62ca6ae3f9de1d010cae241d69c932b7b0776193936d",
+   "gp": "72407b93117caec6cb04b2c647d46fb3339bf19b94ecbc25079cfd843f0b7372",
+   "gp_nodes_fitted": {
+    "flaime_al": 3,
+    "onr_cu": 4
+   },
+   "gp_fits": 12,
+   "n_bookings": 1568,
+   "n_results": 571,
+   "torch_rng_used": false,
+   "seconds": 77.5
+  }
+ },
+ "runs_dec4": {
+  "conventional_bofn3_dec4": {
+   "run_id": "r6b_conventional_external_bofn3_lean_s0_hpc4",
+   "days": 290,
+   "engine": "twin.bench6",
+   "row": "75839546fda1d1fe3ca1b900b45871348f6edbf51d7bc79efb09056b6a24ff54",
+   "log": "cd2551bee66aa1239c08a97ddb369c94b6edc636849d43a2288ea87cb3d5d952",
+   "gp": "df04463c242abf6e2e0d7d7d046cea9f102eaa6ef2ead1a87020c295e9d9958c",
+   "gp_nodes_fitted": {
+    "flaime_al": 3,
+    "onr_cu": 4
+   },
+   "gp_fits": 10,
+   "n_bookings": 1556,
+   "n_results": 81,
+   "torch_rng_used": false,
+   "seconds": 84.5
+  },
+  "conventional_pkgfn3_dec4": {
+   "run_id": "r6b_conventional_external_pkgfn3_lean_s0_hpc4",
+   "days": 290,
+   "engine": "twin.bench6",
+   "row": "356a46bb1330aea3ce431ba38bc87ac0f21cec5f58afa9e1f43166b9a215112b",
+   "log": "1b090244540a073c035cac80bd409fb5470858d9ee87846c53fa568903d3cc03",
+   "gp": "df04463c242abf6e2e0d7d7d046cea9f102eaa6ef2ead1a87020c295e9d9958c",
+   "gp_nodes_fitted": {
+    "flaime_al": 3,
+    "onr_cu": 4
+   },
+   "gp_fits": 10,
+   "n_bookings": 1556,
+   "n_results": 81,
+   "torch_rng_used": false,
+   "seconds": 82.5
+  },
+  "automated_bofn3_dec4": {
+   "run_id": "r6b_vertical_parallel_bofn3_reorder_s0_hpc4",
+   "days": 270,
+   "engine": "twin.bench6",
+   "row": "bb431950bbb574375de6ceb6455c1f0d842c9236846ef49fa2c4a3f172bd3551",
+   "log": "d9bf6069f5c8e083cc1ca13e71902c9e405cf69a870d86b6449b4b17702c9862",
+   "gp": "91b607f7bd6054b3d4dbe271e6f19734da2c7bc87e48f63bf5a33ed2265cf951",
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 5
+   },
+   "gp_fits": 23,
+   "n_bookings": 3868,
+   "n_results": 276,
+   "torch_rng_used": false,
+   "seconds": 149.4
+  }
+ },
+ "runs_r6c": {
+  "conventional_bofn3_r6c": {
+   "run_id": "r6c_conventional_external_bofn3_generous_s0_hpc4",
+   "days": 290,
+   "engine": "twin.bench6",
+   "row": "564b0bd50e2199100d808985da98d4b13fa3ea8941ad13764a35f8a930227f09",
+   "log": "47ce4a1cd1af25c01c2d5d93ebc8fd3034ed18d06707440c77a7305769f1bb1c",
+   "gp": "938276243ccabc9fd0b413d65029b68d51ab0a4a57b9689221391ca9977ff155",
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 10
+   },
+   "gp_fits": 31,
+   "n_bookings": 1986,
+   "n_results": 155,
+   "torch_rng_used": false,
+   "seconds": 124.5
+  },
+  "conventional_pkgfn3_r6c": {
+   "run_id": "r6c_conventional_external_pkgfn3_generous_s0_hpc4",
+   "days": 290,
+   "engine": "twin.bench6",
+   "row": "d813118d8e09e8f36c7261ca7e775540109642aee053914b86c19f676822b725",
+   "log": "0b51878f40c8d6f0046af60b62d39d33a7e71676871aa6fcb17203f3c8789d85",
+   "gp": "4336afc4ca968976ff0cab5ffff786b03afddb5faf8fe1aa7503927b3405af34",
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 10
+   },
+   "gp_fits": 31,
+   "n_bookings": 1994,
+   "n_results": 154,
+   "torch_rng_used": false,
+   "seconds": 127.3
+  },
+  "automated_bofn3_r6c": {
+   "run_id": "r6c_vertical_parallel_bofn3_generous_s0_hpc4",
+   "days": 270,
+   "engine": "twin.bench6",
+   "row": "7a75b16e7750171d2d3a50fe44dcc6366d4ba18ea19391fa72629bdec610776c",
+   "log": "b5483e174d22686c3ad191394afbf7da60184c1c16428f551df1231bbfaf0055",
+   "gp": "107cb15f341084de1fa425df3675a9338a02d8a7f5b4ba912b9a9db8c813981e",
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 2
+   },
+   "gp_fits": 60,
+   "n_bookings": 4936,
+   "n_results": 496,
+   "torch_rng_used": false,
+   "seconds": 321.4
+  }
+ },
+ "runs_r6g": {
+  "automated_bofn3_r6g": {
+   "run_id": "r6c_vertical_parallel_bofn3_generous_s0_hpc4_bound_m-8",
+   "days": 270,
+   "engine": "twin.bench6",
+   "bounded": {
+    "flaime_al": [
+     {
+      "node": "atomize[0]",
+      "n": 9,
+      "m": 8,
+      "day": 82.0,
+      "fits": 7,
+      "rebuilds": 108
+     },
+     {
+      "node": "print[0]",
+      "n": 9,
+      "m": 8,
+      "day": 79.542,
+      "fits": 8,
+      "rebuilds": 43
+     },
+     {
+      "node": "print[1]",
+      "n": 9,
+      "m": 8,
+      "day": 79.542,
+      "fits": 8,
+      "rebuilds": 43
+     },
+     {
+      "node": "section[0]",
+      "n": 9,
+      "m": 8,
+      "day": 255.375,
+      "fits": 1,
+      "rebuilds": 1
+     },
+     {
+      "node": "section[1]",
+      "n": 9,
+      "m": 8,
+      "day": 255.375,
+      "fits": 1,
+      "rebuilds": 1
+     },
+     {
+      "node": "pip[0]",
+      "n": 9,
+      "m": 8,
+      "day": 255.542,
+      "fits": 1,
+      "rebuilds": 1
+     },
+     {
+      "node": "pip[1]",
+      "n": 9,
+      "m": 8,
+      "day": 255.542,
+      "fits": 1,
+      "rebuilds": 1
+     },
+     {
+      "node": "pip[2]",
+      "n": 9,
+      "m": 8,
+      "day": 255.542,
+      "fits": 1,
+      "rebuilds": 1
+     },
+     {
+      "node": "test[0]",
+      "n": 9,
+      "m": 8,
+      "day": 260.875,
+      "fits": 0,
+      "rebuilds": 2
+     },
+     {
+      "node": "test[1]",
+      "n": 9,
+      "m": 8,
+      "day": 260.875,
+      "fits": 0,
+      "rebuilds": 2
+     }
+    ],
+    "onr_cu": []
+   },
+   "bound_rows": {
+    "flaime_al": {
+     "atomize[0]": 125,
+     "print[0]": 459,
+     "print[1]": 459,
+     "section[0]": 10,
+     "section[1]": 10,
+     "pip[0]": 10,
+     "pip[1]": 10,
+     "pip[2]": 10,
+     "test[0]": 10,
+     "test[1]": 10
+    },
+    "onr_cu": {
+     "atomize[0]": 3,
+     "imm_cond[0]": 8
+    }
+   },
+   "row": "eb0f6bfbfabf2ee89196cee57057bf2fc47dc0348ac0a3d07e358dc74f7171a6",
+   "log": "d632ac0894b08882f9201615322b31bab6af38f9ceb48040a1b2e3ad447108bf",
+   "gp": "cff51904e9087f97258763916092609843c3086baca42faf101b3e6c43d2a1b9",
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 2
+   },
+   "gp_fits": 41,
+   "n_bookings": 4534,
+   "n_results": 384,
+   "torch_rng_used": false,
+   "seconds": 239.4
+  },
+  "automated_gpbo_r6g": {
+   "run_id": "r6c_vertical_parallel_gpbo_generous_s0_hpc4_bound_m-8",
+   "days": 450,
+   "engine": "twin.bench6",
+   "bounded": {
+    "flaime_al": [
+     {
+      "node": "utility",
+      "n": 9,
+      "m": 8,
+      "day": 186.417,
+      "fits": 11,
+      "rebuilds": 378
+     }
+    ],
+    "onr_cu": [
+     {
+      "node": "utility",
+      "n": 9,
+      "m": 8,
+      "day": 368.708,
+      "fits": 5,
+      "rebuilds": 46
+     }
+    ]
+   },
+   "bound_rows": {
+    "flaime_al": {
+     "utility": 411
+    },
+    "onr_cu": {
+     "utility": 60
+    }
+   },
+   "row": "099dcc3c0ef8542862ecdad0e1afe80aa1e4ccea51054548f9f98d2b192f7f7d",
+   "log": "51a10b20d060d0ef28c81e90dadb320433dc4e5b3894614fab60ec93061e5267",
+   "gp": "b408c1fcaec132a8179da05ad8c2f5276351e4ea5744477bc0bac2b7db54bc59",
+   "gp_nodes_fitted": {
+    "flaime_al": 1,
+    "onr_cu": 1
+   },
+   "gp_fits": 20,
+   "n_bookings": 24004,
+   "n_results": 2769,
+   "torch_rng_used": false,
+   "seconds": 224.0
+  }
+ },
+ "engine": "twin.bench6",
+ "late": {
+  "automated_bofn3_late": {
+   "run_id": "r6_vertical_parallel_bofn3_reorder_s0",
+   "from_day": 300,
+   "to_day": 302.0,
+   "engine": "twin.bench6",
+   "log": "52c2d11eee4e7836ca533eb4f84af5b7c586e1849fab456c4e6ba26a7cbc7b9b",
+   "gp": "8727ba5693178fa3cca5d708e27ef32525514b1a6e4769bdddcccb21355f4d7b",
+   "net": "fcf96277e9ed1d2a58dfdfaa3a2dcb441e84d42fa74d68e22ae7e282da2f3670",
+   "n_bookings": 19344,
+   "n_results": 587,
+   "new_listed": {
+    "flaime_al": 8,
+    "onr_cu": 8
+   },
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 10
+   },
+   "predict_calls": 2852,
+   "calls_over_chunk": 208,
+   "seconds": 31.4
+  },
+  "automated_pkgfn3_late": {
+   "run_id": "r6_vertical_parallel_pkgfn3_reorder_s0",
+   "from_day": 300,
+   "to_day": 302.0,
+   "engine": "twin.bench6",
+   "log": "4bfef7bc43772a687b690cc3df4d66e06beff55f006e9afb59e1cb3ee8b2dd0c",
+   "gp": "7f03239031f422a3e0f371f12ba655b3607d7e2f892e7e0b02aa75350efee6c3",
+   "net": "992a84168e0db6a74b78edd42726609e0694df6ccce9f848d263c1c34e551d6e",
+   "n_bookings": 6526,
+   "n_results": 687,
+   "new_listed": {
+    "flaime_al": 8,
+    "onr_cu": 8
+   },
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 10
+   },
+   "predict_calls": 5377,
+   "calls_over_chunk": 242,
+   "seconds": 27.2
+  }
+ },
+ "seconds": 496.1,
+ "compared_with": [
+  "out/twin6/checks/gpcheck.json",
+  "out/twin6/checks/gpcheck_dec4.json",
+  "out/twin6/checks/gpcheck_r6c.json",
+  "out/twin6/checks/gpcheck_r6g.json"
+ ],
+ "comparison": {
+  "probe": {
+   "gp_fit": true,
+   "numpy_blas": true,
+   "numpy_math": false,
+   "numpy_reduce": true,
+   "scipy": true,
+   "torch_blas": true,
+   "torch_math": true
+  },
+  "runs": {
+   "conventional_bofn3": {
+    "row": true,
+    "log": true,
+    "gp": false
+   },
+   "conventional_pkgfn3": {
+    "row": true,
+    "log": true,
+    "gp": false
+   },
+   "automated_bofn3": {
+    "row": true,
+    "log": true,
+    "gp": false
+   }
+  },
+  "runs_dec4": {
+   "conventional_bofn3_dec4": {
+    "row": true,
+    "log": true,
+    "gp": false
+   },
+   "conventional_pkgfn3_dec4": {
+    "row": true,
+    "log": true,
+    "gp": false
+   },
+   "automated_bofn3_dec4": {
+    "row": true,
+    "log": true,
+    "gp": false
+   }
+  },
+  "runs_r6c": {
+   "conventional_bofn3_r6c": {
+    "row": true,
+    "log": true,
+    "gp": false
+   },
+   "conventional_pkgfn3_r6c": {
+    "row": false,
+    "log": false,
+    "gp": false
+   },
+   "automated_bofn3_r6c": {
+    "row": false,
+    "log": false,
+    "gp": false
+   }
+  },
+  "runs_r6g": {
+   "automated_bofn3_r6g": {
+    "row": false,
+    "log": false,
+    "gp": false
+   },
+   "automated_gpbo_r6g": {
+    "row": true,
+    "log": false,
+    "gp": true
+   }
+  },
+  "engine_same": true,
+  "late": {
+   "automated_bofn3_late": {
+    "log": true,
+    "gp": false,
+    "net": false
+   },
+   "automated_pkgfn3_late": {
+    "log": true,
+    "gp": true,
+    "net": false
+   }
+  },
+  "versions_differ": {},
+  "match": false
+ }
+}
