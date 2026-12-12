@@ -271,59 +271,86 @@ def horizon_of(rid: str) -> int:
     return int(m.group(1)) if m else 1826           # round 6c's grid: five years unless the id says otherwise
 
 
+def arm_of(rid: str) -> str:
+    return re.sub(r"_s\d+(?=_|$)", "", rid)
+
+
 def cmd_forecast(inv_path: Path, top: Path, speed_key: str = "7763"):
-    """Every save the round will make, and its size. A run needs W = est_cpu_s x speed / (hours - overhead) waves
-    (the plan's cost model) and is saved at the end of each but its last. Its first wave reached day d1 of horizon H,
-    so with cumulative cost growing as day^k, the s-th save is at H (s / W)^(1/k), k = ln(1/W) / ln(d1 / H), the
-    plan's median k for a run not yet saved. A save's size is the plan's line MB = a + b day through its first saves.
-    'low' puts the saves evenly in days (k = 1), 'high' all at the run's last day: they bracket the forecast."""
+    """Every save the round will make, and its size.
+
+    Saves: a run needs W = est_cpu_s x speed / (hours - overhead) waves (the plan's own cost model) and is saved at the
+    end of each but its last, ceil(W) - 1 saves. Its first save says how far one wave got (day d1 of horizon H): with
+    cumulative cost growing as day^k, k = ln(1/W) / ln(d1/H), its s-th save falls at day H (s/W)^(1/k). A run not yet
+    saved takes its arm's median k (its plan's, else 1).
+    Sizes, two models that bracket the round: 'line', each arm's straight line through its runs' first saves
+    (MB = a + b day, b >= 0; the runs reached different days in the same wave); 'prop', each run's own first save
+    scaled in proportion to the day (MB = MB1 x d / d1), the arm's median MB per day for a run not yet saved.
+    'even' is 'line' with the saves spread evenly in days instead (k = 1), for reference."""
     inv = json.loads(inv_path.read_text())
     saves = save_lines(top)
     out = dict(made_utc=utc(time.time()), inventory=inv_path.name, plans={}, method=cmd_forecast.__doc__.strip())
-    now_bytes = {}
-    for f in inv["files"]:
-        now_bytes.setdefault(f["plan"], {}).setdefault(f["kind"], {})[f["ino"]] = f["bytes"]
     for d in plan_dirs(top):
         name = d.name
         p = json.loads(plan_file(d).read_text())
         sp = p["speeds"][speed_key] / p["speeds"].get("9V45", 1.0)
         wave_h = p["hours"] - p.get("overhead_h", 0.25)
         obs = {rid: (day, mb) for (pl, rid, day), mb in saves.items() if pl == name}
-        line = fit_line(sorted(obs.values()))
-        ks = []
-        runs = {}
+        arms = {}
+        for rid in p["runs"]:
+            arms.setdefault(arm_of(rid), []).append(rid)
+        runs, ks = {}, {}
         for rid, v in p["runs"].items():
             W = v["est_cpu_s"] * sp / 3600.0 / wave_h
             H = horizon_of(rid)
             k = None
             if rid in obs and W > 1.0 and 0 < obs[rid][0] < H:
                 k = math.log(1.0 / W) / math.log(obs[rid][0] / H)
-                ks.append(k)
+                ks.setdefault(arm_of(rid), []).append(k)
             runs[rid] = dict(W=W, H=H, k=k)
-        kmed = sorted(ks)[len(ks) // 2] if ks else 1.0
-        tot = dict(low=0.0, mid=0.0, high=0.0)
+        allk = sorted(x for v in ks.values() for x in v)
+        kplan = allk[len(allk) // 2] if allk else 1.0
+        arm_fit = {}
+        for a, rids in arms.items():
+            pts = sorted(obs[r] for r in rids if r in obs)
+            per_day = sorted(mb / day for day, mb in pts if day > 0)
+            kk = sorted(ks.get(a, []))
+            arm_fit[a] = dict(line=fit_line(pts), per_day=per_day[len(per_day) // 2] if per_day else None,
+                              k=kk[len(kk) // 2] if kk else kplan, n=len(pts))
+        tot = dict(line=0.0, prop=0.0, even=0.0)
         n_saves = 0
+        missing = []
         for rid, r in runs.items():
             n = max(0, math.ceil(r["W"]) - 1)
             n_saves += n
-            if not line or n == 0:
+            if n == 0:
                 continue
-            a, b = line
-            k = r["k"] or kmed
+            af = arm_fit[arm_of(rid)]
+            if not af["line"]:
+                missing.append(rid)
+                continue
+            a, b = af["line"]
+            k = r["k"] or af["k"]
+            if rid in obs:
+                d1, mb1 = obs[rid]
+                ppd = mb1 / d1
+            else:
+                ppd = af["per_day"]
             for s_ in range(1, n + 1):
-                tot["low"] += a + b * r["H"] * s_ / r["W"]
-                tot["mid"] += a + b * r["H"] * (s_ / r["W"]) ** (1.0 / max(k, 1e-6))
-            tot["high"] += n * (a + b * r["H"])
-        nb = now_bytes.get(name, {})
-        other = {k_: sum(v.values()) for k_, v in nb.items()}
+                day = r["H"] * (s_ / r["W"]) ** (1.0 / max(k, 1e-6))
+                tot["line"] += a + b * day
+                tot["prop"] += ppd * day
+                tot["even"] += a + b * r["H"] * s_ / r["W"]
         out["plans"][name] = dict(
             runs=len(runs), jobs=len(p["jobs"]), saves_total=n_saves, saves_so_far=len(obs),
+            waves_per_run=[round(min(r["W"] for r in runs.values()), 1), round(max(r["W"] for r in runs.values()), 1)],
             first_saves=dict(n=len(obs), mb_min=min((m for _, m in obs.values()), default=None),
                              mb_max=max((m for _, m in obs.values()), default=None),
                              day_min=min((d_ for d_, _ in obs.values()), default=None),
                              day_max=max((d_ for d_, _ in obs.values()), default=None)),
-            line_mb=dict(a=line[0], b_per_day=line[1]) if line else None, k_median=kmed,
-            ckpt_gb={k_: v / 1e3 for k_, v in tot.items()}, now_bytes=other)
+            arms={a: dict(n_first_saves=v["n"], line_mb=dict(a=v["line"][0], b_per_day=v["line"][1]) if v["line"]
+                          else None, mb_per_day=v["per_day"], k=v["k"]) for a, v in arm_fit.items()},
+            k_median=kplan, ckpt_gb={k_: v / 1e3 for k_, v in tot.items()},
+            runs_without_a_size=len(missing))
     print(json.dumps(out, indent=1))
 
 
