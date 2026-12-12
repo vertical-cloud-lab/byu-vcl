@@ -13,6 +13,11 @@
 #      every exit, as the workflow's manifest step runs always.
 # Rows go to the worktree's out/twin6/runs/<experiment>.slice-<plan>-<k>.jsonl, the same file in every wave, and the
 # checkpoints stay in the worktree, where the job's next task carries them on (and skips the runs with rows).
+# Every save is kept too (Sterling's rule, 2026-12-11: every checkpoint, not just the last): twin_keep.sh links each
+# save to ~/vcl_hpc/twin6/<plan>/keep/ckpt/job-<k>/<run id>/<save time>.ckpt.xz, where the next save can't reach it,
+# and copies each wave's ids.log and gpcheck.json to keep/logs/job-<k>/<wave>/, at a task's start (before it replaces
+# them) and at its exit. The login node's cron sweep (twin_keep.sh --all, every 10 minutes) does the same for tasks
+# submitted before this, and for any requeued one, which runs the script it was submitted with.
 #
 # orc.sh submit twin is the way to submit it: it makes the worktrees on the login node, works out which jobs have
 # runs left, and sets PLAN_FILE, PLAN_NAME, TWIN_DIR, TWIN_HOURS, TWIN_ENV and ORC_HERE. Its TIME, CPUS, MEM, QOS and
@@ -70,6 +75,9 @@ python -c 'import sys; v = "%d.%d.%d" % sys.version_info[:3]; print("python", v)
 cd "$TWIN_DIR/jobs/job-$JOB/vertical-lab"
 python ci/twin_slices.py check-tree "$PLAN_FILE"
 mkdir -p "$OUTD"
+# keep every save and the last wave's logs before this task replaces them, and again at exit; it never stops the task
+keep() { bash "$ORC_HERE/twin_keep.sh" "$TWIN_DIR" "$JOB" || echo "twin_keep.sh exited $?: the cron sweep keeps them"; }
+keep
 # in the plan's directory if this node's /tmp refuses it (m12-2-25 on 2026-12-11: "mktemp: ... Permission denied")
 TMPD="$(mktemp -d 2>/dev/null || mktemp -d "$TWIN_DIR/.tmp.XXXXXX")"
 stage() {
@@ -79,6 +87,7 @@ stage() {
         rm -rf "$st"
         mv "$st.tmp" "$st"
     fi
+    keep
     rm -rf "$TMPD"
 }
 trap stage EXIT
