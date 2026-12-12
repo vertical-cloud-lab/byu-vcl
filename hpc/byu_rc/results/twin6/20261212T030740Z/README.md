@@ -91,3 +91,33 @@ and [`forecast.json`](forecast.json). How `hpc/byu_rc/twin_archive.py forecast` 
   the username is in every save: `pack` replaces it with as many underscores, which keeps the pickle loadable,
   recompresses it at lzma preset 1 as `ckpt6` does, and records both hashes (`sha256` for the packed copy,
   `orc_sha256` for ORC's file). Tar headers carry no owner (uid and gid 0, no names).
+
+## 4. Memory: the cron lines stay at 192G
+
+Last session's worry was that `decade_pkgfn3`, and maybe `tier1b_orc`, would pass 192G before their first save. It
+extrapolated their growth of 3-8 GiB an hour in the first two hours. The growth didn't last. Each task's `MaxRSS`
+(its batch step, from `sstat`; four runs a task), GiB:
+
+| Plan | `MEM` | 10:43 UTC 11 Dec (about 3 h in) | 03:57 UTC 12 Dec (20 h in) | 04:20 UTC (20.5 h in) | First saves (UTC) |
+|---|---|---|---|---|---|
+| `decade_pkgfn3` | 96G | 58.9 / 60.4 | 67.3 / 75.5 | 67.3 / 75.5 | 05:01-05:07, day 594-853 |
+| `decade_bofn3` | 96G | 46.6 / 50.2 | 51.3 / 55.0 | 51.3 / 55.0 | 05:01-05:07, day 598-772 |
+| `tier1b_orc`, 64G tasks | 64G | 51.8 / 62.0 | 57.4 / 64.0 | 57.7 / 64.0 | 05:01-05:07, day 553-756 |
+| `tier1b_orc`, 192G tasks | 192G | | 67.3 / 67.9 (16.7 h in) | 67.3 / 67.9 | about 08:30 |
+| `bound_max` | 96G | 44.7 / 51.4 | 51.0 / 56.1 | 56.1 (one task left) | 03:43-04:40, day 579-792 |
+
+Mean / largest over a plan's tasks. Every network task rose fast for about three hours and then flattened: from
+03:57 to 04:20 none of `decade_pkgfn3`'s or `decade_bofn3`'s tasks grew at all. They saved at 63-76 GiB, well under
+the 96G they ran with, and their resubmits ask for 192G.
+
+The second wave starts where the first did. `bound_max`'s resubmits (192G, from 04:22) held 22-27 GiB after 0.5-0.9 h,
+against 29 (mean) and 34 (largest) after an hour of the first wave; `saas_max`'s 6.5-7.8 GiB after an hour, against
+7.1-7.4.
+
+So the decision is no change: `decade_pkgfn3`'s and `tier1b_orc`'s cron lines stay at 192G, about 2.5 times what
+their tasks have used. Raising them to the node's 512G (524,288 MB on `m12`) would hold a whole 128-CPU node for a
+4-CPU task and wait for an empty node at every resubmit: two `bound_max` resubmits at 192G were already pending for
+resources at 04:35. The readings are in [`memory/`](memory). If a second wave ever comes within reach of 192G, the
+command is
+
+    sed -i '/# twin6-decade_pkgfn3$/s/MEM=[0-9]*G/MEM=256G/' ~/vcl_hpc/r6g_cron_lines_sif.txt && bash ~/vcl_hpc/r6g_cron_set_sif.sh

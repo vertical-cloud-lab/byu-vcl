@@ -17,15 +17,19 @@
 #
 # It only reads the worktrees and adds to keep/, so it is safe at any time, as often as wanted, while tasks run.
 #
-# Round 6g's network saves run to hundreds of MB each (bound_max's first ones: 242-761 MB), and the round makes about
-# 5,000 saves, more than the home quota (2 TiB) holds. So the sweep (--all) also moves each save that has been
-# superseded (its worktree file replaced by a newer save, or deleted when the run finished: a single link left) to
-# ORC's archive area (TWIN_KEEP_ARCHIVE, by default /nobackup/archive/usr/$USER/vcl_hpc/twin6: 20 TiB, never
-# auto-deleted, not backed up), checks the copy against the sha256 in index.tsv, and only then removes it from home,
-# with a line in keep/moved.tsv. Home then holds the live saves, as before. At most TWIN_KEEP_MOVE_MAX_GB (60) a sweep.
-# If home passes TWIN_KEEP_HOME_PAUSE_GB (1,800 GB of its 2,199), the sweep writes ~/vcl_hpc/twin6/.keep-paused and no
-# new save is linked (twin_slices.sbatch checks it too) until it drops below again: the round goes on, and keep.log
-# says what was skipped.
+# Round 6g's network saves run to hundreds of MB each (bound_max's first ones: 177-761 MB), and the round makes
+# several hundred to a few thousand of them. Kept saves cost nothing in home until superseded (their worktree file
+# replaced by a newer save, or deleted when the run finished: a single link left), and then they stay in home, which
+# is NFS, backed up, and has room for the round's forecast (hpc/byu_rc/results/twin6/20261212T030740Z/README.md).
+# Only once home passes TWIN_KEEP_MOVE_AT_GB (1,400 GB of its 2,199) does the sweep (--all) move superseded saves
+# to ORC's archive area (TWIN_KEEP_ARCHIVE, by default /nobackup/archive/usr/$USER/vcl_hpc/twin6: 20 TiB, never
+# auto-deleted, not backed up), check each copy against the sha256 in index.tsv, and only then remove it from home,
+# with a line in keep/moved.tsv, at most TWIN_KEEP_MOVE_MAX_GB (60) a sweep. The archive area isn't the first
+# choice: on 12 December its Lustre filesystem was 97 % full with some of its storage targets at 100 %, and a write
+# there failed with "No space left on device" despite the quota. A copy that fails leaves the save in home.
+# If home passes TWIN_KEEP_HOME_PAUSE_GB (1,800 GB), the sweep writes ~/vcl_hpc/twin6/.keep-paused and no new save
+# is linked (twin_slices.sbatch checks it too) until it drops below again: the round goes on, and keep.log says
+# what was skipped.
 #
 # usage: twin_keep.sh PLAN_DIR [JOB ...]   every job of the plan, or these (twin_slices.sbatch, at a task's start
 #                                          and in its exit trap)
@@ -35,6 +39,7 @@ umask 022
 ARCHIVE="${TWIN_KEEP_ARCHIVE:-/nobackup/archive/usr/$USER/vcl_hpc/twin6}"
 MOVE_MAX_GB="${TWIN_KEEP_MOVE_MAX_GB:-60}"
 HOME_PAUSE_GB="${TWIN_KEEP_HOME_PAUSE_GB:-1800}"
+MOVE_AT_GB="${TWIN_KEEP_MOVE_AT_GB:-1400}"
 
 stamp() { date -u -d "@$1" +%Y%m%dT%H%M%SZ; }   # epoch seconds -> 20261212T034012Z
 
@@ -154,13 +159,17 @@ if [ "${1:-}" = "--all" ]; then
     fi
     trap 'rmdir "$lock" 2>/dev/null' EXIT
     ionice -c 3 -p $$ 2>/dev/null || true             # the copies to the archive area at idle I/O priority
+    g="$(home_gb)"
     for d in "$top"/*/; do
         [ -f "$d/commit" ] || continue              # a plan's directory (orc.sh submit twin writes commit)
         keep_plan "$d"
-        [ -n "${TWIN_KEEP_NO_MOVE:-}" ] || move_superseded "${d%/}"
+        # superseded saves stay in home until it passes MOVE_AT_GB, then go to the archive area
+        if [ -z "${TWIN_KEEP_NO_MOVE:-}" ] && [ -n "$g" ] && [ "$g" -ge "$MOVE_AT_GB" ]; then
+            move_superseded "${d%/}"
+        fi
     done
     # the guard: pause linking new saves while home is near its quota (what's linked costs nothing until superseded,
-    # and the superseded ones move out, so this is the last resort if the moves can't keep up)
+    # and past MOVE_AT_GB the superseded ones move out, so this is the last resort if the moves can't keep up)
     g="$(home_gb)"
     if [ -n "$g" ] && [ "$g" -ge "$HOME_PAUSE_GB" ]; then
         [ -e "$top/.keep-paused" ] || echo "twin_keep: home at $g GB (pause at $HOME_PAUSE_GB): new saves not linked"
