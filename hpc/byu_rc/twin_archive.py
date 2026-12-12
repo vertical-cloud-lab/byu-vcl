@@ -398,6 +398,24 @@ def mentions(data: bytes) -> list:
     return hit
 
 
+def record_mentions(obj) -> list:
+    """A record's string values (not its numbers, which are data) checked for the home path, the username, the
+    domain and the uid as a word (sacct's state reads 'CANCELLED by <uid>')."""
+    hit = set()
+    stack = [obj]
+    while stack:
+        o = stack.pop()
+        if isinstance(o, dict):
+            stack.extend(o.values())
+        elif isinstance(o, (list, tuple)):
+            stack.extend(o)
+        elif isinstance(o, str):
+            hit.update(mentions(o.encode()))
+            if re.search(r"(?<![0-9A-Za-z])" + str(UID) + r"(?![0-9A-Za-z])", o):
+                hit.add("uid")
+    return sorted(hit)
+
+
 def redact_same_length(raw: bytes) -> bytes:
     """The username (so the home path too) and the domain, replaced by as many underscores: a pickle's strings carry
     their lengths, so a same-length change leaves a checkpoint loadable (its paths are module file names)."""
@@ -470,7 +488,7 @@ def slurm_tasks(plans) -> dict:
             return utc(int(x)) if x and x.isdigit() else None
 
         out.setdefault((plan, job), []).append(dict(
-            slurm_job=jid, raw_id=v["JobIDRaw"], state=v["State"], exit_code=v["ExitCode"],
+            slurm_job=jid, raw_id=v["JobIDRaw"], state=re.sub(r"\bby \d+", "by <uid>", v["State"]), exit_code=v["ExitCode"],
             partition=v["Partition"], node=v["NodeList"], constraint=v.get("Constraints") or None,
             cpus=int(v["AllocCPUS"] or 0), req_mem=v["ReqMem"], time_limit=v["Timelimit"], submit_utc=t(v["Submit"]),
             start_utc=t(v["Start"]), end_utc=t(v["End"]), elapsed=v["Elapsed"], max_rss=rss.get(jid, "") or None))
@@ -616,6 +634,9 @@ def cmd_pack(inv_path: Path, out: Path, env_dir=None, after=()):
             if prov["image"] and env.get("image.sha256"):
                 prov["image"]["sha256_file"] = "env/image.sha256"
             pj = json.dumps(prov, indent=1).encode() + b"\n"
+            left = record_mentions(prov)
+            if left:
+                problems.append(f"{plan}/job-{job}/PROVENANCE.json: mentions {', '.join(left)}")
             (out / "provenance" / f"{plan}-job-{job}.PROVENANCE.json").write_bytes(pj)
         # bundles of at most BUNDLE_MAX bytes, whole files, in name order
         parts, cur, size = [], [], 0
