@@ -1,0 +1,577 @@
+{
+ "made_utc": "2026-12-12T06:18:21Z",
+ "plans": {
+  "bound_max": {
+   "ckpt_kept": {
+    "files": 24,
+    "bytes": 9534580752
+   },
+   "ckpt_live": {
+    "files": 0,
+    "bytes": 0
+   },
+   "rows": {
+    "files": 0,
+    "bytes": 0
+   },
+   "errors": {
+    "files": 0,
+    "bytes": 0
+   },
+   "events": {
+    "files": 0,
+    "bytes": 0
+   },
+   "slice_logs": {
+    "files": 12,
+    "bytes": 82558
+   },
+   "wave_logs": {
+    "files": 24,
+    "bytes": 170712
+   },
+   "stage": {
+    "files": 18,
+    "bytes": 93214
+   },
+   "slurm_log": {
+    "files": 24,
+    "bytes": 68587
+   },
+   "other": {
+    "files": 0,
+    "bytes": 0
+   },
+   "plan": {
+    "files": 4,
+    "bytes": 23813
+   },
+   "keep_index": {
+    "files": 1,
+    "bytes": 6349
+   },
+   "saves": 24,
+   "total_bytes": 9535025985
+  },
+  "decade_bofn3": {
+   "ckpt_kept": {
+    "files": 12,
+    "bytes": 5466191752
+   },
+   "ckpt_live": {
+    "files": 0,
+    "bytes": 0
+   },
+   "rows": {
+    "files": 0,
+    "bytes": 0
+   },
+   "errors": {
+    "files": 0,
+    "bytes": 0
+   },
+   "events": {
+    "files": 0,
+    "bytes": 0
+   },
+   "slice_logs": {
+    "files": 6,
+    "bytes": 43063
+   },
+   "wave_logs": {
+    "files": 8,
+    "bytes": 57716
+   },
+   "stage": {
+    "files": 9,
+    "bytes": 46349
+   },
+   "slurm_log": {
+    "files": 12,
+    "bytes": 39102
+   },
+   "other": {
+    "files": 0,
+    "bytes": 0
+   },
+   "plan": {
+    "files": 4,
+    "bytes": 21335
+   },
+   "keep_index": {
+    "files": 1,
+    "bytes": 3045
+   },
+   "saves": 12,
+   "total_bytes": 5466402362
+  },
+  "decade_pkgfn3": {
+   "ckpt_kept": {
+    "files": 12,
+    "bytes": 4840932316
+   },
+   "ckpt_live": {
+    "files": 0,
+    "bytes": 0
+   },
+   "rows": {
+    "files": 0,
+    "bytes": 0
+   },
+   "errors": {
+    "files": 0,
+    "bytes": 0
+   },
+   "events": {
+    "files": 0,
+    "bytes": 0
+   },
+   "slice_logs": {
+    "files": 6,
+    "bytes": 41277
+   },
+   "wave_logs": {
+    "files": 6,
+    "bytes": 43993
+   },
+   "stage": {
+    "files": 9,
+    "bytes": 46415
+   },
+   "slurm_log": {
+    "files": 15,
+    "bytes": 49279
+   },
+   "other": {
+    "files": 0,
+    "bytes": 0
+   },
+   "plan": {
+    "files": 4,
+    "bytes": 23807
+   },
+   "keep_index": {
+    "files": 1,
+    "bytes": 3069
+   },
+   "saves": 12,
+   "total_bytes": 4841140156
+  },
+  "saas_bofn": {
+   "ckpt_kept": {
+    "files": 10,
+    "bytes": 4129534680
+   },
+   "ckpt_live": {
+    "files": 0,
+    "bytes": 0
+   },
+   "rows": {
+    "files": 2,
+    "bytes": 682751
+   },
+   "errors": {
+    "files": 0,
+    "bytes": 0
+   },
+   "events": {
+    "files": 2,
+    "bytes": 391824
+   },
+   "slice_logs": {
+    "files": 6,
+    "bytes": 43763
+   },
+   "wave_logs": {
+    "files": 6,
+    "bytes": 43763
+   },
+   "stage": {
+    "files": 13,
+    "bytes": 1120579
+   },
+   "slurm_log": {
+    "files": 3,
+    "bytes": 12592
+   },
+   "other": {
+    "files": 12,
+    "bytes": 18182202
+   },
+   "plan": {
+    "files": 4,
+    "bytes": 15406
+   },
+   "keep_index": {
+    "files": 1,
+    "bytes": 2607
+   },
+   "saves": 10,
+   "total_bytes": 4150030167
+  },
+  "saas_max": {
+   "ckpt_kept": {
+    "files": 14,
+    "bytes": 171670432
+   },
+   "ckpt_live": {
+    "files": 0,
+    "bytes": 0
+   },
+   "rows": {
+    "files": 0,
+    "bytes": 0
+   },
+   "errors": {
+    "files": 1,
+    "bytes": 10140
+   },
+   "events": {
+    "files": 0,
+    "bytes": 0
+   },
+   "slice_logs": {
+    "files": 8,
+    "bytes": 55036
+   },
+   "wave_logs": {
+    "files": 16,
+    "bytes": 114572
+   },
+   "stage": {
+    "files": 13,
+    "bytes": 73845
+   },
+   "slurm_log": {
+    "files": 12,
+    "bytes": 47189
+   },
+   "other": {
+    "files": 34,
+    "bytes": 39079568
+   },
+   "plan": {
+    "files": 4,
+    "bytes": 28519
+   },
+   "keep_index": {
+    "files": 1,
+    "bytes": 3817
+   },
+   "saves": 14,
+   "total_bytes": 211083118
+  },
+  "saas_orc": {
+   "ckpt_kept": {
+    "files": 21,
+    "bytes": 321793028
+   },
+   "ckpt_live": {
+    "files": 0,
+    "bytes": 0
+   },
+   "rows": {
+    "files": 4,
+    "bytes": 6888979
+   },
+   "errors": {
+    "files": 2,
+    "bytes": 5031
+   },
+   "events": {
+    "files": 10,
+    "bytes": 8756548
+   },
+   "slice_logs": {
+    "files": 12,
+    "bytes": 83879
+   },
+   "wave_logs": {
+    "files": 22,
+    "bytes": 158091
+   },
+   "stage": {
+    "files": 34,
+    "bytes": 15745635
+   },
+   "slurm_log": {
+    "files": 11,
+    "bytes": 43646
+   },
+   "other": {
+    "files": 38,
+    "bytes": 42974024
+   },
+   "plan": {
+    "files": 4,
+    "bytes": 40027
+   },
+   "keep_index": {
+    "files": 1,
+    "bytes": 5052
+   },
+   "saves": 21,
+   "total_bytes": 396493940
+  },
+  "tier1b_orc": {
+   "ckpt_kept": {
+    "files": 21,
+    "bytes": 8203488424
+   },
+   "ckpt_live": {
+    "files": 0,
+    "bytes": 0
+   },
+   "rows": {
+    "files": 0,
+    "bytes": 0
+   },
+   "errors": {
+    "files": 0,
+    "bytes": 0
+   },
+   "events": {
+    "files": 0,
+    "bytes": 0
+   },
+   "slice_logs": {
+    "files": 16,
+    "bytes": 110892
+   },
+   "wave_logs": {
+    "files": 26,
+    "bytes": 184479
+   },
+   "stage": {
+    "files": 24,
+    "bytes": 123407
+   },
+   "slurm_log": {
+    "files": 31,
+    "bytes": 99706
+   },
+   "other": {
+    "files": 0,
+    "bytes": 0
+   },
+   "plan": {
+    "files": 4,
+    "bytes": 32280
+   },
+   "keep_index": {
+    "files": 1,
+    "bytes": 5072
+   },
+   "saves": 21,
+   "total_bytes": 8204044260
+  },
+  "tier2_orc": {
+   "ckpt_kept": {
+    "files": 38,
+    "bytes": 14863911576
+   },
+   "ckpt_live": {
+    "files": 1,
+    "bytes": 433881308
+   },
+   "rows": {
+    "files": 24,
+    "bytes": 7633833
+   },
+   "errors": {
+    "files": 0,
+    "bytes": 0
+   },
+   "events": {
+    "files": 28,
+    "bytes": 14410808
+   },
+   "slice_logs": {
+    "files": 42,
+    "bytes": 305363
+   },
+   "wave_logs": {
+    "files": 42,
+    "bytes": 305137
+   },
+   "stage": {
+    "files": 76,
+    "bytes": 9715191
+   },
+   "slurm_log": {
+    "files": 58,
+    "bytes": 223550
+   },
+   "other": {
+    "files": 0,
+    "bytes": 0
+   },
+   "plan": {
+    "files": 4,
+    "bytes": 114882
+   },
+   "keep_index": {
+    "files": 1,
+    "bytes": 10170
+   },
+   "saves": 39,
+   "total_bytes": 15330511818
+  },
+  "tier3_orc": {
+   "ckpt_kept": {
+    "files": 44,
+    "bytes": 18391393408
+   },
+   "ckpt_live": {
+    "files": 2,
+    "bytes": 725132924
+   },
+   "rows": {
+    "files": 7,
+    "bytes": 3229168
+   },
+   "errors": {
+    "files": 0,
+    "bytes": 0
+   },
+   "events": {
+    "files": 10,
+    "bytes": 8957436
+   },
+   "slice_logs": {
+    "files": 32,
+    "bytes": 232085
+   },
+   "wave_logs": {
+    "files": 32,
+    "bytes": 231613
+   },
+   "stage": {
+    "files": 65,
+    "bytes": 12433022
+   },
+   "slurm_log": {
+    "files": 34,
+    "bytes": 109961
+   },
+   "other": {
+    "files": 0,
+    "bytes": 0
+   },
+   "plan": {
+    "files": 4,
+    "bytes": 33834
+   },
+   "keep_index": {
+    "files": 1,
+    "bytes": 11701
+   },
+   "saves": 46,
+   "total_bytes": 19141765152
+  },
+  "tier4_orc": {
+   "ckpt_kept": {
+    "files": 25,
+    "bytes": 10855509992
+   },
+   "ckpt_live": {
+    "files": 2,
+    "bytes": 1019067176
+   },
+   "rows": {
+    "files": 6,
+    "bytes": 2117487
+   },
+   "errors": {
+    "files": 0,
+    "bytes": 0
+   },
+   "events": {
+    "files": 6,
+    "bytes": 5184488
+   },
+   "slice_logs": {
+    "files": 32,
+    "bytes": 229886
+   },
+   "wave_logs": {
+    "files": 32,
+    "bytes": 229412
+   },
+   "stage": {
+    "files": 45,
+    "bytes": 240530
+   },
+   "slurm_log": {
+    "files": 41,
+    "bytes": 161969
+   },
+   "other": {
+    "files": 0,
+    "bytes": 0
+   },
+   "plan": {
+    "files": 4,
+    "bytes": 57303
+   },
+   "keep_index": {
+    "files": 1,
+    "bytes": 6770
+   },
+   "saves": 27,
+   "total_bytes": 11882805013
+  },
+  "tier5_orc": {
+   "ckpt_kept": {
+    "files": 24,
+    "bytes": 9894461328
+   },
+   "ckpt_live": {
+    "files": 1,
+    "bytes": 370036004
+   },
+   "rows": {
+    "files": 2,
+    "bytes": 1495077
+   },
+   "errors": {
+    "files": 0,
+    "bytes": 0
+   },
+   "events": {
+    "files": 4,
+    "bytes": 4269160
+   },
+   "slice_logs": {
+    "files": 16,
+    "bytes": 116261
+   },
+   "wave_logs": {
+    "files": 16,
+    "bytes": 116030
+   },
+   "stage": {
+    "files": 21,
+    "bytes": 5840930
+   },
+   "slurm_log": {
+    "files": 22,
+    "bytes": 63008
+   },
+   "other": {
+    "files": 0,
+    "bytes": 0
+   },
+   "plan": {
+    "files": 4,
+    "bytes": 23436
+   },
+   "keep_index": {
+    "files": 1,
+    "bytes": 6361
+   },
+   "saves": 25,
+   "total_bytes": 10276427595
+  }
+ }
+}

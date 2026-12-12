@@ -1,0 +1,282 @@
+{
+ "campaign": "twin round 6g on ORC (issue 557)",
+ "plan": "decade_pkgfn3",
+ "job": 1,
+ "runs": [
+  "r6c_vertical_parallel_pkgfn3_generous_s0_d3652",
+  "r6c_vertical_parallel_pkgfn3_generous_s1_d3652",
+  "r6c_vertical_parallel_pkgfn3_generous_s4_d3652",
+  "r6c_vertical_parallel_pkgfn3_generous_s7_d3652"
+ ],
+ "plan_file": {
+  "path": "out/twin6/slices/decade_pkgfn3.json",
+  "sha256": "b22cfec509bb3a6f976edf0f8fb9e98f4304ac438286fb2881476bd07cbdff71"
+ },
+ "commit": "dbcb3030b6e0d7343df75e4378e35dcf864137ee",
+ "branch": "claude/issue-557-20261209-2227",
+ "twin_tree": "8a547b595f9508f937ffcf9c49fd9e0c0df64ddc",
+ "hours": 21.0,
+ "workers": 4,
+ "image": {
+  "name": "twin6-ubuntu26.04-amd64v3.sif",
+  "sha256_file": "env/image.sha256"
+ },
+ "command": {
+  "submit": "2 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=192G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/decade_pkgfn3.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-decade_pkgfn3",
+  "task": "hpc/byu_rc/twin_slices.sbatch: python -m twin.bench6 ids <run ids> --slice decade_pkgfn3-1 --workers $SLURM_CPUS_PER_TASK --hours $HOURS, after python -m twin.gpcheck6"
+ },
+ "env_lock": {
+  "sha256": "09e15dd4a0d6510ab71817cc0d92aabdeee9ca570cb78e23e519c60733a59175",
+  "files": {
+   "apptainer-version.txt": {
+    "bytes": 24,
+    "sha256": "98b88d84808549f9d02260c82025df67c4353ef798ac3c3617f75619b034f2e9"
+   },
+   "conda-explicit.txt": {
+    "bytes": 2661,
+    "sha256": "d8850219248461b132fb32eb7d84162f90b7c36f1f9d855d036b02d3700c8145"
+   },
+   "conda-version.txt": {
+    "bytes": 13,
+    "sha256": "d86ac2fd0a65439be59021cc289b2b25858c9f45cc1e3f4bb2153600feb7e145"
+   },
+   "image-os.txt": {
+    "bytes": 497,
+    "sha256": "30ffc1bddb0027418cc5c3aafca46b9cc2a86e9afb8f975c5fd6db697243c45a"
+   },
+   "image.sha256": {
+    "bytes": 96,
+    "sha256": "7af13d827db5294ad9b62ef312440487e4f9789bff71a2b5b8a9de30e8d7e13a"
+   },
+   "modules.txt": {
+    "bytes": 68,
+    "sha256": "f34f6f4ffcb536bfea4432b843d23ea4dfbb04778baa7ae64d22c236fe64cf93"
+   },
+   "pip-freeze.txt": {
+    "bytes": 1218,
+    "sha256": "48bace26d5d7fc9ae532e0cf66c45d431b98754e0019cfaa73ae92e181c71f29"
+   },
+   "python.txt": {
+    "bytes": 135,
+    "sha256": "085b0b72319a7b5f5cad222c36d6fb74ea6a68c071603d64dc29484e3966a8cb"
+   }
+  }
+ },
+ "slurm": [
+  {
+   "slurm_job": "16273993_1",
+   "raw_id": "16273994",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "partition": "m12",
+   "node": "m12-1-9",
+   "constraint": "zen3",
+   "cpus": 4,
+   "req_mem": "32G",
+   "time_limit": "1-00:00:00",
+   "submit_utc": "2026-12-11T05:47:22Z",
+   "start_utc": "2026-12-11T05:47:23Z",
+   "end_utc": "2026-12-11T05:56:08Z",
+   "elapsed": "00:08:45",
+   "max_rss": "2189544K",
+   "cpu": "AMD EPYC 7763 64-Core Processor"
+  },
+  {
+   "slurm_job": "16274285_1",
+   "raw_id": "16274286",
+   "state": "CANCELLED by <uid>",
+   "exit_code": "0:0",
+   "partition": "m12",
+   "node": "m12-1-9",
+   "constraint": "zen3",
+   "cpus": 4,
+   "req_mem": "32G",
+   "time_limit": "1-00:00:00",
+   "submit_utc": "2026-12-11T06:02:12Z",
+   "start_utc": "2026-12-11T06:02:14Z",
+   "end_utc": "2026-12-11T06:03:33Z",
+   "elapsed": "00:01:19",
+   "max_rss": "1868088K",
+   "cpu": "AMD EPYC 7763 64-Core Processor"
+  },
+  {
+   "slurm_job": "16274911_1",
+   "raw_id": "16274912",
+   "state": "CANCELLED by <uid>",
+   "exit_code": "0:0",
+   "partition": "m12",
+   "node": "m12-1-9",
+   "constraint": "zen3",
+   "cpus": 4,
+   "req_mem": "32G",
+   "time_limit": "1-00:00:00",
+   "submit_utc": "2026-12-11T06:33:59Z",
+   "start_utc": "2026-12-11T06:34:01Z",
+   "end_utc": "2026-12-11T07:47:24Z",
+   "elapsed": "01:13:23",
+   "max_rss": "33544744K",
+   "cpu": "AMD EPYC 7763 64-Core Processor"
+  },
+  {
+   "slurm_job": "16276295_1",
+   "raw_id": "16276296",
+   "state": "COMPLETED",
+   "exit_code": "0:0",
+   "partition": "m12",
+   "node": "m12-1-9",
+   "constraint": "zen3",
+   "cpus": 4,
+   "req_mem": "96G",
+   "time_limit": "1-00:00:00",
+   "submit_utc": "2026-12-11T07:48:05Z",
+   "start_utc": "2026-12-11T07:48:06Z",
+   "end_utc": "2026-12-12T05:04:37Z",
+   "elapsed": "21:16:31",
+   "max_rss": "65880356K",
+   "cpu": "AMD EPYC 7763 64-Core Processor"
+  },
+  {
+   "slurm_job": "16311982_1",
+   "raw_id": "16311983",
+   "state": "RUNNING",
+   "exit_code": "0:0",
+   "partition": "m12",
+   "node": "m12-1-3",
+   "constraint": "zen3",
+   "cpus": 4,
+   "req_mem": "192G",
+   "time_limit": "1-00:00:00",
+   "submit_utc": "2026-12-12T06:02:10Z",
+   "start_utc": "2026-12-12T06:02:11Z",
+   "end_utc": null,
+   "elapsed": "00:16:10",
+   "max_rss": null,
+   "cpu": "AMD EPYC 7763 64-Core Processor"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "decade_pkgfn3/job-1/checkpoints/r6c_vertical_parallel_pkgfn3_generous_s0_d3652/20261212T050026Z.ckpt.xz",
+   "kind": "ckpt_kept",
+   "bytes": 493774644,
+   "sha256": "a9f9741d17ebb63f095ed5969f34e8b10d20109f5bf40ac31f4d559fe601991e",
+   "mtime_utc": "2026-12-12T05:00:26Z",
+   "scrubbed": "same-length",
+   "orc_sha256": "ad1c5d6c1b5aac98fc62b84e2c33f0afe0e88fe1f4bfefdc5caa8e609516f83d"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/checkpoints/r6c_vertical_parallel_pkgfn3_generous_s1_d3652/20261212T050300Z.ckpt.xz",
+   "kind": "ckpt_kept",
+   "bytes": 487608648,
+   "sha256": "49c7f4a233989879827b80e7f3c602486aed863171d03e96859e415866285ff3",
+   "mtime_utc": "2026-12-12T05:03:00Z",
+   "scrubbed": "same-length",
+   "orc_sha256": "80eb6b332093639de2ec103320b5b3677aee7557bc659f160eceb0947678a0cb"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/checkpoints/r6c_vertical_parallel_pkgfn3_generous_s4_d3652/20261212T050417Z.ckpt.xz",
+   "kind": "ckpt_kept",
+   "bytes": 395641456,
+   "sha256": "a33c57c49c707deaae22e8bceb163cca574027c8e4e9ab6c4f977cb2d5197f19",
+   "mtime_utc": "2026-12-12T05:04:17Z",
+   "scrubbed": "same-length",
+   "orc_sha256": "d4689095d5233b555dd7ec47557954b061f4d1412bfaa95ee268f3b0cf21c409"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/checkpoints/r6c_vertical_parallel_pkgfn3_generous_s7_d3652/20261212T050430Z.ckpt.xz",
+   "kind": "ckpt_kept",
+   "bytes": 252000112,
+   "sha256": "d175f1f7d367f6e6769106e3942f6256ff603ca4ac55b7e212bc5ff4bdf2e290",
+   "mtime_utc": "2026-12-12T05:04:30Z",
+   "scrubbed": "same-length",
+   "orc_sha256": "ebfa69897c4506dbd59004d57681e561fe0eff440b5289eec003a825d28ecb3a"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/slice/gpcheck.json",
+   "kind": "slice_logs",
+   "bytes": 13694,
+   "sha256": "c8c407cc2aa9ef63882e2982559dc55f6385e490501f0cf581c4d262810811f0",
+   "mtime_utc": "2026-12-12T06:10:41Z"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/slice/ids.log",
+   "kind": "slice_logs",
+   "bytes": 65,
+   "sha256": "dd8634335026e212c834a5bf8a0566e383ecbb5f13389fc986e6a07285534e8b",
+   "mtime_utc": "2026-12-12T06:11:17Z"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/slurm/twin6-decade_pkgfn3_16273993_1.out",
+   "kind": "slurm_log",
+   "bytes": 4003,
+   "sha256": "11d0080c83501aab95ac8c7ac2923e1260b421629d7ca0609b61e26fb4397135",
+   "mtime_utc": "2026-12-11T05:56:08Z"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/slurm/twin6-decade_pkgfn3_16274285_1.out",
+   "kind": "slurm_log",
+   "bytes": 375,
+   "sha256": "16e26a02d88d69388b0392d1768a4791262d8dec8087d9910dfbcb82d5dc5e94",
+   "mtime_utc": "2026-12-11T06:04:03Z"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/slurm/twin6-decade_pkgfn3_16274911_1.out",
+   "kind": "slurm_log",
+   "bytes": 3548,
+   "sha256": "171f6736f46072a46fd4b711d089f26901c9c13e26d2c57b89711efa93a0927c",
+   "mtime_utc": "2026-12-11T07:47:57Z"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/slurm/twin6-decade_pkgfn3_16276295_1.out",
+   "kind": "slurm_log",
+   "bytes": 4282,
+   "sha256": "6e212170100a2bfafbc523e12f22eac61fd5183b2c38149b603f86aca26c8324",
+   "mtime_utc": "2026-12-12T05:04:37Z"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/slurm/twin6-decade_pkgfn3_16311982_1.out",
+   "kind": "slurm_log",
+   "bytes": 3295,
+   "sha256": "9722b86d44b502f897dc277395ae8c7bf5bbdd82699be44752c2ca2b4e0fee92",
+   "mtime_utc": "2026-12-12T06:11:12Z"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/stage/slices/decade_pkgfn3/job-1/gpcheck.json",
+   "kind": "stage",
+   "bytes": 13694,
+   "sha256": "0aaa42c3e768e33825c94637a3cb14a3e92e292182e35b33cfe2d7dbad701110",
+   "mtime_utc": "2026-12-12T05:04:37Z"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/stage/slices/decade_pkgfn3/job-1/ids.log",
+   "kind": "stage",
+   "bytes": 969,
+   "sha256": "aa85e4288810df6bee85437463283ee4a43adf94f87d700463399d404ad0247f",
+   "mtime_utc": "2026-12-12T05:04:37Z"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/stage/slices/decade_pkgfn3/job-1/manifest.json",
+   "kind": "stage",
+   "bytes": 806,
+   "sha256": "7f86de0aaf09ed2d9a7bff01105c8b8fc34d6d697c32f4e06b3286d3e38b39ff",
+   "mtime_utc": "2026-12-12T05:04:37Z"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/waves/20261211T075720Z/gpcheck.json",
+   "kind": "wave_logs",
+   "bytes": 13694,
+   "sha256": "0aaa42c3e768e33825c94637a3cb14a3e92e292182e35b33cfe2d7dbad701110",
+   "mtime_utc": "2026-12-11T07:57:20Z"
+  },
+  {
+   "path": "decade_pkgfn3/job-1/waves/20261211T075720Z/ids.log",
+   "kind": "wave_logs",
+   "bytes": 969,
+   "sha256": "aa85e4288810df6bee85437463283ee4a43adf94f87d700463399d404ad0247f",
+   "mtime_utc": "2026-12-12T05:04:35Z"
+  }
+ ],
+ "made_utc": "2026-12-12T06:41:51Z",
+ "made_by": "hpc/byu_rc/twin_archive.py pack (4a6655b)",
+ "note": "Everything is simulated. Paths in outputs are inside this job's bundle; on ORC they live under ~/vcl_hpc/twin6/decade_pkgfn3/ and ~/vcl_hpc/logs/."
+}

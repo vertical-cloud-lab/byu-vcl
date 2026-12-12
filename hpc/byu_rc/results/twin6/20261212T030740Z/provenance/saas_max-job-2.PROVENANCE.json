@@ -1,0 +1,318 @@
+{
+ "campaign": "twin round 6g on ORC (issue 557)",
+ "plan": "saas_max",
+ "job": 2,
+ "runs": [
+  "r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-1.0",
+  "r6c_vertical_parallel_saasbo_generous_s3_saas_max_h-1.0",
+  "r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-1.0",
+  "r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-0.25",
+  "r6c_vertical_parallel_saasbo_generous_s3_saas_max_h-0.25",
+  "r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-0.25"
+ ],
+ "plan_file": {
+  "path": "out/twin6/slices/saas_max.json",
+  "sha256": "5227536673afb5a7ed6316c5ab4be466e6a1d32ef46bd9061c9dd9cf6d24af7a"
+ },
+ "commit": "dbcb3030b6e0d7343df75e4378e35dcf864137ee",
+ "branch": "claude/issue-557-20261209-2227",
+ "twin_tree": "8a547b595f9508f937ffcf9c49fd9e0c0df64ddc",
+ "hours": 21.0,
+ "workers": 4,
+ "image": {
+  "name": "twin6-ubuntu26.04-amd64v3.sif",
+  "sha256_file": "env/image.sha256"
+ },
+ "command": {
+  "submit": "12 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=16G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/saas_max.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-saas_max",
+  "task": "hpc/byu_rc/twin_slices.sbatch: python -m twin.bench6 ids <run ids> --slice saas_max-2 --workers $SLURM_CPUS_PER_TASK --hours $HOURS, after python -m twin.gpcheck6"
+ },
+ "env_lock": {
+  "sha256": "09e15dd4a0d6510ab71817cc0d92aabdeee9ca570cb78e23e519c60733a59175",
+  "files": {
+   "apptainer-version.txt": {
+    "bytes": 24,
+    "sha256": "98b88d84808549f9d02260c82025df67c4353ef798ac3c3617f75619b034f2e9"
+   },
+   "conda-explicit.txt": {
+    "bytes": 2661,
+    "sha256": "d8850219248461b132fb32eb7d84162f90b7c36f1f9d855d036b02d3700c8145"
+   },
+   "conda-version.txt": {
+    "bytes": 13,
+    "sha256": "d86ac2fd0a65439be59021cc289b2b25858c9f45cc1e3f4bb2153600feb7e145"
+   },
+   "image-os.txt": {
+    "bytes": 497,
+    "sha256": "30ffc1bddb0027418cc5c3aafca46b9cc2a86e9afb8f975c5fd6db697243c45a"
+   },
+   "image.sha256": {
+    "bytes": 96,
+    "sha256": "7af13d827db5294ad9b62ef312440487e4f9789bff71a2b5b8a9de30e8d7e13a"
+   },
+   "modules.txt": {
+    "bytes": 68,
+    "sha256": "f34f6f4ffcb536bfea4432b843d23ea4dfbb04778baa7ae64d22c236fe64cf93"
+   },
+   "pip-freeze.txt": {
+    "bytes": 1218,
+    "sha256": "48bace26d5d7fc9ae532e0cf66c45d431b98754e0019cfaa73ae92e181c71f29"
+   },
+   "python.txt": {
+    "bytes": 135,
+    "sha256": "085b0b72319a7b5f5cad222c36d6fb74ea6a68c071603d64dc29484e3966a8cb"
+   }
+  }
+ },
+ "slurm": [
+  {
+   "slurm_job": "16274123_2",
+   "raw_id": "16274125",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "partition": "m12",
+   "node": "m12-1-9",
+   "constraint": "zen3",
+   "cpus": 4,
+   "req_mem": "16G",
+   "time_limit": "1-00:00:00",
+   "submit_utc": "2026-12-11T05:53:42Z",
+   "start_utc": "2026-12-11T05:53:44Z",
+   "end_utc": "2026-12-11T06:02:23Z",
+   "elapsed": "00:08:39",
+   "max_rss": "1947800K",
+   "cpu": "AMD EPYC 7763 64-Core Processor"
+  },
+  {
+   "slurm_job": "16274917_2",
+   "raw_id": "16274919",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "partition": "m12",
+   "node": "m12-1-23",
+   "constraint": "zen3",
+   "cpus": 4,
+   "req_mem": "16G",
+   "time_limit": "1-00:00:00",
+   "submit_utc": "2026-12-11T06:34:13Z",
+   "start_utc": "2026-12-11T06:34:15Z",
+   "end_utc": "2026-12-12T03:51:04Z",
+   "elapsed": "21:16:49",
+   "max_rss": "8225260K",
+   "cpu": "AMD EPYC 7763 64-Core Processor"
+  },
+  {
+   "slurm_job": "16309015_2",
+   "raw_id": "16309017",
+   "state": "RUNNING",
+   "exit_code": "0:0",
+   "partition": "m12",
+   "node": "m12-1-5",
+   "constraint": "zen3",
+   "cpus": 4,
+   "req_mem": "16G",
+   "time_limit": "1-00:00:00",
+   "submit_utc": "2026-12-12T04:12:13Z",
+   "start_utc": "2026-12-12T04:12:14Z",
+   "end_utc": null,
+   "elapsed": "02:06:07",
+   "max_rss": null,
+   "cpu": "AMD EPYC 7763 64-Core Processor"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "saas_max/job-2/checkpoints/r6c_vertical_parallel_saasbo_generous_s3_saas_max_h-0.25/20261212T035055Z.ckpt.xz",
+   "kind": "ckpt_kept",
+   "bytes": 11107824,
+   "sha256": "f4662a9d0cec880eb380776ddb2c072d8656100bd148266b643c071a4087b26b",
+   "mtime_utc": "2026-12-12T03:50:55Z",
+   "scrubbed": "same-length",
+   "orc_sha256": "1befad5cc246a09b0ec02e40016696919a9047526edd40523e1256a3131040f8"
+  },
+  {
+   "path": "saas_max/job-2/checkpoints/r6c_vertical_parallel_saasbo_generous_s3_saas_max_h-1.0/20261212T034910Z.ckpt.xz",
+   "kind": "ckpt_kept",
+   "bytes": 11364572,
+   "sha256": "eb82214427e7e3696c5e65771868a7e461f009ca6c158092e07d74a43e5a7a64",
+   "mtime_utc": "2026-12-12T03:49:10Z",
+   "scrubbed": "same-length",
+   "orc_sha256": "a5db809c9eadf95621db050b121b4d5e1d5759ee9996a7198dce25c70b73dcb6"
+  },
+  {
+   "path": "saas_max/job-2/other/vertical-lab/out/twin6/saas/timings.d/20261211T064741Z-m12-1-23-32775.jsonl",
+   "kind": "other",
+   "bytes": 2108499,
+   "sha256": "e27a3b31aa00720ea5f31def8cc21555000cbff911d5d711d3e751001d0ad0da",
+   "mtime_utc": "2026-12-12T03:49:03Z"
+  },
+  {
+   "path": "saas_max/job-2/other/vertical-lab/out/twin6/saas/timings.d/20261211T064743Z-m12-1-23-32772.jsonl",
+   "kind": "other",
+   "bytes": 1374167,
+   "sha256": "025d3729da6dbfd9e45afb406aa5bde548bce72e08cf3edc6af14b1c7177fc4a",
+   "mtime_utc": "2026-12-11T11:12:53Z"
+  },
+  {
+   "path": "saas_max/job-2/other/vertical-lab/out/twin6/saas/timings.d/20261211T064743Z-m12-1-23-32776.jsonl",
+   "kind": "other",
+   "bytes": 1375202,
+   "sha256": "cc6115b519b1acebb9ed8707b280386122fc56f65eab66d7d9bf28a99c2c21cf",
+   "mtime_utc": "2026-12-11T11:14:19Z"
+  },
+  {
+   "path": "saas_max/job-2/other/vertical-lab/out/twin6/saas/timings.d/20261211T064955Z-m12-1-23-32777.jsonl",
+   "kind": "other",
+   "bytes": 2031945,
+   "sha256": "0ea5a0fbf9ee2fab52467ac704835c779634fed38b2614f20d3bfa517d23dcdb",
+   "mtime_utc": "2026-12-11T13:14:39Z"
+  },
+  {
+   "path": "saas_max/job-2/other/vertical-lab/out/twin6/saas/timings.d/20261211T111742Z-m12-1-23-89623.jsonl",
+   "kind": "other",
+   "bytes": 1974819,
+   "sha256": "b8e57a3f04e4f5974821b04db2951d480a81771f63d15f30e5469d5d18bd5f03",
+   "mtime_utc": "2026-12-12T03:50:49Z"
+  },
+  {
+   "path": "saas_max/job-2/other/vertical-lab/out/twin6/saas/timings.d/20261211T112147Z-m12-1-23-89851.jsonl",
+   "kind": "other",
+   "bytes": 2033499,
+   "sha256": "2c81cccee080ff7107f5994137028a2c8ae5c652652f27f187c249bbe2c03167",
+   "mtime_utc": "2026-12-11T17:42:37Z"
+  },
+  {
+   "path": "saas_max/job-2/other/vertical-lab/out/twin6/saas/timings.d/20261212T042219Z-m12-1-5-1078300.jsonl",
+   "kind": "other",
+   "bytes": 70104,
+   "sha256": "798638d905bc0a8e4ca38a0e98db1bb5ec8e4d2c9550b605626d67f217f7e1ee",
+   "mtime_utc": "2026-12-12T06:13:57Z"
+  },
+  {
+   "path": "saas_max/job-2/other/vertical-lab/out/twin6/saas/timings.d/20261212T042656Z-m12-1-5-1078305.jsonl",
+   "kind": "other",
+   "bytes": 979228,
+   "sha256": "8549238f4398269d65ba581e313ba5683ca04f778ce1b8b63148ee126be1b696",
+   "mtime_utc": "2026-12-12T06:14:33Z"
+  },
+  {
+   "path": "saas_max/job-2/other/vertical-lab/out/twin6/saas/timings.d/20261212T042953Z-m12-1-5-1078304.jsonl",
+   "kind": "other",
+   "bytes": 1008840,
+   "sha256": "b4cb13d734c9bc48d4ee46d6dc9e875f0206777c1b8b4f308ea7359b1c9459c7",
+   "mtime_utc": "2026-12-12T06:14:17Z"
+  },
+  {
+   "path": "saas_max/job-2/other/vertical-lab/out/twin6/saas/timings.d/20261212T042959Z-m12-1-5-1078303.jsonl",
+   "kind": "other",
+   "bytes": 76724,
+   "sha256": "75f441438d7cebe50751e1841eaf669bf0b339e6f2d6ef675f19b48f90885297",
+   "mtime_utc": "2026-12-12T06:14:13Z"
+  },
+  {
+   "path": "saas_max/job-2/runs/saas_max.slice-saas_max-2.errors.jsonl",
+   "kind": "errors",
+   "bytes": 9540,
+   "sha256": "aaa168f4f0559c4b9ba1dfe70b00272a48baed25a3b267986c699b9eaa51908d",
+   "mtime_utc": "2026-12-11T17:42:37Z",
+   "scrubbed": "text",
+   "orc_sha256": "73ba8ab959e772cf3d310c67511b46915bfcfc368063c86b1515a9a4111b7df8"
+  },
+  {
+   "path": "saas_max/job-2/slice/gpcheck.json",
+   "kind": "slice_logs",
+   "bytes": 13694,
+   "sha256": "ff4ab2774a48f8723c51fc4a092097df4b97b34ac37754c996a434ec3e32f097",
+   "mtime_utc": "2026-12-12T04:21:31Z"
+  },
+  {
+   "path": "saas_max/job-2/slice/ids.log",
+   "kind": "slice_logs",
+   "bytes": 65,
+   "sha256": "42a83285ade8c6870cd859e8387c9a40c171bd27280f37810d28ac85122c3c7e",
+   "mtime_utc": "2026-12-12T04:22:09Z"
+  },
+  {
+   "path": "saas_max/job-2/slurm/twin6-saas_max_16274123_2.out",
+   "kind": "slurm_log",
+   "bytes": 3988,
+   "sha256": "60ba06a162c3e551123d41578497d9bd8039878ddc7cfbfe794673c20f68f7e8",
+   "mtime_utc": "2026-12-11T06:02:23Z"
+  },
+  {
+   "path": "saas_max/job-2/slurm/twin6-saas_max_16274917_2.out",
+   "kind": "slurm_log",
+   "bytes": 4480,
+   "sha256": "f561176b80d1e02826012fc6194a3bcf362f6f8e5f79fb4a6f90b55c5ec04c2c",
+   "mtime_utc": "2026-12-12T03:51:04Z"
+  },
+  {
+   "path": "saas_max/job-2/slurm/twin6-saas_max_16309015_2.out",
+   "kind": "slurm_log",
+   "bytes": 3290,
+   "sha256": "55587f6b95d9d321835af4e3957cc4a105e99bd1a64f27a8d9a37f9074aecb46",
+   "mtime_utc": "2026-12-12T04:22:04Z"
+  },
+  {
+   "path": "saas_max/job-2/stage/runs/saas_max.slice-saas_max-2.errors.jsonl",
+   "kind": "stage",
+   "bytes": 9540,
+   "sha256": "aaa168f4f0559c4b9ba1dfe70b00272a48baed25a3b267986c699b9eaa51908d",
+   "mtime_utc": "2026-12-12T03:51:04Z",
+   "scrubbed": "text",
+   "orc_sha256": "73ba8ab959e772cf3d310c67511b46915bfcfc368063c86b1515a9a4111b7df8"
+  },
+  {
+   "path": "saas_max/job-2/stage/slices/saas_max/job-2/gpcheck.json",
+   "kind": "stage",
+   "bytes": 13694,
+   "sha256": "ec63d71dfa1b342699b5f4791df086bbff449aa8ba17ad6183070308effac20f",
+   "mtime_utc": "2026-12-12T03:51:04Z"
+  },
+  {
+   "path": "saas_max/job-2/stage/slices/saas_max/job-2/ids.log",
+   "kind": "stage",
+   "bytes": 1075,
+   "sha256": "e795d8362d105ac21070cb8e086d03c72055c55e318a0cf7f6e215c304837509",
+   "mtime_utc": "2026-12-12T03:51:04Z"
+  },
+  {
+   "path": "saas_max/job-2/stage/slices/saas_max/job-2/manifest.json",
+   "kind": "stage",
+   "bytes": 1105,
+   "sha256": "10112afc10b4941e6046621f69a2d5417baf3568bcd20a339e8b100bf37893a2",
+   "mtime_utc": "2026-12-12T03:51:04Z"
+  },
+  {
+   "path": "saas_max/job-2/waves/20261211T064321Z/gpcheck.json",
+   "kind": "wave_logs",
+   "bytes": 13694,
+   "sha256": "ec63d71dfa1b342699b5f4791df086bbff449aa8ba17ad6183070308effac20f",
+   "mtime_utc": "2026-12-11T06:43:21Z"
+  },
+  {
+   "path": "saas_max/job-2/waves/20261211T064321Z/ids.log",
+   "kind": "wave_logs",
+   "bytes": 1075,
+   "sha256": "e795d8362d105ac21070cb8e086d03c72055c55e318a0cf7f6e215c304837509",
+   "mtime_utc": "2026-12-12T03:51:01Z"
+  },
+  {
+   "path": "saas_max/job-2/waves/20261212T042131Z/gpcheck.json",
+   "kind": "wave_logs",
+   "bytes": 13694,
+   "sha256": "ff4ab2774a48f8723c51fc4a092097df4b97b34ac37754c996a434ec3e32f097",
+   "mtime_utc": "2026-12-12T04:21:31Z"
+  },
+  {
+   "path": "saas_max/job-2/waves/20261212T042131Z/ids.log",
+   "kind": "wave_logs",
+   "bytes": 65,
+   "sha256": "42a83285ade8c6870cd859e8387c9a40c171bd27280f37810d28ac85122c3c7e",
+   "mtime_utc": "2026-12-12T04:22:09Z"
+  }
+ ],
+ "made_utc": "2026-12-12T06:42:44Z",
+ "made_by": "hpc/byu_rc/twin_archive.py pack (4a6655b)",
+ "note": "Everything is simulated. Paths in outputs are inside this job's bundle; on ORC they live under ~/vcl_hpc/twin6/saas_max/ and ~/vcl_hpc/logs/."
+}

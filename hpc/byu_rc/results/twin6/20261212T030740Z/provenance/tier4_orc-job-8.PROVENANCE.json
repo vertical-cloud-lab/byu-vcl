@@ -1,0 +1,211 @@
+{
+ "campaign": "twin round 6g on ORC (issue 557)",
+ "plan": "tier4_orc",
+ "job": 8,
+ "runs": [
+  "r6c_vertical_parallel_pkgfn3_generous_s10_dec-slow_d730",
+  "r6c_vertical_parallel_pkgfn3_generous_s14_dec-slow_d730",
+  "r6c_vertical_parallel_pkgfn3_generous_s3_dec-slow_d730",
+  "r6c_vertical_parallel_pkgfn3_generous_s7_dec-slow_d730",
+  "r6c_vertical_parallel_bofn3_generous_s10_dec-slow_d730",
+  "r6c_vertical_parallel_bofn3_generous_s14_dec-slow_d730",
+  "r6c_vertical_parallel_bofn3_generous_s3_dec-slow_d730",
+  "r6c_vertical_parallel_bofn3_generous_s7_dec-slow_d730"
+ ],
+ "plan_file": {
+  "path": "out/twin6/slices/tier4_orc.json",
+  "sha256": "17c7c581931433a71e070019bafea49788c2026a3221d71cd42abe802b0dfb06"
+ },
+ "commit": "dbcb3030b6e0d7343df75e4378e35dcf864137ee",
+ "branch": "claude/issue-557-20261209-2227",
+ "twin_tree": "8a547b595f9508f937ffcf9c49fd9e0c0df64ddc",
+ "hours": 22.0,
+ "workers": 4,
+ "image": {
+  "name": "twin6-ubuntu26.04-amd64v3.sif",
+  "sha256_file": "env/image.sha256"
+ },
+ "command": {
+  "submit": "42 * * * * bash -lc 'date -u; TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=128G HOURS=22 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/tier4_orc.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1 # twin6-tier4_orc",
+  "task": "hpc/byu_rc/twin_slices.sbatch: python -m twin.bench6 ids <run ids> --slice tier4_orc-8 --workers $SLURM_CPUS_PER_TASK --hours $HOURS, after python -m twin.gpcheck6"
+ },
+ "env_lock": {
+  "sha256": "09e15dd4a0d6510ab71817cc0d92aabdeee9ca570cb78e23e519c60733a59175",
+  "files": {
+   "apptainer-version.txt": {
+    "bytes": 24,
+    "sha256": "98b88d84808549f9d02260c82025df67c4353ef798ac3c3617f75619b034f2e9"
+   },
+   "conda-explicit.txt": {
+    "bytes": 2661,
+    "sha256": "d8850219248461b132fb32eb7d84162f90b7c36f1f9d855d036b02d3700c8145"
+   },
+   "conda-version.txt": {
+    "bytes": 13,
+    "sha256": "d86ac2fd0a65439be59021cc289b2b25858c9f45cc1e3f4bb2153600feb7e145"
+   },
+   "image-os.txt": {
+    "bytes": 497,
+    "sha256": "30ffc1bddb0027418cc5c3aafca46b9cc2a86e9afb8f975c5fd6db697243c45a"
+   },
+   "image.sha256": {
+    "bytes": 96,
+    "sha256": "7af13d827db5294ad9b62ef312440487e4f9789bff71a2b5b8a9de30e8d7e13a"
+   },
+   "modules.txt": {
+    "bytes": 68,
+    "sha256": "f34f6f4ffcb536bfea4432b843d23ea4dfbb04778baa7ae64d22c236fe64cf93"
+   },
+   "pip-freeze.txt": {
+    "bytes": 1218,
+    "sha256": "48bace26d5d7fc9ae532e0cf66c45d431b98754e0019cfaa73ae92e181c71f29"
+   },
+   "python.txt": {
+    "bytes": 135,
+    "sha256": "085b0b72319a7b5f5cad222c36d6fb74ea6a68c071603d64dc29484e3966a8cb"
+   }
+  }
+ },
+ "slurm": [
+  {
+   "slurm_job": "16275692_8",
+   "raw_id": "16275700",
+   "state": "CANCELLED by <uid>",
+   "exit_code": "0:0",
+   "partition": "m12",
+   "node": "m12-2-25",
+   "constraint": "zen3",
+   "cpus": 4,
+   "req_mem": "24G",
+   "time_limit": "1-00:00:00",
+   "submit_utc": "2026-12-11T07:14:59Z",
+   "start_utc": "2026-12-11T07:15:02Z",
+   "end_utc": "2026-12-11T07:47:24Z",
+   "elapsed": "00:32:22",
+   "max_rss": "10842588K",
+   "cpu": "AMD EPYC 7763 64-Core Processor"
+  },
+  {
+   "slurm_job": "16276373_8",
+   "raw_id": "16276381",
+   "state": "COMPLETED",
+   "exit_code": "0:0",
+   "partition": "m12",
+   "node": "m12-3-15",
+   "constraint": "zen3",
+   "cpus": 4,
+   "req_mem": "64G",
+   "time_limit": "1-00:00:00",
+   "submit_utc": "2026-12-11T07:49:39Z",
+   "start_utc": "2026-12-11T07:49:40Z",
+   "end_utc": "2026-12-12T06:04:38Z",
+   "elapsed": "22:14:58",
+   "max_rss": "64496440K",
+   "cpu": "AMD EPYC 7763 64-Core Processor"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "tier4_orc/job-8/checkpoints/r6c_vertical_parallel_pkgfn3_generous_s10_dec-slow_d730/20261212T060027Z.ckpt.xz",
+   "kind": "ckpt_kept",
+   "bytes": 505855284,
+   "sha256": "d0c76b4a0d0f7a60f35fe750d9d1439bae2ca5281d5c106e38c8893cd72bcc01",
+   "mtime_utc": "2026-12-12T06:00:27Z",
+   "scrubbed": "same-length",
+   "orc_sha256": "f21a68b2471b00c3027677d16ec0bcdfe7989093580c8bbe93d4fa8c785670cc"
+  },
+  {
+   "path": "tier4_orc/job-8/checkpoints/r6c_vertical_parallel_pkgfn3_generous_s14_dec-slow_d730/20261212T060407Z.ckpt.xz",
+   "kind": "ckpt_kept",
+   "bytes": 337313532,
+   "sha256": "c1838435a305044debf567da404750df4aa45b6c4be89d16f2d510d1562b8c05",
+   "mtime_utc": "2026-12-12T06:04:07Z",
+   "scrubbed": "same-length",
+   "orc_sha256": "5d490f35d4c8b17db739b662f26e5d4826ce32ab2ae8d75ce88e7655b8daba6e"
+  },
+  {
+   "path": "tier4_orc/job-8/checkpoints/r6c_vertical_parallel_pkgfn3_generous_s3_dec-slow_d730/20261212T060428Z.ckpt.xz",
+   "kind": "ckpt_kept",
+   "bytes": 534698564,
+   "sha256": "a6665c0f70db3195bcde3d9ec6bb0754d4900fa8d1479ad2c51c5efc647c76bc",
+   "mtime_utc": "2026-12-12T06:04:28Z",
+   "scrubbed": "same-length",
+   "orc_sha256": "fbc964aa7f69ea786350e92dd42fc4a4824c3c07da7c5a1013e41ee122b345c2"
+  },
+  {
+   "path": "tier4_orc/job-8/checkpoints/r6c_vertical_parallel_pkgfn3_generous_s7_dec-slow_d730/20261212T060354Z.ckpt.xz",
+   "kind": "ckpt_kept",
+   "bytes": 449324020,
+   "sha256": "43d55833549fec6d926667206060b072e8d3ab545ed86bb1264c3561efd7151b",
+   "mtime_utc": "2026-12-12T06:03:54Z",
+   "scrubbed": "same-length",
+   "orc_sha256": "af568633363d4444a7b36e2a3490206ac7d18e7bb799fab50bb955c6c66451b4"
+  },
+  {
+   "path": "tier4_orc/job-8/slice/gpcheck.json",
+   "kind": "slice_logs",
+   "bytes": 13694,
+   "sha256": "c0b0d3a35cb5d459304d450cf61e517f682ac73fc42d91370001d868339b5b0c",
+   "mtime_utc": "2026-12-11T07:58:45Z"
+  },
+  {
+   "path": "tier4_orc/job-8/slice/ids.log",
+   "kind": "slice_logs",
+   "bytes": 1423,
+   "sha256": "0c0cf79c251878cf426f4002ead1e76489f2c59287277539e44e8f471ed524d2",
+   "mtime_utc": "2026-12-12T06:04:37Z"
+  },
+  {
+   "path": "tier4_orc/job-8/slurm/twin6-tier4_orc_16275692_8.out",
+   "kind": "slurm_log",
+   "bytes": 3416,
+   "sha256": "2e6f410174d10c834be790a5022398693c603b1da36c06680cf579ef1fdaadf0",
+   "mtime_utc": "2026-12-11T07:47:29Z"
+  },
+  {
+   "path": "tier4_orc/job-8/slurm/twin6-tier4_orc_16276373_8.out",
+   "kind": "slurm_log",
+   "bytes": 4729,
+   "sha256": "d80aa0ff585e033049b4b4eb6a3539d12e0b30031acc6f228b1ca090ba1ca276",
+   "mtime_utc": "2026-12-12T06:04:38Z"
+  },
+  {
+   "path": "tier4_orc/job-8/stage/slices/tier4_orc/job-8/gpcheck.json",
+   "kind": "stage",
+   "bytes": 13694,
+   "sha256": "c0b0d3a35cb5d459304d450cf61e517f682ac73fc42d91370001d868339b5b0c",
+   "mtime_utc": "2026-12-12T06:04:38Z"
+  },
+  {
+   "path": "tier4_orc/job-8/stage/slices/tier4_orc/job-8/ids.log",
+   "kind": "stage",
+   "bytes": 1423,
+   "sha256": "0c0cf79c251878cf426f4002ead1e76489f2c59287277539e44e8f471ed524d2",
+   "mtime_utc": "2026-12-12T06:04:38Z"
+  },
+  {
+   "path": "tier4_orc/job-8/stage/slices/tier4_orc/job-8/manifest.json",
+   "kind": "stage",
+   "bytes": 1164,
+   "sha256": "21fc72e1a26a7acea5b29577ba6a0244cdc31df4a4a0b04c98e2687e119a5881",
+   "mtime_utc": "2026-12-12T06:04:38Z"
+  },
+  {
+   "path": "tier4_orc/job-8/waves/20261211T075845Z/gpcheck.json",
+   "kind": "wave_logs",
+   "bytes": 13694,
+   "sha256": "c0b0d3a35cb5d459304d450cf61e517f682ac73fc42d91370001d868339b5b0c",
+   "mtime_utc": "2026-12-11T07:58:45Z"
+  },
+  {
+   "path": "tier4_orc/job-8/waves/20261211T075845Z/ids.log",
+   "kind": "wave_logs",
+   "bytes": 1423,
+   "sha256": "0c0cf79c251878cf426f4002ead1e76489f2c59287277539e44e8f471ed524d2",
+   "mtime_utc": "2026-12-12T06:04:37Z"
+  }
+ ],
+ "made_utc": "2026-12-12T06:47:21Z",
+ "made_by": "hpc/byu_rc/twin_archive.py pack (4a6655b)",
+ "note": "Everything is simulated. Paths in outputs are inside this job's bundle; on ORC they live under ~/vcl_hpc/twin6/tier4_orc/ and ~/vcl_hpc/logs/."
+}
