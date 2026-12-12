@@ -1,7 +1,7 @@
 #!/bin/bash
 # twin_keep.sh: keep every save of round 6's twin runs on ORC, and each wave's logs. Sterling's rule (2026-12-11):
 # ORC runs keep full provenance and their intermediate data, and for round 6g that means every checkpoint, not just
-# the last (CLAUDE.md, "Keep everything an ORC result depends on").
+# the last (CLAUDE.md, "ORC provenance and archiving").
 #
 # bench6 saves a run still going at its job's --hours to out/twin6/checkpoints/<run id>.ckpt.xz in the job's worktree.
 # twin/ckpt6.py writes <file>.tmp and renames it over the last save, and bench6 removes the file once the run's row is

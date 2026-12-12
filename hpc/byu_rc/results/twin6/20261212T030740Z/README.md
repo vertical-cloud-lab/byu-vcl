@@ -1,10 +1,23 @@
 # Twin round 6g on ORC: every checkpoint kept, the data measured and archived, and the memory limit (2026-12-12)
 
-The `@claude-orc` session of 12 December 2026, 03:07-09:07 UTC (issue 557). Everything is simulated.
+The ORC session of 12 December 2026, 03:07-09:07 UTC (issue 557). Everything is simulated.
 
-Sterling's rule (2026-12-11, CLAUDE.md "Keep everything an ORC result depends on", PR #562): ORC runs keep full
+Sterling's rule (2026-12-11, CLAUDE.md "ORC provenance and archiving", PR #562): ORC runs keep full
 provenance and their intermediate data, and for round 6g that means **every checkpoint, not just the last**. A file
 counts as kept only when a copy with a matching sha256 exists off ORC.
+
+In short:
+
+- **Every save is kept from the first one on** (none had been overwritten), by hard links that a 10-minute cron sweep
+  makes and that each task makes at its start and end (section 1).
+- **The round so far:** 1,506 files, 89.4 GB, of which 251 saves are 89.2 GB (06:18 UTC). **Forecast to its end: about
+  0.47 TB of saves (0.32-0.85 TB), about 1,300 saves**, at the first wave's pace; 1.9-2.4 TB at the plans' own,
+  which the first wave outran 4-8 times. Everything else is about 2 GB (section 2).
+- **Packed:** 105 scrubbed bundles (89.3 GB) on ORC, a `PROVENANCE.json` per job and `MANIFEST.csv`; everything but
+  the saves and event logs is in this directory (section 3). Box, OneDrive and Zenodo hold nothing yet: this session
+  couldn't reach them ([`handoff.md`](handoff.md)).
+- **Memory:** no change. No task came near 192G, and the second wave tracks the first (section 4).
+- **ORC's archive area is 97 % full**, so the saves stay in home (sections 1 and 5).
 
 ## 1. Every save kept (`twin_keep.sh`)
 
@@ -174,9 +187,17 @@ Mean / largest over a plan's tasks. Every network task rose fast for about three
 03:57 to 04:20 none of `decade_pkgfn3`'s or `decade_bofn3`'s tasks grew at all. They saved at 63-76 GiB, well under
 the 96G they ran with, and their resubmits ask for 192G.
 
-The second wave starts where the first did. `bound_max`'s resubmits (192G, from 04:22) held 22-27 GiB after 0.5-0.9 h,
-against 29 (mean) and 34 (largest) after an hour of the first wave; `saas_max`'s 6.5-7.8 GiB after an hour, against
-7.1-7.4.
+The second wave starts where the first did, or lower. At 07:00 UTC:
+
+| Plan | Second wave (192G) | First wave at the same age |
+|---|---|---|
+| `decade_pkgfn3` | 28.9-30.7 GiB at 0.9 h | 31.3 / 34.2 at 1 h |
+| `decade_bofn3` | 23.6-31.9 at 0.8 h; 39.0 at 1.8 h | 28.3 / 31.3 at 1 h; 40.1 / 43.3 at 1.7 h |
+| `tier1b_orc` | 32.4-37.9 at 0.7-1.7 h | 35.9 / 46.5 at 1 h; 48.1 / 62.0 at 1.7 h |
+| `bound_max` | 30.6-35.9 at 1.6-2.6 h | 40.1 / 43.9 at 1.7 h; 43.2 / 50.3 at 2.2 h |
+| `saas_max` (16G) | 6.5-7.8 at 1 h | 7.1 / 7.4 at 1 h |
+
+(The first wave's figures are last session's readings, mean / largest.)
 
 So the decision is no change: `decade_pkgfn3`'s and `tier1b_orc`'s cron lines stay at 192G, about 2.5 times what
 their tasks have used. Raising them to the node's 512G (524,288 MB on `m12`) would hold a whole 128-CPU node for a
@@ -213,7 +234,50 @@ command is
   run. Asking 192G for each, an `m12` node (512 GB, 128 CPUs) takes two such tasks, 8 of its CPUs; at the 96G the
   first wave ran with, five.
 
-## 6. The data, and where each copy lives
+## 6. Not done, and how to resume
+
+1. **Copy the bundles off ORC (Box, OneDrive) and make the Zenodo draft.** This session had neither upload link nor a
+   way to send an artifact ([`handoff.md`](handoff.md) lists the four changes a person has to make). Still only on
+   ORC: the 251 saves (89.2 GB), the 60 event logs (42.0 MB; 37 staged copies, 28 MB) and two rows files, all
+   inside the 105 bundles (89.3 GB) in `~/vcl_hpc/twin6-archive/20261212T061351Z/bundles/`; `MANIFEST.csv` lists
+   each with an empty `repo` column. A test copy of one bundle (1.93 GB) to a runner took 38 s, and its sha256 and
+   all 16 members' matched `MANIFEST.csv`; the runner had 84 GB free, so the whole pack goes in two or three chunks.
+   From a session with the links, for each bundle:
+
+       scp orc:vcl_hpc/twin6-archive/20261212T061351Z/bundles/<bundle> /tmp/orc-out/
+       sha256sum /tmp/orc-out/<bundle>      # against MANIFEST.csv's sha256 for bundles/<bundle>
+       # upload to Box and OneDrive, fill MANIFEST.csv's box and onedrive columns, then delete it from the runner
+
+   For Zenodo (everything but the saves fits one record), `age`-encrypt `small.tar.zst`, the event logs and the
+   records to `ORC_DATA_AGE_RECIPIENT` and the transcript key, upload them as an artifact, and run the
+   `orc-data.yml` caller in [`handoff.md`](handoff.md). The saves (0.3-0.9 TB by the end) are past Zenodo's 50 GB.
+2. **Pack each new increment** after a wave's saves (the second wave from about 01:00 UTC on 13 December), on ORC:
+
+       cd ~/vcl_hpc && sbatch -c 32 --mem=160G --export=ALL,AFTER="$HOME/vcl_hpc/twin6-archive/20261212T061351Z/MANIFEST.csv" \
+           ~/vcl_hpc/orc-sif/hpc/byu_rc/twin_pack.sbatch
+
+   Each pack's bundles hold scrubbed copies of the saves, so they double what the saves take in home: delete a
+   pack's `bundles/` once every bundle has a verified copy off ORC (that is a deletion on ORC: ask Sterling first).
+3. **Redo the forecast after the second wave**, which fixes each run's pace and size growth:
+
+       python3 ~/vcl_hpc/orc-sif/hpc/byu_rc/twin_archive.py inventory /tmp/inv.json
+       python3 ~/vcl_hpc/orc-sif/hpc/byu_rc/twin_archive.py forecast /tmp/inv.json > /tmp/fc.json
+
+4. **Six SAASBO runs fail on every resubmit** (section 5). A fix belongs in `twin/opt/saas6.py` and a new twin tree.
+   To count the failures so far: `cat ~/vcl_hpc/twin6/saas_*/jobs/job-*/vertical-lab/out/twin6/runs/*.errors.jsonl | wc -l`.
+5. **The cron lines run from `~/vcl_hpc/orc-sif`**, a worktree now at this branch's head: the eleven plan lines and
+   the keep sweep (`# twin6-keep`, every 10 minutes). Once #559 and this branch are merged:
+
+       git -C ~/byu-vcl pull --ff-only
+       sed -i 's#~/vcl_hpc/orc-sif/hpc/byu_rc/#~/byu-vcl/hpc/byu_rc/#' ~/vcl_hpc/r6g_cron_lines_sif.txt && bash ~/vcl_hpc/r6g_cron_set_sif.sh
+
+6. **Watch memory and home.** OOM kills so far, and home's use (moves to the archive area start at 1,400 GB, keeping
+   pauses at 1,800 GB):
+
+       sacct -X -S 2026-12-12T00:00 -o JobID%16,JobName%22,State%14,ReqMem,MaxRSS,Elapsed | grep twin6 | grep OUT_OF
+       orcquota | grep -A3 'USER HOME'; tail -20 ~/vcl_hpc/logs/keep.log
+
+## 7. The data, and where each copy lives
 
 From the full pack of 06:13-06:49 UTC ([`MANIFEST.csv`](MANIFEST.csv), one row per file and bundle, with both hashes and
 every place a copy lives). Box, OneDrive and Zenodo hold nothing yet ([`handoff.md`](handoff.md)).

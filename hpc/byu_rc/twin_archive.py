@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """twin_archive.py: round 6's twin data on ORC, measured, recorded and packed.
 
-Sterling's rule (2026-12-11, CLAUDE.md "Keep everything an ORC result depends on"): ORC runs keep full provenance and
+Sterling's rule (2026-12-11, CLAUDE.md "ORC provenance and archiving"): ORC runs keep full provenance and
 their intermediate data, every checkpoint included, and a file counts as kept only when a copy with a matching sha256
 exists off ORC. This runs on ORC's login node (Python 3.9, no packages) over ~/vcl_hpc/twin6, where orc.sh submit twin
 keeps each plan (its plan file, commit, one git worktree a job) and twin_keep.sh keeps every save (keep/).

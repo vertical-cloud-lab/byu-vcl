@@ -1,5 +1,5 @@
 #!/bin/bash
-# The round's next archive increment, on a compute node (CLAUDE.md, "Keep everything an ORC result depends on"):
+# The round's next archive increment, on a compute node (CLAUDE.md, "ORC provenance and archiving"):
 #   1. twin_keep.sh --all: every save linked, the superseded ones moved to the archive area;
 #   2. twin_archive.py inventory --hash: every file the plans made, with its sha256;
 #   3. twin_archive.py pack: PROVENANCE.json a job, scrubbed tar.zst bundles of at most ~5 GB and MANIFEST.csv, in
