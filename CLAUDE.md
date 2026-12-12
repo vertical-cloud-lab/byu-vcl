@@ -875,3 +875,26 @@ Name the handle in words only: never write it with its at-sign in a comment, com
   which holds the username.
 - Ask before anything that deletes files on ORC or cancels jobs you did not submit in this session.
 - The GitHub token rules above still apply: re-mint before minute 55 with `python scripts/refresh_github_app_token.py`.
+
+### ORC provenance and archiving
+
+ORC runs keep full provenance and their intermediate data (Sterling, 2026-12-11). A file counts as kept only when a
+copy with a matching sha256 exists off ORC.
+
+- **Keep:** the commit, inputs, Slurm script and seeds; the environment lock (`pip freeze` or `conda list --explicit`,
+  `module list`, container sha256, CUDA, driver and GPU); model and mesh files; Slurm logs; **every checkpoint** (copy
+  each save aside under a dated name before the next one overwrites it); intermediates at a stated cadence; analysis
+  scripts and outputs. Drop something only for size, and record why.
+- **Records:** a `PROVENANCE.json` per job (job id, node type, UTC start and end, commit, command, env-lock hash, every
+  input and output with size and sha256) and a `MANIFEST.csv` per campaign (every file and every place a copy lives).
+- **Where:** up to about 50 MB a campaign in the repo. Anything larger goes in per-job `tar --zstd` bundles of at most
+  5 GB, brought back over `ssh orc` in chunks that fit the runner's disk, then uploaded from the runner to Box
+  (`BOX_ORC_UPLOAD_LINK`) and OneDrive (`ONEDRIVE_ORC_UPLOAD_LINK`), both in `byu-rc`. Never put a token or upload
+  link on ORC.
+- **Public copy:** a Zenodo draft per campaign (up to 50 GB, CC-BY-4.0) through `zenodo-dataset.yml` in
+  `vertical-cloud-lab/.github` (template in its header; `environment: orc-data`, never `byu-rc`; the caller needs
+  `permissions: {contents: read, actions: read}`). Artifacts are public, so `age`-encrypt them to
+  `ORC_DATA_AGE_RECIPIENT` and the transcript key. Bulk data past 50 GB goes only to Box and OneDrive. Publishing and
+  any Hugging Face copy are Sterling's click.
+- **Scrub** bundles and records of the ORC username, home paths, user ID and hostnames.
+- **End each ORC report with a data table:** file, size, sha256, where each copy lives, and what is still only on ORC.
