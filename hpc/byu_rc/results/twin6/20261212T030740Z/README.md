@@ -199,6 +199,12 @@ The second wave starts where the first did, or lower. At 07:00 UTC:
 
 (The first wave's figures are last session's readings, mean / largest.)
 
+One first-wave task did run out of memory, at 64G: `tier1b_orc` job 1 (array task 16276301_1), whose `MaxRSS` had sat at
+64.0 GiB for hours, was OOM-killed at 21.2 h (05:00 UTC), while its runs were saving. One of its four runs had saved
+(day 695); the other three start their first wave again, at 192G. A save pickles and compresses the run's state in
+memory, on top of what the run holds. Every other first-wave task that has ended completed (`tier2_orc` to
+`tier5_orc` 40 at 64G, `bound_max` and the decade plans 12 at 96G), apart from the SAASBO runs that raise (section 5).
+
 So the decision is no change: `decade_pkgfn3`'s and `tier1b_orc`'s cron lines stay at 192G, about 2.5 times what
 their tasks have used. Raising them to the node's 512G (524,288 MB on `m12`) would hold a whole 128-CPU node for a
 4-CPU task and wait for an empty node at every resubmit: two `bound_max` resubmits at 192G were already pending for
