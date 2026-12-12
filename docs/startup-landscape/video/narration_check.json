@@ -1,0 +1,165 @@
+{
+ "model": "small.en",
+ "wer": 0.0708,
+ "lines": {
+  "t1": {
+   "heard": "This is a readout of the lab survey of 25 AI for materials and self-driving lab startups. What they raised, how their teams grew, and who they hire. It draws on registry filings, archive team pages, and 974 job postings.",
+   "wer": 0.0465,
+   "differences": [
+    "s -> ",
+    "archived -> archive"
+   ]
+  },
+  "a1": {
+   "heard": "First, the money. Companies funded before 2024 raised in small steps over many years. Citrine reached $66 million across six rounds and Emerald Cloud Lab about $100 million. No single round passed $97 million.",
+   "wer": 0.0769,
+   "differences": [
+    "a -> one",
+    " -> dollars",
+    " -> dollars"
+   ]
+  },
+  "a2": {
+   "heard": "The companies funded since 2024 raise more than that at once. Periodic Labs opened with a $300 million seed. Leela Sciences raised $550 million in seven months. And Cusp AI Series B alone was $450 million.",
+   "wer": 0.1395,
+   "differences": [
+    "dollar -> dollars",
+    "lila -> leela",
+    " -> dollars",
+    "cuspai s -> cusp ai",
+    " -> dollars"
+   ]
+  },
+  "b1": {
+   "heard": "Second, the people. After a round, a team does not jump. It builds. Periodic had 28 people on LinkedIn a week after its seed, 36 three months later, and 110 by late November. Leela went from 147 to 567 in 16 months. Medra and Cusp AI each more than doubled in a year.",
+   "wer": 0.0833,
+   "differences": [
+    "a -> one",
+    "lila -> leela",
+    "a -> one",
+    " -> cusp",
+    "cuspai -> ai"
+   ]
+  },
+  "b2": {
+   "heard": "where no large round came, teams shrank. Citrine went from 84 to 68, Mitra Chem from a peak of 67 to 46, and Aonix from 17 to 12. Chemify, an older company that kept raising, kept growing.",
+   "wer": 0.025,
+   "differences": [
+    "aionics -> aonix"
+   ]
+  },
+  "b3": {
+   "heard": "These are people who list the company on LinkedIn, read from archived pages. They show the trend, not the payroll.",
+   "wer": 0.0,
+   "differences": []
+  },
+  "c1": {
+   "heard": "Third, the jobs. Until 2025, these companies posted a handful of roles a quarter.",
+   "wer": 0.0,
+   "differences": []
+  },
+  "c2": {
+   "heard": "Then Periodic Labs posted its first 13 roles, a week before it announced its seed. Eight of them were lab hardware and facilities—automation, controls, mechanical, reliability, robotics and systems engineers, and a facilities manager.",
+   "wer": 0.0,
+   "differences": []
+  },
+  "c3": {
+   "heard": "After the 20-25 rounds, postings ran at about 100 a quarter, nearly half of them Leelas.",
+   "wer": 0.15,
+   "differences": [
+    "a -> one",
+    "lila -> leelas",
+    "s -> "
+   ]
+  },
+  "c4": {
+   "heard": "Companies that build labs hire lab people. Computational ones hire for the market. Since CUSP AI Series B, 13 of its 22 new roles are in partnerships, programs, product, and talent.",
+   "wer": 0.0645,
+   "differences": [
+    "cuspai s -> cusp ai"
+   ]
+  },
+  "d1": {
+   "heard": "Fourth, what lab roles pay from the ranges companies publish? An Emerald Cloud lab operator, $20 to $26 an hour. Its shift manager, $70 to $90,000 a year. Technicians at Radical AI and Leela, from the high 60s to 115,000.",
+   "wer": 0.1087,
+   "differences": [
+    " -> dollars",
+    " -> dollars",
+    "lila -> leela",
+    "sixties -> sixtys",
+    "a -> one"
+   ]
+  },
+  "d2": {
+   "heard": "Periodic pays more, $45 to $67 an hour for a contract lab technician, $200 to $250,000 for an automation engineer, and up to $350,000 for a research scientist.",
+   "wer": 0.1081,
+   "differences": [
+    " -> dollars",
+    " -> dollars",
+    " -> dollars",
+    " -> dollars"
+   ]
+  },
+  "d3": {
+   "heard": "These are the figures to price a staffing plan against.",
+   "wer": 0.0,
+   "differences": []
+  },
+  "e1": {
+   "heard": "Fifth, who leaves? Emerald Cloud Labs Team Page has held near 100 people for six years, but its laboratory operations group went from 40 to 6.",
+   "wer": 0.1071,
+   "differences": [
+    "lab -> labs",
+    "s -> ",
+    "a -> one"
+   ]
+  },
+  "e2": {
+   "heard": "At Citrine, the co-founder and chief science officer left in 2022, and five of the seven functional heads listed in 2019 were gone by the end of 2023.",
+   "wer": 0.0,
+   "differences": []
+  },
+  "e3": {
+   "heard": "Matic and Aonix change chief executives, and Orbital and Tetsuwin change direction.",
+   "wer": 0.5556,
+   "differences": [
+    "mattiq aionics changed -> matic aonix change",
+    "tetsuwan changed -> tetsuwin change"
+   ]
+  },
+  "f1": {
+   "heard": "For the vertical cloud lab, three things carry over. One, the nearest staffing model is Emerald Cloud Lab, which hired in Pittsburgh for Carnegie Mellon's Cloud Lab, operators, a shift manager, and a scientific operations role.",
+   "wer": 0.0,
+   "differences": []
+  },
+  "f2": {
+   "heard": "2. Plan for hiring to trail the money. Periodics team grew by 8 people in the 3 months after its seed, and by 74 in the 11 months after that.",
+   "wer": 0.0645,
+   "differences": [
+    "periodic -> periodics",
+    "s -> "
+   ]
+  },
+  "f3": {
+   "heard": "Three, industry money reaches labs like this one through strategic stakes and consortia more than venture rounds. Bruker's stake in Attenary and CUSP AI's materials foundry, with more than 45 founding partners.",
+   "wer": 0.0938,
+   "differences": [
+    " -> attenary",
+    "atinary cuspai -> cusp ai"
+   ]
+  },
+  "g1": {
+   "heard": "The limits, linked in counts, include alumni. Archive coverage is uneven, so posting counts are lower bounds. No per-person histories were collected, and three companies still have no team size series.",
+   "wer": 0.0667,
+   "differences": [
+    " -> linked",
+    "linkedin -> in"
+   ]
+  },
+  "g2": {
+   "heard": "Every figure here is drawn from the data in the pull request, with its sources.",
+   "wer": 0.0,
+   "differences": []
+  }
+ }
+}
