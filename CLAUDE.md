@@ -838,7 +838,9 @@ same way as above, with the `ONSHAPE_ADMIN_*` values, and sign out at the end.
 A comment from Sterling with the ORC handle (the plain handle with `-orc` added) starts the `claude-orc` job in
 `.github/workflows/claude.yml`: a
 session with an open SSH connection to BYU's Office of Research Computing. The run waits in the `byu-rc` environment
-until he approves it, then asks him in the thread for a verification code and logs in with the environment's password.
+until he approves it. A 6-digit verification code he types in the approval's comment box is tried first; if there
+is none or it has expired, the job asks in the thread, where a new comment holding just a fresh code (or an edit to
+his earlier one) works for 15 minutes. Then it logs in with the environment's password.
 The session gets the open connection, never the password, and needs none. The setup is ported from
 `sparks-baird/matsci-opt-benchmarks`, where the same job runs; [`hpc/README.md`](hpc/README.md) has the details.
 Name the handle in words only: never write it with its at-sign in a comment, commit or file (the job's own
@@ -864,6 +866,13 @@ Name the handle in words only: never write it with its at-sign in a comment, com
 - To run a branch's scripts while `~/byu-vcl` stays on `main`, give it a worktree:
   `git -C ~/byu-vcl worktree add -q --detach ~/vcl_hpc/<name> <commit>` (fetch inside the worktree to move it, since
   `FETCH_HEAD` is per worktree), and `ORC_REPO_PATH='~/vcl_hpc/<name>'` for `fetch`.
+- Sessions from different threads can run at once (one per thread), so each works in its own folder,
+  `~/vcl_hpc/runs/<thread>-<run id>` (the job's prompt names it), with its own worktree as above.
+  Never check out a branch in `~/byu-vcl` itself or change another session's folder; the kept installs
+  (Unreal, environments) are shared and stay where they are.
+- While another run is still pushing to a PR, post the `@claude-orc` ping on its issue instead: the Claude action won't
+  start a PR run once commits land after the ping, so a slow approval ends it. Start the ORC session's branch from the
+  PR's head and merge it into the PR afterwards.
 - A secret a person has to hand to ORC (such as Epic's engine link for PR 488's Unreal renders) travels encrypted:
   `orc.sh handoff key` on ORC, post the certificate, wait for a block from that person alone
   (`hpc/byu_rc/handoff_watch.py`), open it on ORC with `orc.sh handoff open`, and use it from there
@@ -875,3 +884,29 @@ Name the handle in words only: never write it with its at-sign in a comment, com
   which holds the username.
 - Ask before anything that deletes files on ORC or cancels jobs you did not submit in this session.
 - The GitHub token rules above still apply: re-mint before minute 55 with `python scripts/refresh_github_app_token.py`.
+
+### ORC provenance and archiving
+
+ORC runs keep full provenance and their intermediate data (Sterling, 2026-12-11). A file counts as kept only when a
+copy with a matching sha256 exists off ORC.
+
+- **Keep:** the commit, inputs, Slurm script and seeds; the environment lock (`pip freeze` or `conda list --explicit`,
+  `module list`, container sha256, CUDA, driver and GPU); model and mesh files; Slurm logs; **every checkpoint** (copy
+  each save aside under a dated name before the next one overwrites it); intermediates at a stated cadence; analysis
+  scripts and outputs. Drop something only for size, and record why.
+- **Records:** a `PROVENANCE.json` per job (job id, node type, UTC start and end, commit, command, env-lock hash, every
+  input and output with size and sha256) and a `MANIFEST.csv` per campaign (every file and every place a copy lives).
+- **Where:** up to about 50 MB a campaign in the repo. Anything larger goes in per-job `tar --zstd` bundles of at most
+  5 GB, brought back over `ssh orc` in chunks that fit the runner's disk, then uploaded from the runner to Box
+  (`BOX_ORC_UPLOAD_LINK`) and OneDrive (`ONEDRIVE_ORC_UPLOAD_LINK`), both in `byu-rc`. Never put a token or upload
+  link on ORC.
+- **Public copy, no click needed:** review the data against byu-vcl `transcripts-archive/REVIEW.md` (lab members'
+  and Sterling's names are fine), write `REVIEW.json`, and call `zenodo-dataset.yml` in `vertical-cloud-lab/.github`
+  with `mode: publish` (template in its header; `environment: orc-data`, never `byu-rc`; the caller needs
+  `permissions: {contents: read, actions: read}`). It publishes on Zenodo (up to 50 GB, CC-BY-4.0; past that
+  `zenodo: false` with `hf_repo`) only if its redaction gate passes, and otherwise leaves a draft. Artifacts are
+  public, so `age`-encrypt them to `ORC_DATA_AGE_RECIPIENT` and the transcript key. Bulk data past 50 GB that isn't
+  worth publishing goes only to Box and OneDrive.
+- **Scrub** bundles and records of the ORC username, home paths, user ID, hostnames and e-mail addresses (git
+  author lines too); any hit fails the gate.
+- **End each ORC report with a data table:** file, size, sha256, where each copy lives, and what is still only on ORC.
