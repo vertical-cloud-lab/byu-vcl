@@ -285,10 +285,14 @@ def cmd_forecast(inv_path: Path, top: Path, speed_key: str = "7763"):
     Sizes, two models that bracket the round: 'line', each arm's straight line through its runs' first saves
     (MB = a + b day, b >= 0; the runs reached different days in the same wave); 'prop', each run's own first save
     scaled in proportion to the day (MB = MB1 x d / d1), the arm's median MB per day for a run not yet saved.
-    'even' is 'line' with the saves spread evenly in days instead (k = 1), for reference."""
+    'even' is 'line' with the saves spread evenly in days instead (k = 1), for reference. 'cap' is 'line' with no save
+    larger than the largest the round has made so far (cap_mb): a bounded GP's matrices stop growing once it fits on
+    its subset, and in round 6g's largest first saves the largest matrix is already at the subset's size."""
     inv = json.loads(inv_path.read_text())
     saves = save_lines(top)
-    out = dict(made_utc=utc(time.time()), inventory=inv_path.name, plans={}, method=cmd_forecast.__doc__.strip())
+    cap_mb = max(saves.values(), default=0.0)
+    out = dict(made_utc=utc(time.time()), inventory=inv_path.name, cap_mb=cap_mb, plans={},
+               method=cmd_forecast.__doc__.strip())
     for d in plan_dirs(top):
         name = d.name
         p = json.loads(plan_file(d).read_text())
@@ -316,7 +320,7 @@ def cmd_forecast(inv_path: Path, top: Path, speed_key: str = "7763"):
             kk = sorted(ks.get(a, []))
             arm_fit[a] = dict(line=fit_line(pts), per_day=per_day[len(per_day) // 2] if per_day else None,
                               k=kk[len(kk) // 2] if kk else kplan, n=len(pts))
-        tot = dict(line=0.0, prop=0.0, even=0.0)
+        tot = dict(line=0.0, prop=0.0, even=0.0, cap=0.0)
         n_saves = 0
         missing = []
         for rid, r in runs.items():
@@ -338,6 +342,7 @@ def cmd_forecast(inv_path: Path, top: Path, speed_key: str = "7763"):
             for s_ in range(1, n + 1):
                 day = r["H"] * (s_ / r["W"]) ** (1.0 / max(k, 1e-6))
                 tot["line"] += a + b * day
+                tot["cap"] += min(a + b * day, cap_mb)
                 tot["prop"] += ppd * day
                 tot["even"] += a + b * r["H"] * s_ / r["W"]
         out["plans"][name] = dict(
