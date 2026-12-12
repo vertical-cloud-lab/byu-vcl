@@ -1,0 +1,844 @@
+{
+ "made_utc": "2026-12-12T06:49:14Z",
+ "inventory": "inventory.json",
+ "cap_mb": 761.1,
+ "models": [
+  "plan",
+  "pace_k1",
+  "pace_k1.5",
+  "pace_k2"
+ ],
+ "plans": {
+  "bound_max": {
+   "runs": 24,
+   "finished": 0,
+   "saved": 24,
+   "jobs": 6,
+   "waves_plan": [
+    13.6,
+    24.8
+   ],
+   "first_saves": {
+    "n": 24,
+    "mb_min": 176.8,
+    "mb_max": 761.1,
+    "day_min": 579.0,
+    "day_max": 792.0
+   },
+   "arms": {
+    "r6c_vertical_parallel_bofn3_generous_bound_h-1.0": {
+     "n_first_saves": 12,
+     "line_mb": {
+      "a": 349.95166263572617,
+      "b_per_day": 0.2361614366203872
+     },
+     "d1_over_H": 0.348302300109529
+    },
+    "r6c_vertical_parallel_bofn3_generous_bound_h-0.25": {
+     "n_first_saves": 12,
+     "line_mb": {
+      "a": 73.47978576458485,
+      "b_per_day": 0.3276569524944477
+     },
+     "d1_over_H": 0.3674698795180723
+    }
+   },
+   "saves": {
+    "plan": 444,
+    "pace_k1": 52,
+    "pace_k1.5": 99,
+    "pace_k2": 179
+   },
+   "gb": {
+    "plan": {
+     "line": 276.0000311808448,
+     "cap": 275.653018929252
+    },
+    "pace_k1": {
+     "line": 26.585758913603037,
+     "cap": 26.565186697241604
+    },
+    "pace_k1.5": {
+     "line": 54.709717305554065,
+     "cap": 54.68817381951608
+    },
+    "pace_k2": {
+     "line": 103.56439553816398,
+     "cap": 103.49350985289941
+    }
+   },
+   "runs_without_a_forecast": 0
+  },
+  "decade_bofn3": {
+   "runs": 12,
+   "finished": 0,
+   "saved": 12,
+   "jobs": 3,
+   "waves_plan": [
+    44.3,
+    44.3
+   ],
+   "first_saves": {
+    "n": 12,
+    "mb_min": 333.7,
+    "mb_max": 530.9,
+    "day_min": 598.0,
+    "day_max": 772.0
+   },
+   "arms": {
+    "r6c_vertical_parallel_bofn3_generous_d3652": {
+     "n_first_saves": 12,
+     "line_mb": {
+      "a": 455.5249999999999,
+      "b_per_day": 0.0
+     },
+     "d1_over_H": 0.1768893756845564
+    }
+   },
+   "saves": {
+    "plan": 528,
+    "pace_k1": 62,
+    "pace_k1.5": 156,
+    "pace_k2": 380
+   },
+   "gb": {
+    "plan": {
+     "line": 240.51719999999798,
+     "cap": 240.51719999999798
+    },
+    "pace_k1": {
+     "line": 28.242550000000033,
+     "cap": 28.242550000000033
+    },
+    "pace_k1.5": {
+     "line": 71.06190000000007,
+     "cap": 71.06190000000007
+    },
+    "pace_k2": {
+     "line": 173.0994999999988,
+     "cap": 173.0994999999988
+    }
+   },
+   "runs_without_a_forecast": 0
+  },
+  "decade_pkgfn3": {
+   "runs": 12,
+   "finished": 0,
+   "saved": 12,
+   "jobs": 3,
+   "waves_plan": [
+    66.0,
+    66.0
+   ],
+   "first_saves": {
+    "n": 12,
+    "mb_min": 232.2,
+    "mb_max": 493.8,
+    "day_min": 594.0,
+    "day_max": 853.0
+   },
+   "arms": {
+    "r6c_vertical_parallel_pkgfn3_generous_d3652": {
+     "n_first_saves": 12,
+     "line_mb": {
+      "a": 403.4166666666667,
+      "b_per_day": 0.0
+     },
+     "d1_over_H": 0.1799014238773275
+    }
+   },
+   "saves": {
+    "plan": 780,
+    "pace_k1": 59,
+    "pace_k1.5": 148,
+    "pace_k2": 358
+   },
+   "gb": {
+    "plan": {
+     "line": 314.6649999999966,
+     "cap": 314.6649999999966
+    },
+    "pace_k1": {
+     "line": 23.8015833333333,
+     "cap": 23.8015833333333
+    },
+    "pace_k1.5": {
+     "line": 59.70566666666649,
+     "cap": 59.70566666666649
+    },
+    "pace_k2": {
+     "line": 144.423166666667,
+     "cap": 144.423166666667
+    }
+   },
+   "runs_without_a_forecast": 0
+  },
+  "saas_bofn": {
+   "runs": 12,
+   "finished": 2,
+   "saved": 10,
+   "jobs": 3,
+   "waves_plan": [
+    10.0,
+    10.0
+   ],
+   "first_saves": {
+    "n": 10,
+    "mb_min": 352.0,
+    "mb_max": 468.4,
+    "day_min": 836.0,
+    "day_max": 1727.0
+   },
+   "arms": {
+    "r6c_conventional_external_bofn3_saas_generous": {
+     "n_first_saves": 10,
+     "line_mb": {
+      "a": 412.96000000000004,
+      "b_per_day": 0.0
+     },
+     "d1_over_H": 0.7250821467688937
+    }
+   },
+   "saves": {
+    "plan": 100,
+    "pace_k1": 11,
+    "pace_k1.5": 16,
+    "pace_k2": 18
+   },
+   "gb": {
+    "plan": {
+     "line": 41.29600000000003,
+     "cap": 41.29600000000003
+    },
+    "pace_k1": {
+     "line": 4.542560000000001,
+     "cap": 4.542560000000001
+    },
+    "pace_k1.5": {
+     "line": 6.607360000000001,
+     "cap": 6.607360000000001
+    },
+    "pace_k2": {
+     "line": 7.433280000000001,
+     "cap": 7.433280000000001
+    }
+   },
+   "runs_without_a_forecast": 0
+  },
+  "saas_max": {
+   "runs": 24,
+   "finished": 0,
+   "saved": 14,
+   "jobs": 4,
+   "waves_plan": [
+    10.3,
+    36.4
+   ],
+   "first_saves": {
+    "n": 14,
+    "mb_min": 10.8,
+    "mb_max": 15.9,
+    "day_min": 383.0,
+    "day_max": 809.0
+   },
+   "arms": {
+    "r6c_vertical_parallel_saasbo_generous_saas_max_h-1.0": {
+     "n_first_saves": 10,
+     "line_mb": {
+      "a": 6.002648519073826,
+      "b_per_day": 0.012272519145650593
+     },
+     "d1_over_H": 0.2661555312157722
+    },
+    "r6c_vertical_parallel_saasbo_generous_saas_max_h-0.25": {
+     "n_first_saves": 4,
+     "line_mb": {
+      "a": 6.354728889251412,
+      "b_per_day": 0.011821203531882788
+     },
+     "d1_over_H": 0.2661555312157722
+    }
+   },
+   "saves": {
+    "plan": 552,
+    "pace_k1": 77,
+    "pace_k1.5": 168,
+    "pace_k2": 342
+   },
+   "gb": {
+    "plan": {
+     "line": 12.280605896091977,
+     "cap": 12.280605896091977
+    },
+    "pace_k1": {
+     "line": 1.426339709594177,
+     "cap": 1.426339709594177
+    },
+    "pace_k1.5": {
+     "line": 3.4165433906675844,
+     "cap": 3.4165433906675844
+    },
+    "pace_k2": {
+     "line": 7.317982271324465,
+     "cap": 7.317982271324465
+    }
+   },
+   "runs_without_a_forecast": 0
+  },
+  "saas_orc": {
+   "runs": 48,
+   "finished": 10,
+   "saved": 21,
+   "jobs": 6,
+   "waves_plan": [
+    1.0,
+    16.9
+   ],
+   "first_saves": {
+    "n": 21,
+    "mb_min": 7.6,
+    "mb_max": 28.8,
+    "day_min": 243.0,
+    "day_max": 1534.0
+   },
+   "arms": {
+    "r6c_vertical_parallel_saasbo_generous": {
+     "n_first_saves": 14,
+     "line_mb": {
+      "a": 5.2059689056861025,
+      "b_per_day": 0.014063197073715554
+     },
+     "d1_over_H": 0.27163198247535597
+    },
+    "r6c_vertical_parallel_gpbo_generous": {
+     "n_first_saves": 6,
+     "line_mb": {
+      "a": 3.8566739208840914,
+      "b_per_day": 0.016662823684809376
+     },
+     "d1_over_H": 0.5909090909090909
+    },
+    "r6c_conventional_external_saasbo_generous": {
+     "n_first_saves": 1,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 0.011482433590402743
+     },
+     "d1_over_H": 0.6391018619934282
+    }
+   },
+   "saves": {
+    "plan": 302,
+    "pace_k1": 75,
+    "pace_k1.5": 149,
+    "pace_k2": 293
+   },
+   "gb": {
+    "plan": {
+     "line": 7.10271926483403,
+     "cap": 7.10271926483403
+    },
+    "pace_k1": {
+     "line": 1.454027415721342,
+     "cap": 1.454027415721342
+    },
+    "pace_k1.5": {
+     "line": 3.2879948324027333,
+     "cap": 3.2879948324027333
+    },
+    "pace_k2": {
+     "line": 6.740180892238495,
+     "cap": 6.740180892238495
+    }
+   },
+   "runs_without_a_forecast": 0
+  },
+  "tier1b_orc": {
+   "runs": 32,
+   "finished": 0,
+   "saved": 21,
+   "jobs": 8,
+   "waves_plan": [
+    17.2,
+    25.6
+   ],
+   "first_saves": {
+    "n": 21,
+    "mb_min": 210.6,
+    "mb_max": 566.1,
+    "day_min": 553.0,
+    "day_max": 890.0
+   },
+   "arms": {
+    "r6c_vertical_parallel_pkgfn3_generous": {
+     "n_first_saves": 11,
+     "line_mb": {
+      "a": 375.21744086021516,
+      "b_per_day": 0.0007374080362194823
+     },
+     "d1_over_H": 0.35542168674698793
+    },
+    "r6c_vertical_parallel_bofn3_generous": {
+     "n_first_saves": 10,
+     "line_mb": {
+      "a": 407.07,
+      "b_per_day": 0.0
+     },
+     "d1_over_H": 0.35049288061336253
+    }
+   },
+   "saves": {
+    "plan": 672,
+    "pace_k1": 69,
+    "pace_k1.5": 133,
+    "pace_k2": 240
+   },
+   "gb": {
+    "plan": {
+     "line": 261.22530482602275,
+     "cap": 261.22530482602275
+    },
+    "pace_k1": {
+     "line": 27.000302548953048,
+     "cap": 27.000302548953048
+    },
+    "pace_k1.5": {
+     "line": 52.126678088509635,
+     "cap": 52.126678088509635
+    },
+    "pace_k2": {
+     "line": 94.14145071578722,
+     "cap": 94.14145071578722
+    }
+   },
+   "runs_without_a_forecast": 0
+  },
+  "tier2_orc": {
+   "runs": 224,
+   "finished": 28,
+   "saved": 44,
+   "jobs": 21,
+   "waves_plan": [
+    3.0,
+    5.1
+   ],
+   "first_saves": {
+    "n": 44,
+    "mb_min": 67.5,
+    "mb_max": 556.2,
+    "day_min": 325.0,
+    "day_max": 724.0
+   },
+   "arms": {
+    "r6c_vertical_parallel_pkgfn3_generous_no6c-consum_d730": {
+     "n_first_saves": 8,
+     "line_mb": {
+      "a": 170.63315628192026,
+      "b_per_day": 0.4132241062308479
+     },
+     "d1_over_H": 0.9041095890410958
+    },
+    "r6c_vertical_parallel_pkgfn3_reorder_no6c-stock_d730": {
+     "n_first_saves": 5,
+     "line_mb": {
+      "a": 467.1,
+      "b_per_day": 0.0
+     },
+     "d1_over_H": 0.947945205479452
+    },
+    "r6c_vertical_parallel_pkgfn3_generous_hpc16_d730": {
+     "n_first_saves": 12,
+     "line_mb": {
+      "a": 411.3916666666666,
+      "b_per_day": 0.0
+     },
+     "d1_over_H": 0.8780821917808219
+    },
+    "r6c_vertical_parallel_pkgfn3_generous_hpc4_d730": {
+     "n_first_saves": 5,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 1.59711014176663
+     },
+     "d1_over_H": 0.8643835616438356
+    },
+    "r6c_vertical_parallel_pkgfn3_generous_hpc1_d730": {
+     "n_first_saves": 5,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 1.913406940063092
+     },
+     "d1_over_H": 0.9438356164383561
+    },
+    "r6c_vertical_external_pkgfn3_generous_d730": {
+     "n_first_saves": 0,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 0.9366262245550439
+     },
+     "d1_over_H": 0.8767123287671232
+    },
+    "r6c_vertical_wait_pkgfn3_generous_d730": {
+     "n_first_saves": 3,
+     "line_mb": {
+      "a": 120.43333333333332,
+      "b_per_day": 0.0
+     },
+     "d1_over_H": 0.7506849315068493
+    },
+    "r6c_vertical_parallel_bofn3_generous_no6c-consum_d730": {
+     "n_first_saves": 5,
+     "line_mb": {
+      "a": 267.41999999999996,
+      "b_per_day": 0.0
+     },
+     "d1_over_H": 0.6383561643835617
+    },
+    "r6c_vertical_parallel_bofn3_reorder_no6c-stock_d730": {
+     "n_first_saves": 1,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 0.48338461538461536
+     },
+     "d1_over_H": 0.4452054794520548
+    },
+    "r6c_vertical_parallel_bofn3_generous_hpc16_d730": {
+     "n_first_saves": 0,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 0.9366262245550439
+     },
+     "d1_over_H": 0.8767123287671232
+    },
+    "r6c_vertical_parallel_bofn3_generous_hpc4_d730": {
+     "n_first_saves": 0,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 0.9366262245550439
+     },
+     "d1_over_H": 0.8767123287671232
+    },
+    "r6c_vertical_parallel_bofn3_generous_hpc1_d730": {
+     "n_first_saves": 0,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 0.9366262245550439
+     },
+     "d1_over_H": 0.8767123287671232
+    },
+    "r6c_vertical_external_bofn3_generous_d730": {
+     "n_first_saves": 0,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 0.9366262245550439
+     },
+     "d1_over_H": 0.8767123287671232
+    },
+    "r6c_vertical_wait_bofn3_generous_d730": {
+     "n_first_saves": 0,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 0.9366262245550439
+     },
+     "d1_over_H": 0.8767123287671232
+    }
+   },
+   "saves": {
+    "plan": 700,
+    "pace_k1": 212,
+    "pace_k1.5": 231,
+    "pace_k2": 275
+   },
+   "gb": {
+    "plan": {
+     "line": 397.27120311438364,
+     "cap": 356.0967695161713
+    },
+    "pace_k1": {
+     "line": 109.1803410609619,
+     "cap": 100.39951311339604
+    },
+    "pace_k1.5": {
+     "line": 114.02700437614574,
+     "cap": 105.24617642857986
+    },
+    "pace_k2": {
+     "line": 126.57368498282467,
+     "cap": 117.79285703525882
+    }
+   },
+   "runs_without_a_forecast": 0
+  },
+  "tier3_orc": {
+   "runs": 64,
+   "finished": 10,
+   "saved": 46,
+   "jobs": 16,
+   "waves_plan": [
+    3.3,
+    5.1
+   ],
+   "first_saves": {
+    "n": 46,
+    "mb_min": 213.2,
+    "mb_max": 577.6,
+    "day_min": 557.0,
+    "day_max": 717.0
+   },
+   "arms": {
+    "r6c_vertical_parallel_pkgfn3_generous_late240_d730": {
+     "n_first_saves": 12,
+     "line_mb": {
+      "a": 431.90000000000003,
+      "b_per_day": 0.0
+     },
+     "d1_over_H": 0.9
+    },
+    "r6c_vertical_parallel_pkgfn3_generous_noused_d730": {
+     "n_first_saves": 11,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 0.6212016436825931
+     },
+     "d1_over_H": 0.8835616438356164
+    },
+    "r6c_vertical_parallel_bofn3_generous_late240_d730": {
+     "n_first_saves": 10,
+     "line_mb": {
+      "a": 104.580352250006,
+      "b_per_day": 0.44014465206980835
+     },
+     "d1_over_H": 0.8849315068493151
+    },
+    "r6c_vertical_parallel_bofn3_generous_noused_d730": {
+     "n_first_saves": 13,
+     "line_mb": {
+      "a": 434.94615384615383,
+      "b_per_day": 0.0
+     },
+     "d1_over_H": 0.852054794520548
+    }
+   },
+   "saves": {
+    "plan": 216,
+    "pace_k1": 54,
+    "pace_k1.5": 54,
+    "pace_k2": 54
+   },
+   "gb": {
+    "plan": {
+     "line": 92.51263563054837,
+     "cap": 92.51263563054837
+    },
+    "pace_k1": {
+     "line": 22.447726071795604,
+     "cap": 22.447726071795604
+    },
+    "pace_k1.5": {
+     "line": 22.447726071795604,
+     "cap": 22.447726071795604
+    },
+    "pace_k2": {
+     "line": 22.447726071795604,
+     "cap": 22.447726071795604
+    }
+   },
+   "runs_without_a_forecast": 0
+  },
+  "tier4_orc": {
+   "runs": 128,
+   "finished": 6,
+   "saved": 28,
+   "jobs": 16,
+   "waves_plan": [
+    3.3,
+    5.1
+   ],
+   "first_saves": {
+    "n": 28,
+    "mb_min": 123.3,
+    "mb_max": 577.8,
+    "day_min": 400.0,
+    "day_max": 711.0
+   },
+   "arms": {
+    "r6c_vertical_parallel_pkgfn3_generous_atom-3h_d730": {
+     "n_first_saves": 4,
+     "line_mb": {
+      "a": 437.0,
+      "b_per_day": 0.0
+     },
+     "d1_over_H": 0.9164383561643835
+    },
+    "r6c_vertical_parallel_pkgfn3_generous_atom-slow_d730": {
+     "n_first_saves": 4,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 7.876285126799175
+     },
+     "d1_over_H": 0.852054794520548
+    },
+    "r6c_vertical_parallel_pkgfn3_generous_dec-none_d730": {
+     "n_first_saves": 11,
+     "line_mb": {
+      "a": 113.55155893078984,
+      "b_per_day": 0.5439459517225719
+     },
+     "d1_over_H": 0.873972602739726
+    },
+    "r6c_vertical_parallel_pkgfn3_generous_dec-slow_d730": {
+     "n_first_saves": 8,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 2.9494247914869143
+     },
+     "d1_over_H": 0.8602739726027397
+    },
+    "r6c_vertical_parallel_bofn3_generous_atom-3h_d730": {
+     "n_first_saves": 0,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 1.2657719377868066
+     },
+     "d1_over_H": 0.8575342465753425
+    },
+    "r6c_vertical_parallel_bofn3_generous_atom-slow_d730": {
+     "n_first_saves": 0,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 1.2657719377868066
+     },
+     "d1_over_H": 0.8575342465753425
+    },
+    "r6c_vertical_parallel_bofn3_generous_dec-none_d730": {
+     "n_first_saves": 1,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 0.30824999999999997
+     },
+     "d1_over_H": 0.547945205479452
+    },
+    "r6c_vertical_parallel_bofn3_generous_dec-slow_d730": {
+     "n_first_saves": 0,
+     "line_mb": {
+      "a": 0.0,
+      "b_per_day": 1.2657719377868066
+     },
+     "d1_over_H": 0.8575342465753425
+    }
+   },
+   "saves": {
+    "plan": 482,
+    "pace_k1": 122,
+    "pace_k1.5": 138,
+    "pace_k2": 154
+   },
+   "gb": {
+    "plan": {
+     "line": 728.5549755421985,
+     "cap": 295.3341324897261
+    },
+    "pace_k1": {
+     "line": 149.4284074422157,
+     "cap": 73.61936722838932
+    },
+    "pace_k1.5": {
+     "line": 152.56003223753845,
+     "cap": 76.75099202371216
+    },
+    "pace_k2": {
+     "line": 155.63535779123717,
+     "cap": 79.82631757741079
+    }
+   },
+   "runs_without_a_forecast": 0
+  },
+  "tier5_orc": {
+   "runs": 32,
+   "finished": 4,
+   "saved": 28,
+   "jobs": 8,
+   "waves_plan": [
+    3.3,
+    5.2
+   ],
+   "first_saves": {
+    "n": 28,
+    "mb_min": 307.2,
+    "mb_max": 583.2,
+    "day_min": 566.0,
+    "day_max": 723.0
+   },
+   "arms": {
+    "r6c_vertical_parallel_pkgfn3_generous_hpc256_d730": {
+     "n_first_saves": 14,
+     "line_mb": {
+      "a": 13.128085712640427,
+      "b_per_day": 0.5782187935830696
+     },
+     "d1_over_H": 0.8904109589041096
+    },
+    "r6c_vertical_parallel_bofn3_generous_hpc256_d730": {
+     "n_first_saves": 14,
+     "line_mb": {
+      "a": 53.42291100303544,
+      "b_per_day": 0.6219331347999438
+     },
+     "d1_over_H": 0.8684931506849315
+    }
+   },
+   "saves": {
+    "plan": 112,
+    "pace_k1": 28,
+    "pace_k1.5": 28,
+    "pace_k2": 28
+   },
+   "gb": {
+    "plan": {
+     "line": 48.987194113448965,
+     "cap": 48.987194113448965
+    },
+    "pace_k1": {
+     "line": 11.650699999999999,
+     "cap": 11.650699999999999
+    },
+    "pace_k1.5": {
+     "line": 11.650699999999999,
+     "cap": 11.650699999999999
+    },
+    "pace_k2": {
+     "line": 11.650699999999999,
+     "cap": 11.650699999999999
+    }
+   },
+   "runs_without_a_forecast": 0
+  }
+ },
+ "method": "Every save the round will make, and its size.\n\n    How many. A run that has finished made the saves it made. A run still going is saved at the end of every wave but\n    its last, ceil(W) - 1 saves for W waves, and its s-th save falls at day d1 s^(1/k), where d1 is the day its first\n    save reached and its cumulative cost grows as day^k. Two ways to get W:\n    'plan', the plan's own cost model, W = est_cpu_s x speed / (hours - overhead), with k = ln(1/W) / ln(d1/H) to fit\n    the first save (horizon H);\n    'pace', the first wave's measured pace, W = (H/d1)^k, for k = 1, 1.5 and 2 (round 6g's cost model has its network\n    arms' cost growing as day^1.4-1.8: twin/opt/think6_cost.py, checks/r6g/cost6g.md).\n    A run not yet saved takes its arm's median d1/H (an arm is a run id without its seed), else its plan's.\n    How big, two models: 'line', each arm's straight line through its runs' first saves (MB = a + b day, b >= 0; the\n    runs reached different days in the same wave), its plan's for an arm with none; 'cap', 'line' with no save larger\n    than the largest the round has made so far (cap_mb): a bounded GP's matrices stop growing once it fits on its\n    subset, and in round 6g's largest first save the largest matrix is already at the subset's size.",
+ "total": {
+  "saves": {
+   "plan": 4888,
+   "pace_k1": 821,
+   "pace_k1.5": 1320,
+   "pace_k2": 2321
+  },
+  "gb": {
+   "plan": {
+    "line": 2420.4128695683676,
+    "cap": 1945.6705806660902
+   },
+   "pace_k1": {
+    "line": 405.7602964961781,
+    "cap": 321.14985611842445
+   },
+   "pace_k1.5": {
+    "line": 551.6013229692804,
+    "cap": 466.98991132185023
+   },
+   "pace_k2": {
+    "line": 853.0274249300376,
+    "cap": 768.3666710833807
+   }
+  }
+ }
+}
