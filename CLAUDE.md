@@ -899,10 +899,10 @@ scratch and home are not the archive. A file counts as kept only when a copy wit
 3. **Where copies go, by size:**
    - **In the repo:** up to about 50 MB a campaign: rows, tables, provenance, manifests and plots.
    - **Bundles:** anything larger, packed per job with `tar --zstd`, at most about 5 GB a bundle.
-   - **Backup: BYU Box first, OneDrive too.** Every bundle goes to the lab's Box folder through its upload-only link.
-     The small files (manifests, provenance, rows) also go to the lab OneDrive folder through its upload-only link.
-     Whether OneDrive takes the bundles too waits on Sterling's storage decision. Confirm BYU Box's quota
-     and largest upload size with OIT before relying on it for a large campaign.
+   - **Backups: Box, then OneDrive.** Every bundle goes to the lab's Box folder (the first copy) and to the lab
+     OneDrive folder (the second), each through its upload-only link. Both copies are plain, not encrypted, since
+     both folders are private and upload-only. Confirm BYU Box's quota and largest upload size with OIT before relying
+     on it for a large campaign.
    - **Public archive:** a Zenodo dataset record for each campaign, up to 50 GB. Use a public Hugging Face dataset for
      bigger or many-file sets. License both CC-BY-4.0, and put the DOI or URL in the manifest and the README.
 4. **The path:** bundles come back over the session's open `ssh orc` connection to the runner, in chunks that fit its
@@ -914,15 +914,21 @@ scratch and home are not the archive. A file counts as kept only when a copy wit
 7. **End every ORC report with a data table:** what, size, sha256, and where each copy lives. List anything that is
    still only on ORC.
 
-**Credentials (2026-12-11):** the `byu-rc` environment holds `BOX_ORC_UPLOAD_LINK` and `ONEDRIVE_ORC_UPLOAD_LINK`
-(upload-only request links), and `HF_TOKEN` is an organization secret. The ORC session uploads the Box and OneDrive
-copies itself, from the runner, never from ORC. Zenodo drafts (and, after Sterling publishes, the Hugging Face copy) go
-through the lab's reusable `zenodo-dataset.yml` in `vertical-cloud-lab/.github`:
-- pass it an artifact holding the bundles and a `MANIFEST.csv` with `file` and `sha256` columns;
-- the calling job needs `permissions: {contents: read, actions: read}`, or the run fails at startup;
-- never pass `byu-rc` as its `environment`;
-- the caller template is in the workflow's header. It finds the draft by title and never publishes.
+**Credentials and the archive path (2026-12-11):**
+- **Box and OneDrive:** `byu-rc` holds `BOX_ORC_UPLOAD_LINK` and `ONEDRIVE_ORC_UPLOAD_LINK`. The ORC session uploads
+  to both itself, from the runner, never from ORC.
+- **GitHub artifacts are public, so encrypt them.** Encrypt each one with `age` to the repo variable
+  `ORC_DATA_AGE_RECIPIENT` and to the transcript recipient key. Manifest sha256 values are of the plain files. Send as
+  artifacts only what one Zenodo record will hold (up to 50 GB). Bulk data beyond that, such as a campaign's full
+  checkpoint set, goes only to Box and OneDrive.
+- **Zenodo:** drafts go through the lab's reusable `zenodo-dataset.yml` in `vertical-cloud-lab/.github`. It decrypts in
+  its own job with the ORC data key from the `orc-data` environment.
+  - Pass it an artifact holding the bundles and a `MANIFEST.csv` with `file` and `sha256` columns.
+  - Use `environment: orc-data` (that's `.github` PR 15), never `byu-rc`.
+  - The calling job needs `permissions: {contents: read, actions: read}`, or the run fails at startup.
+  - The caller template is in the workflow's header. It finds the draft by title and never publishes.
+- **Hugging Face:** `HF_TOKEN` is an organization secret. A public Hugging Face copy, for sets past 50 GB, comes only
+  after Sterling's click, through the same workflow.
 
-If a credential is missing or fails, leave the bundles as age-encrypted Actions artifacts (the transcript recipient key),
-listed in the manifest with their sha256, for Sterling's local session to archive. Say in the report which files are
-still only on ORC.
+If a credential is missing or fails, leave the encrypted artifacts listed in the manifest for Sterling's local session
+to archive. Say in the report which files are still only on ORC.
