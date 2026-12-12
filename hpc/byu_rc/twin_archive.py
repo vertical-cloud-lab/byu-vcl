@@ -46,11 +46,25 @@ USER = os.environ.get("USER") or getpass.getuser()
 UID = os.getuid()
 DOMAIN = socket.getfqdn().split(".", 1)[1] if "." in socket.getfqdn() else ""
 BUNDLE_MAX = int(float(os.environ.get("BUNDLE_MAX_GB", "5")) * 1e9)
+# where twin_keep.sh moves superseded saves (ORC's archive area); written archive:<path under the user's archive dir>
+ARCHIVE = Path(os.environ.get("TWIN_KEEP_ARCHIVE", f"/nobackup/archive/usr/{USER}/vcl_hpc/twin6"))
+ARCHIVE_ROOT = ARCHIVE.parent.parent
 TEXT_SUFFIXES = {".out", ".log", ".json", ".jsonl", ".tsv", ".csv", ".txt", ".md", ".sh", ""}
+
+
+def real(where: str) -> Path:
+    """A path as written in an inventory (~/..., archive:...) back to the file."""
+    if where.startswith("archive:"):
+        return ARCHIVE_ROOT / where[len("archive:"):]
+    if where.startswith("~"):
+        return Path(HOMES[-1] + where[1:])
+    return Path(where)
 
 
 def tilde(p) -> str:
     s = str(p)
+    if s.startswith(str(ARCHIVE_ROOT) + "/"):
+        return "archive:" + s[len(str(ARCHIVE_ROOT)) + 1:]
     for h in HOMES:
         if s == h or s.startswith(h + "/"):
             return "~" + s[len(h):]
@@ -136,13 +150,14 @@ def cmd_inventory(out: Path, want_hash: bool, only=None, top: Path = WORK / "twi
         name = d.name
         for f in [plan_file(d)] + [d / x for x in ("commit", "branch", "sif") if (d / x).is_file()]:
             files.append(entry(f, name, None, "plan", f"{name}/plan/{f.name}", want_hash))
-        if (d / "keep" / "index.tsv").is_file():
-            files.append(entry(d / "keep" / "index.tsv", name, None, "keep_index", f"{name}/plan/keep_index.tsv",
-                               want_hash))
+        for x in ("index.tsv", "moved.tsv"):
+            if (d / "keep" / x).is_file():
+                files.append(entry(d / "keep" / x, name, None, "keep_index", f"{name}/plan/keep_{x}", want_hash))
         for wt in job_dirs(d):
             k = int(wt.name[4:])
             seen = set()
-            for p in sorted((d / "keep" / "ckpt" / wt.name).glob("*/*.ckpt.xz")):
+            moved = sorted((ARCHIVE / name / "keep" / "ckpt" / wt.name).glob("*/*.ckpt.xz"))
+            for p in sorted((d / "keep" / "ckpt" / wt.name).glob("*/*.ckpt.xz")) + moved:
                 e = entry(p, name, k, "ckpt_kept", f"{name}/job-{k}/checkpoints/{p.parent.name}/{p.name}", want_hash)
                 seen.add(e["ino"])
                 files.append(e)
@@ -436,11 +451,21 @@ def cron_line(plan: str) -> str | None:
     return None
 
 
-def cmd_pack(inv_path: Path, out: Path, env_dir=None):
+def cmd_pack(inv_path: Path, out: Path, env_dir=None, after=()):
+    """after: earlier packs' MANIFEST.csv files; a file they hold (same name, same sha256 on ORC) isn't packed again,
+    so each pack is the round's next increment, its bundles named <plan>-job-<k>.<pack time>.tar.zst."""
     inv = json.loads(inv_path.read_text())
     if not inv.get("hashed"):
         raise SystemExit("pack needs an inventory made with --hash")
-    files = inv["files"]
+    done = set()
+    for m in after:
+        with open(m, newline="") as fh:
+            for r in csv.DictReader(fh):
+                if r.get("kind") != "bundle":                  # by name in the archive: a save moved to the
+                    done.add((r["file"], r.get("orc_sha256") or r["sha256"]))   # archive area keeps its name
+    files = [f for f in inv["files"] if (f["arc"], f["sha256"]) not in done]
+    print(f"pack: {len(files)} files to pack ({len(inv['files']) - len(files)} packed before)", flush=True)
+    when = stamp(time.time())
     out.mkdir(parents=True, exist_ok=True)
     (out / "bundles").mkdir(exist_ok=True)
     (out / "provenance").mkdir(exist_ok=True)
@@ -462,8 +487,7 @@ def cmd_pack(inv_path: Path, out: Path, env_dir=None):
     # same-length scrubbed copy under OUT/scrubbed/, which is what's packed
     from concurrent.futures import ProcessPoolExecutor
     xz = [f for f in files if f["path"].endswith(".xz")]
-    jobs = [(str(Path(HOMES[-1] + f["path"][1:]) if f["path"].startswith("~") else f["path"]),
-             str(out / "scrubbed" / f["arc"])) for f in xz]
+    jobs = [(str(real(f["path"])), str(out / "scrubbed" / f["arc"])) for f in xz]
     xz_done = {}
     with ProcessPoolExecutor(int(os.environ.get("PACK_WORKERS", "4"))) as ex:
         for src, hits, sha, nb, left in ex.map(xz_pass, jobs, chunksize=4):
@@ -481,7 +505,7 @@ def cmd_pack(inv_path: Path, out: Path, env_dir=None):
         # renamed into place) is checked for mentions and packed from disk, re-hashed if it changed since the inventory
         payload = []
         for f in sorted(fs, key=lambda x: x["arc"]):
-            src = Path(HOMES[-1] + f["path"][1:]) if f["path"].startswith("~") else Path(f["path"])
+            src = real(f["path"])
             if not src.exists():
                 problems.append(f"{f['arc']}: gone since the inventory (a finished run's save, kept under keep/)")
                 continue
@@ -556,7 +580,7 @@ def cmd_pack(inv_path: Path, out: Path, env_dir=None):
             size += b
         if cur or prov:
             parts.append(cur)
-        base = f"{plan}-job-{job}" if job is not None else f"{plan}-plan"
+        base = (f"{plan}-job-{job}" if job is not None else f"{plan}-plan") + f".{when}"
         for i, part in enumerate(parts, 1):
             name = f"{base}.tar.zst" if len(parts) == 1 else f"{base}.part{i:02d}.tar.zst"
             tmp = out / "bundles" / (name + ".tar")
@@ -631,6 +655,7 @@ def main(argv) -> int:
     p.add_argument("inv")
     p.add_argument("out")
     p.add_argument("--env")
+    p.add_argument("--after", action="append", default=[], help="an earlier pack's MANIFEST.csv (repeatable)")
     args = ap.parse_args(argv)
     if args.cmd == "inventory":
         cmd_inventory(Path(args.out), args.hash, set(filter(None, args.plans.split(","))) or None, Path(args.top))
@@ -639,7 +664,7 @@ def main(argv) -> int:
     elif args.cmd == "forecast":
         cmd_forecast(Path(args.inv), Path(args.top))
     else:
-        cmd_pack(Path(args.inv), Path(args.out), args.env)
+        cmd_pack(Path(args.inv), Path(args.out), args.env, args.after)
     return 0
 
 

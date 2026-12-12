@@ -17,11 +17,24 @@
 #
 # It only reads the worktrees and adds to keep/, so it is safe at any time, as often as wanted, while tasks run.
 #
+# Round 6g's network saves run to hundreds of MB each (bound_max's first ones: 242-761 MB), and the round makes about
+# 5,000 saves, more than the home quota (2 TiB) holds. So the sweep (--all) also moves each save that has been
+# superseded (its worktree file replaced by a newer save, or deleted when the run finished: a single link left) to
+# ORC's archive area (TWIN_KEEP_ARCHIVE, by default /nobackup/archive/usr/$USER/vcl_hpc/twin6: 20 TiB, never
+# auto-deleted, not backed up), checks the copy against the sha256 in index.tsv, and only then removes it from home,
+# with a line in keep/moved.tsv. Home then holds the live saves, as before. At most TWIN_KEEP_MOVE_MAX_GB (60) a sweep.
+# If home passes TWIN_KEEP_HOME_PAUSE_GB (1,800 GB of its 2,199), the sweep writes ~/vcl_hpc/twin6/.keep-paused and no
+# new save is linked (twin_slices.sbatch checks it too) until it drops below again: the round goes on, and keep.log
+# says what was skipped.
+#
 # usage: twin_keep.sh PLAN_DIR [JOB ...]   every job of the plan, or these (twin_slices.sbatch, at a task's start
 #                                          and in its exit trap)
 #        twin_keep.sh --all [TWIN6_DIR]    every plan under ~/vcl_hpc/twin6 (the login node's cron sweep)
 set -uo pipefail
 umask 022
+ARCHIVE="${TWIN_KEEP_ARCHIVE:-/nobackup/archive/usr/$USER/vcl_hpc/twin6}"
+MOVE_MAX_GB="${TWIN_KEEP_MOVE_MAX_GB:-60}"
+HOME_PAUSE_GB="${TWIN_KEEP_HOME_PAUSE_GB:-1800}"
 
 stamp() { date -u -d "@$1" +%Y%m%dT%H%M%SZ; }   # epoch seconds -> 20261212T034012Z
 
@@ -29,6 +42,10 @@ keep_ckpts() {  # PLAN_DIR JOB
     local d="$1" k="$2" ck f rid dir tmpl t dest sum n=0
     ck="$d/jobs/job-$k/vertical-lab/out/twin6/checkpoints"
     [ -d "$ck" ] || return 0
+    if [ -e "$(dirname "$d")/.keep-paused" ]; then
+        echo "twin_keep: paused (home near its quota): $(basename "$d") job $k's new saves not linked"
+        return 0
+    fi
     for f in "$ck"/*.ckpt.xz; do
         [ -f "$f" ] || continue
         rid="$(basename "$f" .ckpt.xz)"
@@ -74,6 +91,45 @@ keep_logs() {  # PLAN_DIR JOB
     fi
 }
 
+move_superseded() {  # PLAN_DIR: superseded saves to the archive area, checked, then out of home
+    local d="$1" name f rel dest want sum moved=0 bytes=0 cap
+    name="$(basename "$d")"
+    cap=$((MOVE_MAX_GB * 1000000000))
+    [ -d "$d/keep/ckpt" ] || return 0
+    while IFS= read -r -d '' f; do
+        [ "$(stat -c %h "$f" 2>/dev/null || echo 0)" -eq 1 ] || continue   # still the live save (or gone): stays
+        rel="${f#"$d"/}"
+        dest="$ARCHIVE/$name/$rel"
+        want="$(awk -F'\t' -v p="$rel" '$8 == p {print $7; exit}' "$d/keep/index.tsv")"
+        [ -n "$want" ] || want="$(sha256sum "$f" | cut -d' ' -f1)"
+        mkdir -p "$(dirname "$dest")" || return 1
+        if ! cp -p "$f" "$dest.part"; then
+            rm -f "$dest.part"
+            echo "twin_keep: $name $rel: copy to the archive area failed; stays in home"
+            return 1
+        fi
+        sum="$(sha256sum "$dest.part" | cut -d' ' -f1)"
+        if [ "$sum" != "$want" ]; then
+            rm -f "$dest.part"
+            echo "twin_keep: $name $rel: the archive copy's sha256 differs from index.tsv's; stays in home"
+            continue
+        fi
+        mv -f "$dest.part" "$dest" && rm -f "$f" || continue
+        [ -s "$d/keep/moved.tsv" ] || printf 'moved_utc\tpath\tsha256\tbytes\tnow_at\n' > "$d/keep/moved.tsv"
+        printf '%s\t%s\t%s\t%s\t%s\n' "$(stamp "$(date +%s)")" "$rel" "$sum" "$(stat -c %s "$dest")" \
+            "archive:vcl_hpc/twin6/$name/$rel" >> "$d/keep/moved.tsv"
+        moved=$((moved + 1))
+        bytes=$((bytes + $(stat -c %s "$dest")))
+        [ "$bytes" -lt "$cap" ] || break
+    done < <(find "$d/keep/ckpt" -name '*.ckpt.xz' -print0 2>/dev/null)
+    [ "$moved" -eq 0 ] || echo "twin_keep: $name: moved $moved superseded save(s), $((bytes / 1000000)) MB, to the archive area"
+}
+
+home_gb() {  # the home quota's block usage in GB (orcquota), or nothing
+    /usr/local/bin/orcquota 2>/dev/null | awk '/USER HOME/ {h = 1} h && /Your Block Usage/ {
+        gsub(/[()]/, ""); printf "%d\n", $(NF - 1) / 1e9; exit}'
+}
+
 keep_plan() {  # PLAN_DIR [JOB ...]
     local d="${1%/}" k jobs=("${@:2}")
     [ -d "$d/jobs" ] || return 0
@@ -97,10 +153,22 @@ if [ "${1:-}" = "--all" ]; then
         mkdir "$lock" 2>/dev/null || exit 0
     fi
     trap 'rmdir "$lock" 2>/dev/null' EXIT
+    ionice -c 3 -p $$ 2>/dev/null || true             # the copies to the archive area at idle I/O priority
     for d in "$top"/*/; do
         [ -f "$d/commit" ] || continue              # a plan's directory (orc.sh submit twin writes commit)
         keep_plan "$d"
+        [ -n "${TWIN_KEEP_NO_MOVE:-}" ] || move_superseded "${d%/}"
     done
+    # the guard: pause linking new saves while home is near its quota (what's linked costs nothing until superseded,
+    # and the superseded ones move out, so this is the last resort if the moves can't keep up)
+    g="$(home_gb)"
+    if [ -n "$g" ] && [ "$g" -ge "$HOME_PAUSE_GB" ]; then
+        [ -e "$top/.keep-paused" ] || echo "twin_keep: home at $g GB (pause at $HOME_PAUSE_GB): new saves not linked"
+        echo "$g" > "$top/.keep-paused"
+    elif [ -n "$g" ] && [ -e "$top/.keep-paused" ]; then
+        rm -f "$top/.keep-paused"
+        echo "twin_keep: home at $g GB: linking new saves again"
+    fi
     exit 0
 fi
 [ -n "${1:-}" ] || { echo "usage: twin_keep.sh PLAN_DIR [JOB ...] | --all [TWIN6_DIR]" >&2; exit 2; }
