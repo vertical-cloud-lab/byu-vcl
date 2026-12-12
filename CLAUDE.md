@@ -838,7 +838,9 @@ same way as above, with the `ONSHAPE_ADMIN_*` values, and sign out at the end.
 A comment from Sterling with the ORC handle (the plain handle with `-orc` added) starts the `claude-orc` job in
 `.github/workflows/claude.yml`: a
 session with an open SSH connection to BYU's Office of Research Computing. The run waits in the `byu-rc` environment
-until he approves it, then asks him in the thread for a verification code and logs in with the environment's password.
+until he approves it. A 6-digit verification code he types in the approval's comment box is tried first; if there
+is none or it has expired, the job asks in the thread, where a new comment holding just a fresh code (or an edit to
+his earlier one) works for 15 minutes. Then it logs in with the environment's password.
 The session gets the open connection, never the password, and needs none. The setup is ported from
 `sparks-baird/matsci-opt-benchmarks`, where the same job runs; [`hpc/README.md`](hpc/README.md) has the details.
 Name the handle in words only: never write it with its at-sign in a comment, commit or file (the job's own
