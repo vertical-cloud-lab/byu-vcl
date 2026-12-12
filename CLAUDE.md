@@ -870,6 +870,9 @@ Name the handle in words only: never write it with its at-sign in a comment, com
   `~/vcl_hpc/runs/<thread>-<run id>` (the job's prompt names it), with its own worktree as above.
   Never check out a branch in `~/byu-vcl` itself or change another session's folder; the kept installs
   (Unreal, environments) are shared and stay where they are.
+- While another run is still pushing to a PR, post the `@claude-orc` ping on its issue instead: the Claude action won't
+  start a PR run once commits land after the ping, so a slow approval ends it. Start the ORC session's branch from the
+  PR's head and merge it into the PR afterwards.
 - A secret a person has to hand to ORC (such as Epic's engine link for PR 488's Unreal renders) travels encrypted:
   `orc.sh handoff key` on ORC, post the certificate, wait for a block from that person alone
   (`hpc/byu_rc/handoff_watch.py`), open it on ORC with `orc.sh handoff open`, and use it from there
