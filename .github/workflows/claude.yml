@@ -1027,7 +1027,8 @@ jobs:
   #      deployments). Set it to deploy from main only, as the other
   #      environments here are, so a workflow pushed on another branch can't
   #      read its secrets.
-  #   3. One session at a time (concurrency below); a second ping waits.
+  #   3. One session per thread (concurrency below); a second ping in the
+  #      same thread waits. Other threads' sessions run at the same time.
   # The "Connect to ORC" step asks in the thread for a verification code and
   # logs in with the environment's password. The session gets the open
   # connection (ssh orc ...), never the password. A login with no accepted code
@@ -1042,9 +1043,11 @@ jobs:
        (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude-orc') || contains(github.event.issue.title, '@claude-orc'))))
     runs-on: ubuntu-latest
     environment: byu-rc
-    # One ORC session at a time; a second ping waits for the first to finish.
+    # One ORC session per thread; a second ping in the same thread waits for the
+    # first. Sessions from different threads run side by side, each in its own
+    # folder on ORC (named in the prompt below).
     concurrency:
-      group: claude-orc
+      group: claude-orc-${{ github.event.issue.number || github.event.pull_request.number }}
       cancel-in-progress: false
     timeout-minutes: 360
     permissions:
@@ -1120,7 +1123,7 @@ jobs:
           additional_permissions: |
             actions: read
           prompt: |
-            An SSH connection to BYU's supercomputer (ORC) is open for this job. Run commands there with `ssh orc 'bash -lc "<command>"'`. See "BYU supercomputer (ORC)" in CLAUDE.md and hpc/README.md before using it.
+            An SSH connection to BYU's supercomputer (ORC) is open for this job. Run commands there with `ssh orc 'bash -lc "<command>"'`. See "BYU supercomputer (ORC)" in CLAUDE.md and hpc/README.md before using it. Other ORC sessions of this repo may be running at the same time: keep this session's ORC work in its own folder, `~/vcl_hpc/runs/${{ github.event.issue.number || github.event.pull_request.number }}-${{ github.run_id }}`, as CLAUDE.md describes.
           claude_args: |
             ${{ steps.select.outputs.primary_args }}
             --permission-mode bypassPermissions
