@@ -237,6 +237,32 @@ def mentions(data: bytes) -> list:
     return hit
 
 
+def redact_same_length(raw: bytes) -> bytes:
+    """The username (so the home path too) and the domain, replaced by as many underscores: a pickle's strings carry
+    their lengths, so a same-length change leaves a checkpoint loadable (its paths are module file names)."""
+    out = raw
+    if USER:
+        out = re.sub(rb"(?<![A-Za-z0-9_])" + re.escape(USER.encode()) + rb"(?![A-Za-z0-9_])", b"_" * len(USER), out)
+    if DOMAIN:
+        out = out.replace(DOMAIN.encode(), b"_" * len(DOMAIN))
+    return out
+
+
+def xz_pass(args):
+    """One .xz file: its mentions, and if it has any, a same-length scrubbed copy at dst (lzma preset 1, as ckpt6)."""
+    src, dst = args
+    raw = lzma.decompress(Path(src).read_bytes())
+    hits = mentions(raw)
+    if not hits:
+        return src, [], None, None, []
+    new = redact_same_length(raw)
+    assert len(new) == len(raw)
+    blob = lzma.compress(new, preset=1)
+    Path(dst).parent.mkdir(parents=True, exist_ok=True)
+    Path(dst).write_bytes(blob)
+    return src, hits, hashlib.sha256(blob).hexdigest(), len(blob), mentions(new)
+
+
 def xz_mentions(path: Path) -> list:
     """Decompress an .xz file in pieces and look for the home path, the username or the domain."""
     d = lzma.LZMADecompressor()
@@ -334,6 +360,18 @@ def cmd_pack(inv_path: Path, out: Path, env_dir=None):
     except OSError:
         tool_commit = ""
     manifest, problems = [], []
+    # every .xz file (saves, event logs) decompressed and checked, in parallel; one that mentions the username gets a
+    # same-length scrubbed copy under OUT/scrubbed/, which is what's packed
+    from concurrent.futures import ProcessPoolExecutor
+    xz = [f for f in files if f["path"].endswith(".xz")]
+    jobs = [(str(Path(HOMES[-1] + f["path"][1:]) if f["path"].startswith("~") else f["path"]),
+             str(out / "scrubbed" / f["arc"])) for f in xz]
+    xz_done = {}
+    with ProcessPoolExecutor(int(os.environ.get("PACK_WORKERS", "4"))) as ex:
+        for src, hits, sha, nb, left in ex.map(xz_pass, jobs, chunksize=4):
+            xz_done[src] = (hits, sha, nb, left)
+    print(f"xz pass: {len(xz_done)} files, {sum(1 for v in xz_done.values() if v[0])} scrubbed to a same-length copy",
+          flush=True)
     groups = {}
     for f in files:
         groups.setdefault((f["plan"], f["job"]), []).append(f)
@@ -350,9 +388,13 @@ def cmd_pack(inv_path: Path, out: Path, env_dir=None):
                 problems.append(f"{f['arc']}: gone since the inventory (a finished run's save, kept under keep/)")
                 continue
             if src.name.endswith(".xz"):
-                hits = xz_mentions(src)
+                hits, sha_s, nb_s, left = xz_done.get(str(src), ([], None, None, []))
+                if left:
+                    problems.append(f"{f['arc']}: still mentions {', '.join(left)} after the same-length scrub")
                 if hits:
-                    problems.append(f"{f['arc']}: mentions {', '.join(hits)} (not changed)")
+                    f = dict(f, orc_sha256=f["sha256"])
+                    payload.append((f, out / "scrubbed" / f["arc"], None, sha_s, nb_s, "same-length"))
+                    continue
                 st = src.stat()
                 same = st.st_ino == f["ino"] and st.st_size == f["bytes"]
                 payload.append((f, src, None, f["sha256"] if same else sha256(src), st.st_size, False))
@@ -367,6 +409,8 @@ def cmd_pack(inv_path: Path, out: Path, env_dir=None):
                 payload.append((f, src, raw, hashlib.sha256(raw).hexdigest(), len(raw), False))
                 continue
             data = scrub_text(text, src.suffix in (".json", ".jsonl", ".tsv", ".csv")).encode()
+            if data != raw:
+                f = dict(f, orc_sha256=hashlib.sha256(raw).hexdigest())
             payload.append((f, src, data, hashlib.sha256(data).hexdigest(), len(data), data != raw))
         prov = None
         if job is not None:
@@ -380,7 +424,9 @@ def cmd_pack(inv_path: Path, out: Path, env_dir=None):
             for f, src, data, sha, nb, scrubbed in payload:
                 o = dict(path=f["arc"], kind=f["kind"], bytes=nb, sha256=sha, mtime_utc=f["mtime_utc"])
                 if scrubbed:
-                    o["scrubbed"] = True
+                    o["scrubbed"] = scrubbed if isinstance(scrubbed, str) else "text"
+                    if f.get("orc_sha256"):
+                        o["orc_sha256"] = f["orc_sha256"]
                 outs.append(o)
             prov = dict(
                 campaign="twin round 6g on ORC (issue 557)", plan=plan, job=job, runs=runs,
@@ -446,7 +492,7 @@ def cmd_pack(inv_path: Path, out: Path, env_dir=None):
                                  orc=tilde(bpath), box="", onedrive="", zenodo="", repo=""))
             for f, src, data, sha, nb, scrubbed in part:
                 manifest.append(dict(
-                    file=f["arc"], bytes=nb, sha256=sha, plan=plan,
+                    file=f["arc"], bytes=nb, sha256=sha, orc_sha256=f.get("orc_sha256", ""), plan=plan,
                     job="" if job is None else job, kind=f["kind"], bundle=f"bundles/{name}", orc=f["path"],
                     box="", onedrive="", zenodo="", repo=""))
             if prov is not None and i == 1:
@@ -456,11 +502,13 @@ def cmd_pack(inv_path: Path, out: Path, env_dir=None):
                                      orc=tilde(out / "provenance" / f"{plan}-job-{job}.PROVENANCE.json"),
                                      box="", onedrive="", zenodo="", repo=""))
         print(f"packed {base}: {len(payload)} files in {len(parts)} bundle(s)", flush=True)
-    cols = ["file", "bytes", "sha256", "plan", "job", "kind", "bundle", "orc", "box", "onedrive", "zenodo", "repo"]
+    cols = ["file", "bytes", "sha256", "orc_sha256", "plan", "job", "kind", "bundle", "orc", "box", "onedrive",
+            "zenodo", "repo"]
     with open(out / "MANIFEST.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, cols)
         w.writeheader()
         w.writerows(manifest)
+    shutil.rmtree(out / "scrubbed", ignore_errors=True)
     (out / "problems.txt").write_text("".join(x + "\n" for x in problems))
     n_b = sum(1 for m in manifest if m["kind"] == "bundle")
     print(f"pack: {n_b} bundles, {sum(m['bytes'] for m in manifest if m['kind'] == 'bundle') / 1e9:.3f} GB; "
