@@ -179,7 +179,9 @@ design in AM").
   and robot arms, generative CAD and CALIBER as short case studies, which uses Sterling's other three
   ideas without waiting for their data.
 - **Check first:** Perspectives are "usually invited by the Editors", so confirm the invitation
-  allows one. It must not repeat the *Democratizing SDLs* resubmission or the ThinkFactory paper.
+  allows one. The AM topic's page "welcomes original research articles and reviews", so also ask
+  whether a Perspective can go in it; if not, it goes in as a regular Perspective. It must not
+  repeat the *Democratizing SDLs* resubmission or the ThinkFactory paper.
 
 ### Before submitting either
 
