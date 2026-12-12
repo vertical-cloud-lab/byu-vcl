@@ -1,0 +1,202 @@
+published,doi,url,title,crossref_citations,n_authors,topic_tags
+2026-12-07,10.20517/jmi.2026.89,https://www.oaepublish.com/articles/jmi.2026.89,From prediction to validated design: machine learning for metallic materials,0,4,
+2026-12-03,10.20517/jmi.2026.106,https://www.oaepublish.com/articles/jmi.2026.106,Autonomous electrocatalytic materials discovery,0,10,autonomous-lab
+2026-11-30,10.20517/jmi.2026.98,https://www.oaepublish.com/articles/jmi.2026.98,Temporal materials informatics for forecasting emerging high-entropy-alloy electrocatalysis directions,0,3,
+2026-11-27,10.20517/jmi.2026.64,https://www.oaepublish.com/articles/jmi.2026.64,OFD: an Open Format Data schema for mathematical models and problem-related parameterization in materials science,0,3,data-software-platform
+2026-11-25,10.20517/jmi.2026.51,https://www.oaepublish.com/articles/jmi.2026.51,Rapid design of high-strength high-conductivity copper alloys via machine learning and NSGA-II multi-objective optimization,0,10,optimization-active-learning
+2026-11-18,10.20517/jmi.2026.62,https://www.oaepublish.com/articles/jmi.2026.62,Configuration selection and matrix-aware optimization for data-efficient atomistic foundation models,0,3,llm-agent;optimization-active-learning
+2026-11-17,10.20517/jmi.2026.72,https://www.oaepublish.com/articles/jmi.2026.72,Machine-learning-assisted understanding of discontinuous precipitation behavior in Cu-Ni-Si alloy,0,6,
+2026-11-16,10.20517/jmi.2026.77,https://www.oaepublish.com/articles/jmi.2026.77,Dynamic octahedral freezing and polarization rotation in lead zirconate titanate,0,5,
+2026-11-12,10.20517/jmi.2026.67,https://www.oaepublish.com/articles/jmi.2026.67,Chemical similarity description of liquid kinetics across composition space in magnesium alloys,0,3,
+2026-10-29,10.20517/jmi.2026.50,https://www.oaepublish.com/articles/jmi.2026.50,Smart design tungsten-weighted refractory high entropy alloys (WW-RHEAs) under dynamic loading,0,8,
+2026-10-28,10.20517/jmi.2026.69,https://www.oaepublish.com/articles/jmi.2026.69,Explainable deep learning elucidates orbital–spin synergy in multi-field-responsive Pt-BiFeO<sub>3</sub> for efficient photocatalytic H<sub>2</sub> production,0,9,
+2026-10-27,10.20517/jmi.2026.52,https://www.oaepublish.com/articles/jmi.2026.52,A knowledge-distilled artificial neural network constitutive model for finite element simulation of hot-deformed β-C titanium alloy,0,12,
+2026-10-27,10.20517/jmi.2026.70,https://www.oaepublish.com/articles/jmi.2026.70,Computational screening of reconfigurable van der Waals ferroelectric semiconductor heterojunctions for all-in-one optoelectronic devices,0,6,
+2026-10-27,10.20517/jmi.2026.71,https://www.oaepublish.com/articles/jmi.2026.71,Data-efficient adaptation of DPA-4 force fields to DFT+U energetics: a case study in NiO,0,3,
+2026-09-30,10.20517/jmi.2026.54,https://www.oaepublish.com/articles/jmi.2026.54,Integrating physical metallurgy principles and machine learning for predicting continuous cooling phase transformations in steel,0,6,
+2026-09-29,10.20517/jmi.2026.21,https://www.oaepublish.com/articles/jmi.2026.21,Multi-activity derivative automated labeling and margin-sampling active learning for efficient determination of phase boundaries,0,9,optimization-active-learning
+2026-09-29,10.20517/jmi.2026.63,https://www.oaepublish.com/articles/jmi.2026.63,Reaction-anchored generative informatics for million-scale CO<sub>2</sub> catalyst screening via multi-adsorbate constraints,0,8,inverse-design
+2026-09-16,10.20517/jmi.2026.44,https://www.oaepublish.com/articles/jmi.2026.44,Prediction of electron localization functions from superposed atomic densities for accelerated superhydride discovery,0,3,
+2026-09-08,10.20517/jmi.2026.16,https://www.oaepublish.com/articles/jmi.2026.16,Physics-informed machine learning framework integrating solid solution strengthening theory for accelerated hardness prediction in high-entropy alloys,0,8,
+2026-08-27,10.20517/jmi.2026.26,https://www.oaepublish.com/articles/jmi.2026.26,A federated learning–driven data fusion strategy for the hardenability prediction of gear steel,0,10,
+2026-08-27,10.20517/jmi.2026.31,https://www.oaepublish.com/articles/jmi.2026.31,Data-driven design of high-abundance rare earth permanent magnets for low-carbon and resource-efficient production,0,9,
+2026-08-27,10.20517/jmi.2026.36,https://www.oaepublish.com/articles/jmi.2026.36,Commentary on ten selected 2025 papers in AI for Materials Science,0,1,review-like
+2026-08-12,10.20517/jmi.2026.66,https://www.oaepublish.com/articles/jmi.2026.66,Correction: Machine learning and shap-based prediction of multifactor thermal-oxidative aging behavior in glass fiber reinforced polyamide6,0,5,
+2026-07-31,10.20517/jmi.2026.38,https://www.oaepublish.com/articles/jmi.2026.38,"LLM-driven materials knowledge extraction: multimodal parsing, ontology, and agentic systems",1,5,llm-agent;data-software-platform
+2026-07-29,10.20517/jmi.2026.20,https://www.oaepublish.com/articles/jmi.2026.20,Machine-learning-enabled composition–process co-design of heat-resistant cast aluminum alloys with superior elevated-temperature strength,1,7,
+2026-07-28,10.20517/jmi.2026.18,https://www.oaepublish.com/articles/jmi.2026.18,PhyMLP: an automated strategy for machine-learning potential construction via data fusion and adaptive point-sampling,1,7,
+2026-06-25,10.20517/jmi.2026.02,https://www.oaepublish.com/articles/jmi.2026.02,Intelligent visualization-driven materials design via two-dimensional symbolic feature generation,0,8,
+2026-06-25,10.20517/jmi.2026.06,https://www.oaepublish.com/articles/jmi.2026.06,Transfer learning-based prediction of high-temperature fatigue life in Fe-based structural alloys with limited data,1,11,
+2026-06-25,10.20517/jmi.2026.14,https://www.oaepublish.com/articles/jmi.2026.14,Deciphering the strength-ductility trade-off in (CuNiMn)-X alloys via interpretable machine learning,0,10,
+2026-05-28,10.20517/jmi.2026.05,https://www.oaepublish.com/articles/jmi.2026.05,Phase Lab: a cloud-native CALPHAD-to-data platform for accelerated alloy design and AI/ICME/MGE workflows,4,8,data-software-platform
+2026-05-26,10.20517/jmi.2026.07,https://www.oaepublish.com/articles/jmi.2026.07,A survey of agentic materials science and engineering: where are we and where are we going?,0,9,llm-agent;review-like
+2026-05-22,10.20517/jmi.2025.99,https://www.oaepublish.com/articles/jmi.2025.99,Computational strategies for the design of high-strength and high-thermal-conductivity casting Mg/Al alloys,1,9,
+2026-05-19,10.20517/jmi.2025.100,https://www.oaepublish.com/articles/jmi.2025.100,Machine learning-enabled design and lifetime prediction of solid oxide fuel cells,3,12,
+2026-05-18,10.20517/jmi.2025.95,https://www.oaepublish.com/articles/jmi.2025.95,Simulation-augmented learning for ballistic performance prediction of ultra-high-strength steel,0,7,
+2026-04-29,10.20517/jmi.2025.76,https://www.oaepublish.com/articles/jmi.2025.76,Machine learning-driven morphology identification and classification of high-throughput functional oxide films,1,8,
+2026-04-28,10.20517/jmi.2025.89,https://www.oaepublish.com/articles/jmi.2025.89,ABC<sub>2</sub>-type short-wave infrared photodetector materials discovered via high-throughput screening and machine learning,0,12,
+2026-04-22,10.20517/jmi.2025.80,https://www.oaepublish.com/articles/jmi.2025.80,A hybrid deep learning model for robust and data-efficient lithium-ion battery remaining useful life prediction,1,7,
+2026-04-17,10.20517/jmi.2025.97,https://www.oaepublish.com/articles/jmi.2025.97,Accelerated discovery of potential heat-resistant Al<sub>8</sub>Cu<sub>4</sub>X phases via high-throughput first-principles calculations,0,11,
+2026-04-15,10.20517/jmi.2025.92,https://www.oaepublish.com/articles/jmi.2025.92,Decoding donor/acceptor hierarchy in DAD triads via fragment-centric machine learning,0,7,
+2026-04-15,10.20517/jmi.2025.81,https://www.oaepublish.com/articles/jmi.2025.81,Machine learning and shap-based prediction of multifactor thermal-oxidative aging behavior in glass fiber reinforced polyamide6,1,5,
+2026-04-14,10.20517/jmi.2025.96,https://www.oaepublish.com/articles/jmi.2025.96,Machine learning-assisted design of carbon nanotube-based single-atom catalysts for hydrogen evolution reaction,3,6,
+2026-04-13,10.20517/jmi.2025.82,https://www.oaepublish.com/articles/jmi.2025.82,"Cluster-model-embedded first-principles study of thermodynamic stability and elastic properties in (Zr, Ti)C<sub>x</sub> carbides",0,6,
+2026-04-13,10.20517/jmi.2025.79,https://www.oaepublish.com/articles/jmi.2025.79,Machine learning-assisted high-entropy alloy discovery: a perspective,0,4,review-like
+2026-04-10,10.20517/jmi.2025.73,https://www.oaepublish.com/articles/jmi.2025.73,Application of deep learning for predicting carbon segregation in large-diameter continuously cast steel billets,0,7,
+2026-04-07,10.20517/jmi.2025.88,https://www.oaepublish.com/articles/jmi.2025.88,Knowledge-enabled data-driven smart design of ultra-strong ductile near-α titanium alloys under extreme conditions,1,11,
+2026-03-31,10.20517/jmi.2025.78,https://www.oaepublish.com/articles/jmi.2025.78,Computer vision for efficient object detection and segmentation in molecular image analysis,2,5,
+2026-03-30,10.20517/jmi.2025.75,https://www.oaepublish.com/articles/jmi.2025.75,Enhanced multi-tuple extraction for materials: integrating pointer networks and augmented attention,1,9,
+2026-03-30,10.20517/jmi.2025.85,https://www.oaepublish.com/articles/jmi.2025.85,"Multi-fidelity learning in materials informatics: methodologies, applications, and outlook",2,4,optimization-active-learning;review-like
+2026-03-24,10.20517/jmi.2025.77,https://www.oaepublish.com/articles/jmi.2025.77,Quantification and rating of casting blowhole defects using an instance segmentation algorithm,0,4,
+2026-03-05,10.20517/jmi.2025.74,https://www.oaepublish.com/articles/jmi.2025.74,Physically synthesized data for deep learning-based visual scratch inspection of aerospace alloys with complex geometries,1,6,
+2026-03-03,10.20517/jmi.2025.72,https://www.oaepublish.com/articles/jmi.2025.72,Advancing carbon dots research with machine learning: a comprehensive review,10,8,review-like
+2026-02-02,10.20517/jmi.2025.71,https://www.oaepublish.com/articles/jmi.2025.71,A data-driven comparative study of thermomechanical properties in rare-earth zirconate and tantalate oxides for thermal barrier coatings,5,10,
+2026-01-30,10.20517/jmi.2025.87,https://www.oaepublish.com/articles/jmi.2025.87,Agentic material science,5,3,llm-agent
+2026-01-28,10.20517/jmi.2025.69,https://www.oaepublish.com/articles/jmi.2025.69,Accelerating materials discovery via AI-Agent integration of large language models and simulation tools,3,6,llm-agent
+2026-01-27,10.20517/jmi.2025.63,https://www.oaepublish.com/articles/jmi.2025.63,Multi-objective optimization of fiber laser welding parameters for 316L stainless steel,0,5,optimization-active-learning
+2026-01-27,10.20517/jmi.2025.67,https://www.oaepublish.com/articles/jmi.2025.67,Machine learning-accelerated transition state prediction for strain-engineered high-entropy alloy catalysts,3,5,
+2026-01-23,10.20517/jmi.2025.59,https://www.oaepublish.com/articles/jmi.2025.59,Exploring the Pareto front of strength-conductivity trade-off: interpretable machine learning for property prediction and composition design in high-strength high-conductivity Cu alloys,1,8,optimization-active-learning
+2026-01-15,10.20517/jmi.2025.52,https://www.oaepublish.com/articles/jmi.2025.52,Machine learning-driven new paradigm for Co-based superalloys,7,7,
+2026-01-14,10.20517/jmi.2025.70,https://www.oaepublish.com/articles/jmi.2025.70,Uncertainty estimation affects predictor selection and its calibration improves materials optimization,0,8,optimization-active-learning
+2026-01-13,10.20517/jmi.2025.42,https://www.oaepublish.com/articles/jmi.2025.42,Advances in graph neural networks for alloy design and properties predictions: a review,7,8,review-like
+2026-01-13,10.20517/jmi.2025.47,https://www.oaepublish.com/articles/jmi.2025.47,Multiscale simulations of Ge–Sb–Se–Te phase-change alloys for photonic memory applications,2,6,
+2026-01-12,10.20517/jmi.2025.41,https://www.oaepublish.com/articles/jmi.2025.41,The synergy of geometric tolerance factor and machine learning in discovering stable materials,0,2,
+2025-12-26,10.20517/jmi.2025.62,https://www.oaepublish.com/articles/jmi.2025.62,Ultralow thermal conductivity via weak interactions in PbSe/PbTe monolayer heterostructure for thermoelectric design,2,3,
+2025-11-25,10.20517/jmi.2025.48,https://www.oaepublish.com/articles/jmi.2025.48,Deep learning-enhanced cellular automaton framework for modeling static recrystallization behavior,0,9,
+2025-11-20,10.20517/jmi.2025.65,https://www.oaepublish.com/articles/jmi.2025.65,Exploring materials data through collaboration: 2024 KRICT ChemDX Hackathon,1,22,data-software-platform
+2025-11-14,10.20517/jmi.2025.61,https://www.oaepublish.com/articles/jmi.2025.61,RF-NSGA-II framework for inverse design of high-performance Mg-Gd-based magnesium alloys,3,8,inverse-design
+2025-11-10,10.20517/jmi.2025.36,https://www.oaepublish.com/articles/jmi.2025.36,Stacked machine learning for accurate and interpretable prediction of MXenes’ work function,4,7,
+2025-11-05,10.20517/jmi.2025.45,https://www.oaepublish.com/articles/jmi.2025.45,MatSci-ML Studio: an interactive workflow toolkit for automated machine learning in materials science,5,8,data-software-platform
+2025-11-04,10.20517/jmi.2025.44,https://www.oaepublish.com/articles/jmi.2025.44,Unlocking the future of materials science: key insights from the DCTMD workshop,2,10,data-software-platform;review-like
+2025-09-26,10.20517/jmi.2025.60,https://www.oaepublish.com/articles/jmi.2025.60,Atomistic underpinnings for dislocation emission behaviors at the crack tips in FCC metals in light of thermo-kinetic synergy,4,7,
+2025-09-04,10.20517/jmi.2025.56,https://www.oaepublish.com/articles/jmi.2025.56,FIND: a forward–inverse navigation and discovery platform for hydrogen storage alloys powered by data-driven machine learning,14,11,data-software-platform
+2025-07-25,10.20517/jmi.2025.26,https://www.oaepublish.com/articles/jmi.2025.26,Machine learning-driven design and optimization of electronic packaging: applications and future developments,14,5,optimization-active-learning
+2025-07-24,10.20517/jmi.2025.38,https://www.oaepublish.com/articles/jmi.2025.38,Heterogeneous catalyst design by generative models,0,4,inverse-design
+2025-07-23,10.20517/jmi.2025.22,https://www.oaepublish.com/articles/jmi.2025.22,Data-driven OLED candidate design: a generative model from independent-property domains to the comprehensive performance enhancement,8,9,inverse-design
+2025-07-22,10.20517/jmi.2025.21,https://www.oaepublish.com/articles/jmi.2025.21,Application of self-supervised learning in steel surface defect detection,13,4,
+2025-07-17,10.20517/jmi.2025.17,https://www.oaepublish.com/articles/jmi.2025.17,A critical review of machine learning interatomic potentials and Hamiltonian,19,4,review-like
+2025-06-25,10.20517/jmi.2025.23,https://www.oaepublish.com/articles/jmi.2025.23,Accelerating phase-field simulation of coupled microstructural evolution using autoencoder-based recurrent neural networks,4,2,
+2025-06-24,10.20517/jmi.2025.20,https://www.oaepublish.com/articles/jmi.2025.20,DSMR: an AI framework for exploring combinations of data and algorithm to overcome efficiency-accuracy trade-off,2,7,
+2025-06-24,10.20517/jmi.2025.18,https://www.oaepublish.com/articles/jmi.2025.18,Machine learning for predictive design and optimization of high-performance thermoelectric materials: a review,15,7,optimization-active-learning;review-like
+2025-06-19,10.20517/jmi.2025.10,https://www.oaepublish.com/articles/jmi.2025.10,Farthest point sampling in property designated chemical feature space as an effective strategy for enhancing the machine learning model performance for small scale chemical dataset,8,4,data-software-platform
+2025-06-18,10.20517/jmi.2025.05,https://www.oaepublish.com/articles/jmi.2025.05,Effects of nonlinearity and inter-feature coupling in machine learning studies of Nb alloys with center-environment features,11,5,
+2025-05-29,10.20517/jmi.2025.14,https://www.oaepublish.com/articles/jmi.2025.14,Exploring generic fractions of multi-origin asphalts and revisiting the linkage to their bulk properties via machine learning,2,7,
+2025-05-28,10.20517/jmi.2025.13,https://www.oaepublish.com/articles/jmi.2025.13,Machine learning-enabled optoelectronic material discovery: a comprehensive review,29,7,review-like
+2025-05-21,10.20517/jmi.2025.09,https://www.oaepublish.com/articles/jmi.2025.09,Active learning-based generative design of halogen-free flame-retardant polymeric composites,7,6,optimization-active-learning;inverse-design
+2025-05-19,10.20517/jmi.2025.06,https://www.oaepublish.com/articles/jmi.2025.06,Neuroevolution potential for thermal transport in silicon carbide,4,7,
+2025-04-27,10.20517/jmi.2025.08,https://www.oaepublish.com/articles/jmi.2025.08,Hot deformation behavior investigation of heat-resistant aluminum matrix composite based on Arrhenius model and machine learning,11,4,
+2025-04-21,10.20517/jmi.2025.02,https://www.oaepublish.com/articles/jmi.2025.02,Phase-field-informed machine learning on creep behavior of Ni-based single-crystal superalloys,6,8,
+2025-04-16,10.20517/jmi.2024.104,https://www.oaepublish.com/articles/jmi.2024.104,Effect of material properties on the thermal responses of the carbonization and pyrolysis layers of polymer matrix composites for charring-ablators,4,6,
+2025-04-15,10.20517/jmi.2024.102,https://www.oaepublish.com/articles/jmi.2024.102,"Accelerated discovery of high-performance small-molecule hole transport materials via molecular splicing, high-throughput screening, and machine learning",11,13,
+2025-03-28,10.20517/jmi.2024.90,https://www.oaepublish.com/articles/jmi.2024.90,Uncertainty aware design space modeling for sample efficiency in material design of bainitic steels,4,6,
+2025-03-28,10.20517/jmi.2024.103,https://www.oaepublish.com/articles/jmi.2024.103,Symbolic regression accelerates the discovery of quantitative relationships in rubber material aging,8,7,
+2025-03-26,10.20517/jmi.2024.105,https://www.oaepublish.com/articles/jmi.2024.105,FT 2 DP: large atomic model fine-tuned machine learning potential for accelerating atomistic simulation of iron-based Fischer-Tropsch synthesis,5,6,
+2025-03-24,10.20517/jmi.2024.108,https://www.oaepublish.com/articles/jmi.2024.108,Multi-objective optimization in machine learning assisted materials design and discovery,35,6,optimization-active-learning
+2025-03-22,10.20517/jmi.2024.106,https://www.oaepublish.com/articles/jmi.2024.106,How AI guided the development of green hydrogen production: in the case of solid oxide electrolysis cell?,6,5,
+2025-03-21,10.20517/jmi.2024.97,https://www.oaepublish.com/articles/jmi.2024.97,Design of high energy storage ferroelectric materials by phase-field simulations,14,4,
+2025-03-19,10.20517/jmi.2024.96,https://www.oaepublish.com/articles/jmi.2024.96,Deep learning for enhanced porosity detection in AZ91 magnesium alloys using windowed perception and aggregated sensing,1,5,
+2025-03-13,10.20517/jmi.2024.89,https://www.oaepublish.com/articles/jmi.2024.89,Prediction of thermal conductivity in multi-component magnesium alloys based on machine learning and multiscale computation,13,7,
+2025-03-11,10.20517/jmi.2024.87,https://www.oaepublish.com/articles/jmi.2024.87,High-throughput screening of phosphide compounds for potassium-ion conductive cathode application,10,4,
+2025-03-08,10.20517/jmi.2024.85,https://www.oaepublish.com/articles/jmi.2024.85,Industrial big data analysis strategy based on automatic data classification and interpretable knowledge graph,4,5,
+2025-03-03,10.20517/jmi.2024.41,https://www.oaepublish.com/articles/jmi.2024.41,Unveiling defect physics in gapped metals: a theoretical investigation into defect formation and electronic structure interplay,4,3,
+2025-02-27,10.20517/jmi.2024.79,https://www.oaepublish.com/articles/jmi.2024.79,Cosolvent-involved hybrid solvation models for aqueous Zn-ion electrolytes: a case study of ethylene glycol-H2O-ZnSO4 system,3,3,
+2025-02-27,10.20517/jmi.2024.91,https://www.oaepublish.com/articles/jmi.2024.91,Integrating sequence and chemical insights: a co-modeling AI prediction framework for peptides,2,6,review-like
+2025-02-27,10.20517/jmi.2024.84,https://www.oaepublish.com/articles/jmi.2024.84,Advancements in the estimation of the state of charge of lithium-ion battery: a comprehensive review of traditional and deep learning approaches,27,5,review-like
+2025-02-26,10.20517/jmi.2024.77,https://www.oaepublish.com/articles/jmi.2024.77,Machine-learning prediction of facet-dependent CO coverage on Cu electrocatalysts,7,6,
+2025-02-26,10.20517/jmi.2024.67,https://www.oaepublish.com/articles/jmi.2024.67,Interpretable physics-informed machine learning approaches to accelerate electrocatalyst development,22,6,
+2025-02-22,10.20517/jmi.2024.92,https://www.oaepublish.com/articles/jmi.2024.92,A property-oriented self-decision design strategy of low-alloyed rare earth-free magnesium alloys with a good strength-ductility synergy based on machine learning,10,8,
+2025-02-20,10.20517/jmi.2024.86,https://www.oaepublish.com/articles/jmi.2024.86,PINK: physical-informed machine learning for lattice thermal conductivity,12,8,
+2025-02-13,10.20517/jmi.2024.68,https://www.oaepublish.com/articles/jmi.2024.68,"Towards mechanical performance paradox and behind thermo-kinetic origins of aluminum alloys with additional solutes (X = Mg, Cu and Si) from atomistic simulations",12,8,
+2025-02-13,10.20517/jmi.2024.49,https://www.oaepublish.com/articles/jmi.2024.49,Design of Fe 2 Mo@γ-GDY triatomic catalyst for electrocatalytic urea synthesis of N 2 and CO: a theoretical study,4,3,
+2025-02-12,10.20517/jmi.2024.78,https://www.oaepublish.com/articles/jmi.2024.78,AI in single-atom catalysts: a review of design and applications,33,6,review-like
+2025-02-10,10.20517/jmi.2024.76,https://www.oaepublish.com/articles/jmi.2024.76,An optimized strategy for density prediction of intermetallics across varied crystal structures via graph neural network,2,14,
+2025-02-08,10.20517/jmi.2024.71,https://www.oaepublish.com/articles/jmi.2024.71,Improved hardness prediction for reduced-activation high-entropy alloys by incorporating symbolic regression and domain adaptation on small datasets,8,4,data-software-platform
+2025-02-08,10.20517/jmi.2024.75,https://www.oaepublish.com/articles/jmi.2024.75,Interpretable model of dielectric constant for rational design of microwave dielectric materials: a machine learning study,12,7,
+2025-01-16,10.20517/jmi.2024.69,https://www.oaepublish.com/articles/jmi.2024.69,AI-driven design of fluorine-free polymers for sustainable and high-performance anion exchange membranes,9,8,
+2025-01-16,10.20517/jmi.2024.61,https://www.oaepublish.com/articles/jmi.2024.61,A new simple and efficient molecular descriptor for the fast and accurate prediction of log P,5,7,
+2025-01-13,10.20517/jmi.2024.74,https://www.oaepublish.com/articles/jmi.2024.74,Superior single-atom and single-cluster catalysts towards electrocatalytic nitrogen reduction reactions: a theoretical perspective,25,4,review-like
+2025-01-08,10.20517/jmi.2024.70,https://www.oaepublish.com/articles/jmi.2024.70,Predicting stacking fault energy in austenitic stainless steels via physical metallurgy-based machine learning approaches,9,4,
+2025-01-04,10.20517/jmi.2024.59,https://www.oaepublish.com/articles/jmi.2024.59,Discovering polyimides and their composites with targeted mechanical properties through explainable machine learning,7,4,
+2024-12-31,10.20517/jmi.2024.48,https://www.oaepublish.com/articles/jmi.2024.48,Transformative strategies in photocatalyst design: merging computational methods and deep learning,35,7,
+2024-12-31,10.20517/jmi.2024.64,https://www.oaepublish.com/articles/jmi.2024.64,Large language models enabled intelligent microstructure optimization and defects classification of welded titanium alloys,13,10,llm-agent;optimization-active-learning
+2024-12-31,10.20517/jmi.2024.72,https://www.oaepublish.com/articles/jmi.2024.72,Machine learning enhanced characterization and optimization of photonic cured MAPbI3 for efficient perovskite solar cells,1,5,optimization-active-learning
+2024-12-28,10.20517/jmi.2024.65,https://www.oaepublish.com/articles/jmi.2024.65,N-heterocyclic carbene coordinated single atom catalysts on C2N for enhanced nitrogen reduction,5,7,
+2024-12-27,10.20517/jmi.2024.46,https://www.oaepublish.com/articles/jmi.2024.46,Efficient prediction of potential energy surface and physical properties with Kolmogorov-Arnold Networks,9,4,
+2024-12-26,10.20517/jmi.2024.57,https://www.oaepublish.com/articles/jmi.2024.57,Identifying determinants of γ’ phase coarsening behavior in Co/CoNi-based superalloys with explainable artificial intelligence (XAI),5,7,
+2024-12-26,10.20517/jmi.2024.45,https://www.oaepublish.com/articles/jmi.2024.45,Exploring phase transitions in CdSe: a machine learning and swarm intelligence approach,2,3,
+2024-12-17,10.20517/jmi.2024.39,https://www.oaepublish.com/articles/jmi.2024.39,Prediction of temperature-dependent yield strength of refractory high entropy alloy based on stacking integrated framework,8,4,
+2024-11-30,10.20517/jmi.2024.28,https://www.oaepublish.com/articles/jmi.2024.28,Knowledge assisted machine learning to clarify pore influence on fatigue life of forging/additive hybrid manufactured Ti-17 alloy,9,12,additive-manufacturing
+2024-11-30,10.20517/jmi.2024.43,https://www.oaepublish.com/articles/jmi.2024.43,A survey of energies from pure metals to multi-principal element alloys,3,3,review-like
+2024-11-30,10.20517/jmi.2024.44,https://www.oaepublish.com/articles/jmi.2024.44,An integrated design of novel RAFM steels with targeted microstructures and tensile properties using machine learning and CALPHAD,7,5,
+2024-11-20,10.20517/jmi.2024.33,https://www.oaepublish.com/articles/jmi.2024.33,Simple formula learned via machine learning for creep rupture life prediction of high-temperature titanium alloys,9,7,
+2024-11-19,10.20517/jmi.2024.34,https://www.oaepublish.com/articles/jmi.2024.34,Multi-model integration accelerates Al-Zn-Mg-Cu alloy screening,7,6,
+2024-11-16,10.20517/jmi.2024.31,https://www.oaepublish.com/articles/jmi.2024.31,Fast parameter optimization for high-fidelity crystal plasticity simulation using active learning,5,8,optimization-active-learning
+2024-11-14,10.20517/jmi.2024.27,https://www.oaepublish.com/articles/jmi.2024.27,Phthalonitrile melting point prediction enabled by multi-fidelity learning,7,9,optimization-active-learning
+2024-11-07,10.20517/jmi.2024.24,https://www.oaepublish.com/articles/jmi.2024.24,CGWGAN: crystal generative framework based on Wyckoff generative adversarial network,9,5,inverse-design
+2024-11-05,10.20517/jmi.2024.21,https://www.oaepublish.com/articles/jmi.2024.21,Machine learning driven design of high-performance Al alloys,20,6,
+2024-10-31,10.20517/jmi.2024.36,https://www.oaepublish.com/articles/jmi.2024.36,Automated production of batched unclonable micro-patterns anti-counterfeiting labels with strong robustness and rapid recognition speed,2,6,
+2024-10-28,10.20517/jmi.2024.22,https://www.oaepublish.com/articles/jmi.2024.22,Machine learning descriptors for crystal materials: applications in Ni-rich layered cathode and lithium anode materials for high-energy-density lithium batteries,20,6,
+2024-10-24,10.20517/jmi.2024.29,https://www.oaepublish.com/articles/jmi.2024.29,"Machine learning-assisted prediction, screen, and interpretation of porous carbon materials for high-performance supercapacitors",19,5,
+2024-09-30,10.20517/jmi.2024.18,https://www.oaepublish.com/articles/jmi.2024.18,Machine learning assisted crystal structure prediction made simple,20,5,
+2024-09-27,10.20517/jmi.2024.15,https://www.oaepublish.com/articles/jmi.2024.15,Applications of machine learning method in high-performance materials design: a review,32,7,review-like
+2024-09-26,10.20517/jmi.2024.20,https://www.oaepublish.com/articles/jmi.2024.20,Data-driven exploration and first-principles analysis of perovskite material,11,3,
+2024-08-27,10.20517/jmi.2024.17,https://www.oaepublish.com/articles/jmi.2024.17,Borides as promising M2AX phase materials with high elastic modulus using machine learning and optimization,6,3,optimization-active-learning
+2024-08-19,10.20517/jmi.2024.11,https://www.oaepublish.com/articles/jmi.2024.11,A new framework for predicting tensile stress of natural rubber based on data augmentation and molecular dynamics simulation data,6,7,
+2024-08-12,10.20517/jmi.2024.14,https://www.oaepublish.com/articles/jmi.2024.14,A deep neural network potential model for transition metal diborides,3,4,
+2024-06-27,10.20517/jmi.2024.09,https://www.oaepublish.com/articles/jmi.2024.09,Lithium-ion battery health prognosis via electrochemical impedance spectroscopy using CNN-BiLSTM model,16,6,
+2024-06-17,10.20517/jmi.2024.13,https://www.oaepublish.com/articles/jmi.2024.13,Thermal stability prediction of copolymerized polyimides via an interpretable transfer learning model,10,10,
+2024-05-28,10.20517/jmi.2024.10,https://www.oaepublish.com/articles/jmi.2024.10,Data-driven strategy for bandgap database construction of perovskites and the potential segregation study,11,9,data-software-platform
+2024-05-27,10.20517/jmi.2023.42,https://www.oaepublish.com/articles/jmi.2023.42,Theoretical design of dendrite-free zinc anode through intrinsic descriptors from symbolic regression,9,5,
+2024-05-22,10.20517/jmi.2023.37,https://www.oaepublish.com/articles/jmi.2023.37,Searching new cocrystal structures of CL-20 and HMX via evolutionary algorithm and machine learning potential,6,9,
+2024-03-30,10.20517/jmi.2023.41,https://www.oaepublish.com/articles/jmi.2023.41,Local environment interaction-based machine learning framework for predicting molecular adsorption energy,8,7,
+2024-03-27,10.20517/jmi.2023.40,https://www.oaepublish.com/articles/jmi.2023.40,Clustering molecular energy landscapes by adaptive network embedding,1,2,
+2024-03-02,10.20517/jmi.2023.33,https://www.oaepublish.com/articles/jmi.2023.33,Crystal structure prediction using neural network potential and age-fitness Pareto genetic algorithm,8,4,optimization-active-learning
+2024-01-03,10.20517/jmi.2023.34,https://www.oaepublish.com/articles/jmi.2023.34,High hydrogen evolution activities of dual-metal atoms incorporated N-doped graphenes achieved by coordination regulation,11,4,
+2023-12-21,10.20517/jmi.2023.35,https://www.oaepublish.com/articles/jmi.2023.35,Computational design of spatially confined triatomic catalysts for nitrogen reduction reaction,14,10,
+2023-11-21,10.20517/jmi.2023.29,https://www.oaepublish.com/articles/jmi.2023.29,Investigation of dual atom doped single-layer MoS2 for electrochemical reduction of carbon dioxide by first-principle calculations and machine-learning,19,5,
+2023-11-03,10.20517/jmi.2023.32,https://www.oaepublish.com/articles/jmi.2023.32,Regulating the electrocatalytic performance for nitrogen reduction reaction by tuning the N contents in Fe3@NxC20-x (x = 0~4): a DFT exploration,40,2,
+2023-11-02,10.20517/jmi.2023.31,https://www.oaepublish.com/articles/jmi.2023.31,Physics infused machine learning force fields for 2D materials monolayers,11,3,
+2023-10-18,10.20517/jmi.2023.24,https://www.oaepublish.com/articles/jmi.2023.24,Recent advances in the interface structure prediction for heteromaterial systems,13,2,
+2023-10-12,10.20517/jmi.2023.17,https://www.oaepublish.com/articles/jmi.2023.17,Understanding oxidation resistance of Pt-based alloys through computations of Ellingham diagrams with experimental verifications,11,13,
+2023-09-06,10.20517/jmi.2023.25,https://www.oaepublish.com/articles/jmi.2023.25,Machine learning for prediction of CO2/N2/H2O selective adsorption and separation in metal-zeolites,15,6,
+2023-08-31,10.20517/jmi.2023.23,https://www.oaepublish.com/articles/jmi.2023.23,Recent advances and applications of machine learning in electrocatalysis,33,5,
+2023-08-21,10.20517/jmi.2023.19,https://www.oaepublish.com/articles/jmi.2023.19,"Effects of solutes on thermodynamic properties of (TMZrU)C (TM = Ta, Y) medium-entropy carbides: a first-principles study",8,11,
+2023-07-13,10.20517/jmi.2023.18,https://www.oaepublish.com/articles/jmi.2023.18,Virtual sample generation in machine learning assisted materials design and discovery,17,4,
+2023-07-11,10.20517/jmi.2023.08,https://www.oaepublish.com/articles/jmi.2023.08,Assessment of phase equilibria and thermodynamic properties in the Fe-RE (RE = rare earth metals) binary systems,14,7,
+2023-07-06,10.20517/jmi.2023.12,https://www.oaepublish.com/articles/jmi.2023.12,Composition- and temperature-dependence of β to ω phase transformation in Ti-Nb alloys,8,3,
+2023,10.20517/jmi.2022.28,https://www.oaepublish.com/articles/jmi.2022.28,Data-driven prediction of the glass-forming ability of modeled alloys by supervised machine learning,14,1,
+2023,10.20517/jmi.2023.01,https://www.oaepublish.com/articles/jmi.2023.01,Synergizing ontologies and graph databases for highly flexible materials-to-device workflow representations,3,0,data-software-platform
+2023,10.20517/jmi.2022.41,https://www.oaepublish.com/articles/jmi.2022.41,A review on high-throughput development of high-entropy alloys by combinatorial methods,77,2,review-like
+2023,10.20517/jmi.2022.37,https://www.oaepublish.com/articles/jmi.2022.37,Thermodynamic modeling of the Fe-Sn system including an experimental re-assessment of the liquid miscibility gap,30,4,
+2023,10.20517/jmi.2023.03,https://www.oaepublish.com/articles/jmi.2023.03,Development of an accurate “composition-process-properties” dataset for SLMed Al-Si-(Mg) alloys and its application in alloy design,20,5,additive-manufacturing;data-software-platform
+2023,10.20517/jmi.2022.38,https://www.oaepublish.com/articles/jmi.2022.38,Linking processing parameters with melt pool properties of multiple nickel-based superalloys via high-dimensional Gaussian process regression,4,3,
+2023,10.20517/jmi.2022.39,https://www.oaepublish.com/articles/jmi.2022.39,Neural network to predict 23Na NMR spectra of Nan clusters,7,5,
+2023,10.20517/jmi.2022.43,https://www.oaepublish.com/articles/jmi.2022.43,Machine learning based optimization method for vacuum carburizing process and its application,7,3,optimization-active-learning
+2023,10.20517/jmi.2023.06,https://www.oaepublish.com/articles/jmi.2023.06,Data-driven design of eutectic high entropy alloys,22,2,
+2023,10.20517/jmi.2023.02,https://www.oaepublish.com/articles/jmi.2023.02,Mapping pareto fronts for efficient multi-objective materials discovery,26,4,optimization-active-learning
+2023,10.20517/jmi.2023.10,https://www.oaepublish.com/articles/jmi.2023.10,Graph neural networks for molecular and materials representation,60,7,
+2023,10.20517/jmi.2023.09,https://www.oaepublish.com/articles/jmi.2023.09,Machine learning accelerated discovery of high transmittance in (K0.5Na0.5)NbO3-based ceramics,19,9,
+2023,10.20517/jmi.2023.27,https://www.oaepublish.com/articles/jmi.2023.27,Characterizing the wetting behavior of 2D materials: a review,16,2,review-like
+2022,10.20517/jmi.2021.11,https://www.oaepublish.com/articles/jmi.2021.11,Big data-assisted digital twins for the smart design and manufacturing of advanced materials: from atoms to products,20,15,
+2022,10.20517/jmi.2021.12,https://www.oaepublish.com/articles/jmi.2021.12,A critical review of the machine learning guided design of metallic glasses for superior glass-forming ability,10,3,review-like
+2022,10.20517/jmi.2022.03,https://www.oaepublish.com/articles/jmi.2022.03,Accelerated development of hard high-entropy alloys with data-driven high-throughput experiments,16,4,
+2022,10.20517/jmi.2022.04,https://www.oaepublish.com/articles/jmi.2022.04,Domain knowledge-guided interpretive machine learning: formula discovery for the oxidation behavior of ferritic-martensitic steels in supercritical water,46,5,
+2022,10.20517/jmi.2022.05,https://www.oaepublish.com/articles/jmi.2022.05,Structure-property modeling scheme based on optimized microstructural information by two-point statistics and principal component analysis,23,8,
+2022,10.20517/jmi.2022.08,https://www.oaepublish.com/articles/jmi.2022.08,"Giant rashba splitting of confined Te chains in nanotubes: the size-, chirality-, and type- effects of nanotubes",1,4,
+2022,10.20517/jmi.2022.07,https://www.oaepublish.com/articles/jmi.2022.07,Recent progress in the data-driven discovery of novel photovoltaic materials,41,4,
+2022,10.20517/jmi.2022.06,https://www.oaepublish.com/articles/jmi.2022.06,Estimating the performance of a material in its service space via Bayesian active learning: a case study of the damping capacity of Mg alloys,14,8,optimization-active-learning
+2022,10.20517/jmi.2022.12,https://www.oaepublish.com/articles/jmi.2022.12,High-cycle fatigue S-N curve prediction of steels based on a transfer learning-guided convolutional neural network,7,4,
+2022,10.20517/jmi.2022.13,https://www.oaepublish.com/articles/jmi.2022.13,Accurate experimental band gap predictions with multifidelity correction learning,13,3,
+2022,10.20517/jmi.2022.15,https://www.oaepublish.com/articles/jmi.2022.15,A thermodynamic database of the Ni-Mo-Re system,6,4,data-software-platform
+2022,10.20517/jmi.2022.10,https://www.oaepublish.com/articles/jmi.2022.10,CuB monolayer: a novel 2D anti-van’t Hoff/Le Bel nanostructure with planar hyper-coordinate boron/copper and superconductivity,11,6,
+2022,10.20517/jmi.2022.19,https://www.oaepublish.com/articles/jmi.2022.19,Additive manufacturing as a tool for high-throughput experimentation,13,1,additive-manufacturing
+2022,10.20517/jmi.2022.21,https://www.oaepublish.com/articles/jmi.2022.21,A mini review of machine learning in inorganic phosphors,10,4,review-like
+2022,10.20517/jmi.2022.22,https://www.oaepublish.com/articles/jmi.2022.22,Machine learning-accelerated first-principles predictions of the stability and mechanical properties of L12-strengthened cobalt-based superalloys,22,8,
+2022,10.20517/jmi.2022.18,https://www.oaepublish.com/articles/jmi.2022.18,Process parameter optimization of metal additive manufacturing: a review and outlook,93,4,optimization-active-learning;additive-manufacturing;review-like
+2022,10.20517/jmi.2022.20,https://www.oaepublish.com/articles/jmi.2022.20,A metadata schema for lattice thermal conductivity from first-principles calculations,11,8,data-software-platform
+2022,10.20517/jmi.2022.27,https://www.oaepublish.com/articles/jmi.2022.27,New trends in additive manufacturing of high-entropy alloys and alloy design by machine learning: from single-phase to multiphase systems,28,9,additive-manufacturing
+2022,10.20517/jmi.2022.23,https://www.oaepublish.com/articles/jmi.2022.23,High-entropy alloy catalysts: high-throughput and machine learning-driven design,59,9,
+2022,10.20517/jmi.2022.29,https://www.oaepublish.com/articles/jmi.2022.29,Identifying stress-induced heterogeneity in Cu20Zr20Ni20Ti20Pd20 high-entropy metallic glass from machine learning atomic dynamics,4,4,
+2021,10.20517/jmi.2021.08,https://www.oaepublish.com/articles/jmi.2021.08,Machine learning-guided design and development of metallic structural materials,13,8,
+2021,10.20517/jmi.2021.10,https://www.oaepublish.com/articles/jmi.2021.10,Boosting for concept design of casting aluminum alloys driven by combining computational thermodynamics and machine learning techniques,13,4,
+2021,10.20517/jmi.2021.001,https://www.oaepublish.com/articles/jmi.2021.001,Taking materials dynamics to new extremes using machine learning interatomic potentials,7,7,
