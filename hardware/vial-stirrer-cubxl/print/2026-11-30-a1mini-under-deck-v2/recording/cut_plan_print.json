@@ -1,0 +1,11 @@
+{
+ "day": "2026-11-30",
+ "parts": [
+  {"from": "22:39:20", "to": "22:44:20", "speed": 30, "label": "Start-up: filament change, heating, bed levelling, flow calibration"},
+  {"from": "22:44:20", "to": "+00:38:50", "speed": 60, "label": "Layers 1-100: carriers to layer 16, frames to 44, then the bases and the collars' fingers"},
+  {"from": "+00:38:50", "to": "+00:40:10", "speed": 2, "label": "Finished at 00:38 UTC: two bases, two frames, two collars and two carriers on the plate"}
+ ],
+ "blur": [
+  ["22:39:20", "+00:40:10", [[274, 136, 1024, 360]]]
+ ]
+}

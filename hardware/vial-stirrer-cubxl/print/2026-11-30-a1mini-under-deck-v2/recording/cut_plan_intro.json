@@ -1,0 +1,15 @@
+{
+ "day": "2026-11-30",
+ "parts": [
+  {"from": "22:18:56", "to": "22:19:12", "speed": 2, "label": "Bambu Studio on the runner, logged out (the login is cut)"},
+  {"from": "22:20:14", "to": "22:22:40", "speed": 3, "label": "Device page: Thumbelina and Tinkerbell idle with empty plates, no white PLA loaded; Printer Parts 0.4 mm, HMS empty"},
+  {"from": "22:24:00", "to": "22:35:20", "speed": 8, "label": "Prepare: Sync info; 2 bases, 2 v2 frames, 2 collars, 2 carriers; 4 walls, 30 %, supports on the collars, carriers 100 %; slice, re-arrange, slice"},
+  {"from": "22:35:20", "to": "22:37:30", "speed": 2, "label": "Fresh frame on the Device page, Send dialog (black PLA, A3), Send at 22:37:21 UTC"},
+  {"from": "22:37:30", "to": "22:39:20", "speed": 2, "label": "Uploaded; Thumbelina loads the black PLA and heats"}
+ ],
+ "blur": [
+  ["22:21:05", "22:22:10", [[274, 136, 1024, 360]]],
+  ["22:35:45", "22:36:50", [[274, 136, 1024, 360]]],
+  ["22:37:30", "22:39:20", [[274, 136, 1024, 360]]]
+ ]
+}
