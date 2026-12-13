@@ -513,7 +513,9 @@ def cmd_bundle(a) -> None:
     out.mkdir(parents=True, exist_ok=True)
     meta = json.loads((d / "meta.json").read_text())
     if not meta:
-        die("nothing to bundle")
+        # Every new transcript was held back by the review (or none were new): nothing to publish.
+        print("nothing to bundle: no transcripts left after the review's holds; no new version this run")
+        return
     stamp = a.label or dt.date.today().isoformat()
     prev = json.loads(pathlib.Path(a.index).read_text()) if a.index and pathlib.Path(a.index).exists() else {"transcripts": []}
     # A second run on the same day gets its own archive name: the upload replaces same-name files.
@@ -644,7 +646,11 @@ number of turns and tool calls, and which archive it is in.</li></ul>
 
 def cmd_publish(a) -> None:
     out = pathlib.Path(a.bundle_dir)
-    bundle = sorted(out.glob("transcripts-*.tar.gz"))[-1]
+    bundles = sorted(out.glob("transcripts-*.tar.gz"))
+    if not bundles:
+        print("Nothing to publish this run: the review held back every new transcript.")
+        return
+    bundle = bundles[-1]
     index = json.loads((out / "index.json").read_text())
     _, call = zenodo()
     today = dt.date.today().isoformat()
