@@ -112,6 +112,7 @@ what its fold job does, so the rows land in the same files and `python -m twin.b
 ```bash
 ORC=~/byu-vcl/hpc/byu_rc/orc.sh
 bash $ORC setup twin                                    # once: Python 3.14.4, torch 2.15.0 CPU, out/twin6/requirements.txt
+bash $ORC setup twin-sif                                # once: the image the tasks run in (below, "The image")
 bash $ORC submit twin out/twin6/slices/tier1b.json      # the jobs with runs left (all of them, the first time)
 bash $ORC status twin out/twin6/slices/tier1b.json      # any time: each job's rows, checkpoints and last GP check
 bash $ORC submit twin out/twin6/slices/tier1b.json      # again whenever status shows jobs with runs left
@@ -156,7 +157,42 @@ run differed, and `status` shows the verdict per job. To keep a whole plan on on
 ORC's CPU partitions, from `sinfo` on 2026-12-06: `m8` (64 nodes of 24-core Haswell Xeons, where the
 smoke test's array landed with no constraint), `m9` (256 nodes, 28-core Broadwell), `m12` (136 nodes, 128-core
 AMD Zen 3, feature `zen3`) and `m14` (2 nodes, 128-core Intel with AVX-512). `CONSTRAINT=zen3` is the nearest
-family to the AMD reference; whether the GP check passes there is untested.
+family to the AMD reference. Natively the GP check fails there, as on every ORC node; inside the image below it
+matches.
+
+### The image (`TWIN_SIF`)
+
+Natively, ORC fails the GP check (issue 557, 2026-12-11): six tasks of `decade_pkgfn3` and `decade_bofn3` and four
+of `saas_max`, on `m12`'s EPYC 7763s, the CPU model that matched on GitHub, stopped with the `numpy_math` probe group
+and every GP run differing. The cause is libm. The references were made on GitHub's Ubuntu 26.04 runners, whose
+`libc6` is Ubuntu's `amd64v3` build (glibc 2.43 compiled for x86-64-v3, so with FMA), and ORC's RHEL 9 has glibc
+2.34. They differ in the last bits of `exp2`, `cbrt`, `hypot`, `arcsinh` and `arctanh`. Even a plain `ubuntu:26.04`
+image, with the baseline `amd64` glibc, still differs in `exp2`, `cbrt` and `hypot`.
+
+So a plan's tasks can run in an Apptainer image: `ubuntu:26.04` (pinned by digest) with two of the runners' own
+packages, their `amd64v3` builds, unpacked over it. They come from Launchpad and are checked against the sha256 in
+Ubuntu's index:
+
+- `libc6`, for the libm.
+- `git`, because `bench6` writes the commit and twin tree into every row, and `check-tree` compares the tree.
+
+The conda environment is the same one, from the shared home: only the C library under it changes. In that image on
+an EPYC 7763, `python -m twin.gpcheck6` matched outright: exit 0, every probe group (torch's too) and every run, in
+485 s.
+
+```bash
+bash $ORC setup twin-sif      # once, on a login node: ~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif
+TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif CONSTRAINT=zen3 bash $ORC submit twin out/twin6/slices/<plan>.json <branch>
+```
+
+The plan keeps the image (`~/vcl_hpc/twin6/<plan>/sif`) as it keeps its commit, so later submits and cron lines use
+it without `TWIN_SIF`. Delete that file to go back to running natively. Each task still runs the GP check first, now
+inside the image, so a node that differs anyway makes no rows. The image needs an x86-64-v3 CPU (AVX2, FMA), which
+every ORC CPU partition has.
+
+Inside the image, each Python step runs as `apptainer exec --cleanenv`, so nothing from RHEL's environment
+reaches it. The variables the twin reads (every `TWIN*`, `PYTHONHASHSEED`, `XLA_FLAGS`) are passed on by name. The
+image sees `$HOME` (the environment and the worktrees) and `/tmp`.
 
 **Size and time.** A task is one runner's work: `CPUS=4` workers (each run single-threaded under the pin), `MEM=16G`,
 as on a 4-vCPU runner. The plans' jobs were packed for 5.2-hour waves on runners. ORC's tasks get
@@ -426,10 +462,12 @@ Environment variables for `orc.sh`, e.g. `QOS=standby TIME=04:00:00 bash orc.sh 
 | `CPUS`, `MEM` | 1, 1G / 4, 16G | `4`, `16G` | 16, 64G | per task (`--mem` is required on ORC) |
 | `GPUS` | `l40s:1` | | `l40s:1` | `orc.sh status` lists the type names |
 | `CONSTRAINT` | | | | `--constraint`, e.g. one CPU family for a whole plan |
-| `EXCLUDE` | A100 nodes | | A100 nodes | GPU jobs skip `cs-1-2,dw-1-5,dw-2-4`, whose jobs also see an eighth GPU outside Slurm (matsci-opt-benchmarks found two tasks on one); `EXCLUDE=` allows them |
+| `EXCLUDE` | A100 nodes | A100 nodes | A100 nodes | GPU jobs skip `cs-1-2,dw-1-5,dw-2-4`, whose jobs also see an eighth GPU outside Slurm (matsci-opt-benchmarks found two tasks on one); `EXCLUDE=` allows them. Twin tasks pass it too, to keep off a broken node (`m12-2-25`'s `/tmp` refused `mktemp` on 2026-12-11; a twin task falls back to the plan's directory) |
 | `THROTTLE` | | | | most tasks of an array running at once |
 | `REPO`, `VCL_HPC_DIR` | | | | `~/byu-vcl`, `~/vcl_hpc` |
 | `GPU_ENV`, `TWIN_ENV`, `BLENDER_VERSION`, `TORCH_INDEX` | | | | `vcl-gpu`, `twin6`, `5.2.5`, the CUDA 12.6 index |
+| `TWIN_SIF` | | unset, or the plan's | | an Apptainer image every Python step of a twin task runs in (`setup twin-sif`); kept with the plan (section 2, "The image") |
+| `APPTAINER_MODULE` | | `apptainer/1.4.5-hehrqcp` | | the module that provides `apptainer` |
 | `REDO` | | | unset | `1`: `submit lpbf` with no scenes renders the scenes whose video is already in `out/` too |
 | `LPBF_SINCE` | | | the newest job's day | `pack`/`fetch lpbf`: the jobs and timing rows from this UTC day on (`YYYYMMDD`) |
 | `FRAMES` | | | unset | `1`: `pack`/`fetch lpbf` also brings each scene's 6 frames as full-size PNGs |
