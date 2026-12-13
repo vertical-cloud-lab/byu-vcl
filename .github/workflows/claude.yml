@@ -1109,6 +1109,14 @@ jobs:
       # One token, as in this repo's other gated workflows, not the seat pool.
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1
+        env:
+          # Upload-only request links for the Box and OneDrive copies of ORC bundles
+          # (CLAUDE.md, ORC provenance). Read on the runner only, never sent to ORC.
+          BOX_ORC_UPLOAD_LINK: ${{ secrets.BOX_ORC_UPLOAD_LINK }}
+          ONEDRIVE_ORC_UPLOAD_LINK: ${{ secrets.ONEDRIVE_ORC_UPLOAD_LINK }}
+          # Recipients for the age-encrypted ORC artifacts (CLAUDE.md, ORC provenance). Public keys.
+          ORC_DATA_AGE_RECIPIENT: ${{ vars.ORC_DATA_AGE_RECIPIENT }}
+          CLAUDE_TRANSCRIPT_AGE_RECIPIENT: ${{ vars.CLAUDE_TRANSCRIPT_AGE_RECIPIENT || 'age1kf0wgmqu2h03tmr3v5q48ql4dwafyhf7m7fdamhlns7kdlqv03kq2e69pf' }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # claude-code-action v1.0.273+ denies python, pip, node and other code-running
@@ -1128,6 +1136,27 @@ jobs:
             ${{ steps.select.outputs.primary_args }}
             --permission-mode bypassPermissions
             --thinking-display summarized
+
+      # Whatever the session left in $RUNNER_TEMP/orc-artifacts/ goes out as one artifact, for
+      # orc-data.yml. The repo is public and anyone signed in can download its artifacts, so only
+      # .age files and MANIFEST.csv (names, sizes, sha256) may be there; anything else stops the upload.
+      - name: Refuse unencrypted ORC artifacts
+        if: always()
+        run: |
+          d="$RUNNER_TEMP/orc-artifacts"
+          [ -d "$d" ] || exit 0
+          bad="$(find "$d" -type f ! -name '*.age' ! -name 'MANIFEST.csv' | head -5)"
+          if [ -n "$bad" ]; then echo "unencrypted files in $d, not uploading: $bad"; rm -rf "$d"; exit 1; fi
+
+      - name: Upload the ORC data (encrypted)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-${{ github.run_id }}
+          path: ${{ runner.temp }}/orc-artifacts/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
 
       - name: Close the ORC connection
         if: always()
