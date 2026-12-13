@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="PosterSans, Lato, Arial, sans-serif">
+  <title>Placeholder key figure: two series over time</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 30 V500 H850" stroke="#3fb5b0" stroke-width="7"/>
+    <polyline points="110,420 230,330 330,335 450,270 540,300 610,185 820,215" stroke="#f39c33" stroke-width="9"/>
+    <polyline points="110,470 230,455 330,465 450,385 540,415 610,375 820,330" stroke="#b0286a" stroke-width="9"/>
+  </g>
+  <g fill="#f39c33"><circle cx="230" cy="330" r="14"/><circle cx="330" cy="335" r="14"/><circle cx="450" cy="270" r="14"/><circle cx="540" cy="300" r="14"/><circle cx="610" cy="185" r="14"/><circle cx="820" cy="215" r="14"/></g>
+  <g fill="#b0286a"><circle cx="230" cy="455" r="14"/><circle cx="330" cy="465" r="14"/><circle cx="450" cy="385" r="14"/><circle cx="540" cy="415" r="14"/><circle cx="610" cy="375" r="14"/><circle cx="820" cy="330" r="14"/></g>
+  <text x="850" y="227" fill="#f39c33" font-size="38" font-weight="700">new method</text>
+  <text x="850" y="342" fill="#b0286a" font-size="38" font-weight="700">baseline</text>
+</svg>

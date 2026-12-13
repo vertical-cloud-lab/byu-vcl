@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>#betterposter: Figure Hero layout (54 x 36 in)</title>
+<link rel="stylesheet" href="betterposter.css">
+<style>@page { size: 54in 36in; margin: 0; }</style>
+</head>
+<!--
+  Figure Hero: for a finding that is a picture. The takeaway sits in the banner over one big
+  figure; the silent presenter keeps background and methods. Build:  python build.py poster-figure-hero.html
+-->
+<body class="layout-figure-hero size-54x36 theme-charcoal">
+<main class="poster-page">
+
+  <aside class="sidebar silent-presenter region">
+    <header>
+      <h1 class="title">Title of the study:<span class="subtitle">the formal title, small</span></h1>
+      <div class="presenter">
+        <img class="photo" src="assets/example-photo.svg" alt="">
+        <p><span class="label">Presenter</span><span class="name"><span class="first">Leeroy</span> Jenkins</span></p>
+      </div>
+    </header>
+    <section>
+      <h2>Background</h2>
+      <p><b>Who cares?</b> Why the study matters, in the fastest, most brutal way possible.</p>
+    </section>
+    <section>
+      <h2>Methods</h2>
+      <ol>
+        <li>Collected [what] from [population].</li>
+        <li>Tested it with [process].</li>
+        <li><b>Try a flowchart!</b></li>
+      </ol>
+    </section>
+    <section>
+      <h2>Extra results</h2>
+      <p>Assume they already read the takeaway; add a little detail.</p>
+    </section>
+  </aside>
+
+  <section class="hero region">
+    <header class="banner">
+      <h2 class="main-finding">Teach people <strong>something cool</strong> you learned <strong>in 5 seconds</strong>
+        as they walk by.</h2>
+    </header>
+    <figure class="hero-figure">
+      <img src="assets/example-figure.svg" alt="Placeholder: the new method rises faster than the baseline">
+      <figcaption>One big figure that shows the finding, labelled directly.</figcaption>
+    </figure>
+    <footer class="hero-footer">
+      <div class="qr" data-qr="https://doi.org/10.0000/replace-with-your-paper"></div>
+      <p class="qr-label"><b>Take a picture</b> to<br><b>download</b> the <b>full paper</b></p>
+      <p class="authors"><span class="nowrap"><b>Leeroy</b> Jenkins</span>, <span class="nowrap">Author Two</span>
+        <span class="affil">Brigham Young University</span></p>
+      <img class="logo" src="assets/logo-placeholder.svg" alt="Logo">
+    </footer>
+  </section>
+
+</main>
+<script src="preview.js"></script>
+</body>
+</html>
