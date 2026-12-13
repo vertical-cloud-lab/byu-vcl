@@ -87,6 +87,10 @@ class _Six:
             think6.charge(led, "acq", think6.net_acq_s(fam, self.key, sizes, what))
 
     def _candidates(self, v, P):
+        for nodes in self.nodes.values():          # round 6g (``bound``): the simulated hour, for a switch's record
+            for nd in nodes:
+                if getattr(nd, "bound", None) is not None:
+                    nd.sim_h = v.get("now_h")
         out = super()._candidates(v, P)
         self._think_charge("all")
         return out

@@ -124,6 +124,77 @@ def saas_suggest_s(n: int, d: int) -> float:
     return nuts_s(n, d) + saas_acq_s(n, d)
 
 
+# ------------------------------------------------------------------------------------------------- round 6g: the bound
+# Sterling, issue 557 (2026-12-09): "A suggestion-time switch for every GP, like SAASBO's. Once a GP's predicted
+# fit-plus-acquisition time passes a threshold, it fits on a fixed-size subset of its rows that keeps refreshing,
+# instead of all of them." A default GP (GP-BO's, SAASBO's after its own switch, each node of BOFN, pKGFN and
+# BOFN-SAAS) predicts, before each fit, what a suggestion that refits it would take on ``REF``; past the threshold it
+# fits from then on on ``bound_rows`` of its rows, chosen afresh at every fit (a utility GP's ``gp.subset_rows``, a
+# network node's ``gp.recent_rows``).
+def gp_suggest_s(n: int, d: int) -> float:
+    """A suggestion that refits a default GP of one campaign (GP-BO's, or SAASBO's after its switch) at n rows: the
+    MAP fit, then GP-BO's acquisition."""
+    return map_fit_s(n, d) + gpbo_acq_s(n, d)
+
+
+def node_suggest_s(fam: str, key: str, n: int, d: int, outs: int = 1) -> float:
+    """A network decision that refits a node of ``outs`` outputs at n rows: each output's MAP fit, then the whole
+    decision with every output at n (the network's law as it was fitted: every node at one size)."""
+    return outs * map_fit_s(n, d) + net_acq_s(fam, key, [n], "all")
+
+
+def suggest_s(bound: dict, n: int, d: int) -> float:
+    """The suggestion a bounded GP predicts before a fit (``bound``: the node's settings, ``attach_bound``)."""
+    if bound.get("law") == "net":
+        return node_suggest_s(bound["fam"], bound["key"], n, d, int(bound.get("outs", 1)))
+    return gp_suggest_s(n, d)
+
+
+def bound_rows(fn, h: float, n_max: int = 10 ** 7) -> int:
+    """The most rows a GP may fit on while ``fn(n)`` (seconds on ``REF``) stays within ``h`` hours: the largest n with
+    fn(n) <= 3600 h. Every law rises with n, so a bisection finds it; at least 3 (a GP's fewest rows)."""
+    lim = 3600.0 * float(h)
+    lo, hi = 3, int(n_max)
+    if fn(lo) > lim:
+        return lo
+    if fn(hi) <= lim:
+        return hi
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if fn(mid) <= lim:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def attach_bound(policy, h: float, m: int | None = None) -> list:
+    """Round 6g (``bound``): give every default GP a policy holds its threshold, ``h`` hours a suggestion, and the law
+    its suggestions follow (a network's nodes: ``node_suggest_s`` with the node's outputs; GP-BO's and SAASBO's GP:
+    ``gp_suggest_s``). A SAAS node keeps its own rule (``SaasNode.fallback_h``) until it becomes the default GP, then
+    follows this one. Past it, a utility GP keeps the newest quarter of its rows, the best quarter of the rest and a
+    space-filling half of what is left (``gp.subset_rows``); a network node, whose outputs have no good direction,
+    keeps its newest half and a random half of the rest (``gp.recent_rows``): each rule ranked first where it applies
+    (out/twin6/checks/r6g/subset.md and subset_net_*.md). With ``m``, every GP's row bound is fixed at ``m`` instead of
+    found from ``h`` (the GP check's runs, twin/gpcheck6.py, whose short runs never reach the grid's bounds). Returns
+    the nodes."""
+    nets = getattr(policy, "nodes", None)
+    fixed = dict(m=None) if m is None else dict(m=int(m), fixed=True)
+    out = []
+    if isinstance(nets, dict):
+        fam = "pkgfn3" if getattr(policy, "acq", "ei") == "kg" else "bofn3"
+        for name, nodes in nets.items():
+            for i, nd in enumerate(nodes):
+                nd.bound = dict(h=float(h), law="net", fam=fam, key=policy.key, outs=len(nodes), node=f"{name}[{i}]",
+                                rule="recent", **fixed)
+                out.append(nd)
+    else:
+        for nd in nodes_of(policy):
+            nd.bound = dict(h=float(h), law="gp", node="utility", rule="subset", tail="top", **fixed)
+            out.append(nd)
+    return out
+
+
 # ------------------------------------------------------------------------------------------------- the ledger
 def ledger() -> dict:
     """A policy's charges: seconds on ``REF`` in all (``s``) and by kind, with counts. One dict per policy, shared by

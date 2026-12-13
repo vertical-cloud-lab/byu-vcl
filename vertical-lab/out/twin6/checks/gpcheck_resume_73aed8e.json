@@ -1,0 +1,182 @@
+{
+ "check": "gpcheck6 resume",
+ "match": true,
+ "runs": {
+  "conventional_bofn3": {
+   "stopped_at_day": 110.0,
+   "checkpoint_bytes": 727392,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    13.6,
+    19.7
+   ]
+  },
+  "conventional_pkgfn3": {
+   "stopped_at_day": 110.0,
+   "checkpoint_bytes": 727580,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    14.2,
+    20.2
+   ]
+  },
+  "automated_bofn3": {
+   "stopped_at_day": 100.0,
+   "checkpoint_bytes": 838888,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    10.6,
+    24.7
+   ]
+  },
+  "automated_bofn3_late": {
+   "stopped_at_day": 301.0,
+   "checkpoint_bytes": 13190280,
+   "match": {
+    "log": true,
+    "gp": true,
+    "net": true
+   },
+   "seconds": [
+    9.9,
+    9.9
+   ]
+  },
+  "automated_pkgfn3_late": {
+   "stopped_at_day": 301.0,
+   "checkpoint_bytes": 10847396,
+   "match": {
+    "log": true,
+    "gp": true,
+    "net": true
+   },
+   "seconds": [
+    7.3,
+    9.6
+   ]
+  },
+  "conventional_bofn3_dec4": {
+   "stopped_at_day": 145.0,
+   "checkpoint_bytes": 850108,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    12.5,
+    24.2
+   ]
+  },
+  "conventional_pkgfn3_dec4": {
+   "stopped_at_day": 145.0,
+   "checkpoint_bytes": 850096,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    13.2,
+    25.1
+   ]
+  },
+  "automated_bofn3_dec4": {
+   "stopped_at_day": 135.0,
+   "checkpoint_bytes": 820520,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    14.1,
+    55.1
+   ]
+  },
+  "conventional_bofn3_r6c": {
+   "stopped_at_day": 145.0,
+   "checkpoint_bytes": 1185056,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    18.2,
+    38.2
+   ]
+  },
+  "conventional_pkgfn3_r6c": {
+   "stopped_at_day": 145.0,
+   "checkpoint_bytes": 1184980,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    17.2,
+    37.1
+   ]
+  },
+  "automated_bofn3_r6c": {
+   "stopped_at_day": 135.0,
+   "checkpoint_bytes": 1880436,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    22.5,
+    143.8
+   ]
+  },
+  "automated_bofn3_r6g": {
+   "stopped_at_day": 135.0,
+   "checkpoint_bytes": 1238760,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    21.5,
+    91.5
+   ]
+  },
+  "automated_gpbo_r6g": {
+   "stopped_at_day": 225.0,
+   "checkpoint_bytes": 1235876,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    23.1,
+    87.3
+   ]
+  }
+ },
+ "seconds": 815.8,
+ "compared_with": [
+  "out/twin6/checks/gpcheck.json",
+  "out/twin6/checks/gpcheck_dec4.json",
+  "out/twin6/checks/gpcheck_r6c.json",
+  "out/twin6/checks/gpcheck_r6g.json"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "what": "round 6g's switch (bound) off: round 6c's short GP-check runs against round 6f's reference",
+ "reference": "out/twin6/checks/gpcheck_r6c.json as committed in dfe40ab (round 6f)",
+ "reference_sha256": "94e61fe977e1bca36bb51c58ffac90c55b906ab81564e1e6135564e3cc9019a7",
+ "runs": {
+  "automated_bofn3_r6c": {
+   "same": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": 157.7,
+   "n_results": 512,
+   "n_bookings": 6162
+  },
+  "conventional_bofn3_r6c": {
+   "same": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": 47.9,
+   "n_results": 155,
+   "n_bookings": 1986
+  },
+  "conventional_pkgfn3_r6c": {
+   "same": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": 48.1,
+   "n_results": 144,
+   "n_bookings": 1938
+  }
+ },
+ "ok": true
+}

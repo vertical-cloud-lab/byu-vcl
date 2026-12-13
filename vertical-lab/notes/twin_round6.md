@@ -109,6 +109,46 @@ dispatched or submitted.
   CPU-hours. The rest stays on Actions, 7 plans and about 540 CPU-hours. The two network decade plans are about
   85,000-109,000 CPU-hours each and can't run as cut; 17.12 has the options, which are Sterling's call.
 
+**Round 6g (section 18).** Sterling's issue 557 (2026-12-09): bound every GP the way SAASBO is bound, so that the
+automated lab's networks and the decade can run. This job built the switch, tested which rows a bounded GP keeps,
+timed it, re-priced every arm, piloted and checked it, and re-cut the ORC plans, on its own branch. Nothing was
+dispatched or submitted, and nothing on `claude/twin-round6` changed.
+
+* **Every default GP is bounded** (switch `bound`, 18.1). Once a suggestion that refits a GP would take more than
+  **0.5 h** on the reference machine, it fits on a fixed number of its rows, chosen afresh at every fit: 2,408 for
+  GP-BO's GP, 1,650-2,400 for a network's node. It refits once its rows have grown by 40 % and is rebuilt in between.
+  Each switch is recorded with its day, n, the predicted hours and why. It is SAASBO's threshold, tied to the same
+  cycle, with 0.25 h and 1 h as its sensitivity (18.4). Off, the engine is round 6f's; on, below the threshold, so is
+  every run's event log and GP state.
+* **Which rows** (18.2). GP-BO's GP keeps its newest quarter, the best quarter of the rest and a space-filling half,
+  the only rule of five whose first pick was always the full GP's. A network's node keeps round 6e's cap rule at the
+  bound's size (its newest half and a random half of the rest), which ranked first of six on the networks' own nodes.
+* **What it costs** (18.3, 18.5). At the bound a network decision takes about a minute on this job's 9V45, about half
+  the law's charge. A run's CPU-hours:
+
+  | Arm | Five years, bounded | Unbounded (round 6f) | Ten years, bounded | Unbounded |
+  |---|---|---|---|---|
+  | GP-BO | 37 | 37 | 104 | 2,845 |
+  | SAASBO | 175 | 175 | 355 | 3,095 |
+  | BOFN | 170 | 726 | 438 | 7,104 |
+  | pKGFN | 253 | 1,005 | 652 | 9,049 |
+
+  GP-BO's and SAASBO's GPs first reach the bound in year six. Bounded, the networks' hours are their decisions, about
+  12 a day at the model's rates.
+* **The pilot** (18.6). At lowered thresholds, the automated lab's BOFN over a year, the conventional lab's over two
+  and the automated lab's GP-BO over a year switched nine times, each where the law puts it, and kept learning on
+  their refreshed rows: aluminum's print node took in 1,251 rows past its switch, fitting on 154 drawn afresh each
+  time. No suggestion went over the threshold. The automated lab's first year ran faster in aluminum and slower in
+  copper than the cost model's rates, so its switch days are approximate.
+* **The checks** (18.7) pass on the final twin tree `8a547b5`: both GP checks against all four references, round 6g's
+  own included; all 96 tests, after three of round 6's grid tests learned about `bound_max` and the eighth switch;
+  identity off and on; and the plan check. GP-BO's acquisition, re-timed on one thread, takes less than its law,
+  which round 6f fitted on four threads that only spun (18.3).
+* **Where it runs** (18.8, 18.9). Only the ORC plans are re-cut: 11 plans and about 53,400 CPU-hours, with
+  `bound_max` (the threshold at 0.25 h and 1 h) new. The Actions plans are round 6f's. **The decade networks are
+  runnable now:** 44 (BOFN) and 66 (pKGFN) tasks of 21 hours a job on Zen 3, at 32G a task, against 649 and 827
+  unbounded. 18.10 has what's left, and Sterling's decisions.
+
 **In short (tier 1).**
 
 Everything below is simulated, and every number from the grid is **tier 1's** (twin tree `e3d828c`, every Dec 4
@@ -3298,3 +3338,373 @@ unless the branch head's `twin/` is the plan's tree.
 * The rest of 16.8 stands.
 
 Nothing in `twin/` may change before a plan's last wave, or its last ORC task, or that plan has to be re-cut (14.11).
+
+## 18. Sterling's round 6g: every GP bounded the way SAASBO is, so the automated lab's networks and the decade can run (issue 557, 2026-12-09)
+
+Sterling, on issue 557 (2026-12-09), answering round 6f's decisions (17.12): "**Twin round 6g: bound the GP
+networks the way SAASBO is bound, so the automated lab's networks and the decade can run.** … A suggestion-time
+switch for every GP, like SAASBO's", with the threshold tied to the lab's cycle and a small sensitivity, each switch
+recorded; then time it, re-estimate each arm, re-cut the ORC plans, and the six steps. His notes on the decisions:
+networks "switch like SAASBO"; Actions plans dispatched now (from `claude/twin-round6`, on round 6f's tree); ORC in
+one combined session.
+
+This job worked on its own branch, `claude/issue-557-20261209-2227`, started from `claude/twin-round6`'s head
+(`dfe40ab`), with a pull request against it. It built the switch, tested which rows a bounded GP keeps, timed it,
+re-priced every arm, piloted it, checked it and re-cut the ORC plans on its tree. **Nothing was dispatched or
+submitted from here, and nothing on `claude/twin-round6` changed:** its Actions plans run on round 6f's tree
+(`619127a`), and none of their runs reaches a bound (18.5).
+
+### 18.1 The switch `bound`
+
+The eighth switch of `twin/round6c.py` (`R6C`), on in `r6c=True` and named only when off (`r6c=no-bound`, run ids
+`..._no6c-bound`), so the grid's run ids are round 6f's. With it on, every default GP a policy holds (GP-BO's, SAASBO's
+after its own switch, each node of BOFN, pKGFN and BOFN-SAAS) is given a threshold and the law its suggestions follow
+(`think6.attach_bound`). Before each fit it asks what a suggestion that refits it would take on the reference machine
+at its rows, n:
+
+* **GP-BO's GP** (and SAASBO's once it is the default GP): its MAP fit and GP-BO's acquisition at n
+  (`think6.gp_suggest_s`);
+* **a network's node**: each of its outputs refit, and the network's whole decision with every output at n
+  (`think6.node_suggest_s`), the same laws round 6f charges (17.3).
+
+Past `round6c.BOUND_H` = **0.5 h** (SAASBO's threshold, 18.4) it switches, once, to fitting on a fixed number of its
+rows, `bound_rows`: the most rows whose suggestion the law puts within the threshold. At 0.5 h that is **2,408 rows**
+for GP-BO's GP and **1,647-2,383** for a network's node (2,339-2,383 with one output, 1,878-1,898 with two,
+1,647-1,661 with three); the laws don't depend on the inputs' dimension. From then on:
+
+* the rows it keeps are **chosen afresh at every fit** (18.2), so every new result is learned from as it comes;
+* it is **refit** (its hyperparameters optimized afresh) on its own rule counted in all its rows, and at least once
+  they have grown by 40 % since the last refit (`gp.BOUND_GROWTH`, the networks' own `net3.GROWTH`); in between it is
+  rebuilt on the refreshed rows with the hyperparameters it has. Without the growth rule GP-BO's GP, which refits every
+  4 rows, would spend about 410 of a ten-year run's 530 hours on 0.5-hour MAP fits;
+* each charge (`think`, 17.3) is the work actually done, at the rows it fits on.
+
+SAASBO keeps its own switch to the default GP (`saas_max_h`, 17.4); that GP then follows this one, as BOFN-SAAS's
+nodes do after theirs. **Each switch is recorded** in the GP (`Node.bounded`) and in the run's row
+(`r6.r6c.r6f.campaigns.<campaign>.bound`: the threshold, each GP's bound and rows, and every switch): the node, the
+simulated day, n, the predicted hours, the threshold, the rows kept, the fits and rebuilds since, and why, for
+example *"a suggestion that refits this GP at n = 1,663 would take 0.502 h on the reference machine (3 outputs refit at
+1,663 rows and the network's decision with every output at 1,663), more than 0.5 h: from here on it fits on 1,661 of
+its rows (its newest half and a random half of the rest), chosen afresh at every fit"*.
+
+**Off, the engine is round 6f's** ([`checks/r6g/identity.json`](../out/twin6/checks/r6g/identity.json)): round 6c's
+three short GP-check runs, with `bound` left out, have round 6f's row, event log and GP state exactly, on the final
+tree as on `4e9d504`. **On, below the threshold, it is too**
+([`identity_on.json`](../out/twin6/checks/r6g/identity_on.json)): the same runs with `bound` on, whose GPs stay under
+their bounds (the automated BOFN's print node, the largest, has 693 rows by day 270), have round 6f's event log and GP
+state, and its row once the two things the switch adds to a row are left out: its name among the switches on
+(`r6.r6c.switches.bound`) and its report. Those two are all that round 6c's re-written reference differs in (18.7).
+
+### 18.2 Which rows a bounded GP keeps
+
+[`checks/r6g/subset.py`](../out/twin6/checks/r6g/subset.py) fits a GP on every row (`full`) or on m of them chosen by
+a rule, at half and a quarter of the rows, the same optimizer cap for every fit, and judges each against the full GP.
+Two places:
+
+* **GP-BO's own data** (`saas6.bench_data`, the first N alloys a real campaign tested; [`subset.md`](../out/twin6/checks/r6g/subset.md)):
+  judged on the next 100 results, on the pool of 384 candidates against the full GP, and by its EI picks. Five rules:
+  the new one (`6g`: the newest quarter, the best quarter of the rest, and a space-filling half of what is left,
+  farthest-point in the GP's own lengthscales), the same with the best quarter split between the best and the worst
+  eighth (`6g_both`), the newest rows, round 6e's cap rule (the newest half and a random half of the rest) and random.
+  **`6g` is the only one whose first EI pick was the full GP's first choice in all four cases**, and at half the rows
+  it predicts the next results about as well as the full GP:
+
+  | Campaign | N | m | Rule | Next 100: RMSE (full's) | Log density (full's) | Pool rank corr. with full | Full GP's EI at its pick / best |
+  |---|---|---|---|---|---|---|---|
+  | Copper | 1,000 | 500 | `6g` | 0.0210 (0.0209) | 2.43 (2.44) | 0.98 | 1.00 |
+  | | | | `6g_both` | 0.0209 | 2.44 | 0.77 | 0.45 |
+  | | | | newest, round 6e's cap rule, random | 0.0213-0.0287 | 2.31-2.41 | 0.62-0.96 | 0.45-1.00 |
+  | Copper | 1,000 | 250 | `6g` | 0.0220 | 2.38 | 0.95 | 1.00 |
+  | | | | `6g_both` | 0.0255 | 2.22 | 0.44 | 0.13 |
+  | | | | newest, round 6e's cap rule, random | 0.0230-0.0249 | 2.30-2.36 | 0.23-0.92 | 0.33-1.00 |
+  | Aluminum | 800 | 400 | `6g` | 0.116 (0.121) | 0.51 (0.39) | 0.57 | 1.00 |
+  | | | | `6g_both` | 0.117 | 0.43 | 0.54 | 1.00 |
+  | | | | newest, round 6e's cap rule, random | 0.164-0.192 | -24 to -20 | 0.19-0.23 | 0.08-0.18 |
+  | Aluminum | 800 | 200 | `6g` | 0.221 | -6.3 | 0.35 | 1.00 |
+  | | | | `6g_both` | 0.175 | -20 | 0.15 | 1.00 |
+  | | | | newest, round 6e's cap rule, random | 0.164-0.203 | -23 to -18 | 0.15-0.17 | 0.08-0.25 |
+
+  A share of the best rows is what makes the difference in aluminum, whose EI looks for the best: without it the
+  subsets lose the region the full GP's picks are in. Splitting that share with the worst rows (`6g_both`) loses
+  copper's picks. At a quarter of aluminum's rows every rule predicts the next results worse than the full GP; `6g`'s
+  RMSE is the highest there, but its log density is far the best.
+* **The networks' own nodes** (round 6's day-300 checkpoints of the automated lab, the outputs of aluminum's print and
+  atomize nodes, 179-576 rows, the newest tenth held out; copper's nodes have at most 24 rows by day 300;
+  [`subset_net_bofn3.md`](../out/twin6/checks/r6g/subset_net_bofn3.md), [`subset_net_pkgfn3.md`](../out/twin6/checks/r6g/subset_net_pkgfn3.md)).
+  A node's outputs have no good direction, and no share of extreme rows helps. Over the 12 cases
+  ([`subset_net.md`](../out/twin6/checks/r6g/subset_net.md)), the mean rank of six rules on the next results' RMSE and
+  log density and on agreement with the full GP (1 best, 6 worst): **round 6e's cap rule** (the newest half and a
+  random half of the rest) **2.78**, the newest rows 3.22, the newest quarter with a space-filling three quarters 3.25,
+  `6g` with both tails 3.78, random 3.84, `6g` 4.14.
+
+So **a utility GP keeps the new rule** (`gp.subset_rows`; GP-BO's, and SAASBO's after its switch) **and a network's
+node keeps round 6e's cap rule at its bound's size** (`gp.recent_rows`): its newest half and a random half of the rest,
+drawn afresh at every fit (seeded by n, so a run reproduces). Unlike round 6e's cap, it is at the bound's 1,650-2,400
+rows instead of 600, and it never freezes: every fit takes the newest rows. The studies are small and the network one
+is noisy (its 12 cases are two nodes of one campaign); the true utilities of GP-BO's picks were all zero (none of the
+pool passed the gates), so they don't separate the rules.
+
+### 18.3 What a bounded suggestion costs: the timing study
+
+[`checks/r6g/timing.py`](../out/twin6/checks/r6g/timing.py) added **38 rows** to PR 552's record
+([`out/twin6/saas/timings.jsonl`](../out/twin6/saas/timings.jsonl), its schema; [`timings.md`](../out/twin6/saas/timings.md)),
+models `gp_map_bound` and `net_<policy>_bound`, with the rows a GP holds (`n_rows`), the rows it fits on (`n`) and the
+threshold (`bound_h`), on this job's EPYC 9V45:
+
+* **GP-BO's GP at 4,000 rows, bounded at 0.5 h (2,408 kept)**: choosing them 0.10-0.12 s; a MAP-fit evaluation
+  4.4-4.6 s (the law: 9.0 s on the reference machine), so a full fit about 15 minutes; the rebuild 1.9-2.0 s (3.6); the
+  acquisition 2.7-2.8 s on one thread (8.9; below). At 0.1 h (1,407 kept): 0.9-1.0 s an evaluation (1.8).
+* **BOFN and pKGFN with every node of both campaigns grown to 7,000 rows** (round 6f's `inflate` of the day-300
+  checkpoints) **and bounded at 0.5 h** (1,647-2,383 kept): each campaign's rows chosen and rebuilt in about 10 s; a
+  whole decision **57-62 s for aluminum and 27-45 s for copper** (the law: 99 s, and 43-78 s); the new designs alone
+  about the same.
+* **Memory and checkpoint**, that state being the most a bounded network can hold: 3.0 GB after both campaigns'
+  decisions; pickled as `ckpt6.save` pickles it, **2.3-2.4 GB** (35 bytes for each output's rows squared, as round
+  6f measured), **1.3-1.5 GB after xz** in 172-289 s; the save's peak 8.2 GB. Unbounded at five years it was about 11
+  GB pickled and 36 GB at the save's peak (17.10).
+
+At the bound, then, a network's suggestion and GP-BO's MAP fit take about half the law's time on this machine: the
+laws, fitted on the reference machine (one core of an EPYC 9V74), stay on the safe side.
+
+**GP-BO's acquisition looked otherwise, and isn't.** Here, as in round 6f's study, it used 3.0-3.2 times as much CPU
+as wall-clock (1.9-3.2 in round 6f's rows). The timing scripts import numpy before the twin applies its pin, so numpy's
+BLAS ran on the runner's four threads; the twin's own runs import the twin first and run on one (the pilot's runs used
+as much CPU as wall-clock). Timed again in one process with numpy's BLAS on one thread and on four
+([`checks/r6g/acq_threads.py`](../out/twin6/checks/r6g/acq_threads.py), [`acq_threads.json`](../out/twin6/checks/r6g/acq_threads.json)),
+the acquisition at 2,408 rows took **2.7-2.8 s on one thread** and 3.0-4.6 s on four, with 3.3-4.8 times the CPU:
+the extra threads only spun, and with another process on the runner they slowed it (the study's 3.8-10.9 s). So one
+core takes less than the wall-clock round 6f fitted `gpbo_acq` on (8.9 s at 2,408 rows on the reference machine), and
+that law is on the safe side too. SAASBO's acquisition, the same kind of numpy code, wasn't re-timed. `timing.py` now
+sets one thread before numpy loads.
+
+### 18.4 The threshold, and its sensitivity
+
+**0.5 h, the same as SAASBO's**, and tied to the same cycle (17.4): a quarter of the automated atomizer's aluminum run
+(2.2 h) and a sixth of its copper run (3.4 h). The networks are asked about as often as the atomizer runs: copper's
+8.6 times a day against 7 runs, aluminum's 3.3 against 11 (tier 1's rates), so a suggestion of half an hour holds back
+at most 7-18 % of the time between two asks. One threshold for every GP of the grid.
+
+**Its sensitivity** is a plan of its own, `bound_max` (`bench6.BOUND_SENS`): the automated lab's BOFN with every GP
+bounded at **0.25 h and at 1 h**, 12 seeds each (24 runs), five years, paired by seed with the grid's BOFN at 0.5 h
+(`tier1b_orc.json`); ids end `_bound_h-0.25` and `_bound_h-1.0`. At 0.25 h the bounds are 1,302-1,883 rows, at 1 h
+2,082-3,011. The cost model also prices 0.1 h for every arm ([`cost6g.md`](../out/twin6/checks/r6g/cost6g.md)).
+
+### 18.5 What each arm costs now
+
+`python -m twin.opt.think6_cost 6g` ([`checks/r6g/cost6g.md`](../out/twin6/checks/r6g/cost6g.md)) prices one run of
+each GP arm from the laws, with every GP bounded, and the plans' estimates use it (`bench6.r6f_costs`). The automated
+lab, per run:
+
+| Arm | Horizon | Hours charged, bounded at 0.5 h | Unbounded (round 6f) | Capped at 600 rows (round 6e's rule) | CPU-hours a run, bounded (round 6f's) |
+|---|---|---|---|---|---|
+| GP-BO | 5 years | 34 | 34 | 1.3 | 37 (37) |
+| GP-BO | 10 years | 98 | 2,839 | 3.0 | 104 (2,845) |
+| SAASBO | 5 years | 172 | 172 | 50 | 175 (175) |
+| SAASBO | 10 years | 349 | 3,089 | 75 | 355 (3,095) |
+| BOFN | 5 years | 149 | 704 | 20 | 170 (726) |
+| BOFN | 10 years | 377 | 7,044 | 42 | 438 (7,104) |
+| pKGFN | 5 years | 231 | 983 | 24 | 253 (1,005) |
+| pKGFN | 10 years | 598 | 8,995 | 54 | 652 (9,049) |
+| BOFN-SAAS | 5 years | 1,369 | 1,914 | 69 | - |
+
+Hours charged are the GP work on the reference machine, which the simulated lab waits for at most (17.6). The
+networks pass the bound first in copper (its ded node around day 440, then pip and screen) and in aluminum around
+day 700 (print); GP-BO's aluminum GP on about day 2,040; SAASBO's GP becomes the default GP on day 1,295 (aluminum) and
+passes the bound on day 2,040. **No arm of the conventional lab reaches a bound in ten years** (its largest node,
+aluminum's print, has 1,350 rows by then), so the Actions plans' runs are round 6f's runs, as the switch leaves them.
+
+**Where the networks' hours go now:** bounded, their fits and rebuilds are small (15 and 40 hours of BOFN's ten-year
+377) and **their decisions are most of it** (322 hours): about 12 a day, each a minute or two on the bound's rows. A
+lower threshold buys little: BOFN's ten years are 266 hours at 0.25 h and 171 at 0.1 h. Round 6e's 600-row cap cost
+42, because it also froze the GPs.
+
+**The cost model's rows grow at tier 1's rates, linearly in days** (tier 1's two-year runs, round 6 without the Dec 4
+notes). Round 6c's automated lab doesn't (18.6): in the pilot's BOFN it had only 12 rows by day 120, all aluminum's
+atomize results, where the model puts its first switches at 0.002 h on days 58-100, and then by day 365 aluminum's
+print node had 1,413 rows (the model's 980) and copper's ded node 740 (the model's 1,370). So the switch days above
+are approximate, and so are the hours: aluminum's print node may pass its bound a year earlier than the model's day
+701, copper's later. Round 6f's pilot found the model overstating the conventional networks (17.8).
+
+### 18.6 The pilot
+
+[`checks/r6g/pilot.py`](../out/twin6/checks/r6g/pilot.py) runs seed 0 of the grid's config, shortened, one run a
+process under round 6's pin on this job's EPYC 9V45: every round 6c switch on, `bound` with them. At the grid's 0.5 h
+no GP reaches its bound within a pilot's reach (the automated lab's first, by the cost model, around day 440), so each
+run lowers the threshold until the law puts its switches inside the run. [`pilot.md`](../out/twin6/checks/r6g/pilot.md)
+has the table and checks every switch against the law; the rows are in [`pilot_rows/`](../out/twin6/checks/r6g/pilot_rows/).
+
+| Run | Days | Threshold | Switched (day, n, rows kept; fits and rebuilds since) | Largest GP at the end, all rows (kept) | Charged | Longest | Wall-clock |
+|---|---|---|---|---|---|---|---|
+| The automated lab's BOFN | 365 | 0.002 h (7.2 s) | aluminum's print node (2 outputs): day 235.2, n = 162, 154 kept; 7 fits, 133 rebuilds. Its atomize node: day 288.7, n = 181, 180 kept; 3, 277. Copper's ded node (3 outputs): day 339.8, n = 240, 236 kept; 3, 123 | aluminum's print 1,413 (154); copper's ded 740 (236) | 1.56 h | 6.8 s | 14 min |
+| The conventional lab's BOFN | 730 | 0.002 h (7.2 s) | aluminum's print node: day 546.5, n = 162, 154 kept; 2 fits, 9 rebuilds | print 270 (154) | 0.43 h | 6.8 s | 15 min |
+| The automated lab's GP-BO | 365 | 0.00018 h (0.65 s) | aluminum's GP: day 276.2, n = 99, 98 kept; 1 fit, 59 rebuilds | 163 (98) | 0.061 h | 0.7 s | 7 min |
+
+* **Each switch came where the law puts it.** Nine switches (a node's outputs switch together), each at its first fit
+  past the law's rows (`think6.bound_rows` at the run's threshold), keeping exactly those rows and recording the law's
+  predicted hours, its day, n and why ([`pilot.json`](../out/twin6/checks/r6g/pilot.json), `switches_vs_law`).
+* **Past the switch the GPs keep learning.** Aluminum's print node in the automated lab took in 1,251 more rows after
+  its switch, each fit on 154 of them drawn afresh (the newest half among them), refitting 7 times as its rows grew
+  by 40 % and rebuilding 133 times in between; copper's ded node took in 500.
+* **The bound holds every suggestion under the threshold.** The longest was 0.0019 h (6.8 s) in both BOFN runs,
+  against 0.002 h (round 6f's conventional BOFN, unbounded, had one of 10 s), and none was held past the hour.
+* **The automated lab's first year** (round 6c's engine, seed 0) started slowly and then ran fast in aluminum: by day
+  120 aluminum had 12 atomize results and no other node had rows (so a first try over 120 days switched nothing), and
+  by day 365 its print node had 1,413 rows, against the cost model's 980 (tier 1's two-year rates, linear in days).
+  Copper was slower than the model: its ded node had 740 rows (the model's 1,370), and its network was asked 350
+  times in the year (the model's about 3,140). So the model's switch days (18.5) are approximate: at this pace
+  aluminum's print node would pass the grid's 1,878 rows early in its second year, not around day 700, and copper's
+  ded node its 1,661 later than day 444. ORC's first tasks will show the real pace (`orc.sh status`).
+* **The charges are the laws'.** At these small subsets the decision law's constant dominates (aluminum's decision
+  alone is 5.7 s at any n), so the automated BOFN's year was charged 1.56 h while the whole run took 14 minutes here.
+  The conventional BOFN's two years were charged 0.43 h (round 6f's pilot, unbounded: 0.44 h, its print node at 288
+  rows), GP-BO's year 0.061 h (round 6f's: 0.066 h, 183 rows). These are one seed each, at thresholds hundreds to
+  thousands of times below the grid's, so they say nothing yet about what the bound does to results; `bound_max` and
+  the grid will.
+
+### 18.7 The reference, the checks, the tests and the plans
+
+Everything here ran on this job's EPYC 9V45 under round 6's pin. Round 6g's final twin tree is **`8a547b5`** (commit
+`a4d66d4`). The engine is the same on three trees: `f2c824c`, on which the references were written and the timing
+study and two of the pilot's runs ran; `4e9d504`, which changed only comments, and on which the automated BOFN's pilot
+ran and both GP checks matched; and `8a547b5`, which changed three tests and added a constant (below).
+
+* **Round 6g's GP reference** ([`checks/gpcheck_r6g.json`](../out/twin6/checks/gpcheck_r6g.json), `python -m
+  twin.gpcheck6 write-r6g`, 223 s). At the grid's threshold a short run never switches: the bounds are 205-366 rows a
+  node even at ten seconds a suggestion (aluminum's decision alone is 5.7 s at any n), and copper's nodes have at most 8
+  rows by day 270. So the check's round 6g runs fix every GP's bound at 8 rows (`bound_m`, `gpcheck6.R6G_M`): the
+  automated lab's BOFN over 270 days (aluminum's ten node outputs switch on days 80-255, its print node reaching 531
+  rows on its 8; copper's never pass 8) and its GP-BO over 450 days (aluminum's GP switches on day 186, copper's on day
+  369). Both rules (`recent_rows`, `subset_rows`) and the refits on growth run in them.
+* **Round 6c's GP reference, re-written on round 6g's engine** ([`checks/gpcheck_r6c.json`](../out/twin6/checks/gpcheck_r6c.json),
+  312 s): its three runs' event logs and GP states are round 6f's exactly; their rows carry the switch's name and
+  report, which is all that differs (18.1).
+* **Both GP checks match**, on `4e9d504` (commit `73aed8e`) and again on the final tree `8a547b5` (commit
+  `2136902`):
+  * `python -m twin.gpcheck6` ([`gpcheck_check_2136902.json`](../out/twin6/checks/gpcheck_check_2136902.json),
+    739 s; 766 s on `4e9d504`): the kernel probe, the short runs against all four references (round 6's, the
+    Dec 4 switches', round 6c's and round 6g's) and the day-300 network states. No problems; no versions differ.
+  * `python -m twin.gpcheck6 resume` ([`gpcheck_resume_2136902.json`](../out/twin6/checks/gpcheck_resume_2136902.json),
+    771 s; 816 s on `4e9d504`): all 13 runs, stopped at a checkpoint, saved, loaded in a new process and carried
+    on, give their uninterrupted runs' rows, logs and GP states. Round 6g's two stop on days 135 (BOFN) and 225
+    (GP-BO), after aluminum's GPs switched and before copper's GP-BO did. Their checkpoints were 0.7-1.9 MB, and
+    10.8-13.2 MB from day 300.
+* **The tests.** Round 6's suites and round 6f's and 6g's, in two processes: `test_round6`, `test_round6b`, `test_like6`
+  and `test_market6` (48 tests), and `test_round6c`, `test_saas6`, `test_think6` and `test_bound6g` (48, 9 of them round
+  6g's). On `4e9d504` 93 passed and three failed, all three about round 6g's additions: `test_round6`'s and
+  `test_round6c`'s `test_grid` asked every experiment but the decade's and the SAAS comparison's for 16 seeds, all three
+  policies and two years, which `bound_max` (BOFN only, 12 seeds a threshold, five years, like `saas_max`) is not, and
+  `test_round6c`'s `test_switches_and_ids` listed round 6f's seven switches. The tests now know `bound_max`
+  (`bench6.BOUND_EXPERIMENTS`) and the eighth switch (commit `a4d66d4`), the only change from `4e9d504` to the final
+  tree `8a547b5`. On `8a547b5` all 96 pass: the first 48 in 492 s, the other 48 in 249 s. `test_bound6g` covers the
+  law's bound, the subset rule, a GP's switch and its refreshed subset with refits on growth, the GP check's fixed
+  bound, a network node's rule, off and below the threshold being round 6f's, SAASBO's switch then the bound, the
+  switch's place in the grid, and the cost model.
+* **The plans** (`slices/cut_r6g.sh`): round 6f's ten ORC plans and the new `bound_max`, cut on `f2c824c` (commit
+  `ed1781a`), again on `4e9d504` (commit `73aed8e`) and on the final tree `8a547b5` (commit `a4d66d4`), each cut
+  differing from the one before only in its tree and commit; the seven Actions plans left as round 6f cut them.
+  [`checks/r6g/plans_check.py`](../out/twin6/checks/r6g/plans_check.py) checks every ORC plan's tree against the branch
+  head, the helper's own steps on each, every Actions plan byte for byte against `claude/twin-round6`'s and its tree
+  against that branch's (`619127a`), and that each plan is its experiments' side of the split, every run in exactly one
+  plan: **1,348 runs, ok** ([`plans_check.json`](../out/twin6/checks/r6g/plans_check.json)).
+
+### 18.8 Where each plan runs, and what ORC needs
+
+[`checks/r6g/budget.md`](../out/twin6/checks/r6g/budget.md), on the 9V45; on ORC a task is one Slurm task of
+`TIME=24:00:00` with the plan's `HOURS` of runs, and 7763 stands for its Zen 3 nodes:
+
+| Plan | Runs | CPU-hours | Round 6f's | Tasks a job, 9V45 / 7763 | Round 6f's | `HOURS` | `MEM` |
+|---|---|---|---|---|---|---|---|
+| `tier1b_orc` | 32 | 6,771 | 27,689 | 13 / 26 | 53 / 112 | 21 | 24G |
+| `tier2_orc` | 224 | 9,235 | 11,784 | 6 / 12 | 8 / 16 | 22 | 24G |
+| `tier3_orc` | 64 | 2,752 | 3,480 | 3 / 5 | 4 / 7 | 22 | 24G |
+| `tier4_orc` | 128 | 5,504 | 6,960 | 4 / 9 | 5 / 11 | 22 | 24G |
+| `tier5_orc` | 32 | 1,408 | 1,772 | 3 / 6 | 4 / 7 | 22 | 24G |
+| `saas_orc` | 48 | 3,566 | 3,569 | 8 / 17 | 8 / 17 | 22 | 16G |
+| `saas_max` | 24 | 5,532 | 5,532 | 18 / 36 | 18 / 36 | 21 | 16G |
+| `saas_bofn` | 12 | 1,244 | 1,244 | 5 / 10 | 5 / 10 | 22 | 16G |
+| `bound_max` (new) | 24 | 4,331 | - | 12 / 25 | - | 20 | 48G |
+| `decade_pkgfn3` | 12 | 7,824 | 108,590 | 32 / 66 | 394 / 827 | 21 | 32G |
+| `decade_bofn3` | 12 | 5,252 | 85,253 | 21 / 44 | 309 / 649 | 21 | 32G |
+| **ORC** | **612** | **53,420** | | | | | |
+
+The Actions plans are round 6f's: 736 runs, 536 CPU-hours.
+
+* **The decade networks are runnable now.** Bounded, a ten-year run of BOFN is about 440 CPU-hours and of pKGFN about
+  650, its memory a few GB: 21 and 32 tasks a job back to back at the 9V45's speed, **44 and 66 on Zen 3** (about 39
+  and 58 days of tasks, plus queue time and the gaps between them), against 649 and 827 unbounded. They are the
+  longest chains of any plan; whether to run them at 0.5 h, or at a lower threshold, is Sterling's call (18.10).
+* **`HOURS`** stays under `TIME` by the GP check, the last simulated day and the save. Bounded, a network's late day
+  is its decisions on the bound's rows (about 0.3 h on the reference machine) and, every few weeks, a refit of a
+  node's outputs (up to 0.5 h): up to about 2 h on Zen 3. Its save pickles 2-3 GB (no node holds more than its
+  bound's rows) and xz's it in 3-5 minutes on the 9V45, about 10 on Zen 3. So **21** for the five- and ten-year
+  networks (19 in round 6f, when a five-year run's late day took up to 3.2 h on Zen 3 and its save an hour), 22 for
+  the two-year networks, `saas_orc` and `saas_bofn` as before, 21 for `saas_max` as before, and 20 for `bound_max`,
+  whose 1-hour bound means a refit of up to an hour on the reference machine.
+* **`MEM`**, for a task's four runs saving at once: each run's GPs at its horizon's end in the cost model at 105
+  bytes for each output's rows squared, plus 0.6 GB, and a quarter more (the timing study's bounded save peaked at
+  8.2 GB, 117 bytes with the 0.6 GB). A bounded network run is at most about 6 GB at five or ten years (6.6 GB at
+  `bound_max`'s 1 h), so **24G** for the five- and two-year networks (192G and 48G in round 6f), **32G** for the decade
+  networks, **48G** for `bound_max`; the SAAS plans keep 16G.
+* **Checkpoints** are 1.3-1.5 GB on disk for a bounded network run at its largest, against about 6 GB for a five-year
+  run unbounded (17.10): about 50 GB for `tier1b_orc.json`'s 32 runs by their last task.
+* **Everything else is as round 6f wrote it** (17.10, `slices/README.md`): `CONSTRAINT=zen3`, `QOS=normal`, a cron
+  line a plan, `fetch` from a later session.
+
+### 18.9 To run
+
+Round 6f's Actions plans run from `claude/twin-round6` (Sterling's note: dispatched), on round 6f's tree; this branch
+merges after their waves finish. The ORC plans are cut on this branch's tree, so in the ORC session name the
+branch on each submit (`orc.sh submit twin PLAN [BRANCH]`; its default is `claude/twin-round6`, whose tree is round
+6f's until the merge, which `submit` would refuse):
+
+```bash
+ORC=~/byu-vcl/hpc/byu_rc/orc.sh
+B=claude/issue-557-20261209-2227
+bash $ORC setup twin $B                                                   # its requirements are round 6f's
+sacctmgr -n show qos normal format=MaxWall; sinfo -p m12 -o '%P %l %m'    # wall time and memory a node (read-only)
+CONSTRAINT=zen3 MEM=24G HOURS=21 bash $ORC submit twin out/twin6/slices/tier1b_orc.json $B     # 8 jobs
+for t in 2 3 4 5; do CONSTRAINT=zen3 MEM=24G HOURS=22 bash $ORC submit twin out/twin6/slices/tier${t}_orc.json $B; done
+CONSTRAINT=zen3 MEM=16G HOURS=22 bash $ORC submit twin out/twin6/slices/saas_orc.json $B       # 6 jobs
+CONSTRAINT=zen3 MEM=16G HOURS=21 bash $ORC submit twin out/twin6/slices/saas_max.json $B       # 4 jobs
+CONSTRAINT=zen3 MEM=16G HOURS=22 bash $ORC submit twin out/twin6/slices/saas_bofn.json $B      # 3 jobs
+CONSTRAINT=zen3 MEM=48G HOURS=20 bash $ORC submit twin out/twin6/slices/bound_max.json $B      # 6 jobs
+CONSTRAINT=zen3 MEM=32G HOURS=21 bash $ORC submit twin out/twin6/slices/decade_pkgfn3.json $B  # 3 jobs
+CONSTRAINT=zen3 MEM=32G HOURS=21 bash $ORC submit twin out/twin6/slices/decade_bofn3.json $B   # 3 jobs
+bash $ORC status twin out/twin6/slices/tier1b_orc.json                    # after the first GP check
+```
+
+then one cron line a plan with its `MEM`, `HOURS` and the branch, e.g.
+
+```
+17 */3 * * * bash -lc 'CONSTRAINT=zen3 MEM=32G HOURS=21 bash ~/byu-vcl/hpc/byu_rc/orc.sh submit twin out/twin6/slices/decade_bofn3.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1
+```
+
+and `fetch` from a later session as before. The first submit fixes each plan to the branch's head and refuses unless
+its `vertical-lab/twin` is `8a547b5`: once the branch is merged, `claude/twin-round6` has that tree too, as long as
+nothing else changes `twin/` there. Round 6g's plans have round 6f's names, and `submit` keeps a plan it already knows
+to its first commit whatever branch is named, so if any was first-submitted from round 6f's tree, move its
+`~/vcl_hpc/twin6/<name>` and `.plans/<file>` aside first (`slices/README.md`). All at once that is 94 tasks of 4 CPUs
+(376 cores), about 2.3 TB of memory asked for, and 53,420 CPU-hours at the plans' estimates (9V45), more on Zen 3;
+`THROTTLE=k` holds a plan to k tasks at a time. Everything is simulated.
+
+### 18.10 Left for later, and what Sterling decides
+
+* **The decade networks' length.** At 0.5 h they are 44 (BOFN) and 66 (pKGFN) tasks of 21 hours back to back on Zen 3,
+  the longest chains on ORC. Their decisions are most of it, so a lower threshold shortens them only so far: at 0.25 h
+  BOFN's run is about 266 hours charged instead of 377, at 0.1 h 171. Running them at 0.5 h keeps the grid's
+  threshold; a lower one would need its own `bound_h` in `decade_*` and a re-cut. **Sterling's call.**
+* **The network rule rests on a small study** (12 noisy cases, two of aluminum's nodes, round 6's engine). When
+  `tier1b_orc`'s and `bound_max`'s rows come back, comparing BOFN at 0.25, 0.5 and 1 h will show whether the bound
+  changes the outcome at all; if it does, a larger study of the rule on round 6c's own states is the next step.
+* **Not piloted at the grid's threshold:** an automated network run reaches the bound in its second year at the
+  earliest (by the cost model copper's ded node around day 440; at the pilot's pace aluminum's print node early in
+  year two), hours of compute even bounded. The pilot at a lowered threshold, the timing study at the grid's sizes and
+  the GP check's runs at a fixed bound cover the bounded code; ORC's first tasks will be the first runs to switch at
+  0.5 h, and each switch is in the row's report.
+* **The cost model's pace** (18.5, 18.6): its rows grow at tier 1's rates, linearly; round 6c's automated lab starts
+  more slowly, then grows aluminum's print rows faster and copper's more slowly. The switch days and the plans' hours
+  are approximate; `orc.sh status` shows the real seconds a simulated day from the first task.
+* **SAASBO's acquisition law** (round 6f's `saas_acq`) was fitted, like GP-BO's, on acquisitions whose numpy BLAS ran
+  on four threads (18.3). GP-BO's takes less on one thread than the wall-clock its law was fitted on; SAASBO's wasn't
+  re-timed. A later timing study should set one thread before numpy loads, as `checks/r6g/timing.py` now does.
+* **JAX stays outside the GP check** (17.12): no SAAS run is in it.

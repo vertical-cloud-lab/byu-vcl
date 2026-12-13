@@ -1,0 +1,126 @@
+{
+ "cases": [
+  {
+   "policy": "bofn3",
+   "node": "atomize",
+   "output": 0,
+   "N": 179,
+   "m": 90
+  },
+  {
+   "policy": "bofn3",
+   "node": "atomize",
+   "output": 0,
+   "N": 179,
+   "m": 45
+  },
+  {
+   "policy": "bofn3",
+   "node": "print",
+   "output": 0,
+   "N": 389,
+   "m": 194
+  },
+  {
+   "policy": "bofn3",
+   "node": "print",
+   "output": 0,
+   "N": 389,
+   "m": 97
+  },
+  {
+   "policy": "bofn3",
+   "node": "print",
+   "output": 1,
+   "N": 389,
+   "m": 194
+  },
+  {
+   "policy": "bofn3",
+   "node": "print",
+   "output": 1,
+   "N": 389,
+   "m": 97
+  },
+  {
+   "policy": "pkgfn3",
+   "node": "atomize",
+   "output": 0,
+   "N": 210,
+   "m": 105
+  },
+  {
+   "policy": "pkgfn3",
+   "node": "atomize",
+   "output": 0,
+   "N": 210,
+   "m": 52
+  },
+  {
+   "policy": "pkgfn3",
+   "node": "print",
+   "output": 0,
+   "N": 576,
+   "m": 288
+  },
+  {
+   "policy": "pkgfn3",
+   "node": "print",
+   "output": 0,
+   "N": 576,
+   "m": 144
+  },
+  {
+   "policy": "pkgfn3",
+   "node": "print",
+   "output": 1,
+   "N": 576,
+   "m": 288
+  },
+  {
+   "policy": "pkgfn3",
+   "node": "print",
+   "output": 1,
+   "N": 576,
+   "m": 144
+  }
+ ],
+ "mean_rank": {
+  "6g": {
+   "RMSE": 4.67,
+   "log density": 4.5,
+   "rank corr.": 3.25,
+   "all": 4.14
+  },
+  "6g_both": {
+   "RMSE": 4.0,
+   "log density": 3.67,
+   "rank corr.": 3.67,
+   "all": 3.78
+  },
+  "6g_spread": {
+   "RMSE": 3.08,
+   "log density": 3.25,
+   "rank corr.": 3.42,
+   "all": 3.25
+  },
+  "newest": {
+   "RMSE": 2.75,
+   "log density": 2.58,
+   "rank corr.": 4.33,
+   "all": 3.22
+  },
+  "half": {
+   "RMSE": 2.83,
+   "log density": 2.83,
+   "rank corr.": 2.67,
+   "all": 2.78
+  },
+  "random": {
+   "RMSE": 3.67,
+   "log density": 4.17,
+   "rank corr.": 3.67,
+   "all": 3.84
+  }
+ }
+}

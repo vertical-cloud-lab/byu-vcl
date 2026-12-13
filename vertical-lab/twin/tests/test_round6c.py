@@ -34,8 +34,9 @@ def _short(cfg, days):
 def test_switches_and_ids():
     assert B6.R6C_KEYS == R6C.R6C
     assert R6C.r6c_of(None) == {} and R6C.r6c_of({"r6c": True}) == {k: True for k in R6C.R6C}
-    on = dict(used=True, hetero=True, stock=True, consum=True, cold=True, uncap=True, think=True)
+    on = dict(used=True, hetero=True, stock=True, consum=True, cold=True, uncap=True, think=True, bound=True)
     assert R6C.r6c_of({"r6c": {"used": False}}) == dict(on, used=False)
+    assert R6C.r6c_of({"r6c": {"bound": False}}) == dict(on, bound=False) and B6._r6c("no-bound") == {"bound": False}
     assert R6C.r6c_of({"r6c": {"consum": False}}) == dict(on, consum=False)
     assert R6C.r6c_of({"r6c": {"cold": False}}) == dict(on, cold=False)
     assert R6C.r6c_of({"r6c": {"uncap": False, "think": False}}) == dict(on, uncap=False, think=False)
@@ -69,9 +70,11 @@ def test_grid():
     dec = E["decade"] + E["decade_pkgfn3"] + E["decade_bofn3"]
     assert len(dec) == 2 * 3 * B6.FLOOR and all(c["days"] == B6.DECADE for c in dec)
     assert {c["seed"] for c in dec} == set(range(B6.FLOOR))
-    # every sensitivity runs two years, against the grid's two-year readout of the same seeds
+    # every sensitivity runs two years, against the grid's two-year readout of the same seeds (but the threshold
+    # sensitivities of round 6f's SAASBO and round 6g's bound, five years like the arms they vary)
     for n, cs in E.items():
-        if n not in ("arms_pre", "arms") and not n.startswith("decade") and n not in B6.SAAS_EXPERIMENTS:
+        if (n not in ("arms_pre", "arms") and not n.startswith("decade") and n not in B6.SAAS_EXPERIMENTS
+                and n not in B6.BOUND_EXPERIMENTS):
             assert all(c["days"] == B6.SENS_DAYS and c["opts"].get("r6c") for c in cs), n
     # round 6d: with the consumables' opening stock on the shelf at t = 0, pre60 is moot and leaves the grid
     assert "pre60" not in E and "pre60" not in B6.TIERS and set(B6.TIERS) == set(E)

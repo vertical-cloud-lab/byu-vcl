@@ -188,13 +188,15 @@ def test_grid():
         for c in cfgs:
             groups.setdefault((name, B6.group_key(c)), []).append(c["seed"])
     # 16 seeds for every arm (the SAAS comparison's too, from round 6f); the decade run's 12 (round 6c, 2026-12-05:
-    # Sterling's "at least 12"), SAASBO's threshold sensitivity's and BOFN-SAAS's
-    short = lambda name: name.startswith("decade") or (name in B6.SAAS_EXPERIMENTS and name != "saas")
+    # Sterling's "at least 12"), SAASBO's threshold sensitivity's and BOFN-SAAS's, and round 6g's bound_max's (the
+    # bound's threshold sensitivity, BOFN only: test_bound6g.py)
+    short = lambda name: (name.startswith("decade") or (name in B6.SAAS_EXPERIMENTS and name != "saas")
+                          or name in B6.BOUND_EXPERIMENTS)
     assert all(sorted(s) == list(range(B6.FLOOR if short(name) else 16))
                for (name, _), s in groups.items())
     for name in B6.EXPERIMENTS:                                              # every sensitivity with all three
-        if name.startswith("decade") or name in B6.SAAS_EXPERIMENTS:        # (the SAAS comparison: test_saas6.py)
-            continue
+        if name.startswith("decade") or name in B6.SAAS_EXPERIMENTS + B6.BOUND_EXPERIMENTS:   # (the SAAS comparison:
+            continue                                                         # test_saas6.py; bound_max: test_bound6g)
         pols = {c["policy"] for c in B6.EXPERIMENTS[name]}
         assert pols == {"fast", "bofn3", "pkgfn3"}, name
     assert {c["policy"] for n in B6.EXPERIMENTS if n.startswith("decade") and n not in B6.SAAS_EXPERIMENTS

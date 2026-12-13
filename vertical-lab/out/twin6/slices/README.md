@@ -228,3 +228,82 @@ then one cron line a plan, with its `MEM` and `HOURS`, and `fetch` from a later 
 were submitted at once, it would be 81 tasks of 4 CPUs: 324 cores and 4.6 TB of memory (8 x 192 GB, 60 x 48 GB, 13 x
 16 GB). That is about 62,000 CPU-hours at the plans' estimates (9V45), and more on Zen 3. `THROTTLE=k` holds a plan to
 k tasks at a time (orc.sh). Everything is simulated.
+
+## Round 6g: every GP bounded, and the ORC plans re-cut (Sterling, issue 557, 2026-12-09)
+
+Round 6g (notes 18) adds one switch, `bound`, on for every plan: once a suggestion that refits a default GP would
+take more than **0.5 h** on the reference machine (SAASBO's threshold), the GP fits on a fixed number of its rows,
+chosen afresh at every fit: 2,408 for GP-BO's GP, and 1,650-2,400 for a network's node, depending on its outputs. So
+the automated lab's GPs stop growing without end, and **the two network decade plans can run**:
+
+* a ten-year run takes about 440 CPU-hours with BOFN and 650 with pKGFN (7,100 and 9,000 unbounded), and a five-year
+  run 170 and 253 (726 and 1,005); GP-BO and SAASBO are unchanged to five years, because they first reach the bound
+  in year six (`../checks/r6g/cost6g.md`);
+* a bounded network run holds at most about 6 GB, and its checkpoint is 1.3-1.5 GB on disk at its largest
+  (`../checks/r6g/timing.py`, the timing study's bounded save).
+
+**Only the ORC plans are re-cut** (`cut_r6g.sh`), on twin tree `8a547b5` (commit `a4d66d4`), with a new one,
+`bound_max` (the automated lab's BOFN at 0.25 h and 1 h instead of 0.5 h, 12 seeds each, five years). **The Actions
+plans stay as round 6f cut them** (tree `619127a`, commit `54b34a1`), because they run from `claude/twin-round6` on
+round 6f's tree, and none of their runs reaches a bound: the conventional lab's largest node has about 1,350 rows by
+year ten. [`../checks/r6g/plans_check.py`](../checks/r6g/plans_check.py) checks every ORC plan against this branch's tree,
+every Actions plan byte for byte against `claude/twin-round6`'s, and that every run of their experiments is in exactly
+one plan ([`plans_check.json`](../checks/r6g/plans_check.json): 1,348 runs, ok).
+[`../checks/r6g/budget.md`](../checks/r6g/budget.md) tabulates them.
+
+| Plan | Runs | CPU-hours (9V45) | Round 6f's | Jobs | `HOURS` | Tasks a job (9V45 / 7763) | Round 6f's | `MEM` a task |
+|---|---|---|---|---|---|---|---|---|
+| [`tier1b_orc.json`](tier1b_orc.json) | 32 | 6,771 | 27,689 | 8 | 21 | 13 / 26 | 53 / 112 | 24G |
+| [`tier2_orc.json`](tier2_orc.json) | 224 | 9,235 | 11,784 | 21 | 22 | 6 / 12 | 8 / 16 | 24G |
+| [`tier3_orc.json`](tier3_orc.json) | 64 | 2,752 | 3,480 | 16 | 22 | 3 / 5 | 4 / 7 | 24G |
+| [`tier4_orc.json`](tier4_orc.json) | 128 | 5,504 | 6,960 | 16 | 22 | 4 / 9 | 5 / 11 | 24G |
+| [`tier5_orc.json`](tier5_orc.json) | 32 | 1,408 | 1,772 | 8 | 22 | 3 / 6 | 4 / 7 | 24G |
+| [`saas_orc.json`](saas_orc.json) | 48 | 3,566 | 3,569 | 6 | 22 | 8 / 17 | 8 / 17 | 16G |
+| [`saas_max.json`](saas_max.json) | 24 | 5,532 | 5,532 | 4 | 21 | 18 / 36 | 18 / 36 | 16G |
+| [`saas_bofn.json`](saas_bofn.json) | 12 | 1,244 | 1,244 | 3 | 22 | 5 / 10 | 5 / 10 | 16G |
+| [`bound_max.json`](bound_max.json) (new) | 24 | 4,331 | - | 6 | 20 | 12 / 25 | - | 48G |
+| [`decade_pkgfn3.json`](decade_pkgfn3.json) | 12 | 7,824 | 108,590 | 3 | 21 | 32 / 66 | 394 / 827 | 32G |
+| [`decade_bofn3.json`](decade_bofn3.json) | 12 | 5,252 | 85,253 | 3 | 21 | 21 / 44 | 309 / 649 | 32G |
+| **ORC** | **612** | **53,420** | | **94** | | | | |
+
+The decade networks are now the longest chains: 44 (BOFN) and 66 (pKGFN) tasks of 21 hours back to back on Zen 3,
+about 39 and 58 days plus queue time. `tier1b_orc.json` is 26 tasks, about 23 days.
+
+**What changes on ORC, beyond round 6f's table above:**
+
+| | What | Why |
+|---|---|---|
+| **The branch, on every first submit** | Name it: `orc.sh submit twin PLAN claude/issue-557-20261209-2227` | `submit` defaults to `claude/twin-round6`, whose tree is round 6f's until this branch merges, so it would refuse these plans (`re-cut the plan on this engine first`). The first submit fixes a plan to the branch's head; the cron line's later submits carry on from there. Once merged, `claude/twin-round6` has the same tree, as long as nothing else in `twin/` changes |
+| **A plan submitted before** | If any of these plans was first-submitted from round 6f's tree, move `~/vcl_hpc/twin6/<name>` and `~/vcl_hpc/twin6/.plans/<file>` aside first | Round 6g's plans have round 6f's names. `submit` keeps a plan it already knows to its first commit and ignores the branch, so it would carry on round 6f's unbounded runs |
+| **`HOURS`** | 21 for `tier1b_orc.json` (19 in round 6f), the decade networks and `saas_max.json`; 22 for `tier2_orc.json` ... `tier5_orc.json`, `saas_orc.json` and `saas_bofn.json`; 20 for `bound_max.json`; `TIME=24:00:00` | Bounded, a network's late day is its decisions on the bound's rows (about 0.3 h on the reference machine) and, every few weeks, a refit of a node's outputs (up to 0.5 h, an hour at `bound_max`'s 1 h): up to about 2 h on Zen 3. Its save pickles 2-3 GB and xz's it in 3-5 minutes on the 9V45, about 10 on Zen 3 |
+| **`MEM`** | 24G for the five- and two-year networks (192G and 48G in round 6f), 32G for the decade networks, 48G for `bound_max.json`, 16G for the SAAS plans | A task's 4 runs save together. A bounded network run peaks at about 4.6 GB at five years and 6 GB at ten (6.6 GB at `bound_max`'s 1 h), from the cost model's rows at 105 bytes for each output's rows squared plus 0.6 GB, with a quarter more. The timing study's bounded save, with every node at its bound in both campaigns, peaked at 8.2 GB |
+| **Checkpoints** | 1.3-1.5 GB on disk for a bounded network run at its largest | About 50 GB for `tier1b_orc.json`'s 32 runs by their last task (about 200 GB unbounded) |
+
+**The steps, in an ORC session** (only Sterling can start one; nothing was submitted):
+
+```bash
+ORC=~/byu-vcl/hpc/byu_rc/orc.sh
+B=claude/issue-557-20261209-2227
+bash $ORC setup twin $B                                                   # round 6f's requirements; skip if built
+sacctmgr -n show qos normal format=MaxWall; sinfo -p m12 -o '%P %l %m'    # wall time and memory a node (read-only)
+CONSTRAINT=zen3 MEM=24G HOURS=21 bash $ORC submit twin out/twin6/slices/tier1b_orc.json $B     # 8 tasks of 4 CPUs
+for t in 2 3 4 5; do CONSTRAINT=zen3 MEM=24G HOURS=22 bash $ORC submit twin out/twin6/slices/tier${t}_orc.json $B; done
+CONSTRAINT=zen3 MEM=16G HOURS=22 bash $ORC submit twin out/twin6/slices/saas_orc.json $B       # 6 tasks
+CONSTRAINT=zen3 MEM=16G HOURS=21 bash $ORC submit twin out/twin6/slices/saas_max.json $B       # 4 tasks
+CONSTRAINT=zen3 MEM=16G HOURS=22 bash $ORC submit twin out/twin6/slices/saas_bofn.json $B      # 3 tasks
+CONSTRAINT=zen3 MEM=48G HOURS=20 bash $ORC submit twin out/twin6/slices/bound_max.json $B      # 6 tasks
+CONSTRAINT=zen3 MEM=32G HOURS=21 bash $ORC submit twin out/twin6/slices/decade_pkgfn3.json $B  # 3 tasks
+CONSTRAINT=zen3 MEM=32G HOURS=21 bash $ORC submit twin out/twin6/slices/decade_bofn3.json $B   # 3 tasks
+bash $ORC status twin out/twin6/slices/tier1b_orc.json                    # after the first GP check
+```
+
+then one cron line a plan, with its `MEM`, `HOURS` and the branch, e.g.
+
+```
+17 */3 * * * bash -lc 'CONSTRAINT=zen3 MEM=32G HOURS=21 bash ~/byu-vcl/hpc/byu_rc/orc.sh submit twin out/twin6/slices/decade_bofn3.json claude/issue-557-20261209-2227' >> ~/vcl_hpc/logs/cron.log 2>&1
+```
+
+and `fetch` from a later session, on this branch's checkout until it merges. Submitted all at once, that is 94 tasks
+of 4 CPUs (376 cores) and about 2.3 TB of memory (69 x 24 GB, 13 x 16 GB, 6 x 48 GB, 6 x 32 GB), about 53,400
+CPU-hours at the plans' estimates (9V45), more on Zen 3. `THROTTLE=k` holds a plan to k tasks at a time. Everything
+is simulated.
