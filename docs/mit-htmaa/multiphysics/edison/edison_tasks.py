@@ -103,10 +103,11 @@ def _dump(obj):
     return obj
 
 
-def wait(poll_s: int = 120, max_s: int = 3300) -> None:
+def wait(poll_s: int = 90, max_s: int = 3300) -> None:
     c = client()
     start = time.time()
-    pending = {p.parent.name: json.loads(p.read_text())["task_id"] for p in HERE.glob("*/_task_id.json")}
+    pending = {p.parent.name: json.loads(p.read_text())["task_id"] for p in HERE.glob("*/_task_id.json")
+               if not (p.parent / "task_verbose.json").exists()}
     done = {}
     while pending and time.time() - start < max_s:
         for slug, tid in list(pending.items()):
@@ -127,14 +128,20 @@ def save(slug: str, task) -> None:
     data = _dump(task)
     (out / "task_verbose.json").write_text(json.dumps(data, indent=2, default=str) + "\n")
     env = data.get("environment_frame") or {}
-    state = (env.get("state") or {}).get("state") or {}
-    resp = state.get("response") or {}
-    answer = resp.get("answer") or {}
-    formatted = answer.get("formatted_answer") or answer.get("answer") or ""
-    if formatted:
-        (out / "answer.md").write_text(formatted + "\n")
-    print(slug, "saved; formatted answer chars:", len(formatted), flush=True)
+    answer = (((env.get("state") or {}).get("state") or {}).get("response") or {}).get("answer") or {}
+    if answer.get("answer"):
+        (out / "answer.md").write_text(answer["answer"].rstrip() + "\n")
+    if answer.get("formatted_answer"):
+        (out / "formatted_answer.md").write_text(answer["formatted_answer"].rstrip() + "\n")
+    if answer.get("references"):
+        (out / "references.md").write_text(answer["references"].rstrip() + "\n")
+    for name, body in (answer.get("artifacts") or {}).items():
+        (out / f"{name}.md").write_text(str(body).rstrip() + "\n")
+    print(slug, "saved; answer chars:", len(answer.get("answer") or ""), flush=True)
 
 
 if __name__ == "__main__":
-    {"submit": submit, "wait": wait}[sys.argv[1]]()
+    if sys.argv[1] == "wait":
+        wait(max_s=int(sys.argv[2]) if len(sys.argv) > 2 else 3300)
+    else:
+        submit()
