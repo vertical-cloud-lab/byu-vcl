@@ -1,0 +1,7 @@
+{
+  "task_id": "91e24d98-d6c3-4e4d-9618-6bee4a0fc038",
+  "job": "LITERATURE_HIGH",
+  "job_value": "job-futurehouse-paperqa3-high",
+  "query": "For laser powder bed fusion and directed energy deposition of metals, which integrated multiphysics or multiscale simulation frameworks or workflows chain together (1) powder spreading with the discrete element method, (2) melt-pool thermal-fluid CFD (e.g., OpenFOAM-based solvers such as laserbeamFoam or AdditiveFOAM, or FLOW-3D), (3) semi-analytical thermal models (Eagar-Tsai, Rosenthal, 3DThesis), (4) CALPHAD-derived thermophysical and solidification properties (Thermo-Calc, pycalphad, Scheil), (5) microstructure evolution (cellular automata such as ExaCA, phase field such as PRISMS-PF or MOOSE, kinetic Monte Carlo such as SPPARKS), (6) part-scale thermomechanical finite element analysis of residual stress and distortion, and (7) crystal-plasticity property prediction (ExaConstit, DAMASK)? Candidates include the ExaAM project, ORNL's Myna workflow tool, MOOSE-based applications, Thermo-Calc's Additive Manufacturing module, and commercial tools. For each, describe which stages are coupled, how data pass between them (one-way or two-way), validation against experiments (e.g., NIST AM-Bench), compute cost, and availability and licensing. Prefer peer-reviewed sources from 2015 to 2026.",
+  "submitted_utc": "2026-12-14T17:03:01Z"
+}

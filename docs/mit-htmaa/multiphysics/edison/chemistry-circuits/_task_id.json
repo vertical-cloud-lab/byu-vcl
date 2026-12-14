@@ -1,0 +1,7 @@
+{
+  "task_id": "70392f40-deb6-4047-b4d1-70710622cbe1",
+  "job": "LITERATURE",
+  "job_value": "job-futurehouse-paperqa3",
+  "query": "Which simulation frameworks couple aqueous geochemistry or electrochemistry codes (e.g., PHREEQC through PhreeqcRM, Reaktoro, Cantera) with CFD or finite-element transport (e.g., OpenFOAM-based porousMedia4Foam, OpenGeoSys, MOOSE's geochemistry module, DuMux, COMSOL), and which frameworks co-simulate electrical circuits (SPICE, ngspice, Xyce or Modelica) together with mechanical, thermal or electromagnetic physics (e.g., through the Functional Mock-up Interface, OpenModelica, Elmer or preCICE)? For each, describe the coupling approach (operator splitting, sequential non-iterative or iterative, co-simulation master algorithm), validation benchmarks, license and maturity.",
+  "submitted_utc": "2026-12-14T17:03:06Z"
+}

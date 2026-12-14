@@ -1,0 +1,7 @@
+{
+  "task_id": "fa2624a2-31df-408c-87a1-3a268bc5f9f6",
+  "job": "LITERATURE",
+  "job_value": "job-futurehouse-paperqa3",
+  "query": "Which open-source frameworks couple discrete element method (DEM) granular simulation with CFD, finite element structural analysis, and/or multibody or robot dynamics (e.g., CFDEMcoupling with OpenFOAM and LIGGGHTS, MFiX-DEM, Project Chrono including Chrono::DEM-Engine and Chrono::FSI, Yade coupled to OpenFOAM, MercuryDPM coupled to oomph-lib, Genesis, NVIDIA Warp and Newton, SOFA, Isaac Sim and PhysX), and how well have they been validated for fine cohesive powder handling such as auger or screw feeding and powder dosing, powder spreading for additive manufacturing, and gas atomization? Include the coupling method (resolved or unresolved CFD-DEM, one-way or two-way), GPU support, license, and maturity.",
+  "submitted_utc": "2026-12-14T17:03:04Z"
+}

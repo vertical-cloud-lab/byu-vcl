@@ -1,0 +1,7 @@
+{
+  "task_id": "4514f2e1-e368-4db2-93e1-1e750c37fa3c",
+  "job": "LITERATURE_HIGH",
+  "job_value": "job-futurehouse-paperqa3-high",
+  "query": "Which open-source multiphysics simulation frameworks and code-coupling libraries can combine two or more of the following simulation techniques in one coupled simulation: finite element structural or thermal analysis (e.g., CalculiX), finite volume CFD (e.g., OpenFOAM, including laser melt-pool solvers such as laserbeamFoam), the discrete element method for granular or powder flow (e.g., LIGGGHTS), CALPHAD thermodynamics (e.g., Thermo-Calc, pycalphad, Thermochimica), aqueous geochemistry and speciation (e.g., PHREEQC), rigid or soft multibody physics engines used in robotics (e.g., MuJoCo, Project Chrono), and circuit simulation (e.g., SPICE)? For each framework (for example preCICE, MOOSE, Elmer, Kratos Multiphysics, FEniCSx, DuMux, OpenGeoSys, MUSCLE3, MaMiCo, FMI-based co-simulation, CFDEMcoupling, Project Chrono), state which physics it couples, whether the coupling is monolithic or partitioned (and which coupling algorithms, e.g., implicit quasi-Newton), which existing solvers have adapters, its license, maturity and documented validation cases, and its known limitations. Also identify any coupling framework whose name sounds like 'CISE' and say what it is. Prefer peer-reviewed software papers and benchmarks from 2010 to 2026.",
+  "submitted_utc": "2026-12-14T17:03:00Z"
+}
