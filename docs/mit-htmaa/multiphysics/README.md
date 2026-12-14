@@ -59,7 +59,7 @@ autonomous-cnt-growth and an `INSTALL.md` in digital-alloy-lab.
 | --- | --- | --- | --- |
 | CFD + FEA (OpenFOAM + CalculiX) | **preCICE**; also Kratos CoSimulation, MOOSE, Elmer, 4C (each replacing one or both codes) | partitioned, implicit (IQN-ILS) | **Used twice** (§1) |
 | CFD + FEA + gas chemistry (+ Cantera) | Cantera in a scripted loop around the preCICE model; OpenFOAM–Cantera reacting-flow solvers ([Zhou 2022](https://doi.org/10.3390/aerospace9020102)) | operator splitting | **Used** (CNT cell, scripted) |
-| CFD + DEM (OpenFOAM + LIGGGHTS) | **CFDEMcoupling**; MFiX and MFiX-Exa (own CFD); Yade–OpenFOAM; OpenFOAM's own Lagrangian `DPMFoam`/MPPIC | unresolved, two-way | `DPMFoam` used and MFiX failed to install (powder-doser PR 196); CFDEMcoupling considered only |
+| CFD + DEM (OpenFOAM + LIGGGHTS) | **CFDEMcoupling** (frozen on OpenFOAM-6); Yade–OpenFOAM; Lethe and MFIX-Exa (own CFD); a research preCICE adapter for LIGGGHTS; OpenFOAM's own Lagrangian `DPMFoam`/MPPIC | unresolved, two-way | `DPMFoam` used and MFiX failed to install (powder-doser PR 196); CFDEMcoupling considered only |
 | DEM + FEA | **4C**; MercuryDPM + oomph-lib; Kratos DEM–FEM; Chrono (DEM + FEA) | in one code, or partitioned | **Used once:** 4C's DEM–FEM coupling for an 11 mg dose landing on a compliant pan, stopped at 48 of 70 ms (powder-doser PR 196, run 18) |
 | DEM + multibody / robot | **Project Chrono** (DEM-Engine with Chrono's multibody); Genesis, Newton (granular as MPM, not DEM); Isaac Sim and MATTERIX (PBD particles) | co-simulation | DEM-Engine run on ORC's P100s, and a MuJoCo model driving a LAMMPS DEM one way (both digital-alloy-lab PR 355); Isaac, MATTERIX and Newton tried on a CPU runner and failed or were toys (powder-doser PR 180) |
 | Multibody + circuit (PyChrono + ngspice) | **Chrono::Electronics**; Modelica / FMI; Simscape (commercial) | sequential, two-way | Not yet; we run both halves |
@@ -110,28 +110,41 @@ position-based particles, which look right but aren't calibrated contact models
 
 | Framework | What it joins | Coupling | GPU | License, latest release | Fit for us |
 | --- | --- | --- | --- | --- | --- |
-| **CFDEMcoupling** ([Goniva 2012](https://www.cfdem.com)) | OpenFOAM + LIGGGHTS: gas or liquid forces on grains, and grains' drag back on the flow; heat and species transfer | unresolved (volume-averaged) or resolved (immersed boundary), two-way | no | GPL | PLACEHOLDER-CFDEM |
-| **[MFiX](https://mfix.netl.doe.gov)** and MFiX-Exa (NETL; [Musser 2021](https://doi.org/10.1177/10943420211009293)) | Its own CFD + DEM (and particle-in-cell) | unresolved, two-way | MFiX-Exa: CUDA, HIP, SYCL | PLACEHOLDER-MFIX | MFiX failed to install on a runner (powder-doser PR 196); MFiX-Exa would run on ORC |
-| **[Project Chrono](https://projectchrono.org)** | Multibody and FEA; granular DEM (Chrono::DEM, formerly Chrono::GPU, and the separate [DEM-Engine](https://github.com/projectchrono/DEM-Engine)); SPH fluid and FSI (Chrono::FSI); peridynamics; FMI; and now preCICE | in one code, or co-simulation | DEM-Engine and Chrono::DEM need CUDA | BSD-3; 10.0.0 (2026-04-07), 11.0.0-beta.2 (2026-11-25) | **DEM-Engine already runs on ORC** (digital-alloy-lab PR 355); PyChrono already ran tensegrity. PLACEHOLDER-CHRONO |
-| Yade (+ OpenFOAM, + OOFEM); MercuryDPM (+ oomph-lib); Kratos (SwimmingDEM, DemStructuresCoupling) | CFD–DEM (Yade), DEM–FEM (Yade with OOFEM, MercuryDPM with oomph-lib, Kratos) | partitioned | no | open source | Yade and MercuryDPM already ran one-physics cases for the doser |
+| **CFDEMcoupling** ([PUBLIC](https://github.com/CFDEMproject/CFDEMcoupling-PUBLIC), [PFM fork](https://github.com/ParticulateFlow/CFDEMcoupling-PFM)) | OpenFOAM + LIGGGHTS: fluid forces on grains, and the grains' drag back on the flow; heat and species transfer | unresolved (volume-averaged) or resolved (immersed boundary), two-way | no | GPL-3.0+; 3.8.1 (2025-07-03), frozen | **Won't build against our OpenFOAM.** It is pinned to the Foundation's OpenFOAM-6 and LIGGGHTS 3.8.0, and its README says it will not be updated; the JKU fork is on OpenFOAM-6 too. Using it means a separate OpenFOAM-6 build. The commercial successor is Aspherix (DCS Computing) |
+| **[Yade](https://yade-dem.org/doc/FoamCoupling.html)** + OpenFOAM ([Angelidakis 2024](https://doi.org/10.1016/j.cpc.2024.109293)) | DEM + CFD, including free-surface `interFoam` | unresolved, two-way over MPI | no | GPL-2.0+; 2026.1.0 (2026-01-21) | The open CFD–DEM closest to our OpenFOAM: ESI v2006–v2312 and Foundation 10/11 are supported, v2506 untested. Yade already ran doser cases (powder-doser PR 196) |
+| **[Lethe](https://github.com/chaos-polymtl/lethe)** ([2026](https://doi.org/10.1016/j.cpc.2025.109880)) | CFD, DEM, and unresolved and resolved CFD–DEM in one deal.II code | in one code | no | Apache-2.0 or LGPL-2.1+; v1.2.0 (2026-09-01) | Would replace OpenFOAM and LIGGGHTS for powder-in-fluid problems; named as a melt-pool option in digital-alloy-lab PR 238 |
+| [MFiX](https://mfix.netl.doe.gov) and MFIX-Exa (NETL; [Musser 2021](https://doi.org/10.1177/10943420211009293)) | Its own CFD with DEM, coarse-grained particles or particle-in-cell | unresolved, two-way, one code | MFIX-Exa only (NVIDIA, AMD, Intel; spheres only) | no license file: free after registration, no redistribution, export limits; 26.1.4 (2026-11-20), MFIX-Exa 26.12 (2026-12-11) | MFiX failed to install on a runner (powder-doser PR 196); MFIX-Exa would run on ORC. Don't vendor it into a public repo |
+| **[Project Chrono](https://projectchrono.org)** ([DEM-Engine paper](https://doi.org/10.1016/j.cpc.2024.109196)) | Multibody and FEA together; SPH fluid and FSI (Chrono::FSI); GPU DEM (Chrono::DEM and the separate [DEM-Engine](https://github.com/projectchrono/DEM-Engine)); peridynamics; FMI; now preCICE | in one code; DEM-Engine co-simulates with Chrono's multibody through meshes | DEM-Engine and FSI-SPH need a GPU | BSD-3; 10.0.0 (2026-04-07), 11.0.0-beta.2 (2026-11-25); DEM-Engine 3.2.0 (2026-11-29, `pip install deme[cuda12]`) | **DEM-Engine already runs on ORC** (digital-alloy-lab PR 355) and PyChrono already ran tensegrity. No DEM-Engine ↔ SPH coupling exists; Chrono's developers said in 2025 it would need funding |
+| [MercuryDPM](https://www.mercurydpm.org) + oomph-lib ([Cheng 2023](https://doi.org/10.1016/j.cma.2022.115651)) | DEM + FEM solids (surface coupling; volume coupling on a branch) | partitioned | no | BSD-3; v1.0.1 (2026-09-15) | MercuryDPM already ran a doser orifice case; also has a preCICE adapter |
+| Kratos `SwimmingDEM`, `DemStructuresCoupling` | CFD–DEM, DEM–FEM | in one code | no | BSD-4 (see §3.2) | Replacement rather than coupling |
 | OpenFOAM `DPMFoam` / `MPPICFoam` | Lagrangian parcels in OpenFOAM's own solvers | two-way, parcels not contacts | no | GPL | **Used** in place of MFiX (powder-doser PR 196) |
-| Genesis | Rigid robots + MPM (granular, soft) + SPH (liquids) + FEM + position-based dynamics | in one engine | yes | PLACEHOLDER-GENESIS | Considered as a twin plug-in (robot-arms PR 77) |
-| NVIDIA Warp and Newton | GPU kernels (Warp); a robotics engine on them (Newton) with MuJoCo-Warp, XPBD and MPM solvers | in one engine | yes (CPU fallback) | PLACEHOLDER-NEWTON | Newton ran tensegrity; its granular example is MPM, not DEM (powder-doser PR 180) |
-| Isaac Sim / Isaac Lab, PhysX 5; MATTERIX on top | Robots + rigid bodies + deformables + position-based particles for powders and liquids | in one engine | particles need a GPU | PLACEHOLDER-ISAAC | Tried on a CPU runner: particles refused to run (powder-doser PR 180) |
-| SOFA, Drake, MuJoCo flex | Soft-body FEM with robots (SOFA); hydroelastic contact (Drake); deformable flex objects (MuJoCo) | in one engine | partly | LGPL (SOFA), BSD-3 (Drake), Apache-2.0 (MuJoCo) | Soft grippers or compliant parts touching rigid ones |
+| [Genesis World](https://github.com/Genesis-Embodied-AI/genesis-world) (renamed from Genesis) | Rigid robots + MPM + SPH/PBD particles + FEM + IPC contact, through three couplers | in one engine | CUDA, ROCm, Metal, Vulkan, or CPU | Apache-2.0; 1.5.1 (2026-12-11) | Considered as a twin plug-in (robot-arms PR 77); runs on a CPU for development |
+| [Newton](https://github.com/newton-physics/newton) + Warp (Linux Foundation) | Swappable solvers: MuJoCo Warp, Featherstone, XPBD, VBD, implicit MPM for granular and elasto-plastic material | in one engine; MPM ↔ robot two-way in Isaac Lab 3.0 (experimental) | NVIDIA, CPU fallback | Apache-2.0; Newton 1.9.0 (2026-12-10), Warp 1.20.1, MuJoCo Warp 4.1.0 | Ran on tensegrity; its granular example is MPM, not DEM (powder-doser PR 180). Robot-on-sand coupling now exists off the shelf on a GPU. `warp.sim` was removed in Warp 1.10, so old Warp code has to move to Newton |
+| Isaac Sim 6.2 / [Isaac Lab](https://github.com/isaac-sim/IsaacLab) 3.0, PhysX 5; MATTERIX on top | Robots, rigid and FEM-deformable bodies, position-based particles for powders and liquids; a Newton backend with MPM | in one engine | particles are GPU-only | Isaac Lab BSD-3; PhysX Apache-2.0; Isaac Sim's own license | Particles refused to run on a CPU runner (powder-doser PR 180); ORC is the place to try again |
+| [SOFA](https://github.com/sofa-framework/sofa), [Drake](https://github.com/RobotLocomotion/drake), MuJoCo flex | Soft-body FEM with robots (SOFA); hydroelastic contact, experimental FEM deformables (Drake); elasto-plastic flex objects (MuJoCo, since 4.0) | in one engine | SOFA through a CUDA plugin; MuJoCo through MJX/MuJoCo Warp | LGPL-2.1+ (v26.06.00); BSD-3 (v1.59.0); Apache-2.0 (4.1.0) | **MuJoCo 4.0 removed the `cable` plugin and `composite` and stiffened flex models; check the lab's twins before upgrading.** MuJoCo has no fluid solver |
 
 **What has been validated for our kinds of powder problem.** Little, and none of it for fine cohesive powder across
 dosing, spreading and atomization together:
 
 - *Auger dosing:* a LIGGGHTS vertical-auger calibration matched repose angle, density and mass flow to 0.87 % on
   average, for **non-cohesive** powder; cohesive powder was left for later ([Kassem 2021](https://doi.org/10.14356/kona.2021010)).
-  Our own LIGGGHTS twin gave 105 mg/rev against 105 ± 11 measured, uncalibrated (powder-doser PR 180).
-- *Spreading:* MercuryDPM's cohesive Ti-6Al-4V blade and roller studies have no matched recoating experiment
-  ([Shaheen 2020](https://doi.org/10.48550/arXiv.2007.10125)); the 2024 cross-code DEM benchmark has no experiments
-  at all ([Dosta 2024](https://doi.org/10.1016/j.cpc.2023.109066)).
-- *Gas atomization* is a gas–liquid interface problem, not DEM: a coupled level-set/VOF model predicted particle
-  sizes within about 5 %, and a separate dry DEM handled the powder's flow ([Du 2024](https://doi.org/10.3390/met14101124)).
-PLACEHOLDER-VALID
+  For a cohesive powder (cocoa), MercuryDPM's screw doser came within 9 % of the measured dose mass after calibrating
+  friction and cohesion, with particles scaled up more than 10×, and overpredicted arching
+  ([Imole 2016](https://doi.org/10.1016/j.powtec.2015.07.051)). Our own LIGGGHTS twin gave 105 mg/rev against
+  105 ± 11 measured, uncalibrated (powder-doser PR 180).
+- *Spreading:* scraper experiments plus DEM, with packing density checked against experiment
+  ([Chen 2019](https://doi.org/10.1016/j.actamat.2019.08.030)); MercuryDPM's cohesive Ti-6Al-4V studies have no matched
+  recoating experiment ([Shaheen 2020](https://doi.org/10.48550/arXiv.2007.10125)); the 2024 cross-code DEM benchmark
+  has no experiments at all ([Dosta 2024](https://doi.org/10.1016/j.cpc.2023.109066)).
+- *Robots dosing powder:* Isaac Sim's position-based particles, calibrated on repose angle by Bayesian inference, let a
+  real Franka arm dispense to 2.12 ± 1.53 mg, against 6.11 ± 3.92 mg without calibration
+  ([Radulov 2025, preprint](https://doi.org/10.48550/arXiv.2506.03896)). Chrono's DEM-Engine with a rover model agreed
+  only qualitatively with lunar-soil slip tests ([Zhang 2024](https://doi.org/10.1007/s00366-023-01921-9)).
+- *Atomization:* gas atomization is a gas–liquid interface problem, not DEM; a coupled level-set/VOF model predicted
+  particle sizes within about 5 % ([Du 2024](https://doi.org/10.3390/met14101124)). **But our rePowder is an
+  ultrasonic atomizer**, which makes powder by cavitation on a vibrating plate
+  ([Priyadarshi 2024](https://doi.org/10.1016/j.addma.2024.104033) imaged it, without a model), so gas-atomization CFD
+  doesn't carry over, and no validated simulation of ultrasonic metal atomization turned up.
 
 ### 3.4 Metal AM: melt pool → grains → properties
 
@@ -207,7 +220,7 @@ the single-physics codes that a coupled run would build on, are listed.
 | DAMASK 3.1.0 (crystal plasticity) | installed; its solver failed at HDF5 result initialization, so an FFT solver was written instead | [digital-alloy-lab PR 335](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/335) |
 | Isaac Sim 6.1, MATTERIX, Warp, Newton, Chrono::GPU | tried on a CPU runner: particles need a GPU, or the example was a toy | [powder-doser PR 180](https://github.com/vertical-cloud-lab/powder-doser/pull/180#issuecomment-6099597902) |
 | CFDEMcoupling, MFiX, Yade, MercuryDPM, EDEM, Rocky | considered in the doser's engine survey | [powder-doser #158](https://github.com/vertical-cloud-lab/powder-doser/issues/158#issuecomment-6088772879) |
-| AdditiveFOAM, ExaCA | considered, as part of an open simulation stack for a proposal; AdditiveFOAM doesn't model keyholes | [digital-alloy-lab #317](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/317#issuecomment-7352850808), [PR 238](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/238#issuecomment-6759544197) |
+| AdditiveFOAM, ExaCA; meltPoolFoam, MeltPoolDG, Lethe | AdditiveFOAM and ExaCA considered as part of an open simulation stack for a proposal; AdditiveFOAM doesn't model keyholes, so the other three were named as keyhole-capable options | [digital-alloy-lab #317](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/317#issuecomment-7352850808), [PR 238](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/238#issuecomment-6759544197) |
 | MOOSE, Code_Aster, PRISMS-Plasticity, Elmer (eddy currents) | named as heavy, not tested | [digital-alloy-lab #323](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/323#issuecomment-7420335958) |
 | Genesis, Drake | considered as engine plug-ins for the arm's twin | [robot-arms PR 77](https://github.com/vertical-cloud-lab/robot-arms/pull/77#issuecomment-6872965077) |
 
@@ -241,8 +254,10 @@ In rough order of value for effort. None of these has been started.
    That would predict dose against step pattern, current limit and stall in one model. Check first that the pieces
    build together in one Chrono version.
 4. **CFD–DEM for gas and powder together**, where a gas flow moves powder: argon cross-flow over the LPBF bed and
-   spatter, the atomizer's collection chamber, air in the doser. Options: CFDEMcoupling (OpenFOAM + LIGGGHTS), the
-   preCICE LIGGGHTS adapter (research code), MFiX-Exa on ORC's GPUs, or OpenFOAM's own `DPMFoam`, already used.
+   its spatter, powder settling in the atomizer's argon chamber, air in the doser. CFDEMcoupling is the classic pair
+   of our two codes but is frozen on OpenFOAM-6; Yade's OpenFOAM coupling is the closest to our v2506; Lethe does both
+   in one code; MFIX-Exa runs on ORC's GPUs; OpenFOAM's own `DPMFoam` is already in use. The preCICE LIGGGHTS adapter
+   is research code.
 5. **Elmer for the induction furnace**: coil circuit, eddy currents and heating in one code, with EOF-Library to add
    the melt's flow in OpenFOAM if stirring matters. Named but never tried (digital-alloy-lab #323).
 6. **MOOSE only if one framework has to hold everything** (heat, stress, phase field, CALPHAD, chemistry, EM). It's
