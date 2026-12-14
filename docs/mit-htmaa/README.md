@@ -328,6 +328,9 @@ Considered but not run: ReaxFF and LAMMPS for CNT growth, ROS 2 with MoveIt and 
 GPU-only engines (set aside for lack of a GPU). No commercial FEA or CFD (ANSYS, Abaqus, COMSOL) appears anywhere.
 The 2002 extra credit is a short CalculiX job (a `*FREQUENCY` step) with what we already have.
 
+Frameworks that couple several of these tools together (preCICE, which the lab has already used twice, and others)
+are compared in [`multiphysics/README.md`](multiphysics/README.md).
+
 ## 5. Gaps against the course
 
 What the course teaches that the lab has not done yet, with what's already within reach:

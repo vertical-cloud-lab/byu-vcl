@@ -45,7 +45,7 @@ is a directorate, and CICE is LANL's sea-ice model.
 | Run | What was coupled | Setup | What two-way coupling changed |
 | --- | --- | --- | --- |
 | **CNT growth cell**, autonomous-cnt-growth PR 70, ping J ([`simulation/coupled-cht/`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/64f055d/simulation/coupled-cht/README.md)) | OpenFOAM gas (`buoyantSimpleFoam`, 20 pseudo-steady iterations per 20 s window) against CalculiX on all 13 solid regions (49,412 nodes, cavity radiation); Cantera run on the computed field with its reaction heat fed back | preCICE 3.5.0, OpenFOAM adapter 1.4.0, CalculiX adapter 2.20, OpenFOAM v2412, in a Docker image; serial-implicit with IQN-ILS, nearest-neighbor mapping, at most 6 iterations per window | **A lot.** The coupon ran 13 K cooler than the CalculiX-only model assumed, and the viewport glass reached 7.9 MPa where a one-way map gave 4.6 MPa and would have passed it. Steady, explicit two-way coupling diverged; the transient coupling converged in every window. |
-| **Desktop LPBF FT-1 chamber**, digital-alloy-lab PR 427, merged 2026-12-13 ([`coupled/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ee7a421/desktop-lpbf/fast-track/analysis/coupled/README.md)) | OpenFOAM v2406 argon flow against a 3D CalculiX bed (about 29 k elements); scripted fixed-point loops for the column model, box walls and window | preCICE 3.5.0, OpenFOAM adapter 1.4.0, `ccx_preCICE` 2.20; Robin–Robin exchange, 200 serial-explicit windows, 13–14 min each; implicit IQN-ILS agreed with explicit to 0.01 K | **Little.** The substrate moved 0.5–1.2 K and the plate's rise by 2 K at most, so one-way is enough there. Two-way mattered for the nozzle choice, the box air without its fan, and the window ring. |
+| **Desktop LPBF FT-1 chamber**, digital-alloy-lab PR 427, merged 2026-12-13 ([`coupled/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ee7a421/desktop-lpbf/fast-track/analysis/coupled/README.md)) | OpenFOAM v2406 argon flow against a 3D CalculiX bed (about 29 k elements); scripted fixed-point loops for the column model, box walls and window | preCICE 3.5.0, OpenFOAM adapter 1.4.0, `ccx_preCICE` 2.20; Robin–Robin exchange, 200 serial-explicit windows, 13–14 min per case; implicit IQN-ILS agreed with explicit to 0.01 K | **Little, as designed.** The substrate moved 0.5–1.2 K and everything else 2 K or less, so one-way is enough. Two-way mattered for the nozzle choice (each cools the plate differently) and with the box fan off (box air to the 45 °C hold, window ring to the 55 °C warning). |
 
 Both runs asked the right question first (does two-way coupling change the answer?), got different answers, and
 built the preCICE toolchain from scratch on a runner. That toolchain now exists twice, as a Dockerfile in
@@ -82,8 +82,8 @@ claim taken from the Edison reports and not checked further.
 | Framework | What it joins | Coupling | License, latest release | Fit for us |
 | --- | --- | --- | --- | --- |
 | **[preCICE](https://precice.org)** | Any solvers with an adapter. Official: OpenFOAM, CalculiX, FEniCS (legacy and FEniCSx), deal.II, code_aster, SU2, DUNE, DuMux, Nutils. Third-party: LIGGGHTS, MercuryDPM, Elmer, COMSOL, MBDyn, FEBio, LS-DYNA, OpenRadioss, Fluent. Also a [Micro Manager](https://precice.org/docs/tooling/micro-manager/) for many micro simulations under one macro model, and an [FMI runner](https://precice.org/docs/tooling/fmi-runner/) for Modelica-style FMUs | explicit or implicit (serial, parallel, multi), Aitken, IQN-ILS or IQN-IMVJ acceleration, waveform iteration; nearest-neighbor, nearest-projection or RBF mapping (RBF can run on GPUs through Kokkos since v3.4) | LGPL-3.0; v3.5.0, 2026-11-11 | **Already used.** The OpenFOAM adapter 1.4.0 supports ESI OpenFOAM up to v2606, so our v2506 is covered; the CalculiX adapter needs CalculiX 2.20. Five official tutorials couple OpenFOAM with CalculiX (FSI: `perpendicular-flap`, `elastic-tube-3d`, `breaking-dam-flexible-pillar-2d`; heat: `heat-exchanger`, `flow-over-heated-plate-two-meshes`). Whether the adapter loads inside laserbeamFoam is untested |
-| **Chrono::preCICE** (new in [Project Chrono](https://github.com/projectchrono/chrono/tree/main/src/chrono_precice) 11) | Chrono multibody, flexible cables and SPH as preCICE participants; a demo couples a Chrono flap mechanism to OpenFOAM | preCICE ≥ 3.0 | BSD-3; in 11.0.0-beta.2 (2026-11-25), not in 10.0.0 | The first route from a robot-style multibody engine into our preCICE stack. C++ only so far: PyChrono doesn't wrap it. No preCICE adapter exists for MuJoCo, PyBullet or Newton |
-| **LIGGGHTS adapter for preCICE** ([Walloner 2025](https://doi.org/10.18419/opus-17230), [code](https://github.com/r-walloner/Flexible-mesh-particle-coupling-with-preCICE)) | LIGGGHTS particles in an OpenFOAM flow (unresolved CFD–DEM) | preCICE's experimental just-in-time mapping (v3.2+) | a 2025 Stuttgart bachelor's thesis | Research code; it would put LIGGGHTS on the same coupler as OpenFOAM and CalculiX |
+| **Chrono::preCICE** (new in [Project Chrono](https://github.com/projectchrono/chrono/tree/main/src/chrono_precice) 11) | Chrono multibody, FEA (flexible cables) and SPH as preCICE participants; a demo couples a Chrono flap mechanism to OpenFOAM, as in preCICE's quickstart | preCICE ≥ 3.0 | BSD-3; in 11.0.0-beta.2 (2026-11-25), not in 10.0.0 | The first route from a robot-style multibody engine into our preCICE stack. C++ only so far: PyChrono doesn't wrap it. No preCICE adapter exists for MuJoCo, PyBullet or Newton |
+| **LIGGGHTS adapter for preCICE** ([Walloner 2025](https://doi.org/10.18419/opus-17230), [code](https://github.com/r-walloner/Flexible-mesh-particle-coupling-with-preCICE)) | LIGGGHTS particles in an OpenFOAM flow (unresolved CFD–DEM) | preCICE's experimental just-in-time mapping (v3.2+) | thesis code (Stuttgart, 2025); license not checked | Research code; it would put LIGGGHTS on the same coupler as OpenFOAM and CalculiX |
 | [MUSCLE3](https://github.com/multiscale/muscle3) | Any multiscale components you wrap (Python, C++, Fortran) | message passing between components, for scale-separated models | Apache-2.0; 0.11.0, 2026-10-18 | Not for tight interface coupling; a way to run a DEM → continuum or melt pool → grains chain |
 | [MaMiCo](https://github.com/HSU-HPC/MaMiCo) | Molecular dynamics (LAMMPS, ls1 mardyn) with CFD (OpenFOAM, Lattice Boltzmann) | explicit two-way, overlapping domains | BSD-3; no releases, active (last commit 2026-10-04) | Only if CNT growth needs MD coupled to flow |
 | FMI co-simulation: [OMSimulator](https://github.com/OpenModelica/OMSimulator), [libcosim](https://github.com/open-simulation-platform/libcosim), [PythonFMU](https://github.com/NTNU-IHB/PythonFMU) | Models packaged as FMUs: Modelica drives, circuits, controllers; Python code wrapped as an FMU | a master steps each FMU; FMI doesn't define the master algorithm | FMI 3.0.2 (2024-11-27); libcosim MPL-2.0, 0.11.2 (2026-05-18); OMSimulator OSMC-PL | System models (motor, driver, heater, controller) next to a field solver, through preCICE's FMI runner or Chrono::FMI |
@@ -100,6 +100,92 @@ claim taken from the Edison reports and not checked further.
 | [FEniCSx](https://github.com/FEniCS/dolfinx), [Firedrake](https://www.firedrakeproject.org), [deal.II](https://github.com/dealii/dealii) | Whatever coupled PDEs you write | LGPL-3.0+ (DOLFINx 0.12.0, 2026-12-11; Firedrake 2026.10.0), Apache-2.0 or LGPL (deal.II 9.8.0, 2026-08-09) | Toolkits, not packaged physics. FEniCSx and deal.II have official preCICE adapters (the FEniCSx one targets DOLFINx 0.10). We already use scikit-fem for the same kind of work |
 | [DuMux](https://github.com/dumux/dumux), [OpenGeoSys](https://github.com/ufz/ogs) | Porous-media flow and transport, poromechanics (DuMux); thermo-hydro-mechanical-chemical processes with **PHREEQC built in** (OpenGeoSys) | GPL-3.0+, 3.10.0 (2025-04-07); BSD-3, 6.5.9 (2026-09-17) | Subsurface codes. OpenGeoSys is the most direct open way to run PHREEQC inside a transport model |
 | Commercial: [COMSOL 6.4](https://www.comsol.com/release/6.4) | Everything above in one GUI, now with a DEM granular-flow module and a GPU direct solver | paid, per-module | The lab uses no commercial FEA or CFD; COMSOL is the usual reference when reviewers ask |
+
+### 3.3 Particles with fluids, structures and robots
+
+Two different things go by "particles" here. Engineering DEM resolves every contact and can be calibrated against a
+powder; robotics engines (Genesis, Newton, Isaac Sim) mostly treat sand or powder as a continuum (MPM) or as
+position-based particles, which look right but aren't calibrated contact models
+([Edison](edison/particles-robots/answer.md)).
+
+| Framework | What it joins | Coupling | GPU | License, latest release | Fit for us |
+| --- | --- | --- | --- | --- | --- |
+| **CFDEMcoupling** ([Goniva 2012](https://www.cfdem.com)) | OpenFOAM + LIGGGHTS: gas or liquid forces on grains, and grains' drag back on the flow; heat and species transfer | unresolved (volume-averaged) or resolved (immersed boundary), two-way | no | GPL | PLACEHOLDER-CFDEM |
+| **[MFiX](https://mfix.netl.doe.gov)** and MFiX-Exa (NETL; [Musser 2021](https://doi.org/10.1177/10943420211009293)) | Its own CFD + DEM (and particle-in-cell) | unresolved, two-way | MFiX-Exa: CUDA, HIP, SYCL | PLACEHOLDER-MFIX | MFiX failed to install on a runner (powder-doser PR 196); MFiX-Exa would run on ORC |
+| **[Project Chrono](https://projectchrono.org)** | Multibody and FEA; granular DEM (Chrono::DEM, formerly Chrono::GPU, and the separate [DEM-Engine](https://github.com/projectchrono/DEM-Engine)); SPH fluid and FSI (Chrono::FSI); peridynamics; FMI; and now preCICE | in one code, or co-simulation | DEM-Engine and Chrono::DEM need CUDA | BSD-3; 10.0.0 (2026-04-07), 11.0.0-beta.2 (2026-11-25) | **DEM-Engine already runs on ORC** (digital-alloy-lab PR 355); PyChrono already ran tensegrity. PLACEHOLDER-CHRONO |
+| Yade (+ OpenFOAM, + OOFEM); MercuryDPM (+ oomph-lib); Kratos (SwimmingDEM, DemStructuresCoupling) | CFD–DEM (Yade), DEM–FEM (Yade with OOFEM, MercuryDPM with oomph-lib, Kratos) | partitioned | no | open source | Yade and MercuryDPM already ran one-physics cases for the doser |
+| OpenFOAM `DPMFoam` / `MPPICFoam` | Lagrangian parcels in OpenFOAM's own solvers | two-way, parcels not contacts | no | GPL | **Used** in place of MFiX (powder-doser PR 196) |
+| Genesis | Rigid robots + MPM (granular, soft) + SPH (liquids) + FEM + position-based dynamics | in one engine | yes | PLACEHOLDER-GENESIS | Considered as a twin plug-in (robot-arms PR 77) |
+| NVIDIA Warp and Newton | GPU kernels (Warp); a robotics engine on them (Newton) with MuJoCo-Warp, XPBD and MPM solvers | in one engine | yes (CPU fallback) | PLACEHOLDER-NEWTON | Newton ran tensegrity; its granular example is MPM, not DEM (powder-doser PR 180) |
+| Isaac Sim / Isaac Lab, PhysX 5; MATTERIX on top | Robots + rigid bodies + deformables + position-based particles for powders and liquids | in one engine | particles need a GPU | PLACEHOLDER-ISAAC | Tried on a CPU runner: particles refused to run (powder-doser PR 180) |
+| SOFA, Drake, MuJoCo flex | Soft-body FEM with robots (SOFA); hydroelastic contact (Drake); deformable flex objects (MuJoCo) | in one engine | partly | LGPL (SOFA), BSD-3 (Drake), Apache-2.0 (MuJoCo) | Soft grippers or compliant parts touching rigid ones |
+
+**What has been validated for our kinds of powder problem.** Little, and none of it for fine cohesive powder across
+dosing, spreading and atomization together:
+
+- *Auger dosing:* a LIGGGHTS vertical-auger calibration matched repose angle, density and mass flow to 0.87 % on
+  average, for **non-cohesive** powder; cohesive powder was left for later ([Kassem 2021](https://doi.org/10.14356/kona.2021010)).
+  Our own LIGGGHTS twin gave 105 mg/rev against 105 ± 11 measured, uncalibrated (powder-doser PR 180).
+- *Spreading:* MercuryDPM's cohesive Ti-6Al-4V blade and roller studies have no matched recoating experiment
+  ([Shaheen 2020](https://doi.org/10.48550/arXiv.2007.10125)); the 2024 cross-code DEM benchmark has no experiments
+  at all ([Dosta 2024](https://doi.org/10.1016/j.cpc.2023.109066)).
+- *Gas atomization* is a gas–liquid interface problem, not DEM: a coupled level-set/VOF model predicted particle
+  sizes within about 5 %, and a separate dry DEM handled the powder's flow ([Du 2024](https://doi.org/10.3390/met14101124)).
+PLACEHOLDER-VALID
+
+### 3.4 Metal AM: melt pool → grains → properties
+
+No framework runs all of DEM spreading, melt-pool CFD, a fast thermal model, CALPHAD, grains, part-scale stress and
+crystal plasticity in one tightly coupled model ([Edison](edison/am-process-chains/answer.md)). What exists are
+one-way chains that pass files: a thermal history goes to a grain model, the grains to crystal plasticity. They are
+built from open codes, and most of the links are ones we can make.
+
+| Code or chain | What it does in the chain | Hand-off | Validation | License, latest release | Fit for us |
+| --- | --- | --- | --- | --- | --- |
+| **ExaAM** (DOE Exascale Computing Project; [Turner 2022](https://doi.org/10.1177/10943420211042558)) | Melt pool (AdditiveFOAM or Truchas) → grains ([ExaCA](https://github.com/LLNL/ExaCA)) → crystal plasticity ([ExaConstit](https://github.com/LLNL/ExaConstit)) → part-scale stress (Diablo, not open) | one-way files; the part model gets constitutive laws back | the whole chain on AM-Bench 2018 IN625: mean yield within 5 %, stress at 5 % strain within 10 %, grains only qualitatively ([IJHPCA 2025](https://doi.org/10.1177/10943420251404105)) | ExaCA MIT, 2.1.0 (2025-10-22); ExaConstit BSD-3, v0.10.1 (2026-10-21); Truchas BSD, 26.11 (2026-10-08) | The reference chain. ExaCA needs one GPU per case: one ORC L40S node |
+| **[Myna](https://github.com/ORNL-MDF/myna)** (ORNL; [Knapp 2025](https://doi.org/10.1016/j.commatsci.2025.114094)) | Runs 3DThesis → AdditiveFOAM → ExaCA from build data, plus adamantine, MOOSE creep and RVE extraction; cheap screening picks where to spend CFD | one-way files, Python steps | 54 3DThesis + 78 AdditiveFOAM + 3 ExaCA runs against EBSD of 316L; texture missed (single-phase solidification, fixed in ExaCA 2.1) | BSD-3; 1.1.0 (2025-04-09), main active this month | The workflow to copy |
+| [AdditiveFOAM](https://github.com/ORNL/AdditiveFOAM) ([JOSS](https://doi.org/10.21105/joss.07770)) | Heat transfer with optional Marangoni flow and moving sources; no keyhole | writes ExaCA's `x,y,z,tm,tl,cr` file natively | AM-Bench 2018 IN625, through ExaCA | GPL-3.0; 2.0.0 (2026-08-31) | **Needs the Foundation's OpenFOAM-14**; our laserbeamFoam builds on ESI v2506, so it would be a second install or a container |
+| [3DThesis](https://github.com/ORNL-MDF/3DThesis) | Semi-analytic moving Gaussian source (the Eagar–Tsai family), giving G, V and cooling rate | writes an ExaCA-ready format | used inside Myna | BSD-3; 4.0.0 (2025-05-29) | A drop-in for our Eagar–Tsai sweeps that ExaCA can read |
+| **laserbeamFoam → ExaCA** ([Kanak et al., preprint](https://arxiv.org/abs/2511.15725)) | Keyhole VOF CFD's thermal history, interpolated onto the finer CA grid | one-way | Al6061 keyholes; AM-Bench 2018-02 IN625 grains | laserbeamFoam GPL-3.0 (V3.1, 2026-03-17), ExaCA MIT | **Our CFD already feeds ExaCA in someone else's work.** We need an exporter, not a new solver |
+| DEM → melt pool: LIGGGHTS → OpenFOAM ([Katagiri 2024](https://doi.org/10.3390/jmmp8020071)); DEM ↔ CFD → CA → crystal plasticity ([Yan 2018](https://doi.org/10.1016/j.cma.2018.05.004)); DEM → SPH → phase model ([Cummins 2021](https://doi.org/10.3390/met11060858)) | A spread powder layer becomes the melt-pool model's starting metal | one-way (Yan swaps surfaces each layer) | experimental comparisons in each paper | open codes, custom glue | Both our halves exist: LIGGGHTS spreading and laserbeamFoam |
+| MOOSE + [MALAMUTE](https://github.com/idaholab/malamute) ([Pitts 2024](https://doi.org/10.1016/b978-0-323-91152-8.00009-0)) | Laser melting with level set or ALE, phase-field grain growth in the heat-affected zone, element-activation thermomechanics | in one framework (MultiApps) | DED single tracks and walls | LGPL-2.1; no releases | The monolithic alternative |
+| [OpenAM-SimCCX](https://doi.org/10.3390/ma18214990) | Part-scale CalculiX thermomechanics with element activation through user subroutines | – | AlSi10Mg distortion, RMS 0.255 mm against 0.193–0.365 mm measured | data on Figshare | **CalculiX and AlSi10Mg, both ours**, for residual stress and distortion |
+| Crystal plasticity: [DAMASK](https://damask-multiphysics.org), ExaConstit, [PRISMS-Plasticity](https://github.com/prisms-center/plasticity) | RVE → stress–strain, anisotropy | reads DREAM.3D, SPPARKS, Neper, ExaCA RVEs | – | DAMASK AGPL-3.0, v3.1.0; PRISMS LGPL | DAMASK's solver failed for us at HDF5 initialization (digital-alloy-lab PR 335) |
+| Grains → microscopy: [EMsoft](https://github.com/EMsoft-org/EMsoft), DREAM3D-NX, MTEX | Simulated EBSD patterns from a grain map's Euler angles | ExaCA writes Euler maps for MTEX; EMsoft's EBSD program takes a Bunge Euler list | – | EMsoft BSD-3 | **Closes the loop on our own SEM/EBSD** (caliber), which we already simulate with EMsoft |
+| Phase field with CALPHAD: [PRISMS-PF](https://github.com/prisms-center/phaseField), [OpenPhase](https://github.com/icams/openphase), MICRESS with live Thermo-Calc data (MICRESS_TQ), [SPPARKS](https://spparks.github.io) (kinetic Monte Carlo) | Solidification microstructure, segregation | files | MICRESS has an LPBF example | PRISMS-PF LGPL, v4.0.1; OpenPhase GPL-3.0 academic; MICRESS commercial; SPPARKS GPL | Finer than ExaCA; only if dendrite-scale segregation matters |
+| Commercial: Thermo-Calc AM Module (2026b), FLOW-3D AM, Ansys Additive, Simufact Additive, Netfabb | CALPHAD properties in an FEM melt pool, with G/R and CET maps (Thermo-Calc); DEM spreading plus VOF melt pool (FLOW-3D); part-scale distortion (the rest) | inside each tool | various | paid | **We have AM-module results run for us by Thermo-Calc**; the module is a separate license from TC-Python and predicts no grain structure |
+
+Two facts to carry into any chain. Leaving melt flow and vaporization out of a conduction model put the
+solidification cooling rate about 100 % off on AM-Bench IN625 tracks
+([Gan 2019](https://doi.org/10.1007/s40192-019-00130-x)), so calibrate Eagar–Tsai or 3DThesis against laserbeamFoam
+before sweeping with Ax/BoTorch. And [NIST AM-Bench](https://www.nist.gov/ambench) (2018, 2022, 2025 cycles) is the
+public data every chain above validates against.
+
+### 3.5 Chemistry with transport
+
+PHREEQC is the chemistry engine most often embedded in transport codes, through its PhreeqcRM and IPhreeqc libraries.
+All of these split each step into transport, then chemistry (operator splitting), rather than solving both at once
+([Edison](edison/chemistry-circuits/answer.md), part A).
+
+| Framework | What it joins | Coupling | Validation | Fit for us |
+| --- | --- | --- | --- | --- |
+| **porousMedia4Foam** ([Pavuluri 2022](https://doi.org/10.1007/s11242-022-01860-x)) | OpenFOAM (Darcy or Darcy–Brinkman–Stokes flow) + PHREEQC through PhreeqcRM; minerals update porosity and permeability | Strang splitting, non-iterative | eight 1D/2D benchmarks against MIN3P and TOUGHREACT | **Our OpenFOAM and our PHREEQC as one model** |
+| GeoChemFoam ([Maes 2021](https://doi.org/10.1007/s11242-021-01661-8)), muFlowReacT ([Atteia 2023](https://doi.org/10.1111/gwat.13345)) | OpenFOAM + PHREEQC at the pore scale (GeoChemFoam) or for multiphase groundwater (muFlowReacT) | sequential splitting | analytical and micro-CT cases | Alternatives to the above |
+| [OpenGeoSys](https://github.com/ufz/ogs) | Thermo-hydro-mechanical-chemical FE with PHREEQC built in | operator splitting | multi-code benchmarks | BSD-3, 6.5.9; subsurface-oriented |
+| MOOSE geochemistry ([Wilkins 2021](https://doi.org/10.21105/joss.03314)); GOLEM + PHREEQC ([Lucia 2026](https://doi.org/10.5194/adgeo-67-117-2026)) | MOOSE's own geochemistry with PorousFlow transport; or a MOOSE app calling PHREEQC through MultiApps | split, non-iterative or iterated | against Geochemist's Workbench and standalone PHREEQC | **No Pitzer model in MOOSE's module**, so not for our brines |
+| FEniCS or Firedrake + [Reaktoro](https://reaktoro.org) ([Damiani 2020](https://doi.org/10.1007/s10596-019-09919-3)) | FE transport + Reaktoro equilibrium and kinetics | non-iterative splitting | membrane and calcite-column cases | If we ever move off PHREEQC |
+| OpenFOAM + Cantera ([Zhou 2022](https://doi.org/10.3390/aerospace9020102)) | Gas-phase reacting flow with Cantera's mechanisms and transport | Strang or balanced splitting | flames, autoignition, Sandia Flame D | What the CNT model does by script; not for aqueous chemistry |
+
+### 3.6 Circuits with mechanics, heat and fields
+
+| Framework | What it joins | Coupling | Validation | Fit for us |
+| --- | --- | --- | --- | --- |
+| **Chrono::Electronics** ([Reato 2025](https://doi.org/10.1007/s11044-025-10075-z), [Reato 2026](https://doi.org/10.1109/jmmct.2026.3683328)) | Project Chrono multibody + ngspice (through PySpice); motion sets circuit parameters, circuit currents return as forces and torques | sequential, two-way; ngspice takes about 1e-7 s steps inside Chrono's 1e-3 s step | brushed DC motor on a dynamometer, a PWM-driven slider-crank, against Simscape | **Joins PyChrono and ngspice, both ours.** Described as open source, but it isn't a module in Chrono's main repository; where the code lives is unconfirmed |
+| Elmer circuits ([`elmer_circuitbuilder`](https://github.com/ElmerCSC/elmer_circuitbuilder)) | Lumped circuits (R, L, C, sources, coils) inside Elmer's EM, heat and structural FE | in one code | electrical-machine cases | Induction furnace coil and load in one model; no ngspice |
+| Xyce external interface ([Russo 2018](https://doi.org/10.2172/1481564)) | Sandia's SPICE-compatible Xyce + field codes; an external device returns residuals and Jacobians inside Xyce's Newton solve | tight (inside the circuit Newton loop) | coil gun (with ALEGRA) | The tightest open field–circuit coupling, but tied to Sandia's codes |
+| Modelica / [OpenModelica](https://openmodelica.org), FMI ([Chrono::FMI](https://doi.org/10.1007/s11044-025-10106-9), preCICE's FMI runner) | One equation-based model across electrical, mechanical and thermal domains (motor, driver, heater, controller); export as an FMU for a co-simulation master | in one model, or co-simulation | Modelica machine models against EMTP | System-level twin of a drive train or heater loop; FMUs plug into Chrono or preCICE |
+| ngspice's [shared library](https://ngspice.sourceforge.io/shared.html) | Our ngspice, called step by step from Python or C | whatever loop we write | – | Enough to write our own preCICE participant if needed |
+| Commercial: Simscape (MATLAB), Ansys Twin Builder | Circuits, drives, mechanics, heat in one tool | in one tool | – | Reference only |
 
 ## 4. What the lab has already run or considered
 
@@ -130,8 +216,79 @@ SPPARKS, Thermochimica, porousMedia4Foam, PhreeqcRM, Reaktoro, PyBaMM, Xyce, SOF
 
 ## 5. Suggestions
 
-PLACEHOLDER
+In rough order of value for effort. None of these has been started.
+
+1. **Make preCICE the lab's standard coupler, with one shared toolchain.** Both runs built it from scratch. Publish
+   the CNT model's image (OpenFOAM v2412, preCICE 3.5.0, OpenFOAM adapter 1.4.0, CalculiX adapter 2.20) once, for
+   example as an org package or a small `simulation-images` repo, and keep both runs' habit of answering "does two-way
+   change the answer?" before paying for it. The CNT cell said yes (7.9 against 4.6 MPa in the viewport); the FT-1
+   bed said no (1 K). Steady explicit coupling diverged in the CNT run; use transient implicit coupling (IQN-ILS).
+2. **A one-way AM chain from tools we mostly have, ending at our own EBSD.** Copy Myna's pattern:
+   1. LIGGGHTS spreads a layer that becomes laserbeamFoam's starting metal (as Katagiri 2024 did).
+   2. laserbeamFoam runs the tracks that matter and calibrates Eagar–Tsai or 3DThesis, which then sweeps the rest.
+   3. pycalphad or Thermo-Calc gives liquidus, freezing range and a growth law for ExaCA.
+   4. ExaCA grows grains from laserbeamFoam's thermal history (as the Kanak preprint did), on one ORC L40S per case.
+   5. EMsoft turns ExaCA's orientation map into EBSD patterns to compare with caliber's SEM/EBSD.
+   6. Optionally DAMASK or ExaConstit for properties, and CalculiX (OpenAM-SimCCX style) for distortion.
+
+   Validate on AM-Bench 2018-02 IN625 tracks before AlSi10Mg. Missing pieces: ExaCA (MIT, Kokkos/CUDA); two
+   converters (a LIGGGHTS dump into laserbeamFoam's metal fraction, and a laserbeamFoam writer for ExaCA's
+   `x,y,z,tm,tl,cr` file, modeled on AdditiveFOAM's); and the CALPHAD growth-law fit. AdditiveFOAM itself is optional
+   and needs a second OpenFOAM (Foundation 14).
+3. **One Chrono model of the powder, the mechanism and the electronics, for the doser and the FT-1 hopper.**
+   DEM-Engine already runs on ORC; Chrono's multibody solver can carry the auger, hopper and vibration motor that
+   MuJoCo now drives one way; Chrono::Electronics adds the driver circuit in ngspice, which we already run on its own.
+   That would predict dose against step pattern, current limit and stall in one model. Check first that the pieces
+   build together in one Chrono version.
+4. **CFD–DEM for gas and powder together**, where a gas flow moves powder: argon cross-flow over the LPBF bed and
+   spatter, the atomizer's collection chamber, air in the doser. Options: CFDEMcoupling (OpenFOAM + LIGGGHTS), the
+   preCICE LIGGGHTS adapter (research code), MFiX-Exa on ORC's GPUs, or OpenFOAM's own `DPMFoam`, already used.
+5. **Elmer for the induction furnace**: coil circuit, eddy currents and heating in one code, with EOF-Library to add
+   the melt's flow in OpenFOAM if stirring matters. Named but never tried (digital-alloy-lab #323).
+6. **MOOSE only if one framework has to hold everything** (heat, stress, phase field, CALPHAD, chemistry, EM). It's
+   the most complete open option and the heaviest; MALAMUTE is the AM entry point. Thermochimica's data format and the
+   missing Pitzer model are the first two obstacles for us.
+7. **Leave the wet lab's PHREEQC one-way** unless flow starts to matter, for example precipitation in a flow cell. Then
+   porousMedia4Foam, GeoChemFoam or OpenGeoSys put PHREEQC inside a transport solver.
 
 ## 6. Sources
 
-PLACEHOLDER
+**Edison** (Edison Scientific's literature agent; each folder has `answer.md`, `formatted_answer.md` with the
+question, `references.md`, the summary table `artifact-00.md` and the full trajectory `task_verbose.json`;
+[`edison_tasks.py`](edison/edison_tasks.py) holds the exact queries and re-fetches them):
+
+| Search | Effort | Folder | Main finding |
+| --- | --- | --- | --- |
+| Coupling libraries and frameworks across all of our techniques, and what "CISE" is | high | [`coupling-frameworks/`](edison/coupling-frameworks/answer.md) | preCICE is "CISE"; twelve frameworks compared; only Chrono couples SPICE to mechanics; no general coupler has a CALPHAD or PHREEQC adapter |
+| Metal AM process–structure–property chains | high | [`am-process-chains/`](edison/am-process-chains/answer.md) | No framework chains all seven stages; ExaAM comes closest, Myna is the practical one-way chain, DEM powder beds enter melt-pool CFD one way |
+| DEM with CFD, FEA and robots; validation for dosing, spreading, atomization | standard | [`particles-robots/`](edison/particles-robots/answer.md) | Mature CFD–DEM stacks exist, but none is validated for fine cohesive powder dosing, spreading and atomization together; robotics engines often treat grains as MPM, not DEM |
+| Chemistry with transport; circuits with mechanics, heat and fields | standard | [`chemistry-circuits/`](edison/chemistry-circuits/answer.md) | OpenFOAM + PHREEQC exists three ways (porousMedia4Foam, GeoChemFoam, muFlowReacT); Chrono::Electronics is the best-evidenced SPICE–mechanics coupling |
+
+Where Edison and the manual search disagree, the table entries above follow the primary source: Edison (citing the
+2022 preCICE v2 paper) says preCICE has no FEniCSx adapter, but one now exists.
+
+**Software papers and reviews cited above** (DOIs as given in the Edison reference lists or the projects' own
+pages): preCICE v2, [Chourdakis 2022](https://doi.org/10.12688/openreseurope.14445.2); the OpenFOAM adapter,
+[Chourdakis 2023](https://doi.org/10.51560/ofj.v3.88); FEniCS–preCICE,
+[Rodenberg 2021](https://doi.org/10.1016/j.softx.2021.100807); MOOSE, [Martineau 2021](https://doi.org/10.1080/00295450.2021.1915487)
+and the SoftwareX 2.0–4.0 papers in §3.2; MOOSE geochemistry, [Wilkins 2021](https://doi.org/10.21105/joss.03314);
+EOF-Library, [Vencels 2019](https://doi.org/10.1016/j.softx.2019.01.007); Kratos coupling,
+[Flores 2023](https://doi.org/10.1007/s40571-023-00558-1); MUSCLE3, [Veen 2020](https://doi.org/10.1007/978-3-030-50433-5_33);
+MaMiCo 2.0, [Jarmatz 2022](https://doi.org/10.1016/j.softx.2022.101251); Chrono and ngspice,
+[Reato 2025](https://doi.org/10.1007/s11044-025-10075-z) and [Reato 2026](https://doi.org/10.1109/jmmct.2026.3683328);
+FMI in Chrono, [Serban 2026](https://doi.org/10.1007/s11044-025-10106-9); Chrono::GPU,
+[Fang 2021](https://doi.org/10.3390/pr9101813); open-source DEM codes compared,
+[Dosta 2024](https://doi.org/10.1016/j.cpc.2023.109066); MFiX-Exa, [Musser 2021](https://doi.org/10.1177/10943420211009293);
+ExaAM, [Turner 2022](https://doi.org/10.1177/10943420211042558); Myna,
+[Knapp 2025](https://doi.org/10.1016/j.commatsci.2025.114094); MOOSE for AM (MALAMUTE),
+[Pitts 2024](https://doi.org/10.1016/b978-0-323-91152-8.00009-0); DEM → SPH → phase chain for LPBF,
+[Cummins 2021](https://doi.org/10.3390/met11060858); Thermo-Calc in AM workflows,
+[Sargent 2021](https://doi.org/10.3390/met11040570); AM-Bench 2018, [Levine 2020](https://doi.org/10.1007/s40192-019-00164-1);
+OpenFOAM + PHREEQC, [Pavuluri 2022](https://doi.org/10.1007/s11242-022-01860-x); GeoChemFoam,
+[Maes 2021](https://doi.org/10.1007/s11242-021-01661-8); muFlowReacT, [Atteia 2023](https://doi.org/10.1111/gwat.13345);
+GOLEM + PHREEQC, [Lucia 2026](https://doi.org/10.5194/adgeo-67-117-2026); FEniCS + Reaktoro,
+[Damiani 2020](https://doi.org/10.1007/s10596-019-09919-3); OpenFOAM + Cantera,
+[Zhou 2022](https://doi.org/10.3390/aerospace9020102); Xyce coupled to field codes,
+[Russo 2018](https://doi.org/10.2172/1481564); auger DEM calibration, [Kassem 2021](https://doi.org/10.14356/kona.2021010);
+cohesive spreading in MercuryDPM, [Shaheen 2020](https://doi.org/10.48550/arXiv.2007.10125); gas atomization and
+powder flow, [Du 2024](https://doi.org/10.3390/met14101124).
