@@ -16,8 +16,8 @@ as it was.
 
 - **Ju wants mechanical engineers.** Juniors and seniors with real prototyping and machine-shop experience,
   comfortable with agentic workflows, for his MIT lab or for industry. His reasoning: self-driving labs need
-  mechatronics and mechanical design more than they need more materials students (Sterling's notes of
-  Dec 3 and Dec 7).
+  mechatronics and mechanical design more than they need more materials students (Sterling's notes from
+  Dec 3 and from the Dec 7 call).
 - **A visiting-student call arrived on Dec 14** (below). We assume MIT pays the visiting-student fees.
 - **Origins AI** is a startup Ju named on the Dec 7 call. Nothing public about it turned up; what Ju said,
   and the hardware roles it might hire for, are [below](#origins-ai).
