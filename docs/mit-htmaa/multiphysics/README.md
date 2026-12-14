@@ -99,7 +99,7 @@ claim taken from the Edison reports and not checked further.
 | **[4C](https://github.com/4C-multiphysics/4C)** (TU Munich and others; formerly BACI) | Solid and fluid mechanics, FSI (partitioned and monolithic), scalar transport, chemical reactions, particle methods including DEM–FEM | LGPL; open-sourced in [2025](https://www.unibw.de/imcs-en/news/open-source-release-of-4c-a-comprehensive-multi-physics-simulation-framework) | **Already run, coupled:** DEM–FEM for a dose hitting a compliant pan ([powder-doser PR 196, run 18](https://github.com/vertical-cloud-lab/powder-doser/blob/b75f661/docs/physics-simulations/runs/dem-fem-coupling/README.md)), from a 9.7 GB Docker image |
 | [FEniCSx](https://github.com/FEniCS/dolfinx), [Firedrake](https://www.firedrakeproject.org), [deal.II](https://github.com/dealii/dealii) | Whatever coupled PDEs you write | LGPL-3.0+ (DOLFINx 0.12.0, 2026-12-11; Firedrake 2026.10.0), Apache-2.0 or LGPL (deal.II 9.8.0, 2026-08-09) | Toolkits, not packaged physics. FEniCSx and deal.II have official preCICE adapters (the FEniCSx one targets DOLFINx 0.10). We already use scikit-fem for the same kind of work |
 | [DuMux](https://github.com/dumux/dumux), [OpenGeoSys](https://github.com/ufz/ogs) | Porous-media flow and transport, poromechanics (DuMux); thermo-hydro-mechanical-chemical processes with **PHREEQC built in** (OpenGeoSys) | GPL-3.0+, 3.10.0 (2025-04-07); BSD-3, 6.5.9 (2026-09-17) | Subsurface codes. OpenGeoSys is the most direct open way to run PHREEQC inside a transport model |
-| Commercial: [COMSOL 6.4](https://www.comsol.com/release/6.4) | Everything above in one GUI, now with a DEM granular-flow module and a GPU direct solver | paid, per-module | The lab uses no commercial FEA or CFD; COMSOL is the usual reference when reviewers ask |
+| Commercial: COMSOL ([6.4](https://www.comsol.com/release/6.4), 2025-11; [v2027](https://www.comsol.com/release/v2027), 2026-12-08) | Everything above in one GUI; 6.4 added a DEM granular-flow module and a GPU direct solver | paid, per-module | The lab uses no commercial FEA or CFD; COMSOL is the usual reference when reviewers ask |
 
 ### 3.3 Particles with fluids, structures and robots
 
@@ -180,25 +180,43 @@ PHREEQC is the chemistry engine most often embedded in transport codes, through 
 All of these split each step into transport, then chemistry (operator splitting), rather than solving both at once
 ([Edison](edison/chemistry-circuits/answer.md), part A).
 
-| Framework | What it joins | Coupling | Validation | Fit for us |
-| --- | --- | --- | --- | --- |
-| **porousMedia4Foam** ([Pavuluri 2022](https://doi.org/10.1007/s11242-022-01860-x)) | OpenFOAM (Darcy or Darcy–Brinkman–Stokes flow) + PHREEQC through PhreeqcRM; minerals update porosity and permeability | Strang splitting, non-iterative | eight 1D/2D benchmarks against MIN3P and TOUGHREACT | **Our OpenFOAM and our PHREEQC as one model** |
-| GeoChemFoam ([Maes 2021](https://doi.org/10.1007/s11242-021-01661-8)), muFlowReacT ([Atteia 2023](https://doi.org/10.1111/gwat.13345)) | OpenFOAM + PHREEQC at the pore scale (GeoChemFoam) or for multiphase groundwater (muFlowReacT) | sequential splitting | analytical and micro-CT cases | Alternatives to the above |
-| [OpenGeoSys](https://github.com/ufz/ogs) | Thermo-hydro-mechanical-chemical FE with PHREEQC built in | operator splitting | multi-code benchmarks | BSD-3, 6.5.9; subsurface-oriented |
-| MOOSE geochemistry ([Wilkins 2021](https://doi.org/10.21105/joss.03314)); GOLEM + PHREEQC ([Lucia 2026](https://doi.org/10.5194/adgeo-67-117-2026)) | MOOSE's own geochemistry with PorousFlow transport; or a MOOSE app calling PHREEQC through MultiApps | split, non-iterative or iterated | against Geochemist's Workbench and standalone PHREEQC | **No Pitzer model in MOOSE's module**, so not for our brines |
-| FEniCS or Firedrake + [Reaktoro](https://reaktoro.org) ([Damiani 2020](https://doi.org/10.1007/s10596-019-09919-3)) | FE transport + Reaktoro equilibrium and kinetics | non-iterative splitting | membrane and calcite-column cases | If we ever move off PHREEQC |
-| OpenFOAM + Cantera ([Zhou 2022](https://doi.org/10.3390/aerospace9020102)) | Gas-phase reacting flow with Cantera's mechanisms and transport | Strang or balanced splitting | flames, autoignition, Sandia Flame D | What the CNT model does by script; not for aqueous chemistry |
+| Framework | What it joins | Coupling | Reuses our `pitzer.dat`? | License, latest release | Fit for us |
+| --- | --- | --- | --- | --- | --- |
+| **[PhreeqcRM](https://github.com/usgs-coupled/phreeqcrm)** ([Parkhurst 2015](https://doi.org/10.1016/j.advwatres.2015.06.001)) | PHREEQC as a library inside any transport code; Python, C, C++, Fortran, with a BMI + YAML interface and MPI | operator splitting, one reaction step per cell | yes (it is PHREEQC) | USGS public domain + BSD-3; 3.9.0 (2026-05-14) | **The cheapest coupled route for the precipitation plate:** wrap a diffusion or mixing model of a well around the PHREEQC input we already have, as [mf6rtm](https://doi.org/10.21105/joss.11173) does for MODFLOW 6 |
+| **[porousMedia4Foam](https://github.com/csoulain/porousMedia4Foam)** ([Soulaine 2021](https://doi.org/10.1016/j.envsoft.2021.105199), [Pavuluri 2022](https://doi.org/10.1007/s11242-022-01860-x)) | OpenFOAM (Darcy or Darcy–Brinkman–Stokes) + PHREEQC through a bundled PhreeqcRM; minerals update porosity and permeability | Strang splitting, non-iterative; benchmarked against MIN3P and TOUGHREACT | yes | OpenFOAM's terms; no releases, last push 2025-01-21 | Our OpenFOAM and our PHREEQC as one model, but tested only on the Foundation's OpenFOAM 11, not our ESI v2506 |
+| [GeoChemFoam](https://github.com/GeoChemFoam/GeoChemFoam) ([Maes 2021](https://doi.org/10.1007/s11242-021-01661-8)) | Pore-scale multiphase OpenFOAM + PHREEQC | sequential splitting | unverified | GPL-3.0; 5.2 (pushed 2026-09-01) | Targets ESI v2212, the closest to our v2506 |
+| [OpenGeoSys](https://github.com/ufz/ogs) | Thermo-hydro-mechanical FE + component transport + PHREEQC (IPhreeqc) | operator splitting, non-iterative | unverified | BSD-3; 6.5.9 (2026-09-17) | Subsurface-oriented |
+| MOOSE geochemistry ([Wilkins 2021](https://doi.org/10.21105/joss.03314)); GOLEM + PHREEQC ([Lucia 2026](https://doi.org/10.5194/adgeo-67-117-2026)) | MOOSE's own geochemistry with PorousFlow; or a MOOSE app calling PHREEQC through MultiApps | split, non-iterative or iterated | **no:** B-dot activities only, no Pitzer | LGPL-2.1; rolling | Not for our brines |
+| [Reaktoro](https://github.com/reaktoro/reaktoro) + Firedrake or FEniCS ([Damiani 2020](https://doi.org/10.1007/s10596-019-09919-3)); [EchemFEM](https://github.com/LLNL/echemfem) ([JOSS](https://doi.org/10.21105/joss.06531)) | Reaktoro equilibrium and kinetics with FE transport; EchemFEM's Nernst–Planck, porous electrodes and flow, also in Firedrake | splitting (Reaktoro); one FE system (EchemFEM) | yes: Reaktoro ships `pitzer.dat` and a Pitzer model based on PHREEQC's | LGPL-2.1, v2.13.0 (2025-03-07); MIT, no releases | Reaktoro + EchemFEM in Firedrake would be a precipitation-plus-electrochemistry stack for the wet lab's potentiostat work; nobody has built it |
+| OpenFOAM + Cantera ([Zhou 2022](https://doi.org/10.3390/aerospace9020102); EBI-DNS; [DeepFlame](https://github.com/deepmodeling/deepflame-dev)) | Gas-phase reacting flow with Cantera's mechanisms and transport | chemistry integrated per step (Strang splitting, CVODE, or a neural net in DeepFlame) | – | Cantera BSD-3, 3.2.0 (2025-11-18); DeepFlame GPL-3.0 | What the CNT model does by script; each targets a different OpenFOAM (EBI-DNS: ESI v2312/v2406) |
+| [PyBaMM](https://github.com/pybamm-team/PyBaMM) | Battery electrochemistry with thermal and degradation models | one DAE system | – | BSD-3; 26.12.0.0 (2026-12-08) | Only if batteries come up |
+| Commercial: COMSOL Electrochemistry, iCP (COMSOL + PHREEQC) | Nernst–Planck, Butler–Volmer, CV, EIS with flow and heat; COMSOL's newest release (v2027, 2026-12-08) adds precipitation–dissolution | in one code; iCP splits | iCP uses PHREEQC | paid | Reference only |
+
+**The OpenFOAM version is the main obstacle** to every OpenFOAM-based coupling in this note. We run ESI v2506 (laserbeamFoam) and the
+preCICE runs used ESI v2406 and v2412; porousMedia4Foam wants Foundation 11, AdditiveFOAM Foundation 14, CFDEMcoupling
+Foundation 6, GeoChemFoam ESI v2212. Expect a port or a second OpenFOAM in a container for each.
 
 ### 3.6 Circuits with mechanics, heat and fields
 
-| Framework | What it joins | Coupling | Validation | Fit for us |
+| Framework | What it joins | Coupling | License, latest release | Fit for us |
 | --- | --- | --- | --- | --- |
-| **Chrono::Electronics** ([Reato 2025](https://doi.org/10.1007/s11044-025-10075-z), [Reato 2026](https://doi.org/10.1109/jmmct.2026.3683328)) | Project Chrono multibody + ngspice (through PySpice); motion sets circuit parameters, circuit currents return as forces and torques | sequential, two-way; ngspice takes about 1e-7 s steps inside Chrono's 1e-3 s step | brushed DC motor on a dynamometer, a PWM-driven slider-crank, against Simscape | **Joins PyChrono and ngspice, both ours.** Described as open source, but it isn't a module in Chrono's main repository; where the code lives is unconfirmed |
-| Elmer circuits ([`elmer_circuitbuilder`](https://github.com/ElmerCSC/elmer_circuitbuilder)) | Lumped circuits (R, L, C, sources, coils) inside Elmer's EM, heat and structural FE | in one code | electrical-machine cases | Induction furnace coil and load in one model; no ngspice |
-| Xyce external interface ([Russo 2018](https://doi.org/10.2172/1481564)) | Sandia's SPICE-compatible Xyce + field codes; an external device returns residuals and Jacobians inside Xyce's Newton solve | tight (inside the circuit Newton loop) | coil gun (with ALEGRA) | The tightest open field–circuit coupling, but tied to Sandia's codes |
-| Modelica / [OpenModelica](https://openmodelica.org), FMI ([Chrono::FMI](https://doi.org/10.1007/s11044-025-10106-9), preCICE's FMI runner) | One equation-based model across electrical, mechanical and thermal domains (motor, driver, heater, controller); export as an FMU for a co-simulation master | in one model, or co-simulation | Modelica machine models against EMTP | System-level twin of a drive train or heater loop; FMUs plug into Chrono or preCICE |
-| ngspice's [shared library](https://ngspice.sourceforge.io/shared.html) | Our ngspice, called step by step from Python or C | whatever loop we write | – | Enough to write our own preCICE participant if needed |
-| Commercial: Simscape (MATLAB), Ansys Twin Builder | Circuits, drives, mechanics, heat in one tool | in one tool | – | Reference only |
+| **Chrono::Electronics** ([Reato 2025](https://doi.org/10.1007/s11044-025-10075-z), [Reato 2026](https://doi.org/10.1109/jmmct.2026.3683328)) | Project Chrono multibody + ngspice (through PySpice): motion sets circuit parameters, circuit currents come back as forces and torques. Validated on a brushed DC motor on a dynamometer and a PWM-driven slider-crank, against Simscape | sequential, two-way; ngspice takes about 1e-7 s steps inside Chrono's 1e-3 s step | described as open source; not a module in Chrono's main repository, and where the code lives is unconfirmed | **Joins PyChrono and ngspice, both ours** |
+| [ngspice](https://ngspice.sourceforge.io/shared.html) shared library (ours) | Our SPICE called step by step: `external` voltage and current sources are read through a callback every time step; `d_cosim` runs Verilator, Icarus or GHDL logic | lockstep, in one process | BSD; ngspice-47 (2026-08-11) | Enough to put ngspice in any loop we write, including a preCICE participant; no FMU export found |
+| [Xyce](https://github.com/Xyce/Xyce) ([Russo 2018](https://doi.org/10.2172/1481564)) | Sandia's parallel SPICE + field codes; an external device returns residuals and Jacobians inside Xyce's Newton solve; Python and mixed-signal interfaces | tight (inside the circuit's Newton loop) | GPL-3.0; 7.10 (2025) | The tightest open field–circuit coupling |
+| **Elmer** circuits ([`elmer_circuitbuilder`](https://github.com/ElmerCSC/elmer_circuitbuilder)) | Voltage- or current-driven circuits with R, L, C and massive, stranded or foil coils, built into the magnetodynamics solve | in one code | GPL-2.0 / LGPL-2.1; 26.2.1 (2026-04-29) | **The induction furnace.** Elmer's own tutorials include "Induction heating of a graphite crucible" ([ElmerTutorials.pdf](https://nic.funet.fi/index/elmer/doc/ElmerTutorials.pdf)); our furnace has a two-piece graphite crucible |
+| [OpenModelica](https://github.com/OpenModelica/OpenModelica) + Modelica Standard Library | One equation-based model across electrical, magnetic, mechanical and thermal domains: power converters, SPICE3 devices, a solenoid-actuator example; exports FMUs | monolithic, or FMU co-simulation | OSMC-PL, 1.27.2 (2026-10-30); MSL BSD-3, 4.1.0 | System-level twins (drive, heater loop); as an FMU it reaches OpenFOAM and CalculiX through preCICE's FMI runner, but only as scalars at one vertex |
+| Commercial: Simscape (R2026b), Ansys Twin Builder (2026 R1) | Circuits, drives, mechanics, heat in one tool; reduced-order models from 3D solvers (Twin Builder) | in one tool | paid | Reference only |
+
+### 3.7 Orchestration: chaining simulators one way, and putting them in a BO loop
+
+| Layer | What it does | License, latest release | Fit for us |
+| --- | --- | --- | --- |
+| [Myna](https://github.com/ORNL-MDF/myna) | Runs AM simulation steps from build data (see §3.4) | BSD-3; 1.1.0 | The model for an AM chain |
+| [AiiDA](https://www.aiida.net) with `aiida-shell` ([Huber 2020](https://doi.org/10.1038/s41597-020-00638-4)) | Provenance-tracked workflows; `aiida-shell` runs unmodified executables | MIT; 2.9.4 (2026-10-22) | A PHREEQC → OpenFOAM → CalculiX chain with full provenance, which ORC's archiving rules ask for |
+| [pyiron](https://github.com/pyiron) | Materials workflows; `pyiron_workflow` wraps Python functions as nodes | BSD-3; pyiron_workflow 0.20.3 | Mostly atomistic |
+| FireWorks / atomate2 | Database-backed workflow graphs | BSD; 2.1.4 / 0.1.8 | VASP-centered |
+| MUSCLE3 | Concurrent multiscale submodels (§3.1) | Apache-2.0; 0.11.0 | Each code must be modified to send and receive |
+| Ax and BoTorch (ours) | A simulator and the real system in one optimization: Ax's `MultiTypeExperiment`, BoTorch's multi-fidelity GP and knowledge gradient | MIT; Ax 1.3.1, BoTorch 0.18.1 | **Puts any coupled model above next to the experiment**, with the simulation as a cheap fidelity. The self-driving-lab-demo multi-task notebook imports `get_MTGP` from a module Ax has since removed, so it needs porting first |
 
 ## 4. What the lab has already run or considered
 
@@ -258,13 +276,17 @@ In rough order of value for effort. None of these has been started.
    of our two codes but is frozen on OpenFOAM-6; Yade's OpenFOAM coupling is the closest to our v2506; Lethe does both
    in one code; MFIX-Exa runs on ORC's GPUs; OpenFOAM's own `DPMFoam` is already in use. The preCICE LIGGGHTS adapter
    is research code.
-5. **Elmer for the induction furnace**: coil circuit, eddy currents and heating in one code, with EOF-Library to add
-   the melt's flow in OpenFOAM if stirring matters. Named but never tried (digital-alloy-lab #323).
+5. **Elmer for the induction furnace**: coil circuit, eddy currents and heating in one code. Start from Elmer's own
+   "Induction heating of a graphite crucible" tutorial, which is close to our furnace, then hand the heat to CalculiX
+   for the crucible's thermal stress, and add EOF-Library (OpenFOAM) only if the melt's stirring matters. Named but
+   never tried (digital-alloy-lab #323).
 6. **MOOSE only if one framework has to hold everything** (heat, stress, phase field, CALPHAD, chemistry, EM). It's
    the most complete open option and the heaviest; MALAMUTE is the AM entry point. Thermochimica's data format and the
    missing Pitzer model are the first two obstacles for us.
-7. **Leave the wet lab's PHREEQC one-way** unless flow starts to matter, for example precipitation in a flow cell. Then
-   porousMedia4Foam, GeoChemFoam or OpenGeoSys put PHREEQC inside a transport solver.
+7. **Keep the wet lab's PHREEQC one-way** unless transport starts to matter. If it does (mixing in a well,
+   precipitation in a flow cell), PhreeqcRM's Python interface is the small step: our input and `pitzer.dat`, inside
+   a transport loop we write. porousMedia4Foam or GeoChemFoam put PHREEQC inside OpenFOAM but want other OpenFOAM
+   versions; Reaktoro + EchemFEM in Firedrake would add electrochemistry.
 
 ## 6. Sources
 
