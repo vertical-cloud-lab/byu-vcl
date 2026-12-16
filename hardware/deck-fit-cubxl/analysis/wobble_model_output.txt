@@ -1,0 +1,56 @@
+CubXL deck parts: where the wobble comes from (issue #354)
+Cubware @ 0d9e2db, sha256 checked. Deck: 9.0 mm thick (Ben's measurement; Cubware: 10.0), slots 10.5 mm wide (measured), 25.0 long in the CAD.
+Slot grid from PandaDeck.step: 18 columns 25.0 mm apart (x), 10 rows 45.0 mm apart (y); every slot's long axis is along y.
+
+tip rack: footprint 21.0 x 138.0 mm, 2834 mm^2, 66.0 mm tall; key pockets at [(10.14, 34.87), (10.12, 124.87)]: one line, 90.0 mm apart (2 rows)
+9-vial holder: footprint 33.1 x 297.1 mm, 7729 mm^2, 35.0 mm tall; key pockets at [(0.0, -225.0), (0.0, 0.0)]: one line, 225.0 mm apart (5 rows)
+
+The latch on today's key (v2_1 barbs, 3-dot pill) and the proposed v3 latch:
+  today, 9.0 mm deck               ramp meets the slot edge 9.46 mm down: free lift 0.456 mm, then 4.9 N/mm per key; lets go at 4.3 N/key; catches decks up to 10.32 mm
+  today, 10.0 mm deck (as drawn)   ramp meets the slot edge 9.46 mm down: preload 2.7 N/key, then 4.9 N/mm per key; lets go at 4.3 N/key; catches decks up to 10.32 mm
+  today, 9.0 mm deck, mu 0.3       ramp meets the slot edge 9.46 mm down: free lift 0.456 mm, then 4.9 N/mm per key; lets go at 7.9 N/key; catches decks up to 10.32 mm
+  v3, 9.0 mm deck                  ramp meets the slot edge 8.70 mm down: preload 4.9 N/key, then 16.2 N/mm per key; lets go at 13.0 N/key; catches decks up to 9.50 mm
+  v3, 9.0 mm deck, mu 0.3          ramp meets the slot edge 8.70 mm down: preload 4.9 N/key, then 16.2 N/mm per key; lets go at 23.5 N/key; catches decks up to 9.50 mm
+  v3, 10.45 mm slot                ramp meets the slot edge 8.66 mm down: preload 5.4 N/key, then 16.2 N/mm per key; lets go at 13.6 N/key; catches decks up to 9.50 mm
+
+Sideways push at the top (tip rack: its top plate, 66 mm; vial holder: a 20 mL vial's cap, 79 mm).
+light = movement at the top, peak to peak, as a 0.25 N touch goes from one side to the other;
+1 N / 2 N = movement each way under a 1 N / 2 N push (2 N is about a firm fingertip);
+lets go = the push at which a key's barbs release (blank: not up to 5 N). Keys glued or pressed into the part.
+
+tip rack, across the key line (roll):
+  case                                                 light     1 N     2 N  lets go
+  Today: 3-dot key, 9.0 mm deck                         2.42    1.21    1.22         
+  Today's key on a 10.0 mm deck (as drawn)              0.10    0.46    1.21         
+  0.5 mm shim or TPU sheet under the part               1.04    1.21    1.22         
+  1.6 mm PU foam tape under the whole part              0.21    0.34    1.67    0.0 N
+  A. v3 latch (preloaded on 9.0 mm)                     0.10    0.05    0.61         
+  A + crush ribs (no side play)                         0.00    0.00    0.01         
+  B. 2 more keys, next column (today's latch)           2.02    1.20    1.21         
+  B + v3 latch                                          0.10    0.05    0.05         
+  B + v3 latch + crush ribs                             0.00    0.00    0.00         
+  Outriggers to +-31.5 mm, no new keys, v3 latch        0.10    0.05    0.05         
+tip rack, along the key line (pitch and slide):
+  pitch, today latch, slot 25.0 long                    0.20    0.41    0.48         
+  pitch, v3 latch, slot 25.0 long                       0.20    0.10    0.10         
+  pitch, today latch, slot 25.5 long                    0.70    0.66    0.73         
+  pitch, v3 latch, slot 25.5 long                       0.70    0.35    0.35         
+
+9-vial holder, across the key line (roll):
+  case                                                 light     1 N     2 N  lets go
+  Today: 3-dot key, 9.0 mm deck                         2.92    1.47    1.48         
+  Today's key on a 10.0 mm deck (as drawn)              0.10    0.05    1.46         
+  0.5 mm shim or TPU sheet under the part               0.10    1.46    1.47         
+  1.6 mm PU foam tape under the whole part              0.13    0.12    0.71    0.0 N
+  A. v3 latch (preloaded on 9.0 mm)                     0.10    0.05    0.07         
+  A + crush ribs (no side play)                         0.00    0.00    0.01         
+  B. 2 more keys, next column (today's latch)           0.98    1.32    1.45         
+  B + v3 latch                                          0.10    0.05    0.05         
+  B + v3 latch + crush ribs                             0.00    0.00    0.00         
+  Outriggers to +-31.5 mm, no new keys, v3 latch        0.10    0.05    0.05         
+9-vial holder, along the key line (pitch and slide):
+  pitch, today latch, slot 25.0 long                    0.20    0.10    0.10         
+  pitch, v3 latch, slot 25.0 long                       0.20    0.10    0.10         
+  pitch, today latch, slot 25.5 long                    0.70    0.35    0.35         
+  pitch, v3 latch, slot 25.5 long                       0.70    0.35    0.35         
+
