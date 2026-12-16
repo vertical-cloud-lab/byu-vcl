@@ -14,7 +14,7 @@ Contacts are stiff one-sided springs (penalty method), so "rigid" means a few mi
   - each key's latch: a vertical spring that pulls the key down once it has lifted past its free
     play (negative free play = preload), up to the force at which the barbs let go;
   - optional pads under the part (a spring per sample point, with a free thickness).
-Gravity acts at the centre of mass. The equilibrium for each force is the minimum of the total
+Gravity acts at the center of mass. The equilibrium for each force is the minimum of the total
 potential energy, found with scipy from the previous solution, so the whole push is a path.
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ K_DECK = 2.0e5       # N/mm for the whole footprint on the deck
 
 @dataclass
 class Key:
-    x: float                 # key centre in the section (mm)
+    x: float                 # key center in the section (mm)
     n: int = 1               # keys at this x (along the other axis)
     pill: float = 10.4       # locating width in this section (mm)
     slot: float = 10.5       # slot width in this section (mm)
@@ -53,7 +53,7 @@ class Body:
     ws: np.ndarray           # weight of each point: footprint length along the other axis (mm)
     H: float                 # height of the push (mm)
     W: float                 # weight (N)
-    zcg: float               # height of the centre of mass (mm)
+    zcg: float               # height of the center of mass (mm)
     keys: list = field(default_factory=list)
     pad_k: np.ndarray | None = None   # pad stiffness per point (N/mm), or None
     pad_t: float = 0.0       # pad free thickness (mm)
@@ -83,7 +83,7 @@ def energy(q, b: Body, F: float):
         pen = np.clip(-zb, 0, None)
         e += 0.5 * K_RIGID * np.sum(pen ** 2)
     for k in b.keys:
-        lift = k.x * s + v                  # the key's top centre moves up by this
+        lift = k.x * s + v                  # the key's top center moves up by this
         d = lift - k.play
         if d > 0:
             e += k.n * 0.5 * k.k_v * d * d

@@ -127,7 +127,7 @@ def deck_grid(path):
 
 
 def footprints(src):
-    """Plan outlines at z = 0.5 mm (shapely), key pocket centres and heights of both parts."""
+    """Plan outlines at z = 0.5 mm (shapely), key pocket centers and heights of both parts."""
     import trimesh
 
     tip = trimesh.load(src["TipRack.stl"])                   # 21 x 66 x 138, +y up
@@ -273,7 +273,7 @@ def main():
         key_v3 = Key(x=0.0, n=n, pill=PILL_W, slot=SLOT_W, h=-V3["pill_bottom"], **K_v3)
         key_A = replace(key_v3, **SPRING_V3)
         L_ear = 34.0 if name == "tip rack" else 30.0       # the ears' plate lengths (cad/build_v3.py)
-        ear = (0.0, 25.0 + V3["ear_out"], L_ear)           # an ear on +x: plate to 6.5 mm past the next column's slot centre
+        ear = (0.0, 25.0 + V3["ear_out"], L_ear)           # an ear on +x: plate to 6.5 mm past the next column's slot center
         ears2 = (-25.0 - V3["ear_out"], 25.0 + V3["ear_out"], L_ear)
         cases = [
             ("Today: 3-dot key, 9.0 mm deck", roll([key_now])),

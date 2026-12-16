@@ -31,7 +31,7 @@ ear_*    Stance ears (Ben's "three different points"): a short plate glued to th
            ear_vialholder         for the 9-vial holder, either side (turn it round), hugging vial 5
 
 Frames. Key: z = 0 is the deck top (the key's top face), the pill's long axis is y, the spring is
-on +x. Tip rack: Cubware's TipRack.stl turned upright, x 0..21, y 0..138, z 0..66; key centres
+on +x. Tip rack: Cubware's TipRack.stl turned upright, x 0..21, y 0..138, z 0..66; key centers
 (10.13, 34.87) and (10.13, 124.87). 9-vial holder: Cubware's 9VialHolder.step as is, vial 1 at
 (0, 0), vials along -y, keys at (0, 0) and (0, -225). Positions from ../analysis/wobble_model.py
 (pocket centroids from the parts' own files).
@@ -87,8 +87,8 @@ P = dict(
     letter_y=8.3, letter_h=3.6, letter_stroke=0.8, letter_depth=0.6, mark_y=-8.8,
     # ---- ears ----
     ear_t=4.0,              # plate thickness (z 0..4); pocket 2.1 deep from the bottom
-    ear_len=34.0,           # along y, centred on the ear's key
-    ear_out=6.5,            # plate runs to the key centre + this (x)
+    ear_len=34.0,           # along y, centered on the ear's key
+    ear_out=6.5,            # plate runs to the key center + this (x)
     ear_gap=0.10,           # glue gap to the part
     ear_web_t=3.0, ear_web_h=28.0,      # glue wall up the part's side
     ear_rib_t=2.0,          # two gussets, at the plate's ends
@@ -265,7 +265,7 @@ def build_ear_tiprack(side=+1, p=P):
 def build_ear_vialholder(p=P):
     """Ear on the 9-vial holder's +x side at vial 5, in the holder's frame (turn it round for -x)."""
     R, n, pitch = p["vh_r"], p["vh_n"], p["vh_pitch"]
-    vy = -pitch * p["vh_ear_vial"]                         # vial 5's centre, y = -132
+    vy = -pitch * p["vh_ear_vial"]                         # vial 5's center, y = -132
     rows = [p["vh_key_y"][0] - k * p["row_pitch"] for k in range(6)]
     ky = min(rows, key=lambda y: abs(y - vy))              # the slot row nearest vial 5: y = -135
     kx = p["col_pitch"]

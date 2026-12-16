@@ -187,7 +187,7 @@ def check_keys(path):
         e_nub = extent(segs, oid, zn)
         rows.append((oid, kind, cx, cy, e_all, e_pill, e_bump, e_barb, e_nub, zp, zb, zn))
     say("  per key (outer-wall extent + 0.42 mm line width, mm):")
-    say(f"  {'id':>4s} {'key':3s} {'centre x, y':>14s} {'pill x':>7s} {'pill y':>7s} {'at bump':>8s} {'barbs':>7s} {'nub x':>6s} {'nub y':>6s}")
+    say(f"  {'id':>4s} {'key':3s} {'center x, y':>14s} {'pill x':>7s} {'pill y':>7s} {'at bump':>8s} {'barbs':>7s} {'nub x':>6s} {'nub y':>6s}")
     for oid, kind, cx, cy, e_all, e_pill, e_bump, e_barb, e_nub, zp, zb, zn in rows:
         say(f"  {oid:4d} {kind:3s} {cx:6.1f},{cy:6.1f} {e_pill[1] - e_pill[0]:7.3f} {e_all[3] - e_all[2]:7.3f} "
             f"{e_bump[1] - e_bump[0]:8.3f} {e_barb[1] - e_barb[0]:7.3f} {e_nub[1] - e_nub[0]:6.3f} {e_nub[3] - e_nub[2]:6.3f}")
@@ -222,7 +222,7 @@ def check_ears(path):
     zs = layers(segs)
     names = h.get("model label id", "")
     say("  per ear: footprint (first layer, + 0.5 mm first-layer line width) and the triangle pocket at z 1.0")
-    say("  (the hole's wall centre line, less one 0.42 mm line width); CAD pocket A 6.85 (corner to flat), B 7.57:")
+    say("  (the hole's wall center line, less one 0.42 mm line width); CAD pocket A 6.85 (corner to flat), B 7.57:")
     for oid, ht in zip(ids, [float(t) for t in h["object max height"].split(",")]):
         first = [(s[0], s[1]) for s in segs if s[6] == oid and abs(s[4] - zs[0]) < 1e-6]
         a = np.array(first)
@@ -310,7 +310,7 @@ def draw_barb(prof, fname):
     ax.set_xlim(4.4, 6.8)
     ax.set_ylim(-11.8, -7.6)
     ax.set_aspect("equal")
-    ax.set_xlabel("x, out from the key's centre line (mm)", color=INK)
+    ax.set_xlabel("x, out from the key's center line (mm)", color=INK)
     ax.set_ylabel("height, deck top = 0 (mm)", color=INK)
     ax.set_title("v3 barb as sliced (0.12 mm layers) vs CAD", fontsize=10, color=INK)
     ax.legend(fontsize=8, loc="lower left", frameon=False)
@@ -328,7 +328,7 @@ if __name__ == "__main__":
     segs_k, rows, cfg_k = check_keys(kpath)
     zs_all = sorted({s[4] for s in segs_k})
     prof = barb_profile(segs_k, rows, zs_all)
-    say("  first key's +x barb, outer edge per layer (key z: x from the key's centre line):")
+    say("  first key's +x barb, outer edge per layer (key z: x from the key's center line):")
     say("   " + ", ".join(f"{z:.2f}: {x:.3f}" for z, x in prof))
     ta = math.tan(math.radians(P["ramp_deg"]))
     at9 = [x for z, x in prof if abs(z + P["deck_t"]) < 0.07]

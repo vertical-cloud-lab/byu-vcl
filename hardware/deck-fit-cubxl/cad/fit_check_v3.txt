@@ -1,0 +1,16 @@
+Fit checks for the v3 key and the stance ears (cad/check_fit_v3.py)
+Deck 9.0 mm thick, slot 10.5 x 25.0 mm (Ben's width, Cubware's length).
+
+T key, centered: overlap with the deck 2.873 mm^3 = barbs 0.326 + bump 2.546 + elsewhere -0.0000; reaches 0.245 mm past the +x wall, 0.245 mm past the -x wall
+T key, pushed 0.05 mm to -x by its side spring: overlap with the deck 2.110 mm^3 = barbs 0.340 + bump 1.770 + elsewhere 0.0000; reaches 0.195 mm past the +x wall, 0.295 mm past the -x wall
+V key, centered: overlap with the deck 2.873 mm^3 = barbs 0.326 + bump 2.546 + elsewhere -0.0000; reaches 0.245 mm past the +x wall, 0.245 mm past the -x wall
+V key, pushed 0.05 mm to -x by its side spring: overlap with the deck 2.110 mm^3 = barbs 0.340 + bump 1.770 + elsewhere 0.0000; reaches 0.195 mm past the +x wall, 0.295 mm past the -x wall
+  (barbs: the ramp's designed 0.245 mm at the deck's bottom edge, 0.30 mm above it inside the deck;
+   bump: 0.17 mm centered, 0.12 mm once the spring has pushed the pill onto the -x wall)
+
+Going in: without the barbs and the bump, the key is at most 10.400 mm wide at any height (slot 10.5), and 24.8 mm long (slot 25.0).
+
+ear_tiprack_px: key at (35.13, 79.87) in the rack's frame = 25.00 mm from the rack's key line, 45.00 mm along it (one row = 45); glue face 0.10 mm off the rack's side; the rack's wall behind it is solid over 100 % of the face's length at z 14
+ear_tiprack_nx: key at (-14.87, 79.87) in the rack's frame = 25.00 mm from the rack's key line, 45.00 mm along it (one row = 45); glue face 0.10 mm off the rack's side; the rack's wall behind it is solid over 100 % of the face's length at z 14
+
+ear_vialholder: key at (25.0, -135.0) in the holder's frame = 25 mm from its key line, 3 rows down; overlap with the holder as placed 0.0000 mm^3; moved 0.05 / 0.10 / 0.15 mm toward it: 0.000 / 0.495 / 14.988 mm^3 (so the glue gap is about 0.1 mm)
