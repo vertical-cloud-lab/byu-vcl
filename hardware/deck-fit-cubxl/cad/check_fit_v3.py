@@ -137,14 +137,23 @@ def main():
 
     # 4. 9-vial holder ear
     vh = cq.importers.importStep(str(cache / "9VialHolder.step"))
-    ear, (kx, ky) = B.build_ear_vialholder()
-    v0 = vol(vh.intersect(ear))
-    res = []
-    for d in (0.05, 0.10, 0.15):
-        res.append((d, vol(vh.intersect(ear.translate((-d, 0, 0))))))
-    say(f"ear_vialholder: key at ({kx:.1f}, {ky:.1f}) in the holder's frame = 25 mm from its key line, 3 rows down; "
-        f"overlap with the holder as placed {v0:.4f} mm^3; moved 0.05 / 0.10 / 0.15 mm toward it: "
-        + " / ".join(f"{v:.3f}" for _, v in res) + " mm^3 (so the glue gap is about 0.1 mm)")
+    vy = -P["vh_pitch"] * P["vh_ear_vial"]
+    for side, nm in ((1, "ear_vialholder_px"), (-1, "ear_vialholder_nx")):
+        ear, (kx, ky) = B.build_ear_vialholder(side=side)
+        v0 = vol(vh.intersect(ear))
+        res = []
+        for d in (0.05, 0.10, 0.15):
+            res.append((d, vol(vh.intersect(ear.translate((-side * d, 0, 0))))))
+        rows = (P["vh_key_y"][0] - ky) / P["row_pitch"]
+        say(f"{nm}: key at ({kx:.1f}, {ky:.1f}) in the holder's frame = {abs(kx):.0f} mm from its key line, "
+            f"{rows:.2f} rows from the key at y = 0; overlap with the holder as placed {v0:.4f} mm^3; "
+            f"moved 0.05 / 0.10 / 0.15 mm toward it: " + " / ".join(f"{v:.3f}" for _, v in res)
+            + " mm^3 (so the glue gap is about 0.1 mm)")
+    # why two ears: the +x ear turned round about vial 5's center puts its key off the slot row
+    kx, ky = P["col_pitch"], -135.0
+    ty = 2 * vy - ky
+    say(f"  (the +x ear turned round about vial 5's center would put its key at ({-kx:.1f}, {ty:.1f}), "
+        f"{abs(ty - ky):.1f} mm off the slot row at y = {ky:.1f}: hence a mirrored -x ear)")
     (HERE / "fit_check_v3.txt").write_text(out.getvalue())
 
 

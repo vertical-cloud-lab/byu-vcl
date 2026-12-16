@@ -21,7 +21,7 @@ way each part rocks, compares those fixes, and has the best two as printable par
   top, ±1.5 mm at a vial cap in the holder.
 - **A compliant layer under the part fights the clip-in keys.** Foam pushes the part up, and the
   barbs only catch once it's crushed to 0.46 mm thick; a thin rubber or TPU layer is nearly rigid
-  in compression, so it acts as a shim, which only halves the tip rack's wobble.
+  in compression, so it acts as a shim, and the parts still move under a 0.25-0.5 N push.
 - **What works is a latch that pulls down.** **A, the v3 key**, is a drop-in replacement whose
   barbs bear on the deck's bottom edge when seated (about 3 N a key), with a side spring for the
   pill's play. In the model both parts stay within 0.2 mm up to a 1.5 N push at the top and give at
@@ -36,8 +36,9 @@ way each part rocks, compares those fixes, and has the best two as printable par
 
 **The parts and keys.** Both parts are Cubware's originals
 ([Ursa-Laboratories/Cubware](https://github.com/Ursa-Laboratories/Cubware) at `0d9e2db`, files
-checked by sha256): the tip rack (21 × 138 mm, 66 mm tall) and the 9-vial holder (33.1 × 297 mm, 35 mm tall). Each has two triangular key pockets on one
-line, 90 mm (two slot rows) and 225 mm (five rows) apart. The keys are the 3-dot keys of
+checked by sha256): the tip rack (21 × 138 mm, 66 mm tall) and the 9-vial holder (33.1 × 297 mm,
+35 mm tall). Each has two triangular key pockets on one line, 90 mm (two slot rows) and 225 mm (five
+rows) apart. The keys are the 3-dot keys of
 2026-11-23 (`deck_clip_key_v2_1_tri_w10.4_{tiprack,vialholder}`, from the capper v2 work on
 `claude/issue-354-20261123-2355`): a 10.4 × 24.8 mm pill, two latch arms below it with 30-degree
 barbs, and a T or V nub sized to each part's pocket.
@@ -52,12 +53,14 @@ In a 10.5 mm slot it meets the edge 0.25/tan 30° = 0.43 mm lower, 9.46 mm down,
 each key lifts 0.46 mm freely before the barb touches the deck's bottom edge. On a 10.0 mm deck, as
 drawn, the same barb would already be pressed in, with about 2.7 N of preload.
 
-**Which way they rock.** ![Both parts on the deck's slot grid](img/plan_stance.png)
+**Which way they rock.**
+
+![Both parts on the deck's slot grid](img/plan_stance.png)
 
 Across the key line (roll), the only things resisting a push are the part's weight on a lever of
 half its width (10.5 mm for the tip rack, 16.7 mm for the holder) and, once a key has lifted
-0.46 mm, its latch. The pill (10.4 mm wide in the 10.5 mm slot, full width for about 5.7-5.9 mm down) jams diagonally at about 1 degree,
-which is what stops the roll: ±1.2 mm at the tip rack's top plate, ±1.5 mm at a 20 mL vial's cap.
+0.46 mm, its latch. The pill (10.4 mm wide in the 10.5 mm slot, full width for about 5.7-5.9 mm
+down) jams diagonally at about 1 degree, which is what stops the roll: ±1.2 mm at the tip rack's top plate, ±1.5 mm at a 20 mL vial's cap.
 Along the key line (pitch) the part only slides by the slot length's play: 0.2 mm peak to peak if
 the slots are 25.0 mm long, 0.7 mm if they're as oversize in length as in width. Ben, in the short
 (machine transcript): *"when anything is on one axis like this it's going to have give ... the best
@@ -93,17 +96,21 @@ it more than 0.2 mm (a firm fingertip is about 2 N). From
 | **Printed TPU pad or 0.5 mm shim** (the A1 mini has a TPU profile, Bambu TPU 95A HF @BBL A1M: 230 °C, 12 mm³/s; TPU 95A's modulus is about 10 MPa, so a thin pad barely compresses) | 1.04 / 0.10 | 0.25 / 0.5 | as today | TPU creeps a little | 0.5 mm up: re-teach Z | pennies |
 | **Crush ribs or press fit** on today's key, as crushed | 0.03 / 0.01 | 3 / 3 | zero clearance, so each key is a hard push in and out | each insertion shaves the ribs | as today | a reprint |
 | ... the same, worn 0.02 mm a side | 0.97 / 1.14 | 0.1 / 0.25 | | | | |
-| **Keys in x and y with today's latch** (a stance ear, today's keys) | 2.08 / 0.98 | 0.1 / 0.25 | as today, 3 keys | none | as today | an ear, about 5 g PLA |
+| **Keys in x and y with today's latch** (a stance ear, today's keys) | 2.08 / 0.98 | 0.1 / 0.25 | as today, 3 keys | none | as today | an ear, 3-6 g PLA |
 | v3 latch alone, no side spring | 0.10 / 0.10 | 1.5 / 2 | as A | as A | as A | as A |
 | **A. v3 key**: latch that pulls down + side spring | **0.00 / 0.00** | **2 / 2** | 4.8-9.2 N a key to seat, 7.2-13 N a key to release (no friction to μ 0.3); lift one end first | elastic: 0.39 % strain in the arms when seated, 0.64 % in the spring; PLA relaxes some over months | better than today: held down on the deck | 22 g PLA for 8 keys |
-| **B. A + a stance ear** (3 keys, Ben's three points) | **0.00 / 0.00** | **4 / 4** | as A, with a third key | as A, and a glue joint | as A | + an ear, about 5 g PLA, and CA glue |
+| **B. A + a stance ear** (3 keys, Ben's three points) | **0.00 / 0.00** | **4 / 4** | as A, with a third key | as A, and a glue joint | as A | + an ear (3-6 g PLA) and CA glue |
 | A + an ear on each side (4 keys) | 0.00 / 0.00 | > 5 / > 5 | 4 keys | as A | as A | + one more ear |
 
-**Lifting out, by hand and by the robot.** Lifting a part straight up releases both its keys at
-once: 14-26 N with A (9-16 N today) and 21-39 N with B, more than the part's weight by far. Lifting
-one end first takes one key at a time (7-13 N), which is how a person should do it. Seating is the
-same: 10-18 N to press both of A's keys home at once (9-16 N today). Whether the CubXL's gripper can
-push and pull that hasn't been checked.
+**Seating and lifting out, by people and the robot.** CubOS (upstream `ef4eeeb`, 2026-12-11) has no
+gripper and no command that moves labware, so people seat and lift these parts; the robot loads them
+as it works: `pick_up_tip` presses down on the tip rack, and `decap` lifts a cap off a vial, which can
+pull up on the holder. Lifting a part straight up releases both its keys at once: 14-26 N with A
+(9-16 N today) and 21-39 N with B. Lifting one end first takes one key at a time (7-13 N), which is
+how to do it by hand. Pressing a part in straight takes 10-18 N with A (9-16 N today), plus up to
+about 2 N a key of the side springs' friction, or one end at a time. For the robot, A is the better
+latch: a pull on today's keys, such as a cap that sticks, lifts them 0.46 mm with nothing resisting;
+with A nothing lifts until the pull passes 3.2 N at a key.
 
 Prices as seen on the vendors' sites on 2026-12-16. McMaster-Carr's pages wouldn't load from here,
 so its part has no price. Other thin foams, such as Poron microcellular urethane (Zoro G4034484,
@@ -113,10 +120,10 @@ footprint up has to be crushed past the latch's free lift before the keys catch.
 **Ranking:**
 
 1. **B: v3 keys plus a stance ear**, wherever the slot in the next column, at the part's middle
-   row, is free. The stiffest by far, and it is Ben's three-point base without redesigning the
-   parts.
+   row, is free. It holds twice the push that A does (3 N against 1.5 N at the top), and it is
+   Ben's three-point base without redesigning the parts.
 2. **A: v3 keys alone.** A drop-in: same pill, same nubs, no deck space, no change in Z. Takes out
-   the light-touch wobble completely and holds to about 2 N at the top.
+   the light-touch wobble completely and holds to 1.5 N at the top.
 3. Crush ribs or a press fit: as good as A at first, but they get their fit by being crushed, so
    the wobble comes back as they wear, and a zero-clearance pill is hard to push in.
 4. A 0.5 mm shim or TPU sheet: halves the tip rack's wobble, and Z moves up by its thickness.
@@ -126,13 +133,17 @@ footprint up has to be crushed past the latch's free lift before the keys catch.
 **The viewer's idea, kept where it works.** The point of the suggestion, something springy that
 takes up the gap, is right; it just has to sit where it pulls the part down rather than up. In the
 v3 key the springs are the latch arms, which press on the deck's underside, and the side spring,
-which presses on the slot's wall.
+which presses on the slot's wall. A whole key printed in TPU, slightly oversize, would put the
+compliant layer in the slot itself, held by friction; but TPU 95A is about 250 times less stiff than
+PLA, so how far a part would lean on it needs a test, and it isn't designed here.
 
 ## 3. The designs
 
 Both are built by [`cad/build_v3.py`](cad/build_v3.py) (CadQuery), with
 [`cad/params_v3.json`](cad/params_v3.json); STEP files in [`step/`](step/), STLs as drawn in
 [`stl/`](stl/) and on the bed in [`stl/print/`](stl/print/).
+
+![The v3 key from two sides, and the stance ears on their keys against Cubware's parts](img/parts_3d.png)
 
 ### A. The v3 key (`deck_key_v3_T_tiprack`, `deck_key_v3_V_vialholder`)
 
@@ -167,7 +178,7 @@ travel going in (the 3-dot key's: 1.35 % at 0.75 mm), and 0.39 % when seated; it
 bump overlap the deck; the rest of the key is at most 10.400 mm wide and 24.8 mm long at every
 height, so it goes in.
 
-### B. Stance ears (`ear_tiprack_px`, `ear_tiprack_nx`, `ear_vialholder`)
+### B. Stance ears (`ear_tiprack_px`, `ear_tiprack_nx`, `ear_vialholder_px`, `ear_vialholder_nx`)
 
 A plate 4 mm thick that stands on the deck beside the part, with Cubware's triangular pocket for one
 more v3 key (V nub) in the next slot column, 25 mm across, at the row between the part's two keys,
@@ -176,12 +187,14 @@ and a 3 mm wall that is glued to the part's side, with two gussets.
 - **Tip rack:** `ear_tiprack_px` for its +x side and `ear_tiprack_nx` for its -x side (the rack's
   key line is 0.37 mm off its middle, so the two differ). 34 mm long, the wall 28 mm tall against
   the rack's solid 2 mm side wall.
-- **9-vial holder:** `ear_vialholder`, either side (turn it round), at vial 5. Its wall wraps vial 5's
-  round side ±50° below the 18 mm seat; its key is 3 rows from vial 1's.
-- **Fit:** glue face 0.10 mm off each part's side, no overlap with either part, and the ear's key
-  exactly 25 mm across and a whole number of rows along
-  ([`cad/check_fit_v3.py`](cad/check_fit_v3.py), [output](cad/fit_check_v3.txt)). Glued on the deck, it lines up with its slot by
-  itself.
+- **9-vial holder:** `ear_vialholder_px` for its +x side and `ear_vialholder_nx` for its -x side,
+  at vial 5, the middle one. Its wall wraps vial 5's round side ±50° below the 18 mm seat. Its key
+  sits on the slot row three rows from the holder's key under vial 1, which is 3 mm off vial 5's
+  center, so the two are mirror images: one ear turned round would put its key 6 mm off the row.
+- **Fit:** glue face 0.10 mm off the tip rack's side and 0.10-0.15 mm off the holder's, no overlap
+  with either part, and each ear's key exactly 25 mm across and a whole number of rows along
+  ([`cad/check_fit_v3.py`](cad/check_fit_v3.py), [output](cad/fit_check_v3.txt)). Glued on the
+  deck, an ear lines up with its slot by itself.
 - **Deck space:** one slot in the next column, and 21 × 34 mm (tip rack) or 24 × 30 mm (holder) of
   deck beside the part.
 
@@ -194,7 +207,7 @@ brim, no supports. **Nothing has been staged or sent.**
 | Plate | File | Layers | Time | PLA | On it |
 |---|---|---|---|---|---|
 | v3 keys | [`slice/v3_keys_3T_5V_A1mini_PLA_0.12mm.3mf`](slice/v3_keys_3T_5V_A1mini_PLA_0.12mm.3mf) | 0.12 mm (141) | 1 h 23 min | 21.9 g | 3 T keys (2 for the tip rack + 1 spare), 5 V keys (2 for the holder, 1 per ear, 1 spare) |
-| Stance ears | [`slice/stance_ears_A1mini_PLA_0.20mm.3mf`](slice/stance_ears_A1mini_PLA_0.20mm.3mf) | 0.20 mm (140) | 35 min | 18.5 g | both tip rack ears (use the one whose side is free) and two holder ears |
+| Stance ears | [`slice/stance_ears_A1mini_PLA_0.20mm.3mf`](slice/stance_ears_A1mini_PLA_0.20mm.3mf) | 0.20 mm (140) | 35 min | 18.5 g | one ear for each side of each part (+x and -x): use the one whose side has a free slot |
 
 The keys print at 0.12 mm because the barb's ramp steps out 0.084 mm per layer at that height,
 against 0.14 mm at 0.20 mm, and the whole preload comes from 0.245 mm of it.
@@ -224,9 +237,9 @@ rebuilding for them (`deck_t`, `slot_w` in `cad/build_v3.py`), so stop there.
 ruler (mm) standing next to the part's top. Two tests, with today's keys:
 - *Wiggle:* the same finger wiggle as in the short, across the key line, then along it.
 - *Push test:* tie a thread to the part's top (the tip rack's top plate; for the holder, a capped
-  vial in position 5), run it level across the slots, over a round pen taped at the deck's edge,
-  down to a paper cup. Add weight: 10, 25, 50, 100, 150, 200, 300 and 400 g (0.1 to 4 N; coins, or
-  water weighed on a kitchen scale). Film the ruler at each weight, both directions across the key
+  vial in position 5) and run it level, square to the key line, over a round pen taped at the same
+  height (on a stack of books or the frame), then down to a paper cup. Add weight: 10, 25, 50, 100,
+  150, 200, 300 and 400 g (0.1 to 4 N; coins, or water weighed on a kitchen scale). Film the ruler at each weight, both directions across the key
   line. Expect today's parts to move about 1 mm by 10-25 g.
 
 **2. Print** the two plates (A1 mini, 0.4 nozzle, PLA). Check each key: the pill should measure
@@ -246,9 +259,10 @@ it out, lift one end first.
 150 g at the top, the tip rack to give about 1 mm at 200 g, and both parts to stay down when you
 wiggle them.
 
-**6. Fit B** (if the next column's slot at the part's middle row is free). Put the part in, keyed.
-Put a V key into the ear's pocket (gel CA), the ear's key into the next column's slot at the middle
-row, and push it home; the ear's wall should sit about 0.1 mm off the part's side. Glue the wall to
+**6. Fit B** (if the slot an ear needs is free: one column over, at the tip rack's middle row, or
+beside the holder's vial 5). Pick the ear for that side (`px` for +x, `nx` for -x). Put the part
+in, keyed. Glue a V key into the ear's pocket (gel CA), put the ear's key into that slot and push
+it home; the ear's wall should sit about 0.1 mm off the part's side. Glue the wall to
 the part with gel CA or 5-minute epoxy, and let it set before lifting. Optional: while the glue
 sets, push the part toward -y and the ear toward +y, which takes up the slot length's play too.
 
@@ -273,8 +287,8 @@ each part first visibly moves, and anything that was too hard to seat or lift ou
   fixed by A or B, except by the optional glue-time push in step 6.
 - Sliced for the A1 mini in PLA only. The STLs print on any printer, but PETG is less stiff than
   PLA, so in PETG the preload and the seat and release forces would all drop.
-- Not checked against the CubXL's gripper: whether it can press in and pull out a part whose keys
-  take 10-18 N to seat and 14-26 N to release (A, both keys at once).
+- The robot's own loads on the parts (pressing tips on, pulling caps off) weren't measured, so
+  it isn't known how close they come to the 3.2 N a key at which A starts to lift.
 - PLA's creep under the seated strain (0.39 %) will relax some of the preload over months; how much
   is for the test over time.
 
@@ -285,6 +299,7 @@ each part first visibly moves, and anything that was too hard to seat or lift ou
 | [`analysis/rocking.py`](analysis/rocking.py) | Quasi-static rocking model of a keyed part |
 | [`analysis/wobble_model.py`](analysis/wobble_model.py), [output](analysis/wobble_model_output.txt) | The model for both parts, today and every fix |
 | [`analysis/figures.py`](analysis/figures.py) | `img/key_section.png`, `img/plan_stance.png` |
+| [`analysis/render_parts.py`](analysis/render_parts.py) | `img/parts_3d.png` (3D views, no OpenGL needed) |
 | [`cad/build_v3.py`](cad/build_v3.py), [`params_v3.json`](cad/params_v3.json) | The v3 key and stance ears |
 | [`cad/check_fit_v3.py`](cad/check_fit_v3.py), [output](cad/fit_check_v3.txt) | Fit in the slot and against the parts |
 | [`fea/run_fea_v3.py`](fea/run_fea_v3.py), [results](fea/fea_v3_results.json), [`ccxrun.py`](fea/ccxrun.py) | FEA of the arm and the side spring |
@@ -294,5 +309,6 @@ each part first visibly moves, and anything that was too hard to seat or lift ou
 Run from this folder, in order: `python cad/build_v3.py`; `python fea/run_fea_v3.py`;
 `python analysis/wobble_model.py /tmp/cubware-0d9e2db` (downloads Cubware's files at `0d9e2db` to
 that folder and checks their sha256); `python analysis/figures.py`;
+`python analysis/render_parts.py /tmp/cubware-0d9e2db`;
 `python cad/check_fit_v3.py /tmp/cubware-0d9e2db`; `bash slice/slice.sh`. Needs cadquery, trimesh,
 shapely, scipy, matplotlib, gmsh and CalculiX (`ccx`).

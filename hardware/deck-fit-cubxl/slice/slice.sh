@@ -19,7 +19,7 @@ mkdir -p "$W/keys" "$W/ears"
   --load-filaments "$W/filament.json" --export-3mf v3_keys.3mf --outputdir "$W/keys" $T $T $T $V $V $V $V $V
 "$BBS/AppRun" --slice 0 --arrange 1 --load-settings "$W/machine.json;$W/process_ears.json" \
   --load-filaments "$W/filament.json" --export-3mf stance_ears.3mf --outputdir "$W/ears" \
-  $S/ear_tiprack_px.stl $S/ear_tiprack_nx.stl $S/ear_vialholder.stl $S/ear_vialholder.stl
+  $S/ear_tiprack_px.stl $S/ear_tiprack_nx.stl $S/ear_vialholder_px.stl $S/ear_vialholder_nx.stl
 cp "$W/keys/v3_keys.3mf" slice/v3_keys_3T_5V_A1mini_PLA_0.12mm.3mf
 cp "$W/ears/stance_ears.3mf" slice/stance_ears_A1mini_PLA_0.20mm.3mf
 python3 slice/check_gcode.py "$W/keys/plate_1.gcode" "$W/ears/plate_1.gcode"

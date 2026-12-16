@@ -170,7 +170,7 @@ def main():
     T = load("deck_key_v3_T_tiprack")
     V = load("deck_key_v3_V_vialholder")
     ear_t = load("ear_tiprack_px")
-    ear_v = load("ear_vialholder")
+    ear_v = load("ear_vialholder_px")
     kt = V.copy()
     kt.apply_translation((35.13, 79.87, 0.0))      # the ear's key, pill top at the deck (z = 0)
     kv = V.copy()

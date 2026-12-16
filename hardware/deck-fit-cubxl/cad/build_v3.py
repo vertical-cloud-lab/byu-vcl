@@ -28,7 +28,9 @@ ear_*    Stance ears (Ben's "three different points"): a short plate glued to th
          the ear lines up with the slot by itself. Needs the slot it uses to be free.
            ear_tiprack_px / _nx   for the tip rack's +x / -x side (its key line is 0.37 mm off its
                                   middle, so the two sides differ)
-           ear_vialholder         for the 9-vial holder, either side (turn it round), hugging vial 5
+           ear_vialholder_px / _nx  for the 9-vial holder's +x / -x side, hugging vial 5. Mirror
+                                  images: the slot row nearest vial 5 is 3 mm off its center, so
+                                  one ear turned round would put its key 6 mm off the row
 
 Frames. Key: z = 0 is the deck top (the key's top face), the pill's long axis is y, the spring is
 on +x. Tip rack: Cubware's TipRack.stl turned upright, x 0..21, y 0..138, z 0..66; key centers
@@ -262,8 +264,10 @@ def build_ear_tiprack(side=+1, p=P):
     return ear, (kx, ky)
 
 
-def build_ear_vialholder(p=P):
-    """Ear on the 9-vial holder's +x side at vial 5, in the holder's frame (turn it round for -x)."""
+def build_ear_vialholder(p=P, side=+1):
+    """Ear on the 9-vial holder's +x (side=+1) or -x (side=-1) side at vial 5, in the holder's
+    frame. The -x ear is the +x one mirrored in x = 0, the holder's key line: its key stays on the
+    row 3 mm from vial 5's center, which turning the +x ear round would not do."""
     R, n, pitch = p["vh_r"], p["vh_n"], p["vh_pitch"]
     vy = -pitch * p["vh_ear_vial"]                         # vial 5's center, y = -132
     rows = [p["vh_key_y"][0] - k * p["row_pitch"] for k in range(6)]
@@ -297,6 +301,8 @@ def build_ear_vialholder(p=P):
     # and of its 5.2 mm necks between discs (inside the discs already), and nothing at x < 0
     ear = ear.cut(cq.Workplane("XY").center(-50, ky).rect(100, 200).extrude(60).translate((0, 0, -5)))
     ear = ear.cut(_ear_pocket(kx, ky))
+    if side < 0:
+        return ear.mirror("YZ"), (-kx, ky)
     return ear, (kx, ky)
 
 
@@ -327,8 +333,10 @@ def parts(p=P):
     out.append(("ear_tiprack_px", e))
     e, _ = build_ear_tiprack(-1, p)
     out.append(("ear_tiprack_nx", e))
-    e, _ = build_ear_vialholder(p)
-    out.append(("ear_vialholder", e))
+    e, _ = build_ear_vialholder(p, +1)
+    out.append(("ear_vialholder_px", e))
+    e, _ = build_ear_vialholder(p, -1)
+    out.append(("ear_vialholder_nx", e))
     return out
 
 

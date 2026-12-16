@@ -35,7 +35,7 @@
   at the deck's bottom edge (key z -9.0) the sliced barb reaches x 5.565; CAD 5.495; slot edge 5.250
 
 == stance ears: plate_1.gcode
-  Bambu Studio; 34m 18s; total estimated time: 34m 37s; layers 140; filament 18.46 g; max z 28.00
+  Bambu Studio; 34m 16s; total estimated time: 34m 36s; layers 140; filament 18.46 g; max z 28.00
   printer_model                Bambu Lab A1 mini
   nozzle_diameter              0.4
   filament_type                PLA
@@ -53,10 +53,10 @@
   brim_type                    no_brim
   outer_wall_line_width        0.42
   elefant_foot_compensation    0
-  extrusions span x 62.7..117.9, y 57.1..123.0 mm (bed 0..180): inside
+  extrusions span x 62.1..117.9, y 57.1..123.0 mm (bed 0..180): inside
   per ear: footprint (first layer, + 0.5 mm first-layer line width) and the triangle pocket at z 1.0
   (the hole's wall center line, less one 0.42 mm line width); CAD pocket A 6.85 (corner to flat), B 7.57:
     83 tip rack ear     footprint 20.53 x 34.00 mm, 28.0 tall; pocket 6.85 x 7.57
     94 tip rack ear     footprint 21.27 x 34.00 mm, 28.0 tall; pocket 6.85 x 7.57
    105 vial holder ear  footprint 23.22 x 30.13 mm, 15.0 tall; pocket 6.85 x 7.56
-   116 vial holder ear  footprint 23.22 x 30.13 mm, 15.0 tall; pocket 6.85 x 7.56
+   116 vial holder ear  footprint 23.22 x 30.13 mm, 15.0 tall; pocket 6.85 x 7.57
