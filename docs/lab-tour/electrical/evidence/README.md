@@ -9,6 +9,7 @@ Frames from the seven shorts that back the inventory's key rows, at 720 x 1280 (
 | [`lg9oMclvZug_t106933.jpg`](lg9oMclvZug_t106933.jpg) | Flexible metal conduit into the transformer's side |
 | [`UZ6DOAEWNPg_t024767.jpg`](UZ6DOAEWNPg_t024767.jpg) | The transformer on the floor in the corner by the enclosure (nameplate on the front) |
 | [`tiKVW2-SjcM_t092633.jpg`](tiKVW2-SjcM_t092633.jpg) | The two disconnects on the enclosure's page-right face, by the strip door |
+| [`tiKVW2-SjcM_t089167.jpg`](tiKVW2-SjcM_t089167.jpg) | The disconnects, the enclosure's corner with the page-top wall, and door 154-2 (posed for compare.jpg) |
 | [`UZ6DOAEWNPg_t082967.jpg`](UZ6DOAEWNPg_t082967.jpg) | Disconnect VHU362: "1LH-2,4,6 Feeds X-former" |
 | [`UZ6DOAEWNPg_t035367.jpg`](UZ6DOAEWNPg_t035367.jpg) | Disconnect VH362 rating label: 60 A, 600 V |
 | [`UZ6DOAEWNPg_t077767.jpg`](UZ6DOAEWNPg_t077767.jpg) | Disconnect VH362: "from x former to equipment" |

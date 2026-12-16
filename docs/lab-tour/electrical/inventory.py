@@ -56,7 +56,7 @@ def R(id, name, kind, circuit, pts, src, **kw):
 
 # ------------------------------------------------------------------ the atomizer's supply: 480 V -> 400Y/231 V
 I('disc-1lh', 'Disconnect, feeder from panel 1LH (Square D VHU362, non-fusible)', 'disconnect', 'feeder480',
-  (5.20, 0.20, 1.38), ['UZ6D-02', 'tiKV-01', 'BdAq-25'], n='+x', size=(0.24, 0.42, 0.14), callout=True, side='R',
+  (5.20, 0.20, 1.60), ['UZ6D-02', 'tiKV-01', 'BdAq-25'], n='+x', size=(0.24, 0.46, 0.15), callout=True, side='R',
   label='VHU362: "1LH-2,4,6"', status='readable',
   labels='Schneider Electric VisiPacT heavy-duty safety switch, SQUARE D; rating label "VHU362 / Type 1 / 60A / '
          '600V~ / 600V⎓ / 15262233"; handwritten on its top edge "1LH-2,4,6 Feeds X-former"; sticker "EMERGENCY '
@@ -69,7 +69,7 @@ I('disc-1lh', 'Disconnect, feeder from panel 1LH (Square D VHU362, non-fusible)'
         'wall where the room model had it. The U in VHU362 is Square D\'s non-fusible version. E1.0 names the source '
         'panel 1LA (40 A 3-pole breaker, 60 A disconnect); the label here says 1LH. The breaker itself is not seen.')
 I('disc-load', 'Disconnect, transformer to atomizer (Square D VH362, fused 40 A)', 'disconnect', 'atomizer400',
-  (5.20, 0.47, 1.38), ['UZ6D-01', 'tiKV-02', 'BdAq-20'], n='+x', size=(0.24, 0.42, 0.14), callout=True, side='R',
+  (5.20, 0.47, 1.60), ['UZ6D-01', 'tiKV-02', 'BdAq-20'], n='+x', size=(0.24, 0.46, 0.15), callout=True, side='R',
   label='VH362, fused 3 × 40 A', status='readable',
   labels='Schneider Electric VisiPacT heavy-duty safety switch, SQUARE D; rating label "VH362 / Type 1 / 60A / '
          '600V~ / 600V⎓ / 15262142"; handwritten on its cover "from x former to equipment"; sticker "EMERGENCY '
@@ -83,12 +83,12 @@ I('fuses-vh362', 'Fuses in disc-load: three Bussmann FUSETRON FRS-R-40 (40 A, Cl
   labels='Bussmann; FUSETRON; ENERGY EFFICIENT; DUAL-ELEMENT TIME-DELAY; CLASS RK5 FUSE; FRS-R-40 AMP; 600Vac; '
          'AC IR 200kA; 250Vdc; DC IR 20kA (all three; checked at full resolution)',
   links='Inside disc-load.')
-I('lbl-1lh', 'Handwritten circuit label "1LH-2,4,6 Feeds X-former"', 'label', 'feeder480', (5.20, 0.20, 1.62),
+I('lbl-1lh', 'Handwritten circuit label "1LH-2,4,6 Feeds X-former"', 'label', 'feeder480', (5.20, 0.20, 1.86),
   ['UZ6D-02', 'tiKV-01', 'BdAq-25'], n='+x', size=(0.22, 0.03, 0.01), status='readable',
   frames_first=['UZ6DOAEWNPg_t082967', 'UZ6DOAEWNPg_t050467', 'tiKVW2-SjcM_t015333'],
   labels='1LH-2,4,6 Feeds X-former', links='On the top edge of disc-1lh.',
   notes='Checked at full resolution in UZ6DOAEWNPg (2 frames); BdAqLFg46QE and tiKVW2-SjcM show the same marking.')
-I('lbl-xfmr-eq', 'Handwritten label "from x former to equipment"', 'label', 'atomizer400', (5.20, 0.47, 1.62),
+I('lbl-xfmr-eq', 'Handwritten label "from x former to equipment"', 'label', 'atomizer400', (5.20, 0.47, 1.86),
   ['UZ6D-01', 'tiKV-02', 'BdAq-20'], n='+x', size=(0.22, 0.03, 0.01), status='readable',
   frames_first=['UZ6DOAEWNPg_t077767', 'UZ6DOAEWNPg_t057500', 'tiKVW2-SjcM_t129667'],
   labels='from x former to equipment', links='On the cover of disc-load.')
@@ -284,13 +284,13 @@ I('cpump', 'Condensate pump under the dehumidifier (unplugged)', 'other', 'other
 # ------------------------------------------------------------------ conduit runs (EMT unless noted) and cords
 E = 3.45      # height of the runs along the walls above the enclosure roof
 R('run-1lh', 'EMT, panel 1LH feeder: page-top wall at the ceiling down to disc-1lh', 'emt', 'feeder480',
-  [(5.27, 0.02, 4.05), (5.27, 0.26, 4.0), (5.27, 0.26, 1.62)], ['UZ6D-05', 'tiKV-03', 'lg9o-10', 'BdAq-26', 'lg9o-03'],
+  [(5.27, 0.02, 4.05), (5.27, 0.26, 4.0), (5.27, 0.26, 1.84)], ['UZ6D-05', 'tiKV-03', 'lg9o-10', 'BdAq-26', 'lg9o-03'],
   dia=0.032, status='readable', labels='1" EMT (strap stamp and tube print on the disconnect conduits)',
   links='From panel 1LH (not shown) through the page-top wall into disc-1lh\'s top-left hub.',
   notes='Sterling (tiKVW2-SjcM 0:05): "that just goes into the wall"; (UZ6DOAEWNPg 1:23) "probably building ground". '
         'More likely it is the feeder from 1LH: the only conduit into this box from outside.')
 R('run-xfmr-primary', 'EMT, disc-1lh to the transformer primary: up, over the enclosure, down the page-left wall',
-  'emt', 'feeder480', [(5.27, 0.14, 1.62), (5.27, 0.14, E), (5.10, 0.06, E + 0.1), (0.10, 0.06, E + 0.1),
+  'emt', 'feeder480', [(5.27, 0.14, 1.84), (5.27, 0.14, E), (5.10, 0.06, E + 0.1), (0.10, 0.06, E + 0.1),
   (0.06, 0.10, E + 0.1), (0.06, 3.20, E + 0.1), (0.05, 3.30, 3.0), (0.05, 3.30, 0.95), (0.03, 3.40, 0.55)],
   ['UZ6D-06', 'tiKV-04', 'lg9o-18', 'MBqK-04', 'tiKV-20', 'lg9o-06', 'MBqK-29'], dia=0.032, status='estimate',
   links='disc-1lh top-right hub to xfmr; flexible metal conduit for the last 0.5 m into its side.',
@@ -298,12 +298,12 @@ R('run-xfmr-primary', 'EMT, disc-1lh to the transformer primary: up, over the en
         'roof is not filmed end to end: the two EMTs along the page-top wall above the roof, and the pair coming over '
         'the enclosure\'s page-bottom edge into the transformer corner, are.')
 R('run-xfmr-secondary', 'EMT, transformer secondary to disc-load: the same route back', 'emt', 'atomizer400',
-  [(5.27, 0.53, 1.62), (5.27, 0.53, E), (5.10, 0.16, E), (0.16, 0.16, E), (0.16, 3.20, E), (0.05, 3.22, 3.0),
+  [(5.27, 0.53, 1.84), (5.27, 0.53, E), (5.10, 0.16, E), (0.16, 0.16, E), (0.16, 3.20, E), (0.05, 3.22, 3.0),
    (0.05, 3.22, 0.95), (0.03, 3.36, 0.50)], ['UZ6D-04', 'tiKV-06', 'lg9o-19', 'MBqK-05', 'BdAq-21'], dia=0.032,
   status='estimate', links='xfmr to disc-load.',
   notes='Sterling (UZ6DOAEWNPg 1:15): "this is one of the hookups into the transformer".')
 R('run-atomizer', 'EMT, disc-load to the atomizer\'s IEC 60309 receptacle: over the roof, down the page-top wall inside',
-  'emt', 'atomizer400', [(5.27, 0.41, 1.62), (5.27, 0.41, E - 0.1), (5.05, 0.10, E - 0.1), (4.0, 0.10, E - 0.1),
+  'emt', 'atomizer400', [(5.27, 0.41, 1.84), (5.27, 0.41, E - 0.1), (5.05, 0.10, E - 0.1), (4.0, 0.10, E - 0.1),
   (4.0, 0.04, 3.2), (4.0, 0.04, 0.55)], ['UZ6D-03', 'tiKV-05', 'tiKV-18', 'UXc-20', 'UZ6D-18', 'Hlfa-32', 'BdAq-11'],
   dia=0.032, status='estimate', links='disc-load to iec-wall.',
   notes='Sterling (UZ6DOAEWNPg 1:12): "I guess this is going to the atomizer"; (tiKVW2-SjcM 2:15) "this big one on top '

@@ -1,0 +1,397 @@
+{
+ "_note": "pixel u, v in the 1080 x 1920 portrait frame; plan x, height h, plan y (m); what. Door 154-2: leaf x 6.066-6.98, head 2.134 m (populate/landmarks.json); its frame's outer edge 5 cm beyond the leaf (2.184 m, x 6.016), as door 154A's. The enclosure's corner with the page-top wall is taken at x = 5.48 m, measured in tiKVW2-SjcM_t089167 once that frame was posed from the door alone (the model has 5.20 m; README, 'Camera poses').",
+ "tiKVW2-SjcM_t089167": [
+  [
+   623.2,
+   634.6,
+   6.016,
+   2.184,
+   0.0,
+   "door 154-2 frame, outer top left"
+  ],
+  [
+   681.4,
+   1496.8,
+   6.016,
+   0.0,
+   0.0,
+   "door 154-2 frame, outer bottom left"
+  ],
+  [
+   643.4,
+   655.0,
+   6.066,
+   2.134,
+   0.0,
+   "door 154-2 leaf, top left"
+  ],
+  [
+   699.5,
+   1494.0,
+   6.066,
+   0.01,
+   0.0,
+   "door 154-2 leaf, bottom left"
+  ],
+  {
+   "uv": [
+    1070,
+    548.5
+   ],
+   "line": [
+    [
+     6.0,
+     2.184,
+     0
+    ],
+    [
+     7.0,
+     2.184,
+     0
+    ]
+   ],
+   "what": "door 154-2 frame, outer top edge"
+  },
+  {
+   "uv": [
+    800,
+    600.7
+   ],
+   "line": [
+    [
+     6.0,
+     2.184,
+     0
+    ],
+    [
+     7.0,
+     2.184,
+     0
+    ]
+   ],
+   "what": "door 154-2 frame, outer top edge"
+  },
+  {
+   "uv": [
+    1070,
+    577.6
+   ],
+   "line": [
+    [
+     6.066,
+     2.134,
+     0
+    ],
+    [
+     6.98,
+     2.134,
+     0
+    ]
+   ],
+   "what": "door 154-2 leaf, top edge"
+  },
+  {
+   "uv": [
+    850,
+    617.2
+   ],
+   "line": [
+    [
+     6.066,
+     2.134,
+     0
+    ],
+    [
+     6.98,
+     2.134,
+     0
+    ]
+   ],
+   "what": "door 154-2 leaf, top edge"
+  },
+  {
+   "uv": [
+    1075,
+    1607.4
+   ],
+   "line": [
+    [
+     6.066,
+     0.01,
+     0
+    ],
+    [
+     6.98,
+     0.01,
+     0
+    ]
+   ],
+   "what": "door 154-2 leaf, bottom edge"
+  },
+  {
+   "uv": [
+    880,
+    1550.9
+   ],
+   "line": [
+    [
+     6.066,
+     0.01,
+     0
+    ],
+    [
+     6.98,
+     0.01,
+     0
+    ]
+   ],
+   "what": "door 154-2 leaf, bottom edge"
+  },
+  {
+   "uv": [
+    639.4,
+    900
+   ],
+   "line": [
+    [
+     6.016,
+     0,
+     0
+    ],
+    [
+     6.016,
+     2.184,
+     0
+    ]
+   ],
+   "what": "door 154-2 frame, outer left edge"
+  },
+  {
+   "uv": [
+    657.4,
+    1150
+   ],
+   "line": [
+    [
+     6.016,
+     0,
+     0
+    ],
+    [
+     6.016,
+     2.184,
+     0
+    ]
+   ],
+   "what": "door 154-2 frame, outer left edge"
+  },
+  {
+   "uv": [
+    653.4,
+    800
+   ],
+   "line": [
+    [
+     6.066,
+     0,
+     0
+    ],
+    [
+     6.066,
+     2.134,
+     0
+    ]
+   ],
+   "what": "door 154-2 leaf, left edge"
+  },
+  {
+   "uv": [
+    686.7,
+    1300
+   ],
+   "line": [
+    [
+     6.066,
+     0,
+     0
+    ],
+    [
+     6.066,
+     2.134,
+     0
+    ]
+   ],
+   "what": "door 154-2 leaf, left edge"
+  }
+ ],
+ "tiKVW2-SjcM_t092633": [
+  [
+   1052,
+   603,
+   6.016,
+   2.184,
+   0.0,
+   "door 154-2 frame, outer top left"
+  ],
+  [
+   932,
+   1603,
+   6.016,
+   0.0,
+   0.0,
+   "door 154-2 frame, outer bottom left"
+  ],
+  {
+   "uv": [
+    1047,
+    650
+   ],
+   "line": [
+    [
+     6.016,
+     0,
+     0
+    ],
+    [
+     6.016,
+     2.184,
+     0
+    ]
+   ],
+   "what": "door 154-2 frame, outer left edge"
+  },
+  {
+   "uv": [
+    959,
+    1280
+   ],
+   "line": [
+    [
+     6.016,
+     0,
+     0
+    ],
+    [
+     6.016,
+     2.184,
+     0
+    ]
+   ],
+   "what": "door 154-2 frame, outer left edge"
+  },
+  {
+   "uv": [
+    944,
+    1440
+   ],
+   "line": [
+    [
+     6.016,
+     0,
+     0
+    ],
+    [
+     6.016,
+     2.184,
+     0
+    ]
+   ],
+   "what": "door 154-2 frame, outer left edge"
+  },
+  {
+   "uv": [
+    1080,
+    598
+   ],
+   "line": [
+    [
+     6.0,
+     2.184,
+     0
+    ],
+    [
+     7.0,
+     2.184,
+     0
+    ]
+   ],
+   "what": "door 154-2 frame, outer top edge"
+  },
+  {
+   "uv": [
+    749,
+    1300
+   ],
+   "line": [
+    [
+     5.48,
+     0,
+     0
+    ],
+    [
+     5.48,
+     3.2,
+     0
+    ]
+   ],
+   "what": "enclosure corner with the page-top wall (x 5.48)"
+  },
+  {
+   "uv": [
+    757,
+    1179
+   ],
+   "line": [
+    [
+     5.48,
+     0,
+     0
+    ],
+    [
+     5.48,
+     3.2,
+     0
+    ]
+   ],
+   "what": "enclosure corner with the page-top wall (x 5.48)"
+  },
+  {
+   "uv": [
+    779,
+    938
+   ],
+   "line": [
+    [
+     5.48,
+     0,
+     0
+    ],
+    [
+     5.48,
+     3.2,
+     0
+    ]
+   ],
+   "what": "enclosure corner with the page-top wall (x 5.48)"
+  },
+  {
+   "uv": [
+    812,
+    520
+   ],
+   "line": [
+    [
+     5.48,
+     0,
+     0
+    ],
+    [
+     5.48,
+     3.2,
+     0
+    ]
+   ],
+   "what": "enclosure corner with the page-top wall (x 5.48)"
+  }
+ ]
+}

@@ -23,6 +23,7 @@ FRAMES = {   # frame -> what it shows
     'lg9oMclvZug_t106933': 'Flexible metal conduit into the transformer\'s side',
     'UZ6DOAEWNPg_t024767': 'The transformer on the floor in the corner by the enclosure (nameplate on the front)',
     'tiKVW2-SjcM_t092633': 'The two disconnects on the enclosure\'s page-right face, by the strip door',
+    'tiKVW2-SjcM_t089167': 'The disconnects, the enclosure\'s corner with the page-top wall, and door 154-2 (posed for compare.jpg)',
     'UZ6DOAEWNPg_t082967': 'Disconnect VHU362: "1LH-2,4,6 Feeds X-former"',
     'UZ6DOAEWNPg_t035367': 'Disconnect VH362 rating label: 60 A, 600 V',
     'UZ6DOAEWNPg_t077767': 'Disconnect VH362: "from x former to equipment"',
