@@ -1,0 +1,62 @@
+== v3 keys: plate_1.gcode
+  Bambu Studio; 1h 22m 28s; total estimated time: 1h 22m 47s; layers 141; filament 21.89 g; max z 17.00
+  printer_model                Bambu Lab A1 mini
+  nozzle_diameter              0.4
+  filament_type                PLA
+  filament_settings_id         "Bambu PLA Basic @BBL A1M"
+  print_settings_id            0.12mm Fine @BBL A1M (deck-fit)
+  curr_bed_type                Textured PEI Plate
+  textured_plate_temp          65
+  nozzle_temperature           220
+  layer_height                 0.12
+  initial_layer_print_height   0.2
+  wall_loops                   3
+  sparse_infill_density        20%
+  sparse_infill_pattern        grid
+  enable_support               0
+  brim_type                    no_brim
+  outer_wall_line_width        0.42
+  elefant_foot_compensation    0
+  extrusions span x 64.0..116.0, y 64.4..115.6 mm (bed 0..180): inside
+  per key (outer-wall extent + 0.42 mm line width, mm):
+    id key    centre x, y  pill x  pill y  at bump   barbs  nub x  nub y
+   155 T    110.4, 103.4  10.399  24.791   10.619  11.620  7.518  6.799
+   166 T     96.8, 103.4  10.399  24.791   10.619  11.620  7.518  6.799
+   177 T     83.2, 103.4  10.399  24.791   10.619  11.620  7.518  6.799
+   188 V    110.4,  76.6  10.399  24.791   10.619  11.620  7.564  6.849
+   199 V     96.8,  76.6  10.399  24.791   10.619  11.620  7.565  6.849
+   210 V     83.2,  76.6  10.399  24.791   10.619  11.620  7.565  6.849
+   221 V     69.6, 103.4  10.399  24.791   10.619  11.620  7.565  6.849
+   232 V     69.6,  76.6  10.399  24.791   10.619  11.620  7.565  6.849
+  heights used: pill and bump at bed z 11.96 (key z -3.04), barb tips at 5.48 (key z -9.52), nub at 16.04
+  CAD: pill 10.400 x 24.800, across the bump 10.620, barbs 11.620; nub A/B: T 6.80/7.53, V 6.85/7.57 (A is along y, B across)
+  first key's +x barb, outer edge per layer (key z: x from the key's centre line):
+   -11.56: 5.110, -11.44: 5.110, -11.32: 5.110, -11.20: 5.110, -11.08: 5.138, -10.96: 5.194, -10.84: 5.250, -10.72: 5.306, -10.60: 5.362, -10.48: 5.418, -10.36: 5.474, -10.24: 5.530, -10.12: 5.586, -10.00: 5.642, -9.88: 5.698, -9.76: 5.754, -9.64: 5.810, -9.52: 5.810, -9.40: 5.810, -9.28: 5.733, -9.16: 5.649, -9.04: 5.565, -8.92: 5.481, -8.80: 5.397, -8.68: 5.313, -8.56: 5.229, -8.44: 5.145, -8.32: 5.110, -8.20: 5.110, -8.08: 2.460, -7.96: 2.580, -7.84: 2.700
+  at the deck's bottom edge (key z -9.0) the sliced barb reaches x 5.565; CAD 5.495; slot edge 5.250
+
+== stance ears: plate_1.gcode
+  Bambu Studio; 34m 18s; total estimated time: 34m 37s; layers 140; filament 18.46 g; max z 28.00
+  printer_model                Bambu Lab A1 mini
+  nozzle_diameter              0.4
+  filament_type                PLA
+  filament_settings_id         "Bambu PLA Basic @BBL A1M"
+  print_settings_id            0.20mm Standard @BBL A1M (deck-fit)
+  curr_bed_type                Textured PEI Plate
+  textured_plate_temp          65
+  nozzle_temperature           220
+  layer_height                 0.2
+  initial_layer_print_height   0.2
+  wall_loops                   3
+  sparse_infill_density        20%
+  sparse_infill_pattern        grid
+  enable_support               0
+  brim_type                    no_brim
+  outer_wall_line_width        0.42
+  elefant_foot_compensation    0
+  extrusions span x 62.7..117.9, y 57.1..123.0 mm (bed 0..180): inside
+  per ear: footprint (first layer, + 0.5 mm first-layer line width) and the triangle pocket at z 1.0
+  (the hole's wall centre line, less one 0.42 mm line width); CAD pocket A 6.85 (corner to flat), B 7.57:
+    83 tip rack ear     footprint 20.53 x 34.00 mm, 28.0 tall; pocket 6.85 x 7.57
+    94 tip rack ear     footprint 21.27 x 34.00 mm, 28.0 tall; pocket 6.85 x 7.57
+   105 vial holder ear  footprint 23.22 x 30.13 mm, 15.0 tall; pocket 6.85 x 7.56
+   116 vial holder ear  footprint 23.22 x 30.13 mm, 15.0 tall; pocket 6.85 x 7.56
