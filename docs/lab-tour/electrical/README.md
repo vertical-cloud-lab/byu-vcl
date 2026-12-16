@@ -36,8 +36,8 @@ read. What the shorts do show bears on it:
 - **E1.0's Type F receptacle on 1PA-3,5 is not there.** The heat exchanger's cord ends in a Schneider PratiKa
   PKF32F735 plug (32 A, 3P+N+E, 346–415 V) in the atomizer's own lower outlet
   ([`evidence/UXc_xKFjJfM_t047091.jpg`](evidence/UXc_xKFjJfM_t047091.jpg); Sterling traces the cord at `BdAqLFg46QE`
-  0:22–0:40), as the atomizer's maker said it would. The junction box beside the heat exchanger, where that
-  receptacle would be, has a blank cover, and Sterling says "that's not being used" (`BdAqLFg46QE` 0:45,
+  0:22–0:40), as the atomizer's maker said it would. The junction box beside the heat exchanger, the likely
+  spot for that receptacle, has a blank cover, and Sterling says "that's not being used" (`BdAqLFg46QE` 0:45,
   [`evidence/BdAqLFg46QE_t001650.jpg`](evidence/BdAqLFg46QE_t001650.jpg)). If 1PA-3,5 was pulled to that box, it is
   probably a spare two-pole circuit, but its breaker, and whether it was pulled at all, is not shown. No Type F
   (Schuko) receptacle appears anywhere in the seven shorts.
@@ -191,8 +191,9 @@ x = 5.20 m, at their distances from the page-top wall.
 - **No still photos to extract:** the shorts are all video (step 3).
 - **No panel, breaker or directory** in any short, so the questions on 1PA-3,5, spare breaker space and 1PA's
   directory are "not visible". E1.0's 40 A 3P breaker in the feeder panel isn't seen either.
-- **Only two of the shorts' frames have poses,** both of the disconnect wall. The other stops of the fly-through stand
-  2 m out from their item, not at the frame's own camera.
+- **Only two of the shorts' frames have poses,** both of the disconnect wall. Of the fly-through's 15 stops, the first
+  looks from one of them; the rest stand 2 m out from their item, or where a chair or bench would block that, at a
+  camera set by hand (`STOP_LIST` in [`inventory.py`](inventory.py)), not at the frame's own camera.
 - **Ratings not legible:** the red IEC 60309 wall receptacle (E1.0 says 32 A), the loose fuses on the sink counter,
   and a few 5-20R covers.
 - **Routes over the enclosure roof and through the ceiling are partly inferred:** the two transformer EMTs are seen
