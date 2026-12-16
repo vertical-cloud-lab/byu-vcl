@@ -147,10 +147,11 @@ for (const run of DATA.runs) { const g = tube(run); g.userData.run = run; LAYER.
 const anchorOf = (id) => { const o = OBJ.get(id); return o.it.pts ? V(o.it.pts[Math.floor(o.it.pts.length / 2)]) : o.center.clone(); };
 
 // ------------------------------------------------------------------ callouts (as main.js)
-function callouts(items, { xL, xR, top = 140, bottom = H - 80, gap = 10 }) {
+function callouts(items, { xL, xR, top: top0 = 140, bottom: bottom0 = H - 80, gap = 10, limits = {} }) {
   const cols = { L: [], R: [] };
   for (const it of items) cols[it.side].push(it);
   for (const [side, list] of Object.entries(cols)) {
+    const [top, bottom] = limits[side] || [top0, bottom0];   // per-side column limits, e.g. to keep clear of the legend
     list.sort((p, q) => p.ay - q.ay);
     for (const it of list) { const mm = measure(it.html); it.w = mm.w; it.h = mm.h; it.y = it.ay - mm.h / 2; }
     for (let i = 0; i < list.length; i++) list[i].y = Math.max(list[i].y, i ? list[i - 1].y + list[i - 1].h + gap : top);
@@ -173,6 +174,7 @@ const labelHTML = (it) => `<span class="n">${it.num}</span>${it.est ? '≈ ' : '
 DATA.items.filter((it) => it.callout).forEach((it, i) => { it.num = i + 1; });
 function legend(x, y, keys) {
   const g = el('g', { transform: `translate(${x},${y})` });
+  el('rect', { x: -14, y: -16, width: 470, height: keys.length * 40 + 6, rx: 12, fill: 'rgba(255,255,255,0.86)' }, g);
   keys.forEach((k, i) => {
     el('rect', { x: 0, y: i * 40, width: 44, height: 14, rx: 7, fill: colorOf(k) }, g);
     const t = el('text', { x: 58, y: i * 40 + 8, 'font-size': 28, 'font-weight': 600, fill: '#1f2937', 'dominant-baseline': 'middle' }, g);
@@ -194,8 +196,9 @@ function renderOverview() {
     const p = project(anchorOf(it.id), persp);
     return { html: labelHTML(it), ax: p.x, ay: p.y, est: it.est, color: colorOf(it.circuit), side: it.side || (p.x < W / 2 ? 'L' : 'R') };
   });
-  callouts(items, { xL: o.xL, xR: o.xR, top: 150, bottom: H - 90 });
-  legend(40, H - 70 - 40 * usedCircuits().length, usedCircuits());
+  callouts(items, { xL: o.xL, xR: o.xR, top: 150, bottom: H - 90, limits: o.limits || {} });
+  const lg = o.legend || [40, H - 70 - 40 * usedCircuits().length];
+  legend(lg[0], lg[1], usedCircuits());
   div('foot', DATA.text.overviewFoot);
 }
 
@@ -208,6 +211,7 @@ function renderPlan() {
   setCloset(0); showCloset(true);
   sun.position.set(RC.x - 0.6, 16, RC.z - 1.0); sun.intensity = 1.2;
   LAYER.visible = false;                      // the plan draws the layer as symbols instead
+  document.body.classList.add('plan');        // smaller callouts: the room fills more of the width here
   // fade the room so the symbols read: a white veil over the render
   renderer.render(scene, ortho);
   el('rect', { x: 0, y: 0, width: W, height: H, fill: '#ffffff', opacity: 0.55 });
@@ -234,7 +238,7 @@ function renderPlan() {
   }
   const roomL = px([0, 0, 0]).x, roomR = px([ROOM.w, 0, 0]).x;
   const items = marks.filter((o) => o.it.callout).map((o) => ({ html: labelHTML(o.it), ax: o.q.x, ay: o.q.y, est: o.it.est, color: colorOf(o.it.circuit), side: o.it.planSide || (o.it.pos[0] < ROOM.w * 0.5 ? 'L' : 'R') }));
-  callouts(items, { xL: roomL - 50, xR: roomR + 50, top: 130, bottom: H - 60 });
+  callouts(items, { xL: roomL - 36, xR: roomR + 36, top: 130, bottom: H - 60, limits: P.limits || {} });
   legend(P.legend[0], P.legend[1], usedCircuits());
   div('title', DATA.text.planTitle); div('subtitle', DATA.text.planSubtitle); div('foot', DATA.text.planFoot);
 }

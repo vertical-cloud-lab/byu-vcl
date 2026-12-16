@@ -1,23 +1,23 @@
 {
  "circuits": {
   "feeder480": {
-   "name": "480 V: panel 1LH-2,4,6 to the 45 kVA transformer",
+   "name": "480 V feeder (1LH-2,4,6)",
    "color": "#dc2626"
   },
   "atomizer400": {
-   "name": "400Y/231 V: transformer to the atomizer and its heat exchanger",
+   "name": "400Y/231 V atomizer supply",
    "color": "#ea580c"
   },
   "r120": {
-   "name": "120 V receptacles in and on the enclosure",
+   "name": "120 V receptacles",
    "color": "#2563eb"
   },
   "counter": {
-   "name": "120 V sink counter (GFCI)",
+   "name": "120 V counter (GFCI)",
    "color": "#0891b2"
   },
   "tl208": {
-   "name": "120/208 V 3-phase 30 A twist-lock",
+   "name": "208 V 3\u00d8 twist-lock",
    "color": "#7c3aed"
   },
   "lighting": {
@@ -46,7 +46,7 @@
     0.42,
     0.14
    ],
-   "label": "Disconnect VHU362: \"1LH-2,4,6 Feeds X-former\"",
+   "label": "VHU362: \"1LH-2,4,6\"",
    "est": true,
    "callout": true,
    "side": "R",
@@ -68,7 +68,7 @@
     0.42,
     0.14
    ],
-   "label": "Disconnect VH362, fused 40 A: \"from x former to equipment\"",
+   "label": "VH362, fused 3 \u00d7 40 A",
    "est": true,
    "callout": true,
    "side": "R",
@@ -134,7 +134,7 @@
     0.86,
     0.5
    ],
-   "label": "Transformer: 45 kVA on the nameplate, 480 V to 400Y/231 V",
+   "label": "Transformer, 45 kVA",
    "est": true,
    "callout": true,
    "side": "L",
@@ -178,7 +178,7 @@
     0.22,
     0.16
    ],
-   "label": "Atomizer IEC 60309 receptacle (red)",
+   "label": "Atomizer IEC 60309 (red)",
    "est": true,
    "callout": true,
    "side": "L",
@@ -222,7 +222,7 @@
     0.12,
     0.1
    ],
-   "label": "Heat exchanger plugs into the atomizer (32 A, 3P+N+E)",
+   "label": "Heat exch. \u2192 atomizer",
    "est": true,
    "callout": true,
    "side": "L",
@@ -354,7 +354,7 @@
     0.11,
     0.05
    ],
-   "label": "Blank box by the heat exchanger, \"not being used\"",
+   "label": "Blank box: no Type F",
    "est": true,
    "callout": true,
    "side": "L",
@@ -376,7 +376,7 @@
     0.16,
     0.07
    ],
-   "label": "5-20R chain A1-A2-A3-B4",
+   "label": "5-20R chain A1-B4",
    "est": true,
    "callout": true,
    "side": "L",
@@ -684,7 +684,7 @@
     0.12,
     0.06
    ],
-   "label": "5-20R at the roof edge: dehumidifier",
+   "label": "5-20R: dehumidifier",
    "est": true,
    "callout": true,
    "side": "L",
@@ -904,7 +904,7 @@
     0.05,
     0.03
    ],
-   "label": "MC cable end, wire nut, no box (check)",
+   "label": "MC cable end, no box",
    "est": true,
    "callout": true,
    "side": "R",
@@ -1080,7 +1080,7 @@
     0.12,
     0.012
    ],
-   "label": "120/208 V 3\u00d8 30 A twist-lock (Hubbell)",
+   "label": "208 V 3\u00d8 30 A twist-lock",
    "est": true,
    "callout": true,
    "side": "R",
@@ -2231,9 +2231,423 @@
    "est": true
   }
  ],
- "stops": [],
- "views": {},
- "text": {},
+ "stops": [
+  {
+   "title": "Disconnects on the enclosure",
+   "items": [
+    "disc-1lh",
+    "disc-load",
+    "lbl-1lh",
+    "lbl-xfmr-eq"
+   ],
+   "cam": [
+    7.2,
+    0.335,
+    1.85
+   ],
+   "at": [
+    5.2,
+    0.335,
+    1.5
+   ],
+   "fov": 50,
+   "frame": "evidence/UZ6DOAEWNPg_t082967.jpg",
+   "frameCap": "UZ6DOAEWNPg at 83.0 s",
+   "caption": "Square D VHU362 (60 A, non-fusible): \"1LH-2,4,6 Feeds X-former\". VH362 beside it: \"from x former to equipment\". Both ON.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Inside VH362: 40 A fuses",
+   "items": [
+    "disc-load"
+   ],
+   "cam": [
+    7.2,
+    0.47,
+    1.73
+   ],
+   "at": [
+    5.2,
+    0.47,
+    1.38
+   ],
+   "fov": 50,
+   "frame": "evidence/BdAqLFg46QE_t121620.jpg",
+   "frameCap": "BdAqLFg46QE at 121.6 s",
+   "caption": "Three Bussmann FUSETRON FRS-R-40 (40 A, Class RK5): E1.0's \"60 A disconnect fused at 40 A\".",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Transformer: 45 kVA",
+   "items": [
+    "xfmr",
+    "lbl-nameplate"
+   ],
+   "cam": [
+    2.25,
+    3.64,
+    0.955
+   ],
+   "at": [
+    0.25,
+    3.64,
+    0.605
+   ],
+   "fov": 50,
+   "frame": "evidence/lg9oMclvZug_t114300.jpg",
+   "frameCap": "lg9oMclvZug at 114.3 s",
+   "caption": "Federal Pacific T48LH40-45: 45 KVA, 480 V delta to 400Y/231 V, 3-phase. E1.0 says 30 kVA. On the floor by the sealed door 154-1.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Atomizer receptacle",
+   "items": [
+    "iec-wall"
+   ],
+   "cam": [
+    4.0,
+    2.0,
+    0.77
+   ],
+   "at": [
+    4.0,
+    0.0,
+    0.42
+   ],
+   "fov": 50,
+   "frame": "evidence/UXc_xKFjJfM_t038259.jpg",
+   "frameCap": "UXc_xKFjJfM at 38.3 s",
+   "caption": "Red IEC 60309 (400 V class) fed down the wall from VH362; the atomizer's cord plugs in. Rating not readable.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Atomizer base outlets",
+   "items": [
+    "atom-out-upper",
+    "atom-out-lower"
+   ],
+   "cam": [
+    1.75,
+    0.45,
+    0.75
+   ],
+   "at": [
+    3.75,
+    0.45,
+    0.4
+   ],
+   "fov": 50,
+   "frame": "evidence/UXc_xKFjJfM_t047091.jpg",
+   "frameCap": "UXc_xKFjJfM at 47.1 s",
+   "caption": "Upper: Bals 16 A for the vacuum pump. Lower: the heat exchanger's Schneider PKF32F735 plug, 32 A 3P+N+E.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Beside the heat exchanger",
+   "items": [
+    "jbC3",
+    "rC4"
+   ],
+   "cam": [
+    1.43,
+    2.0,
+    0.75
+   ],
+   "at": [
+    1.43,
+    0.0,
+    0.4
+   ],
+   "fov": 50,
+   "frame": "evidence/BdAqLFg46QE_t001650.jpg",
+   "frameCap": "BdAqLFg46QE at 1.6 s",
+   "caption": "Blank box, \"that's not being used\": no Type F receptacle. The 5-15R next to it charges the AirGradient.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Receptacles C1-C2",
+   "items": [
+    "rC1",
+    "rC2"
+   ],
+   "cam": [
+    0.625,
+    2.01,
+    0.735
+   ],
+   "at": [
+    0.625,
+    0.01,
+    0.385
+   ],
+   "fov": 50,
+   "frame": "evidence/UXc_xKFjJfM_t152666.jpg",
+   "frameCap": "UXc_xKFjJfM at 152.7 s",
+   "caption": "C2: NEMA 5-20R under an in-use cover, floor EMT to the blank box and up. C1: flush in the block wall.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Receptacles B3-B4",
+   "items": [
+    "rB3",
+    "rB4"
+   ],
+   "cam": [
+    2.01,
+    2.04,
+    0.72
+   ],
+   "at": [
+    0.01,
+    2.04,
+    0.37
+   ],
+   "fov": 50,
+   "frame": "evidence/UXc_xKFjJfM_t136217.jpg",
+   "frameCap": "UXc_xKFjJfM at 136.2 s",
+   "caption": "B4: 5-20R, the end of the A1-A2-A3-B4 chain (\"all on the same breaker\"). B3: an old 5-15R, flush in the wall.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Receptacles A1-A3",
+   "items": [
+    "rA1",
+    "rA2",
+    "rA3",
+    "strip-in"
+   ],
+   "cam": [
+    2.9,
+    1.12,
+    1.0
+   ],
+   "at": [
+    2.9,
+    3.12,
+    0.65
+   ],
+   "fov": 50,
+   "frame": "evidence/UXc_xKFjJfM_t075440.jpg",
+   "frameCap": "UXc_xKFjJfM at 75.4 s",
+   "caption": "NEMA 5-20R chain on the enclosure's inner page-bottom face, fed by one EMT drop from above.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Light switches and receptacle G",
+   "items": [
+    "lsw1",
+    "lsw2",
+    "rG"
+   ],
+   "cam": [
+    3.18,
+    0.423,
+    1.517
+   ],
+   "at": [
+    5.18,
+    0.423,
+    1.167
+   ],
+   "fov": 50,
+   "frame": "evidence/UXc_xKFjJfM_t021506.jpg",
+   "frameCap": "UXc_xKFjJfM at 21.5 s",
+   "caption": "Two light switches and a receptacle on the inner page-right face, each on an EMT from the enclosure ceiling.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Outside the enclosure, by the H2D",
+   "items": [
+    "sw-out",
+    "strip-out"
+   ],
+   "cam": [
+    3.005,
+    5.14,
+    1.675
+   ],
+   "at": [
+    3.005,
+    3.14,
+    1.325
+   ],
+   "fov": 50,
+   "frame": "evidence/HlfalkyseHk_t013700.jpg",
+   "frameCap": "HlfalkyseHk at 13.7 s",
+   "caption": "A switch box whose only conduit goes up to the roof-edge receptacle, and a 12-outlet surge strip.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Roof-edge receptacle",
+   "items": [
+    "r-top"
+   ],
+   "cam": [
+    2.93,
+    5.14,
+    3.43
+   ],
+   "at": [
+    2.93,
+    3.14,
+    3.08
+   ],
+   "fov": 50,
+   "frame": "evidence/HlfalkyseHk_t001233.jpg",
+   "frameCap": "HlfalkyseHk at 1.2 s",
+   "caption": "NEMA 5-20R at the top of the enclosure's page-bottom face; the dehumidifier is plugged in.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "On the enclosure roof",
+   "items": [
+    "mc-end",
+    "r-high"
+   ],
+   "cam": [
+    3.9,
+    0.35,
+    3.9
+   ],
+   "at": [
+    3.9,
+    0.35,
+    3.535
+   ],
+   "fov": 50,
+   "frame": "evidence/lg9oMclvZug_t029033.jpg",
+   "frameCap": "lg9oMclvZug at 29.0 s",
+   "caption": "Loose MC cable end with a wire nut and no box (worth a check); a 5-20R high on the wall behind.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Counter GFCI",
+   "items": [
+    "gfci",
+    "plate-blank",
+    "r-counter2"
+   ],
+   "cam": [
+    5.86,
+    0.94,
+    1.393
+   ],
+   "at": [
+    7.86,
+    0.94,
+    1.043
+   ],
+   "fov": 50,
+   "frame": "evidence/tiKVW2-SjcM_t080433.jpg",
+   "frameCap": "tiKVW2-SjcM at 80.4 s",
+   "caption": "Leviton 20 A GFCI (5-20R) protecting the second counter receptacle.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "208 V twist-lock",
+   "items": [
+    "twistlock"
+   ],
+   "cam": [
+    5.86,
+    1.95,
+    1.45
+   ],
+   "at": [
+    7.86,
+    1.95,
+    1.1
+   ],
+   "fov": 50,
+   "frame": "evidence/tiKVW2-SjcM_t068967.jpg",
+   "frameCap": "tiKVW2-SjcM at 69.0 s",
+   "caption": "Hubbell 30 A twist-lock, plate \"120/208V 3\u00d8 5W\": 208 V between phases. Its panel and circuit are not shown.",
+   "est": true,
+   "posed": false
+  }
+ ],
+ "views": {
+  "overview": {
+   "cam": [
+    12.4,
+    11.0,
+    10.6
+   ],
+   "at": [
+    3.4,
+    1.6,
+    0.9
+   ],
+   "fov": 34,
+   "xL": 500,
+   "xR": 1450,
+   "legend": [
+    40,
+    730
+   ],
+   "limits": {
+    "L": [
+     150,
+     700
+    ],
+    "R": [
+     150,
+     990
+    ]
+   }
+  },
+  "plan": {
+   "cx": 3.93,
+   "cz": 3.24,
+   "span": 9.6,
+   "legend": [
+    40,
+    730
+   ],
+   "limits": {
+    "L": [
+     140,
+     690
+    ],
+    "R": [
+     140,
+     1000
+    ]
+   }
+  },
+  "tourTiming": {
+   "intro": 3.5,
+   "move": 2.0,
+   "hold": 4.2,
+   "outMove": 2.4,
+   "outHold": 3.0
+  }
+ },
+ "text": {
+  "title": "CB154 electrical: what the seven shorts show",
+  "subtitle": "From Sterling's seven shorts of 2026-12-16. \u2248 marks a position placed by eye; dashed runs are inferred.",
+  "overviewFoot": "No panel or breaker directory appears in the shorts. Conduit routes over the enclosure roof are partly inferred.",
+  "planTitle": "CB154 electrical, floor plan",
+  "planSubtitle": "From the seven shorts of 2026-12-16. Dashed outlines and lines: placed by eye or inferred.",
+  "planFoot": "Page-top is east. The 480 V feeder is circuit 1LH-2,4,6, handwritten on its disconnect. No panel is in the room or the videos.",
+  "tourTitle": "CB154 electrical setup",
+  "tourIntro": "A stop at each disconnect, the transformer and the receptacles, each with the frame it comes from.",
+  "tourOutro": "Panel 1PA and its directory are not in the videos: 1PA-3,5 and free breaker space can't be checked from them."
+ },
  "replaces": [
   "Disconnect switch 1 (atomizer supply)",
   "Disconnect switch 2",

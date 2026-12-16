@@ -34,11 +34,11 @@ SHORTS = {   # YouTube id -> title, length (all unlisted, BYU VCL channel, uploa
 SHORT = {v[:4].rstrip('_'): v for v in SHORTS}   # 'UZ6D' -> 'UZ6DOAEWNPg', 'UXc' -> 'UXc_xKFjJfM'
 
 CIRCUITS = {
-    'feeder480': {'name': '480 V: panel 1LH-2,4,6 to the 45 kVA transformer', 'color': '#dc2626'},
-    'atomizer400': {'name': '400Y/231 V: transformer to the atomizer and its heat exchanger', 'color': '#ea580c'},
-    'r120': {'name': '120 V receptacles in and on the enclosure', 'color': '#2563eb'},
-    'counter': {'name': '120 V sink counter (GFCI)', 'color': '#0891b2'},
-    'tl208': {'name': '120/208 V 3-phase 30 A twist-lock', 'color': '#7c3aed'},
+    'feeder480': {'name': '480 V feeder (1LH-2,4,6)', 'color': '#dc2626'},
+    'atomizer400': {'name': '400Y/231 V atomizer supply', 'color': '#ea580c'},
+    'r120': {'name': '120 V receptacles', 'color': '#2563eb'},
+    'counter': {'name': '120 V counter (GFCI)', 'color': '#0891b2'},
+    'tl208': {'name': '208 V 3Ø twist-lock', 'color': '#7c3aed'},
     'lighting': {'name': 'Lighting', 'color': '#ca8a04'},
     'other': {'name': 'Not traced', 'color': '#6b7280'},
 }
@@ -57,7 +57,7 @@ def R(id, name, kind, circuit, pts, src, **kw):
 # ------------------------------------------------------------------ the atomizer's supply: 480 V -> 400Y/231 V
 I('disc-1lh', 'Disconnect, feeder from panel 1LH (Square D VHU362, non-fusible)', 'disconnect', 'feeder480',
   (5.20, 0.20, 1.38), ['UZ6D-02', 'tiKV-01', 'BdAq-25'], n='+x', size=(0.24, 0.42, 0.14), callout=True, side='R',
-  label='Disconnect VHU362: "1LH-2,4,6 Feeds X-former"', status='readable',
+  label='VHU362: "1LH-2,4,6"', status='readable',
   labels='Schneider Electric VisiPacT heavy-duty safety switch, SQUARE D; rating label "VHU362 / Type 1 / 60A / '
          '600V~ / 600V⎓ / 15262233"; handwritten on its top edge "1LH-2,4,6 Feeds X-former"; sticker "EMERGENCY '
          'DISCONNECT / DESCONEXIÓN DE EMERGENCIA"; handle up at ON. Its window shows three poles with brown, orange '
@@ -70,7 +70,7 @@ I('disc-1lh', 'Disconnect, feeder from panel 1LH (Square D VHU362, non-fusible)'
         'panel 1LA (40 A 3-pole breaker, 60 A disconnect); the label here says 1LH. The breaker itself is not seen.')
 I('disc-load', 'Disconnect, transformer to atomizer (Square D VH362, fused 40 A)', 'disconnect', 'atomizer400',
   (5.20, 0.47, 1.38), ['UZ6D-01', 'tiKV-02', 'BdAq-20'], n='+x', size=(0.24, 0.42, 0.14), callout=True, side='R',
-  label='Disconnect VH362, fused 40 A: "from x former to equipment"', status='readable',
+  label='VH362, fused 3 × 40 A', status='readable',
   labels='Schneider Electric VisiPacT heavy-duty safety switch, SQUARE D; rating label "VH362 / Type 1 / 60A / '
          '600V~ / 600V⎓ / 15262142"; handwritten on its cover "from x former to equipment"; sticker "EMERGENCY '
          'DISCONNECT / DESCONEXIÓN DE EMERGENCIA"; handle up at ON; fuses see fuses-vh362',
@@ -94,7 +94,7 @@ I('lbl-xfmr-eq', 'Handwritten label "from x former to equipment"', 'label', 'ato
   labels='from x former to equipment', links='On the cover of disc-load.')
 I('xfmr', 'Transformer, Federal Pacific T48LH40-45: 45 kVA, 480 V delta to 400Y/231 V', 'transformer', 'feeder480',
   (0.0, 3.64, 0.43), ['lg9o-15', 'UZ6D-12', 'MBqK-03'], n='+x', size=(0.60, 0.86, 0.50), callout=True, side='L',
-  label='Transformer: 45 kVA on the nameplate, 480 V to 400Y/231 V', status='readable',
+  label='Transformer, 45 kVA', status='readable',
   labels='Nameplate: FEDERAL PACIFIC; CATALOG NO. T48LH40-45; 45 KVA; 150 C RISE; IMP 4.30 %; PRIMARY 480 (H) '
          'delta; SECONDARY 400Y/231 (X) wye; 3 PHASE; 60 HZ; WEIGHT 455 LBS.; 220 C INSULATION SYSTEM; FH4G; '
          'AMBIENT TEMP 40 C MAX; FILE E37783; MODEL 36 B; SERIES M; MADE IN MEXICO; DRY TYPE TRANSFORMER CLASS AA; '
@@ -113,7 +113,7 @@ I('lbl-nameplate', 'Transformer nameplate, reverse-feed and DANGER labels', 'lab
   links='On the front of xfmr.')
 I('iec-wall', 'IEC 60309 receptacle (red, 380-415 V class): the atomizer\'s supply', 'receptacle', 'atomizer400',
   (4.0, 0.0, 0.42), ['UXc-21', 'BdAq-09'], n='+y', size=(0.16, 0.22, 0.16), callout=True, side='L',
-  label='Atomizer IEC 60309 receptacle (red)',
+  label='Atomizer IEC 60309 (red)',
   links='Fed from disc-load by run-atomizer, which drops down the page-top wall into its top. The atomizer\'s supply '
         'cord plugs into it (cord-atomizer).',
   notes='Inside the enclosure on the page-top wall behind the vacuum pump, facing down under an angled hood. Red marks '
@@ -124,7 +124,7 @@ I('atom-out-upper', 'Atomizer base outlet, upper: Bals 16 A 3P+PE 380-415 V (vac
   links='On a bracket on the atomizer\'s blue frame; the vacuum pump\'s red 16 A plug is in it (cord-vacpump).')
 I('atom-out-lower', 'Atomizer base outlet, lower: 32 A, with the heat exchanger\'s Schneider PKF32F735 plug',
   'receptacle', 'atomizer400', (3.75, 0.45, 0.30), ['UXc-27', 'UXc-26', 'BdAq-08'], n='-x', size=(0.10, 0.12, 0.10),
-  callout=True, side='L', label='Heat exchanger plugs into the atomizer (32 A, 3P+N+E)', status='readable',
+  callout=True, side='L', label='Heat exch. → atomizer', status='readable',
   links='The heat exchanger\'s black cord ends in the red Schneider PratiKa PKF32F735 plug (32 A, 3P+N+E, 346-415 V, '
         'IP67) mated here (cord-hx). So the heat exchanger runs from the atomizer\'s own outlet, on the 400Y/231 V '
         'side.',
@@ -146,7 +146,7 @@ I('lbl-hx', 'Heat exchanger nameplate (black metal, on its side)', 'label', 'ato
   ['UXc-38'], n='+x', size=(0.10, 0.07, 0.005), status='estimate', labels='not readable')
 I('jbC3', 'Junction box C3, blank cover, beside the heat exchanger: not in use', 'junction_box', 'other',
   (1.05, 0.0, 0.32), ['BdAq-01', 'UXc-36'], n='+y', size=(0.11, 0.11, 0.05), callout=True, side='L',
-  label='Blank box by the heat exchanger, "not being used"', status='readable', labels='none (blank cover)',
+  label='Blank box: no Type F', status='readable', labels='none (blank cover)',
   links='EMT up the page-top wall to the enclosure ceiling (run-c3-up) and along the floor to C2 (run-c2-c3).',
   notes='Sterling (BdAqLFg46QE 0:03): "I\'m not seeing any markings on this one"; (0:46), after tracing the heat '
         'exchanger\'s cord to the atomizer: "which means that\'s not being used". Where E1.0 would put the heat '
@@ -155,7 +155,7 @@ I('jbC3', 'Junction box C3, blank cover, beside the heat exchanger: not in use',
 # ------------------------------------------------------------------ 120 V inside the enclosure
 I('rA1', 'Receptacle A1 (in-use cover), inner page-bottom face by the strip door', 'receptacle', 'r120',
   (3.40, 3.12, 0.38), ['UXc-05', 'Hlfa-17'], n='-y', size=(0.12, 0.16, 0.07), callout=True, side='L',
-  label='5-20R chain A1-A2-A3-B4', links='Fed from above by the EMT drop V1 (run-v1); floor EMT on to A2 (run-a1-a2).')
+  label='5-20R chain A1-B4', links='Fed from above by the EMT drop V1 (run-v1); floor EMT on to A2 (run-a1-a2).')
 I('rA2', 'Receptacle A2, NEMA 5-20R, inner page-bottom face under the desk', 'receptacle', 'r120',
   (2.75, 3.12, 0.45), ['UXc-02', 'Hlfa-21'], n='-y', size=(0.12, 0.16, 0.07), status='readable',
   links='From A1 (run-a1-a2); EMT on to A3 (run-a2-a3). A black plug in its upper outlet.')
@@ -202,7 +202,7 @@ I('nilfisk', 'Nilfisk 118 EXP vacuum (120 V), unplugged', 'other', 'other', (0.3
 # ------------------------------------------------------------------ 120 V on the outside of the enclosure and above it
 I('r-top', 'Receptacle, NEMA 5-20R, top of the enclosure\'s page-bottom face (dehumidifier)', 'receptacle', 'r120',
   (2.93, 3.14, 3.08), ['Hlfa-03', 'MBqK-17', 'lg9o-21', 'UZ6D-23'], n='+y', size=(0.12, 0.12, 0.06), callout=True,
-  side='L', label='5-20R at the roof edge: dehumidifier', status='readable',
+  side='L', label='5-20R: dehumidifier', status='readable',
   links='The dehumidifier\'s cord is in its upper outlet (cord-dehum). EMT down to the switch box sw-out (run-top-sw); '
         'flex and MC cable onto the roof (run-top-roof).',
   notes='Sterling (HlfalkyseHk 0:02): "that\'s just sort of the termination point".')
@@ -233,7 +233,7 @@ I('jb-old', 'Old painted junction box at the ceiling (light drops)', 'junction_b
   links='Flex drops to two LED fixtures (run-light-drops); painted conduits up to the ceiling.')
 I('mc-end', 'Loose MC cable end with a wire nut, no box, on the roof', 'other', 'other', (4.30, 0.70, 3.22),
   ['lg9o-07'], n='up', size=(0.05, 0.05, 0.03), status='estimate', callout=True, side='R',
-  label='MC cable end, wire nut, no box (check)',
+  label='MC cable end, no box',
   notes='An orange twist-on connector on an MC cable end, outside any box. Whether it is live cannot be told from the '
         'video. Worth checking.')
 I('lbl-blkwht', 'Yellow tag "BLK/WHT" on an MC cable on the roof', 'label', 'other', (3.90, 2.90, 3.22), ['MBqK-25'],
@@ -257,7 +257,7 @@ I('plate-blank', 'Two-gang stainless blank plate on the backsplash', 'junction_b
   ['tiKV-13', 'BdAq-24'], n='-x', size=(0.12, 0.12, 0.01), status='readable', labels='none (blank)')
 I('twistlock', 'Twist-lock receptacle, Hubbell 30 A, plate "120/208V 3Ø 5W"', 'receptacle', 'tl208',
   (7.86, 1.95, 1.10), ['tiKV-17', 'Hlfa-38', 'UXc-19', 'UZ6D-26'], n='-x', size=(0.075, 0.12, 0.012), callout=True,
-  side='R', label='120/208 V 3Ø 30 A twist-lock (Hubbell)', status='readable',
+  side='R', label='208 V 3Ø 30 A twist-lock', status='readable',
   labels='Stainless single-gang plate engraved in red "120/208V 3Ø 5W"; ring "HUBBELL VARI-LOAD TWIST-LOCK®", "30A", '
          '"... 30 A. [not readable] V. MAX."',
   links='Flush in the block wall behind the sink; its conduit is in the wall, so its panel and circuit are not shown.',
@@ -410,9 +410,69 @@ R('cord-desk', 'Cords on the floor under the desk, from A1\'s plugs', 'cord', 'r
 R('cord-usb-counter', 'USB adapter and cable in r-counter2', 'cord', 'counter',
   [(7.84, 1.42, 1.10), (7.70, 1.50, 0.93)], ['tiKV-15'], dia=0.006, status='estimate')
 
+# ------------------------------------------------------------------ the views, and the fly-through's stops
+VIEWS = {
+    'overview': {'cam': [12.4, 11.0, 10.6], 'at': [3.4, 1.6, 0.9], 'fov': 34, 'xL': 500, 'xR': 1450,
+                 'legend': [40, 730], 'limits': {'L': [150, 700], 'R': [150, 990]}},
+    'plan': {'cx': 3.93, 'cz': 3.24, 'span': 9.6, 'legend': [40, 730], 'limits': {'L': [140, 690], 'R': [140, 1000]}},
+    'tourTiming': {'intro': 3.5, 'move': 2.0, 'hold': 4.2, 'outMove': 2.4, 'outHold': 3.0},
+}
+TEXT = {
+    'title': 'CB154 electrical: what the seven shorts show',
+    'subtitle': 'From Sterling\'s seven shorts of 2026-12-16. ≈ marks a position placed by eye; dashed runs are '
+                'inferred.',
+    'overviewFoot': 'No panel or breaker directory appears in the shorts. Conduit routes over the enclosure roof are '
+                    'partly inferred.',
+    'planTitle': 'CB154 electrical, floor plan',
+    'planSubtitle': 'From the seven shorts of 2026-12-16. Dashed outlines and lines: placed by eye or inferred.',
+    'planFoot': 'Page-top is east. The 480 V feeder is circuit 1LH-2,4,6, handwritten on its disconnect. No panel is '
+                'in the room or the videos.',
+    'tourTitle': 'CB154 electrical setup',
+    'tourIntro': 'A stop at each disconnect, the transformer and the receptacles, each with the frame it comes from.',
+    'tourOutro': 'Panel 1PA and its directory are not in the videos: 1PA-3,5 and free breaker space can\'t be checked '
+                 'from them.',
+}
+EV = 'evidence/'
+STOP_LIST = [   # title, items, frame, caption, (cam, at, fov) override or None
+    ('Disconnects on the enclosure', ['disc-1lh', 'disc-load', 'lbl-1lh', 'lbl-xfmr-eq'], 'UZ6DOAEWNPg_t082967',
+     'Square D VHU362 (60 A, non-fusible): "1LH-2,4,6 Feeds X-former". VH362 beside it: "from x former to equipment". '
+     'Both ON.', None),
+    ('Inside VH362: 40 A fuses', ['disc-load'], 'BdAqLFg46QE_t121620',
+     'Three Bussmann FUSETRON FRS-R-40 (40 A, Class RK5): E1.0\'s "60 A disconnect fused at 40 A".', None),
+    ('Transformer: 45 kVA', ['xfmr', 'lbl-nameplate'], 'lg9oMclvZug_t114300',
+     'Federal Pacific T48LH40-45: 45 KVA, 480 V delta to 400Y/231 V, 3-phase. E1.0 says 30 kVA. On the floor by the '
+     'sealed door 154-1.', None),
+    ('Atomizer receptacle', ['iec-wall'], 'UXc_xKFjJfM_t038259',
+     'Red IEC 60309 (400 V class) fed down the wall from VH362; the atomizer\'s cord plugs in. Rating not readable.',
+     None),
+    ('Atomizer base outlets', ['atom-out-upper', 'atom-out-lower'], 'UXc_xKFjJfM_t047091',
+     'Upper: Bals 16 A for the vacuum pump. Lower: the heat exchanger\'s Schneider PKF32F735 plug, 32 A 3P+N+E.',
+     None),
+    ('Beside the heat exchanger', ['jbC3', 'rC4'], 'BdAqLFg46QE_t001650',
+     'Blank box, "that\'s not being used": no Type F receptacle. The 5-15R next to it charges the AirGradient.', None),
+    ('Receptacles C1-C2', ['rC1', 'rC2'], 'UXc_xKFjJfM_t152666',
+     'C2: NEMA 5-20R under an in-use cover, floor EMT to the blank box and up. C1: flush in the block wall.', None),
+    ('Receptacles B3-B4', ['rB3', 'rB4'], 'UXc_xKFjJfM_t136217',
+     'B4: 5-20R, the end of the A1-A2-A3-B4 chain ("all on the same breaker"). B3: an old 5-15R, flush in the wall.',
+     None),
+    ('Receptacles A1-A3', ['rA1', 'rA2', 'rA3', 'strip-in'], 'UXc_xKFjJfM_t075440',
+     'NEMA 5-20R chain on the enclosure\'s inner page-bottom face, fed by one EMT drop from above.', None),
+    ('Light switches and receptacle G', ['lsw1', 'lsw2', 'rG'], 'UXc_xKFjJfM_t021506',
+     'Two light switches and a receptacle on the inner page-right face, each on an EMT from the enclosure ceiling.',
+     None),
+    ('Outside the enclosure, by the H2D', ['sw-out', 'strip-out'], 'HlfalkyseHk_t013700',
+     'A switch box whose only conduit goes up to the roof-edge receptacle, and a 12-outlet surge strip.', None),
+    ('Roof-edge receptacle', ['r-top'], 'HlfalkyseHk_t001233',
+     'NEMA 5-20R at the top of the enclosure\'s page-bottom face; the dehumidifier is plugged in.', None),
+    ('On the enclosure roof', ['mc-end', 'r-high'], 'lg9oMclvZug_t029033',
+     'Loose MC cable end with a wire nut and no box (worth a check); a 5-20R high on the wall behind.', None),
+    ('Counter GFCI', ['gfci', 'plate-blank', 'r-counter2'], 'tiKVW2-SjcM_t080433',
+     'Leviton 20 A GFCI (5-20R) protecting the second counter receptacle.', None),
+    ('208 V twist-lock', ['twistlock'], 'tiKVW2-SjcM_t068967',
+     'Hubbell 30 A twist-lock, plate "120/208V 3Ø 5W": 208 V between phases. Its panel and circuit are not shown.',
+     None),
+]
 STOPS = []
-VIEWS = {}
-TEXT = {}
 REPLACES = ['Disconnect switch 1 (atomizer supply)', 'Disconnect switch 2', 'Atomizer transformer']
 
 # ------------------------------------------------------------------ evidence from the per-short reviews
@@ -423,6 +483,7 @@ for vid in SHORTS:
         for it in json.load(open(p))['items']:
             REVIEW[it['id']] = it
 POSED = json.load(open(os.path.join(HERE, 'posed.json'))) if os.path.exists(os.path.join(HERE, 'posed.json')) else {}
+POSES = json.load(open(os.path.join(HERE, 'poses.json')))['poses'] if os.path.exists(os.path.join(HERE, 'poses.json')) else {}
 
 
 def full(src):
@@ -460,6 +521,41 @@ def evidence(row):
     return frames[:5], quotes[:4], labels, found
 
 
+NORMAL = {'+x': (1, 0, 0), '-x': (-1, 0, 0), '+y': (0, 1, 0), '-y': (0, -1, 0), 'up': (0, 0, 1), 'down': (0, 0, -1)}
+
+
+def stop_camera(items, frame):
+    """A stop's camera: from the frame's solved pose when there is one (pulled back for context), else 2 m out
+    along the first item's face normal, a little above it."""
+    its = [next(i for i in ITEMS if i['id'] == k) for k in items]
+    at = [sum(i['pos'][j] for i in its) / len(its) for j in range(3)]
+    p = POSES.get(frame)
+    if p:
+        c = (p['plan']['x'], p['plan']['y'], p['plan']['h'])
+        d = [c[j] - at[j] for j in range(3)]
+        L = max(1e-6, sum(v * v for v in d) ** 0.5)
+        k = max(1.0, 1.9 / L)                     # at least 1.9 m from what it shows
+        cam = [at[j] + d[j] * k for j in range(3)]
+    else:
+        n = NORMAL[its[0].get('n', '+y')]
+        cam = [at[0] + 2.0 * n[0], at[1] + 2.0 * n[1], at[2] + 0.35 + (2.0 if n[2] > 0 else 0)]
+    cam = [min(max(cam[0], 0.25), 7.6), min(max(cam[1], 0.25), 9.3), min(max(cam[2], 0.4), 3.9)]
+    return [round(v, 3) for v in cam], [round(v, 3) for v in at]
+
+
+def build_stops():
+    STOPS.clear()
+    for title, items, frame, caption, over in STOP_LIST:
+        cam, at = stop_camera(items, frame)
+        fov = 50
+        if over:
+            cam, at, fov = over
+        est = all(next(i for i in ITEMS if i['id'] == k)['position'] == 'estimate' for k in items)
+        STOPS.append(dict(title=title, items=items, cam=cam, at=at, fov=fov, frame=EV + frame + '.jpg',
+                          frameCap=f'{frame.split("_t")[0]} at {int(frame.split("_t")[1]) / 1000:.1f} s', caption=caption,
+                          est=est, posed=frame in POSES))
+
+
 def main():
     rows, missing = [], []
     for kind, lst in (('item', ITEMS), ('run', RUNS)):
@@ -493,6 +589,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
+    build_stops()
     scene_items = [dict(id=it['id'], name=it['name'], kind=it['kind'], circuit=it['circuit'], pos=list(it['pos']),
                         n=it.get('n', '+y'), size=list(it.get('size', (0.12, 0.12, 0.05))),
                         label=it.get('label', it['name']), est=it['position'] == 'estimate',
