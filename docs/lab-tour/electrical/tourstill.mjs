@@ -1,5 +1,6 @@
 // Stills of the electrical fly-through at given times, to check the stops before the full render:
 //   node electrical/tourstill.mjs OUTDIR t [t ...]     -> OUTDIR/tour_<t>.jpg (1920 x 1080)
+//   INV=file.json reads electrical/file.json instead of inventory.json (to try stop cameras)
 import { chromium } from 'playwright-core';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -19,7 +20,7 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 p.on('pageerror', (e) => console.error('pageerror:', e.message));
-await p.goto(`http://127.0.0.1:${server.address().port}/scene/electrical.html?mode=tour&ao=0`);
+await p.goto(`http://127.0.0.1:${server.address().port}/scene/electrical.html?mode=tour&ao=0${process.env.INV ? '&inv=' + process.env.INV : ''}`);
 await p.waitForFunction(() => window.READY === true, null, { timeout: 300000 });
 console.log('duration', await p.evaluate(() => window.LAB.duration));
 for (const t of times) {

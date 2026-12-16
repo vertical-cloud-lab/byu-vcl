@@ -23,7 +23,7 @@ svg.setAttribute('width', W); svg.setAttribute('height', H);
 const overlay = document.getElementById('overlay');
 overlay.style.width = W + 'px'; overlay.style.height = H + 'px';
 const NS = 'http://www.w3.org/2000/svg';
-const DATA = await (await fetch('../electrical/inventory.json')).json();
+const DATA = await (await fetch('../electrical/' + (Q.get('inv') || 'inventory.json'))).json();   // inv=: another file, for tests
 const V = (p) => new THREE.Vector3(p[0], p[2], p[1]);          // plan [x, y, h] -> world
 
 // ------------------------------------------------------------------ renderer, lights (as main.js)

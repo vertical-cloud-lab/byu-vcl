@@ -2354,16 +2354,16 @@
     "rC4"
    ],
    "cam": [
-    1.43,
-    2.0,
-    0.75
+    2.15,
+    1.7,
+    1.3
    ],
    "at": [
-    1.43,
+    1.4,
     0.0,
-    0.4
+    0.45
    ],
-   "fov": 50,
+   "fov": 55,
    "frame": "evidence/BdAqLFg46QE_t001650.jpg",
    "frameCap": "BdAqLFg46QE at 1.6 s",
    "caption": "Blank box, \"that's not being used\": no Type F receptacle. The 5-15R next to it charges the AirGradient.",
@@ -2377,16 +2377,16 @@
     "rC2"
    ],
    "cam": [
-    0.625,
-    2.01,
-    0.735
+    0.62,
+    1.05,
+    0.6
    ],
    "at": [
-    0.625,
-    0.01,
-    0.385
+    0.62,
+    0.0,
+    0.38
    ],
-   "fov": 50,
+   "fov": 60,
    "frame": "evidence/UXc_xKFjJfM_t152666.jpg",
    "frameCap": "UXc_xKFjJfM at 152.7 s",
    "caption": "C2: NEMA 5-20R under an in-use cover, floor EMT to the blank box and up. C1: flush in the block wall.",
@@ -2400,16 +2400,16 @@
     "rB4"
    ],
    "cam": [
-    2.01,
-    2.04,
-    0.72
+    0.6,
+    1.7,
+    0.75
    ],
    "at": [
     0.01,
     2.04,
     0.37
    ],
-   "fov": 50,
+   "fov": 60,
    "frame": "evidence/UXc_xKFjJfM_t136217.jpg",
    "frameCap": "UXc_xKFjJfM at 136.2 s",
    "caption": "B4: 5-20R, the end of the A1-A2-A3-B4 chain (\"all on the same breaker\"). B3: an old 5-15R, flush in the wall.",
@@ -2541,14 +2541,14 @@
     "r-counter2"
    ],
    "cam": [
-    5.86,
-    0.94,
-    1.393
+    6.75,
+    1.9,
+    1.75
    ],
    "at": [
     7.86,
-    0.94,
-    1.043
+    0.85,
+    1.05
    ],
    "fov": 50,
    "frame": "evidence/tiKVW2-SjcM_t080433.jpg",

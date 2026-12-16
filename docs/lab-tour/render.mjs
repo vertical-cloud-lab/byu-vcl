@@ -189,8 +189,8 @@ if (want.includes('electrical')) { // opt-in: the electrical layer (electrical/i
     const t0 = await frames('tour&ao=0', undefined, EFPS, dir, EL, 'jpg');
     const input = ['-y', '-loglevel', 'error', '-framerate', String(EFPS), '-i', path.join(dir, 'f%05d.jpg')];
     execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(ED, 'tour.mp4')]);
-    // GIF: 5 fps, 720 px wide, for the PR thread; the MP4 is the full-quality one
-    execFileSync(FFMPEG, [...input, '-vf', 'fps=5,scale=720:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];'
+    // GIF: 5 fps, 640 px wide, 96 colors, for the PR thread (about 9 MB, like the other GIFs here); the MP4 is the full one
+    execFileSync(FFMPEG, [...input, '-vf', 'fps=5,scale=640:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];'
       + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(ED, 'tour.gif')]);
     console.log(`electrical/tour.mp4, electrical/tour.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   }

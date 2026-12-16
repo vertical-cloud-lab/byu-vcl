@@ -60,7 +60,7 @@ feed the sink's 30 A twist-lock. Neither can be settled from these videos.
 | [`inventory.csv`](inventory.csv), [`inventory.json`](inventory.json) ← [`inventory.py`](inventory.py) | **The inventory: 98 rows**, one per item or run, in the style of [`../populate/inventory.csv`](../populate/inventory.csv). Columns below |
 | [`overview.png`](overview.png) | Three-quarter view of the room with the electrical layer, colored by circuit, the key items called out |
 | [`plan.png`](plan.png) | The same from above |
-| [`tour.mp4`](tour.mp4), [`tour.gif`](tour.gif) | Fly-through (102 s, 1920 × 1080, 12 fps; GIF 720 px at 5 fps): 15 stops, at each disconnect, the transformer and the receptacles, each with the real frame inset and a caption |
+| [`tour.mp4`](tour.mp4), [`tour.gif`](tour.gif) | Fly-through (102 s, 1920 × 1080, 12 fps; GIF 640 px at 5 fps): 15 stops, at each disconnect, the transformer and the receptacles, each with the real frame inset and a caption |
 | [`compare.jpg`](compare.jpg) ← [`compare.py`](compare.py) | Frames beside the model rendered from the same solved pose: two frames of the shorts, and two of the 30 November walk as a check |
 | [`corner.jpg`](corner.jpg) ← [`corner.py`](corner.py) | The enclosure's corner with the page-top wall in three posed frames (two of the walk, one short), with the model's face and x = 5.48 m projected onto each: see [Camera poses](#camera-poses) |
 | [`evidence/`](evidence/README.md) ← [`evidence.py`](evidence.py) | 32 frames (720 × 1280) and 6 full-resolution label crops that back the key rows, after a privacy check |

@@ -458,12 +458,14 @@ STOP_LIST = [   # title, items, frame, caption, (cam, at, fov) override or None
      'Upper: Bals 16 A for the vacuum pump. Lower: the heat exchanger\'s Schneider PKF32F735 plug, 32 A 3P+N+E.',
      None),
     ('Beside the heat exchanger', ['jbC3', 'rC4'], 'BdAqLFg46QE_t001650',
-     'Blank box, "that\'s not being used": no Type F receptacle. The 5-15R next to it charges the AirGradient.', None),
+     'Blank box, "that\'s not being used": no Type F receptacle. The 5-15R next to it charges the AirGradient.',
+     ([2.15, 1.7, 1.3], [1.40, 0.0, 0.45], 55)),     # from the front right: the chairs hide the wall from straight on
     ('Receptacles C1-C2', ['rC1', 'rC2'], 'UXc_xKFjJfM_t152666',
-     'C2: NEMA 5-20R under an in-use cover, floor EMT to the blank box and up. C1: flush in the block wall.', None),
+     'C2: NEMA 5-20R under an in-use cover, floor EMT to the blank box and up. C1: flush in the block wall.',
+     ([0.62, 1.05, 0.60], [0.62, 0.0, 0.38], 60)),    # low, under the desk's edge, in front of the red chair
     ('Receptacles B3-B4', ['rB3', 'rB4'], 'UXc_xKFjJfM_t136217',
      'B4: 5-20R, the end of the A1-A2-A3-B4 chain ("all on the same breaker"). B3: an old 5-15R, flush in the wall.',
-     None),
+     ([0.6, 1.7, 0.75], [0.01, 2.04, 0.37], 60)),     # close in, so the move from C1-C2 clears the red chair
     ('Receptacles A1-A3', ['rA1', 'rA2', 'rA3', 'strip-in'], 'UXc_xKFjJfM_t075440',
      'NEMA 5-20R chain on the enclosure\'s inner page-bottom face, fed by one EMT drop from above.', None),
     ('Light switches and receptacle G', ['lsw1', 'lsw2', 'rG'], 'UXc_xKFjJfM_t021506',
@@ -476,7 +478,8 @@ STOP_LIST = [   # title, items, frame, caption, (cam, at, fov) override or None
     ('On the enclosure roof', ['mc-end', 'r-high'], 'lg9oMclvZug_t029033',
      'Loose MC cable end with a wire nut and no box (worth a check); a 5-20R high on the wall behind.', None),
     ('Counter GFCI', ['gfci', 'plate-blank', 'r-counter2'], 'tiKVW2-SjcM_t080433',
-     'Leviton 20 A GFCI (5-20R) protecting the second counter receptacle.', None),
+     'Leviton 20 A GFCI (5-20R) protecting the second counter receptacle.',
+     ([6.75, 1.9, 1.75], [7.86, 0.85, 1.05], 50)),    # past the drafting chair by door 154-2
     ('208 V twist-lock', ['twistlock'], 'tiKVW2-SjcM_t068967',
      'Hubbell 30 A twist-lock, plate "120/208V 3Ø 5W": 208 V between phases. Its panel and circuit are not shown.',
      None),
