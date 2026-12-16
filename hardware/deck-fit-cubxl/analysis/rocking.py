@@ -9,7 +9,8 @@ Contacts are stiff one-sided springs (penalty method), so "rigid" means a few mi
   - the part's bottom on the deck, sampled every 0.25 mm across its footprint, weighted by the
     footprint's length along the other axis;
   - each key's pill against the slot walls, at the top and bottom of its locating faces (only
-    while those points are inside the deck's thickness);
+    while those points are inside the deck's thickness), and an optional side spring's bump
+    against one wall;
   - each key's latch: a vertical spring that pulls the key down once it has lifted past its free
     play (negative free play = preload), up to the force at which the barbs let go;
   - optional pads under the part (a spring per sample point, with a free thickness).
@@ -40,6 +41,9 @@ class Key:
     f_pop: float = 4.3       # pull on one key at which its barbs let go (N)
     k_side: float = K_RIGID  # pill-to-wall stiffness per contact point (N/mm); lower for spring tabs
     side_pre: float = 0.0    # interference a side (mm) that preloads the side contacts (crush ribs)
+    spring_h: float = 0.0    # side spring on the +x face: its bump stands this far proud of the pill (mm)
+    k_spring: float = 0.0    # the spring's stiffness at the bump (N/mm, FEA)
+    spring_z: float = -2.75  # height of the bump's contact (mm, key frame)
 
 
 @dataclass
@@ -92,6 +96,13 @@ def energy(q, b: Body, F: float):
                     over = side * (xw - k.x) - half          # past the wall (+)
                     if over > 0:
                         e += k.n * 0.5 * k.k_side * over * over
+            # a side spring's bump against the +x wall
+            if side == 1 and k.spring_h > 0:
+                xw, zw = _pos(k.x + k.pill / 2 + k.spring_h, k.spring_z, q)
+                if -b.deck_t <= zw <= 0.0:
+                    comp = (xw - k.x) - k.slot / 2
+                    if comp > 0:
+                        e += k.n * 0.5 * k.k_spring * comp * comp
             # the slot's top edge against the pill's face (once the pill has lifted or tilted)
             xe, ze = k.x + side * half, 0.0
             xb = (xe - u) * c + (ze - v) * s                 # edge point in the body's frame

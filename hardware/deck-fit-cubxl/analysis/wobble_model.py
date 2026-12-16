@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import json
 import math
 import pathlib
 import re
@@ -73,10 +74,15 @@ def latch(deck_t, slot_w, x0, barb_top, ramp_deg, u, k_arm, mu=0.0):
 
 
 LATCH_NOW = dict(x0=4.9, barb_top=-8.85, ramp_deg=30.0, u=0.85, k_arm=K_ARM_V21)       # v2_1 / 3-dot key
-# v3: arms 1.7 mm thick (stiffness x (1.7/1.3)^3 = 2.24), their outer face 0.21 mm further out, the
-# ramp 0.35 mm higher and at 35 degrees, so it meets the 10.5 mm slot's edge 8.70 mm down: 0.30 mm
-# into a 9.0 mm deck. Built by cad/build_v3.py; the arm stiffness is checked there by FEA.
-LATCH_V3 = dict(x0=5.11, barb_top=-8.50, ramp_deg=35.0, u=0.70, k_arm=K_ARM_V21 * (1.7 / 1.3) ** 3)
+# v3 (cad/build_v3.py): arms 1.4 mm thick and taller, their outer face 0.21 mm further out, the ramp
+# 0.40 mm higher and at 35 degrees, so it meets the 10.5 mm slot's edge 8.65 mm down, inside a 9.0 mm
+# deck. Arm and side-spring stiffness from fea/run_fea_v3.py (fea/fea_v3_results.json).
+sys.path.insert(0, str(HERE.parent / "cad"))
+from build_v3 import P as V3  # noqa: E402
+FEA = json.loads((HERE.parent / "fea" / "fea_v3_results.json").read_text())
+LATCH_V3 = dict(x0=V3["arm_out"], barb_top=V3["barb_top"], ramp_deg=V3["ramp_deg"], u=V3["barb_u"],
+                k_arm=FEA["arm"]["k_N_per_mm"])
+SPRING_V3 = dict(spring_h=V3["bump_h"], k_spring=FEA["spring"]["k_N_per_mm"], spring_z=sum(V3["bump_z"]) / 2)
 
 out = io.StringIO()
 
@@ -165,7 +171,12 @@ def run(label, body, fmax=5.0):
     pop = [r[0] for r in pos + neg if r[4]]
     f_pop = min(abs(f) for f in pop) if pop else None
     d = lambda rows, f: next(r[1] for r in rows if abs(r[0] - f) < 1e-9)
-    return dict(label=label, light=d(pos, 0.25) - d(neg, -0.25), at1=(d(pos, 1.0) - d(neg, -1.0)) / 2,
+    # the push (either way) at which the top has moved more than 0.2 mm from where it rests
+    u0 = pos[0][1]
+    starts = [next((abs(r[0]) for r in rows if abs(r[1] - u0) > 0.2), None) for rows in (pos, neg)]
+    starts = [x for x in starts if x is not None]
+    moves_at = min(starts) if starts else None
+    return dict(label=label, light=d(pos, 0.25) - d(neg, -0.25), at1=(d(pos, 1.0) - d(neg, -1.0)) / 2, moves_at=moves_at,
                 at2=(d(pos, 2.0) - d(neg, -2.0)) / 2, f_pop=f_pop, pos=pos, neg=neg,
                 curve=(np.r_[-fs[::-1], fs[1:]], np.r_[[r[1] for r in neg][::-1], [r[1] for r in pos][1:]]))
 
@@ -196,17 +207,35 @@ def main():
                   ("today, 9.0 mm deck, mu 0.3", latch(DECK_T, SLOT_W, mu=0.3, **LATCH_NOW)),
                   ("v3, 9.0 mm deck", latch(DECK_T, SLOT_W, **LATCH_V3)),
                   ("v3, 9.0 mm deck, mu 0.3", latch(DECK_T, SLOT_W, mu=0.3, **LATCH_V3)),
-                  ("v3, 10.45 mm slot", latch(DECK_T, 10.45, **LATCH_V3))):
+                  ("v3, 8.8 mm deck", latch(8.8, SLOT_W, **LATCH_V3)),
+                  ("v3, 9.2 mm deck", latch(9.2, SLOT_W, **LATCH_V3)),
+                  ("v3, 10.45 mm slot", latch(DECK_T, 10.45, **LATCH_V3)),
+                  ("v3, 10.6 mm slot", latch(DECK_T, 10.6, **LATCH_V3))):
         say(f"  {nm:32s} ramp meets the slot edge {-L['z_cross']:.2f} mm down: "
             + (f"free lift {L['play']:.3f} mm" if L["play"] > 0 else f"preload {L['preload']:.1f} N/key")
             + f", then {L['k_v']:.1f} N/mm per key; lets go at {L['f_pop']:.1f} N/key; catches decks up to {L['catches_to']:.2f} mm")
+    for nm, L, lead in (("today", LATCH_NOW, 30.0), ("v3", LATCH_V3, V3["lead_deg"])):
+        tl = math.tan(math.radians(lead))
+        dmax = L["x0"] + L["u"] - SLOT_W / 2
+        f_in = [2 * L["k_arm"] * dmax * (tl + mu) / (1 - mu * tl) for mu in (0.0, 0.3)]
+        say(f"  {nm:32s} push to seat one key (lead-in {lead:.0f} deg): {f_in[0]:.1f} N (no friction) to {f_in[1]:.1f} N (mu 0.3)")
+    sp = FEA["spring"]
+    say(f"  v3 side spring: {sp['k_N_per_mm']:.0f} N/mm (FEA); bump {V3['bump_h']} mm proud, so {sp['deflection_mm']:.2f} mm in "
+        f"a 10.5 mm slot: {sp['F_N']:.1f} N (10.45-10.55 mm: {sp['k_N_per_mm'] * (sp['deflection_mm'] - 0.05):.1f}-"
+        f"{sp['k_N_per_mm'] * (sp['deflection_mm'] + 0.05):.1f} N), peak strain {sp['beam_peak_strain_pct']:.2f} %")
+    ar = FEA["arm"]
+    say(f"  v3 latch arm: {ar['k_N_per_mm']:.2f} N/mm at the barb (FEA; v2_1: 7.4), root strain {ar['root_peak_strain_pct']:.2f} % "
+        f"at the full {ar['deflection_mm']:.2f} mm, {ar['root_peak_strain_pct'] * latch(DECK_T, SLOT_W, **LATCH_V3)['preload'] / (2 * ar['k_N_per_mm'] * math.tan(math.radians(V3['ramp_deg']))) / ar['deflection_mm']:.2f} % seated")
     say("")
 
     now = latch(DECK_T, SLOT_W, **LATCH_NOW)
     v3 = latch(DECK_T, SLOT_W, **LATCH_V3)
     K_now = dict(play=now["play"], k_v=now["k_v"], f_pop=now["f_pop"])
     K_v3 = dict(play=v3["play"], k_v=v3["k_v"], f_pop=v3["f_pop"])
-    RIBS = dict(pill=SLOT_W, side_pre=0.03, k_side=4000.0)     # crush ribs: no side play, ribs as stiff springs
+    # crush ribs on the pill's long faces: once crushed by the first insertion they fit the slot with no
+    # clearance and little preload (ribs as stiff contacts); each insertion shaves them, so also "worn"
+    RIBS = dict(pill=SLOT_W, side_pre=0.0, k_side=2000.0)
+    RIBS_WORN = dict(pill=SLOT_W - 0.04, side_pre=0.0, k_side=2000.0)
 
     parts = {
         # name: (H of the push, weight N, cg height, footprint half-width for outriggers)
@@ -241,21 +270,23 @@ def main():
             return run(label, bd)
 
         key_now = Key(x=0.0, n=n, pill=PILL_W, slot=SLOT_W, h=PILL_H, **K_now)
-        key_v3 = Key(x=0.0, n=n, pill=PILL_W, slot=SLOT_W, h=PILL_H, **K_v3)
-        half = (b[2] - b[0]) / 2
-        Lpart = b[3] - b[1]
-        ear = (0.0, 25.0 + 6.5, 40.0)    # a flange into the next column: 6.5 mm past that slot's centre, 40 mm long at each key
+        key_v3 = Key(x=0.0, n=n, pill=PILL_W, slot=SLOT_W, h=-V3["pill_bottom"], **K_v3)
+        key_A = replace(key_v3, **SPRING_V3)
+        L_ear = 34.0 if name == "tip rack" else 30.0       # the ears' plate lengths (cad/build_v3.py)
+        ear = (0.0, 25.0 + V3["ear_out"], L_ear)           # an ear on +x: plate to 6.5 mm past the next column's slot centre
+        ears2 = (-25.0 - V3["ear_out"], 25.0 + V3["ear_out"], L_ear)
         cases = [
             ("Today: 3-dot key, 9.0 mm deck", roll([key_now])),
             ("Today's key on a 10.0 mm deck (as drawn)", roll([replace(key_now, **{k: v for k, v in latch(10.0, SLOT_W, **LATCH_NOW).items() if k in ('play', 'k_v', 'f_pop')})])),
             ("0.5 mm shim or TPU sheet under the part", roll([replace(key_now, play=now["play"] - 0.5)])),
             ("1.6 mm PU foam tape under the whole part", roll([key_now], pad=(0.2, 1.6, 1.0))),
-            ("A. v3 latch (preloaded on 9.0 mm)", roll([key_v3])),
-            ("A + crush ribs (no side play)", roll([replace(key_v3, **RIBS)])),
-            ("B. 2 more keys, next column (today's latch)", roll([key_now, replace(key_now, x=25.0)], extra_x=(0.0, 31.5, 2 * 40.0))),
-            ("B + v3 latch", roll([key_v3, replace(key_v3, x=25.0)], extra_x=(0.0, 31.5, 2 * 40.0))),
-            ("B + v3 latch + crush ribs", roll([replace(key_v3, **RIBS), replace(key_v3, x=25.0, **RIBS)], extra_x=(0.0, 31.5, 2 * 40.0))),
-            ("Outriggers to +-31.5 mm, no new keys, v3 latch", roll([key_v3], extra_x=(-31.5, 31.5, 2 * 40.0))),
+            ("Crush ribs on today's key, as crushed", roll([replace(key_now, **RIBS)])),
+            ("Crush ribs on today's key, worn 0.02 a side", roll([replace(key_now, **RIBS_WORN)])),
+            ("Stance ear on today's keys (3 keys)", roll([key_now, replace(key_now, x=25.0, n=1)], extra_x=ear)),
+            ("v3 latch alone (no side spring)", roll([key_v3])),
+            ("A. v3 key: latch + side spring", roll([key_A])),
+            ("B. A + a stance ear (3 keys)", roll([key_A, replace(key_A, x=25.0, n=1)], extra_x=ear)),
+            ("A + an ear each side (4 keys)", roll([key_A, replace(key_A, x=25.0, n=1), replace(key_A, x=-25.0, n=1)], extra_x=ears2)),
         ]
         # ---- pitch: section along the key line, y measured from the part's middle ----
         ys = np.arange(b[1], b[3] + 1e-6, 0.25)
@@ -273,13 +304,16 @@ def main():
     say("Sideways push at the top (tip rack: its top plate, 66 mm; vial holder: a 20 mL vial's cap, 79 mm).")
     say("light = movement at the top, peak to peak, as a 0.25 N touch goes from one side to the other;")
     say("1 N / 2 N = movement each way under a 1 N / 2 N push (2 N is about a firm fingertip);")
-    say("lets go = the push at which a key's barbs release (blank: not up to 5 N). Keys glued or pressed into the part.\n")
+    say("moves at = the smallest push, either way, that moves the top more than 0.2 mm (tested at 0.1, 0.25, 0.5, 1, 1.5,")
+    say("2, 3, 4 and 5 N); lets go = the push at which a key's barbs release (blank: not up to 5 N).")
+    say("Keys glued or pressed into the part.\n")
     for name, (cases, pitch) in results.items():
         say(f"{name}, across the key line (roll):")
-        say(f"  {'case':50s} {'light':>7s} {'1 N':>7s} {'2 N':>7s} {'lets go':>8s}")
+        say(f"  {'case':50s} {'light':>7s} {'1 N':>7s} {'2 N':>7s} {'moves at':>9s} {'lets go':>8s}")
         for lab, r in cases:
             fp_ = f"{r['f_pop']:.1f} N" if r["f_pop"] is not None else ""
-            say(f"  {lab:50s} {r['light']:7.2f} {r['at1']:7.2f} {r['at2']:7.2f} {fp_:>8s}")
+            mv = f"{r['moves_at']:.2f} N" if r["moves_at"] is not None else "> 5 N"
+            say(f"  {lab:50s} {r['light']:7.2f} {r['at1']:7.2f} {r['at2']:7.2f} {mv:>9s} {fp_:>8s}")
         say(f"{name}, along the key line (pitch and slide):")
         for lab, r in pitch:
             fp_ = f"{r['f_pop']:.1f} N" if r["f_pop"] is not None else ""
@@ -300,10 +334,10 @@ def plot(results, fp, cols, rows):
 
     INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
     show = [("Today: 3-dot key, 9.0 mm deck", "today's keys"),
-            ("0.5 mm shim or TPU sheet under the part", "0.5 mm shim / TPU sheet"),
-            ("A. v3 latch (preloaded on 9.0 mm)", "A: v3 latch"),
-            ("A + crush ribs (no side play)", "A + no side play"),
-            ("B + v3 latch", "B: keys in x and y + v3")]
+            ("0.5 mm shim or TPU sheet under the part", "0.5 mm shim or TPU sheet"),
+            ("Stance ear on today's keys (3 keys)", "stance ear, today's keys"),
+            ("A. v3 key: latch + side spring", "A: v3 key"),
+            ("B. A + a stance ear (3 keys)", "B: v3 keys + stance ear")]
     colors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
     plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": INK, "xtick.color": INK2,
                          "ytick.color": INK2, "axes.edgecolor": INK2})

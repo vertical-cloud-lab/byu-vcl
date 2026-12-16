@@ -1,0 +1,96 @@
+{
+ "deck_t": 9.0,
+ "slot_w": 10.5,
+ "col_pitch": 25.0,
+ "row_pitch": 45.0,
+ "pill_w": 10.4,
+ "pill_l": 24.8,
+ "pill_bottom": -5.4,
+ "lower_w": 9.8,
+ "spine_half": 1.3,
+ "key_bottom": -15.0,
+ "arm_t": 1.4,
+ "arm_out": 5.11,
+ "arm_top": -8.15,
+ "arm_y": [
+  -7.5,
+  6.8
+ ],
+ "arm_root_fillet": 1.0,
+ "arm_travel": 0.8,
+ "barb_top": -8.45,
+ "ramp_deg": 35.0,
+ "barb_u": 0.7,
+ "barb_flat": 0.25,
+ "lead_deg": 25.0,
+ "barb_y": [
+  3.0,
+  6.8
+ ],
+ "spring_gap_x": [
+  3.8,
+  4.55
+ ],
+ "spring_y": [
+  -7.0,
+  7.0
+ ],
+ "spring_gap_bottom": -7.0,
+ "bump_h": 0.22,
+ "bump_y": [
+  -2.0,
+  2.0
+ ],
+ "bump_z": [
+  -4.8,
+  -0.7
+ ],
+ "bump_lead": 0.35,
+ "nub_tiprack": [
+  3.133,
+  1.05,
+  1.8
+ ],
+ "nub_vialholder": [
+  3.1,
+  1.1,
+  2.0
+ ],
+ "nub_lead": 0.3,
+ "letter_y": 8.3,
+ "letter_h": 3.6,
+ "letter_stroke": 0.8,
+ "letter_depth": 0.6,
+ "mark_y": -8.8,
+ "ear_t": 4.0,
+ "ear_len": 34.0,
+ "ear_out": 6.5,
+ "ear_gap": 0.1,
+ "ear_web_t": 3.0,
+ "ear_web_h": 28.0,
+ "ear_rib_t": 2.0,
+ "ear_pocket": [
+  3.1,
+  1.1,
+  2.1
+ ],
+ "tip_x": [
+  0.0,
+  21.0
+ ],
+ "tip_key_x": 10.13,
+ "tip_key_y": [
+  34.87,
+  124.87
+ ],
+ "vh_r": 16.7,
+ "vh_pitch": 33.0,
+ "vh_n": 9,
+ "vh_key_y": [
+  0.0,
+  -225.0
+ ],
+ "vh_ear_vial": 4,
+ "vh_web_deg": 50.0,
+ "vh_web_h": 15.0
+}

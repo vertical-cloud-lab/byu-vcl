@@ -9,27 +9,37 @@ The latch on today's key (v2_1 barbs, 3-dot pill) and the proposed v3 latch:
   today, 9.0 mm deck               ramp meets the slot edge 9.46 mm down: free lift 0.456 mm, then 4.9 N/mm per key; lets go at 4.3 N/key; catches decks up to 10.32 mm
   today, 10.0 mm deck (as drawn)   ramp meets the slot edge 9.46 mm down: preload 2.7 N/key, then 4.9 N/mm per key; lets go at 4.3 N/key; catches decks up to 10.32 mm
   today, 9.0 mm deck, mu 0.3       ramp meets the slot edge 9.46 mm down: free lift 0.456 mm, then 4.9 N/mm per key; lets go at 7.9 N/key; catches decks up to 10.32 mm
-  v3, 9.0 mm deck                  ramp meets the slot edge 8.70 mm down: preload 4.9 N/key, then 16.2 N/mm per key; lets go at 13.0 N/key; catches decks up to 9.50 mm
-  v3, 9.0 mm deck, mu 0.3          ramp meets the slot edge 8.70 mm down: preload 4.9 N/key, then 16.2 N/mm per key; lets go at 23.5 N/key; catches decks up to 9.50 mm
-  v3, 10.45 mm slot                ramp meets the slot edge 8.66 mm down: preload 5.4 N/key, then 16.2 N/mm per key; lets go at 13.6 N/key; catches decks up to 9.50 mm
+  v3, 9.0 mm deck                  ramp meets the slot edge 8.65 mm down: preload 3.2 N/key, then 9.0 N/mm per key; lets go at 7.2 N/key; catches decks up to 9.45 mm
+  v3, 9.0 mm deck, mu 0.3          ramp meets the slot edge 8.65 mm down: preload 3.2 N/key, then 9.0 N/mm per key; lets go at 13.0 N/key; catches decks up to 9.45 mm
+  v3, 8.8 mm deck                  ramp meets the slot edge 8.65 mm down: preload 1.4 N/key, then 9.0 N/mm per key; lets go at 7.2 N/key; catches decks up to 9.45 mm
+  v3, 9.2 mm deck                  ramp meets the slot edge 8.65 mm down: preload 5.0 N/key, then 9.0 N/mm per key; lets go at 7.2 N/key; catches decks up to 9.45 mm
+  v3, 10.45 mm slot                ramp meets the slot edge 8.61 mm down: preload 3.5 N/key, then 9.0 N/mm per key; lets go at 7.5 N/key; catches decks up to 9.45 mm
+  v3, 10.6 mm slot                 ramp meets the slot edge 8.72 mm down: preload 2.5 N/key, then 9.0 N/mm per key; lets go at 6.6 N/key; catches decks up to 9.45 mm
+  today                            push to seat one key (lead-in 30 deg): 4.3 N (no friction) to 7.9 N (mu 0.3)
+  v3                               push to seat one key (lead-in 25 deg): 4.8 N (no friction) to 9.2 N (mu 0.3)
+  v3 side spring: 47 N/mm (FEA); bump 0.22 mm proud, so 0.12 mm in a 10.5 mm slot: 5.7 N (10.45-10.55 mm: 3.3-8.0 N), peak strain 0.64 %
+  v3 latch arm: 9.18 N/mm at the barb (FEA; v2_1: 7.4), root strain 0.89 % at the full 0.56 mm, 0.39 % seated
 
 Sideways push at the top (tip rack: its top plate, 66 mm; vial holder: a 20 mL vial's cap, 79 mm).
 light = movement at the top, peak to peak, as a 0.25 N touch goes from one side to the other;
 1 N / 2 N = movement each way under a 1 N / 2 N push (2 N is about a firm fingertip);
-lets go = the push at which a key's barbs release (blank: not up to 5 N). Keys glued or pressed into the part.
+moves at = the smallest push, either way, that moves the top more than 0.2 mm (tested at 0.1, 0.25, 0.5, 1, 1.5,
+2, 3, 4 and 5 N); lets go = the push at which a key's barbs release (blank: not up to 5 N).
+Keys glued or pressed into the part.
 
 tip rack, across the key line (roll):
-  case                                                 light     1 N     2 N  lets go
-  Today: 3-dot key, 9.0 mm deck                         2.42    1.21    1.22         
-  Today's key on a 10.0 mm deck (as drawn)              0.10    0.46    1.21         
-  0.5 mm shim or TPU sheet under the part               1.04    1.21    1.22         
-  1.6 mm PU foam tape under the whole part              0.21    0.34    1.67    0.0 N
-  A. v3 latch (preloaded on 9.0 mm)                     0.10    0.05    0.61         
-  A + crush ribs (no side play)                         0.00    0.00    0.01         
-  B. 2 more keys, next column (today's latch)           2.02    1.20    1.21         
-  B + v3 latch                                          0.10    0.05    0.05         
-  B + v3 latch + crush ribs                             0.00    0.00    0.00         
-  Outriggers to +-31.5 mm, no new keys, v3 latch        0.10    0.05    0.05         
+  case                                                 light     1 N     2 N  moves at  lets go
+  Today: 3-dot key, 9.0 mm deck                         2.42    1.21    1.22    0.10 N         
+  Today's key on a 10.0 mm deck (as drawn)              0.10    0.46    1.21    1.00 N         
+  0.5 mm shim or TPU sheet under the part               1.04    1.21    1.22    0.25 N         
+  1.6 mm PU foam tape under the whole part              0.21    0.34    1.67    1.00 N    0.0 N
+  Crush ribs on today's key, as crushed                 0.03    0.06    0.13    3.00 N         
+  Crush ribs on today's key, worn 0.02 a side           0.97    0.54    0.61    0.10 N         
+  Stance ear on today's keys (3 keys)                   2.08    1.20    1.22    0.10 N         
+  v3 latch alone (no side spring)                       0.10    0.08    1.33    1.50 N         
+  A. v3 key: latch + side spring                        0.00    0.00    1.10    2.00 N         
+  B. A + a stance ear (3 keys)                          0.00    0.00    0.00    4.00 N         
+  A + an ear each side (4 keys)                         0.00    0.00    0.00     > 5 N         
 tip rack, along the key line (pitch and slide):
   pitch, today latch, slot 25.0 long                    0.20    0.41    0.48         
   pitch, v3 latch, slot 25.0 long                       0.20    0.10    0.10         
@@ -37,17 +47,18 @@ tip rack, along the key line (pitch and slide):
   pitch, v3 latch, slot 25.5 long                       0.70    0.35    0.35         
 
 9-vial holder, across the key line (roll):
-  case                                                 light     1 N     2 N  lets go
-  Today: 3-dot key, 9.0 mm deck                         2.92    1.47    1.48         
-  Today's key on a 10.0 mm deck (as drawn)              0.10    0.05    1.46         
-  0.5 mm shim or TPU sheet under the part               0.10    1.46    1.47         
-  1.6 mm PU foam tape under the whole part              0.13    0.12    0.71    0.0 N
-  A. v3 latch (preloaded on 9.0 mm)                     0.10    0.05    0.07         
-  A + crush ribs (no side play)                         0.00    0.00    0.01         
-  B. 2 more keys, next column (today's latch)           0.98    1.32    1.45         
-  B + v3 latch                                          0.10    0.05    0.05         
-  B + v3 latch + crush ribs                             0.00    0.00    0.00         
-  Outriggers to +-31.5 mm, no new keys, v3 latch        0.10    0.05    0.05         
+  case                                                 light     1 N     2 N  moves at  lets go
+  Today: 3-dot key, 9.0 mm deck                         2.92    1.47    1.48    0.25 N         
+  Today's key on a 10.0 mm deck (as drawn)              0.10    0.05    1.46    1.50 N         
+  0.5 mm shim or TPU sheet under the part               0.10    1.46    1.47    0.50 N         
+  1.6 mm PU foam tape under the whole part              0.13    0.12    0.71    1.50 N    0.0 N
+  Crush ribs on today's key, as crushed                 0.01    0.07    0.17    3.00 N         
+  Crush ribs on today's key, worn 0.02 a side           1.14    0.65    0.75    0.25 N         
+  Stance ear on today's keys (3 keys)                   0.98    1.44    1.46    0.25 N         
+  v3 latch alone (no side spring)                       0.10    0.05    0.73    2.00 N         
+  A. v3 key: latch + side spring                        0.00    0.00    0.25    2.00 N         
+  B. A + a stance ear (3 keys)                          0.00    0.00    0.00    4.00 N         
+  A + an ear each side (4 keys)                         0.00    0.00    0.00     > 5 N         
 9-vial holder, along the key line (pitch and slide):
   pitch, today latch, slot 25.0 long                    0.20    0.10    0.10         
   pitch, v3 latch, slot 25.0 long                       0.20    0.10    0.10         
