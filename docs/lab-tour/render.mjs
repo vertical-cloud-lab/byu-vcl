@@ -6,6 +6,9 @@
 //                             populate/populate.gif and the stills populate/{full,empty,plan,assets}.png (populate/README.md)
 //   node render.mjs recon     the reconstruction from the two-phone walk: recon_overview.png, recon_plan.png,
 //                             recon_tour.mp4 and recon_tour.gif, from recon/cloud.ply and recon/path.json (recon/README.md)
+//   node render.mjs electrical  the electrical layer from electrical/inventory.json: electrical/overview.png,
+//                             electrical/plan.png, electrical/tour.mp4 and electrical/tour.gif (electrical/README.md).
+//                             Env EL_FPS (24), EL_SKIP_STILLS=1, EL_SKIP_TOUR=1
 // Env: CHROME (default /usr/bin/google-chrome), FFMPEG (default ffmpeg), FPS (30), WORKERS (3),
 //      CAPTURE_FPS (20, for capture.mp4; capture.gif is always 6 fps).
 //      populate: POP_FPS (30, populate.mp4), POP_GIF_FPS (8, populate.gif), POP_GIF_ONLY=1 (only the GIF), POP_SKIP_GIF=1,
@@ -167,6 +170,29 @@ if (want.includes('populate')) { // opt-in: needs populate/assets/ (populate/bui
     '-vf', 'scale=800:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
     '-loop', '0', path.join(PD, 'populate.gif')]);
   console.log(`populate/populate.gif (${((Date.now() - t1) / 1000).toFixed(0)} s)`);
+  }
+}
+if (want.includes('electrical')) { // opt-in: the electrical layer (electrical/inventory.json, scene/electrical.js)
+  const EL = BASE.replace('index.html', 'electrical.html');
+  const ED = path.join(ROOT, 'electrical');
+  if (!process.env.EL_SKIP_STILLS) {
+    for (const [mode, file] of [['overview', 'overview.png'], ['plan', 'plan.png']]) {
+      const p = await open(mode, undefined, EL);
+      await p.screenshot({ path: path.join(ED, file), timeout: 0 });
+      await p.close();
+      console.log(`electrical/${file}`);
+    }
+  }
+  if (!process.env.EL_SKIP_TOUR) {
+    const EFPS = Number(process.env.EL_FPS || 24);
+    const dir = path.join(ROOT, 'frames', 'electrical');
+    const t0 = await frames('tour&ao=0', undefined, EFPS, dir, EL, 'jpg');
+    const input = ['-y', '-loglevel', 'error', '-framerate', String(EFPS), '-i', path.join(dir, 'f%05d.jpg')];
+    execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(ED, 'tour.mp4')]);
+    // GIF: 5 fps, 720 px wide, for the PR thread; the MP4 is the full-quality one
+    execFileSync(FFMPEG, [...input, '-vf', 'fps=5,scale=720:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];'
+      + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(ED, 'tour.gif')]);
+    console.log(`electrical/tour.mp4, electrical/tour.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   }
 }
 await browser.close();

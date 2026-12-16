@@ -1,0 +1,1448 @@
+{
+ "video": "HlfalkyseHk",
+ "model": "large-v3-turbo",
+ "duration": 107.4155,
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.91,
+   "end": 33.45,
+   "text": "Okay, and then finally, doesn't look like that has any other connection, that's just sort of the termination point, so going back down and around, so we've got this switch, and then just a slight mystery on here, I'm actually not sure where this connects to, if there's something that goes internal to the enclosure or not, because over here, I'm not seeing anything on the flip side, I'm just seeing this big",
+   "avg_logprob": -0.115,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 0.91,
+     "end": 1.41,
+     "word": " Okay,",
+     "p": 0.795
+    },
+    {
+     "start": 1.59,
+     "end": 1.63,
+     "word": " and",
+     "p": 0.989
+    },
+    {
+     "start": 1.63,
+     "end": 1.73,
+     "word": " then",
+     "p": 0.991
+    },
+    {
+     "start": 1.73,
+     "end": 2.29,
+     "word": " finally,",
+     "p": 0.988
+    },
+    {
+     "start": 2.65,
+     "end": 3.47,
+     "word": " doesn't",
+     "p": 0.836
+    },
+    {
+     "start": 3.47,
+     "end": 3.63,
+     "word": " look",
+     "p": 0.939
+    },
+    {
+     "start": 3.63,
+     "end": 3.97,
+     "word": " like",
+     "p": 0.998
+    },
+    {
+     "start": 3.97,
+     "end": 4.15,
+     "word": " that",
+     "p": 0.993
+    },
+    {
+     "start": 4.15,
+     "end": 4.55,
+     "word": " has",
+     "p": 0.897
+    },
+    {
+     "start": 4.55,
+     "end": 4.77,
+     "word": " any",
+     "p": 0.999
+    },
+    {
+     "start": 4.77,
+     "end": 5.37,
+     "word": " other",
+     "p": 0.997
+    },
+    {
+     "start": 5.37,
+     "end": 5.81,
+     "word": " connection,",
+     "p": 0.994
+    },
+    {
+     "start": 5.91,
+     "end": 6.27,
+     "word": " that's",
+     "p": 0.958
+    },
+    {
+     "start": 6.27,
+     "end": 6.39,
+     "word": " just",
+     "p": 0.995
+    },
+    {
+     "start": 6.39,
+     "end": 6.67,
+     "word": " sort",
+     "p": 0.99
+    },
+    {
+     "start": 6.67,
+     "end": 6.79,
+     "word": " of",
+     "p": 1.0
+    },
+    {
+     "start": 6.79,
+     "end": 6.93,
+     "word": " the",
+     "p": 0.993
+    },
+    {
+     "start": 6.93,
+     "end": 7.45,
+     "word": " termination",
+     "p": 0.999
+    },
+    {
+     "start": 7.45,
+     "end": 7.93,
+     "word": " point,",
+     "p": 0.999
+    },
+    {
+     "start": 8.9,
+     "end": 9.26,
+     "word": " so",
+     "p": 0.429
+    },
+    {
+     "start": 9.26,
+     "end": 9.52,
+     "word": " going",
+     "p": 0.976
+    },
+    {
+     "start": 9.52,
+     "end": 9.86,
+     "word": " back",
+     "p": 1.0
+    },
+    {
+     "start": 9.86,
+     "end": 10.56,
+     "word": " down",
+     "p": 0.938
+    },
+    {
+     "start": 10.56,
+     "end": 11.88,
+     "word": " and",
+     "p": 0.861
+    },
+    {
+     "start": 11.88,
+     "end": 12.32,
+     "word": " around,",
+     "p": 0.998
+    },
+    {
+     "start": 12.44,
+     "end": 12.58,
+     "word": " so",
+     "p": 0.986
+    },
+    {
+     "start": 12.58,
+     "end": 12.7,
+     "word": " we've",
+     "p": 0.982
+    },
+    {
+     "start": 12.7,
+     "end": 12.84,
+     "word": " got",
+     "p": 0.999
+    },
+    {
+     "start": 12.84,
+     "end": 13.22,
+     "word": " this",
+     "p": 1.0
+    },
+    {
+     "start": 13.22,
+     "end": 14.36,
+     "word": " switch,",
+     "p": 0.996
+    },
+    {
+     "start": 14.91,
+     "end": 15.49,
+     "word": " and",
+     "p": 0.997
+    },
+    {
+     "start": 15.49,
+     "end": 15.65,
+     "word": " then",
+     "p": 0.998
+    },
+    {
+     "start": 15.65,
+     "end": 15.93,
+     "word": " just",
+     "p": 0.987
+    },
+    {
+     "start": 15.93,
+     "end": 16.07,
+     "word": " a",
+     "p": 1.0
+    },
+    {
+     "start": 16.07,
+     "end": 16.29,
+     "word": " slight",
+     "p": 0.999
+    },
+    {
+     "start": 16.29,
+     "end": 16.77,
+     "word": " mystery",
+     "p": 0.999
+    },
+    {
+     "start": 16.77,
+     "end": 17.11,
+     "word": " on",
+     "p": 0.99
+    },
+    {
+     "start": 17.11,
+     "end": 17.43,
+     "word": " here,",
+     "p": 1.0
+    },
+    {
+     "start": 17.55,
+     "end": 17.71,
+     "word": " I'm",
+     "p": 0.999
+    },
+    {
+     "start": 17.71,
+     "end": 17.89,
+     "word": " actually",
+     "p": 1.0
+    },
+    {
+     "start": 17.89,
+     "end": 18.05,
+     "word": " not",
+     "p": 1.0
+    },
+    {
+     "start": 18.05,
+     "end": 18.23,
+     "word": " sure",
+     "p": 1.0
+    },
+    {
+     "start": 18.23,
+     "end": 18.37,
+     "word": " where",
+     "p": 1.0
+    },
+    {
+     "start": 18.37,
+     "end": 18.55,
+     "word": " this",
+     "p": 1.0
+    },
+    {
+     "start": 18.55,
+     "end": 18.83,
+     "word": " connects",
+     "p": 1.0
+    },
+    {
+     "start": 18.83,
+     "end": 19.11,
+     "word": " to,",
+     "p": 0.999
+    },
+    {
+     "start": 20.74,
+     "end": 21.08,
+     "word": " if",
+     "p": 0.948
+    },
+    {
+     "start": 21.08,
+     "end": 21.28,
+     "word": " there's",
+     "p": 0.998
+    },
+    {
+     "start": 21.28,
+     "end": 21.5,
+     "word": " something",
+     "p": 0.999
+    },
+    {
+     "start": 21.5,
+     "end": 21.66,
+     "word": " that",
+     "p": 1.0
+    },
+    {
+     "start": 21.66,
+     "end": 21.86,
+     "word": " goes",
+     "p": 0.999
+    },
+    {
+     "start": 21.86,
+     "end": 22.38,
+     "word": " internal",
+     "p": 0.996
+    },
+    {
+     "start": 22.38,
+     "end": 22.82,
+     "word": " to",
+     "p": 0.992
+    },
+    {
+     "start": 22.82,
+     "end": 23.1,
+     "word": " the",
+     "p": 1.0
+    },
+    {
+     "start": 23.1,
+     "end": 23.7,
+     "word": " enclosure",
+     "p": 0.995
+    },
+    {
+     "start": 23.7,
+     "end": 24.12,
+     "word": " or",
+     "p": 0.991
+    },
+    {
+     "start": 24.12,
+     "end": 24.42,
+     "word": " not,",
+     "p": 1.0
+    },
+    {
+     "start": 24.96,
+     "end": 25.28,
+     "word": " because",
+     "p": 0.95
+    },
+    {
+     "start": 25.28,
+     "end": 25.78,
+     "word": " over",
+     "p": 0.999
+    },
+    {
+     "start": 25.78,
+     "end": 26.2,
+     "word": " here,",
+     "p": 1.0
+    },
+    {
+     "start": 26.2,
+     "end": 26.58,
+     "word": " I'm",
+     "p": 1.0
+    },
+    {
+     "start": 26.58,
+     "end": 26.7,
+     "word": " not",
+     "p": 1.0
+    },
+    {
+     "start": 26.7,
+     "end": 26.96,
+     "word": " seeing",
+     "p": 0.999
+    },
+    {
+     "start": 26.96,
+     "end": 27.4,
+     "word": " anything",
+     "p": 1.0
+    },
+    {
+     "start": 27.4,
+     "end": 28.72,
+     "word": " on",
+     "p": 0.996
+    },
+    {
+     "start": 28.88,
+     "end": 29.02,
+     "word": " the",
+     "p": 1.0
+    },
+    {
+     "start": 29.02,
+     "end": 29.28,
+     "word": " flip",
+     "p": 1.0
+    },
+    {
+     "start": 29.28,
+     "end": 29.66,
+     "word": " side,",
+     "p": 0.984
+    },
+    {
+     "start": 31.55,
+     "end": 31.97,
+     "word": " I'm",
+     "p": 0.992
+    },
+    {
+     "start": 31.97,
+     "end": 32.27,
+     "word": " just",
+     "p": 1.0
+    },
+    {
+     "start": 32.27,
+     "end": 32.69,
+     "word": " seeing",
+     "p": 1.0
+    },
+    {
+     "start": 32.69,
+     "end": 33.03,
+     "word": " this",
+     "p": 1.0
+    },
+    {
+     "start": 33.03,
+     "end": 33.45,
+     "word": " big",
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 33.45,
+   "end": 65.48,
+   "text": "right in here, oh, oh yeah, so that goes up into it, which gets me wondering if that connects down here, except somehow that switch only controls that one, and not everything else along here, at least that would be bad, if it did, and I could check that, but I'm pretty sure that's not the case, um, so again, that goes up,",
+   "avg_logprob": -0.219,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 33.45,
+     "end": 34.17,
+     "word": " right",
+     "p": 0.038
+    },
+    {
+     "start": 34.17,
+     "end": 34.35,
+     "word": " in",
+     "p": 0.524
+    },
+    {
+     "start": 34.35,
+     "end": 34.63,
+     "word": " here,",
+     "p": 0.996
+    },
+    {
+     "start": 34.83,
+     "end": 34.93,
+     "word": " oh,",
+     "p": 0.937
+    },
+    {
+     "start": 35.13,
+     "end": 35.47,
+     "word": " oh",
+     "p": 0.84
+    },
+    {
+     "start": 35.47,
+     "end": 35.57,
+     "word": " yeah,",
+     "p": 0.849
+    },
+    {
+     "start": 35.81,
+     "end": 35.87,
+     "word": " so",
+     "p": 0.984
+    },
+    {
+     "start": 35.87,
+     "end": 36.05,
+     "word": " that",
+     "p": 0.992
+    },
+    {
+     "start": 36.05,
+     "end": 36.31,
+     "word": " goes",
+     "p": 0.993
+    },
+    {
+     "start": 36.31,
+     "end": 36.71,
+     "word": " up",
+     "p": 0.991
+    },
+    {
+     "start": 36.71,
+     "end": 37.99,
+     "word": " into",
+     "p": 0.478
+    },
+    {
+     "start": 38.05,
+     "end": 38.41,
+     "word": " it,",
+     "p": 0.646
+    },
+    {
+     "start": 38.55,
+     "end": 38.95,
+     "word": " which",
+     "p": 0.991
+    },
+    {
+     "start": 38.95,
+     "end": 39.11,
+     "word": " gets",
+     "p": 0.995
+    },
+    {
+     "start": 39.11,
+     "end": 39.25,
+     "word": " me",
+     "p": 0.996
+    },
+    {
+     "start": 39.25,
+     "end": 39.51,
+     "word": " wondering",
+     "p": 0.997
+    },
+    {
+     "start": 39.51,
+     "end": 39.75,
+     "word": " if",
+     "p": 0.997
+    },
+    {
+     "start": 39.75,
+     "end": 40.73,
+     "word": " that",
+     "p": 0.991
+    },
+    {
+     "start": 40.73,
+     "end": 41.21,
+     "word": " connects",
+     "p": 0.998
+    },
+    {
+     "start": 41.21,
+     "end": 41.49,
+     "word": " down",
+     "p": 0.999
+    },
+    {
+     "start": 41.49,
+     "end": 42.59,
+     "word": " here,",
+     "p": 0.996
+    },
+    {
+     "start": 43.09,
+     "end": 43.51,
+     "word": " except",
+     "p": 0.996
+    },
+    {
+     "start": 43.51,
+     "end": 45.11,
+     "word": " somehow",
+     "p": 0.899
+    },
+    {
+     "start": 45.43,
+     "end": 45.97,
+     "word": " that",
+     "p": 0.972
+    },
+    {
+     "start": 45.97,
+     "end": 46.39,
+     "word": " switch",
+     "p": 0.989
+    },
+    {
+     "start": 46.39,
+     "end": 47.03,
+     "word": " only",
+     "p": 0.999
+    },
+    {
+     "start": 47.03,
+     "end": 47.63,
+     "word": " controls",
+     "p": 1.0
+    },
+    {
+     "start": 47.63,
+     "end": 48.15,
+     "word": " that",
+     "p": 0.998
+    },
+    {
+     "start": 48.15,
+     "end": 48.53,
+     "word": " one,",
+     "p": 0.999
+    },
+    {
+     "start": 48.81,
+     "end": 49.93,
+     "word": " and",
+     "p": 1.0
+    },
+    {
+     "start": 50.76,
+     "end": 51.12,
+     "word": " not",
+     "p": 1.0
+    },
+    {
+     "start": 51.12,
+     "end": 52.7,
+     "word": " everything",
+     "p": 0.997
+    },
+    {
+     "start": 53.06,
+     "end": 53.46,
+     "word": " else",
+     "p": 1.0
+    },
+    {
+     "start": 53.46,
+     "end": 53.88,
+     "word": " along",
+     "p": 0.999
+    },
+    {
+     "start": 53.88,
+     "end": 54.36,
+     "word": " here,",
+     "p": 1.0
+    },
+    {
+     "start": 54.44,
+     "end": 54.58,
+     "word": " at",
+     "p": 0.999
+    },
+    {
+     "start": 54.58,
+     "end": 54.76,
+     "word": " least",
+     "p": 1.0
+    },
+    {
+     "start": 54.76,
+     "end": 55.04,
+     "word": " that",
+     "p": 0.92
+    },
+    {
+     "start": 55.04,
+     "end": 55.16,
+     "word": " would",
+     "p": 0.999
+    },
+    {
+     "start": 55.16,
+     "end": 55.3,
+     "word": " be",
+     "p": 0.999
+    },
+    {
+     "start": 55.3,
+     "end": 55.66,
+     "word": " bad,",
+     "p": 0.999
+    },
+    {
+     "start": 55.88,
+     "end": 56.24,
+     "word": " if",
+     "p": 0.979
+    },
+    {
+     "start": 56.24,
+     "end": 57.26,
+     "word": " it",
+     "p": 0.987
+    },
+    {
+     "start": 57.29,
+     "end": 57.51,
+     "word": " did,",
+     "p": 0.999
+    },
+    {
+     "start": 57.75,
+     "end": 57.81,
+     "word": " and",
+     "p": 0.985
+    },
+    {
+     "start": 57.81,
+     "end": 57.93,
+     "word": " I",
+     "p": 0.991
+    },
+    {
+     "start": 57.93,
+     "end": 58.07,
+     "word": " could",
+     "p": 0.97
+    },
+    {
+     "start": 58.07,
+     "end": 58.49,
+     "word": " check",
+     "p": 0.999
+    },
+    {
+     "start": 58.49,
+     "end": 58.83,
+     "word": " that,",
+     "p": 0.999
+    },
+    {
+     "start": 59.11,
+     "end": 59.19,
+     "word": " but",
+     "p": 0.996
+    },
+    {
+     "start": 59.19,
+     "end": 59.53,
+     "word": " I'm",
+     "p": 0.996
+    },
+    {
+     "start": 59.53,
+     "end": 59.75,
+     "word": " pretty",
+     "p": 0.998
+    },
+    {
+     "start": 59.75,
+     "end": 60.03,
+     "word": " sure",
+     "p": 0.999
+    },
+    {
+     "start": 60.03,
+     "end": 61.25,
+     "word": " that's",
+     "p": 0.991
+    },
+    {
+     "start": 61.25,
+     "end": 61.39,
+     "word": " not",
+     "p": 1.0
+    },
+    {
+     "start": 61.39,
+     "end": 61.55,
+     "word": " the",
+     "p": 1.0
+    },
+    {
+     "start": 61.55,
+     "end": 61.97,
+     "word": " case,",
+     "p": 1.0
+    },
+    {
+     "start": 63.44,
+     "end": 63.68,
+     "word": " um,",
+     "p": 0.23
+    },
+    {
+     "start": 64.28,
+     "end": 64.46,
+     "word": " so",
+     "p": 0.784
+    },
+    {
+     "start": 64.46,
+     "end": 64.62,
+     "word": " again,",
+     "p": 0.514
+    },
+    {
+     "start": 64.64,
+     "end": 64.88,
+     "word": " that",
+     "p": 0.998
+    },
+    {
+     "start": 64.88,
+     "end": 65.14,
+     "word": " goes",
+     "p": 0.999
+    },
+    {
+     "start": 65.14,
+     "end": 65.48,
+     "word": " up,",
+     "p": 0.991
+    }
+   ]
+  },
+  {
+   "start": 66.42,
+   "end": 100.96,
+   "text": "and then, if I'm not mistaken, this one just goes all the way around and terminates here, which means, yeah, that's the question, where does that come from, and then, same thing, okay, this goes up there, this goes up into the ceiling, and that's right, yeah, this one goes up into the ceiling, okay, I think with that, we should have enough to kind of figure things out, yeah, I'm really curious about",
+   "avg_logprob": -0.087,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 66.42,
+     "end": 66.88,
+     "word": " and",
+     "p": 0.219
+    },
+    {
+     "start": 66.88,
+     "end": 67.18,
+     "word": " then,",
+     "p": 0.929
+    },
+    {
+     "start": 67.52,
+     "end": 67.98,
+     "word": " if",
+     "p": 0.904
+    },
+    {
+     "start": 67.98,
+     "end": 68.02,
+     "word": " I'm",
+     "p": 0.952
+    },
+    {
+     "start": 68.02,
+     "end": 68.12,
+     "word": " not",
+     "p": 0.998
+    },
+    {
+     "start": 68.12,
+     "end": 68.5,
+     "word": " mistaken,",
+     "p": 0.997
+    },
+    {
+     "start": 68.7,
+     "end": 68.76,
+     "word": " this",
+     "p": 0.991
+    },
+    {
+     "start": 68.76,
+     "end": 68.88,
+     "word": " one",
+     "p": 0.992
+    },
+    {
+     "start": 68.88,
+     "end": 69.04,
+     "word": " just",
+     "p": 0.962
+    },
+    {
+     "start": 69.04,
+     "end": 69.26,
+     "word": " goes",
+     "p": 0.998
+    },
+    {
+     "start": 69.26,
+     "end": 69.64,
+     "word": " all",
+     "p": 0.996
+    },
+    {
+     "start": 69.64,
+     "end": 69.86,
+     "word": " the",
+     "p": 0.998
+    },
+    {
+     "start": 69.86,
+     "end": 70.0,
+     "word": " way",
+     "p": 1.0
+    },
+    {
+     "start": 70.0,
+     "end": 70.3,
+     "word": " around",
+     "p": 0.998
+    },
+    {
+     "start": 70.3,
+     "end": 70.5,
+     "word": " and",
+     "p": 0.969
+    },
+    {
+     "start": 70.5,
+     "end": 71.02,
+     "word": " terminates",
+     "p": 0.992
+    },
+    {
+     "start": 71.02,
+     "end": 71.52,
+     "word": " here,",
+     "p": 0.997
+    },
+    {
+     "start": 71.84,
+     "end": 73.76,
+     "word": " which",
+     "p": 0.991
+    },
+    {
+     "start": 73.76,
+     "end": 74.36,
+     "word": " means,",
+     "p": 0.997
+    },
+    {
+     "start": 77.7,
+     "end": 78.06,
+     "word": " yeah,",
+     "p": 0.407
+    },
+    {
+     "start": 78.06,
+     "end": 78.6,
+     "word": " that's",
+     "p": 0.795
+    },
+    {
+     "start": 78.6,
+     "end": 78.68,
+     "word": " the",
+     "p": 0.987
+    },
+    {
+     "start": 78.68,
+     "end": 78.88,
+     "word": " question,",
+     "p": 0.998
+    },
+    {
+     "start": 78.96,
+     "end": 79.08,
+     "word": " where",
+     "p": 0.963
+    },
+    {
+     "start": 79.08,
+     "end": 79.24,
+     "word": " does",
+     "p": 0.99
+    },
+    {
+     "start": 79.24,
+     "end": 79.54,
+     "word": " that",
+     "p": 0.997
+    },
+    {
+     "start": 79.54,
+     "end": 80.34,
+     "word": " come",
+     "p": 0.973
+    },
+    {
+     "start": 80.34,
+     "end": 80.64,
+     "word": " from,",
+     "p": 0.998
+    },
+    {
+     "start": 80.86,
+     "end": 81.6,
+     "word": " and",
+     "p": 0.995
+    },
+    {
+     "start": 81.6,
+     "end": 81.82,
+     "word": " then,",
+     "p": 0.998
+    },
+    {
+     "start": 82.34,
+     "end": 83.14,
+     "word": " same",
+     "p": 0.54
+    },
+    {
+     "start": 83.14,
+     "end": 83.46,
+     "word": " thing,",
+     "p": 1.0
+    },
+    {
+     "start": 83.74,
+     "end": 83.82,
+     "word": " okay,",
+     "p": 0.974
+    },
+    {
+     "start": 83.86,
+     "end": 84.1,
+     "word": " this",
+     "p": 0.999
+    },
+    {
+     "start": 84.1,
+     "end": 84.34,
+     "word": " goes",
+     "p": 0.999
+    },
+    {
+     "start": 84.34,
+     "end": 84.8,
+     "word": " up",
+     "p": 1.0
+    },
+    {
+     "start": 84.8,
+     "end": 85.88,
+     "word": " there,",
+     "p": 0.936
+    },
+    {
+     "start": 85.9,
+     "end": 86.4,
+     "word": " this",
+     "p": 0.85
+    },
+    {
+     "start": 86.4,
+     "end": 86.66,
+     "word": " goes",
+     "p": 1.0
+    },
+    {
+     "start": 86.66,
+     "end": 87.02,
+     "word": " up",
+     "p": 0.998
+    },
+    {
+     "start": 87.02,
+     "end": 87.36,
+     "word": " into",
+     "p": 0.909
+    },
+    {
+     "start": 87.36,
+     "end": 87.62,
+     "word": " the",
+     "p": 0.999
+    },
+    {
+     "start": 88.74,
+     "end": 89.7,
+     "word": " ceiling,",
+     "p": 0.998
+    },
+    {
+     "start": 90.63,
+     "end": 91.03,
+     "word": " and",
+     "p": 0.995
+    },
+    {
+     "start": 91.03,
+     "end": 91.19,
+     "word": " that's",
+     "p": 0.997
+    },
+    {
+     "start": 91.19,
+     "end": 91.29,
+     "word": " right,",
+     "p": 0.997
+    },
+    {
+     "start": 91.41,
+     "end": 91.49,
+     "word": " yeah,",
+     "p": 0.983
+    },
+    {
+     "start": 91.57,
+     "end": 91.69,
+     "word": " this",
+     "p": 0.997
+    },
+    {
+     "start": 91.69,
+     "end": 91.95,
+     "word": " one",
+     "p": 0.997
+    },
+    {
+     "start": 91.95,
+     "end": 92.45,
+     "word": " goes",
+     "p": 0.994
+    },
+    {
+     "start": 92.45,
+     "end": 92.79,
+     "word": " up",
+     "p": 0.999
+    },
+    {
+     "start": 92.79,
+     "end": 93.67,
+     "word": " into",
+     "p": 0.938
+    },
+    {
+     "start": 94.34,
+     "end": 94.5,
+     "word": " the",
+     "p": 0.999
+    },
+    {
+     "start": 94.5,
+     "end": 94.82,
+     "word": " ceiling,",
+     "p": 1.0
+    },
+    {
+     "start": 96.56,
+     "end": 96.8,
+     "word": " okay,",
+     "p": 0.994
+    },
+    {
+     "start": 96.82,
+     "end": 96.94,
+     "word": " I",
+     "p": 0.999
+    },
+    {
+     "start": 96.94,
+     "end": 97.06,
+     "word": " think",
+     "p": 1.0
+    },
+    {
+     "start": 97.06,
+     "end": 97.22,
+     "word": " with",
+     "p": 0.984
+    },
+    {
+     "start": 97.22,
+     "end": 97.4,
+     "word": " that,",
+     "p": 1.0
+    },
+    {
+     "start": 97.42,
+     "end": 97.58,
+     "word": " we",
+     "p": 0.998
+    },
+    {
+     "start": 97.58,
+     "end": 97.7,
+     "word": " should",
+     "p": 1.0
+    },
+    {
+     "start": 97.7,
+     "end": 97.82,
+     "word": " have",
+     "p": 0.999
+    },
+    {
+     "start": 97.82,
+     "end": 98.0,
+     "word": " enough",
+     "p": 1.0
+    },
+    {
+     "start": 98.0,
+     "end": 98.24,
+     "word": " to",
+     "p": 0.999
+    },
+    {
+     "start": 98.24,
+     "end": 98.82,
+     "word": " kind",
+     "p": 0.915
+    },
+    {
+     "start": 98.82,
+     "end": 98.9,
+     "word": " of",
+     "p": 1.0
+    },
+    {
+     "start": 98.9,
+     "end": 99.06,
+     "word": " figure",
+     "p": 0.999
+    },
+    {
+     "start": 99.06,
+     "end": 99.28,
+     "word": " things",
+     "p": 1.0
+    },
+    {
+     "start": 99.28,
+     "end": 99.46,
+     "word": " out,",
+     "p": 1.0
+    },
+    {
+     "start": 99.52,
+     "end": 100.1,
+     "word": " yeah,",
+     "p": 0.798
+    },
+    {
+     "start": 100.18,
+     "end": 100.24,
+     "word": " I'm",
+     "p": 0.999
+    },
+    {
+     "start": 100.24,
+     "end": 100.42,
+     "word": " really",
+     "p": 1.0
+    },
+    {
+     "start": 100.42,
+     "end": 100.74,
+     "word": " curious",
+     "p": 1.0
+    },
+    {
+     "start": 100.74,
+     "end": 100.96,
+     "word": " about",
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 101.1,
+   "end": 104.94,
+   "text": "what's going on with this particular one,",
+   "avg_logprob": -0.354,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 101.1,
+     "end": 101.96,
+     "word": " what's",
+     "p": 0.767
+    },
+    {
+     "start": 101.96,
+     "end": 102.14,
+     "word": " going",
+     "p": 0.998
+    },
+    {
+     "start": 102.14,
+     "end": 102.32,
+     "word": " on",
+     "p": 0.99
+    },
+    {
+     "start": 102.32,
+     "end": 102.56,
+     "word": " with",
+     "p": 0.985
+    },
+    {
+     "start": 102.56,
+     "end": 102.98,
+     "word": " this",
+     "p": 0.992
+    },
+    {
+     "start": 102.98,
+     "end": 103.68,
+     "word": " particular",
+     "p": 0.969
+    },
+    {
+     "start": 103.68,
+     "end": 104.94,
+     "word": " one,",
+     "p": 0.946
+    }
+   ]
+  },
+  {
+   "start": 104.94,
+   "end": 105.34,
+   "text": "what's going on with this particular one,",
+   "avg_logprob": -0.354,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 104.94,
+     "end": 105.34,
+     "word": " what's",
+     "p": 0.305
+    },
+    {
+     "start": 105.34,
+     "end": 105.34,
+     "word": " going",
+     "p": 0.374
+    },
+    {
+     "start": 105.34,
+     "end": 105.34,
+     "word": " on",
+     "p": 0.991
+    },
+    {
+     "start": 105.34,
+     "end": 105.34,
+     "word": " with",
+     "p": 0.451
+    },
+    {
+     "start": 105.34,
+     "end": 105.34,
+     "word": " this",
+     "p": 0.972
+    },
+    {
+     "start": 105.34,
+     "end": 105.34,
+     "word": " particular",
+     "p": 0.547
+    },
+    {
+     "start": 105.34,
+     "end": 105.34,
+     "word": " one,",
+     "p": 0.924
+    }
+   ]
+  },
+  {
+   "start": 105.94,
+   "end": 106.84,
+   "text": "what's going on with this particular one?",
+   "avg_logprob": -0.354,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 105.94,
+     "end": 106.44,
+     "word": " what's",
+     "p": 0.437
+    },
+    {
+     "start": 106.44,
+     "end": 106.84,
+     "word": " going",
+     "p": 0.87
+    },
+    {
+     "start": 106.84,
+     "end": 106.84,
+     "word": " on",
+     "p": 0.996
+    },
+    {
+     "start": 106.84,
+     "end": 106.84,
+     "word": " with",
+     "p": 0.673
+    },
+    {
+     "start": 106.84,
+     "end": 106.84,
+     "word": " this",
+     "p": 0.952
+    },
+    {
+     "start": 106.84,
+     "end": 106.84,
+     "word": " particular",
+     "p": 0.472
+    },
+    {
+     "start": 106.84,
+     "end": 106.84,
+     "word": " one?",
+     "p": 0.926
+    }
+   ]
+  }
+ ]
+}
