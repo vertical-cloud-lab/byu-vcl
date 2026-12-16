@@ -158,25 +158,31 @@ I('rA1', 'Receptacle A1 (in-use cover), inner page-bottom face by the strip door
   label='5-20R chain A1-B4', links='Fed from above by the EMT drop V1 (run-v1); floor EMT on to A2 (run-a1-a2).')
 I('rA2', 'Receptacle A2, NEMA 5-20R, inner page-bottom face under the desk', 'receptacle', 'r120',
   (2.75, 3.12, 0.45), ['UXc-02', 'Hlfa-21'], n='-y', size=(0.12, 0.16, 0.07), status='readable',
+  labels='No printed marking legible on the device or its cover; NEMA 5-20R configuration (T-shaped neutral slot), so 20 A 125 V',
   links='From A1 (run-a1-a2); EMT on to A3 (run-a2-a3). A black plug in its upper outlet.')
 I('rA3', 'Receptacle A3, NEMA 5-20R, inner page-bottom face under the prep table', 'receptacle', 'r120',
   (1.95, 3.12, 0.45), ['UXc-30', 'Hlfa-24'], n='-y', size=(0.12, 0.16, 0.07), status='readable',
+  labels='No printed marking legible on the device or its cover; NEMA 5-20R configuration (T-shaped neutral slot), so 20 A 125 V',
   links='From A2; floor EMT on around the corner to B4 (run-a3-b4).')
 I('rB4', 'Receptacle B4, NEMA 5-20R, page-left wall inside', 'receptacle', 'r120', (0.02, 1.88, 0.32),
   ['UXc-33', 'Hlfa-26', 'BdAq-16'], n='+x', size=(0.12, 0.16, 0.07), status='readable',
+  labels='No printed marking legible (an embossed mark on the cover corner is not); NEMA 5-20R configuration (T-shaped neutral slot), so 20 A 125 V',
   links='End of the A1-A2-A3-B4 chain. Sterling (HlfalkyseHk 1:07): "this one just goes all the way around and '
         'terminates here"; (UXc_xKFjJfM 1:49) "it\'s all on the same breaker then".')
 I('rB3', 'Receptacle B3, old ivory NEMA 5-15R, flush in the page-left wall', 'receptacle', 'other',
   (0.0, 2.20, 0.42), ['UXc-34', 'Hlfa-28', 'BdAq-15'], n='+x', size=(0.08, 0.13, 0.02), status='readable',
+  labels='No printed marking legible; NEMA 5-15R configuration (two parallel slots and a ground hole), so 15 A 125 V',
   links='In the block wall, so fed from inside the wall; not traced.',
   notes='Sterling (UXc_xKFjJfM 2:00): "it seems to be just wall power, like maybe what was originally there".')
 I('rC1', 'Receptacle C1, flush in the page-top wall (in-use cover)', 'receptacle', 'other', (0.50, 0.0, 0.45),
   ['UXc-10', 'BdAq-13'], n='+y', size=(0.08, 0.13, 0.03), status='estimate', links='In the wall; not traced.')
 I('rC2', 'Receptacle C2, NEMA 5-20R (Intermatic in-use cover), page-top wall', 'receptacle', 'r120',
   (0.75, 0.02, 0.32), ['UXc-11', 'Hlfa-14', 'BdAq-14'], n='+y', size=(0.12, 0.16, 0.07), status='readable',
+  labels='INTERMATIC (the in-use cover, on its side and molded on the inner plate); NEMA 5-20R configuration (T-shaped neutral slot), so 20 A 125 V',
   links='Floor EMT to C3 (run-c2-c3), then up to the enclosure ceiling (run-c3-up). Both outlets empty.')
 I('rC4', 'Receptacle C4, NEMA 5-15R, flush in the page-top wall by the heat exchanger', 'receptacle', 'other',
   (1.81, 0.0, 0.48), ['BdAq-04', 'UXc-39', 'Hlfa-34'], n='+y', size=(0.08, 0.13, 0.03), status='readable',
+  labels='No printed marking legible; NEMA 5-15R configuration (two parallel slots and a ground hole), so 15 A 125 V',
   links='Only the AirGradient monitor\'s USB charger is plugged into it (cord-airgradient).',
   notes='The only US 120 V receptacle next to the heat exchanger. Sterling (BdAqLFg46QE 0:08): "that\'s just going to '
         'be air gradient".')
@@ -215,6 +221,7 @@ I('strip-out', 'Surge strip, 12 outlets + USB-A/C, outer page-bottom face by the
   links='Next to sw-out; its own cord runs down (the landmark list\'s "black power supply on the conduit").')
 I('r-high', 'Receptacle, NEMA 5-20R, high on the page-top wall above the enclosure roof', 'receptacle', 'other',
   (3.50, 0.0, 3.85), ['MBqK-26', 'UZ6D-33'], n='+y', size=(0.12, 0.12, 0.06), status='readable',
+  labels='No printed marking legible; NEMA 5-20R configuration (T-shaped neutral slot), so 20 A 125 V, on the raised cover of a 4 in square box',
   links='On an EMT run along the page-top wall (run-high); an MC cable leaves it and loops down (run-high-mc).',
   notes='Sterling (MBqK8GPwsic): "was already there". Position along the wall uncertain (+-1 m).')
 I('jb-roof-1', 'Junction box on the roof behind r-top', 'junction_box', 'r120', (3.20, 2.85, 3.22),
@@ -248,7 +255,10 @@ I('box-dark', 'Small dark box on the page-top wall with a cord dropping to it', 
 # ------------------------------------------------------------------ sink counter (page-right wall, x = 7.86)
 I('gfci', 'GFCI receptacle, Leviton 20 A (5-20R), sink counter', 'gfci', 'counter', (7.86, 0.45, 1.05),
   ['tiKV-11', 'UXc-17', 'BdAq-22'], n='-x', size=(0.12, 0.16, 0.06), callout=True, side='R', label='Counter GFCI 5-20R',
-  status='readable', links='Fed by the EMT down the page-top/page-right corner (run-counter); protects the '
+  status='readable', labels='LEVITON; RESET / TEST; TEST MONTHLY / TEST MENSUEL; FOLLOW INSTRUCTIONS / SUIVEZ '
+  'INSTRUCTIONS; NEMA 5-20R configuration (T-shaped neutral slots), so 20 A 125 V; indicator lit green. Raised '
+  '4 in square cover, its stamped rating partly legible (like "5.5 CU IN")',
+  links='Fed by the EMT down the page-top/page-right corner (run-counter); protects the '
   'receptacle r-counter2 downstream (Sterling, tiKVW2-SjcM 0:39: "at least one of them has the ground fault").')
 I('r-counter2', 'Receptacle, NEMA 5-20R (not GFCI), sink counter', 'receptacle', 'counter', (7.86, 1.42, 1.05),
   ['tiKV-14', 'UXc-18'], n='-x', size=(0.12, 0.16, 0.06), status='estimate',

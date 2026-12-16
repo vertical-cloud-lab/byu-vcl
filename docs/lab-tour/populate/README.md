@@ -180,7 +180,7 @@ is now.*
   3 December it reached 1.35 m out from the wall and almost to the entrance wall, inside the sweep.
 - **Between the enclosure and door 154-2 there is 0.85 m of block wall** (open question 4): t0209_B, registered to
   door 154-2's frame and jambs (2.9 px), puts the enclosure's face at x 5.15–5.20 m, so the enclosure is 17 ft long,
-  not 14. The three disconnect switches hang above two small bins there (t0217, t0229, t0233).
+  not 14. The three disconnect switches hang above two small bins there (t0217, t0229, t0233). *(Update, 16 December: more likely 0.5 m, with the face at x ≈ 5.48 m. The t0209_B pose fits phone B's frame 2075, not the 2083 that take2/frames.csv lists, and on that frame the corner is at 5.48 m; see [`../electrical/corner.jpg`](../electrical/corner.jpg).)*
 
 ## Camera poses from the walk
 

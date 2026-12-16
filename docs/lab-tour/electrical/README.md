@@ -62,6 +62,7 @@ feed the sink's 30 A twist-lock. Neither can be settled from these videos.
 | [`plan.png`](plan.png) | The same from above |
 | [`tour.mp4`](tour.mp4), [`tour.gif`](tour.gif) | Fly-through (102 s, 1920 × 1080, 12 fps; GIF 720 px at 5 fps): 15 stops, at each disconnect, the transformer and the receptacles, each with the real frame inset and a caption |
 | [`compare.jpg`](compare.jpg) ← [`compare.py`](compare.py) | Frames beside the model rendered from the same solved pose: two frames of the shorts, and two of the 30 November walk as a check |
+| [`corner.jpg`](corner.jpg) ← [`corner.py`](corner.py) | The enclosure's corner with the page-top wall in three posed frames (two of the walk, one short), with the model's face and x = 5.48 m projected onto each: see [Camera poses](#camera-poses) |
 | [`evidence/`](evidence/README.md) ← [`evidence.py`](evidence.py) | 32 frames (720 × 1280) and 6 full-resolution label crops that back the key rows, after a privacy check |
 | [`review/`](review) | One file per short: every item the frame review found (223 in all), with frames, transcript times, labels as read, location, links, and privacy flags |
 | [`transcript/`](transcript) | Whisper transcripts with word times (`.json`) and as text (`.txt`) |
@@ -103,7 +104,7 @@ what they plug into). The columns:
 | `circuit` | What it carries, the layer's color: `feeder480` (480 V from 1LH-2,4,6), `atomizer400` (400Y/231 V), `r120` (120 V receptacles), `counter` (the GFCI-protected counter), `tl208` (the twist-lock), `lighting`, `other` (not traced) |
 | `x_m`, `y_m`, `elev_m` | Position in plan meters: x from the Facilities plan's page-left wall, y down from its page-top wall, height of the center above the floor. Runs give their midpoint |
 | `labels` | Every marking as read: ratings, catalog numbers, handwriting, "not readable" where there is a label that can't be read |
-| `status` | `readable` (30 rows): the row's type and rating were read off the frame. `estimate` (68): type or rating inferred (a 5-20R known by its T slot but with no rating legible, a conduit's route over the roof) |
+| `status` | `readable` (30 rows): its key marking or rating was read off a frame. For a receptacle the NEMA configuration counts, since the slot shapes fix the rating (a T-shaped neutral slot is a 5-20R, 20 A 125 V). `estimate` (68): inferred, such as a receptacle whose face isn't seen or a conduit's route over the roof |
 | `position` | `estimate` for every row: placed by eye from the frames, typically within 0.3 m, a run's hidden stretches inferred. See [Camera poses](#camera-poses) |
 | `frames` | Up to five frames that show it |
 | `transcript` | Up to four of Sterling's remarks about it, with times |
@@ -168,10 +169,22 @@ furniture, and every row says `estimate`. The posed frames did fix one number: t
 alone, the enclosure's corner with the page-top wall projects to **x = 5.48 m**, about 0.5 m of block wall from door
 154-2's frame, while the model, after [`../populate/`](../populate/README.md#camera-poses-from-the-walk), has the face at
 5.20 m (0.85 m). Counting blocks in `tiKVW2-SjcM_t092633` (16 in blocks, 8 in courses, scaled by the door frame)
-gives 0.55–0.6 m, and the walk's own posed frame `t0229_B` sees the corner about 90 px from where the model draws
-it. The walk's figure came from `t0209_B`, which faces that wall square-on from 5.3 m out in the room, so one of the
-two measurements is off. A tape measure from the corner to door 154-2's frame settles it. Until then the electrical layer stays on the model's face: the disconnects and the strip-door
-light switches are drawn on the face at x = 5.20 m, at their distances from the page-top wall.
+gives 0.55–0.6 m. **The walk's own poses agree** ([`corner.jpg`](corner.jpg) ← [`corner.py`](corner.py)): in
+`t0229_B`, posed by the walk's structure from motion, the disconnects on the face reach x = 5.48 m, where the model
+has open block wall. The walk's 0.85 m came from `t0209_B`, whose pose was solved from door 154-2's leaf. That pose
+fits phone B's video frame 2075, nine frames (0.3 s) before the frame 2083 that
+[`../take2/frames.csv`](../take2/frames.csv) now lists for `t0209`, so its landmarks were presumably picked on an
+earlier extraction. On frame 2075 the same pose puts the corner at 5.48 m too: the galvanized face mirrors the trash
+can that stands in the corner, the mirror line is where face meets block, and it is on the 5.48 m line, while the
+model's 5.20 m falls on the face itself.
+
+![Where the enclosure meets the page-top wall, in three posed frames](corner.jpg)
+
+So the enclosure's face is most likely at x ≈ 5.48 m, and the enclosure about 5.5 m (18 ft) long if its far end is
+at the page-left wall. A tape measure from the corner to door 154-2's frame would confirm it before the model's
+enclosure ([`../scene/lab.js`](../scene/lab.js), which every render shares) is lengthened. Until then the electrical
+layer stays on the model's face: the disconnects and the strip-door light switches are drawn on the face at
+x = 5.20 m, at their distances from the page-top wall.
 
 ## Not done, and why
 
@@ -199,5 +212,6 @@ python electrical/register.py                              # poses.json from lan
 node electrical/posecheck.mjs $WORK/renders tiKVW2-SjcM_t089167 tiKVW2-SjcM_t092633
 POSES=../populate/sfm_poses.json SIZE=640x360 node electrical/posecheck.mjs $WORK/renders t0208_B t0229_B
 python electrical/compare.py $WORK/renders $WORK/walkframes
+python electrical/corner.py $WORK/walk/TAVhYo-cam0.v.mp4
 EL_FPS=12 node render.mjs electrical                       # overview.png, plan.png, tour.mp4, tour.gif
 ```
