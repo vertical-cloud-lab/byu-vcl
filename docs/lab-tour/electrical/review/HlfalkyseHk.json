@@ -1,0 +1,1721 @@
+{
+ "video": "HlfalkyseHk",
+ "summary": "Second 1:48 'electrical setup part 4' clip. The narrator ends his trace at the top of the enclosure's west (page-bottom) face: a 4-in box with a NEMA 5-20R duplex (cord in the upper outlet), fed by flex from a junction box on the enclosure roof among armored cables, with EMT down to a 4-in toggle-switch box beside the H2D and the black surge strip. He can't find what the switch controls. Inside, the EMT nearest the west strip door (V1) rises into the enclosure ceiling and feeds a floor-level EMT run of in-use boxes along the inner west face (5-20R at box c), under the sit-stand desk and prep table, around the north-west corner, ending at an in-use 5-20R on the north CMU wall ('terminates here'). He wonders whether the outside switch controls V1's circuit but thinks not (not checked). Three more drops rise into the enclosure ceiling: V4 on the inner south face (in-use box, clamp-on camera), V5 behind the blue 'GU 500' cabinet, and V6 behind the AMAZEMET heat exchanger, which has a red rotary switch and a wall receptacle powering the AirGradient. Outside he ends at the sink: a flush Hubbell twist-lock (NEMA L21 configuration) under a plate engraved '120/208V 3Ø 5W', loose green-labeled cartridge fuses on the counter, and the two 'EMERGENCY DISCONNECT' safety switches on the east wall. No panel, breaker or directory appears, and no amperage rating is readable. Plan notes: the Nilfisk vacuum is in the north-east corner (0,0), not at its landmark; a wood sit-stand desk stands along the inner west face; the camera on V4 is far from the picam-ot2 landmark.",
+ "items": [
+  {
+   "id": "HlfalkyseHk-01",
+   "kind": "conduit",
+   "description": "Vertical EMT surface-mounted on the outside of the enclosure's galvanized west (page-bottom) face, from the 4-in box at the top edge of the wall (HlfalkyseHk-03) straight down to the 4-in toggle-switch box (HlfalkyseHk-10) beside the H2D; one-hole straps along it; set-screw connector into the top of the switch box.",
+   "labels": [
+    "GUIDE LINE (printed along the tube, read upside down in the t013700 frame)",
+    "other print on the tube not readable",
+    "trade size not readable"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t013700.jpg",
+     "t": 13.7
+    },
+    {
+     "file": "HlfalkyseHk_t001233.jpg",
+     "t": 1.233
+    },
+    {
+     "file": "HlfalkyseHk_t003767.jpg",
+     "t": 3.767
+    },
+    {
+     "file": "HlfalkyseHk_t016267.jpg",
+     "t": 16.267
+    }
+   ],
+   "clearest": "HlfalkyseHk_t013700.jpg",
+   "transcript": [
+    {
+     "t": 8.9,
+     "quote": "so going back down and around, so we've got this switch"
+    }
+   ],
+   "location": "Outside the enclosure, west (page-bottom) face y=3.14, just south (page-right) of the H2D printer and directly left of the black surge strip; runs from z~3.15 down to z~1.4.",
+   "plan": {
+    "x": 2.93,
+    "y": 3.17,
+    "z": 2.3,
+    "pm": 0.4
+   },
+   "links": [
+    "HlfalkyseHk-03: box at its top end",
+    "HlfalkyseHk-10: switch box at its bottom end"
+   ],
+   "notes": "The bright galvanized sheet mirrors the tube, so frames can look like two parallel conduits and two boxes; only one run is physically there. No other conduit leaves this run between the two boxes."
+  },
+  {
+   "id": "HlfalkyseHk-02",
+   "kind": "power_strip",
+   "description": "Black surge-protector power strip mounted vertically on the outside of the west face, right next to the switch box: 12 outlets in two columns of six (as far as visible), blue LEDs and a red digital display at its lower end, a row of small openings (possibly USB ports) at its upper end. Its black cord runs down the face and disappears behind the H2D bench; where it plugs in is not seen.",
+   "labels": [
+    "brand/model text on its lower end not readable",
+    "display digits not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t013700.jpg",
+     "t": 13.7
+    },
+    {
+     "file": "HlfalkyseHk_t016267.jpg",
+     "t": 16.267
+    },
+    {
+     "file": "HlfalkyseHk_t041367.jpg",
+     "t": 41.367
+    },
+    {
+     "file": "HlfalkyseHk_t000300.jpg",
+     "t": 0.3
+    }
+   ],
+   "clearest": "HlfalkyseHk_t013700.jpg",
+   "transcript": [],
+   "location": "Outside the enclosure, west (page-bottom) face, just south (page-right) of the switch box, ~1.1-1.6 m up; this is the landmark 'Black power supply on the conduit'.",
+   "plan": {
+    "x": 3.05,
+    "y": 3.2,
+    "z": 1.35,
+    "pm": 0.3
+   },
+   "links": [
+    "HlfalkyseHk-10: switch box beside it",
+    "HlfalkyseHk-01: EMT beside it"
+   ],
+   "notes": "The visible outlets look empty. The landmark name calls it a power supply; it is a multi-outlet surge strip."
+  },
+  {
+   "id": "HlfalkyseHk-03",
+   "kind": "receptacle",
+   "description": "4-in square steel box with a raised duplex cover at the very top of the enclosure's west face, holding an ivory duplex receptacle: the empty lower outlet is a NEMA 5-20R (T-shaped neutral slot), the upper outlet has a black molded plug in it. EMT HlfalkyseHk-01 leaves the bottom; a gray flexible metal conduit / armored cable leaves the top toward the roof junction box.",
+   "labels": [
+    "NEMA 5-20R configuration (lower outlet)",
+    "no label or circuit marking seen"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t001233.jpg",
+     "t": 1.233
+    },
+    {
+     "file": "HlfalkyseHk_t001800.jpg",
+     "t": 1.8
+    },
+    {
+     "file": "HlfalkyseHk_t003767.jpg",
+     "t": 3.767
+    },
+    {
+     "file": "HlfalkyseHk_t004067.jpg",
+     "t": 4.067
+    }
+   ],
+   "clearest": "HlfalkyseHk_t001233.jpg",
+   "transcript": [
+    {
+     "t": 2.65,
+     "quote": "doesn't look like that has any other connection, that's just sort of the termination point"
+    }
+   ],
+   "location": "Outside, top edge of the enclosure's west (page-bottom) face, directly above the switch box and the H2D area, z~3.1-3.2.",
+   "plan": {
+    "x": 2.93,
+    "y": 3.17,
+    "z": 3.15,
+    "pm": 0.4
+   },
+   "links": [
+    "HlfalkyseHk-01: EMT down to switch HlfalkyseHk-10",
+    "HlfalkyseHk-07: flex from its top to roof box HlfalkyseHk-06",
+    "HlfalkyseHk-04: cord plugged into its upper outlet"
+   ],
+   "notes": "The narrator calls this the end of the run he had been following ('termination point'); it may refer to this box or to the flex/roof box right behind it."
+  },
+  {
+   "id": "HlfalkyseHk-04",
+   "kind": "cord",
+   "description": "Black cord plugged into the upper outlet of HlfalkyseHk-03; it loops over the box onto the enclosure roof. A thin black cable rising from that loop to the room ceiling structure may be the same cord (not traceable). A white printed tag sits on one of the cord loops at the roof edge, on this cord or on HlfalkyseHk-09.",
+   "labels": [
+    "white printed tag: not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t001233.jpg",
+     "t": 1.233
+    },
+    {
+     "file": "HlfalkyseHk_t001800.jpg",
+     "t": 1.8
+    },
+    {
+     "file": "HlfalkyseHk_t004067.jpg",
+     "t": 4.067
+    }
+   ],
+   "clearest": "HlfalkyseHk_t001233.jpg",
+   "transcript": [],
+   "location": "Outside, top of the west face and the enclosure roof edge above the switch/H2D.",
+   "plan": {
+    "x": 2.9,
+    "y": 3.05,
+    "z": 3.25,
+    "pm": 0.5
+   },
+   "links": [
+    "HlfalkyseHk-03: plugged into its upper outlet"
+   ],
+   "notes": "What it powers is not seen."
+  },
+  {
+   "id": "HlfalkyseHk-05",
+   "kind": "other",
+   "description": "Small black box mounted at the room ceiling above the enclosure, among white PVC pipes with purple primer at the joints and a large round metal duct; a black cord hangs from it down onto the enclosure roof.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t001233.jpg",
+     "t": 1.233
+    },
+    {
+     "file": "HlfalkyseHk_t001800.jpg",
+     "t": 1.8
+    }
+   ],
+   "clearest": "HlfalkyseHk_t001233.jpg",
+   "transcript": [],
+   "location": "Room ceiling above the enclosure roof, up and to the left (north/page-left) of the top receptacle box on the west face.",
+   "plan": {
+    "x": 2.5,
+    "y": 3.1,
+    "z": 3.9,
+    "pm": 1.0
+   },
+   "links": [],
+   "notes": "Function not identified (a pump on the PVC drain-type piping is one possibility, unconfirmed). Its cord's plug-in point is not seen."
+  },
+  {
+   "id": "HlfalkyseHk-06",
+   "kind": "junction_box",
+   "description": "4-in square steel junction box sitting on the enclosure roof a short way in from the west edge, with armored cables entering it; the flex from the top of HlfalkyseHk-03 runs to it.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t004067.jpg",
+     "t": 4.067
+    },
+    {
+     "file": "HlfalkyseHk_t003767.jpg",
+     "t": 3.767
+    }
+   ],
+   "clearest": "HlfalkyseHk_t004067.jpg",
+   "transcript": [
+    {
+     "t": 2.65,
+     "quote": "doesn't look like that has any other connection, that's just sort of the termination point"
+    }
+   ],
+   "location": "On the enclosure roof (z~3.2), roughly 0.5-0.8 m east (in from the west face) and a little south (page-right) of the top receptacle box.",
+   "plan": {
+    "x": 3.2,
+    "y": 2.6,
+    "z": 3.2,
+    "pm": 0.6
+   },
+   "links": [
+    "HlfalkyseHk-07: flex to box HlfalkyseHk-03",
+    "HlfalkyseHk-08: armored cables across the roof"
+   ],
+   "notes": "Probable feed point for the west-face receptacle/switch circuit; nothing in the video shows where its cables come from."
+  },
+  {
+   "id": "HlfalkyseHk-07",
+   "kind": "conduit",
+   "description": "Short gray flexible metal conduit (or fine-pitch armored cable) from the top knockout of the west-face receptacle box HlfalkyseHk-03 back over the roof edge to the roof junction box HlfalkyseHk-06.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t004067.jpg",
+     "t": 4.067
+    },
+    {
+     "file": "HlfalkyseHk_t003767.jpg",
+     "t": 3.767
+    }
+   ],
+   "clearest": "HlfalkyseHk_t004067.jpg",
+   "transcript": [],
+   "location": "Enclosure roof edge above the west face, behind the top receptacle box.",
+   "plan": {
+    "x": 3.05,
+    "y": 2.9,
+    "z": 3.2,
+    "pm": 0.5
+   },
+   "links": [
+    "HlfalkyseHk-03",
+    "HlfalkyseHk-06"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "HlfalkyseHk-08",
+   "kind": "conduit",
+   "description": "Armored (MC/AC-type, coarse spiral) cables lying across the enclosure roof, running to and away from the roof junction box.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t003767.jpg",
+     "t": 3.767
+    },
+    {
+     "file": "HlfalkyseHk_t004067.jpg",
+     "t": 4.067
+    }
+   ],
+   "clearest": "HlfalkyseHk_t003767.jpg",
+   "transcript": [],
+   "location": "Enclosure roof (z~3.2) near the west edge, above the H2D area.",
+   "plan": {
+    "x": 2.8,
+    "y": 2.6,
+    "z": 3.2,
+    "pm": 1.0
+   },
+   "links": [
+    "HlfalkyseHk-06"
+   ],
+   "notes": "Kind is 'conduit' for want of a cable kind: these are armored cables, not rigid conduit. Their far ends are not seen."
+  },
+  {
+   "id": "HlfalkyseHk-09",
+   "kind": "cord",
+   "description": "Loose black cord with a NEMA 5-15P plug lying unplugged on the enclosure roof.",
+   "labels": [
+    "NEMA 5-15P plug (2 flat blades + round ground)"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t003767.jpg",
+     "t": 3.767
+    },
+    {
+     "file": "HlfalkyseHk_t004067.jpg",
+     "t": 4.067
+    }
+   ],
+   "clearest": "HlfalkyseHk_t003767.jpg",
+   "transcript": [],
+   "location": "Enclosure roof near the west edge, a little north (page-left) of the top receptacle box.",
+   "plan": {
+    "x": 2.5,
+    "y": 2.8,
+    "z": 3.2,
+    "pm": 0.6
+   },
+   "links": [],
+   "notes": "Other end not seen."
+  },
+  {
+   "id": "HlfalkyseHk-10",
+   "kind": "switch",
+   "description": "4-in square steel box with a raised single-toggle cover and a gray/white toggle switch, fed only by the EMT entering its top through a set-screw connector. No conduit or cable is seen leaving its sides, bottom or back.",
+   "labels": [
+    "no label seen",
+    "toggle position not readable"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t013700.jpg",
+     "t": 13.7
+    },
+    {
+     "file": "HlfalkyseHk_t024767.jpg",
+     "t": 24.767
+    },
+    {
+     "file": "HlfalkyseHk_t016267.jpg",
+     "t": 16.267
+    },
+    {
+     "file": "HlfalkyseHk_t046200.jpg",
+     "t": 46.2
+    }
+   ],
+   "clearest": "HlfalkyseHk_t013700.jpg",
+   "transcript": [
+    {
+     "t": 12.44,
+     "quote": "so we've got this switch, and then just a slight mystery on here, I'm actually not sure where this connects to, if there's something that goes internal to the enclosure or not"
+    },
+    {
+     "t": 24.96,
+     "quote": "because over here, I'm not seeing anything on the flip side"
+    },
+    {
+     "t": 43.09,
+     "quote": "except somehow that switch only controls that one, and not everything else along here, at least that would be bad, if it did, and I could check that, but I'm pretty sure that's not the case"
+    }
+   ],
+   "location": "Outside, enclosure west (page-bottom) face just south (page-right) of the H2D, ~1.35 m up, immediately left of the black surge strip; bottom end of EMT HlfalkyseHk-01.",
+   "plan": {
+    "x": 2.93,
+    "y": 3.17,
+    "z": 1.35,
+    "pm": 0.3
+   },
+   "links": [
+    "HlfalkyseHk-01: EMT up to box HlfalkyseHk-03",
+    "HlfalkyseHk-02: strip beside it",
+    "HlfalkyseHk-16: interior EMT he wonders about"
+   ],
+   "notes": "What it switches is unresolved in the video. The narrator looks for a matching conduit on the inside of the wall, finds none, wonders whether the interior drop HlfalkyseHk-16 is fed through it, and says he could check but thinks the switch does not control the interior receptacles."
+  },
+  {
+   "id": "HlfalkyseHk-11",
+   "kind": "cord",
+   "description": "Black cord coiled on a white adhesive hook on the end of the H2D bench, one end running to the floor; a second black cord runs from the strip area down the galvanized face into the gap behind the bench.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t015000.jpg",
+     "t": 15.0
+    }
+   ],
+   "clearest": "HlfalkyseHk_t015000.jpg",
+   "transcript": [],
+   "location": "Outside the west face, at the south (page-right) end of the H2D bench (black top, oak cabinet), right below the switch box.",
+   "plan": {
+    "x": 3.15,
+    "y": 3.4,
+    "z": 0.6,
+    "pm": 0.4
+   },
+   "links": [
+    "HlfalkyseHk-02: the cord dropping behind the bench is probably the strip's"
+   ],
+   "notes": "Plug ends not seen."
+  },
+  {
+   "id": "HlfalkyseHk-12",
+   "kind": "other",
+   "description": "Linear LED vapor-tight light fixtures on the enclosure ceiling (two seen).",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t081133.jpg",
+     "t": 81.133
+    },
+    {
+     "file": "HlfalkyseHk_t027767.jpg",
+     "t": 27.767
+    },
+    {
+     "file": "HlfalkyseHk_t038133.jpg",
+     "t": 38.133
+    }
+   ],
+   "clearest": "HlfalkyseHk_t081133.jpg",
+   "transcript": [],
+   "location": "Enclosure ceiling, z~3.15; these match the two LED-strip landmarks.",
+   "plan": {
+    "x": 2.134,
+    "y": 1.57,
+    "z": 3.15,
+    "pm": 0.6
+   },
+   "links": [],
+   "notes": "Counted as one row because the frames do not separate the two fixtures clearly. Their switch and feed are not shown."
+  },
+  {
+   "id": "HlfalkyseHk-13",
+   "kind": "other",
+   "description": "Small white round device on the enclosure ceiling, near a round black vent grille.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t027767.jpg",
+     "t": 27.767
+    }
+   ],
+   "clearest": "HlfalkyseHk_t027767.jpg",
+   "transcript": [],
+   "location": "Enclosure ceiling toward the north/east part of the enclosure.",
+   "plan": {
+    "x": 2.5,
+    "y": 1.8,
+    "z": 3.15,
+    "pm": 1.0
+   },
+   "links": [],
+   "notes": "Function not identified (detector or sensor possible). Whether the round vent is powered is also unknown."
+  },
+  {
+   "id": "HlfalkyseHk-14",
+   "kind": "receptacle",
+   "description": "Low gray surface box on the east CMU wall inside the enclosure, between the Nilfisk 118 EXP vacuum in the corner and the stacked hazmat cartons; an EMT leaves its bottom and turns along the floor toward the south (page-right), behind the cartons.",
+   "labels": [
+    "cover/receptacle configuration not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t027767.jpg",
+     "t": 27.767
+    },
+    {
+     "file": "HlfalkyseHk_t094967.jpg",
+     "t": 94.967
+    }
+   ],
+   "clearest": "HlfalkyseHk_t027767.jpg",
+   "transcript": [],
+   "location": "Inside the enclosure, east (page-top) CMU wall y=0, about 0.6-0.9 m from the north-east corner, ~0.4 m up.",
+   "plan": {
+    "x": 0.75,
+    "y": 0.03,
+    "z": 0.4,
+    "pm": 0.5
+   },
+   "links": [
+    "HlfalkyseHk-15: probably fed by this drop via a low run behind the cartons (not seen end to end)"
+   ],
+   "notes": "The Nilfisk vacuum (tag P-3918) stands in this north-east corner (0,0), not at the listed landmark (4.865, 0.762)."
+  },
+  {
+   "id": "HlfalkyseHk-15",
+   "kind": "conduit",
+   "description": "EMT drop (V6) coming out of the enclosure ceiling through a hole at the edge trim and running down the east CMU wall with straps, behind the black AMAZEMET heat-exchanger cabinet; its lower end is hidden behind the cabinet.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t093933.jpg",
+     "t": 93.933
+    },
+    {
+     "file": "HlfalkyseHk_t094967.jpg",
+     "t": 94.967
+    },
+    {
+     "file": "HlfalkyseHk_t095467.jpg",
+     "t": 95.467
+    },
+    {
+     "file": "HlfalkyseHk_t027767.jpg",
+     "t": 27.767
+    }
+   ],
+   "clearest": "HlfalkyseHk_t093933.jpg",
+   "transcript": [
+    {
+     "t": 90.63,
+     "quote": "and that's right, yeah, this one goes up into the ceiling"
+    }
+   ],
+   "location": "Inside, east (page-top) CMU wall, just north (page-left) of the AMAZEMET heat exchanger and south of the cartons, z~0.9-3.15.",
+   "plan": {
+    "x": 1.15,
+    "y": 0.03,
+    "z": 2.0,
+    "pm": 0.5
+   },
+   "links": [
+    "HlfalkyseHk-14: low receptacle it probably feeds",
+    "HlfalkyseHk-34: receptacle on the other side of the cabinet"
+   ],
+   "notes": "The narrator's second 'goes up into the ceiling' drop on this wall."
+  },
+  {
+   "id": "HlfalkyseHk-16",
+   "kind": "conduit",
+   "description": "EMT drop (V1) on the inside of the enclosure's west face near the west strip door: it kicks out of the enclosure ceiling and runs straight down to in-use box (a) HlfalkyseHk-17 near the floor.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t035433.jpg",
+     "t": 35.433
+    },
+    {
+     "file": "HlfalkyseHk_t030200.jpg",
+     "t": 30.2
+    },
+    {
+     "file": "HlfalkyseHk_t032433.jpg",
+     "t": 32.433
+    },
+    {
+     "file": "HlfalkyseHk_t080467.jpg",
+     "t": 80.467
+    }
+   ],
+   "clearest": "HlfalkyseHk_t035433.jpg",
+   "transcript": [
+    {
+     "t": 31.55,
+     "quote": "I'm just seeing this big right in here, oh, oh yeah, so that goes up into it, which gets me wondering if that connects down here"
+    },
+    {
+     "t": 64.28,
+     "quote": "so again, that goes up"
+    },
+    {
+     "t": 77.7,
+     "quote": "yeah, that's the question, where does that come from"
+    }
+   ],
+   "location": "Inside, west (page-bottom) face y~3.1, just north (page-left) of the west strip door (door x 3.62-4.93), next to the handwritten sign 'WIPE DOWN EXTERNAL TOOLS WITH IPA BEFORE RETURNING THEM' and the blue note 'Camera looking on Table' with a down arrow.",
+   "plan": {
+    "x": 3.45,
+    "y": 3.11,
+    "z": 1.8,
+    "pm": 0.5
+   },
+   "links": [
+    "HlfalkyseHk-17: box at its bottom",
+    "HlfalkyseHk-10: outside switch the narrator wonders about",
+    "HlfalkyseHk-06: roof box it might reach (not seen)"
+   ],
+   "notes": "Where it goes above the enclosure ceiling is not shown."
+  },
+  {
+   "id": "HlfalkyseHk-17",
+   "kind": "receptacle",
+   "description": "In-use receptacle box (a): gray box with a hinged clear bubble cover (shown open), fed by V1 into its top through a compression connector with a yellow seal; a second EMT leaves its bottom with a 90-degree bend to the floor. Two or three black cords come out of it.",
+   "labels": [
+    "receptacle configuration not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t032433.jpg",
+     "t": 32.433
+    },
+    {
+     "file": "HlfalkyseHk_t031967.jpg",
+     "t": 31.967
+    },
+    {
+     "file": "HlfalkyseHk_t055467.jpg",
+     "t": 55.467
+    },
+    {
+     "file": "HlfalkyseHk_t053567.jpg",
+     "t": 53.567
+    }
+   ],
+   "clearest": "HlfalkyseHk_t032433.jpg",
+   "transcript": [],
+   "location": "Inside, west (page-bottom) face near the west strip door, ~0.4 m up, at the foot of V1.",
+   "plan": {
+    "x": 3.45,
+    "y": 3.1,
+    "z": 0.4,
+    "pm": 0.5
+   },
+   "links": [
+    "HlfalkyseHk-16: feed from above",
+    "HlfalkyseHk-19: low EMT onward to box (c)"
+   ],
+   "notes": "First box of the floor-level run the narrator follows to 'terminates here'."
+  },
+  {
+   "id": "HlfalkyseHk-18",
+   "kind": "cord",
+   "description": "Thick black cord hanging from the enclosure ceiling down the west wall, with a black hook-and-loop strap and a red tape mark near the floor, then running along the floor.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t032433.jpg",
+     "t": 32.433
+    },
+    {
+     "file": "HlfalkyseHk_t031967.jpg",
+     "t": 31.967
+    },
+    {
+     "file": "HlfalkyseHk_t038133.jpg",
+     "t": 38.133
+    },
+    {
+     "file": "HlfalkyseHk_t053567.jpg",
+     "t": 53.567
+    }
+   ],
+   "clearest": "HlfalkyseHk_t032433.jpg",
+   "transcript": [],
+   "location": "Inside, near V1 / the west strip door, from ceiling to floor.",
+   "plan": {
+    "x": 3.6,
+    "y": 3.0,
+    "z": 1.5,
+    "pm": 0.7
+   },
+   "links": [],
+   "notes": "Source above the ceiling and destination not seen."
+  },
+  {
+   "id": "HlfalkyseHk-19",
+   "kind": "conduit",
+   "description": "Floor-level EMT from the bottom of in-use box (a) along the base of the inner west face to in-use box (c).",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t055467.jpg",
+     "t": 55.467
+    },
+    {
+     "file": "HlfalkyseHk_t032433.jpg",
+     "t": 32.433
+    },
+    {
+     "file": "HlfalkyseHk_t057967.jpg",
+     "t": 57.967
+    }
+   ],
+   "clearest": "HlfalkyseHk_t055467.jpg",
+   "transcript": [],
+   "location": "Inside, base of the west (page-bottom) face, z~0.1-0.2, from x~3.45 to x~2.9.",
+   "plan": {
+    "x": 3.2,
+    "y": 3.11,
+    "z": 0.15,
+    "pm": 0.5
+   },
+   "links": [
+    "HlfalkyseHk-17",
+    "HlfalkyseHk-21"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "HlfalkyseHk-20",
+   "kind": "power_strip",
+   "description": "Black surge strip of the same style as HlfalkyseHk-02, mounted vertically on the inner west face above the wood sit-stand desk beside V1; blue LED and red indicator at its lower end; cord runs down.",
+   "labels": [
+    "brand text not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t033833.jpg",
+     "t": 33.833
+    },
+    {
+     "file": "HlfalkyseHk_t065467.jpg",
+     "t": 65.467
+    }
+   ],
+   "clearest": "HlfalkyseHk_t033833.jpg",
+   "transcript": [],
+   "location": "Inside, west (page-bottom) face above the sit-stand desk, next to V1, ~1.1-1.5 m up.",
+   "plan": {
+    "x": 3.4,
+    "y": 3.1,
+    "z": 1.25,
+    "pm": 0.6
+   },
+   "links": [
+    "HlfalkyseHk-16"
+   ],
+   "notes": "Its plug-in point is not seen; it is within about 0.5 m of the outside strip HlfalkyseHk-02 on the other side of the wall."
+  },
+  {
+   "id": "HlfalkyseHk-21",
+   "kind": "receptacle",
+   "description": "In-use receptacle box (c): gray box with a clear in-use cover; NEMA 5-20R duplex (white face) visible inside, black plug in the upper outlet. Low EMT from (a) enters the bottom; an EMT leaves the top and bends into a horizontal run toward the prep table.",
+   "labels": [
+    "NEMA 5-20R configuration"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t062767.jpg",
+     "t": 62.767
+    },
+    {
+     "file": "HlfalkyseHk_t059033.jpg",
+     "t": 59.033
+    },
+    {
+     "file": "HlfalkyseHk_t055467.jpg",
+     "t": 55.467
+    },
+    {
+     "file": "HlfalkyseHk_t060933.jpg",
+     "t": 60.933
+    }
+   ],
+   "clearest": "HlfalkyseHk_t062767.jpg",
+   "transcript": [],
+   "location": "Inside, west (page-bottom) face under the wood sit-stand desk, ~0.45 m up.",
+   "plan": {
+    "x": 2.9,
+    "y": 3.1,
+    "z": 0.45,
+    "pm": 0.5
+   },
+   "links": [
+    "HlfalkyseHk-19: from (a)",
+    "HlfalkyseHk-23: onward to box (d)"
+   ],
+   "notes": "A gray box at the right edge of t032433 is probably this one, seen from (a)."
+  },
+  {
+   "id": "HlfalkyseHk-22",
+   "kind": "other",
+   "description": "Control box of the wood sit-stand desk under its top, with keypad marked 'v ^ 1 2 3 4 M', and black cords hanging from it toward the floor.",
+   "labels": [
+    "keypad: down/up arrows, 1, 2, 3, 4, M"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t057967.jpg",
+     "t": 57.967
+    },
+    {
+     "file": "HlfalkyseHk_t055467.jpg",
+     "t": 55.467
+    },
+    {
+     "file": "HlfalkyseHk_t068467.jpg",
+     "t": 68.467
+    },
+    {
+     "file": "HlfalkyseHk_t076100.jpg",
+     "t": 76.1
+    }
+   ],
+   "clearest": "HlfalkyseHk_t057967.jpg",
+   "transcript": [],
+   "location": "Inside, along the west (page-bottom) face between V1 and the white prep table.",
+   "plan": {
+    "x": 3.0,
+    "y": 2.85,
+    "z": 0.7,
+    "pm": 0.6
+   },
+   "links": [],
+   "notes": "Where its cords plug in is not traced. The wood sit-stand desk is not among the plan landmarks."
+  },
+  {
+   "id": "HlfalkyseHk-23",
+   "kind": "conduit",
+   "description": "EMT from the top of in-use box (c) up to about desk-leg height (~0.8 m), then horizontally north (page-left) behind the desk leg to box (d) under the white prep table.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t060933.jpg",
+     "t": 60.933
+    },
+    {
+     "file": "HlfalkyseHk_t068467.jpg",
+     "t": 68.467
+    },
+    {
+     "file": "HlfalkyseHk_t055467.jpg",
+     "t": 55.467
+    }
+   ],
+   "clearest": "HlfalkyseHk_t060933.jpg",
+   "transcript": [],
+   "location": "Inside, west (page-bottom) face, z~0.8, from x~2.9 to x~2.2.",
+   "plan": {
+    "x": 2.55,
+    "y": 3.11,
+    "z": 0.8,
+    "pm": 0.6
+   },
+   "links": [
+    "HlfalkyseHk-21",
+    "HlfalkyseHk-24"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "HlfalkyseHk-24",
+   "kind": "junction_box",
+   "description": "Gray box (d) low on the inner west face under the white prep table, with EMTs entering its top.",
+   "labels": [
+    "face/device not seen"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t060933.jpg",
+     "t": 60.933
+    }
+   ],
+   "clearest": "HlfalkyseHk_t060933.jpg",
+   "transcript": [],
+   "location": "Inside, west (page-bottom) face under the white prep table, ~0.6 m up.",
+   "plan": {
+    "x": 2.2,
+    "y": 3.1,
+    "z": 0.6,
+    "pm": 0.7
+   },
+   "links": [
+    "HlfalkyseHk-23",
+    "HlfalkyseHk-27"
+   ],
+   "notes": "Could be a receptacle; its face is not visible."
+  },
+  {
+   "id": "HlfalkyseHk-25",
+   "kind": "power_strip",
+   "description": "White power strip with a red lighted rocker switch lying on the white prep table; plugged into it: a black plug-in adapter, a white USB charger with a USB-C cable, another black adapter and a black plug. Its gray/white cord drops to the floor.",
+   "labels": [
+    "adapter labels not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t069067.jpg",
+     "t": 69.067
+    },
+    {
+     "file": "HlfalkyseHk_t068667.jpg",
+     "t": 68.667
+    },
+    {
+     "file": "HlfalkyseHk_t060933.jpg",
+     "t": 60.933
+    }
+   ],
+   "clearest": "HlfalkyseHk_t069067.jpg",
+   "transcript": [],
+   "location": "Inside, on the white prep table along the west face.",
+   "plan": {
+    "x": 2.3,
+    "y": 2.95,
+    "z": 0.9,
+    "pm": 0.5
+   },
+   "links": [],
+   "notes": "Where its cord plugs in is not seen."
+  },
+  {
+   "id": "HlfalkyseHk-26",
+   "kind": "receptacle",
+   "description": "In-use receptacle (e): gray surface box (embossed mark on top, screw tab) with a clear in-use cover on the north CMU wall; a NEMA 5-20R outlet with a light gray face is visible inside. The low EMT run enters its bottom from the corner side; this is where the run ends.",
+   "labels": [
+    "NEMA 5-20R configuration"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t073667.jpg",
+     "t": 73.667
+    },
+    {
+     "file": "HlfalkyseHk_t071967.jpg",
+     "t": 71.967
+    }
+   ],
+   "clearest": "HlfalkyseHk_t073667.jpg",
+   "transcript": [
+    {
+     "t": 67.52,
+     "quote": "if I'm not mistaken, this one just goes all the way around and terminates here"
+    }
+   ],
+   "location": "Inside, north (page-left) CMU wall x=0, ~0.45 m up, right beside the gray powder cabinet, about 1.3 m from the inner north-west corner.",
+   "plan": {
+    "x": 0.03,
+    "y": 1.85,
+    "z": 0.45,
+    "pm": 0.5
+   },
+   "links": [
+    "HlfalkyseHk-27: low EMT that ends here"
+   ],
+   "notes": "End of the floor-level circuit that starts at in-use box (a)."
+  },
+  {
+   "id": "HlfalkyseHk-27",
+   "kind": "conduit",
+   "description": "Low EMT continuing from box (d) along the base of the inner west face to the inner north-west corner, then along the north CMU wall (strapped) and up into the bottom of in-use receptacle (e).",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t073667.jpg",
+     "t": 73.667
+    },
+    {
+     "file": "HlfalkyseHk_t071967.jpg",
+     "t": 71.967
+    }
+   ],
+   "clearest": "HlfalkyseHk_t073667.jpg",
+   "transcript": [
+    {
+     "t": 67.52,
+     "quote": "this one just goes all the way around and terminates here"
+    }
+   ],
+   "location": "Inside, base of the west face from x~2.2 to the corner (0, 3.14), then along the north (page-left) wall to y~1.85, z~0.15-0.4.",
+   "plan": {
+    "x": 0.4,
+    "y": 2.9,
+    "z": 0.2,
+    "pm": 1.2
+   },
+   "links": [
+    "HlfalkyseHk-24",
+    "HlfalkyseHk-26"
+   ],
+   "notes": "Only the end near (e) is seen clearly."
+  },
+  {
+   "id": "HlfalkyseHk-28",
+   "kind": "receptacle",
+   "description": "Flush in-wall receptacle (f) under a clear in-use cover with a black frame on the north CMU wall; an ivory/almond device (receptacle or plug) is visible inside. Not on the EMT run, which passes below it.",
+   "labels": [
+    "configuration not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t073667.jpg",
+     "t": 73.667
+    },
+    {
+     "file": "HlfalkyseHk_t074000.jpg",
+     "t": 74.0
+    },
+    {
+     "file": "HlfalkyseHk_t060933.jpg",
+     "t": 60.933
+    }
+   ],
+   "clearest": "HlfalkyseHk_t073667.jpg",
+   "transcript": [],
+   "location": "Inside, north (page-left) CMU wall, ~0.5 m up, about 0.4 m nearer the north-west corner than (e).",
+   "plan": {
+    "x": 0.03,
+    "y": 2.25,
+    "z": 0.5,
+    "pm": 0.5
+   },
+   "links": [],
+   "notes": "The receptacle seen far off under a white table edge in t060933 is probably this one (or e). Its feed is concealed."
+  },
+  {
+   "id": "HlfalkyseHk-29",
+   "kind": "conduit",
+   "description": "EMT drop (V4) on the inner south face near the east wall: it kicks out of the enclosure ceiling, runs down with straps to in-use box (g), and carries a clamp-on camera arm near the top.",
+   "labels": [
+    "printed markings not legible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t086967.jpg",
+     "t": 86.967
+    },
+    {
+     "file": "HlfalkyseHk_t082467.jpg",
+     "t": 82.467
+    },
+    {
+     "file": "HlfalkyseHk_t087600.jpg",
+     "t": 87.6
+    },
+    {
+     "file": "HlfalkyseHk_t088100.jpg",
+     "t": 88.1
+    }
+   ],
+   "clearest": "HlfalkyseHk_t086967.jpg",
+   "transcript": [
+    {
+     "t": 82.34,
+     "quote": "same thing, okay, this goes up there, this goes up into the ceiling"
+    }
+   ],
+   "location": "Inside, south (page-right) face x~5.17, between the south-east inner corner (black lab coats on hooks on the east wall) and the south strip door, z~1.1-3.15.",
+   "plan": {
+    "x": 5.17,
+    "y": 0.35,
+    "z": 2.1,
+    "pm": 0.4
+   },
+   "links": [
+    "HlfalkyseHk-30",
+    "HlfalkyseHk-31"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "HlfalkyseHk-30",
+   "kind": "receptacle",
+   "description": "In-use receptacle box (g) on V4: gray box with a closed clear cover and a black plug inside.",
+   "labels": [
+    "configuration not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t082767.jpg",
+     "t": 82.767
+    },
+    {
+     "file": "HlfalkyseHk_t085967.jpg",
+     "t": 85.967
+    },
+    {
+     "file": "HlfalkyseHk_t086067.jpg",
+     "t": 86.067
+    }
+   ],
+   "clearest": "HlfalkyseHk_t082767.jpg",
+   "transcript": [],
+   "location": "Inside, south (page-right) face near the east wall, ~1.0-1.2 m up, at the foot of V4.",
+   "plan": {
+    "x": 5.17,
+    "y": 0.35,
+    "z": 1.1,
+    "pm": 0.4
+   },
+   "links": [
+    "HlfalkyseHk-29"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "HlfalkyseHk-31",
+   "kind": "other",
+   "description": "Black clamp on V4 near the ceiling holding an articulating black arm with a pink 3D-printed camera mount and a camera board on a ribbon (flex) cable, consistent with a Raspberry Pi camera module.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t084600.jpg",
+     "t": 84.6
+    }
+   ],
+   "clearest": "HlfalkyseHk_t084600.jpg",
+   "transcript": [],
+   "location": "Inside, top of V4 on the south face near the east wall, ~2.9 m up.",
+   "plan": {
+    "x": 5.15,
+    "y": 0.35,
+    "z": 2.9,
+    "pm": 0.4
+   },
+   "links": [
+    "HlfalkyseHk-29"
+   ],
+   "notes": "Does not match the picam-ot2 landmark (5.063, 3.002, 3.05), which is at the other (west) end of this face; either a different camera or the landmark is outdated."
+  },
+  {
+   "id": "HlfalkyseHk-32",
+   "kind": "conduit",
+   "description": "EMT drop (V5) out of the enclosure ceiling (through a hole at the edge trim) and down the east CMU wall behind the blue cabinet whose bezel reads 'GU 500' (cut off by the frame edge); a copper pipe and two white insulated pipes run beside it to the north.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t089500.jpg",
+     "t": 89.5
+    },
+    {
+     "file": "HlfalkyseHk_t089467.jpg",
+     "t": 89.467
+    }
+   ],
+   "clearest": "HlfalkyseHk_t089500.jpg",
+   "transcript": [],
+   "location": "Inside, east (page-top) CMU wall behind the blue cabinet (near the atomizer landmark x 3.33), z~1.0-3.15; lower end hidden.",
+   "plan": {
+    "x": 3.2,
+    "y": 0.03,
+    "z": 2.0,
+    "pm": 0.6
+   },
+   "links": [],
+   "notes": "Lower end and what it feeds not seen. It is on screen (1:29.5) in the pause between the V4 and V6 remarks and gets no comment of its own."
+  },
+  {
+   "id": "HlfalkyseHk-33",
+   "kind": "label",
+   "description": "Yellow warning label with a triangle symbol on the right side of the blue 'GU 500' cabinet.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t089500.jpg",
+     "t": 89.5
+    }
+   ],
+   "clearest": "HlfalkyseHk_t089500.jpg",
+   "transcript": [],
+   "location": "Inside, on the blue cabinet against the east wall.",
+   "plan": {
+    "x": 3.6,
+    "y": 0.5,
+    "z": 1.0,
+    "pm": 0.6
+   },
+   "links": [
+    "HlfalkyseHk-32"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "HlfalkyseHk-34",
+   "kind": "receptacle",
+   "description": "Receptacle on the east CMU wall under a gray in-use-style cover (flush box), with a white plug (the AirGradient's USB charger) in its lower position.",
+   "labels": [
+    "configuration not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t095467.jpg",
+     "t": 95.467
+    },
+    {
+     "file": "HlfalkyseHk_t090800.jpg",
+     "t": 90.8
+    },
+    {
+     "file": "HlfalkyseHk_t095800.jpg",
+     "t": 95.8
+    }
+   ],
+   "clearest": "HlfalkyseHk_t095467.jpg",
+   "transcript": [],
+   "location": "Inside, east (page-top) CMU wall between the AMAZEMET heat exchanger (north) and the chilled-water drops with yellow ball valves (south), ~0.6 m up.",
+   "plan": {
+    "x": 1.78,
+    "y": 0.03,
+    "z": 0.6,
+    "pm": 0.4
+   },
+   "links": [
+    "HlfalkyseHk-36"
+   ],
+   "notes": "Feed concealed."
+  },
+  {
+   "id": "HlfalkyseHk-35",
+   "kind": "switch",
+   "description": "Red-handle rotary main switch on the south side of the black heat-exchanger cabinet branded AMAZEMET.",
+   "labels": [
+    "AMAZEMET (cabinet brand, readable)",
+    "switch legend not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t095467.jpg",
+     "t": 95.467
+    },
+    {
+     "file": "HlfalkyseHk_t090800.jpg",
+     "t": 90.8
+    },
+    {
+     "file": "HlfalkyseHk_t095800.jpg",
+     "t": 95.8
+    }
+   ],
+   "clearest": "HlfalkyseHk_t095467.jpg",
+   "transcript": [],
+   "location": "Inside, on the AMAZEMET heat exchanger against the east wall, ~0.7 m up.",
+   "plan": {
+    "x": 1.72,
+    "y": 0.5,
+    "z": 0.7,
+    "pm": 0.4
+   },
+   "links": [],
+   "notes": "The heat exchanger landmark (1.45, 0.62) is this AMAZEMET cabinet. Its power cord and plug-in point are not seen."
+  },
+  {
+   "id": "HlfalkyseHk-36",
+   "kind": "cord",
+   "description": "White USB cable from the AirGradient monitor on top of the heat exchanger down to the receptacle on the east wall.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t095467.jpg",
+     "t": 95.467
+    },
+    {
+     "file": "HlfalkyseHk_t090800.jpg",
+     "t": 90.8
+    }
+   ],
+   "clearest": "HlfalkyseHk_t095467.jpg",
+   "transcript": [],
+   "location": "Inside, top and side of the AMAZEMET cabinet to the east wall receptacle.",
+   "plan": {
+    "x": 1.6,
+    "y": 0.4,
+    "z": 0.8,
+    "pm": 0.4
+   },
+   "links": [
+    "HlfalkyseHk-34"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "HlfalkyseHk-37",
+   "kind": "cord",
+   "description": "Thin blue cable hanging vertically at the north edge of the south strip door.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t097933.jpg",
+     "t": 97.933
+    }
+   ],
+   "clearest": "HlfalkyseHk_t097933.jpg",
+   "transcript": [],
+   "location": "South (page-right) face strip door (y 0.55-2.25), at its north end.",
+   "plan": {
+    "x": 5.2,
+    "y": 0.6,
+    "z": 1.8,
+    "pm": 0.5
+   },
+   "links": [],
+   "notes": "Purpose and ends not seen."
+  },
+  {
+   "id": "HlfalkyseHk-38",
+   "kind": "receptacle",
+   "description": "Flush twist-lock receptacle in the south CMU wall just above the counter backsplash, left of the sink faucet: stainless one-gang plate engraved in red '120/208V 3Ø 5W'; black Hubbell receptacle, four curved slots plus a gray center ground insert, i.e. a NEMA L21 configuration (4-pole 5-wire 120/208 V 3-phase wye). Rim text 'HUBBELL ...-LOAD TWIST-LOCK®' and '... V MAX'; the amperage (20 vs 30 A) is not readable. No surface conduit at it.",
+   "labels": [
+    "120/208V 3Ø 5W (engraved on plate)",
+    "HUBBELL",
+    "TWIST-LOCK®",
+    "middle rim word partly legible, ends '-LOAD'",
+    "'MAX' with a voltage before it, digits not readable",
+    "amperage not readable"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t104033.jpg",
+     "t": 104.033
+    },
+    {
+     "file": "HlfalkyseHk_t103967.jpg",
+     "t": 103.967
+    },
+    {
+     "file": "HlfalkyseHk_t101233.jpg",
+     "t": 101.233
+    },
+    {
+     "file": "HlfalkyseHk_t102467.jpg",
+     "t": 102.467
+    }
+   ],
+   "clearest": "HlfalkyseHk_t104033.jpg",
+   "transcript": [
+    {
+     "t": 99.52,
+     "quote": "yeah, I'm really curious about what's going on with this particular one"
+    }
+   ],
+   "location": "Outside the enclosure, south (page-right) room wall x=7.86, over the sink counter near its west end by the pilaster, ~1.05 m up.",
+   "plan": {
+    "x": 7.84,
+    "y": 2.55,
+    "z": 1.05,
+    "pm": 0.4
+   },
+   "links": [],
+   "notes": "The only 3-phase outlet seen in this clip. Its feed is concealed in the wall. The transcript repeats this sentence twice more after 1:45 with collapsed word timings, probably a transcription artifact."
+  },
+  {
+   "id": "HlfalkyseHk-39",
+   "kind": "other",
+   "description": "Three loose cartridge fuses with green labels and copper-colored ferrule ends lying on the sink counter, next to a gray bag with a white label; one ferrule shows a ring groove.",
+   "labels": [
+    "fuse labels not readable (motion blur)",
+    "bag label not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t105300.jpg",
+     "t": 105.3
+    },
+    {
+     "file": "HlfalkyseHk_t101233.jpg",
+     "t": 101.233
+    }
+   ],
+   "clearest": "HlfalkyseHk_t105300.jpg",
+   "transcript": [],
+   "location": "Outside, on the sink counter just east (page-top) of the sink and faucet.",
+   "plan": {
+    "x": 7.6,
+    "y": 2.3,
+    "z": 0.92,
+    "pm": 0.4
+   },
+   "links": [
+    "HlfalkyseHk-42",
+    "HlfalkyseHk-43"
+   ],
+   "notes": "Rating and class not readable; a grooved ferrule is consistent with Class R fuses, unconfirmed. Whether they are spares for the disconnects is unknown."
+  },
+  {
+   "id": "HlfalkyseHk-40",
+   "kind": "conduit",
+   "description": "EMT on the south CMU wall above the counter: drops from the ceiling farther along the wall toward the east end, then runs horizontally back along the wall above the counter, past a small gray box and a brown rectangular plate.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t105700.jpg",
+     "t": 105.7
+    }
+   ],
+   "clearest": "HlfalkyseHk_t105700.jpg",
+   "transcript": [],
+   "location": "Outside, south (page-right) room wall above the sink counter, ~1.3-1.5 m up.",
+   "plan": {
+    "x": 7.84,
+    "y": 1.6,
+    "z": 1.4,
+    "pm": 1.0
+   },
+   "links": [],
+   "notes": "Motion-blurred; endpoints not seen. A second sink appears at the far end of the counter in this frame."
+  },
+  {
+   "id": "HlfalkyseHk-41",
+   "kind": "cord",
+   "description": "Loose coiled black power cord and a white USB charging cable attached to a phone, lying on the counter.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t105700.jpg",
+     "t": 105.7
+    }
+   ],
+   "clearest": "HlfalkyseHk_t105700.jpg",
+   "transcript": [],
+   "location": "Outside, on the sink counter along the south wall.",
+   "plan": {
+    "x": 7.5,
+    "y": 1.6,
+    "z": 0.92,
+    "pm": 0.6
+   },
+   "links": [],
+   "notes": "Plug ends not seen."
+  },
+  {
+   "id": "HlfalkyseHk-42",
+   "kind": "disconnect",
+   "description": "Gray safety-switch disconnect (the north/left one of a pair) on the east wall just outside the enclosure's south-east corner: white label with a red header band and small print, red label 'EMERGENCY DISCONNECT' beneath it, operating handle at the lower right side, concentric knockouts on the side.",
+   "labels": [
+    "EMERGENCY DISCONNECT",
+    "white header label: not readable",
+    "rating: not readable"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t106633.jpg",
+     "t": 106.633
+    },
+    {
+     "file": "HlfalkyseHk_t107300.jpg",
+     "t": 107.3
+    }
+   ],
+   "clearest": "HlfalkyseHk_t106633.jpg",
+   "transcript": [],
+   "location": "Outside, east (page-top) wall y=0, just south (page-right) of the enclosure's south face, ~1.33 m.",
+   "plan": {
+    "x": 5.33,
+    "y": 0.08,
+    "z": 1.33,
+    "pm": 0.3
+   },
+   "links": [
+    "HlfalkyseHk-43"
+   ],
+   "notes": "Handle position (on/off) not determinable. What it disconnects is not shown."
+  },
+  {
+   "id": "HlfalkyseHk-43",
+   "kind": "disconnect",
+   "description": "Second gray safety-switch disconnect to the right (south) of the first, with the same white label and red 'EMERGENCY DISCONNECT' label; handle at the lower right side. A copper pipe with a ball valve runs on the wall to its right.",
+   "labels": [
+    "EMERGENCY DISCONNECT (smaller in frame, partly legible)",
+    "white header label: not readable",
+    "rating: not readable"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "HlfalkyseHk_t107300.jpg",
+     "t": 107.3
+    },
+    {
+     "file": "HlfalkyseHk_t106633.jpg",
+     "t": 106.633
+    }
+   ],
+   "clearest": "HlfalkyseHk_t107300.jpg",
+   "transcript": [],
+   "location": "Outside, east (page-top) wall y=0, right (south) of the first disconnect, ~1.4 m.",
+   "plan": {
+    "x": 5.62,
+    "y": 0.08,
+    "z": 1.4,
+    "pm": 0.3
+   },
+   "links": [
+    "HlfalkyseHk-42"
+   ],
+   "notes": "Handle position not determinable."
+  }
+ ],
+ "privacy": [
+  {
+   "file": "HlfalkyseHk_t074700.jpg",
+   "what": "handwritten personal name and a date on a white card taped to a carton in the inner north-west corner (not a badge; name not transcribed here)",
+   "box": [
+    0.6,
+    0.54,
+    0.75,
+    0.62
+   ]
+  },
+  {
+   "file": "HlfalkyseHk_t075000.jpg",
+   "what": "same handwritten name card on the carton, motion-blurred but partly legible",
+   "box": [
+    0.82,
+    0.55,
+    0.96,
+    0.63
+   ]
+  },
+  {
+   "file": "HlfalkyseHk_t069067.jpg",
+   "what": "blurred reflection of the camera operator in the galvanized wall; head/face area possible, no features discernible",
+   "box": [
+    0.3,
+    0.15,
+    0.72,
+    0.55
+   ]
+  },
+  {
+   "file": "HlfalkyseHk_t068667.jpg",
+   "what": "dark blurred silhouette (operator's reflection, head area) in the galvanized wall; no features discernible",
+   "box": [
+    0.5,
+    0.02,
+    0.92,
+    0.45
+   ]
+  },
+  {
+   "file": "HlfalkyseHk_t068467.jpg",
+   "what": "dark blurred silhouette (operator's reflection) in the galvanized wall; no features discernible",
+   "box": [
+    0.6,
+    0.03,
+    0.99,
+    0.5
+   ]
+  }
+ ],
+ "wide_frames": [
+  {
+   "file": "HlfalkyseHk_t001233.jpg",
+   "t": 1.233,
+   "what": "Outside, top of the enclosure's west face: 5-20R box with cord, EMT down, room ceiling with duct, PVC and a black box with hanging cord"
+  },
+  {
+   "file": "HlfalkyseHk_t004067.jpg",
+   "t": 4.067,
+   "what": "Enclosure roof edge: receptacle box, flex to roof junction box, armored cables, loose 5-15P cord"
+  },
+  {
+   "file": "HlfalkyseHk_t016267.jpg",
+   "t": 16.267,
+   "what": "Outside west face: H2D, switch box on the EMT, black surge strip"
+  },
+  {
+   "file": "HlfalkyseHk_t027767.jpg",
+   "t": 27.767,
+   "what": "Inside, looking to the north-east corner: powder cabinet, Nilfisk vacuum, low receptacle on east wall, ceiling LED fixture, vent, top of V6"
+  },
+  {
+   "file": "HlfalkyseHk_t055467.jpg",
+   "t": 55.467,
+   "what": "Inside along the inner west face: in-use boxes (a) and (c) on the floor-level EMT, desk controller, prep table"
+  },
+  {
+   "file": "HlfalkyseHk_t060933.jpg",
+   "t": 60.933,
+   "what": "Inside under the sit-stand desk: in-use box (c), EMT bending to the horizontal run, white prep table and power strip, north wall beyond"
+  },
+  {
+   "file": "HlfalkyseHk_t073667.jpg",
+   "t": 73.667,
+   "what": "Inside, north CMU wall: in-use 5-20R (e) where the low EMT ends, flush in-use receptacle (f)"
+  },
+  {
+   "file": "HlfalkyseHk_t081133.jpg",
+   "t": 81.133,
+   "what": "Inside: enclosure ceiling with two LED fixtures and east wall"
+  },
+  {
+   "file": "HlfalkyseHk_t089500.jpg",
+   "t": 89.5,
+   "what": "Inside, east wall: V5 EMT into the ceiling, copper and white insulated pipes, blue 'GU 500' cabinet"
+  },
+  {
+   "file": "HlfalkyseHk_t095467.jpg",
+   "t": 95.467,
+   "what": "Inside, east wall: AMAZEMET heat exchanger with rotary switch, receptacle with AirGradient USB, chilled-water drops, V6"
+  },
+  {
+   "file": "HlfalkyseHk_t101233.jpg",
+   "t": 101.233,
+   "what": "Outside, south wall sink: twist-lock plate left of the faucet, fuses on the counter"
+  },
+  {
+   "file": "HlfalkyseHk_t106633.jpg",
+   "t": 106.633,
+   "what": "Outside: enclosure south face with strip door and the two EMERGENCY DISCONNECT switches on the east wall"
+  }
+ ],
+ "showcase": [
+  {
+   "file": "HlfalkyseHk_t001233.jpg",
+   "t": 1.233,
+   "what": "NEMA 5-20R duplex in a 4-in box at the top of the enclosure wall, cord plugged in"
+  },
+  {
+   "file": "HlfalkyseHk_t013700.jpg",
+   "t": 13.7,
+   "what": "Toggle-switch box on the EMT next to the black surge strip (the 'mystery' switch)"
+  },
+  {
+   "file": "HlfalkyseHk_t004067.jpg",
+   "t": 4.067,
+   "what": "Roof junction box, flex and armored cables above the west face"
+  },
+  {
+   "file": "HlfalkyseHk_t032433.jpg",
+   "t": 32.433,
+   "what": "In-use box (a) at the foot of V1 with cords plugged in"
+  },
+  {
+   "file": "HlfalkyseHk_t062767.jpg",
+   "t": 62.767,
+   "what": "In-use NEMA 5-20R (c) under the sit-stand desk"
+  },
+  {
+   "file": "HlfalkyseHk_t073667.jpg",
+   "t": 73.667,
+   "what": "Where the low EMT 'terminates here': in-use 5-20R (e) and flush in-use receptacle (f)"
+  },
+  {
+   "file": "HlfalkyseHk_t093933.jpg",
+   "t": 93.933,
+   "what": "EMT V6 going up into the enclosure ceiling"
+  },
+  {
+   "file": "HlfalkyseHk_t095467.jpg",
+   "t": 95.467,
+   "what": "AMAZEMET heat exchanger: rotary switch and wall receptacle powering the AirGradient"
+  },
+  {
+   "file": "HlfalkyseHk_t104033.jpg",
+   "t": 104.033,
+   "what": "Hubbell twist-lock, plate engraved '120/208V 3Ø 5W'"
+  },
+  {
+   "file": "HlfalkyseHk_t106633.jpg",
+   "t": 106.633,
+   "what": "EMERGENCY DISCONNECT safety switch"
+  }
+ ]
+}

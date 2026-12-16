@@ -1,0 +1,1121 @@
+{
+ "video": "tiKVW2-SjcM",
+ "summary": "Part 3 of 7. Starts at the two Schneider/Square D VisiPacT heavy-duty disconnects on the atomizer enclosure's page-right face, right at the corner with the page-top wall (not on that wall as landmarks.txt has it). The right box is marked in yellow '1?M-2,4,6 Feeds X-For...' (line side of the transformer); the left box 'from xformer to equipment'. Both are ON; ratings and fuses are not readable. Of the four 1 in. EMT risers, the right box's left one climbs to the ceiling and enters the page-top wall ('goes into the wall'); the other three loop over the enclosure top at the corner and run along the page-top wall above the enclosure roof. From a ladder Sterling identifies 'our big atomizer one' going straight down, and another run that loops down through the roof beside the chilled-water drops. A gray EMT along the top of the page-top wall leads to the sink counter: a Leviton 20 A GFCI (5-20R) in the corner and a second 4 in. square receptacle box (USB charger plugged in), with a blanked two-gang stainless plate between them. Above the main sink is a flush Hubbell twist-lock, 30 A, plate engraved '120/208V 3Ø 5W', with no circuit label and concealed conduit. Its face (four ring slots plus a center contact) is not a standard NEMA L21-30R. No panel, breaker, transformer, or atomizer/heat-exchanger receptacle appears in this video.",
+ "items": [
+  {
+   "kind": "disconnect",
+   "description": "Heavy-duty safety switch (disconnect), the one nearer the corner with the page-top wall; per its own handwritten marking it feeds the transformer (line-side disconnect of the atomizer's 480 V to 400 V transformer).",
+   "labels": [
+    "Schneider Electric",
+    "VisiPacT",
+    "HEAVY DUTY SAFETY SWITCH",
+    "SQUARE D",
+    "red sticker: EMERGENCY DISCONNECT / DESCONEXION DE EMERGENCIA",
+    "white hazard label with red header and shock pictogram (text not readable)",
+    "catalog/rating label with QR code (not readable)",
+    "yellow marker on the top of the enclosure: '1?M-2,4,6 Feeds X-For...' (reads most like '1LM-2,4,6 Feeds X-For[mer]'; second character L or H not certain; rest of text cut off/not readable)"
+   ],
+   "status": "readable",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t015333.jpg",
+    "t": 15.333
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t015333.jpg",
+     "t": 15.333
+    },
+    {
+     "file": "tiKVW2-SjcM_t013267.jpg",
+     "t": 13.267
+    },
+    {
+     "file": "tiKVW2-SjcM_t024067.jpg",
+     "t": 24.067
+    },
+    {
+     "file": "tiKVW2-SjcM_t092633.jpg",
+     "t": 92.633
+    }
+   ],
+   "transcript": [
+    {
+     "t": "0:00.1",
+     "quote": "So I guess from here is where it gets a little bit trickier and more confusing."
+    },
+    {
+     "t": "1:27.5",
+     "quote": "then the question becomes, where do those route to?"
+    }
+   ],
+   "location": "Outside the atomizer enclosure, surface-mounted on its galvanized page-right face (x = 5.20, facing the sink / page-right wall), about 0.18 m from the inside corner where that face meets the CMU page-top wall (door 154-2 is on that wall, to the right). Box bottom about 1.05 m, top about 1.6 m above the floor. The strip doorway is about 0.4 m further left (page-bottom direction).",
+   "plan": {
+    "x": 5.28,
+    "y": 0.18,
+    "z": 1.33,
+    "pm": 0.25
+   },
+   "links": [
+    "tiKVW2-SjcM-03 (left conduit on its top) rises to the ceiling and enters the page-top wall (probably the supply from panel 1?M)",
+    "tiKVW2-SjcM-04 (right conduit on its top) rises and loops over the enclosure top (probably to the transformer)",
+    "same model as tiKVW2-SjcM-02, mounted beside it"
+   ],
+   "notes": "Handle up (ON) in all frames (24.067, 92.633). Amps, poles and fused/non-fused are not readable; the window (13.267) shows only internals. Per the renovation sheet the transformer's line-side disconnect is 60 A behind a 40 A breaker in a 480 V panel, which fits the '1?M-2,4,6' (a three-pole circuit 2,4,6) marking; '1HM' would be the expected name of a 480 V panel but the second character reads more like L. Placement differs from landmarks.txt (which puts disconnects 1 and 2 on the page-top wall at x 5.33/5.62): 92.633, 98.333 and 24.067 show both boxes on the galvanized enclosure face, in the same plane as the PVC strip doorway, at an inside corner with the CMU page-top wall.",
+   "id": "tiKVW2-SjcM-01"
+  },
+  {
+   "kind": "disconnect",
+   "description": "Second heavy-duty safety switch, the one nearer the strip doorway; its marking says it carries the transformer's output to the equipment (load-side disconnect for the atomizer).",
+   "labels": [
+    "Schneider Electric",
+    "VisiPacT",
+    "HEAVY DUTY SAFETY SWITCH",
+    "SQUARE D",
+    "red sticker: EMERGENCY DISCONNECT / DESCONEXION DE EMERGENCIA",
+    "white hazard label with red header and shock pictogram (text not readable)",
+    "catalog/rating label with QR code (not readable)",
+    "yellow marker on the top of the enclosure: 'from xformer to equipment'"
+   ],
+   "status": "readable",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t129667.jpg",
+    "t": 129.667
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t129667.jpg",
+     "t": 129.667
+    },
+    {
+     "file": "tiKVW2-SjcM_t024067.jpg",
+     "t": 24.067
+    },
+    {
+     "file": "tiKVW2-SjcM_t108333.jpg",
+     "t": 108.333
+    },
+    {
+     "file": "tiKVW2-SjcM_t128767.jpg",
+     "t": 128.767
+    }
+   ],
+   "transcript": [
+    {
+     "t": "1:27.5",
+     "quote": "then the question becomes, where do those route to?"
+    }
+   ],
+   "location": "Outside the enclosure on its galvanized page-right face (x = 5.20), about 0.43 m from the corner with the page-top wall, immediately left of the other disconnect and about 0.2-0.3 m right of the PVC strip doorway; box bottom about 1.05 m, top about 1.6 m.",
+   "plan": {
+    "x": 5.28,
+    "y": 0.43,
+    "z": 1.33,
+    "pm": 0.25
+   },
+   "links": [
+    "tiKVW2-SjcM-05 and tiKVW2-SjcM-06 are its two top conduits (one from the transformer, one to the atomizer, per the marking)",
+    "tiKVW2-SjcM-18 ('our big atomizer one') is probably the continuation of one of them"
+   ],
+   "notes": "Handle up (ON). Rating, fuse size and class not readable; the renovation sheet calls for a 60 A disconnect fused at 40 A here. Three loose ferrule fuses lie on the sink counter (tiKVW2-SjcM-16), possibly spares for it (not confirmed).",
+   "id": "tiKVW2-SjcM-02"
+  },
+  {
+   "kind": "conduit",
+   "description": "EMT from the top of the right disconnect (its left-hand hub) straight up past the enclosure top to the ceiling strut, over in an inverted U, diagonally across the ceiling, and into the top of the CMU page-top wall through a black sleeve/fitting.",
+   "labels": [
+    "none readable"
+   ],
+   "status": "readable",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t009967.jpg",
+    "t": 9.967
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t009967.jpg",
+     "t": 9.967
+    },
+    {
+     "file": "tiKVW2-SjcM_t001800.jpg",
+     "t": 1.8
+    },
+    {
+     "file": "tiKVW2-SjcM_t007467.jpg",
+     "t": 7.467
+    },
+    {
+     "file": "tiKVW2-SjcM_t008833.jpg",
+     "t": 8.833
+    }
+   ],
+   "transcript": [
+    {
+     "t": "0:05.7",
+     "quote": "that just goes into the wall for some reason."
+    }
+   ],
+   "location": "Room side of the enclosure's page-right face at the corner with the page-top wall; rises from about 1.6 m to the ceiling (about 4 m) and enters the page-top (east) wall at the wall-ceiling junction near x 5.2-5.5.",
+   "plan": {
+    "x": 5.25,
+    "y": 0.1,
+    "z": 2.9,
+    "pm": 0.5
+   },
+   "links": [
+    "runs from tiKVW2-SjcM-01 into the page-top wall (toward room 123 / the corridor side; panel not seen)"
+   ],
+   "notes": "Size not printed in view; looks the same as the 1 in. risers of the left box. Most likely the 480 V supply to the line-side disconnect (inference from the box marking '1?M-2,4,6 Feeds X-For...').",
+   "id": "tiKVW2-SjcM-03"
+  },
+  {
+   "kind": "conduit",
+   "description": "EMT from the top of the right disconnect (right-hand hub), 'the shorter one': up the enclosure face to its top edge at the corner, then loops over the edge beside the big white insulated pipe and down on the enclosure-roof side.",
+   "labels": [
+    "none readable"
+   ],
+   "status": "estimate",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t017967.jpg",
+    "t": 17.967
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t017967.jpg",
+     "t": 17.967
+    },
+    {
+     "file": "tiKVW2-SjcM_t024067.jpg",
+     "t": 24.067
+    },
+    {
+     "file": "tiKVW2-SjcM_t004200.jpg",
+     "t": 4.2
+    },
+    {
+     "file": "tiKVW2-SjcM_t028267.jpg",
+     "t": 28.267
+    }
+   ],
+   "transcript": [
+    {
+     "t": "0:11.8",
+     "quote": "And then this one, the shorter one, goes kind of up that way and down."
+    }
+   ],
+   "location": "Room side of the enclosure's page-right face, about 0.2 m from the page-top wall corner; vertical from about 1.6 m to the enclosure top (about 3.2 m), then a U-bend over the top edge next to the white pipe's wall escutcheon.",
+   "plan": {
+    "x": 5.22,
+    "y": 0.22,
+    "z": 2.6,
+    "pm": 0.5
+   },
+   "links": [
+    "from tiKVW2-SjcM-01; probably continues along the page-top wall above the enclosure roof (tiKVW2-SjcM-20) toward the transformer (not seen)"
+   ],
+   "notes": "Which loop at the corner belongs to which riser could not be followed with certainty; destination not seen in this video. The transformer itself does not appear.",
+   "id": "tiKVW2-SjcM-04"
+  },
+  {
+   "kind": "conduit",
+   "description": "1 in. EMT from the top of the left disconnect (left-hand hub, nearer the strip door): up the enclosure face, then 'up and around' over the enclosure top edge at the corner.",
+   "labels": [
+    "printed on the tube: '... 1 INCH ...' and 'SILVERSLICK' (partly legible)",
+    "one-hole strap stamped '1\" EMT' with UL mark"
+   ],
+   "status": "readable",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t131200.jpg",
+    "t": 131.2
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t131200.jpg",
+     "t": 131.2
+    },
+    {
+     "file": "tiKVW2-SjcM_t133100.jpg",
+     "t": 133.1
+    },
+    {
+     "file": "tiKVW2-SjcM_t024067.jpg",
+     "t": 24.067
+    },
+    {
+     "file": "tiKVW2-SjcM_t028267.jpg",
+     "t": 28.267
+    }
+   ],
+   "transcript": [
+    {
+     "t": "0:22.8",
+     "quote": "these two bigger ones go up and around as well."
+    }
+   ],
+   "location": "Room side of the enclosure's page-right face, about 0.38 m from the page-top wall corner, vertical from about 1.6 m to the enclosure top (about 3.2 m), then loops over the top edge at the corner.",
+   "plan": {
+    "x": 5.22,
+    "y": 0.38,
+    "z": 2.6,
+    "pm": 0.5
+   },
+   "links": [
+    "from tiKVW2-SjcM-02; one of this pair is probably 'our big atomizer one' (tiKVW2-SjcM-18), the other probably comes from the transformer"
+   ],
+   "notes": "Bright galvanized finish. Exact far end not seen.",
+   "id": "tiKVW2-SjcM-05"
+  },
+  {
+   "kind": "conduit",
+   "description": "Second EMT from the top of the left disconnect (right-hand hub), matte gray finish with a product sticker; also goes 'up and around' over the enclosure top at the corner.",
+   "labels": [
+    "sticker: '1\" x 10 Ft [E or F]asTrak Plus E...' (partly legible), 'MADE IN U...'"
+   ],
+   "status": "readable",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t131200.jpg",
+    "t": 131.2
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t131200.jpg",
+     "t": 131.2
+    },
+    {
+     "file": "tiKVW2-SjcM_t024067.jpg",
+     "t": 24.067
+    },
+    {
+     "file": "tiKVW2-SjcM_t028267.jpg",
+     "t": 28.267
+    },
+    {
+     "file": "tiKVW2-SjcM_t030633.jpg",
+     "t": 30.633
+    }
+   ],
+   "transcript": [
+    {
+     "t": "0:22.8",
+     "quote": "these two bigger ones go up and around as well."
+    }
+   ],
+   "location": "Room side of the enclosure's page-right face, about 0.45 m from the page-top wall corner; vertical from about 1.6 m to the enclosure top, then loops over the top edge at the corner beside the white insulated pipe.",
+   "plan": {
+    "x": 5.22,
+    "y": 0.47,
+    "z": 2.6,
+    "pm": 0.5
+   },
+   "links": [
+    "from tiKVW2-SjcM-02; pairs with tiKVW2-SjcM-05"
+   ],
+   "notes": "Sticker gives 1 in. x 10 ft, so 1 in. EMT. The two large U-loops at the corner (28.267, 4.2) are matte gray like this tube.",
+   "id": "tiKVW2-SjcM-06"
+  },
+  {
+   "kind": "conduit",
+   "description": "Gray EMT running horizontally along the top of the CMU page-top wall (at the wall-ceiling junction), from above the enclosure corner across over door 154-2 toward the page-right corner; per Sterling it leads to the two counter receptacles.",
+   "labels": [
+    "none readable"
+   ],
+   "status": "estimate",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t034233.jpg",
+    "t": 34.233
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t034233.jpg",
+     "t": 34.233
+    },
+    {
+     "file": "tiKVW2-SjcM_t007467.jpg",
+     "t": 7.467
+    },
+    {
+     "file": "tiKVW2-SjcM_t008833.jpg",
+     "t": 8.833
+    },
+    {
+     "file": "tiKVW2-SjcM_t001800.jpg",
+     "t": 1.8
+    }
+   ],
+   "transcript": [
+    {
+     "t": "0:34.5",
+     "quote": "And this along here gets us to two, looks like they've got the ground fault, or at least one of them."
+    }
+   ],
+   "location": "Top of the page-top (east) wall, about 3.9-4.1 m up, strapped to the bond beam, from about x 5.2 to the page-right corner (x about 7.8); to the left it continues above the enclosure roof along the same wall (seen from the ladder at 139.5 and 144.333).",
+   "plan": {
+    "x": 6.5,
+    "y": 0.05,
+    "z": 4.0,
+    "pm": 1.3
+   },
+   "links": [
+    "probably continues down the page-top/page-right corner as tiKVW2-SjcM-10 to tiKVW2-SjcM-11 (the junction at the top of the corner is not in view)"
+   ],
+   "notes": "Upstream source not seen. The pan along it at 0:32-0:37 goes straight to the counter receptacles, which is what Sterling describes.",
+   "id": "tiKVW2-SjcM-07"
+  },
+  {
+   "kind": "conduit",
+   "description": "Group of three thin galvanized EMT plus one darker conduit running along the ceiling above the enclosure, held on unistrut, among foil-jacketed insulated pipes, a black sprinkler pipe and white PVC pipes.",
+   "labels": [
+    "none readable"
+   ],
+   "status": "estimate",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t024067.jpg",
+    "t": 24.067
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t024067.jpg",
+     "t": 24.067
+    },
+    {
+     "file": "tiKVW2-SjcM_t025000.jpg",
+     "t": 25.0
+    }
+   ],
+   "transcript": [],
+   "location": "At the ceiling (about 4 m) above the enclosure near its page-right face, running toward the page-left over the enclosure.",
+   "plan": {
+    "x": 4.5,
+    "y": 1.0,
+    "z": 4.0,
+    "pm": 1.0
+   },
+   "links": [],
+   "notes": "Not discussed and not traced; ends not seen.",
+   "id": "tiKVW2-SjcM-08"
+  },
+  {
+   "kind": "other",
+   "description": "Linear LED light fixture (bright strip) hung from unistrut below the ceiling near the page-top wall.",
+   "labels": [
+    "none readable"
+   ],
+   "status": "estimate",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t034233.jpg",
+    "t": 34.233
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t034233.jpg",
+     "t": 34.233
+    }
+   ],
+   "transcript": [],
+   "location": "Room side (outside the enclosure), hung below the ceiling near the page-top wall between the enclosure corner and door 154-2.",
+   "plan": {
+    "x": 6.3,
+    "y": 0.8,
+    "z": 3.8,
+    "pm": 0.8
+   },
+   "links": [],
+   "notes": "Room lighting; only its lit tube is visible, no switch or feed seen.",
+   "id": "tiKVW2-SjcM-09"
+  },
+  {
+   "kind": "conduit",
+   "description": "EMT coming down the inside corner of the page-top and page-right walls from near the ceiling, bending at counter height into the left side of the GFCI box.",
+   "labels": [
+    "none readable"
+   ],
+   "status": "readable",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t038933.jpg",
+    "t": 38.933
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t038933.jpg",
+     "t": 38.933
+    },
+    {
+     "file": "tiKVW2-SjcM_t036967.jpg",
+     "t": 36.967
+    },
+    {
+     "file": "tiKVW2-SjcM_t043167.jpg",
+     "t": 43.167
+    }
+   ],
+   "transcript": [
+    {
+     "t": "0:39.8",
+     "quote": "looks like they've got the ground fault, or at least one of them."
+    }
+   ],
+   "location": "On the CMU page-right wall within about 0.1 m of its corner with the page-top wall (above the cup sink at the end of the L-shaped counter), vertical from about 4 m down to about 1.05 m, then horizontal about 0.3 m into the GFCI box.",
+   "plan": {
+    "x": 7.82,
+    "y": 0.1,
+    "z": 2.5,
+    "pm": 0.3
+   },
+   "links": [
+    "feeds tiKVW2-SjcM-11; probably the continuation of tiKVW2-SjcM-07"
+   ],
+   "notes": "About 1/2 in. EMT judging by its size against the 4 in. box (estimate).",
+   "id": "tiKVW2-SjcM-10"
+  },
+  {
+   "kind": "receptacle",
+   "description": "GFCI duplex receptacle, NEMA 5-20R (T-slot neutral on both outlets), gray, Leviton, in a surface 4 in. square box with a raised cover; green indicator lit.",
+   "labels": [
+    "LEVITON",
+    "RESET",
+    "TEST",
+    "FOLLOW INSTRUCTIONS / SUIVEZ INSTRUCTIONS",
+    "raised cover stamped with a cubic-inch rating (reads like '5.5 CU IN', partly legible)"
+   ],
+   "status": "readable",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t080433.jpg",
+    "t": 80.433
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t080433.jpg",
+     "t": 80.433
+    },
+    {
+     "file": "tiKVW2-SjcM_t038933.jpg",
+     "t": 38.933
+    },
+    {
+     "file": "tiKVW2-SjcM_t082333.jpg",
+     "t": 82.333
+    },
+    {
+     "file": "tiKVW2-SjcM_t043167.jpg",
+     "t": 43.167
+    }
+   ],
+   "transcript": [
+    {
+     "t": "0:39.8",
+     "quote": "looks like they've got the ground fault, or at least one of them."
+    },
+    {
+     "t": "0:44.8",
+     "quote": "At least one of them has the ground fault."
+    }
+   ],
+   "location": "Page-right wall above the sink counter backsplash, about 0.4 m from the corner with the page-top wall; box center about 1.05 m above the floor (just above the black backsplash).",
+   "plan": {
+    "x": 7.8,
+    "y": 0.4,
+    "z": 1.05,
+    "pm": 0.25
+   },
+   "links": [
+    "fed by tiKVW2-SjcM-10; tiKVW2-SjcM-12 continues from its right side to tiKVW2-SjcM-14"
+   ],
+   "notes": "120 V, 20 A configuration. Nothing plugged in. No circuit number on it. The renovation sheet lists 'Counter, 120 V, GFCI, 1PA-20', which this likely is (not confirmed by any label). A rectangular patch/recess in the CMU just left of the box (38.933, 80.433), possibly an old opening.",
+   "id": "tiKVW2-SjcM-11"
+  },
+  {
+   "kind": "conduit",
+   "description": "EMT along the backsplash from the right side of the GFCI box to the second receptacle box, held by one-hole straps, passing in front of a blank stainless plate.",
+   "labels": [
+    "none readable"
+   ],
+   "status": "readable",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t043167.jpg",
+    "t": 43.167
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t043167.jpg",
+     "t": 43.167
+    },
+    {
+     "file": "tiKVW2-SjcM_t037433.jpg",
+     "t": 37.433
+    },
+    {
+     "file": "tiKVW2-SjcM_t082333.jpg",
+     "t": 82.333
+    },
+    {
+     "file": "tiKVW2-SjcM_t040700.jpg",
+     "t": 40.7
+    }
+   ],
+   "transcript": [],
+   "location": "Page-right wall, about 1.05 m above the floor, from y about 0.4 to about 1.45 (between the two counter receptacles).",
+   "plan": {
+    "x": 7.83,
+    "y": 0.92,
+    "z": 1.05,
+    "pm": 0.45
+   },
+   "links": [
+    "from tiKVW2-SjcM-11 to tiKVW2-SjcM-14",
+    "passes in front of tiKVW2-SjcM-13"
+   ],
+   "notes": "About 1/2 in. EMT (estimate). Box B is the end of the surface run; nothing continues to the twist-lock.",
+   "id": "tiKVW2-SjcM-12"
+  },
+  {
+   "kind": "junction_box",
+   "description": "Two-gang stainless steel blank cover plate (four screws) flush on the CMU, with the surface EMT running across in front of it: a blanked-off flush box.",
+   "labels": [
+    "none"
+   ],
+   "status": "readable",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t043167.jpg",
+    "t": 43.167
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t043167.jpg",
+     "t": 43.167
+    },
+    {
+     "file": "tiKVW2-SjcM_t037800.jpg",
+     "t": 37.8
+    },
+    {
+     "file": "tiKVW2-SjcM_t082333.jpg",
+     "t": 82.333
+    }
+   ],
+   "transcript": [],
+   "location": "Page-right wall above the counter backsplash, about 0.5 m right of the GFCI box (about 1.05 m up).",
+   "plan": {
+    "x": 7.86,
+    "y": 0.9,
+    "z": 1.03,
+    "pm": 0.35
+   },
+   "links": [
+    "tiKVW2-SjcM-12 passes in front of it"
+   ],
+   "notes": "Probably a pre-renovation flush outlet box, now blank; what is behind it is unknown.",
+   "id": "tiKVW2-SjcM-13"
+  },
+  {
+   "kind": "receptacle",
+   "description": "Duplex receptacle (gray, appears NEMA 5-20R with T-slot; not a GFCI device) in a surface 4 in. square box with a raised cover, at the end of the counter EMT run; a white USB charger is plugged into the top outlet.",
+   "labels": [
+    "none readable"
+   ],
+   "status": "estimate",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t045933.jpg",
+    "t": 45.933
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t045933.jpg",
+     "t": 45.933
+    },
+    {
+     "file": "tiKVW2-SjcM_t078000.jpg",
+     "t": 78.0
+    },
+    {
+     "file": "tiKVW2-SjcM_t041400.jpg",
+     "t": 41.4
+    },
+    {
+     "file": "tiKVW2-SjcM_t073600.jpg",
+     "t": 73.6
+    }
+   ],
+   "transcript": [
+    {
+     "t": "0:34.5",
+     "quote": "this along here gets us to two, looks like they've got the ground fault, or at least one of them."
+    }
+   ],
+   "location": "Page-right wall above the counter backsplash, about 1.05 m up, about 0.55 m left of the twist-lock and the main sink faucet (deck eyewash between them).",
+   "plan": {
+    "x": 7.8,
+    "y": 1.45,
+    "z": 1.05,
+    "pm": 0.45
+   },
+   "links": [
+    "fed by tiKVW2-SjcM-12 from tiKVW2-SjcM-11",
+    "tiKVW2-SjcM-15 is plugged into its top outlet"
+   ],
+   "notes": "Whether it is GFCI-protected downstream of the GFCI was not shown (not tested in the video). Y position uncertain because no frame shows it together with the GFCI box.",
+   "id": "tiKVW2-SjcM-14"
+  },
+  {
+   "kind": "cord",
+   "description": "White USB power adapter plugged into the top outlet of the counter receptacle box B, with a white USB cable lying across the counter.",
+   "labels": [
+    "none readable"
+   ],
+   "status": "readable",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t045933.jpg",
+    "t": 45.933
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t045933.jpg",
+     "t": 45.933
+    },
+    {
+     "file": "tiKVW2-SjcM_t078000.jpg",
+     "t": 78.0
+    },
+    {
+     "file": "tiKVW2-SjcM_t040700.jpg",
+     "t": 40.7
+    }
+   ],
+   "transcript": [],
+   "location": "In receptacle box B on the page-right wall, cable on the countertop.",
+   "plan": {
+    "x": 7.75,
+    "y": 1.45,
+    "z": 1.05,
+    "pm": 0.45
+   },
+   "links": [
+    "plugged into tiKVW2-SjcM-14"
+   ],
+   "notes": "The cable's far end is not seen connected to anything (phones lie on the counter nearby). A loose Raspberry Pi 5 board and another small white adapter on the counter (43.167) are not plugged in.",
+   "id": "tiKVW2-SjcM-15"
+  },
+  {
+   "kind": "other",
+   "description": "Three loose cartridge fuses (green labels, copper ferrule ends) and a small packet lying on the sink counter.",
+   "labels": [
+    "fuse labels not readable (barcode and small print only)",
+    "packet label not readable"
+   ],
+   "status": "estimate",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t075367.jpg",
+    "t": 75.367
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t075367.jpg",
+     "t": 75.367
+    },
+    {
+     "file": "tiKVW2-SjcM_t048033.jpg",
+     "t": 48.033
+    },
+    {
+     "file": "tiKVW2-SjcM_t041400.jpg",
+     "t": 41.4
+    },
+    {
+     "file": "tiKVW2-SjcM_t073600.jpg",
+     "t": 73.6
+    }
+   ],
+   "transcript": [],
+   "location": "On the countertop along the page-right wall, between counter receptacle box B and the main sink, left of the twist-lock.",
+   "plan": {
+    "x": 7.6,
+    "y": 1.8,
+    "z": 0.93,
+    "pm": 0.5
+   },
+   "links": [
+    "possibly spares for the fused disconnect tiKVW2-SjcM-02 (not confirmed)"
+   ],
+   "notes": "Ferrule type, slender (length about 5-6 times the diameter), which fits 600 V Class R/H ferrule fuses rather than Class J; rating and class not readable.",
+   "id": "tiKVW2-SjcM-16"
+  },
+  {
+   "kind": "receptacle",
+   "description": "Flush locking (twist-lock) receptacle, Hubbell, black face, behind a stainless steel single-gang plate engraved in red '120/208V 3Ø 5W'; 30 A. Face shows four curved slots around the ring (one with an L-hook) plus a gray center insert with a slot, so five contacts, which does not match the standard NEMA L21-30R face (five slots on the ring, no center contact).",
+   "labels": [
+    "plate engraving (red): 120/208V 3Ø 5W",
+    "ring top: HUBBELL VARI-LOAD TWIST-LOCK ® (middle word slightly blurred)",
+    "ring bottom, partly legible: '... 30A. ...' (left) and '... 30 A. [digits not readable] V. MAX.' plus a UL mark (right)",
+    "no circuit or panel label on or near the plate"
+   ],
+   "status": "readable",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t068967.jpg",
+    "t": 68.967
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t068967.jpg",
+     "t": 68.967
+    },
+    {
+     "file": "tiKVW2-SjcM_t054900.jpg",
+     "t": 54.9
+    },
+    {
+     "file": "tiKVW2-SjcM_t075367.jpg",
+     "t": 75.367
+    },
+    {
+     "file": "tiKVW2-SjcM_t073600.jpg",
+     "t": 73.6
+    }
+   ],
+   "transcript": [
+    {
+     "t": "0:46.9",
+     "quote": "And then here we've got a, oh wow, for whatever reason, we've got that."
+    },
+    {
+     "t": "0:57.5",
+     "quote": "I don't totally understand why that would be a 208 volt, and what exactly that means, but, sure, we've got a twist lock."
+    },
+    {
+     "t": "1:22.2",
+     "quote": "Yeah, I wonder why there's a 208 volt showing right there."
+    }
+   ],
+   "location": "Flush in the CMU page-right wall just above the counter backsplash (plate bottom about 0.04 m above it; center about 1.1 m above the floor), directly behind and slightly left of the main sink faucet, under the wood upper cabinet.",
+   "plan": {
+    "x": 7.86,
+    "y": 2.0,
+    "z": 1.1,
+    "pm": 0.5
+   },
+   "links": [
+    "not connected to the surface EMT: the counter run ends at tiKVW2-SjcM-14 about 0.55 m to its left; its conduit is concealed in the wall"
+   ],
+   "notes": "Three-phase 4-wire wye 120/208 V, 4-pole 5-wire (grounding), 30 A. Not on the renovation's electrical list, and flush-mounted unlike the renovation's surface EMT, so probably pre-existing. Nothing plugged in. NEMA designation not printed in a readable place; the face suggests a non-NEMA Hubbell configuration. Confirm the catalog number on site. Route of its conduit not visible (concealed). Its 120/208 V rating is consistent with a 208Y/120 V panel in this area, such as 1PA.",
+   "id": "tiKVW2-SjcM-17"
+  },
+  {
+   "kind": "conduit",
+   "description": "'Our big atomizer one': per Sterling, the big EMT on top that goes directly down from the run over the enclosure into the enclosure; seen as a large gray EMT arching over the enclosure's top edge near the page-top wall corner.",
+   "labels": [
+    "none readable"
+   ],
+   "status": "estimate",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t135833.jpg",
+    "t": 135.833
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t135833.jpg",
+     "t": 135.833
+    },
+    {
+     "file": "tiKVW2-SjcM_t136833.jpg",
+     "t": 136.833
+    },
+    {
+     "file": "tiKVW2-SjcM_t137967.jpg",
+     "t": 137.967
+    },
+    {
+     "file": "tiKVW2-SjcM_t139500.jpg",
+     "t": 139.5
+    }
+   ],
+   "transcript": [
+    {
+     "t": "2:14.9",
+     "quote": "So this big one on top that just goes directly down there, and so that's our big atomizer one."
+    }
+   ],
+   "location": "Above the enclosure roof (about 3.2-3.6 m) next to the page-top wall, near the enclosure's page-right corner, dropping into the enclosure.",
+   "plan": {
+    "x": 4.8,
+    "y": 0.2,
+    "z": 3.4,
+    "pm": 1.0
+   },
+   "links": [
+    "probably the continuation of tiKVW2-SjcM-05 or tiKVW2-SjcM-06 from tiKVW2-SjcM-02 ('to equipment'); feeds the atomizer's 400 V receptacle (not shown in this video)"
+   ],
+   "notes": "The exact drop point through the roof is not clearly visible in the frames; position is an estimate.",
+   "id": "tiKVW2-SjcM-18"
+  },
+  {
+   "kind": "conduit",
+   "description": "Small flexible metal-armored cable (MC/AC type, or small flexible conduit), hanging from a fitting at the ceiling near the page-top wall down onto the enclosure roof and lying across the roof (a yellow band on it; a black band on the hanging part).",
+   "labels": [
+    "none readable"
+   ],
+   "status": "estimate",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t140233.jpg",
+    "t": 140.233
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t140233.jpg",
+     "t": 140.233
+    },
+    {
+     "file": "tiKVW2-SjcM_t143333.jpg",
+     "t": 143.333
+    },
+    {
+     "file": "tiKVW2-SjcM_t160500.jpg",
+     "t": 160.5
+    },
+    {
+     "file": "tiKVW2-SjcM_t135833.jpg",
+     "t": 135.833
+    }
+   ],
+   "transcript": [],
+   "location": "From the ceiling near the page-top wall above the enclosure's page-right end, diagonally down onto the enclosure roof, then across the roof toward the page-left, where a white unit marked QUEST (the dehumidifier on the roof) is visible in the distance (136.833).",
+   "plan": {
+    "x": 4.3,
+    "y": 0.6,
+    "z": 3.3,
+    "pm": 1.2
+   },
+   "links": [
+    "possibly feeds the Quest dehumidifier on the enclosure roof (not confirmed)"
+   ],
+   "notes": "Several more armored cables with yellow markers lie further back on the roof (146.5); not traced. May be one cable or more than one.",
+   "id": "tiKVW2-SjcM-19"
+  },
+  {
+   "kind": "conduit",
+   "description": "Two parallel horizontal EMT runs on the CMU page-top wall above the enclosure roof, with set-screw couplings and one-hole straps, heading from the corner toward the page-left; the lower one 'heads down that way on the bottom'.",
+   "labels": [
+    "tube printing partly legible: '... WHEATLAND TUBE ...' (140.233)",
+    "another stick has a black maker logo (possibly 'NUCOR', not certain) (151.6)"
+   ],
+   "status": "estimate",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t151600.jpg",
+    "t": 151.6
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t151600.jpg",
+     "t": 151.6
+    },
+    {
+     "file": "tiKVW2-SjcM_t140233.jpg",
+     "t": 140.233
+    },
+    {
+     "file": "tiKVW2-SjcM_t138767.jpg",
+     "t": 138.767
+    },
+    {
+     "file": "tiKVW2-SjcM_t149467.jpg",
+     "t": 149.467
+    }
+   ],
+   "transcript": [
+    {
+     "t": "2:25.9",
+     "quote": "And then this one heads down that way on the bottom. Looks like, looks like it loops around just..."
+    }
+   ],
+   "location": "Page-top (east) wall above the enclosure roof, about 0.3-0.6 m above the roof (z about 3.5-3.8 m), above a copper pipe, from the page-right end of the enclosure toward the page-left.",
+   "plan": {
+    "x": 3.6,
+    "y": 0.05,
+    "z": 3.6,
+    "pm": 1.5
+   },
+   "links": [
+    "probably continuations of the risers tiKVW2-SjcM-04/-05/-06 after their U-loops at the corner",
+    "one of them drops through the roof as tiKVW2-SjcM-21"
+   ],
+   "notes": "Which riser feeds which run could not be followed. The far ends (the transformer location) are not seen in this video.",
+   "id": "tiKVW2-SjcM-20"
+  },
+  {
+   "kind": "conduit",
+   "description": "EMT that comes along the page-top wall above the roof, turns down in an inverted U ('loops straight around') and drops vertically through the enclosure roof beside a white PVC chilled-water pipe elbow and the vertical white pipe drops.",
+   "labels": [
+    "none readable"
+   ],
+   "status": "estimate",
+   "clearest": {
+    "file": "tiKVW2-SjcM_t143333.jpg",
+    "t": 143.333
+   },
+   "frames": [
+    {
+     "file": "tiKVW2-SjcM_t143333.jpg",
+     "t": 143.333
+    },
+    {
+     "file": "tiKVW2-SjcM_t153567.jpg",
+     "t": 153.567
+    },
+    {
+     "file": "tiKVW2-SjcM_t155433.jpg",
+     "t": 155.433
+    },
+    {
+     "file": "tiKVW2-SjcM_t144333.jpg",
+     "t": 144.333
+    }
+   ],
+   "transcript": [
+    {
+     "t": "2:42.9",
+     "quote": "Okay, yeah, I can tell from looking, looking back there. So yeah, it loops straight around."
+    }
+   ],
+   "location": "On top of the enclosure against the page-top wall, beside the white chilled-water pipe elbow (probably at the 'chilled-water and power drops' near x 1.9); drops from about 3.6 m through the roof at about 3.2 m.",
+   "plan": {
+    "x": 2.0,
+    "y": 0.1,
+    "z": 3.3,
+    "pm": 1.0
+   },
+   "links": [
+    "continuation of one run in tiKVW2-SjcM-20",
+    "probably the power drop at the landmark 'Chilled-water and power drops' (x 1.92)"
+   ],
+   "notes": "Distance from the camera is uncertain; a brass wing-nut fitting on the copper pipe beside it is plumbing, not electrical.",
+   "id": "tiKVW2-SjcM-21"
+  }
+ ],
+ "privacy": [
+  {
+   "file": "tiKVW2-SjcM_t013267.jpg",
+   "what": "faint reflection of a person's face in the clear viewing window of the right disconnect",
+   "box": [
+    0.176,
+    0.557,
+    0.343,
+    0.635
+   ]
+  },
+  {
+   "file": "tiKVW2-SjcM_t013833.jpg",
+   "what": "possible very faint reflection of the person's head in the same disconnect window (not clearly a face; flagged to be safe)",
+   "box": [
+    0.236,
+    0.807,
+    0.421,
+    0.906
+   ]
+  }
+ ],
+ "wide_frames": [
+  {
+   "what": "best room view: enclosure page-right face with both disconnects and their four risers, the open strip doorway (atomizer equipment inside), the inside corner with the CMU page-top wall, copper pipe, trash cans, door 154-2",
+   "file": "tiKVW2-SjcM_t092633.jpg",
+   "t": 92.633
+  },
+  {
+   "what": "same wall from a little further left, strip curtain at the left edge",
+   "file": "tiKVW2-SjcM_t098333.jpg",
+   "t": 98.333
+  },
+  {
+   "what": "same wall, wider, from the room",
+   "file": "tiKVW2-SjcM_t089167.jpg",
+   "t": 89.167
+  },
+  {
+   "what": "looking up at both disconnects, all four risers, the strip doorway, enclosure top edge and ceiling conduits",
+   "file": "tiKVW2-SjcM_t024067.jpg",
+   "t": 24.067
+  },
+  {
+   "what": "both disconnects and the corner, risers going up",
+   "file": "tiKVW2-SjcM_t001033.jpg",
+   "t": 1.033
+  },
+  {
+   "what": "risers up to the enclosure top and ceiling at the corner with the page-top wall; R1 crossing to the wall",
+   "file": "tiKVW2-SjcM_t009967.jpg",
+   "t": 9.967
+  },
+  {
+   "what": "top of the page-top wall above door 154-2 with the wall-top EMT, pipes and a light fixture",
+   "file": "tiKVW2-SjcM_t034233.jpg",
+   "t": 34.233
+  },
+  {
+   "what": "counter corner (page-top/page-right): EMT drop, GFCI box, cup sink",
+   "file": "tiKVW2-SjcM_t038933.jpg",
+   "t": 38.933
+  },
+  {
+   "what": "sink counter on the page-right wall: box B, twist-lock, eyewash, sink, upper cabinet",
+   "file": "tiKVW2-SjcM_t073600.jpg",
+   "t": 73.6
+  },
+  {
+   "what": "from the ladder: page-top wall above the enclosure roof with EMT runs, copper pipe and armored cable",
+   "file": "tiKVW2-SjcM_t151600.jpg",
+   "t": 151.6
+  },
+  {
+   "what": "from the ladder: across the enclosure roof toward the page-left (pipes, armored cable, ceiling)",
+   "file": "tiKVW2-SjcM_t135833.jpg",
+   "t": 135.833
+  }
+ ],
+ "showcase": [
+  {
+   "what": "both disconnects with their risers (wide, looking up)",
+   "file": "tiKVW2-SjcM_t024067.jpg",
+   "t": 24.067
+  },
+  {
+   "what": "right disconnect top marking '1?M-2,4,6 Feeds X-For...'",
+   "file": "tiKVW2-SjcM_t015333.jpg",
+   "t": 15.333
+  },
+  {
+   "what": "left disconnect top marking 'from xformer to equipment'",
+   "file": "tiKVW2-SjcM_t129667.jpg",
+   "t": 129.667
+  },
+  {
+   "what": "R1 crossing the ceiling into the page-top wall; U-loops at the corner",
+   "file": "tiKVW2-SjcM_t008833.jpg",
+   "t": 8.833
+  },
+  {
+   "what": "counter: EMT drop in the corner into the GFCI box",
+   "file": "tiKVW2-SjcM_t038933.jpg",
+   "t": 38.933
+  },
+  {
+   "what": "Leviton 20 A GFCI close-up",
+   "file": "tiKVW2-SjcM_t080433.jpg",
+   "t": 80.433
+  },
+  {
+   "what": "receptacle box B with the USB charger, end of the EMT run",
+   "file": "tiKVW2-SjcM_t045933.jpg",
+   "t": 45.933
+  },
+  {
+   "what": "twist-lock plate '120/208V 3Ø 5W'",
+   "file": "tiKVW2-SjcM_t054900.jpg",
+   "t": 54.9
+  },
+  {
+   "what": "twist-lock face: HUBBELL VARI-LOAD TWIST-LOCK, five openings",
+   "file": "tiKVW2-SjcM_t068967.jpg",
+   "t": 68.967
+  },
+  {
+   "what": "from the ladder: EMT loops down through the enclosure roof beside the chilled-water pipe; armored cable",
+   "file": "tiKVW2-SjcM_t143333.jpg",
+   "t": 143.333
+  }
+ ]
+}

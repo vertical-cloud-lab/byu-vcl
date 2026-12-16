@@ -1,0 +1,1550 @@
+{
+ "video": "UZ6DOAEWNPg",
+ "summary": "Sterling traces the two Schneider Electric / Square D VisiPacT heavy-duty safety switches (3-pole, 60 A, 600 V AC/DC, NEMA 1), both handles ON. The right one, VHU362 (non-fusible), is hand-marked '1LH-2,4,6 Feeds X-former'. Its line conduit goes straight up into the ceiling (Sterling guesses 'building ground'; more likely the feeder from panel 1LH), and its load conduit goes 'up and all the way around' to the floor transformer in the page-left corner. The left one, VH362 (fusible), is hand-marked 'from x former to equipment': one conduit back from the transformer, the other 'going to the atomizer'. So the chain is 1LH-2,4,6 -> VHU362 -> transformer -> VH362 -> atomizer, hardwired; no receptacle feeds the atomizer here. Doors stay closed, so fuse class and rating are not visible. The transformer nameplate is in frame but blurred: no kVA or voltages (maybe Federal Pacific). Sterling says it steps down 'to 400 or whatever it was', and concludes that nothing else in the enclosure is on these two switches. Also seen: a NEMA 5-20R duplex on the enclosure's top edge, a power strip and a conduit with a 4 in box by the H2D, a high wall receptacle under the ceiling, armored flex and EMT on and above the roof, and the atomizer's red rotary main switch through the strips. The heat exchanger's feed isn't shown. Placement fix: the disconnects are on the enclosure's page-right face (x = 5.20) between the page-top wall corner and that face's strip door, not on the page-top wall as landmarks.txt says. Each item lists its clearest frame first.",
+ "items": [
+  {
+   "id": "UZ6DOAEWNPg-01",
+   "kind": "disconnect",
+   "description": "Schneider Electric / Square D VisiPacT heavy-duty safety switch VH362: 3-pole, 60 A, 600 V AC/DC, NEMA Type 1, fusible. Left switch of the pair, hand-marked 'from x former to equipment', so it sits between the transformer secondary and the atomizer. Handle up at ON.",
+   "labels": [
+    "Catalog label: VH362 / Type 1 / 60A / 600V~ / 600V⎓ / 15262142",
+    "Handwritten in gold marker on top of the cover: from x former to equipment",
+    "Green strip: VisiPacT / Schneider Electric",
+    "HEAVY DUTY SAFETY SWITCH / INTERRUPTOR DE SEGURIDAD DE SERVICIO PESADO / INTERRUPTEUR DE SÉCURITÉ À FORT CALIBRE",
+    "SQUARE D",
+    "Red sticker: EMERGENCY DISCONNECT / DESCONEXIÓN DE EMERGENCIA (small print GDE63166, probable reading)",
+    "Danger label: DANGER / HAZARD OF ELECTRIC SHOCK, EXPLOSION OR ARC FLASH (same label as on VHU362, see UZ6DOAEWNPg-02; side code JYT53013, probable reading)",
+    "Embossed on the cover by the handle: ON | (top) and O OFF (bottom)"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t035367.jpg",
+     "t": 35.367
+    },
+    {
+     "file": "UZ6DOAEWNPg_t077767.jpg",
+     "t": 77.767
+    },
+    {
+     "file": "UZ6DOAEWNPg_t057500.jpg",
+     "t": 57.5
+    },
+    {
+     "file": "UZ6DOAEWNPg_t008200.jpg",
+     "t": 8.2
+    }
+   ],
+   "transcript": [
+    {
+     "t": 33.12,
+     "quote": "and these are 600 volts, 60 amp, 600 volts, 60 amp, 600 volts, these ones have fuses"
+    },
+    {
+     "t": 52.46,
+     "quote": "these two are kind of connected with each other"
+    },
+    {
+     "t": 63.02,
+     "quote": "I can tell from the back here, here, there's nothing going on behind it, it's just these four"
+    },
+    {
+     "t": 110.55,
+     "quote": "nothing relates to these two, everything else, electrically in the enclosure is tied to some other, uh, some other system"
+    }
+   ],
+   "location": "Outside the enclosure, on its page-right face (x = 5.20) facing the sink side; the left switch of the pair (page-bottom side), with the face's strip-door jamb 0.2-0.3 m to its left; cover centered about 1.3-1.5 m above the floor; about 0.5 m from the page-top CMU wall corner.",
+   "plan": {
+    "x": 5.29,
+    "y": 0.53,
+    "z": 1.4,
+    "pm": 0.25
+   },
+   "links": [
+    "EMT UZ6DOAEWNPg-03 leaves its top-left hub: the load side, 'going to the atomizer'",
+    "EMT UZ6DOAEWNPg-04 leaves its top-right hub and runs up and around to the transformer UZ6DOAEWNPg-12 (its secondary feeds this switch)",
+    "Paired with UZ6DOAEWNPg-02, about 0.33 m center to center, to its right"
+   ],
+   "notes": "Fusible, 3-pole, 600 V and 60 A are read off the catalog number with Square D's heavy-duty numbering (V = VisiPacT, H = heavy duty, 3 poles, 6 = 600 V, 2 = 60 A; no U = fusible, compare VHU362). That decoding is an inference: the label itself prints only 60A, 600V~ and 600V⎓. The door is closed in every frame, so no fuse shows and fuse class and amp rating are NOT readable. Handle up at the embossed ON, red grip molded 'ON' (t008200). Hinged on the left; knockouts on the sides; no padlock or lockout. Clearest label frame: t035367. Landmarks call it 'Disconnect switch 1 (atomizer supply)'. landmarks.txt and the brief put the two disconnects on the page-top wall at x 5.33 and 5.62, y 0.08. The video shows them on the enclosure's page-right face instead (x = 5.20, facing the sink side), in the roughly 0.8 m between the page-top CMU wall corner and that face's strip door: the strip-door jamb is coplanar with their backing sheet (t102900), the galvanized face recedes toward the page-top wall with door 154-2 beyond (t030900, t031700), and the CMU corner with the copper pipe is just right of the pair (t109600)."
+  },
+  {
+   "id": "UZ6DOAEWNPg-02",
+   "kind": "disconnect",
+   "description": "Schneider Electric / Square D VisiPacT heavy-duty safety switch VHU362: 3-pole, 60 A, 600 V AC/DC, NEMA Type 1, non-fusible. Right switch of the pair, hand-marked '1LH-2,4,6 Feeds X-former': fed from panel 1LH circuits 2,4,6 and feeding the transformer primary. Handle up at ON.",
+   "labels": [
+    "Catalog label: VHU362 / Type 1 / 60A / 600V~ / 600V⎓ / 15262233",
+    "Handwritten in gold marker on top of the cover: 1LH-2,4,6 Feeds X-former",
+    "Green strip: VisiPacT / Schneider Electric",
+    "HEAVY DUTY SAFETY SWITCH / INTERRUPTOR DE SEGURIDAD DE SERVICIO PESADO / INTERRUPTEUR DE SÉCURITÉ À FORT CALIBRE",
+    "SQUARE D",
+    "VisiPacT (molded vertically on the viewing-window frame)",
+    "Red sticker: EMERGENCY DISCONNECT / DESCONEXIÓN DE EMERGENCIA",
+    "Danger label (left edge cut off in frame): DANGER / …C SHOCK, EXPLOSION OR ARC FLASH / …rsonal protective equipment (PPE) and follow safe …ces. See NFPA 70E or CSA Z462. / …only be installed and serviced by qualified electrical … / …gized switch with door open. / …e removing or installing fuses or making load side … / …sensing device at all line and load fuse clips to confirm … / …ore doing any other work on or inside switch. / …fused switches / …d correctly, when provided, before power is turned on to … / …serious injury",
+    "Embossed on the cover by the handle: ON | (top) and O OFF (bottom)"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t082967.jpg",
+     "t": 82.967
+    },
+    {
+     "file": "UZ6DOAEWNPg_t051133.jpg",
+     "t": 51.133
+    },
+    {
+     "file": "UZ6DOAEWNPg_t013133.jpg",
+     "t": 13.133
+    },
+    {
+     "file": "UZ6DOAEWNPg_t039500.jpg",
+     "t": 39.5
+    }
+   ],
+   "transcript": [
+    {
+     "t": 33.12,
+     "quote": "and these are 600 volts, 60 amp, 600 volts, 60 amp, 600 volts, these ones have fuses"
+    },
+    {
+     "t": 43.19,
+     "quote": "what's the purpose of these ones"
+    },
+    {
+     "t": 52.46,
+     "quote": "these two are kind of connected with each other"
+    },
+    {
+     "t": 110.55,
+     "quote": "nothing relates to these two, everything else, electrically in the enclosure is tied to some other, uh, some other system"
+    }
+   ],
+   "location": "Outside the enclosure, on its page-right face (x = 5.20); the right switch of the pair, nearest the page-top CMU wall corner (about 0.1 m from it, with a copper pipe and brass ball valve on the CMU just beyond); cover centered about 1.3-1.5 m above the floor.",
+   "plan": {
+    "x": 5.29,
+    "y": 0.2,
+    "z": 1.4,
+    "pm": 0.25
+   },
+   "links": [
+    "EMT UZ6DOAEWNPg-05 into its top-left hub comes straight down from the ceiling: presumably the feeder from panel 1LH, circuits 2,4,6",
+    "EMT UZ6DOAEWNPg-06 from its top-right hub runs up and around to the transformer UZ6DOAEWNPg-12 (primary)",
+    "Paired with UZ6DOAEWNPg-01 to its left"
+   ],
+   "notes": "Non-fusible is read off the 'U' in VHU362 (Square D numbering; inference, not printed). Sterling's 'these ones have fuses' (38.4-39.0 s) comes while the camera is on THIS switch's danger label, which says '…removing or installing fuses…' and '…line and load fuse clips…' (t038967-t039500). That is generic Square D wording, so the remark doesn't show fuses in this one. Door closed, so the interior isn't visible. Handle up at ON (t013133, t081967). Panel 1LH itself is not in this video. Clearest label frame: t082967 (also t051133). Landmarks call it 'Disconnect switch 2'. landmarks.txt and the brief put the two disconnects on the page-top wall at x 5.33 and 5.62, y 0.08. The video shows them on the enclosure's page-right face instead (x = 5.20, facing the sink side), in the roughly 0.8 m between the page-top CMU wall corner and that face's strip door: the strip-door jamb is coplanar with their backing sheet (t102900), the galvanized face recedes toward the page-top wall with door 154-2 beyond (t030900, t031700), and the CMU corner with the copper pipe is just right of the pair (t109600)."
+  },
+  {
+   "id": "UZ6DOAEWNPg-03",
+   "kind": "conduit",
+   "description": "EMT rising from VH362's top-left hub, with a one-hole strap and an offset just above the box, to above the enclosure's top edge, then sweeping over toward the enclosure roof and ceiling. Sterling: 'going to the atomizer' (the switch's load side).",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t074533.jpg",
+     "t": 74.533
+    },
+    {
+     "file": "UZ6DOAEWNPg_t075200.jpg",
+     "t": 75.2
+    },
+    {
+     "file": "UZ6DOAEWNPg_t109600.jpg",
+     "t": 109.6
+    },
+    {
+     "file": "UZ6DOAEWNPg_t003767.jpg",
+     "t": 3.767
+    }
+   ],
+   "transcript": [
+    {
+     "t": 72.11,
+     "quote": "so I guess this is going to the atomizer"
+    }
+   ],
+   "location": "Outside, on the enclosure's page-right face above VH362, from about 1.6 m up past the enclosure top (about 3.2 m), then over toward the roof and ceiling.",
+   "plan": {
+    "x": 5.27,
+    "y": 0.58,
+    "z": 2.5,
+    "pm": 0.3
+   },
+   "links": [
+    "from UZ6DOAEWNPg-01 (load side) toward the atomizer; may enter the enclosure as the vertical EMT UZ6DOAEWNPg-18 beside the atomizer (not traced)"
+   ],
+   "notes": "Trade size not printed. Not traced past the sweep at the top. The load/line assignment of VH362's two conduits comes from Sterling pointing at 1:12-1:19 (t074533 for this one, t075967 for the other)."
+  },
+  {
+   "id": "UZ6DOAEWNPg-04",
+   "kind": "conduit",
+   "description": "EMT rising from VH362's top-right hub to the ceiling and, per Sterling, 'up and all the way around' over the enclosure to the transformer: carries the transformer secondary to VH362's line side.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t008200.jpg",
+     "t": 8.2
+    },
+    {
+     "file": "UZ6DOAEWNPg_t075967.jpg",
+     "t": 75.967
+    },
+    {
+     "file": "UZ6DOAEWNPg_t088967.jpg",
+     "t": 88.967
+    },
+    {
+     "file": "UZ6DOAEWNPg_t025600.jpg",
+     "t": 25.6
+    }
+   ],
+   "transcript": [
+    {
+     "t": 6.28,
+     "quote": "this one that goes up and all the way around"
+    },
+    {
+     "t": 15.34,
+     "quote": "and then those connect back to this transformer over here"
+    },
+    {
+     "t": 74.99,
+     "quote": "this is one of the hookups into the transformer"
+    }
+   ],
+   "location": "Outside: up the enclosure's page-right face above VH362 to ceiling level, then over the enclosure (route not seen end to end); the far end presumably comes down the page-left wall corner by the enclosure's page-bottom face into the transformer's top.",
+   "plan": {
+    "x": 5.27,
+    "y": 0.48,
+    "z": 2.5,
+    "pm": 0.3
+   },
+   "links": [
+    "from UZ6DOAEWNPg-01 to the transformer UZ6DOAEWNPg-12 (secondary), per Sterling and the handwritten labels"
+   ],
+   "notes": "Two EMT come down the wall corner beside the enclosure's page-bottom face into the transformer's top, held with one-hole straps (t025600, t026167, t026800). They fit this run and UZ6DOAEWNPg-06, but which is which can't be seen. Trade size not printed."
+  },
+  {
+   "id": "UZ6DOAEWNPg-05",
+   "kind": "conduit",
+   "description": "EMT from VHU362's top-left hub going straight up into the ceiling, the only one of the four that doesn't sweep over the enclosure. Sterling guesses 'building ground'; given the '1LH-2,4,6 Feeds X-former' marking it is more likely the feeder coming down from panel 1LH (inference).",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t083700.jpg",
+     "t": 83.7
+    },
+    {
+     "file": "UZ6DOAEWNPg_t050467.jpg",
+     "t": 50.467
+    },
+    {
+     "file": "UZ6DOAEWNPg_t086000.jpg",
+     "t": 86.0
+    },
+    {
+     "file": "UZ6DOAEWNPg_t088967.jpg",
+     "t": 88.967
+    }
+   ],
+   "transcript": [
+    {
+     "t": 47.81,
+     "quote": "is this the common ground"
+    },
+    {
+     "t": 57.07,
+     "quote": "so that's just like going to building"
+    },
+    {
+     "t": 83.36,
+     "quote": "so that's probably building ground"
+    }
+   ],
+   "location": "Outside, on the enclosure's page-right face above VHU362, next to the page-top CMU wall corner, straight up into the ceiling (about 4 m).",
+   "plan": {
+    "x": 5.27,
+    "y": 0.25,
+    "z": 2.8,
+    "pm": 0.3
+   },
+   "links": [
+    "into UZ6DOAEWNPg-02 from the ceiling, presumably from panel 1LH circuits 2,4,6"
+   ],
+   "notes": "'Common ground' and 'building ground' are Sterling's guesses. A conduit into the line side of a 3-pole disconnect would normally carry the three phase conductors plus the equipment ground, not a ground alone. Not traced above the ceiling. The 57.1 s remark is made while pointing toward this pair of conduits (t057500), and which one he means is ambiguous."
+  },
+  {
+   "id": "UZ6DOAEWNPg-06",
+   "kind": "conduit",
+   "description": "EMT from VHU362's top-right hub, with an offset, up past the enclosure top and 'up and all the way around' to the transformer: the transformer's primary feed from the non-fused switch.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t013133.jpg",
+     "t": 13.133
+    },
+    {
+     "file": "UZ6DOAEWNPg_t081967.jpg",
+     "t": 81.967
+    },
+    {
+     "file": "UZ6DOAEWNPg_t088967.jpg",
+     "t": 88.967
+    },
+    {
+     "file": "UZ6DOAEWNPg_t026800.jpg",
+     "t": 26.8
+    }
+   ],
+   "transcript": [
+    {
+     "t": 12.06,
+     "quote": "it's also this one that goes up and all the way around"
+    },
+    {
+     "t": 80.32,
+     "quote": "this is another hookup to the transformer"
+    }
+   ],
+   "location": "Outside, on the enclosure's page-right face above VHU362, up to ceiling level and over the enclosure toward the transformer in the page-left corner.",
+   "plan": {
+    "x": 5.27,
+    "y": 0.15,
+    "z": 2.5,
+    "pm": 0.3
+   },
+   "links": [
+    "from UZ6DOAEWNPg-02 to the transformer UZ6DOAEWNPg-12 (primary), per Sterling and the 'Feeds X-former' marking"
+   ],
+   "notes": "See UZ6DOAEWNPg-04 for the two EMT at the transformer end. Trade size not printed."
+  },
+  {
+   "id": "UZ6DOAEWNPg-07",
+   "kind": "other",
+   "description": "LED strip or linear lights on the enclosure's ceiling, lit, seen through the PVC strip door.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t017000.jpg",
+     "t": 17.0
+    },
+    {
+     "file": "UZ6DOAEWNPg_t016533.jpg",
+     "t": 16.533
+    }
+   ],
+   "transcript": [],
+   "location": "Inside the enclosure, on its ceiling (about 3.15 m).",
+   "plan": {
+    "x": 2.13,
+    "y": 1.5,
+    "z": 3.15,
+    "pm": 0.8
+   },
+   "links": [],
+   "notes": "Matches the landmarks 'LED strip, enclosure ceiling (1)/(2)'. Their feed and switch aren't shown."
+  },
+  {
+   "id": "UZ6DOAEWNPg-08",
+   "kind": "conduit",
+   "description": "Vertical EMT on the enclosure's page-bottom face just right of the H2D printer, held by one-hole straps, ending at a 4 in square box at about bench height. Probably the same run that comes down from the receptacle box on the enclosure's top edge.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t153933.jpg",
+     "t": 153.933
+    },
+    {
+     "file": "UZ6DOAEWNPg_t154900.jpg",
+     "t": 154.9
+    },
+    {
+     "file": "UZ6DOAEWNPg_t028400.jpg",
+     "t": 28.4
+    },
+    {
+     "file": "UZ6DOAEWNPg_t018433.jpg",
+     "t": 18.433
+    }
+   ],
+   "transcript": [],
+   "location": "Outside, on the page-bottom face (y = 3.14) above the black-top H2D bench: right of the H2D, left of the power strip, a few tenths of a meter left of that face's strip door.",
+   "plan": {
+    "x": 2.95,
+    "y": 3.16,
+    "z": 2.0,
+    "pm": 0.5
+   },
+   "links": [
+    "runs down into the box UZ6DOAEWNPg-09",
+    "probably comes down from the top-edge receptacle UZ6DOAEWNPg-23 (not seen continuously)"
+   ],
+   "notes": "The three black clips beside it higher up on the face (t018433) look like the H2D nozzle holders, not electrical. A handwritten sign on the strip-door jamb to the right reads 'PUT ON GLOVES BEFORE YOU TOUCH ANYTHING' (not electrical)."
+  },
+  {
+   "id": "UZ6DOAEWNPg-09",
+   "kind": "junction_box",
+   "description": "4 in square galvanized box at the bottom end of the vertical EMT beside the H2D, at about bench height. Its cover is never seen face-on; black cords hang around it, so it may hold a receptacle.",
+   "labels": [
+    "not readable (cover not seen)"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t153933.jpg",
+     "t": 153.933
+    },
+    {
+     "file": "UZ6DOAEWNPg_t154900.jpg",
+     "t": 154.9
+    },
+    {
+     "file": "UZ6DOAEWNPg_t028400.jpg",
+     "t": 28.4
+    },
+    {
+     "file": "UZ6DOAEWNPg_t018433.jpg",
+     "t": 18.433
+    }
+   ],
+   "transcript": [],
+   "location": "Outside, on the enclosure's page-bottom face beside the H2D, roughly 1.0-1.3 m above the floor.",
+   "plan": {
+    "x": 2.95,
+    "y": 3.17,
+    "z": 1.15,
+    "pm": 0.5
+   },
+   "links": [
+    "fed by UZ6DOAEWNPg-08"
+   ],
+   "notes": "Seen only from the side."
+  },
+  {
+   "id": "UZ6DOAEWNPg-10",
+   "kind": "power_strip",
+   "description": "Black power strip mounted vertically on the enclosure's page-bottom face above the H2D bench: about 12 NEMA 5-15R-style outlets in three columns, 3 USB-A and 1 USB-C at the top end, two blue LEDs and a lit red rocker switch at the bottom end. Its cord leaves the bottom and drops to the bench.",
+   "labels": [
+    "not readable (maker text too small)"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t028400.jpg",
+     "t": 28.4
+    },
+    {
+     "file": "UZ6DOAEWNPg_t153467.jpg",
+     "t": 153.467
+    },
+    {
+     "file": "UZ6DOAEWNPg_t156233.jpg",
+     "t": 156.233
+    },
+    {
+     "file": "UZ6DOAEWNPg_t018433.jpg",
+     "t": 18.433
+    }
+   ],
+   "transcript": [],
+   "location": "Outside, on the page-bottom face right of the vertical EMT and below the H2D nozzle board (green marker '0.2 0.4 0.6 / regular / specialty'), about 1.1-1.5 m above the floor.",
+   "plan": {
+    "x": 3.1,
+    "y": 3.17,
+    "z": 1.3,
+    "pm": 0.3
+   },
+   "links": [
+    "its cord runs down to the bench; where it plugs in isn't visible (possibly a receptacle in UZ6DOAEWNPg-09)"
+   ],
+   "notes": "Probably what landmarks.txt calls 'Black power supply on the conduit' (3.05, 3.219, 1.35): edge-on in t018433 it looks like a black block on the conduit. It's on (red rocker lit, blue LEDs). What's plugged into it isn't visible; two cords hang from it to the bench."
+  },
+  {
+   "id": "UZ6DOAEWNPg-11",
+   "kind": "switch",
+   "description": "Yellow push-button control station on a table leg: green and red push buttons side by side on top, a large red round (emergency-stop style) button below. A black cord with an inline connector hangs from its bottom.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t019700.jpg",
+     "t": 19.7
+    },
+    {
+     "file": "UZ6DOAEWNPg_t019467.jpg",
+     "t": 19.467
+    }
+   ],
+   "transcript": [],
+   "location": "Outside the enclosure, on the corner leg of a light-wood table with a white-curtained frame (a small circuit board and a gripper on the tabletop), next to a blue cabinet, between the H2D bench and the transformer corner, about 0.6-0.8 m above the floor.",
+   "plan": {
+    "x": 1.2,
+    "y": 4.4,
+    "z": 0.7,
+    "pm": 0.8
+   },
+   "links": [],
+   "notes": "Presumably a start/stop and E-stop station for the equipment on that table. Where its cord goes isn't visible."
+  },
+  {
+   "id": "UZ6DOAEWNPg-12",
+   "kind": "transformer",
+   "description": "Gray floor-standing dry-type transformer in the corner of the page-left wall and the enclosure's page-bottom face. The nameplate is in frame but blurred. Sterling: it 'steps down the voltage to 400 or whatever it was'.",
+   "labels": [
+    "Nameplate (white): top-left logo of two words split by a lightning-bolt slash, possibly 'Federal Pacific' (blurred, unconfirmed); a 'CATALOG NO.' line with a stamped number, not readable; kVA, primary and secondary voltages, phase and frequency not readable; a wiring diagram with delta and wye symbols and a round listing mark are visible",
+    "White instruction label below the nameplate: not readable",
+    "Three warning labels with lightning-bolt triangles: DANGER / DANGER / PELIGRO (smaller text not readable)"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t024767.jpg",
+     "t": 24.767
+    },
+    {
+     "file": "UZ6DOAEWNPg_t024300.jpg",
+     "t": 24.3
+    },
+    {
+     "file": "UZ6DOAEWNPg_t021733.jpg",
+     "t": 21.733
+    },
+    {
+     "file": "UZ6DOAEWNPg_t026800.jpg",
+     "t": 26.8
+    }
+   ],
+   "transcript": [
+    {
+     "t": 15.34,
+     "quote": "and then those connect back to this transformer over here"
+    },
+    {
+     "t": 29.38,
+     "quote": "I'm assuming the transformer is being used for this"
+    },
+    {
+     "t": 87.86,
+     "quote": "and that steps down the voltage to 400 or whatever it was"
+    }
+   ],
+   "location": "Outside the enclosure, on the floor in the page-left corner against the enclosure's page-bottom face; nameplate on the front, facing the room (+x); blue cabinets beside it and a black shop vacuum in front.",
+   "plan": {
+    "x": 0.5,
+    "y": 3.5,
+    "z": 0.0,
+    "pm": 0.3
+   },
+   "links": [
+    "primary from VHU362 UZ6DOAEWNPg-02 via UZ6DOAEWNPg-06; secondary to VH362 UZ6DOAEWNPg-01 via UZ6DOAEWNPg-04 (Sterling's reading plus the handwritten labels)",
+    "two EMT come down the wall corner into its top (far ends of UZ6DOAEWNPg-04 and -06)"
+   ],
+   "notes": "kVA is NOT readable in any frame (best tries: t024767, t024300, t023467). 'To 400' fits a step-down to 400 V for the European-voltage atomizer, presumably from a 480 V panel 1LH, but no rating was legible to confirm this. Roughly 1.0-1.2 m tall and 0.8-0.9 m wide (estimate). Matches the landmark 'Atomizer transformer' (0.5, 3.5)."
+  },
+  {
+   "id": "UZ6DOAEWNPg-13",
+   "kind": "cord",
+   "description": "Black shop vacuum on the floor in front of the transformer, its black power cord coiled around it; no plug is seen plugged in.",
+   "labels": [
+    "154 (white marker on the vacuum drum)"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t024300.jpg",
+     "t": 24.3
+    },
+    {
+     "file": "UZ6DOAEWNPg_t023467.jpg",
+     "t": 23.467
+    }
+   ],
+   "transcript": [],
+   "location": "Outside, on the floor in front of the transformer, page-left corner by the enclosure's page-bottom face.",
+   "plan": {
+    "x": 0.75,
+    "y": 3.85,
+    "z": 0.2,
+    "pm": 0.4
+   },
+   "links": [],
+   "notes": "A portable appliance, listed only for its cord."
+  },
+  {
+   "id": "UZ6DOAEWNPg-14",
+   "kind": "cord",
+   "description": "Loose black cord with a 2-prong (ungrounded) plug lying unplugged on the H2D bench below the power strip.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t028600.jpg",
+     "t": 28.6
+    }
+   ],
+   "transcript": [],
+   "location": "Outside, on the black-top H2D bench (about 0.9 m) under the power strip, by the enclosure's page-bottom face.",
+   "plan": {
+    "x": 3.1,
+    "y": 3.45,
+    "z": 0.9,
+    "pm": 0.4
+   },
+   "links": [],
+   "notes": ""
+  },
+  {
+   "id": "UZ6DOAEWNPg-15",
+   "kind": "other",
+   "description": "Gray plastic enclosure with latches, seen through the strips on the inside of the page-right face's strip-door jamb, about 1.2-1.4 m up. Purpose and contents not visible; could be an electrical box.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t031700.jpg",
+     "t": 31.7
+    },
+    {
+     "file": "UZ6DOAEWNPg_t096800.jpg",
+     "t": 96.8
+    }
+   ],
+   "transcript": [],
+   "location": "Inside the enclosure, at the page-top end of the page-right face's strip door, roughly behind the disconnects.",
+   "plan": {
+    "x": 5.1,
+    "y": 0.85,
+    "z": 1.3,
+    "pm": 0.4
+   },
+   "links": [],
+   "notes": ""
+  },
+  {
+   "id": "UZ6DOAEWNPg-16",
+   "kind": "conduit",
+   "description": "Several EMT runs on Unistrut and hangers along the ceiling, above the disconnect corner and over the enclosure, including the 90-degree sweeps of the disconnect conduits. Not traced individually.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t088967.jpg",
+     "t": 88.967
+    },
+    {
+     "file": "UZ6DOAEWNPg_t086000.jpg",
+     "t": 86.0
+    },
+    {
+     "file": "UZ6DOAEWNPg_t143867.jpg",
+     "t": 143.867
+    },
+    {
+     "file": "UZ6DOAEWNPg_t147967.jpg",
+     "t": 147.967
+    }
+   ],
+   "transcript": [],
+   "location": "Outside, at ceiling level (about 3.6-4.2 m) along the page-top wall above the disconnects and across the enclosure roof.",
+   "plan": {
+    "x": 4.5,
+    "y": 1.0,
+    "z": 3.9,
+    "pm": 1.5
+   },
+   "links": [
+    "includes the upper ends of UZ6DOAEWNPg-03, UZ6DOAEWNPg-04, UZ6DOAEWNPg-06"
+   ],
+   "notes": "Also in view, not electrical: a copper pipe with a brass ball valve (yellow handle) on the page-top CMU wall next to the disconnects, a white PVC pipe with Unistrut at the top, a black threaded pipe dropping from the ceiling (t140833), a braided stainless hose with an orange collar, white insulated ducts and CPVC pipe ('CHARLOTTE PIPE') lying on the roof."
+  },
+  {
+   "id": "UZ6DOAEWNPg-17",
+   "kind": "switch",
+   "description": "Red rotary main switch on a yellow plate on the AMAZEMET atomizer's blue cabinet, with a small gray label and a blue indicator nearby. Handle position not readable through the strips.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t095300.jpg",
+     "t": 95.3
+    },
+    {
+     "file": "UZ6DOAEWNPg_t115867.jpg",
+     "t": 115.867
+    },
+    {
+     "file": "UZ6DOAEWNPg_t094400.jpg",
+     "t": 94.4
+    }
+   ],
+   "transcript": [],
+   "location": "Inside the enclosure, on the side of the atomizer's blue cabinet that faces the page-right strip door, about 1.2-1.4 m up.",
+   "plan": {
+    "x": 3.7,
+    "y": 0.5,
+    "z": 1.3,
+    "pm": 0.5
+   },
+   "links": [
+    "the atomizer is the load Sterling assigns to UZ6DOAEWNPg-03 / VH362 UZ6DOAEWNPg-01"
+   ],
+   "notes": "Equipment-mounted isolator, presumably the atomizer's main switch. Seen only through the PVC strips."
+  },
+  {
+   "id": "UZ6DOAEWNPg-18",
+   "kind": "conduit",
+   "description": "Vertical EMT on the page-top CMU wall inside the enclosure, between the atomizer cabinet and the gas cylinders, from the enclosure ceiling down to a fitting about 0.4-0.5 m above the floor near the vacuum pump.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t095300.jpg",
+     "t": 95.3
+    },
+    {
+     "file": "UZ6DOAEWNPg_t094400.jpg",
+     "t": 94.4
+    },
+    {
+     "file": "UZ6DOAEWNPg_t115867.jpg",
+     "t": 115.867
+    }
+   ],
+   "transcript": [],
+   "location": "Inside, on the page-top wall between the atomizer (landmark 3.33, 0.50) and the cylinder rack (4.63, 0.04).",
+   "plan": {
+    "x": 3.95,
+    "y": 0.03,
+    "z": 1.8,
+    "pm": 0.4
+   },
+   "links": [
+    "possibly the inside end of UZ6DOAEWNPg-03, VH362's load conduit 'going to the atomizer' (not traced)"
+   ],
+   "notes": "Seen through the strips only."
+  },
+  {
+   "id": "UZ6DOAEWNPg-19",
+   "kind": "cord",
+   "description": "White and black cords at the atomizer's floor vacuum pump; where they plug in isn't visible.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t095300.jpg",
+     "t": 95.3
+    },
+    {
+     "file": "UZ6DOAEWNPg_t096800.jpg",
+     "t": 96.8
+    }
+   ],
+   "transcript": [],
+   "location": "Inside, on the floor by the page-top wall next to the gas cylinders.",
+   "plan": {
+    "x": 4.0,
+    "y": 0.35,
+    "z": 0.2,
+    "pm": 0.4
+   },
+   "links": [],
+   "notes": ""
+  },
+  {
+   "id": "UZ6DOAEWNPg-20",
+   "kind": "conduit",
+   "description": "EMT that comes up out of the enclosure roof through a connector beside the round galvanized duct collar (blue tape), then bends and runs diagonally up toward the ceiling. Destination not visible.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t123100.jpg",
+     "t": 123.1
+    },
+    {
+     "file": "UZ6DOAEWNPg_t121933.jpg",
+     "t": 121.933
+    },
+    {
+     "file": "UZ6DOAEWNPg_t169867.jpg",
+     "t": 169.867
+    },
+    {
+     "file": "UZ6DOAEWNPg_t170333.jpg",
+     "t": 170.333
+    }
+   ],
+   "transcript": [
+    {
+     "t": 122.64,
+     "quote": "so this one that was popping up and out, does not go over here, it looks like"
+    },
+    {
+     "t": 131.43,
+     "quote": "that comes down"
+    },
+    {
+     "t": 158.54,
+     "quote": "I'm assuming just goes kind of straight, down"
+    },
+    {
+     "t": 170.23,
+     "quote": "so that one looks like it goes kind of straight out over there"
+    }
+   ],
+   "location": "On top of the enclosure (about 3.2 m) near its page-bottom face, by the round duct, rising toward the ceiling (about 4 m).",
+   "plan": {
+    "x": 3.6,
+    "y": 2.7,
+    "z": 3.5,
+    "pm": 0.8
+   },
+   "links": [
+    "may continue to the wall run UZ6DOAEWNPg-34 ('goes kind of straight out over there'); not verified"
+   ],
+   "notes": "Sterling concludes it 'does not go over here', presumably meaning not to the disconnects. The 'there' at 2:28.0 that ends 'that comes down' falls while the camera shows a similar bent gray conduit coming down to the roof at the free corner (t147967), which may be this run. At 2:47-2:57 he follows it toward the wall run with the receptacle UZ6DOAEWNPg-33."
+  },
+  {
+   "id": "UZ6DOAEWNPg-21",
+   "kind": "conduit",
+   "description": "Armored flexible metal conduit or cable (spiral steel jacket) lying across the enclosure roof in at least two runs, with a gray fitting; some loop up toward the ceiling.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t123100.jpg",
+     "t": 123.1
+    },
+    {
+     "file": "UZ6DOAEWNPg_t170333.jpg",
+     "t": 170.333
+    },
+    {
+     "file": "UZ6DOAEWNPg_t132067.jpg",
+     "t": 132.067
+    }
+   ],
+   "transcript": [],
+   "location": "On the enclosure roof (about 3.2 m), between the round duct near the page-bottom face and the page-right side.",
+   "plan": {
+    "x": 3.8,
+    "y": 2.0,
+    "z": 3.25,
+    "pm": 1.2
+   },
+   "links": [
+    "one run enters the roof junction box UZ6DOAEWNPg-25",
+    "may continue as UZ6DOAEWNPg-27, UZ6DOAEWNPg-28 or UZ6DOAEWNPg-35"
+   ],
+   "notes": "Ends not traced."
+  },
+  {
+   "id": "UZ6DOAEWNPg-22",
+   "kind": "other",
+   "description": "The building's linear light fixtures (fluorescent or LED) hung below the ceiling over and beside the enclosure.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t125533.jpg",
+     "t": 125.533
+    },
+    {
+     "file": "UZ6DOAEWNPg_t131433.jpg",
+     "t": 131.433
+    }
+   ],
+   "transcript": [],
+   "location": "Room ceiling, about 3.8-4 m, above the enclosure roof.",
+   "plan": {
+    "x": 3.5,
+    "y": 2.5,
+    "z": 3.9,
+    "pm": 1.5
+   },
+   "links": [],
+   "notes": ""
+  },
+  {
+   "id": "UZ6DOAEWNPg-23",
+   "kind": "receptacle",
+   "description": "Duplex NEMA 5-20R receptacle (T-shaped neutral slot, ground hole down) in a 4 in square box with a raised galvanized cover on the enclosure's top edge. A black 3-prong plug fills the upper outlet; armored flex enters the box's side and an EMT runs straight down the face from its bottom.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t127433.jpg",
+     "t": 127.433
+    },
+    {
+     "file": "UZ6DOAEWNPg_t127500.jpg",
+     "t": 127.5
+    }
+   ],
+   "transcript": [],
+   "location": "Outside, at the top edge of the enclosure's page-bottom face (about 3.1-3.2 m), probably above the H2D bench where the vertical EMT UZ6DOAEWNPg-08 comes down.",
+   "plan": {
+    "x": 3.0,
+    "y": 3.16,
+    "z": 3.15,
+    "pm": 0.7
+   },
+   "links": [
+    "fed by armored flex from the roof entering its side",
+    "EMT down the face, probably UZ6DOAEWNPg-08 to UZ6DOAEWNPg-09",
+    "UZ6DOAEWNPg-24 plugs into its upper outlet"
+   ],
+   "notes": "'Readable' refers to the slot configuration: 5-20R implies 20 A, 125 V. No printed rating was read."
+  },
+  {
+   "id": "UZ6DOAEWNPg-24",
+   "kind": "cord",
+   "description": "Black cord plugged into the upper outlet of the top-edge receptacle, rising with a white cord onto the enclosure roof toward the ducts. The load isn't visible.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t127433.jpg",
+     "t": 127.433
+    },
+    {
+     "file": "UZ6DOAEWNPg_t127500.jpg",
+     "t": 127.5
+    }
+   ],
+   "transcript": [],
+   "location": "Outside, from the top edge of the enclosure's page-bottom face up onto the roof.",
+   "plan": {
+    "x": 3.0,
+    "y": 3.1,
+    "z": 3.3,
+    "pm": 0.8
+   },
+   "links": [
+    "plugs into UZ6DOAEWNPg-23"
+   ],
+   "notes": "Possibly the roof-mounted dehumidifier (landmarks: Quest Dual 155 at 4.225, 0.732, 3.3), but not confirmed."
+  },
+  {
+   "id": "UZ6DOAEWNPg-25",
+   "kind": "junction_box",
+   "description": "Small rectangular galvanized junction box lying on the enclosure roof near its edge. Armored flex enters one end through a connector and another leaves the other end; a third flex loops up and over into a connector going down through the roof.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t132067.jpg",
+     "t": 132.067
+    },
+    {
+     "file": "UZ6DOAEWNPg_t132667.jpg",
+     "t": 132.667
+    }
+   ],
+   "transcript": [],
+   "location": "On the enclosure roof near the edge on the page-right / free-corner side (about 3.2 m), seen from outside near the sink.",
+   "plan": {
+    "x": 4.9,
+    "y": 2.6,
+    "z": 3.25,
+    "pm": 1.0
+   },
+   "links": [
+    "joins runs of UZ6DOAEWNPg-21"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UZ6DOAEWNPg-26",
+   "kind": "other",
+   "description": "Gray single-gang wall plate with one round dark opening, on the backsplash right behind the sink faucet. Could be a single (simplex) receptacle plate; too blurred to identify.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t132067.jpg",
+     "t": 132.067
+    }
+   ],
+   "transcript": [],
+   "location": "Page-right wall above the sink and eye-rinse counter, about 1.1-1.2 m up.",
+   "plan": {
+    "x": 7.84,
+    "y": 1.6,
+    "z": 1.15,
+    "pm": 0.5
+   },
+   "links": [],
+   "notes": "Glimpsed in the corner of one frame."
+  },
+  {
+   "id": "UZ6DOAEWNPg-27",
+   "kind": "conduit",
+   "description": "Armored flexible conduit or cable hanging vertically from the ceiling structure down to the enclosure roof, beside the white insulated duct.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t138767.jpg",
+     "t": 138.767
+    },
+    {
+     "file": "UZ6DOAEWNPg_t139333.jpg",
+     "t": 139.333
+    }
+   ],
+   "transcript": [],
+   "location": "Above the enclosure roof near its page-right side, from about 4 m down to 3.2 m.",
+   "plan": {
+    "x": 4.8,
+    "y": 2.0,
+    "z": 3.6,
+    "pm": 1.2
+   },
+   "links": [
+    "may be the same run as UZ6DOAEWNPg-28"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UZ6DOAEWNPg-28",
+   "kind": "conduit",
+   "description": "Armored flexible conduit or cable arcing up over the enclosure's free corner from the roof toward the ceiling.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t143867.jpg",
+     "t": 143.867
+    },
+    {
+     "file": "UZ6DOAEWNPg_t147967.jpg",
+     "t": 147.967
+    },
+    {
+     "file": "UZ6DOAEWNPg_t149000.jpg",
+     "t": 149.0
+    }
+   ],
+   "transcript": [],
+   "location": "Top of the enclosure's free corner (page-right face meets page-bottom face), about 3.2-3.6 m.",
+   "plan": {
+    "x": 5.1,
+    "y": 3.0,
+    "z": 3.4,
+    "pm": 0.5
+   },
+   "links": [
+    "may be the same run as UZ6DOAEWNPg-27"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UZ6DOAEWNPg-29",
+   "kind": "cord",
+   "description": "Orange cord or cable running vertically down the page-top CMU wall inside the enclosure, beside a white vertical PVC pipe behind the atomizer. Type not identifiable.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t151900.jpg",
+     "t": 151.9
+    }
+   ],
+   "transcript": [],
+   "location": "Inside, on the page-top wall behind the atomizer, from near the enclosure ceiling downward.",
+   "plan": {
+    "x": 3.4,
+    "y": 0.03,
+    "z": 2.0,
+    "pm": 0.7
+   },
+   "links": [],
+   "notes": "Seen through the strips only."
+  },
+  {
+   "id": "UZ6DOAEWNPg-30",
+   "kind": "other",
+   "description": "White air-quality monitor box with a white cord, sitting on the black heat-exchanger cabinet.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t152333.jpg",
+     "t": 152.333
+    },
+    {
+     "file": "UZ6DOAEWNPg_t151900.jpg",
+     "t": 151.9
+    }
+   ],
+   "transcript": [],
+   "location": "Inside, on top of the heat exchanger (black cabinet) by the page-top wall, about 0.8-1 m up.",
+   "plan": {
+    "x": 1.45,
+    "y": 0.62,
+    "z": 0.9,
+    "pm": 0.6
+   },
+   "links": [],
+   "notes": "Looks like an AirGradient-type unit; no label was read. Where its cord plugs in isn't visible."
+  },
+  {
+   "id": "UZ6DOAEWNPg-31",
+   "kind": "other",
+   "description": "Small dark box on the CMU wall about 0.9 m up, with a black cord dropping to it from above, beside a cardboard box and the Nilfisk vacuum. Type not identifiable through the strips.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t152333.jpg",
+     "t": 152.333
+    }
+   ],
+   "transcript": [],
+   "location": "Inside, on the page-top wall near the heat exchanger and the vacuum.",
+   "plan": {
+    "x": 1.0,
+    "y": 0.03,
+    "z": 0.9,
+    "pm": 0.8
+   },
+   "links": [],
+   "notes": "Could be a receptacle or a switch; too blurred."
+  },
+  {
+   "id": "UZ6DOAEWNPg-32",
+   "kind": "other",
+   "description": "Long thin vertical conduit or pipe coming down the page-top CMU wall inside the enclosure to the heat-exchanger area. Can't tell conduit from pipe.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t152333.jpg",
+     "t": 152.333
+    }
+   ],
+   "transcript": [],
+   "location": "Inside, on the page-top wall near the landmark 'Chilled-water and power drops' (1.92, 0.0).",
+   "plan": {
+    "x": 1.9,
+    "y": 0.03,
+    "z": 1.8,
+    "pm": 0.6
+   },
+   "links": [],
+   "notes": ""
+  },
+  {
+   "id": "UZ6DOAEWNPg-33",
+   "kind": "receptacle",
+   "description": "Duplex receptacle in a 4 in square box with a raised galvanized cover, high on the wall just under the ceiling soffit, beyond the enclosure roof. Armored flex and an EMT enter the box's left side, an EMT continues horizontally along the wall, and a black object sits on top of the box. Nothing plugged in.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t172033.jpg",
+     "t": 172.033
+    },
+    {
+     "file": "UZ6DOAEWNPg_t171967.jpg",
+     "t": 171.967
+    },
+    {
+     "file": "UZ6DOAEWNPg_t174400.jpg",
+     "t": 174.4
+    },
+    {
+     "file": "UZ6DOAEWNPg_t170333.jpg",
+     "t": 170.333
+    }
+   ],
+   "transcript": [
+    {
+     "t": 170.23,
+     "quote": "so that one looks like it goes kind of straight out over there"
+    }
+   ],
+   "location": "Outside the enclosure, high on the far wall seen over the roof from the page-bottom side (most likely the page-top wall), about 3.7-4.0 m up.",
+   "plan": {
+    "x": 4.0,
+    "y": 0.03,
+    "z": 3.85,
+    "pm": 1.0
+   },
+   "links": [
+    "on the wall EMT run UZ6DOAEWNPg-34",
+    "armored flex UZ6DOAEWNPg-35 loops down from it"
+   ],
+   "notes": "Slot shapes are too blurred to tell 5-15R from 5-20R. The camera is tilted, so the receptacle's orientation is uncertain."
+  },
+  {
+   "id": "UZ6DOAEWNPg-34",
+   "kind": "conduit",
+   "description": "EMT running horizontally along the wall just under the ceiling, through the high receptacle box, continuing out of view both ways.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t171967.jpg",
+     "t": 171.967
+    },
+    {
+     "file": "UZ6DOAEWNPg_t176967.jpg",
+     "t": 176.967
+    },
+    {
+     "file": "UZ6DOAEWNPg_t170333.jpg",
+     "t": 170.333
+    }
+   ],
+   "transcript": [
+    {
+     "t": 170.23,
+     "quote": "so that one looks like it goes kind of straight out over there"
+    }
+   ],
+   "location": "Outside, high on the (probably page-top) wall, about 3.8-3.9 m up, above the enclosure roof.",
+   "plan": {
+    "x": 4.0,
+    "y": 0.03,
+    "z": 3.85,
+    "pm": 1.2
+   },
+   "links": [
+    "through UZ6DOAEWNPg-33",
+    "may receive the bent EMT UZ6DOAEWNPg-20"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UZ6DOAEWNPg-35",
+   "kind": "conduit",
+   "description": "Armored flexible conduit or cable leaving the left side of the high wall receptacle box and looping down out of view toward the enclosure roof.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UZ6DOAEWNPg_t171967.jpg",
+     "t": 171.967
+    },
+    {
+     "file": "UZ6DOAEWNPg_t172033.jpg",
+     "t": 172.033
+    }
+   ],
+   "transcript": [],
+   "location": "Outside, high on the (probably page-top) wall below the ceiling, dropping toward the enclosure roof.",
+   "plan": {
+    "x": 3.8,
+    "y": 0.1,
+    "z": 3.7,
+    "pm": 1.0
+   },
+   "links": [
+    "from UZ6DOAEWNPg-33",
+    "may continue as one of the roof runs UZ6DOAEWNPg-21"
+   ],
+   "notes": ""
+  }
+ ],
+ "privacy": [
+  {
+   "file": "UZ6DOAEWNPg_t017500.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe)",
+   "box": [
+    0.0,
+    0.24,
+    0.45,
+    0.72
+   ]
+  },
+  {
+   "file": "UZ6DOAEWNPg_t121333.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe)",
+   "box": [
+    0.25,
+    0.5,
+    0.75,
+    0.88
+   ]
+  },
+  {
+   "file": "UZ6DOAEWNPg_t121933.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe)",
+   "box": [
+    0.15,
+    0.68,
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "file": "UZ6DOAEWNPg_t122000.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe)",
+   "box": [
+    0.15,
+    0.68,
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "file": "UZ6DOAEWNPg_t122533.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe)",
+   "box": [
+    0.15,
+    0.68,
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "file": "UZ6DOAEWNPg_t123100.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe)",
+   "box": [
+    0.3,
+    0.6,
+    0.85,
+    0.96
+   ]
+  },
+  {
+   "file": "UZ6DOAEWNPg_t123967.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe)",
+   "box": [
+    0.15,
+    0.68,
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "file": "UZ6DOAEWNPg_t124167.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe)",
+   "box": [
+    0.15,
+    0.68,
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "file": "UZ6DOAEWNPg_t163900.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe); blue shirt below",
+   "box": [
+    0.25,
+    0.68,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "file": "UZ6DOAEWNPg_t164000.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe); blue shirt below",
+   "box": [
+    0.25,
+    0.68,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "file": "UZ6DOAEWNPg_t165333.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe); blue shirt below",
+   "box": [
+    0.0,
+    0.5,
+    0.8,
+    1.0
+   ]
+  },
+  {
+   "file": "UZ6DOAEWNPg_t165967.jpg",
+   "what": "blurred, unrecognizable reflection of the camera operator's head and face in the galvanized sheet (flagged to be safe); blue shirt below",
+   "box": [
+    0.0,
+    0.45,
+    0.7,
+    1.0
+   ]
+  }
+ ],
+ "wide_frames": [
+  {
+   "file": "UZ6DOAEWNPg_t003767.jpg",
+   "t": 3.767,
+   "what": "Both disconnects face-on on the enclosure's page-right face, with their four EMT rising"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t031700.jpg",
+   "t": 31.7,
+   "what": "From the room toward the page-top wall: page-right face strip door, the galvanized face with both disconnects up high, page-top CMU wall with copper pipe, wastebaskets"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t030900.jpg",
+   "t": 30.9,
+   "what": "Door 154-2 in the page-top CMU wall, wastebasket, page-right face strip curtains at left, the bottom of a disconnect at top left"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t109600.jpg",
+   "t": 109.6,
+   "what": "Disconnects from the strip-door side: four EMT up to the ceiling, CMU corner with copper pipe and ball valve"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t088967.jpg",
+   "t": 88.967,
+   "what": "The four disconnect EMT rising past the enclosure top to the ceiling, with ceiling Unistrut and piping"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t021733.jpg",
+   "t": 21.733,
+   "what": "Transformer corner: page-left wall, enclosure's page-bottom face, blue cabinets"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t019700.jpg",
+   "t": 19.7,
+   "what": "Light-wood table with the yellow push-button station, ladder, blue cabinet, H2D bench at right"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t143867.jpg",
+   "t": 143.867,
+   "what": "The enclosure's free corner from outside: page-bottom strip door, flex over the corner, ceiling conduits"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t170333.jpg",
+   "t": 170.333,
+   "what": "Across the enclosure roof to the far wall: bent EMT, braided hose, CPVC, white ducts, the high wall receptacle"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t095300.jpg",
+   "t": 95.3,
+   "what": "Inside through the page-right strip door: atomizer cabinet with red main switch, vertical EMT, gas cylinders, vacuum pump"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t151900.jpg",
+   "t": 151.9,
+   "what": "Inside through the page-bottom strip door: heat exchanger with monitor, atomizer, page-top CMU wall"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t132067.jpg",
+   "t": 132.067,
+   "what": "Enclosure roof edge with junction box and armored flex; sink on the page-right wall at lower right"
+  }
+ ],
+ "showcase": [
+  {
+   "file": "UZ6DOAEWNPg_t035367.jpg",
+   "t": 35.367,
+   "what": "VH362 catalog label: VH362 / Type 1 / 60A / 600V~ / 600V⎓ / 15262142"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t082967.jpg",
+   "t": 82.967,
+   "what": "VHU362 marked '1LH-2,4,6 Feeds X-former', its catalog label and the handle at ON"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t077767.jpg",
+   "t": 77.767,
+   "what": "VH362 front marked 'from x former to equipment', with the EMERGENCY DISCONNECT sticker"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t003767.jpg",
+   "t": 3.767,
+   "what": "Both 60 A, 600 V VisiPacT disconnects and their four EMT"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t039500.jpg",
+   "t": 39.5,
+   "what": "VHU362 danger label, whose fuse wording Sterling reads as 'these ones have fuses'"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t024300.jpg",
+   "t": 24.3,
+   "what": "Transformer nameplate and DANGER/DANGER/PELIGRO labels (ratings not legible)"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t127433.jpg",
+   "t": 127.433,
+   "what": "NEMA 5-20R duplex on the enclosure's top edge with a plug in the upper outlet"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t156233.jpg",
+   "t": 156.233,
+   "what": "Power strip below the H2D nozzle board on the enclosure's page-bottom face"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t172033.jpg",
+   "t": 172.033,
+   "what": "High wall receptacle under the ceiling with EMT and armored flex"
+  },
+  {
+   "file": "UZ6DOAEWNPg_t013133.jpg",
+   "t": 13.133,
+   "what": "Hand on VHU362's transformer conduit; handle at ON"
+  }
+ ]
+}
