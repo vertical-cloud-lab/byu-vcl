@@ -43,9 +43,9 @@ rows) apart. The keys are the 3-dot keys of
 `claude/issue-354-20261123-2355`): a 10.4 × 24.8 mm pill, two latch arms below it with 30-degree
 barbs, and a T or V nub sized to each part's pocket.
 
-**The deck, as measured.** Ben measured the polycarbonate deck at 9.0 mm (Cubware's CAD: 10.0) on
-2026-11-19, and the slots at 10.5 mm wide (CAD: 10.0) on 2026-11-20. The slots' length hasn't been
-measured; the CAD says 25.0 mm. Slot columns are 25 mm apart (x) and rows 45 mm apart (y), all with
+**The deck, as measured.** Ben measured the polycarbonate deck at 9.0 mm thick (Cubware's CAD: 10.0)
+and the slots at 10.5 mm wide (CAD: 10.0) during the capper v2 work on #354 in November. The slots'
+length hasn't been measured; the CAD says 25.0 mm. Slot columns are 25 mm apart (x) and rows 45 mm apart (y), all with
 their long axis along y.
 
 **The gap** (figure above). The barb's ramp was drawn to meet a 10.0 mm slot's edge 9.02 mm down.
