@@ -137,8 +137,8 @@ doesn't depend on it: for the keys' 8.8 N to hold the foam at 0.49 mm, it would 
 
 **Ranking:**
 
-1. **B: v3 keys plus a stance ear**, wherever the slot in the next column, at the part's middle
-   row, is free. It holds twice the push that A does (3 N against 1.5 N at the top), and it is
+1. **B: v3 keys plus a stance ear**, wherever the slot an ear needs is free (one column over, at
+   the tip rack's middle row or beside the holder's vial 5). It holds twice the push that A does (3 N against 1.5 N at the top), and it is
    Ben's three-point base without redesigning the parts.
 2. **A: v3 keys alone.** A drop-in: same pill, same nubs, no deck space, no change in Z. Takes out
    the light-touch wobble completely and holds to 1.5 N at the top.
@@ -206,16 +206,18 @@ height, so it goes in.
 ### B. Stance ears (`ear_tiprack_px`, `ear_tiprack_nx`, `ear_vialholder_px`, `ear_vialholder_nx`)
 
 A plate 4 mm thick that stands on the deck beside the part, with Cubware's triangular pocket for one
-more v3 key (V nub) in the next slot column, 25 mm across, at the row between the part's two keys,
-and a 3 mm wall that is glued to the part's side, with two gussets.
+more v3 key (V nub) in the next slot column, 25 mm across, on a row between the part's two keys (the
+middle row for the tip rack, the row beside vial 5 for the holder), and a 3 mm wall that is glued to
+the part's side, with two gussets.
 
 - **Tip rack:** `ear_tiprack_px` for its +x side and `ear_tiprack_nx` for its -x side (the rack's
   key line is 0.37 mm off its middle, so the two differ). 34 mm long, the wall 28 mm tall against
   the rack's solid 2 mm side wall.
 - **9-vial holder:** `ear_vialholder_px` for its +x side and `ear_vialholder_nx` for its -x side,
   at vial 5, the middle one. Its wall wraps vial 5's round side ±50° below the 18 mm seat. Its key
-  sits on the slot row three rows from the holder's key under vial 1, which is 3 mm off vial 5's
-  center, so the two are mirror images: one ear turned round would put its key 6 mm off the row.
+  sits on the slot row three rows from the holder's key under vial 1. That row is 3 mm off vial 5's
+  center, so the two ears are mirror images: one ear turned round would put its key 6 mm off the
+  row.
 - **Fit:** glue face 0.10 mm off the tip rack's side and 0.10-0.15 mm off the holder's, no overlap
   with either part, and each ear's key exactly 25 mm across and a whole number of rows along
   ([`cad/check_fit_v3.py`](cad/check_fit_v3.py), [output](cad/fit_check_v3.txt)). Glued on the
