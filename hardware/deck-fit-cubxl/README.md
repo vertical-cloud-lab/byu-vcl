@@ -13,14 +13,14 @@ way each part rocks, compares those fixes, and has the best two as printable par
 **In short:**
 
 - **The gap is in the latch, not under the part.** The deck's slots are 10.5 mm wide, not the
-  10.0 mm of Cubware's CAD, so the keys' 30-degree barb ramps meet the slot's bottom edge 9.46 mm
-  down, below Ben's 9.0 mm deck. Each key can lift 0.46 mm before its latch does anything, and its
-  pill has 0.05 mm of play a side.
+  10.0 mm of Cubware's CAD, so the keys' barb ramps meet the slot's bottom edge 9.49 mm down, below
+  the 9.0 mm deck. Each key can lift 0.49 mm before its latch does anything, and its pill has
+  0.05 mm of play a side.
 - **Both parts roll about one line.** Each has its two keys in one slot column, so a 0.1-0.25 N
-  touch rolls either part about 1 degree, until the pill jams in its slot: ±1.2 mm at the tip rack's
-  top, ±1.5 mm at a vial cap in the holder.
+  touch rolls either empty part about 1 degree, until the pill jams in its slot: ±1.3 mm at the tip
+  rack's top, ±1.5 mm at a vial cap in the holder.
 - **A compliant layer under the part fights the clip-in keys.** Foam pushes the part up, and the
-  barbs only catch once it's crushed to 0.46 mm thick; a thin rubber or TPU layer is nearly rigid
+  barbs only catch once it's crushed to 0.49 mm thick; a thin rubber or TPU layer is nearly rigid
   in compression, so it acts as a shim, and the parts still move under a 0.25-0.5 N push.
 - **What works is a latch that pulls down.** **A, the v3 key**, is a drop-in replacement whose
   barbs bear on the deck's bottom edge when seated (about 3 N a key), with a side spring for the
@@ -38,34 +38,45 @@ way each part rocks, compares those fixes, and has the best two as printable par
 ([Ursa-Laboratories/Cubware](https://github.com/Ursa-Laboratories/Cubware) at `0d9e2db`, files
 checked by sha256): the tip rack (21 × 138 mm, 66 mm tall) and the 9-vial holder (33.1 × 297 mm,
 35 mm tall). Each has two triangular key pockets on one line, 90 mm (two slot rows) and 225 mm (five
-rows) apart. The keys are the 3-dot keys of
-2026-11-23 (`deck_clip_key_v2_1_tri_w10.4_{tiprack,vialholder}`, from the capper v2 work on
-`claude/issue-354-20261123-2355`): a 10.4 × 24.8 mm pill, two latch arms below it with 30-degree
-barbs, and a T or V nub sized to each part's pocket.
+rows) apart. The keys are the 3-dot keys of 2026-11-23
+(`deck_clip_key_v2_1_tri_w10.4_{tiprack,vialholder}`, from the capper v2 work on
+`claude/issue-354-20261123-2355`): a 10.4 × 24.8 mm pill, two latch arms below it with barbs, and a
+T or V nub sized to each part's pocket.
 
-**The deck, as measured.** Ben measured the polycarbonate deck at 9.0 mm thick (Cubware's CAD: 10.0)
-and the slots at 10.5 mm wide (CAD: 10.0) during the capper v2 work on #354 in November. The slots'
-length hasn't been measured; the CAD says 25.0 mm. Slot columns are 25 mm apart (x) and rows 45 mm apart (y), all with
-their long axis along y.
+**The deck.** Ben gives the polycarbonate deck as 9 mm thick
+([PR #348](https://github.com/vertical-cloud-lab/byu-vcl/pull/348), 2026-11-19; Cubware's CAD: 10.0),
+and measured the slots at 10.5 mm wide (CAD: 10.0) on #354 in November. Nobody has put calipers on
+the deck's thickness or the slots' length yet (the CAD says 25.0 mm long), which is why the test plan
+starts there. Slot columns are 25 mm apart (x) and rows 45 mm apart (y), all with their long axis
+along y.
 
-**The gap** (figure above). The barb's ramp was drawn to meet a 10.0 mm slot's edge 9.02 mm down.
-In a 10.5 mm slot it meets the edge 0.25/tan 30° = 0.43 mm lower, 9.46 mm down, so on a 9.0 mm deck
-each key lifts 0.46 mm freely before the barb touches the deck's bottom edge. On a 10.0 mm deck, as
-drawn, the same barb would already be pressed in, with about 2.7 N of preload.
+**The gap** (figure above). As built, the 3-dot key's ramp runs from 8.9 mm down at the arm to the
+barb's tip at 10.32 mm, 30.9° from vertical. It meets a 10.0 mm slot's edge 9.07 mm down, and a
+10.5 mm slot's edge 0.42 mm lower, 9.49 mm down. So on a 9.0 mm deck each key lifts 0.49 mm freely
+before the barb touches the deck's bottom edge. On the deck as drawn (10.0 mm thick, 10.0 mm slots)
+the same barb would be pressed in, with about 4.9 N of preload a key.
 
 **Which way they rock.**
 
 ![Both parts on the deck's slot grid](img/plan_stance.png)
 
 Across the key line (roll), the only things resisting a push are the part's weight on a lever of
-half its width (10.5 mm for the tip rack, 16.7 mm for the holder) and, once a key has lifted
-0.46 mm, its latch. The pill (10.4 mm wide in the 10.5 mm slot, full width for about 5.7-5.9 mm
-down) jams diagonally at about 1 degree, which is what stops the roll: ±1.2 mm at the tip rack's top plate, ±1.5 mm at a 20 mL vial's cap.
-Along the key line (pitch) the part only slides by the slot length's play: 0.2 mm peak to peak if
-the slots are 25.0 mm long, 0.7 mm if they're as oversize in length as in width. Ben, in the short
-(machine transcript): *"when anything is on one axis like this it's going to have give ... the best
-course of action would probably be to widen these bases and have them connected with three different
-points so we have a secure base ... if that wouldn't take too much space on the deck"*.
+half its width (10.5 mm for the tip rack, 16.5 mm for the holder) and, once a key has lifted
+0.49 mm, its latch. The pill (10.4 mm wide in the 10.5 mm slot, full width for 5.7 mm down) jams
+diagonally at about 1 degree, which is what stops the roll: ±1.3 mm at the tip rack's top plate,
+±1.5 mm at a 20 mL vial's cap. Along the key line (pitch) the part only slides by the slot length's
+play: 0.2 mm peak to peak if the slots are 25.0 mm long, 0.7 mm if they're as oversize in length as
+in width. Ben, in the short (machine transcript): *"when anything is on one axis like this it's
+going to have give ... the best course of action would probably be to widen these bases and have
+them connected with three different points so we have a secure base ... if that wouldn't take too
+much space on the deck"*.
+
+**The weight matters below a threshold.** A part doesn't move at all until the push at its top
+passes its weight times its half-width over its height. The model takes the parts empty, with
+estimated weights of 0.45 N for the tip rack and 1.2 N for the holder (its solid volume is 163 cm³,
+so about 120 g printed), so the empty holder tips at about 0.25 N. With nine capped 20 mL vials in
+it (about 23 g each), it holds still up to about 0.7 N, and then rolls just as far: in the model it
+moves at 1 N today, at 3 N with A and at 5 N with B.
 
 **The model.** [`analysis/rocking.py`](analysis/rocking.py) is a quasi-static model of one rigid
 part on the deck, in a vertical section across or along the key line: stiff one-sided contacts for
@@ -77,45 +88,52 @@ works out each latch from its barb geometry, and pushes each part sideways at it
 keys and each fix ([output](analysis/wobble_model_output.txt)). Assumptions: the keys are glued or
 pressed firmly into the part (the 11-23 T nub presses in by 0.05 mm a side, the V nub is line to
 line, so glue the V ones); parts and deck are rigid; friction is left out except in the latch's
-release force.
+release force. Each key's latch acts at its middle; the two barbs, 10.5 mm apart, also resist the
+key tilting, so A and B are if anything a little stiffer than shown. An independent review
+(2026-12-16) re-derived the latch numbers and found the model's contacts sound.
 
 ![Push at the top against movement at the top, across the key line](img/wobble_model.png)
 
 ## 2. The fixes compared
 
-Tip rack / 9-vial holder. **Light touch**: movement at the top, peak to peak, as a 0.25 N touch
-goes from one side to the other. **Moves at**: the smallest push at the top, either way, that moves
-it more than 0.2 mm (a firm fingertip is about 2 N). From
-[`analysis/wobble_model_output.txt`](analysis/wobble_model_output.txt).
+Tip rack / 9-vial holder, both empty. **Light touch**: movement at the top, peak to peak, as a
+0.25 N touch goes from one side to the other. **Moves at**: the smallest push at the top, either way,
+that moves it more than 0.2 mm (a firm fingertip is about 2 N). From
+[`analysis/wobble_model_output.txt`](analysis/wobble_model_output.txt). Forces at μ 0 to 0.3 (PLA on
+polycarbonate).
 
 | Fix | Light touch (mm) | Moves at (N) | Seat and lift out | Wear | Flat for the pipette's Z | Cost |
 |---|---|---|---|---|---|---|
-| **Today**: 3-dot key, 9.0 mm deck | 2.42 / 2.92 | 0.1 / 0.25 | 4.3-7.9 N a key both ways | none to speak of | on the deck, but each key lifts 0.46 mm | - |
-| **Foam tape under the part** (3M 4016, 1.6 mm urethane foam; Zoro, 3/4 in × 15 yd, $33.59; Uline S-10063, 3/4 in × 36 yd, $115) | can't latch | - | The barbs only catch with the foam crushed to 0.46 mm (71 %): about 650 N under the tip rack, against 8.6 N that its two keys hold. The keys pop out | foam takes a set and creeps | no: sits 1+ mm up, and moves with the foam | $34 a roll |
-| **Rubber sheet under the part** (neoprene 40A, 1/32 in, adhesive back; Zoro G2449458, 36 × 36 in, $55.75; McMaster-Carr 8445K11, 12 × 12 in) | can't latch | - | 0.8 mm is thicker than the 0.46 mm of free lift, and a thin bonded rubber layer barely compresses (shape factor about 10), so the barbs never catch | - | no: 0.8 mm up | $56 a sheet |
-| **Printed TPU pad or 0.5 mm shim** (the A1 mini has a TPU profile, Bambu TPU 95A HF @BBL A1M: 230 °C, 12 mm³/s; TPU 95A's modulus is about 10 MPa, so a thin pad barely compresses) | 1.04 / 0.10 | 0.25 / 0.5 | as today | TPU creeps a little | 0.5 mm up: re-teach Z | pennies |
+| **Today**: 3-dot key, 9.0 mm deck | 2.50 / 3.04 | 0.1 / 0.25 | 4.3-7.9 N a key to seat, 4.4-8.1 N to release | none to speak of | on the deck, but each key lifts 0.49 mm | - |
+| **Foam tape under the part** (3M 4016, 1.6 mm urethane foam; Zoro, 3/4 in × 15 yd, $33.59; Uline S-10063, 3/4 in × 36 yd, $115) | can't latch | - | The barbs only catch with the foam crushed to 0.49 mm (70 %): roughly 630 N under the tip rack (from an assumed foam stiffness), against 8.8 N that its two keys hold. The keys pop out | foam takes a set and creeps | no: sits 1+ mm up, and moves with the foam | $34 a roll |
+| **Rubber sheet under the part** (neoprene 40A, 1/32 in, adhesive back; Zoro G2449458, 36 × 36 in, $55.75; McMaster-Carr 8445K11, 12 × 12 in) | can't latch | - | 0.8 mm is thicker than the 0.49 mm of free lift, and a thin bonded rubber layer barely compresses (shape factor about 10), so the barbs never catch | - | no: 0.8 mm up | $56 a sheet |
+| **Printed TPU pad or 0.5 mm shim** (the A1 mini has a TPU profile, Bambu TPU 95A HF @BBL A1M: 230 °C, 12 mm³/s; TPU 95A's modulus is about 10 MPa, so a thin pad barely compresses) | 1.32 / 0.11 | 0.25 / 0.5 | as today | TPU creeps a little | 0.5 mm up: re-teach Z | pennies |
 | **Crush ribs or press fit** on today's key, as crushed | 0.03 / 0.01 | 3 / 3 | zero clearance, so each key is a hard push in and out | each insertion shaves the ribs | as today | a reprint |
-| ... the same, worn 0.02 mm a side | 0.97 / 1.14 | 0.1 / 0.25 | | | | |
-| **Keys in x and y with today's latch** (a stance ear, today's keys) | 2.08 / 0.98 | 0.1 / 0.25 | as today, 3 keys | none | as today | an ear, 3-6 g PLA |
+| ... the same, worn 0.02 mm a side | 1.01 / 1.18 | 0.1 / 0.25 | | | | |
+| **Keys in x and y with today's latch** (a stance ear, today's keys) | 2.19 / 1.04 | 0.1 / 0.25 | as today, 3 keys | none | as today | an ear, 3-6 g PLA |
 | v3 latch alone, no side spring | 0.10 / 0.10 | 1.5 / 2 | as A | as A | as A | as A |
-| **A. v3 key**: latch that pulls down + side spring | **0.00 / 0.00** | **2 / 2** | 4.8-9.2 N a key to seat, 7.2-13 N a key to release (no friction to μ 0.3); lift one end first | elastic: 0.39 % strain in the arms when seated, 0.64 % in the spring; PLA relaxes some over months | better than today: held down on the deck | 22 g PLA for 8 keys |
+| **A. v3 key**: latch that pulls down + side spring | **0.00 / 0.00** | **2 / 2** | 4.8-12 N a key to seat, 7.2-16 N to release (including the side spring's friction); lift one end first | elastic: 0.39 % strain in the arms when seated, 0.64 % in the spring; PLA relaxes some over months | better than today: held down on the deck | 22 g PLA for 8 keys |
 | **B. A + a stance ear** (3 keys, Ben's three points) | **0.00 / 0.00** | **4 / 4** | as A, with a third key | as A, and a glue joint | as A | + an ear (3-6 g PLA) and CA glue |
 | A + an ear on each side (4 keys) | 0.00 / 0.00 | > 5 / > 5 | 4 keys | as A | as A | + one more ear |
 
 **Seating and lifting out, by people and the robot.** CubOS (upstream `ef4eeeb`, 2026-12-11) has no
 gripper and no command that moves labware, so people seat and lift these parts; the robot loads them
 as it works: `pick_up_tip` presses down on the tip rack, and `decap` lifts a cap off a vial, which can
-pull up on the holder. Lifting a part straight up releases both its keys at once: 14-26 N with A
-(9-16 N today) and 21-39 N with B. Lifting one end first takes one key at a time (7-13 N), which is
-how to do it by hand. Pressing a part in straight takes 10-18 N with A (9-16 N today), plus up to
-about 2 N a key of the side springs' friction, or one end at a time. For the robot, A is the better
-latch: a pull on today's keys, such as a cap that sticks, lifts them 0.46 mm with nothing resisting;
-with A nothing lifts until the pull passes 3.2 N at a key.
+pull up on the holder. Lifting a part straight up releases both its keys at once: 14-33 N with A
+(9-16 N today) and 22-49 N with B. Lifting one end first takes one key at a time (7-16 N), which is
+how to do it by hand. Pressing a part in straight takes 10-24 N with A (9-16 N today), or one end at
+a time. The side spring adds to both: its 5.7 N presses the bump on one wall and the pill on the
+other, so at μ 0.3 its friction is 3.4 N a key. For the robot, A is the better latch: a pull on
+today's keys, such as a cap that sticks, lifts them 0.49 mm with nothing but the part's weight
+resisting; with A nothing lifts until the pull passes 3.2 N at a key.
 
 Prices as seen on the vendors' sites on 2026-12-16. McMaster-Carr's pages wouldn't load from here,
 so its part has no price. Other thin foams, such as Poron microcellular urethane (Zoro G4034484,
 1/32 in × 12 × 12 in, no adhesive, $8.75), behave like the foam tape: anything that pushes the whole
-footprint up has to be crushed past the latch's free lift before the keys catch.
+footprint up has to be crushed past the latch's free lift before the keys catch. The 630 N is only
+an order of magnitude (real foam stiffens steeply near full compression), but the conclusion
+doesn't depend on it: for the keys' 8.8 N to hold the foam at 0.49 mm, it would have to need under
+3 kPa at 70 % compression, softer than any tape foam.
 
 **Ranking:**
 
@@ -126,9 +144,16 @@ footprint up has to be crushed past the latch's free lift before the keys catch.
    the light-touch wobble completely and holds to 1.5 N at the top.
 3. Crush ribs or a press fit: as good as A at first, but they get their fit by being crushed, so
    the wobble comes back as they wear, and a zero-clearance pill is hard to push in.
-4. A 0.5 mm shim or TPU sheet: halves the tip rack's wobble, and Z moves up by its thickness.
+4. A 0.5 mm shim or TPU sheet: about halves the tip rack's wobble, and Z moves up by its
+   thickness.
 5. Foam or rubber under the part: doesn't work with clip-in keys. It would need a hook that can't
    let go, which then can't be lifted out either.
+
+**Keys in x and y need the new latch.** An ear on today's keys barely changes the tip rack
+(2.19 mm under a light touch, against 2.50) and leaves both parts moving at 0.1-0.25 N, because each
+key, the ear's included, can still lift 0.49 mm before it holds anything. With the v3 latch every
+key is preloaded, so it holds from the start, and the third key doubles the push it takes to move
+the part (4 N against 2 N in the model).
 
 **The viewer's idea, kept where it works.** The point of the suggestion, something springy that
 takes up the gap, is right; it just has to sit where it pulls the part down rather than up. In the
@@ -151,14 +176,14 @@ The 3-dot key, changed only below the pill and on one face:
 
 | | 3-dot key (11-23) | v3 |
 |---|---|---|
-| Barb ramp, from vertical | 30° | 35° |
-| Ramp meets a 10.5 mm slot's edge | 9.46 mm down (below a 9.0 mm deck) | 8.65 mm down (inside it) |
-| On the 9.0 mm deck | 0.46 mm free lift | barbs pressed in 0.245 mm: 3.2 N a key pulling down |
-| Decks with no free lift | 9.46-10.32 mm | 8.65-9.45 mm |
+| Barb ramp, from vertical | 30.9° as built (30° drawn) | 35° |
+| Ramp meets a 10.5 mm slot's edge | 9.49 mm down (below a 9.0 mm deck) | 8.65 mm down (inside it) |
+| On the 9.0 mm deck | 0.49 mm free lift | barbs pressed in 0.245 mm (0.231 as sliced): 3.2 N a key pulling down (3.0 as sliced) |
+| Decks with no free lift | 9.49-10.32 mm | 8.65-9.45 mm |
 | Latch arms | 1.3 mm thick, top at -8.9 | 1.4 mm thick, top at -8.15, outer face 0.21 mm further out |
 | Arm stiffness at the barb (FEA) | 7.4 N/mm | 9.18 N/mm |
-| Releases (no friction / μ 0.3) | 4.3 / 7.9 N a key | 7.2 / 13 N a key |
-| Seats (lead-in, no friction / μ 0.3) | 4.3 / 7.9 N a key (30°) | 4.8 / 9.2 N a key (25°), plus up to about 2 N of friction from the side spring (5.7 N, μ 0.3) |
+| Releases (no friction / μ 0.3) | 4.4 / 8.1 N a key | 7.2 / 16.4 N a key (13.0 from the barbs, 3.4 from the side spring's friction) |
+| Seats (no friction / μ 0.3) | 4.3 / 7.9 N a key (30° lead-in) | 4.8 / 11.8 N a key: the barbs' 25° lead-in, then the bump's lead-in while the barb tips rub the walls |
 | Side play | 0.05 mm a side | none: a 0.65 mm beam in the pill's +x face, with a 0.22 mm bump, pushes the pill onto the far wall with 5.7 N (3.3-8.0 N in a 10.45-10.55 mm slot) |
 | Pill's straight sides | to 5.7 mm down | to 5.4 mm down, so the arms clear the chamfer at full travel (0.46 mm, FEA) |
 | Nub, marks | T or V; 3 dimples | the same T or V nub and letter; a "3" at the -y end |
@@ -216,7 +241,9 @@ against 0.14 mm at 0.20 mm, and the whole preload comes from 0.245 mm of it.
 [output](slice/gcode_check.txt)): on all 8 keys the pill is 10.399 × 24.791 mm, 10.619 mm across the
 spring's bump (CAD 10.620), 11.620 mm across the barbs (CAD 11.620), T nubs 6.80 × 7.52, V nubs
 6.85 × 7.57; the ears' footprints and pockets (6.85 × 7.57) match the CAD; everything is inside the
-180 × 180 mm bed. As sliced, the barb reaches x = 5.481 at the deck's bottom edge (CAD 5.495).
+180 × 180 mm bed. In the layer that holds the deck's bottom edge the barb reaches x = 5.481 mm
+(CAD 5.495 at the edge), so the edge holds it 0.231 mm in, against 0.245 mm in the CAD: about 3.0 N
+a key instead of 3.2.
 
 ![The v3 barb as sliced](img/barb_as_sliced.png)
 
@@ -230,43 +257,50 @@ sliced for 0.4 mm. To slice again: [`slice/slice.sh`](slice/slice.sh).
 
 **0. Measure first (5 min).** With calipers, the deck's thickness at the edges of three or four of
 the slots the tip rack and holder use, and those slots' width and length. Post the numbers on #354.
-If the deck isn't 8.8-9.3 mm, or the slots aren't 10.45-10.55 mm wide, the v3 latch needs
-rebuilding for them (`deck_t`, `slot_w` in `cad/build_v3.py`), so stop there.
+The 9.0 mm is Ben's figure, not yet a caliper reading, and the v3 latch is drawn for it: if the deck
+isn't 8.8-9.3 mm, or the slots aren't 10.45-10.55 mm wide, it needs rebuilding for them (`deck_t`,
+`slot_w` in `cad/build_v3.py`), so stop there.
 
 **1. Before: film today's wobble.** Phone on a stand, side-on, level with the part's top, with a
-ruler (mm) standing next to the part's top. Two tests, with today's keys:
+ruler (mm) standing next to the part's top. Test the holder with the vials it normally holds, and
+keep them the same for every test. Two tests, with today's keys:
 - *Wiggle:* the same finger wiggle as in the short, across the key line, then along it.
-- *Push test:* tie a thread to the part's top (the tip rack's top plate; for the holder, a capped
-  vial in position 5) and run it level, square to the key line, over a round pen taped at the same
-  height (on a stack of books or the frame), then down to a paper cup. Add weight: 10, 25, 50, 100,
-  150, 200, 300 and 400 g (0.1 to 4 N; coins, or water weighed on a kitchen scale). Film the ruler at each weight, both directions across the key
-  line. Expect today's parts to move about 1 mm by 10-25 g.
+- *Push test:* tie a thread to the part's top (the tip rack's top plate; for the holder, the cap of
+  the vial in position 5) and run it level, square to the key line, over a free-turning pulley at
+  the same height (a thread spool on a pencil, taped to a stack of books), then down to a paper cup.
+  A fixed pen won't do: the thread's friction on it loses about a third of the weight. Add weight:
+  10, 25, 50, 100, 150, 200, 300 and 400 g (0.1 to 4 N; coins, or water weighed on a kitchen scale).
+  Film the ruler at each weight, both directions across the key line. Expect the tip rack to move
+  about 1 mm by 10 g, and the holder by 30 g with one vial in it, or 70-100 g with all nine.
 
 **2. Print** the two plates (A1 mini, 0.4 nozzle, PLA). Check each key: the pill should measure
 10.40 mm across its flats away from the bump, about 10.62 mm across the bump, and the arms should
-flex in by hand.
+flex in by hand. A key on its own in a slot isn't a test: nothing on top stops it at flush, so it
+can sink up to 0.35 mm below and be pushed through. In a part, the part stops it.
 
-**3. One key alone in an empty slot.** Push it in until its top is flush with the deck: it should
-take a firm thumb press (about 1 kg) and click. Push it out from below: about 1-1.5 kg. Rock it: it
-shouldn't move. If it won't go flush, the deck is thicker than 9.45 mm somewhere; if it still rocks
-or lifts, thinner than 8.65 mm (step 0).
+**3. Fit A.** Glue each key's nub into its pocket with gel CA, off the deck, T keys in the tip rack
+and V keys in the holder, as with the 11-23 keys, and let it cure. Press each part in, one end at a
+time: each key should click as it seats, with a firm press (about 1 kg at that end). Then pull up
+gently at each end: the part shouldn't lift until you pull hard (1-1.7 kg at that end). If a key
+won't click with the part flat on the deck, the deck is thicker than 9.45 mm there; if an end
+still lifts under a light pull, it's thinner than 8.65 mm (step 0). To lift a part out, lift one end
+first.
 
-**4. Fit A.** Glue each key's nub into its pocket with gel CA, T keys in the tip rack and V keys in
-the holder, as with the 11-23 keys, and let it cure. Press each part in, one end at a time. To lift
-it out, lift one end first.
+**4. After A: the same two tests,** same weights, same camera spot. Expect no visible movement up to
+150 g at the top (200 g for the holder with all nine vials), the tip rack to give about 1 mm at
+200 g, and both parts to stay down when you wiggle them.
 
-**5. After A: the same two tests,** same weights, same camera spot. Expect no visible movement up to
-150 g at the top, the tip rack to give about 1 mm at 200 g, and both parts to stay down when you
-wiggle them.
+**5. Fit B** (if the slot an ear needs is free: one column over, at the tip rack's middle row, or
+beside the holder's vial 5). Pick the ear for that side (`px` for +x, `nx` for -x). Glue a V key
+into the ear's pocket with gel CA, off the deck, and let it cure. Put the part in, keyed, then the
+ear's key into its slot, and push it home; the ear's wall should sit about 0.1 mm off the part's
+side. Glue the wall to the part with gel CA or 5-minute epoxy on the wall's upper part only, not
+the bottom 5 mm, so nothing runs onto the deck or into a slot, and let it set before lifting.
+Optional: while the glue sets, push the part toward -y and the ear toward +y, which takes up the
+slot length's play too.
 
-**6. Fit B** (if the slot an ear needs is free: one column over, at the tip rack's middle row, or
-beside the holder's vial 5). Pick the ear for that side (`px` for +x, `nx` for -x). Put the part
-in, keyed. Glue a V key into the ear's pocket (gel CA), put the ear's key into that slot and push
-it home; the ear's wall should sit about 0.1 mm off the part's side. Glue the wall to
-the part with gel CA or 5-minute epoxy, and let it set before lifting. Optional: while the glue
-sets, push the part toward -y and the ear toward +y, which takes up the slot length's play too.
-
-**7. After B: the same two tests.** Expect no visible movement up to 300 g.
+**6. After B: the same two tests.** Expect no visible movement up to 300 g (400 g for the holder
+with all nine vials).
 
 **Post on #354:** the measurements from step 0, the before and after videos, the weight at which
 each part first visibly moves, and anything that was too hard to seat or lift out, or cracked.
@@ -274,17 +308,25 @@ each part first visibly moves, and anything that was too hard to seat or lift ou
 ## 6. Done and not done
 
 **Done:**
-- Model of the wobble from Cubware's own files and Ben's measurements: where the gap is (the latch's
-  0.46 mm free lift, from the 10.5 mm slots), which way the parts rock, how far.
+- Model of the wobble from Cubware's own files and Ben's numbers: where the gap is (the latch's
+  0.49 mm free lift, from the 10.5 mm slots), which way the parts rock, how far, and at what push,
+  empty and with the holder's vials in.
 - Comparison of compliant layers (foam tape, rubber sheet, printed TPU, shim), crush ribs, keys in
   x and y, and combinations, with vendor part numbers and prices and the A1 mini's TPU profile.
-- Two designs, built, FEA-checked and fit-checked: the v3 key (T and V) and the stance ears.
-- Both plates sliced for the A1 mini and checked from the G-code; a test plan.
+- Two designs, built, FEA-checked and fit-checked: the v3 key (T and V) and the stance ears, one for
+  each side of each part.
+- Both plates sliced for the A1 mini and checked from the G-code; 3D views; a test plan.
+- An independent review of the latch math, the model and this README (2026-12-16). It found no
+  error in the formulas or the contacts, and its corrections are in: today's barb as built (0.49 mm
+  of free lift, not 0.46), the side spring's friction in the seat and release forces, the sliced
+  barb's layer, the parts' weights, and safer bench steps.
 
 **Not done:**
 - Nothing printed or tested: every number here comes from the model and the FEA.
-- The slots' length hasn't been measured; the length play (0.2-0.7 mm along the key line) isn't
-  fixed by A or B, except by the optional glue-time push in step 6.
+- The deck's thickness and the slots' length haven't been measured with calipers. The length play
+  (0.2-0.7 mm along the key line) isn't fixed by A or B, except by the optional glue-time push in
+  step 5.
+- The parts' weights are estimates; they only set the push below which a part doesn't move at all.
 - Sliced for the A1 mini in PLA only. The STLs print on any printer, but PETG is less stiff than
   PLA, so in PETG the preload and the seat and release forces would all drop.
 - The robot's own loads on the parts (pressing tips on, pulling caps off) weren't measured, so

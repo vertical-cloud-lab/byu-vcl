@@ -32,7 +32,7 @@
   CAD: pill 10.400 x 24.800, across the bump 10.620, barbs 11.620; nub A/B: T 6.80/7.53, V 6.85/7.57 (A is along y, B across)
   first key's +x barb, outer edge per layer (key z: x from the key's center line):
    -11.56: 5.110, -11.44: 5.110, -11.32: 5.110, -11.20: 5.110, -11.08: 5.138, -10.96: 5.194, -10.84: 5.250, -10.72: 5.306, -10.60: 5.362, -10.48: 5.418, -10.36: 5.474, -10.24: 5.530, -10.12: 5.586, -10.00: 5.642, -9.88: 5.698, -9.76: 5.754, -9.64: 5.810, -9.52: 5.810, -9.40: 5.810, -9.28: 5.733, -9.16: 5.649, -9.04: 5.565, -8.92: 5.481, -8.80: 5.397, -8.68: 5.313, -8.56: 5.229, -8.44: 5.145, -8.32: 5.110, -8.20: 5.110, -8.08: 2.460, -7.96: 2.580, -7.84: 2.700
-  at the deck's bottom edge (key z -9.0) the sliced barb reaches x 5.565; CAD 5.495; slot edge 5.250
+  the layer that holds the deck's bottom edge (key z -9.0) spans key z -9.04 to -8.92: its barb reaches x 5.481 (CAD 5.481 at the layer's mid-height, 5.495 at -9.0); slot edge 5.250, so the edge holds the barb 0.231 mm in (CAD 0.245)
 
 == stance ears: plate_1.gcode
   Bambu Studio; 34m 16s; total estimated time: 34m 36s; layers 140; filament 18.46 g; max z 28.00

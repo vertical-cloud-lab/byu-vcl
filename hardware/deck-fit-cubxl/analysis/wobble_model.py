@@ -8,7 +8,7 @@ with the T or V triangle nub. This script
   1. reads the parts' footprints, key pockets and heights from Cubware's files, and the deck's
      slot grid from PandaDeck.step;
   2. works out the latch's free play, stiffness and pop-out force from the barb's geometry and the
-     arm stiffness from the capper v2 FEA (7.4 N/mm per arm), for the deck as measured (9.0 mm) and
+     arm stiffness from the capper v2 FEA (7.4 N/mm per arm), for the 9.0 mm deck Ben gives and
      as drawn (10.0 mm);
   3. pushes each part sideways at its top (the tip rack's top plate, 66 mm; a 20 mL vial's cap in
      the holder, 79 mm) with rocking.py, for today's keys and for each fix, across the key line
@@ -46,14 +46,16 @@ FILES = {"TipRack.stl": ("cubxl_plus/labware/tip_rack_holder/TipRack.stl", "4a7e
          "9VialHolder.step": ("cubxl_plus/labware/vial_holder/9VialHolder.step", "cbc3cc531f3efd05"),
          "PandaDeck.step": ("cubxl_plus/deck/polycarbonate_deck/PandaDeck.step", "aeb1e651316e381f")}
 
-# ---- the deck, as measured --------------------------------------------------------------------
-DECK_T = 9.0          # Ben, 2026-11-19 (hardware/vial-stirrer-cubxl/under-deck); Cubware's STEP: 10.0
+# ---- the deck, as Ben gives it --------------------------------------------------------------------
+DECK_T = 9.0          # Ben's "the 9 mm deck" (PR #348, 2026-11-19), not yet a caliper reading; Cubware's STEP: 10.0
 SLOT_W = 10.5         # the 9.8 mm keys measured 0.7 mm narrower than the slots (Ben, 2026-11-20)
 SLOT_L = (25.0, 25.5) # Cubware's 25.0; 25.5 if the slots are as oversize in length as in width (not measured)
 
 # ---- keys ---------------------------------------------------------------------------------------
-PILL_W, PILL_L, PILL_H = 10.4, 24.8, 5.9   # 3-dot key: full width from the top face down to 5.65-5.9 mm
+PILL_W, PILL_L, PILL_H = 10.4, 24.8, 5.7   # 3-dot key: full width down to 5.7 mm, then a 45-degree flare to 9.8 at 6.0
 K_ARM_V21 = 7.4       # N/mm per latch arm at the barb (capper v2 FEA, arm 1.3 mm thick)
+VIAL_N = 0.023 * 9.81 # a capped, empty 20 mL glass vial: about 23 g (an estimate)
+VIAL_ZCG = 45.0       # its center of mass, mm above the deck: it stands on the holder's 18 mm seat, 61 mm tall
 
 
 def latch(deck_t, slot_w, x0, barb_top, ramp_deg, u, k_arm, mu=0.0):
@@ -73,7 +75,12 @@ def latch(deck_t, slot_w, x0, barb_top, ramp_deg, u, k_arm, mu=0.0):
                 preload=max(0.0, -play) * k_v)
 
 
-LATCH_NOW = dict(x0=4.9, barb_top=-8.85, ramp_deg=30.0, u=0.85, k_arm=K_ARM_V21)       # v2_1 / 3-dot key
+# The 3-dot key's ramp as built (capper v2 build.py at ba2cc23): it starts at min(barb_top, arm_top)
+# = -8.9 and ends at the tip, barb_top - u / tan(30 deg) = -10.322, so it runs at 30.9 degrees from
+# vertical, not 30 (sectioning the 11-23 STL agrees; found by an independent review, 2026-12-16).
+_Z0, _ZTIP = -8.9, -8.85 - 0.85 / math.tan(math.radians(30.0))
+LATCH_NOW = dict(x0=4.9, barb_top=_Z0, ramp_deg=math.degrees(math.atan(0.85 / (_Z0 - _ZTIP))), u=0.85,
+                 k_arm=K_ARM_V21)                                                       # v2_1 / 3-dot key
 # v3 (cad/build_v3.py): arms 1.4 mm thick and taller, their outer face 0.21 mm further out, the ramp
 # 0.40 mm higher and at 35 degrees, so it meets the 10.5 mm slot's edge 8.65 mm down, inside a 9.0 mm
 # deck. Arm and side-spring stiffness from fea/run_fea_v3.py (fea/fea_v3_results.json).
@@ -83,6 +90,25 @@ FEA = json.loads((HERE.parent / "fea" / "fea_v3_results.json").read_text())
 LATCH_V3 = dict(x0=V3["arm_out"], barb_top=V3["barb_top"], ramp_deg=V3["ramp_deg"], u=V3["barb_u"],
                 k_arm=FEA["arm"]["k_N_per_mm"])
 SPRING_V3 = dict(spring_h=V3["bump_h"], k_spring=FEA["spring"]["k_N_per_mm"], spring_z=sum(V3["bump_z"]) / 2)
+
+
+
+def seat_release(L, lead_deg, mu, spring_N=0.0):
+    """Peak push to seat one key and peak pull to release it (N).
+    Seat: the barbs' lead-in at the slot's top edge; with a side spring, also its bump's lead-in
+    (34 degrees, cad/build_v3.py), which meets the edge while the barb tips already rub the walls,
+    plus the spring's friction on the pill's other face. Release: the barbs' ramps on the deck's
+    bottom edge, plus the spring's friction on both faces (the bump stays in the slot meanwhile)."""
+    tl = math.tan(math.radians(lead_deg))
+    d_tip = L["x0"] + L["u"] - SLOT_W / 2
+    f_lead = 2 * L["k_arm"] * d_tip * (tl + mu) / (1 - mu * tl)
+    f_pop = latch(DECK_T, SLOT_W, mu=mu, **L)["f_pop"]
+    if not spring_N:
+        return f_lead, f_pop
+    tb = (V3["bump_h"] + 0.02) / V3["bump_lead"]
+    f_bump = spring_N * (tb + mu) / (1 - mu * tb) + mu * spring_N + 2 * mu * L["k_arm"] * d_tip
+    return max(f_lead, f_bump), f_pop + 2 * mu * spring_N
+
 
 out = io.StringIO()
 
@@ -188,8 +214,8 @@ def main():
     fp = footprints(src)
 
     say("CubXL deck parts: where the wobble comes from (issue #354)")
-    say(f"Cubware @ {CUBWARE[:7]}, sha256 checked. Deck: {DECK_T} mm thick (Ben's measurement; Cubware: 10.0), "
-        f"slots {SLOT_W} mm wide (measured), {slot_len_cad} long in the CAD.")
+    say(f"Cubware @ {CUBWARE[:7]}, sha256 checked. Deck: {DECK_T} mm thick (Ben's figure, PR #348; Cubware: 10.0), "
+        f"slots {SLOT_W} mm wide (Ben measured), {slot_len_cad} long in the CAD.")
     say(f"Slot grid from PandaDeck.step: {len(cols)} columns {cols[1] - cols[0]:.1f} mm apart (x), "
         f"{len(rows)} rows {abs(rows[1] - rows[0]):.1f} mm apart (y); every slot's long axis is along y.\n")
 
@@ -203,7 +229,8 @@ def main():
 
     say("The latch on today's key (v2_1 barbs, 3-dot pill) and the proposed v3 latch:")
     for nm, L in (("today, 9.0 mm deck", latch(DECK_T, SLOT_W, **LATCH_NOW)),
-                  ("today, 10.0 mm deck (as drawn)", latch(10.0, SLOT_W, **LATCH_NOW)),
+                  ("today, 10.0 mm deck, 10.5 slot", latch(10.0, SLOT_W, **LATCH_NOW)),
+                  ("today, as drawn (10.0 deck, 10.0 slot)", latch(10.0, 10.0, **LATCH_NOW)),
                   ("today, 9.0 mm deck, mu 0.3", latch(DECK_T, SLOT_W, mu=0.3, **LATCH_NOW)),
                   ("v3, 9.0 mm deck", latch(DECK_T, SLOT_W, **LATCH_V3)),
                   ("v3, 9.0 mm deck, mu 0.3", latch(DECK_T, SLOT_W, mu=0.3, **LATCH_V3)),
@@ -214,12 +241,12 @@ def main():
         say(f"  {nm:32s} ramp meets the slot edge {-L['z_cross']:.2f} mm down: "
             + (f"free lift {L['play']:.3f} mm" if L["play"] > 0 else f"preload {L['preload']:.1f} N/key")
             + f", then {L['k_v']:.1f} N/mm per key; lets go at {L['f_pop']:.1f} N/key; catches decks up to {L['catches_to']:.2f} mm")
-    for nm, L, lead in (("today", LATCH_NOW, 30.0), ("v3", LATCH_V3, V3["lead_deg"])):
-        tl = math.tan(math.radians(lead))
-        dmax = L["x0"] + L["u"] - SLOT_W / 2
-        f_in = [2 * L["k_arm"] * dmax * (tl + mu) / (1 - mu * tl) for mu in (0.0, 0.3)]
-        say(f"  {nm:32s} push to seat one key (lead-in {lead:.0f} deg): {f_in[0]:.1f} N (no friction) to {f_in[1]:.1f} N (mu 0.3)")
     sp = FEA["spring"]
+    N_sp = sp["k_N_per_mm"] * (V3["bump_h"] - (SLOT_W - PILL_W))     # the bump pressed in 0.12 mm
+    for nm, L, lead, Ns in (("today", LATCH_NOW, 30.0, 0.0), ("v3 (A)", LATCH_V3, V3["lead_deg"], N_sp)):
+        f = [seat_release(L, lead, mu, Ns) for mu in (0.0, 0.3)]
+        say(f"  {nm:32s} one key: seat {f[0][0]:.1f} N (no friction) to {f[1][0]:.1f} N (mu 0.3), "
+            f"release {f[0][1]:.1f} to {f[1][1]:.1f} N" + (" (with the side spring's friction)" if Ns else ""))
     say(f"  v3 side spring: {sp['k_N_per_mm']:.0f} N/mm (FEA); bump {V3['bump_h']} mm proud, so {sp['deflection_mm']:.2f} mm in "
         f"a 10.5 mm slot: {sp['F_N']:.1f} N (10.45-10.55 mm: {sp['k_N_per_mm'] * (sp['deflection_mm'] - 0.05):.1f}-"
         f"{sp['k_N_per_mm'] * (sp['deflection_mm'] + 0.05):.1f} N), peak strain {sp['beam_peak_strain_pct']:.2f} %")
@@ -239,6 +266,9 @@ def main():
 
     parts = {
         # name: (H of the push, weight N, cg height, footprint half-width for outriggers)
+        # weights are estimates for the empty printed parts (the holder's solid volume is 163 cm^3,
+        # 203 g of solid PLA; printed with infill, about 120 g); they matter only below the push at
+        # which the part tips on its own weight, W * half-width / H
         "tip rack": dict(H=66.0, W=0.45, zcg=30.0),
         "9-vial holder": dict(H=79.0, W=1.2, zcg=15.0),
     }
@@ -255,14 +285,14 @@ def main():
         x0 = xs - kx
         n = len(d["pockets"])
 
-        def roll(keys, extra_x=None, pad=None, label=""):
+        def roll(keys, extra_x=None, pad=None, label="", W=None, zcg=None):
             xx, ww = x0, ws
             if extra_x is not None:          # a flange out to extra_x (mm from the key line), at the part's length
                 lo, hi = min(x0[0], extra_x[0]), max(x0[-1], extra_x[1])
                 xx = np.arange(lo, hi + 1e-6, 0.25)
                 ww = np.interp(xx, x0, ws, left=0, right=0)
                 ww = np.where((xx < x0[0]) | (xx > x0[-1]), extra_x[2], ww)
-            bd = Body(label, xx, ww, P["H"], P["W"], P["zcg"], keys=keys, deck_t=DECK_T)
+            bd = Body(label, xx, ww, P["H"], W or P["W"], zcg or P["zcg"], keys=keys, deck_t=DECK_T)
             if pad is not None:
                 kpp, t0, frac = pad           # stiffness per mm^2 (N/mm/mm^2), free thickness, area fraction
                 bd.pad_k = kpp * frac * ww * 0.25
@@ -278,7 +308,10 @@ def main():
         cases = [
             ("Today: 3-dot key, 9.0 mm deck", roll([key_now])),
             ("Today's key on a 10.0 mm deck (as drawn)", roll([replace(key_now, **{k: v for k, v in latch(10.0, SLOT_W, **LATCH_NOW).items() if k in ('play', 'k_v', 'f_pop')})])),
-            ("0.5 mm shim or TPU sheet under the part", roll([replace(key_now, play=now["play"] - 0.5)])),
+            # the shim lifts the part and its keys 0.5 mm: 0.5 mm less free lift, and 0.5 mm less pill in the slot
+            ("0.5 mm shim or TPU sheet under the part", roll([replace(key_now, play=now["play"] - 0.5, h=PILL_H - 0.5)])),
+            # foam: an assumed 0.2 N/mm per mm^2 at 1.6 mm (0.32 MPa), linear; real foam stiffens near full
+            # compression, so the force to crush it to the latch is an order of magnitude only
             ("1.6 mm PU foam tape under the whole part", roll([key_now], pad=(0.2, 1.6, 1.0))),
             ("Crush ribs on today's key, as crushed", roll([replace(key_now, **RIBS)])),
             ("Crush ribs on today's key, worn 0.02 a side", roll([replace(key_now, **RIBS_WORN)])),
@@ -288,6 +321,14 @@ def main():
             ("B. A + a stance ear (3 keys)", roll([key_A, replace(key_A, x=25.0, n=1)], extra_x=ear)),
             ("A + an ear each side (4 keys)", roll([key_A, replace(key_A, x=25.0, n=1), replace(key_A, x=-25.0, n=1)], extra_x=ears2)),
         ]
+        if name == "9-vial holder":       # with its vials in, the holder is about 2.7 times as heavy
+            Wl = P["W"] + 9 * VIAL_N
+            zl = (P["W"] * P["zcg"] + 9 * VIAL_N * VIAL_ZCG) / Wl
+            cases += [
+                ("Today, with 9 capped vials (+2.0 N)", roll([key_now], W=Wl, zcg=zl)),
+                ("A, with 9 capped vials", roll([key_A], W=Wl, zcg=zl)),
+                ("B, with 9 capped vials", roll([key_A, replace(key_A, x=25.0, n=1)], extra_x=ear, W=Wl, zcg=zl)),
+            ]
         # ---- pitch: section along the key line, y measured from the part's middle ----
         ys = np.arange(b[1], b[3] + 1e-6, 0.25)
         wy = chord_weights(o, ys, "y")
@@ -350,7 +391,7 @@ def plot(results, fp, cols, rows):
         ax.axhline(0, color=INK2, lw=0.8)
         ax.axvline(0, color=INK2, lw=0.8)
         ax.set_xlabel("movement at the top (mm)")
-        ax.set_title(f"{name}: sideways push at the top, across the key line", fontsize=10, color=INK)
+        ax.set_title(f"{name}, empty: sideways push at the top, across the key line", fontsize=10, color=INK)
         ax.grid(color=GRID, lw=0.8)
         ax.set_axisbelow(True)
         for sp in ("top", "right"):

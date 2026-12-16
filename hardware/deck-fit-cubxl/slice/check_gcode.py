@@ -331,10 +331,17 @@ if __name__ == "__main__":
     say("  first key's +x barb, outer edge per layer (key z: x from the key's center line):")
     say("   " + ", ".join(f"{z:.2f}: {x:.3f}" for z, x in prof))
     ta = math.tan(math.radians(P["ramp_deg"]))
-    at9 = [x for z, x in prof if abs(z + P["deck_t"]) < 0.07]
+    # the layer that holds the deck's bottom edge: its top (the G-code z) is the first one at or
+    # above key z -9.0; it spans one layer height below that
+    hl = min(b_ - a_ for a_, b_ in zip(zs_all, zs_all[1:]) if b_ - a_ > 1e-6)
+    at9 = [(z, x) for z, x in prof if z - hl - 1e-6 <= -P["deck_t"] <= z + 1e-6]
     if at9:
-        say(f"  at the deck's bottom edge (key z -9.0) the sliced barb reaches x {at9[0]:.3f}; CAD "
-            f"{P['arm_out'] + (P['barb_top'] + P['deck_t']) * ta:.3f}; slot edge {P['slot_w'] / 2:.3f}")
+        z9, x9 = at9[0]
+        cad = lambda z: P["arm_out"] + (P["barb_top"] - z) * ta     # noqa: E731
+        say(f"  the layer that holds the deck's bottom edge (key z -9.0) spans key z {z9 - hl:.2f} to {z9:.2f}: its barb "
+            f"reaches x {x9:.3f} (CAD {cad(z9 - hl / 2):.3f} at the layer's mid-height, {cad(-P['deck_t']):.3f} at -9.0); "
+            f"slot edge {P['slot_w'] / 2:.3f}, so the edge holds the barb {x9 - P['slot_w'] / 2:.3f} mm in "
+            f"(CAD {cad(-P['deck_t']) - P['slot_w'] / 2:.3f})")
     say("")
     segs_e, cfg_e = check_ears(epath)
     (HERE / "gcode_check.txt").write_text(out.getvalue())

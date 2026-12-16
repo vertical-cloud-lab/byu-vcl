@@ -35,10 +35,13 @@ BLUE, ORANGE, AQUA, YELLOW, MAGENTA = "#257de0", "#f47230", "#00b894", "#f2a600"
 DECK = "#d9d9d9"
 DECK_T, SLOT_W = 9.0, 10.5
 
-# today's 3-dot key (capper v2 params at ba2cc23, pill widened to 10.4 with a 45-degree flare)
+# today's 3-dot key (capper v2 params at ba2cc23, pill widened to 10.4 with a 45-degree flare). As built,
+# its ramp starts at min(barb_top, arm_top) = -8.9 and ends at the tip, -8.85 - 0.85 / tan(30 deg), so
+# it runs at 30.9 degrees from vertical (see analysis/wobble_model.py, LATCH_NOW)
+_ZTIP = -8.85 - 0.85 / math.tan(math.radians(30.0))
 TODAY = dict(pill_w=10.4, flare_to=9.8, pill_bottom=-5.7, rigid_bottom=-6.0, spine_half=1.3, key_bottom=-15.0,
-             arm_t=1.3, arm_out=4.9, arm_top=-8.9, barb_top=-8.85, ramp_deg=30.0, barb_u=0.85, barb_flat=0.25,
-             lead_deg=30.0)
+             arm_t=1.3, arm_out=4.9, arm_top=-8.9, barb_top=-8.9,
+             ramp_deg=math.degrees(math.atan(0.85 / (-8.9 - _ZTIP))), barb_u=0.85, barb_flat=0.25, lead_deg=30.0)
 
 
 def key_section(k, spring=None, push_in=0.0):
@@ -109,7 +112,7 @@ def fig_section():
                 bbox=dict(facecolor="#f2f2f2", edgecolor="none", pad=1))
         for x0 in (-12, SLOT_W / 2):
             ax.add_patch(Rectangle((x0, -DECK_T), 12 - SLOT_W / 2, DECK_T, facecolor=DECK, edgecolor=INK2, lw=0.8))
-        ax.text(-8.6, -6.6, "deck\n9.0 mm\n(measured)", ha="center", va="center", fontsize=9, color=INK)
+        ax.text(-8.6, -6.6, "deck\n9.0 mm\n(Ben)", ha="center", va="center", fontsize=9, color=INK)
         ax.text(-8.6, -2.0, "slot 10.5,\npill 10.4:\n0.05 a side", ha="center", va="center", fontsize=8.5, color=INK)
         draw_poly(ax, sec, facecolor=col, edgecolor=INK, lw=0.8, alpha=0.9)
         ax.add_patch(Rectangle((4.3, -11.0), 3.0, 3.0, facecolor="none", edgecolor=INK, lw=0.8, ls="--"))
