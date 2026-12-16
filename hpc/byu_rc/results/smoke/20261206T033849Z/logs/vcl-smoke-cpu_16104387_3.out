@@ -1,0 +1,2 @@
+array task 3 of job 16104387 on m8-17-10
+{"task": 3, "job": "16104387", "node": "m8-17-10", "cpu": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz", "cpus": 1, "slurm_cpus": "1", "partition": "m8", "qos": "normal", "python": "3.9.25", "checksum": 9999999, "seconds": 1.45}

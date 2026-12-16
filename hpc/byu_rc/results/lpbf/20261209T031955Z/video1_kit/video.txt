@@ -1,0 +1,9 @@
+path: ~/vcl_hpc/lpbf_work/lpbf/out/video1_kit.mp4
+bytes: 5940874
+sha256: 183b6331fbcc7633c6ae40f4e394041a89422202e0fd6868154a527a2fddacad
+codec_name=h264
+width=1920
+height=1080
+r_frame_rate=30/1
+nb_frames=308
+duration=10.266667

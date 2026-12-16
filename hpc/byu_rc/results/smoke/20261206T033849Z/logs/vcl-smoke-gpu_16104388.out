@@ -1,0 +1,38 @@
+job 16104388 on m13l-1-1
+== 1. nvidia-smi
+Sat Dec  5 20:38:54 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40S                    On  |   00000000:CA:00.0 Off |                    0 |
+| N/A   24C    P8             35W /  350W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+{"node": "m13l-1-1", "gpu": "NVIDIA L40S (46068 MiB)", "driver": "580.196.07", "partition": "m13l", "qos": "gpu"}
+== 2. PyTorch
+~/.conda/envs/vcl-gpu/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{"torch": "2.14.1+cu126", "cuda_build": "12.6", "available": true, "device": "NVIDIA L40S", "capability": "8.9", "count": 1, "max_rel_err": 3.867446551391428e-15, "fp32_tflops": 43.2, "memory_gb": 47.7, "ok": true}
+== 3. Blender
+Failed to create secure directory (/run/user/<uid>/pulse): No such file or directory
+00:08.982  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+00:12.233  render           | Saved: '~/vcl_hpc/smoke/20261206T033849Z/blender_frame.png'
+{"blender": "5.2.5 LTS", "engine": "CYCLES", "device_type": "OPTIX", "devices": ["NVIDIA L40S"], "samples": 64, "resolution": "640x360", "seconds": 3.22}
+
+Blender quit
+== 4. Vulkan and EGL
+{"nvidia_vulkan_icd": "/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json", "other_vulkan_icds": ["/usr/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json", "/usr/share/vulkan/icd.d/intel_icd.x86_64.json", "/usr/share/vulkan/icd.d/lvp_icd.x86_64.json", "/usr/share/vulkan/icd.d/nouveau_icd.x86_64.json", "/usr/share/vulkan/icd.d/radeon_icd.x86_64.json"], "libvulkan": true, "nvidia_egl": true, "nvidia_glx": true, "vulkaninfo": "NVIDIA L40S, llvmpipe (LLVM 21.1.8, 256 bits)"}
+smoke GPU job: all steps passed

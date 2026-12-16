@@ -1,0 +1,9 @@
+path: ~/vcl_hpc/lpbf_work/lpbf/out/video1_tray.mp4
+bytes: 11049223
+sha256: 53d8f3fb2b2cd41a8a864af7cddc3bd3ee1a8b9b74b6b1303ad8ae3e1f71fca2
+codec_name=h264
+width=1920
+height=1080
+r_frame_rate=30/1
+nb_frames=646
+duration=21.533333

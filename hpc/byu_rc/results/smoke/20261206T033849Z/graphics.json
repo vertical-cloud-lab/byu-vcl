@@ -1,0 +1,14 @@
+{
+ "nvidia_vulkan_icd": "/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json",
+ "other_vulkan_icds": [
+  "/usr/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json",
+  "/usr/share/vulkan/icd.d/intel_icd.x86_64.json",
+  "/usr/share/vulkan/icd.d/lvp_icd.x86_64.json",
+  "/usr/share/vulkan/icd.d/nouveau_icd.x86_64.json",
+  "/usr/share/vulkan/icd.d/radeon_icd.x86_64.json"
+ ],
+ "libvulkan": true,
+ "nvidia_egl": true,
+ "nvidia_glx": true,
+ "vulkaninfo": "NVIDIA L40S, llvmpipe (LLVM 21.1.8, 256 bits)"
+}

@@ -1,0 +1,439 @@
+name: Weekly MongoDB backup to Zenodo
+
+# Once a week, a full snapshot of the lab's MongoDB databases becomes a new version of
+# one Zenodo record ("Vertical Cloud Lab MongoDB backups"); the concept DOI always points
+# to the newest. How it fits together, and how to restore: mongodb-backup/README.md.
+#
+#   snapshot  Exports both clusters with read-only users (environment mongodb-backup,
+#             main only), downloads the last published version, works out what is new
+#             or modified, scans that for credentials and personal data, and checks the
+#             snapshot restores into a throwaway MongoDB. No Claude here.
+#   review    A Claude session reads only the new and modified documents, following
+#             mongodb-backup/REVIEW.md, and writes a verdict. It also writes the record's
+#             overview (what the record holds now, for a first-time reader) and this
+#             version's changelog entry, from a field-name profile of the whole snapshot.
+#             It gets no database or Zenodo credentials: just this job's read-only
+#             GITHUB_TOKEN and one seat token.
+#   publish   No Claude. Uploads the snapshot as a new version and publishes it only if
+#             the scan found nothing AND the verdict says publish. Otherwise it leaves an
+#             unpublished draft and posts what was flagged on a tracking issue
+#             (label mongodb-backup) for sgbaird to decide.
+#
+# A week with no changes publishes nothing. The weekly connection also keeps both free
+# clusters from pausing for inactivity.
+#
+# Zenodo target: the repo variable ZENODO_BACKUP_TARGET. Anything but "production"
+# (including unset) uses the sandbox, which is a separate site with its own token and
+# base URL.
+
+on:
+  schedule:
+    # Saturdays 09:00 UTC: 02:00 MST / 03:00 MDT, so each version holds a full work week.
+    - cron: "0 9 * * 6"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Snapshot and review only; don't touch Zenodo
+        type: boolean
+        default: false
+      force:
+        description: Make a new version even if nothing changed (e.g. to refresh the description)
+        type: boolean
+        default: false
+
+concurrency:
+  group: mongodb-backup
+  cancel-in-progress: false
+
+env:
+  # Each NAME=SECRET pair is one cluster; NAME prefixes its files in the record.
+  BACKUP_SOURCES: "alloy=MONGODB_BACKUP_URI_ALLOY powder-doser=MONGODB_BACKUP_URI_POWDER_DOSER"
+  REVIEW_MODEL: opus
+  REVIEW_EFFORT: high
+  BACKUP_ASSIGNEE: sgbaird
+  # The seat pool, as in claude.yml. A new seat needs its name here AND a
+  # TOK_<NAME> line in the pick step below, as well as in claude.yml.
+  CLAUDE_TOKEN_POOL: "STERLING MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON"
+  CLAUDE_TOKEN_PREFERRED: ""
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: mongodb-backup
+    permissions:
+      contents: read
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+    env:
+      MONGODB_BACKUP_URI_ALLOY: ${{ secrets.MONGODB_BACKUP_URI_ALLOY }}
+      MONGODB_BACKUP_URI_POWDER_DOSER: ${{ secrets.MONGODB_BACKUP_URI_POWDER_DOSER }}
+      ZENODO_BASE_URL: ${{ vars.ZENODO_BACKUP_TARGET == 'production' && secrets.ZENODO_BASE_URL || secrets.ZENODO_SANDBOX_BASE_URL }}
+      ZENODO_TOKEN: ${{ vars.ZENODO_BACKUP_TARGET == 'production' && secrets.ZENODO_API_TOKEN || secrets.ZENODO_SANDBOX_API_TOKEN }}
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+      findings: ${{ steps.scan.outputs.findings }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --quiet "pymongo>=4.8" "requests>=2.32"
+
+      - name: Export both clusters
+        run: python mongodb-backup/backup.py export --out "$RUNNER_TEMP/cur"
+
+      - name: Download the last published version
+        run: python mongodb-backup/backup.py fetch --out "$RUNNER_TEMP/prev"
+
+      - name: Work out what changed
+        id: diff
+        env:
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: |
+          python mongodb-backup/backup.py diff --cur "$RUNNER_TEMP/cur" --prev "$RUNNER_TEMP/prev" \
+            --review "$RUNNER_TEMP/review" --github-output "$GITHUB_OUTPUT" $FORCE
+          cat "$RUNNER_TEMP/review/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Profile the snapshot for the description
+        if: steps.diff.outputs.changed == 'true'
+        run: python mongodb-backup/backup.py profile --snapshot "$RUNNER_TEMP/cur" --review "$RUNNER_TEMP/review"
+
+      - name: Scan the new and modified documents
+        id: scan
+        run: python mongodb-backup/backup.py scan --review "$RUNNER_TEMP/review" --github-output "$GITHUB_OUTPUT"
+
+      - name: Check the snapshot restores
+        run: python mongodb-backup/backup.py verify --snapshot "$RUNNER_TEMP/cur" --uri mongodb://localhost:27017
+
+      - name: Unzip the changed documents for the review
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          cd "$RUNNER_TEMP/review/changed"
+          for f in *.jsonl.gz; do [ -e "$f" ] && gunzip -f "$f"; done
+          ls -la
+
+      - name: Upload the snapshot
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshot
+          path: ${{ runner.temp }}/cur/
+          retention-days: 14
+
+      - name: Upload the review material
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: review
+          path: ${{ runner.temp }}/review/
+          retention-days: 14
+
+  review:
+    needs: snapshot
+    if: needs.snapshot.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASH_DEFAULT_TIMEOUT_MS: "900000"
+      BASH_MAX_TIMEOUT_MS: "3600000"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download the review material
+        uses: actions/download-artifact@v4
+        with:
+          name: review
+          path: _review
+
+      # Same seat pool and same probe as claude.yml (copied verbatim, with
+      # MODEL set from this workflow's env).
+      - name: Pick a seat from the token pool
+        id: pick
+        env:
+          # Only the pool's own tokens, named one by one (GitHub flags workflows
+          # that pass toJSON(secrets) to a step as possibly malicious).
+          TOK_STERLING: ${{ secrets.CLAUDE_TOKEN_STERLING }}
+          TOK_MONGOOSE: ${{ secrets.CLAUDE_TOKEN_MONGOOSE }}
+          TOK_ELEPHANT: ${{ secrets.CLAUDE_TOKEN_ELEPHANT }}
+          TOK_DOLPHIN: ${{ secrets.CLAUDE_TOKEN_DOLPHIN }}
+          TOK_GOSHAWK: ${{ secrets.CLAUDE_TOKEN_GOSHAWK }}
+          TOK_HEDGEHOG: ${{ secrets.CLAUDE_TOKEN_HEDGEHOG }}
+          TOK_MEERKAT: ${{ secrets.CLAUDE_TOKEN_MEERKAT }}
+          TOK_MOOSE: ${{ secrets.CLAUDE_TOKEN_MOOSE }}
+          TOK_NEWT: ${{ secrets.CLAUDE_TOKEN_NEWT }}
+          TOK_PANTHER: ${{ secrets.CLAUDE_TOKEN_PANTHER }}
+          TOK_PARROT: ${{ secrets.CLAUDE_TOKEN_PARROT }}
+          TOK_OTTER: ${{ secrets.CLAUDE_TOKEN_OTTER }}
+          TOK_FALCON: ${{ secrets.CLAUDE_TOKEN_FALCON }}
+          MODEL: ${{ env.REVIEW_MODEL }}
+          SKIP_SEATS: ""
+        run: |
+          cat > "$RUNNER_TEMP/pick_seat.py" <<'PY'
+          import json, os, re, subprocess, tempfile
+          from concurrent.futures import ThreadPoolExecutor
+
+          secrets = {"CLAUDE_TOKEN_" + k[4:]: v for k, v in os.environ.items()
+                     if k.startswith("TOK_") and v}
+          seats = sorted(k[len("CLAUDE_TOKEN_"):] for k in secrets)
+          allow = os.environ.get("CLAUDE_TOKEN_POOL", "").split()
+          if allow:
+              missing = [x for x in allow if x not in seats]
+              if missing:
+                  print(f"In CLAUDE_TOKEN_POOL but not a secret here: {' '.join(missing)}")
+              seats = [x for x in allow if x in seats]
+          preferred =[x for x in os.environ.get("CLAUDE_TOKEN_PREFERRED", "").split() if x in seats]
+          rest = [x for x in seats if x not in preferred]
+          if rest:
+              k = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) % len(rest)
+              rest = rest[k:] + rest[:k]
+          skip = set(os.environ.get("SKIP_SEATS", "").split())
+          order = [x for x in preferred + rest if x not in skip]
+          model = os.environ.get("MODEL") or "opus"
+          base = {k: v for k, v in os.environ.items()
+                  if not k.startswith(("TOK_", "ANTHROPIC_", "CLAUDE_CODE_OAUTH"))}
+
+          print(f"{len(seats)} seats in the pool; probing on {model} in this order: {' '.join(order) or '(none)'}")
+
+          # Every seat is probed at once. The one-word probe's stream-json output carries Claude Code's
+          # rate_limit_event, with the seat's 5-hour and 7-day utilization, so the pick can prefer seats
+          # with headroom instead of taking the first that answers (a seat at 93 % of its 5-hour window
+          # once ran out partway through a long run).
+          def probe(name):
+              env = dict(base, CLAUDE_CODE_OAUTH_TOKEN=secrets["CLAUDE_TOKEN_" + name],
+                         CLAUDE_CONFIG_DIR=tempfile.mkdtemp())
+              try:
+                  p = subprocess.run(["claude", "-p", "Reply with the single word ok.", "--model", model,
+                                      "--output-format", "stream-json", "--verbose", "--max-turns", "1"],
+                                     env=env, capture_output=True, text=True, timeout=120,
+                                     stdin=subprocess.DEVNULL)
+              except Exception as exc:
+                  return name, None, f"probe failed ({type(exc).__name__})"
+              res, use = None, {}
+              for line in p.stdout.splitlines():
+                  try:
+                      m = json.loads(line)
+                  except ValueError:
+                      continue
+                  if m.get("type") == "rate_limit_event":
+                      w = (m.get("rate_limit_info") or {}).get("unifiedWindows") or {}
+                      use = {k: (w.get(k) or {}).get("utilization") for k in ("five_hour", "seven_day")}
+                  elif m.get("type") == "result":
+                      res = m
+              if res and not res.get("is_error"):
+                  return name, use, "ok"
+              res = res or {}
+              msg = re.sub(r"\s+", " ", str(res.get("result") or res.get("errors") or "no result"))[:160]
+              return name, None, f"skipped ({msg})"
+
+          # Tier 0: 5-hour under 50 % and 7-day under 80 %. Tier 1: under 80 % and 95 %. Tier 2: the rest.
+          # A seat that reports no usage counts as tier 0, as the old picker treated every seat.
+          def tier(use):
+              f = float(use.get("five_hour") or 0.0)
+              s = float(use.get("seven_day") or 0.0)
+              return 0 if (f < 0.5 and s < 0.8) else 1 if (f < 0.8 and s < 0.95) else 2
+
+          with ThreadPoolExecutor(max_workers=8) as ex:
+              results = {n: (use, why) for n, use, why in ex.map(probe, order)}
+          for n in order:
+              use, why = results[n]
+              shown = "" if use is None else f" (5-hour {use.get('five_hour')}, 7-day {use.get('seven_day')}, tier {tier(use)})"
+              print(f"  {n}: {why}{shown}")
+
+          # The first seat in the rotation order within the best tier, so runs that start together
+          # still spread across seats.
+          ok = [n for n in order if results[n][1] == "ok"]
+          chosen = ""
+          if ok:
+              best = min(tier(results[n][0]) for n in ok)
+              chosen = next(n for n in ok if tier(results[n][0]) == best)
+          # The retry skips the chosen seat and the ones that failed, and re-probes the rest.
+          tried = ([chosen] if chosen else []) + [n for n in order if results[n][1] != "ok"]
+
+          print(f"Seat for this attempt: {chosen or '(none answered; using CLAUDE_CODE_OAUTH_TOKEN)'}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"seat={chosen}\n")
+              fh.write(f"tried={' '.join(tried)}\n")
+          PY
+          command -v claude >/dev/null || npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
+          python3 "$RUNNER_TEMP/pick_seat.py"
+
+      # Read-only tools: the session can look at the documents and write its verdict,
+      # nothing else. No shell, no web, no credentials beyond the seat token.
+      - name: Review the new and modified documents
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets[format('CLAUDE_TOKEN_{0}', steps.pick.outputs.seat)] || secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            This is the weekly review of the lab's MongoDB snapshot before it is published on
+            Zenodo (run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
+
+            Your instructions are in mongodb-backup/REVIEW.md in this checkout. Read that file
+            first and follow it. The material is in _review/. Write only _review/verdict.json
+            and _review/description.json. A later job, not you, publishes or holds the
+            snapshot based on your verdict.
+          claude_args: |
+            --model ${{ env.REVIEW_MODEL }}
+            --effort ${{ env.REVIEW_EFFORT }}
+            --allowedTools Read,Glob,Grep,Write
+            --disallowedTools Bash,WebFetch,WebSearch,Edit,NotebookEdit
+
+      - name: Upload the verdict
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verdict
+          path: |
+            _review/verdict.json
+            _review/description.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  publish:
+    needs: [snapshot, review]
+    if: ${{ !cancelled() && needs.snapshot.outputs.changed == 'true' && !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write   # the tracking issue, only when a snapshot is held back
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ZENODO_BASE_URL: ${{ vars.ZENODO_BACKUP_TARGET == 'production' && secrets.ZENODO_BASE_URL || secrets.ZENODO_SANDBOX_BASE_URL }}
+      ZENODO_TOKEN: ${{ vars.ZENODO_BACKUP_TARGET == 'production' && secrets.ZENODO_API_TOKEN || secrets.ZENODO_SANDBOX_API_TOKEN }}
+      ZENODO_TARGET: ${{ vars.ZENODO_BACKUP_TARGET == 'production' && 'Zenodo' || 'the Zenodo sandbox' }}
+      ZENODO_COMMUNITIES: vcl   # zenodo.org/communities/vcl; requested after each publish
+      FINDINGS: ${{ needs.snapshot.outputs.findings }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --quiet "requests>=2.32"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: snapshot
+          path: ${{ runner.temp }}/cur
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: review
+          path: ${{ runner.temp }}/review
+
+      - name: Download the verdict
+        uses: actions/download-artifact@v4
+        continue-on-error: true   # a missing verdict means "hold", handled below
+        with:
+          name: verdict
+          path: ${{ runner.temp }}/verdict
+
+      # Publish only if the scan found nothing AND a well-formed verdict says publish.
+      - name: Decide
+        id: decide
+        shell: python
+        run: |
+          import json, os, pathlib
+          t = pathlib.Path(os.environ["RUNNER_TEMP"])
+          reasons = []
+          if os.environ.get("FINDINGS", "") != "0":
+              reasons.append(f"the scan flagged {os.environ.get('FINDINGS') or 'an unknown number of'} item(s)")
+          v = {}
+          try:
+              v = json.loads((t / "verdict" / "verdict.json").read_text(encoding="utf-8"))
+              if not isinstance(v, dict) or not isinstance(v.get("publish"), bool):
+                  raise ValueError("no boolean 'publish'")
+          except Exception as e:
+              reasons.append(f"the review produced no usable verdict ({type(e).__name__})")
+              v = {}
+          if v and v.get("publish") is not True:
+              reasons.append("the review held it back")
+          (t / "decision.json").write_text(json.dumps({"publish": not reasons, "reasons": reasons, "verdict": v}, indent=2))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"publish={'true' if not reasons else 'false'}\n")
+          print("publish" if not reasons else "hold: " + "; ".join(reasons))
+
+      - name: Upload to Zenodo
+        env:
+          PUBLISH: ${{ steps.decide.outputs.publish }}
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/review/summary.md" "$RUNNER_TEMP/CHANGES.md"
+          flag=""
+          if [ "$PUBLISH" = "true" ]; then flag="--publish"; fi
+          python mongodb-backup/backup.py publish --snapshot "$RUNNER_TEMP/cur" \
+            --attach "$RUNNER_TEMP/CHANGES.md" $flag \
+            --previous "$RUNNER_TEMP/review/previous" --summary "$RUNNER_TEMP/review/summary.md" \
+            --description-json "$RUNNER_TEMP/verdict/description.json" \
+            --description-out "$RUNNER_TEMP/description.html" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --result "$RUNNER_TEMP/result.json"
+          { echo '```json'; cat "$RUNNER_TEMP/result.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Write the tracking-issue comment
+        if: steps.decide.outputs.publish != 'true'
+        shell: python
+        run: |
+          import json, os, pathlib, re
+          t = pathlib.Path(os.environ["RUNNER_TEMP"])
+          d = json.loads((t / "decision.json").read_text())
+          r = json.loads((t / "result.json").read_text())
+          scan = json.loads((t / "review" / "scan.json").read_text())
+          run = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          def defuse(s):  # text from the data and the session: no live @mentions or triggers
+              s = re.sub(r"(?<![\w`])@(?=[A-Za-z0-9])", "@​", str(s))
+              return re.sub(r"@(?=claude)", "@​", s, flags=re.I)
+          out = [f"### Held back: {', '.join(d['reasons'])}", "",
+                 f"[Unpublished draft on {os.environ['ZENODO_TARGET']}]({r.get('html')}) · [run]({run})", ""]
+          if scan:
+              out += ["**Scan** (where, not what):", ""]
+              out += [f"- {x['kind']}: `{x['file']}` `_id` {defuse(x['_id'])}, field `{x['field']}`" for x in scan[:40]]
+              out.append("")
+          v = d.get("verdict") or {}
+          if v.get("summary"):
+              out += ["**Review:** " + defuse(v["summary"])[:2000], ""]
+          for c in (v.get("concerns") or [])[:40]:
+              if isinstance(c, dict):
+                  out.append(f"- `{c.get('file')}` `_id` {defuse(c.get('_id'))}, field `{c.get('field')}`: {defuse(c.get('why'))[:500]}")
+          out += ["", (t / "review" / "summary.md").read_text()]
+          (t / "comment.md").write_text("\n".join(out)[:60000])
+
+      - name: Post the held-back snapshot on the tracking issue
+        if: steps.decide.outputs.publish != 'true'
+        run: |
+          set -euo pipefail
+          gh label create mongodb-backup --color 5319e7 \
+            --description "Weekly MongoDB backup (mongodb-backup.yml)" --force >/dev/null
+          issue=$(gh issue list --label mongodb-backup --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [[ -z "$issue" ]]; then
+            {
+              echo "Each Saturday, \`mongodb-backup.yml\` publishes a full snapshot of the lab's MongoDB databases as a new version of one Zenodo record (see \`mongodb-backup/README.md\`)."
+              echo
+              echo "When the scan or the review flags something in the new or modified documents, the version is left as an **unpublished draft** and posted here. To publish it anyway, open the draft and press Publish. To drop it, fix the data in MongoDB; the next run reuses the same draft."
+            } > "$RUNNER_TEMP/issue.md"
+            url=$(gh issue create --title "Weekly MongoDB backup: held-back snapshots" --label mongodb-backup \
+                    --assignee "$BACKUP_ASSIGNEE" --body-file "$RUNNER_TEMP/issue.md")
+            issue=${url##*/}
+          fi
+          gh issue comment "$issue" --body-file "$RUNNER_TEMP/comment.md"
+          echo "Held back; posted on #$issue" | tee -a "$GITHUB_STEP_SUMMARY"

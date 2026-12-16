@@ -1,0 +1,11 @@
+{
+ "blender": "5.2.5 LTS",
+ "engine": "CYCLES",
+ "device_type": "OPTIX",
+ "devices": [
+  "NVIDIA L40S"
+ ],
+ "samples": 64,
+ "resolution": "640x360",
+ "seconds": 3.22
+}

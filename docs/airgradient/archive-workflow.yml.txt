@@ -1,0 +1,87 @@
+# AirGradient archive: once a day, append the AirGradient API's new readings to data/airgradient/ before
+# AirGradient deletes them (raw readings after about 11 days, 15- and 30-minute buckets after 2 days,
+# 5-minute buckets after 150 days). See data/airgradient/README.md.
+#
+# To install it (a person has to: the Claude GitHub App can't write to .github/workflows/):
+#   1. Merge the PR that adds data/airgradient/ and scripts/airgradient/archive.py, so main has the archive.
+#   2. git mv docs/airgradient/archive-workflow.yml.txt .github/workflows/airgradient-archive.yml
+#      in a PR of its own (workflow changes need a code owner's review), and merge it.
+#   3. Actions tab -> "AirGradient archive" -> Run workflow, once, and check the run's summary.
+#
+# main only accepts changes through PRs, so this job can't push there. It keeps the archive on its own
+# branch, airgradient-archive, made from main on the first run and with main merged in on each run after
+# that. When main's copy should catch up, open a PR from airgradient-archive and merge it with a merge
+# commit, not a squash: a squash leaves main with appended lines the branch doesn't know about, and the
+# next merge conflicts. (If main ever won't merge in cleanly, the job warns and archives on the branch
+# as it is, so no readings are lost.)
+#
+# Uses the repo secret AIRGRADIENT_API_KEY, which claude.yml already reads. Every AirGradient call is a GET,
+# so this never changes anything on the AirGradient side. GitHub e-mails whoever last changed the cron line
+# when a scheduled run fails, and pauses schedules in a public repo after 60 days without activity: if that
+# happens, re-enable it from the Actions tab. A missed day is harmless; the next run picks up where the
+# archive ends, as long as the gap is shorter than about 11 days (2 days for the 15- and 30-minute buckets).
+
+name: AirGradient archive
+
+on:
+  schedule:
+    - cron: "23 9 * * *"  # daily at 09:23 UTC (02:23 MST, 03:23 MDT)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: airgradient-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BRANCH: airgradient-archive
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Switch to the archive branch, with main merged in
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            if ! git merge --no-edit origin/main; then
+              git merge --abort
+              echo "::warning::main did not merge into $BRANCH cleanly; archiving on $BRANCH as it is"
+            fi
+          else
+            git checkout -b "$BRANCH"
+          fi
+
+      - name: Fetch the new readings
+        env:
+          AIRGRADIENT_API_KEY: ${{ secrets.AIRGRADIENT_API_KEY }}
+        run: |
+          set -o pipefail
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/airgradient/archive.py | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push to the archive branch
+        run: |
+          git add data/airgradient
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+            exit 0
+          fi
+          git commit -q -m "AirGradient archive: readings to $(date -u +%Y-%m-%dT%H:%MZ)" \
+            -m "Made by .github/workflows/airgradient-archive.yml, run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+          for i in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
+            sleep $((i * 15))
+            git pull --rebase origin "$BRANCH"
+          done
+          echo "could not push to $BRANCH"
+          exit 1

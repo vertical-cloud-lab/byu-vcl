@@ -1,0 +1,16 @@
+[05:46:34] chain: scenes: video2_install tag='' stills='' range='' relight=''
+[05:46:34] chain: build video2_install
+started build_video2_install (pid 941473), log ~/vcl_hpc/lpbf_work/lpbf/logs/ue_build_video2_install.log
+[05:58:45] chain: render video2_install
+started render_video2_install (pid 1217351), log ~/vcl_hpc/lpbf_work/lpbf/logs/ue_render_video2_install.log
+[06:10:00] chain: render video2_install ended with exit 0, 3551 frames
+Unrecognized option 'preset'.
+Error splitting the argument list: Option not found
+encode: 3551 PNG frames in ~/vcl_hpc/lpbf_work/lpbf/frames/video2_install; the record has 3551
+Traceback (most recent call last):
+  File "<stdin>", line 30, in <module>
+  File "/usr/lib64/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', '~/vcl_hpc/lpbf_work/lpbf/out/video2_install.txt', '-vf', 'fps=30', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '~/vcl_hpc/lpbf_work/lpbf/out/video2_install.mp4']' returned non-zero exit status 8.
+[06:10:02] chain: encode video2_install failed (exit 1)
+[06:10:02] chain: STOPPED at encode video2_install

@@ -1,0 +1,130 @@
+job 16105690 on m13l-1-2 from 05:46:26 UTC, partition m13l, QOS gpu
+NVIDIA L40S, 46068 MiB, 580.196.07
+vulkan: 	apiVersion         = 1.4.312
+vulkan: 	deviceName         = NVIDIA L40S
+vulkan: 	driverInfo         = 580.196.07
+engine: ~/vcl_hpc/lpbf_work/ue/UnrealEngine
+engine: version 5.8.4
+engine: project set to engine 5.8
+chain: started (pid 941457), log ~/vcl_hpc/lpbf_work/lpbf/logs/chain.log, status in ~/vcl_hpc/lpbf_work/lpbf/out/status.txt
+status at 05:53:34 UTC
+build_video2_install: RUNNING
+--- ue_build_video2_install.log (2290 lines)
+[2026.12.06-05.48.38:636][  0]LogDerivedDataCache: Display: ZenLocal: Unable to reach ZenServer HTTP service at localhost with namespace ue.ddc. ErrorCode: Connect, Error: , Status: 0, Response: .
+gpu 0 %, 206 MiB
+disk 1905G free; load 21.70 17.20 13.49
+status at 05:58:34 UTC
+build_video2_install: finished, exit 0
+--- build_video2_install.log
+[lpbf  187.6s] saved
+[lpbf  187.6s] result: ok=True stage=done, 0 fallbacks, 188 s
+--- ue_build_video2_install.log (32817 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+gpu 0 %, 0 MiB
+disk 1905G free; load 18.31 18.87 15.36
+status at 06:03:34 UTC
+build_video2_install: finished, exit 0
+render_video2_install: RUNNING
+--- build_video2_install.log
+[lpbf  187.6s] saved
+[lpbf  187.6s] result: ok=True stage=done, 0 fallbacks, 188 s
+--- ue_render_video2_install.log (7688 lines)
+[2026.12.06-06.03.19:352][418]LogMovieRenderPipeline: Finished setting up rendering for shot. Shot has 1 Passes. Total resolution: (1920x1080) Individual tile resolution: (1920x1080). Tile count: (1x1)
+[2026.12.06-06.03.19:352][418]LogMovieRenderPipeline: [418] Finished initializing Camera Cut [3/18] in [no shot(3)] ShotCamera.
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+frames video2_install: 525
+gpu 63 %, 5290 MiB
+disk 1904G free; load 21.24 18.36 15.89
+status at 06:08:35 UTC
+build_video2_install: finished, exit 0
+render_video2_install: RUNNING
+--- build_video2_install.log
+[lpbf  187.6s] saved
+[lpbf  187.6s] result: ok=True stage=done, 0 fallbacks, 188 s
+--- ue_render_video2_install.log (17711 lines)
+[2026.12.06-06.07.23:552][548]LogMovieRenderPipeline: Finished setting up rendering for shot. Shot has 1 Passes. Total resolution: (1920x1080) Individual tile resolution: (1920x1080). Tile count: (1x1)
+[2026.12.06-06.07.23:552][548]LogMovieRenderPipeline: [2548] Finished initializing Camera Cut [16/18] in [no shot(16)] ShotCamera.
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+frames video2_install: 2970
+gpu 91 %, 5359 MiB
+disk 1898G free; load 21.61 20.89 17.70
+build_video2_install: finished, exit 0
+render_video2_install: finished, exit 0
+--- build_video2_install.log
+[lpbf  187.6s] saved
+[lpbf  187.6s] result: ok=True stage=done, 0 fallbacks, 188 s
+--- ue_render_video2_install.log (20282 lines)
+[2026.12.06-06.09.49:473][131]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:07:38.240
+[2026.12.06-06.09.49:476][131]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:07:44.649.
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+frames video2_install: 3551
+out video2_install.mp4 27.5 MB
+gpu 0 %, 0 MiB
+disk 1896G free; load 14.11 17.30 17.16
+build_video2_install: finished, exit 0
+render_video2_install: finished, exit 0
+--- build_video2_install.log
+[lpbf  187.6s] saved
+[lpbf  187.6s] result: ok=True stage=done, 0 fallbacks, 188 s
+--- ue_render_video2_install.log (20282 lines)
+[2026.12.06-06.09.49:473][131]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:07:38.240
+[2026.12.06-06.09.49:476][131]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:07:44.649.
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+frames video2_install: 3551
+out video2_install.mp4 50.6 MB
+gpu 0 %, 0 MiB
+disk 1896G free; load 13.07 14.69 16.09
+status at 06:18:36 UTC
+build_video2_install: finished, exit 0
+render_video2_install: finished, exit 0
+--- build_video2_install.log
+[lpbf  103.3s] master material /Game/Lpbf/Shared/M_LpbfBackdrop
+[lpbf  103.5s] light: backdrop, sky light, sun, lens
+[lpbf  103.5s] fill light: 16 keys, up to 2.50 lux, frames 2410..3224
+[lpbf  186.8s] saved
+[lpbf  186.9s] job video2_install_00000_03551: frames 0..3550, settings ['MoviePipelineAntiAliasingSetting', 'MoviePipelineConsoleVariableSetting', 'MoviePipelineDeferredPassBase', 'MoviePipelineGameOverrideSetting', 'MoviePipelineImageSequenceOutput_PNG', 'MoviePipelineOutputSetting']
+[lpbf  187.1s] render queue: {'asset': '/Game/Lpbf/video2_install/Q_video2_install.Q_video2_install', 'manifest': 'MovieRenderPipeline/Q_video2_install.utxt', 'jobs': 1, 'frames_dir': '~/vcl_hpc/lpbf_work/lpbf/frames/video2_install'}
+[lpbf  187.6s] saved
+[lpbf  187.6s] result: ok=True stage=done, 0 fallbacks, 188 s
+--- ue_render_video2_install.log (20282 lines)
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.Lumen.ScreenProbeGather.ScreenTraces" PreviousValue: 1.000000 NewValue: 1.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.RayCountDirectional" PreviousValue: 16.000000 NewValue: 16.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.Shadow.Virtual.SMRT.SamplesPerRayDirectional" PreviousValue: 8.000000 NewValue: 8.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.MotionBlurQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.DepthOfFieldQuality" PreviousValue: 0.000000 NewValue: 4.000000
+[2026.12.06-06.09.49:284][131]LogMovieRenderPipeline: Restoring CVar "r.ScreenPercentage" PreviousValue: 100.000000 NewValue: 100.000000
+[2026.12.06-06.09.49:473][131]LogMovieRenderPipeline: Movie Pipeline completed. Duration: +00:07:38.240
+[2026.12.06-06.09.49:476][131]LogMovieRenderPipeline: MoviePipelineLinearExecutorBase finished 1 jobs in +00:07:44.649.
+--- ue_build_video2_install.log (32839 lines)
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(15) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [1762400,1928000) (InnerName: ShotCamera OuterName: no shot(15))
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(16) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [1928000,2580000) (InnerName: ShotCamera OuterName: no shot(16))
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(17) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2580000,2686400) (InnerName: ShotCamera OuterName: no shot(17))
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Generated new ShotInfo for Inner: ShotCamera Outer: no shot(18) (No existing shot found in the job).
+[2026.12.06-05.58.11:991][  2]LogMovieRenderPipeline: Registering range: [2686400,2840800) (InnerName: ShotCamera OuterName: no shot(18))
+frames video2_install: 3551
+out video2_install.mp4 50.6 MB
+gpu 0 %, 0 MiB
+disk 1896G free; load 13.07 14.69 16.09
+total 49756
+drwxrwxr-x 2 <user> <user>     4096 Dec  5 23:12 .
+drwxrwxr-x 2 <user> <user>     4096 Dec  5 22:46 ..
+-rw-rw-r-- 1 <user> <user>     1312 Dec  5 22:58 build_result_video2_install.json
+-rw-rw-r-- 1 <user> <user>     1805 Dec  5 22:58 build_video2_install.log
+-rw-rw-r-- 1 <user> <user>     3675 Dec  5 23:10 status.txt
+-rw-rw-r-- 1 <user> <user>      183 Dec  5 23:14 timing.tsv
+-rw-rw-r-- 1 <user> <user>     8104 Dec  5 23:10 ue_render_video2_install_notes.txt
+-rw-rw-r-- 1 <user> <user> 50592463 Dec  5 23:14 video2_install.mp4
+-rw-rw-r-- 1 <user> <user>   340896 Dec  5 23:12 video2_install.txt
+job 16105690 done at 06:18:36 UTC
