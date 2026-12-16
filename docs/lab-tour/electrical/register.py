@@ -10,7 +10,9 @@ portrait frame and either
   - a point:  [u, v, x, h, y, "what"]                                (plan x, height h, plan y in meters), or
   - a line:   {"uv": [u, v], "line": [[x, h, y], [x, h, y]], "what": ...}   the pixel lies somewhere on that 3-D line.
 Unlike the walk's two phones, the shorts' lens is not calibrated, so the focal length is solved too, with a weak
-prior of 1600 +- 80 px (the walk phones' 1038-1056 px at 1280 wide, scaled to 1920). Other priors: camera height
+prior of 820 +- 120 px: vanishing points of the door frame and the block courses in tiKVW2-SjcM_t089167 and _t092633
+put it at 800-920 px, about half the walk phones' 1038-1056 px at 1280 wide (1560-1584 px at 1920). A prior of
+1600 px, the walk's lens, gave solves with the camera inside a wall or outside the room. Other priors: camera height
 1.5 +- 0.5 m (hand-held) and nothing on roll (the phone is often tilted). Principal point at the center, no distortion.
 World axes as in populate.js: X = x, Y = h (up), Z = y. R is OpenCV world-to-camera, as in populate/poses.json.
 """

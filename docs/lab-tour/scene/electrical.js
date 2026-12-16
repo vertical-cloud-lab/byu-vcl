@@ -69,7 +69,8 @@ const colorOf = (c) => (CIRCUIT[c] || CIRCUIT.other).color;
 // ------------------------------------------------------------------ the room (world.js), less the electrical stand-ins it already has
 const world = await createWorld(scene, { merge: true });
 const { ITEMS, FIXTURES, ENC, CLOSET, setCloset, showCloset } = world;
-for (const x of [...ITEMS, ...FIXTURES]) if ((DATA.replaces || []).includes(x.it.name)) x.g.visible = false;
+// removed rather than hidden: the cutaway re-shows wall fixtures (WALL_FIX in world.js) every frame
+for (const x of [...ITEMS, ...FIXTURES]) if ((DATA.replaces || []).includes(x.it.name)) x.g.removeFromParent();
 function updateCutaway(camPos, target = null) { world.updateCutaway(camPos); MD.enclosureCutaway(ENC, camPos, target); }
 
 // ------------------------------------------------------------------ the electrical layer

@@ -434,14 +434,13 @@ TEXT = {
 }
 EV = 'evidence/'
 STOP_LIST = [   # title, items, frame, caption, (cam, at, fov) override or None
-    ('Disconnects on the enclosure', ['disc-1lh', 'disc-load', 'lbl-1lh', 'lbl-xfmr-eq'], 'UZ6DOAEWNPg_t082967',
-     'Square D VHU362 (60 A, non-fusible): "1LH-2,4,6 Feeds X-former". VH362 beside it: "from x former to equipment". '
-     'Both ON.', None),
+    ('Disconnects on the enclosure', ['disc-1lh', 'disc-load', 'lbl-1lh', 'lbl-xfmr-eq'], 'tiKVW2-SjcM_t092633',
+     'VHU362 (60 A, not fused): "1LH-2,4,6 Feeds X-former". VH362: "from x former to equipment". Both ON.', None),
     ('Inside VH362: 40 A fuses', ['disc-load'], 'BdAqLFg46QE_t121620',
      'Three Bussmann FUSETRON FRS-R-40 (40 A, Class RK5): E1.0\'s "60 A disconnect fused at 40 A".', None),
     ('Transformer: 45 kVA', ['xfmr', 'lbl-nameplate'], 'lg9oMclvZug_t114300',
-     'Federal Pacific T48LH40-45: 45 KVA, 480 V delta to 400Y/231 V, 3-phase. E1.0 says 30 kVA. On the floor by the '
-     'sealed door 154-1.', None),
+     'Federal Pacific T48LH40-45: 45 kVA, 480 V to 400Y/231 V (E1.0: 30 kVA). On the floor by sealed door 154-1.',
+     ([1.75, 4.35, 1.85], [0.3, 3.62, 0.5], 50)),
     ('Atomizer receptacle', ['iec-wall'], 'UXc_xKFjJfM_t038259',
      'Red IEC 60309 (400 V class) fed down the wall from VH362; the atomizer\'s cord plugs in. Rating not readable.',
      None),
