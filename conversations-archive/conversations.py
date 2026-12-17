@@ -614,13 +614,16 @@ all earlier attachments).</li>
 
 
 class Zenodo:
+    walled = False          # the firewall outlasted the waits once; don't wait an hour again for each repo
+
     def __init__(self, base: str, token: str):
         self.base = base.rstrip("/")
         self.s = requests.Session()
         self.s.headers["Authorization"] = f"Bearer {token}"
+        self.s.headers["User-Agent"] = "vcl-conversations-archive (+https://github.com/vertical-cloud-lab/byu-vcl)"
 
     def call(self, method, url, ok=(200, 201, 202, 204), **kw):
-        r = None
+        r, blocked = None, 0
         for attempt in range(6):
             if hasattr(kw.get("data"), "seek"):
                 kw["data"].seek(0)
@@ -630,6 +633,15 @@ class Zenodo:
                 r = None
             if r is not None and r.status_code in ok:
                 return r
+            # Zenodo's firewall sometimes turns a runner away ("unusual traffic", 403) for a while.
+            if r is not None and r.status_code == 403 and "unusual traffic" in r.text:
+                if blocked >= 5 or Zenodo.walled:
+                    Zenodo.walled = True
+                    break
+                blocked += 1
+                print(f"  Zenodo firewall block; waiting {4 * blocked} min")
+                time.sleep(240 * blocked)
+                continue
             if r is not None and r.status_code < 500:
                 break
             time.sleep(30 * (attempt + 1))
