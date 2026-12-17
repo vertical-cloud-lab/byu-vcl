@@ -482,28 +482,48 @@ def collect(repo: str, cursors: dict) -> tuple[list[dict], dict, bool]:
 
 # --------------------------------------------------------------------------- redaction pass
 
-def scrub(recs: list[dict], tmp: pathlib.Path, name: str) -> tuple[list[dict] | None, dict]:
+def _secret_forms(sec: str) -> set[str]:
+    """gitleaks reads the JSON text, so a secret may be in escaped form; return the decoded forms too."""
+    forms = {sec}
+    for cand in (sec, sec.rstrip("\\")):
+        try:
+            forms.add(json.loads(f'"{cand}"'))
+        except ValueError:
+            pass
+    return {f for f in forms if len(f) >= 6}
+
+
+def scrub(recs: list[dict], tmp: pathlib.Path, name: str) -> tuple[list[dict], dict]:
+    """Pattern redaction, then gitleaks over the JSON Lines; its findings are replaced in each record's
+    decoded strings (never in the JSON text, so a replacement can't break a line or hold back a batch)."""
     counts: dict = {}
     for r in recs:
         for f in TEXT_FIELDS:
             if f in r:
                 r[f] = redact(r[f], counts)
-    p = tmp / name
-    p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in recs), encoding="utf-8")
-    if shutil.which("gitleaks"):
-        rep = tmp / "gitleaks.json"
-        subprocess.run(["gitleaks", "dir", str(p), "--report-format", "json", "--report-path", str(rep),
-                        "--exit-code", "0", "--no-banner", "--log-level", "error"], check=True)
-        found = tr._apply_gitleaks(tmp, str(rep))
-        rep.unlink(missing_ok=True)
-        for k, v in found.get(name, {}).items():
-            counts[k] = counts.get(k, 0) + v
-        if not p.exists():
-            return None, counts
-        recs = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
-    else:
+    if not shutil.which("gitleaks"):
         print("  note: gitleaks not installed; pattern redaction only")
+        return recs, counts
+    p, rep = tmp / name, tmp / "gitleaks.json"
+    p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in recs), encoding="utf-8")
+    subprocess.run(["gitleaks", "dir", str(p), "--report-format", "json", "--report-path", str(rep),
+                    "--exit-code", "0", "--no-banner", "--log-level", "error"], check=True)
+    findings = json.loads(rep.read_text(encoding="utf-8") or "[]") or []
+    rep.unlink(missing_ok=True)
     p.unlink(missing_ok=True)
+    secrets = {}
+    for f in findings:
+        for form in _secret_forms(f.get("Secret") or f.get("Match") or ""):
+            secrets.setdefault(form, f.get("RuleID", "rule"))
+    order = sorted(secrets, key=len, reverse=True)
+    for r in recs:
+        for k, v in r.items():
+            if isinstance(v, str) and v:
+                for sec in order:
+                    if sec in v:
+                        v = v.replace(sec, f"[REDACTED gitleaks {secrets[sec]}]")
+                        counts[f"gitleaks:{secrets[sec]}"] = counts.get(f"gitleaks:{secrets[sec]}", 0) + 1
+                r[k] = v
     return recs, counts
 
 
@@ -794,9 +814,6 @@ def cmd_run(a) -> None:
                 report.append(f"| {repo} | nothing new | | {'done' if done else 'partial'} |")
                 continue
             recs, counts = scrub(recs, tmp, repo.replace("/", "__") + ".jsonl")
-            if recs is None:
-                report.append(f"| {repo} | held: a gitleaks redaction broke the JSON; cursors not advanced | | |")
-                continue
             att_done = set(state.get("attachments") or [])
             tries = dict(state.get("attachment_tries") or {})
             todo = [u for u in dict.fromkeys((state.get("attachments_pending") or []) + attachment_urls(recs))
