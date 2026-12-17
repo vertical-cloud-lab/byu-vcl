@@ -1,0 +1,18 @@
+# Public repos whose GitHub conversations are archived on Zenodo, one record per repo
+# (conversations.py). Only public repos: the archive is public and permanent.
+# repo | Zenodo account (vcl or aurora) | communities | creator
+vertical-cloud-lab/byu-vcl                  | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+vertical-cloud-lab/digital-alloy-lab        | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+vertical-cloud-lab/autonomous-cnt-growth    | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+vertical-cloud-lab/powder-doser             | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+vertical-cloud-lab/tensegrity-optimization  | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+vertical-cloud-lab/robot-arms               | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+vertical-cloud-lab/caliber                  | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+vertical-cloud-lab/custom-induction-furnace | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+vertical-cloud-lab/digital-wetlab           | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+vertical-cloud-lab/partial_kgfn             | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+vertical-cloud-lab/streamingLambda          | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+vertical-cloud-lab/CubOS                    | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
+sparks-baird/matsci-opt-benchmarks          | vcl    |            | Baird, Sterling G.
+borysgroup/aurora-cloud-infra               | aurora | aurora-pcl | AURORA PCL, University of Utah
+borysgroup/streamingLambda                  | aurora | aurora-pcl | AURORA PCL, University of Utah
