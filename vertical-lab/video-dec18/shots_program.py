@@ -212,6 +212,58 @@ def cam_lerp(c0, c1, u):
     return [tuple(p), tuple(f), (0.0, 0.0, 1.0)]
 
 
+def s1_orbit(u):
+    """S1's camera (pos, focal) at u in [0, 1] along its path."""
+    f0, f1 = np.array([1500.0, -3000.0, 1500.0]), np.array([2000.0, -1700.0, 1250.0])
+    az0, el0, d0 = -62.0, 34.0, 30000.0
+    az1, el1, d1 = -149.6, 3.75, 5345.0
+    return orbit(f0 + (f1 - f0) * u, az0 + (az1 - az0) * u, el0 + (el1 - el0) * u,
+                 math.exp(math.log(d0) + (math.log(d1) - math.log(d0)) * u))
+
+
+_S1_U = None
+
+
+def s1_u(t):
+    """u at t (0-10 s). The first cut eased u in time (quintic), which took the camera through the hanging services at
+    5 m down to 2.3 m at 5.3 down to 2.4 m/s: near things swept across the frame at about 100 px a frame, enough to
+    fail the general-flash check (flash_check.py, 5.3-7.0 s). Now the camera's speed follows a limit that grows with
+    its height, k (0.6 + 0.8 (z - 1.6) + 2 (z - 5.5 when above 5.5)) m/s, from rest at 3 m/s2, smoothed over 0.25 s,
+    with k set so the glide still takes 10 s: 29-42 % slower from 5 m down, faster high up (10 m/s at most, the view
+    turning 22 deg/s at most), and still gliding at 0.7 m/s into the cut to S2a. The path and both ends are the same
+    as before."""
+    global _S1_U
+    if _S1_U is None:
+        us = np.linspace(0.0, 1.0, 4001)
+        P = np.array([s1_orbit(u)[0] for u in us]) / 1000.0
+        sl = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+        S, z, ds = sl[-1], P[:, 2], np.diff(sl)
+
+        def speeds(k):
+            v = k * (0.6 + 0.8 * np.maximum(0.0, z - 1.6) + 2.0 * np.maximum(0.0, z - 5.5))
+            return np.minimum(v, np.sqrt(2 * 3.0 * sl))
+
+        def duration(k):
+            v = speeds(k)
+            return float(np.sum(ds / np.maximum(0.5 * (v[1:] + v[:-1]), 1e-6)))
+
+        lo, hi = 0.05, 50.0
+        for _ in range(60):
+            k = 0.5 * (lo + hi)
+            lo, hi = (k, hi) if duration(k) > 10.0 else (lo, k)
+        v = speeds(k)
+        tl = np.concatenate([[0.0], np.cumsum(ds / np.maximum(0.5 * (v[1:] + v[:-1]), 1e-6))])
+        tg = np.linspace(0.0, 10.0, 3001)
+        vt = np.interp(tg, tl * 10.0 / tl[-1], v)
+        ker = np.exp(-0.5 * (np.arange(-75, 76) * (tg[1] - tg[0]) / 0.25) ** 2)
+        vt = np.convolve(np.pad(vt, 75, mode="edge"), ker / ker.sum(), mode="valid")
+        vt[0] = 0.0
+        st = np.concatenate([[0.0], np.cumsum(0.5 * (vt[1:] + vt[:-1]) * np.diff(tg))])
+        _S1_U = (tg, np.interp(st * S / st[-1], sl, us))
+    tg, ut = _S1_U
+    return float(np.interp(min(10.0, max(0.0, t)), tg, ut))
+
+
 def s4_day(t):
     u = min(1.0, max(0.0, (t - 70.0) / 43.0))
     return 1095.0 * (math.exp(3 * u) - 1) / (math.exp(3) - 1)
@@ -233,14 +285,9 @@ def shot_camera(shot, t):
     """[pos, focal, up] of the camera at t."""
     if shot == "S1":
         # from high over the room's open corner (the whole lab) down to an operator's eye height in the aisle's west
-        # end, both Shuttles' openings in a three-quarter view (orbit parameters eased, the distance on a log scale)
-        u = ease(t / 10.0)
-        f0, f1 = np.array([1500.0, -3000.0, 1500.0]), np.array([2000.0, -1700.0, 1250.0])
-        az0, el0, d0 = -62.0, 34.0, 30000.0
-        az1, el1, d1 = -149.6, 3.75, 5345.0
-        foc = f0 + (f1 - f0) * u
-        pos, focal = orbit(foc, az0 + (az1 - az0) * u, el0 + (el1 - el0) * u,
-                           math.exp(math.log(d0) + (math.log(d1) - math.log(d0)) * u))
+        # end, both Shuttles' openings in a three-quarter view (orbit parameters along u, the distance on a log scale;
+        # u's timing from s1_u, slow where the camera is low)
+        pos, focal = s1_orbit(s1_u(t))
         return [tuple(pos), tuple(focal), (0.0, 0.0, 1.0)]
     if shot.startswith("S2"):
         if shot == "S2f":
@@ -388,19 +435,18 @@ class Program:
 
     def extras_at(self, shot, t):
         sc = self.sc
-        # day and night in S4: a cycle a simulated day while a day lasts 6 frames or more, then a steady dusk wash
-        k, tint = 1.0, 0.0
+        # day and night in S4, the way a long time-lapse shows them: a slow drift of the light, six cycles over the
+        # shot (7.5 s each, day at both ends), not one a simulated day. Days pass at 4 to 80 a second here, and a cycle
+        # a day pulsed the whole picture four or more times a second: on the 15 fps frames the brightest quarter of
+        # the picture swung by about 0.1 in relative luminance, the size of change that counts as a flash, where
+        # more than three flashes a second is the limit (flash_check.py)
+        k, cool = 1.0, 0.0
         if shot == "S4":
-            u = min(1.0, max(0.0, (t - 70.0) / 43.0))
-            rate = 1095.0 * 3.0 / (math.exp(3) - 1) / 43.0 * math.exp(3 * u)        # days a second
-            fpd = FPS / rate
-            amp = 0.28 * min(1.0, max(0.0, (fpd - 3.0) / 6.0))
-            night = 0.5 * (1 - math.cos(2 * math.pi * s4_day(t)))
-            k = 1.0 - amp * night - 0.14 * (1.0 - amp / 0.28)
-            tint = 1.0 - amp / 0.28
+            night = 0.5 * (1 - math.cos(2 * math.pi * (t - 70.0) / 7.5))
+            k, cool = 1.0 - 0.24 * night, night
         for lt, i0, c0 in self.lights:
             lt.SetIntensity(i0 * k)
-            lt.SetColor(c0[0], c0[1] - 0.06 * tint, c0[2] - 0.14 * tint)
+            lt.SetColor(c0[0] - 0.10 * cool, c0[1] - 0.03 * cool, c0[2])
         for name, th, i in self.trails:
             a = 0.0
             if shot == "S4" and t >= th:

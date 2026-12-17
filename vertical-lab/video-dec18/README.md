@@ -26,6 +26,7 @@ file and commit.
 | `arm_tracks.py`, `arm_tracks.json` | S1–S3's two UR10e arms and MiR250 bases, 30 fps, run in MuJoCo on the Menagerie UR10e, with the checks below. Each frame has each unit's base pose, joint angles (`q_rad`), gripper closure and TCP pose (`tcp_world`), and the sample carrier's pose (`carrier_world`), all in scene coordinates | `arm_tracks.py`; the world poses are read back from the scene |
 | `audit/arm_audit_s1_s3.json` | The repo's collision audit (`collide.Auditor`, round 11) on every frame of S1–S3 | `animatic.py` `audit` |
 | `compose.py` | Composites the animatic's frames under the panels, with the narration, into `fallback_dec18.mp4`, plus a 480p preview | — |
+| `flash_check.py` | A photosensitive-flash check for any finished cut, after WCAG 2.3.1: no more than three general flashes in any second over more than a quarter of a 10° field. See [Flashes](#flashes) | — |
 
 ## Rebuilding
 
@@ -67,7 +68,7 @@ pip install numpy scipy matplotlib pillow pyvista vtk mujoco kokoro-onnx soundfi
    and likewise for each range in the render plan below. Frames are named by their 30 fps frame number. Existing
    frames are skipped unless `"overwrite": true` is passed.
 7. **The cut:** `python3 compose.py` writes `fallback_dec18.mp4`, then `python3 compose.py --preview` writes
-   `preview_480p.mp4`.
+   `preview_480p.mp4`. Check it with `python3 flash_check.py fallback_dec18.mp4` (about 20 s).
 8. **Release:** `gh release create vlab-video-dec18-fallback --draft --target <commit> fallback_dec18.mp4`
    (or `gh release upload vlab-video-dec18-fallback fallback_dec18.mp4 --clobber` to replace the file).
 
@@ -75,14 +76,14 @@ pip install numpy scipy matplotlib pillow pyvista vtk mujoco kokoro-onnx soundfi
 
 | Shot | Time (s) | Animatic rate | Lab camera |
 |---|---|---|---|
-| S1 | 0–10 | 30 fps | From high over the room down to eye height in the aisle's west end: both Shuttles' openings in three-quarter view |
+| S1 | 0–10 | 30 fps | From high over the room down to eye height in the aisle's west end: both Shuttles' openings in three-quarter view. The glide slows where the camera is low (`s1_u`) |
 | S2a–f | 10–45 | 30 fps | Close on each station: doser, press, atomizer, sieve, LPBF printer, EDM, then the tensile tester |
 | S3 | 45–70 | 30 fps | Wide three-quarter of the Shuttles and the station row, the lab kept in the left 60 % |
-| S4 | 70–115 | 15 fps | High wide of the whole lab, a 10° orbit, the lab kept in the left 60 % |
+| S4 | 70–115 | 30 fps | High wide of the whole lab, a 10° orbit, the lab kept in the left 60 % |
 | S5 | 115–135 | 30 fps | Pull-back and rise from the Shuttles to a high wide, then a hold under the end card |
 
-The first cut was rendered at half these rates (S1 at 30 fps, S2, S3 and S5 at 15, S4 at 10). Each 1080p frame takes
-about 1.6–1.9 s, and two servers share the four cores.
+The first cut was rendered at lower rates (S1 at 30 fps, S2, S3 and S5 at 15, S4 at 10). The second pass rendered every
+shot at 30 fps. A 1080p frame takes 0.5–2 s, and two servers share the four cores.
 
 `compose.py` holds each lab frame until the next one, so every output frame is 30 fps. The panels are drawn for all
 4,050 frames.
@@ -125,7 +126,8 @@ about 1.6–1.9 s, and two servers share the four cores.
   S2c close-up, an orange dot in the wide shots), the sieve stack's shake, the press reach, the tensile crosshead's
   pull and the doser's wait.
 - **S4's time-lapse:** the trays cycling at the openings, the units hopping between their Shuttle and the stations
-  (dock poses from the repo's floor check), the fading path trails and the dusk wash all illustrate pace. They are
-  not a replay of the twin's event log. The panel beside them is the replay.
+  (dock poses from the repo's floor check), the fading path trails and the slow day-night drift of the light all
+  illustrate pace. They are not a replay of the twin's event log. The panel beside them is the replay. The light
+  makes six cycles over the shot, not one per simulated day (see [Flashes](#flashes)).
 - **The twin's station names** are grouped into generic ones (dose, atomize, sieve and powder QC, print, prep, EDM,
   tensile, SEM). The video names no outside groups.

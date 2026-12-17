@@ -323,7 +323,7 @@
         2100,
         3450
       ],
-      "picture": "Two to three years as a time-lapse: wide shot, day/night lighting cycling (one cycle per simulated day while slow, then a steady dusk wash once a day is under 3 frames), trays cycling in and out of the Shuttles, robot paths as fading trails. Station activity paced by twin_track.json busy-%.",
+      "picture": "Two to three years as a time-lapse: wide shot, day and night as a slow drift of the light (six cycles over the shot, 7.5 s each, day at both ends; not one a simulated day: at 4 to 80 days a second that pulses the whole picture four or more times a second, over the general-flash limit of three; see flash_check.py), trays cycling in and out of the Shuttles, robot paths as fading trails. Station activity paced by twin_track.json busy-%.",
       "camera": "wide high three-quarter of the whole lab, framed for the left 1152 px; very slow orbit (10 degrees over the shot)",
       "panel": "right 40 %: replay seed 11 drawn continuously, with the 16-seed band (10th-90th percentile) behind it; best-so-far against time for aluminum and copper, automated (vertical) lab vs conventional lab, target lines T1-T3; counters: experiments done, equipment busy-%, spend; markers: facility ready, each lab's first target, years 1, 2, 3",
       "twin_window_days": [
@@ -421,9 +421,15 @@
       "S1": 30,
       "S2": 30,
       "S3": 30,
-      "S4": 15,
+      "S4": 30,
       "S5": 30
     },
-    "note": "lab frames held to fill 30 fps where rendered at a lower rate; panels drawn for every frame"
+    "note": "every shot rendered at 30 fps (compose.py would hold lab frames to fill 30 fps if any were rendered at a lower rate); panels drawn for every frame; the cut passes flash_check.py"
+  },
+  "flash_safety": {
+    "limit": "WCAG 2.3.1: no more than three general flashes in any one second over more than a quarter of a 10-degree field. A general flash is a pair of opposing changes in relative luminance of 0.1 or more where the darker image is below 0.8.",
+    "check": "python3 flash_check.py <cut.mp4> (about 20 s; prints PASS or FAIL and any failing seconds)",
+    "S1": "A fast glide past near things fails: in the first fallback cut the camera passed the hanging services 2-5 m up at 2.4-5.3 m/s, things 2-3 m away swept across the frame at about 100 px a frame, and 5.3-7.0 s failed. Keep the camera slow where it is low (shots_program.s1_u slows it 29-42 % below 5 m).",
+    "S4": "Do not cycle the light once per simulated day: days pass at 4 to 80 a second, so the whole picture pulses four or more times a second. The fallback uses a slow drift instead, six cycles of 7.5 s over the shot, with day at both ends."
   }
 }
