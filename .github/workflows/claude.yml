@@ -30,7 +30,7 @@ env:
   # Seats "Pick a seat from the token pool" may use, each a secret named
   # CLAUDE_TOKEN_<NAME>; runs rotate across them by run number. A new seat
   # needs its name here AND a TOK_<NAME> line in both pick steps below.
-  CLAUDE_TOKEN_POOL: "STERLING MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON BADGER KOALA LLAMA NARWHAL PENGUIN"
+  CLAUDE_TOKEN_POOL: "MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON BADGER KOALA LLAMA NARWHAL PENGUIN"
   # Seats tried before the rest of the pool, in this order. Empty: none.
   CLAUDE_TOKEN_PREFERRED: ""
 
