@@ -1,0 +1,104 @@
+1
+00:00:00,800 --> 00:00:04,990
+A vertical lab for alloy discovery,
+shown here in simulation.
+
+2
+00:00:04,990 --> 00:00:09,180
+Two Shuttles hold the trays,
+and a mobile robot carries them.
+
+3
+00:00:10,400 --> 00:00:15,370
+Follow one composition through the lab.
+First, the doser weighs out the powders.
+
+4
+00:00:16,300 --> 00:00:17,990
+They are pressed into a charge.
+
+5
+00:00:21,800 --> 00:00:25,570
+The atomizer melts the charge
+into fine metal powder.
+
+6
+00:00:27,800 --> 00:00:30,380
+Sieving keeps the sizes the printer needs.
+
+7
+00:00:32,800 --> 00:00:36,730
+A laser melts that powder,
+layer by layer, into test parts.
+
+8
+00:00:38,800 --> 00:00:43,960
+The parts are cut free, prepared, pulled
+to failure, and imaged in the SEM.
+
+9
+00:00:45,600 --> 00:00:49,739
+Meanwhile, the digital twin
+chooses what to make next.
+
+10
+00:00:49,739 --> 00:00:55,640
+On simulated day 196, it proposes two
+aluminum alloys, which join the queues.
+
+11
+00:00:56,400 --> 00:01:01,395
+Day 213: the first simulated
+result arrives. Day 219:
+
+12
+00:01:01,395 --> 00:01:08,840
+the second scores 0.748, a new best, and
+a model fitted to the results updates.
+
+13
+00:01:10,600 --> 00:01:14,496
+Now the whole run: three
+simulated years, from day zero.
+
+14
+00:01:14,496 --> 00:01:18,600
+The panel replays one typical
+seed, over a band of sixteen.
+
+15
+00:01:22,000 --> 00:01:26,167
+In this simulated run, the
+room is ready on day 84.
+
+16
+00:01:26,167 --> 00:01:31,560
+On day 194 the robot cell starts,
+and the automated lab speeds up.
+
+17
+00:01:33,000 --> 00:01:38,009
+In all sixteen simulated seeds, it
+reaches the copper three-quarter target.
+
+18
+00:01:38,009 --> 00:01:40,680
+The conventional lab gets there in five.
+
+19
+00:01:45,000 --> 00:01:47,720
+For aluminum, the two labs end up close.
+
+20
+00:01:55,600 --> 00:02:04,379
+After three simulated years, the automated lab has tested
+about 1,580 alloys, the conventional lab about 200.
+
+21
+00:02:04,379 --> 00:02:10,580
+It spent about 11.8 million dollars,
+with its build-out, against 1.5 million.
+
+22
+00:02:10,600 --> 00:02:12,770
+All results shown are simulated.
