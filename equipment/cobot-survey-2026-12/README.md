@@ -89,7 +89,7 @@ So:
 ## 2. Used listings
 
 [`used_listings.csv`](used_listings.csv): 104 rows, 83 kept (the rest are duplicates of a unit listed twice, parts
-or services, each with its `dup_of` or `reason`), 30 with a price that counts. Seen on 17 December 2026, and the 31
+or services, each with its `dup_of` or `reason`), 31 with a price that counts. Seen on 17 December 2026, and the 31
 priced or North American 12.5 kg listings outside eBay rechecked at about 21:30 UTC: all unchanged except the 2024
 UR10e on resale.info, now sold.
 
@@ -97,7 +97,10 @@ UR10e on resale.info, now sold.
   `claude/twin-round6`), filled as `twin/market6.py` fills them: station `units`, component `arm`, shipping
   class `machine_light`, freight and rigging and `lead_w_est` by its rules, and `in_price_stats` by its plausibility
   band. `match` is `exact` for a UR12e or a 12.5 kg UR10e and `family` for the rest of UR's line (a 10 kg or
-  unknown UR10e, the CB3 or CB2 UR10, UR15, UR16e). The columns after `in_price_stats` are this survey's: model,
+  unknown UR10e, the CB3 or CB2 UR10, UR15, UR16e). A price that buys a whole cell or package has `price_kind`
+  `asking (whole system)`, which the twin's rule leaves out, and Exapro sellers are labeled `broker (Exapro)` as the
+  twin labels them. Run through `twin/market6.py`'s own `in_stats`, `freight` and `lead_of`, every kept row gives
+  the same values as in this file. The columns after `in_price_stats` are this survey's: model,
   payload rating and its evidence, status, auction or fixed, the price rounded to $100, shipping, what's
   included, hours, PolyScope, returns, listing date and notes.
 * **Rebuild** with `python3 tools/build_listings.py`, from the curated rows in [`tools/listings_raw.csv`](tools/listings_raw.csv).
@@ -113,11 +116,12 @@ stock. UR runs no certified pre-owned, demo or trade-in program that this search
 customers already own (section 3). Auction lots are rare and mostly European, and none had a readable hammer
 price.
 
-**Asking prices** (rows with `in_price_stats` = 1; cells, welding packages and parts left out):
+**Prices** (rows with `in_price_stats` = 1: asking, sold or starting prices within 2-150% of the twin's $45,000 new
+price, as `twin/market6.py` counts them; whole cells and packages left out):
 
 | Group | Listings (N. America) | Priced | Asking | Median |
 | --- | --: | --: | --- | --: |
-| **12.5 kg UR10e or UR12e, used** (`exact`) | 17 (7) | 4 | $26,800-32,000 | $30,800 |
+| **12.5 kg UR10e or UR12e, used** (`exact`) | 17 (7) | 5 | asking $26,800-32,000; one 2022 auction lot started at $17,100 | $30,800 (asking) |
 | 12.5 kg, new-surplus | 5 (3) | 2 | $28,900 (Austria, 2023, "like new"); $45,600 (eBay UR12e, origin given as China) | |
 | UR10e rated 10 kg or not stated, used | 17 (10) | 6 | $17,100-39,000, and one at $66,000 | $28,000 |
 | UR10e new or open-box on eBay (rating not stated) | 4 (location not shown) | 4 | $33,000-49,500 | $40,800 |

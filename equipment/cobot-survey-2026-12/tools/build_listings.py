@@ -66,6 +66,15 @@ def dist(loc, reg):
     return ""
 
 
+def twin_seller_type(r):
+    """seller_type as the twin labels it: market6.seller_kind() reads 'auction', 'refurbisher' and 'broker' out of
+    this text, and the twin files every Exapro seller under 'broker (Exapro)'."""
+    s = r["seller_type"] or ""
+    if r["source"] == "exapro" and "broker" not in s.lower():
+        return (s + ", via " if s else "") + "broker (Exapro)"
+    return s
+
+
 def seller_kind(r):
     s = (r["seller_type"] or "").lower()
     if "auction" in s or "bid" in (r["price_kind"] or ""):
@@ -121,21 +130,24 @@ def main():
         kind = seller_kind(r)
         na_or_ov = "overseas" if reg == "overseas" else "NA"
         d = dist(r["location"], reg)
+        # as twin/market6.py's freight() and lead_of(): a listing with no location is costed as North American
         if reg == "overseas":
             freight = FREIGHT_OVERSEAS
-        elif reg:
+        else:
             scale = 1.0 if d == "" else (0.7 if d < 1000 else 1.0 if d < 2500 else 1.25)
             freight = round(FREIGHT_NA * scale)
-        else:
-            freight = ""
-        lead = LEAD_HANDLING[kind] + LEAD_TRANSIT[na_or_ov] if reg else ""
+        lead = LEAD_HANDLING[kind] + LEAD_TRANSIT[na_or_ov]
         m = match(r)
         keep = r["keep"] or "1"
         reason = r["reason"]
         if not m and keep == "1":
             keep, reason = "0", reason or "not an arm (a part or a service), kept for the record"
+        price_kind = r["price_kind"] or ("on request" if not r["price"] else "asking")
+        if is_system(r) and price_kind in ("asking", "sold", "starting bid"):
+            price_kind += " (whole system)"  # the price buys a cell or package, not the arm: twin/market6.py skips it
+        # as twin/market6.py's in_stats(): an asking, sold or starting price, plausible against the new price
         in_stats = int(
-            keep == "1" and usd is not None and r["price_kind"] in ("asking", "sold") and not is_system(r)
+            keep == "1" and usd is not None and price_kind in ("asking", "sold", "starting bid")
             and PLAUSIBLE[0] * NEW_USD <= usd <= PLAUSIBLE[1] * NEW_USD
         )
         avail = r["status"]
@@ -144,10 +156,10 @@ def main():
         row = {
             "station": "units", "component": "arm", "match": m, "title": r["title"], "source": r["source"],
             "url": r["url"], "price": r["price"], "currency": cur, "price_usd": usd if usd is not None else "",
-            "price_kind": r["price_kind"] or ("on request" if not r["price"] else "asking"),
+            "price_kind": price_kind,
             "condition": condition(r), "condition_evidence": r["condition"], "cond_label": r["condition"],
             "warranty": r["warranty"], "year": r["serial_year"], "location": r["location"], "region": reg,
-            "dist_km": d, "seller_type": r["seller_type"], "seller": r["seller"], "availability": avail,
+            "dist_km": d, "seller_type": twin_seller_type(r), "seller": r["seller"], "availability": avail,
             "delivery_terms": r["shipping"], "weight_kg": ARM_WEIGHT.get(r["model"], ""), "date_seen": r["date_seen"],
             "detail_read": r["detail_read"], "shot": "", "keep": keep, "dup_of": r["dup_of"], "reason": reason,
             "ship_class": "machine_light", "freight_rigging_usd": freight, "lead_w_est": lead, "in_price_stats": in_stats,
