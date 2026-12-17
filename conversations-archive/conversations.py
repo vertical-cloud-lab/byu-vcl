@@ -3,7 +3,10 @@
 GitHub releases (and so the Zenodo release records) hold code only. This keeps the discussion around it:
 issue and pull request titles and bodies, issue comments, review comments, reviews, timeline events
 (labels, renames, closes, cross-references) and the full edit history of every edited body, which matters
-for the @claude progress comments that sessions rewrite as they work.
+for the @claude progress comments that sessions rewrite as they work. Also discussions, reactions (who
+reacted; reactions don't change updated_at, so every run compares each item's counts with the last run's) and the
+files attached through GitHub's editor (outside git, so the release archive misses them), into
+attachments-<year>-<month>.zip.
 
 Each run is incremental. A repo's record holds state.json with one cursor per kind; the next run asks the
 API only for items updated since then (`since` on issues, issue comments and review comments; events are
@@ -25,8 +28,10 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import gzip
+import hashlib
 import importlib.util
 import json
+import mimetypes
 import os
 import pathlib
 import re
@@ -35,6 +40,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 
 import requests
 
@@ -118,6 +124,22 @@ EDITS_MORE = """query($id:ID!, $after:String){ node(id:$id){ ... on Comment {
     nodes{ editedAt createdAt editor{login} deletedAt deletedBy{login} diff } } } } }"""
 
 
+_LOGIN = "... on User{login} ... on Bot{login} ... on Organization{login} ... on Mannequin{login}"
+REACTORS_Q = """query($ids:[ID!]!){ nodes(ids:$ids){ id ... on Reactable { reactionGroups{ content
+  reactors(first:100){ nodes{ %s } } } } } }""" % _LOGIN
+_DFIELDS = ("id databaseId body author{login} authorAssociation createdAt updatedAt lastEditedAt url upvoteCount "
+            "reactionGroups{content reactors{totalCount}}")
+_DCOMMENT = _DFIELDS + " isAnswer isMinimized minimizedReason deletedAt replyTo{id}"
+_DREPLIES = "replies(first:50%s){ pageInfo{hasNextPage endCursor} nodes{ " + _DCOMMENT + " } }"
+_DCOMMENTS = "comments(first:30%s){ pageInfo{hasNextPage endCursor} nodes{ " + _DCOMMENT + " " + (_DREPLIES % "") + " } }"
+DISC_Q = """query($o:String!, $n:String!, $after:String){ repository(owner:$o, name:$n){ hasDiscussionsEnabled
+  discussions(first:10, after:$after, orderBy:{field:CREATED_AT, direction:ASC}){ pageInfo{hasNextPage endCursor}
+    nodes{ %s number title closed closedAt locked category{name} answer{id} %s } } } }""" % (_DFIELDS, _DCOMMENTS % "")
+DISC_MORE = """query($id:ID!, $after:String){ node(id:$id){ ... on Discussion { %s } } }""" % (_DCOMMENTS % ", after:$after")
+REPLIES_MORE = """query($id:ID!, $after:String){ node(id:$id){ ... on DiscussionComment { %s } } }""" % (
+    _DREPLIES % ", after:$after")
+
+
 def graphql(query: str, variables: dict) -> dict:
     r = gh("POST", "/graphql", json={"query": query, "variables": variables})
     out = r.json()
@@ -169,9 +191,23 @@ def _num(url: str | None):
     return int(m.group(1)) if m else None
 
 
+REACT_KEYS = ("+1", "-1", "laugh", "hooray", "confused", "heart", "rocket", "eyes")
+GQL_REACT = {"THUMBS_UP": "+1", "THUMBS_DOWN": "-1"}
+
+
+def reaction_counts(item: dict) -> dict:
+    """{content: count} for the nonzero reactions, from a REST item or a GraphQL node's reactionGroups."""
+    if "reactionGroups" in item:
+        return {GQL_REACT.get(g["content"], g["content"].lower()): g["reactors"]["totalCount"]
+                for g in item.get("reactionGroups") or [] if g["reactors"]["totalCount"]}
+    r = item.get("reactions") or {}
+    return {k: r[k] for k in REACT_KEYS if r.get(k)}
+
+
 def rec_issue(i: dict) -> dict:
     pr = i.get("pull_request") or {}
     return {"kind": "pull_request" if pr else "issue", "number": i["number"], "id": i["id"], "node_id": i["node_id"],
+            "reactions": reaction_counts(i),
             "title": i.get("title"), "body": i.get("body"), "state": i.get("state"), "state_reason": i.get("state_reason"),
             "user": _login(i.get("user")), "author_association": i.get("author_association"),
             "labels": [x.get("name") for x in i.get("labels") or []],
@@ -184,7 +220,7 @@ def rec_issue(i: dict) -> dict:
 
 def rec_comment(c: dict) -> dict:
     return {"kind": "issue_comment", "number": _num(c.get("issue_url")), "id": c["id"], "node_id": c["node_id"],
-            "body": c.get("body"), "user": _login(c.get("user")), "author_association": c.get("author_association"),
+            "body": c.get("body"), "reactions": reaction_counts(c), "user": _login(c.get("user")), "author_association": c.get("author_association"),
             "created_at": c.get("created_at"), "updated_at": c.get("updated_at"),
             "via_app": (c.get("performed_via_github_app") or {}).get("slug"), "url": c.get("html_url")}
 
@@ -194,8 +230,23 @@ def rec_review_comment(c: dict) -> dict:
             "review_id": c.get("pull_request_review_id"), "in_reply_to": c.get("in_reply_to_id"),
             "path": c.get("path"), "line": c.get("line"), "original_line": c.get("original_line"),
             "side": c.get("side"), "commit": c.get("commit_id"), "diff_hunk": c.get("diff_hunk"),
-            "body": c.get("body"), "user": _login(c.get("user")), "author_association": c.get("author_association"),
+            "body": c.get("body"), "reactions": reaction_counts(c), "user": _login(c.get("user")),
+            "author_association": c.get("author_association"),
             "created_at": c.get("created_at"), "updated_at": c.get("updated_at"), "url": c.get("html_url")}
+
+
+def rec_discussion(d: dict, kind: str, number: int) -> dict:
+    r = {"kind": kind, "number": number, "id": d.get("databaseId"), "node_id": d["id"], "body": d.get("body"),
+         "reactions": reaction_counts(d), "upvotes": d.get("upvoteCount"), "user": _login(d.get("author")),
+         "author_association": d.get("authorAssociation"), "created_at": d.get("createdAt"),
+         "updated_at": d.get("updatedAt"), "last_edited_at": d.get("lastEditedAt"), "url": d.get("url")}
+    if kind == "discussion":
+        r.update(title=d.get("title"), category=(d.get("category") or {}).get("name"), closed=d.get("closed"),
+                 closed_at=d.get("closedAt"), locked=d.get("locked"), answer=(d.get("answer") or {}).get("id"))
+    else:
+        r.update(reply_to=(d.get("replyTo") or {}).get("id"), is_answer=d.get("isAnswer"),
+                 minimized=d.get("minimizedReason") if d.get("isMinimized") else None, deleted_at=d.get("deletedAt"))
+    return r
 
 
 def rec_review(v: dict, number: int) -> dict:
@@ -259,10 +310,92 @@ def collect(repo: str, cursors: dict) -> tuple[list[dict], dict, bool]:
             new[kind], new[kind + "@"] = item["updated_at"], []
         new[kind + "@"] = new.get(kind + "@", []) + [item["id"]]
 
+    # Reactions don't change an item's updated_at, so each item's reaction counts are kept here and compared
+    # on every listing; a change queues a fetch of who reacted (REST per item, GraphQL for discussions).
+    react = dict(cursors.get("reactions") or {})              # "target:id" -> "content=n,..."
+    checked, queue = set(), []
+    disc = dict(cursors.get("discussions") or {})             # node_id -> [signature, updated_at]
+
+    def react_check(target, item, number, node_id=None):
+        key = f"{target}:{node_id or item['id']}"
+        if key in checked:
+            return
+        checked.add(key)
+        sig = ",".join(f"{k}={v}" for k, v in sorted(reaction_counts(item).items()))
+        if react.get(key, "") != sig:
+            queue.append((key, target, item.get("id") if not node_id else node_id, number, sig))
+
+    def drain():
+        rest = {"issue": "issues/{n}/reactions", "issue_comment": "issues/comments/{i}/reactions",
+                "review_comment": "pulls/comments/{i}/reactions"}
+        gql = [q for q in queue if q[1] not in rest]
+        for k in range(0, len(gql), 10):
+            got = {}
+            for node in graphql(REACTORS_Q, {"ids": [q[2] for q in gql[k:k + 10]]}).get("nodes") or []:
+                if node:
+                    got[node["id"]] = [{"user": _login(u), "content": GQL_REACT.get(g["content"], g["content"].lower())}
+                                       for g in node.get("reactionGroups") or [] for u in g["reactors"]["nodes"]]
+            for key, target, nid, number, sig in gql[k:k + 10]:
+                recs.append({"kind": "reactions", "repo": repo, "captured": NOW, "target": target, "node_id": nid,
+                             "number": number, "counts": sig, "reactions": got.get(nid, [])})
+                react[key] = sig
+        while queue:
+            key, target, iid, number, sig = queue[0]
+            if target in rest:
+                who = [{"user": _login(x.get("user")), "content": x.get("content"), "created_at": x.get("created_at")}
+                       for x in pages(f"/repos/{repo}/" + rest[target].format(n=number, i=iid), {})] if sig else []
+                recs.append({"kind": "reactions", "repo": repo, "captured": NOW, "target": target, "id": iid,
+                             "number": number, "counts": sig, "reactions": who})
+                react[key] = sig
+            queue.pop(0)
+        for k in [k for k, v in react.items() if not v]:
+            del react[k]
+
+    def discussions():
+        """All discussions, every run (few repos have any); records only for nodes that changed."""
+        o, n = repo.split("/")
+        after, nodes = None, []
+        while True:
+            data = graphql(DISC_Q, {"o": o, "n": n, "after": after}).get("repository") or {}
+            conn = data.get("discussions") or {"nodes": [], "pageInfo": {"hasNextPage": False}}
+            for d in conn["nodes"]:
+                comments, info = list(d["comments"]["nodes"]), d["comments"]["pageInfo"]
+                while info["hasNextPage"]:
+                    more = graphql(DISC_MORE, {"id": d["id"], "after": info["endCursor"]})["node"]["comments"]
+                    comments += more["nodes"]
+                    info = more["pageInfo"]
+                nodes.append(("discussion", d, d["number"]))
+                for c in comments:
+                    replies, rinfo = list(c["replies"]["nodes"]), c["replies"]["pageInfo"]
+                    while rinfo["hasNextPage"]:
+                        more = graphql(REPLIES_MORE, {"id": c["id"], "after": rinfo["endCursor"]})["node"]["replies"]
+                        replies += more["nodes"]
+                        rinfo = more["pageInfo"]
+                    nodes.append(("discussion_comment", c, d["number"]))
+                    nodes += [("discussion_comment", x, d["number"]) for x in replies]
+            if not conn["pageInfo"]["hasNextPage"]:
+                break
+            after = conn["pageInfo"]["endCursor"]
+        for kind, d, number in nodes:
+            r = rec_discussion(d, kind, number)
+            sig =f"{r['updated_at']}|{r['last_edited_at']}|{r['upvotes']}|{sorted(r['reactions'].items())}|" \
+                  f"{r.get('answer') or r.get('is_answer')}|{r.get('closed')}|{r.get('minimized')}|{r.get('deleted_at')}"
+            old = disc.get(d["id"])
+            if old and old[0] == sig:
+                continue
+            r["repo"], r["captured"] = repo, NOW
+            recs.append(r)
+            if r["last_edited_at"] and (not old or r["last_edited_at"] > (old[1] or "")):
+                pending_edits.setdefault(d["id"], old[1] if old else None)
+            react_check(kind, d, number, node_id=d["id"])
+            disc[d["id"]] = [sig, r["updated_at"]]
+
     def save():
         new["pending_prs"] = pending_prs
-        new["pending_edits"] = sorted(pending_edits.items())
+        new["pending_edits"] = sorted(pending_edits.items(), key=lambda kv: kv[0])
         new["reviews_seen"] = sorted(seen)
+        new["reactions"] = react
+        new["discussions"] = disc
 
     try:
         since = cursors.get("issues")
@@ -272,6 +405,7 @@ def collect(repo: str, cursors: dict) -> tuple[list[dict], dict, bool]:
             if i["updated_at"] == since and i["id"] in at:
                 continue                      # `since` is inclusive: already recorded last run
             add(rec_issue(i), since)
+            react_check("issue", i, i["number"])
             if i.get("pull_request") and i["number"] not in pending_prs:
                 pending_prs.append(i["number"])
             mark("issues", i)
@@ -284,8 +418,9 @@ def collect(repo: str, cursors: dict) -> tuple[list[dict], dict, bool]:
                 seen.add(v["id"])
             pending_prs.pop(0)
 
-        for kind, path, conv in (("issue_comments", "issues/comments", rec_comment),
-                                 ("review_comments", "pulls/comments", rec_review_comment)):
+        lists = (("issue_comments", "issues/comments", rec_comment, "issue_comment", "issue_url"),
+                 ("review_comments", "pulls/comments", rec_review_comment, "review_comment", "pull_request_url"))
+        for kind, path, conv, target, parent in lists:
             since = cursors.get(kind)
             params = {"sort": "updated", "direction": "asc", **({"since": since} if since else {})}
             at = set(cursors.get(kind + "@") or [])
@@ -293,7 +428,23 @@ def collect(repo: str, cursors: dict) -> tuple[list[dict], dict, bool]:
                 if c["updated_at"] == since and c["id"] in at:
                     continue
                 add(conv(c), since)
+                react_check(target, c, _num(c.get(parent)))
                 mark(kind, c)
+        drain()
+
+        discussions()
+        drain()
+
+        # Reaction sweep: a full listing (cheap: 100 per request) of what an earlier run already recorded,
+        # so reactions added to old items are caught. Skipped for lists this run read from the start.
+        if cursors.get("issues"):
+            for i in pages(f"/repos/{repo}/issues", {"state": "all"}):
+                react_check("issue", i, i["number"])
+        for kind, path, _, target, parent in lists:
+            if cursors.get(kind):
+                for c in pages(f"/repos/{repo}/{path}", {}):
+                    react_check(target, c, _num(c.get(parent)))
+        drain()
 
         todo = list(pending_edits)
         for k in range(0, len(todo), 25):
@@ -356,28 +507,105 @@ def scrub(recs: list[dict], tmp: pathlib.Path, name: str) -> tuple[list[dict] | 
     return recs, counts
 
 
+# --------------------------------------------------------------------------- attachments
+
+# Files uploaded through GitHub's web editor (images, GIFs, videos, PDFs...) live outside git, so the release
+# archive misses them. Links to repo files (blob/raw) are in git and aren't copied.
+ATTACH = re.compile(r"https://(?:github\.com/user-attachments/(?:assets|files)/|(?:private-)?user-images\.githubusercontent"
+                    r"\.com/|github\.com/[\w.-]+/[\w.-]+/(?:assets|files)/\d+/)[^\s)\"'<>\]]+")
+MAX_ATTACHMENT = 250 * 2**20
+DL = requests.Session()
+DL.headers["User-Agent"] = "vcl-conversations-archive"
+
+
+def attachment_urls(recs: list[dict]) -> list[str]:
+    seen = {}
+    for r in recs:
+        for f in TEXT_FIELDS:
+            for u in ATTACH.findall(r.get(f) or "") if isinstance(r.get(f), str) else []:
+                seen.setdefault(u.rstrip(".,;:!?*_`").split("?")[0], None)
+    return list(seen)
+
+
+def member_name(url: str, ctype: str) -> str:
+    path = url.split("://", 1)[1].split("/", 1)[1]
+    name = re.sub(r"[^\w.-]+", "_", path)[-180:]
+    if not re.search(r"\.[A-Za-z0-9]{1,5}$", name):
+        name += mimetypes.guess_extension((ctype or "").split(";")[0].strip()) or ""
+    return name
+
+
+def fetch_attachments(urls: list[str], zpath: pathlib.Path, until: float) -> tuple[list[dict], list[str], list[str]]:
+    """Download into a new zip; return attachment records, the URLs that failed and those not tried (time)."""
+    recs, left, untried = [], [], []
+    with zipfile.ZipFile(zpath, "w") as zf:
+        for i, url in enumerate(urls):
+            if time.time() > until:
+                untried += urls[i:]
+                break
+            rec = {"kind": "attachment", "url": url, "captured": NOW}
+            try:
+                with DL.get(url, stream=True, timeout=300) as r:
+                    if r.status_code in (404, 410):
+                        recs.append(dict(rec, status=f"gone ({r.status_code})"))
+                        continue
+                    if r.status_code != 200:
+                        left.append(url)
+                        continue
+                    ctype = r.headers.get("content-type", "")
+                    if int(r.headers.get("content-length") or 0) > MAX_ATTACHMENT:
+                        recs.append(dict(rec, status="too large; not copied", bytes=int(r.headers["content-length"])))
+                        continue
+                    data, size = [], 0
+                    for chunk in r.iter_content(1 << 20):
+                        data.append(chunk)
+                        size += len(chunk)
+                        if size > MAX_ATTACHMENT:
+                            break
+            except requests.RequestException:
+                left.append(url)
+                continue
+            if size > MAX_ATTACHMENT:
+                recs.append(dict(rec, status="too large; not copied", bytes=size))
+                continue
+            blob = b"".join(data)
+            name = member_name(url, ctype)
+            media = ctype.startswith(("image/", "video/", "audio/")) or name.endswith((".zip", ".gz", ".pdf"))
+            zf.writestr(name, blob, compress_type=zipfile.ZIP_STORED if media else zipfile.ZIP_DEFLATED)
+            recs.append(dict(rec, status="copied", file=name, bytes=len(blob), content_type=ctype.split(";")[0],
+                             sha256=hashlib.sha256(blob).hexdigest()))
+    return recs, left, untried
+
+
 # --------------------------------------------------------------------------- Zenodo
 
 DESCRIPTION = """<p>The GitHub conversations of <a href="https://github.com/{repo}">{repo}</a>: issue and pull request
 titles and bodies, issue comments, review comments, reviews, timeline events (labels, renames, closes,
-cross-references, merges), and the full edit history of every edited title or body. Many comments are written by
-Claude Code sessions run from the repository's <code>@claude</code> workflows, which rewrite one progress comment as they
-work; the edit history keeps each revision. The code itself is archived by the repository's release records.</p>
+cross-references, merges), discussions with their comments and replies, reactions (who reacted, and with what), the
+files attached through GitHub's editor (images, GIFs, videos, documents), and the full edit history of every edited
+title or body. Many comments are written by Claude Code sessions run from the repository's <code>@claude</code> workflows,
+which rewrite one progress comment as they work; the edit history keeps each revision. The code itself is archived by
+the repository's release records.</p>
 <p><strong>How it is collected.</strong> Weekly and incremental: each version adds what changed since the previous one,
-as new snapshot lines, so a comment edited or deleted later keeps its earlier text here. Reactions, attachments
-(images are linked, not copied) and discussions are not included. A comment created and deleted between two runs is
-missed. Review bodies' edit histories are recorded when the review is first collected.</p>
+as new snapshot lines, so a comment edited or deleted later keeps its earlier text here. Reactions are compared every
+week and stored again when they change. A comment created and deleted between two runs is missed. Review bodies' edit
+histories are recorded when the review is first collected. Attachments over 250 MB are listed but not copied.</p>
 <p><strong>Redaction.</strong> Before upload, credentials, tokens, keys, e-mail addresses, IP addresses, phone numbers,
-private network names and share links are replaced with <code>[REDACTED kind]</code> by pattern and by gitleaks. The text is
-otherwise as it appears on GitHub. If you find something that should not be here, contact us and the version will be
-corrected.</p>
+private network names and share links in the text are replaced with <code>[REDACTED kind]</code> by pattern and by
+gitleaks. The text is otherwise as it appears on GitHub; attached files are copied as they are. If you find something
+that should not be here, contact us and the version will be corrected.</p>
 <h3>Files</h3>
 <ul><li><code>conversations-YEAR.jsonl.gz</code>: JSON Lines, one record per line, by year of collection. Each record has
-<code>kind</code> (issue, pull_request, issue_comment, review_comment, review, event, edit), <code>repo</code>,
-<code>number</code>, <code>captured</code> (collection time) and GitHub's own fields (<code>id</code>, <code>node_id</code>,
-<code>user</code>, <code>body</code>, timestamps, <code>url</code>). <code>edit</code> records give a body's full text at each
-revision (<code>text</code>, <code>edited_at</code>, <code>editor</code>) and point to it by <code>node_id</code>. Each weekly run
-appends one gzip member, so the file reads as one stream with standard tools.</li>
+<code>kind</code> (issue, pull_request, issue_comment, review_comment, review, event, discussion, discussion_comment,
+reactions, attachment, edit), <code>repo</code>, <code>number</code>, <code>captured</code> (collection time) and GitHub's own
+fields (<code>id</code>, <code>node_id</code>, <code>user</code>, <code>body</code>, timestamps, <code>url</code>). <code>edit</code>
+records give a body's full text at each revision (<code>text</code>, <code>edited_at</code>, <code>editor</code>) and point to
+it by <code>node_id</code>; <code>reactions</code> records list who reacted to the item named by <code>target</code> and
+<code>id</code> or <code>node_id</code>; <code>attachment</code> records map each attachment <code>url</code> to its
+<code>file</code> in the attachments zip, with <code>sha256</code>. Each weekly run appends one gzip member, so the file
+reads as one stream with standard tools.</li>
+<li><code>attachments-YEAR-MONTH.zip</code>: the attached files first collected that month (the first one holds
+all earlier attachments).</li>
 <li><code>state.json</code>: where the next run resumes, and counts per version.</li></ul>
 <p>Every version carries all earlier data, so the newest version is complete. Made by
 <a href="https://github.com/vertical-cloud-lab/byu-vcl/tree/main/conversations-archive">this workflow</a>.</p>"""
@@ -392,6 +620,8 @@ class Zenodo:
     def call(self, method, url, ok=(200, 201, 202, 204), **kw):
         r = None
         for attempt in range(6):
+            if hasattr(kw.get("data"), "seek"):
+                kw["data"].seek(0)
             try:
                 r = self.s.request(method, url if url.startswith("http") else self.base + url, timeout=900, **kw)
             except requests.RequestException:
@@ -426,10 +656,27 @@ def fetch_state(z: Zenodo, repo: str) -> tuple[dict, dict | None]:
     return {}, dep
 
 
-def publish(z: Zenodo, repo: str, cfg: dict, prev: dict | None, payload: bytes, state: dict, do_publish: bool) -> None:
+def publish(z: Zenodo, repo: str, cfg: dict, prev: dict | None, payload: bytes, state: dict, do_publish: bool,
+            new_zip: pathlib.Path | None = None) -> None:
     title = title_of(repo)
     year = NOW[:4]
     fname = f"conversations-{year}.jsonl.gz"
+    zname = f"attachments-{NOW[:7]}.zip"        # monthly, so a weekly run re-uploads at most a month of files
+    merged = None
+    if new_zip is not None:                   # this month's attachments so far + this run's
+        merged = new_zip.with_name(new_zip.stem + "-merged.zip")
+        merged.unlink(missing_ok=True)
+        if prev is not None:
+            for f in z.call("GET", f"/deposit/depositions/{prev['id']}/files").json():
+                if f["filename"] == zname:
+                    with z.call("GET", f["links"]["download"], stream=True) as r, open(merged, "wb") as fh:
+                        for chunk in r.iter_content(1 << 22):
+                            fh.write(chunk)
+        with zipfile.ZipFile(merged, "a") as out, zipfile.ZipFile(new_zip) as src:
+            have = set(out.namelist())
+            for info in src.infolist():
+                if info.filename not in have:
+                    out.writestr(info, src.read(info))
     draft = next((d for d in z.mine(title) if not d.get("submitted")), None)
     old = b""
     if prev is not None:
@@ -444,12 +691,16 @@ def publish(z: Zenodo, repo: str, cfg: dict, prev: dict | None, payload: bytes, 
     keep = set()
     if prev is not None:
         keep = {f["filename"] for f in z.call("GET", f"/deposit/depositions/{prev['id']}/files").json()}
-    keep -= {fname, "state.json"}
+    keep -= {fname, "state.json"} | ({zname} if merged else set())
     for f in z.call("GET", f"/deposit/depositions/{draft['id']}/files").json():
         if f["filename"] not in keep:
             z.call("DELETE", f"/deposit/depositions/{draft['id']}/files/{f['id']}")
     bucket = draft["links"]["bucket"]
     z.call("PUT", f"{bucket}/{fname}", data=old + payload)
+    if merged:
+        with open(merged, "rb") as fh:
+            z.call("PUT", f"{bucket}/{zname}", data=fh)
+        merged.unlink()
     z.call("PUT", f"{bucket}/state.json", data=json.dumps(state, indent=1).encode())
     total = state.get("total", {})
     meta = {"metadata": {
@@ -520,20 +771,40 @@ def cmd_run(a) -> None:
                 f = out / repo.replace("/", "__") / "state.json" if out else None
                 state, prev = (json.loads(f.read_text()) if f and f.exists() else {}), None
             recs, cursors, done = collect(repo, state.get("cursors", {}))
-            if not recs:
+            if not recs and not state.get("attachments_pending"):
                 report.append(f"| {repo} | nothing new | | {'done' if done else 'partial'} |")
                 continue
             recs, counts = scrub(recs, tmp, repo.replace("/", "__") + ".jsonl")
             if recs is None:
                 report.append(f"| {repo} | held: a gitleaks redaction broke the JSON; cursors not advanced | | |")
                 continue
+            att_done = set(state.get("attachments") or [])
+            tries = dict(state.get("attachment_tries") or {})
+            todo = [u for u in dict.fromkeys((state.get("attachments_pending") or []) + attachment_urls(recs))
+                    if u not in att_done]
+            zpath = tmp / (repo.replace("/", "__") + "-attachments.zip")
+            arecs, failed_urls, untried = fetch_attachments(todo, zpath, DEADLINE + 20 * 60) if todo else ([], [], [])
+            for u in failed_urls:
+                tries[u] = tries.get(u, 0) + 1
+                if tries[u] >= 3:
+                    arecs.append({"kind": "attachment", "url": u, "captured": NOW, "status": "failed 3 runs; not copied"})
+                    del tries[u]
+            for r in arecs:
+                r["repo"] = repo
+                att_done.add(r["url"])
+            recs += arecs
+            copied = sum(1 for r in arecs if r.get("status") == "copied")
+            new_zip = zpath if copied else None
             by_kind: dict = {}
             for r in recs:
                 by_kind[r["kind"]] = by_kind.get(r["kind"], 0) + 1
             total = dict(state.get("total", {}))
             for k, v in by_kind.items():
                 total[k] = total.get(k, 0) + v
-            new_state = {"repo": repo, "updated": NOW, "complete": done, "cursors": cursors, "total": total,
+            new_state = {"repo": repo, "updated": NOW, "complete": done and not untried, "cursors": cursors,
+                         "total": total, "attachments": sorted(att_done),
+                         "attachments_pending": [u for u in failed_urls if u in tries] + untried,
+                         "attachment_tries": tries,
                          "versions": (state.get("versions") or []) + [{"captured": NOW, "added": by_kind,
                                                                        "redacted": counts}]}
             payload = gzip.compress("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in recs).encode(), mtime=0)
@@ -545,15 +816,20 @@ def cmd_run(a) -> None:
                 d.mkdir(parents=True, exist_ok=True)
                 (d / f"conversations-{NOW[:10]}.jsonl.gz").write_bytes(payload)
                 (d / "state.json").write_text(json.dumps(new_state, indent=1))
+                if new_zip:
+                    shutil.copy(new_zip, d / f"attachments-{NOW[:10]}.zip")
             if z is not None:
                 try:
-                    publish(z, repo, cfg, prev, payload, new_state, a.publish)
+                    publish(z, repo, cfg, prev, payload, new_state, a.publish, new_zip)
                 except RuntimeError as e:
                     print(f"  {e}")
                     failed.append(repo)
                     report.append(f"| {repo} | {len(recs):,} records | {red} | FAILED to upload; retried next run |")
                     continue
-            report.append(f"| {repo} | {len(recs):,} records | {red} | {'done' if done else 'partial: resumes next run'} |")
+            if new_zip:
+                zpath.unlink()
+            report.append(f"| {repo} | {len(recs):,} records, {copied} files | {red} | "
+                          f"{'done' if done and not untried else 'partial: resumes next run'} |")
     table = "| Repo | Added | Redactions | Status |\n|---|---|---|---|\n" + "\n".join(report)
     print(table)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

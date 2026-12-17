@@ -1,10 +1,10 @@
 name: Weekly GitHub conversation archive to Zenodo
 
-# Archives the issue and pull request conversations (bodies, comments, reviews, events and every edit)
-# of the public repos in conversations-archive/repos.txt on Zenodo, one record per repo, incrementally:
-# each week adds what changed. GitHub releases hold code only, so this keeps the discussion that manuscripts
-# may cite. Text is redacted (transcript-archive patterns + gitleaks) before upload. See
-# conversations-archive/conversations.py.
+# Archives the issue, pull request and discussion conversations (bodies, comments, reviews, events,
+# reactions, attached files and every edit) of the public repos in conversations-archive/repos.txt on
+# Zenodo, one record per repo, incrementally: each week adds what changed. GitHub releases hold code
+# only, so this keeps the discussion that manuscripts may cite. Text is redacted (transcript-archive
+# patterns + gitleaks) before upload. See conversations-archive/conversations.py.
 #
 # Zenodo target: the repo variable CONVERSATIONS_ZENODO_TARGET; anything but "production" uses the sandbox.
 # AURORA's repos publish from the AURORA Zenodo account (ZENODO_AURORA_API_TOKEN).
@@ -25,6 +25,9 @@ on:
 
 permissions:
   contents: read
+  issues: read
+  pull-requests: read
+  discussions: read
 
 concurrency:
   group: conversations-archive
