@@ -37,14 +37,14 @@ The parts are cut free, prepared, pulled
 to failure, and imaged in the SEM.
 
 9
-00:00:45,600 --> 00:00:49,739
+00:00:45,600 --> 00:00:49,772
 Meanwhile, the digital twin
 chooses what to make next.
 
 10
-00:00:49,739 --> 00:00:55,640
-On simulated day 196, it proposes two
-aluminum alloys, which join the queues.
+00:00:49,772 --> 00:00:55,180
+On simulated day 196, two aluminum
+alloys it proposed join the queues.
 
 11
 00:00:56,400 --> 00:01:01,395

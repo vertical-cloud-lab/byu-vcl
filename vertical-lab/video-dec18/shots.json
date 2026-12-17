@@ -76,7 +76,7 @@
           194.0
         ],
         [
-          50.91,
+          50.95,
           196.5
         ],
         [
@@ -301,8 +301,8 @@
           "sub": "S3",
           "anchor": 45.6,
           "start": 45.6,
-          "end": 55.34,
-          "text": "Meanwhile, the digital twin chooses what to make next. On simulated day 196, it proposes two aluminum alloys, which join the queues."
+          "end": 54.88,
+          "text": "Meanwhile, the digital twin chooses what to make next. On simulated day 196, two aluminum alloys it proposed join the queues."
         },
         {
           "sub": "S3",
@@ -406,9 +406,9 @@
     "srt": "narration.srt",
     "voice": "Kokoro v1.0 af_heart, speed 0.96",
     "sample_rate": 48000,
-    "loudness_lufs": -16.13,
-    "true_peak_dbtp": -1.49,
-    "words": 232,
+    "loudness_lufs": -16.11,
+    "true_peak_dbtp": -1.48,
+    "words": 231,
     "margin_s": 0.5,
     "source": "narration.md (narrate.py)"
   }

@@ -31,7 +31,7 @@ words for the voice (`SAY`), as `longform.py` does.
 
 ## S3, 45-70 s: the twin decides what to make next
 
-- **S3 @ 45.6 s:** Meanwhile, the digital twin chooses what to make next. On simulated day 196, it proposes two aluminum alloys, which join the queues.
+- **S3 @ 45.6 s:** Meanwhile, the digital twin chooses what to make next. On simulated day 196, two aluminum alloys it proposed join the queues.
 - **S3 @ 56.4 s:** Day 213: the first simulated result arrives. Day 219: the second scores 0.748, a new best, and a model fitted to the results updates.
 
 ## S4, 70-115 s: three simulated years
