@@ -390,14 +390,20 @@ class Zenodo:
         self.s.headers["Authorization"] = f"Bearer {token}"
 
     def call(self, method, url, ok=(200, 201, 202, 204), **kw):
-        for attempt in range(4):
-            r = self.s.request(method, url if url.startswith("http") else self.base + url, timeout=900, **kw)
-            if r.status_code in ok:
+        r = None
+        for attempt in range(6):
+            try:
+                r = self.s.request(method, url if url.startswith("http") else self.base + url, timeout=900, **kw)
+            except requests.RequestException:
+                r = None
+            if r is not None and r.status_code in ok:
                 return r
-            if r.status_code < 500:
+            if r is not None and r.status_code < 500:
                 break
-            time.sleep(15 * (attempt + 1))
-        die(f"Zenodo {method} {url.split('?')[0].replace(self.base, '')} -> {r.status_code}: {r.text[:300]}")
+            time.sleep(30 * (attempt + 1))
+        code = r.status_code if r is not None else "no response"
+        body = re.sub(r"<[^>]+>|\s+", " ", r.text[:300]).strip() if r is not None else ""
+        raise RuntimeError(f"Zenodo {method} {url.split('?')[0].replace(self.base, '')} -> {code}: {body}")
 
     def mine(self, title):
         r = self.call("GET", "/deposit/depositions", params={"q": f'title:"{title}"', "size": 100, "sort": "mostrecent",
@@ -489,7 +495,7 @@ def cmd_run(a) -> None:
         repos = {r: repos[r] for r in a.only}
     base = os.environ.get("ZENODO_BASE_URL", "")
     out = pathlib.Path(a.out) if a.out else None
-    report = []
+    report, failed = [], []
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td)
         for repo, cfg in repos.items():
@@ -503,7 +509,13 @@ def cmd_run(a) -> None:
                 if not base.endswith("/api") or not token:
                     die(f"ZENODO_BASE_URL and ZENODO_TOKEN_{cfg['account'].upper()} must be set")
                 z = Zenodo(base, token)
-                state, prev = fetch_state(z, repo)
+                try:
+                    state, prev = fetch_state(z, repo)
+                except RuntimeError as e:
+                    print(f"  {e}")
+                    failed.append(repo)
+                    report.append(f"| {repo} | | | FAILED to read its Zenodo record |")
+                    continue
             else:
                 f = out / repo.replace("/", "__") / "state.json" if out else None
                 state, prev = (json.loads(f.read_text()) if f and f.exists() else {}), None
@@ -534,13 +546,21 @@ def cmd_run(a) -> None:
                 (d / f"conversations-{NOW[:10]}.jsonl.gz").write_bytes(payload)
                 (d / "state.json").write_text(json.dumps(new_state, indent=1))
             if z is not None:
-                publish(z, repo, cfg, prev, payload, new_state, a.publish)
+                try:
+                    publish(z, repo, cfg, prev, payload, new_state, a.publish)
+                except RuntimeError as e:
+                    print(f"  {e}")
+                    failed.append(repo)
+                    report.append(f"| {repo} | {len(recs):,} records | {red} | FAILED to upload; retried next run |")
+                    continue
             report.append(f"| {repo} | {len(recs):,} records | {red} | {'done' if done else 'partial: resumes next run'} |")
     table = "| Repo | Added | Redactions | Status |\n|---|---|---|---|\n" + "\n".join(report)
     print(table)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
             fh.write("### GitHub conversation archive\n\n" + table + "\n")
+    if failed:
+        die(f"upload failed for {' '.join(failed)}")
 
 
 def main() -> None:
