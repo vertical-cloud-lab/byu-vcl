@@ -23,7 +23,7 @@ file and commit.
 | `samples/` | Six sample panel frames (S3 start; S4 at days 60, 365, 730 and 1095; S5), plus right-40 % previews | `panels.py --samples` |
 | `animatic.py` | A scene server. It builds the vertical-lab scene once (about 3 minutes, 2.7 GB), then takes commands: stills, renders, the collision audit, and code to run | — |
 | `shots_program.py` | The scene at any time t: trays at the openings, the units and arms, the sample carrier, the S4 time-lapse, and each shot's camera. Its `plan()` plans S1–S3's arm moves | — |
-| `arm_tracks.py`, `arm_tracks.json` | S1–S3's two UR10e arms and MiR250 bases, 30 fps, run in MuJoCo on the Menagerie UR10e, with the checks below | `arm_tracks.py` |
+| `arm_tracks.py`, `arm_tracks.json` | S1–S3's two UR10e arms and MiR250 bases, 30 fps, run in MuJoCo on the Menagerie UR10e, with the checks below. Each frame has each unit's base pose, joint angles (`q_rad`), gripper closure and TCP pose (`tcp_world`), and the sample carrier's pose (`carrier_world`), all in scene coordinates | `arm_tracks.py`; the world poses are read back from the scene |
 | `audit/arm_audit_s1_s3.json` | The repo's collision audit (`collide.Auditor`, round 11) on every frame of S1–S3 | `animatic.py` `audit` |
 | `compose.py` | Composites the animatic's frames under the panels, with the narration, into `fallback_dec18.mp4`, plus a 480p preview | — |
 
@@ -76,10 +76,13 @@ pip install numpy scipy matplotlib pillow pyvista vtk mujoco kokoro-onnx soundfi
 | Shot | Time (s) | Animatic rate | Lab camera |
 |---|---|---|---|
 | S1 | 0–10 | 30 fps | From high over the room down to eye height in the aisle's west end: both Shuttles' openings in three-quarter view |
-| S2a–f | 10–45 | 15 fps | Close on each station: doser, press, atomizer, sieve, LPBF printer, EDM, then the tensile tester |
-| S3 | 45–70 | 15 fps | Wide three-quarter of the Shuttles and the station row, the lab kept in the left 60 % |
-| S4 | 70–115 | 10 fps | High wide of the whole lab, a 10° orbit, the lab kept in the left 60 % |
-| S5 | 115–135 | 15 fps | Pull-back and rise from the Shuttles to a high wide, then a hold under the end card |
+| S2a–f | 10–45 | 30 fps | Close on each station: doser, press, atomizer, sieve, LPBF printer, EDM, then the tensile tester |
+| S3 | 45–70 | 30 fps | Wide three-quarter of the Shuttles and the station row, the lab kept in the left 60 % |
+| S4 | 70–115 | 15 fps | High wide of the whole lab, a 10° orbit, the lab kept in the left 60 % |
+| S5 | 115–135 | 30 fps | Pull-back and rise from the Shuttles to a high wide, then a hold under the end card |
+
+The first cut was rendered at half these rates (S1 at 30 fps, S2, S3 and S5 at 15, S4 at 10). Each 1080p frame takes
+about 1.6–1.9 s, and two servers share the four cores.
 
 `compose.py` holds each lab frame until the next one, so every output frame is 30 fps. The panels are drawn for all
 4,050 frames.

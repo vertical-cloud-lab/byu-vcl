@@ -1,9 +1,9 @@
 """Composite the Dec 18 fallback video (issue 577): the PyVista animatic's frames (animatic.py), panels.py's overlays
 on top of every frame, and narration.wav, -> fallback_dec18.mp4 (1920 x 1080, 30 fps, H.264 + AAC, 135 s).
 
-The animatic is rendered at a lower rate where the picture allows it (shots.json's render plan: S1 at 30 fps, S2, S3
-and S5 at 15, S4 at 10); each output frame takes the latest lab frame rendered at or before it, so a 15 fps stretch
-shows each picture for two frames. Panels are drawn for every one of the 4,050 frames.
+The animatic may be rendered at a lower rate where the picture allows it (shots.json's "render_fallback": S4 at
+15 fps, every other shot at 30). Each output frame takes the latest lab frame rendered at or before it, so a 15 fps
+stretch shows each picture for two frames. Panels are drawn for every one of the 4,050 frames.
 
     python3 panels.py --frames 0-4049 --outdir /tmp/vwork/panels --workers 4
     python3 compose.py --lab /tmp/vwork/frames --panels /tmp/vwork/panels      # -> fallback_dec18.mp4
