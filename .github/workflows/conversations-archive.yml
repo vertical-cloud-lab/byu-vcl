@@ -1,0 +1,76 @@
+name: Weekly GitHub conversation archive to Zenodo
+
+# Archives the issue and pull request conversations (bodies, comments, reviews, events and every edit)
+# of the public repos in conversations-archive/repos.txt on Zenodo, one record per repo, incrementally:
+# each week adds what changed. GitHub releases hold code only, so this keeps the discussion that manuscripts
+# may cite. Text is redacted (transcript-archive patterns + gitleaks) before upload. See
+# conversations-archive/conversations.py.
+#
+# Zenodo target: the repo variable CONVERSATIONS_ZENODO_TARGET; anything but "production" uses the sandbox.
+# AURORA's repos publish from the AURORA Zenodo account (ZENODO_AURORA_API_TOKEN).
+
+on:
+  schedule:
+    - cron: "0 13 * * 6"   # Saturdays 13:00 UTC, after the transcript archive
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Only these repos (space-separated owner/repo from repos.txt; empty = all)
+        default: ""
+      mode:
+        description: "publish (new versions), draft (unpublished drafts) or dry_run (no Zenodo)"
+        type: choice
+        options: [publish, draft, dry_run]
+        default: publish
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conversations-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            conversations-archive
+            transcripts-archive/transcripts.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "requests>=2.32"
+      - name: Install gitleaks (pinned, checksum-verified)
+        run: |
+          set -euo pipefail
+          v=8.30.1
+          curl -sSfL -o "$RUNNER_TEMP/gl.tgz" "https://github.com/gitleaks/gitleaks/releases/download/v$v/gitleaks_${v}_linux_x64.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gl.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin" && tar -xzf "$RUNNER_TEMP/gl.tgz" -C "$RUNNER_TEMP/bin" gitleaks
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Collect, redact and upload
+        env:
+          # Public repos only, so this run's own token reads them all (other owners included).
+          GH_TOKEN: ${{ github.token }}
+          DEADLINE_MINUTES: "280"
+          ONLY: ${{ inputs.only }}
+          MODE: ${{ inputs.mode || 'publish' }}
+          ZENODO_BASE_URL: ${{ vars.CONVERSATIONS_ZENODO_TARGET == 'production' && 'https://zenodo.org/api' || 'https://sandbox.zenodo.org/api' }}
+          ZENODO_TOKEN_VCL: ${{ vars.CONVERSATIONS_ZENODO_TARGET == 'production' && secrets.ZENODO_API_TOKEN || secrets.ZENODO_SANDBOX_API_TOKEN }}
+          ZENODO_TOKEN_AURORA: ${{ vars.CONVERSATIONS_ZENODO_TARGET == 'production' && secrets.ZENODO_AURORA_API_TOKEN || secrets.ZENODO_SANDBOX_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "Zenodo: ${{ vars.CONVERSATIONS_ZENODO_TARGET == 'production' && 'production' || 'sandbox' }}, mode $MODE"
+          args=(run --repos conversations-archive/repos.txt)
+          if [ -n "$ONLY" ]; then read -ra only <<< "$ONLY"; args+=(--only "${only[@]}"); fi
+          case "$MODE" in
+            publish) args+=(--publish) ;;
+            draft) args+=(--draft) ;;
+          esac
+          python conversations-archive/conversations.py "${args[@]}"
