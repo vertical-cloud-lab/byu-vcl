@@ -1,12 +1,192 @@
-# Discovery to qualification for one part: six function networks on the twin (round 6)
+# Discovery to qualification, one part at a time: six function networks on the twin (round 6)
 
-byu-vcl issue 579, thread 5 of [DAL issue 568](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/568).
-Everything here is simulated. Work in progress: this first push has the six part networks and their DAG figures,
-with labeled placeholders for thread 1's values and thread 3's gates. The campaigns, the benchmark table, the
-node-to-station map and the animation follow.
+byu-vcl issue 579, thread 5 of 5 of [DAL issue 568](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/568).
+**Every number here is simulated.** For each of six metal AM anchor parts there is a function network in FLAIME's
+style:
 
-| Path | What |
+composition → powder → print on FT-1 → heat treatment → properties → part-level tests and qualification gates.
+
+Simulated campaigns run each network on the twin's round 6 engine (PR 427). Four arms compete: pKGFN, BOFN and a
+standard GP in the vertical lab, against the conventional lab. Each arm runs 12 seeds per part over a five-year
+horizon, with no stopping rule. Thread 3's test matrix sets the qualification gates and thread 1's volumes and
+prices set the value of time. Both are read from DAL at the commits in [`sources/sources.json`](sources/sources.json).
+
+<!-- RESULTS -->
+
+## Files
+
+| Path | What it holds |
 |---|---|
-| `fig/dag_<part>.png`, `fig/dag_all.png` | each part's function network in FLAIME's style (`python -m twin.parts6.dagfig`) |
+| [`tables.md`](tables.md) | All benchmark tables: days to every gate by part and arm (median seed and the 25th-75th percentile band), the across-arm table, the value of the speed-up, and a detail table per part |
+| [`summary.json`](summary.json) | The same numbers, machine-readable, with every seed's days per gate |
+| [`fig/gates.png`](fig/gates.png) | Calendar days to each gate, per part and arm |
+| [`fig/curves.png`](fig/curves.png) | Best measured coupon margin over time, per part and arm |
+| [`fig/dag_<part>.png`](fig/), [`fig/dag_all.png`](fig/dag_all.png) | Each part's function network in FLAIME's style (stage panels, node numbers, `d=in→out`, cost tags, design inputs from below, the objective) |
+| [`fig/dag_floor_<part>.png`](fig/) | The network beside PR 318's floor plan, each station marked with the node numbers it serves |
+| [`stations.md`](stations.md) | Node → vertical lab station (PR 318) → DAL equipment today → twin roles → gaps; and who runs each of thread 3's rows |
+| [`runs/runs.jsonl`](runs/runs.jsonl) | One line per campaign: gate days and dollars, every qualification process's gates, counts, spend, the sources used, CPU seconds |
+| [`sources/`](sources/) | Copies of thread 1's `market/part_volumes.csv` and thread 3's `qualification/test_matrix.csv`, and the commits they were read at |
+| [`placeholder/`](placeholder/) | The first benchmark, run on labeled placeholders and stopped after two seeds when both sibling files landed early; superseded |
 
 Code: [`../../twin/parts6/`](../../twin/parts6/).
+
+```bash
+cd vertical-lab
+python -m twin.parts6.dagfig                      # fig/dag_<part>.png, fig/dag_all.png
+python -m twin.parts6.stations                    # stations.md, fig/dag_floor_<part>.png
+python -m twin.parts6.bench run --days 1826 --seeds 12 --workers 3    # runs/runs.jsonl (resumes; about 100 min)
+python -m twin.parts6.report                      # summary.json, tables.md, fig/gates.png, fig/curves.png
+python -m twin.parts6.anim P6-horn pkgfn <seed> out.mp4   # the campaign video (not kept in git)
+```
+
+## The six parts
+
+| ID | Part (reference-parts folder) | Material | What FT-1 prints |
+|---|---|---|---|
+| P1-injector | NASA MSFC 1.2K LOX/GH2 shear-coax injector PC020 | IN625 | face core 36 mm, D40 plate (PRINT_FIRST #5) |
+| P2-tank | SDL / Velo3D half-ESPA propellant tank | Ti-6Al-4V | wall and vane coupon, T3 plate (#6) |
+| P3-fuelnozzle | GE LEAP fuel nozzle tip | CoCr | proxy: the Delavan AM nozzle tip's exit end (34 × 34 × 15 mm, D40) |
+| P4-pylonbracket | A350 XWB pylon bracket (Arconic) | Ti-6Al-4V | 0.292× scale on D40 |
+| P5-kickbracket | F-22 cockpit kick-panel bracket | Ti-6Al-4V (the original is aluminum) | whole part at 0.6×, T3 plate (#10) |
+| P6-horn | PolarCube 118.75 GHz corrugated feed horn | AlSi10Mg | aperture end, D40 plate (#1) |
+
+**Alternates: none swapped in.** The task offered three alternates. Thread 1's and thread 3's files are both built
+around the six above, and the data argue for keeping each one:
+
+- **P6 horn, not the Trident II D5 backshell.** The horn is reference-parts grade B and PRINT_FIRST #1, with a sourced
+  RF result (NIST CROMMA 20.32 dB ±0.5 dB). It is also the cheapest part in thread 3's matrix to qualify (75-292 days,
+  $48k-$229k), and BYU can run 7 of its 17 rows itself. The backshell is grade C.
+- **P2 tank, not the Bradford Comet bracket.** SDL's published test campaign (proof, burst, cycles, GEVS vibration) is
+  what thread 3's P2 rows now follow. The bracket has far less public test data.
+- **P3 LEAP tip, not the GE90-94B T25 housing.** Its volumes are sourced (thread 1: about 42,000 tips a year, the
+  largest value of a month in the set). Two weaknesses are recorded and not hidden: CoCr is not confirmed, and the
+  geometry FT-1 prints is the Delavan tip's exit end as a proxy (the repo never calls it a LEAP stand-in).
+
+## The function network (one per part)
+
+Each network has 9 to 11 nodes in six stages (`twin/parts6/network.py`), drawn in FLAIME's style
+(`benchmarks/partial_kgfn/dag.py` and its `bofn_dag.png`, `pkgfn_dag.png` and `expanded_dag.png` on DAL main at
+bcba5e0):
+
+| Stage | Nodes | Design inputs (from below) | Outputs passed on |
+|---|---|---|---|
+| Composition | 0 CALPHAD and Scheil | three composition variables | freezing range, crack index |
+| Powder | 1 dose, press, atomize; 2 sieve, PSD, oxygen | atomizer superheat | yield, D50, usable fraction, oxygen |
+| Print (FT-1) | 3 FT-1 process window | laser power, speed, hatch (FT-1's screen: 150-360 W, 0.6-2.5 m/s, 60-140 µm) | density, defects |
+| Heat treatment | 4 heat treat (HIP where the alloy needs it) | heat-treatment temperature | hardness, pore closure |
+| Properties | 5 tensile, then 6 fatigue, 7 cryogenic tensile, 8 thermal, as each part needs | | each property's margin |
+| Part | first article on FT-1; qualification (thread 3's G1-G5) | | gates |
+
+The objective is the part's value: qualifying sooner, worth thread 1's "value of a month earlier".
+
+## The campaign engine
+
+**Taken unchanged from round 6 (`twin.round6.Facility6`, PR 427 at a9e1c1a):**
+
+- stations, and the routes for each role;
+- the facility window: ready between day 60 and day 100, drawn per seed;
+- used equipment from the market survey;
+- the atomizer: at most 8 runs a week by people, then 24/7 once the robots' cell is integrated;
+- crucible pools, faults, and the ramp-up learning curve;
+- booking each step with its helpers.
+
+Steps are routed the way round 4's campaigns route them (`Campaign4._route`).
+
+**Never wait for metal.** The vertical lab runs round 6's `parallel` plan: DAL's and BYU's own equipment from day 0,
+then the in-house stations as they come online. The conventional lab runs `external` with
+`lab="conventional"` (round 6c). An atomizer lot runs until it holds the powder asked for (at most 12 runs), so no
+step waits for a delivery.
+
+**Added for the parts (`twin/parts6/engine.py`):**
+
+- FT-1 as a station: one machine, a person starts each build on a working day, online from day 40 (PR 294's late
+  January coupons).
+- The outside services PR 318 has no station for: HIP, fatigue, 77 K tensile, laser flash, CT, and the part's rigs.
+- A truth per alloy family (`truth.py`) with heteroscedastic measurement noise.
+- The qualification program below.
+
+Each campaign runs one part on its own copy of the facility; parts do not compete for stations.
+
+**Gates.** The discovery milestones are:
+
+- **D1 print window:** FT-1 coupons at the density minimum with no cracks.
+- **D2 coupon screen:** three bars, every needed property's mean less one standard deviation at or above its minimum.
+- **D3 first article on FT-1:** thread 3's first part-level inspection and first functional test, at their low case.
+
+Then thread 3's five gates run as a program on the frozen process. Every row of `qualification/test_matrix.csv` for
+the part starts at a person's sign-off and runs by a forward pass over `depends_on`:
+
+| Gate | Name | What the twin does |
+|---|---|---|
+| G1 | Feedstock accepted | waits for the matrix's powder lots, which the twin's atomizer makes at FT-1 scale |
+| G2 | Process locked | the matrix's rows, as days and dollars |
+| G3 | Design values in hand | checks the design values against the truth: n specimens a property (the matrix's tensile count), mean less one sd |
+| G4 | Part qualified | checks the qualification unit against the truth |
+| G5 | Approved for flight or service | the matrix's rows, as days and dollars |
+
+A row's days and dollars sit between its low and high at one pace per seed. The pace is the same across arms, so arms
+are compared on common random numbers. A failure at G3 or G4 sends the next screened candidate to its first article.
+
+Sign-off times differ by lab: the next working day at 10:00 in the vertical lab, and the Friday 13:00 meeting in the
+conventional lab. Gates D1 and D2 count the first time they are reached. D3 and G1-G5 come from the one process that
+got furthest, so a ladder never mixes a failed process with the one that replaced it. The first-reached times are
+kept too (`gates_first_d`).
+
+**Arms** (`twin/parts6/policies.py`):
+
+- **pKGFN:** a cost-aware take on partial evaluation of the network. It is not the full knowledge gradient of DAL's
+  `partial_kgfn`, which needs far more compute than 288 five-year campaigns allow. GPs model each node, and the policy
+  chooses among:
+  - a coupon window on an existing lot, when P(print ok) is uncertain;
+  - bars on a lot;
+  - a new lot with its plan.
+
+  Each choice is ranked by network expected improvement per dollar, counting an hour as $25. After a bars set's
+  tensile result, it may stop the set when the downstream GPs give the rest at most a 1 % chance of passing.
+- **BOFN:** expected improvement of the network output by Monte Carlo through the node GPs; full evaluations only.
+- **Standard GP:** one GP on the end-to-end margin, with expected improvement.
+- **Conventional lab:** a handbook start, a 3 × 3 FT-1 window, then bars, then rule-based corrections. One thing is in
+  flight at a time, and decisions are made at the 13:00 review on working days.
+
+## Values (thread 1)
+
+`value_per_month_earlier_usd_mid` from the part's `all (total)` row of thread 1's `market/part_volumes.csv`: its
+benefit a year over twelve, the middle case. "Value of reaching a gate sooner" is the months earlier than the
+conventional lab at the median seed times that value. Where the conventional lab's median seed misses the horizon,
+the months are counted to the horizon only, so the figure is a lower bound (marked >=). Thread 1 counts a part's
+market family where the exact part is too small to count, and says so in `unit_counted`.
+
+## Caveats
+
+- **FT-1's powders are AlSi10Mg and then 316L only.** For P1-P5 (IN625, Ti-6Al-4V, CoCr) the twin prints on FT-1 as a
+  stand-in. Those builds only test geometry; the alloys' process windows and properties come from the twin's truth,
+  not from FT-1. Thread 3 places P1-P5's process qualification and qualification units on a production LPBF machine at
+  a service bureau, and the twin uses those rows' days and dollars.
+- **Lab-scale lots.** The twin makes G1's qualification lots on its rePOWDER-class atomizer at FT-1 scale. A
+  production qualification of P1-P5 would need kilogram lots from a commercial atomizer, which is not modeled.
+- **The truth is a stand-in.** Each family's process window, defects, heat-treatment response and properties are
+  smooth functions calibrated by judgment (`truth.py`); the requirements cite the standards where one exists and are
+  labeled stand-ins otherwise.
+- **Ti-6Al-4V was recalibrated once.** In the first version, Ti-6Al-4V could barely meet ASTM F2924's 10 % elongation
+  and the 500 MPa fatigue stand-in at once: only 0.02 % of designs passed thread 3's design-value gate, at best
+  +0.5 %. HIPed AM Ti-6Al-4V routinely meets F2924's 10 %, so the elongation base went from 6 % to 7 % and the fatigue
+  ratio from 0.55 to 0.58, and 6 % of designs now pass. The placeholder runs in `placeholder/` used the first
+  version.
+- **The 319 alloy.** P6's tie to aluminum for space is DAL issue 279, but issue 279 has nothing on the 319 alloy; that
+  work is DAL issue 480 and PR 481.
+- **P4 and P5:** Arconic calls the A350 bracket non-load-bearing, and no tests or volumes were recorded in the
+  reference-parts repo. The F-22 bracket's Ti-6Al-4V is an assumption; the original is aluminum.
+- **Spend** counts everything bought or booked to that day, discovery included. The arms keep exploring to the
+  horizon (no stopping rule), so spend to a late gate includes the search that ran alongside the qualification.
+
+## Commits read
+
+| What | Where | Commit |
+|---|---|---|
+| Round 6 engine (this PR's base) | byu-vcl PR 427, `claude/twin-round6` | a9e1c1a |
+| Vertical lab floor and stations (read only) | byu-vcl PR 318, `claude/issue-303-20261103-1736` | fe6dc11 |
+| FLAIME DAG code and figures | DAL main, `benchmarks/partial_kgfn/` | bcba5e0 |
+| FT-1 | DAL PR 294, `claude/desktop-lpbf-fast-track` | 169c14b |
+| Reference parts (read only) | reference-parts repo | 561a5fa |
+| Thread 1: `market/part_volumes.csv` | DAL PR 591, `claude/issue-570-20261217-2131` | see `sources/sources.json` |
+| Thread 3: `qualification/test_matrix.csv` | DAL PR 590, `claude/retry-issue-572-20261217-2207` (supersedes PR 585) | see `sources/sources.json` |
