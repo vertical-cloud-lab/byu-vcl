@@ -7,8 +7,8 @@
   "fps": 30,
   "target_s": 165.0,
   "hard_cap_s": 180.0,
-  "duration_s": 165.0,
-  "frames": 4950
+  "duration_s": 166.0,
+  "frames": 4980
  },
  "frame_rule": "frame n shows t = n / 30 s; a shot owns frames [start*30, end*30)",
  "tags": {
@@ -78,7 +78,7 @@
    "id": "P5",
    "title": "Close",
    "start": 151.0,
-   "end": 165.0
+   "end": 166.0
   }
  ],
  "shots": [
@@ -132,11 +132,19 @@
    "narration": [
     {
      "anchor": 1.0,
-     "text": "Metal printing already pays off in flight hardware."
+     "text": "Metal printing already pays off in flight hardware.",
+     "start": 1.0,
+     "end": 3.95,
+     "cringe_score": -0.779,
+     "cringe_lint": 0
     },
     {
      "anchor": 4.8,
-     "text": "Printing this rocket engine part removed almost all of its welds."
+     "text": "Printing this rocket engine part removed almost all of its welds.",
+     "start": 4.8,
+     "end": 8.85,
+     "cringe_score": -0.829,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -182,7 +190,11 @@
    "narration": [
     {
      "anchor": 11.5,
-     "text": "But the aluminum alloys that print well depend on elements the country mostly imports, such as scandium."
+     "text": "But the aluminum alloys that print well depend on elements the country mostly imports, such as scandium.",
+     "start": 11.5,
+     "end": 17.67,
+     "cringe_score": -0.119,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -260,7 +272,11 @@
    "narration": [
     {
      "anchor": 22.5,
-     "text": "And each new composition is costly to make the usual way, so few are tried, in a space far too large to test one by one."
+     "text": "And each new composition is costly to make the usual way, so few are tried, in a space far too large to test one by one.",
+     "start": 22.5,
+     "end": 30.35,
+     "cringe_score": -2.301,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -346,11 +362,19 @@
    "narration": [
     {
      "anchor": 33.5,
-     "text": "Ultrasonic atomization makes powder in small batches, in house. Melt drips onto a vibrating plate and leaves as fine droplets."
+     "text": "Ultrasonic atomization makes powder in small batches, in house. Melt drips onto a vibrating plate and leaves as fine droplets.",
+     "start": 33.5,
+     "end": 42.15,
+     "cringe_score": -0.38,
+     "cringe_lint": 0
     },
     {
      "anchor": 41.6,
-     "text": "Gas atomization needs a large melt for every composition."
+     "text": "Gas atomization needs a large melt for every composition.",
+     "start": 42.4,
+     "end": 46.32,
+     "cringe_score": -0.796,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -389,19 +413,35 @@
    "narration": [
     {
      "anchor": 48.4,
-     "text": "Making and testing an alloy is a network of steps, each with its own price."
+     "text": "Making and testing an alloy is a network of steps, each with its own price.",
+     "start": 48.4,
+     "end": 52.86,
+     "cringe_score": -0.892,
+     "cringe_lint": 0
     },
     {
      "anchor": 55.0,
-     "text": "Simulations cost almost nothing, but builds and tests can cost a thousand times more."
+     "text": "Simulations cost almost nothing, but builds and tests can cost a thousand times more.",
+     "start": 55.0,
+     "end": 60.39,
+     "cringe_score": -1.689,
+     "cringe_lint": 0
     },
     {
      "anchor": 62.6,
-     "text": "We give every step its own model, and its uncertainty flows on to the steps after it."
+     "text": "We give every step its own model, and its uncertainty flows on to the steps after it.",
+     "start": 62.6,
+     "end": 67.44,
+     "cringe_score": -4.755,
+     "cringe_lint": 0
     },
     {
      "anchor": 70.0,
-     "text": "The loop pays for whichever step promises the most gain per dollar. We pick which step to pay for next, as well as which alloy."
+     "text": "The loop pays for whichever step promises the most gain per dollar. We pick which step to pay for next, as well as which alloy.",
+     "start": 70.0,
+     "end": 77.33,
+     "cringe_score": -3.858,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -417,10 +457,10 @@
    "id": "L1",
    "part": "P3",
    "start": 79.0,
-   "end": 85.0,
+   "end": 85.4,
    "frames": [
     2370,
-    2550
+    2562
    ],
    "kind": "lab",
    "tag": "Simulated",
@@ -430,7 +470,11 @@
    "narration": [
     {
      "anchor": 79.4,
-     "text": "In the lab, a mobile robot carries the samples, and first the doser weighs out the powders."
+     "text": "In the lab, a mobile robot carries the samples, and first the doser weighs out the powders.",
+     "start": 79.4,
+     "end": 84.73,
+     "cringe_score": -0.925,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -447,10 +491,10 @@
   {
    "id": "L2",
    "part": "P3",
-   "start": 85.0,
+   "start": 85.4,
    "end": 90.0,
    "frames": [
-    2550,
+    2562,
     2700
    ],
    "kind": "lab",
@@ -460,8 +504,12 @@
    "on_screen": [],
    "narration": [
     {
-     "anchor": 85.3,
-     "text": "Next, a press turns them into a solid charge."
+     "anchor": 85.7,
+     "text": "Next, a press turns them into a solid charge.",
+     "start": 85.7,
+     "end": 88.37,
+     "cringe_score": -0.796,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -491,7 +539,11 @@
    "narration": [
     {
      "anchor": 90.3,
-     "text": "Then the charge melts and drips onto the vibrating plate, which throws it off as fine powder."
+     "text": "Then the charge melts and drips onto the vibrating plate, which throws it off as fine powder.",
+     "start": 90.3,
+     "end": 95.34,
+     "cringe_score": -1.825,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -522,7 +574,11 @@
    "narration": [
     {
      "anchor": 97.3,
-     "text": "Sieves keep the sizes a printer can spread."
+     "text": "Sieves keep the sizes a printer can spread.",
+     "start": 97.3,
+     "end": 99.68,
+     "cringe_score": -1.59,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -593,7 +649,11 @@
    "narration": [
     {
      "anchor": 102.3,
-     "text": "One build plate holds every kind of test part, and each shape feeds its own measurement."
+     "text": "One build plate holds every kind of test part, and each shape feeds its own measurement.",
+     "start": 102.3,
+     "end": 107.0,
+     "cringe_score": -2.117,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -633,7 +693,11 @@
    "narration": [
     {
      "anchor": 112.3,
-     "text": "Wire EDM cuts the parts free. Bars are pulled until they neck and break, and a microscope shows the structure behind each result."
+     "text": "Wire EDM cuts the parts free. Bars are pulled until they neck and break, and a microscope shows the structure behind each result.",
+     "start": 112.3,
+     "end": 121.19,
+     "cringe_score": -0.377,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -675,7 +739,11 @@
    "narration": [
     {
      "anchor": 124.4,
-     "text": "Now, three simulated years. Over the first few months, the room is built out."
+     "text": "Now, three simulated years. Over the first few months, the room is built out.",
+     "start": 124.4,
+     "end": 128.9,
+     "cringe_score": -1.178,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -698,7 +766,7 @@
    ],
    "kind": "lab",
    "tag": "Simulated",
-   "picture": "Months as a time-lapse: day and night, trays cycling at the openings, robot paths as fading trails, the sample archive filling. 132-140.5 s: the network inset grows (top right) and counts evaluations per node, cheap nodes often and costly ones rarely. 140.5-151 s: one big chart on the right 45 %: the best copper alloy found over time, the automated lab's typical run over its band of 16 runs, then the conventional lab's.",
+   "picture": "Months as a time-lapse: day and night, trays cycling at the openings, robot paths as fading trails, the sample archive filling. 132-139 s: the network inset grows (top right) and counts evaluations per node, cheap nodes often and costly ones rarely. 139-151 s: one big chart on the right 45 %: the best copper alloy found over time, the automated lab's typical run over its band of 16 runs, then the conventional lab's.",
    "camera": "high wide, continuing the orbit, 10 degrees more, with a slight push-in",
    "on_screen": [
     {
@@ -711,7 +779,7 @@
     },
     {
      "t": [
-      140.6,
+      139.0,
       150.8
      ],
      "text": "Best copper alloy found",
@@ -721,11 +789,19 @@
    "narration": [
     {
      "anchor": 132.5,
-     "text": "Cheap steps run thousands of times, and costly ones run only when the model expects them to pay off."
+     "text": "Cheap steps run thousands of times, and costly ones run only when the model expects them to pay off.",
+     "start": 132.5,
+     "end": 138.66,
+     "cringe_score": -2.059,
+     "cringe_lint": 0
     },
     {
-     "anchor": 140.8,
-     "text": "In sixteen simulated runs, both labs reach the aluminum targets at about the same time. For copper, only the automated lab reaches the hardest target every time."
+     "anchor": 139.0,
+     "text": "In sixteen simulated runs, both labs reach the aluminum targets at about the same time. For copper, only the automated lab reaches the hardest target every time.",
+     "start": 139.0,
+     "end": 150.19,
+     "cringe_score": -0.484,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -740,10 +816,10 @@
    "id": "C1",
    "part": "P5",
    "start": 151.0,
-   "end": 161.0,
+   "end": 162.0,
    "frames": [
     4530,
-    4830
+    4860
    ],
    "kind": "lab",
    "tag": "Simulated",
@@ -753,7 +829,7 @@
     {
      "t": [
       151.3,
-      154.4
+      154.8
      ],
      "text": "Alloys tested in 3 years",
      "role": "caption"
@@ -761,39 +837,39 @@
     {
      "t": [
       151.3,
-      154.4
+      154.8
      ],
      "text": "{alloys}",
      "role": "number"
     },
     {
      "t": [
-      154.5,
-      157.6
+      154.9,
+      158.4
      ],
      "text": "Cost per alloy, build-out included",
      "role": "caption"
     },
     {
      "t": [
-      154.5,
-      157.6
+      154.9,
+      158.4
      ],
      "text": "{cost_per_alloy}",
      "role": "number"
     },
     {
      "t": [
-      157.7,
-      160.8
+      158.5,
+      161.8
      ],
      "text": "Days to the hardest copper target",
      "role": "caption"
     },
     {
      "t": [
-      157.7,
-      160.8
+      158.5,
+      161.8
      ],
      "text": "{days_to_target}",
      "role": "number"
@@ -802,7 +878,11 @@
    "narration": [
     {
      "anchor": 151.4,
-     "text": "After three simulated years, the automated lab has tested about eight times as many alloys, and counting what it took to build, each one cost about the same."
+     "text": "After three simulated years, the automated lab has tested about eight times as many alloys, and counting what it took to build, each one cost about the same.",
+     "start": 151.4,
+     "end": 161.05,
+     "cringe_score": -2.094,
+     "cringe_lint": 0
     }
    ],
    "sources": [
@@ -816,11 +896,11 @@
   {
    "id": "C2",
    "part": "P5",
-   "start": 161.0,
-   "end": 165.0,
+   "start": 162.0,
+   "end": 166.0,
    "frames": [
-    4830,
-    4950
+    4860,
+    4980
    ],
    "kind": "lab",
    "tag": "Simulated",
@@ -829,16 +909,16 @@
    "on_screen": [
     {
      "t": [
-      161.2,
-      165.0
+      162.2,
+      166.0
      ],
      "text": "github.com/vertical-cloud-lab/byu-vcl",
      "role": "end"
     },
     {
      "t": [
-      161.2,
-      165.0
+      162.2,
+      166.0
      ],
      "text": "All results simulated",
      "role": "end"
@@ -905,5 +985,17 @@
    "what": "the vertical-lab scene of PR 318 (r21), animatic.py's scene server and shots_program.py",
    "url": "../video-dec18/animatic.py"
   }
+ },
+ "narration": {
+  "file": "narration_v2.wav",
+  "srt": "narration_v2.srt",
+  "voice": "Kokoro v1.0 af_heart, speed 0.96",
+  "sample_rate": 48000,
+  "loudness_lufs": -16.04,
+  "true_peak_dbtp": -1.49,
+  "words": 340,
+  "margin_s": 0.5,
+  "cringe": "cringe-filter 0.2.0: score -c any < 0 and lint -c any clean, every line",
+  "source": "shots_v2.json (narrate_v2.py)"
  }
 }

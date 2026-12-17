@@ -77,7 +77,7 @@ PARTS = [
     dict(id="P2", title="How: ultrasonic atomization and a priced network", start=33.0, end=79.0),
     dict(id="P3", title="The lab doing it", start=79.0, end=124.0),
     dict(id="P4", title="Years of it", start=124.0, end=151.0),
-    dict(id="P5", title="Close", start=151.0, end=165.0),
+    dict(id="P5", title="Close", start=151.0, end=166.0),
 ]
 
 SHOTS = [
@@ -142,18 +142,18 @@ SHOTS = [
                         "pay for next, as well as which alloy.")],
       sources=["network", "twin"]),
     # ------------------------------------------------------------------------------------------------ P3 lab
-    S("L1", "P3", 79.0, 85.0, "lab", "Simulated",
+    S("L1", "P3", 79.0, 85.4, "lab", "Simulated",
       "The doser. Unit 0 (MiR250 + UR10e) arrives with the sample carrier; powder pours from the doser's outlet into "
       "a cup (a particle stream). Network inset (top right): Dose lit.",
       "dolly in toward the doser from the aisle, about 2.5 m to 1.6 m, eye height 1.6 m",
       on_screen=[], inset="dose", stations=["doser", "mir250_ur10e"], unreal=True,
       narration=[(79.4, "In the lab, a mobile robot carries the samples, and first the doser weighs out the powders.")],
       sources=["scene"]),
-    S("L2", "P3", 85.0, 90.0, "lab", "Simulated",
+    S("L2", "P3", 85.4, 90.0, "lab", "Simulated",
       "The press. The ram comes down on the die and the charge comes out as a solid puck. Inset: Charge lit.",
       "slow arc around the press, 15 degrees",
       inset="press", stations=["press"], unreal=True,
-      narration=[(85.3, "Next, a press turns them into a solid charge.")], sources=["scene"]),
+      narration=[(85.7, "Next, a press turns them into a solid charge.")], sources=["scene"]),
     S("L3", "P3", 90.0, 97.0, "closeup", "Simulated",
       "The ultrasonic atomizer in cutaway: the charge melts in the crucible, melt drips onto the sonotrode's plate, "
       "and a spray of droplets flies off and falls as powder. Inset: Atomize (ultrasonic) lit.",
@@ -198,36 +198,36 @@ SHOTS = [
       sources=["twin", "scene"]),
     S("Y2", "P4", 132.0, 151.0, "lab", "Simulated",
       "Months as a time-lapse: day and night, trays cycling at the openings, robot paths as fading trails, the sample "
-      "archive filling. 132-140.5 s: the network inset grows (top right) and counts evaluations per node, cheap "
-      "nodes often and costly ones rarely. 140.5-151 s: one big chart on the right 45 %: the best copper alloy found "
+      "archive filling. 132-139 s: the network inset grows (top right) and counts evaluations per node, cheap "
+      "nodes often and costly ones rarely. 139-151 s: one big chart on the right 45 %: the best copper alloy found "
       "over time, the automated lab's typical run over its band of 16 runs, then the conventional lab's.",
       "high wide, continuing the orbit, 10 degrees more, with a slight push-in",
-      on_screen=[T(132.3, 150.8, "Day {day}", "counter"), T(140.6, 150.8, "Best copper alloy found", "chart_title")],
+      on_screen=[T(132.3, 150.8, "Day {day}", "counter"), T(139.0, 150.8, "Best copper alloy found", "chart_title")],
       inset="counts", unreal=True,
       narration=[(132.5, "Cheap steps run thousands of times, and costly ones run only when the model expects them to "
                          "pay off."),
-                 (140.8, "In sixteen simulated runs, both labs reach the aluminum targets at about the same time. "
+                 (139.0, "In sixteen simulated runs, both labs reach the aluminum targets at about the same time. "
                          "For copper, only the automated lab reaches the hardest target every time.")],
       sources=["twin"]),
     # ------------------------------------------------------------------------------------------------ P5 close
-    S("C1", "P5", 151.0, 161.0, "lab", "Simulated",
+    S("C1", "P5", 151.0, 162.0, "lab", "Simulated",
       "A slow pull-back and rise over the whole lab (a path clear of every column; checked per frame), with three "
       "numbers, one at a time, each pair labeled by lab and seed count.",
       "pull-back and rise from the Shuttles to a high wide, over the open aisle",
-      on_screen=[T(151.3, 154.4, "Alloys tested in 3 years", "caption"), T(151.3, 154.4, "{alloys}", "number"),
-                 T(154.5, 157.6, "Cost per alloy, build-out included", "caption"),
-                 T(154.5, 157.6, "{cost_per_alloy}", "number"),
-                 T(157.7, 160.8, "Days to the hardest copper target", "caption"),
-                 T(157.7, 160.8, "{days_to_target}", "number")],
+      on_screen=[T(151.3, 154.8, "Alloys tested in 3 years", "caption"), T(151.3, 154.8, "{alloys}", "number"),
+                 T(154.9, 158.4, "Cost per alloy, build-out included", "caption"),
+                 T(154.9, 158.4, "{cost_per_alloy}", "number"),
+                 T(158.5, 161.8, "Days to the hardest copper target", "caption"),
+                 T(158.5, 161.8, "{days_to_target}", "number")],
       unreal=True,
       narration=[(151.4, "After three simulated years, the automated lab has tested about eight times as many alloys, "
                          "and counting what it took to build, each one cost about the same.")],
       sources=["twin"]),
-    S("C2", "P5", 161.0, 165.0, "lab", "Simulated",
+    S("C2", "P5", 162.0, 166.0, "lab", "Simulated",
       "End card over the held high wide: the repo link and \"All results simulated\".",
       "the high wide, still drifting (2 % push-in)",
-      on_screen=[T(161.2, 165.0, "github.com/vertical-cloud-lab/byu-vcl", "end"),
-                 T(161.2, 165.0, "All results simulated", "end")],
+      on_screen=[T(162.2, 166.0, "github.com/vertical-cloud-lab/byu-vcl", "end"),
+                 T(162.2, 166.0, "All results simulated", "end")],
       unreal=True, narration=[], sources=[]),
 ]
 
@@ -255,7 +255,7 @@ def main():
             for n in s["narration"]:
                 o = timed.get((s["id"], n["text"]))
                 if o and "start" in o:
-                    n.update(start=o["start"], end=o["end"])
+                    n.update({k: o[k] for k in ("start", "end", "cringe_score", "cringe_lint") if k in o})
     data = dict(title="v2: why, how, the lab doing it, years of it", issue=577, video=dict(VIDEO, duration_s=dur,
                 frames=round(dur * FPS)),
                 frame_rule="frame n shows t = n / 30 s; a shot owns frames [start*30, end*30)",
@@ -268,6 +268,8 @@ def main():
                         "inset_large": {"x": 1152, "y": 96, "w": 744, "h": 420},
                         "tag": {"x": 1700, "y": 28, "w": 192, "h": 44}},
                 parts=PARTS, shots=SHOTS, sources=SOURCES)
+    if old and "narration" in old:       # narrate_v2.py's summary (file, voice, loudness); re-run it after edits
+        data["narration"] = old["narration"]
     out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     write_md(data)
     print(f"{len(SHOTS)} shots, {dur:.1f} s, {sum(len(n['text'].split()) for s in SHOTS for n in s['narration'])} "
