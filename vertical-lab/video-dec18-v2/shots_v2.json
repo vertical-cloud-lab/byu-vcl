@@ -1,0 +1,909 @@
+{
+ "title": "v2: why, how, the lab doing it, years of it",
+ "issue": 577,
+ "video": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "target_s": 165.0,
+  "hard_cap_s": 180.0,
+  "duration_s": 165.0,
+  "frames": 4950
+ },
+ "frame_rule": "frame n shows t = n / 30 s; a shot owns frames [start*30, end*30)",
+ "tags": {
+  "Simulated": "every lab and twin frame",
+  "Real": "real photos and footage",
+  "Render": "renders of reference parts"
+ },
+ "text_rules": {
+  "title_px": 80,
+  "number_px": 120,
+  "caption_px": 44,
+  "label_px": 37,
+  "note": "28 pt at 1080p is about 37 px; titles about 56 px cap height"
+ },
+ "layout": {
+  "chart_right_45": {
+   "x": 1056,
+   "y": 0,
+   "w": 864,
+   "h": 1080
+  },
+  "inset_small": {
+   "x": 1392,
+   "y": 96,
+   "w": 504,
+   "h": 284
+  },
+  "inset_large": {
+   "x": 1152,
+   "y": 96,
+   "w": 744,
+   "h": 420
+  },
+  "tag": {
+   "x": 1700,
+   "y": 28,
+   "w": 192,
+   "h": 44
+  }
+ },
+ "parts": [
+  {
+   "id": "P1",
+   "title": "Why",
+   "start": 0.0,
+   "end": 33.0
+  },
+  {
+   "id": "P2",
+   "title": "How: ultrasonic atomization and a priced network",
+   "start": 33.0,
+   "end": 79.0
+  },
+  {
+   "id": "P3",
+   "title": "The lab doing it",
+   "start": 79.0,
+   "end": 124.0
+  },
+  {
+   "id": "P4",
+   "title": "Years of it",
+   "start": 124.0,
+   "end": 151.0
+  },
+  {
+   "id": "P5",
+   "title": "Close",
+   "start": 151.0,
+   "end": 165.0
+  }
+ ],
+ "shots": [
+  {
+   "id": "W1",
+   "part": "P1",
+   "start": 0.0,
+   "end": 11.0,
+   "frames": [
+    0,
+    330
+   ],
+   "kind": "graphic",
+   "tag": "Real (photo), Render (reference parts)",
+   "picture": "Printed flight hardware. 0-6.5 s: NASA's photo of the printed RS-25 pogo accumulator, a slow push-in (Ken Burns). 6.5-11 s: cross-fade to renders of printed aerospace reference parts (aerospace-am-reference-parts), a slow pan.",
+   "camera": "2D: continuous 6 % push-in on the photo, then a slow lateral pan across the renders; no hold over 6 s",
+   "on_screen": [
+    {
+     "t": [
+      0.4,
+      4.4
+     ],
+     "text": "A vertical lab for alloy discovery",
+     "role": "title"
+    },
+    {
+     "t": [
+      4.6,
+      10.6
+     ],
+     "text": "127 welds  →  4",
+     "role": "number"
+    },
+    {
+     "t": [
+      0.0,
+      6.5
+     ],
+     "text": "NASA (public domain)",
+     "role": "credit"
+    },
+    {
+     "t": [
+      6.5,
+      11.0
+     ],
+     "text": "Reference parts, rendered",
+     "role": "credit"
+    }
+   ],
+   "narration": [
+    {
+     "anchor": 1.0,
+     "text": "Metal printing already pays off in flight hardware."
+    },
+    {
+     "anchor": 4.8,
+     "text": "Printing this rocket engine part removed almost all of its welds."
+    }
+   ],
+   "sources": [
+    "nasa_pogo",
+    "aero_refs"
+   ],
+   "stations": [],
+   "inset": null,
+   "unreal": false,
+   "notes": ""
+  },
+  {
+   "id": "W2",
+   "part": "P1",
+   "start": 11.0,
+   "end": 22.0,
+   "frames": [
+    330,
+    660
+   ],
+   "kind": "graphic",
+   "tag": "none (chart)",
+   "picture": "A periodic table. 11-14 s: the table fades in gray, then the elements found in aluminum alloys (about 30) light up blue. 14-19 s: the ones the US imports 80 % or more of get a red ring. 19-22 s: push in on scandium.",
+   "camera": "2D: slow push-in on the table (4 %), then a 2.5 s ease into Sc",
+   "on_screen": [
+    {
+     "t": [
+      11.3,
+      21.7
+     ],
+     "text": "Elements in aluminum alloys",
+     "role": "caption"
+    },
+    {
+     "t": [
+      14.2,
+      21.7
+     ],
+     "text": "80 % or more imported (US, 2024)",
+     "role": "legend"
+    }
+   ],
+   "narration": [
+    {
+     "anchor": 11.5,
+     "text": "But the aluminum alloys that print well depend on elements the country mostly imports, such as scandium."
+    }
+   ],
+   "sources": [
+    "al_elements",
+    "usgs_mcs"
+   ],
+   "stations": [],
+   "inset": null,
+   "unreal": false,
+   "notes": ""
+  },
+  {
+   "id": "W3",
+   "part": "P1",
+   "start": 22.0,
+   "end": 33.0,
+   "frames": [
+    660,
+    990
+   ],
+   "kind": "graphic",
+   "tag": "none (diagram)",
+   "picture": "The cost of one try, then the size of the space. 22-27.5 s: a gas atomization tower drawn to scale beside a person, a 50 kg melt; one number at a time. 27.5-33 s: a grid of dots zooming out until it becomes a haze, with one number at a time.",
+   "camera": "2D: the tower drawing pans up; the dot field zooms out continuously",
+   "on_screen": [
+    {
+     "t": [
+      22.4,
+      24.9
+     ],
+     "text": "≥ 50 kg per composition",
+     "role": "number"
+    },
+    {
+     "t": [
+      25.0,
+      27.5
+     ],
+     "text": "≈ $25,000 per composition",
+     "role": "number"
+    },
+    {
+     "t": [
+      27.7,
+      30.4
+     ],
+     "text": "10¹⁴ compositions",
+     "role": "number"
+    },
+    {
+     "t": [
+      27.7,
+      30.4
+     ],
+     "text": "16 elements, 0.1 wt % steps",
+     "role": "caption"
+    },
+    {
+     "t": [
+      30.5,
+      32.8
+     ],
+     "text": "10³⁸ with print settings",
+     "role": "number"
+    },
+    {
+     "t": [
+      30.5,
+      32.8
+     ],
+     "text": "20+ process parameters",
+     "role": "caption"
+    }
+   ],
+   "narration": [
+    {
+     "anchor": 22.5,
+     "text": "And each new composition is costly to make the usual way, so few are tried, in a space far too large to test one by one."
+    }
+   ],
+   "sources": [
+    "gas_atom",
+    "space"
+   ],
+   "stations": [],
+   "inset": null,
+   "unreal": false,
+   "notes": ""
+  },
+  {
+   "id": "H1",
+   "part": "P2",
+   "start": 33.0,
+   "end": 48.0,
+   "frames": [
+    990,
+    1440
+   ],
+   "kind": "graphic+footage",
+   "tag": "Real (left, lab footage), none (diagrams)",
+   "picture": "Ultrasonic versus gas, side by side. Left: the lab's own ultrasonic atomizer, the melt jet landing on the vibrating plate and spraying (real footage, 7.5 s, slowed to fill), over a drawn schematic of a crucible dripping onto a plate vibrating at about 40 kHz. Right: a gas atomization tower schematic, a gas jet breaking a falling stream into a plume. Then one comparison at a time under each: batch, then cost per run.",
+   "camera": "2D: the footage plays at 0.6x with a slow push-in; the schematics animate continuously",
+   "on_screen": [
+    {
+     "t": [
+      33.3,
+      47.7
+     ],
+     "text": "Ultrasonic",
+     "role": "header"
+    },
+    {
+     "t": [
+      33.3,
+      47.7
+     ],
+     "text": "Gas",
+     "role": "header"
+    },
+    {
+     "t": [
+      35.0,
+      39.0
+     ],
+     "text": "~40 kHz",
+     "role": "label"
+    },
+    {
+     "t": [
+      39.2,
+      43.4
+     ],
+     "text": "100-1,000 g per run",
+     "role": "number"
+    },
+    {
+     "t": [
+      39.2,
+      43.4
+     ],
+     "text": "≥ 50 kg per run",
+     "role": "number"
+    },
+    {
+     "t": [
+      43.5,
+      47.7
+     ],
+     "text": "$300-1,500 per run",
+     "role": "number"
+    },
+    {
+     "t": [
+      43.5,
+      47.7
+     ],
+     "text": "$8,000-25,000 per run",
+     "role": "number"
+    }
+   ],
+   "narration": [
+    {
+     "anchor": 33.5,
+     "text": "Ultrasonic atomization makes powder in small batches, in house. Melt drips onto a vibrating plate and leaves as fine droplets."
+    },
+    {
+     "anchor": 41.6,
+     "text": "Gas atomization needs a large melt for every composition."
+    }
+   ],
+   "sources": [
+    "lab_footage",
+    "us_vs_gas",
+    "gas_atom"
+   ],
+   "stations": [],
+   "inset": null,
+   "unreal": false,
+   "notes": ""
+  },
+  {
+   "id": "H2",
+   "part": "P2",
+   "start": 48.0,
+   "end": 79.0,
+   "frames": [
+    1440,
+    2370
+   ],
+   "kind": "graphic",
+   "tag": "Simulated (twin's prices, planning estimates)",
+   "picture": "The function network, the hero graphic (network_v2.py). 48-54 s: the eight-stage spine draws left to right (inputs, CALPHAD, atomize, powder QC, print, test structures, measure, qualify). 54-62 s: it opens into the full network, 19 priced nodes, the prices arriving as a cost ladder. 62-70 s: a small model (mean and band) appears on each node, and the uncertainty flows downstream along the edges. 70-79 s: partial evaluation: the $1 Scheil node lights up while the $1k tensile-bar build stays gray; a picker steps through nodes one at a time by expected gain per dollar.",
+   "camera": "2D: one continuous slow zoom (spine close, then the whole network, then a drift toward CALPHAD)",
+   "on_screen": [
+    {
+     "t": [
+      48.2,
+      78.7
+     ],
+     "text": "(node names and prices, 37 px; see network_v2.py)",
+     "role": "network"
+    }
+   ],
+   "narration": [
+    {
+     "anchor": 48.4,
+     "text": "Making and testing an alloy is a network of steps, each with its own price."
+    },
+    {
+     "anchor": 55.0,
+     "text": "Simulations cost almost nothing, but builds and tests can cost a thousand times more."
+    },
+    {
+     "anchor": 62.6,
+     "text": "We give every step its own model, and its uncertainty flows on to the steps after it."
+    },
+    {
+     "anchor": 70.0,
+     "text": "The loop pays for whichever step promises the most gain per dollar. We pick which step to pay for next, as well as which alloy."
+    }
+   ],
+   "sources": [
+    "network",
+    "twin"
+   ],
+   "stations": [],
+   "inset": null,
+   "unreal": false,
+   "notes": ""
+  },
+  {
+   "id": "L1",
+   "part": "P3",
+   "start": 79.0,
+   "end": 85.0,
+   "frames": [
+    2370,
+    2550
+   ],
+   "kind": "lab",
+   "tag": "Simulated",
+   "picture": "The doser. Unit 0 (MiR250 + UR10e) arrives with the sample carrier; powder pours from the doser's outlet into a cup (a particle stream). Network inset (top right): Dose lit.",
+   "camera": "dolly in toward the doser from the aisle, about 2.5 m to 1.6 m, eye height 1.6 m",
+   "on_screen": [],
+   "narration": [
+    {
+     "anchor": 79.4,
+     "text": "In the lab, a mobile robot carries the samples, and first the doser weighs out the powders."
+    }
+   ],
+   "sources": [
+    "scene"
+   ],
+   "stations": [
+    "doser",
+    "mir250_ur10e"
+   ],
+   "inset": "dose",
+   "unreal": true,
+   "notes": ""
+  },
+  {
+   "id": "L2",
+   "part": "P3",
+   "start": 85.0,
+   "end": 90.0,
+   "frames": [
+    2550,
+    2700
+   ],
+   "kind": "lab",
+   "tag": "Simulated",
+   "picture": "The press. The ram comes down on the die and the charge comes out as a solid puck. Inset: Charge lit.",
+   "camera": "slow arc around the press, 15 degrees",
+   "on_screen": [],
+   "narration": [
+    {
+     "anchor": 85.3,
+     "text": "Next, a press turns them into a solid charge."
+    }
+   ],
+   "sources": [
+    "scene"
+   ],
+   "stations": [
+    "press"
+   ],
+   "inset": "press",
+   "unreal": true,
+   "notes": ""
+  },
+  {
+   "id": "L3",
+   "part": "P3",
+   "start": 90.0,
+   "end": 97.0,
+   "frames": [
+    2700,
+    2910
+   ],
+   "kind": "closeup",
+   "tag": "Simulated",
+   "picture": "The ultrasonic atomizer in cutaway: the charge melts in the crucible, melt drips onto the sonotrode's plate, and a spray of droplets flies off and falls as powder. Inset: Atomize (ultrasonic) lit.",
+   "camera": "close orbit of the cutaway, 25 degrees, slight rise",
+   "on_screen": [],
+   "narration": [
+    {
+     "anchor": 90.3,
+     "text": "Then the charge melts and drips onto the vibrating plate, which throws it off as fine powder."
+    }
+   ],
+   "sources": [
+    "scene",
+    "lab_footage"
+   ],
+   "stations": [
+    "atomizer"
+   ],
+   "inset": "atomize_us",
+   "unreal": true,
+   "notes": ""
+  },
+  {
+   "id": "L4",
+   "part": "P3",
+   "start": 97.0,
+   "end": 102.0,
+   "frames": [
+    2910,
+    3060
+   ],
+   "kind": "lab",
+   "tag": "Simulated",
+   "picture": "The sieve stack shaking; powder falls through. Inset: Powder QC lit.",
+   "camera": "push in and down on the sieve stack",
+   "on_screen": [],
+   "narration": [
+    {
+     "anchor": 97.3,
+     "text": "Sieves keep the sizes a printer can spread."
+    }
+   ],
+   "sources": [
+    "scene"
+   ],
+   "stations": [
+    "sieve"
+   ],
+   "inset": "powder_qc",
+   "unreal": true,
+   "notes": ""
+  },
+  {
+   "id": "L5",
+   "part": "P3",
+   "start": 102.0,
+   "end": 112.0,
+   "frames": [
+    3060,
+    3360
+   ],
+   "kind": "closeup",
+   "tag": "Simulated",
+   "picture": "One build plate with every print type: single tracks, thin walls, 5 mm cubes, the ISO 52902 artifact and E8 tensile bars. The laser spot traces a layer (102-107 s), then a label appears by each part type, one at a time, naming the test it feeds (107-112 s). Inset: Print lit, then each test-structure node in turn.",
+   "camera": "orbit 30 degrees around the plate, descending from 55 to 35 degrees elevation",
+   "on_screen": [
+    {
+     "t": [
+      107.0,
+      108.0
+     ],
+     "text": "Single tracks → melt pool",
+     "role": "label"
+    },
+    {
+     "t": [
+      108.0,
+      109.0
+     ],
+     "text": "Thin walls → cracking",
+     "role": "label"
+    },
+    {
+     "t": [
+      109.0,
+      110.0
+     ],
+     "text": "Cubes → density",
+     "role": "label"
+    },
+    {
+     "t": [
+      110.0,
+      111.0
+     ],
+     "text": "Artifact → geometry",
+     "role": "label"
+    },
+    {
+     "t": [
+      111.0,
+      111.9
+     ],
+     "text": "E8 bars → tensile",
+     "role": "label"
+    }
+   ],
+   "narration": [
+    {
+     "anchor": 102.3,
+     "text": "One build plate holds every kind of test part, and each shape feeds its own measurement."
+    }
+   ],
+   "sources": [
+    "scene",
+    "network"
+   ],
+   "stations": [
+    "lpbf"
+   ],
+   "inset": "print",
+   "unreal": true,
+   "notes": ""
+  },
+  {
+   "id": "L6",
+   "part": "P3",
+   "start": 112.0,
+   "end": 124.0,
+   "frames": [
+    3360,
+    3720
+   ],
+   "kind": "closeup",
+   "tag": "Simulated (112-120.5 s), Real (SEM, 120.5-124 s)",
+   "picture": "112-115.5 s: wire EDM cuts the parts free of the plate (the wire runs along the plate's base). 115.5-120.5 s: an E8 bar in the tensile grips necks and breaks. 120.5-124 s: a real SEM image of the lab's own ultrasonically atomized Al 4047 powder, a slow push-in. A mobile robot crosses behind in the first beat. Inset: EDM, then Tensile, then Microstructure lit.",
+   "camera": "three continuous moves: a slide along the wire, a slow push-in on the bar, a push-in on the SEM image",
+   "on_screen": [
+    {
+     "t": [
+      120.6,
+      123.8
+     ],
+     "text": "Real SEM: the lab's own powder",
+     "role": "credit"
+    }
+   ],
+   "narration": [
+    {
+     "anchor": 112.3,
+     "text": "Wire EDM cuts the parts free. Bars are pulled until they neck and break, and a microscope shows the structure behind each result."
+    }
+   ],
+   "sources": [
+    "scene",
+    "lab_sem"
+   ],
+   "stations": [
+    "edm",
+    "tensile",
+    "sem"
+   ],
+   "inset": "edm>tensile>microstructure",
+   "unreal": true,
+   "notes": ""
+  },
+  {
+   "id": "Y1",
+   "part": "P4",
+   "start": 124.0,
+   "end": 132.0,
+   "frames": [
+    3720,
+    3960
+   ],
+   "kind": "lab",
+   "tag": "Simulated",
+   "picture": "The room is built out: day 0 shows the empty room; the Shuttles, then the stations, then the robots appear group by group as a day counter runs to day 100 (the replay seed's room is ready on day 84).",
+   "camera": "high wide, a slow 12-degree orbit",
+   "on_screen": [
+    {
+     "t": [
+      124.3,
+      131.8
+     ],
+     "text": "Day {day}",
+     "role": "counter"
+    }
+   ],
+   "narration": [
+    {
+     "anchor": 124.4,
+     "text": "Now, three simulated years. Over the first few months, the room is built out."
+    }
+   ],
+   "sources": [
+    "twin",
+    "scene"
+   ],
+   "stations": [],
+   "inset": null,
+   "unreal": true,
+   "notes": ""
+  },
+  {
+   "id": "Y2",
+   "part": "P4",
+   "start": 132.0,
+   "end": 151.0,
+   "frames": [
+    3960,
+    4530
+   ],
+   "kind": "lab",
+   "tag": "Simulated",
+   "picture": "Months as a time-lapse: day and night, trays cycling at the openings, robot paths as fading trails, the sample archive filling. 132-140.5 s: the network inset grows (top right) and counts evaluations per node, cheap nodes often and costly ones rarely. 140.5-151 s: one big chart on the right 45 %: the best copper alloy found over time, the automated lab's typical run over its band of 16 runs, then the conventional lab's.",
+   "camera": "high wide, continuing the orbit, 10 degrees more, with a slight push-in",
+   "on_screen": [
+    {
+     "t": [
+      132.3,
+      150.8
+     ],
+     "text": "Day {day}",
+     "role": "counter"
+    },
+    {
+     "t": [
+      140.6,
+      150.8
+     ],
+     "text": "Best copper alloy found",
+     "role": "chart_title"
+    }
+   ],
+   "narration": [
+    {
+     "anchor": 132.5,
+     "text": "Cheap steps run thousands of times, and costly ones run only when the model expects them to pay off."
+    },
+    {
+     "anchor": 140.8,
+     "text": "In sixteen simulated runs, both labs reach the aluminum targets at about the same time. For copper, only the automated lab reaches the hardest target every time."
+    }
+   ],
+   "sources": [
+    "twin"
+   ],
+   "stations": [],
+   "inset": "counts",
+   "unreal": true,
+   "notes": ""
+  },
+  {
+   "id": "C1",
+   "part": "P5",
+   "start": 151.0,
+   "end": 161.0,
+   "frames": [
+    4530,
+    4830
+   ],
+   "kind": "lab",
+   "tag": "Simulated",
+   "picture": "A slow pull-back and rise over the whole lab (a path clear of every column; checked per frame), with three numbers, one at a time, each pair labeled by lab and seed count.",
+   "camera": "pull-back and rise from the Shuttles to a high wide, over the open aisle",
+   "on_screen": [
+    {
+     "t": [
+      151.3,
+      154.4
+     ],
+     "text": "Alloys tested in 3 years",
+     "role": "caption"
+    },
+    {
+     "t": [
+      151.3,
+      154.4
+     ],
+     "text": "{alloys}",
+     "role": "number"
+    },
+    {
+     "t": [
+      154.5,
+      157.6
+     ],
+     "text": "Cost per alloy, build-out included",
+     "role": "caption"
+    },
+    {
+     "t": [
+      154.5,
+      157.6
+     ],
+     "text": "{cost_per_alloy}",
+     "role": "number"
+    },
+    {
+     "t": [
+      157.7,
+      160.8
+     ],
+     "text": "Days to the hardest copper target",
+     "role": "caption"
+    },
+    {
+     "t": [
+      157.7,
+      160.8
+     ],
+     "text": "{days_to_target}",
+     "role": "number"
+    }
+   ],
+   "narration": [
+    {
+     "anchor": 151.4,
+     "text": "After three simulated years, the automated lab has tested about eight times as many alloys, and counting what it took to build, each one cost about the same."
+    }
+   ],
+   "sources": [
+    "twin"
+   ],
+   "stations": [],
+   "inset": null,
+   "unreal": true,
+   "notes": ""
+  },
+  {
+   "id": "C2",
+   "part": "P5",
+   "start": 161.0,
+   "end": 165.0,
+   "frames": [
+    4830,
+    4950
+   ],
+   "kind": "lab",
+   "tag": "Simulated",
+   "picture": "End card over the held high wide: the repo link and \"All results simulated\".",
+   "camera": "the high wide, still drifting (2 % push-in)",
+   "on_screen": [
+    {
+     "t": [
+      161.2,
+      165.0
+     ],
+     "text": "github.com/vertical-cloud-lab/byu-vcl",
+     "role": "end"
+    },
+    {
+     "t": [
+      161.2,
+      165.0
+     ],
+     "text": "All results simulated",
+     "role": "end"
+    }
+   ],
+   "narration": [],
+   "sources": [],
+   "stations": [],
+   "inset": null,
+   "unreal": true,
+   "notes": ""
+  }
+ ],
+ "sources": {
+  "nasa_pogo": {
+   "what": "NASA: the RS-25 pogo accumulator assembly, printed; 127 welds in the old design, 4 in the printed one",
+   "url": "(filled from the research notes, see storyboard_v2.md)"
+  },
+  "aero_refs": {
+   "what": "vertical-cloud-lab/aerospace-am-reference-parts: renders of printed aerospace reference parts",
+   "url": "https://github.com/vertical-cloud-lab/aerospace-am-reference-parts"
+  },
+  "usgs_mcs": {
+   "what": "USGS Mineral Commodity Summaries 2025, net import reliance (2024)",
+   "url": "https://pubs.usgs.gov/publication/mcs2025"
+  },
+  "al_elements": {
+   "what": "elements in registered aluminum alloys (wrought and cast designations, plus the printable Al-Sc-Zr, Al-Ce and Al-Fe-Ni families)",
+   "url": "see network_v2.py AL_ELEMENTS"
+  },
+  "gas_atom": {
+   "what": "gas atomization: at least 50 kg of melt and about $25k per composition (Sterling's talks)",
+   "url": "(talk slides, MS&T 2026 and MRS Fall 2026)"
+  },
+  "space": {
+   "what": "composition space: 16 elements on a 0.1 wt % grid, about 1e14 compositions; about 1e38 with 20+ print parameters (Sterling's talks)",
+   "url": "(talk slides)"
+  },
+  "us_vs_gas": {
+   "what": "ultrasonic versus gas atomization: batch and cost per run (Sterling's talks); vibration frequency",
+   "url": "(talk slides; see storyboard_v2.md for the published numbers)"
+  },
+  "lab_footage": {
+   "what": "the lab's own ultrasonic atomizer, 630 bronze run k7m2q9, 2026-10-27 (DAL #219): the melt jet landing on the plate and atomizing",
+   "url": "https://youtu.be/2brsz-90seg (vertical-lab/out/footage/nab_pour1.mp4)"
+  },
+  "lab_sem": {
+   "what": "the lab's own Al 4047 powder, ultrasonically atomized (run c3k0n5, 2026-10-22, DAL #159), SEM at 5 kV (DAL #157)",
+   "url": "vertical-lab/out/footage/sem_c3k0n5_1.png"
+  },
+  "lab_jars": {
+   "what": "the lab's own sieved 630 bronze powder, three size cuts (DAL #219)",
+   "url": "vertical-lab/out/footage/nab_k7m2q9_sieved_three_jars.jpg"
+  },
+  "network": {
+   "what": "the function network and its step prices: DAL benchmarks/partial_kgfn and the twin's own step costs (PR 427); planning estimates",
+   "url": "network_v2.py"
+  },
+  "twin": {
+   "what": "twin round 6c, experiment arms (tier 1b, five-year runs read to day 1095), 16 seeds per lab, replay seed 11; claude/twin-round6 (PR 427) at a9e1c1a",
+   "url": "../video-dec18/twin_track.json"
+  },
+  "scene": {
+   "what": "the vertical-lab scene of PR 318 (r21), animatic.py's scene server and shots_program.py",
+   "url": "../video-dec18/animatic.py"
+  }
+ }
+}
