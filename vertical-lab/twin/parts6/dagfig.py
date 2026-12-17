@@ -30,6 +30,11 @@ PANEL = {"composition": "#f3f9f3", "powder": "#f2f8fe", "print": "#fff8ee", "hea
 INPUT_LABEL = {"composition": "Alloy composition\n({})", "powder": "Atomizer superheat\n({})",
                "print": "FT-1 laser\n({})", "heat": "Heat treatment\n({})"}
 GATE_AT = {"print": "G1", "accept": "G3", "qual": "G4"}
+GATE_AT_T3 = {"print": "D1", "accept": "D3", "qual": "G1-G5"}
+
+
+def _t3(part):
+    return (part.extra or {}).get("qual_rows")
 
 
 def _in_out(n, nodes):
@@ -68,9 +73,9 @@ def draw(part: N.Part, ax=None, title=True):
     pos, xs = layout(nodes)
     own = ax is None
     if own:
-        fig, ax = plt.subplots(figsize=(17.5, 9.4))
+        fig, ax = plt.subplots(figsize=(17.5, 10.4 if _t3(part) else 9.4))
     ax.set_xlim(0, 15.4)
-    ax.set_ylim(-3.1, 7.9)
+    ax.set_ylim(-4.3 if (_t3(part) and own) else -3.1, 7.9)
     ax.axis("off")
     bw, bh = 1.75, 1.15
     # stage panels
@@ -118,16 +123,20 @@ def draw(part: N.Part, ax=None, title=True):
                 zorder=3)
         usd = n.usd
         tag = f"${usd:,.0f}" if usd < 10_000 else f"${usd / 1000:,.0f}k"
+        if n.key == "qual" and _t3(part):
+            q = _t3(part)
+            tag = f"${sum(r['clo'] for r in q) / 1e3:,.0f}k-{sum(r['chi'] for r in q) / 1e3:,.0f}k"
         ax.text(x, y + bh / 2 + 0.17, tag, ha="center", va="center", fontsize=8, color=c, fontweight="bold",
                 bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=c, lw=1.0), zorder=3)
-        g = GATE_AT.get(n.key)
+        g = (GATE_AT_T3 if _t3(part) else GATE_AT).get(n.key)
         if g:
             ax.text(x + bw / 2 + 0.02, y + bh / 2 + 0.02, g, ha="center", va="center", fontsize=8, color="white",
                     fontweight="bold", bbox=dict(boxstyle="round,pad=0.2", fc="#37474f", ec="none"), zorder=4)
     # G2 sits on the properties stage as a whole
     props = [pos[n.key] for n in nodes if n.stage == "properties"]
     if props:
-        ax.text(xs["properties"] + 1.08, max(p[1] for p in props) + 1.25, "G2", ha="center", va="center",
+        ax.text(xs["properties"] + 1.08, max(p[1] for p in props) + 1.25, "D2" if _t3(part) else "G2",
+                ha="center", va="center",
                 fontsize=8, color="white", fontweight="bold",
                 bbox=dict(boxstyle="round,pad=0.2", fc="#37474f", ec="none"), zorder=4)
     # design inputs from below
@@ -145,8 +154,13 @@ def draw(part: N.Part, ax=None, title=True):
     xq, yq = pos["qual"]
     ax.annotate("", xy=(xq + 0.0, yq - bh / 2 - 0.62), xytext=(xq, yq - bh / 2 - 0.05),
                 arrowprops=dict(arrowstyle="-|>", color=COLOR["properties"], lw=1.6))
-    vtxt = (f"Part value (objective)\n{part.volume_per_yr:,.0f}/yr x ${part.price_usd:,.0f}\n"
-            f"x P(qualified)  [thread 1]")
+    vm = (part.extra or {}).get("value_month_usd")
+    if vm:
+        vtxt = (f"Objective: qualified sooner\nworth ${vm / 1e3:,.0f}k a month\n[thread 1, "
+                f"{part.volume_per_yr:,.0f}/yr at ${part.price_usd:,.0f}]")
+    else:
+        vtxt = (f"Part value (objective)\n{part.volume_per_yr:,.0f}/yr x ${part.price_usd:,.0f}\n"
+                f"x P(qualified)  [thread 1]")
     ax.text(xq, yq - bh / 2 - 1.15, vtxt, ha="center", va="center", fontsize=8.2, color=COLOR["properties"],
             fontweight="bold", bbox=dict(boxstyle="round,pad=0.3", fc="#fde4ee", ec=COLOR["properties"], lw=1.2))
     if title:
@@ -158,6 +172,25 @@ def draw(part: N.Part, ax=None, title=True):
 
 
 def gate_legend(ax, part):
+    q = _t3(part)
+    if q:
+        e = part.extra
+        days = lambda g: (min(r["dlo"] for r in q if r["gate"] == g), max(r["dhi"] for r in q if r["gate"] == g))
+        part_tests = e.get("qual_tests_t3", "")
+        rows = [("D1", "Print window", "FT-1 coupons at density >= %.1f %%, no cracks" % part.density_min),
+                ("D2", "Coupon screen", ", ".join(part.needs) + ": mean - 1 sd of three bars >= minimum"),
+                ("D3", "First article (FT-1)", part.accept_tests),
+                ("G1", "Feedstock accepted", f"{e.get('q_lots')} powder lot(s) made on the atomizer, then lot "
+                                             "acceptance (chemistry, O/N/H, PSD, flow)"),
+                ("G2", "Process locked", "machine qualification, parameter lock or QMP builds, heat treatment"),
+                ("G3", "Design values", f"{e.get('dv_specimens')} specimens a property: mean - 1 sd >= minimum"),
+                ("G4", "Part qualified", (part_tests[:150] + "...") if len(part_tests) > 150 else part_tests),
+                ("G5", "Approved", "data package and sign-off for flight or service")]
+        txt = "\n".join(f"{g}  {t}: {r}" for g, t, r in rows)
+        src = (f"Qualification: thread 3's test matrix ({len(q)} rows; DAL qualification/test_matrix.csv); value: "
+               "thread 1 (DAL market/part_volumes.csv). Commits in out/parts6/sources/sources.json.")
+        ax.text(0.2, -1.75, txt + "\n" + src, fontsize=7.3, color="#37474f", va="top", ha="left")
+        return
     rows = [("G1", "Print window", "FT-1 coupons at density >= %.1f %%, no cracks" % part.density_min),
             ("G2", "Coupon allowables", ", ".join(part.needs) + ": mean - 1 sd >= minimum"),
             ("G3", "First article", part.accept_tests),
@@ -168,6 +201,9 @@ def gate_legend(ax, part):
 
 
 def main(argv=None):
+    from twin.parts6 import sources as SRC
+    used = SRC.apply()
+    print("sources:", {k: v.get("source") for k, v in used.items()})
     OUT.mkdir(parents=True, exist_ok=True)
     for pid, part in N.PARTS.items():
         fig = draw(part)
@@ -181,7 +217,8 @@ def main(argv=None):
         draw(part, ax=ax, title=False)
         ax.set_title(f"{pid}: {part.name.split(' (')[0]} ({part.material.split(' (')[0]})", fontsize=13,
                      fontweight="bold")
-    fig.suptitle("Six anchor parts, one function network each: composition to qualification (gates G1-G4)",
+    fig.suptitle("Six anchor parts, one function network each: composition to qualification "
+                 + ("(D1-D3 discovery, G1-G5 thread 3's qualification gates)" if _t3(part) else "(gates G1-G4)"),
                  fontsize=16, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(OUT / "dag_all.png", dpi=80)

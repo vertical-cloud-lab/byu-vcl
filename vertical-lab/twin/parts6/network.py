@@ -266,6 +266,13 @@ def build(part: Part) -> list[Node]:
     nodes.append(Node("accept", "First article\n(" + part.bed + ")", "part", ("print", "tensile"), (),
                       ("accept_margin",), (("ft1", 10.0), ("edm", 1.0), ("ct", 2.0), ("accept_rig", 4.0)),
                       part.accept_usd, part.accept_tests))
+    q = (part.extra or {}).get("qual_rows")
+    if q:                                    # thread 3's program: every row of its test matrix, gates G1-G5
+        lo, hi = sum(r["clo"] for r in q), sum(r["chi"] for r in q)
+        nodes.append(Node("qual", "Qualification\nG1-G5 (thread 3)", "part",
+                          ("accept",) + tuple(p for p in props if p != "tensile"), (), ("qual_margin",),
+                          (("qual_ext", 8.0),), (lo * hi) ** 0.5, part.extra.get("qual_tests_t3", part.qual_tests)))
+        return nodes
     nodes.append(Node("qual", "Qualification\ntests", "part", ("accept",) + tuple(p for p in props if p != "tensile"),
                       (), ("qual_margin",), (("qual_ext", 8.0),), part.qual_usd, part.qual_tests))
     return nodes

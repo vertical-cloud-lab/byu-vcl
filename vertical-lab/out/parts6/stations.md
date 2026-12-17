@@ -15,3 +15,16 @@ Vertical lab stations from PR 318 (`claude/issue-303-20261103-1736` at `fe6dc11d
 | `thermal` | `instron_floor` (3119-608 chamber: hot tensile) | none | `tensile_hot`, `lfa` | conductivity: no station in PR 318 |
 | `accept` | `vlm2` (tray I: FT-1 piece); `wire_edm` (off the plate); `vlm` (tray F: heat) | FT-1; Utah Nanofab's Xradia CT | `ft1`, `edm`, `furnace`, `hip`, `ct`, `accept_rig` | CT and the acceptance rig: no station in PR 318 |
 | `qual` | `packaging` (pack and ship to the test house) | none (outside test houses) | `qual_ext` | qualification tests: outside |
+
+## Thread 3's qualification rows: who runs them
+
+From DAL `qualification/test_matrix.csv` (thread 3; the commit read is in `sources/sources.json`), column `byu_or_outside`. PR 318's vertical lab has no station for the part-level rigs (proof and burst, vibration, thermal vacuum, the RF range, hot fire, engine tests), so the twin books none of these rows on a station: each runs as its own days and dollars after the FT-1 first article, except G1's powder lots, which the twin's atomizer makes.
+
+| Part | rows | BYU | BYU + outside | outside | rows BYU runs alone |
+|---|---|---|---|---|---|
+| P1-injector | 26 | 2 | 8 | 16 | P1-M11 Density, porosity and microstructure; P1-T04 Pre-production article cut-up |
+| P2-tank | 23 | 1 | 7 | 15 | P2-M07 Density and microstructure |
+| P3-fuelnozzle | 23 | 0 | 6 | 17 | - |
+| P4-pylonbracket | 17 | 0 | 8 | 9 | - |
+| P5-kickbracket | 13 | 0 | 7 | 6 | - |
+| P6-horn | 17 | 7 | 4 | 6 | P6-P01 FT-1 machine qualification; P6-P02 Parameter lock for thin features; P6-P03 Stress relief; P6-M03 Density, porosity and microstructure; P6-M04 Chemistry; P6-T01 Build protoflight and spare horns; P6-T03 Surface roughness of the bore and corrugations |

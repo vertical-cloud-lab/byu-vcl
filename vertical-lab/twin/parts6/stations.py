@@ -100,6 +100,21 @@ def table() -> str:
     for k, (vl, dal, roles, gap) in MAP.items():
         v = "; ".join(f"`{s}` ({w})" for s, w in vl) or "none"
         L.append(f"| `{k}` | {v} | {dal} | {', '.join(f'`{r}`' for r in roles)} | {gap or '-'} |")
+    parts = [p for p in N.PARTS.values() if (p.extra or {}).get("qual_rows")]
+    if parts:
+        L += ["\n## Thread 3's qualification rows: who runs them\n",
+              "From DAL `qualification/test_matrix.csv` (thread 3; the commit read is in `sources/sources.json`), "
+              "column `byu_or_outside`. PR 318's vertical lab has no station for the part-level rigs (proof and "
+              "burst, vibration, thermal vacuum, the RF range, hot fire, engine tests), so the twin books none of "
+              "these rows on a station: each runs as its own days and dollars after the FT-1 first article, except "
+              "G1's powder lots, which the twin's atomizer makes.\n",
+              "| Part | rows | BYU | BYU + outside | outside | rows BYU runs alone |", "|---|---|---|---|---|---|"]
+        for p in parts:
+            q = p.extra["qual_rows"]
+            n = {w: sum(1 for r in q if r["where"] == w) for w in ("BYU", "BYU+outside", "outside")}
+            byu = "; ".join(f"{r['id']} {r['test'].split('(')[0].split(':')[0].strip()[:48]}" for r in q
+                            if r["where"] == "BYU") or "-"
+            L.append(f"| {p.id} | {len(q)} | {n['BYU']} | {n['BYU+outside']} | {n['outside']} | {byu} |")
     return "\n".join(L) + "\n"
 
 
@@ -180,6 +195,8 @@ def side_by_side(part, path):
 
 
 def main(argv=None):
+    from twin.parts6 import sources as SRC
+    SRC.apply()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "stations.md").write_text(table())
     for pid in (argv or list(N.PARTS)):
