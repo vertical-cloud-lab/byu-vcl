@@ -698,7 +698,12 @@ def publish(z: Zenodo, repo: str, cfg: dict, prev: dict | None, payload: bytes, 
         if f["filename"] not in keep:
             z.call("DELETE", f"/deposit/depositions/{draft['id']}/files/{f['id']}")
     bucket = draft["links"]["bucket"]
-    z.call("PUT", f"{bucket}/{fname}", data=old + payload)
+    # Upload from a file: production and sandbox return 500 for in-memory bodies over ~1-2 MB (12-17), files are fine.
+    body = (new_zip.parent if new_zip else pathlib.Path(tempfile.gettempdir())) / f"upload-{fname}"
+    body.write_bytes(old + payload)
+    with open(body, "rb") as fh:
+        z.call("PUT", f"{bucket}/{fname}", data=fh)
+    body.unlink()
     if merged:
         with open(merged, "rb") as fh:
             z.call("PUT", f"{bucket}/{zname}", data=fh)
