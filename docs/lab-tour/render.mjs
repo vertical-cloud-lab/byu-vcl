@@ -8,7 +8,7 @@
 //                             recon_tour.mp4 and recon_tour.gif, from recon/cloud.ply and recon/path.json (recon/README.md)
 //   node render.mjs electrical  the electrical layer from electrical/inventory.json: electrical/overview.png,
 //                             electrical/plan.png, electrical/tour.mp4 and electrical/tour.gif (electrical/README.md).
-//                             Env EL_FPS (24), EL_SKIP_STILLS=1, EL_SKIP_TOUR=1
+//                             Env EL_FPS (24), EL_SKIP_STILLS=1, EL_SKIP_TOUR=1, EL_GIF_ONLY=1 (tour.gif from the frames)
 // Env: CHROME (default /usr/bin/google-chrome), FFMPEG (default ffmpeg), FPS (30), WORKERS (3),
 //      CAPTURE_FPS (20, for capture.mp4; capture.gif is always 6 fps).
 //      populate: POP_FPS (30, populate.mp4), POP_GIF_FPS (8, populate.gif), POP_GIF_ONLY=1 (only the GIF), POP_SKIP_GIF=1,
@@ -186,12 +186,28 @@ if (want.includes('electrical')) { // opt-in: the electrical layer (electrical/i
   if (!process.env.EL_SKIP_TOUR) {
     const EFPS = Number(process.env.EL_FPS || 24);
     const dir = path.join(ROOT, 'frames', 'electrical');
-    const t0 = await frames('tour&ao=0', undefined, EFPS, dir, EL, 'jpg');
-    const input = ['-y', '-loglevel', 'error', '-framerate', String(EFPS), '-i', path.join(dir, 'f%05d.jpg')];
-    execFileSync(FFMPEG, [...input, '-c:v', 'libx264', '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(ED, 'tour.mp4')]);
-    // GIF: 5 fps, 640 px wide, 96 colors, for the PR thread (about 9 MB, like the other GIFs here); the MP4 is the full one
-    execFileSync(FFMPEG, [...input, '-vf', 'fps=5,scale=640:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];'
-      + '[b][p]paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(ED, 'tour.gif')]);
+    const t0 = Date.now();
+    if (!process.env.EL_GIF_ONLY) {   // EL_GIF_ONLY=1: only rebuild tour.gif from the frames already in frames/electrical
+      await frames('tour&ao=0', undefined, EFPS, dir, EL, 'jpg');
+      execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-framerate', String(EFPS), '-i', path.join(dir, 'f%05d.jpg'), '-c:v', 'libx264',
+        '-preset', 'slow', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(ED, 'tour.mp4')]);
+    }
+    // GIF for the PR thread. Not the fly-through itself: its camera never stops moving, so every pixel of every frame changes
+    // and a GIF of it runs past 20 MB. Instead a slideshow of its stops, 960 px wide: the opening view, the middle of each
+    // stop's hold for 2.5 s, the closing view. The times follow the timeline in scene/electrical.js.
+    const D = JSON.parse(fs.readFileSync(path.join(ED, 'inventory.json'), 'utf8'));
+    const TT = D.views.tourTiming || { intro: 3, move: 2.2, hold: 3.6, outMove: 2.4, outHold: 2 };
+    const picks = [[TT.intro / 2, 2]];
+    let tt = TT.intro;
+    for (const st of D.stops) { tt += TT.move; const h = st.hold || TT.hold; picks.push([tt + h / 2, 2.5]); tt += h; }
+    picks.push([tt + TT.outMove + TT.outHold / 2, 2.5]);
+    const nf = fs.readdirSync(dir).filter((f) => /^f\d{5}\.jpg$/.test(f)).length;
+    const file = (t) => path.join(dir, `f${String(Math.min(nf - 1, Math.round(t * EFPS))).padStart(5, '0')}.jpg`);
+    const list = path.join(dir, 'gif.txt');
+    fs.writeFileSync(list, picks.map(([t, d]) => `file '${file(t)}'\nduration ${d}\n`).join('') + `file '${file(picks.at(-1)[0])}'\n`);
+    execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-fps_mode', 'vfr', '-vf',
+      'scale=960:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=192[p];[b][p]paletteuse=dither=sierra2_4a',
+      '-loop', '0', path.join(ED, 'tour.gif')]);
     console.log(`electrical/tour.mp4, electrical/tour.gif (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   }
 }

@@ -1,6 +1,6 @@
 # CB154's electrical setup, from seven shorts
 
-![Fly-through of the electrical layer, with the real frame inset at each stop](tour.gif)
+![The fly-through's 15 stops, each with the real frame inset; tour.mp4 has the fly-through itself](tour.gif)
 
 On 16 December 2026 Sterling filmed the room's electrical setup in seven unlisted YouTube shorts on the BYU VCL
 channel, talking through what is what. This folder turns them into an inventory of every panel, disconnect,
@@ -60,7 +60,7 @@ feed the sink's 30 A twist-lock. Neither can be settled from these videos.
 | [`inventory.csv`](inventory.csv), [`inventory.json`](inventory.json) ← [`inventory.py`](inventory.py) | **The inventory: 98 rows**, one per item or run, in the style of [`../populate/inventory.csv`](../populate/inventory.csv). Columns below |
 | [`overview.png`](overview.png) | Three-quarter view of the room with the electrical layer, colored by circuit, the key items called out |
 | [`plan.png`](plan.png) | The same from above |
-| [`tour.mp4`](tour.mp4), [`tour.gif`](tour.gif) | Fly-through (102 s, 1920 × 1080, 12 fps; GIF 640 px at 5 fps): 15 stops, at each disconnect, the transformer and the receptacles, each with the real frame inset and a caption |
+| [`tour.mp4`](tour.mp4), [`tour.gif`](tour.gif) | Fly-through (102 s, 1920 × 1080, 12 fps): 15 stops, at each disconnect, the transformer and the receptacles, each with the real frame inset and a caption. The GIF is a slideshow of its stops (960 px, 2.5 s each), since a GIF of the moving camera runs past 20 MB |
 | [`compare.jpg`](compare.jpg) ← [`compare.py`](compare.py) | Frames beside the model rendered from the same solved pose: two frames of the shorts, and two of the 30 November walk as a check |
 | [`corner.jpg`](corner.jpg) ← [`corner.py`](corner.py) | The enclosure's corner with the page-top wall in three posed frames (two of the walk, one short), with the model's face and x = 5.48 m projected onto each: see [Camera poses](#camera-poses) |
 | [`evidence/`](evidence/README.md) ← [`evidence.py`](evidence.py) | 32 frames (720 × 1280) and 6 full-resolution label crops that back the key rows, after a privacy check |
