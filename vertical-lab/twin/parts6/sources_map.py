@@ -11,7 +11,8 @@ Thread 3, DAL ``qualification/test_matrix.csv`` (issue 572): every row of a part
 qualification program (engine ``_qual_program``): gate, days low and high, dollars low and high, BYU or outside,
 and ``depends_on``. Two numbers come out of the rows: how many powder lots G1 accepts (its ``powder lot`` row's
 count; the twin makes them on its atomizer) and how many specimens the design values rest on (the first G3 row
-whose test is tensile).
+whose test is tensile). The first article on FT-1 (the twin's own check before qualification) takes the first
+inspection and the first functional test of the matrix's part-level sequence, at their low days and dollars.
 """
 from __future__ import annotations
 
@@ -61,6 +62,16 @@ def apply_gates(parts, rows):
         n_lots = int(round(lots[0]["spec"])) if lots and lots[0]["spec"] else 1
         dv = [x for x in prog if x["gate"] == "G3" and "tensile" in x["test"].lower() and x["spec"]]
         part_tests = sorted([x for x in prog if x["gate"] == "G4" and x["seq"]], key=lambda x: _f(x["seq"], 99))
+        # the FT-1 first article runs thread 3's first part-level inspection and its first functional test, at their
+        # low case: one piece, the twin's own pre-qualification check
+        insp = [x for x in part_tests if x["kind"].startswith("inspect")][:1]
+        func = [x for x in part_tests if x["kind"] == "test"][:1]
+        fa = insp + func or part_tests[:2]
+        if fa:
+            p.accept_usd = float(sum(x["clo"] for x in fa))
+            p.accept_days = float(sum(x["dlo"] for x in fa))
+            p.accept_tests = "; ".join(x["test"].split("(")[0].split(",")[0].strip() for x in fa) + \
+                " (thread 3's first inspection and first test, low case)"
         p.extra.update(qual_rows=prog, q_lots=max(1, min(n_lots, 5)),
                        dv_specimens=int(dv[0]["spec"]) if dv else 12,
                        qual_tests_t3="; ".join(x["test"].split("(")[0].split(",")[0].strip() for x in part_tests))
