@@ -1,0 +1,80 @@
+# Archive one ORC campaign's data on Zenodo through the lab's reusable workflow (vertical-cloud-lab/.github
+# zenodo-dataset.yml). mode: draft leaves an unpublished draft. mode: publish (Sterling's rule, 2026-12-12)
+# publishes with no click, but only if the redaction gate passes (REVIEW.json per byu-vcl
+# transcripts-archive/REVIEW.md, the transcript patterns and gitleaks); otherwise the draft stays.
+#
+# Two sources for the data:
+# - Committed in this repo (campaigns up to ~50 MB): give `ref` and `path`. `path` holds MANIFEST.csv,
+#   REVIEW.json, an optional .zenodo.json and BUNDLES, one "<name>.tar <folder>" line per bundle. The pack
+#   job builds each tar with scripts/orc_bundle.sh, which is byte-reproducible, so the session that reviewed
+#   the data lists each tar's sha256 in MANIFEST.csv (and ties REVIEW.json to that MANIFEST) beforehand.
+# - An Actions artifact (`run_id` + `artifact`), as in CNT's orc-data.yml. claude-orc artifacts are
+#   age-encrypted to ORC_DATA_AGE_RECIPIENT; the reusable workflow decrypts them in the orc-data environment.
+# Never pass byu-rc.
+name: Archive ORC data
+
+on:
+  workflow_dispatch:
+    inputs:
+      title: {description: "Campaign record title (keep it stable)", required: true}
+      ref: {description: "Repo data: commit or branch that holds it", default: ""}
+      path: {description: "Repo data: folder with MANIFEST.csv, REVIEW.json and BUNDLES", default: ""}
+      run_id: {description: "Artifact data: run that uploaded it", default: ""}
+      artifact: {description: "Artifact data: artifact name", default: ""}
+      mode: {description: "draft, publish (after the redaction gate), or community", default: draft}
+      zenodo: {description: "false: Hugging Face only (sets over 50 GB)", type: boolean, default: true}
+      hf_repo: {description: "publish/community mode: public HF dataset, e.g. vertical-cloud-lab/vcl-orc-<campaign>", default: ""}
+
+permissions: {contents: read}
+
+jobs:
+  pack:
+    if: inputs.path != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - name: Pack the bundles and check them against MANIFEST.csv
+        env:
+          DATA_PATH: ${{ inputs.path }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/orc-data"; mkdir -p "$out"
+          for f in MANIFEST.csv REVIEW.json .zenodo.json; do
+            if [ -f "$DATA_PATH/$f" ]; then cp "$DATA_PATH/$f" "$out/"; fi
+          done
+          [ -f "$out/MANIFEST.csv" ] || { echo "::error::no MANIFEST.csv in $DATA_PATH"; exit 1; }
+          [ -f "$DATA_PATH/BUNDLES" ] || { echo "::error::no BUNDLES in $DATA_PATH"; exit 1; }
+          while read -r name dir _; do
+            case "${name:-#}" in \#*) continue ;; esac
+            case "$name" in */*|..*) echo "::error::bad bundle name $name"; exit 1 ;; esac
+            bash scripts/orc_bundle.sh "$dir" "$out/$name"
+            sum=$(sha256sum "$out/$name" | cut -d' ' -f1)
+            grep -qi "$sum" "$out/MANIFEST.csv" || {
+              echo "::error::$name ($sum) is not in MANIFEST.csv: rebuild it with scripts/orc_bundle.sh at this ref"; exit 1; }
+          done < "$DATA_PATH/BUNDLES"
+          ls -la "$out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-repo
+          path: ${{ runner.temp }}/orc-data
+          include-hidden-files: true
+          retention-days: 7
+
+  dataset:
+    needs: pack
+    if: always() && (needs.pack.result == 'success' || (needs.pack.result == 'skipped' && inputs.run_id != ''))
+    permissions: {contents: read, actions: read}
+    uses: vertical-cloud-lab/.github/.github/workflows/zenodo-dataset.yml@main
+    with:
+      title: ${{ inputs.title }}
+      run_id: ${{ inputs.path != '' && github.run_id || inputs.run_id }}
+      artifact: ${{ inputs.path != '' && 'orc-data-repo' || inputs.artifact }}
+      mode: ${{ inputs.mode }}
+      zenodo: ${{ inputs.zenodo }}
+      hf_repo: ${{ inputs.hf_repo }}
+      environment: orc-data
+      target: ${{ vars.ZENODO_DATASET_TARGET || 'sandbox' }}
+    secrets: inherit
