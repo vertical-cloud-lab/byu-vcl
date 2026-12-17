@@ -190,3 +190,14 @@ market family where the exact part is too small to count, and says so in `unit_c
 | Reference parts (read only) | reference-parts repo | 561a5fa |
 | Thread 1: `market/part_volumes.csv` | DAL PR 591, `claude/issue-570-20261217-2131` | see `sources/sources.json` |
 | Thread 3: `qualification/test_matrix.csv` | DAL PR 590, `claude/retry-issue-572-20261217-2207` (supersedes PR 585) | see `sources/sources.json` |
+
+## Run history
+
+Both sibling files kept changing during this run, so the grid was rerun as they did. Each run's lines in
+`runs/runs.jsonl` record the commits they used (`sources`) and the code commit (`tag`).
+
+| When (UTC, Dec 17-18) | Thread 1 values | Thread 3 matrix | Campaigns | What became of it |
+|---|---|---|---|---|
+| 22:02-22:18 | placeholder | placeholder | 48 of 288 (two seeds) | stopped once both files had landed; kept in `placeholder/` |
+| 22:29-23:15 | 3765d44 | 7706a9e (PR 590) | 143 of 288 | stopped: thread 3 had revised 55 rows and added 7; not kept |
+| 23:16- | 8d87766 | a92010e (PR 590) | 288 | see Results |
