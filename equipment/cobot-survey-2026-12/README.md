@@ -83,8 +83,7 @@ So:
 ## 2. Used listings
 
 [`used_listings.csv`](used_listings.csv): 104 rows, 83 kept (the rest are duplicates of a unit listed twice, parts
-or services, each with its `dup_of` or `reason`), 29 with a price that counts. First draft; the summary and the
-short list below are written from it.
+or services, each with its `dup_of` or `reason`), 30 with a price that counts. Seen on 17 December 2026.
 
 * **Columns.** The first 33 are the twin's used-market columns (`vertical-lab/out/twin6/market/listings.csv` on
   `claude/twin-round6`), filled as `twin/market6.py` fills them: station `units`, component `arm`, shipping
@@ -95,6 +94,61 @@ short list below are written from it.
   included, hours, PolyScope, returns, listing date and notes.
 * **Rebuild** with `python3 tools/build_listings.py`, from the curated rows in [`tools/listings_raw.csv`](tools/listings_raw.csv).
 * **Currency:** ECB reference rates for 16 December 2026 (EUR 1 = $1.0704, GBP 1 = $1.276, CAD 1 = $0.692).
+
+**Where they came from.** Machinio (31 kept, every page read in a browser), Machineseeker (12), Exapro (11), eBay
+(10, from search snippets only), Surplus Record (9), HGR, LabX, EquipNet, Equipt, and auctions (Surplex, Cott & Co,
+Troostwijk). 34 are in North America, 35 overseas, 14 with no location. No UR10e or UR12e lot turned up on
+GovDeals, AllSurplus or HiBid (read in a browser) or in searches of Public Surplus, Heritage, Hilco, i-bidder and
+Purple Wave; BidSpotter and Proxibid refused both the runner and the Pi (section 7). Bid on Equipment and Kitmondo
+had no UR listings, and RobotWorx, Robots Done Right, Global Robots, Blue Sky Robotics and Eurobots had no UR10e in
+stock. UR runs no certified pre-owned, demo or trade-in program that this search found; it refurbishes robots its
+customers already own (section 3). Auction lots are rare and mostly European, and none had a readable hammer
+price.
+
+**Asking prices** (rows with `in_price_stats` = 1; cells, welding packages and parts left out):
+
+| Group | Listings (N. America) | Priced | Asking | Median |
+| --- | --: | --: | --- | --: |
+| **12.5 kg UR10e or UR12e, used** (`exact`) | 17 (7) | 4 | $26,800-32,000 | $30,800 |
+| 12.5 kg, new-surplus | 5 (3) | 2 | $28,900 (Austria, 2023, "like new"); $45,600 (eBay UR12e, origin given as China) | |
+| UR10e rated 10 kg or not stated, used | 17 (10) | 6 | $17,100-39,000, and one at $66,000 | $28,000 |
+| UR10e new or open-box on eBay (rating not stated) | 4 (location not shown) | 4 | $33,000-49,500 | $40,800 |
+| CB3 or CB2 UR10 | 38 (13) | 12 | $3,700-20,000 | $16,600 ($19,500 in N. America) |
+| UR15 (new, 2025) and UR16e (used, 2019) | 2 (1) | 2 | $40,000 and $45,000 | |
+
+What the market looks like:
+
+* **Priced 12.5 kg units are few, and mostly in Europe**: a 2023 UR10e with 113 h in Zurich at €25,000 or best offer,
+  a 2023 "like new" one in Austria at €27,000 plus VAT, and two removed since (a 2024 one with 533 h at about
+  €29,000, a UR12e at €28,500). In the US the only priced one is an eBay 2024 UR10e with an OEM control box at
+  $31,999.99, now out of stock.
+* **US dealers mostly price on request.** Universal Robotic Inc. (Lockport, NY) has the deepest UR stock: two
+  low-hour UR10e arms rated 12.5 kg with controller, pendant and cables ("warranty options available"), new 2025
+  UR12e arms, and CB3 UR10 demo units. Chicago, Milwaukee and Los Angeles dealers have 2022-2023 UR10e arms, most
+  inside welding packages.
+* **Half Price Robots (Chicago)** asks $29,999 for a UR10e with an OEM control box and pendant ("several units",
+  rating not stated, a "100% satisfaction guaranteed" but no written warranty), and $39,999 for a new 2025 **UR15**
+  with its original warranty: 15 kg at 1300 mm for $10k more.
+* **A CB3 UR10 is about $19,500** from an Imlay City, Michigan dealer with about ten 2017-2018 units (K.B. Industries,
+  also listed as RAB Industries), against about $30k for a 12.5 kg UR10e. The extra $10k buys the F/T sensor, twice
+  the repeatability (±0.05 mm against ±0.1 mm), 23 safety functions against 15, and an arm UR still sells; CB3
+  service ends in December 2032.
+* **Many prices from the 27 November list have gone**: of the Exapro and Machineseeker ads it priced, most now say
+  "price on request", two dropped (€19,900 to €16,000, €22,500 to €18,500) and several were removed.
+
+**Sold or closed, as price evidence:**
+
+| Unit | Result | Source |
+| --- | --- | --- |
+| CB3 UR10 with controller, Euclid, OH | sold; last asking $15,894 | [HGR](https://hgrinc.com/productDetail/Robots/Used-Universal-Robots-Robot/05231050044/) |
+| 2021 UR10e, 12.5 kg (serial size digit 2), F/T sensor, two Hand-E grippers, wrist camera | closed 27 Mar 2025 after 12 bids; hammer price not shown | [Cott & Co (UK)](https://www.cottandco.com/en/lots/universal-robot-model-ur10e) |
+| 2022 UR10e with OnRobot Eyes, new and never installed | auction closed 25 Jun 2026 from a €16,000 start; result not shown | [Surplex (Spain)](https://www.surplex.com/en/l/universal-robots-ur10e-collaborative-robot-with-onrobot-eyes-vision-system-2022-A7-47344-5) |
+| 2022 UR10e, "fully functional" | sold at auction; price not shown | [Machineseeker (UK)](https://www.machineseeker.ie/universal+robots-ur10e/i-21752648) |
+| 2021 UR10e (12.5 kg) and 2020 UR10e (10 kg) on loading stations | "recently sold"; prices not shown | Surplus Record, Adams Machinery ([2021](https://surplusrecord.com/listing/universal-robots-ur-10e-cobot-with-parts-loading-base-station-6-axis-27-5-lb-payload-51-2-reach-2021-1088937/), [2020](https://surplusrecord.com/listing/universal-robots-ur-10e-cobot-with-parts-loading-base-station-6-axis-22-lb-payload-51-2-reach-2020-1088933/)) |
+| 2020 UR10e, 10 kg, Netherlands | removed since 27 Nov 2026, when it asked €19,750 | [Machineseeker](https://www.machineseeker.com/universal+robots-ur10e/i-21836768) |
+| 2024 UR10e with OEM box (eBay) and 2018 UR10 with box and pendant (eBay) | out of stock at $31,999.99 and $19,999.99 | [eBay 235989884493](https://www.ebay.com/itm/235989884493), [eBay 235934895412](https://www.ebay.com/itm/235934895412) |
+
+No closed eBay sale could be read: eBay's sold-listings pages refused every route (section 7).
 
 
 ## 3. Buying checklist for a used UR10e
@@ -223,3 +277,33 @@ control, which is what the built-in F/T sensor is for.
 ## 6. Short list
 
 Not yet filled in.
+
+## 7. Pages that refused the runner and the Pi
+
+Tried from the runner (curl, WebFetch and headed Chrome), and eBay, BidSpotter, Radwell, EquipNet and DotMed again
+through the CubXL Pi's SOCKS tunnel, which exits on BYU's network. For a local session to check by hand:
+
+* **eBay** answered every route with its 403 error page, so the eBay rows come from search-result snippets
+  (`detail_read` = False) and no sold listing could be read. Items:
+  [235989884493](https://www.ebay.com/itm/235989884493) (2024 UR10e, OEM box, $31,999.99, out of stock),
+  [336207332515](https://www.ebay.com/itm/336207332515) (new UR12e, $45,625.87 or best offer; check the "made in"
+  field and whether UR's warranty applies),
+  [236087328033](https://www.ebay.com/itm/236087328033) (UR10e with a Robotiq 2F, $39,500),
+  [188952558350](https://www.ebay.com/itm/188952558350) (new UR10e, $49,500),
+  [235934895412](https://www.ebay.com/itm/235934895412) (2018 UR10, $19,999.99, out of stock),
+  [197912475948](https://www.ebay.com/itm/197912475948) (2018 UR10 with controller, price not seen),
+  [335916042524](https://www.ebay.com/itm/335916042524), [326178489806](https://www.ebay.com/itm/326178489806) and
+  [316735816620](https://www.ebay.com/itm/316735816620) (UR spares), and the sold search,
+  <https://www.ebay.com/sch/i.html?_nkw=ur10e&LH_Sold=1&LH_Complete=1>.
+* **BidSpotter** (HTTP 405, "confirm you are human") and **Proxibid**
+  (<https://www.proxibid.com/asp/SearchBuilder.asp?searchterm=UR10e>, 403).
+* **Behind a Cloudflare check that did not clear:**
+  [Radwell UR10E](https://www.radwell.com/Buy/UNIVERSAL%20ROBOTS/UNIVERSAL%20ROBOTS/UR10E),
+  [EquipNet listing 795340](https://www.equipnet.com/universal-robots-ur10-collaborative-robot-pal-listid-795340/)
+  (a UR10 on a pallet, from a snippet) and
+  [DotMed listing 5269457](https://www.dotmed.com/listing/laser-radio-frequency-rf/maria-trading/e-series-cobot-from-universal-robots-robotic-arm/5269457).
+
+Removed since they were indexed (HTTP 404, 410 or a redirect), kept in the CSV only where they carry evidence: the
+Surplex lots A7-47344-5 and -6, a second resale.uk lot, resale.info No-167434460, Machineseeker.ie i-21181592,
+i-22547517, i-21356132, i-21532997 and i-21163867, Exapro's UR12e, a Wotol UR10e, and robots.com's UR10e page
+(404; 403 to WebFetch).
