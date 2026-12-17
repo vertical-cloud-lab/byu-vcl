@@ -28,19 +28,29 @@ VIDEO = dict(width=W, height=H, fps=FPS, target_s=165.0, hard_cap_s=180.0)
 
 # Where each kind of source lives. Facts that need a citation carry one of these keys.
 SOURCES = {
-    "nasa_pogo": dict(what="NASA: the RS-25 pogo accumulator assembly, printed; 127 welds in the old design, 4 in the "
-                           "printed one", url="(filled from the research notes, see storyboard_v2.md)"),
+    "nasa_pogo": dict(what="NASA: the printed RS-25 pogo Z-baffle, 127 welds in the old design and 4 in the printed one "
+                           "(Gradl, NASA MSFC, 'Additive Manufacturing for SLS and Beyond', 2021, slide 4); NASA's "
+                           "2017 release on the printed pogo accumulator assembly: 'More than 100 welds were "
+                           "eliminated'; hot-fire tested 2017-12-13 on development engine E0528",
+                      url="https://ntrs.nasa.gov/citations/20210025775 ; https://www.nasa.gov/humans-in-space/"
+                          "nasa-tests-3-d-printed-rocket-part-to-reduce-future-sls-engine-costs/"),
+    "nasa_images": dict(what="NASA images, public domain: MSFC-1500693 (NASA/MSFC/Emmett Given, 2015, the printed "
+                             "Z-baffle), the 2013 Z-baffle scan (NASA/MSFC), a printed copper chamber hot fire (NASA)",
+                        url="assets/credits.json"),
     "aero_refs": dict(what="vertical-cloud-lab/aerospace-am-reference-parts: renders of printed aerospace reference "
                            "parts", url="https://github.com/vertical-cloud-lab/aerospace-am-reference-parts"),
-    "usgs_mcs": dict(what="USGS Mineral Commodity Summaries 2025, net import reliance (2024)",
-                     url="https://pubs.usgs.gov/publication/mcs2025"),
+    "usgs_mcs": dict(what="USGS Mineral Commodity Summaries 2026, Figure 2, '2025 U.S. Net Import Reliance', page 11 "
+                          "(v1.3, May 2026). At 80 % or more, of the elements in aluminum alloys: Sc, Mn, Sr, Y, Ga "
+                          "and Ti (100 %), Bi (92 %), Sb (91 %). Rare earths are 67 % (80 % in 2024)",
+                     url="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf"),
     "al_elements": dict(what="elements in registered aluminum alloys (wrought and cast designations, plus the "
                              "printable Al-Sc-Zr, Al-Ce and Al-Fe-Ni families)",
                         url="see network_v2.py AL_ELEMENTS"),
     "gas_atom": dict(what="gas atomization: at least 50 kg of melt and about $25k per composition (Sterling's talks)",
                      url="(talk slides, MS&T 2026 and MRS Fall 2026)"),
-    "space": dict(what="composition space: 16 elements on a 0.1 wt % grid, about 1e14 compositions; about 1e38 with "
-                       "20+ print parameters (Sterling's talks)", url="(talk slides)"),
+    "space": dict(what="composition space: aluminum plus 15 additions, at most 5 wt % in all, on a 0.1 wt % grid: "
+                       "C(65, 15) = 2.1e14 compositions; about 1e38 with 20+ print parameters (Sterling's talks)",
+                  url="(arithmetic in storyboard_v2.md; 1e38 from the talk slides)"),
     "us_vs_gas": dict(what="ultrasonic versus gas atomization: batch and cost per run (Sterling's talks); vibration "
                            "frequency", url="(talk slides; see storyboard_v2.md for the published numbers)"),
     "lab_footage": dict(what="the lab's own ultrasonic atomizer, 630 bronze run k7m2q9, 2026-10-27 (DAL #219): the "
@@ -50,8 +60,13 @@ SOURCES = {
                          "SEM at 5 kV (DAL #157)", url="vertical-lab/out/footage/sem_c3k0n5_1.png"),
     "lab_jars": dict(what="the lab's own sieved 630 bronze powder, three size cuts (DAL #219)",
                      url="vertical-lab/out/footage/nab_k7m2q9_sieved_three_jars.jpg"),
-    "network": dict(what="the function network and its step prices: DAL benchmarks/partial_kgfn and the twin's own "
-                         "step costs (PR 427); planning estimates", url="network_v2.py"),
+    "network": dict(what="the function network and its step prices: the twin's own step costs (PR 427, "
+                         "vertical-lab/twin/ campaign.py, facility.py, round4.py) where it models the step, else the "
+                         "talk's estimate; reconciled with DAL's benchmarks in the README; planning estimates",
+                    url="network_v2.py"),
+    "twin_policies": dict(what="twin round 6c, tier 1b, the conventional lab's arms rows plus its saas rows (network BO: "
+                               "pKGFN and BOFN; standard GP-BO; the heuristic), tree 619127a, 16 seeds per arm, read "
+                               "to day 1095", url="twin_v2.json (twin_v2.py)"),
     "twin": dict(what="twin round 6c, experiment arms (tier 1b, five-year runs read to day 1095), 16 seeds per lab, "
                       "replay seed 11; claude/twin-round6 (PR 427) at a9e1c1a", url="../video-dec18/twin_track.json"),
     "scene": dict(what="the vertical-lab scene of PR 318 (r21), animatic.py's scene server and shots_program.py",
@@ -73,161 +88,180 @@ def T(t0, t1, text, role="caption"):
 
 
 PARTS = [
-    dict(id="P1", title="Why", start=0.0, end=33.0),
-    dict(id="P2", title="How: ultrasonic atomization and a priced network", start=33.0, end=79.0),
-    dict(id="P3", title="The lab doing it", start=79.0, end=124.0),
-    dict(id="P4", title="Years of it", start=124.0, end=151.0),
-    dict(id="P5", title="Close", start=151.0, end=166.0),
+    dict(id="P1", title="Why", start=0.0, end=31.5),
+    dict(id="P2", title="How: ultrasonic atomization and a priced network", start=31.5, end=75.5),
+    dict(id="P3", title="The lab doing it", start=75.5, end=120.5),
+    dict(id="P4", title="Years of it", start=120.5, end=155.5),
+    dict(id="P5", title="Close", start=155.5, end=170.5),
 ]
 
 SHOTS = [
     # ------------------------------------------------------------------------------------------------ P1 why
-    S("W1", "P1", 0.0, 11.0, "graphic", "Real (photo), Render (reference parts)",
-      "Printed flight hardware. 0-6.5 s: NASA's photo of the printed RS-25 pogo accumulator, a slow push-in (Ken Burns). "
-      "6.5-11 s: cross-fade to renders of printed aerospace reference parts (aerospace-am-reference-parts), a slow pan.",
-      "2D: continuous 6 % push-in on the photo, then a slow lateral pan across the renders; no hold over 6 s",
-      on_screen=[T(0.4, 4.4, "A vertical lab for alloy discovery", "title"), T(4.6, 10.6, "127 welds  →  4", "number"),
-                 T(0.0, 6.5, "NASA (public domain)", "credit"), T(6.5, 11.0, "Reference parts, rendered", "credit")],
-      narration=[(1.0, "Metal printing already pays off in flight hardware."),
+    S("W1", "P1", 0.0, 11.0, "graphic", "Real (NASA photos, 0-8.2 s), Render (8.2-11 s)",
+      "Printed rocket-engine hardware. 0-5.6 s: NASA's photo of an engineer holding the printed RS-25 pogo Z-baffle "
+      "(MSFC-1500693), a slow push-in. 5.6-8.2 s: the same part under a scanner (NASA, 2013), a slow pan. 8.2-11 s: "
+      "the lab's render of the part with its half section (aerospace-am-reference-parts), a slow push-in.",
+      "2D: one continuous push-in per image (6 %), cross-fades between them; no hold over 6 s",
+      on_screen=[T(0.4, 4.4, "A vertical lab for alloy discovery", "title"),
+                 T(4.6, 10.6, "127 welds  →  4", "number"), T(4.6, 10.6, "printed RS-25 pogo Z-baffle", "caption"),
+                 T(0.0, 8.2, "NASA/MSFC", "credit"), T(8.2, 11.0, "Render", "credit")],
+      narration=[(1.0, "Metal printing already pays off in rocket engines."),
                  (4.8, "Printing this rocket engine part removed almost all of its welds.")],
-      sources=["nasa_pogo", "aero_refs"]),
+      sources=["nasa_pogo", "nasa_images", "aero_refs"]),
     S("W2", "P1", 11.0, 22.0, "graphic", "none (chart)",
-      "A periodic table. 11-14 s: the table fades in gray, then the elements found in aluminum alloys (about 30) light "
-      "up blue. 14-19 s: the ones the US imports 80 % or more of get a red ring. 19-22 s: push in on scandium.",
+      "A periodic table. 11-14 s: the table fades in gray, then the 30 elements found in aluminum alloys light up "
+      "blue. 14-19 s: the ones the US imports 80 % or more of get a red ring. 19-22 s: push in on scandium.",
       "2D: slow push-in on the table (4 %), then a 2.5 s ease into Sc",
       on_screen=[T(11.3, 21.7, "Elements in aluminum alloys", "caption"),
-                 T(14.2, 21.7, "80 % or more imported (US, 2024)", "legend")],
+                 T(14.2, 21.7, "80 % or more imported (US, 2025)", "legend")],
       narration=[(11.5, "But the aluminum alloys that print well depend on elements the country mostly imports, "
                         "such as scandium.")],
       sources=["al_elements", "usgs_mcs"]),
-    S("W3", "P1", 22.0, 33.0, "graphic", "none (diagram)",
-      "The cost of one try, then the size of the space. 22-27.5 s: a gas atomization tower drawn to scale beside a "
-      "person, a 50 kg melt; one number at a time. 27.5-33 s: a grid of dots zooming out until it becomes a haze, with "
-      "one number at a time.",
+    S("W3", "P1", 22.0, 31.5, "graphic", "none (diagram)",
+      "The cost of one try, then the size of the space. 22-27.3 s: a gas atomization tower drawn to scale beside a "
+      "person; one number at a time. 27.4-31.5 s: a field of dots zooming out until it becomes a haze, one number "
+      "at a time.",
       "2D: the tower drawing pans up; the dot field zooms out continuously",
-      on_screen=[T(22.4, 24.9, "≥ 50 kg per composition", "number"), T(25.0, 27.5, "≈ $25,000 per composition", "number"),
-                 T(27.7, 30.4, "10¹⁴ compositions", "number"), T(27.7, 30.4, "16 elements, 0.1 wt % steps", "caption"),
-                 T(30.5, 32.8, "10³⁸ with print settings", "number"), T(30.5, 32.8, "20+ process parameters", "caption")],
+      on_screen=[T(22.4, 24.9, "≥ 50 kg per composition", "number"), T(25.0, 27.3, "≈ $25,000 per composition", "number"),
+                 T(27.4, 29.4, "10¹⁴ compositions", "number"),
+                 T(27.4, 29.4, "15 additions to Al, ≤ 5 wt % in all, 0.1 wt % steps", "caption"),
+                 T(29.5, 31.4, "10³⁸ with print settings", "number"), T(29.5, 31.4, "20+ process parameters", "caption")],
       narration=[(22.5, "And each new composition is costly to make the usual way, so few are tried, in a space far "
                         "too large to test one by one.")],
       sources=["gas_atom", "space"]),
     # ------------------------------------------------------------------------------------------------ P2 how
-    S("H1", "P2", 33.0, 48.0, "graphic+footage", "Real (left, lab footage), none (diagrams)",
+    S("H1", "P2", 31.5, 46.5, "graphic+footage", "Real (left, lab footage), none (diagrams)",
       "Ultrasonic versus gas, side by side. Left: the lab's own ultrasonic atomizer, the melt jet landing on the "
-      "vibrating plate and spraying (real footage, 7.5 s, slowed to fill), over a drawn schematic of a crucible "
+      "vibrating plate and spraying (real footage, 7.5 s, slowed to fill), beside a drawn schematic of a crucible "
       "dripping onto a plate vibrating at about 40 kHz. Right: a gas atomization tower schematic, a gas jet breaking "
       "a falling stream into a plume. Then one comparison at a time under each: batch, then cost per run.",
       "2D: the footage plays at 0.6x with a slow push-in; the schematics animate continuously",
-      on_screen=[T(33.3, 47.7, "Ultrasonic", "header"), T(33.3, 47.7, "Gas", "header"),
-                 T(35.0, 39.0, "~40 kHz", "label"),
-                 T(39.2, 43.4, "100-1,000 g per run", "number"), T(39.2, 43.4, "≥ 50 kg per run", "number"),
-                 T(43.5, 47.7, "$300-1,500 per run", "number"), T(43.5, 47.7, "$8,000-25,000 per run", "number")],
-      narration=[(33.5, "Ultrasonic atomization makes powder in small batches, in house. Melt drips onto a vibrating "
+      on_screen=[T(31.8, 46.2, "Ultrasonic", "header"), T(31.8, 46.2, "Gas", "header"),
+                 T(33.5, 37.5, "~40 kHz", "label"),
+                 T(37.7, 41.9, "100-1,000 g per run", "number"), T(37.7, 41.9, "≥ 50 kg per run", "number"),
+                 T(42.0, 46.2, "$300-1,500 per run", "number"), T(42.0, 46.2, "$8,000-25,000 per run", "number")],
+      narration=[(32.0, "Ultrasonic atomization makes powder in small batches, in house. Melt drips onto a vibrating "
                         "plate and leaves as fine droplets."),
-                 (41.6, "Gas atomization needs a large melt for every composition.")],
+                 (40.9, "Gas atomization needs a large melt for every composition.")],
       sources=["lab_footage", "us_vs_gas", "gas_atom"]),
-    S("H2", "P2", 48.0, 79.0, "graphic", "Simulated (twin's prices, planning estimates)",
-      "The function network, the hero graphic (network_v2.py). 48-54 s: the eight-stage spine draws left to right "
-      "(inputs, CALPHAD, atomize, powder QC, print, test structures, measure, qualify). 54-62 s: it opens into the "
-      "full network, 19 priced nodes, the prices arriving as a cost ladder. 62-70 s: a small model (mean and band) "
-      "appears on each node, and the uncertainty flows downstream along the edges. 70-79 s: partial evaluation: the "
-      "$1 Scheil node lights up while the $1k tensile-bar build stays gray; a picker steps through nodes one at a "
-      "time by expected gain per dollar.",
-      "2D: one continuous slow zoom (spine close, then the whole network, then a drift toward CALPHAD)",
-      on_screen=[T(48.2, 78.7, "(node names and prices, 37 px; see network_v2.py)", "network")],
-      narration=[(48.4, "Making and testing an alloy is a network of steps, each with its own price."),
-                 (55.0, "Simulations cost almost nothing, but builds and tests can cost a thousand times more."),
-                 (62.6, "We give every step its own model, and its uncertainty flows on to the steps after it."),
-                 (70.0, "The loop pays for whichever step promises the most gain per dollar. We pick which step to "
+    S("H2", "P2", 46.5, 75.5, "graphic", "Simulated (the twin's step costs, planning estimates)",
+      "The function network, the hero graphic (network_v2.py). 46.5-52.5 s: the eight-stage spine, two rows of four. "
+      "52.5-54.5 s: it gives way to the network. 54.5-66.5 s: a pan across 20 nodes at 56 px, the prices (the twin's "
+      "step costs) arriving as their columns enter; from 60.5 s a small model (mean and band) on every node, the "
+      "uncertainty flowing downstream along the edges. 66.5-68.9 s: pull back to the whole network. 68.9-75.5 s: "
+      "partial evaluation: the $10 Scheil node lights while the $1.8k E8-bar build stays gray; a picker steps through "
+      "nodes one at a time by expected gain per dollar, one 56 px callout at a time.",
+      "2D: one continuous move (a pan left to right, then a pull-back, then a slow drift in)",
+      on_screen=[T(46.7, 75.3, "(stage and node names, prices, callouts: 56 px; see network_v2.py)", "network"),
+                 T(54.5, 75.3, "Prices per run: planning estimates", "caption")],
+      narration=[(46.9, "Making and testing an alloy is a network of steps, each with its own price."),
+                 (53.5, "Simulations cost tens of dollars, but builds and tests can cost a hundred times more."),
+                 (61.1, "We give every step its own model, and its uncertainty flows on to the steps after it."),
+                 (67.6, "The loop pays for whichever step promises the most gain per dollar. We pick which step to "
                         "pay for next, as well as which alloy.")],
       sources=["network", "twin"]),
     # ------------------------------------------------------------------------------------------------ P3 lab
-    S("L1", "P3", 79.0, 85.4, "lab", "Simulated",
-      "The doser. Unit 0 (MiR250 + UR10e) arrives with the sample carrier; powder pours from the doser's outlet into "
-      "a cup (a particle stream). Network inset (top right): Dose lit.",
-      "dolly in toward the doser from the aisle, about 2.5 m to 1.6 m, eye height 1.6 m",
-      on_screen=[], inset="dose", stations=["doser", "mir250_ur10e"], unreal=True,
-      narration=[(79.4, "In the lab, a mobile robot carries the samples, and first the doser weighs out the powders.")],
+    S("L1", "P3", 75.5, 81.9, "lab", "Simulated",
+      "The doser. Unit 0 (MiR250 + UR10e) sets the sample carrier down beside the doser (v1's S2a arm track, run in "
+      "MuJoCo); powder pours from the doser's outlet into the cup. Inset: Composition lit.",
+      "dolly in on the doser at the Shuttle 1 opening",
+      inset="composition", stations=["doser", "mir250_ur10e"], unreal=True,
+      narration=[(75.9, "In the lab, a mobile robot carries the samples, and first the doser weighs out the powders.")],
       sources=["scene"]),
-    S("L2", "P3", 85.4, 90.0, "lab", "Simulated",
-      "The press. The ram comes down on the die and the charge comes out as a solid puck. Inset: Charge lit.",
-      "slow arc around the press, 15 degrees",
-      inset="press", stations=["press"], unreal=True,
-      narration=[(85.7, "Next, a press turns them into a solid charge.")], sources=["scene"]),
-    S("L3", "P3", 90.0, 97.0, "closeup", "Simulated",
-      "The ultrasonic atomizer in cutaway: the charge melts in the crucible, melt drips onto the sonotrode's plate, "
-      "and a spray of droplets flies off and falls as powder. Inset: Atomize (ultrasonic) lit.",
+    S("L2", "P3", 81.9, 86.5, "lab", "Simulated",
+      "The press. Its ram comes down on the die and the charge comes out as a solid puck. Inset: Ultrasonic "
+      "(the charge is the atomizer's input) lit.",
+      "slow arc around the press, 12 degrees",
+      inset="ultrasonic", stations=["press"], unreal=True,
+      narration=[(82.2, "Next, a press turns them into a solid charge.")], sources=["scene"]),
+    S("L3", "P3", 86.5, 93.5, "closeup", "Simulated",
+      "The ultrasonic atomizer in cutaway (a close-up set, program_v2.py): the melt in the crucible, drips falling "
+      "onto the vibrating plate, a spray of droplets flying off and cooling as they fall, powder collecting below. "
+      "Inset: Ultrasonic lit.",
       "close orbit of the cutaway, 25 degrees, slight rise",
-      inset="atomize_us", stations=["atomizer"], unreal=True,
-      narration=[(90.3, "Then the charge melts and drips onto the vibrating plate, which throws it off as fine powder.")],
+      inset="ultrasonic", stations=["atomizer"], unreal=True,
+      narration=[(86.8, "Then the charge melts and drips onto the vibrating plate, which throws it off as fine "
+                        "powder.")],
       sources=["scene", "lab_footage"]),
-    S("L4", "P3", 97.0, 102.0, "lab", "Simulated",
-      "The sieve stack shaking; powder falls through. Inset: Powder QC lit.",
+    S("L4", "P3", 93.5, 98.5, "lab", "Simulated",
+      "The sieve stack shaking, powder falling through to the pan. Inset: Powder QC lit.",
       "push in and down on the sieve stack",
       inset="powder_qc", stations=["sieve"], unreal=True,
-      narration=[(97.3, "Sieves keep the sizes a printer can spread.")], sources=["scene"]),
-    S("L5", "P3", 102.0, 112.0, "closeup", "Simulated",
-      "One build plate with every print type: single tracks, thin walls, 5 mm cubes, the ISO 52902 artifact and E8 "
-      "tensile bars. The laser spot traces a layer (102-107 s), then a label appears by each part type, one at a "
-      "time, naming the test it feeds (107-112 s). Inset: Print lit, then each test-structure node in turn.",
-      "orbit 30 degrees around the plate, descending from 55 to 35 degrees elevation",
-      on_screen=[T(107.0, 108.0, "Single tracks → melt pool", "label"), T(108.0, 109.0, "Thin walls → cracking", "label"),
-                 T(109.0, 110.0, "Cubes → density", "label"), T(110.0, 111.0, "Artifact → geometry", "label"),
-                 T(111.0, 111.9, "E8 bars → tensile", "label")],
-      inset="print", stations=["lpbf"], unreal=True,
-      narration=[(102.3, "One build plate holds every kind of test part, and each shape feeds its own measurement.")],
+      narration=[(93.8, "Sieves keep the sizes a printer can spread.")], sources=["scene"]),
+    S("L5", "P3", 98.5, 108.5, "closeup", "Simulated",
+      "One build plate with every print type (a close-up set): single tracks, thin walls, 5 mm cubes, the ISO 52902 "
+      "artifact and E8 tensile bars. 98.5-103.5 s: the parts grow layer by layer as the laser spot traces each "
+      "layer. 103.5-108.5 s: a 56 px label by each part type, one at a time, naming the test it feeds. Inset: "
+      "LPBF (here) lit, then each test-part node in turn.",
+      "orbit 30 degrees around the plate, descending from 50 to 32 degrees elevation",
+      on_screen=[T(103.5, 104.5, "Single tracks → melt pool", "label"), T(104.5, 105.5, "Thin walls → cracking", "label"),
+                 T(105.5, 106.5, "Cubes → density", "label"), T(106.5, 107.5, "Artifact → geometry", "label"),
+                 T(107.5, 108.4, "E8 bars → tensile", "label")],
+      inset="lpbf_here", stations=["lpbf"], unreal=True,
+      narration=[(98.8, "One build plate holds every kind of test part, and each shape feeds its own measurement.")],
       sources=["scene", "network"]),
-    S("L6", "P3", 112.0, 124.0, "closeup", "Simulated (112-120.5 s), Real (SEM, 120.5-124 s)",
-      "112-115.5 s: wire EDM cuts the parts free of the plate (the wire runs along the plate's base). 115.5-120.5 s: "
-      "an E8 bar in the tensile grips necks and breaks. 120.5-124 s: a real SEM image of the lab's own ultrasonically "
-      "atomized Al 4047 powder, a slow push-in. A mobile robot crosses behind in the first beat. Inset: EDM, then "
-      "Tensile, then Microstructure lit.",
+    S("L6", "P3", 108.5, 120.5, "closeup", "Simulated (108.5-117 s), Real (SEM, 117-120.5 s)",
+      "108.5-112 s: wire EDM cuts the parts free of the plate, the wire running along the plate just under them, "
+      "sparks at the cut. 112-117 s: an E8 bar in the tensile grips stretches, necks and breaks. 117-120.5 s: a real "
+      "SEM image of the lab's own ultrasonically atomized Al 4047 powder, a slow push-in. Inset: E8 bars, then "
+      "Tensile, then Microscopy lit.",
       "three continuous moves: a slide along the wire, a slow push-in on the bar, a push-in on the SEM image",
-      on_screen=[T(120.6, 123.8, "Real SEM: the lab's own powder", "credit")],
-      inset="edm>tensile>microstructure", stations=["edm", "tensile", "sem"], unreal=True,
-      narration=[(112.3, "Wire EDM cuts the parts free. Bars are pulled until they neck and break, and a microscope "
+      on_screen=[T(117.1, 120.3, "Real SEM: the lab's own Al 4047 powder", "credit")],
+      inset="e8_bars>tensile>microscopy", stations=["edm", "tensile", "sem"], unreal=True,
+      narration=[(108.8, "Wire EDM cuts the parts free. Bars are pulled until they neck and break, and a microscope "
                          "shows the structure behind each result.")],
       sources=["scene", "lab_sem"]),
     # ------------------------------------------------------------------------------------------------ P4 years
-    S("Y1", "P4", 124.0, 132.0, "lab", "Simulated",
-      "The room is built out: day 0 shows the empty room; the Shuttles, then the stations, then the robots appear "
-      "group by group as a day counter runs to day 100 (the replay seed's room is ready on day 84).",
+    S("Y1", "P4", 120.5, 128.5, "lab", "Simulated",
+      "The room is built out: the empty room on day 0; the Shuttles, then the floor stations, then the robots "
+      "appear group by group as a day counter runs to day 100 (the replay seed's room is ready on day 84).",
       "high wide, a slow 12-degree orbit",
-      on_screen=[T(124.3, 131.8, "Day {day}", "counter")], inset=None, unreal=True,
-      narration=[(124.4, "Now, three simulated years. Over the first few months, the room is built out.")],
+      on_screen=[T(120.8, 128.3, "Day {day}", "counter")], unreal=True,
+      narration=[(120.9, "Now, three simulated years. Over the first few months, the room is built out.")],
       sources=["twin", "scene"]),
-    S("Y2", "P4", 132.0, 151.0, "lab", "Simulated",
+    S("Y2", "P4", 128.5, 147.5, "lab", "Simulated",
       "Months as a time-lapse: day and night, trays cycling at the openings, robot paths as fading trails, the sample "
-      "archive filling. 132-139 s: the network inset grows (top right) and counts evaluations per node, cheap "
-      "nodes often and costly ones rarely. 139-151 s: one big chart on the right 45 %: the best copper alloy found "
-      "over time, the automated lab's typical run over its band of 16 runs, then the conventional lab's.",
+      "archive filling. 128.5-135 s: the network inset grows (top right) and its nodes brighten with the twin's "
+      "evaluation counts, cheap nodes often and costly ones rarely, one count called out at a time. 135-147.5 s: one "
+      "big chart on the right 45 %: the best copper alloy found over time, the automated lab's typical run over its "
+      "band of 16 runs, then the conventional lab's; both labs on the same heuristic policy.",
       "high wide, continuing the orbit, 10 degrees more, with a slight push-in",
-      on_screen=[T(132.3, 150.8, "Day {day}", "counter"), T(139.0, 150.8, "Best copper alloy found", "chart_title")],
+      on_screen=[T(128.8, 147.3, "Day {day}", "counter"), T(135.0, 147.3, "Best copper alloy found", "chart_title")],
       inset="counts", unreal=True,
-      narration=[(132.5, "Cheap steps run thousands of times, and costly ones run only when the model expects them to "
+      narration=[(128.9, "Cheap steps run thousands of times, and costly ones run only when the model expects them to "
                          "pay off."),
-                 (139.0, "In sixteen simulated runs, both labs reach the aluminum targets at about the same time. "
+                 (135.0, "In sixteen simulated runs, both labs reach the aluminum targets at about the same time. "
                          "For copper, only the automated lab reaches the hardest target every time.")],
       sources=["twin"]),
+    S("Y3", "P4", 147.5, 155.5, "lab", "Simulated",
+      "The lab picture keeps running (the time-lapse continues); one big chart on the right 45 %: days to the first "
+      "aluminum target in the conventional lab, network BO (pKGFN) against a standard GP, 16 simulated runs each "
+      "(round 6c, the same rows as the copper chart), with the heuristic's days in a smaller line.",
+      "high wide, the orbit continuing",
+      on_screen=[T(147.7, 155.3, "Days to the first aluminum target", "chart_title")],
+      unreal=True,
+      narration=[(147.65, "In a simulated conventional lab, the network model finds the first aluminum target two "
+                         "months before a standard one.")],
+      sources=["twin_policies"]),
     # ------------------------------------------------------------------------------------------------ P5 close
-    S("C1", "P5", 151.0, 162.0, "lab", "Simulated",
+    S("C1", "P5", 155.5, 166.5, "lab", "Simulated",
       "A slow pull-back and rise over the whole lab (a path clear of every column; checked per frame), with three "
       "numbers, one at a time, each pair labeled by lab and seed count.",
       "pull-back and rise from the Shuttles to a high wide, over the open aisle",
-      on_screen=[T(151.3, 154.8, "Alloys tested in 3 years", "caption"), T(151.3, 154.8, "{alloys}", "number"),
-                 T(154.9, 158.4, "Cost per alloy, build-out included", "caption"),
-                 T(154.9, 158.4, "{cost_per_alloy}", "number"),
-                 T(158.5, 161.8, "Days to the hardest copper target", "caption"),
-                 T(158.5, 161.8, "{days_to_target}", "number")],
+      on_screen=[T(155.8, 159.3, "Alloys tested in 3 years", "caption"), T(155.8, 159.3, "{alloys}", "number"),
+                 T(159.4, 162.9, "Cost per alloy, build-out included", "caption"),
+                 T(159.4, 162.9, "{cost_per_alloy}", "number"),
+                 T(163.0, 166.3, "Days to the hardest copper target", "caption"),
+                 T(163.0, 166.3, "{days_to_target}", "number")],
       unreal=True,
-      narration=[(151.4, "After three simulated years, the automated lab has tested about eight times as many alloys, "
+      narration=[(155.9, "After three simulated years, the automated lab has tested about eight times as many alloys, "
                          "and counting what it took to build, each one cost about the same.")],
       sources=["twin"]),
-    S("C2", "P5", 162.0, 166.0, "lab", "Simulated",
+    S("C2", "P5", 166.5, 170.5, "lab", "Simulated",
       "End card over the held high wide: the repo link and \"All results simulated\".",
       "the high wide, still drifting (2 % push-in)",
-      on_screen=[T(162.2, 166.0, "github.com/vertical-cloud-lab/byu-vcl", "end"),
-                 T(162.2, 166.0, "All results simulated", "end")],
+      on_screen=[T(166.7, 170.5, "github.com/vertical-cloud-lab/byu-vcl", "end"),
+                 T(166.7, 170.5, "All results simulated", "end")],
       unreal=True, narration=[], sources=[]),
 ]
 
