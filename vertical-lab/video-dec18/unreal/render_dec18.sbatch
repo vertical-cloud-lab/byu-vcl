@@ -8,6 +8,10 @@
 #                folder it leaves (compiled shaders) for the render jobs
 #   MODE=render  render and encode the parts named in TAGS (e.g. "_s1 _s2") from that build, in a copy of the
 #                project of its own, so that render jobs can run side by side on different nodes
+#   MODE=relight keep the built level and keys, redo the light, the materials' look values and the queues with
+#                look_dec18.json as it is now (box/build.sh --relight), the part queues named PFX1 .. PFX5 (e.g.
+#                PFX=_v2s: _v2s1 .. _v2s5, so a second pass never overwrites the first's frames), and render the
+#                stills again as _stills<PFX>
 #
 #   sbatch --export=ALL,W=<work dir>,MODE=build,STILLS=150:720:1800:3000:3750 render_dec18.sbatch
 #   (frames separated by colons: sbatch's --export splits on commas)
@@ -52,7 +56,7 @@ module load "${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}" 2>/dev/null || true
 export LPBF_UE="$UE_KEEP_ABS/UnrealEngine"
 # the account's Unreal user folder on the node's disk (see above); the build's copy, once there is one
 EPIC="$W/epic_config.tar"
-[ -s "$W/epic_config_built.tar" ] && [ "$MODE" = render ] && EPIC="$W/epic_config_built.tar"
+[ -s "$W/epic_config_built.tar" ] && [ "$MODE" != build ] && EPIC="$W/epic_config_built.tar"
 tar -xf "$EPIC" -C "$LOCAL/home" && echo "user folder: $(basename "$EPIC") unpacked on the node"
 export HOME="$LOCAL/home"
 bash "$B/engine.sh" | sed -e "s#$UE_KEEP_ABS#<kept copy>#g" -e "s#$W#<work>#g"
@@ -74,20 +78,23 @@ step() {  # NAME TAG START RC
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$SLURM_JOB_ID" "$(hostname)" "$1" "$2" "$3" "$(date +%s)" "$4" >> "$TIMING"
 }
 
-if [ "$MODE" = build ]; then
+if [ "$MODE" = build ] || [ "$MODE" = relight ]; then
     export LPBF_MATERIAL_KEYS=1
-    export LPBF_QUEUES='{"_s1":"0:300","_s2":"300:1350","_s3":"1350:2100","_s4":"2100:3450","_s5":"3450:4050"}'
-    t=$(date +%s); echo "[$(stamp)] build $NAME (stills ${STILLS:-none})"
-    bash "$B/build.sh" "$NAME" --look "$LOOK" --tag _stills --stills "${STILLS:-150}"
-    set +e; wait_step "build_${NAME}_stills"; rc=$?; set -e
-    step build _stills "$t" "$rc"
+    P_="${PFX:-_s}"
+    export LPBF_QUEUES="{\"${P_}1\":\"0:300\",\"${P_}2\":\"300:1350\",\"${P_}3\":\"1350:2100\",\"${P_}4\":\"2100:3450\",\"${P_}5\":\"3450:4050\"}"
+    ST=_stills; RL=()
+    if [ "$MODE" = relight ]; then ST="_stills${P_}"; RL=(--relight); fi
+    t=$(date +%s); echo "[$(stamp)] $MODE $NAME (stills ${STILLS:-none}, queues $LPBF_QUEUES)"
+    bash "$B/build.sh" "$NAME" "${RL[@]}" --look "$LOOK" --tag "$ST" --stills "${STILLS:-150}"
+    set +e; wait_step "build_${NAME}$ST"; rc=$?; set -e
+    step "$MODE" "$ST" "$t" "$rc"
     python3 -c "import json,sys; r=json.load(open(sys.argv[1])); print('build ok:', r.get('ok'), 'stage', r.get('stage'), 'seconds', r.get('seconds'), 'objects', r.get('objects'), 'light_keys', r.get('light_keys'), 'extra queues', sorted(r.get('extra_queues') or {})); [print('fallback:', x[:200]) for x in r.get('fallbacks', [])[:20]]" \
-        "$LPBF_WORK/lpbf/bundles/$NAME/build_result_stills.json" || true
-    t=$(date +%s); echo "[$(stamp)] render stills"
-    bash "$B/render.sh" "$NAME" --tag _stills
-    set +e; wait_step "render_${NAME}_stills"; rc=$?; set -e
-    step render _stills "$t" "$rc"
-    bash "$B/encode.sh" "$NAME" --tag _stills --stills || true
+        "$LPBF_WORK/lpbf/bundles/$NAME/build_result$ST.json" || true
+    t=$(date +%s); echo "[$(stamp)] render stills $ST"
+    bash "$B/render.sh" "$NAME" --tag "$ST"
+    set +e; wait_step "render_${NAME}$ST"; rc=$?; set -e
+    step render "$ST" "$t" "$rc"
+    bash "$B/encode.sh" "$NAME" --tag "$ST" --stills || true
     # keep the user folder this build leaves (its compiled shaders) for the render jobs
     tar -cf "$W/epic_config_built.tar.tmp" -C "$LOCAL/home" . && mv -f "$W/epic_config_built.tar.tmp" "$W/epic_config_built.tar"
 else
@@ -113,7 +120,7 @@ else
 fi
 
 # PROVENANCE.json for this job: what ran, where, from what, and every output with its size and sha256
-python3 - "$W" "$SLURM_JOB_ID" "$MODE" "${TAGS:-_stills}" "$T0" <<'PY'
+python3 - "$W" "$SLURM_JOB_ID" "$MODE" "${TAGS:-${ST:-_stills}}" "$T0" <<'PY'
 import hashlib, json, os, platform, subprocess, sys, time
 w, job, mode, tags, t0 = sys.argv[1:6]
 lp = os.path.join(w, "work", "lpbf")
@@ -133,8 +140,8 @@ for tag in tags.split():
         if os.path.exists(p):
             outs.append(entry(p))
     st = os.path.join(lp, "out", "stills")
-    if tag == "_stills" and os.path.isdir(st):
-        outs += [entry(os.path.join(st, f)) for f in sorted(os.listdir(st)) if f.startswith("dec18_stills")]
+    if tag.startswith("_stills") and os.path.isdir(st):
+        outs += [entry(os.path.join(st, f)) for f in sorted(os.listdir(st)) if f.startswith("dec18%s_" % tag)]
     fr = os.path.join(lp, "frames", "dec18%s" % tag)
     n = len([f for f in os.listdir(fr) if f.endswith(".png")]) if os.path.isdir(fr) else 0
     outs.append(dict(path=os.path.relpath(fr, w), png_frames=n))

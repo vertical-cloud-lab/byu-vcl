@@ -741,6 +741,21 @@ def stage_lightkeys():
         RESULT["light_keys"] = None
         return
     seq = unreal.load_asset(SEQ)
+    # a relight replaces the light actors, so the bindings an earlier build or relight made for them point at
+    # nothing (or, if a new actor took the old one's name, would key it twice): take them out first
+    try:
+        gone = 0
+        for b in list(seq.get_bindings()):
+            nm = str(b.get_display_name())
+            if nm in ("Sun", "Sky", "Backdrop") or nm.startswith("Glow"):
+                for c in list(b.get_child_possessables()):
+                    c.remove()
+                b.remove()
+                gone += 1
+        if gone:
+            log("light keys: %d old bindings removed" % gone)
+    except Exception as e:
+        note("old light-key bindings: %s" % str(e).splitlines()[0][:120], True)
     eas = subsystem("EditorActorSubsystem")
     actors = {a.get_actor_label(): a for a in eas.get_all_level_actors()}
     lin = enum("MovieSceneKeyInterpolation", "LINEAR")
