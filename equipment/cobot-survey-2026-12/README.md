@@ -230,7 +230,93 @@ Buy complete sets.
 
 ## 4. Equivalents to the UR12e
 
-Not yet filled in.
+[`equivalents.csv`](equivalents.csv) has 41 arms from 20 makers, with the UR12e itself as the first row. The data
+comes from the makers' data sheets, manuals and catalogs where they could be read. Every row lists its sources, and
+anything taken from a reseller, an aggregator or a search snippet says so in `notes`. The last six columns are the
+vertical lab's fit (section 5): what the MiR250 carries (`mir_mass_kg`, with the DC control box where the maker sells
+one), the difference from PR 318's budget, and the payload margin. `tools/build_equivalents.py` computes them. Kawasaki,
+Mitsubishi Electric, Epson, Franka, Kinova and Hyundai have no row, because none of them sells an arm in the band:
+Kawasaki's 10 kg CL110N reaches 1000 mm, Mitsubishi's ASSISTA is 5 kg, and Epson's AX6 is 6 kg.
+
+**The bar the UR12e sets:**
+
+* 12.5 kg at 1300 mm, repeatable to ±0.05 mm.
+* A 6-axis F/T sensor in the wrist (±100 N, accurate to ±5.5 N).
+* PL d Category 3 and EN ISO 10218-1.
+* A 33.5 kg arm.
+* A 12 kg AC control box, or the 4.3 kg OEM DC box (19-72 VDC), which UR markets for AMRs and names MiR for.
+* An official ros2_control driver and the UR+ accessory catalog.
+* $44,600-50,800 new from resellers. UR publishes no price.
+
+**Closest to a UR12e on a MiR250.** These arms are in the band (10 kg or more, about 1.2-1.4 m, ±0.05 mm or close),
+and each has force sensing or a DC controller. They are ranked for this lab. "MiR mass" is the arm plus the controller
+the MiR would carry, against PR 318's 45.3 kg (a UR10e and its 12 kg box).
+
+| Arm | kg / mm / ±mm | Force sensing | MiR mass, and power | ROS 2 driver | US support | New price |
+| --- | --- | --- | --- | --- | --- | --- |
+| **UR12e** (reference) | 12.5 / 1300 / 0.05 | wrist F/T sensor | 37.8 kg (-7.5) with the OEM DC box | official, ros2_control | UR USA (Novi, MI), distributors | $44,600-50,800 |
+| **Doosan M1013** | 10 (12 at reduced acceleration) / 1300 / 0.05 | torque sensors in all 6 joints | 43.6 kg (-1.7) with the CS-12 DC box, 22-60 VDC | official, ros2_control, with mobile-manipulator models | Malvern, PA; nearest dealer Santa Fe Springs, CA | $42,000 (Vention) |
+| **UR15** | 15 (17.5) / 1300 / 0.05 | wrist F/T sensor, ±150 N | 45.0 kg (-0.3) with the OEM DC box (UR's OEM box specs include the UR15; confirm DC with UR) | official, ros2_control | as UR12e | $53,835 (Vention) |
+| **FANUC CRX-10iA/L** | 10 / 1418 / 0.04 | built in (method not published); flange force available to ROS 2 | 60 kg (+14.7) with the AC box; needs an inverter. In-Position Technologies sells a CRX on a MiR250 (IMR250) | official, ros2_control; needs two paid controller options | FANUC America; nearest office Lake Forest, CA | quote |
+| **Neuromeka NURI12c** | 12 / 1300 / 0.03 | torque sensors in all joints; force control to 0.5 N | 41 kg (-4.3) with the controller in its base; 48 VDC or AC | official, not ros2_control | branch in Pflugerville, TX; no US dealers | quote |
+| **Omron/Techman TM12S** | 12 / 1300 / 0.03 | none built in: add an F/T sensor | 42.2 kg (-3.1) with the DC box (TM12S-M), 24-60 VDC | official, not ros2_control | Omron (Pleasanton, CA), distributors | $83,600 list (DigiKey); reportedly sold lower |
+| **Rainbow RB10-1300** | 10 / 1300 / 0.05 | none built in | 44.7 kg (-0.6) with the CB08 DC box, 48 VDC | official, ros2_control | branch in Arlington Heights, IL; 13 US dealers | about $36-39k (€33,000 in Germany) |
+| **KUKA LBR iisy 11 R1300** | 11 / 1300 / 0.05 (KUKA also prints 0.1) | torque sensors in all joints | 46.3 kg arm, plus a box of unpublished weight; DC only on KUKA's own KMR iisy | KUKA's kuka_drivers (iiQKA.OS2); this model only partly tested | Shelby Township, MI | quote |
+| **Kassow KR1410** (7 axes) | 10 / 1400 / 0.03 | none built in | 35-38 kg; the Edge Edition runs on 42-59 VDC with the controller in its base | third-party (b-robotized), maker-endorsed, early | Bosch Rexroth-owned; few US partners | $55,000 (aggregator, unverified) |
+| **Standard Bots RO1** (now "Core") | 18 / 1300 / 0.025 | torque sensing in all 6 joints | 52.5 kg (+7.2) with the AC box; needs an inverter | a thin ROS 2 bridge | Glen Cove, NY; sells direct, US phone support | $37,000-39,900 (maker) |
+| **UR17g-1300** (Gen 7) | 15 (17.5) / 1300 / 0.05 | wrist F/T sensor, ±150 N | 55.8 kg (+10.5) with the CB7 box, AC only so far | official, ros2_control | as UR12e | quote |
+
+**In the band, but a poor fit for a MiR250:**
+
+* **FANUC CRX-10iA** (1249 mm) and **CRX-20iA/L** (20 kg, 41 kg arm) are the same story as the CRX-10iA/L.
+* **Denso COBOTTA PRO 1300** (12 kg, ±0.04 mm, joint torque sensors) is 56 kg with its AC controller, and DENSO's
+  ROS 2 repository does not support its cobots.
+* **Yaskawa HC10DTP** (10 kg, ±0.05 mm, joint torque sensors, official MotoROS2) is 68.5 kg with its controller.
+  The older HC10DT is ±0.1 mm.
+* **ABB GoFa CRB 15000-12/1.27** (12 kg, ±0.02 mm, joint torque sensors) is 72 kg with its controller, AC only, and
+  its ROS 2 driver is community-maintained, with GoFa support still pending.
+* **Comau MyCo-15-1.30** (15 kg) has a 60 kg arm, and states no force sensor or safety rating.
+* **Neura MAiRA M** (12 kg, ±0.01 mm as published) is 78 kg with its controller, has no public ROS 2 driver and has
+  no US office.
+* **Agile Robots Thor 12** states no torque sensing and no safety rating, and has no ROS 2 driver.
+* **Hanwha HCR-12, HCR-12A and HCR-14** have 42-53 kg arms and 20-25 kg boxes, take F/T only as an add-on, have no
+  official ROS 2 driver and have no US office.
+* **Nachi CMZ12-01** (66 kg) and **CZ10** (61 kg) are heavy and have no ROS 2 driver.
+* **Neuromeka Indy12** (57 kg, ±0.1 mm) has been overtaken by the NURI12c.
+* **Techman TM12** (±0.1 mm) has been overtaken by the TM12S.
+* **Productive Robotics OB7-Max 12** (58 kg) has specs mostly from resellers, and no ROS 2 driver.
+* **RobCo Mighty Martha** publishes few specs and has only a ROS 1 driver.
+
+**Named in the issue or close to the band, but outside it:**
+
+* **Kassow KR1205** is 5 kg. Kassow names its arms by reach, then payload, so the 10 kg one is the KR1410.
+* **KUKA LBR iiwa 14 R820** is 14 kg but reaches only 820 mm (±0.15 mm).
+* **UR16e** is 16 kg at 900 mm.
+* **Doosan A0912S** is 9 kg at 1200 mm, but has a wrist F/T sensor and a DC controller. It is worth a look if 9 kg
+  is enough.
+* **ABB GoFa 10/1.52 and 5/0.95** fall outside the band.
+* **Doosan H2017 and H2515** have 77-79 kg arms.
+* **Techman TM14 and TM14S** reach 1100 mm.
+* **UR10g-1750** is 8 kg nominal (10 kg maximum), ±0.08 mm.
+* **Stäubli TX2touch-90L** is an industrial arm with a touch skin, 117 kg, and its specs are unverified (Stäubli's
+  site refused the agents).
+
+**Similar optics: Chinese makers, listed for completeness and not recommended.** The issue asked to leave UFactory
+out and to keep these separate. China-made industrial robots carry the Section 301 duty of an extra 25%, and Commerce
+opened a Section 232 investigation of robotics imports on 2 September 2025; no resulting action was seen by December
+2026. None of these makers is on the US Consolidated Screening List or the UFLPA list (checked 17 December 2026). The
+procurement optics of a Chinese arm in a university lab are the issue's call, not this survey's.
+
+| Arm | kg / mm / ±mm | Force sensing | US presence | Price seen |
+| --- | --- | --- | --- | --- |
+| Elite Robots CS612 | 12 / 1304 / 0.05 | none built in | Knoxville, TN | quote |
+| Aubo i10 / i12 | 10 / 1350 / 0.03; 12 / 1250 / 0.03 | none built in (the iF series adds F/T) | Romulus, MI | i10 $45,000 (US reseller) |
+| JAKA Zu 12 (S12 with F/T) | 12 / 1327 / 0.03 | S12: wrist F/T sensor | US distributor only | $29,400 (US distributor) |
+| Fairino FR10 | 10 (14 max) / 1400 / 0.05 | none built in | a North American distributor in San Diego, CA | $10,199 (US reseller) |
+| Dobot CR10A / CR12A (CR10AF with F/T) | 10 / 1300 / 0.03; 12 / 1200 / 0.03 | CR10AF: flange F/T sensor | Dallas, TX | $31,960 / $33,190 (US reseller) |
+| Han's (Huayan) Elfin E10 / E12 | 10 / 1000 / 0.03; 12 / 1800 / 0.05 | Pro versions: F/T sensor | a US office (city not given) | quote |
+
+Dobot's CC262 controller and Han's mini box come in 30-60 VDC versions, so power is not what rules these arms out.
 
 ## 5. Fit to the vertical lab
 
