@@ -30,7 +30,7 @@ env:
   # Seats "Pick a seat from the token pool" may use, each a secret named
   # CLAUDE_TOKEN_<NAME>; runs rotate across them by run number. A new seat
   # needs its name here AND a TOK_<NAME> line in both pick steps below.
-  CLAUDE_TOKEN_POOL: "STERLING MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON"
+  CLAUDE_TOKEN_POOL: "STERLING MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON BADGER KOALA LLAMA NARWHAL PENGUIN"
   # Seats tried before the rest of the pool, in this order. Empty: none.
   CLAUDE_TOKEN_PREFERRED: ""
 
@@ -318,6 +318,11 @@ jobs:
           TOK_PARROT: ${{ secrets.CLAUDE_TOKEN_PARROT }}
           TOK_OTTER: ${{ secrets.CLAUDE_TOKEN_OTTER }}
           TOK_FALCON: ${{ secrets.CLAUDE_TOKEN_FALCON }}
+          TOK_BADGER: ${{ secrets.CLAUDE_TOKEN_BADGER }}
+          TOK_KOALA: ${{ secrets.CLAUDE_TOKEN_KOALA }}
+          TOK_LLAMA: ${{ secrets.CLAUDE_TOKEN_LLAMA }}
+          TOK_NARWHAL: ${{ secrets.CLAUDE_TOKEN_NARWHAL }}
+          TOK_PENGUIN: ${{ secrets.CLAUDE_TOKEN_PENGUIN }}
           MODEL: ${{ steps.select.outputs.model }}
           SKIP_SEATS: ""
         run: |
@@ -677,6 +682,11 @@ jobs:
           TOK_PARROT: ${{ secrets.CLAUDE_TOKEN_PARROT }}
           TOK_OTTER: ${{ secrets.CLAUDE_TOKEN_OTTER }}
           TOK_FALCON: ${{ secrets.CLAUDE_TOKEN_FALCON }}
+          TOK_BADGER: ${{ secrets.CLAUDE_TOKEN_BADGER }}
+          TOK_KOALA: ${{ secrets.CLAUDE_TOKEN_KOALA }}
+          TOK_LLAMA: ${{ secrets.CLAUDE_TOKEN_LLAMA }}
+          TOK_NARWHAL: ${{ secrets.CLAUDE_TOKEN_NARWHAL }}
+          TOK_PENGUIN: ${{ secrets.CLAUDE_TOKEN_PENGUIN }}
           MODEL: ${{ steps.select.outputs.fallback_model || steps.select.outputs.model }}
           SKIP_SEATS: ${{ steps.pick.outputs.tried }}
         run: python3 "$RUNNER_TEMP/pick_seat.py"
@@ -1221,6 +1231,14 @@ jobs:
       # the session's output includes ORC paths, job ids and queue listings.
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1
+        env:
+          # Upload-only request links for the Box and OneDrive copies of ORC bundles
+          # (CLAUDE.md, ORC provenance). Read on the runner only, never sent to ORC.
+          BOX_ORC_UPLOAD_LINK: ${{ secrets.BOX_ORC_UPLOAD_LINK }}
+          ONEDRIVE_ORC_UPLOAD_LINK: ${{ secrets.ONEDRIVE_ORC_UPLOAD_LINK }}
+          # Recipients for the age-encrypted ORC artifacts (CLAUDE.md, ORC provenance). Public keys.
+          ORC_DATA_AGE_RECIPIENT: ${{ vars.ORC_DATA_AGE_RECIPIENT }}
+          CLAUDE_TRANSCRIPT_AGE_RECIPIENT: ${{ vars.CLAUDE_TRANSCRIPT_AGE_RECIPIENT || 'age1kf0wgmqu2h03tmr3v5q48ql4dwafyhf7m7fdamhlns7kdlqv03kq2e69pf' }}
         with:
           claude_code_oauth_token: ${{ secrets[format('CLAUDE_TOKEN_{0}', steps.pick.outputs.seat)] || secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # claude-code-action v1.0.273+ denies python, pip, node and other code-running
@@ -1240,6 +1258,27 @@ jobs:
             ${{ steps.select.outputs.primary_args }}
             --permission-mode bypassPermissions
             --thinking-display summarized
+
+      # Whatever the session left in $RUNNER_TEMP/orc-artifacts/ goes out as one artifact, for
+      # orc-data.yml. The repo is public and anyone signed in can download its artifacts, so only
+      # .age files and MANIFEST.csv (names, sizes, sha256) may be there; anything else stops the upload.
+      - name: Refuse unencrypted ORC artifacts
+        if: always()
+        run: |
+          d="$RUNNER_TEMP/orc-artifacts"
+          [ -d "$d" ] || exit 0
+          bad="$(find "$d" -type f ! -name '*.age' ! -name 'MANIFEST.csv' | head -5)"
+          if [ -n "$bad" ]; then echo "unencrypted files in $d, not uploading: $bad"; rm -rf "$d"; exit 1; fi
+
+      - name: Upload the ORC data (encrypted)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-${{ github.run_id }}
+          path: ${{ runner.temp }}/orc-artifacts/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
 
       - name: Close the ORC connection
         if: always()

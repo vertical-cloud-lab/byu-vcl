@@ -53,7 +53,7 @@ env:
   BACKUP_ASSIGNEE: sgbaird
   # The seat pool, as in claude.yml. A new seat needs its name here AND a
   # TOK_<NAME> line in the pick step below, as well as in claude.yml.
-  CLAUDE_TOKEN_POOL: "STERLING MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON"
+  CLAUDE_TOKEN_POOL: "STERLING MONGOOSE ELEPHANT DOLPHIN GOSHAWK HEDGEHOG MEERKAT MOOSE NEWT PANTHER PARROT OTTER FALCON BADGER KOALA LLAMA NARWHAL PENGUIN"
   CLAUDE_TOKEN_PREFERRED: ""
 
 jobs:
@@ -180,6 +180,11 @@ jobs:
           TOK_PARROT: ${{ secrets.CLAUDE_TOKEN_PARROT }}
           TOK_OTTER: ${{ secrets.CLAUDE_TOKEN_OTTER }}
           TOK_FALCON: ${{ secrets.CLAUDE_TOKEN_FALCON }}
+          TOK_BADGER: ${{ secrets.CLAUDE_TOKEN_BADGER }}
+          TOK_KOALA: ${{ secrets.CLAUDE_TOKEN_KOALA }}
+          TOK_LLAMA: ${{ secrets.CLAUDE_TOKEN_LLAMA }}
+          TOK_NARWHAL: ${{ secrets.CLAUDE_TOKEN_NARWHAL }}
+          TOK_PENGUIN: ${{ secrets.CLAUDE_TOKEN_PENGUIN }}
           MODEL: ${{ env.REVIEW_MODEL }}
           SKIP_SEATS: ""
         run: |
