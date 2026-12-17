@@ -5,11 +5,14 @@
 Re-runs the campaign (the same seed gives the same run), then draws each day: the vertical lab's floor (PR 318) with
 every station that is busy that day lit in its node's stage color (hatched: DAL's or BYU's own equipment before the
 in-house station is online; the floor is grayed until the facility is ready), the outside services below, the network's
-nodes lit as their stations work, the gates as they are reached, and the best coupon margin so far. Frames go straight
-into the MP4 through ffmpeg (imageio-ffmpeg); nothing is written per frame.
+nodes lit as their stations work, the gates as they are reached, and the best coupon margin so far. With thread 3's
+test matrix in ``out/parts6/sources/`` the run carries its qualification program, and the rows in progress are named
+under the outside services. Frames go straight into the MP4 through ffmpeg (imageio-ffmpeg); nothing is written per
+frame; a long campaign advances more than one day a frame so the video stays near 30 s.
 """
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -25,6 +28,7 @@ from twin.parts6 import dagfig as D  # noqa: E402
 from twin.parts6 import engine as E  # noqa: E402
 from twin.parts6 import network as N  # noqa: E402
 from twin.parts6 import policies as P  # noqa: E402
+from twin.parts6 import sources as SRC  # noqa: E402
 from twin.parts6 import stations as S  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "out" / "parts6"
@@ -43,6 +47,9 @@ STAGE_OF_ROLE = {"hpc": "composition", "doser": "powder", "atomizer": "powder", 
                  "shop": "properties", "tensile": "properties", "tensile_ext": "properties",
                  "tensile_hot": "properties", "fatigue": "properties", "cryo": "properties", "lfa": "properties",
                  "ct": "part", "accept_rig": "part", "qual_ext": "part"}
+GATE_SHORT = {"D1": "print window", "D2": "coupon screen", "D3": "first article", "G1": "feedstock",
+              "G2": "process locked", "G3": "design values", "G4": "part qualified", "G5": "approved",
+              "G1_old": "print window"}
 NODE_OF = {"atomize": "atomize", "powder QC": "sieve", "oxygen": "sieve", "coupons": "print", "fatigue": "fatigue",
            "cryo": "cryo", "thermal": "thermal", "first article": "accept", "qualification": "qual"}
 
@@ -58,14 +65,20 @@ def node_of(what, role, part_nodes):
     return k if k in part_nodes else None
 
 
-def render(part_id, arm, seed, path, days=None, fps=24):
+def render(part_id, arm, seed, path, days=None, fps=24, max_frames=720):
     import imageio.v2 as imageio
+    SRC.apply()
     part = N.PARTS[part_id]
-    r = E.Run(part_id, arm, seed, E.DAYS if days is None else days)
+    r = E.Run(part_id, arm, seed, 1826 if days is None else days)
     rep = r.run(P.ARMS[arm](r, seed))
     g = rep["gates_d"]
-    end = (g["G4"] + 25) if g["G4"] else min(r.days, 900)
+    gk_all = rep["gate_keys"]
+    glab = rep["gate_labels"]
+    fin = gk_all[-1]
+    end = (g[fin] + 25) if g[fin] else min(r.days, 900)
     end = int(min(end, r.days))
+    step = max(1, math.ceil(end / max_frames))
+    qname = {x["id"]: x["test"] for x in (part.extra or {}).get("qual_rows", [])}
     room = rep["room_d"]
     nodes = N.build(part)
     keys = [n.key for n in nodes]
@@ -78,16 +91,24 @@ def render(part_id, arm, seed, path, days=None, fps=24):
     writer = imageio.get_writer(str(path), fps=fps, codec="libx264", quality=7, macro_block_size=8,
                                 ffmpeg_log_level="error")
     pos, _ = D.layout(nodes)
-    n_frames = end + 1
-    for day in range(0, n_frames):
+    days_drawn = list(range(0, end + 1, step))
+    if days_drawn[-1] != end:
+        days_drawn.append(end)
+    for day in days_drawn:
         fig.clf()
         axF = fig.add_axes((0.01, 0.20, 0.56, 0.72))
         axN = fig.add_axes((0.58, 0.40, 0.41, 0.52))
         axT = fig.add_axes((0.06, 0.05, 0.9, 0.12))
-        t0, t1 = day, day + 1
+        t0, t1 = day, day + step
         act = [log[i] for i in np.nonzero((starts < t1) & (ends > t0))[0]]
         busy_floor, busy_out, busy_nodes = {}, {}, set()
+        q_rows = []
         for s_, e_, st, what in act:
+            if st.startswith("q:"):                                # a row of thread 3's qualification program
+                busy_out["qual_ext"] = D.COLOR["part"]
+                busy_nodes.add("qual")
+                q_rows.append((what, st[2:]))
+                continue
             role = st.split("@")[0]
             nd = node_of(what, role, keys)
             if nd:
@@ -124,10 +145,17 @@ def render(part_id, arm, seed, path, days=None, fps=24):
                      color="white" if c else "#78909c", rotation=0, wrap=True)
         axF.text(S.ROOM[0] + 100, S.ROOM[2] - 900, "outside services", fontsize=7.5, color="#546e7a",
                  style="italic")
-        axF.set_ylim(S.ROOM[2] - 4000, S.ROOM[3] + 500)
+        if q_rows:
+            q_rows = sorted(set(q_rows))
+            txt = "; ".join(f"{w.split()[1]} {qname.get(w.split()[1], '').split('(')[0].strip()[:28]}"
+                            for w, where in q_rows[:3])
+            more = f" (+{len(q_rows) - 3} more)" if len(q_rows) > 3 else ""
+            axF.text(S.ROOM[0] + 100, S.ROOM[2] - 4700, "thread 3 rows in progress: " + txt + more, fontsize=7.2,
+                     color="#00897b", fontweight="bold")
+        axF.set_ylim(S.ROOM[2] - 5200, S.ROOM[3] + 500)
         # network nodes
         axN.set_xlim(0, 15.4)
-        axN.set_ylim(0.5, 7.6)
+        axN.set_ylim(-0.25, 7.6)
         axN.axis("off")
         for i, n in enumerate(nodes):
             x, y = pos[n.key]
@@ -142,13 +170,17 @@ def render(part_id, arm, seed, path, days=None, fps=24):
                 (xa, ya), (xb, yb) = pos[p_], pos[n.key]
                 axN.annotate("", xy=(xb - 0.85, yb), xytext=(xa + 0.85, ya),
                              arrowprops=dict(arrowstyle="-|>", color="#9e9e9e", lw=0.7))
-        gx = 0.3
-        for gk in ("G1", "G2", "G3", "G4"):
-            reached = g[gk] is not None and g[gk] <= day
-            axN.text(gx, 0.9, f"{gk} {('day %.0f' % g[gk]) if reached else '...'}", fontsize=9, fontweight="bold",
-                     color="white" if reached else "#90a4ae",
-                     bbox=dict(boxstyle="round,pad=0.3", fc="#37474f" if reached else "#eceff1", ec="none"))
-            gx += 3.8
+        rows_of = [[k for k in gk_all if k.startswith("D")], [k for k in gk_all if k.startswith("G")]]
+        for yb, row in zip((0.95, 0.15), rows_of):
+            gx = 0.2
+            wbox = 15.2 / max(1, len(row))
+            for gk in row:
+                reached = g[gk] is not None and g[gk] <= day
+                lab_ = GATE_SHORT.get(gk, glab[gk]) if "D1" in gk_all else glab[gk]
+                axN.text(gx, yb, f"{gk} {lab_}\n{('day %.0f' % g[gk]) if reached else '...'}",
+                         fontsize=7.2, fontweight="bold", color="white" if reached else "#90a4ae", va="center",
+                         bbox=dict(boxstyle="round,pad=0.3", fc="#37474f" if reached else "#eceff1", ec="none"))
+                gx += wbox
         axN.set_title(f"{part.id} ({part.material.split(' (')[0]}), {P.ARM_LABEL[arm]}, seed {seed}",
                       fontsize=11, fontweight="bold")
         # timeline and best margin
@@ -163,7 +195,7 @@ def render(part_id, arm, seed, path, days=None, fps=24):
         axT.axvline(day, color="#263238", lw=1.0)
         if room:
             axT.axvspan(0, room, color="#b0bec5", alpha=0.25, lw=0)
-        for gk in ("G1", "G2", "G3", "G4"):
+        for gk in gk_all:
             if g[gk] is not None and g[gk] <= day:
                 axT.axvline(g[gk], color="#37474f", lw=0.8, ls=":")
                 axT.text(g[gk], 0.22, gk, fontsize=7, ha="center")
@@ -176,8 +208,8 @@ def render(part_id, arm, seed, path, days=None, fps=24):
         fig.canvas.draw()
         img = np.asarray(fig.canvas.buffer_rgba())[:, :, :3]
         writer.append_data(img)
-        if day == n_frames - 1:
-            for _ in range(fps * 2):
+        if day == days_drawn[-1]:
+            for _ in range(fps * 3):
                 writer.append_data(img)
     writer.close()
     plt.close(fig)

@@ -1,10 +1,11 @@
-"""Calendar time to each qualification gate, per part and arm: the median seed and the band across seeds; the
-benchmark table across arms; the figures.
+"""Benchmark tables and figures from the part campaigns.
 
-    python -m twin.parts6.report [runs.jsonl]       # out/parts6/summary.json, tables.md, fig/gates.png, fig/curves.png
+    python -m twin.parts6.report [runs.jsonl] [outdir]   # summary.json, tables.md, fig/gates.png, fig/curves.png
 
-A gate a seed never reached within the horizon counts as later than the horizon: medians and bands are taken over
-all seeds with those runs ordered last, and a median that falls on one is reported as "not reached".
+Reads whatever gates the runs carry: with thread 3's test matrix, the three discovery milestones (D1 print window,
+D2 coupon screen, D3 first article on FT-1) and thread 3's five qualification gates (G1 feedstock accepted, G2
+process locked, G3 design values in hand, G4 part qualified, G5 approved for flight or service); without it, the
+four placeholder gates G1-G4. Days count from the day the money arrives. Every number is simulated.
 """
 from __future__ import annotations
 
@@ -17,18 +18,27 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "out" / "parts6"
-GATES = ("G1", "G2", "G3", "G4")
-GATE_NAME = {"G1": "print window", "G2": "coupon allowables", "G3": "first article", "G4": "qualified"}
+GATE_LABEL_OLD = {"G1": "print window", "G2": "coupon allowables", "G3": "first article", "G4": "qualified"}
 ARMS = ("pkgfn", "bofn", "gp", "conventional")
+# categorical slots 1-4 of the dataviz reference palette, in fixed order (validated: CVD and normal-vision separation
+# pass on white; three sit below 3:1 contrast, so every mark also has a legend and tables.md is the table view)
+ARM_COL = {"pkgfn": "#257de0", "bofn": "#f47230", "gp": "#00b894", "conventional": "#f2a600"}
+DPM = 365.25 / 12.0          # days a month
 
 
 def load(path=None):
     path = Path(path) if path else OUT / "runs" / "runs.jsonl"
-    rows = [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
-    return rows
+    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
 
 
-def q(vals, horizon, p):
+def keys_of(rows):
+    r = rows[0]
+    keys = list(r.get("gate_keys") or GATE_LABEL_OLD)
+    lab = dict(r.get("gate_labels") or GATE_LABEL_OLD)
+    return keys, lab
+
+
+def q(vals, p):
     """Percentile ``p`` of gate days with not-reached as +inf; None if it falls on a not-reached run."""
     v = np.array([x if x is not None else math.inf for x in vals], float)
     v.sort()
@@ -39,55 +49,83 @@ def q(vals, horizon, p):
     return float(v[lo] + (v[hi] - v[lo]) * (k - lo))
 
 
-def stats(rows, horizon):
+def stats(rows, keys):
     out = {}
-    for g in GATES:
-        vals = [r["gates_d"][g] for r in rows]
-        usd = [r["gates_usd"][g] for r in rows if r["gates_usd"][g] is not None]
-        out[g] = dict(n=len(vals), reached=sum(v is not None for v in vals), median=q(vals, horizon, 50),
-                      p25=q(vals, horizon, 25), p75=q(vals, horizon, 75),
-                      min=min([v for v in vals if v is not None], default=None),
-                      max=max([v for v in vals if v is not None], default=None) if all(v is not None for v in vals)
-                      else None, usd_median=float(np.median(usd)) if usd else None,
-                      days=vals)
+    for g in keys:
+        vals = [r["gates_d"].get(g) for r in rows]
+        usd = [r["gates_usd"].get(g) for r in rows if r["gates_usd"].get(g) is not None]
+        fin = [v for v in vals if v is not None]
+        out[g] = dict(n=len(vals), reached=len(fin), median=q(vals, 50), p25=q(vals, 25), p75=q(vals, 75),
+                      min=min(fin, default=None), max=max(fin) if fin and len(fin) == len(vals) else None,
+                      usd_median=float(np.median(usd)) if usd else None, days=vals)
     return out
 
 
-def median_seed(rows, gate="G4"):
-    """The seed whose time to the gate is the median (not-reached last); falls back to earlier gates."""
-    for g in (gate, "G3", "G2", "G1"):
-        vals = [(r["gates_d"][g] if r["gates_d"][g] is not None else math.inf, r["seed"]) for r in rows]
+def median_seed(rows, keys):
+    """The seed whose time to the last gate is the median (not reached counts as last); else an earlier gate."""
+    for g in reversed(keys):
+        vals = sorted((r["gates_d"].get(g) if r["gates_d"].get(g) is not None else math.inf, r["seed"])
+                      for r in rows)
         if sum(np.isfinite(v) for v, _ in vals) * 2 >= len(vals):
-            vals.sort()
             return vals[(len(vals) - 1) // 2][1], g
     return rows[0]["seed"], None
 
 
+def _value_month(part):
+    v = (part.extra or {}).get("value_month_usd")
+    if v:
+        return float(v), "thread 1: value of qualifying a month earlier (benefit a year / 12, middle case)"
+    return part.volume_per_yr * part.price_usd / 12.0, "placeholder: a month of sales (volume x price / 12)"
+
+
 def summarize(rows):
     from twin.parts6 import network as N
-    horizon = max(r["days"] for r in rows)
-    S = {"horizon_days": horizon, "parts": {}, "sources": rows[0].get("sources"), "commit": rows[0].get("tag")}
+    from twin.parts6 import sources as SRC
+    src = rows[0].get("sources") or {}
+    if any((src.get(k) or {}).get("source", "placeholder") != "placeholder" for k in ("values", "gates")):
+        SRC.apply()
+    keys, lab = keys_of(rows)
+    H = max(r["days"] for r in rows)
+    final = keys[-1]
+    S = {"horizon_days": H, "gate_keys": keys, "gate_labels": lab, "final": final,
+         "qual_gate": "G4" if "G5" in keys else final, "parts": {}, "sources": src,
+         "commit": sorted({r.get("tag") for r in rows if r.get("tag")}), "runs": len(rows)}
     for pid, part in N.PARTS.items():
         S["parts"][pid] = {}
+        vm, vm_src = _value_month(part)
         for arm in ARMS:
             rr = [r for r in rows if r["part"] == pid and r["arm"] == arm]
             if not rr:
                 continue
-            st = stats(rr, horizon)
-            ms, mg = median_seed(rr)
-            vpy = part.volume_per_yr * part.price_usd
-            g4 = st["G4"]["median"]
+            st = stats(rr, keys)
+            ms, mg = median_seed(rr, keys)
+            med = lambda f: float(np.median([f(r) for r in rr]))
             S["parts"][pid][arm] = dict(
                 seeds=len(rr), gates=st, median_seed=ms, median_seed_gate=mg,
-                spend_total_median=float(np.median([r["spend_total"] for r in rr])),
-                cpu_s_median=float(np.median([r["cpu_s"] for r in rr])),
-                lots_median=float(np.median([r["counts"]["lots"] for r in rr])),
-                runs_median=float(np.median([r["counts"]["runs"] for r in rr])),
-                bars_median=float(np.median([r["counts"]["bars"] for r in rr])),
-                fa_fail_median=float(np.median([r["counts"]["fa_fail"] for r in rr])),
-                room_d_median=float(np.median([r["room_d"] for r in rr])) if rr[0].get("room_d") else None,
-                value_per_yr=vpy, value_source=part.value_source,
-                value_forgone_to_G4=None if g4 is None else round(vpy * g4 / 365.0, 0))
+                spend_total_median=med(lambda r: r["spend_total"]),
+                spend_qual_median=med(lambda r: r["spend_usd"].get("qual", 0.0)),
+                cpu_s_median=med(lambda r: r.get("cpu_s", 0.0)),
+                lots_median=med(lambda r: r["counts"]["lots"]), runs_median=med(lambda r: r["counts"]["runs"]),
+                bars_median=med(lambda r: r["counts"]["bars"]),
+                fa_fail_median=med(lambda r: r["counts"]["fa_fail"]),
+                dv_fail_median=med(lambda r: r["counts"].get("dv_fail", 0)),
+                qual_fail_median=med(lambda r: r["counts"]["qual_fail"]),
+                programs_median=med(lambda r: r["counts"].get("programs", r["counts"].get("qual", 0))),
+                room_d_median=med(lambda r: r["room_d"] or 0.0),
+                value_month_usd=vm, value_source=vm_src)
+        conv = S["parts"][pid].get("conventional")
+        for arm, x in S["parts"][pid].items():
+            for g in (S["qual_gate"], final):
+                xm = x["gates"][g]["median"]
+                cm = conv["gates"][g]["median"] if conv else None
+                months, bound = None, False
+                if xm is not None and cm is not None:
+                    months = (cm - xm) / DPM
+                elif xm is not None and cm is None:
+                    months, bound = (H - xm) / DPM, True       # the conventional lab is later than the horizon
+                x[f"months_saved_{g}"] = None if months is None else round(months, 2)
+                x[f"months_saved_{g}_is_lower_bound"] = bound
+                x[f"value_saved_{g}_usd"] = None if months is None else round(months * vm, 0)
     return S
 
 
@@ -98,88 +136,131 @@ def fmt_d(x):
 def band(g):
     lo = "-" if g["p25"] is None else f"{g['p25']:,.0f}"
     hi = "not reached" if g["p75"] is None else f"{g['p75']:,.0f}"
-    return f"{lo} to {hi}"
+    return f"{lo}-{hi}"
+
+
+def cell(g):
+    return f"**{fmt_d(g['median'])}** ({band(g)}; {g['reached']}/{g['n']})"
+
+
+def money(x, unit=1e3, suf="k"):
+    return "-" if x is None else f"${x / unit:,.{0 if unit == 1e3 else 1}f}{suf}"
 
 
 def tables(S) -> str:
     from twin.parts6 import network as N
     from twin.parts6 import policies as P
-    H = S["horizon_days"]
-    L = []
-    L.append(f"Everything here is simulated. Horizon {H:,} days (five years), no stopping rule, "
-             f"{min(a['seeds'] for p in S['parts'].values() for a in p.values())} seeds per arm and part. Days from "
-             "the day the money arrives; the vertical lab's facility is ready between day 60 and day 100 (drawn per "
-             "seed). Median seed, then the band across seeds (25th to 75th percentile); \"not reached\" means "
-             "later than the horizon.\n")
-    L.append("## Benchmark: days to qualification (G4) by part and arm\n")
-    L.append("| Part | " + " | ".join(P.ARM_LABEL[a] for a in ARMS) + " |")
-    L.append("|---|" + "---|" * len(ARMS))
-    for pid, d in S["parts"].items():
-        cells = []
-        for a in ARMS:
-            if a not in d:
-                cells.append("")
-                continue
-            g = d[a]["gates"]["G4"]
-            cells.append(f"**{fmt_d(g['median'])}** ({band(g)}; {g['reached']}/{g['n']})")
-        L.append(f"| {pid} | " + " | ".join(cells) + " |")
-    # aggregate: speed-up against the conventional lab, by gate (geometric mean over parts with both reached)
-    L.append("\n## Benchmark across arms: every gate, all six parts\n")
-    L.append("| Arm | G1 median days (range over parts) | G2 | G3 | G4 | parts qualified (median seed) | seeds "
-             "qualified | speed-up to G2 vs conventional | speed-up to G4 vs conventional | spend to G4, median "
-             "($k) |")
-    L.append("|---|---|---|---|---|---|---|---|---|---|")
+    H, keys, lab, final, qg = S["horizon_days"], S["gate_keys"], S["gate_labels"], S["final"], S["qual_gate"]
+    seeds = min(a["seeds"] for p in S["parts"].values() for a in p.values())
+    L = [f"Every number here is simulated. {S['runs']} campaigns: {seeds} seeds per arm and part, a "
+         f"{H:,}-day horizon (five years), no stopping rule. Days count from the day the money arrives; the "
+         "vertical lab's facility is ready between day 60 and day 100 (drawn per seed). A cell is the median seed "
+         "in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate; \"not "
+         "reached\" means later than the horizon. Gates: " +
+         "; ".join(f"{k} {lab[k]}" for k in keys) + ".\n"]
+    src = S.get("sources") or {}
+    for k, name in (("values", "Values"), ("gates", "Gates")):
+        s = src.get(k) or {}
+        if s.get("source", "placeholder") == "placeholder":
+            L.append(f"{name}: placeholders (labeled PH1/PH3 in network.py).")
+        else:
+            L.append(f"{name}: {s.get('source')} at DAL commit {str(s.get('commit'))[:7]} (branch "
+                     f"`{s.get('branch')}`, issue {s.get('issue')}).")
+    L.append("")
+    for g in ([qg, final] if qg != final else [final]):
+        L.append(f"## Benchmark: days to {g} ({lab[g]}) by part and arm\n")
+        L.append("| Part | " + " | ".join(P.ARM_LABEL[a] for a in ARMS) + " |")
+        L.append("|---|" + "---|" * len(ARMS))
+        for pid, d in S["parts"].items():
+            L.append(f"| {pid} | " + " | ".join(cell(d[a]["gates"][g]) if a in d else "" for a in ARMS) + " |")
+        L.append("")
+    L.append("## Benchmark across arms: the median part at every gate\n")
+    L.append("Each cell is the median over the six parts of the part's median-seed days (parts whose median seed "
+             "reached the gate / 6). Parts that never reach a gate are left out of that cell's median, so read it "
+             "with the count.\n")
+    L.append("| Arm | " + " | ".join(f"{k} {lab[k]}" for k in keys) + " |")
+    L.append("|---|" + "---|" * len(keys))
     for a in ARMS:
         row = [P.ARM_LABEL[a]]
-        for g in GATES:
-            ms = [d[a]["gates"][g]["median"] for d in S["parts"].values() if a in d]
-            fin = [m for m in ms if m is not None]
-            row.append(f"{np.median(fin):,.0f} ({min(fin):,.0f}-{max(fin):,.0f}; {len(fin)}/6)" if fin else
-                       "not reached")
-        nq = sum(1 for d in S["parts"].values() if a in d and d[a]["gates"]["G4"]["median"] is not None)
-        row.append(f"{nq}/6")
-        sq = sum(d[a]["gates"]["G4"]["reached"] for d in S["parts"].values() if a in d)
-        tot = sum(d[a]["gates"]["G4"]["n"] for d in S["parts"].values() if a in d)
-        row.append(f"{sq}/{tot}")
-        for g in ("G2", "G4"):
+        for g in keys:
+            fin = [d[a]["gates"][g]["median"] for d in S["parts"].values() if a in d
+                   and d[a]["gates"][g]["median"] is not None]
+            row.append(f"{np.median(fin):,.0f} ({len(fin)}/6)" if fin else "none (0/6)")
+        L.append("| " + " | ".join(row) + " |")
+    L.append("\n## What the speed is worth\n")
+    L.append(f"Speed-up: the conventional lab's median days over the arm's, geometric mean over the parts where both "
+             f"reached the gate. Value: months earlier than the conventional lab at the median seed times the part's "
+             f"value per month, summed over parts; where the conventional lab's median seed misses the horizon the "
+             f"months are counted to day {H:,} only (a lower bound, marked >=).\n")
+    L.append(f"| Arm | seeds reaching {qg} | seeds reaching {final} | speed-up to {qg} | speed-up to {final} | "
+             f"value of reaching {qg} sooner | value of reaching {final} sooner | spend to {final} (median part) | "
+             "of which qualification |")
+    L.append("|---|---|---|---|---|---|---|---|---|")
+    for a in ARMS:
+        row = [P.ARM_LABEL[a]]
+        for g in (qg, final):
+            sq = sum(d[a]["gates"][g]["reached"] for d in S["parts"].values() if a in d)
+            tot = sum(d[a]["gates"][g]["n"] for d in S["parts"].values() if a in d)
+            row.append(f"{sq}/{tot}")
+        for g in (qg, final):
             r = []
             for d in S["parts"].values():
                 if a in d and "conventional" in d:
                     x, c = d[a]["gates"][g]["median"], d["conventional"]["gates"][g]["median"]
                     if x is not None and c is not None and x > 0:
                         r.append(c / x)
-            row.append(f"{math.exp(np.mean(np.log(r))):.2f}x (n={len(r)})" if r else "-")
-        us = [d[a]["gates"]["G4"]["usd_median"] for d in S["parts"].values() if a in d and
-              d[a]["gates"]["G4"]["usd_median"] is not None]
-        row.append(f"{np.median(us) / 1000:,.0f}" if us else "-")
+            row.append(f"{math.exp(np.mean(np.log(r))):.2f}x (n={len(r)})" if r and a != "conventional" else "-")
+        for g in (qg, final):
+            vals = [d[a].get(f"value_saved_{g}_usd") for d in S["parts"].values() if a in d]
+            lb = any(d[a].get(f"months_saved_{g}_is_lower_bound") for d in S["parts"].values() if a in d)
+            v = [x for x in vals if x is not None]
+            row.append("-" if a == "conventional" or not v else (">= " if lb else "") + money(sum(v), 1e6, "M"))
+        us = [d[a]["gates"][final]["usd_median"] for d in S["parts"].values() if a in d and
+              d[a]["gates"][final]["usd_median"] is not None]
+        uq = [d[a]["spend_qual_median"] for d in S["parts"].values() if a in d]
+        row.append(money(np.median(us)) if us else "-")
+        row.append(money(np.median(uq)) if uq else "-")
         L.append("| " + " | ".join(row) + " |")
-    L.append("\nSpeed-up: the conventional lab's median days over the arm's, geometric mean over the parts where both "
-             "reached the gate at the median seed.\n")
+    L.append("")
     for pid, d in S["parts"].items():
         part = N.PARTS[pid]
+        any_x = next(iter(d.values()))
         L.append(f"## {pid}: {part.name} ({part.material})\n")
-        L.append(f"Value: {part.volume_per_yr:,.0f} a year at ${part.price_usd:,.0f} ({part.value_source}). "
-                 f"FT-1 piece: {part.ft1_piece}.\n")
-        L.append("| Arm | G1 print window | G2 coupon allowables | G3 first article | G4 qualified | spend to G4 "
-                 "(median, $k) | value forgone to G4 ($k) | lots / atomizer runs / bars (median) | first articles "
-                 "failed (median) | median seed |")
-        L.append("|---|---|---|---|---|---|---|---|---|---|")
+        e = part.extra or {}
+        L.append(f"Value: {money(any_x['value_month_usd'])} a month earlier ({any_x['value_source']}); "
+                 f"{part.volume_per_yr:,.0f} a year at {money(part.price_usd)} each"
+                 + (f" ({e.get('unit_counted')})" if e.get("unit_counted") else "") + f". FT-1 piece: "
+                 f"{part.ft1_piece}.\n")
+        if e.get("qual_rows"):
+            rows = e["qual_rows"]
+            L.append(f"Qualification program (thread 3): {len(rows)} rows, ${sum(r['clo'] for r in rows) / 1e3:,.0f}k-"
+                     f"${sum(r['chi'] for r in rows) / 1e3:,.0f}k; {e.get('q_lots')} powder lot(s) for G1; design "
+                     f"values from {e.get('dv_specimens')} specimens.\n")
+        L.append("| Arm | " + " | ".join(f"{k} {lab[k]}" for k in keys) + f" | spend to {final} (median) | "
+                 "first articles / design values / qualifications failed (median) | months sooner than "
+                 f"conventional, {final} | median seed |")
+        L.append("|---|" + "---|" * (len(keys) + 4))
         for a in ARMS:
             if a not in d:
                 continue
             x = d[a]
-            cells = []
-            for g in GATES:
-                gg = x["gates"][g]
-                cells.append(f"**{fmt_d(gg['median'])}** ({band(gg)}; {gg['reached']}/{gg['n']})")
-            u4 = x["gates"]["G4"]["usd_median"]
-            vf = x["value_forgone_to_G4"]
-            L.append(f"| {P.ARM_LABEL[a]} | " + " | ".join(cells) +
-                     f" | {'-' if u4 is None else f'{u4 / 1000:,.0f}'} | {'-' if vf is None else f'{vf / 1000:,.0f}'}"
-                     f" | {x['lots_median']:.0f} / {x['runs_median']:.0f} / {x['bars_median']:.0f} | "
-                     f"{x['fa_fail_median']:.0f} | {x['median_seed']} ({x['median_seed_gate']}) |")
+            ms = x.get(f"months_saved_{final}")
+            msx = "-" if a == "conventional" or ms is None else \
+                (">= " if x.get(f"months_saved_{final}_is_lower_bound") else "") + f"{ms:,.1f}"
+            L.append(f"| {P.ARM_LABEL[a]} | " + " | ".join(cell(x["gates"][g]) for g in keys) +
+                     f" | {money(x['gates'][final]['usd_median'])} | {x['fa_fail_median']:.0f} / "
+                     f"{x['dv_fail_median']:.0f} / {x['qual_fail_median']:.0f} | {msx} | {x['median_seed']} "
+                     f"({x['median_seed_gate']}) |")
         L.append("")
     return "\n".join(L)
+
+
+def _style(ax):
+    ax.grid(axis="x", color="#e6e6e6", lw=0.6)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color("#999999")
+    ax.tick_params(colors="#666666", labelsize=8)
 
 
 def fig_gates(S, path):
@@ -187,47 +268,46 @@ def fig_gates(S, path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from twin.parts6 import policies as P
-    H = S["horizon_days"]
-    col = {"G1": "#fb8c00", "G2": "#d81b60", "G3": "#00897b", "G4": "#37474f"}
-    fig, axs = plt.subplots(3, 2, figsize=(15, 11), sharex=True)
+    H, keys, lab = S["horizon_days"], S["gate_keys"], S["gate_labels"]
+    fig, axs = plt.subplots(3, 2, figsize=(15, 13), sharex=True)
+    off = {a: (i - (len(ARMS) - 1) / 2) * 0.17 for i, a in enumerate(ARMS)}
     for ax, (pid, d) in zip(axs.ravel(), S["parts"].items()):
-        ylab = []
-        for i, a in enumerate(ARMS):
-            if a not in d:
-                continue
-            y0 = len(ARMS) - 1 - i
-            ylab.append((y0, P.ARM_LABEL[a]))
-            for j, g in enumerate(GATES):
+        for j, g in enumerate(keys):
+            y0 = len(keys) - 1 - j
+            if j % 2 == 0:
+                ax.axhspan(y0 - 0.45, y0 + 0.45, color="#f6f6f6", lw=0, zorder=0)
+            for a in ARMS:
+                if a not in d:
+                    continue
                 gg = d[a]["gates"][g]
-                y = y0 + 0.27 - j * 0.18
-                days = [v for v in gg["days"] if v is not None]
-                if days:
-                    ax.plot([min(days), max(days)], [y, y], color=col[g], lw=0.8, alpha=0.6)
+                y = y0 - off[a]
+                c = ARM_COL[a]
                 lo = gg["p25"]
                 hi = gg["p75"] if gg["p75"] is not None else H
                 if lo is not None:
-                    ax.plot([lo, hi], [y, y], color=col[g], lw=4.5, alpha=0.45, solid_capstyle="butt")
+                    ax.plot([lo, hi], [y, y], color=c, lw=2.0, solid_capstyle="round", zorder=2)
                 if gg["median"] is not None:
-                    ax.plot(gg["median"], y, "o", color=col[g], ms=6, mec="white", mew=0.8, zorder=3)
-                nr = gg["n"] - gg["reached"]
-                if nr:
-                    ax.text(H + 15, y, f"{nr} not", fontsize=6.5, color=col[g], va="center")
-        ax.set_yticks([y for y, _ in ylab])
-        ax.set_yticklabels([t for _, t in ylab], fontsize=8.5)
-        ax.set_xlim(0, H + 120)
-        ax.axvspan(60, 100, color="#90a4ae", alpha=0.15, lw=0)
-        ax.set_title(pid, fontsize=11, fontweight="bold", loc="left")
-        ax.grid(axis="x", color="#e0e0e0", lw=0.6)
-        for s in ("top", "right"):
-            ax.spines[s].set_visible(False)
+                    ax.plot(gg["median"], y, "o", color=c, ms=6.5, mec="white", mew=1.2, zorder=3)
+                else:
+                    ax.plot(H + 25, y, ">", color=c, ms=5.5, mfc="white", mew=1.2, zorder=3)
+        ax.set_yticks(range(len(keys)))
+        ax.set_yticklabels([f"{k} {lab[k]}" for k in reversed(keys)], fontsize=8.5, color="#191919")
+        ax.set_ylim(-0.6, len(keys) - 0.4)
+        ax.set_xlim(0, H + 60)
+        ax.axvspan(60, 100, color="#666666", alpha=0.12, lw=0, zorder=0)
+        ax.axvline(H, color="#999999", lw=0.8, ls=":")
+        ax.set_title(pid, fontsize=11, fontweight="bold", loc="left", color="#191919")
+        _style(ax)
     for ax in axs[-1]:
-        ax.set_xlabel("days from the day the money arrives")
-    hs = [plt.Line2D([], [], color=col[g], marker="o", lw=4, alpha=0.7, label=f"{g} {GATE_NAME[g]}") for g in GATES]
-    hs.append(plt.Rectangle((0, 0), 1, 1, color="#90a4ae", alpha=0.3, label="facility ready (day 60-100)"))
-    fig.legend(handles=hs, loc="lower center", ncol=5, fontsize=9, frameon=False)
-    fig.suptitle("Calendar time to each qualification gate: median seed (dot), 25th-75th percentile (bar), range (line); "
-                 f"{S['horizon_days']:,}-day horizon, simulated", fontsize=12, fontweight="bold")
-    fig.tight_layout(rect=(0, 0.04, 1, 0.96))
+        ax.set_xlabel("days from the day the money arrives", color="#666666")
+    hs = [plt.Line2D([], [], color=ARM_COL[a], marker="o", lw=2, mec="white", label=P.ARM_LABEL[a]) for a in ARMS]
+    hs.append(plt.Line2D([], [], color="#666666", marker=">", lw=0, mfc="white", label="median seed past the horizon"))
+    hs.append(plt.Rectangle((0, 0), 1, 1, color="#666666", alpha=0.2, label="facility ready (day 60-100)"))
+    fig.legend(handles=hs, loc="lower center", ncol=6, fontsize=9.5, frameon=False)
+    fig.suptitle(f"Simulated: calendar days to each gate, six parts, {S['runs']} campaigns (dot: median seed; "
+                 f"line: 25th-75th percentile; {H:,}-day horizon)", fontsize=12.5, fontweight="bold",
+                 color="#191919")
+    fig.tight_layout(rect=(0, 0.035, 1, 0.97))
     fig.savefig(path, dpi=110)
     plt.close(fig)
 
@@ -238,7 +318,6 @@ def fig_curves(rows, S, path):
     import matplotlib.pyplot as plt
     from twin.parts6 import policies as P
     H = S["horizon_days"]
-    col = {"pkgfn": "#d81b60", "bofn": "#1e88e5", "gp": "#fb8c00", "conventional": "#546e7a"}
     grid = np.arange(0, H + 1, 5.0)
     fig, axs = plt.subplots(2, 3, figsize=(15, 8), sharex=True)
     for ax, pid in zip(axs.ravel(), S["parts"]):
@@ -246,7 +325,7 @@ def fig_curves(rows, S, path):
             rr = [r for r in rows if r["part"] == pid and r["arm"] == a]
             if not rr:
                 continue
-            M = np.full((len(rr), len(grid)), np.nan)
+            M = np.full((len(rr), len(grid)), -1.0)
             for i, r in enumerate(rr):
                 b = r["best"]
                 if not b:
@@ -254,25 +333,23 @@ def fig_curves(rows, S, path):
                 dd = np.array([x[0] for x in b])
                 mm = np.array([x[1] for x in b])
                 idx = np.searchsorted(dd, grid, side="right") - 1
-                M[i] = np.where(idx >= 0, mm[np.maximum(idx, 0)], np.nan)
-            Mf = np.where(np.isnan(M), -1.0, M)
-            med = np.median(Mf, axis=0)
-            lo, hi = np.percentile(Mf, 25, axis=0), np.percentile(Mf, 75, axis=0)
-            ax.plot(grid, med, color=col[a], lw=1.8, label=P.ARM_LABEL[a])
-            ax.fill_between(grid, lo, hi, color=col[a], alpha=0.15, lw=0)
-        ax.axhline(0, color="#37474f", lw=0.8, ls="--")
+                M[i] = np.where(idx >= 0, mm[np.maximum(idx, 0)], -1.0)
+            med = np.median(M, axis=0)
+            lo, hi = np.percentile(M, 25, axis=0), np.percentile(M, 75, axis=0)
+            ax.plot(grid, med, color=ARM_COL[a], lw=2.0, label=P.ARM_LABEL[a])
+            ax.fill_between(grid, lo, hi, color=ARM_COL[a], alpha=0.12, lw=0)
+        ax.axhline(0, color="#666666", lw=0.8, ls="--")
         ax.set_ylim(-0.6, 0.35)
-        ax.set_title(pid, fontsize=11, fontweight="bold", loc="left")
-        ax.grid(color="#eeeeee", lw=0.6)
-        for s in ("top", "right"):
-            ax.spines[s].set_visible(False)
+        ax.set_title(pid, fontsize=11, fontweight="bold", loc="left", color="#191919")
+        _style(ax)
+        ax.grid(axis="y", color="#eeeeee", lw=0.6)
     for ax in axs[-1]:
-        ax.set_xlabel("days")
+        ax.set_xlabel("days", color="#666666")
     for ax in axs[:, 0]:
-        ax.set_ylabel("best measured coupon margin\n(G2 passes above 0)")
-    axs[0, 0].legend(fontsize=8, frameon=False, loc="lower right")
-    fig.suptitle("Best measured coupon margin so far (median seed, 25th-75th percentile band); simulated",
-                 fontsize=12, fontweight="bold")
+        ax.set_ylabel("best measured coupon margin\n(the screen passes above 0)", color="#666666")
+    axs[0, 0].legend(fontsize=8.5, frameon=False, loc="lower right")
+    fig.suptitle("Simulated: best measured coupon margin so far (median seed, 25th-75th percentile band)",
+                 fontsize=12, fontweight="bold", color="#191919")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(path, dpi=105)
     plt.close(fig)
@@ -281,14 +358,14 @@ def fig_curves(rows, S, path):
 def main(argv=None):
     argv = argv or []
     rows = load(argv[0] if argv else None)
+    out = Path(argv[1]) if len(argv) > 1 else OUT
     S = summarize(rows)
-    (OUT / "fig").mkdir(parents=True, exist_ok=True)
-    slim = json.loads(json.dumps(S))
-    (OUT / "summary.json").write_text(json.dumps(slim, indent=1))
-    (OUT / "tables.md").write_text("# Six parts on the twin: benchmark tables\n\n" + tables(S) + "\n")
-    fig_gates(S, OUT / "fig" / "gates.png")
-    fig_curves(rows, S, OUT / "fig" / "curves.png")
-    print("wrote", OUT / "summary.json", OUT / "tables.md", OUT / "fig" / "gates.png", OUT / "fig" / "curves.png")
+    (out / "fig").mkdir(parents=True, exist_ok=True)
+    (out / "summary.json").write_text(json.dumps(S, indent=1))
+    (out / "tables.md").write_text("# Six parts on the twin: benchmark tables\n\n" + tables(S) + "\n")
+    fig_gates(S, out / "fig" / "gates.png")
+    fig_curves(rows, S, out / "fig" / "curves.png")
+    print("wrote", out / "summary.json", out / "tables.md", out / "fig" / "gates.png", out / "fig" / "curves.png")
 
 
 if __name__ == "__main__":

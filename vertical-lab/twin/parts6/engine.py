@@ -136,6 +136,8 @@ class Run:
         # low, 1 = at its high), the same for every arm and part of a seed
         self.q_theta = float(np.random.default_rng(579_700 + int(seed)).uniform())
         self.prog_id = None
+        self.cands_done: list = []   # per process that passed its first article: {gate: day, gate_usd: $}
+        self.cand = None
         self._add_stations()
         rho = T.FAM[self.fam]["rho"]
         self.charge_g = CHARGE_CM3 * rho
@@ -412,6 +414,13 @@ class Run:
 
     # ------------------------------------------------------------------------------------------ results
     def _gate(self, g, t):
+        if g not in (self.GK["print"], self.GK["screen"]):           # a gate of the process now in qualification
+            if g == self.GK["fa"]:
+                self.cand = {}
+                self.cands_done.append(self.cand)
+            if self.cand is not None:
+                self.cand[g] = t
+                self.cand[g + "_usd"] = round(sum(self.spend.values()), 2)
         if self.gate_t[g] is None:
             self.gate_t[g] = t
             self.gate_usd[g] = round(sum(self.spend.values()), 2)
@@ -560,8 +569,30 @@ class Run:
             self.start(a, t)
 
     # ------------------------------------------------------------------------------------------ report
+    def gates_of_furthest(self):
+        """Gate times as reported: the discovery gates the first time they are reached; the first article and every
+        later gate from the one process that got furthest (the earliest of those that got equally far), so the
+        ladder never mixes a process that failed with the one that replaced it."""
+        keys = list(self.glabel)
+        late = keys[keys.index(self.GK["fa"]):]
+        best, best_key = None, None
+        for c in self.cands_done:
+            n = sum(1 for k in late if k in c)
+            last = max(c[k] for k in late if k in c) if n else math.inf
+            key = (-n, last)
+            if best_key is None or key < best_key:
+                best, best_key = c, key
+        t = {k: self.gate_t[k] for k in keys if k not in late}
+        u = {k: self.gate_usd[k] for k in keys if k not in late}
+        for k in late:
+            t[k] = best.get(k) if best else None
+            u[k] = best.get(k + "_usd") if best else None
+        return t, u
+
     def report(self) -> dict:
-        g = {k: (round(v / H, 2) if v is not None else None) for k, v in self.gate_t.items()}
+        g_t, g_u = self.gates_of_furthest()
+        g = {k: (round(v / H, 2) if v is not None else None) for k, v in g_t.items()}
+        g_first = {k: (round(v / H, 2) if v is not None else None) for k, v in self.gate_t.items()}
         sched = self.F.sched
         true_best = None
         if self.bars:
@@ -571,7 +602,9 @@ class Run:
                 true_best = float(np.max(self.truth.chain(us)["margin"]))
         return dict(part=self.pid, arm=self.arm, seed=self.seed, lab=self.lab, plan=self.plan, days=self.days,
                     gate_keys=list(self.glabel), gate_labels=self.glabel, q_theta=round(self.q_theta, 4),
-                    gates_d=g, gates_usd=self.gate_usd, gates_counts=self.gate_counts, room_d=round(sched["room_h"] / H, 2) if sched.get("room_h") else None,
+                    gates_d=g, gates_usd=g_u, gates_first_d=g_first, gates_first_usd=self.gate_usd,
+                    processes=[{k: (round(v / H, 2) if not k.endswith("_usd") else v) for k, v in c.items()}
+                               for c in self.cands_done], gates_counts=self.gate_counts, room_d=round(sched["room_h"] / H, 2) if sched.get("room_h") else None,
                     cell_d=round(sched["cell_h"] / H, 2) if sched.get("cell_h") else None,
                     spend_usd={k: round(v, 2) for k, v in self.spend.items()},
                     spend_total=round(sum(self.spend.values()), 2), counts=self.counts, best=self.best,
