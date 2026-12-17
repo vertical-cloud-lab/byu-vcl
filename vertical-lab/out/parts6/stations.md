@@ -23,7 +23,7 @@ From DAL `qualification/test_matrix.csv` (thread 3; the commit read is in `sourc
 | Part | rows | BYU | BYU + outside | outside | rows BYU runs alone |
 |---|---|---|---|---|---|
 | P1-injector | 26 | 2 | 8 | 16 | P1-M11 Density, porosity and microstructure; P1-T04 Pre-production article cut-up |
-| P2-tank | 23 | 1 | 7 | 15 | P2-M07 Density and microstructure |
+| P2-tank | 28 | 2 | 7 | 19 | P2-M07 Density; P2-M10 Thin-wall specimens |
 | P3-fuelnozzle | 23 | 0 | 6 | 17 | - |
 | P4-pylonbracket | 17 | 0 | 8 | 9 | - |
 | P5-kickbracket | 13 | 0 | 7 | 6 | - |
