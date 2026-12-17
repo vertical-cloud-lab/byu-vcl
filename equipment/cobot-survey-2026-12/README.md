@@ -99,7 +99,77 @@ short list below are written from it.
 
 ## 3. Buying checklist for a used UR10e
 
-Not yet filled in.
+**Before an offer:**
+
+1. **The serial and the label, in photos.** Read the size digit (`YYYY52…` = 12.5 kg, `YYYY50…` = 10 kg) and the
+   production number (starting `9` = OEM DC box, `8` = OEM AC box). The label on the arm must agree. A listing that
+   says 12.5 kg on a 2018-2020 arm is wrong, and a "UR10" with an e-Series pendant is probably a UR10e: ask.
+2. **Ask UR, or a UR distributor, to look the serial up:** build date and payload variant, the original delivery
+   and warranty dates, service history and any open service notes. No UR page says a warranty follows a robot to a
+   second owner, so assume none does unless UR confirms it in writing. The route to a warranty on a used arm is UR's
+   [refurbishment service](https://www.universal-robots.com/products/service-offerings/refurbishment): "testing of
+   all parts", "exchange of defective gears", recalibration, updates, new filters, seals and lids, and "UR Care
+   Primary for 12 months". Automation Distribution lists it at **$13,195** for a UR10e or UR16e; UR Care Premium for a
+   UR10e/UR12e is $3,428 a year, a 1-year warranty extension $2,375 (all new, 17 December 2026).
+3. **Software and licenses.** PolyScope is included with the robot (UR's FAQ). Ask for the installed version (the
+   ROS 2 driver needs 5.9.4 or later; UR's OEM DC box needs 5.12 or later), and for any paid URCaps or their license
+   files to come with the robot.
+4. **The safety configuration.** Ask for a photo of the safety settings and the **safety checksum** that PolyScope
+   shows in the top-right corner of the screen, plus the installation file. A checksum that differs on arrival means
+   someone changed the limits after the photo. The lab will set its own limits anyway, and needs the safety
+   password to do it: ask for it with the robot.
+5. **Logs and wear.** Ask for a **support file** (the log bundle PolyScope writes to USB), which UR's Support Log
+   Reader opens: the error and warning history, joint temperatures and currents, and how long the arm has run. Look
+   for repeated joint faults, brake or encoder errors and protective stops. Ask for a video of a cold power-on and
+   brake release, each joint run through its range in freedrive and under a program, and the arm holding still with
+   the power cut (the brakes). Clicking, grinding, or a joint that drops before its brake engages means a joint repair:
+   $1,727-2,882, or $4,972-6,925 for an exchange joint (Automation Distribution; the lower figure for joint sizes 0-3,
+   the higher for size 4, which the UR10e's base and shoulder use).
+6. **What's included.** The arm, its 6 m cable, the control box, the teach pendant and its cable, and the
+   **calibration files** (on the control box's SD card, or from UR by serial: a new UR10e arm is sold "including SD
+   card with calibration files"). Without them, a replacement box doesn't know the arm's kinematic calibration.
+7. **Returns and freight.** Most dealer listings say nothing about returns, and auctions sell as-is. Ask for a
+   7-day acceptance test on arrival, and for crating: a crated arm, box and pendant weigh roughly 80-100 kg, the
+   twin's `machine_light` class ($700-1,250 across the US, $3,500 from overseas, by `twin/market6.py`'s rules).
+
+**The control box for an arm on a MiR250.** PR 318's README: "The MiR250 can't power the arm. Its top-module supply is
+480 W at 48 V. The UR10e can draw 615 W, and its standard control box wants mains."
+
+| Box | Input | Weight, size | Price new | On a MiR250 |
+| --- | --- | --- | --- | --- |
+| Standard (CB5.5) | 100-240 VAC, 47-440 Hz | 12 kg, 460 × 449 × 254 mm (UR12e data sheet) | $9,862 | Needs an inverter or mains; the vertical lab's budget assumes this box |
+| OEM AC (CB5.5) | 90-264 VAC | 4.7 kg, 451 × 150 × 168 mm | $8,217 | Same mains problem, 7.3 kg lighter |
+| **OEM DC (CB5.5)** | **19-72 VDC (24-48 typical)**, standby under 7 W | **4.3 kg**, 451 × 150 × 168 mm | $8,217 | UR: "Ideal for 24-48V battery operated systems such as Autonomous Mobile Robots (AMRs) for example: MIR"; PolyScope 5.12 or later |
+
+Box specs from UR's [OEM control box specifications](https://www.universal-robots.com/manuals/EN/HTML/SW10_15/Content/prod_oem_polyx/oempsx_cb_all_specs_root.htm)
+and [UR Marketplace](https://www.universal-robots.com/marketplace/products/01tP4000003jDH7IAM); prices from
+Automation Distribution (new, 17 December 2026).
+
+* **The DC box is the one to want on a MiR250**, and a used arm that already has one is worth more: no inverter,
+  and 7.7 kg off a deck that PR 318 loads to 234.5 of the MiR250's 250 kg (247 kg with a full 12.5 kg in the
+  gripper). It still has to be fed from the MiR's battery through a fused, switched line sized for the arm's 615 W
+  peak, not the 480 W top-module port, which is MiR's or an integrator's call. The battery is 1.63 kWh (PR 318,
+  `notes/base_cameras.md`); UR rated the UR10e's typical draw at about 350 W at moderate settings (2019 data sheet).
+* **The standard box can be swapped for an OEM DC box later** ($8,217 new), and UR says an e-Series arm can move to
+  the Gen 7 CB7 box and TP7 Core pendant (an upgrade kit, price on request).
+
+**If a part is missing** (new prices from Automation Distribution unless marked, 17 December 2026):
+
+| Part | New | Used or repaired |
+| --- | --- | --- |
+| e-Series teach pendant, standard | $3,465 | $1,975 send-in repair; a used one on eBay at $725 or best offer (search snippet, unverified) |
+| e-Series 3PE teach pendant | $6,496 | $3,570 send-in repair |
+| Control box, standard CB5.5 | $9,862 | a CB5 v5.2 box alone ended on eBay at $1,335 (unverified) |
+| Control box, OEM AC or OEM DC | $8,217 each | |
+| Robot-to-box cable extension, 6 m / 12 m | $415 / $759 | |
+| Teach pendant cable | $255 | |
+| CB7 box and TP7 Core (upgrade kit) | price on request | |
+| CB3 control box with pendant (for a CB3 UR10 only) | | $7,360 asking (Machinio) |
+
+So a used UR10e without its box and pendant costs about **$13,300 more** to complete with new standard parts
+($9,862 + $3,465), or $11,700 with an OEM DC box and a standard pendant. That brings a $30k listing to $42-43k
+before freight or any joint work, against $44,636 (Vention) to $50,818 (Automation Distribution) for a new UR12e.
+Buy complete sets.
 
 ## 4. Equivalents to the UR12e
 
@@ -107,7 +177,48 @@ Not yet filled in.
 
 ## 5. Fit to the vertical lab
 
-Not yet filled in.
+From PR 318's `vertical-lab/` (branch `claude/issue-303-20261103-1736` at `fe6dc11`). Load at the flange = the part
+plus what holds it; PR 318 takes the Robotiq 2F-85 with its wrist camera as **1.2 kg** (`notes/alloy_atomize.md`).
+
+### What the arm lifts, pushes and pulls
+
+| Job | Mass or force | At the flange, with the 1.2 kg gripper | How precisely | Source in `vertical-lab/` |
+| --- | --- | --- | --- | --- |
+| Charge cup (Cu, filled) | 135.7 g | 1.3 kg | Ø19.05 mm cup into a Ø19.30 mm hardened ring (0.125 mm a side) with a 30° lead-in; printed rack pockets 0.5-0.6 mm; the gripper opens 2.2 mm a side | `notes/alloy_charge.md` |
+| Graphite crucible | about 0.52 kg | 1.7 kg | 4.9 mm a side in the 2F-85; the chuck's jaws open 5 mm; a scraper 0.2-1.4 mm off the wall in force mode | `notes/atom_bn.md` |
+| Build plate with parts (15 mm plate) | about 1 kg | 2.2 kg | a handling lug into zero-point clamps (assumed) | `notes/alloy_workflow.md` |
+| Plate-swap tool (sonotrode socket) | 2.8 kg | 2.8-4.0 kg | slides 15 mm onto flats it finds with the D405 | `notes/atom_plate.md` |
+| Atomizer powder container on its fork | 5.3-6.8 kg (4.3 kg empty is a floor, plus 0.14-1.6 kg powder and a 0.9 kg fork) | **6.5-8.0 kg** | prongs through a slot onto rails | `notes/atom_latch_container.md` |
+| Microscope sub-tray | the plate alone is 5.6 kg; the microscopes' mass "is open" | **6.8 kg before any microscope or lift tool** | each microscope in a pocket 1 mm over its footprint | `notes/instruments_char.md` |
+| Atomizer lid, swung on its hinge | 10 kg lid (estimate), 58 N at the knob | | | `notes/alloy_atomize.md` |
+| Latch pull | 100 N, 200 N for a stiff latch: 40 N·m at the wrists | | | `notes/alloy_atomize.md` |
+| Lid press | 100 N | | | `notes/alloy_atomize.md` |
+| Instruments onto trays | 20-110 kg each | by people, from a scissor lift | | PR 318 README |
+
+**Docking sets the real precision budget, not the arm.** PR 318's README: the MiR250 docks to an L-marker to ±6 /
+±3 mm and ±1°, to a VL-marker to ±3 / ±3 mm, and "1° of yaw is 23 mm at the arm's 1.3 m reach, so every station needs
+a reference the arm measures before it works" (the AprilTag cubes and the D405; a six-touch calibration on a cube
+reached ±0.12 mm). Every arm here repeats to ±0.05-0.1 mm, well inside that. The tight fits (0.125 mm a side for the
+cup, a 0.05 mm pocket for a slice in `notes/alloy_prep.md`) are done with lead-ins and a light push under force
+control, which is what the built-in F/T sensor is for.
+
+### 12.5 kg against 10 kg
+
+* **Every routine job fits in 10 kg.** The heaviest at the flange is the powder container on its fork, 6.5-8.0 kg:
+  1.25-1.5 times under a 10 kg rating, 1.6-1.9 times under 12.5 kg. (Before the arm, it is over the 2F-85's own 5 kg
+  rating, which PR 318 already flags: the fork needs a form-fit lock or both arms.)
+* **The microscope sub-tray is where it matters.** 5.6 kg of plate and 1.2 kg of gripper is 6.8 kg before six
+  microscopes, the hub and a two-point lift tool. If those add more than about 3.2 kg, a 10 kg arm can't lift the
+  tray; at more than about 5.7 kg, neither can a 12.5 kg one. Weigh the microscopes before choosing.
+* **Payload falls with the load's offset** from the flange (UR's payload chart in the user manual), and a fork
+  carrying a 130 mm container holds its center of mass well out from the flange: check the 10 kg chart for the
+  container before buying a 10 kg arm.
+* **The forces are wrist-limited, not payload-limited:** the stiff latch's 40 N·m against the wrists' 54 N·m
+  (PR 318, from UR's joint torques), the same for a 10 or 12.5 kg arm. The 200 N pull is also past the F/T sensor's
+  ±100 N range.
+* **The MiR250's own payload binds first.** PR 318 loads the deck to 234.5 of 250 kg (247 with 12.5 kg in the
+  gripper). An arm and controller heavier than the UR12e's 33.5 + 12 kg eat that margin (section 4), and the OEM DC
+  box gives 7.7 kg back.
 
 ## 6. Short list
 
