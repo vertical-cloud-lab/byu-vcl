@@ -82,14 +82,16 @@ def summarize(rows):
     from twin.parts6 import network as N
     from twin.parts6 import sources as SRC
     src = rows[0].get("sources") or {}
+    values_now = None
     if any((src.get(k) or {}).get("source", "placeholder") != "placeholder" for k in ("values", "gates")):
-        SRC.apply()
+        values_now = SRC.apply().get("values")
     keys, lab = keys_of(rows)
     H = max(r["days"] for r in rows)
     final = keys[-1]
     S = {"horizon_days": H, "gate_keys": keys, "gate_labels": lab, "final": final,
          "qual_gate": "G4" if "G5" in keys else final, "parts": {}, "sources": src,
-         "commit": sorted({r.get("tag") for r in rows if r.get("tag")}), "runs": len(rows)}
+         "commit": sorted({r.get("tag") for r in rows if r.get("tag")}), "runs": len(rows),
+         "values_now": values_now}
     for pid, part in N.PARTS.items():
         S["parts"][pid] = {}
         vm, vm_src = _value_month(part)
@@ -159,7 +161,9 @@ def tables(S) -> str:
          "in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate; \"not "
          "reached\" means later than the horizon. Gates: " +
          "; ".join(f"{k} {lab[k]}" for k in keys) + ".\n"]
-    src = S.get("sources") or {}
+    src = dict(S.get("sources") or {})
+    if S.get("values_now"):                    # values are read at report time (the runs do not depend on them)
+        src["values"] = S["values_now"]
     for k, name in (("values", "Values"), ("gates", "Gates")):
         s = src.get(k) or {}
         if s.get("source", "placeholder") == "placeholder":
@@ -176,17 +180,18 @@ def tables(S) -> str:
             L.append(f"| {pid} | " + " | ".join(cell(d[a]["gates"][g]) if a in d else "" for a in ARMS) + " |")
         L.append("")
     L.append("## Benchmark across arms: the median part at every gate\n")
-    L.append("Each cell is the median over the six parts of the part's median-seed days (parts whose median seed "
-             "reached the gate / 6). Parts that never reach a gate are left out of that cell's median, so read it "
-             "with the count.\n")
+    L.append("Each cell is the median over the six parts of each part's median-seed days, with a part whose median "
+             "seed misses the horizon counted as later than every other (so a row never goes backward), then how "
+             "many parts' median seeds reached the gate.\n")
     L.append("| Arm | " + " | ".join(f"{k} {lab[k]}" for k in keys) + " |")
     L.append("|---|" + "---|" * len(keys))
     for a in ARMS:
         row = [P.ARM_LABEL[a]]
         for g in keys:
-            fin = [d[a]["gates"][g]["median"] for d in S["parts"].values() if a in d
-                   and d[a]["gates"][g]["median"] is not None]
-            row.append(f"{np.median(fin):,.0f} ({len(fin)}/6)" if fin else "none (0/6)")
+            ms = [d[a]["gates"][g]["median"] for d in S["parts"].values() if a in d]
+            med = q(ms, 50)
+            k = sum(m is not None for m in ms)
+            row.append(f"{med:,.0f} ({k}/{len(ms)})" if med is not None else f"not reached ({k}/{len(ms)})")
         L.append("| " + " | ".join(row) + " |")
     L.append("\n## What the speed is worth\n")
     L.append(f"Speed-up: the conventional lab's median days over the arm's, geometric mean over the parts where both "
@@ -197,7 +202,7 @@ def tables(S) -> str:
     L.append("| Arm | " + " | ".join(f"seeds reaching {g}" for g in gs) + " | " +
              " | ".join(f"speed-up to {g}" for g in gs) + " | " +
              " | ".join(f"value of reaching {g} sooner" for g in gs) +
-             f" | spend to {final} (median part) | of which qualification |")
+             f" | spend to {final} (median part) | qualification programs, all five years (median part) |")
     L.append("|---|" + "---|" * (3 * len(gs) + 2))
     for a in ARMS:
         row = [P.ARM_LABEL[a]]
