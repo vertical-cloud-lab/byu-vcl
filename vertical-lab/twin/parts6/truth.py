@@ -167,9 +167,9 @@ class Truth:
             therm = 0.62 * ys + 40.0 * (x[:, 0] - 3.15)
         elif fam == "TI64":
             ys = 2.55 * hv - 18.0 * p_eff
-            el = 6.0 + 9.0 * sig((T - 840.0 - 6.0 * self.shift[3]) / 40.0) - 60.0 * np.maximum(0.0, oxy - 0.12) \
+            el = 7.0 + 9.0 * sig((T - 840.0 - 6.0 * self.shift[3]) / 40.0) - 60.0 * np.maximum(0.0, oxy - 0.12) \
                 - 12.0 * d - 1.5 * p_eff
-            fat = 0.55 * (ys + 80.0) * np.exp(-0.35 * p_eff - 1.5 * d)
+            fat = 0.58 * (ys + 80.0) * np.exp(-0.35 * p_eff - 1.5 * d)
             cryo = 0.8 * el - 40.0 * np.maximum(0.0, oxy - 0.13)
             therm = 0.62 * ys
         elif fam == "COCR":
@@ -270,6 +270,30 @@ class Truth:
             out[k + "_sd"] = draws.std(axis=1, ddof=1) if n_bars > 1 else sd[k]
         out["true_margin"] = t["margin"]
         return out
+
+    def design_values(self, u, n=12):
+        """Thread 3's G3, design values in hand: every needed property from ``n`` specimens (the test matrix's
+        tensile count). The twin's allowable is G2's rule, the mean less one standard deviation, now from n
+        specimens instead of three bars, so a screen that three bars flattered fails here. (A true B-basis value
+        sits further below the mean; the requirements here are stand-ins either way.) Returns (measured, true)."""
+        t = self.chain(u)
+        p_eff = (100.0 - t["dens"]) * (1.0 - t["closure"])
+        d = t["defects"]
+        sd = dict(ys=8.0 + 3.0 * p_eff + 30.0 * d, el=0.4 + 5.0 * d + 0.6 * p_eff,
+                  fatigue=t["fatigue"] * (0.04 + 0.30 * d + 0.03 * p_eff),
+                  cryo=0.6 + 4.0 * d + 0.5 * p_eff, thermal=np.abs(t["thermal"]) * (0.02 + 0.05 * d))
+        req = self.part.req
+        n = max(3, int(n))
+        base = [(t["dens"] - self.part.density_min) * 0.5, (0.12 - t["defects"]) / 0.12]
+        tr, ms = list(base), list(base)
+        for k in ["ys", "el"] + [k for k in ("fatigue", "cryo", "thermal") if k in self.part.needs]:
+            rq = req["tensile_" + k][0] if k in ("ys", "el") else req[k][0]
+            tr.append((t[k] - sd[k] - rq) / rq)
+            x = t[k][:, None] + self.rng.normal(0.0, 1.0, size=(len(t[k]), n)) * sd[k][:, None]
+            ms.append((x.mean(axis=1) - x.std(axis=1, ddof=1) - rq) / rq)
+        true = np.min(np.stack(tr, axis=0), axis=0)
+        meas = np.min(np.stack(ms, axis=0), axis=0)
+        return float(meas[0]), float(true[0])
 
     def coupon_margin(self, m) -> np.ndarray:
         """The measured network output from a bars result ``m`` (G2's rule: every needed property's mean less one

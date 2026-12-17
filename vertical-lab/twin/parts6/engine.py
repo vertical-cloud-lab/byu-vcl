@@ -42,6 +42,37 @@ FEED_USD_KG = {"IN625": 70.0, "TI64": 60.0, "COCR": 80.0, "ALSI": 12.0}    # bar
 G_AL = {"coupons": 45.0, "bars": 151.0, "piece_D40": 45.0, "piece_T3": 151.0}
 FT1_H = {"coupons": 2.0, "bars": 4.6, "piece_D40": 3.0, "piece_T3": 4.6}   # PR 294 / PR 562 build times
 WIP = {"vertical": 8, "conventional": 3}
+# the gates a run reports. Without thread 3's file: the four placeholder gates. With it: the three discovery
+# milestones (D1-D3) and thread 3's five qualification gates (DAL qualification/test_matrix.csv, column ``gate``)
+GATE_LABEL = {"G1": "print window", "G2": "coupon allowables", "G3": "first article", "G4": "qualified"}
+GATE_LABEL_T3 = {"D1": "print window", "D2": "coupon screen", "D3": "first article (FT-1)",
+                 "G1": "feedstock accepted", "G2": "process locked", "G3": "design values in hand",
+                 "G4": "part qualified", "G5": "approved for flight or service"}
+
+
+def _interp(lo, hi, th, log=True):
+    """A value between a row's low and high at pace ``th`` (0 = low, 1 = high); geometric for durations."""
+    lo, hi = float(lo or 0.0), float(hi or 0.0)
+    if hi < lo:
+        lo, hi = hi, lo
+    if log and lo > 0 and hi > 0:
+        return float(math.exp(math.log(lo) + th * (math.log(hi) - math.log(lo))))
+    return lo + th * (hi - lo)
+
+
+def _topo(rows):
+    """Rows of the test matrix in an order where every row comes after the rows it depends on."""
+    ids = {r["id"] for r in rows}
+    done, out, left = set(), [], list(rows)
+    while left:
+        nxt = [r for r in left if all(d in done or d not in ids for d in r["deps"])]
+        if not nxt:                       # a cycle: keep the file's order for what is left
+            nxt = left[:1]
+        for r in nxt:
+            out.append(r)
+            done.add(r["id"])
+            left.remove(r)
+    return out
 
 STATIONS = {
     # FT-1 is DAL's own desktop LPBF in both labs: one machine, a person starts each build on a working day and it
@@ -93,6 +124,18 @@ class Run:
         self.key = "flaime_al" if self.part.family == "al" else "onr_cu"
         self.values = values or {}
         self.gates_src = gates or {}
+        self.qrows = (self.part.extra or {}).get("qual_rows")
+        if self.qrows:
+            self.GK = dict(print="D1", screen="D2", fa="D3", done="G5")
+            self.glabel = dict(GATE_LABEL_T3)
+            self.dv_n = int(self.part.extra.get("dv_specimens") or 12)
+        else:
+            self.GK = dict(print="G1", screen="G2", fa="G3", done="G4")
+            self.glabel = dict(GATE_LABEL)
+        # thread 3's rows run between their low and high days and dollars at one pace per seed (0 = every row at its
+        # low, 1 = at its high), the same for every arm and part of a seed
+        self.q_theta = float(np.random.default_rng(579_700 + int(seed)).uniform())
+        self.prog_id = None
         self._add_stations()
         rho = T.FAM[self.fam]["rho"]
         self.charge_g = CHARGE_CM3 * rho
@@ -113,12 +156,12 @@ class Run:
         self.tried: set = set()
         self.frozen = None           # (u, lot) that passed the first article
         self.failed: list = []       # full evaluations that never got their bars (the lot came up short)
-        self.gate_t = {"G1": None, "G2": None, "G3": None, "G4": None}
-        self.gate_usd = {"G1": None, "G2": None, "G3": None, "G4": None}
+        self.gate_t = {k: None for k in self.glabel}
+        self.gate_usd = {k: None for k in self.glabel}
         self.gate_counts: dict = {}
-        self.spend = {"stations": 0.0, "metal": 0.0, "tests": 0.0}
+        self.spend = {"stations": 0.0, "metal": 0.0, "tests": 0.0, "qual": 0.0}
         self.counts = dict(lots=0, runs=0, coupons=0, bars=0, bars_full=0, fa=0, qual=0, fa_fail=0, qual_fail=0,
-                           stopped=0)
+                           stopped=0, programs=0, q_lots=0, dv_fail=0)
         self.best = []               # (day, best measured margin)
         self.best_m = -np.inf
         self.log: list = []          # (start h, end h, station, what, action id) for the animation
@@ -289,11 +332,14 @@ class Run:
     def promote(self, t):
         """Common to every arm: the best untried process that passed G2 goes to a first article; a process that
         passed its first article goes to qualification. One part-level campaign at a time."""
-        if self.promo_busy or self.gate_t["G4"] is not None:
+        if self.promo_busy or self.gate_t[self.GK["done"]] is not None:
             return
         if self.frozen is not None:
             u, lid = self.frozen
-            self._part_level(t, u, lid, "qual")
+            if self.qrows:
+                self._qual_program(t, u, lid)
+            else:
+                self._part_level(t, u, lid, "qual")
             return
         cands = [c for c in self.g2_cands if c[3] not in self.tried]
         if not cands:
@@ -325,6 +371,45 @@ class Run:
         self.counts[what] += 1
         self._push(tr, what, dict(u=np.asarray(u, float), lot=lid, aid=aid))
 
+    def _qual_program(self, t, u, lid):
+        """Thread 3's qualification of the frozen process (DAL ``qualification/test_matrix.csv``). From the sign-off,
+        the powder lots its G1 row asks for are made on the twin's atomizer (at FT-1 scale), then every row runs by a
+        forward pass over ``depends_on``; a row's days and dollars sit between its low and high at this seed's pace.
+        A gate fires when the last of its rows ends; G3 checks the design values and G4 the qualification unit
+        against the truth, and a failure sends the next screened candidate to its first article."""
+        t0 = self.signoff(t)
+        self.seq += 1
+        aid = self.seq
+        self.counts["programs"] += 1
+        u = np.asarray(u, float)
+        rows = self.qrows
+        th = self.q_theta
+        n_lots = int(self.part.extra.get("q_lots") or 1)
+        target = 2 * self.need_g["bars"] + 3 * self.need_g[self.piece]
+        made = t0
+        for _ in range(n_lots):
+            _, _, rec = self.lot_steps(u[:4], target, t0, aid)
+            made = max(made, rec["t_made"])
+            self.counts["q_lots"] += 1
+        end, usd_g = {}, {}
+        for r in _topo(rows):
+            s = made if (r["gate"] == "G1" and not r["deps"]) else t0
+            for dep in r["deps"]:
+                if dep in end:
+                    s = max(s, end[dep])
+            end[r["id"]] = s + _interp(r["dlo"], r["dhi"], th) * H
+            usd_g[r["gate"]] = usd_g.get(r["gate"], 0.0) + _interp(r["clo"], r["chi"], th, log=False)
+            self.log.append((round(s, 2), round(end[r["id"]], 2), "q:" + r["where"], f"{r['gate']} {r['id']}", aid))
+        self.prog_id = aid
+        self.promo_busy = True
+        tg = t0
+        for g in ("G1", "G2", "G3", "G4", "G5"):
+            ends = [end[r["id"]] for r in rows if r["gate"] == g]
+            if not ends:
+                continue
+            tg = max(tg, max(ends))
+            self._push(tg, "qgate", dict(g=g, u=u, prog=aid, usd=usd_g.get(g, 0.0), last=(g == "G5")))
+
     # ------------------------------------------------------------------------------------------ results
     def _gate(self, g, t):
         if self.gate_t[g] is None:
@@ -336,7 +421,7 @@ class Run:
         for i in range(len(U)):
             self.coupons.append(dict(t=t, lot=lot, u=U[i], dens=float(dens[i]), defects=float(defects[i])))
             if dens[i] >= self.part.density_min and defects[i] < 0.12:
-                self._gate("G1", t)
+                self._gate(self.GK["print"], t)
 
     def handle(self, t, kind, d):
         if kind == "lot":
@@ -388,14 +473,14 @@ class Run:
                 self.best_m = rec["margin"]
                 self.best.append((round(t / H, 2), round(self.best_m, 4)))
             if rec["margin"] > 0:
-                self._gate("G2", t)
+                self._gate(self.GK["screen"], t)
                 key = (rec["lot"], tuple(np.round(rec["u"], 4)))
                 self.g2_cands.append((rec["margin"], t, rec["u"], key))
         elif kind == "fa":
             meas, true = self.truth.first_article(d["u"][None, :])
             self.promo_busy = False
             if meas > 0:
-                self._gate("G3", t)
+                self._gate(self.GK["fa"], t)
                 self.frozen = (d["u"], d["lot"])
             else:
                 self.counts["fa_fail"] += 1
@@ -403,10 +488,32 @@ class Run:
             meas, true = self.truth.qualification(d["u"][None, :])
             self.promo_busy = False
             if meas > 0:
-                self._gate("G4", t)
+                self._gate(self.GK["done"], t)
             else:
                 self.counts["qual_fail"] += 1
                 self.frozen = None
+        elif kind == "qgate":
+            if d["prog"] != self.prog_id:                          # the program already stopped at a failed gate
+                return
+            g = d["g"]
+            self.charge(d["usd"], "qual")
+            ok = True
+            if g == "G3":                                          # design values from the matrix's specimen count
+                meas, _ = self.truth.design_values(d["u"][None, :], self.dv_n)
+                ok = meas > 0
+                self.counts["dv_fail"] += int(not ok)
+            elif g == "G4":                                        # the qualification unit's tests
+                meas, _ = self.truth.qualification(d["u"][None, :])
+                ok = meas > 0
+                self.counts["qual_fail"] += int(not ok)
+            if ok:
+                self._gate(g, t)
+            if not ok or d["last"]:
+                self.prog_id = None
+                self.promo_busy = False
+                if not ok:
+                    self.frozen = None
+                self.promote(t)
         if kind in ("bars_full", "fa", "qual"):
             self.promote(t)
 
@@ -463,6 +570,7 @@ class Run:
             if us is not None:
                 true_best = float(np.max(self.truth.chain(us)["margin"]))
         return dict(part=self.pid, arm=self.arm, seed=self.seed, lab=self.lab, plan=self.plan, days=self.days,
+                    gate_keys=list(self.glabel), gate_labels=self.glabel, q_theta=round(self.q_theta, 4),
                     gates_d=g, gates_usd=self.gate_usd, gates_counts=self.gate_counts, room_d=round(sched["room_h"] / H, 2) if sched.get("room_h") else None,
                     cell_d=round(sched["cell_h"] / H, 2) if sched.get("cell_h") else None,
                     spend_usd={k: round(v, 2) for k, v in self.spend.items()},

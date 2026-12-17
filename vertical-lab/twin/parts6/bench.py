@@ -87,7 +87,7 @@ def main(argv=None):
             f.flush()
             g = out["gates_d"]
             print(f"[{i}/{len(todo)} {time.time() - t0:6.0f}s] {out['part']:16s} {out['arm']:12s} s{out['seed']:<2d} "
-                  f"G1-4 {g['G1']} {g['G2']} {g['G3']} {g['G4']}  cpu {out['cpu_s']}s", flush=True)
+                  + " ".join(f"{k} {v}" for k, v in g.items()) + f"  cpu {out['cpu_s']}s", flush=True)
 
 
 if __name__ == "__main__":
