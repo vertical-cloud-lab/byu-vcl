@@ -3,10 +3,16 @@
 Issue [#55](https://github.com/vertical-cloud-lab/byu-vcl/issues/55). The vertical lab (PR 318, `vertical-lab/`,
 and issue 444) puts a UR12e on each MiR250. A used UR12e is usually listed as a **UR10e**, so this folder covers
 what a used UR10e is (section 1), what is for sale (section 2, [`used_listings.csv`](used_listings.csv)), how
-to buy one safely (section 3), and the arms that could replace it (section 4, [`equivalents.csv`](equivalents.csv)).
-Seen on 17 December 2026. All prices are in USD unless marked.
+to buy one safely (section 3), the arms that could replace it (section 4, [`equivalents.csv`](equivalents.csv)),
+what the vertical lab needs from it (section 5), a short list (section 6) and the pages that couldn't be read
+(section 7). Seen on 17 December 2026. All prices are in USD unless marked.
 
-This file is being written in stages. Sections not yet filled in say so.
+**In short:**
+
+* A UR10e shipped from late June 2021 with PolyScope 5.11 or later is a UR12e. Its serial reads `YYYY52xxxxx`.
+* A used one asks $26,800-32,000, mostly in Europe. US dealers mostly price on request.
+* Every routine load in the vertical lab fits in 10 kg. 12.5 kg matters only for the microscope sub-tray.
+* The closest new alternative on a MiR250 is a Doosan M1013 ($42,000). The step up in payload is a UR15.
 
 ## 1. The rebrand: which UR10e is a UR12e
 
@@ -152,7 +158,6 @@ What the market looks like:
 | 2024 UR10e with OEM box (eBay) and 2018 UR10 with box and pendant (eBay) | out of stock at $31,999.99 and $19,999.99 | [eBay 235989884493](https://www.ebay.com/itm/235989884493), [eBay 235934895412](https://www.ebay.com/itm/235934895412) |
 
 No closed eBay sale could be read: eBay's sold-listings pages refused every route (section 7).
-
 
 ## 3. Buying checklist for a used UR10e
 
@@ -341,7 +346,7 @@ plus what holds it; PR 318 takes the Robotiq 2F-85 with its wrist camera as **1.
 **Docking sets the real precision budget, not the arm.** PR 318's README: the MiR250 docks to an L-marker to ±6 /
 ±3 mm and ±1°, to a VL-marker to ±3 / ±3 mm, and "1° of yaw is 23 mm at the arm's 1.3 m reach, so every station needs
 a reference the arm measures before it works" (the AprilTag cubes and the D405; a six-touch calibration on a cube
-reached ±0.12 mm). Every arm here repeats to ±0.05-0.1 mm, well inside that. The tight fits (0.125 mm a side for the
+reached ±0.12 mm). The arms in section 4 repeat to ±0.025-0.1 mm, well inside that. The tight fits (0.125 mm a side for the
 cup, a 0.05 mm pocket for a slice in `notes/alloy_prep.md`) are done with lead-ins and a light push under force
 control, which is what the built-in F/T sensor is for.
 
@@ -361,14 +366,85 @@ control, which is what the built-in F/T sensor is for.
   ±100 N range.
 * **The MiR250's payload is nearly used, but most of it is ballast.** PR 318's top module is the UR10e (33.3 kg),
   its 12 kg control box, a 25 kg cabinet, the 1.2 kg gripper, 3 kg of carried items and a **131.3 kg ballast plate**;
-  with the fire-suppression unit that is 234.5 of 250 kg, 247 with 12.5 kg in the gripper (`notes/safety.md`). A
+  with the fire extinguisher and its mount that is 234.5 of 250 kg, 247 with 12.5 kg in the gripper (`notes/safety.md`). A
   heavier arm or controller comes out of the ballast, which PR 318 names as the place to give, but it moves mass from
   the deck up into the arm, so the tipping check in `notes/safety.md` has to be redone for any arm much heavier than
   33 kg. The OEM DC box gives 7.7 kg back.
 
+### Which candidates clear the loads
+
+From `equivalents.csv` (`payload_x_container`, `kg_for_microscopes`, `mir_mass_kg`):
+
+| Arm | Container (8.0 kg at the flange) | Left for microscopes and the lift tool | Force sensing for the lead-in inserts | MiR mass against PR 318 |
+| --- | --- | --- | --- | --- |
+| UR12e | x1.56 | 5.7 kg | wrist F/T | -7.5 kg (OEM DC box) |
+| UR15 | x1.88 | 8.2 kg | wrist F/T | -0.3 kg (OEM DC box) |
+| Doosan M1013 | x1.25 (x1.5 at 12 kg, reduced acceleration) | 3.2 kg (5.2) | joint torque | -1.7 kg (CS-12 DC box) |
+| Neuromeka NURI12c | x1.50 | 5.2 kg | joint torque | -4.3 kg (controller in the base) |
+| Omron/Techman TM12S | x1.50 | 5.2 kg, less an add-on F/T sensor | add-on only | -3.1 kg (DC box) |
+| Rainbow RB10-1300 | x1.25 | 3.2 kg, less an add-on F/T sensor | add-on only | -0.6 kg (CB08 DC box) |
+| KUKA LBR iisy 11 R1300 | x1.38 | 4.2 kg | joint torque | box weight not published |
+| FANUC CRX-10iA/L | x1.25 | 3.2 kg | built in | +14.7 kg and an inverter |
+| Standard Bots RO1 | x2.25 | 11.2 kg | joint torque | +7.2 kg and an inverter |
+| UR17g-1300 | x1.88 | 8.2 kg | wrist F/T | +10.5 kg and an inverter |
+
+* **Every arm in the band clears the routine loads with margin.** The powder container on its fork is the heaviest,
+  and every one of them carries it at x1.25 or more. Only the microscope sub-tray separates them: a 10 kg arm leaves
+  3.2 kg for the microscopes, the hub and a lift tool, 12-12.5 kg arms leave 5.2-5.7 kg, and the UR15 leaves 8.2 kg.
+* **Precision doesn't separate them.** All repeat to ±0.025-0.05 mm (KUKA also prints ±0.1 mm), against the
+  ±0.12 mm a six-touch calibration reaches after docking. The tight fits rely on lead-ins and force control, so what
+  matters is the force sensing. A wrist F/T sensor (the UR family), joint torque sensing (Doosan, Neuromeka, KUKA,
+  Standard Bots) or FANUC's built-in sensing does it. The arms without force sensing (Techman, Rainbow, Kassow) need
+  an add-on F/T sensor, and its mass comes off their payload.
+* **Power.** The UR12e can draw 615 W, more than the MiR250's 480 W top-module port (PR 318), so whichever arm is
+  chosen needs its own fused feed from the 48 V battery: direct to a DC controller, or through an inverter for an
+  AC-only one.
+
 ## 6. Short list
 
-Not yet filled in.
+**The default stays a UR12e**, new ($44,600-50,800) or as a used 12.5 kg UR10e ($26,800-32,000 asked). PR 318's design,
+its ROS 2 driver and its Robotiq 2F-85 already assume one, and its wrist F/T sensor and OEM DC box suit the MiR250.
+
+**Best 3 used buys.** Run the checklist in section 3 first: the serial with UR, the support file and a video of the
+arm running.
+
+1. **Universal Robotic Inc.'s low-hour UR10e rated 12.5 kg (Lockport, NY; price on request)**, because it is the
+   only US dealer offering a bare arm stated at 12.5 kg with a warranty option, with controller, pendant and cables
+   ([Machinio](https://www.machinio.com/listings/111600493-universal-robots-ur10e-collaborative-robot-in-lockport-ny);
+   also its [2021 demo unit](https://surplusrecord.com/listing/universal-robots-ur-10e-cobot-12-kg-payload-1300mm-radius-teach-pendant-demo-unit-2021-1075484/),
+   whose serial needs checking since a 2021 build can be either rating). Ask for a quote with an OEM DC box.
+2. **Half Price Robots' UR10e with an OEM control box and pendant (Chicago; $29,999 or best offer)**, because it is
+   the cheapest priced e-Series in the US and already has the kind of box the MiR250 wants
+   ([Surplus Record](https://surplusrecord.com/listing/universal-robots-ur10e-cobot-robot-with-control-box-teach-pendant-1100521/)).
+   The rating isn't stated and there's no written warranty, so check the serial's size digit (2 = 12.5 kg) and
+   whether the box is AC or DC.
+3. **The 2023 UR10e with 113 h in Zurich (€25,000 or best offer, about $26,800)**, because it is the cheapest
+   low-hour arm that is 12.5 kg by build year
+   ([Machineseeker](https://www.machineseeker.com/universal+robots-ur10e/i-23245228)). Add about $3,500 of freight,
+   import duty and about six weeks. The listing's own field says 10 kg, so confirm the serial.
+
+Left off: a CB3 UR10 at about $19,500, which has no F/T sensor, is ±0.1 mm, and gets UR service only until December
+2032.
+
+**Best 3 new alternatives:**
+
+1. **Doosan M1013 ($42,000 at Vention)**, because it is the closest match on a MiR250: joint torque sensors, a
+   22-60 VDC controller, ±0.05 mm, a 33-34 kg arm, and an official ros2_control driver with mobile-manipulator
+   models. It is rated 10 kg (12 kg at reduced acceleration), and its nearest dealer is in Southern California.
+2. **UR15 ($53,835 new at Vention, or [$39,999 for a 2025 unit under warranty](https://surplusrecord.com/listing/universal-robots-ur15-robot-with-warranty-control-box-teach-2025-1098910/))**,
+   because it is the step up if the microscope sub-tray needs more than 12.5 kg. It gives 15 kg at the same 1300 mm,
+   with a wrist F/T sensor and the same software, driver and grippers. The arm is 7.2 kg heavier, and support for the
+   OEM DC box should be confirmed with UR.
+3. **FANUC CRX-10iA/L (quote)**, because it brings FANUC's US service network, built-in force sensing, ±0.04 mm,
+   1418 mm of reach and an official ROS 2 driver, and a third party already sells it on a MiR250 (IMR250). Its
+   controller is AC only, though. The pair weighs 60 kg, 14.7 kg over PR 318's budget, and the driver needs two paid
+   controller options.
+
+Worth watching:
+
+* **Neuromeka NURI12c** fits a MiR250 best on paper: 48 VDC, the controller inside a 41 kg arm, joint torque sensors
+  and ±0.03 mm. Its US support (a Texas branch, no dealers), safety rating and price are unverified.
+* **Omron TM12S-M** is built for AMRs and has a wrist camera, but it needs an add-on F/T sensor and lists at $85,298.
 
 ## 7. Pages that refused the runner and the Pi
 
