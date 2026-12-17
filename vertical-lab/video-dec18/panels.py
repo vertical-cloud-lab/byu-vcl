@@ -181,9 +181,9 @@ def draw_title(img, t):
         return
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
-    # a soft band behind the title, lower third
-    for i in range(260):
-        d.line([0, 1080 - 260 + i, W, 1080 - 260 + i], fill=(8, 10, 14, int(170 * a * (i / 260) ** 1.2)))
+    # a soft band behind the title, lower third: it ramps up over 130 px and is full strength behind the text
+    for i in range(330):
+        d.line([0, 1080 - 330 + i, W, 1080 - 330 + i], fill=(8, 10, 14, int(205 * a * min(1.0, i / 130) ** 1.3)))
     line1, line2 = "A vertical lab for alloy discovery,", "and its digital twin"
     text(d, (96, 890), line1, 58, INK, bold=True, anchor="ls", alpha=255 * a)
     text(d, (96, 962), line2, 58, INK, bold=True, anchor="ls", alpha=255 * a)
