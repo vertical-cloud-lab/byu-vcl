@@ -1122,6 +1122,11 @@ jobs:
           TOK_PARROT: ${{ secrets.CLAUDE_TOKEN_PARROT }}
           TOK_OTTER: ${{ secrets.CLAUDE_TOKEN_OTTER }}
           TOK_FALCON: ${{ secrets.CLAUDE_TOKEN_FALCON }}
+          TOK_BADGER: ${{ secrets.CLAUDE_TOKEN_BADGER }}
+          TOK_KOALA: ${{ secrets.CLAUDE_TOKEN_KOALA }}
+          TOK_LLAMA: ${{ secrets.CLAUDE_TOKEN_LLAMA }}
+          TOK_NARWHAL: ${{ secrets.CLAUDE_TOKEN_NARWHAL }}
+          TOK_PENGUIN: ${{ secrets.CLAUDE_TOKEN_PENGUIN }}
           MODEL: ${{ steps.select.outputs.model }}
           SKIP_SEATS: ""
         run: |
