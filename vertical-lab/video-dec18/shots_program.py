@@ -340,9 +340,11 @@ class Program:
                 a, b = W.dock_pose(hops[j - 1][1]), W.dock_pose(hops[j][1])
                 pts = np.array([[a[0], a[1], 12.0], [a[0], self.LANE + 150.0 * i, 12.0],
                                 [b[0], self.LANE + 150.0 * i, 12.0], [b[0], b[1], 12.0]])
-                tube = pv.lines_from_points(pts).tube(radius=28.0, n_sides=8).triangulate()
+                tube = pv.lines_from_points(pts).tube(radius=70.0, n_sides=8).triangulate()
                 name = f"dec18_trail/{i}/{j}"
-                if name not in sc.actors:          # (a reloaded program finds them already in the scene)
+                if name in sc.actors:              # (a reloaded program finds them already in the scene)
+                    sc.set_mesh(name, tube)
+                else:
                     sc.add(name, tube, self.TRAIL, f"dec18_trail_{i}_{j}", specular=0.0, ambient=0.6)
                 sc.alpha[name] = 0.0
                 sc.soft.add(name)
@@ -355,6 +357,12 @@ class Program:
         sc.alpha["dec18_glow"] = 0.0
         sc.soft.add("dec18_glow")
         self.sieve_g = "wh_sieve:stack" if "wh_sieve:stack" in sc.gmat else None
+        # the tensile tester's crosshead and upper jaws (on tray L), drawn pulling in S2f's test beat and late in S3
+        self.pull_g = [g for g in ("L0_tensile_h:crosshead", "L0_tensile_h:jaw_u_f", "L0_tensile_h:jaw_u_b")
+                       if g in sc.gmat]
+        if not hasattr(sc, "_dec18_pull_m"):
+            sc._dec18_pull_m = {g: np.array(sc.gmat[g], float) for g in self.pull_g}
+        self.pull_m = sc._dec18_pull_m
         if self.sieve_g and not hasattr(sc, "_dec18_sieve_m"):
             sc._dec18_sieve_m = np.array(sc.gmat[self.sieve_g], float)
         self.sieve_m = getattr(sc, "_dec18_sieve_m", None)
@@ -381,6 +389,13 @@ class Program:
             sc.alpha[name] = a
         glow = shot in ("S2c", "S3", "S4")
         sc.alpha["dec18_glow"] = (0.75 + 0.25 * math.sin(2 * math.pi * 1.3 * t)) if glow else 0.0
+        dx = 0.0
+        if shot == "S2f" and t >= 41.5:
+            dx = 30.0 * ease((t - 42.0) / 2.8)
+        elif shot == "S3":
+            dx = 30.0 * ease((t - 60.0) / 9.0)
+        for g in self.pull_g:
+            sc.gmat[g] = T((dx, 0.0, 0.0)) @ self.pull_m[g]
         if self.sieve_g:
             amp = 2.5 if shot in ("S2d", "S3") else 0.0
             off = (amp * math.sin(2 * math.pi * 11.0 * t), amp * math.cos(2 * math.pi * 8.5 * t), 0.0)
