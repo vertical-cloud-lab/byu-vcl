@@ -82,7 +82,20 @@ So:
 
 ## 2. Used listings
 
-Not yet filled in: see the progress comment on issue 55.
+[`used_listings.csv`](used_listings.csv): 104 rows, 83 kept (the rest are duplicates of a unit listed twice, parts
+or services, each with its `dup_of` or `reason`), 29 with a price that counts. First draft; the summary and the
+short list below are written from it.
+
+* **Columns.** The first 33 are the twin's used-market columns (`vertical-lab/out/twin6/market/listings.csv` on
+  `claude/twin-round6`), filled as `twin/market6.py` fills them: station `units`, component `arm`, shipping
+  class `machine_light`, freight and rigging and `lead_w_est` by its rules, and `in_price_stats` by its plausibility
+  band. `match` is `exact` for a UR12e or a 12.5 kg UR10e and `family` for the rest of UR's line (a 10 kg or
+  unknown UR10e, the CB3 or CB2 UR10, UR15, UR16e). The columns after `in_price_stats` are this survey's: model,
+  payload rating and its evidence, status, auction or fixed, the price rounded to $100, shipping, what's
+  included, hours, PolyScope, returns, listing date and notes.
+* **Rebuild** with `python3 tools/build_listings.py`, from the curated rows in [`tools/listings_raw.csv`](tools/listings_raw.csv).
+* **Currency:** ECB reference rates for 16 December 2026 (EUR 1 = $1.0704, GBP 1 = $1.276, CAD 1 = $0.692).
+
 
 ## 3. Buying checklist for a used UR10e
 
