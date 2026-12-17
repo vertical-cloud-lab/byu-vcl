@@ -128,7 +128,7 @@ REQ_ALSI = {"tensile_ys": (180.0, "MPa", "ASTM F3318 AlSi10Mg, stress relieved: 
 
 TI_X = (("Al", "V", "O", "superheat", "P", "v", "hatch", "T_ht"),
         ("wt%", "wt%", "wt%", "C", "W", "mm/s", "um", "C"),
-        ((5.5, 6.75), (3.5, 4.5), (0.06, 0.20), (50.0, 250.0), (60.0, 200.0), (300.0, 1500.0), (40.0, 140.0),
+        ((5.5, 6.75), (3.5, 4.5), (0.06, 0.20), (50.0, 250.0), (150.0, 360.0), (600.0, 2500.0), (60.0, 140.0),
          (600.0, 950.0)))
 
 PARTS = {
@@ -138,7 +138,7 @@ PARTS = {
         "face core, 36 mm, D40 plate (PRINT_FIRST #5)", "D40",
         ("Nb", "C", "Si", "superheat", "P", "v", "hatch", "T_ht"),
         ("wt%", "wt%", "wt%", "C", "W", "mm/s", "um", "C"),
-        ((3.15, 4.15), (0.01, 0.10), (0.05, 0.50), (50.0, 250.0), (60.0, 200.0), (300.0, 1500.0), (40.0, 140.0),
+        ((3.15, 4.15), (0.01, 0.10), (0.05, 0.50), (50.0, 250.0), (150.0, 360.0), (600.0, 2500.0), (60.0, 140.0),
          (870.0, 1150.0)),
         ("tensile", "fatigue", "cryo", "thermal"), REQ_IN625, 99.5,
         12.0, 60_000.0, PH1,
@@ -165,7 +165,7 @@ PARTS = {
         "Delavan exit end, 34 x 34 x 15 mm on D40 (or the LEAP tip at 0.395x)", "D40",
         ("Cr", "Mo", "C", "superheat", "P", "v", "hatch", "T_ht"),
         ("wt%", "wt%", "wt%", "C", "W", "mm/s", "um", "C"),
-        ((27.0, 30.0), (5.0, 7.0), (0.02, 0.35), (50.0, 250.0), (60.0, 200.0), (300.0, 1500.0), (40.0, 140.0),
+        ((27.0, 30.0), (5.0, 7.0), (0.02, 0.35), (50.0, 250.0), (150.0, 360.0), (600.0, 2500.0), (60.0, 140.0),
          (900.0, 1220.0)),
         ("tensile", "fatigue", "thermal"), REQ_COCR, 99.5,
         25_000.0, 2_500.0, PH1 + " (volume: the low end of GE's planned 25,000-45,000 a year, catalog row)",
@@ -202,7 +202,7 @@ PARTS = {
         "aperture end, 17 x 17 x 14 mm on D40 (PRINT_FIRST #1)", "D40",
         ("Si", "Mg", "Cu", "superheat", "P", "v", "hatch", "T_ht"),
         ("wt%", "wt%", "wt%", "C", "W", "mm/s", "um", "C"),
-        ((6.0, 11.0), (0.20, 0.45), (0.0, 3.5), (50.0, 250.0), (60.0, 200.0), (300.0, 1500.0), (40.0, 140.0),
+        ((6.0, 11.0), (0.20, 0.45), (0.0, 3.5), (50.0, 250.0), (150.0, 360.0), (600.0, 2500.0), (60.0, 140.0),
          (200.0, 530.0)),
         ("tensile", "fatigue", "thermal"), REQ_ALSI, 99.0,
         50.0, 4_000.0, PH1,
@@ -229,8 +229,6 @@ def build(part: Part) -> list[Node]:
     """The part's nodes in topological order. Design inputs: 0-2 composition, 3 superheat, 4-6 P, v, hatch, 7 T_ht."""
     hot = part.family == "hot"
     hip = part.material.startswith(("Ti", "Inconel"))
-    metal = {"Inconel 625": 90.0, "Ti-6Al-4V": 300.0, "CoCr (Co-28Cr-6Mo)": 120.0}.get(part.material.split(" (")[0]
-                                                                                     if False else part.material, 0.0)
     nodes = [
         Node("calphad", "CALPHAD\nand Scheil", "composition", (), (0, 1, 2), ("freezing_range", "crack_index"),
              (("hpc", 0.5),), 2.0, "solidification range and a hot-cracking index (the twin's thermo layer)"),

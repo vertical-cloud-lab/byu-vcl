@@ -1,0 +1,94 @@
+"""The grid: six parts x four arms x seeds, the full horizon, no stopping rule; at most three workers.
+
+    python -m twin.parts6.bench run [--days 1826] [--seeds 12] [--workers 3]     # out/parts6/runs/runs.jsonl
+    python -m twin.parts6.bench status
+
+Each run is one JSON line (``engine.Run.report`` plus the CPU seconds, the commit and the sources used). A run that is
+already in the file is not run again, so the command can be repeated after an interruption.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from multiprocessing import Pool
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parents[1] / "out" / "parts6"
+RUNS = OUT / "runs"
+ARMS = ("pkgfn", "bofn", "gp", "conventional")
+DAYS = 1826            # round 6c's grid horizon: five years (twin/bench6.py DAYS6C)
+
+
+def _commit():
+    try:
+        return subprocess.run(["git", "rev-parse", "--short=7", "HEAD"], capture_output=True, text=True,
+                              cwd=HERE).stdout.strip()
+    except Exception:
+        return None
+
+
+def run_one(args):
+    part, arm, seed, days, tag = args
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
+    from twin.parts6 import engine as E, policies as P, sources as S
+    t0 = time.process_time()
+    w0 = time.time()
+    srcs = S.apply()
+    r = E.Run(part, arm, seed, days)
+    out = r.run(P.ARMS[arm](r, seed))
+    out.update(cpu_s=round(time.process_time() - t0, 2), wall_s=round(time.time() - w0, 2), tag=tag,
+               sources=srcs)
+    return out
+
+
+def done_keys(path):
+    keys = set()
+    if path.exists():
+        for line in path.read_text().splitlines():
+            try:
+                d = json.loads(line)
+                keys.add((d["part"], d["arm"], d["seed"], d["days"]))
+            except Exception:
+                pass
+    return keys
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=("run", "status"))
+    ap.add_argument("--days", type=int, default=DAYS)
+    ap.add_argument("--seeds", type=int, default=12)
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--parts", default="")
+    ap.add_argument("--arms", default=",".join(ARMS))
+    ap.add_argument("--file", default="runs.jsonl")
+    a = ap.parse_args(argv)
+    from twin.parts6 import network as N
+    parts = [p for p in (a.parts.split(",") if a.parts else N.PARTS)]
+    arms = a.arms.split(",")
+    RUNS.mkdir(parents=True, exist_ok=True)
+    path = RUNS / a.file
+    have = done_keys(path)
+    todo = [(p, arm, s, a.days, _commit()) for s in range(a.seeds) for arm in arms for p in parts
+            if (p, arm, s, a.days) not in have]
+    if a.cmd == "status":
+        print(f"{len(have)} done in {path.name}, {len(todo)} to run")
+        return
+    print(f"{len(todo)} runs, {a.workers} workers -> {path}", flush=True)
+    t0 = time.time()
+    with Pool(a.workers, maxtasksperchild=8) as pool, open(path, "a") as f:
+        for i, out in enumerate(pool.imap_unordered(run_one, todo), 1):
+            f.write(json.dumps(out) + "\n")
+            f.flush()
+            g = out["gates_d"]
+            print(f"[{i}/{len(todo)} {time.time() - t0:6.0f}s] {out['part']:16s} {out['arm']:12s} s{out['seed']:<2d} "
+                  f"G1-4 {g['G1']} {g['G2']} {g['G3']} {g['G4']}  cpu {out['cpu_s']}s", flush=True)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
