@@ -199,7 +199,7 @@ def draw_step(img, t):
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             d = ImageDraw.Draw(ov)
             label = s["label"].split("  ", 1)[1]
-            w = max(tw(label, 40, True), 360) + 150
+            w = max(tw(label, 40, True), 462) + 150       # wide enough for the step strip and its caption
             x0, y0 = 60, 880
             d.rounded_rectangle([x0, y0, x0 + w, y0 + 140], radius=18, fill=(10, 12, 16, int(200 * a)))
             d.ellipse([x0 + 26, y0 + 26, x0 + 90, y0 + 90], fill=rgba("#F2F4F7", 255 * a))
