@@ -1,8 +1,8 @@
 # Sourced by the other scripts in this folder. Paths on the rented GPU computer, and how Unreal is started there.
 #
-# LPBF_WORK is the computer's working folder: /workspace on the machines Higgsfield's agent rents (382 GB free on
+# LPBF_WORK is the computer's working folder: /workspace on the rented GPU machines PR 488 used (382 GB free on
 # 2026-11-30). Everything of ours goes under $LPBF_WORK/lpbf and the engine under $LPBF_WORK/ue/UnrealEngine.
-# The agent said nothing under it survives a stop, but it has (2026-11-30, 2026-12-01): the next rental of the same
+# Nothing under it was promised to survive a stop, but it has (2026-11-30, 2026-12-01): the next rental of the same
 # kind of computer found it as it was left, engine included. encode.sh copies results to /outputs all the same.
 set -euo pipefail
 
@@ -16,7 +16,7 @@ ROOT="$LPBF_WORK/lpbf"
 REPO="$ROOT/byu-vcl"
 UNREAL_DIR="$REPO/lpbf-videos/unreal"
 UE="${LPBF_UE:-$LPBF_WORK/ue/UnrealEngine}"
-# an engine that something else installed (Higgsfield's own Unreal set-up): engine.sh --find records where it is
+# an engine that something else installed (a rented machine's own Unreal set-up): engine.sh --find records where it is
 if [[ -z "${LPBF_UE:-}" && -s "$ROOT/ue_path" ]]; then
   UE="$(<"$ROOT/ue_path")"
 fi
