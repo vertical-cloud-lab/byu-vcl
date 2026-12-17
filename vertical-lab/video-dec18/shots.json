@@ -128,7 +128,7 @@
         "mir250_ur10e"
       ],
       "camera": "start high and wide over the room's open corner (whole lab in frame), dolly in and down over 10 s to a three-quarter view of both Shuttles' openings at about 1.6 m eye height; ease in/out; no cuts",
-      "robot": "arm_tracks.json segment S1: tray pick at a Shuttle opening",
+      "robot": "arm_tracks.json frames 0-299: unit 0 docked at Shuttle 1 (dock (0, -1932), heading 0) with tray B at the opening; its arm goes from parked to over the sample carrier on tray B's front right, down, grips (5.0-5.5 s), lifts and carries it toward the doser",
       "overlay": {
         "title_card": {
           "text": "A vertical lab for alloy discovery, and its digital twin",
@@ -233,7 +233,7 @@
           "camera": "two beats: EDM and prep (38.5-41.5), then tensile frame pull and SEM (41.5-45.0)"
         }
       ],
-      "robot": "arm_tracks.json segments S2a-S2f: tray from a Shuttle opening to each station and back",
+      "robot": "arm_tracks.json frames 300-1349. S2a: unit 0 sets the carrier down beside the doser on tray B and rises clear. S2b: it reaches down to the vacuum press's die and back up. S2c, S2d: no arm in frame (unit 0 waits at Shuttle 1, unit 1 on its charger). S2e: unit 0 at the LPBF printer's dock (6520, -2082) holding the carrier, camera check on the dock's target post, then a reach to the door. S2f: no arm at the wire EDM (no gripper-down pose reaches its face from the dock); 41.5-45 s unit 1 at Shuttle 2's dock (3630, -1932) over the tensile tester on tray L",
       "panel": "step label only (lower-left lozenge, the six labels above), plus the Simulated tag",
       "narration": [
         {
@@ -312,7 +312,8 @@
           "text": "Day 213: the first simulated result arrives. Day 219: the second scores 0.748, a new best, and a model fitted to the results updates."
         }
       ],
-      "narration_ends_before_shot_end_s": 1.46
+      "narration_ends_before_shot_end_s": 1.46,
+      "robot": "arm_tracks.json frames 1350-2099: unit 0 picks the carrier from tray B at Shuttle 1 (grip at about 48.3 s), folds to a carry pose, drives along the dock line to Shuttle 2's dock (about 51.7-53.6 s), sets the carrier down on tray L (the tensile station, release at about 57.1 s), parks and backs home to Shuttle 1; unit 1 works at the LPBF printer (camera checks and reaches to its door)"
     },
     {
       "id": "S4",
@@ -359,7 +360,8 @@
           "text": "For aluminum, the two labs end up close."
         }
       ],
-      "narration_ends_before_shot_end_s": 7.58
+      "narration_ends_before_shot_end_s": 7.58,
+      "robot": "shots_program.py: no arm motion; units hop between their Shuttle and stations (dock poses), arms parked, with fading path trails"
     },
     {
       "id": "S5",
@@ -398,7 +400,8 @@
           "text": "All results shown are simulated."
         }
       ],
-      "narration_ends_before_shot_end_s": 2.53
+      "narration_ends_before_shot_end_s": 2.53,
+      "robot": "shots_program.py: unit 0 at Shuttle 1 and unit 1 at Shuttle 2, arms parked, trays B and L at the openings"
     }
   ],
   "narration": {
@@ -411,5 +414,16 @@
     "words": 231,
     "margin_s": 0.5,
     "source": "narration.md (narrate.py)"
+  },
+  "render_fallback": {
+    "what": "the hosted PyVista animatic (animatic.py + shots_program.py), composited by compose.py into fallback_dec18.mp4",
+    "rates_fps": {
+      "S1": 30,
+      "S2": 30,
+      "S3": 30,
+      "S4": 15,
+      "S5": 30
+    },
+    "note": "lab frames held to fill 30 fps where rendered at a lower rate; panels drawn for every frame"
   }
 }
