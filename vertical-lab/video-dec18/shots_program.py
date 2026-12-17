@@ -354,6 +354,25 @@ class Program:
                            resolution=32).triangulate()
         if "dec18_glow" not in sc.actors:
             sc.add("dec18_glow", disk, (1.0, 0.45, 0.10), "dec18_glow", specular=0.0, ambient=1.0, diffuse=0.2)
+        # close up (S2c) the melt's glow is a warm light on the chamber's front instead (the chamber is the merged
+        # mesh at about x -3990..-3700, y -2050..-1670, z 1010..1840; its door and sight glass face west, away from
+        # the camera), close, narrow and falling off fast so the cabinets beside it stay as they are; up close the
+        # disk reads as a balloon
+        if not hasattr(sc, "_dec18_glow_light"):
+            import vtk
+            lt = vtk.vtkLight()
+            sc.pl.renderer.AddLight(lt)
+            sc._dec18_glow_light = lt
+        lt = sc._dec18_glow_light
+        lt.SetPositional(True)
+        lt.SetPosition(-3700.0, -2300.0, 1350.0)
+        lt.SetFocalPoint(-3845.0, -1860.0, 1300.0)
+        lt.SetConeAngle(40.0)
+        lt.SetExponent(2.0)
+        lt.SetColor(1.0, 0.52, 0.18)
+        lt.SetAttenuationValues(1.0, 0.0, 4.0e-6)
+        lt.SetIntensity(0.0)
+        self.glow_light = sc._dec18_glow_light
         sc.alpha["dec18_glow"] = 0.0
         sc.soft.add("dec18_glow")
         self.sieve_g = "wh_sieve:stack" if "wh_sieve:stack" in sc.gmat else None
@@ -387,8 +406,9 @@ class Program:
             if shot == "S4" and t >= th:
                 a = max(0.0, 1.0 - (t - th) / 2.4) * 0.85
             sc.alpha[name] = a
-        glow = shot in ("S2c", "S3", "S4")
+        glow = shot in ("S3", "S4")
         sc.alpha["dec18_glow"] = (0.75 + 0.25 * math.sin(2 * math.pi * 1.3 * t)) if glow else 0.0
+        self.glow_light.SetIntensity((1.7 + 0.4 * math.sin(2 * math.pi * 1.3 * t)) if shot == "S2c" else 0.0)
         dx = 0.0
         if shot == "S2f" and t >= 41.5:
             dx = 30.0 * ease((t - 42.0) / 2.8)

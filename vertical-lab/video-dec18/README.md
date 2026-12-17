@@ -121,8 +121,9 @@ about 1.6–1.9 s, and two servers share the four cores.
 - **The S3 prediction ± uncertainty** comes from a display model. It is a GP fitted to the replay's own aluminum
   results before each design starts. The heuristic that proposes the designs keeps no model, and the panel says so.
 - **The sample carrier** (110 × 170 mm, a grip block and four cups) was drawn for this video. It is not a lab part.
-- **Station activity** is drawn as stand-ins: the atomizer's viewport glow, the sieve stack's shake, the press reach
-  and the doser's wait.
+- **Station activity** is drawn as stand-ins: the atomizer's melt glow (a warm, pulsing light on its chamber in the
+  S2c close-up, an orange dot in the wide shots), the sieve stack's shake, the press reach, the tensile crosshead's
+  pull and the doser's wait.
 - **S4's time-lapse:** the trays cycling at the openings, the units hopping between their Shuttle and the stations
   (dock poses from the repo's floor check), the fading path trails and the dusk wash all illustrate pace. They are
   not a replay of the twin's event log. The panel beside them is the replay.
