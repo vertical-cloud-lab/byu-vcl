@@ -134,9 +134,10 @@ def fmt_d(x):
 
 
 def band(g):
-    lo = "-" if g["p25"] is None else f"{g['p25']:,.0f}"
+    if g["p25"] is None:
+        return "not reached"
     hi = "not reached" if g["p75"] is None else f"{g['p75']:,.0f}"
-    return f"{lo}-{hi}"
+    return f"{g['p25']:,.0f}-{hi}"
 
 
 def cell(g):
@@ -192,17 +193,19 @@ def tables(S) -> str:
              f"reached the gate. Value: months earlier than the conventional lab at the median seed times the part's "
              f"value per month, summed over parts; where the conventional lab's median seed misses the horizon the "
              f"months are counted to day {H:,} only (a lower bound, marked >=).\n")
-    L.append(f"| Arm | seeds reaching {qg} | seeds reaching {final} | speed-up to {qg} | speed-up to {final} | "
-             f"value of reaching {qg} sooner | value of reaching {final} sooner | spend to {final} (median part) | "
-             "of which qualification |")
-    L.append("|---|---|---|---|---|---|---|---|---|")
+    gs = (qg, final) if qg != final else (final,)
+    L.append("| Arm | " + " | ".join(f"seeds reaching {g}" for g in gs) + " | " +
+             " | ".join(f"speed-up to {g}" for g in gs) + " | " +
+             " | ".join(f"value of reaching {g} sooner" for g in gs) +
+             f" | spend to {final} (median part) | of which qualification |")
+    L.append("|---|" + "---|" * (3 * len(gs) + 2))
     for a in ARMS:
         row = [P.ARM_LABEL[a]]
-        for g in (qg, final):
+        for g in gs:
             sq = sum(d[a]["gates"][g]["reached"] for d in S["parts"].values() if a in d)
             tot = sum(d[a]["gates"][g]["n"] for d in S["parts"].values() if a in d)
             row.append(f"{sq}/{tot}")
-        for g in (qg, final):
+        for g in gs:
             r = []
             for d in S["parts"].values():
                 if a in d and "conventional" in d:
@@ -210,7 +213,7 @@ def tables(S) -> str:
                     if x is not None and c is not None and x > 0:
                         r.append(c / x)
             row.append(f"{math.exp(np.mean(np.log(r))):.2f}x (n={len(r)})" if r and a != "conventional" else "-")
-        for g in (qg, final):
+        for g in gs:
             vals = [d[a].get(f"value_saved_{g}_usd") for d in S["parts"].values() if a in d]
             lb = any(d[a].get(f"months_saved_{g}_is_lower_bound") for d in S["parts"].values() if a in d)
             v = [x for x in vals if x is not None]

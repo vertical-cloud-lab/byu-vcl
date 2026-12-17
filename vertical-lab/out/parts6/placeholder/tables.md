@@ -9,9 +9,9 @@ Gates: placeholders (labeled PH1/PH3 in network.py).
 
 | Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
 |---|---|---|---|---|
-| P1-injector | **578** (539-616; 2/2) | **1,137** (828-1,446; 2/2) | **762** (737-786; 2/2) | **not reached** (--not reached; 1/2) |
+| P1-injector | **578** (539-616; 2/2) | **1,137** (828-1,446; 2/2) | **762** (737-786; 2/2) | **not reached** (not reached; 1/2) |
 | P2-tank | **502** (476-528; 2/2) | **523** (489-558; 2/2) | **881** (819-943; 2/2) | **649** (639-659; 2/2) |
-| P3-fuelnozzle | **787** (673-901; 2/2) | **802** (679-925; 2/2) | **582** (512-651; 2/2) | **not reached** (--not reached; 1/2) |
+| P3-fuelnozzle | **787** (673-901; 2/2) | **802** (679-925; 2/2) | **582** (512-651; 2/2) | **not reached** (not reached; 1/2) |
 | P4-pylonbracket | **611** (568-654; 2/2) | **518** (489-548; 2/2) | **783** (673-893; 2/2) | **710** (688-732; 2/2) |
 | P5-kickbracket | **582** (561-603; 2/2) | **498** (484-513; 2/2) | **622** (561-682; 2/2) | **621** (610-632; 2/2) |
 | P6-horn | **872** (729-1,015; 2/2) | **713** (563-863; 2/2) | **681** (525-837; 2/2) | **1,367** (1,331-1,403; 2/2) |
@@ -31,12 +31,12 @@ Each cell is the median over the six parts of the part's median-seed days (parts
 
 Speed-up: the conventional lab's median days over the arm's, geometric mean over the parts where both reached the gate. Value: months earlier than the conventional lab at the median seed times the part's value per month, summed over parts; where the conventional lab's median seed misses the horizon the months are counted to day 1,826 only (a lower bound, marked >=).
 
-| Arm | seeds reaching G4 | seeds reaching G4 | speed-up to G4 | speed-up to G4 | value of reaching G4 sooner | value of reaching G4 sooner | spend to G4 (median part) | of which qualification |
-|---|---|---|---|---|---|---|---|---|
-| pKGFN (vertical lab) | 12/12 | 12/12 | 1.26x (n=4) | 1.26x (n=4) | >= $180.8M | >= $180.8M | $568k | $0k |
-| BOFN (vertical lab) | 12/12 | 12/12 | 1.42x (n=4) | 1.42x (n=4) | >= $177.4M | >= $177.4M | $543k | $0k |
-| standard GP (vertical lab) | 12/12 | 12/12 | 1.08x (n=4) | 1.08x (n=4) | >= $215.1M | >= $215.1M | $684k | $0k |
-| conventional lab | 10/12 | 10/12 | - | - | - | - | $167k | $0k |
+| Arm | seeds reaching G4 | speed-up to G4 | value of reaching G4 sooner | spend to G4 (median part) | of which qualification |
+|---|---|---|---|---|---|
+| pKGFN (vertical lab) | 12/12 | 1.26x (n=4) | >= $180.8M | $568k | $0k |
+| BOFN (vertical lab) | 12/12 | 1.42x (n=4) | >= $177.4M | $543k | $0k |
+| standard GP (vertical lab) | 12/12 | 1.08x (n=4) | >= $215.1M | $684k | $0k |
+| conventional lab | 10/12 | - | - | $167k | $0k |
 
 ## P1-injector: NASA 1.2K LOX/GH2 shear-coax injector PC020 (Inconel 625)
 
@@ -47,7 +47,7 @@ Value: $60k a month earlier (placeholder: a month of sales (volume x price / 12)
 | pKGFN (vertical lab) | **105** (105-105; 2/2) | **199** (172-227; 2/2) | **375** (336-414; 2/2) | **578** (539-616; 2/2) | $658k | 2 / 0 / 0 | >= 41.0 | 1 (G4) |
 | BOFN (vertical lab) | **198** (189-208; 2/2) | **241** (228-255; 2/2) | **362** (353-371; 2/2) | **1,137** (828-1,446; 2/2) | $1,523k | 7 / 0 / 1 | >= 22.6 | 1 (G4) |
 | standard GP (vertical lab) | **272** (245-298; 2/2) | **397** (382-413; 2/2) | **578** (575-581; 2/2) | **762** (737-786; 2/2) | $918k | 2 / 0 / 0 | >= 35.0 | 1 (G4) |
-| conventional lab | **212** (202-223; 2/2) | **645** (624-666; 2/2) | **1,226** (982-1,470; 2/2) | **not reached** (--not reached; 1/2) | $250k | 6 / 0 / 0 | - | 1 (G4) |
+| conventional lab | **212** (202-223; 2/2) | **645** (624-666; 2/2) | **1,226** (982-1,470; 2/2) | **not reached** (not reached; 1/2) | $250k | 6 / 0 / 0 | - | 1 (G4) |
 
 ## P2-tank: SDL / Velo3D half-ESPA propellant tank (Ti-6Al-4V)
 
@@ -69,7 +69,7 @@ Value: $5,208k a month earlier (placeholder: a month of sales (volume x price / 
 | pKGFN (vertical lab) | **102** (100-104; 2/2) | **299** (297-301; 2/2) | **389** (388-390; 2/2) | **787** (673-901; 2/2) | $975k | 1 / 0 / 1 | >= 34.1 | 1 (G4) |
 | BOFN (vertical lab) | **193** (184-203; 2/2) | **291** (247-335; 2/2) | **443** (404-483; 2/2) | **802** (679-925; 2/2) | $984k | 2 / 0 / 0 | >= 33.6 | 1 (G4) |
 | standard GP (vertical lab) | **251** (233-269; 2/2) | **339** (317-360; 2/2) | **399** (371-427; 2/2) | **582** (512-651; 2/2) | $626k | 0 / 0 / 0 | >= 40.9 | 1 (G4) |
-| conventional lab | **212** (202-223; 2/2) | **461** (433-490; 2/2) | **732** (595-870; 2/2) | **not reached** (--not reached; 1/2) | $260k | 1 / 0 / 2 | - | 1 (G4) |
+| conventional lab | **212** (202-223; 2/2) | **461** (433-490; 2/2) | **732** (595-870; 2/2) | **not reached** (not reached; 1/2) | $260k | 1 / 0 / 2 | - | 1 (G4) |
 
 ## P4-pylonbracket: Arconic A350 XWB pylon bracket (Ti-6Al-4V)
 
