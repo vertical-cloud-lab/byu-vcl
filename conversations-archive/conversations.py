@@ -514,6 +514,7 @@ def scrub(recs: list[dict], tmp: pathlib.Path, name: str) -> tuple[list[dict] | 
 ATTACH = re.compile(r"https://(?:github\.com/user-attachments/(?:assets|files)/|(?:private-)?user-images\.githubusercontent"
                     r"\.com/|github\.com/[\w.-]+/[\w.-]+/(?:assets|files)/\d+/)[^\s)\"'<>\]]+")
 MAX_ATTACHMENT = 250 * 2**20
+MAX_RUN_BYTES = 4 * 2**30     # per repo per run (runner disk); the rest waits for the next run
 DL = requests.Session()
 DL.headers["User-Agent"] = "vcl-conversations-archive"
 
@@ -537,10 +538,10 @@ def member_name(url: str, ctype: str) -> str:
 
 def fetch_attachments(urls: list[str], zpath: pathlib.Path, until: float) -> tuple[list[dict], list[str], list[str]]:
     """Download into a new zip; return attachment records, the URLs that failed and those not tried (time)."""
-    recs, left, untried = [], [], []
+    recs, left, untried, total = [], [], [], 0
     with zipfile.ZipFile(zpath, "w") as zf:
         for i, url in enumerate(urls):
-            if time.time() > until:
+            if time.time() > until or total > MAX_RUN_BYTES:
                 untried += urls[i:]
                 break
             rec = {"kind": "attachment", "url": url, "captured": NOW}
@@ -569,6 +570,7 @@ def fetch_attachments(urls: list[str], zpath: pathlib.Path, until: float) -> tup
                 recs.append(dict(rec, status="too large; not copied", bytes=size))
                 continue
             blob = b"".join(data)
+            total += len(blob)
             name = member_name(url, ctype)
             media = ctype.startswith(("image/", "video/", "audio/")) or name.endswith((".zip", ".gz", ".pdf"))
             zf.writestr(name, blob, compress_type=zipfile.ZIP_STORED if media else zipfile.ZIP_DEFLATED)
@@ -783,7 +785,7 @@ def cmd_run(a) -> None:
             todo = [u for u in dict.fromkeys((state.get("attachments_pending") or []) + attachment_urls(recs))
                     if u not in att_done]
             zpath = tmp / (repo.replace("/", "__") + "-attachments.zip")
-            arecs, failed_urls, untried = fetch_attachments(todo, zpath, DEADLINE + 20 * 60) if todo else ([], [], [])
+            arecs, failed_urls, untried = fetch_attachments(todo, zpath, DEADLINE) if todo else ([], [], [])
             for u in failed_urls:
                 tries[u] = tries.get(u, 0) + 1
                 if tries[u] >= 3:
