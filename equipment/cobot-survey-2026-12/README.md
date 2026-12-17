@@ -83,7 +83,9 @@ So:
 ## 2. Used listings
 
 [`used_listings.csv`](used_listings.csv): 104 rows, 83 kept (the rest are duplicates of a unit listed twice, parts
-or services, each with its `dup_of` or `reason`), 30 with a price that counts. Seen on 17 December 2026.
+or services, each with its `dup_of` or `reason`), 30 with a price that counts. Seen on 17 December 2026, and the 31
+priced or North American 12.5 kg listings outside eBay rechecked at about 21:30 UTC: all unchanged except the 2024
+UR10e on resale.info, now sold.
 
 * **Columns.** The first 33 are the twin's used-market columns (`vertical-lab/out/twin6/market/listings.csv` on
   `claude/twin-round6`), filled as `twin/market6.py` fills them: station `units`, component `arm`, shipping
@@ -119,8 +121,8 @@ price.
 What the market looks like:
 
 * **Priced 12.5 kg units are few, and mostly in Europe**: a 2023 UR10e with 113 h in Zurich at €25,000 or best offer,
-  a 2023 "like new" one in Austria at €27,000 plus VAT, and two removed since (a 2024 one with 533 h at about
-  €29,000, a UR12e at €28,500). In the US the only priced one is an eBay 2024 UR10e with an OEM control box at
+  a 2023 "like new" one in Austria at €27,000 plus VAT, a 2024 one with 533 h at about €29,000 (since sold) and a
+  UR12e at €28,500 (since removed). In the US the only priced one is an eBay 2024 UR10e with an OEM control box at
   $31,999.99, now out of stock.
 * **US dealers mostly price on request.** Universal Robotic Inc. (Lockport, NY) has the deepest UR stock: two
   low-hour UR10e arms rated 12.5 kg with controller, pendant and cables ("warranty options available"), new 2025
@@ -129,7 +131,7 @@ What the market looks like:
 * **Half Price Robots (Chicago)** asks $29,999 for a UR10e with an OEM control box and pendant ("several units",
   rating not stated, a "100% satisfaction guaranteed" but no written warranty), and $39,999 for a new 2025 **UR15**
   with its original warranty: 15 kg at 1300 mm for $10k more.
-* **A CB3 UR10 is about $19,500** from an Imlay City, Michigan dealer with about ten 2017-2018 units (K.B. Industries,
+* **A CB3 UR10 is about $19,500** from an Imlay City, Michigan dealer with several 2017-2018 units (K.B. Industries,
   also listed as RAB Industries), against about $30k for a 12.5 kg UR10e. The extra $10k buys the F/T sensor, twice
   the repeatability (±0.05 mm against ±0.1 mm), 23 safety functions against 15, and an arm UR still sells; CB3
   service ends in December 2032.
@@ -143,6 +145,7 @@ What the market looks like:
 | CB3 UR10 with controller, Euclid, OH | sold; last asking $15,894 | [HGR](https://hgrinc.com/productDetail/Robots/Used-Universal-Robots-Robot/05231050044/) |
 | 2021 UR10e, 12.5 kg (serial size digit 2), F/T sensor, two Hand-E grippers, wrist camera | closed 27 Mar 2025 after 12 bids; hammer price not shown | [Cott & Co (UK)](https://www.cottandco.com/en/lots/universal-robot-model-ur10e) |
 | 2022 UR10e with OnRobot Eyes, new and never installed | auction closed 25 Jun 2026 from a €16,000 start; result not shown | [Surplex (Spain)](https://www.surplex.com/en/l/universal-robots-ur10e-collaborative-robot-with-onrobot-eyes-vision-system-2022-A7-47344-5) |
+| 2024 UR10e, 533 h, 12.5 kg by build year | sold; it asked about €29,000 ($31,000) | [resale.info](https://www.resale.info/en/universal-robots-ur10e-cobot/No-167434460), price from a search snippet |
 | 2022 UR10e, "fully functional" | sold at auction; price not shown | [Machineseeker (UK)](https://www.machineseeker.ie/universal+robots-ur10e/i-21752648) |
 | 2021 UR10e (12.5 kg) and 2020 UR10e (10 kg) on loading stations | "recently sold"; prices not shown | Surplus Record, Adams Machinery ([2021](https://surplusrecord.com/listing/universal-robots-ur-10e-cobot-with-parts-loading-base-station-6-axis-27-5-lb-payload-51-2-reach-2021-1088937/), [2020](https://surplusrecord.com/listing/universal-robots-ur-10e-cobot-with-parts-loading-base-station-6-axis-22-lb-payload-51-2-reach-2020-1088933/)) |
 | 2020 UR10e, 10 kg, Netherlands | removed since 27 Nov 2026, when it asked €19,750 | [Machineseeker](https://www.machineseeker.com/universal+robots-ur10e/i-21836768) |
@@ -270,9 +273,12 @@ control, which is what the built-in F/T sensor is for.
 * **The forces are wrist-limited, not payload-limited:** the stiff latch's 40 N·m against the wrists' 54 N·m
   (PR 318, from UR's joint torques), the same for a 10 or 12.5 kg arm. The 200 N pull is also past the F/T sensor's
   ±100 N range.
-* **The MiR250's own payload binds first.** PR 318 loads the deck to 234.5 of 250 kg (247 with 12.5 kg in the
-  gripper). An arm and controller heavier than the UR12e's 33.5 + 12 kg eat that margin (section 4), and the OEM DC
-  box gives 7.7 kg back.
+* **The MiR250's payload is nearly used, but most of it is ballast.** PR 318's top module is the UR10e (33.3 kg),
+  its 12 kg control box, a 25 kg cabinet, the 1.2 kg gripper, 3 kg of carried items and a **131.3 kg ballast plate**;
+  with the fire-suppression unit that is 234.5 of 250 kg, 247 with 12.5 kg in the gripper (`notes/safety.md`). A
+  heavier arm or controller comes out of the ballast, which PR 318 names as the place to give, but it moves mass from
+  the deck up into the arm, so the tipping check in `notes/safety.md` has to be redone for any arm much heavier than
+  33 kg. The OEM DC box gives 7.7 kg back.
 
 ## 6. Short list
 
