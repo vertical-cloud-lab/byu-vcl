@@ -9,7 +9,8 @@
 #   MODE=render  render and encode the parts named in TAGS (e.g. "_s1 _s2") from that build, in a copy of the
 #                project of its own, so that render jobs can run side by side on different nodes
 #
-#   sbatch --export=ALL,W=<work dir>,MODE=build,STILLS=150,700,1800,3000,3900 render_dec18.sbatch
+#   sbatch --export=ALL,W=<work dir>,MODE=build,STILLS=150:720:1800:3000:3750 render_dec18.sbatch
+#   (frames separated by colons: sbatch's --export splits on commas)
 #   sbatch --export=ALL,W=<work dir>,MODE=render,TAGS="_s4" render_dec18.sbatch
 #
 # W holds work/ (LPBF_WORK: lpbf/byu-vcl/lpbf-videos/unreal, lpbf/project, lpbf/bundles/dec18, frames, out, logs),
@@ -28,6 +29,7 @@
 set -eo pipefail
 : "${W:?W, the work dir}"
 MODE="${MODE:-build}"
+STILLS="${STILLS//:/,}"
 UE_KEEP_ABS="${UE_KEEP_ABS:-/grphome/grp_vertical_cloud_lab/unreal/5.8.4}"
 export LPBF_WORK="$W/work"
 U="$LPBF_WORK/lpbf/byu-vcl/lpbf-videos/unreal"
