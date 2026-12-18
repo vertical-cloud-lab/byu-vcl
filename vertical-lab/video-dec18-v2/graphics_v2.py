@@ -259,27 +259,29 @@ def w3(t):
     u = ramp(t, 27.4, 31.4)
     pitch = 120.0 * math.exp(-u * math.log(120.0 / 1.2))
     a_f = fade(t, 27.35, 31.5, 0.25)
-    if pitch >= 5.0:
+    # the dots until they are too dense to draw one by one (8.6 px apart, about 29,000 of them), crossfading from 20 px
+    # (29.15-29.55 s) into a haze of the same hue, so the field never drops to an empty frame (it did for one at 29.57 s)
+    k_dots = min(1.0, max(0.0, (pitch - 8.6) / (20.0 - 8.6)))
+    if k_dots > 0:
         rng = np.random.default_rng(11)
         n_x = int(W / pitch) + 3
         n_y = int(H / pitch) + 3
-        if n_x * n_y < 30000:
-            ox = (W / 2) % pitch
-            oy = (H / 2) % pitch
-            r = max(1.2, pitch * 0.18)
-            jit = rng.random((n_y, n_x))
-            for j in range(n_y):
-                for i in range(n_x):
-                    v = 0.35 + 0.65 * jit[j % jit.shape[0], i % jit.shape[1]]
-                    c.circle(ox + (i - 1) * pitch, oy + (j - 1) * pitch, r, fill=mix(BG, (140, 168, 196), v), a=a_f)
-        else:
-            pitch = 4.9
-    if pitch < 5.0:
+        ox = (W / 2) % pitch
+        oy = (H / 2) % pitch
+        r = max(1.2, pitch * 0.18)
+        jit = rng.random((n_y, n_x))
+        for j in range(n_y):
+            for i in range(n_x):
+                v = 0.35 + 0.65 * jit[j % jit.shape[0], i % jit.shape[1]]
+                c.circle(ox + (i - 1) * pitch, oy + (j - 1) * pitch, r, fill=mix(BG, (140, 168, 196), v),
+                         a=a_f * k_dots)
+    k_haze = min(1.0, max(0.0, (20.0 - pitch) / (20.0 - 4.0)))
+    if k_haze > 0:
         haze = Image.effect_noise((W, H), 40).filter(ImageFilter.GaussianBlur(1.2))
         arr = np.asarray(haze, float) / 255.0
         rgb = np.stack([BG[i] + (np.array((140, 168, 196))[i] - BG[i]) * (0.25 + 0.35 * arr) for i in range(3)],
                        axis=2)
-        c.paste(Image.fromarray(rgb.clip(0, 255).astype(np.uint8)), 0, 0, a=a_f * min(1.0, (5.0 - pitch) / 2.0))
+        c.paste(Image.fromarray(rgb.clip(0, 255).astype(np.uint8)), 0, 0, a=a_f * k_haze)
     c.rect(330, 300, W - 330, 760, fill=(*BG, 255), r=28, a=0.86 * a_f)
     a1 = fade(t, 27.4, 29.4)
     G.pow10(c, W / 2, 560, 14, 150, INK, a=a1, suffix="  compositions")
@@ -393,7 +395,7 @@ def frame(t: float):
     if s == "W1":
         return w1(t).convert("RGB")
     if s == "W2":
-        return w2(t).convert("RGB")
+        return _dip(w2(t).convert("RGB"), 1.0 - ramp(t, 21.7, 22.0))     # down to dark, as W3 comes up from it
     if s == "W3":
         return w3(t).convert("RGB")
     if s == "H1":
@@ -633,7 +635,7 @@ def policy_chart(c: Canvas, t):
     ah = a * ramp(t, 150.8, 151.3)
     for yy in range(420, yax, 22):
         c.line([(X(hm), yy), (X(hm), yy + 11)], INK3, width=3, a=ah)
-    c.text(X(hm) + 14, yax - 24, f"heuristic: {hm:.0f}", 56, INK2, anchor="ls", a=ah)
+    c.text(X(hm) + 14, yax - 24, f"Heuristic: {hm:.0f} days", 56, INK2, anchor="ls", a=ah)
 
 
 def number_cards(c: Canvas, t):
@@ -712,12 +714,11 @@ def overlay(t: float) -> Image.Image:
         inset(c, t)
         if s == "L5":
             l5_labels(c, t)
-    if s == "Y1":
-        day_counter(c, t, a=fade(t, 120.8, 128.5, 0.3))
+    if s in ("Y1", "Y2"):
+        day_counter(c, t, a=fade(t, 120.8, 134.9, 0.3))   # one counter: the picture and the day run on through 128.5 s
     if s in ("Y2", "Y3", "C1", "C2"):
         right_panel(c, t)           # one panel, 135.0-166.9 s, under the charts and cards that follow
     if s == "Y2":
-        day_counter(c, t, a=fade(t, 128.5, 134.9, 0.3))
         count_panel(c, t)
         best_chart(c, t)
     if s == "Y3":
@@ -726,7 +727,8 @@ def overlay(t: float) -> Image.Image:
         number_cards(c, t)          # from 155.1 s, as Y3's chart goes (see number_cards)
     if s in ("C1", "C2"):
         end_card(c, t)              # its dim from 166.3 s
-    G.tag(c, "Simulated")
+    # the tag comes up with Y1's picture (120.5-121.1 s), as it went down with the SEM, never alone on the dark
+    G.tag(c, "Simulated", a=ramp(t, 120.5, 121.1) if t >= 120.5 else 1.0)
     return c.image()
 
 

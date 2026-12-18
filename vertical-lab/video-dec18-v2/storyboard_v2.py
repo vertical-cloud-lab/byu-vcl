@@ -112,7 +112,7 @@ SHOTS = [
     S("W2", "P1", 11.0, 22.0, "graphic", "none (chart)",
       "A periodic table. 11-14 s: the table fades in gray, then the 30 elements found in aluminum alloys light up "
       "blue. 14.4-17.4 s: the ones the US imports 80 % or more of get a red ring, on 'the country mostly imports'. "
-      "17.4-21.5 s: push in on scandium, from the word itself.",
+      "17.4-21.5 s: push in on scandium, from the word itself. 21.7-22.0 s: down to dark, as W3 comes up from it.",
       "2D: slow push-in on the table (4 %), then a 4.1 s ease into Sc",
       on_screen=[T(11.3, 17.7, "Elements in aluminum alloys", "caption"),
                  T(14.2, 17.7, "80 % or more imported (US, 2025)", "legend")],
@@ -253,7 +253,7 @@ SHOTS = [
     S("Y3", "P4", 147.5, 155.5, "lab", "Simulated",
       "The lab picture keeps running (the time-lapse continues); one big chart on the right 45 %: days to the first "
       "aluminum target in the conventional lab, network BO (pKGFN) against a standard GP, 16 simulated runs each "
-      "(round 6c), medians with interquartile bars; the heuristic policy's median as a dashed line.",
+      "(round 6c), medians with interquartile bars; the heuristic policy's median as a dashed line, labeled 'Heuristic: 82 days'.",
       "high wide, the orbit continuing",
       on_screen=[T(147.7, 155.1, "Days to the first aluminum target", "chart_title")],
       unreal=True,

@@ -351,7 +351,7 @@ def draw(t: float, with_tag=True):
         cap = fade(t, 54.5, T1 - 0.2, 0.5)
         c.text(40, 1050, "Prices per run: planning estimates", PX, INK2, "Semibold", anchor="ls", a=cap)
     if with_tag:
-        tag(c, "Simulated")
+        tag(c, "Simulated", a=ramp(t, 46.8, 47.3))      # with the first box, not on the empty frame after H1
     return c.image().convert("RGB")
 
 
