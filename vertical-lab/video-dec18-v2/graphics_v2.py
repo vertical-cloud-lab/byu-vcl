@@ -12,7 +12,7 @@ lab and twin frame and "Real" on real photos and footage. Numbers come from twin
 and ../video-dec18/twin_track.json; images from assets/ and ../out/footage/ (credits in assets/credits.json and
 ../out/footage/manifest.json).
 
-    python3 graphics_v2.py --stills      # stills/gfx_t*.png at a few times per shot
+    python3 graphics_v2.py --stills      # stills/gfx_t*.png and ovl_t*.png at a few times per shot (the repo keeps JPEGs of the gfx ones)
 """
 from __future__ import annotations
 
