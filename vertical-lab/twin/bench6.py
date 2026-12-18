@@ -265,6 +265,7 @@ _V = ARMS[:2]
 _V6 = ARMS6C[:1]
 _DS = range(FLOOR)                     # the decade run's seeds: 12 an arm (Sterling: at least 12)
 SAAS_POLICIES = ("gpbo", "saasbo")     # the SAAS comparison's pair (twin/opt/saas6.py)
+G_POLICIES = ("expert", "pkgfn3", "bofn3")   # round 6g's 2 x 2: the conventional planner and the two networks
 SAAS_EXPERIMENTS = ("saas", "saas_max", "saas_bofn", "decade_saas")
 # round 6f (Sterling, PR 427, 2026-12-09): SAASBO's switch to the default GP, at round6c.SAAS_MAX_H (0.5 h) in the
 # grid; its sensitivity runs the automated lab's SAASBO at these thresholds instead (the conventional lab's SAAS GP
@@ -330,11 +331,21 @@ EXPERIMENTS = {
     "hpc": [c for sc in HPC_SCALES if sc not in (HPC_SCALE, HPC_SCALES[-1])
             for c in _arms6c(_S, days=SENS_DAYS, hpc=dict(scale=sc))],
     f"hpc{HPC_SCALES[-1]}": _arms6c(_S, days=SENS_DAYS, hpc=dict(scale=HPC_SCALES[-1])),
+    # round 6g (Sterling, PR 427, 2026-12-18; twin/round6g.py, twin/opt/expert6.py): the 2 x 2 of lab by planner, both
+    # campaigns, 16 seeds, five years, read at two, three and five: BOFN and pKGFN with keepsim (a candidate they chose
+    # keeps its open-CALPHAD result), and the conventional planner (``expert``), in both labs. The heuristic and funnel
+    # (``fast``) are tier 1b's own rows (``arms``): keepsim leaves them as they were (tests/test_round6g.py)
+    "g_arms": _arms6c(_S, policies=G_POLICIES, r6g=True),
+    # the conventional planner's sensitivities, two years: no decision windows, slow ones, and 8 compositions a meeting
+    "g_dec_none": _arms6c(_S, policies=("expert",), days=SENS_DAYS, decisions="none", r6g=True),
+    "g_dec_slow": _arms6c(_S, policies=("expert",), days=SENS_DAYS, decisions="slow", r6g=True),
+    "g_batch": _arms6c(_S, policies=("expert",), days=SENS_DAYS, xbatch=8, r6g=True),
 }
 # the order of work: the comparison first, then what it rests on, then the sensitivities, then the decade run
 TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "nostock": 2, "nocons": 2, "noused": 3, "crucibles_late": 3,
          "atom": 4, "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7,
-         "decade_bofn3": 7, "saas": 8, "saas_max": 8, "saas_bofn": 9, "decade_saas": 9}
+         "decade_bofn3": 7, "saas": 8, "saas_max": 8, "saas_bofn": 9, "decade_saas": 9, "g_arms": 10,
+         "g_dec_none": 11, "g_dec_slow": 11, "g_batch": 11}
 
 
 def run_id(cfg):
@@ -401,7 +412,9 @@ def pol_names(name):
 def make_policies(name, seed):
     from twin.opt import net6
     from twin.opt import saas6
-    return {k: (saas6.make(v, k, seed) if v in saas6.POLICIES else net6.make6(v, k, seed))
+    from twin.opt import expert6
+    return {k: (saas6.make(v, k, seed) if v in saas6.POLICIES else
+                expert6.make(v, k, seed) if v in expert6.POLICIES else net6.make6(v, k, seed))
             for k, v in pol_names(name).items()}
 
 
@@ -778,7 +791,7 @@ def _secs(rec) -> float:
     return float(rec.get("cpu_seconds") or rec["seconds"])
 
 
-def timings(groups=None, k=None, dec4f=None, saas=None, r6f=None) -> dict:
+def timings(groups=None, k=None, dec4f=None, saas=None, r6f=None, r6g=None) -> dict:
     """Seconds a two-year run of each group takes, with how each was found (``checks/smoke.json``). A run's time is
     its work plus the HPC stream's, which grows with the scale and not with anything else the grid varies: about
     ``k`` seconds a simulated day per unit of scale (``stream_cost``, measured by the pilot). So:
@@ -806,6 +819,7 @@ def timings(groups=None, k=None, dec4f=None, saas=None, r6f=None) -> dict:
         k = stream_cost(rec) if k is None else k
         saas = saas_costs() if saas is None else saas
         r6f = r6f_costs() if r6f is None else r6f
+        r6g = r6g_costs() if r6g is None else r6g
     k = k or {}
     cfgs, real = {}, {}                           # groups as timed (without the Dec 4 notes); each group's timed key
     for name, cs in EXPERIMENTS.items():
@@ -905,7 +919,18 @@ def timings(groups=None, k=None, dec4f=None, saas=None, r6f=None) -> dict:
     for g, v in (r6f or {}).items():
         if g in real:
             out[g] = dict(v)
+    # round 6g: its groups as its cost estimate gives them (out/twin6/checks/r6g/cost6g.json, made by cost6g.py there)
+    for g, v in (r6g or {}).items():
+        if g in real:
+            out[g] = dict(v)
     return out
+
+
+def r6g_costs() -> dict:
+    """Seconds of each round 6g group's run (``seconds_2y``, ``seconds``, ``seconds_high``, ``how``), as round 6g's
+    estimate gives them (out/twin6/checks/r6g/cost6g.json, ``groups``)."""
+    p = CHECKS / "r6g" / "cost6g.json"
+    return (json.loads(p.read_text()).get("groups") or {}) if p.exists() else {}
 
 
 def r6f_costs() -> dict:

@@ -28,6 +28,7 @@ from __future__ import annotations
 from twin import round6c as R6C
 
 R6G = ("keepsim",)
+HUMAN6G = {"expert"}                  # round 5's HUMAN_POLICIES, plus the conventional planner (twin/opt/expert6.py)
 
 NOTES6G = dict(
     t="Round 6g (PR 427, 2026-12-18): a design a network policy starts keeps its open-CALPHAD result, also when the "
@@ -65,6 +66,18 @@ class Twin6g(R6C.Twin6c):
                          opts=opts, pol_names=pol_names)
         self.r6g = r6g_of(opts)
         self._r6g_n = {k: dict(restored=0, restored_admitted=0, opened=0) for k in self.campaigns}
+        # the conventional planner (twin/opt/expert6.py) is a person's choice in either lab, like the heuristic: its
+        # compositions are chosen at the lab's meeting, and it runs its CALPHAD screen on the open databases
+        names = pol_names or {k: getattr(policies[k], "name", "") for k in specs}
+        for k, c in self.campaigns.items():
+            if names.get(k) in HUMAN6G:
+                self.dec.modes[k] = "human"
+            inner = getattr(c.policy, "inner", c.policy)
+            if hasattr(inner, "bind"):
+                inner.bind(self.dec.window(k), c.truth.sim_open)
+                for o, e in (("xbatch", "batch"), ("xdecide", "decide_h")):     # its sensitivities
+                    if (opts or {}).get(o) is not None:
+                        inner.E[e] = type(inner.E[e])((opts or {})[o])
 
     # ------------------------------------------------------------------------------------------ keepsim
     def _submit_acts(self, k, c, D, acts, now):
@@ -123,4 +136,16 @@ class Twin6g(R6C.Twin6c):
     def report6(self) -> dict:
         r = super().report6()
         r["r6g"] = dict(switches=self.r6g, note=NOTES6G["t"], keepsim={k: dict(v) for k, v in self._r6g_n.items()})
+        ex = {}
+        for k, c in self.campaigns.items():
+            inner = getattr(c.policy, "inner", c.policy)
+            if hasattr(inner, "bind"):
+                cn = dict(inner.counts)
+                w = cn.pop("waits_h")
+                cn.update(decide_h=round(cn["decide_h"], 2), batches=len(w),
+                          wait_h_median=(sorted(w)[len(w) // 2] if w else None), mode=self.dec.modes.get(k),
+                          params={kk: vv for kk, vv in inner.E.items() if kk != "source"})
+                ex[k] = cn
+        if ex:
+            r["r6g"]["expert"] = ex
         return r
