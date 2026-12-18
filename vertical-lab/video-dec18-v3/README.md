@@ -210,7 +210,10 @@ objects (727 never shown and skipped, among them the program's own spray and spa
 5.0 M triangles, 724 materials and 430,029 transform keys, with its camera cuts at record frames 0, 384 and 600, the
 three shots' starts. `lpbf/check.py` passes ("all checks passed"): the geometry and motion agree with the record to
 0.0015 mm under every importer convention, the camera exactly, and what is shown on 263,208 actor-frames. The bundle
-is `v3_bundle.tar.zst` on the release (95.1 MB, sha256 `79f976b9…`). `record_v3.preview` poses the record's own
+is `v3_bundle.tar.zst` on the release (95,100,198 bytes, sha256
+`79f976b974fd23736b4efaff1ccd7d2e450f18ffb15aada7d4823e718024408b`). The release is a draft, which `gh release
+download` may not find by its tag; fetch the asset by id instead: `gh api -H "Accept: application/octet-stream"
+repos/vertical-cloud-lab/byu-vcl/releases/assets/902455802 > v3_bundle.tar.zst`. `record_v3.preview` poses the record's own
 droplet and spark actors at six times, and they match the program's frames
 ([`unreal/stills/record_preview_vs_program.jpg`](unreal/stills/record_preview_vs_program.jpg)). A second run of the
 record in the same server gave the same `index.json` and the same keys for everything shown. Only hidden droplet and
