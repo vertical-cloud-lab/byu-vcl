@@ -1,32 +1,56 @@
 {
- "made_by": "python out/twin6/checks/r6g/cost6g.py /tmp/diag/pilots",
+ "made_by": "python out/twin6/checks/r6g/cost6g.py out/twin6/checks/r6g/pilot_rows",
  "what": "Round 6g (PR 427, 2026-12-18): what each round 6g group's run costs, for its slices plans (notes 18.6).",
  "pilots": {
+  "conventional bofn3": [
+   [
+    730,
+    1702.3
+   ]
+  ],
   "conventional expert": [
    [
     730,
     1119.8
+   ],
+   [
+    730,
+    1145.2
+   ]
+  ],
+  "conventional pkgfn3": [
+   [
+    730,
+    1782.0
+   ],
+   [
+    730,
+    1867.9
    ]
   ],
   "vertical expert": [
    [
     730,
     1120.1
+   ],
+   [
+    730,
+    1125.8
    ]
   ]
  },
  "groups": {
   "r6g_vertical_parallel_expert_generous": {
-   "seconds": 2801.8,
-   "seconds_high": 2801.8,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 1826/730 days",
-   "seconds_2y": 1120.1
+   "seconds": 2808.9,
+   "seconds_high": 2816.0,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous": {
-   "seconds": 2801.0,
-   "seconds_high": 2801.0,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 1826/730 days",
-   "seconds_2y": 1119.8
+   "seconds": 2832.8,
+   "seconds_high": 2864.6,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days",
+   "seconds_2y": 1132.5
   },
   "r6g_vertical_parallel_pkgfn3_generous": {
    "seconds": 3617907.2,
@@ -37,7 +61,7 @@
   "r6g_conventional_external_pkgfn3_generous": {
    "seconds": 7485.7,
    "seconds_high": 13038.9,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826), times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2992.6
   },
   "r6g_vertical_parallel_bofn3_generous": {
@@ -49,7 +73,7 @@
   "r6g_conventional_external_bofn3_generous": {
    "seconds": 7421.8,
    "seconds_high": 13990.2,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826), times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2967.1
   },
   "r6g_vertical_parallel_pkgfn3_generous_no6c-uncap": {
@@ -65,88 +89,88 @@
    "seconds_2y": 71321.8
   },
   "r6g_vertical_parallel_expert_generous_dec-none_d730": {
-   "seconds": 1120.1,
-   "seconds_high": 1120.1,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1120.1
+   "seconds": 1122.9,
+   "seconds_high": 1125.8,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous_dec-none_d730": {
-   "seconds": 1119.8,
-   "seconds_high": 1119.8,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1119.8
+   "seconds": 1132.5,
+   "seconds_high": 1145.2,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1132.5
   },
   "r6g_conventional_external_pkgfn3_generous_dec-none_d730": {
    "seconds": 2992.6,
    "seconds_high": 5212.7,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826), times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 2 two-year keepsim pilots times 730/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2992.6
   },
   "r6g_conventional_external_bofn3_generous_dec-none_d730": {
    "seconds": 2967.1,
    "seconds_high": 5593.0,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826), times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 1 two-year keepsim pilots times 730/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2967.1
   },
   "r6g_vertical_parallel_expert_generous_dec-slow_d730": {
-   "seconds": 1120.1,
-   "seconds_high": 1120.1,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1120.1
+   "seconds": 1122.9,
+   "seconds_high": 1125.8,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous_dec-slow_d730": {
-   "seconds": 1119.8,
-   "seconds_high": 1119.8,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1119.8
+   "seconds": 1132.5,
+   "seconds_high": 1145.2,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1132.5
   },
   "r6g_conventional_external_pkgfn3_generous_dec-slow_d730": {
    "seconds": 2992.6,
    "seconds_high": 5212.7,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826), times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 2 two-year keepsim pilots times 730/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2992.6
   },
   "r6g_conventional_external_bofn3_generous_dec-slow_d730": {
    "seconds": 2967.1,
    "seconds_high": 5593.0,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826), times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 1 two-year keepsim pilots times 730/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2967.1
   },
   "r6g_vertical_parallel_expert_generous_xbatch-8_d730": {
-   "seconds": 1120.1,
-   "seconds_high": 1120.1,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1120.1
+   "seconds": 1122.9,
+   "seconds_high": 1125.8,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous_xbatch-8_d730": {
-   "seconds": 1119.8,
-   "seconds_high": 1119.8,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1119.8
+   "seconds": 1132.5,
+   "seconds_high": 1145.2,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1132.5
   },
   "r6g_vertical_parallel_expert_generous_xdecide-0_d730": {
-   "seconds": 1120.1,
-   "seconds_high": 1120.1,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1120.1
+   "seconds": 1122.9,
+   "seconds_high": 1125.8,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous_xdecide-0_d730": {
-   "seconds": 1119.8,
-   "seconds_high": 1119.8,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1119.8
+   "seconds": 1132.5,
+   "seconds_high": 1145.2,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1132.5
   },
   "r6g_vertical_parallel_expert_generous_xdecide-8_d730": {
-   "seconds": 1120.1,
-   "seconds_high": 1120.1,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1120.1
+   "seconds": 1122.9,
+   "seconds_high": 1125.8,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous_xdecide-8_d730": {
-   "seconds": 1119.8,
-   "seconds_high": 1119.8,
-   "how": "its two-year pilots on this runner (1 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1119.8
+   "seconds": 1132.5,
+   "seconds_high": 1145.2,
+   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1132.5
   }
  }
 }
