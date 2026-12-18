@@ -722,6 +722,20 @@ def publish(z: Zenodo, repo: str, cfg: dict, prev: dict | None, payload: bytes, 
             draft = z.call("GET", nv["links"]["latest_draft"]).json()
     elif draft is None:
         draft = z.call("POST", "/deposit/depositions", json={}).json()
+    total = state.get("total", {})
+    meta = {"metadata": {
+        "title": title, "upload_type": "dataset",
+        "description": DESCRIPTION.format(repo=repo)
+        + f"<p>This version: {sum(total.values()):,} records in total "
+          f"({', '.join(f'{v:,} {k}' for k, v in sorted(total.items()))}), collected up to {NOW[:10]}.</p>",
+        "creators": [{"name": cfg["creator"]}],
+        "access_right": "open", "license": "cc-by-4.0", "version": NOW[:10], "publication_date": NOW[:10],
+        "keywords": ["GitHub", "issues", "pull requests", "Claude Code", "AI agents", "laboratory automation"],
+        "related_identifiers": [{"identifier": f"https://github.com/{repo}", "relation": "isSupplementTo",
+                                 "resource_type": "software", "scheme": "url"}],
+    }}
+    # Title the draft before uploading, so a failed upload leaves a draft the next run finds and reuses.
+    z.call("PUT", f"/deposit/depositions/{draft['id']}", json=meta)
     keep = set()
     if prev is not None:
         keep = {f["filename"] for f in z.call("GET", f"/deposit/depositions/{prev['id']}/files").json()}
@@ -741,19 +755,6 @@ def publish(z: Zenodo, repo: str, cfg: dict, prev: dict | None, payload: bytes, 
             z.call("PUT", f"{bucket}/{zname}", data=fh)
         merged.unlink()
     z.call("PUT", f"{bucket}/state.json", data=json.dumps(state, indent=1).encode())
-    total = state.get("total", {})
-    meta = {"metadata": {
-        "title": title, "upload_type": "dataset",
-        "description": DESCRIPTION.format(repo=repo)
-        + f"<p>This version: {sum(total.values()):,} records in total "
-          f"({', '.join(f'{v:,} {k}' for k, v in sorted(total.items()))}), collected up to {NOW[:10]}.</p>",
-        "creators": [{"name": cfg["creator"]}],
-        "access_right": "open", "license": "cc-by-4.0", "version": NOW[:10], "publication_date": NOW[:10],
-        "keywords": ["GitHub", "issues", "pull requests", "Claude Code", "AI agents", "laboratory automation"],
-        "related_identifiers": [{"identifier": f"https://github.com/{repo}", "relation": "isSupplementTo",
-                                 "resource_type": "software", "scheme": "url"}],
-    }}
-    z.call("PUT", f"/deposit/depositions/{draft['id']}", json=meta)
     if not do_publish:
         print(f"  left an UNPUBLISHED draft: {draft['links'].get('html')}")
         return
