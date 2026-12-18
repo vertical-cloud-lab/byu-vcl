@@ -1,0 +1,15 @@
+{
+  "_doc": "H1a's real footage (issue 577, note 3). graphics_v3.py plays `video` from `t_in` for H1a's 9.0 s at its own frame rate, cropped to `crop` [x0, y0, x1, y1] and scaled to full height; narrate_v3.py mixes `audio` (a file with the clip's own sound, from `audio_t_in`) under the narration, ducked once the narration starts. To drop in the original with its sound, set `video` (and `crop`, `t_in`) and `audio` to a local file and re-run narrate_v3.py and compose_v3.py; nothing else changes. The default is DAL's real-time excerpt of the Nov 10 run (the middle panel of docs/static/videos/teaser.mp4, which has no sound): YouTube player extraction was refused on 2026-12-18 from the runner and from the lab Pis' network ('Sign in to confirm you're not a bot').",
+  "video": "dal:docs/static/videos/teaser.mp4",
+  "video_sha256": "b3d6eaf1c9ce526868e3f96477d5f08fe23c7f9d4dd901ba823097c96553ed6f",
+  "crop": [430, 0, 850, 585],
+  "t_in": 3.0,
+  "fps": 30,
+  "audio": null,
+  "audio_t_in": null,
+  "audio_gain_db": 0.0,
+  "duck_db": -14.0,
+  "source": "the lab's Nov 10, 2026 run (630 bronze), YouTube A9JGApq1X-A 0:35-0:44, real time; the middle panel of DAL docs/static/videos/teaser.mp4 at 9a6deb6",
+  "caption": "The lab's atomizer, Nov 10, 2026, real time",
+  "want": "the original with its sound: YouTube A9JGApq1X-A 0:28-0:50 (Nov 10, 2026), or 2brsz-90seg 8:10-8:35 (Oct 27, run k7m2q9, where Gage says 'That is working so good.')"
+}
