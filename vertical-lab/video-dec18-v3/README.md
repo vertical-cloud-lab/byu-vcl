@@ -144,7 +144,9 @@ about them, with their provenance (twin round 6c on PR #427, 16 seeds per arm). 
 unchanged. To drop in new ones: update the file (or `numbers_v3.py`, which writes it from the twin's outputs), run
 `storyboard_v3.py` (it takes the lines from the file), `narrate_v3.py` (it re-speaks only the lines that changed and
 checks they still fit), then `compose_v3.py`. `python3 -c "import numbers_draw_v3 as N; N.check_same_as_v2()"`
-confirms that with v2's numbers the charts and cards are v2's, pixel for pixel.
+confirms that with v2's numbers the charts and cards are v2's, pixel for pixel. The other direction was tested
+too: with a card's value and two node counts changed in a copy of the file, C1's card and Y2's count panel drew
+the new values.
 
 ## Narration
 
