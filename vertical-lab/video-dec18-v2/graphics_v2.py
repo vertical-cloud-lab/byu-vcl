@@ -496,10 +496,10 @@ def panel(c: Canvas, a):
 
 
 def _curve(lab, metal):
+    """The typical run's best-so-far and the band's quartiles, per day. 0 means no result yet, so it is masked."""
     b = TRACK["band"][lab]["best_so_far"][metal]
-    line = TRACK["labs"][lab]["best_so_far"][metal]
-    f = lambda v: np.array([np.nan if x is None else float(x) for x in v])   # noqa: E731
-    return f(line), f(b["p10"]), f(b["p90"]), f(b["p50"])
+    f = lambda v: np.array([np.nan if (x is None or x <= 0) else float(x) for x in v])   # noqa: E731
+    return f(TRACK["labs"][lab]["best_so_far"][metal]), f(b["p25"]), f(b["p75"])
 
 
 def copper_chart(c: Canvas, t):
@@ -507,11 +507,15 @@ def copper_chart(c: Canvas, t):
     if a <= 0:
         return
     panel(c, a)
-    c.text(PX0 + 60, 110, "Best copper alloy found", 64, INK, "Bold", anchor="ls", a=a)
-    x0, x1, y0, y1 = PX0 + 70, PX1 - 60, 230, 800
-    lo, hi = 0.30, 0.80
+    c.text(PX0 + 60, 185, "Best copper alloy found", 64, INK, "Bold", anchor="ls", a=a)
+    # the target's key sits under the title, where no curve can cover it
+    for xx in range(PX0 + 62, PX0 + 140, 28):
+        c.line([(xx, 246), (xx + 14, 246)], INK2, width=3, a=a)
+    c.text(PX0 + 158, 265, "hardest target", 56, INK2, anchor="ls", a=a)
+    x0, x1, y0, y1 = PX0 + 70, PX1 - 60, 330, 820
+    lo, hi = 0.60, 0.78
     X = lambda d: x0 + (x1 - x0) * d / 1095.0                 # noqa: E731
-    Y = lambda v: y1 - (y1 - y0) * (v - lo) / (hi - lo)      # noqa: E731
+    Y = lambda v: y1 - (y1 - y0) * (min(v, hi) - lo) / (hi - lo)   # noqa: E731
     c.line([(x0, y1), (x1, y1)], INK3, width=2, a=a)
     for k, lab in ((1, "1 yr"), (2, "2 yr"), (3, "3 yr")):
         c.line([(X(365 * k), y1), (X(365 * k), y1 + 14)], INK3, width=2, a=a)
@@ -519,28 +523,33 @@ def copper_chart(c: Canvas, t):
     t3 = TRACK["targets"]["T3"]["copper"]
     for xx in np.arange(x0, x1, 28):
         c.line([(xx, Y(t3)), (min(x1, xx + 14), Y(t3))], INK2, width=3, a=a)
-    c.text(x0, Y(t3) - 18, "hardest target", 56, INK2, anchor="ls", a=a)
+    shown = []
     for lab, col, ta, tb, name in (("vertical", AUTO, 135.8, 140.4, "Automated"),
                                    ("conventional", CONV, 141.0, 145.6, "Conventional")):
         prog = ramp(t, ta, tb)
-        if prog <= 0:
-            continue
-        line, p10, p90, _ = _curve(lab, "copper")
-        n = max(2, int(1095 * prog))
-        days = np.arange(n + 1)
-        top = [(X(d), Y(np.clip(p90[d], lo, hi))) for d in days if not np.isnan(p90[d])]
-        bot = [(X(d), Y(np.clip(p10[d], lo, hi))) for d in days if not np.isnan(p10[d])]
-        if len(top) > 2 and len(bot) > 2:
+        if prog > 0:
+            line, q25, q75 = _curve(lab, "copper")
+            shown.append((lab, col, tb, name, line, q25, q75, max(2, int(1095 * prog))))
+    # bands first (the middle 8 of 16 runs, from the day most runs have a result on the chart), lines over them
+    for lab, col, tb, name, line, q25, q75, n in shown:
+        days = [d for d in range(n + 1) if q25[d] >= lo and not np.isnan(q75[d])]
+        if len(days) > 1:
+            top = [(X(d), Y(q75[d])) for d in days]
+            bot = [(X(d), Y(q25[d])) for d in days]
             c.poly(top + bot[::-1], col, a=a * 0.28)
-        pts = [(X(d), Y(np.clip(line[d], lo, hi))) for d in days if not np.isnan(line[d])]
-        c.line(pts, col, width=5, a=a)
-        if prog >= 1.0 or t >= tb - 0.4:
-            yl = Y(np.nanmax(line[:1096]) if lab == "vertical" else np.clip(line[1095], lo, hi))
-            yl = min(yl - 40, Y(t3) - 70) if lab == "vertical" else max(yl + 70, Y(t3) + 90)
-            c.rect(x1 - 30, yl - 22, x1 - 6, yl + 2, fill=col, r=3, a=a * ramp(t, tb - 0.4, tb))
-            c.text(x1 - 44, yl, name, 56, INK, "Bold", anchor="rs", a=a * ramp(t, tb - 0.4, tb))
-    c.text(PX0 + 60, 960, "Bands: 16 simulated runs", 56, INK2, anchor="ls", a=a)
-    c.text(PX0 + 60, 1040, "Lines: one typical run", 56, INK2, anchor="ls", a=a)
+    for lab, col, tb, name, line, q25, q75, n in shown:
+        pts = [(X(d), Y(line[d])) for d in range(n + 1) if line[d] >= lo]
+        if len(pts) > 1:
+            c.line(pts, col, width=5, a=a)
+    # names at the right ends, the automated one above its line and the conventional one below its band
+    for lab, col, tb, name, line, q25, q75, n in shown:
+        al = a * ramp(t, tb - 0.4, tb)
+        yl = Y(line[1095]) - 30 if lab == "vertical" else Y(min(q25[1095], line[1095])) + 80
+        w = c.text_w(name, 56, "Bold")
+        c.rect(x1 - w - 72, yl - 40, x1 - w - 44, yl - 12, fill=col, r=4, a=al)
+        c.text(x1, yl, name, 56, INK, "Bold", anchor="rs", a=al)
+    c.text(PX0 + 60, 965, "Bands: middle 8 of 16 runs", 56, INK2, anchor="ls", a=a)
+    c.text(PX0 + 60, 1045, "Lines: the run the lab shows", 56, INK2, anchor="ls", a=a)   # replay seed 11
 
 
 def policy_chart(c: Canvas, t):
@@ -553,24 +562,24 @@ def policy_chart(c: Canvas, t):
     def get(name):
         al = arms[name]["days_to_aluminum_T1"]
         return al["median_day"], al.get("q25_day"), al.get("q75_day")
-    c.text(PX0 + 60, 110, "Days to the first", 64, INK, "Bold", anchor="ls", a=a)
-    c.text(PX0 + 60, 190, "aluminum target", 64, INK, "Bold", anchor="ls", a=a)
-    c.text(PX0 + 60, 270, "Conventional lab, 16 runs each", 56, INK2, anchor="ls", a=a)
+    c.text(PX0 + 60, 185, "Days to the first", 64, INK, "Bold", anchor="ls", a=a)
+    c.text(PX0 + 60, 265, "aluminum target", 64, INK, "Bold", anchor="ls", a=a)
+    c.text(PX0 + 60, 345, "Conventional lab, 16 runs each", 56, INK2, anchor="ls", a=a)
     x0, x1 = PX0 + 70, PX1 - 70
     X = lambda d: x0 + (x1 - x0) * d / 500.0                 # noqa: E731
-    yax = 900
+    yax = 940
     c.line([(x0, yax), (x1, yax)], INK3, width=2, a=a)
     for d in (0, 100, 200, 300, 400, 500):
         c.line([(X(d), yax), (X(d), yax + 14)], INK3, width=2, a=a)
     c.text(X(0), yax + 76, "0", 56, INK2, anchor="ms", a=a)
     c.text(X(500), yax + 76, "500 days", 56, INK2, anchor="rs", a=a)
-    items = ((148.0, "pKGFN", "Network BO", INK, 470), (149.4, "GP-BO", "Standard GP", INK3, 690))
+    items = ((148.0, "pKGFN", "Network BO", INK, 500), (149.4, "GP-BO", "Standard GP", INK3, 750))
     for t0, key, name, col, y in items:
         aa = a * ramp(t, t0, t0 + 0.5)
         if aa <= 0:
             continue
         m, q25, q75 = get(key)
-        c.text(x0, y - 70, name, 56, INK, "Bold", anchor="ls", a=aa)
+        c.text(x1, y - 70, name, 56, INK, "Bold", anchor="rs", a=aa)      # right, clear of the heuristic line
         if q25 is not None and q75 is not None:
             c.line([(X(q25), y), (X(min(q75, 500)), y)], col, width=10, a=aa * 0.6)
         c.circle(X(m), y, 16, fill=col, outline=BG, width=3, a=aa)
@@ -578,9 +587,9 @@ def policy_chart(c: Canvas, t):
                anchor="ms" if X(m) + 200 < x1 else "rs", a=aa)
     hm = get("heuristic")[0]
     ah = a * ramp(t, 150.8, 151.3)
-    for yy in range(330, yax, 22):
+    for yy in range(420, yax, 22):
         c.line([(X(hm), yy), (X(hm), yy + 11)], INK3, width=3, a=ah)
-    c.text(X(hm) + 14, 372, f"heuristic {hm:.0f}", 56, INK2, anchor="ls", a=ah)
+    c.text(X(hm) + 14, yax - 24, f"heuristic: {hm:.0f}", 56, INK2, anchor="ls", a=ah)
 
 
 def number_cards(c: Canvas, t):
@@ -610,10 +619,10 @@ def number_cards(c: Canvas, t):
         aa = a * fade(t, t0, t1, 0.3)
         if aa <= 0:
             continue
-        c.text(PX0 + 60, 130, cap[0], 64, INK, "Bold", anchor="ls", a=aa)
-        c.text(PX0 + 60, 210, cap[1], 64, INK, "Bold", anchor="ls", a=aa)
+        c.text(PX0 + 60, 185, cap[0], 64, INK, "Bold", anchor="ls", a=aa)
+        c.text(PX0 + 60, 265, cap[1], 64, INK, "Bold", anchor="ls", a=aa)
         for k, (lab, col, (v, sub)) in enumerate((("Automated lab", AUTO, va), ("Conventional lab", CONV, vc))):
-            y = 330 + 300 * k
+            y = 360 + 290 * k
             c.rect(PX0 + 60, y + 4, PX0 + 92, y + 36, fill=col, r=4, a=aa)
             c.text(PX0 + 112, y + 36, lab, 56, INK, "Semibold", anchor="ls", a=aa)
             c.text(PX0 + 60, y + 170, v, 120, INK, "Bold", anchor="ls", a=aa)

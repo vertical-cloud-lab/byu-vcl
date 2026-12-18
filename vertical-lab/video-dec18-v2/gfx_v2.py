@@ -65,36 +65,70 @@ class Canvas:
     def s(self, *v):
         return [x * SS for x in v]
 
+    def _draw(self, opaque, bbox, fn):
+        """fn(draw, dx, dy) draws with its points shifted by (dx, dy). PIL's drawing on an RGBA image replaces
+        pixels, alpha included, instead of blending over them, so a translucent shape would punch a hole in a
+        panel (and on an opaque canvas flattened to RGB it would come out at full strength). Opaque shapes go
+        straight onto the canvas; translucent ones onto a layer the size of their box, composited over it."""
+        if opaque:
+            fn(self.d, 0, 0)
+            return
+        x0, y0 = max(0, int(bbox[0]) - 4), max(0, int(bbox[1]) - 4)
+        x1, y1 = min(self.im.width, int(bbox[2]) + 5), min(self.im.height, int(bbox[3]) + 5)
+        if x1 <= x0 or y1 <= y0:
+            return
+        layer = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0))
+        fn(ImageDraw.Draw(layer, "RGBA"), -x0, -y0)
+        self.im.alpha_composite(layer, (x0, y0))
+
     def rect(self, x0, y0, x1, y1, fill=None, outline=None, width=2, r=0, a=1.0):
         if a <= 0:
             return
         f = (*fill[:3], int(255 * a * (fill[3] / 255 if len(fill) > 3 else 1))) if fill else None
         o = (*outline[:3], int(255 * a * (outline[3] / 255 if len(outline) > 3 else 1))) if outline else None
-        self.d.rounded_rectangle(self.s(x0, y0, x1, y1), radius=r * SS, fill=f, outline=o, width=int(width * SS))
+        bx = self.s(x0, y0, x1, y1)
+        pw = width * SS
+        self._draw((f is None or f[3] >= 255) and (o is None or o[3] >= 255),
+                   (bx[0] - pw, bx[1] - pw, bx[2] + pw, bx[3] + pw),
+                   lambda d, dx, dy: d.rounded_rectangle([bx[0] + dx, bx[1] + dy, bx[2] + dx, bx[3] + dy],
+                                                         radius=r * SS, fill=f, outline=o, width=int(width * SS)))
 
     def line(self, pts, color, width=2, a=1.0):
         if a <= 0 or len(pts) < 2:
             return
-        self.d.line([(x * SS, y * SS) for x, y in pts], fill=(*color[:3], int(255 * a)), width=int(width * SS),
-                    joint="curve")
+        P = [(x * SS, y * SS) for x, y in pts]
+        col, w = (*color[:3], int(255 * a)), int(width * SS)
+        xs, ys = [p[0] for p in P], [p[1] for p in P]
+        self._draw(col[3] >= 255, (min(xs) - w, min(ys) - w, max(xs) + w, max(ys) + w),
+                   lambda d, dx, dy: d.line([(x + dx, y + dy) for x, y in P], fill=col, width=w, joint="curve"))
 
     def poly(self, pts, fill, a=1.0):
         if a <= 0 or len(pts) < 3:
             return
-        self.d.polygon([(x * SS, y * SS) for x, y in pts], fill=(*fill[:3], int(255 * a)))
+        P = [(x * SS, y * SS) for x, y in pts]
+        col = (*fill[:3], int(255 * a))
+        xs, ys = [p[0] for p in P], [p[1] for p in P]
+        self._draw(col[3] >= 255, (min(xs), min(ys), max(xs), max(ys)),
+                   lambda d, dx, dy: d.polygon([(x + dx, y + dy) for x, y in P], fill=col))
 
     def circle(self, x, y, r, fill=None, outline=None, width=2, a=1.0):
         if a <= 0:
             return
-        self.d.ellipse(self.s(x - r, y - r, x + r, y + r),
-                       fill=(*fill[:3], int(255 * a)) if fill else None,
-                       outline=(*outline[:3], int(255 * a)) if outline else None, width=int(width * SS))
+        f = (*fill[:3], int(255 * a)) if fill else None
+        o = (*outline[:3], int(255 * a)) if outline else None
+        bx = self.s(x - r, y - r, x + r, y + r)
+        pw = width * SS
+        self._draw(a >= 1.0, (bx[0] - pw, bx[1] - pw, bx[2] + pw, bx[3] + pw),
+                   lambda d, dx, dy: d.ellipse([bx[0] + dx, bx[1] + dy, bx[2] + dx, bx[3] + dy],
+                                               fill=f, outline=o, width=int(width * SS)))
 
     def text(self, x, y, s, px=MIN_PX, color=INK, weight="Semibold", anchor="la", a=1.0):
         """anchor as PIL's: l/m/r then a/m/s/d (ascender, middle, baseline, descender)."""
         if a <= 0 or not s:
             return
-        self.d.text((x * SS, y * SS), s, font=font(px, weight), fill=(*color[:3], int(255 * a)), anchor=anchor)
+        fn, col = font(px, weight), (*color[:3], int(255 * a))
+        self._draw(col[3] >= 255, self.d.textbbox((x * SS, y * SS), s, font=fn, anchor=anchor),
+                   lambda d, dx, dy: d.text((x * SS + dx, y * SS + dy), s, font=fn, fill=col, anchor=anchor))
 
     def text_w(self, s, px=MIN_PX, weight="Semibold"):
         b = font(px, weight).getbbox(s)
