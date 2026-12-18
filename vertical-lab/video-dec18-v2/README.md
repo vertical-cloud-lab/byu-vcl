@@ -9,7 +9,7 @@ A 2:50 video for an outside audience: why printable alloys are hard to find (W),
 | File | What it is |
 |---|---|
 | `storyboard_v2.py` | Writes `shots_v2.json` and `storyboard_v2.md`: 16 shots with times, pictures, cameras, on-screen text, narration and sources |
-| `narrate_v2.py` | `narration_v2.wav` and `.srt`. Kokoro `af_heart` at speed 0.96, -16 LUFS, -1.5 dBTP. Every line is checked with `cringe-filter score -c any` (must score below 0, with no `lint` findings), then placed at its anchor; every line ends at least 0.5 s before its shot does |
+| `narrate_v2.py` | `narration_v2.wav` and `.srt`. Kokoro `af_heart` at speed 0.96, -16 LUFS, -1.5 dBTP. Every line is checked with `cringe-filter score -c any` (must score below 0, with no `lint` findings), then placed at its anchor; every line ends at least 0.5 s before its shot does. Where a line splits into two subtitle cues, the split sits in the line's pause; `--srt` redoes only the subtitles, from the WAV |
 | `twin_v2.py` | `twin_v2.json`: the twin's numbers the video uses beyond v1's `twin_track.json` (the policy comparison, cost per alloy, evaluations per node) |
 | `gfx_v2.py` | Drawing helpers: a supersampled RGBA canvas, the palette, the tags |
 | `network_v2.py` | The hero graphic (H2): the eight-stage spine opening into the priced network, a model per node, then partial evaluation; also the small inset the lab shots use |
@@ -25,6 +25,7 @@ A 2:50 video for an outside audience: why printable alloys are hard to find (W),
 ```bash
 cd vertical-lab/video-dec18-v2
 python3 storyboard_v2.py && python3 narrate_v2.py && python3 storyboard_v2.py   # shots, narration, timings
+python3 narrate_v2.py --srt                                                     # only the subtitles, from the WAV
 git fetch origin claude/twin-round6 && python3 twin_v2.py                       # twin_v2.json (read with git show)
 
 # lab frames: start v1's scene server, load the v2 program into it, render each lab shot's frames
@@ -103,7 +104,7 @@ From `checks_v2.json`, 10 frames per second of every lab shot.
 | L2 | 686 mm |
 | L4 | 835 mm |
 | L5 | 155 mm (the laser beam) |
-| L6 | 149 mm (a grip) |
+| L6 | 149 mm (a grip; every frame at 30 fps after its retiming) |
 | L3, Y1–Y3, C1, C2 | nothing within 300 mm |
 
 C1 rises from high over the Shuttles and stays above 11 m. An earlier path passed 8.6 mm from the argon line.
@@ -125,6 +126,16 @@ The close-up sets (L3, L5, L6) show only their subject, so they have no visible-
   * v1's held carrier on tray B, 0.3 mm deep at 77.7 s. This is flagged only because the audit starts with the carrier already held, so it never sees the grasp from tray B.
 
 **Narration.** Every line scores below 0 on `cringe-filter score -c any` with no `lint` findings (scores in `shots_v2.json`). No line reads on-screen text aloud.
+
+**Narration against picture.** Each line's key words were timed from the pauses in `narration_v2.wav` (10 ms windows below 2 % of the peak), and the picture at those words was checked. Six places showed the thing a sentence names one to two seconds before or after the words, and each was retimed so the picture lands with them:
+* **L6.** The bar now breaks on "break" (114.1 s), where before it broke at 116.25 s. The real SEM image comes in on "a microscope" (115.3 s), where before it came in at 117.0 s.
+* **Y2.** The chart is the best aluminum alloy found while the narration says both labs reach the aluminum targets at about the same time (135–141.5 s); the copper chart had been drawing there. Copper follows from "For copper".
+* **H2.** The pan reaches the builds' and tests' prices while the narration says they "can cost a hundred times more" (55.9–58.7 s). Before, the prices arrived at about 60–61 s.
+* **C1.** Each card is up while the narration names it: alloys tested during "tested about eight times as many alloys", cost per alloy during "each one cost about the same". The days to the hardest copper target, which the narration doesn't name, come first. Before, the cards ran about 2 s ahead.
+* **W2.** The push into scandium starts on the word.
+* **H1.** "~40 kHz" shows during "a vibrating plate", the batch sizes during "Gas atomization needs a large melt", and the prices during "for every composition". Before, each came one sentence early.
+
+**Every frame of the cut.** Each lab frame is checked against its render outside the overlays. A fade added in r2 once blanked every lab frame composed after it; r3 and r4 carry that bug, and the release notes mark them. The whole cut is also scanned for near-uniform frames and for frame-to-frame jumps. Every jump is at a planned cut or fade. From 135.0 s to the end card, the charts and cards share one right-hand panel (`right_panel` in `graphics_v2.py`), so the panel never thins to the bright lab between them.
 
 **Time-lapse.** Y2's clock runs one simulated day per second for days 100–103, so each night reads as a night, then speeds up exponentially to day 1095 at 155.5 s. Day and night is at full strength while a day lasts at least a second, fades out once a day lasts half a second or less, and from about 135 s becomes a steady dusk wash, so the lighting never flickers faster than 2 Hz. (v1's rule ran day and night down to 3 frames a day, which would have flickered at about 4 Hz here.) The day counter stops when the count panel appears, and the panel's callouts say "in 3 years", because they are three-year totals.
 
