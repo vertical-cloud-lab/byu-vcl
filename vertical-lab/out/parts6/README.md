@@ -20,57 +20,77 @@ side by side.
 <!-- RESULTS-START -->
 ## Results
 
-576 campaigns at commits d5df270 (seeds 0-11) and 6538869 (seeds 12-23), which share the same simulation code: four arms × 24 seeds × six parts, 1,826 days each. A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate. Full tables, including every gate for every part: [`tables.md`](tables.md).
+576 campaigns: four arms × 24 seeds × six parts, 1,826 days each, at commits 1ae4030 (P6 and P5), fd643d9 (P1 and P3) and 56ce720 (P2 and P4), which share the same simulation code. A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate. Full tables, including every gate for every part: [`tables.md`](tables.md). Before and after side by side, and pKGFN against the other optimizers seed by seed: [`compare.md`](compare.md).
 
 **Findings (simulated; median seed, 24 seeds a cell):**
 
-- **The vertical lab qualifies every part; the conventional lab often does not.** pKGFN reached G4 (part qualified)
-  in all 144 part-seeds within five years, BOFN in 136 and the standard GP in 138. The conventional lab managed 102 of
-  144. Its median seed misses G4 for the P3 fuel nozzle and the P6 horn, and reaches P1 only on day 1,502.
-- **P1, P3 and P6 are where the network pays.** On these parts, candidates that pass the coupon screen often fail
-  later. In the vertical lab a campaign averages 0.8 to 4.3 failed first articles (pKGFN 1.4 to 1.8), and in the
-  conventional lab P6's candidates fail the design values about twice per campaign. pKGFN is the fastest arm on P1
-  (797 days) and P6 (505), the standard GP on P3 (949). The conventional lab qualifies these parts in only 14, 11
-  and 11 of 24 seeds.
-- **On the three Ti-6Al-4V parts the conventional lab is close.** Its handbook start passes the coupon screen first
-  (day 227, against 271-290 for the vertical lab's arms). Its qualification then runs slower, with sign-offs at
-  Friday meetings and a manually run atomizer for the qualification lots, so it qualifies 3-6 months after the best
-  arm (P2 716 against 538, P4 582 against 497, P5 562 against 472).
-- **Thread 3's program is most of the calendar.** In the vertical lab, discovery to the coupon screen takes about
-  255-340 days. The first article and thread 3's rows then take another 200-790 days to G4, longest for P3, whose
-  program costs $2.9M-$24M.
-- **What it is worth.** Reaching G4 sooner than the conventional lab is worth at least $29M in total, summed over
-  the six parts for each vertical-lab arm at thread 1's value of a month earlier. Most of it is P1 and P3. It is a
-  lower bound, because the conventional lab misses the horizon on P3 and P6.
-- **No single optimizer wins every part.** pKGFN is fastest on P1 and P6, BOFN on P2, P4 and P5, and the standard GP
-  on P3. On P1, P3, P4 and P5 the three medians sit inside each other's 25th-75th percentile bands. The clear gaps
-  are P6, where pKGFN leads (505 days against 579-627), and P2, where BOFN does (538 against 592-608). pKGFN is the
-  only arm that qualified every part in every seed. The pKGFN here is a cost-aware stand-in, not the full partial knowledge gradient (see
-  Caveats).
-- **P5's approval (G5) is often out of reach.** Thread 3 ends the bracket's program with an in-service evaluation,
-  so only 16 to 20 of 24 seeds per arm are approved within five years. Read P5 at G4.
+- **Thread 3's checks speed up P5 and P6, leave P1 where it was, and slow P3 down a lot.** P2 and P4 do not
+  change, and their campaigns repeat the run at `4cd5c94` bit for bit.
+- **On P6 the full grid confirms DAL PR 629's quick check.** Every arm's coupon screen comes earlier (pKGFN day 277
+  → 247, BOFN 307 → 254, standard GP 339 → 248, conventional lab 1,073 → 620). BOFN and the standard GP reach G5
+  133 and 67 days sooner, and pKGFN only 17, so **pKGFN's lead on the horn is gone.** Seed by seed it led BOFN by 44
+  days and the standard GP by 60, with 90 % bootstrap intervals clear of zero. It now leads them by 9 and 10 days,
+  with intervals of -69 to +83 and -76 to +55. The conventional lab gets the horn approved in 6 of 24 seeds instead
+  of 10, with 4 design-value failures per campaign instead of 2. The quick check (seeds 0-11, on another machine)
+  had 69, 109 and about 0 days, 10 → 6 seeds and 2 → 4 failures.
+- **P3 is the part the new checks make hard.** Its yield at 870 C and its fatigue at 650 C are now tested against the
+  same minima, with stand-in factors of 0.36 and 0.90 of room temperature's. That shrinks the feasible region from
+  6.5 % of designs to 1.7 %. The vertical lab's coupon screen comes 57-168 days later. pKGFN's median seed qualifies
+  on day 1,265 instead of 1,070, and the standard GP's on day 1,259 instead of 949, each in 17 of 24 seeds (24 and 21
+  before). BOFN's median seed no longer qualifies: 11 of 24 seeds do, against 18. The conventional lab passes the screen in
+  only 10 of 24 seeds and qualifies none (11 before). Its rules answer a fatigue verdict on cobalt-chrome by
+  re-windowing the laser, which cannot lift the alloy's strength ([why](why_conventional_p3.md)).
+- **P5 gets easier and P1 barely moves.** With a 7075-T6 aluminum bracket (a stand-in) as the baseline instead of
+  Ti-6Al-4V's F2924 minima, every arm qualifies the kick bracket sooner: 42-90 days sooner in the vertical lab and 23
+  in the conventional lab. Checking yield at 538 C instead of 650 C leaves P1's medians where they were: 53 of its 96
+  campaigns are identical, including every one of the standard GP's and the conventional lab's, and a few BOFN
+  and pKGFN seeds move either way.
+- **The vertical lab still qualifies more parts, sooner.** Over the six parts, pKGFN reaches G4 in 136 of 144
+  part-seeds, the standard GP in 134, BOFN in 127 and the conventional lab in 86 (144, 138, 136 and 102 before). On
+  the four parts where the conventional lab's median seed qualifies, the vertical lab is 1.27-1.37 times faster to
+  G4.
+- **What it is worth.** Reaching G4 sooner than the conventional lab is worth at least $27.5M for pKGFN, $25.6M for
+  the standard GP and $19.3M for BOFN, summed over the six parts at thread 1's value of a month earlier. Before, it was at
+  least $29.0M to $29.3M for each. The drop comes from P3, one of the two most valuable parts, which now qualifies later, or not
+  at all for BOFN's median seed. These are lower bounds, because the conventional lab misses the horizon on P3 and P6.
+- **No optimizer is clearly ahead on any part now.** Without pKGFN's P6 lead, every seed-by-seed 90 % interval for
+  pKGFN against BOFN or the standard GP spans zero. The nearest to a lead are both unchanged: BOFN ahead of pKGFN on P2
+  (48 days, -4 to +186) and pKGFN ahead of the standard GP on P4 (42 days, -63 to +7). The pKGFN here is a cost-aware
+  stand-in, not the full partial knowledge gradient (see Caveats).
+- **Why the conventional lab finds P6's print window so late** ([trace](why_conventional_p6.md)). It starts at the
+  specification midpoint, Cu 1.75 wt%, whose hot-cracking index of 0.80 leaves no laser setting that prints. Its rules
+  cut copper only after an elongation verdict. Defects verdicts are the most common, and they send it back to
+  re-window the laser at the same composition. So about nine bars-set judgments pass before copper is down to
+  0.35 wt%, where the window opens in 18 of 24 seeds. With fatigue and conductivity checked, each judgment waited for
+  two outside labs: 52 days between judgments at the median, against 28 with tensile only. Hence day 658 against 441.
+  The other parts start on compositions that print, so their D1 comes on day 164-204. **Its design-value failures
+  rise with the lighter screen for two reasons.** The faster loop sends 103 candidates to design values instead of
+  63. And the fatigue check, which tracks yield in the twin, had been turning weak candidates away: the true tensile
+  margin is below zero in 99 of the 103 candidates now checked, against 54 of 63.
+- **P5's approval (G5) is still often out of reach.** Thread 3 ends the bracket's program with an in-service
+  evaluation, so only 17 to 20 of 24 seeds per arm are approved within five years. Read P5 at G4.
 
 ### Benchmark: days to G4 (part qualified) by part and arm
 
 | Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
 |---|---|---|---|---|
-| P1-injector | **797** (696-1,104; 24/24) | **833** (713-1,185; 22/24) | **870** (717-1,223; 21/24) | **1,502** (1,148-not reached; 14/24) |
+| P1-injector | **797** (732-1,049; 23/24) | **832** (713-1,135; 21/24) | **870** (717-1,223; 21/24) | **1,502** (1,148-not reached; 14/24) |
 | P2-tank | **608** (517-738; 24/24) | **538** (496-588; 24/24) | **592** (512-639; 24/24) | **716** (623-960; 22/24) |
-| P3-fuelnozzle | **1,070** (808-1,400; 24/24) | **1,070** (720-not reached; 18/24) | **949** (766-1,225; 21/24) | **not reached** (1,594-not reached; 11/24) |
+| P3-fuelnozzle | **1,265** (964-not reached; 17/24) | **not reached** (1,000-not reached; 11/24) | **1,259** (1,074-not reached; 17/24) | **not reached** (not reached; 0/24) |
 | P4-pylonbracket | **520** (482-600; 24/24) | **497** (445-608; 24/24) | **560** (492-632; 24/24) | **582** (537-642; 22/24) |
-| P5-kickbracket | **520** (440-610; 24/24) | **472** (435-551; 24/24) | **511** (441-554; 24/24) | **562** (522-669; 22/24) |
-| P6-horn | **505** (474-571; 24/24) | **627** (517-725; 24/24) | **579** (511-702; 24/24) | **not reached** (1,522-not reached; 11/24) |
+| P5-kickbracket | **430** (391-494; 24/24) | **429** (379-469; 24/24) | **455** (381-496; 24/24) | **539** (522-563; 22/24) |
+| P6-horn | **492** (418-590; 24/24) | **508** (423-587; 23/24) | **508** (423-641; 24/24) | **not reached** (not reached; 6/24) |
 
 ### Benchmark: days to G5 (approved for flight or service) by part and arm
 
 | Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
 |---|---|---|---|---|
-| P1-injector | **866** (734-1,145; 24/24) | **894** (751-1,231; 22/24) | **915** (757-1,272; 21/24) | **1,543** (1,190-not reached; 14/24) |
+| P1-injector | **866** (774-1,089; 23/24) | **894** (751-1,171; 21/24) | **915** (757-1,272; 21/24) | **1,543** (1,190-not reached; 14/24) |
 | P2-tank | **667** (557-783; 24/24) | **577** (541-647; 24/24) | **642** (560-703; 24/24) | **792** (656-1,030; 22/24) |
-| P3-fuelnozzle | **1,172** (893-1,470; 22/24) | **1,168** (791-not reached; 18/24) | **1,056** (840-1,356; 20/24) | **not reached** (1,663-not reached; 9/24) |
+| P3-fuelnozzle | **1,365** (1,048-not reached; 17/24) | **not reached** (1,089-not reached; 11/24) | **1,327** (1,172-not reached; 17/24) | **not reached** (not reached; 0/24) |
 | P4-pylonbracket | **563** (519-652; 24/24) | **541** (485-653; 24/24) | **614** (526-673; 24/24) | **634** (572-715; 22/24) |
-| P5-kickbracket | **1,310** (992-not reached; 18/24) | **1,247** (1,000-1,570; 20/24) | **1,249** (985-1,755; 19/24) | **1,417** (1,057-not reached; 16/24) |
-| P6-horn | **527** (491-603; 24/24) | **656** (535-741; 24/24) | **594** (524-717; 24/24) | **not reached** (1,542-not reached; 10/24) |
+| P5-kickbracket | **1,159** (989-1,607; 19/24) | **1,154** (927-1,569; 20/24) | **1,185** (966-1,646; 20/24) | **1,326** (1,058-not reached; 17/24) |
+| P6-horn | **510** (435-620; 24/24) | **522** (437-608; 23/24) | **527** (437-657; 24/24) | **not reached** (not reached; 6/24) |
 
 ### Benchmark across arms: the median part at every gate
 
@@ -78,10 +98,10 @@ Each cell is the median over the six parts of each part's median-seed days, with
 
 | Arm | D1 print window | D2 coupon screen | D3 first article (FT-1) | G1 feedstock accepted | G2 process locked | G3 design values in hand | G4 part qualified | G5 approved for flight or service |
 |---|---|---|---|---|---|---|---|---|
-| pKGFN (vertical lab) | 119 (6/6) | 272 (6/6) | 368 (6/6) | 386 (6/6) | 487 (6/6) | 538 (6/6) | 564 (6/6) | 766 (6/6) |
-| BOFN (vertical lab) | 135 (6/6) | 271 (6/6) | 368 (6/6) | 396 (6/6) | 496 (6/6) | 513 (6/6) | 583 (6/6) | 775 (6/6) |
-| standard GP (vertical lab) | 153 (6/6) | 290 (6/6) | 369 (6/6) | 394 (6/6) | 502 (6/6) | 529 (6/6) | 586 (6/6) | 779 (6/6) |
-| conventional lab | 184 (6/6) | 300 (6/6) | 517 (6/6) | 676 (6/6) | 821 (6/6) | 864 (5/6) | 1,109 (4/6) | 1,480 (4/6) |
+| pKGFN (vertical lab) | 119 (6/6) | 264 (6/6) | 371 (6/6) | 389 (6/6) | 479 (6/6) | 520 (6/6) | 564 (6/6) | 766 (6/6) |
+| BOFN (vertical lab) | 137 (6/6) | 264 (6/6) | 354 (6/6) | 375 (6/6) | 442 (6/6) | 473 (6/6) | 523 (5/6) | 736 (5/6) |
+| standard GP (vertical lab) | 143 (6/6) | 273 (6/6) | 369 (6/6) | 389 (6/6) | 495 (6/6) | 529 (6/6) | 576 (6/6) | 779 (6/6) |
+| conventional lab | 184 (6/6) | 395 (5/6) | 517 (5/6) | 666 (5/6) | 746 (5/6) | 864 (4/6) | 1,109 (4/6) | 1,435 (4/6) |
 
 ### What the speed is worth
 
@@ -89,16 +109,16 @@ Speed-up: the conventional lab's median days over the arm's, geometric mean over
 
 | Arm | seeds reaching G4 | seeds reaching G5 | speed-up to G4 | speed-up to G5 | value of reaching G4 sooner | value of reaching G5 sooner | spend to G5 (median part) | qualification programs, all five years (median part) |
 |---|---|---|---|---|---|---|---|---|
-| pKGFN (vertical lab) | 144/144 | 136/144 | 1.28x (n=4) | 1.27x (n=4) | >= $29.0M | >= $28.2M | $1,118k | $542k |
-| BOFN (vertical lab) | 136/144 | 132/144 | 1.35x (n=4) | 1.33x (n=4) | >= $29.3M | >= $29.1M | $900k | $465k |
-| standard GP (vertical lab) | 138/144 | 132/144 | 1.24x (n=4) | 1.25x (n=4) | >= $29.2M | >= $29.8M | $1,034k | $483k |
-| conventional lab | 102/144 | 93/144 | - | - | - | - | $539k | $477k |
+| pKGFN (vertical lab) | 136/144 | 131/144 | 1.33x (n=4) | 1.29x (n=4) | >= $27.5M | >= $26.6M | $1,046k | $542k |
+| BOFN (vertical lab) | 127/144 | 123/144 | 1.37x (n=4) | 1.34x (n=4) | >= $19.3M | >= $20.2M | $843k | $465k |
+| standard GP (vertical lab) | 134/144 | 130/144 | 1.27x (n=4) | 1.25x (n=4) | >= $25.6M | >= $25.7M | $1,008k | $483k |
+| conventional lab | 86/144 | 81/144 | - | - | - | - | $366k | $257k |
 
 ![Calendar days to each gate](fig/gates.png)
 
 ![Best measured coupon margin over time](fig/curves.png)
 
-**Animation:** one campaign moving through the stations (the P6 horn under pKGFN at seed 5, one of the two middle seeds at G5 (day 528 against a 24-seed median of 527), 26 s, in a [draft release](https://github.com/vertical-cloud-lab/byu-vcl/releases/tag/untagged-7d24e830b4c7d5d1f62e), visible to people with write access). Frames are not kept in git.
+**Animation:** one campaign moving through the stations, from the run at `4cd5c94` (the stations and the flow are the same in this rerun): the P6 horn under pKGFN at seed 5, one of the two middle seeds at G5 (day 528 against a 24-seed median of 527 then), 26 s, in a [draft release](https://github.com/vertical-cloud-lab/byu-vcl/releases/tag/untagged-7d24e830b4c7d5d1f62e), visible to people with write access. Frames are not kept in git.
 
 <!-- RESULTS-END -->
 
@@ -363,3 +383,4 @@ Both sibling files kept changing during this run, so the grid was rerun as they 
 | 22:29-23:15 | 3765d44 | 7706a9e (PR 590) | 143 of 288 | stopped: thread 3 had revised 55 rows and added 7; not kept |
 | 23:16-00:51 | 8d87766 | a92010e (PR 590) | 288 (seeds 0-11) | first full benchmark (4.45 CPU-hours); both files were unchanged from 22:50 on, and both PRs were later marked ready at these commits |
 | 01:03-02:23 | 8d87766 | a92010e (PR 590) | 288 more (seeds 12-23) | extends the same grid to 24 seeds; the simulation code is identical (between d5df270 and 6538869 only `anim.py` and the outputs changed); 8.45 CPU-hours for all 576 |
+| Dec 18, 19:46-22:58 | 8d87766 | a92010e (PR 590) | 576, with thread 3's property checks and lot counts (DAL PR 629, C5 and C6) | this README. P6 and P5 at 1ae4030, P1 and P3 at fd643d9, P2 and P4 at 56ce720: the same simulation code (between them only figures, reports and the trace scripts changed). P2's and P4's 192 campaigns repeat `4cd5c94`'s bit for bit. 12.5 CPU-hours on 4 workers; the run at `4cd5c94` is in `before-4cd5c94/` |
