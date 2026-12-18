@@ -19,7 +19,7 @@ def main():
         if not p.exists():
             continue
         if not (lab / f"lab_{CF.F0 + r0:05d}.png").exists():
-            CF.extract(p, lab, CF.F0 + r0, "lab")
+            CF.extract(p, lab, CF.F0 + r0, "lab", count=r1 - r0)
         got = [n for n in range(CF.F0 + r0, CF.F0 + r1) if (lab / f"lab_{n:05d}.png").exists()]
         if len(got) != r1 - r0:
             print(f"{tag}: {len(got)} of {r1 - r0} frames", flush=True)

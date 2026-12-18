@@ -57,9 +57,13 @@ def n_frames(path):
     return int(m[-1]) if m else 0
 
 
-def extract(path, out_dir, first_global, prefix, ext="png"):
+def extract(path, out_dir, first_global, prefix, ext="png", count=None):
+    """Frames of path as out_dir/prefix_NNNNN.ext from first_global on. count stops at the part's own length: lpbf's
+    encode.sh (concat demuxer + fps filter) pads some lengths with a copy of the last frame (99 and 105 frames came
+    out as 100 and 106), and that copy would land on the first frame of the next part."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", str(path), "-start_number", str(first_global),
+    subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", str(path), "-fps_mode", "passthrough",
+                    *(["-frames:v", str(int(count))] if count else []), "-start_number", str(first_global),
                     *(["-q:v", "2"] if ext == "jpg" else []), str(out_dir / f"{prefix}_%05d.{ext}")], check=True)
 
 
@@ -109,7 +113,7 @@ def main():
             have[tag] = 0
             continue
         if not (lab / f"lab_{F0 + r0:05d}.png").exists():
-            extract(p, lab, F0 + r0, "lab")
+            extract(p, lab, F0 + r0, "lab", count=r1 - r0)
         have[tag] = sum(1 for n in range(F0 + r0, F0 + r1) if (lab / f"lab_{n:05d}.png").exists())
     # the frames the Unreal parts leave out of a lab shot, from the fallback cut
     need = [n for n in range(N) if not G.is_graphic(n / FPS) and not (lab / f"lab_{n:05d}.png").exists()]

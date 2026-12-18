@@ -1,0 +1,122 @@
+{
+ "job_id": "16505906",
+ "mode": "all",
+ "tags": "_Y3 _L6a _L6b _L3 _Y2",
+ "node": "<a cs2 node>",
+ "partition": "cs2",
+ "qos": "gstandby",
+ "gpu": "NVIDIA H100 80GB HBM3, 580.196.11\nNVIDIA H100 80GB HBM3, 580.196.11",
+ "utc_start": "2026-12-18T06:14:32Z",
+ "utc_end": "2026-12-18T06:33:06Z",
+ "commit": "eee367de403a25cd02ec20ca439e0a9fd69bcb58",
+ "engine": "Unreal Engine 5.8.4 (the lab's kept copy, MANIFEST.txt in the group directory)",
+ "command": "sbatch render_v2.sbatch MODE=all TAGS=_Y3 _L6a _L6b _L3 _Y2",
+ "inputs": [
+  {
+   "path": "work/lpbf/bundles/v2/scene.json",
+   "bytes": 1898978,
+   "sha256": "40eda2f63859c396a62dfe40d4325c6ec95939dcd75b183a25aff1e3e5b60da7"
+  },
+  {
+   "path": "work/lpbf/bundles/v2/anim.bin",
+   "bytes": 7316976,
+   "sha256": "c4c9f2e1ac5b0139b1142acea361662a392928db4bba98d685c48e5a172e336c"
+  },
+  {
+   "path": "work/lpbf/bundles/v2/meshes.glb",
+   "bytes": 180006076,
+   "sha256": "e5bbc03b5a3b2aec5d12955bcfd1bafbf51577a202fbe06b9124e4fa1cbb35d4"
+  },
+  {
+   "path": "work/lpbf/byu-vcl/lpbf-videos/unreal/look_v2.json",
+   "bytes": 70773,
+   "sha256": "c97445b9940f927d408a82f7730c66c0d921fb6846e77157889f0b1967b040c7"
+  },
+  {
+   "path": "work/lpbf/byu-vcl/lpbf-videos/unreal/ue/build_scene.py",
+   "bytes": 55194,
+   "sha256": "3909f737538ef6a995a28c2aa063435417cff5a679cf5ccf7ebf95d646b83f14"
+  },
+  {
+   "path": "work/lpbf/byu-vcl/lpbf-videos/unreal/cook.py",
+   "bytes": 33297,
+   "sha256": "3b040fbf5e407f6a8ca3bbfebc25cc8742c445c8457158bec1d3fb77f38fa2eb"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "work/lpbf/out/stills/v2_stills_00435.jpg",
+   "bytes": 118524,
+   "sha256": "fe0286928100b63e1c82d03e2bf88a419c1a55f27cff038c27ca460ba372bd56"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_01088.jpg",
+   "bytes": 83556,
+   "sha256": "e492de9dd92db79761e4d553120473c4a66892be407bb611c70d19b24e27032c"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_01089.jpg",
+   "bytes": 40404,
+   "sha256": "d499944c99baa33d020a3aa5bea90f3b15acc5f34ee63351ed70b14dfbcd0857"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_01635.jpg",
+   "bytes": 588886,
+   "sha256": "81f48f1a4511868c9aed259cb16f23b3d93158140f1287e7eb280bad1c1be4c7"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_01650.jpg",
+   "bytes": 608387,
+   "sha256": "b44804c73a8ef968b3f77cc78db33d65eb8fcd85fdca66514b0483bd8ba35169"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_01935.jpg",
+   "bytes": 530951,
+   "sha256": "686bae86a30a4a3cf45990e886c23163ffbf9a5e66c98b21bf98cf6e348600bc"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_02235.jpg",
+   "bytes": 548269,
+   "sha256": "d338215d3bfbb33c81cd02ece95bfd37ea2778b71be74fb43ceeb1014a026c92"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_02400.jpg",
+   "bytes": 345390,
+   "sha256": "b467c10eaa914bf3e63b52ca591c5a51f2d7e72936391e3c0855946ce8c277c3"
+  },
+  {
+   "path": "work/lpbf/frames/v2_stills",
+   "png_frames": 8
+  },
+  {
+   "path": "work/lpbf/out/v2_Y3.mp4",
+   "bytes": 9756375,
+   "sha256": "23d063579e516ae4a9597848610975284858ded163b4b974dcab7cff9c70e954"
+  },
+  {
+   "path": "work/lpbf/frames/v2_Y3",
+   "png_frames": 240
+  },
+  {
+   "path": "work/lpbf/out/v2_L6a.mp4",
+   "bytes": 1475405,
+   "sha256": "736e24900bdd66575d81b4f3ce075ec205ac7d907d92d2c44847aa79c64d296f"
+  },
+  {
+   "path": "work/lpbf/frames/v2_L6a",
+   "png_frames": 99
+  },
+  {
+   "path": "work/lpbf/frames/v2_L6b",
+   "png_frames": 0
+  },
+  {
+   "path": "work/lpbf/frames/v2_L3",
+   "png_frames": 0
+  },
+  {
+   "path": "work/lpbf/frames/v2_Y2",
+   "png_frames": 0
+  }
+ ]
+}
