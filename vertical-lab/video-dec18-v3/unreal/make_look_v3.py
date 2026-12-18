@@ -11,8 +11,12 @@ close-up set's dome, the processes' own light), made from record_v3.py's record:
   front right, both aimed at the chamber, so the cut faces and the plate read; the camera's fill light.
 * The EDM's dome (L6a): v2's key and rim on the plate, moved to v3's set.
 * Light from the processes: a warm point light at the stream's impact on the plate (v2's melt glow, 0.55 cd,
-  flickering at 7 Hz) through H1b and L3, a dimmer one at the crucible's pour hole, and v2's polish-3 wire light on
-  the EDM wire (0.04 cd, 30 cm), following the spark count through a quick rise and a slower fall.
+  flickering at 7 Hz), a dimmer one at the crucible's pour hole, and v2's polish-3 wire light on the EDM wire
+  (0.04 cd, 30 cm), following the spark count through a quick rise and a slower fall. The two melt lights follow the
+  program's own stream (program_v3.py rp_state and L3's spray): both are on all through H1b, where the machine is
+  already pouring; in L3 the pour-hole light comes up as the sealing rod lifts and the stream leaves the hole
+  (L3_ROD + 0.1 s), and the plate's light when the stream lands (L3_ROD + L3_FALL, when the spray starts), each over
+  0.2 s. Before that the melt sits sealed in the crucible and the plate is cold.
 
     python3 make_look_v3.py /tmp/v3u/rec/v3 look_v3.json
 """
@@ -28,6 +32,8 @@ V2U = HERE.parent.parent / "video-dec18-v2" / "unreal"
 V1U = HERE.parent.parent / "video-dec18" / "unreal"
 sys.path.insert(0, str(V2U))
 import make_look_v2 as L2  # noqa: E402  (expand, compact, steps_held, v2's constants)
+sys.path.insert(0, str(HERE.parent))
+import program_v3 as P3  # noqa: E402  (L3's stream timing: when the rod lifts, when the stream lands)
 
 FPS = 30
 APERTURE = {"H1b": 8.0, "L3": 4.0, "L6a": 5.6}
@@ -74,10 +80,22 @@ def main(rec, out_path):
         spot(ec + np.array([380.0, -260.0, 420.0]), ec, 1.2, 34.0, False, (0.85, 0.92, 1.0)),
     ]
     tt = np.arange(N) / FPS
-    rp_on = [b in ("H1b", "L3") for b in beats]
-    glow = [round(float(0.85 + 0.15 * math.sin(2 * math.pi * 7.0 * t)), 4) if o else 0.0 for t, o in zip(tt, rp_on)]
-    pour = [round(float(0.9 + 0.1 * math.sin(2 * math.pi * 5.0 * t + 1.0)), 4) if o else 0.0
-            for t, o in zip(tt, rp_on)]
+    l3_0 = {s: a for s, a, _ in idx["shots"]}.get("L3")
+    rod, fall = P3.ProgramV3.L3_ROD, P3.ProgramV3.L3_FALL
+
+    def melt(i):
+        """(pour hole, plate), 0..1, at record frame i: the stream runs all through H1b; in L3 it leaves the pour
+        hole as the rod lifts and lands on the plate L3_FALL later (program_v3.rp_state, L3's spray)."""
+        if beats[i] == "H1b":
+            return 1.0, 1.0
+        if beats[i] != "L3":
+            return 0.0, 0.0
+        tl = (i - l3_0) / FPS
+        return (float(np.clip((tl - rod - 0.1) / 0.2, 0.0, 1.0)), float(np.clip((tl - rod - fall) / 0.2, 0.0, 1.0)))
+
+    on_pour, on_plate = zip(*(melt(i) for i in range(N)))
+    glow = [round(float((0.85 + 0.15 * math.sin(2 * math.pi * 7.0 * t)) * o), 4) for t, o in zip(tt, on_plate)]
+    pour = [round(float((0.9 + 0.1 * math.sin(2 * math.pi * 5.0 * t + 1.0)) * o), 4) for t, o in zip(tt, on_pour)]
     spk = {int(f): c for f, c in lt.get("sparks", [])}
     spark, v = [], 0.0
     for i in range(N):

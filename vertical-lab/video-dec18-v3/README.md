@@ -202,7 +202,7 @@ H1b, L3 and L6a need rendering.
 | File | What it is |
 |---|---|
 | [`unreal/record_v3.py`](unreal/record_v3.py) | Records `ProgramV3` for every frame of H1b, L3 and L6a, back to back as one record `v3` (816 frames), through v1's `Recorder`. The spray becomes small sphere actors that each follow one droplet of the program's own precomputed spray, in pools per shot and age band; the EDM's sparks a pool of 30. Also writes the lights the scene doesn't hold (the wire's path, the spark count, the sets' positions) |
-| [`unreal/make_look_v3.py`](unreal/make_look_v3.py) → `unreal/look_v3.json` | v2's look, plus depth of field per shot (f/8 on H1b, f/4 on L3, f/5.6 on L6a), key and rim spots on the rePOWDER's cutaway, a flickering melt glow where the stream lands, a dimmer one at the pour hole, and v2's light riding the EDM wire |
+| [`unreal/make_look_v3.py`](unreal/make_look_v3.py) → `unreal/look_v3.json` | v2's look, plus depth of field per shot (f/8 on H1b, f/4 on L3, f/5.6 on L6a), key and rim spots on the rePOWDER's cutaway, a flickering melt glow where the stream lands, a dimmer one at the pour hole, and v2's light riding the EDM wire. The two melt lights follow the program's stream: on all through H1b; in L3 the pour hole's comes up as the rod lifts (1.2 s in) and the plate's when the stream lands (1.85 s in), so the plate is dark until then |
 | [`unreal/render_v3.sbatch`](unreal/render_v3.sbatch) | `render_v2.sbatch` with v3's record, look and parts (`_H1b` 0–384, `_L3` 384–600, `_L6a` 600–816) |
 | [`unreal/compose_final_v3.py`](unreal/compose_final_v3.py) | The final cut: v2's Unreal parts for v2's shots (graded for day and night by v2's `grade_v2.py`), v3's parts for the new shots, and `graphics_v3.compose` over both, with the narration (or the mix with the footage's sound). Any lab frame no part has comes from the fallback cut, and `compose_report.json` lists where every frame came from |
 
@@ -212,10 +212,13 @@ objects (727 never shown and skipped, among them the program's own spray and spa
 5.0 M triangles, 724 materials and 430,029 transform keys, with its camera cuts at record frames 0, 384 and 600, the
 three shots' starts. `lpbf/check.py` passes ("all checks passed"): the geometry and motion agree with the record to
 0.0015 mm under every importer convention, the camera exactly, and what is shown on 263,208 actor-frames. The bundle
-is `v3_bundle.tar.zst` on the release (95,100,198 bytes, sha256
-`79f976b974fd23736b4efaff1ccd7d2e450f18ffb15aada7d4823e718024408b`). The release is a draft, which `gh release
+is `v3_bundle_r2.tar.zst` on the release (95,098,520 bytes, sha256
+`e7966c716acd59a4dc770484509ca482bf3a8d3bfeec4379db3ba1df106eaa45`). The release is a draft, which `gh release
 download` may not find by its tag; fetch the asset by id instead: `gh api -H "Accept: application/octet-stream"
-repos/vertical-cloud-lab/byu-vcl/releases/assets/902455802 > v3_bundle.tar.zst`. The record itself is
+repos/vertical-cloud-lab/byu-vcl/releases/assets/902525898 > v3_bundle_r2.tar.zst`. It replaces
+`v3_bundle.tar.zst` (asset 902455802), whose two melt lights were on from L3's first frame, before the rod lifts. Only
+the look's light keys differ between the two; the meshes and the animation are byte for byte the same, and the new
+one passes `lpbf/check.py` too. The record itself is
 `v3_record.tar.zst` (asset 902505406, 81,612,194 bytes, sha256
 `1eef317e4496dacbc95544b5c2bde29e1c928f4886c9155bc382dd00effbf504`), for cooking again with a changed look
 without the scene server; unpack it to `/tmp/v3u/rec`. `record_v3.preview` poses the record's own
@@ -233,7 +236,7 @@ To render (from `vertical-lab/video-dec18/unreal`, as v2's README steps 3 to 6):
 python3 ../../video-dec18-v3/unreal/make_look_v3.py /tmp/v3u/rec/v3 ../../video-dec18-v3/unreal/look_v3.json
 python3 lpbf/cook.py /tmp/v3u/rec/v3 /tmp/v3u/bundles/v3 --look ../../video-dec18-v3/unreal/look_v3.json
 python3 lpbf/check.py /tmp/v3u/rec/v3 /tmp/v3u/bundles/v3      # "all checks passed"
-tar -C /tmp/v3u/bundles -cf - v3 | zstd -10 -T0 > /tmp/v3u/v3_bundle.tar.zst
+tar -C /tmp/v3u/bundles -cf - v3 | zstd -10 -T0 > /tmp/v3u/v3_bundle_r2.tar.zst
 # on ORC: v2's work folder layout with look_v3.json and bundles/v3, then
 sbatch --export=ALL,W=$W,MODE=all,STILLS=60:250:350:450:560:660:735:790 render_v3.sbatch
 # on the runner, with v2's twelve parts (polish 3) and v3's three:
