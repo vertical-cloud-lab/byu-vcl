@@ -359,3 +359,43 @@ def run(A, root, f0=F0, f1=F1, size=(1920, 1080), name="v2"):
     info = rec.save(size, extra)
     info.update(seconds=round(time.time() - t_start, 1), frame0=f0, frame1=f1, pools=pinfo)
     return info
+
+
+def preview(A, times, out_dir):
+    """PyVista stills of the record's own posing at times t (the program plus the particle actors and the laser's
+    track), to check them before a render. -> the PNG paths."""
+    from PIL import Image
+    P, P2 = load_program(A)
+    sc = A.sc
+    l3 = [n for n in range(int(round(86.5 * FPS)), int(round(93.5 * FPS)))]
+    pools, tracks, drips, sparks, _ = build_pools(A, P, P2, l3)
+    trail = [Pool(sc, f"v2u_trail{j:02d}", 1, 1.1 - 0.025 * j, trail_colour(j), res=8, specular=0.0, ambient=1.0,
+                  diffuse=0.3) for j in range(TRAIL_N)]
+    out = []
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    for t in times:
+        n = int(round(t * FPS))
+        shot = P.at(t)
+        b = P2.beat(shot, t)
+        for pl in pools + [drips, sparks] + trail:
+            for nm, _ in pl.slots:
+                sc.alpha[nm] = 0.0
+        if b == "L3":
+            j = n - l3[0]
+            for pl, (sp, sv) in zip(pools, tracks):
+                pl.pose(sp[:, j], sv[:, j])
+            drips.pose(*drips_at(P, t))
+        if b == "L5":
+            for j, pl in enumerate(trail):
+                q = spot_path(P, t - 98.5 - (j + 1) * TRAIL_DT)
+                pl.pose([q if q is not None else P.plate_top], [q is not None])
+        if b == "L6a":
+            sp_, sv_, _ = sparks_at(P, t, len(sparks.slots))
+            sparks.pose(sp_, sv_)
+        for nm in ["v2_atom/drips", "v2_atom/spray_hot", "v2_atom/spray_warm", "v2_atom/spray_cool", "v2_edm/sparks"]:
+            sc.alpha[nm] = 0.0
+        sc.apply()
+        p = Path(out_dir) / f"preview_{n:05d}.png"
+        Image.fromarray(A.render()).save(p)
+        out.append(str(p))
+    return out
