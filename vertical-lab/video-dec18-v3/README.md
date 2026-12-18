@@ -215,7 +215,10 @@ three shots' starts. `lpbf/check.py` passes ("all checks passed"): the geometry 
 is `v3_bundle.tar.zst` on the release (95,100,198 bytes, sha256
 `79f976b974fd23736b4efaff1ccd7d2e450f18ffb15aada7d4823e718024408b`). The release is a draft, which `gh release
 download` may not find by its tag; fetch the asset by id instead: `gh api -H "Accept: application/octet-stream"
-repos/vertical-cloud-lab/byu-vcl/releases/assets/902455802 > v3_bundle.tar.zst`. `record_v3.preview` poses the record's own
+repos/vertical-cloud-lab/byu-vcl/releases/assets/902455802 > v3_bundle.tar.zst`. The record itself is
+`v3_record.tar.zst` (asset 902505406, 81,612,194 bytes, sha256
+`1eef317e4496dacbc95544b5c2bde29e1c928f4886c9155bc382dd00effbf504`), for cooking again with a changed look
+without the scene server; unpack it to `/tmp/v3u/rec`. `record_v3.preview` poses the record's own
 droplet and spark actors at six times, and they match the program's frames
 ([`unreal/stills/record_preview_vs_program.jpg`](unreal/stills/record_preview_vs_program.jpg)). A second run of the
 record in the same server gave the same `index.json` and the same keys for everything shown. Only hidden droplet and
