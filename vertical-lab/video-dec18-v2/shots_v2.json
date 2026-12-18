@@ -180,13 +180,13 @@
    ],
    "kind": "graphic",
    "tag": "none (chart)",
-   "picture": "A periodic table. 11-14 s: the table fades in gray, then the 30 elements found in aluminum alloys light up blue. 14-19 s: the ones the US imports 80 % or more of get a red ring. 19-22 s: push in on scandium.",
-   "camera": "2D: slow push-in on the table (4 %), then a 2.5 s ease into Sc",
+   "picture": "A periodic table. 11-14 s: the table fades in gray, then the 30 elements found in aluminum alloys light up blue. 14.4-17.4 s: the ones the US imports 80 % or more of get a red ring, on 'the country mostly imports'. 17.4-21.5 s: push in on scandium, from the word itself.",
+   "camera": "2D: slow push-in on the table (4 %), then a 4.1 s ease into Sc",
    "on_screen": [
     {
      "t": [
       11.3,
-      21.7
+      17.7
      ],
      "text": "Elements in aluminum alloys",
      "role": "caption"
@@ -194,7 +194,7 @@
     {
      "t": [
       14.2,
-      21.7
+      17.7
      ],
      "text": "80 % or more imported (US, 2025)",
      "role": "legend"
@@ -312,7 +312,7 @@
    ],
    "kind": "graphic+footage",
    "tag": "Real (left, lab footage), none (diagrams)",
-   "picture": "Ultrasonic versus gas, side by side. Left: the lab's own ultrasonic atomizer, the melt jet landing on the vibrating plate and spraying (real footage, 7.5 s, slowed to fill), beside a drawn schematic of a crucible dripping onto a plate vibrating at about 40 kHz. Right: a gas atomization tower schematic, a gas jet breaking a falling stream into a plume. Then one comparison at a time under each: batch, then cost per run.",
+   "picture": "Ultrasonic versus gas, side by side. Left: the lab's own ultrasonic atomizer, the melt jet landing on the vibrating plate and spraying (real footage, 7.5 s, slowed to fill), beside a drawn schematic of a crucible dripping onto a plate vibrating at about 40 kHz. Right: a gas atomization tower schematic, a gas jet breaking a falling stream into a plume. Then one comparison at a time under each, each while the narration names its idea: the plate's ~40 kHz during 'drips onto a vibrating plate', the batch during 'Gas atomization needs a large melt', then the cost per run during 'for every composition'.",
    "camera": "2D: the footage plays at 0.6x with a slow push-in; the schematics animate continuously",
    "on_screen": [
     {
@@ -333,31 +333,31 @@
     },
     {
      "t": [
-      33.5,
-      37.5
+      37.0,
+      39.95
      ],
      "text": "~40 kHz",
      "role": "label"
     },
     {
      "t": [
-      37.7,
-      41.9
+      40.0,
+      43.6
      ],
      "text": "100-1,000 g per run",
      "role": "number"
     },
     {
      "t": [
-      37.7,
-      41.9
+      40.8,
+      43.6
      ],
      "text": "≥ 50 kg per run",
      "role": "number"
     },
     {
      "t": [
-      42.0,
+      43.7,
       46.2
      ],
      "text": "$300-1,500 per run",
@@ -365,7 +365,7 @@
     },
     {
      "t": [
-      42.0,
+      44.5,
       46.2
      ],
      "text": "$8,000-25,000 per run",

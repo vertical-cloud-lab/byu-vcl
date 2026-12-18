@@ -111,10 +111,11 @@ SHOTS = [
       sources=["nasa_pogo", "nasa_images", "aero_refs"]),
     S("W2", "P1", 11.0, 22.0, "graphic", "none (chart)",
       "A periodic table. 11-14 s: the table fades in gray, then the 30 elements found in aluminum alloys light up "
-      "blue. 14-19 s: the ones the US imports 80 % or more of get a red ring. 19-22 s: push in on scandium.",
-      "2D: slow push-in on the table (4 %), then a 2.5 s ease into Sc",
-      on_screen=[T(11.3, 21.7, "Elements in aluminum alloys", "caption"),
-                 T(14.2, 21.7, "80 % or more imported (US, 2025)", "legend")],
+      "blue. 14.4-17.4 s: the ones the US imports 80 % or more of get a red ring, on 'the country mostly imports'. "
+      "17.4-21.5 s: push in on scandium, from the word itself.",
+      "2D: slow push-in on the table (4 %), then a 4.1 s ease into Sc",
+      on_screen=[T(11.3, 17.7, "Elements in aluminum alloys", "caption"),
+                 T(14.2, 17.7, "80 % or more imported (US, 2025)", "legend")],
       narration=[(11.5, "But the aluminum alloys that print well depend on elements the country mostly imports, "
                         "such as scandium.")],
       sources=["al_elements", "usgs_mcs"]),
@@ -135,12 +136,14 @@ SHOTS = [
       "Ultrasonic versus gas, side by side. Left: the lab's own ultrasonic atomizer, the melt jet landing on the "
       "vibrating plate and spraying (real footage, 7.5 s, slowed to fill), beside a drawn schematic of a crucible "
       "dripping onto a plate vibrating at about 40 kHz. Right: a gas atomization tower schematic, a gas jet breaking "
-      "a falling stream into a plume. Then one comparison at a time under each: batch, then cost per run.",
+      "a falling stream into a plume. Then one comparison at a time under each, each while the narration names its "
+      "idea: the plate's ~40 kHz during 'drips onto a vibrating plate', the batch during 'Gas atomization needs a "
+      "large melt', then the cost per run during 'for every composition'.",
       "2D: the footage plays at 0.6x with a slow push-in; the schematics animate continuously",
       on_screen=[T(31.8, 46.2, "Ultrasonic", "header"), T(31.8, 46.2, "Gas", "header"),
-                 T(33.5, 37.5, "~40 kHz", "label"),
-                 T(37.7, 41.9, "100-1,000 g per run", "number"), T(37.7, 41.9, "≥ 50 kg per run", "number"),
-                 T(42.0, 46.2, "$300-1,500 per run", "number"), T(42.0, 46.2, "$8,000-25,000 per run", "number")],
+                 T(37.0, 39.95, "~40 kHz", "label"),
+                 T(40.0, 43.6, "100-1,000 g per run", "number"), T(40.8, 43.6, "≥ 50 kg per run", "number"),
+                 T(43.7, 46.2, "$300-1,500 per run", "number"), T(44.5, 46.2, "$8,000-25,000 per run", "number")],
       narration=[(32.0, "Ultrasonic atomization makes powder in small batches, in house. Melt drips onto a vibrating "
                         "plate and leaves as fine droplets."),
                  (40.9, "Gas atomization needs a large melt for every composition.")],

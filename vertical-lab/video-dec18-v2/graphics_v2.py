@@ -160,10 +160,10 @@ def pt_cells():
 
 def w2(t):
     cells = pt_cells()
-    # the camera: a slow 4 % push-in, then 2.5 s into scandium
-    zs = 1.0 + 0.04 * ramp(t, 11.0, 19.0)
+    # the camera: a slow 4 % push-in, then into scandium from the word itself (about 17.2 s) to 21.5 s
+    zs = 1.0 + 0.04 * ramp(t, 11.0, 17.4)
     sc_c = ((cells["Sc"][0] + cells["Sc"][2]) / 2, (cells["Sc"][1] + cells["Sc"][3]) / 2)
-    u = ramp(t, 19.0, 21.5)
+    u = ramp(t, 17.4, 21.5)
     z = zs * (1 + 1.6 * u)
     cx = W / 2 + (sc_c[0] - W / 2) * u
     cy = H / 2 + (sc_c[1] - H / 2) * u
@@ -190,10 +190,10 @@ def w2(t):
             if r_on > 0:
                 g = 7 * z
                 c.rect(a0 - g, b0 - g, a1 + g, b1 + g, outline=RED, width=7 * z * 0.9, r=10 * z, a=r_on)
-    a_cap = fade(t, 11.3, 21.7) * (1 - ramp(t, 19.0, 19.6))
+    a_cap = fade(t, 11.3, 21.7) * (1 - ramp(t, 17.4, 18.0))
     # caption at the top; the legend in the table's empty top middle (rows 1-3, columns 3-12)
     c.text(W / 2, 92, "Elements in aluminum alloys", 64, INK, "Bold", anchor="ms", a=a_cap)
-    a_leg = fade(t, 14.2, 21.7) * (1 - ramp(t, 19.0, 19.6))
+    a_leg = fade(t, 14.2, 21.7) * (1 - ramp(t, 17.4, 18.0))
     lx = cells["Sc"][0] + 40
     ly = cells["H"][1] + 30                       # the empty top middle: rows 1-3, columns 3-12
     c.rect(lx + 8, ly + 8, lx + 74, ly + 74, outline=RED, width=7, r=10, a=a_leg)
@@ -339,7 +339,10 @@ def h1(t):
         sy = ply - 10 + ph * ph * 240 - ph * (60 + 50 * rng.random())
         hot = 1.0 - ph
         c.circle(sx, sy, 4.5, fill=mix((200, 206, 214), (255, 160, 60), hot), a=a * (1 - 0.6 * ph))
-    c.text(X + 140, ply + 100, "~40 kHz", 56, INK, "Semibold", anchor="ls", a=fade(t, 33.5, 37.5))
+    # each number while the narration names its idea: the plate's frequency during "drips onto a vibrating plate and
+    # leaves as fine droplets" (37.1-40.6 s), the melt sizes during "Gas atomization needs a large melt" (40.9-43.5 s),
+    # the prices during "for every composition" (43.7-44.8 s)
+    c.text(X + 140, ply + 100, "~40 kHz", 56, INK, "Semibold", anchor="ls", a=fade(t, 37.0, 39.95))
     # right: a gas atomizer: the melt stream falls through a ring of gas jets and breaks into a plume
     X2, top2 = 1440.0, 170.0
     c.rect(X2 - 90, top2, X2 + 90, top2 + 120, fill=(70, 74, 82), outline=(160, 166, 176), width=3, r=8, a=a)
@@ -359,7 +362,7 @@ def h1(t):
         px_, py_ = X2 + math.sin(ang) * rr, noz + 30 + math.cos(ang) * rr
         c.circle(px_, py_, 4.0, fill=mix((200, 206, 214), (255, 160, 60), 1 - ph), a=a * (1 - 0.7 * ph))
     # the comparisons, one at a time; the gas side a beat after the ultrasonic side
-    rows = ((37.7, 41.9, "100–1,000 g", "≥ 50 kg", "per run"), (42.0, 46.2, "$300–1,500", "$8,000–25,000", "per run"))
+    rows = ((40.0, 43.6, "100–1,000 g", "≥ 50 kg", "per run"), (43.7, 46.2, "$300–1,500", "$8,000–25,000", "per run"))
     for t0, t1, l, r, unit in rows:
         al, ar = fade(t, t0, t1), fade(t, t0 + 0.8, t1)
         c.rect(40, 812, mid - 40, 1040, fill=(26, 32, 42), r=18, a=al)
