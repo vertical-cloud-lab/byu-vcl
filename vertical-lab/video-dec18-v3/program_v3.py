@@ -828,11 +828,12 @@ def cam_l3(t):
     tl = t - SPAN3["L3"][0]
     # the crucible, down the stream, the plate's face from above and to the right (from straight in front it is
     # edge-on: it tilts in the x-z plane), then back to the 45-degree floor, the cone and the cup
+    # (the cup is in the frame, with margin, from 5.3 s, when "Powder, to the cup" comes up)
     keys = [(0.0, (0.0, 25.0, 1195.0, -72.0, 6.0, 560.0)),
             (1.7, (0.0, 20.0, 1150.0, -70.0, 10.0, 560.0)),
-            (3.4, (-15.0, 10.0, 895.0, -52.0, 30.0, 430.0)),
-            (5.2, (70.0, 30.0, 720.0, -70.0, 20.0, 1150.0)),
-            (7.2, (150.0, 40.0, 480.0, -86.0, 14.0, 1900.0))]
+            (3.3, (-15.0, 10.0, 895.0, -52.0, 30.0, 430.0)),
+            (5.3, (130.0, 30.0, 500.0, -76.0, 16.0, 2050.0)),
+            (7.2, (150.0, 40.0, 480.0, -84.0, 12.0, 2100.0))]
     v = keyed(keys, tl)
     foc = SET_RP + v[:3]
     pos, _ = orbit(foc, v[3], v[4], v[5])

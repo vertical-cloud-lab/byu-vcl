@@ -98,6 +98,8 @@ def main():
     ap.add_argument("--out", default="/tmp/v3/fallback_v3.mp4")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--sheet", default=str(HERE / "contact_sheet_v3.jpg"))
+    ap.add_argument("--audio", default=str(HERE / "narration_v3.wav"),
+                    help="the mix; with V3_FOOTAGE=footage_v3_sound.json, narration_v3_sound.wav (H1a with its sound)")
     a = ap.parse_args()
     miss = missing_lab(a.lab_v2, a.lab_new)
     if miss:
@@ -115,7 +117,7 @@ def main():
                 print(f"{done}/{N} frames, {time.time() - tt:.0f} s", flush=True)
     print(f"frames done in {time.time() - tt:.0f} s", flush=True)
     cmd = ["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", str(Path(a.frames) / "f_%05d.jpg"),
-           "-i", str(HERE / "narration_v3.wav"),
+           "-i", str(a.audio),
            "-map", "0:v", "-map", "1:a",
            "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
            "-c:a", "aac", "-b:a", "192k", "-metadata:s:a:0", "language=eng",

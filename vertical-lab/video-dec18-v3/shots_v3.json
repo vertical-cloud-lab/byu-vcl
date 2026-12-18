@@ -387,15 +387,15 @@
    ],
    "kind": "footage",
    "tag": "Real (the lab's footage)",
-   "picture": "The lab's own atomizer at work, full frame, at its own frame rate: through the view port, the melt jet lands on the tip of the tilted plate and throws a wide spray of droplets. The video is portrait, so it stands in the middle at full height over a blurred, darkened copy of itself. Its own sound plays; no narration until the last second, when the voice comes in over the footage's sound, which ducks under it.",
-   "camera": "the footage's own (a phone held at the view port), a 3 % push-in",
+   "picture": "The lab's own atomizer at work, full frame, continuous at 30 fps in real time (DAL's teaser footage of the Nov 10, 2026 run, footage_v3.json): through the view port, the melt stream lands on the plate and throws a spray of droplets. The clip is portrait, so it stands in the middle at full height over a blurred, darkened copy of itself. It plays on its own for 8 s, then the narration comes in over it. The lab's copies of the clip have no sound track and YouTube refused this run's downloads of the original, so it plays silent; footage_v3.json takes a clip with sound as a drop-in, which narrate_v3.py mixes in, ducked under the voice.",
+   "camera": "the footage's own (a phone held at the view port)",
    "on_screen": [
     {
      "t": [
-      29.2,
-      37.5
+      28.8,
+      37.8
      ],
-     "text": "Real footage: the lab's atomizer, Nov 10, 2026",
+     "text": "The lab's atomizer, Nov 10, 2026, real time",
      "role": "caption"
     }
    ],
@@ -432,8 +432,8 @@
    ],
    "kind": "closeup+graphic",
    "tag": "Simulated (left, the lab's model), none (right, a schematic)",
-   "picture": "Ultrasonic against gas. Left 55 %: the lab's model of its ultrasonic atomizer, cut away at its mid-plane (repowder/model.py): the crucible in its coil, the sealing rod up, a thin stream falling to the plate at 45 degrees, droplets flying off its face and running down the 45-degree floor to the outlet cone and the cup. Right: a gas atomization tower as a schematic (a melt stream broken up by a ring of gas jets, a plume), with a person for scale. One comparison at a time under each, while the narration names it: '~40 kHz' by the plate, then the batch per run, then the cost per run.",
-   "camera": "left: a slow 8-degree arc around the cutaway, from the crucible down to the plate; right: 2D",
+   "picture": "Ultrasonic against gas. Left 55 %: the lab's model of its ultrasonic atomizer, cut away at its mid-plane (repowder/model.py, with DAL's measured outlet cone and collection cup): the crucible in its coil, the sealing rod up, a thin stream falling to the plate at 45 degrees, droplets leaving its face (along its normal: up and to the right, as in the footage) and running down the 45-degree floor to the cone and the cup. Right 45 %: a gas atomizer as a schematic (v2's: a melt stream broken up by a ring of gas jets into a plume). One comparison at a time, while the narration names it: 'Plate, ~40 kHz' by the plate, then the melt per run, then the cost per run.",
+   "camera": "left: one slow push-in from the whole machine to the furnace and the chamber (3.5 to 2.5 m, 8 degrees of arc); right: 2D",
    "on_screen": [
     {
      "t": [
@@ -464,9 +464,9 @@
      "bound_by": "H1b"
     },
     {
-     "anchor": null,
-     "start": 45.57,
-     "end": 49.49,
+     "anchor": 45.6,
+     "start": 45.6,
+     "end": 49.52,
      "text": "Gas atomization needs a large melt for every composition.",
      "cringe_score": -0.796,
      "cringe_lint": 0,
@@ -497,7 +497,7 @@
      "t2": null
     }
    ],
-   "narration_slack_s": 1.11
+   "narration_slack_s": 1.08
   },
   {
    "id": "H2",
@@ -776,8 +776,8 @@
    ],
    "kind": "closeup",
    "tag": "Simulated",
-   "picture": "The lab's model of its ultrasonic atomizer, cut away at its mid-plane (repowder/model.py), at 1:1: the charge molten in the crucible inside the induction coil, the sealing rod lifted, a thin stream falling from the nozzle onto the tungsten-coated plate at 45 degrees, the plate vibrating (exaggerated), droplets thrown off its face, freezing in the argon and running down the 45-degree floor into the measured outlet cone (DAL's STEP) and the cup. The spray is slowed to about a fifth. Inset: Ultrasonic lit.",
-   "camera": "one continuous move: from the crucible and coil, down the stream to the plate, then back to show the floor and the cone (within 25 degrees of square to the cut, so the cut faces face the camera)",
+   "picture": "The lab's model of its ultrasonic atomizer, cut away at its mid-plane (repowder/model.py), at 1:1: the charge molten in the crucible inside the induction coil, the sealing rod lifted, a thin stream falling from the nozzle onto the plate at the end of the ultrasonic stack, at 45 degrees, the stack shaking (exaggerated), droplets thrown off the plate's face, freezing in the argon, running down the 45-degree floor and falling through the measured outlet cone (DAL's STEP) into the collection cup (DAL's stock cup), where a heap grows. The spray is slowed to about a fifth. Labels: Melt, Plate ~40 kHz, Powder to the cup. Inset: Ultrasonic lit.",
+   "camera": "one continuous move: from the crucible and coil, down the stream to the plate (from above and to the left: from straight in front the plate is edge-on), then back to show the floor, the cone and the cup",
    "on_screen": [],
    "narration": [
     {
@@ -970,8 +970,8 @@
    ],
    "kind": "closeup",
    "tag": "Simulated",
-   "picture": "The wire EDM cuts the E8 bars free of the build plate, the brass wire running between its guides, sparks at the cut. Each bar comes free and drops into its catch below the plate; then the robot's gripper comes in and picks one bar up by its grip end and lifts it out. The catch follows byu-vcl PR 328's design (see README_v3).",
-   "camera": "two continuous moves: along the wire as it cuts, then down to the catch as the bar lands and the gripper picks it",
+   "picture": "The build plate stands on edge against an angle plate, its face to the camera. The wire EDM's vertical brass wire slices across the face, sparks at the cut, and cuts the three E8 bars off it. Each bar drops into its slot in the catch under the plate (PR 328's comb with ejector pins) and leans in it. The wire parks; an ejector pin lifts the outer bar 65 mm; the UR10e on the MiR250 comes in level, closes on the bar's upper grip end, lifts it 75 mm and draws it out. The other parts stay on the plate (no catch is designed for them). Labels: Catch, Grip end. Inset: E8 bars lit; it steps aside from 112.4 s while the arm reaches in under it.",
+   "camera": "one continuous move: from the front left along the cut, then out and up as the arm comes in",
    "on_screen": [],
    "narration": [
     {
@@ -1548,7 +1548,7 @@
    "url": "../video-dec18/animatic.py"
   },
   "repowder_model": {
-   "what": "the lab's own model of its ultrasonic atomizer (byu-vcl vertical-lab/repowder/model.py, issue 124's port): every part from video frames, measurements on the machine and the maker's figures, cut at the furnace axis. The plate at 45 degrees and the upper sonotrode are measured (DAL #159, #161); the crucible, coil and chamber are scaled; see README_v3 'Atomizer geometry'",
+   "what": "the lab's own model of its ultrasonic atomizer (byu-vcl vertical-lab/repowder/model.py), cut at the furnace axis. Measured on the machine: the stack's plate (4.71 x 0.82 in) and upper sonotrode (0.785 x 2.23 in, W-Ni-Fe), and the plate square to the stack at 45 degrees (DAL #159, formerly byu-vcl #261, 8 Oct 2026). Copied from DAL #152 (formerly #222): the crucible (Indutherm's GU500 section scaled to AMAZEMET's 225 cm3), sealing rod, holder arm and coil. Proportioned from training-video frames to the maker's envelope (1000 x 800 x 1600 mm): the chamber, its 45-degree floor, the furnace body (about +-15 %); see README 'Sources of the geometry'",
    "url": "vertical-lab/repowder/model.py"
   },
   "dal_cone": {
@@ -1570,8 +1570,8 @@
   "srt": "narration_v3.srt",
   "voice": "Kokoro v1.0 af_heart, speed 0.96",
   "sample_rate": 48000,
-  "loudness_lufs": -16.01,
-  "true_peak_dbtp": -1.49,
+  "loudness_lufs": -16.07,
+  "true_peak_dbtp": -1.98,
   "words": 374,
   "margin_s": 0.5,
   "footage_audio": null,
@@ -1581,8 +1581,8 @@
  "cues": {
   "h1b_plate": 42.1,
   "h1b_droplets_end": 45.62,
-  "h1b_melt": 45.67,
-  "h1b_composition": 47.89,
+  "h1b_melt": 45.7,
+  "h1b_composition": 47.92,
   "l6a_catch_word": 111.8
  }
 }

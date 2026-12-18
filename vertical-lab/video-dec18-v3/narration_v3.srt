@@ -29,7 +29,7 @@ Melt pours onto a vibrating plate
 and leaves as fine droplets.
 
 7
-00:00:45,570 --> 00:00:49,790
+00:00:45,600 --> 00:00:49,820
 Gas atomization needs a large
 melt for every composition.
 

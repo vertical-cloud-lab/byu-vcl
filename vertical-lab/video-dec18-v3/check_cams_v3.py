@@ -9,7 +9,11 @@
 2. The arm in L6a, every frame: the least distance from the UR10e, its gripper and fingers (and the bar once it is
    held) to everything else on the set that it must not touch: the plate and its parts, the other two bars, the comb
    and its ejector, the wire head and guides, the angle plate, the clamps and the table. The fingers touching the
-   picked bar while they hold it is the grasp, not a collision. A frame fails under 2 mm.
+   picked bar while they hold it is the grasp, not a collision. A frame fails under 2 mm. Two contacts are by design
+   and are not counted: the arm's base link on its mounting plate (bolted; it never moves), and the held bar against
+   its own plate face, comb slot and ejector pin, which it slides out of and off (a cut part sits in its kerf). The
+   held bar's signed distance to those is reported on its own and fails only if the bar goes into one (below
+   -0.05 mm).
 
 Writes checks_v3.json.
 """
@@ -28,6 +32,7 @@ import check_cams_v2 as C2  # noqa: E402
 
 FPS = 30
 MIN_ARM = 2.0
+KERF_TARGETS = ("v3edm/plate", "v3edm/catch comb", "v3edm/comb wall")    # and the picked bar's own pin
 
 
 def _skip(name):
@@ -102,7 +107,8 @@ def arm_clearance(P):
     sc = P.sc
     t0, t1 = TM.SPAN3["L6a"]
     picked = P.bar_x[P.pick_k][3]                      # the picked bar's group
-    mover = [n for n in P.names3["edm"] if n.startswith("v3edm_ur")]
+    # the base link is bolted to its mounting plate on the cabinet and never moves: not a mover
+    mover = [n for n in P.names3["edm"] if n.startswith("v3edm_ur") and not n.startswith("v3edm_ur/base")]
     bars = {g for _, _, _, g in P.bar_x}
     still = [n for n in P.names3["edm"] if not n.startswith("v3edm_ur") and not n.startswith(("v3_edm/", "v3edm_mir"))
              and n not in ("v3edm/sparks",) and sc.group_of[n] != picked]
@@ -125,6 +131,7 @@ def arm_clearance(P):
         return f
 
     rows, worst = [], (1e18, None, None, None)
+    kerf = (1e18, None, None, None)
     n0, n1 = int(round(t0 * FPS)), int(round(t1 * FPS))
     for n in range(n0, n1):
         t = n / FPS
@@ -153,6 +160,14 @@ def arm_clearance(P):
                 f = implicit(x)
                 if f is None:
                     continue
+                if m in held_names and (x in KERF_TARGETS or x == f"v3edm/pin{P.pick_k}"):
+                    # the held bar leaving its own kerf along the plate's face and its own slot in the comb: these
+                    # touch by design (a cut part sits in its kerf), so only a penetration fails, and the gap is
+                    # reported on its own
+                    sd = min(f.EvaluateFunction(*q) for q in Q)
+                    if sd < kerf[0]:
+                        kerf = (sd, m, x, round(t, 3))
+                    continue
                 d = min(abs(f.EvaluateFunction(*q)) for q in Q)
                 if d < best[0]:
                     best = (d, m, x)
@@ -162,7 +177,12 @@ def arm_clearance(P):
             worst = (best[0], best[1], best[2], round(t, 3))
     fails = [r for r in rows if r["min_mm"] is not None and r["min_mm"] < MIN_ARM]
     return dict(frames=len(rows), min_mm=round(float(worst[0]), 1), mover=worst[1], target=worst[2], at_s=worst[3],
-                n_fail=len(fails), fails=fails[:40], min_by_frame=[[r["t"], r["min_mm"]] for r in rows])
+                n_fail=len(fails), fails=fails[:40],
+                held_bar_vs_kerf=dict(about="the held bar against its own plate face, comb slot and ejector pin: signed mm, "
+                                            "negative = inside; fails below -0.05",
+                                      min_signed_mm=round(float(kerf[0]), 2) if kerf[1] else None, mover=kerf[1],
+                                      target=kerf[2], at_s=kerf[3], fail=bool(kerf[1]) and kerf[0] < -0.05),
+                min_by_frame=[[r["t"], r["min_mm"]] for r in rows])
 
 
 def run(A, out_path, shots=("H1b", "L3", "L6a")):

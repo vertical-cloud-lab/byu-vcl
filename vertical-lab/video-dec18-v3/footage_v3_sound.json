@@ -1,0 +1,16 @@
+{
+  "_doc": "H1a's footage, the variant with its own sound (V3_FOOTAGE=footage_v3_sound.json; see footage_v3.py). The lab's own atomizer on its Nov 13, 2026 run, one continuous handheld phone take with its own sound: through the view port, the melt stream lands on the plate and sprays (to 3.3 s), a quick pan down the chamber to the collection cup glowing as the hot powder falls in (4.5-7.5 s), and back up to the view port (10.0-10.6 s). From 1.6 s for H1a's 9.0 s, so it ends on the view port. Its sound is the machine running (no speech: a steady broadband hum near -28 dBFS), set about 4 dB under the narration's level and ducked 14 dB once the narration starts. This is the run whose collection cup failed (its seals melted and its glass cracked; DAL #269), so the glowing cup is that run's, which a viewer who knows the machine may read as such. Filmed by Gage Erickson (iPhone 14, 1080p30 HEVC, displayed portrait), attached to DAL #269 on 2026-11-18.",
+  "variant": "sound",
+  "video": "gh-attachment:39127508-862a-4722-9f19-d17d1f02624e",
+  "video_sha256": "19dcdf6739eff3b10c9d6d61d46f27deedafeb89e623414d8f44e32d233a64e8",
+  "crop": null,
+  "t_in": 1.6,
+  "fps": 30,
+  "audio": "gh-attachment:39127508-862a-4722-9f19-d17d1f02624e",
+  "audio_sha256": "19dcdf6739eff3b10c9d6d61d46f27deedafeb89e623414d8f44e32d233a64e8",
+  "audio_t_in": 1.6,
+  "audio_gain_db": -6.0,
+  "duck_db": -14.0,
+  "source": "the lab's Nov 13, 2026 run, a phone video by Gage Erickson attached to DAL #269 (https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269), 1.6-10.6 s of its 18.5 s, real time, with its sound",
+  "caption": "The lab's atomizer, Nov 13, 2026, real time"
+}

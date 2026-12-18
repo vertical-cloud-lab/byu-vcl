@@ -41,9 +41,11 @@ N = NV2.N
 N.CACHE = Path(tempfile.gettempdir()) / "video_dec18_v3_tts"
 SHOTS = HERE / "shots_v3.json"
 V2SHOTS = V2 / "shots_v2.json"
-FOOT = json.loads((HERE / "footage_v3.json").read_text())
+import footage_v3 as FV  # noqa: E402
+
+FOOT = FV.SPEC
 GAP, MARGIN = 0.25, 0.5
-TARGET_LUFS, TARGET_TP = -16.0, -1.5
+TARGET_LUFS, TARGET_TP = -16.0, -2.0                 # -2.0 before AAC, so the cut stays under -1.5 dBTP after it
 OUT_SR, SR = 48000, N.SR
 BREAK_T3 = TM.from_v2(114.1, "L6b")          # the bar breaks (program_v2.pull_state: tau 2.3 s after 111.8 s)
 
@@ -175,13 +177,21 @@ def main(check_only=False):
     m = json.loads(p1.stderr[p1.stderr.rindex("{"): p1.stderr.rindex("}") + 1])
     af = (f"loudnorm=I={TARGET_LUFS}:TP={TARGET_TP}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-    out = HERE / "narration_v3.wav"
+    out = HERE / (f"narration_v3_{FV.VARIANT}.wav" if FV.VARIANT else "narration_v3.wav")
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw), "-af", af, "-ar",
                     str(OUT_SR), "-ac", "1", "-c:a", "pcm_s16le", "-t", f"{dur:.3f}", str(out)], check=True)
     p2 = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(out), "-af", "loudnorm=print_format=json",
                          "-f", "null", "-"], capture_output=True, text=True, check=True)
     m2 = json.loads(p2.stderr[p2.stderr.rindex("{"): p2.stderr.rindex("}") + 1])
-    print(f"  narration_v3.wav: {m2['input_i']} LUFS, true peak {m2['input_tp']} dBTP", flush=True)
+    print(f"  {out.name}: {m2['input_i']} LUFS, true peak {m2['input_tp']} dBTP", flush=True)
+    if FV.VARIANT:
+        # a variant of the footage (its own sound under the same lines): its own mix only; the lines, their times,
+        # the subtitles and the cues are the main cut's
+        note = dict(file=out.name, loudness_lufs=float(m2["input_i"]), true_peak_dbtp=float(m2["input_tp"]),
+                    footage=FV.SPEC_PATH.name, footage_audio=foot_note)
+        (HERE / f"narration_v3_{FV.VARIANT}.json").write_text(json.dumps(note, indent=1) + "\n")
+        print(f"  wrote {out.name} (variant '{FV.VARIANT}')", flush=True)
+        return L
     srt = NV2.srt_rows([dict(ln) for ln in L], dur, out)
     (HERE / "narration_v3.srt").write_text("\n".join(srt))
     # back into shots_v3.json: each shot's lines, and the overlays' cues
@@ -229,7 +239,7 @@ def _footage_audio(mix48, L, sf):
     a0, a1 = [(s, e) for s_, s, e in TM.shots() if s_ == "H1a"][0]
     raw = Path(tempfile.gettempdir()) / "v3_footage_audio.wav"
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", str(FOOT.get("audio_t_in") or 0.0),
-                    "-i", FOOT["audio"], "-t", f"{a1 - a0 + 1.5:.2f}", "-ac", "1", "-ar", str(OUT_SR), str(raw)],
+                    "-i", str(FV.path("audio")), "-t", f"{a1 - a0 + 1.5:.2f}", "-ac", "1", "-ar", str(OUT_SR), str(raw)],
                    check=True)
     y, _ = sf.read(str(raw), dtype="float32")
     g = 10 ** (float(FOOT.get("audio_gain_db", 0.0)) / 20)
@@ -243,7 +253,8 @@ def _footage_audio(mix48, L, sf):
         w = np.clip(np.minimum((t - (ln["start"] - 0.3)) / 0.3, ((ln["end"] + 0.3) - t) / 0.3), 0, 1)
         env = np.minimum(env, 1 - (1 - duck) * w)
     fade_out = np.clip((a1 + 1.5 - t) / 1.5, 0, 1)                  # out over the first 1.5 s of H1b
-    y = y * g * env * np.minimum(1.0, fade_out)
+    fade_in = np.clip((t - a0) / 0.3, 0, 1)                         # in with the picture (0.3 s from dark)
+    y = y * g * env * np.minimum(fade_in, fade_out)
     i = int(a0 * OUT_SR)
     mix48[i:i + n] += y[: max(0, len(mix48) - i)]
     return mix48, dict(file=FOOT["audio"], t_in=FOOT.get("audio_t_in"), gain_db=FOOT.get("audio_gain_db"),

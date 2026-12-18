@@ -41,7 +41,9 @@ import timemap_v3 as TM  # noqa: E402
 
 FPS = 30
 SPAN3 = {s: (a, b) for s, a, b in TM.shots()}
-FOOT = json.loads((HERE / "footage_v3.json").read_text())
+import footage_v3 as FV  # noqa: E402
+
+FOOT = FV.SPEC
 DAL_CACHE = Path("/tmp/v3/dal")
 DAL_SHA = "9a6deb637f3460eeaa9537e0d7b14a981966f7fd"
 PX0 = 1056                         # the right panel's left edge (v2's charts and H1b's gas side: the right 45 %)
@@ -65,29 +67,14 @@ def cue(key, default):
 
 # ------------------------------------------------------------------------------------------------- H1a footage
 def _video_path() -> Path:
-    v = FOOT["video"]
-    if v.startswith("dal:"):
-        rel = v[4:]
-        p = DAL_CACHE / rel
-        if not p.exists():
-            import hashlib
-            import urllib.request
-            p.parent.mkdir(parents=True, exist_ok=True)
-            url = f"https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/{DAL_SHA}/{rel}"
-            with urllib.request.urlopen(url, timeout=120) as r:
-                data = r.read()
-            if FOOT.get("video_sha256") and hashlib.sha256(data).hexdigest() != FOOT["video_sha256"]:
-                raise RuntimeError(f"{rel}: sha256 mismatch")
-            p.write_bytes(data)
-        return p
-    return Path(v)
+    return FV.path("video")
 
 
 @lru_cache(maxsize=1)
 def footage_frames():
     """H1a's frames: the clip from t_in for H1a's length plus a frame, cropped, at the clip's own rate (no resampling
     when it is 30 fps), as PNGs in /tmp/v3/h1a."""
-    out = Path("/tmp/v3/h1a")
+    out = Path("/tmp/v3/h1a" + (f"_{FV.VARIANT}" if FV.VARIANT else ""))
     out.mkdir(parents=True, exist_ok=True)
     t0, t1 = SPAN3["H1a"]
     n = int(round((t1 - t0) * FPS)) + 2
@@ -96,12 +83,15 @@ def footage_frames():
     if not (stamp.exists() and stamp.read_text() == spec and len(list(out.glob("f_*.png"))) >= n):
         for f in out.glob("f_*.png"):
             f.unlink()
-        x0, y0, x1, y1 = FOOT["crop"]
-        vf = f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0}"
+        vf = []
+        if FOOT.get("crop"):                     # in the clip's displayed frame (after its rotation, if any)
+            x0, y0, x1, y1 = FOOT["crop"]
+            vf.append(f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0}")
         if int(FOOT.get("fps", 30)) != FPS:
-            vf += f",fps={FPS}"
+            vf.append(f"fps={FPS}")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(FOOT["t_in"]), "-i", str(_video_path()),
-                        "-frames:v", str(n), "-vf", vf, str(out / "f_%04d.png")], check=True)
+                        "-frames:v", str(n)] + (["-vf", ",".join(vf)] if vf else []) + [str(out / "f_%04d.png")],
+                       check=True)
         stamp.write_text(spec)
     return sorted(out.glob("f_*.png"))
 
@@ -400,6 +390,9 @@ def compose(t: float, lab_png: Path | None = None) -> Image.Image:
     if f is not None:
         return f
     base = Image.open(lab_png).convert("RGB") if lab_png and Path(lab_png).exists() else Image.new("RGB", (W, H), BG)
+    if TM.shot3(t) == "H1b":                     # down to dark as the overlay goes, into H2's dark start
+        b1 = SPAN3["H1b"][1]
+        base = G2._dip(base, 1.0 - ramp(t, b1 - 0.35, b1))
     t2 = TM.to_v2(t)
     if t2 is not None and t2 >= 120.5:
         base = G2._dip(base, ramp(t2, 120.5, 121.1))
