@@ -1,0 +1,93 @@
+name: Weekly eyewash flush
+
+# Lab safety asked that the eyewash by the CB 154 sink be run for about 10 seconds
+# once a week, so microbes don't grow in it. Each Monday at 9 AM Mountain time:
+#
+#   announce  Posts to #lab-safety (Slack incoming webhook) with the approver's name
+#             and a link to this run.
+#   confirm   Waits on the eyewash-flush environment. Whoever flushes the eyewash
+#             approves the run ("Review deployments" on the run page); the approval is
+#             the record that it was done, with who and when, in the Actions history.
+#             This job then writes that to the run summary.
+#
+# No issues are opened. If nobody approves a week's run, the next Monday's run cancels
+# it, so a missed week shows as a cancelled run.
+#
+# Setup (repo settings, once):
+#   - Environment "eyewash-flush" with "Required reviewers" set to the people allowed
+#     to sign off (up to 6 people or teams). Leave "Prevent self-review" off, so
+#     whoever approves can be anyone on that list.
+#   - Secret SLACK_EYEWASH_WEBHOOK_URL: an incoming webhook for #lab-safety.
+#   - Variable EYEWASH_APPROVER (optional): the name shown in the Slack post,
+#     e.g. "Ronnie". Without it the post names no one.
+
+on:
+  schedule:
+    # Cron runs in UTC, and Denver moves between UTC-7 (MST) and UTC-6 (MDT). Both
+    # times fire; the gate below keeps only the one that is 9 AM in Denver.
+    - cron: "0 16 * * 1"  # 09:00 MST
+    - cron: "0 15 * * 1"  # 09:00 MDT
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.gate.outputs.due }}
+    steps:
+      - name: Keep only the 9 AM Denver run
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          hour=$(TZ=America/Denver date +%H)
+          if [ "$EVENT" = "schedule" ] && [ "$hour" != "09" ]; then
+            echo "It's ${hour}:00 in Denver, not 9 AM; the other schedule line covers this week."
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Post to #lab-safety
+        if: steps.gate.outputs.due == 'true'
+        env:
+          WEBHOOK: ${{ secrets.SLACK_EYEWASH_WEBHOOK_URL }}
+          APPROVER: ${{ vars.EYEWASH_APPROVER }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "::error::Secret SLACK_EYEWASH_WEBHOOK_URL is not set."
+            exit 1
+          fi
+          who=""
+          [ -n "$APPROVER" ] && who="${APPROVER}: "
+          text="${who}time to flush the eyewash by the lab sink. Run it for about 10 seconds, then approve this run to mark it done: <${RUN_URL}|weekly eyewash flush>"
+          jq -n --arg text "$text" '{text: $text}' \
+            | curl -sS --fail -X POST -H 'Content-Type: application/json' --data @- "$WEBHOOK"
+
+  confirm:
+    needs: announce
+    if: needs.announce.outputs.due == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: eyewash-flush
+    # A new week's run cancels last week's run if it is still waiting for approval.
+    concurrency:
+      group: eyewash-flush
+      cancel-in-progress: true
+    permissions:
+      actions: read
+    steps:
+      - name: Record who flushed it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          who=$(gh api "repos/$REPO/actions/runs/$RUN_ID/approvals" \
+            --jq '[.[] | select(.state == "approved") | .user.login] | last // "unknown"')
+          when=$(TZ=America/Denver date '+%a %b %-d, %-I:%M %p %Z')
+          echo "Eyewash flushed: approved by @${who}, ${when}." | tee -a "$GITHUB_STEP_SUMMARY"
