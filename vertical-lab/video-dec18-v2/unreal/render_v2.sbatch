@@ -55,7 +55,7 @@ ulimit -n "$(ulimit -Hn)" 2>/dev/null || true
 module load "${FFMPEG_MODULE:-ffmpeg/7.0.1-3nxkwho}" 2>/dev/null || true
 export LPBF_UE="$UE_KEEP_ABS/UnrealEngine"
 EPIC="$W/epic_config.tar"
-[ -s "$W/epic_config_built.tar" ] && [ "$MODE" = render ] && EPIC="$W/epic_config_built.tar"
+[ -s "$W/epic_config_built.tar" ] && [ "$MODE" != build ] && EPIC="$W/epic_config_built.tar"
 tar -xf "$EPIC" -C "$LOCAL/home" && echo "user folder: $(basename "$EPIC") unpacked on the node"
 export HOME="$LOCAL/home"
 bash "$B/engine.sh" | sed -e "s#$UE_KEEP_ABS#<kept copy>#g" -e "s#$W#<work>#g"
@@ -84,6 +84,7 @@ render_tags() {  # ADAPTER TAG...: render and encode each part on one GPU, in a 
         [ -d "$LPBF_WORK/lpbf/project/DerivedDataCache" ] && cp -a "$LPBF_WORK/lpbf/project/DerivedDataCache" "$P/" || true
     fi
     for TAG in "$@"; do
+        if [ -s "$LPBF_WORK/lpbf/out/$NAME$TAG.mp4" ]; then echo "[$(stamp)] $NAME$TAG already encoded: kept"; continue; fi
         local t=$(date +%s)
         echo "[$(stamp)] render $NAME$TAG on GPU $ad"
         LPBF_PROJ="$P" UE_EXTRA_FLAGS="-graphicsadapter=$ad" bash "$B/render.sh" "$NAME" --tag "$TAG"
@@ -96,7 +97,13 @@ render_tags() {  # ADAPTER TAG...: render and encode each part on one GPU, in a 
     done
 }
 
-if [ "$MODE" = build ] || [ "$MODE" = all ]; then
+# a standby job that was preempted and requeued keeps what it finished: a build whose result says ok (and its
+# stills), and every shot already encoded, are not done again
+BUILT=0
+python3 -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get('ok') else 1)" \
+    "$LPBF_WORK/lpbf/bundles/$NAME/build_result_stills.json" 2>/dev/null && [ -s "$W/epic_config_built.tar" ] && BUILT=1
+[ "$BUILT" = 1 ] && [ "$MODE" = all ] && echo "[$(stamp)] the build is already done (an earlier attempt of this job): keeping it"
+if { [ "$MODE" = build ] || [ "$MODE" = all ]; } && [ "$BUILT" = 0 ]; then
     export LPBF_MATERIAL_KEYS=1
     export LPBF_QUEUES="$PARTS"
     ST=_stills
