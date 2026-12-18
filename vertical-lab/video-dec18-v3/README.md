@@ -10,7 +10,7 @@ lab and twin results shown are simulated.**
 |---|---|
 | 1. The atomizer is the real machine | H1b and L3 show the lab's own model of its AMAZEMET rePOWDER ([`../repowder/model.py`](../repowder/model.py)), cut away at its mid-plane, with DAL's **measured** outlet cone and stock collection cup underneath (read straight from DAL's STEP and CAD code, pinned by commit and sha256). The melt leaves the nozzle as a thin stream (not drips) and lands on the plate at 45°. Droplets leave along the plate's face normal (up and to the right, as in the lab's footage), freeze, slide down the 45° floor and fall through the cone into the cup. Parts that aren't known are listed below, not invented. |
 | 2. The wire EDM shows the catch | No physical prototype of a catch turned up anywhere in the lab's repositories (below). L6a uses **byu-vcl PR #328's comb with ejector pins**, the catch for flat bars: the wire cuts each E8 bar off the plate's face, the bar drops into its slot, a pin lifts it 65 mm, and the UR10e on the MiR250 closes on its upper grip end and draws it out. |
-| 3. The real footage plays as video | H1a is a new 9 s shot: the lab's own footage, full frame, continuous at 30 fps in real time, tagged Real and credited. It plays on its own for 8 s, then the narration comes in, then H1b brings in the comparison. It comes in two versions (see [The footage](#the-footage-h1a)): DAL's teaser excerpt of the Nov 10 run, **silent** (`fallback_v3_r4.mp4`), or a phone video of the Nov 13 run **with its own sound** (`fallback_v3_r4_sound.mp4`). |
+| 3. The real footage plays as video | H1a is a new 9 s shot: the lab's own footage, full frame, continuous at 30 fps in real time, tagged Real and credited. It plays on its own for 8 s, then the narration comes in, then H1b brings in the comparison. It comes in two versions (see [The footage](#the-footage-h1a)): DAL's teaser excerpt of the Nov 10 run, **silent** (`fallback_v3_r5.mp4`), or a phone video of the Nov 13 run **with its own sound** (`fallback_v3_r5_sound.mp4`). |
 | 4. Numbers wait for the twin | Y2, Y3 and the closing cards are v2's, but drawn from one file, [`numbers_v3.json`](numbers_v3.json), by [`numbers_draw_v3.py`](numbers_draw_v3.py). With v2's numbers they draw the same pixels as v2 (checked at 11 times). See [Numbers](#numbers-one-file). |
 
 v3 is 174.6 s (2:54.6), 4.1 s longer than v2 and under the 3:00 cap, but over the 2:45 target (v2 was 2:50.5).
@@ -119,11 +119,11 @@ DAL's excerpt of it, the middle panel of `docs/static/videos/teaser.mp4` at DAL
 (sha256 `b3d6eaf1…`), at its own 30 fps in real time, cropped to the panel (the burned-in caption below it is cut
 off). It is portrait, so it stands in the middle at full height over a blurred, darkened copy of itself.
 
-That version (`footage_v3.json`, the cuts `fallback_v3.mp4` and `fallback_v3_r2.mp4` to `_r4.mp4`) **plays silent.** DAL's
+That version (`footage_v3.json`, the cuts `fallback_v3.mp4` and `fallback_v3_r2.mp4` to `_r5.mp4`) **plays silent.** DAL's
 teaser has no sound track, and YouTube refused every download of the original in this run ("Sign in to confirm
 you're not a bot"), from the runner and from a lab Pi alike.
 
-**With its own sound** (`footage_v3_sound.json`, the cuts `fallback_v3_r2_sound.mp4` to `_r4_sound.mp4`): the lab's Nov 13, 2026 run,
+**With its own sound** (`footage_v3_sound.json`, the cuts `fallback_v3_r2_sound.mp4` to `_r5_sound.mp4`): the lab's Nov 13, 2026 run,
 one continuous handheld phone take by Gage Erickson (iPhone 14, 1080p30, portrait), attached to
 [DAL #269](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269) (sha256 `19dcdf67…`). Of the videos attached to
 the DAL atomizer threads, it is the only one found that shows the machine running, with sound. H1a plays 1.6–10.6 s
@@ -174,7 +174,7 @@ vibrating plate" scored +1.03, so H1b says "pours" and L3's close-up names the s
 ## Checks
 
 [`check_cams_v3.py`](check_cams_v3.py) runs in the scene server with `ProgramV3` loaded and writes
-[`checks_v3.json`](checks_v3.json). Results for r2 (r3 and r4 moved no camera, arm or bar, so they stand):
+[`checks_v3.json`](checks_v3.json). Results for r2 (r3 to r5 moved no camera, arm or bar, so they stand):
 
 | Check | Frames | Result |
 |---|---|---|
@@ -235,9 +235,13 @@ nowhere else. The Unreal inputs are unchanged again.
 | H1a: 8 s with no narration over the real footage | As note 3 asks. The silent version has nothing at all for those 8 s; the sound version has the machine and its note. The reviewer preferred the sound version |
 | H1a, sound version: about 3.5 of its 9 s are blurred hand-held pans | Unchanged: note 3 asks for the clip continuous and in real time. A point for the choice of version |
 | L6a: the wire stays strung through the robot's path, and at 116.0–116.3 s the held bar passes in front of it | Unchanged. It is the camera's angle, not a collision (r3's check: no closer than 137 mm) |
-| H1b: the gas side moves before gas is mentioned and is drawn small; its "$8,000–25,000 per run" against "≈ $25,000 for every composition" at 0:25 | Unchanged; all v2's. The two cost figures are worth settling with the numbers ping |
+| H1b: the gas side moves before gas is mentioned and is drawn small; its "$8,000–25,000 per run" against "≈ $25,000 for every composition" at 0:25 | r5: the gas drawing is dimmed to 35 % until "Gas atomization ...", then comes up over 0.6 s. Its size and the two cost figures, all v2's, are unchanged; the figures are worth settling with the numbers ping |
 | L3: the droplets are as wide as the stream, more marbles than fine powder | Unchanged. They are drawn far larger than real powder so that they can be seen |
 | Minor: the coil's leads are the melt's orange; the inset says "Ultrasonic" over the press; mixed colors in the sieve (L4); "E8 bars" is jargon | Unchanged; all v2's |
+
+**r5** (`fallback_v3_r5.mp4`, `fallback_v3_r5_sound.mp4`) dims H1b's gas drawing until gas is named, as in the table,
+and keeps H1b's "Plate, ~40 kHz" label clear of the gas panel: from 43.9 s the camera's move had pushed its box up to
+29 px over the divider, in every cut since r1. Only 37.9–45.9 s differ from r4.
 
 ## Unreal
 
@@ -301,10 +305,10 @@ tar -C /tmp/v3u/bundles -cf - v3 | zstd -10 -T0 > /tmp/v3u/v3_bundle_r2.tar.zst
 sbatch --export=ALL,W=$W,MODE=all,STILLS=60:250:350:450:560:660:735:790 render_v3.sbatch
 # on the runner, with v2's twelve parts (polish 3) and v3's three:
 python3 ../../video-dec18-v3/unreal/compose_final_v3.py --parts-v2 <v2 parts> --parts-v3 <v3 parts> \
-    --fallback fallback_v3_r4.mp4 --out final_v3.mp4
+    --fallback fallback_v3_r5.mp4 --out final_v3.mp4
 # or with H1a's own sound (V3_FOOTAGE is read relative to video-dec18-v3/):
 V3_FOOTAGE=footage_v3_sound.json python3 ../../video-dec18-v3/unreal/compose_final_v3.py --parts-v2 <v2 parts> \
-    --parts-v3 <v3 parts> --audio ../../video-dec18-v3/narration_v3_sound.wav --fallback fallback_v3_r4_sound.mp4 \
+    --parts-v3 <v3 parts> --audio ../../video-dec18-v3/narration_v3_sound.wav --fallback fallback_v3_r5_sound.mp4 \
     --out final_v3_sound.mp4
 ```
 

@@ -189,31 +189,35 @@ def h1b_overlay(t):
     X2 = (PX0 + W) / 2
     c.text(X2, 104, "Gas", 72, INK, "Bold", anchor="ms", a=ta)
     _tag_at(c, "Simulated", PX0 - 24, a=a)
-    # a gas atomizer (v2's drawing): the melt stream falls through a ring of gas jets and breaks into a plume
+    # a gas atomizer (v2's drawing): the melt stream falls through a ring of gas jets and breaks into a plume. Dimmed
+    # while the ultrasonic side is described, full from "Gas atomization ..." (r5: a first viewer found it pulled
+    # the eye from the plate for 7 s before gas was named)
+    g0 = cue("h1b_droplets_end", 45.62)
+    ga = a * (0.35 + 0.65 * ramp(t, g0 - 0.15, g0 + 0.45))
     top2 = 170.0
-    c.rect(X2 - 90, top2, X2 + 90, top2 + 120, fill=(70, 74, 82), outline=(160, 166, 176), width=3, r=8, a=a)
-    c.rect(X2 - 70, top2 + 30, X2 + 70, top2 + 108, fill=(255, 150, 40), r=6, a=a)
+    c.rect(X2 - 90, top2, X2 + 90, top2 + 120, fill=(70, 74, 82), outline=(160, 166, 176), width=3, r=8, a=ga)
+    c.rect(X2 - 70, top2 + 30, X2 + 70, top2 + 108, fill=(255, 150, 40), r=6, a=ga)
     noz = top2 + 220
-    c.rect(X2 - 8, top2 + 120, X2 + 8, noz, fill=(255, 170, 60), a=a)
+    c.rect(X2 - 8, top2 + 120, X2 + 8, noz, fill=(255, 170, 60), a=ga)
     for s in (-1, 1):
-        c.rect(X2 + s * 40 - 30, noz - 22, X2 + s * 40 + 30, noz + 10, fill=(130, 138, 150), r=4, a=a)
+        c.rect(X2 + s * 40 - 30, noz - 22, X2 + s * 40 + 30, noz + 10, fill=(130, 138, 150), r=4, a=ga)
         for k in range(5):
             f = ((t * 3.0 + k / 5) % 1.0)
             c.line([(X2 + s * (70 - 50 * f), noz + 10 + 40 * f), (X2 + s * (60 - 50 * f), noz + 22 + 40 * f)],
-                   (130, 190, 255), width=4, a=a * (1 - f))
+                   (130, 190, 255), width=4, a=ga * (1 - f))
     rng = np.random.default_rng(5)
     for i in range(140):
         ph = (t * 0.7 + rng.random()) % 1.0
         ang = (rng.random() - 0.5) * 0.9
         rr = 40 + ph * 380
         px_, py_ = X2 + math.sin(ang) * rr, noz + 30 + math.cos(ang) * rr
-        c.circle(px_, py_, 4.0, fill=mix((200, 206, 214), (255, 160, 60), 1 - ph), a=a * (1 - 0.7 * ph))
+        c.circle(px_, py_, 4.0, fill=mix((200, 206, 214), (255, 160, 60), 1 - ph), a=ga * (1 - 0.7 * ph))
     # "~40 kHz" on the plate while the narration names it
     k0, k1 = cue("h1b_plate", 42.4), cue("h1b_droplets_end", 45.9)
     la = fade(t, k0, k1, 0.3)
     if la > 0:
         ax, ay = project(P3.cam_h1b(t), P3.rp_point(P3.PLATE_C_MODEL))
-        leader(c, ax, ay, "Plate, ~40 kHz", la, side="right", dy=-230)
+        leader(c, ax, ay, "Plate, ~40 kHz", la, side="right", dy=-230, avoid=((PX0, 0, W, H),))   # clear of the gas side
     # the comparisons, one at a time (v2's rows), the gas side after the ultrasonic side: the batch sizes' ultrasonic
     # side 1 s before "melt" (r4: v2 showed that row for 3.6 s, v3 for 2.1 s until then), the gas side on "melt";
     # the prices' gas side a beat after theirs (0.6 s in r2, 0.3 s since r3)
