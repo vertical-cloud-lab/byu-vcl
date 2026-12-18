@@ -247,6 +247,10 @@ sbatch --export=ALL,W=$W,MODE=all,STILLS=60:250:350:450:560:660:735:790 render_v
 # on the runner, with v2's twelve parts (polish 3) and v3's three:
 python3 ../../video-dec18-v3/unreal/compose_final_v3.py --parts-v2 <v2 parts> --parts-v3 <v3 parts> \
     --fallback fallback_v3_r2.mp4 --out final_v3.mp4
+# or with H1a's own sound (V3_FOOTAGE is read relative to video-dec18-v3/):
+V3_FOOTAGE=footage_v3_sound.json python3 ../../video-dec18-v3/unreal/compose_final_v3.py --parts-v2 <v2 parts> \
+    --parts-v3 <v3 parts> --audio ../../video-dec18-v3/narration_v3_sound.wav --fallback fallback_v3_r2_sound.mp4 \
+    --out final_v3_sound.mp4
 ```
 
 ## Rebuilding
