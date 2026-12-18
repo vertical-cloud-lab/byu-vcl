@@ -15,7 +15,9 @@ small) for partial evaluation, with one 56 px callout at a time. The beats:
 
     46.5-52.5  the spine, two rows of four, draws in order
     52.5-54.5  it gives way to the network, the camera at its left end
-    54.5-66.5  a pan left to right; prices arrive as their columns enter; from 60.5 s a small model (mean and band) on
+    54.5-66.5  a pan left to right in two moves; prices arrive as their columns enter. 54.5-59.2: on to the builds
+               and tests, whose prices are in view as the narration says they "can cost a hundred times more"
+               (55.9-58.7 s). 59.2-66.5: slowly on to the end; from 60.5 s a small model (mean and band) on
                every node, and uncertainty flowing downstream along the edges
     66.5-68.9  pull back to the whole network
     68.9-75.5  partial evaluation: the $10 Scheil node lights; the $1.8k E8-bar build stays gray; a picker steps
@@ -130,12 +132,19 @@ def band_sd(nid, t):
     return sd
 
 
+# The pan's first move ends with Print and Test parts in full view (their prices at full strength), from Powder QC on
+PAN_A = (54.5, 59.2, 1816.0)
+
+
 def view(t):
     """The camera over the world: (zoom, world x at the frame's left edge, world y at the frame's top)."""
     if t < 54.5:
         return 1.0, 0.0, 0.0
     if t < 66.5:
-        return 1.0, (WORLD_W - 1920.0) * ease((t - 54.5) / 12.0), 0.0
+        t0a, t1a, xa = PAN_A
+        if t < t1a:
+            return 1.0, xa * ease((t - t0a) / (t1a - t0a)), 0.0
+        return 1.0, xa + (WORLD_W - 1920.0 - xa) * ease((t - t1a) / (66.5 - t1a)), 0.0
     zf = (1920.0 - 60.0) / WORLD_W
     u = ramp(t, 66.5, 68.9)
     z = 1.0 + (zf - 1.0) * u
