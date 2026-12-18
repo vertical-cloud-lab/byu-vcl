@@ -4,7 +4,8 @@
 
 Two panels a campaign, never one chart with two scales: the days to T1, T2 and T3 (medians over the seeds, T3 with
 its interquartile range, dashed to the horizon where a quarter or more never reach it; a hollow T3 marker where fewer
-than half the seeds reach it, plotted at the horizon), and the
+than half the seeds reach it, plotted at the horizon) and to within 5 % of the oracle's best (W5, a diamond where half
+the seeds or more reach it; how many did is written beside T3), and the
 money spent by the day T3 was reached (median over the seeds that reached it): the campaign's own spending, and that
 plus its share of the lab's capital, facility and labor. Color is the lab; each row names its planner and its rows.
 Everything is simulated.
@@ -58,7 +59,7 @@ def main(argv):
     rows = [(r, find(S, r)) for r in ROWS]
     rows = [(r, rec) for r, rec in rows if rec is not None]
     camps = (("flaime_al", "Aluminum"), ("onr_cu", "Copper"))
-    fig, axes = plt.subplots(2, 2, figsize=(14, 2.2 + 0.42 * len(rows) * 2), gridspec_kw=dict(width_ratios=(1.5, 1)))
+    fig, axes = plt.subplots(2, 2, figsize=(15, 2.2 + 0.42 * len(rows) * 2), gridspec_kw=dict(width_ratios=(1.5, 1)))
     for i, (k, title) in enumerate(camps):
         axd, axm = axes[i]
         ylabels = []
@@ -76,14 +77,20 @@ def main(argv):
                 hi = t3["q75"] if t3["q75"] is not None else horizon
                 axd.plot([t3["q25"], hi], [y, y], "-" if t3["q75"] is not None else "--", color=col, lw=2,
                          alpha=0.45, zorder=2, solid_capstyle="round")
+            w5 = C["W5"]
+            if w5["median_day"] is not None:
+                axd.plot([w5["median_day"]], [y], "D", color=col, ms=7, mec="white", mew=1.0, zorder=4)
+            near = f"; within 5 %: {w5['n_hit']}/{rec['n']}"
             if t3["median_day"] is not None:
                 axd.plot([t3["median_day"]], [y], "s", color=col, ms=8, mec="white", mew=1.0, zorder=4)
-                axd.text(t3["median_day"] + 25, y + 0.18, f"{t3['median_day']:.0f} d", color=INK, fontsize=8,
+                axd.text(t3["median_day"] + 25, y + 0.18, f"{t3['median_day']:.0f} d{near}", color=INK, fontsize=8,
                          va="bottom")
             else:
                 axd.plot([horizon], [y], "s", mfc="white", mec=col, mew=1.5, ms=8, zorder=4)
-                axd.text(horizon + 25, y + 0.18, f"T3 not reached by half ({t3['n_hit']}/{rec['n']})", color=INK2,
-                         fontsize=8, va="bottom")
+                late = horizon > 1200                  # a five-year horizon: the note ends at the marker
+                axd.text(horizon + (-25 if late else 25), y + 0.18,
+                         f"T3 not reached by half ({t3['n_hit']}/{rec['n']}){near}", color=INK2, fontsize=8,
+                         va="bottom", ha="right" if late else "left")
             if t3["direct_usd"] is not None:
                 axm.barh([y + 0.17], [t3["direct_usd"] / 1e3], height=0.3, color=col, alpha=0.55)
                 axm.barh([y - 0.17], [t3["allin_usd"] / 1e3], height=0.3, color=col)
@@ -102,9 +109,10 @@ def main(argv):
                 ax.spines[sp].set_visible(False)
             ax.tick_params(axis="y", length=0)
             ax.tick_params(axis="x", colors=INK2, labelsize=8)
-        axd.set_xlim(0, 1900)
+        axd.set_xlim(0, 2050)
         axd.set_xlabel("days from the money arriving (median over seeds)", fontsize=9, color=INK2)
-        axd.set_title(f"{title}: days to T1 (circle), T2 (triangle), T3 (square, with its middle half)", fontsize=10,
+        axd.set_title(f"{title}: days to T1 (\u25cf), T2 (\u25b2), T3 (\u25a0, bar: its middle half)\n"
+                      "and to within 5 % of the oracle's best (\u25c6, where half the seeds got there)", fontsize=10,
                       color=INK, loc="left")
         axm.set_xscale("log")
         axm.set_xlabel("$k, median over the seeds that reached T3 (log scale)", fontsize=9, color=INK2)

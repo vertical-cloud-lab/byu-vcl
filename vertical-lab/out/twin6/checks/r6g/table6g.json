@@ -111,6 +111,33 @@
        "15": 452.4,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -201,6 +228,33 @@
        "14": null,
        "15": null,
        "2": 440.082
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 47102.34,
+      "allin_usd": 80661.15279047618,
+      "lab_total_usd": 238311.70081142854,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": 418.188,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
       }
      }
     },
@@ -332,6 +386,33 @@
        "15": 450.525,
        "2": 669.4
       }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 104596.62642857141,
+      "allin_usd": 181064.43033333332,
+      "lab_total_usd": 319262.58028571424,
+      "per_seed": {
+       "0": null,
+       "3": 630.4,
+       "4": 416.525,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -422,6 +503,33 @@
        "14": null,
        "15": null,
        "2": 257.689
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 75052.16142857142,
+      "allin_usd": 110303.74190476189,
+      "lab_total_usd": 286137.3132571429,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": 390.62,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
       }
      }
     },
@@ -553,6 +661,33 @@
        "15": null,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -629,6 +764,33 @@
       "per_seed": {
        "0": null,
        "3": 622.094,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "3": null,
        "4": null,
        "5": null,
        "6": null,
@@ -774,6 +936,33 @@
        "15": null,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -861,6 +1050,33 @@
        "11": null,
        "12": null,
        "13": 519.882,
+       "14": null,
+       "15": null,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 103571.03612285714,
+      "allin_usd": 141766.53237142856,
+      "lab_total_usd": 367452.25881142856,
+      "per_seed": {
+       "0": null,
+       "3": 373.787,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
        "14": null,
        "15": null,
        "2": null
@@ -995,6 +1211,33 @@
        "15": 645.65,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 55090.42,
+      "allin_usd": 125488.0198095238,
+      "lab_total_usd": 236100.93714285715,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": 441.4,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -1085,6 +1328,33 @@
        "14": null,
        "15": null,
        "2": 414.276
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 48319.270000000004,
+      "allin_usd": 82390.08719809525,
+      "lab_total_usd": 228758.70514285716,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": 425.276,
+       "5": null,
+       "6": 703.771,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
       }
      }
     },
@@ -1216,6 +1486,33 @@
        "15": 267.4,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 55035.15,
+      "allin_usd": 87451.8760952381,
+      "lab_total_usd": 164496.5117142857,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": 189.4,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": 697.4,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -1306,6 +1603,33 @@
        "14": null,
        "15": 501.711,
        "2": 261.537
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 75411.34636,
+      "allin_usd": 108511.09138,
+      "lab_total_usd": 256512.9663,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": 381.906,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
       }
      }
     },
@@ -1437,6 +1761,33 @@
        "15": 303.332,
        "2": 271.013
       }
+     },
+     "W5": {
+      "n_hit": 9,
+      "median_day": 550.442,
+      "q25": 482.192,
+      "q75": null,
+      "direct_usd": 220358.32546285714,
+      "allin_usd": 3826514.8068914283,
+      "lab_total_usd": 6729607.8092228575,
+      "per_seed": {
+       "0": null,
+       "3": 382.193,
+       "4": 317.943,
+       "5": 341.511,
+       "6": null,
+       "7": 293.092,
+       "8": null,
+       "9": 482.192,
+       "1": 575.942,
+       "10": null,
+       "11": 522.946,
+       "12": 524.942,
+       "13": null,
+       "14": null,
+       "15": 515.119,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -1527,6 +1878,33 @@
        "14": 400.416,
        "15": 394.175,
        "2": 651.997
+      }
+     },
+     "W5": {
+      "n_hit": 14,
+      "median_day": 461.529,
+      "q25": 407.045,
+      "q75": 654.581,
+      "direct_usd": 957984.9545757143,
+      "allin_usd": 2701759.993062857,
+      "lab_total_usd": 6391454.39032,
+      "per_seed": {
+       "0": 655.071,
+       "3": 401.444,
+       "4": 351.798,
+       "5": null,
+       "6": 723.361,
+       "7": 411.057,
+       "8": 437.871,
+       "9": null,
+       "1": 407.045,
+       "10": 485.187,
+       "11": 513.253,
+       "12": 374.131,
+       "13": 418.225,
+       "14": 546.966,
+       "15": 394.175,
+       "2": 654.581
       }
      }
     },
@@ -1658,6 +2036,33 @@
        "15": 264.607,
        "2": 262.854
       }
+     },
+     "W5": {
+      "n_hit": 11,
+      "median_day": 556.874,
+      "q25": 389.942,
+      "q75": null,
+      "direct_usd": 384379.59306,
+      "allin_usd": 3847337.8745399998,
+      "lab_total_usd": 7628664.816257143,
+      "per_seed": {
+       "0": 389.942,
+       "3": 195.395,
+       "4": 367.207,
+       "5": 403.63,
+       "6": null,
+       "7": 312.113,
+       "8": null,
+       "9": null,
+       "1": 656.567,
+       "10": 586.067,
+       "11": 477.942,
+       "12": 302.734,
+       "13": 633.568,
+       "14": null,
+       "15": null,
+       "2": 527.681
+      }
      }
     },
     "alloys": {
@@ -1737,6 +2142,33 @@
        "4": 473.735,
        "5": null,
        "6": 554.102,
+       "7": 310.412,
+       "8": null,
+       "9": 628.651,
+       "1": null,
+       "10": 415.894,
+       "11": 501.255,
+       "12": 474.156,
+       "13": 576.503,
+       "14": 302.29,
+       "15": null,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 11,
+      "median_day": 576.413,
+      "q25": 474.156,
+      "q75": null,
+      "direct_usd": 2150593.4828214287,
+      "allin_usd": 3955302.720752381,
+      "lab_total_usd": 8134750.164874285,
+      "per_seed": {
+       "0": 653.46,
+       "3": 534.473,
+       "4": 473.735,
+       "5": null,
+       "6": 576.323,
        "7": 310.412,
        "8": null,
        "9": 628.651,
@@ -1879,6 +2311,33 @@
        "15": null,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -1966,6 +2425,33 @@
        "11": 652.663,
        "12": 341.718,
        "13": 414.204,
+       "14": 416.569,
+       "15": 378.996,
+       "2": 453.389
+      }
+     },
+     "W5": {
+      "n_hit": 13,
+      "median_day": 425.38599999999997,
+      "q25": 378.996,
+      "q75": 562.17,
+      "direct_usd": 455927.1905985715,
+      "allin_usd": 2215714.188955238,
+      "lab_total_usd": 6162219.701437143,
+      "per_seed": {
+       "0": 525.92,
+       "3": 302.08,
+       "4": 298.132,
+       "5": 283.658,
+       "6": null,
+       "7": 562.17,
+       "8": null,
+       "9": 414.698,
+       "1": null,
+       "10": 425.174,
+       "11": 652.663,
+       "12": 341.718,
+       "13": 425.598,
        "14": 416.569,
        "15": 378.996,
        "2": 453.389
@@ -2100,6 +2586,33 @@
        "15": null,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -2190,6 +2703,33 @@
        "14": 514.965,
        "15": 353.494,
        "2": 478.205
+      }
+     },
+     "W5": {
+      "n_hit": 13,
+      "median_day": 486.90150000000006,
+      "q25": 383.479,
+      "q75": 599.551,
+      "direct_usd": 931709.1104942857,
+      "allin_usd": 2728636.1751314285,
+      "lab_total_usd": 6877237.933022857,
+      "per_seed": {
+       "0": 549.444,
+       "3": 306.282,
+       "4": 311.914,
+       "5": 316.079,
+       "6": null,
+       "7": 447.542,
+       "8": 548.759,
+       "9": 599.551,
+       "1": 445.006,
+       "10": 383.479,
+       "11": null,
+       "12": 271.838,
+       "13": 652.447,
+       "14": null,
+       "15": 449.492,
+       "2": 524.311
       }
      }
     },
@@ -2321,6 +2861,33 @@
        "15": 316.548,
        "2": 282.673
       }
+     },
+     "W5": {
+      "n_hit": 5,
+      "median_day": null,
+      "q25": 695.525,
+      "q75": null,
+      "direct_usd": 241994.25935428572,
+      "allin_usd": 3987397.3759866664,
+      "lab_total_usd": 6554855.804862858,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": 561.692,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": 366.842,
+       "10": null,
+       "11": null,
+       "12": 626.692,
+       "13": 695.525,
+       "14": 335.73,
+       "15": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -2410,6 +2977,33 @@
        "13": 437.412,
        "14": 457.66,
        "15": 501.533,
+       "2": 576.559
+      }
+     },
+     "W5": {
+      "n_hit": 12,
+      "median_day": 598.505,
+      "q25": 457.66,
+      "q75": 712.473,
+      "direct_usd": 1429549.0371685715,
+      "allin_usd": 3256441.209420952,
+      "lab_total_usd": 7233298.159945713,
+      "per_seed": {
+       "0": 677.468,
+       "3": 390.407,
+       "4": 400.452,
+       "5": null,
+       "6": null,
+       "7": 369.691,
+       "8": 680.596,
+       "9": 712.473,
+       "1": 515.086,
+       "10": null,
+       "11": 620.451,
+       "12": 451.684,
+       "13": 486.826,
+       "14": 457.66,
+       "15": null,
        "2": 576.559
       }
      }
@@ -2542,6 +3136,33 @@
        "15": 256.078,
        "2": 273.739
       }
+     },
+     "W5": {
+      "n_hit": 11,
+      "median_day": 514.567,
+      "q25": 305.553,
+      "q75": null,
+      "direct_usd": 301008.94769428566,
+      "allin_usd": 3894205.7630361905,
+      "lab_total_usd": 7584949.043098571,
+      "per_seed": {
+       "0": null,
+       "3": 214.358,
+       "4": 586.821,
+       "5": null,
+       "6": 305.553,
+       "7": 497.662,
+       "8": 505.067,
+       "9": null,
+       "1": 254.65,
+       "10": null,
+       "11": 303.82,
+       "12": null,
+       "13": 494.817,
+       "14": 524.067,
+       "15": 652.358,
+       "2": 301.657
+      }
      }
     },
     "alloys": {
@@ -2630,6 +3251,33 @@
        "12": 401.083,
        "13": 488.0,
        "14": 488.349,
+       "15": 540.651,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 11,
+      "median_day": 594.768,
+      "q25": 494.235,
+      "q75": null,
+      "direct_usd": 2291050.583759999,
+      "allin_usd": 4123543.051519999,
+      "lab_total_usd": 8167201.627039999,
+      "per_seed": {
+       "0": null,
+       "3": 435.419,
+       "4": 494.235,
+       "5": null,
+       "6": null,
+       "7": 362.111,
+       "8": null,
+       "9": 660.783,
+       "1": 403.594,
+       "10": 645.001,
+       "11": 690.777,
+       "12": 401.083,
+       "13": 534.632,
+       "14": 544.535,
        "15": 540.651,
        "2": null
       }
@@ -2763,6 +3411,33 @@
        "5": 312.65,
        "6": 386.65
       }
+     },
+     "W5": {
+      "n_hit": 3,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 168588.08978571428,
+      "allin_usd": 285825.63847619045,
+      "lab_total_usd": 615252.2831428571,
+      "per_seed": {
+       "2": null,
+       "7": null,
+       "8": null,
+       "0": null,
+       "13": null,
+       "9": null,
+       "10": 618.65,
+       "14": null,
+       "15": null,
+       "11": 400.65,
+       "12": null,
+       "1": null,
+       "3": 570.65,
+       "4": null,
+       "5": null,
+       "6": null
+      }
      }
     },
     "alloys": {
@@ -2850,6 +3525,33 @@
        "12": null,
        "1": null,
        "3": 527.161,
+       "4": null,
+       "5": 192.529,
+       "6": null
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 111447.42478857143,
+      "allin_usd": 131165.58218952382,
+      "lab_total_usd": 307700.9964857143,
+      "per_seed": {
+       "2": null,
+       "7": null,
+       "8": null,
+       "0": null,
+       "13": null,
+       "9": null,
+       "10": null,
+       "14": null,
+       "15": null,
+       "11": null,
+       "12": null,
+       "1": null,
+       "3": null,
        "4": null,
        "5": 192.529,
        "6": null
@@ -2984,6 +3686,33 @@
        "4": 387.65,
        "5": 473.525
       }
+     },
+     "W5": {
+      "n_hit": 3,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 152783.07264285712,
+      "allin_usd": 229009.41397619044,
+      "lab_total_usd": 422249.4931428571,
+      "per_seed": {
+       "6": null,
+       "7": null,
+       "0": null,
+       "8": null,
+       "13": null,
+       "10": null,
+       "9": null,
+       "14": null,
+       "11": 275.4,
+       "15": null,
+       "2": null,
+       "12": null,
+       "1": null,
+       "3": 381.65,
+       "4": 485.525,
+       "5": null
+      }
      }
     },
     "alloys": {
@@ -3059,6 +3788,33 @@
       "lab_total_usd": 419650.38456857146,
       "per_seed": {
        "6": 487.995,
+       "7": null,
+       "0": null,
+       "8": null,
+       "13": null,
+       "10": null,
+       "9": 385.401,
+       "14": null,
+       "11": null,
+       "15": null,
+       "2": null,
+       "12": null,
+       "1": null,
+       "3": null,
+       "4": null,
+       "5": null
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 157830.66999999998,
+      "allin_usd": 195651.1451633333,
+      "lab_total_usd": 419650.38456857146,
+      "per_seed": {
+       "6": null,
        "7": null,
        "0": null,
        "8": null,
@@ -3205,6 +3961,33 @@
        "12": null,
        "13": 387.498
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "14": null,
+       "15": null,
+       "1": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "2": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "0": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null
+      }
      }
     },
     "alloys": {
@@ -3292,6 +4075,33 @@
        "5": null,
        "0": null,
        "10": 345.739,
+       "11": null,
+       "12": null,
+       "13": null
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 226200.92846999998,
+      "allin_usd": 272930.12700047623,
+      "lab_total_usd": 544282.7786714286,
+      "per_seed": {
+       "14": null,
+       "15": null,
+       "1": null,
+       "6": null,
+       "7": null,
+       "8": 448.921,
+       "9": null,
+       "2": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "0": null,
+       "10": null,
        "11": null,
        "12": null,
        "13": null
@@ -3426,6 +4236,33 @@
        "8": 444.4,
        "9": null
       }
+     },
+     "W5": {
+      "n_hit": 4,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 210875.8457142857,
+      "allin_usd": 323470.7813333333,
+      "lab_total_usd": 732272.26976,
+      "per_seed": {
+       "2": 554.692,
+       "0": null,
+       "10": 675.65,
+       "11": null,
+       "12": 417.525,
+       "13": null,
+       "14": null,
+       "15": null,
+       "3": null,
+       "1": null,
+       "4": null,
+       "5": 525.4,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null
+      }
      }
     },
     "alloys": {
@@ -3492,6 +4329,33 @@
       }
      },
      "T3": {
+      "n_hit": 4,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 147207.57506285715,
+      "allin_usd": 185517.55455714287,
+      "lab_total_usd": 404041.3022214286,
+      "per_seed": {
+       "2": null,
+       "0": 374.407,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "3": 276.891,
+       "1": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": 508.764,
+       "9": 292.451
+      }
+     },
+     "W5": {
       "n_hit": 4,
       "median_day": null,
       "q25": null,
@@ -3647,6 +4511,33 @@
        "1": 255.421,
        "2": 346.525
       }
+     },
+     "W5": {
+      "n_hit": 5,
+      "median_day": null,
+      "q25": 641.4,
+      "q75": null,
+      "direct_usd": 152279.55071428572,
+      "allin_usd": 224005.85466666665,
+      "lab_total_usd": 527970.284,
+      "per_seed": {
+       "0": null,
+       "3": 641.4,
+       "4": 165.4,
+       "5": null,
+       "6": 407.4,
+       "7": null,
+       "8": null,
+       "9": null,
+       "10": null,
+       "11": 302.425,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": 444.4,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -3734,6 +4625,33 @@
        "12": null,
        "13": null,
        "14": 252.631,
+       "15": null,
+       "1": null,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
        "15": null,
        "1": null,
        "2": null
@@ -3868,6 +4786,33 @@
        "12": 360.4,
        "13": 183.557
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 182434.22,
+      "allin_usd": 250428.22847619044,
+      "lab_total_usd": 447736.55471428565,
+      "per_seed": {
+       "14": null,
+       "15": null,
+       "1": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "2": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "0": null,
+       "10": null,
+       "11": 322.65,
+       "12": null,
+       "13": null
+      }
      }
     },
     "alloys": {
@@ -3957,6 +4902,33 @@
        "10": 516.448,
        "11": 457.994,
        "12": 248.405,
+       "13": null
+      }
+     },
+     "W5": {
+      "n_hit": 4,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 163618.0794,
+      "allin_usd": 235698.29519047614,
+      "lab_total_usd": 609587.6335657142,
+      "per_seed": {
+       "14": 274.249,
+       "15": null,
+       "1": null,
+       "6": 688.626,
+       "7": null,
+       "8": null,
+       "9": null,
+       "2": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "0": null,
+       "10": 516.448,
+       "11": 457.994,
+       "12": null,
        "13": null
       }
      }
@@ -4089,6 +5061,33 @@
        "9": 533.65,
        "1": 158.4
       }
+     },
+     "W5": {
+      "n_hit": 7,
+      "median_day": null,
+      "q25": 360.65,
+      "q75": null,
+      "direct_usd": 126727.73237142856,
+      "allin_usd": 174807.8502885714,
+      "lab_total_usd": 325859.1913285714,
+      "per_seed": {
+       "2": null,
+       "0": null,
+       "3": 179.4,
+       "10": 623.617,
+       "11": null,
+       "4": 227.41,
+       "12": 340.467,
+       "5": null,
+       "6": null,
+       "13": 360.65,
+       "7": null,
+       "14": null,
+       "15": 409.4,
+       "8": null,
+       "9": null,
+       "1": 158.4
+      }
      }
     },
     "alloys": {
@@ -4172,6 +5171,33 @@
        "12": null,
        "5": 530.759,
        "6": 347.882,
+       "13": null,
+       "7": null,
+       "14": null,
+       "15": null,
+       "8": null,
+       "9": null,
+       "1": null
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 131890.37949714286,
+      "allin_usd": 175162.20310809524,
+      "lab_total_usd": 467525.13480714284,
+      "per_seed": {
+       "2": null,
+       "0": null,
+       "3": null,
+       "10": null,
+       "11": null,
+       "4": 427.823,
+       "12": null,
+       "5": null,
+       "6": null,
        "13": null,
        "7": null,
        "14": null,
@@ -4310,6 +5336,33 @@
        "15": 274.525,
        "2": 284.525
       }
+     },
+     "W5": {
+      "n_hit": 10,
+      "median_day": 1591.1035000000002,
+      "q25": 870.442,
+      "q75": null,
+      "direct_usd": 274285.1649285714,
+      "allin_usd": 442837.36144761904,
+      "lab_total_usd": 979180.8575971429,
+      "per_seed": {
+       "0": null,
+       "3": 1152.421,
+       "4": 1393.4,
+       "5": 1751.65,
+       "6": 1808.4,
+       "7": 870.442,
+       "8": null,
+       "9": null,
+       "1": 1430.557,
+       "10": 633.4,
+       "11": 773.65,
+       "12": null,
+       "13": 350.4,
+       "14": null,
+       "15": null,
+       "2": 752.4
+      }
      }
     },
     "alloys": {
@@ -4404,6 +5457,33 @@
        "14": null,
        "15": null,
        "2": 854.919
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 205034.74000000002,
+      "allin_usd": 269100.4532876191,
+      "lab_total_usd": 686372.6795842857,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": 597.801,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
       }
      }
     },
@@ -4533,6 +5613,29 @@
        "1": 316.442,
        "5": 148.69
       }
+     },
+     "W5": {
+      "n_hit": 10,
+      "median_day": 1411.9785000000002,
+      "q25": 870.442,
+      "q75": 1808.4,
+      "direct_usd": 302622.10276285716,
+      "allin_usd": 542004.9689628572,
+      "lab_total_usd": 1203338.6067700002,
+      "per_seed": {
+       "6": 1808.4,
+       "7": 870.442,
+       "8": null,
+       "9": null,
+       "0": 2515.4,
+       "2": 752.4,
+       "3": 1152.421,
+       "10": 633.4,
+       "4": 1393.4,
+       "11": 773.65,
+       "1": 1430.557,
+       "5": 1751.65
+      }
      }
     },
     "alloys": {
@@ -4613,6 +5716,29 @@
        "10": null,
        "4": 1403.572,
        "11": 1880.801,
+       "1": null,
+       "5": null
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 205034.74000000002,
+      "allin_usd": 269100.4532876191,
+      "lab_total_usd": 686372.6795842857,
+      "per_seed": {
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": 597.801,
+       "0": null,
+       "2": null,
+       "3": null,
+       "10": null,
+       "4": null,
+       "11": 2098.772,
        "1": null,
        "5": null
       }
@@ -4760,6 +5886,33 @@
        "1": 228.4,
        "2": 287.4
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 102012.00228571429,
+      "allin_usd": 164199.2302857143,
+      "lab_total_usd": 304712.3331428571,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": 325.4,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -4826,6 +5979,33 @@
       }
      },
      "T3": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null
+      }
+     },
+     "W5": {
       "n_hit": 0,
       "median_day": null,
       "q25": null,
@@ -4981,6 +6161,33 @@
        "4": 283.675,
        "11": 231.525
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 274467.7887,
+      "allin_usd": 378095.7113190476,
+      "lab_total_usd": 713106.6326285714,
+      "per_seed": {
+       "6": 448.685,
+       "12": null,
+       "5": null,
+       "13": null,
+       "8": null,
+       "14": null,
+       "9": null,
+       "15": null,
+       "1": null,
+       "7": null,
+       "0": null,
+       "2": null,
+       "10": null,
+       "3": null,
+       "4": null,
+       "11": null
+      }
      }
     },
     "alloys": {
@@ -5065,6 +6272,33 @@
        "15": null,
        "1": null,
        "7": 203.502,
+       "0": null,
+       "2": null,
+       "10": null,
+       "3": 382.612,
+       "4": null,
+       "11": null
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 135559.97999999998,
+      "allin_usd": 149569.20205,
+      "lab_total_usd": 323180.44872,
+      "per_seed": {
+       "6": null,
+       "12": null,
+       "5": 128.177,
+       "13": null,
+       "8": null,
+       "14": null,
+       "9": null,
+       "15": null,
+       "1": null,
+       "7": null,
        "0": null,
        "2": null,
        "10": null,
@@ -5202,6 +6436,33 @@
        "10": 268.4,
        "3": null
       }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 157047.9732142857,
+      "allin_usd": 206006.78769047617,
+      "lab_total_usd": 385931.1249285714,
+      "per_seed": {
+       "11": null,
+       "4": null,
+       "12": null,
+       "5": null,
+       "13": null,
+       "8": null,
+       "14": null,
+       "9": null,
+       "15": null,
+       "6": 345.65,
+       "1": null,
+       "7": null,
+       "0": null,
+       "2": 210.65,
+       "10": null,
+       "3": null
+      }
      }
     },
     "alloys": {
@@ -5288,6 +6549,33 @@
        "6": null,
        "1": null,
        "7": 245.012,
+       "0": null,
+       "2": null,
+       "10": null,
+       "3": 501.47
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 124209.40221142856,
+      "allin_usd": 140511.11448,
+      "lab_total_usd": 321853.02395999996,
+      "per_seed": {
+       "11": null,
+       "4": null,
+       "12": null,
+       "5": 150.188,
+       "13": null,
+       "8": null,
+       "14": null,
+       "9": null,
+       "15": null,
+       "6": null,
+       "1": null,
+       "7": null,
        "0": null,
        "2": null,
        "10": null,
@@ -5423,6 +6711,33 @@
        "1": null,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 149692.054,
+      "allin_usd": 190728.33933333334,
+      "lab_total_usd": 327954.37399999995,
+      "per_seed": {
+       "3": 176.4,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "0": null,
+       "13": null,
+       "10": null,
+       "14": null,
+       "11": null,
+       "15": null,
+       "12": null,
+       "1": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -5509,6 +6824,33 @@
        "10": 497.661,
        "14": null,
        "11": 460.779,
+       "15": null,
+       "12": null,
+       "1": null,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 183814.87958285713,
+      "allin_usd": 239602.04140047618,
+      "lab_total_usd": 756387.2859171429,
+      "per_seed": {
+       "3": null,
+       "4": null,
+       "5": 489.127,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "0": null,
+       "13": null,
+       "10": 605.45,
+       "14": null,
+       "11": null,
        "15": null,
        "12": null,
        "1": null,
@@ -5644,6 +6986,33 @@
        "12": 45.4,
        "5": 196.442
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 158199.2257142857,
+      "allin_usd": 206525.7899047619,
+      "lab_total_usd": 388825.5802857143,
+      "per_seed": {
+       "13": null,
+       "6": 212.4,
+       "14": null,
+       "7": null,
+       "15": null,
+       "8": null,
+       "1": null,
+       "9": null,
+       "0": null,
+       "2": null,
+       "10": null,
+       "3": null,
+       "11": null,
+       "4": null,
+       "12": null,
+       "5": null
+      }
      }
     },
     "alloys": {
@@ -5729,6 +7098,33 @@
        "0": null,
        "2": null,
        "10": 678.266,
+       "3": null,
+       "11": null,
+       "4": null,
+       "12": 624.967,
+       "5": null
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 126976.49616285715,
+      "allin_usd": 154669.16281047618,
+      "lab_total_usd": 410807.87231571425,
+      "per_seed": {
+       "13": null,
+       "6": null,
+       "14": 243.293,
+       "7": null,
+       "15": null,
+       "8": null,
+       "1": null,
+       "9": null,
+       "0": null,
+       "2": null,
+       "10": null,
        "3": null,
        "11": null,
        "4": null,
@@ -5865,6 +7261,33 @@
        "1": 261.442,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -5945,6 +7368,33 @@
        "5": 583.716,
        "6": null,
        "7": 334.24,
+       "8": null,
+       "9": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 3,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 165334.36000000002,
+      "allin_usd": 221835.08884,
+      "lab_total_usd": 756404.963762857,
+      "per_seed": {
+       "0": null,
+       "3": 480.131,
+       "4": 139.079,
+       "5": 583.716,
+       "6": null,
+       "7": null,
        "8": null,
        "9": null,
        "10": null,
@@ -6086,6 +7536,33 @@
        "5": 193.4,
        "0": null
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 413585.7396,
+      "allin_usd": 576604.6333619046,
+      "lab_total_usd": 975565.6060857143,
+      "per_seed": {
+       "2": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "3": 693.535,
+       "1": null,
+       "4": null,
+       "5": null,
+       "0": null
+      }
      }
     },
     "alloys": {
@@ -6172,6 +7649,33 @@
        "14": 212.102,
        "15": null,
        "3": 486.063,
+       "1": null,
+       "4": null,
+       "5": null,
+       "0": null
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 110119.07,
+      "allin_usd": 134165.20564857143,
+      "lab_total_usd": 353612.51398,
+      "per_seed": {
+       "2": null,
+       "10": null,
+       "11": null,
+       "12": 540.488,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "13": null,
+       "14": 212.102,
+       "15": null,
+       "3": null,
        "1": null,
        "4": null,
        "5": null,
@@ -6307,6 +7811,33 @@
        "15": 63.65,
        "1": 253.4
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 116785.00307428573,
+      "allin_usd": 152669.42107809527,
+      "lab_total_usd": 285498.3702742857,
+      "per_seed": {
+       "0": null,
+       "2": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": 161.442,
+       "7": null,
+       "8": null,
+       "10": null,
+       "9": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null
+      }
      }
     },
     "alloys": {
@@ -6395,6 +7926,33 @@
        "12": null,
        "13": null,
        "14": 536.801,
+       "15": null,
+       "1": null
+      }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "2": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "10": null,
+       "9": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
        "15": null,
        "1": null
       }
@@ -6528,6 +8086,33 @@
        "15": 60.4,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 974427.058,
+      "allin_usd": 1376997.3298333331,
+      "lab_total_usd": 2362376.1885,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": 1715.525,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": 1737.65,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -6621,6 +8206,33 @@
        "13": null,
        "14": 1219.332,
        "15": 647.793,
+       "2": 1634.651
+      }
+     },
+     "W5": {
+      "n_hit": 7,
+      "median_day": null,
+      "q25": 1219.332,
+      "q75": null,
+      "direct_usd": 264349.6315314286,
+      "allin_usd": 378428.89202666667,
+      "lab_total_usd": 1419797.0199771428,
+      "per_seed": {
+       "0": null,
+       "3": 353.179,
+       "4": 1526.747,
+       "5": 148.311,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": 833.48,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": 1219.332,
+       "15": 996.528,
        "2": 1634.651
       }
      }
@@ -6751,6 +8363,29 @@
        "4": 284.4,
        "5": 207.483
       }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 974427.058,
+      "allin_usd": 1376997.3298333331,
+      "lab_total_usd": 2362376.1885,
+      "per_seed": {
+       "0": null,
+       "6": 1715.525,
+       "10": null,
+       "7": null,
+       "11": null,
+       "8": null,
+       "1": null,
+       "9": null,
+       "2": 2289.421,
+       "3": null,
+       "4": null,
+       "5": null
+      }
      }
     },
     "alloys": {
@@ -6825,6 +8460,29 @@
        "6": null,
        "10": null,
        "7": 151.203,
+       "11": null,
+       "8": null,
+       "1": null,
+       "9": 833.48,
+       "2": 1634.651,
+       "3": 353.179,
+       "4": 1526.747,
+       "5": 148.311
+      }
+     },
+     "W5": {
+      "n_hit": 6,
+      "median_day": null,
+      "q25": 1526.747,
+      "q75": null,
+      "direct_usd": 253637.98742857142,
+      "allin_usd": 352690.01752380957,
+      "lab_total_usd": 1192426.3829714288,
+      "per_seed": {
+       "0": 3031.67,
+       "6": null,
+       "10": null,
+       "7": null,
        "11": null,
        "8": null,
        "1": null,
@@ -6978,6 +8636,33 @@
        "1": 486.4,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 151063.42925,
+      "allin_usd": 215994.51841666666,
+      "lab_total_usd": 398327.2882499999,
+      "per_seed": {
+       "0": null,
+       "3": 287.525,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -7058,6 +8743,33 @@
        "5": 167.567,
        "6": null,
        "7": 367.204,
+       "8": null,
+       "9": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 134491.29332,
+      "allin_usd": 155164.05885095234,
+      "lab_total_usd": 304164.93761714286,
+      "per_seed": {
+       "0": null,
+       "3": 379.751,
+       "4": null,
+       "5": 167.567,
+       "6": null,
+       "7": null,
        "8": null,
        "9": null,
        "10": null,
@@ -7199,6 +8911,33 @@
        "9": null,
        "15": null
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "2": null,
+       "6": null,
+       "0": null,
+       "12": null,
+       "7": null,
+       "3": null,
+       "13": null,
+       "1": null,
+       "4": null,
+       "10": null,
+       "8": null,
+       "14": null,
+       "5": null,
+       "11": null,
+       "9": null,
+       "15": null
+      }
      }
     },
     "alloys": {
@@ -7279,6 +9018,33 @@
       "per_seed": {
        "2": null,
        "6": 352.85,
+       "0": null,
+       "12": null,
+       "7": null,
+       "3": null,
+       "13": null,
+       "1": null,
+       "4": null,
+       "10": null,
+       "8": null,
+       "14": null,
+       "5": null,
+       "11": null,
+       "9": null,
+       "15": null
+      }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "2": null,
+       "6": null,
        "0": null,
        "12": null,
        "7": null,
@@ -7438,6 +9204,33 @@
        "13": 396.4,
        "8": 296.525
       }
+     },
+     "W5": {
+      "n_hit": 4,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 176184.79407142857,
+      "allin_usd": 260732.65097619046,
+      "lab_total_usd": 444028.7294285714,
+      "per_seed": {
+       "0": null,
+       "4": 660.65,
+       "9": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null,
+       "3": null,
+       "10": 190.4,
+       "5": null,
+       "6": null,
+       "11": 247.666,
+       "7": null,
+       "12": 429.65,
+       "13": null,
+       "8": null
+      }
      }
     },
     "alloys": {
@@ -7528,6 +9321,33 @@
        "12": null,
        "13": null,
        "8": 691.121
+      }
+     },
+     "W5": {
+      "n_hit": 4,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 173536.69166285716,
+      "allin_usd": 236185.3041290476,
+      "lab_total_usd": 586801.6731642857,
+      "per_seed": {
+       "0": 628.653,
+       "4": null,
+       "9": null,
+       "14": null,
+       "15": 534.115,
+       "1": null,
+       "2": null,
+       "3": 463.609,
+       "10": null,
+       "5": 192.947,
+       "6": null,
+       "11": null,
+       "7": null,
+       "12": null,
+       "13": null,
+       "8": null
       }
      }
     },
@@ -7659,6 +9479,33 @@
        "12": 548.65,
        "7": 331.4
       }
+     },
+     "W5": {
+      "n_hit": 4,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 210008.996,
+      "allin_usd": 354920.8979047619,
+      "lab_total_usd": 718386.3865714286,
+      "per_seed": {
+       "13": null,
+       "8": null,
+       "9": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null,
+       "0": null,
+       "4": 473.4,
+       "3": 368.65,
+       "10": 723.4,
+       "5": 679.65,
+       "11": null,
+       "6": null,
+       "12": null,
+       "7": null
+      }
      }
     },
     "alloys": {
@@ -7725,6 +9572,33 @@
       }
      },
      "T3": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "13": null,
+       "8": null,
+       "9": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null,
+       "0": null,
+       "4": null,
+       "3": null,
+       "10": null,
+       "5": null,
+       "11": null,
+       "6": null,
+       "12": null,
+       "7": null
+      }
+     },
+     "W5": {
       "n_hit": 0,
       "median_day": null,
       "q25": null,
@@ -7880,6 +9754,33 @@
        "15": 259.4,
        "1": null
       }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 185579.95442857142,
+      "allin_usd": 273838.3473809524,
+      "lab_total_usd": 507719.98385714286,
+      "per_seed": {
+       "0": null,
+       "6": null,
+       "2": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "10": null,
+       "7": null,
+       "11": 676.4,
+       "8": null,
+       "12": null,
+       "9": null,
+       "13": null,
+       "14": 408.65,
+       "15": null,
+       "1": null
+      }
      }
     },
     "alloys": {
@@ -7968,6 +9869,33 @@
        "9": null,
        "13": null,
        "14": 295.513,
+       "15": null,
+       "1": null
+      }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "6": null,
+       "2": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "10": null,
+       "7": null,
+       "11": null,
+       "8": null,
+       "12": null,
+       "9": null,
+       "13": null,
+       "14": null,
        "15": null,
        "1": null
       }
@@ -8101,6 +10029,33 @@
        "5": 294.4,
        "6": 288.41
       }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 183415.64657142857,
+      "allin_usd": 261575.42409523806,
+      "lab_total_usd": 507961.29914285714,
+      "per_seed": {
+       "13": null,
+       "7": 360.4,
+       "8": null,
+       "9": null,
+       "0": null,
+       "10": null,
+       "11": 521.483,
+       "14": null,
+       "12": null,
+       "15": null,
+       "1": null,
+       "2": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": null
+      }
      }
     },
     "alloys": {
@@ -8167,6 +10122,33 @@
       }
      },
      "T3": {
+      "n_hit": 5,
+      "median_day": null,
+      "q25": 665.058,
+      "q75": null,
+      "direct_usd": 147223.15,
+      "allin_usd": 200191.20605714282,
+      "lab_total_usd": 599978.106407143,
+      "per_seed": {
+       "13": 615.052,
+       "7": null,
+       "8": null,
+       "9": null,
+       "0": 377.617,
+       "10": null,
+       "11": null,
+       "14": null,
+       "12": 665.058,
+       "15": null,
+       "1": null,
+       "2": null,
+       "3": 222.061,
+       "4": 500.245,
+       "5": null,
+       "6": null
+      }
+     },
+     "W5": {
       "n_hit": 5,
       "median_day": null,
       "q25": 665.058,
@@ -8322,6 +10304,33 @@
        "1": 575.4,
        "2": 274.4
       }
+     },
+     "W5": {
+      "n_hit": 6,
+      "median_day": null,
+      "q25": 613.4,
+      "q75": null,
+      "direct_usd": 211629.47130285716,
+      "allin_usd": 338147.51443809527,
+      "lab_total_usd": 712422.65248,
+      "per_seed": {
+       "0": null,
+       "3": 406.4,
+       "4": 589.442,
+       "5": 613.4,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "10": 641.571,
+       "11": 612.431,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": 611.65
+      }
      }
     },
     "alloys": {
@@ -8409,6 +10418,33 @@
        "12": null,
        "13": null,
        "14": 264.911,
+       "15": null,
+       "1": null,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 119063.13,
+      "allin_usd": 165335.29342904763,
+      "lab_total_usd": 521950.33309142856,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": 438.141,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
        "15": null,
        "1": null,
        "2": null
@@ -8543,6 +10579,33 @@
        "0": null,
        "2": 588.65
       }
+     },
+     "W5": {
+      "n_hit": 5,
+      "median_day": null,
+      "q25": 669.525,
+      "q75": null,
+      "direct_usd": 196224.19810714285,
+      "allin_usd": 284756.82143761904,
+      "lab_total_usd": 529603.7306257143,
+      "per_seed": {
+       "10": null,
+       "3": 344.442,
+       "11": 287.525,
+       "4": 414.567,
+       "12": null,
+       "5": null,
+       "13": 661.567,
+       "14": null,
+       "15": null,
+       "1": null,
+       "6": null,
+       "7": 669.525,
+       "8": null,
+       "9": null,
+       "0": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -8631,6 +10694,33 @@
        "7": null,
        "8": null,
        "9": 366.834,
+       "0": null,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 280406.7119314286,
+      "allin_usd": 308744.6362704762,
+      "lab_total_usd": 525900.4808571428,
+      "per_seed": {
+       "10": null,
+       "3": null,
+       "11": null,
+       "4": null,
+       "12": null,
+       "5": null,
+       "13": null,
+       "14": 272.112,
+       "15": null,
+       "1": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
        "0": null,
        "2": null
       }
@@ -8764,6 +10854,33 @@
        "1": 158.4,
        "2": 690.4
       }
+     },
+     "W5": {
+      "n_hit": 4,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 176189.20881714285,
+      "allin_usd": 285705.22947333334,
+      "lab_total_usd": 538116.4998014286,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": 539.421,
+       "5": null,
+       "6": null,
+       "7": 648.4,
+       "8": null,
+       "9": null,
+       "10": 303.65,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": 158.4,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -8853,6 +10970,33 @@
        "14": null,
        "15": 392.568,
        "1": 542.845,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 142376.4,
+      "allin_usd": 195277.99423999997,
+      "lab_total_usd": 428676.4860742857,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": 478.593,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": 541.572,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
        "2": null
       }
      }
@@ -8985,6 +11129,33 @@
        "15": 164.525,
        "2": 429.442
       }
+     },
+     "W5": {
+      "n_hit": 7,
+      "median_day": null,
+      "q25": 938.421,
+      "q75": null,
+      "direct_usd": 222018.0832857143,
+      "allin_usd": 348409.5451904762,
+      "lab_total_usd": 677513.486,
+      "per_seed": {
+       "0": 1600.4,
+       "3": 589.4,
+       "4": null,
+       "5": 612.65,
+       "6": 938.421,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": 245.525,
+       "11": 487.4,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": 1380.41,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -9075,6 +11246,33 @@
        "10": null,
        "11": null,
        "12": 737.345,
+       "13": 492.983,
+       "14": null,
+       "15": null,
+       "2": 415.01
+      }
+     },
+     "W5": {
+      "n_hit": 3,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 167454.49191428573,
+      "allin_usd": 210008.00000952382,
+      "lab_total_usd": 579279.9049585714,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": 648.496,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": null,
+       "11": null,
+       "12": null,
        "13": 492.983,
        "14": null,
        "15": null,
@@ -9208,6 +11406,29 @@
        "4": 344.65,
        "5": 204.4
       }
+     },
+     "W5": {
+      "n_hit": 10,
+      "median_day": 1808.9105,
+      "q25": 612.65,
+      "q75": 3083.4,
+      "direct_usd": 323815.71908,
+      "allin_usd": 526131.4302485714,
+      "lab_total_usd": 1145810.7008114285,
+      "per_seed": {
+       "6": 938.421,
+       "0": 1600.4,
+       "7": 3423.675,
+       "10": 245.525,
+       "8": null,
+       "11": 487.4,
+       "9": null,
+       "1": 3083.4,
+       "2": 2017.421,
+       "3": 589.4,
+       "4": 2195.4,
+       "5": 612.65
+      }
      }
     },
     "alloys": {
@@ -9280,6 +11501,29 @@
       "per_seed": {
        "6": null,
        "0": 648.825,
+       "7": null,
+       "10": null,
+       "8": null,
+       "11": null,
+       "9": null,
+       "1": null,
+       "2": 415.01,
+       "3": null,
+       "4": 2285.22,
+       "5": 648.496
+      }
+     },
+     "W5": {
+      "n_hit": 4,
+      "median_day": null,
+      "q25": 2464.133,
+      "q75": null,
+      "direct_usd": 484786.56117,
+      "allin_usd": 742730.6674666667,
+      "lab_total_usd": 2402697.2974,
+      "per_seed": {
+       "6": null,
+       "0": 2464.133,
        "7": null,
        "10": null,
        "8": null,
@@ -9435,6 +11679,33 @@
        "5": 211.421,
        "6": 273.4
       }
+     },
+     "W5": {
+      "n_hit": 3,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 159656.62160714282,
+      "allin_usd": 270342.22245380946,
+      "lab_total_usd": 598771.118,
+      "per_seed": {
+       "13": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "0": null,
+       "10": null,
+       "11": null,
+       "14": null,
+       "12": 556.531,
+       "15": null,
+       "1": null,
+       "2": null,
+       "3": 424.425,
+       "4": 631.4,
+       "5": null,
+       "6": null
+      }
      }
     },
     "alloys": {
@@ -9522,6 +11793,33 @@
        "1": null,
        "2": null,
        "3": 506.781,
+       "4": 564.012,
+       "5": 723.293,
+       "6": null
+      }
+     },
+     "W5": {
+      "n_hit": 3,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 141336.58,
+      "allin_usd": 210633.92458952378,
+      "lab_total_usd": 639352.3195871428,
+      "per_seed": {
+       "13": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "0": null,
+       "10": null,
+       "11": null,
+       "14": null,
+       "12": null,
+       "15": null,
+       "1": null,
+       "2": null,
+       "3": 678.283,
        "4": 564.012,
        "5": 723.293,
        "6": null
@@ -9656,6 +11954,33 @@
        "0": null,
        "6": 147.65
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 800654.1425000001,
+      "allin_usd": 969455.0538809524,
+      "lab_total_usd": 2289956.3595714285,
+      "per_seed": {
+       "10": null,
+       "7": null,
+       "11": null,
+       "8": null,
+       "12": null,
+       "9": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "0": null,
+       "6": 707.65
+      }
      }
     },
     "alloys": {
@@ -9732,6 +12057,33 @@
       "per_seed": {
        "10": null,
        "7": 152.165,
+       "11": null,
+       "8": null,
+       "12": null,
+       "9": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null,
+       "3": 309.538,
+       "4": null,
+       "5": 142.128,
+       "0": null,
+       "6": null
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 992279.17184,
+      "allin_usd": 1008372.8670933333,
+      "lab_total_usd": 1541026.9011199998,
+      "per_seed": {
+       "10": null,
+       "7": null,
        "11": null,
        "8": null,
        "12": null,
@@ -9877,6 +12229,33 @@
        "1": 189.363,
        "6": 282.942
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "10": null,
+       "14": null,
+       "4": null,
+       "9": null,
+       "2": null,
+       "7": null,
+       "0": null,
+       "13": null,
+       "3": null,
+       "8": null,
+       "11": null,
+       "15": null,
+       "5": null,
+       "12": null,
+       "1": null,
+       "6": null
+      }
      }
     },
     "alloys": {
@@ -9966,6 +12345,33 @@
        "5": 134.505,
        "12": 274.088,
        "1": 371.776,
+       "6": 534.652
+      }
+     },
+     "W5": {
+      "n_hit": 14,
+      "median_day": 367.8485,
+      "q25": 299.289,
+      "q75": 602.842,
+      "direct_usd": 1415854.7945628571,
+      "allin_usd": 2877196.122268572,
+      "lab_total_usd": 6643623.112760001,
+      "per_seed": {
+       "10": null,
+       "14": 275.057,
+       "4": 326.524,
+       "9": 318.826,
+       "2": 470.255,
+       "7": 303.001,
+       "0": 409.173,
+       "13": null,
+       "3": 267.697,
+       "8": 602.842,
+       "11": 659.907,
+       "15": 299.289,
+       "5": 134.505,
+       "12": 274.088,
+       "1": 606.222,
        "6": 534.652
       }
      }
@@ -10098,6 +12504,33 @@
        "15": 60.692,
        "5": null
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 812096.30327,
+      "allin_usd": 4171461.011714762,
+      "lab_total_usd": 7679909.582508572,
+      "per_seed": {
+       "12": null,
+       "1": null,
+       "6": 677.067,
+       "7": null,
+       "2": null,
+       "0": null,
+       "13": null,
+       "3": null,
+       "8": null,
+       "10": null,
+       "14": null,
+       "4": null,
+       "9": null,
+       "11": null,
+       "15": null,
+       "5": null
+      }
      }
     },
     "alloys": {
@@ -10187,6 +12620,33 @@
        "9": 316.214,
        "11": 395.263,
        "15": 284.727,
+       "5": 134.505
+      }
+     },
+     "W5": {
+      "n_hit": 10,
+      "median_day": 471.29999999999995,
+      "q25": 316.214,
+      "q75": null,
+      "direct_usd": 1100786.5854428571,
+      "allin_usd": 2558122.961510476,
+      "lab_total_usd": 6119675.955521428,
+      "per_seed": {
+       "12": 547.337,
+       "1": null,
+       "6": null,
+       "7": 659.662,
+       "2": null,
+       "0": 372.693,
+       "13": null,
+       "3": 263.622,
+       "8": null,
+       "10": null,
+       "14": 285.29,
+       "4": 338.899,
+       "9": 316.214,
+       "11": 395.263,
+       "15": 288.367,
        "5": 134.505
       }
      }
@@ -10319,6 +12779,33 @@
        "15": 60.692,
        "5": 173.469
       }
+     },
+     "W5": {
+      "n_hit": 4,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 985399.4465071429,
+      "allin_usd": 4077791.543862857,
+      "lab_total_usd": 6972388.711107142,
+      "per_seed": {
+       "12": null,
+       "1": null,
+       "6": 379.775,
+       "7": null,
+       "2": 303.067,
+       "0": null,
+       "13": null,
+       "3": 635.608,
+       "8": 307.067,
+       "10": null,
+       "14": null,
+       "9": null,
+       "4": null,
+       "11": null,
+       "15": null,
+       "5": null
+      }
      }
     },
     "alloys": {
@@ -10408,6 +12895,33 @@
        "4": 351.302,
        "11": 469.765,
        "15": 283.808,
+       "5": 130.261
+      }
+     },
+     "W5": {
+      "n_hit": 16,
+      "median_day": 437.81,
+      "q25": 331.232,
+      "q75": 577.442,
+      "direct_usd": 2712774.00644,
+      "allin_usd": 4179817.3653466664,
+      "lab_total_usd": 8249652.319504286,
+      "per_seed": {
+       "12": 302.768,
+       "1": 577.442,
+       "6": 663.275,
+       "7": 538.222,
+       "2": 472.363,
+       "0": 403.257,
+       "13": 624.312,
+       "3": 271.959,
+       "8": 564.494,
+       "10": 724.962,
+       "14": 274.242,
+       "9": 331.232,
+       "4": 351.302,
+       "11": 596.079,
+       "15": 358.898,
        "5": 130.261
       }
      }
@@ -10540,6 +13054,33 @@
        "15": 60.692,
        "5": 165.65
       }
+     },
+     "W5": {
+      "n_hit": 3,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 983834.7480714286,
+      "allin_usd": 3946436.7674047616,
+      "lab_total_usd": 6460388.532714286,
+      "per_seed": {
+       "12": 278.942,
+       "1": null,
+       "6": null,
+       "2": 310.65,
+       "7": null,
+       "0": null,
+       "13": null,
+       "8": null,
+       "3": null,
+       "10": null,
+       "14": null,
+       "4": null,
+       "9": null,
+       "11": 564.067,
+       "15": null,
+       "5": null
+      }
      }
     },
     "alloys": {
@@ -10629,6 +13170,33 @@
        "9": 327.411,
        "11": null,
        "15": 281.168,
+       "5": 128.187
+      }
+     },
+     "W5": {
+      "n_hit": 12,
+      "median_day": 367.2075,
+      "q25": 324.39,
+      "q75": 563.053,
+      "direct_usd": 1129985.3804714284,
+      "allin_usd": 2630608.8964761905,
+      "lab_total_usd": 6535116.458537144,
+      "per_seed": {
+       "12": 309.204,
+       "1": null,
+       "6": 548.018,
+       "2": 381.806,
+       "7": null,
+       "0": 424.036,
+       "13": 352.609,
+       "8": 563.053,
+       "3": 275.795,
+       "10": null,
+       "14": 324.39,
+       "4": 344.808,
+       "9": 327.411,
+       "11": null,
+       "15": 284.696,
        "5": 128.187
       }
      }
@@ -10761,6 +13329,33 @@
        "5": 494.817,
        "0": null
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 1327983.0231257142,
+      "allin_usd": 4442393.808398094,
+      "lab_total_usd": 7146754.460791429,
+      "per_seed": {
+       "2": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "6": 427.942,
+       "7": null,
+       "8": null,
+       "9": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "3": null,
+       "1": null,
+       "4": null,
+       "5": null,
+       "0": null
+      }
      }
     },
     "alloys": {
@@ -10851,6 +13446,33 @@
        "4": 267.052,
        "5": 261.379,
        "0": 386.381
+      }
+     },
+     "W5": {
+      "n_hit": 14,
+      "median_day": 409.20799999999997,
+      "q25": 306.543,
+      "q75": 597.65,
+      "direct_usd": 1547439.9780271428,
+      "allin_usd": 3134367.0187285705,
+      "lab_total_usd": 7304178.316288571,
+      "per_seed": {
+       "2": 415.398,
+       "10": 306.543,
+       "11": 645.12,
+       "12": 313.449,
+       "6": 478.174,
+       "7": null,
+       "8": null,
+       "9": 470.604,
+       "13": 297.77,
+       "14": 296.12,
+       "15": 656.181,
+       "3": 403.018,
+       "1": 372.038,
+       "4": 267.052,
+       "5": 282.939,
+       "0": 597.65
       }
      }
     },
@@ -10982,6 +13604,33 @@
        "1": 189.562,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 3,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 989934.7577857142,
+      "allin_usd": 3781048.7442428567,
+      "lab_total_usd": 6196657.060807142,
+      "per_seed": {
+       "0": null,
+       "6": 275.195,
+       "3": 177.4,
+       "4": null,
+       "5": null,
+       "10": null,
+       "7": null,
+       "11": null,
+       "8": null,
+       "12": 682.067,
+       "9": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -11072,6 +13721,33 @@
        "15": 407.012,
        "1": 374.738,
        "2": 408.248
+      }
+     },
+     "W5": {
+      "n_hit": 15,
+      "median_day": 396.69899999999996,
+      "q25": 316.596,
+      "q75": 471.206,
+      "direct_usd": 1664527.582342857,
+      "allin_usd": 3231638.3046019045,
+      "lab_total_usd": 7222603.76502,
+      "per_seed": {
+       "0": 550.354,
+       "6": 506.743,
+       "3": 319.526,
+       "4": 275.04,
+       "5": 392.921,
+       "10": 316.596,
+       "7": null,
+       "11": 416.149,
+       "8": 505.417,
+       "12": 274.003,
+       "9": 400.477,
+       "13": 278.73,
+       "14": 298.495,
+       "15": 407.012,
+       "1": 374.738,
+       "2": 471.206
       }
      }
     },
@@ -11203,6 +13879,33 @@
        "1": 222.942,
        "2": null
       }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 976788.6007185715,
+      "allin_usd": 4114251.266220476,
+      "lab_total_usd": 7016133.249344286,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": 395.067,
+       "7": null,
+       "8": null,
+       "9": null,
+       "10": 541.067,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "2": null
+      }
      }
     },
     "alloys": {
@@ -11293,6 +13996,33 @@
        "15": 299.846,
        "1": 323.166,
        "2": 379.944
+      }
+     },
+     "W5": {
+      "n_hit": 12,
+      "median_day": 444.456,
+      "q25": 346.559,
+      "q75": 551.146,
+      "direct_usd": 1749504.0168257144,
+      "allin_usd": 3259058.0670666667,
+      "lab_total_usd": 7273826.057717143,
+      "per_seed": {
+       "0": 444.838,
+       "3": 299.005,
+       "4": 169.158,
+       "5": 274.182,
+       "6": 551.146,
+       "7": 346.559,
+       "8": null,
+       "9": 425.656,
+       "10": null,
+       "11": null,
+       "12": 399.843,
+       "13": null,
+       "14": 444.434,
+       "15": 299.846,
+       "1": 512.526,
+       "2": 444.478
       }
      }
     },
@@ -11424,6 +14154,33 @@
        "9": 70.65,
        "13": 108.65
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 490179.9414285714,
+      "allin_usd": 3038811.3008571425,
+      "lab_total_usd": 5317107.042857142,
+      "per_seed": {
+       "2": null,
+       "14": null,
+       "15": null,
+       "1": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "0": null,
+       "6": 154.4,
+       "10": null,
+       "7": null,
+       "11": null,
+       "8": null,
+       "12": null,
+       "9": null,
+       "13": null
+      }
      }
     },
     "alloys": {
@@ -11513,6 +14270,33 @@
        "8": 386.476,
        "12": 274.862,
        "9": 317.119,
+       "13": 296.983
+      }
+     },
+     "W5": {
+      "n_hit": 16,
+      "median_day": 342.361,
+      "q25": 296.983,
+      "q75": 376.425,
+      "direct_usd": 1612176.67125,
+      "allin_usd": 3070764.4056814285,
+      "lab_total_usd": 6822802.013287143,
+      "per_seed": {
+       "2": 408.706,
+       "14": 260.636,
+       "15": 310.08,
+       "1": 372.052,
+       "3": 289.36,
+       "4": 326.145,
+       "5": 292.57,
+       "0": 375.675,
+       "6": 510.259,
+       "10": 299.483,
+       "7": 547.119,
+       "11": 358.577,
+       "8": 421.9,
+       "12": 274.862,
+       "9": 376.425,
        "13": 296.983
       }
      }
@@ -11645,6 +14429,33 @@
        "1": 243.074,
        "12": 239.453
       }
+     },
+     "W5": {
+      "n_hit": 4,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 893614.2913485714,
+      "allin_usd": 4037917.2865219046,
+      "lab_total_usd": 7107049.89561143,
+      "per_seed": {
+       "0": null,
+       "13": null,
+       "6": 252.65,
+       "2": 376.192,
+       "10": 561.942,
+       "3": null,
+       "7": null,
+       "14": null,
+       "4": null,
+       "15": null,
+       "11": null,
+       "8": null,
+       "9": null,
+       "5": null,
+       "1": null,
+       "12": 336.942
+      }
      }
     },
     "alloys": {
@@ -11731,6 +14542,33 @@
        "15": 289.233,
        "11": 329.944,
        "8": 512.725,
+       "9": 330.069,
+       "5": 132.914,
+       "1": 501.28,
+       "12": 484.259
+      }
+     },
+     "W5": {
+      "n_hit": 13,
+      "median_day": 416.55449999999996,
+      "q25": 331.359,
+      "q75": 501.28,
+      "direct_usd": 1577330.5883428573,
+      "allin_usd": 3030276.8499161904,
+      "lab_total_usd": 6851913.102075715,
+      "per_seed": {
+       "0": 435.149,
+       "13": 331.359,
+       "6": 487.66,
+       "2": 380.134,
+       "10": null,
+       "3": 365.49,
+       "7": 715.139,
+       "14": 280.929,
+       "4": 312.367,
+       "15": 397.96,
+       "11": null,
+       "8": null,
        "9": 330.069,
        "5": 132.914,
        "1": 501.28,
@@ -11866,6 +14704,33 @@
        "5": 180.566,
        "6": 140.65
       }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 349730.45845571434,
+      "allin_usd": 2924353.066484285,
+      "lab_total_usd": 4695957.968047143,
+      "per_seed": {
+       "13": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "0": null,
+       "10": null,
+       "11": null,
+       "14": null,
+       "12": null,
+       "15": null,
+       "1": null,
+       "2": null,
+       "3": 211.519,
+       "4": null,
+       "5": null,
+       "6": 185.411
+      }
      }
     },
     "alloys": {
@@ -11956,6 +14821,33 @@
        "4": 227.728,
        "5": 173.383,
        "6": 606.732
+      }
+     },
+     "W5": {
+      "n_hit": 14,
+      "median_day": 456.77149999999995,
+      "q25": 325.861,
+      "q75": 519.28,
+      "direct_usd": 1060225.932497143,
+      "allin_usd": 2513637.0512266667,
+      "lab_total_usd": 6260080.605275715,
+      "per_seed": {
+       "13": 620.593,
+       "7": 495.984,
+       "8": null,
+       "9": 325.861,
+       "0": 533.678,
+       "10": 477.141,
+       "11": 456.65,
+       "14": 276.158,
+       "12": 281.084,
+       "15": 344.112,
+       "1": 456.893,
+       "2": 519.28,
+       "3": 354.363,
+       "4": 227.728,
+       "5": 173.383,
+       "6": null
       }
      }
     },
@@ -12087,6 +14979,33 @@
        "9": 70.65,
        "1": 190.08
       }
+     },
+     "W5": {
+      "n_hit": 3,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 847108.4863057146,
+      "allin_usd": 4437462.253274762,
+      "lab_total_usd": 7996590.74228,
+      "per_seed": {
+       "0": null,
+       "13": null,
+       "2": null,
+       "6": 397.817,
+       "7": null,
+       "10": 394.067,
+       "14": null,
+       "3": null,
+       "15": null,
+       "11": null,
+       "8": 292.319,
+       "4": null,
+       "5": null,
+       "12": null,
+       "9": null,
+       "1": null
+      }
      }
     },
     "alloys": {
@@ -12177,6 +15096,33 @@
        "12": 354.154,
        "9": 325.761,
        "1": 491.227
+      }
+     },
+     "W5": {
+      "n_hit": 15,
+      "median_day": 363.916,
+      "q25": 301.685,
+      "q75": 411.628,
+      "direct_usd": 1609644.6457142856,
+      "allin_usd": 3415579.0280952374,
+      "lab_total_usd": 7959310.744068571,
+      "per_seed": {
+       "0": 411.628,
+       "13": 373.678,
+       "2": 585.119,
+       "6": 716.215,
+       "7": 295.054,
+       "10": 395.985,
+       "14": 323.25,
+       "3": 301.685,
+       "15": 290.744,
+       "11": 386.233,
+       "8": null,
+       "4": 276.675,
+       "5": 156.641,
+       "12": 354.154,
+       "9": 325.761,
+       "1": 512.167
       }
      }
     },
@@ -12308,6 +15254,33 @@
        "15": 60.692,
        "2": 1386.317
       }
+     },
+     "W5": {
+      "n_hit": 3,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 1308130.8597957143,
+      "allin_usd": 4415146.712068095,
+      "lab_total_usd": 7561734.234434285,
+      "per_seed": {
+       "0": null,
+       "3": null,
+       "4": null,
+       "5": null,
+       "6": 421.317,
+       "7": null,
+       "8": null,
+       "9": null,
+       "1": null,
+       "10": 477.067,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "2": 1521.067
+      }
      }
     },
     "alloys": {
@@ -12402,6 +15375,33 @@
        "14": 281.215,
        "15": 289.311,
        "2": 571.825
+      }
+     },
+     "W5": {
+      "n_hit": 16,
+      "median_day": 422.321,
+      "q25": 289.373,
+      "q75": 682.129,
+      "direct_usd": 1748339.601542857,
+      "allin_usd": 3253431.8515047617,
+      "lab_total_usd": 7230963.199985715,
+      "per_seed": {
+       "0": 435.44,
+       "3": 268.966,
+       "4": 281.697,
+       "5": 134.505,
+       "6": 534.117,
+       "7": 302.363,
+       "8": 409.202,
+       "9": 331.525,
+       "1": 757.1,
+       "10": 823.3,
+       "11": 904.224,
+       "12": 271.322,
+       "13": 682.129,
+       "14": 582.332,
+       "15": 289.373,
+       "2": 808.203
       }
      }
     },
@@ -12531,6 +15531,29 @@
        "1": 188.988,
        "9": 70.65
       }
+     },
+     "W5": {
+      "n_hit": 5,
+      "median_day": null,
+      "q25": 2027.687,
+      "q75": null,
+      "direct_usd": 2277730.085522857,
+      "allin_usd": 6745927.783161905,
+      "lab_total_usd": 14519547.089622857,
+      "per_seed": {
+       "2": 1521.067,
+       "3": null,
+       "4": null,
+       "5": null,
+       "0": null,
+       "6": 421.317,
+       "10": 477.067,
+       "7": 2027.687,
+       "11": null,
+       "8": 2111.817,
+       "1": null,
+       "9": null
+      }
      }
     },
     "alloys": {
@@ -12612,6 +15635,29 @@
        "11": 856.733,
        "8": 367.353,
        "1": 484.565,
+       "9": 331.525
+      }
+     },
+     "W5": {
+      "n_hit": 12,
+      "median_day": 422.321,
+      "q25": 302.363,
+      "q75": 757.1,
+      "direct_usd": 1748339.601542857,
+      "allin_usd": 3253431.8515047617,
+      "lab_total_usd": 7230963.199985715,
+      "per_seed": {
+       "2": 808.203,
+       "3": 268.966,
+       "4": 281.697,
+       "5": 134.505,
+       "0": 435.44,
+       "6": 534.117,
+       "10": 823.3,
+       "7": 302.363,
+       "11": 904.224,
+       "8": 409.202,
+       "1": 757.1,
        "9": 331.525
       }
      }
@@ -12758,6 +15804,33 @@
        "8": 495.233,
        "9": 70.692
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 226606.28514285714,
+      "allin_usd": 2918559.5085714287,
+      "lab_total_usd": 4848412.400571429,
+      "per_seed": {
+       "2": null,
+       "0": null,
+       "10": null,
+       "11": null,
+       "12": null,
+       "13": null,
+       "14": null,
+       "15": null,
+       "3": 186.4,
+       "1": null,
+       "4": null,
+       "5": null,
+       "6": null,
+       "7": null,
+       "8": null,
+       "9": null
+      }
      }
     },
     "alloys": {
@@ -12847,6 +15920,33 @@
        "6": 505.189,
        "7": 247.959,
        "8": 480.412,
+       "9": 323.592
+      }
+     },
+     "W5": {
+      "n_hit": 15,
+      "median_day": 410.2165,
+      "q25": 311.381,
+      "q75": 564.313,
+      "direct_usd": 1071669.4392514287,
+      "allin_usd": 2583140.05536,
+      "lab_total_usd": 6274805.986091428,
+      "per_seed": {
+       "2": 373.149,
+       "0": 447.284,
+       "10": 309.346,
+       "11": null,
+       "12": 311.381,
+       "13": 725.445,
+       "14": 492.034,
+       "15": 302.595,
+       "3": 281.064,
+       "1": 708.325,
+       "4": 344.949,
+       "5": 136.39,
+       "6": 564.313,
+       "7": 558.176,
+       "8": 582.931,
        "9": 323.592
       }
      }
@@ -12979,6 +16079,33 @@
        "5": 298.067,
        "6": 505.817
       }
+     },
+     "W5": {
+      "n_hit": 3,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": 500458.78976285714,
+      "allin_usd": 3297125.626780952,
+      "lab_total_usd": 6576575.467787143,
+      "per_seed": {
+       "13": null,
+       "7": null,
+       "8": null,
+       "9": null,
+       "0": null,
+       "10": null,
+       "11": null,
+       "14": null,
+       "12": 355.317,
+       "15": null,
+       "1": null,
+       "2": 645.358,
+       "3": 277.193,
+       "4": null,
+       "5": null,
+       "6": null
+      }
      }
     },
     "alloys": {
@@ -13070,6 +16197,33 @@
        "5": 311.776,
        "6": 494.207
       }
+     },
+     "W5": {
+      "n_hit": 13,
+      "median_day": 437.69399999999996,
+      "q25": 383.422,
+      "q75": 542.363,
+      "direct_usd": 1995352.1748142864,
+      "allin_usd": 3570458.47439619,
+      "lab_total_usd": 7014307.059912857,
+      "per_seed": {
+       "13": 463.121,
+       "7": 323.568,
+       "8": null,
+       "9": 383.422,
+       "0": 421.054,
+       "10": 461.047,
+       "11": null,
+       "14": null,
+       "12": 425.623,
+       "15": 440.058,
+       "1": 435.33,
+       "2": 542.363,
+       "3": 292.787,
+       "4": 317.63,
+       "5": 313.315,
+       "6": 589.83
+      }
      }
     },
     "alloys": {
@@ -13140,6 +16294,18 @@
       "per_seed": {
        "0": null
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null
+      }
      }
     },
     "alloys": {
@@ -13176,6 +16342,18 @@
       }
      },
      "T3": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null
+      }
+     },
+     "W5": {
       "n_hit": 0,
       "median_day": null,
       "q25": null,
@@ -13260,6 +16438,19 @@
        "0": null,
        "1": null
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "1": null
+      }
      }
     },
     "alloys": {
@@ -13298,6 +16489,19 @@
       }
      },
      "T3": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "1": null
+      }
+     },
+     "W5": {
       "n_hit": 0,
       "median_day": null,
       "q25": null,
@@ -13383,6 +16587,19 @@
        "0": 269.525,
        "2": 298.525
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": 354.608,
+      "q75": null,
+      "direct_usd": 202973.25634285714,
+      "allin_usd": 284966.3528761905,
+      "lab_total_usd": 467576.48752,
+      "per_seed": {
+       "0": null,
+       "2": 354.608
+      }
      }
     },
     "alloys": {},
@@ -13417,6 +16634,19 @@
       }
      },
      "T3": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "2": null
+      }
+     },
+     "W5": {
       "n_hit": 0,
       "median_day": null,
       "q25": null,
@@ -13492,6 +16722,19 @@
        "0": 269.525,
        "1": 254.4
       }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": null,
+      "q25": 428.525,
+      "q75": null,
+      "direct_usd": 196877.45810714285,
+      "allin_usd": 288965.1391785714,
+      "lab_total_usd": 561174.4718928571,
+      "per_seed": {
+       "0": null,
+       "1": 428.525
+      }
      }
     },
     "alloys": {
@@ -13541,6 +16784,19 @@
        "0": null,
        "1": null
       }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "1": null
+      }
      }
     },
     "alloys": {
@@ -13570,46 +16826,63 @@
    "extra": ""
   },
   "seeds": [
-   0
+   0,
+   1
   ],
-  "n": 1,
+  "n": 2,
   "campaigns": {
    "flaime_al": {
     "targets": {
      "T1": {
-      "n_hit": 1,
-      "median_day": 74.525,
+      "n_hit": 2,
+      "median_day": 74.5875,
       "q25": 74.525,
-      "q75": 74.525,
+      "q75": 74.65,
       "direct_usd": 456576.04789285717,
       "allin_usd": 1820410.257797619,
       "lab_total_usd": 3824270.5327500002,
       "per_seed": {
-       "0": 74.525
+       "0": 74.525,
+       "1": 74.65
       }
      },
      "T2": {
-      "n_hit": 1,
-      "median_day": 249.4,
-      "q25": 249.4,
+      "n_hit": 2,
+      "median_day": 249.03750000000002,
+      "q25": 248.675,
       "q75": 249.4,
       "direct_usd": 520285.5148571429,
       "allin_usd": 3155221.4299047617,
       "lab_total_usd": 5800197.847428571,
       "per_seed": {
-       "0": 249.4
+       "0": 249.4,
+       "1": 248.675
       }
      },
      "T3": {
       "n_hit": 1,
-      "median_day": 388.552,
+      "median_day": null,
       "q25": 388.552,
-      "q75": 388.552,
+      "q75": null,
       "direct_usd": 574537.2792,
       "allin_usd": 3498323.963245714,
       "lab_total_usd": 6344126.672468572,
       "per_seed": {
-       "0": 388.552
+       "0": 388.552,
+       "1": null
+      }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "per_seed": {
+       "0": null,
+       "1": null
       }
      }
     },
@@ -13617,45 +16890,61 @@
      "730": 229
     },
     "best": {
-     "730": 0.75
+     "730": 0.697
     }
    },
    "onr_cu": {
     "targets": {
      "T1": {
-      "n_hit": 1,
-      "median_day": 365.399,
-      "q25": 365.399,
+      "n_hit": 2,
+      "median_day": 342.3455,
+      "q25": 319.292,
       "q75": 365.399,
       "direct_usd": 1350673.1252914288,
       "allin_usd": 2799768.9703709525,
       "lab_total_usd": 6294816.251411429,
       "per_seed": {
-       "0": 365.399
+       "0": 365.399,
+       "1": 319.292
       }
      },
      "T2": {
-      "n_hit": 1,
-      "median_day": 409.146,
-      "q25": 409.146,
+      "n_hit": 2,
+      "median_day": 394.141,
+      "q25": 379.136,
       "q75": 409.146,
       "direct_usd": 1468447.5078885714,
       "allin_usd": 2941342.7725104764,
       "lab_total_usd": 6499741.008271429,
       "per_seed": {
-       "0": 409.146
+       "0": 409.146,
+       "1": 379.136
       }
      },
      "T3": {
-      "n_hit": 1,
-      "median_day": 451.463,
-      "q25": 451.463,
+      "n_hit": 2,
+      "median_day": 425.9475,
+      "q25": 400.432,
       "q75": 451.463,
       "direct_usd": 1490185.7956957144,
       "allin_usd": 2986337.556169524,
       "lab_total_usd": 6607844.808678571,
       "per_seed": {
-       "0": 451.463
+       "0": 451.463,
+       "1": 400.432
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": 425.9475,
+      "q25": 400.432,
+      "q75": 451.463,
+      "direct_usd": 1490185.7956957144,
+      "allin_usd": 2986337.556169524,
+      "lab_total_usd": 6607844.808678571,
+      "per_seed": {
+       "0": 451.463,
+       "1": 400.432
       }
      }
     },
@@ -13671,7 +16960,7 @@
    "730": {
     "lab_total_usd": 7227078.38,
     "new_alloys": 306,
-    "usd_per_alloy": 23617.9
+    "usd_per_alloy": 17712.31
    }
   }
  }
