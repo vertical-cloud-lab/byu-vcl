@@ -109,6 +109,43 @@ dispatched or submitted.
   CPU-hours. The rest stays on Actions, 7 plans and about 540 CPU-hours. The two network decade plans are about
   85,000-109,000 CPU-hours each and can't run as cut; 17.12 has the options, which are Sterling's call.
 
+**Round 6g (section 18).** Sterling watched the Dec 18 video (issue 577) and asked why the automated and the
+conventional lab come out about the same on aluminum, for a fix to whatever the twin gets wrong, and for the right
+comparison (PR 427, 2026-12-18). This job diagnosed it from the existing rows, fixed two mis-settings of the network
+policies, built a conventional planner from published practice, piloted the 2 × 2 of lab by planner, and cut its
+plans. Nothing was dispatched.
+
+* **Why aluminum ties** (18.1):
+  * the video has no AI: both labs run the heuristic;
+  * before about day 180 both labs make aluminum powder on BYU's one shared atomizer (90-95 % busy), and the automated
+    lab already uses every outside route the conventional lab uses, as much;
+  * T3 (0.747) is one step from a published alloy (Al-Mn-Cr-Zr with 1 wt % less Mn);
+  * the heuristic stalls at about 0.78 in both labs, so five times the alloys buy nothing on T3.
+* **Two mis-settings of the networks, fixed** (18.2, 18.3). In the conventional lab they printed 20-22 % of the
+  aluminum designs they made powder of. A candidate a network chose could be forgotten by the HPC stream while its
+  powder waited, and came back with no simulation (switch `keepsim`). And the network set the atomizer for each new
+  composition from a GP that can't predict yield, so 64 of 80 lots were under the 30 g a print needs (switch
+  `atomstd`: the standard settings unless the GP is confident of better ones).
+* **Why the heuristic beat the networks** (18.3): those two, and days, not alloys. To T3 the networks needed 8-12.5
+  new alloys against the heuristic's 31.5. Their GPs are not the problem: downstream they fit fairly to well, and they
+  rank what they tested as the lab measured it.
+* **The heuristic audit and the conventional planner** (18.4). The heuristic reads nothing of the truth on aluminum
+  (copper's funnel does: its proxy has the truth's coefficients), but no person decides: in the automated lab it
+  starts 8 new compositions a week (up to 27). The new `expert` planner works from the known systems, one factor at a
+  time, with a CALPHAD screen. It chooses at most 4 at the weekly meeting and spends 4 researcher-hours on each
+  (sources in 18.4). Decision windows move aluminum's T3 by less than the seeds do.
+* **The 2 × 2 and the pilots** (18.5). Two-year pilots, 1-3 seeds an arm. With both fixes the conventional lab's
+  pKGFN reached aluminum's T3 in 3 of 3 seeds (median day 274) and within 5 % of the oracle's best in 2 of 3; the
+  expert reached T3 in 1 of 3 in the conventional lab and 2 of 3 in the automated one. On copper the expert reached T3
+  in 3 of 3 in the automated lab and 0 of 3 in the conventional one. So far aluminum looks bound by search (the AI's
+  share) and copper by throughput (automation's); the automated lab's AI cell has only tier 1's older-engine rows.
+* **The comparison to lead with** (18.7): the automated lab with pKGFN against the conventional lab with the expert,
+  on days and money to each metal's hardest target and to within 5 % of the oracle's best, with the 2 × 2 behind it.
+  Drop cost per alloy and alloys tested from the close.
+* **The plans** (18.6), on twin tree `b44b98b`: `r6g_arms` (64 runs, Actions), `r6g_arms_orc` (the automated lab's
+  networks uncapped, 32 runs, about 27,700 CPU-hours on ORC), `r6g_arms_cap` (the same capped, the fallback, about
+  52 h on Actions) and `r6g_sens` (224 runs, Actions).
+
 **In short (tier 1).**
 
 Everything below is simulated, and every number from the grid is **tier 1's** (twin tree `e3d828c`, every Dec 4
@@ -3298,3 +3335,605 @@ unless the branch head's `twin/` is the plan's tree.
 * The rest of 16.8 stands.
 
 Nothing in `twin/` may change before a plan's last wave, or its last ORC task, or that plan has to be re-cut (14.11).
+
+## 18. Round 6g: why aluminum ties, and the comparison to lead with (PR 427, 2026-12-18)
+
+Sterling watched the Dec 18 video (issue 577, the final cut from `video-dec18-v2`). For aluminum the automated lab
+and the conventional lab came out about the same: the medians cross the hardest aluminum target on days 242 and 253,
+and cost per alloy is $7,490 against $7,680. He asked why, for a fix to whatever the twin gets wrong, and for the
+right comparison. The steps he set, in order: diagnose from the existing rows; fix what's wrong without tuning toward
+a result; audit the heuristic and model the conventional lab on published practice, with the time a researcher takes
+to decide; show the 2 × 2 of lab by planner, both campaigns, 16 seeds, five years; commit plans for the rows that
+don't exist; recommend the comparison and the numbers the video's cards should show.
+
+This job did the diagnosis, two fixes to the network policies, the conventional planner, pilots and the plans. **Nothing
+was dispatched.** Everything is simulated.
+
+**Read this first.**
+
+* **The video has no AI in it.** Its curves are tier 1b's `arms` with both labs on `fast` (the heuristic for aluminum,
+  the funnel for copper). Tier 1b never had the automated lab's BOFN or pKGFN: that is `tier1b_orc.json`, which was
+  cut and never submitted. So the video compares two labs running the same rule-based picker.
+* **Before about day 180 the two labs are the same lab** (18.1). Both make aluminum powder on BYU's shared ultrasonic
+  atomizer, which aluminum and copper together keep 90-95 % busy, and both print at Utah's MIDI at about 6 builds a
+  month. The automated lab's `parallel` plan already uses every outside route the conventional lab uses, as much; there
+  is no queue cap or booking that never fires to fix. Its own printer is online at a median day 180.
+* **Aluminum's T3 sits one step from a published alloy, and the heuristic stops just above it** (18.1). T3 is 0.747.
+  The reference alloy Al-3.6Mn-0.5Cr-0.9Zr prints porous or cracked at the standard settings (utility 0, yield 374
+  MPa); with 1 wt % less Mn it scores 0.77. Three seeds of 16 reach T3 with their first or second new alloy, in both
+  labs. The heuristic then stalls at about 0.78 in either lab, so five times the throughput buys nothing: both labs
+  reach T3 near day 250 (medians 248 and 251 days) though the automated lab tests 606 alloys by year two against 123.
+  It spends $620k of its campaign's own money to get there against $180k ($3.3M against $0.24M with its share of the
+  lab's capital, facility and labor).
+* **The network policies need far fewer alloys, and two mis-settings kept most of theirs from being printed** (18.2,
+  18.3). To T3, BOFN tested a median 8 new alloys and pKGFN 12.5 (the heuristic 31-39, GP-BO 82 where it got there at
+  all). But in the conventional lab they printed 20-22 % of the aluminum designs they made powder of (the heuristic
+  94 %), for two reasons:
+  * a candidate a network chose from the HPC stream could be dropped from memory while its powder waited for the
+    atomizer, and came back with no simulation, so it was never printed (fixed: switch `keepsim`);
+  * the network set the atomizer for each new composition from a GP that can't predict yield, so most of its lots
+    were too small to print: in a diagnostic run, 64 of 80 lots were under the 30 g a print needs. At the standard
+    settings about 21 % of a charge falls in the powder cut and 97 % of lots reach 30 g (fixed: switch `atomstd`, the
+    standard settings unless the GP is confident of better ones).
+
+  With both fixes the conventional lab's pKGFN (two-year pilots, 3 seeds) reached aluminum's T3 on days 243, 274 and
+  277 and came within 5 % of the oracle's best in 2 of 3, and BOFN (1 seed) on days 263 and 649. In the same lab the
+  heuristic reaches T3 in a median 251 days and within 5 % in 2 of 16 seeds in five years, and the expert reached T3
+  in 1 of 3 in two years (18.5).
+* **Past the heuristic's ceiling only the networks go on** (18.3). Within 5 % of the oracle's best (0.813, round 6c's
+  decade measure): BOFN 10 of 16 seeds in five years and pKGFN 7, even before the fixes; the heuristic 2-3 in either
+  lab.
+* **The heuristic doesn't read the truth on aluminum, but it isn't a conventional lab either** (18.4). It starts a new
+  composition the moment a slot opens, with no one deciding, which in the automated lab is a median 8 new compositions a
+  week and up to 27. Copper's funnel ranks by the truth's own coefficients, so it is no baseline at all. The new
+  conventional planner, `expert`, picks from the known systems, varies one factor at a time, screens with open CALPHAD,
+  chooses at most 4 at the weekly meeting and spends 4 researcher-hours on each.
+* **The comparison to lead with** (18.7) is the automated lab with an AI planner against the conventional lab with
+  the expert planner, on days and money to aluminum's and copper's hardest targets, with the full 2 × 2 behind it so
+  the shares of automation and AI are separate. Until the 2 × 2's rows exist, the automated lab's only AI rows are
+  tier 1's (an older engine, GPs capped, two years). There, with pKGFN or BOFN, it reached aluminum's T3 in 16 of 16
+  seeds (median days 257 and 245) and came within 5 % of the oracle's best in 11 of 16. The conventional lab with the
+  same planners did so in 10-11 and 2 of 16. The pilots hint that on aluminum most of the gain is the AI's (the
+  conventional lab's pKGFN with both fixes reached T3 on a median day 274, its expert in 1 of 3 seeds in two years)
+  and on copper most is automation's (the expert reached copper's T3 in 3 of 3 seeds in the automated lab and 0 of 3
+  in the conventional one).
+* **The plans** (18.6). Four plans, 352 runs, cut on twin tree `b44b98b`; none was dispatched:
+  * `r6g_arms`: the expert in both labs and the conventional lab's networks, 64 runs, one 2.3 h wave on Actions;
+  * `r6g_arms_orc`: the automated lab's networks uncapped, 32 runs, 27,689 CPU-hours, about six weeks on ORC;
+  * `r6g_arms_cap`: the same with capped GPs, the fallback, 32 runs, about 52 h on Actions;
+  * `r6g_sens`: the sensitivities, 224 runs, one wave on Actions.
+
+### 18.1 What the video compared, and what limits aluminum
+
+**The video's arms.** `video-dec18-v2/twin_v2.py` reads tier 1b's `arms` slices: the automated lab on `parallel`
+and the conventional lab on `external`, both `fast`, generous stock, 16 seeds, read at day 1096. The median of the 16
+seeds' days to aluminum's T3 is 248 (automated) and 251 (conventional); the video's 242 and 253 are where the median
+best-so-far curves cross T3, a different statistic of the same rows. The per-alloy cost divides the whole lab's money
+by both campaigns' new alloys.
+
+**Where the automated lab's aluminum work goes before its floor is up** (tier 1b, `fast`, each 30-day window from
+day 60 to day 180, the median over the 16 seeds; the range is over the four windows):
+
+| Per 30 days | Automated (`parallel`) | Conventional (`external`) |
+|---|---|---|
+| Atomizer runs (BYU's shared ultrasonic unit) | 19.5-21 | 19-20.5 |
+| Prints at Utah's MIDI | 6-8 | 6-8 |
+| Prints at 3D Powder Tech | 3 | 2-3.5 |
+| Tensile tests | 7-9 | 6.5-8.5 |
+| Its own printer and tensile frame | from day 150-180 | none |
+
+From day 180 the automated lab moves its prints in house (18 of its own prints in days 180-210, then 53, then about
+66 a month) and its own atomizers take over (100 runs in days 210-240, about 125 a month after).
+
+* **The binding step is powder.** BYU's shared atomizer (attended, 1 h a run, three starts a day, six days a week,
+  aluminum Monday-Thursday and copper Friday-Saturday) is 90-95 % busy in both labs over the build-out quarter (of
+  261 attended hours in each 87-day stretch). The only outside powder route is Valimet's gas atomization: 50 kg or
+  more, about $8k, monthly, three weeks' turnaround, which suits one chosen alloy, not screening.
+* **The partners are used, not saturated.** Utah's MIDI is booked at about 6.3 builds a month of its standing 8.7
+  (72 %). Neither lab waits for a slot that never comes. Any outside capacity the automated lab could buy, the
+  conventional lab could buy too, so outside routes alone can't separate them.
+* **The facility.** Room ready at a median day 81 (61-100 over seeds), the automated lab's own MIDI online at a median
+  day 180 (152-216), the cell integrated at 201 (161-248), everything at 247.
+
+**What limits aluminum, in numbers** (tier 1b, five years):
+
+| | Automated `fast` | Conventional `fast` |
+|---|---|---|
+| Days to T1 / T2 / T3 (median) | 73 / 90 / 248 | 82 / 89 / 251 |
+| T3 reached in five years | 15 of 16 | 14 of 16 |
+| New aluminum alloys tested by years 2 / 3 / 5 | 606 / 964 / 1,705 | 123 / 190 / 321 |
+| Best new alloy by years 2 / 3 / 5 (median) | 0.778 / 0.779 / 0.789 | 0.776 / 0.776 / 0.777 |
+| Money to T3: campaign's own / with its share of the lab | $620k / $3.31M | $180k / $0.24M |
+
+* **Not the oracle's ceiling.** The best aluminum alloy in the truth scores 0.855; T3 is 0.747.
+* **The target sits near what is known on day 1.** T1 is AlSi10Mg's own utility, which the heuristic tests as a
+  reference. T3 is one step from Al-Mn-Cr-Zr: seed 12's first new alloy, in both labs, is Al-2.6Mn-0.5Cr-0.9Zr (0.77);
+  seeds 13 and 15 reach T3 with their first or second. The 16 seeds' days to T3 run from 45 to never in both labs, so
+  the median is mostly how soon a seed stumbles on that neighborhood.
+* **The heuristic stalls.** By year two it is at 0.776-0.778 in both labs and gains about 0.01 in three more years.
+  It reached within 5 % of the oracle's best (0.813) in 2-3 seeds of 16 in five years in either lab.
+* **So throughput isn't what binds.** The automated lab's five times as many alloys buy nothing on this target: the
+  extra alloys are more mutations around the same plateau. Among the decision-window sensitivities (18.4), removing
+  every meeting or halving their frequency moves the conventional heuristic's T3 median from 251 days to 228 or 304,
+  inside its interquartile range.
+
+**Copper is different.** There the conventional lab is held by its partners' DED sessions (Utah's MX-Lab one in 30
+days, Mines' X2 one in 52): 7 new copper alloys by year two with the funnel against the automated lab's 329, and T3 in
+8 of 16 seeds in five years against 16 of 16 at a median day 349. The video's copper claim stands.
+
+### 18.2 The network policies' bug, fixed (switch `keepsim`)
+
+Round 5's HPC stream keeps 8,192 candidates visible and makes 4,096 new ones a day at 64×. A candidate that leaves
+the visible pool stays in limbo for a day (`GRACE_H`) and is then forgotten. A network policy (BOFN, pKGFN) proposes
+powder for a candidate it chose from the stream. In the conventional lab the atomizer is run by people, so that
+proposal can wait days to be admitted, and by then the stream may have forgotten the candidate. When it was admitted,
+its composition was registered as a new design with a new id that no stream batch holds, so round 6's
+`_keep_visible` took it for the policy's own design and kept no simulation. The network's print step needs the
+simulation (`Net3._cands_al` skips a lot without one), and the atomize and print nodes leave it out of their data
+(`BOFN.datasets`). So the powder was made, paid for and never printed.
+
+Instrumented on seed 0 of the conventional lab's pKGFN, the old and new ids differed for the admitted designs and the
+new ids were in no batch. Over two years the conventional lab's BOFN and pKGFN printed 20-22 % of the aluminum
+designs they made powder of; the heuristic, which makes its own compositions, 94 %. Seed 0 made its first powder on
+day 49 and its first print on day 302.
+
+A second, smaller case: the reference alloys a model-based policy starts from (`Base2.reference_seeds`) are not stream
+candidates, so they never had an open-CALPHAD result either, and the networks never printed them.
+
+**The fix** (`twin/round6g.py`, `Twin6g`, switch `keepsim`, on for every round 6g run):
+
+* before a network's action is submitted, a stream candidate it chose under `a['_did']` that has been forgotten is
+  restored under that id, if its composition is the one the action carries and isn't a design under another id;
+* a design a network policy starts always gets the open-CALPHAD result, as the lab has it for any composition it makes
+  (`Campaign.believed_liquidus` sets the melt by it).
+
+The heuristic and the funnel never carry `_did` to submission and aren't network policies, so their runs are round 6c's
+event for event (`test_keepsim_leaves_the_heuristic_alone`); their tier 1b rows stand as round 6g rows. Each row
+reports the counts under `r6.r6g.keepsim`: about 31-32 restored and admitted a year on aluminum in the conventional
+lab.
+
+**One-year pilots** (the conventional lab's pKGFN, 365 days):
+
+| Seed | T1 / T2 / T3 before | Alloys by day 365 | T1 / T2 / T3 with `keepsim` | Alloys by day 365 | Best by day 365 |
+|---|---|---|---|---|---|
+| 0 | 507 / 507 / 722 | 1 | 249 / 249 / 270 | 16 | 0.775 |
+| 2 | 203 / 203 / 429 | 9 | 227 / 249 / 299 | 42 | 0.821 |
+
+The two-year pilots on four seeds are in 18.5.
+
+**What remained slow.** A network's lots were often smaller than the 30 g a print needs: in a seed 0 diagnostic run 21
+of the first 26 aluminum lots were under 30 g and 8 yielded nothing in the cut. The heuristic uses the atomizer's
+standard settings for every composition; the network chose its own, which is the second fix (`atomstd`, 18.3).
+
+### 18.3 Why the heuristic beat the networks on aluminum, the atomizer fix (`atomstd`), and the GP fits
+
+Sterling's candidates were priors, costs, the time-aware acquisition and a bug. What the rows and two diagnostic runs
+show, in order of size:
+
+1. **Days, not alloys.** To T3 the networks used far fewer alloys (conventional lab, five years):
+
+   | Planner | New alloys tested up to the first one past T3 (median) | T3 reached | Within 5 % of the oracle (0.813) |
+   |---|---|---|---|
+   | BOFN | 8 | 16 of 16 | 10 of 16 |
+   | pKGFN | 12.5 | 16 of 16 | 7 of 16 |
+   | heuristic | 31.5 | 14 of 16 | 2 of 16 |
+   | GP-BO | 82 | 6 of 16 | 0 of 16 |
+
+   They are slower in days because few of their alloys reach a test: in the conventional lab they tested 27-31
+   aluminum alloys by year two against the heuristic's 123, from about as many atomizer runs.
+2. **Most of the networks' aluminum powder never reached a print, for two reasons, both mis-set and both fixed.**
+   * *The candidate lost its simulation* while its powder waited for the atomizer (18.2, `keepsim`).
+   * *The atomizer settings.* With `keepsim` on, the conventional lab's networks still printed only 21-39 % of their
+     aluminum lots in the two-year pilots, where the expert, at the standard settings, printed 95 %. A diagnostic run
+     of pKGFN (seed 0, `keepsim` on) stopped on day 300 shows why. 64 of its 80 aluminum lots had under the 30 g a
+     print needs in the 20-63 um cut (median 9.6 g; 12 had none) and 15 were printed. The runs mostly didn't fail:
+     a median 72 % of each charge was collected, and a median 2.8 % of it fell in the cut (quartiles 1.5 % and 9 %).
+     77 of the 80 lots were made at settings of the network's choosing (medians 231 K superheat, 351 mbar pour
+     pressure, amplitude 0.57; the standard settings are 150 K, 200 mbar and 0.8), and all 15 printed lots among
+     them. The network chose each new composition's settings as the best of 64 trials (its own and 63 random) by the
+     atomize node's mean in-cut yield plus half a standard deviation. That node can't predict yield (cross-validated
+     R² -0.20 on 115 lots, below), so the pick went to unexplored settings. In the truth's atomizer the standard
+     settings put about 21 % of an AlSi10Mg or Al-2Cu-1Mg charge in the cut, and 97 % of two-run lots reach 30 g; at
+     the network's median settings it is 3.4 %, and none do. The network also counted powder as usable at 3 % of the
+     charge, a third of what a print needs (9.5 % of a two-run lot). On the attended shared atomizer,
+     the conventional lab's binding step, that wasted most of its runs. **Fixed** (switch `atomstd`, on for every
+     round 6g run): an aluminum network keeps the standard settings unless another trial's pessimistic yield (mean
+     less one standard deviation) beats the standard settings' mean, and counts powder as usable at what a print needs
+     (`Net3._powder_need`). It draws the same 63 random trials, so only the choice differs. Copper's networks screen
+     with blended powder and are unchanged. With both fixes, the same seeds' two-year pilots built 125-143 times
+     from 211-220 aluminum lots, where `keepsim` alone built 48-86 times from as many (pKGFN seed 2, which built 125
+     times with `keepsim` alone, built 112), and tested 78-92 new alloys against 29-52. Their first target came on a
+     median day 147, against 227 with `keepsim` alone (18.5).
+3. **Priors.** The networks' prescreen and cold-start prior use the funnel's aluminum proxy, whose coefficients are
+   `truth_al.H_SS` (`policies.Tiered.proxy`: "assumed"). That is a mild leak of the truth, in the networks' favor, so it
+   can't explain their losing. Noted for a later round.
+4. **Costs and the time-aware acquisition.** The networks value a step by its gain per dollar and per day. Nothing
+   in them reads the horizon. No sign that either is mis-set; they choose fewer, better alloys, which is their design.
+
+**The GP fits** ([`checks/r6g/gpfit6g.py`](../out/twin6/checks/r6g/gpfit6g.py),
+[`gpfit6g.jsonl`](../out/twin6/checks/r6g/gpfit6g.jsonl)). Each run is the grid's (built by `simulate`, stopped and
+saved on day 400, loaded), and for every node of the aluminum network a fresh GP of the same kind is scored on the
+node's own rows by 5-fold cross-validation: R² of the held-out means, and the share of held-out rows inside the 95 %
+interval of an observation (the fitted noise added; the share inside the latent function's interval, which the policies
+use, is in the file too). The node rows are saved beside it (`gpfit6g_<policy>_s<seed>_d<day>_<engine>.npz`) so they can
+be rescored without simulating again.
+
+The conventional lab's pKGFN, seed 0, day 400, `keepsim` on, before `atomstd` (115 lots, 31 builds, 21 tested
+alloys, the two-year pilot's run exactly):
+
+| Node (output) | Rows | R² | In the 95 % interval |
+|---|---|---|---|
+| atomize (in-cut yield) | 115 | -0.20 | 84 % |
+| print (density) | 279 | 0.37 | 93 % |
+| print (cracking) | 279 | -0.04 | 96 % |
+| section (two outputs) | 25 | 0.44, 0.06 | 68 %, 80 % |
+| PIP (three outputs) | 21 | 0.37, 0.64, -0.05 | 71 %, 81 %, 81 % |
+| test (yield strength, elongation) | 21 | 0.92, 0.44 | 76 %, 81 % |
+
+* **The atomize node can't predict yield** and is somewhat overconfident (84 % inside a 95 % interval). It is the
+  node that set the atomizer for every new composition, which is why `atomstd` keeps the standard settings unless it
+  is confident of better ones.
+* **Cracking at the print is mostly noise** (R² near zero), and the GP knows it: 96 % of held-out rows fall inside its
+  interval. Density it predicts fairly.
+* **The downstream nodes fit fairly to well on 21-25 rows** (the test node's yield strength, R² 0.92) and are a little
+  overconfident, as small GPs are.
+* **The network ranks what it tested as the lab measured it**: Spearman's rho 0.885 between its utility and the
+  measured one over the 21 tested alloys (in sample).
+
+So the networks' models are not what lost aluminum: their choice of alloys is good (they need 8-12.5 to T3), and what
+held them back was getting those alloys made and printed.
+
+With both fixes, BOFN's seed 0 at day 400 (the same check, `gpfit6g_bofn3_s0_d400_r6g.npz`) had made 114 lots, 61
+builds and 42 tested alloys, twice pKGFN's builds and tests above, with the best measured at 0.868. Its atomize node
+is still uninformative (R² -0.27, 82 % inside), which is why `atomstd` doesn't lean on it. Its test node fits better
+with twice the rows (yield strength R² 0.95, elongation 0.78; 90 % inside), and its ranking of the 42 tested alloys
+agrees with the lab's (Spearman's rho 0.859).
+
+The check's first version imported numpy before `twin`, so round 6's pin was set after numpy had loaded its AVX-512
+kernels (`repro.STATE['late']`). Its runs were other runs: the same 115 aluminum lots by day 400 (the atomizer is the
+limit) but 15 prints and 8 tests where the grid's seed 0 has 31 and 21. Re-run to day 400 under the pin, seed 0 gives
+the two-year pilot's 21 test days exactly. The check now imports `twin` first and records the pin in each line; any
+script that runs the twin should do the same.
+
+### 18.4 The heuristic audit, the time to decide, and the conventional planner (`expert`)
+
+**The heuristic doesn't use the truth on aluminum.** It starts from the reference alloys, varies one or two elements
+up or down from the best alloy it has measured, at the atomizer's standard settings, and ranks by the utility the lab
+measures (`policies.al_obs_utility`: the measured yield strength, elongation, density and cracking, and the
+composition's mineral burden from USGS data). Nothing reads `truth_al`'s coefficients or the oracle.
+
+**Copper's funnel does read the truth.** `fast` is the heuristic for aluminum and the funnel (`policies.Tiered`) for
+copper, and the funnel ranks its screened candidates by a proxy whose copper coefficients are `truth_cu`'s own (14 MPa
+per wt % Al, 2.6 Ni, 6 Mn: `CuTruth.strength`), which no real screen would know (`TieredMis`'s docstring says so). So
+the video's copper baseline uses knowledge a lab wouldn't have, and it is no longer a baseline: the expert replaces it
+in both campaigns. The networks' aluminum prior uses the funnel's aluminum proxy, whose coefficients equal
+`truth_al.H_SS` (18.3), a mild leak in their favor.
+
+**It isn't a conventional lab.** It starts a new composition the moment a slot opens, without anyone choosing it.
+New aluminum compositions a week (tier 1b, weeks 13-104, every seed):
+
+| | Median | 90th percentile | Most |
+|---|---|---|---|
+| Conventional lab, heuristic | 1 | 2 | 4 |
+| Conventional lab, BOFN and pKGFN | 2 | 3 | 4 |
+| Automated lab, heuristic (weeks 35-104) | 8 | 15 | 27 |
+
+Published groups choose 1-4 compositions a loop: Xue et al. 2016 ran 9 loops of 4 alloys (36 in all); BIRDSHOT
+(arXiv 2405.08900) about 16 every 6 weeks, about 2.7 a week; Paramore et al. 2024 batches of 24 by high-throughput
+synthesis; Rao et al. 2022 17 alloys. High-throughput DED (HT-READ, Nelaturu et al. 2023) makes over 100 compositions a
+week, but those are chosen as a library, not one by one. So the conventional lab's rate is in the published range;
+the automated lab's heuristic rate is what a robot cell can absorb, not what people choose.
+
+**The time to decide.** Round 5's `DECISIONS` holds each test result until the weekly Friday meeting, and the
+conventional lab's other results (powder, prints) until a working-day review; the heuristic counts as a person in either
+lab (`round5.HUMAN_POLICIES`), the networks in the conventional lab only. Once a result is released, the planner acts on
+it at once: no time is charged for deciding, and nothing limits how many new compositions it starts, at the meeting or
+between meetings as slots open. Published effort: reading a paper takes about 31 minutes (Tenopir and King 2008), a
+Scheil run about 10-25 s (Gao et al. 2023), and custom powder costs up to three times as much and takes months (Kantzos
+et al., NASA 2023). No published figure gives a group's hours per new composition; the expert's 4 working hours is a
+stand-in, half a day for the literature, the CALPHAD runs and the charge and build plan, and `xdecide` sets it in a run.
+
+**The decision windows for aluminum's T3** (730-day sensitivities, 16 seeds; median day, interquartile range, seeds
+reaching it by day 730):
+
+| | `dec_none` | nominal | `dec_slow` |
+|---|---|---|---|
+| Conventional, heuristic | 228 (186-297) 14/16 | 251 (190-never) 11/16 | 304 (179-647) 12/16 |
+| Conventional, pKGFN | 378 (297-613) 15/16 | 345 (246-589) 14/16 | 350 (269-577) 14/16 |
+| Conventional, BOFN | 445 (387-571) 14/16 | 314 (264-366) 15/16 | 487 (290-645) 15/16 |
+| Automated, heuristic | 196 (157-221) 15/16 | 248 (106-491) 13/16 | 168 (106-240) 14/16 |
+
+The nominal rows are the five-year runs read at day 730, which is exact for round 6c (prefix-identical). The windows
+move the medians by less than the seeds do, and not always the same way. These networks are before both fixes.
+
+**The conventional planner, `expert`** ([`twin/opt/expert6.py`](../twin/opt/expert6.py); `HUMAN6G`, so its campaigns
+are always in human mode). Its rules follow what alloy-development groups publish:
+
+* **Known systems first.** The campaign's reference alloys, each the base of a family (Martin et al. 2017 started from
+  7075 and 6061 and added Zr nucleants; Bahl et al. 2021 from Al-Cu-Ce with prior knowledge).
+* **One factor at a time around the best alloy so far, then a small factorial.** Each element of the base up and down
+  a step of one fifth of its range, then the additions the known systems use, then the rest; the best tested alloy
+  becomes the new base. When a base's moves run out the step halves, down to a twentieth; then the next known system;
+  then two factors at once. One-factor-at-a-time is the common practice (Czitrom 1999); small designed experiments are
+  the next step (Fang et al. 2017, Taguchi; Bahl et al. 2021's 49-set print DOE).
+* **A CALPHAD screen while deciding** (Thapliyal et al. 2020 fixed a composition by CALPHAD): every candidate is run on
+  the open databases and dropped if it fails the funnel's hot-cracking and mineral gates. Nothing reads the truth.
+* **Batches at the meeting.** At most 4 new compositions a meeting, never more than 4 chosen and not yet started,
+  each released after 4 working hours of a researcher's time (Monday-Friday, 9:00-17:00) after the meeting.
+* The routine steps (prints, tests) are the heuristic's, at the lab's review windows. Process settings stay the
+  standard ones for every composition, as the heuristic's do.
+* Its first meeting chooses the three reference alloys themselves. They count as references, not new alloys
+  (bench6's 0.06 wt % match, checked on the pilots' rows), so a target is reached only by a new composition, as for
+  every other planner. The CALPHAD screen passes the Al-Mn-Cr-Zr family's one-factor moves (Kou's index and the
+  liquidus of 3.6, 3.1, 2.6 and 1.6 wt % Mn, and of 0.3 Cr and 0.7 Zr, checked on the open databases), so the screen
+  is not what keeps it from T3.
+
+What it doesn't do: it bases its search on the best alloy measured, so a strong alloy that prints porous or cracked at
+the standard settings (Al-Mn-Cr-Zr, utility 0) waits for the family switch, where a person might have tried leaner
+variants at once. That is a judgment the twin can't settle; the heuristic, which mutates every reference alloy, is the
+bound on the other side.
+
+**BO software in a conventional lab.** Plausible but a minority practice (Kotthoff et al. 2021; Honegumi; Shields et
+al. 2021 and Kanarik et al. 2023 compare people with BO). The conventional lab with BOFN and pKGFN is that arm: the
+2 × 2 has it.
+
+### 18.5 The 2 × 2, and the pilots
+
+**The 2 × 2** is lab by planner, both campaigns, 16 seeds, five years, read at two, three and five (`g_arms`):
+
+| | AI planner (pKGFN; BOFN second) | Conventional planner (`expert`) |
+|---|---|---|
+| **Automated lab** (`parallel`) | `r6g_arms_orc` (uncapped, BYU's supercomputer) or `r6g_arms_cap` (capped, Actions) | `r6g_arms` |
+| **Conventional lab** (`external`) | `r6g_arms` | `r6g_arms` |
+
+Automation's share is a column's difference; the AI's share is a row's. The heuristic and funnel arms are tier 1b's own
+rows (round 6g's switches leave them event for event as they were). The `decade_pkgfn3` and `decade_bofn3` rows can't
+stand in for the conventional lab's networks: they are the networks before both fixes, so they are this round's
+"before" rows, as tier 1b's are. None of the 2 × 2's rows exist yet: this job made pilots and plans.
+
+**The only 2 × 2 that exists is tier 1's** (`arms_pre`: the older engine, before the Dec 4 notes and round 6c, GPs
+capped, two years, stocked; it had the networks' bug too). Aluminum's T3, median day and seeds reaching it by day 730:
+
+| | BOFN | pKGFN | heuristic |
+|---|---|---|---|
+| Automated lab | 245 (16 of 16) | 257 (16 of 16) | never (2 of 16) |
+| Conventional lab | 458 (11 of 16) | 569 (10 of 16) | never (1 of 16) |
+
+There the automated lab with a network got to T3 about twice as fast as the conventional lab with the same network,
+with a best alloy of 0.82 by year two against 0.77-0.78. Its heuristic was held back by a cold-melt trap that round
+6e's `cold` removed (16.3), so its heuristic column doesn't carry over.
+
+**The pilots** (two years on this job's runner, under the pin; rows in
+[`checks/r6g/pilot_rows`](../out/twin6/checks/r6g/pilot_rows), the arms in
+[`table6g.md`](../out/twin6/checks/r6g/table6g.md) and each seed in
+[`perseed6g.md`](../out/twin6/checks/r6g/perseed6g.md)). The expert ran 3 seeds in each lab; the conventional lab's
+pKGFN 3 seeds with `keepsim` alone and the same 3 with both fixes; its BOFN 2 seeds with `keepsim` alone and seed 0
+with both fixes. Each is set beside the same seed's tier 1b row: the networks before the fixes, and for the expert the
+heuristic (aluminum) or the funnel (copper).
+
+**Aluminum** (two years; `-` is not reached by day 730)
+
+| Lab, planner (round 6g pilot) | Against (tier 1b, same seed) | Seed | T3 day | Within 5 % day | New alloys by year 2 | Best by year 2 |
+|---|---|---|---|---|---|---|
+| Conventional, pKGFN (keepsim only) | pKGFN | 0 | 722 → 270 | - → - | 27 → 52 | 0.760 → 0.789 |
+| Conventional, pKGFN (keepsim only) | pKGFN | 1 | 221 → 254 | - → 429 | 49 → 49 | 0.807 → 0.818 |
+| Conventional, pKGFN (keepsim only) | pKGFN | 2 | 429 → 299 | - → 355 | 24 → 97 | 0.785 → 0.827 |
+| Conventional, pKGFN (both fixes) | pKGFN | 0 | 722 → 243 | - → - | 27 → 85 | 0.760 → 0.790 |
+| Conventional, pKGFN (both fixes) | pKGFN | 1 | 221 → 274 | - → 325 | 49 → 84 | 0.807 → 0.827 |
+| Conventional, pKGFN (both fixes) | pKGFN | 2 | 429 → 277 | - → 449 | 24 → 78 | 0.785 → 0.850 |
+| Conventional, BOFN (keepsim only) | BOFN | 0 | 542 → - | - → - | 16 → 29 | 0.795 → 0.744 |
+| Conventional, BOFN (keepsim only) | BOFN | 1 | 316 → 337 | - → - | 37 → 39 | 0.791 → 0.806 |
+| Conventional, BOFN (both fixes) | BOFN | 0 | 542 → 263 | - → 649 | 16 → 92 | 0.795 → 0.813 |
+| Conventional, expert | heuristic | 0 | - → - | - → - | 117 → 184 | 0.740 → 0.747 |
+| Conventional, expert | heuristic | 1 | 249 → - | - → - | 125 → 195 | 0.784 → 0.661 |
+| Conventional, expert | heuristic | 2 | - → 618 | - → - | 125 → 183 | 0.656 → 0.781 |
+| Automated, expert | heuristic | 0 | 673 → 389 | - → - | 635 → 229 | 0.755 → 0.750 |
+| Automated, expert | heuristic | 1 | 189 → - | - → - | 738 → 279 | 0.778 → 0.697 |
+| Automated, expert | heuristic | 2 | - → 347 | - → - | 688 → 209 | 0.689 → 0.782 |
+
+**Copper** (two years; `-` is not reached by day 730)
+
+| Lab, planner (round 6g pilot) | Against (tier 1b, same seed) | Seed | T3 day | Within 5 % day | New alloys by year 2 | Best by year 2 |
+|---|---|---|---|---|---|---|
+| Conventional, pKGFN (keepsim only) | pKGFN | 0 | 649 → - | - → - | 5 → 5 | 0.710 → 0.665 |
+| Conventional, pKGFN (keepsim only) | pKGFN | 1 | - → - | - → - | 2 → 3 | 0.000 → 0.672 |
+| Conventional, pKGFN (keepsim only) | pKGFN | 2 | 415 → - | 415 → - | 3 → 4 | 0.721 → 0.450 |
+| Conventional, pKGFN (both fixes) | pKGFN | 0 | 649 → - | - → - | 5 → 4 | 0.710 → 0.673 |
+| Conventional, pKGFN (both fixes) | pKGFN | 1 | - → - | - → - | 2 → 4 | 0.000 → 0.665 |
+| Conventional, pKGFN (both fixes) | pKGFN | 2 | 415 → - | 415 → - | 3 → 3 | 0.721 → 0.675 |
+| Conventional, BOFN (keepsim only) | BOFN | 0 | - → - | - → - | 5 → 4 | 0.691 → 0.640 |
+| Conventional, BOFN (keepsim only) | BOFN | 1 | - → - | - → - | 3 → 3 | 0.633 → 0.672 |
+| Conventional, BOFN (both fixes) | BOFN | 0 | - → - | - → - | 5 → 4 | 0.691 → 0.681 |
+| Conventional, expert | funnel | 0 | - → - | - → - | 6 → 6 | 0.684 → 0.641 |
+| Conventional, expert | funnel | 1 | - → - | - → - | 6 → 6 | 0.693 → 0.399 |
+| Conventional, expert | funnel | 2 | - → - | - → - | 5 → 7 | 0.686 → 0.623 |
+| Automated, expert | funnel | 0 | 373 → 451 | 435 → 451 | 291 → 77 | 0.744 → 0.722 |
+| Automated, expert | funnel | 1 | 485 → 400 | - → 400 | 329 → 166 | 0.711 → 0.722 |
+| Automated, expert | funnel | 2 | 572 → 466 | - → - | 260 → 81 | 0.716 → 0.717 |
+
+Aluminum lots made, builds and new alloys tested by year two (each pilot):
+
+| Conventional lab | Lots | Builds | New alloys tested |
+|---|---|---|---|
+| pKGFN, `keepsim` only (seeds 0, 1, 2) | 219, 220, 210 | 74, 86, 125 | 52, 49, 97 |
+| pKGFN, both fixes (seeds 0, 1, 2) | 211, 212, 220 | 143, 125, 112 | 85, 84, 78 |
+| BOFN, `keepsim` only (seeds 0, 1) | 225, 223 | 48, 79 | 29, 39 |
+| BOFN, both fixes (seed 0) | 220 | 136 | 92 |
+| expert (seeds 0, 1, 2) | 208, 218, 206 | 197, 204, 194 | 184, 195, 183 |
+
+**The 2 × 2 so far** (two years; tier 1's cell is an older engine with GPs capped and the networks' mis-settings, so
+it stands in until `r6g_arms_orc` or `r6g_arms_cap` runs):
+
+| Aluminum | AI planner | Conventional planner (`expert`, 3 pilots) |
+|---|---|---|
+| Automated lab | pKGFN (tier 1, 16 seeds): T3 on day 257 in 16 of 16, within 5 % on day 515 in 11 of 16, best 0.823 | T3 in 2 of 3 (days 347, 389), within 5 % in 0 of 3, best 0.750 |
+| Conventional lab | pKGFN with both fixes (3 pilots): T3 in 3 of 3 (median day 274), within 5 % in 2 of 3, best 0.827 | T3 in 1 of 3 (day 618), within 5 % in 0 of 3, best 0.747 |
+
+| Copper | AI planner | Conventional planner (`expert`, 3 pilots) |
+|---|---|---|
+| Automated lab | pKGFN (tier 1): T3 on day 552 in 11 of 16, best 0.741 | T3 in 3 of 3 (median day 451), best 0.722 |
+| Conventional lab | pKGFN with both fixes: T3 in 0 of 3, best 0.673 | T3 in 0 of 3, best 0.623 |
+
+What it says so far, on few seeds:
+
+* **Aluminum: the AI's share is large in both labs.** In the conventional lab, pKGFN with both fixes reached T3 in every
+  seed and came within 5 % of the oracle's best in two of three; the expert reached T3 in one of three. Automation's
+  share with the expert is modest (2 of 3 seeds against 1 of 3, best 0.750 against 0.747): the expert's search, not
+  its throughput, is what limits it.
+* **Copper: automation's share is large.** The conventional lab's partners' DED sessions bind it whatever plans its
+  alloys (no planner reached T3 in two years); the automated lab with the expert reached it in all three seeds.
+* **Whether automation adds to the AI on aluminum can't be read yet.** The conventional lab's pKGFN with both fixes
+  (T3 at a median 274 days, within 5 % in 2 of 3) is about where tier 1's automated pKGFN was (257 days, 11 of 16),
+  but tier 1 is an older engine with both mis-settings, and on copper its rows are slower than the automated lab's
+  expert pilots. If the 2 × 2 bears it out, aluminum is bound by search, where the AI's share is, and copper by
+  throughput, where automation's is: an AI planner needs 8-12 new alloys to aluminum's T3, which the shared atomizer
+  can make during the build-out, while copper's DED sessions hold the conventional lab to a handful a year whatever
+  plans them.
+
+### 18.6 The plans and what they cost
+
+Cut on the final twin tree `b44b98b` (commit `b6ddfa2`, which added `atomstd`) by
+[`slices/cut_r6g.sh`](../out/twin6/slices/cut_r6g.sh), with the seconds from
+[`checks/r6g/cost6g.py`](../out/twin6/checks/r6g/cost6g.py) reading the pilots' rows
+([`checks/r6g/pilot_rows`](../out/twin6/checks/r6g/pilot_rows)). The tree moved twice after the first cut (on
+`b2525a3`): two older grid tests failed on round 6g's five-year 2 × 2 (round 6's asked every sensitivity for its three
+policies, round 6c's asked every sensitivity to run two years), and fixing them gave `a29fb72` with no run changed;
+then `atomstd` gave `b44b98b`, which changes the networks' aluminum runs. The plans were re-cut each time.
+[`checks/r6g/plans_check.py`](../out/twin6/checks/r6g/plans_check.py) checks that each plan's tree is the branch
+head's, its jobs and ids check (`ci/twin_slices.py`), and each of the 352 runs is in exactly one plan
+([`plans_check.json`](../out/twin6/checks/r6g/plans_check.json)). Nothing was dispatched.
+
+| Plan | What | Runs | CPU-hours | Where | Wall time |
+|---|---|---|---|---|---|
+| `r6g_arms` | the expert in both labs, the conventional lab's BOFN and pKGFN with both fixes, five years | 64 | 91 | Actions, 12 jobs | one wave, 2.3 h on a 9V45 |
+| `r6g_arms_orc` | the automated lab's BOFN and pKGFN with both fixes, uncapped, five years | 32 | 27,689 | ORC, 8 jobs | 53 waves of 19 h: about six weeks, as each run is sequential |
+| `r6g_arms_cap` | the same with their GPs capped (`no6c-uncap`), the fallback | 32 | 1,417 | Actions, 8 jobs | 10 waves, about 52 h on a 9V45 |
+| `r6g_sens` | `dec_none` and `dec_slow` (the expert in both labs, the conventional lab's networks), `xbatch-8`, `xdecide-0` and `xdecide-8`, two years | 224 | 103 | Actions, 18 jobs | one wave, 1.7 h |
+
+What each costs: the expert from its two-year pilots on this job's EPYC 9V45 (0.31 h for two years, scaled to five); the
+conventional lab's networks from tier 1b's own rows, times 1.25 for the larger nodes the fixes give them (their two-year
+pilots with both fixes took 0.58-0.63 CPU-hours, 0.47-0.59 with `keepsim` alone; scaled to five years both are under
+tier 1b's own rows, so the packing didn't change); the automated lab's uncapped networks from round 6f's cost model
+(about 1,005 and 726 CPU-hours a run for pKGFN and BOFN); their capped fallback from tier 1's own capped two-year runs
+plus tier 1's rate a day after.
+
+**Which automated × AI plan.** The uncapped runs are round 6f's standard and take about six weeks on ORC. The capped
+fallback runs in about two days on Actions, with GPs as they were before round 6f (600 rows), which is the engine
+tier 1's 2 × 2 used. For the video, the capped fallback gives numbers this month; the uncapped plan is the one to
+cite. Both can run.
+
+**To run**, on Actions from the workflow on `main`, with the plans' tree `b44b98b`, the 2 × 2 first:
+
+```bash
+gh workflow run twin-slices.yml --repo vertical-cloud-lab/byu-vcl --ref main \
+  -f branch=claude/twin-round6 -f plan=out/twin6/slices/r6g_arms.json -f jobs=1,2,3,4,5,6,7,8,9,10,11,12
+gh workflow run twin-slices.yml --repo vertical-cloud-lab/byu-vcl --ref main \
+  -f branch=claude/twin-round6 -f plan=out/twin6/slices/r6g_arms_cap.json -f jobs=8,7,6,5,4,3,2,1
+```
+
+then, when those have started their waves, `r6g_sens.json` with `jobs=1,...,18`. Each next wave of `r6g_arms_cap` is
+the same command with `-f resume_run_id=<the previous wave's run id>`, until its `status.md` lists nothing. On ORC:
+
+```bash
+CONSTRAINT=zen3 MEM=192G HOURS=19 bash ~/byu-vcl/hpc/byu_rc/orc.sh submit twin out/twin6/slices/r6g_arms_orc.json
+```
+
+with a cron line like 17.11's. Submit it before anything in `twin/` changes. Then `python -m twin.bench6 fold`, and
+`python out/twin6/checks/r6g/table6g.py` and `fig6g.py` read the new rows.
+
+### 18.7 The comparison to lead with, and the video's cards
+
+**Lead with the automated lab and an AI planner against the conventional lab and the expert planner**, on days to
+each metal's hardest target and the money spent by then, with the 2 × 2 behind it:
+
+* **It is the comparison the video's story makes** (a lab with AI and automation against one with neither), and the
+  only one where each lab runs a planner it would plausibly run: a robot cell fed by a model, a group of people
+  choosing at their meeting.
+* **The 2 × 2 splits the gain.** Automation's share is the automated lab against the conventional lab with the same
+  planner (the expert, or pKGFN); the AI's share is pKGFN against the expert in the same lab. BOFN is the second AI
+  planner.
+* **Not the heuristic.** It isn't a conventional lab (18.4), and on aluminum it stops at about 0.78, so it can't show
+  what more throughput buys. Copper's funnel reads the truth's coefficients, so it is no baseline there either. It stays
+  in the record as tier 1b's arm and as the bound on a group that would try every reference alloy's neighbors at once.
+* **Hardest target, and a harder one for aluminum.** T3 is 0.747 and one step from a published alloy (18.1). Report
+  the days to within 5 % of the oracle's best (0.813, round 6c's decade measure) beside it: that is where the planners
+  differ.
+* **Be ready for aluminum to credit the AI more than automation** (18.5). The lead comparison holds either way; the
+  2 × 2 then says which part of the gain is which, per metal.
+
+**Close on days and money to the hardest target, not cost per alloy.** Cost per alloy rewards testing many cheap
+alloys and punishes choosing well. The automated lab's heuristic tests eight times as many alloys as the conventional
+lab's and comes out level per alloy, while reaching aluminum's T3 on the same day. With an AI planner it goes the other
+way: tier 1's automated lab with pKGFN tested 149 new alloys in two years at $71k each, against $8.4k for the
+conventional lab's heuristic, and reached both of aluminum's hard targets sooner. Days to the hardest target is what a
+sponsor buys; the money spent by then, build-out included, is what it cost. Show the equipment part of that money
+apart, since it keeps working after the campaign. By the day it reached aluminum's T3 the automated lab (tier 1b) had
+spent $5.71M, $3.44M of it on equipment; by year three $11.8M, $3.48M of it equipment. Drop "alloys tested" from the
+close for the same reason as cost per alloy: with an AI planner, fewer alloys is the point.
+
+**The cards.** The video reads three years (day 1096) and 16 seeds. The middle column is the video's own numbers.
+The recommended ones should come from the 2 × 2's rows once they are folded (`table6g.py` reads them: medians, a seed
+that never reaches a target counting as later than any that did); until then the provisional numbers are from the rows
+that exist, two years, with tier 1 standing in for the automated lab with pKGFN and 3 pilots for the expert.
+
+| Card | What it shows now (tier 1b `fast`, both labs) | Recommended |
+|---|---|---|
+| Y2: best alloy found, 3 years | aluminum bands level (T3 near day 250 in both); copper: automated reaches T3 in 16 of 16 (day 349), conventional in 8 of 16 in five years | the lead arms' bands, with the within-5 % line drawn. Provisional, best by year two: aluminum 0.823 (automated, pKGFN, tier 1) against 0.747 (conventional, expert, 3 pilots); copper 0.741 against 0.623 |
+| Y3: days to the first aluminum target, conventional lab | pKGFN 204, GP-BO 264, heuristic 82 | the 2 × 2 on days to aluminum's T3 and to within 5 % of the oracle's best. Provisional: automated × pKGFN 257 and 515 days (16 and 11 of 16 seeds, tier 1); automated × expert, T3 in 2 of 3 by day 730; conventional × pKGFN with both fixes, T3 in 3 of 3 (median 274 days) and within 5 % in 2 of 3; conventional × expert, T3 in 1 of 3 (day 618) |
+| Close: days to the hardest copper target | automated 349 days, 16 of 16; conventional 8 of 16 reach it | days to each metal's T3, lead arms. Provisional: aluminum 257 days (16 of 16) against 1 of 3 seeds by day 730; copper 552 days (11 of 16) against 0 of 3 by day 730 |
+| Close: alloys tested in 3 years | 1,579 against 197 | drop: with an AI planner, fewer alloys is the point. If it stays, beside the days: provisional, 149 against 190 new alloys by year two (both metals) |
+| Close: cost per alloy, build-out included | $7,490 against $7,680 | replace with the whole lab's spending by the day aluminum's T3 was reached, the equipment part shown apart. Provisional: $5.27M, $4.23M of it equipment (automated × pKGFN, tier 1), against $0.87M by day 618 for the one conventional expert seed that got there |
+
+With the arms that exist now (tier 1b `fast`), the money spent by the day each lab reached aluminum's T3 was $5.7M
+(the whole automated lab, build-out included) against $0.41M; $3.31M against $0.24M as aluminum's share of each lab.
+For copper's T3 it was $6.9M for the automated lab; the conventional lab's 8 seeds that got there in five years had
+spent $1.19M.
+
+### 18.8 Checks
+
+* **Prefix identity holds within a CPU family, not always across Intel and AMD, for the networks.** The grid ran
+  the conventional lab's pKGFN and BOFN twice on the same twin tree (`619127a`): five years (tier 1b) and ten (the
+  decade plans), 12 seeds each. All 16 seed pairs that ran on AMD EPYCs both times give the same aluminum results to
+  day 1826. Of the 8 pairs with one copy on an Intel Xeon, 4 part, on days 137, 438, 1583 and 1654, and 4 match. The
+  heuristic's 12 pairs all match, mixed ones included. So the Intel runners' last-bit differences in torch's BLAS and
+  vector math (13.1: accepted with a warning because the short check runs matched) do reach the long network runs.
+  Each such row is a valid run of the model but not the row an AMD runner makes. Pinning the network plans to AMD
+  runners, or a longer check run, is for a later round. Reusing decade rows as five-year rows is exact on AMD.
+* **Tests** on tree `b44b98b`: `test_round6g.py` (9: the switches and ids, the experiments, working hours and
+  meetings, the expert's binding and one-factor moves, the switches leaving the heuristic alone, keepsim restoring a
+  dropped candidate, atomstd keeping the standard settings and the 30 g need for aluminum and leaving copper alone, the
+  expert in both labs), `test_think6.py`, `test_round6c.py` (20), and the grid and plan tests of
+  `test_round6.py`, `test_round6b.py` and `test_saas6.py` pass. The first cut's tree failed two older grid tests
+  (18.6), now fixed.
+* **The GP checks on the final tree.** `python -m twin.gpcheck6` and `python -m twin.gpcheck6 resume` on tree
+  `b44b98b` (commit `b6ddfa2`), on this job's EPYC 9V45 under the portable pin: every probe and short run matches the
+  references, and every run stopped and carried on in a second interpreter matches the unbroken one
+  ([`gpcheck_check_b6ddfa2.json`](../out/twin6/checks/gpcheck_check_b6ddfa2.json),
+  [`gpcheck_resume_b6ddfa2.json`](../out/twin6/checks/gpcheck_resume_b6ddfa2.json)). The check passed on `a29fb72` too
+  ([`gpcheck_check_8cb6ca4.json`](../out/twin6/checks/gpcheck_check_8cb6ca4.json)). A round 6g twin saved and loaded
+  by the checkpoint's pickler keeps its switches (`r6g` and each network's `atom_std`).
+* **The plans** (`plans_check.py`): every plan's tree is the branch head's, its jobs and ids pass
+  `ci/twin_slices.py`, and the 352 runs are each in exactly one plan.
+* **Pinned runs stop and carry on exactly.** A round 6g pilot of the conventional lab's pKGFN (seed 0) stopped and
+  saved on day 160 (horizons 730 and 1826 alike: 34 lots, 7 builds, 6 tests) or day 400 (115 lots, 31 builds, 21
+  tests) matches the unbroken two-year run's test days exactly; so do the GP-fit check's runs (18.3).
+
+### 18.9 Left for later
+
+* **A round 6g GP reference.** The GP checks pass on the final tree, but their short runs are round 6, 6b and 6c's
+  engines: none has round 6g's switches on or the expert. `keepsim` adds no numerics (it restores a candidate and its
+  open-CALPHAD result) and `atomstd` changes which atomizer setting is chosen, not how a GP is fitted; a round 6g
+  pilot stopped on day 160 or 400 and saved gave the unbroken run's tests exactly. A `write-r6g` reference would make
+  that a check.
+* **The Intel runners** (18.8): pin the network plans to AMD runners, or make the slice check run long enough to catch
+  what the short runs miss.
+* **The networks' prior.** Their aluminum prior uses the funnel's proxy, whose coefficients are the truth's (18.3).
+  It helps them, so it can't explain this round's result, but it should be replaced by literature values.
+* **The expert's base rule** (18.4): a variant that treats a strong alloy that prints porous or cracked as promising,
+  and tunes the print, would sit between the expert and the heuristic. Its sensitivities (`xbatch`, `xdecide`) don't
+  cover that.
+* **An R&D atomization service.** Small-batch custom atomization services exist (Amazemet sells runs from 50 g); a
+  route like it would let either lab make more aluminum powder during the build-out. It would help both labs the
+  same way unless only the automated lab used it.
+* **Aluminum's T3.** It sits one step from a published alloy (18.1). A target past the heuristic's ceiling (within 5 %
+  of the oracle's best is round 6c's) separates the planners; whether T3 should move is Sterling's call.
