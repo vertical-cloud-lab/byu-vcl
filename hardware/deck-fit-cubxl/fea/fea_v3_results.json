@@ -1,0 +1,45 @@
+{
+ "E_MPa": 2600.0,
+ "nu": 0.35,
+ "mesh_mm": 0.45,
+ "latch_geometry": {
+  "meets_edge_mm_down": 8.649940720943896,
+  "seated_deflection": 0.2451141460153412,
+  "free_lift": 0.0,
+  "tip_deflection": 0.5600000000000005,
+  "no_lift_decks": [
+   8.649940720943896,
+   9.44970360471948
+  ]
+ },
+ "arm": {
+  "deflection_mm": 0.5600000000000005,
+  "F_N": 5.13947,
+  "k_N_per_mm": 9.177624999999992,
+  "root_peak_strain_pct": 0.8910554150408145,
+  "root_peak_vm_MPa": 27.00195865985264,
+  "root_peak_at": [
+   5.11,
+   -6.5,
+   -8.35
+  ],
+  "load_point_peak_strain_pct": 5.3883146971609674,
+  "arm_free_end_inward_mm": 0.806224,
+  "min_vertical_gap_arm_top_to_chamfer_mm": 0.4610342499999991,
+  "n_nodes": 232327
+ },
+ "spring": {
+  "deflection_mm": 0.12000000000000036,
+  "F_N": 5.660953,
+  "k_N_per_mm": 47.1746083333332,
+  "beam_peak_strain_pct": 0.6437463768280053,
+  "beam_peak_vm_MPa": 17.37087221339272,
+  "beam_peak_at": [
+   5.2,
+   6.83,
+   -3.17
+  ],
+  "load_point_peak_strain_pct": 0.6437463768280053,
+  "n_nodes": 229347
+ }
+}
