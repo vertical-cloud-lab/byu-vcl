@@ -35,10 +35,13 @@ NUMBERS = json.loads((HERE / "numbers_v3.json").read_text()) if (HERE / "numbers
 
 SOURCES_NEW = {
     "repowder_model": dict(
-        what="the lab's own model of its ultrasonic atomizer (byu-vcl vertical-lab/repowder/model.py, issue 124's "
-             "port): every part from video frames, measurements on the machine and the maker's figures, cut at "
-             "the furnace axis. The plate at 45 degrees and the upper sonotrode are measured (DAL #159, #161); the "
-             "crucible, coil and chamber are scaled; see README_v3 'Atomizer geometry'",
+        what="the lab's own model of its ultrasonic atomizer (byu-vcl vertical-lab/repowder/model.py), cut at the "
+             "furnace axis. Measured on the machine: the stack's plate (4.71 x 0.82 in) and upper sonotrode "
+             "(0.785 x 2.23 in, W-Ni-Fe), and the plate square to the stack at 45 degrees (DAL #159, formerly "
+             "byu-vcl #261, 8 Oct 2026). Copied from DAL #152 (formerly #222): the crucible (Indutherm's GU500 section scaled to AMAZEMET's 225 cm3), sealing "
+             "rod, holder arm and coil. Proportioned from training-video frames to the maker's envelope (1000 x 800 "
+             "x 1600 mm): the chamber, its 45-degree floor, the furnace body (about +-15 %); see README 'Sources of "
+             "the geometry'",
         url="vertical-lab/repowder/model.py"),
     "dal_cone": dict(
         what="the outlet cone, measured: KF-50 flange OD 75.89 mm, bore 48.88 mm, sealing face 240 mm above the floor "
@@ -75,23 +78,27 @@ def at(shot, dt):
 
 # ------------------------------------------------------------------------------------------------ the new shots
 H1A = S("H1a", "P2", "footage", "Real (the lab's footage)",
-        "The lab's own atomizer at work, full frame, at its own frame rate: through the view port, the melt jet lands "
-        "on the tip of the tilted plate and throws a wide spray of droplets. The video is portrait, so it stands in "
-        "the middle at full height over a blurred, darkened copy of itself. Its own sound plays; no narration until "
-        "the last second, when the voice comes in over the footage's sound, which ducks under it.",
-        "the footage's own (a phone held at the view port), a 3 % push-in",
-        on_screen=[T(at("H1a", 0.4), at("H1a", 8.7), "Real footage: the lab's atomizer, Nov 10, 2026", "caption")],
+        "The lab's own atomizer at work, full frame, continuous at 30 fps in real time (DAL's teaser footage of the "
+        "Nov 10, 2026 run, footage_v3.json): through the view port, the melt stream lands on the plate and throws a "
+        "spray of droplets. The clip is portrait, so it stands in the middle at full height over a blurred, darkened "
+        "copy of itself. It plays on its own for 8 s, then the narration comes in over it. The lab's copies of the "
+        "clip have no sound track and YouTube refused this run's downloads of the original, so it plays silent; "
+        "footage_v3.json takes a clip with sound as a drop-in, which narrate_v3.py mixes in, ducked under the voice.",
+        "the footage's own (a phone held at the view port)",
+        on_screen=[T(at("H1a", 0.0), at("H1a", 9.0), "The lab's atomizer, Nov 10, 2026, real time", "caption")],
         narration=[],
         sources=["footage_h1a", "lab_footage"])
 
 H1B = S("H1b", "P2", "closeup+graphic", "Simulated (left, the lab's model), none (right, a schematic)",
         "Ultrasonic against gas. Left 55 %: the lab's model of its ultrasonic atomizer, cut away at its mid-plane "
-        "(repowder/model.py): the crucible in its coil, the sealing rod up, a thin stream falling to the plate at 45 "
-        "degrees, droplets flying off its face and running down the 45-degree floor to the outlet cone and the cup. "
-        "Right: a gas atomization tower as a schematic (a melt stream broken up by a ring of gas jets, a plume), "
-        "with a person for scale. One comparison at a time under each, while the narration names it: '~40 kHz' by "
-        "the plate, then the batch per run, then the cost per run.",
-        "left: a slow 8-degree arc around the cutaway, from the crucible down to the plate; right: 2D",
+        "(repowder/model.py, with DAL's measured outlet cone and collection cup): the crucible in its coil, the "
+        "sealing rod up, a thin stream falling to the plate at 45 degrees, droplets leaving its face (along its "
+        "normal: up and to the right, as in the footage) and running down the 45-degree floor to the cone and the "
+        "cup. Right 45 %: a gas atomizer as a schematic (v2's: a melt stream broken up by a ring of gas jets into a "
+        "plume). One comparison at a time, while the narration names it: 'Plate, ~40 kHz' by the plate, then the "
+        "melt per run, then the cost per run.",
+        "left: one slow push-in from the whole machine to the furnace and the chamber (3.5 to 2.5 m, 8 degrees of "
+        "arc); right: 2D",
         on_screen=[T(at("H1b", 0.2), at("H1b", 12.6), "Ultrasonic", "title"),
                    T(at("H1b", 0.2), at("H1b", 12.6), "Gas", "title")],
         narration=[],
@@ -100,20 +107,23 @@ H1B = S("H1b", "P2", "closeup+graphic", "Simulated (left, the lab's model), none
 L3 = S("L3", "P3", "closeup", "Simulated",
        "The lab's model of its ultrasonic atomizer, cut away at its mid-plane (repowder/model.py), at 1:1: the charge "
        "molten in the crucible inside the induction coil, the sealing rod lifted, a thin stream falling from the "
-       "nozzle onto the tungsten-coated plate at 45 degrees, the plate vibrating (exaggerated), droplets thrown off "
-       "its face, freezing in the argon and running down the 45-degree floor into the measured outlet cone (DAL's "
-       "STEP) and the cup. The spray is slowed to about a fifth. Inset: Ultrasonic lit.",
-       "one continuous move: from the crucible and coil, down the stream to the plate, then back to show the floor "
-       "and the cone (within 25 degrees of square to the cut, so the cut faces face the camera)",
+       "nozzle onto the plate at the end of the ultrasonic stack, at 45 degrees, the stack shaking (exaggerated), "
+       "droplets thrown off the plate's face, freezing in the argon, running down the 45-degree floor and falling "
+       "through the measured outlet cone (DAL's STEP) into the collection cup (DAL's stock cup), where a heap grows. "
+       "The spray is slowed to about a fifth. Labels: Melt, Plate ~40 kHz, Powder to the cup. Inset: Ultrasonic lit.",
+       "one continuous move: from the crucible and coil, down the stream to the plate (from above and to the left: "
+       "from straight in front the plate is edge-on), then back to show the floor, the cone and the cup",
        narration=[],
        sources=["repowder_model", "dal_cone", "footage_h1a"], stations=["atomizer"], inset="ultrasonic", unreal=True)
 
 L6A = S("L6a", "P3", "closeup", "Simulated",
-        "The wire EDM cuts the E8 bars free of the build plate, the brass wire running between its guides, sparks at "
-        "the cut. Each bar comes free and drops into its catch below the plate; then the robot's gripper comes in and "
-        "picks one bar up by its grip end and lifts it out. The catch follows byu-vcl PR 328's design (see README_v3).",
-        "two continuous moves: along the wire as it cuts, then down to the catch as the bar lands and the gripper "
-        "picks it",
+        "The build plate stands on edge against an angle plate, its face to the camera. The wire EDM's vertical brass "
+        "wire slices across the face, sparks at the cut, and cuts the three E8 bars off it. Each bar drops into its "
+        "slot in the catch under the plate (PR 328's comb with ejector pins) and leans in it. The wire parks; an "
+        "ejector pin lifts the outer bar 65 mm; the UR10e on the MiR250 comes in level, closes on the bar's upper grip "
+        "end, lifts it 75 mm and draws it out. The other parts stay on the plate (no catch is designed for them). "
+        "Labels: Catch, Grip end. Inset: E8 bars lit; it steps aside from 112.4 s while the arm reaches in under it.",
+        "one continuous move: from the front left along the cut, then out and up as the arm comes in",
         narration=[],
         sources=["edm_catch", "scene"], stations=["edm"], inset="e8_bars", unreal=True)
 
@@ -122,13 +132,16 @@ NEW = {"H1a": H1A, "H1b": H1B, "L3": L3, "L6a": L6A}
 # The narration for the new shots and the changed lines (anchors in v3 seconds; narrate_v3.py places and checks them).
 # Every line must pass cringe-filter score -c any below zero with no lint findings.
 NEW_LINES = {
-    "H1b": [(at("H1a", 8.0), "Ultrasonic atomization makes powder in small batches, in house. A thin stream of melt "
-                             "lands on a vibrating plate and leaves as fine droplets."),
-            (at("H1b", 8.6), "Gas atomization needs a large melt for every composition.")],
-    "L3": [(at("L3", 0.3), "Then the charge melts and runs onto the vibrating plate in a thin stream, and the plate "
-                           "throws it off as fine powder.")],
-    "L6a": [(at("L6a", 0.3), "Wire EDM cuts the parts free. Each bar drops into a catch, and the robot picks it up.")],
-    # v2's L6 line, its second half, placed so that "break" lands on the bar's break (L6b + 2.3 s)
+    # "drips" in v2 becomes "pours" (the rePOWDER's melt leaves the nozzle as a thin stream, not drops); "A thin stream
+    # of melt lands on ..." scored +1.03 on cringe-filter, so the stream is named in L3's close-up instead
+    "H1b": [(at("H1a", 8.0), "Ultrasonic atomization makes powder in small batches, in house. Melt pours onto a "
+                             "vibrating plate and leaves as fine droplets."),
+            (at("H1b", 7.8), "Gas atomization needs a large melt for every composition.")],
+    "L3": [(at("L3", 0.3), "Then the charge melts and falls in a thin stream onto the vibrating plate, which throws it "
+                           "off as fine powder.")],
+    "L6a": [(at("L6a", 0.25), "Wire EDM cuts the bars free into a catch, and the robot picks each one up.")],
+    # v2's L6 line, its second half: narrate_v3.py places it so that the pause after "break" starts as the bar breaks
+    # (L6b + 2.3 s); it may run on into L6c
     "L6b": [(at("L6b", -0.6), "Bars are pulled until they neck and break, and a microscope shows the structure behind "
                               "each result.")],
 }
@@ -205,7 +218,7 @@ def main():
         for n in s["narration"]:
             o = old.get((s["id"], n["text"]))
             if o:
-                for k in ("start", "end", "cringe_score", "cringe_lint"):
+                for k in ("start", "end", "cringe_score", "cringe_lint", "from_v2", "bound_by"):
                     if k in o:
                         n[k] = o[k]
     parts = [dict(id="P1", title="Why", start=0.0, end=TM.SPAN3["W3"][1]),
@@ -223,7 +236,8 @@ def main():
                 layout=V2SHOTS["layout"], parts=parts, shots=shots, sources=sources,
                 time_map="timemap_v3.py: v3 time -> v2 time for every v2 piece (lin: 1:1, warp: C1, faster in the "
                          "middle, only where nothing is said); new: H1a, H1b, L3, L6a",
-                narration=(json.loads(out.read_text()).get("narration") if out.exists() else None))
+                narration=(json.loads(out.read_text()).get("narration") if out.exists() else None),
+                cues=(json.loads(out.read_text()).get("cues", {}) if out.exists() else {}))
     out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     write_md(data)
     print(f"wrote {out.name} and storyboard_v3.md: {len(shots)} shots, {TM.TOTAL:.1f} s")

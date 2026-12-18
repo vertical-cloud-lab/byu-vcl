@@ -144,11 +144,23 @@
    "narration": [
     {
      "anchor": 1.0,
-     "text": "Metal printing already pays off in rocket engines."
+     "start": 1.0,
+     "end": 4.08,
+     "text": "Metal printing already pays off in rocket engines.",
+     "cringe_score": -0.779,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "W1"
     },
     {
      "anchor": 4.8,
-     "text": "Printing this rocket engine part removed almost all of its welds."
+     "start": 4.8,
+     "end": 8.85,
+     "text": "Printing this rocket engine part removed almost all of its welds.",
+     "cringe_score": -0.829,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "W1"
     }
    ],
    "sources": [
@@ -184,7 +196,8 @@
       11.0
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 1.55
   },
   {
    "id": "W2",
@@ -220,7 +233,13 @@
    "narration": [
     {
      "anchor": 10.9,
-     "text": "But the aluminum alloys that print well depend on elements the country mostly imports, such as scandium."
+     "start": 10.9,
+     "end": 17.07,
+     "text": "But the aluminum alloys that print well depend on elements the country mostly imports, such as scandium.",
+     "cringe_score": -0.119,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "W2"
     }
    ],
    "sources": [
@@ -255,7 +274,8 @@
       22.0
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 2.23
   },
   {
    "id": "W3",
@@ -323,7 +343,13 @@
    "narration": [
     {
      "anchor": 19.8,
-     "text": "And each new composition is costly to make the usual way, so few are tried, in a space far too large to test one by one."
+     "start": 19.8,
+     "end": 27.65,
+     "text": "And each new composition is costly to make the usual way, so few are tried, in a space far too large to test one by one.",
+     "cringe_score": -2.301,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "W3"
     }
    ],
    "sources": [
@@ -347,7 +373,8 @@
       31.5
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 1.15
   },
   {
    "id": "H1a",
@@ -391,7 +418,8 @@
      ],
      "t2": null
     }
-   ]
+   ],
+   "narration_slack_s": null
   },
   {
    "id": "H1b",
@@ -427,11 +455,23 @@
    "narration": [
     {
      "anchor": 36.8,
-     "text": "Ultrasonic atomization makes powder in small batches, in house. A thin stream of melt lands on a vibrating plate and leaves as fine droplets."
+     "start": 36.8,
+     "end": 45.32,
+     "text": "Ultrasonic atomization makes powder in small batches, in house. Melt pours onto a vibrating plate and leaves as fine droplets.",
+     "cringe_score": -0.38,
+     "cringe_lint": 0,
+     "from_v2": false,
+     "bound_by": "H1b"
     },
     {
-     "anchor": 46.4,
-     "text": "Gas atomization needs a large melt for every composition."
+     "anchor": null,
+     "start": 45.57,
+     "end": 49.49,
+     "text": "Gas atomization needs a large melt for every composition.",
+     "cringe_score": -0.796,
+     "cringe_lint": 0,
+     "from_v2": false,
+     "bound_by": "H1b"
     }
    ],
    "sources": [
@@ -456,7 +496,8 @@
      ],
      "t2": null
     }
-   ]
+   ],
+   "narration_slack_s": 1.11
   },
   {
    "id": "H2",
@@ -492,19 +533,43 @@
    "narration": [
     {
      "anchor": 51.0,
-     "text": "Making and testing an alloy is a network of steps, each with its own price."
+     "start": 51.0,
+     "end": 55.46,
+     "text": "Making and testing an alloy is a network of steps, each with its own price.",
+     "cringe_score": -0.892,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "H2"
     },
     {
      "anchor": 56.8,
-     "text": "Simulations cost tens of dollars, but builds and tests can cost a hundred times more."
+     "start": 56.8,
+     "end": 62.04,
+     "text": "Simulations cost tens of dollars, but builds and tests can cost a hundred times more.",
+     "cringe_score": -1.703,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "H2"
     },
     {
      "anchor": 63.6,
-     "text": "We give every step its own model, and its uncertainty flows on to the steps after it."
+     "start": 63.6,
+     "end": 68.44,
+     "text": "We give every step its own model, and its uncertainty flows on to the steps after it.",
+     "cringe_score": -4.755,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "H2"
     },
     {
      "anchor": 69.5,
-     "text": "The loop pays for whichever step promises the most gain per dollar. We pick which step to pay for next, as well as which alloy."
+     "start": 69.5,
+     "end": 76.83,
+     "text": "The loop pays for whichever step promises the most gain per dollar. We pick which step to pay for next, as well as which alloy.",
+     "cringe_score": -3.858,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "H2"
     }
    ],
    "sources": [
@@ -594,7 +659,8 @@
       75.5
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 0.57
   },
   {
    "id": "L1",
@@ -613,7 +679,13 @@
    "narration": [
     {
      "anchor": 77.8,
-     "text": "In the lab, a mobile robot carries the samples, and first the doser weighs out the powders."
+     "start": 77.8,
+     "end": 83.13,
+     "text": "In the lab, a mobile robot carries the samples, and first the doser weighs out the powders.",
+     "cringe_score": -0.925,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "L1"
     }
    ],
    "sources": [
@@ -639,7 +711,8 @@
       81.9
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 0.67
   },
   {
    "id": "L2",
@@ -658,7 +731,13 @@
    "narration": [
     {
      "anchor": 84.1,
-     "text": "Next, a press turns them into a solid charge."
+     "start": 84.1,
+     "end": 86.77,
+     "text": "Next, a press turns them into a solid charge.",
+     "cringe_score": -0.796,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "L2"
     }
    ],
    "sources": [
@@ -683,7 +762,8 @@
       86.5
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 1.63
   },
   {
    "id": "L3",
@@ -702,7 +782,13 @@
    "narration": [
     {
      "anchor": 88.7,
-     "text": "Then the charge melts and runs onto the vibrating plate in a thin stream, and the plate throws it off as fine powder."
+     "start": 88.7,
+     "end": 95.03,
+     "text": "Then the charge melts and falls in a thin stream onto the vibrating plate, which throws it off as fine powder.",
+     "cringe_score": -1.895,
+     "cringe_lint": 0,
+     "from_v2": false,
+     "bound_by": "L3"
     }
    ],
    "sources": [
@@ -726,7 +812,8 @@
      ],
      "t2": null
     }
-   ]
+   ],
+   "narration_slack_s": 0.57
   },
   {
    "id": "L4",
@@ -745,7 +832,13 @@
    "narration": [
     {
      "anchor": 95.9,
-     "text": "Sieves keep the sizes a printer can spread."
+     "start": 95.9,
+     "end": 98.28,
+     "text": "Sieves keep the sizes a printer can spread.",
+     "cringe_score": -1.59,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "L4"
     }
    ],
    "sources": [
@@ -770,7 +863,8 @@
       98.5
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 2.32
   },
   {
    "id": "L5",
@@ -830,7 +924,13 @@
    "narration": [
     {
      "anchor": 100.9,
-     "text": "One build plate holds every kind of test part, and each shape feeds its own measurement."
+     "start": 100.9,
+     "end": 105.6,
+     "text": "One build plate holds every kind of test part, and each shape feeds its own measurement.",
+     "cringe_score": -2.117,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "L5"
     }
    ],
    "sources": [
@@ -856,7 +956,8 @@
       107.1
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 3.6
   },
   {
    "id": "L6a",
@@ -874,8 +975,14 @@
    "on_screen": [],
    "narration": [
     {
-     "anchor": 109.5,
-     "text": "Wire EDM cuts the parts free. Each bar drops into a catch, and the robot picks it up."
+     "anchor": 109.45,
+     "start": 109.45,
+     "end": 114.49,
+     "text": "Wire EDM cuts the bars free into a catch, and the robot picks each one up.",
+     "cringe_score": -0.911,
+     "cringe_lint": 0,
+     "from_v2": false,
+     "bound_by": "L6a"
     }
    ],
    "sources": [
@@ -898,7 +1005,8 @@
      ],
      "t2": null
     }
-   ]
+   ],
+   "narration_slack_s": 1.91
   },
   {
    "id": "L6b",
@@ -916,8 +1024,14 @@
    "on_screen": [],
    "narration": [
     {
-     "anchor": 115.8,
-     "text": "Bars are pulled until they neck and break, and a microscope shows the structure behind each result."
+     "anchor": null,
+     "start": 116.43,
+     "end": 122.18,
+     "text": "Bars are pulled until they neck and break, and a microscope shows the structure behind each result.",
+     "cringe_score": -0.925,
+     "cringe_lint": 0,
+     "from_v2": false,
+     "bound_by": "L6c"
     }
    ],
    "sources": [
@@ -945,7 +1059,8 @@
       115.3
      ]
     }
-   ]
+   ],
+   "narration_slack_s": -2.28
   },
   {
    "id": "L6c",
@@ -996,7 +1111,8 @@
       120.5
      ]
     }
-   ]
+   ],
+   "narration_slack_s": null
   },
   {
    "id": "Y1",
@@ -1024,7 +1140,13 @@
    "narration": [
     {
      "anchor": 125.0,
-     "text": "Now, three simulated years. Over the first few months, the room is built out."
+     "start": 125.0,
+     "end": 129.5,
+     "text": "Now, three simulated years. Over the first few months, the room is built out.",
+     "cringe_score": -1.178,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "Y1"
     }
    ],
    "sources": [
@@ -1048,7 +1170,8 @@
       128.5
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 3.1
   },
   {
    "id": "Y2",
@@ -1108,11 +1231,23 @@
    "narration": [
     {
      "anchor": 133.0,
-     "text": "Cheap steps run thousands of times, and costly ones run only when the model expects them to pay off."
+     "start": 133.0,
+     "end": 139.16,
+     "text": "Cheap steps run thousands of times, and costly ones run only when the model expects them to pay off.",
+     "cringe_score": -2.059,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "Y2"
     },
     {
      "anchor": 139.1,
-     "text": "In sixteen simulated runs, both labs reach the aluminum targets at about the same time. For copper, only the automated lab reaches the hardest target every time."
+     "start": 139.41,
+     "end": 150.6,
+     "text": "In sixteen simulated runs, both labs reach the aluminum targets at about the same time. For copper, only the automated lab reaches the hardest target every time.",
+     "cringe_score": -0.484,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "Y2"
     }
    ],
    "sources": [
@@ -1136,7 +1271,8 @@
       147.5
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 1.0
   },
   {
    "id": "Y3",
@@ -1164,7 +1300,13 @@
    "narration": [
     {
      "anchor": 151.75,
-     "text": "In a simulated conventional lab, the network model finds the first aluminum target two months before a standard one."
+     "start": 151.75,
+     "end": 158.95,
+     "text": "In a simulated conventional lab, the network model finds the first aluminum target two months before a standard one.",
+     "cringe_score": -1.014,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "Y3"
     }
    ],
    "sources": [
@@ -1188,7 +1330,8 @@
       155.5
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 0.65
   },
   {
    "id": "C1",
@@ -1256,7 +1399,13 @@
    "narration": [
     {
      "anchor": 160.0,
-     "text": "After three simulated years, the automated lab has tested about eight times as many alloys, and counting what it took to build, each one cost about the same."
+     "start": 160.0,
+     "end": 169.65,
+     "text": "After three simulated years, the automated lab has tested about eight times as many alloys, and counting what it took to build, each one cost about the same.",
+     "cringe_score": -2.094,
+     "cringe_lint": 0,
+     "from_v2": true,
+     "bound_by": "C1"
     }
    ],
    "sources": [
@@ -1280,7 +1429,8 @@
       166.5
      ]
     }
-   ]
+   ],
+   "narration_slack_s": 0.95
   },
   {
    "id": "C2",
@@ -1332,7 +1482,8 @@
       170.5
      ]
     }
-   ]
+   ],
+   "narration_slack_s": null
   }
  ],
  "sources": {
@@ -1414,5 +1565,24 @@
   }
  },
  "time_map": "timemap_v3.py: v3 time -> v2 time for every v2 piece (lin: 1:1, warp: C1, faster in the middle, only where nothing is said); new: H1a, H1b, L3, L6a",
- "narration": null
+ "narration": {
+  "file": "narration_v3.wav",
+  "srt": "narration_v3.srt",
+  "voice": "Kokoro v1.0 af_heart, speed 0.96",
+  "sample_rate": 48000,
+  "loudness_lufs": -16.01,
+  "true_peak_dbtp": -1.49,
+  "words": 374,
+  "margin_s": 0.5,
+  "footage_audio": null,
+  "cringe": "cringe-filter 0.2.0: score -c any < 0 and lint -c any clean, every line",
+  "source": "shots_v3.json (narrate_v3.py)"
+ },
+ "cues": {
+  "h1b_plate": 42.1,
+  "h1b_droplets_end": 45.62,
+  "h1b_melt": 45.67,
+  "h1b_composition": 47.89,
+  "l6a_catch_word": 111.8
+ }
 }

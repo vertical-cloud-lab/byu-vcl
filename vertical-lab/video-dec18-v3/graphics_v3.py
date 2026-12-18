@@ -182,9 +182,9 @@ def h1b_overlay(t):
     c.line([(PX0, 0), (PX0, H)], LINE, width=2, a=1.0)
     ta = fade(t, t0 + 0.2, t1 - 0.2, 0.35)
     lw = c.text_w("Ultrasonic", 72, "Bold")
-    xl = PX0 / 2
-    c.rect(xl - lw / 2 - 26, 30, xl + lw / 2 + 26, 124, fill=(*BG, 255), r=14, a=0.80 * ta)
-    c.text(xl, 104, "Ultrasonic", 72, INK, "Bold", anchor="ms", a=ta)
+    xl = 40 + 26                                    # left-aligned, clear of the tag at the panel's top right
+    c.rect(xl - 26, 30, xl + lw + 26, 124, fill=(*BG, 255), r=14, a=0.80 * ta)
+    c.text(xl, 104, "Ultrasonic", 72, INK, "Bold", anchor="ls", a=ta)
     X2 = (PX0 + W) / 2
     c.text(X2, 104, "Gas", 72, INK, "Bold", anchor="ms", a=ta)
     _tag_at(c, "Simulated", PX0 - 24, a=a)
@@ -222,8 +222,8 @@ def h1b_overlay(t):
         al, ar = fade(t, q0, q1), fade(t, q0 + 0.6, q1)
         c.rect(40, 812, PX0 - 40, 1040, fill=(26, 32, 42), r=18, a=0.92 * al)
         c.rect(PX0 + 40, 812, W - 40, 1040, fill=(26, 32, 42), r=18, a=ar)
-        c.text(xl, 940, lft, 100, INK, "Bold", anchor="ms", a=al)
-        c.text(xl, 1015, unit, 56, INK2, anchor="ms", a=al)
+        c.text(PX0 / 2, 940, lft, 100, INK, "Bold", anchor="ms", a=al)
+        c.text(PX0 / 2, 1015, unit, 56, INK2, anchor="ms", a=al)
         c.text(X2, 940, rgt, 100, INK, "Bold", anchor="ms", a=ar)
         c.text(X2, 1015, unit, 56, INK2, anchor="ms", a=ar)
     return c.image()
@@ -254,6 +254,9 @@ def inset_schedule():
 
 
 INSET3 = inset_schedule()
+# the inset steps aside while L6a's robot reaches in under it (its arm comes in from the upper right; with the
+# inset up, a third of the arm's points fell inside the inset from 112.75 s on), and is back for L6b
+INSET_OFF = [(cue("l6a_inset_off", SPAN3["L6a"][0] + 3.2), SPAN3["L6a"][1])]
 
 
 def inset3(c: Canvas, t):
@@ -265,15 +268,21 @@ def inset3(c: Canvas, t):
             node, since = n, t0
     if node is None:
         return
+    a = 1.0
+    for o0, o1 in INSET_OFF:
+        if o0 <= t < o1:
+            a = min(a, max(0.0, 1.0 - (t - o0) / 0.3))
+    if a <= 0:
+        return
     pulse = max(0.0, 1.0 - (t - since) / 0.6)
     im = G2._inset_img(node, int(round(pulse * 10)))
     x0, y0 = W - 24 - 560, 116
-    c.paste(im, x0, y0)
+    c.paste(im, x0, y0, a=a)
     label = NW.ND[node]["label"]
     w = c.text_w(label, 56, "Bold")
-    c.rect(W - 24 - w - 64, y0 + 212, W - 24, y0 + 290, fill=(*BG, 255), r=12, a=0.86)
-    c.rect(W - 24 - w - 46, y0 + 236, W - 24 - w - 18, y0 + 264, fill=LIT, r=4)
-    c.text(W - 24 - 14, y0 + 251, label, 56, INK, "Bold", anchor="rm")
+    c.rect(W - 24 - w - 64, y0 + 212, W - 24, y0 + 290, fill=(*BG, 255), r=12, a=0.86 * a)
+    c.rect(W - 24 - w - 46, y0 + 236, W - 24 - w - 18, y0 + 264, fill=LIT, r=4, a=a)
+    c.text(W - 24 - 14, y0 + 251, label, 56, INK, "Bold", anchor="rm", a=a)
 
 
 def l5_labels3(c: Canvas, t):
@@ -346,6 +355,14 @@ def _grip_world(t):
 
 
 # ------------------------------------------------------------------------------------------------- frames
+GRAPHIC3 = ("W1", "W2", "W3", "H1a", "H2", "L6c")
+
+
+def frame_is_graphic(t: float) -> bool:
+    """True where v3's frame is drawn whole here (no render behind it)."""
+    return TM.shot3(t) in GRAPHIC3
+
+
 def frame(t: float):
     """The full-frame graphic at v3's t (RGB), or None where the frame is a render."""
     s = TM.shot3(t)

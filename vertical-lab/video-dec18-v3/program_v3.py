@@ -364,17 +364,22 @@ class ProgramV3:
     L3_FALL = 0.75            # s for the stream's front to fall from the nozzle to the plate (slowed)
 
     def _heap(self, level):
-        """The powder in the stock cup's glass, cut open: a half disc heap `level` mm deep on its bottom plate."""
+        """The powder in the stock cup's glass, cut open: a half disc heap `level` mm deep on its bottom plate. Kept
+        per 0.5 mm step, so a frame-by-frame record (unreal/record_v3.py) holds one mesh per step, not one per frame."""
         import pyvista as pv
-        r = 44.0
-        prof = pv.Cylinder(center=(self.cup_c[0], 0.0, self.cup_floor + level / 2), direction=(0, 0, 1), radius=r,
-                           height=max(level, 0.5), resolution=48).triangulate()
-        return prof.clip(normal=(0, -1, 0), origin=(0, 0.0, 0)).triangulate()
+        key = round(max(float(level), 0.0) * 2.0) / 2.0
+        cache = self.__dict__.setdefault("_heap_cache", {})
+        if key not in cache:
+            r = 44.0
+            prof = pv.Cylinder(center=(self.cup_c[0], 0.0, self.cup_floor + key / 2), direction=(0, 0, 1), radius=r,
+                               height=max(key, 0.5), resolution=48).triangulate()
+            cache[key] = prof.clip(normal=(0, -1, 0), origin=(0, 0.0, 0)).triangulate()
+        return cache[key]
 
     # ------------------------------------------------------------------------------------------- the EDM
     def _build_edm(self):
         """L6a's set: v2's plate (its parts, L5's) on edge, turned so the E8 bars stand on end at x = +30, +43, +56 mm
-        from its centre, over PR 328's comb; the wire, an angle plate, three strap clamps, a table; the lab's unit
+        from its center, over PR 328's comb; the wire, an angle plate, three strap clamps, a table; the lab's unit
         (MiR250, UR10e, 2F-85 with the specimen fingers) in front, where it docks at the lab's EDM."""
         import alloy_models as AM
         import props as PR
@@ -525,7 +530,7 @@ class ProgramV3:
         return out
 
     # the pick, in L6a's own seconds (0 .. 7.2)
-    WIRE = (0.15, 2.35, 15.0, 72.0)        # the cut: from t, to t, from x, to x (mm from the plate's centre)
+    WIRE = (0.15, 2.35, 15.0, 72.0)        # the cut: from t, to t, from x, to x (mm from the plate's center)
     WIRE_PARK = (2.35, 3.3, 225.0)         # then on to its park, its head clear of the arm's fingers
     PIN = (2.6, 3.5)                       # the ejector pin lifts the outer bar 65 mm
     ARM_IN = (2.2, 3.9)                    # joint move from the ready pose to 130 mm in front of the grip
@@ -610,7 +615,7 @@ class ProgramV3:
         self.pick_max_jump_deg = math.degrees(max(jumps))
 
     def edm_state(self, tl):
-        """(wire x from the plate's centre, [(bar settle mm, lean deg, lift mm, held)], pin lifts mm) at L6a's tl."""
+        """(wire x from the plate's center, [(bar settle mm, lean deg, lift mm, held)], pin lifts mm) at L6a's tl."""
         w0, w1, x0, x1 = self.WIRE
         if tl < self.WIRE_PARK[0]:
             wx = x0 + (x1 - x0) * smooth((tl - w0) / (w1 - w0))
@@ -639,7 +644,7 @@ class ProgramV3:
         return wx, bars, pins
 
     def _wire_time(self, x_rel):
-        """L6a's tl at which the wire reaches x_rel (from the plate's centre) on its cut."""
+        """L6a's tl at which the wire reaches x_rel (from the plate's center) on its cut."""
         w0, w1, x0, x1 = self.WIRE
         target = (x_rel - x0) / (x1 - x0)
         lo, hi = 0.0, 1.0
@@ -746,8 +751,7 @@ class ProgramV3:
         tl = t - SPAN3["L6a"][0]
         wx, bars, pins = self.edm_state(tl)
         sc.gmat["v3edm_wire"] = T((c[0] + wx, c[1] + self.wire_y, c[2]))
-        rng = np.random.default_rng(int(round(t * FPS)) + 11)
-        sparks = []
+        sparks = self.spark_points(t)
         f = int(round(tl * FPS))
         f = min(max(f, 0), len(self.pick_q) - 1)
         self.rb.set(self.pick_q[f], self.pick_close[f])
@@ -756,9 +760,6 @@ class ProgramV3:
             piv = np.array([bx, c[1] - 6.0, c[2] - 50.0])
             Mb = T((0.0, 0.0, -settle + lift)) @ T(tuple(piv)) @ R((1, 0, 0), -lean) @ T(tuple(-piv))
             sc.gmat[g] = Mb
-            if not (tl >= t_free) and c[0] + wx >= xa:
-                zs = rng.uniform(c[2] - 50.0, c[2] + 50.0, 8)
-                sparks += [(c[0] + wx + rng.normal(0, 1.0), c[1] + self.wire_y + rng.normal(0, 0.8), z) for z in zs]
         if self.bar_x and bars[self.pick_k][3]:
             # held: the bar rides with the fingers from the moment they close
             sc.gmat[self.bar_x[self.pick_k][3]] = self._held_T(f)
@@ -766,6 +767,19 @@ class ProgramV3:
             sc.gmat[f"v3edm_pin{k}"] = T((0.0, 0.0, pin))
         sc.set_mesh("v3edm/sparks", spheres(sparks if sparks else [(c[0], c[1], c[2])], 0.7, res=6))
         sc.alpha["v3edm/sparks"] = 1.0 if sparks else 0.0
+
+    def spark_points(self, t):
+        """The EDM's sparks at v3's t (world mm, seeded per frame): 8 along the cut in each bar the wire is in."""
+        c = self.edm_c
+        tl = t - SPAN3["L6a"][0]
+        wx, bars, _ = self.edm_state(tl)
+        rng = np.random.default_rng(int(round(t * FPS)) + 11)
+        sparks = []
+        for (bx, xa, xb, g), (settle, lean, lift, held, t_free) in zip(self.bar_x, bars):
+            if not (tl >= t_free) and c[0] + wx >= xa:
+                zs = rng.uniform(c[2] - 50.0, c[2] + 50.0, 8)
+                sparks += [(c[0] + wx + rng.normal(0, 1.0), c[1] + self.wire_y + rng.normal(0, 0.8), z) for z in zs]
+        return sparks
 
     def _grasp_world(self, f):
         """The specimen fingers' grasp point and the tool's frame (4x4, world) at L6a frame f."""
@@ -807,7 +821,7 @@ class ProgramV3:
 
 # ------------------------------------------------------------------------------------------------- cameras
 # module-level, so graphics_v3.py can project points without a scene
-EDM_C = SET_EDM + np.array([0.0, 0.0, 900.0])       # L6a: the plate's centre (its bar face)
+EDM_C = SET_EDM + np.array([0.0, 0.0, 900.0])       # L6a: the plate's center (its bar face)
 
 
 def cam_l3(t):
@@ -818,7 +832,7 @@ def cam_l3(t):
             (1.7, (0.0, 20.0, 1150.0, -70.0, 10.0, 560.0)),
             (3.4, (-15.0, 10.0, 895.0, -52.0, 30.0, 430.0)),
             (5.2, (70.0, 30.0, 720.0, -70.0, 20.0, 1150.0)),
-            (7.2, (130.0, 40.0, 580.0, -86.0, 14.0, 1750.0))]
+            (7.2, (150.0, 40.0, 480.0, -86.0, 14.0, 1900.0))]
     v = keyed(keys, tl)
     foc = SET_RP + v[:3]
     pos, _ = orbit(foc, v[3], v[4], v[5])
@@ -840,15 +854,18 @@ def cam_h1b(t):
     return cam(pos, aim_frac(pos, tgt, v[6]))
 
 
+# L6a's camera keys (local s; focus x, y relative to EDM_C, focus z absolute; the camera's offset from the focus)
+L6A_KEYS = [(0.0, (45.0, -6.0, 906.0, -170.0, -300.0, 95.0)),
+            (2.4, (50.0, -6.0, 912.0, -200.0, -330.0, 115.0)),
+            (4.6, (52.0, -40.0, 960.0, -300.0, -400.0, 140.0)),
+            (7.2, (50.0, -100.0, 985.0, -360.0, -440.0, 160.0))]
+
+
 def cam_l6a(t):
     tl = t - SPAN3["L6a"][0]
     c = EDM_C
     # from the front left: the arm's elbow swings out to the right (+x), the plate's other parts are behind
-    keys = [(0.0, (45.0, -6.0, 906.0, -170.0, -300.0, 95.0)),
-            (2.4, (50.0, -6.0, 912.0, -200.0, -330.0, 115.0)),
-            (4.6, (52.0, -40.0, 960.0, -300.0, -400.0, 140.0)),
-            (7.2, (50.0, -100.0, 985.0, -360.0, -440.0, 160.0))]
-    v = keyed(keys, tl)
+    v = keyed(L6A_KEYS, tl)
     foc = c + np.array([v[0], v[1], v[2] - c[2]])
     pos = foc + v[3:6]
     return cam(pos, foc)
@@ -859,4 +876,4 @@ def rp_point(p):
     return SET_RP + np.asarray(p, float)
 
 
-PLATE_C_MODEL = (-17.8, 0.0, 893.2)        # repowder model.PLATE_C (the plate's centre)
+PLATE_C_MODEL = (-17.8, 0.0, 893.2)        # repowder model.PLATE_C (the plate's center)

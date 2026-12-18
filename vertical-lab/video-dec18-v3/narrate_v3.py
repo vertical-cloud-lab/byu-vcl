@@ -47,17 +47,12 @@ TARGET_LUFS, TARGET_TP = -16.0, -1.5
 OUT_SR, SR = 48000, N.SR
 BREAK_T3 = TM.from_v2(114.1, "L6b")          # the bar breaks (program_v2.pull_state: tau 2.3 s after 111.8 s)
 
-# v3's own lines (new or changed from v2), by shot: (text, anchor or None, shot whose end bounds it)
-NEW = {
-    "H1b": [("Ultrasonic atomization makes powder in small batches, in house. A thin stream of melt lands on a "
-             "vibrating plate and leaves as fine droplets.", 36.8, "H1b"),
-            ("Gas atomization needs a large melt for every composition.", None, "H1b")],
-    "L3": [("Then the charge melts and falls in a thin stream onto the vibrating plate, which throws it off as "
-            "fine powder.", 88.7, "L3")],
-    "L6a": [("Wire EDM cuts the bars free into a catch, and the robot picks each one up.", 109.45, "L6a")],
-    "L6b": [("Bars are pulled until they neck and break, and a microscope shows the structure behind each result.",
-             "break", "L6c")],
-}
+# v3's own lines (new or changed from v2), by shot: (text, anchor, the shot whose end bounds it), from the storyboard's
+# NEW_LINES (one place for the words); L6b's line is placed on the break and may run on into L6c
+import storyboard_v3 as SB  # noqa: E402
+
+NEW = {sid: [(text, "break" if sid == "L6b" else anchor, "L6c" if sid == "L6b" else sid) for anchor, text in lines]
+       for sid, lines in SB.NEW_LINES.items()}
 
 
 def v2_lines():
@@ -82,16 +77,7 @@ def lines():
             v = v2.get(n["text"])
             out.append(dict(shot=s["id"], bound=s["id"], s_end=s["end"], text=n["text"], anchor=n["anchor"],
                             v2_start=v[0] if v else None))
-    out.sort(key=lambda ln: _sort_key(ln))
-    return out
-
-
-def _sort_key(ln):
-    if ln["v2_start"] is not None:
-        return TM.from_v2(ln["v2_start"]) or ln["anchor"]
-    if ln["anchor"] == "break":
-        return BREAK_T3 - 2.0
-    return ln["anchor"] if ln["anchor"] is not None else 1e9
+    return out                                       # shots in order, each shot's lines in order
 
 
 def pause_after(y, word_frac, sr=SR, min_len=0.12):
