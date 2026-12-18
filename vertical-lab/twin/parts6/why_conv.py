@@ -79,7 +79,11 @@ def trace(pid, seed, days=1826):
         d = t["defects"]
         sd = dict(ys=8.0 + 3.0 * p_eff + 30.0 * d, el=0.4 + 5.0 * d + 0.6 * p_eff)
         by = {k: float(N.allow(part, k, t[k], sd[k])[0]) for k in ("ys", "el")}
-        ev["dv"].append(dict(meas=meas, true=true, bind=min(by, key=by.get)))
+        # the three-bar screen that admitted this process: its last passing bars set at the same design
+        uu = np.asarray(u).reshape(-1)
+        scr = [b for b in r.bars if b.get("full") and (b.get("margin") or -1) > 0 and np.allclose(b["u"], uu)]
+        ev["dv"].append(dict(meas=meas, true=true, bind=min(by, key=by.get), sd_ys_true=float(sd["ys"][0]),
+                             sd_ys_screen=scr[-1]["meas"]["ys_sd"] if scr else None))
         return meas, true
 
     tr.design_values = dv
@@ -153,6 +157,9 @@ def main(argv=None):
     row("failed: true binding check (yield / elongation)", lambda R: " / ".join(
         str(sum(x["meas"] <= 0 and x["bind"] == k for e in R for x in e["dv"])) for k in ("ys", "el")))
     row("failed: median true G3 margin", lambda R: f"{med([x['true'] for e in R for x in e['dv'] if x['meas'] <= 0]):+.3f}")
+    row("failed: yield's standard deviation, three-bar screen against the truth (median, MPa)", lambda R: (
+        f"{med([x['sd_ys_screen'] for e in R for x in e['dv'] if x['meas'] <= 0 and x['sd_ys_screen'] is not None]):.1f}"
+        f" against {med([x['sd_ys_true'] for e in R for x in e['dv'] if x['meas'] <= 0]):.1f}"))
     row("G3 design values in hand (seeds)", lambda R: f"{mday(R, 'G3')} ({sum(e['gates']['G3'] is not None for e in R)}/24)")
     row("G5 approved (seeds)", lambda R: f"{mday(R, 'G5')} ({sum(e['gates']['G5'] is not None for e in R)}/24)")
     L.append("")

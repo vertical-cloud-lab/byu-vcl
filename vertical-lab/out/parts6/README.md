@@ -11,6 +11,12 @@ standard GP in the vertical lab, against the conventional lab. Each arm runs 24 
 horizon, with no stopping rule. Thread 3's test matrix sets the qualification gates and thread 1's volumes and
 prices set the value of time. Both are read from DAL at the commits in [`sources/sources.json`](sources/sources.json).
 
+**This is the rerun with thread 3's property checks and lot counts** (DAL PR 629, `CONSISTENCY.md` C5 and C6): P6 is
+checked on tensile alone, P5 against the aluminum part it replaces, P1's hot yield at 538 C, and P3's hot yield at
+650 and 870 C with fatigue at temperature and 10 powder lots. [What changed and why](#the-rerun-with-thread-3s-property-checks);
+the run reported at `4cd5c94` is in [`before-4cd5c94/`](before-4cd5c94/), and [`compare.md`](compare.md) sets the two
+side by side.
+
 <!-- RESULTS-START -->
 ## Results
 
@@ -96,6 +102,45 @@ Speed-up: the conventional lab's median days over the arm's, geometric mean over
 
 <!-- RESULTS-END -->
 
+## The rerun with thread 3's property checks
+
+DAL PR 629's consistency check (`market/synthesis/CONSISTENCY.md`, C5 and C6) found that for P1, P3, P5 and P6 the
+twin checked properties that thread 3's matrix does not test, or at other temperatures or against another baseline,
+and that it made 5 powder lots for P3 where thread 3 asks for 10. This rerun changes only those inputs. Everything
+else is as in the run at `4cd5c94`: thread 1 at `8d87766`, thread 3 at `a92010e`, the round 6 engine, the 1,826-day
+horizon, no stopping rule, heteroscedastic noise and common random numbers across arms. The run at `4cd5c94` is kept
+in [`before-4cd5c94/`](before-4cd5c94/), and [`compare.md`](compare.md) sets the two side by side.
+
+| Part | Thread 3's rows | Checked before (`4cd5c94`) | Checked now |
+|---|---|---|---|
+| P6-horn | P6-M02 tensile against ASTM F3318 (12 specimens), M03 density, M04 chemistry; vibration is the part-level P6-T06 | yield, elongation, fatigue 70 MPa, thermal conductivity 130 W/m-K | yield 180 MPa and elongation 6 % (F3318 stand-ins, as before), density and defects. No fatigue lab or laser flash is booked for a bars set any more |
+| P5-kickbracket | P5-M02 tensile "against the aluminum part's design values" (30), P5-M03 fatigue equivalence: mean and R90 life above 80 % of the baseline's (30) | Ti-6Al-4V's ASTM F2924 minima: yield 825 MPa, elongation 10 %; fatigue 500 MPa | a wrought 7075-T6 bracket as the baseline (**a labeled stand-in: the original bracket's alloy is not public**). Yield 476 MPa and elongation 8 % (the 7075-T6 sheet minima usually quoted for AMS-QQ-A-250/12 at 0.040-0.125 in; not checked against the specification's table). Fatigue: life above 80 % of the baseline's at the same stress is strength above 0.8^0.09 = 0.980 of the baseline's at the same life, for a Basquin slope of 0.09 shared by both (stand-in). With the baseline's 10^7-cycle strength at 160 MPa (stand-in, about the R.R. Moore value usually quoted for 7075-T6) and a 5 % scatter, the bracket passes when its mean is at or above 156.8 MPa **and** its 10th percentile (mean less 1.2816 sd, the R90 strength) is at or above 146.8 MPa. Every other check keeps the twin's rule, mean less one sd |
+| P1-injector | P1-M04 hot tensile at 538 C (20) | yield at 650 C, 240 MPa | yield at 538 C, 240 MPa. The truth's hot yield is 0.645 of room temperature's, about 4 % above the 0.62 it used at 650 C (IN625's yield changes little between the two; a stand-in) |
+| P3-fuelnozzle | P3-M01 10 powder heats; P3-M03 hot tensile at about 650 and 870 C (40); P3-M05 high-cycle fatigue at temperature (48) | 5 lots (capped); yield at 760 C, 300 MPa; fatigue at room temperature, 300 MPa | 10 lots for G1 (the cap in `sources_map.apply_gates` goes from 5 to 10). Yield at 870 C and at 650 C, each against the same 300 MPa (the tip's design stress, kept), with the truth at 0.36 and 0.42 of room temperature's yield where it used 0.40 at 760 C (the trend of wrought cobalt alloys: a few percent stronger at 650 C, about a tenth weaker at 870 C; stand-ins). Fatigue at 650 C, the lower of thread 3's two temperatures, where the tip's body carries its vibratory load: 0.90 of the room-temperature strength (stand-in), against the same 300 MPa. A bars set now gets two hot tensile tests |
+
+P2 and P4 do not change. Thread 3's G3 rows that are days and dollars only (fracture, crack growth, creep, oxidation,
+hydrogen and LOX compatibility) stay that way.
+
+**What the changes do to each part's feasible region** (the truth's network margin over 60,000 random designs, 24
+seeds; `twin/parts6/truth.py`):
+
+| Part | Best true margin, median seed (before → now) | Share of designs that pass (before → now) | What binds at the best design now |
+|---|---|---|---|
+| P6-horn | 0.181 → 0.257 | 1.7 % → 2.2 % | yield (18 seeds), defects (6) |
+| P5-kickbracket | 0.089 → 0.21 | 9.2 % → 18 % | density (all) |
+| P1-injector | 0.21 → 0.21 | unchanged | density (all) |
+| P3-fuelnozzle | 0.21 → 0.106 | 6.5 % → 1.7 % | yield at 870 C (12 seeds), fatigue at 650 C (12) |
+
+P3 is the one part that gets clearly harder. The direction follows from holding the part's minima while testing the
+material where it is weaker (870 C, and fatigue at temperature). The size rests on two stand-in factors, 0.9 for the
+870 C yield against 760 C's and 0.90 for fatigue at 650 C.
+
+**Reproducibility.** The twin pins its numerical set-up (`twin/repro.py`: one BLAS thread, AVX-512 kernels). On this
+rerun's runner (Xeon 6975P-C, AVX-512), the unchanged parts P2 and P4 reproduce `4cd5c94`'s campaigns bit for bit on
+every arm ([`compare.md`](compare.md) counts them), so the differences on P1, P3, P5 and P6 come from the input change
+and not from the machine. DAL PR 629's quick check ran on another machine, where 9 or 10 of 12 optimizer campaigns
+matched `4cd5c94`'s log. Its conventional-lab rows were exact, and the conventional lab is exact here too.
+
 ## Files
 
 | Path | What it holds |
@@ -109,6 +154,9 @@ Speed-up: the conventional lab's median days over the arm's, geometric mean over
 | [`stations.md`](stations.md) | Node → vertical lab station (PR 318) → DAL equipment today → twin roles → gaps; and who runs each of thread 3's rows |
 | [`runs/runs.jsonl`](runs/runs.jsonl) | One line per campaign: gate days and dollars, every qualification process's gates, counts, spend, the sources used, CPU seconds |
 | [`sources/`](sources/) | Copies of thread 1's `market/part_volumes.csv` and thread 3's `qualification/test_matrix.csv`, and the commits they were read at |
+| [`compare.md`](compare.md) | Before (`4cd5c94`) and after this rerun: G4 and G5 by part and arm, the across-arm tables, the value of the speed-up, every gate of the parts that changed, and which campaigns reproduced bit for bit |
+| [`why_conventional_p6.md`](why_conventional_p6.md) | The conventional lab's 24 P6 campaigns traced under both sets of checks: why its print window comes late, and why its design-value failures rise when the screen checks less (`python -m twin.parts6.why_conv`) |
+| [`before-4cd5c94/`](before-4cd5c94/) | The benchmark as reported at `4cd5c94` (runs, tables, figures), before thread 3's property checks; superseded |
 | [`placeholder/`](placeholder/) | The first benchmark, run on labeled placeholders and stopped after two seeds when both sibling files landed early; superseded |
 
 Code: [`../../twin/parts6/`](../../twin/parts6/).
@@ -119,6 +167,8 @@ python -m twin.parts6.dagfig                      # fig/dag_<part>.png, fig/dag_
 python -m twin.parts6.stations                    # stations.md, fig/dag_floor_<part>.png
 python -m twin.parts6.bench run --days 1826 --seeds 24 --workers 3    # runs/runs.jsonl (resumes; about 3 h)
 python -m twin.parts6.report                      # summary.json, tables.md, fig/gates.png, fig/curves.png
+python -m twin.parts6.compare                     # compare.md: before-4cd5c94/runs.jsonl against runs/runs.jsonl
+python -m twin.parts6.why_conv                    # why_conventional_p6.md (seconds: the conventional arm only)
 python -m twin.parts6.anim P6-horn pkgfn <seed> out.mp4   # the campaign video (not kept in git)
 ```
 
@@ -147,7 +197,7 @@ around the six above, and the data argue for keeping each one:
 
 ## The function network (one per part)
 
-Each network has 9 to 11 nodes in six stages (`twin/parts6/network.py`), drawn in FLAIME's style
+Each network has 8 to 11 nodes in six stages (`twin/parts6/network.py`), drawn in FLAIME's style
 (`benchmarks/partial_kgfn/dag.py` and its `bofn_dag.png`, `pkgfn_dag.png` and `expanded_dag.png` on DAL main at
 bcba5e0):
 
@@ -193,7 +243,9 @@ Each campaign runs one part on its own copy of the facility; parts do not compet
 **Gates.** The discovery milestones are:
 
 - **D1 print window:** FT-1 coupons at the density minimum with no cracks.
-- **D2 coupon screen:** three bars, every needed property's mean less one standard deviation at or above its minimum.
+- **D2 coupon screen:** three bars, every checked property's mean less one standard deviation at or above its
+  minimum. The checks follow thread 3's G3 rows (`network.checks`); P5's fatigue uses thread 3's equivalence rule
+  instead, its mean and its R90 strength against the aluminum baseline's.
 - **D3 first article on FT-1:** thread 3's first part-level inspection and first functional test, at their low case.
 
 Then thread 3's five gates run as a program on the frozen process. Every row of `qualification/test_matrix.csv` for
@@ -259,6 +311,19 @@ market family where the exact part is too small to count, and says so in `unit_c
   work is DAL issue 480 and PR 481.
 - **P4 and P5:** Arconic calls the A350 bracket non-load-bearing, and no tests or volumes were recorded in the
   reference-parts repo. The F-22 bracket's Ti-6Al-4V is an assumption; the original is aluminum.
+- **P5's aluminum baseline is a stand-in.** Thread 3 checks the titanium bracket against the aluminum part it
+  replaces, and that part's alloy is not public. The twin uses wrought 7075-T6, a common and corrosion-prone bracket
+  alloy, with sheet minima that were not checked against the specification's table. A 2024-T3 baseline would put the
+  elongation floor near 15 %, above most AM Ti-6Al-4V, and would make P5 much harder rather than easier.
+- **P1's and P3's hot properties are stand-ins.** The temperature factors (IN625 at 538 C; Co-28Cr-6Mo at 650 and
+  870 C, and its fatigue at 650 C) follow each family's trend and are not fitted to data, and the minima are the
+  twin's earlier stand-ins, held as the parts' design needs. P3's result rests most on them (see the table in
+  [the rerun](#the-rerun-with-thread-3s-property-checks)).
+- **The conventional lab stalls in two seeds on the Ti-6Al-4V parts.** In seeds 4 and 12 its lots come out below one
+  bars plate (a usable fraction of 2-10 % at its starting superheat, at most 12 atomizer runs a lot). Its rules raise
+  the superheat only after a coupon window, not after a short lot, so it makes lot after lot and never finishes a bars
+  set. That is why it reaches 22 of 24 on P2, P4 and P5, at `4cd5c94` and here. The rerun keeps its rules as they
+  were.
 - **Spend** counts everything bought or booked to that day, discovery included. The arms keep exploring to the
   horizon (no stopping rule), so spend to a late gate includes the search that ran alongside the qualification.
 
@@ -273,6 +338,7 @@ market family where the exact part is too small to count, and says so in `unit_c
 | Reference parts (read only) | reference-parts repo | 561a5fa |
 | Thread 1: `market/part_volumes.csv` | DAL PR 591, `claude/issue-570-20261217-2131` | see `sources/sources.json` |
 | Thread 3: `qualification/test_matrix.csv` | DAL PR 590, `claude/retry-issue-572-20261217-2207` (supersedes PR 585) | see `sources/sources.json` |
+| The consistency check that asked for this rerun (C5, C6) and its quick P6 check | DAL PR 629, `claude/issue-568-20261218-1747`, `market/synthesis/CONSISTENCY.md` and `twin_check/` | 08b03a4 |
 
 ## Run history
 

@@ -21,6 +21,7 @@
 | failed: the true G3 margin is also below zero | 49 | 92 |
 | failed: true binding check (yield / elongation) | 29 / 22 | 49 / 46 |
 | failed: median true G3 margin | -0.030 | -0.039 |
+| failed: yield's standard deviation, three-bar screen against the truth (median, MPa) | 4.9 against 9.3 | 5.8 against 10.3 |
 | G3 design values in hand (seeds) | not reached (12/24) | not reached (7/24) |
 | G5 approved (seeds) | not reached (10/24) | not reached (6/24) |
 
