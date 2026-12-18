@@ -251,7 +251,7 @@ SHOTS = [
       "aluminum target in the conventional lab, network BO (pKGFN) against a standard GP, 16 simulated runs each "
       "(round 6c), medians with interquartile bars; the heuristic policy's median as a dashed line.",
       "high wide, the orbit continuing",
-      on_screen=[T(147.7, 155.3, "Days to the first aluminum target", "chart_title")],
+      on_screen=[T(147.7, 155.1, "Days to the first aluminum target", "chart_title")],
       unreal=True,
       narration=[(147.65, "In a simulated conventional lab, the network model finds the first aluminum target two "
                          "months before a standard one.")],
@@ -260,15 +260,18 @@ SHOTS = [
     S("C1", "P5", 155.5, 166.5, "lab", "Simulated",
       "A slow pull-back and rise over the whole lab, starting high over the Shuttles and above every overhead "
       "utility (over 11 m the whole way; checked per frame), with three numbers, one at a time, each pair labeled by "
-      "lab and seed count: alloys tested in 3 years 1,579 against 197 (medians of 16 runs); cost per alloy with the "
-      "build-out included $7,490 against $7,680 (medians); days to the hardest copper target 349 (16 of 16 runs "
-      "reach it) against 5 of 16 runs reaching it.",
+      "lab and seed count, each up while the narration names it: days to the hardest copper target 349 (16 of 16 "
+      "runs reach it) against 5 of 16 runs reaching it, which the narration does not name, during 'After three "
+      "simulated years' (its panel comes up under Y3's, from 154.7 s, so it has time to read); alloys tested "
+      "in 3 years 1,579 against 197 (medians of 16 runs) during 'has tested about eight times as many alloys'; cost "
+      "per alloy with the build-out included $7,490 against $7,680 (medians) during 'counting what it took to build, "
+      "each one cost about the same'.",
       "pull back and rise from high over the Shuttles to a high wide, above everything",
-      on_screen=[T(155.8, 159.3, "Alloys tested in 3 years", "caption"), T(155.8, 159.3, "1,579 | 197", "number"),
-                 T(159.4, 162.9, "Cost per alloy, build-out included", "caption"),
-                 T(159.4, 162.9, "$7,490 | $7,680", "number"),
-                 T(163.0, 166.3, "Days to the hardest copper target", "caption"),
-                 T(163.0, 166.3, "349 days, 16 of 16 runs | 5 of 16 runs reach it", "number")],
+      on_screen=[T(155.1, 158.25, "Days to the hardest copper target", "caption"),
+                 T(155.1, 158.25, "349 days, 16 of 16 runs | 5 of 16 runs reach it", "number"),
+                 T(158.3, 162.0, "Alloys tested in 3 years", "caption"), T(158.3, 162.0, "1,579 | 197", "number"),
+                 T(162.1, 166.3, "Cost per alloy, build-out included", "caption"),
+                 T(162.1, 166.3, "$7,490 | $7,680", "number")],
       unreal=True,
       narration=[(155.9, "After three simulated years, the automated lab has tested about eight times as many alloys, "
                          "and counting what it took to build, each one cost about the same.")],

@@ -585,10 +585,15 @@ def _best_content(c, t, a, metal, title, lo, hi, draw_auto, draw_conv, X, x1, y0
 
 
 def policy_chart(c: Canvas, t):
-    a = fade(t, 147.5, 155.5, 0.35)
+    # its sentence ends at 154.8 s, so the chart goes by 155.1 s; the panel itself stays to 155.5 s, over C1's panel,
+    # which is up by 155.1 s (number_cards), so the panel never thins to the bright lab between the two
+    a = fade(t, 147.5, 155.1, 0.35)
+    ap = fade(t, 147.5, 155.5, 0.35)
+    if ap <= 0:
+        return
+    panel(c, ap)
     if a <= 0:
         return
-    panel(c, a)
     arms = TWIN["policy_compare"]["arms"]
 
     def get(name):
@@ -625,7 +630,11 @@ def policy_chart(c: Canvas, t):
 
 
 def number_cards(c: Canvas, t):
-    a = fade(t, 155.6, 166.4, 0.4)
+    # Each card is up while the narration names it: the alloys during "has tested about eight times as many alloys"
+    # (158.1-161.6 s), the cost during "counting what it took to build, each one cost about the same" (162.1-165.5 s).
+    # The days, which the narration does not name, go first, during "After three simulated years" (155.9-157.7 s); the
+    # panel comes up under Y3's (154.7-155.1 s, see policy_chart), so that card has time to read.
+    a = fade(t, 154.7, 166.4, 0.4)
     if a <= 0:
         return
     panel(c, a)
@@ -638,14 +647,14 @@ def number_cards(c: Canvas, t):
     cu = TRACK["band"]["vertical"]["targets_by_day_1095"]["copper_T3"]
     cu_c = TRACK["band"]["conventional"]["targets_by_day_1095"]["copper_T3"]
     cards = [
-        (155.8, 159.3, ["Alloys tested", "in 3 years"],
-         (f"{a_auto:,.0f}" if a_auto else "1,579", ""), (f"{a_conv:,.0f}" if a_conv else "197", "")),
-        (159.4, 162.9, ["Cost per alloy,", "build-out included"],
-         (f"${round(cpa['automated']['usd_per_alloy']['median'], -1):,.0f}", ""),
-         (f"${round(cpa['conventional']['usd_per_alloy']['median'], -1):,.0f}", "")),
-        (163.0, 166.3, ["Days to the hardest", "copper target"],
+        (155.1, 158.25, ["Days to the hardest", "copper target"],
          (f"{cu['median_day']:.0f}", f"days, {cu['seeds_reached']} of {cu['of']} runs"),
          (f"{cu_c['seeds_reached']} of {cu_c['of']}", "runs reach it")),
+        (158.3, 162.0, ["Alloys tested", "in 3 years"],
+         (f"{a_auto:,.0f}" if a_auto else "1,579", ""), (f"{a_conv:,.0f}" if a_conv else "197", "")),
+        (162.1, 166.3, ["Cost per alloy,", "build-out included"],
+         (f"${round(cpa['automated']['usd_per_alloy']['median'], -1):,.0f}", ""),
+         (f"${round(cpa['conventional']['usd_per_alloy']['median'], -1):,.0f}", "")),
     ]
     for t0, t1, cap, va, vc in cards:
         aa = a * fade(t, t0, t1, 0.3)
@@ -705,8 +714,8 @@ def overlay(t: float) -> Image.Image:
         best_chart(c, t)
     if s == "Y3":
         policy_chart(c, t)
-    if s == "C1":
-        number_cards(c, t)
+    if s in ("Y3", "C1"):
+        number_cards(c, t)          # from 155.0 s, over the end of Y3 (see number_cards)
     if s == "C2":
         end_card(c, t)
     G.tag(c, "Simulated")

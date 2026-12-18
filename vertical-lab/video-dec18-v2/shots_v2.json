@@ -874,7 +874,7 @@
     {
      "t": [
       147.7,
-      155.3
+      155.1
      ],
      "text": "Days to the first aluminum target",
      "role": "chart_title"
@@ -909,55 +909,55 @@
    ],
    "kind": "lab",
    "tag": "Simulated",
-   "picture": "A slow pull-back and rise over the whole lab, starting high over the Shuttles and above every overhead utility (over 11 m the whole way; checked per frame), with three numbers, one at a time, each pair labeled by lab and seed count: alloys tested in 3 years 1,579 against 197 (medians of 16 runs); cost per alloy with the build-out included $7,490 against $7,680 (medians); days to the hardest copper target 349 (16 of 16 runs reach it) against 5 of 16 runs reaching it.",
+   "picture": "A slow pull-back and rise over the whole lab, starting high over the Shuttles and above every overhead utility (over 11 m the whole way; checked per frame), with three numbers, one at a time, each pair labeled by lab and seed count, each up while the narration names it: days to the hardest copper target 349 (16 of 16 runs reach it) against 5 of 16 runs reaching it, which the narration does not name, during 'After three simulated years' (its panel comes up under Y3's, from 154.7 s, so it has time to read); alloys tested in 3 years 1,579 against 197 (medians of 16 runs) during 'has tested about eight times as many alloys'; cost per alloy with the build-out included $7,490 against $7,680 (medians) during 'counting what it took to build, each one cost about the same'.",
    "camera": "pull back and rise from high over the Shuttles to a high wide, above everything",
    "on_screen": [
     {
      "t": [
-      155.8,
-      159.3
-     ],
-     "text": "Alloys tested in 3 years",
-     "role": "caption"
-    },
-    {
-     "t": [
-      155.8,
-      159.3
-     ],
-     "text": "1,579 | 197",
-     "role": "number"
-    },
-    {
-     "t": [
-      159.4,
-      162.9
-     ],
-     "text": "Cost per alloy, build-out included",
-     "role": "caption"
-    },
-    {
-     "t": [
-      159.4,
-      162.9
-     ],
-     "text": "$7,490 | $7,680",
-     "role": "number"
-    },
-    {
-     "t": [
-      163.0,
-      166.3
+      155.1,
+      158.25
      ],
      "text": "Days to the hardest copper target",
      "role": "caption"
     },
     {
      "t": [
-      163.0,
-      166.3
+      155.1,
+      158.25
      ],
      "text": "349 days, 16 of 16 runs | 5 of 16 runs reach it",
+     "role": "number"
+    },
+    {
+     "t": [
+      158.3,
+      162.0
+     ],
+     "text": "Alloys tested in 3 years",
+     "role": "caption"
+    },
+    {
+     "t": [
+      158.3,
+      162.0
+     ],
+     "text": "1,579 | 197",
+     "role": "number"
+    },
+    {
+     "t": [
+      162.1,
+      166.3
+     ],
+     "text": "Cost per alloy, build-out included",
+     "role": "caption"
+    },
+    {
+     "t": [
+      162.1,
+      166.3
+     ],
+     "text": "$7,490 | $7,680",
      "role": "number"
     }
    ],
