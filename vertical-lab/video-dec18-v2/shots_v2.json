@@ -17,11 +17,13 @@
   "Render": "renders of reference parts"
  },
  "text_rules": {
+  "min_px": 56,
   "title_px": 80,
+  "chart_title_px": 64,
   "number_px": 120,
-  "caption_px": 44,
-  "label_px": 37,
-  "note": "28 pt at 1080p is about 37 px; titles about 56 px cap height"
+  "caption_px": 56,
+  "label_px": 56,
+  "note": "28 pt at 1080p is about 37 px; the floor here is 56 px for a projector"
  },
  "layout": {
   "chart_right_45": {
@@ -31,22 +33,24 @@
    "h": 1080
   },
   "inset_small": {
-   "x": 1392,
-   "y": 96,
-   "w": 504,
-   "h": 284
+   "x": 1336,
+   "y": 116,
+   "w": 560,
+   "h": 290,
+   "note": "200 px network, then its node label"
   },
   "inset_large": {
    "x": 1152,
-   "y": 96,
+   "y": 116,
    "w": 744,
-   "h": 420
+   "h": 266,
+   "note": "counts, with callouts below"
   },
   "tag": {
-   "x": 1700,
-   "y": 28,
-   "w": 192,
-   "h": 44
+   "x": 1608,
+   "y": 22,
+   "w": 288,
+   "h": 76
   }
  },
  "parts": [
@@ -783,7 +787,7 @@
    ],
    "kind": "lab",
    "tag": "Simulated",
-   "picture": "Months as a time-lapse: day and night, trays cycling at the openings, robot paths as fading trails, the sample archive filling. 128.5-135 s: the network inset grows (top right) and its nodes brighten with the twin's evaluation counts, cheap nodes often and costly ones rarely, one count called out at a time. 135-147.5 s: one big chart on the right 45 %: the best copper alloy found over time, the automated lab's typical run over its band of 16 runs, then the conventional lab's; both labs on the same heuristic policy.",
+   "picture": "Months as a time-lapse: day and night, trays cycling at the openings, robot paths as fading trails, the sample archive filling. 128.5-135 s: the network inset grows (top right) and its nodes brighten with the twin's evaluation counts, cheap nodes often and costly ones rarely, one count called out at a time. 135-147.5 s: one big chart on the right 45 %: the best copper alloy found over time, the run the lab shows (replay seed 11) over the middle 8 of 16 runs (25th-75th percentile, from the day most runs have a result on the axis), the automated lab first, then the conventional lab; both labs on the same heuristic policy; the hardest target dashed.",
    "camera": "high wide, continuing the orbit, 10 degrees more, with a slight push-in",
    "on_screen": [
     {
@@ -840,7 +844,7 @@
    ],
    "kind": "lab",
    "tag": "Simulated",
-   "picture": "The lab picture keeps running (the time-lapse continues); one big chart on the right 45 %: days to the first aluminum target in the conventional lab, network BO (pKGFN) against a standard GP, 16 simulated runs each (round 6c, the same rows as the copper chart), with the heuristic's days in a smaller line.",
+   "picture": "The lab picture keeps running (the time-lapse continues); one big chart on the right 45 %: days to the first aluminum target in the conventional lab, network BO (pKGFN) against a standard GP, 16 simulated runs each (round 6c), medians with interquartile bars; the heuristic policy's median as a dashed line.",
    "camera": "high wide, the orbit continuing",
    "on_screen": [
     {
@@ -881,8 +885,8 @@
    ],
    "kind": "lab",
    "tag": "Simulated",
-   "picture": "A slow pull-back and rise over the whole lab (a path clear of every column; checked per frame), with three numbers, one at a time, each pair labeled by lab and seed count.",
-   "camera": "pull-back and rise from the Shuttles to a high wide, over the open aisle",
+   "picture": "A slow pull-back and rise over the whole lab, starting high over the Shuttles and above every overhead utility (over 11 m the whole way; checked per frame), with three numbers, one at a time, each pair labeled by lab and seed count: alloys tested in 3 years 1,579 against 197 (medians of 16 runs); cost per alloy with the build-out included $7,490 against $7,680 (medians); days to the hardest copper target 349 (16 of 16 runs reach it) against 5 of 16 runs reaching it.",
+   "camera": "pull back and rise from high over the Shuttles to a high wide, above everything",
    "on_screen": [
     {
      "t": [
@@ -897,7 +901,7 @@
       155.8,
       159.3
      ],
-     "text": "{alloys}",
+     "text": "1,579 | 197",
      "role": "number"
     },
     {
@@ -913,7 +917,7 @@
       159.4,
       162.9
      ],
-     "text": "{cost_per_alloy}",
+     "text": "$7,490 | $7,680",
      "role": "number"
     },
     {
@@ -929,7 +933,7 @@
       163.0,
       166.3
      ],
-     "text": "{days_to_target}",
+     "text": "349 days, 16 of 16 runs | 5 of 16 runs reach it",
      "role": "number"
     }
    ],

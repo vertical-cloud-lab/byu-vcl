@@ -1,0 +1,124 @@
+# The Dec 18 video, v2 (issue 577)
+
+A 2:50 video for an outside audience: why printable alloys are hard to find (W), how the lab finds them (H), the lab doing it (L), years of it (Y), and the close (C). The shot list, the narration and the on-screen text are in [`storyboard_v2.md`](storyboard_v2.md). [`shots_v2.json`](shots_v2.json) holds the same content and is the contract with the ORC session, which renders the 3D shots in Unreal and makes the final cut. This folder also makes a fallback cut on its own from PyVista frames: `fallback_v2.mp4`, on the draft release `vlab-video-dec18-v2-fallback`.
+
+**All lab and twin results are simulated.** Each frame carries a tag: "Simulated" on lab and twin frames, "Real" on real photos and footage, "Render" on renders of reference parts.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `storyboard_v2.py` | Writes `shots_v2.json` and `storyboard_v2.md`: 16 shots with times, pictures, cameras, on-screen text, narration and sources |
+| `narrate_v2.py` | `narration_v2.wav` and `.srt`. Kokoro `af_heart` at speed 0.96, -16 LUFS, -1.5 dBTP. Every line is checked with `cringe-filter score -c any` (must score below 0, with no `lint` findings), then placed at its anchor; every line ends at least 0.5 s before its shot does |
+| `twin_v2.py` | `twin_v2.json`: the twin's numbers the video uses beyond v1's `twin_track.json` (the policy comparison, cost per alloy, evaluations per node) |
+| `gfx_v2.py` | Drawing helpers: a supersampled RGBA canvas, the palette, the tags |
+| `network_v2.py` | The hero graphic (H2): the eight-stage spine opening into the priced network, a model per node, then partial evaluation; also the small inset the lab shots use |
+| `graphics_v2.py` | Every 2D picture: the W and H shots, the SEM frame, and the overlays on lab frames (tag, inset, part labels, day counter, counts, charts, number cards, end card) |
+| `program_v2.py` | The lab and close-up shots, driven by v1's scene server (`../video-dec18/animatic.py serve`), and the camera path for each shot |
+| `check_cams_v2.py` | Camera clearance for every frame, and the visible fraction of each highlighted station; results in `checks_v2.json` |
+| `compose_v2.py` | Frames plus narration into `fallback_v2.mp4` and `contact_sheet_v2.jpg` |
+| `assets/` | The opening's photos and renders, with sources and hashes in `credits.json` |
+| `stills/` | Review stills: `gfx_*` (2D shots), `network_*` (H2), `lab_*` (3D shots) |
+
+## Rebuild
+
+```bash
+cd vertical-lab/video-dec18-v2
+python3 storyboard_v2.py && python3 narrate_v2.py && python3 storyboard_v2.py   # shots, narration, timings
+git fetch origin claude/twin-round6 && python3 twin_v2.py                       # twin_v2.json (read with git show)
+
+# lab frames: start v1's scene server, load the v2 program into it, render each lab shot's frames
+cd ../video-dec18 && python3 animatic.py serve &                                # about 2 min to build the scene
+python3 animatic.py send '{"cmd": "exec", "code": "import sys, importlib; sys.path.insert(0, \"<abs path>/video-dec18-v2\"); import program_v2 as P2; A.program = P2.ProgramV2(A, getattr(A.program, \"alpha0\", None))"}'
+python3 animatic.py send '{"cmd": "render", "t0": 75.5, "t1": 117.0, "fps": 30, "out": "/tmp/v2/lab"}' 3600   # L1-L6b
+python3 animatic.py send '{"cmd": "render", "t0": 120.5, "t1": 170.5, "fps": 30, "out": "/tmp/v2/lab"}' 3600  # Y and C
+# camera checks, through the same server: C.run(A, ".../checks_v2.json", fps=10) with check_cams_v2 imported as C
+
+cd ../video-dec18-v2 && python3 compose_v2.py --jobs 4                         # /tmp/v2/fallback_v2.mp4 + contact sheet
+```
+
+The scene server takes absolute paths, because its working directory is `vertical-lab`. A render defaults to 15 fps, so pass `"fps": 30`, and it skips frames that already exist unless it is sent `"overwrite": true`. L6c (117.0-120.5 s, the SEM image) has no lab frames. L frames take about 0.3 s each and wide frames about 1 s.
+
+## Where the numbers come from
+
+**The twin.** Round 6c on `claude/twin-round6` (PR 427) at `a9e1c1a`: tier 1b, five-year runs read to day 1095, stock rule `generous`, 16 seeds per arm, twin tree `619127a`. `../video-dec18/twin_track.json` (v1's file) and `twin_v2.json` both read these rows, so no two rounds are mixed. The arms slices are at commit `a3037bf`. GP-BO, which uses BoTorch's default GP, comes from the `saas` slices at commit `95bc361`. The run shown in the lab is replay seed 11, which `twin/like6.py`'s `median_seed` rule picks as the most typical seed overall.
+
+| On screen | Value | Field |
+|---|---|---|
+| Evaluations per node (Y2) | Scheil 135 million runs, gas atomization 12 runs | `twin_v2.json` `node_counts`, seed 11, automated lab |
+| Best copper alloy found (Y2) | the run the lab shows, over the middle 8 of 16 runs (25th–75th percentile) | `twin_track.json` `labs.*.best_so_far.copper`, `band.*.best_so_far.copper` |
+| Days to the first aluminum target, conventional lab (Y3) | network BO (pKGFN) median 204 days [IQR 170–341]; standard GP 264 [129–458]; heuristic 82 | `twin_v2.json` `policy_compare` |
+| Alloys tested in 3 years (C1) | 1,579 against 197 (medians of 16) | `twin_track.json` `band.*.at_day_1096` |
+| Cost per alloy, build-out included (C1) | $7,490 against $7,680 (medians of 16) | `twin_v2.json` `cost_per_alloy` |
+| Days to the hardest copper target (C1) | 349 days, 16 of 16 runs, against 5 of 16 runs reaching it | `twin_track.json` `band.*.targets_by_day_1095.copper_T3` |
+
+In the Y3 chart, the heuristic beats both BO arms. The chart shows it as a dashed line. The narration compares only the two BO arms ("two months before a standard one": 204 against 264 days).
+
+**Network prices.** The prices are per run and are planning estimates. Where the twin models a step, the price is the twin's step cost; where it doesn't, the price is the talks' estimate. DAL's `partial_kgfn` carries no domain costs; its dollar table belongs to the nine-node BOFN demo, so none of these prices come from it.
+
+| Node | On screen | Source |
+|---|---|---|
+| Scheil | $10 | twin, per call |
+| AM module | $25 | twin |
+| Ultrasonic atomization | $240 | twin, in-house lot (aluminum) |
+| Gas atomization | $8k | twin, outside, $8,000 |
+| Powder QC | $25 | twin, per lot |
+| LPBF, here | $150 | twin, per build |
+| LPBF, outside | $1.3k | twin, about $1,273 paid |
+| DED | $1.2k | twin, about $1,204 a session (outside) |
+| Binder jet | $4k | talk estimate (not in the twin) |
+| Single tracks | $410 | twin, pre-placed tracks |
+| Thin walls | $440 | twin, small DED walls |
+| 5 mm cubes | $200 | talk estimate (in the twin, they come inside a build) |
+| ISO 52902 artifact | $500 | talk estimate (not in the twin) |
+| E8 bars | $1.8k | twin, a 3-bar plate, about $1,760 |
+| Density | $0 | twin: no fee |
+| Microscopy | $100 | twin, sectioning, about $97.50 |
+| Hardness | $0 | twin: no fee |
+| Tensile | $300 | twin, about $301 |
+
+**The opening.** NASA's printed RS-25 pogo Z-baffle is the "127 welds → 4" part; the NASA images are credited on screen and in `assets/credits.json`. The import reliance comes from USGS Mineral Commodity Summaries 2026, covering elements 80 % or more imported into the US in 2025. The composition count assumes 15 additions to aluminum, at most 5 wt % in all, in 0.1 wt % steps, which gives about 10^14 compositions. With 20+ print settings it is about 10^38. The ultrasonic and gas atomization figures (100–1,000 g against at least 50 kg per run; $300–1,500 against $8,000–25,000) are the talks' figures.
+
+## What is real, simulated, or a stand-in
+
+* **Real:** the NASA photos (W1); the lab's own ultrasonic atomizer pouring (H1, `nab_pour1.mp4`, run k7m2q9); the SEM image of the lab's Al 4047 powder (L6, `sem_c3k0n5_1.png`).
+* **Render:** the reference-part renders (W1), from `vertical-cloud-lab/aerospace-am-reference-parts` at `561a5fa` (MIT).
+* **Simulated:** every lab frame and every twin number.
+* **Stand-ins in the 3D shots:**
+  * The doser's spout and powder stream.
+  * The close-up sets: the atomizer in cutaway, its spray and drips a seeded particle system slowed to a tenth of g; one build plate holding every print type, growing in 0.25 mm layers; the wire EDM cut; the tensile frame.
+  * The sub-size E8 bar: a simplified dogbone, which necks and breaks at a scripted time.
+  * The ISO 52902 artifact, simplified.
+
+## Checks
+
+From `checks_v2.json`, 10 frames per second of every lab shot.
+
+**Clearance.** A frame fails if the camera is inside a closed mesh or within 60 mm of a surface. Every shot passes.
+
+| Shot | Nearest surface |
+|---|---|
+| L1 | 622 mm |
+| L2 | 686 mm |
+| L4 | 835 mm |
+| L5 | 155 mm (the laser beam) |
+| L6 | 149 mm (a grip) |
+| L3, Y1–Y3, C1, C2 | nothing within 300 mm |
+
+C1 rises from high over the Shuttles and stays above 11 m. An earlier path passed 8.6 mm from the argon line.
+
+**Visible fraction** of the highlighted station, from flat mask renders:
+
+| Shot | Station | Median | Minimum | Share of the frame |
+|---|---|---|---|---|
+| L1 | the doser and the carrier | 0.81 | 0.63 | 16–20 % |
+| L2 | the press | 0.96 | 0.91 | 40–42 % |
+| L4 | the sieve stack | 0.96 | 0.96 | 2.5–7.6 % |
+
+The close-up sets (L3, L5, L6) show only their subject, so they have no visible-fraction check.
+
+**Narration.** Every line scores below 0 on `cringe-filter score -c any` with no `lint` findings (scores in `shots_v2.json`). No line reads on-screen text aloud.
+
+## Not done
+
+* The sample archive filling during the time-lapse (Y2).

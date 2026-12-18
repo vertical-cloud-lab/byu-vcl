@@ -11,8 +11,9 @@ it (the room built out, then months as a time-lapse, one chart at a time), and t
 alloy, days to the target). The picture carries the evidence, the voice carries the story, and there is little text.
 
 Rules kept here: 1920 x 1080 at 30 fps everywhere; 2:45 target, never over 3:00; "Simulated" on every lab and twin
-frame, "Real" on real photos and footage, "Render" on renders of reference parts; on-screen text at 28 pt equivalent
-or more (37 px body, 80 px titles, about 56 px cap height); one number or one curve at a time; narration never reads
+frame, "Real" on real photos and footage, "Render" on renders of reference parts; on-screen text 56 px or more (28 pt
+is about 37 px at 1080p; chart titles 64 px, full-frame titles 80 px, numbers 120 px); one number or one curve at a
+time; narration never reads
 the on-screen text aloud; no funding, proposal or company names.
 """
 from __future__ import annotations
@@ -83,7 +84,7 @@ def S(id, part, start, end, kind, tag, picture, camera, *, on_screen=(), narrati
 
 
 def T(t0, t1, text, role="caption"):
-    """An on-screen text item: role title (80 px), number (120-160 px), caption (44 px), label (37 px)."""
+    """An on-screen text item: role title (80 px; 64 px on chart panels), number (120 px), caption and label (56 px)."""
     return dict(t=[float(t0), float(t1)], text=text, role=role)
 
 
@@ -223,8 +224,9 @@ SHOTS = [
       "Months as a time-lapse: day and night, trays cycling at the openings, robot paths as fading trails, the sample "
       "archive filling. 128.5-135 s: the network inset grows (top right) and its nodes brighten with the twin's "
       "evaluation counts, cheap nodes often and costly ones rarely, one count called out at a time. 135-147.5 s: one "
-      "big chart on the right 45 %: the best copper alloy found over time, the automated lab's typical run over its "
-      "band of 16 runs, then the conventional lab's; both labs on the same heuristic policy.",
+      "big chart on the right 45 %: the best copper alloy found over time, the run the lab shows (replay seed 11) over "
+      "the middle 8 of 16 runs (25th-75th percentile, from the day most runs have a result on the axis), the automated "
+      "lab first, then the conventional lab; both labs on the same heuristic policy; the hardest target dashed.",
       "high wide, continuing the orbit, 10 degrees more, with a slight push-in",
       on_screen=[T(128.8, 147.3, "Day {day}", "counter"), T(135.0, 147.3, "Best copper alloy found", "chart_title")],
       inset="counts", unreal=True,
@@ -236,7 +238,7 @@ SHOTS = [
     S("Y3", "P4", 147.5, 155.5, "lab", "Simulated",
       "The lab picture keeps running (the time-lapse continues); one big chart on the right 45 %: days to the first "
       "aluminum target in the conventional lab, network BO (pKGFN) against a standard GP, 16 simulated runs each "
-      "(round 6c, the same rows as the copper chart), with the heuristic's days in a smaller line.",
+      "(round 6c), medians with interquartile bars; the heuristic policy's median as a dashed line.",
       "high wide, the orbit continuing",
       on_screen=[T(147.7, 155.3, "Days to the first aluminum target", "chart_title")],
       unreal=True,
@@ -245,14 +247,17 @@ SHOTS = [
       sources=["twin_policies"]),
     # ------------------------------------------------------------------------------------------------ P5 close
     S("C1", "P5", 155.5, 166.5, "lab", "Simulated",
-      "A slow pull-back and rise over the whole lab (a path clear of every column; checked per frame), with three "
-      "numbers, one at a time, each pair labeled by lab and seed count.",
-      "pull-back and rise from the Shuttles to a high wide, over the open aisle",
-      on_screen=[T(155.8, 159.3, "Alloys tested in 3 years", "caption"), T(155.8, 159.3, "{alloys}", "number"),
+      "A slow pull-back and rise over the whole lab, starting high over the Shuttles and above every overhead "
+      "utility (over 11 m the whole way; checked per frame), with three numbers, one at a time, each pair labeled by "
+      "lab and seed count: alloys tested in 3 years 1,579 against 197 (medians of 16 runs); cost per alloy with the "
+      "build-out included $7,490 against $7,680 (medians); days to the hardest copper target 349 (16 of 16 runs "
+      "reach it) against 5 of 16 runs reaching it.",
+      "pull back and rise from high over the Shuttles to a high wide, above everything",
+      on_screen=[T(155.8, 159.3, "Alloys tested in 3 years", "caption"), T(155.8, 159.3, "1,579 | 197", "number"),
                  T(159.4, 162.9, "Cost per alloy, build-out included", "caption"),
-                 T(159.4, 162.9, "{cost_per_alloy}", "number"),
+                 T(159.4, 162.9, "$7,490 | $7,680", "number"),
                  T(163.0, 166.3, "Days to the hardest copper target", "caption"),
-                 T(163.0, 166.3, "{days_to_target}", "number")],
+                 T(163.0, 166.3, "349 days, 16 of 16 runs | 5 of 16 runs reach it", "number")],
       unreal=True,
       narration=[(155.9, "After three simulated years, the automated lab has tested about eight times as many alloys, "
                          "and counting what it took to build, each one cost about the same.")],
@@ -295,12 +300,13 @@ def main():
                 frame_rule="frame n shows t = n / 30 s; a shot owns frames [start*30, end*30)",
                 tags={"Simulated": "every lab and twin frame", "Real": "real photos and footage",
                       "Render": "renders of reference parts"},
-                text_rules={"title_px": 80, "number_px": 120, "caption_px": 44, "label_px": 37,
-                            "note": "28 pt at 1080p is about 37 px; titles about 56 px cap height"},
+                text_rules={"min_px": 56, "title_px": 80, "chart_title_px": 64, "number_px": 120,
+                            "caption_px": 56, "label_px": 56,
+                            "note": "28 pt at 1080p is about 37 px; the floor here is 56 px for a projector"},
                 layout={"chart_right_45": {"x": 1056, "y": 0, "w": 864, "h": 1080},
-                        "inset_small": {"x": 1392, "y": 96, "w": 504, "h": 284},
-                        "inset_large": {"x": 1152, "y": 96, "w": 744, "h": 420},
-                        "tag": {"x": 1700, "y": 28, "w": 192, "h": 44}},
+                        "inset_small": {"x": 1336, "y": 116, "w": 560, "h": 290, "note": "200 px network, then its node label"},
+                        "inset_large": {"x": 1152, "y": 116, "w": 744, "h": 266, "note": "counts, with callouts below"},
+                        "tag": {"x": 1608, "y": 22, "w": 288, "h": 76}},
                 parts=PARTS, shots=SHOTS, sources=SOURCES)
     if old and "narration" in old:       # narrate_v2.py's summary (file, voice, loudness); re-run it after edits
         data["narration"] = old["narration"]
@@ -317,7 +323,7 @@ def write_md(d):
          f"{d['video']['duration_s']:.0f} s ({int(d['video']['duration_s'] // 60)}:{int(d['video']['duration_s'] % 60):02d}); "
          "never over 3:00. **All lab and twin results are simulated.**", "",
          "Tags: \"Simulated\" on every lab and twin frame, \"Real\" on real photos and footage, \"Render\" on the "
-         "reference-part renders. On-screen text is 37 px or larger (28 pt at 1080p), titles 80 px. One number or one "
+         "reference-part renders. On-screen text is 56 px or larger (28 pt is about 37 px at 1080p), titles 80 px. One number or one "
          "curve at a time. The narration never reads on-screen text aloud.", ""]
     for p in d["parts"]:
         L += [f"## {p['id']}. {p['title']} ({fmt(p['start'])}-{fmt(p['end'])})", "",

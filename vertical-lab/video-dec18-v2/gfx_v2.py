@@ -147,7 +147,7 @@ class Canvas:
 
 
 def tag(c: Canvas, label: str, a: float = 1.0):
-    """The corner tag: "Simulated", "Real" or "Render", top right, 37 px."""
+    """The corner tag: "Simulated", "Real" or "Render", top right, 56 px."""
     if not label or a <= 0:
         return
     col = REAL_TAG if label.startswith("Real") else SIM_TAG

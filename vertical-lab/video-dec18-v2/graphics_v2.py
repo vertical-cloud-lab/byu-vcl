@@ -622,7 +622,7 @@ def number_cards(c: Canvas, t):
         c.text(PX0 + 60, 185, cap[0], 64, INK, "Bold", anchor="ls", a=aa)
         c.text(PX0 + 60, 265, cap[1], 64, INK, "Bold", anchor="ls", a=aa)
         for k, (lab, col, (v, sub)) in enumerate((("Automated lab", AUTO, va), ("Conventional lab", CONV, vc))):
-            y = 360 + 290 * k
+            y = 350 + 330 * k
             c.rect(PX0 + 60, y + 4, PX0 + 92, y + 36, fill=col, r=4, a=aa)
             c.text(PX0 + 112, y + 36, lab, 56, INK, "Semibold", anchor="ls", a=aa)
             c.text(PX0 + 60, y + 170, v, 120, INK, "Bold", anchor="ls", a=aa)
