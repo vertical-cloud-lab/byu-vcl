@@ -16,10 +16,10 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
-
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3]))
+import twin  # noqa: E402,F401  (applies round 6's pin; numpy loaded before it would run unpinned: repro.STATE["late"])
+import numpy as np  # noqa: E402
 
 
 def cv(X, y, kind, k=5, seed=0):
@@ -95,7 +95,9 @@ def main():
             rho_net = dict(n=len(keep), rho=round(float(spearmanr(mu, [meas[dids[i]] for i in keep]).correlation), 3))
     except Exception as e:                                    # the check is a diagnostic: say why it could not score
         rho_net = f"not scored: {type(e).__name__}: {e}"[:200]
+    from twin import repro
     rec = dict(policy=pol, seed=seed, day=day, engine=eng, seconds=round(time.time() - t0),
+               pin=repro.STATE["pin"], pin_late=repro.STATE["late"],
                n_lots=len(c.lots), n_builds=len(c.builds), n_tests=len(c.tests), n_tested_alloys=len(meas),
                best_measured=round(max(meas.values()), 3) if meas else None,
                nodes=nodes, rho_network_vs_measured=rho_net)

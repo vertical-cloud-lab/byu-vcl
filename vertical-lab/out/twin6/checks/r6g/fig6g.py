@@ -3,7 +3,8 @@
     python out/twin6/checks/r6g/fig6g.py        # fig6g.png beside this file, from table6g.json (table6g.py)
 
 Two panels a campaign, never one chart with two scales: the days to T1, T2 and T3 (medians over the seeds, T3 with
-its interquartile range; a hollow T3 marker where fewer than half the seeds reach it, plotted at the horizon), and the
+its interquartile range, dashed to the horizon where a quarter or more never reach it; a hollow T3 marker where fewer
+than half the seeds reach it, plotted at the horizon), and the
 money spent by the day T3 was reached (median over the seeds that reached it): the campaign's own spending, and that
 plus its share of the lab's capital, facility and labor. Color is the lab; each row names its planner and its rows.
 Everything is simulated.
@@ -67,9 +68,10 @@ def main(argv):
                 if d is not None:
                     axd.plot([d], [y], mk, color=col, ms=ms, mec="white", mew=1.0, zorder=3)
             t3 = C["T3"]
-            if t3["q25"] is not None and t3["q75"] is not None:
-                axd.plot([t3["q25"], t3["q75"]], [y, y], "-", color=col, lw=2, alpha=0.45, zorder=2,
-                         solid_capstyle="round")
+            if t3["q25"] is not None:                 # the middle half; to the horizon, dashed, past the last hit
+                hi = t3["q75"] if t3["q75"] is not None else horizon
+                axd.plot([t3["q25"], hi], [y, y], "-" if t3["q75"] is not None else "--", color=col, lw=2,
+                         alpha=0.45, zorder=2, solid_capstyle="round")
             if t3["median_day"] is not None:
                 axd.plot([t3["median_day"]], [y], "s", color=col, ms=8, mec="white", mew=1.0, zorder=4)
                 axd.text(t3["median_day"] + 25, y + 0.18, f"{t3['median_day']:.0f} d", color=INK, fontsize=8,
