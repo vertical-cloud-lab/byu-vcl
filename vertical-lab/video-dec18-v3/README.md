@@ -299,6 +299,12 @@ top of this folder and v2's, and v1's twin track), and all are made again when i
 C1's values: all 5,238 frames were made again, and the two cuts differ only where that card is on screen
 (164.5–166 s).
 
+Run again with r6's code (the sound version, in the same work folder, `--fallback fallback_v3_r5_sound.mp4`), it made
+all 5,238 frames again, since the overlays' inputs had changed, and took L6a's 216 frames from that cut. It matches
+`fallback_v3_r5_sound.mp4` within 0.8 gray levels at 11 of 13 times checked across H1a, H1b, L6a and the end, with
+r3 to r6's labels, notes and cut light in place, at −16.1 LUFS. The other two are expected: L3 (1.3), whose stand-in
+part was encoded before the droplets were made round, and Y2 (6.8), which the compositor grades for night.
+
 To render (from `vertical-lab/video-dec18/unreal`, as v2's README steps 3 to 6):
 
 ```bash
