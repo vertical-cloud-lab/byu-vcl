@@ -474,8 +474,9 @@ class ProgramV2:
 
     def _build_pull(self):
         """L6, 112-117 s: a sub-size E8 bar in the tensile tester's wedge grips. Uniform stretch to about 15 %, then
-        a neck at the middle, then the break; the upper half goes up with the crosshead. The bar is 20 slices of
-        the gauge, scaled per frame, and two grip ends (so the moves are transforms, not new meshes)."""
+        a neck at the middle, then the break; the upper half goes up with the crosshead. The bar is 104 slices of
+        the gauge and fillets (0.5 mm each, so the fillets and the neck read as curves, not steps), scaled per frame,
+        and two grip ends (so the moves are transforms, not new meshes)."""
         O = SET_AT["pull"]
         self._dome("pull")
         c = O + np.array([0.0, 0.0, 1000.0])          # the bar's centre, unloaded
@@ -510,11 +511,11 @@ class ProgramV2:
                   PART, "v2_pull_bar_lo", specular=0.55)
         self._add("pull", "v2_pull/bar_hi", box(c[0] - 5, c[0] + 5, c[1] - 3, c[1] + 3, c[2] + 26, c[2] + 50),
                   PART, "v2_pull_bar_hi", specular=0.55)
-        # gauge slices: 26 mm either side of the middle, 26 slices, each a unit box scaled per frame
-        self.pull_n = 26
+        # gauge slices: 26 mm either side of the middle, 104 slices of 0.5 mm, each a unit box scaled per frame
+        self.pull_n = 104
         for i in range(self.pull_n):
-            self._add("pull", f"v2_pull/slice{i:02d}", box(-0.5, 0.5, -0.5, 0.5, -0.5, 0.5), PART,
-                      f"v2_pull_slice{i:02d}", specular=0.55)
+            self._add("pull", f"v2_pull/slice{i:03d}", box(-0.5, 0.5, -0.5, 0.5, -0.5, 0.5), PART,
+                      f"v2_pull_slice{i:03d}", specular=0.55)
         for nm in self.names["pull"]:
             self.sc.alpha[nm] = 0.0
 
@@ -1041,7 +1042,7 @@ class ProgramV2:
             if broken and mids0[i] > 0:
                 mid += sep
             hgt = (z1 - z0) * (0.86 if broken and abs(mids0[i]) < 1.1 else 1.0)
-            sc.gmat[f"v2_pull_slice{i:02d}"] = T((c[0], c[1], mid)) @ np.diag([w, th, hgt, 1.0])
+            sc.gmat[f"v2_pull_slice{i:03d}"] = T((c[0], c[1], mid)) @ np.diag([w, th, hgt, 1.0])
 
     # ------------------------------------------------------------------------------------------------ cameras
     def camera(self, t):
