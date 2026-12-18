@@ -16,10 +16,10 @@ A lab frame that no part has is taken whole from ``--fallback`` (the PyVista cut
 (compose_report.json) says which frames came from where.
 
     python3 compose_final_v3.py --parts-v2 /tmp/v3u/parts_v2 --parts-v3 /tmp/v3u/parts_v3 \\
-        --fallback /tmp/v3/fallback_v3_r2.mp4 --out /tmp/v3u/final_v3.mp4
+        --fallback /tmp/v3/fallback_v3_r4.mp4 --out /tmp/v3u/final_v3.mp4
     # H1a with its own sound (footage_v3_sound.json): set the footage and the mix, and the matching fallback
     V3_FOOTAGE=footage_v3_sound.json python3 compose_final_v3.py ... --audio ../narration_v3_sound.wav \\
-        --fallback /tmp/v3/fallback_v3_r2_sound.mp4 --out /tmp/v3u/final_v3_sound.mp4
+        --fallback /tmp/v3/fallback_v3_r4_sound.mp4 --out /tmp/v3u/final_v3_sound.mp4
 """
 from __future__ import annotations
 

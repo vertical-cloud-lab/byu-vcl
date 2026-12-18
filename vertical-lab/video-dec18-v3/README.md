@@ -119,11 +119,11 @@ DAL's excerpt of it, the middle panel of `docs/static/videos/teaser.mp4` at DAL
 (sha256 `b3d6eaf1…`), at its own 30 fps in real time, cropped to the panel (the burned-in caption below it is cut
 off). It is portrait, so it stands in the middle at full height over a blurred, darkened copy of itself.
 
-That version (`footage_v3.json`, the cuts `fallback_v3.mp4` and `fallback_v3_r2.mp4`) **plays silent.** DAL's
+That version (`footage_v3.json`, the cuts `fallback_v3.mp4` and `fallback_v3_r2.mp4` to `_r4.mp4`) **plays silent.** DAL's
 teaser has no sound track, and YouTube refused every download of the original in this run ("Sign in to confirm
 you're not a bot"), from the runner and from a lab Pi alike.
 
-**With its own sound** (`footage_v3_sound.json`, the cut `fallback_v3_r2_sound.mp4`): the lab's Nov 13, 2026 run,
+**With its own sound** (`footage_v3_sound.json`, the cuts `fallback_v3_r2_sound.mp4` to `_r4_sound.mp4`): the lab's Nov 13, 2026 run,
 one continuous handheld phone take by Gage Erickson (iPhone 14, 1080p30, portrait), attached to
 [DAL #269](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269) (sha256 `19dcdf67…`). Of the videos attached to
 the DAL atomizer threads, it is the only one found that shows the machine running, with sound. H1a plays 1.6–10.6 s
@@ -301,12 +301,15 @@ tar -C /tmp/v3u/bundles -cf - v3 | zstd -10 -T0 > /tmp/v3u/v3_bundle_r2.tar.zst
 sbatch --export=ALL,W=$W,MODE=all,STILLS=60:250:350:450:560:660:735:790 render_v3.sbatch
 # on the runner, with v2's twelve parts (polish 3) and v3's three:
 python3 ../../video-dec18-v3/unreal/compose_final_v3.py --parts-v2 <v2 parts> --parts-v3 <v3 parts> \
-    --fallback fallback_v3_r2.mp4 --out final_v3.mp4
+    --fallback fallback_v3_r4.mp4 --out final_v3.mp4
 # or with H1a's own sound (V3_FOOTAGE is read relative to video-dec18-v3/):
 V3_FOOTAGE=footage_v3_sound.json python3 ../../video-dec18-v3/unreal/compose_final_v3.py --parts-v2 <v2 parts> \
-    --parts-v3 <v3 parts> --audio ../../video-dec18-v3/narration_v3_sound.wav --fallback fallback_v3_r2_sound.mp4 \
+    --parts-v3 <v3 parts> --audio ../../video-dec18-v3/narration_v3_sound.wav --fallback fallback_v3_r4_sound.mp4 \
     --out final_v3_sound.mp4
 ```
+
+Pass the newest fallback cut of the same version: a lab frame that no part has is taken whole from it, overlays and
+all, so an older cut would bring back its older labels.
 
 ## Rebuilding
 
