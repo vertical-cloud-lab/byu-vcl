@@ -52,6 +52,12 @@ SOURCES_NEW = {
              "the plate's tip and sprays (YouTube A9JGApq1X-A, 0:32-0:47; DAL #219). In this cut: DAL's excerpt of "
              "it, at its own frame rate (docs/static/videos/teaser.mp4, its middle panel)",
         url="https://youtu.be/A9JGApq1X-A"),
+    "footage_h1a_sound": dict(
+        what="the lab's own atomizer, 13 Nov 2026, a phone video by Gage Erickson attached to DAL #269, one handheld "
+             "take with its own sound: the view port (the stream on the plate and its spray), a pan down to the "
+             "collection cup glowing as powder falls in, and back. 1.6-10.6 s of its 18.5 s, with its sound "
+             "(footage_v3_sound.json). This is the run whose collection cup failed (DAL #269)",
+        url="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269"),
     "edm_catch": dict(
         what="the wire EDM's catches (byu-vcl PR 328: vertical-lab/edm_orientations.py, notes/edm_orientations.md) and "
              "the machining cell's route (round 21, PR 526)",
@@ -81,13 +87,15 @@ H1A = S("H1a", "P2", "footage", "Real (the lab's footage)",
         "The lab's own atomizer at work, full frame, continuous at 30 fps in real time (DAL's teaser footage of the "
         "Nov 10, 2026 run, footage_v3.json): through the view port, the melt stream lands on the plate and throws a "
         "spray of droplets. The clip is portrait, so it stands in the middle at full height over a blurred, darkened "
-        "copy of itself. It plays on its own for 8 s, then the narration comes in over it. The lab's copies of the "
-        "clip have no sound track and YouTube refused this run's downloads of the original, so it plays silent; "
-        "footage_v3.json takes a clip with sound as a drop-in, which narrate_v3.py mixes in, ducked under the voice.",
+        "copy of itself. It plays on its own for 8 s, then the narration comes in over it. This clip has no sound "
+        "track and YouTube refused this run's downloads of the original, so it plays silent. The second version "
+        "(footage_v3_sound.json, fallback_v3_r2_sound.mp4) plays the Nov 13 run's clip from DAL #269 instead, with "
+        "its own sound: the machine alone for 8 s, then ducked 14 dB under the voice and faded out over H1b's first "
+        "1.5 s; its caption reads 'The lab's atomizer, Nov 13, 2026, real time'.",
         "the footage's own (a phone held at the view port)",
         on_screen=[T(at("H1a", 0.0), at("H1a", 9.0), "The lab's atomizer, Nov 10, 2026, real time", "caption")],
         narration=[],
-        sources=["footage_h1a", "lab_footage"])
+        sources=["footage_h1a", "footage_h1a_sound", "lab_footage"])
 
 H1B = S("H1b", "P2", "closeup+graphic", "Simulated (left, the lab's model), none (right, a schematic)",
         "Ultrasonic against gas. Left 55 %: the lab's model of its ultrasonic atomizer, cut away at its mid-plane "
