@@ -55,6 +55,7 @@ def test_round6g_experiments():
     assert {"r6g_vertical_parallel_expert_generous_s0_xdecide-0_d730",
             "r6g_conventional_external_expert_generous_s15_xdecide-8_d730"} <= set(g["g_decide"])
     assert all(ids[i][0] == n for n, v in g.items() for i in v)
+    assert set(B6.G_EXPERIMENTS) == {n for n in B6.EXPERIMENTS if n.startswith("g_")}
 
 
 def test_working_hours_and_meetings():

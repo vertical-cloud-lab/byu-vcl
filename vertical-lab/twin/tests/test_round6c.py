@@ -69,10 +69,13 @@ def test_grid():
     dec = E["decade"] + E["decade_pkgfn3"] + E["decade_bofn3"]
     assert len(dec) == 2 * 3 * B6.FLOOR and all(c["days"] == B6.DECADE for c in dec)
     assert {c["seed"] for c in dec} == set(range(B6.FLOOR))
-    # every sensitivity runs two years, against the grid's two-year readout of the same seeds
+    # every sensitivity runs two years, against the grid's two-year readout of the same seeds; round 6g's 2 x 2 runs
+    # five years, like the grid
+    five = ("arms_pre", "arms", "g_arms", "g_arms_cap")
     for n, cs in E.items():
-        if n not in ("arms_pre", "arms") and not n.startswith("decade") and n not in B6.SAAS_EXPERIMENTS:
+        if n not in five and not n.startswith("decade") and n not in B6.SAAS_EXPERIMENTS:
             assert all(c["days"] == B6.SENS_DAYS and c["opts"].get("r6c") for c in cs), n
+    assert all(c["days"] == B6.DAYS6C and c["opts"].get("r6c") for n in five[2:] for c in E[n])
     # round 6d: with the consumables' opening stock on the shelf at t = 0, pre60 is moot and leaves the grid
     assert "pre60" not in E and "pre60" not in B6.TIERS and set(B6.TIERS) == set(E)
     # decision 3's cost: the grid's arms with the reorder rule for metal, paired by seed with its two-year readout

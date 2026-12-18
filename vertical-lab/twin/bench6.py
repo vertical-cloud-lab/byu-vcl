@@ -267,6 +267,9 @@ _DS = range(FLOOR)                     # the decade run's seeds: 12 an arm (Ster
 SAAS_POLICIES = ("gpbo", "saasbo")     # the SAAS comparison's pair (twin/opt/saas6.py)
 G_POLICIES = ("expert", "pkgfn3", "bofn3")   # round 6g's 2 x 2: the conventional planner and the two networks
 G_DECIDE_H = (0, 8)                    # the conventional planner's hours to decide a composition, either side of its 4
+# round 6g's experiments: the 2 x 2 (five years) and its sensitivities (two years); their planners are the conventional
+# planner and the networks, not round 6's three (tests/test_round6g.py checks them)
+G_EXPERIMENTS = ("g_arms", "g_arms_cap", "g_dec_none", "g_dec_slow", "g_batch", "g_decide")
 SAAS_EXPERIMENTS = ("saas", "saas_max", "saas_bofn", "decade_saas")
 # round 6f (Sterling, PR 427, 2026-12-09): SAASBO's switch to the default GP, at round6c.SAAS_MAX_H (0.5 h) in the
 # grid; its sensitivity runs the automated lab's SAASBO at these thresholds instead (the conventional lab's SAAS GP

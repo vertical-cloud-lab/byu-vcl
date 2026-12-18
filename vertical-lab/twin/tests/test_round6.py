@@ -195,6 +195,8 @@ def test_grid():
     for name in B6.EXPERIMENTS:                                              # every sensitivity with all three
         if name.startswith("decade") or name in B6.SAAS_EXPERIMENTS:        # (the SAAS comparison: test_saas6.py)
             continue
+        if name in B6.G_EXPERIMENTS:                                         # (round 6g's: test_round6g.py)
+            continue
         pols = {c["policy"] for c in B6.EXPERIMENTS[name]}
         assert pols == {"fast", "bofn3", "pkgfn3"}, name
     assert {c["policy"] for n in B6.EXPERIMENTS if n.startswith("decade") and n not in B6.SAAS_EXPERIMENTS
