@@ -174,15 +174,19 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6g conventional expert 730 | 2 | 64 | 611 | 618 | - | 183 /  /  |
 | r6g conventional expert 730 | 3 | 66 | 561 | 561 | - | 187 /  /  |
 | r6g conventional expert 730 | 4 | 85 | 389 | - | - | 195 /  /  |
+| r6g conventional expert 730 | 5 | 84 | 276 | - | - | 182 /  /  |
 | r6g conventional pkgfn3 730 | 0 | 147 | 147 | 243 | - | 85 /  /  |
 | r6g conventional pkgfn3 730 | 1 | 219 | 254 | 274 | 325 | 84 /  /  |
 | r6g conventional pkgfn3 730 | 2 | 129 | 196 | 277 | 449 | 78 /  /  |
 | r6g conventional pkgfn3 730 | 3 | 165 | 165 | 523 | 659 | 53 /  /  |
+| r6g conventional pkgfn3 730 | 4 | 140 | 140 | 151 | 308 | 76 /  /  |
+| r6g conventional pkgfn3 730 | 5 | 128 | 128 | 128 | 151 | 91 /  /  |
 | r6g vertical expert 730 | 0 | 75 | 249 | 389 | - | 229 /  /  |
 | r6g vertical expert 730 | 1 | 75 | 249 | - | - | 279 /  /  |
 | r6g vertical expert 730 | 2 | 63 | 334 | 347 | - | 209 /  /  |
 | r6g vertical expert 730 | 3 | 60 | 279 | 439 | - | 204 /  /  |
 | r6g vertical expert 730 | 4 | 71 | 331 | - | - | 284 /  /  |
+| r6g vertical expert 730 | 5 | 78 | 216 | 352 | - | 217 /  /  |
 
 ## onr_cu
 
@@ -356,13 +360,17 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6g conventional expert 730 | 2 | 672 | - | - | - | 7 /  /  |
 | r6g conventional expert 730 | 3 | 671 | - | - | - | 6 /  /  |
 | r6g conventional expert 730 | 4 | - | - | - | - | 8 /  /  |
+| r6g conventional expert 730 | 5 | - | - | - | - | 7 /  /  |
 | r6g conventional pkgfn3 730 | 0 | 387 | 671 | - | - | 4 /  /  |
 | r6g conventional pkgfn3 730 | 1 | 384 | 384 | - | - | 4 /  /  |
 | r6g conventional pkgfn3 730 | 2 | 264 | 264 | - | - | 3 /  /  |
 | r6g conventional pkgfn3 730 | 3 | 199 | 199 | - | - | 2 /  /  |
+| r6g conventional pkgfn3 730 | 4 | 491 | - | - | - | 7 /  /  |
+| r6g conventional pkgfn3 730 | 5 | 200 | 200 | - | - | 4 /  /  |
 | r6g vertical expert 730 | 0 | 365 | 409 | 451 | 451 | 77 /  /  |
 | r6g vertical expert 730 | 1 | 319 | 379 | 400 | 400 | 166 /  /  |
 | r6g vertical expert 730 | 2 | 369 | 369 | 466 | - | 81 /  /  |
 | r6g vertical expert 730 | 3 | 318 | 376 | 569 | 614 | 180 /  /  |
 | r6g vertical expert 730 | 4 | 344 | 429 | - | - | 106 /  /  |
+| r6g vertical expert 730 | 5 | 324 | 324 | 417 | 417 | 96 /  /  |
 
