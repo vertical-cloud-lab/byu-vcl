@@ -87,7 +87,7 @@ In the Y3 chart, the heuristic beats both BO arms. The chart shows it as a dashe
 * **Stand-ins in the 3D shots:**
   * The doser's spout and powder stream.
   * The close-up sets: the atomizer in cutaway, its spray and drips a seeded particle system slowed to a tenth of g; one build plate holding every print type, growing in 0.25 mm layers; the wire EDM cut; the tensile frame.
-  * The sub-size E8 bar: a simplified dogbone, which necks and breaks at a scripted time.
+  * The sub-size E8 bar: a simplified dogbone, which necks and breaks at a scripted time. Its gauge and fillets are 104 slices of 0.5 mm, each scaled by a transform, so the bar is never re-meshed.
   * The ISO 52902 artifact, simplified.
 
 ## Checks
@@ -116,6 +116,12 @@ C1 rises from high over the Shuttles and stays above 11 m. An earlier path passe
 | L4 | the sieve stack | 0.96 | 0.96 | 2.5–7.6 % |
 
 The close-up sets (L3, L5, L6) show only their subject, so they have no visible-fraction check.
+
+**Arm collisions.** The repo's own collision audit (`collide.Auditor`, round 11 rules) ran on every frame of the shots with arms: L1, L2 and L4. Its results are in `checks_v2.json` under `arm_audit`.
+* It found the press's shuttle passing through its guard in L2. The guard stayed down while the shuttle moved. The press now follows its own sequence from `alloy_charge.py`: guard up while the shuttle moves, down for the press. L2 now has no collisions.
+* What remains is either intended or an artifact of the audit itself:
+  * The stand-in powder stream entering its cups, and the sieve's powder fractions falling through each other. Both are intended.
+  * v1's held carrier on tray B, 0.3 mm deep at 77.7 s. This is flagged only because the audit starts with the carrier already held, so it never sees the grasp from tray B.
 
 **Narration.** Every line scores below 0 on `cringe-filter score -c any` with no `lint` findings (scores in `shots_v2.json`). No line reads on-screen text aloud.
 
