@@ -43,6 +43,20 @@ def test_switches_and_ids():
     assert "r6g" not in a["opts"] and b["opts"]["r6g"] is True
 
 
+def test_round6g_experiments():
+    """The 2 x 2 has the conventional planner and both networks in both labs; the sensitivities name what they change,
+    and the networks' decision-window runs are the conventional lab's only."""
+    ids = B6.by_id()                                          # asserts every id is unique
+    g = {n: [B6.run_id(c) for c in B6.EXPERIMENTS[n]] for n in ("g_arms", "g_dec_none", "g_dec_slow", "g_decide")}
+    assert len(g["g_arms"]) == 6 * B6.N_SEEDS and all(i.startswith("r6g_") for v in g.values() for i in v)
+    assert "r6g_conventional_external_bofn3_generous_s15_dec-none_d730" in g["g_dec_none"]
+    assert not any(i.startswith("r6g_vertical_parallel_pkgfn3") or i.startswith("r6g_vertical_parallel_bofn3")
+                   for n in ("g_dec_none", "g_dec_slow") for i in g[n])
+    assert {"r6g_vertical_parallel_expert_generous_s0_xdecide-0_d730",
+            "r6g_conventional_external_expert_generous_s15_xdecide-8_d730"} <= set(g["g_decide"])
+    assert all(ids[i][0] == n for n, v in g.items() for i in v)
+
+
 def test_working_hours_and_meetings():
     fri = 4 * H                                         # day 0 is a Monday
     assert X.work_after(fri + 13.0, 4.0) == fri + 17.0

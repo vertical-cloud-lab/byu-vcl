@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]                          # vertical-lab
 SLICES = ROOT / "out" / "twin6" / "slices"
 PLANS = {"r6g_arms": (["g_arms"], "light"), "r6g_arms_orc": (["g_arms"], "heavy"),
-         "r6g_arms_cap": (["g_arms_cap"], None), "r6g_sens": (["g_dec_none", "g_dec_slow", "g_batch"], None)}
+         "r6g_arms_cap": (["g_arms_cap"], None), "r6g_sens": (["g_dec_none", "g_dec_slow", "g_batch", "g_decide"], None)}
 
 
 def sh(*a):

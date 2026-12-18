@@ -2,8 +2,9 @@
 
     python out/twin6/checks/r6g/cost6g.py [PILOT_ROWS_DIR]     # cost6g.json beside this file (bench6.r6g_costs reads it)
 
-Each group of the round 6g experiments (``g_arms``, ``g_dec_none``, ``g_dec_slow``, ``g_batch``) gets CPU seconds on the
-runner that timed round 6 (``seconds``, with ``seconds_high``), and how they were found:
+Each group of the round 6g experiments (``g_arms``, ``g_arms_cap``, ``g_dec_none``, ``g_dec_slow``, ``g_batch``,
+``g_decide``) gets CPU seconds on the runner that timed round 6 (``seconds``, with ``seconds_high``), and how they were
+found (pilots shorter than two years are left out: a network's cost a day grows with its rows):
 
 * the conventional planner (``expert``): its two-year pilots on this runner (PILOT_ROWS_DIR: the seeds run, their median
   and largest CPU seconds), scaled by days to the group's horizon; with no pilot, the heuristic's own rows in the same
@@ -59,7 +60,7 @@ def main(argv):
         for f in sorted(Path(argv[0]).glob("*.json")):
             r = json.loads(f.read_text())
             c = r["cfg"]
-            if not (c.get("opts") or {}).get("r6g"):
+            if not (c.get("opts") or {}).get("r6g") or int(r["days_run"]) < 730:
                 continue
             pil.setdefault((c["lab"], c["policy"]), []).append((int(r["days_run"]), _cpu(r)))
     tier1b = {}
@@ -68,7 +69,7 @@ def main(argv):
         tier1b.setdefault((c["lab"], c["policy"]), []).append(_cpu(r))
     r6f = json.loads((ROOT / "out" / "twin6" / "checks" / "r6f" / "cost6f.json").read_text())["groups"]
     groups = {}
-    names = ("g_arms", "g_arms_cap", "g_dec_none", "g_dec_slow", "g_batch")
+    names = ("g_arms", "g_arms_cap", "g_dec_none", "g_dec_slow", "g_batch", "g_decide")
     import lzma
     capped = {}
     with lzma.open(ROOT / "out" / "twin6" / "runs" / "arms_pre.jsonl.xz", "rt") as fh:

@@ -266,6 +266,7 @@ _V6 = ARMS6C[:1]
 _DS = range(FLOOR)                     # the decade run's seeds: 12 an arm (Sterling: at least 12)
 SAAS_POLICIES = ("gpbo", "saasbo")     # the SAAS comparison's pair (twin/opt/saas6.py)
 G_POLICIES = ("expert", "pkgfn3", "bofn3")   # round 6g's 2 x 2: the conventional planner and the two networks
+G_DECIDE_H = (0, 8)                    # the conventional planner's hours to decide a composition, either side of its 4
 SAAS_EXPERIMENTS = ("saas", "saas_max", "saas_bofn", "decade_saas")
 # round 6f (Sterling, PR 427, 2026-12-09): SAASBO's switch to the default GP, at round6c.SAAS_MAX_H (0.5 h) in the
 # grid; its sensitivity runs the automated lab's SAASBO at these thresholds instead (the conventional lab's SAAS GP
@@ -340,16 +341,21 @@ EXPERIMENTS = {
     # random half of the rest, 600 rows a GP; a suggestion's time still charged): a fallback that Actions can run in
     # days, where the uncapped runs (``g_arms``, on BYU's supercomputer) take weeks each
     "g_arms_cap": _arms6c(_S, _V6, ("pkgfn3", "bofn3"), r6c="no-uncap", r6g=True),
-    # the conventional planner's sensitivities, two years: no decision windows, slow ones, and 8 compositions a meeting
-    "g_dec_none": _arms6c(_S, policies=("expert",), days=SENS_DAYS, decisions="none", r6g=True),
-    "g_dec_slow": _arms6c(_S, policies=("expert",), days=SENS_DAYS, decisions="slow", r6g=True),
+    # the sensitivities, two years: no decision windows and slow ones, for the conventional planner in both labs and
+    # for the conventional lab's BOFN and pKGFN with keepsim (round 6c's ``dec_none``/``dec_slow`` rows are before
+    # it); 8 compositions a meeting; and no time to decide, or a whole working day, per new composition
+    "g_dec_none": _arms6c(_S, policies=("expert",), days=SENS_DAYS, decisions="none", r6g=True)
+    + _arms6c(_S, ARMS6C[1:], ("pkgfn3", "bofn3"), days=SENS_DAYS, decisions="none", r6g=True),
+    "g_dec_slow": _arms6c(_S, policies=("expert",), days=SENS_DAYS, decisions="slow", r6g=True)
+    + _arms6c(_S, ARMS6C[1:], ("pkgfn3", "bofn3"), days=SENS_DAYS, decisions="slow", r6g=True),
     "g_batch": _arms6c(_S, policies=("expert",), days=SENS_DAYS, xbatch=8, r6g=True),
+    "g_decide": [c for h in G_DECIDE_H for c in _arms6c(_S, policies=("expert",), days=SENS_DAYS, xdecide=h, r6g=True)],
 }
 # the order of work: the comparison first, then what it rests on, then the sensitivities, then the decade run
 TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "nostock": 2, "nocons": 2, "noused": 3, "crucibles_late": 3,
          "atom": 4, "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7,
          "decade_bofn3": 7, "saas": 8, "saas_max": 8, "saas_bofn": 9, "decade_saas": 9, "g_arms": 10,
-         "g_arms_cap": 10, "g_dec_none": 11, "g_dec_slow": 11, "g_batch": 11}
+         "g_arms_cap": 10, "g_dec_none": 11, "g_dec_slow": 11, "g_batch": 11, "g_decide": 11}
 
 
 def run_id(cfg):
