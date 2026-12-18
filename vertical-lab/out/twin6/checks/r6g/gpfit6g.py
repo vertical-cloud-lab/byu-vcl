@@ -50,22 +50,22 @@ def cv(X, y, kind, k=5, seed=0):
 def main():
     pol, seed, day = sys.argv[1], int(sys.argv[2]), float(sys.argv[3])
     eng = sys.argv[4] if len(sys.argv) > 4 else "r6g"
-    import torch
-    torch.set_num_threads(1)
-    from twin import bench6 as B, repro as R, campaign as C, round6 as R6, round6c as R6C, round6g as R6G
-    from twin import bench2 as B2
+    import tempfile
+    from twin import bench6 as B, ckpt6
     kw = dict(r6c=True)
     if eng == "r6g":
         kw["r6g"] = True
     cfg = B._cfg("conventional", "external", pol, "generous", seed, **kw)
-    R.seed_globals(seed)
-    specs = {k: C.Spec(k, R6.REFERENCE_USD[k], B2.WIP[k], seed, 1.0, stock="generous") for k in ("flaime_al", "onr_cu")}
-    pols = B.make_policies(pol, seed)
-    cls = R6G.Twin6g if eng == "r6g" else R6C.Twin6c
-    tw = cls(specs, pols, plan="external", seed=seed, horizon_days=1826, opts=cfg["opts"], pol_names=B.pol_names(pol))
-    tw._stop = lambda g: (g % 24.0 == 0) and g >= day * 24
+    # built and run by ``simulate`` itself, stopped and saved at DAY, so the state is the grid run's on that day
+    # (the global generators are seeded where a grid run seeds them; a twin built by hand draws other GP restarts)
     t0 = time.time()
-    tw.run()
+    with tempfile.TemporaryDirectory() as td:
+        ck = Path(td) / "run.ckpt"
+        row, _ = B.simulate(cfg, ckpt=ck, stop_day=day)
+        if row is not None:
+            raise SystemExit(f"{B.run_id(cfg)} ended before day {day}")
+        st = ckpt6.load(ck)
+    tw, pols = st["tw"], st["pols"]
     k = "flaime_al"
     c, p = tw.campaigns[k], pols[k]
     v = c.view(tw._loop["g"])
@@ -74,7 +74,8 @@ def main():
     for name, (X, Ys) in D.items():
         kind = p.nodes[name][0].kind if p.nodes.get(name) else "gp"
         nodes[name] = [cv(X, y, kind, seed=seed) for y in Ys]
-    # the network's own utility for each tested alloy against what the lab measured, and the measurement against truth
+    # the network's own utility for each tested alloy (in sample: its rows are in the fit) against what the lab
+    # measured
     from scipy.stats import spearmanr
     obs = p.observed(v)
     meas = {d: u for d, u in obs}
@@ -83,15 +84,15 @@ def main():
         dids = sorted(meas)
         comps = [v["designs"][d] for d in dids]
         X = []
+        tb = {t["design"]: t["build"] for t in v["tests"] if t["build"]}
         for d in dids:
-            bl = [Bd for Bd in v["builds"].values() if Bd["design"] == d]
-            lid = bl[0]["lot"] if bl else None
-            X.append(p._xprint(v, d, bl[0]["params"] if bl else None, lid) if bl else None)
+            Bd = v["builds"].get(tb.get(d)) if d in tb else None
+            X.append(p._xprint(v, d, Bd["measured"][Bd["bars_at"]]["params"], Bd["lot"]) if Bd else None)
         keep = [i for i, x in enumerate(X) if x is not None]
         if len(keep) >= 5 and p.ready("print"):
             U = p.utility_samples_al([comps[i] for i in keep], np.array([X[i] for i in keep]), 64)
             mu = U.mean(axis=0)
-            rho_net = round(float(spearmanr(mu, [meas[dids[i]] for i in keep]).correlation), 3)
+            rho_net = dict(n=len(keep), rho=round(float(spearmanr(mu, [meas[dids[i]] for i in keep]).correlation), 3))
     except Exception as e:                                    # the check is a diagnostic: say why it could not score
         rho_net = f"not scored: {type(e).__name__}: {e}"[:200]
     rec = dict(policy=pol, seed=seed, day=day, engine=eng, seconds=round(time.time() - t0),

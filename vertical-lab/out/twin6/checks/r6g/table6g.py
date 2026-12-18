@@ -9,7 +9,7 @@ tested by two, three and five years and the best new alloy by then. Money is rea
 (``r6.spend``), linearly between weeks: ``direct``, the campaign's own stock, consumables and partners and services
 (bench6's ``spend_to_target``); ``all-in``, that plus the campaign's share of the lab's capital, facility and labor
 (2 : 1 aluminum to copper, as round 5's budgets were). A seed that never reaches a target is censored at its horizon:
-medians count it as later than any hit (the median is "not reached" when fewer than half the seeds reach it).
+medians and quartiles count it as later than any hit ("never" when that share of the seeds doesn't reach it).
 Everything is simulated.
 """
 from __future__ import annotations
@@ -149,6 +149,16 @@ def q(xs, p):
     return v[i]
 
 
+def q_censored(xs, p):
+    """The p quantile of hit days with every seed counted, a seed that never reached it as later than any that did
+    (None: that quantile is "not reached"), on the same index as ``q``."""
+    v = sorted(x for x in xs if x is not None) + [math.inf] * sum(1 for x in xs if x is None)
+    if not v:
+        return None
+    x = v[min(len(v) - 1, max(0, int(round(p * (len(v) - 1)))))]
+    return None if math.isinf(x) else x
+
+
 def summarize(rows):
     out = {}
     for arm, seeds in sorted(rows.items()):
@@ -175,7 +185,7 @@ def summarize(rows):
                 m = med_censored(hs, n, horizon)
                 # money: the median over the seeds that reached it (with how many did)
                 C["targets"][tn] = dict(n_hit=sum(h is not None for h in hs), median_day=m,
-                                        q25=q(hs, 0.25), q75=q(hs, 0.75),
+                                        q25=q_censored(hs, 0.25), q75=q_censored(hs, 0.75),
                                         direct_usd=q(md, 0.5), allin_usd=q(ma, 0.5), lab_total_usd=q(mt, 0.5),
                                         per_seed={str(s): h for s, h in zip(seeds, hs)})
             for y in YEARS:
@@ -208,7 +218,7 @@ def _usd(x):
 
 
 def table(S, k, keep=None):
-    lines = ["| arm (engine, lab, plan, planner, days, extra) | seeds | T1 day | T2 day | T3 day (IQR) | T3 reached | "
+    lines = ["| arm (engine, lab, plan, planner, stock if not generous, days, extra) | seeds | T1 day | T2 day | T3 day (IQR) | T3 reached | "
              "$ to T3 direct | $ to T3 all-in | alloys y2 / y3 / y5 | best y2 / y3 / y5 |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     for key, rec in S.items():
@@ -221,7 +231,8 @@ def table(S, k, keep=None):
         be = " / ".join(str(C["best"].get(str(y), "")) for y in YEARS)
         t3 = t["T3"]
         iqr = f" ({_d(t3['q25'])}-{_d(t3['q75'])})" if t3["n_hit"] else ""
-        lines.append(f"| {a['engine']} {a['lab']} {a['plan']} {a['policy']} {a['days']} {a['extra']} | {rec['n']} | "
+        st = "" if a["stock"] == "generous" else f" {a['stock']}"
+        lines.append(f"| {a['engine']} {a['lab']} {a['plan']} {a['policy']}{st} {a['days']} {a['extra']} | {rec['n']} | "
                      f"{_d(t['T1']['median_day'])} | {_d(t['T2']['median_day'])} | {_d(t3['median_day'])}{iqr} | "
                      f"{t3['n_hit']}/{rec['n']} | {_usd(t3['direct_usd'])} | {_usd(t3['allin_usd'])} | {al} | {be} |")
     return "\n".join(lines)
