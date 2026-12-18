@@ -3865,7 +3865,8 @@ each metal's hardest target and the money spent by then, with the 2 × 2 behind 
 alloys and punishes choosing well. The automated lab's heuristic tests eight times as many alloys as the conventional
 lab's and comes out level per alloy, while reaching aluminum's T3 on the same day. With an AI planner it goes the other
 way: tier 1's automated lab with pKGFN tested 149 new alloys in two years at $71k each, against $8.4k for the
-conventional lab's heuristic, and reached both of aluminum's hard targets sooner. Days to the hardest target is what a
+conventional lab's heuristic, yet reached aluminum's T3 in 16 of 16 seeds and came within 5 % of the oracle's best in
+11 (the heuristic: T3 in 11 of 16 by day 730, within 5 % in 2 of 16 in five years). Days to the hardest target is what a
 sponsor buys; the money spent by then, build-out included, is what it cost. Show the equipment part of that money
 apart, since it keeps working after the campaign. By the day it reached aluminum's T3 the automated lab (tier 1b) had
 spent $5.71M, $3.44M of it on equipment; by year three $11.8M, $3.48M of it equipment. Drop "alloys tested" from the
@@ -3899,11 +3900,11 @@ spent $1.19M.
   vector math (13.1: accepted with a warning because the short check runs matched) do reach the long network runs.
   Each such row is a valid run of the model but not the row an AMD runner makes. Pinning the network plans to AMD
   runners, or a longer check run, is for a later round. Reusing decade rows as five-year rows is exact on AMD.
-* **Tests** on tree `b44b98b`: `test_round6g.py` (9: the switches and ids, the experiments, working hours and
-  meetings, the expert's binding and one-factor moves, the switches leaving the heuristic alone, keepsim restoring a
-  dropped candidate, atomstd keeping the standard settings and the 30 g need for aluminum and leaving copper alone, the
-  expert in both labs), `test_think6.py`, `test_round6c.py` (20), and the grid and plan tests of
-  `test_round6.py`, `test_round6b.py` and `test_saas6.py` pass. The first cut's tree failed two older grid tests
+* **Tests** on tree `b44b98b`: all 71 tests of `test_round6g.py` (9: the switches and ids, the experiments, working
+  hours and meetings, the expert's binding and one-factor moves, the switches leaving the heuristic alone, keepsim
+  restoring a dropped candidate, atomstd keeping the standard settings and the 30 g need for aluminum and leaving copper
+  alone, the expert in both labs), `test_round6.py`, `test_round6c.py`, `test_saas6.py` and `test_think6.py` pass (13
+  minutes on this runner), and so do `test_round6b.py`'s grid tests. The first cut's tree failed two older grid tests
   (18.6), now fixed.
 * **The GP checks on the final tree.** `python -m twin.gpcheck6` and `python -m twin.gpcheck6 resume` on tree
   `b44b98b` (commit `b6ddfa2`), on this job's EPYC 9V45 under the portable pin: every probe and short run matches the
