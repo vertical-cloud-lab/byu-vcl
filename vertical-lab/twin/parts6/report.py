@@ -128,6 +128,7 @@ def summarize(rows):
                 x[f"months_saved_{g}"] = None if months is None else round(months, 2)
                 x[f"months_saved_{g}_is_lower_bound"] = bound
                 x[f"value_saved_{g}_usd"] = None if months is None else round(months * vm, 0)
+    S["parts"] = {k: v for k, v in S["parts"].items() if v}      # a partial grid: only the parts that have runs
     return S
 
 

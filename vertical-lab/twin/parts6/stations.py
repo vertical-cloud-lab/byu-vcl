@@ -163,8 +163,12 @@ def side_by_side(part, path):
         x = ox0 + i * w
         axR.add_patch(FancyBboxPatch((x + 80, oy - 1500), w - 160, 2600, boxstyle="round,pad=40,rounding_size=200",
                                      fc=D.FILL[n.stage], ec=D.COLOR[n.stage], lw=1.0, ls=(0, (3, 2))))
-        axR.text(x + w / 2, oy - 350, SHORT.get(n.key, "outside"), ha="center", va="center", fontsize=6.6,
-                 color="#37474f")
+        label = SHORT.get(n.key, "outside")
+        if n.key == "thermal" and part.family == "hot":      # P1 and P3: hot tensile, not conductivity
+            label = "hot tensile\n(" + ("538 C" if part.id == "P1-injector" else "650, 870 C") + ",\noutside)"
+        if n.key == "fatigue" and part.id == "P3-fuelnozzle":
+            label = "fatigue lab,\n650 C\n(outside)"
+        axR.text(x + w / 2, oy - 350, label, ha="center", va="center", fontsize=6.6, color="#37474f")
         obox[n.key] = (x + w / 2, oy + 700)
     axR.text(ROOM[0] + 100, oy + 1500, "outside services and gaps (no station in PR 318)", fontsize=8,
              color="#546e7a", style="italic")

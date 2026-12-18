@@ -52,3 +52,28 @@ def test_a_conventional_run_reports_an_ordered_ladder(pid):
     for k, v in out["gates_first_d"].items():                           # first reached is never later
         if v is not None and g[k] is not None:
             assert v <= g[k] + 1e-9
+
+
+def test_checks_follow_thread_3s_matrix():
+    """DAL PR 629's C5 and C6: the screen and the design values check what thread 3's G3 rows test."""
+    SRC.apply()
+    P_ = N.PARTS
+    assert N.checks(P_["P6-horn"]) == []                                   # P6-M02: tensile against F3318 only
+    assert N.checks(P_["P3-fuelnozzle"]) == ["fatigue", "thermal", "thermal2"]   # P3-M03 at two temperatures, M05
+    assert "538 C" in P_["P1-injector"].req["thermal"][2]                   # P1-M04
+    assert P_["P3-fuelnozzle"].extra["q_lots"] == 10                        # P3-M01: 10 powder lots
+    assert N.checks(P_["P2-tank"]) == N.checks(P_["P4-pylonbracket"]) == ["fatigue"]   # unchanged
+    assert P_["P5-kickbracket"].req["tensile_ys"][0] < P_["P2-tank"].req["tensile_ys"][0]   # the aluminum baseline
+
+
+def test_p5_fatigue_equivalence_needs_the_mean_and_r90():
+    part = N.PARTS["P5-kickbracket"]
+    lo, unit, src, rule = part.req["fatigue"]
+    r90 = rule["r90"]
+    assert r90 < lo
+    # a mean just above the minimum with a wide scatter fails on R90; the same mean with a tight scatter passes
+    assert N.allow(part, "fatigue", lo * 1.01, 0.10 * lo) < 0
+    assert N.allow(part, "fatigue", lo * 1.01, 0.01 * lo) > 0
+    # the other checks keep the twin's rule, mean less one standard deviation
+    assert N.allow(part, "ys", 500.0, 10.0) == pytest.approx((500.0 - 10.0 - part.req["tensile_ys"][0]) /
+                                                             part.req["tensile_ys"][0])

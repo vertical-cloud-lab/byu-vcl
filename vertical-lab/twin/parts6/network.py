@@ -268,6 +268,17 @@ def checks(part) -> list:
     return out
 
 
+SCREEN_TEXT = {   # what D2 (three bars) and G3 (thread 3's specimen count) check, for the figures' legends
+    "P1-injector": "yield and elongation (AMS 5599), fatigue, elongation at 77 K, yield at 538 C",
+    "P2-tank": "yield and elongation (ASTM F2924), fatigue",
+    "P3-fuelnozzle": "yield and elongation (ASTM F75), fatigue at 650 C, yield at 870 and 650 C",
+    "P4-pylonbracket": "yield and elongation (ASTM F2924), fatigue",
+    "P5-kickbracket": "yield and elongation against a 7075-T6 bracket (stand-in); fatigue equivalence: mean and R90 "
+                      "at or above 0.98 x the baseline's",
+    "P6-horn": "yield and elongation (ASTM F3318)",
+}
+
+
 def req_of(part, k):
     return part.req["tensile_" + k] if k in ("ys", "el") else part.req[k]
 

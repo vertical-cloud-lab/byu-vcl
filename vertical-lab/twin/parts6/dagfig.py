@@ -178,7 +178,8 @@ def gate_legend(ax, part):
         days = lambda g: (min(r["dlo"] for r in q if r["gate"] == g), max(r["dhi"] for r in q if r["gate"] == g))
         part_tests = e.get("qual_tests_t3", "")
         rows = [("D1", "Print window", "FT-1 coupons at density >= %.1f %%, no cracks" % part.density_min),
-                ("D2", "Coupon screen", ", ".join(part.needs) + ": mean - 1 sd of three bars >= minimum"),
+                ("D2", "Coupon screen", N.SCREEN_TEXT.get(part.id, ", ".join(part.needs)) + ", density and "
+                 "defects: mean - 1 sd of three bars >= minimum"),
                 ("D3", "First article (FT-1)", part.accept_tests),
                 ("G1", "Feedstock accepted", f"{e.get('q_lots')} powder lot(s) made on the atomizer, then lot "
                                              "acceptance (chemistry, O/N/H, PSD, flow)"),
