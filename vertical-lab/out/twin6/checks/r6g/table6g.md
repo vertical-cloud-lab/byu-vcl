@@ -69,7 +69,7 @@ Round 6g (PR 427, 2026-12-18): days and money to each target, by lab and planner
 | r6g conventional external expert 730  | 3 | 77 | 351 | never (618-never) | 1/3 | $376k | $521k | never (0/3) | 184 /  /  | 0.747 /  /  |
 | r6g conventional external pkgfn3 365 no6g-atomstd | 2 | 238 | 249 | 284 (270-299) | 2/2 | $141k | $198k | never (1/2) |  /  /  |  /  /  |
 | r6g conventional external pkgfn3 730 no6g-atomstd | 3 | 227 | 249 | 270 (254-299) | 3/3 | $159k | $212k | 429 (2/3) | 52 /  /  | 0.818 /  /  |
-| r6g vertical parallel expert 730  | 2 | 75 | 249 | never (389-never) | 1/2 | $575k | $3498k | never (0/2) | 229 /  /  | 0.697 /  /  |
+| r6g vertical parallel expert 730  | 3 | 75 | 249 | 389 (347-never) | 2/3 | $575k | $3498k | never (0/3) | 229 /  /  | 0.75 /  /  |
 
 ## onr_cu
 
@@ -138,5 +138,5 @@ Round 6g (PR 427, 2026-12-18): days and money to each target, by lab and planner
 | r6g conventional external expert 730  | 3 | 725 | never | never | 0/3 |  |  | never (0/3) | 6 /  /  | 0.623 /  /  |
 | r6g conventional external pkgfn3 365 no6g-atomstd | 2 | never | never | never | 0/2 |  |  | never (0/2) |  /  /  |  /  /  |
 | r6g conventional external pkgfn3 730 no6g-atomstd | 3 | 311 | 375 | never | 0/3 |  |  | never (0/3) | 4 /  /  | 0.665 /  /  |
-| r6g vertical parallel expert 730  | 2 | 342 | 394 | 426 (400-451) | 2/2 | $1490k | $2986k | 426 (2/2) | 77 /  /  | 0.722 /  /  |
+| r6g vertical parallel expert 730  | 3 | 365 | 379 | 451 (400-466) | 3/3 | $1490k | $3036k | 451 (2/3) | 81 /  /  | 0.722 /  /  |
 
