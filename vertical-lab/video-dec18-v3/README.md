@@ -54,6 +54,15 @@ measured one.
 | Collection cup: KF flange and neck, conical reducer, DN65 butterfly valve, top plate, borosilicate tube in a perforated guard, bottom plate, four tie rods | DAL `cad/parts.py` `stock_cup()` (the AMAZEMET glass cup, from photos and video frames) | DAL marks many sizes ±10 %; its height (about 225 mm) is a sum of parts, not measured |
 | KF-50 centering ring and clamp | DAL `cad/parts.py` `joint_hardware()` | Standard parts |
 
+**Where else I looked.** The atomizer station in PR #318's lab model (the r21 lab scene, [`../lab.py`](../lab.py)
+`_repowder`) is built from this same `model.py`, but merged into one mesh per color (`repowder:c<i>`), so it can't be
+cut away; v3 builds from `model.py` directly.
+`vertical-cloud-lab/vendor-cad` could not be read from this run (HTTP 404 with this run's token, so it is either
+private to the app or absent). The code search across the lab's repositories found no vendor or reconstructed CAD of
+the rePOWDER beyond `model.py` and DAL's outlet, and the maker's operating manual is behind a private link (DAL
+#143). The DAL atomizer threads (#125–#164) gave the measurements above (#159, #152, PR #189) and the photos and
+frames the chamber is proportioned from.
+
 The DAL files are fetched at commit
 [`9a6deb6`](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/9a6deb637f3460eeaa9537e0d7b14a981966f7fd)
 and checked by sha256 (`dal_outlet_v3.FILES`). DAL's frame (z = 0 at the KF joint's mid-plane) is placed on the
