@@ -10,6 +10,9 @@
 #                project of its own
 #   MODE=build   only the build and the stills
 #   MODE=render  render and encode the parts named in TAGS (e.g. "_L1 _L2") from a build
+#   CLAIMS=<dir> (optional) a folder shared by jobs that each have a work dir of their own and split the parts between
+#                them, e.g. two standby jobs on different partitions: every GPU walks the whole list (ALL_TAGS, which
+#                the second job can give in reverse) and renders a part only if it is the first to mkdir <dir>/v2<TAG>
 #
 #   sbatch --export=ALL,W=<work dir>,MODE=all,STILLS=120:400:600:800:1480:1900:2300:2800 render_v2.sbatch
 #   (frames of the record, which starts at global frame 2265, separated by colons: --export splits on commas)
@@ -85,6 +88,13 @@ render_tags() {  # ADAPTER TAG...: render and encode each part on one GPU, in a 
     fi
     for TAG in "$@"; do
         if [ -s "$LPBF_WORK/lpbf/out/$NAME$TAG.mp4" ]; then echo "[$(stamp)] $NAME$TAG already encoded: kept"; continue; fi
+        if [ -n "${CLAIMS:-}" ]; then  # jobs sharing CLAIMS split the parts: mkdir is the claim, the first GPU to make it wins
+            local me="$SLURM_JOB_ID g$ad"
+            if mkdir "$CLAIMS/$NAME$TAG" 2>/dev/null; then echo "$me" > "$CLAIMS/$NAME$TAG/by"
+            elif [ "$(cat "$CLAIMS/$NAME$TAG/by" 2>/dev/null)" != "$me" ]; then
+                echo "[$(stamp)] $NAME$TAG claimed by $(cat "$CLAIMS/$NAME$TAG/by" 2>/dev/null || echo another GPU): skipped"; continue
+            fi
+        fi
         local t=$(date +%s)
         echo "[$(stamp)] render $NAME$TAG on GPU $ad"
         LPBF_PROJ="$P" UE_EXTRA_FLAGS="-graphicsadapter=$ad" bash "$B/render.sh" "$NAME" --tag "$TAG"
@@ -129,7 +139,11 @@ if [ "$MODE" = all ] || [ "$MODE" = render ]; then
     pids=()
     for ((a = 0; a < G; a++)); do
         mine=()
-        for ((i = a; i < ${#TL[@]}; i += G)); do mine+=("${TL[$i]}"); done
+        if [ -n "${CLAIMS:-}" ]; then  # a shared queue: every GPU walks the whole list (from its own offset), claiming as it goes
+            for ((i = 0; i < ${#TL[@]}; i++)); do mine+=("${TL[$(( (i + a) % ${#TL[@]} ))]}"); done
+        else
+            for ((i = a; i < ${#TL[@]}; i += G)); do mine+=("${TL[$i]}"); done
+        fi
         [ ${#mine[@]} -gt 0 ] || continue
         ( render_tags "$a" "${mine[@]}" ) > "$W/logs/render_${SLURM_JOB_ID}_g$a.log" 2>&1 &
         pids+=($!)
