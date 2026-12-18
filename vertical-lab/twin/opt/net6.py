@@ -144,12 +144,35 @@ class _Six:
 
     def atomizer_settings(self, v, did, design):
         """policies2's search: the atomize node's best of 64 settings for this composition (mean + half a standard
-        deviation), with the features built once."""
+        deviation), with the features built once. With round 6g's ``atomstd`` on aluminum: the atomizer's standard
+        settings, unless another of the 64 is better with confidence (``_std_pick``)."""
+        std = self.atom_std and self.al
+        if std:
+            design = self._std_settings(design)
         if not self.ready("atomize") or self.sim_of(v, did) is None:
             return design
         trial, U = self._trials(design)
         mu, sd = self.nodes["atomize"][0].predict(self._atom_rows(v, did, U))
+        if std:
+            return trial[self._std_pick(mu, sd)]
         return trial[int(np.argmax(mu + 0.5 * sd))]
+
+    # ------------------------------------------------------------------------------------------ round 6g: atomstd
+    def _std_settings(self, design):
+        """The design with the atomizer's standard settings (``proc0``: the heuristic's and the expert's)."""
+        d = dict(design)
+        for var in self.space.process[:3]:
+            d[var.name] = self.proc0[var.name]
+        return d
+
+    @staticmethod
+    def _std_pick(mu, sd):
+        """Round 6g's ``atomstd``: trial 0, the standard settings, unless another trial's pessimistic in-cut yield
+        (its mean less one standard deviation) beats the standard settings' expected one."""
+        mu, sd = np.asarray(mu, float), np.asarray(sd, float)
+        lcb = mu - sd
+        j = int(np.argmax(lcb))
+        return j if j != 0 and lcb[j] > mu[0] else 0
 
     def _p_powder(self, v, dids):
         """net3's chance of usable powder, with the 64 trial settings of ``PP_CHUNK`` candidates predicted at once."""
@@ -158,21 +181,27 @@ class _Six:
         if any(self.sim_of(v, d) is None for d in dids):
             return super()._p_powder(v, dids)
         from scipy.stats import norm
+        std = self.atom_std and self.al
         node = self.nodes["atomize"][0]
         X = []
         for i0 in range(0, len(dids), self.PP_CHUNK):
             part = dids[i0:i0 + self.PP_CHUNK]
             trials, rows = [], []
             for d in part:
-                trial, U = self._trials(dict(v["design_inputs"][d]))
+                des = dict(v["design_inputs"][d])
+                trial, U = self._trials(self._std_settings(des) if std else des)
                 trials.append(trial)
                 rows.append(self._atom_rows(v, d, U))
             mu, sd = node.predict(np.vstack(rows))
-            sc = (mu + 0.5 * sd).reshape(len(part), 64)
-            for d, trial, j in zip(part, trials, np.argmax(sc, axis=1)):
+            if std:
+                M, SD = mu.reshape(len(part), 64), sd.reshape(len(part), 64)
+                picks = [self._std_pick(M[i], SD[i]) for i in range(len(part))]
+            else:
+                picks = np.argmax((mu + 0.5 * sd).reshape(len(part), 64), axis=1)
+            for d, trial, j in zip(part, trials, picks):
                 X.append(self.atom_x(v, d, trial[int(j)]))
         m, sd = node.predict(np.array(X))
-        return norm.cdf((m - 0.03) / np.maximum(sd, 1e-6))
+        return norm.cdf((m - self._powder_need(v)) / np.maximum(sd, 1e-6))
 
     # ------------------------------------------------------------------------------------------ a large pool
     def sim_of(self, v, did):

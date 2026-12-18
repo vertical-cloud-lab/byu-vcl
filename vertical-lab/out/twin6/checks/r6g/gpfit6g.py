@@ -79,6 +79,9 @@ def main():
     kw = dict(r6c=True)
     if eng == "r6g":
         kw["r6g"] = True
+    elif eng.startswith("r6g:"):                              # r6g:no-atomstd, ...: some switches off
+        kw["r6g"] = B._r6g(eng[4:])
+        eng = "r6g"
     cfg = B._cfg("conventional", "external", pol, "generous", seed, **kw)
     # built and run by ``simulate`` itself, stopped and saved at DAY, so the state is the grid run's on that day
     # (the global generators are seeded where a grid run seeds them; a twin built by hand draws other GP restarts)
@@ -123,7 +126,8 @@ def main():
     except Exception as e:                                    # the check is a diagnostic: say why it could not score
         rho_net = f"not scored: {type(e).__name__}: {e}"[:200]
     from twin import repro
-    rec = dict(policy=pol, seed=seed, day=day, engine=eng, seconds=round(time.time() - t0),
+    rec = dict(policy=pol, seed=seed, day=day, engine=eng, switches=getattr(tw, "r6g", None),
+               seconds=round(time.time() - t0),
                pin=repro.STATE["pin"], pin_late=repro.STATE["late"],
                n_lots=len(c.lots), n_builds=len(c.builds), n_tests=len(c.tests), n_tested_alloys=len(meas),
                best_measured=round(max(meas.values()), 3) if meas else None,

@@ -873,10 +873,22 @@ class Net3(P2.BOFNBlend):
                 break
         return out
 
+    atom_std = False           # round 6g's switch ``atomstd`` (twin/round6g.py turns it on; twin/opt/net6.py uses it)
+
+    def _powder_need(self, v):
+        """The in-cut share of a lot's charge that counts as usable powder: 3 %; with round 6g's ``atomstd`` on
+        aluminum, what a print needs, 30 g of the lot's runs times the crucible's charge (2 x 158 g in the standard 225
+        cm3 crucible: 9.5 %)."""
+        if not (self.atom_std and self.al):
+            return 0.03
+        from twin.instruments import atomize_yield as AY
+        cm3 = int(self.crucible or v.get("crucible_cm3", 225))
+        return 30.0 / (self.runs_for(v) * AY.charge_plan(self.key, cm3)["charge_g"])
+
     def _p_powder(self, v, dids):
-        """The atomize node's chance that a design gives usable powder (in-cut yield above 3 % of the charge) at the
-        settings it would be run at; 1 before the node has data. The network's utility starts at the print or DED
-        node, so without this a design that won't atomize looks as good as one that will."""
+        """The atomize node's chance that a design gives usable powder (in-cut yield above ``_powder_need`` of the
+        charge) at the settings it would be run at; 1 before the node has data. The network's utility starts at the
+        print or DED node, so without this a design that won't atomize looks as good as one that will."""
         if not self.ready("atomize"):
             return np.ones(len(dids))
         from scipy.stats import norm
@@ -885,7 +897,7 @@ class Net3(P2.BOFNBlend):
             dsg = self.atomizer_settings(v, d, dict(v["design_inputs"][d]))
             X.append(self.atom_x(v, d, dsg))
         m, sd = self.nodes["atomize"][0].predict(np.array(X))
-        return norm.cdf((m - 0.03) / np.maximum(sd, 1e-6))
+        return norm.cdf((m - self._powder_need(v)) / np.maximum(sd, 1e-6))
 
     def _new_cand(self, v, did, u, x, pi, prior=None):
         design = v["design_inputs"][did]

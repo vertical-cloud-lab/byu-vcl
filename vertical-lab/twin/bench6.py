@@ -170,7 +170,7 @@ def _r6c(v):
 
 # Round 6g (Sterling, PR 427, 2026-12-18; twin/round6g.py): the aluminum parity's fixes, each a switch of ``opts['r6g']``
 # (True: all on; a dict naming the ones off), on top of round 6c's. Run ids ``r6g_...``.
-R6G_KEYS = ("keepsim",)               # twin.round6g.R6G (a test holds them equal)
+R6G_KEYS = ("keepsim", "atomstd")     # twin.round6g.R6G (a test holds them equal)
 
 
 def _r6g(v):

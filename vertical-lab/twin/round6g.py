@@ -1,7 +1,8 @@
 """Round 6g (Sterling, PR 427, 2026-12-18): why the automated and conventional labs tie on aluminum, and the fixes.
 
-One switch so far, ``keepsim`` (``opts['r6g']``; run ids ``r6g_...``), a bookkeeping fix for the network policies
-(BOFN, pKGFN). Off, the run is round 6c's, row for row.
+Two switches (``opts['r6g']``; run ids ``r6g_...``), both fixes to the network policies (BOFN, pKGFN): ``keepsim``, a
+bookkeeping fix, and ``atomstd``, how they set the atomizer on aluminum. Both off, the run is round 6c's, row for row.
+Neither touches the heuristic, the funnel or the conventional planner.
 
 ``keepsim``. Round 5's stream promised that "every candidate the policies make, build or test stays visible", and round
 6 keeps a started design's open-CALPHAD result (``Twin6._keep_visible``). It missed two cases, both found on PR 427
@@ -22,18 +23,33 @@ One switch so far, ``keepsim`` (``opts['r6g']``; run ids ``r6g_...``), a bookkee
 
 Neither touches the heuristic or the funnel (``fast``): their actions carry no ``_did`` when submitted and they are not
 network policies, so their rows are round 6c's (``tests/test_round6g.py``).
+
+``atomstd`` (notes 18.3). The aluminum network's atomize node chose each new composition's atomizer settings as the
+best of 64 (the composition's own and 63 random) by its mean in-cut yield plus half a standard deviation, and counted
+powder as usable at 3 % of the charge in the 20-63 um cut. A print needs 30 g, 9.5 % of a two-run lot (2 x 158 g in the
+standard crucible). The node can't predict yield (cross-validated R^2 -0.20 on 115 lots, pKGFN seed 0, day 400), so
+the optimistic pick went to unexplored, extreme settings: in the conventional lab's pKGFN (seed 0, keepsim on) 64 of
+its first 80 aluminum lots had under 30 g in the cut (median 9.6 g; 66-80 % of the charge was collected, 1.5-3.8 % in
+the cut) and 15 were printed, while the heuristic and the expert, at the standard settings, print 95 %. On the
+attended shared atomizer, the conventional lab's binding step, that wasted most of the networks' runs. With
+``atomstd`` an aluminum network keeps the standard settings (``proc0``, the heuristic's) unless another trial's
+pessimistic yield (mean less one standard deviation) beats the standard settings' expected yield, and counts powder as
+usable at what a print needs (``Net3._powder_need``). It draws the same 63 random trials, so only the choice differs.
+Copper's networks screen with blended powder and are unchanged.
 """
 from __future__ import annotations
 
 from twin import round6c as R6C
 
-R6G = ("keepsim",)
+R6G = ("keepsim", "atomstd")
 HUMAN6G = {"expert"}                  # round 5's HUMAN_POLICIES, plus the conventional planner (twin/opt/expert6.py)
 
 NOTES6G = dict(
-    t="Round 6g (PR 427, 2026-12-18): a design a network policy starts keeps its open-CALPHAD result, also when the "
-      "stream had dropped it while it waited for the atomizer (restored under the id the policy chose it by) and "
-      "when it is a reference alloy the policy seeded with (notes 18.2).")
+    t="Round 6g (PR 427, 2026-12-18): keepsim, a design a network policy starts keeps its open-CALPHAD result, also "
+      "when the stream had dropped it while it waited for the atomizer (restored under the id the policy chose it by) "
+      "and when it is a reference alloy the policy seeded with (notes 18.2); atomstd, an aluminum network keeps the "
+      "atomizer's standard settings unless its atomize node is confident of better ones, and counts powder as usable "
+      "at what a print needs, 30 g (notes 18.3).")
 
 
 def r6g_of(opts) -> dict:
@@ -73,6 +89,8 @@ class Twin6g(R6C.Twin6c):
             if names.get(k) in HUMAN6G:
                 self.dec.modes[k] = "human"
             inner = getattr(c.policy, "inner", c.policy)
+            if self.r6g.get("atomstd") and getattr(inner, "uses_network", False) and hasattr(inner, "atom_std"):
+                inner.atom_std = True                  # the aluminum network's atomizer settings (atomstd)
             if hasattr(inner, "bind"):
                 inner.bind(self.dec.window(k), c.truth.sim_open)
                 for o, e in (("xbatch", "batch"), ("xdecide", "decide_h")):     # its sensitivities
