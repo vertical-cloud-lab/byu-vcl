@@ -623,44 +623,44 @@
    ],
    "kind": "closeup",
    "tag": "Simulated",
-   "picture": "One build plate with every print type (a close-up set): single tracks, thin walls, 5 mm cubes, the ISO 52902 artifact and E8 tensile bars. 98.5-103.5 s: the parts grow layer by layer as the laser spot traces each layer. 103.5-108.5 s: a 56 px label by each part type, one at a time, naming the test it feeds. Inset: LPBF (here) lit, then each test-part node in turn.",
+   "picture": "One build plate with every print type (a close-up set): single tracks, thin walls, 5 mm cubes, the ISO 52902 artifact and E8 tensile bars. 98.5-103.5 s: the parts grow layer by layer as the laser spot traces each layer. 102.0-108.4 s, from 'and each shape feeds its own measurement': a 56 px label by each part type, one at a time (1.28 s each), naming the test it feeds. Inset: LPBF (here) lit, then each test-part node in turn.",
    "camera": "orbit 30 degrees around the plate, descending from 50 to 32 degrees elevation",
    "on_screen": [
     {
      "t": [
-      103.5,
-      104.5
+      102.0,
+      103.26
      ],
      "text": "Single tracks → melt pool",
      "role": "label"
     },
     {
      "t": [
-      104.5,
-      105.5
+      103.28,
+      104.54
      ],
      "text": "Thin walls → cracking",
      "role": "label"
     },
     {
      "t": [
-      105.5,
-      106.5
+      104.56,
+      105.82
      ],
      "text": "Cubes → density",
      "role": "label"
     },
     {
      "t": [
-      106.5,
-      107.5
+      105.84,
+      107.1
      ],
      "text": "Artifact → geometry",
      "role": "label"
     },
     {
      "t": [
-      107.5,
+      107.12,
       108.4
      ],
      "text": "E8 bars → tensile",

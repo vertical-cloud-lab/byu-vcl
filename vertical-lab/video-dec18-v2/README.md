@@ -127,13 +127,14 @@ The close-up sets (L3, L5, L6) show only their subject, so they have no visible-
 
 **Narration.** Every line scores below 0 on `cringe-filter score -c any` with no `lint` findings (scores in `shots_v2.json`). No line reads on-screen text aloud.
 
-**Narration against picture.** Each line's key words were timed from the pauses in `narration_v2.wav` (10 ms windows below 2 % of the peak), and the picture at those words was checked. Six places showed the thing a sentence names one to two seconds before or after the words, and each was retimed so the picture lands with them:
+**Narration against picture.** Each line's key words were timed from the pauses in `narration_v2.wav` (10 ms windows below 2 % of the peak), and the picture at those words was checked. Seven places showed the thing a sentence names one to two seconds before or after the words, and each was retimed so the picture lands with them:
 * **L6.** The bar now breaks on "break" (114.1 s), where before it broke at 116.25 s. The real SEM image comes in on "a microscope" (115.3 s), where before it came in at 117.0 s.
 * **Y2.** The chart is the best aluminum alloy found while the narration says both labs reach the aluminum targets at about the same time (135–141.5 s); the copper chart had been drawing there. Copper follows from "For copper".
 * **H2.** The pan reaches the builds' and tests' prices while the narration says they "can cost a hundred times more" (55.9–58.7 s). Before, the prices arrived at about 60–61 s.
 * **C1.** Each card is up while the narration names it: alloys tested during "tested about eight times as many alloys", cost per alloy during "each one cost about the same". The days to the hardest copper target, which the narration doesn't name, come first. Before, the cards ran about 2 s ahead.
 * **W2.** The push into scandium starts on the word.
 * **H1.** "~40 kHz" shows during "a vibrating plate", the batch sizes during "Gas atomization needs a large melt", and the prices during "for every composition". Before, each came one sentence early.
+* **L5.** The part labels start during "and each shape feeds its own measurement" (102.0 s), 1.28 s each. Before, they started at 103.5 s, after the sentence ended, and ran in silence.
 
 **Every frame of the cut.** Each lab frame is checked against its render outside the overlays. A fade added in r2 once blanked every lab frame composed after it; r3 and r4 carry that bug, and the release notes mark them. The whole cut is also scanned for near-uniform frames and for frame-to-frame jumps. Every jump is at a planned cut or fade. From 135.0 s to the end card, the charts and cards share one right-hand panel (`right_panel` in `graphics_v2.py`), so the panel never thins to the bright lab between them.
 

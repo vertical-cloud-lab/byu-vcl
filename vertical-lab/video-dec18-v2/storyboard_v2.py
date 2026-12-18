@@ -195,12 +195,13 @@ SHOTS = [
     S("L5", "P3", 98.5, 108.5, "closeup", "Simulated",
       "One build plate with every print type (a close-up set): single tracks, thin walls, 5 mm cubes, the ISO 52902 "
       "artifact and E8 tensile bars. 98.5-103.5 s: the parts grow layer by layer as the laser spot traces each "
-      "layer. 103.5-108.5 s: a 56 px label by each part type, one at a time, naming the test it feeds. Inset: "
+      "layer. 102.0-108.4 s, from 'and each shape feeds its own measurement': a 56 px label by each part type, one at "
+      "a time (1.28 s each), naming the test it feeds. Inset: "
       "LPBF (here) lit, then each test-part node in turn.",
       "orbit 30 degrees around the plate, descending from 50 to 32 degrees elevation",
-      on_screen=[T(103.5, 104.5, "Single tracks → melt pool", "label"), T(104.5, 105.5, "Thin walls → cracking", "label"),
-                 T(105.5, 106.5, "Cubes → density", "label"), T(106.5, 107.5, "Artifact → geometry", "label"),
-                 T(107.5, 108.4, "E8 bars → tensile", "label")],
+      on_screen=[T(102.0, 103.26, "Single tracks → melt pool", "label"), T(103.28, 104.54, "Thin walls → cracking", "label"),
+                 T(104.56, 105.82, "Cubes → density", "label"), T(105.84, 107.1, "Artifact → geometry", "label"),
+                 T(107.12, 108.4, "E8 bars → tensile", "label")],
       inset="lpbf_here", stations=["lpbf"], unreal=True,
       narration=[(98.8, "One build plate holds every kind of test part, and each shape feeds its own measurement.")],
       sources=["scene", "network"]),

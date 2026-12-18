@@ -413,12 +413,14 @@ def _dip(im: Image.Image, k: float) -> Image.Image:
 
 
 # ------------------------------------------------------------------------------------------------------ overlays
-INSET_SCHEDULE = [(75.5, "composition"), (81.9, "ultrasonic"), (93.5, "powder_qc"), (98.5, "lpbf_here"),
-                  (103.5, "single_tracks"), (104.5, "thin_walls"), (105.5, "cubes"), (106.5, "artifact"),
-                  (107.5, "e8_bars"), (L6_EDM_END, "tensile"), (L6_PULL_END, "microscopy")]
-L5_LABELS = [(103.5, "single_tracks", "Single tracks → melt pool"), (104.5, "thin_walls", "Thin walls → cracking"),
-             (105.5, "cubes", "Cubes → density"), (106.5, "artifact", "Artifact → geometry"),
-             (107.5, "e8_bars", "E8 bars → tensile")]
+# L5's labels, one at a time, from "and each shape feeds its own measurement" (101.6-103.5 s), 1.28 s each; the inset
+# lights each test-part node with its label
+L5_T0, L5_DT = 102.0, 1.28
+L5_LABELS = [(L5_T0 + L5_DT * k, key, text) for k, (key, text) in enumerate((
+    ("single_tracks", "Single tracks → melt pool"), ("thin_walls", "Thin walls → cracking"), ("cubes", "Cubes → density"),
+    ("artifact", "Artifact → geometry"), ("e8_bars", "E8 bars → tensile")))]
+INSET_SCHEDULE = ([(75.5, "composition"), (81.9, "ultrasonic"), (93.5, "powder_qc"), (98.5, "lpbf_here")]
+                  + [(t0, key) for t0, key, _ in L5_LABELS] + [(L6_EDM_END, "tensile"), (L6_PULL_END, "microscopy")])
 
 
 def inset_node(t):
@@ -688,7 +690,7 @@ def end_card(c: Canvas, t):
 def l5_labels(c: Canvas, t):
     import program_v2 as P2
     for t0, key, text in L5_LABELS:
-        a = fade(t, t0, t0 + 0.98 if key != "e8_bars" else 108.4, 0.18)
+        a = fade(t, t0, t0 + L5_DT - 0.02 if key != "e8_bars" else 108.4, 0.18)
         if a <= 0:
             continue
         ax, ay = P2.l5_anchor_px(t)[key]
