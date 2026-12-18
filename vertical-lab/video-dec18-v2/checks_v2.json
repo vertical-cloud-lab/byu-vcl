@@ -177,17 +177,17 @@
    "samples": [
     {
      "t": 82.0,
-     "visible_fraction": 0.955,
+     "visible_fraction": 0.948,
      "screen_share": 0.3964
     },
     {
      "t": 82.5,
-     "visible_fraction": 0.96,
+     "visible_fraction": 0.953,
      "screen_share": 0.402
     },
     {
      "t": 83.0,
-     "visible_fraction": 0.965,
+     "visible_fraction": 0.963,
      "screen_share": 0.4065
     },
     {
@@ -207,22 +207,22 @@
     },
     {
      "t": 85.0,
-     "visible_fraction": 0.917,
+     "visible_fraction": 0.918,
      "screen_share": 0.411
     },
     {
      "t": 85.5,
-     "visible_fraction": 0.909,
+     "visible_fraction": 0.907,
      "screen_share": 0.4135
     },
     {
      "t": 86.0,
-     "visible_fraction": 0.909,
+     "visible_fraction": 0.907,
      "screen_share": 0.4179
     }
    ],
-   "min_visible": 0.909,
-   "median_visible": 0.955
+   "min_visible": 0.907,
+   "median_visible": 0.948
   },
   "L4": {
    "stations": [
@@ -284,5 +284,46 @@
    "median_visible": 0.962
   }
  },
- "seconds": 84.9
+ "seconds": 84.9,
+ "rechecked": "L2 (the press's guard now moves), Y2 and Y3 (their clock) after the fixes of 18 Dec 00:50 UTC",
+ "arm_audit": {
+  "how": "the repo's collide.Auditor (round 11 rules, FCL on the drawn meshes) on every frame of the shots with arms, driven through ProgramV2.at(t) with v1's carrier events on the V1_CLOCK; report() only, so v1's out/collisions/video_dec18.json is untouched",
+  "L1_L4_first_pass": {
+   "frames": [
+    2265,
+    2954
+   ],
+   "frames_checked": 480,
+   "arm_frames_with_collisions": 5,
+   "arm_note": "77.70-77.83 s: v1's held carrier on tray B, 0.3 mm deep; flagged only because this audit starts with the carrier already held, so the grasp's source (tray B) is unknown to it",
+   "mover_frames_with_collisions": 133,
+   "mover_pairs_frames": {
+    "v2_doser_stream / dec18_carrier": 128,
+    "vp_shuttle / vp_guard": 65,
+    "wh_sieve:frac_s140 / wh_sieve:frac_s100": 28,
+    "wh_sieve:frac_s230 / wh_sieve:frac_s140": 22,
+    "wh_sieve:frac_pan / wh_sieve:frac_s230": 17,
+    "wh_sieve:frac_s230 / wh_sieve:frac_s100": 16,
+    "wh_sieve:frac_s325 / wh_sieve:frac_s140": 12,
+    "vp_pin / vp_guard": 11,
+    "wh_sieve:frac_s325 / wh_sieve:frac_s230": 10,
+    "wh_sieve:frac_s325 / wh_sieve:frac_s100": 10,
+    "wh_sieve:frac_pan / wh_sieve:frac_s100": 7,
+    "wh_sieve:frac_s100 / wh_sieve:frac_s60": 7,
+    "vp_pin / v2_press_charge": 6,
+    "wh_sieve:frac_s140 / wh_sieve:frac_s60": 3,
+    "wh_sieve:frac_s325 / wh_sieve:frac_s60": 2,
+    "wh_sieve:frac_pan / wh_sieve:frac_s140": 2,
+    "wh_sieve:frac_s60 / wh_sieve:frac_s140": 1,
+    "wh_sieve:frac_s60 / wh_sieve:frac_s325": 1,
+    "wh_sieve:frac_s60 / wh_sieve:frac_s100": 1
+   },
+   "mover_note": "intended: the stand-in powder stream entering its cups, and the sieve's powder fractions falling through each other. The press's shuttle through its guard (vp_shuttle / vp_guard, up to 50 mm) was a bug: the guard stayed down while the shuttle moved. Fixed: the press now runs in its own order (alloy_charge.py), and the charge rides the pin at this frame's pose"
+  },
+  "L2_after_fix": {
+   "frames_checked": 138,
+   "arm_frames_with_collisions": 0,
+   "mover_frames_with_collisions": 0
+  }
+ }
 }

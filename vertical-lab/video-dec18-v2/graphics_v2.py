@@ -486,9 +486,10 @@ def count_panel(c: Canvas, t):
         aa = fade(t, t0, t1, 0.25) * a
         if aa <= 0:
             continue
-        c.rect(x0, y0 + 282, W - 24, y0 + 282 + 196, fill=(*BG, 255), r=14, a=0.88 * aa)
+        c.rect(x0, y0 + 282, W - 24, y0 + 282 + 264, fill=(*BG, 255), r=14, a=0.88 * aa)
         c.text(x0 + 28, y0 + 282 + 70, head, 56, INK2, "Semibold", anchor="ls", a=aa)
         c.text(x0 + 28, y0 + 282 + 168, val, 80, INK, "Bold", anchor="ls", a=aa)
+        c.text(x0 + 28, y0 + 282 + 236, "in 3 years", 56, INK2, "Semibold", anchor="ls", a=aa)
 
 
 # the charts: the right 45 % (x 1056-1920)

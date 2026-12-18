@@ -586,15 +586,18 @@ class ProgramV2:
     # ------------------------------------------------------------------------------------------------ days
     @staticmethod
     def day(t):
-        """Simulated day at video time t: Y1 runs 0-100 (the build-out), Y2 and Y3 run 100-1095 on an exponential
-        clock (4 days a second at first, so the first nights show; then months a second)."""
+        """Simulated day at video time t. Y1 runs 0-100 (the build-out). Y2 then runs a day a second for three days
+        (128.5-131.5 s), so day and night read as days rather than flicker, and from there an exponential clock to day
+        1095 at 155.5 s, starting at the same rate (about a day a second) and ending at months a second."""
         if t < 120.5:
             return 0.0
         if t < 128.5:
-            return 100.0 * ease((t - 120.5) / 8.0) if False else 100.0 * (t - 120.5) / 8.0
-        u = min(1.0, (t - 128.5) / 27.0)
-        k = 3.5
-        return 100.0 + 995.0 * (math.exp(k * u) - 1) / (math.exp(k) - 1)
+            return 100.0 * (t - 120.5) / 8.0
+        if t < 131.5:
+            return 100.0 + (t - 128.5)
+        v = min(1.0, (t - 131.5) / 24.0)
+        k = 5.45
+        return 103.0 + 992.0 * (math.exp(k * v) - 1) / (math.exp(k) - 1)
 
     @classmethod
     def day_rate(cls, t):
@@ -632,14 +635,14 @@ class ProgramV2:
             mode, arg = p1.carrier_state(shot1, t1)
             p1.set_carrier(mode, arg)
             p1.extras_at(s1 if shot != "L3" else "S2b", t1)       # (no glow light: L3 is the close-up set)
-            self.light_k, self.light_tint = 1.0, 0.0
+            self._lights_reset()
         elif shot in ("Y1",):
             p1.s45_state("S5", 115.0)
             for i, u in enumerate(p1.units[:2]):
                 u.set(p1.chargers[i])
             p1.set_carrier("off", None)
             p1.extras_at("S5", 115.0)
-            self.light_k, self.light_tint = 1.0, 0.0
+            self._lights_reset()
         elif shot in ("Y2", "Y3"):
             d = self.day(t)
             t1 = self.v1_s4_time(d)
@@ -651,7 +654,7 @@ class ProgramV2:
             p1.s45_state("S5", 120.0)
             p1.set_carrier("off", None)
             p1.extras_at("S5", 120.0)
-            self.light_k, self.light_tint = 1.0, 0.0
+            self._lights_reset()
         # the v2 effects
         self._press_at(shot, t)
         self._doser_at(shot, t)
@@ -668,10 +671,12 @@ class ProgramV2:
         return shot
 
     def _lights_timelapse(self, t, d):
-        """Day and night while a simulated day lasts 6 frames or more, then a steady dusk wash (v1's rule)."""
-        rate = max(1e-6, self.day_rate(t))
+        """Day and night in full while a simulated day lasts a second or more, fading out by half a second a day
+        (2 Hz), then a steady dusk wash. v1's rule kept day and night down to 3 frames a day, which flickers at up
+        to 10 Hz; under 2 Hz it reads as days."""
+        rate = max(1e-6, self.day_rate(max(t, 128.5 + 1.0 / FPS)))     # not across the cut from Y1's faster clock
         fpd = FPS / rate
-        amp = 0.28 * min(1.0, max(0.0, (fpd - 3.0) / 6.0))
+        amp = 0.28 * min(1.0, max(0.0, (fpd - 15.0) / 15.0))
         night = 0.5 * (1 - math.cos(2 * math.pi * d))
         k = 1.0 - amp * night - 0.14 * (1.0 - amp / 0.28)
         tint = 1.0 - amp / 0.28
@@ -679,6 +684,14 @@ class ProgramV2:
             lt.SetIntensity(i0 * k)
             lt.SetColor(c0[0], c0[1] - 0.06 * tint, c0[2] - 0.14 * tint)
         self.light_k, self.light_tint = k, tint
+
+    def _lights_reset(self):
+        """The light kit as built (v1's values): outside Y2 and Y3, so a run that renders Y3 then C1 in one session
+        does not carry Y3's dusk wash into C1."""
+        for lt, i0, c0 in self.p1.lights:
+            lt.SetIntensity(i0)
+            lt.SetColor(*c0)
+        self.light_k, self.light_tint = 1.0, 0.0
 
     def _buildout_at(self, d):
         sc = self.sc
@@ -777,26 +790,28 @@ class ProgramV2:
         if shot != "L2":
             vp.apply()
             return
-        # 81.9-86.5: guard down, the shuttle slides the die in (1.3 s), the ram presses (1.3 s), back (0.5 s), the
-        # shuttle out (1.1 s), the ejector lifts the charge
+        # 81.9-86.5, in the press's own order (alloy_charge.py): the shuttle carries the die in with the guard up
+        # (82.0-83.0), the guard comes down (83.0-83.35), the ram presses (83.4-84.9), the guard goes up (84.9-85.2),
+        # the shuttle comes out (85.2-86.05), and the ejector lifts the charge
         y_out, y_in = VPm.Y_OUT, VPm.AXY
-        st["guard"] = 0.0
         flush = VPm.VP["ram_flush"]
         if t < 82.0:
             st["y"] = y_out
-        elif t < 83.3:
-            st["y"] = y_out + (y_in - y_out) * smooth((t - 82.0) / 1.3)
-        elif t < 85.0:
+        elif t < 83.0:
+            st["y"] = y_out + (y_in - y_out) * smooth((t - 82.0) / 1.0)
+        elif t < 85.2:
             st["y"] = y_in
-        elif t < 86.1:
-            st["y"] = y_in + (y_out - y_in) * smooth((t - 85.0) / 1.1)
+        elif t < 86.05:
+            st["y"] = y_in + (y_out - y_in) * smooth((t - 85.2) / 0.85)
         else:
             st["y"] = y_out
+        st["guard"] = 1.0 - smooth((t - 83.0) / 0.35) + smooth((t - 84.9) / 0.3)
         st["ram"] = flush * (smooth((t - 83.4) / 0.8) - smooth((t - 84.4) / 0.5)) if 83.4 <= t < 84.9 else 0.0
         e_max = VPm.VP["eject"]
         st["e"] = e_max * smooth((t - 86.05) / 0.4) if t >= 86.05 else 0.0
         vp.apply()
         if t >= 86.05:
+            sc.apply()               # the pin's actor at this frame's pose, not the last one's
             # the charge rides the pin up out of the die's mouth
             pin_w = sc.world("vp_pin") if "vp_pin" in sc.gmat else None
             if pin_w is not None:

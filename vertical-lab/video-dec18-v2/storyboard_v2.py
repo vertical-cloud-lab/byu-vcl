@@ -221,14 +221,19 @@ SHOTS = [
       narration=[(120.9, "Now, three simulated years. Over the first few months, the room is built out.")],
       sources=["twin", "scene"]),
     S("Y2", "P4", 128.5, 147.5, "lab", "Simulated",
-      "Months as a time-lapse: day and night, trays cycling at the openings, robot paths as fading trails, the sample "
-      "archive filling. 128.5-135 s: the network inset grows (top right) and its nodes brighten with the twin's "
-      "evaluation counts, cheap nodes often and costly ones rarely, one count called out at a time. 135-147.5 s: one "
+      "Months as a time-lapse: day and night (a day a second for days 100-103, so each night reads as one, then "
+      "faster, fading by 135 s to a steady dusk wash; never faster than 2 Hz), trays cycling at the openings, robot "
+      "paths as fading trails, the sample archive filling (not in the PyVista cut: the archive is the storage trays "
+      "inside the Shuttles, out of the wide's view). 128.5-135 s: the network inset grows (top right) and its nodes "
+      "brighten with the twin's evaluation counts in 3 years, cheap nodes often and costly ones rarely, one count "
+      "called out at a time. 135-147.5 s: one "
       "big chart on the right 45 %: the best copper alloy found over time, the run the lab shows (replay seed 11) over "
       "the middle 8 of 16 runs (25th-75th percentile, from the day most runs have a result on the axis), the automated "
       "lab first, then the conventional lab; both labs on the same heuristic policy; the hardest target dashed.",
       "high wide, continuing the orbit, 10 degrees more, with a slight push-in",
-      on_screen=[T(128.8, 147.3, "Day {day}", "counter"), T(135.0, 147.3, "Best copper alloy found", "chart_title")],
+      on_screen=[T(128.8, 134.9, "Day {day}", "counter"), T(129.3, 132.1, "Scheil, $10 / 135 million runs / in 3 years", "callout"),
+                 T(132.2, 135.0, "Gas atomization, $8k / 12 runs / in 3 years", "callout"),
+                 T(135.0, 147.3, "Best copper alloy found", "chart_title")],
       inset="counts", unreal=True,
       narration=[(128.9, "Cheap steps run thousands of times, and costly ones run only when the model expects them to "
                          "pay off."),

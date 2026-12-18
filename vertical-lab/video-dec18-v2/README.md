@@ -119,6 +119,8 @@ The close-up sets (L3, L5, L6) show only their subject, so they have no visible-
 
 **Narration.** Every line scores below 0 on `cringe-filter score -c any` with no `lint` findings (scores in `shots_v2.json`). No line reads on-screen text aloud.
 
+**Time-lapse.** Y2's clock runs one simulated day per second for days 100–103, so each night reads as a night, then speeds up exponentially to day 1095 at 155.5 s. Day and night is at full strength while a day lasts at least a second, fades out once a day lasts half a second or less, and from about 135 s becomes a steady dusk wash, so the lighting never flickers faster than 2 Hz. (v1's rule ran day and night down to 3 frames a day, which would have flickered at about 4 Hz here.) The day counter stops when the count panel appears, and the panel's callouts say "in 3 years", because they are three-year totals.
+
 ## Not done
 
-* The sample archive filling during the time-lapse (Y2).
+* The sample archive filling during the time-lapse (Y2). In this lab, the archive is the storage stations (`J0_storage`, `S0_storage`: aluminum and copper racks, bins, drawers) on trays inside the Shuttles. The high wide can't see inside the towers, so showing it would take a cutaway or a second camera.
