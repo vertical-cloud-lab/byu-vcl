@@ -505,6 +505,15 @@ def panel(c: Canvas, a):
     c.line([(PX0, 0), (PX0, H)], LINE, width=2, a=a)
 
 
+def right_panel(c: Canvas, t):
+    """The right-hand panel under every chart and card from 135.0 s to the end card: one panel, so that the charts
+    and cards hand it on without it thinning to the bright lab between them (with a panel each, it did for about
+    0.5 s at 147.5 s and at 166.4 s). The end card's dim comes up as it goes (166.3-167.0 s)."""
+    pa = fade(t, 135.0, 166.9, 0.4)
+    if pa > 0:
+        panel(c, pa)
+
+
 def _curve(lab, metal):
     """The median of the 16 runs' best-so-far and its quartiles, per day. 0 means no result yet, so it is masked.
 
@@ -527,10 +536,9 @@ BEST_METALS = (   # metal, title, y range, automated draw, conventional draw
 
 
 def best_chart(c: Canvas, t):
-    a = fade(t, 135.0, 147.5, 0.4)
+    a = fade(t, 135.0, 147.5, 0.4)                # on right_panel
     if a <= 0:
         return
-    panel(c, a)
     # the target's key sits under the title, where no curve can cover it
     for xx in range(PX0 + 62, PX0 + 140, 28):
         c.line([(xx, 246), (xx + 14, 246)], INK2, width=3, a=a)
@@ -588,13 +596,7 @@ def _best_content(c, t, a, metal, title, lo, hi, draw_auto, draw_conv, X, x1, y0
 
 
 def policy_chart(c: Canvas, t):
-    # its sentence ends at 154.8 s, so the chart goes by 155.1 s; the panel itself stays to 155.5 s, over C1's panel,
-    # which is up by 155.1 s (number_cards), so the panel never thins to the bright lab between the two
-    a = fade(t, 147.5, 155.1, 0.35)
-    ap = fade(t, 147.5, 155.5, 0.35)
-    if ap <= 0:
-        return
-    panel(c, ap)
+    a = fade(t, 147.5, 155.1, 0.35)               # on right_panel; its sentence ends at 154.8 s
     if a <= 0:
         return
     arms = TWIN["policy_compare"]["arms"]
@@ -635,12 +637,11 @@ def policy_chart(c: Canvas, t):
 def number_cards(c: Canvas, t):
     # Each card is up while the narration names it: the alloys during "has tested about eight times as many alloys"
     # (158.1-161.6 s), the cost during "counting what it took to build, each one cost about the same" (162.1-165.5 s).
-    # The days, which the narration does not name, go first, during "After three simulated years" (155.9-157.7 s); the
-    # panel comes up under Y3's (154.7-155.1 s, see policy_chart), so that card has time to read.
+    # The days, which the narration does not name, go first, during "After three simulated years" (155.9-157.7 s),
+    # from 155.1 s, as Y3's chart goes, so that card has time to read. On right_panel.
     a = fade(t, 154.7, 166.4, 0.4)
     if a <= 0:
         return
-    panel(c, a)
     cpa = TWIN["cost_per_alloy"]["labs"]
     pc = TWIN.get("conventional_vs_automated", {})
     _ = pc
@@ -676,7 +677,7 @@ def number_cards(c: Canvas, t):
 
 
 def end_card(c: Canvas, t):
-    a = ramp(t, 166.5, 167.4)
+    a = ramp(t, 166.3, 167.0)                     # the dim comes up as right_panel goes (166.5-166.9 s)
     if a <= 0:
         return
     c.rect(0, 0, W, H, fill=(*BG, 255), a=0.82 * a)
@@ -711,6 +712,8 @@ def overlay(t: float) -> Image.Image:
             l5_labels(c, t)
     if s == "Y1":
         day_counter(c, t, a=fade(t, 120.8, 128.5, 0.3))
+    if s in ("Y2", "Y3", "C1", "C2"):
+        right_panel(c, t)           # one panel, 135.0-166.9 s, under the charts and cards that follow
     if s == "Y2":
         day_counter(c, t, a=fade(t, 128.5, 134.9, 0.3))
         count_panel(c, t)
@@ -718,9 +721,9 @@ def overlay(t: float) -> Image.Image:
     if s == "Y3":
         policy_chart(c, t)
     if s in ("Y3", "C1"):
-        number_cards(c, t)          # from 155.0 s, over the end of Y3 (see number_cards)
-    if s == "C2":
-        end_card(c, t)
+        number_cards(c, t)          # from 155.1 s, as Y3's chart goes (see number_cards)
+    if s in ("C1", "C2"):
+        end_card(c, t)              # its dim from 166.3 s
     G.tag(c, "Simulated")
     return c.image()
 
