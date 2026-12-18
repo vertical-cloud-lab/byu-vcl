@@ -20,6 +20,9 @@ What is added for Unreal, beside the program's own actors (names v2u_*)
   one particle to the next). The drips hold a slot each (drip k in slot k mod 3). Sparks are re-drawn every frame
   by the program (seeded per frame), so their slots simply take this frame's sparks. The program's own glyph actors
   are hidden on every frame (and the spray is emptied), so cook.py skips them.
+* The laser's track on the build plate (L5): 24 points along the spot's own path over the last 1/15 s (the program's
+  zig-zag, sampled between frames), hot white-orange at the spot cooling to dull red, so the scan reads as a glowing
+  track rather than a lone dot.
 * index.json "lights": per frame, the day and night factor the program puts on the light kit (light_k, light_tint),
   the beat (L1 ... C2), and the laser spot's and the EDM wire's positions, for make_look_v2.py's keyed lights.
 """
@@ -217,6 +220,38 @@ def sparks_at(P, t, n):
     return pos, vis, len(pts)
 
 
+TRAIL_N, TRAIL_DT = 24, 1.0 / 360.0       # the laser's track: 24 points along the last 1/15 s of its path
+
+
+def spot_path(P, tau):
+    """The laser spot's position at tau (s after 98.5 s), as program_v2's _plate_at draws it, or None once the build
+    is done. Called at times between frames, so the track behind the spot follows its zig-zag."""
+    from program_v2 import smooth
+    if tau < 0 or tau >= 5.0:
+        return None
+    zb = 22.0 * smooth(min(1.0, tau / 5.0))
+    zb = math.floor(zb / 0.25) * 0.25
+    todo = [k for k, _ in P.part_groups if P.part_h[k] > zb + 1e-6] or [k for k, _ in P.part_groups]
+    per = 0.12
+    k = todo[int(tau / per) % len(todo)]
+    x0, x1, y0, y1 = P.plate_fp[k]
+    v = (tau % per) / per
+    rows = 6
+    r = min(rows - 1, int(v * rows))
+    w = (v * rows) % 1.0
+    xx = x0 + (x1 - x0) * (w if r % 2 == 0 else 1 - w)
+    yy = y0 + (y1 - y0) * (r + 0.5) / rows
+    zz = min(zb, P.part_h[k])
+    return P.plate_top + np.array([xx, yy, zz + 0.15])
+
+
+def trail_colour(j):
+    u = j / (TRAIL_N - 1)
+    hot, warm, dull = np.array([1.0, 0.62, 0.20]), np.array([0.92, 0.32, 0.08]), np.array([0.45, 0.10, 0.04])
+    c = hot + (warm - hot) * min(1.0, 2 * u) if u < 0.5 else warm + (dull - warm) * (2 * u - 1)
+    return tuple(float(x) for x in c)
+
+
 def hints_v2(sc):
     h = R1.hints_for(sc)
     for name in sc.actors:
@@ -226,6 +261,9 @@ def hints_v2(sc):
             h[name] = dict(rough=0.45, metal=0.0, emit=0.7)
         elif name.startswith("v2u_spray_cool"):
             h[name] = dict(rough=0.35, metal=0.85)
+        elif name.startswith("v2u_trail"):
+            j = int(name.split("_")[1][5:7])
+            h[name] = dict(rough=0.5, metal=0.0, emit=round(2.4 * (1 - j / TRAIL_N) ** 1.4 + 0.15, 3))
         elif name.startswith("v2u_sparks"):
             h[name] = dict(rough=0.5, metal=0.0, emit=3.0)
         elif name in ("v2_atom/melt", "v2_atom/film"):
@@ -259,8 +297,10 @@ def run(A, root, f0=F0, f1=F1, size=(1920, 1080), name="v2"):
     sc = A.sc
     l3 = [n for n in range(int(round(86.5 * FPS)), int(round(93.5 * FPS)))]
     pools, tracks, drips, sparks, pinfo = build_pools(A, P, P2, l3)
+    trail = [Pool(sc, f"v2u_trail{j:02d}", 1, 1.1 - 0.025 * j, trail_colour(j), res=8, specular=0.0, ambient=1.0,
+                  diffuse=0.3) for j in range(TRAIL_N)]
     hide = ["v2_atom/drips", "v2_atom/spray_hot", "v2_atom/spray_warm", "v2_atom/spray_cool", "v2_edm/sparks"]
-    all_pool = [nm for pl in pools + [drips, sparks] for nm, _ in pl.slots]
+    all_pool = [nm for pl in pools + [drips, sparks] + trail for nm, _ in pl.slots]
     hints = hints_v2(sc)
     rec = R1.Recorder(sc, name, root, hints)
     lk, tint, beats, spot, wire, nspark = [], [], [], [], [], []
@@ -277,6 +317,15 @@ def run(A, root, f0=F0, f1=F1, size=(1920, 1080), name="v2"):
                 pl.pose(sp[:, j], sv[:, j])
             dp, dv = drips_at(P, t)
             drips.pose(dp, dv)
+        if b == "L5":
+            tau = t - 98.5
+            for j, pl in enumerate(trail):
+                q = spot_path(P, tau - (j + 1) * TRAIL_DT)
+                if q is not None and tau - (j + 1) * TRAIL_DT >= 0:
+                    pl.pose([q], [True])
+                else:
+                    q0 = spot_path(P, max(0.0, tau)) if tau < 5.0 else None
+                    pl.pose([q0 if q0 is not None else P.plate_top], [False])
         if b == "L6a":
             sp_, sv_, cnt = sparks_at(P, t, len(sparks.slots))
             sparks.pose(sp_, sv_)
