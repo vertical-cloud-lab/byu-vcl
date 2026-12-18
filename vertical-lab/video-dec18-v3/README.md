@@ -215,8 +215,9 @@ droplet and spark actors at six times, and they match the program's frames
 ([`unreal/stills/record_preview_vs_program.jpg`](unreal/stills/record_preview_vs_program.jpg)). A second run of the
 record in the same server gave the same `index.json` and the same keys for everything shown. Only hidden droplet and
 spark slots differed, parked where the first run left them. The stand-in test of `compose_final_v3.py`
-(PyVista frames encoded as parts, one part left out) took 2,385 frames from v2's parts, graded 806 of them, and
-filled the missing part from the fallback.
+(PyVista frames encoded as parts, v3's L6a left out) took 2,385 frames from v2's parts, graded 806 of them, and
+filled L6a from the fallback cut. Its frames match the fallback cut's within 1.5 gray levels on average (the parts'
+encoding), the 2D shots exactly, and Y2 and Y3 come out about 7 levels darker, which is v2's day and night grade.
 
 To render (from `vertical-lab/video-dec18/unreal`, as v2's README steps 3 to 6):
 
@@ -238,7 +239,8 @@ Set up the runner as in v2's README (`../video-dec18-v2/README.md`), plus `cadqu
 
 1. Start v1's scene server (`../video-dec18/animatic.py serve` under `xvfb-run`), load `program_v2.ProgramV2` and
    render v2's lab frames (75.5–86.5, 93.5–108.5, 111.8–115.3 and 120.5–170.5 s) to `/tmp/v3/lab_v2`.
-2. Load `program_v3.ProgramV3` in a server (about 25 s on a fresh one) and render the new shots (37.8–50.6,
+2. Load `program_v3.ProgramV3` in a server (between 25 s and 7 minutes in this run, depending on what the server
+   already held) and render the new shots (37.8–50.6,
    88.4–95.6 and 109.2–116.4 s) to `/tmp/v3/lab_new`:
 
    ```bash
@@ -247,3 +249,10 @@ Set up the runner as in v2's README (`../video-dec18-v2/README.md`), plus `cadqu
    python3 animatic.py send '{"cmd":"render","t0":37.8,"t1":50.6,"fps":30,"out":"/tmp/v3/lab_new"}' 7200
    ```
 3. `python3 storyboard_v3.py`, `python3 narrate_v3.py`, then `python3 compose_v3.py --out /tmp/v3/fallback_v3.mp4`.
+   Run `narrate_v3.py` after every `storyboard_v3.py`: it writes the measured timings back into `shots_v3.json`.
+4. The version with the footage's sound: `V3_FOOTAGE=footage_v3_sound.json python3 narrate_v3.py` (writes
+   `narration_v3_sound.wav`), then `V3_FOOTAGE=footage_v3_sound.json python3 compose_v3.py --frames <a copy of the
+   frames folder without H1a's frames 864–1133> --audio narration_v3_sound.wav --out /tmp/v3/fallback_v3_sound.mp4`.
+5. The checks: load `ProgramV3` in a server and run `check_cams_v3.run` (its docstring has the command); about 8
+   minutes.
+6. Unreal: see [Unreal](#unreal).
