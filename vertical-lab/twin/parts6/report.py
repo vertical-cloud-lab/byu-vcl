@@ -78,18 +78,30 @@ def _value_month(part):
     return part.volume_per_yr * part.price_usd / 12.0, "placeholder: a month of sales (volume x price / 12)"
 
 
-def summarize(rows):
+def gates_by_part(rows):
+    """{part: [thread 3 commits its campaigns ran on]}: a part rerun on a later matrix says so."""
+    out = {}
+    for r in rows:
+        c = ((r.get("sources") or {}).get("gates") or {}).get("commit")
+        out.setdefault(r["part"], set()).add(c)
+    return {k: sorted(v, key=str) for k, v in out.items()}
+
+
+def summarize(rows, src=None):
+    """The benchmark's numbers. ``src``: the directory of thread 1's and thread 3's copies to value the parts with
+    (default ``out/parts6/sources``; ``before-394e5fa/sources`` for the run reported at 394e5fa)."""
     from twin.parts6 import network as N
     from twin.parts6 import sources as SRC
-    src = rows[0].get("sources") or {}
+    src0 = rows[0].get("sources") or {}
     values_now = None
-    if any((src.get(k) or {}).get("source", "placeholder") != "placeholder" for k in ("values", "gates")):
-        values_now = SRC.apply().get("values")
+    if any((src0.get(k) or {}).get("source", "placeholder") != "placeholder" for k in ("values", "gates")):
+        values_now = SRC.apply(src).get("values")
     keys, lab = keys_of(rows)
     H = max(r["days"] for r in rows)
     final = keys[-1]
     S = {"horizon_days": H, "gate_keys": keys, "gate_labels": lab, "final": final,
-         "qual_gate": "G4" if "G5" in keys else final, "parts": {}, "sources": src,
+         "qual_gate": "G4" if "G5" in keys else final, "parts": {}, "sources": src0,
+         "gates_commit_by_part": gates_by_part(rows),
          "commit": sorted({r.get("tag") for r in rows if r.get("tag")}), "runs": len(rows),
          "values_now": values_now}
     for pid, part in N.PARTS.items():
@@ -165,10 +177,20 @@ def tables(S) -> str:
     src = dict(S.get("sources") or {})
     if S.get("values_now"):                    # values are read at report time (the runs do not depend on them)
         src["values"] = S["values_now"]
+    by_part = S.get("gates_commit_by_part") or {}
+    mixed = len({c for cs in by_part.values() for c in cs}) > 1
     for k, name in (("values", "Values"), ("gates", "Gates")):
         s = src.get(k) or {}
         if s.get("source", "placeholder") == "placeholder":
             L.append(f"{name}: placeholders (labeled PH1/PH3 in network.py).")
+        elif k == "gates" and mixed:                # a part rerun on a later matrix than the rest
+            per = {}
+            for pid, cs in by_part.items():
+                per.setdefault(", ".join(str(c)[:7] for c in cs), []).append(pid)
+            L.append(f"{name}: {s.get('source')} (branch `{s.get('branch')}`, issue {s.get('issue')}), at the DAL "
+                     "commit each part's campaigns ran on: " +
+                     "; ".join(f"{c} for {', '.join(ps)}" for c, ps in sorted(per.items(), key=lambda kv: len(kv[1]))) +
+                     " (`runs/runs.jsonl` records it run by run; `sources/sources.json` says what differs).")
         else:
             L.append(f"{name}: {s.get('source')} at DAL commit {str(s.get('commit'))[:7]} (branch "
                      f"`{s.get('branch')}`, issue {s.get('issue')}).")

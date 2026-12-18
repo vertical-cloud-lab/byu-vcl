@@ -1,6 +1,8 @@
 # The six-part benchmark before and after thread 3's property checks
 
-**Every number here is simulated.** Before: byu-vcl `4cd5c94` (576 campaigns, [`before-4cd5c94/`](before-4cd5c94/)). After: this rerun (576 campaigns, [`runs/runs.jsonl`](runs/runs.jsonl)), commit(s) `1ae4030`, `56ce720`, `fd643d9`. Both read thread 1 at DAL `8d87766` and thread 3 at `a92010e`, on the round 6 engine, over 1,826 days with no stopping rule, heteroscedastic noise and common random numbers across arms. What changed is in the property checks and lot counts, following DAL PR 629's `market/synthesis/CONSISTENCY.md` (C5, C6); see [README](README.md#the-rerun-with-thread-3s-property-checks). A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate.
+*Kept as reported at `394e5fa`. P3 has since been rerun without the engine tests; see [`../compare.md`](../compare.md).*
+
+**Every number here is simulated.** Before: byu-vcl `4cd5c94` (576 campaigns, [`before-4cd5c94/`](../before-4cd5c94/)). After: the rerun with thread 3's property checks (576 campaigns, [`runs.jsonl`](runs.jsonl)), commit(s) `1ae4030`, `56ce720`, `fd643d9`. Both read thread 1 at DAL `8d87766` and thread 3 at `a92010e`, on the round 6 engine, over 1,826 days with no stopping rule, heteroscedastic noise and common random numbers across arms. What changed is in the property checks and lot counts, following DAL PR 629's `market/synthesis/CONSISTENCY.md` (C5, C6); see [README](../README.md#the-rerun-with-thread-3s-property-checks). A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate.
 
 ## Which campaigns the rerun reproduced
 

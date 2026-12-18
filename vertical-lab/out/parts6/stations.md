@@ -24,7 +24,7 @@ From DAL `qualification/test_matrix.csv` (thread 3; the commit read is in `sourc
 |---|---|---|---|---|---|
 | P1-injector | 29 | 3 | 8 | 18 | P1-M11 Density, porosity and microstructure; P1-P04 Process control reference distributions; P1-T04 Pre-production article cut-up |
 | P2-tank | 28 | 2 | 7 | 19 | P2-M07 Density; P2-M10 Thin-wall specimens |
-| P3-fuelnozzle | 25 | 0 | 6 | 19 | - |
+| P3-fuelnozzle | 24 | 0 | 6 | 18 | - |
 | P4-pylonbracket | 17 | 0 | 8 | 9 | - |
 | P5-kickbracket | 15 | 0 | 7 | 8 | - |
 | P6-horn | 17 | 7 | 4 | 6 | P6-P01 FT-1 machine qualification; P6-P02 QMP-C and parameter lock for thin features; P6-P03 Stress relief; P6-M03 Density, porosity and microstructure; P6-M04 Chemistry; P6-T01 Build protoflight and spare horns; P6-T03 Surface roughness of the bore and corrugations |

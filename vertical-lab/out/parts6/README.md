@@ -209,7 +209,8 @@ around the six above, and the data argue for keeping each one:
 
 - **P6 horn, not the Trident II D5 backshell.** The horn is reference-parts grade B and PRINT_FIRST #1, with a sourced
   RF result (NIST CROMMA 20.32 dB ±0.5 dB). It is also the cheapest part in thread 3's matrix to qualify (75-292 days,
-  $48k-$229k), and BYU can run 7 of its 17 rows itself. The backshell is grade C.
+  $51.4K-$188K at thread 3's low and high; an earlier version of this README quoted thread 3's draft, `32523ee`), and
+  BYU can run 7 of its 17 rows itself. The backshell is grade C.
 - **P2 tank, not the Bradford Comet bracket.** SDL's published test campaign (proof, burst, cycles, GEVS vibration) is
   what thread 3's P2 rows now follow. The bracket has far less public test data.
 - **P3 LEAP tip, not the GE90-94B T25 housing.** Its volumes are sourced (thread 1: about 42,000 tips a year, the

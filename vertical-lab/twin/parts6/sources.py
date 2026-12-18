@@ -20,20 +20,24 @@ def _rows(path):
         return list(csv.DictReader(f))
 
 
-def apply() -> dict:
-    """Replace placeholders from the copied files; return {'values': ..., 'gates': ...} saying what was used."""
+def apply(src=None) -> dict:
+    """Replace placeholders from the copied files; return {'values': ..., 'gates': ...} saying what was used.
+
+    ``src`` is the directory holding the copies (default ``out/parts6/sources``); ``before-394e5fa/sources`` holds the
+    ones the run at 394e5fa read, so a report of that run can value its parts as it did."""
     from twin.parts6 import network as N
-    meta = json.loads((SRC / "sources.json").read_text()) if (SRC / "sources.json").exists() else {}
+    d = Path(src) if src else SRC
+    meta = json.loads((d / "sources.json").read_text()) if (d / "sources.json").exists() else {}
     used = dict(values=dict(source="placeholder", commit=None), gates=dict(source="placeholder", commit=None))
     try:
         from twin.parts6 import sources_map as M          # written once the files' columns are known
     except Exception:
         M = None
-    vol = SRC / "part_volumes.csv"
+    vol = d / "part_volumes.csv"
     if vol.exists() and M is not None and hasattr(M, "apply_values"):
         M.apply_values(N.PARTS, _rows(vol))
         used["values"] = dict(source="DAL market/part_volumes.csv", **meta.get("part_volumes", {}))
-    tm = SRC / "test_matrix.csv"
+    tm = d / "test_matrix.csv"
     if tm.exists() and M is not None and hasattr(M, "apply_gates"):
         M.apply_gates(N.PARTS, _rows(tm))
         used["gates"] = dict(source="DAL qualification/test_matrix.csv", **meta.get("test_matrix", {}))

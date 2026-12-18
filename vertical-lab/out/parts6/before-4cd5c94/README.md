@@ -2,7 +2,8 @@
 
 **Simulated.** This is the benchmark as reported at byu-vcl `4cd5c94`: 576 campaigns (four arms × 24 seeds × six
 parts, 1,826 days), thread 1 read at DAL `8d87766` and thread 3 at `a92010e`. It is kept for the before-and-after
-comparison in [`../compare.md`](../compare.md) and is superseded by the rerun in the folder above.
+comparison in [`../before-394e5fa/compare.md`](../before-394e5fa/compare.md) and is superseded by the rerun kept in
+[`../before-394e5fa/`](../before-394e5fa/), and for P3 by the rerun in the folder above.
 
 What the rerun changed, following DAL PR 629's `market/synthesis/CONSISTENCY.md` (C5 and C6), is listed in
 [`../README.md`](../README.md#the-rerun-with-thread-3s-property-checks). In short, this run checked:
