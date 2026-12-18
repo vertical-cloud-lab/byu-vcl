@@ -3499,7 +3499,7 @@ lab.
 | 0 | 507 / 507 / 722 | 1 | 249 / 249 / 270 | 16 | 0.775 |
 | 2 | 203 / 203 / 429 | 9 | 227 / 249 / 299 | 42 | 0.821 |
 
-The two-year pilots on four seeds are in 18.5.
+The two-year pilots are in 18.5.
 
 **What remained slow.** A network's lots were often smaller than the 30 g a print needs: in a seed 0 diagnostic run 21
 of the first 26 aluminum lots were under 30 g and 8 yielded nothing in the cut. The heuristic uses the atomizer's
@@ -3540,7 +3540,7 @@ show, in order of size:
      settings unless another trial's pessimistic yield (mean less one standard deviation) beats the standard settings'
      mean, and counts powder as usable at what a print needs (`Net3._powder_need`). It draws the same 63 random trials,
      so only the choice differs. Copper's networks screen with blended powder and are unchanged. With both fixes, the
-     two-year pilots built 109-143 times from 211-221 aluminum lots and tested 53-92 new alloys. On the seeds run both
+     two-year pilots built 85-143 times from 211-221 aluminum lots and tested 53-92 new alloys. On the seeds run both
      ways, builds went from 74, 86 and 125 to 143, 125 and 112 for pKGFN (seed 2 already printed well) and from 48 and
      79 to 136 and 85 for BOFN. pKGFN's first target came on a median day 156, against 227 with `keepsim` alone (18.5).
 3. **Priors.** The networks' prescreen and cold-start prior use the funnel's aluminum proxy, whose coefficients are
@@ -3882,10 +3882,10 @@ apart, since it keeps working after the campaign. By the day it reached aluminum
 spent $5.71M, $3.44M of it on equipment; by year three $11.8M, $3.48M of it equipment. Drop "alloys tested" from the
 close for the same reason as cost per alloy: with an AI planner, fewer alloys is the point.
 
-**The cards.** The video reads three years (day 1096) and 16 seeds. The middle column is the video's own numbers.
-The recommended ones should come from the 2 × 2's rows once they are folded (`table6g.py` reads them: medians, a seed
-that never reaches a target counting as later than any that did); until then the provisional numbers are from the rows
-that exist, two years, with tier 1 standing in for the automated lab with pKGFN and 4 pilots for the expert.
+**The cards.** The video reads three years (day 1096) and 16 seeds. The middle column is the video's own numbers. The
+recommended ones should come from the 2 × 2's rows once they are folded (`table6g.py` reads them: medians, a seed that
+never reaches a target counting as later than any that did); until then the provisional numbers are from the rows that
+exist, two years, with tier 1 standing in for the automated lab with pKGFN and 4 pilots for the expert.
 
 | Card | What it shows now (tier 1b `fast`, both labs) | Recommended |
 |---|---|---|
