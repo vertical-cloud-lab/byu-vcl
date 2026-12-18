@@ -9,9 +9,13 @@ P3-fuelnozzle's 96 campaigns were rerun with thread 3 at DAL 0270678: P3-T09, th
 depends on the component and material rows (DAL PR 629, ``market/synthesis/CONSISTENCY.md``, C10). The parts are
 valued with thread 1 at DAL 1fa0c42, which changes P2's value of a month (C11); the before keeps thread 1 at 8d87766.
 
-The engine row sits between a program's design values (G3) and its qualification (G4), so nothing before a
-campaign's first G3 can change; each P3 campaign is checked against its before up to there. After that, two things
-change. Every program's G4 and G5 come the row's own duration sooner, at the seed's pace. And the G4 verdict is drawn
+The rerun ran on an AMD EPYC 7763, which has no AVX-512, and 394e5fa on a Xeon 6975P-C, which does, so P3 was also
+run on the old matrix (DAL a92010e) on the same kind of runner: the control, ``runs/p3_control_a92010e.jsonl``. The
+control against the after is the engine row alone; the control against the before is the machine.
+
+The engine row sits between a program's design values (G3) and its qualification (G4), so on one machine nothing
+before a campaign's first G3 can change; each P3 campaign is checked against the control up to there. After that, two
+things change. Every program's G4 and G5 come the row's own duration sooner, at the seed's pace. And the G4 verdict is drawn
 again: the twin draws the qualification unit's scatter from the measurement stream that discovery's coupons and bars
 also use (``truth.qualification``), so a G4 that comes sooner takes another draw, as a different unit would. Each
 program's G4 event is a fixed number of days after its G3 at the seed's pace, so its verdict (pass, fail, or past the
@@ -26,6 +30,7 @@ numbers), with a bootstrap interval for the median difference.
 """
 from __future__ import annotations
 
+import collections
 import csv
 import math
 import sys
@@ -259,137 +264,208 @@ def classify(o, n, rows_b, rows_a, horizon):
     return out
 
 
-def p3_section(rb, ra, Sb, Sa, horizon):
+def first_split(o, n):
+    """The first day two campaigns' best-margin curves part (where their searches first differ), or None."""
+    bo, bn = o.get("best") or [], n.get("best") or []
+    for x, y in zip(bo, bn):
+        if x != y:
+            return min(x[0], y[0])
+    if len(bo) != len(bn):
+        k = min(len(bo), len(bn))
+        return (bo[k] if len(bo) > k else bn[k])[0]
+    return None
+
+
+CLS_ORDER = ["identical", "first G4 passed in both", "first G4 failed in both",
+             "first G4 verdict redrawn: pass → fail", "first G4 verdict redrawn: fail → pass",
+             "first G4 now inside the horizon (pass)", "first G4 now inside the horizon (fail)",
+             "differs before its first G3"]
+
+
+def class_table(C):
+    from twin.parts6 import policies as P
+    used = [k for k in CLS_ORDER + sorted({c["cls"] for c in C} - set(CLS_ORDER)) if any(c["cls"] == k for c in C)]
+    L = ["| Campaign | " + " | ".join(P.ARM_LABEL[a] for a in R.ARMS) + " | all |", "|---|" + "---|" * (len(R.ARMS) + 1)]
+    for k in used:
+        L.append(f"| {k} | " + " | ".join(str(sum(c['cls'] == k and c['arm'] == a for c in C)) for a in R.ARMS) +
+                 f" | {sum(c['cls'] == k for c in C)} |")
+    L.append("| total | " + " | ".join(str(sum(c['arm'] == a for c in C)) for a in R.ARMS) + f" | {len(C)} |")
+    L.append("")
+    return L
+
+
+def three_way(Sb, Sc, Sa, g, pid="P3-fuelnozzle"):
+    """One gate of one part: before, control and after, and the change split into the machine's and the row's."""
+    from twin.parts6 import policies as P
+    db, dc, da = (S["parts"][pid] for S in (Sb, Sc, Sa))
+    L = [f"| {pid}, {g} | " + " | ".join(P.ARM_LABEL[a] for a in R.ARMS) + " |", "|---|" + "---|" * len(R.ARMS)]
+    for name, d in (("before: `394e5fa` (Xeon 6975P-C), thread 3 at `a92010e`", db),
+                    ("control: this runner (EPYC 7763), thread 3 at `a92010e`", dc),
+                    ("after: this runner, thread 3 at `0270678`", da)):
+        L.append(f"| {name} | " + " | ".join(R.cell(d[a]["gates"][g]) for a in R.ARMS) + " |")
+    for name, x, y in (("change, after minus before", db, da), ("the engine row: after minus control", dc, da),
+                       ("the machine: control minus before", db, dc)):
+        L.append(f"| {name} | " + " | ".join(
+            f"{delta(x[a]['gates'][g], y[a]['gates'][g])} ({x[a]['gates'][g]['reached']}/{x[a]['gates'][g]['n']} → "
+            f"{y[a]['gates'][g]['reached']}/{y[a]['gates'][g]['n']})" for a in R.ARMS) + " |")
+    L.append("")
+    return L
+
+
+def p3_section(rb, rc, ra, horizon):
+    """Where the change acts, P3 only: before (394e5fa), the control (the old matrix on this runner) and after."""
     from twin.parts6 import policies as P
     pid = "P3-fuelnozzle"
     rows_b = matrix_rows(B394 / "sources" / "test_matrix.csv", pid)
     rows_a = matrix_rows(OUT / "sources" / "test_matrix.csv", pid)
     ob = {(r["arm"], r["seed"]): r for r in rb if r["part"] == pid}
+    oc = {(r["arm"], r["seed"]): r for r in rc if r["part"] == pid}
     oa = {(r["arm"], r["seed"]): r for r in ra if r["part"] == pid}
-    C = [classify(ob[k], oa[k], rows_b, rows_a, horizon) for k in sorted(ob) if k in oa]
     row = next(x for x in rows_b if x["id"] == ENGINE_ROW)
+    L = []
+    # the machine: the same matrix, before and on this runner
+    M = [classify(ob[k], oc[k], rows_b, rows_b, horizon) for k in sorted(ob) if k in oc]
+    L.append("### The machine: the old matrix on this runner against `394e5fa`\n")
+    L.append("Both read thread 3 at `a92010e`; only the CPU differs. The twin's pin asks for AVX-512 kernels (`twin/repro.py`); "
+             "this runner has none, so numpy, OpenBLAS and torch choose their own, and a sum can differ in its last bit. "
+             "A near-tie in an optimizer's ranking can then go the other way, and the search takes another path from "
+             "that day on. The conventional lab's rules and the truth use Python's `math`, so they cannot move.\n")
+    L.append("| Arm | campaigns | identical to `394e5fa` | same through the first G3 | parted before the first G3 | "
+             "day the search first parts, median (range) |")
+    L.append("|---|---|---|---|---|---|")
+    for a in R.ARMS:
+        cc = [c for c in M if c["arm"] == a]
+        sp = [first_split(ob[(a, c["seed"])], oc[(a, c["seed"])]) for c in cc if c["cls"] != "identical"]
+        sp = [x for x in sp if x is not None]
+        L.append(f"| {P.ARM_LABEL[a]} | {len(cc)} | {sum(c['cls'] == 'identical' for c in cc)} | "
+                 f"{sum(c['cls'] not in ('identical', 'differs before its first G3') for c in cc)} | "
+                 f"{sum(c['cls'] == 'differs before its first G3' for c in cc)} | "
+                 + (f"{np.median(sp):,.0f} ({min(sp):,.0f}-{max(sp):,.0f})" if sp else "-") + " |")
+    L.append("")
+    # the engine row: the same runner, the old matrix against the new
+    C = [classify(oc[k], oa[k], rows_b, rows_a, horizon) for k in sorted(oc) if k in oa]
     durs = [c["dur"] for c in C]
-    L = ["## Where the change acts\n",
-         f"{ENGINE_ROW} took {row['dlo']:.0f}-{row['dhi']:.0f} days and ${row['clo'] / 1e6:,.0f}M-${row['chi'] / 1e6:,.0f}M "
-         f"at thread 3's low and high. At the seeds' paces it took {min(durs):.0f}-{max(durs):.0f} days "
-         f"(median {np.median(durs):.0f}). It sat between a program's design values (G3) and its qualification (G4), so "
-         "every P3 campaign should repeat its before up to its first G3, and a program whose G4 verdict is the same "
-         "should reach G4 and G5 exactly that many days sooner. The verdict need not be the same: the twin draws the "
-         "qualification unit's scatter from the measurement stream that discovery also uses, so a G4 that comes sooner "
-         "takes another draw, as a different unit would. Each campaign, by what its first G4 did:\n"]
-    cls_order = ["identical", "first G4 passed in both", "first G4 failed in both",
-                 "first G4 verdict redrawn: pass → fail", "first G4 verdict redrawn: fail → pass",
-                 "first G4 now inside the horizon (pass)", "first G4 now inside the horizon (fail)",
-                 "differs before its first G3"]
-    cls_all = cls_order + sorted({c["cls"] for c in C} - set(cls_order))
-    used = [k for k in cls_all if any(c["cls"] == k for c in C)]
-    L.append("| Campaign | " + " | ".join(P.ARM_LABEL[a] for a in R.ARMS) + " | all |")
-    L.append("|---|" + "---|" * (len(R.ARMS) + 1))
-    for k in used:
-        L.append(f"| {k} | " + " | ".join(str(sum(c['cls'] == k and c['arm'] == a for c in C)) for a in R.ARMS) +
-                 f" | {sum(c['cls'] == k for c in C)} |")
-    L.append(f"| total | " + " | ".join(str(sum(c['arm'] == a for c in C)) for a in R.ARMS) + f" | {len(C)} |")
-    L.append("")
-    # the timing alone, where the verdict did not change
+    L.append("### The engine row: the new matrix against the old, both on this runner\n")
+    L.append(f"{ENGINE_ROW} took {row['dlo']:.0f}-{row['dhi']:.0f} days and ${row['clo'] / 1e6:,.0f}M-"
+             f"${row['chi'] / 1e6:,.0f}M at thread 3's low and high; at the seeds' paces, {min(durs):.0f}-"
+             f"{max(durs):.0f} days (median {np.median(durs):.0f}). It sat between a program's design values (G3) and "
+             "its qualification (G4), so on one machine every P3 campaign should repeat the control up to its first "
+             "G3, and a program whose G4 verdict is the same should reach G4 and G5 exactly that many days sooner. The "
+             "verdict need not be the same: the twin draws the qualification unit's scatter from the measurement "
+             "stream that discovery's coupons and bars also use (`truth.qualification`), so a G4 that comes sooner "
+             "takes another draw, as a different unit would. Each campaign, by what its first G4 did:\n")
+    L += class_table(C)
     ex = [c for c in C if c["cls"] == "first G4 passed in both"]
-    ok4 = [c for c in ex if c["g4b"] is not None and c["g4a"] is not None and abs((c["g4b"] - c["g4a"]) - c["dur"]) < 0.02]
-    ok5 = [c for c in ex if c["g5b"] is not None and c["g5a"] is not None and abs((c["g5b"] - c["g5a"]) - c["dur"]) < 0.02]
-    L.append(f"**Timing.** In the {len(ex)} campaigns whose first program passed G4 in both runs, G4 came exactly the "
-             f"row's duration sooner in {len(ok4)} and G5 in {len(ok5)} (to 0.02 day; the records keep two decimals). "
-             "No campaign differs before its first G3 because of the change, since nothing there reads the row; "
-             "a campaign that does differs there because of the machine (see below).\n")
-    if ex:
-        L.append("| Arm | campaigns | days sooner at G4, median (range) | at G5 |")
-        L.append("|---|---|---|---|")
-        for a in R.ARMS:
-            cc = [c for c in ex if c["arm"] == a]
-            if not cc:
-                continue
-            d4 = [c["g4b"] - c["g4a"] for c in cc if c["g4b"] is not None and c["g4a"] is not None]
-            d5 = [c["g5b"] - c["g5a"] for c in cc if c["g5b"] is not None and c["g5a"] is not None]
-            f = lambda d: f"{np.median(d):,.0f} ({min(d):,.0f}-{max(d):,.0f})" if d else "-"  # noqa: E731
-            L.append(f"| {P.ARM_LABEL[a]} | {len(cc)} | {f(d4)} | {f(d5)} |")
+    ok4 = [c for c in ex if None not in (c["g4b"], c["g4a"]) and abs((c["g4b"] - c["g4a"]) - c["dur"]) < 0.02]
+    ok5 = [c for c in ex if None not in (c["g5b"], c["g5a"]) and abs((c["g5b"] - c["g5a"]) - c["dur"]) < 0.02]
+    L.append(f"**Timing.** {sum(c['cls'] == 'differs before its first G3' for c in C)} of {len(C)} campaigns differ "
+             f"from the control before their first G3. In the {len(ex)} whose first program passed G4 in both, G4 came "
+             f"exactly the row's duration sooner in {len(ok4)} and G5 in {len(ok5)} (to 0.02 day; the records keep two "
+             "decimals):\n")
+    L.append("| Arm | campaigns | days sooner at G4, median (range) | at G5 |")
+    L.append("|---|---|---|---|")
+    for a in R.ARMS:
+        cc = [c for c in ex if c["arm"] == a]
+        d4 = [c["g4b"] - c["g4a"] for c in cc if None not in (c["g4b"], c["g4a"])]
+        d5 = [c["g5b"] - c["g5a"] for c in cc if None not in (c["g5b"], c["g5a"])]
+        f = lambda d: f"{np.median(d):,.0f} ({min(d):,.0f}-{max(d):,.0f})" if d else "-"  # noqa: E731
+        L.append(f"| {P.ARM_LABEL[a]} | {len(cc)} | {f(d4)} | {f(d5)} |")
+    L.append("")
+    L.append("**Verdicts.** Every G4 verdict reached within the five years, all programs counted (a program whose "
+             "G3 fails gets none):\n")
+    L.append("| Arm | before: pass / fail | control: pass / fail | after: pass / fail | programs whose G4 fell past "
+             "the horizon: before, control, after |")
+    L.append("|---|---|---|---|---|")
+    vs = {"b": {k: verdicts(r, rows_b, horizon) for k, r in ob.items()},
+          "c": {k: verdicts(r, rows_b, horizon) for k, r in oc.items()},
+          "a": {k: verdicts(r, rows_a, horizon) for k, r in oa.items()}}
+    for a in R.ARMS:
+        cnt = {w: collections.Counter(v[2] for k, vv in vs[w].items() if k[0] == a for v in vv) for w in vs}
+        L.append(f"| {P.ARM_LABEL[a]} | " + " | ".join(f"{cnt[w]['pass']} / {cnt[w]['fail']}" for w in "bca") +
+                 " | " + ", ".join(str(cnt[w]["past the horizon"]) for w in "bca") + " |")
+    L.append("")
+    L.append("**Against DAL PR 629's estimate (C10).** C10 kept `394e5fa`'s verdicts and took the row's duration off "
+             "each campaign that reached G4, which is exact where a campaign's first program qualified and otherwise an "
+             "upper bound on its days, since a campaign whose earlier program failed would also start its next "
+             "candidate sooner. The same estimate from the control, and the rerun, which draws the verdicts again:\n")
+    for g in ("G4", "G5"):
+        L.append(f"| {g}, median seed (seeds reaching it) | " + " | ".join(P.ARM_LABEL[a] for a in R.ARMS) + " |")
+        L.append("|---|" + "---|" * len(R.ARMS))
+        for name, src, est in (("before (`394e5fa`)", ob, False), ("C10's estimate: before less the row", ob, True),
+                               ("control (this runner, `a92010e`)", oc, False),
+                               ("control less the row, verdicts kept", oc, True), ("after (this runner, `0270678`)", oa, False)):
+            cells = []
+            for a in R.ARMS:
+                rr = [src[k] for k in sorted(src) if k[0] == a]
+                dd = {(a, r["seed"]): next(c["dur"] for c in C if c["arm"] == a and c["seed"] == r["seed"]) for r in rr}
+                v = [r["gates_d"].get(g) for r in rr]
+                if est:
+                    v = [None if x is None else x - dd[(a, r["seed"])] for x, r in zip(v, rr)]
+                cells.append(f"{R.fmt_d(R.q(v, 50))} ({sum(x is not None for x in v)}/{len(v)})")
+            L.append(f"| {name} | " + " | ".join(cells) + " |")
         L.append("")
-    # verdicts
-    nb = {a: [v for c in C if c["arm"] == a for v in c["vb"] if v[2] != "past the horizon"] for a in R.ARMS}
-    na = {a: [v for c in C if c["arm"] == a for v in c["va"] if v[2] != "past the horizon"] for a in R.ARMS}
-    L.append("**Verdicts.** Every G4 verdict reached within the five years, all programs counted (a program "
-             "whose G3 fails never gets one):\n")
-    L.append("| Arm | G4 verdicts before: pass / fail | after: pass / fail | programs whose G4 fell past the horizon, before → after |")
-    L.append("|---|---|---|---|")
-    for a in R.ARMS:
-        pb = sum(v[2] == "pass" for v in nb[a]); fb = sum(v[2] == "fail" for v in nb[a])  # noqa: E702
-        pa = sum(v[2] == "pass" for v in na[a]); fa = sum(v[2] == "fail" for v in na[a])  # noqa: E702
-        hb = sum(v[2] == "past the horizon" for c in C if c["arm"] == a for v in c["vb"])
-        ha = sum(v[2] == "past the horizon" for c in C if c["arm"] == a for v in c["va"])
-        L.append(f"| {P.ARM_LABEL[a]} | {pb} / {fb} | {pa} / {fa} | {hb} → {ha} |")
-    L.append("")
-    # DAL PR 629's estimate (C10): the before's verdicts kept, each G4 and G5 the row's duration sooner
-    L.append("**Against DAL PR 629's estimate (C10).** C10 kept the before's verdicts and took the row's duration off "
-             "each campaign that reached G4: an upper bound on the median, since a campaign whose earlier program "
-             "failed would also start its next candidate sooner. The rerun draws the verdicts again.\n")
-    L.append("| Arm | G4, median seed: before → C10's estimate → rerun | G5: before → estimate → rerun | seeds reaching G4: before → rerun |")
-    L.append("|---|---|---|---|")
-    for a in R.ARMS:
-        cc = [c for c in C if c["arm"] == a]
-        est4 = [None if c["g4b"] is None else c["g4b"] - c["dur"] for c in cc]
-        est5 = [None if c["g5b"] is None else c["g5b"] - c["dur"] for c in cc]
-        m = lambda v: R.fmt_d(R.q(v, 50))  # noqa: E731
-        L.append(f"| {P.ARM_LABEL[a]} | {m([c['g4b'] for c in cc])} → {m(est4)} → {m([c['g4a'] for c in cc])} | "
-                 f"{m([c['g5b'] for c in cc])} → {m(est5)} → {m([c['g5a'] for c in cc])} | "
-                 f"{sum(c['g4b'] is not None for c in cc)} → {sum(c['g4a'] is not None for c in cc)} |")
-    L.append("")
-    # campaign by campaign
     L.append("<details><summary>Campaign by campaign</summary>\n")
-    L.append("Days to G4 and G5 before → after, the engine row's duration at the seed's pace, and each program's G4 "
-             "verdict in order (p pass, f fail, h past the horizon).\n")
-    L.append("| Arm | Seed | pace | row's days | G4 | G5 | verdicts before → after | campaign |")
-    L.append("|---|---|---|---|---|---|---|---|")
+    L.append("Days to G4 and G5 in the control → after, the engine row's duration at the seed's pace, each program's G4 "
+             "verdict in order (p pass, f fail, h past the horizon), and the class above. The last column compares "
+             "the control with `394e5fa`.\n")
+    L.append("| Arm | Seed | pace | row's days | G4 | G5 | verdicts, control → after | the engine row | the machine |")
+    L.append("|---|---|---|---|---|---|---|---|---|")
     code = {"pass": "p", "fail": "f", "past the horizon": "h"}
+    mm = {(c["arm"], c["seed"]): c["cls"] for c in M}
     for c in sorted(C, key=lambda c: (R.ARMS.index(c["arm"]), c["seed"])):
         L.append(f"| {P.ARM_LABEL[c['arm']].split(' (')[0]} | {c['seed']} | {c['th']:.3f} | {c['dur']:.0f} | "
                  f"{R.fmt_d(c['g4b'])} → {R.fmt_d(c['g4a'])} | {R.fmt_d(c['g5b'])} → {R.fmt_d(c['g5a'])} | "
                  f"{''.join(code[v[2]] for v in c['vb']) or '-'} → {''.join(code[v[2]] for v in c['va']) or '-'} | "
-                 f"{c['cls']} |")
+                 f"{c['cls']} | {mm.get((c['arm'], c['seed']), '-')} |")
     L.append("\n</details>\n")
-    return L, C
+    return L, C, M
 
 
-def value_moves(Sb, Sa, gs=("G4", "G5")):
-    """What moved the value of the speed-up: each part's change, after minus before, per arm and gate."""
+def value_moves(Sb, Sc, Sa, gs=("G4", "G5")):
+    """What moved the value of reaching a gate sooner, arm by arm: P2's value of a month, and P3's days split into the
+    machine's share (control minus before) and the engine row's (after minus control)."""
     from twin.parts6 import policies as P
     parts = list(Sa["parts"])
-    L = ["| Arm | Gate | before | " + " | ".join(parts) + " | after |", "|---|---|---|" + "---|" * len(parts) + "---|"]
+    L = ["| Arm | Gate | before | P2: value of a month | P3: the machine | P3: the engine row | the other four parts | after |",
+         "|---|---|---|---|---|---|---|---|"]
+
+    def v(S, pid, a, g):
+        return (S["parts"].get(pid, {}).get(a, {}).get(f"value_saved_{g}_usd")) or 0.0
+
+    def tot(S, a, g):
+        x = sum(v(S, pid, a, g) for pid in parts)
+        lb = any(S["parts"][pid][a].get(f"months_saved_{g}_is_lower_bound") for pid in parts)
+        return (">= " if lb else "") + R.money(x, 1e6, "M")
+
+    def sg(x):
+        return "0" if abs(x) < 500 else (f"+{R.money(x, 1e6, 'M')}" if x > 0 else f"-{R.money(-x, 1e6, 'M')}")
     for a in R.ARMS:
         if a == "conventional":
             continue
         for g in gs:
-            vb = {pid: Sb["parts"][pid][a].get(f"value_saved_{g}_usd") for pid in parts}
-            va = {pid: Sa["parts"][pid][a].get(f"value_saved_{g}_usd") for pid in parts}
-            lbb = any(Sb["parts"][pid][a].get(f"months_saved_{g}_is_lower_bound") for pid in parts)
-            lba = any(Sa["parts"][pid][a].get(f"months_saved_{g}_is_lower_bound") for pid in parts)
-            tot = lambda v, lb: (">= " if lb else "") + R.money(sum(x for x in v.values() if x is not None), 1e6, "M")  # noqa: E731
-
-            def mv(pid):
-                b, x = vb[pid], va[pid]
-                if b is None and x is None:
-                    return "-"
-                b, x = b or 0.0, x or 0.0
-                return "0" if abs(x - b) < 1 else (f"+{R.money(x - b, 1e6, 'M')}" if x > b else
-                                                   f"-{R.money(b - x, 1e6, 'M')}")
-            L.append(f"| {P.ARM_LABEL[a]} | {g} | {tot(vb, lbb)} | " + " | ".join(mv(pid) for pid in parts) +
-                     f" | {tot(va, lba)} |")
+            p2 = v(Sa, "P2-tank", a, g) - v(Sb, "P2-tank", a, g)
+            mach = v(Sc, "P3-fuelnozzle", a, g) - v(Sb, "P3-fuelnozzle", a, g)
+            row = v(Sa, "P3-fuelnozzle", a, g) - v(Sc, "P3-fuelnozzle", a, g)
+            rest = sum(v(Sa, pid, a, g) - v(Sb, pid, a, g) for pid in parts if pid not in ("P2-tank", "P3-fuelnozzle"))
+            L.append(f"| {P.ARM_LABEL[a]} | {g} | {tot(Sb, a, g)} | {sg(p2)} | {sg(mach)} | {sg(row)} | {sg(rest)} | "
+                     f"{tot(Sa, a, g)} |")
     L.append("")
     return L
 
 
-def main_p3(out=None):
+CONTROL = OUT / "runs" / "p3_control_a92010e.jsonl"
+
+
+def main_p3(out=None, after=None, control=None):
     out = Path(out) if out else OUT / "compare.md"
-    rb, ra = R.load(B394 / "runs.jsonl"), R.load(OUT / "runs" / "runs.jsonl")
+    rb, ra = R.load(B394 / "runs.jsonl"), R.load(after or OUT / "runs" / "runs.jsonl")
+    rc = R.load(control or CONTROL)
     Sb = R.summarize(rb, B394 / "sources")
+    Sc = R.summarize(rc, B394 / "sources")
     Sa = R.summarize(ra)
     keys, lab = Sa["gate_keys"], Sa["gate_labels"]
     tags = sorted({r.get("tag") for r in ra if r["part"] == "P3-fuelnozzle"})
+    ctags = sorted({r.get("tag") for r in rc})
     parts = list(Sb["parts"])
     carried = [p for p in parts if p != "P3-fuelnozzle"]
     L = ["# P3 without the engine tests: the benchmark before and after\n",
@@ -402,41 +478,61 @@ def main_p3(out=None):
          "across arms. The other five parts' 480 campaigns are carried over unchanged: thread 3's rows for them are "
          "the same at both commits as far as the twin reads them (P6-M01 is reworded). The parts are valued with "
          "thread 1 at DAL `1fa0c42` after and `8d87766` before; only P2's value of a month differs, $162,506 → "
-         "$148,339 (C11), and no campaign reads it. See the "
+         "$148,339 (C11), and no campaign reads it.\n",
+         "The rerun ran on another kind of CPU than `394e5fa`, so P3 was also run on the old matrix on the same runner "
+         f"(the control, [`runs/{CONTROL.name}`](runs/{CONTROL.name}), at {', '.join(f'`{t}`' for t in ctags)}). The "
+         "control against the after is the engine row alone; the control against the before is the machine. See the "
          "[README](README.md#the-p3-rerun-without-the-engine-tests). A cell is the median seed in bold, then the "
          "25th-75th percentile across seeds and how many seeds reached the gate.\n"]
-    L.append("## Which campaigns the rerun reproduced\n")
-    L += reproduced(rb, ra, parts, CHANGED_P3, carried=carried)
-    sec, C = p3_section(rb, ra, Sb, Sa, Sa["horizon_days"])
-    L += sec
+    L.append("## Days to G4 and G5 on P3: before, control and after\n")
     for g in ("G4", "G5"):
-        L.append(f"## Days to {g} ({lab[g]}): P3\n")
-        L += gate_tables(Sb, Sa, g, ["P3-fuelnozzle"], ("Before (394e5fa)", "After (this rerun)"), CHANGED_P3)
+        L.append(f"**{g} ({lab[g]})**\n")
+        L += three_way(Sb, Sc, Sa, g)
+    L.append("## Where the change acts\n")
+    sec, C, M = p3_section(rb, rc, ra, Sa["horizon_days"])
+    L += sec
     L.append("## pKGFN against the other optimizers on P3, seed by seed\n")
     L.append("The arms share each seed's random numbers, so two arms are best compared seed by seed. A cell is the "
              "median over the seeds of pKGFN's days minus the other arm's (negative: pKGFN sooner) in bold, then a 90 % "
              "bootstrap interval for that median (4,000 resamples of the seeds) and the seeds in which pKGFN was "
              "sooner. A seed that misses the gate counts at the horizon (day 1,826), so a difference involving a miss "
-             "is a bound.\n")
+             "is a bound. Before is `394e5fa`; the second table sets the control (before) against the after, both on "
+             "this runner.\n")
     for g in ("G4", "G5"):
-        L.append(f"**{g} ({lab[g]})**\n")
+        L.append(f"**{g} ({lab[g]}), `394e5fa` → after**\n")
         L += paired(rb, ra, ["P3-fuelnozzle"], g)
+        L.append(f"**{g} ({lab[g]}), control → after**\n")
+        L += paired(rc, ra, ["P3-fuelnozzle"], g)
     L.append("## Across arms, and the value of the speed-up\n")
     L += section(Sb, "before: 394e5fa, P2 at $162,506 a month")
     L.append("")
     L += section(Sa, "after: P3 rerun, P2 at $148,339 a month")
     L.append("")
     L.append("### What moved the value of reaching a gate sooner\n")
-    L.append("Each part's change in the value of reaching the gate sooner than the conventional lab (after minus "
-             "before). P3's comes from its days; P2's from its value of a month alone, since its days did not move. "
-             "A total marked >= is a lower bound, because the conventional lab's median seed misses the horizon on "
-             "at least one part.\n")
-    L += value_moves(Sb, Sa)
-    L.append("## Every gate of P3, median seed before → after\n")
-    L += every_gate(Sb, Sa, ["P3-fuelnozzle"], keys, lab)
+    L.append("The change in the value of reaching the gate sooner than the conventional lab (after minus before), "
+             "part by part. P2's comes from its value of a month alone, since its days did not move; P3's is split "
+             "into the machine's share (control minus before) and the engine row's (after minus control). A total "
+             "marked >= is a lower bound, because the conventional lab's median seed misses the horizon on at least "
+             "one part.\n")
+    L += value_moves(Sb, Sc, Sa)
+    L.append("## Which campaigns the rerun carried over\n")
+    L.append("The other five parts' campaigns are the same lines in both files.\n")
+    L += reproduced(rb, ra, carried, {p: "not rerun" for p in carried})
+    L.append("## Every gate of P3, median seed: before → control → after\n")
+    L.append("| Arm | " + " | ".join(f"{k} {lab[k]}" for k in keys) + " | design values failed (median) |")
+    L.append("|---|" + "---|" * (len(keys) + 1))
+    from twin.parts6 import policies as P
+    pid = "P3-fuelnozzle"
+    for a in R.ARMS:
+        ds = [S["parts"][pid][a] for S in (Sb, Sc, Sa)]
+        L.append(f"| {P.ARM_LABEL[a]} | " + " | ".join(" → ".join(R.fmt_d(d["gates"][k]["median"]) for d in ds) +
+                                                       f" ({' → '.join(str(d['gates'][k]['reached']) for d in ds)})"
+                                                       for k in keys) +
+                 " | " + " → ".join(f"{d['dv_fail_median']:.0f}" for d in ds) + " |")
+    L.append("")
     out.write_text("\n".join(L) + "\n")
     print("wrote", out)
-    return C
+    return C, M
 
 
 def main_checks(out=None):

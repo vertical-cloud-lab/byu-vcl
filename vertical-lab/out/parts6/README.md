@@ -11,11 +11,19 @@ standard GP in the vertical lab, against the conventional lab. Each arm runs 24 
 horizon, with no stopping rule. Thread 3's test matrix sets the qualification gates and thread 1's volumes and
 prices set the value of time. Both are read from DAL at the commits in [`sources/sources.json`](sources/sources.json).
 
-**This is the rerun with thread 3's property checks and lot counts** (DAL PR 629, `CONSISTENCY.md` C5 and C6): P6 is
-checked on tensile alone, P5 against the aluminum part it replaces, P1's hot yield at 538 C, and P3's hot yield at
-650 and 870 C with fatigue at temperature and 10 powder lots. [What changed and why](#the-rerun-with-thread-3s-property-checks);
-the run reported at `4cd5c94` is in [`before-4cd5c94/`](before-4cd5c94/), and [`compare.md`](compare.md) sets the two
-side by side.
+**This is the benchmark on thread 3's final matrix and thread 1's final values.** Two reruns brought it here, both
+asked for by DAL PR 629's consistency check (`market/synthesis/CONSISTENCY.md`):
+
+- **P3 without the engine tests** (C10, C11 and C7). Thread 3's final matrix (`0270678`) leaves P3's engine-level
+  tests (P3-T09) to the engine program, as it does P1's, so P3's 96 campaigns were rerun on it with the checks
+  unchanged. Thread 1's final values (`1fa0c42`) change only P2's value of a month.
+  [What changed](#the-p3-rerun-without-the-engine-tests); the benchmark before it is in
+  [`before-394e5fa/`](before-394e5fa/), and [`compare.md`](compare.md) sets the two side by side.
+- **Thread 3's property checks and lot counts** (C5 and C6): P6 checked on tensile alone, P5 against the aluminum part
+  it replaces, P1's hot yield at 538 C, and P3's hot yield at 650 and 870 C with fatigue at temperature and 10 powder
+  lots. [What changed](#the-rerun-with-thread-3s-property-checks); the run before it is in
+  [`before-4cd5c94/`](before-4cd5c94/), and [`before-394e5fa/compare.md`](before-394e5fa/compare.md) sets the two
+  side by side.
 
 <!-- RESULTS-START -->
 ## Results
@@ -172,11 +180,13 @@ matched `4cd5c94`'s log. Its conventional-lab rows were exact, and the conventio
 | [`fig/dag_<part>.png`](fig/), [`fig/dag_all.png`](fig/dag_all.png) | Each part's function network in FLAIME's style (stage panels, node numbers, `d=in→out`, cost tags, design inputs from below, the objective) |
 | [`fig/dag_floor_<part>.png`](fig/) | The network beside PR 318's floor plan, each station marked with the node numbers it serves |
 | [`stations.md`](stations.md) | Node → vertical lab station (PR 318) → DAL equipment today → twin roles → gaps; and who runs each of thread 3's rows |
-| [`runs/runs.jsonl`](runs/runs.jsonl) | One line per campaign: gate days and dollars, every qualification process's gates, counts, spend, the sources used, CPU seconds |
-| [`sources/`](sources/) | Copies of thread 1's `market/part_volumes.csv` and thread 3's `qualification/test_matrix.csv`, and the commits they were read at |
-| [`compare.md`](compare.md) | Before (`4cd5c94`) and after this rerun: G4 and G5 by part and arm, pKGFN against BOFN and the standard GP seed by seed, the across-arm tables, the value of the speed-up, every gate of the parts that changed, and which campaigns reproduced bit for bit |
+| [`runs/runs.jsonl`](runs/runs.jsonl) | One line per campaign: gate days and dollars, every qualification process's gates, counts, spend, the sources used (P3's lines record thread 3 at `0270678`, the others `a92010e`), CPU seconds |
+| [`runs/p3_control_a92010e.jsonl`](runs/p3_control_a92010e.jsonl) | The control: P3's 96 campaigns on thread 3 at `a92010e`, run on the same kind of runner as the P3 rerun (AMD EPYC 7763), to tell the engine row's effect from the machine's |
+| [`sources/`](sources/) | Copies of thread 1's `market/part_volumes.csv` (`1fa0c42`) and thread 3's `qualification/test_matrix.csv` (`0270678`), with the commits and SHA-256 sums they were read at, and what changed from the copies before |
+| [`compare.md`](compare.md) | Before (`394e5fa`) and after the P3 rerun: P3's G4 and G5 before, in the control and after; where the change acts, campaign by campaign (the machine, the engine row's days, redrawn G4 verdicts); pKGFN against the other optimizers on P3; the across-arm tables and what moved the value of the speed-up |
 | [`why_conventional_p6.md`](why_conventional_p6.md) | The conventional lab's 24 P6 campaigns traced under both sets of checks: why its print window comes late, and why its design-value failures rise when the screen checks less (`python -m twin.parts6.why_conv`) |
 | [`why_conventional_p3.md`](why_conventional_p3.md) | The conventional lab's 24 P3 campaigns with the truth as at `4cd5c94` and as now, and every laser setting at its starting composition: why it no longer passes the coupon screen |
+| [`before-394e5fa/`](before-394e5fa/) | The benchmark as reported at `394e5fa` (runs, tables, figures, the sources it read), with thread 3's property checks but before the P3 rerun; superseded for P3 and for P2's value. Its [`compare.md`](before-394e5fa/compare.md) sets it against `4cd5c94` |
 | [`before-4cd5c94/`](before-4cd5c94/) | The benchmark as reported at `4cd5c94` (runs, tables, figures), before thread 3's property checks; superseded |
 | [`placeholder/`](placeholder/) | The first benchmark, run on labeled placeholders and stopped after two seeds when both sibling files landed early; superseded |
 
@@ -187,8 +197,12 @@ cd vertical-lab
 python -m twin.parts6.dagfig                      # fig/dag_<part>.png, fig/dag_all.png
 python -m twin.parts6.stations                    # stations.md, fig/dag_floor_<part>.png
 python -m twin.parts6.bench run --days 1826 --seeds 24 --workers 4    # runs/runs.jsonl (resumes; about 3.5 h on 4 vCPUs)
+python -m twin.parts6.bench run --parts P3-fuelnozzle --seeds 24 --workers 4 --file p3_0270678.jsonl   # the P3 rerun, merged into runs.jsonl
+python -m twin.parts6.bench run --parts P3-fuelnozzle --seeds 24 --workers 4 --file p3_control_a92010e.jsonl \
+    --src out/parts6/before-394e5fa/sources       # the control: P3 on the old matrix
 python -m twin.parts6.report                      # summary.json, tables.md, fig/gates.png, fig/curves.png
-python -m twin.parts6.compare                     # compare.md: before-4cd5c94/runs.jsonl against runs/runs.jsonl
+python -m twin.parts6.compare                     # compare.md: before-394e5fa/ against runs/runs.jsonl, with the control
+python -m twin.parts6.compare checks              # before-394e5fa/compare.md: before-4cd5c94/ against before-394e5fa/
 python -m twin.parts6.why_conv                    # why_conventional_p6.md, why_conventional_p3.md (about a minute: the conventional arm only)
 python -m twin.parts6.anim P6-horn pkgfn <seed> out.mp4   # the campaign video (not kept in git)
 ```
@@ -371,7 +385,8 @@ market family where the exact part is too small to count, and says so in `unit_c
 | Reference parts (read only) | reference-parts repo | 561a5fa |
 | Thread 1: `market/part_volumes.csv` | DAL PR 591, `claude/issue-570-20261217-2131` | see `sources/sources.json` |
 | Thread 3: `qualification/test_matrix.csv` | DAL PR 590, `claude/retry-issue-572-20261217-2207` (supersedes PR 585) | see `sources/sources.json` |
-| The consistency check that asked for this rerun (C5, C6) and its quick P6 check | DAL PR 629, `claude/issue-568-20261218-1747`, `market/synthesis/CONSISTENCY.md` and `twin_check/` | 08b03a4 |
+| The consistency check that asked for the property checks (C5, C6) and its quick P6 check | DAL PR 629, `claude/issue-568-20261218-1747`, `market/synthesis/CONSISTENCY.md` and `twin_check/` | 08b03a4 |
+| The consistency check that asked for the P3 rerun (C10, C11, C7) | DAL PR 629, the same branch and file | 8ffa66c |
 
 ## Run history
 

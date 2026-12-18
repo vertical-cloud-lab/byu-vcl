@@ -77,3 +77,41 @@ def test_p5_fatigue_equivalence_needs_the_mean_and_r90():
     # the other checks keep the twin's rule, mean less one standard deviation
     assert N.allow(part, "ys", 500.0, 10.0) == pytest.approx((500.0 - 10.0 - part.req["tensile_ys"][0]) /
                                                              part.req["tensile_ys"][0])
+
+
+def test_p3_program_follows_thread_3s_final_matrix():
+    """DAL PR 629's C10: thread 3 at 0270678 leaves P3's engine tests (P3-T09) to the engine program."""
+    from twin.parts6 import compare as C
+    SRC.apply()
+    rows = N.PARTS["P3-fuelnozzle"].extra["qual_rows"]
+    ids = {r["id"] for r in rows}
+    assert "P3-T09" not in ids and len(rows) == 24
+    t10 = next(r for r in rows if r["id"] == "P3-T10")
+    assert {"P3-T06", "P3-T07", "P3-T08", "P3-T11", "P3-M02", "P3-M09"} <= set(t10["deps"])
+    lo, _ = C.gate_ends(rows, 0.0)
+    hi, _ = C.gate_ends(rows, 1.0)
+    assert (round(lo["G5"]), round(hi["G5"])) == (275, 775)                  # 9.0-25.5 months, as C10 says
+
+
+@pytest.mark.parametrize("th", [0.0, 0.3, 0.7, 1.0])
+def test_the_engine_row_delays_g4_and_g5_by_its_own_duration(th):
+    """At any pace, the old matrix's G4 and G5 come exactly P3-T09's days after the new one's."""
+    from twin.parts6 import compare as C
+    old = C.matrix_rows(C.B394 / "sources" / "test_matrix.csv", "P3-fuelnozzle")
+    new = C.matrix_rows(C.OUT / "sources" / "test_matrix.csv", "P3-fuelnozzle")
+    eo, _ = C.gate_ends(old, th)
+    en, _ = C.gate_ends(new, th)
+    dur = E._interp(120.0, 365.0, th)
+    for g in ("G1", "G2", "G3"):
+        assert eo[g] == pytest.approx(en[g])
+    for g in ("G4", "G5"):
+        assert eo[g] - en[g] == pytest.approx(dur)
+
+
+def test_sources_apply_reads_the_copies_it_is_given():
+    """The run at 394e5fa valued P2 with thread 1 at 8d87766; the current copies are at 1fa0c42 (C11)."""
+    from twin.parts6 import compare as C
+    SRC.apply(C.B394 / "sources")
+    assert N.PARTS["P2-tank"].extra["value_month_usd"] == pytest.approx(162506)
+    SRC.apply()
+    assert N.PARTS["P2-tank"].extra["value_month_usd"] == pytest.approx(148339)
