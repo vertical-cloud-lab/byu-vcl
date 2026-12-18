@@ -7,6 +7,16 @@
     "days": 730,
     "cpu_seconds": 2285.2,
     "every_switch": true
+   },
+   {
+    "days": 730,
+    "cpu_seconds": 1413.7,
+    "every_switch": true
+   },
+   {
+    "days": 730,
+    "cpu_seconds": 1797.6,
+    "every_switch": true
    }
   ],
   "conventional expert": [
@@ -24,6 +34,11 @@
     "days": 730,
     "cpu_seconds": 1136.3,
     "every_switch": false
+   },
+   {
+    "days": 730,
+    "cpu_seconds": 910.8,
+    "every_switch": true
    }
   ],
   "conventional pkgfn3": [
@@ -40,6 +55,11 @@
    {
     "days": 730,
     "cpu_seconds": 2101.1,
+    "every_switch": true
+   },
+   {
+    "days": 730,
+    "cpu_seconds": 1725.4,
     "every_switch": true
    }
   ],
@@ -58,21 +78,26 @@
     "days": 730,
     "cpu_seconds": 1152.1,
     "every_switch": false
+   },
+   {
+    "days": 730,
+    "cpu_seconds": 662.0,
+    "every_switch": true
    }
   ]
  },
  "groups": {
   "r6g_vertical_parallel_expert_generous": {
-   "seconds": 2816.0,
+   "seconds": 2808.9,
    "seconds_high": 2881.8,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days",
-   "seconds_2y": 1125.8
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous": {
-   "seconds": 2842.3,
+   "seconds": 2821.7,
    "seconds_high": 2864.6,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days",
-   "seconds_2y": 1136.3
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days",
+   "seconds_2y": 1128.1
   },
   "r6g_vertical_parallel_pkgfn3_generous": {
    "seconds": 3617907.2,
@@ -83,7 +108,7 @@
   "r6g_conventional_external_pkgfn3_generous": {
    "seconds": 7485.7,
    "seconds_high": 13038.9,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2992.6
   },
   "r6g_vertical_parallel_bofn3_generous": {
@@ -95,7 +120,7 @@
   "r6g_conventional_external_bofn3_generous": {
    "seconds": 7421.8,
    "seconds_high": 13990.2,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2967.1
   },
   "r6g_vertical_parallel_pkgfn3_generous_no6c-uncap": {
@@ -111,88 +136,88 @@
    "seconds_2y": 71321.8
   },
   "r6g_vertical_parallel_expert_generous_dec-none_d730": {
-   "seconds": 1125.8,
+   "seconds": 1122.9,
    "seconds_high": 1152.1,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1125.8
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous_dec-none_d730": {
-   "seconds": 1136.3,
+   "seconds": 1128.0,
    "seconds_high": 1145.2,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1136.3
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1128.0
   },
   "r6g_conventional_external_pkgfn3_generous_dec-none_d730": {
    "seconds": 2992.6,
    "seconds_high": 5212.7,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 3 two-year pilots with every round 6g switch on, times 730/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 4 two-year pilots with every round 6g switch on, times 730/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2992.6
   },
   "r6g_conventional_external_bofn3_generous_dec-none_d730": {
    "seconds": 2967.1,
    "seconds_high": 5593.0,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 1 two-year pilots with every round 6g switch on, times 730/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 3 two-year pilots with every round 6g switch on, times 730/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2967.1
   },
   "r6g_vertical_parallel_expert_generous_dec-slow_d730": {
-   "seconds": 1125.8,
+   "seconds": 1122.9,
    "seconds_high": 1152.1,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1125.8
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous_dec-slow_d730": {
-   "seconds": 1136.3,
+   "seconds": 1128.0,
    "seconds_high": 1145.2,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1136.3
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1128.0
   },
   "r6g_conventional_external_pkgfn3_generous_dec-slow_d730": {
    "seconds": 2992.6,
    "seconds_high": 5212.7,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 3 two-year pilots with every round 6g switch on, times 730/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 4 two-year pilots with every round 6g switch on, times 730/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2992.6
   },
   "r6g_conventional_external_bofn3_generous_dec-slow_d730": {
    "seconds": 2967.1,
    "seconds_high": 5593.0,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 1 two-year pilots with every round 6g switch on, times 730/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 730/1826) or its 3 two-year pilots with every round 6g switch on, times 730/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)",
    "seconds_2y": 2967.1
   },
   "r6g_vertical_parallel_expert_generous_xbatch-8_d730": {
-   "seconds": 1125.8,
+   "seconds": 1122.9,
    "seconds_high": 1152.1,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1125.8
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous_xbatch-8_d730": {
-   "seconds": 1136.3,
+   "seconds": 1128.0,
    "seconds_high": 1145.2,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1136.3
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1128.0
   },
   "r6g_vertical_parallel_expert_generous_xdecide-0_d730": {
-   "seconds": 1125.8,
+   "seconds": 1122.9,
    "seconds_high": 1152.1,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1125.8
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous_xdecide-0_d730": {
-   "seconds": 1136.3,
+   "seconds": 1128.0,
    "seconds_high": 1145.2,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1136.3
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1128.0
   },
   "r6g_vertical_parallel_expert_generous_xdecide-8_d730": {
-   "seconds": 1125.8,
+   "seconds": 1122.9,
    "seconds_high": 1152.1,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1125.8
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1122.9
   },
   "r6g_conventional_external_expert_generous_xdecide-8_d730": {
-   "seconds": 1136.3,
+   "seconds": 1128.0,
    "seconds_high": 1145.2,
-   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 730/730 days",
-   "seconds_2y": 1136.3
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 730/730 days",
+   "seconds_2y": 1128.0
   }
  }
 }

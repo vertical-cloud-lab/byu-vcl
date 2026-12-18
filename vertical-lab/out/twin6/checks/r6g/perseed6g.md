@@ -167,15 +167,20 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6c vertical fast 730 | 14 | 279 | 279 | - | - | 218 /  /  |
 | r6c vertical fast 730 | 15 | 276 | 280 | 280 | - | 224 /  /  |
 | r6g conventional bofn3 730 | 0 | 136 | 136 | 263 | 649 | 92 /  /  |
+| r6g conventional bofn3 730 | 1 | 185 | 185 | 402 | - | 54 /  /  |
+| r6g conventional bofn3 730 | 2 | 164 | 164 | 249 | 654 | 59 /  /  |
 | r6g conventional expert 730 | 0 | 77 | 351 | - | - | 184 /  /  |
 | r6g conventional expert 730 | 1 | 77 | 306 | - | - | 195 /  /  |
 | r6g conventional expert 730 | 2 | 64 | 611 | 618 | - | 183 /  /  |
+| r6g conventional expert 730 | 3 | 66 | 561 | 561 | - | 187 /  /  |
 | r6g conventional pkgfn3 730 | 0 | 147 | 147 | 243 | - | 85 /  /  |
 | r6g conventional pkgfn3 730 | 1 | 219 | 254 | 274 | 325 | 84 /  /  |
 | r6g conventional pkgfn3 730 | 2 | 129 | 196 | 277 | 449 | 78 /  /  |
+| r6g conventional pkgfn3 730 | 3 | 165 | 165 | 523 | 659 | 53 /  /  |
 | r6g vertical expert 730 | 0 | 75 | 249 | 389 | - | 229 /  /  |
 | r6g vertical expert 730 | 1 | 75 | 249 | - | - | 279 /  /  |
 | r6g vertical expert 730 | 2 | 63 | 334 | 347 | - | 209 /  /  |
+| r6g vertical expert 730 | 3 | 60 | 279 | 439 | - | 204 /  /  |
 
 ## onr_cu
 
@@ -342,13 +347,18 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6c vertical fast 730 | 14 | 316 | 316 | 387 | - | 328 /  /  |
 | r6c vertical fast 730 | 15 | 306 | 318 | 374 | 440 | 341 /  /  |
 | r6g conventional bofn3 730 | 0 | 282 | 282 | - | - | 4 /  /  |
+| r6g conventional bofn3 730 | 1 | 551 | - | - | - | 5 /  /  |
+| r6g conventional bofn3 730 | 2 | 233 | 233 | 564 | - | 6 /  /  |
 | r6g conventional expert 730 | 0 | 725 | - | - | - | 6 /  /  |
 | r6g conventional expert 730 | 1 | - | - | - | - | 6 /  /  |
 | r6g conventional expert 730 | 2 | 672 | - | - | - | 7 /  /  |
+| r6g conventional expert 730 | 3 | 671 | - | - | - | 6 /  /  |
 | r6g conventional pkgfn3 730 | 0 | 387 | 671 | - | - | 4 /  /  |
 | r6g conventional pkgfn3 730 | 1 | 384 | 384 | - | - | 4 /  /  |
 | r6g conventional pkgfn3 730 | 2 | 264 | 264 | - | - | 3 /  /  |
+| r6g conventional pkgfn3 730 | 3 | 199 | 199 | - | - | 2 /  /  |
 | r6g vertical expert 730 | 0 | 365 | 409 | 451 | 451 | 77 /  /  |
 | r6g vertical expert 730 | 1 | 319 | 379 | 400 | 400 | 166 /  /  |
 | r6g vertical expert 730 | 2 | 369 | 369 | 466 | - | 81 /  /  |
+| r6g vertical expert 730 | 3 | 318 | 376 | 569 | 614 | 180 /  /  |
 

@@ -4,7 +4,7 @@
  "made_by": "python -m twin.bench6 plan g_arms_cap --name r6g_arms_cap --jobs 8",
  "where": null,
  "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7",
- "commit": "795f16693481b6e9247114c830718e100e29e418",
+ "commit": "01a5ba8190ad87d01a4093f2abf6b49cff3df2d1",
  "twin_dirty": false,
  "hours": 5.2,
  "workers": 4,
