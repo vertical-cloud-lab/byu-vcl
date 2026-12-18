@@ -1,0 +1,52 @@
+[
+ {
+  "file": "nasa_msfc_1500693_zbaffle.jpg",
+  "size": [
+   1920,
+   1171
+  ],
+  "what": "NASA/MSFC/Emmett Given (2015), image MSFC-1500693: an engineer holding the printed RS-25 pogo Z-baffle",
+  "source": "https://images-assets.nasa.gov/image/MSFC-1500693/MSFC-1500693~large.jpg",
+  "sha256": "69e97f9958c04cc75d32f53c5887fa61ea12546c805cd0e548d308a4f08f2a2f"
+ },
+ {
+  "file": "nasa_pogo_zbaffle_scan_2013.jpg",
+  "size": [
+   1041,
+   693
+  ],
+  "what": "NASA/MSFC (2013): the printed pogo Z-baffle under a structured-light scanner",
+  "source": "https://www.nasa.gov (2013 release on the printed pogo Z-baffle; see the research notes in README)",
+  "sha256": "adbfbf9afc20200c6be72c31fffd254d3120c35a47d7264077ac8d6f0396f375"
+ },
+ {
+  "file": "nasa_rampt_hotfire.jpg",
+  "size": [
+   1500,
+   1000
+  ],
+  "what": "NASA: a printed copper combustion chamber in a hot-fire test",
+  "source": "https://www.nasa.gov (RAMPT hot-fire release)",
+  "sha256": "ad702175ea4a6eb3aa5c994fcdc88be79afcf5d63da6cb544a0b930376cfde7a"
+ },
+ {
+  "file": "render_rs25_pogo_zbaffle.png",
+  "size": [
+   1320,
+   616
+  ],
+  "what": "vertical-cloud-lab/aerospace-am-reference-parts at 561a5fa: rs25-pogo-accumulator-assembly/render.png (MIT)",
+  "source": "https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/blob/561a5fa/rs25-pogo-accumulator-assembly/render.png",
+  "sha256": "e23fa3789fcbaa94f844e3db9206a4e14fcbe61f35660125bc5f5d9e614a25ca"
+ },
+ {
+  "file": "render_nasa_rdre_thrust_chamber.png",
+  "size": [
+   1560,
+   728
+  ],
+  "what": "vertical-cloud-lab/aerospace-am-reference-parts at 561a5fa: nasa-rdre-v1-thrust-chamber/render.png (MIT)",
+  "source": "https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/blob/561a5fa/nasa-rdre-v1-thrust-chamber/render.png",
+  "sha256": "6b2d291271efe07ffd5262029c30f9fa89382f3cc3b307365bd4cfbb97752ec9"
+ }
+]

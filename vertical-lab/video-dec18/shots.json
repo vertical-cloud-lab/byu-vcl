@@ -1,0 +1,429 @@
+{
+  "title": "A vertical lab for alloy discovery, and its digital twin",
+  "issue": 577,
+  "status": "v1: shot boundaries fixed by the issue's storyboard; narration timings added when narration.wav lands",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "target_s": 135,
+    "limit_s": 150,
+    "hard_cap_s": 180,
+    "duration_s": 135,
+    "frames": 4050
+  },
+  "frame_rule": "frame n shows time t = n / 30 s; a shot owns frames [start*30, end*30)",
+  "layout": {
+    "full": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080
+    },
+    "lab_left_60": {
+      "x": 0,
+      "y": 0,
+      "w": 1152,
+      "h": 1080,
+      "note": "S3 and S4: render the lab framed for this area"
+    },
+    "panel_right_40": {
+      "x": 1152,
+      "y": 0,
+      "w": 768,
+      "h": 1080,
+      "note": "S3 and S4: panels.py draws here (PNG with alpha)"
+    },
+    "simulated_tag": {
+      "x": 1700,
+      "y": 28,
+      "w": 192,
+      "h": 44,
+      "text": "Simulated",
+      "shots": "all, frames 0-4049"
+    }
+  },
+  "twin": {
+    "rows": "round 6c rows of experiment `arms` (tier 1b, five-year runs), twin tree 619127a, branch claude/twin-round6 (PR 427)",
+    "arms": [
+      "vertical / parallel / fast (heuristic for aluminum, funnel for copper) / generous stock",
+      "conventional / external / fast / generous stock"
+    ],
+    "seeds_per_arm": 16,
+    "replay_seed": 11,
+    "replay_rule": "twin/like6.py median_seed: smallest largest-distance (in IQRs) from the arm medians of days to T1 and T2, both labs, both campaigns, censored at day 1095",
+    "window_days": [
+      0,
+      1095
+    ],
+    "details": "twin_track.json"
+  },
+  "day_map": {
+    "note": "simulated day shown at time t (seconds). Outside S3 and S4 there is no day counter.",
+    "S3": {
+      "t": [
+        45.0,
+        70.0
+      ],
+      "day": [
+        194.0,
+        223.0
+      ],
+      "law": "piecewise linear through keyframes [t, day]; the named days land when the narration says them",
+      "keyframes": [
+        [
+          45.0,
+          194.0
+        ],
+        [
+          50.95,
+          196.5
+        ],
+        [
+          56.77,
+          213.5
+        ],
+        [
+          60.87,
+          219.4
+        ],
+        [
+          70.0,
+          223.0
+        ]
+      ]
+    },
+    "S4": {
+      "t": [
+        70.0,
+        113.0
+      ],
+      "day": [
+        0.0,
+        1095.0
+      ],
+      "law": "exp: day = 1095 * (exp(3u) - 1) / (exp(3) - 1), u = (t - 70) / 43; about 4 days/s at the start, 80 days/s (2.7 months/s) at the end",
+      "hold": {
+        "t": [
+          113.0,
+          115.0
+        ],
+        "day": 1095.0
+      }
+    }
+  },
+  "shots": [
+    {
+      "id": "S1",
+      "start": 0.0,
+      "end": 10.0,
+      "frames": [
+        0,
+        300
+      ],
+      "picture": "Establishing: the camera glides in toward the two Shuttles (vertical tray storage), with the MiR250 + UR10e parked at a Shuttle access opening, picking a tray.",
+      "stations": [
+        "shuttle_A",
+        "shuttle_B",
+        "mir250_ur10e"
+      ],
+      "camera": "start high and wide over the room's open corner (whole lab in frame), dolly in and down over 10 s to a three-quarter view of both Shuttles' openings at about 1.6 m eye height; ease in/out; no cuts",
+      "robot": "arm_tracks.json frames 0-299: unit 0 docked at Shuttle 1 (dock (0, -1932), heading 0) with tray B at the opening; its arm goes from parked to over the sample carrier on tray B's front right, down, grips (5.0-5.5 s), lifts and carries it toward the doser",
+      "overlay": {
+        "title_card": {
+          "text": "A vertical lab for alloy discovery, and its digital twin",
+          "t": [
+            0.8,
+            7.5
+          ],
+          "fade_s": 0.6
+        },
+        "simulated_tag": true
+      },
+      "panel": "none",
+      "narration": [
+        {
+          "sub": "S1",
+          "anchor": 0.8,
+          "start": 0.8,
+          "end": 8.88,
+          "text": "A vertical lab for alloy discovery, shown here in simulation. Two Shuttles hold the trays, and a mobile robot carries them."
+        }
+      ],
+      "narration_ends_before_shot_end_s": 1.12
+    },
+    {
+      "id": "S2",
+      "start": 10.0,
+      "end": 45.0,
+      "frames": [
+        300,
+        1350
+      ],
+      "picture": "One composition through the lab, sped up, in six quick shots. The robot carries the tray between the Shuttles' openings and the stations.",
+      "subshots": [
+        {
+          "id": "S2a",
+          "start": 10.0,
+          "end": 16.0,
+          "step": "Dose",
+          "label": "1  Dose powder",
+          "stations": [
+            "doser"
+          ],
+          "camera": "medium close on the powder doser; robot sets the cup tray down at the start"
+        },
+        {
+          "id": "S2b",
+          "start": 16.0,
+          "end": 21.5,
+          "step": "Press / charge",
+          "label": "2  Press the charge",
+          "stations": [
+            "press",
+            "charge"
+          ],
+          "camera": "medium on the vacuum press; slow push-in"
+        },
+        {
+          "id": "S2c",
+          "start": 21.5,
+          "end": 27.5,
+          "step": "Atomize",
+          "label": "3  Atomize",
+          "stations": [
+            "atomizer"
+          ],
+          "camera": "low three-quarter on the ultrasonic atomizer; melt glow"
+        },
+        {
+          "id": "S2d",
+          "start": 27.5,
+          "end": 32.5,
+          "step": "Sieve",
+          "label": "4  Sieve",
+          "stations": [
+            "sieve"
+          ],
+          "camera": "close on the sieve stack; shake"
+        },
+        {
+          "id": "S2e",
+          "start": 32.5,
+          "end": 38.5,
+          "step": "Print (LPBF)",
+          "label": "5  Print (laser powder bed)",
+          "stations": [
+            "lpbf"
+          ],
+          "camera": "medium on the LPBF printer door; laser spot"
+        },
+        {
+          "id": "S2f",
+          "start": 38.5,
+          "end": 45.0,
+          "step": "EDM / prep, then tensile / SEM",
+          "label": "6  Cut, prepare, test",
+          "stations": [
+            "edm",
+            "prep",
+            "tensile",
+            "sem"
+          ],
+          "camera": "two beats: EDM and prep (38.5-41.5), then tensile frame pull and SEM (41.5-45.0)"
+        }
+      ],
+      "robot": "arm_tracks.json frames 300-1349. S2a: unit 0 sets the carrier down beside the doser on tray B and rises clear. S2b: it reaches down to the vacuum press's die and back up. S2c, S2d: no arm in frame (unit 0 waits at Shuttle 1, unit 1 on its charger). S2e: unit 0 at the LPBF printer's dock (6520, -2082) holding the carrier, camera check on the dock's target post, then a reach to the door. S2f: no arm at the wire EDM (no gripper-down pose reaches its face from the dock); 41.5-45 s unit 1 at Shuttle 2's dock (3630, -1932) over the tensile tester on tray L",
+      "panel": "step label only (lower-left lozenge, the six labels above), plus the Simulated tag",
+      "narration": [
+        {
+          "sub": "S2a",
+          "anchor": 10.4,
+          "start": 10.4,
+          "end": 15.07,
+          "text": "Follow one composition through the lab. First, the doser weighs out the powders."
+        },
+        {
+          "sub": "S2b",
+          "anchor": 16.3,
+          "start": 16.3,
+          "end": 17.69,
+          "text": "They are pressed into a charge."
+        },
+        {
+          "sub": "S2c",
+          "anchor": 21.8,
+          "start": 21.8,
+          "end": 25.27,
+          "text": "The atomizer melts the charge into fine metal powder."
+        },
+        {
+          "sub": "S2d",
+          "anchor": 27.8,
+          "start": 27.8,
+          "end": 30.08,
+          "text": "Sieving keeps the sizes the printer needs."
+        },
+        {
+          "sub": "S2e",
+          "anchor": 32.8,
+          "start": 32.8,
+          "end": 36.43,
+          "text": "A laser melts that powder, layer by layer, into test parts."
+        },
+        {
+          "sub": "S2f",
+          "anchor": 38.8,
+          "start": 38.8,
+          "end": 43.66,
+          "text": "The parts are cut free, prepared, pulled to failure, and imaged in the SEM."
+        }
+      ],
+      "narration_ends_before_shot_end_s": 1.34
+    },
+    {
+      "id": "S3",
+      "start": 45.0,
+      "end": 70.0,
+      "frames": [
+        1350,
+        2100
+      ],
+      "picture": "Split screen. Lab on the left 60 %: a few stations busy at once (atomizer, sieve, printer, tensile), the robot moving a tray.",
+      "camera": "fixed wide three-quarter view of the station row, framed for the left 1152 px; slow 3 % push-in",
+      "panel": "right 40 % (768 x 1080): day counter (days 194-223, replay seed 11, automated lab); the optimizer proposes the next aluminum compositions (designs 804994 and 804996, proposed day 196.5); their place in each station's queue; the measurements arrive (day 213.5: 0.732; day 219.4: 0.748, a new best past the three-quarter target T3 = 0.747); a model curve updates (prediction +/- uncertainty)",
+      "twin_window_days": [
+        194.0,
+        223.0
+      ],
+      "narration": [
+        {
+          "sub": "S3",
+          "anchor": 45.6,
+          "start": 45.6,
+          "end": 54.88,
+          "text": "Meanwhile, the digital twin chooses what to make next. On simulated day 196, two aluminum alloys it proposed join the queues."
+        },
+        {
+          "sub": "S3",
+          "anchor": 56.4,
+          "start": 56.4,
+          "end": 68.54,
+          "text": "Day 213: the first simulated result arrives. Day 219: the second scores 0.748, a new best, and a model fitted to the results updates."
+        }
+      ],
+      "narration_ends_before_shot_end_s": 1.46,
+      "robot": "arm_tracks.json frames 1350-2099: unit 0 picks the carrier from tray B at Shuttle 1 (grip at about 48.3 s), folds to a carry pose, drives along the dock line to Shuttle 2's dock (about 51.7-53.6 s), sets the carrier down on tray L (the tensile station, release at about 57.1 s), parks and backs home to Shuttle 1; unit 1 works at the LPBF printer (camera checks and reaches to its door)"
+    },
+    {
+      "id": "S4",
+      "start": 70.0,
+      "end": 115.0,
+      "frames": [
+        2100,
+        3450
+      ],
+      "picture": "Two to three years as a time-lapse: wide shot, day/night lighting cycling (one cycle per simulated day while slow, then a steady dusk wash once a day is under 3 frames), trays cycling in and out of the Shuttles, robot paths as fading trails. Station activity paced by twin_track.json busy-%.",
+      "camera": "wide high three-quarter of the whole lab, framed for the left 1152 px; very slow orbit (10 degrees over the shot)",
+      "panel": "right 40 %: replay seed 11 drawn continuously, with the 16-seed band (10th-90th percentile) behind it; best-so-far against time for aluminum and copper, automated (vertical) lab vs conventional lab, target lines T1-T3; counters: experiments done, equipment busy-%, spend; markers: facility ready, each lab's first target, years 1, 2, 3",
+      "twin_window_days": [
+        0.0,
+        1095.0
+      ],
+      "narration": [
+        {
+          "sub": "S4",
+          "anchor": 70.6,
+          "start": 70.6,
+          "end": 78.3,
+          "text": "Now the whole run: three simulated years, from day zero. The panel replays one typical seed, over a band of sixteen."
+        },
+        {
+          "sub": "S4",
+          "anchor": 82.0,
+          "start": 82.0,
+          "end": 91.26,
+          "text": "In this simulated run, the room is ready on day 84. On day 194 the robot cell starts, and the automated lab speeds up."
+        },
+        {
+          "sub": "S4",
+          "anchor": 93.0,
+          "start": 93.0,
+          "end": 100.38,
+          "text": "In all sixteen simulated seeds, it reaches the copper three-quarter target. The conventional lab gets there in five."
+        },
+        {
+          "sub": "S4",
+          "anchor": 105.0,
+          "start": 105.0,
+          "end": 107.42,
+          "text": "For aluminum, the two labs end up close."
+        }
+      ],
+      "narration_ends_before_shot_end_s": 7.58,
+      "robot": "shots_program.py: no arm motion; units hop between their Shuttle and stations (dock poses), arms parked, with fading path trails"
+    },
+    {
+      "id": "S5",
+      "start": 115.0,
+      "end": 135.0,
+      "frames": [
+        3450,
+        4050
+      ],
+      "picture": "Slow pull-out of the whole lab; end card over the last 6 s.",
+      "camera": "continuous pull-back and rise from the Shuttles to a high wide of the whole room over 14 s, then hold",
+      "panel": "headline-numbers card (115.0-130.5 s): three numbers from round 6c's arms rows, each with its arm and seed count; end card (130.5-135.0 s): repo link and 'All results simulated'",
+      "end_card": {
+        "t": [
+          130.5,
+          135.0
+        ],
+        "lines": [
+          "github.com/vertical-cloud-lab/byu-vcl",
+          "All results simulated"
+        ]
+      },
+      "narration": [
+        {
+          "sub": "S5",
+          "anchor": 115.6,
+          "start": 115.6,
+          "end": 130.28,
+          "text": "After three simulated years, the automated lab has tested about 1,580 alloys, the conventional lab about 200. It spent about 11.8 million dollars, with its build-out, against 1.5 million."
+        },
+        {
+          "sub": "S5",
+          "anchor": 130.6,
+          "start": 130.6,
+          "end": 132.47,
+          "text": "All results shown are simulated."
+        }
+      ],
+      "narration_ends_before_shot_end_s": 2.53,
+      "robot": "shots_program.py: unit 0 at Shuttle 1 and unit 1 at Shuttle 2, arms parked, trays B and L at the openings"
+    }
+  ],
+  "narration": {
+    "file": "narration.wav",
+    "srt": "narration.srt",
+    "voice": "Kokoro v1.0 af_heart, speed 0.96",
+    "sample_rate": 48000,
+    "loudness_lufs": -16.11,
+    "true_peak_dbtp": -1.48,
+    "words": 231,
+    "margin_s": 0.5,
+    "source": "narration.md (narrate.py)"
+  },
+  "render_fallback": {
+    "what": "the hosted PyVista animatic (animatic.py + shots_program.py), composited by compose.py into fallback_dec18.mp4",
+    "rates_fps": {
+      "S1": 30,
+      "S2": 30,
+      "S3": 30,
+      "S4": 15,
+      "S5": 30
+    },
+    "note": "lab frames held to fill 30 fps where rendered at a lower rate; panels drawn for every frame"
+  }
+}

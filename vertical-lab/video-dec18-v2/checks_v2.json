@@ -1,0 +1,329 @@
+{
+ "about": "Two checks of program_v2.py's cameras, run inside the scene server (animatic.py serve) with ProgramV2 loaded:",
+ "min_clear_mm": 60.0,
+ "pad_mm": 300.0,
+ "clearance": {
+  "L1": {
+   "frames": 64,
+   "min_clear_mm": 621.6,
+   "nearest": "util/pou pou_green",
+   "at_s": 81.8,
+   "fails": [],
+   "n_fail": 0
+  },
+  "L2": {
+   "frames": 46,
+   "min_clear_mm": 685.8,
+   "nearest": "util/pou sb_amber",
+   "at_s": 82.8,
+   "fails": [],
+   "n_fail": 0
+  },
+  "L3": {
+   "frames": 70,
+   "min_clear_mm": 1e+18,
+   "nearest": null,
+   "at_s": null,
+   "fails": [],
+   "n_fail": 0
+  },
+  "L4": {
+   "frames": 50,
+   "min_clear_mm": 834.7,
+   "nearest": "util/pou sb_amber",
+   "at_s": 98.4,
+   "fails": [],
+   "n_fail": 0
+  },
+  "L5": {
+   "frames": 100,
+   "min_clear_mm": 154.8,
+   "nearest": "v2_plate/beam",
+   "at_s": 99.9,
+   "fails": [],
+   "n_fail": 0
+  },
+  "L6": {
+   "frames": 360,
+   "min_clear_mm": 149.4,
+   "nearest": "v2_pull/grip_upper",
+   "at_s": 115.267,
+   "fails": [],
+   "n_fail": 0
+  },
+  "Y1": {
+   "frames": 80,
+   "min_clear_mm": 1e+18,
+   "nearest": null,
+   "at_s": null,
+   "fails": [],
+   "n_fail": 0
+  },
+  "Y2": {
+   "frames": 190,
+   "min_clear_mm": 1e+18,
+   "nearest": null,
+   "at_s": null,
+   "fails": [],
+   "n_fail": 0
+  },
+  "Y3": {
+   "frames": 80,
+   "min_clear_mm": 1e+18,
+   "nearest": null,
+   "at_s": null,
+   "fails": [],
+   "n_fail": 0
+  },
+  "C1": {
+   "frames": 110,
+   "min_clear_mm": 1e+18,
+   "nearest": null,
+   "at_s": null,
+   "fails": [],
+   "n_fail": 0
+  },
+  "C2": {
+   "frames": 40,
+   "min_clear_mm": 1e+18,
+   "nearest": null,
+   "at_s": null,
+   "fails": [],
+   "n_fail": 0
+  }
+ },
+ "visibility": {
+  "L1": {
+   "stations": [
+    "eq_B1",
+    "dec18_carrier"
+   ],
+   "samples": [
+    {
+     "t": 75.6,
+     "visible_fraction": 0.797,
+     "screen_share": 0.1563
+    },
+    {
+     "t": 76.1,
+     "visible_fraction": 0.797,
+     "screen_share": 0.1574
+    },
+    {
+     "t": 76.6,
+     "visible_fraction": 0.801,
+     "screen_share": 0.1605
+    },
+    {
+     "t": 77.1,
+     "visible_fraction": 0.814,
+     "screen_share": 0.1676
+    },
+    {
+     "t": 77.6,
+     "visible_fraction": 0.807,
+     "screen_share": 0.1734
+    },
+    {
+     "t": 78.1,
+     "visible_fraction": 0.781,
+     "screen_share": 0.1804
+    },
+    {
+     "t": 78.6,
+     "visible_fraction": 0.737,
+     "screen_share": 0.1885
+    },
+    {
+     "t": 79.1,
+     "visible_fraction": 0.626,
+     "screen_share": 0.1964
+    },
+    {
+     "t": 79.6,
+     "visible_fraction": 0.825,
+     "screen_share": 0.2023
+    },
+    {
+     "t": 80.1,
+     "visible_fraction": 0.861,
+     "screen_share": 0.2057
+    },
+    {
+     "t": 80.6,
+     "visible_fraction": 0.887,
+     "screen_share": 0.2033
+    },
+    {
+     "t": 81.1,
+     "visible_fraction": 0.91,
+     "screen_share": 0.2
+    },
+    {
+     "t": 81.6,
+     "visible_fraction": 0.915,
+     "screen_share": 0.199
+    }
+   ],
+   "min_visible": 0.626,
+   "median_visible": 0.807
+  },
+  "L2": {
+   "stations": [
+    "vpress",
+    "vp_shuttle",
+    "vp_ram"
+   ],
+   "samples": [
+    {
+     "t": 82.0,
+     "visible_fraction": 0.948,
+     "screen_share": 0.3964
+    },
+    {
+     "t": 82.5,
+     "visible_fraction": 0.953,
+     "screen_share": 0.402
+    },
+    {
+     "t": 83.0,
+     "visible_fraction": 0.963,
+     "screen_share": 0.4065
+    },
+    {
+     "t": 83.5,
+     "visible_fraction": 0.965,
+     "screen_share": 0.4091
+    },
+    {
+     "t": 84.0,
+     "visible_fraction": 0.96,
+     "screen_share": 0.4104
+    },
+    {
+     "t": 84.5,
+     "visible_fraction": 0.944,
+     "screen_share": 0.4101
+    },
+    {
+     "t": 85.0,
+     "visible_fraction": 0.918,
+     "screen_share": 0.411
+    },
+    {
+     "t": 85.5,
+     "visible_fraction": 0.907,
+     "screen_share": 0.4135
+    },
+    {
+     "t": 86.0,
+     "visible_fraction": 0.907,
+     "screen_share": 0.4179
+    }
+   ],
+   "min_visible": 0.907,
+   "median_visible": 0.948
+  },
+  "L4": {
+   "stations": [
+    "wh_sieve:stack"
+   ],
+   "samples": [
+    {
+     "t": 93.6,
+     "visible_fraction": 0.959,
+     "screen_share": 0.0252
+    },
+    {
+     "t": 94.1,
+     "visible_fraction": 0.96,
+     "screen_share": 0.0255
+    },
+    {
+     "t": 94.6,
+     "visible_fraction": 0.963,
+     "screen_share": 0.0268
+    },
+    {
+     "t": 95.1,
+     "visible_fraction": 0.963,
+     "screen_share": 0.0298
+    },
+    {
+     "t": 95.6,
+     "visible_fraction": 0.963,
+     "screen_share": 0.0349
+    },
+    {
+     "t": 96.1,
+     "visible_fraction": 0.962,
+     "screen_share": 0.0424
+    },
+    {
+     "t": 96.6,
+     "visible_fraction": 0.962,
+     "screen_share": 0.0522
+    },
+    {
+     "t": 97.1,
+     "visible_fraction": 0.962,
+     "screen_share": 0.063
+    },
+    {
+     "t": 97.6,
+     "visible_fraction": 0.961,
+     "screen_share": 0.0717
+    },
+    {
+     "t": 98.1,
+     "visible_fraction": 0.961,
+     "screen_share": 0.076
+    }
+   ],
+   "min_visible": 0.959,
+   "median_visible": 0.962
+  }
+ },
+ "seconds": 84.9,
+ "rechecked": "L2 (the press's guard now moves), Y2 and Y3 (their clock) after the fixes of 18 Dec 00:50 UTC; L6 at 30 fps (every frame) after its retiming of 18 Dec 01:17 UTC (the tensile beat 111.8-115.3 s, the SEM image from 115.3 s)",
+ "arm_audit": {
+  "how": "the repo's collide.Auditor (round 11 rules, FCL on the drawn meshes) on every frame of the shots with arms, driven through ProgramV2.at(t) with v1's carrier events on the V1_CLOCK; report() only, so v1's out/collisions/video_dec18.json is untouched",
+  "L1_L4_first_pass": {
+   "frames": [
+    2265,
+    2954
+   ],
+   "frames_checked": 480,
+   "arm_frames_with_collisions": 5,
+   "arm_note": "77.70-77.83 s: v1's held carrier on tray B, 0.3 mm deep; flagged only because this audit starts with the carrier already held, so the grasp's source (tray B) is unknown to it",
+   "mover_frames_with_collisions": 133,
+   "mover_pairs_frames": {
+    "v2_doser_stream / dec18_carrier": 128,
+    "vp_shuttle / vp_guard": 65,
+    "wh_sieve:frac_s140 / wh_sieve:frac_s100": 28,
+    "wh_sieve:frac_s230 / wh_sieve:frac_s140": 22,
+    "wh_sieve:frac_pan / wh_sieve:frac_s230": 17,
+    "wh_sieve:frac_s230 / wh_sieve:frac_s100": 16,
+    "wh_sieve:frac_s325 / wh_sieve:frac_s140": 12,
+    "vp_pin / vp_guard": 11,
+    "wh_sieve:frac_s325 / wh_sieve:frac_s230": 10,
+    "wh_sieve:frac_s325 / wh_sieve:frac_s100": 10,
+    "wh_sieve:frac_pan / wh_sieve:frac_s100": 7,
+    "wh_sieve:frac_s100 / wh_sieve:frac_s60": 7,
+    "vp_pin / v2_press_charge": 6,
+    "wh_sieve:frac_s140 / wh_sieve:frac_s60": 3,
+    "wh_sieve:frac_s325 / wh_sieve:frac_s60": 2,
+    "wh_sieve:frac_pan / wh_sieve:frac_s140": 2,
+    "wh_sieve:frac_s60 / wh_sieve:frac_s140": 1,
+    "wh_sieve:frac_s60 / wh_sieve:frac_s325": 1,
+    "wh_sieve:frac_s60 / wh_sieve:frac_s100": 1
+   },
+   "mover_note": "intended: the stand-in powder stream entering its cups, and the sieve's powder fractions falling through each other. The press's shuttle through its guard (vp_shuttle / vp_guard, up to 50 mm) was a bug: the guard stayed down while the shuttle moved. Fixed: the press now runs in its own order (alloy_charge.py), and the charge rides the pin at this frame's pose"
+  },
+  "L2_after_fix": {
+   "frames_checked": 138,
+   "arm_frames_with_collisions": 0,
+   "mover_frames_with_collisions": 0
+  }
+ }
+}
