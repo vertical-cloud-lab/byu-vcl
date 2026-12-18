@@ -139,7 +139,8 @@ SHOTS = [
       "a falling stream into a plume. Then one comparison at a time under each, each while the narration names its "
       "idea: the plate's ~40 kHz during 'drips onto a vibrating plate', the batch during 'Gas atomization needs a "
       "large melt', then the cost per run during 'for every composition'.",
-      "2D: the footage plays at 0.6x with a slow push-in; the schematics animate continuously",
+      "2D: the footage plays at 0.49x (its 7.5 s span the shot, no loop) with a slow push-in; the schematics animate "
+      "continuously",
       on_screen=[T(31.8, 46.2, "Ultrasonic", "header"), T(31.8, 46.2, "Gas", "header"),
                  T(37.0, 39.95, "~40 kHz", "label"),
                  T(40.0, 43.6, "100-1,000 g per run", "number"), T(40.8, 43.6, "≥ 50 kg per run", "number"),
@@ -240,7 +241,7 @@ SHOTS = [
       "not the replay seed: seed 11 is the slowest of the 16 automated runs to the hardest copper target (857 days, "
       "against the median of 349 that C1 shows).",
       "high wide, continuing the orbit, 10 degrees more, with a slight push-in",
-      on_screen=[T(128.8, 134.9, "Day {day}", "counter"), T(129.3, 132.1, "Scheil, $10 / 135 million runs / in 3 years", "callout"),
+      on_screen=[T(128.8, 134.9, "Day {day}", "counter"), T(129.3, 132.1, "Scheil, in-house HPC / 135 million runs / in 3 years", "callout"),
                  T(132.2, 135.0, "Gas atomization, $8k / 12 runs / in 3 years", "callout"),
                  T(135.0, 141.5, "Best aluminum alloy found", "chart_title"),
                  T(141.5, 147.3, "Best copper alloy found", "chart_title")],

@@ -46,7 +46,7 @@ The scene server takes absolute paths, because its working directory is `vertica
 
 | On screen | Value | Field |
 |---|---|---|
-| Evaluations per node (Y2) | Scheil 135 million runs, gas atomization 12 runs | `twin_v2.json` `node_counts`, seed 11, automated lab |
+| Evaluations per node (Y2) | Scheil 135 million runs (labeled "in-house HPC": the twin's background stream on the lab's 256 cores, 122,880 a day at 0.05 core-h each, not $10 booked calls), gas atomization 12 runs | `twin_v2.json` `node_counts`, seed 11, automated lab |
 | Best aluminum alloy found (Y2, 135–141.5 s) | the median of 16 runs, over the middle 8 of 16 (25th–75th percentile); the medians cross the hardest target on days 242 and 253 | `twin_track.json` `band.*.best_so_far.aluminum` |
 | Best copper alloy found (Y2, 141.5–147.5 s) | the same; the automated median crosses the hardest target on day 367 (C1's 349 is the median of the runs' own days), the conventional one never does | `twin_track.json` `band.*.best_so_far.copper` |
 | Days to the first aluminum target, conventional lab (Y3) | network BO (pKGFN) median 204 days [IQR 170–341]; standard GP 264 [129–458]; heuristic 82 | `twin_v2.json` `policy_compare` |
@@ -66,7 +66,7 @@ In the Y3 chart, the heuristic beats both BO arms. The chart shows it as a dashe
 | Gas atomization | $8k | twin, outside, $8,000 |
 | Powder QC | $25 | twin, per lot |
 | LPBF, here | $150 | twin, per build |
-| LPBF, outside | $1.3k | twin, about $1,273 paid |
+| LPBF, offsite | $1.3k | twin, about $1,273 paid |
 | DED | $1.2k | twin, about $1,204 a session (outside) |
 | Binder jet | $4k | talk estimate (not in the twin) |
 | Single tracks | $410 | twin, pre-placed tracks |
@@ -79,7 +79,7 @@ In the Y3 chart, the heuristic beats both BO arms. The chart shows it as a dashe
 | Hardness | $0 | twin: no fee |
 | Tensile | $300 | twin, about $301 |
 
-**The opening.** NASA's printed RS-25 pogo Z-baffle is the "127 welds → 4" part; the NASA images are credited on screen and in `assets/credits.json`. The import reliance comes from USGS Mineral Commodity Summaries 2026, covering elements 80 % or more imported into the US in 2025. The composition count assumes 15 additions to aluminum, at most 5 wt % in all, in 0.1 wt % steps, which gives about 10^14 compositions. With 20+ print settings it is about 10^38. The ultrasonic and gas atomization figures (100–1,000 g against at least 50 kg per run; $300–1,500 against $8,000–25,000) are the talks' figures.
+**The opening.** NASA's printed RS-25 pogo Z-baffle is the "127 welds → 4" part; the NASA images are credited on screen and in `assets/credits.json`. The import reliance comes from USGS Mineral Commodity Summaries 2026, covering elements 80 % or more imported into the US in 2025. The composition count assumes 15 additions to aluminum, at most 5 wt % in all, in 0.1 wt % steps, which gives about 10^14 compositions. With 20+ print settings it is about 10^38. The ultrasonic and gas atomization figures (100–1,000 g against at least 50 kg per run; $300–1,500 against $8,000–25,000) are the talks' figures. The network prices ultrasonic atomization at the twin's $240 for an in-house aluminum lot, below the talks' $300–1,500 a run; the two come from different sources and were left as they are.
 
 ## What is real, simulated, or a stand-in
 
@@ -136,10 +136,17 @@ The close-up sets (L3, L5, L6) show only their subject, so they have no visible-
 * **H1.** "~40 kHz" shows during "a vibrating plate", the batch sizes during "Gas atomization needs a large melt", and the prices during "for every composition". Before, each came one sentence early.
 * **L5.** The part labels start during "and each shape feeds its own measurement" (102.0 s), 1.28 s each. Before, they started at 103.5 s, after the sentence ended, and ran in silence.
 
-**Every frame of the cut.** Each lab frame is checked against its render outside the overlays. A fade added in r2 once blanked every lab frame composed after it; r3 and r4 carry that bug, and the release notes mark them. The whole cut is also scanned for near-uniform frames and for frame-to-frame jumps. Every jump is at a planned cut or fade. From 135.0 s to the end card, the charts and cards share one right-hand panel (`right_panel` in `graphics_v2.py`), so the panel never thins to the bright lab between them. No corner tag shows on an empty or dark frame: H2's comes in with its first box (46.8 s) and Y1's with its picture (120.5-121.1 s). Y1 and Y2 share one day counter, since the picture and the day run on through 128.5 s; before, it blinked off for 0.6 s there. W2 now dips to dark as W3 comes up (21.7-22.0 s; it had cut straight from the table to black), and W3's dots crossfade into the haze (29.15-29.55 s). Before, the dots stopped at about 30,000 while the haze came in at 5 %, so one frame at 29.57 s dropped to near-black.
+**Every frame of the cut.** Each lab frame is checked against its render outside the overlays. A fade added in r2 once blanked every lab frame composed after it; r3 and r4 carry that bug, and the release notes mark them. The whole cut is also scanned for near-uniform frames and for frame-to-frame jumps. Every jump is at a planned cut or fade. From 135.0 s to the end card, the charts and cards share one right-hand panel (`right_panel` in `graphics_v2.py`), so the panel never thins to the bright lab between them. No corner tag shows on an empty or dark frame: H2's comes in with its first box (46.8 s) and Y1's with its picture (120.5-121.1 s). Y1 and Y2 share one day counter, since the picture and the day run on through 128.5 s; before, it blinked off for 0.6 s there. W2 now dips to dark as W3 comes up (21.7-22.0 s; it had cut straight from the table to black), and W3's dots crossfade into the haze (29.15-29.55 s). Before, the dots stopped at about 30,000 while the haze came in at 5 %, so one frame at 29.57 s dropped to near-black. From a first-viewer review of r14 (r15): the gradient band behind the opening title and the SEM caption is drawn in one pass (as 24 strips overlapping by a pixel it striped the photo every 14 px); the Meltio cell's panels sit 8 mm above its frame (`program_v2.py`; they z-fought from the high wide, so a black rim flickered on the nearest box over 127-155 s); the right-hand panel comes up at 134.0 s, before the camera's reframe shows the empty space beyond the room; H1's footage plays at 0.49x so it never loops (it jumped back at 43.9 s); "~40 kHz" sits under the horn, clear of the divider; "LPBF, offsite" (was "LPBF, outside", which ran into its price); and the subtitle track is no longer flagged default, so players that show a default track don't cover the numbers.
 
 **Time-lapse.** Y2's clock runs one simulated day per second for days 100–103, so each night reads as a night, then speeds up exponentially to day 1095 at 155.5 s. Day and night is at full strength while a day lasts at least a second, fades out once a day lasts half a second or less, and from about 135 s becomes a steady dusk wash, so the lighting never flickers faster than 2 Hz. (v1's rule ran day and night down to 3 frames a day, which would have flickered at about 4 Hz here.) The day counter stops when the count panel appears, and the panel's callouts say "in 3 years", because they are three-year totals.
 
 ## Not done
 
 * The sample archive filling during the time-lapse (Y2). In this lab, the archive is the storage stations (`J0_storage`, `S0_storage`: aluminum and copper racks, bins, drawers) on trays inside the Shuttles. The high wide can't see inside the towers, so showing it would take a cutaway or a second camera.
+* Left as they are from the first-viewer review of r14:
+  * The best-alloy charts (Y2) have no y-axis label. The value is the twin's 0–1 utility of the best new alloy; the hardest targets are 0.75 (aluminum) and 0.71 (copper).
+  * Ultrasonic atomization is $300–1,500 a run in H1 (the talks' figure) but $240 in the network (the twin's in-house aluminum lot).
+  * The real SEM image (L6) is the lab's Al 4047 powder, while the narration speaks of "the structure behind each result".
+  * The opening title crosses the engineer's face in NASA's photo. The network keeps its process names (CALPHAD, Scheil, LPBF, DED, E8) with no glossary.
+  * In L2 the press's ram travel is small at that distance, so most of the motion reads as the puck appearing.
+  * There is no music, so the narration's two pauses (about 17.8–22.5 s and 103.5–108.8 s) are silent.

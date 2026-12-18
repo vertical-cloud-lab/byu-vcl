@@ -238,6 +238,10 @@ class ProgramV2:
         self.anim = anim
         self.sc = sc = anim.sc
         self.p1 = P1.Program(anim)             # v1: trays, units, arms, carrier, the time-lapse, the lights
+        # the Meltio cell's panels and frame share their top at z 3000 mm; from the high wide (27.5 m) they z-fought, and
+        # a black rim flickered on the box nearest the camera in Y1-Y3 (127-155 s). 8 mm up settles it (sub-pixel there)
+        if "wh_meltio_cell:body/r8s_panel1" in sc.actors:
+            sc.actors["wh_meltio_cell:body/r8s_panel1"].SetPosition(0.0, 0.0, 8.0)
         self.vp = getattr(anim, "vp", None)
         self.vp_st0 = dict(self.vp.st) if self.vp is not None else None
         self.sieve = anim.F.rigs.get("sieve_cell") if hasattr(anim, "F") else None

@@ -97,6 +97,9 @@ def main():
            "-map", "0:v", "-map", "1:a", "-map", "2:s",
            "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
            "-c:a", "aac", "-b:a", "192k", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
+           "-metadata:s:a:0", "language=eng",
+           # subtitles off until chosen: players that show a default track (VLC, QuickTime) would cover the numbers
+           "-disposition:s:0", "0",
            "-t", f"{TOTAL:.3f}", "-movflags", "+faststart", a.out]
     subprocess.run(cmd, check=True)
     print("wrote", a.out, flush=True)

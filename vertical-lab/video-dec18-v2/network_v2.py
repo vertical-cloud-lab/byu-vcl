@@ -56,7 +56,7 @@ NODES = [
     ("gas", 2, "Gas", 8000, "$8k"),
     ("powder_qc", 3, "Powder QC", 25, "$25"),
     ("lpbf_here", 4, "LPBF, here", 150, "$150"),
-    ("lpbf_out", 4, "LPBF, outside", 1300, "$1.3k"),
+    ("lpbf_out", 4, "LPBF, offsite", 1300, "$1.3k"),
     ("ded", 4, "DED", 1200, "$1.2k"),
     ("binder_jet", 4, "Binder jet", 4000, "$4k"),
     ("single_tracks", 5, "Single tracks", 410, "$410"),

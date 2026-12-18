@@ -79,12 +79,15 @@ def ken_burns(c: Canvas, im: Image.Image, zoom: float, cx: float, cy: float, a: 
 
 
 def band(c: Canvas, y0, y1, a=0.75, up=False):
-    """A dark gradient band for text over a photo (transparent at the top edge unless `up`)."""
-    n = 24
-    for i in range(n):
-        u = i / (n - 1)
-        f = (1 - u) if up else u
-        c.rect(0, y0 + (y1 - y0) * i / n, W, y0 + (y1 - y0) * (i + 1) / n + 1, fill=(*BG, 255), a=a * f)
+    """A dark gradient band for text over a photo (transparent at the top edge unless `up`), in one pass: drawn as 24
+    strips overlapping by a pixel, it darkened where they met, a line every 14 px across the photo (r1-r14)."""
+    h = max(1, int(round(y1 - y0)))
+    u = np.linspace(0.0, 1.0, h)
+    f = (1 - u) if up else u
+    al = np.clip(255.0 * a * f, 0, 255).astype(np.uint8)
+    img = Image.new("RGBA", (W, h), (*BG, 0))
+    img.putalpha(Image.fromarray(np.repeat(al[:, None], W, axis=1)))
+    c.paste(img, 0, y0)
 
 
 def text_box(c: Canvas, x, y, s, px, color=INK, weight="Semibold", anchor="la", a=1.0, pad=16, bg_a=0.82):
@@ -311,9 +314,10 @@ def h1(t):
     c.line([(mid, 60), (mid, 1020)], LINE, width=2, a=a)
     c.text(mid / 2, 96, "Ultrasonic", 72, INK, "Bold", anchor="ms", a=fade(t, 31.8, 46.2))
     c.text(mid + mid / 2, 96, "Gas", 72, INK, "Bold", anchor="ms", a=fade(t, 31.8, 46.2))
-    # left: the lab's footage at 0.6x, looped, with a slow push-in; beside it the drawn principle
+    # left: the lab's footage at 0.49x, so its 7.5 s span the shot without a loop (at 0.6x it jumped back at 43.9 s),
+    # with a slow push-in; beside it the drawn principle
     fr = pour_frames()
-    ft = ((t - 31.5) * 0.6) % (len(fr) / 30.0 - 0.05)
+    ft = min((t - 31.5) * 0.49, len(fr) / 30.0 - 0.05)
     im = Image.open(fr[min(len(fr) - 1, int(ft * 30))]).convert("RGB")
     bx = (70, 150, 70 + 352, 150 + 624)
     c.rect(bx[0] - 4, bx[1] - 4, bx[2] + 4, bx[3] + 4, fill=(60, 66, 76), r=10, a=a)
@@ -344,7 +348,7 @@ def h1(t):
     # each number while the narration names its idea: the plate's frequency during "drips onto a vibrating plate and
     # leaves as fine droplets" (37.1-40.6 s), the melt sizes during "Gas atomization needs a large melt" (40.9-43.5 s),
     # the prices during "for every composition" (43.7-44.8 s)
-    c.text(X + 140, ply + 100, "~40 kHz", 56, INK, "Semibold", anchor="ls", a=fade(t, 37.0, 39.95))
+    c.text(X, ply + 215, "~40 kHz", 56, INK, "Semibold", anchor="ms", a=fade(t, 37.0, 39.95))   # under the horn
     # right: a gas atomizer: the melt stream falls through a ring of gas jets and breaks into a plume
     X2, top2 = 1440.0, 170.0
     c.rect(X2 - 90, top2, X2 + 90, top2 + 120, fill=(70, 74, 82), outline=(160, 166, 176), width=3, r=8, a=a)
@@ -488,7 +492,9 @@ def count_panel(c: Canvas, t):
     x0, y0 = W - 24 - 744, 116
     c.paste(counts_img(), x0, y0, a=a)
     cn = _counts()
-    calls = ((129.3, 132.1, "Scheil, $10", f"{cn.get('scheil', 0) / 1e6:,.0f} million runs"),
+    # Scheil's count is the twin's background stream on the lab's own 256 cores (122,880 a day at 0.05 core-h each), not
+    # $10 booked calls: "Scheil, $10" beside 135 million read as $1.35 billion
+    calls = ((129.3, 132.1, "Scheil, in-house HPC", f"{cn.get('scheil', 0) / 1e6:,.0f} million runs"),
              (132.2, 135.0, "Gas atomization, $8k", f"{cn.get('gas', 0):,.0f} runs"))
     for t0, t1, head, val in calls:
         aa = fade(t, t0, t1, 0.25) * a
@@ -510,10 +516,10 @@ def panel(c: Canvas, a):
 
 
 def right_panel(c: Canvas, t):
-    """The right-hand panel under every chart and card from 135.0 s to the end card: one panel, so that the charts
+    """The right-hand panel under every chart and card from 134.0 s to the end card: one panel, so that the charts
     and cards hand it on without it thinning to the bright lab between them (with a panel each, it did for about
     0.5 s at 147.5 s and at 166.4 s). The end card's dim comes up as it goes (166.3-167.0 s)."""
-    pa = fade(t, 135.0, 166.9, 0.4)
+    pa = fade(t, 134.0, 166.9, 0.4)       # up under the count panel, before the camera's reframe shows the void east
     if pa > 0:
         panel(c, pa)
 
@@ -717,7 +723,7 @@ def overlay(t: float) -> Image.Image:
     if s in ("Y1", "Y2"):
         day_counter(c, t, a=fade(t, 120.8, 134.9, 0.3))   # one counter: the picture and the day run on through 128.5 s
     if s in ("Y2", "Y3", "C1", "C2"):
-        right_panel(c, t)           # one panel, 135.0-166.9 s, under the charts and cards that follow
+        right_panel(c, t)           # one panel, 134.0-166.9 s, under the charts and cards that follow
     if s == "Y2":
         count_panel(c, t)
         best_chart(c, t)

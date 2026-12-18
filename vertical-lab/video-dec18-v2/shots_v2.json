@@ -313,7 +313,7 @@
    "kind": "graphic+footage",
    "tag": "Real (left, lab footage), none (diagrams)",
    "picture": "Ultrasonic versus gas, side by side. Left: the lab's own ultrasonic atomizer, the melt jet landing on the vibrating plate and spraying (real footage, 7.5 s, slowed to fill), beside a drawn schematic of a crucible dripping onto a plate vibrating at about 40 kHz. Right: a gas atomization tower schematic, a gas jet breaking a falling stream into a plume. Then one comparison at a time under each, each while the narration names its idea: the plate's ~40 kHz during 'drips onto a vibrating plate', the batch during 'Gas atomization needs a large melt', then the cost per run during 'for every composition'.",
-   "camera": "2D: the footage plays at 0.6x with a slow push-in; the schematics animate continuously",
+   "camera": "2D: the footage plays at 0.49x (its 7.5 s span the shot, no loop) with a slow push-in; the schematics animate continuously",
    "on_screen": [
     {
      "t": [
@@ -803,7 +803,7 @@
       129.3,
       132.1
      ],
-     "text": "Scheil, $10 / 135 million runs / in 3 years",
+     "text": "Scheil, in-house HPC / 135 million runs / in 3 years",
      "role": "callout"
     },
     {
