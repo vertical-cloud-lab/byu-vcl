@@ -50,6 +50,22 @@ SHEET_T = [5.0, 32.0, 44.0, 70.0, 92.5, 104.0, 114.5, 140.0, 162.0]
 STILL_T = [41.0, 47.0, 90.5, 94.5, 110.5, 114.0, 104.0, 140.0]
 
 
+def overlay_inputs():
+    """sha256 of what graphics_v3.compose draws from, besides H1a's footage spec (which has a stamp of its own): the
+    code and data at the top of video-dec18-v3 and video-dec18-v2 (the overlays, the time map, numbers_v3.json, the
+    cues narrate_v3.py measured into shots_v3.json, the cameras the labels follow) and v1's twin track. Left out: the
+    checks, the footage specs and the variants' narration notes, which draw nothing."""
+    import hashlib
+    files = [f for d in (V3, V3.parent / "video-dec18-v2") for f in sorted(d.iterdir())
+             if f.suffix in (".py", ".json") and f.name not in ("checks_v3.json", "checks_v2.json")
+             and not (f.suffix == ".json" and f.name.startswith(("footage_v3", "narration_v3")))]
+    files.append(V3.parent / "video-dec18" / "twin_track.json")
+    h = hashlib.sha256()
+    for f in files:
+        h.update(f.name.encode() + b"\0" + f.read_bytes())
+    return h.hexdigest()
+
+
 def lab_src(n, v2_lab, v3_lab):
     """(kind, path) of the lab frame behind v3's frame n: kind is "graphic" (no lab frame), "v2" or "v3"."""
     import graphics_v3 as G3
@@ -126,6 +142,17 @@ def main():
     if not a.no_grade:
         import grade_v2
         grade_v2.main(str(v2w))         # grades v2/lab in place, once (v2/graded.json); v2/frames stays empty
+    # the overlays: frames made before any change to what they draw from (new numbers, a moved label) are made again;
+    # no lab frame dates them
+    sig, stamp_o = overlay_inputs(), frames / "overlay_inputs.txt"
+    if not stamp_o.exists() or stamp_o.read_text() != sig:
+        old = sorted(frames.glob("f_*.jpg"))
+        for f in old:
+            f.unlink()
+        if old:
+            print(f"overlays: their inputs changed (or were not recorded) since {len(old)} frames were made; "
+                  "all made again", flush=True)
+        stamp_o.write_text(sig)
     # H1a is drawn from the footage spec (footage_v3.json, or the one V3_FOOTAGE names), and no lab frame dates it:
     # if these frames were made with another spec (the other version of H1a, in the same --work), draw H1a again
     import footage_v3 as FV

@@ -241,7 +241,12 @@ and the mix measures −16.1 LUFS, as that cut does. That run also fixed two thi
 before, frames made earlier were kept whatever they were made from, so H1a would have kept the first version's
 picture under the second's sound, and frames from an earlier fallback cut would have stayed. H1a's frames now carry
 the footage spec they were drawn with (`frames/footage_spec.json`), each fallback cut gets its own folder, and the
-report says where every frame came from, including the ones kept from before.
+report says where every frame came from, including the ones kept from before. The same held for the overlays, which no
+lab frame dates: after the numbers ping changes `numbers_v3.json`, a second run would have kept the old cards. The
+frames now carry a hash of everything the overlays draw from (`frames/overlay_inputs.txt`: the code and data at the
+top of this folder and v2's, and v1's twin track), and all are made again when it changes. Tested by changing one of
+C1's values: all 5,238 frames were made again, and the two cuts differ only where that card is on screen
+(164.5–166 s).
 
 To render (from `vertical-lab/video-dec18/unreal`, as v2's README steps 3 to 6):
 
