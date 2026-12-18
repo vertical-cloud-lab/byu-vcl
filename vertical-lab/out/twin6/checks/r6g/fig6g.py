@@ -101,7 +101,8 @@ def main(argv):
                          fontsize=8, color=INK)
                 axm.text(t3["direct_usd"] / 1e3 * 1.04, y + 0.17, f"${t3['direct_usd'] / 1e3:,.0f}k", va="center",
                          fontsize=8, color=INK2)
-            ylabels.append((y, f"{PLANNER.get(r[3], r[3])}, {LAB[r[1]][1]}\n{r[7]}  (n={rec['n']})"))
+            pl = "funnel" if (r[3] == "fast" and k == "onr_cu") else PLANNER.get(r[3], r[3])   # copper's `fast`
+            ylabels.append((y, f"{pl}, {LAB[r[1]][1]}\n{r[7]}  (n={rec['n']})"))
         for ax in (axd, axm):
             ax.set_yticks([y for y, _ in ylabels])
             ax.set_yticklabels([s for _, s in ylabels] if ax is axd else [], fontsize=8, color=INK)
