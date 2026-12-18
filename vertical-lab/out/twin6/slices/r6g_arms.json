@@ -3,8 +3,8 @@
  "what": "round 6's compute plan 'r6g_arms': the runs of g_arms packed into 12 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 5.2`, a wave at a time, a run still going at 5.2 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
  "made_by": "python -m twin.bench6 plan g_arms --name r6g_arms --jobs 12 --where light",
  "where": "light",
- "twin_tree": "a29fb72204e98fe0a1d5c722a87867af79a6ae0c",
- "commit": "8cb6ca4ae31c21d3f4a669da9d65d92c881a591c",
+ "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7",
+ "commit": "21777eb2ec5e7042e3c10d320062a6cbbef4d5cd",
  "twin_dirty": false,
  "hours": 5.2,
  "workers": 4,
@@ -15,7 +15,7 @@
   "7763": 2.1
  },
  "n_runs": 64,
- "cpu_hours": 91.3,
+ "cpu_hours": 91.4,
  "expected": {
   "9V45": {
    "waves": 1,
@@ -109,7 +109,7 @@
    "9V45": {
     "waves": 1,
     "wall_h": 3.09,
-    "runner_h": 29.9
+    "runner_h": 30.0
    },
    "7763": {
     "waves": 2,
@@ -120,13 +120,13 @@
   "11": {
    "9V45": {
     "waves": 1,
-    "wall_h": 2.6,
+    "wall_h": 2.61,
     "runner_h": 27.8
    },
    "7763": {
     "waves": 1,
-    "wall_h": 5.19,
-    "runner_h": 55.3
+    "wall_h": 5.2,
+    "runner_h": 55.4
    }
   },
   "12": {
@@ -241,7 +241,7 @@
  "jobs": [
   {
    "job": 1,
-   "est_cpu_h": 7.3,
+   "est_cpu_h": 7.31,
    "n_runs": 6,
    "waves": {
     "9V45": 1,
@@ -258,7 +258,7 @@
   },
   {
    "job": 2,
-   "est_cpu_h": 7.3,
+   "est_cpu_h": 7.31,
    "n_runs": 6,
    "waves": {
     "9V45": 1,
@@ -275,7 +275,7 @@
   },
   {
    "job": 3,
-   "est_cpu_h": 7.3,
+   "est_cpu_h": 7.31,
    "n_runs": 6,
    "waves": {
     "9V45": 1,
@@ -292,7 +292,7 @@
   },
   {
    "job": 4,
-   "est_cpu_h": 7.3,
+   "est_cpu_h": 7.31,
    "n_runs": 6,
    "waves": {
     "9V45": 1,
@@ -440,242 +440,242 @@
   "r6g_conventional_external_pkgfn3_generous_s0": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s1": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s10": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s11": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s12": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s13": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s14": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s15": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s2": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s3": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s4": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s5": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s6": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s7": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s8": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_pkgfn3_generous_s9": {
    "experiment": "g_arms",
    "est_cpu_s": 7486,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s0": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s1": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s10": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s11": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s12": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s13": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s14": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s15": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s2": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s3": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s4": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s5": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s6": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s7": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s8": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_bofn3_generous_s9": {
    "experiment": "g_arms",
    "est_cpu_s": 7422,
-   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 1 two-year keepsim pilots times 1826/730 days, the larger, times 1.25 for the larger nodes keepsim gives the networks (seconds_high: the largest, times 1.5)"
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 2 two-year pilots with keepsim, before atomstd, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
   },
   "r6g_conventional_external_expert_generous_s0": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s1": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s10": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s11": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s12": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s13": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s14": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s15": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s2": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s3": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s4": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s5": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s6": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s7": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s8": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_conventional_external_expert_generous_s9": {
    "experiment": "g_arms",
-   "est_cpu_s": 2833,
-   "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
+   "est_cpu_s": 2842,
+   "how": "its two-year pilots on this runner (3 seeds; median and largest CPU seconds), times 1826/730 days"
   },
   "r6g_vertical_parallel_expert_generous_s0": {
    "experiment": "g_arms",
@@ -758,5 +758,5 @@
    "how": "its two-year pilots on this runner (2 seeds; median and largest CPU seconds), times 1826/730 days"
   }
  },
- "note": "Round 6g's 2 x 2 of lab by planner (notes 18), on Actions: the conventional planner (expert: twin/opt/expert6.py) in both labs and the conventional lab's BOFN and pKGFN with keepsim, both campaigns, 16 seeds (64 runs), five years, read at two, three and five years; the heuristic and funnel arms are tier 1b's own rows (keepsim leaves them as they were); the automated lab's BOFN and pKGFN are r6g_arms_orc.json (uncapped, BYU's supercomputer) or r6g_arms_cap.json (capped, Actions); every Dec 4 switch and every round 6c switch on (used, hetero, stock, consum, cold, uncap, think), round 6g's keepsim on (a candidate a network policy chose keeps its open-CALPHAD result: twin/round6g.py), the supply limit off; ids r6g_.... Seconds: out/twin6/checks/r6g/cost6g.json (cost6g.py there): the conventional planner from its two-year pilots on this runner scaled by days; the conventional lab's BOFN and pKGFN from tier 1b's own rows or their two-year keepsim pilots, the larger, times 1.25; the automated lab's uncapped networks from round 6f's cost model (checks/r6f/cost6f.json); their capped fallback from tier 1's own capped two-year runs plus tier 1's late rate a day. A run longer than a wave is carried on by checkpoint. Overhead 0.25 h a job (set-up, the GP check, uploads). 7763: 2.1 x slower for the same code (checks/batch.md). Everything is simulated."
+ "note": "Round 6g's 2 x 2 of lab by planner (notes 18), on Actions: the conventional planner (expert: twin/opt/expert6.py) in both labs and the conventional lab's BOFN and pKGFN with round 6g's switches, both campaigns, 16 seeds (64 runs), five years, read at two, three and five years; the heuristic and funnel arms are tier 1b's own rows (round 6g's switches leave them as they were); the automated lab's BOFN and pKGFN are r6g_arms_orc.json (uncapped, BYU's supercomputer) or r6g_arms_cap.json (capped, Actions); every Dec 4 switch and every round 6c switch on (used, hetero, stock, consum, cold, uncap, think), round 6g's keepsim and atomstd on (a candidate a network policy chose keeps its open-CALPHAD result; an aluminum network keeps the atomizer's standard settings unless its GP is confident of better ones, and counts powder as usable at what a print needs: twin/round6g.py), the supply limit off; ids r6g_.... Seconds: out/twin6/checks/r6g/cost6g.json (cost6g.py there): the conventional planner from its two-year pilots on this runner scaled by days; the conventional lab's BOFN and pKGFN from tier 1b's own rows or their two-year pilots with every round 6g switch on, the larger, times 1.25; the automated lab's uncapped networks from round 6f's cost model (checks/r6f/cost6f.json; atomstd's extra prints may make it low); their capped fallback from tier 1's own capped two-year runs plus tier 1's late rate a day. A run longer than a wave is carried on by checkpoint. Overhead 0.25 h a job (set-up, the GP check, uploads). 7763: 2.1 x slower for the same code (checks/batch.md). Everything is simulated."
 }
