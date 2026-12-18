@@ -33,7 +33,7 @@ over 6 s, no camera inside geometry, and every changed narration line through `c
 | [`narrate_v3.py`](narrate_v3.py) → [`narration_v3.wav`](narration_v3.wav), [`narration_v3.srt`](narration_v3.srt) | v2's voice and rules: speaks the lines (cached), places them (v2's lines where v2 had them, through the time map), checks every line ends 0.5 s before its shot, mixes to −16 LUFS with the true peak at −2 dBTP (so the AAC stays under −1.5), and writes the word times the overlays key on (`cues` in `shots_v3.json`). With the sound version's spec it mixes H1a's own sound under the voice into [`narration_v3_sound.wav`](narration_v3_sound.wav) |
 | [`compose_v3.py`](compose_v3.py) | The fallback cut: every frame from `graphics_v3.compose` over v2's PyVista frames (v2's shots) or the new shots' frames, then H.264 with the mix (`--audio`), and a 9-frame contact sheet |
 | [`check_cams_v3.py`](check_cams_v3.py) → [`checks_v3.json`](checks_v3.json) | The camera and arm checks of the new shots (see [Checks](#checks)) |
-| [`unreal/record_v3.py`](unreal/record_v3.py), [`unreal/make_look_v3.py`](unreal/make_look_v3.py) | The Unreal inputs for the new shots (see [Unreal](#unreal)) |
+| [`unreal/`](unreal/): `record_v3.py`, `make_look_v3.py` → `look_v3.json`, `render_v3.sbatch`, `compose_final_v3.py` | The Unreal inputs for the new shots, the ORC job and the final compositor (see [Unreal](#unreal)) |
 
 ## Sources of the geometry
 
@@ -124,12 +124,12 @@ you're not a bot"), from the runner and from a lab Pi alike.
 
 **With its own sound** (`footage_v3_sound.json`, the cut `fallback_v3_r2_sound.mp4`): the lab's Nov 13, 2026 run,
 one continuous handheld phone take by Gage Erickson (iPhone 14, 1080p30, portrait), attached to
-[DAL #269](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269) (sha256 `19dcdf67…`). It was the one
-clip with sound among the attachments of the DAL atomizer threads that shows the machine running. H1a plays 1.6–10.6 s
+[DAL #269](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269) (sha256 `19dcdf67…`). Of the videos attached to
+the DAL atomizer threads, it is the only one found that shows the machine running, with sound. H1a plays 1.6–10.6 s
 of its 18.5 s: the view port with the stream landing on the plate and spraying, a quick pan down to the collection cup
 glowing as hot powder falls in, and back up to the view port. Its sound is the machine running, a steady hum with
-no speech. It plays on its own at about 4 dB under the narration's level, fades in over 0.3 s, and ducks 14 dB once
-the narration starts. **One caveat:** DAL #269 is the run whose collection cup failed (its seals melted and its glass
+no speech. It plays on its own about 5 dB under the narration (−21.4 LUFS against −16), fades in over 0.3 s, ducks
+14 dB once the narration starts, and fades out over H1b's first 1.5 s. **One caveat:** DAL #269 is the run whose collection cup failed (its seals melted and its glass
 cracked), so the glowing cup in the clip is that run's.
 
 To use another clip, copy a spec and set `video` (with `video_sha256`), `t_in` and `crop` for the picture, and
