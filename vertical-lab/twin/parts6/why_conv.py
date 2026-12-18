@@ -7,11 +7,17 @@ It runs the conventional lab's 24 seeds of P6 twice on the current engine: with 
 defects: the rerun) and with the checks reported at 4cd5c94 (also fatigue and thermal conductivity, restored by
 setting the part's ``needs`` back). Every judgment of a bars set, the coupon that opened the print window (D1) and
 every design-value check (G3) are recorded against the truth. The other parts' starting compositions are checked for
-cracking too. Every number is simulated.
+cracking too.
+
+It also writes ``why_conventional_p3.md``: the conventional lab's 24 seeds of P3 with the truth as at 4cd5c94 (fatigue
+at room temperature, one hot yield at 760 C, restored by setting the truth's two factors back) and as now, with every
+laser setting on a grid at the lab's starting composition and heat treatment. Every number is simulated.
 """
 from __future__ import annotations
 
 import collections
+import contextlib
+import itertools
 import sys
 from pathlib import Path
 
@@ -21,6 +27,7 @@ from twin.parts6 import engine as E
 from twin.parts6 import network as N
 from twin.parts6 import policies as P
 from twin.parts6 import sources as S
+from twin.parts6 import truth as T
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "out" / "parts6"
@@ -304,5 +311,120 @@ def main(argv=None):
     print("wrote", out)
 
 
+# --------------------------------------------------------------------------------------------- P3, the fuel nozzle
+P3_VARIANTS = ("as reported at 4cd5c94 (fatigue at room temperature, yield at 760 C)",
+               "thread 3's (fatigue at 650 C, yield at 870 and 650 C; this rerun)")
+
+
+@contextlib.contextmanager
+def p3_as_before():
+    """The truth and checks of P3 as at 4cd5c94: fatigue at room temperature (factor 1.0 where 650 C takes 0.90) and
+    one hot yield at 760 C (0.40 of room temperature's), with no second hot temperature. (The lot count for G1, 5
+    then and 10 now, is not restored; it acts only after the screen.)"""
+    part = N.PARTS["P3-fuelnozzle"]
+    keep = (T.FAT_COCR_650, T.HOT_COCR, part.req)
+    T.FAT_COCR_650, T.HOT_COCR = 1.0, (0.40, 0.40)
+    part.req = {k: v for k, v in part.req.items() if k != "thermal2"}
+    try:
+        yield
+    finally:
+        T.FAT_COCR_650, T.HOT_COCR, part.req = keep
+
+
+def window_scan(pid, seed, n=21):
+    """Every laser setting (power, speed, hatch) on an n^3 grid at the conventional lab's starting composition and
+    heat treatment: the best true network margin, the share of settings that pass, and the fatigue allowable margin
+    (mean less one standard deviation, the screen's rule) at the best setting."""
+    r = E.Run(pid, "conventional", seed, 10)
+    u0 = P.ARMS["conventional"](r, seed).u.copy()
+    g = np.linspace(0.0, 1.0, n)
+    U = np.array([np.r_[u0[:4], a, b, c, u0[7]] for a, b, c in itertools.product(g, g, g)])
+    t = r.truth.chain(U)
+    p_eff = (100.0 - t["dens"]) * (1.0 - t["closure"])
+    sd_f = t["fatigue"] * (0.04 + 0.30 * t["defects"] + 0.03 * p_eff)
+    fat = N.allow(r.part, "fatigue", t["fatigue"], sd_f)
+    i = int(np.argmax(t["margin"]))
+    return dict(best=float(t["margin"][i]), share=float(np.mean(t["margin"] > 0)), fat_best=float(fat[i]),
+                fat_max=float(np.max(fat)))
+
+
+def main_p3(out):
+    res = {}
+    for name, ctx in zip(P3_VARIANTS, (p3_as_before, contextlib.nullcontext)):
+        with ctx():
+            res[name] = ([trace("P3-fuelnozzle", s) for s in range(24)],
+                         [window_scan("P3-fuelnozzle", s) for s in range(24)])
+    med = lambda v: float(np.median(v)) if len(v) else float("nan")  # noqa: E731
+
+    def mday(R, k):
+        v = sorted(e["gates"][k] if e["gates"][k] is not None else np.inf for e in R)
+        x = v[(len(v) - 1) // 2] * 0.5 + v[len(v) // 2] * 0.5
+        return "not reached" if not np.isfinite(x) else f"{x:,.0f}"
+
+    def pre_d2(e):
+        d2 = e["gates"]["D2"]
+        return [j for j in e["judge"] if d2 is None or j["day"] <= d2]
+
+    (R0, W0), (R1, W1) = res[P3_VARIANTS[0]], res[P3_VARIANTS[1]]
+    log = OUT / "before-4cd5c94" / "runs.jsonl"
+    rep = ""
+    if log.exists():
+        import json
+        ref = {r["seed"]: r["gates_d"] for r in map(json.loads, log.read_text().splitlines())
+               if r["part"] == "P3-fuelnozzle" and r["arm"] == "conventional"}
+        same = sum(all(e["gates"][k] == ref.get(e["seed"], {}).get(k) for k in ("D1", "D2")) for e in R0)
+        rep = (f" With the old truth restored, D1 and D2 repeat 4cd5c94's log in {same} of 24 seeds; what follows the "
+               f"screen differs, because G1 now makes 10 lots where it made 5, so this trace stops at the screen.")
+    now = OUT / "runs" / "runs.jsonl"
+    g4 = ""
+    if now.exists():
+        import json
+        rs = [r for r in map(json.loads, now.read_text().splitlines())
+              if r["part"] == "P3-fuelnozzle" and r["arm"] == "conventional"]
+        if rs:
+            g4 = (f", and in this rerun's benchmark it qualifies the part in {sum(r['gates_d']['G4'] is not None for r in rs)}"
+                  f" of {len(rs)}")
+    jw = {n: collections.Counter(j["worst"] for e in R for j in pre_d2(e)) for n, (R, _) in res.items()}
+    fat_share = {n: v["fatigue"] / max(1, sum(v.values())) for n, v in jw.items()}
+    L = ["# The conventional lab on the P3 fuel nozzle: a screen it no longer passes\n",
+         "**Simulated.** The conventional lab's 24 seeds of P3, traced with the truth and checks as at 4cd5c94 and as "
+         "in this rerun (`python -m twin.parts6.why_conv`)." + rep + "\n",
+         "## Why\n",
+         f"Thread 3 tests the nozzle's fatigue at temperature (P3-M05) and its yield at 650 and 870 C (P3-M03). The "
+         f"twin now takes fatigue at 650 C as 0.90 of room temperature's and yield at 870 C as 0.36 of room "
+         f"temperature's (0.40 at 760 C before), all against the same 300 MPa: stand-in factors. At the conventional "
+         f"lab's starting composition (the specification midpoint) and handbook heat treatment, the best laser "
+         f"setting on a 21 x 21 x 21 grid had a fatigue allowable (mean less one standard deviation) "
+         f"{med([w['fat_best'] for w in W0]):+.3f} above the minimum, relative, at the median seed. It is now "
+         f"{med([w['fat_best'] for w in W1]):+.3f}, so three bars pass the fatigue check only when their scatter "
+         f"flatters them. The lab's rules answer a fatigue verdict on cobalt-chrome by re-windowing the laser at the "
+         f"same composition and heat treatment (the rule that raises the heat treatment toward HIP is for "
+         f"Ti-6Al-4V and IN625), and a laser setting cannot lift the alloy's strength. Before the screen, "
+         f"{fat_share[P3_VARIANTS[1]]:.0%} of its judgments are now fatigue verdicts, against "
+         f"{fat_share[P3_VARIANTS[0]]:.0%} before. It passes the screen in "
+         f"{sum(e['gates']['D2'] is not None for e in R1)} of 24 seeds, against "
+         f"{sum(e['gates']['D2'] is not None for e in R0)}{g4}. The optimizers can move "
+         f"composition and heat treatment, so they still find the smaller feasible region, later.\n",
+         "| | " + " | ".join(P3_VARIANTS) + " |", "|---|---|---|"]
+
+    def row(label, f):
+        L.append(f"| {label} | " + " | ".join(f(*res[n]) for n in P3_VARIANTS) + " |")
+
+    row("best laser setting at the start: true network margin, median seed",
+        lambda R, W: f"{med([w['best'] for w in W]):+.3f}")
+    row("share of laser settings at the start that pass the truth, median seed",
+        lambda R, W: f"{med([w['share'] for w in W]):.1%}")
+    row("fatigue allowable margin (mean less one sd) at that setting, median seed (best on the grid)",
+        lambda R, W: f"{med([w['fat_best'] for w in W]):+.3f} ({med([w['fat_max'] for w in W]):+.3f})")
+    row("D1 print window, median day (seeds)", lambda R, W: f"{mday(R, 'D1')} ({sum(e['gates']['D1'] is not None for e in R)}/24)")
+    row("judgments of a bars set before D2 (or in five years), by their worst check", lambda R, W: ", ".join(
+        f"{k} {v}" for k, v in collections.Counter(j["worst"] for e in R for j in pre_d2(e)).most_common()))
+    row("D2 coupon screen, median day (seeds)", lambda R, W: f"{mday(R, 'D2')} ({sum(e['gates']['D2'] is not None for e in R)}/24)")
+    L.append("")
+    out.write_text("\n".join(L) + "\n")
+    print("wrote", out)
+
+
 if __name__ == "__main__":
     main(sys.argv[1:])
+    main_p3(Path(sys.argv[2]) if len(sys.argv) > 2 else OUT / "why_conventional_p3.md")
