@@ -16,13 +16,13 @@ lens and the renderer differ.
 | File | What it is |
 |---|---|
 | `record_v2.py` | Records `ProgramV2` from frame 2265 (75.5 s, L1) to 5115 (170.5 s, the end) in PR #488's record format, through v1's `Recorder`. The atomizer's spray (1,400 seeded particles in three ages), its drips and the EDM sparks become particle actors that each follow their own path. The program draws them as one glyph mesh re-made every frame, which would have cooked into about 600 meshes. Also writes the light the Scene does not hold (the years' day and night factor, the laser spot's and the wire's paths) |
-| `make_look_v2.py` → `look_v2.json` | v1's look (PR #488's, a third of a stop darker) plus: depth of field focused on each shot's subject, with an f-number per beat; post-process motion blur; the years' day and night from the program's own light factor, with a cool moon light at night; key and rim lights in each close-up set's dome; a flickering melt glow at the sonotrode; a light riding the laser spot while it scans; and a blue-white light riding the EDM wire that follows the spark count |
+| `make_look_v2.py` → `look_v2.json` | v1's look (PR #488's, a third of a stop darker) plus: depth of field focused on each shot's subject, with an f-number per beat; post-process motion blur; the years' day and night from the program's own light factor, with a cool moon light at night; key and rim lights in each close-up set's dome; a flickering melt glow at the sonotrode; a light riding the laser spot while it scans; and a blue-white light riding the EDM wire that follows the spark count, rising quickly and falling more slowly (polish 3) |
 | `render_v2.sbatch` | The Slurm job. `MODE=all` builds the level, renders the stills, then renders and encodes every shot in the same job, spread over the job's GPUs. `MODE=build` and `MODE=render` do one half each. With `CLAIMS=<dir>`, jobs that each have a work folder of their own share out the shots: every GPU walks the whole list and renders a shot only if it is the first to claim it. A requeued standby job resumes from its finished build and shots. Writes `timing.tsv` and a `PROVENANCE_<job>.json` per job |
 | `grade_v2.py`, `daynight_v2.json` | The years' day and night grade (polish 2): grades the Unreal lab frames of Y2 and Y3 under the overlays, in linear light, from the program's own night and dusk factors (`daynight_v2.json`, exported from the record). Night: up to 45 % darker and bluer. Dusk: 15 % darker and warmer. Run it on the composite's work folder after the lab frames are extracted, then composite as usual |
 | `precompose_v2.py` | Composites the shots that have arrived while the rest still render, never a fallback frame, so the final run of `compose_final_v2.py` only has to encode |
 | `compose_final_v2.py` | The final cut. Every frame is `graphics_v2.compose(t, lab frame)`, so the overlays, fades and timings are the fallback's. Lab frames come from the Unreal shots, and any missing ones from the hosted fallback cut. Writes `final_v2.mp4`, `final_v2.srt`, a 9-frame contact sheet, eight stills and `compose_report.json` |
-| `provenance/` | Each render job's `PROVENANCE_<job>.json` and `timing_<job>.tsv` (node names replaced by partitions), and `final_v2_PROVENANCE.json`: the cut's sha256 and every part's, checked against the job that made it |
-| `stills/`, `contact_sheet_unreal_v2.jpg` | The cut's eight stills and 9-frame contact sheet; `stills/unreal_test/` has the first build's stills straight out of the engine |
+| `provenance/` | Each render job's `PROVENANCE_<job>.json` and `timing_<job>.tsv` (node names replaced by partitions), and a `final_v2*_PROVENANCE.json` per cut: its sha256 and every part's, checked against the job that made it |
+| `stills/`, `contact_sheet_unreal_v2.jpg` | The latest cut's eight stills and 9-frame contact sheet; before-and-after frames for polish 2 (`daynight_first_cut_vs_polish2.jpg`) and polish 3 (`edm_wire_light_p2_vs_p3.jpg`); `stills/unreal_test/` has the first build's stills straight out of the engine |
 | `../../video-dec18/unreal/lpbf/` | v1's vendored copy of PR #488's pipeline: cook, check, build and the box scripts. Patched for v2 so that `ue/build_scene.py` keys depth of field (`look.dof`) and adds directional lights and point lights, either fixed or riding on an object (`light_keys.dirs`, `light_keys.points`), and `box/common.sh` passes `UE_EXTRA_FLAGS` (the GPU per render). A look without these keys builds as before |
 
 ## Rebuilding and re-rendering
@@ -80,8 +80,10 @@ engine, the work folder and the GPUs.
    <work folder>`, then composite again. It grades each frame once (`graded.json`).
 8. **Release:** `gh release create vlab-video-dec18-v2 --draft --target <commit> final_v2.mp4 final_v2.srt`. Add later
    passes as new assets (`final_v2_p1.mp4` and so on), never replacing the first. On 18 December 2026 the release
-   holds `final_v2.mp4` (the first cut, 06:04 UTC), `final_v2_p1.mp4` (polish 1) and `final_v2_p2.mp4` (polish 2, the
-   one to use), with `final_v2.srt` for all three.
+   holds `final_v2.mp4` (the first cut, 06:04 UTC), `final_v2_p1.mp4` (polish 1), `final_v2_p2.mp4` (polish 2) and
+   `final_v2_p3.mp4` (polish 3, 07:36 UTC, the one to use), with `final_v2.srt` for all four. Polish 3 re-rendered only
+   L6a: link the other parts and composited frames from the previous cut's folders, and delete (do not overwrite) the
+   links for the frames that change, or the earlier cut's files change with them.
 
 ## Notes from the run (2026-12-18)
 
@@ -110,6 +112,12 @@ engine, the work folder and the GPUs.
   same frame rendered as a still. So polish 1's nights were still only about 20 % darker, and its warm dusk light did
   little but offset the dimming. Polish 2 grades the frames instead (`grade_v2.py`), which is what the brief asked for:
   a day/night grade.
+- **A light close to a surface.** The EDM wire's light sits 6 mm off the wire, a few centimeters from the plate, so
+  even 0.08 cd blew out the plate around the wire and lit the chamber wall. Keyed straight from the spark count, it
+  also flashed for one frame when the first sparks struck (109.53 s), went dark for three frames, and came back.
+  Polish 3 halves it, cuts its reach from 45 to 30 cm, and runs the count through a quick rise and a slower fall
+  (`EDM_WIRE` in `make_look_v2.py`). The largest jump in L6a's mean brightness from one frame to the next fell from
+  26.7 levels to 7.4.
 - **Extract each part to its own length.** lpbf's `encode.sh` (concat demuxer with a 1/30 s duration per frame, then the
   fps filter) pads some lengths with a copy of the last frame: 99 and 105 frames came out as 100 and 106. Extracted
   with no frame limit, that copy lands on the first frame of the next part, and it did, after the cached composites

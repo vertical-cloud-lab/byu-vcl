@@ -1,0 +1,98 @@
+{
+ "file": "final_v2_p3.mp4",
+ "about": "polish 3: polish 2's frames with L6a re-rendered (job 16507905, B200; 16507906 on an H100 built too and found the shot claimed), so that the EDM wire's light follows the spark count through a quick rise and a slower fall at 0.04 cd and a 30 cm reach: polish 2's 0.08 cd light, keyed straight from the count, flashed the plate for one frame as the first sparks struck (109.53 s) and lit the chamber wall. Frame-to-frame jumps in L6a's mean brightness: at most 26.7 levels in polish 2, 7.4 in polish 3",
+ "sha256": "9a479b0e1f5ec83e5f3435c1a3b714e7c82f2deae5c69e214d86849ce5ce98e5",
+ "bytes": 117145785,
+ "srt": "final_v2.srt (unchanged: the same narration and timing)",
+ "video": "1920x1080, 30 fps, 5,115 frames (170.5 s), H.264 High CRF 17",
+ "audio": "narration_v2.wav as AAC 192 kb/s 48 kHz: integrated -16.0 LUFS, true peak -1.5 dBFS (ffmpeg ebur128)",
+ "unreal_lab_frames": 2694,
+ "fallback_lab_frames": 0,
+ "parts": [
+  {
+   "part": "v2_C1.mp4",
+   "orc_job": "16504655",
+   "gpu": "NVIDIA B200",
+   "sha256": "76edf194adb9205f50048be66656db057c6a0b3efc7044a303f920e7847d1262",
+   "bytes": 14162672
+  },
+  {
+   "part": "v2_C2.mp4",
+   "orc_job": "16504655",
+   "gpu": "NVIDIA B200",
+   "sha256": "c4a21e33e63b8b0a7625352b1b5238300d28c2984ab440339c43cbff5d0a182a",
+   "bytes": 5488502
+  },
+  {
+   "part": "v2_L1.mp4",
+   "orc_job": "16504654",
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "sha256": "f0c33e94adbedf72a0ae7d2bf46c4594738f4e9d271fc513282f7fcc683b707a",
+   "bytes": 4549409
+  },
+  {
+   "part": "v2_L2.mp4",
+   "orc_job": "16504654",
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "sha256": "5d7b64fef9096f11363f17e1efa681d131a6af701c4b2f044c9ab2c601ff1982",
+   "bytes": 3555275
+  },
+  {
+   "part": "v2_L3.mp4",
+   "orc_job": "16505905",
+   "gpu": "NVIDIA B200",
+   "sha256": "cfe210feaec60c837f7fbe5784d09dc915456784071f4873a386269cb778a6c2",
+   "bytes": 2924240
+  },
+  {
+   "part": "v2_L4.mp4",
+   "orc_job": "16504654",
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "sha256": "46fe00513d7ac02a2f5222030cca4c94395a55a4bd6fbc1472f4f8bc08eeaecc",
+   "bytes": 3006175
+  },
+  {
+   "part": "v2_L5.mp4",
+   "orc_job": "16504654",
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "sha256": "be75fed01540a60d6f9e3bfbd70a7a251bb2970f7c6b079a9e48559b3b423b12",
+   "bytes": 4575844
+  },
+  {
+   "part": "v2_L6a.mp4",
+   "orc_job": "16507905",
+   "gpu": "NVIDIA B200",
+   "sha256": "3c232bc425e401294c72b7178097ffd98907b1201738ca0b5d38a2094fa2beac",
+   "bytes": 1408485
+  },
+  {
+   "part": "v2_L6b.mp4",
+   "orc_job": "16505905",
+   "gpu": "NVIDIA B200",
+   "sha256": "23dc2748393040fa43168fabb8cf636e886f0977c557cc02b2d035f23110ddbf",
+   "bytes": 556678
+  },
+  {
+   "part": "v2_Y1.mp4",
+   "orc_job": "16504655",
+   "gpu": "NVIDIA B200",
+   "sha256": "8119439ef45ce87d3773743b88cb214310932dfb377aeaf31871926cab5cd4d8",
+   "bytes": 11359550
+  },
+  {
+   "part": "v2_Y2.mp4",
+   "orc_job": "16505905",
+   "gpu": "NVIDIA B200",
+   "sha256": "78e2fa43709139a1926ed3e8e0778aa702b73eaa7d8336abe53ad51c4ab582f5",
+   "bytes": 26902273
+  },
+  {
+   "part": "v2_Y3.mp4",
+   "orc_job": "16505906",
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "sha256": "23d063579e516ae4a9597848610975284858ded163b4b974dcab7cff9c70e954",
+   "bytes": 9756375
+  }
+ ],
+ "utc": "2026-12-18T07:37:36Z"
+}
