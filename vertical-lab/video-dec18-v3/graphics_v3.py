@@ -119,6 +119,13 @@ def h1a(t):
     w = ov.text_w(cap, 56, "Semibold")
     ov.rect((W - w) / 2 - 28, H - 128, (W + w) / 2 + 28, H - 40, fill=(*BG, 255), r=14, a=0.86 * a)
     ov.text(W / 2, H - 66, cap, 56, INK, "Semibold", anchor="ms", a=a)
+    # the spec's notes: [from, to (s into H1a), text], top left, e.g. what the camera pans to
+    for n0, n1, note in FOOT.get("notes") or []:
+        na = a * fade(t - t0, n0, n1, 0.3)
+        if na > 0:
+            nw = ov.text_w(note, 56, "Semibold")
+            ov.rect(40, 36, 40 + nw + 56, 124, fill=(*BG, 255), r=14, a=0.86 * na)
+            ov.text(68, 98, note, 56, INK, "Semibold", anchor="ls", a=na)
     G.tag(ov, "Real", a=a)
     out.alpha_composite(ov.image())
     out = out.convert("RGB")
@@ -131,8 +138,9 @@ def project(camera, p):
     return P2.project(camera, np.asarray(p, float))[0]
 
 
-def leader(c: Canvas, ax, ay, text, a, side="left", dy=-170, px=56):
-    """A label in a dark box, joined by a line to a dot at the anchor (ax, ay) px."""
+def leader(c: Canvas, ax, ay, text, a, side="left", dy=-170, px=56, avoid=()):
+    """A label in a dark box, joined by a line to a dot at the anchor (ax, ay) px. avoid: boxes (x0, y0, x1, y1)
+    the label's box keeps 16 px clear of, by moving left of them (the network inset)."""
     if a <= 0 or not (np.isfinite(ax) and np.isfinite(ay)):
         return
     w = c.text_w(text, px, "Bold")
@@ -144,6 +152,9 @@ def leader(c: Canvas, ax, ay, text, a, side="left", dy=-170, px=56):
         bx = ax - w / 2
     bx = min(max(bx, 40), W - 40 - w)
     by = min(max(ay + dy, 40), H - 120)
+    for x0, y0, x1, y1 in avoid:
+        if bx + w + 22 > x0 - 16 and bx - 22 < x1 + 16 and by - 6 < y1 + 16 and by + 80 > y0 - 16:
+            bx = max(40.0, x0 - 16 - 22 - w)
     tx = bx + w / 2
     ty = by + 80 if by + 40 < ay else by - 6
     c.line([(ax, ay), (tx, ty)], INK, width=3, a=a)
@@ -209,7 +220,7 @@ def h1b_overlay(t):
     rows = ((r0, r1 - 0.1, "100–1,000 g", "≥ 50 kg", "per run"), (r1, t1 - 0.15, "$300–1,500", "$8,000–25,000",
                                                                     "per run"))
     for q0, q1, lft, rgt, unit in rows:
-        al, ar = fade(t, q0, q1), fade(t, q0 + 0.6, q1)
+        al, ar = fade(t, q0, q1), fade(t, q0 + 0.3, q1)     # the gas side a beat later (0.6 s in r2)
         c.rect(40, 812, PX0 - 40, 1040, fill=(26, 32, 42), r=18, a=0.92 * al)
         c.rect(PX0 + 40, 812, W - 40, 1040, fill=(26, 32, 42), r=18, a=ar)
         c.text(PX0 / 2, 940, lft, 100, INK, "Bold", anchor="ms", a=al)
@@ -247,6 +258,9 @@ INSET3 = inset_schedule()
 # the inset steps aside while L6a's robot reaches in under it (its arm comes in from the upper right; with the
 # inset up, a third of the arm's points fell inside the inset from 112.75 s on), and is back for L6b
 INSET_OFF = [(cue("l6a_inset_off", SPAN3["L6a"][0] + 3.2), SPAN3["L6a"][1])]
+
+
+INSET_BOX = (W - 24 - 560, 116, W - 24, 406)     # the network inset and its node's name below it
 
 
 def inset3(c: Canvas, t):
@@ -304,13 +318,67 @@ def l3_labels(c: Canvas, t):
         a = fade(t, a0, a1, 0.25)
         if a > 0:
             ax, ay = project(cm, P3.rp_point(p))
-            leader(c, ax, ay, text, a, side=side, dy=-200)
+            leader(c, ax, ay, text, a, side=side, dy=-200, avoid=(INSET_BOX,))
+
+
+@lru_cache(maxsize=1)
+def _l6a_cut():
+    """l6a_cut_v3.json: per L6a frame, the wire's x and the sparks (world mm), dumped from program_v3."""
+    p = HERE / "l6a_cut_v3.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+@lru_cache(maxsize=1)
+def _spark_sprite(r=34):
+    """A soft blue-white glow, r px in radius, white at its center."""
+    yy, xx = np.mgrid[-r:r + 1, -r:r + 1].astype(float)
+    d = np.clip(np.hypot(xx, yy) / r, 0.0, 1.0)
+    al = (1.0 - d) ** 2.2
+    core = np.clip(1.0 - d / 0.35, 0.0, 1.0)
+    rgb = np.stack([150 + 105 * core, 205 + 50 * core, 255 + 0 * core], -1)
+    im = np.dstack([rgb, 255 * al]).astype(np.uint8)
+    return Image.fromarray(im, "RGBA")
+
+
+def l6a_sparks(c: Canvas, t):
+    """The cut's light: the sparks sit in the kerf, behind the bars, where the render can't show them, so their glow
+    is drawn over the frame (in the Unreal render, look_v3.json's light on the wire adds to it): a glow per spark,
+    flickering, and the kerf's line along the wire where it is inside a bar."""
+    import program_v3 as P3
+    d = _l6a_cut()
+    if d is None:
+        return
+    k = int(round(t * FPS)) - d["first_v3_frame"]
+    if not (0 <= k < len(d["frames"])):
+        return
+    wx, sparks = d["frames"][k]
+    if not sparks:
+        return
+    cm = P3.cam_l6a(t)
+    rng = np.random.default_rng(int(round(t * FPS)) + 7)
+    z0, z1 = d["bars_z"]
+    (xa, ya), (xb, yb) = project(cm, (wx, d["wire_y"], z0)), project(cm, (wx, d["wire_y"], z1))
+    c.line([(xa, ya), (xb, yb)], (150, 205, 255), width=16, a=0.18 + 0.08 * rng.random())     # its halo
+    c.line([(xa, ya), (xb, yb)], (215, 235, 255), width=4, a=0.6 + 0.25 * rng.random())
+    sp = _spark_sprite()
+    for q in sparks:
+        x, y = project(cm, q)
+        if np.isfinite(x) and np.isfinite(y):
+            c.paste(sp, x - sp.width / 2, y - sp.height / 2, a=0.55 + 0.45 * rng.random())
 
 
 def l6a_labels(c: Canvas, t):
     import program_v3 as P3
     cm = P3.cam_l6a(t)
     e = P3.EDM_C
+    # the wire, just above the bars, while "Wire EDM cuts the bars free" is said
+    d = _l6a_cut()
+    if d is not None:
+        a = fade(t, cue("l6a_wire_0", 109.45), cue("l6a_wire_1", 110.85), 0.25)
+        k = min(max(int(round(t * FPS)) - d["first_v3_frame"], 0), len(d["frames"]) - 1)
+        if a > 0:
+            ax, ay = project(cm, (d["frames"][k][0], d["wire_y"], d["bars_z"][1] + 18.0))
+            leader(c, ax, ay, "Wire", a, side="left", dy=-150, avoid=(INSET_BOX,))
     for key, default, text, p, side in (("l6a_catch", (110.9, 113.0), "Catch", (43.0, -12.0, -22.0), "left"),
                                         ("l6a_grip", (114.0, 116.1), "Grip end", None, "left")):
         a0, a1 = cue(key + "_0", default[0]), cue(key + "_1", default[1])
@@ -377,6 +445,7 @@ def overlay(t: float) -> Image.Image:
         if s == "L3":
             l3_labels(c, t)
         if s == "L6a":
+            l6a_sparks(c, t)
             l6a_labels(c, t)
         G.tag(c, "Simulated")
         return c.image()

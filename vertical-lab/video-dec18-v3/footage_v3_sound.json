@@ -12,5 +12,12 @@
   "audio_gain_db": -6.0,
   "duck_db": -14.0,
   "source": "the lab's Nov 13, 2026 run, a phone video by Gage Erickson attached to DAL #269 (https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269), 1.6-10.6 s of its 18.5 s, real time, with its sound",
-  "caption": "The lab's atomizer, Nov 13, 2026, real time"
+  "caption": "The lab's atomizer, Nov 13, 2026, real time",
+  "notes": [
+    [
+      3.0,
+      5.9,
+      "Hot powder falling into the collection cup"
+    ]
+  ]
 }

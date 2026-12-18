@@ -740,7 +740,8 @@ class ProgramV3:
                         ("spray_warm", (st == FLYING) & (age >= 0.35) & (age < 0.9)),
                         ("spray_cool", (st != FLYING) | (age >= 0.9))):
             p = pts[sel]
-            sc.set_mesh(f"v3rp/{nm}", spheres(p if len(p) else np.zeros((1, 3)), r, res=6))
+            # 12-sided in L3's close-up, where 6-sided ones read as little cubes (a first-viewer review of r2)
+            sc.set_mesh(f"v3rp/{nm}", spheres(p if len(p) else np.zeros((1, 3)), r, res=12 if shot == "L3" else 6))
             sc.alpha[f"v3rp/{nm}"] = 1.0 if len(p) else 0.0
 
     def _edm_at(self, t):

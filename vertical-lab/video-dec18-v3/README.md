@@ -10,7 +10,7 @@ lab and twin results shown are simulated.**
 |---|---|
 | 1. The atomizer is the real machine | H1b and L3 show the lab's own model of its AMAZEMET rePOWDER ([`../repowder/model.py`](../repowder/model.py)), cut away at its mid-plane, with DAL's **measured** outlet cone and stock collection cup underneath (read straight from DAL's STEP and CAD code, pinned by commit and sha256). The melt leaves the nozzle as a thin stream (not drips) and lands on the plate at 45°. Droplets leave along the plate's face normal (up and to the right, as in the lab's footage), freeze, slide down the 45° floor and fall through the cone into the cup. Parts that aren't known are listed below, not invented. |
 | 2. The wire EDM shows the catch | No physical prototype of a catch turned up anywhere in the lab's repositories (below). L6a uses **byu-vcl PR #328's comb with ejector pins**, the catch for flat bars: the wire cuts each E8 bar off the plate's face, the bar drops into its slot, a pin lifts it 65 mm, and the UR10e on the MiR250 closes on its upper grip end and draws it out. |
-| 3. The real footage plays as video | H1a is a new 9 s shot: the lab's own footage, full frame, continuous at 30 fps in real time, tagged Real and credited. It plays on its own for 8 s, then the narration comes in, then H1b brings in the comparison. It comes in two versions (see [The footage](#the-footage-h1a)): DAL's teaser excerpt of the Nov 10 run, **silent** (`fallback_v3_r2.mp4`), or a phone video of the Nov 13 run **with its own sound** (`fallback_v3_r2_sound.mp4`). |
+| 3. The real footage plays as video | H1a is a new 9 s shot: the lab's own footage, full frame, continuous at 30 fps in real time, tagged Real and credited. It plays on its own for 8 s, then the narration comes in, then H1b brings in the comparison. It comes in two versions (see [The footage](#the-footage-h1a)): DAL's teaser excerpt of the Nov 10 run, **silent** (`fallback_v3_r3.mp4`), or a phone video of the Nov 13 run **with its own sound** (`fallback_v3_r3_sound.mp4`). |
 | 4. Numbers wait for the twin | Y2, Y3 and the closing cards are v2's, but drawn from one file, [`numbers_v3.json`](numbers_v3.json), by [`numbers_draw_v3.py`](numbers_draw_v3.py). With v2's numbers they draw the same pixels as v2 (checked at 11 times). See [Numbers](#numbers-one-file). |
 
 v3 is 174.6 s (2:54.6), 4.1 s longer than v2 and under the 3:00 cap, but over the 2:45 target (v2 was 2:50.5).
@@ -33,6 +33,7 @@ over 6 s, no camera inside geometry, and every changed narration line through `c
 | [`narrate_v3.py`](narrate_v3.py) → [`narration_v3.wav`](narration_v3.wav), [`narration_v3.srt`](narration_v3.srt) | v2's voice and rules: speaks the lines (cached), places them (v2's lines where v2 had them, through the time map), checks every line ends 0.5 s before its shot, mixes to −16 LUFS with the true peak at −2 dBTP (so the AAC stays under −1.5), and writes the word times the overlays key on (`cues` in `shots_v3.json`). With the sound version's spec it mixes H1a's own sound under the voice into [`narration_v3_sound.wav`](narration_v3_sound.wav) |
 | [`compose_v3.py`](compose_v3.py) | The fallback cut: every frame from `graphics_v3.compose` over v2's PyVista frames (v2's shots) or the new shots' frames, then H.264 with the mix (`--audio`), and a 9-frame contact sheet |
 | [`check_cams_v3.py`](check_cams_v3.py) → [`checks_v3.json`](checks_v3.json) | The camera and arm checks of the new shots (see [Checks](#checks)) |
+| [`dump_l6a_cut_v3.py`](dump_l6a_cut_v3.py) → [`l6a_cut_v3.json`](l6a_cut_v3.json) | L6a's cut, frame by frame: where the wire is and where its sparks are, written from `program_v3` in the scene server so that the overlays can draw the cut's light without the scene (see [r3](#r3-a-first-viewers-notes)) |
 | [`unreal/`](unreal/): `record_v3.py`, `make_look_v3.py` → `look_v3.json`, `render_v3.sbatch`, `compose_final_v3.py` | The Unreal inputs for the new shots, the ORC job and the final compositor (see [Unreal](#unreal)) |
 
 ## Sources of the geometry
@@ -173,7 +174,7 @@ vibrating plate" scored +1.03, so H1b says "pours" and L3's close-up names the s
 ## Checks
 
 [`check_cams_v3.py`](check_cams_v3.py) runs in the scene server with `ProgramV3` loaded and writes
-[`checks_v3.json`](checks_v3.json). Results for r2:
+[`checks_v3.json`](checks_v3.json). Results for r2 (r3 moved no camera, arm or bar, so they stand):
 
 | Check | Frames | Result |
 |---|---|---|
@@ -196,6 +197,28 @@ Also checked on the composed frames:
   longest stretch below 0.5 levels is 5.9 s, at H2's start (50.6–56.5 s), where the pipeline's boxes appear one at a
   time, too small to move the mean. The only frames with no change at all are the end card's last 2.5 s.
 - **Loudness.** −16.1 LUFS integrated, peak −1.9 dBFS after AAC, both cuts.
+
+## r3: a first viewer's notes
+
+A reviewer who had seen neither the video nor its code watched r2's frames (one a second, the new shots six a
+second) and listed what a first-time viewer would miss. r3 (`fallback_v3_r3.mp4`, `fallback_v3_r3_sound.mp4`) acts
+on five of the eleven notes. Each claim was checked in the scene or the frames first.
+
+| Note | r3 |
+|---|---|
+| L6a: the cut can't be seen. The sparks are in the kerf, behind the bars, and the bar drops only 0.5 mm | Confirmed. The cut's light is now drawn over the frame: a glowing line along the wire where it is inside a bar, and a flickering glow at each spark. Both come from [`l6a_cut_v3.json`](l6a_cut_v3.json), so they follow the wire from bar to bar and go dark in the gaps between bars. A "Wire" label points at the wire while "Wire EDM cuts the bars free" is said. The overlay is drawn in both routes, over the Unreal frames too |
+| L3: the droplets look like small cubes | Confirmed (6-sided spheres). They are 12-sided in L3's close-up now, and L3 was rendered again. H1b keeps 6, where a droplet is a few pixels across. The Unreal record has its own droplets (8-sided) and is unchanged |
+| L3: the plate's label covers a corner of the network inset | Confirmed (by about 35 px). A label that would touch the inset now moves to its left |
+| H1b: the gas atomization cards are up 1.0 s and 1.4 s | Confirmed. The gas side now comes in 0.3 s after the ultrasonic side, not 0.6 s, so the cards are up about 1.5 s and 1.9 s (at half fade). Each row is tied to its line of narration, so the rows themselves are unchanged |
+| H1a, sound version: the pan down to the cup isn't explained | A note at the top left, "Hot powder falling into the collection cup", from 3.0 s to 5.9 s of the clip (`notes` in [`footage_v3_sound.json`](footage_v3_sound.json)) |
+| L6a: the gripper seems to pass through the wire | Not so. Measured in the scene every frame: the wire passes only through the bar being cut (110.67–110.9 s), then parks 164 mm from it. The gripper's box comes no closer to the wire than 137 mm. Unchanged |
+| H1b and L3: the plate and horn's layout looks odd | Unchanged. It follows the lab's footage (DAL #219), where the stream lands at the plate's tip |
+| H1b: the stream is small; the gas side has no scale | Unchanged |
+| L3: the charge is orange before it melts, and the nozzle's bore stays empty | Unchanged; both are simplifications of the model |
+| H1b: the cards cover the cone and cup | Unchanged. The cone and cup have their own shot, L3 |
+
+The Unreal inputs (the record and `look_v3.json`, bundle r2) are unchanged by r3: everything r3 changed is either an
+overlay, which `compose_final_v3.py` draws over the Unreal frames as it does over PyVista's, or PyVista's droplets.
 
 ## Unreal
 
@@ -287,5 +310,6 @@ Set up the runner as in v2's README (`../video-dec18-v2/README.md`), plus `cadqu
    `narration_v3_sound.wav`), then `V3_FOOTAGE=footage_v3_sound.json python3 compose_v3.py --frames <a copy of the
    frames folder without H1a's frames 864–1133> --audio narration_v3_sound.wav --out /tmp/v3/fallback_v3_sound.mp4`.
 5. The checks: load `ProgramV3` in a server and run `check_cams_v3.run` (its docstring has the command); about 8
-   minutes.
+   minutes. If L6a's wire or sparks change, write `l6a_cut_v3.json` again the same way with `dump_l6a_cut_v3.run`
+   (about 20 s).
 6. Unreal: see [Unreal](#unreal).
