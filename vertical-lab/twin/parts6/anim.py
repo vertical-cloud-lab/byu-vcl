@@ -147,15 +147,17 @@ def render(part_id, arm, seed, path, days=None, fps=24, max_frames=720):
                  style="italic")
         if q_rows:
             q_rows = sorted(set(q_rows))
-            txt = "; ".join(f"{w.split()[1]} {qname.get(w.split()[1], '').split('(')[0].strip()[:28]}"
-                            for w, where in q_rows[:3])
+            def _nm(rid):
+                t = qname.get(rid, "")
+                return (t.split("(")[0].strip() or t)[:28]
+            txt = "; ".join(f"{w.split()[1]} {_nm(w.split()[1])}" for w, where in q_rows[:3])
             more = f" (+{len(q_rows) - 3} more)" if len(q_rows) > 3 else ""
             axF.text(S.ROOM[0] + 100, S.ROOM[2] - 4700, "thread 3 rows in progress: " + txt + more, fontsize=7.2,
                      color="#00897b", fontweight="bold")
         axF.set_ylim(S.ROOM[2] - 5200, S.ROOM[3] + 500)
         # network nodes
         axN.set_xlim(0, 15.4)
-        axN.set_ylim(-0.25, 7.6)
+        axN.set_ylim(-1.35, 7.6)
         axN.axis("off")
         for i, n in enumerate(nodes):
             x, y = pos[n.key]
@@ -163,7 +165,8 @@ def render(part_id, arm, seed, path, days=None, fps=24, max_frames=720):
             axN.add_patch(FancyBboxPatch((x - 0.85, y - 0.5), 1.7, 1.0, boxstyle="round,pad=0.02,rounding_size=0.1",
                                          fc=D.COLOR[n.stage] if on else D.FILL[n.stage], ec=D.COLOR[n.stage],
                                          lw=2.2 if on else 1.0))
-            axN.text(x, y, f"{i}\n{n.title}", ha="center", va="center", fontsize=6.8,
+            axN.text(x, y, f"{i}\n{n.title.replace('G1-G5 (thread 3)', 'G1-G5')}", ha="center",
+                     va="center", fontsize=6.8,
                      color="white" if on else D.COLOR[n.stage], fontweight="bold")
         for n in nodes:
             for p_ in n.parents:
@@ -171,7 +174,7 @@ def render(part_id, arm, seed, path, days=None, fps=24, max_frames=720):
                 axN.annotate("", xy=(xb - 0.85, yb), xytext=(xa + 0.85, ya),
                              arrowprops=dict(arrowstyle="-|>", color="#9e9e9e", lw=0.7))
         rows_of = [[k for k in gk_all if k.startswith("D")], [k for k in gk_all if k.startswith("G")]]
-        for yb, row in zip((0.95, 0.15), rows_of):
+        for yb, row in zip((-0.3, -1.0), rows_of):
             gx = 0.2
             wbox = 15.2 / max(1, len(row))
             for gk in row:
