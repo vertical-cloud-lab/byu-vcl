@@ -19,12 +19,12 @@ And each new composition is costly to make the usual way, so
 few are tried, in a space far too large to test one by one.
 
 5
-00:00:32,000 --> 00:00:36,511
+00:00:32,000 --> 00:00:36,330
 Ultrasonic atomization makes
 powder in small batches, in house.
 
 6
-00:00:36,511 --> 00:00:40,950
+00:00:36,330 --> 00:00:40,950
 Melt drips onto a vibrating plate
 and leaves as fine droplets.
 
@@ -49,12 +49,12 @@ We give every step its own model, and its
 uncertainty flows on to the steps after it.
 
 11
-00:01:07,600 --> 00:01:11,657
+00:01:07,600 --> 00:01:11,490
 The loop pays for whichever step
 promises the most gain per dollar.
 
 12
-00:01:11,657 --> 00:01:15,230
+00:01:11,490 --> 00:01:15,230
 We pick which step to pay for
 next, as well as which alloy.
 
@@ -84,11 +84,11 @@ One build plate holds every kind of test part,
 and each shape feeds its own measurement.
 
 18
-00:01:48,800 --> 00:01:50,882
+00:01:48,800 --> 00:01:51,745
 Wire EDM cuts the parts free.
 
 19
-00:01:50,882 --> 00:01:57,990
+00:01:51,745 --> 00:01:57,990
 Bars are pulled until they neck and break, and a
 microscope shows the structure behind each result.
 
@@ -103,12 +103,12 @@ Cheap steps run thousands of times, and costly ones
 run only when the model expects them to pay off.
 
 22
-00:02:15,310 --> 00:02:21,558
+00:02:15,310 --> 00:02:21,555
 In sixteen simulated runs, both labs reach
 the aluminum targets at about the same time.
 
 23
-00:02:21,558 --> 00:02:26,800
+00:02:21,555 --> 00:02:26,800
 For copper, only the automated lab
 reaches the hardest target every time.
 
