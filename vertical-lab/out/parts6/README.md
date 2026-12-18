@@ -154,7 +154,7 @@ matched `4cd5c94`'s log. Its conventional-lab rows were exact, and the conventio
 | [`stations.md`](stations.md) | Node → vertical lab station (PR 318) → DAL equipment today → twin roles → gaps; and who runs each of thread 3's rows |
 | [`runs/runs.jsonl`](runs/runs.jsonl) | One line per campaign: gate days and dollars, every qualification process's gates, counts, spend, the sources used, CPU seconds |
 | [`sources/`](sources/) | Copies of thread 1's `market/part_volumes.csv` and thread 3's `qualification/test_matrix.csv`, and the commits they were read at |
-| [`compare.md`](compare.md) | Before (`4cd5c94`) and after this rerun: G4 and G5 by part and arm, the across-arm tables, the value of the speed-up, every gate of the parts that changed, and which campaigns reproduced bit for bit |
+| [`compare.md`](compare.md) | Before (`4cd5c94`) and after this rerun: G4 and G5 by part and arm, pKGFN against BOFN and the standard GP seed by seed, the across-arm tables, the value of the speed-up, every gate of the parts that changed, and which campaigns reproduced bit for bit |
 | [`why_conventional_p6.md`](why_conventional_p6.md) | The conventional lab's 24 P6 campaigns traced under both sets of checks: why its print window comes late, and why its design-value failures rise when the screen checks less (`python -m twin.parts6.why_conv`) |
 | [`before-4cd5c94/`](before-4cd5c94/) | The benchmark as reported at `4cd5c94` (runs, tables, figures), before thread 3's property checks; superseded |
 | [`placeholder/`](placeholder/) | The first benchmark, run on labeled placeholders and stopped after two seeds when both sibling files landed early; superseded |

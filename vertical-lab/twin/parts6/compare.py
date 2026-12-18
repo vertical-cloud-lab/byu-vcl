@@ -6,7 +6,9 @@ Defaults: ``out/parts6/before-4cd5c94/runs.jsonl``, ``out/parts6/runs/runs.jsonl
 Both files are summarized the same way (``report.summarize``: median seed, 25th-75th percentile, seeds reaching the
 gate), and every table is given twice, before and after, with the change in the median. Campaigns that appear in
 both files with the same part, arm and seed are compared line by line, so a part whose inputs did not change (P2, P4)
-shows whether the rerun reproduced it bit for bit. Every number is simulated.
+shows whether the rerun reproduced it bit for bit. pKGFN is also set against BOFN and the standard GP seed by seed
+(the arms share each seed's random numbers), with a bootstrap interval for the median difference. Every number is
+simulated.
 """
 from __future__ import annotations
 
@@ -80,6 +82,36 @@ def gate_tables(Sb, Sa, g, lab, parts):
     return L
 
 
+def paired(rb, ra, parts, g, n_boot=4000):
+    """pKGFN against BOFN and the standard GP, seed by seed (the arms share each seed's random numbers)."""
+    from twin.parts6 import policies as P
+    ib = {(r["part"], r["arm"], r["seed"]): r for r in rb}
+    ia = {(r["part"], r["arm"], r["seed"]): r for r in ra}
+
+    def day(r):
+        v = r["gates_d"].get(g)
+        return float(r.get("days", 1826) if v is None else v)
+
+    def cell(ix, pid, other):
+        seeds = sorted(s for (p_, a_, s) in ix if p_ == pid and a_ == "pkgfn" and (pid, other, s) in ix)
+        if not seeds:
+            return "-"
+        d = np.array([day(ix[(pid, "pkgfn", s)]) - day(ix[(pid, other, s)]) for s in seeds])
+        boot = np.median(np.random.default_rng(0).choice(d, size=(n_boot, len(d))), axis=1)
+        lo, hi = np.percentile(boot, [5, 95])
+        sg = lambda x: f"{int(round(x)) + 0:+,d}"  # noqa: E731  (no "-0")
+        return f"**{sg(np.median(d))}** ({sg(lo)} to {sg(hi)}; sooner in {int((d < 0).sum())}/{len(d)})"
+
+    others = [a for a in ("bofn", "gp") if a in R.ARMS]
+    L = ["| Part | " + " | ".join(f"pKGFN - {P.ARM_LABEL[o].split(' (')[0]}, {w}" for o in others
+                                   for w in ("before", "after")) + " |",
+         "|---|" + "---|" * (2 * len(others))]
+    for pid in parts:
+        L.append(f"| {pid} | " + " | ".join(cell(ix, pid, o) for o in others for ix in (ib, ia)) + " |")
+    L.append("")
+    return L
+
+
 def section(S, title):
     """The across-arm table and the value of the speed-up from report.tables, under ``title``."""
     t = R.tables(S).split("\n")
@@ -126,6 +158,16 @@ def main(argv=None):
             continue
         L.append(f"## Days to {g} ({lab[g]}) by part and arm\n")
         L += gate_tables(Sb, Sa, g, lab, parts)
+    L.append("## pKGFN against the other optimizers, seed by seed\n")
+    L.append("The arms share each seed's random numbers, so two arms are best compared seed by seed. A cell is the "
+             "median over the seeds of pKGFN's days minus the other arm's (negative: pKGFN sooner) in bold, then a 90 % "
+             "bootstrap interval for that median (4,000 resamples of the seeds) and the seeds in which pKGFN was "
+             "sooner. A seed that misses the gate counts at the horizon (day 1,826), so a difference involving a miss "
+             "is a bound.\n")
+    for g in ("G4", "G5"):
+        if g in keys:
+            L.append(f"**{g} ({lab[g]})**\n")
+            L += paired(rb, ra, parts, g)
     L.append("## Across arms\n")
     L += section(Sb, "before")
     L.append("")
