@@ -167,6 +167,7 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6c vertical fast 730 | 14 | 279 | 279 | - | - | 218 /  /  |
 | r6c vertical fast 730 | 15 | 276 | 280 | 280 | - | 224 /  /  |
 | r6g conventional bofn3 730 | 0 | 184 | 184 | - | - | 29 /  /  |
+| r6g conventional bofn3 730 | 1 | 193 | 193 | 337 | - | 39 /  /  |
 | r6g conventional expert 730 | 0 | 77 | 351 | - | - | 184 /  /  |
 | r6g conventional expert 730 | 1 | 77 | 306 | - | - | 195 /  /  |
 | r6g conventional pkgfn3 730 | 0 | 249 | 249 | 270 | - | 52 /  /  |
@@ -339,6 +340,7 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6c vertical fast 730 | 14 | 316 | 316 | 387 | - | 328 /  /  |
 | r6c vertical fast 730 | 15 | 306 | 318 | 374 | 440 | 341 /  /  |
 | r6g conventional bofn3 730 | 0 | 364 | - | - | - | 4 /  /  |
+| r6g conventional bofn3 730 | 1 | 254 | 254 | - | - | 3 /  /  |
 | r6g conventional expert 730 | 0 | 725 | - | - | - | 6 /  /  |
 | r6g conventional expert 730 | 1 | - | - | - | - | 6 /  /  |
 | r6g conventional pkgfn3 730 | 0 | 311 | 375 | - | - | 5 /  /  |

@@ -5,8 +5,12 @@
 Runs the conventional lab's POLICY (bofn3 or pkgfn3) for SEED to DAY under round 6c's engine (``r6c``) or round 6g's
 (``r6g``: keepsim on), then, for every node of the aluminum campaign's network, takes the rows the policy fits it on
 (``datasets``) and scores a fresh GP of the same kind on them by 5-fold cross-validation: R^2 of the held-out means
-and the share of held-out rows inside the 95 % interval, per output. It also scores the network's own utility for every
-tested alloy against the utility the lab measured (Spearman's rho). Everything is simulated.
+and the share of held-out rows inside the 95 % interval, per output, both of the latent function (``cover95``, the
+posterior the policies use) and of an observation (``cover95_obs``, the fitted noise added: a held-out row is a noisy
+measurement, so this is the calibration check; a low ``cover95`` beside a good ``cover95_obs`` is an output that is
+mostly noise, not an overconfident GP). It also scores the network's own utility for every tested alloy against the
+utility the lab measured (Spearman's rho), and saves the node rows (gpfit6g_<policy>_s<seed>_d<day>_<engine>.npz, not
+committed: rescore without re-running). Everything is simulated.
 """
 from __future__ import annotations
 
@@ -31,7 +35,7 @@ def cv(X, y, kind, k=5, seed=0):
     if n < 10:
         return dict(n=n)
     idx = np.random.default_rng(seed).permutation(n)
-    pred, sd = np.zeros(n), np.zeros(n)
+    pred, sd, sdo = np.zeros(n), np.zeros(n), np.full(n, np.nan)
     for f in range(k):
         te = idx[f::k]
         tr = np.setdiff1d(idx, te)
@@ -41,10 +45,30 @@ def cv(X, y, kind, k=5, seed=0):
             return dict(n=n, error="no fit")
         m, s = nd.predict(X[te])
         pred[te], sd[te] = m, s
+        sdo[te] = _sd_obs(nd, X[te])
     ss = float(((y - y.mean()) ** 2).sum())
     r2 = 1.0 - float(((y - pred) ** 2).sum()) / ss if ss > 0 else None
     cover = float(np.mean(np.abs(y - pred) <= 1.96 * np.maximum(sd, 1e-12)))
-    return dict(n=n, r2=None if r2 is None else round(r2, 3), cover95=round(cover, 3))
+    out = dict(n=n, r2=None if r2 is None else round(r2, 3), cover95=round(cover, 3))
+    if np.all(np.isfinite(sdo)):
+        out["cover95_obs"] = round(float(np.mean(np.abs(y - pred) <= 1.96 * np.maximum(sdo, 1e-12))), 3)
+    return out
+
+
+def _sd_obs(nd, X):
+    """The predictive standard deviation of an observation at X (the fitted noise added), in y's units; NaN where the
+    node's model has no Gaussian likelihood to add (the check then reports the latent coverage alone)."""
+    try:
+        import torch
+        from twin.opt.gp import DT
+        with torch.no_grad():
+            post = nd.model.posterior(torch.as_tensor(np.asarray(X, float), dtype=DT), observation_noise=True)
+            var = post.variance.squeeze(-1)
+        if var.dim() > 1:                                   # a fully Bayesian node: not scored this way
+            return np.full(len(X), np.nan)
+        return np.sqrt(np.clip(var.numpy(), 1e-12, None)) * nd.ystd
+    except Exception:
+        return np.full(len(X), np.nan)
 
 
 def main():
@@ -70,6 +94,9 @@ def main():
     c, p = tw.campaigns[k], pols[k]
     v = c.view(tw._loop["g"])
     D = p.datasets(v)
+    np.savez_compressed(HERE / f"gpfit6g_{pol}_s{seed}_d{day:g}_{eng}.npz",
+                        **{f"{name}_X": np.asarray(X, float) for name, (X, Ys) in D.items()},
+                        **{f"{name}_y{i}": np.asarray(y, float) for name, (X, Ys) in D.items() for i, y in enumerate(Ys)})
     nodes = {}
     for name, (X, Ys) in D.items():
         kind = p.nodes[name][0].kind if p.nodes.get(name) else "gp"

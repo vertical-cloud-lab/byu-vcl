@@ -97,9 +97,10 @@ def hit(curve, tv):
 
 
 def money_at(r, k, day):
-    """(direct, all-in, whole lab) dollars spent by ``day``, from the row's weekly spend: the campaign's own, that plus
-    its share of the lab's, and everything the lab spent (its capital, facility and labor and both campaigns' spending,
-    scale-up stages included: the video's money)."""
+    """(direct, all-in, whole lab, the lab's equipment) dollars spent by ``day``, from the row's weekly spend: the
+    campaign's own, that plus its share of the lab's, everything the lab spent (its capital, facility and labor and both
+    campaigns' spending, scale-up stages included: the video's money), and of that the equipment it bought (new and
+    used capital, which keeps working after the campaign)."""
     sp = r["r6"]["spend"]
     days = sp["days"]
     share = sp["fixed_share"][k]
@@ -108,7 +109,8 @@ def money_at(r, k, day):
         d = sum(sp["campaigns"][k][cat][i] for cat in DIRECT)
         lab = sum(v[i] for v in sp["lab"].values())
         tot = lab + sum(sum(v[i] for v in sp["campaigns"][kk].values()) for kk in sp["campaigns"])
-        return d, d + share * lab, tot
+        cap = sum(v[i] for c, v in sp["lab"].items() if c.startswith("capital"))
+        return d, d + share * lab, tot, cap
 
     if day <= days[0]:
         return series(0)
@@ -173,25 +175,28 @@ def summarize(rows):
         for k in CAMPS:
             C = dict(targets={}, alloys={}, best={})
             for tn in TARGETS:
-                hs, md, ma, mt = [], [], [], []
+                hs, md, ma, mt, mc = [], [], [], [], []
                 for s, r in seeds.items():
                     h = hit(r["campaigns"][k]["curve_new"], T[tn][k])
                     hs.append(h)
                     if h is not None:
-                        d, a, tt = money_at(r, k, h)
+                        d, a, tt, cp = money_at(r, k, h)
                         md.append(d)
                         ma.append(a)
                         mt.append(tt)
+                        mc.append(cp)
                     else:
                         md.append(None)
                         ma.append(None)
                         mt.append(None)
+                        mc.append(None)
                 n = len(seeds)
                 m = med_censored(hs, n, horizon)
                 # money: the median over the seeds that reached it (with how many did)
                 C["targets"][tn] = dict(n_hit=sum(h is not None for h in hs), median_day=m,
                                         q25=q_censored(hs, 0.25), q75=q_censored(hs, 0.75),
                                         direct_usd=q(md, 0.5), allin_usd=q(ma, 0.5), lab_total_usd=q(mt, 0.5),
+                                        lab_capital_usd=q(mc, 0.5),
                                         per_seed={str(s): h for s, h in zip(seeds, hs)})
             for y in YEARS:
                 if y > horizon:
@@ -206,8 +211,10 @@ def summarize(rows):
             if y > horizon:
                 continue
             tot = [money_at(r, "flaime_al", y)[2] for r in seeds.values()]
+            cap = [money_at(r, "flaime_al", y)[3] for r in seeds.values()]
             na = [sum(sum(1 for t in first_tests(r, kk) if t <= y) for kk in CAMPS) for r in seeds.values()]
-            cards[str(y)] = dict(lab_total_usd=round(q(tot, 0.5), 2), new_alloys=q(na, 0.5),
+            cards[str(y)] = dict(lab_total_usd=round(q(tot, 0.5), 2), lab_capital_usd=round(q(cap, 0.5), 2),
+                                 new_alloys=q(na, 0.5),
                                  usd_per_alloy=round(q([a / max(b, 1) for a, b in zip(tot, na)], 0.5), 2))
         rec["cards"] = cards
         out["|".join(str(x) for x in arm)] = rec
