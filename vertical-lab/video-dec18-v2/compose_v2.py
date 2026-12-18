@@ -1,6 +1,6 @@
 """The v2 fallback cut (issue 577): every frame of shots_v2.json at 1920 x 1080, 30 fps, from graphics_v2.compose
-(the 2D shots, or a PyVista lab frame with its overlay), then H.264 with narration_v2.wav (AAC) and the subtitles
-(narration_v2.srt, soft). Also a 9-frame contact sheet.
+(the 2D shots, or a PyVista lab frame with its overlay), then H.264 with narration_v2.wav (AAC). The subtitles,
+narration_v2.srt, ship beside it, not inside. Also a 9-frame contact sheet.
 
     python3 compose_v2.py --lab /tmp/v2/lab --frames /tmp/v2/frames --out /tmp/v2/fallback_v2.mp4 [--jobs 4]
 
@@ -93,13 +93,12 @@ def main():
                 print(f"{done}/{N} frames, {time.time() - tt:.0f} s", flush=True)
     print(f"frames done in {time.time() - tt:.0f} s", flush=True)
     cmd = ["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", str(Path(a.frames) / "f_%05d.jpg"),
-           "-i", str(HERE / "narration_v2.wav"), "-i", str(HERE / "narration_v2.srt"),
-           "-map", "0:v", "-map", "1:a", "-map", "2:s",
+           "-i", str(HERE / "narration_v2.wav"),
+           "-map", "0:v", "-map", "1:a",
            "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS),
-           "-c:a", "aac", "-b:a", "192k", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
-           "-metadata:s:a:0", "language=eng",
-           # subtitles off until chosen: players that show a default track (VLC, QuickTime) would cover the numbers
-           "-disposition:s:0", "0",
+           "-c:a", "aac", "-b:a", "192k", "-metadata:s:a:0", "language=eng",
+           # no subtitle track inside: an MP4's only subtitle track is always enabled (ffmpeg's movenc enables the first
+           # of each type), and players that show it cover the numbers; narration_v2.srt ships beside the video instead
            "-t", f"{TOTAL:.3f}", "-movflags", "+faststart", a.out]
     subprocess.run(cmd, check=True)
     print("wrote", a.out, flush=True)
