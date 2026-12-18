@@ -201,7 +201,11 @@ objects (727 never shown and skipped, among them the program's own spray and spa
 5.0 M triangles, 724 materials and 430,029 transform keys, with its camera cuts at record frames 0, 384 and 600, the
 three shots' starts. `lpbf/check.py` passes ("all checks passed"): the geometry and motion agree with the record to
 0.0015 mm under every importer convention, the camera exactly, and what is shown on 263,208 actor-frames. The bundle
-is `v3_bundle.tar.zst` on the release (95.1 MB, sha256 `79f976b9…`); the stand-in test of `compose_final_v3.py`
+is `v3_bundle.tar.zst` on the release (95.1 MB, sha256 `79f976b9…`). `record_v3.preview` poses the record's own
+droplet and spark actors at six times, and they match the program's frames
+([`unreal/stills/record_preview_vs_program.jpg`](unreal/stills/record_preview_vs_program.jpg)). A second run of the
+record in the same server gave the same `index.json` and the same keys for everything shown. Only hidden droplet and
+spark slots differed, parked where the first run left them. The stand-in test of `compose_final_v3.py`
 (PyVista frames encoded as parts, one part left out) took 2,385 frames from v2's parts, graded 806 of them, and
 filled the missing part from the fallback.
 
