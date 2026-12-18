@@ -6,7 +6,7 @@ Run it in v1's scene server (../video-dec18/animatic.py serve; the scene builds 
 
     cd ../video-dec18
     python3 animatic.py send '{"cmd":"exec","code":"import sys; sys.path.insert(0, \"../video-dec18-v2\"); import importlib, program_v2 as P2; importlib.reload(P2); A.program = P2.ProgramV2(A)"}'
-    python3 animatic.py send '{"cmd":"render","t0":75.5,"t1":117.0,"fps":30,"out":"/tmp/v2/lab"}'
+    python3 animatic.py send '{"cmd":"render","t0":75.5,"t1":115.3,"fps":30,"out":"/tmp/v2/lab"}'
 
 The ORC session's recorder (unreal/record_dec18.py) can take it the same way: at(t) sets every Scene actor (mesh,
 group matrix, visibility, opacity, colour) and the camera. Two things the Scene does not hold are on the program, as in
@@ -74,7 +74,9 @@ V1_CLOCK = {
 SET_AT = {"atom": np.array([60000.0, 0.0, 0.0]), "plate": np.array([60000.0, 8000.0, 0.0]),
           "edm": np.array([60000.0, 16000.0, 0.0]), "pull": np.array([60000.0, 24000.0, 0.0])}
 SET_SHOT = {"atom": ("L3",), "plate": ("L5",), "edm": ("L6a",), "pull": ("L6b",)}
-L6_EDM_END, L6_PULL_END = 112.0, 117.0       # L6: the EDM beat, the tensile beat, then the real SEM image (2D)
+# L6: the EDM beat, the tensile beat, then the real SEM image (2D). The narration says "break" at about 114.0 s and
+# "a microscope" at 114.7-115.4 s, so the bar breaks at 114.1 s and the SEM image comes in at 115.3 s.
+L6_EDM_END, L6_PULL_END = 111.8, 115.3
 PLATE_TOP = SET_AT["plate"] + np.array([0.0, 0.0, 900.0])          # L5: the build plate's top centre
 # L5: where each part type's label points (plate coordinates, mm; the plate's top at z=0)
 PLATE_ANCHORS = {"single_tracks": (-12.0, 71.0, 1.0), "thin_walls": (-6.5, 37.0, 22.0), "cubes": (-46.0, 32.0, 5.0),
@@ -435,7 +437,7 @@ class ProgramV2:
             self.sc.alpha[nm] = 0.0
 
     def _build_edm(self):
-        """L6, 108.5-112 s: the same plate on its edge in the wire EDM's work tank, the parts pointing at the camera,
+        """L6, 108.5-111.8 s: the same plate on its edge in the wire EDM's work tank, the parts pointing at the camera,
         the brass wire between its guides running along the plate's face just under them; sparks where it cuts;
         each part drops a little once the wire is past it."""
         pv = _pv()
@@ -473,7 +475,7 @@ class ProgramV2:
             self.sc.alpha[nm] = 0.0
 
     def _build_pull(self):
-        """L6, 112-117 s: a sub-size E8 bar in the tensile tester's wedge grips. Uniform stretch to about 15 %, then
+        """L6, 111.8-115.3 s: a sub-size E8 bar in the tensile tester's wedge grips. Uniform stretch to about 15 %, then
         a neck at the middle, then the break; the upper half goes up with the crosshead. The bar is 104 slices of
         the gauge and fillets (0.5 mm each, so the fillets and the neck read as curves, not steps), scaled per frame,
         and two grip ends (so the moves are transforms, not new meshes)."""
@@ -988,11 +990,11 @@ class ProgramV2:
     # ------------------------------------------------------------------------------------------------ L6 tensile
     def pull_state(self, t):
         """(elongation of the gauge in mm, neck depth 0..0.5, broken, separation mm) at time t."""
-        tau = t - 112.0
-        e = 7.8 * smooth(tau / 3.0) + 1.6 * smooth((tau - 3.0) / 1.2)      # about 15 % of 52 mm, then the neck
-        neck = 0.48 * smooth((tau - 2.6) / 1.6) ** 1.6
-        broken = tau >= 4.25
-        sep = 14.0 * smooth((tau - 4.25) / 0.35) if broken else 0.0
+        tau = t - L6_EDM_END                                                # 0 at 111.8 s
+        e = 7.8 * smooth(tau / 2.0) + 1.6 * smooth((tau - 1.85) / 0.45)    # about 15 % of 52 mm, then the neck
+        neck = 0.48 * smooth((tau - 1.45) / 0.8) ** 1.6                     # 113.25-114.05 s
+        broken = tau >= 2.3                                                 # 114.1 s, on "break"
+        sep = 14.0 * smooth((tau - 2.3) / 0.35) if broken else 0.0          # then 0.85 s of the broken halves
         return e, neck, broken, sep
 
     def _pull_at(self, b, t):
@@ -1078,7 +1080,7 @@ class ProgramV2:
             return cam(pos, foc)
         if b in ("L6b", "L6c"):
             c = self.pull_c
-            v = ramp(t, 112.0, 117.0)
+            v = ramp(t, L6_EDM_END, L6_PULL_END)
             foc = c + np.array([0.0, 0.0, 4.0 + 6.0 * v])
             pos = lerp(c + np.array([120.0, -330.0, 70.0]), c + np.array([62.0, -170.0, 36.0]), ease(v))
             return cam(pos, foc)

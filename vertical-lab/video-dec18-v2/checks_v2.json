@@ -44,10 +44,10 @@
    "n_fail": 0
   },
   "L6": {
-   "frames": 120,
+   "frames": 360,
    "min_clear_mm": 149.4,
    "nearest": "v2_pull/grip_upper",
-   "at_s": 116.9,
+   "at_s": 115.267,
    "fails": [],
    "n_fail": 0
   },
@@ -285,7 +285,7 @@
   }
  },
  "seconds": 84.9,
- "rechecked": "L2 (the press's guard now moves), Y2 and Y3 (their clock) after the fixes of 18 Dec 00:50 UTC",
+ "rechecked": "L2 (the press's guard now moves), Y2 and Y3 (their clock) after the fixes of 18 Dec 00:50 UTC; L6 at 30 fps (every frame) after its retiming of 18 Dec 01:17 UTC (the tensile beat 111.8-115.3 s, the SEM image from 115.3 s)",
  "arm_audit": {
   "how": "the repo's collide.Auditor (round 11 rules, FCL on the drawn meshes) on every frame of the shots with arms, driven through ProgramV2.at(t) with v1's carrier events on the V1_CLOCK; report() only, so v1's out/collisions/video_dec18.json is untouched",
   "L1_L4_first_pass": {

@@ -201,13 +201,14 @@ SHOTS = [
       inset="lpbf_here", stations=["lpbf"], unreal=True,
       narration=[(98.8, "One build plate holds every kind of test part, and each shape feeds its own measurement.")],
       sources=["scene", "network"]),
-    S("L6", "P3", 108.5, 120.5, "closeup", "Simulated (108.5-117 s), Real (SEM, 117-120.5 s)",
-      "108.5-112 s: wire EDM cuts the parts free of the plate, the wire running along the plate just under them, "
-      "sparks at the cut. 112-117 s: an E8 bar in the tensile grips stretches, necks and breaks. 117-120.5 s: a real "
+    S("L6", "P3", 108.5, 120.5, "closeup", "Simulated (108.5-115.3 s), Real (SEM, 115.3-120.5 s)",
+      "108.5-111.8 s: wire EDM cuts the parts free of the plate, the wire running along the plate just under them, "
+      "sparks at the cut. 111.8-115.3 s: an E8 bar in the tensile grips stretches, necks and breaks (at 114.1 s, on "
+      "the word 'break'). 115.3-120.5 s, from the words 'a microscope': a real "
       "SEM image of the lab's own ultrasonically atomized Al 4047 powder, a slow push-in. Inset: E8 bars, then "
       "Tensile, then Microscopy lit.",
       "three continuous moves: a slide along the wire, a slow push-in on the bar, a push-in on the SEM image",
-      on_screen=[T(117.1, 120.3, "Real SEM: the lab's own Al 4047 powder", "credit")],
+      on_screen=[T(115.4, 120.3, "Real SEM: the lab's own Al 4047 powder", "credit")],
       inset="e8_bars>tensile>microscopy", stations=["edm", "tensile", "sem"], unreal=True,
       narration=[(108.8, "Wire EDM cuts the parts free. Bars are pulled until they neck and break, and a microscope "
                          "shows the structure behind each result.")],

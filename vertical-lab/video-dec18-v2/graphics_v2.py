@@ -31,6 +31,7 @@ sys.path.insert(0, str(HERE))
 import gfx_v2 as G  # noqa: E402
 from gfx_v2 import AUTO, BG, CONV, INK, INK2, INK3, LINE, LIT, NODE, W, H, Canvas, ease, fade, mix, ramp  # noqa
 import network_v2 as NW  # noqa: E402
+from program_v2 import L6_EDM_END, L6_PULL_END  # noqa: E402  (L6: the tensile beat, then the real SEM image)
 
 LAB = HERE.parent
 FOOT = LAB / "out" / "footage"
@@ -53,7 +54,7 @@ def shot_at(t):
 
 
 def is_graphic(t):
-    return shot_at(t) in GRAPHIC or (shot_at(t) == "L6" and t >= 117.0)
+    return shot_at(t) in GRAPHIC or (shot_at(t) == "L6" and t >= L6_PULL_END)
 
 
 # ------------------------------------------------------------------------------------------------------ images
@@ -374,10 +375,10 @@ def h1(t):
 def sem(t):
     c = Canvas(bg=BG)
     im = img(str(FOOT / "sem_c3k0n5_1.png"), (0, 0, 1536, 1000))        # the instrument's info bar cropped off
-    ken_burns(c, im, 1.0 + 0.10 * ramp(t, 117.0, 120.5), 0.55, 0.48)
+    ken_burns(c, im, 1.0 + 0.10 * ramp(t, L6_PULL_END, 120.5), 0.55, 0.48)
     band(c, 860, H, a=0.9)
     c.text(40, H - 40, "Real SEM: the lab's own Al 4047 powder", 56, INK, "Semibold", anchor="ls",
-           a=fade(t, 117.1, 120.3, 0.25))
+           a=fade(t, L6_PULL_END + 0.1, 120.3, 0.25))
     G.tag(c, "Real")
     return c
 
@@ -396,7 +397,7 @@ def frame(t: float):
         return h1(t).convert("RGB")
     if s == "H2":
         return NW.draw(t).convert("RGB")
-    if s == "L6" and t >= 117.0:
+    if s == "L6" and t >= L6_PULL_END:
         c = sem(t)
         inset(c, t)
         return _dip(c.image().convert("RGB"), 1.0 - ramp(t, 120.05, 120.5))   # down to dark before the years
@@ -411,7 +412,7 @@ def _dip(im: Image.Image, k: float) -> Image.Image:
 # ------------------------------------------------------------------------------------------------------ overlays
 INSET_SCHEDULE = [(75.5, "composition"), (81.9, "ultrasonic"), (93.5, "powder_qc"), (98.5, "lpbf_here"),
                   (103.5, "single_tracks"), (104.5, "thin_walls"), (105.5, "cubes"), (106.5, "artifact"),
-                  (107.5, "e8_bars"), (112.0, "tensile"), (117.0, "microscopy")]
+                  (107.5, "e8_bars"), (L6_EDM_END, "tensile"), (L6_PULL_END, "microscopy")]
 L5_LABELS = [(103.5, "single_tracks", "Single tracks → melt pool"), (104.5, "thin_walls", "Thin walls → cracking"),
              (105.5, "cubes", "Cubes → density"), (106.5, "artifact", "Artifact → geometry"),
              (107.5, "e8_bars", "E8 bars → tensile")]

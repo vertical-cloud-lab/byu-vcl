@@ -30,14 +30,14 @@ git fetch origin claude/twin-round6 && python3 twin_v2.py                       
 # lab frames: start v1's scene server, load the v2 program into it, render each lab shot's frames
 cd ../video-dec18 && python3 animatic.py serve &                                # about 2 min to build the scene
 python3 animatic.py send '{"cmd": "exec", "code": "import sys, importlib; sys.path.insert(0, \"<abs path>/video-dec18-v2\"); import program_v2 as P2; A.program = P2.ProgramV2(A, getattr(A.program, \"alpha0\", None))"}'
-python3 animatic.py send '{"cmd": "render", "t0": 75.5, "t1": 117.0, "fps": 30, "out": "/tmp/v2/lab"}' 3600   # L1-L6b
+python3 animatic.py send '{"cmd": "render", "t0": 75.5, "t1": 115.3, "fps": 30, "out": "/tmp/v2/lab"}' 3600   # L1-L6b
 python3 animatic.py send '{"cmd": "render", "t0": 120.5, "t1": 170.5, "fps": 30, "out": "/tmp/v2/lab"}' 3600  # Y and C
 # camera checks, through the same server: C.run(A, ".../checks_v2.json", fps=10) with check_cams_v2 imported as C
 
 cd ../video-dec18-v2 && python3 compose_v2.py --jobs 4                         # /tmp/v2/fallback_v2.mp4 + contact sheet
 ```
 
-The scene server takes absolute paths, because its working directory is `vertical-lab`. A render defaults to 15 fps, so pass `"fps": 30`, and it skips frames that already exist unless it is sent `"overwrite": true`. L6c (117.0-120.5 s, the SEM image) has no lab frames. L frames take about 0.3 s each and wide frames about 1 s.
+The scene server takes absolute paths, because its working directory is `vertical-lab`. A render defaults to 15 fps, so pass `"fps": 30`, and it skips frames that already exist unless it is sent `"overwrite": true`. L6c (115.3-120.5 s, the SEM image) has no lab frames. L frames take about 0.3 s each and wide frames about 1 s.
 
 ## Where the numbers come from
 

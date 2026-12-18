@@ -698,13 +698,13 @@
     3615
    ],
    "kind": "closeup",
-   "tag": "Simulated (108.5-117 s), Real (SEM, 117-120.5 s)",
-   "picture": "108.5-112 s: wire EDM cuts the parts free of the plate, the wire running along the plate just under them, sparks at the cut. 112-117 s: an E8 bar in the tensile grips stretches, necks and breaks. 117-120.5 s: a real SEM image of the lab's own ultrasonically atomized Al 4047 powder, a slow push-in. Inset: E8 bars, then Tensile, then Microscopy lit.",
+   "tag": "Simulated (108.5-115.3 s), Real (SEM, 115.3-120.5 s)",
+   "picture": "108.5-111.8 s: wire EDM cuts the parts free of the plate, the wire running along the plate just under them, sparks at the cut. 111.8-115.3 s: an E8 bar in the tensile grips stretches, necks and breaks (at 114.1 s, on the word 'break'). 115.3-120.5 s, from the words 'a microscope': a real SEM image of the lab's own ultrasonically atomized Al 4047 powder, a slow push-in. Inset: E8 bars, then Tensile, then Microscopy lit.",
    "camera": "three continuous moves: a slide along the wire, a slow push-in on the bar, a push-in on the SEM image",
    "on_screen": [
     {
      "t": [
-      117.1,
+      115.4,
       120.3
      ],
      "text": "Real SEM: the lab's own Al 4047 powder",

@@ -5,7 +5,7 @@
     python3 compose_v2.py --lab /tmp/v2/lab --frames /tmp/v2/frames --out /tmp/v2/fallback_v2.mp4 [--jobs 4]
 
 The lab frames come from the scene server (../video-dec18/animatic.py serve, with program_v2.ProgramV2 loaded):
-``render`` from 75.5 to 117.0 s and from 120.5 to 170.5 s at 30 fps, files lab_<frame>.png.
+``render`` from 75.5 to 115.3 s and from 120.5 to 170.5 s at 30 fps, files lab_<frame>.png.
 """
 from __future__ import annotations
 
