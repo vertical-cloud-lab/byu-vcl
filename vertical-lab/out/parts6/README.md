@@ -166,7 +166,7 @@ Code: [`../../twin/parts6/`](../../twin/parts6/).
 cd vertical-lab
 python -m twin.parts6.dagfig                      # fig/dag_<part>.png, fig/dag_all.png
 python -m twin.parts6.stations                    # stations.md, fig/dag_floor_<part>.png
-python -m twin.parts6.bench run --days 1826 --seeds 24 --workers 3    # runs/runs.jsonl (resumes; about 3 h)
+python -m twin.parts6.bench run --days 1826 --seeds 24 --workers 4    # runs/runs.jsonl (resumes; about 3.5 h on 4 vCPUs)
 python -m twin.parts6.report                      # summary.json, tables.md, fig/gates.png, fig/curves.png
 python -m twin.parts6.compare                     # compare.md: before-4cd5c94/runs.jsonl against runs/runs.jsonl
 python -m twin.parts6.why_conv                    # why_conventional_p6.md, why_conventional_p3.md (about a minute: the conventional arm only)
@@ -320,6 +320,17 @@ market family where the exact part is too small to count, and says so in `unit_c
   870 C, and its fatigue at 650 C) follow each family's trend and are not fitted to data, and the minima are the
   twin's earlier stand-ins, held as the parts' design needs. P3's result rests most on them (see the table in
   [the rerun](#the-rerun-with-thread-3s-property-checks)).
+- **Nothing in the twin checks the horn's fatigue strength now.** Thread 3 tests the horn in vibration at the part
+  level (P6-T06). The twin judges G4 on the part's feature margin and on its tensile, density and defects margin, not
+  on fatigue strength. Against the old 70 MPa stand-in, the conventional lab's candidates at design values now have a
+  median true fatigue margin of -0.017 (+0.071 when the screen checked it;
+  [trace](why_conventional_p6.md)). If P6-T06 is sensitive to fatigue strength, the twin is optimistic about P6's G4,
+  at least for the conventional lab.
+- **The conventional lab has no fatigue lever for cobalt-chrome.** Its rules answer a fatigue verdict by raising the
+  heat treatment toward HIP on Ti-6Al-4V and IN625, and by re-windowing the laser on everything else. With fatigue at
+  650 C binding at its starting composition, that leaves it re-windowing on P3 ([trace](why_conventional_p3.md)). A
+  metallurgist would more likely add carbon or molybdenum for strength, so its P3 result (no seed qualifies) is partly
+  the rulebook's. The rerun keeps the rules as they were.
 - **The conventional lab stalls in two seeds on the Ti-6Al-4V parts.** In seeds 4 and 12 its lots come out below one
   bars plate (a usable fraction of 2-10 % at its starting superheat, at most 12 atomizer runs a lot). Its rules raise
   the superheat only after a coupon window, not after a short lot, so it makes lot after lot and never finishes a bars
