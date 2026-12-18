@@ -65,9 +65,11 @@ Round 6g (PR 427, 2026-12-18): days and money to each target, by lab and planner
 | r6c vertical parallel fast 3652  | 12 | 77 | 104 | 307 (219-673) | 11/12 | $824k | $3695k | never (5/12) | 634 / 1002 / 1727 | 0.778 / 0.779 / 0.789 |
 | r6c vertical parallel fast reorder 730 no6c-stock | 16 | 73 | 130 | 229 (162-615) | 12/16 | $374k | $3140k | never (1/16) | 687 /  /  | 0.777 /  /  |
 | r6c vertical wait fast 730  | 16 | 287 | 301 | 474 (306-never) | 11/16 | $472k | $3281k | never (3/16) | 214 /  /  | 0.777 /  /  |
+| r6g conventional external bofn3 730  | 1 | 136 | 136 | 263 (263-263) | 1/1 | $162k | $222k | 649 (1/1) | 92 /  /  | 0.813 /  /  |
 | r6g conventional external bofn3 730 no6g-atomstd | 2 | 189 | 189 | never (337-never) | 1/2 | $178k | $250k | never (0/2) | 29 /  /  | 0.744 /  /  |
 | r6g conventional external expert 730  | 3 | 77 | 351 | never (618-never) | 1/3 | $376k | $521k | never (0/3) | 184 /  /  | 0.747 /  /  |
 | r6g conventional external pkgfn3 365 no6g-atomstd | 2 | 238 | 249 | 284 (270-299) | 2/2 | $141k | $198k | never (1/2) |  /  /  |  /  /  |
+| r6g conventional external pkgfn3 730  | 3 | 147 | 196 | 274 (243-277) | 3/3 | $168k | $224k | 449 (2/3) | 84 /  /  | 0.827 /  /  |
 | r6g conventional external pkgfn3 730 no6g-atomstd | 3 | 227 | 249 | 270 (254-299) | 3/3 | $159k | $212k | 429 (2/3) | 52 /  /  | 0.818 /  /  |
 | r6g vertical parallel expert 730  | 3 | 75 | 249 | 389 (347-never) | 2/3 | $575k | $3498k | never (0/3) | 229 /  /  | 0.75 /  /  |
 
@@ -134,9 +136,11 @@ Round 6g (PR 427, 2026-12-18): days and money to each target, by lab and planner
 | r6c vertical parallel fast 3652  | 12 | 183 | 193 | 370 (282-534) | 12/12 | $1659k | $3126k | 422 (12/12) | 322 / 609 / 1176 | 0.736 / 0.745 / 0.749 |
 | r6c vertical parallel fast reorder 730 no6c-stock | 16 | 274 | 276 | 318 (291-447) | 15/16 | $908k | $2404k | 410 (15/16) | 295 /  /  | 0.734 /  /  |
 | r6c vertical wait fast 730  | 16 | 314 | 317 | 397 (340-461) | 15/16 | $1879k | $3332k | 438 (13/16) | 328 /  /  | 0.735 /  /  |
+| r6g conventional external bofn3 730  | 1 | 282 | 282 | never | 0/1 |  |  | never (0/1) | 4 /  /  | 0.681 /  /  |
 | r6g conventional external bofn3 730 no6g-atomstd | 2 | 309 | never | never | 0/2 |  |  | never (0/2) | 3 /  /  | 0.64 /  /  |
 | r6g conventional external expert 730  | 3 | 725 | never | never | 0/3 |  |  | never (0/3) | 6 /  /  | 0.623 /  /  |
 | r6g conventional external pkgfn3 365 no6g-atomstd | 2 | never | never | never | 0/2 |  |  | never (0/2) |  /  /  |  /  /  |
+| r6g conventional external pkgfn3 730  | 3 | 384 | 384 | never | 0/3 |  |  | never (0/3) | 4 /  /  | 0.673 /  /  |
 | r6g conventional external pkgfn3 730 no6g-atomstd | 3 | 311 | 375 | never | 0/3 |  |  | never (0/3) | 4 /  /  | 0.665 /  /  |
 | r6g vertical parallel expert 730  | 3 | 365 | 379 | 451 (400-466) | 3/3 | $1490k | $3036k | 451 (2/3) | 81 /  /  | 0.722 /  /  |
 

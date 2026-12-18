@@ -4,7 +4,7 @@
  "made_by": "python -m twin.bench6 plan g_arms --name r6g_arms_orc --jobs 8 --where heavy",
  "where": "heavy",
  "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7",
- "commit": "21777eb2ec5e7042e3c10d320062a6cbbef4d5cd",
+ "commit": "795f16693481b6e9247114c830718e100e29e418",
  "twin_dirty": false,
  "hours": 19.0,
  "workers": 4,

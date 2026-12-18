@@ -123,7 +123,8 @@ def main(argv):
     handles = [plt.Line2D([], [], marker="s", ls="", color=c, ms=8, label=l) for c, l in LAB.values()]
     fig.legend(handles=handles, loc="upper right", frameon=False, fontsize=9, ncol=2)
     fig.suptitle("Round 6g: days and money to each target, by lab and planner (simulated; the pilots are 2-year "
-                 "runs of 4 seeds, tier 1 an older engine)", fontsize=11, color=INK, x=0.01, ha="left")
+                 "runs of a few seeds, n beside each; tier 1 is an older engine)", fontsize=11, color=INK, x=0.01,
+                 ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     out = HERE / "fig6g.png"
     fig.savefig(out, dpi=150)

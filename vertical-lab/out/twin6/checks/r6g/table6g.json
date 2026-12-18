@@ -16791,6 +16791,155 @@
    }
   }
  },
+ "r6g|conventional|external|bofn3|generous|730|": {
+  "arm": {
+   "engine": "r6g",
+   "lab": "conventional",
+   "plan": "external",
+   "policy": "bofn3",
+   "stock": "generous",
+   "days": 730,
+   "extra": ""
+  },
+  "seeds": [
+   0
+  ],
+  "n": 1,
+  "campaigns": {
+   "flaime_al": {
+    "targets": {
+     "T1": {
+      "n_hit": 1,
+      "median_day": 136.494,
+      "q25": 136.494,
+      "q75": 136.494,
+      "direct_usd": 122977.08300571427,
+      "allin_usd": 153550.18677523808,
+      "lab_total_usd": 295175.2531057143,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 136.494
+      }
+     },
+     "T2": {
+      "n_hit": 1,
+      "median_day": 136.494,
+      "q25": 136.494,
+      "q75": 136.494,
+      "direct_usd": 122977.08300571427,
+      "allin_usd": 153550.18677523808,
+      "lab_total_usd": 295175.2531057143,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 136.494
+      }
+     },
+     "T3": {
+      "n_hit": 1,
+      "median_day": 263.4,
+      "q25": 263.4,
+      "q75": 263.4,
+      "direct_usd": 161706.49657142855,
+      "allin_usd": 222276.07809523807,
+      "lab_total_usd": 412767.51885714283,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 263.4
+      }
+     },
+     "W5": {
+      "n_hit": 1,
+      "median_day": 648.525,
+      "q25": 648.525,
+      "q75": 648.525,
+      "direct_usd": 359942.0412142857,
+      "allin_usd": 514129.1710714285,
+      "lab_total_usd": 903210.926,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 648.525
+      }
+     }
+    },
+    "alloys": {
+     "730": 92
+    },
+    "best": {
+     "730": 0.813
+    }
+   },
+   "onr_cu": {
+    "targets": {
+     "T1": {
+      "n_hit": 1,
+      "median_day": 282.054,
+      "q25": 282.054,
+      "q75": 282.054,
+      "direct_usd": 138245.8907857143,
+      "allin_usd": 170715.53782571427,
+      "lab_total_usd": 432844.19857142854,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 282.054
+      }
+     },
+     "T2": {
+      "n_hit": 1,
+      "median_day": 282.054,
+      "q25": 282.054,
+      "q75": 282.054,
+      "direct_usd": 138245.8907857143,
+      "allin_usd": 170715.53782571427,
+      "lab_total_usd": 432844.19857142854,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 282.054
+      }
+     },
+     "T3": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "lab_capital_usd": null,
+      "per_seed": {
+       "0": null
+      }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "lab_capital_usd": null,
+      "per_seed": {
+       "0": null
+      }
+     }
+    },
+    "alloys": {
+     "730": 4
+    },
+    "best": {
+     "730": 0.681
+    }
+   }
+  },
+  "cards": {
+   "730": {
+    "lab_total_usd": 996542.69,
+    "lab_capital_usd": 0.0,
+    "new_alloys": 96,
+    "usd_per_alloy": 10380.65
+   }
+  }
+ },
  "r6g|conventional|external|bofn3|generous|730|no6g-atomstd": {
   "arm": {
    "engine": "r6g",
@@ -17258,6 +17407,173 @@
    }
   },
   "cards": {}
+ },
+ "r6g|conventional|external|pkgfn3|generous|730|": {
+  "arm": {
+   "engine": "r6g",
+   "lab": "conventional",
+   "plan": "external",
+   "policy": "pkgfn3",
+   "stock": "generous",
+   "days": 730,
+   "extra": ""
+  },
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "n": 3,
+  "campaigns": {
+   "flaime_al": {
+    "targets": {
+     "T1": {
+      "n_hit": 3,
+      "median_day": 147.4,
+      "q25": 128.65,
+      "q75": 218.65,
+      "direct_usd": 135831.97985714284,
+      "allin_usd": 165225.85438095237,
+      "lab_total_usd": 307464.7134285714,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 147.4,
+       "1": 218.65,
+       "2": 128.65
+      }
+     },
+     "T2": {
+      "n_hit": 3,
+      "median_day": 196.442,
+      "q25": 147.4,
+      "q75": 253.675,
+      "direct_usd": 154165.35926,
+      "allin_usd": 197958.04563714287,
+      "lab_total_usd": 320471.33258,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 147.4,
+       "1": 253.675,
+       "2": 196.442
+      }
+     },
+     "T3": {
+      "n_hit": 3,
+      "median_day": 274.442,
+      "q25": 242.525,
+      "q75": 277.4,
+      "direct_usd": 167568.427,
+      "allin_usd": 224241.20396666665,
+      "lab_total_usd": 405839.61571428564,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 242.525,
+       "1": 274.442,
+       "2": 277.4
+      }
+     },
+     "W5": {
+      "n_hit": 2,
+      "median_day": 449.467,
+      "q25": 324.504,
+      "q75": null,
+      "direct_usd": 183794.5252342857,
+      "allin_usd": 255778.71781333332,
+      "lab_total_usd": 422004.4978857143,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": null,
+       "1": 324.504,
+       "2": 449.467
+      }
+     }
+    },
+    "alloys": {
+     "730": 84
+    },
+    "best": {
+     "730": 0.827
+    }
+   },
+   "onr_cu": {
+    "targets": {
+     "T1": {
+      "n_hit": 3,
+      "median_day": 384.099,
+      "q25": 263.648,
+      "q75": 386.767,
+      "direct_usd": 124564.97225714286,
+      "allin_usd": 167554.08621333333,
+      "lab_total_usd": 486218.45416714286,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 386.767,
+       "1": 384.099,
+       "2": 263.648
+      }
+     },
+     "T2": {
+      "n_hit": 3,
+      "median_day": 384.099,
+      "q25": 263.648,
+      "q75": 670.659,
+      "direct_usd": 124564.97225714286,
+      "allin_usd": 167554.08621333333,
+      "lab_total_usd": 486218.45416714286,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 670.659,
+       "1": 384.099,
+       "2": 263.648
+      }
+     },
+     "T3": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "lab_capital_usd": null,
+      "per_seed": {
+       "0": null,
+       "1": null,
+       "2": null
+      }
+     },
+     "W5": {
+      "n_hit": 0,
+      "median_day": null,
+      "q25": null,
+      "q75": null,
+      "direct_usd": null,
+      "allin_usd": null,
+      "lab_total_usd": null,
+      "lab_capital_usd": null,
+      "per_seed": {
+       "0": null,
+       "1": null,
+       "2": null
+      }
+     }
+    },
+    "alloys": {
+     "730": 4
+    },
+    "best": {
+     "730": 0.673
+    }
+   }
+  },
+  "cards": {
+   "730": {
+    "lab_total_usd": 985367.95,
+    "lab_capital_usd": 0.0,
+    "new_alloys": 88,
+    "usd_per_alloy": 11197.36
+   }
+  }
  },
  "r6g|conventional|external|pkgfn3|generous|730|no6g-atomstd": {
   "arm": {
