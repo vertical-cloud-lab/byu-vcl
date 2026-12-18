@@ -34,7 +34,7 @@ mkdir -p "$ROOT" "$BUNDLES" "$FRAMES" "$OUT" "$LOGS" "$RUN"
 DDC="$LPBF_WORK/ue/ddc"
 mkdir -p "$DDC" 2>/dev/null || true
 UE_ENV="env UE-LocalDataCachePath=$DDC"
-UE_FLAGS="-RenderOffscreen -unattended -nosplash -nosound -nopause -stdout -FullStdOutLogOutput"
+UE_FLAGS="-RenderOffscreen -unattended -nosplash -nosound -nopause -stdout -FullStdOutLogOutput ${UE_EXTRA_FLAGS:-}"
 
 # UnrealEditor refuses to run as root. If we are root, everything Unreal runs as the user ue4 (made by setup.sh).
 UE_USER="${LPBF_UE_USER:-ue4}"

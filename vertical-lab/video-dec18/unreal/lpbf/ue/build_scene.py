@@ -548,6 +548,32 @@ def stage_camera(seq):
             fch.add_key(unreal.FrameNumber(int(k[0])), float(k[13]), interpolation=const)
             last = k[13]
             n += 1
+    # video-dec18-v2 (issue 577): depth of field, from look.json's "dof": {"focus_cm": [[frame, cm], ...],
+    # "aperture": [[frame, f-number], ...]}. Without it the camera keeps no focus (everything sharp), as before.
+    dof = LOOK.get("dof") or {}
+    if dof.get("focus_cm"):
+        try:
+            focus = cc.get_editor_property("focus_settings")
+            setp(focus, focus_method=enum("CameraFocusMethod", "MANUAL"),
+                 manual_focus_distance=float(dof["focus_cm"][0][1]))
+            cc.set_editor_property("focus_settings", focus)
+            lin_ = enum("MovieSceneKeyInterpolation", "LINEAR")
+            dt = cb.add_track(unreal.MovieSceneFloatTrack)
+            dt.set_property_name_and_path("ManualFocusDistance", "FocusSettings.ManualFocusDistance")
+            dch = whole(dt.add_section()).get_all_channels()[0]
+            for f, d in dof["focus_cm"]:
+                dch.add_key(unreal.FrameNumber(int(f)), float(d), interpolation=lin_)
+            n += len(dof["focus_cm"])
+            if dof.get("aperture"):
+                at = cb.add_track(unreal.MovieSceneFloatTrack)
+                at.set_property_name_and_path("CurrentAperture", "CurrentAperture")
+                ach = whole(at.add_section()).get_all_channels()[0]
+                for f, a_ in dof["aperture"]:
+                    ach.add_key(unreal.FrameNumber(int(f)), float(a_), interpolation=lin_)
+                n += len(dof["aperture"])
+            RESULT["dof"] = dict(focus_keys=len(dof["focus_cm"]), aperture_keys=len(dof.get("aperture") or []))
+        except Exception as e:
+            note("depth of field keys: %s" % str(e).splitlines()[0][:160], True)
     # camera cuts: one section per shot, all on the same camera
     try:
         cut_track = seq.add_track(unreal.MovieSceneCameraCutTrack)
@@ -818,6 +844,63 @@ def stage_lightkeys():
         except Exception as e:
             note("spot colour: %s" % str(e).splitlines()[0][:120], True)
         out["spot%d" % i] = keyed(lc, "Intensity", sp["keys"], float(sp.get("candela", 6.0)))
+    # video-dec18-v2 (issue 577): extra directional lights with keyed intensity in lux (the years' cool moon light)
+    for i, dl in enumerate(lk.get("dirs") or []):
+        try:
+            a = eas.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 1200),
+                                           unreal.Rotator(roll=0.0, pitch=float(dl.get("pitch", -40.0)),
+                                                          yaw=float(dl.get("yaw", 120.0))))
+            a.set_actor_label("Glow%s%d" % (dl.get("label", "Dir"), i))
+            lc = a.light_component
+            lc.set_mobility(enum("ComponentMobility", "MOVABLE"))
+            c = dl.get("color", [0.6, 0.7, 1.0])
+            setp(lc, intensity=0.0, cast_shadows=bool(dl.get("shadows", False)), light_source_angle=8.0)
+            try:
+                lc.set_light_color(unreal.LinearColor(c[0], c[1], c[2], 1.0))
+            except Exception as e:
+                note("directional light colour: %s" % str(e).splitlines()[0][:120], True)
+            out["dir%d" % i] = keyed(lc, "Intensity", dl["keys"], float(dl.get("lux", 0.5)))
+        except Exception as e:
+            note("directional light %d: %s" % (i, str(e).splitlines()[0][:160]), True)
+    # video-dec18-v2 (issue 577): point lights, each at a fixed place ("pos_mm") or riding on the object whose actor
+    # name is "attach" (the laser spot, the EDM wire), with keyed intensity in candela as the spots above
+    labels = {}
+    for o in SC.get("objects", []):
+        labels.setdefault(o.get("label"), []).append(o["id"])
+    for i, pt in enumerate(lk.get("points") or []):
+        try:
+            loc = unreal.Vector(0, 0, 0)
+            if pt.get("pos_mm"):
+                p = pt["pos_mm"]
+                loc = unreal.Vector(p[0] * 0.1, -p[1] * 0.1, p[2] * 0.1)
+            a = eas.spawn_actor_from_class(unreal.PointLight, loc, unreal.Rotator())
+            a.set_actor_label("GlowPt%d" % i)
+            lc = a.get_component_by_class(unreal.PointLightComponent) or a.light_component
+            lc.set_mobility(enum("ComponentMobility", "MOVABLE"))
+            try:
+                setp(lc, intensity_units=enum("LightUnits", "CANDELAS"))
+            except Exception:
+                pass
+            c = pt.get("color", [1.0, 0.6, 0.3])
+            setp(lc, intensity=0.0, attenuation_radius=float(pt.get("radius_cm", 100.0)),
+                 source_radius=float(pt.get("source_radius_cm", 0.5)), cast_shadows=bool(pt.get("shadows", False)))
+            try:
+                lc.set_light_color(unreal.LinearColor(c[0], c[1], c[2], 1.0))
+            except Exception as e:
+                note("point light colour: %s" % str(e).splitlines()[0][:120], True)
+            if pt.get("attach"):
+                ids = labels.get(pt["attach"]) or []
+                host = actors.get("o%04d" % ids[0]) if ids else None
+                if host is None:
+                    note("point light %d: no object named %s to ride on" % (i, pt["attach"]), True)
+                else:
+                    rule = unreal.AttachmentRule
+                    a.attach_to_actor(host, "", rule.SNAP_TO_TARGET, rule.KEEP_RELATIVE, rule.KEEP_WORLD, False)
+                    off = pt.get("offset_mm") or [0.0, 0.0, 0.0]
+                    a.set_actor_relative_location(unreal.Vector(off[0] * 0.1, -off[1] * 0.1, off[2] * 0.1), False, False)
+            out["point%d" % i] = keyed(lc, "Intensity", pt["keys"], float(pt.get("candela", 1.0)))
+        except Exception as e:
+            note("point light %d: %s" % (i, str(e).splitlines()[0][:160]), True)
     RESULT["light_keys"] = out
     log("light keys: %s" % out)
     EAL.save_loaded_asset(seq)
