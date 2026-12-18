@@ -1,0 +1,161 @@
+{
+ "job_id": "16504654",
+ "mode": "all",
+ "tags": "_L5 _L3 _L1 _L2 _L4 _L6 _Y2 _Y1 _Y3 _C1 _C2",
+ "node": "<a cs2 node>",
+ "partition": "cs2",
+ "qos": "gstandby",
+ "gpu": "NVIDIA H100 80GB HBM3, 580.196.11\nNVIDIA H100 80GB HBM3, 580.196.11",
+ "utc_start": "2026-12-18T05:23:37Z",
+ "utc_end": "2026-12-18T05:51:42Z",
+ "commit": "3c74aec407552ade0827b4d62d1f66769ae55375",
+ "engine": "Unreal Engine 5.8.4 (the lab's kept copy, MANIFEST.txt in the group directory)",
+ "command": "sbatch render_v2.sbatch MODE=all TAGS=_L5 _L3 _L1 _L2 _L4 _L6 _Y2 _Y1 _Y3 _C1 _C2",
+ "inputs": [
+  {
+   "path": "work/lpbf/bundles/v2/scene.json",
+   "bytes": 1898978,
+   "sha256": "40eda2f63859c396a62dfe40d4325c6ec95939dcd75b183a25aff1e3e5b60da7"
+  },
+  {
+   "path": "work/lpbf/bundles/v2/anim.bin",
+   "bytes": 7316976,
+   "sha256": "c4c9f2e1ac5b0139b1142acea361662a392928db4bba98d685c48e5a172e336c"
+  },
+  {
+   "path": "work/lpbf/bundles/v2/meshes.glb",
+   "bytes": 180006076,
+   "sha256": "e5bbc03b5a3b2aec5d12955bcfd1bafbf51577a202fbe06b9124e4fa1cbb35d4"
+  },
+  {
+   "path": "work/lpbf/byu-vcl/lpbf-videos/unreal/look_v2.json",
+   "bytes": 68857,
+   "sha256": "e8b49024e637158423a33cdca7806f8572240d28603a5e6782b7cead0c244408"
+  },
+  {
+   "path": "work/lpbf/byu-vcl/lpbf-videos/unreal/ue/build_scene.py",
+   "bytes": 55194,
+   "sha256": "3909f737538ef6a995a28c2aa063435417cff5a679cf5ccf7ebf95d646b83f14"
+  },
+  {
+   "path": "work/lpbf/byu-vcl/lpbf-videos/unreal/cook.py",
+   "bytes": 33297,
+   "sha256": "3b040fbf5e407f6a8ca3bbfebc25cc8742c445c8457158bec1d3fb77f38fa2eb"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "work/lpbf/out/stills/v2_stills_00096.jpg",
+   "bytes": 244831,
+   "sha256": "37a181cc66f8cc4db91aa7423da3da1a9c0cfea4e4de102169709641d9518159"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_00435.jpg",
+   "bytes": 118515,
+   "sha256": "8b513e21889037ca058bc3dafe7326c2ecc2ef2706ddc501cff69e2513ed3c9f"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_00795.jpg",
+   "bytes": 113085,
+   "sha256": "2fcf22bfbf585ea091e61dd4261c4c126a08cec91b47ce69021fa186b8eeee49"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_01035.jpg",
+   "bytes": 100852,
+   "sha256": "4c95e98ce0cca90ced01b0d2e9d4a60e7f40a8570b122c825a4c435acafc1ebd"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_01155.jpg",
+   "bytes": 42143,
+   "sha256": "b6dd0fa8d7d17f96e719dbcdba213aaf4ee83978f0df7cda240b50767ac8a538"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_01605.jpg",
+   "bytes": 604121,
+   "sha256": "9613069c7219b913f8a1fd37394b2dbfc96d7ff5268b8990296df589256ae94e"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_02235.jpg",
+   "bytes": 526257,
+   "sha256": "78e1f8ee6ccf6b5b2b2f41b9639f249f351158970166715609c22593a18fee0c"
+  },
+  {
+   "path": "work/lpbf/out/stills/v2_stills_02535.jpg",
+   "bytes": 450291,
+   "sha256": "42cce3d0fc9ffb0f455ab436c437f5eda333a02072ecb09e007a68f6630bdb5c"
+  },
+  {
+   "path": "work/lpbf/frames/v2_stills",
+   "png_frames": 8
+  },
+  {
+   "path": "work/lpbf/out/v2_L5.mp4",
+   "bytes": 4575844,
+   "sha256": "be75fed01540a60d6f9e3bfbd70a7a251bb2970f7c6b079a9e48559b3b423b12"
+  },
+  {
+   "path": "work/lpbf/frames/v2_L5",
+   "png_frames": 300
+  },
+  {
+   "path": "work/lpbf/out/v2_L3.mp4",
+   "bytes": 2914863,
+   "sha256": "563a57387d28965d5ad333fc9af9cf6d8949a3c0e91ab98782c9712500117c55"
+  },
+  {
+   "path": "work/lpbf/frames/v2_L3",
+   "png_frames": 210
+  },
+  {
+   "path": "work/lpbf/out/v2_L1.mp4",
+   "bytes": 4549409,
+   "sha256": "f0c33e94adbedf72a0ae7d2bf46c4594738f4e9d271fc513282f7fcc683b707a"
+  },
+  {
+   "path": "work/lpbf/frames/v2_L1",
+   "png_frames": 192
+  },
+  {
+   "path": "work/lpbf/out/v2_L2.mp4",
+   "bytes": 3555275,
+   "sha256": "5d7b64fef9096f11363f17e1efa681d131a6af701c4b2f044c9ab2c601ff1982"
+  },
+  {
+   "path": "work/lpbf/frames/v2_L2",
+   "png_frames": 138
+  },
+  {
+   "path": "work/lpbf/out/v2_L4.mp4",
+   "bytes": 3006175,
+   "sha256": "46fe00513d7ac02a2f5222030cca4c94395a55a4bd6fbc1472f4f8bc08eeaecc"
+  },
+  {
+   "path": "work/lpbf/frames/v2_L4",
+   "png_frames": 150
+  },
+  {
+   "path": "work/lpbf/frames/v2_L6",
+   "png_frames": 0
+  },
+  {
+   "path": "work/lpbf/frames/v2_Y2",
+   "png_frames": 0
+  },
+  {
+   "path": "work/lpbf/frames/v2_Y1",
+   "png_frames": 0
+  },
+  {
+   "path": "work/lpbf/frames/v2_Y3",
+   "png_frames": 0
+  },
+  {
+   "path": "work/lpbf/frames/v2_C1",
+   "png_frames": 0
+  },
+  {
+   "path": "work/lpbf/frames/v2_C2",
+   "png_frames": 0
+  }
+ ]
+}
