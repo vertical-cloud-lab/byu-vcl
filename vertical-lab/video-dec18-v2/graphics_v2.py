@@ -110,7 +110,7 @@ def w1(t):
     if a_scan > 0:
         ken_burns(c, img(str(ASSETS / "nasa_pogo_zbaffle_scan_2013.jpg")), 1.08, 0.42 + 0.16 * ramp(t, 5.3, 8.5),
                   0.5, a=a_scan)
-    a_ren = ramp(t, 7.9, 8.5)
+    a_ren = min(ramp(t, 7.9, 8.5), 1.0 - ramp(t, 10.45, 10.95))      # out to the dark that W2 fades in from
     if a_ren > 0:
         ren = img(str(ASSETS / "render_rs25_pogo_zbaffle.png"), (95, 95, 1230, 528))   # the two views, no text
         z = 1.0 + 0.06 * ramp(t, 7.9, 11.0)
@@ -128,7 +128,7 @@ def w1(t):
     a_cr = 1.0 - ramp(t, 7.9, 8.5)
     text_box(c, 40, H - 36, "NASA/MSFC", 56, INK2, "Semibold", anchor="ls", a=a_cr, bg_a=0.7)
     G.tag(c, "Real", a=1.0 - ramp(t, 7.9, 8.5))
-    G.tag(c, "Render", a=ramp(t, 7.9, 8.5))
+    G.tag(c, "Render", a=a_ren)
     return c.image()
 
 
@@ -399,8 +399,13 @@ def frame(t: float):
     if s == "L6" and t >= 117.0:
         c = sem(t)
         inset(c, t)
-        return c.image().convert("RGB")
+        return _dip(c.image().convert("RGB"), 1.0 - ramp(t, 120.05, 120.5))   # down to dark before the years
     return None
+
+
+def _dip(im: Image.Image, k: float) -> Image.Image:
+    """im faded toward the background: k = 1 is im, k = 0 is the background."""
+    return im if k >= 1.0 else Image.blend(Image.new("RGB", im.size, BG), im, max(0.0, k))
 
 
 # ------------------------------------------------------------------------------------------------------ overlays
@@ -573,7 +578,7 @@ def policy_chart(c: Canvas, t):
         c.line([(X(d), yax), (X(d), yax + 14)], INK3, width=2, a=a)
     c.text(X(0), yax + 76, "0", 56, INK2, anchor="ms", a=a)
     c.text(X(500), yax + 76, "500 days", 56, INK2, anchor="rs", a=a)
-    items = ((148.0, "pKGFN", "Network BO", INK, 500), (149.4, "GP-BO", "Standard GP", INK3, 750))
+    items = ((148.0, "pKGFN", "Network model", INK, 500), (149.4, "GP-BO", "Standard model", INK3, 750))
     for t0, key, name, col, y in items:
         aa = a * ramp(t, t0, t0 + 0.5)
         if aa <= 0:
@@ -686,8 +691,9 @@ def compose(t: float, lab_png: Path | None = None) -> Image.Image:
     f = frame(t)
     if f is not None:
         return f
-    base = Image.open(lab_png).convert("RGBA") if lab_png and Path(lab_png).exists() else \
-        Image.new("RGBA", (W, H), (*BG, 255))
+    base = Image.open(lab_png).convert("RGB") if lab_png and Path(lab_png).exists() else \
+        Image.new("RGB", (W, H), BG)
+    base = _dip(base, ramp(t, 120.5, 121.1)).convert("RGBA")   # Y1 comes up from the dark the SEM went down to
     base.alpha_composite(overlay(t))
     return base.convert("RGB")
 

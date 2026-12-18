@@ -50,20 +50,23 @@ def missing_lab(lab):
 
 
 def contact_sheet(frames, out, times=SHEET_T):
+    """Nine frames, 3 x 3, each with its time and shot in a strip below it, so no label covers the picture."""
     from PIL import Image, ImageDraw, ImageFont
-    w, h = 640, 360
-    sheet = Image.new("RGB", (3 * w, 3 * h), (0, 0, 0))
+    w, h, strip = 640, 360, 40
+    sheet = Image.new("RGB", (3 * w, 3 * (h + strip)), (0, 0, 0))
     try:
-        f = ImageFont.truetype("/usr/share/fonts/truetype/lato/Lato-Bold.ttf", 28)
+        f = ImageFont.truetype("/usr/share/fonts/truetype/lato/Lato-Bold.ttf", 26)
     except OSError:
         f = None
+    shots = json.loads((HERE / "shots_v2.json").read_text())["shots"]
+    d = ImageDraw.Draw(sheet)
     for i, t in enumerate(times):
         n = int(round(t * FPS))
         im = Image.open(Path(frames) / f"f_{n:05d}.jpg").convert("RGB").resize((w, h), Image.LANCZOS)
-        d = ImageDraw.Draw(im)
-        d.rectangle((0, 0, 118, 40), fill=(0, 0, 0))
-        d.text((8, 4), f"{int(t // 60)}:{t % 60:04.1f}", fill=(255, 255, 255), font=f)
-        sheet.paste(im, ((i % 3) * w, (i // 3) * h))
+        x, y = (i % 3) * w, (i // 3) * (h + strip)
+        sheet.paste(im, (x, y))
+        sid = next((s["id"] for s in shots if s["start"] <= t < s["end"]), "")
+        d.text((x + 10, y + h + 6), f"{int(t // 60)}:{t % 60:04.1f}   {sid}", fill=(235, 235, 235), font=f)
     sheet.save(out, quality=90)
     return out
 
