@@ -503,40 +503,67 @@ def panel(c: Canvas, a):
 
 
 def _curve(lab, metal):
-    """The typical run's best-so-far and the band's quartiles, per day. 0 means no result yet, so it is masked."""
+    """The median of the 16 runs' best-so-far and its quartiles, per day. 0 means no result yet, so it is masked.
+
+    The median, not the replay run (seed 11): seed 11 is the slowest of the 16 automated runs to the hardest copper
+    target (857 days, against a median of 349, the number C1 shows), and its aluminum ends well above the
+    conventional lab's (0.789 against 0.758) where the medians are level (0.776 and 0.772)."""
     b = TRACK["band"][lab]["best_so_far"][metal]
     f = lambda v: np.array([np.nan if (x is None or x <= 0) else float(x) for x in v])   # noqa: E731
-    return f(TRACK["labs"][lab]["best_so_far"][metal]), f(b["p25"]), f(b["p75"])
+    return f(b["p50"]), f(b["p25"]), f(b["p75"])
 
 
-def copper_chart(c: Canvas, t):
+# Y2's two charts share one panel and its axes. Aluminum first, while the narration says both labs reach the aluminum
+# targets at about the same time (its words run 135.3-141.2 s), then copper from "For copper" (141.9 s). Each has the
+# median of 16 runs over the middle 8 of 16, the automated lab first, then the conventional one (one curve at a time).
+BEST_SWITCH = 141.5
+BEST_METALS = (   # metal, title, y range, automated draw, conventional draw
+    ("aluminum", "Best aluminum alloy found", (0.60, 0.80), (135.6, 137.8), (138.0, 140.2)),
+    ("copper", "Best copper alloy found", (0.60, 0.78), (141.9, 143.9), (144.0, 146.0)),
+)
+
+
+def best_chart(c: Canvas, t):
     a = fade(t, 135.0, 147.5, 0.4)
     if a <= 0:
         return
     panel(c, a)
-    c.text(PX0 + 60, 185, "Best copper alloy found", 64, INK, "Bold", anchor="ls", a=a)
     # the target's key sits under the title, where no curve can cover it
     for xx in range(PX0 + 62, PX0 + 140, 28):
         c.line([(xx, 246), (xx + 14, 246)], INK2, width=3, a=a)
     c.text(PX0 + 158, 265, "hardest target", 56, INK2, anchor="ls", a=a)
     x0, x1, y0, y1 = PX0 + 70, PX1 - 60, 330, 820
-    lo, hi = 0.60, 0.78
     X = lambda d: x0 + (x1 - x0) * d / 1095.0                 # noqa: E731
-    Y = lambda v: y1 - (y1 - y0) * (min(v, hi) - lo) / (hi - lo)   # noqa: E731
     c.line([(x0, y1), (x1, y1)], INK3, width=2, a=a)
     for k, lab in ((1, "1 yr"), (2, "2 yr"), (3, "3 yr")):
         c.line([(X(365 * k), y1), (X(365 * k), y1 + 14)], INK3, width=2, a=a)
         c.text(X(365 * k), y1 + 76, lab, 56, INK2, anchor="ms" if k < 3 else "rs", a=a)
-    t3 = TRACK["targets"]["T3"]["copper"]
-    for xx in np.arange(x0, x1, 28):
+    c.text(PX0 + 60, 965, "Bands: middle 8 of 16 runs", 56, INK2, anchor="ls", a=a)
+    c.text(PX0 + 60, 1045, "Lines: median of 16 runs", 56, INK2, anchor="ls", a=a)
+    for k, (metal, title, (lo, hi), draw_auto, draw_conv) in enumerate(BEST_METALS):
+        # aluminum goes out over the 0.3 s before the switch, copper comes in over the 0.3 s after it
+        ak = a * ((1.0 - ramp(t, BEST_SWITCH - 0.3, BEST_SWITCH)) if k == 0 else ramp(t, BEST_SWITCH, BEST_SWITCH + 0.3))
+        if ak <= 0:
+            continue
+        _best_content(c, t, ak, metal, title, lo, hi, draw_auto, draw_conv, X, x1, y0, y1)
+
+
+def _best_content(c, t, a, metal, title, lo, hi, draw_auto, draw_conv, X, x1, y0, y1):
+    """One metal's title, hardest-target line, bands, lines and line names."""
+    Y = lambda v: y1 - (y1 - y0) * (min(v, hi) - lo) / (hi - lo)   # noqa: E731
+    c.text(PX0 + 60, 185, title, 64, INK, "Bold", anchor="ls", a=a)
+    t3 = TRACK["targets"]["T3"][metal]
+    for xx in np.arange(X(0), x1, 28):
         c.line([(xx, Y(t3)), (min(x1, xx + 14), Y(t3))], INK2, width=3, a=a)
     shown = []
-    for lab, col, ta, tb, name in (("vertical", AUTO, 135.8, 140.4, "Automated"),
-                                   ("conventional", CONV, 141.0, 145.6, "Conventional")):
+    for lab, col, (ta, tb), name in (("vertical", AUTO, draw_auto, "Automated"),
+                                     ("conventional", CONV, draw_conv, "Conventional")):
         prog = ramp(t, ta, tb)
         if prog > 0:
-            line, q25, q75 = _curve(lab, "copper")
-            shown.append((lab, col, tb, name, line, q25, q75, max(2, int(1095 * prog))))
+            line, q25, q75 = _curve(lab, metal)
+            # the sweep starts at the first day with anything on the axis, so the line shows from its first frame
+            d0 = int(np.argmax(np.nan_to_num(line, nan=0.0) >= lo))
+            shown.append((lab, col, tb, name, line, q25, q75, max(d0 + 2, int(d0 + (1095 - d0) * prog))))
     # bands first (the middle 8 of 16 runs, from the day most runs have a result on the chart), lines over them
     for lab, col, tb, name, line, q25, q75, n in shown:
         days = [d for d in range(n + 1) if q25[d] >= lo and not np.isnan(q75[d])]
@@ -555,8 +582,6 @@ def copper_chart(c: Canvas, t):
         w = c.text_w(name, 56, "Bold")
         c.rect(x1 - w - 72, yl - 40, x1 - w - 44, yl - 12, fill=col, r=4, a=al)
         c.text(x1, yl, name, 56, INK, "Bold", anchor="rs", a=al)
-    c.text(PX0 + 60, 965, "Bands: middle 8 of 16 runs", 56, INK2, anchor="ls", a=a)
-    c.text(PX0 + 60, 1045, "Lines: the run the lab shows", 56, INK2, anchor="ls", a=a)   # replay seed 11
 
 
 def policy_chart(c: Canvas, t):
@@ -677,7 +702,7 @@ def overlay(t: float) -> Image.Image:
     if s == "Y2":
         day_counter(c, t, a=fade(t, 128.5, 134.9, 0.3))
         count_panel(c, t)
-        copper_chart(c, t)
+        best_chart(c, t)
     if s == "Y3":
         policy_chart(c, t)
     if s == "C1":

@@ -46,7 +46,8 @@ The scene server takes absolute paths, because its working directory is `vertica
 | On screen | Value | Field |
 |---|---|---|
 | Evaluations per node (Y2) | Scheil 135 million runs, gas atomization 12 runs | `twin_v2.json` `node_counts`, seed 11, automated lab |
-| Best copper alloy found (Y2) | the run the lab shows, over the middle 8 of 16 runs (25th–75th percentile) | `twin_track.json` `labs.*.best_so_far.copper`, `band.*.best_so_far.copper` |
+| Best aluminum alloy found (Y2, 135–141.5 s) | the median of 16 runs, over the middle 8 of 16 (25th–75th percentile); the medians cross the hardest target on days 242 and 253 | `twin_track.json` `band.*.best_so_far.aluminum` |
+| Best copper alloy found (Y2, 141.5–147.5 s) | the same; the automated median crosses the hardest target on day 367 (C1's 349 is the median of the runs' own days), the conventional one never does | `twin_track.json` `band.*.best_so_far.copper` |
 | Days to the first aluminum target, conventional lab (Y3) | network BO (pKGFN) median 204 days [IQR 170–341]; standard GP 264 [129–458]; heuristic 82 | `twin_v2.json` `policy_compare` |
 | Alloys tested in 3 years (C1) | 1,579 against 197 (medians of 16) | `twin_track.json` `band.*.at_day_1096` |
 | Cost per alloy, build-out included (C1) | $7,490 against $7,680 (medians of 16) | `twin_v2.json` `cost_per_alloy` |

@@ -228,13 +228,18 @@ SHOTS = [
       "inside the Shuttles, out of the wide's view). 128.5-135 s: the network inset grows (top right) and its nodes "
       "brighten with the twin's evaluation counts in 3 years, cheap nodes often and costly ones rarely, one count "
       "called out at a time. 135-147.5 s: one "
-      "big chart on the right 45 %: the best copper alloy found over time, the run the lab shows (replay seed 11) over "
-      "the middle 8 of 16 runs (25th-75th percentile, from the day most runs have a result on the axis), the automated "
-      "lab first, then the conventional lab; both labs on the same heuristic policy; the hardest target dashed.",
+      "big chart on the right 45 %, in two parts on the same axes: 135-141.5 s, the best aluminum alloy found over "
+      "time, while the narration says both labs reach the aluminum targets at about the same time; 141.5-147.5 s, "
+      "from 'For copper', the best copper alloy found. Each: the median of 16 runs over the middle 8 of 16 runs "
+      "(25th-75th percentile, from the day most runs have a result on the axis), the automated lab first, then the "
+      "conventional lab; both labs on the same heuristic policy; the hardest target dashed. The lines are medians, "
+      "not the replay seed: seed 11 is the slowest of the 16 automated runs to the hardest copper target (857 days, "
+      "against the median of 349 that C1 shows).",
       "high wide, continuing the orbit, 10 degrees more, with a slight push-in",
       on_screen=[T(128.8, 134.9, "Day {day}", "counter"), T(129.3, 132.1, "Scheil, $10 / 135 million runs / in 3 years", "callout"),
                  T(132.2, 135.0, "Gas atomization, $8k / 12 runs / in 3 years", "callout"),
-                 T(135.0, 147.3, "Best copper alloy found", "chart_title")],
+                 T(135.0, 141.5, "Best aluminum alloy found", "chart_title"),
+                 T(141.5, 147.3, "Best copper alloy found", "chart_title")],
       inset="counts", unreal=True,
       narration=[(128.9, "Cheap steps run thousands of times, and costly ones run only when the model expects them to "
                          "pay off."),
