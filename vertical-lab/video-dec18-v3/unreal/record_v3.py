@@ -170,8 +170,11 @@ def hints_v3(sc):
             h[name] = dict(rough=0.06, metal=0.0)
         elif name == "v3edm/wire":
             h[name] = dict(rough=0.3, metal=1.0)
-        elif name.startswith("v3edm_") and ("/bar" in name or "e8" in name):
-            h[name] = dict(rough=0.42, metal=0.9)        # as-printed aluminum
+        elif name.startswith(("v3edm/single_tracks", "v3edm/thin_walls", "v3edm/cubes", "v3edm/artifact",
+                              "v3edm/e8_bars")):
+            h[name] = dict(rough=0.42, metal=0.9)        # as-printed aluminum, as record_v2 hints the plate's parts
+        elif name == "v3edm/plate":
+            h[name] = dict(rough=0.3, metal=1.0)         # the build plate, as record_v2
         elif name in ("v3_rp/dome", "v3_edm/dome", "v3_rp/floor", "v3_edm/floor"):
             h[name] = dict(rough=0.9, metal=0.0)
     return h

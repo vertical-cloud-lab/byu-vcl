@@ -10,7 +10,7 @@ lab and twin results shown are simulated.**
 |---|---|
 | 1. The atomizer is the real machine | H1b and L3 show the lab's own model of its AMAZEMET rePOWDER ([`../repowder/model.py`](../repowder/model.py)), cut away at its mid-plane, with DAL's **measured** outlet cone and stock collection cup underneath (read straight from DAL's STEP and CAD code, pinned by commit and sha256). The melt leaves the nozzle as a thin stream (not drips) and lands on the plate at 45°. Droplets leave along the plate's face normal (up and to the right, as in the lab's footage), freeze, slide down the 45° floor and fall through the cone into the cup. Parts that aren't known are listed below, not invented. |
 | 2. The wire EDM shows the catch | No physical prototype of a catch turned up anywhere in the lab's repositories (below). L6a uses **byu-vcl PR #328's comb with ejector pins**, the catch for flat bars: the wire cuts each E8 bar off the plate's face, the bar drops into its slot, a pin lifts it 65 mm, and the UR10e on the MiR250 closes on its upper grip end and draws it out. |
-| 3. The real footage plays as video | H1a is a new 9 s shot: the lab's footage of its Nov 10 run, full frame, continuous at 30 fps in real time, tagged Real and credited. It plays on its own for 8 s, then the narration comes in, then H1b brings in the comparison. **It plays silent:** see [The footage](#the-footage-h1a). |
+| 3. The real footage plays as video | H1a is a new 9 s shot: the lab's own footage, full frame, continuous at 30 fps in real time, tagged Real and credited. It plays on its own for 8 s, then the narration comes in, then H1b brings in the comparison. It comes in two versions (see [The footage](#the-footage-h1a)): DAL's teaser excerpt of the Nov 10 run, **silent** (`fallback_v3_r2.mp4`), or a phone video of the Nov 13 run **with its own sound** (`fallback_v3_r2_sound.mp4`). |
 | 4. Numbers wait for the twin | Y2, Y3 and the closing cards are v2's, but drawn from one file, [`numbers_v3.json`](numbers_v3.json), by [`numbers_draw_v3.py`](numbers_draw_v3.py). With v2's numbers they draw the same pixels as v2 (checked at 11 times). See [Numbers](#numbers-one-file). |
 
 v3 is 174.6 s (2:54.6), 4.1 s longer than v2 and under the 3:00 cap, but over the 2:45 target (v2 was 2:50.5).
@@ -27,10 +27,13 @@ over 6 s, no camera inside geometry, and every changed narration line through `c
 | [`storyboard_v3.py`](storyboard_v3.py) → [`shots_v3.json`](shots_v3.json), [`storyboard_v3.md`](storyboard_v3.md) | The storyboard: v2's shots moved through the time map, the four new shots, and the narration's new lines (`NEW_LINES`, the one place for their words). It keeps the timings `narrate_v3.py` has measured |
 | [`program_v3.py`](program_v3.py) | The new shots in PyVista, run in v1's scene server beside `program_v2.ProgramV2` (which it builds and uses for every other shot): the rePOWDER set (H1b, L3) and the EDM set (L6a), their cameras, and a deterministic spray |
 | [`dal_outlet_v3.py`](dal_outlet_v3.py) | Fetches DAL's cone STEP and stock-cup CAD at a pinned commit (sha256 checked), builds the cone, the cup and the KF-50 joint, halves them at the cutaway plane and places them under the model's chamber |
-| [`graphics_v3.py`](graphics_v3.py), [`footage_v3.json`](footage_v3.json) | The 2D shots and overlays in v3's time: H1a's footage, H1b's comparison panel and labels, the labels on L3 and L6a, the network inset; v2's graphics everywhere else |
+| [`graphics_v3.py`](graphics_v3.py) | The 2D shots and overlays in v3's time: H1a's footage, H1b's comparison panel and labels, the labels on L3 and L6a, the network inset; v2's graphics everywhere else |
+| [`footage_v3.py`](footage_v3.py), [`footage_v3.json`](footage_v3.json), [`footage_v3_sound.json`](footage_v3_sound.json) | H1a's clip: which file, where it starts, its crop, its sound and how far that ducks under the voice. `footage_v3.json` is the default (silent); `V3_FOOTAGE=footage_v3_sound.json` picks the clip with its sound for `narrate_v3.py` and `compose_v3.py`. Files are fetched by pinned DAL commit or GitHub attachment and checked by sha256 |
 | [`numbers_v3.py`](numbers_v3.py) → [`numbers_v3.json`](numbers_v3.json), [`numbers_draw_v3.py`](numbers_draw_v3.py) | Every twin number in Y2, Y3 and C1, and the lines that speak about them, in one file; and v2's charts and cards drawn from it |
-| [`narrate_v3.py`](narrate_v3.py) → [`narration_v3.wav`](narration_v3.wav), [`narration_v3.srt`](narration_v3.srt) | v2's voice and rules: speaks the lines (cached), places them (v2's lines where v2 had them, through the time map), checks every line ends 0.5 s before its shot, mixes to −16 LUFS and −1.5 dBTP, and writes the word times the overlays key on (`cues` in `shots_v3.json`). Mixes H1a's own sound under the voice when `footage_v3.json` names a file |
-| [`compose_v3.py`](compose_v3.py) | The fallback cut: every frame from `graphics_v3.compose` over v2's PyVista frames (v2's shots) or the new shots' frames, then H.264 with the narration, and a 9-frame contact sheet |
+| [`narrate_v3.py`](narrate_v3.py) → [`narration_v3.wav`](narration_v3.wav), [`narration_v3.srt`](narration_v3.srt) | v2's voice and rules: speaks the lines (cached), places them (v2's lines where v2 had them, through the time map), checks every line ends 0.5 s before its shot, mixes to −16 LUFS with the true peak at −2 dBTP (so the AAC stays under −1.5), and writes the word times the overlays key on (`cues` in `shots_v3.json`). With the sound version's spec it mixes H1a's own sound under the voice into [`narration_v3_sound.wav`](narration_v3_sound.wav) |
+| [`compose_v3.py`](compose_v3.py) | The fallback cut: every frame from `graphics_v3.compose` over v2's PyVista frames (v2's shots) or the new shots' frames, then H.264 with the mix (`--audio`), and a 9-frame contact sheet |
+| [`check_cams_v3.py`](check_cams_v3.py) → [`checks_v3.json`](checks_v3.json) | The camera and arm checks of the new shots (see [Checks](#checks)) |
+| [`unreal/record_v3.py`](unreal/record_v3.py), [`unreal/make_look_v3.py`](unreal/make_look_v3.py) | The Unreal inputs for the new shots (see [Unreal](#unreal)) |
 
 ## Sources of the geometry
 
@@ -106,12 +109,24 @@ DAL's excerpt of it, the middle panel of `docs/static/videos/teaser.mp4` at DAL
 (sha256 `b3d6eaf1…`), at its own 30 fps in real time, cropped to the panel (the burned-in caption below it is cut
 off). It is portrait, so it stands in the middle at full height over a blurred, darkened copy of itself.
 
-**It plays silent.** None of the lab's own copies (DAL's teaser and run clips) has a sound track, and YouTube refused
-every download of the original in this run ("Sign in to confirm you're not a bot"), from the runner and from a lab
-Pi alike. `footage_v3.json` takes a clip with sound as a drop-in: set `video` (and `video_sha256`), `t_in` and
-`crop` for the picture, and `audio`, `audio_t_in` and `audio_gain_db` for the sound; `duck_db` (−14 dB) is how far
-it ducks under the voice. Then run `narrate_v3.py` and `compose_v3.py`. A longer clip without a burned-in caption
-(the Oct 6 run, `FDRTt68Vfvo`, or the run in `want`) would also do.
+That version (`footage_v3.json`, the cuts `fallback_v3.mp4` and `fallback_v3_r2.mp4`) **plays silent.** DAL's
+teaser has no sound track, and YouTube refused every download of the original in this run ("Sign in to confirm
+you're not a bot"), from the runner and from a lab Pi alike.
+
+**With its own sound** (`footage_v3_sound.json`, the cut `fallback_v3_r2_sound.mp4`): the lab's Nov 13, 2026 run,
+one continuous handheld phone take by Gage Erickson (iPhone 14, 1080p30, portrait), attached to
+[DAL #269](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269) (sha256 `19dcdf67…`). It was the one
+clip with sound among the attachments of the DAL atomizer threads that shows the machine running. H1a plays 1.6–10.6 s
+of its 18.5 s: the view port with the stream landing on the plate and spraying, a quick pan down to the collection cup
+glowing as hot powder falls in, and back up to the view port. Its sound is the machine running, a steady hum with
+no speech. It plays on its own at about 4 dB under the narration's level, fades in over 0.3 s, and ducks 14 dB once
+the narration starts. **One caveat:** DAL #269 is the run whose collection cup failed (its seals melted and its glass
+cracked), so the glowing cup in the clip is that run's.
+
+To use another clip, copy a spec and set `video` (with `video_sha256`), `t_in` and `crop` for the picture, and
+`audio`, `audio_t_in` and `audio_gain_db` for the sound; `duck_db` is how far it ducks under the voice. Then run
+`V3_FOOTAGE=<spec> python3 narrate_v3.py` and `V3_FOOTAGE=<spec> python3 compose_v3.py --audio narration_v3_<variant>.wav`.
+The Nov 10 run's original (`A9JGApq1X-A`) or the Oct 27 run in the default spec's `want` would also do.
 
 ## Numbers: one file
 
@@ -138,6 +153,47 @@ findings.
 
 v2 said "Melt drips onto a vibrating plate"; the rePOWDER's melt leaves as a stream. "A thin stream of melt lands on a
 vibrating plate" scored +1.03, so H1b says "pours" and L3's close-up names the stream.
+
+## Checks
+
+[`check_cams_v3.py`](check_cams_v3.py) runs in the scene server with `ProgramV3` loaded and writes
+[`checks_v3.json`](checks_v3.json). Results for r2:
+
+| Check | Frames | Result |
+|---|---|---|
+| Camera clearance, H1b | 384 | Passes. The camera is never within 300 mm of any actor's bounding box (it stands 2.5–3.5 m back) |
+| Camera clearance, L3 | 216 | Passes. Nearest 274 mm, the chamber, at 91.6 s |
+| Camera clearance, L6a | 216 | Passes. Nearest 157 mm, the arm's upper arm, at 115.5 s |
+| The arm and the held bar against the set, L6a | 216 | Passes. Closest 3.0 mm: the held bar and its neighbor as it rises, at 114.1 s |
+| The held bar against its own plate face, comb slot and ejector pin | 216 | Passes. It touches them (it leaves its kerf and slot along them) but never goes into one |
+
+A frame fails a camera check if the camera is inside a mesh or within 60 mm of one, and the arm check under 2 mm.
+The first run of the arm check failed every frame, on two contacts that are by design: the arm's base link on the
+cabinet it is bolted to, and the held bar against the plate it was cut from. Those two are now left out of the
+2 mm test, and the second is tested for penetration instead (signed distance, fails below −0.05 mm). The largest
+joint step of the arm's path is 2.4° per frame.
+
+Also checked on the composed frames:
+
+- **Text.** Every text drawn by `graphics_v3.py` is 56 px or larger (28 pt at 1080p), as in v2.
+- **Static holds.** No hold over 6 s. Measured as the mean change from frame to frame on a 240 × 135 gray copy, the
+  longest stretch below 0.5 levels is 5.9 s, at H2's start (50.6–56.5 s), where the pipeline's boxes appear one at a
+  time, too small to move the mean. The only frames with no change at all are the end card's last 2.5 s.
+- **Loudness.** −16.1 LUFS integrated, peak −1.9 dBFS after AAC, both cuts.
+
+## Unreal
+
+The new shots are ready for an Unreal render on ORC, by v2's route (`../video-dec18-v2/unreal/README.md`, which is
+v1's route and PR #488's pipeline). Nothing has been rendered in Unreal yet. Every other shot of v3 is one of v2's
+Unreal parts (`v2_L1.mp4` … `v2_C2.mp4`, polish 3), taken through the time map when the cut is composited, so only
+H1b, L3 and L6a need rendering.
+
+| File | What it is |
+|---|---|
+| [`unreal/record_v3.py`](unreal/record_v3.py) | Records `ProgramV3` for every frame of H1b, L3 and L6a, back to back as one record `v3` (816 frames), through v1's `Recorder`. The spray becomes small sphere actors that each follow one droplet of the program's own precomputed spray, in pools per shot and age band; the EDM's sparks a pool of 30. Also writes the lights the scene doesn't hold (the wire's path, the spark count, the sets' positions) |
+| [`unreal/make_look_v3.py`](unreal/make_look_v3.py) → `unreal/look_v3.json` | v2's look, plus depth of field per shot (f/8 on H1b, f/4 on L3, f/5.6 on L6a), key and rim spots on the rePOWDER's cutaway, a flickering melt glow where the stream lands, a dimmer one at the pour hole, and v2's light riding the EDM wire |
+| [`unreal/render_v3.sbatch`](unreal/render_v3.sbatch) | `render_v2.sbatch` with v3's record, look and parts (`_H1b` 0–384, `_L3` 384–600, `_L6a` 600–816) |
+| [`unreal/compose_final_v3.py`](unreal/compose_final_v3.py) | The final cut: v2's Unreal parts for v2's shots (graded for day and night by v2's `grade_v2.py`), v3's parts for the new shots, and `graphics_v3.compose` over both, with the narration (or the mix with the footage's sound). Any lab frame no part has comes from the fallback cut, and `compose_report.json` lists where every frame came from |
 
 ## Rebuilding
 
