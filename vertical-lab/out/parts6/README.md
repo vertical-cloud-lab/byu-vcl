@@ -29,16 +29,16 @@ prices set the value of time. Both are read from DAL at the commits in [`sources
   Friday meetings and a manually run atomizer for the qualification lots, so it qualifies 2-4 months after the best
   arm (P2 728 against 564, P4 616 against 525, P5 600 against 475).
 - **Thread 3's program is most of the calendar.** In the vertical lab, discovery to the coupon screen takes about
-  250-300 days; the first article and thread 3's rows then take 150-720 more to G4. P3's $2.9M-$24M program is the
-  longest.
+  250-310 days. The first article and thread 3's rows then take another 200-830 days to G4, longest for P3, whose
+  program costs $2.9M-$24M.
 - **What it is worth.** Reaching G4 sooner than the conventional lab is worth at least $33-35M in total, summed over
   the six parts for each vertical-lab arm at thread 1's value of a month earlier. Most of it is P1 and P3. It is a
   lower bound, because the conventional lab misses the horizon on some parts.
 - **No single optimizer wins every part.** pKGFN is fastest on P1 and P6, BOFN on P2, P4 and P5, and the standard GP
   on P3. The gaps between the three are mostly inside each other's seed bands. The pKGFN here is a cost-aware
   stand-in, not the full partial knowledge gradient (see Caveats).
-- **P5's approval (G5) is mostly out of reach.** Thread 3 puts an in-service evaluation of 492-2,601 days at the end
-  of the bracket's program, so about half the seeds of every arm pass five years before approval.
+- **P5's approval (G5) is often out of reach.** Thread 3 ends the bracket's program with an in-service evaluation,
+  so only 6 to 9 of 12 seeds per arm are approved within five years. Read P5 at G4.
 
 ### Benchmark: days to G4 (part qualified) by part and arm
 
@@ -87,6 +87,8 @@ Speed-up: the conventional lab's median days over the arm's, geometric mean over
 ![Calendar days to each gate](fig/gates.png)
 
 ![Best measured coupon margin over time](fig/curves.png)
+
+**Animation:** one campaign moving through the stations (the P6 horn under pKGFN at its median seed (seed 5), 26 s, in a [draft release](https://github.com/vertical-cloud-lab/byu-vcl/releases/tag/untagged-7d24e830b4c7d5d1f62e), visible to people with write access). Frames are not kept in git.
 
 <!-- RESULTS-END -->
 
