@@ -195,6 +195,30 @@ H1b, L3 and L6a need rendering.
 | [`unreal/render_v3.sbatch`](unreal/render_v3.sbatch) | `render_v2.sbatch` with v3's record, look and parts (`_H1b` 0–384, `_L3` 384–600, `_L6a` 600–816) |
 | [`unreal/compose_final_v3.py`](unreal/compose_final_v3.py) | The final cut: v2's Unreal parts for v2's shots (graded for day and night by v2's `grade_v2.py`), v3's parts for the new shots, and `graphics_v3.compose` over both, with the narration (or the mix with the footage's sound). Any lab frame no part has comes from the fallback cut, and `compose_report.json` lists where every frame came from |
 
+**Recorded and checked (2026-12-18).** The record `v3` has 816 frames and 5,982 actors (about 17 minutes in the
+scene server: half planning the droplets' slots, half recording). Cooked with `look_v3.json`, the bundle has 5,296
+objects (727 never shown and skipped, among them the program's own spray and spark glyphs), 1,798 meshes,
+5.0 M triangles, 724 materials and 430,029 transform keys, with its camera cuts at record frames 0, 384 and 600, the
+three shots' starts. `lpbf/check.py` passes ("all checks passed"): the geometry and motion agree with the record to
+0.0015 mm under every importer convention, the camera exactly, and what is shown on 263,208 actor-frames. The bundle
+is `v3_bundle.tar.zst` on the release (95.1 MB, sha256 `79f976b9…`); the stand-in test of `compose_final_v3.py`
+(PyVista frames encoded as parts, one part left out) took 2,385 frames from v2's parts, graded 806 of them, and
+filled the missing part from the fallback.
+
+To render (from `vertical-lab/video-dec18/unreal`, as v2's README steps 3 to 6):
+
+```bash
+python3 ../../video-dec18-v3/unreal/make_look_v3.py /tmp/v3u/rec/v3 ../../video-dec18-v3/unreal/look_v3.json
+python3 lpbf/cook.py /tmp/v3u/rec/v3 /tmp/v3u/bundles/v3 --look ../../video-dec18-v3/unreal/look_v3.json
+python3 lpbf/check.py /tmp/v3u/rec/v3 /tmp/v3u/bundles/v3      # "all checks passed"
+tar -C /tmp/v3u/bundles -cf - v3 | zstd -10 -T0 > /tmp/v3u/v3_bundle.tar.zst
+# on ORC: v2's work folder layout with look_v3.json and bundles/v3, then
+sbatch --export=ALL,W=$W,MODE=all,STILLS=60:250:350:450:560:660:735:790 render_v3.sbatch
+# on the runner, with v2's twelve parts (polish 3) and v3's three:
+python3 ../../video-dec18-v3/unreal/compose_final_v3.py --parts-v2 <v2 parts> --parts-v3 <v3 parts> \
+    --fallback fallback_v3_r2.mp4 --out final_v3.mp4
+```
+
 ## Rebuilding
 
 Set up the runner as in v2's README (`../video-dec18-v2/README.md`), plus `cadquery` for `dal_outlet_v3.py`.
