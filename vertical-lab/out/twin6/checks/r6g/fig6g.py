@@ -25,26 +25,30 @@ LAB = {"vertical": ("#257de0", "automated lab"), "conventional": ("#f47230", "co
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 PLANNER = {"fast": "heuristic", "pkgfn3": "pKGFN", "bofn3": "BOFN", "expert": "expert planner", "gpbo": "GP-BO"}
 
-# the arms shown, top to bottom: (engine, lab, plan, policy, days, extra, label suffix)
+# the arms shown, top to bottom: (engine, lab, plan, policy, stock, days, extra, label suffix)
 ROWS = [
-    ("r6c", "vertical", "parallel", "fast", 1826, "", "tier 1b, 16 seeds, 5 y"),
-    ("r6g", "vertical", "parallel", "expert", 730, "", "pilot, 2 y"),
-    ("r6c", "conventional", "external", "fast", 1826, "", "tier 1b, 16 seeds, 5 y"),
-    ("r6g", "conventional", "external", "expert", 730, "", "pilot, 2 y"),
-    ("r6c", "conventional", "external", "pkgfn3", 1826, "", "before keepsim, 16 seeds, 5 y"),
-    ("r6g", "conventional", "external", "pkgfn3", 730, "", "keepsim pilot, 2 y"),
-    ("r6c", "conventional", "external", "bofn3", 1826, "", "before keepsim, 16 seeds, 5 y"),
-    ("r6g", "conventional", "external", "bofn3", 730, "", "keepsim pilot, 2 y"),
-    ("r6c", "conventional", "external", "gpbo", 1826, "", "16 seeds, 5 y"),
+    ("r6c", "vertical", "parallel", "fast", "generous", 1826, "", "tier 1b (the video's), 5 y"),
+    ("r6g", "vertical", "parallel", "expert", "generous", 730, "", "pilot, 2 y"),
+    ("r6", "vertical", "parallel", "pkgfn3", "reorder", 730, "", "tier 1: older engine, GPs capped, 2 y"),
+    ("r6", "vertical", "parallel", "bofn3", "reorder", 730, "", "tier 1: older engine, GPs capped, 2 y"),
+    ("r6c", "conventional", "external", "fast", "generous", 1826, "", "tier 1b (the video's), 5 y"),
+    ("r6g", "conventional", "external", "expert", "generous", 730, "", "pilot, 2 y"),
+    ("r6c", "conventional", "external", "pkgfn3", "generous", 1826, "", "tier 1b, before the fix, 5 y"),
+    ("r6g", "conventional", "external", "pkgfn3", "generous", 730, "", "with keepsim, pilot, 2 y"),
+    ("r6c", "conventional", "external", "bofn3", "generous", 1826, "", "tier 1b, before the fix, 5 y"),
+    ("r6g", "conventional", "external", "bofn3", "generous", 730, "", "with keepsim, pilot, 2 y"),
+    ("r6c", "conventional", "external", "gpbo", "generous", 1826, "", "16 seeds, 5 y"),
+    ("r6", "conventional", "external", "pkgfn3", "reorder", 730, "", "tier 1: older engine, GPs capped, 2 y"),
+    ("r6", "conventional", "external", "bofn3", "reorder", 730, "", "tier 1: older engine, GPs capped, 2 y"),
 ]
 
 
 def find(S, row):
-    eng, lab, plan, pol, days, extra, _ = row
+    eng, lab, plan, pol, stock, days, extra, _ = row
     for rec in S.values():
         a = rec["arm"]
-        if (a["engine"], a["lab"], a["plan"], a["policy"], int(a["days"]), a["extra"]) == (eng, lab, plan, pol, days,
-                                                                                           extra):
+        if (a["engine"], a["lab"], a["plan"], a["policy"], a["stock"], int(a["days"]), a["extra"]) == \
+                (eng, lab, plan, pol, stock, days, extra):
             return rec
     return None
 
@@ -54,7 +58,7 @@ def main(argv):
     rows = [(r, find(S, r)) for r in ROWS]
     rows = [(r, rec) for r, rec in rows if rec is not None]
     camps = (("flaime_al", "Aluminum"), ("onr_cu", "Copper"))
-    fig, axes = plt.subplots(2, 2, figsize=(13, 2.2 + 0.42 * len(rows) * 2), gridspec_kw=dict(width_ratios=(1.6, 1)))
+    fig, axes = plt.subplots(2, 2, figsize=(14, 2.2 + 0.42 * len(rows) * 2), gridspec_kw=dict(width_ratios=(1.5, 1)))
     for i, (k, title) in enumerate(camps):
         axd, axm = axes[i]
         ylabels = []
@@ -83,11 +87,12 @@ def main(argv):
             if t3["direct_usd"] is not None:
                 axm.barh([y + 0.17], [t3["direct_usd"] / 1e3], height=0.3, color=col, alpha=0.55)
                 axm.barh([y - 0.17], [t3["allin_usd"] / 1e3], height=0.3, color=col)
-                axm.text(t3["allin_usd"] / 1e3 * 1.04, y - 0.17, f"${t3['allin_usd'] / 1e3:,.0f}k", va="center",
+                few = "" if t3["median_day"] is not None else f"  (the {t3['n_hit']} of {rec['n']} that reached it)"
+                axm.text(t3["allin_usd"] / 1e3 * 1.04, y - 0.17, f"${t3['allin_usd'] / 1e3:,.0f}k{few}", va="center",
                          fontsize=8, color=INK)
                 axm.text(t3["direct_usd"] / 1e3 * 1.04, y + 0.17, f"${t3['direct_usd'] / 1e3:,.0f}k", va="center",
                          fontsize=8, color=INK2)
-            ylabels.append((y, f"{PLANNER.get(r[3], r[3])}, {LAB[r[1]][1]}\n{r[6]}  (n={rec['n']})"))
+            ylabels.append((y, f"{PLANNER.get(r[3], r[3])}, {LAB[r[1]][1]}\n{r[7]}  (n={rec['n']})"))
         for ax in (axd, axm):
             ax.set_yticks([y for y, _ in ylabels])
             ax.set_yticklabels([s for _, s in ylabels] if ax is axd else [], fontsize=8, color=INK)
@@ -102,13 +107,13 @@ def main(argv):
         axd.set_title(f"{title}: days to T1 (circle), T2 (triangle), T3 (square, with its middle half)", fontsize=10,
                       color=INK, loc="left")
         axm.set_xscale("log")
-        axm.set_xlabel("money spent by the day T3 was reached ($k; log scale)", fontsize=9, color=INK2)
-        axm.set_title("light: the campaign's own spending; dark: plus its share of the lab", fontsize=10, color=INK,
-                      loc="left")
+        axm.set_xlabel("$k, median over the seeds that reached T3 (log scale)", fontsize=9, color=INK2)
+        axm.set_title("Money by the day T3 was reached\nlight: the campaign's own; dark: plus its share of the lab",
+                      fontsize=10, color=INK, loc="left")
     handles = [plt.Line2D([], [], marker="s", ls="", color=c, ms=8, label=l) for c, l in LAB.values()]
     fig.legend(handles=handles, loc="upper right", frameon=False, fontsize=9, ncol=2)
-    fig.suptitle("Round 6g: days and money to each target, by lab and planner (simulated; pilots are 2-year runs "
-                 "of 4 seeds)", fontsize=11, color=INK, x=0.01, ha="left")
+    fig.suptitle("Round 6g: days and money to each target, by lab and planner (simulated; the pilots are 2-year "
+                 "runs of 4 seeds, tier 1 an older engine)", fontsize=11, color=INK, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     out = HERE / "fig6g.png"
     fig.savefig(out, dpi=150)
