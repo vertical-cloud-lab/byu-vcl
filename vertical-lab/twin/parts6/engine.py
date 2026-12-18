@@ -318,7 +318,8 @@ class Run:
             usd += c
         if "thermal" in needs:
             role = "lfa" if self.part.family == "al" else "tensile_hot"
-            e, c = self._route([(role, 2.0)], t, "thermal", d["aid"])
+            n_t = 2 if "thermal2" in N.checks(self.part) else 1          # P3: two temperatures (thread 3's P3-M03)
+            e, c = self._route([(role, 2.0)] * n_t, t, "thermal", d["aid"])
             ends.append(e)
             usd += c
         self.charge(usd, "tests")

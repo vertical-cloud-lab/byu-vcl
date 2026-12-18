@@ -21,6 +21,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+import numpy as np
+
 # --------------------------------------------------------------------------------------------- FLAIME's DAG class
 
 
@@ -109,7 +111,8 @@ REQ_IN625 = {"tensile_ys": (414.0, "MPa", "AMS 5599 annealed IN625 sheet: YS 414
              "tensile_el": (30.0, "%", "AMS 5599: elongation 30 % min"),
              "fatigue": (240.0, "MPa", "stand-in: 10^7-cycle strength of machined AM IN625, about 0.3 x UTS"),
              "cryo": (25.0, "%", "stand-in: elongation at 77 K (LOX/GH2 service), DAL issue 254"),
-             "thermal": (240.0, "MPa", "stand-in: yield strength at 650 C for the hot face")}
+             "thermal": (240.0, "MPa", "stand-in: yield strength at 538 C, the injector face (thread 3's P1-M04; "
+                         "was 650 C before this rerun)")}
 REQ_TI64 = {"tensile_ys": (825.0, "MPa", "ASTM F2924 / F3001 Ti-6Al-4V: YS 825 MPa min"),
             "tensile_el": (10.0, "%", "ASTM F2924: elongation 10 % min"),
             "fatigue": (500.0, "MPa", "stand-in: 10^7-cycle strength of HIPed, machined AM Ti-6Al-4V"),
@@ -117,14 +120,44 @@ REQ_TI64 = {"tensile_ys": (825.0, "MPa", "ASTM F2924 / F3001 Ti-6Al-4V: YS 825 M
             "thermal": (500.0, "MPa", "stand-in: yield strength at 300 C")}
 REQ_COCR = {"tensile_ys": (450.0, "MPa", "ASTM F75 / F3213 Co-28Cr-6Mo: YS 450 MPa min"),
             "tensile_el": (8.0, "%", "ASTM F75: elongation 8 % min"),
-            "fatigue": (300.0, "MPa", "stand-in: 10^7-cycle strength"),
+            "fatigue": (300.0, "MPa", "stand-in: 10^7-cycle strength at 650 C (thread 3's P3-M05, high-cycle fatigue "
+                        "at temperature; was room temperature before this rerun)"),
             "cryo": (5.0, "%", "stand-in"),
-            "thermal": (300.0, "MPa", "stand-in: yield strength at 760 C (nozzle tip service)")}
+            "thermal": (300.0, "MPa", "stand-in: yield strength at 870 C (thread 3's P3-M03; one check at 760 C "
+                        "before this rerun)"),
+            "thermal2": (300.0, "MPa", "stand-in: yield strength at 650 C (thread 3's P3-M03, its second "
+                         "temperature); the same minimum as at 870 C, the tip's design stress")}
 REQ_ALSI = {"tensile_ys": (180.0, "MPa", "ASTM F3318 AlSi10Mg, stress relieved: YS about 180 MPa (stand-in)"),
             "tensile_el": (6.0, "%", "ASTM F3318, stress relieved: elongation about 6 % (stand-in)"),
             "fatigue": (70.0, "MPa", "stand-in: 10^7-cycle strength under random vibration"),
             "cryo": (4.0, "%", "stand-in"),
             "thermal": (130.0, "W/m-K", "stand-in: thermal conductivity, the horn's thermal stability in TVAC")}
+
+# P5: thread 3 judges the titanium bracket against the aluminum part it replaces (P5-M02 tensile "against the aluminum
+# part's design values"; P5-M03 fatigue equivalence, passing when the mean and R90 life are above 80 % of the
+# baseline's). The original bracket's alloy is not public (thread 3's README: drawing changes and "stress testing" on a
+# corrosion-prone aluminum part), so the baseline is a labeled stand-in: wrought 7075-T6, the common aircraft bracket
+# alloy and a corrosion-prone one. Life above 80 % at the same stress is strength above 0.8^|b| of the baseline's at
+# the same life, for an S-N slope |b| = 0.09 shared by both (Basquin; stand-in): 0.980. The baseline's R90 strength is
+# its mean less 1.2816 standard deviations at a 5 % scatter (stand-in). The twin's rule for every other check, mean
+# less one standard deviation at or above the minimum, becomes for this one: the mean at or above 0.980 x 160 MPa and
+# the 10th percentile (mean less 1.2816 sd) at or above 0.980 x 160 x (1 - 1.2816 x 0.05) MPa.
+AL_BASE = dict(alloy="7075-T6 (stand-in; the original bracket's alloy is not public)", ys=476.0, el=8.0,
+               s_1e7=160.0, cv=0.05, life_ratio=0.80, b=0.09)
+_EQ = AL_BASE["life_ratio"] ** AL_BASE["b"]
+REQ_P5 = {"tensile_ys": (AL_BASE["ys"], "MPa", "stand-in baseline 7075-T6 sheet: YS 69 ksi (476 MPa), the minimum "
+                         "commonly quoted for AMS-QQ-A-250/12 at 0.040-0.125 in, not checked against its table "
+                         "(thread 3's P5-M02: against the aluminum part's design values)"),
+          "tensile_el": (AL_BASE["el"], "%", "stand-in baseline 7075-T6 sheet: elongation 8 % (as above)"),
+          "fatigue": (round(_EQ * AL_BASE["s_1e7"], 1), "MPa",
+                      "fatigue equivalence (thread 3's P5-M03): mean 10^7-cycle strength at or above 0.8^0.09 = 0.980 "
+                      "of the 7075-T6 baseline's 160 MPa (stand-in: about the R.R. Moore value usually quoted for "
+                      "7075-T6, 159 MPa at 5 x 10^8 cycles), and the 10th percentile (R90) at or above 0.980 of "
+                      "the baseline's R90",
+                      dict(r90=round(_EQ * AL_BASE["s_1e7"] * (1.0 - 1.2816 * AL_BASE["cv"]), 1))),
+          "cryo": (8.0, "%", "not checked"),
+          "thermal": (500.0, "MPa", "not checked")}
+Z90 = 1.2816      # the standard normal's 90th percentile: R90 is the mean less Z90 standard deviations
 
 TI_X = (("Al", "V", "O", "superheat", "P", "v", "hatch", "T_ht"),
         ("wt%", "wt%", "wt%", "C", "W", "mm/s", "um", "C"),
@@ -189,7 +222,7 @@ PARTS = {
         "P5-kickbracket", "F-22 cockpit kick-panel bracket", "f22-cockpit-kick-panel-bracket",
         "Ti-6Al-4V (was aluminum)", "hot", "defense sustainment spare (Hill AFB, Dec 2018)",
         "whole part at 0.6x, T3 (PRINT_FIRST #10)", "T3", *TI_X,
-        ("tensile", "fatigue"), REQ_TI64, 99.5,
+        ("tensile", "fatigue"), REQ_P5, 99.5,
         20.0, 1_500.0, PH1,
         "CT, fit check, static load",
         "'stress testing' (no numbers on record), then a fleet trial",
@@ -204,7 +237,7 @@ PARTS = {
         ("wt%", "wt%", "wt%", "C", "W", "mm/s", "um", "C"),
         ((6.0, 11.0), (0.20, 0.45), (0.0, 3.5), (50.0, 250.0), (150.0, 360.0), (600.0, 2500.0), (60.0, 140.0),
          (200.0, 530.0)),
-        ("tensile", "fatigue", "thermal"), REQ_ALSI, 99.0,
+        ("tensile",), REQ_ALSI, 99.0,
         50.0, 4_000.0, PH1,
         "CT, surface roughness (Ra 3.2 um after bead blast on the original), RF gain at 118.75 GHz "
         "(20.32 dB +/- 0.5 dB on the original, NIST CROMMA range)",
@@ -222,6 +255,35 @@ ALTERNATES = {
     "P3-fuelnozzle": ("ge90-94b-t25-sensor-housing", "GE90-94B T25 sensor housing: CoCr (one answer says nickel), FAA "
                       "certified Feb 2015, retrofit to more than 400 engines; best fit 0.227x on D40"),
 }
+
+
+# --------------------------------------------------------------------------------------------- the checks
+def checks(part) -> list:
+    """The property outputs a part's screen (D2) and design values (G3) check beyond tensile yield and elongation:
+    the output of each property node in ``needs``, in a fixed order, and a second hot temperature when the part's
+    requirements carry one (``thermal2``: P3's 650 C beside 870 C, thread 3's P3-M03)."""
+    out = [k for k in ("fatigue", "cryo", "thermal") if k in part.needs]
+    if "thermal" in part.needs and "thermal2" in part.req:
+        out.append("thermal2")
+    return out
+
+
+def req_of(part, k):
+    return part.req["tensile_" + k] if k in ("ys", "el") else part.req[k]
+
+
+def allow(part, k, mean, sd):
+    """A check's margin from a measured mean and standard deviation. The twin's rule: the mean less one standard
+    deviation at or above the minimum, as a fraction of the minimum. A requirement can carry its own rule (a fourth
+    entry): P5's fatigue equivalence needs both the mean at or above its minimum and the 10th percentile (the mean
+    less ``Z90`` standard deviations, the R90 strength) at or above the baseline's R90 times the same factor."""
+    r = req_of(part, k)
+    lo = r[0]
+    rule = r[3] if len(r) > 3 else None
+    if rule and rule.get("r90"):
+        r90 = rule["r90"]
+        return np.minimum((mean - lo) / lo, (mean - Z90 * sd - r90) / r90)
+    return (mean - sd - lo) / lo
 
 
 # --------------------------------------------------------------------------------------------- the network
@@ -250,18 +312,28 @@ def build(part: Part) -> list[Node]:
              (("shop", 2.0), ("tensile", 1.5)), 400.0, "three bars, machined"),
     ]
     if "fatigue" in part.needs:
-        nodes.append(Node("fatigue", "Fatigue\n(E466)", "properties", ("tensile", "print"), (), ("s_1e7",),
+        eq = len(part.req["fatigue"]) > 3 and bool(part.req["fatigue"][3].get("r90"))
+        hot_fat = part.id == "P3-fuelnozzle"
+        nodes.append(Node("fatigue", "Fatigue\n(" + ("equivalence" if eq else "E466, 650 C" if hot_fat else "E466")
+                          + ")", "properties", ("tensile", "print"), (), ("s_1e7",),
                           (("shop", 2.0), ("fatigue", 60.0)), 1800.0,
-                          "staircase at 10^7 cycles, outside servo-hydraulic frames"))
+                          "fatigue equivalence to the aluminum baseline (mean and R90), outside servo-hydraulic frames"
+                          if eq else "staircase at 10^7 cycles at 650 C, outside servo-hydraulic frames" if hot_fat
+                          else "staircase at 10^7 cycles, outside servo-hydraulic frames"))
     if "cryo" in part.needs:
         nodes.append(Node("cryo", "Cryo tensile\n(77 K)", "properties", ("tensile", "sieve"), (), ("el_77k",),
                           (("shop", 2.0), ("cryo", 3.0)), 900.0, "LN2 bath on a tensile frame (DAL issue 254)"))
     if "thermal" in part.needs:
         al = part.family == "al"
-        nodes.append(Node("thermal", "Thermal\n(" + ("conductivity" if al else "hot tensile") + ")", "properties",
-                          ("heat", "calphad"), (), ("k_th" if al else "ys_hot",),
-                          (("shop", 1.0), ("lfa" if al else "tensile_hot", 2.0)), 500.0,
-                          "laser flash conductivity" if al else "elevated-temperature tensile"))
+        two = "thermal2" in checks(part)
+        temps = {"P1-injector": "538 C", "P3-fuelnozzle": "650, 870 C"}.get(part.id, "")
+        nodes.append(Node("thermal", ("Thermal\n(conductivity)" if al else "Hot tensile\n(" + (temps or "hot") + ")"),
+                          "properties", ("heat", "calphad"), (),
+                          ("k_th",) if al else ("ys_870", "ys_650") if two else ("ys_hot",),
+                          (("shop", 1.0),) + (("lfa" if al else "tensile_hot", 2.0),) * (2 if two else 1),
+                          1000.0 if two else 500.0,
+                          "laser flash conductivity" if al else "elevated-temperature tensile" +
+                          (" at two temperatures" if two else "")))
     props = tuple(n.key for n in nodes if n.stage == "properties")
     nodes.append(Node("accept", "First article\n(" + part.bed + ")", "part", ("print", "tensile"), (),
                       ("accept_margin",), (("ft1", 10.0), ("edm", 1.0), ("ct", 2.0), ("accept_rig", 4.0)),

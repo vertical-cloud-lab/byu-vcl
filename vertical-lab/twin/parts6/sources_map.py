@@ -72,6 +72,6 @@ def apply_gates(parts, rows):
             p.accept_days = float(sum(x["dlo"] for x in fa))
             p.accept_tests = "; ".join(x["test"].split("(")[0].split(",")[0].strip() for x in fa) + \
                 " (thread 3's first inspection and first test, low case)"
-        p.extra.update(qual_rows=prog, q_lots=max(1, min(n_lots, 5)),
+        p.extra.update(qual_rows=prog, q_lots=max(1, min(n_lots, 10)),     # P3's 10 lots (P3-M01); was capped at 5
                        dv_specimens=int(dv[0]["spec"]) if dv else 12,
                        qual_tests_t3="; ".join(x["test"].split("(")[0].split(",")[0].strip() for x in part_tests))

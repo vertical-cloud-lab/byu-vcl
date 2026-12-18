@@ -24,6 +24,7 @@ import numpy as np
 from scipy.stats import norm, qmc
 
 from twin.parts6 import gp as G
+from twin.parts6 import network as N
 
 H = 24.0
 OXS = {"TI64": 0.30, "IN625": 0.08, "COCR": 0.08, "ALSI": 0.20}
@@ -37,9 +38,8 @@ def margin_of(part, o):
     parts = [(o["dens"] - part.density_min) * 0.5, (0.12 - o["defects"]) / 0.12,
              (o["ys"] - req["tensile_ys"][0]) / req["tensile_ys"][0],
              (o["el"] - req["tensile_el"][0]) / req["tensile_el"][0]]
-    for k in ("fatigue", "cryo", "thermal"):
-        if k in part.needs:
-            parts.append((o[k] - req[k][0]) / req[k][0])
+    for k in N.checks(part):
+        parts.append((o[k] - req[k][0]) / req[k][0])
     return np.min(np.stack(parts, axis=0), axis=0)
 
 
@@ -50,7 +50,7 @@ class NetModel:
         self.run = run
         self.fam = run.fam
         self.part = run.part
-        self.props = ["ys", "el"] + [k for k in ("fatigue", "cryo", "thermal") if k in self.part.needs]
+        self.props = ["ys", "el"] + N.checks(self.part)
         self.g = {"usable": G.GP(4, "usable"), "d50": G.GP(4, "d50"), "oxy": G.GP(4, "oxy"),
                   "dens": G.GP(6, "dens"), "defects": G.GP(6, "defects"), "hv": G.GP(5, "hv")}
         for k in self.props:
@@ -333,7 +333,7 @@ class PKGFN:
         lot_usd = 6 * run.charge_g / 1000.0 * 70.0 + 300.0
         lot_h = 6 * (1.25 + run.run_h) + 30.0
         bars_usd = 900.0 + (2700.0 if "fatigue" in part.needs else 0) + (1800.0 if "cryo" in part.needs else 0) \
-            + (350.0 if "thermal" in part.needs else 0)
+            + (350.0 if "thermal" in part.needs else 0) + (350.0 if "thermal2" in N.checks(part) else 0)
         bars_h = 4.6 + 1 + 6 + 4 + (60.0 if "fatigue" in part.needs else 0.0) + 24.0 * 10
         win_usd, win_h = 150.0, 4.5 + 24.0
         c = lambda usd, h: usd + self.USD_PER_H * h  # noqa: E731
@@ -347,7 +347,7 @@ class PKGFN:
         early = min((m["dens"] - part.density_min) * 0.5, (0.12 - m["defects"]) / 0.12,
                     (m["ys"] - req["tensile_ys"][0]) / req["tensile_ys"][0],
                     (m["el"] - req["tensile_el"][0]) / req["tensile_el"][0])
-        rest = [k for k in ("fatigue", "cryo", "thermal") if k in part.needs]
+        rest = N.checks(part)
         if not rest:
             return True
         self.net.update()
@@ -544,13 +544,9 @@ class Conventional:
             b = done[-1]
             m = b["meas"]
             p = run.part
-            req = p.req
-            margins = {"density": (m["dens"] - p.density_min) * 0.5, "defects": (0.12 - m["defects"]) / 0.12,
-                       "ys": (m["ys"] - m["ys_sd"] - req["tensile_ys"][0]) / req["tensile_ys"][0],
-                       "el": (m["el"] - m["el_sd"] - req["tensile_el"][0]) / req["tensile_el"][0]}
-            for k in ("fatigue", "cryo", "thermal"):
-                if k in p.needs:
-                    margins[k] = (m[k] - m[k + "_sd"] - req[k][0]) / req[k][0]
+            margins = {"density": (m["dens"] - p.density_min) * 0.5, "defects": (0.12 - m["defects"]) / 0.12}
+            for k in ["ys", "el"] + N.checks(p):
+                margins[k] = N.allow(p, k, m[k], m[k + "_sd"])
             worst = min(margins, key=margins.get)
             if margins[worst] > 0.03:                     # passing with room: repeat to confirm, nudge for margin
                 self.u[7] = np.clip(self.u[7] + self.rng.choice([-0.03, 0.03]), 0, 1)
@@ -590,7 +586,7 @@ class Conventional:
                     self.step = 0.06
                     self.state = "window"
                     return self.decide(run, t, free)
-            elif worst == "thermal":
+            elif worst in ("thermal", "thermal2"):
                 if fam == "ALSI":
                     self.u[7] = min(1.0, self.u[7] + 0.06)
                     if self.u[2] > 0.1:

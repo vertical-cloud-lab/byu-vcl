@@ -19,7 +19,19 @@ import math
 
 import numpy as np
 
+from twin.parts6 import network as N
+
 LAYER_MM = 0.030
+# Hot properties at thread 3's test temperatures (stand-ins; this rerun's change). The yield at temperature as a
+# fraction of room temperature's, plus the alloy terms below: IN625 at 538 C (P1-M04), 0.645, about 4 % above the
+# 0.62 the twin used at 650 C, since IN625's yield changes little between the two; Co-28Cr-6Mo at 870 C and 650 C
+# (P3-M03), 0.36 and 0.42 about the 0.40 the twin used at 760 C, following the trend of wrought cobalt alloys (yield a
+# few percent higher at 650 C and about a tenth lower at 870 C than at 760 C). P3's fatigue at temperature (P3-M05)
+# is taken at 650 C, the lower of thread 3's two, where the tip's body carries its vibratory load: 0.90 of the room
+# temperature strength. None of these is fitted to data.
+HOT_IN625_538 = 0.645
+HOT_COCR = (0.36, 0.42)          # 870 C, 650 C
+FAT_COCR_650 = 0.90
 
 
 def sig(z):
@@ -152,7 +164,8 @@ class Truth:
 
     # ------------------------------------------------------------------------------------------ properties
     def props(self, u, dT, crack, usable, oxy, dens, defects, hv, closure):
-        """Every property the part could need: ys (MPa), el (%), s_1e7 (MPa), el_77k (%), thermal (MPa or W/m-K)."""
+        """Every property the part could need: ys (MPa), el (%), s_1e7 (MPa), el_77k (%), thermal (MPa or W/m-K), and
+        thermal2, a second hot temperature (MPa; P3 only)."""
         x = self.phys(np.atleast_2d(u))
         T = x[:, 7]
         fam = self.fam
@@ -164,7 +177,8 @@ class Truth:
                 - 1.2 * p_eff
             fat = 0.45 * (ys + 380.0) * np.exp(-0.30 * p_eff - 1.8 * d)
             cryo = 0.95 * el - 25.0 * d
-            therm = 0.62 * ys + 40.0 * (x[:, 0] - 3.15)
+            therm = HOT_IN625_538 * ys + 40.0 * (x[:, 0] - 3.15)          # yield at 538 C (0.62 at 650 C before)
+            therm2 = therm
         elif fam == "TI64":
             ys = 2.55 * hv - 18.0 * p_eff
             el = 7.0 + 9.0 * sig((T - 840.0 - 6.0 * self.shift[3]) / 40.0) - 60.0 * np.maximum(0.0, oxy - 0.12) \
@@ -172,13 +186,15 @@ class Truth:
             fat = 0.58 * (ys + 80.0) * np.exp(-0.35 * p_eff - 1.5 * d)
             cryo = 0.8 * el - 40.0 * np.maximum(0.0, oxy - 0.13)
             therm = 0.62 * ys
+            therm2 = therm
         elif fam == "COCR":
             ys = 1.9 * hv - 15.0 * p_eff
             el = 6.0 + 14.0 * sig((T - 1120.0) / 35.0) - 25.0 * np.maximum(0.0, x[:, 2] - 0.20) - 15.0 * d \
                 - 1.5 * p_eff
-            fat = 0.42 * (ys + 250.0) * np.exp(-0.30 * p_eff - 1.8 * d)
+            fat = FAT_COCR_650 * 0.42 * (ys + 250.0) * np.exp(-0.30 * p_eff - 1.8 * d)   # at 650 C (RT before)
             cryo = 0.7 * el
-            therm = 0.40 * ys + 300.0 * (x[:, 2] - 0.02)
+            therm = HOT_COCR[0] * ys + 300.0 * (x[:, 2] - 0.02)            # yield at 870 C (0.40 at 760 C before)
+            therm2 = HOT_COCR[1] * ys + 300.0 * (x[:, 2] - 0.02)           # yield at 650 C
         else:
             ys = 2.1 * hv - 4.0 * p_eff
             el = 3.0 + 7.0 * sig((T - 300.0 - 4.0 * self.shift[3]) / 30.0) - 0.8 * x[:, 2] - 8.0 * d - 0.8 * p_eff
@@ -186,7 +202,8 @@ class Truth:
             cryo = 0.8 * el
             therm = 118.0 + 45.0 * sig((T - 280.0) / 30.0) - 11.0 * x[:, 2] - 2.0 * (x[:, 0] - 9.0) \
                 - 25.0 * (x[:, 1] - 0.3) - 1.5 * p_eff
-        return dict(ys=ys, el=el, fatigue=fat, cryo=cryo, thermal=therm)
+            therm2 = therm
+        return dict(ys=ys, el=el, fatigue=fat, cryo=cryo, thermal=therm, thermal2=therm2)
 
     # ------------------------------------------------------------------------------------------ the part
     def feature(self, u, d50, dens, defects):
@@ -221,9 +238,8 @@ class Truth:
         m = dict(density=(o["dens"] - self.part.density_min) / 1.0 * 0.5, defects=(0.12 - o["defects"]) / 0.12,
                  ys=(o["ys"] - req["tensile_ys"][0]) / req["tensile_ys"][0],
                  el=(o["el"] - req["tensile_el"][0]) / req["tensile_el"][0])
-        for k in ("fatigue", "cryo", "thermal"):
-            if k in self.part.needs:
-                m[k] = (o[k] - req[k][0]) / req[k][0]
+        for k in N.checks(self.part):
+            m[k] = (o[k] - req[k][0]) / req[k][0]
         return m
 
     def margin(self, o):
@@ -260,11 +276,15 @@ class Truth:
         d = t["defects"]
         sd = dict(ys=8.0 + 3.0 * p_eff + 30.0 * d, el=0.4 + 5.0 * d + 0.6 * p_eff,
                   fatigue=t["fatigue"] * (0.04 + 0.30 * d + 0.03 * p_eff),
-                  cryo=0.6 + 4.0 * d + 0.5 * p_eff, thermal=np.abs(t["thermal"]) * (0.02 + 0.05 * d))
+                  cryo=0.6 + 4.0 * d + 0.5 * p_eff, thermal=np.abs(t["thermal"]) * (0.02 + 0.05 * d),
+                  thermal2=np.abs(t["thermal2"]) * (0.02 + 0.05 * d))
         out = dict(dens=t["dens"] + self.n(0.03 + 0.10 * (100.0 - t["dens"])),
                    defects=np.clip(t["defects"] + self.n(0.015 + 0.2 * t["defects"]), 0, 1),
                    hv=t["hv"] + self.n(4.0 + 0.02 * t["hv"]), closure=t["closure"])
-        for k in ("ys", "el", "fatigue", "cryo", "thermal"):
+        # every property is drawn (the noise stream stays the same whatever the part checks); a second hot
+        # temperature only where the part has one, so the other parts' streams are unchanged by it
+        for k in ("ys", "el", "fatigue", "cryo", "thermal") + (("thermal2",) if "thermal2" in N.checks(self.part)
+                                                                else ()):
             draws = t[k][:, None] + self.rng.normal(0.0, 1.0, size=(len(t[k]), n_bars)) * sd[k][:, None]
             out[k] = draws.mean(axis=1)
             out[k + "_sd"] = draws.std(axis=1, ddof=1) if n_bars > 1 else sd[k]
@@ -281,16 +301,15 @@ class Truth:
         d = t["defects"]
         sd = dict(ys=8.0 + 3.0 * p_eff + 30.0 * d, el=0.4 + 5.0 * d + 0.6 * p_eff,
                   fatigue=t["fatigue"] * (0.04 + 0.30 * d + 0.03 * p_eff),
-                  cryo=0.6 + 4.0 * d + 0.5 * p_eff, thermal=np.abs(t["thermal"]) * (0.02 + 0.05 * d))
-        req = self.part.req
+                  cryo=0.6 + 4.0 * d + 0.5 * p_eff, thermal=np.abs(t["thermal"]) * (0.02 + 0.05 * d),
+                  thermal2=np.abs(t["thermal2"]) * (0.02 + 0.05 * d))
         n = max(3, int(n))
         base = [(t["dens"] - self.part.density_min) * 0.5, (0.12 - t["defects"]) / 0.12]
         tr, ms = list(base), list(base)
-        for k in ["ys", "el"] + [k for k in ("fatigue", "cryo", "thermal") if k in self.part.needs]:
-            rq = req["tensile_" + k][0] if k in ("ys", "el") else req[k][0]
-            tr.append((t[k] - sd[k] - rq) / rq)
+        for k in ["ys", "el"] + N.checks(self.part):
+            tr.append(N.allow(self.part, k, t[k], sd[k]))
             x = t[k][:, None] + self.rng.normal(0.0, 1.0, size=(len(t[k]), n)) * sd[k][:, None]
-            ms.append((x.mean(axis=1) - x.std(axis=1, ddof=1) - rq) / rq)
+            ms.append(N.allow(self.part, k, x.mean(axis=1), x.std(axis=1, ddof=1)))
         true = np.min(np.stack(tr, axis=0), axis=0)
         meas = np.min(np.stack(ms, axis=0), axis=0)
         return float(meas[0]), float(true[0])
@@ -298,13 +317,9 @@ class Truth:
     def coupon_margin(self, m) -> np.ndarray:
         """The measured network output from a bars result ``m`` (G2's rule: every needed property's mean less one
         standard deviation at or above its minimum; density and defects as measured)."""
-        req = self.part.req
-        parts = [(m["dens"] - self.part.density_min) * 0.5, (0.12 - m["defects"]) / 0.12,
-                 (m["ys"] - m["ys_sd"] - req["tensile_ys"][0]) / req["tensile_ys"][0],
-                 (m["el"] - m["el_sd"] - req["tensile_el"][0]) / req["tensile_el"][0]]
-        for k in ("fatigue", "cryo", "thermal"):
-            if k in self.part.needs:
-                parts.append((m[k] - m[k + "_sd"] - req[k][0]) / req[k][0])
+        parts = [(m["dens"] - self.part.density_min) * 0.5, (0.12 - m["defects"]) / 0.12]
+        for k in ["ys", "el"] + N.checks(self.part):
+            parts.append(N.allow(self.part, k, m[k], m[k + "_sd"]))
         return np.min(np.stack(parts, axis=0), axis=0)
 
     def first_article(self, u):
