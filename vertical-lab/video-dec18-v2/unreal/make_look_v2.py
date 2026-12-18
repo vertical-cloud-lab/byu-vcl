@@ -8,13 +8,17 @@ made from the record (record_v2.py's index.json and data.npz):
   f/16 on the high wides (Y1-C2), where everything stays sharp.
 * Motion blur: the post-process blur, a little (camera cuts reset it).
 * The years' day and night (Y2, Y3), from the program's own factor on the light kit (light_k: 1 by day, down to 0.72 at
-  night while a day lasts a second or more, then a steady 0.86 dusk). Night depth w = 0.75 (1 - k) / 0.28 dims the
-  sun to 1 - w, the sky light to 1 - 0.8 w and the backdrop to 1 - 0.85 w, and brings up a cool, shadowless moon
-  light to 0.45 lux w / 0.75, so the nights read blue rather than only darker.
+  night while a day lasts a second or more, then a steady 0.86 dusk) and its dusk tint (light_tint, 0 to 1). Night
+  depth w = 0.92 (1 - k) / 0.28 dims the sun to 1 - w, the sky light to 1 - 0.9 w and the backdrop to 1 - 0.92 w, and
+  brings up a cool, shadowless moon light to 0.6 lux w / 0.92, so the nights read as nights, and blue. (The first cut
+  used 0.75, 0.8, 0.85 and 0.45 lux: the white floor stays near clipping, so its nights were only 11 % darker.) The dusk
+  tint brings up a low, warm, shadowless light from the west, 1.4 lux at tint 1, so the dusk wash reads warm as well as
+  dimmer.
 * The close-up sets (L3 atomizer, L5 build plate, L6 EDM and tensile test) sit in dark domes 60 m east of the room,
   where neither the sun nor the backdrop reaches. Each gets a key spot light with shadows and a softer rim light,
   always on (the domes keep them out of every other shot), and the camera's fill light during those beats.
-* Light from the processes: a warm point light between the atomizer's nozzle and its plate, flickering at 7 Hz like
+* Light from the processes: a warm point light between the atomizer's nozzle and its plate (0.55 cd; 0.9 in the
+  first cut blew out the dome wall behind the nozzle), flickering at 7 Hz like
   the program's melt film; a point light riding on the laser spot while it scans (98.5-103.5 s); a blue-white point
   light riding on the EDM wire, flickering with the number of sparks each frame.
 
@@ -31,8 +35,11 @@ HERE = Path(__file__).resolve().parent
 V1U = HERE.parent.parent / "video-dec18" / "unreal"
 FPS = 30
 EXPOSURE_BIAS = -0.3                    # v1's second pass (make_look.py version 2)
-NIGHT = dict(sun=1.0, sky=0.8, backdrop=0.85)
-MOON_LUX = 0.45
+NIGHT = dict(sun=1.0, sky=0.9, backdrop=0.92)
+NIGHT_DEPTH = 0.92
+MOON_LUX = 0.6
+DUSK = dict(label="Dusk", pitch=-10.0, yaw=250.0, color=[1.0, 0.56, 0.28], lux=1.4)
+MELT_GLOW_CD = 0.55
 APERTURE = {"L1": 4.0, "L2": 4.0, "L3": 4.0, "L4": 4.0, "L5": 8.0, "L6a": 5.6, "L6b": 5.6, "L6c": 5.6}
 WIDE_APERTURE = 16.0
 MOTION_BLUR = 0.35
@@ -92,14 +99,18 @@ def main(rec, out_path):
                        _about="focus on the camera's focal point every frame; f-number per beat (make_look_v2.py)")
     # the years' day and night
     k = np.asarray(expand(lt["light_k"], N, 1.0), float)
-    w = np.clip((1.0 - k) / 0.28, 0.0, 1.0) * 0.75
+    w = np.clip((1.0 - k) / 0.28, 0.0, 1.0) * NIGHT_DEPTH
     sun = [round(1.0 - NIGHT["sun"] * x, 4) for x in w]
     sky = [round(1.0 - NIGHT["sky"] * x, 4) for x in w]
     bd = [round(1.0 - NIGHT["backdrop"] * x, 4) for x in w]
-    moon = [round(x / 0.75, 4) for x in w]
+    moon = [round(x / NIGHT_DEPTH, 4) for x in w]
+    tint = np.clip(np.asarray(expand(lt["light_tint"], N, 0.0), float), 0.0, 1.0)
+    dusk = [round(float(x), 4) for x in tint]
     keys = dict(sun=compact(sun), sky=compact(sky), backdrop=compact(bd),
                 dirs=[dict(label="Moon", pitch=-40.0, yaw=120.0, color=[0.55, 0.68, 1.0], lux=MOON_LUX,
-                           shadows=False, keys=compact(moon))])
+                           shadows=False, keys=compact(moon)),
+                      dict(label=DUSK["label"], pitch=DUSK["pitch"], yaw=DUSK["yaw"], color=DUSK["color"],
+                           lux=DUSK["lux"], shadows=False, keys=compact(dusk))])
     # the close-up sets
     S = {k_: np.array(v) for k_, v in lt["sets"].items()}
     ax = np.array(lt["atom_axis"])
@@ -133,7 +144,7 @@ def main(rec, out_path):
     spk = {int(f): c for f, c in lt.get("sparks", [])}
     spark = [round(min(1.0, spk.get(i, 0) / 18.0) * (0.6 + 0.4 * ((i * 104729) % 7) / 6.0), 3) for i in range(N)]
     keys["points"] = [
-        dict(pos_mm=[float(x) for x in ax + np.array([0.0, -45.0, 545.0])], color=[1.0, 0.45, 0.12], candela=0.9,
+        dict(pos_mm=[float(x) for x in ax + np.array([0.0, -45.0, 545.0])], color=[1.0, 0.45, 0.12], candela=MELT_GLOW_CD,
              radius_cm=140.0, source_radius_cm=2.0, shadows=False, keys=compact(glow, 1e-3)),
         dict(attach="v2_plate/spot", offset_mm=[0.0, 0.0, 3.0], color=[1.0, 0.82, 0.55], candela=0.035,
              radius_cm=25.0, source_radius_cm=0.15, shadows=False, keys=steps_held(las)),

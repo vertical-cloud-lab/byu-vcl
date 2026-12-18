@@ -39,9 +39,12 @@ U="$LPBF_WORK/lpbf/byu-vcl/lpbf-videos/unreal"
 B="$U/box"
 LOOK="$U/look_v2.json"
 NAME=v2
-# the v2 shots in the record's frames (record frame = global frame - 2265; L6c, the real SEM image, is 2D)
-PARTS='{"_L1":"0:192","_L2":"192:330","_L3":"330:540","_L4":"540:690","_L5":"690:990","_L6":"990:1194","_Y1":"1350:1590","_Y2":"1590:2160","_Y3":"2160:2400","_C1":"2400:2730","_C2":"2730:2850"}'
-ALL_TAGS="${ALL_TAGS:-_L5 _L3 _L1 _L2 _L4 _L6 _Y2 _Y1 _Y3 _C1 _C2}"
+# the v2 shots in the record's frames (record frame = global frame - 2265; L6c, the real SEM image, is 2D). L6 is
+# two parts, split where the camera cuts from the EDM to the tensile set (record frame 1089, 111.8 s): Movie Render
+# Queue rendered the second camera cut of one queue a frame early (cut at 3353, not 3354), and every cut that
+# starts a queue lands on its frame
+PARTS='{"_L1":"0:192","_L2":"192:330","_L3":"330:540","_L4":"540:690","_L5":"690:990","_L6a":"990:1089","_L6b":"1089:1194","_Y1":"1350:1590","_Y2":"1590:2160","_Y3":"2160:2400","_C1":"2400:2730","_C2":"2730:2850"}'
+ALL_TAGS="${ALL_TAGS:-_L5 _L3 _L1 _L2 _L4 _L6a _L6b _Y2 _Y1 _Y3 _C1 _C2}"
 T0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 echo "job $SLURM_JOB_ID ($MODE ${TAGS:-}) on $(hostname) from $(date -u +%T) UTC, partition $SLURM_JOB_PARTITION, QOS $SLURM_JOB_QOS"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
