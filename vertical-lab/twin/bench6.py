@@ -168,6 +168,35 @@ def _r6c(v):
     return True if v else None
 
 
+# Round 6g (Sterling, PR 427, 2026-12-18; twin/round6g.py): the aluminum parity's fixes, each a switch of ``opts['r6g']``
+# (True: all on; a dict naming the ones off), on top of round 6c's. Run ids ``r6g_...``.
+R6G_KEYS = ("keepsim",)               # twin.round6g.R6G (a test holds them equal)
+
+
+def _r6g(v):
+    """``opts['r6g']`` as the grid writes it: True (all on), a dict naming only the switches that are off, or None
+    (round 6c: the key is left out)."""
+    if isinstance(v, str):
+        t = v.strip().lower()
+        if t in ("1", "true", "yes", "on", "all"):
+            v = True
+        elif t in ("0", "false", "no", "off", "none", ""):
+            v = False
+        else:
+            off = [w.strip()[3:] if w.strip().startswith("no-") else None for w in t.split(",")]
+            bad = [w for w, o in zip(t.split(","), off) if o not in R6G_KEYS]
+            if bad:
+                raise ValueError(f"r6g: {bad} (give no-{'|no-'.join(R6G_KEYS)}, comma-separated, or true/false)")
+            v = {k: False for k in off}
+    if isinstance(v, dict):
+        bad = sorted(set(v) - set(R6G_KEYS))
+        if bad:
+            raise ValueError(f"r6g: unknown switches {bad}")
+        off = {k: False for k in R6G_KEYS if not v.get(k, True)}
+        return off or True
+    return True if v else None
+
+
 def _pre0(v):
     """``opts['pre0']``: ``dict(days=d)`` (the atomizer's plates and hBN nozzles ordered ``d`` days before t = 0), or
     None."""
@@ -193,6 +222,11 @@ def _cfg(lab, plan, policy, stock, seed, days=None, **opts):
             v = _r6c(v)
             if v is None:
                 o.pop("r6c", None)
+                continue
+        if k == "r6g":                     # round 6g's switches (twin/round6g.py): off unless given
+            v = _r6g(v)
+            if v is None:
+                o.pop("r6g", None)
                 continue
         if k == "pre0":                    # decision 6's sensitivity: off unless given
             v = _pre0(v)
@@ -307,12 +341,15 @@ def run_id(cfg):
     o = cfg.get("opts") or {}
     d4 = o.get("dec4")
     r6c = o.get("r6c")
-    parts = ["r6c" if r6c else ("r6b" if d4 else "r6"), cfg["lab"], cfg["plan"], cfg["policy"], cfg["stock"],
-             f"s{cfg['seed']}"]
+    r6g = o.get("r6g")
+    parts = ["r6g" if (r6g and r6c) else ("r6c" if r6c else ("r6b" if d4 else "r6")), cfg["lab"], cfg["plan"],
+             cfg["policy"], cfg["stock"], f"s{cfg['seed']}"]
     if isinstance(d4, dict) and any(not d4.get(k, True) for k in D4):
         parts.append("no-" + "-".join(k for k in D4 if not d4.get(k, True)))
     if isinstance(r6c, dict) and any(not r6c.get(k, True) for k in R6C_KEYS):
         parts.append("no6c-" + "-".join(k for k in R6C_KEYS if not r6c.get(k, True)))
+    if isinstance(r6g, dict) and any(not r6g.get(k, True) for k in R6G_KEYS):
+        parts.append("no6g-" + "-".join(k for k in R6G_KEYS if not r6g.get(k, True)))
     pre = (o.get("pre0") or {}).get("days")
     if pre:
         parts.append(f"pre{pre:g}")
@@ -332,7 +369,7 @@ def run_id(cfg):
     if sup:
         parts.append(f"supply{sup:g}")
     for k in sorted(o):
-        if k in ("lab", "decisions", "atom", "used", "hpc", "crucibles", "dec4", "supply", "r6c", "pre0"):
+        if k in ("lab", "decisions", "atom", "used", "hpc", "crucibles", "dec4", "supply", "r6c", "r6g", "pre0"):
             continue
         parts.append(f"{k}-{o[k]}")
     base = DAYS6C if r6c else DAYS         # the days are named when they differ from the round's horizon
@@ -407,7 +444,10 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
         from twin import round6c as R6C
         # Sterling's answers (round 6c's classes), the Dec 4 notes or the supply limit (round 6b's; with every Dec 4
         # switch off they are round 6), or tier 1's engine
-        if R6C.r6c_of(cfg.get("opts")):
+        from twin import round6g as R6G
+        if R6C.r6c_of(cfg.get("opts")) and R6G.r6g_of(cfg.get("opts")):
+            cls = R6G.Twin6g               # round 6g's fixes (on round 6c's)
+        elif R6C.r6c_of(cfg.get("opts")):
             cls = R6C.Twin6c
         else:
             cls = R6B.Twin6b if (R6B.d4_of(cfg.get("opts")) or (cfg.get("opts") or {}).get("supply")) else R6.Twin6
