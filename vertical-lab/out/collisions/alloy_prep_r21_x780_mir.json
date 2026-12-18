@@ -1,0 +1,14 @@
+{
+ "note": "A test in round 21, not the code's state: alloy_prep.X_PRESS = -780 (the code has -800), so unit 0 stops 20 mm further east at the mounting press. ARM_AUDIT=1 VLAB_ONLY_TRAYS=FM, audit_baycam.py audit_mir.py on a copy of alloy_prep.py with that one number changed; nothing rendered. The committed alloy_prep.json and alloy_prep_mir.json are the code's own (-800): 833 MiR250 frames, a touch at zero depth.",
+ "clip": "alloy_prep",
+ "frames_checked": 3564,
+ "frames_with_collisions": 0,
+ "runs": [],
+ "method": "ARM_AUDIT=1: the MiR250s themselves against everything visible, every frame, with FCL on the drawn meshes as collide.py checks the arms (which it does without the bases they ride on). That means the body, the cabinet, the holder and whatever stands in it, against the posts, the machines, the VLM and the other unit. Writes out/collisions/<clip>_mir.json. Floor decals are left out: the tape, the route ribbons and the chargers' plates and contacts, whose tops are under 35 mm. The posts' 12 mm feet are part of the posts' mesh, so they are checked.",
+ "units": {
+  "unit0": "its arm unit0ur is left to collide.py's arm check",
+  "unit1": "its arm unit1ur is left to collide.py's arm check",
+  "unit3": "its arm unit3ur is left to collide.py's arm check"
+ },
+ "by": "audit_mir.py (round 21): the units found in the scene (a group with props.mir250()'s body)"
+}

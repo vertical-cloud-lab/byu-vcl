@@ -1,0 +1,108 @@
+{
+ "name": "machining_route",
+ "fps": 15,
+ "n_frames": 963,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/3",
+   "caption": "The cup cell's MiR250 way in (round 16): unit 0 comes west along the aisle's south lane to the row's west end ...",
+   "start_frame": 0,
+   "end_frame": 114
+  },
+  {
+   "label": "1/3",
+   "caption": "... turns on the spot and runs down the lane between the Instron 68FM-100 and the EOS M 400-4's strip, 500 mm clear of the 68FM-100 ...",
+   "start_frame": 115,
+   "end_frame": 251
+  },
+  {
+   "label": "1/3",
+   "caption": "... and east along the corridor behind the row to the dock's pivot spot, where it turns about ...",
+   "start_frame": 252,
+   "end_frame": 437
+  },
+  {
+   "label": "1/3",
+   "caption": "... and backs onto the cell's dock, 80 mm off its fence, the target post beyond its back end.",
+   "start_frame": 438,
+   "end_frame": 530
+  },
+  {
+   "label": "2/3",
+   "caption": "The cell's arm is parked and its light curtain muted. Through the front window, over the north bench, the unit's arm takes the lidded cassette by its knob: the run's four cups and four plugs.",
+   "start_frame": 531,
+   "end_frame": 569
+  },
+  {
+   "label": "2/3",
+   "caption": "The cell's arm is parked and its light curtain muted. Through the front window, over the north bench, the unit's arm takes the lidded cassette by its knob: the run's four cups and four plugs.",
+   "start_frame": 570,
+   "end_frame": 584
+  },
+  {
+   "label": "2/3",
+   "caption": "The cell's arm is parked and its light curtain muted. Through the front window, over the north bench, the unit's arm takes the lidded cassette by its knob: the run's four cups and four plugs.",
+   "start_frame": 585,
+   "end_frame": 594
+  },
+  {
+   "label": "2/3",
+   "caption": "The cell's arm is parked and its light curtain muted. Through the front window, over the north bench, the unit's arm takes the lidded cassette by its knob: the run's four cups and four plugs.",
+   "start_frame": 595,
+   "end_frame": 609
+  },
+  {
+   "label": "2/3",
+   "caption": "Lifted off its riser and out through the window, round the arm's own base, into the carrier on the unit's cabinet top.",
+   "start_frame": 610,
+   "end_frame": 657
+  },
+  {
+   "label": "2/3",
+   "caption": "Lifted off its riser and out through the window, round the arm's own base, into the carrier on the unit's cabinet top.",
+   "start_frame": 658,
+   "end_frame": 675
+  },
+  {
+   "label": "2/3",
+   "caption": "Lifted off its riser and out through the window, round the arm's own base, into the carrier on the unit's cabinet top.",
+   "start_frame": 676,
+   "end_frame": 685
+  },
+  {
+   "label": "2/3",
+   "caption": "Lifted off its riser and out through the window, round the arm's own base, into the carrier on the unit's cabinet top.",
+   "start_frame": 686,
+   "end_frame": 697
+  },
+  {
+   "label": "2/3",
+   "caption": "Lifted off its riser and out through the window, round the arm's own base, into the carrier on the unit's cabinet top.",
+   "start_frame": 698,
+   "end_frame": 739
+  },
+  {
+   "label": "3/3",
+   "caption": "Forwards out along the corridor and up the lane to the aisle, then east along it towards tray J (twice speed).",
+   "start_frame": 740,
+   "end_frame": 962
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/machining_route.mp4",
+  "sha256": "9b5561ffa0b1628ef9d3cd411475c133bcf9ffc6539296c462209073646c7b5a",
+  "bytes": 20959574,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v9/machining_route.mp4",
+   "revision": "0bc9b43"
+  },
+  "youtube": "54MON9RMxmA",
+  "round": 21,
+  "run": "V9"
+ }
+}

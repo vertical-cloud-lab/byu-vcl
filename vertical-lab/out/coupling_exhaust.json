@@ -1,0 +1,167 @@
+{
+ "flow_per_tray_m3h": 160.0,
+ "flow_per_tray_cfm": 94,
+ "v_min_m_s": 23.0,
+ "air_density": 1.02,
+ "branch_k_vp": 3.9000000000000004,
+ "branch": {
+  "4 m riser": {
+   "d_mm": 48.4,
+   "q_m3h": 160.0,
+   "v_m_s": 24.2,
+   "vp_pa": 298,
+   "friction_pa_per_m": 144,
+   "friction_pa": 664,
+   "fittings_pa": 1161,
+   "total_pa": 1824
+  },
+  "9 m riser": {
+   "d_mm": 48.4,
+   "q_m3h": 160.0,
+   "v_m_s": 24.2,
+   "vp_pa": 298,
+   "friction_pa_per_m": 144,
+   "friction_pa": 1385,
+   "fittings_pa": 1161,
+   "total_pa": 2546
+  }
+ },
+ "trays": {
+  "B": [
+   "powder",
+   "the multi-doser and its HR-202i balance, the press's die filling: open aluminium powder"
+  ],
+  "E": [
+   "powder",
+   "the Mastersizer's Aero S: its extraction unit could exhaust through the dock, not into the VLM"
+  ],
+  "I": [
+   "powder",
+   "the two SnowPod desktop LPBF printers: loading, unpacking and sieving their powder"
+  ],
+  "M": [
+   "powder",
+   "the Carvera milling aluminium, and its ductless hood made ducted (it returns air into the VLM)"
+  ],
+  "C": [
+   "fume",
+   "the two Bambu printers: particles and VOCs from FDM"
+  ],
+  "F": [
+   "fume",
+   "the NAT 15/65 furnace's vent and the MX400 hot mounting press"
+  ],
+  "G": [
+   "fume",
+   "the Form 4s' resin and the Form Wash's IPA"
+  ],
+  "H": [
+   "fume",
+   "the reflow oven's flux fumes"
+  ]
+ },
+ "trays_per_system": {
+  "powder": 4,
+  "fume": 4
+ },
+ "constant_flow_m3h": {
+  "powder": 640.0,
+  "fume": 640.0
+ },
+ "powder_header": {
+  "d_mm": 98.0,
+  "q_m3h": 640.0,
+  "v_m_s": 23.6,
+  "vp_pa": 283,
+  "friction_pa_per_m": 57,
+  "friction_pa": 688,
+  "fittings_pa": 312,
+  "total_pa": 1000
+ },
+ "powder_bleed_m3h": {
+  "0 of 4 trays open": 640,
+  "1 of 4 trays open": 480,
+  "2 of 4 trays open": 320,
+  "3 of 4 trays open": 160,
+  "4 of 4 trays open": 0
+ },
+ "powder_fan": {
+  "flow_m3h": 640.0,
+  "flow_cfm": 377,
+  "static_pa": 5796,
+  "parts_pa": {
+   "branch": 2546,
+   "header": 1000,
+   "isolation_valve": 300,
+   "wet_collector": 1800,
+   "stack": 150
+  },
+  "shaft_kw_at_60pct": 1.72
+ },
+ "fume_branch": {
+  "4 m riser": {
+   "d_mm": 73.0,
+   "q_m3h": 160.0,
+   "v_m_s": 10.6,
+   "vp_pa": 58,
+   "friction_pa_per_m": 19,
+   "friction_pa": 86,
+   "fittings_pa": 224,
+   "total_pa": 310
+  },
+  "9 m riser": {
+   "d_mm": 73.0,
+   "q_m3h": 160.0,
+   "v_m_s": 10.6,
+   "vp_pa": 58,
+   "friction_pa_per_m": 19,
+   "friction_pa": 180,
+   "fittings_pa": 224,
+   "total_pa": 404
+  }
+ },
+ "fume_header": {
+  "d_mm": 125.0,
+  "q_m3h": 640.0,
+  "v_m_s": 14.5,
+  "vp_pa": 107,
+  "friction_pa_per_m": 17,
+  "friction_pa": 205,
+  "fittings_pa": 118,
+  "total_pa": 322
+ },
+ "fume_fan": {
+  "flow_m3h": 640.0,
+  "flow_cfm": 377,
+  "static_pa": 876,
+  "shaft_kw_at_60pct": 0.26
+ },
+ "hatch": {
+  "60 fpm": {
+   "m_s": 0.305,
+   "open_area_m2": 0.146
+  },
+  "80 fpm": {
+   "m_s": 0.406,
+   "open_area_m2": 0.109
+  },
+  "100 fpm": {
+   "m_s": 0.508,
+   "open_area_m2": 0.087
+  }
+ },
+ "sequence": [
+  "docking: the CombiTac head mates (PE first, LMFB last); the duct nose runs its 30 mm in the same cycle, its seal touching the tray's face with 6 mm to go and squeezed 6 mm at the end, both end sensors made",
+  "the dock reads the tray's class (powder, fume or none) over the tray's network link; a tray of the other class or of none never opens a damper",
+  "the damper of the matching system opens (normally closed, spring return); suction pulls the tray's flap open",
+  "the flow switch must see the branch's flow, and the tray's own enclosure gauge its negative pressure, before the tray may open powder or heat anything: no exhaust, no process",
+  "letting go: the tray's process stops; 60 s of purge (about 4 enclosure volumes at 160 m3/h for a 0.6 m3 enclosure); the damper shuts; the flap falls shut on its spring; the nose pulls back; then the CombiTac head",
+  "power or air lost, or a fire or spark alarm at the collector: every damper shuts on its spring"
+ ],
+ "nose": {
+  "stroke_mm": 30.0,
+  "seal_squeeze_mm": 6.0,
+  "seal_gap_to_tray_side_pulled_back_mm": 18.0,
+  "suction_force_n_at_2kpa": 6.8
+ }
+}

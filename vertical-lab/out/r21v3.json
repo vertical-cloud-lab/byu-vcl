@@ -1,0 +1,882 @@
+{
+ "run": "V3",
+ "issue": "https://github.com/vertical-cloud-lab/byu-vcl/issues/517",
+ "dataset": "byu-vcl/vertical-lab-renders",
+ "dataset_dir": "r21/v3",
+ "private": true,
+ "note": "Round 21's group B renders (the integration plan's V3): each file as rendered into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with `python3 r21_keep.py fetch`. audit: the clip's own inline audit (out/collisions/<clip>.json): frames checked, arm frames in collision, all moving-part frames in collision.",
+ "files": {
+  "dag/route_dag_ch1.mp4": {
+   "job": "dag",
+   "file": "vertical-lab/out/r21/dag/route_dag_ch1.mp4",
+   "sha256": "62c989551af29f1cbd0d00ea418d1dd304fe7bb143154c48e1cc43b6f7aabb0b",
+   "bytes": 288056,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 405,
+   "seconds": 13.5,
+   "rendered": "2026-12-05T22:23:09Z",
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/dag/route_dag_ch1.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "7OnsMz56Aks"
+  },
+  "dag/route_dag_ch2.mp4": {
+   "job": "dag",
+   "file": "vertical-lab/out/r21/dag/route_dag_ch2.mp4",
+   "sha256": "40e05c4c592ed072289b11ae3e747a10e0266b1f64f84dfc4faee5e5707d47cc",
+   "bytes": 113088,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 207,
+   "seconds": 6.9,
+   "rendered": "2026-12-05T22:23:15Z",
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/dag/route_dag_ch2.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "ZHc9z9qSHNA"
+  },
+  "dag/route_dag_ch3.mp4": {
+   "job": "dag",
+   "file": "vertical-lab/out/r21/dag/route_dag_ch3.mp4",
+   "sha256": "18fe1c33d3c0aa6a5d86bb1ab3cb090029a3d640961224e1dceec25551bf65e6",
+   "bytes": 178577,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 207,
+   "seconds": 6.9,
+   "rendered": "2026-12-05T22:23:21Z",
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/dag/route_dag_ch3.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "C51cM7YlIKk"
+  },
+  "dag/route_dag_ch4.mp4": {
+   "job": "dag",
+   "file": "vertical-lab/out/r21/dag/route_dag_ch4.mp4",
+   "sha256": "6378ae05dded8d079628203b68a7ccce52efe8df0eab6222d477f79c45c56ce6",
+   "bytes": 184871,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 207,
+   "seconds": 6.9,
+   "rendered": "2026-12-05T22:23:28Z",
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/dag/route_dag_ch4.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "ycckbU619ao"
+  },
+  "dag/route_dag_ch5.mp4": {
+   "job": "dag",
+   "file": "vertical-lab/out/r21/dag/route_dag_ch5.mp4",
+   "sha256": "426324861a1358d53e19ce7e45c59cbf48033f75b58437fa34d4512586e7f09d",
+   "bytes": 217122,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 207,
+   "seconds": 6.9,
+   "rendered": "2026-12-05T22:23:34Z",
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/dag/route_dag_ch5.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "-0L2Y6fngso"
+  },
+  "dag/route_dag_ch6.mp4": {
+   "job": "dag",
+   "file": "vertical-lab/out/r21/dag/route_dag_ch6.mp4",
+   "sha256": "c7b55ee9d1e4237ad35f634a71b2d87f5c5fdeb1f5575e47dad0d769dfe71388",
+   "bytes": 197045,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 207,
+   "seconds": 6.9,
+   "rendered": "2026-12-05T22:23:41Z",
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/dag/route_dag_ch6.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "vgfS3ISE7m8"
+  },
+  "dag/route_dag_ch7.mp4": {
+   "job": "dag",
+   "file": "vertical-lab/out/r21/dag/route_dag_ch7.mp4",
+   "sha256": "c2ff1b01a386398a370c9b0d046e2fa08559c9d6a5e37f0ed7e6e5c3c265220c",
+   "bytes": 197244,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 207,
+   "seconds": 6.9,
+   "rendered": "2026-12-05T22:23:47Z",
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/dag/route_dag_ch7.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "Ez2N03Dodio"
+  },
+  "fabrication/form4.mp4": {
+   "job": "f_form4",
+   "file": "vertical-lab/out/r21/fabrication/form4.mp4",
+   "sha256": "d9798e3c589e164a60f781fa218b9e72418435db3c34997a534ef015a615cae7",
+   "bytes": 567025,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 375,
+   "seconds": 12.5,
+   "rendered": "2026-12-05T22:30:50Z",
+   "audit": {
+    "file": "out/collisions/fabrication/form4.json",
+    "fps": 30,
+    "frames_checked": 282,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/fabrication/form4.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "4Nu3FFJAnVo"
+  },
+  "fabrication/form_cure.mp4": {
+   "job": "f_form_cure",
+   "file": "vertical-lab/out/r21/fabrication/form_cure.mp4",
+   "sha256": "0ebc57636782cf8fbde7c09530f376cac9bb9beed554881e170a6fd11f72a852",
+   "bytes": 807083,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 294,
+   "seconds": 9.8,
+   "rendered": "2026-12-05T22:31:29Z",
+   "audit": {
+    "file": "out/collisions/fabrication/form_cure.json",
+    "fps": 30,
+    "frames_checked": 216,
+    "arm_frames": 0,
+    "moving_part_frames": 84
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/fabrication/form_cure.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "v8owLhi6-Rc"
+  },
+  "fabrication/form_wash.mp4": {
+   "job": "f_form_wash",
+   "file": "vertical-lab/out/r21/fabrication/form_wash.mp4",
+   "sha256": "0fd47272742662df73e026aeaf003be7975645c4109f43890ef54c283cef2fa8",
+   "bytes": 558090,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 360,
+   "seconds": 12.0,
+   "rendered": "2026-12-05T22:31:32Z",
+   "audit": {
+    "file": "out/collisions/fabrication/form_wash.json",
+    "fps": 30,
+    "frames_checked": 267,
+    "arm_frames": 0,
+    "moving_part_frames": 115
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/fabrication/form_wash.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "we3e6bkm1aA"
+  },
+  "fabrication/lumenpnp.mp4": {
+   "job": "f_lumenpnp",
+   "file": "vertical-lab/out/r21/fabrication/lumenpnp.mp4",
+   "sha256": "78cb7550272758fe511dc3349f41b0d64d7b54b8b17fd4e3d30a660b9863a2b7",
+   "bytes": 2594986,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 1233,
+   "seconds": 41.1,
+   "rendered": "2026-12-05T22:27:20Z",
+   "audit": {
+    "file": "out/collisions/fabrication/lumenpnp.json",
+    "fps": 30,
+    "frames_checked": 735,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/fabrication/lumenpnp.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "A-N5RR04kdc"
+  },
+  "fabrication/meltio_m450.mp4": {
+   "job": "f_meltio_m450",
+   "file": "vertical-lab/out/r21/fabrication/meltio_m450.mp4",
+   "sha256": "e777cc80785254f0883918aa26cb0791edbce706b6689c15474fcf2a36a75095",
+   "bytes": 609610,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 570,
+   "seconds": 19.0,
+   "rendered": "2026-12-05T22:30:08Z",
+   "audit": {
+    "file": "out/collisions/fabrication/meltio_m450.json",
+    "fps": 30,
+    "frames_checked": 432,
+    "arm_frames": 0,
+    "moving_part_frames": 53
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/fabrication/meltio_m450.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "ZWShBacdtPE"
+  },
+  "fabrication/metalone.mp4": {
+   "job": "f_metalone",
+   "file": "vertical-lab/out/r21/fabrication/metalone.mp4",
+   "sha256": "87d0145b56420a19a0f075e43ae16c4b420c2be9bdef297c4d6ae4ceb81daa1f",
+   "bytes": 700461,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 657,
+   "seconds": 21.9,
+   "rendered": "2026-12-05T22:28:18Z",
+   "audit": {
+    "file": "out/collisions/fabrication/metalone.json",
+    "fps": 30,
+    "frames_checked": 489,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/fabrication/metalone.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "QMJ6oSsDEvw"
+  },
+  "fabrication/mprint.mp4": {
+   "job": "f_mprint",
+   "file": "vertical-lab/out/r21/fabrication/mprint.mp4",
+   "sha256": "f92bd314b383fba0cea96f497d669e4518aa7aca047d4be854c53275244153c3",
+   "bytes": 812576,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 933,
+   "seconds": 31.1,
+   "rendered": "2026-12-05T22:27:16Z",
+   "audit": {
+    "file": "out/collisions/fabrication/mprint.json",
+    "fps": 30,
+    "frames_checked": 705,
+    "arm_frames": 0,
+    "moving_part_frames": 6
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/fabrication/mprint.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "TAwueO3Ax_g"
+  },
+  "fabrication/snowpod.mp4": {
+   "job": "f_snowpod",
+   "file": "vertical-lab/out/r21/fabrication/snowpod.mp4",
+   "sha256": "664e4de0f9bab62065ef17289cf2f47ea44f803103347327819b3f6f453c5002",
+   "bytes": 681640,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 651,
+   "seconds": 21.7,
+   "rendered": "2026-12-05T22:29:14Z",
+   "audit": {
+    "file": "out/collisions/fabrication/snowpod.json",
+    "fps": 30,
+    "frames_checked": 483,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/fabrication/snowpod.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "R_86jsbzF6c"
+  },
+  "fabrication/stencil.mp4": {
+   "job": "f_stencil",
+   "file": "vertical-lab/out/r21/fabrication/stencil.mp4",
+   "sha256": "c26cbcffc7dda67fa91e06548cc5adf942c8d9f8f0efdc27e68df9aa4eb81939",
+   "bytes": 509522,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 357,
+   "seconds": 11.9,
+   "rendered": "2026-12-05T22:32:03Z",
+   "audit": {
+    "file": "out/collisions/fabrication/stencil.json",
+    "fps": 30,
+    "frames_checked": 264,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/fabrication/stencil.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "fyQ8RiVdx-0"
+  },
+  "fabrication_tour.mp4": {
+   "job": "fabjoin",
+   "file": "vertical-lab/out/r21/fabrication_tour.mp4",
+   "sha256": "f8c26bb25d8ef77325e2c973bf51e8c7ee4c1fbc566f1127129f1b850072cc8f",
+   "bytes": 7681893,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 5430,
+   "seconds": 181.0,
+   "rendered": "2026-12-05T22:33:31Z",
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/fabrication_tour.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "QKVGWFc8L3o"
+  },
+  "instruments/ded.mp4": {
+   "job": "t_ded",
+   "file": "vertical-lab/out/r21/instruments/ded.mp4",
+   "sha256": "f33c4ec2ad1093598365e1ab9f19b37b7dffec8b653c81b5cb59493ba9bf1b3d",
+   "bytes": 1967739,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 732,
+   "seconds": 24.4,
+   "rendered": "2026-12-05T22:21:50Z",
+   "audit": {
+    "file": "out/collisions/instruments/ded.json",
+    "fps": 30,
+    "frames_checked": 609,
+    "arm_frames": 0,
+    "moving_part_frames": 108
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/ded.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "4tIAfPqzqpo"
+  },
+  "instruments/fumehood.mp4": {
+   "job": "t_fumehood",
+   "file": "vertical-lab/out/r21/instruments/fumehood.mp4",
+   "sha256": "8c6beaa3e535a6c758f028c9dab0e38160164e02792b814c0485cc1af0cfefff",
+   "bytes": 1081520,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 513,
+   "seconds": 17.1,
+   "rendered": "2026-12-05T22:21:29Z",
+   "audit": {
+    "file": "out/collisions/instruments/fumehood.json",
+    "fps": 30,
+    "frames_checked": 420,
+    "arm_frames": 0,
+    "moving_part_frames": 47
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/fumehood.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "WLfUaB4aTIw"
+  },
+  "instruments/fumehood_tray.mp4": {
+   "job": "t_fumehood_tray",
+   "file": "vertical-lab/out/r21/instruments/fumehood_tray.mp4",
+   "sha256": "175a9717636c7cae1546c05013df6a397823bc124dda7e274e6dfbc0f6c41c22",
+   "bytes": 215158,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 420,
+   "seconds": 14.0,
+   "rendered": "2026-12-05T22:22:35Z",
+   "audit": {
+    "file": "out/collisions/instruments/fumehood_tray.json",
+    "fps": 30,
+    "frames_checked": 342,
+    "arm_frames": 0,
+    "moving_part_frames": 14
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/fumehood_tray.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "_KOJ-tOk5Pg"
+  },
+  "instruments/glovebox.mp4": {
+   "job": "t_glovebox",
+   "file": "vertical-lab/out/r21/instruments/glovebox.mp4",
+   "sha256": "65e7cbe7be45f2417e79cff4f8548e4fdb9c0a74ca938e2b7c3887072195b876",
+   "bytes": 442082,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 294,
+   "seconds": 9.8,
+   "rendered": "2026-12-05T22:25:00Z",
+   "audit": {
+    "file": "out/collisions/instruments/glovebox.json",
+    "fps": 30,
+    "frames_checked": 216,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/glovebox.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "PuKmThS93PA"
+  },
+  "instruments/glovebox_tray.mp4": {
+   "job": "t_glovebox_tray",
+   "file": "vertical-lab/out/r21/instruments/glovebox_tray.mp4",
+   "sha256": "52a6bf2d875182c635c53183adcc19c2b26ede9e5b7286ba7ace63e29a1ddfc4",
+   "bytes": 2051709,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 933,
+   "seconds": 31.1,
+   "rendered": "2026-12-05T22:20:00Z",
+   "audit": {
+    "file": "out/collisions/instruments/glovebox_tray.json",
+    "fps": 30,
+    "frames_checked": 780,
+    "arm_frames": 0,
+    "moving_part_frames": 80
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/glovebox_tray.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "ff7-2FWJKPg"
+  },
+  "instruments/hip.mp4": {
+   "job": "t_hip",
+   "file": "vertical-lab/out/r21/instruments/hip.mp4",
+   "sha256": "bd3c62b7d15a05d17f174a859eae262a8e81d4f8b70431773be3e56196dfa60d",
+   "bytes": 958727,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 531,
+   "seconds": 17.7,
+   "rendered": "2026-12-05T22:22:57Z",
+   "audit": {
+    "file": "out/collisions/instruments/hip.json",
+    "fps": 30,
+    "frames_checked": 438,
+    "arm_frames": 0,
+    "moving_part_frames": 42
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/hip.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "B6kebX7Tqco"
+  },
+  "instruments/packaging.mp4": {
+   "job": "t_packaging",
+   "file": "vertical-lab/out/r21/instruments/packaging.mp4",
+   "sha256": "a2956ed3d4226b1eb898119f3eec4511bef78c22386ce9083aa36d4cecfb3cc0",
+   "bytes": 2688840,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 873,
+   "seconds": 29.1,
+   "rendered": "2026-12-05T22:07:06Z",
+   "audit": {
+    "file": "out/collisions/instruments/packaging.json",
+    "fps": 30,
+    "frames_checked": 705,
+    "arm_frames": 0,
+    "moving_part_frames": 3
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/packaging.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "ztBlju2mJpU"
+  },
+  "instruments/powder_store_feed.mp4": {
+   "job": "t_powder_store_feed",
+   "file": "vertical-lab/out/r21/instruments/powder_store_feed.mp4",
+   "sha256": "20b4b2432611adcda562426a294501617c21d3f0f13b6952a4412434fa0ea320",
+   "bytes": 7914811,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 657,
+   "seconds": 21.9,
+   "rendered": "2026-12-05T22:11:40Z",
+   "audit": {
+    "file": "out/collisions/instruments/powder_store_feed.json",
+    "fps": 30,
+    "frames_checked": 534,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/powder_store_feed.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "zH-lJ6co4hY"
+  },
+  "instruments/powder_store_lots.mp4": {
+   "job": "t_powder_store_lots",
+   "file": "vertical-lab/out/r21/instruments/powder_store_lots.mp4",
+   "sha256": "dd426bd94d49c649543c27ae80db41d571065a08c676863a5fc9df52a036ec64",
+   "bytes": 8903007,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 651,
+   "seconds": 21.7,
+   "rendered": "2026-12-05T22:15:48Z",
+   "audit": {
+    "file": "out/collisions/instruments/powder_store_lots.json",
+    "fps": 30,
+    "frames_checked": 528,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/powder_store_lots.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "n40uxQRM8ug"
+  },
+  "instruments/storage.mp4": {
+   "job": "t_storage",
+   "file": "vertical-lab/out/r21/instruments/storage.mp4",
+   "sha256": "9041602c064dd006ce57c498a2db5487b4a53557fb7def4e7d369447de31e21f",
+   "bytes": 11254257,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 924,
+   "seconds": 30.8,
+   "rendered": "2026-12-05T22:20:20Z",
+   "audit": {
+    "file": "out/collisions/instruments/storage.json",
+    "fps": 30,
+    "frames_checked": 756,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/storage.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "7r4au7dfxzM"
+  },
+  "instruments/stream_cam.mp4": {
+   "job": "t_stream_cam",
+   "file": "vertical-lab/out/r21/instruments/stream_cam.mp4",
+   "sha256": "25fbc8c236aa6eae335f9a956b4d983b4f1a02dc1fb19c72126e10daa6ea5de8",
+   "bytes": 977824,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 594,
+   "seconds": 19.8,
+   "rendered": "2026-12-05T22:25:38Z",
+   "audit": {
+    "file": "out/collisions/instruments/stream_cam.json",
+    "fps": 30,
+    "frames_checked": 486,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/stream_cam.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "EDnve1xio7k"
+  },
+  "instruments/tensile_h.mp4": {
+   "job": "t_tensile_h",
+   "file": "vertical-lab/out/r21/instruments/tensile_h.mp4",
+   "sha256": "cf82f56918bed5cc914d791603ff2625ffe4ce3d17a7c12b57d5b075e7c3c22f",
+   "bytes": 1246802,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 522,
+   "seconds": 17.4,
+   "rendered": "2026-12-05T22:24:34Z",
+   "audit": {
+    "file": "out/collisions/instruments/tensile_h.json",
+    "fps": 30,
+    "frames_checked": 414,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/instruments/tensile_h.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "cwucTL63a9w"
+  },
+  "safety.mp4": {
+   "job": "safety",
+   "file": "vertical-lab/out/r21/safety.mp4",
+   "sha256": "4556d9e6bda9851e1d97435f00621e46f8686ed65cc0b7c38d41469f19b55228",
+   "bytes": 5001914,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 829,
+   "seconds": 55.27,
+   "rendered": "2026-12-05T22:32:42Z",
+   "audit": {
+    "file": "out/collisions/safety.json",
+    "fps": 15,
+    "frames_checked": 592,
+    "arm_frames": 0,
+    "moving_part_frames": 21
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/safety.mp4",
+    "revision": "bb077c6"
+   },
+   "youtube": "TOi_Ggtxcrg"
+  },
+  "safety_batch_r21_props.mp4": {
+   "job": "safety_props",
+   "file": "vertical-lab/out/r21/safety_batch_r21_props.mp4",
+   "sha256": "34e182c811f9b273b7e83b43a6a5f8b3d91929d2438ee9c8ccac96add990dba0",
+   "bytes": 2844358,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 581,
+   "seconds": 38.73,
+   "rendered": "2026-12-05T22:49:38Z",
+   "audit": {
+    "file": "out/collisions/safety_batch_r21_props.json",
+    "fps": 15,
+    "frames_checked": 228,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/safety_batch_r21_props.mp4",
+    "revision": "5e9095e"
+   },
+   "youtube": "R89AvyzpXHw"
+  },
+  "vlm_coupling.mp4": {
+   "job": "coupling",
+   "file": "vertical-lab/out/r21/vlm_coupling.mp4",
+   "sha256": "92f296d4da4873e0decea6eb6caffb226a2583b4a991e5bc00c700d104b8da2c",
+   "bytes": 15797892,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 2295,
+   "seconds": 76.5,
+   "rendered": "2026-12-05T22:14:30Z",
+   "audit": {
+    "file": "out/collisions/vlm_coupling.json",
+    "fps": 30,
+    "frames_checked": 1455,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V3",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v3/vlm_coupling.mp4",
+    "revision": "1ba1a1d"
+   },
+   "youtube": "wu6JNEw7YWo"
+  }
+ }
+}

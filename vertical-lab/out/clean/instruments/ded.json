@@ -1,0 +1,66 @@
+{
+ "name": "instruments/ded",
+ "fps": 30,
+ "n_frames": 732,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/6",
+   "caption": "The MX-Lab stands on the floor beside the VLM: 680 x 684 x 835 mm and 250 kg without its base, 2.3 times a strong tray's rating per area. Up to six powder hoppers feed one nozzle.",
+   "start_frame": 0,
+   "end_frame": 110
+  },
+  {
+   "label": "2/6",
+   "caption": "The door swings open on its left hinge.",
+   "start_frame": 111,
+   "end_frame": 173
+  },
+  {
+   "label": "3/6",
+   "caption": "A steel substrate goes from the shelf onto the 175 x 175 mm worktable.",
+   "start_frame": 174,
+   "end_frame": 266
+  },
+  {
+   "label": "4/6",
+   "caption": "Door shut. Argon purges the chamber: InssTek's inert option holds O2 at or below 50 ppm.",
+   "start_frame": 267,
+   "end_frame": 365
+  },
+  {
+   "label": "5/6",
+   "caption": "The laser and the powder streams meet at the melt pool. Spoke by spoke, layer by layer: a wagon wheel, each spoke a different blend from the six hoppers (colours illustrative).",
+   "start_frame": 366,
+   "end_frame": 605
+  },
+  {
+   "label": "6/6",
+   "caption": "Laser off; the door opens on six compositions in one build.",
+   "start_frame": 606,
+   "end_frame": 680
+  },
+  {
+   "label": "6/6",
+   "caption": "",
+   "start_frame": 681,
+   "end_frame": 731
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/instruments/ded.mp4",
+  "sha256": "f33c4ec2ad1093598365e1ab9f19b37b7dffec8b653c81b5cb59493ba9bf1b3d",
+  "bytes": 1967739,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/instruments/ded.mp4",
+   "revision": "1ba1a1d"
+  },
+  "youtube": "4tIAfPqzqpo",
+  "round": 21,
+  "run": "V3"
+ }
+}

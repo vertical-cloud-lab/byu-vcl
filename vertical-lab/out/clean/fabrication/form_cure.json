@@ -1,0 +1,48 @@
+{
+ "name": "fabrication/form_cure",
+ "fps": 30,
+ "n_frames": 294,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/3",
+   "caption": "The door swings open on its left-hand hinge.",
+   "start_frame": 0,
+   "end_frame": 74
+  },
+  {
+   "label": "2/3",
+   "caption": "The washed, dried parts go onto the 235 mm turntable.",
+   "start_frame": 75,
+   "end_frame": 143
+  },
+  {
+   "label": "3/3",
+   "caption": "Door shut. The turntable turns under 405 nm light while the chamber heats, up to 80 C.",
+   "start_frame": 144,
+   "end_frame": 254
+  },
+  {
+   "label": "3/3",
+   "caption": "",
+   "start_frame": 255,
+   "end_frame": 293
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/fabrication/form_cure.mp4",
+  "sha256": "0ebc57636782cf8fbde7c09530f376cac9bb9beed554881e170a6fd11f72a852",
+  "bytes": 807083,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/fabrication/form_cure.mp4",
+   "revision": "bb077c6"
+  },
+  "youtube": "v8owLhi6-Rc",
+  "round": 21,
+  "run": "V3"
+ }
+}

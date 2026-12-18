@@ -1,0 +1,140 @@
+{
+ "what": "the machining cell's MiR250 route (machining.FLOOR), swept in plan: the unit's half-width along each leg and a turn on the spot at each end and at the corner, against the floor props below its cabinet top (lab_props.rects), the machines and the target posts; gap_mm < 0 is an overlap",
+ "route_mm": [
+  [
+   -7977,
+   -5400
+  ],
+  [
+   -7977,
+   -8081
+  ],
+  [
+   -2935,
+   -8081
+  ]
+ ],
+ "nearest": [
+  {
+   "what": "target post: machining",
+   "gap_mm": 8,
+   "rect": [
+    -2435,
+    -2135,
+    -8426,
+    -8126
+   ]
+  },
+  {
+   "what": "prop: lift bay",
+   "gap_mm": 188,
+   "rect": [
+    -11810,
+    -8640,
+    -7925,
+    -5640
+   ]
+  },
+  {
+   "what": "prop: landing plate, EOS",
+   "gap_mm": 485,
+   "rect": [
+    -7990,
+    -7610,
+    -9640,
+    -9060
+   ]
+  },
+  {
+   "what": "machine: instron_floor",
+   "gap_mm": 500,
+   "rect": [
+    -7187,
+    -5613,
+    -7291,
+    -6238
+   ]
+  },
+  {
+   "what": "target post: instron_floor",
+   "gap_mm": 632,
+   "rect": [
+    -6988,
+    -6688,
+    -6238,
+    -5938
+   ]
+  },
+  {
+   "what": "prop: battery pail",
+   "gap_mm": 744,
+   "rect": [
+    -1698,
+    -1302,
+    -8048,
+    -7652
+   ]
+  },
+  {
+   "what": "prop: board, machining",
+   "gap_mm": 804,
+   "rect": [
+    -5425,
+    -5375,
+    -10425,
+    -9175
+   ]
+  },
+  {
+   "what": "prop: eos_m400 o2",
+   "gap_mm": 822,
+   "rect": [
+    -7102,
+    -6898,
+    -9402,
+    -9193
+   ]
+  },
+  {
+   "what": "machine: charger2",
+   "gap_mm": 862,
+   "rect": [
+    -3411,
+    -2789,
+    -6725,
+    -6238
+   ]
+  },
+  {
+   "what": "machine: instron_small",
+   "gap_mm": 918,
+   "rect": [
+    -4540,
+    -4060,
+    -6873,
+    -6238
+   ]
+  },
+  {
+   "what": "machine: eos_m400",
+   "gap_mm": 1188,
+   "rect": [
+    -11540,
+    -7360,
+    -11506,
+    -9763
+   ]
+  },
+  {
+   "what": "machine: charger0",
+   "gap_mm": 1267,
+   "rect": [
+    -1811,
+    -1189,
+    -6725,
+    -6238
+   ]
+  }
+ ],
+ "clear": true
+}

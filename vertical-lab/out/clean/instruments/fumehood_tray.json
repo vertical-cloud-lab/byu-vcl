@@ -1,0 +1,48 @@
+{
+ "name": "instruments/fumehood_tray",
+ "fps": 30,
+ "n_frames": 420,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/4",
+   "caption": "A beaker of solvent goes in through the 235 mm front opening.",
+   "start_frame": 0,
+   "end_frame": 104
+  },
+  {
+   "label": "2/4",
+   "caption": "The blower draws air in at the face, about 100 fpm with HEPA and 60 with carbon, through the filters at the back...",
+   "start_frame": 105,
+   "end_frame": 215
+  },
+  {
+   "label": "3/4",
+   "caption": "...and over to the blower, which returns it to the room: here, into the VLM. Nothing is ducted out.",
+   "start_frame": 216,
+   "end_frame": 326
+  },
+  {
+   "label": "4/4",
+   "caption": "660 x 610 x 635 mm and 41 kg: it fits a tray, 715 mm with the hose. Carbon takes solvent vapours; the etch goes to the ducted hood, and nothing in the lab uses HF.",
+   "start_frame": 327,
+   "end_frame": 419
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/instruments/fumehood_tray.mp4",
+  "sha256": "175a9717636c7cae1546c05013df6a397823bc124dda7e274e6dfbc0f6c41c22",
+  "bytes": 215158,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/instruments/fumehood_tray.mp4",
+   "revision": "1ba1a1d"
+  },
+  "youtube": "_KOJ-tOk5Pg",
+  "round": 21,
+  "run": "V3"
+ }
+}

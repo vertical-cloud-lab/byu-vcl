@@ -1,0 +1,389 @@
+{
+ "issue": "#516 (round 21, render run V2)",
+ "areas": [
+  "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)",
+  "BN coating station (and MiR 1's two stops)",
+  "the EOS's landing table (old and new places)"
+ ],
+ "jobs": {
+  "ch1": {
+   "frames_logged": 1276,
+   "survey_fps": "5",
+   "in_view": {
+    "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": {
+     "frames": 62,
+     "max_share_of_frame": 0.0471
+    },
+    "BN coating station (and MiR 1's two stops)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    },
+    "the EOS's landing table (old and new places)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    }
+   },
+   "ab": {
+    "alloy_charge": {
+     "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": 1e-05,
+     "BN coating station (and MiR 1's two stops)": 0.0
+    }
+   },
+   "before_after": {
+    "frames_compared": 62,
+    "frames_changed": 0,
+    "worst": {
+     "frame": "alloy_charge_58",
+     "sub_step": "1/6",
+     "same_camera": true,
+     "pixels_changed": 0.0
+    },
+    "note": "drawn before both fixes, with rack E's bay 4 and rack N re-rolled: no frame changed even so, and the fixes only take differences away"
+   },
+   "verdict": "no change"
+  },
+  "ch4": {
+   "frames_logged": 875,
+   "survey_fps": "5",
+   "in_view": {
+    "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    },
+    "BN coating station (and MiR 1's two stops)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    },
+    "the EOS's landing table (old and new places)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    }
+   },
+   "ab": {
+    "alloy_powder": {
+     "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": 0.0,
+     "BN coating station (and MiR 1's two stops)": 0.0
+    }
+   },
+   "verdict": "no change"
+  },
+  "ch5": {
+   "frames_logged": 1746,
+   "survey_fps": "5",
+   "in_view": {
+    "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": {
+     "frames": 79,
+     "max_share_of_frame": 0.4832
+    },
+    "BN coating station (and MiR 1's two stops)": {
+     "frames": 505,
+     "max_share_of_frame": 1.0
+    },
+    "the EOS's landing table (old and new places)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    }
+   },
+   "ab": {
+    "alloy_workflow": {
+     "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": 0.01541,
+     "BN coating station (and MiR 1's two stops)": 0.44795
+    }
+   },
+   "verdict": "changes"
+  },
+  "ch6": {
+   "frames_logged": 1216,
+   "survey_fps": "5",
+   "in_view": {
+    "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    },
+    "BN coating station (and MiR 1's two stops)": {
+     "frames": 10,
+     "max_share_of_frame": 0.3476
+    },
+    "the EOS's landing table (old and new places)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    }
+   },
+   "ab": {
+    "alloy_prep": {
+     "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": 0.0,
+     "BN coating station (and MiR 1's two stops)": 0.30607
+    }
+   },
+   "before_after": {
+    "frames_compared": 10,
+    "frames_changed": 10,
+    "worst": {
+     "frame": "alloy_prep_39",
+     "sub_step": "Section",
+     "same_camera": true,
+     "pixels_changed": 0.30664
+    },
+    "note": "after both fixes: the BN hood across the frame's left third, frames 35-43 (Section to Steel mount)"
+   },
+   "verdict": "changes"
+  },
+  "ch7": {
+   "frames_logged": 1091,
+   "survey_fps": "5",
+   "in_view": {
+    "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    },
+    "BN coating station (and MiR 1's two stops)": {
+     "frames": 15,
+     "max_share_of_frame": 0.1299
+    },
+    "the EOS's landing table (old and new places)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    }
+   },
+   "ab": {
+    "alloy_characterize": {
+     "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": 0.0,
+     "BN coating station (and MiR 1's two stops)": 0.0007
+    }
+   },
+   "before_after": {
+    "frames_compared": 15,
+    "frames_changed": 15,
+    "worst": {
+     "frame": "alloy_characterize_621",
+     "sub_step": "Shuttle 2",
+     "same_camera": true,
+     "pixels_changed": 0.00012
+    },
+    "frames_changed_without_shift_and_scale": 0,
+    "note": "after both fixes: scattered pixels only above the caption bar (0.003-0.012 %), which go with shift-and-scale off (R21V2_NO_SHIFT=1: 0 pixels above the caption bar in all 15 frames). Under it, 2,206 pixels over the 15 frames: the top of the BN station at the bottom edge of the Shuttle 2 view, seen only in the text-free copy"
+   },
+   "verdict": "text-free copy only: the BN station's top under the caption bar"
+  },
+  "finale": {
+   "pan": {
+    "0": {
+     "ICP-MS station": 0.01509,
+     "BN coating station": 0.01195
+    },
+    "328": {
+     "ICP-MS station": 0.01187,
+     "BN coating station": 0.00943
+    },
+    "656": {
+     "ICP-MS station": 0.00998,
+     "BN coating station": 0.0079
+    },
+    "984": {
+     "ICP-MS station": 0.0116,
+     "BN coating station": 0.00549
+    },
+    "1116": {
+     "ICP-MS station": 0.01075,
+     "BN coating station": 0.00632
+    },
+    "1312": {
+     "ICP-MS station": 0.01049,
+     "BN coating station": 0.00835
+    }
+   },
+   "verdict": "changes"
+  },
+  "safety_batch": {
+   "frames_logged": 195,
+   "survey_fps": "5",
+   "in_view": {
+    "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": {
+     "frames": 57,
+     "max_share_of_frame": 0.0452
+    },
+    "BN coating station (and MiR 1's two stops)": {
+     "frames": 46,
+     "max_share_of_frame": 0.0783
+    },
+    "the EOS's landing table (old and new places)": {
+     "frames": 49,
+     "max_share_of_frame": 0.0522
+    }
+   },
+   "ab": {
+    "safety_batch": {
+     "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": 0.01349,
+     "BN coating station (and MiR 1's two stops)": 0.01775
+    }
+   },
+   "verdict": "changes"
+  },
+  "setup": {
+   "frames_logged": 520,
+   "survey_fps": "5",
+   "in_view": {
+    "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": {
+     "frames": 177,
+     "max_share_of_frame": 0.0871
+    },
+    "BN coating station (and MiR 1's two stops)": {
+     "frames": 181,
+     "max_share_of_frame": 0.0643
+    },
+    "the EOS's landing table (old and new places)": {
+     "frames": 229,
+     "max_share_of_frame": 0.0625
+    }
+   },
+   "ab": {
+    "setup_lab": {
+     "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": 0.02219,
+     "BN coating station (and MiR 1's two stops)": 0.01321
+    }
+   },
+   "verdict": "changes"
+  },
+  "svc_cabling": {
+   "frames_logged": 109,
+   "survey_fps": "5",
+   "in_view": {
+    "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": {
+     "frames": 33,
+     "max_share_of_frame": 0.0707
+    },
+    "BN coating station (and MiR 1's two stops)": {
+     "frames": 33,
+     "max_share_of_frame": 0.0632
+    },
+    "the EOS's landing table (old and new places)": {
+     "frames": 38,
+     "max_share_of_frame": 0.0249
+    }
+   },
+   "ab": {
+    "vlm_cabling": {
+     "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": 0.01167,
+     "BN coating station (and MiR 1's two stops)": 0.01154
+    }
+   },
+   "verdict": "changes"
+  },
+  "upkeep": {
+   "frames_logged": 511,
+   "survey_fps": "5",
+   "in_view": {
+    "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": {
+     "frames": 20,
+     "max_share_of_frame": 0.0107
+    },
+    "BN coating station (and MiR 1's two stops)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    },
+    "the EOS's landing table (old and new places)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    }
+   },
+   "ab": {
+    "upkeep_clip": {
+     "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": 0.0,
+     "BN coating station (and MiR 1's two stops)": 0.0
+    }
+   },
+   "before_after": {
+    "frames_compared": 20,
+    "frames_changed": 0,
+    "worst": {
+     "frame": "upkeep_clip_132",
+     "sub_step": "2/3 A check between jobs",
+     "same_camera": true,
+     "pixels_changed": 0.0
+    },
+    "note": "after the racking fix (218ca29); the mesh fix only takes differences away"
+   },
+   "verdict": "no change"
+  },
+  "waste": {
+   "frames_logged": 461,
+   "survey_fps": "5",
+   "in_view": {
+    "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": {
+     "frames": 0,
+     "max_share_of_frame": 0.0
+    },
+    "BN coating station (and MiR 1's two stops)": {
+     "frames": 17,
+     "max_share_of_frame": 0.0052
+    },
+    "the EOS's landing table (old and new places)": {
+     "frames": 36,
+     "max_share_of_frame": 0.0148
+    }
+   },
+   "ab": {
+    "waste_clip": {
+     "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": 0.0,
+     "BN coating station (and MiR 1's two stops)": 0.00016
+    }
+   },
+   "before_after": {
+    "frames_compared": 53,
+    "frames_changed": 53,
+    "worst": {
+     "frame": "waste_clip_20",
+     "sub_step": "1/4 The bottle trip",
+     "same_camera": true,
+     "pixels_changed": 0.00357
+    },
+    "frames_changed_without_shift_and_scale": 36,
+    "note": "after both fixes (218ca29, 9d5d40a). Frames 0-35 (the landing table in view): its new place behind the MiR at the top of the opening shot, 0.12-0.36 %. Frames 83-85 and 222-235 (the BN area in view): scattered pixels only, 0.003-0.03 %, which go with VTK's shift-and-scale off (R21V2_NO_SHIFT=1: 36 of 53 frames differ, all the landing table's). b9d49e4 against itself: 0 of 53."
+   },
+   "verdict": "changes"
+  },
+  "workflow": {
+   "frames_logged": 472,
+   "survey_fps": "5",
+   "in_view": {
+    "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": {
+     "frames": 17,
+     "max_share_of_frame": 0.0614
+    },
+    "BN coating station (and MiR 1's two stops)": {
+     "frames": 19,
+     "max_share_of_frame": 0.0363
+    },
+    "the EOS's landing table (old and new places)": {
+     "frames": 15,
+     "max_share_of_frame": 0.0091
+    }
+   },
+   "ab": {
+    "vlm_workflow": {
+     "ICP-MS station (rack E bays 2-3, its stops, post, shower, O2 monitor; the east e-stop and EPO, old post and wall)": 0.00805,
+     "BN coating station (and MiR 1's two stops)": 0.00087
+    }
+   },
+   "verdict": "changes"
+  }
+ },
+ "changes": [
+  "ch5",
+  "ch6",
+  "finale",
+  "safety_batch",
+  "setup",
+  "svc_cabling",
+  "waste",
+  "workflow"
+ ],
+ "no_change": [
+  "ch1",
+  "ch4",
+  "upkeep"
+ ],
+ "other": {
+  "ch7": "text-free copy only: the BN station's top under the caption bar"
+ }
+}

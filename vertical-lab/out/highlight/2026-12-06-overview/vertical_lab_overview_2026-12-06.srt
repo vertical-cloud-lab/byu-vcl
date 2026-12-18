@@ -1,0 +1,32 @@
+1
+00:00:00,600 --> 00:00:09,603
+The vertical cloud lab, a design study at BYU: instruments on trays in vertical lift modules, worked by arms on mobile bases.
+
+2
+00:00:10,750 --> 00:00:12,755
+Its floor is laid out for safety.
+
+3
+00:00:16,783 --> 00:00:23,098
+The alloy route begins with a charge weighed out by a powder doser, then the melt is atomized into powder.
+
+4
+00:00:28,450 --> 00:00:32,354
+The powder is sieved, and the fine cut is printed into tensile bars.
+
+5
+00:00:39,450 --> 00:00:44,506
+The powder is checked by X-ray diffraction, and the bars are cut off and pulled apart.
+
+6
+00:00:52,517 --> 00:00:57,082
+Sections are polished, then imaged in a tabletop electron microscope.
+
+7
+00:01:05,517 --> 00:01:10,552
+And the whole lab at speed: the arms moving between the stations and the lift modules.
+
+8
+00:01:16,217 --> 00:01:18,777
+All of it is a design, drawn in 3-D.
+

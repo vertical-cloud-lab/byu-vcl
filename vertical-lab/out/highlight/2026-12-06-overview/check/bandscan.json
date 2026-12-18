@@ -1,0 +1,85 @@
+{
+ "lab": {
+  "rules": [
+   644
+  ],
+  "frames_sampled": 54,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "safety": {
+  "rules": [
+   644
+  ],
+  "frames_sampled": 33,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "charge": {
+  "rules": [
+   596,
+   644
+  ],
+  "frames_sampled": 36,
+  "without_rule": 0,
+  "band_top": 594
+ },
+ "atomize": {
+  "rules": [
+   596,
+   644
+  ],
+  "frames_sampled": 28,
+  "without_rule": 0,
+  "band_top": 594
+ },
+ "sieve": {
+  "rules": [
+   644
+  ],
+  "frames_sampled": 25,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "print": {
+  "rules": [
+   644
+  ],
+  "frames_sampled": 35,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "powder": {
+  "rules": [
+   644
+  ],
+  "frames_sampled": 35,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "tensile": {
+  "rules": [
+   620,
+   644
+  ],
+  "frames_sampled": 36,
+  "without_rule": 0,
+  "band_top": 618
+ },
+ "prep": {
+  "rules": [
+   668
+  ],
+  "frames_sampled": 35,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "characterize": {
+  "rules": [
+   644
+  ],
+  "frames_sampled": 35,
+  "without_rule": 0,
+  "band_top": 642
+ }
+}

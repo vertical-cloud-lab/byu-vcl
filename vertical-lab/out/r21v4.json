@@ -1,0 +1,150 @@
+{
+ "repo": "byu-vcl/vertical-lab-renders",
+ "repo_type": "dataset",
+ "private": true,
+ "note": "Round 21's renders by run v4 (byu-vcl #518 for v4): each file kept in the Hugging Face dataset at path, with its sha256. Fetch with HF_TOKEN: python3 keep_r21.py get v4 NAME",
+ "files": {
+  "alloy_prep.mp4": {
+   "path": "r21/v4/alloy_prep.mp4",
+   "sha256": "a3fbb5f576eb26434c563a2d26078a204044890bd84d156a99e746ddde50f5bf",
+   "bytes": 3076693,
+   "frames": 198,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 13.2,
+   "code_commit": "dc96061",
+   "kept": "2026-12-05T22:53:01Z"
+  },
+  "waste_clip.mp4": {
+   "path": "r21/v4/waste_clip.mp4",
+   "sha256": "c9b5419487446b5fa82e5002cdf46bd42d4ea46e82c5a60d3a7f7a9480c0dce6",
+   "bytes": 2251355,
+   "frames": 165,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 11.0,
+   "code_commit": "dc96061",
+   "kept": "2026-12-05T22:53:03Z"
+  },
+  "alloy_atomize.mp4": {
+   "path": "r21/v4/alloy_atomize.mp4",
+   "sha256": "e07d1f90e3a82a588a91079f40c3f8e0bc219e4a4064065313da3c12cbdbac2f",
+   "bytes": 1406829,
+   "frames": 135,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 9.0,
+   "code_commit": "dc96061",
+   "kept": "2026-12-05T22:53:05Z"
+  },
+  "alloy_powder.mp4": {
+   "path": "r21/v4/alloy_powder.mp4",
+   "sha256": "ef5982244f55d0bac54fad51c59e46365e8e8ad7174f3a6913c43b7575898639",
+   "bytes": 3005604,
+   "frames": 222,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 14.8,
+   "code_commit": "15fe930",
+   "kept": "2026-12-05T23:50:31Z"
+  },
+  "alloy_workflow_45.mp4": {
+   "path": "r21/v4/alloy_workflow_45.mp4",
+   "sha256": "c9115224ef323650cae815717abe59e75966515bc10ac9b7344ceb7cee028c7f",
+   "bytes": 4213519,
+   "frames": 504,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 33.6,
+   "code_commit": "97ad2b8",
+   "kept": "2026-12-06T00:33:32Z"
+  },
+  "machining_route.mp4": {
+   "path": "r21/v4/machining_route.mp4",
+   "sha256": "1e378329c251373977083db57486c0d8f3b2e51a9c5fc95c9b19f4aea80b337e",
+   "bytes": 19611411,
+   "frames": 963,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 64.2,
+   "code_commit": "ae60a14",
+   "kept": "2026-12-06T00:43:36Z",
+   "youtube": "VskChD1ObQU"
+  },
+  "alloy_charge.mp4": {
+   "path": "r21/v4/alloy_charge.mp4",
+   "sha256": "14ba9f9c419af579794be6a5653f4c250fa70fa7c8a7d5de841a93ff91958211",
+   "bytes": 1585602,
+   "frames": 310,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 20.67,
+   "code_commit": "7f55351",
+   "kept": "2026-12-06T02:33:18Z"
+  },
+  "vlm_workflow.mp4": {
+   "path": "r21/v4/vlm_workflow.mp4",
+   "sha256": "be23f0f5314208651f1b63fb5dad2c9b29ae69c9e08419e6e5e79a21db083310",
+   "bytes": 851236,
+   "frames": 190,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 12.67,
+   "code_commit": "7f55351",
+   "kept": "2026-12-06T02:33:21Z"
+  },
+  "v4_checks.mp4": {
+   "path": "r21/v4/v4_checks.mp4",
+   "sha256": "933d7360b9e1309a534b2fedfa6b91931e7f485d47db19384371845eb7a7f74b",
+   "bytes": 13948640,
+   "frames": 2039,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 135.93,
+   "code_commit": "01569f3",
+   "kept": "2026-12-06T02:34:14Z",
+   "youtube": "GeMdjoeXbp8"
+  },
+  "upkeep_clip.mp4": {
+   "path": "r21/v4/upkeep_clip.mp4",
+   "sha256": "3143a4b129002d2fcd0f9a9f40531c07a18fddd9d481e8d87fb5730c322bc93d",
+   "bytes": 1439983,
+   "frames": 214,
+   "fps": 15.0,
+   "size": [
+    1280,
+    720
+   ],
+   "seconds": 14.27,
+   "code_commit": "8624202",
+   "kept": "2026-12-06T02:57:39Z"
+  }
+ }
+}
