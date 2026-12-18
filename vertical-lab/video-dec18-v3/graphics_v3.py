@@ -214,13 +214,15 @@ def h1b_overlay(t):
     if la > 0:
         ax, ay = project(P3.cam_h1b(t), P3.rp_point(P3.PLATE_C_MODEL))
         leader(c, ax, ay, "Plate, ~40 kHz", la, side="right", dy=-230)
-    # the comparisons, one at a time (v2's rows), the gas side a beat after the ultrasonic side
+    # the comparisons, one at a time (v2's rows), the gas side after the ultrasonic side: the batch sizes' ultrasonic
+    # side 1 s before "melt" (r4: v2 showed that row for 3.6 s, v3 for 2.1 s until then), the gas side on "melt";
+    # the prices' gas side a beat after theirs (0.6 s in r2, 0.3 s since r3)
     r0 = cue("h1b_melt", 46.5)
     r1 = cue("h1b_composition", 48.4)
-    rows = ((r0, r1 - 0.1, "100–1,000 g", "≥ 50 kg", "per run"), (r1, t1 - 0.15, "$300–1,500", "$8,000–25,000",
-                                                                    "per run"))
-    for q0, q1, lft, rgt, unit in rows:
-        al, ar = fade(t, q0, q1), fade(t, q0 + 0.3, q1)     # the gas side a beat later (0.6 s in r2)
+    rows = ((r0 - 1.0, r0, r1 - 0.1, "100–1,000 g", "≥ 50 kg", "per run"),
+            (r1, r1 + 0.3, t1 - 0.15, "$300–1,500", "$8,000–25,000", "per run"))
+    for q0l, q0r, q1, lft, rgt, unit in rows:
+        al, ar = fade(t, q0l, q1), fade(t, q0r, q1)
         c.rect(40, 812, PX0 - 40, 1040, fill=(26, 32, 42), r=18, a=0.92 * al)
         c.rect(PX0 + 40, 812, W - 40, 1040, fill=(26, 32, 42), r=18, a=ar)
         c.text(PX0 / 2, 940, lft, 100, INK, "Bold", anchor="ms", a=al)
@@ -378,8 +380,11 @@ def l6a_labels(c: Canvas, t):
         k = min(max(int(round(t * FPS)) - d["first_v3_frame"], 0), len(d["frames"]) - 1)
         if a > 0:
             ax, ay = project(cm, (d["frames"][k][0], d["wire_y"], d["bars_z"][1] + 18.0))
-            leader(c, ax, ay, "Wire", a, side="left", dy=-150, avoid=(INSET_BOX,))
-    for key, default, text, p, side in (("l6a_catch", (110.9, 113.0), "Catch", (43.0, -12.0, -22.0), "left"),
+            leader(c, ax, ay, "Wire, cutting the bars off the plate", a, side="left", dy=-150, avoid=(INSET_BOX,))
+    # "Catch" until just after the word; then "Ejector pin" at the picked bar's foot while the pin, hidden in the comb,
+    # lifts it (r4: a first viewer saw the bar rise by itself)
+    for key, default, text, p, side in (("l6a_catch", (110.9, 112.05), "Catch", (43.0, -12.0, -22.0), "left"),
+                                        ("l6a_pin", (112.05, 113.0), "Ejector pin", "pin", "left"),
                                         ("l6a_grip", (114.0, 116.1), "Grip end", None, "left")):
         a0, a1 = cue(key + "_0", default[0]), cue(key + "_1", default[1])
         a = fade(t, a0, a1, 0.25)
@@ -387,6 +392,8 @@ def l6a_labels(c: Canvas, t):
             continue
         if p is None:     # the picked bar's upper grip end, wherever the arm has it
             p_w = _grip_world(t)
+        elif p == "pin":  # the pin's top: the picked bar's foot, as the pin lifts it
+            p_w = _pin_world(t)
         else:
             p_w = e + np.asarray(p, float)
         ax, ay = project(cm, p_w)
@@ -394,6 +401,16 @@ def l6a_labels(c: Canvas, t):
 
 
 _GRIP = {}
+
+
+def _pin_world(t):
+    """The ejector pin's top (world) at t: the picked bar's foot, 50 mm under the plate's center (the bars span
+    850-950 mm), settled 0.5 mm into its slot and lifted by the pin (program_v3.ProgramV3.PIN, 65 mm)."""
+    import program_v3 as P3
+    tl = t - SPAN3["L6a"][0]
+    p0, p1 = P3.ProgramV3.PIN
+    lift = 65.0 * P3.smooth((tl - p0) / (p1 - p0))
+    return P3.EDM_C + np.array([56.0, -3.0, -50.0 - 0.5 + lift])
 
 
 def _grip_world(t):

@@ -10,7 +10,7 @@ lab and twin results shown are simulated.**
 |---|---|
 | 1. The atomizer is the real machine | H1b and L3 show the lab's own model of its AMAZEMET rePOWDER ([`../repowder/model.py`](../repowder/model.py)), cut away at its mid-plane, with DAL's **measured** outlet cone and stock collection cup underneath (read straight from DAL's STEP and CAD code, pinned by commit and sha256). The melt leaves the nozzle as a thin stream (not drips) and lands on the plate at 45°. Droplets leave along the plate's face normal (up and to the right, as in the lab's footage), freeze, slide down the 45° floor and fall through the cone into the cup. Parts that aren't known are listed below, not invented. |
 | 2. The wire EDM shows the catch | No physical prototype of a catch turned up anywhere in the lab's repositories (below). L6a uses **byu-vcl PR #328's comb with ejector pins**, the catch for flat bars: the wire cuts each E8 bar off the plate's face, the bar drops into its slot, a pin lifts it 65 mm, and the UR10e on the MiR250 closes on its upper grip end and draws it out. |
-| 3. The real footage plays as video | H1a is a new 9 s shot: the lab's own footage, full frame, continuous at 30 fps in real time, tagged Real and credited. It plays on its own for 8 s, then the narration comes in, then H1b brings in the comparison. It comes in two versions (see [The footage](#the-footage-h1a)): DAL's teaser excerpt of the Nov 10 run, **silent** (`fallback_v3_r3.mp4`), or a phone video of the Nov 13 run **with its own sound** (`fallback_v3_r3_sound.mp4`). |
+| 3. The real footage plays as video | H1a is a new 9 s shot: the lab's own footage, full frame, continuous at 30 fps in real time, tagged Real and credited. It plays on its own for 8 s, then the narration comes in, then H1b brings in the comparison. It comes in two versions (see [The footage](#the-footage-h1a)): DAL's teaser excerpt of the Nov 10 run, **silent** (`fallback_v3_r4.mp4`), or a phone video of the Nov 13 run **with its own sound** (`fallback_v3_r4_sound.mp4`). |
 | 4. Numbers wait for the twin | Y2, Y3 and the closing cards are v2's, but drawn from one file, [`numbers_v3.json`](numbers_v3.json), by [`numbers_draw_v3.py`](numbers_draw_v3.py). With v2's numbers they draw the same pixels as v2 (checked at 11 times). See [Numbers](#numbers-one-file). |
 
 v3 is 174.6 s (2:54.6), 4.1 s longer than v2 and under the 3:00 cap, but over the 2:45 target (v2 was 2:50.5).
@@ -174,7 +174,7 @@ vibrating plate" scored +1.03, so H1b says "pours" and L3's close-up names the s
 ## Checks
 
 [`check_cams_v3.py`](check_cams_v3.py) runs in the scene server with `ProgramV3` loaded and writes
-[`checks_v3.json`](checks_v3.json). Results for r2 (r3 moved no camera, arm or bar, so they stand):
+[`checks_v3.json`](checks_v3.json). Results for r2 (r3 and r4 moved no camera, arm or bar, so they stand):
 
 | Check | Frames | Result |
 |---|---|---|
@@ -219,6 +219,25 @@ on five of the eleven notes. Each claim was checked in the scene or the frames f
 
 The Unreal inputs (the record and `look_v3.json`, bundle r2) are unchanged by r3: everything r3 changed is either an
 overlay, which `compose_final_v3.py` draws over the Unreal frames as it does over PyVista's, or PyVista's droplets.
+
+## r4: a second first viewer
+
+A second reviewer, again with only frames and subtitles, watched r3's new shots. r4 (`fallback_v3_r4.mp4`,
+`fallback_v3_r4_sound.mp4`) acts on three of its notes. All three are overlays, so only H1b's and L6a's frames
+changed: compared frame by frame with r3, the cuts differ at 44.8–46.2 s, 109.5–110.8 s and 111.9–112.9 s and
+nowhere else. The Unreal inputs are unchanged again.
+
+| Note | r4 |
+|---|---|
+| L6a: the glow down each bar reads as the bars being split lengthwise, not cut off the plate | The wire's label says what the cut does: "Wire, cutting the bars off the plate" |
+| L6a: a bar rises out of the catch by itself | The pin that lifts it is inside the comb, out of sight. "Catch" now hands over to "Ejector pin", pointing at the bar's foot as the pin lifts it |
+| H1b: the numbers flash past and are never said | The batch sizes' ultrasonic card comes in 1 s before "melt" (v2 showed that row for 3.6 s, r3 for 2.1 s). The prices are unchanged |
+| H1a: 8 s with no narration over the real footage | As note 3 asks. The silent version has nothing at all for those 8 s; the sound version has the machine and its note. The reviewer preferred the sound version |
+| H1a, sound version: about 3.5 of its 9 s are blurred hand-held pans | Unchanged: note 3 asks for the clip continuous and in real time. A point for the choice of version |
+| L6a: the wire stays strung through the robot's path, and at 116.0–116.3 s the held bar passes in front of it | Unchanged. It is the camera's angle, not a collision (r3's check: no closer than 137 mm) |
+| H1b: the gas side moves before gas is mentioned and is drawn small; its "$8,000–25,000 per run" against "≈ $25,000 for every composition" at 0:25 | Unchanged; all v2's. The two cost figures are worth settling with the numbers ping |
+| L3: the droplets are as wide as the stream, more marbles than fine powder | Unchanged. They are drawn far larger than real powder so that they can be seen |
+| Minor: the coil's leads are the melt's orange; the inset says "Ultrasonic" over the press; mixed colors in the sieve (L4); "E8 bars" is jargon | Unchanged; all v2's |
 
 ## Unreal
 

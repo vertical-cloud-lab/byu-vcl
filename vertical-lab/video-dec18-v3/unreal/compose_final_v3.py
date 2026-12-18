@@ -54,7 +54,8 @@ def overlay_inputs():
     """sha256 of what graphics_v3.compose draws from, besides H1a's footage spec (which has a stamp of its own): the
     code and data at the top of video-dec18-v3 and video-dec18-v2 (the overlays, the time map, numbers_v3.json, the
     cues narrate_v3.py measured into shots_v3.json, the cameras the labels follow) and v1's twin track. Left out: the
-    checks, the footage specs and the variants' narration notes, which draw nothing."""
+    checks and the variants' narration notes, which draw nothing, and the footage specs, whose stamp is H1a's own
+    (H1a is drawn again when its spec changes, its notes included)."""
     import hashlib
     files = [f for d in (V3, V3.parent / "video-dec18-v2") for f in sorted(d.iterdir())
              if f.suffix in (".py", ".json") and f.name not in ("checks_v3.json", "checks_v2.json")
