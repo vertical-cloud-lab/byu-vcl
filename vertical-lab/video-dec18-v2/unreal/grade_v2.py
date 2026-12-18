@@ -6,7 +6,7 @@ _lights_timelapse): k = 1 - amp * night - 0.14 * tint, so the night part is 1 - 
 part is the tint (0 to 1). The Unreal look keys its sun, sky light, backdrop, moon and a dusk light from the same
 factors. But the lab is lit mostly by its pale backdrop through the sky light and Lumen, which lags a fast change, and
 its white floor sits near clipping. So the nights come out only about 20 % darker and the dusk barely changes. This
-grade finishes the job in linear light, under the overlays, as a colourist would:
+grade finishes the job in linear light, under the overlays, as a colorist would:
 
 * night n (0 to 1): gain 1 - NIGHT_GAIN * n and a shift to blue (R, G, B times 1 - 0.16 n, 1 - 0.06 n, 1 + 0.10 n);
 * dusk d (0 to 1): gain 1 - DUSK_GAIN * d and a shift to warm (1 + 0.05 d, 1 - 0.02 d, 1 - 0.14 d).

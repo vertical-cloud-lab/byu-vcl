@@ -245,7 +245,7 @@ def spot_path(P, tau):
     return P.plate_top + np.array([xx, yy, zz + 0.15])
 
 
-def trail_colour(j):
+def trail_color(j):
     u = j / (TRAIL_N - 1)
     hot, warm, dull = np.array([1.0, 0.62, 0.20]), np.array([0.92, 0.32, 0.08]), np.array([0.45, 0.10, 0.04])
     c = hot + (warm - hot) * min(1.0, 2 * u) if u < 0.5 else warm + (dull - warm) * (2 * u - 1)
@@ -297,7 +297,7 @@ def run(A, root, f0=F0, f1=F1, size=(1920, 1080), name="v2"):
     sc = A.sc
     l3 = [n for n in range(int(round(86.5 * FPS)), int(round(93.5 * FPS)))]
     pools, tracks, drips, sparks, pinfo = build_pools(A, P, P2, l3)
-    trail = [Pool(sc, f"v2u_trail{j:02d}", 1, 1.1 - 0.025 * j, trail_colour(j), res=8, specular=0.0, ambient=1.0,
+    trail = [Pool(sc, f"v2u_trail{j:02d}", 1, 1.1 - 0.025 * j, trail_color(j), res=8, specular=0.0, ambient=1.0,
                   diffuse=0.3) for j in range(TRAIL_N)]
     hide = ["v2_atom/drips", "v2_atom/spray_hot", "v2_atom/spray_warm", "v2_atom/spray_cool", "v2_edm/sparks"]
     all_pool = [nm for pl in pools + [drips, sparks] + trail for nm, _ in pl.slots]
@@ -369,7 +369,7 @@ def preview(A, times, out_dir):
     sc = A.sc
     l3 = [n for n in range(int(round(86.5 * FPS)), int(round(93.5 * FPS)))]
     pools, tracks, drips, sparks, _ = build_pools(A, P, P2, l3)
-    trail = [Pool(sc, f"v2u_trail{j:02d}", 1, 1.1 - 0.025 * j, trail_colour(j), res=8, specular=0.0, ambient=1.0,
+    trail = [Pool(sc, f"v2u_trail{j:02d}", 1, 1.1 - 0.025 * j, trail_color(j), res=8, specular=0.0, ambient=1.0,
                   diffuse=0.3) for j in range(TRAIL_N)]
     out = []
     Path(out_dir).mkdir(parents=True, exist_ok=True)
