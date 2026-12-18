@@ -694,7 +694,9 @@ def compose(t: float, lab_png: Path | None = None) -> Image.Image:
         return f
     base = Image.open(lab_png).convert("RGB") if lab_png and Path(lab_png).exists() else \
         Image.new("RGB", (W, H), BG)
-    base = _dip(base, ramp(t, 120.5, 121.1)).convert("RGBA")   # Y1 comes up from the dark the SEM went down to
+    if t >= 120.5:                                             # Y1 comes up from the dark the SEM went down to
+        base = _dip(base, ramp(t, 120.5, 121.1))               # (only there: ramp() is 0 before 120.5)
+    base = base.convert("RGBA")
     base.alpha_composite(overlay(t))
     return base.convert("RGB")
 
