@@ -75,6 +75,10 @@ SET_AT = {"atom": np.array([60000.0, 0.0, 0.0]), "plate": np.array([60000.0, 800
           "edm": np.array([60000.0, 16000.0, 0.0]), "pull": np.array([60000.0, 24000.0, 0.0])}
 SET_SHOT = {"atom": ("L3",), "plate": ("L5",), "edm": ("L6a",), "pull": ("L6b",)}
 L6_EDM_END, L6_PULL_END = 112.0, 117.0       # L6: the EDM beat, the tensile beat, then the real SEM image (2D)
+PLATE_TOP = SET_AT["plate"] + np.array([0.0, 0.0, 900.0])          # L5: the build plate's top centre
+# L5: where each part type's label points (plate coordinates, mm; the plate's top at z=0)
+PLATE_ANCHORS = {"single_tracks": (-12.0, 71.0, 1.0), "thin_walls": (-6.5, 37.0, 22.0), "cubes": (-46.0, 32.0, 5.0),
+                 "artifact": (40.0, 47.0, 11.0), "e8_bars": (0.0, -56.0, 6.0)}
 
 # colours (linear 0-1), the scene's own where it has one
 STEEL = (0.70, 0.71, 0.73)
@@ -391,9 +395,7 @@ class ProgramV2:
         ol = dogbone_outline()
         parts["e8_bars"] = [extrude_outline([(x, y + yc) for x, y in ol], 0, 6) for yc in (-30.0, -43.0, -56.0)]
         heights = {"single_tracks": 0.8, "thin_walls": 22.0, "cubes": 5.0, "artifact": 11.0, "e8_bars": 6.0}
-        anchors = {"single_tracks": (-12.0, 71.0, 1.0), "thin_walls": (-6.5, 37.0, 22.0), "cubes": (-46.0, 32.0, 5.0),
-                   "artifact": (40.0, 47.0, 11.0), "e8_bars": (0.0, -56.0, 6.0)}
-        return parts, heights, anchors
+        return parts, heights, dict(PLATE_ANCHORS)
 
     def _build_plate(self):
         """L5: one build plate (170 mm across) with every print type: single tracks, thin walls, 5 mm cubes, the
@@ -402,8 +404,8 @@ class ProgramV2:
         pv = _pv()
         O = SET_AT["plate"]
         self._dome("plate")
-        z0 = O[2] + 900.0                   # the plate's top, at a working height
-        self.plate_top = np.array([O[0], O[1], z0])
+        z0 = PLATE_TOP[2]                   # the plate's top, at a working height
+        self.plate_top = PLATE_TOP.copy()
         self._add("plate", "v2_plate/platform", box(O[0] - 200, O[0] + 200, O[1] - 200, O[1] + 200, z0 - 900, z0 - 20),
                   (0.22, 0.23, 0.26), "v2_plate_static", specular=0.2)
         bed = pv.Disc(center=(O[0], O[1], z0 - 18), inner=88.0, outer=200.0, c_res=96).triangulate()
@@ -1051,9 +1053,7 @@ class ProgramV2:
             foc = lerp((-1960.0, -1300.0, 1090.0), (-1965.0, -1300.0, 1040.0), ease(u))
             return cam(pos, foc)
         if shot == "L5":
-            foc = self.plate_top + np.array([0.0, 4.0, 4.0])
-            pos, _ = orbit(foc, -122.0 + 30.0 * ease(u), 50.0 - 18.0 * ease(u), 330.0 - 20.0 * u)
-            return cam(pos, foc)
+            return l5_camera(t)
         if b == "L6a":
             c = self.edm_c
             wx = self.wire_x(t)
@@ -1075,17 +1075,19 @@ class ProgramV2:
             pos, _ = orbit(target, -72.0 + 14.0 * v, 37.0, 27500.0 * (1 - 0.05 * v))
             frac = 0.5 - 0.225 * smooth((t - 133.5) / 2.0)
             return cam(pos, aim_frac(pos, target, frac))
-        # C1: from low over the aisle, between the Shuttles, back and up to the high wide; C2 drifts in 2 %
+        # C1: from high over the Shuttles' front (55 degrees down, 13 m off) back and up to the high wide. Every
+        # point of it is over 11.3 m, above the high-bay lights, the cable trays, their hangers and the hood duct
+        # (the only things that tall), so nothing comes near it (check_cams_v2.py, every frame); C2 drifts in 2 %
         if shot == "C1":
             v = ease((t - 155.5) / 11.0)
-            f = lerp((2100.0, -1300.0, 1450.0), target, v)
-            az = -95.0 + 30.0 * v
-            el = 14.0 + 24.0 * v
-            dist = math.exp(math.log(4300.0) + (math.log(28000.0) - math.log(4300.0)) * v)
+            f = lerp((1800.0, -1500.0, 1200.0), target, v)
+            az = -80.0 + 18.0 * v
+            el = 55.0 - 15.0 * v
+            dist = math.exp(math.log(13000.0) + (math.log(28000.0) - math.log(13000.0)) * v)
             pos, _ = orbit(f, az, el, dist)
             return cam(pos, aim_frac(pos, f, 0.275))
         v = ramp(t, 166.5, 170.5)
-        pos, _ = orbit(target, -65.0, 38.0, 28000.0 * (1 - 0.02 * v))
+        pos, _ = orbit(target, -62.0, 40.0, 28000.0 * (1 - 0.02 * v))
         return cam(pos, aim_frac(pos, target, 0.275 + 0.225 * smooth((t - 166.5) / 1.5)))
 
     # ------------------------------------------------------------------------------------------------ overlays
@@ -1097,6 +1099,21 @@ class ProgramV2:
             xy = project(c, p)[0]
             out[k] = [float(xy[0]), float(xy[1])]
         return out
+
+
+def l5_camera(t):
+    """L5's camera: a 30-degree orbit round the build plate, coming down from 50 to 32 degrees."""
+    s0, s1 = SPAN["L5"]
+    u = (t - s0) / (s1 - s0)
+    foc = PLATE_TOP + np.array([0.0, 4.0, 4.0])
+    pos, _ = orbit(foc, -122.0 + 30.0 * ease(u), 50.0 - 18.0 * ease(u), 330.0 - 20.0 * u)
+    return cam(pos, foc)
+
+
+def l5_anchor_px(t):
+    """{part type: (x, y) px} of L5's label anchors at t."""
+    c = l5_camera(t)
+    return {k: tuple(float(v) for v in project(c, PLATE_TOP + np.array(p))[0]) for k, p in PLATE_ANCHORS.items()}
 
 
 def stations_for(t):
