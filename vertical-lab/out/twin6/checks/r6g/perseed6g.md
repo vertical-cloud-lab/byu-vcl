@@ -171,6 +171,7 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6g conventional expert 730 | 2 | 64 | 611 | 618 | - | 183 /  /  |
 | r6g vertical expert 730 | 0 | 75 | 249 | 389 | - | 229 /  /  |
 | r6g vertical expert 730 | 1 | 75 | 249 | - | - | 279 /  /  |
+| r6g vertical expert 730 | 2 | 63 | 334 | 347 | - | 209 /  /  |
 
 ## onr_cu
 
@@ -341,4 +342,5 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6g conventional expert 730 | 2 | 672 | - | - | - | 7 /  /  |
 | r6g vertical expert 730 | 0 | 365 | 409 | 451 | 451 | 77 /  /  |
 | r6g vertical expert 730 | 1 | 319 | 379 | 400 | 400 | 166 /  /  |
+| r6g vertical expert 730 | 2 | 369 | 369 | 466 | - | 81 /  /  |
 
