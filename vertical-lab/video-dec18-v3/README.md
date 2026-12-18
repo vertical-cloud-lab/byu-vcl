@@ -132,6 +132,11 @@ no speech. It plays on its own about 5 dB under the narration (−21.4 LUFS agai
 14 dB once the narration starts, and fades out over H1b's first 1.5 s. **One caveat:** DAL #269 is the run whose collection cup failed (its seals melted and its glass
 cracked), so the glowing cup in the clip is that run's.
 
+The two side by side, six frames each from H1a
+([`stills/h1a_two_versions.jpg`](stills/h1a_two_versions.jpg)): the Nov 10 excerpt stays on the view port, with the
+stream landing on the plate and the spray, all 9 s. The Nov 13 clip opens on the view port, then pans past the
+machine's side to the glowing cup and back.
+
 To use another clip, copy a spec and set `video` (with `video_sha256`), `t_in` and `crop` for the picture, and
 `audio`, `audio_t_in` and `audio_gain_db` for the sound; `duck_db` is how far it ducks under the voice. Then run
 `V3_FOOTAGE=<spec> python3 narrate_v3.py` and `V3_FOOTAGE=<spec> python3 compose_v3.py --audio narration_v3_<variant>.wav`.
