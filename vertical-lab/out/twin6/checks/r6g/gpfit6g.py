@@ -9,8 +9,8 @@ and the share of held-out rows inside the 95 % interval, per output, both of the
 posterior the policies use) and of an observation (``cover95_obs``, the fitted noise added: a held-out row is a noisy
 measurement, so this is the calibration check; a low ``cover95`` beside a good ``cover95_obs`` is an output that is
 mostly noise, not an overconfident GP). It also scores the network's own utility for every tested alloy against the
-utility the lab measured (Spearman's rho), and saves the node rows (gpfit6g_<policy>_s<seed>_d<day>_<engine>.npz, not
-committed: rescore without re-running). Everything is simulated.
+utility the lab measured (Spearman's rho), and saves the node rows beside it (gpfit6g_<policy>_s<seed>_d<day>_<engine>.npz),
+so a run can be rescored without simulating it again. Everything is simulated.
 """
 from __future__ import annotations
 

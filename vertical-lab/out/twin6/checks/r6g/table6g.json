@@ -16791,7 +16791,7 @@
    }
   }
  },
- "r6g|conventional|external|bofn3|generous|730|": {
+ "r6g|conventional|external|bofn3|generous|730|no6g-atomstd": {
   "arm": {
    "engine": "r6g",
    "lab": "conventional",
@@ -16799,7 +16799,7 @@
    "policy": "bofn3",
    "stock": "generous",
    "days": 730,
-   "extra": ""
+   "extra": "no6g-atomstd"
   },
   "seeds": [
    0,
@@ -16961,52 +16961,56 @@
   },
   "seeds": [
    0,
-   1
+   1,
+   2
   ],
-  "n": 2,
+  "n": 3,
   "campaigns": {
    "flaime_al": {
     "targets": {
      "T1": {
-      "n_hit": 2,
-      "median_day": 77.42099999999999,
-      "q25": 77.4,
+      "n_hit": 3,
+      "median_day": 77.4,
+      "q25": 63.525,
       "q75": 77.442,
-      "direct_usd": 88488.61,
+      "direct_usd": 89041.86499999999,
       "allin_usd": 105304.51742857143,
       "lab_total_usd": 202294.98829999997,
       "lab_capital_usd": 0.0,
       "per_seed": {
        "0": 77.4,
-       "1": 77.442
+       "1": 77.442,
+       "2": 63.525
       }
      },
      "T2": {
-      "n_hit": 2,
-      "median_day": 328.567,
+      "n_hit": 3,
+      "median_day": 351.442,
       "q25": 305.692,
-      "q75": 351.442,
-      "direct_usd": 219450.45802285714,
-      "allin_usd": 289898.0125333333,
-      "lab_total_usd": 461967.4626457143,
+      "q75": 610.65,
+      "direct_usd": 237053.26892,
+      "allin_usd": 319888.8868133334,
+      "lab_total_usd": 523713.2998,
       "lab_capital_usd": 0.0,
       "per_seed": {
        "0": 351.442,
-       "1": 305.692
+       "1": 305.692,
+       "2": 610.65
       }
      },
      "T3": {
-      "n_hit": 0,
+      "n_hit": 1,
       "median_day": null,
-      "q25": null,
+      "q25": 618.4,
       "q75": null,
-      "direct_usd": null,
-      "allin_usd": null,
-      "lab_total_usd": null,
-      "lab_capital_usd": null,
+      "direct_usd": 375798.4431428571,
+      "allin_usd": 520601.94847619045,
+      "lab_total_usd": 867715.0194285715,
+      "lab_capital_usd": 0.0,
       "per_seed": {
        "0": null,
-       "1": null
+       "1": null,
+       "2": 618.4
       }
      },
      "W5": {
@@ -17020,7 +17024,8 @@
       "lab_capital_usd": null,
       "per_seed": {
        "0": null,
-       "1": null
+       "1": null,
+       "2": null
       }
      }
     },
@@ -17028,23 +17033,24 @@
      "730": 184
     },
     "best": {
-     "730": 0.661
+     "730": 0.747
     }
    },
    "onr_cu": {
     "targets": {
      "T1": {
-      "n_hit": 1,
-      "median_day": null,
-      "q25": 725.41,
+      "n_hit": 2,
+      "median_day": 725.41,
+      "q25": 671.862,
       "q75": null,
       "direct_usd": 231955.54150000002,
       "allin_usd": 317869.4736,
-      "lab_total_usd": 1010953.5595,
+      "lab_total_usd": 939161.3275085714,
       "lab_capital_usd": 0.0,
       "per_seed": {
        "0": 725.41,
-       "1": null
+       "1": null,
+       "2": 671.862
       }
      },
      "T2": {
@@ -17058,7 +17064,8 @@
       "lab_capital_usd": null,
       "per_seed": {
        "0": null,
-       "1": null
+       "1": null,
+       "2": null
       }
      },
      "T3": {
@@ -17072,7 +17079,8 @@
       "lab_capital_usd": null,
       "per_seed": {
        "0": null,
-       "1": null
+       "1": null,
+       "2": null
       }
      },
      "W5": {
@@ -17086,7 +17094,8 @@
       "lab_capital_usd": null,
       "per_seed": {
        "0": null,
-       "1": null
+       "1": null,
+       "2": null
       }
      }
     },
@@ -17094,20 +17103,20 @@
      "730": 6
     },
     "best": {
-     "730": 0.399
+     "730": 0.623
     }
    }
   },
   "cards": {
    "730": {
-    "lab_total_usd": 990717.94,
+    "lab_total_usd": 998656.89,
     "lab_capital_usd": 0.0,
     "new_alloys": 190,
-    "usd_per_alloy": 4928.94
+    "usd_per_alloy": 5256.09
    }
   }
  },
- "r6g|conventional|external|pkgfn3|generous|365|": {
+ "r6g|conventional|external|pkgfn3|generous|365|no6g-atomstd": {
   "arm": {
    "engine": "r6g",
    "lab": "conventional",
@@ -17115,7 +17124,7 @@
    "policy": "pkgfn3",
    "stock": "generous",
    "days": 365,
-   "extra": ""
+   "extra": "no6g-atomstd"
   },
   "seeds": [
    0,
@@ -17250,7 +17259,7 @@
   },
   "cards": {}
  },
- "r6g|conventional|external|pkgfn3|generous|730|": {
+ "r6g|conventional|external|pkgfn3|generous|730|no6g-atomstd": {
   "arm": {
    "engine": "r6g",
    "lab": "conventional",
@@ -17258,108 +17267,115 @@
    "policy": "pkgfn3",
    "stock": "generous",
    "days": 730,
-   "extra": ""
+   "extra": "no6g-atomstd"
   },
   "seeds": [
    0,
-   1
+   1,
+   2
   ],
-  "n": 2,
+  "n": 3,
   "campaigns": {
    "flaime_al": {
     "targets": {
      "T1": {
-      "n_hit": 2,
-      "median_day": 222.9,
+      "n_hit": 3,
+      "median_day": 227.4,
       "q25": 196.4,
       "q75": 249.4,
-      "direct_usd": 136852.91542857143,
-      "allin_usd": 176712.35295238096,
-      "lab_total_usd": 322940.396,
-      "lab_capital_usd": 0.0,
-      "per_seed": {
-       "0": 249.4,
-       "1": 196.4
-      }
-     },
-     "T2": {
-      "n_hit": 2,
-      "median_day": 234.4105,
-      "q25": 219.421,
-      "q75": 249.4,
       "direct_usd": 139372.44914285713,
-      "allin_usd": 187208.68074952377,
+      "allin_usd": 191974.16895238095,
       "lab_total_usd": 327356.6574285715,
       "lab_capital_usd": 0.0,
       "per_seed": {
        "0": 249.4,
-       "1": 219.421
+       "1": 196.4,
+       "2": 227.4
+      }
+     },
+     "T2": {
+      "n_hit": 3,
+      "median_day": 248.692,
+      "q25": 219.421,
+      "q75": 249.4,
+      "direct_usd": 142017.25624857142,
+      "allin_usd": 191974.16895238095,
+      "lab_total_usd": 342071.3436928571,
+      "lab_capital_usd": 0.0,
+      "per_seed": {
+       "0": 249.4,
+       "1": 219.421,
+       "2": 248.692
       }
      },
      "T3": {
-      "n_hit": 2,
-      "median_day": 261.9625,
+      "n_hit": 3,
+      "median_day": 269.525,
       "q25": 254.4,
-      "q75": 269.525,
-      "direct_usd": 141421.3525,
-      "allin_usd": 197899.44666666666,
-      "lab_total_usd": 341118.1793214285,
+      "q75": 298.525,
+      "direct_usd": 159044.12085714284,
+      "allin_usd": 212308.32238095233,
+      "lab_total_usd": 396131.6854285714,
       "lab_capital_usd": 0.0,
       "per_seed": {
        "0": 269.525,
-       "1": 254.4
+       "1": 254.4,
+       "2": 298.525
       }
      },
      "W5": {
-      "n_hit": 1,
-      "median_day": null,
-      "q25": 428.525,
+      "n_hit": 2,
+      "median_day": 428.525,
+      "q25": 354.608,
       "q75": null,
       "direct_usd": 196877.45810714285,
-      "allin_usd": 288965.1391785714,
-      "lab_total_usd": 561174.4718928571,
+      "allin_usd": 284966.3528761905,
+      "lab_total_usd": 467576.48752,
       "lab_capital_usd": 0.0,
       "per_seed": {
        "0": null,
-       "1": 428.525
+       "1": 428.525,
+       "2": 354.608
       }
      }
     },
     "alloys": {
-     "730": 49
+     "730": 52
     },
     "best": {
-     "730": 0.789
+     "730": 0.818
     }
    },
    "onr_cu": {
     "targets": {
      "T1": {
       "n_hit": 2,
-      "median_day": 285.803,
+      "median_day": 311.118,
       "q25": 260.488,
-      "q75": 311.118,
+      "q75": null,
       "direct_usd": 111928.77682857143,
       "allin_usd": 144837.87064285713,
       "lab_total_usd": 385653.37798000005,
       "lab_capital_usd": 0.0,
       "per_seed": {
        "0": 311.118,
-       "1": 260.488
+       "1": 260.488,
+       "2": null
       }
      },
      "T2": {
       "n_hit": 2,
-      "median_day": 317.8825,
+      "median_day": 375.277,
       "q25": 260.488,
-      "q75": 375.277,
+      "q75": null,
       "direct_usd": 137624.52,
       "allin_usd": 164878.77896,
       "lab_total_usd": 399300.27347428567,
       "lab_capital_usd": 0.0,
       "per_seed": {
        "0": 375.277,
-       "1": 260.488
+       "1": 260.488,
+       "2": null
       }
      },
      "T3": {
@@ -17373,7 +17389,8 @@
       "lab_capital_usd": null,
       "per_seed": {
        "0": null,
-       "1": null
+       "1": null,
+       "2": null
       }
      },
      "W5": {
@@ -17387,12 +17404,13 @@
       "lab_capital_usd": null,
       "per_seed": {
        "0": null,
-       "1": null
+       "1": null,
+       "2": null
       }
      }
     },
     "alloys": {
-     "730": 3
+     "730": 4
     },
     "best": {
      "730": 0.665
@@ -17401,9 +17419,9 @@
   },
   "cards": {
    "730": {
-    "lab_total_usd": 893040.3,
+    "lab_total_usd": 900829.65,
     "lab_capital_usd": 0.0,
-    "new_alloys": 52,
+    "new_alloys": 57,
     "usd_per_alloy": 15804.03
    }
   }

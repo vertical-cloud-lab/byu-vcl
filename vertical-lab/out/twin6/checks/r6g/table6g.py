@@ -35,6 +35,7 @@ T["W5"] = {k: 0.95 * ORACLE[k] for k in CAMPS}       # within 5 % of the oracle'
 TARGETS = ("T1", "T2", "T3", "W5")
 YEARS = (730, 1096, 1826)
 DIRECT = ("stock", "consumables", "partners_services")
+R6G_ALL = ("keepsim", "atomstd")       # twin.round6g.R6G
 
 
 def _lines(p):
@@ -61,8 +62,18 @@ def arm_of(r):
             extra.append(f"{k}-{o[k]}")
     if isinstance(o.get("r6c"), dict):
         extra.append("no6c-" + "-".join(sorted(k for k, v in o["r6c"].items() if not v)))
-    if isinstance(o.get("r6g"), dict):
-        extra.append("no6g-" + "-".join(sorted(k for k, v in o["r6g"].items() if not v)))
+    # round 6g's switches change only the network policies (twin/round6g.py), so only their rows are labeled by the
+    # switches the run reports (rows made before atomstd existed lack it)
+    if o.get("r6g") and str(c["policy"]).startswith(("bofn3", "pkgfn3")):
+        sw = ((r.get("r6") or {}).get("r6g") or {}).get("switches")
+        if isinstance(sw, dict):
+            off = [k for k in R6G_ALL if not sw.get(k, False)]
+        elif isinstance(o["r6g"], dict):                    # a dict names the switches that are off
+            off = [k for k in R6G_ALL if not o["r6g"].get(k, True)]
+        else:
+            off = []
+        if off:
+            extra.append("no6g-" + "-".join(off))
     sc = (o.get("hpc") or {}).get("scale", 64)
     if sc != 64:
         extra.append(f"hpc{sc}")
