@@ -62,22 +62,25 @@ def lab_src(n, v2_lab, v3_lab):
 
 
 def _one(args):
+    """(n, source, kind, made now): a frame made before keeps its source, since a newer lab frame would have removed
+    it, so the report says where every frame came from on a second run too."""
     n, v2_lab, v3_lab, fb, frames = args
     import graphics_v3 as G3
     p = Path(frames) / f"f_{n:05d}.jpg"
     kind, lp = lab_src(n, v2_lab, v3_lab)
+    src = "graphic" if kind == "graphic" else (f"unreal_{kind}" if lp.exists() else "fallback")
     if p.exists():
-        return n, "kept", kind
+        return n, src, kind, False
     t = n / FPS
-    if kind == "graphic":
-        im, src = G3.compose(t, None), "graphic"
-    elif lp.exists():
-        im, src = G3.compose(t, lp), f"unreal_{kind}"
-    else:
+    if src == "graphic":
+        im = G3.compose(t, None)
+    elif src == "fallback":
         from PIL import Image
-        im, src = Image.open(Path(fb) / f"fb_{n:05d}.jpg").convert("RGB"), "fallback"
+        im = Image.open(Path(fb) / f"fb_{n:05d}.jpg").convert("RGB")
+    else:
+        im = G3.compose(t, lp)
     im.save(p, quality=94, subsampling=0)
-    return n, src, kind
+    return n, src, kind, True
 
 
 def main():
@@ -93,11 +96,13 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--crf", type=int, default=17)
     ap.add_argument("--no-grade", action="store_true", help="skip v2's day and night grade of Y2 and Y3")
-    ap.add_argument("--sheet", default=str(HERE / "contact_sheet_unreal_v3.jpg"))
+    ap.add_argument("--sheet", default=None, help="default: contact_sheet_unreal_v3[_<footage variant>].jpg here")
     ap.add_argument("--stills", default=str(HERE / "stills"))
     a = ap.parse_args()
     work = Path(a.work)
-    v2w, v3_lab, fb, frames = work / "v2", work / "v3", work / "fb", work / "frames"
+    # the fallback's frames, one folder per fallback cut, so a later cut passed to the same --work is read afresh
+    fb = work / (f"fb_{Path(a.fallback).stem}" if a.fallback else "fb")
+    v2w, v3_lab, frames = work / "v2", work / "v3", work / "frames"
     v2_lab = v2w / "lab"
     for d in (v2_lab, v2w / "frames", v3_lab, fb, frames):
         d.mkdir(parents=True, exist_ok=True)
@@ -121,26 +126,46 @@ def main():
     if not a.no_grade:
         import grade_v2
         grade_v2.main(str(v2w))         # grades v2/lab in place, once (v2/graded.json); v2/frames stays empty
-    # composited frames whose lab frame is newer than they are (a part added or graded since) are made again
-    for n in range(N):
-        f = frames / f"f_{n:05d}.jpg"
-        kind, lp = lab_src(n, v2_lab, v3_lab)
-        if f.exists() and lp is not None and lp.exists() and lp.stat().st_mtime > f.stat().st_mtime:
-            f.unlink()
+    # H1a is drawn from the footage spec (footage_v3.json, or the one V3_FOOTAGE names), and no lab frame dates it:
+    # if these frames were made with another spec (the other version of H1a, in the same --work), draw H1a again
+    import footage_v3 as FV
+    spec = json.dumps({"file": FV.SPEC_PATH.name, "spec": FV.SPEC}, sort_keys=True)
+    stamp = frames / "footage_spec.json"
+    if not stamp.exists() or stamp.read_text() != spec:
+        h0, h1 = (int(round(x * FPS)) for x in TM.SPAN3["H1a"])
+        gone = 0
+        for n in range(h0, h1):
+            f = frames / f"f_{n:05d}.jpg"
+            if f.exists():
+                f.unlink()
+                gone += 1
+        stamp.write_text(spec)
+        print(f"footage: {FV.SPEC_PATH.name}; H1a drawn again ({gone} frames made with another spec or none)", flush=True)
     need = [n for n in range(N) if lab_src(n, v2_lab, v3_lab)[0] != "graphic" and not lab_src(n, v2_lab, v3_lab)[1].exists()]
     if need:
         if not a.fallback:
             raise SystemExit(f"{len(need)} lab frames missing (e.g. {need[:3]}) and no --fallback")
         if not (fb / f"fb_{need[0]:05d}.jpg").exists():
             CF2.extract(a.fallback, fb, 0, "fb", "jpg")
+    # composited frames whose source is newer than they are (a part added or graded since, or another fallback cut)
+    # are made again
+    for n in range(N):
+        f = frames / f"f_{n:05d}.jpg"
+        kind, lp = lab_src(n, v2_lab, v3_lab)
+        if not f.exists() or lp is None:
+            continue
+        srcf = lp if lp.exists() else fb / f"fb_{n:05d}.jpg"
+        if srcf.exists() and srcf.stat().st_mtime > f.stat().st_mtime:
+            f.unlink()
     print(f"parts: {have}; {len(need)} lab frames from the fallback ({time.time() - t0:.0f} s)", flush=True)
     import graphics_v3 as G3
     G3.footage_frames()                 # H1a's frames, once, before the workers start
-    src = {}
+    src, made = {}, 0
     with Pool(a.jobs) as pool:
-        for i, (n, s, k) in enumerate(pool.imap_unordered(
+        for i, (n, s, k, m) in enumerate(pool.imap_unordered(
                 _one, [(n, str(v2_lab), str(v3_lab), str(fb), str(frames)) for n in range(N)], chunksize=8)):
             src[n] = s
+            made += m
             if (i + 1) % 1000 == 0:
                 print(f"{i + 1}/{N} frames, {time.time() - t0:.0f} s", flush=True)
     cmd = [CF2.ffmpeg(), "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", str(frames / "f_%05d.jpg"),
@@ -161,15 +186,17 @@ def main():
         else:
             cur[1] = n
     runs.append(cur)
-    C3.contact_sheet(frames, a.sheet, SHEET_T)
+    sheet = a.sheet or str(HERE / ("contact_sheet_unreal_v3" + (f"_{FV.VARIANT}" if FV.VARIANT else "") + ".jpg"))
+    C3.contact_sheet(frames, sheet, SHEET_T)
     st = Path(a.stills)
     st.mkdir(parents=True, exist_ok=True)
     from PIL import Image
     for t in STILL_T:
         n = int(round(t * FPS))
         Image.open(frames / f"f_{n:05d}.jpg").save(st / f"final_t{t:05.1f}.jpg", quality=88)
-    rep = dict(out=a.out, audio=Path(a.audio).name, frames=N, seconds=round(time.time() - t0, 1), parts_frames=have,
-               fallback_frames=sum(1 for s in src.values() if s == "fallback"),
+    rep = dict(out=a.out, audio=Path(a.audio).name, footage=FV.SPEC_PATH.name, frames=N, seconds=round(time.time() - t0, 1), parts_frames=have,
+               fallback_frames=sum(1 for s in src.values() if s == "fallback"), made_now=made,
+               kept_from_before=N - made,
                sources=[dict(first=r[0], last=r[1], t0=round(r[0] / FPS, 2), t1=round((r[1] + 1) / FPS, 2), source=r[2])
                         for r in runs])
     print(json.dumps({k: v for k, v in rep.items() if k != "sources"}, indent=1))

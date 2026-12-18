@@ -234,6 +234,14 @@ spark slots differed, parked where the first run left them. The stand-in test of
 (PyVista frames encoded as parts, v3's L6a left out) took 2,385 frames from v2's parts, graded 806 of them, and
 filled L6a from the fallback cut. Its frames match the fallback cut's within 1.5 gray levels on average (the parts'
 encoding), the 2D shots exactly, and Y2 and Y3 come out about 7 levels darker, which is v2's day and night grade.
+A second run in the same work folder made the version with H1a's own sound (`V3_FOOTAGE=footage_v3_sound.json`,
+`--audio narration_v3_sound.wav`, `--fallback fallback_v3_r2_sound.mp4`). It drew H1a's 270 frames again and took L6a
+from the new fallback, and kept the other 5,022. Its H1a matches `fallback_v3_r2_sound.mp4` within 0.3 gray levels,
+and the mix measures −16.1 LUFS, as that cut does. That run also fixed two things a second run would have got wrong:
+before, frames made earlier were kept whatever they were made from, so H1a would have kept the first version's
+picture under the second's sound, and frames from an earlier fallback cut would have stayed. H1a's frames now carry
+the footage spec they were drawn with (`frames/footage_spec.json`), each fallback cut gets its own folder, and the
+report says where every frame came from, including the ones kept from before.
 
 To render (from `vertical-lab/video-dec18/unreal`, as v2's README steps 3 to 6):
 
