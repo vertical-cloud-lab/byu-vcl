@@ -83,7 +83,7 @@ def test_expert_moves_are_one_factor():
 
 @pytest.fixture(scope="module")
 def fast_pair():
-    days = 25
+    days = 90
     a = B6._cfg("conventional", "external", "fast", "generous", 1, hpc=dict(scale=1), r6c=True)
     b = B6._cfg("conventional", "external", "fast", "generous", 1, hpc=dict(scale=1), r6c=True, r6g=True)
     return _short(a, days), _short(b, days)
@@ -124,3 +124,21 @@ def test_keepsim_restores_a_dropped_candidate():
     assert back == did and c.design_id(design) == did
     tw._keep_visible(k, c, a, 3 * H)
     assert did in S["live"] and any(s["design"] == did for s in c.sims)
+
+
+def test_expert_runs_in_both_labs():
+    """The conventional planner in round 6g's twin: a person's choice in either lab, batches chosen at the meetings
+    and released after the deciding hours, the CALPHAD screen bound."""
+    for lab, plan in (("conventional", "external"), ("vertical", "parallel")):
+        cfg = B6._cfg(lab, plan, "expert", "generous", 0, hpc=dict(scale=1), r6c=True, r6g=True)
+        out, tw = _short(cfg, 70)
+        assert B6.run_id(cfg).startswith(f"r6g_{lab}_{plan}_expert_")
+        ex = out["r6"]["r6g"]["expert"]
+        for k in ("flaime_al", "onr_cu"):
+            assert tw.dec.modes[k] == "human"
+            e = ex[k]
+            assert e["chosen"] > 0 and e["batches"] > 0 and e["decide_h"] == 4.0 * e["chosen"]
+            assert e["mode"] == "human" and e["params"]["batch"] == 4
+        inner = tw.campaigns["flaime_al"].policy.inner
+        assert inner.calphad is not None and inner.window is not None
+        assert len(inner.unstarted) + len(inner.queue) <= inner.E["batch"] + 3   # the first batch: the known systems

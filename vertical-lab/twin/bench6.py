@@ -336,6 +336,10 @@ EXPERIMENTS = {
     # keeps its open-CALPHAD result), and the conventional planner (``expert``), in both labs. The heuristic and funnel
     # (``fast``) are tier 1b's own rows (``arms``): keepsim leaves them as they were (tests/test_round6g.py)
     "g_arms": _arms6c(_S, policies=G_POLICIES, r6g=True),
+    # the automated lab's BOFN and pKGFN with their GPs capped as before round 6f (``no-uncap``: the newest half and a
+    # random half of the rest, 600 rows a GP; a suggestion's time still charged): a fallback that Actions can run in
+    # days, where the uncapped runs (``g_arms``, on BYU's supercomputer) take weeks each
+    "g_arms_cap": _arms6c(_S, _V6, ("pkgfn3", "bofn3"), r6c="no-uncap", r6g=True),
     # the conventional planner's sensitivities, two years: no decision windows, slow ones, and 8 compositions a meeting
     "g_dec_none": _arms6c(_S, policies=("expert",), days=SENS_DAYS, decisions="none", r6g=True),
     "g_dec_slow": _arms6c(_S, policies=("expert",), days=SENS_DAYS, decisions="slow", r6g=True),
@@ -345,7 +349,7 @@ EXPERIMENTS = {
 TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "nostock": 2, "nocons": 2, "noused": 3, "crucibles_late": 3,
          "atom": 4, "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7,
          "decade_bofn3": 7, "saas": 8, "saas_max": 8, "saas_bofn": 9, "decade_saas": 9, "g_arms": 10,
-         "g_dec_none": 11, "g_dec_slow": 11, "g_batch": 11}
+         "g_arms_cap": 10, "g_dec_none": 11, "g_dec_slow": 11, "g_batch": 11}
 
 
 def run_id(cfg):
