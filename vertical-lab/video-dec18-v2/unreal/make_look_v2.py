@@ -20,7 +20,10 @@ made from the record (record_v2.py's index.json and data.npz):
 * Light from the processes: a warm point light between the atomizer's nozzle and its plate (0.55 cd; 0.9 in the
   first cut blew out the dome wall behind the nozzle), flickering at 7 Hz like
   the program's melt film; a point light riding on the laser spot while it scans (98.5-103.5 s); a blue-white point
-  light riding on the EDM wire, flickering with the number of sparks each frame.
+  light riding on the EDM wire that follows the number of sparks each frame through a quick rise and a slower fall
+  (about 0.07 s and 0.13 s), with a slight sparkle on top, at 0.04 cd with a 30 cm reach. Polish 2's light was 0.08 cd
+  with a 45 cm reach, keyed straight from the count, so it flashed the plate for one frame when the first sparks
+  struck (109.53 s) and lit the chamber wall.
 
     python3 make_look_v2.py /tmp/v2u/rec/v2 look_v2.json
 """
@@ -40,6 +43,7 @@ NIGHT_DEPTH = 0.92
 MOON_LUX = 0.6
 DUSK = dict(label="Dusk", pitch=-10.0, yaw=250.0, color=[1.0, 0.56, 0.28], lux=1.4)
 MELT_GLOW_CD = 0.55
+EDM_WIRE = dict(candela=0.04, radius_cm=30.0, rise=0.45, fall=0.25, sparkle=0.15)  # rise/fall: share of the gap per frame
 APERTURE = {"L1": 4.0, "L2": 4.0, "L3": 4.0, "L4": 4.0, "L5": 8.0, "L6a": 5.6, "L6b": 5.6, "L6c": 5.6}
 WIDE_APERTURE = 16.0
 MOTION_BLUR = 0.35
@@ -142,14 +146,19 @@ def main(rec, out_path):
     laser = {int(r[0]): 1.0 for r in lt.get("laser_spot", [])}
     las = [round(0.8 + 0.2 * ((i * 7919) % 13) / 12.0, 3) if i in laser else 0.0 for i in range(N)]
     spk = {int(f): c for f, c in lt.get("sparks", [])}
-    spark = [round(min(1.0, spk.get(i, 0) / 18.0) * (0.6 + 0.4 * ((i * 104729) % 7) / 6.0), 3) for i in range(N)]
+    spark, v = [], 0.0                               # the spark count's envelope: quick rise, slower fall, then sparkle
+    for i in range(N):
+        x = min(1.0, spk.get(i, 0) / 18.0)
+        v += (EDM_WIRE["rise"] if x > v else EDM_WIRE["fall"]) * (x - v)
+        jit = 1.0 - EDM_WIRE["sparkle"] * ((i * 104729) % 7) / 6.0
+        spark.append(round(v * jit, 3) if v > 2e-3 else 0.0)
     keys["points"] = [
         dict(pos_mm=[float(x) for x in ax + np.array([0.0, -45.0, 545.0])], color=[1.0, 0.45, 0.12], candela=MELT_GLOW_CD,
              radius_cm=140.0, source_radius_cm=2.0, shadows=False, keys=compact(glow, 1e-3)),
         dict(attach="v2_plate/spot", offset_mm=[0.0, 0.0, 3.0], color=[1.0, 0.82, 0.55], candela=0.035,
              radius_cm=25.0, source_radius_cm=0.15, shadows=False, keys=steps_held(las)),
-        dict(attach="v2_edm/wire", offset_mm=[0.0, -6.0, 0.0], color=[0.72, 0.85, 1.0], candela=0.08,
-             radius_cm=45.0, source_radius_cm=0.3, shadows=False, keys=steps_held(spark)),
+        dict(attach="v2_edm/wire", offset_mm=[0.0, -6.0, 0.0], color=[0.72, 0.85, 1.0], candela=EDM_WIRE["candela"],
+             radius_cm=EDM_WIRE["radius_cm"], source_radius_cm=0.3, shadows=False, keys=steps_held(spark)),
     ]
     look["light_keys"] = {name: keys}
     # the camera's fill light on the close-up sets only
