@@ -1,0 +1,1941 @@
+{
+ "horizon_days": 1826,
+ "gate_keys": [
+  "G1",
+  "G2",
+  "G3",
+  "G4"
+ ],
+ "gate_labels": {
+  "G1": "print window",
+  "G2": "coupon allowables",
+  "G3": "first article",
+  "G4": "qualified"
+ },
+ "final": "G4",
+ "qual_gate": "G4",
+ "parts": {
+  "P1-injector": {
+   "pkgfn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 105.48,
+      "p25": 105.48,
+      "p75": 105.48,
+      "min": 105.48,
+      "max": 105.48,
+      "usd_median": 6566.174999999999,
+      "days": [
+       105.48,
+       105.48
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 199.28,
+      "p25": 171.60500000000002,
+      "p75": 226.95499999999998,
+      "min": 143.93,
+      "max": 254.63,
+      "usd_median": 41347.130000000005,
+      "days": [
+       143.93,
+       254.63
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 375.015,
+      "p25": 335.6775,
+      "p75": 414.35249999999996,
+      "min": 296.34,
+      "max": 453.69,
+      "usd_median": 251091.935,
+      "days": [
+       453.69,
+       296.34
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 577.75,
+      "p25": 539.085,
+      "p75": 616.4150000000001,
+      "min": 500.42,
+      "max": 655.08,
+      "usd_median": 658277.315,
+      "days": [
+       655.08,
+       500.42
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 2287340.175,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 152.055,
+    "lots_median": 293.0,
+    "runs_median": 2146.5,
+    "bars_median": 449.5,
+    "fa_fail_median": 1.5,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 60000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 41.01,
+    "months_saved_G4_is_lower_bound": true,
+    "value_saved_G4_usd": 2460616.0
+   },
+   "bofn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 198.48,
+      "p25": 188.98,
+      "p75": 207.98,
+      "min": 179.48,
+      "max": 217.48,
+      "usd_median": 20960.215,
+      "days": [
+       217.48,
+       179.48
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 241.375,
+      "p25": 227.9925,
+      "p75": 254.7575,
+      "min": 214.61,
+      "max": 268.14,
+      "usd_median": 78034.20499999999,
+      "days": [
+       268.14,
+       214.61
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 362.015,
+      "p25": 353.4225,
+      "p75": 370.60749999999996,
+      "min": 344.83,
+      "max": 379.2,
+      "usd_median": 260147.97,
+      "days": [
+       344.83,
+       379.2
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 1136.725,
+      "p25": 827.9225,
+      "p75": 1445.5275000000001,
+      "min": 519.12,
+      "max": 1754.33,
+      "usd_median": 1523467.3399999999,
+      "days": [
+       1754.33,
+       519.12
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 2334026.43,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 57.855000000000004,
+    "lots_median": 629.0,
+    "runs_median": 6325.0,
+    "bars_median": 296.0,
+    "fa_fail_median": 7.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 1.0,
+    "programs_median": 2.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 60000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 22.65,
+    "months_saved_G4_is_lower_bound": true,
+    "value_saved_G4_usd": 1358735.0
+   },
+   "gp": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 271.515,
+      "p25": 244.9975,
+      "p75": 298.0325,
+      "min": 218.48,
+      "max": 324.55,
+      "usd_median": 103989.52500000001,
+      "days": [
+       324.55,
+       218.48
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 397.1,
+      "p25": 381.53,
+      "p75": 412.67,
+      "min": 365.96,
+      "max": 428.24,
+      "usd_median": 261038.02000000002,
+      "days": [
+       365.96,
+       428.24
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 577.79,
+      "p25": 574.675,
+      "p75": 580.905,
+      "min": 571.56,
+      "max": 584.02,
+      "usd_median": 544295.31,
+      "days": [
+       584.02,
+       571.56
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 761.73,
+      "p25": 737.115,
+      "p75": 786.345,
+      "min": 712.5,
+      "max": 810.96,
+      "usd_median": 917953.81,
+      "days": [
+       810.96,
+       712.5
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 2158882.7,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 11.45,
+    "lots_median": 402.0,
+    "runs_median": 2217.5,
+    "bars_median": 349.0,
+    "fa_fail_median": 2.5,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 60000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 34.97,
+    "months_saved_G4_is_lower_bound": true,
+    "value_saved_G4_usd": 2097945.0
+   },
+   "conventional": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 212.47,
+      "p25": 202.435,
+      "p75": 222.505,
+      "min": 192.4,
+      "max": 232.54,
+      "usd_median": 2197.59,
+      "days": [
+       192.4,
+       232.54
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 645.2349999999999,
+      "p25": 624.3874999999999,
+      "p75": 666.0825,
+      "min": 603.54,
+      "max": 686.93,
+      "usd_median": 38707.42,
+      "days": [
+       603.54,
+       686.93
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 1225.64,
+      "p25": 981.505,
+      "p75": 1469.775,
+      "min": 737.37,
+      "max": 1713.91,
+      "usd_median": 201255.615,
+      "days": [
+       1713.91,
+       737.37
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 1,
+      "median": null,
+      "p25": null,
+      "p75": null,
+      "min": 1006.64,
+      "max": null,
+      "usd_median": 250295.63,
+      "days": [
+       null,
+       1006.64
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 420858.86,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 0.05,
+    "lots_median": 21.0,
+    "runs_median": 180.5,
+    "bars_median": 27.5,
+    "fa_fail_median": 6.5,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.5,
+    "programs_median": 1.0,
+    "room_d_median": 0.0,
+    "value_month_usd": 60000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": null,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": null
+   }
+  },
+  "P2-tank": {
+   "pkgfn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 82.4,
+      "p25": 73.4,
+      "p75": 91.4,
+      "min": 64.4,
+      "max": 100.4,
+      "usd_median": 3579.375,
+      "days": [
+       64.4,
+       100.4
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 345.70500000000004,
+      "p25": 323.9375,
+      "p75": 367.4725,
+      "min": 302.17,
+      "max": 389.24,
+      "usd_median": 119203.14499999999,
+      "days": [
+       302.17,
+       389.24
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 389.15,
+      "p25": 364.855,
+      "p75": 413.445,
+      "min": 340.56,
+      "max": 437.74,
+      "usd_median": 167049.65,
+      "days": [
+       340.56,
+       437.74
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 502.39,
+      "p25": 476.455,
+      "p75": 528.325,
+      "min": 450.52,
+      "max": 554.26,
+      "usd_median": 326059.805,
+      "days": [
+       450.52,
+       554.26
+      ]
+     }
+    },
+    "median_seed": 0,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1433426.525,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 121.315,
+    "lots_median": 396.0,
+    "runs_median": 2092.0,
+    "bars_median": 326.0,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 20000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 4.83,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 96641.0
+   },
+   "bofn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 132.03,
+      "p25": 113.715,
+      "p75": 150.345,
+      "min": 95.4,
+      "max": 168.66,
+      "usd_median": 8492.78,
+      "days": [
+       95.4,
+       168.66
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 322.01,
+      "p25": 295.52,
+      "p75": 348.5,
+      "min": 269.03,
+      "max": 374.99,
+      "usd_median": 132678.825,
+      "days": [
+       374.99,
+       269.03
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 385.605,
+      "p25": 361.8175,
+      "p75": 409.3925,
+      "min": 338.03,
+      "max": 433.18,
+      "usd_median": 197589.69,
+      "days": [
+       433.18,
+       338.03
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 523.065,
+      "p25": 488.51750000000004,
+      "p75": 557.6125,
+      "min": 453.97,
+      "max": 592.16,
+      "usd_median": 351457.735,
+      "days": [
+       592.16,
+       453.97
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1080222.27,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 41.129999999999995,
+    "lots_median": 641.0,
+    "runs_median": 6231.5,
+    "bars_median": 220.5,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 20000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 4.15,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 83055.0
+   },
+   "gp": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 143.51999999999998,
+      "p25": 126.53999999999999,
+      "p75": 160.5,
+      "min": 109.56,
+      "max": 177.48,
+      "usd_median": 14015.51,
+      "days": [
+       109.56,
+       177.48
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 465.475,
+      "p25": 402.0475,
+      "p75": 528.9025,
+      "min": 338.62,
+      "max": 592.33,
+      "usd_median": 259667.02000000002,
+      "days": [
+       338.62,
+       592.33
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 525.135,
+      "p25": 461.8525,
+      "p75": 588.4175,
+      "min": 398.57,
+      "max": 651.7,
+      "usd_median": 319755.805,
+      "days": [
+       398.57,
+       651.7
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 880.685,
+      "p25": 818.8075,
+      "p75": 942.5625,
+      "min": 756.93,
+      "max": 1004.44,
+      "usd_median": 769198.645,
+      "days": [
+       756.93,
+       1004.44
+      ]
+     }
+    },
+    "median_seed": 0,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1612607.34,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 7.45,
+    "lots_median": 394.0,
+    "runs_median": 1653.0,
+    "bars_median": 361.0,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 1.0,
+    "programs_median": 2.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 20000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": -7.6,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": -151931.0
+   },
+   "conventional": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 172.95499999999998,
+      "p25": 167.2325,
+      "p75": 178.6775,
+      "min": 161.51,
+      "max": 184.4,
+      "usd_median": 1084.93,
+      "days": [
+       161.51,
+       184.4
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 384.1,
+      "p25": 371.4,
+      "p75": 396.8,
+      "min": 358.7,
+      "max": 409.5,
+      "usd_median": 15805.75,
+      "days": [
+       358.7,
+       409.5
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 471.725,
+      "p25": 470.7625,
+      "p75": 472.6875,
+      "min": 469.8,
+      "max": 473.65,
+      "usd_median": 30511.895,
+      "days": [
+       469.8,
+       473.65
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 649.465,
+      "p25": 639.4525000000001,
+      "p75": 659.4775,
+      "min": 629.44,
+      "max": 669.49,
+      "usd_median": 104293.955,
+      "days": [
+       629.44,
+       669.49
+      ]
+     }
+    },
+    "median_seed": 0,
+    "median_seed_gate": "G4",
+    "spend_total_median": 175552.75,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 0.04,
+    "lots_median": 16.5,
+    "runs_median": 130.5,
+    "bars_median": 19.5,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 0.0,
+    "value_month_usd": 20000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 0.0,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 0.0
+   }
+  },
+  "P3-fuelnozzle": {
+   "pkgfn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 102.015,
+      "p25": 100.2825,
+      "p75": 103.7475,
+      "min": 98.55,
+      "max": 105.48,
+      "usd_median": 7161.54,
+      "days": [
+       105.48,
+       98.55
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 299.435,
+      "p25": 297.3775,
+      "p75": 301.4925,
+      "min": 295.32,
+      "max": 303.55,
+      "usd_median": 84149.345,
+      "days": [
+       303.55,
+       295.32
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 389.19,
+      "p25": 388.28,
+      "p75": 390.1,
+      "min": 387.37,
+      "max": 391.01,
+      "usd_median": 200872.45,
+      "days": [
+       387.37,
+       391.01
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 786.8199999999999,
+      "p25": 672.545,
+      "p75": 901.095,
+      "min": 558.27,
+      "max": 1015.37,
+      "usd_median": 974638.94,
+      "days": [
+       1015.37,
+       558.27
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 2057978.23,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 178.995,
+    "lots_median": 423.5,
+    "runs_median": 3146.0,
+    "bars_median": 570.5,
+    "fa_fail_median": 1.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 1.0,
+    "programs_median": 2.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 5208333.333333333,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 34.14,
+    "months_saved_G4_is_lower_bound": true,
+    "value_saved_G4_usd": 177819986.0
+   },
+   "bofn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 193.495,
+      "p25": 184.48749999999998,
+      "p75": 202.5025,
+      "min": 175.48,
+      "max": 211.51,
+      "usd_median": 14337.59,
+      "days": [
+       211.51,
+       175.48
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 291.105,
+      "p25": 247.1825,
+      "p75": 335.0275,
+      "min": 203.26,
+      "max": 378.95,
+      "usd_median": 114061.785,
+      "days": [
+       378.95,
+       203.26
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 443.265,
+      "p25": 403.9825,
+      "p75": 482.5475,
+      "min": 364.7,
+      "max": 521.83,
+      "usd_median": 302742.08999999997,
+      "days": [
+       521.83,
+       364.7
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 801.71,
+      "p25": 678.845,
+      "p75": 924.575,
+      "min": 555.98,
+      "max": 1047.44,
+      "usd_median": 983534.0,
+      "days": [
+       1047.44,
+       555.98
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 2068421.2650000001,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 69.605,
+    "lots_median": 743.0,
+    "runs_median": 6129.5,
+    "bars_median": 430.0,
+    "fa_fail_median": 1.5,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.5,
+    "programs_median": 1.5,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 5208333.333333333,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 33.65,
+    "months_saved_G4_is_lower_bound": true,
+    "value_saved_G4_usd": 175272074.0
+   },
+   "gp": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 250.98000000000002,
+      "p25": 232.73,
+      "p75": 269.23,
+      "min": 214.48,
+      "max": 287.48,
+      "usd_median": 45151.35,
+      "days": [
+       287.48,
+       214.48
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 338.845,
+      "p25": 317.2525,
+      "p75": 360.4375,
+      "min": 295.66,
+      "max": 382.03,
+      "usd_median": 143979.805,
+      "days": [
+       382.03,
+       295.66
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 399.33,
+      "p25": 371.29999999999995,
+      "p75": 427.36,
+      "min": 343.27,
+      "max": 455.39,
+      "usd_median": 215042.04499999998,
+      "days": [
+       455.39,
+       343.27
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 581.6700000000001,
+      "p25": 512.2,
+      "p75": 651.14,
+      "min": 442.73,
+      "max": 720.61,
+      "usd_median": 626024.065,
+      "days": [
+       720.61,
+       442.73
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1987419.3450000002,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 18.345,
+    "lots_median": 594.0,
+    "runs_median": 3369.5,
+    "bars_median": 522.0,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 5208333.333333333,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 40.88,
+    "months_saved_G4_is_lower_bound": true,
+    "value_saved_G4_usd": 212924367.0
+   },
+   "conventional": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 212.47,
+      "p25": 202.435,
+      "p75": 222.505,
+      "min": 192.4,
+      "max": 232.54,
+      "usd_median": 2397.39,
+      "days": [
+       192.4,
+       232.54
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 461.18,
+      "p25": 432.64,
+      "p75": 489.72,
+      "min": 404.1,
+      "max": 518.26,
+      "usd_median": 16547.010000000002,
+      "days": [
+       518.26,
+       404.1
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 732.24,
+      "p25": 594.71,
+      "p75": 869.77,
+      "min": 457.18,
+      "max": 1007.3,
+      "usd_median": 59634.675,
+      "days": [
+       1007.3,
+       457.18
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 1,
+      "median": null,
+      "p25": null,
+      "p75": null,
+      "min": 879.34,
+      "max": null,
+      "usd_median": 260412.26,
+      "days": [
+       null,
+       879.34
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 654591.94,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 0.05,
+    "lots_median": 23.5,
+    "runs_median": 132.5,
+    "bars_median": 30.5,
+    "fa_fail_median": 1.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 1.5,
+    "programs_median": 2.5,
+    "room_d_median": 0.0,
+    "value_month_usd": 5208333.333333333,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": null,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": null
+   }
+  },
+  "P4-pylonbracket": {
+   "pkgfn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 82.4,
+      "p25": 73.4,
+      "p75": 91.4,
+      "min": 64.4,
+      "max": 100.4,
+      "usd_median": 3579.375,
+      "days": [
+       64.4,
+       100.4
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 345.70500000000004,
+      "p25": 323.9375,
+      "p75": 367.4725,
+      "min": 302.17,
+      "max": 389.24,
+      "usd_median": 119203.14499999999,
+      "days": [
+       302.17,
+       389.24
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 407.265,
+      "p25": 369.7925,
+      "p75": 444.73749999999995,
+      "min": 332.32,
+      "max": 482.21,
+      "usd_median": 182210.6,
+      "days": [
+       332.32,
+       482.21
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 611.335,
+      "p25": 568.1975,
+      "p75": 654.4725,
+      "min": 525.06,
+      "max": 697.61,
+      "usd_median": 478000.71499999997,
+      "days": [
+       525.06,
+       697.61
+      ]
+     }
+    },
+    "median_seed": 0,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1514084.455,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 103.09,
+    "lots_median": 303.0,
+    "runs_median": 1909.0,
+    "bars_median": 360.5,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 50000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 3.23,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 161610.0
+   },
+   "bofn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 132.03,
+      "p25": 113.715,
+      "p75": 150.345,
+      "min": 95.4,
+      "max": 168.66,
+      "usd_median": 8492.78,
+      "days": [
+       95.4,
+       168.66
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 322.01,
+      "p25": 295.52,
+      "p75": 348.5,
+      "min": 269.03,
+      "max": 374.99,
+      "usd_median": 132678.825,
+      "days": [
+       374.99,
+       269.03
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 367.49,
+      "p25": 335.97499999999997,
+      "p75": 399.005,
+      "min": 304.46,
+      "max": 430.52,
+      "usd_median": 180400.58,
+      "days": [
+       430.52,
+       304.46
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 518.255,
+      "p25": 488.67249999999996,
+      "p75": 547.8375,
+      "min": 459.09,
+      "max": 577.42,
+      "usd_median": 445048.8,
+      "days": [
+       577.42,
+       459.09
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1665320.295,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 52.46,
+    "lots_median": 690.5,
+    "runs_median": 4942.5,
+    "bars_median": 448.0,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 50000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 6.29,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 314513.0
+   },
+   "gp": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 143.51999999999998,
+      "p25": 126.53999999999999,
+      "p75": 160.5,
+      "min": 109.56,
+      "max": 177.48,
+      "usd_median": 14015.51,
+      "days": [
+       109.56,
+       177.48
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 465.475,
+      "p25": 402.0475,
+      "p75": 528.9025,
+      "min": 338.62,
+      "max": 592.33,
+      "usd_median": 259667.02000000002,
+      "days": [
+       338.62,
+       592.33
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 529.74,
+      "p25": 464.87,
+      "p75": 594.61,
+      "min": 400.0,
+      "max": 659.48,
+      "usd_median": 321758.795,
+      "days": [
+       400.0,
+       659.48
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 783.145,
+      "p25": 673.3175,
+      "p75": 892.9725,
+      "min": 563.49,
+      "max": 1002.8,
+      "usd_median": 742861.475,
+      "days": [
+       563.49,
+       1002.8
+      ]
+     }
+    },
+    "median_seed": 0,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1672572.63,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 8.49,
+    "lots_median": 398.0,
+    "runs_median": 1773.0,
+    "bars_median": 363.5,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.5,
+    "programs_median": 1.5,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 50000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": -2.41,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": -120624.0
+   },
+   "conventional": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 172.95499999999998,
+      "p25": 167.2325,
+      "p75": 178.6775,
+      "min": 161.51,
+      "max": 184.4,
+      "usd_median": 1084.93,
+      "days": [
+       161.51,
+       184.4
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 384.1,
+      "p25": 371.4,
+      "p75": 396.8,
+      "min": 358.7,
+      "max": 409.5,
+      "usd_median": 15805.75,
+      "days": [
+       358.7,
+       409.5
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 467.265,
+      "p25": 465.90250000000003,
+      "p75": 468.6275,
+      "min": 464.54,
+      "max": 469.99,
+      "usd_median": 30470.83,
+      "days": [
+       464.54,
+       469.99
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 709.715,
+      "p25": 687.8975,
+      "p75": 731.5325,
+      "min": 666.08,
+      "max": 753.35,
+      "usd_median": 167755.185,
+      "days": [
+       753.35,
+       666.08
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 231970.95,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 0.04,
+    "lots_median": 17.0,
+    "runs_median": 135.0,
+    "bars_median": 19.0,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 0.0,
+    "value_month_usd": 50000.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 0.0,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 0.0
+   }
+  },
+  "P5-kickbracket": {
+   "pkgfn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 82.4,
+      "p25": 73.4,
+      "p75": 91.4,
+      "min": 64.4,
+      "max": 100.4,
+      "usd_median": 3579.375,
+      "days": [
+       64.4,
+       100.4
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 345.70500000000004,
+      "p25": 323.9375,
+      "p75": 367.4725,
+      "min": 302.17,
+      "max": 389.24,
+      "usd_median": 119203.14499999999,
+      "days": [
+       302.17,
+       389.24
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 450.435,
+      "p25": 441.77250000000004,
+      "p75": 459.09749999999997,
+      "min": 433.11,
+      "max": 467.76,
+      "usd_median": 219970.69,
+      "days": [
+       467.76,
+       433.11
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 582.375,
+      "p25": 561.2525,
+      "p75": 603.4975,
+      "min": 540.13,
+      "max": 624.62,
+      "usd_median": 376121.1,
+      "days": [
+       540.13,
+       624.62
+      ]
+     }
+    },
+    "median_seed": 0,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1386329.2,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 98.155,
+    "lots_median": 301.5,
+    "runs_median": 2349.5,
+    "bars_median": 320.5,
+    "fa_fail_median": 0.5,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 2500.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 1.25,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 3136.0
+   },
+   "bofn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 132.03,
+      "p25": 113.715,
+      "p75": 150.345,
+      "min": 95.4,
+      "max": 168.66,
+      "usd_median": 8492.78,
+      "days": [
+       95.4,
+       168.66
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 322.01,
+      "p25": 295.52,
+      "p75": 348.5,
+      "min": 269.03,
+      "max": 374.99,
+      "usd_median": 132678.825,
+      "days": [
+       374.99,
+       269.03
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 374.46000000000004,
+      "p25": 348.65500000000003,
+      "p75": 400.265,
+      "min": 322.85,
+      "max": 426.07,
+      "usd_median": 185426.195,
+      "days": [
+       426.07,
+       322.85
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 498.33000000000004,
+      "p25": 483.565,
+      "p75": 513.095,
+      "min": 468.8,
+      "max": 527.86,
+      "usd_median": 336967.08499999996,
+      "days": [
+       527.86,
+       468.8
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1343305.975,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 42.144999999999996,
+    "lots_median": 592.5,
+    "runs_median": 5355.0,
+    "bars_median": 301.0,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 2500.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 4.02,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 10039.0
+   },
+   "gp": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 143.51999999999998,
+      "p25": 126.53999999999999,
+      "p75": 160.5,
+      "min": 109.56,
+      "max": 177.48,
+      "usd_median": 14015.51,
+      "days": [
+       109.56,
+       177.48
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 465.475,
+      "p25": 402.0475,
+      "p75": 528.9025,
+      "min": 338.62,
+      "max": 592.33,
+      "usd_median": 259667.02000000002,
+      "days": [
+       338.62,
+       592.33
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 517.585,
+      "p25": 453.8975,
+      "p75": 581.2725,
+      "min": 390.21,
+      "max": 644.96,
+      "usd_median": 309398.92,
+      "days": [
+       390.21,
+       644.96
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 621.6,
+      "p25": 561.085,
+      "p75": 682.115,
+      "min": 500.57,
+      "max": 742.63,
+      "usd_median": 443652.95999999996,
+      "days": [
+       500.57,
+       742.63
+      ]
+     }
+    },
+    "median_seed": 0,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1494020.845,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 8.335,
+    "lots_median": 382.0,
+    "runs_median": 1706.0,
+    "bars_median": 347.5,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 2500.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": -0.03,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": -86.0
+   },
+   "conventional": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 172.95499999999998,
+      "p25": 167.2325,
+      "p75": 178.6775,
+      "min": 161.51,
+      "max": 184.4,
+      "usd_median": 1084.93,
+      "days": [
+       161.51,
+       184.4
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 384.1,
+      "p25": 371.4,
+      "p75": 396.8,
+      "min": 358.7,
+      "max": 409.5,
+      "usd_median": 15805.75,
+      "days": [
+       358.7,
+       409.5
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 467.145,
+      "p25": 465.7525,
+      "p75": 468.5375,
+      "min": 464.36,
+      "max": 469.93,
+      "usd_median": 27511.895,
+      "days": [
+       464.36,
+       469.93
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 620.555,
+      "p25": 609.5574999999999,
+      "p75": 631.5525,
+      "min": 598.56,
+      "max": 642.55,
+      "usd_median": 80013.13500000001,
+      "days": [
+       598.56,
+       642.55
+      ]
+     }
+    },
+    "median_seed": 0,
+    "median_seed_gate": "G4",
+    "spend_total_median": 152580.125,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 0.04,
+    "lots_median": 16.5,
+    "runs_median": 131.5,
+    "bars_median": 19.5,
+    "fa_fail_median": 0.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 0.0,
+    "value_month_usd": 2500.0,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 0.0,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 0.0
+   }
+  },
+  "P6-horn": {
+   "pkgfn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 50.4,
+      "p25": 50.4,
+      "p75": 50.4,
+      "min": 50.4,
+      "max": 50.4,
+      "usd_median": 1830.61,
+      "days": [
+       50.4,
+       50.4
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 260.83,
+      "p25": 255.7,
+      "p75": 265.96,
+      "min": 250.57,
+      "max": 271.09,
+      "usd_median": 45917.565,
+      "days": [
+       271.09,
+       250.57
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 331.955,
+      "p25": 323.7925,
+      "p75": 340.11749999999995,
+      "min": 315.63,
+      "max": 348.28,
+      "usd_median": 132893.53,
+      "days": [
+       348.28,
+       315.63
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 871.935,
+      "p25": 729.1225,
+      "p75": 1014.7475,
+      "min": 586.31,
+      "max": 1157.56,
+      "usd_median": 865513.385,
+      "days": [
+       1157.56,
+       586.31
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1816247.275,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 181.415,
+    "lots_median": 465.5,
+    "runs_median": 3931.0,
+    "bars_median": 536.5,
+    "fa_fail_median": 4.5,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 1.5,
+    "programs_median": 2.5,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 16666.666666666668,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 16.26,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 270946.0
+   },
+   "bofn": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 135.995,
+      "p25": 111.7525,
+      "p75": 160.2375,
+      "min": 87.51,
+      "max": 184.48,
+      "usd_median": 23253.125,
+      "days": [
+       87.51,
+       184.48
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 278.68,
+      "p25": 267.165,
+      "p75": 290.195,
+      "min": 255.65,
+      "max": 301.71,
+      "usd_median": 101658.72,
+      "days": [
+       255.65,
+       301.71
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 372.38,
+      "p25": 328.975,
+      "p75": 415.78499999999997,
+      "min": 285.57,
+      "max": 459.19,
+      "usd_median": 204326.57499999998,
+      "days": [
+       285.57,
+       459.19
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 712.78,
+      "p25": 562.935,
+      "p75": 862.625,
+      "min": 413.09,
+      "max": 1012.47,
+      "usd_median": 640911.68,
+      "days": [
+       413.09,
+       1012.47
+      ]
+     }
+    },
+    "median_seed": 0,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1757577.595,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 67.91,
+    "lots_median": 702.0,
+    "runs_median": 6219.5,
+    "bars_median": 484.0,
+    "fa_fail_median": 4.0,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.5,
+    "programs_median": 1.5,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 16666.666666666668,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 21.49,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 358094.0
+   },
+   "gp": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 119.53,
+      "p25": 111.03999999999999,
+      "p75": 128.01999999999998,
+      "min": 102.55,
+      "max": 136.51,
+      "usd_median": 12770.765,
+      "days": [
+       136.51,
+       102.55
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 313.105,
+      "p25": 271.8525,
+      "p75": 354.3575,
+      "min": 230.6,
+      "max": 395.61,
+      "usd_median": 144097.805,
+      "days": [
+       395.61,
+       230.6
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 350.91999999999996,
+      "p25": 305.315,
+      "p75": 396.525,
+      "min": 259.71,
+      "max": 442.13,
+      "usd_median": 188428.27,
+      "days": [
+       442.13,
+       259.71
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 681.225,
+      "p25": 525.0375,
+      "p75": 837.4125,
+      "min": 368.85,
+      "max": 993.6,
+      "usd_median": 617161.82,
+      "days": [
+       993.6,
+       368.85
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 1844531.935,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 17.555,
+    "lots_median": 602.0,
+    "runs_median": 3178.5,
+    "bars_median": 525.5,
+    "fa_fail_median": 1.5,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.5,
+    "programs_median": 1.5,
+    "room_d_median": 66.97999999999999,
+    "value_month_usd": 16666.666666666668,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 22.52,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 375373.0
+   },
+   "conventional": {
+    "seeds": 2,
+    "gates": {
+     "G1": {
+      "n": 2,
+      "reached": 2,
+      "median": 643.96,
+      "p25": 639.18,
+      "p75": 648.74,
+      "min": 634.4,
+      "max": 653.52,
+      "usd_median": 38102.509999999995,
+      "days": [
+       653.52,
+       634.4
+      ]
+     },
+     "G2": {
+      "n": 2,
+      "reached": 2,
+      "median": 1071.35,
+      "p25": 967.355,
+      "p75": 1175.3449999999998,
+      "min": 863.36,
+      "max": 1279.34,
+      "usd_median": 76993.36,
+      "days": [
+       1279.34,
+       863.36
+      ]
+     },
+     "G3": {
+      "n": 2,
+      "reached": 2,
+      "median": 1246.1399999999999,
+      "p25": 1203.35,
+      "p75": 1288.93,
+      "min": 1160.56,
+      "max": 1331.72,
+      "usd_median": 102817.81,
+      "days": [
+       1331.72,
+       1160.56
+      ]
+     },
+     "G4": {
+      "n": 2,
+      "reached": 2,
+      "median": 1366.75,
+      "p25": 1330.565,
+      "p75": 1402.935,
+      "min": 1294.38,
+      "max": 1439.12,
+      "usd_median": 165454.215,
+      "days": [
+       1439.12,
+       1294.38
+      ]
+     }
+    },
+    "median_seed": 1,
+    "median_seed_gate": "G4",
+    "spend_total_median": 204354.82,
+    "spend_qual_median": 0.0,
+    "cpu_s_median": 0.06,
+    "lots_median": 32.5,
+    "runs_median": 156.0,
+    "bars_median": 41.0,
+    "fa_fail_median": 0.5,
+    "dv_fail_median": 0.0,
+    "qual_fail_median": 0.0,
+    "programs_median": 1.0,
+    "room_d_median": 0.0,
+    "value_month_usd": 16666.666666666668,
+    "value_source": "placeholder: a month of sales (volume x price / 12)",
+    "months_saved_G4": 0.0,
+    "months_saved_G4_is_lower_bound": false,
+    "value_saved_G4_usd": 0.0
+   }
+  }
+ },
+ "sources": {
+  "values": {
+   "source": "placeholder",
+   "commit": null
+  },
+  "gates": {
+   "source": "placeholder",
+   "commit": null
+  }
+ },
+ "commit": [
+  "201545c"
+ ],
+ "runs": 48
+}
