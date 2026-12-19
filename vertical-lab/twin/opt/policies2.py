@@ -542,7 +542,8 @@ class BOFN(Base2):
             sf = self.sim_of(v, L["design"])
             if sf is None:
                 continue
-            y = (m["yield"] or {}).get("cut_yield_frac")
+            # round 6b (twin/round6b.py, failures): runs the lab read as transient are FAILED, not data
+            y = ((m["yield_node"] if "yield_node" in m else m["yield"]) or {}).get("cut_yield_frac")
             if y is None:
                 continue
             add("atomize", self.atom_x(v, L["design"], v["design_inputs"][L["design"]]), [float(y)])

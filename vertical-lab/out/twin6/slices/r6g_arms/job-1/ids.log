@@ -1,0 +1,7 @@
+6 ids, 0 already done, 6 to run (0 carried on from a checkpoint)
+  g_arms r6g_conventional_external_expert_generous_s0: Al 0.747 Cu 0.641 (3432.6 s; 3436 s in)
+  g_arms r6g_conventional_external_expert_generous_s12: Al 0.802 Cu 0.661 (3450.3 s; 3454 s in)
+  g_arms r6g_conventional_external_expert_generous_s2: Al 0.781 Cu 0.623 (3315.5 s; 6756 s in)
+  g_arms r6g_vertical_parallel_expert_generous_s12: Al 0.814 Cu 0.715 (3333.5 s; 6793 s in)
+  g_arms r6g_conventional_external_pkgfn3_generous_s0: Al 0.838 Cu 0.685 (13582.4 s; 13586 s in)
+  g_arms r6g_conventional_external_pkgfn3_generous_s6: Al 0.834 Cu 0.681 (14253.1 s; 14256 s in)

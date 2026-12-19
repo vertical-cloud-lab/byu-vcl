@@ -1,0 +1,197 @@
+{
+ "what": "Checks the eight plans in out/twin6/slices/ the way the workflow will use them, without running anything.",
+ "twin_tree": "4080d34",
+ "ok": true,
+ "plans": {
+  "tier1b": {
+   "experiments": [
+    "arms"
+   ],
+   "n_runs": 96,
+   "cpu_hours": 1463.3,
+   "jobs": 8,
+   "twin_tree": "4080d34",
+   "commit": "8b998c7",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 9,
+    "7763": 19
+   },
+   "ok": true
+  },
+  "tier2": {
+   "experiments": [
+    "plans",
+    "hpc",
+    "nostock",
+    "nocons"
+   ],
+   "n_runs": 576,
+   "cpu_hours": 1197.4,
+   "jobs": 20,
+   "twin_tree": "4080d34",
+   "commit": "8b998c7",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 3,
+    "7763": 7
+   },
+   "ok": true
+  },
+  "tier3": {
+   "experiments": [
+    "noused",
+    "crucibles_late"
+   ],
+   "n_runs": 96,
+   "cpu_hours": 441.4,
+   "jobs": 16,
+   "twin_tree": "4080d34",
+   "commit": "8b998c7",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 2,
+    "7763": 4
+   },
+   "ok": true
+  },
+  "tier4": {
+   "experiments": [
+    "atom",
+    "dec_none",
+    "dec_slow"
+   ],
+   "n_runs": 288,
+   "cpu_hours": 925.7,
+   "jobs": 18,
+   "twin_tree": "4080d34",
+   "commit": "8b998c7",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 3,
+    "7763": 6
+   },
+   "ok": true
+  },
+  "tier5": {
+   "experiments": [
+    "hpc256"
+   ],
+   "n_runs": 96,
+   "cpu_hours": 340.3,
+   "jobs": 9,
+   "twin_tree": "4080d34",
+   "commit": "8b998c7",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 2,
+    "7763": 4
+   },
+   "ok": true
+  },
+  "decade": {
+   "experiments": [
+    "decade"
+   ],
+   "n_runs": 48,
+   "cpu_hours": 102.1,
+   "jobs": 12,
+   "twin_tree": "4080d34",
+   "commit": "8b998c7",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 1,
+    "7763": 2
+   },
+   "ok": true
+  },
+  "decade_pkgfn3": {
+   "experiments": [
+    "decade_pkgfn3"
+   ],
+   "n_runs": 12,
+   "cpu_hours": 1296.4,
+   "jobs": 3,
+   "twin_tree": "4080d34",
+   "commit": "8b998c7",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 5,
+    "7763": 10
+   },
+   "ok": true
+  },
+  "decade_bofn3": {
+   "experiments": [
+    "decade_bofn3"
+   ],
+   "n_runs": 12,
+   "cpu_hours": 1224.8,
+   "jobs": 3,
+   "twin_tree": "4080d34",
+   "commit": "8b998c7",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 5,
+    "7763": 10
+   },
+   "ok": true
+  }
+ }
+}

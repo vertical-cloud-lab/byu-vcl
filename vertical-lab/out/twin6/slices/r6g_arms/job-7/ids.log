@@ -1,0 +1,4 @@
+5 ids, 2 already done, 3 to run (2 carried on from a checkpoint)
+  g_arms r6g_conventional_external_pkgfn3_generous_s14: Al 0.823 Cu 0.661 (19735.4 s; 1020 s in)
+  g_arms r6g_conventional_external_bofn3_generous_s10: Al 0.918 Cu 0.582 (29393.7 s; 10674 s in)
+  g_arms r6g_conventional_external_bofn3_generous_s4: stopped at day 1760 and saved to out/twin6/checkpoints/r6g_conventional_external_bofn3_generous_s4.ckpt.xz (525.3 MB); the next job given this id carries it on

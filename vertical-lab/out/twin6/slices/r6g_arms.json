@@ -1,0 +1,762 @@
+{
+ "name": "r6g_arms",
+ "what": "round 6's compute plan 'r6g_arms': the runs of g_arms packed into 12 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 5.2`, a wave at a time, a run still going at 5.2 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
+ "made_by": "python -m twin.bench6 plan g_arms --name r6g_arms --jobs 12 --where light",
+ "where": "light",
+ "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7",
+ "commit": "01a5ba8190ad87d01a4093f2abf6b49cff3df2d1",
+ "twin_dirty": false,
+ "hours": 5.2,
+ "workers": 4,
+ "overhead_h": 0.25,
+ "concurrency": 20,
+ "speeds": {
+  "9V45": 1.0,
+  "7763": 2.1
+ },
+ "n_runs": 64,
+ "cpu_hours": 91.3,
+ "expected": {
+  "9V45": {
+   "waves": 1,
+   "wall_h": 2.33,
+   "runner_h": 28.0,
+   "per_wave": [
+    {
+     "jobs": 12,
+     "wall_h": 2.33,
+     "runner_h": 28.0
+    }
+   ],
+   "least_waves": 1
+  },
+  "7763": {
+   "waves": 1,
+   "wall_h": 4.62,
+   "runner_h": 55.4,
+   "per_wave": [
+    {
+     "jobs": 12,
+     "wall_h": 4.62,
+     "runner_h": 55.4
+    }
+   ],
+   "least_waves": 1
+  }
+ },
+ "alternatives": {
+  "5": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 5.17,
+    "runner_h": 25.8
+   },
+   "7763": {
+    "waves": 2,
+    "wall_h": 10.83,
+    "runner_h": 54.1
+   }
+  },
+  "6": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 4.37,
+    "runner_h": 26.2
+   },
+   "7763": {
+    "waves": 2,
+    "wall_h": 9.16,
+    "runner_h": 55.0
+   }
+  },
+  "7": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 4.37,
+    "runner_h": 29.2
+   },
+   "7763": {
+    "waves": 2,
+    "wall_h": 9.16,
+    "runner_h": 61.0
+   }
+  },
+  "8": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 3.11,
+    "runner_h": 24.9
+   },
+   "7763": {
+    "waves": 2,
+    "wall_h": 6.51,
+    "runner_h": 52.0
+   }
+  },
+  "9": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 3.11,
+    "runner_h": 27.9
+   },
+   "7763": {
+    "waves": 2,
+    "wall_h": 6.51,
+    "runner_h": 58.4
+   }
+  },
+  "10": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 3.09,
+    "runner_h": 29.9
+   },
+   "7763": {
+    "waves": 2,
+    "wall_h": 6.47,
+    "runner_h": 62.1
+   }
+  },
+  "11": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.6,
+    "runner_h": 27.8
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 5.18,
+    "runner_h": 55.3
+   }
+  },
+  "12": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.33,
+    "runner_h": 28.0
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 4.62,
+    "runner_h": 55.4
+   }
+  },
+  "13": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.33,
+    "runner_h": 30.3
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 4.62,
+    "runner_h": 60.0
+   }
+  },
+  "14": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.33,
+    "runner_h": 32.6
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 4.62,
+    "runner_h": 64.6
+   }
+  },
+  "15": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.33,
+    "runner_h": 34.9
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 4.62,
+    "runner_h": 69.2
+   }
+  },
+  "16": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.33,
+    "runner_h": 37.3
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 4.62,
+    "runner_h": 73.9
+   }
+  },
+  "17": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.33,
+    "runner_h": 39.6
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 4.62,
+    "runner_h": 78.4
+   }
+  },
+  "18": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.33,
+    "runner_h": 41.9
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 4.62,
+    "runner_h": 83.0
+   }
+  },
+  "19": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.33,
+    "runner_h": 44.2
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 4.62,
+    "runner_h": 87.6
+   }
+  },
+  "20": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.33,
+    "runner_h": 46.5
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 4.62,
+    "runner_h": 92.2
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job": 1,
+   "est_cpu_h": 7.29,
+   "n_runs": 6,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s0",
+    "r6g_conventional_external_pkgfn3_generous_s6",
+    "r6g_conventional_external_expert_generous_s0",
+    "r6g_conventional_external_expert_generous_s12",
+    "r6g_conventional_external_expert_generous_s2",
+    "r6g_vertical_parallel_expert_generous_s12"
+   ]
+  },
+  {
+   "job": 2,
+   "est_cpu_h": 7.29,
+   "n_runs": 6,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s1",
+    "r6g_conventional_external_pkgfn3_generous_s7",
+    "r6g_conventional_external_expert_generous_s1",
+    "r6g_conventional_external_expert_generous_s13",
+    "r6g_conventional_external_expert_generous_s3",
+    "r6g_vertical_parallel_expert_generous_s13"
+   ]
+  },
+  {
+   "job": 3,
+   "est_cpu_h": 7.29,
+   "n_runs": 6,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s10",
+    "r6g_conventional_external_pkgfn3_generous_s8",
+    "r6g_conventional_external_expert_generous_s10",
+    "r6g_conventional_external_expert_generous_s14",
+    "r6g_conventional_external_expert_generous_s4",
+    "r6g_vertical_parallel_expert_generous_s14"
+   ]
+  },
+  {
+   "job": 4,
+   "est_cpu_h": 7.29,
+   "n_runs": 6,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s11",
+    "r6g_conventional_external_pkgfn3_generous_s9",
+    "r6g_conventional_external_expert_generous_s11",
+    "r6g_conventional_external_expert_generous_s15",
+    "r6g_conventional_external_expert_generous_s5",
+    "r6g_vertical_parallel_expert_generous_s15"
+   ]
+  },
+  {
+   "job": 5,
+   "est_cpu_h": 7.77,
+   "n_runs": 5,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s12",
+    "r6g_conventional_external_bofn3_generous_s0",
+    "r6g_conventional_external_bofn3_generous_s2",
+    "r6g_conventional_external_expert_generous_s6",
+    "r6g_vertical_parallel_expert_generous_s6"
+   ]
+  },
+  {
+   "job": 6,
+   "est_cpu_h": 7.77,
+   "n_runs": 5,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s13",
+    "r6g_conventional_external_bofn3_generous_s1",
+    "r6g_conventional_external_bofn3_generous_s3",
+    "r6g_conventional_external_expert_generous_s7",
+    "r6g_vertical_parallel_expert_generous_s7"
+   ]
+  },
+  {
+   "job": 7,
+   "est_cpu_h": 7.77,
+   "n_runs": 5,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s14",
+    "r6g_conventional_external_bofn3_generous_s10",
+    "r6g_conventional_external_bofn3_generous_s4",
+    "r6g_conventional_external_expert_generous_s8",
+    "r6g_vertical_parallel_expert_generous_s8"
+   ]
+  },
+  {
+   "job": 8,
+   "est_cpu_h": 7.77,
+   "n_runs": 5,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s15",
+    "r6g_conventional_external_bofn3_generous_s11",
+    "r6g_conventional_external_bofn3_generous_s5",
+    "r6g_conventional_external_expert_generous_s9",
+    "r6g_vertical_parallel_expert_generous_s9"
+   ]
+  },
+  {
+   "job": 9,
+   "est_cpu_h": 7.76,
+   "n_runs": 5,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s2",
+    "r6g_conventional_external_bofn3_generous_s12",
+    "r6g_conventional_external_bofn3_generous_s6",
+    "r6g_vertical_parallel_expert_generous_s0",
+    "r6g_vertical_parallel_expert_generous_s2"
+   ]
+  },
+  {
+   "job": 10,
+   "est_cpu_h": 7.76,
+   "n_runs": 5,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s3",
+    "r6g_conventional_external_bofn3_generous_s13",
+    "r6g_conventional_external_bofn3_generous_s7",
+    "r6g_vertical_parallel_expert_generous_s1",
+    "r6g_vertical_parallel_expert_generous_s3"
+   ]
+  },
+  {
+   "job": 11,
+   "est_cpu_h": 7.76,
+   "n_runs": 5,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s4",
+    "r6g_conventional_external_bofn3_generous_s14",
+    "r6g_conventional_external_bofn3_generous_s8",
+    "r6g_vertical_parallel_expert_generous_s10",
+    "r6g_vertical_parallel_expert_generous_s4"
+   ]
+  },
+  {
+   "job": 12,
+   "est_cpu_h": 7.76,
+   "n_runs": 5,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6g_conventional_external_pkgfn3_generous_s5",
+    "r6g_conventional_external_bofn3_generous_s15",
+    "r6g_conventional_external_bofn3_generous_s9",
+    "r6g_vertical_parallel_expert_generous_s11",
+    "r6g_vertical_parallel_expert_generous_s5"
+   ]
+  }
+ ],
+ "runs": {
+  "r6g_conventional_external_pkgfn3_generous_s0": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s1": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s10": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s11": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s12": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s13": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s14": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s15": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s2": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s3": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s4": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s5": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s6": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s7": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s8": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_pkgfn3_generous_s9": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7486,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 4 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s0": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s1": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s10": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s11": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s12": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s13": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s14": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s15": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s2": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s3": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s4": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s5": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s6": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s7": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s8": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_bofn3_generous_s9": {
+   "experiment": "g_arms",
+   "est_cpu_s": 7422,
+   "how": "tier 1b's own rows (median and largest CPU seconds, five years, times 1826/1826) or its 3 two-year pilots with every round 6g switch on, times 1826/730 days, the larger, times 1.25 for the larger nodes round 6g's switches give the networks (seconds_high: the largest, times 1.5)"
+  },
+  "r6g_conventional_external_expert_generous_s0": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s1": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s10": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s11": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s12": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s13": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s14": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s15": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s2": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s3": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s4": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s5": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s6": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s7": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s8": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_conventional_external_expert_generous_s9": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2822,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s0": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s1": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s10": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s11": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s12": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s13": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s14": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s15": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s2": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s3": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s4": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s5": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s6": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s7": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s8": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  },
+  "r6g_vertical_parallel_expert_generous_s9": {
+   "experiment": "g_arms",
+   "est_cpu_s": 2809,
+   "how": "its two-year pilots on this runner (4 seeds; median and largest CPU seconds), times 1826/730 days"
+  }
+ },
+ "note": "Round 6g's 2 x 2 of lab by planner (notes 18), on Actions: the conventional planner (expert: twin/opt/expert6.py) in both labs and the conventional lab's BOFN and pKGFN with round 6g's switches, both campaigns, 16 seeds (64 runs), five years, read at two, three and five years; the heuristic and funnel arms are tier 1b's own rows (round 6g's switches leave them as they were); the automated lab's BOFN and pKGFN are r6g_arms_orc.json (uncapped, BYU's supercomputer) or r6g_arms_cap.json (capped, Actions); every Dec 4 switch and every round 6c switch on (used, hetero, stock, consum, cold, uncap, think), round 6g's keepsim and atomstd on (a candidate a network policy chose keeps its open-CALPHAD result; an aluminum network keeps the atomizer's standard settings unless its GP is confident of better ones, and counts powder as usable at what a print needs: twin/round6g.py), the supply limit off; ids r6g_.... Seconds: out/twin6/checks/r6g/cost6g.json (cost6g.py there): the conventional planner from its two-year pilots on this runner scaled by days; the conventional lab's BOFN and pKGFN from tier 1b's own rows or their two-year pilots with every round 6g switch on, the larger, times 1.25; the automated lab's uncapped networks from round 6f's cost model (checks/r6f/cost6f.json; atomstd's extra prints may make it low); their capped fallback from tier 1's own capped two-year runs plus tier 1's late rate a day. A run longer than a wave is carried on by checkpoint. Overhead 0.25 h a job (set-up, the GP check, uploads). 7763: 2.1 x slower for the same code (checks/batch.md). Everything is simulated."
+}
