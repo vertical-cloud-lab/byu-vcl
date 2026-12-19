@@ -130,6 +130,41 @@ Speed-up: the conventional lab's median days over the arm's, geometric mean over
 
 <!-- RESULTS-END -->
 
+## The P3 rerun without the engine tests
+
+DAL PR 629's consistency check (`market/synthesis/CONSISTENCY.md`, C10) found that thread 3 dropped P3's engine row
+after this benchmark had read the matrix. Thread 3's final matrix (`0270678`, PR 590; the file last changed at
+`155a475`) leaves P3-T09's engine-level tests to the engine program, as it already did for P1. Those are the 150-hour
+endurance test, the initial maintenance inspection and the teardown (14 CFR 33.87, 33.90 and 33.93), 120-365 days
+and $2M-$20M. P3-T10, the FAA's compliance findings, now follows the component and material rows. By the twin's forward
+pass over the rows, P3's qualification program goes from 395-1,140 days and $2.87M-$24.3M to 275-775 days and
+$870K-$4.29M at thread 3's low and high.
+
+Thread 1's final values (`1fa0c42`, PR 591) change one number the twin reads: P2's value of a month, from $162,506
+to $148,339, because P2's printed price is now SDL's 2025 "under $60K" (C4, C11). No campaign reads the values, so
+P2's days stay and only its dollar value moves. The rest is as at `394e5fa`: the checks, the round 6 engine, 1,826
+days, no stopping rule, heteroscedastic noise and common random numbers. Only P3's 96 campaigns were rerun. Thread 3's
+rows for the other five parts are the same at both commits as far as the twin reads them; P6-M01 is reworded, and
+the twin does not read the wording.
+
+**A control for the machine.** This rerun ran on an AMD EPYC 7763, which has no AVX-512. `394e5fa` ran on a Xeon
+6975P-C, which has it. The twin's pin asks for AVX-512 kernels (`twin/repro.py`), so here numpy, OpenBLAS and torch
+choose their own (OpenBLAS's Haswell kernels, numpy's AVX2: [`runs/env_p3_rerun.json`](runs/env_p3_rerun.json)). A
+sum can then differ in its last bit, and a near-tie in an optimizer's ranking can go the other way. So P3 was also
+run on the old matrix on the same kind of runner (the control, `runs/p3_control_a92010e.jsonl`). The control against
+the rerun is the engine row's effect alone; the control against `394e5fa` is the machine's. [`compare.md`](compare.md)
+has every campaign.
+
+**The G4 verdict is drawn again.** The engine row sat between a program's design values (G3) and its qualification
+(G4), so on one machine every P3 campaign repeats the control up to its first G3. A program whose G4 verdict is
+unchanged then reaches G4 and G5 exactly the row's duration sooner at the seed's pace. But the twin draws the
+qualification unit's part-to-part and test scatter from the measurement stream that discovery's coupons and bars also
+use (`truth.qualification`). A G4 that comes sooner therefore takes another draw, as a different qualification unit
+would, and the draws for later coupons shift by one. The rerun keeps that as it was at `394e5fa`, so some verdicts
+flip both ways.
+
+<!-- P3-RESULTS -->
+
 ## The rerun with thread 3's property checks
 
 DAL PR 629's consistency check (`market/synthesis/CONSISTENCY.md`, C5 and C6) found that for P1, P3, P5 and P6 the
@@ -137,7 +172,8 @@ twin checked properties that thread 3's matrix does not test, or at other temper
 and that it made 5 powder lots for P3 where thread 3 asks for 10. This rerun changes only those inputs. Everything
 else is as in the run at `4cd5c94`: thread 1 at `8d87766`, thread 3 at `a92010e`, the round 6 engine, the 1,826-day
 horizon, no stopping rule, heteroscedastic noise and common random numbers across arms. The run at `4cd5c94` is kept
-in [`before-4cd5c94/`](before-4cd5c94/), and [`compare.md`](compare.md) sets the two side by side.
+in [`before-4cd5c94/`](before-4cd5c94/), and [`before-394e5fa/compare.md`](before-394e5fa/compare.md) sets the two
+side by side. P3's numbers in that comparison are from before the P3 rerun above.
 
 | Part | Thread 3's rows | Checked before (`4cd5c94`) | Checked now |
 |---|---|---|---|
@@ -163,10 +199,10 @@ P3 is the one part that gets clearly harder. The direction follows from holding 
 material where it is weaker (870 C, and fatigue at temperature). The size rests on two stand-in factors, 0.9 for the
 870 C yield against 760 C's and 0.90 for fatigue at 650 C.
 
-**Reproducibility.** The twin pins its numerical set-up (`twin/repro.py`: one BLAS thread, AVX-512 kernels). On this
+**Reproducibility.** The twin pins its numerical set-up (`twin/repro.py`: one BLAS thread, AVX-512 kernels). On that
 rerun's runner (Xeon 6975P-C, AVX-512), the unchanged parts P2 and P4 reproduce `4cd5c94`'s campaigns bit for bit on
-every arm ([`compare.md`](compare.md) counts them), so the differences on P1, P3, P5 and P6 come from the input change
-and not from the machine. DAL PR 629's quick check ran on another machine, where 9 or 10 of 12 optimizer campaigns
+every arm ([`before-394e5fa/compare.md`](before-394e5fa/compare.md) counts them), so the differences on P1, P3, P5 and
+P6 come from the input change and not from the machine. DAL PR 629's quick check ran on another machine, where 9 or 10 of 12 optimizer campaigns
 matched `4cd5c94`'s log. Its conventional-lab rows were exact, and the conventional lab is exact here too.
 
 ## Files

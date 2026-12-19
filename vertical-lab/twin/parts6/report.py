@@ -84,7 +84,7 @@ def gates_by_part(rows):
     for r in rows:
         c = ((r.get("sources") or {}).get("gates") or {}).get("commit")
         out.setdefault(r["part"], set()).add(c)
-    return {k: sorted(v, key=str) for k, v in out.items()}
+    return {k: sorted(out[k], key=str) for k in sorted(out)}
 
 
 def summarize(rows, src=None):

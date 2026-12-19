@@ -257,6 +257,8 @@ def classify(o, n, rows_b, rows_a, horizon):
             out["cls"] = "first G4 passed in both"
         elif f_b == f_a == "fail":
             out["cls"] = "first G4 failed in both"
+        elif f_b == f_a:
+            out["cls"] = f"first G4 {f_b} in both"
         elif f_b == "past the horizon":
             out["cls"] = f"first G4 now inside the horizon ({f_a})"
         else:

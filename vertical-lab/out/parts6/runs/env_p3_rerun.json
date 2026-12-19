@@ -1,0 +1,42 @@
+{
+ "what": "the numerical set-up of the runner that ran P3's rerun (runs/p3_0270678.jsonl, merged into runs.jsonl) and its control (runs/p3_control_a92010e.jsonl), from `python -m twin.repro env`. The run reported at 394e5fa ran on a Xeon 6975P-C with AVX-512 under the twin's default pin (twin/repro.py).",
+ "recorded_utc": "2026-12-18T23:46Z",
+ "python": "3.14.4",
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "avx512": false,
+ "pin": "unpinned (no AVX-512)",
+ "hash_pinned": true,
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "torch": "2.15.0+cpu",
+ "botorch": "0.18.1",
+ "gpytorch": "1.15.2",
+ "linear_operator": "0.6.1",
+ "blas": [
+  {
+   "api": "openmp",
+   "version": null,
+   "arch": null,
+   "threads": 1
+  },
+  {
+   "api": "openblas",
+   "version": "0.3.34.237.2",
+   "arch": "Haswell",
+   "threads": 1
+  }
+ ],
+ "numpy_simd": {
+  "baseline": [
+   "X86_V2"
+  ],
+  "enabled": [
+   "X86_V3"
+  ],
+  "off": [
+   "X86_V4",
+   "AVX512_ICL",
+   "AVX512_SPR"
+  ]
+ }
+}
