@@ -2,8 +2,8 @@
 
 Every number here is simulated. 576 campaigns: 24 seeds per arm and part, a 1,826-day horizon (five years), no stopping rule. Days count from the day the money arrives; the vertical lab's facility is ready between day 60 and day 100 (drawn per seed). A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate; "not reached" means later than the horizon. Gates: D1 print window; D2 coupon screen; D3 first article (FT-1); G1 feedstock accepted; G2 process locked; G3 design values in hand; G4 part qualified; G5 approved for flight or service.
 
-Values: DAL market/part_volumes.csv at DAL commit 8d87766 (branch `claude/issue-570-20261217-2131`, issue 570).
-Gates: DAL qualification/test_matrix.csv at DAL commit a92010e (branch `claude/retry-issue-572-20261217-2207`, issue 572).
+Values: DAL market/part_volumes.csv at DAL commit 1fa0c42 (branch `claude/issue-570-20261217-2131`, issue 570).
+Gates: DAL qualification/test_matrix.csv (branch `claude/retry-issue-572-20261217-2207`, issue 572), at the DAL commit each part's campaigns ran on: 0270678 for P3-fuelnozzle; a92010e for P1-injector, P2-tank, P4-pylonbracket, P5-kickbracket, P6-horn (`runs/runs.jsonl` records it run by run; `sources/sources.json` says what differs).
 
 ## Benchmark: days to G4 (part qualified) by part and arm
 
@@ -11,7 +11,7 @@ Gates: DAL qualification/test_matrix.csv at DAL commit a92010e (branch `claude/r
 |---|---|---|---|---|
 | P1-injector | **797** (732-1,049; 23/24) | **832** (713-1,135; 21/24) | **870** (717-1,223; 21/24) | **1,502** (1,148-not reached; 14/24) |
 | P2-tank | **608** (517-738; 24/24) | **538** (496-588; 24/24) | **592** (512-639; 24/24) | **716** (623-960; 22/24) |
-| P3-fuelnozzle | **1,265** (964-not reached; 17/24) | **not reached** (1,000-not reached; 11/24) | **1,259** (1,074-not reached; 17/24) | **not reached** (not reached; 0/24) |
+| P3-fuelnozzle | **1,168** (744-1,427; 20/24) | **1,185** (833-not reached; 17/24) | **1,190** (963-not reached; 17/24) | **not reached** (not reached; 0/24) |
 | P4-pylonbracket | **520** (482-600; 24/24) | **497** (445-608; 24/24) | **560** (492-632; 24/24) | **582** (537-642; 22/24) |
 | P5-kickbracket | **430** (391-494; 24/24) | **429** (379-469; 24/24) | **455** (381-496; 24/24) | **539** (522-563; 22/24) |
 | P6-horn | **492** (418-590; 24/24) | **508** (423-587; 23/24) | **508** (423-641; 24/24) | **not reached** (not reached; 6/24) |
@@ -22,7 +22,7 @@ Gates: DAL qualification/test_matrix.csv at DAL commit a92010e (branch `claude/r
 |---|---|---|---|---|
 | P1-injector | **866** (774-1,089; 23/24) | **894** (751-1,171; 21/24) | **915** (757-1,272; 21/24) | **1,543** (1,190-not reached; 14/24) |
 | P2-tank | **667** (557-783; 24/24) | **577** (541-647; 24/24) | **642** (560-703; 24/24) | **792** (656-1,030; 22/24) |
-| P3-fuelnozzle | **1,365** (1,048-not reached; 17/24) | **not reached** (1,089-not reached; 11/24) | **1,327** (1,172-not reached; 17/24) | **not reached** (not reached; 0/24) |
+| P3-fuelnozzle | **1,251** (840-1,551; 20/24) | **1,287** (936-not reached; 17/24) | **1,279** (1,039-not reached; 17/24) | **not reached** (not reached; 0/24) |
 | P4-pylonbracket | **563** (519-652; 24/24) | **541** (485-653; 24/24) | **614** (526-673; 24/24) | **634** (572-715; 22/24) |
 | P5-kickbracket | **1,159** (989-1,607; 19/24) | **1,154** (927-1,569; 20/24) | **1,185** (966-1,646; 20/24) | **1,326** (1,058-not reached; 17/24) |
 | P6-horn | **510** (435-620; 24/24) | **522** (437-608; 23/24) | **527** (437-657; 24/24) | **not reached** (not reached; 6/24) |
@@ -34,7 +34,7 @@ Each cell is the median over the six parts of each part's median-seed days, with
 | Arm | D1 print window | D2 coupon screen | D3 first article (FT-1) | G1 feedstock accepted | G2 process locked | G3 design values in hand | G4 part qualified | G5 approved for flight or service |
 |---|---|---|---|---|---|---|---|---|
 | pKGFN (vertical lab) | 119 (6/6) | 264 (6/6) | 371 (6/6) | 389 (6/6) | 479 (6/6) | 520 (6/6) | 564 (6/6) | 766 (6/6) |
-| BOFN (vertical lab) | 137 (6/6) | 264 (6/6) | 354 (6/6) | 375 (6/6) | 442 (6/6) | 473 (6/6) | 523 (5/6) | 736 (5/6) |
+| BOFN (vertical lab) | 137 (6/6) | 264 (6/6) | 354 (6/6) | 375 (6/6) | 442 (6/6) | 473 (6/6) | 523 (6/6) | 736 (6/6) |
 | standard GP (vertical lab) | 143 (6/6) | 273 (6/6) | 369 (6/6) | 389 (6/6) | 495 (6/6) | 529 (6/6) | 576 (6/6) | 779 (6/6) |
 | conventional lab | 184 (6/6) | 395 (5/6) | 517 (5/6) | 666 (5/6) | 746 (5/6) | 864 (4/6) | 1,109 (4/6) | 1,435 (4/6) |
 
@@ -44,9 +44,9 @@ Speed-up: the conventional lab's median days over the arm's, geometric mean over
 
 | Arm | seeds reaching G4 | seeds reaching G5 | speed-up to G4 | speed-up to G5 | value of reaching G4 sooner | value of reaching G5 sooner | spend to G5 (median part) | qualification programs, all five years (median part) |
 |---|---|---|---|---|---|---|---|---|
-| pKGFN (vertical lab) | 136/144 | 131/144 | 1.33x (n=4) | 1.29x (n=4) | >= $27.5M | >= $26.6M | $1,046k | $542k |
-| BOFN (vertical lab) | 127/144 | 123/144 | 1.37x (n=4) | 1.34x (n=4) | >= $19.3M | >= $20.2M | $843k | $465k |
-| standard GP (vertical lab) | 134/144 | 130/144 | 1.27x (n=4) | 1.25x (n=4) | >= $25.6M | >= $25.7M | $1,008k | $483k |
+| pKGFN (vertical lab) | 139/144 | 134/144 | 1.33x (n=4) | 1.29x (n=4) | >= $28.8M | >= $28.2M | $1,046k | $542k |
+| BOFN (vertical lab) | 133/144 | 129/144 | 1.37x (n=4) | 1.34x (n=4) | >= $28.2M | >= $27.7M | $843k | $465k |
+| standard GP (vertical lab) | 134/144 | 130/144 | 1.27x (n=4) | 1.25x (n=4) | >= $26.5M | >= $26.3M | $1,008k | $483k |
 | conventional lab | 86/144 | 81/144 | - | - | - | - | $366k | $257k |
 
 ## P1-injector: NASA 1.2K LOX/GH2 shear-coax injector PC020 (Inconel 625)
@@ -64,7 +64,7 @@ Qualification program (thread 3): 29 rows, $354k-$1,848k; 5 powder lot(s) for G1
 
 ## P2-tank: SDL / Velo3D half-ESPA propellant tank (Ti-6Al-4V)
 
-Value: $163k a month earlier (thread 1: value of qualifying a month earlier (benefit a year / 12, middle case)); 85 a year at $40k each (liquid-propellant tanks a year for ESPA-class and smaller spacecraft (CubeSats to about 180 kg), any route). FT-1 piece: wall and vane coupon, T3 plate (PRINT_FIRST #6).
+Value: $148k a month earlier (thread 1: value of qualifying a month earlier (benefit a year / 12, middle case)); 85 a year at $60k each (liquid-propellant tanks a year for ESPA-class and smaller spacecraft (CubeSats to about 180 kg), any route). FT-1 piece: wall and vane coupon, T3 plate (PRINT_FIRST #6).
 
 Qualification program (thread 3): 28 rows, $258k-$1,193k; 3 powder lot(s) for G1; design values from 30 specimens.
 
@@ -79,13 +79,13 @@ Qualification program (thread 3): 28 rows, $258k-$1,193k; 3 powder lot(s) for G1
 
 Value: $428k a month earlier (thread 1: value of qualifying a month earlier (benefit a year / 12, middle case)); 42,000 a year at $2k each (LEAP fuel nozzle tips made a year (new engines plus spares and work in progress); all printed). FT-1 piece: Delavan exit end, 34 x 34 x 15 mm on D40 (or the LEAP tip at 0.395x).
 
-Qualification program (thread 3): 25 rows, $2,870k-$24,289k; 10 powder lot(s) for G1; design values from 300 specimens.
+Qualification program (thread 3): 24 rows, $870k-$4,289k; 10 powder lot(s) for G1; design values from 300 specimens.
 
 | Arm | D1 print window | D2 coupon screen | D3 first article (FT-1) | G1 feedstock accepted | G2 process locked | G3 design values in hand | G4 part qualified | G5 approved for flight or service | spend to G5 (median) | first articles / design values / qualifications failed (median) | months sooner than conventional, G5 | median seed |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| pKGFN (vertical lab) | **208** (87-229; 24/24) | **335** (302-368; 24/24) | **623** (436-913; 24/24) | **668** (490-941; 24/24) | **850** (672-1,065; 24/24) | **881** (700-1,101; 24/24) | **1,265** (964-not reached; 17/24) | **1,365** (1,048-not reached; 17/24) | $12,453k | 2 / 0 / 0 | >= 15.2 | 15 (G5) |
-| BOFN (vertical lab) | **197** (91-235; 24/24) | **380** (327-445; 24/24) | **711** (464-1,058; 24/24) | **756** (506-1,108; 24/24) | **918** (675-1,237; 23/24) | **953** (709-1,264; 21/24) | **not reached** (1,000-not reached; 11/24) | **not reached** (1,089-not reached; 11/24) | $10,038k | 2 / 0 / 0 | - | 0 (G3) |
-| standard GP (vertical lab) | **202** (106-229; 24/24) | **457** (380-546; 24/24) | **760** (641-1,129; 24/24) | **792** (669-1,161; 24/24) | **993** (808-1,321; 24/24) | **1,030** (832-1,353; 22/24) | **1,259** (1,074-not reached; 17/24) | **1,327** (1,172-not reached; 17/24) | $10,009k | 1 / 1 / 0 | >= 16.4 | 15 (G5) |
+| pKGFN (vertical lab) | **208** (87-229; 24/24) | **335** (302-368; 24/24) | **844** (463-994; 24/24) | **877** (494-1,032; 24/24) | **1,037** (637-1,193; 24/24) | **1,069** (659-1,236; 24/24) | **1,168** (744-1,427; 20/24) | **1,251** (840-1,551; 20/24) | $3,841k | 2 / 0 / 0 | >= 18.9 | 23 (G5) |
+| BOFN (vertical lab) | **197** (91-235; 24/24) | **380** (327-479; 24/24) | **711** (464-1,116; 24/24) | **756** (506-1,166; 24/24) | **918** (675-1,310; 24/24) | **953** (709-1,377; 21/24) | **1,185** (833-not reached; 17/24) | **1,287** (936-not reached; 17/24) | $3,791k | 2 / 0 / 0 | >= 17.7 | 3 (G5) |
+| standard GP (vertical lab) | **202** (106-229; 24/24) | **457** (380-546; 24/24) | **837** (689-1,095; 24/24) | **880** (719-1,134; 24/24) | **1,011** (855-1,271; 24/24) | **1,038** (880-1,299; 22/24) | **1,190** (963-not reached; 17/24) | **1,279** (1,039-not reached; 17/24) | $3,490k | 1 / 1 / 0 | >= 18.0 | 10 (G5) |
 | conventional lab | **204** (192-213; 24/24) | **not reached** (1,378-not reached; 10/24) | **not reached** (not reached; 4/24) | **not reached** (not reached; 2/24) | **not reached** (not reached; 1/24) | **not reached** (not reached; 0/24) | **not reached** (not reached; 0/24) | **not reached** (not reached; 0/24) | - | 0 / 0 / 0 | - | 13 (D1) |
 
 ## P4-pylonbracket: Arconic A350 XWB pylon bracket (Ti-6Al-4V)
