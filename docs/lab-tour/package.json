@@ -1,0 +1,14 @@
+{
+  "name": "byu-vcl-lab-tour",
+  "private": true,
+  "version": "1.0.0",
+  "description": "True-scale three.js scene of CB154 and the script that renders the overview, floor plan and fly-through",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.49.1",
+    "three": "0.170.0"
+  }
+}

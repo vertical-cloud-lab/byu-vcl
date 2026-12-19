@@ -1,0 +1,2656 @@
+{
+ "circuits": {
+  "feeder480": {
+   "name": "480 V feeder (1LH-2,4,6)",
+   "color": "#dc2626"
+  },
+  "atomizer400": {
+   "name": "400Y/231 V atomizer supply",
+   "color": "#ea580c"
+  },
+  "r120": {
+   "name": "120 V receptacles",
+   "color": "#2563eb"
+  },
+  "counter": {
+   "name": "120 V counter (GFCI)",
+   "color": "#0891b2"
+  },
+  "tl208": {
+   "name": "208 V 3\u00d8 twist-lock",
+   "color": "#7c3aed"
+  },
+  "lighting": {
+   "name": "Lighting",
+   "color": "#ca8a04"
+  },
+  "other": {
+   "name": "Not traced",
+   "color": "#6b7280"
+  }
+ },
+ "items": [
+  {
+   "id": "disc-1lh",
+   "name": "Disconnect, feeder from panel 1LH (Square D VHU362, non-fusible)",
+   "kind": "disconnect",
+   "circuit": "feeder480",
+   "pos": [
+    5.2,
+    0.2,
+    1.6
+   ],
+   "n": "+x",
+   "size": [
+    0.24,
+    0.46,
+    0.15
+   ],
+   "label": "VHU362: \"1LH-2,4,6\"",
+   "est": true,
+   "callout": true,
+   "side": "R",
+   "planSide": null
+  },
+  {
+   "id": "disc-load",
+   "name": "Disconnect, transformer to atomizer (Square D VH362, fused 40 A)",
+   "kind": "disconnect",
+   "circuit": "atomizer400",
+   "pos": [
+    5.2,
+    0.47,
+    1.6
+   ],
+   "n": "+x",
+   "size": [
+    0.24,
+    0.46,
+    0.15
+   ],
+   "label": "VH362, fused 3 \u00d7 40 A",
+   "est": true,
+   "callout": true,
+   "side": "R",
+   "planSide": null
+  },
+  {
+   "id": "lbl-1lh",
+   "name": "Handwritten circuit label \"1LH-2,4,6 Feeds X-former\"",
+   "kind": "label",
+   "circuit": "feeder480",
+   "pos": [
+    5.2,
+    0.2,
+    1.86
+   ],
+   "n": "+x",
+   "size": [
+    0.22,
+    0.03,
+    0.01
+   ],
+   "label": "Handwritten circuit label \"1LH-2,4,6 Feeds X-former\"",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "lbl-xfmr-eq",
+   "name": "Handwritten label \"from x former to equipment\"",
+   "kind": "label",
+   "circuit": "atomizer400",
+   "pos": [
+    5.2,
+    0.47,
+    1.86
+   ],
+   "n": "+x",
+   "size": [
+    0.22,
+    0.03,
+    0.01
+   ],
+   "label": "Handwritten label \"from x former to equipment\"",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "xfmr",
+   "name": "Transformer, Federal Pacific T48LH40-45: 45 kVA, 480 V delta to 400Y/231 V",
+   "kind": "transformer",
+   "circuit": "feeder480",
+   "pos": [
+    0.0,
+    3.64,
+    0.43
+   ],
+   "n": "+x",
+   "size": [
+    0.6,
+    0.86,
+    0.5
+   ],
+   "label": "Transformer, 45 kVA",
+   "est": true,
+   "callout": true,
+   "side": "L",
+   "planSide": null
+  },
+  {
+   "id": "lbl-nameplate",
+   "name": "Transformer nameplate, reverse-feed and DANGER labels",
+   "kind": "label",
+   "circuit": "feeder480",
+   "pos": [
+    0.5,
+    3.64,
+    0.78
+   ],
+   "n": "+x",
+   "size": [
+    0.22,
+    0.3,
+    0.005
+   ],
+   "label": "Transformer nameplate, reverse-feed and DANGER labels",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "iec-wall",
+   "name": "IEC 60309 receptacle (red, 380-415 V class): the atomizer's supply",
+   "kind": "receptacle",
+   "circuit": "atomizer400",
+   "pos": [
+    4.0,
+    0.0,
+    0.42
+   ],
+   "n": "+y",
+   "size": [
+    0.16,
+    0.22,
+    0.16
+   ],
+   "label": "Atomizer IEC 60309 (red)",
+   "est": true,
+   "callout": true,
+   "side": "L",
+   "planSide": null
+  },
+  {
+   "id": "atom-out-upper",
+   "name": "Atomizer base outlet, upper: Bals 16 A 3P+PE 380-415 V (vacuum pump)",
+   "kind": "receptacle",
+   "circuit": "atomizer400",
+   "pos": [
+    3.75,
+    0.45,
+    0.5
+   ],
+   "n": "-x",
+   "size": [
+    0.1,
+    0.12,
+    0.08
+   ],
+   "label": "Atomizer base outlet, upper: Bals 16 A 3P+PE 380-415 V (vacuum pump)",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "atom-out-lower",
+   "name": "Atomizer base outlet, lower: 32 A, with the heat exchanger's Schneider PKF32F735 plug",
+   "kind": "receptacle",
+   "circuit": "atomizer400",
+   "pos": [
+    3.75,
+    0.45,
+    0.3
+   ],
+   "n": "-x",
+   "size": [
+    0.1,
+    0.12,
+    0.1
+   ],
+   "label": "Heat exch. \u2192 atomizer",
+   "est": true,
+   "callout": true,
+   "side": "L",
+   "planSide": null
+  },
+  {
+   "id": "harting",
+   "name": "Multi-pin industrial connector hood on the atomizer frame",
+   "kind": "other",
+   "circuit": "atomizer400",
+   "pos": [
+    3.7,
+    0.4,
+    0.62
+   ],
+   "n": "-x",
+   "size": [
+    0.08,
+    0.1,
+    0.06
+   ],
+   "label": "Multi-pin industrial connector hood on the atomizer frame",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "lbl-imax",
+   "name": "Label \"... I max 13A\" on the atomizer frame",
+   "kind": "label",
+   "circuit": "atomizer400",
+   "pos": [
+    3.75,
+    0.45,
+    0.58
+   ],
+   "n": "-x",
+   "size": [
+    0.08,
+    0.04,
+    0.005
+   ],
+   "label": "Label \"... I max 13A\" on the atomizer frame",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "atom-switch",
+   "name": "Atomizer main switch (red rotary on a yellow plate, blue cabinet)",
+   "kind": "switch",
+   "circuit": "atomizer400",
+   "pos": [
+    3.65,
+    0.62,
+    1.15
+   ],
+   "n": "+y",
+   "size": [
+    0.08,
+    0.08,
+    0.05
+   ],
+   "label": "Atomizer main switch (red rotary on a yellow plate, blue cabinet)",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "hx-switch",
+   "name": "Heat exchanger main switch (red rotary on a yellow plate)",
+   "kind": "switch",
+   "circuit": "atomizer400",
+   "pos": [
+    1.74,
+    0.45,
+    0.65
+   ],
+   "n": "+x",
+   "size": [
+    0.08,
+    0.08,
+    0.05
+   ],
+   "label": "Heat exchanger main switch (red rotary on a yellow plate)",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "lbl-hx",
+   "name": "Heat exchanger nameplate (black metal, on its side)",
+   "kind": "label",
+   "circuit": "atomizer400",
+   "pos": [
+    1.2,
+    0.35,
+    0.5
+   ],
+   "n": "+x",
+   "size": [
+    0.1,
+    0.07,
+    0.005
+   ],
+   "label": "Heat exchanger nameplate (black metal, on its side)",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "jbC3",
+   "name": "Junction box C3, blank cover, beside the heat exchanger: not in use",
+   "kind": "junction_box",
+   "circuit": "other",
+   "pos": [
+    1.05,
+    0.0,
+    0.32
+   ],
+   "n": "+y",
+   "size": [
+    0.11,
+    0.11,
+    0.05
+   ],
+   "label": "Blank box: no Type F",
+   "est": true,
+   "callout": true,
+   "side": "L",
+   "planSide": null
+  },
+  {
+   "id": "rA1",
+   "name": "Receptacle A1 (in-use cover), inner page-bottom face by the strip door",
+   "kind": "receptacle",
+   "circuit": "r120",
+   "pos": [
+    3.4,
+    3.12,
+    0.38
+   ],
+   "n": "-y",
+   "size": [
+    0.12,
+    0.16,
+    0.07
+   ],
+   "label": "5-20R chain A1-B4",
+   "est": true,
+   "callout": true,
+   "side": "L",
+   "planSide": null
+  },
+  {
+   "id": "rA2",
+   "name": "Receptacle A2, NEMA 5-20R, inner page-bottom face under the desk",
+   "kind": "receptacle",
+   "circuit": "r120",
+   "pos": [
+    2.75,
+    3.12,
+    0.45
+   ],
+   "n": "-y",
+   "size": [
+    0.12,
+    0.16,
+    0.07
+   ],
+   "label": "Receptacle A2, NEMA 5-20R, inner page-bottom face under the desk",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "rA3",
+   "name": "Receptacle A3, NEMA 5-20R, inner page-bottom face under the prep table",
+   "kind": "receptacle",
+   "circuit": "r120",
+   "pos": [
+    1.95,
+    3.12,
+    0.45
+   ],
+   "n": "-y",
+   "size": [
+    0.12,
+    0.16,
+    0.07
+   ],
+   "label": "Receptacle A3, NEMA 5-20R, inner page-bottom face under the prep table",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "rB4",
+   "name": "Receptacle B4, NEMA 5-20R, page-left wall inside",
+   "kind": "receptacle",
+   "circuit": "r120",
+   "pos": [
+    0.02,
+    1.88,
+    0.32
+   ],
+   "n": "+x",
+   "size": [
+    0.12,
+    0.16,
+    0.07
+   ],
+   "label": "Receptacle B4, NEMA 5-20R, page-left wall inside",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "rB3",
+   "name": "Receptacle B3, old ivory NEMA 5-15R, flush in the page-left wall",
+   "kind": "receptacle",
+   "circuit": "other",
+   "pos": [
+    0.0,
+    2.2,
+    0.42
+   ],
+   "n": "+x",
+   "size": [
+    0.08,
+    0.13,
+    0.02
+   ],
+   "label": "Receptacle B3, old ivory NEMA 5-15R, flush in the page-left wall",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "rC1",
+   "name": "Receptacle C1, flush in the page-top wall (in-use cover)",
+   "kind": "receptacle",
+   "circuit": "other",
+   "pos": [
+    0.5,
+    0.0,
+    0.45
+   ],
+   "n": "+y",
+   "size": [
+    0.08,
+    0.13,
+    0.03
+   ],
+   "label": "Receptacle C1, flush in the page-top wall (in-use cover)",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "rC2",
+   "name": "Receptacle C2, NEMA 5-20R (Intermatic in-use cover), page-top wall",
+   "kind": "receptacle",
+   "circuit": "r120",
+   "pos": [
+    0.75,
+    0.02,
+    0.32
+   ],
+   "n": "+y",
+   "size": [
+    0.12,
+    0.16,
+    0.07
+   ],
+   "label": "Receptacle C2, NEMA 5-20R (Intermatic in-use cover), page-top wall",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "rC4",
+   "name": "Receptacle C4, NEMA 5-15R, flush in the page-top wall by the heat exchanger",
+   "kind": "receptacle",
+   "circuit": "other",
+   "pos": [
+    1.81,
+    0.0,
+    0.48
+   ],
+   "n": "+y",
+   "size": [
+    0.08,
+    0.13,
+    0.03
+   ],
+   "label": "Receptacle C4, NEMA 5-15R, flush in the page-top wall by the heat exchanger",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "rG",
+   "name": "Receptacle G (in-use cover), inner page-right face by the page-top wall",
+   "kind": "receptacle",
+   "circuit": "r120",
+   "pos": [
+    5.18,
+    0.3,
+    1.1
+   ],
+   "n": "-x",
+   "size": [
+    0.12,
+    0.16,
+    0.07
+   ],
+   "label": "Receptacle G (in-use cover), inner page-right face by the page-top wall",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "lsw1",
+   "name": "Light switch 1 (in-use cover), inner page-right face",
+   "kind": "light_switch",
+   "circuit": "lighting",
+   "pos": [
+    5.18,
+    0.45,
+    1.2
+   ],
+   "n": "-x",
+   "size": [
+    0.11,
+    0.15,
+    0.06
+   ],
+   "label": "Light switch 1 (in-use cover), inner page-right face",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "lsw2",
+   "name": "Light switch 2 (in-use cover), inner page-right face",
+   "kind": "light_switch",
+   "circuit": "lighting",
+   "pos": [
+    5.18,
+    0.52,
+    1.2
+   ],
+   "n": "-x",
+   "size": [
+    0.11,
+    0.15,
+    0.06
+   ],
+   "label": "Light switch 2 (in-use cover), inner page-right face",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "strip-in",
+   "name": "Surge strip, about 12 outlets + USB, inner page-bottom face",
+   "kind": "power_strip",
+   "circuit": "r120",
+   "pos": [
+    3.5,
+    3.12,
+    1.32
+   ],
+   "n": "-y",
+   "size": [
+    0.07,
+    0.45,
+    0.05
+   ],
+   "label": "Surge strip, about 12 outlets + USB, inner page-bottom face",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "strip-white",
+   "name": "White power strip with lit rocker, on the prep table",
+   "kind": "power_strip",
+   "circuit": "other",
+   "pos": [
+    2.3,
+    2.95,
+    0.9
+   ],
+   "n": "up",
+   "size": [
+    0.06,
+    0.3,
+    0.04
+   ],
+   "label": "White power strip with lit rocker, on the prep table",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "lbl-green",
+   "name": "Small green tape label above the inner surge strip",
+   "kind": "label",
+   "circuit": "other",
+   "pos": [
+    3.5,
+    3.12,
+    1.75
+   ],
+   "n": "-y",
+   "size": [
+    0.05,
+    0.02,
+    0.005
+   ],
+   "label": "Small green tape label above the inner surge strip",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "r-top",
+   "name": "Receptacle, NEMA 5-20R, top of the enclosure's page-bottom face (dehumidifier)",
+   "kind": "receptacle",
+   "circuit": "r120",
+   "pos": [
+    2.93,
+    3.14,
+    3.08
+   ],
+   "n": "+y",
+   "size": [
+    0.12,
+    0.12,
+    0.06
+   ],
+   "label": "5-20R: dehumidifier",
+   "est": true,
+   "callout": true,
+   "side": "L",
+   "planSide": null
+  },
+  {
+   "id": "sw-out",
+   "name": "Switch box (single toggle), outer page-bottom face by the H2D printer",
+   "kind": "switch",
+   "circuit": "r120",
+   "pos": [
+    2.93,
+    3.14,
+    1.3
+   ],
+   "n": "+y",
+   "size": [
+    0.11,
+    0.11,
+    0.05
+   ],
+   "label": "Switch box (single toggle), outer page-bottom face by the H2D printer",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "strip-out",
+   "name": "Surge strip, 12 outlets + USB-A/C, outer page-bottom face by the H2D",
+   "kind": "power_strip",
+   "circuit": "r120",
+   "pos": [
+    3.08,
+    3.14,
+    1.35
+   ],
+   "n": "+y",
+   "size": [
+    0.07,
+    0.45,
+    0.05
+   ],
+   "label": "Surge strip, 12 outlets + USB-A/C, outer page-bottom face by the H2D",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "r-high",
+   "name": "Receptacle, NEMA 5-20R, high on the page-top wall above the enclosure roof",
+   "kind": "receptacle",
+   "circuit": "other",
+   "pos": [
+    3.5,
+    0.0,
+    3.85
+   ],
+   "n": "+y",
+   "size": [
+    0.12,
+    0.12,
+    0.06
+   ],
+   "label": "Receptacle, NEMA 5-20R, high on the page-top wall above the enclosure roof",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "jb-roof-1",
+   "name": "Junction box on the roof behind r-top",
+   "kind": "junction_box",
+   "circuit": "r120",
+   "pos": [
+    3.2,
+    2.85,
+    3.22
+   ],
+   "n": "up",
+   "size": [
+    0.11,
+    0.11,
+    0.05
+   ],
+   "label": "Junction box on the roof behind r-top",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "jb-roof-2",
+   "name": "Junction box on the roof edge under the insulated pipe",
+   "kind": "junction_box",
+   "circuit": "other",
+   "pos": [
+    2.3,
+    3.05,
+    3.22
+   ],
+   "n": "up",
+   "size": [
+    0.11,
+    0.11,
+    0.05
+   ],
+   "label": "Junction box on the roof edge under the insulated pipe",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "jb-roof-3",
+   "name": "Junction box on the roof near the page-right edge",
+   "kind": "junction_box",
+   "circuit": "other",
+   "pos": [
+    4.9,
+    2.6,
+    3.24
+   ],
+   "n": "up",
+   "size": [
+    0.11,
+    0.08,
+    0.05
+   ],
+   "label": "Junction box on the roof near the page-right edge",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "jb-roof-4",
+   "name": "Box at the roof edge where flex whips meet",
+   "kind": "junction_box",
+   "circuit": "other",
+   "pos": [
+    5.1,
+    0.8,
+    3.24
+   ],
+   "n": "up",
+   "size": [
+    0.11,
+    0.11,
+    0.05
+   ],
+   "label": "Box at the roof edge where flex whips meet",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "jb-ceiling",
+   "name": "Octagon box on the building ceiling, MC cable down to the roof",
+   "kind": "junction_box",
+   "circuit": "other",
+   "pos": [
+    4.5,
+    1.2,
+    4.15
+   ],
+   "n": "down",
+   "size": [
+    0.1,
+    0.1,
+    0.05
+   ],
+   "label": "Octagon box on the building ceiling, MC cable down to the roof",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "jb-old",
+   "name": "Old painted junction box at the ceiling (light drops)",
+   "kind": "junction_box",
+   "circuit": "lighting",
+   "pos": [
+    0.9,
+    4.0,
+    4.1
+   ],
+   "n": "down",
+   "size": [
+    0.1,
+    0.1,
+    0.05
+   ],
+   "label": "Old painted junction box at the ceiling (light drops)",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "mc-end",
+   "name": "Loose MC cable end with a wire nut, no box, on the roof",
+   "kind": "other",
+   "circuit": "other",
+   "pos": [
+    4.3,
+    0.7,
+    3.22
+   ],
+   "n": "up",
+   "size": [
+    0.05,
+    0.05,
+    0.03
+   ],
+   "label": "MC cable end, no box",
+   "est": true,
+   "callout": true,
+   "side": "R",
+   "planSide": null
+  },
+  {
+   "id": "lbl-blkwht",
+   "name": "Yellow tag \"BLK/WHT\" on an MC cable on the roof",
+   "kind": "label",
+   "circuit": "other",
+   "pos": [
+    3.9,
+    2.9,
+    3.22
+   ],
+   "n": "up",
+   "size": [
+    0.05,
+    0.02,
+    0.005
+   ],
+   "label": "Yellow tag \"BLK/WHT\" on an MC cable on the roof",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "estop-yellow",
+   "name": "Yellow push-button station (green and red), on a table leg",
+   "kind": "switch",
+   "circuit": "other",
+   "pos": [
+    1.2,
+    4.4,
+    0.7
+   ],
+   "n": "+y",
+   "size": [
+    0.08,
+    0.14,
+    0.06
+   ],
+   "label": "Yellow push-button station (green and red), on a table leg",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "box-gray",
+   "name": "Gray latched plastic enclosure inside the page-right strip door",
+   "kind": "other",
+   "circuit": "other",
+   "pos": [
+    5.1,
+    0.85,
+    1.3
+   ],
+   "n": "-x",
+   "size": [
+    0.25,
+    0.3,
+    0.15
+   ],
+   "label": "Gray latched plastic enclosure inside the page-right strip door",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "box-dark",
+   "name": "Small dark box on the page-top wall with a cord dropping to it",
+   "kind": "other",
+   "circuit": "other",
+   "pos": [
+    1.0,
+    0.0,
+    0.9
+   ],
+   "n": "+y",
+   "size": [
+    0.08,
+    0.1,
+    0.04
+   ],
+   "label": "Small dark box on the page-top wall with a cord dropping to it",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "gfci",
+   "name": "GFCI receptacle, Leviton 20 A (5-20R), sink counter",
+   "kind": "gfci",
+   "circuit": "counter",
+   "pos": [
+    7.86,
+    0.45,
+    1.05
+   ],
+   "n": "-x",
+   "size": [
+    0.12,
+    0.16,
+    0.06
+   ],
+   "label": "Counter GFCI 5-20R",
+   "est": true,
+   "callout": true,
+   "side": "R",
+   "planSide": null
+  },
+  {
+   "id": "r-counter2",
+   "name": "Receptacle, NEMA 5-20R (not GFCI), sink counter",
+   "kind": "receptacle",
+   "circuit": "counter",
+   "pos": [
+    7.86,
+    1.42,
+    1.05
+   ],
+   "n": "-x",
+   "size": [
+    0.12,
+    0.16,
+    0.06
+   ],
+   "label": "Receptacle, NEMA 5-20R (not GFCI), sink counter",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "plate-blank",
+   "name": "Two-gang stainless blank plate on the backsplash",
+   "kind": "junction_box",
+   "circuit": "counter",
+   "pos": [
+    7.86,
+    0.95,
+    1.03
+   ],
+   "n": "-x",
+   "size": [
+    0.12,
+    0.12,
+    0.01
+   ],
+   "label": "Two-gang stainless blank plate on the backsplash",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  },
+  {
+   "id": "twistlock",
+   "name": "Twist-lock receptacle, Hubbell 30 A, plate \"120/208V 3\u00d8 5W\"",
+   "kind": "receptacle",
+   "circuit": "tl208",
+   "pos": [
+    7.86,
+    1.95,
+    1.1
+   ],
+   "n": "-x",
+   "size": [
+    0.075,
+    0.12,
+    0.012
+   ],
+   "label": "208 V 3\u00d8 30 A twist-lock",
+   "est": true,
+   "callout": true,
+   "side": "R",
+   "planSide": null
+  },
+  {
+   "id": "fuses-counter",
+   "name": "Three loose cartridge fuses (green labels) on the sink counter",
+   "kind": "other",
+   "circuit": "other",
+   "pos": [
+    7.55,
+    1.75,
+    0.93
+   ],
+   "n": "up",
+   "size": [
+    0.1,
+    0.03,
+    0.06
+   ],
+   "label": "Three loose cartridge fuses (green labels) on the sink counter",
+   "est": true,
+   "callout": false,
+   "side": null,
+   "planSide": null
+  }
+ ],
+ "runs": [
+  {
+   "id": "run-1lh",
+   "name": "EMT, panel 1LH feeder: page-top wall at the ceiling down to disc-1lh",
+   "kind": "emt",
+   "circuit": "feeder480",
+   "pts": [
+    [
+     5.27,
+     0.02,
+     4.05
+    ],
+    [
+     5.27,
+     0.26,
+     4.0
+    ],
+    [
+     5.27,
+     0.26,
+     1.84
+    ]
+   ],
+   "dia": 0.032,
+   "est": true
+  },
+  {
+   "id": "run-xfmr-primary",
+   "name": "EMT, disc-1lh to the transformer primary: up, over the enclosure, down the page-left wall",
+   "kind": "emt",
+   "circuit": "feeder480",
+   "pts": [
+    [
+     5.27,
+     0.14,
+     1.84
+    ],
+    [
+     5.27,
+     0.14,
+     3.45
+    ],
+    [
+     5.1,
+     0.06,
+     3.5500000000000003
+    ],
+    [
+     0.1,
+     0.06,
+     3.5500000000000003
+    ],
+    [
+     0.06,
+     0.1,
+     3.5500000000000003
+    ],
+    [
+     0.06,
+     3.2,
+     3.5500000000000003
+    ],
+    [
+     0.05,
+     3.3,
+     3.0
+    ],
+    [
+     0.05,
+     3.3,
+     0.95
+    ],
+    [
+     0.03,
+     3.4,
+     0.55
+    ]
+   ],
+   "dia": 0.032,
+   "est": true
+  },
+  {
+   "id": "run-xfmr-secondary",
+   "name": "EMT, transformer secondary to disc-load: the same route back",
+   "kind": "emt",
+   "circuit": "atomizer400",
+   "pts": [
+    [
+     5.27,
+     0.53,
+     1.84
+    ],
+    [
+     5.27,
+     0.53,
+     3.45
+    ],
+    [
+     5.1,
+     0.16,
+     3.45
+    ],
+    [
+     0.16,
+     0.16,
+     3.45
+    ],
+    [
+     0.16,
+     3.2,
+     3.45
+    ],
+    [
+     0.05,
+     3.22,
+     3.0
+    ],
+    [
+     0.05,
+     3.22,
+     0.95
+    ],
+    [
+     0.03,
+     3.36,
+     0.5
+    ]
+   ],
+   "dia": 0.032,
+   "est": true
+  },
+  {
+   "id": "run-atomizer",
+   "name": "EMT, disc-load to the atomizer's IEC 60309 receptacle: over the roof, down the page-top wall inside",
+   "kind": "emt",
+   "circuit": "atomizer400",
+   "pts": [
+    [
+     5.27,
+     0.41,
+     1.84
+    ],
+    [
+     5.27,
+     0.41,
+     3.35
+    ],
+    [
+     5.05,
+     0.1,
+     3.35
+    ],
+    [
+     4.0,
+     0.1,
+     3.35
+    ],
+    [
+     4.0,
+     0.04,
+     3.2
+    ],
+    [
+     4.0,
+     0.04,
+     0.55
+    ]
+   ],
+   "dia": 0.032,
+   "est": true
+  },
+  {
+   "id": "cord-atomizer",
+   "name": "Atomizer supply cord, from the red IEC plug to the atomizer",
+   "kind": "cord",
+   "circuit": "atomizer400",
+   "pts": [
+    [
+     4.0,
+     0.08,
+     0.3
+    ],
+    [
+     3.9,
+     0.25,
+     0.05
+    ],
+    [
+     3.6,
+     0.45,
+     0.05
+    ],
+    [
+     3.5,
+     0.5,
+     0.3
+    ]
+   ],
+   "dia": 0.022,
+   "est": true
+  },
+  {
+   "id": "cord-hx",
+   "name": "Heat exchanger power cord, to the atomizer's lower outlet",
+   "kind": "cord",
+   "circuit": "atomizer400",
+   "pts": [
+    [
+     1.75,
+     0.55,
+     0.06
+    ],
+    [
+     2.4,
+     0.6,
+     0.03
+    ],
+    [
+     3.3,
+     0.5,
+     0.03
+    ],
+    [
+     3.72,
+     0.45,
+     0.25
+    ]
+   ],
+   "dia": 0.016,
+   "est": true
+  },
+  {
+   "id": "cord-vacpump",
+   "name": "Vacuum pump cord, from the Bals 16 A outlet to the pump",
+   "kind": "cord",
+   "circuit": "atomizer400",
+   "pts": [
+    [
+     3.72,
+     0.42,
+     0.5
+    ],
+    [
+     3.9,
+     0.35,
+     0.2
+    ],
+    [
+     4.05,
+     0.3,
+     0.05
+    ]
+   ],
+   "dia": 0.015,
+   "est": true
+  },
+  {
+   "id": "run-v1",
+   "name": "EMT drop V1: enclosure ceiling to A1",
+   "kind": "emt",
+   "circuit": "r120",
+   "pts": [
+    [
+     3.42,
+     3.1,
+     3.15
+    ],
+    [
+     3.42,
+     3.1,
+     0.46
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-a1-a2",
+   "name": "Floor EMT, A1 to A2",
+   "kind": "emt",
+   "circuit": "r120",
+   "pts": [
+    [
+     3.4,
+     3.1,
+     0.3
+    ],
+    [
+     3.4,
+     3.1,
+     0.08
+    ],
+    [
+     2.75,
+     3.1,
+     0.08
+    ],
+    [
+     2.75,
+     3.1,
+     0.38
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-a2-a3",
+   "name": "EMT, A2 to A3 under the desk and prep table",
+   "kind": "emt",
+   "circuit": "r120",
+   "pts": [
+    [
+     2.75,
+     3.1,
+     0.52
+    ],
+    [
+     2.7,
+     3.1,
+     0.8
+    ],
+    [
+     2.0,
+     3.1,
+     0.8
+    ],
+    [
+     1.95,
+     3.1,
+     0.52
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-a3-b4",
+   "name": "Floor EMT, A3 around the inside corner to B4",
+   "kind": "emt",
+   "circuit": "r120",
+   "pts": [
+    [
+     1.95,
+     3.1,
+     0.38
+    ],
+    [
+     1.95,
+     3.1,
+     0.08
+    ],
+    [
+     0.04,
+     3.1,
+     0.08
+    ],
+    [
+     0.04,
+     1.88,
+     0.08
+    ],
+    [
+     0.04,
+     1.88,
+     0.26
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-c2-c3",
+   "name": "Floor EMT, C2 to C3 along the page-top wall",
+   "kind": "emt",
+   "circuit": "r120",
+   "pts": [
+    [
+     0.75,
+     0.04,
+     0.25
+    ],
+    [
+     0.75,
+     0.04,
+     0.08
+    ],
+    [
+     1.05,
+     0.04,
+     0.08
+    ],
+    [
+     1.05,
+     0.04,
+     0.26
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-c3-up",
+   "name": "EMT riser V6, C3 up the page-top wall to the enclosure ceiling",
+   "kind": "emt",
+   "circuit": "r120",
+   "pts": [
+    [
+     1.05,
+     0.04,
+     0.38
+    ],
+    [
+     1.08,
+     0.04,
+     3.15
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-v4",
+   "name": "EMT drop V4, enclosure ceiling to receptacle G",
+   "kind": "emt",
+   "circuit": "r120",
+   "pts": [
+    [
+     5.16,
+     0.3,
+     3.15
+    ],
+    [
+     5.16,
+     0.3,
+     1.18
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-lsw",
+   "name": "EMT risers from the two light switches to the enclosure ceiling",
+   "kind": "emt",
+   "circuit": "lighting",
+   "pts": [
+    [
+     5.16,
+     0.48,
+     1.28
+    ],
+    [
+     5.16,
+     0.48,
+     3.15
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-top-sw",
+   "name": "EMT on the outer page-bottom face, sw-out up to r-top",
+   "kind": "emt",
+   "circuit": "r120",
+   "pts": [
+    [
+     2.93,
+     3.17,
+     1.36
+    ],
+    [
+     2.93,
+     3.17,
+     3.02
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-top-roof",
+   "name": "Flex and MC cable from r-top onto the roof to jb-roof-1",
+   "kind": "flex",
+   "circuit": "r120",
+   "pts": [
+    [
+     2.93,
+     3.12,
+     3.12
+    ],
+    [
+     3.05,
+     2.95,
+     3.22
+    ],
+    [
+     3.2,
+     2.85,
+     3.22
+    ]
+   ],
+   "dia": 0.016,
+   "est": true
+  },
+  {
+   "id": "run-mc-blkwht",
+   "name": "MC cable along the roof from jb-roof-1 toward the page-right edge (tag \"BLK/WHT\")",
+   "kind": "flex",
+   "circuit": "other",
+   "pts": [
+    [
+     3.2,
+     2.85,
+     3.21
+    ],
+    [
+     3.9,
+     2.9,
+     3.21
+    ],
+    [
+     4.9,
+     2.7,
+     3.21
+    ]
+   ],
+   "dia": 0.014,
+   "est": true
+  },
+  {
+   "id": "run-high",
+   "name": "EMT along the page-top wall above the roof, through r-high",
+   "kind": "emt",
+   "circuit": "other",
+   "pts": [
+    [
+     2.5,
+     0.03,
+     3.85
+    ],
+    [
+     4.6,
+     0.03,
+     3.85
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-high-mc",
+   "name": "MC cable from r-high looping down behind the wall pipes",
+   "kind": "flex",
+   "circuit": "other",
+   "pts": [
+    [
+     3.4,
+     0.05,
+     3.85
+    ],
+    [
+     3.2,
+     0.25,
+     3.55
+    ],
+    [
+     3.1,
+     0.3,
+     3.25
+    ]
+   ],
+   "dia": 0.014,
+   "est": true
+  },
+  {
+   "id": "run-ceiling-wall",
+   "name": "EMT along the top of the page-top wall at the ceiling line",
+   "kind": "emt",
+   "circuit": "other",
+   "pts": [
+    [
+     4.6,
+     0.03,
+     4.02
+    ],
+    [
+     7.7,
+     0.03,
+     4.02
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-counter",
+   "name": "EMT down the page-top/page-right corner to the GFCI, then along the backsplash",
+   "kind": "emt",
+   "circuit": "counter",
+   "pts": [
+    [
+     7.8,
+     0.06,
+     4.0
+    ],
+    [
+     7.82,
+     0.08,
+     1.2
+    ],
+    [
+     7.82,
+     0.45,
+     1.2
+    ],
+    [
+     7.82,
+     1.42,
+     1.2
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-ceiling-group",
+   "name": "EMT group on Unistrut along the ceiling above the disconnect corner",
+   "kind": "emt",
+   "circuit": "other",
+   "pts": [
+    [
+     5.3,
+     0.6,
+     4.0
+    ],
+    [
+     4.0,
+     1.3,
+     4.0
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-roof-stub",
+   "name": "EMT stub through the roof with a flex whip",
+   "kind": "flex",
+   "circuit": "other",
+   "pts": [
+    [
+     4.5,
+     1.0,
+     3.45
+    ],
+    [
+     4.5,
+     1.0,
+     3.15
+    ],
+    [
+     4.8,
+     0.9,
+     3.24
+    ],
+    [
+     5.1,
+     0.8,
+     3.24
+    ]
+   ],
+   "dia": 0.016,
+   "est": true
+  },
+  {
+   "id": "run-roof-mc",
+   "name": "Loose MC cables lying on the roof (some with yellow tape bands)",
+   "kind": "flex",
+   "circuit": "other",
+   "pts": [
+    [
+     3.7,
+     0.6,
+     3.21
+    ],
+    [
+     4.3,
+     0.7,
+     3.21
+    ],
+    [
+     4.7,
+     1.0,
+     3.21
+    ]
+   ],
+   "dia": 0.014,
+   "est": true
+  },
+  {
+   "id": "run-mc-hang",
+   "name": "MC cable hanging from the ceiling down to the roof",
+   "kind": "flex",
+   "circuit": "other",
+   "pts": [
+    [
+     4.5,
+     1.2,
+     4.1
+    ],
+    [
+     4.6,
+     0.4,
+     3.7
+    ],
+    [
+     4.3,
+     0.6,
+     3.25
+    ]
+   ],
+   "dia": 0.014,
+   "est": true
+  },
+  {
+   "id": "run-mc-corner",
+   "name": "Armored cable arching over the enclosure's free corner",
+   "kind": "flex",
+   "circuit": "other",
+   "pts": [
+    [
+     4.9,
+     2.7,
+     3.22
+    ],
+    [
+     5.1,
+     3.0,
+     3.4
+    ],
+    [
+     5.25,
+     3.2,
+     3.6
+    ]
+   ],
+   "dia": 0.014,
+   "est": true
+  },
+  {
+   "id": "run-mc-hole",
+   "name": "Short armored cable into a hole in the roof (yellow tag)",
+   "kind": "flex",
+   "circuit": "other",
+   "pts": [
+    [
+     2.3,
+     2.75,
+     3.21
+    ],
+    [
+     2.1,
+     2.7,
+     3.3
+    ],
+    [
+     1.95,
+     2.65,
+     3.21
+    ]
+   ],
+   "dia": 0.014,
+   "est": true
+  },
+  {
+   "id": "run-drop-hx",
+   "name": "EMT along the page-top wall above the roof, looping down through the roof by the chilled-water drops",
+   "kind": "emt",
+   "circuit": "other",
+   "pts": [
+    [
+     3.2,
+     0.1,
+     3.6
+    ],
+    [
+     2.05,
+     0.1,
+     3.6
+    ],
+    [
+     1.95,
+     0.1,
+     3.45
+    ],
+    [
+     1.9,
+     0.1,
+     3.2
+    ],
+    [
+     1.9,
+     0.04,
+     1.0
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-ceiling-pair",
+   "name": "EMT pair just under the ceiling over the enclosure",
+   "kind": "emt",
+   "circuit": "other",
+   "pts": [
+    [
+     0.9,
+     2.9,
+     3.95
+    ],
+    [
+     3.0,
+     2.7,
+     3.95
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-ceiling-drop",
+   "name": "EMT down from the ceiling with a 90\u00b0 bend, then along above the roof edge",
+   "kind": "emt",
+   "circuit": "other",
+   "pts": [
+    [
+     2.3,
+     3.0,
+     4.1
+    ],
+    [
+     2.3,
+     3.0,
+     3.75
+    ],
+    [
+     1.7,
+     3.0,
+     3.75
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-roof-duct",
+   "name": "EMT up out of the roof beside the round duct",
+   "kind": "emt",
+   "circuit": "other",
+   "pts": [
+    [
+     3.6,
+     2.7,
+     3.21
+    ],
+    [
+     3.6,
+     2.7,
+     3.75
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "run-light-drops",
+   "name": "Flex drops from the old ceiling box to two LED fixtures",
+   "kind": "flex",
+   "circuit": "lighting",
+   "pts": [
+    [
+     0.9,
+     4.0,
+     4.05
+    ],
+    [
+     0.9,
+     4.05,
+     3.2
+    ]
+   ],
+   "dia": 0.016,
+   "est": true
+  },
+  {
+   "id": "run-old-conduit",
+   "name": "Old painted conduits from the page-left wall at the soffit to the ceiling box",
+   "kind": "emt",
+   "circuit": "lighting",
+   "pts": [
+    [
+     0.0,
+     4.4,
+     4.0
+    ],
+    [
+     0.8,
+     4.0,
+     4.1
+    ],
+    [
+     1.1,
+     3.9,
+     4.15
+    ]
+   ],
+   "dia": 0.021,
+   "est": true
+  },
+  {
+   "id": "cord-dehum",
+   "name": "Dehumidifier cord, plugged into r-top's upper outlet",
+   "kind": "cord",
+   "circuit": "r120",
+   "pts": [
+    [
+     2.93,
+     3.2,
+     3.12
+    ],
+    [
+     3.05,
+     3.05,
+     3.3
+    ],
+    [
+     3.25,
+     2.7,
+     3.55
+    ]
+   ],
+   "dia": 0.012,
+   "est": true
+  },
+  {
+   "id": "cord-cpump",
+   "name": "Condensate pump cord, its 5-15P plug lying unplugged on the roof",
+   "kind": "cord",
+   "circuit": "other",
+   "pts": [
+    [
+     2.95,
+     2.8,
+     3.45
+    ],
+    [
+     2.95,
+     3.0,
+     3.25
+    ],
+    [
+     2.6,
+     2.85,
+     3.21
+    ]
+   ],
+   "dia": 0.01,
+   "est": true
+  },
+  {
+   "id": "cord-hang-roof",
+   "name": "Two black cords hanging from above to the roof",
+   "kind": "cord",
+   "circuit": "other",
+   "pts": [
+    [
+     4.3,
+     0.6,
+     4.05
+    ],
+    [
+     4.3,
+     0.6,
+     3.25
+    ]
+   ],
+   "dia": 0.01,
+   "est": true
+  },
+  {
+   "id": "cord-drop-in",
+   "name": "Thick black cord hanging from the enclosure ceiling down the inner page-bottom face",
+   "kind": "cord",
+   "circuit": "other",
+   "pts": [
+    [
+     3.6,
+     3.05,
+     3.15
+    ],
+    [
+     3.6,
+     3.05,
+     1.5
+    ]
+   ],
+   "dia": 0.014,
+   "est": true
+  },
+  {
+   "id": "cord-strip-in",
+   "name": "Cable from the inner surge strip's top outlet up the wall",
+   "kind": "cord",
+   "circuit": "r120",
+   "pts": [
+    [
+     3.5,
+     3.08,
+     1.58
+    ],
+    [
+     3.5,
+     3.08,
+     2.4
+    ]
+   ],
+   "dia": 0.01,
+   "est": true
+  },
+  {
+   "id": "cord-airgradient",
+   "name": "AirGradient monitor's USB cable to its charger in C4",
+   "kind": "cord",
+   "circuit": "other",
+   "pts": [
+    [
+     1.45,
+     0.62,
+     0.9
+    ],
+    [
+     1.7,
+     0.2,
+     0.3
+    ],
+    [
+     1.81,
+     0.05,
+     0.42
+    ]
+   ],
+   "dia": 0.006,
+   "est": true
+  },
+  {
+   "id": "cord-orange",
+   "name": "Orange cord down the page-top wall inside the enclosure",
+   "kind": "cord",
+   "circuit": "other",
+   "pts": [
+    [
+     3.4,
+     0.03,
+     3.1
+    ],
+    [
+     3.4,
+     0.03,
+     1.0
+    ]
+   ],
+   "dia": 0.008,
+   "est": true
+  },
+  {
+   "id": "cord-desk",
+   "name": "Cords on the floor under the desk, from A1's plugs",
+   "kind": "cord",
+   "circuit": "r120",
+   "pts": [
+    [
+     3.4,
+     3.05,
+     0.3
+    ],
+    [
+     3.2,
+     2.9,
+     0.03
+    ],
+    [
+     2.9,
+     2.8,
+     0.03
+    ]
+   ],
+   "dia": 0.01,
+   "est": true
+  },
+  {
+   "id": "cord-usb-counter",
+   "name": "USB adapter and cable in r-counter2",
+   "kind": "cord",
+   "circuit": "counter",
+   "pts": [
+    [
+     7.84,
+     1.42,
+     1.1
+    ],
+    [
+     7.7,
+     1.5,
+     0.93
+    ]
+   ],
+   "dia": 0.006,
+   "est": true
+  }
+ ],
+ "stops": [
+  {
+   "title": "Disconnects on the enclosure",
+   "items": [
+    "disc-1lh",
+    "disc-load",
+    "lbl-1lh",
+    "lbl-xfmr-eq"
+   ],
+   "cam": [
+    6.662,
+    1.769,
+    1.716
+   ],
+   "at": [
+    5.2,
+    0.335,
+    1.73
+   ],
+   "fov": 50,
+   "frame": "evidence/tiKVW2-SjcM_t092633.jpg",
+   "frameCap": "tiKVW2-SjcM at 92.6 s",
+   "caption": "VHU362 (60 A, not fused): \"1LH-2,4,6 Feeds X-former\". VH362: \"from x former to equipment\". Both ON.",
+   "est": true,
+   "posed": true
+  },
+  {
+   "title": "Inside VH362: 40 A fuses",
+   "items": [
+    "disc-load"
+   ],
+   "cam": [
+    7.2,
+    0.47,
+    1.95
+   ],
+   "at": [
+    5.2,
+    0.47,
+    1.6
+   ],
+   "fov": 50,
+   "frame": "evidence/BdAqLFg46QE_t121620.jpg",
+   "frameCap": "BdAqLFg46QE at 121.6 s",
+   "caption": "Three Bussmann FUSETRON FRS-R-40 (40 A, Class RK5): E1.0's \"60 A disconnect fused at 40 A\".",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Transformer: 45 kVA",
+   "items": [
+    "xfmr",
+    "lbl-nameplate"
+   ],
+   "cam": [
+    1.75,
+    4.35,
+    1.85
+   ],
+   "at": [
+    0.3,
+    3.62,
+    0.5
+   ],
+   "fov": 50,
+   "frame": "evidence/lg9oMclvZug_t114300.jpg",
+   "frameCap": "lg9oMclvZug at 114.3 s",
+   "caption": "Federal Pacific T48LH40-45: 45 kVA, 480 V to 400Y/231 V (E1.0: 30 kVA). On the floor by sealed door 154-1.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Atomizer receptacle",
+   "items": [
+    "iec-wall"
+   ],
+   "cam": [
+    4.0,
+    2.0,
+    0.77
+   ],
+   "at": [
+    4.0,
+    0.0,
+    0.42
+   ],
+   "fov": 50,
+   "frame": "evidence/UXc_xKFjJfM_t038259.jpg",
+   "frameCap": "UXc_xKFjJfM at 38.3 s",
+   "caption": "Red IEC 60309 (400 V class) fed down the wall from VH362; the atomizer's cord plugs in. Rating not readable.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Atomizer base outlets",
+   "items": [
+    "atom-out-upper",
+    "atom-out-lower"
+   ],
+   "cam": [
+    1.75,
+    0.45,
+    0.75
+   ],
+   "at": [
+    3.75,
+    0.45,
+    0.4
+   ],
+   "fov": 50,
+   "frame": "evidence/UXc_xKFjJfM_t047091.jpg",
+   "frameCap": "UXc_xKFjJfM at 47.1 s",
+   "caption": "Upper: Bals 16 A for the vacuum pump. Lower: the heat exchanger's Schneider PKF32F735 plug, 32 A 3P+N+E.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Beside the heat exchanger",
+   "items": [
+    "jbC3",
+    "rC4"
+   ],
+   "cam": [
+    2.15,
+    1.7,
+    1.3
+   ],
+   "at": [
+    1.4,
+    0.0,
+    0.45
+   ],
+   "fov": 55,
+   "frame": "evidence/BdAqLFg46QE_t001650.jpg",
+   "frameCap": "BdAqLFg46QE at 1.6 s",
+   "caption": "Blank box, \"that's not being used\": no Type F receptacle. The 5-15R next to it charges the AirGradient.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Receptacles C1-C2",
+   "items": [
+    "rC1",
+    "rC2"
+   ],
+   "cam": [
+    0.62,
+    1.05,
+    0.6
+   ],
+   "at": [
+    0.62,
+    0.0,
+    0.38
+   ],
+   "fov": 60,
+   "frame": "evidence/UXc_xKFjJfM_t152666.jpg",
+   "frameCap": "UXc_xKFjJfM at 152.7 s",
+   "caption": "C2: NEMA 5-20R under an in-use cover, floor EMT to the blank box and up. C1: flush in the block wall.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Receptacles B3-B4",
+   "items": [
+    "rB3",
+    "rB4"
+   ],
+   "cam": [
+    0.6,
+    1.7,
+    0.75
+   ],
+   "at": [
+    0.01,
+    2.04,
+    0.37
+   ],
+   "fov": 60,
+   "frame": "evidence/UXc_xKFjJfM_t136217.jpg",
+   "frameCap": "UXc_xKFjJfM at 136.2 s",
+   "caption": "B4: 5-20R, the end of the A1-A2-A3-B4 chain (\"all on the same breaker\"). B3: an old 5-15R, flush in the wall.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Receptacles A1-A3",
+   "items": [
+    "rA1",
+    "rA2",
+    "rA3",
+    "strip-in"
+   ],
+   "cam": [
+    2.9,
+    1.12,
+    1.0
+   ],
+   "at": [
+    2.9,
+    3.12,
+    0.65
+   ],
+   "fov": 50,
+   "frame": "evidence/UXc_xKFjJfM_t075440.jpg",
+   "frameCap": "UXc_xKFjJfM at 75.4 s",
+   "caption": "NEMA 5-20R chain on the enclosure's inner page-bottom face, fed by one EMT drop from above.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Light switches and receptacle G",
+   "items": [
+    "lsw1",
+    "lsw2",
+    "rG"
+   ],
+   "cam": [
+    3.18,
+    0.423,
+    1.517
+   ],
+   "at": [
+    5.18,
+    0.423,
+    1.167
+   ],
+   "fov": 50,
+   "frame": "evidence/UXc_xKFjJfM_t021506.jpg",
+   "frameCap": "UXc_xKFjJfM at 21.5 s",
+   "caption": "Two light switches and a receptacle on the inner page-right face, each on an EMT from the enclosure ceiling.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Outside the enclosure, by the H2D",
+   "items": [
+    "sw-out",
+    "strip-out"
+   ],
+   "cam": [
+    3.005,
+    5.14,
+    1.675
+   ],
+   "at": [
+    3.005,
+    3.14,
+    1.325
+   ],
+   "fov": 50,
+   "frame": "evidence/HlfalkyseHk_t013700.jpg",
+   "frameCap": "HlfalkyseHk at 13.7 s",
+   "caption": "A switch box whose only conduit goes up to the roof-edge receptacle, and a 12-outlet surge strip.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Roof-edge receptacle",
+   "items": [
+    "r-top"
+   ],
+   "cam": [
+    2.93,
+    5.14,
+    3.43
+   ],
+   "at": [
+    2.93,
+    3.14,
+    3.08
+   ],
+   "fov": 50,
+   "frame": "evidence/HlfalkyseHk_t001233.jpg",
+   "frameCap": "HlfalkyseHk at 1.2 s",
+   "caption": "NEMA 5-20R at the top of the enclosure's page-bottom face; the dehumidifier is plugged in.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "On the enclosure roof",
+   "items": [
+    "mc-end",
+    "r-high"
+   ],
+   "cam": [
+    3.9,
+    0.35,
+    3.9
+   ],
+   "at": [
+    3.9,
+    0.35,
+    3.535
+   ],
+   "fov": 50,
+   "frame": "evidence/lg9oMclvZug_t029033.jpg",
+   "frameCap": "lg9oMclvZug at 29.0 s",
+   "caption": "Loose MC cable end with a wire nut and no box (worth a check); a 5-20R high on the wall behind.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "Counter GFCI",
+   "items": [
+    "gfci",
+    "plate-blank",
+    "r-counter2"
+   ],
+   "cam": [
+    6.75,
+    1.9,
+    1.75
+   ],
+   "at": [
+    7.86,
+    0.85,
+    1.05
+   ],
+   "fov": 50,
+   "frame": "evidence/tiKVW2-SjcM_t080433.jpg",
+   "frameCap": "tiKVW2-SjcM at 80.4 s",
+   "caption": "Leviton 20 A GFCI (5-20R) protecting the second counter receptacle.",
+   "est": true,
+   "posed": false
+  },
+  {
+   "title": "208 V twist-lock",
+   "items": [
+    "twistlock"
+   ],
+   "cam": [
+    5.86,
+    1.95,
+    1.45
+   ],
+   "at": [
+    7.86,
+    1.95,
+    1.1
+   ],
+   "fov": 50,
+   "frame": "evidence/tiKVW2-SjcM_t068967.jpg",
+   "frameCap": "tiKVW2-SjcM at 69.0 s",
+   "caption": "Hubbell 30 A twist-lock, plate \"120/208V 3\u00d8 5W\": 208 V between phases. Its panel and circuit are not shown.",
+   "est": true,
+   "posed": false
+  }
+ ],
+ "views": {
+  "overview": {
+   "cam": [
+    12.4,
+    11.0,
+    10.6
+   ],
+   "at": [
+    3.4,
+    1.6,
+    0.9
+   ],
+   "fov": 34,
+   "xL": 500,
+   "xR": 1450,
+   "legend": [
+    40,
+    730
+   ],
+   "limits": {
+    "L": [
+     150,
+     700
+    ],
+    "R": [
+     150,
+     990
+    ]
+   }
+  },
+  "plan": {
+   "cx": 3.93,
+   "cz": 3.24,
+   "span": 9.6,
+   "legend": [
+    40,
+    730
+   ],
+   "limits": {
+    "L": [
+     140,
+     690
+    ],
+    "R": [
+     140,
+     1000
+    ]
+   }
+  },
+  "tourTiming": {
+   "intro": 3.5,
+   "move": 2.0,
+   "hold": 4.2,
+   "outMove": 2.4,
+   "outHold": 3.0
+  }
+ },
+ "text": {
+  "title": "CB154 electrical: what the seven shorts show",
+  "subtitle": "From Sterling's seven shorts of 2026-12-16. \u2248 marks a position placed by eye; dashed runs are inferred.",
+  "overviewFoot": "No panel or breaker directory appears in the shorts. Conduit routes over the enclosure roof are partly inferred.",
+  "planTitle": "CB154 electrical, floor plan",
+  "planSubtitle": "From the seven shorts of 2026-12-16. Dashed outlines and lines: placed by eye or inferred.",
+  "planFoot": "Page-top is east. The 480 V feeder is circuit 1LH-2,4,6, handwritten on its disconnect. No panel is in the room or the videos.",
+  "tourTitle": "CB154 electrical setup",
+  "tourIntro": "A stop at each disconnect, the transformer and the receptacles, each with the frame it comes from.",
+  "tourOutro": "Panel 1PA and its directory are not in the videos: 1PA-3,5 and free breaker space can't be checked from them."
+ },
+ "replaces": [
+  "Disconnect switch 1 (atomizer supply)",
+  "Disconnect switch 2",
+  "Atomizer transformer"
+ ]
+}

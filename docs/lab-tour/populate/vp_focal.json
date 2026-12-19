@@ -1,0 +1,22 @@
+{
+ "A": {
+  "frames": 200,
+  "estimates": 37,
+  "median_px": 1068.8,
+  "iqr_px": [
+   966.0,
+   1212.4
+  ],
+  "sfm_px": 1038.0
+ },
+ "B": {
+  "frames": 200,
+  "estimates": 134,
+  "median_px": 1040.4,
+  "iqr_px": [
+   984.8,
+   1083.6
+  ],
+  "sfm_px": 1055.9
+ }
+}

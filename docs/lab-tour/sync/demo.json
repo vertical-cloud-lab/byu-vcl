@@ -1,0 +1,78 @@
+{
+ "convention": "tB = tA + offset_s + drift_ppm * 1e-6 * tA, on each file's own timeline (s)",
+ "offset_s": -1.734901,
+ "drift_ppm": 40.3,
+ "method": "line through the room-sound windows",
+ "windows": {
+  "matched": 16,
+  "of": 16,
+  "residual_rms_ms": 0.152,
+  "residual_max_ms": 0.328
+ },
+ "coarse": {
+  "offset_s": -1.7309,
+  "chunks_matched": 12,
+  "of": 12
+ },
+ "marks": [
+  {
+   "where": "start",
+   "t_a_s": [
+    3.7358,
+    4.5971,
+    5.5615
+   ],
+   "t_b_s": [
+    2.001,
+    2.8625,
+    3.8268
+   ],
+   "peak_sd": 12.1,
+   "click_spread_ms": 0.081,
+   "offset_s": -1.734509,
+   "vs_line_ms": 0.204
+  },
+  {
+   "where": "end",
+   "t_a_s": [
+    176.7355,
+    177.7032,
+    178.7784
+   ],
+   "t_b_s": [
+    175.0079,
+    175.9756,
+    177.0508
+   ],
+   "peak_sd": 18.8,
+   "click_spread_ms": 0.021,
+   "offset_s": -1.727633,
+   "vs_line_ms": 0.103
+  }
+ ],
+ "clicks_heard": {
+  "a": 9,
+  "b": 9,
+  "both": 9
+ },
+ "files": {
+  "a": {
+   "file": "synth_pair.py output: A.mp4",
+   "duration_s": 184.234,
+   "audio_start_s": 0.0,
+   "audio": "aac 48000 Hz, 1 ch",
+   "video_start_s": 0.0,
+   "video_rate": "30/1"
+  },
+  "b": {
+   "file": "synth_pair.py output: B.mp4",
+   "duration_s": 181.013,
+   "audio_start_s": 0.021,
+   "audio": "aac 48000 Hz, 1 ch",
+   "video_start_s": 0.0,
+   "video_rate": "30/1"
+  }
+ },
+ "warnings": [],
+ "made_by": "python synth_pair.py t3 --minutes 3 (seed 441; truth: offset_s -1.734069, drift_ppm 40.0), then python sync_clicks.py t3/A.mp4 t3/B.mp4 --out demo"
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>asset gallery</title>
+<style>html,body{margin:0;background:#f3f4f6;font-family:'Liberation Sans',sans-serif;overflow:hidden}
+.l{position:absolute;font-size:15px;font-weight:700;color:#111;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:4px}</style>
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }</script>
+</head><body>
+<script type="module">
+// populate/gallery.html?list=path1,path2,...&cols=4&zup=1 — one cell per GLB, each scaled to fit, seen from front-right.
+// A path may end with "~zup" (Z-up file) or "~yup"; default comes from &zup.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search);
+const list = (q.get('list') || '').split(',').filter(Boolean);
+const cols = +(q.get('cols') || Math.ceil(Math.sqrt(list.length)));
+const W = innerWidth, H = innerHeight, rows = Math.ceil(list.length / cols), cw = W / cols, ch = H / rows;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setScissorTest(true); document.body.appendChild(r.domElement);
+const loader = new GLTFLoader();
+const cells = [];
+for (const [i, item] of list.entries()) {
+  const [file, hint] = item.split('~');
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf3f4f6);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 2.2));
+  const d = new THREE.DirectionalLight(0xffffff, 1.6); d.position.set(2, 4, 3); scene.add(d);
+  const g = (await loader.loadAsync(file)).scene;
+  if ((hint || (q.get('zup') === '1' ? 'zup' : 'yup')) === 'zup') g.rotation.x = -Math.PI / 2;
+  const holder = new THREE.Group(); holder.add(g); scene.add(holder);
+  g.traverse((o) => { if (o.isMesh && !o.material.map && o.material.color && o.material.color.getHex() === 0xffffff && q.get('tint')) o.material.color.set(0xcfd4da); });
+  const bb = new THREE.Box3().setFromObject(holder), size = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
+  const s = Math.max(size.x, size.y, size.z);
+  const cam = new THREE.PerspectiveCamera(30, cw / ch, s / 100, s * 100);
+  cam.position.copy(c).add(new THREE.Vector3(0.9, 0.7, 1.4).normalize().multiplyScalar(s * 2.3)); cam.lookAt(c);
+  cells.push({ scene, cam, i });
+  const lab = document.createElement('div'); lab.className = 'l';
+  lab.textContent = `${file.split('/').pop()}  ${size.x.toFixed(3)}×${size.y.toFixed(3)}×${size.z.toFixed(3)} m`;
+  lab.style.left = `${(i % cols) * cw + 6}px`; lab.style.top = `${Math.floor(i / cols) * ch + 6}px`; document.body.appendChild(lab);
+}
+for (const { scene, cam, i } of cells) {
+  const x = (i % cols) * cw, y = H - (Math.floor(i / cols) + 1) * ch;
+  r.setViewport(x, y, cw, ch); r.setScissor(x, y, cw, ch); r.render(scene, cam);
+}
+window.READY = true;
+</script></body></html>

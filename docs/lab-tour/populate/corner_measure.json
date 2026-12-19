@@ -1,0 +1,74 @@
+{
+ "residuals_m": [
+  0.16,
+  0.28,
+  0.29,
+  0.2
+ ],
+ "points": [
+  {
+   "what": "H2D, front-left foot",
+   "frame": "t0415_B",
+   "plan_m": [
+    2.19,
+    4.04
+   ]
+  },
+  {
+   "what": "H2D, front-right foot",
+   "frame": "t0419_B",
+   "plan_m": [
+    2.36,
+    3.84
+   ]
+  },
+  {
+   "what": "H2D bench, front-left corner of the top",
+   "frame": "t0415_B",
+   "plan_m": [
+    1.78,
+    3.98
+   ]
+  },
+  {
+   "what": "blue cabinet, front-left foot",
+   "frame": "t0415_B",
+   "plan_m": [
+    1.51,
+    4.13
+   ]
+  },
+  {
+   "what": "step stool",
+   "frame": "t0415_B",
+   "plan_m": [
+    1.85,
+    4.2
+   ]
+  },
+  {
+   "what": "translucent bin",
+   "frame": "t0415_B",
+   "plan_m": [
+    1.6,
+    4.05
+   ]
+  },
+  {
+   "what": "white printed stand",
+   "frame": "t0415_B",
+   "plan_m": [
+    2.56,
+    3.82
+   ]
+  },
+  {
+   "what": "tall carton",
+   "frame": "t0419_B",
+   "plan_m": [
+    3.04,
+    3.95
+   ]
+  }
+ ]
+}
