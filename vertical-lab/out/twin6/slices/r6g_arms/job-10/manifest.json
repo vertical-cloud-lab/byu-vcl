@@ -3,23 +3,14 @@
  "job": 10,
  "slice": "r6g_arms-10",
  "runs": {
-  "r6g_conventional_external_pkgfn3_generous_s3": "no row, no checkpoint",
-  "r6g_conventional_external_bofn3_generous_s13": "checkpoint",
-  "r6g_conventional_external_bofn3_generous_s7": "checkpoint",
-  "r6g_vertical_parallel_expert_generous_s1": "row",
-  "r6g_vertical_parallel_expert_generous_s3": "row"
+  "r6g_conventional_external_pkgfn3_generous_s3": "row",
+  "r6g_conventional_external_bofn3_generous_s13": "row",
+  "r6g_conventional_external_bofn3_generous_s7": "row",
+  "r6g_vertical_parallel_expert_generous_s1": "row (an earlier wave)",
+  "r6g_vertical_parallel_expert_generous_s3": "row (an earlier wave)"
  },
- "checkpoints": {
-  "r6g_conventional_external_bofn3_generous_s13": {
-   "day": 1373.0,
-   "bytes": 250618396
-  },
-  "r6g_conventional_external_bofn3_generous_s7": {
-   "day": 1699.0,
-   "bytes": 274898860
-  }
- },
+ "checkpoints": {},
  "errors": [],
- "n_rows": 2,
- "n_waiting": 3
+ "n_rows": 3,
+ "n_waiting": 0
 }

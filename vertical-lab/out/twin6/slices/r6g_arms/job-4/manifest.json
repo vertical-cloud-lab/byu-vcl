@@ -3,15 +3,15 @@
  "job": 4,
  "slice": "r6g_arms-4",
  "runs": {
-  "r6g_conventional_external_pkgfn3_generous_s11": "row",
-  "r6g_conventional_external_pkgfn3_generous_s9": "no row, no checkpoint",
-  "r6g_conventional_external_expert_generous_s11": "row",
-  "r6g_conventional_external_expert_generous_s15": "row",
-  "r6g_conventional_external_expert_generous_s5": "row",
-  "r6g_vertical_parallel_expert_generous_s15": "row"
+  "r6g_conventional_external_pkgfn3_generous_s11": "row (an earlier wave)",
+  "r6g_conventional_external_pkgfn3_generous_s9": "row",
+  "r6g_conventional_external_expert_generous_s11": "row (an earlier wave)",
+  "r6g_conventional_external_expert_generous_s15": "row (an earlier wave)",
+  "r6g_conventional_external_expert_generous_s5": "row (an earlier wave)",
+  "r6g_vertical_parallel_expert_generous_s15": "row (an earlier wave)"
  },
  "checkpoints": {},
  "errors": [],
- "n_rows": 5,
- "n_waiting": 1
+ "n_rows": 1,
+ "n_waiting": 0
 }

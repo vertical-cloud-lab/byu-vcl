@@ -3,19 +3,19 @@
  "job": 12,
  "slice": "r6g_arms-12",
  "runs": {
-  "r6g_conventional_external_pkgfn3_generous_s5": "checkpoint",
-  "r6g_conventional_external_bofn3_generous_s15": "no row, no checkpoint",
+  "r6g_conventional_external_pkgfn3_generous_s5": "row",
+  "r6g_conventional_external_bofn3_generous_s15": "checkpoint",
   "r6g_conventional_external_bofn3_generous_s9": "no row, no checkpoint",
-  "r6g_vertical_parallel_expert_generous_s11": "row",
-  "r6g_vertical_parallel_expert_generous_s5": "row"
+  "r6g_vertical_parallel_expert_generous_s11": "row (an earlier wave)",
+  "r6g_vertical_parallel_expert_generous_s5": "row (an earlier wave)"
  },
  "checkpoints": {
-  "r6g_conventional_external_pkgfn3_generous_s5": {
-   "day": 1598.0,
-   "bytes": 183803268
+  "r6g_conventional_external_bofn3_generous_s15": {
+   "day": 1696.0,
+   "bytes": 473552316
   }
  },
  "errors": [],
- "n_rows": 2,
- "n_waiting": 3
+ "n_rows": 1,
+ "n_waiting": 2
 }
