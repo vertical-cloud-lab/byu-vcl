@@ -1,0 +1,6128 @@
+{
+ "meta": {
+  "note": "price.py from items.tsv; USD 2026, undiscounted; low/high add every line's low/high",
+  "years": 10,
+  "machines_m2": 241.5,
+  "truck_bay_m2": 20.0,
+  "axes_m_per_gantry": {
+   "fixed_A": 36.489999999999995,
+   "portal": 64.39,
+   "travel_A": 51.998,
+   "travel_B": 103.196
+  },
+  "install_scores": {
+   "flat": {
+    "trades": 1,
+    "permits": 0,
+    "lead": 1,
+    "install": 1,
+    "floor": 0,
+    "building": 0,
+    "custom": 0,
+    "units": 0,
+    "teach": 1
+   },
+   "flat45": {
+    "trades": 1,
+    "permits": 0,
+    "lead": 1,
+    "install": 1,
+    "floor": 0,
+    "building": 0,
+    "custom": 0,
+    "units": 0,
+    "teach": 1
+   },
+   "flat45x4": {
+    "trades": 1,
+    "permits": 0,
+    "lead": 1,
+    "install": 2,
+    "floor": 0,
+    "building": 0,
+    "custom": 0,
+    "units": 0,
+    "teach": 3
+   },
+   "VLM": {
+    "trades": 2,
+    "permits": 2,
+    "lead": 2,
+    "install": 1,
+    "floor": 1,
+    "building": 2,
+    "custom": 2,
+    "units": 0,
+    "teach": 1
+   },
+   "VLMx4": {
+    "trades": 2,
+    "permits": 2,
+    "lead": 2,
+    "install": 2,
+    "floor": 1,
+    "building": 2,
+    "custom": 2,
+    "units": 0,
+    "teach": 2
+   },
+   "A": {
+    "trades": 3,
+    "permits": 3,
+    "lead": 3,
+    "floor": 3,
+    "building": 3,
+    "custom": 3,
+    "install": 2,
+    "units": 1,
+    "teach": 2
+   },
+   "B": {
+    "trades": 3,
+    "permits": 3,
+    "lead": 3,
+    "floor": 3,
+    "building": 3,
+    "custom": 3,
+    "install": 2,
+    "units": 1,
+    "teach": 2
+   },
+   "A2": {
+    "trades": 3,
+    "permits": 3,
+    "lead": 3,
+    "floor": 3,
+    "building": 3,
+    "custom": 3,
+    "install": 3,
+    "units": 3,
+    "teach": 3
+   },
+   "A3": {
+    "trades": 3,
+    "permits": 3,
+    "lead": 3,
+    "floor": 3,
+    "building": 3,
+    "custom": 3,
+    "install": 3,
+    "units": 2,
+    "teach": 3
+   },
+   "B2": {
+    "trades": 3,
+    "permits": 3,
+    "lead": 3,
+    "floor": 3,
+    "building": 3,
+    "custom": 3,
+    "install": 3,
+    "units": 2,
+    "teach": 3
+   },
+   "B3": {
+    "trades": 3,
+    "permits": 3,
+    "lead": 3,
+    "floor": 3,
+    "building": 3,
+    "custom": 3,
+    "install": 3,
+    "units": 1,
+    "teach": 3
+   }
+  },
+  "install_criteria": {
+   "trades": "0: 3 or fewer; 1: 4-6; 2: 7-9; 3: 10 or more",
+   "permits": "one point each, at most 3: stamped rack calcs with special inspection; high-piled storage or a sprinkler redesign; a structural review of attachments to the building; the truck maker's written approval of a modification; fire-marshal questions on a non-standard machine",
+   "lead": "0: under 8 weeks; 1: 8-16; 2: 16-26; 3: over 26, or a custom build with no lead time found",
+   "install": "0: under 2 weeks; 1: 2-6; 2: 6-12; 3: over 12",
+   "floor": "0: none; 1: anchors or a slab check; 2: plus saw-cut guidewire and a survey; 3: plus grinding, embedded rails or slab reinforcement",
+   "building": "0: 18 ft clear or less; 1: up to 28 ft; 2: up to 36 ft (a few buildings near Provo); 3: over 36 ft (none listed near BYU)",
+   "custom": "custom-engineered systems with no catalogue product, one point each, at most 3",
+   "units": "custom robot units to build and commission: 0: none; 1: 1-2; 2: 3-5; 3: 6 or more",
+   "teach": "positions to teach and verify: 0: 10 or fewer; 1: 11-50; 2: 51-150; 3: over 150"
+  }
+ },
+ "layouts": {
+  "A": {
+   "name": "A: 96 pallets, 2 gantries",
+   "family": "fixed_A",
+   "labs": 1,
+   "positions_tray_equivalent": 48,
+   "pallets": 96,
+   "area_m2": 388.9,
+   "zone_m2": 127.4,
+   "capital": {
+    "low": 969013.2412036,
+    "mid": 1531445.4774692,
+    "high": 2351887.9532388
+   },
+   "yearly_cash": {
+    "low": 26255.12,
+    "mid": 46842.399999999994,
+    "high": 87530.18
+   },
+   "yearly_floor": {
+    "low": 47833.748225999996,
+    "mid": 169945.91849399998,
+    "high": 198723.94588199997
+   },
+   "replacements": {
+    "low": 118000.0,
+    "mid": 128000.0,
+    "high": 136000.0
+   },
+   "ten_year": {
+    "low": 1827901.9234635998,
+    "mid": 3827328.6624091994,
+    "high": 5350429.212058799
+   },
+   "yearly_staff_not_in_totals": {
+    "low": 100411.52,
+    "mid": 115261.81999999999,
+    "high": 130112.12000000001
+   },
+   "ten_year_upkeep": 596424.0,
+   "ten_year_floor": 1699459.1849399998,
+   "capital_per_position": {
+    "low": 20187.77585840833,
+    "mid": 31905.11411394167,
+    "high": 48997.665692475006
+   },
+   "ten_year_per_position": {
+    "low": 38081.29007215833,
+    "mid": 79736.01380019165,
+    "high": 111467.27525122499
+   },
+   "by_category": {
+    "Robots": {
+     "low": 616604.0,
+     "mid": 870594.0,
+     "high": 1270740.0
+    },
+    "Upkeep": {
+     "low": 26255.12,
+     "mid": 46842.399999999994,
+     "high": 87530.18
+    },
+    "Replacements": {
+     "low": 118000.0,
+     "mid": 128000.0,
+     "high": 136000.0
+    },
+    "Floor": {
+     "low": 47833.748225999996,
+     "mid": 169945.91849399998,
+     "high": 198723.94588199997
+    },
+    "Storage": {
+     "low": 67432.0,
+     "mid": 97720.0,
+     "high": 177760.0
+    },
+    "Safety, permits, training": {
+     "low": 101241.85,
+     "mid": 276324.85,
+     "high": 417391.85
+    },
+    "Services to positions": {
+     "low": 79200.0,
+     "mid": 134400.0,
+     "high": 256000.0
+    },
+    "Truck, guidance, floor works": {
+     "low": 104535.3912036,
+     "mid": 152406.6274692,
+     "high": 229996.10323880002
+    },
+    "Staff hours": {
+     "low": 100411.52,
+     "mid": 115261.81999999999,
+     "high": 130112.12000000001
+    }
+   },
+   "lines": [
+    {
+     "item": "common: mobile manipulator (MiR250 + UR12e + Robotiq 2F-85, cabinet, cameras, integration)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 240000.0,
+     "mid": 280000.0,
+     "high": 320000.0
+    },
+    {
+     "item": "upkeep: mobile manipulators (5 % of price a year)",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 12000.0,
+     "mid": 14000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "replacement: MiR250 base within ten years (design life 5 years or 20,000 h)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 118000.0,
+     "mid": 124000.0,
+     "high": 130000.0
+    },
+    {
+     "item": "floor: space per m\u00b2 a year",
+     "qty": 388.89,
+     "kind": "yearly",
+     "category": "Floor",
+     "low": 47833.748225999996,
+     "mid": 169945.91849399998,
+     "high": 198723.94588199997
+    },
+    {
+     "item": "rack: upright frame, 42 in deep x 38 ft (11.6 m), seismic footplates",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 9728.0,
+     "mid": 13680.0,
+     "high": 18240.0
+    },
+    {
+     "item": "rack: beam pair, 120 in, about 5,600 lb a pair",
+     "qty": 48.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 9600.0,
+     "mid": 9600.0,
+     "high": 12480.0
+    },
+    {
+     "item": "rack: wire deck 46 x 42 in, three per bay level",
+     "qty": 144.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 5904.0,
+     "mid": 6480.0,
+     "high": 13680.0
+    },
+    {
+     "item": "rack: installation labour per pallet position (38 ft frames, seismic anchors, lifts)",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 4800.0,
+     "mid": 8640.0,
+     "high": 14400.0
+    },
+    {
+     "item": "permit: building permit for the racks (valuation-based)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 500.0,
+     "mid": 800.0,
+     "high": 1200.0
+    },
+    {
+     "item": "permit: special inspection of rack anchors (IBC 1705.13.7)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3000.0,
+     "high": 5000.0
+    },
+    {
+     "item": "structure: ties from upright and gantry-column tops to the roof steel, installed, per system",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 6000.0,
+     "mid": 16000.0,
+     "high": 40000.0
+    },
+    {
+     "item": "structure: building engineer's review of the roof for the ties' seismic loads",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 5000.0,
+     "mid": 15000.0,
+     "high": 30000.0
+    },
+    {
+     "item": "pallet: 48 x 48 in galvanized steel (aluminium at the high end)",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 26400.0,
+     "mid": 28320.0,
+     "high": 48960.0
+    },
+    {
+     "item": "pallet: utility box on each pallet (receptacles, data patch, cable management)",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 9600.0,
+     "mid": 19200.0,
+     "high": 38400.0
+    },
+    {
+     "item": "services: 20 A, 120 V circuit per bay level (two pallets)",
+     "qty": 48.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 33600.0,
+     "mid": 48000.0,
+     "high": 88800.0
+    },
+    {
+     "item": "services: Cat6 data drop per pallet position",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 12000.0,
+     "mid": 19200.0,
+     "high": 28800.0
+    },
+    {
+     "item": "services: exhaust riser and branch to an exhausted position (beyond the snorkel every option needs)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 12000.0,
+     "mid": 24000.0,
+     "high": 40000.0
+    },
+    {
+     "item": "services: N2 / air tubing riser to a gas position",
+     "qty": 24.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 12000.0,
+     "mid": 24000.0,
+     "high": 60000.0
+    },
+    {
+     "item": "gantry: UR12e arm",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 89272.0,
+     "mid": 89272.0,
+     "high": 89272.0
+    },
+    {
+     "item": "gantry: Robotiq 2F-85 gripper",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 10480.0,
+     "mid": 11980.0,
+     "high": 11980.0
+    },
+    {
+     "item": "gantry: Robotiq wrist camera",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 19726.0,
+     "mid": 19726.0,
+     "high": 19726.0
+    },
+    {
+     "item": "gantry: linear axis, rack-and-pinion or belt-rack, per metre (Z columns, X beam, Y slide, travel)",
+     "qty": 72.98,
+     "kind": "once",
+     "category": "Robots",
+     "low": 167853.99999999997,
+     "mid": 335707.99999999994,
+     "high": 561945.9999999999
+    },
+    {
+     "item": "gantry: engineering, integration, installation and commissioning (1x, 1.5x, 3x the arm's price)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 89272.0,
+     "mid": 133908.0,
+     "high": 267816.0
+    },
+    {
+     "item": "upkeep: gantry arm, gripper and camera (3 %, 5 %, 8 % a year)",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 3580.0,
+     "mid": 6040.0,
+     "high": 9680.0
+    },
+    {
+     "item": "upkeep: gantry axes, per metre a year (3 %, 5 %, 8 % of the axis price)",
+     "qty": 72.98,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 5035.619999999999,
+     "mid": 16785.399999999998,
+     "high": 44955.67999999999
+    },
+    {
+     "item": "truck: man-up order picker, 3,000 lb, 48 in forks, mast for a 408 in platform",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 63629.0,
+     "mid": 80000.0,
+     "high": 100000.0
+    },
+    {
+     "item": "truck: wire guidance option (truck side, with end-of-aisle control)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 8000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "truck: battery (lead-acid at the low end, lithium at the high)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 6000.0,
+     "high": 18000.0
+    },
+    {
+     "item": "truck: charger (hardware and its circuit)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 5000.0,
+     "high": 8000.0
+    },
+    {
+     "item": "truck: freight",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 1270.0,
+     "mid": 1270.0,
+     "high": 1270.0
+    },
+    {
+     "item": "truck: removable forks, custom, with the maker's written approval",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 25000.0,
+     "high": 50000.0
+    },
+    {
+     "item": "guidance: guidewire, saw-cut, laid and epoxied, per ft (lanes and spurs)",
+     "qty": 136.15,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 1089.239504,
+     "mid": 2042.32407,
+     "high": 4084.64814
+    },
+    {
+     "item": "guidance: line driver (frequency generator), one per two aisles",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 5000.0,
+     "high": 8000.0
+    },
+    {
+     "item": "floorworks: diamond grinding of the truck aisles to VNA flatness, per ft\u00b2",
+     "qty": 1031.43,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 1547.1516996,
+     "mid": 3094.3033992,
+     "high": 4641.4550988
+    },
+    {
+     "item": "floorworks: F-min profileograph survey, two rounds",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 13000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "upkeep: guidance (wire repairs, line driver checks)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 500.0,
+     "mid": 1000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "replacement: truck battery within ten years",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 0.0,
+     "mid": 4000.0,
+     "high": 6000.0
+    },
+    {
+     "item": "upkeep: sprinkler inspection, testing and maintenance for the in-rack system",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 0.0,
+     "mid": 1500.0,
+     "high": 5000.0
+    },
+    {
+     "item": "permit: high-piled storage plan review and site inspection",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 190.0,
+     "mid": 190.0,
+     "high": 190.0
+    },
+    {
+     "item": "upkeep: high-piled storage operational permit",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 60.0,
+     "mid": 60.0,
+     "high": 60.0
+    },
+    {
+     "item": "permit: fire protection engineer's high-piled storage report and sprinkler design",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 5000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "safety: Powered industrial truck operator training and practical evaluation (29 CFR 1910.178(l)), per operator",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 450.0,
+     "mid": 825.0,
+     "high": 1200.0
+    },
+    {
+     "item": "upkeep: Operator re-evaluation every 3 years (1910.178(l)(4)(iii)), per operator per year",
+     "qty": 3.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 150.0,
+     "mid": 277.5,
+     "high": 405.0
+    },
+    {
+     "item": "staff: Daily pre-use examination of the truck (1910.178(q)(7)), staff hours",
+     "qty": 42.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 2513.28,
+     "mid": 2884.98,
+     "high": 3256.6800000000003
+    },
+    {
+     "item": "staff: Second trained person on the floor whenever someone is raised, to work the manual lowering valve and call for help, staff hours",
+     "qty": 1620.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 96940.8,
+     "mid": 111277.8,
+     "high": 125614.8
+    },
+    {
+     "item": "safety: Written truck rescue plan and drills (stuck platform, fall into the harness, fire below), with the robots' hold",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 957.0,
+     "mid": 1409.0,
+     "high": 1861.0
+    },
+    {
+     "item": "upkeep: Rescue plan upkeep and drills, yearly",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 429.5,
+     "mid": 429.5,
+     "high": 429.5
+    },
+    {
+     "item": "safety: Controlled-descent rescue kit kept on the truck, for a platform that won't lower by either means",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 2500.0,
+     "high": 3500.0
+    },
+    {
+     "item": "safety: Full-body harness (ANSI Z359.11), one per rider; the truck comes with its own tether",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 749.8499999999999,
+     "mid": 749.8499999999999,
+     "high": 749.8499999999999
+    },
+    {
+     "item": "safety: Fall-protection training, authorized person, per rider",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1080.0,
+     "mid": 1080.0,
+     "high": 1080.0
+    },
+    {
+     "item": "safety: Tool tethers and lidded parts bag for work at the pallet",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 165.0,
+     "mid": 195.0,
+     "high": 225.0
+    },
+    {
+     "item": "safety: Drop zone: chains and OVERHEAD WORK signs at both ends of the aisle (no one under an elevated truck, 1910.178(m)(2))",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 800.0,
+     "mid": 800.0,
+     "high": 800.0
+    },
+    {
+     "item": "safety: Personal gas monitor on the platform (O2 and %LEL calibrated for hydrogen), plus bump tests",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1200.0,
+     "mid": 2100.0,
+     "high": 3000.0
+    },
+    {
+     "item": "upkeep: Personal gas monitor calibration and sensors",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 200.0,
+     "mid": 350.0,
+     "high": 500.0
+    },
+    {
+     "item": "safety: Pedestrian exclusion at each end of the very narrow aisle: gate or light curtain with signals, tied to the truck and gantry zones",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6000.0,
+     "mid": 11000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "safety: In-aisle pedestrian/obstacle detection on the truck (Crown's in-aisle pedestrian detection or ProximityAssist)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3000.0,
+     "mid": 6500.0,
+     "high": 10000.0
+    },
+    {
+     "item": "safety: UL EE rating option on the truck (Crown SP 1500 option 35)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 10000.0,
+     "high": 15000.0
+    },
+    {
+     "item": "safety: Truck bonding: sprung ground shoe(s), bond lamp and check before powder is opened at height",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 866.0,
+     "high": 1116.0
+    },
+    {
+     "item": "safety: Truck charging area per 1910.178(g): designated spot, guard against truck damage, ventilation, out of the racking, 10 ft from combustibles",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3250.0,
+     "high": 5000.0
+    },
+    {
+     "item": "upkeep: Truck planned maintenance by the dealer (1910.178(q)(1): repairs by authorized personnel)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 1500.0,
+     "mid": 2750.0,
+     "high": 4000.0
+    },
+    {
+     "item": "safety: Rack column protectors on aisle-facing uprights",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 800.0,
+     "mid": 1600.0,
+     "high": 2400.0
+    },
+    {
+     "item": "safety: End-of-row guard rails",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1600.0,
+     "mid": 3200.0,
+     "high": 4800.0
+    },
+    {
+     "item": "safety: Rack seismic design: MH16.1-2023 / IBC 2209 / ASCE 7 15.5.3, sealed calculations for the permit, incl. any connection to the building",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8000.0,
+     "mid": 16500.0,
+     "high": 25000.0
+    },
+    {
+     "item": "safety: Heavy-duty anchors and base plates (about 11.7:1 height to depth, over HSG76's 10:1 for special guidance)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1600.0,
+     "mid": 3200.0,
+     "high": 4800.0
+    },
+    {
+     "item": "safety: Instrument restraint on every pallet so a 20 degree tilt drops nothing (SDC D practice)",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 4800.0,
+     "mid": 12000.0,
+     "high": 19200.0
+    },
+    {
+     "item": "safety: Load plaques",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 50.0,
+     "mid": 85.0,
+     "high": 120.0
+    },
+    {
+     "item": "upkeep: Rack inspection by a competent person at least yearly and after any impact or earthquake",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 800.0,
+     "mid": 1650.0,
+     "high": 2500.0
+    },
+    {
+     "item": "safety: In-rack sprinklers or other approved protection, if the fire code official treats the racks as high-piled storage over 12 ft",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 75000.0,
+     "high": 120000.0
+    },
+    {
+     "item": "safety: Gantry Z axes: redundant holding brakes with a cyclic brake test (safe brake control)",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6000.0,
+     "mid": 13000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "safety: Truck-gantry zone interlock: safety PLC, truck presence sensing, safe-park monitoring, PL d (ISO 13849-1), reset outside the zone",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 16000.0,
+     "mid": 33000.0,
+     "high": 50000.0
+    },
+    {
+     "item": "safety: Risk assessment and validation of the gantry cells (ISO 10218-2:2025 / ANSI/A3 R15.06-2025) by an integrator",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 15000.0,
+     "mid": 27500.0,
+     "high": 40000.0
+    },
+    {
+     "item": "staff: Yearly functional test of the interlocks and brakes, staff hours",
+     "qty": 16.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 957.44,
+     "mid": 1099.04,
+     "high": 1240.64
+    },
+    {
+     "item": "safety: Safety laser scanner on the floor under each gantry's working envelope",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6000.0,
+     "mid": 9000.0,
+     "high": 12000.0
+    },
+    {
+     "item": "safety: Hydrogen heads at each gantry's park, interlocked: at 10 % LEL the gantry de-energizes or drives down and the truck won't raise a person",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 5000.0,
+     "mid": 7000.0,
+     "high": 9000.0
+    },
+    {
+     "item": "safety: Floor-level lockout point per pallet circuit: labelled breaker with a lockout device (the panel is fit-out)",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1920.0,
+     "mid": 3840.0,
+     "high": 5760.0
+    },
+    {
+     "item": "safety: Floor-level padlockable isolation valve with bleed for each pallet gas drop, plus an excess-flow valve",
+     "qty": 24.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 2040.0,
+     "mid": 4620.0,
+     "high": 7200.0
+    },
+    {
+     "item": "safety: O2 monitors along the aisle at floor level (argon pools low)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 5440.0,
+     "mid": 5915.0,
+     "high": 6390.0
+    },
+    {
+     "item": "upkeep: MEWP (scissor) rented for ceiling items: the order picker is built for order picking, not as an aerial platform",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 2000.0,
+     "mid": 2000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "safety: Airflow monitor on each exhausted enclosure",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 2400.0,
+     "mid": 3600.0,
+     "high": 4800.0
+    }
+   ],
+   "params": {
+    "labs": 1,
+    "pallets": 96,
+    "systems": 2,
+    "aisles": 1,
+    "lane_m": 25.9,
+    "spur_m": 15.6,
+    "aisle_m2": 95.82,
+    "zone_m2": 127.39,
+    "gantries": 2,
+    "z_columns": 4,
+    "axis_m": 72.98,
+    "ceil_rail_m": 0.0,
+    "floor_rail_m": 0.0,
+    "trucks": 1,
+    "bench_ft": 0.0,
+    "bench_pos": 0,
+    "positions": 48,
+    "area_m2": 388.89
+   }
+  },
+  "B": {
+   "name": "B: 96 pallets, 1 portal",
+   "family": "fixed_B",
+   "labs": 1,
+   "positions_tray_equivalent": 48,
+   "pallets": 96,
+   "area_m2": 362.5,
+   "zone_m2": 101.0,
+   "capital": {
+    "low": 830803.0095234,
+    "mid": 1338838.7368778,
+    "high": 2054072.9215841999
+   },
+   "yearly_cash": {
+    "low": 23872.41,
+    "mid": 41846.7,
+    "high": 77398.73999999999
+   },
+   "yearly_floor": {
+    "low": 44588.184126,
+    "mid": 158414.930594,
+    "high": 185240.342182
+   },
+   "replacements": {
+    "low": 118000.0,
+    "mid": 128000.0,
+    "high": 136000.0
+   },
+   "ten_year": {
+    "low": 1633408.9507833999,
+    "mid": 3469455.0428178,
+    "high": 4816463.743404199
+   },
+   "yearly_staff_not_in_totals": {
+    "low": 99932.8,
+    "mid": 114712.3,
+    "high": 129491.80000000002
+   },
+   "ten_year_upkeep": 546467.0,
+   "ten_year_floor": 1584149.30594,
+   "capital_per_position": {
+    "low": 17308.3960317375,
+    "mid": 27892.473684954166,
+    "high": 42793.185866337495
+   },
+   "ten_year_per_position": {
+    "low": 34029.35314132083,
+    "mid": 72280.3133920375,
+    "high": 100342.99465425416
+   },
+   "by_category": {
+    "Robots": {
+     "low": 492472.0,
+     "mid": 703637.0,
+     "high": 1010200.0
+    },
+    "Upkeep": {
+     "low": 23872.41,
+     "mid": 41846.7,
+     "high": 77398.73999999999
+    },
+    "Replacements": {
+     "low": 118000.0,
+     "mid": 128000.0,
+     "high": 136000.0
+    },
+    "Floor": {
+     "low": 44588.184126,
+     "mid": 158414.930594,
+     "high": 185240.342182
+    },
+    "Storage": {
+     "low": 67432.0,
+     "mid": 97720.0,
+     "high": 177760.0
+    },
+    "Safety, permits, training": {
+     "low": 87741.85,
+     "mid": 251824.85,
+     "high": 381891.85
+    },
+    "Services to positions": {
+     "low": 79200.0,
+     "mid": 134400.0,
+     "high": 256000.0
+    },
+    "Truck, guidance, floor works": {
+     "low": 103957.1595234,
+     "mid": 151256.8868778,
+     "high": 228221.0715842
+    },
+    "Staff hours": {
+     "low": 99932.8,
+     "mid": 114712.3,
+     "high": 129491.80000000002
+    }
+   },
+   "lines": [
+    {
+     "item": "common: mobile manipulator (MiR250 + UR12e + Robotiq 2F-85, cabinet, cameras, integration)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 240000.0,
+     "mid": 280000.0,
+     "high": 320000.0
+    },
+    {
+     "item": "upkeep: mobile manipulators (5 % of price a year)",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 12000.0,
+     "mid": 14000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "replacement: MiR250 base within ten years (design life 5 years or 20,000 h)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 118000.0,
+     "mid": 124000.0,
+     "high": 130000.0
+    },
+    {
+     "item": "floor: space per m\u00b2 a year",
+     "qty": 362.51,
+     "kind": "yearly",
+     "category": "Floor",
+     "low": 44588.184126,
+     "mid": 158414.930594,
+     "high": 185240.342182
+    },
+    {
+     "item": "rack: upright frame, 42 in deep x 38 ft (11.6 m), seismic footplates",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 9728.0,
+     "mid": 13680.0,
+     "high": 18240.0
+    },
+    {
+     "item": "rack: beam pair, 120 in, about 5,600 lb a pair",
+     "qty": 48.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 9600.0,
+     "mid": 9600.0,
+     "high": 12480.0
+    },
+    {
+     "item": "rack: wire deck 46 x 42 in, three per bay level",
+     "qty": 144.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 5904.0,
+     "mid": 6480.0,
+     "high": 13680.0
+    },
+    {
+     "item": "rack: installation labour per pallet position (38 ft frames, seismic anchors, lifts)",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 4800.0,
+     "mid": 8640.0,
+     "high": 14400.0
+    },
+    {
+     "item": "permit: building permit for the racks (valuation-based)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 500.0,
+     "mid": 800.0,
+     "high": 1200.0
+    },
+    {
+     "item": "permit: special inspection of rack anchors (IBC 1705.13.7)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3000.0,
+     "high": 5000.0
+    },
+    {
+     "item": "structure: ties from upright and gantry-column tops to the roof steel, installed, per system",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 6000.0,
+     "mid": 16000.0,
+     "high": 40000.0
+    },
+    {
+     "item": "structure: building engineer's review of the roof for the ties' seismic loads",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 5000.0,
+     "mid": 15000.0,
+     "high": 30000.0
+    },
+    {
+     "item": "pallet: 48 x 48 in galvanized steel (aluminium at the high end)",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 26400.0,
+     "mid": 28320.0,
+     "high": 48960.0
+    },
+    {
+     "item": "pallet: utility box on each pallet (receptacles, data patch, cable management)",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 9600.0,
+     "mid": 19200.0,
+     "high": 38400.0
+    },
+    {
+     "item": "services: 20 A, 120 V circuit per bay level (two pallets)",
+     "qty": 48.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 33600.0,
+     "mid": 48000.0,
+     "high": 88800.0
+    },
+    {
+     "item": "services: Cat6 data drop per pallet position",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 12000.0,
+     "mid": 19200.0,
+     "high": 28800.0
+    },
+    {
+     "item": "services: exhaust riser and branch to an exhausted position (beyond the snorkel every option needs)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 12000.0,
+     "mid": 24000.0,
+     "high": 40000.0
+    },
+    {
+     "item": "services: N2 / air tubing riser to a gas position",
+     "qty": 24.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 12000.0,
+     "mid": 24000.0,
+     "high": 60000.0
+    },
+    {
+     "item": "gantry: UR12e arm",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 44636.0,
+     "mid": 44636.0,
+     "high": 44636.0
+    },
+    {
+     "item": "gantry: Robotiq 2F-85 gripper",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 5240.0,
+     "mid": 5990.0,
+     "high": 5990.0
+    },
+    {
+     "item": "gantry: Robotiq wrist camera",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 9863.0,
+     "mid": 9863.0,
+     "high": 9863.0
+    },
+    {
+     "item": "gantry: linear axis, rack-and-pinion or belt-rack, per metre (Z columns, X beam, Y slide, travel)",
+     "qty": 64.39,
+     "kind": "once",
+     "category": "Robots",
+     "low": 148097.0,
+     "mid": 296194.0,
+     "high": 495803.0
+    },
+    {
+     "item": "gantry: engineering, integration, installation and commissioning (1x, 1.5x, 3x the arm's price)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 44636.0,
+     "mid": 66954.0,
+     "high": 133908.0
+    },
+    {
+     "item": "upkeep: gantry arm, gripper and camera (3 %, 5 %, 8 % a year)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 1790.0,
+     "mid": 3020.0,
+     "high": 4840.0
+    },
+    {
+     "item": "upkeep: gantry axes, per metre a year (3 %, 5 %, 8 % of the axis price)",
+     "qty": 64.39,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 4442.91,
+     "mid": 14809.7,
+     "high": 39664.24
+    },
+    {
+     "item": "truck: man-up order picker, 3,000 lb, 48 in forks, mast for a 408 in platform",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 63629.0,
+     "mid": 80000.0,
+     "high": 100000.0
+    },
+    {
+     "item": "truck: wire guidance option (truck side, with end-of-aisle control)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 8000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "truck: battery (lead-acid at the low end, lithium at the high)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 6000.0,
+     "high": 18000.0
+    },
+    {
+     "item": "truck: charger (hardware and its circuit)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 5000.0,
+     "high": 8000.0
+    },
+    {
+     "item": "truck: freight",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 1270.0,
+     "mid": 1270.0,
+     "high": 1270.0
+    },
+    {
+     "item": "truck: removable forks, custom, with the maker's written approval",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 25000.0,
+     "high": 50000.0
+    },
+    {
+     "item": "guidance: guidewire, saw-cut, laid and epoxied, per ft (lanes and spurs)",
+     "qty": 129.43,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 1035.457352,
+     "mid": 1941.4825349999999,
+     "high": 3882.9650699999997
+    },
+    {
+     "item": "guidance: line driver (frequency generator), one per two aisles",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 5000.0,
+     "high": 8000.0
+    },
+    {
+     "item": "floorworks: diamond grinding of the truck aisles to VNA flatness, per ft\u00b2",
+     "qty": 681.8,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 1022.7021713999998,
+     "mid": 2045.4043427999995,
+     "high": 3068.1065141999993
+    },
+    {
+     "item": "floorworks: F-min profileograph survey, two rounds",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 13000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "upkeep: guidance (wire repairs, line driver checks)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 500.0,
+     "mid": 1000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "replacement: truck battery within ten years",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 0.0,
+     "mid": 4000.0,
+     "high": 6000.0
+    },
+    {
+     "item": "upkeep: sprinkler inspection, testing and maintenance for the in-rack system",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 0.0,
+     "mid": 1500.0,
+     "high": 5000.0
+    },
+    {
+     "item": "permit: high-piled storage plan review and site inspection",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 190.0,
+     "mid": 190.0,
+     "high": 190.0
+    },
+    {
+     "item": "upkeep: high-piled storage operational permit",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 60.0,
+     "mid": 60.0,
+     "high": 60.0
+    },
+    {
+     "item": "permit: fire protection engineer's high-piled storage report and sprinkler design",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 5000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "safety: Powered industrial truck operator training and practical evaluation (29 CFR 1910.178(l)), per operator",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 450.0,
+     "mid": 825.0,
+     "high": 1200.0
+    },
+    {
+     "item": "upkeep: Operator re-evaluation every 3 years (1910.178(l)(4)(iii)), per operator per year",
+     "qty": 3.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 150.0,
+     "mid": 277.5,
+     "high": 405.0
+    },
+    {
+     "item": "staff: Daily pre-use examination of the truck (1910.178(q)(7)), staff hours",
+     "qty": 42.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 2513.28,
+     "mid": 2884.98,
+     "high": 3256.6800000000003
+    },
+    {
+     "item": "staff: Second trained person on the floor whenever someone is raised, to work the manual lowering valve and call for help, staff hours",
+     "qty": 1620.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 96940.8,
+     "mid": 111277.8,
+     "high": 125614.8
+    },
+    {
+     "item": "safety: Written truck rescue plan and drills (stuck platform, fall into the harness, fire below), with the robots' hold",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 957.0,
+     "mid": 1409.0,
+     "high": 1861.0
+    },
+    {
+     "item": "upkeep: Rescue plan upkeep and drills, yearly",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 429.5,
+     "mid": 429.5,
+     "high": 429.5
+    },
+    {
+     "item": "safety: Controlled-descent rescue kit kept on the truck, for a platform that won't lower by either means",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 2500.0,
+     "high": 3500.0
+    },
+    {
+     "item": "safety: Full-body harness (ANSI Z359.11), one per rider; the truck comes with its own tether",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 749.8499999999999,
+     "mid": 749.8499999999999,
+     "high": 749.8499999999999
+    },
+    {
+     "item": "safety: Fall-protection training, authorized person, per rider",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1080.0,
+     "mid": 1080.0,
+     "high": 1080.0
+    },
+    {
+     "item": "safety: Tool tethers and lidded parts bag for work at the pallet",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 165.0,
+     "mid": 195.0,
+     "high": 225.0
+    },
+    {
+     "item": "safety: Drop zone: chains and OVERHEAD WORK signs at both ends of the aisle (no one under an elevated truck, 1910.178(m)(2))",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 800.0,
+     "mid": 800.0,
+     "high": 800.0
+    },
+    {
+     "item": "safety: Personal gas monitor on the platform (O2 and %LEL calibrated for hydrogen), plus bump tests",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1200.0,
+     "mid": 2100.0,
+     "high": 3000.0
+    },
+    {
+     "item": "upkeep: Personal gas monitor calibration and sensors",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 200.0,
+     "mid": 350.0,
+     "high": 500.0
+    },
+    {
+     "item": "safety: Pedestrian exclusion at each end of the very narrow aisle: gate or light curtain with signals, tied to the truck and gantry zones",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6000.0,
+     "mid": 11000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "safety: In-aisle pedestrian/obstacle detection on the truck (Crown's in-aisle pedestrian detection or ProximityAssist)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3000.0,
+     "mid": 6500.0,
+     "high": 10000.0
+    },
+    {
+     "item": "safety: UL EE rating option on the truck (Crown SP 1500 option 35)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 10000.0,
+     "high": 15000.0
+    },
+    {
+     "item": "safety: Truck bonding: sprung ground shoe(s), bond lamp and check before powder is opened at height",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 866.0,
+     "high": 1116.0
+    },
+    {
+     "item": "safety: Truck charging area per 1910.178(g): designated spot, guard against truck damage, ventilation, out of the racking, 10 ft from combustibles",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3250.0,
+     "high": 5000.0
+    },
+    {
+     "item": "upkeep: Truck planned maintenance by the dealer (1910.178(q)(1): repairs by authorized personnel)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 1500.0,
+     "mid": 2750.0,
+     "high": 4000.0
+    },
+    {
+     "item": "safety: Rack column protectors on aisle-facing uprights",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 800.0,
+     "mid": 1600.0,
+     "high": 2400.0
+    },
+    {
+     "item": "safety: End-of-row guard rails",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1600.0,
+     "mid": 3200.0,
+     "high": 4800.0
+    },
+    {
+     "item": "safety: Rack seismic design: MH16.1-2023 / IBC 2209 / ASCE 7 15.5.3, sealed calculations for the permit, incl. any connection to the building",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8000.0,
+     "mid": 16500.0,
+     "high": 25000.0
+    },
+    {
+     "item": "safety: Heavy-duty anchors and base plates (about 11.7:1 height to depth, over HSG76's 10:1 for special guidance)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1600.0,
+     "mid": 3200.0,
+     "high": 4800.0
+    },
+    {
+     "item": "safety: Instrument restraint on every pallet so a 20 degree tilt drops nothing (SDC D practice)",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 4800.0,
+     "mid": 12000.0,
+     "high": 19200.0
+    },
+    {
+     "item": "safety: Load plaques",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 50.0,
+     "mid": 85.0,
+     "high": 120.0
+    },
+    {
+     "item": "upkeep: Rack inspection by a competent person at least yearly and after any impact or earthquake",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 800.0,
+     "mid": 1650.0,
+     "high": 2500.0
+    },
+    {
+     "item": "safety: In-rack sprinklers or other approved protection, if the fire code official treats the racks as high-piled storage over 12 ft",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 75000.0,
+     "high": 120000.0
+    },
+    {
+     "item": "safety: Gantry Z axes: redundant holding brakes with a cyclic brake test (safe brake control)",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6000.0,
+     "mid": 13000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "safety: Truck-gantry zone interlock: safety PLC, truck presence sensing, safe-park monitoring, PL d (ISO 13849-1), reset outside the zone",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8000.0,
+     "mid": 16500.0,
+     "high": 25000.0
+    },
+    {
+     "item": "safety: Risk assessment and validation of the gantry cells (ISO 10218-2:2025 / ANSI/A3 R15.06-2025) by an integrator",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 15000.0,
+     "mid": 27500.0,
+     "high": 40000.0
+    },
+    {
+     "item": "staff: Yearly functional test of the interlocks and brakes, staff hours",
+     "qty": 8.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 478.72,
+     "mid": 549.52,
+     "high": 620.32
+    },
+    {
+     "item": "safety: Safety laser scanner on the floor under each gantry's working envelope",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3000.0,
+     "mid": 4500.0,
+     "high": 6000.0
+    },
+    {
+     "item": "safety: Hydrogen heads at each gantry's park, interlocked: at 10 % LEL the gantry de-energizes or drives down and the truck won't raise a person",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 2500.0,
+     "mid": 3500.0,
+     "high": 4500.0
+    },
+    {
+     "item": "safety: Floor-level lockout point per pallet circuit: labelled breaker with a lockout device (the panel is fit-out)",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1920.0,
+     "mid": 3840.0,
+     "high": 5760.0
+    },
+    {
+     "item": "safety: Floor-level padlockable isolation valve with bleed for each pallet gas drop, plus an excess-flow valve",
+     "qty": 24.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 2040.0,
+     "mid": 4620.0,
+     "high": 7200.0
+    },
+    {
+     "item": "safety: O2 monitors along the aisle at floor level (argon pools low)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 5440.0,
+     "mid": 5915.0,
+     "high": 6390.0
+    },
+    {
+     "item": "upkeep: MEWP (scissor) rented for ceiling items: the order picker is built for order picking, not as an aerial platform",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 2000.0,
+     "mid": 2000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "safety: Airflow monitor on each exhausted enclosure",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 2400.0,
+     "mid": 3600.0,
+     "high": 4800.0
+    }
+   ],
+   "params": {
+    "labs": 1,
+    "pallets": 96,
+    "systems": 2,
+    "aisles": 1,
+    "lane_m": 15.45,
+    "spur_m": 24.0,
+    "aisle_m2": 63.34,
+    "zone_m2": 101.01,
+    "gantries": 1,
+    "z_columns": 4,
+    "axis_m": 64.39,
+    "ceil_rail_m": 0.0,
+    "floor_rail_m": 0.0,
+    "trucks": 1,
+    "bench_ft": 0.0,
+    "bench_pos": 0,
+    "positions": 48,
+    "area_m2": 362.51
+   }
+  },
+  "VLM": {
+   "name": "VLM lab: 2 Shuttles, 45 trays",
+   "family": "vlm",
+   "labs": 1,
+   "positions_tray_equivalent": 45,
+   "pallets": null,
+   "area_m2": 292.0,
+   "zone_m2": null,
+   "capital": {
+    "low": 750000.0,
+    "mid": 884000.0,
+    "high": 1018000.0
+   },
+   "yearly_cash": {
+    "low": 28960.0,
+    "mid": 60860.0,
+    "high": 105360.0
+   },
+   "yearly_floor": {
+    "low": 35916.0,
+    "mid": 127604.0,
+    "high": 149212.0
+   },
+   "replacements": {
+    "low": 118000.0,
+    "mid": 124000.0,
+    "high": 130000.0
+   },
+   "ten_year": {
+    "low": 1516760.0,
+    "mid": 2892640.0,
+    "high": 3693720.0
+   },
+   "yearly_staff_not_in_totals": {
+    "low": 0.0,
+    "mid": 0.0,
+    "high": 0.0
+   },
+   "ten_year_upkeep": 732600.0,
+   "ten_year_floor": 1276040.0,
+   "capital_per_position": {
+    "low": 16666.666666666668,
+    "mid": 19644.444444444445,
+    "high": 22622.222222222223
+   },
+   "ten_year_per_position": {
+    "low": 33705.77777777778,
+    "mid": 64280.88888888889,
+    "high": 82082.66666666667
+   },
+   "by_category": {
+    "Robots": {
+     "low": 240000.0,
+     "mid": 280000.0,
+     "high": 320000.0
+    },
+    "Upkeep": {
+     "low": 28960.0,
+     "mid": 60860.0,
+     "high": 105360.0
+    },
+    "Replacements": {
+     "low": 118000.0,
+     "mid": 124000.0,
+     "high": 130000.0
+    },
+    "Floor": {
+     "low": 35916.0,
+     "mid": 127604.0,
+     "high": 149212.0
+    },
+    "Storage": {
+     "low": 360000.0,
+     "mid": 420000.0,
+     "high": 480000.0
+    },
+    "Services to positions": {
+     "low": 78000.0,
+     "mid": 78000.0,
+     "high": 78000.0
+    },
+    "Safety, permits, training": {
+     "low": 72000.0,
+     "mid": 106000.0,
+     "high": 140000.0
+    }
+   },
+   "lines": [
+    {
+     "item": "common: mobile manipulator (MiR250 + UR12e + Robotiq 2F-85, cabinet, cameras, integration)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 240000.0,
+     "mid": 280000.0,
+     "high": 320000.0
+    },
+    {
+     "item": "upkeep: mobile manipulators (5 % of price a year)",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 12000.0,
+     "mid": 14000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "replacement: MiR250 base within ten years (design life 5 years or 20,000 h)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 118000.0,
+     "mid": 124000.0,
+     "high": 130000.0
+    },
+    {
+     "item": "floor: space per m\u00b2 a year",
+     "qty": 292.0,
+     "kind": "yearly",
+     "category": "Floor",
+     "low": 35916.0,
+     "mid": 127604.0,
+     "high": 149212.0
+    },
+    {
+     "item": "vlm: Kardex Shuttle XP 500, 9.15 m (30 ft)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 360000.0,
+     "mid": 420000.0,
+     "high": 480000.0
+    },
+    {
+     "item": "vlm: CombiTac couplings on 12 powered trays and 2 bays",
+     "qty": 14.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 56000.0,
+     "mid": 56000.0,
+     "high": 56000.0
+    },
+    {
+     "item": "vlm: UPSs on the powered trays",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 22000.0,
+     "mid": 22000.0,
+     "high": 22000.0
+    },
+    {
+     "item": "safety: items only the VLM needs (exhaust docks and downcomers, tray and Shuttle lockouts, fire-alarm inputs, hydrogen sensing, work at height, grounding, tray monitors)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 72000.0,
+     "mid": 106000.0,
+     "high": 140000.0
+    },
+    {
+     "item": "upkeep: VLM-only safety items (lift rental, refresher training, tray monitors)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 2800.0,
+     "mid": 3300.0,
+     "high": 3800.0
+    },
+    {
+     "item": "upkeep: Kardex service (3 %, 10 %, 20 % of price a year)",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 12600.0,
+     "mid": 42000.0,
+     "high": 84000.0
+    },
+    {
+     "item": "upkeep: couplings and UPSs (2 % a year)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 1560.0,
+     "mid": 1560.0,
+     "high": 1560.0
+    }
+   ],
+   "params": {
+    "labs": 1,
+    "pallets": 0,
+    "systems": 0,
+    "aisles": 0,
+    "lane_m": 0.0,
+    "spur_m": 0.0,
+    "aisle_m2": 0.0,
+    "zone_m2": 0.0,
+    "gantries": 0,
+    "z_columns": 0,
+    "axis_m": 0.0,
+    "ceil_rail_m": 0.0,
+    "floor_rail_m": 0.0,
+    "trucks": 0,
+    "bench_ft": 0.0,
+    "bench_pos": 0,
+    "positions": 45,
+    "area_m2": 292.0
+   }
+  },
+  "flat45": {
+   "name": "Flat: 45 bench positions",
+   "family": "flat",
+   "labs": 1,
+   "positions_tray_equivalent": 45,
+   "pallets": null,
+   "area_m2": 592.0,
+   "zone_m2": null,
+   "capital": {
+    "low": 369557.5625,
+    "mid": 463605.5875,
+    "high": 583528.6125
+   },
+   "yearly_cash": {
+    "low": 12000.0,
+    "mid": 14000.0,
+    "high": 16000.0
+   },
+   "yearly_floor": {
+    "low": 72816.0,
+    "mid": 258704.0,
+    "high": 302512.0
+   },
+   "replacements": {
+    "low": 118000.0,
+    "mid": 124000.0,
+    "high": 130000.0
+   },
+   "ten_year": {
+    "low": 1335717.5625,
+    "mid": 3314645.5875,
+    "high": 3898648.6125
+   },
+   "yearly_staff_not_in_totals": {
+    "low": 0.0,
+    "mid": 0.0,
+    "high": 0.0
+   },
+   "ten_year_upkeep": 264000.0,
+   "ten_year_floor": 2587040.0,
+   "capital_per_position": {
+    "low": 8212.390277777778,
+    "mid": 10302.34638888889,
+    "high": 12967.302500000002
+   },
+   "ten_year_per_position": {
+    "low": 29682.6125,
+    "mid": 73658.79083333333,
+    "high": 86636.63583333333
+   },
+   "by_category": {
+    "Robots": {
+     "low": 240000.0,
+     "mid": 280000.0,
+     "high": 320000.0
+    },
+    "Upkeep": {
+     "low": 12000.0,
+     "mid": 14000.0,
+     "high": 16000.0
+    },
+    "Replacements": {
+     "low": 118000.0,
+     "mid": 124000.0,
+     "high": 130000.0
+    },
+    "Floor": {
+     "low": 72816.0,
+     "mid": 258704.0,
+     "high": 302512.0
+    },
+    "Storage": {
+     "low": 90432.56250000001,
+     "mid": 126605.58750000002,
+     "high": 162778.61250000002
+    },
+    "Services to positions": {
+     "low": 37125.0,
+     "mid": 54000.0,
+     "high": 96750.0
+    },
+    "Safety, permits, training": {
+     "low": 2000.0,
+     "mid": 3000.0,
+     "high": 4000.0
+    }
+   },
+   "lines": [
+    {
+     "item": "common: mobile manipulator (MiR250 + UR12e + Robotiq 2F-85, cabinet, cameras, integration)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 240000.0,
+     "mid": 280000.0,
+     "high": 320000.0
+    },
+    {
+     "item": "upkeep: mobile manipulators (5 % of price a year)",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 12000.0,
+     "mid": 14000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "replacement: MiR250 base within ten years (design life 5 years or 20,000 h)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 118000.0,
+     "mid": 124000.0,
+     "high": 130000.0
+    },
+    {
+     "item": "floor: space per m\u00b2 a year",
+     "qty": 592.0,
+     "kind": "yearly",
+     "category": "Floor",
+     "low": 72816.0,
+     "mid": 258704.0,
+     "high": 302512.0
+    },
+    {
+     "item": "flat: painted-steel lab casework, installed, per linear ft of bench",
+     "qty": 361.73,
+     "kind": "once",
+     "category": "Storage",
+     "low": 90432.56250000001,
+     "mid": 126605.58750000002,
+     "high": 162778.61250000002
+    },
+    {
+     "item": "services: 20 A, 120 V circuit at each bench position",
+     "qty": 45.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 31500.0,
+     "mid": 45000.0,
+     "high": 83250.0
+    },
+    {
+     "item": "services: Cat6 data drop at each bench position",
+     "qty": 45.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 5625.0,
+     "mid": 9000.0,
+     "high": 13500.0
+    },
+    {
+     "item": "safety: bonded floor plates at two more powder docks",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 2000.0,
+     "mid": 3000.0,
+     "high": 4000.0
+    }
+   ],
+   "params": {
+    "labs": 1,
+    "pallets": 0,
+    "systems": 0,
+    "aisles": 0,
+    "lane_m": 0.0,
+    "spur_m": 0.0,
+    "aisle_m2": 0.0,
+    "zone_m2": 0.0,
+    "gantries": 0,
+    "z_columns": 0,
+    "axis_m": 0.0,
+    "ceil_rail_m": 0.0,
+    "floor_rail_m": 0.0,
+    "trucks": 0,
+    "bench_ft": 361.73,
+    "bench_pos": 45,
+    "positions": 45,
+    "area_m2": 592.0
+   }
+  },
+  "flat": {
+   "name": "Flat: today's 43 instruments",
+   "family": "flat",
+   "labs": 1,
+   "positions_tray_equivalent": null,
+   "pallets": null,
+   "area_m2": 398.0,
+   "zone_m2": null,
+   "capital": {
+    "low": 291345.845,
+    "mid": 353479.183,
+    "high": 433437.521
+   },
+   "yearly_cash": {
+    "low": 12000.0,
+    "mid": 14000.0,
+    "high": 16000.0
+   },
+   "yearly_floor": {
+    "low": 48954.0,
+    "mid": 173926.0,
+    "high": 203378.0
+   },
+   "replacements": {
+    "low": 118000.0,
+    "mid": 124000.0,
+    "high": 130000.0
+   },
+   "ten_year": {
+    "low": 1018885.845,
+    "mid": 2356739.183,
+    "high": 2757217.521
+   },
+   "yearly_staff_not_in_totals": {
+    "low": 0.0,
+    "mid": 0.0,
+    "high": 0.0
+   },
+   "ten_year_upkeep": 264000.0,
+   "ten_year_floor": 1739260.0,
+   "capital_per_position": null,
+   "ten_year_per_position": null,
+   "by_category": {
+    "Robots": {
+     "low": 240000.0,
+     "mid": 280000.0,
+     "high": 320000.0
+    },
+    "Upkeep": {
+     "low": 12000.0,
+     "mid": 14000.0,
+     "high": 16000.0
+    },
+    "Replacements": {
+     "low": 118000.0,
+     "mid": 124000.0,
+     "high": 130000.0
+    },
+    "Floor": {
+     "low": 48954.0,
+     "mid": 173926.0,
+     "high": 203378.0
+    },
+    "Storage": {
+     "low": 23770.845,
+     "mid": 33279.183000000005,
+     "high": 42787.521
+    },
+    "Services to positions": {
+     "low": 25575.0,
+     "mid": 37200.0,
+     "high": 66650.0
+    },
+    "Safety, permits, training": {
+     "low": 2000.0,
+     "mid": 3000.0,
+     "high": 4000.0
+    }
+   },
+   "lines": [
+    {
+     "item": "common: mobile manipulator (MiR250 + UR12e + Robotiq 2F-85, cabinet, cameras, integration)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 240000.0,
+     "mid": 280000.0,
+     "high": 320000.0
+    },
+    {
+     "item": "upkeep: mobile manipulators (5 % of price a year)",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 12000.0,
+     "mid": 14000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "replacement: MiR250 base within ten years (design life 5 years or 20,000 h)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 118000.0,
+     "mid": 124000.0,
+     "high": 130000.0
+    },
+    {
+     "item": "floor: space per m\u00b2 a year",
+     "qty": 398.0,
+     "kind": "yearly",
+     "category": "Floor",
+     "low": 48954.0,
+     "mid": 173926.0,
+     "high": 203378.0
+    },
+    {
+     "item": "flat: painted-steel lab casework, installed, per linear ft of bench",
+     "qty": 95.08,
+     "kind": "once",
+     "category": "Storage",
+     "low": 23770.845,
+     "mid": 33279.183000000005,
+     "high": 42787.521
+    },
+    {
+     "item": "services: 20 A, 120 V circuit at each bench position",
+     "qty": 31.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 21700.0,
+     "mid": 31000.0,
+     "high": 57350.0
+    },
+    {
+     "item": "services: Cat6 data drop at each bench position",
+     "qty": 31.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 3875.0,
+     "mid": 6200.0,
+     "high": 9300.0
+    },
+    {
+     "item": "safety: bonded floor plates at two more powder docks",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 2000.0,
+     "mid": 3000.0,
+     "high": 4000.0
+    }
+   ],
+   "params": {
+    "labs": 1,
+    "pallets": 0,
+    "systems": 0,
+    "aisles": 0,
+    "lane_m": 0.0,
+    "spur_m": 0.0,
+    "aisle_m2": 0.0,
+    "zone_m2": 0.0,
+    "gantries": 0,
+    "z_columns": 0,
+    "axis_m": 0.0,
+    "ceil_rail_m": 0.0,
+    "floor_rail_m": 0.0,
+    "trucks": 0,
+    "bench_ft": 95.08,
+    "bench_pos": 31,
+    "positions": null,
+    "area_m2": 398.0
+   }
+  },
+  "A2": {
+   "name": "A2: 384 pallets, 8 gantries",
+   "family": "fixed_A",
+   "labs": 4,
+   "positions_tray_equivalent": 192,
+   "pallets": 384,
+   "area_m2": 1495.6,
+   "zone_m2": 509.6,
+   "capital": {
+    "low": 3482480.242838,
+    "mid": 5460477.022486,
+    "high": 8382975.707654
+   },
+   "yearly_cash": {
+    "low": 90501.98,
+    "mid": 162268.59999999998,
+    "high": 306937.22
+   },
+   "yearly_floor": {
+    "low": 183958.178358,
+    "mid": 653574.991402,
+    "high": 764249.0174059999
+   },
+   "replacements": {
+    "low": 472000.0,
+    "mid": 500000.0,
+    "high": 526000.0
+   },
+   "ten_year": {
+    "low": 6699081.826417999,
+    "mid": 14118912.936506,
+    "high": 19620838.081714
+   },
+   "yearly_staff_not_in_totals": {
+    "low": 394106.24000000005,
+    "mid": 452392.33999999997,
+    "high": 510678.44
+   },
+   "ten_year_upkeep": 2122686.0,
+   "ten_year_floor": 6535749.91402,
+   "capital_per_position": {
+    "low": 18137.917931447915,
+    "mid": 28439.984492114585,
+    "high": 43661.33181069792
+   },
+   "ten_year_per_position": {
+    "low": 34891.051179260416,
+    "mid": 73536.00487763541,
+    "high": 102191.86500892708
+   },
+   "by_category": {
+    "Robots": {
+     "low": 2466416.0,
+     "mid": 3482376.0,
+     "high": 5082960.0
+    },
+    "Upkeep": {
+     "low": 90501.98,
+     "mid": 162268.59999999998,
+     "high": 306937.22
+    },
+    "Replacements": {
+     "low": 472000.0,
+     "mid": 500000.0,
+     "high": 526000.0
+    },
+    "Floor": {
+     "low": 183958.178358,
+     "mid": 653574.991402,
+     "high": 764249.0174059999
+    },
+    "Storage": {
+     "low": 254728.0,
+     "mid": 345880.0,
+     "high": 621040.0
+    },
+    "Safety, permits, training": {
+     "low": 329091.85,
+     "mid": 921804.85,
+     "high": 1390801.85
+    },
+    "Services to positions": {
+     "low": 316800.0,
+     "mid": 537600.0,
+     "high": 1024000.0
+    },
+    "Truck, guidance, floor works": {
+     "low": 115444.392838,
+     "mid": 172816.172486,
+     "high": 264173.857654
+    },
+    "Staff hours": {
+     "low": 394106.24000000005,
+     "mid": 452392.33999999997,
+     "high": 510678.44
+    }
+   },
+   "lines": [
+    {
+     "item": "common: mobile manipulator (MiR250 + UR12e + Robotiq 2F-85, cabinet, cameras, integration)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 960000.0,
+     "mid": 1120000.0,
+     "high": 1280000.0
+    },
+    {
+     "item": "upkeep: mobile manipulators (5 % of price a year)",
+     "qty": 8.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 48000.0,
+     "mid": 56000.0,
+     "high": 64000.0
+    },
+    {
+     "item": "replacement: MiR250 base within ten years (design life 5 years or 20,000 h)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 472000.0,
+     "mid": 496000.0,
+     "high": 520000.0
+    },
+    {
+     "item": "floor: space per m\u00b2 a year",
+     "qty": 1495.59,
+     "kind": "yearly",
+     "category": "Floor",
+     "low": 183958.178358,
+     "mid": 653574.991402,
+     "high": 764249.0174059999
+    },
+    {
+     "item": "rack: upright frame, 42 in deep x 38 ft (11.6 m), seismic footplates",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 38912.0,
+     "mid": 54720.0,
+     "high": 72960.0
+    },
+    {
+     "item": "rack: beam pair, 120 in, about 5,600 lb a pair",
+     "qty": 192.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 38400.0,
+     "mid": 38400.0,
+     "high": 49920.0
+    },
+    {
+     "item": "rack: wire deck 46 x 42 in, three per bay level",
+     "qty": 576.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 23616.0,
+     "mid": 25920.0,
+     "high": 54720.0
+    },
+    {
+     "item": "rack: installation labour per pallet position (38 ft frames, seismic anchors, lifts)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 19200.0,
+     "mid": 34560.0,
+     "high": 57600.0
+    },
+    {
+     "item": "permit: building permit for the racks (valuation-based)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 2000.0,
+     "mid": 3200.0,
+     "high": 4800.0
+    },
+    {
+     "item": "permit: special inspection of rack anchors (IBC 1705.13.7)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3000.0,
+     "high": 5000.0
+    },
+    {
+     "item": "structure: ties from upright and gantry-column tops to the roof steel, installed, per system",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 24000.0,
+     "mid": 64000.0,
+     "high": 160000.0
+    },
+    {
+     "item": "structure: building engineer's review of the roof for the ties' seismic loads",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 5000.0,
+     "mid": 15000.0,
+     "high": 30000.0
+    },
+    {
+     "item": "pallet: 48 x 48 in galvanized steel (aluminium at the high end)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 105600.0,
+     "mid": 113280.0,
+     "high": 195840.0
+    },
+    {
+     "item": "pallet: utility box on each pallet (receptacles, data patch, cable management)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 38400.0,
+     "mid": 76800.0,
+     "high": 153600.0
+    },
+    {
+     "item": "services: 20 A, 120 V circuit per bay level (two pallets)",
+     "qty": 192.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 134400.0,
+     "mid": 192000.0,
+     "high": 355200.0
+    },
+    {
+     "item": "services: Cat6 data drop per pallet position",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 76800.0,
+     "high": 115200.0
+    },
+    {
+     "item": "services: exhaust riser and branch to an exhausted position (beyond the snorkel every option needs)",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 96000.0,
+     "high": 160000.0
+    },
+    {
+     "item": "services: N2 / air tubing riser to a gas position",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 96000.0,
+     "high": 240000.0
+    },
+    {
+     "item": "gantry: UR12e arm",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 357088.0,
+     "mid": 357088.0,
+     "high": 357088.0
+    },
+    {
+     "item": "gantry: Robotiq 2F-85 gripper",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 41920.0,
+     "mid": 47920.0,
+     "high": 47920.0
+    },
+    {
+     "item": "gantry: Robotiq wrist camera",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 78904.0,
+     "mid": 78904.0,
+     "high": 78904.0
+    },
+    {
+     "item": "gantry: linear axis, rack-and-pinion or belt-rack, per metre (Z columns, X beam, Y slide, travel)",
+     "qty": 291.92,
+     "kind": "once",
+     "category": "Robots",
+     "low": 671415.9999999999,
+     "mid": 1342831.9999999998,
+     "high": 2247783.9999999995
+    },
+    {
+     "item": "gantry: engineering, integration, installation and commissioning (1x, 1.5x, 3x the arm's price)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 357088.0,
+     "mid": 535632.0,
+     "high": 1071264.0
+    },
+    {
+     "item": "upkeep: gantry arm, gripper and camera (3 %, 5 %, 8 % a year)",
+     "qty": 8.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 14320.0,
+     "mid": 24160.0,
+     "high": 38720.0
+    },
+    {
+     "item": "upkeep: gantry axes, per metre a year (3 %, 5 %, 8 % of the axis price)",
+     "qty": 291.92,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 20142.479999999996,
+     "mid": 67141.59999999999,
+     "high": 179822.71999999997
+    },
+    {
+     "item": "truck: man-up order picker, 3,000 lb, 48 in forks, mast for a 408 in platform",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 63629.0,
+     "mid": 80000.0,
+     "high": 100000.0
+    },
+    {
+     "item": "truck: wire guidance option (truck side, with end-of-aisle control)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 8000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "truck: battery (lead-acid at the low end, lithium at the high)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 6000.0,
+     "high": 18000.0
+    },
+    {
+     "item": "truck: charger (hardware and its circuit)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 5000.0,
+     "high": 8000.0
+    },
+    {
+     "item": "truck: freight",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 1270.0,
+     "mid": 1270.0,
+     "high": 1270.0
+    },
+    {
+     "item": "truck: removable forks, custom, with the maker's written approval",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 25000.0,
+     "high": 50000.0
+    },
+    {
+     "item": "guidance: guidewire, saw-cut, laid and epoxied, per ft (lanes and spurs)",
+     "qty": 544.61,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 4356.90552,
+     "mid": 8169.1978500000005,
+     "high": 16338.395700000001
+    },
+    {
+     "item": "guidance: line driver (frequency generator), one per two aisles",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 6000.0,
+     "mid": 10000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "floorworks: diamond grinding of the truck aisles to VNA flatness, per ft\u00b2",
+     "qty": 4125.66,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 6188.487318,
+     "mid": 12376.974636,
+     "high": 18565.461954000002
+    },
+    {
+     "item": "floorworks: F-min profileograph survey, two rounds",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 13000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "upkeep: guidance (wire repairs, line driver checks)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 500.0,
+     "mid": 1000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "replacement: truck battery within ten years",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 0.0,
+     "mid": 4000.0,
+     "high": 6000.0
+    },
+    {
+     "item": "upkeep: sprinkler inspection, testing and maintenance for the in-rack system",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 0.0,
+     "mid": 1500.0,
+     "high": 5000.0
+    },
+    {
+     "item": "permit: high-piled storage plan review and site inspection",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 190.0,
+     "mid": 190.0,
+     "high": 190.0
+    },
+    {
+     "item": "upkeep: high-piled storage operational permit",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 60.0,
+     "mid": 60.0,
+     "high": 60.0
+    },
+    {
+     "item": "permit: fire protection engineer's high-piled storage report and sprinkler design",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 5000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "safety: Powered industrial truck operator training and practical evaluation (29 CFR 1910.178(l)), per operator",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 450.0,
+     "mid": 825.0,
+     "high": 1200.0
+    },
+    {
+     "item": "upkeep: Operator re-evaluation every 3 years (1910.178(l)(4)(iii)), per operator per year",
+     "qty": 3.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 150.0,
+     "mid": 277.5,
+     "high": 405.0
+    },
+    {
+     "item": "staff: Daily pre-use examination of the truck (1910.178(q)(7)), staff hours",
+     "qty": 42.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 2513.28,
+     "mid": 2884.98,
+     "high": 3256.6800000000003
+    },
+    {
+     "item": "staff: Second trained person on the floor whenever someone is raised, to work the manual lowering valve and call for help, staff hours",
+     "qty": 6480.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 387763.2,
+     "mid": 445111.2,
+     "high": 502459.2
+    },
+    {
+     "item": "safety: Written truck rescue plan and drills (stuck platform, fall into the harness, fire below), with the robots' hold",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 957.0,
+     "mid": 1409.0,
+     "high": 1861.0
+    },
+    {
+     "item": "upkeep: Rescue plan upkeep and drills, yearly",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 429.5,
+     "mid": 429.5,
+     "high": 429.5
+    },
+    {
+     "item": "safety: Controlled-descent rescue kit kept on the truck, for a platform that won't lower by either means",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 2500.0,
+     "high": 3500.0
+    },
+    {
+     "item": "safety: Full-body harness (ANSI Z359.11), one per rider; the truck comes with its own tether",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 749.8499999999999,
+     "mid": 749.8499999999999,
+     "high": 749.8499999999999
+    },
+    {
+     "item": "safety: Fall-protection training, authorized person, per rider",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1080.0,
+     "mid": 1080.0,
+     "high": 1080.0
+    },
+    {
+     "item": "safety: Tool tethers and lidded parts bag for work at the pallet",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 165.0,
+     "mid": 195.0,
+     "high": 225.0
+    },
+    {
+     "item": "safety: Drop zone: chains and OVERHEAD WORK signs at both ends of the aisle (no one under an elevated truck, 1910.178(m)(2))",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3200.0,
+     "mid": 3200.0,
+     "high": 3200.0
+    },
+    {
+     "item": "safety: Personal gas monitor on the platform (O2 and %LEL calibrated for hydrogen), plus bump tests",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1200.0,
+     "mid": 2100.0,
+     "high": 3000.0
+    },
+    {
+     "item": "upkeep: Personal gas monitor calibration and sensors",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 200.0,
+     "mid": 350.0,
+     "high": 500.0
+    },
+    {
+     "item": "safety: Pedestrian exclusion at each end of the very narrow aisle: gate or light curtain with signals, tied to the truck and gantry zones",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 24000.0,
+     "mid": 44000.0,
+     "high": 64000.0
+    },
+    {
+     "item": "safety: In-aisle pedestrian/obstacle detection on the truck (Crown's in-aisle pedestrian detection or ProximityAssist)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3000.0,
+     "mid": 6500.0,
+     "high": 10000.0
+    },
+    {
+     "item": "safety: UL EE rating option on the truck (Crown SP 1500 option 35)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 10000.0,
+     "high": 15000.0
+    },
+    {
+     "item": "safety: Truck bonding: sprung ground shoe(s), bond lamp and check before powder is opened at height",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 866.0,
+     "high": 1116.0
+    },
+    {
+     "item": "safety: Truck charging area per 1910.178(g): designated spot, guard against truck damage, ventilation, out of the racking, 10 ft from combustibles",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3250.0,
+     "high": 5000.0
+    },
+    {
+     "item": "upkeep: Truck planned maintenance by the dealer (1910.178(q)(1): repairs by authorized personnel)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 1500.0,
+     "mid": 2750.0,
+     "high": 4000.0
+    },
+    {
+     "item": "safety: Rack column protectors on aisle-facing uprights",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3200.0,
+     "mid": 6400.0,
+     "high": 9600.0
+    },
+    {
+     "item": "safety: End-of-row guard rails",
+     "qty": 16.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6400.0,
+     "mid": 12800.0,
+     "high": 19200.0
+    },
+    {
+     "item": "safety: Rack seismic design: MH16.1-2023 / IBC 2209 / ASCE 7 15.5.3, sealed calculations for the permit, incl. any connection to the building",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8000.0,
+     "mid": 16500.0,
+     "high": 25000.0
+    },
+    {
+     "item": "safety: Heavy-duty anchors and base plates (about 11.7:1 height to depth, over HSG76's 10:1 for special guidance)",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6400.0,
+     "mid": 12800.0,
+     "high": 19200.0
+    },
+    {
+     "item": "safety: Instrument restraint on every pallet so a 20 degree tilt drops nothing (SDC D practice)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 19200.0,
+     "mid": 48000.0,
+     "high": 76800.0
+    },
+    {
+     "item": "safety: Load plaques",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 200.0,
+     "mid": 340.0,
+     "high": 480.0
+    },
+    {
+     "item": "upkeep: Rack inspection by a competent person at least yearly and after any impact or earthquake",
+     "qty": 4.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 3200.0,
+     "mid": 6600.0,
+     "high": 10000.0
+    },
+    {
+     "item": "safety: In-rack sprinklers or other approved protection, if the fire code official treats the racks as high-piled storage over 12 ft",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 300000.0,
+     "high": 480000.0
+    },
+    {
+     "item": "safety: Gantry Z axes: redundant holding brakes with a cyclic brake test (safe brake control)",
+     "qty": 16.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 24000.0,
+     "mid": 52000.0,
+     "high": 80000.0
+    },
+    {
+     "item": "safety: Truck-gantry zone interlock: safety PLC, truck presence sensing, safe-park monitoring, PL d (ISO 13849-1), reset outside the zone",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 64000.0,
+     "mid": 132000.0,
+     "high": 200000.0
+    },
+    {
+     "item": "safety: Risk assessment and validation of the gantry cells (ISO 10218-2:2025 / ANSI/A3 R15.06-2025) by an integrator",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 60000.0,
+     "mid": 110000.0,
+     "high": 160000.0
+    },
+    {
+     "item": "staff: Yearly functional test of the interlocks and brakes, staff hours",
+     "qty": 64.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 3829.76,
+     "mid": 4396.16,
+     "high": 4962.56
+    },
+    {
+     "item": "safety: Safety laser scanner on the floor under each gantry's working envelope",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 24000.0,
+     "mid": 36000.0,
+     "high": 48000.0
+    },
+    {
+     "item": "safety: Hydrogen heads at each gantry's park, interlocked: at 10 % LEL the gantry de-energizes or drives down and the truck won't raise a person",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 20000.0,
+     "mid": 28000.0,
+     "high": 36000.0
+    },
+    {
+     "item": "safety: Floor-level lockout point per pallet circuit: labelled breaker with a lockout device (the panel is fit-out)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 7680.0,
+     "mid": 15360.0,
+     "high": 23040.0
+    },
+    {
+     "item": "safety: Floor-level padlockable isolation valve with bleed for each pallet gas drop, plus an excess-flow valve",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8160.0,
+     "mid": 18480.0,
+     "high": 28800.0
+    },
+    {
+     "item": "safety: O2 monitors along the aisle at floor level (argon pools low)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 21760.0,
+     "mid": 23660.0,
+     "high": 25560.0
+    },
+    {
+     "item": "upkeep: MEWP (scissor) rented for ceiling items: the order picker is built for order picking, not as an aerial platform",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 2000.0,
+     "mid": 2000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "safety: Airflow monitor on each exhausted enclosure",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 9600.0,
+     "mid": 14400.0,
+     "high": 19200.0
+    }
+   ],
+   "params": {
+    "labs": 4,
+    "pallets": 384,
+    "systems": 8,
+    "aisles": 4,
+    "lane_m": 103.59,
+    "spur_m": 62.4,
+    "aisle_m2": 383.28,
+    "zone_m2": 509.59,
+    "gantries": 8,
+    "z_columns": 16,
+    "axis_m": 291.92,
+    "ceil_rail_m": 0.0,
+    "floor_rail_m": 0.0,
+    "trucks": 1,
+    "bench_ft": 0.0,
+    "bench_pos": 0,
+    "positions": 192,
+    "area_m2": 1495.59
+   }
+  },
+  "A3": {
+   "name": "A3: 384, 4 travelling frames",
+   "family": "fixed_A",
+   "labs": 4,
+   "positions_tray_equivalent": 192,
+   "pallets": 384,
+   "area_m2": 1495.6,
+   "zone_m2": 509.6,
+   "capital": {
+    "low": 2812582.6428380003,
+    "mid": 4458909.822486,
+    "high": 6843689.307654
+   },
+   "yearly_cash": {
+    "low": 77550.948,
+    "mid": 130885.16,
+    "high": 235877.572
+   },
+   "yearly_floor": {
+    "low": 183958.178358,
+    "mid": 653574.991402,
+    "high": 764249.0174059999
+   },
+   "replacements": {
+    "low": 472000.0,
+    "mid": 500000.0,
+    "high": 526000.0
+   },
+   "ten_year": {
+    "low": 5899673.906418,
+    "mid": 12803511.336506,
+    "high": 17370955.201714
+   },
+   "yearly_staff_not_in_totals": {
+    "low": 392191.36000000004,
+    "mid": 450194.26,
+    "high": 508197.16000000003
+   },
+   "ten_year_upkeep": 1808851.6,
+   "ten_year_floor": 6535749.91402,
+   "capital_per_position": {
+    "low": 14648.867931447918,
+    "mid": 23223.48865878125,
+    "high": 35644.21514403125
+   },
+   "ten_year_per_position": {
+    "low": 30727.468262593753,
+    "mid": 66684.95487763542,
+    "high": 90473.7250089271
+   },
+   "by_category": {
+    "Robots": {
+     "low": 1892518.4000000001,
+     "mid": 2659808.8000000003,
+     "high": 3805673.5999999996
+    },
+    "Upkeep": {
+     "low": 77550.948,
+     "mid": 130885.16,
+     "high": 235877.572
+    },
+    "Replacements": {
+     "low": 472000.0,
+     "mid": 500000.0,
+     "high": 526000.0
+    },
+    "Floor": {
+     "low": 183958.178358,
+     "mid": 653574.991402,
+     "high": 764249.0174059999
+    },
+    "Storage": {
+     "low": 254728.0,
+     "mid": 345880.0,
+     "high": 621040.0
+    },
+    "Safety, permits, training": {
+     "low": 233091.85,
+     "mid": 742804.85,
+     "high": 1128801.85
+    },
+    "Services to positions": {
+     "low": 316800.0,
+     "mid": 537600.0,
+     "high": 1024000.0
+    },
+    "Truck, guidance, floor works": {
+     "low": 115444.392838,
+     "mid": 172816.172486,
+     "high": 264173.857654
+    },
+    "Staff hours": {
+     "low": 392191.36000000004,
+     "mid": 450194.26,
+     "high": 508197.16000000003
+    }
+   },
+   "lines": [
+    {
+     "item": "common: mobile manipulator (MiR250 + UR12e + Robotiq 2F-85, cabinet, cameras, integration)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 960000.0,
+     "mid": 1120000.0,
+     "high": 1280000.0
+    },
+    {
+     "item": "upkeep: mobile manipulators (5 % of price a year)",
+     "qty": 8.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 48000.0,
+     "mid": 56000.0,
+     "high": 64000.0
+    },
+    {
+     "item": "replacement: MiR250 base within ten years (design life 5 years or 20,000 h)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 472000.0,
+     "mid": 496000.0,
+     "high": 520000.0
+    },
+    {
+     "item": "floor: space per m\u00b2 a year",
+     "qty": 1495.59,
+     "kind": "yearly",
+     "category": "Floor",
+     "low": 183958.178358,
+     "mid": 653574.991402,
+     "high": 764249.0174059999
+    },
+    {
+     "item": "rack: upright frame, 42 in deep x 38 ft (11.6 m), seismic footplates",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 38912.0,
+     "mid": 54720.0,
+     "high": 72960.0
+    },
+    {
+     "item": "rack: beam pair, 120 in, about 5,600 lb a pair",
+     "qty": 192.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 38400.0,
+     "mid": 38400.0,
+     "high": 49920.0
+    },
+    {
+     "item": "rack: wire deck 46 x 42 in, three per bay level",
+     "qty": 576.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 23616.0,
+     "mid": 25920.0,
+     "high": 54720.0
+    },
+    {
+     "item": "rack: installation labour per pallet position (38 ft frames, seismic anchors, lifts)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 19200.0,
+     "mid": 34560.0,
+     "high": 57600.0
+    },
+    {
+     "item": "permit: building permit for the racks (valuation-based)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 2000.0,
+     "mid": 3200.0,
+     "high": 4800.0
+    },
+    {
+     "item": "permit: special inspection of rack anchors (IBC 1705.13.7)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3000.0,
+     "high": 5000.0
+    },
+    {
+     "item": "structure: ties from upright and gantry-column tops to the roof steel, installed, per system",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 24000.0,
+     "mid": 64000.0,
+     "high": 160000.0
+    },
+    {
+     "item": "structure: building engineer's review of the roof for the ties' seismic loads",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 5000.0,
+     "mid": 15000.0,
+     "high": 30000.0
+    },
+    {
+     "item": "pallet: 48 x 48 in galvanized steel (aluminium at the high end)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 105600.0,
+     "mid": 113280.0,
+     "high": 195840.0
+    },
+    {
+     "item": "pallet: utility box on each pallet (receptacles, data patch, cable management)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 38400.0,
+     "mid": 76800.0,
+     "high": 153600.0
+    },
+    {
+     "item": "services: 20 A, 120 V circuit per bay level (two pallets)",
+     "qty": 192.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 134400.0,
+     "mid": 192000.0,
+     "high": 355200.0
+    },
+    {
+     "item": "services: Cat6 data drop per pallet position",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 76800.0,
+     "high": 115200.0
+    },
+    {
+     "item": "services: exhaust riser and branch to an exhausted position (beyond the snorkel every option needs)",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 96000.0,
+     "high": 160000.0
+    },
+    {
+     "item": "services: N2 / air tubing riser to a gas position",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 96000.0,
+     "high": 240000.0
+    },
+    {
+     "item": "gantry: UR12e arm",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 178544.0,
+     "mid": 178544.0,
+     "high": 178544.0
+    },
+    {
+     "item": "gantry: Robotiq 2F-85 gripper",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 20960.0,
+     "mid": 23960.0,
+     "high": 23960.0
+    },
+    {
+     "item": "gantry: Robotiq wrist camera",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 39452.0,
+     "mid": 39452.0,
+     "high": 39452.0
+    },
+    {
+     "item": "gantry: linear axis, rack-and-pinion or belt-rack, per metre (Z columns, X beam, Y slide, travel)",
+     "qty": 207.99,
+     "kind": "once",
+     "category": "Robots",
+     "low": 478381.6,
+     "mid": 956763.2,
+     "high": 1601538.4
+    },
+    {
+     "item": "gantry: ceiling guide rail for a travelling frame, per metre (hung from the roof steel every 3 m)",
+     "qty": 91.59,
+     "kind": "once",
+     "category": "Robots",
+     "low": 27477.6,
+     "mid": 54955.2,
+     "high": 109910.4
+    },
+    {
+     "item": "gantry: floor rail foundation and grout for a travelling frame, per metre",
+     "qty": 91.59,
+     "kind": "once",
+     "category": "Robots",
+     "low": 9159.2,
+     "mid": 18318.4,
+     "high": 36636.8
+    },
+    {
+     "item": "gantry: engineering, integration, installation and commissioning (1x, 1.5x, 3x the arm's price)",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 178544.0,
+     "mid": 267816.0,
+     "high": 535632.0
+    },
+    {
+     "item": "upkeep: gantry arm, gripper and camera (3 %, 5 %, 8 % a year)",
+     "qty": 4.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 7160.0,
+     "mid": 12080.0,
+     "high": 19360.0
+    },
+    {
+     "item": "upkeep: gantry axes, per metre a year (3 %, 5 %, 8 % of the axis price)",
+     "qty": 207.99,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 14351.447999999999,
+     "mid": 47838.159999999996,
+     "high": 128123.072
+    },
+    {
+     "item": "truck: man-up order picker, 3,000 lb, 48 in forks, mast for a 408 in platform",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 63629.0,
+     "mid": 80000.0,
+     "high": 100000.0
+    },
+    {
+     "item": "truck: wire guidance option (truck side, with end-of-aisle control)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 8000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "truck: battery (lead-acid at the low end, lithium at the high)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 6000.0,
+     "high": 18000.0
+    },
+    {
+     "item": "truck: charger (hardware and its circuit)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 5000.0,
+     "high": 8000.0
+    },
+    {
+     "item": "truck: freight",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 1270.0,
+     "mid": 1270.0,
+     "high": 1270.0
+    },
+    {
+     "item": "truck: removable forks, custom, with the maker's written approval",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 25000.0,
+     "high": 50000.0
+    },
+    {
+     "item": "guidance: guidewire, saw-cut, laid and epoxied, per ft (lanes and spurs)",
+     "qty": 544.61,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 4356.90552,
+     "mid": 8169.1978500000005,
+     "high": 16338.395700000001
+    },
+    {
+     "item": "guidance: line driver (frequency generator), one per two aisles",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 6000.0,
+     "mid": 10000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "floorworks: diamond grinding of the truck aisles to VNA flatness, per ft\u00b2",
+     "qty": 4125.66,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 6188.487318,
+     "mid": 12376.974636,
+     "high": 18565.461954000002
+    },
+    {
+     "item": "floorworks: F-min profileograph survey, two rounds",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 13000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "upkeep: guidance (wire repairs, line driver checks)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 500.0,
+     "mid": 1000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "replacement: truck battery within ten years",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 0.0,
+     "mid": 4000.0,
+     "high": 6000.0
+    },
+    {
+     "item": "upkeep: sprinkler inspection, testing and maintenance for the in-rack system",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 0.0,
+     "mid": 1500.0,
+     "high": 5000.0
+    },
+    {
+     "item": "permit: high-piled storage plan review and site inspection",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 190.0,
+     "mid": 190.0,
+     "high": 190.0
+    },
+    {
+     "item": "upkeep: high-piled storage operational permit",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 60.0,
+     "mid": 60.0,
+     "high": 60.0
+    },
+    {
+     "item": "permit: fire protection engineer's high-piled storage report and sprinkler design",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 5000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "safety: Powered industrial truck operator training and practical evaluation (29 CFR 1910.178(l)), per operator",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 450.0,
+     "mid": 825.0,
+     "high": 1200.0
+    },
+    {
+     "item": "upkeep: Operator re-evaluation every 3 years (1910.178(l)(4)(iii)), per operator per year",
+     "qty": 3.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 150.0,
+     "mid": 277.5,
+     "high": 405.0
+    },
+    {
+     "item": "staff: Daily pre-use examination of the truck (1910.178(q)(7)), staff hours",
+     "qty": 42.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 2513.28,
+     "mid": 2884.98,
+     "high": 3256.6800000000003
+    },
+    {
+     "item": "staff: Second trained person on the floor whenever someone is raised, to work the manual lowering valve and call for help, staff hours",
+     "qty": 6480.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 387763.2,
+     "mid": 445111.2,
+     "high": 502459.2
+    },
+    {
+     "item": "safety: Written truck rescue plan and drills (stuck platform, fall into the harness, fire below), with the robots' hold",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 957.0,
+     "mid": 1409.0,
+     "high": 1861.0
+    },
+    {
+     "item": "upkeep: Rescue plan upkeep and drills, yearly",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 429.5,
+     "mid": 429.5,
+     "high": 429.5
+    },
+    {
+     "item": "safety: Controlled-descent rescue kit kept on the truck, for a platform that won't lower by either means",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 2500.0,
+     "high": 3500.0
+    },
+    {
+     "item": "safety: Full-body harness (ANSI Z359.11), one per rider; the truck comes with its own tether",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 749.8499999999999,
+     "mid": 749.8499999999999,
+     "high": 749.8499999999999
+    },
+    {
+     "item": "safety: Fall-protection training, authorized person, per rider",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1080.0,
+     "mid": 1080.0,
+     "high": 1080.0
+    },
+    {
+     "item": "safety: Tool tethers and lidded parts bag for work at the pallet",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 165.0,
+     "mid": 195.0,
+     "high": 225.0
+    },
+    {
+     "item": "safety: Drop zone: chains and OVERHEAD WORK signs at both ends of the aisle (no one under an elevated truck, 1910.178(m)(2))",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3200.0,
+     "mid": 3200.0,
+     "high": 3200.0
+    },
+    {
+     "item": "safety: Personal gas monitor on the platform (O2 and %LEL calibrated for hydrogen), plus bump tests",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1200.0,
+     "mid": 2100.0,
+     "high": 3000.0
+    },
+    {
+     "item": "upkeep: Personal gas monitor calibration and sensors",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 200.0,
+     "mid": 350.0,
+     "high": 500.0
+    },
+    {
+     "item": "safety: Pedestrian exclusion at each end of the very narrow aisle: gate or light curtain with signals, tied to the truck and gantry zones",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 24000.0,
+     "mid": 44000.0,
+     "high": 64000.0
+    },
+    {
+     "item": "safety: In-aisle pedestrian/obstacle detection on the truck (Crown's in-aisle pedestrian detection or ProximityAssist)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3000.0,
+     "mid": 6500.0,
+     "high": 10000.0
+    },
+    {
+     "item": "safety: UL EE rating option on the truck (Crown SP 1500 option 35)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 10000.0,
+     "high": 15000.0
+    },
+    {
+     "item": "safety: Truck bonding: sprung ground shoe(s), bond lamp and check before powder is opened at height",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 866.0,
+     "high": 1116.0
+    },
+    {
+     "item": "safety: Truck charging area per 1910.178(g): designated spot, guard against truck damage, ventilation, out of the racking, 10 ft from combustibles",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3250.0,
+     "high": 5000.0
+    },
+    {
+     "item": "upkeep: Truck planned maintenance by the dealer (1910.178(q)(1): repairs by authorized personnel)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 1500.0,
+     "mid": 2750.0,
+     "high": 4000.0
+    },
+    {
+     "item": "safety: Rack column protectors on aisle-facing uprights",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3200.0,
+     "mid": 6400.0,
+     "high": 9600.0
+    },
+    {
+     "item": "safety: End-of-row guard rails",
+     "qty": 16.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6400.0,
+     "mid": 12800.0,
+     "high": 19200.0
+    },
+    {
+     "item": "safety: Rack seismic design: MH16.1-2023 / IBC 2209 / ASCE 7 15.5.3, sealed calculations for the permit, incl. any connection to the building",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8000.0,
+     "mid": 16500.0,
+     "high": 25000.0
+    },
+    {
+     "item": "safety: Heavy-duty anchors and base plates (about 11.7:1 height to depth, over HSG76's 10:1 for special guidance)",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6400.0,
+     "mid": 12800.0,
+     "high": 19200.0
+    },
+    {
+     "item": "safety: Instrument restraint on every pallet so a 20 degree tilt drops nothing (SDC D practice)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 19200.0,
+     "mid": 48000.0,
+     "high": 76800.0
+    },
+    {
+     "item": "safety: Load plaques",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 200.0,
+     "mid": 340.0,
+     "high": 480.0
+    },
+    {
+     "item": "upkeep: Rack inspection by a competent person at least yearly and after any impact or earthquake",
+     "qty": 4.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 3200.0,
+     "mid": 6600.0,
+     "high": 10000.0
+    },
+    {
+     "item": "safety: In-rack sprinklers or other approved protection, if the fire code official treats the racks as high-piled storage over 12 ft",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 300000.0,
+     "high": 480000.0
+    },
+    {
+     "item": "safety: Gantry Z axes: redundant holding brakes with a cyclic brake test (safe brake control)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 12000.0,
+     "mid": 26000.0,
+     "high": 40000.0
+    },
+    {
+     "item": "safety: Truck-gantry zone interlock: safety PLC, truck presence sensing, safe-park monitoring, PL d (ISO 13849-1), reset outside the zone",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 32000.0,
+     "mid": 66000.0,
+     "high": 100000.0
+    },
+    {
+     "item": "safety: Risk assessment and validation of the gantry cells (ISO 10218-2:2025 / ANSI/A3 R15.06-2025) by an integrator",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 30000.0,
+     "mid": 55000.0,
+     "high": 80000.0
+    },
+    {
+     "item": "staff: Yearly functional test of the interlocks and brakes, staff hours",
+     "qty": 32.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 1914.88,
+     "mid": 2198.08,
+     "high": 2481.28
+    },
+    {
+     "item": "safety: Safety laser scanner on the floor under each gantry's working envelope",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 12000.0,
+     "mid": 18000.0,
+     "high": 24000.0
+    },
+    {
+     "item": "safety: Hydrogen heads at each gantry's park, interlocked: at 10 % LEL the gantry de-energizes or drives down and the truck won't raise a person",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 10000.0,
+     "mid": 14000.0,
+     "high": 18000.0
+    },
+    {
+     "item": "safety: Floor-level lockout point per pallet circuit: labelled breaker with a lockout device (the panel is fit-out)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 7680.0,
+     "mid": 15360.0,
+     "high": 23040.0
+    },
+    {
+     "item": "safety: Floor-level padlockable isolation valve with bleed for each pallet gas drop, plus an excess-flow valve",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8160.0,
+     "mid": 18480.0,
+     "high": 28800.0
+    },
+    {
+     "item": "safety: O2 monitors along the aisle at floor level (argon pools low)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 21760.0,
+     "mid": 23660.0,
+     "high": 25560.0
+    },
+    {
+     "item": "upkeep: MEWP (scissor) rented for ceiling items: the order picker is built for order picking, not as an aerial platform",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 2000.0,
+     "mid": 2000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "safety: Airflow monitor on each exhausted enclosure",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 9600.0,
+     "mid": 14400.0,
+     "high": 19200.0
+    }
+   ],
+   "params": {
+    "labs": 4,
+    "pallets": 384,
+    "systems": 8,
+    "aisles": 4,
+    "lane_m": 103.59,
+    "spur_m": 62.4,
+    "aisle_m2": 383.28,
+    "zone_m2": 509.59,
+    "gantries": 4,
+    "z_columns": 8,
+    "axis_m": 207.99,
+    "ceil_rail_m": 91.59,
+    "floor_rail_m": 91.59,
+    "trucks": 1,
+    "bench_ft": 0.0,
+    "bench_pos": 0,
+    "positions": 192,
+    "area_m2": 1495.59
+   }
+  },
+  "B2": {
+   "name": "B2: 384, 4 portals",
+   "family": "fixed_B",
+   "labs": 4,
+   "positions_tray_equivalent": 192,
+   "pallets": 384,
+   "area_m2": 1328.6,
+   "zone_m2": 342.6,
+   "capital": {
+    "low": 2871235.0220936,
+    "mid": 4592804.2755112,
+    "high": 7054365.8783368
+   },
+   "yearly_cash": {
+    "low": 80971.14,
+    "mid": 142285.8,
+    "high": 266411.45999999996
+   },
+   "yearly_floor": {
+    "low": 163412.000058,
+    "mid": 580577.593702,
+    "high": 678890.5043060001
+   },
+   "replacements": {
+    "low": 472000.0,
+    "mid": 500000.0,
+    "high": 526000.0
+   },
+   "ten_year": {
+    "low": 5787066.4226736,
+    "mid": 12321438.212531198,
+    "high": 17033385.5213968
+   },
+   "yearly_staff_not_in_totals": {
+    "low": 392191.36000000004,
+    "mid": 450194.26,
+    "high": 508197.16000000003
+   },
+   "ten_year_upkeep": 1922858.0,
+   "ten_year_floor": 5805775.93702,
+   "capital_per_position": {
+    "low": 14954.349073404168,
+    "mid": 23920.85560162083,
+    "high": 36741.488949670835
+   },
+   "ten_year_per_position": {
+    "low": 30140.970951425,
+    "mid": 64174.15735693332,
+    "high": 88715.54959060834
+   },
+   "by_category": {
+    "Robots": {
+     "low": 1969888.0,
+     "mid": 2814548.0,
+     "high": 4040800.0
+    },
+    "Upkeep": {
+     "low": 80971.14,
+     "mid": 142285.8,
+     "high": 266411.45999999996
+    },
+    "Replacements": {
+     "low": 472000.0,
+     "mid": 500000.0,
+     "high": 526000.0
+    },
+    "Floor": {
+     "low": 163412.000058,
+     "mid": 580577.593702,
+     "high": 678890.5043060001
+    },
+    "Storage": {
+     "low": 254728.0,
+     "mid": 345880.0,
+     "high": 621040.0
+    },
+    "Safety, permits, training": {
+     "low": 220611.85,
+     "mid": 733374.85,
+     "high": 1122421.85
+    },
+    "Services to positions": {
+     "low": 316800.0,
+     "mid": 537600.0,
+     "high": 1024000.0
+    },
+    "Truck, guidance, floor works": {
+     "low": 109207.17209359999,
+     "mid": 161401.42551119998,
+     "high": 246104.0283368
+    },
+    "Staff hours": {
+     "low": 392191.36000000004,
+     "mid": 450194.26,
+     "high": 508197.16000000003
+    }
+   },
+   "lines": [
+    {
+     "item": "common: mobile manipulator (MiR250 + UR12e + Robotiq 2F-85, cabinet, cameras, integration)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 960000.0,
+     "mid": 1120000.0,
+     "high": 1280000.0
+    },
+    {
+     "item": "upkeep: mobile manipulators (5 % of price a year)",
+     "qty": 8.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 48000.0,
+     "mid": 56000.0,
+     "high": 64000.0
+    },
+    {
+     "item": "replacement: MiR250 base within ten years (design life 5 years or 20,000 h)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 472000.0,
+     "mid": 496000.0,
+     "high": 520000.0
+    },
+    {
+     "item": "floor: space per m\u00b2 a year",
+     "qty": 1328.55,
+     "kind": "yearly",
+     "category": "Floor",
+     "low": 163412.000058,
+     "mid": 580577.593702,
+     "high": 678890.5043060001
+    },
+    {
+     "item": "rack: upright frame, 42 in deep x 38 ft (11.6 m), seismic footplates",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 38912.0,
+     "mid": 54720.0,
+     "high": 72960.0
+    },
+    {
+     "item": "rack: beam pair, 120 in, about 5,600 lb a pair",
+     "qty": 192.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 38400.0,
+     "mid": 38400.0,
+     "high": 49920.0
+    },
+    {
+     "item": "rack: wire deck 46 x 42 in, three per bay level",
+     "qty": 576.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 23616.0,
+     "mid": 25920.0,
+     "high": 54720.0
+    },
+    {
+     "item": "rack: installation labour per pallet position (38 ft frames, seismic anchors, lifts)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 19200.0,
+     "mid": 34560.0,
+     "high": 57600.0
+    },
+    {
+     "item": "permit: building permit for the racks (valuation-based)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 2000.0,
+     "mid": 3200.0,
+     "high": 4800.0
+    },
+    {
+     "item": "permit: special inspection of rack anchors (IBC 1705.13.7)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3000.0,
+     "high": 5000.0
+    },
+    {
+     "item": "structure: ties from upright and gantry-column tops to the roof steel, installed, per system",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 24000.0,
+     "mid": 64000.0,
+     "high": 160000.0
+    },
+    {
+     "item": "structure: building engineer's review of the roof for the ties' seismic loads",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 5000.0,
+     "mid": 15000.0,
+     "high": 30000.0
+    },
+    {
+     "item": "pallet: 48 x 48 in galvanized steel (aluminium at the high end)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 105600.0,
+     "mid": 113280.0,
+     "high": 195840.0
+    },
+    {
+     "item": "pallet: utility box on each pallet (receptacles, data patch, cable management)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 38400.0,
+     "mid": 76800.0,
+     "high": 153600.0
+    },
+    {
+     "item": "services: 20 A, 120 V circuit per bay level (two pallets)",
+     "qty": 192.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 134400.0,
+     "mid": 192000.0,
+     "high": 355200.0
+    },
+    {
+     "item": "services: Cat6 data drop per pallet position",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 76800.0,
+     "high": 115200.0
+    },
+    {
+     "item": "services: exhaust riser and branch to an exhausted position (beyond the snorkel every option needs)",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 96000.0,
+     "high": 160000.0
+    },
+    {
+     "item": "services: N2 / air tubing riser to a gas position",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 96000.0,
+     "high": 240000.0
+    },
+    {
+     "item": "gantry: UR12e arm",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 178544.0,
+     "mid": 178544.0,
+     "high": 178544.0
+    },
+    {
+     "item": "gantry: Robotiq 2F-85 gripper",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 20960.0,
+     "mid": 23960.0,
+     "high": 23960.0
+    },
+    {
+     "item": "gantry: Robotiq wrist camera",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 39452.0,
+     "mid": 39452.0,
+     "high": 39452.0
+    },
+    {
+     "item": "gantry: linear axis, rack-and-pinion or belt-rack, per metre (Z columns, X beam, Y slide, travel)",
+     "qty": 257.56,
+     "kind": "once",
+     "category": "Robots",
+     "low": 592388.0,
+     "mid": 1184776.0,
+     "high": 1983212.0
+    },
+    {
+     "item": "gantry: engineering, integration, installation and commissioning (1x, 1.5x, 3x the arm's price)",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 178544.0,
+     "mid": 267816.0,
+     "high": 535632.0
+    },
+    {
+     "item": "upkeep: gantry arm, gripper and camera (3 %, 5 %, 8 % a year)",
+     "qty": 4.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 7160.0,
+     "mid": 12080.0,
+     "high": 19360.0
+    },
+    {
+     "item": "upkeep: gantry axes, per metre a year (3 %, 5 %, 8 % of the axis price)",
+     "qty": 257.56,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 17771.64,
+     "mid": 59238.8,
+     "high": 158656.96
+    },
+    {
+     "item": "truck: man-up order picker, 3,000 lb, 48 in forks, mast for a 408 in platform",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 63629.0,
+     "mid": 80000.0,
+     "high": 100000.0
+    },
+    {
+     "item": "truck: wire guidance option (truck side, with end-of-aisle control)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 8000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "truck: battery (lead-acid at the low end, lithium at the high)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 6000.0,
+     "high": 18000.0
+    },
+    {
+     "item": "truck: charger (hardware and its circuit)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 5000.0,
+     "high": 8000.0
+    },
+    {
+     "item": "truck: freight",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 1270.0,
+     "mid": 1270.0,
+     "high": 1270.0
+    },
+    {
+     "item": "truck: removable forks, custom, with the maker's written approval",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 25000.0,
+     "high": 50000.0
+    },
+    {
+     "item": "guidance: guidewire, saw-cut, laid and epoxied, per ft (lanes and spurs)",
+     "qty": 484.92,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3879.349408,
+     "mid": 7273.78014,
+     "high": 14547.56028
+    },
+    {
+     "item": "guidance: line driver (frequency generator), one per two aisles",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 5000.0,
+     "high": 8000.0
+    },
+    {
+     "item": "floorworks: diamond grinding of the truck aisles to VNA flatness, per ft\u00b2",
+     "qty": 2285.88,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3428.8226855999997,
+     "mid": 6857.645371199999,
+     "high": 10286.468056799999
+    },
+    {
+     "item": "floorworks: F-min profileograph survey, two rounds",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 13000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "upkeep: guidance (wire repairs, line driver checks)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 500.0,
+     "mid": 1000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "replacement: truck battery within ten years",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 0.0,
+     "mid": 4000.0,
+     "high": 6000.0
+    },
+    {
+     "item": "upkeep: sprinkler inspection, testing and maintenance for the in-rack system",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 0.0,
+     "mid": 1500.0,
+     "high": 5000.0
+    },
+    {
+     "item": "permit: high-piled storage plan review and site inspection",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 190.0,
+     "mid": 190.0,
+     "high": 190.0
+    },
+    {
+     "item": "upkeep: high-piled storage operational permit",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 60.0,
+     "mid": 60.0,
+     "high": 60.0
+    },
+    {
+     "item": "permit: fire protection engineer's high-piled storage report and sprinkler design",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 5000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "safety: Powered industrial truck operator training and practical evaluation (29 CFR 1910.178(l)), per operator",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 450.0,
+     "mid": 825.0,
+     "high": 1200.0
+    },
+    {
+     "item": "upkeep: Operator re-evaluation every 3 years (1910.178(l)(4)(iii)), per operator per year",
+     "qty": 3.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 150.0,
+     "mid": 277.5,
+     "high": 405.0
+    },
+    {
+     "item": "staff: Daily pre-use examination of the truck (1910.178(q)(7)), staff hours",
+     "qty": 42.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 2513.28,
+     "mid": 2884.98,
+     "high": 3256.6800000000003
+    },
+    {
+     "item": "staff: Second trained person on the floor whenever someone is raised, to work the manual lowering valve and call for help, staff hours",
+     "qty": 6480.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 387763.2,
+     "mid": 445111.2,
+     "high": 502459.2
+    },
+    {
+     "item": "safety: Written truck rescue plan and drills (stuck platform, fall into the harness, fire below), with the robots' hold",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 957.0,
+     "mid": 1409.0,
+     "high": 1861.0
+    },
+    {
+     "item": "upkeep: Rescue plan upkeep and drills, yearly",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 429.5,
+     "mid": 429.5,
+     "high": 429.5
+    },
+    {
+     "item": "safety: Controlled-descent rescue kit kept on the truck, for a platform that won't lower by either means",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 2500.0,
+     "high": 3500.0
+    },
+    {
+     "item": "safety: Full-body harness (ANSI Z359.11), one per rider; the truck comes with its own tether",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 749.8499999999999,
+     "mid": 749.8499999999999,
+     "high": 749.8499999999999
+    },
+    {
+     "item": "safety: Fall-protection training, authorized person, per rider",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1080.0,
+     "mid": 1080.0,
+     "high": 1080.0
+    },
+    {
+     "item": "safety: Tool tethers and lidded parts bag for work at the pallet",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 165.0,
+     "mid": 195.0,
+     "high": 225.0
+    },
+    {
+     "item": "safety: Drop zone: chains and OVERHEAD WORK signs at both ends of the aisle (no one under an elevated truck, 1910.178(m)(2))",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1600.0,
+     "mid": 1600.0,
+     "high": 1600.0
+    },
+    {
+     "item": "safety: Personal gas monitor on the platform (O2 and %LEL calibrated for hydrogen), plus bump tests",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1200.0,
+     "mid": 2100.0,
+     "high": 3000.0
+    },
+    {
+     "item": "upkeep: Personal gas monitor calibration and sensors",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 200.0,
+     "mid": 350.0,
+     "high": 500.0
+    },
+    {
+     "item": "safety: Pedestrian exclusion at each end of the very narrow aisle: gate or light curtain with signals, tied to the truck and gantry zones",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 12000.0,
+     "mid": 22000.0,
+     "high": 32000.0
+    },
+    {
+     "item": "safety: In-aisle pedestrian/obstacle detection on the truck (Crown's in-aisle pedestrian detection or ProximityAssist)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3000.0,
+     "mid": 6500.0,
+     "high": 10000.0
+    },
+    {
+     "item": "safety: UL EE rating option on the truck (Crown SP 1500 option 35)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 10000.0,
+     "high": 15000.0
+    },
+    {
+     "item": "safety: Truck bonding: sprung ground shoe(s), bond lamp and check before powder is opened at height",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 866.0,
+     "high": 1116.0
+    },
+    {
+     "item": "safety: Truck charging area per 1910.178(g): designated spot, guard against truck damage, ventilation, out of the racking, 10 ft from combustibles",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3250.0,
+     "high": 5000.0
+    },
+    {
+     "item": "upkeep: Truck planned maintenance by the dealer (1910.178(q)(1): repairs by authorized personnel)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 1500.0,
+     "mid": 2750.0,
+     "high": 4000.0
+    },
+    {
+     "item": "safety: Rack column protectors on aisle-facing uprights",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3200.0,
+     "mid": 6400.0,
+     "high": 9600.0
+    },
+    {
+     "item": "safety: End-of-row guard rails",
+     "qty": 16.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6400.0,
+     "mid": 12800.0,
+     "high": 19200.0
+    },
+    {
+     "item": "safety: Rack seismic design: MH16.1-2023 / IBC 2209 / ASCE 7 15.5.3, sealed calculations for the permit, incl. any connection to the building",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8000.0,
+     "mid": 16500.0,
+     "high": 25000.0
+    },
+    {
+     "item": "safety: Heavy-duty anchors and base plates (about 11.7:1 height to depth, over HSG76's 10:1 for special guidance)",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6400.0,
+     "mid": 12800.0,
+     "high": 19200.0
+    },
+    {
+     "item": "safety: Instrument restraint on every pallet so a 20 degree tilt drops nothing (SDC D practice)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 19200.0,
+     "mid": 48000.0,
+     "high": 76800.0
+    },
+    {
+     "item": "safety: Load plaques",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 200.0,
+     "mid": 340.0,
+     "high": 480.0
+    },
+    {
+     "item": "upkeep: Rack inspection by a competent person at least yearly and after any impact or earthquake",
+     "qty": 4.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 3200.0,
+     "mid": 6600.0,
+     "high": 10000.0
+    },
+    {
+     "item": "safety: In-rack sprinklers or other approved protection, if the fire code official treats the racks as high-piled storage over 12 ft",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 300000.0,
+     "high": 480000.0
+    },
+    {
+     "item": "safety: Gantry Z axes: redundant holding brakes with a cyclic brake test (safe brake control)",
+     "qty": 16.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 24000.0,
+     "mid": 52000.0,
+     "high": 80000.0
+    },
+    {
+     "item": "safety: Truck-gantry zone interlock: safety PLC, truck presence sensing, safe-park monitoring, PL d (ISO 13849-1), reset outside the zone",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 32000.0,
+     "mid": 66000.0,
+     "high": 100000.0
+    },
+    {
+     "item": "safety: Risk assessment and validation of the gantry cells (ISO 10218-2:2025 / ANSI/A3 R15.06-2025) by an integrator",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 30000.0,
+     "mid": 55000.0,
+     "high": 80000.0
+    },
+    {
+     "item": "staff: Yearly functional test of the interlocks and brakes, staff hours",
+     "qty": 32.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 1914.88,
+     "mid": 2198.08,
+     "high": 2481.28
+    },
+    {
+     "item": "safety: Safety laser scanner on the floor under each gantry's working envelope",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 12000.0,
+     "mid": 18000.0,
+     "high": 24000.0
+    },
+    {
+     "item": "safety: Hydrogen heads at each gantry's park, interlocked: at 10 % LEL the gantry de-energizes or drives down and the truck won't raise a person",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 10000.0,
+     "mid": 14000.0,
+     "high": 18000.0
+    },
+    {
+     "item": "safety: Floor-level lockout point per pallet circuit: labelled breaker with a lockout device (the panel is fit-out)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 7680.0,
+     "mid": 15360.0,
+     "high": 23040.0
+    },
+    {
+     "item": "safety: Floor-level padlockable isolation valve with bleed for each pallet gas drop, plus an excess-flow valve",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8160.0,
+     "mid": 18480.0,
+     "high": 28800.0
+    },
+    {
+     "item": "safety: O2 monitors along the aisle at floor level (argon pools low)",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 10880.0,
+     "mid": 11830.0,
+     "high": 12780.0
+    },
+    {
+     "item": "upkeep: MEWP (scissor) rented for ceiling items: the order picker is built for order picking, not as an aerial platform",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 2000.0,
+     "mid": 2000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "safety: Airflow monitor on each exhausted enclosure",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 9600.0,
+     "mid": 14400.0,
+     "high": 19200.0
+    }
+   ],
+   "params": {
+    "labs": 4,
+    "pallets": 384,
+    "systems": 8,
+    "aisles": 2,
+    "lane_m": 51.8,
+    "spur_m": 96.0,
+    "aisle_m2": 212.36,
+    "zone_m2": 342.55,
+    "gantries": 4,
+    "z_columns": 16,
+    "axis_m": 257.56,
+    "ceil_rail_m": 0.0,
+    "floor_rail_m": 0.0,
+    "trucks": 1,
+    "bench_ft": 0.0,
+    "bench_pos": 0,
+    "positions": 192,
+    "area_m2": 1328.55
+   }
+  },
+  "B3": {
+   "name": "B3: 384, 2 travelling portals",
+   "family": "fixed_B",
+   "labs": 4,
+   "positions_tray_equivalent": 192,
+   "pallets": 384,
+   "area_m2": 1328.6,
+   "zone_m2": 342.6,
+   "capital": {
+    "low": 2527435.4220936,
+    "mid": 4073319.0755112004,
+    "high": 6267125.4783368
+   },
+   "yearly_cash": {
+    "low": 73860.548,
+    "mid": 124477.16,
+    "high": 225211.972
+   },
+   "yearly_floor": {
+    "low": 163412.000058,
+    "mid": 580577.593702,
+    "high": 678890.5043060001
+   },
+   "replacements": {
+    "low": 472000.0,
+    "mid": 500000.0,
+    "high": 526000.0
+   },
+   "ten_year": {
+    "low": 5372160.9026736,
+    "mid": 11623866.6125312,
+    "high": 15834150.2413968
+   },
+   "yearly_staff_not_in_totals": {
+    "low": 391233.92000000004,
+    "mid": 449095.22,
+    "high": 506956.52
+   },
+   "ten_year_upkeep": 1744771.6,
+   "ten_year_floor": 5805775.93702,
+   "capital_per_position": {
+    "low": 13163.7261567375,
+    "mid": 21215.2035182875,
+    "high": 32641.278533004166
+   },
+   "ten_year_per_position": {
+    "low": 27980.004701425,
+    "mid": 60540.97194026667,
+    "high": 82469.532507275
+   },
+   "by_category": {
+    "Robots": {
+     "low": 1680088.4000000001,
+     "mid": 2397562.8000000003,
+     "high": 3404559.5999999996
+    },
+    "Upkeep": {
+     "low": 73860.548,
+     "mid": 124477.16,
+     "high": 225211.972
+    },
+    "Replacements": {
+     "low": 472000.0,
+     "mid": 500000.0,
+     "high": 526000.0
+    },
+    "Floor": {
+     "low": 163412.000058,
+     "mid": 580577.593702,
+     "high": 678890.5043060001
+    },
+    "Storage": {
+     "low": 254728.0,
+     "mid": 345880.0,
+     "high": 621040.0
+    },
+    "Safety, permits, training": {
+     "low": 166611.85,
+     "mid": 630874.85,
+     "high": 971421.85
+    },
+    "Services to positions": {
+     "low": 316800.0,
+     "mid": 537600.0,
+     "high": 1024000.0
+    },
+    "Truck, guidance, floor works": {
+     "low": 109207.17209359999,
+     "mid": 161401.42551119998,
+     "high": 246104.0283368
+    },
+    "Staff hours": {
+     "low": 391233.92000000004,
+     "mid": 449095.22,
+     "high": 506956.52
+    }
+   },
+   "lines": [
+    {
+     "item": "common: mobile manipulator (MiR250 + UR12e + Robotiq 2F-85, cabinet, cameras, integration)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 960000.0,
+     "mid": 1120000.0,
+     "high": 1280000.0
+    },
+    {
+     "item": "upkeep: mobile manipulators (5 % of price a year)",
+     "qty": 8.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 48000.0,
+     "mid": 56000.0,
+     "high": 64000.0
+    },
+    {
+     "item": "replacement: MiR250 base within ten years (design life 5 years or 20,000 h)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 472000.0,
+     "mid": 496000.0,
+     "high": 520000.0
+    },
+    {
+     "item": "floor: space per m\u00b2 a year",
+     "qty": 1328.55,
+     "kind": "yearly",
+     "category": "Floor",
+     "low": 163412.000058,
+     "mid": 580577.593702,
+     "high": 678890.5043060001
+    },
+    {
+     "item": "rack: upright frame, 42 in deep x 38 ft (11.6 m), seismic footplates",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 38912.0,
+     "mid": 54720.0,
+     "high": 72960.0
+    },
+    {
+     "item": "rack: beam pair, 120 in, about 5,600 lb a pair",
+     "qty": 192.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 38400.0,
+     "mid": 38400.0,
+     "high": 49920.0
+    },
+    {
+     "item": "rack: wire deck 46 x 42 in, three per bay level",
+     "qty": 576.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 23616.0,
+     "mid": 25920.0,
+     "high": 54720.0
+    },
+    {
+     "item": "rack: installation labour per pallet position (38 ft frames, seismic anchors, lifts)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 19200.0,
+     "mid": 34560.0,
+     "high": 57600.0
+    },
+    {
+     "item": "permit: building permit for the racks (valuation-based)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 2000.0,
+     "mid": 3200.0,
+     "high": 4800.0
+    },
+    {
+     "item": "permit: special inspection of rack anchors (IBC 1705.13.7)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3000.0,
+     "high": 5000.0
+    },
+    {
+     "item": "structure: ties from upright and gantry-column tops to the roof steel, installed, per system",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 24000.0,
+     "mid": 64000.0,
+     "high": 160000.0
+    },
+    {
+     "item": "structure: building engineer's review of the roof for the ties' seismic loads",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 5000.0,
+     "mid": 15000.0,
+     "high": 30000.0
+    },
+    {
+     "item": "pallet: 48 x 48 in galvanized steel (aluminium at the high end)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 105600.0,
+     "mid": 113280.0,
+     "high": 195840.0
+    },
+    {
+     "item": "pallet: utility box on each pallet (receptacles, data patch, cable management)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 38400.0,
+     "mid": 76800.0,
+     "high": 153600.0
+    },
+    {
+     "item": "services: 20 A, 120 V circuit per bay level (two pallets)",
+     "qty": 192.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 134400.0,
+     "mid": 192000.0,
+     "high": 355200.0
+    },
+    {
+     "item": "services: Cat6 data drop per pallet position",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 76800.0,
+     "high": 115200.0
+    },
+    {
+     "item": "services: exhaust riser and branch to an exhausted position (beyond the snorkel every option needs)",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 96000.0,
+     "high": 160000.0
+    },
+    {
+     "item": "services: N2 / air tubing riser to a gas position",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 48000.0,
+     "mid": 96000.0,
+     "high": 240000.0
+    },
+    {
+     "item": "gantry: UR12e arm",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 89272.0,
+     "mid": 89272.0,
+     "high": 89272.0
+    },
+    {
+     "item": "gantry: Robotiq 2F-85 gripper",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 10480.0,
+     "mid": 11980.0,
+     "high": 11980.0
+    },
+    {
+     "item": "gantry: Robotiq wrist camera",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 19726.0,
+     "mid": 19726.0,
+     "high": 19726.0
+    },
+    {
+     "item": "gantry: linear axis, rack-and-pinion or belt-rack, per metre (Z columns, X beam, Y slide, travel)",
+     "qty": 206.39,
+     "kind": "once",
+     "category": "Robots",
+     "low": 474701.6,
+     "mid": 949403.2,
+     "high": 1589218.4
+    },
+    {
+     "item": "gantry: ceiling guide rail for a travelling frame, per metre (hung from the roof steel every 3 m)",
+     "qty": 91.59,
+     "kind": "once",
+     "category": "Robots",
+     "low": 27477.6,
+     "mid": 54955.2,
+     "high": 109910.4
+    },
+    {
+     "item": "gantry: floor rail foundation and grout for a travelling frame, per metre",
+     "qty": 91.59,
+     "kind": "once",
+     "category": "Robots",
+     "low": 9159.2,
+     "mid": 18318.4,
+     "high": 36636.8
+    },
+    {
+     "item": "gantry: engineering, integration, installation and commissioning (1x, 1.5x, 3x the arm's price)",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 89272.0,
+     "mid": 133908.0,
+     "high": 267816.0
+    },
+    {
+     "item": "upkeep: gantry arm, gripper and camera (3 %, 5 %, 8 % a year)",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 3580.0,
+     "mid": 6040.0,
+     "high": 9680.0
+    },
+    {
+     "item": "upkeep: gantry axes, per metre a year (3 %, 5 %, 8 % of the axis price)",
+     "qty": 206.39,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 14241.047999999999,
+     "mid": 47470.159999999996,
+     "high": 127137.472
+    },
+    {
+     "item": "truck: man-up order picker, 3,000 lb, 48 in forks, mast for a 408 in platform",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 63629.0,
+     "mid": 80000.0,
+     "high": 100000.0
+    },
+    {
+     "item": "truck: wire guidance option (truck side, with end-of-aisle control)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 8000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "truck: battery (lead-acid at the low end, lithium at the high)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 6000.0,
+     "high": 18000.0
+    },
+    {
+     "item": "truck: charger (hardware and its circuit)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 5000.0,
+     "high": 8000.0
+    },
+    {
+     "item": "truck: freight",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 1270.0,
+     "mid": 1270.0,
+     "high": 1270.0
+    },
+    {
+     "item": "truck: removable forks, custom, with the maker's written approval",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 25000.0,
+     "high": 50000.0
+    },
+    {
+     "item": "guidance: guidewire, saw-cut, laid and epoxied, per ft (lanes and spurs)",
+     "qty": 484.92,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3879.349408,
+     "mid": 7273.78014,
+     "high": 14547.56028
+    },
+    {
+     "item": "guidance: line driver (frequency generator), one per two aisles",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3000.0,
+     "mid": 5000.0,
+     "high": 8000.0
+    },
+    {
+     "item": "floorworks: diamond grinding of the truck aisles to VNA flatness, per ft\u00b2",
+     "qty": 2285.88,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 3428.8226855999997,
+     "mid": 6857.645371199999,
+     "high": 10286.468056799999
+    },
+    {
+     "item": "floorworks: F-min profileograph survey, two rounds",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Truck, guidance, floor works",
+     "low": 10000.0,
+     "mid": 13000.0,
+     "high": 16000.0
+    },
+    {
+     "item": "upkeep: guidance (wire repairs, line driver checks)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 500.0,
+     "mid": 1000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "replacement: truck battery within ten years",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 0.0,
+     "mid": 4000.0,
+     "high": 6000.0
+    },
+    {
+     "item": "upkeep: sprinkler inspection, testing and maintenance for the in-rack system",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 0.0,
+     "mid": 1500.0,
+     "high": 5000.0
+    },
+    {
+     "item": "permit: high-piled storage plan review and site inspection",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 190.0,
+     "mid": 190.0,
+     "high": 190.0
+    },
+    {
+     "item": "upkeep: high-piled storage operational permit",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 60.0,
+     "mid": 60.0,
+     "high": 60.0
+    },
+    {
+     "item": "permit: fire protection engineer's high-piled storage report and sprinkler design",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 5000.0,
+     "mid": 12000.0,
+     "high": 20000.0
+    },
+    {
+     "item": "safety: Powered industrial truck operator training and practical evaluation (29 CFR 1910.178(l)), per operator",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 450.0,
+     "mid": 825.0,
+     "high": 1200.0
+    },
+    {
+     "item": "upkeep: Operator re-evaluation every 3 years (1910.178(l)(4)(iii)), per operator per year",
+     "qty": 3.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 150.0,
+     "mid": 277.5,
+     "high": 405.0
+    },
+    {
+     "item": "staff: Daily pre-use examination of the truck (1910.178(q)(7)), staff hours",
+     "qty": 42.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 2513.28,
+     "mid": 2884.98,
+     "high": 3256.6800000000003
+    },
+    {
+     "item": "staff: Second trained person on the floor whenever someone is raised, to work the manual lowering valve and call for help, staff hours",
+     "qty": 6480.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 387763.2,
+     "mid": 445111.2,
+     "high": 502459.2
+    },
+    {
+     "item": "safety: Written truck rescue plan and drills (stuck platform, fall into the harness, fire below), with the robots' hold",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 957.0,
+     "mid": 1409.0,
+     "high": 1861.0
+    },
+    {
+     "item": "upkeep: Rescue plan upkeep and drills, yearly",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 429.5,
+     "mid": 429.5,
+     "high": 429.5
+    },
+    {
+     "item": "safety: Controlled-descent rescue kit kept on the truck, for a platform that won't lower by either means",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 2500.0,
+     "high": 3500.0
+    },
+    {
+     "item": "safety: Full-body harness (ANSI Z359.11), one per rider; the truck comes with its own tether",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 749.8499999999999,
+     "mid": 749.8499999999999,
+     "high": 749.8499999999999
+    },
+    {
+     "item": "safety: Fall-protection training, authorized person, per rider",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1080.0,
+     "mid": 1080.0,
+     "high": 1080.0
+    },
+    {
+     "item": "safety: Tool tethers and lidded parts bag for work at the pallet",
+     "qty": 3.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 165.0,
+     "mid": 195.0,
+     "high": 225.0
+    },
+    {
+     "item": "safety: Drop zone: chains and OVERHEAD WORK signs at both ends of the aisle (no one under an elevated truck, 1910.178(m)(2))",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1600.0,
+     "mid": 1600.0,
+     "high": 1600.0
+    },
+    {
+     "item": "safety: Personal gas monitor on the platform (O2 and %LEL calibrated for hydrogen), plus bump tests",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1200.0,
+     "mid": 2100.0,
+     "high": 3000.0
+    },
+    {
+     "item": "upkeep: Personal gas monitor calibration and sensors",
+     "qty": 2.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 200.0,
+     "mid": 350.0,
+     "high": 500.0
+    },
+    {
+     "item": "safety: Pedestrian exclusion at each end of the very narrow aisle: gate or light curtain with signals, tied to the truck and gantry zones",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 12000.0,
+     "mid": 22000.0,
+     "high": 32000.0
+    },
+    {
+     "item": "safety: In-aisle pedestrian/obstacle detection on the truck (Crown's in-aisle pedestrian detection or ProximityAssist)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3000.0,
+     "mid": 6500.0,
+     "high": 10000.0
+    },
+    {
+     "item": "safety: UL EE rating option on the truck (Crown SP 1500 option 35)",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 10000.0,
+     "high": 15000.0
+    },
+    {
+     "item": "safety: Truck bonding: sprung ground shoe(s), bond lamp and check before powder is opened at height",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 866.0,
+     "high": 1116.0
+    },
+    {
+     "item": "safety: Truck charging area per 1910.178(g): designated spot, guard against truck damage, ventilation, out of the racking, 10 ft from combustibles",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 1500.0,
+     "mid": 3250.0,
+     "high": 5000.0
+    },
+    {
+     "item": "upkeep: Truck planned maintenance by the dealer (1910.178(q)(1): repairs by authorized personnel)",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 1500.0,
+     "mid": 2750.0,
+     "high": 4000.0
+    },
+    {
+     "item": "safety: Rack column protectors on aisle-facing uprights",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 3200.0,
+     "mid": 6400.0,
+     "high": 9600.0
+    },
+    {
+     "item": "safety: End-of-row guard rails",
+     "qty": 16.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6400.0,
+     "mid": 12800.0,
+     "high": 19200.0
+    },
+    {
+     "item": "safety: Rack seismic design: MH16.1-2023 / IBC 2209 / ASCE 7 15.5.3, sealed calculations for the permit, incl. any connection to the building",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8000.0,
+     "mid": 16500.0,
+     "high": 25000.0
+    },
+    {
+     "item": "safety: Heavy-duty anchors and base plates (about 11.7:1 height to depth, over HSG76's 10:1 for special guidance)",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6400.0,
+     "mid": 12800.0,
+     "high": 19200.0
+    },
+    {
+     "item": "safety: Instrument restraint on every pallet so a 20 degree tilt drops nothing (SDC D practice)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 19200.0,
+     "mid": 48000.0,
+     "high": 76800.0
+    },
+    {
+     "item": "safety: Load plaques",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 200.0,
+     "mid": 340.0,
+     "high": 480.0
+    },
+    {
+     "item": "upkeep: Rack inspection by a competent person at least yearly and after any impact or earthquake",
+     "qty": 4.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 3200.0,
+     "mid": 6600.0,
+     "high": 10000.0
+    },
+    {
+     "item": "safety: In-rack sprinklers or other approved protection, if the fire code official treats the racks as high-piled storage over 12 ft",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 0.0,
+     "mid": 300000.0,
+     "high": 480000.0
+    },
+    {
+     "item": "safety: Gantry Z axes: redundant holding brakes with a cyclic brake test (safe brake control)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 12000.0,
+     "mid": 26000.0,
+     "high": 40000.0
+    },
+    {
+     "item": "safety: Truck-gantry zone interlock: safety PLC, truck presence sensing, safe-park monitoring, PL d (ISO 13849-1), reset outside the zone",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 16000.0,
+     "mid": 33000.0,
+     "high": 50000.0
+    },
+    {
+     "item": "safety: Risk assessment and validation of the gantry cells (ISO 10218-2:2025 / ANSI/A3 R15.06-2025) by an integrator",
+     "qty": 1.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 15000.0,
+     "mid": 27500.0,
+     "high": 40000.0
+    },
+    {
+     "item": "staff: Yearly functional test of the interlocks and brakes, staff hours",
+     "qty": 16.0,
+     "kind": "yearly",
+     "category": "Staff hours",
+     "low": 957.44,
+     "mid": 1099.04,
+     "high": 1240.64
+    },
+    {
+     "item": "safety: Safety laser scanner on the floor under each gantry's working envelope",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 6000.0,
+     "mid": 9000.0,
+     "high": 12000.0
+    },
+    {
+     "item": "safety: Hydrogen heads at each gantry's park, interlocked: at 10 % LEL the gantry de-energizes or drives down and the truck won't raise a person",
+     "qty": 2.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 5000.0,
+     "mid": 7000.0,
+     "high": 9000.0
+    },
+    {
+     "item": "safety: Floor-level lockout point per pallet circuit: labelled breaker with a lockout device (the panel is fit-out)",
+     "qty": 384.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 7680.0,
+     "mid": 15360.0,
+     "high": 23040.0
+    },
+    {
+     "item": "safety: Floor-level padlockable isolation valve with bleed for each pallet gas drop, plus an excess-flow valve",
+     "qty": 96.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8160.0,
+     "mid": 18480.0,
+     "high": 28800.0
+    },
+    {
+     "item": "safety: O2 monitors along the aisle at floor level (argon pools low)",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 10880.0,
+     "mid": 11830.0,
+     "high": 12780.0
+    },
+    {
+     "item": "upkeep: MEWP (scissor) rented for ceiling items: the order picker is built for order picking, not as an aerial platform",
+     "qty": 1.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 2000.0,
+     "mid": 2000.0,
+     "high": 2000.0
+    },
+    {
+     "item": "safety: Airflow monitor on each exhausted enclosure",
+     "qty": 32.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 9600.0,
+     "mid": 14400.0,
+     "high": 19200.0
+    }
+   ],
+   "params": {
+    "labs": 4,
+    "pallets": 384,
+    "systems": 8,
+    "aisles": 2,
+    "lane_m": 51.8,
+    "spur_m": 96.0,
+    "aisle_m2": 212.36,
+    "zone_m2": 342.55,
+    "gantries": 2,
+    "z_columns": 8,
+    "axis_m": 206.39,
+    "ceil_rail_m": 91.59,
+    "floor_rail_m": 91.59,
+    "trucks": 1,
+    "bench_ft": 0.0,
+    "bench_pos": 0,
+    "positions": 192,
+    "area_m2": 1328.55
+   }
+  },
+  "VLMx4": {
+   "name": "VLM x4: 8 Shuttles, 180 trays",
+   "family": "vlm",
+   "labs": 4,
+   "positions_tray_equivalent": 180,
+   "pallets": null,
+   "area_m2": 1168.0,
+   "zone_m2": null,
+   "capital": {
+    "low": 3000000.0,
+    "mid": 3536000.0,
+    "high": 4072000.0
+   },
+   "yearly_cash": {
+    "low": 115840.0,
+    "mid": 243440.0,
+    "high": 421440.0
+   },
+   "yearly_floor": {
+    "low": 143664.0,
+    "mid": 510416.0,
+    "high": 596848.0
+   },
+   "replacements": {
+    "low": 472000.0,
+    "mid": 496000.0,
+    "high": 520000.0
+   },
+   "ten_year": {
+    "low": 6067040.0,
+    "mid": 11570560.0,
+    "high": 14774880.0
+   },
+   "yearly_staff_not_in_totals": {
+    "low": 0.0,
+    "mid": 0.0,
+    "high": 0.0
+   },
+   "ten_year_upkeep": 2930400.0,
+   "ten_year_floor": 5104160.0,
+   "capital_per_position": {
+    "low": 16666.666666666668,
+    "mid": 19644.444444444445,
+    "high": 22622.222222222223
+   },
+   "ten_year_per_position": {
+    "low": 33705.77777777778,
+    "mid": 64280.88888888889,
+    "high": 82082.66666666667
+   },
+   "by_category": {
+    "Robots": {
+     "low": 960000.0,
+     "mid": 1120000.0,
+     "high": 1280000.0
+    },
+    "Upkeep": {
+     "low": 115840.0,
+     "mid": 243440.0,
+     "high": 421440.0
+    },
+    "Replacements": {
+     "low": 472000.0,
+     "mid": 496000.0,
+     "high": 520000.0
+    },
+    "Floor": {
+     "low": 143664.0,
+     "mid": 510416.0,
+     "high": 596848.0
+    },
+    "Storage": {
+     "low": 1440000.0,
+     "mid": 1680000.0,
+     "high": 1920000.0
+    },
+    "Services to positions": {
+     "low": 312000.0,
+     "mid": 312000.0,
+     "high": 312000.0
+    },
+    "Safety, permits, training": {
+     "low": 288000.0,
+     "mid": 424000.0,
+     "high": 560000.0
+    }
+   },
+   "lines": [
+    {
+     "item": "common: mobile manipulator (MiR250 + UR12e + Robotiq 2F-85, cabinet, cameras, integration)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 960000.0,
+     "mid": 1120000.0,
+     "high": 1280000.0
+    },
+    {
+     "item": "upkeep: mobile manipulators (5 % of price a year)",
+     "qty": 8.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 48000.0,
+     "mid": 56000.0,
+     "high": 64000.0
+    },
+    {
+     "item": "replacement: MiR250 base within ten years (design life 5 years or 20,000 h)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 472000.0,
+     "mid": 496000.0,
+     "high": 520000.0
+    },
+    {
+     "item": "floor: space per m\u00b2 a year",
+     "qty": 1168.0,
+     "kind": "yearly",
+     "category": "Floor",
+     "low": 143664.0,
+     "mid": 510416.0,
+     "high": 596848.0
+    },
+    {
+     "item": "vlm: Kardex Shuttle XP 500, 9.15 m (30 ft)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Storage",
+     "low": 1440000.0,
+     "mid": 1680000.0,
+     "high": 1920000.0
+    },
+    {
+     "item": "vlm: CombiTac couplings on 12 powered trays and 2 bays",
+     "qty": 56.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 224000.0,
+     "mid": 224000.0,
+     "high": 224000.0
+    },
+    {
+     "item": "vlm: UPSs on the powered trays",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 88000.0,
+     "mid": 88000.0,
+     "high": 88000.0
+    },
+    {
+     "item": "safety: items only the VLM needs (exhaust docks and downcomers, tray and Shuttle lockouts, fire-alarm inputs, hydrogen sensing, work at height, grounding, tray monitors)",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 288000.0,
+     "mid": 424000.0,
+     "high": 560000.0
+    },
+    {
+     "item": "upkeep: VLM-only safety items (lift rental, refresher training, tray monitors)",
+     "qty": 4.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 11200.0,
+     "mid": 13200.0,
+     "high": 15200.0
+    },
+    {
+     "item": "upkeep: Kardex service (3 %, 10 %, 20 % of price a year)",
+     "qty": 8.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 50400.0,
+     "mid": 168000.0,
+     "high": 336000.0
+    },
+    {
+     "item": "upkeep: couplings and UPSs (2 % a year)",
+     "qty": 4.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 6240.0,
+     "mid": 6240.0,
+     "high": 6240.0
+    }
+   ],
+   "params": {
+    "labs": 4,
+    "pallets": 0,
+    "systems": 0,
+    "aisles": 0,
+    "lane_m": 0.0,
+    "spur_m": 0.0,
+    "aisle_m2": 0.0,
+    "zone_m2": 0.0,
+    "gantries": 0,
+    "z_columns": 0,
+    "axis_m": 0.0,
+    "ceil_rail_m": 0.0,
+    "floor_rail_m": 0.0,
+    "trucks": 0,
+    "bench_ft": 0.0,
+    "bench_pos": 0,
+    "positions": 180,
+    "area_m2": 1168.0
+   }
+  },
+  "flat45x4": {
+   "name": "Flat x4: 180 bench positions",
+   "family": "flat",
+   "labs": 4,
+   "positions_tray_equivalent": 180,
+   "pallets": null,
+   "area_m2": 2368.0,
+   "zone_m2": null,
+   "capital": {
+    "low": 1478230.25,
+    "mid": 1854422.35,
+    "high": 2334114.45
+   },
+   "yearly_cash": {
+    "low": 48000.0,
+    "mid": 56000.0,
+    "high": 64000.0
+   },
+   "yearly_floor": {
+    "low": 291264.0,
+    "mid": 1034816.0,
+    "high": 1210048.0
+   },
+   "replacements": {
+    "low": 472000.0,
+    "mid": 496000.0,
+    "high": 520000.0
+   },
+   "ten_year": {
+    "low": 5342870.25,
+    "mid": 13258582.35,
+    "high": 15594594.45
+   },
+   "yearly_staff_not_in_totals": {
+    "low": 0.0,
+    "mid": 0.0,
+    "high": 0.0
+   },
+   "ten_year_upkeep": 1056000.0,
+   "ten_year_floor": 10348160.0,
+   "capital_per_position": {
+    "low": 8212.390277777778,
+    "mid": 10302.34638888889,
+    "high": 12967.302500000002
+   },
+   "ten_year_per_position": {
+    "low": 29682.6125,
+    "mid": 73658.79083333333,
+    "high": 86636.63583333333
+   },
+   "by_category": {
+    "Robots": {
+     "low": 960000.0,
+     "mid": 1120000.0,
+     "high": 1280000.0
+    },
+    "Upkeep": {
+     "low": 48000.0,
+     "mid": 56000.0,
+     "high": 64000.0
+    },
+    "Replacements": {
+     "low": 472000.0,
+     "mid": 496000.0,
+     "high": 520000.0
+    },
+    "Floor": {
+     "low": 291264.0,
+     "mid": 1034816.0,
+     "high": 1210048.0
+    },
+    "Storage": {
+     "low": 361730.25000000006,
+     "mid": 506422.3500000001,
+     "high": 651114.4500000001
+    },
+    "Services to positions": {
+     "low": 148500.0,
+     "mid": 216000.0,
+     "high": 387000.0
+    },
+    "Safety, permits, training": {
+     "low": 8000.0,
+     "mid": 12000.0,
+     "high": 16000.0
+    }
+   },
+   "lines": [
+    {
+     "item": "common: mobile manipulator (MiR250 + UR12e + Robotiq 2F-85, cabinet, cameras, integration)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Robots",
+     "low": 960000.0,
+     "mid": 1120000.0,
+     "high": 1280000.0
+    },
+    {
+     "item": "upkeep: mobile manipulators (5 % of price a year)",
+     "qty": 8.0,
+     "kind": "yearly",
+     "category": "Upkeep",
+     "low": 48000.0,
+     "mid": 56000.0,
+     "high": 64000.0
+    },
+    {
+     "item": "replacement: MiR250 base within ten years (design life 5 years or 20,000 h)",
+     "qty": 8.0,
+     "kind": "once",
+     "category": "Replacements",
+     "low": 472000.0,
+     "mid": 496000.0,
+     "high": 520000.0
+    },
+    {
+     "item": "floor: space per m\u00b2 a year",
+     "qty": 2368.0,
+     "kind": "yearly",
+     "category": "Floor",
+     "low": 291264.0,
+     "mid": 1034816.0,
+     "high": 1210048.0
+    },
+    {
+     "item": "flat: painted-steel lab casework, installed, per linear ft of bench",
+     "qty": 1446.92,
+     "kind": "once",
+     "category": "Storage",
+     "low": 361730.25000000006,
+     "mid": 506422.3500000001,
+     "high": 651114.4500000001
+    },
+    {
+     "item": "services: 20 A, 120 V circuit at each bench position",
+     "qty": 180.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 126000.0,
+     "mid": 180000.0,
+     "high": 333000.0
+    },
+    {
+     "item": "services: Cat6 data drop at each bench position",
+     "qty": 180.0,
+     "kind": "once",
+     "category": "Services to positions",
+     "low": 22500.0,
+     "mid": 36000.0,
+     "high": 54000.0
+    },
+    {
+     "item": "safety: bonded floor plates at two more powder docks",
+     "qty": 4.0,
+     "kind": "once",
+     "category": "Safety, permits, training",
+     "low": 8000.0,
+     "mid": 12000.0,
+     "high": 16000.0
+    }
+   ],
+   "params": {
+    "labs": 4,
+    "pallets": 0,
+    "systems": 0,
+    "aisles": 0,
+    "lane_m": 0.0,
+    "spur_m": 0.0,
+    "aisle_m2": 0.0,
+    "zone_m2": 0.0,
+    "gantries": 0,
+    "z_columns": 0,
+    "axis_m": 0.0,
+    "ceil_rail_m": 0.0,
+    "floor_rail_m": 0.0,
+    "trucks": 0,
+    "bench_ft": 1446.92,
+    "bench_pos": 180,
+    "positions": 180,
+    "area_m2": 2368.0
+   }
+  }
+ }
+}
