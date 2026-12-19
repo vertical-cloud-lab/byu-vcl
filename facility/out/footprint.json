@@ -1,0 +1,126 @@
+{
+ "tall_unit_mm": 15150.0,
+ "trays_per_tall_unit": 44,
+ "trays_total": 352,
+ "clear_needed_ft": 51.2,
+ "pit_under_40ft_m": 3.42,
+ "array_m": [
+  11.92,
+  7.45
+ ],
+ "array_ft2": 956,
+ "shorter_units": [
+  {
+   "clear_ft": 24,
+   "unit_mm": 6850.0,
+   "unit_ft": 22.5,
+   "trays_per_unit": 17,
+   "units_for_same_trays": 21,
+   "array_m": [
+    32.8,
+    7.4
+   ],
+   "array_ft2": 2628,
+   "esfr_unit_mm": 6350.0,
+   "esfr_trays_per_unit": 16,
+   "esfr_units_for_same_trays": 22
+  },
+  {
+   "clear_ft": 28,
+   "unit_mm": 8050.0,
+   "unit_ft": 26.4,
+   "trays_per_unit": 20,
+   "units_for_same_trays": 18,
+   "array_m": [
+    26.8,
+    7.4
+   ],
+   "array_ft2": 2150,
+   "esfr_unit_mm": 7550.0,
+   "esfr_trays_per_unit": 20,
+   "esfr_units_for_same_trays": 18
+  },
+  {
+   "clear_ft": 32,
+   "unit_mm": 9250.0,
+   "unit_ft": 30.3,
+   "trays_per_unit": 24,
+   "units_for_same_trays": 15,
+   "array_m": [
+    23.8,
+    7.4
+   ],
+   "array_ft2": 1911,
+   "esfr_unit_mm": 8750.0,
+   "esfr_trays_per_unit": 23,
+   "esfr_units_for_same_trays": 16
+  },
+  {
+   "clear_ft": 36,
+   "unit_mm": 10450.0,
+   "unit_ft": 34.3,
+   "trays_per_unit": 28,
+   "units_for_same_trays": 13,
+   "array_m": [
+    20.9,
+    7.4
+   ],
+   "array_ft2": 1672,
+   "esfr_unit_mm": 10050.0,
+   "esfr_trays_per_unit": 27,
+   "esfr_units_for_same_trays": 14
+  },
+  {
+   "clear_ft": 40,
+   "unit_mm": 11650.0,
+   "unit_ft": 38.2,
+   "trays_per_unit": 32,
+   "units_for_same_trays": 11,
+   "array_m": [
+    17.9,
+    7.4
+   ],
+   "array_ft2": 1433,
+   "esfr_unit_mm": 11250.0,
+   "esfr_trays_per_unit": 31,
+   "esfr_units_for_same_trays": 12
+  }
+ ],
+ "lab_unit": {
+  "unit_mm": 9150.0,
+  "trays_per_unit": 24,
+  "trays_in_two_units": 48,
+  "clear_needed_ft": 31.5,
+  "clear_needed_esfr_ft": 33.0,
+  "units_for_same_trays": 15,
+  "array_m": [
+   23.8,
+   7.4
+  ],
+  "array_ft2": 1911
+ },
+ "lab_unit_round11": {
+  "unit_mm": 3950.0,
+  "trays_per_unit": 7,
+  "trays_in_two_units": 14,
+  "clear_needed_ft": 14.5,
+  "clear_needed_esfr_ft": 16.0,
+  "units_for_same_trays": 51,
+  "array_m": [
+   77.5,
+   7.4
+  ],
+  "array_ft2": 6212
+ },
+ "floor_318": {
+  "x_m": [
+   -11.54,
+   11.78
+  ],
+  "y_m": [
+   -12.41,
+   1.56
+  ],
+  "bbox_ft2": 3508
+ }
+}
