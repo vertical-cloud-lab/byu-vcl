@@ -1,0 +1,21 @@
+{
+ "plan": "r6g_arms",
+ "job": 12,
+ "slice": "r6g_arms-12",
+ "runs": {
+  "r6g_conventional_external_pkgfn3_generous_s5": "checkpoint",
+  "r6g_conventional_external_bofn3_generous_s15": "no row, no checkpoint",
+  "r6g_conventional_external_bofn3_generous_s9": "no row, no checkpoint",
+  "r6g_vertical_parallel_expert_generous_s11": "row",
+  "r6g_vertical_parallel_expert_generous_s5": "row"
+ },
+ "checkpoints": {
+  "r6g_conventional_external_pkgfn3_generous_s5": {
+   "day": 1598.0,
+   "bytes": 183803268
+  }
+ },
+ "errors": [],
+ "n_rows": 2,
+ "n_waiting": 3
+}

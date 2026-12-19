@@ -1,0 +1,5 @@
+5 ids, 0 already done, 5 to run (0 carried on from a checkpoint)
+  g_arms r6g_vertical_parallel_expert_generous_s1: Al 0.697 Cu 0.722 (6427.2 s; 6432 s in)
+  g_arms r6g_vertical_parallel_expert_generous_s3: Al 0.767 Cu 0.732 (6590.2 s; 13030 s in)
+  g_arms r6g_conventional_external_bofn3_generous_s7: stopped at day 1699 and saved to out/twin6/checkpoints/r6g_conventional_external_bofn3_generous_s7.ckpt.xz (274.9 MB); the next job given this id carries it on
+  g_arms r6g_conventional_external_bofn3_generous_s13: stopped at day 1373 and saved to out/twin6/checkpoints/r6g_conventional_external_bofn3_generous_s13.ckpt.xz (250.6 MB); the next job given this id carries it on
