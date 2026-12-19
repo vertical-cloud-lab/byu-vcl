@@ -1,0 +1,23 @@
+{
+ "plan": "r6g_sens",
+ "job": 16,
+ "slice": "r6g_sens-16",
+ "runs": {
+  "r6g_conventional_external_pkgfn3_generous_s1_dec-slow_d730": "row",
+  "r6g_conventional_external_bofn3_generous_s0_dec-slow_d730": "row",
+  "r6g_conventional_external_bofn3_generous_s11_dec-slow_d730": "row",
+  "r6g_conventional_external_bofn3_generous_s5_dec-slow_d730": "row",
+  "r6g_conventional_external_expert_generous_s14_dec-none_d730": "row",
+  "r6g_conventional_external_expert_generous_s2_xdecide-0_d730": "row",
+  "r6g_conventional_external_expert_generous_s6_dec-slow_d730": "row",
+  "r6g_conventional_external_expert_generous_s9_xdecide-8_d730": "row",
+  "r6g_vertical_parallel_expert_generous_s12_xdecide-8_d730": "row",
+  "r6g_vertical_parallel_expert_generous_s1_xbatch-8_d730": "row",
+  "r6g_vertical_parallel_expert_generous_s5_dec-none_d730": "row",
+  "r6g_vertical_parallel_expert_generous_s8_xdecide-0_d730": "row"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 12,
+ "n_waiting": 0
+}
