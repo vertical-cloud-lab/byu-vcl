@@ -39,24 +39,38 @@ asked for by DAL PR 629's consistency check (`market/synthesis/CONSISTENCY.md`):
   qualify instead of 11. The conventional lab's 24 campaigns are identical, since none of them passes G3 and so none
   reaches the row. The row cost $2M-$20M a program, so P3's spend to G5 falls to about a third at the median seed
   (pKGFN $12.5M → $3.8M, BOFN $10.0M → $3.8M, standard GP $10.0M → $3.5M).
-- **Where a program's G4 verdict holds, the row's days come off exactly, as C10 expected.** ⟦TIMING⟧
-- **The G4 verdict is drawn again, both ways.** ⟦VERDICTS⟧
-- **The machine moved the optimizers' searches; the matrix did not.** ⟦MACHINE⟧
+- **Where a program's G4 verdict holds, the row's days come off exactly, as C10 expected.** On this runner none of
+  the 96 campaigns differs from the control before its first G3 verdict. In all 30 whose first program passed G4
+  both with and without the row, G4 came exactly the row's duration sooner at the seed's pace, 121-317 days (a
+  median of 175 for pKGFN, 139 for BOFN and 160 for the standard GP), and G5 did too in all 29 that reached it in
+  both. Taking the row off `394e5fa`'s campaigns with their verdicts held reproduces C10's estimate: 1,100 and 1,185
+  days for pKGFN, 1,122 and 1,190 for the standard GP.
+- **The G4 verdict is drawn again, both ways.** The twin draws the qualification unit's scatter from the measurement
+  stream discovery also uses, so a G4 that comes sooner takes another draw. In 26 of the 72 optimizer campaigns the
+  first G4 came out differently: 11 pass → fail, 12 fail → pass, and 3 now inside the horizon. BOFN gains on balance
+  and its median seed now qualifies; the standard GP loses on balance and its medians move 68 and 48 days instead of
+  C10's 137 ([details](#the-p3-rerun-without-the-engine-tests)).
+- **The machine moved pKGFN's searches; the matrix did not.** This runner has no AVX-512, unlike `394e5fa`'s, so the
+  twin's pinned kernels fall back to the libraries' own. On the old matrix, 22 of pKGFN's 24 campaigns part from
+  `394e5fa`'s before their first G3 verdict, against 3 of BOFN's, 1 of the standard GP's and none of the
+  conventional lab's. The policies read nothing the matrix changed. The machine alone moves pKGFN's medians to 1,226
+  and 1,333 days (from 1,265 and 1,365), so of its 97 days at G4, 39 are the machine's and 58 the row's.
 - **What it is worth.** Reaching G4 sooner than the conventional lab is worth at least $28.8M for pKGFN, $28.2M for
   BOFN and $26.5M for the standard GP, summed over the six parts, against $27.5M, $19.3M and $25.6M at `394e5fa`. P3
-  adds $1.37M, $9.02M and $0.96M. ⟦VALUE-SPLIT⟧ P2's lower value of a month (thread 1 at `1fa0c42`: $148,339
-  instead of $162,506, C11) takes $50K, $83K and $57K off, as C11 computed. At G5 the totals are $28.2M, $27.7M and
-  $26.3M (from $26.6M, $20.2M and $25.7M). All are lower bounds, because the conventional lab misses the horizon on P3
-  and P6.
+  adds $1.37M, $9.02M and $0.96M; for pKGFN, $550K of that is the machine's and $817K the row's. P2's lower value of
+  a month (thread 1 at `1fa0c42`: $148,339 instead of $162,506, C11) takes $50K, $83K and $57K off, as C11 computed.
+  At G5 the totals are $28.2M, $27.7M and $26.3M (from $26.6M, $20.2M and $25.7M). All are lower bounds, because the
+  conventional lab misses the horizon on P3 and P6.
 - **The vertical lab still qualifies more parts, sooner.** Over the six parts, pKGFN reaches G4 in 139 of 144
   part-seeds, the standard GP in 134, BOFN in 133 and the conventional lab in 86 (136, 134, 127 and 86 at `394e5fa`).
   On the four parts where the conventional lab's median seed qualifies, the vertical lab is 1.27-1.37 times faster to
   G4, as before; P3 is not one of them.
-- **No optimizer is clearly ahead on any part.** Seed by seed on P3, pKGFN reaches G4 a median 261 days before the
-  standard GP, with a 90 % bootstrap interval of -435 to +26, and 54 days before BOFN (-291 to +104). ⟦PAIRED-CONTROL⟧
-  The other parts' comparisons are as at `394e5fa`, where the nearest to a lead were BOFN ahead of pKGFN on P2 (48
-  days, -4 to +186) and pKGFN ahead of the standard GP on P4 (42 days, -63 to +7). The pKGFN here is a cost-aware
-  stand-in, not the full partial knowledge gradient (see Caveats).
+- **No optimizer is clearly ahead on any part.** Seed by seed on P3, the median of pKGFN's days to G4 less the
+  standard GP's is -261, with a 90 % bootstrap interval of -435 to +26, and less BOFN's -54 (-291 to +104). On the
+  control both were 0 days (-276 to +104 and -132 to +32): the row takes the same days off every arm at a seed, so
+  the gap opens through the redrawn verdicts. The other parts' comparisons are as at `394e5fa`, where the nearest to
+  a lead were BOFN ahead of pKGFN on P2 (48 days, -4 to +186) and pKGFN ahead of the standard GP on P4 (42 days, -63
+  to +7). The pKGFN here is a cost-aware stand-in, not the full partial knowledge gradient (see Caveats).
 
 **From the rerun before this one, with thread 3's property checks** (reported at `394e5fa`; [what
 changed](#the-rerun-with-thread-3s-property-checks)):
@@ -174,14 +188,98 @@ the rerun is the engine row's effect alone; the control against `394e5fa` is the
 has every campaign.
 
 **The G4 verdict is drawn again.** The engine row sat between a program's design values (G3) and its qualification
-(G4), so on one machine every P3 campaign repeats the control up to its first G3. A program whose G4 verdict is
-unchanged then reaches G4 and G5 exactly the row's duration sooner at the seed's pace. But the twin draws the
-qualification unit's part-to-part and test scatter from the measurement stream that discovery's coupons and bars also
-use (`truth.qualification`). A G4 that comes sooner therefore takes another draw, as a different qualification unit
+(G4). A program books all its gate events when it starts, and G4's and G5's come after G3's, so on one machine every
+P3 campaign repeats the control up to its first G3 verdict, pass or fail. A program whose G4 verdict is unchanged then
+reaches G4 and G5 exactly the row's duration sooner at the seed's pace. But the twin draws the qualification unit's
+part-to-part and test scatter from the measurement stream that discovery's coupons and bars also use
+(`truth.qualification`). A G4 that comes sooner therefore takes another draw, as a different qualification unit
 would, and the draws for later coupons shift by one. The rerun keeps that as it was at `394e5fa`, so some verdicts
-flip both ways.
+flip both ways. One more path: a program whose design values fail at G3 stops there, but the G4 and G5 events booked
+for it still fire, now on other days, and in the vertical lab every event wakes the policy. So a campaign can also
+part from the control after a failed G3.
 
 <!-- P3-RESULTS -->
+
+**Results.** P3's days to G4 and G5 before (`394e5fa`), in the control and after. The last three rows split the change
+into the engine row's share and the machine's ([`compare.md`](compare.md) has every campaign):
+
+| P3-fuelnozzle, G4 | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
+|---|---|---|---|---|
+| before: `394e5fa` (Xeon 6975P-C), thread 3 at `a92010e` | **1,265** (964-not reached; 17/24) | **not reached** (1,000-not reached; 11/24) | **1,259** (1,074-not reached; 17/24) | **not reached** (not reached; 0/24) |
+| control: this runner (EPYC 7763), thread 3 at `a92010e` | **1,226** (943-not reached; 16/24) | **not reached** (1,000-not reached; 11/24) | **1,259** (1,074-not reached; 17/24) | **not reached** (not reached; 0/24) |
+| after: this runner, thread 3 at `0270678` | **1,168** (744-1,427; 20/24) | **1,185** (833-not reached; 17/24) | **1,190** (963-not reached; 17/24) | **not reached** (not reached; 0/24) |
+| change, after minus before | -97 (17/24 → 20/24) | now reached (11/24 → 17/24) | -68 (17/24 → 17/24) | both not reached (0/24 → 0/24) |
+| the engine row: after minus control | -58 (16/24 → 20/24) | now reached (11/24 → 17/24) | -68 (17/24 → 17/24) | both not reached (0/24 → 0/24) |
+| the machine: control minus before | -39 (17/24 → 16/24) | both not reached (11/24 → 11/24) | +0 (17/24 → 17/24) | both not reached (0/24 → 0/24) |
+
+| P3-fuelnozzle, G5 | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
+|---|---|---|---|---|
+| before: `394e5fa` (Xeon 6975P-C), thread 3 at `a92010e` | **1,365** (1,048-not reached; 17/24) | **not reached** (1,089-not reached; 11/24) | **1,327** (1,172-not reached; 17/24) | **not reached** (not reached; 0/24) |
+| control: this runner (EPYC 7763), thread 3 at `a92010e` | **1,333** (1,038-not reached; 16/24) | **not reached** (1,089-not reached; 11/24) | **1,327** (1,172-not reached; 16/24) | **not reached** (not reached; 0/24) |
+| after: this runner, thread 3 at `0270678` | **1,251** (840-1,551; 20/24) | **1,287** (936-not reached; 17/24) | **1,279** (1,039-not reached; 17/24) | **not reached** (not reached; 0/24) |
+| change, after minus before | -114 (17/24 → 20/24) | now reached (11/24 → 17/24) | -48 (17/24 → 17/24) | both not reached (0/24 → 0/24) |
+| the engine row: after minus control | -82 (16/24 → 20/24) | now reached (11/24 → 17/24) | -48 (16/24 → 17/24) | both not reached (0/24 → 0/24) |
+| the machine: control minus before | -32 (17/24 → 16/24) | both not reached (11/24 → 11/24) | +0 (17/24 → 16/24) | both not reached (0/24 → 0/24) |
+
+<!-- P3-WHERE -->
+**The engine row did what C10 expected wherever a verdict held.** On this runner, none of the 96 campaigns differs
+from the control before its first G3 verdict. In all 30 campaigns whose first program passed G4 both with and without
+the row, G4 came exactly the row's duration sooner at the seed's pace, and so did G5 in all 29 that reached G5 in
+both; the 30th now reaches G5 inside the horizon. At the 24 seeds' paces the row took 121-317 days (median 171), so
+those campaigns gained 121-317 days:
+
+| Arm | campaigns | days sooner at G4, median (range) | at G5 |
+|---|---|---|---|
+| pKGFN (vertical lab) | 10 | 175 (133-317) | 175 (133-317) |
+| BOFN (vertical lab) | 9 | 139 (121-282) | 139 (121-282) |
+| standard GP (vertical lab) | 11 | 160 (121-317) | 149 (121-236) |
+| conventional lab | 0 | - | - |
+
+**But in 26 of the 72 optimizer campaigns the first G4 came out differently.** 11 passed with the row and fail
+without it, 12 failed and now pass, and in 3 the first G4 had fallen past the horizon and now comes inside it. BOFN
+gains the most (6 fail → pass and 1 more inside the horizon, against 2 pass → fail), and its median seed now
+qualifies. The standard GP loses on balance (2 against 5), and its medians move only 68 and 48 days, against C10's
+137. One pKGFN campaign (seed 8) parted after a failed G3, through the G4 and G5 events still booked for the failed
+program. The conventional lab's 24 campaigns are identical, since none passes G3:
+
+| Campaign | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab | all |
+|---|---|---|---|---|---|
+| identical | 0 | 4 | 3 | 24 | 31 |
+| first G4 passed in both | 10 | 9 | 11 | 0 | 30 |
+| first G4 failed in both | 5 | 2 | 1 | 0 | 8 |
+| first G4 verdict redrawn: pass → fail | 4 | 2 | 5 | 0 | 11 |
+| first G4 verdict redrawn: fail → pass | 4 | 6 | 2 | 0 | 12 |
+| first G4 now inside the horizon (pass) | 0 | 1 | 1 | 0 | 2 |
+| first G4 now inside the horizon (fail) | 0 | 0 | 1 | 0 | 1 |
+| parted after a failed G3 | 1 | 0 | 0 | 0 | 1 |
+| total | 24 | 24 | 24 | 24 | 96 |
+
+Counting every program's G4 verdict, the control → after: pKGFN 16 passes and 11 failures → 20 and 12, BOFN 11 and 10
+→ 17 and 5, the standard GP 17 and 3 → 17 and 8. With the verdicts held, C10's estimate reproduces: taking the row off
+`394e5fa`'s campaigns gives C10's 1,100 and 1,122 days at G4 for pKGFN and the standard GP, and the same estimate from
+the control gives 1,053 and 1,122. The redrawn verdicts put the medians at 1,168 and 1,190:
+
+| G4, median seed (seeds reaching it) | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
+|---|---|---|---|---|
+| before (`394e5fa`) | 1,265 (17/24) | not reached (11/24) | 1,259 (17/24) | not reached (0/24) |
+| C10's estimate: before less the row | 1,100 (17/24) | not reached (11/24) | 1,122 (17/24) | not reached (0/24) |
+| control (this runner, `a92010e`) | 1,226 (16/24) | not reached (11/24) | 1,259 (17/24) | not reached (0/24) |
+| control less the row, verdicts kept | 1,053 (16/24) | not reached (11/24) | 1,122 (17/24) | not reached (0/24) |
+| after (this runner, `0270678`) | 1,168 (20/24) | 1,185 (17/24) | 1,190 (17/24) | not reached (0/24) |
+
+**The machine moved pKGFN's searches, not the matrix.** On the old matrix, all 24 of pKGFN's campaigns part from
+`394e5fa`'s, 22 of them before their first G3 verdict; the searches first differ on day 561 at the median (433-1,671).
+Only 3 of BOFN's part that early (2 more after their first G3), 1 of the standard GP's (on day 202), and none of the
+conventional lab's. The machine alone moves pKGFN's medians from 1,265 to 1,226 days at G4 and from 1,365 to 1,333 at
+G5, with one seed fewer reaching each. It leaves BOFN's and the standard GP's G4 where they were. Of pKGFN's 97 days
+at G4, 39 are the machine's and 58 the row's.
+
+| Arm | campaigns | identical to `394e5fa` | the same up to the first G3 verdict, parted after it | parted before the first G3 verdict | day the search first parts, median (range) |
+|---|---|---|---|---|---|
+| pKGFN (vertical lab) | 24 | 0 | 2 | 22 | 561 (433-1,671) |
+| BOFN (vertical lab) | 24 | 19 | 2 | 3 | 407 (368-591) |
+| standard GP (vertical lab) | 24 | 23 | 0 | 1 | 202 (202-202) |
+| conventional lab | 24 | 24 | 0 | 0 | - |
 
 ## The rerun with thread 3's property checks
 
@@ -471,4 +569,4 @@ Both sibling files kept changing during this run, so the grid was rerun as they 
 | 01:03-02:23 | 8d87766 | a92010e (PR 590) | 288 more (seeds 12-23) | extends the same grid to 24 seeds; the simulation code is identical (between d5df270 and 6538869 only `anim.py` and the outputs changed); 8.45 CPU-hours for all 576 |
 | Dec 18, 19:46-22:58 | 8d87766 | a92010e (PR 590) | 576, with thread 3's property checks and lot counts (DAL PR 629, C5 and C6) | this README for P1, P2, P4, P5 and P6, reported at `394e5fa` and kept in `before-394e5fa/`. P6 and P5 at 1ae4030, P1 and P3 at fd643d9, P2 and P4 at 56ce720: the same simulation code (between them only figures, reports and the trace scripts changed). P2's and P4's 192 campaigns repeat `4cd5c94`'s bit for bit. 12.5 CPU-hours on 4 workers; the run at `4cd5c94` is in `before-4cd5c94/` |
 | Dec 18, 23:33 to Dec 19, 00:21 | 1fa0c42 | 0270678 (PR 590) | 96: P3 only, without the engine tests (DAL PR 629, C10 and C11) | this README's P3 lines, at b88bf82, on an AMD EPYC 7763 (no AVX-512; `runs/env_p3_rerun.json`). 3.05 CPU-hours on 4 workers, 48 minutes. They replace P3's lines from `394e5fa` in `runs/runs.jsonl` |
-| Dec 19, 00:21-CONTROL_END | 8d87766 | a92010e (PR 590) | 96: the control, P3 on the old matrix on the same kind of runner | `runs/p3_control_a92010e.jsonl`, at 7e6c2d8 (`--src out/parts6/before-394e5fa/sources`). CONTROL_CPU CPU-hours on 4 workers. Against the rerun it is the engine row's effect alone; against `394e5fa`, the machine's |
+| Dec 19, 00:21-01:11 | 8d87766 | a92010e (PR 590) | 96: the control, P3 on the old matrix on the same kind of runner | `runs/p3_control_a92010e.jsonl`, at 7e6c2d8 (`--src out/parts6/before-394e5fa/sources`). 3.2 CPU-hours on 4 workers, 51 minutes. Against the rerun it is the engine row's effect alone; against `394e5fa`, the machine's |

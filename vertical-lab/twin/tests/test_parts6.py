@@ -115,3 +115,13 @@ def test_sources_apply_reads_the_copies_it_is_given():
     assert N.PARTS["P2-tank"].extra["value_month_usd"] == pytest.approx(162506)
     SRC.apply()
     assert N.PARTS["P2-tank"].extra["value_month_usd"] == pytest.approx(148339)
+
+
+def test_compare_reads_each_seeds_pace_as_the_engine_draws_it():
+    """compare.md checks the engine row's days to 0.02 day, so it needs the pace at full precision (the record
+    keeps four decimals, which can move a 317-day row by 0.018 day)."""
+    from twin.parts6 import compare as K
+    from twin.parts6 import engine as E
+    for seed in (0, 3, 8, 23):
+        r = E.Run("P3-fuelnozzle", "conventional", seed, 10)
+        assert K.pace({"seed": seed, "q_theta": round(r.q_theta, 4)}) == r.q_theta

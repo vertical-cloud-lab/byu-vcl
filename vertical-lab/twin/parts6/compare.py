@@ -211,9 +211,16 @@ def gate_ends(rows, th):
     return out, end
 
 
+def pace(r):
+    """The seed's qualification pace as the engine draws it (``Run.q_theta``); the record keeps four decimals."""
+    th = float(np.random.default_rng(579_700 + int(r["seed"])).uniform())
+    assert abs(th - r["q_theta"]) <= 5.1e-5, (th, r["q_theta"])
+    return th
+
+
 def verdicts(r, rows, horizon):
     """[(G3 day, G4 event day, 'pass' | 'fail' | 'past the horizon')] for each program that reached G3."""
-    e, _ = gate_ends(rows, r["q_theta"])
+    e, _ = gate_ends(rows, pace(r))
     off = e["G4"] - e["G3"]
     out = []
     for p in r.get("processes") or []:
@@ -230,27 +237,54 @@ def first_g3(r):
     return min(ds) if ds else None
 
 
+def failed_g3(r):
+    """Programs that stopped after G2 before the campaign's first passed G3: design values failed (or, for the last
+    program, G3 fell past the horizon). The record keeps no day for a failed G3, so its G2 stands in, a lower bound."""
+    t3 = first_g3(r)
+    return [p for p in r.get("processes") or [] if p.get("G3") is None and p.get("G2") is not None
+            and (t3 is None or p["D3"] < t3)]
+
+
+def first_verdict(r):
+    """The day up to which the engine row cannot touch a campaign: its first G3 verdict, pass or fail. Every gate
+    event of a program is booked when the program starts, and G4's and G5's come after G3's, so nothing differs
+    before it; a failed G3 counts at its program's G2 (see ``failed_g3``)."""
+    ds = [p["G2"] for p in failed_g3(r)] + ([first_g3(r)] if first_g3(r) is not None else [])
+    return min(ds) if ds else None
+
+
 def prefix(r, t):
-    """What a campaign did up to day t: D1, D2, its programs' gates to G3, and its best coupon margin so far."""
-    procs = [{k: v for k, v in p.items() if not k.startswith(("G4", "G5"))} for p in r.get("processes") or []
-             if p.get("D3") is not None and p["D3"] <= t]
-    return (r["gates_d"].get("D1"), r["gates_d"].get("D2"), procs, [b for b in r.get("best") or [] if b[0] <= t])
+    """What a campaign did up to day t: D1 and D2, each program's gates and spend up to t, and its best coupon
+    margin so far."""
+    procs = []
+    for p in r.get("processes") or []:
+        if p.get("D3") is None or p["D3"] > t:
+            continue
+        procs.append({k: v for k, v in p.items() if not k.endswith("_usd") and isinstance(v, (int, float)) and v <= t} |
+                     {k: v for k, v in p.items() if k.endswith("_usd") and p.get(k[:-4]) is not None
+                      and p[k[:-4]] <= t})
+    g = r["gates_d"]
+    return ([g.get(k) if g.get(k) is not None and g[k] <= t else None for k in ("D1", "D2")], procs,
+            [b for b in r.get("best") or [] if b[0] <= t])
 
 
 def classify(o, n, rows_b, rows_a, horizon):
     """One P3 campaign, before (o) and after (n)."""
     from twin.parts6 import engine as E
     row = next(x for x in rows_b if x["id"] == ENGINE_ROW)
-    dur = E._interp(row["dlo"], row["dhi"], o["q_theta"])
+    dur = E._interp(row["dlo"], row["dhi"], pace(o))
     vb, va = verdicts(o, rows_b, horizon), verdicts(n, rows_a, horizon)
-    t = first_g3(o)
+    t = first_verdict(o)
     out = dict(arm=o["arm"], seed=o["seed"], th=o["q_theta"], dur=dur, vb=vb, va=va,
                g4b=o["gates_d"].get("G4"), g4a=n["gates_d"].get("G4"),
                g5b=o["gates_d"].get("G5"), g5a=n["gates_d"].get("G5"))
+    t3 = first_g3(o)
     if _same(o, n):
         out["cls"] = "identical"
-    elif t is None or first_g3(n) != t or prefix(o, t) != prefix(n, t):
+    elif t is None or first_verdict(n) != t or prefix(o, t) != prefix(n, t):
         out["cls"] = "differs before its first G3"
+    elif t3 is None or first_g3(n) != t3 or prefix(o, t3) != prefix(n, t3):     # only after a program failed G3
+        out["cls"] = "parted after a failed G3"
     else:
         f_b, f_a = vb[0][2], va[0][2]
         if f_b == f_a == "pass":
@@ -281,7 +315,7 @@ def first_split(o, n):
 CLS_ORDER = ["identical", "first G4 passed in both", "first G4 failed in both",
              "first G4 verdict redrawn: pass → fail", "first G4 verdict redrawn: fail → pass",
              "first G4 now inside the horizon (pass)", "first G4 now inside the horizon (fail)",
-             "differs before its first G3"]
+             "parted after a failed G3", "differs before its first G3"]
 
 
 def class_table(C):
@@ -333,8 +367,8 @@ def p3_section(rb, rc, ra, horizon):
              "this runner has none, so numpy, OpenBLAS and torch choose their own, and a sum can differ in its last bit. "
              "A near-tie in an optimizer's ranking can then go the other way, and the search takes another path from "
              "that day on. The conventional lab's rules and the truth use Python's `math`, so they cannot move.\n")
-    L.append("| Arm | campaigns | identical to `394e5fa` | same through the first G3 | parted before the first G3 | "
-             "day the search first parts, median (range) |")
+    L.append("| Arm | campaigns | identical to `394e5fa` | the same up to the first G3 verdict, parted after it | "
+             "parted before the first G3 verdict | day the search first parts, median (range) |")
     L.append("|---|---|---|---|---|---|")
     for a in R.ARMS:
         cc = [c for c in M if c["arm"] == a]
@@ -352,11 +386,16 @@ def p3_section(rb, rc, ra, horizon):
     L.append(f"{ENGINE_ROW} took {row['dlo']:.0f}-{row['dhi']:.0f} days and ${row['clo'] / 1e6:,.0f}M-"
              f"${row['chi'] / 1e6:,.0f}M at thread 3's low and high; at the seeds' paces, {min(durs):.0f}-"
              f"{max(durs):.0f} days (median {np.median(durs):.0f}). It sat between a program's design values (G3) and "
-             "its qualification (G4), so on one machine every P3 campaign should repeat the control up to its first "
-             "G3, and a program whose G4 verdict is the same should reach G4 and G5 exactly that many days sooner. The "
-             "verdict need not be the same: the twin draws the qualification unit's scatter from the measurement "
-             "stream that discovery's coupons and bars also use (`truth.qualification`), so a G4 that comes sooner "
-             "takes another draw, as a different unit would. Each campaign, by what its first G4 did:\n")
+             "its qualification (G4). A program's gate events are all booked when it starts, and G4's and G5's come "
+             "after G3's, so on one machine every P3 campaign should repeat the control up to its first G3 verdict, "
+             "pass or fail. A program whose G4 verdict is the same should then reach G4 and G5 exactly that many days "
+             "sooner. The verdict need not be the same: the twin draws the qualification unit's scatter from the "
+             "measurement stream that discovery's coupons and bars also use (`truth.qualification`), so a G4 that "
+             "comes sooner takes another draw, as a different unit would. And a program whose design values fail at "
+             "G3 stops there, but the G4 and G5 events booked for it still fire, now on other days, and in the "
+             "vertical lab every event wakes the policy; so a campaign can also part from the control after a failed "
+             "G3 (the record keeps no day for a failed G3, so its program's G2 stands in). Each campaign, by what "
+             "happened at its first G3 verdict and its first G4:\n")
     L += class_table(C)
     ex = [c for c in C if c["cls"] == "first G4 passed in both"]
     ok4 = [c for c in ex if None not in (c["g4b"], c["g4a"]) and abs((c["g4b"] - c["g4a"]) - c["dur"]) < 0.02]
@@ -364,7 +403,7 @@ def p3_section(rb, rc, ra, horizon):
     ok5 = [c for c in ex5 if abs((c["g5b"] - c["g5a"]) - c["dur"]) < 0.02]
     late5 = [c for c in ex if c["g5b"] is None and c["g5a"] is not None]
     L.append(f"**Timing.** {sum(c['cls'] == 'differs before its first G3' for c in C)} of {len(C)} campaigns differ "
-             f"from the control before their first G3. In the {len(ex)} whose first program passed G4 in both, G4 came "
+             f"from the control before their first G3 verdict. In the {len(ex)} whose first program passed G4 in both, G4 came "
              f"exactly the row's duration sooner in {len(ok4)}, and G5 in {len(ok5)} of the {len(ex5)} that reached G5 "
              "in both (to 0.02 day; the records keep two decimals)" +
              (f". In {len(late5)} more, G5 had fallen past the horizon with the row and now comes inside it" if late5
@@ -527,6 +566,8 @@ def main_p3(out=None, after=None, control=None):
     L.append("The other five parts' campaigns are the same lines in both files.\n")
     L += reproduced(rb, ra, carried, {p: "not rerun" for p in carried})
     L.append("## Every gate of P3, median seed: before → control → after\n")
+    L.append("D3 and G1-G5 come from the one program that got furthest, so a redrawn G4 verdict moves D3-G3 too: a "
+             "campaign whose first program now fails reports its second program's first article and design values.\n")
     L.append("| Arm | " + " | ".join(f"{k} {lab[k]}" for k in keys) + " | design values failed (median) |")
     L.append("|---|" + "---|" * (len(keys) + 1))
     from twin.parts6 import policies as P
