@@ -1,0 +1,474 @@
+from pathlib import Path
+print(Path('/workspace/part4_preregistration.md').read_text())
+
+# NEXT CELL
+
+from pathlib import Path
+p=Path('/workspace/part4_preregistration.md')
+print(p.read_text() if p.exists() else 'Requested preregistration is not present at /workspace/part4_preregistration.md')
+print([str(x) for x in Path('/workspace').iterdir()])
+
+# NEXT CELL
+
+import asyncio, json, time, httpx, re, hashlib
+from e14c.web import web_search, fetch_parsed_page, save_citation, cite_doi
+out=Path('/workspace/audit_work'); out.mkdir(parents=True,exist_ok=True)
+queries=[
+'LabGenius dataset supplementary data GitHub antibody paper licence',
+'Evozyne protein dataset supplementary GitHub Nature data availability',
+'Generate Biomedicines Chroma dataset supplementary data license GitHub',
+'Chai Discovery dataset Chai-1 Chai-2 license weights github',
+'Latent Labs dataset open source model weights license',
+'Outpace Bio dataset supplementary data github protein design']
+searchlog=[]
+async def search(q):
+    r=await web_search(q,num_results=6); searchlog.append({'query':q,'results':r}); return r
+results=await asyncio.gather(*(search(q) for q in queries))
+for q,rs in zip(queries,results):
+ print('\nQUERY:',q)
+ for r in rs: print(r['title'],r['url'], '\n',r.get('snippet','')[:600])
+
+# NEXT CELL
+
+for i in [1,2,3,4]:
+ print('\nQUERY:',queries[i])
+ for r in results[i]: print(r['title'],r['url'], '\n',r.get('snippet','')[:900])
+(out/'challenge_proteins_searches.json').write_text(json.dumps(searchlog,indent=2))
+
+# NEXT CELL
+
+for i in [2,3]:
+ print('\nQUERY:',queries[i])
+ for r in results[i]: print(r['title'],r['url'], '\n',r.get('snippet','')[:700])
+moreq=['"LabGenius" "data availability"','"Evozyne" "data availability" github','"Outpace" "data availability" protein','"Latent Labs" dataset github zenodo','"Chai Discovery" "dataset" "license"']
+more=await asyncio.gather(*(search(q) for q in moreq))
+for q,rs in zip(moreq,more):
+ print('\n',q)
+ for r in rs: print(r['title'],r['url'],r.get('snippet','')[:300])
+
+# NEXT CELL
+
+for i in range(3):
+ print('\n',moreq[i])
+ for r in more[i]: print(r['title'],r['url'],r.get('snippet','')[:1100])
+client=httpx.AsyncClient(timeout=60,follow_redirects=True)
+pages={}; failures={}
+async def page(url):
+ try:
+  txt=await fetch_parsed_page(url); pages[url]=txt; return txt
+ except Exception as e: failures[url]=str(e); return ''
+urls=['https://www.nature.com/articles/s41586-023-06728-8','https://www.pnas.org/doi/10.1073/pnas.2408737122','https://www.tandfonline.com/doi/full/10.1080/19420862.2025.2598093','https://evozyne.com/platform/science/','https://www.biorxiv.org/content/10.64898/2026.08.13.742806v1','https://github.com/chaidiscovery/chai-lab/','https://zenodo.org/records/8285077']
+texts=await asyncio.gather(*(page(u) for u in urls))
+for u,t in zip(urls,texts):
+ print('\nURL',u,'LEN',len(t))
+ for term in ['Data availability','Data Availability','data availability','license','License','github','zenodo','Supplementary Data','Creative Commons']:
+  for m in list(re.finditer(re.escape(term),t))[:4]: print(t[max(0,m.start()-120):m.start()+850].replace('\n',' '))
+
+# NEXT CELL
+
+for u,t in zip(urls,texts):
+ print('\nURL',u,'LEN',len(t))
+ matches=list(re.finditer(r'(?i)data availability|data, materials|data sharing|availability of data',t))
+ for m in matches[-3:]: print(t[max(0,m.start()-80):m.start()+1800])
+print('\nEVO SEARCH')
+for r in more[1]: print(r['url'],r.get('snippet','')[:500])
+print('\nOUTPACE SEARCH')
+for r in more[2]: print(r['url'],r.get('snippet','')[:500])
+
+# NEXT CELL
+
+for u in urls[1:5]:
+ t=pages[u]; print('\n',u)
+ if 'pnas' in u:
+  m=t.find('## Data,'); print(t[m:m+2500]);
+ elif 'tandf' in u:
+  print('len',len(t));
+  for m in list(re.finditer(r'(?i)data availability|supplement|creative commons|license|licence',t))[-12:]: print(t[max(0,m.start()-80):m.start()+600])
+ elif 'evozyne' in u: print(t[:13000])
+ else:
+  print(t[-16000:-9000]);
+  for m in re.finditer(r'(?i)data availability|github|zenodo|license|supplementary',t): print(t[max(0,m.start()-50):m.start()+600])
+
+# NEXT CELL
+
+t=pages[urls[0]]
+for marker in ['## Supplementary information','## Rights and permissions','## Author information']:
+ m=t.find(marker); print(t[m:m+4200])
+t=pages[urls[2]]
+for pat in [r'Creative Commons.{0,500}',r'(?i).{0,100}data.{0,100}availab.{0,300}',r'(?i).{0,100}license.{0,400}',r'(?i).{0,80}licence.{0,300}']:
+ print('\nPAT',pat); print('\n'.join(re.findall(pat,t)[:10]))
+print(pages[urls[3]][:11000])
+
+# NEXT CELL
+
+newq=['"Synthetic Rubisco activase proteins with increased thermotolerance"','"Outpace Bio" github data','"Outpace Bio" zenodo','"Chai-2" "data availability"','"LabGenius" "walk-jump" data']
+newr=await asyncio.gather(*(search(q) for q in newq))
+for q,rs in zip(newq,newr):
+ print('\n',q)
+ for r in rs[:5]: print(r['url'],r.get('snippet','')[:650])
+extraurls=['https://www.biorxiv.org/content/10.64898/2026.08.13.742806v1.full','https://raw.githubusercontent.com/chaidiscovery/chai-lab/main/README.md','https://raw.githubusercontent.com/generatebio/chroma/main/README.md','https://chroma-weights.generatebiomedicines.com/']
+xt=await asyncio.gather(*(page(u) for u in extraurls))
+for u,t in zip(extraurls,xt):
+ print('\n',u,len(t))
+ for m in list(re.finditer(r'(?i)data availability|license|licence|github|zenodo|data access|supplementary table',t))[:10]: print(t[max(0,m.start()-80):m.start()+700])
+
+# NEXT CELL
+
+for i in [2,3,4]:
+ print('\n',newq[i]);
+ for r in newr[i]: print(r['url'],r.get('snippet','')[:700])
+u=extraurls[0]; t=pages[u];print('\nOUTPACE FULL',len(t))
+for m in re.finditer(r'(?i)data availability|data and|github|zenodo|supplementary table|supplementary data',t):
+ print(t[max(0,m.start()-80):m.start()+800])
+u=extraurls[1];t=pages[u];print('\nCHAI README\n',t[-8000:])
+
+# NEXT CELL
+
+# Bounded extraction avoids repeating lengthy reference lists.
+t=pages[extraurls[0]]
+print('OUTPACE',len(t))
+for term in ['Data availability','DATA AVAILABILITY','Data Availability','github.com','zenodo.org','Supplementary Tables','Supporting information','Supplementary Material']:
+ ms=list(re.finditer(re.escape(term),t)); print(term,len(ms))
+ for m in ms[:3]: print(t[max(0,m.start()-80):m.start()+1100])
+print('\nLAB WALKJUMP')
+for r in newr[4][:4]: print(r['url'],r.get('snippet','')[:900])
+rub=await search('"Synthetic Rubisco activase" micropublication Dilks data')
+for r in rub: print(r['url'],r.get('snippet','')[:700])
+
+# NEXT CELL
+
+nexturls=['https://pmc.ncbi.nlm.nih.gov/articles/PMC12595521/','https://doi.org/10.22002/kpejh-m5258','https://github.com/LabGenius/walk-jump','https://www.biorxiv.org/content/10.1101/2025.07.05.663018v1.full','https://arxiv.org/html/2507.19375v1','https://www.biorxiv.org/content/10.64898/2026.08.13.742806v1.supplementary-material']
+nt=await asyncio.gather(*(page(u) for u in nexturls))
+for u,t in zip(nexturls,nt):
+ print('\nURL',u,'len',len(t))
+ for term in ['Extended Data','Data availability','Data and code','License','license','licence','csv','github.com','Supplementary data']:
+  ms=list(re.finditer(re.escape(term),t))
+  for m in ms[:2]: print(t[max(0,m.start()-60):m.start()+650])
+
+# NEXT CELL
+
+print(pages[nexturls[1]])
+for u in [nexturls[2],nexturls[3],nexturls[5]]:
+ t=pages[u]; print('\nURL',u,len(t))
+ for pattern in [r'(?i)data availability',r'(?i)data and code',r'(?i)supplementary',r'(?i)license',r'(?i)datasets',r'(?i)forked from']:
+  for m in list(re.finditer(pattern,t))[:3]: print(t[max(0,m.start()-50):m.start()+600])
+t=pages[extraurls[0]];m=t.find('### Data and');print('\nOUTPACE data section',t[m:m+2200])
+print('\nSupplement downloadable links')
+for u in [nexturls[3],nexturls[5]]:
+ print(u)
+ print('\n'.join(sorted(set(re.findall(r'https?[^\s<>\)]+(?:\.xlsx|\.zip|\.csv|\.pdf|DC\d)[^\s<>\)]*',pages[u]))))[:6000])
+
+# NEXT CELL
+
+# Retrieve original Evozyne data and Generate's full supplementary experimental tables.
+rawdir=out/'challenge_proteins_sources'; rawdir.mkdir(exist_ok=True)
+downloadlog=[]
+async def download(url,name):
+ p=rawdir/name
+ async with client.stream('GET',url) as r:
+  r.raise_for_status()
+  with p.open('wb') as f:
+   async for chunk in r.aiter_bytes(1024*256): f.write(chunk)
+ downloadlog.append({'path':str(p),'url':url,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+ return p
+fileurls=[('https://data.caltech.edu/records/kpejh-m5258/files/20251004_Data_table.csv?download=1','evozyne_20251004_Data_table.csv'),('https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-06728-8/MediaObjects/41586_2023_6728_MOESM1_ESM.pdf','generate_chroma_supplement.pdf')]
+for url,name in fileurls:
+ try: print(await download(url,name))
+ except Exception as e: print(type(e).__name__,str(e)); failures[url]=str(e)
+import pandas as pd
+p=rawdir/'evozyne_20251004_Data_table.csv'
+if p.exists():
+ df=pd.read_csv(p); print('Evozyne shape:',df.shape,'columns:',df.columns.tolist()); print('MD5',hashlib.md5(p.read_bytes()).hexdigest())
+# Bound extracts from paper and repository.
+for u in [nexturls[2],nexturls[3]]:
+ t=pages[u]; print('\n',u)
+ for term in ['Data availability','Data Availability','license','License','forked from','data/','Data/','Figshare','figshare']:
+  ms=list(re.finditer(re.escape(term),t))
+  for m in ms[-2:]: print(t[max(0,m.start()-60):m.start()+500])
+
+# NEXT CELL
+
+from e14c.read import read
+suppdoc=read(rawdir/'generate_chroma_supplement.pdf')
+supptxt=(suppdoc/'contents.md').read_text()
+print('Parsed supplement',suppdoc,'chars',len(supptxt))
+for term in ['Table S','Supplementary Table','Sequences','sequence','expressed','License','licence','105']:
+ ms=list(re.finditer(re.escape(term),supptxt));print('\n',term,len(ms))
+ for m in ms[-3:]: print(supptxt[max(0,m.start()-80):m.start()+500])
+print('\nChai2 text len',len(pages[nexturls[3]]),pages[nexturls[3]][-1200:])
+print('\nOutpace supplemental file section')
+t=pages[nexturls[5]]
+m=t.find('Supplementary Material'); print(t[m:m+1000])
+print('\n'.join(line for line in t.splitlines() if re.search(r'(?i)supp|file|data',line))[:7000])
+
+# NEXT CELL
+
+zt=await page('https://zenodo.org/records/8285063')
+print(zt[:12000])
+for u in [nexturls[3],nexturls[4]]:
+ t=pages[u];print('\n',u)
+ for pattern in [r'(?i)availability',r'(?i)sequences.{0,90}(?:available|release)',r'(?i)(?:data|code).{0,80}(?:available|release)',r'(?i)CC-BY.{0,100}',r'(?i)CC.BY.NC.{0,100}',r'https://[^\s\)<>]*(?:zenodo|github|huggingface)[^\s\)<>]*']:
+  for m in list(re.finditer(pattern,t))[:5]: print(t[max(0,m.start()-80):m.start()+550])
+# Identify available checkpoint locations from official Chai code, without downloading multi-GB weights.
+api='https://api.github.com/repos/chaidiscovery/chai-lab/git/trees/main?recursive=1'
+r=await client.get(api); print('Github status',r.status_code)
+if r.status_code==200:
+ tree=r.json();
+ print([x['path'] for x in tree['tree'] if any(w in x['path'].lower() for w in ['download','model_utils','checkpoint','paths.py'])])
+
+# NEXT CELL
+
+url='https://zenodo.org/records/8285063/files/Supplementary%20Information%20Split-GFP%20data.xlsx?download=1'
+p=await download(url,'generate_chroma_split_gfp.xlsx')
+print('MD5',hashlib.md5(p.read_bytes()).hexdigest())
+xl=pd.ExcelFile(p); print('Sheets',xl.sheet_names)
+for sn in xl.sheet_names:
+ d=pd.read_excel(p,sheet_name=sn);print(sn,d.shape,'columns',d.columns.tolist()[:15]);print(d.head(3).to_string(index=False)[:1800])
+# Look up official weight locator, the current Chai-2 data section, and current Latent-X2 paper.
+q2=['site:chaidiscovery.com "Chai-2" "sequences" data','site:github.com/chaidiscovery/chai-lab "https" "weights"','site:latentlabs.com "Latent-X2" paper','"Outpace Bio" "dataset" license OpenFold']
+r2=await asyncio.gather(*(search(q) for q in q2))
+for q,rs in zip(q2,r2):
+ print('\n',q)
+ for r in rs[:4]:print(r['url'],r.get('snippet','')[:550])
+t=pages[nexturls[3]]
+for term in ['## Data','## Code','Sequences','available upon','All sequences','## Supplement','license','CC-BY']:
+ for m in list(re.finditer(re.escape(term),t))[:2]:print(term, t[max(0,m.start()-60):m.start()+700])
+
+# NEXT CELL
+
+# Clean Generate workbook after detecting header and distinguish Evozyne records from unique designs.
+graw=pd.read_excel(rawdir/'generate_chroma_split_gfp.xlsx',header=None)
+for i,row in graw.head(12).iterrows(): print(i, [str(x)[:100] for x in row.iloc[:9]])
+print('Evozyne unique IDs',df.Sequence_id.nunique(),'unique sequences',df.sequence.nunique(),'rounds',df['round'].value_counts(dropna=False).to_dict(),'description',df.description.value_counts(dropna=False).head(10).to_dict())
+print('Evozyne assay nonmissing',df[['RT_Activity','HS_max','act_retained_38C','act_retained_50C']].notna().sum().to_dict())
+t=pages[nexturls[3]]
+for term in ['made available under','license','licence','data are','sequences are','sequence data','available at','Data Availability','Data availability']:
+ ms=list(re.finditer(re.escape(term),t,re.I)); print('\nCHAI',term,len(ms))
+ for m in ms[:2]:print(t[max(0,m.start()-60):m.start()+420])
+print('\nLATENT X2 URLS')
+for r in r2[2][:3]:print(r['url'])
+moreurls=['https://raw.githubusercontent.com/chaidiscovery/chai-lab/main/chai_lab/utils/paths.py','https://raw.githubusercontent.com/chaidiscovery/chai-lab/main/LICENSE','https://www.nature.com/articles/s41592-024-02272-z','https://www.outpacebio.com/news/biotech-startups-join-aws-and-other-partners-in-open-source-project-to-help-design-new-proteins']
+mt=await asyncio.gather(*(page(u) for u in moreurls))
+print('\nCHAI paths',mt[0][:6000])
+t=mt[2]
+for term in ['## Data availability','## Author information','Outpace','OpenProteinSet','CC BY','Creative Commons']:
+ for m in list(re.finditer(re.escape(term),t))[:2]: print(t[max(0,m.start()-60):m.start()+1000])
+
+# NEXT CELL
+
+lasturls=['https://www.latentlabs.com/latent-x2/','https://registry.opendata.aws/openfold/','https://www.biorxiv.org/content/10.1101/2025.07.05.663018v1','https://raw.githubusercontent.com/chaidiscovery/chai-lab/main/chai_lab/chai1.py']
+lt=await asyncio.gather(*(page(u) for u in lasturls))
+for u,t in zip(lasturls,lt):
+ print('\n',u,'length',len(t))
+ for term in ['arxiv.org','license','License','licence','https://chaiassets','https://','Data availability']:
+  if term=='https://' and 'chai1.py' not in u:continue
+  for m in list(re.finditer(re.escape(term),t))[:3]:print(t[max(0,m.start()-50):m.start()+500])
+# Derive compact analysis-ready table with original names and no data-value edits.
+gdata=pd.read_excel(rawdir/'generate_chroma_split_gfp.xlsx',header=3).dropna(how='all')
+print('Generate data shape',gdata.shape,'nonnull IDs',gdata['PRO-ID'].notna().sum(),'tail IDs',gdata['PRO-ID'].tail(8).tolist())
+print('columns',gdata.columns.tolist())
+print('\nEvozyne synthetic rounds',df.groupby('round').size().to_dict())
+print('\nChai path full\n',pages[moreurls[0]])
+
+# NEXT CELL
+
+# Final targeted boundary checks; do not treat unrelated namesake HF/GitHub accounts as company releases.
+finalurls=['https://arxiv.org/html/2512.20263v1','https://www.latentlabs.com/eula/','https://raw.githubusercontent.com/aqlaboratory/openfold/main/README.md']
+ft=await asyncio.gather(*(page(u) for u in finalurls))
+for u,t in zip(finalurls,ft):
+ print('\n',u,len(t))
+ for term in ['License:','Data availability','data availability','license','own the Outputs','internal business','openfold_params','parameters','huggingface','zenodo']:
+  for m in list(re.finditer(re.escape(term),t))[:2]:print(t[max(0,m.start()-50):m.start()+450])
+# Check public weight route using HEAD only.
+weighturl='https://chaiassets.com/chai1-inference-depencencies/models_v2/trunk.pt'
+wr=await client.head(weighturl)
+weightcheck={'url':weighturl,'method':'HEAD','status_code':wr.status_code,'content_length':wr.headers.get('content-length'),'content_type':wr.headers.get('content-type')}
+print('Chai weight route check',weightcheck)
+# Save cleaned Chroma data for immediate reuse.
+cleanpath=rawdir/'generate_chroma_split_gfp_clean.csv';gdata.to_csv(cleanpath,index=False)
+print('Chroma design IDs prefixes',gdata['PRO-ID'].str.extract(r'^([A-Za-z-]+)')[0].value_counts().to_dict())
+print('Evozyne method round definitions')
+t=pages[nexturls[0]]
+for term in ['DR0','DR1','DR2','NR1','1,400','1400']:
+ for m in list(re.finditer(re.escape(term),t))[:1]: print(t[max(0,m.start()-200):m.start()+700])
+
+# NEXT CELL
+
+t=pages[moreurls[2]]
+m=t.find('### Contributions');print(t[m:m+5000])
+# Collect exact useful statements and link current EULA from the search result, not a guessed path.
+print('Latent EULA search lead:')
+for r in results[4]:
+ if 'EULA' in r['title'] or 'Licence' in r['title']:print(r['url'])
+# Inspect company release wording in Chroma paper and data origin in Evozyne paper.
+for u,term in [(urls[0],'Generate Biomedicines'),(nexturls[0],'Evozyne'),(nexturls[4],'Data'),(finalurls[0],'Data')]:
+ t=pages[u];print('\n',u)
+ for m in list(re.finditer(re.escape(term),t))[:2]:print(t[max(0,m.start()-80):m.start()+450])
+# Save primary-source citations for every successful source snapshot, with matching source keys.
+sourceindex=[]; citationpaths=set()
+for i,(u,t) in enumerate(pages.items(),1):
+ if not t:continue
+ key=f'protein_challenge_source_{i:02d}'
+ title=next((s.strip('# ').strip() for s in t.splitlines() if s.strip()),u)
+ title=re.sub(r'[{}]','',title)[:220]
+ bib='@misc{'+key+',\n title={'+title+'},\n howpublished={Primary source web page or repository},\n url={'+u+'},\n note={Accessed 2026-12-02; primary-source snapshot in challenge_proteins_primary_sources.json}\n}'
+ try: citationpaths.add(str(save_citation(bib)))
+ except Exception as e: print('Citation save failure',u,str(e));continue
+ sourceindex.append({'id':key,'url':u,'title':title,'characters':len(t)})
+print('Cited primary pages',len(sourceindex),'bibliography files',citationpaths)
+# DOI citations preserve authoritative bibliographic titles and authors.
+dois=['10.1038/s41586-023-06728-8','10.5281/zenodo.8285063','10.22002/kpejh-m5258','10.17912/micropub.biology.001773','10.1073/pnas.2408737122','10.1080/19420862.2025.2598093','10.1038/s41592-024-02272-z']
+for doi in dois:
+ try:
+  b=await cite_doi(doi); print('Cited',doi,b[:95].replace('\n',' '))
+ except Exception as e: print('DOI citation unavailable',doi,str(e)); failures['citation:'+doi]=str(e)
+
+# NEXT CELL
+
+t=pages[extraurls[2]];m=t.find('### Chroma Weights');print(t[m:m+3500] if m>=0 else t[-5000:])
+print('Original Evozyne synthetic subset count',df[df['round'].isin(['DR1','DR2'])].shape[0])
+print('H16 preregistration now exists?',Path('/workspace/part4_preregistration.md').exists())
+# Record failures honestly and inspect citation file availability.
+print('Fetch failures',failures)
+print('Source files',[(p.name,p.stat().st_size) for p in rawdir.iterdir()])
+print('Citations',[(p,Path(p).stat().st_size) for p in citationpaths])
+
+# NEXT CELL
+
+closingq=['"Chai Discovery" dataset Zenodo HuggingFace sequences release','"LabGenius" dataset Zenodo HuggingFace','"Evozyne" dataset Zenodo GitHub licence','"Latent Labs" dataset release sequences Zenodo licence','"Outpace Bio" data release dataset licence']
+closingr=await asyncio.gather(*(search(q) for q in closingq))
+for q,rs in zip(closingq,closingr):
+ print('\n',q)
+ for r in rs[:4]: print(r['url'],r['title'])
+print('Searches completed',len(searchlog))
+
+# NEXT CELL
+
+# Inspect the official HF organization, official Evozyne GitHub, and documented Latent terms.
+closingurls=['https://huggingface.co/chaidiscovery','https://github.com/evozyne','https://docs.latentlabs.com/docs/user-license-agreement-1']
+ct=await asyncio.gather(*(page(u) for u in closingurls))
+for u,t in zip(closingurls,ct):
+ print('\n',u,'length',len(t))
+ for term in ['Datasets','datasets','Models','models','Repositories','repositories','internal business','own the Outputs','competes','Last modified','License','license']:
+  for m in list(re.finditer(re.escape(term),t))[:1]:print(t[max(0,m.start()-60):m.start()+450])
+# Cite newly read primary sources.
+for u,t in zip(closingurls,ct):
+ if not t:continue
+ key=f'protein_challenge_source_{len(sourceindex)+1:02d}'
+ title=re.sub('[{}]','',t.splitlines()[0])[:220]
+ citationpaths.add(str(save_citation('@misc{'+key+', title={'+title+'}, url={'+u+'}, note={Accessed 2026-12-02; primary-source snapshot retained}}')))
+ sourceindex.append({'id':key,'url':u,'title':title,'characters':len(t)})
+
+# NEXT CELL
+
+from collections import Counter
+print('Duplicate source ids',[k for k,n in Counter(s['id'] for s in sourceindex).items() if n>1])
+print([(s['id'],s['url']) for s in sourceindex[-6:]])
+# Use URL as canonical source identity in the report, avoiding any citation-key collision.
+# The serialized evidence contains raw source text and its digest, not search snippets.
+primary_payload={'audit_date':'2026-12-02','method':'e14c.web.fetch_parsed_page; source text preserved verbatim','sources':[dict(s,text=pages[s['url']],sha256_text=hashlib.sha256(pages[s['url']].encode()).hexdigest()) for s in sourceindex],'access_limitations':failures}
+(rawdir/'challenge_proteins_primary_sources.json').write_text(json.dumps(primary_payload,indent=2,ensure_ascii=False))
+# Search trail deliberately keeps titles and URLs rather than irrelevant numerical or financial snippets.
+search_payload=[{'query':s['query'],'results':[{'title':r['title'],'url':r['url']} for r in s['results']]} for s in searchlog]
+(out/'challenge_proteins_searches.json').write_text(json.dumps(search_payload,indent=2,ensure_ascii=False))
+print('Saved search and primary evidence logs')
+
+# NEXT CELL
+
+# Structured audit findings. Every quoted excerpt is <=40 words and verified against a fetched primary page.
+def quote(url,text):
+ assert len(text.split())<=40,(len(text.split()),text)
+ assert text in pages[url],(url,text)
+ return {'url':url,'quote':text,'words':len(text.split())}
+findings=[
+ {'company':'Generate:Biomedicines','classification':'Confirmed counterexample to a blanket closed-data classification','confidence':'high','dataset':{'title':'Split-GFP data for experimentally addressed Chroma proteins','record_url':'https://zenodo.org/records/8285063','doi':'10.5281/zenodo.8285063','version':'v1, published 2023-08-25','license':'CC BY 4.0; commercial reuse permitted with attribution','file_url':fileurls[1][0] if False else 'https://zenodo.org/records/8285063/files/Supplementary%20Information%20Split-GFP%20data.xlsx?download=1','local_file':str(rawdir/'generate_chroma_split_gfp.xlsx'),'size_and_substance':'312 protein records, 57 columns: 310 generated designs (268 UNC and 42 SEM) plus 2 controls. Contains amino-acid and DNA sequences, raw cell-sorting sequencing counts, normalized counts, enrichment scores, replicate bin scores, mean score and secondary-structure annotations.','company_attribution':'The article identifies all authors as Generate employees and shareholders. Its supplementary information explicitly directs readers to this dataset for all experimentally addressed protein sequences. The record has a malformed creator entry (Gevorg / Grigoryan); attribution does not rest on that malformed entry.','validation':'Workbook readable with pandas; header at zero-based row 3. MD5 matches Zenodo.','exclusions':'The separate CC BY 4.0 training/test split at Zenodo 8285077 only lists third-party PDB IDs and is not the qualifying evidence.'},'evidence':[quote(urls[0],'All authors are employees and shareholders of Generate Biomedicines.'),quote('https://zenodo.org/records/8285063','Raw Nanopore sequencing read counts from FACS-sorted cell populations and enrichment score calculations.'),quote('https://zenodo.org/records/8285063','Creative Commons Attribution 4.0 International')],'weights':{'model':'Chroma','status':'Not commercially open under the weights terms inspected; do not confuse Apache code with weight licensing.','license':'Chroma Parameters License; academic researchers and non-profit entities; commercial permission requires contacting licensor.','evidence':[quote(extraurls[2],'Chroma weights are freely available to academic researchers and non-profit entities who accept and agree to be bound under the terms of the Chroma Parameters License.')] }},
+ {'company':'Evozyne','classification':'Confirmed counterexample to a blanket closed-data classification','confidence':'high','dataset':{'title':'Dataset: Synthetic Manihot esculenta Rubisco activase proteins with increased thermotolerance identified via machine learning','record_url':'https://data.caltech.edu/records/kpejh-m5258','doi':'10.22002/kpejh-m5258','version':'1.0, published 2025-10-22; record created 2025-10-24','license':'CC BY 4.0; commercial reuse permitted with attribution','file_url':fileurls[0][0],'local_file':str(rawdir/'evozyne_20251004_Data_table.csv'),'size_and_substance':'3,493 unique sequences and IDs in 13 columns, including natural/reference sequences and company-engineered proteins. There are 704 DR1 and 704 DR2 records (1,408 combined), 88 DR0 records and 1,997 NR1 records. All 3,493 records have RT_Activity and HS_max; heat-retention columns are partially missing. The article independently reports a screen of >1,400 synthetic cassava enzymes.','company_attribution':'The data repository names Clayton Dilks and Evozyne Inc as creator/affiliation; the peer-reviewed article affiliates the first four authors with Evozyne and links this extended dataset.','validation':'CSV readable with pandas. MD5 ed54699daf30b6bba99c55091a9ad519 matches the repository.','scope_caution':'Do not describe all 3,493 rows as company-generated synthetic sequences; the released table mixes natural/reference sequences and engineered variants, but includes substantial new experimental activity data.'},'evidence':[quote(nexturls[1],'Dataset containing sequence IDs, sequences, information on each sequence, and activity data used throughout manuscript.'),quote(nexturls[1],'Creative Commons Attribution 4.0 International')],'reliable_negative':{'paper':'ProT-VAE, DOI 10.1073/pnas.2408737122','interpretation':'This separate paper does not establish a public release of trained models or their sequence outputs. Its restriction does not negate the Rubisco dataset.','evidence':[quote(urls[1],'The trained machine learning models and their outputs cannot be shared due to commercial and legal constraints.') ]},'weights':{'status':'No qualifying company model weights established in this review. Evozyne GitHub inspected; it mainly exposes software forks, not evidence for open company data.'}},
+ {'company':'LabGenius','classification':'No qualifying substantial, commercially reusable company dataset found in the targeted review','confidence':'moderate; bounded negative, not proof of universal absence','evidence':[quote(urls[2],'The datasets generated and/or analyzed during the current study are not publicly available due to commercial sensitivity.')],'inspected':'Read the full company-affiliated mAbs article, DOI 10.1080/19420862.2025.2598093, including its data availability and supplemental-material link. Inspected the LabGenius/walk-jump repository and broader paper/dataset searches.','near_misses':[{'url':nexturls[2],'reason':'The repository explicitly says it is forked from Genentech/walk-jump. The code and model material in this fork is not evidence of a LabGenius-generated dataset. Its Apache terms cannot be reassigned to undisclosed LabGenius experimental data.'}],'weights':{'status':'No independently attributable company weights established. The walk-jump fork must not be credited as a new LabGenius release.'}},
+ {'company':'Chai Discovery','classification':'No qualifying substantial, commercially reusable company dataset found in the targeted review; clear commercially open model weights exist','confidence':'moderate for dataset negative; high for Chai-1 weight licensing','inspected':'Read Chai-2 full technical report version 1 and its landing-page licence; inspected official chai-lab README, LICENSE, paths.py, and official Hugging Face organization.','evidence':[quote(lasturls[2],'CC-BY-NC 4.0 International license'),quote(closingurls[0],'None public yet')],'near_misses':[{'url':nexturls[3],'reason':'The Chai-2 report contains experimental results and supplemental tables/figures, but its inspected version 1 is CC BY-NC 4.0, which does not allow commercial reuse. No separate permissive dataset licence was established.'},{'url':closingurls[0],'reason':'Official organization showed one model and zero public datasets when inspected; this is a narrow snapshot, not proof that no data exist elsewhere.'}],'weights':{'model':'Chai-1','status':'Clearly public and commercially reusable; model weights are not counted as a dataset.','license':'Apache-2.0 explicitly covers both code and model weights.','repository_url':'https://github.com/chaidiscovery/chai-lab/','license_url':'https://raw.githubusercontent.com/chaidiscovery/chai-lab/main/LICENSE','locator_source_url':moreurls[0],'checkpoint_url':weighturl,'download_check':weightcheck,'download_scope':'HEAD returned HTTP 200 and Content-Length 633042135 bytes for trunk.pt. Weights were not downloaded or executed; no claim of checksum or inference validation.','evidence':[quote(extraurls[1],'Chai-1 is released under an Apache 2.0 License (both code and model weights), which means it can be used for both academic and commerical purposes, including for drug discovery.')] }},
+ {'company':'Latent Labs','classification':'No qualifying substantial, commercially reusable company dataset or downloadable company model weights established in the targeted review','confidence':'moderate; bounded negative','inspected':'Read Latent-X version 1 and Latent-X2 version 1 technical reports, official Latent-X2 page and July 2026 platform EULA covering Latent-X Beta and Latent-Y Beta.','evidence':[quote(nexturls[4],'License: CC BY-NC-SA 4.0'),quote(finalurls[0],'License: CC BY-NC-SA 4.0'),quote(closingurls[2],'You may use our Platform for your internal business and academic purposes only, and you can keep and use any Outputs for the same purposes;')],'near_misses':[{'url':closingurls[2],'reason':'The platform permits internal business use and user-owned outputs but includes a noncompetition restriction. Hosted output rights are not an open dataset release or downloadable weights.'},{'url':nexturls[4],'reason':'The paper uses public PDB and AlphaFold data; reuse of those sources does not establish company-created open data. Both inspected technical reports carry noncommercial licences.'}],'identity_caution':'Search results for Hugging Face LatentLabs (NLP) and GitHub latent-labs (knowledge graphs/stable diffusion) were not attributed to the protein-design company; no identity link was established.','weights':{'status':'No public weights download established; official access points are the hosted platform.'}},
+ {'company':'Outpace Bio','classification':'No confirmed company-attributable open dataset; flag an unresolved consortium-attribution boundary rather than a categorical closed label','confidence':'moderate for absence of a direct release; consortium involvement is verified','inspected':'Read the full OUTLAST Regulators preprint, DOI 10.64898/2026.08.13.742806, its supplemental page and data/code statement. Read the OpenFold Nature Methods paper, its authorship and contributions, AWS Open Data registry, and Outpace’s own announcement of OpenFold support.','evidence':[quote(extraurls[0],'Any additional information required to reanalyze the data reported in this paper is available from the lead contact upon request.'),quote(moreurls[2],'OpenProteinSet and OpenFold model parameters are hosted on the Registry of Open Data on AWS and can be accessed at <https://registry.opendata.aws/openfold/>.')],'near_misses':[{'title':'OpenProteinSet / OpenFold','url':moreurls[2],'registry_url':lasturls[1],'license':'CC BY 4.0 explicitly covers OpenProteinSet and model parameters.','reason':'This is a real openly licensed substantial consortium data release, not merely an open-source code link. Outpace-affiliated Brian Weitzner is a coauthor and Outpace publicly supported the consortium. However, the paper attributes data generation to academic first author Gustaf Ahdritz and compute to the Flatiron Institute, not Outpace. Do not assert this is an independently released Outpace-generated dataset without an explicit rule allowing consortium sponsorship/coauthorship.','adjudication':'If H16 credits consortium-supported releases, recheck Outpace; if it requires attributable company-generated data, current evidence is insufficient.'},{'title':'OUTLAST Regulators preprint','url':extraurls[0],'license':'CC BY 4.0 for the preprint.','reason':'Open article and experimental results are not by themselves a substantial reusable dataset. The inspected data/code statement points to request-based additional information and third-party software; a substantial separate company dataset was not established.'}],'weights':{'model':'OpenFold, consortium-associated rather than independently Outpace-released','license':'CC BY 4.0, confirmed in primary paper.','url':moreurls[2],'scope_caution':'Report as consortium-associated public model parameters, not as Outpace proprietary model weights. No full weights download validation performed.'}}
+]
+report={'title':'Independent falsification review of H16 protein-company data classifications','audit_date':'2026-12-02','scope':'Six requested companies; substantial company-attributable datasets with explicit licences permitting commercial reuse; model weights and third-party-data reuse alone excluded.','preregistration_limitation':'/workspace/part4_preregistration.md was absent throughout this review. Workspace/memory search did not recover H16. Decisions use the user-specified criteria only, not a verified preregistered threshold for substantial or consortium attribution.','summary':'Two clear counterexamples found: Generate:Biomedicines and Evozyne. Chai-1 has explicitly Apache-2.0 weights but that is not a data-release counterexample. Outpace warrants consortium-boundary adjudication. LabGenius, Chai and Latent dataset negatives are bounded by inspected sources, not assertions of universal nonexistence.','findings':findings,'methods':{'searches':len(searchlog),'search_log':str(out/'challenge_proteins_searches.json'),'primary_snapshots':str(rawdir/'challenge_proteins_primary_sources.json'),'citation_files':sorted(citationpaths),'download_validation':'Original datasets downloaded via HTTPS, checksummed and parsed; Generate supplement read using e14c.read. No restricted or gated weights acquired.','limitations':['No preregistration available.','Targeted search is not exhaustive; absence claims are explicitly bounded.','GitHub recursive tree API returned HTTP 403; raw files and browser-readable repository pages were used instead.','Technical-report licence findings are version-specific.','A guessed Latent /eula/ path returned 404 and was not used as evidence; the actual documented user-license-agreement-1 page was then located, read and cited.']},'files':downloadlog,'weight_download_check':weightcheck}
+(out/'challenge_proteins.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
+print('Saved',out/'challenge_proteins.json','findings',len(findings),'quotes',sum(len(f.get('evidence',[])) for f in findings))
+
+# NEXT CELL
+
+script='''"""Reproduce the three original downloads and clean Chroma table for the H16 challenge.
+Run: python /workspace/audit_work/challenge_proteins_retrieve.py
+Requirements: httpx, pandas, openpyxl. No GPU or authentication is needed.
+The evidence/search logs record the separate primary-page investigation.
+"""
+from pathlib import Path
+import asyncio, hashlib
+import httpx
+import pandas as pd
+ROOT = Path('/workspace/audit_work/challenge_proteins_sources')
+FILES = [
+ ('https://data.caltech.edu/records/kpejh-m5258/files/20251004_Data_table.csv?download=1', 'evozyne_20251004_Data_table.csv', 'ed54699daf30b6bba99c55091a9ad519'),
+ ('https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-06728-8/MediaObjects/41586_2023_6728_MOESM1_ESM.pdf', 'generate_chroma_supplement.pdf', None),
+ ('https://zenodo.org/records/8285063/files/Supplementary%20Information%20Split-GFP%20data.xlsx?download=1', 'generate_chroma_split_gfp.xlsx', '81d7f5507d6b680792193b0cdeaef133'),
+]
+async def main():
+ ROOT.mkdir(parents=True,exist_ok=True)
+ async with httpx.AsyncClient(timeout=120,follow_redirects=True) as client:
+  for url,name,md5 in FILES:
+   path=ROOT/name
+   async with client.stream('GET',url) as response:
+    response.raise_for_status()
+    with path.open('wb') as target:
+     async for block in response.aiter_bytes(262144): target.write(block)
+   if md5: assert hashlib.md5(path.read_bytes()).hexdigest()==md5,name
+   print(name,path.stat().st_size,hashlib.sha256(path.read_bytes()).hexdigest())
+ evo=pd.read_csv(ROOT/'evozyne_20251004_Data_table.csv')
+ assert evo.shape==(3493,13)
+ chroma=pd.read_excel(ROOT/'generate_chroma_split_gfp.xlsx',header=3).dropna(how='all')
+ assert chroma.shape==(312,57)
+ chroma.to_csv(ROOT/'generate_chroma_split_gfp_clean.csv',index=False)
+ print('Validated original data; wrote cleaned Chroma CSV.')
+if __name__=='__main__': asyncio.run(main())
+'''
+scriptpath=out/'challenge_proteins_retrieve.py';scriptpath.write_text(script)
+compile(script,str(scriptpath),'exec')
+# Full inventory for the supporting artifacts only, not a project/root manifest.
+inventory=[]
+for item in downloadlog:
+ inventory.append(dict(item,kind='original_data' if item['path'].endswith(('.csv','.xlsx')) else 'supporting_publication',parameters='HTTPS GET; no authentication; exact URL retained',version='Evozyne data v1.0, 2025-10-22' if 'evozyne' in item['path'] else ('Chroma dataset v1, 2023-08-25' if item['path'].endswith('.xlsx') else 'Nature published supplement, 2023-11-15'),transformations='None'))
+inventory.append({'path':str(cleanpath),'kind':'analysis_ready_derived_data','source_url':'https://zenodo.org/records/8285063/files/Supplementary%20Information%20Split-GFP%20data.xlsx?download=1','parameters':'pandas.read_excel(header=3).dropna(how="all"); to_csv(index=False)','version':'Chroma dataset v1','transformations':'Removed the three pre-header title/description/blank rows; used fourth row as column names; exported to CSV. No deliberate changes to measurements; pandas numeric/NA serialization applies.','bytes':cleanpath.stat().st_size,'sha256':hashlib.sha256(cleanpath.read_bytes()).hexdigest()})
+inventory.extend([
+ {'path':str(out/'challenge_proteins.json'),'kind':'supporting_audit_findings','source_url':'Multiple primary URLs and short quotes are included in each finding.','parameters':'Six-company targeted falsification review; audit reference date 2026-12-02','version':'Review 1','transformations':'Scientific and licensing interpretation; no preregistered substantial-data threshold was available.'},
+ {'path':str(out/'challenge_proteins_searches.json'),'kind':'supporting_search_log','source_url':'e14c.web.web_search','parameters':'26 literal queries retained; num_results=6 per query','version':'Search snapshot 2026-12-02 audit','transformations':'Retained query, result title and URL only; snippets omitted to avoid irrelevant material.'},
+ {'path':str(rawdir/'challenge_proteins_primary_sources.json'),'kind':'supporting_primary_source_snapshots','source_url':'31 primary page/repository URLs enumerated in the file','parameters':'e14c.web.fetch_parsed_page(url); audit date 2026-12-02','version':'Page/version details in individual URLs and findings','transformations':'Web page to parsed Markdown by e14c; UTF-8 JSON serialization; SHA-256 retained for each text.'},
+ {'path':str(scriptpath),'kind':'supporting_reproduction_code','source_url':'Three exact original file URLs embedded in script','parameters':'Python; httpx streaming HTTPS; pandas/openpyxl','version':'Review 1','transformations':'Local authored retrieval/validation program; no model inference or weights download.'},
+ {'path':str(out/'challenge_proteins_provenance.json'),'kind':'supporting_file_provenance','source_url':'Local retrieval metadata plus per-file original URLs','parameters':'Inventory restricted to this challenge artifact set','version':'Review 1','transformations':'Local metadata assembly; not a root project manifest.'}
+])
+for item in inventory:
+ p=Path(item['path'])
+ if p.exists(): item['bytes']=p.stat().st_size
+prov={'audit_date':'2026-12-02','files':inventory,'bibliography_paths':sorted(citationpaths),'preregistration_present':False,'read_generated_directory':str(suppdoc),'notes':'The e14c.read cache under .documents is tool-generated, not a requested deliverable. Weights were checked only by HEAD, not downloaded.'}
+provpath=out/'challenge_proteins_provenance.json';provpath.write_text(json.dumps(prov,indent=2,ensure_ascii=False))
+# Add all local analysis/support artifact references to the main findings.
+report['supporting_files']=[{'path':i['path'],'kind':i['kind']} for i in inventory]
+report['reproduction_script']=str(scriptpath)
+(out/'challenge_proteins.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
+# Validate JSON, row counts, explicit quote lengths, original checksums, and file signatures.
+for jp in [out/'challenge_proteins.json',out/'challenge_proteins_searches.json',rawdir/'challenge_proteins_primary_sources.json',provpath]: json.loads(jp.read_text())
+assert (rawdir/'generate_chroma_supplement.pdf').read_bytes()[:5]==b'%PDF-'
+assert pd.read_csv(cleanpath).shape==(312,57)
+assert pd.read_csv(rawdir/'evozyne_20251004_Data_table.csv').shape==(3493,13)
+print('FINAL ARTIFACTS')
+for i in inventory:
+ p=Path(i['path']);print(str(p),p.stat().st_size)
+print('Source pages',len(sourceindex),'searches',len(searchlog))
+
+# NEXT CELL
+
+# Keep supporting-file sizes accurate after the final report update; omit the self-referential provenance size.
+for item in prov['files']:
+ p=Path(item['path'])
+ if p==provpath: item.pop('bytes',None)
+ elif p.exists(): item['bytes']=p.stat().st_size
+provpath.write_text(json.dumps(prov,indent=2,ensure_ascii=False))
+print('Final report',out/'challenge_proteins.json')
+print('Confirmed findings:',[(f['company'],f['classification']) for f in findings])
+print('All deliverables readable; no root manifest written.')

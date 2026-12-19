@@ -1,0 +1,86 @@
+owner,cls,entity,parent,country,basis,judgment,status_hint,source_url
+nvidia,complement,NVIDIA,,US,chip maker; released data supports its GPUs and AI platforms,0,,
+Anthropic,complement,Anthropic,,US,AI lab selling Claude model API access and subscriptions,0,,
+HuggingFaceTB,complement,Hugging Face,,US,Hugging Face research team; company sells hosting and platform services,0,,
+wikimedia,nonprofit,Wikimedia Foundation,,US,US nonprofit foundation behind Wikipedia,0,Wikimedia Enterprise subsidiary sells a paid data API,
+cais,nonprofit,Center for AI Safety,,US,US nonprofit AI-safety research organization,0,HLE co-created with Scale AI,
+argilla,complement,Argilla,Hugging Face,ES,"data-curation software maker, now part of Hugging Face",0,acquired by Hugging Face 2024,
+open-thoughts,community,OpenThoughts,,US,"collaboration of Bespoke Labs, Stanford, Berkeley, UW, TRI and others; no clear lead",1,,https://huggingface.co/open-thoughts
+PleIAs,core,Pleias,,FR,sells Synth synthetic training data and data tooling; also custom models,1,,https://pleias.ai/
+ILSVRC,academic,ImageNet (Stanford University and Princeton University),,US,ImageNet built by Stanford and Princeton; namespace run by HF staff,1,canonical-dataset org maintained by Hugging Face staff,https://huggingface.co/api/organizations/ILSVRC/members
+zai-org,complement,Z.ai (Zhipu AI),,CN,AI lab selling GLM model API access,0,"formerly THUDM org (Tsinghua KEG), renamed 2025",
+MiniMaxAI,complement,MiniMax,,CN,AI lab selling model API access and consumer AI apps,0,,
+gaia-benchmark,complement,"Meta (GAIA, with Hugging Face)",Meta Platforms,US,GAIA by Meta FAIR/GenAI with Hugging Face; both complement firms,0,,https://huggingface.co/api/organizations/gaia-benchmark/members
+BelleGroup,complement,LianjiaTech (Beike),KE Holdings,CN,BELLE project of real-estate platform Beike (LianjiaTech),0,,
+nyu-mll,academic,New York University (ML2 group),,US,NYU Machine Learning for Language group,0,,
+liwu,community,MNBVC (Liwu community),,CN,volunteer MNBVC corpus project of the Liwu online community,0,,https://huggingface.co/api/organizations/liwu/members
+IFM,academic,Institute of Foundation Models,Mohamed bin Zayed University of Artificial Intelligence (MBZUAI),AE,"institute launched by MBZUAI, a state-funded university",0,,https://huggingface.co/IFM
+oscar-corpus,academic,OSCAR project (Inria ALMAnaCH),Inria,FR,run by Inria ALMAnaCH with DFKI and university partners,0,,https://oscar-project.org/
+meta-math,community,MetaMath,,,"joint project of SUSTech, HKUST, PKU, Cambridge and Huawei; no clear lead",1,,https://huggingface.co/api/organizations/meta-math/members
+lmms-lab,community,LMMs-Lab,,,"self-described community research lab (NTU, ByteDance researchers); no legal entity",1,,https://www.lmms-lab.com/about
+scenario-labs,complement,Scenario,,US,sells generative-AI game-asset creation platform,0,,
+Hello-SimpleAI,community,SimpleAI (HC3 authors),,CN,cross-university researcher collective behind HC3; no owning institution,1,,https://huggingface.co/api/organizations/Hello-SimpleAI/members
+HuggingFaceCode,complement,Hugging Face,,US,Hugging Face code research team,0,,
+espnet,academic,ESPnet (Carnegie Mellon University WAVLab),Carnegie Mellon University,US,toolkit and YODAS data led by CMU WAVLab (Shinji Watanabe),1,,
+RyokoAI,community,Ryoko AI,,,two-member hobbyist dataset collective; no legal entity found,0,,https://huggingface.co/api/organizations/RyokoAI/members
+pixparse,complement,Hugging Face,,US,"Hugging Face staff org (Montalvo, Wightman); loader in huggingface/chug",0,,https://huggingface.co/pixparse
+nomic-ai,complement,Nomic AI,,US,sells Atlas data-mapping platform and embedding API,0,,
+LightwheelAI,core,Lightwheel,,,"sells SimReady 3D assets, egocentric human data and robot evaluation",0,,https://lightwheel.ai/
+InternRobotics,academic,Shanghai AI Laboratory (Sage Physical AI team),,CN,"Shanghai AI Lab embodied-AI team; HF lists non-profit, shlab.org site",0,,https://huggingface.co/InternRobotics
+foursquare,core,Foursquare Labs,,US,"sells Places POI data (API, licences) and location-data marketing products",1,open FSQ OS Places is the base layer of paid Places data,https://foursquare.com/
+math-ai,community,math-ai (Yifan Zhang),,,researcher's two-member org; AutoMathText from Tsinghua IIIS research,1,individual's org,https://huggingface.co/api/organizations/math-ai/members
+shareAI,community,shareAI,,CN,volunteer Chinese open-source AI community with open membership,0,,https://huggingface.co/shareAI
+pile-of-law,academic,Stanford University,,US,legal corpus by Stanford RegLab and NLP researchers,0,,
+BytedTsinghua-SIA,academic,SIA-Lab (Tsinghua AIR and ByteDance Seed joint lab),Tsinghua University,CN,"joint lab with ByteDance Seed; HF lists it as university, links Tsinghua AIR",1,,https://huggingface.co/BytedTsinghua-SIA
+CausalLM,community,CausalLM,,,self-described non-profit research initiative; no legal entity found,1,,https://causallm.org/
+ai4bharat,academic,AI4Bharat (IIT Madras),Indian Institute of Technology Madras,IN,research lab at IIT Madras,0,,
+defunct-datasets,complement,Hugging Face,,US,"HF-staff holding org for defunct legacy datasets (Books3, Amazon reviews)",1,,https://huggingface.co/api/organizations/defunct-datasets/members
+openlifescienceai,community,Open Life Science AI,,,open initiative (Ankit Pal) with Edinburgh and HF; MedMCQA from Saama AI,1,,https://huggingface.co/openlifescienceai
+OpenMOSS-Team,academic,OpenMOSS (Shanghai Innovation Institute and Fudan University),,CN,HF lists university; contact at sii.edu.cn; Fudan NLP lineage,0,,https://huggingface.co/OpenMOSS-Team
+SakanaAI,complement,Sakana AI,,JP,AI R&D company selling models and enterprise AI solutions,0,,
+LiquidAI,complement,Liquid AI,,US,sells foundation models and on-device deployment platform,0,,
+codepawl,complement,CodePawl,,VN,3D studio selling launch films and commissions; possibly one person,1,,https://huggingface.co/codepawl
+FineEnvs,complement,Hugging Face (FineEnvs team),,US,org says built by Hugging Face's FineEnvs team; GitHub under member's account,1,,https://huggingface.co/FineEnvs
+5CD-AI,community,5CD-AI,,VN,self-described research collective of young Vietnamese researchers,0,,https://5cd-ai.com/
+aidigestorg,nonprofit,Sage (AI Digest),,US,"AI Digest is a project of Sage, a US 501(c)(3) charity",0,,https://theaidigest.org/about
+Zyphra,complement,Zyphra,,US,AI lab selling models and enterprise AI,0,,
+UCSD26,academic,University of California San Diego,,US,MedDialog from UCSD; org members are UCSD researchers,0,,https://huggingface.co/api/organizations/UCSD26/members
+MathLLMs,academic,CUHK MMLab (MathLLMs),Chinese University of Hong Kong,HK,"MATH-V project of CUHK MMLab (Hongsheng Li), with SenseTime co-authors",1,,
+openchat,community,OpenChat,,,open-source collective: Tsinghua-origin OpenChat plus community members,1,,https://huggingface.co/api/organizations/openchat/members
+Nanbeige,complement,Nanbeige LLM Lab (BOSS Zhipin),Kanzhun Ltd.,CN,LLM lab of online recruitment platform BOSS Zhipin,0,,
+openfoodfacts,nonprofit,Open Food Facts,,FR,French nonprofit association,0,,
+li2017dailydialog,academic,Hong Kong Polytechnic University (DailyDialog),,HK,DailyDialog by HK PolyU-led authors; namespace run by HF staff,1,canonical-dataset org maintained by Hugging Face staff,https://huggingface.co/api/organizations/li2017dailydialog/members
+DAMO-NLP-SG,complement,Alibaba DAMO Academy (Language Technology Lab),Alibaba Group,SG,Alibaba research lab; Alibaba earns from commerce and cloud,0,,
+uv-scripts,complement,Hugging Face,,US,Hugging Face staff org for HF Jobs scripts,0,,https://huggingface.co/api/organizations/uv-scripts/members
+Pageshift-Entertainment,complement,Pageshift,,,AI lab building writing models,0,,https://pageshift.ai/
+docling-project,nonprofit,LF AI & Data Foundation (Docling),Linux Foundation,US,Docling hosted by LF AI & Data; DocLayNet made by IBM Research,1,IBM Research donated Docling to LF AI & Data,
+tahoebio,complement,Tahoe Therapeutics,,US,drug-discovery biotech generating single-cell data for own models; data sales unclear,1,formerly Vevo Therapeutics; site now tahoelabs.ai,https://www.tahoelabs.ai/
+ADSKAILab,complement,Autodesk,,US,Autodesk research lab; revenue from design software,0,,
+reazon-research,complement,Reazon Holdings (Reazon Human Interaction Lab),,JP,research lab of internet and ad-tech company Reazon,0,,
+naver-clova-ix,complement,NAVER CLOVA,NAVER,KR,"NAVER AI team; NAVER earns from search, ads and commerce",0,,
+MMInstruction,academic,University of Hong Kong (with Peking University),,HK,M3IT by HKU NLP and PKU researchers,0,,
+XDOF,core,XDOF,,,delivers production-scale robot datasets to labs; also robot systems and tooling,1,,https://www.xdof.ai/about
+nyu-visionx,academic,New York University (VISIONx),,US,Saining Xie's lab at NYU,0,,
+clouditera,complement,Clouditera,,CN,cybersecurity company (SecGPT and security products),0,,https://huggingface.co/clouditera
+TigerResearch,complement,Tigerobo (TigerBot),,CN,AI company behind TigerBot LLM and AI services,0,,
+Open-Bee,community,Bee project,,CN,Bee project of Tencent Hunyuan and Tsinghua researchers; lead unclear,1,,https://huggingface.co/datasets/Open-Bee/Honey-Data-15M
+lavita,core,LAVITA,,,blockchain health-data platform giving researchers access to biomedical datasets,1,blockchain/token project,https://huggingface.co/lavita
+perplexity-ai,complement,Perplexity,,US,"AI search: subscriptions, API and ads",0,,
+mosaicml,complement,MosaicML,Databricks,US,now part of Databricks data and AI platform,0,acquired by Databricks 2023,
+OpenCoder-LLM,community,OpenCoder,,CN,self-described open research community; INF Technology and M-A-P project,1,,https://huggingface.co/OpenCoder-LLM
+livecodebench,academic,UC Berkeley (with MIT and Cornell),,US,"benchmark by Berkeley, MIT and Cornell researchers",0,,
+llamafactory,community,LlamaFactory,,CN,open-source project led by Yaowei Zheng (hiyouga); HF lists community,0,,https://huggingface.co/llamafactory
+Lichess,nonprofit,Lichess.org,,FR,free chess server run by a French nonprofit association,0,,
+Third-Space,community,Third Space AI,,,one-member org; dataset is a reupload,0,individual's org,https://huggingface.co/api/organizations/Third-Space/members
+open-phi,community,Open Phi,,,volunteer collective of open-source AI developers,0,,https://huggingface.co/api/organizations/open-phi/members
+unsloth,complement,Unsloth AI,,US,sells fine-tuning software (Pro and Enterprise),0,,
+raidium,complement,Raidium,,FR,radiology foundation-model startup,0,,
+capleaf,community,Nón Lá (capleaf),,VN,small Vietnamese volunteer group; HF lists community,0,,https://huggingface.co/capleaf
+hfl,complement,HFL (Joint Laboratory of HIT and iFLYTEK Research),iFLYTEK,CN,iFLYTEK Research R&D team co-founded with HIT; iFLYTEK leads,1,,https://huggingface.co/hfl
+vidore,complement,ILLUIN Technology,,FR,"org states ViDoRe released by ILLUIN Technology, an AI consultancy",0,,https://huggingface.co/vidore
+lmms-lab-encoder,community,LMMs-Lab,,,LMMs-Lab sub-org with DeepGlint collaborators; no legal entity,1,,https://huggingface.co/lmms-lab-encoder
+upstage,complement,Upstage,,KR,sells Solar LLM and Document AI APIs,0,,
+miracl,academic,University of Waterloo,,CA,Waterloo-led (Jimmy Lin) with Huawei Noah's Ark Lab,1,,https://huggingface.co/api/organizations/miracl/members
+coastalcph,academic,University of Copenhagen (CoAStaL),,DK,NLP group at University of Copenhagen,0,,
+toxigen,complement,Microsoft Research (ToxiGen),Microsoft,US,ToxiGen built at Microsoft Research with MIT and UW co-authors,1,,https://huggingface.co/datasets/toxigen/toxigen-data
+Duxiaoman-DI,complement,Du Xiaoman Financial,,CN,fintech company; earns from consumer credit and financial services,0,,

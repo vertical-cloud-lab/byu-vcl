@@ -1,0 +1,8 @@
+{
+ "url": "https://epoch.ai/data/notable_ai_models.csv",
+ "downloaded_utc": "2026-12-02T18:43Z",
+ "sha256": "18edeb157374fdea1bf54d84facdde404286d349a736d400db7f09a93e9fa5de",
+ "rows": 1102,
+ "licence": "CC BY 4.0 (Epoch AI)",
+ "frame_rule": "Domain includes Biology, Medicine, Earth science or Materials science"
+}

@@ -1,0 +1,85 @@
+owner,cls,entity,parent,country,basis,judgment,status_hint,source_url
+openai,complement,OpenAI (OpenAI Group PBC),OpenAI Foundation,US,AI lab selling model API access and ChatGPT subscriptions; listed complement example,0,"OpenAI Group PBC, controlled by nonprofit OpenAI Foundation since 2025",
+google,complement,Google,Alphabet Inc.,US,"advertising, cloud and device company; listed complement example",0,,
+Open-Orca,community,OpenOrca,,,volunteer research collective without owning legal entity; listed community example,0,,
+lmsys,nonprofit,LMSYS Corp. (Large Model Systems Organization),,US,501(c)(3) nonprofit incubating open research; began as Berkeley-led multi-university collaboration,1,Chatbot Arena spun out as Arena Intelligence Inc. in 2025,https://lmsys.org/about/
+togethercomputer,complement,Together AI,,US,"sells GPU cloud, inference and fine-tuning; listed complement example",0,,
+m-a-p,community,Multimodal Art Projection (M-A-P),,,self-described open-source AI research community; no owning company or university,0,,https://huggingface.co/m-a-p
+QuixiAI,complement,Quixi AI (formerly Cognitive Computations),,,"Eric Hartford's one-person lab selling server rental, model training, consulting",1,one HF member; data curation is one of several paid services,https://quixi.ai
+legacy-datasets,complement,Hugging Face,,US,"HF-staff namespace (sole member albertvillanova) for former canonical Wikipedia, C4, mC4",1,Hugging Face-administered placeholder org,https://huggingface.co/legacy-datasets
+tatsu-lab,academic,"Tatsu Lab (Tatsunori Hashimoto), Stanford University",Stanford University,US,Stanford NLP lab of Tatsunori Hashimoto (Alpaca),0,,
+GAIR,academic,SII-GAIR (Generative AI Research Lab),Shanghai Innovation Institute (SII),CN,"academic generative-AI lab (Pengfei Liu) within SII, formerly at SJTU",0,,
+project-numina,nonprofit,Project Numina,,,self-described non-profit AI-for-math initiative (HF org type non-profit); legal form unconfirmed,1,,https://huggingface.co/project-numina
+codeparrot,complement,Hugging Face,,US,Hugging Face staff project org for code models (CodeParrot),0,,
+gretelai,core,Gretel.ai (Gretel Labs),NVIDIA,US,"synthetic-data company, listed core example; owned by NVIDIA today",1,acquired by NVIDIA 2025,
+poloclub,academic,"Polo Club of Data Science, Georgia Tech",Georgia Institute of Technology,US,Georgia Tech research group of Duen Horng (Polo) Chau,0,,
+UCSC-VLAA,academic,"VLAA lab, UC Santa Cruz (Cihang Xie)","University of California, Santa Cruz",US,UC Santa Cruz vision-language research lab (Cihang Xie),0,,
+builddotai,core,Build AI,,US,sells first-party egocentric training data for physical AI ('data hyperscaler'),0,public benefit corporation,https://build.ai
+dair-ai,complement,DAIR.AI,,,AI education outfit selling Pro courses and labs; datasets and guides free,1,began as an open AI research and education community,https://www.dair.ai/
+MMMU,academic,"MMMU benchmark team (Ohio State University, University of Waterloo)",,,multi-university benchmark project; corresponding authors at Ohio State and Waterloo,1,,https://mmmu-benchmark.github.io/
+garage-bAInd,academic,"garage-bAInd (Platypus team), Boston University",Boston University,US,student research group at Boston University (Platypus paper affiliation),1,,
+mlfoundations,academic,ML Foundations (Ludwig Schmidt's group and collaborators),University of Washington; Stanford University,US,"academic collaboration (UW, Stanford; Ludwig Schmidt) behind OpenCLIP, DataComp, DCLM",1,"projects co-authored with industry labs (Apple, TRI, Salesforce)",
+simplescaling,academic,s1 project (Stanford University),Stanford University,US,Stanford-led research project (s1 test-time scaling),0,,
+ise-uiuc,academic,"Intelligent Software Engineering lab, UIUC (Lingming Zhang)",University of Illinois Urbana-Champaign,US,UIUC software-engineering research lab of Lingming Zhang (Magicoder),0,,
+bookcorpus,complement,Hugging Face,,US,HF-staff namespace (sole member albertvillanova) for canonical BookCorpus; data from U Toronto/MIT,1,Hugging Face-administered placeholder org,https://huggingface.co/bookcorpus
+Helsinki-NLP,academic,"Helsinki-NLP research group, University of Helsinki",University of Helsinki,FI,University of Helsinki NLP research group (OPUS),0,,
+bigscience,community,BigScience Workshop,,,one-year open research workshop without owning legal entity; listed community example,0,workshop ended 2022; coordinated by Hugging Face,
+code-search-net,complement,Hugging Face,,US,HF-staff namespace (sole member albertvillanova) for canonical CodeSearchNet; data from GitHub/Microsoft,1,Hugging Face-administered placeholder org,https://huggingface.co/code-search-net
+Qwen,complement,Qwen team (Alibaba Cloud),Alibaba Group,CN,Alibaba's model team; parent sells cloud and e-commerce services,0,,
+spatialverse,complement,SpatialVerse (Manycore Tech),Manycore Tech Inc.,CN,"unit of Manycore Tech, whose main business is interior-design software",1,SpatialVerse itself offers spatial data and simulation tools,https://huggingface.co/spatialverse
+berkeley-nest,academic,"Berkeley-Nest, UC Berkeley","University of California, Berkeley",US,"UC Berkeley research group (Starling, Nectar; Jiantao Jiao)",0,,
+a-m-team,complement,"a-m-team, Beike (Ke.com)",KE Holdings Inc.,CN,"internal AGI team of Beike (Ke.com), a housing-transaction platform",0,,https://arxiv.org/html/2505.08311
+unalignment,community,unalignment,,,"informal group of independent fine-tuners (jondurbin, ehartford and others); no legal entity",0,,https://huggingface.co/unalignment
+xlangai,academic,"XLANG Lab, University of Hong Kong (Tao Yu)",University of Hong Kong,HK,University of Hong Kong NLP lab of Tao Yu,0,,
+MBZUAI,academic,Mohamed bin Zayed University of Artificial Intelligence,,AE,state-funded graduate research university in Abu Dhabi,0,,
+HumanLLMs,community,Human-Like LLMs,,,two independent researchers' project org for one paper; no legal entity,0,,https://huggingface.co/HumanLLMs
+openslr,complement,Hugging Face,,US,"HF staff (lhoestq, anton-l, albertvillanova) run this namespace for OpenSLR's LibriSpeech",1,Hugging Face-administered namespace; OpenSLR is a volunteer-run site; LibriSpeech from JHU,https://huggingface.co/openslr
+ropedia-ai,core,Ropedia,,,physical-AI data company selling egocentric datasets and data-collection services,0,"offices in Singapore, Mountain View, Kuala Lumpur, Shanghai",https://ropedia.com
+huggan,community,HugGAN community sprint,,,"volunteer GAN sprint run with Hugging Face staff; no owning entity, like BigScience",1,2022 Hugging Face community event; could also be coded Hugging Face,https://huggingface.co/huggan
+AI4Math,academic,MathVista team (UCLA),"University of California, Los Angeles",US,UCLA-led benchmark project (Pan Lu) with UW and Microsoft Research co-authors,1,,
+miromind-ai,complement,MiroMind AI,,,"AI lab selling agentic models, an OS and apps; datasets free",0,,https://miromind.ai
+LocalLLaMA,community,LocalLLaMA (r/LocalLLaMA community),,,volunteer community org tied to the r/LocalLLaMA subreddit,0,,https://huggingface.co/LocalLLaMA
+deepghs,community,DeepGHS (Deep Generative anime Hobbyist Syndicate),,,self-described passion-driven non-profit hobbyist community; no legal entity found,0,,https://huggingface.co/deepghs
+TheAgenticDataCompany,core,The Agentic Data Company,,,builds and sells conversational audio datasets for speech-model training,0,,https://theagenticdatacompany.com/
+ScaleAI,core,Scale AI,,US,data-labelling and expert-data vendor; listed core example,0,,
+SWE-bench,academic,"SWE-bench team (Princeton University, Stanford University)",Princeton University,US,Princeton/Stanford academic benchmark team; Verified subset made with OpenAI,1,,
+NovaSky-AI,academic,"NovaSky, Sky Computing Lab, UC Berkeley","University of California, Berkeley",US,UC Berkeley Sky Computing Lab project (Sky-T1),0,,
+detection-datasets,community,detection-datasets (Jerome Blin),,,one-member org for Jerome Blin's open-source library; individual's org,0,,https://huggingface.co/detection-datasets
+jupyter-agent,complement,Hugging Face,,US,dataset made by Hugging Face's Jupyter-Agent team,0,,https://huggingface.co/datasets/jupyter-agent/jupyter-agent-dataset
+ShareGPT4Video,academic,"ShareGPT4Video team (Shanghai AI Laboratory, USTC)",Shanghai AI Laboratory,CN,"academic project of Shanghai AI Lab with USTC, CUHK and others",0,,
+ncbi,government,NCBI/NLM BioNLP Group,National Institutes of Health (US HHS),US,intramural research group of the US National Library of Medicine,0,,
+zed-industries,complement,Zed Industries,,US,sells Zed code-editor subscriptions; dataset trains its edit-prediction model,0,,
+lmarena-ai,core,"Arena (Arena Intelligence Inc., formerly LMArena)",,US,sells AI model evaluations built on crowdsourced human preference votes,1,formed 2025 from LMSYS/UC Berkeley; also a free public chat platform,https://arena.ai/about
+csebuetnlp,academic,BUET CSE NLP Group,Bangladesh University of Engineering and Technology,BD,NLP group at Bangladesh University of Engineering and Technology,0,,
+EdinburghNLP,academic,"EdinburghNLP, University of Edinburgh",University of Edinburgh,GB,University of Edinburgh NLP group (XSum),0,,
+MahmoodLab,academic,"Mahmood Lab, Harvard Medical School / Brigham and Women's Hospital",Harvard Medical School; Mass General Brigham,US,academic computational-pathology lab (Faisal Mahmood) at Harvard Medical School,0,,
+satellogic,core,Satellogic,,,Earth-observation company selling satellite imagery and monitoring; also sells satellites,1,,https://satellogic.com/
+PatronusAI,core,Patronus AI,,US,sells RL environments and post-training data to AI labs; formerly evaluation platform,1,site now calls it a behavioral research lab for AI,https://www.patronus.ai/
+PsiBotAI,complement,PsiBot (Lingchu Intelligence),,CN,embodied-AI company selling humanoid robots and robot foundation models,0,,https://www.psibot.ai
+agents-last-exam,academic,Agents' Last Exam (UC Berkeley RDI),"University of California, Berkeley",US,"research project led by UC Berkeley RDI, co-led with RDI Foundation",1,300+ expert contributors from universities and companies,https://agents-last-exam.org
+scholarweave,community,scholarweave,,,one-member org; free arXiv mirror funded by GitHub Sponsors; individual's org,0,,https://huggingface.co/datasets/scholarweave/arxiv-latex
+galileo-ai,complement,"Galileo (Galileo Technologies, Inc.)",Cisco,US,"AI evaluation and observability software, now Splunk Agent Observability under Cisco",0,acquired by Cisco; now Splunk Agent Observability,https://www.splunk.com/en_us/products/agent-observability.html
+xai-org,complement,xAI (SpaceX Super Intelligence LLC),SpaceX,US,AI lab selling Grok subscriptions and API access,0,joined SpaceX Feb 2026; now SpaceX Super Intelligence LLC,https://spacexsi.com/company
+UniParser,complement,"Uni-Parser Team, DP Technology",DP Technology,CN,"team of DP Technology, an AI-for-science software and platform company",0,,https://huggingface.co/UniParser
+LinkSoul,complement,LinkSoul.AI,,CN,Chinese AI startup releasing open bilingual LLMs; no data products seen,1,GitHub repos inactive since 2023,https://huggingface.co/LinkSoul
+prometheus-eval,academic,"Prometheus project (KAIST AI, Seungone Kim et al.)",KAIST,KR,"academic evaluator-LM project led from KAIST, with CMU and industry co-authors",0,,
+nlphuji,academic,"NLP group, Hebrew University of Jerusalem",Hebrew University of Jerusalem,IL,Hebrew University of Jerusalem NLP group account,0,,
+medalpaca,academic,"MedAlpaca team (RWTH Aachen, Charite Berlin)",,DE,"academic medical-NLP project of German university researchers (RWTH Aachen, Charite)",0,,
+rajpurkarlab,academic,"Rajpurkar Lab, Harvard Medical School",Harvard University,US,Harvard Medical School medical-AI research lab (Pranav Rajpurkar),0,,
+succinctly,community,Succinctly AI (Julia Turc's org),,,"one-member org (juliaturc); website domain parked, no product found; individual's org",1,labelled company on HF; appears defunct,https://huggingface.co/succinctly
+AmazonScience,complement,Amazon Science,"Amazon.com, Inc.",US,"Amazon's research arm; parent sells retail, cloud and advertising",0,,
+HAERAE-HUB,community,HAE-RAE,,KR,self-described non-profit Korean-LLM research group; no legal entity found,1,,https://huggingface.co/HAERAE-HUB
+elyza,complement,"ELYZA, Inc.",KDDI Corporation,JP,Japanese LLM company selling AI solutions; University of Tokyo spin-out,0,KDDI group company since 2024,
+grammarly,complement,Grammarly,,US,sells writing-assistant software subscriptions,0,company rebranded as Superhuman in 2025,
+Chinese-Vicuna,community,Chinese-Vicuna,,CN,volunteer open-source LLM project without owning legal entity,0,,
+TempoFunk,community,TempoFunk,,,three-member volunteer text-to-video project; no legal entity,0,,https://huggingface.co/TempoFunk
+IntelLabs,complement,Intel Labs,Intel Corporation,US,research arm of chip maker Intel,0,,
+agents-course,complement,Hugging Face,,US,Hugging Face's own Agents Course org,0,,
+moonworks,complement,Moonworks AI,,US,AI company selling model swarms and custom deployments; datasets free,0,,https://moonworks.ai
+Wenetspeech4TTS,academic,"WenetSpeech4TTS team (ASLP lab, Northwestern Polytechnical University)",Northwestern Polytechnical University,CN,corpus from Lei Xie's NWPU speech lab (ASLP) with WeNet community,0,,https://arxiv.org/abs/2406.05763
+GD-ML,complement,AMAP-ML (Amap / Gaode Maps),Alibaba Group,CN,machine-learning team of Alibaba's Amap (Gaode) navigation service,0,,
+LEMAS-Project,academic,International Digital Economy Academy (IDEA),,CN,"Shenzhen state-backed research institute (IDEA), comparable to BAAI",0,,https://lemas-project.github.io/LEMAS-Project/
+fpvlabs,core,FPV Labs,,,self-described data and research company building human data for robot learning,1,paid offering not stated; site offers demos,https://fpvlabs.ai
+CMRobot,complement,Chingmu (Shanghai Chingmu Vision Technology),,CN,optical motion-capture hardware and software maker; robot data is secondary line,1,HF org of Chingmu's robot-data line (ChingmuData),https://www.chingmu.com/
+MatrAIx2026,core,MatrAIx,,,"website calls it data and evaluation lab selling eval tasks, SFT data, RL environments",1,HF org labelled community; no legal entity named,https://matraix.ai/
+ByteDance-Seed,complement,ByteDance Seed,ByteDance Ltd.,CN,ByteDance's model team; parent sells advertising and apps,0,,

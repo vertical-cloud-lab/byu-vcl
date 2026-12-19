@@ -1,0 +1,609 @@
+from pathlib import Path
+print(Path('/workspace/part4_preregistration.md').read_text())
+
+
+# NEXT CELL
+
+from pathlib import Path
+p=Path('/workspace/part4_preregistration.md')
+print(p.read_text() if p.exists() else 'Requested preregistration file absent. Will use the explicit criteria in task and report limitation.')
+print([str(x) for x in Path('/workspace').iterdir()])
+
+# NEXT CELL
+
+import asyncio, json, re, datetime, httpx
+from e14c.web import web_search, fetch_parsed_page, save_citation, cite_doi
+out=Path('/workspace/audit_work');out.mkdir(parents=True,exist_ok=True)
+queries=['Asteromorph proprietary data dataset open source','Seismic Therapeutic proprietary data dataset machine learning publications','Medra autonomous lab proprietary data open dataset','Earendil Labs dataset open source proprietary data','Insilico Medicine open dataset license proprietary data','Lila Sciences open dataset proprietary data']
+search_log={}
+async def search(q,n=6):
+    r=await web_search(q,num_results=n);search_log[q]=r
+    print('\nQUERY:',q)
+    for x in r: print(x['title'],x['url'], '\n', x.get('snippet','')[:900])
+    return r
+results=await asyncio.gather(*[search(q) for q in queries])
+
+# NEXT CELL
+
+for q,rr in search_log.items():
+ print('\n'+q)
+ for r in rr: print(r['title'][:95],r['url'])
+(out/'g1_search_results.json').write_text(json.dumps(search_log,indent=2))
+
+
+# NEXT CELL
+
+pages={}; errors={}
+async def fetch(url):
+ try:
+  text=await fetch_parsed_page(url);pages[url]=text;return text
+ except Exception as e: errors[url]=str(e);return ''
+urls=['https://www.asteromorph.com/','https://github.com/Asteromorph-Corp/Spacer','https://asteromorph.com/research/spacer-towards-engineered-scientific-inspiration','https://huggingface.co/Asteromorph/AsteroRank-Lepton','https://seismictx.com/science/','https://seismictx.com/seismic-therapeutic-presents-data-demonstrating-key-capabilities-and-broad-utility-of-its-machine-learning-enabled-impact-platform-to-create-novel-biologic-medicines/','https://www.medra.ai/launch','https://www.medra.ai/medra-lab-001','https://www.lila.ai/','https://www.lila.ai/news/inside-lilas-rna-discovery-engine','https://insilico.com/','https://huggingface.co/insilicomedicine']
+await asyncio.gather(*[fetch(u) for u in urls])
+for u in urls:
+ print('\nURL',u,'\n',pages.get(u,errors.get(u,''))[:12500])
+
+# NEXT CELL
+
+for u in urls:
+ text=pages.get(u,'')
+ if any(z in u for z in ['seismic','medra','lila']):
+  print('\nURL',u)
+  for line in text.splitlines():
+   if re.search(r'data|propriet|open|licens|publish|paper|platform|arxiv',line,re.I): print(line[:1800])
+print('\nSPACER')
+t=pages['https://github.com/Asteromorph-Corp/Spacer'];print(t[t.find('## Abstract'):][-18000:])
+
+# NEXT CELL
+
+qs=['site.earendillabs.com data proprietary','Earendil Labs official website publications Helixon open source dataset','site.seismictx.com "data" "proprietary"','site.medra.ai "data" "proprietary"','site.lila.ai "data" "proprietary"','site.asteromorph.com "proprietary" data','site.insilico.com "proprietary data"']
+await asyncio.gather(*[search(q,5) for q in qs])
+
+
+# NEXT CELL
+
+for q in qs:
+ print('\n'+q)
+ for r in search_log[q]: print(r['url'],r.get('snippet','')[:1000])
+
+
+# NEXT CELL
+
+for q in qs[2:6]:
+ print('\n'+q)
+ for r in search_log[q][:4]: print(r['url'],'\n',r.get('snippet','')[:1700])
+
+
+# NEXT CELL
+
+for u in ['https://www.medra.ai/launch','https://www.medra.ai/medra-lab-001','https://www.lila.ai/news/inside-lilas-rna-discovery-engine']:
+ print('\n',u)
+ for line in pages[u].splitlines():
+  if re.search(r'propriet|data|open|publish|arxiv|github',line,re.I): print(line[:2500])
+newurls=['https://seismictx.com/platform/','https://www.earendil.bio/technology/','https://earendil.bio/','https://insilico.com/mmai','https://huggingface.co/datasets/insilicomedicine/chemcensor','https://huggingface.co/datasets/insilicomedicine/longebench']
+_=await asyncio.gather(*[fetch(u) for u in newurls])
+for u in newurls:
+ print('\n',u)
+ for line in pages.get(u,'').splitlines():
+  if re.search(r'data|propriet|licens|availab|github|arxiv|paper',line,re.I): print(line[:1500])
+
+# NEXT CELL
+
+for u in newurls[:4]:
+ print('\n',u)
+ for line in pages.get(u,'').splitlines():
+  if re.search(r'data|propriet|open|github|publication',line,re.I):print(line[:1800])
+u='https://huggingface.co/datasets/insilicomedicine/chemcensor';t=pages[u];i=t.find('Dataset Card');print('\nCHEMCENSOR', t[-16000:])
+
+
+# NEXT CELL
+
+qs2=['site.medra.ai dataset github huggingface publication','site.seismictx.com publications data availability','"Seismic Therapeutic" "data availability"','"Earendil" "dataset"','"Helixon" "dataset" license','site.lila.ai "open" "data"','"Lila Sciences" dataset github zenodo','"Asteromorph" "Library" data']
+_=await asyncio.gather(*[search(q,5) for q in qs2])
+
+
+# NEXT CELL
+
+for q in qs2[:7]:
+ print('\n'+q)
+ for r in search_log[q]: print(r['url'],r.get('snippet','')[:450])
+print('EAR',[(u,len(pages[u]), pages[u][:400]) for u in ['https://www.earendil.bio/technology/','https://earendil.bio/']])
+
+
+# NEXT CELL
+
+# Keep raw source text plus API responses locally for a verifiable audit.
+client=httpx.AsyncClient(timeout=60,follow_redirects=True)
+api={}
+async def getj(u):
+ r=await client.get(u);r.raise_for_status();api[u]=r.json();return r.json()
+repos=await asyncio.gather(*[getj('https://api.github.com/orgs/'+org+'/repos?per_page=100') for org in ['Asteromorph-Corp','medra-ai','fl97inc','insilicomedicine','HeliXonProtein']])
+for org,rr in zip(['Asteromorph-Corp','medra-ai','fl97inc','insilicomedicine','HeliXonProtein'],repos):
+ print('\n',org)
+ for r in rr: print(r['name'],r.get('description'),r.get('license',{}))
+hfd=await asyncio.gather(*[getj('https://huggingface.co/api/datasets?author='+org) for org in ['Asteromorph','insilicomedicine','LilaSciences','Helixon']])
+for org,rr in zip(['Asteromorph','insilicomedicine','LilaSciences','Helixon'],hfd):
+ print('\nHF',org)
+ for r in rr: print(r['id'],[x for x in r.get('tags',[]) if 'license' in x])
+
+
+# NEXT CELL
+
+client=httpx.AsyncClient(timeout=60,follow_redirects=True)
+api={}
+async def getj(u):
+ try:
+  r=await client.get(u);r.raise_for_status();api[u]=r.json();return r.json()
+ except Exception as e: errors[u]=str(e);return []
+orgs=['Asteromorph-Corp','medra-ai','fl97inc','insilicomedicine','HeliXonProtein']
+repos=await asyncio.gather(*[getj('https://api.github.com/orgs/'+org+'/repos?per_page=100') for org in orgs])
+for org,rr in zip(orgs,repos):
+ print('\n',org)
+ for r in rr: print(r['name'],str(r.get('description'))[:180],(r.get('license')or{}).get('spdx_id'))
+hfd=await asyncio.gather(*[getj('https://huggingface.co/api/datasets?author='+org) for org in ['Asteromorph','insilicomedicine','LilaSciences','Helixon']])
+for org,rr in zip(['Asteromorph','insilicomedicine','LilaSciences','Helixon'],hfd):
+ print('\nHF',org)
+ for r in rr: print(r['id'],[x for x in r.get('tags',[]) if 'license' in x])
+
+
+# NEXT CELL
+
+more=['https://github.com/fl97inc/lila_oer_manuscript','https://huggingface.co/LilaSciences','https://huggingface.co/datasets/LilaSciences/infinite-chats-scored','https://huggingface.co/datasets/LilaSciences/novelty-bench-llm-judge','https://github.com/Asteromorph-Corp/abelio-1.0','https://github.com/HeliXonProtein/OmegaFold','https://huggingface.co/Helixon/OmegaFold','https://github.com/medra-ai','https://seismictx.com/publications/','https://www.medra.ai/']
+_=await asyncio.gather(*[fetch(u) for u in more])
+for u in more:
+ print('\n',u)
+ t=pages.get(u,'')
+ for line in t.splitlines():
+  if re.search(r'data|licens|availab|checkpoint|weight|propriet|request|github.com/.*/blob',line,re.I): print(line[:1100])
+
+
+# NEXT CELL
+
+qs3=['"Seismic Therapeutic" "datasets"','"Seismic Therapeutic" "training data"','"Seismic Therapeutic" "data" "in-house"','"Earendil Labs" "proprietary" "data"','site.earendil.bio news','"Asteromorph" "data" "proprietary" -site:dealroom.co -site:app.dealroom.co -site:thesaasnews.com','"Medra" "data" "ownership"','"Medra" "proprietary" "data"']
+_=await asyncio.gather(*[search(q,5) for q in qs3])
+
+
+# NEXT CELL
+
+for q in qs3:
+ print('\n'+q)
+ for r in search_log[q][:4]: print(r['url'],r.get('snippet','')[:850])
+
+
+# NEXT CELL
+
+for q in qs3[2:6]:
+ print('\n'+q)
+ for r in search_log[q][:3]: print(r['url'],'\n',r.get('snippet','')[:1500])
+# compact readmes through documented raw links discovered on repository pages
+rawurls=['https://raw.githubusercontent.com/Asteromorph-Corp/Spacer/main/LICENSE','https://raw.githubusercontent.com/Asteromorph-Corp/Spacer/main/README.md','https://raw.githubusercontent.com/fl97inc/lila_oer_manuscript/main/data/LICENSE','https://raw.githubusercontent.com/fl97inc/lila_oer_manuscript/main/README.md']
+async def raw(u):
+ try:
+  r=await client.get(u);r.raise_for_status();pages[u]=r.text;return r.text
+ except Exception as e: errors[u]=str(e);return ''
+_=await asyncio.gather(*[raw(u) for u in rawurls])
+for u in rawurls:print('\n',u, pages.get(u,'')[:6000])
+
+# NEXT CELL
+
+# Compact only relevant direct-company hits.
+for q in ['"Earendil Labs" "proprietary" "data"','site.earendil.bio news']:
+ print('\n',q)
+ for r in search_log[q]:print(r['url'],'\n',r.get('snippet','')[:1300])
+# Fetch candidate direct-paper and data cards
+more2=['https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets','https://huggingface.co/datasets/insilicomedicine/CREED','https://github.com/fl97inc/lila_oer_manuscript/tree/main/data','https://arxiv.org/html/2609.30133v1','https://arxiv.org/html/2508.17661v1','https://seismictx.com/join-us/','https://www.medra.ai/ai-experimentalist']
+_=await asyncio.gather(*[fetch(u) for u in more2])
+for u in more2[:2]:
+ print('\n',u)
+ t=pages.get(u,'');i=t.find('## Dataset');print(t[i:] if i>=0 else t[-8500:])
+
+
+# NEXT CELL
+
+for u in ['https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets','https://huggingface.co/datasets/LilaSciences/infinite-chats-scored','https://huggingface.co/datasets/LilaSciences/novelty-bench-llm-judge']:
+ t=pages[u];print('\n',u,'\n',t[t.find('## Dataset Card'):][:16000] if '## Dataset Card' in t else t[-15000:])
+for u in ['https://arxiv.org/html/2609.30133v1','https://arxiv.org/html/2508.17661v1']:
+ t=pages.get(u,'');print('\n',u,'length',len(t))
+ for mat in re.finditer(r'data availability|code availability|availability of data|data and code',t,re.I):print(t[max(0,mat.start()-100):mat.start()+2000])
+
+
+# NEXT CELL
+
+print('PREREG NOW',p.exists())
+for u in ['https://www.earendil.bio/technology/','https://www.medra.ai/ai-experimentalist']:
+ print('\n',u,'\n',pages[u])
+u='https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets';t=pages[u];i=t.find('## License and data provenance');print(t[i:i+5600])
+u='https://huggingface.co/datasets/LilaSciences/infinite-chats-scored';t=pages[u];
+for marker in ['# Infinite','## Dataset','## License','## Citation']:
+ i=t.find(marker);print(marker,t[i:i+3800])
+
+
+# NEXT CELL
+
+qs4=['"Seismic Therapeutic" "Removing bias"','"Seismic Therapeutic" github dataset license','"Polypharmacology of S-1117" "data"','"Earendil Labs" "high-quality" "data"','site.earendil.bio "proprietary"','site.helixon.com "data" "proprietary"','"Lila Sciences" "weights" huggingface','site.asteromorph.com/research Spacer data license']
+_=await asyncio.gather(*[search(q,4) for q in qs4])
+
+
+# NEXT CELL
+
+for q in qs4[:4]:
+ print('\n'+q)
+ for r in search_log[q]: print(r['url'],r.get('snippet','')[:650])
+# exact paper availability / deposit leads
+papurls=['https://pmc.ncbi.nlm.nih.gov/articles/PMC13037855/','https://www.biorxiv.org/content/10.1101/2023.09.28.560044v1.full','https://arxiv.org/abs/2609.30133']
+_=await asyncio.gather(*[fetch(u) for u in papurls])
+for u in papurls:
+ print('\n',u,'LEN',len(pages.get(u,'')))
+ for m in re.finditer(r'data availability|data, materials|github|zenodo|figshare',pages.get(u,''),re.I): print(pages[u][max(0,m.start()-100):m.start()+1100])
+
+
+# NEXT CELL
+
+# Read concise raw Hugging Face cards and metadata; do not download large models/datasets.
+hfids=['datasets/insilicomedicine/URSA-benchmarking-sets','datasets/insilicomedicine/CREED','datasets/insilicomedicine/longebench','datasets/LilaSciences/infinite-chats-scored','datasets/LilaSciences/novelty-bench-llm-judge','models/Asteromorph/AsteroRank-Lepton','models/insilicomedicine/nach0_base','models/Helixon/OmegaFold']
+_=await asyncio.gather(*[getj('https://huggingface.co/api/'+x) for x in hfids])
+cardurls=['https://huggingface.co/'+x.replace('models/','')+'/raw/main/README.md' for x in hfids]
+_=await asyncio.gather(*[raw(u) for u in cardurls])
+for u in [cardurls[0],cardurls[3],cardurls[5],cardurls[6],cardurls[7]]:
+ print('\n',u,'\n',pages.get(u,'')[:7000])
+for x in hfids:
+ d=api.get('https://huggingface.co/api/'+x,{})
+ print(x,d.get('sha'),[(s.get('rfilename')) for s in d.get('siblings',[])][:18])
+
+
+# NEXT CELL
+
+# Get compact company-authored press releases and check affiliations, licensing, and asset language.
+press='https://www.biospace.com/press-releases/earendil-labs-announces-research-collaboration-with-genentech-to-discover-and-develop-therapeutic-bispecific-antibodies-in-oncology'
+_=await fetch(press)
+for u in [press,'https://pmc.ncbi.nlm.nih.gov/articles/PMC13037855/','https://seismictx.com/join-us/']:
+ print('\n',u)
+ t=pages.get(u,'')
+ pats = r'proprietary|high-quality data|data generation|Data, Materials|steward|license|licence|Copyright|Seismic Therapeutic' if u!=press else r'proprietary|data|affiliate|platform'
+ ll=[line for line in t.splitlines() if re.search(pats,line,re.I)]
+ print('\n'.join(ll[:35])[:14000])
+# Lila and Spacer data directory pages and licenses
+more3=['https://github.com/Asteromorph-Corp/Spacer/tree/main/results','https://github.com/Asteromorph-Corp/Spacer/tree/main/embeddings','https://github.com/ayshaw/recalibration','https://www.lila.ai/news/how-an-ai-run-lab-cracked-open-green-hydrogens-catalyst-problem']
+_=await asyncio.gather(*[fetch(u) for u in more3])
+for u in more3[:3]:
+ print('\n',u)
+ t=pages.get(u,'')
+ for line in t.splitlines():
+  if re.search(r'csv|json|parquet|xlsx|zip|licens|data|weight',line,re.I):print(line[:1400])
+
+
+# NEXT CELL
+
+for u in ['https://github.com/Asteromorph-Corp/Spacer/tree/main/results','https://github.com/Asteromorph-Corp/Spacer/tree/main/embeddings']:
+ t=pages.get(u,'');print('\n',u,'\n',t[-12500:])
+u='https://github.com/HeliXonProtein/OmegaFold';t=pages[u];i=t.find('## Installation');print('\nOMEGA',t[i:i+10000])
+print('\nLILA PAPER',pages.get('https://arxiv.org/abs/2609.30133','')[-9500:])
+print('\nLILA CATALYST BLOG',pages[more3[3]][-11500:])
+
+# NEXT CELL
+
+# Print only file links in data directories, not navigation.
+for u in ['https://github.com/Asteromorph-Corp/Spacer/tree/main/results','https://github.com/Asteromorph-Corp/Spacer/tree/main/embeddings','https://github.com/fl97inc/lila_oer_manuscript/tree/main/data']:
+ print('\n',u)
+ t=pages[u]
+ for line in t.splitlines():
+  if '/blob/main/' in line or ('|' in line and ('Spacer/tree/main' in line or 'lila_oer_manuscript/tree/main' in line)):print(line[:800])
+t=pages['https://github.com/HeliXonProtein/OmegaFold'];
+for m in re.finditer('weight|model.pt|model2.pt|helixon.s3',t,re.I):
+ print(t[max(0,m.start()-150):m.start()+420])
+print('\nDATA STEWARD',re.search(r'You will also serve as the steward[^\n]+',pages['https://seismictx.com/join-us/']).group(0))
+print('\nSPACER LICENSE BEGIN',pages[rawurls[0]][:1300])
+
+# NEXT CELL
+
+# Follow repository evidence to actual modest-sized data files for validation.
+follow=['https://github.com/Asteromorph-Corp/Spacer/tree/main/results/statements','https://github.com/Asteromorph-Corp/Spacer/tree/main/embeddings/concised_set_kimi','https://raw.githubusercontent.com/Asteromorph-Corp/Spacer/main/results/README.md','https://raw.githubusercontent.com/HeliXonProtein/OmegaFold/main/README.md','https://raw.githubusercontent.com/ayshaw/recalibration/main/README.md']
+_=await asyncio.gather(*[fetch(u) if 'github.com/' in u and 'raw.' not in u else raw(u) for u in follow])
+for u in follow[:3]:
+ print('\n',u)
+ for line in pages.get(u,'').splitlines():
+  if ('/blob/main/' in line or 'statements' in line or 'dataset' in line or '100' in line):print(line[:1200])
+print('\nRECALI',pages.get(follow[-1],'' )[:5500])
+# Preserve evidence cache before final curation.
+(out/'g1_source_cache.json').write_text(json.dumps({'retrieved_on':'2026-12-02','pages':pages,'api':api,'errors':errors},indent=2))
+(out/'g1_search_results.json').write_text(json.dumps(search_log,indent=2))
+
+
+# NEXT CELL
+
+qs5=['site.medra.ai "dataset"','"Medra" "proprietary datasets"','"Medra" "data moat"','site.earendil.bio "data"','"Earendil Labs" "data generation"','"Asteromorph" "open" "data" site:blog.asteromorph.com','"Seismic Therapeutic" "proprietary datasets"']
+_=await asyncio.gather(*[search(q,4) for q in qs5])
+
+
+# NEXT CELL
+
+for q in qs5[:3]:
+ print('\n'+q)
+ for r in search_log[q]:print(r['url'],r.get('snippet','')[:1700])
+
+
+# NEXT CELL
+
+# Verify small data files and record their observed dimensions.
+import io, pandas as pd
+validation={}
+async def validate_csv(url,label):
+ txt=await raw(url)
+ if txt:
+  try:
+   df=pd.read_csv(io.StringIO(txt));validation[label]={'url':url,'bytes':len(txt.encode()),'rows':len(df),'columns':list(df.columns)}
+  except Exception as e:validation[label]={'url':url,'error':str(e)}
+await asyncio.gather(validate_csv('https://raw.githubusercontent.com/fl97inc/lila_oer_manuscript/main/data/oer_exp_data.csv','Lila OER experimental data'),validate_csv('https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets/resolve/42fd2f24df04e2b24836a3019342f396e06c1209/URSA-reaction-plausibility-bench-2026.csv','Insilico expert-labeled plausibility benchmark'))
+su='https://raw.githubusercontent.com/Asteromorph-Corp/Spacer/main/results/statements/00.json';st=await raw(su)
+if st:
+ sd=json.loads(st);validation['Spacer statement sample']={'url':su,'bytes':len(st.encode()),'type':type(sd).__name__,'length':len(sd),'keys':list(sd)[:6] if isinstance(sd,dict) else []}
+print(json.dumps(validation,indent=2))
+# Further Insilico weight model cards to locate unambiguous licensing.
+mu=['https://huggingface.co/insilicomedicine/bindgpt_pretrained/raw/main/README.md','https://huggingface.co/insilicomedicine/precious3-gpt/raw/main/README.md']
+_=await asyncio.gather(*[raw(u) for u in mu])
+for u in mu:print('\n',u,'\n',pages.get(u,'')[:2300])
+
+
+# NEXT CELL
+
+t=pages['https://arxiv.org/html/2508.17661v1']
+for line in t.splitlines():
+ if re.search(r'\b[0-9,]+\b.*(statement|concept|reconstruct|sample)|data availab|code availab|releas|github',line,re.I):
+  if len(line)<2800:print(line)
+# Read Lila parquet dimensions with streaming download, <~1 MB expected check first.
+lu='https://raw.githubusercontent.com/fl97inc/lila_oer_manuscript/main/data/fig_3a-d.parquet'
+r=await client.get(lu)
+if r.is_success and len(r.content)<5_000_000:
+ import pyarrow.parquet as pq
+ tab=pq.read_table(io.BytesIO(r.content));validation['Lila OER full screening table']={'url':lu,'bytes':len(r.content),'rows':tab.num_rows,'columns':tab.column_names}
+print(validation.get('Lila OER full screening table'))
+# confirm Precious model has weights
+_=await getj('https://huggingface.co/api/models/insilicomedicine/precious3-gpt')
+d=api.get('https://huggingface.co/api/models/insilicomedicine/precious3-gpt',{});print(d.get('sha'),[x['rfilename'] for x in d.get('siblings',[]) if any(e in x['rfilename'] for e in ['safetensors','.bin','.pt'])])
+
+
+# NEXT CELL
+
+qs6=['site:github.com/ayshaw/recalibration license data','site:github.com/Asteromorph-Corp/Spacer "reconstructing_papers"','site:seismictx.com "data" "asset"','"Earendil Labs" "data availability"','"Medra" "data availability"']
+_=await asyncio.gather(*[search(q,3) for q in qs6])
+# Bibliography retrieval for company-authored manuscripts actually examined.
+dois=['10.48550/arXiv.2508.17661','10.1073/pnas.2518366123','10.1101/2023.09.28.560044','10.48550/arXiv.2609.30133','10.48550/arXiv.2602.03554','10.48550/arXiv.2607.04688','10.48550/arXiv.2611.11740']
+doi_bibs={}
+async def citation(doi):
+ try:doi_bibs[doi]=await cite_doi(doi);print(doi,'OK',doi_bibs[doi][:180])
+ except Exception as e:errors['citation:'+doi]=str(e);print(doi,'FAILED',str(e)[:180])
+_=await asyncio.gather(*[citation(d) for d in dois])
+
+
+# NEXT CELL
+
+# Exact short quotations chosen for the coding table.
+basis={
+'Asteromorph':('All supplementary materials are available on our Github Repository.','https://arxiv.org/html/2508.17661v1'),
+'Seismic Therapeutic':('You will also serve as the steward of Seismic’s clinical and complex biomarker data, ensuring that data are organized, standardized, and linked to available biospecimens and external collaborations.','https://seismictx.com/join-us/'),
+'Medra':('It analyzes the granular experimentation data and real-world experimental results, suggesting protocol optimizations for the Physical AI to execute.','https://www.medra.ai/launch'),
+'Earendil Labs':('Our platform generates high-quality sequences, predicts antibody properties, validates findings through experiments, and self-improves iteratively.','https://www.earendil.bio/technology/'),
+'Insilico Medicine':('Insilico Medicine’s MMAI Gym is a training ground for LLMs that leverages Insilico Medicine’s proprietary data, reasoning datasets, and validated models to boost the LLM’s intelligence in drug discovery and development related tasks.','https://insilico.com/mmai'),
+'Lila Sciences':('The data files in this directory are licensed under the Creative Commons Attribution 4.0 International License.','https://raw.githubusercontent.com/fl97inc/lila_oer_manuscript/main/data/LICENSE')}
+def normalize_source(s):
+ s=re.sub(r'\[([^\]]+)\]\([^)]*\)',r'\1',s)
+ s=s.replace('*','').replace('\\','')
+ return re.sub(r'\s+',' ',s).strip()
+for co,(quote,u) in basis.items(): print(co,len(quote.split()),quote in normalize_source(pages[u]))
+
+
+# NEXT CELL
+
+rows=[]
+def add(company,data_class,open_datasets,open_weights,judgment,evidence_notes,weights_source,search_notes):
+ quote,url=basis[company]
+ rows.append(dict(company=company,data_class=data_class,data_basis=quote,data_source=url,open_datasets=open_datasets,open_weights=open_weights,judgment=judgment,evidence_notes=evidence_notes,weights_source=weights_source,search_notes=search_notes))
+add('Asteromorph','unclear',
+ 'Spacer supplementary research corpus: generated Statements (52 JSON files, 00.json–51.json), 158 paper-concept reconstructions described in the paper, and normalized embedding-analysis paragraphs. CC BY 4.0 at https://github.com/Asteromorph-Corp/Spacer/blob/main/LICENSE; data at https://github.com/Asteromorph-Corp/Spacer. This is a real company-released data corpus, not just code, but its modest scale makes “substantial” a boundary judgment. Abelio data/artifacts are CC BY-NC-ND 4.0 and do not qualify as open data.',
+ 'yes',
+ 'Unclear, moderate confidence. The company demonstrably publishes some original generated research outputs under an open data-compatible licence, but the primary sources do not establish that most generated data are open by default, nor clearly identify a core proprietary data asset. Do not force either open or partial from one research release. Plausible alternate: partial if an independently documented proprietary core is established and the Spacer corpus passes the substantive-scale threshold; open only if a default-open policy is documented.',
+ 'Company attribution: the official company research page https://asteromorph.com/research/spacer-towards-engineered-scientific-inspiration describes the same Spacer system, and the company GitHub organisation links its homepage to asteromorph.com. The repository README says, verbatim, “This repository contains the supplementary materials for the technical report *Spacer: Towards Engineered Scientific Inspiration*.” It lists embeddings, reconstructing_papers, and results as data contents. The repository-wide LICENSE is the full Attribution 4.0 International legal text; this is a supplementary-materials/data repository rather than a code-only MIT licence. Paper https://arxiv.org/html/2508.17661v1 says “To view all 158 papers and their original & reconstructed thesis paragraphs, refer to our Github repository.” and “All supplementary materials are available on our Github Repository.” The results/statements directory contains 52 numbered JSON files. The actual 00.json file was retrieved and parsed: a concept string and rationale structure, 8,099 bytes. The 180,000 academic publications are INPUT literature, not an original Asteromorph dataset; they are not counted. The 52 generated statement files are original outputs but are modest, not a large wet-lab dataset. https://github.com/Asteromorph-Corp/abelio-1.0 explicitly separates code (PolyForm Noncommercial) and data/artifacts (CC BY-NC-ND 4.0); neither that data licence nor mere repository visibility establishes open data. No primary-source majority-open policy was located.',
+ 'https://huggingface.co/Asteromorph/AsteroRank-Lepton',
+ 'Searched company research and blog pages, company GitHub organisation and Spacer/Abelio repositories, Hugging Face company profile and API. Queries included Asteromorph proprietary data dataset open source; site.asteromorph.com proprietary data; Asteromorph Library data; and Asteromorph open data site:blog.asteromorph.com. The Library narrative found largely in third-party coverage was not treated as primary evidence for closed data. AsteroRank model card explicitly says “We release AsteroRank-Lepton, a 4B SOTA open-weights reranker for STEM and general search.” The API lists model-00001-of-00002.safetensors and model-00002-of-00002.safetensors at commit 5c146420bceaca3566617d7503ed1e43bc4570cb; licence CC BY-NC 4.0. Thus weights are publicly released, but noncommercial, not unrestricted open source. Stronger Drachma/Talent API availability is not counted as weights. Some GitHub API inventory calls returned 403, so repository pages/raw files were used instead.')
+add('Seismic Therapeutic','closed',
+ 'No qualifying substantial own open-licensed dataset found. The S-1117 paper reports data in the article and supplementary appendix, but its CC BY-NC-ND 4.0 article licence is not an open data licence. The 2023 protein-fitness recalibration paper links a GitHub analysis repository, but no explicit open DATA licence or substantial original Seismic-generated released dataset was verified.',
+ 'unknown',
+ 'Closed, moderate-to-low confidence. Positive primary evidence identifies Seismic’s own clinical/complex biomarker data as a managed internal research resource, alongside a proprietary design platform; no substantial company-generated dataset with an explicit open data licence was found. This is not based on absence alone or on finances. Plausible alternate: unclear if internal clinical-data stewardship is judged insufficient to establish the required proprietary/in-house data asset.',
+ 'The direct company careers page https://seismictx.com/join-us/ contains the complete quoted stewardship sentence and describes multimodal data generation across preclinical and clinical programs, data standards, analysis and external collaborations. It is evidence of an internal data resource, not proof that every datum is secret. The company statement at https://seismictx.com/seismic-therapeutic-presents-data-demonstrating-key-capabilities-and-broad-utility-of-its-machine-learning-enabled-impact-platform-to-create-novel-biologic-medicines/ says “The Company has built proprietary machine learning algorithms to simultaneously improve developability, modulate function, and minimize immunogenicity to enable the accelerated creation of biotherapeutics.” Algorithms alone are not treated as data. The S-1117 company-authored paper, DOI 10.1073/pnas.2518366123, https://pmc.ncbi.nlm.nih.gov/articles/PMC13037855/, lists Seismic Therapeutic affiliation and states, verbatim, “Study data are included in the article and/or SI Appendix.” Its copyright notice explicitly identifies CC BY-NC-ND 4.0. This permits reading but restricts commercial reuse and derivatives, so does not qualify as an open dataset release. No separate open data repository or data-specific permissive licence was identified. The preprint Removing bias in sequence models of protein fitness, DOI 10.1101/2023.09.28.560044, says “Data and code is available on GitHub” and links https://github.com/ayshaw/recalibration. The repository README only states “code for Removing bias in sequence models of protein fitness”; no data-specific open licence was verified. Existing mutational-scan inputs discussed in that paper are not automatically company-generated data. Public posters and article figures are research disclosure, not proof of default-open data.',
+ '',
+ 'Searched official platform, news and careers pages; company-authored S-1117 publication and bioRxiv recalibration paper, including availability sections and cited repository. Queries included Seismic Therapeutic datasets; training data; data in-house; data availability; github dataset license; proprietary datasets. Official /science/ and /publications/ paths were uninformative; platform and press-release pages were readable. GitHub search also returned an independent api-evangelist company profile, excluded as neither company-authored nor data. No company-released downloadable weight artifact or explicit statement ruling out releases was located; proprietary algorithm language is insufficient for weights=no. Therefore weights=unknown.')
+add('Medra','unclear',
+ 'No qualifying company-released substantial open-licensed dataset found in the reviewed official material or medra-ai GitHub organisation. Laboratory data generation and use of NVIDIA open models are not releases of Medra data.',
+ 'unknown',
+ 'Unclear, moderate-to-high confidence in this conservative coding. Official material establishes a data-generating, data-learning commercial platform, but does not sufficiently specify ownership, exclusivity, licensing or publication of the underlying generated data. Absence of an open dataset is not enough for closed. Plausible alternate: closed if a primary policy or paper establishes retained proprietary/in-house training data as a protected company asset.',
+ 'At https://www.medra.ai/launch Medra says “Our Scientific AI learns.” and the exact following sentence is the table quotation. It also says “This type of granular experimentation data has never been captured at scale before.” At https://www.medra.ai/medra-lab-001 the company says “For the foundation model teams now building the next generation of models for biology, ML001 is a data foundry.” This is evidence of service/data generation, not a default publication licence or definite Medra ownership of client data. The homepage https://www.medra.ai/ describes capturing videos, metadata and sample actions. None of these pages presents a downloadable licensed dataset. The official launch https://www.medra.ai/ai-experimentalist says “Proprietary models, open-weight models, and scientific agents, including NVIDIA Nemotron open source models and NVIDIA BioNeMo Agent Toolkit, are accessible through integrations within the platform.” That sentence describes integrated third-party models and does not establish release of Medra model weights. medra-ai GitHub organisation was inspected; visible repositories primarily concern robotics software and forks, not substantial company-generated data. Investor descriptions calling data proprietary were discovered but deliberately not used as primary evidence for closed.',
+ 'https://www.medra.ai/ai-experimentalist',
+ 'Reviewed launch, ML001, AI Experimentalist, homepage and medra-ai GitHub organisation. Queries included Medra autonomous lab proprietary data open dataset; site.medra.ai dataset github huggingface publication; Medra data ownership; Medra proprietary datasets; Medra data availability. No company-authored research paper with a retrievable dataset availability statement was located in this targeted search. No proprietary training-data ownership policy was found. No actual Medra weight files or explicit company prohibition on releasing weights was found; third-party open-model integration is not counted. GitHub inventory API was blocked (403), so public organisation page and indexed repository descriptions were used.')
+add('Earendil Labs','unclear',
+ 'No qualifying substantial own open-licensed dataset found. Helixon/OmegaFold is a real affiliate model/code release, not by itself an original open dataset. Public structural/protein databases used as model inputs do not qualify as Earendil-generated released data.',
+ 'yes',
+ 'Unclear, moderate confidence. Primary material establishes an internally integrated AI/experimental discovery platform and proprietary framework, but does not clearly establish a proprietary data asset or a company-wide data publication policy. No substantial original explicitly open-licensed dataset was located. Plausible alternate: closed if primary evidence establishes the generated experimental corpus is retained as a proprietary/in-house data asset. The weights=yes finding is affiliate-scoped, not proof of an Earendil-branded direct release.',
+ 'Official company website resolved through search to https://earendil.bio/ and technology page https://www.earendil.bio/technology/. The short table quotation is from the technology page. That page lists human naïve antibody libraries, immune libraries, AI-designed libraries, screening/profiling, and closed-loop integration, but no downloadable data or data licence. The company-authored press release https://www.biospace.com/press-releases/earendil-labs-announces-research-collaboration-with-genentech-to-discover-and-develop-therapeutic-bispecific-antibodies-in-oncology explicitly says “By combining advanced machine learning, generative protein engineering, and high-throughput experimental techniques, Earendil Labs and its affiliate Helixon streamline drug discovery & research process with aim of significantly accelerating drug development.” It also calls the integrated framework proprietary. That establishes affiliation and platform ownership, but platform proprietariness is not automatically data proprietariness. The affiliate official repository https://github.com/HeliXonProtein/OmegaFold is Apache-2.0 and its README explicitly says “This command will download the weight” followed by https://helixon.s3.amazonaws.com/release1.pt and a local checkpoint destination. This is actual weight download evidence, unlike code/API access alone. https://huggingface.co/Helixon/OmegaFold has an Apache-2.0 metadata card but its API file listing itself only contains README and .gitattributes, so the GitHub-directed S3 artifact, not that empty model listing, is the decisive weight evidence. Neither inspected Helixon nor Earendil dataset search showed an original explicitly open-licensed substantial dataset. Model inference outputs from user-supplied sequences are not company dataset releases.',
+ 'https://github.com/HeliXonProtein/OmegaFold',
+ 'Searched Earendil official homepage/technology and news indexing, company-authored collaboration press release, Helixon aliases, HeliXonProtein/OmegaFold and verified Helixon Hugging Face profile/API. Queries included Earendil Labs dataset; Earendil Labs proprietary data; Earendil data availability; Helixon dataset license; site.earendil.bio data and proprietary. Unrelated Earendil software organisations and an unrelated named coding-trace dataset were excluded. No direct Earendil-branded public weights were found; weights=yes includes the explicitly documented affiliate Helixon and should be unknown under a direct-legal-entity-only convention. No financial value was used.')
+add('Insilico Medicine','partial',
+ 'QUALIFYING: URSA benchmarking sets, specifically URSA-reaction-plausibility-bench-2026.csv: 1,000 model-predicted reactions hand-labelled by expert organic chemists, 500 plausible/500 implausible; Apache License 2.0 explicitly stated for the DATA release. https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets. Exclude re-hosted USPTO target inputs as evidence of original company generation. NONQUALIFYING: ChemCensor database (independent benchmarking/evaluation-only custom licence), CREED (CC BY-NC 4.0), LongevityBench (CC BY-NC 4.0), URSA-BBs (CC BY-NC-SA 4.0).',
+ 'yes',
+ 'Partial, moderate-to-high confidence. Core proprietary data are explicitly stated by the company and at least one substantial, own expert-annotated data release has a clear open licence. The 1,000-reaction labelled benchmark is original value-added evaluation data, not merely a public-input training set. Plausible alternate: closed if the analysis requires newly generated wet-lab measurements and excludes substantial original expert-labelled benchmarks; the task as written does not impose that narrower condition. Open is not supported.',
+ 'Primary proprietary-data evidence: https://insilico.com/mmai contains the table quotation. The same page identifies URSA-related retrosynthesis work and CREED among company publications. Company attribution is further direct in the insilicomedicine Hugging Face namespace, its company profile linked to insilico.com, and the company-authored papers DOI 10.48550/arXiv.2602.03554 and DOI 10.48550/arXiv.2607.04688. Dataset card https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets/raw/main/README.md explicitly states “This release is distributed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).” It describes the reaction plausibility file as 1,000 reactions predicted by models and hand-labelled by expert organic chemists (including the original card spelling “oragnic”). The actual CSV was retrieved at revision 42fd2f24df04e2b24836a3019342f396e06c1209 and parsed: 1,000 rows, columns reaction_smiles, expert_score, chemcensor_score, chemcensor_score_bin, 90,374 bytes. This is the decisive substantial original released data, not the much larger public USPTO inputs. Other files include company-curated medicinal targets but are not needed to support the classification. ChemCensor dataset card https://huggingface.co/datasets/insilicomedicine/chemcensor explicitly limits use to independent benchmarking/evaluation and says “Use in products, automated pipelines, training or fine-tuning of models, redistribution, or incorporation into operational workflows is not permitted without prior written permission from Insilico Medicine AI Limited.” Thus the publicly downloadable 6-GB database does NOT qualify. CREED and LongevityBench are substantial datasets but have noncommercial licences, not open data licences. LongevityBench also incorporates NHANES, GTEx, GEO and other public-source inputs subject to upstream conditions. All these are recorded but not conflated with the qualifying Apache-licensed expert labels. Precious3-GPT has explicit developer Insilico Medicine, CC BY-NC 4.0, and a real model.safetensors artifact at revision 198e4905c9b23ce83ccd04132dbd68bcb8215801. It establishes downloadable company weights but not unrestricted open-source licensing.',
+ 'https://huggingface.co/insilicomedicine/precious3-gpt',
+ 'Reviewed official company MMAI Gym and homepage, company Hugging Face profile/API datasets list and individual cards for URSA benchmarking sets, ChemCensor, CREED and LongevityBench, plus linked company-authored papers. Queries included Insilico Medicine open dataset license proprietary data and site.insilico.com proprietary data. Inspected actual data-release wording rather than relying on a software licence or site “open source” marketing. Hugging Face list showed five dataset repositories, including URSA-BBs with CC BY-NC-SA 4.0. Actual 1,000-row CSV readable and validated. Weight inventory verified safetensors rather than treating the hosted Pharma.AI API as weights; noncommercial licence caveat retained. nach0 is also downloadable but its card contains ambiguous research-only licence wording, so it is not the primary weights basis.')
+add('Lila Sciences','partial',
+ 'QUALIFYING: Lila acidic oxygen-evolution-reaction catalyst experimental dataset, released with the manuscript AI-guided high-throughput discovery of iridium- and ruthenium-free palladium-oxide catalysts for durable acidic oxygen evolution. Data-specific CC BY 4.0; https://github.com/fl97inc/lila_oer_manuscript/tree/main/data and https://github.com/fl97inc/lila_oer_manuscript/blob/main/data/LICENSE. Actual oer_exp_data.csv contains 1,125 experimental rows. Additional LilaSciences/infinite-chats-scored (26,066 rows; ODC-By/CC BY 4.0 with own annotations) is a derivative public-input research release, not the decisive own wet-lab dataset. NoveltyBench judge prompts: 100 derivative rows, MIT, not decisive.',
+ 'unknown',
+ 'Partial, high confidence. The company explicitly identifies its proprietary RNA experimental corpus, while a separate substantial company-generated catalyst dataset is openly licensed for data, independently of the MIT-licensed code. Plausible alternate: closed only if manuscript experimental tables are excluded as insufficiently substantial; 1,125 experimental rows and explicit company data licence make that less persuasive. Open is not supported because no majority/default-open policy is established.',
+ 'Core proprietary evidence: https://www.lila.ai/news/inside-lilas-rna-discovery-engine says, verbatim, “Lila’s scientists have been training a frontier-scale scientific reasoning AI on not just published literature, but on a proprietary dataset of 950,000 RNA sequences that have been physically synthesized, tested in cells in Lila’s AI Science Factories (AISFs), and fed back into the model.” It also calls the database proprietary. The company-authored catalyst story https://www.lila.ai/news/how-an-ai-run-lab-cracked-open-green-hydrogens-catalyst-problem and manuscript DOI 10.48550/arXiv.2609.30133 establish company attribution and the experimental campaign. Repository https://github.com/fl97inc/lila_oer_manuscript is in the GitHub organisation named Lila Sciences, linked to lila.ai. The data-specific licence begins “Creative Commons Attribution 4.0 International (CC BY 4.0)” and “Copyright (c) 2026 Lila Sciences”; its exact licence-grant sentence is the table quotation. It explicitly says sharing/adaptation for any purpose, including commercially, is permitted with attribution and changes indicated. README independently distinguishes MIT code from CC BY 4.0 data. This avoids confusing a source-code licence with a data licence. The data directory has oer_exp_data.csv, fig_3a-d.parquet and multiple experiment/simulation figure CSVs. oer_exp_data.csv was retrieved and parsed as 1,125 rows and five columns (composition, target_elements, anneal_T, overpotential_cp1_600s_mean, xrf_total_molar_change); this is the substantial experimental data basis. fig_3a-d.parquet was also parsed: five nested measurement records, 331,074 bytes, not the full 2,942-catalyst campaign. Do not equate the 1,125 released table rows or five nested records with the entire campaign. Separate HF datasets https://huggingface.co/datasets/LilaSciences/infinite-chats-scored and https://huggingface.co/datasets/LilaSciences/novelty-bench-llm-judge document added company annotations over existing public prompts; first card licences additions under CC BY 4.0, retains upstream ODC-By/CC BY terms, while second uses MIT. They are documented supplementary positives but the experimental catalyst release alone establishes partial. Company use/post-training of NVIDIA open models or contribution of training code is not equivalent to release of a Lila checkpoint.',
+ 'https://huggingface.co/LilaSciences',
+ 'Searched official technology/news, proprietary RNA corpus, catalyst manuscript and company GitHub fl97inc data repository; verified data-specific licence and actual tables; inspected verified Hugging Face company profile and both datasets. Queries included Lila Sciences open dataset proprietary data; site.lila.ai open data; Lila Sciences dataset github zenodo; Lila Sciences weights huggingface. Excluded unrelated LILA.science wildlife datasets. No downloadable Lila-owned checkpoint was identified and no clear statement against releasing weights was found, so weights=unknown, not no. Dataset records at retrieval: infinite-chats-scored revision f6cc594391a4b6bfc55f20596680d56f33c8ad88; novelty-bench revision ecb6a5265c70e5208da6baeab839ed2f5767dc7e. GitHub licence-adding commit 2752e4086487299432a2b7e0765421db6478b75a is dated 2026-09-24.')
+(out/'g1.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+print([(r['company'],r['data_class'],r['open_weights']) for r in rows])
+
+
+# NEXT CELL
+
+print('cached pages',len(pages),'API',len(api))
+print('\n'.join(pages.keys()))
+# Check exact data-licence language for derivative Lila and the restrictive Seismic paper.
+for u in [cardurls[3],'https://pmc.ncbi.nlm.nih.gov/articles/PMC13037855/']:
+ t=pages[u]
+ pat='## License' if 'huggingface' in u else '## Data, Materials'
+ i=t.find(pat);print('\n',u,'\n',t[i:i+1800])
+
+
+# NEXT CELL
+
+# Archive BibTeX via the required e14c citation writer and keep a group-specific copy.
+import hashlib
+from urllib.parse import urlparse
+web_bibs=[];bib_locations=set()
+def author_for(u):
+ if any(x in u for x in ['Asteromorph','asteromorph']):return 'Asteromorph'
+ if 'seismictx.com' in u:return 'Seismic Therapeutic'
+ if 'medra' in u:return 'Medra'
+ if any(x in u for x in ['earendil.bio','earendil-labs-announces']):return 'Earendil Labs'
+ if any(x in u for x in ['HeliXonProtein','Helixon','helixon']):return 'Helixon'
+ if any(x in u for x in ['insilico','insilicomedicine']):return 'Insilico Medicine'
+ if any(x in u for x in ['lila.ai','fl97inc','LilaSciences']):return 'Lila Sciences'
+ if 'ayshaw' in u:return 'Shaw, Ada and collaborators'
+ return 'Article authors'
+def escape_bib(s):
+ return s.replace('\\','').replace('{','').replace('}','').replace('&',r'\&').replace('%',r'\%').replace('#',r'\#').replace('_',r'\_')
+used_web_urls=list(pages)+list(api)
+# Add public canonical URLs for raw-source licence/model references cited in rows.
+used_web_urls += ['https://huggingface.co/insilicomedicine/precious3-gpt','https://github.com/fl97inc/lila_oer_manuscript/blob/main/data/LICENSE','https://github.com/Asteromorph-Corp/Spacer/blob/main/LICENSE']
+for u in dict.fromkeys(used_web_urls):
+ text=pages.get(u,'')
+ if 'arxiv.org' in u or 'biorxiv.org' in u or 'PMC13037855' in u:continue # Fully cited using DOI records below.
+ if text.startswith('---') or u in api:
+  title=('Repository metadata API response: ' if u in api else 'Repository README: ')+urlparse(u).path
+ elif '/LICENSE' in u:
+  title='Data or repository licence: '+urlparse(u).path
+ elif text:
+  first=next((line.strip('# ').strip() for line in text.splitlines() if line.strip()),'')
+  title=first if len(first)<230 else 'Repository data file: '+urlparse(u).path
+ else:title='Repository source or licence: '+urlparse(u).path
+ if u.endswith('00.json'):title='Spacer generated Statement 00: concept and rationale'
+ if u.endswith('.csv'):title='Experimental or expert-labelled data: '+urlparse(u).path.split('/')[-1]
+ if '/api/datasets?' in u:title='Hugging Face company dataset inventory: '+u.split('author=')[-1]
+ key='g1web'+hashlib.sha256(u.encode()).hexdigest()[:12]
+ b='@misc{'+key+',\n  author = {{'+escape_bib(author_for(u))+'}},\n  title = {{'+escape_bib(title)+'}},\n  howpublished = {Company website or author-maintained repository},\n  url = {'+u+'},\n  urldate = {2026-12-02},\n  note = {Primary source retrieved for independent data-policy audit. Dynamic pages may change.}\n}\n'
+ path=save_citation(b);bib_locations.add(str(path));web_bibs.append(b)
+# cite_doi already saved all seven full records using save_citation internally.
+(out/'g1_sources.bib').write_text('\n'.join(list(doi_bibs.values())+web_bibs)+'\n')
+print('BibTeX entries:',len(web_bibs)+len(doi_bibs),'citation file locations:',bib_locations)
+# Refresh supporting provenance after all inspections.
+(out/'g1_source_cache.json').write_text(json.dumps({'retrieved_on':'2026-12-02','preregistration_file_present':p.exists(),'pages':pages,'api':api,'errors':errors,'validation':validation,'citation_files':sorted(bib_locations)},ensure_ascii=False,indent=2)+'\n')
+(out/'g1_search_results.json').write_text(json.dumps(search_log,ensure_ascii=False,indent=2)+'\n')
+
+
+# NEXT CELL
+
+t=pages['https://arxiv.org/abs/2609.30133']
+for line in t.splitlines():
+ if re.search(r'pdf|html|version|Submission|v[0-9]|data avail',line,re.I):print(line[:1000])
+print('Source cache size', (out/'g1_source_cache.json').stat().st_size)
+
+
+# NEXT CELL
+
+from e14c.read import read
+pdfurl='https://arxiv.org/pdf/2609.30133'
+pdfpath=out/'g1_lila_catalyst_arxiv2609.30133.pdf'
+try:
+ async with client.stream('GET',pdfurl) as response:
+  response.raise_for_status()
+  with pdfpath.open('wb') as f:
+   async for chunk in response.aiter_bytes(1024*1024): f.write(chunk)
+ print('Saved PDF',pdfpath.stat().st_size)
+except Exception as e:errors[pdfurl]=str(e);print('PDF retrieval limitation',str(e))
+if pdfpath.exists() and pdfpath.stat().st_size>10000:
+ doc=await asyncio.to_thread(read,pdfpath)
+ pt=(doc/'contents.md').read_text()
+ pages[pdfurl]=pt
+ print('Parsed PDF directory',doc)
+ for m in re.finditer(r'data availab|code availab|github|zenodo|data and code|Lila Sciences',pt,re.I):print(pt[max(0,m.start()-90):m.start()+900])
+
+
+# NEXT CELL
+
+# Add full-manuscript evidence and finalize the requested deliverables.
+rows[-1]['evidence_notes'] += ' Full manuscript v2 PDF https://arxiv.org/pdf/2609.30133 was downloaded, parsed with e14c.read, and checked. Section 7, Data Availability, states verbatim: “Code and data to reproduce the main figures are available at https://github.com/fl97inc/lila_oer_manuscript.” The author affiliation is Lila Sciences, Inc.; the competing-interest statement explicitly says the authors are employees. This closes the company-attribution and paper-to-repository chain. The archived PDF is 17,990,930 bytes. Section 7 is on manuscript page 17; the extract places Acknowledgments on page 18.'
+(out/'g1.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+# Reproduction code refreshes retrieved text/API evidence, not the human coding judgments.
+script='''"""Refresh primary-source evidence for g1. Classifications remain analyst judgments.
+Run: python /workspace/audit_work/g1_retrieve_sources.py
+Requires e14c and httpx in the project environment.
+"""
+import asyncio, json
+from pathlib import Path
+import httpx
+from e14c.web import fetch_parsed_page
+BASE = Path('/workspace/audit_work')
+async def main():
+    old = json.loads((BASE / 'g1_source_cache.json').read_text())
+    fresh = {'pages': {}, 'api': {}, 'errors': {}}
+    sem = asyncio.Semaphore(4)
+    async with httpx.AsyncClient(timeout=90, follow_redirects=True) as client:
+        async def one(url, api=False):
+            async with sem:
+                try:
+                    if api:
+                        r = await client.get(url); r.raise_for_status()
+                        fresh['api'][url] = r.json()
+                    elif '/pdf/' not in url:
+                        if 'raw.githubusercontent.com' in url or '/raw/' in url or '/resolve/' in url:
+                            r = await client.get(url); r.raise_for_status()
+                            fresh['pages'][url] = r.text
+                        else:
+                            fresh['pages'][url] = await fetch_parsed_page(url)
+                except Exception as e:
+                    fresh['errors'][url] = str(e)
+        await asyncio.gather(*(one(u) for u in old['pages']), *(one(u, True) for u in old['api']))
+    (BASE / 'g1_refetched_sources.json').write_text(json.dumps(fresh, ensure_ascii=False, indent=2))
+if __name__ == '__main__':
+    asyncio.run(main())
+'''
+(out/'g1_retrieve_sources.py').write_text(script)
+notes=['# Independent company data-policy evidence audit','',
+'## Scope and limitations','',
+'This audit covers the six companies assigned to group 1, preserving their exact input names. It applies the explicit classification definitions in the task. The referenced preregistration file `/workspace/part4_preregistration.md` was absent in this worker workspace at initial inspection and remained absent at final checking, so its H16 section could not be independently read. The orchestrator should reconcile these judgments with the actual preregistration, particularly any quantitative definition of a substantial dataset. The user-specified audit date is 2026-12-02. Dynamic webpages may change.','',
+'Closed means a proprietary or in-house data resource is positively documented and no substantial own open-licensed dataset was found. Partial means a proprietary core plus a substantial own open-licensed data release. Open requires evidence that most generated data are open by default or that the business is built on open data it publishes. Unclear means the public evidence does not establish one of those policies. None of the classifications uses a financial figure. Incidental financial text in discovery results or full source snapshots was not used in any classification.','',
+'Open weights is coded separately. Yes means a company or explicitly documented affiliate publishes actual downloadable checkpoint files, not merely code or an API. Noncommercial/research-use restrictions are explicitly reported and are not called unrestricted open source. No would require affirmative evidence against public weights; not finding weights is coded unknown. The Earendil yes is affiliate-scoped and should become unknown if only the exact legal entity is eligible.','',
+'Noncommercial and no-derivatives licences are not treated as open DATA licences here. Neither paper open-access status nor an MIT licence on nearby code licenses a dataset automatically. Public training inputs are not counted as company-generated releases. Original expert labels and actual company-generated experimental data can qualify independently of public input molecules or literature.','',
+'## Results at a glance','',
+'| Company | Data class | Open weights | Main reason |','|---|---|---|---|']
+for r in rows:
+ summary={'Asteromorph':'Open-licensed modest research outputs exist, but core/default data policy is not established.','Seismic Therapeutic':'Internal clinical and biomarker data are an explicitly managed resource; no qualifying substantial open data release verified. Borderline closed versus unclear.','Medra':'Data generation and learning are clear; ownership and publication policy are not.','Earendil Labs':'Integrated discovery platform is clear; proprietary data ownership and openness policy are not. Weights exist through affiliate Helixon.','Insilico Medicine':'Explicit proprietary data plus Apache-licensed 1,000-reaction original expert-label benchmark.','Lila Sciences':'Explicit proprietary RNA corpus plus CC BY 4.0 company experimental catalyst data.'}[r['company']]
+ notes.append(f"| {r['company']} | {r['data_class']} | {r['open_weights']} | {summary} |")
+notes+=['','## Company evidence dossiers','']
+for r in rows:
+ notes += [f"### {r['company']}",'',f"**Class:** {r['data_class']}. **Open weights:** {r['open_weights']}.",'',f"**Exact data-basis sentence ({len(r['data_basis'].split())} words):** “{r['data_basis']}”",'',f"**Exact source:** {r['data_source']}",'','**Datasets and licences.** '+r['open_datasets'],'','**Evidence and attribution.** '+r['evidence_notes'],'','**Weights source.** '+(r['weights_source'] or 'No affirmative release source found; unknown rather than no.'),'','**Judgment and plausible alternate.** '+r['judgment'],'','**Search coverage and uncertainty.** '+r['search_notes'],'']
+notes+=['## Validation and reproducibility','',
+'Every data_basis quotation was checked against its retrieved source after removing Markdown link/formatting markup and collapsing whitespace. All six quotations are complete verbatim sentences of at most 40 words. The table is valid JSON, contains six unique companies in the requested order, and contains all ten requested columns. The data and weights labels use only the requested values.','',
+'The actual Lila experimental CSV was parsed as 1,125 rows; the actual Insilico expert-label CSV was parsed as 1,000 rows; an actual Spacer JSON was parsed as a concept/rationale record. Lila fig_3a-d.parquet contains five nested measurement records, not thousands of independent rows. These checks are recorded in the source cache. The large complete datasets and model checkpoints were not downloaded; this is a policy-evidence audit, not a bulk scientific-data collection. The Lila full manuscript PDF was downloaded and its Data Availability section checked. Seismic and Spacer full text were checked in HTML. GitHub organisation API requests returned 403, but HTML, indexed repository evidence, raw licences, and Hugging Face APIs were available.','',
+'`g1_source_cache.json` preserves retrieved primary pages, raw licence/card/data text, successful API responses, failed-access messages, observed validation results, and the canonical citation-file location. `g1_search_results.json` preserves the exact discovery queries and returned search results; third-party discovery hits were not used as primary classification evidence. `g1_sources.bib` contains seven complete DOI bibliography records obtained using e14c.web.cite_doi and webpage/repository/API records saved using e14c.web.save_citation. The canonical e14c citation file is '+', '.join('`'+x+'`' for x in sorted(bib_locations))+'.','',
+'Run `python /workspace/audit_work/g1_retrieve_sources.py` to refresh archived web/API sources into a separate g1_refetched_sources.json file. That script does not overwrite analyst classifications. For the archived PDF, the source is https://arxiv.org/pdf/2609.30133 (v2 current at retrieval); download over HTTPS in streamed chunks, then use `from e14c.read import read; doc = read(path); text = (doc / "contents.md").read_text()` to reproduce extraction. Exact read output directory: `'+str(doc)+'`.','',
+'## Files supplied','',
+'- `/workspace/audit_work/g1.json`: requested six-row evidence table, UTF-8 JSON.','- `/workspace/audit_work/g1_notes.md`: this research dossier, UTF-8 Markdown.','- `/workspace/audit_work/g1_sources.bib`: group-specific complete bibliography.','- `/workspace/audit_work/g1_source_cache.json`: primary-source snapshots, API metadata, validations and access limitations.','- `/workspace/audit_work/g1_search_results.json`: discovery query/results audit trail.','- `/workspace/audit_work/g1_retrieve_sources.py`: concise source-refresh reproduction script.','- `/workspace/audit_work/g1_lila_catalyst_arxiv2609.30133.pdf`: original full-text Lila catalyst manuscript, arXiv 2609.30133v2.','',
+'No root deliverables manifest was written. These are supporting artifacts for the orchestrator.']
+(out/'g1_notes.md').write_text('\n'.join(notes)+'\n')
+(out/'g1_source_cache.json').write_text(json.dumps({'retrieved_on':'2026-12-02','preregistration_file_present':p.exists(),'pages':pages,'api':api,'errors':errors,'validation':validation,'citation_files':sorted(bib_locations),'lila_pdf':{'path':str(pdfpath),'source':pdfurl,'version':'2609.30133v2','bytes':pdfpath.stat().st_size,'sha256':hashlib.sha256(pdfpath.read_bytes()).hexdigest(),'read_directory':str(doc)}},ensure_ascii=False,indent=2)+'\n')
+# Sanity-check every required field and the saved script's syntax, without making network requests again.
+import ast
+ast.parse(script)
+saved=json.loads((out/'g1.json').read_text())
+expected=['Asteromorph','Seismic Therapeutic','Medra','Earendil Labs','Insilico Medicine','Lila Sciences']
+assert [r['company'] for r in saved]==expected
+for r in saved:
+ assert set(r)=={'company','data_class','data_basis','data_source','open_datasets','open_weights','judgment','evidence_notes','weights_source','search_notes'}
+ assert r['data_class'] in ['closed','partial','open','unclear']
+ assert r['open_weights'] in ['yes','no','unknown']
+ assert len(r['data_basis'].split())<=40
+ assert r['data_basis'] in normalize_source(pages[r['data_source']])
+print('Validation passed.')
+for f in sorted(out.glob('g1*')):print(f, f.stat().st_size)

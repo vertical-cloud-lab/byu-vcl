@@ -1,0 +1,38 @@
+## Files Ready for Analysis
+
+| File | Description | Format | Size |
+|---|---|---|---:|
+| `/workspace/audit_work/challenge_data.json` | Structured findings for all six companies, evidence, licences, validation and limitations | JSON | 33 KB |
+| `/workspace/audit_work/challenge_data.md` | Readable review and complete file-level provenance | Markdown | 17 KB |
+| `/workspace/audit_work/data/enveda/enveda-180-filtered_v3.jsonl.gz` | Enveda’s experimental spectral dataset; 1,175,202 validated records | Gzipped JSONL | 312 MB |
+| `/workspace/audit_work/data/osmo/Data_S1.csv` through `Data_S7.csv` | Seven actual supplementary datasets, not Git LFS pointers | CSV | 2.95 MB total |
+| `/workspace/audit_work/data/insilico/URSA-reaction-plausibility-bench-2026.csv` | 1,000 original expert-labelled reactions | CSV | 90 KB |
+| `/workspace/audit_work/data/isomorphic/41586_2024_7487_MOESM3_ESM.zip` | AlphaFold 3 prediction supplement; 1,712 validated files | ZIP | 122 MB |
+
+### Findings
+
+- **Enveda:** Strong counterexample to a closed-data classification. Enveda-180 has an explicit **CC BY 4.0 data-deposit licence**, company copyright, and substantial original experimental measurements.
+- **Osmo:** Strong counterexample. Its repository explicitly licenses **datasets under CC BY 4.0**, separately from code. The paper states that Google transferred relevant data ownership to Osmo. Chemical identities remain partly withheld.
+- **Insilico Medicine:** Its **Apache-2.0** reaction benchmark contains **1,000 new expert annotations**, not merely redistributed third-party inputs. Whether that meets the audit’s “substantial” threshold requires the missing preregistration.
+- **Isomorphic Labs:** A meaningful conditional challenge: the AlphaFold 3 paper supplies **428 generated structure predictions**, associated structures and checks. Publication-level CC BY 4.0 evidence is present, but the ZIP has no separate data-licence notice. Keep this conditional if a separately explicit data licence or experimental data is required.
+- **Cradle:** A small licensed exception exists: **12 designed antibody sequences** with measurements on Proteinbase under its database licence. The current CRADLE-1 paper still promises broader internal data in a future publication. No substantial qualifying release was located.
+- **Character Biosciences:** No qualifying company-attributed release was located. The report records searches, the former company name, publication checks and attribution exclusions. This is a bounded negative, not proof of universal absence.
+
+**Weights:** Precious3GPT weights are directly downloadable, verified by unauthenticated byte-range retrieval, but licensed **CC BY-NC 4.0**, so they are not commercially open. AlphaFold 3 parameters are approval-gated and restricted to noncommercial uses. Neither counts as released data.
+
+### Supporting files and reproduction
+
+The readable report lists **every created file’s absolute path, description, exact source URL, version, retrieval parameters and transformations**. Supporting files are:
+
+- `/workspace/audit_work/search_log.json`: Exact search queries and returned URLs.
+- `/workspace/audit_work/source_evidence.json`: Primary-source quotations, each no longer than 40 words, and quotation validation.
+- `/workspace/audit_work/citations.json`: Primary-source citation keys and DOI citation status.
+- `/workspace/audit_work/retrieve_challenge_data.py`: Streaming retrieval script with SHA-256 verification.
+- `/workspace/audit_work/support/cradle_CRADLE1_v3.pdf`: Full corporate-affiliated paper reviewed.
+- `/workspace/audit_work/support/cradle_data_availability.txt`: Extracted availability statement.
+- `/workspace/citations/default_project/8998fa40-743b-4c52-9675-afb38d406a85.bib`: Citations saved using `e14c.web.save_citation` and `cite_doi`.
+
+Reproduce scientific payload retrieval with:
+`python /workspace/audit_work/retrieve_challenge_data.py`
+
+**Limitation:** `/workspace/part4_preregistration.md` was absent. No preregistered numerical threshold or treatment of computational predictions was invented. No root manifest was written.

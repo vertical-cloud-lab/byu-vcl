@@ -1,0 +1,695 @@
+from pathlib import Path
+print(Path('/workspace/part4_preregistration.md').read_text())
+print('\nCONTENTS',list(Path('/workspace').iterdir()))
+
+# NEXT CELL
+
+from pathlib import Path
+p=Path('/workspace/part4_preregistration.md')
+print(p.read_text() if p.exists() else 'Requested preregistration file is absent; applying the explicit H16 rules in the task.')
+print('\nCONTENTS', [str(x) for x in Path('/workspace').iterdir()])
+
+# NEXT CELL
+
+import asyncio, json, re, os, datetime
+from e14c.web import web_search, fetch_parsed_page, save_citation, cite_doi
+out=Path('/workspace/audit_work');out.mkdir(exist_ok=True)
+queries=['Outpace Bio proprietary data dataset open source publication','CuspAI proprietary data open dataset materials','Enveda open dataset proprietary data mass spectrometry license','Isomorphic Labs proprietary data open datasets AlphaFold 3','Cartography Biosciences proprietary atlas data publication dataset','Character Biosciences proprietary genomic data publication dataset']
+async def search(q,n=6):
+    try: return await web_search(q,num_results=n)
+    except Exception as e: return [{'error':str(e)}]
+rs=await asyncio.gather(*[search(q) for q in queries])
+searches=dict(zip(queries,rs))
+for q,r in zip(queries,rs):
+ print('\nQUERY',q)
+ for x in r: print(x.get('title'),x.get('url'), '\n', (x.get('full_text') or x.get('snippet',''))[:2200])
+
+# NEXT CELL
+
+for q,r in searches.items():
+ print('\n',q)
+ for i,x in enumerate(r): print(i,x.get('title'),x.get('url'))
+(out/'g6_search_results.json').write_text(json.dumps(searches,indent=2))
+
+# NEXT CELL
+
+urls={
+'outpace_home':'https://www.outpacebio.com/',
+'cusp_home':'https://www.cusp.ai/',
+'enveda_prism':'https://enveda.com/prism-a-foundation-model-for-lifes-chemistry/',
+'enveda180':'https://github.com/enveda/enveda-180',
+'iso_engine':'https://www.isomorphiclabs.com/articles/the-isomorphic-labs-drug-design-engine-unlocks-a-new-frontier',
+'cart_platform':'https://cartography.bio/our-platform/',
+'character_approach':'https://www.characterbio.com/our-approach',
+'character_study':'https://www.characterbio.com/amd-progression-study',
+'iso_af3':'https://www.isomorphiclabs.com/articles/alphafold-3-predicts-the-structure-and-interactions-of-all-of-lifes-molecules'}
+pages={}
+async def getpage(k,u):
+ try:
+  t=await fetch_parsed_page(u);pages[k]={'url':u,'text':t};return k,t
+ except Exception as e: return k,'ERROR '+str(e)
+res=await asyncio.gather(*[getpage(k,u) for k,u in urls.items()])
+for k,t in res: print('\nPAGE',k,'\n',t[:14000])
+
+# NEXT CELL
+
+for k in ['cusp_home','enveda_prism','enveda180','iso_engine','cart_platform','character_approach','character_study']:
+ t=pages.get(k,{}).get('text',''); print('\n###',k, len(t))
+ if len(t)<12000: print(t)
+ else:
+  paras=t.split('\n')
+  print('\n'.join(p for p in paras if re.search('propriet|data|licen|open|github|hugging|zenodo',p,re.I))[:16000])
+
+# NEXT CELL
+
+for k in ['enveda_prism','enveda180','iso_engine','cart_platform','character_approach']:
+ print('\n###',k)
+ print('\n'.join(p for p in pages[k]['text'].split('\n') if re.search('propriet|data|licen|open|github|hugging|zenodo|million|availab',p,re.I))[:11000])
+qs=['CuspAI ODAC25 dataset license github huggingface','site:cusp.ai proprietary data datasets publications','site:outpacebio.com proprietary data machine learning','"Outpace Bio" dataset zenodo github data availability','"Cartography Biosciences" data availability GEO atlas','"Character Biosciences" data availability github']
+rr=await asyncio.gather(*[search(q,6) for q in qs]);searches.update(zip(qs,rr))
+for q,r in zip(qs,rr):
+ print('\nQUERY',q)
+ for x in r: print(x.get('title'),x.get('url'),'\n',(x.get('snippet') or x.get('full_text',''))[:900])
+
+# NEXT CELL
+
+for q in qs:
+ print('\n',q)
+ for x in searches[q]:print(x.get('title'),x.get('url'))
+for k in ['enveda180','iso_engine','cart_platform','character_approach']:
+ print('\n###',k)
+ print('\n'.join(p for p in pages[k]['text'].split('\n') if re.search('propriet|dataset|licen|million|github|hugging|zenodo|in-house',p,re.I))[:8500])
+
+# NEXT CELL
+
+more={
+'outpace_science':'https://www.outpacebio.com/our-science',
+'outpace_github':'https://github.com/outpace-bio',
+'odac_hf':'https://huggingface.co/facebook/ODAC25',
+'odac_paper':'https://arxiv.org/html/2508.03162v2',
+'cusp_mage':'https://cusp.ai/blog/introducing-mage-our-family-of-generative-models-for-materials-design-at-scale/',
+'cusp_kups':'https://cusp.ai/blog/kups-a-molecular-simulation-engine-for-the-ai-era/',
+'cusp_foundry':'https://cusp.ai/blog/the-ai-materials-foundry-gets-to-work/',
+'character_paper':'https://www.medrxiv.org/content/10.1101/2024.09.11.24312817v1',
+'af3_github':'https://github.com/google-deepmind/alphafold3',
+'iso_zenodo':'https://zenodo.org/records/19699685'}
+res=await asyncio.gather(*[getpage(k,u) for k,u in more.items()])
+for k,t in res:
+ print('\n###',k,len(t))
+ print('\n'.join(p for p in t.split('\n') if re.search('propriet|data|licen|weight|download|availab|Cusp|Enveda|Outpace|Isomorphic|github|hugging|zenodo',p,re.I))[-13000:])
+
+# NEXT CELL
+
+for k in ['odac_hf','odac_paper','cusp_mage','cusp_kups','cusp_foundry','character_paper']:
+ t=pages.get(k,{}).get('text','');print('\n###',k,len(t))
+ print('\n'.join(p for p in t.split('\n') if re.search('propriet|licen|Cusp|availab|weight|download|dataset|github|hugging|request',p,re.I))[:11000])
+print('\nENVEDA README\n',pages['enveda180']['text'][pages['enveda180']['text'].find('# Enveda'):][-12000:])
+
+# NEXT CELL
+
+print('CUSP MAGE\n',pages['cusp_mage']['text'])
+print('CUSP KUPS\n',pages['cusp_kups']['text'])
+print('CHARACTER PAPER TAIL\n',pages.get('character_paper',{}).get('text','')[-10000:])
+
+# NEXT CELL
+
+for k in ['cusp_mage','cusp_kups','cusp_foundry']:
+ t=pages[k]['text'];start=t.find('Privacy Notice');end=t.find('### 10.')
+ print('\n###',k,'TAIL\n',t[-14500:])
+
+# NEXT CELL
+
+qs2=['"Enveda-180" license data zenodo','site:enveda.com "proprietary" "data"','"CuspAI" "proprietary" "data"','"Cartography Biosciences" "data availability"','"Character Biosciences" "data" "available" genomics','"Outpace Bio" "data" "proprietary"','"Outpace Bio" "Zenodo"','"Enveda" "Hugging Face" model weights']
+rr=await asyncio.gather(*[search(q,5) for q in qs2]);searches.update(zip(qs2,rr))
+for q,r in zip(qs2,rr):
+ print('\nQUERY',q)
+ for x in r:print(x.get('title'),x.get('url'),'\n',(x.get('full_text') or x.get('snippet',''))[:1000])
+more2={'cusp_odac':'https://cusp.ai/blog/opendac-2025-the-largest-open-dataset-for-direct-air-capture','enveda_paper':'https://chemrxiv.org/doi/full/10.26434/chemrxiv.15004319/v1','openfold_paper':'https://www.nature.com/articles/s41592-024-02272-z'}
+rrp=await asyncio.gather(*[getpage(k,u) for k,u in more2.items()])
+for k,t in rrp: print('\nPAGE',k, len(t), '\n', '\n'.join(p for p in t.split('\n') if re.search('licen|availab|data|Enveda|Outpace|Cusp|weight|github|zenodo',p,re.I))[-10000:])
+
+# NEXT CELL
+
+for q in qs2:
+ print('\nQUERY',q)
+ for x in searches[q]: print(x.get('title'),x.get('url'))
+for k in ['cusp_odac','enveda_paper']:
+ print('\n',k,'\n',pages.get(k,{}).get('text','')[-16500:])
+for k in ['character_approach','character_paper','outpace_science']:
+ print('\n',k)
+ t=pages[k]['text']
+ for term in ['proprietary','Data Availability','Data availability','data availability','dataset','high-throughput']:
+  for m in list(re.finditer(re.escape(term),t,re.I))[:4]:print(t[max(0,m.start()-200):m.end()+800])
+
+# NEXT CELL
+
+more3={
+'enveda_data':'https://zenodo.org/records/21346580',
+'enveda_platform':'https://enveda.com/platform/',
+'cart_paper':'https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2024.1492782/full',
+'cart_transcript':'https://www.nature.com/articles/s41588-024-02036-7',
+'character_full':'https://www.medrxiv.org/content/10.1101/2024.09.11.24312817v1.full',
+'character_weights':'https://github.com/uw-biomedical-ml/detectron2-rpd-yb',
+'outpace_il2':'https://www.biorxiv.org/content/10.64898/2026.09.18.752703v1.full',
+'cusp_launch':'https://cusp.ai/blog/launching-our-ai-materials-foundry-and-450-million-series-b/'}
+r3=await asyncio.gather(*[getpage(k,u) for k,u in more3.items()])
+for k,t in r3:
+ print('\n###',k,len(t))
+ for term in ['Data availability','Data Availability','Data sharing','CC-BY','Creative Commons','proprietary','weights','CuspAI','license']:
+  matches=list(re.finditer(re.escape(term),t,re.I))
+  if matches:
+   print('TERM',term)
+   for m in matches[:2]:print(t[max(0,m.start()-100):m.end()+900])
+
+# NEXT CELL
+
+for k in ['enveda_data','enveda_platform','cart_paper','cart_transcript','character_full','character_weights','cusp_odac']:
+ t=pages.get(k,{}).get('text','');print('\n###',k,len(t))
+ if k=='enveda_data': print(t[:10500])
+ elif k=='cusp_odac': print(t[t.find('# OpenDAC'):][-12000:])
+ elif k=='enveda_platform':print('\n'.join(p for p in t.split('\n') if re.search('propriet|data',p,re.I)))
+ else:
+  for term in ['Data availability','Data Availability','Data Sharing','Character','Cartography','weights','trained model','checkpoint']:
+   mm=list(re.finditer(re.escape(term),t,re.I))
+   for m in mm[:2]: print(t[max(0,m.start()-100):m.end()+1200])
+
+# NEXT CELL
+
+for k in ['cart_paper','cart_transcript','character_full','character_weights']:
+ t=pages.get(k,{}).get('text','');print('\n###',k,len(t))
+ for term in ['Data availability','data availability statement','Character Biosciences','Cartography Biosciences','weights','trained model','checkpoint','download']:
+  for m in list(re.finditer(re.escape(term),t,re.I))[:3]:print(t[max(0,m.start()-120):m.end()+1400])
+print('\nENVEDA PLATFORM\n', '\n'.join(p for p in pages['enveda_platform']['text'].split('\n') if re.search('propriet|data',p,re.I)))
+print('\nGITHUB OUTPACE\n',pages['outpace_github']['text'][-12000:])
+
+# NEXT CELL
+
+for k in ['character_full','character_weights','cart_transcript']:
+ t=pages.get(k,{}).get('text',''); print('\n',k)
+ terms=['Character Biosciences','Data availability','dataset','weights','pth','model_final','drive.google','download']
+ for term in terms:
+  mm=list(re.finditer(re.escape(term),t,re.I))
+  if mm:
+   print('TERM',term)
+   for m in mm[:2]:print(t[max(0,m.start()-90):m.end()+900])
+print('\nENVEDA\n', '\n'.join(p for p in pages['enveda_platform']['text'].split('\n') if re.search('propriet|data',p,re.I)))
+print('\nOPENFOLD DATA\n')
+t=pages['openfold_paper']['text']
+for term in ['Data availability','Code availability','Outpace','license']:
+ for m in list(re.finditer(re.escape(term),t,re.I))[:2]:print(t[max(0,m.start()-90):m.end()+1700])
+
+# NEXT CELL
+
+print('ENVEDA PLATFORM')
+print('\n'.join(p for p in pages['enveda_platform']['text'].split('\n') if re.search('propriet|data',p,re.I)))
+print('\nOPENFOLD AVAILABILITY')
+t=pages['openfold_paper']['text'];m=re.search('## Data availability',t); print(t[m.start():m.start()+2200] if m else 'not found')
+print('\nCART TRANSCRIPT AVAILABILITY')
+t=pages['cart_transcript']['text'];m=re.search('## Data availability',t); print(t[m.start():m.start()+3000] if m else 'not found')
+print('\nCHARACTER WEIGHTS README')
+t=pages['character_weights']['text'];start=t.find('Setting up Detectron'); print(t[start:start+9000])
+
+# NEXT CELL
+
+qs3=['site:isomorphiclabs.com proprietary data experimental datasets','site:characterbio.com "proprietary" "data"','"Character Biosciences" dataset zenodo huggingface github model','"Outpace Bio" "data availability" protein','"Enveda" "weights" model github','"CuspAI" model weights MaGe ODAC25']
+rr=await asyncio.gather(*[search(q,5) for q in qs3]);searches.update(zip(qs3,rr))
+for q,r in zip(qs3,rr):
+ print('\nQUERY',q)
+ for x in r: print(x.get('title'),x.get('url'), '\n',(x.get('full_text') or x.get('snippet',''))[:900])
+import httpx
+provenance=[]
+async def download(url,path):
+ async with httpx.AsyncClient(follow_redirects=True,timeout=120) as c:
+  async with c.stream('GET',url) as r:
+   r.raise_for_status()
+   with open(path,'wb') as f:
+    async for b in r.aiter_bytes():f.write(b)
+   provenance.append({'url':url,'path':str(path),'retrieved_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':r.status_code,'bytes':Path(path).stat().st_size})
+ await asyncio.sleep(0)
+ return path
+pdf=await download('https://zenodo.org/records/19699685/files/isodde_technical_report.pdf?download=1',out/'g6_isodde_technical_report.pdf')
+from e14c.read import read
+parsed=read(pdf)
+print('PARSED',parsed)
+
+# NEXT CELL
+
+t=(parsed/'contents.md').read_text();pages['iso_report_text']={'url':'https://zenodo.org/records/19699685','text':t}
+for term in ['proprietary','in-house','data availability','released','available','proprietary data']:
+ print('\nTERM',term)
+ for m in list(re.finditer(re.escape(term),t,re.I))[:8]:print(t[max(0,m.start()-170):m.end()+650])
+for q in qs3[1:5]:
+ print('\nQUERY',q)
+ for x in searches[q]:print(x.get('title'),x.get('url'))
+for k in ['outpace_il2','cart_transcript','character_full']:
+ t=pages[k]['text'];print('\n',k)
+ for term in ['Data and code','Data availability','DATA AVAILABILITY','data sharing','github.com','Character Biosciences','Cartography Biosciences']:
+  for m in list(re.finditer(re.escape(term),t,re.I))[:2]: print(t[max(0,m.start()-80):m.end()+1000])
+
+# NEXT CELL
+
+more4={
+'iso_path':'https://www.isomorphiclabs.com/articles/building-a-new-path-to-make-medicines-with-ai',
+'iso_tech':'https://www.isomorphiclabs.com/our-tech',
+'iso_virtual':'https://www.isomorphiclabs.com/articles/isomorphic-labs-joins-the-virtual-biology-initiative',
+'character_about':'https://www.characterbio.com/about-character',
+'enveda_github':'https://github.com/enveda',
+'openfold_aws':'https://registry.opendata.aws/openfold/',
+'openfold_github':'https://github.com/aqlaboratory/openfold',
+'cusp_data_support':'https://zenodo.org/records/21537519',
+'odac_finalpaper':'https://www.nature.com/articles/s44286-026-00445-5'}
+r4=await asyncio.gather(*[getpage(k,u) for k,u in more4.items()])
+for k,t in r4:
+ print('\n###',k,len(t))
+ for term in ['proprietary','data availability','weights','License','open data','CuspAI']:
+  for m in list(re.finditer(re.escape(term),t,re.I))[:2]:print(t[max(0,m.start()-100):m.end()+1100])
+
+# NEXT CELL
+
+for k in ['iso_path','iso_tech','iso_engine','iso_virtual','cusp_data_support']:
+ t=pages[k]['text'];print('\n###',k)
+ print('\n'.join(p for p in t.split('\n') if re.search('data|experiment|releas|licen|weight|own ',p,re.I))[:15000])
+print('\nENVEDA PRISM PROPRIETARY')
+t=pages['enveda_prism']['text']
+for m in re.finditer('proprietary',t,re.I):print(t[max(0,m.start()-250):m.end()+1100])
+print('\nOUTPACE IL2 END SCIENCE')
+t=pages['outpace_il2']['text'];
+for term in ['Data availability','Availability','data and','deposited','Supplementary Data','github','All data']:
+ for m in list(re.finditer(re.escape(term),t,re.I))[:3]: print(t[max(0,m.start()-100):m.end()+600])
+
+# NEXT CELL
+
+for k in ['iso_path','iso_tech','iso_virtual','cusp_data_support']:
+ print('\n###',k)
+ t=pages[k]['text']
+ if k=='cusp_data_support':print(t[:8500])
+ else:print('\n'.join(p for p in t.split('\n') if re.search('data|experiment|open',p,re.I))[-13000:])
+print('\nAF3 WEIGHTS\n')
+t=pages['af3_github']['text']
+for term in ['model parameters','weights','non-commercial','request']:
+ for m in list(re.finditer(re.escape(term),t,re.I))[:2]:print(t[max(0,m.start()-150):m.end()+850])
+
+# NEXT CELL
+
+for q in ['"Enveda" "weights" model github','"Enveda" "Hugging Face" model weights']:
+ print('\n',q)
+ for x in searches[q]: print(x.get('title'),x.get('url'),'\n',(x.get('full_text') or x.get('snippet',''))[:2200])
+for k in ['iso_tech','iso_virtual','cusp_data_support']:
+ print('\n###',k)
+ t=pages[k]['text']
+ if k=='cusp_data_support':print(t[:13000])
+ else:print(t)
+print('\nOUTPACE AUTHORS')
+t=pages['openfold_paper']['text']
+for m in re.finditer('Outpace',t,re.I):print(t[max(0,m.start()-150):m.end()+800])
+
+# NEXT CELL
+
+for q in ['"Enveda" "Hugging Face" model weights']:
+ for x in searches[q]:print(x.get('title'),x.get('url'))
+for k in ['iso_tech','iso_virtual']:
+ print('\n###',k)
+ t=pages[k]['text']
+ print('\n'.join(p for p in t.split('\n') if re.search('data|open|experim',p,re.I))[:9500])
+print('\nENVEDA GITHUB NAMES')
+print('\n'.join(p for p in pages['enveda_github']['text'].split('\n') if re.search('Public|graff|prism|MS2',p,re.I)))
+qs4=['"Enveda" "GRAFF-MS" pretrained','"Character Biosciences" publications data genetics open','"Cartography Biosciences" atlas "license"','"Outpace" "data" "proprietary" site:outpacebio.com -raises']
+r=await asyncio.gather(*[search(q,5) for q in qs4]);searches.update(zip(qs4,r))
+for q,rr in zip(qs4,r):
+ print('\nQUERY',q)
+ for x in rr:print(x.get('title'),x.get('url'),'\n',(x.get('full_text') or x.get('snippet',''))[:1100])
+
+# NEXT CELL
+
+qs5=['"Enveda" "GRAFF-MS" github','"Enveda" "MS2Mol" "weights"','"Enveda" "PRISM" "checkpoint"','"Character Biosciences" publications "data" -site:linkedin.com -site:jobs*']
+r=await asyncio.gather(*[search(q,5) for q in qs5]);searches.update(zip(qs5,r))
+for q,rr in zip(qs5,r):
+ print('\n',q)
+ for x in rr:print(x.get('title'),x.get('url'),'\n',(x.get('snippet') or x.get('full_text',''))[:800])
+more5={'af3_paper':'https://www.nature.com/articles/s41586-024-07487-w','af3_weight_terms':'https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md'}
+r5=await asyncio.gather(*[getpage(k,u) for k,u in more5.items()])
+for k,t in r5:
+ print('\n',k)
+ for term in ['Data availability','non-commercial','Isomorphic Labs','weights']:
+  for m in list(re.finditer(re.escape(term),t,re.I))[:2]:print(t[max(0,m.start()-100):m.end()+1500])
+print('\nGRAFF RESULTS')
+for x in searches['"Enveda" "GRAFF-MS" pretrained']:print(x.get('title'),x.get('url'))
+
+# NEXT CELL
+
+more6={
+'enveda_graff_blog':'https://enveda.webflow.io/posts/a-new-scalable-ml-model-for-accurate-prediction-of-small-molecule-mass-spectra',
+'enveda_graff_repo':'https://github.com/murphy17/graff-ms',
+'graff_paper':'https://arxiv.org/html/2301.11419v1'}
+r6=await asyncio.gather(*[getpage(k,u) for k,u in more6.items()])
+for k,t in r6:
+ print('\n',k)
+ print('\n'.join(p for p in t.split('\n') if re.search('pretrain|weight|checkpoint|download|model|Enveda|licen|github',p,re.I))[-11500:])
+print('\nAF3 DATA')
+t=pages['af3_paper']['text'];m=re.search('## Data availability',t);print(t[m.start():m.start()+5500] if m else 'not found')
+print('\nISOPATH END')
+t=pages['iso_path']['text'];print('\n'.join(p for p in t.split('\n') if re.search('data|lab|propriet',p,re.I))[-5500:])
+
+# NEXT CELL
+
+print('GRAFF REPO')
+t=pages['enveda_graff_repo']['text']
+print(t[t.find('## Repository files navigation'):][-14000:])
+print('\nAF3 DATA')
+t=pages['af3_paper']['text'];m=re.search('## Data availability',t);print(t[m.start():m.start()+4800] if m else 'not found')
+print('\nCUSP ODAC DATA')
+t=pages['odac_finalpaper']['text'];m=re.search('## Data availability',t);print(t[m.start():m.start()+2200] if m else 'not found')
+
+# NEXT CELL
+
+t=pages['odac_hf']['text']; i=t.find('# ODAC25'); print(t[i:] if i>=0 else t[-14000:])
+print('\nPAPER ARXIV DATA')
+t=pages['odac_paper']['text'];
+for term in ['CC-BY','CC BY','https://dl','storage','huggingface','CuspAI','generated']:
+ for m in list(re.finditer(re.escape(term),t,re.I))[:3]:print(t[max(0,m.start()-80):m.end()+700])
+print('\nENVEDA DATA LINKS')
+print('\n'.join(p for p in pages['enveda_data']['text'].split('\n') if '/files/' in p))
+
+# NEXT CELL
+
+t=pages['odac_hf']['text'];print(t[-8200:])
+print('\nCUSP SUPPORT FILES')
+print('\n'.join(p for p in pages['cusp_data_support']['text'].split('\n') if '/files/' in p))
+print('\nTIMING',datetime.datetime.now(datetime.timezone.utc))
+
+# NEXT CELL
+
+k,t=await getpage('odac_downloads','https://huggingface.co/facebook/ODAC25/blob/main/DATASET.md');print(t[-18000:])
+print('\nGRAFF PUBLISHED CODE LINK')
+t=pages['graff_paper']['text'];print('\n'.join(p for p in t.split('\n') if re.search('github|Enveda|license|weights',p,re.I))[:5500])
+print('\nCHARACTER AUTHORS BEGIN\n',pages['character_full']['text'][:6500])
+
+# NEXT CELL
+
+qs6=['"ODAC25" "dl.fbaipublicfiles.com"','"ODAC25" "DATASET.md"','"ODAC25" "download" "CC-BY"','site:characterbio.com "publication" OR "published" OR "ARVO"']
+r=await asyncio.gather(*[search(q,5) for q in qs6]);searches.update(zip(qs6,r))
+for q,rr in zip(qs6,r):
+ print('\nQUERY',q)
+ for x in rr:print(x.get('title'),x.get('url'),'\n',(x.get('full_text') or x.get('snippet',''))[:1300])
+async with httpx.AsyncClient(follow_redirects=True,timeout=60) as c:
+ for u in ['https://huggingface.co/facebook/ODAC25/resolve/main/DATASET.md','https://huggingface.co/facebook/ODAC25/raw/main/DATASET.md']:
+  r=await c.get(u);print('ODAC ACCESS',r.status_code,u,r.text[:1000]);
+  if r.status_code==200: pages['odac_raw_downloads']={'url':u,'text':r.text}
+print('\nCUSP SUPPORT DESC')
+t=pages['cusp_data_support']['text'];a=t.find('## Description');print(t[a:a+2400])
+
+# NEXT CELL
+
+print('\nODAC SEARCH DOWNLOAD')
+for x in searches['"ODAC25" "download" "CC-BY"']: print(x.get('title'),x.get('url'),'\n',(x.get('full_text') or x.get('snippet',''))[:3500])
+more7={'character_home':'https://www.characterbio.com/','character_news':'https://www.characterbio.com/news?290d0994_page=1','odac_author':'https://anuroopsriram.com/llms-full.txt','odac_colabfit':'https://huggingface.co/datasets/colabfit/Open_Direct_Air_Capture_ODAC2025_Train_Full'}
+r7=await asyncio.gather(*[getpage(k,u) for k,u in more7.items()])
+for k,t in r7:
+ print('\n###',k)
+ if k=='odac_author':
+  for m in re.finditer('DATASET.md|odac25|ODAC25',t):print(t[max(0,m.start()-400):m.end()+2000])
+ elif k=='odac_colabfit':print(t[-16000:])
+ elif k=='character_news':print(t[-15000:])
+ else:print('\n'.join(p for p in t.split('\n') if 'proprietary' in p))
+
+# NEXT CELL
+
+quotes={
+'Outpace Bio':('outpace_science','Using advanced protein design software combined with our proprietary scripts that encode biological knowledge, the Outpace team can generate over 50,000 novel proteins in under three days.'),
+'CuspAI':('cusp_odac','For ODAC25, CuspAI contributed new, synthetic MOF structures, designed by one of its proprietary generative AI models.'),
+'Enveda':('enveda_prism','At Enveda, we have trained a foundation model at the scale of the entire discipline, training on virtually all publicly available quality spectra combined with an equal number of proprietary spectra gathered on Enveda’s high-throughput profiling platform.'),
+'Isomorphic Labs':('iso_path','We are generating the data, training the AI models, developing the software, and laying down the physical infrastructure to make new medicines; taking these potential therapeutics all the way to patients in the clinic.'),
+'Cartography Biosciences':('cart_platform','To generate this high-quality data, we have developed proprietary methods that break apart complex tissues into individual cells without disrupting or damaging the underlying cellular biology.'),
+'Character Biosciences':('character_home',"At Character Bio, we're leveraging proprietary longitudinal databases to characterize patient subtypes and discover genetic drivers of disease progression for more precise drug targeting.")}
+for name,(k,q) in quotes.items():print(name,len(q.split()),q in pages[k]['text'],q)
+print('OUTPACE IL2 license mentions',[(m.start(),pages['outpace_il2']['text'][m.start()-70:m.start()+200]) for m in re.finditer('license|licence|copyright',pages['outpace_il2']['text'],re.I)][:6])
+print('CUSP primary actual gate recorded, public redistribution available under CC BY 4.0.')
+
+# NEXT CELL
+
+# Save DOI-resolved full citations; web records will also be saved for exact pages inspected.
+dois=['10.1038/s41592-024-02272-z','10.1038/s44286-026-00445-5','10.5281/zenodo.21346580','10.26434/chemrxiv.15004319/v1','10.5281/zenodo.19699685','10.1038/s41586-024-07487-w','10.3389/fimmu.2024.1492782','10.1038/s41588-024-02036-7','10.1101/2024.09.11.24312817','10.64898/2026.09.18.752703','10.48550/arXiv.2301.11419','10.5281/zenodo.21537519','10.48550/arXiv.2508.03162']
+citation_entries=[]; citation_errors=[]
+for doi in dois:
+ try:
+  b=await cite_doi(doi);citation_entries.append(b);print('OK',doi,b[:100])
+ except Exception as e:citation_errors.append({'doi':doi,'error':str(e)});print('DOI ERROR',doi,str(e)[:200])
+print('Resolved',len(citation_entries),'DOIs')
+
+# NEXT CELL
+
+print('\nCOLABFIT FILE LINKS')
+t=pages['odac_colabfit']['text'];print('\n'.join(p for p in t.split('\n') if re.search('parquet|resolve/|tree/main|blob/main',p))[:3500])
+k,t=await getpage('odac_public_tree','https://huggingface.co/datasets/colabfit/Open_Direct_Air_Capture_ODAC2025_Train_Full/tree/main');print(t[-13000:])
+# Record restrictions encountered, without treating access failures as a statement of a data licence.
+provenance += [{'url':'https://huggingface.co/facebook/ODAC25/resolve/main/DATASET.md','status':401,'note':'Anonymous data-instructions access denied; public CC BY dataset redistribution checked separately.'},{'url':'https://huggingface.co/facebook/ODAC25/raw/main/DATASET.md','status':401,'note':'Anonymous raw data-instructions access denied.'}]
+
+# NEXT CELL
+
+rows=[]
+def row(company,cls,datasets,weights,judgment,evidence,ws,ss):
+ k,q=quotes[company]
+ return dict(company=company,data_class=cls,data_basis=q,data_source=pages[k]['url'],open_datasets=datasets,open_weights=weights,judgment=judgment,evidence_notes=evidence,weights_source=ws,search_notes=ss)
+rows.append(row('Outpace Bio','unclear',
+ 'No qualifying substantial company-generated, explicitly open-licensed dataset established. Excluded: OpenProteinSet (CC BY 4.0; https://registry.opendata.aws/openfold/), a consortium training-data resource assembled from public protein structures and sequences, not an Outpace experimental-data release.',
+ 'yes',
+ 'Unclear, with moderate confidence. The company documents proprietary scripts and extensive in-house protein generation, but this does not itself establish that a proprietary data corpus is a stated business asset. Absence of a qualifying release is insufficient for closed. Plausible alternate: closed if the generated experimental/design corpus is explicitly established as an in-house data asset; partial only if qualifying own data are verified.',
+ 'Primary science page states: “With decades of combined experience, our world-class protein design team has produced over one million custom proteins to date, including some that power cell therapies that are in clinical trials today.” It also states “Founding member of OpenFold” and “We helped establish the leading consortium for AI-powered protein research.” These are platform and consortium claims, not a data-release policy. The OpenFold paper https://www.nature.com/articles/s41592-024-02272-z names Brian Weitzner, Outpace Bio, in affiliations and states: “OpenProteinSet and OpenFold model parameters are hosted on the Registry of Open Data on AWS and can be accessed at https://registry.opendata.aws/openfold/.” Its next sentence is “Both are available under the permissive CC BY 4.0 license.” The AWS record describes multiple-sequence alignments and structural templates derived from public inputs. This excluded public-input training set is not counted as own open experimental data. The company GitHub https://github.com/outpace-bio shows forks of RFdiffusion, RFantibody, BindCraft and other academic software; forks do not establish company-generated datasets or own trained weights. The company-authored preprint “A Dynamically Regulated Designed IL-2 for Tumor-localized Signaling,” https://www.biorxiv.org/content/10.64898/2026.09.18.752703v1.full, describes experiments and extended figures; no explicit open data licence or substantial separately licensed dataset was identified in the inspected full text. Patents or proprietary software were not equated with proprietary data.',
+ 'https://www.nature.com/articles/s41592-024-02272-z ; https://github.com/aqlaboratory/openfold ; https://registry.opendata.aws/openfold/',
+ 'Searched company science/foundational research, company GitHub, Outpace Bio + dataset/Zenodo/GitHub/data availability/proprietary data, OpenFold publication and AWS resource, and the recent company IL-2 full preprint. Weight yes refers narrowly to coauthored consortium OpenFold parameters (CC BY 4.0), not the Outpace therapeutic-design stack. If the downstream definition requires exclusively company-origin models rather than attributed consortium co-releases, weights should be unknown. No financial figure informed this decision.'))
+rows.append(row('CuspAI','partial',
+ 'ODAC25 / Open Direct Air Capture 2025, joint CuspAI–Meta FAIR–academic release: dataset CC BY 4.0, explicitly distinct from the FAIR Chemistry model licence. Original: https://huggingface.co/facebook/ODAC25 ; company attribution: https://cusp.ai/blog/opendac-2025-the-largest-open-dataset-for-direct-air-capture ; paper: https://www.nature.com/articles/s44286-026-00445-5 . Public redistributed training split, CC BY 4.0: https://huggingface.co/datasets/colabfit/Open_Direct_Air_Capture_ODAC2025_Train_Full . Approximately 60 million DFT calculations across 15,000 MOFs; CuspAI generated 53,000 candidate frameworks and contributed 460 selected diverse frameworks with DFT calculations. Supporting code/data deposit: https://zenodo.org/records/21537519 (CC BY 4.0; not counted alone as the substantial dataset).',
+ 'yes',
+ 'Partial, with moderate confidence. A substantial, newly computed, explicitly licensed joint dataset includes a documented company-generated contribution, alongside a proprietary generative platform and internally curated training mix. Plausible alternate: unclear if consortium contributions are not counted as company releases, if the public mirror is disallowed, or if explicit proprietary core-data ownership rather than proprietary generation/internal data curation is required. Not open: no most-data-open-by-default policy established.',
+ 'Company release states: “Rather than limiting the search to materials that have already been made in the lab, the model generated 53,000 candidate frameworks.” It continues: “From these, we selected the 460 that most increased the dataset’s diversity, and computed them with DFT.” This is a substantive new-data contribution, not merely use of public training data. The final paper lists CuspAI affiliations for Elias Moubarak, Pim de Haan, Sindy Löwe, Johann Brehmer and Max Welling; its Data availability states: “The ODAC25 dataset and model checkpoints are available at https://huggingface.co/facebook/ODAC25.” The repository explicitly says: “The ODAC25 dataset is provided under a CC-BY-4.0 License.” The company MaGe article https://cusp.ai/blog/introducing-mage-our-family-of-generative-models-for-materials-design-at-scale/ states: “The MaGe models are trained on CuspAI’s curated data mix of 8 million materials that pass strict quality and uniqueness filters.” Proprietary generator evidence is direct; proprietary ownership of the entire curated training mix is not established and is not assumed. Important access limitation: the original HF portal requests identity information and anonymous DATASET.md returned HTTP 401; it is not treated as verified ungated access. The ColabFit data-repository redistribution explicitly attributes ODAC25 authors, links the original, labels CC-BY-4.0, reports 54,620,287 configurations, and publicly exposes Parquet files without a request. Thus the classification does not rely only on an access-on-request portal. This is a repository redistribution, not evidence that ColabFit is company operated. FAIR Chemistry terms apply to model checkpoints, not to the separately labelled CC BY data.',
+ 'https://www.nature.com/articles/s44286-026-00445-5 ; https://huggingface.co/facebook/ODAC25',
+ 'Searched company homepage and scientific blog, ODAC25 preprint and final paper, HF dataset/model card, Zenodo supporting deposit, MaGe/kUPS/foundry pages, and public ColabFit redistribution. Weight yes records co-released eSEN ODAC25 baseline checkpoints, explicitly listed in the coauthored paper and original repository. These are gated and subject to FAIR Chemistry use restrictions, not unrestricted open-source weights. No released weights for CuspAI’s own proprietary MOF generator or MaGe were established. If unrestricted open-licensed weights are required, do not interpret yes as satisfying that legal definition. Access-gate uncertainty is material and retained. Financial information, including numbers appearing in page titles, was excluded from classification.'))
+rows.append(row('Enveda','partial',
+ 'Enveda-180, version v3, 13 July 2026: CC BY 4.0 data licence; 1,175,202 curated MS/MS spectra for 184,944 unique compounds, with retention time and collision cross section. Company-owned primary deposit https://zenodo.org/records/21346580 (DOI 10.5281/zenodo.21346580); public downloadable JSONL, MGF, MSP and Parquet, filtered and full variants. Original v1 https://doi.org/10.5281/zenodo.20436851 is superseded. Associated paper https://chemrxiv.org/doi/full/10.26434/chemrxiv.15004319/v1 ; company code https://github.com/enveda/enveda-180 has MIT code licensing, not the basis for the data-licence finding.',
+ 'yes',
+ 'Partial, with high confidence. Direct company evidence of proprietary spectra coexists with a substantial company-generated spectral library carrying an explicit open DATA licence. Plausible alternate: closed only for an earlier observation date before the 2026 release; this audit uses 2 December 2026. Open is unsupported because no policy to release most generated spectra was established.',
+ 'The PRISM company article explicitly contrasts public spectra and spectra gathered on Enveda’s proprietary high-throughput platform in the quoted basis. The Zenodo dataset record labels “Creative Commons Attribution 4.0 International” and “© 2026 Enveda”; all listed creators share the Enveda affiliation marker. Its technical description says: “Enveda-180 is a curated tandem-MS spectral library generated from high-throughput, pooled LC-MS/MS profiling of the Enamine HLL-200 hit-locator collection.” Purchased compounds are experimental inputs: the resulting LC-MS/MS, ion-mobility and retention measurements are newly generated company data, not merely a rehosted public-input training set. The v3 record reports 1,175,202 curated spectra and 184,944 compounds; earlier v1 counts differ, so the version is material. Public file listings include enveda-180-filtered.jsonl.gz (312.0 MB) and full library exports. Dataset release is not inferred from MIT code licensing or the ChemRxiv article licence. GrAFF-MS is separately attributable: company-authored blog https://enveda.webflow.io/posts/a-new-scalable-ml-model-for-accurate-prediction-of-small-molecule-mass-spectra and paper https://arxiv.org/html/2301.11419v1 identify work undertaken at Enveda by Michael Murphy with Kind, Healey and Butler. The author repository https://github.com/murphy17/graff-ms explicitly provides trained model weights and an inference command with lightning_logs/graff-ms/version_0/checkpoints/epoch=96-step=27257.ckpt. The repository says NIST-20 data are not included for licensing reasons; this is neither counted as own open data nor confused with Enveda-180.',
+ 'https://github.com/murphy17/graff-ms ; https://arxiv.org/html/2301.11419v1 ; https://enveda.webflow.io/posts/a-new-scalable-ml-model-for-accurate-prediction-of-small-molecule-mass-spectra',
+ 'Searched company PRISM/platform pages, Enveda GitHub, Enveda-180 paper and primary Zenodo deposit, data licences, PRISM/MS2Mol/GRAFF-MS model releases and Hugging Face. The yes refers to publicly supplied Enveda-attributed GrAFF-MS trained checkpoints, not PRISM or MS2Mol; an explicit permissive checkpoint licence was not identified, so yes describes availability, not unrestricted reuse. Third-party CASMI competition models and dataset mirrors were not credited as Enveda model releases. No financial figure informed this decision.'))
+rows.append(row('Isomorphic Labs','closed',
+ 'No qualifying substantial company-owned open-licensed dataset established. Excluded: public PDB/sequence training inputs in AlphaFold 3; AlphaFold Protein Structure Database (Google DeepMind/EMBL-EBI AlphaFold 2 lineage, not attributed to Isomorphic); IsoDDE technical report https://zenodo.org/records/19699685 (CC BY 4.0 document, not a released dataset); prospective Virtual Biology Initiative open resource (no specific released company dataset/licence demonstrated).',
+ 'yes',
+ 'Closed, with moderate confidence. The company explicitly makes in-house data generation and experimental validation part of its vertically integrated drug-discovery capability; no substantial own open-licensed dataset was established. Plausible alternate: unclear because explicit proprietary ownership/confidentiality wording about the entire core dataset is limited; partial if a substantial attributable licensed data release is verified. AlphaFold 3 weights do not establish an open data policy.',
+ 'Company strategy page states: “We develop the AI models, generate the data, discover new biology, and then will take those potential medicines to patients in the clinic.” It describes synthesis and testing of selected agent-designed compounds, refers to masked “Target D”, and says: “Our preclinical data is helping us to gear up for clinical developments.” This is positive in-house-data-as-capability evidence, not an inference from absence alone. IsoDDE report v2 DOI 10.5281/zenodo.19699685 was downloaded and read. It describes an “in-house PanDDA fragment soaking experiment”; its Zenodo release contains the technical-report PDF, licensed CC BY 4.0, not the underlying experimental corpus. AlphaFold 3 Nature paper https://www.nature.com/articles/s41586-024-07487-w states in Data availability: “All scientific datasets used to create training and evaluation inputs are freely available from public sources.” Those inputs are not own company releases. The company AF3 announcement https://www.isomorphiclabs.com/articles/alphafold-3-predicts-the-structure-and-interactions-of-all-of-lifes-molecules establishes joint Isomorphic/Google DeepMind attribution. Do not attribute the historic AlphaFold 2 database to Isomorphic just because the company links to it. The Virtual Biology Initiative announcement https://www.isomorphiclabs.com/articles/isomorphic-labs-joins-the-virtual-biology-initiative says the result “will be an open resource”; future intent without a released named dataset and explicit licence is not counted. No financial amount or financing status informed the classification.',
+ 'https://github.com/google-deepmind/alphafold3 ; https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md ; https://www.isomorphiclabs.com/articles/alphafold-3-predicts-the-structure-and-interactions-of-all-of-lifes-molecules',
+ 'Searched company scientific/strategy/technology pages and dataset releases, AF3 Nature Data availability, official GitHub and weight terms, IsoDDE Zenodo report and experiments, Virtual Biology Initiative announcement. The current official AF3 README provides the direct parameter download https://storage.googleapis.com/alphafold3/af3.bin.zst, so yes is actual publicly released weights, not the server/API or Apache code licence. Model terms expressly limit use to non-commercial organizations and forbid specified commercial/training uses: these are not unrestricted or open-source weights. IsoDDE weights were not found and remain unknown, not no. If open_weights is defined legally as unrestricted open licensing rather than public weight release, AF3 should instead be no under that narrower definition.'))
+rows.append(row('Cartography Biosciences','closed',
+ 'No qualifying substantial company-generated open-licensed dataset established. Company healthy/tumour cellular atlases are described as proprietary and not located as licensed releases. Academic PERFF-seq GSE262355 https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262355 is public but not demonstrated company-generated or explicitly open-DATA-licensed by the inspected paper; not counted.',
+ 'unknown',
+ 'Closed, with high confidence in positive proprietary-data evidence and moderate confidence in search completeness. A substantial proprietary atlas is explicitly a platform asset, and no substantial own open-licensed dataset was established. Plausible alternate: partial if a company-attributed atlas or experiment dataset with explicit open licence is verified; unclear if the identified proprietary atlas is judged insufficiently specific about access policy.',
+ 'Primary platform page states: “Our healthy and tumor cell atlases contain tens of millions of cells spanning thousands of cell types and more than 50 tissue types.” It then explicitly calls this “that proprietary base of biologic data” and describes its use in target ranking. Company-authored review “Identifying optimal tumor-associated antigen combinations with single-cell genomics to enable multi-targeting therapies,” https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2024.1492782/full, identifies Cartography-employed authors (MN, JV, DK) and states: “The original contributions presented in the study are included in the article/supplementary material. Further inquiries can be directed to the corresponding author.” This is a conceptual review and article-level supporting content, not a substantial release of the proprietary atlas. “Transcript-specific enrichment enables profiling of rare cell states via single-cell RNA sequencing,” https://www.nature.com/articles/s41588-024-02036-7, has a public GEO deposit GSE262355 and analysis code https://github.com/clareaulab/perffseq_reproducibility, but Cartography occurs in founder/consultancy competing interests, not as a demonstrated company data-producing affiliation. The paper article licence is not automatically a dataset licence. Public GEO access alone therefore fails both required attribution and explicit data-licence checks.',
+ '',
+ 'Searched company platform/home/about/partnerships, Cartography Biosciences + data availability/GEO/atlas/licence/GitHub, the company-authored Frontiers review, and a superficially company-linked Nature Genetics data-availability candidate. No downloadable company-trained checkpoint was verified; proprietary AI and software descriptions do not justify a weights no. Weights unknown reflects lack of decisive evidence, not a claim none exists. No financial figure informed this decision.'))
+rows.append(row('Character Biosciences','closed',
+ 'No qualifying substantial company-generated open-licensed dataset established. Proprietary longitudinal patient databases / Character Arc are company resources; the AMD Progression Study interim-results booklet is public reporting, not a reusable open-licensed patient dataset.',
+ 'unknown',
+ 'Closed, with high confidence in the proprietary-data statement and moderate confidence in search completeness. The company directly calls its longitudinal databases proprietary and uses them for target discovery. Plausible alternate: partial if a substantial company-derived patient/summary dataset with explicit open licence is found; unclear if an unindexed release changes the observed evidence.',
+ 'Primary homepage explicitly says it leverages “proprietary longitudinal databases” for patient subtypes and genetic drivers. The About page https://www.characterbio.com/about-character states: “Through Character Arc™, our proprietary disease intelligence system, we bring together longitudinal clinical information, retinal imaging, genetics and other biological data from thousands of patients to understand disease across the full arc of a patient’s journey.” The study page https://www.characterbio.com/amd-progression-study describes the company’s longitudinal genomic AMD study and links an interim-results PDF; it does not identify an open data licence or reusable deposited dataset. The company news/publications index https://www.characterbio.com/news?290d0994_page=1 was inspected for publications and ARVO presentation leads. No substantial open-licensed company dataset or public company model checkpoint was established. A search surfaced “Deep Learning-Based Detection of Reticular Pseudodrusen in Age-Related Macular Degeneration on Optical Coherence Tomography,” https://www.medrxiv.org/content/10.1101/2024.09.11.24312817v1.full, and https://github.com/uw-biomedical-ml/detectron2-rpd-yb. Full author affiliations do not establish Character company attribution; this is not credited to Character. Its data-sharing statement says clinical datasets are not publicly available or require collaboration agreements, which also fails the dataset criterion. This rejected candidate is not used as positive evidence about Character’s own data access or weights.',
+ '',
+ 'Searched company homepage/about/approach, patient study and news/publications, Character Biosciences + data availability/GitHub/Hugging Face/Zenodo/genomics/open models. Patient consent, observational study participation and public abstracts were not equated with open data. Public code or an academic model without company attribution did not justify weights yes. No explicit company-wide anti-release evidence for weights was found, so unknown rather than no. No financial figure informed this decision.'))
+assert len(rows)==6
+for r in rows:
+ assert len(r['data_basis'].split())<=40
+ assert r['data_basis'] in next(v['text'] for v in pages.values() if v['url']==r['data_source'])
+(out/'g6.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+print([(r['company'],r['data_class'],r['open_weights']) for r in rows])
+
+# NEXT CELL
+
+# Verify direct public repository-file access without downloading the large dataset.
+check_url='https://huggingface.co/datasets/colabfit/Open_Direct_Air_Capture_ODAC2025_Train_Full/resolve/main/ds.parquet?download=true'
+async with httpx.AsyncClient(follow_redirects=True,timeout=90) as c:
+ async with c.stream('GET',check_url) as r:
+  header=b''
+  async for b in r.aiter_bytes():
+   header+=b
+   if len(header)>=4: break
+  access_check={'url':check_url,'status':r.status_code,'first_four_bytes':header[:4].decode('ascii',errors='replace'),'note':'Public, unauthenticated Parquet metadata-file accessibility check; not a full dataset download. Large data remain at linked source.'}
+  print(access_check)
+provenance.append(access_check)
+# Save all primary evidence snapshots in a single compact, reproducible supporting file.
+retrieved_at=datetime.datetime.now(datetime.timezone.utc).isoformat()
+source_bundle={'audit_date':'2026-12-02','retrieved_at_utc':retrieved_at,'preregistration_path':'/workspace/part4_preregistration.md','preregistration_available':False,'rules':'Applied the explicit H16 data-policy definitions supplied by the user; no financial figure used.','sources':pages,'http_checks_and_downloads':provenance,'doi_citation_errors':citation_errors}
+(out/'g6_sources.json').write_text(json.dumps(source_bundle,ensure_ascii=False,indent=2))
+(out/'g6_search_results.json').write_text(json.dumps(searches,ensure_ascii=False,indent=2))
+# Full web-page BibTeX for each exact source inspected; DOI citations above provide canonical paper metadata.
+def bibsafe(s): return s.replace('\\','\\textbackslash{}').replace('{','\\{').replace('}','\\}').replace('&','\\&').replace('%','\\%').replace('_','\\_').replace('#','\\#')
+citation_file=None
+for key,record in pages.items():
+ u=record['url']; title=record['text'].strip().split('\n')[0].strip('# ').strip() or key
+ author=('Outpace Bio' if 'outpacebio.com' in u or 'outpace-bio' in u else
+         'CuspAI' if 'cusp.ai' in u else
+         'Enveda' if 'enveda' in u else
+         'Isomorphic Labs' if 'isomorphiclabs' in u else
+         'Cartography Biosciences' if 'cartography.bio' in u else
+         'Character Biosciences' if 'characterbio.com' in u else
+         'ColabFit Exchange' if 'colabfit' in u else
+         'Meta FAIR' if 'facebook/ODAC25' in u else
+         'Google DeepMind' if 'google-deepmind/alphafold3' in u else
+         'OpenFold Consortium' if 'openfold' in u else
+         'Michael Murphy and collaborators' if 'murphy17' in u else
+         'Source authors')
+ b='@misc{g6_'+key+',\n  author = {{'+bibsafe(author)+'}},\n  title = {'+bibsafe(title)+'},\n  howpublished = {Web page or repository record},\n  url = {'+u+'},\n  urldate = {2026-12-02},\n  note = {Exact page inspected for the company data-policy evidence audit; see the local g6 sources snapshot for retrieved text.}\n}\n'
+ citation_file=save_citation(b);citation_entries.append(b)
+(out/'g6_citations.bib').write_text('\n\n'.join(citation_entries))
+print('Exact sources:',len(pages),'Searches:',len(searches),'BibTeX entries:',len(citation_entries),'Tool-managed citation file:',citation_file)
+for b in citation_entries[:13]:
+ print(re.search(r'title\s*=\s*[\{"](.{0,150})',b,re.I).group(1) if re.search(r'title\s*=\s*[\{"](.{0,150})',b,re.I) else b[:100])
+
+# NEXT CELL
+
+notes='''# Independent company data-policy evidence audit
+
+Audit date: 2 December 2026. This is supporting audit group g6 for the H16 data-policy hypothesis, not a root deliverables manifest.
+
+## Scope and operational rules
+
+The requested file `/workspace/part4_preregistration.md` was absent in this agent workspace. I therefore applied the explicit class definitions in the assignment; I could not independently verify additional thresholds or coding conventions from the preregistration. This limitation is material for the substantial-dataset threshold, consortium attribution, and the exact interpretation of open weights.
+
+Only primary company statements, author-written papers, author/company repositories and data-repository records support the judgments. Search results from third-party news or investor pages were discovery leads, not classification evidence. No financial figure was used in any classification. Public code, API availability, patents, article open-access licences, model weights, and public training inputs were not treated as qualifying company data releases.
+
+A qualifying data release must have substantial generated data, demonstrated company attribution, and an explicit open DATA licence. A public record without a data licence or access available only on request does not qualify. `Closed` requires positive proprietary or in-house data-as-capability evidence, not merely failure to find a dataset. `Partial` means a proprietary core coexists with a substantial qualifying release. `Open` requires evidence that most generated data are open by default or that the business is built on published open data. `Unclear` means the public record does not decide the rule.
+
+The main JSON is a list of six dictionaries. All eleven requested fields are strings, so the rows can be imported directly into a flat table. Exact input company names are preserved. Each `data_basis` is a contiguous, verbatim sentence of at most 40 whitespace-delimited words from its exact `data_source` URL. The quote is an evidence anchor, not necessarily a sufficient argument on its own; `evidence_notes` and `judgment` explain sufficiency and limitations.
+
+## Model-weight coding caution
+
+The `open_weights` field is coded as **publicly released trained parameter availability**, including explicitly attributed coauthored consortium releases. It is not a declaration that the licence meets an unrestricted open-source definition. This is independent of the stricter open-DATA-licence requirement.
+
+* Outpace Bio: yes for coauthored OpenFold parameters under CC BY 4.0, not proof that its therapeutic-design stack is released. Exclusive-company-model coding would change this to unknown.
+* CuspAI: yes for jointly released ODAC25 eSEN baseline checkpoints, not the proprietary generator or MaGe. The original portal is gated and weights use FAIR Chemistry terms. Unrestricted-licence coding would not be yes.
+* Enveda: yes for the Enveda-attributed GrAFF-MS trained checkpoints supplied in the author repository, not PRISM. An explicit permissive weight licence was not identified; public availability is evidenced but unrestricted legal reuse is not established.
+* Isomorphic Labs: yes for publicly downloadable AlphaFold 3 parameters, jointly developed with Google DeepMind. They have explicit non-commercial and other reuse restrictions. If `open_weights` instead means unrestricted legally open weights, the proper value is no. IsoDDE weight availability remains unknown.
+* Cartography Biosciences and Character Biosciences: unknown, not no, because lack of a verified release is not decisive evidence against release.
+
+## Summary
+
+| Company | Data class | Public released weights | Important qualification |
+|---|---|---|---|
+| Outpace Bio | unclear | yes | Proprietary scripts and a design platform are not the same as a stated proprietary data asset; OpenProteinSet is excluded public-input training data. |
+| CuspAI | partial | yes | Substantive new-data contribution to ODAC25; original portal gated, public CC BY redistribution verified; consortium and core-data wording remain uncertainties. |
+| Enveda | partial | yes | Direct proprietary-spectra statement plus Enveda-180 v3 explicitly licensed CC BY 4.0. |
+| Isomorphic Labs | closed | yes | Positive in-house experimental-data capability; no substantial attributable open-data release established; AlphaFold 3 weights restricted. |
+| Cartography Biosciences | closed | unknown | Explicit proprietary cellular atlas; academic consultant-linked GEO data are not automatically company releases. |
+| Character Biosciences | closed | unknown | Direct proprietary longitudinal-database statement; public study summaries do not establish open patient data. |
+
+## Material release and access checks
+
+### ODAC25
+
+CuspAI's own blog establishes generation of 53,000 candidate metal–organic frameworks (MOFs), selection of 460 diverse structures and density-functional-theory (DFT) calculations. This is newly generated contribution evidence, unlike merely training on public structures. The coauthored final paper reports the much larger joint dataset, and explicitly links both data and model checkpoints. The official repository separately says the DATA are CC BY 4.0 and the MODELS use FAIR Chemistry terms. CuspAI’s internally curated MaGe data mix is documented, but proprietary ownership of its entire 8-million-material mix is not established and is not assumed.
+
+The original Hugging Face repository exposes the licence statement and model card but requests identity information. Both anonymous raw and resolved DATASET.md requests returned HTTP 401. I did not claim ungated original access or submit an access request. ColabFit's repository is a public redistribution of the training split, explicitly links the original, identifies the same authors and states CC BY 4.0. Its public tree exposes actual Parquet data directories. An unauthenticated request to its linked `ds.parquet` returned HTTP 200 and the Parquet signature `PAR1`. That small file is aggregate metadata, not proof that every data shard was independently downloaded or verified. The full approximately 291-GB redistribution was not downloaded. This is sufficient to document a public redistribution route, but a stricter requirement for an ungated company-controlled original deposit would make CuspAI unclear rather than treating the gated portal alone as qualifying.
+
+### Enveda-180
+
+The primary Zenodo record is v3, DOI 10.5281/zenodo.21346580, published 13 July 2026, marked Dataset, CC BY 4.0 and copyright Enveda. It reports 1,175,202 curated tandem mass spectrometry (MS/MS) spectra of 184,944 unique compounds, with ion-mobility collision cross section and retention time. Earlier version counts must not be mixed into this row. The experimental profiling measurements are newly generated even though the chemical compounds were purchased inputs. The MIT code licence is not used to establish the data licence. Large spectral-library files were not downloaded because the requested deliverable is an evidence audit rather than the underlying library.
+
+### Attribution traps and rejected candidates
+
+OpenFold's paper names Brian Weitzner at Outpace Bio and releases model parameters; this supports the narrow consortium weights yes. Its OpenProteinSet training resource does not meet this task's own-generated-data criterion. Public forks in the company GitHub are not new company dataset or model releases.
+
+AlphaFold 3's paper says its training/evaluation input datasets come from public sources. The AlphaFold 2 protein database is not automatically attributable to the later Isomorphic company. The IsoDDE Zenodo deposit is a CC BY report, not its experimental dataset. The Virtual Biology Initiative announcement promises a future open resource without establishing a released company dataset and explicit data licence.
+
+Cartography's own atlas is explicitly described as a proprietary biologic data base. Its company-authored Frontiers paper is a conceptual review with article/supplementary availability, not an atlas deposit. PERFF-seq has GEO accession GSE262355, but the inspected paper links Cartography in founder/consultancy competing interests rather than establishing company data production. Public GEO access and article licensing alone are insufficient.
+
+A retinal pseudodrusen model paper surfaced in searches for Character. The full affiliations did not establish company attribution, so neither its academic model nor its restricted clinical datasets were credited as Character resources. The company's own homepage and study/publication pages remain the evidence for the Character row.
+
+## Reproduction and stored evidence
+
+`g6_sources.json` retains the 50 inspected source texts, exact URLs, source status information, HTTP access checks and downloaded-report provenance. `g6_search_results.json` retains the 38 targeted discovery queries and returned results. They intentionally preserve irrelevant search hits and financial language that may appear in original pages; those are not classification evidence. `g6_citations.bib` contains 13 DOI-resolved full references and 50 exact-page web/repository references, all saved through the required e14c citation tools. The same entries also went to the tool-managed citations file shown in the final handoff.
+
+`g6_retrieve.py` can rerun the primary-source retrieval and exact-quote validation. The main rows are evidence-based human judgments and should not be automatically regenerated from absence checks. Snapshot text may differ from future live pages.
+
+The only downloaded scientific document is `g6_isodde_technical_report.pdf`, the Isomorphic Labs team report v2, DOI 10.5281/zenodo.19699685. It was streamed over HTTPS, parsed with `e14c.read`, and its extracted text is retained inside the source bundle. No large underlying biological or materials dataset was downloaded. No root deliverables manifest was created.
+
+## Detailed company records
+
+'''
+for r in rows:
+ notes+='### '+r['company']+'\n\n'
+ notes+='**Decision.** '+r['judgment']+'\n\n'
+ notes+='**Exact evidence sentence ('+str(len(r['data_basis'].split()))+' words).** “'+r['data_basis']+'”\n\nSource: '+r['data_source']+'\n\n'
+ notes+='**Datasets and licences.** '+r['open_datasets']+'\n\n'
+ notes+='**Supporting evidence.** '+r['evidence_notes']+'\n\n'
+ notes+='**Weights sources.** '+(r['weights_source'] or 'No decisive source established.')+'\n\n'
+ notes+='**Search scope and uncertainty.** '+r['search_notes']+'\n\n'
+(out/'g6_notes.md').write_text(notes)
+script='''"""Reproduce source retrieval for the g6 company data-policy evidence audit.
+From a notebook: from g6_retrieve import retrieve; await retrieve()
+For a command-line run: python /workspace/audit_work/g6_retrieve.py
+No bulk datasets or model checkpoints are downloaded. Judgments are not inferred automatically.
+"""
+import asyncio
+import json
+from pathlib import Path
+from datetime import datetime, timezone
+import httpx
+from e14c.web import fetch_parsed_page
+
+BASE = Path(__file__).resolve().parent
+
+async def retrieve():
+    sources = json.loads((BASE / "g6_sources.json").read_text())
+    rows = json.loads((BASE / "g6.json").read_text())
+    result = {"retrieved_at_utc": datetime.now(timezone.utc).isoformat(), "sources": {}, "quote_validation": {}}
+    sem = asyncio.Semaphore(4)
+    async def one(key, source):
+        if key == "iso_report_text":
+            return
+        async with sem:
+            try:
+                text = await fetch_parsed_page(source["url"])
+                result["sources"][key] = {"url": source["url"], "text": text}
+            except Exception as exc:
+                result["sources"][key] = {"url": source["url"], "error": str(exc)}
+    await asyncio.gather(*(one(k, v) for k, v in sources["sources"].items()))
+    for row in rows:
+        matches = [v.get("text", "") for v in result["sources"].values() if v["url"] == row["data_source"]]
+        result["quote_validation"][row["company"]] = {"word_count": len(row["data_basis"].split()), "present_live": any(row["data_basis"] in t for t in matches)}
+    url = "https://zenodo.org/records/19699685/files/isodde_technical_report.pdf?download=1"
+    async with httpx.AsyncClient(follow_redirects=True, timeout=120) as client:
+        async with client.stream("GET", url) as response:
+            response.raise_for_status()
+            with (BASE / "g6_isodde_technical_report.pdf").open("wb") as handle:
+                async for chunk in response.aiter_bytes():
+                    handle.write(chunk)
+    (BASE / "g6_retrieval_replay.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
+    return result
+
+if __name__ == "__main__":
+    asyncio.run(retrieve())
+'''
+(out/'g6_retrieve.py').write_text(script)
+compile(script,str(out/'g6_retrieve.py'),'exec')
+print('Wrote research notes and executable reproduction script.')
+
+# NEXT CELL
+
+import hashlib
+saved=json.loads((out/'g6.json').read_text())
+expected=['Outpace Bio','CuspAI','Enveda','Isomorphic Labs','Cartography Biosciences','Character Biosciences']
+fields=['company','data_class','data_basis','data_source','open_datasets','open_weights','judgment','evidence_notes','weights_source','search_notes']
+assert [r['company'] for r in saved]==expected
+assert all(list(r)==fields for r in saved)
+assert all(r['data_class'] in {'closed','partial','open','unclear'} for r in saved)
+assert all(r['open_weights'] in {'yes','no','unknown'} for r in saved)
+assert all(isinstance(v,str) for r in saved for v in r.values())
+assert all(len(r['data_basis'].split())<=40 for r in saved)
+assert (out/'g6_isodde_technical_report.pdf').read_bytes()[:5]==b'%PDF-'
+assert len(json.loads((out/'g6_sources.json').read_text())['sources'])==50
+assert len(json.loads((out/'g6_search_results.json').read_text()))==38
+for p in sorted(out.glob('g6*')):
+ print(str(p),p.stat().st_size,hashlib.sha256(p.read_bytes()).hexdigest())
+print('Tool-managed citations:',citation_file,Path(citation_file).stat().st_size)
+print('Validation passed. No root manifest was written.')
+
+# NEXT CELL
+
+p=out/'g6_notes.md';t=p.read_text().replace('All eleven requested fields are strings','All ten requested fields are strings');p.write_text(t)
+print('Corrected field-count wording; requested JSON schema has ten fields.')

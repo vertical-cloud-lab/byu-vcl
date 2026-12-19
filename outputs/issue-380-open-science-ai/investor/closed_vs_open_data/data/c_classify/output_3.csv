@@ -1,0 +1,85 @@
+owner,cls,entity,parent,country,basis,judgment,status_hint,source_url
+allenai,nonprofit,Allen Institute for AI (Ai2),,US,nonprofit research institute founded by Paul Allen,0,,
+openbmb,complement,OpenBMB (ModelBest with Tsinghua NLP),ModelBest,CN,open-source lab of ModelBest and Tsinghua NLP; hosts ModelBest's MiniCPM models and apps,1,joint company-university lab; top datasets authored mainly by Tsinghua NLP,https://github.com/OpenBMB
+HuggingFaceH4,complement,Hugging Face,,US,Hugging Face alignment team; company sells hosting and platform services,0,,
+HuggingFaceM4,complement,Hugging Face,,US,Hugging Face multimodal team; company sells hosting and platform services,0,,
+FreedomIntelligence,academic,FreedomIntelligence (CUHK-Shenzhen),"The Chinese University of Hong Kong, Shenzhen",CN,research group at CUHK-Shenzhen and Shenzhen Research Institute of Big Data,0,,
+open-r1,complement,Hugging Face (Open R1),,US,Hugging Face-led open reproduction of DeepSeek-R1,0,,
+CohereLabs,complement,Cohere Labs,Cohere,CA,"research lab of Cohere, which sells model APIs",0,,
+TIGER-Lab,academic,"TIGER-Lab, University of Waterloo",University of Waterloo,CA,university NLP lab,0,,
+NousResearch,complement,Nous Research,,US,AI lab selling model API access and products,0,,
+markov-ai,core,Markov (Markov Studios),,,"sells computer-use training data, RL environments and custom data collection to AI labs",0,,https://www.markovstudios.com/
+XiaomiMiMo,complement,Xiaomi (MiMo team),Xiaomi Corporation,CN,"LLM team of Xiaomi, a phone and electronics maker",0,,
+laion,nonprofit,LAION e.V.,,DE,German nonprofit association releasing open datasets and models,0,,
+FlyRank,complement,FlyRank,,,sells AI search and SEO growth platform by monthly subscription,0,,https://flyrank.ai
+uonlp,academic,University of Oregon NLP group,University of Oregon,US,university NLP group (CulturaX),0,,
+TuringEnterprises,core,Turing,,US,"sells expert human data, datasets and RL environments to frontier AI labs",0,also sells enterprise AI services,https://www.turing.com/
+open-index,community,OpenIndex,,,two-member independent community mirror of public archives; no owning entity named,1,,https://huggingface.co/open-index
+bones-studio,core,Bones Studio,,,licenses motion-capture datasets and custom data for physical AI,0,,https://bones.studio
+WizardLMTeam,complement,WizardLM Team (Microsoft),Microsoft,US,Microsoft researchers' LLM team; Microsoft earns from software and cloud,0,,
+agibot-world,complement,AgiBot (Zhiyuan Robotics),,CN,humanoid robot maker; dataset collected on its own robots,0,,https://huggingface.co/agibot-world
+Skywork,complement,Skywork AI (Kunlun Tech),Kunlun Tech,CN,"AI unit of Kunlun Tech (games, browser, AI apps)",0,,
+HuggingFaceFV,complement,Hugging Face,,US,Hugging Face video dataset team; company sells hosting and platform services,0,,
+deepmind,complement,Google DeepMind,Alphabet,GB,Google's AI lab released these datasets; Alphabet earns from advertising and cloud,0,namespace kept by a Hugging Face staff member (sole member),https://huggingface.co/api/organizations/deepmind/members
+neuralwork,complement,Neuralwork Ltd.,,,generative AI consulting and product development company,0,,https://neuralwork.ai/
+histai,core,HistAI,,,sells curated pathology slides under commercial licences; also pathology software,1,,https://hist.ai
+stepfun-ai,complement,StepFun,,CN,Chinese LLM company selling model APIs and apps,0,,
+OpenMed,community,OpenMed,,FR,"individual's org: one person's open medical NER project, no legal entity named",0,,https://openmed.life
+Intel,complement,Intel,,US,chip maker,0,,
+ceval,academic,"C-Eval (SJTU, Tsinghua, Edinburgh, HKUST)",,CN,academic consortium benchmark from four universities,0,,
+OpenGVLab,academic,Shanghai AI Laboratory (OpenGVLab),Shanghai AI Laboratory,CN,"vision team of Shanghai AI Laboratory, a state-funded research institute",0,,
+SkunkworksAI,community,SkunkworksAI,,,open-source AI collective ('Pushing the boundaries of OSS AI'); no owning entity found,1,,https://huggingface.co/SkunkworksAI
+MLCommons,nonprofit,MLCommons Association,,US,nonprofit AI engineering consortium (benchmarks and datasets),0,,
+SciPhi,complement,SciPhi AI,,US,startup selling R2R retrieval (RAG) software,0,,
+hackaprompt,complement,HackAPrompt (Learn Prompting),,US,runs sponsored AI red-teaming competitions and training; no data sales stated,1,,https://www.hackaprompt.com/
+tomg-group-umd,academic,"Tom Goldstein's Lab, University of Maryland",University of Maryland,US,university ML lab,0,,
+PygmalionAI,complement,PygmalionAI Inc.,,US,runs subscription role-play chat app and models; began as volunteer project,1,PIPPA (2023) released as community-contributed 'Pygmalion project' data,https://pygmalion.chat/terms-of-service
+ai4privacy,core,Ai4Privacy (Artificial Intelligence Suisse SA),,CH,sells enterprise PII datasets under commercial licence; also SDKs,1,,https://ai4privacy.com/datasets/pii-masking-2m-european/
+SynthLabsAI,complement,SynthLabs AI,,,"post-training research lab; no paid product listed, partners on research",1,,https://www.synthlabs.ai
+EssentialAI,complement,Essential AI,,US,"AI model company (open models, enterprise AI)",0,,
+openlanguagedata,community,Open Language Data Initiative (OLDI),,,volunteer initiative of academic and industry organisers; no legal entity named,0,maintains FLORES+,https://oldi.org/
+bigai,academic,Beijing Institute for General Artificial Intelligence (BIGAI),,CN,state-backed research institute in Beijing,0,,
+saiyan-world,complement,"ByteDance (Goku project, with HKU)",ByteDance,CN,"Goku paper: 17 of 22 authors at ByteDance, the rest at HKU",1,org members are the HKU authors,https://saiyan-world.github.io/goku/
+bitext,complement,Bitext,,ES,homepage leads with NLP SDK; also offers 20 vertical chatbot training datasets,1,HF dataset drawn from its collection of 20 vertical datasets,https://www.bitext.com/
+deepset,complement,deepset GmbH,,DE,sells Haystack-based enterprise AI platform software,0,,
+Magpie-Align,academic,University of Washington (Magpie),University of Washington,US,UW-led research project with AI2,0,,
+jasperai,complement,Jasper AI,,US,marketing AI software company; its research lab releases image models and data,0,,
+speechcolab,community,SpeechColab,,,self-described group of volunteers (GigaSpeech),0,,https://github.com/SpeechColab/GigaSpeech
+Tele-AI,complement,TeleAI (China Telecom AI institute),China Telecom,CN,"AI institute of China Telecom, a state-owned telecom operator",1,state-owned; could be read as government-owned,
+data-is-better-together,community,Data Is Better Together,,,volunteer data initiative organised by Hugging Face and Argilla,1,Argilla acquired by Hugging Face 2024; could be read as Hugging Face (complement),
+arcinstitute,nonprofit,Arc Institute,,US,independent nonprofit biomedical research institute,0,,
+bigbio,community,BigBIO (BigScience Biomedical),,,volunteer BigScience working group harmonising biomedical datasets,0,,
+MarkrAI,complement,Markr (Marker Inc.),,KR,Korean ML company building RAG and industrial AI software,0,,https://github.com/Marker-Inc-Korea
+cardiffnlp,academic,"Cardiff NLP, Cardiff University",Cardiff University,GB,university NLP group,0,,
+epfl-llm,academic,EPFL LLM team (Meditron),EPFL,CH,university LLM team,0,,
+Yelp,complement,Yelp,,US,advertising-funded local reviews platform,0,,
+izumi-lab,academic,"Izumi Lab, University of Tokyo",University of Tokyo,JP,university lab,0,,
+sentence-transformers,complement,Hugging Face (Sentence Transformers),,US,project now maintained by Hugging Face,0,"moved from TU Darmstadt's UKP Lab to Hugging Face, Oct 2025",https://huggingface.co/blog/sentence-transformers-joins-hf
+ASSISTments,nonprofit,The ASSISTments Foundation,,US,nonprofit running the ASSISTments learning platform,0,,
+arxiv-community,academic,arXiv (Cornell University),Cornell University,US,arXiv metadata released by Cornell's arXiv; placeholder namespace kept by HF staff,1,sole member is Hugging Face staff; could be read as Hugging Face (complement),https://huggingface.co/api/organizations/arxiv-community/members
+Forithmus,complement,Forithmus,,,medical-imaging AI company (CT-reporting model FORA); MR-RATE joint with University of Zurich,1,commercial inquiries for MR-RATE go to Forithmus,https://huggingface.co/datasets/Forithmus/MR-RATE
+gorilla-llm,academic,"Gorilla LLM, UC Berkeley","University of California, Berkeley",US,UC Berkeley research project,0,,
+cornell-movie-review-data,academic,Cornell University,,US,Cornell movie review data (Pang and Lee); placeholder namespace kept by HF staff,1,sole member is Hugging Face staff; could be read as Hugging Face (complement),https://huggingface.co/api/organizations/cornell-movie-review-data/members
+nex-agi,academic,Shanghai Innovation Institute (Nex-AGI alliance),,CN,"alliance initiated by Shanghai Innovation Institute with Fudan, ECNU and two companies",1,,https://arxiv.org/html/2512.04987
+unimelb-nlp,academic,University of Melbourne NLP Group,University of Melbourne,AU,university NLP group,0,,
+Tiiny,complement,Tiiny AI,,,"sells Tiiny Pocket, a local-AI hardware device",0,,https://www.tiiny.ai/
+neulab,academic,"NeuLab, Carnegie Mellon University",Carnegie Mellon University,US,university NLP lab,0,,
+opencsg,complement,OpenCSG,,CN,Chinese company selling model-hub platform (CSGHub) and AI software,0,,
+lightonai,complement,LightOn,,FR,French company selling enterprise generative-AI platform,0,,
+isaacus,complement,Isaacus,,AU,legal AI company selling models and API to legal tech firms,0,,
+FINAL-Bench,complement,VIDRAFT,,KR,"org links to VIDRAFT, a Korean AI model and software company",1,single-member org; could be an individual's org,https://www.vidraft.net
+internlm,academic,Shanghai AI Laboratory (InternLM),Shanghai AI Laboratory,CN,"LLM team of Shanghai AI Laboratory, a state-funded research institute",0,,
+free-law,complement,Teraflop AI,,,"org run by Teraflop AI co-founder; card speaks for Teraflop, which sells model API",1,CAP data from Harvard Law Library; Teraflop sold LLM data cleaning in 2024 (teraflopai.com),https://huggingface.co/datasets/free-law/Caselaw_Access_Project
+edinburghcstr,academic,University of Edinburgh CSTR,University of Edinburgh,GB,AMI corpus from Edinburgh's speech centre; placeholder namespace kept by HF staff,1,all members are Hugging Face staff; could be read as Hugging Face (complement),https://huggingface.co/api/organizations/edinburghcstr/members
+datacurve,core,Datacurve,,US,sells expert coding data and evaluations to frontier AI labs,0,,
+LocalLaws,academic,UC Berkeley School of Information (LOCUS),"University of California, Berkeley",US,LOCUS research corpus by UC Berkeley School of Information authors,0,,https://arxiv.org/html/2606.19334
+hf-audio,complement,Hugging Face,,US,Hugging Face audio team; company sells hosting and platform services,0,,
+physical-intelligence,complement,Physical Intelligence,,US,robot foundation-model company; does not sell data,0,,
+lingshu-medical-mllm,complement,Alibaba DAMO Academy (Lingshu),Alibaba Group,CN,medical model project of Alibaba's DAMO Academy,0,,https://huggingface.co/lingshu-medical-mllm
+FBK-MT,academic,Fondazione Bruno Kessler (MT unit),,IT,research foundation funded mainly by the Province of Trento,1,could be read as nonprofit,
+NumbersStation,complement,Numbers Station,Alation,US,data-analytics AI agent software; now part of Alation (data catalog software),0,acquired by Alation 2025,
+epfml,academic,EPFL Machine Learning and Optimization Lab,EPFL,CH,university ML lab,0,,
+TAAC2026,complement,Tencent,,CN,"Tencent advertising algorithm competition data; Tencent earns from games, ads, cloud",0,,
+HiDream-ai,complement,HiDream.ai,,CN,Chinese company selling image and video generation models and apps,0,,
+hal-utokyo,academic,University of Tokyo (Hal Lab),University of Tokyo,JP,university lab (Manga109),0,,
+Humanbased-AI,core,Humanbased (Codatta),,,"data marketplace sourcing, labelling and validating training data for AI teams",0,X handle codatta_io,https://huggingface.co/Humanbased-AI

@@ -1,0 +1,27 @@
+## Files Ready for Analysis
+
+| File | Description | Format | Size |
+|---|---|---|---:|
+| `/workspace/audit_work/g5.json` | Analysis-ready audit: six companies, all ten requested fields | JSON | 20,666 bytes |
+| `/workspace/audit_work/g5_notes.md` | Detailed evidence, attribution, licensing caveats and alternate classifications | Markdown | 28,629 bytes |
+| `/workspace/audit_work/g5_sources.bib` | Full bibliography: 65 entries, including nine DOI-resolved records | BibTeX | 27,760 bytes |
+| `/workspace/audit_work/g5_source_snapshots.json` | Supporting primary-source text and repository metadata | JSON | 1,060,961 bytes |
+| `/workspace/audit_work/g5_search_log.json` | Supporting record of 43 targeted searches and discovery results | JSON | 1,436,780 bytes |
+| `/workspace/audit_work/g5_retrieve.py` | Evidence re-retrieval and audit-validation script | Python | 1,704 bytes |
+
+**Important classification caveat:** `/workspace/part4_preregistration.md` was absent. I applied the supplied definitions using a strict open-data interpretation that excludes NonCommercial and NoDerivatives restrictions. Under that interpretation, all six rows are provisionally **closed**, with company-specific uncertainty recorded—not inferred from search absence alone.
+
+**Xaira Therapeutics, ChemLex and Network Bio have substantial, explicitly licensed public datasets.** Their licences are respectively CC BY-NC-SA, CC BY-NC and CC BY-NC-ND. If the project counts these restricted public licences as open, their plausible alternate classification is **partial**. ChemLex also has a data-versus-software licensing ambiguity documented in detail. Please reconcile this convention before merging the classifications.
+
+Public trained parameters were verified separately for ChemLex, Network Bio’s acquired Exai-1, and an older Cradle research model. Xaira’s official X-Cell sources explicitly say weights are coming soon; Cambium and Capable remain unknown.
+
+### File provenance and reproduction
+
+- **`/workspace/audit_work/g5.json`** contains synthesized judgments from the exact primary URLs recorded in each row. Retrieval date: December 2, 2026. Dataset versions, licence restrictions and transformations from evidence to classification are documented per company. Company names were preserved exactly.
+- **`/workspace/audit_work/g5_notes.md`** explains the evidence and uncertainties, including company-authored paper availability statements, repository contents and alternative classes. Its sources are the URLs recorded in the JSON and bibliography.
+- **`/workspace/audit_work/g5_sources.bib`** contains citations generated using `e14c.web.cite_doi` and `e14c.web.save_citation`, covering consulted primary pages and metadata endpoints. The required functions also saved citations to `/workspace/citations/default_project/3d065db0-4b59-45dc-922e-1186b3ad70e5.bib`.
+- **`/workspace/audit_work/g5_source_snapshots.json`** preserves 47 primary-page snapshots, nine API responses, retrieval time and DOI BibTeX. Source URLs and parameters are retained as endpoint keys, including Hugging Face author filters and repository metadata requests. Pages were transformed to parsed text; scientific datasets were not bulk-downloaded for this policy audit.
+- **`/workspace/audit_work/g5_search_log.json`** records the exact search queries and results. Secondary results were used for discovery, not classification evidence.
+- **`/workspace/audit_work/g5_retrieve.py`** re-fetches the saved source inventory and validates the audit without overwriting judgments. Run `python /workspace/audit_work/g5_retrieve.py`.
+
+All six basis quotations were verified verbatim against saved primary sources and are within 40 words. No financial figure was used in classification. No root deliverables manifest was written.

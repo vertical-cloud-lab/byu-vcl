@@ -1,0 +1,429 @@
+host,group,group_label,period,status,source,http,bytes,n_training_blocked,training_blocked,any_training_blocked,any_training_deep_blocked,any_training_named,any_training_partial,answer_blocked,search_blocked,content_signal_ai_train_no,n_groups,block_GPTBot,block_CCBot,block_ClaudeBot,block_anthropic-ai,block_Google-Extended,block_Applebot-Extended,block_Bytespider,block_Meta-ExternalAgent,block_cohere-ai
+www.sciencedirect.com,closed,Subscription publishers and paid databases,live,ok,runner-tls,200,17401,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot Claude-User,,0,49,1,1,1,1,1,1,1,1,1
+www.sciencedirect.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602001638,200,22156,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,11,1,1,1,1,1,1,1,1,1
+www.sciencedirect.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601230009,200,13807,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,10,1,1,1,1,1,1,1,1,1
+www.sciencedirect.com,closed,Subscription publishers and paid databases,2025-06,ok,20250604054122,200,14018,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,13,1,1,1,1,1,1,1,1,1
+www.elsevier.com,closed,Subscription publishers and paid databases,live,ok,runner,200,490,0,,0,0,0,0,,,0,8,0,0,0,0,0,0,0,0,0
+www.elsevier.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602001643,200,1898,0,,0,0,0,0,,,0,9,0,0,0,0,0,0,0,0,0
+www.elsevier.com,closed,Subscription publishers and paid databases,2024-06,ok,20240602001858,200,619,2,GPTBot Google-Extended,1,1,1,0,ChatGPT-User,,0,11,1,0,0,0,1,0,0,0,0
+www.elsevier.com,closed,Subscription publishers and paid databases,2025-06,ok,20250601032335,200,620,2,GPTBot Google-Extended,1,1,1,0,ChatGPT-User,,0,11,1,0,0,0,1,0,0,0,0
+www.cell.com,closed,Subscription publishers and paid databases,live,ok,runner,200,1824,8,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot,,0,22,1,1,1,1,1,0,1,1,1
+www.cell.com,closed,Subscription publishers and paid databases,2023-06,ok,20230601234517,200,600,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+www.cell.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601171808,200,769,3,GPTBot CCBot Google-Extended,1,1,1,0,ChatGPT-User,,0,7,1,1,0,0,1,0,0,0,0
+www.cell.com,closed,Subscription publishers and paid databases,2025-06,ok,20250601114234,200,978,3,GPTBot CCBot Google-Extended,1,1,1,0,ChatGPT-User PerplexityBot,,0,8,1,1,0,0,1,0,0,0,0
+www.thelancet.com,closed,Subscription publishers and paid databases,live,ok,runner,200,1834,8,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot,,0,22,1,1,1,1,1,0,1,1,1
+www.thelancet.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602010423,200,605,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+www.thelancet.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601233304,200,779,3,GPTBot CCBot Google-Extended,1,1,1,0,ChatGPT-User,,0,7,1,1,0,0,1,0,0,0,0
+www.thelancet.com,closed,Subscription publishers and paid databases,2025-06,ok,20250531071114,200,988,3,GPTBot CCBot Google-Extended,1,1,1,0,ChatGPT-User PerplexityBot,,0,8,1,1,0,0,1,0,0,0,0
+www.scopus.com,closed,Subscription publishers and paid databases,live,ok,runner,200,994,2,GPTBot Google-Extended,1,1,1,0,ChatGPT-User,,0,4,1,0,0,0,1,0,0,0,0
+www.scopus.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602003824,200,876,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.scopus.com,closed,Subscription publishers and paid databases,2024-06,ok,20240602034834,200,994,2,GPTBot Google-Extended,1,1,1,0,ChatGPT-User,,0,4,1,0,0,0,1,0,0,0,0
+www.scopus.com,closed,Subscription publishers and paid databases,2025-06,ok,20250523201337,200,994,2,GPTBot Google-Extended,1,1,1,0,ChatGPT-User,,0,4,1,0,0,0,1,0,0,0,0
+www.reaxys.com,closed,Subscription publishers and paid databases,live,ok,runner,200,110,2,GPTBot Google-Extended,1,1,1,0,ChatGPT-User,,0,3,1,0,0,0,1,0,0,0,0
+www.reaxys.com,closed,Subscription publishers and paid databases,2023-06,none,20230601022702,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+www.reaxys.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601184009,200,110,2,GPTBot Google-Extended,1,1,1,0,ChatGPT-User,,0,3,1,0,0,0,1,0,0,0,0
+www.reaxys.com,closed,Subscription publishers and paid databases,2025-06,ok,20250525131532,200,110,2,GPTBot Google-Extended,1,1,1,0,ChatGPT-User,,0,3,1,0,0,0,1,0,0,0,0
+link.springer.com,closed,Subscription publishers and paid databases,live,ok,runner-tls,200,3100,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot,,0,24,1,1,1,1,1,1,1,1,1
+link.springer.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602010558,200,1035,0,,0,1,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+link.springer.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601224056,200,1332,0,,0,1,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+link.springer.com,closed,Subscription publishers and paid databases,2025-06,ok,20250604041135,200,2503,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot,,0,24,1,1,1,1,1,1,1,1,1
+www.nature.com,closed,Subscription publishers and paid databases,live,ok,runner,200,2780,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot,,0,23,1,1,1,1,1,1,1,1,1
+www.nature.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602000625,200,1650,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.nature.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601225019,200,1857,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.nature.com,closed,Subscription publishers and paid databases,2025-06,ok,20250602185844,200,2640,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot,,0,23,1,1,1,1,1,1,1,1,1
+onlinelibrary.wiley.com,closed,Subscription publishers and paid databases,live,ok,runner,200,970,2,GPTBot Google-Extended,1,1,1,0,,,0,4,1,0,0,0,1,0,0,0,0
+onlinelibrary.wiley.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602003501,200,696,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+onlinelibrary.wiley.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601235152,200,809,2,GPTBot Google-Extended,1,1,1,0,,,0,4,1,0,0,0,1,0,0,0,0
+onlinelibrary.wiley.com,closed,Subscription publishers and paid databases,2025-06,ok,20250603231705,200,870,2,GPTBot Google-Extended,1,1,1,0,,,0,4,1,0,0,0,1,0,0,0,0
+www.tandfonline.com,closed,Subscription publishers and paid databases,live,ok,runner,200,1379,1,GPTBot,1,1,1,0,,,0,3,1,0,0,0,0,0,0,0,0
+www.tandfonline.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602001342,200,1063,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.tandfonline.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601232053,200,1173,1,GPTBot,1,1,1,0,,,0,3,1,0,0,0,0,0,0,0,0
+www.tandfonline.com,closed,Subscription publishers and paid databases,2025-06,ok,20250604093007,200,1229,1,GPTBot,1,1,1,0,,,0,3,1,0,0,0,0,0,0,0,0
+journals.sagepub.com,closed,Subscription publishers and paid databases,live,ok,runner,200,1200,3,GPTBot CCBot Google-Extended,1,1,1,0,,,0,6,1,1,0,0,1,0,0,0,0
+journals.sagepub.com,closed,Subscription publishers and paid databases,2023-06,ok,20230601235430,200,888,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+journals.sagepub.com,closed,Subscription publishers and paid databases,2024-06,ok,20240602000148,200,1066,3,GPTBot CCBot Google-Extended,1,1,1,0,ChatGPT-User,,0,7,1,1,0,0,1,0,0,0,0
+journals.sagepub.com,closed,Subscription publishers and paid databases,2025-06,ok,20250530062414,200,1113,3,GPTBot CCBot Google-Extended,1,1,1,0,ChatGPT-User,,0,7,1,1,0,0,1,0,0,0,0
+academic.oup.com,closed,Subscription publishers and paid databases,live,ok,runner,200,4524,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+academic.oup.com,closed,Subscription publishers and paid databases,2023-06,wayback_unreadable,,,0,,,,,,,,,,,,,,,,,,,
+academic.oup.com,closed,Subscription publishers and paid databases,2024-06,wayback_unreadable,,,0,,,,,,,,,,,,,,,,,,,
+academic.oup.com,closed,Subscription publishers and paid databases,2025-06,ok,20250530062205,200,3787,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.cambridge.org,closed,Subscription publishers and paid databases,live,ok,runner,200,3004,0,,0,0,0,0,ChatGPT-User,,0,5,0,0,0,0,0,0,0,0,0
+www.cambridge.org,closed,Subscription publishers and paid databases,2023-06,ok,20230601224503,200,72713,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+www.cambridge.org,closed,Subscription publishers and paid databases,2024-06,ok,20240602010212,200,72713,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+www.cambridge.org,closed,Subscription publishers and paid databases,2025-06,ok,20250531012551,200,71551,0,,0,0,0,0,ChatGPT-User,,0,5,0,0,0,0,0,0,0,0,0
+pubs.acs.org,closed,Subscription publishers and paid databases,live,ok,runner,200,1866,2,GPTBot Meta-ExternalAgent,1,1,1,0,,,0,9,1,0,0,0,0,0,0,1,0
+pubs.acs.org,closed,Subscription publishers and paid databases,2023-06,ok,20230601234145,200,706,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+pubs.acs.org,closed,Subscription publishers and paid databases,2024-06,ok,20240602004641,200,794,1,GPTBot,1,1,1,0,,,0,3,1,0,0,0,0,0,0,0,0
+pubs.acs.org,closed,Subscription publishers and paid databases,2025-06,ok,20250603212638,200,794,1,GPTBot,1,1,1,0,,,0,3,1,0,0,0,0,0,0,0,0
+www.cas.org,closed,Subscription publishers and paid databases,live,ok,runner,200,662,1,Meta-ExternalAgent,1,1,1,0,,,0,2,0,0,0,0,0,0,0,1,0
+www.cas.org,closed,Subscription publishers and paid databases,2023-06,ok,20230601145024,200,1586,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.cas.org,closed,Subscription publishers and paid databases,2024-06,ok,20240601223529,200,1586,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.cas.org,closed,Subscription publishers and paid databases,2025-06,ok,20250602084043,200,492,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+pubs.rsc.org,closed,Subscription publishers and paid databases,live,ok,runner,200,1181,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+pubs.rsc.org,closed,Subscription publishers and paid databases,2023-06,ok,20230601005121,200,141,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+pubs.rsc.org,closed,Subscription publishers and paid databases,2024-06,ok,20240601000131,200,357,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+pubs.rsc.org,closed,Subscription publishers and paid databases,2025-06,ok,20250601000143,200,357,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+iopscience.iop.org,closed,Subscription publishers and paid databases,live,ok,runner,200,5042,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,10,1,1,1,1,1,1,1,1,1
+iopscience.iop.org,closed,Subscription publishers and paid databases,2023-06,ok,20230601000545,200,3787,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,8,1,1,1,1,1,1,1,1,1
+iopscience.iop.org,closed,Subscription publishers and paid databases,2024-06,ok,20240601231415,200,3850,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,10,1,1,1,1,1,1,1,1,1
+iopscience.iop.org,closed,Subscription publishers and paid databases,2025-06,ok,20250601002950,200,4859,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,9,1,1,1,1,1,1,1,1,1
+journals.aps.org,closed,Subscription publishers and paid databases,live,ok,runner,200,2237,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+journals.aps.org,closed,Subscription publishers and paid databases,2023-06,ok,20230601160548,200,379,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,6,1,1,1,1,1,1,1,1,1
+journals.aps.org,closed,Subscription publishers and paid databases,2024-06,ok,20240601000308,200,379,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,6,1,1,1,1,1,1,1,1,1
+journals.aps.org,closed,Subscription publishers and paid databases,2025-06,ok,20250604075301,200,379,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,6,1,1,1,1,1,1,1,1,1
+pubs.aip.org,closed,Subscription publishers and paid databases,live,ok,runner,200,1537,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+pubs.aip.org,closed,Subscription publishers and paid databases,2023-06,ok,20230602132536,200,928,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+pubs.aip.org,closed,Subscription publishers and paid databases,2024-06,ok,20240601000504,200,1088,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+pubs.aip.org,closed,Subscription publishers and paid databases,2025-06,ok,20250604114100,200,1226,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.science.org,closed,Subscription publishers and paid databases,live,ok,runner,200,939,6,GPTBot CCBot anthropic-ai Google-Extended Applebot-Extended Meta-ExternalAgent,1,1,1,0,,,0,9,1,1,0,1,1,1,0,1,0
+www.science.org,closed,Subscription publishers and paid databases,2023-06,ok,20230601235641,200,713,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.science.org,closed,Subscription publishers and paid databases,2024-06,ok,20240601235216,200,864,2,GPTBot CCBot,1,1,1,0,ChatGPT-User,,0,6,1,1,0,0,0,0,0,0,0
+www.science.org,closed,Subscription publishers and paid databases,2025-06,ok,20250531195102,200,887,4,GPTBot CCBot anthropic-ai Google-Extended,1,1,1,0,ChatGPT-User,,0,8,1,1,0,1,1,0,0,0,0
+ieeexplore.ieee.org,closed,Subscription publishers and paid databases,live,ok,runner,200,1236,7,GPTBot CCBot ClaudeBot Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent,1,1,1,0,PerplexityBot Claude-User,,0,27,1,1,1,0,1,1,1,1,0
+ieeexplore.ieee.org,closed,Subscription publishers and paid databases,2023-06,ok,20230602194108,200,263,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+ieeexplore.ieee.org,closed,Subscription publishers and paid databases,2024-06,ok,20240601041135,200,388,2,GPTBot Google-Extended,1,1,1,0,,,0,5,1,0,0,0,1,0,0,0,0
+ieeexplore.ieee.org,closed,Subscription publishers and paid databases,2025-06,ok,20250610112954,200,591,4,GPTBot Google-Extended Bytespider Meta-ExternalAgent,1,1,1,0,OAI-SearchBot PerplexityBot,,0,10,1,0,0,0,1,0,1,1,0
+www.jstor.org,closed,Subscription publishers and paid databases,live,ok,runner,200,1605,4,GPTBot CCBot ClaudeBot Google-Extended,1,1,1,0,,,0,3,1,1,1,0,1,0,0,0,0
+www.jstor.org,closed,Subscription publishers and paid databases,2023-06,ok,20230601234137,200,1120,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.jstor.org,closed,Subscription publishers and paid databases,2024-06,ok,20240602055426,200,1114,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.jstor.org,closed,Subscription publishers and paid databases,2025-06,ok,20250601002522,200,1605,4,GPTBot CCBot ClaudeBot Google-Extended,1,1,1,0,,,0,3,1,1,1,0,1,0,0,0,0
+www.degruyterbrill.com,closed,Subscription publishers and paid databases,live,ok,runner,200,777,3,GPTBot CCBot Google-Extended,1,1,1,0,,,0,6,1,1,0,0,1,0,0,0,0
+www.degruyterbrill.com,closed,Subscription publishers and paid databases,2023-06,no_snapshot,,,0,,,,,,,,,,,,,,,,,,,
+www.degruyterbrill.com,closed,Subscription publishers and paid databases,2024-06,ok,20240523005946,200,175,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.degruyterbrill.com,closed,Subscription publishers and paid databases,2025-06,ok,20250601000449,200,777,3,GPTBot CCBot Google-Extended,1,1,1,0,,,0,6,1,1,0,0,1,0,0,0,0
+jamanetwork.com,closed,Subscription publishers and paid databases,live,ok,runner,200,3606,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,,,0,40,1,1,1,1,1,1,1,1,1
+jamanetwork.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602034809,200,1857,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+jamanetwork.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601082955,200,2044,4,GPTBot CCBot anthropic-ai Google-Extended,1,1,1,0,ChatGPT-User,,0,7,1,1,0,1,1,0,0,0,0
+jamanetwork.com,closed,Subscription publishers and paid databases,2025-06,ok,20250531071129,200,2044,4,GPTBot CCBot anthropic-ai Google-Extended,1,1,1,0,ChatGPT-User,,0,7,1,1,0,1,1,0,0,0,0
+www.nejm.org,closed,Subscription publishers and paid databases,live,ok,runner,200,1423,3,GPTBot CCBot Google-Extended,1,1,1,0,ChatGPT-User PerplexityBot,,0,14,1,1,0,0,1,0,0,0,0
+www.nejm.org,closed,Subscription publishers and paid databases,2023-06,ok,20230601225333,200,1055,0,,0,0,0,0,,,0,4,0,0,0,0,0,0,0,0,0
+www.nejm.org,closed,Subscription publishers and paid databases,2024-06,ok,20240602000916,200,1156,2,GPTBot CCBot,1,1,1,0,ChatGPT-User,,0,7,1,1,0,0,0,0,0,0,0
+www.nejm.org,closed,Subscription publishers and paid databases,2025-06,ok,20250529235043,200,1236,3,GPTBot CCBot Google-Extended,1,1,1,0,ChatGPT-User PerplexityBot,,0,9,1,1,0,0,1,0,0,0,0
+www.emerald.com,closed,Subscription publishers and paid databases,live,ok,runner,200,1952,0,,0,0,0,0,,,0,7,0,0,0,0,0,0,0,0,0
+www.emerald.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602083106,200,221,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.emerald.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601155714,200,221,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.emerald.com,closed,Subscription publishers and paid databases,2025-06,ok,20250523065427,200,409,1,GPTBot,1,1,1,0,ChatGPT-User,,0,4,1,0,0,0,0,0,0,0,0
+www.worldscientific.com,closed,Subscription publishers and paid databases,live,ok,runner,200,786,1,GPTBot,1,1,1,0,,,0,3,1,0,0,0,0,0,0,0,0
+www.worldscientific.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602001629,200,700,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.worldscientific.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601224510,200,756,1,GPTBot,1,1,1,0,,,0,3,1,0,0,0,0,0,0,0,0
+www.worldscientific.com,closed,Subscription publishers and paid databases,2025-06,ok,20250610200813,200,756,1,GPTBot,1,1,1,0,,,0,3,1,0,0,0,0,0,0,0,0
+karger.com,closed,Subscription publishers and paid databases,live,ok,runner,200,1179,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+karger.com,closed,Subscription publishers and paid databases,2023-06,ok,20230602053853,200,782,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+karger.com,closed,Subscription publishers and paid databases,2024-06,ok,20240601133238,200,782,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+karger.com,closed,Subscription publishers and paid databases,2025-06,ok,20250602124122,200,782,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.thieme-connect.com,closed,Subscription publishers and paid databases,live,ok,runner,200,1931,5,GPTBot CCBot ClaudeBot Bytespider Meta-ExternalAgent,1,1,1,0,ChatGPT-User OAI-SearchBot,Bingbot,0,43,1,1,1,0,0,0,1,1,0
+www.thieme-connect.com,closed,Subscription publishers and paid databases,2023-06,ok,20230601060146,200,283,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+www.thieme-connect.com,closed,Subscription publishers and paid databases,2024-06,ok,20240603211928,200,292,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.thieme-connect.com,closed,Subscription publishers and paid databases,2025-06,ok,20250602094825,200,229,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+asmedigitalcollection.asme.org,closed,Subscription publishers and paid databases,live,ok,runner,200,7206,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+asmedigitalcollection.asme.org,closed,Subscription publishers and paid databases,2023-06,ok,20230601001644,200,6463,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+asmedigitalcollection.asme.org,closed,Subscription publishers and paid databases,2024-06,ok,20240601225254,200,6950,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+asmedigitalcollection.asme.org,closed,Subscription publishers and paid databases,2025-06,ok,20250605080149,200,6938,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.webofscience.com,closed,Subscription publishers and paid databases,live,unreachable,,,0,,,,,,,,,,,,,,,,,,,
+www.webofscience.com,closed,Subscription publishers and paid databases,2023-06,no_snapshot,,,0,,,,,,,,,,,,,,,,,,,
+www.webofscience.com,closed,Subscription publishers and paid databases,2024-06,no_snapshot,,,0,,,,,,,,,,,,,,,,,,,
+www.webofscience.com,closed,Subscription publishers and paid databases,2025-06,no_snapshot,,,0,,,,,,,,,,,,,,,,,,,
+www.ccdc.cam.ac.uk,closed,Subscription publishers and paid databases,live,ok,runner,200,423,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.ccdc.cam.ac.uk,closed,Subscription publishers and paid databases,2023-06,ok,20230601031633,200,423,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.ccdc.cam.ac.uk,closed,Subscription publishers and paid databases,2024-06,ok,20240601091650,200,423,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.ccdc.cam.ac.uk,closed,Subscription publishers and paid databases,2025-06,ok,20250601070934,200,423,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.researchgate.net,closed,Subscription publishers and paid databases,live,ok,runner,200,433,1,Applebot-Extended,1,1,1,0,,,0,3,0,0,0,0,0,1,0,0,0
+www.researchgate.net,closed,Subscription publishers and paid databases,2023-06,ok,20230602001332,200,317,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.researchgate.net,closed,Subscription publishers and paid databases,2024-06,ok,20240601233131,200,318,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.researchgate.net,closed,Subscription publishers and paid databases,2025-06,ok,20250601083001,200,293,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.academia.edu,closed,Subscription publishers and paid databases,live,ok,runner,200,59291,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,,,0,63,1,1,1,1,1,1,1,1,1
+www.academia.edu,closed,Subscription publishers and paid databases,2023-06,ok,20230601235201,200,10533,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,29,1,1,1,1,1,1,1,1,1
+www.academia.edu,closed,Subscription publishers and paid databases,2024-06,ok,20240601231746,200,9945,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,29,1,1,1,1,1,1,1,1,1
+www.academia.edu,closed,Subscription publishers and paid databases,2025-06,ok,20250601000558,200,21853,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User PerplexityBot Claude-User Claude-SearchBot,,0,35,1,1,1,1,1,1,1,1,1
+journals.plos.org,open,Open-access publishers,live,ok,runner,200,158,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+journals.plos.org,open,Open-access publishers,2023-06,ok,20230602003457,200,196,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+journals.plos.org,open,Open-access publishers,2024-06,ok,20240601161516,200,196,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+journals.plos.org,open,Open-access publishers,2025-06,ok,20250531043017,200,196,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+elifesciences.org,open,Open-access publishers,live,ok,runner,200,473,0,,0,0,0,0,,,0,8,0,0,0,0,0,0,0,0,0
+elifesciences.org,open,Open-access publishers,2023-06,ok,20230601232133,200,759,0,,0,0,0,0,,,0,12,0,0,0,0,0,0,0,0,0
+elifesciences.org,open,Open-access publishers,2024-06,ok,20240602034422,200,475,0,,0,0,0,0,,,0,8,0,0,0,0,0,0,0,0,0
+elifesciences.org,open,Open-access publishers,2025-06,ok,20250601003132,200,475,0,,0,0,0,0,,,0,8,0,0,0,0,0,0,0,0,0
+www.frontiersin.org,open,Open-access publishers,live,ok,runner,200,862,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.frontiersin.org,open,Open-access publishers,2023-06,ok,20230601053402,200,664,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.frontiersin.org,open,Open-access publishers,2024-06,ok,20240601205148,200,841,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.frontiersin.org,open,Open-access publishers,2025-06,ok,20250601000725,200,841,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.mdpi.com,open,Open-access publishers,live,ok,runner,200,6267,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.mdpi.com,open,Open-access publishers,2023-06,ok,20230601234141,200,2077,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.mdpi.com,open,Open-access publishers,2024-06,ok,20240601234425,200,2650,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.mdpi.com,open,Open-access publishers,2025-06,ok,20250602050342,200,3302,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+peerj.com,open,Open-access publishers,live,ok,runner,200,252,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+peerj.com,open,Open-access publishers,2023-06,ok,20230602002646,200,252,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+peerj.com,open,Open-access publishers,2024-06,ok,20240602080151,200,252,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+peerj.com,open,Open-access publishers,2025-06,ok,20250601014249,200,252,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+www.biomedcentral.com,open,Open-access publishers,live,none,runner,404,8190,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+www.biomedcentral.com,open,Open-access publishers,2023-06,ok,20230602015547,200,276,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.biomedcentral.com,open,Open-access publishers,2024-06,ok,20240602042811,200,294,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.biomedcentral.com,open,Open-access publishers,2025-06,ok,20250601104529,200,1344,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot,,0,23,1,1,1,1,1,1,1,1,1
+f1000research.com,open,Open-access publishers,live,ok,runner,200,5682,1,CCBot,1,1,1,0,,,0,141,0,1,0,0,0,0,0,0,0
+f1000research.com,open,Open-access publishers,2023-06,ok,20230602093012,200,5682,1,CCBot,1,1,1,0,,,0,141,0,1,0,0,0,0,0,0,0
+f1000research.com,open,Open-access publishers,2024-06,ok,20240601005712,200,5682,1,CCBot,1,1,1,0,,,0,141,0,1,0,0,0,0,0,0,0
+f1000research.com,open,Open-access publishers,2025-06,ok,20250601014841,200,5682,1,CCBot,1,1,1,0,,,0,141,0,1,0,0,0,0,0,0,0
+publications.copernicus.org,open,Open-access publishers,live,ok,runner,200,44,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+publications.copernicus.org,open,Open-access publishers,2023-06,ok,20230605093532,200,44,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+publications.copernicus.org,open,Open-access publishers,2024-06,ok,20240602123035,200,44,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+publications.copernicus.org,open,Open-access publishers,2025-06,ok,20250609101146,200,44,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.beilstein-journals.org,open,Open-access publishers,live,ok,runner,200,94,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.beilstein-journals.org,open,Open-access publishers,2023-06,ok,20230601092430,200,32,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.beilstein-journals.org,open,Open-access publishers,2024-06,ok,20240601194340,200,32,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.beilstein-journals.org,open,Open-access publishers,2025-06,ok,20250601003728,200,32,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+scipost.org,open,Open-access publishers,live,ok,runner,200,246,2,Applebot-Extended Meta-ExternalAgent,1,1,1,0,,,0,4,0,0,0,0,0,1,0,1,0
+scipost.org,open,Open-access publishers,2023-06,ok,20230602214719,200,104,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+scipost.org,open,Open-access publishers,2024-06,ok,20240601043851,200,104,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+scipost.org,open,Open-access publishers,2025-06,ok,20250602094245,200,202,1,Applebot-Extended,1,1,1,0,,,0,3,0,0,0,0,0,1,0,0,0
+joss.theoj.org,open,Open-access publishers,live,ok,runner,200,99,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+joss.theoj.org,open,Open-access publishers,2023-06,ok,20230601021826,200,202,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+joss.theoj.org,open,Open-access publishers,2024-06,ok,20240601032647,200,202,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+joss.theoj.org,open,Open-access publishers,2025-06,ok,20250601002709,200,99,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+openreview.net,open,Open-access publishers,live,ok,runner,200,35,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+openreview.net,open,Open-access publishers,2023-06,ok,20230601124607,200,35,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+openreview.net,open,Open-access publishers,2024-06,ok,20240601015027,200,35,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+openreview.net,open,Open-access publishers,2025-06,ok,20250601112741,200,35,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.jmlr.org,open,Open-access publishers,live,none,runner,404,365,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+www.jmlr.org,open,Open-access publishers,2023-06,none,20230531194439,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+www.jmlr.org,open,Open-access publishers,2024-06,none,20240601055227,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+www.jmlr.org,open,Open-access publishers,2025-06,none,20250601205555,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+www.scielo.org,open,Open-access publishers,live,ok,runner,200,609,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,15,1,1,1,1,1,1,1,1,1
+www.scielo.org,open,Open-access publishers,2023-06,wayback_error,,ERR,0,,,,,,,,,,,,,,,,,,,
+www.scielo.org,open,Open-access publishers,2024-06,none,20240601002351,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+www.scielo.org,open,Open-access publishers,2025-06,none,20250601004734,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+arxiv.org,open,Preprint servers,live,ok,runner,200,5854,0,,0,0,0,0,,,0,10,0,0,0,0,0,0,0,0,0
+arxiv.org,open,Preprint servers,2023-06,ok,20230601235414,200,5854,0,,0,0,0,0,,,0,10,0,0,0,0,0,0,0,0,0
+arxiv.org,open,Preprint servers,2024-06,ok,20240601195050,200,5854,0,,0,0,0,0,,,0,10,0,0,0,0,0,0,0,0,0
+arxiv.org,open,Preprint servers,2025-06,ok,20250601025253,200,5854,0,,0,0,0,0,,,0,10,0,0,0,0,0,0,0,0,0
+www.biorxiv.org,open,Preprint servers,live,ok,runner,200,3636,4,GPTBot CCBot ClaudeBot Bytespider,1,1,1,0,ChatGPT-User PerplexityBot,,0,43,1,1,1,0,0,0,1,0,0
+www.biorxiv.org,open,Preprint servers,2023-06,ok,20230601230208,200,2188,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.biorxiv.org,open,Preprint servers,2024-06,ok,20240601190016,200,2188,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.biorxiv.org,open,Preprint servers,2025-06,ok,20250601001442,200,3636,4,GPTBot CCBot ClaudeBot Bytespider,1,1,1,0,ChatGPT-User PerplexityBot,,0,43,1,1,1,0,0,0,1,0,0
+www.medrxiv.org,open,Preprint servers,live,ok,runner,200,2188,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.medrxiv.org,open,Preprint servers,2023-06,ok,20230602013515,200,2188,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.medrxiv.org,open,Preprint servers,2024-06,ok,20240601212117,200,2188,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.medrxiv.org,open,Preprint servers,2025-06,ok,20250601033024,200,2188,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+chemrxiv.org,open,Preprint servers,live,ok,runner,200,823,1,GPTBot,1,1,1,0,,,0,3,1,0,0,0,0,0,0,0,0
+chemrxiv.org,open,Preprint servers,2023-06,ok,20230601111336,200,455,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+chemrxiv.org,open,Preprint servers,2024-06,ok,20240531185016,200,455,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+chemrxiv.org,open,Preprint servers,2025-06,ok,20250613044151,200,455,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+papers.ssrn.com,open,Preprint servers,live,ok,runner,200,316,2,GPTBot Google-Extended,1,1,1,0,ChatGPT-User,,0,4,1,0,0,0,1,0,0,0,0
+papers.ssrn.com,open,Preprint servers,2023-06,ok,20230602003532,200,89,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+papers.ssrn.com,open,Preprint servers,2024-06,ok,20240602022358,200,209,2,GPTBot Google-Extended,1,1,1,0,ChatGPT-User,,0,4,1,0,0,0,1,0,0,0,0
+papers.ssrn.com,open,Preprint servers,2025-06,ok,20250531070050,200,209,2,GPTBot Google-Extended,1,1,1,0,ChatGPT-User,,0,4,1,0,0,0,1,0,0,0,0
+osf.io,open,Preprint servers,live,ok,runner,200,254,2,GPTBot Meta-ExternalAgent,1,1,1,0,PerplexityBot,,0,2,1,0,0,0,0,0,0,1,0
+osf.io,open,Preprint servers,2023-06,ok,20230601131153,200,75,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+osf.io,open,Preprint servers,2024-06,ok,20240602101911,200,75,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+osf.io,open,Preprint servers,2025-06,ok,20250601030140,200,199,1,GPTBot,1,1,1,0,PerplexityBot,,0,2,1,0,0,0,0,0,0,0,0
+www.preprints.org,open,Preprint servers,live,ok,runner,200,250,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.preprints.org,open,Preprint servers,2023-06,ok,20230601011210,200,217,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.preprints.org,open,Preprint servers,2024-06,ok,20240602003806,200,279,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.preprints.org,open,Preprint servers,2025-06,ok,20250528181947,200,314,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.researchsquare.com,open,Preprint servers,live,ok,runner,200,3605,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot,,1,55,1,1,1,1,1,1,1,1,1
+www.researchsquare.com,open,Preprint servers,2023-06,ok,20230601221821,200,147,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.researchsquare.com,open,Preprint servers,2024-06,ok,20240601112742,200,147,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.researchsquare.com,open,Preprint servers,2025-06,ok,20250601003131,200,929,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot,,0,23,1,1,1,1,1,1,1,1,1
+www.techrxiv.org,open,Preprint servers,live,ok,runner,200,827,1,GPTBot,1,1,1,0,,,0,3,1,0,0,0,0,0,0,0,0
+www.techrxiv.org,open,Preprint servers,2023-06,ok,20230601062746,200,88,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.techrxiv.org,open,Preprint servers,2024-06,ok,20240601000222,200,612,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.techrxiv.org,open,Preprint servers,2025-06,ok,20250531053744,200,829,5,GPTBot CCBot anthropic-ai Google-Extended cohere-ai,1,1,1,0,ChatGPT-User,,0,7,1,1,0,1,1,0,0,0,1
+engrxiv.org,open,Preprint servers,live,ok,runner,200,48,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+engrxiv.org,open,Preprint servers,2023-06,ok,20230601150938,200,48,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+engrxiv.org,open,Preprint servers,2024-06,ok,20240601030405,200,48,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+engrxiv.org,open,Preprint servers,2025-06,ok,20250601081218,200,48,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+eartharxiv.org,open,Preprint servers,live,ok,runner,200,55,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+eartharxiv.org,open,Preprint servers,2023-06,ok,20230601071930,200,55,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+eartharxiv.org,open,Preprint servers,2024-06,ok,20240601004753,200,55,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+eartharxiv.org,open,Preprint servers,2025-06,ok,20250601042818,200,55,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.rcsb.org,open,Open data repositories and databases,live,ok,runner,200,381,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.rcsb.org,open,Open data repositories and databases,2023-06,ok,20230601050726,200,333,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.rcsb.org,open,Open data repositories and databases,2024-06,ok,20240602074328,200,333,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.rcsb.org,open,Open data repositories and databases,2025-06,ok,20250602052157,200,333,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.ebi.ac.uk,open,Open data repositories and databases,live,ok,runner,200,5280,0,,0,0,0,0,,,0,10,0,0,0,0,0,0,0,0,0
+www.ebi.ac.uk,open,Open data repositories and databases,2023-06,ok,20230602154003,200,5084,0,,0,0,0,0,,,0,9,0,0,0,0,0,0,0,0,0
+www.ebi.ac.uk,open,Open data repositories and databases,2024-06,ok,20240601000213,200,5166,0,,0,0,0,0,,,0,10,0,0,0,0,0,0,0,0,0
+www.ebi.ac.uk,open,Open data repositories and databases,2025-06,ok,20250601081811,200,5301,0,,0,0,0,0,,,0,10,0,0,0,0,0,0,0,0,0
+alphafold.ebi.ac.uk,open,Open data repositories and databases,live,ok,runner,200,66,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+alphafold.ebi.ac.uk,open,Open data repositories and databases,2023-06,wayback_unreadable,,,0,,,,,,,,,,,,,,,,,,,
+alphafold.ebi.ac.uk,open,Open data repositories and databases,2024-06,wayback_unreadable,,,0,,,,,,,,,,,,,,,,,,,
+alphafold.ebi.ac.uk,open,Open data repositories and databases,2025-06,ok,20250601141304,200,65,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.uniprot.org,open,Open data repositories and databases,live,ok,runner,200,228,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.uniprot.org,open,Open data repositories and databases,2023-06,ok,20230601020705,200,228,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.uniprot.org,open,Open data repositories and databases,2024-06,ok,20240601015230,200,228,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.uniprot.org,open,Open data repositories and databases,2025-06,ok,20250601010223,200,228,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.ncbi.nlm.nih.gov,open,Open data repositories and databases,live,ok,runner,200,10819,0,,0,0,0,0,,,0,11,0,0,0,0,0,0,0,0,0
+www.ncbi.nlm.nih.gov,open,Open data repositories and databases,2023-06,ok,20230601234013,200,9781,0,,0,0,0,0,,,0,11,0,0,0,0,0,0,0,0,0
+www.ncbi.nlm.nih.gov,open,Open data repositories and databases,2024-06,ok,20240602000403,200,9979,0,,0,0,0,0,,,0,11,0,0,0,0,0,0,0,0,0
+www.ncbi.nlm.nih.gov,open,Open data repositories and databases,2025-06,ok,20250601001149,200,9994,0,,0,0,0,0,,,0,11,0,0,0,0,0,0,0,0,0
+pubchem.ncbi.nlm.nih.gov,open,Open data repositories and databases,live,ok,runner,200,7254,5,GPTBot CCBot ClaudeBot Google-Extended Applebot-Extended,1,1,1,0,,,0,5,1,1,1,0,1,1,0,0,0
+pubchem.ncbi.nlm.nih.gov,open,Open data repositories and databases,2023-06,ok,20230601213224,200,10472,0,,0,0,0,0,,,0,12,0,0,0,0,0,0,0,0,0
+pubchem.ncbi.nlm.nih.gov,open,Open data repositories and databases,2024-06,ok,20240601211311,200,10636,0,,0,0,0,0,,,0,12,0,0,0,0,0,0,0,0,0
+pubchem.ncbi.nlm.nih.gov,open,Open data repositories and databases,2025-06,ok,20250601002751,200,10636,0,,0,0,0,0,,,0,12,0,0,0,0,0,0,0,0,0
+pmc.ncbi.nlm.nih.gov,open,Open data repositories and databases,live,ok,runner,200,219,0,,0,1,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+pmc.ncbi.nlm.nih.gov,open,Open data repositories and databases,2023-06,no_snapshot,,,0,,,,,,,,,,,,,,,,,,,
+pmc.ncbi.nlm.nih.gov,open,Open data repositories and databases,2024-06,ok,20240603192622,200,26,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,Googlebot Bingbot,0,1,1,1,1,1,1,1,1,1,1
+pmc.ncbi.nlm.nih.gov,open,Open data repositories and databases,2025-06,ok,20250529212826,200,191,0,,0,1,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+europepmc.org,open,Open data repositories and databases,live,ok,runner,200,2676,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,0,,,1,32,1,1,1,1,1,1,1,1,1
+europepmc.org,open,Open data repositories and databases,2023-06,ok,20230601220100,200,2539,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,6,1,1,1,1,1,1,1,1,1
+europepmc.org,open,Open data repositories and databases,2024-06,ok,20240602012839,200,2539,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,6,1,1,1,1,1,1,1,1,1
+europepmc.org,open,Open data repositories and databases,2025-06,ok,20250602221310,200,3284,8,CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,1,1,Claude-User Claude-SearchBot,,0,11,0,1,1,1,1,1,1,1,1
+next-gen.materialsproject.org,open,Open data repositories and databases,live,unreachable,,,0,,,,,,,,,,,,,,,,,,,
+next-gen.materialsproject.org,open,Open data repositories and databases,2023-06,ok,20230624215035,200,92,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+next-gen.materialsproject.org,open,Open data repositories and databases,2024-06,ok,20240602033942,200,92,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+next-gen.materialsproject.org,open,Open data repositories and databases,2025-06,ok,20250601223812,200,92,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+materialsproject.org,open,Open data repositories and databases,live,unreachable,,,0,,,,,,,,,,,,,,,,,,,
+materialsproject.org,open,Open data repositories and databases,2023-06,ok,20230601015702,200,92,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+materialsproject.org,open,Open data repositories and databases,2024-06,no_snapshot,,,0,,,,,,,,,,,,,,,,,,,
+materialsproject.org,open,Open data repositories and databases,2025-06,no_snapshot,,,0,,,,,,,,,,,,,,,,,,,
+nomad-lab.eu,open,Open data repositories and databases,live,ok,runner,200,67,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+nomad-lab.eu,open,Open data repositories and databases,2023-06,no_snapshot,,,0,,,,,,,,,,,,,,,,,,,
+nomad-lab.eu,open,Open data repositories and databases,2024-06,ok,20240404085525,200,24,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+nomad-lab.eu,open,Open data repositories and databases,2025-06,ok,20250614200832,200,24,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+aflowlib.org,open,Open data repositories and databases,live,ok,runner,200,23,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+aflowlib.org,open,Open data repositories and databases,2023-06,none,20230601054245,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+aflowlib.org,open,Open data repositories and databases,2024-06,none,20240601160946,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+aflowlib.org,open,Open data repositories and databases,2025-06,none,20250613100024,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+oqmd.org,open,Open data repositories and databases,live,ok,pi,200,236,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,2,1,1,1,1,1,1,1,1,1
+oqmd.org,open,Open data repositories and databases,2023-06,ok,20230607072222,200,236,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,2,1,1,1,1,1,1,1,1,1
+oqmd.org,open,Open data repositories and databases,2024-06,ok,20240606015727,200,236,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,2,1,1,1,1,1,1,1,1,1
+oqmd.org,open,Open data repositories and databases,2025-06,ok,20250606213948,200,236,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,,0,2,1,1,1,1,1,1,1,1,1
+www.crystallography.net,open,Open data repositories and databases,live,unreachable,,,0,,,,,,,,,,,,,,,,,,,
+www.crystallography.net,open,Open data repositories and databases,2023-06,ok,20230607184032,200,708,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.crystallography.net,open,Open data repositories and databases,2024-06,ok,20240601095804,200,1204,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.crystallography.net,open,Open data repositories and databases,2025-06,ok,20250601100604,200,1267,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+zenodo.org,open,Open data repositories and databases,live,ok,runner,200,272,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+zenodo.org,open,Open data repositories and databases,2023-06,ok,20230601221329,200,81,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+zenodo.org,open,Open data repositories and databases,2024-06,ok,20240602144529,200,233,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+zenodo.org,open,Open data repositories and databases,2025-06,ok,20250601000414,200,233,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+figshare.com,open,Open data repositories and databases,live,ok,runner,200,84,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+figshare.com,open,Open data repositories and databases,2023-06,ok,20230602101940,200,84,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+figshare.com,open,Open data repositories and databases,2024-06,ok,20240602144320,200,84,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+figshare.com,open,Open data repositories and databases,2025-06,ok,20250601000819,200,84,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+datadryad.org,open,Open data repositories and databases,live,ok,runner,200,268,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+datadryad.org,open,Open data repositories and databases,2023-06,ok,20230601034603,200,90,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+datadryad.org,open,Open data repositories and databases,2024-06,ok,20240523163634,200,117,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+datadryad.org,open,Open data repositories and databases,2025-06,ok,20250601011702,200,268,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+dataverse.harvard.edu,open,Open data repositories and databases,live,unreachable,,,0,,,,,,,,,,,,,,,,,,,
+dataverse.harvard.edu,open,Open data repositories and databases,2023-06,ok,20230602155211,200,577,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,Bingbot,0,2,1,1,1,1,1,1,1,1,1
+dataverse.harvard.edu,open,Open data repositories and databases,2024-06,ok,20240601033544,200,555,9,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Applebot-Extended Bytespider Meta-ExternalAgent cohere-ai,1,1,0,0,ChatGPT-User OAI-SearchBot PerplexityBot Claude-User Claude-SearchBot,Bingbot,0,2,1,1,1,1,1,1,1,1,1
+dataverse.harvard.edu,open,Open data repositories and databases,2025-06,no_snapshot,,,0,,,,,,,,,,,,,,,,,,,
+data.mendeley.com,open,Open data repositories and databases,live,ok,runner,200,363,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+data.mendeley.com,open,Open data repositories and databases,2023-06,ok,20230602063433,200,360,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+data.mendeley.com,open,Open data repositories and databases,2024-06,ok,20240601000505,200,363,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+data.mendeley.com,open,Open data repositories and databases,2025-06,ok,20250601034758,200,363,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.ensembl.org,open,Open data repositories and databases,live,ok,runner,200,93,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.ensembl.org,open,Open data repositories and databases,2023-06,ok,20230602013945,200,3532,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+www.ensembl.org,open,Open data repositories and databases,2024-06,ok,20240601134406,200,3532,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+www.ensembl.org,open,Open data repositories and databases,2025-06,ok,20250529220940,200,3532,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+genome.ucsc.edu,open,Open data repositories and databases,live,ok,runner,200,1167,4,GPTBot CCBot Bytespider cohere-ai,1,1,1,0,PerplexityBot,,0,3,1,1,0,0,0,0,1,0,1
+genome.ucsc.edu,open,Open data repositories and databases,2023-06,ok,20230602013943,200,171,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+genome.ucsc.edu,open,Open data repositories and databases,2024-06,ok,20240602040624,200,999,7,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Bytespider cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot,,0,2,1,1,1,1,1,0,1,0,1
+genome.ucsc.edu,open,Open data repositories and databases,2025-06,ok,20250601030449,200,1021,7,GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Bytespider cohere-ai,1,1,1,0,ChatGPT-User PerplexityBot,,0,2,1,1,1,1,1,0,1,0,1
+string-db.org,open,Open data repositories and databases,live,ok,runner,200,2129,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+string-db.org,open,Open data repositories and databases,2023-06,ok,20230601223753,200,1954,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+string-db.org,open,Open data repositories and databases,2024-06,ok,20240601034903,200,1818,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+string-db.org,open,Open data repositories and databases,2025-06,ok,20250601065027,200,1818,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+cellxgene.cziscience.com,open,Open data repositories and databases,live,ok,runner,200,320,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+cellxgene.cziscience.com,open,Open data repositories and databases,2023-06,ok,20230603091227,200,256,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+cellxgene.cziscience.com,open,Open data repositories and databases,2024-06,ok,20240602094247,200,320,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+cellxgene.cziscience.com,open,Open data repositories and databases,2025-06,ok,20250601201100,200,320,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+physionet.org,open,Open data repositories and databases,live,ok,runner,200,22,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+physionet.org,open,Open data repositories and databases,2023-06,ok,20230601080855,200,22,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+physionet.org,open,Open data repositories and databases,2024-06,ok,20240601065327,200,22,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+physionet.org,open,Open data repositories and databases,2025-06,ok,20250601135454,200,22,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.gbif.org,open,Open data repositories and databases,live,unreachable,,,0,,,,,,,,,,,,,,,,,,,
+www.gbif.org,open,Open data repositories and databases,2023-06,ok,20230602064630,200,1065,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.gbif.org,open,Open data repositories and databases,2024-06,ok,20240602092744,200,1065,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.gbif.org,open,Open data repositories and databases,2025-06,ok,20250601000412,200,1065,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+openalex.org,open,Open data repositories and databases,live,ok,runner,200,1818,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+openalex.org,open,Open data repositories and databases,2023-06,wayback_unreadable,,,0,,,,,,,,,,,,,,,,,,,
+openalex.org,open,Open data repositories and databases,2024-06,wayback_unreadable,,,0,,,,,,,,,,,,,,,,,,,
+openalex.org,open,Open data repositories and databases,2025-06,wayback_unreadable,,,0,,,,,,,,,,,,,,,,,,,
+www.semanticscholar.org,open,Open data repositories and databases,live,ok,runner,200,574,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.semanticscholar.org,open,Open data repositories and databases,2023-06,ok,20230531221021,200,574,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.semanticscholar.org,open,Open data repositories and databases,2024-06,ok,20240601000324,200,574,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.semanticscholar.org,open,Open data repositories and databases,2025-06,ok,20250601112849,200,574,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.crossref.org,open,Open data repositories and databases,live,ok,runner,200,124,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.crossref.org,open,Open data repositories and databases,2023-06,ok,20230602010752,200,77,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.crossref.org,open,Open data repositories and databases,2024-06,ok,20240601234158,200,77,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.crossref.org,open,Open data repositories and databases,2025-06,ok,20250601105926,200,77,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+orcid.org,open,Open data repositories and databases,live,ok,runner,200,550,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+orcid.org,open,Open data repositories and databases,2023-06,ok,20230602040539,200,23,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+orcid.org,open,Open data repositories and databases,2024-06,ok,20240601233432,200,574,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+orcid.org,open,Open data repositories and databases,2025-06,ok,20250601125459,200,574,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+catalog.data.gov,open,Open data repositories and databases,live,ok,runner,200,157,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+catalog.data.gov,open,Open data repositories and databases,2023-06,ok,20230601020111,200,220,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+catalog.data.gov,open,Open data repositories and databases,2024-06,ok,20240603074921,200,220,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+catalog.data.gov,open,Open data repositories and databases,2025-06,ok,20250522232935,200,220,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.earthdata.nasa.gov,open,Open data repositories and databases,live,ok,pi,200,3475,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.earthdata.nasa.gov,open,Open data repositories and databases,2023-06,ok,20230601132918,200,2263,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.earthdata.nasa.gov,open,Open data repositories and databases,2024-06,ok,20240602015056,200,2584,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.earthdata.nasa.gov,open,Open data repositories and databases,2025-06,ok,20250601081810,200,2761,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+cds.climate.copernicus.eu,open,Open data repositories and databases,live,ok,runner,200,174,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+cds.climate.copernicus.eu,open,Open data repositories and databases,2023-06,ok,20230628094124,200,1616,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+cds.climate.copernicus.eu,open,Open data repositories and databases,2024-06,ok,20240604044358,200,1616,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+cds.climate.copernicus.eu,open,Open data repositories and databases,2025-06,ok,20250601144653,200,174,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.ncei.noaa.gov,open,Open data repositories and databases,live,ok,runner,200,254,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.ncei.noaa.gov,open,Open data repositories and databases,2023-06,ok,20230601025333,200,254,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.ncei.noaa.gov,open,Open data repositories and databases,2024-06,ok,20240601013250,200,254,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.ncei.noaa.gov,open,Open data repositories and databases,2025-06,ok,20250601063508,200,254,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+en.wikipedia.org,open,Open knowledge commons,live,ok,runner,200,28275,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+en.wikipedia.org,open,Open knowledge commons,2023-06,ok,20230601235846,200,27524,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+en.wikipedia.org,open,Open knowledge commons,2024-06,ok,20240601235435,200,27524,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+en.wikipedia.org,open,Open knowledge commons,2025-06,ok,20250601180458,200,27889,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+www.wikidata.org,open,Open knowledge commons,live,ok,runner,200,15896,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+www.wikidata.org,open,Open knowledge commons,2023-06,ok,20230601234008,200,15510,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+www.wikidata.org,open,Open knowledge commons,2024-06,ok,20240601232348,200,15510,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+www.wikidata.org,open,Open knowledge commons,2025-06,ok,20250601181706,200,15510,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+commons.wikimedia.org,open,Open knowledge commons,live,ok,runner,200,17713,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+commons.wikimedia.org,open,Open knowledge commons,2023-06,ok,20230601234756,200,17322,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+commons.wikimedia.org,open,Open knowledge commons,2024-06,ok,20240601235436,200,17322,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+commons.wikimedia.org,open,Open knowledge commons,2025-06,ok,20250602162852,200,17322,0,,0,0,0,0,,,0,33,0,0,0,0,0,0,0,0,0
+archive.org,open,Open knowledge commons,live,ok,runner,200,238,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+archive.org,open,Open knowledge commons,2023-06,ok,20230601234600,200,362,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+archive.org,open,Open knowledge commons,2024-06,ok,20240601230548,200,362,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+archive.org,open,Open knowledge commons,2025-06,ok,20250602141825,200,362,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.openstreetmap.org,open,Open knowledge commons,live,ok,runner,200,891,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.openstreetmap.org,open,Open knowledge commons,2023-06,ok,20230601231329,200,347,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.openstreetmap.org,open,Open knowledge commons,2024-06,ok,20240601231653,200,347,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.openstreetmap.org,open,Open knowledge commons,2025-06,ok,20250602195342,200,853,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+commoncrawl.org,open,Open knowledge commons,live,ok,runner,200,4508,0,,0,0,0,0,,,0,3,0,0,0,0,0,0,0,0,0
+commoncrawl.org,open,Open knowledge commons,2023-06,ok,20230602140550,200,116,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+commoncrawl.org,open,Open knowledge commons,2024-06,ok,20240602005830,200,131,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+commoncrawl.org,open,Open knowledge commons,2025-06,ok,20250601071313,200,126,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.gutenberg.org,open,Open knowledge commons,live,unreachable,,,0,,,,,,,,,,,,,,,,,,,
+www.gutenberg.org,open,Open knowledge commons,2023-06,ok,20230601014726,200,1876,1,CCBot,1,1,1,0,,,0,28,0,1,0,0,0,0,0,0,0
+www.gutenberg.org,open,Open knowledge commons,2024-06,ok,20240601051102,200,40,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.gutenberg.org,open,Open knowledge commons,2025-06,ok,20250602131416,200,40,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+openlibrary.org,open,Open knowledge commons,live,ok,runner,200,870,0,,0,0,1,0,,,0,3,0,0,0,0,0,0,0,0,0
+openlibrary.org,open,Open knowledge commons,2023-06,ok,20230601214050,200,199,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+openlibrary.org,open,Open knowledge commons,2024-06,ok,20240601234328,200,239,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+openlibrary.org,open,Open knowledge commons,2025-06,ok,20250601000107,200,852,0,,0,0,1,0,,,0,3,0,0,0,0,0,0,0,0,0
+ourworldindata.org,open,Open knowledge commons,live,ok,runner,200,47,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+ourworldindata.org,open,Open knowledge commons,2023-06,ok,20230602010424,200,47,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+ourworldindata.org,open,Open knowledge commons,2024-06,ok,20240601015026,200,47,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+ourworldindata.org,open,Open knowledge commons,2025-06,ok,20250601014527,200,47,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+github.com,hubs,Commercial hubs hosting openly licensed content,live,ok,runner,200,30190,1,Bytespider,1,1,1,1,,,0,5,0,0,0,0,0,0,1,0,0
+github.com,hubs,Commercial hubs hosting openly licensed content,2023-06,ok,20230601235941,200,1508,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+github.com,hubs,Commercial hubs hosting openly licensed content,2024-06,ok,20240601234850,200,1521,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+github.com,hubs,Commercial hubs hosting openly licensed content,2025-06,ok,20250601182151,200,1521,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+huggingface.co,hubs,Commercial hubs hosting openly licensed content,live,ok,runner,200,68,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+huggingface.co,hubs,Commercial hubs hosting openly licensed content,2023-06,ok,20230601065451,200,23,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+huggingface.co,hubs,Commercial hubs hosting openly licensed content,2024-06,ok,20240601000708,200,23,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+huggingface.co,hubs,Commercial hubs hosting openly licensed content,2025-06,ok,20250601053517,200,23,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.kaggle.com,hubs,Commercial hubs hosting openly licensed content,live,none,runner,404,5416,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+www.kaggle.com,hubs,Commercial hubs hosting openly licensed content,2023-06,none,20230601045010,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+www.kaggle.com,hubs,Commercial hubs hosting openly licensed content,2024-06,none,20240601054740,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+www.kaggle.com,hubs,Commercial hubs hosting openly licensed content,2025-06,none,20250601035050,404,0,0,,0,0,0,0,,,0,0,0,0,0,0,0,0,0,0,0
+gitlab.com,hubs,Commercial hubs hosting openly licensed content,live,ok,runner,200,3230,0,,0,0,0,0,,,0,4,0,0,0,0,0,0,0,0,0
+gitlab.com,hubs,Commercial hubs hosting openly licensed content,2023-06,ok,20230602002651,200,2339,0,,0,0,0,0,,,0,4,0,0,0,0,0,0,0,0,0
+gitlab.com,hubs,Commercial hubs hosting openly licensed content,2024-06,ok,20240602053017,200,2374,0,,0,0,0,0,,,0,4,0,0,0,0,0,0,0,0,0
+gitlab.com,hubs,Commercial hubs hosting openly licensed content,2025-06,ok,20250605180039,200,3209,0,,0,0,0,0,,,0,4,0,0,0,0,0,0,0,0,0
+stackoverflow.com,hubs,Commercial hubs hosting openly licensed content,live,unreachable,,,0,,,,,,,,,,,,,,,,,,,
+stackoverflow.com,hubs,Commercial hubs hosting openly licensed content,2023-06,ok,20230601230023,200,2150,1,Bytespider,1,1,1,0,,,0,6,0,0,0,0,0,0,1,0,0
+stackoverflow.com,hubs,Commercial hubs hosting openly licensed content,2024-06,ok,20240602000515,200,2036,1,Bytespider,1,1,1,0,PerplexityBot,,0,8,0,0,0,0,0,0,1,0,0
+stackoverflow.com,hubs,Commercial hubs hosting openly licensed content,2025-06,ok,20250607055814,200,1959,0,,0,0,0,0,,,0,2,0,0,0,0,0,0,0,0,0
+www.protocols.io,hubs,Commercial hubs hosting openly licensed content,live,ok,runner,200,1071,0,,0,0,0,0,,,0,1,0,0,0,0,0,0,0,0,0
+www.protocols.io,hubs,Commercial hubs hosting openly licensed content,2023-06,ok,20230601021830,200,5773,0,,0,0,0,0,,,0,6,0,0,0,0,0,0,0,0,0
+www.protocols.io,hubs,Commercial hubs hosting openly licensed content,2024-06,ok,20240601013240,200,5773,0,,0,0,0,0,,,0,6,0,0,0,0,0,0,0,0,0
+www.protocols.io,hubs,Commercial hubs hosting openly licensed content,2025-06,ok,20250601030605,200,5773,0,,0,0,0,0,,,0,6,0,0,0,0,0,0,0,0,0

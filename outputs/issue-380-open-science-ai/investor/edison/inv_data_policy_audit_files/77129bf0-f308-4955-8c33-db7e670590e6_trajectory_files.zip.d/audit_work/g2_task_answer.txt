@@ -1,0 +1,33 @@
+## Files Ready for Analysis
+
+| File | Description | Format | Size |
+|---|---|---|---:|
+| `/workspace/audit_work/g2.json` | Analysis-ready evidence records for all six companies | JSON | 23.3 KB |
+| `/workspace/audit_work/g2_notes.md` | Supporting research notes, exclusions and alternative classifications | Markdown | 29.5 KB |
+| `/workspace/audit_work/g2_sources.bib` | Full scholarly and website bibliography | BibTeX | 25.6 KB |
+| `/workspace/audit_work/g2_sources.json` | Supporting primary-source snapshots, repository metadata and retrieval limitations | JSON | 1.83 MB |
+| `/workspace/audit_work/g2_searches.json` | Supporting search queries and discovered source links | JSON | 49.2 KB |
+| `/workspace/audit_work/g2_retrieve.py` | Source-refresh and quotation-validation code | Python | 1.8 KB |
+| `/workspace/citations/default_project/04693999-bb29-4127-8a43-c087517310b6.bib` | e14c-managed bibliography | BibTeX | 25.6 KB |
+
+### Recorded classifications
+
+- **MegaRobo:** unclear; open weights unknown.
+- **LabGenius:** closed; open weights unknown.
+- **Pinnacle Medicines:** unclear; open weights unknown.
+- **Orbital Materials (Orbital Industries):** partial; open weights yes. MofasaDB provides more than 200,000 generated structures under CC BY 4.0.
+- **Xellar Biosystems:** closed; open weights unknown.
+- **MindRank AI:** closed under the strict original-company-data interpretation, with substantial uncertainty and partial recorded as a plausible alternative.
+
+### Provenance and reproduction
+
+All evidence was inspected on **2026-12-02**. No financial figure was used for classification. All six exact company names were preserved, and every `data_basis` sentence was checked against its primary-source snapshot and contains at most 40 words.
+
+- **`/workspace/audit_work/g2.json`:** Derived from company websites, company-authored papers, GitHub, Hugging Face, Zenodo and Figshare. Exact URLs, dataset licences, attribution, weight evidence and uncertainties are embedded in each record. Transformation: evidence extraction and application of the supplied classification rules.
+- **`/workspace/audit_work/g2_notes.md`:** Human-readable synthesis of the same primary evidence, including rejected candidates and plausible alternate classes. Exact source URLs accompany the evidence.
+- **`/workspace/audit_work/g2_sources.json`:** Parsed-page retrievals using `e14c.web.fetch_parsed_page`, plus `GET https://api.figshare.com/v2/articles/25559469` using `httpx.AsyncClient`. URLs and retrieval methods are stored per entry. Transformation: packaging retrieved text and metadata; no bulk datasets or checkpoints were downloaded.
+- **`/workspace/audit_work/g2_searches.json`:** Queries and result titles/URLs from `e14c.web.web_search`; discovery evidence only, not a substitute for primary-source verification.
+- **`/workspace/audit_work/g2_sources.bib`** and **`/workspace/citations/default_project/04693999-bb29-4127-8a43-c087517310b6.bib`:** Full citations saved using `e14c.web.cite_doi` and `e14c.web.save_citation`. Sources and DOI versions are retained in the entries.
+- **`/workspace/audit_work/g2_retrieve.py`:** Saved reproduction code. Import it in a notebook and run `validate_archived_quotes()` or `await refresh_sources()`. Refreshing does not automatically revise classifications or overwrite the audited records.
+
+**Important limitations:** `/workspace/part4_preregistration.md` was absent, so the audit used the explicit H16 rules in your message. MindRank’s PharmaBench and PharmKG are substantial licensed public-source derivatives, documented rather than ignored; ChemSAM’s synthetic-data candidate remains unresolved because its linked Google Drive page returned HTTP 404 and the external archive’s licence scope could not be independently verified. These sensitivities are detailed in both requested artifacts. No root deliverables manifest was written.
