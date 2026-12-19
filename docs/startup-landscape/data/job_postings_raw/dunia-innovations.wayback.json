@@ -1,0 +1,917 @@
+{
+ "captures": {
+  "dunia.jobs.personio.com": [
+   {
+    "urlkey": "com,personio,jobs,dunia)/",
+    "first": "20250708180405",
+    "last": "20260618213449",
+    "n": 4,
+    "original": "https://dunia.jobs.personio.com/"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2205674?language=en",
+    "first": "20250916072056",
+    "last": "20260310155505",
+    "n": 2,
+    "original": "https://dunia.jobs.personio.com/job/2205674?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2267425?language=en",
+    "first": "20250916072721",
+    "last": "20260310160113",
+    "n": 3,
+    "original": "https://dunia.jobs.personio.com/job/2267425?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/?language=de",
+    "first": "20250916075752",
+    "last": "20260310163007",
+    "n": 2,
+    "original": "https://dunia.jobs.personio.com/?language=de"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job?language=de",
+    "first": "20251011061245",
+    "last": "20251011061245",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/?language=de"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/?language=en",
+    "first": "20251011070536",
+    "last": "20251011070536",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job?language=en",
+    "first": "20251107094417",
+    "last": "20251107094417",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2420056?language=en",
+    "first": "20251204232634",
+    "last": "20251204232634",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2420056?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521947?language=en",
+    "first": "20260310150118",
+    "last": "20260310150118",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521947?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521638?language=en",
+    "first": "20260310153052",
+    "last": "20260310153052",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521638?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521891?language=en",
+    "first": "20260310153124",
+    "last": "20260310153124",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521891?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521701?language=en",
+    "first": "20260310155616",
+    "last": "20260310155616",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521701?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521931?language=en",
+    "first": "20260310161640",
+    "last": "20260310161640",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521931?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2516220?language=en",
+    "first": "20260310163222",
+    "last": "20260617195907",
+    "n": 2,
+    "original": "https://dunia.jobs.personio.com/job/2516220?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519192?gh_src=kindred+capital+job+board&language=en&utm_medium=getro.com&utm_source=kindred+capital+job+board",
+    "first": "20260410185734",
+    "last": "20260410185734",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519192?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521638?gh_src=kindred+capital+job+board&language=en&utm_medium=getro.com&utm_source=kindred+capital+job+board",
+    "first": "20260410190107",
+    "last": "20260410190107",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521638?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521891?gh_src=kindred+capital+job+board&language=en&utm_medium=getro.com&utm_source=kindred+capital+job+board",
+    "first": "20260410190428",
+    "last": "20260410190428",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521891?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519204?gh_src=kindred+capital+job+board&language=en&utm_medium=getro.com&utm_source=kindred+capital+job+board",
+    "first": "20260410190613",
+    "last": "20260410190613",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519204?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2516249",
+    "first": "20260410190807",
+    "last": "20260410190807",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2516249"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519206?language=en",
+    "first": "20260410190928",
+    "last": "20260410190928",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519206?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2515890",
+    "first": "20260410191200",
+    "last": "20260410191200",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2515890"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519182?language=en",
+    "first": "20260410192243",
+    "last": "20260410192243",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519182?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521701?gh_src=kindred+capital+job+board&language=en&utm_medium=getro.com&utm_source=kindred+capital+job+board",
+    "first": "20260410192315",
+    "last": "20260410192315",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521701?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521947",
+    "first": "20260410192715",
+    "last": "20260410192715",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521947"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521947?gh_src=deep+science+ventures+job+board&language=en&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260410193558",
+    "last": "20260410193558",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521947?language=en&utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519204?language=en",
+    "first": "20260410193838",
+    "last": "20260410193838",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519204?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519206",
+    "first": "20260410193954",
+    "last": "20260713122255",
+    "n": 2,
+    "original": "https://dunia.jobs.personio.com/job/2519206"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519188?gh_src=kindred+capital+job+board&language=en&utm_medium=getro.com&utm_source=kindred+capital+job+board",
+    "first": "20260410194255",
+    "last": "20260410194255",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519188?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521931?gh_src=kindred+capital+job+board&language=en&utm_medium=getro.com&utm_source=kindred+capital+job+board",
+    "first": "20260410194748",
+    "last": "20260410194748",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521931?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519182",
+    "first": "20260410195028",
+    "last": "20260713123337",
+    "n": 2,
+    "original": "https://dunia.jobs.personio.com/job/2519182"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519192",
+    "first": "20260410195300",
+    "last": "20260410195300",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519192"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521638",
+    "first": "20260410195410",
+    "last": "20260713123740",
+    "n": 2,
+    "original": "https://dunia.jobs.personio.com/job/2521638"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521891",
+    "first": "20260410195447",
+    "last": "20260812134035",
+    "n": 2,
+    "original": "https://dunia.jobs.personio.com/job/2521891"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519204",
+    "first": "20260410200237",
+    "last": "20260410200237",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519204"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521701",
+    "first": "20260410201627",
+    "last": "20260410201627",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521701"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2267425",
+    "first": "20260410202020",
+    "last": "20260410202020",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2267425"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521947?gh_src=kindred+capital+job+board&language=en&utm_medium=getro.com&utm_source=kindred+capital+job+board",
+    "first": "20260410203059",
+    "last": "20260410203059",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521947?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519188",
+    "first": "20260410203111",
+    "last": "20260410203111",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519188"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521931",
+    "first": "20260410203537",
+    "last": "20260713131530",
+    "n": 2,
+    "original": "https://dunia.jobs.personio.com/job/2521931"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2516252",
+    "first": "20260410203801",
+    "last": "20260713131748",
+    "n": 2,
+    "original": "https://dunia.jobs.personio.com/job/2516252"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519206?gh_src=kindred+capital+job+board&language=en&utm_medium=getro.com&utm_source=kindred+capital+job+board",
+    "first": "20260410203922",
+    "last": "20260410203922",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519206?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/privacy-policy",
+    "first": "20260410205054",
+    "last": "20260713132458",
+    "n": 2,
+    "original": "https://dunia.jobs.personio.com/privacy-policy"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519182?gh_src=kindred+capital+job+board&language=en&utm_medium=getro.com&utm_source=kindred+capital+job+board",
+    "first": "20260410211131",
+    "last": "20260410211131",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519182?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2516220",
+    "first": "20260410212341",
+    "last": "20260410212341",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2516220"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2516249?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514123641",
+    "last": "20260514123641",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2516249?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2515890?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514124504",
+    "last": "20260514124504",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2515890?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521947?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514130100",
+    "last": "20260514130100",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521947?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519206?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514131321",
+    "last": "20260514131321",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519206?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519182?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514132629",
+    "last": "20260514132629",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519182?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519192?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514132821",
+    "last": "20260514132821",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519192?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521638?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514132900",
+    "last": "20260514132900",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521638?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521891?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514132939",
+    "last": "20260514132939",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521891?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519204?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514133641",
+    "last": "20260514133641",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519204?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521701?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514135020",
+    "last": "20260514135020",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521701?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2267425?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514135354",
+    "last": "20260514135354",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2267425?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2267425?gh_src=deep+science+ventures+job+board&language=en&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514140115",
+    "last": "20260514140115",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2267425?language=en&utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519188?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514140527",
+    "last": "20260514140527",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519188?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2521931?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514140950",
+    "last": "20260514140950",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2521931?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2516252?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514141226",
+    "last": "20260514141226",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2516252?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2516249?language=en",
+    "first": "20260514141625",
+    "last": "20260514141625",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2516249?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2515890?language=en",
+    "first": "20260514142016",
+    "last": "20260514142016",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2515890?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2516220?gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260514142430",
+    "last": "20260514142430",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2516220?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2516220?apply&gh_src=deep+science+ventures+job+board&utm_medium=getro.com&utm_source=deep+science+ventures+job+board",
+    "first": "20260617184256",
+    "last": "20260617184256",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2516220?utm_source=Deep+Science+Ventures+job+board&utm_medium=getro.com&gh_src=Deep+Science+Ventures+job+board&apply"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2519188?language=en",
+    "first": "20260617194148",
+    "last": "20260617194148",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2519188?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/?language=",
+    "first": "20260617194234",
+    "last": "20260617194234",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/?language="
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2516252?language=en",
+    "first": "20260617194755",
+    "last": "20260617194755",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2516252?language=en"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2516220?language=null",
+    "first": "20260617195510",
+    "last": "20260617195510",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2516220?language=null"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2630177",
+    "first": "20260617195805",
+    "last": "20260617195805",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2630177"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/_next/static/chunks/304-276dede7eb93516f.js",
+    "first": "20260618213450",
+    "last": "20260618213450",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/_next/static/chunks/304-276dede7eb93516f.js"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/_next/static/chunks/386-83d3f79342eae16f.js",
+    "first": "20260618213450",
+    "last": "20260618213450",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/_next/static/chunks/386-83d3f79342eae16f.js"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/_next/static/chunks/app/company/[subdomain]/page-54657256eeb51c5b.js",
+    "first": "20260618213450",
+    "last": "20260618213450",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/_next/static/chunks/app/company/%5Bsubdomain%5D/page-54657256eeb51c5b.js"
+   },
+   {
+    "urlkey": "com,personio,jobs,dunia)/job/2688916",
+    "first": "20260713130437",
+    "last": "20260713130437",
+    "n": 1,
+    "original": "https://dunia.jobs.personio.com/job/2688916"
+   }
+  ]
+ },
+ "board_captures": {
+  "dunia.jobs.personio.com": [
+   [
+    "20250708180405",
+    "https://dunia.jobs.personio.com/"
+   ],
+   [
+    "20251011072352",
+    "https://dunia.jobs.personio.com/"
+   ],
+   [
+    "20260618213449",
+    "https://dunia.jobs.personio.com/"
+   ]
+  ]
+ },
+ "postings": [
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20250708180405/https://dunia.jobs.personio.com/",
+   "url": "https://dunia.jobs.personio.com/",
+   "first_seen": "20250708180405",
+   "last_seen": "20250708180405",
+   "n_captures": 1,
+   "title": null,
+   "text": ""
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20250916072056/https://dunia.jobs.personio.com/job/2205674?language=en",
+   "url": "https://dunia.jobs.personio.com/job/2205674?language=en",
+   "first_seen": "20250916072056",
+   "last_seen": "20260310155505",
+   "n_captures": 2,
+   "title": null,
+   "text": "",
+   "posting_id": "2205674"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20251011061245/https://dunia.jobs.personio.com/job/?language=de",
+   "url": "https://dunia.jobs.personio.com/job/?language=de",
+   "first_seen": "20251011061245",
+   "last_seen": "20251107094417",
+   "n_captures": 2,
+   "title": null,
+   "text": "",
+   "posting_id": "dunia.jobs.personio.com/job"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20251011072352/https://dunia.jobs.personio.com/",
+   "url": "https://dunia.jobs.personio.com/",
+   "first_seen": "20251011072352",
+   "last_seen": "20251011072352",
+   "n_captures": 1,
+   "title": null,
+   "text": ""
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20251204232634/https://dunia.jobs.personio.com/job/2420056?language=en",
+   "url": "https://dunia.jobs.personio.com/job/2420056?language=en",
+   "first_seen": "20251204232634",
+   "last_seen": "20251204232634",
+   "n_captures": 1,
+   "title": null,
+   "text": "",
+   "posting_id": "2420056"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260410191200/https://dunia.jobs.personio.com/job/2515890",
+   "url": "https://dunia.jobs.personio.com/job/2515890",
+   "first_seen": "20260410191200",
+   "last_seen": "20260514142016",
+   "n_captures": 3,
+   "title": "Head of People",
+   "text": "Your mission\nBuild a company where exceptional people do the best work of their careers, even as we scale.\nAt Dunia, we are transforming materials innovation to build a utopian future of abundance. That only works if we build an exceptional people organization around it.\nAs our Head of People, you will work directly with the leadership team to design and scale the human engine behind Dunia. You will shape how we hire, grow, evaluate, and retain top talent in a highly technical, fast-scaling deep tech environment.\nYour mandate is simple but high-stakes: ensure that Dunia consistently attracts the best people in their field, helps them do the best work of their careers, and scales without losing speed, rigor, or culture\nYour tasks will include:\nBuild a world-class hiring engine\n- Design and run scalable technical and non-technical hiring processes\n- Partner closely with leadership to continuously refine the org and hiring priorities\n- Define methods to maintain a high hiring bar without slowing the company down\nPeople as force multipliers\n- Build onboarding that accelerates productivity, ownership, and context\n- Design and  operate  performance / feedback systems that reward impact\nBe a true partner to talent\n- Coach leaders  and  high-potentials  on team design, feedback, and people systems\n- Provide thought-leadership around  culture, incentives, and long-term talent strategy\nOwn the operational backbone of People\n- Oversee HR operations including  contracts,  payroll, benefits, visas, and compliance (with Finance and external partners)\n- Ensure alignment with German labor law while keeping processes pragmatic and  startup -friendly\n- Anticipate people-related risks before they become bottlenecks\nProtect and evolve company culture\n- Translate values into everyday behaviors, rituals, and decisions\n- Design offsites and culture initiatives that actually matter\n- Build retention strategies focused on top performers and critical talent\nYour profile\n- You are a senior People leader who has already helped scale a company through real growth, complexity, and tradeoffs.\n- Proven experience building and scaling  People functions in fast-growing startups.  You have had ownership over hiring, performance, and org design (typically 5+ years, but we care more about scope and impact than titles or timelines)\n- Knowledge of German labor law , paired with the judgment to apply it pragmatically in a startup environment\n- Credibility with senior leaders and highly technical talent . You can challenge, coach, and support founders, managers, and ICs with equal clarity\n- Strong systems thinker who knows when to introduce structure and when to stay out of the way\n- High bar for talent and performance , combined with fairness in how decisions are made\n- Comfortable operating in ambiguity , setting direction where no playbook exists yet\n- Clear communicator who can turn complex people topics into simple, actionable decisions\n- Fluent in English and German\nMost importantly, you believe that\n- Great companies are built through people,\n- The bar for high performance should constantly increase, and\n- Bureaucracy is a failure of imagination, not a necessity of scale.\nAbout us\nDunia , meaning “world” in over 20 languages, reflects our focus on building technologies that deliver abundance globally. By combining physics, AI, and automation, we accelerate materials discovery for next-generation energy and industrial systems. Our work helps make energy more accessible and materials more affordable and resilient while reshaping how science moves from idea to impact. Join us to work on problems where progress truly compounds.\nNeed more convincing? -->   Watch this video\nWe strive to create a diverse and inclusive workplace where everyone feels welcome and safe to be their authentic self. Non-traditional career paths are welcome and valued. If you share our vision, you can be certain that we want you to succeed. You might be just the right candidate for this or for other roles that have not opened yet.\nReach out, and follow us on  LinkedIn !\nApply for this job",
+   "posting_id": "2515890"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260410203801/https://dunia.jobs.personio.com/job/2516252",
+   "url": "https://dunia.jobs.personio.com/job/2516252",
+   "first_seen": "20260410203801",
+   "last_seen": "20260617194755",
+   "n_captures": 3,
+   "title": "Partnership Manager",
+   "text": "Your mission\nTurn signed commercial partnerships into delivered outcomes and long-term trust\nDunia is building AI for one of the hardest unsolved problems in science: turning materials discovery from an academic, trial-and-error process into a programmable, scalable discipline.\nAt Dunia, signing a deal is the beginning, not the finish line. Our commercial partners come to us with complex, high-stakes problems at the intersection of AI, chemistry, and automation. Delivery is where trust is earned or lost.\nAs Partnership Manager, you own that moment.\nYou take over once a commercial partnership is signed and are accountable for ensuring intent becomes results: the right work gets done, by the right teams, at the right time, with no surprises. When delivery is excellent, partnerships deepen.\nThis is not a sales role'; it's an ownership role.\nYour tasks will include:\nOwn commercial partner success end-to-end\n- Become the trusted counterpart for a portfolio of strategic commercial partners\n- Understand what success truly looks like for them, beyond the contract language\n- Be an advocate for the commercial partner internally, and  an  advocate for Dunia externally, with equal clarity\nDrive delivery through influence, not authority\n- Translate partner goals into clear scopes, milestones, and priorities\n- Coordinate execution across AI, chemistry, automation, and lab teams\n- Resolve ambiguity, manage tradeoffs, and keep momentum\nProtect trust\n- Communicate clearly and early when risks or changes arise\n- Keep expectations  aligned with reality at all times\n- Build credibility by doing what you say you will do\nGrow what works\n- Spot opportunities where delivered value can turn into deeper collaboration\n- Work with Business Development to shape follow-on engagements\n- Help turn successful projects into long-term strategic partnerships\nYour profile\n- 5+  years experience  in partnerships, consulting, customer success, or account management in complex technical environments\n- Proven  track record  of owning delivery across multiple stakeholders\n- Strong project coordination and stakeholder management skills\n- Technical literacy in deep tech, science, or engineering domains\n- Calm under pressure, with a high sense of ownership and accountability\n- Clear communicator who builds trust through precision and honesty\n- English fluency,  additional  languages preferred\nAbout us\nDunia , meaning “world” in over 20 languages, reflects our focus on building technologies that deliver abundance globally. By combining physics, AI, and automation, we accelerate materials discovery for next-generation energy and industrial systems. Our work helps make energy more accessible and materials more affordable and resilient while reshaping how science moves from idea to impact. Join us to work on problems where progress truly compounds.\nNeed more convincing? -->   Watch this video\nWe strive to create a diverse and inclusive workplace where everyone feels welcome and safe to be their authentic self. Non-traditional career paths are welcome and valued. If you share our vision, you can be certain that we want you to succeed. You might be just the right candidate for this or for other roles that have not opened yet.\nReach out, and follow us on  LinkedIn !\nApply for this job",
+   "posting_id": "2516252"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260410205054/https://dunia.jobs.personio.com/privacy-policy",
+   "url": "https://dunia.jobs.personio.com/privacy-policy",
+   "first_seen": "20260410205054",
+   "last_seen": "20260410205054",
+   "n_captures": 1,
+   "title": "Processing of (personal) data by the entity in charge of the online application process",
+   "text": "",
+   "posting_id": "dunia.jobs.personio.com/privacy-policy"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260617195805/https://dunia.jobs.personio.com/job/2630177",
+   "url": "https://dunia.jobs.personio.com/job/2630177",
+   "first_seen": "20260617195805",
+   "last_seen": "20260617195805",
+   "n_captures": 1,
+   "title": "Bilanzbuchhalter/in (IHK) / Finance Manager (m/w/d) — 20 Std./Woche, hybrid",
+   "text": "Ihre Aufgaben\nDie Rolle\nDu verantwortest die operative Finance-Funktion von A bis Z: Buchhaltung, Fördermitteldokumentation, Rechnungsmanagement und Monatsabschluss. Du arbeitest direkt mit unserer Fractional CFO (2 Tage/Woche) zusammen und berichtest an den COO. Hands-on — du bist die Person, die wirklich weiß, wo jeder Euro steckt.\nDeine Aufgaben\n- Finanzbuchhaltung in DATEV — du buchst selbst bzw. verantwortest die geplante Automatisierung der Buchungen\n- Verantwortung für den gesamten Rechnungs- und Zahlungsprozess: Erfassen, kategorisieren, freigeben und Zahlungen initiieren\n- Finanzielle Dokumentation und Berichterstattung für öffentliche Förderprogramme: Kostenzuordnung, Mittelanforderungen, Budgetabweichungsberichte (IBB, PTJ, EU)\n- Pflege des Anlagenregisters inkl. Abschreibungsplanung (CAPEX-intensives Umfeld)\n- Monatsabschluss: Abstimmungen, Ausgabenkategorisierung, Cash-Flow-Input\n- Potenziell Lohnbuchhaltung\n- Weiterentwicklung und Teilautomatisierung von Finance-Prozessen\nIhr Profil\n- Abschluss als Bilanzbuchhalter/in (IHK) oder vergleichbare Qualifikation; alternativ betriebswirtschaftliches Studium mit mind. 4 Jahren Buchhaltungspraxis\n- DATEV-Kenntnisse — du führst die Buchungen eigenständig durch\n- Fundierte HGB-Kenntnisse; Jahresabschlusserfahrung ist ein Plus\n- Erfahrung mit der finanziellen Abwicklung öffentlicher Förderprogramme (IBB, PTJ, EU) — großes Plus, kein Muss\n- Sehr gute Deutschkenntnisse (C2), gutes Englisch (interne Kommunikation auf Englisch)\n- Startup-Mentalität: Dinge ändern sich, du findest Lösungen\n- Erfahrung  in Lohnbuchhaltung ist ein Plus\nWarum wir?\n- Vollständige Verantwortung für die Finance-Funktion — keine Hierarchieebenen dazwischen\n- Kleines, internationales Team Wachsendes Unternehmen und damit die Möglichkeit, mit dem Unternehmen zu wachsen\n- Hybrides Arbeiten möglich (alle ~2 Monate Präsenz vor Ort wünschenswert)\n- Kompetitives Gehalt plus Deutschlandticket oder Mitgliedschaft bei Urban Sports\n- Direkte Zusammenarbeit mit einer erfahrenen Fractional CFO\nÜber uns\nDunia bedeutet „Welt\" in über 20 Sprachen – und spiegelt unseren Anspruch wider, Technologien zu entwickeln, die weltweit Wohlstand schaffen. Durch die Kombination von Physik, KI und Automatisierung beschleunigen wir die Materialentdeckung für Energiesysteme und Industrieanwendungen der nächsten Generation. Unsere Arbeit trägt dazu bei, Energie zugänglicher und Materialien erschwinglicher und widerstandsfähiger zu machen – und verändert, wie Wissenschaft von der Idee zur Wirkung gelangt. Werde Teil unseres Teams und arbeite an Problemen, bei denen Fortschritt sich wirklich verzinst.\nNoch nicht überzeugt? →  Schau dir dieses Video an\nWir sind bestrebt, ein diverses und inklusives Arbeitsumfeld zu schaffen, in dem sich alle willkommen und sicher fühlen, sie selbst zu sein. Unkonventionelle Karrierewege sind bei uns ausdrücklich willkommen. Wenn du unsere Vision teilst, kannst du sicher sein: Wir wollen, dass du erfolgreich bist. Vielleicht bist du genau die richtige Person für diese oder eine andere Stelle, die noch nicht ausgeschrieben ist.\nMelde dich gern und folge uns auf LinkedIn !\nAuf diese Stelle bewerben",
+   "posting_id": "2630177"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260618213449/https://dunia.jobs.personio.com/",
+   "url": "https://dunia.jobs.personio.com/",
+   "first_seen": "20260618213449",
+   "last_seen": "20260618213449",
+   "n_captures": 1,
+   "title": "Open positions",
+   "text": ""
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20250916072721/https://dunia.jobs.personio.com/job/2267425?language=en",
+   "url": "https://dunia.jobs.personio.com/job/2267425?language=en",
+   "first_seen": "20250916072721",
+   "last_seen": "20260514140115",
+   "n_captures": 6,
+   "title": null,
+   "text": "",
+   "posting_id": "2267425"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260310150118/https://dunia.jobs.personio.com/job/2521947?language=en",
+   "url": "https://dunia.jobs.personio.com/job/2521947?language=en",
+   "first_seen": "20260310150118",
+   "last_seen": "20260514130100",
+   "n_captures": 5,
+   "title": null,
+   "text": "",
+   "posting_id": "2521947"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260310153052/https://dunia.jobs.personio.com/job/2521638?language=en",
+   "url": "https://dunia.jobs.personio.com/job/2521638?language=en",
+   "first_seen": "20260310153052",
+   "last_seen": "20260713123740",
+   "n_captures": 5,
+   "title": null,
+   "text": "",
+   "posting_id": "2521638"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260310153124/https://dunia.jobs.personio.com/job/2521891?language=en",
+   "url": "https://dunia.jobs.personio.com/job/2521891?language=en",
+   "first_seen": "20260310153124",
+   "last_seen": "20260812134035",
+   "n_captures": 5,
+   "title": null,
+   "text": "",
+   "posting_id": "2521891"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260310155616/https://dunia.jobs.personio.com/job/2521701?language=en",
+   "url": "https://dunia.jobs.personio.com/job/2521701?language=en",
+   "first_seen": "20260310155616",
+   "last_seen": "20260514135020",
+   "n_captures": 4,
+   "title": null,
+   "text": "",
+   "posting_id": "2521701"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260310161640/https://dunia.jobs.personio.com/job/2521931?language=en",
+   "url": "https://dunia.jobs.personio.com/job/2521931?language=en",
+   "first_seen": "20260310161640",
+   "last_seen": "20260713131530",
+   "n_captures": 5,
+   "title": null,
+   "text": "",
+   "posting_id": "2521931"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260410185734/https://dunia.jobs.personio.com/job/2519192?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board",
+   "url": "https://dunia.jobs.personio.com/job/2519192?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board",
+   "first_seen": "20260410185734",
+   "last_seen": "20260514132821",
+   "n_captures": 3,
+   "title": "Lab Operations & Procurement Manager",
+   "text": "Your mission\nMake ambitious science possible by running an exceptional lab operation\nDunia is building AI for one of the hardest unsolved problems in science: turning materials discovery from an academic, trial-and-error process into a programmable, scalable discipline.\nAt Dunia, the lab is not just a workspace. It is a production system where experiments, automation, and AI-driven discovery intersect. When lab operations work well, discovery accelerates. When they don’t, everything slows down.\nAs Lab Operations & Procurement Manager, you are responsible for turning the lab into an engine for discovery; one that runs smoothly, scales reliably, and accelerates the work of everyone who depends on it.\nYou own the systems, processes, and details that allow scientists and automation to operate without friction. Your work determines whether experiments start on time, whether data is trustworthy, and whether the lab scales gracefully or painfully.\nYour tasks will include:\nAct as Procurement Owner Across Projects\nYou are the single accountable stakeholder for major equipment procurement.\n- Join early-stage project discussions to understand technical requirements\n- Quickly grasp unfamiliar technologies and experimental workflows\n- Translate scientific needs into structured procurement specifications\n- Challenge unclear requirements and sharpen decision criteria\n- Ensure no major purchase happens without structured evaluation\nYou may not be the domain expert, but you learn fast enough to ask the right questions and make informed technical and commercial decisions.\nLead Multi-Million Equipment Negotiations\n- Run structured RFP or vendor comparison processes\n- Evaluate technical proposals together with internal experts\n- Negotiate pricing, delivery timelines, payment terms, service agreements, and warranties\n- Push vendors on performance guarantees and accountability\n- Close contracts in the multi-million euro range\nYou are comfortable getting on calls with global suppliers and driving hard but fair negotiations.\nMake Decisions Under Technical Uncertainty\nIn a fast-scaling R&D environment, specifications evolve.\n- Assess trade-offs between flexibility and cost\n- Avoid over-specification that locks capital unnecessarily\n- Avoid under-specification that limits future capability\n- Evaluate modularity and upgrade paths\n- Balance immediate project needs with long-term platform vision\nYou make decisions that hold up three years from now.\nProtect Capital and Runway\n- Build cost models for major purchases\n- Support CAPEX planning with leadership\n- Monitor procurement budgets across parallel projects\n- Identify savings opportunities without compromising capability\n- Prevent hidden long-term costs in service or consumables contracts\nYou treat company capital as if it were your own.\nEnsure Execution After Signature\nProcurement does not end with negotiation.\n- Track delivery milestones\n- Coordinate installation and acceptance testing\n- Ensure vendors deliver according to contract\n- Escalate when commitments are not met\n- Maintain documentation for compliance and grant reporting\nYou ensure equipment is operational on time and at spec.\nYour profile\n- Proven experience managing complex technical procurement programs\n- Experience handling capital\n- Strong contractual negotiation skills\n- Ability to quickly understand new technical domains\n- Confidence to challenge both vendors and internal stakeholders\n- Structured thinking under ambiguity\n- Fluent English, additional languages is a plus\nExperience in automation, laboratory infrastructure, industrial systems, or engineering-heavy environments is strongly preferred.\nAbout us\nDunia , meaning “world” in over 20 languages, reflects our focus on building technologies that deliver abundance globally. By combining physics, AI, and automation, we accelerate materials discovery for next-generation energy and industrial systems. Our work helps make energy more accessible and materials more affordable and resilient while reshaping how science moves from idea to impact. Join us to work on problems where progress truly compounds.\nNeed more convincing? -->   Watch this video\nWe strive to create a diverse and inclusive workplace where everyone feels welcome and safe to be their authentic self. Non-traditional career paths are welcome and valued. If you share our vision, you can be certain that we want you to succeed. You might be just the right candidate for this or for other roles that have not opened yet.\nReach out, and follow us on  LinkedIn !\nApply for this job",
+   "posting_id": "2519192"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260410190613/https://dunia.jobs.personio.com/job/2519204?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board",
+   "url": "https://dunia.jobs.personio.com/job/2519204?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board",
+   "first_seen": "20260410190613",
+   "last_seen": "20260514133641",
+   "n_captures": 4,
+   "title": "Research Scientist, Thermocatalysis",
+   "text": "Your mission\nAdvance thermocatalysis from hypothesis to proof in real-world programs\nDunia is building AI for one of the hardest unsolved problems in science: turning materials discovery from an academic, trial-and-error process into a programmable, scalable discipline.\nAs Research Scientist, Thermocatalysis, you will own applied thermocatalysis research tied directly to proof-of-concept (PoC) projects and customer programs. Your role is to turn hypotheses into validated results that inform decisions, models, and next steps.\nThis is a delivery-oriented scientific role embedded in an end-to-end discovery system.\nYour tasks will include:\nOwn applied thermocatalysis research\n- Design, execute, and iterate  thermocatalysis  experiments aligned with program goals\n- Develop and refine experimental protocols as understanding evolves\n- Ensure results are reproducible, interpretable, and decision-relevant\nWork within an AI-native discovery loop\n- Collaborate closely with AI, automation, and materials teams\n- Help translate experimental workflows into machine-readable representations\n- Provide  experimental insight that informs model development and active learning\nTranslate science into outcomes\n- Analyze and interpret experimental results with an applied lens\n- Communicate findings clearly to internal stakeholders and program leads\n- Connect experimental outcomes to customer and PoC objectives\nOperate with rigor and discipline\n- Maintain  high standards  for lab documentation, safety, and data quality\n- Contribute to continuous improvement of experimental workflows\n- Stay current on relevant  thermocatalysis  literature and techniques\nYour profile\n- PhD in chemistry, chemical engineering, materials science, or a closely related field, wit h 3–6 years of post-PhD experience  in appli ed catalysis or industrial R&D\n- Strong hands-on experimental background in  thermocatalysis  or closely related catalytic systems\n- Demonstrated experience designing, executing, and iterating experiments under real-world constraints\n- Comfortable working in multidisciplinary teams spanning chemistry, AI, and automation\n- Applied, delivery-oriented mindset paired with a high bar for scientific rigor\n- Clear communicator who can translate experimental results into decisions and next steps\n- English fluency,  additional  languages preferred\nAbout us\nDunia , meaning “world” in over 20 languages, reflects our focus on building technologies that deliver abundance globally. By combining physics, AI, and automation, we accelerate materials discovery for next-generation energy and industrial systems. Our work helps make energy more accessible and materials more affordable and resilient while reshaping how science moves from idea to impact. Join us to work on problems where progress truly compounds.\nNeed more convincing? -->   Watch this video\nWe strive to create a diverse and inclusive workplace where everyone feels welcome and safe to be their authentic self. Non-traditional career paths are welcome and valued. If you share our vision, you can be certain that we want you to succeed. You might be just the right candidate for this or for other roles that have not opened yet.\nReach out, and follow us on  LinkedIn !\nApply for this job",
+   "posting_id": "2519204"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260410190928/https://dunia.jobs.personio.com/job/2519206?language=en",
+   "url": "https://dunia.jobs.personio.com/job/2519206?language=en",
+   "first_seen": "20260410190928",
+   "last_seen": "20260713122255",
+   "n_captures": 5,
+   "title": "Lab Technicians",
+   "text": "Your mission\nExecute high-quality experiments that make autonomous materials discovery possible\nDunia is building AI for one of the hardest unsolved problems in science: turning materials discovery from an academic, trial-and-error process into a programmable, scalable discipline.\nRobots, software, and AI depend on experimental execution that is precise, repeatable, and honest about its limitations.\nAs a Lab Technician at Dunia, you are a key part of that system. You ensure that what the lab produces is real signal, not noise. Your work directly affects whether models learn correctly, whether experiments can be trusted, and whether discovery accelerates or stalls.\nThis role is for technicians who take pride in applying extreme attention to detail to their work.\nYour tasks will include:\nRun experiments that matter\n- Execute synthesis, deposition, and device fabrication with care and consistency\n- Perform electrochemical measurements where small mistakes have large consequences\n- Understand not just  how  to run an experiment, but  why  it’s  run that way\nWork in a human-robot lab\n- Operate automated lab equipment and digital experiment systems\n- Ensure data is recorded accurately and completely\n- Spot issues early and speak up when something  doesn’t  look right\nKeep the lab sharp\n- Maintain order, safety, and readiness in a fast-moving lab environment\n- Take ownership of tools, materials, and workflows\n- Help improve how experiments are run as throughput increases\nGrow your technical craft\n- Learn new experimental techniques and technologies\n- Gain exposure to automation, AI-driven discovery, and product development\n- Develop into a more senior technical role as the platform evolves\nYour profile\n- Trained lab technician (CTA / Chemielaborant:in or similar), or hands-on chemistry graduate\n- Experienced enough to know where experiments can fail\n- Detail-oriented, disciplined, and reliable\n- Curious, practical, and proud of doing high-quality work\n- Comfortable working in a modern, digital lab environment\n- Good command of English (B1), German skills are a plus\nAbout us\nDunia , meaning “world” in over 20 languages, reflects our focus on building technologies that deliver abundance globally. By combining physics, AI, and automation, we accelerate materials discovery for next-generation energy and industrial systems. Our work helps make energy more accessible and materials more affordable and resilient while reshaping how science moves from idea to impact. Join us to work on problems where progress truly compounds.\nNeed more convincing? -->   Watch this video\nWe strive to create a diverse and inclusive workplace where everyone feels welcome and safe to be their authentic self. Non-traditional career paths are welcome and valued. If you share our vision, you can be certain that we want you to succeed. You might be just the right candidate for this or for other roles that have not opened yet.\nReach out, and follow us on  LinkedIn !\nApply for this job",
+   "posting_id": "2519206"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260410192243/https://dunia.jobs.personio.com/job/2519182?language=en",
+   "url": "https://dunia.jobs.personio.com/job/2519182?language=en",
+   "first_seen": "20260410192243",
+   "last_seen": "20260713123337",
+   "n_captures": 5,
+   "title": "Chemical Data Scientist",
+   "text": "Your mission\nTurn Dunia's experimental output into an understanding that drives better decisions\nDunia is building AI for one of the hardest unsolved problems in science: turning materials discovery from an academic, trial-and-error process into a programmable, scalable discipline.\nWe run high-throughput experiments, simulations, and ML-driven optimization loops. The hardest problem is not generating data, and as our lab throughput increases, so does our data output. It is knowing what that data actually means.\nAs Chemical Data Scientist, you will sit at the center of Dunia’s discovery loop. You will be the person who spots the signal from the noise, and whether a trend is real or misleading. You will ensure that the organization, its systems and models are actually learning.\nThis role is about judgment as much as analysis. You will shape how experimental evidence flows into models, simulations, and decisions, and in doing so, how fast and how well Dunia discovers new materials.\nYour tasks will include:\nBe the scientific sense-maker\n- Interrogate data from ongoing electrocatalyst campaigns\n- Identify  patterns, anomalies, and failure modes that others miss\n- Develop intuition for where experiments lie, and where they tell the truth\nClose the loop between matter and models\n- Decide which experimental signals should inform ML feature design\n- Decide which experimental signals and discrepancies are important enough to merit computational  explanation .\n- Give lab  and  automation teams concrete feedback on experimental quality and design\nMake learning compound, not fragment\n- Create clear, concise digests that align the entire team on what was learned\n- Track how understanding evolves across campaigns, not just within them\n- Raise the bar for how scientific progress is communicated internally\nInfluence the system, not just the analysis\n- Shape data pipelines and analytical views by using them aggressively\n- Help define what “analysis-ready” data  actually means in practice\n- Ensure infrastructure evolves around real scientific  workflows, not abstractions\nYour profile\n- Master's or PhD in chemistry, electrochemistry, materials science, or a related field\n- 3–6 years of experience working with experimental or computational data in a research or R&D context (post-Master's; fewer years post-PhD is fine)\n- Strong Python skills and comfort with data analysis tooling (pandas, N umPy , scikit-learn, etc.)\n- Familiarity with electrochemistry or energy  materials ; y ou  should have intuition for what experimental artifacts look like and which trends are chemically meaningful\n- Clear technical communication: you can write a summary that a lab scientist, an ML engineer, and a program manager can all use\n- Bonus: exposure to tools like  RDKit ,  pymatgen , or ASE; familiarity with MongoDB or similar databases\n- English fluency\nAbout us\nDunia , meaning “world” in over 20 languages, reflects our focus on building technologies that deliver abundance globally. By combining physics, AI, and automation, we accelerate materials discovery for next-generation energy and industrial systems. Our work helps make energy more accessible and materials more affordable and resilient while reshaping how science moves from idea to impact. Join us to work on problems where progress truly compounds.\nNeed more convincing? -->   Watch this video\nWe strive to create a diverse and inclusive workplace where everyone feels welcome and safe to be their authentic self. Non-traditional career paths are welcome and valued. If you share our vision, you can be certain that we want you to succeed. You might be just the right candidate for this or for other roles that have not opened yet.\nReach out, and follow us on  LinkedIn !\nApply for this job",
+   "posting_id": "2519182"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260410194255/https://dunia.jobs.personio.com/job/2519188?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board",
+   "url": "https://dunia.jobs.personio.com/job/2519188?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board",
+   "first_seen": "20260410194255",
+   "last_seen": "20260617194148",
+   "n_captures": 4,
+   "title": "Software Engineer, Infrastructure",
+   "text": "Your mission\nBuild the software backbone letting AI reason about and experiment on the physical world\nDunia is building AI for one of the hardest unsolved problems in science: turning materials discovery from an academic, trial-and-error process into a programmable, scalable discipline.\nAt Dunia software doesn’t just serve users, it coordinates robots, experiments, simulations, and learning systems that interact with matter itself.\nAs Software Engineer, Infrastructure, you will own the systems that make this possible. Your work sits directly between scientific intent and physical execution: if infrastructure is unclear, brittle, or slow, discovery stalls. If it’s well-designed, the entire system accelerates.\nThis role is for an engineer who wants their software decisions to have real, measurable consequences in the world.\nYour tasks will include:\nProduction systems that matter\n- Backend services in Python ( FastAPI ,  Pydantic ) that orchestrate  real scientific  workflows\n- Data pipelines that turn raw experimental output into usable signal\nTools people rely on daily\n- Internal dashboards and interfaces (React, TypeScript, Tailwind,  Streamlit ) used by scientists and engineers\n- Systems where usability and correctness directly affect productivity\nInfrastructure as a first-class product\n- Containerized environments and CI/CD pipelines that keep the system moving\n- Observability that tells you what’s happening before users complain\n- Reliability improvements driven by actual failure modes, not hypotheticals\nThe full loop: software → compute → science\n- Job orchestration and ML system support\n- Integration with SLURM-based simulation clusters\n- Infrastructure decisions informed by real workloads, not abstract benchmarks\nYour profile\n- 2–5 years of software engineering experience, with solid Python fundamentals\n- Comfort working across the stack . Y ou  don't  need to be an expert in everything, but  you're  willing to dig into unfamiliar territory\n- Experience with containerized applications and basic DevOps practices\n- Clear communication and a habit of writing clean, maintainable code\n- Bonus: exposure to scientific computing, ML infrastructure, or data-intensive system s\n- English fluency,  additional  languages preferred\nAbout us\nDunia , meaning “world” in over 20 languages, reflects our focus on building technologies that deliver abundance globally. By combining physics, AI, and automation, we accelerate materials discovery for next-generation energy and industrial systems. Our work helps make energy more accessible and materials more affordable and resilient while reshaping how science moves from idea to impact. Join us to work on problems where progress truly compounds.\nNeed more convincing? -->   Watch this video\nWe strive to create a diverse and inclusive workplace where everyone feels welcome and safe to be their authentic self. Non-traditional career paths are welcome and valued. If you share our vision, you can be certain that we want you to succeed. You might be just the right candidate for this or for other roles that have not opened yet.\nReach out, and follow us on  LinkedIn !\nApply for this job",
+   "posting_id": "2519188"
+  },
+  {
+   "company": "dunia-innovations",
+   "basis": "wayback",
+   "capture": "https://web.archive.org/web/20260713130437/https://dunia.jobs.personio.com/job/2688916",
+   "url": "https://dunia.jobs.personio.com/job/2688916",
+   "first_seen": "20260713130437",
+   "last_seen": "20260713130437",
+   "n_captures": 1,
+   "title": "Finance Manager (m/w/d) — 20 Std./Woche, hybrid",
+   "text": "Ihre Aufgaben\nDie Rolle\nDu verantwortest die operative Finance-Funktion von A bis Z: Buchhaltung, Fördermitteldokumentation, Rechnungsmanagement und Monatsabschluss. Du arbeitest direkt mit unserer Fractional CFO (2 Tage/Woche) zusammen und berichtest an den COO. Hands-on — du bist die Person, die wirklich weiß, wo jeder Euro steckt.\nDeine Aufgaben\n- Finanzbuchhaltung in DATEV — du buchst selbst bzw. verantwortest die geplante Automatisierung der Buchungen\n- Verantwortung für den gesamten Rechnungs- und Zahlungsprozess: Erfassen, kategorisieren, freigeben und Zahlungen initiieren\n- Finanzielle Dokumentation und Berichterstattung für öffentliche Förderprogramme: Kostenzuordnung, Mittelanforderungen, Budgetabweichungsberichte (IBB, PTJ, EU)\n- Pflege des Anlagenregisters inkl. Abschreibungsplanung (CAPEX-intensives Umfeld)\n- Monatsabschluss: Abstimmungen, Ausgabenkategorisierung, Cash-Flow-Input\n- Potenziell Lohnbuchhaltung\n- Weiterentwicklung und Teilautomatisierung von Finance-Prozessen\nIhr Profil\n- Abschluss als Bilanzbuchhalter/in (IHK) oder vergleichbare Qualifikation; alternativ betriebswirtschaftliches Studium mit mind. 4 Jahren Buchhaltungspraxis\n- DATEV-Kenntnisse — du führst die Buchungen eigenständig durch\n- Fundierte HGB-Kenntnisse; Jahresabschlusserfahrung ist ein Plus\n- Erfahrung mit der finanziellen Abwicklung öffentlicher Förderprogramme (IBB, PTJ, EU) — großes Plus, kein Muss\n- Sehr gute Deutschkenntnisse (C2), gutes Englisch (interne Kommunikation auf Englisch)\n- Startup-Mentalität: Dinge ändern sich, du findest Lösungen\n- Erfahrung  in Lohnbuchhaltung ist ein Plus\nWarum wir?\n- Vollständige Verantwortung für die Finance-Funktion — keine Hierarchieebenen dazwischen\n- Kleines, internationales Team Wachsendes Unternehmen und damit die Möglichkeit, mit dem Unternehmen zu wachsen\n- Hybrides Arbeiten möglich (alle ~2 Monate Präsenz vor Ort wünschenswert)\n- Kompetitives Gehalt plus Deutschlandticket oder Mitgliedschaft bei Urban Sports\n- Direkte Zusammenarbeit mit einer erfahrenen Fractional CFO\nÜber uns\nDunia bedeutet „Welt\" in über 20 Sprachen – und spiegelt unseren Anspruch wider, Technologien zu entwickeln, die weltweit Wohlstand schaffen. Durch die Kombination von Physik, KI und Automatisierung beschleunigen wir die Materialentdeckung für Energiesysteme und Industrieanwendungen der nächsten Generation. Unsere Arbeit trägt dazu bei, Energie zugänglicher und Materialien erschwinglicher und widerstandsfähiger zu machen – und verändert, wie Wissenschaft von der Idee zur Wirkung gelangt. Werde Teil unseres Teams und arbeite an Problemen, bei denen Fortschritt sich wirklich verzinst.\nNoch nicht überzeugt? →  Schau dir dieses Video an\nWir sind bestrebt, ein diverses und inklusives Arbeitsumfeld zu schaffen, in dem sich alle willkommen und sicher fühlen, sie selbst zu sein. Unkonventionelle Karrierewege sind bei uns ausdrücklich willkommen. Wenn du unsere Vision teilst, kannst du sicher sein: Wir wollen, dass du erfolgreich bist. Vielleicht bist du genau die richtige Person für diese oder eine andere Stelle, die noch nicht ausgeschrieben ist.\nMelde dich gern und folge uns auf LinkedIn !\nAuf diese Stelle bewerben",
+   "posting_id": "2688916"
+  }
+ ],
+ "spans": {
+  "2205674": {
+   "first": "20250916072056",
+   "last": "20260310155505",
+   "n": 2,
+   "url": "https://dunia.jobs.personio.com/job/2205674?language=en"
+  },
+  "2267425": {
+   "first": "20250916072721",
+   "last": "20260514140115",
+   "n": 6,
+   "url": "https://dunia.jobs.personio.com/job/2267425?language=en"
+  },
+  "dunia.jobs.personio.com/job": {
+   "first": "20251011061245",
+   "last": "20251107094417",
+   "n": 2,
+   "url": "https://dunia.jobs.personio.com/job/?language=de"
+  },
+  "2420056": {
+   "first": "20251204232634",
+   "last": "20251204232634",
+   "n": 1,
+   "url": "https://dunia.jobs.personio.com/job/2420056?language=en"
+  },
+  "2521947": {
+   "first": "20260310150118",
+   "last": "20260514130100",
+   "n": 5,
+   "url": "https://dunia.jobs.personio.com/job/2521947?language=en"
+  },
+  "2521638": {
+   "first": "20260310153052",
+   "last": "20260713123740",
+   "n": 5,
+   "url": "https://dunia.jobs.personio.com/job/2521638?language=en"
+  },
+  "2521891": {
+   "first": "20260310153124",
+   "last": "20260812134035",
+   "n": 5,
+   "url": "https://dunia.jobs.personio.com/job/2521891?language=en"
+  },
+  "2521701": {
+   "first": "20260310155616",
+   "last": "20260514135020",
+   "n": 4,
+   "url": "https://dunia.jobs.personio.com/job/2521701?language=en"
+  },
+  "2521931": {
+   "first": "20260310161640",
+   "last": "20260713131530",
+   "n": 5,
+   "url": "https://dunia.jobs.personio.com/job/2521931?language=en"
+  },
+  "2516220": {
+   "first": "20260310163222",
+   "last": "20260617195907",
+   "n": 6,
+   "url": "https://dunia.jobs.personio.com/job/2516220?language=en"
+  },
+  "2519192": {
+   "first": "20260410185734",
+   "last": "20260514132821",
+   "n": 3,
+   "url": "https://dunia.jobs.personio.com/job/2519192?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+  },
+  "2519204": {
+   "first": "20260410190613",
+   "last": "20260514133641",
+   "n": 4,
+   "url": "https://dunia.jobs.personio.com/job/2519204?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+  },
+  "2516249": {
+   "first": "20260410190807",
+   "last": "20260514141625",
+   "n": 3,
+   "url": "https://dunia.jobs.personio.com/job/2516249"
+  },
+  "2519206": {
+   "first": "20260410190928",
+   "last": "20260713122255",
+   "n": 5,
+   "url": "https://dunia.jobs.personio.com/job/2519206?language=en"
+  },
+  "2515890": {
+   "first": "20260410191200",
+   "last": "20260514142016",
+   "n": 3,
+   "url": "https://dunia.jobs.personio.com/job/2515890"
+  },
+  "2519182": {
+   "first": "20260410192243",
+   "last": "20260713123337",
+   "n": 5,
+   "url": "https://dunia.jobs.personio.com/job/2519182?language=en"
+  },
+  "2519188": {
+   "first": "20260410194255",
+   "last": "20260617194148",
+   "n": 4,
+   "url": "https://dunia.jobs.personio.com/job/2519188?language=en&utm_source=Kindred+Capital+job+board&utm_medium=getro.com&gh_src=Kindred+Capital+job+board"
+  },
+  "2516252": {
+   "first": "20260410203801",
+   "last": "20260713131748",
+   "n": 4,
+   "url": "https://dunia.jobs.personio.com/job/2516252"
+  },
+  "dunia.jobs.personio.com/privacy-policy": {
+   "first": "20260410205054",
+   "last": "20260713132458",
+   "n": 2,
+   "url": "https://dunia.jobs.personio.com/privacy-policy"
+  },
+  "2630177": {
+   "first": "20260617195805",
+   "last": "20260617195805",
+   "n": 1,
+   "url": "https://dunia.jobs.personio.com/job/2630177"
+  },
+  "2688916": {
+   "first": "20260713130437",
+   "last": "20260713130437",
+   "n": 1,
+   "url": "https://dunia.jobs.personio.com/job/2688916"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "video_id": "n2AxISaio70",
+ "url": "https://www.youtube.com/watch?v=n2AxISaio70",
+ "privacy": "unlisted",
+ "title": "AI-for-materials and self-driving-lab startups: who they hire and how it tracks funding",
+ "description": "A 4.6-minute readout of the BYU Vertical Cloud Lab's survey of 25 AI-for-materials and self-driving-lab startups, as of 28 November 2026: what they raised, how their teams grew, who they hire, what lab roles pay, who leaves, and what carries over to an academic cloud lab.\n\nThis is an interim readout. The survey is an open pull request and has not been reviewed yet. The data, the source of every figure, and the code that drew this video are there:\nhttps://github.com/vertical-cloud-lab/byu-vcl/pull/267\n\nChapters\n0:00 What was surveyed\n0:18 Two funding eras\n0:54 Team size after a round\n1:41 Who gets hired\n2:26 What lab roles pay\n3:05 Who leaves\n3:34 What carries over to the Vertical Cloud Lab\n4:16 Limits\n\nHow to read it\n- Team sizes are people who list the company on LinkedIn, read from archived company pages. They show a trend, not a payroll.\n- Posting counts come from job boards and archived captures, so they are lower bounds.\n- Pay ranges are as the companies posted them. Hourly rates are drawn at 2,080 hours a year.\n- Funding is equity with a disclosed amount. Grants, debt and unconfirmed rounds are left out.\n\nThe narration is a synthetic voice (Kokoro v1.0, open weights). The charts are drawn with matplotlib from the survey's data files.\n\nRequested in https://github.com/vertical-cloud-lab/byu-vcl/pull/267#issuecomment-7354318861",
+ "seconds": 276.4
+}

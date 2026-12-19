@@ -1,0 +1,237 @@
+{
+ "file": "startup_landscape_readout.mp4",
+ "seconds": 276.4,
+ "fps": 25,
+ "size": "1920x1080",
+ "voice": "Kokoro v1.0 af_heart (kokoro-onnx, open weights), speed 0.96",
+ "loudnorm_input": {
+  "input_i": "-18.95",
+  "input_tp": "2.04",
+  "input_lra": "2.50",
+  "input_thresh": "-29.26",
+  "output_i": "-16.25",
+  "output_tp": "-1.50",
+  "output_lra": "2.30",
+  "output_thresh": "-26.55",
+  "normalization_type": "dynamic",
+  "target_offset": "0.25"
+ },
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "What was surveyed"
+  },
+  {
+   "t": 18.6,
+   "title": "Two funding eras"
+  },
+  {
+   "t": 54.72,
+   "title": "Team size after a round"
+  },
+  {
+   "t": 101.36,
+   "title": "Who gets hired"
+  },
+  {
+   "t": 146.52,
+   "title": "What lab roles pay"
+  },
+  {
+   "t": 185.28,
+   "title": "Who leaves"
+  },
+  {
+   "t": 214.4,
+   "title": "What carries over to the Vertical Cloud Lab"
+  },
+  {
+   "t": 256.4,
+   "title": "Limits"
+  }
+ ],
+ "scenes": [
+  {
+   "name": "title",
+   "start": 0.0,
+   "dur": 18.6,
+   "lines": [
+    {
+     "id": "t1",
+     "text": "This is a readout of the lab's survey of 25 AI-for-materials and self-driving-lab startups: what they raised, how their teams grew, and who they hire. It draws on registry filings, archived team pages, and 974 job postings.",
+     "start": 0.7,
+     "end": 17.47
+    }
+   ]
+  },
+  {
+   "name": "funding",
+   "start": 18.6,
+   "dur": 36.12,
+   "lines": [
+    {
+     "id": "a1",
+     "text": "First, the money. Companies funded before 2024 raised in small steps over many years. Citrine reached $66 million across six rounds, and Emerald Cloud Lab about $100 million. No single round passed $97 million.",
+     "start": 0.7,
+     "end": 17.36
+    },
+    {
+     "id": "a2",
+     "text": "The companies funded since 2024 raise more than that at once. Periodic Labs opened with a $300 million seed. Lila Sciences raised $550 million in seven months. And CuspAI's Series B alone was $450 million.",
+     "start": 17.86,
+     "end": 34.99
+    }
+   ]
+  },
+  {
+   "name": "team",
+   "start": 54.72,
+   "dur": 46.64,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Second, the people. After a round, a team does not jump; it builds. Periodic had 28 people on LinkedIn a week after its seed, 36 three months later, and 110 by late November. Lila went from 147 to 567 in sixteen months. Medra and CuspAI each more than doubled in a year.",
+     "start": 0.7,
+     "end": 22.23
+    },
+    {
+     "id": "b2",
+     "text": "Where no large round came, teams shrank. Citrine went from 84 to 68, Mitra Chem from a peak of 67 to 46, and Aionics from 17 to 12. Chemify, an older company that kept raising, kept growing.",
+     "start": 22.73,
+     "end": 37.94
+    },
+    {
+     "id": "b3",
+     "text": "These are people who list the company on LinkedIn, read from archived pages. They show the trend, not the payroll.",
+     "start": 38.44,
+     "end": 45.54
+    }
+   ]
+  },
+  {
+   "name": "postings",
+   "start": 101.36,
+   "dur": 45.16,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Third, the jobs. Until 2025, these companies posted a handful of roles a quarter.",
+     "start": 0.7,
+     "end": 6.87
+    },
+    {
+     "id": "c2",
+     "text": "Then Periodic Labs posted its first 13 roles, a week before it announced its seed. Eight of them were lab hardware and facilities: automation, controls, mechanical, reliability, robotics and systems engineers, and a facilities manager.",
+     "start": 7.37,
+     "end": 23.56
+    },
+    {
+     "id": "c3",
+     "text": "After the 2025 rounds, postings ran at about a hundred a quarter, nearly half of them Lila's.",
+     "start": 24.06,
+     "end": 30.29
+    },
+    {
+     "id": "c4",
+     "text": "Companies that build labs hire lab people. Computational ones hire for the market: since CuspAI's Series B, 13 of its 22 new roles are in partnerships, programs, product and talent.",
+     "start": 30.79,
+     "end": 44.04
+    }
+   ]
+  },
+  {
+   "name": "pay",
+   "start": 146.52,
+   "dur": 38.76,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Fourth, what lab roles pay, from the ranges companies publish. An Emerald Cloud Lab operator: $20 to $26 an hour. Its shift manager: $70,000 to $90,000 a year. Technicians at Radical AI and Lila: from the high sixties to $115,000.",
+     "start": 0.7,
+     "end": 19.58
+    },
+    {
+     "id": "d2",
+     "text": "Periodic pays more: $45 to $67 an hour for a contract lab technician, $200,000 to $250,000 for an automation engineer, and up to $350,000 for a research scientist.",
+     "start": 20.08,
+     "end": 34.31
+    },
+    {
+     "id": "d3",
+     "text": "These are the figures to price a staffing plan against.",
+     "start": 34.81,
+     "end": 37.65
+    }
+   ]
+  },
+  {
+   "name": "turnover",
+   "start": 185.28,
+   "dur": 29.12,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Fifth, who leaves. Emerald Cloud Lab's team page has held near a hundred people for six years, but its laboratory operations group went from 40 to 6.",
+     "start": 0.7,
+     "end": 10.68
+    },
+    {
+     "id": "e2",
+     "text": "At Citrine, the co-founder and chief science officer left in 2022, and five of the seven functional heads listed in 2019 were gone by the end of 2023.",
+     "start": 11.18,
+     "end": 22.15
+    },
+    {
+     "id": "e3",
+     "text": "Mattiq and Aionics changed chief executives, and Orbital and Tetsuwan changed direction.",
+     "start": 22.65,
+     "end": 28.0
+    }
+   ]
+  },
+  {
+   "name": "vcl",
+   "start": 214.4,
+   "dur": 42.0,
+   "lines": [
+    {
+     "id": "f1",
+     "text": "For the Vertical Cloud Lab, three things carry over. One: the nearest staffing model is Emerald Cloud Lab, which hired in Pittsburgh for Carnegie Mellon's cloud lab: operators, a shift manager and a scientific operations role.",
+     "start": 0.7,
+     "end": 15.46
+    },
+    {
+     "id": "f2",
+     "text": "Two: plan for hiring to trail the money. Periodic's team grew by 8 people in the three months after its seed, and by 74 in the eleven months after that.",
+     "start": 15.96,
+     "end": 26.31
+    },
+    {
+     "id": "f3",
+     "text": "Three: industry money reaches labs like this one through strategic stakes and consortia more than venture rounds: Bruker's stake in Atinary, and CuspAI's materials foundry, with more than 45 founding partners.",
+     "start": 26.81,
+     "end": 40.89
+    }
+   ]
+  },
+  {
+   "name": "limits",
+   "start": 256.4,
+   "dur": 20.0,
+   "lines": [
+    {
+     "id": "g1",
+     "text": "The limits. LinkedIn counts include alumni. Archive coverage is uneven, so posting counts are lower bounds. No per-person histories were collected. And three companies still have no team-size series.",
+     "start": 0.7,
+     "end": 13.93
+    },
+    {
+     "id": "g2",
+     "text": "Every figure here is drawn from the data in the pull request, with its sources.",
+     "start": 14.43,
+     "end": 18.89
+    }
+   ]
+  }
+ ]
+}
