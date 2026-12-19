@@ -316,6 +316,7 @@ def three_way(Sb, Sc, Sa, g, pid="P3-fuelnozzle"):
 
 def p3_section(rb, rc, ra, horizon):
     """Where the change acts, P3 only: before (394e5fa), the control (the old matrix on this runner) and after."""
+    from twin.parts6 import engine as E
     from twin.parts6 import policies as P
     pid = "P3-fuelnozzle"
     rows_b = matrix_rows(B394 / "sources" / "test_matrix.csv", pid)
@@ -359,11 +360,15 @@ def p3_section(rb, rc, ra, horizon):
     L += class_table(C)
     ex = [c for c in C if c["cls"] == "first G4 passed in both"]
     ok4 = [c for c in ex if None not in (c["g4b"], c["g4a"]) and abs((c["g4b"] - c["g4a"]) - c["dur"]) < 0.02]
-    ok5 = [c for c in ex if None not in (c["g5b"], c["g5a"]) and abs((c["g5b"] - c["g5a"]) - c["dur"]) < 0.02]
+    ex5 = [c for c in ex if None not in (c["g5b"], c["g5a"])]
+    ok5 = [c for c in ex5 if abs((c["g5b"] - c["g5a"]) - c["dur"]) < 0.02]
+    late5 = [c for c in ex if c["g5b"] is None and c["g5a"] is not None]
     L.append(f"**Timing.** {sum(c['cls'] == 'differs before its first G3' for c in C)} of {len(C)} campaigns differ "
              f"from the control before their first G3. In the {len(ex)} whose first program passed G4 in both, G4 came "
-             f"exactly the row's duration sooner in {len(ok4)} and G5 in {len(ok5)} (to 0.02 day; the records keep two "
-             "decimals):\n")
+             f"exactly the row's duration sooner in {len(ok4)}, and G5 in {len(ok5)} of the {len(ex5)} that reached G5 "
+             "in both (to 0.02 day; the records keep two decimals)" +
+             (f". In {len(late5)} more, G5 had fallen past the horizon with the row and now comes inside it" if late5
+              else "") + ":\n")
     L.append("| Arm | campaigns | days sooner at G4, median (range) | at G5 |")
     L.append("|---|---|---|---|")
     for a in R.ARMS:
@@ -399,10 +404,10 @@ def p3_section(rb, rc, ra, horizon):
             cells = []
             for a in R.ARMS:
                 rr = [src[k] for k in sorted(src) if k[0] == a]
-                dd = {(a, r["seed"]): next(c["dur"] for c in C if c["arm"] == a and c["seed"] == r["seed"]) for r in rr}
                 v = [r["gates_d"].get(g) for r in rr]
-                if est:
-                    v = [None if x is None else x - dd[(a, r["seed"])] for x, r in zip(v, rr)]
+                if est:                         # the row's duration at the seed's pace
+                    v = [None if x is None else x - E._interp(row["dlo"], row["dhi"], r["q_theta"])
+                         for x, r in zip(v, rr)]
                 cells.append(f"{R.fmt_d(R.q(v, 50))} ({sum(x is not None for x in v)}/{len(v)})")
             L.append(f"| {name} | " + " | ".join(cells) + " |")
         L.append("")
@@ -439,8 +444,9 @@ def value_moves(Sb, Sc, Sa, gs=("G4", "G5")):
         lb = any(S["parts"][pid][a].get(f"months_saved_{g}_is_lower_bound") for pid in parts)
         return (">= " if lb else "") + R.money(x, 1e6, "M")
 
-    def sg(x):
-        return "0" if abs(x) < 500 else (f"+{R.money(x, 1e6, 'M')}" if x > 0 else f"-{R.money(-x, 1e6, 'M')}")
+    def sg(x):                         # under a million in thousands, so that P2's share shows
+        m = (lambda y: R.money(y, 1e6, "M")) if abs(x) >= 1e6 else R.money
+        return "0" if abs(x) < 500 else (f"+{m(x)}" if x > 0 else f"-{m(-x)}")
     for a in R.ARMS:
         if a == "conventional":
             continue

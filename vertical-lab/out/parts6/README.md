@@ -28,11 +28,40 @@ asked for by DAL PR 629's consistency check (`market/synthesis/CONSISTENCY.md`):
 <!-- RESULTS-START -->
 ## Results
 
-576 campaigns: four arms × 24 seeds × six parts, 1,826 days each, at commits 1ae4030 (P6 and P5), fd643d9 (P1 and P3) and 56ce720 (P2 and P4), which share the same simulation code. A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate. Full tables, including every gate for every part: [`tables.md`](tables.md). Before and after side by side, and pKGFN against the other optimizers seed by seed: [`compare.md`](compare.md).
+576 campaigns: four arms × 24 seeds × six parts, 1,826 days each. P3's 96 ran at b88bf82 on thread 3's final matrix (`0270678`). The other 480 are the run reported at `394e5fa`, on thread 3 at `a92010e`: P6 and P5 at 1ae4030, P1 at fd643d9, P2 and P4 at 56ce720. The simulation code is the same at all four commits. Thread 3's rows for those five parts are the same at both matrix commits as far as the twin reads them. A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate. Full tables, including every gate for every part: [`tables.md`](tables.md). P3 before, in the control and after, campaign by campaign, and what moved the value of the speed-up: [`compare.md`](compare.md).
 
 **Findings (simulated; median seed, 24 seeds a cell):**
 
-- **Thread 3's checks speed up P5 and P6, leave P1 where it was, and slow P3 down a lot.** P2 and P4 do not
+- **Without the engine tests, every optimizer qualifies P3 sooner, and BOFN's median seed qualifies again.** pKGFN's
+  median seed reaches G4 on day 1,168 instead of 1,265 and G5 on day 1,251 instead of 1,365, in 20 of 24 seeds
+  instead of 17. The standard GP's reaches them on days 1,190 and 1,279 instead of 1,259 and 1,327, in 17 of 24 seeds
+  as before. BOFN's median seed had missed both and now reaches them on days 1,185 and 1,287; 17 of its 24 seeds
+  qualify instead of 11. The conventional lab's 24 campaigns are identical, since none of them passes G3 and so none
+  reaches the row. The row cost $2M-$20M a program, so P3's spend to G5 falls to about a third at the median seed
+  (pKGFN $12.5M → $3.8M, BOFN $10.0M → $3.8M, standard GP $10.0M → $3.5M).
+- **Where a program's G4 verdict holds, the row's days come off exactly, as C10 expected.** ⟦TIMING⟧
+- **The G4 verdict is drawn again, both ways.** ⟦VERDICTS⟧
+- **The machine moved the optimizers' searches; the matrix did not.** ⟦MACHINE⟧
+- **What it is worth.** Reaching G4 sooner than the conventional lab is worth at least $28.8M for pKGFN, $28.2M for
+  BOFN and $26.5M for the standard GP, summed over the six parts, against $27.5M, $19.3M and $25.6M at `394e5fa`. P3
+  adds $1.37M, $9.02M and $0.96M. ⟦VALUE-SPLIT⟧ P2's lower value of a month (thread 1 at `1fa0c42`: $148,339
+  instead of $162,506, C11) takes $50K, $83K and $57K off, as C11 computed. At G5 the totals are $28.2M, $27.7M and
+  $26.3M (from $26.6M, $20.2M and $25.7M). All are lower bounds, because the conventional lab misses the horizon on P3
+  and P6.
+- **The vertical lab still qualifies more parts, sooner.** Over the six parts, pKGFN reaches G4 in 139 of 144
+  part-seeds, the standard GP in 134, BOFN in 133 and the conventional lab in 86 (136, 134, 127 and 86 at `394e5fa`).
+  On the four parts where the conventional lab's median seed qualifies, the vertical lab is 1.27-1.37 times faster to
+  G4, as before; P3 is not one of them.
+- **No optimizer is clearly ahead on any part.** Seed by seed on P3, pKGFN reaches G4 a median 261 days before the
+  standard GP, with a 90 % bootstrap interval of -435 to +26, and 54 days before BOFN (-291 to +104). ⟦PAIRED-CONTROL⟧
+  The other parts' comparisons are as at `394e5fa`, where the nearest to a lead were BOFN ahead of pKGFN on P2 (48
+  days, -4 to +186) and pKGFN ahead of the standard GP on P4 (42 days, -63 to +7). The pKGFN here is a cost-aware
+  stand-in, not the full partial knowledge gradient (see Caveats).
+
+**From the rerun before this one, with thread 3's property checks** (reported at `394e5fa`; [what
+changed](#the-rerun-with-thread-3s-property-checks)):
+
+- **Thread 3's checks sped up P5 and P6, left P1 where it was, and slowed P3 down a lot.** P2 and P4 did not
   change, and their campaigns repeat the run at `4cd5c94` bit for bit.
 - **On P6 the full grid confirms DAL PR 629's quick check.** Every arm's coupon screen comes earlier (pKGFN day 277
   → 247, BOFN 307 → 254, standard GP 339 → 248, conventional lab 1,073 → 620). BOFN and the standard GP reach G5
@@ -41,30 +70,19 @@ asked for by DAL PR 629's consistency check (`market/synthesis/CONSISTENCY.md`):
   with intervals of -69 to +83 and -76 to +55. The conventional lab gets the horn approved in 6 of 24 seeds instead
   of 10, with 4 design-value failures per campaign instead of 2. The quick check (seeds 0-11, on another machine)
   had 69, 109 and about 0 days, 10 → 6 seeds and 2 → 4 failures.
-- **P3 is the part the new checks make hard.** Its yield at 870 C and its fatigue at 650 C are now tested against the
-  same minima, with stand-in factors of 0.36 and 0.90 of room temperature's. That shrinks the feasible region from
-  6.5 % of designs to 1.7 %. The vertical lab's coupon screen comes 57-168 days later. pKGFN's median seed qualifies
-  on day 1,265 instead of 1,070, and the standard GP's on day 1,259 instead of 949, each in 17 of 24 seeds (24 and 21
-  before). BOFN's median seed no longer qualifies: 11 of 24 seeds do, against 18. The conventional lab passes the screen in
-  only 10 of 24 seeds and qualifies none (11 before). Its rules answer a fatigue verdict on cobalt-chrome by
-  re-windowing the laser, which cannot lift the alloy's strength ([why](why_conventional_p3.md)).
+- **P3 is the part the new checks make hard.** Its yield at 870 C and its fatigue at 650 C are now tested against
+  the same minima, with stand-in factors of 0.36 and 0.90 of room temperature's. That shrinks the feasible region
+  from 6.5 % of designs to 1.7 %. The vertical lab's coupon screen comes 57-168 days later. With the engine row
+  still in, pKGFN's median seed qualified on day 1,265 instead of 1,070, and the standard GP's on day 1,259 instead
+  of 949, each in 17 of 24 seeds (24 and 21 before). BOFN's median seed no longer qualified: 11 of 24 seeds did,
+  against 18. Without the row they now qualify on days 1,168, 1,190 and 1,185 (above). The conventional lab passes
+  the screen in only 10 of 24 seeds and qualifies none (11 before). Its rules answer a fatigue verdict on
+  cobalt-chrome by re-windowing the laser, which cannot lift the alloy's strength ([why](why_conventional_p3.md)).
 - **P5 gets easier and P1 barely moves.** With a 7075-T6 aluminum bracket (a stand-in) as the baseline instead of
   Ti-6Al-4V's F2924 minima, every arm qualifies the kick bracket sooner: 42-90 days sooner in the vertical lab and 23
   in the conventional lab. Checking yield at 538 C instead of 650 C leaves P1's medians where they were: 53 of its 96
   campaigns are identical, including every one of the standard GP's and the conventional lab's, and a few BOFN
   and pKGFN seeds move either way.
-- **The vertical lab still qualifies more parts, sooner.** Over the six parts, pKGFN reaches G4 in 136 of 144
-  part-seeds, the standard GP in 134, BOFN in 127 and the conventional lab in 86 (144, 138, 136 and 102 before). On
-  the four parts where the conventional lab's median seed qualifies, the vertical lab is 1.27-1.37 times faster to
-  G4.
-- **What it is worth.** Reaching G4 sooner than the conventional lab is worth at least $27.5M for pKGFN, $25.6M for
-  the standard GP and $19.3M for BOFN, summed over the six parts at thread 1's value of a month earlier. Before, it was at
-  least $29.0M to $29.3M for each. The drop comes from P3, one of the two most valuable parts, which now qualifies later, or not
-  at all for BOFN's median seed. These are lower bounds, because the conventional lab misses the horizon on P3 and P6.
-- **No optimizer is clearly ahead on any part now.** Without pKGFN's P6 lead, every seed-by-seed 90 % interval for
-  pKGFN against BOFN or the standard GP spans zero. The nearest to a lead are both unchanged: BOFN ahead of pKGFN on P2
-  (48 days, -4 to +186) and pKGFN ahead of the standard GP on P4 (42 days, -63 to +7). The pKGFN here is a cost-aware
-  stand-in, not the full partial knowledge gradient (see Caveats).
 - **Why the conventional lab finds P6's print window so late** ([trace](why_conventional_p6.md)). It starts at the
   specification midpoint, Cu 1.75 wt%, whose hot-cracking index of 0.80 leaves no laser setting that prints. Its rules
   cut copper only after an elongation verdict. Defects verdicts are the most common, and they send it back to
@@ -407,6 +425,22 @@ market family where the exact part is too small to count, and says so in `unit_c
   the superheat only after a coupon window, not after a short lot, so it makes lot after lot and never finishes a bars
   set. That is why it reaches 22 of 24 on P2, P4 and P5, at `4cd5c94` and here. The rerun keeps its rules as they
   were.
+- **P3's G4 verdict comes from the shared measurement stream.** The twin draws a qualification unit's part-to-part
+  and test scatter from the stream that discovery's coupons and bars also use (`truth.qualification`). So when P3's G4
+  came sooner without the engine row, each program's verdict was drawn again, and later coupons drew the numbers after
+  it. Verdicts flipped both ways ([`compare.md`](compare.md) counts them). A stream of its own for each qualification
+  program would keep a verdict when only its timing changes, and would make the speed-up exactly the row's days in
+  every campaign whose first program qualifies. The rerun keeps the stream as it was at `394e5fa`, so that P3 runs on the same code as the other
+  five parts.
+- **P3 ran on another machine than the other five parts.** The P3 rerun and its control ran on an AMD EPYC 7763; the
+  other 480 campaigns ran on a Xeon 6975P-C with AVX-512, which the twin's pin asks for (`twin/repro.py`). Here the pin
+  falls back to the libraries' own kernels ([`runs/env_p3_rerun.json`](runs/env_p3_rerun.json)), and an optimizer's
+  search can take another path from its first near-tie on. P3's change from `394e5fa` therefore mixes the engine row
+  and the machine, and [`compare.md`](compare.md) splits them with the control. The four arms on P3 share one
+  machine, so they compare fairly with each other on P3; P3's days beside another part's come from two machines.
+- **Thread 1's P3 qualification columns still include the engine row** at `1fa0c42` (C10 asks thread 1 to rebuild
+  them). The twin reads only P3's value of a month from thread 1, which is the same at both commits ($428,188), so
+  nothing here moves.
 - **Spend** counts everything bought or booked to that day, discovery included. The arms keep exploring to the
   horizon (no stopping rule), so spend to a late gate includes the search that ran alongside the qualification.
 
@@ -429,10 +463,12 @@ market family where the exact part is too small to count, and says so in `unit_c
 Both sibling files kept changing during this run, so the grid was rerun as they did. Each run's lines in
 `runs/runs.jsonl` record the commits they used (`sources`) and the code commit (`tag`).
 
-| When (UTC, Dec 17-18) | Thread 1 values | Thread 3 matrix | Campaigns | What became of it |
+| When (UTC, Dec 17-19) | Thread 1 values | Thread 3 matrix | Campaigns | What became of it |
 |---|---|---|---|---|
 | 22:02-22:18 | placeholder | placeholder | 48 of 288 (two seeds) | stopped once both files had landed; kept in `placeholder/` |
 | 22:29-23:15 | 3765d44 | 7706a9e (PR 590) | 143 of 288 | stopped: thread 3 had revised 55 rows and added 7; not kept |
 | 23:16-00:51 | 8d87766 | a92010e (PR 590) | 288 (seeds 0-11) | first full benchmark (4.45 CPU-hours); both files were unchanged from 22:50 on, and both PRs were later marked ready at these commits |
 | 01:03-02:23 | 8d87766 | a92010e (PR 590) | 288 more (seeds 12-23) | extends the same grid to 24 seeds; the simulation code is identical (between d5df270 and 6538869 only `anim.py` and the outputs changed); 8.45 CPU-hours for all 576 |
-| Dec 18, 19:46-22:58 | 8d87766 | a92010e (PR 590) | 576, with thread 3's property checks and lot counts (DAL PR 629, C5 and C6) | this README. P6 and P5 at 1ae4030, P1 and P3 at fd643d9, P2 and P4 at 56ce720: the same simulation code (between them only figures, reports and the trace scripts changed). P2's and P4's 192 campaigns repeat `4cd5c94`'s bit for bit. 12.5 CPU-hours on 4 workers; the run at `4cd5c94` is in `before-4cd5c94/` |
+| Dec 18, 19:46-22:58 | 8d87766 | a92010e (PR 590) | 576, with thread 3's property checks and lot counts (DAL PR 629, C5 and C6) | this README for P1, P2, P4, P5 and P6, reported at `394e5fa` and kept in `before-394e5fa/`. P6 and P5 at 1ae4030, P1 and P3 at fd643d9, P2 and P4 at 56ce720: the same simulation code (between them only figures, reports and the trace scripts changed). P2's and P4's 192 campaigns repeat `4cd5c94`'s bit for bit. 12.5 CPU-hours on 4 workers; the run at `4cd5c94` is in `before-4cd5c94/` |
+| Dec 18, 23:33 to Dec 19, 00:21 | 1fa0c42 | 0270678 (PR 590) | 96: P3 only, without the engine tests (DAL PR 629, C10 and C11) | this README's P3 lines, at b88bf82, on an AMD EPYC 7763 (no AVX-512; `runs/env_p3_rerun.json`). 3.05 CPU-hours on 4 workers, 48 minutes. They replace P3's lines from `394e5fa` in `runs/runs.jsonl` |
+| Dec 19, 00:21-CONTROL_END | 8d87766 | a92010e (PR 590) | 96: the control, P3 on the old matrix on the same kind of runner | `runs/p3_control_a92010e.jsonl`, at 7e6c2d8 (`--src out/parts6/before-394e5fa/sources`). CONTROL_CPU CPU-hours on 4 workers. Against the rerun it is the engine row's effect alone; against `394e5fa`, the machine's |
