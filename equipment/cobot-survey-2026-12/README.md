@@ -98,10 +98,10 @@ services or a rental, each with its `dup_of` or `reason`), 36 with a price that 
 the 31 priced or North American 12.5 kg listings outside eBay rechecked at about 21:30 UTC: all unchanged except the
 2024 UR10e on resale.info, now sold. **Updated 21 December** from a headed browser on a lab Pi (section 7):
 
-* 11 rows from eBay's live listings, read through 130point:
-  * 9 new rows;
-  * 2 snippet rows given item numbers;
-  * a lower price on the UR10e with a 2F gripper.
+* From eBay's live listings, read through 130point:
+  * 10 new rows, one of them a monthly rental that isn't counted;
+  * item numbers for 2 rows that came from search snippets;
+  * lower prices on the UR10e with a 2F gripper and on the UR12e.
 * Radwell's never-used UR10E.
 
 * **Columns.** The first 33 are the twin's used-market columns (`vertical-lab/out/twin6/market/listings.csv` on
@@ -150,14 +150,14 @@ What the market looks like:
   low-hour UR10e arms rated 12.5 kg with controller, pendant and cables ("warranty options available"), new 2025
   UR12e arms, and CB3 UR10 demo units. Chicago, Milwaukee and Los Angeles dealers have 2022-2023 UR10e arms, most
   inside welding packages.
-* **eBay's live UR10e listings (21 December, through 130point)** ask $28,500-33,000 for an arm with its control box:
-  * $29,500 for one [with a pendant](https://www.ebay.com/itm/960291060327);
-  * $30,360 for [Half Price Robots' unit with an OEM box](https://www.ebay.com/itm/800644205496), $360 over its Surplus
-    Record price;
+* **eBay's live UR10e listings (21 December, through 130point)** ask $28,500-33,000 for an arm:
+  * $29,500 for one [with a control box and pendant](https://www.ebay.com/itm/960291060327);
+  * $30,360 for what looks like [Half Price Robots' unit with an OEM box](https://www.ebay.com/itm/800644205496), $360
+    over its Surplus Record price;
   * $32,995 [without "NEW"](https://www.ebay.com/itm/860253511803) and $33,000 [with it](https://www.ebay.com/itm/237242988425),
-    which look like the same seller;
-  * $28,500 from [a "spot goods" seller](https://www.ebay.com/itm/336135526011), wording that usually means an overseas
-    reseller.
+    both with a control box, which look like the same seller;
+  * $28,500 from [a "spot goods" seller](https://www.ebay.com/itm/336135526011), whose title doesn't mention a control
+    box. The wording usually means an overseas reseller.
 
   The feed shows neither the payload rating nor the location, so read the serial first. Also listed:
   * the UR10e with a Robotiq 2F gripper, [down to $35,750](https://www.ebay.com/itm/236087328033) from $39,500;
@@ -518,10 +518,10 @@ through the CubXL Pi's SOCKS tunnel, which exits on BYU's network. For a local s
 
 * **eBay** answered every route with its 403 error page. So the 17 December eBay rows come from search-result
   snippets (`detail_read` = False), and no sold listing could be read. On 21 December, 130point's feed (above)
-  showed two of these items still listed, and gave item numbers for two rows that had none. Items:
+  showed three of these items still listed, and gave item numbers for two rows that had none. Items:
   [235989884493](https://www.ebay.com/itm/235989884493) (2024 UR10e, OEM box, $31,999.99, out of stock),
-  [336207332515](https://www.ebay.com/itm/336207332515) (new UR12e, $45,625.87 or best offer; check the "made in"
-  field and whether UR's warranty applies),
+  [336207332515](https://www.ebay.com/itm/336207332515) (new UR12e, $45,625.87 or best offer; $43,344.58 on 21
+  December; check the "made in" field and whether UR's warranty applies),
   [236087328033](https://www.ebay.com/itm/236087328033) (UR10e with a Robotiq 2F, $39,500; $35,750 on 21 December),
   [188952558350](https://www.ebay.com/itm/188952558350) (new UR10e, $49,500),
   [235934895412](https://www.ebay.com/itm/235934895412) (2018 UR10, $19,999.99, out of stock),
@@ -551,8 +551,8 @@ Added on 21 December 2026, at Sterling's request.
   * Each row gives the maker's specs, new prices from US resellers with their pages, the ROS 2 driver and whether it
     needs compressed air.
   * The last nine columns are the fit to the vertical lab: the mass at the flange with PR 318's D405 camera, the
-    payload left on a UR12e and on a 10 kg UR10e, whether the maker's rating covers the 6.8 kg container, and the used
-    prices seen.
+    payload left on a UR12e and on a 10 kg UR10e, whether the maker's rating covers the 6.8 kg container, the lowest new
+    price, and the used prices seen.
 * [`gripper_listings.csv`](gripper_listings.csv) has the used listings: 31 from eBay through 130point (section 7)
   and 26 from other sites.
 * Rebuild both with `python3 tools/build_grippers.py`.
