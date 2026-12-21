@@ -504,7 +504,8 @@ The scripts are in [`tools/pi_browser/`](tools/pi_browser/), adapted from the Hi
   `apt-get update`. That was 124 packages, a 257 MB download rate-capped at 2.5 MB/s, with nothing upgraded or removed.
 * `~/survey-browser/` (mode 700) holds copies of `tools/pi_browser/`. `br.sh` runs Xvfb `:91` and Chromium with DevTools
   on 127.0.0.1:9223, under `choom -n 1000` and `nice -n 10`.
-* The browser profiles were deleted at the end, and Chromium and Xvfb were stopped.
+* At the end, Chromium and Xvfb were stopped. The browser profiles were deleted, along with the crash-report and
+  PulseAudio folders Chromium had made under `~/.config`. The packages and the scripts stay.
 
 To run it again: `~/survey-browser/br.sh start`, then `python3 cdp.py go URL`, `wander`, `hclick SELECTOR TEXT`,
 `type TEXT` and `text`, then `br.sh stop`. For `--enable-unsafe-swiftshader` (WebGL) or a SOCKS exit through another
@@ -693,7 +694,7 @@ All are electric and on the UR Marketplace or sold with a UR kit. The flange mas
    gripper opening and closing on a robot.
 2. **For the container,** first the form-fit lock on the fork that PR 318 proposes, which needs nothing new. If a
    gripper is to carry it in a friction grip, take the **OnRobot 2FG14** ($5,938): 14 kg, 280 N and an outer grip
-   up to 105 mm (so it takes the 85 mm jars), with an official ROS 2 driver. It is 0.6 kg heavier than the 2F-85, and the fingertip tools need
-   redrawing.
+   up to 105 mm (so it takes the 85 mm jars), with an official ROS 2 driver. It is 0.6 kg heavier than the 2F-85,
+   and the fingertip tools need redrawing.
 3. **For tool changes without air,** the **TripleA WINGMAN**, if the arms are to swap tools on their own. Otherwise
    take OnRobot's Quick Changer and have a person swap tools.
