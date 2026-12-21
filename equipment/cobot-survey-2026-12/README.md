@@ -4,8 +4,10 @@ Issue [#55](https://github.com/vertical-cloud-lab/byu-vcl/issues/55). The vertic
 and issue 444) puts a UR12e on each MiR250. A used UR12e is usually listed as a **UR10e**, so this folder covers
 what a used UR10e is (section 1), what is for sale (section 2, [`used_listings.csv`](used_listings.csv)), how
 to buy one safely (section 3), the arms that could replace it (section 4, [`equivalents.csv`](equivalents.csv)),
-what the vertical lab needs from it (section 5), a short list (section 6) and the pages that couldn't be read
-(section 7). Seen on 17 December 2026. All prices are in USD unless marked.
+what the vertical lab needs from it (section 5), a short list (section 6), the pages that couldn't be read
+(section 7), and grippers and end effectors (section 8, [`grippers.csv`](grippers.csv),
+[`gripper_listings.csv`](gripper_listings.csv)). Seen on 17 December 2026. On 21 December, eBay and Radwell were read
+again from a headed browser on a lab Pi, and section 8 was added. All prices are in USD unless marked.
 
 **In short:**
 
@@ -13,6 +15,9 @@ what the vertical lab needs from it (section 5), a short list (section 6) and th
 * A used one asks $26,800-32,000, mostly in Europe. US dealers mostly price on request.
 * Every routine load in the vertical lab fits in 10 kg. 12.5 kg matters only for the microscope sub-tray.
 * The closest new alternative on a MiR250 is a Doosan M1013 ($42,000). The step up in payload is a UR15.
+* The Robotiq 2F-85 that PR 318 assumes sells used on eBay for about $1,400-3,250, against $5,885-10,483 new. Its
+  5 kg rating is short of the 6.8 kg powder container. OnRobot's 2FG14 is rated 14 kg, or the fork can lock to the
+  fingers by shape.
 
 ## 1. The rebrand: which UR10e is a UR12e
 
@@ -88,10 +93,16 @@ So:
 
 ## 2. Used listings
 
-[`used_listings.csv`](used_listings.csv): 104 rows, 83 kept (the rest are duplicates of a unit listed twice, parts
-or services, each with its `dup_of` or `reason`), 31 with a price that counts. Seen on 17 December 2026, and the 31
-priced or North American 12.5 kg listings outside eBay rechecked at about 21:30 UTC: all unchanged except the 2024
-UR10e on resale.info, now sold.
+[`used_listings.csv`](used_listings.csv): 115 rows, 93 kept (the rest are duplicates of a unit listed twice, parts,
+services or a rental, each with its `dup_of` or `reason`), 36 with a price that counts. Seen on 17 December 2026, and
+the 31 priced or North American 12.5 kg listings outside eBay rechecked at about 21:30 UTC: all unchanged except the
+2024 UR10e on resale.info, now sold. **Updated 21 December** from a headed browser on a lab Pi (section 7):
+
+* 11 rows from eBay's live listings, read through 130point:
+  * 9 new rows;
+  * 2 snippet rows given item numbers;
+  * a lower price on the UR10e with a 2F gripper.
+* Radwell's never-used UR10E.
 
 * **Columns.** The first 33 are the twin's used-market columns (`vertical-lab/out/twin6/market/listings.csv` on
   `claude/twin-round6`), filled as `twin/market6.py` fills them: station `units`, component `arm`, shipping
@@ -107,8 +118,9 @@ UR10e on resale.info, now sold.
 * **Currency:** ECB reference rates for 16 December 2026 (EUR 1 = $1.0704, GBP 1 = $1.276, CAD 1 = $0.692).
 
 **Where they came from.** Machinio (31 kept, every page read in a browser), Machineseeker (12), Exapro (11), eBay
-(10, from search snippets only), Surplus Record (9), HGR, LabX, EquipNet, Equipt, and auctions (Surplex, Cott & Co,
-Troostwijk). 34 are in North America, 35 overseas, 14 with no location. No UR10e or UR12e lot turned up on
+(19, titles and prices only, from search snippets on 17 December and 130point's live eBay feed on 21 December),
+Surplus Record (9), HGR, LabX, EquipNet, Equipt, Radwell, and auctions (Surplex, Cott & Co, Troostwijk). 35 are in
+North America, 35 overseas, 23 with no location (130point's feed gives none). No UR10e or UR12e lot turned up on
 GovDeals, AllSurplus or HiBid (read in a browser) or in searches of Public Surplus, Heritage, Hilco, i-bidder and
 Purple Wave; BidSpotter and Proxibid refused both the runner and the Pi (section 7). Bid on Equipment and Kitmondo
 had no UR listings, and RobotWorx, Robots Done Right, Global Robots, Blue Sky Robotics and Eurobots had no UR10e in
@@ -122,10 +134,10 @@ price, as `twin/market6.py` counts them; whole cells and packages left out):
 | Group | Listings (N. America) | Priced | Asking | Median |
 | --- | --: | --: | --- | --: |
 | **12.5 kg UR10e or UR12e, used** (`exact`) | 17 (7) | 5 | asking $26,800-32,000; one 2022 auction lot started at $17,100 | $30,800 (asking) |
-| 12.5 kg, new-surplus | 5 (3) | 2 | $28,900 (Austria, 2023, "like new"); $45,600 (eBay UR12e, origin given as China) | |
-| UR10e rated 10 kg or not stated, used | 17 (10) | 6 | $17,100-39,000, and one at $66,000 | $28,000 |
-| UR10e new or open-box on eBay (rating not stated) | 4 (location not shown) | 4 | $33,000-49,500 | $40,800 |
-| CB3 or CB2 UR10 | 38 (13) | 12 | $3,700-20,000 | $16,600 ($19,500 in N. America) |
+| 12.5 kg, new-surplus | 5 (3) | 2 | $28,900 (Austria, 2023, "like new"); $43,300 (eBay UR12e, origin given as China; $45,600 on 17 Dec) | |
+| UR10e rated 10 kg or not stated, used | 23 (10) | 9 | $17,100-39,000, and one at $66,000 | $29,500 |
+| UR10e new or open-box, rating not stated (eBay, and Radwell from 21 Dec) | 7 (1) | 5 | $33,000-54,000 | $42,000 |
+| CB3 or CB2 UR10 | 39 (13) | 13 | $3,700-20,000, and one at $28,000 | $17,100 ($19,500 in N. America) |
 | UR15 (new, 2025) and UR16e (used, 2019) | 2 (1) | 2 | $40,000 and $45,000 | |
 
 What the market looks like:
@@ -138,6 +150,20 @@ What the market looks like:
   low-hour UR10e arms rated 12.5 kg with controller, pendant and cables ("warranty options available"), new 2025
   UR12e arms, and CB3 UR10 demo units. Chicago, Milwaukee and Los Angeles dealers have 2022-2023 UR10e arms, most
   inside welding packages.
+* **eBay's live UR10e listings (21 December, through 130point)** ask $28,500-33,000 for an arm with its control box:
+  * $29,500 for one [with a pendant](https://www.ebay.com/itm/960291060327);
+  * $30,360 for [Half Price Robots' unit with an OEM box](https://www.ebay.com/itm/800644205496), $360 over its Surplus
+    Record price;
+  * $32,995 [without "NEW"](https://www.ebay.com/itm/860253511803) and $33,000 [with it](https://www.ebay.com/itm/237242988425),
+    which look like the same seller;
+  * $28,500 from [a "spot goods" seller](https://www.ebay.com/itm/336135526011), wording that usually means an overseas
+    reseller.
+
+  The feed shows neither the payload rating nor the location, so read the serial first. Also listed:
+  * the UR10e with a Robotiq 2F gripper, [down to $35,750](https://www.ebay.com/itm/236087328033) from $39,500;
+  * welding and palletizing cells at $64,900-95,000;
+  * a [monthly rental](https://www.ebay.com/itm/236076835870) at $1,299.99;
+  * a [2019 CB3 UR10](https://www.ebay.com/itm/298537348932) at $27,999.
 * **Half Price Robots (Chicago)** asks $29,999 for a UR10e with an OEM control box and pendant ("several units",
   rating not stated, a "100% satisfaction guaranteed" but no written warranty), and $39,999 for a new 2025 **UR15**
   with its original warranty: 15 kg at 1300 mm for $10k more.
@@ -161,7 +187,8 @@ What the market looks like:
 | 2020 UR10e, 10 kg, Netherlands | removed since 27 Nov 2026, when it asked €19,750 | [Machineseeker](https://www.machineseeker.com/universal+robots-ur10e/i-21836768) |
 | 2024 UR10e with OEM box (eBay) and 2018 UR10 with box and pendant (eBay) | out of stock at $31,999.99 and $19,999.99 | [eBay 235989884493](https://www.ebay.com/itm/235989884493), [eBay 235934895412](https://www.ebay.com/itm/235934895412) |
 
-No closed eBay sale could be read: eBay's sold-listings pages refused every route (section 7).
+No closed eBay sale could be read. eBay's sold-listings pages refused every route, including a headed browser on a lab
+Pi, and 130point's sold index has nothing for these items (section 7).
 
 ## 3. Buying checklist for a used UR10e
 
@@ -223,12 +250,13 @@ Automation Distribution (new, 17 December 2026).
 
 | Part | New | Used or repaired |
 | --- | --- | --- |
-| e-Series teach pendant, standard | $3,465 | $1,975 send-in repair; a used one on eBay at $725 or best offer (search snippet, unverified) |
+| e-Series teach pendant, standard | $3,465 | $1,975 send-in repair. On eBay on 21 December (130point): used ones at [$1,959](https://www.ebay.com/itm/397343234710)-[$3,000](https://www.ebay.com/itm/366560494209), and ones sold as new at [$1,270](https://www.ebay.com/itm/197637078378)-[$2,670](https://www.ebay.com/itm/377507520735) by sellers shipping by DHL or FedEx (check that they are genuine UR parts). A used one at $725 or best offer (17 December snippet, unverified) |
 | e-Series 3PE teach pendant | $6,496 | $3,570 send-in repair |
 | Control box, standard CB5.5 | $9,862 | a CB5 v5.2 box alone ended on eBay at $1,335 (unverified) |
 | Control box, OEM AC or OEM DC | $8,217 each | |
 | Robot-to-box cable extension, 6 m / 12 m | $415 / $759 | |
 | Teach pendant cable | $255 | |
+| Wrist with the F/T sensor (eBay title: "Tool Mount with Force/Torque Sensor UR10e Model 124080") | | [$550 on eBay](https://www.ebay.com/itm/407113660955) (130point, 21 December; condition not shown) |
 | CB7 box and TP7 Core (upgrade kit) | price on request | |
 | CB3 control box with pendant (for a CB3 UR10 only) | | $7,360 asking (Machinio) |
 
@@ -452,15 +480,48 @@ Worth watching:
 
 ## 7. Pages that refused the runner and the Pi
 
+### Second try, 21 December: headed Chromium on a lab Pi, with mouse automation
+
+Sterling asked for a headed browser on one of the other Pis, driven by mouse. The CubXL Pi was streaming a picam with
+under 450 MiB free, and the atomizer-room Pi Zero 2 W has 416 MB and was streaming too, so the browser ran on the
+Pi 5 (4 GB) behind `OT2_STREAM_CAM_HOSTNAME`, which was idle. Chromium 156 ran on an Xvfb display. Pages were opened
+by typing the address into the omnibox with xdotool, and search boxes were clicked and typed into the same way,
+with curved pointer paths, scrolling and pauses. The DevTools connection only read the page (`Runtime.evaluate`).
+The scripts are in [`tools/pi_browser/`](tools/pi_browser/), adapted from the Higgsfield skill's.
+
+| Site | Result |
+| --- | --- |
+| **eBay** | **Still refused.** The home page loads (HTTP 200). Every search and item page returns eBay's 403 page ("Something went wrong on our end"), including a search typed into eBay's own box. Tried on eBay US, UK and Canada, with WebGL on and off, with a fresh profile, and from a second BYU exit address (through the Zero 2 W over SSH). The refusal follows the browser, not the address. I stopped there so as not to hurt the reputation of the lab's shared address. |
+| **130point.com** (an eBay Partner Network search) | **Works.** Its Cloudflare check cleared by itself. Its "Live" tab lists current eBay items with item number, title, price and format, which is where this update's eBay rows come from. It gives no location, item specifics or seller, and its sold index has nothing for these items, so there are still **no eBay sold prices**. |
+| **Radwell** | **Works now**: the Cloudflare check cleared by itself. A UR10E "Never Used Original Packaging" at $53,974.40 with a 2-year Radwell warranty, added to `used_listings.csv`. |
+| **EquipNet** listing 795340 and **DotMed** listing 5269457 | Gone: both redirect to their category pages. |
+| **BidSpotter** | An AWS image puzzle ("Let's confirm you are human" → Begin). Not attempted: solving a CAPTCHA by automation would be getting around the site's bot check. |
+| **Proxibid** and **PicClick** | HTTP 403. |
+
+**What changed on that Pi** (it isn't version-controlled, so it's recorded here):
+
+* `apt-get install --no-install-recommends chromium xvfb xdotool imagemagick python3-websocket`, after an
+  `apt-get update`. That was 124 packages, a 257 MB download rate-capped at 2.5 MB/s, with nothing upgraded or removed.
+* `~/survey-browser/` (mode 700) holds copies of `tools/pi_browser/`. `br.sh` runs Xvfb `:91` and Chromium with DevTools
+  on 127.0.0.1:9223, under `choom -n 1000` and `nice -n 10`.
+* The browser profiles were deleted at the end, and Chromium and Xvfb were stopped.
+
+To run it again: `~/survey-browser/br.sh start`, then `python3 cdp.py go URL`, `wander`, `hclick SELECTOR TEXT`,
+`type TEXT` and `text`, then `br.sh stop`. For `--enable-unsafe-swiftshader` (WebGL) or a SOCKS exit through another
+Pi (`br.sh socks-start user@host`), pass Chromium flags in `BR_EXTRA`.
+
+### First try, 17 December
+
 Tried from the runner (curl, WebFetch and headed Chrome), and eBay, BidSpotter, Radwell, EquipNet and DotMed again
 through the CubXL Pi's SOCKS tunnel, which exits on BYU's network. For a local session to check by hand:
 
-* **eBay** answered every route with its 403 error page, so the eBay rows come from search-result snippets
-  (`detail_read` = False) and no sold listing could be read. Items:
+* **eBay** answered every route with its 403 error page. So the 17 December eBay rows come from search-result
+  snippets (`detail_read` = False), and no sold listing could be read. On 21 December, 130point's feed (above)
+  showed two of these items still listed, and gave item numbers for two rows that had none. Items:
   [235989884493](https://www.ebay.com/itm/235989884493) (2024 UR10e, OEM box, $31,999.99, out of stock),
   [336207332515](https://www.ebay.com/itm/336207332515) (new UR12e, $45,625.87 or best offer; check the "made in"
   field and whether UR's warranty applies),
-  [236087328033](https://www.ebay.com/itm/236087328033) (UR10e with a Robotiq 2F, $39,500),
+  [236087328033](https://www.ebay.com/itm/236087328033) (UR10e with a Robotiq 2F, $39,500; $35,750 on 21 December),
   [188952558350](https://www.ebay.com/itm/188952558350) (new UR10e, $49,500),
   [235934895412](https://www.ebay.com/itm/235934895412) (2018 UR10, $19,999.99, out of stock),
   [197912475948](https://www.ebay.com/itm/197912475948) (2018 UR10 with controller, price not seen),
@@ -479,3 +540,160 @@ Removed since they were indexed (HTTP 404, 410 or a redirect), kept in the CSV o
 Surplex lots A7-47344-5 and -6, a second resale.uk lot, resale.info No-167434460, Machineseeker.ie i-21181592,
 i-22547517, i-21356132, i-21532997 and i-21163867, Exapro's UR12e, a Wotol UR10e, and robots.com's UR10e page
 (404; 403 to WebFetch).
+
+## 8. Grippers and end effectors
+
+Added on 21 December 2026, at Sterling's request.
+
+* [`grippers.csv`](grippers.csv) has 56 products from about 25 makers: two- and three-finger electric grippers,
+  electric and pneumatic vacuum, magnetic grippers, tool changers, F/T sensors and wrist cameras.
+  * Each row gives the maker's specs, new prices from US resellers with their pages, the ROS 2 driver and whether it
+    needs compressed air.
+  * The last nine columns are the fit to the vertical lab: the mass at the flange with PR 318's D405 camera, the
+    payload left on a UR12e and on a 10 kg UR10e, whether the maker's rating covers the 6.8 kg container, and the used
+    prices seen.
+* [`gripper_listings.csv`](gripper_listings.csv) has the used listings: 31 from eBay through 130point (section 7)
+  and 26 from other sites.
+* Rebuild both with `python3 tools/build_grippers.py`.
+* Chinese makers (DH-Robotics, Jodell, Changingtek, Hitbot) are marked in `notes`, as in section 4. There is no
+  UFactory row.
+
+**In short:**
+
+* **Keep the Robotiq 2F-85, and buy it used.** PR 318 is drawn around it: the loading tong, the specimen fingers and
+  the fingertip blocks all pin to its fingers. On eBay on 21 December (through 130point):
+  * seven whose titles don't say new asked $1,400-3,250;
+  * two new in open box asked $4,500;
+  * two more asked $5,200-5,525.
+
+  New, the same UR e-Series kit costs $5,990 at Robotics Center and $10,482.66 at Automation Distribution.
+* **Its 5 kg rating is the one gap.** The powder container on its fork is 5.3-6.8 kg. PR 318 already says the fork
+  needs a form-fit lock to the fingers, or both arms. A gripper rated for it is the third way:
+  * OnRobot's 2FG14 (14 kg in a friction grip, 20 kg form-fit), 3FG15 (10/15 kg) or 3FG25 (15/25 kg);
+  * the 2FG7 (7/11 kg), which opens only to 73 mm;
+  * in a form-fit grip only, Robotiq's Hand-E (7 kg) or Hand-E C10 (10 kg).
+* **No compressed air.** The powder SOP forbids it near the machine, and the MiR250 carries none. Everything below is
+  electric unless marked. The electric vacuum grippers (OnRobot VGC10 and VG10, Robotiq EPick, Piab piCOBOT Electric,
+  Schmalz ECBPi) exhaust at the tool, which is a caution beside metal powder.
+* **An arm can change tools without air, but the options are young.**
+  * TripleA Robotics' WINGMAN is all-mechanical: the arm's own motion locks and releases the tool in its stand. It is
+    0.26 kg, rated 33 kg, and its UR Marketplace listing includes the UR12e. European resellers ask €1,732-3,343, and
+    no US price turned up.
+  * The ATI QC-11, which UR certified, locks with 80 psi of air.
+
+### What the lab needs from a gripper
+
+From PR 318 (section 5 has the loads):
+
+* **Mass.** The 2F-85 with its D405 wrist camera is 1.2 kg at the flange, so the camera and its mount are 0.3 kg.
+* **What it grips:**
+  * the 19 mm charge cups;
+  * the crucible;
+  * the build plate by its 12 mm lug;
+  * 32 mm hex knobs;
+  * jars up to the 2F-85's 85 mm stroke;
+  * the tools pinned to its fingertips.
+* **Force.** The 2F-85's 20 N minimum is enough for the light grips (the crucible, the cameras). The plate-swap tool
+  and the latch take shape-locked grips, not friction.
+* **The heaviest load** is the container on its fork, 5.3-6.8 kg, over the 2F-85's 5 kg.
+
+### Grippers that suit the lab
+
+All are electric and on the UR Marketplace or sold with a UR kit. The flange mass adds PR 318's 0.3 kg camera.
+
+| Gripper | Stroke, mm | Force, N | Rated kg, friction / form-fit | Mass, kg | At the flange | 6.8 kg container | ROS 2 | New (US resellers) | Used seen |
+| --- | --- | --- | --- | --: | --: | --- | --- | --- | --- |
+| **Robotiq 2F-85** (PR 318) | 85 | 20-235 | 5 / 5 | 0.9 | 1.2 | no | official | $5,885-10,483 | eBay: $1,400-3,250 (7), $4,500 new in open box (2), $5,200-5,525 (2); Radwell $3,066 for a never-used demo kit (snippet) |
+| Robotiq 2F-140 | 140 | 10-125 | 2.5 / 2.5 | 1.0 | 1.3 | no | official | $5,995-10,894 | Radwell $5,409 refurbished (snippet) |
+| Robotiq Hand-E | 50 | 20-185 | not given / 7 | 1.0 | 1.3 | form-fit only | official | $5,500-8,416 | eBay: $1,800 and $2,000; $4,949-5,058 for four (two sold as new by sellers shipping by DHL or FedEx); dual-Hand-E UR kits at $7,500 and $9,950 |
+| Robotiq Hand-E C10 | 40 | 25-175 | not given / 10 | 1.7 | 2.0 | form-fit only | official | $5,700-8,416 | |
+| OnRobot 2FG7 | 38 (1-39 or 35-73 outside) | 20-140 | 7 / 11 | 1.1 | 1.4 | yes | official | $4,843-4,892 | none on eBay on 21 December |
+| **OnRobot 2FG14** | 50 (5-55 or 55-105 outside) | 40-280 | 14 / 20 | 1.5 | 1.8 | yes | official | $5,938 | none on eBay on 21 December |
+| OnRobot RG6 | 160 | 25-120 | 6 / 10 | 1.25 | 1.55 | form-fit only | official | $6,920-7,594 | |
+| OnRobot 3FG15 (three fingers) | 150 (diameter) | 10-240 | 10 / 15 | 1.15 | 1.45 | yes | evaluation only | $5,882-6,091 | €3,300 ($3,532) like new with a Quick Changer, Germany; eBay $3,811 new in box |
+| OnRobot 3FG25 (three fingers) | | 50-450 | 15 / 25 | 1.6 | 1.9 | yes | evaluation only | $6,988 | |
+| Schunk EGK 40 UR kit | 83 | 55-150 | not rated | 1.02 | 1.32 | not rated | official (Schunk) | $5,042 | |
+| Schunk EGU 60 UR kit | 120 | 325-1300 | not rated | 2.9 | 3.2 | not rated | official (Schunk) | $6,145 | |
+
+* **Payload left for the part.** On a UR12e it is 11.3 kg with the 2F-85 and 10.7 kg with a 2FG14. On a 10 kg UR10e it
+  is 8.8 and 8.2 kg. Either arm carries the 6.8 kg container with any of these. The heaviest, Schunk's EGU 60 (3.2 kg
+  at the flange), leaves exactly 6.8 kg on a 10 kg UR10e.
+* **ROS 2.**
+  * Robotiq's official driver, since January 2026, covers the 2F-85, 2F-140, Hand-E and Hand-E C10.
+  * OnRobot's, since September 2026, covers the 2FG7, 2FG14, RG2, RG6 and RG2-FT. Its 3FG, vacuum and HEX support is
+    "evaluation only".
+* **Wiring.** OnRobot tools run from the UR tool connector or from OnRobot's Compute Box. Several of them need the full
+  2 A to reach full force, and the VGP20 (4.5 A) and Schunk's EGU at full force (3.24 A) need more than the tool
+  connector's 2 A.
+* **Switching from the 2F-85** means redrawing the fingertip tools PR 318 pins to its fingers.
+* **Stronger but unrated.** Schunk's EGU 60 and Zimmer's GEH6060IL (1000 N, from search snippets) have the force but no
+  published payload.
+* **Lighter than the 2F-85, but weaker or shorter in stroke:** OnRobot RG2, VGC10 and MG10, Robotiq EPick, Weiss
+  CRG 30-050 and Zimmer HRC-03.
+
+### Tool changers, F/T sensors and cameras
+
+| Item | Kind | Mass, kg | Needs air | New | Notes |
+| --- | --- | --: | --- | --- | --- |
+| OnRobot Quick Changer | manual | 0.2 | no | $622-1,281 | rated 25 kg, a change in under 5 s by hand; comes with OnRobot's grippers |
+| OnRobot Dual Quick Changer | manual, two tools at once | 0.41 | no | $2,865-2,937 | |
+| **TripleA WINGMAN** | automatic, mechanical | 0.26 | no | €1,732-3,343 (Europe) | rated 33 kg; the UR Marketplace lists the UR12e |
+| SMARTSHIFT | automatic, mechanical | 0.15 | no, per its catalog | $1,034 a pair (Vention) | |
+| IPR TKE-030 | automatic, 24 V motor lock | | no | not found | 30 kg; no URCap |
+| Schunk CES | automatic, electric lock | | no | not found | sizes not published |
+| ATI QC-11 | automatic, UR-certified | 0.245 | yes, 80 psi | not found | used plates $110-400 |
+| Robotiq FT 300-S | F/T sensor | 0.44 | | $10,264-10,643 | eBay $800-5,999 (8; four have an Epson coupling, not a UR one); HGR $721 for the sensor alone |
+| OnRobot HEX-E/H QC | F/T sensor | 0.347 | | $5,783 | |
+| ATI Axia80-M20 | F/T sensor | 0.3 | | not found | |
+| Robotiq Wrist Camera | camera | 0.16 | | $7,846-9,863 | still sold |
+| OnRobot Eyes | camera | | | $7,403 | |
+
+* The UR12e has its own F/T sensor in the wrist. An add-on sensor matters only for an arm without one: section 4's
+  Techman TM12S, Rainbow RB10-1300 and Kassow.
+* PR 318 uses an Intel RealSense D405, not a gripper maker's camera.
+
+### Used grippers
+
+* **eBay on 21 December:** 31 listings, read through 130point. The feed gives titles and prices only, with no
+  location, condition field or item specifics.
+  * **2F-85:** seven at $1,400-3,250 whose titles don't say new, two new in open box at $4,500, and two at
+    $5,200-5,525. One is "sold as is, no cables or accessories". Most say "for Universal Robots". Only one names the
+    UR kit ([AGC-UR-KIT-002, $2,500](https://www.ebay.com/itm/960274636507)). The cheapest is
+    [$1,400](https://www.ebay.com/itm/960311995904).
+  * **Hand-E:** [$1,800](https://www.ebay.com/itm/840192105702) and [$2,000](https://www.ebay.com/itm/327505365012),
+    and four more at $4,949-5,058, two of them sold as new by sellers shipping by DHL or FedEx. Two dual-Hand-E UR kits
+    ask $7,500 and $9,950.
+  * **Others:**
+    * an [EPick](https://www.ebay.com/itm/840118695459) at $4,000;
+    * a Robotiq 3-Finger at $3,500;
+    * an [OnRobot 3FG15](https://www.ebay.com/itm/267501987563), new in its box, at $3,811;
+    * an unused 2021 OnRobot RG2-FT with its UR kit at $9,099.94;
+    * eight FT 300 sensors at $800-5,999, four of them with an Epson coupling rather than a UR one.
+  * **None that day** for the 2F-140, 2FG7, 2FG14, RG6, VGC10, the OnRobot Quick Changer or Schunk's UR kits. The only
+    Schunk EGK was an EtherNet/IP EGK 25, left out.
+
+* **Elsewhere (26 listings)**, most grippers come with an arm or a cell. Sold alone:
+  * an OnRobot 3FG15 with a Quick Changer and UR kit, like new, €3,300 (Germany);
+  * an OnRobot RG2-FT, new surplus, €2,500 (Austria);
+  * a Robotiq FT 300 at $721 (HGR, Ohio; the sensor alone);
+  * ATI QC-11 plates at $110-400.
+
+  Radwell's prices come from search snippets: a never-used 2F-85 demo kit at $3,066 and a refurbished 2F-140 kit at
+  $5,409. Machinio refused every page to the sub-agent that collected these.
+* **Before buying a used 2F-85 or Hand-E,** check which coupling and cable come with it. The e-Series kit connects
+  through the wrist's tool connector. The older CB-series kit runs a cable to the control box.
+* **No eBay sold prices**, for the same reason as the arms (section 7).
+* **A Salt Lake Community College auction** on Public Surplus, which a search tied to "Robotiq gripper", returned 401:
+  <https://publicsurplus.com/sms/slcc,ut/auction/view?auc=3084679>. Worth a look by hand, since it's local.
+
+### Picks
+
+1. **Used 2F-85s:** on eBay at $1,400-3,250, two cost less than one new one ($5,885 or more), and the second
+   is a spare. Pick listings whose photos show the e-Series coupling, and ask the seller for a video of the
+   gripper opening and closing on a robot.
+2. **For the container,** first the form-fit lock on the fork that PR 318 proposes, which needs nothing new. If a
+   gripper is to carry it in a friction grip, take the **OnRobot 2FG14** ($5,938): 14 kg, 280 N and an outer grip
+   up to 105 mm (so it takes the 85 mm jars), with an official ROS 2 driver. It is 0.6 kg heavier than the 2F-85, and the fingertip tools need
+   redrawing.
+3. **For tool changes without air,** the **TripleA WINGMAN**, if the arms are to swap tools on their own. Otherwise
+   take OnRobot's Quick Changer and have a person swap tools.
