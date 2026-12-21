@@ -1219,6 +1219,37 @@ jobs:
           command -v claude >/dev/null || npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
           python3 "$RUNNER_TEMP/pick_seat.py"
 
+      # The backup seat for the same-job retry below (as the plain job's "Pick another
+      # seat for the retry"), picked here, before root is dropped and before the session
+      # runs, so no step after the session holds every seat's token.
+      # The retry probes only the seats the first pick had not tried yet.
+      - name: Pick a backup seat for a retry
+        id: pick2
+        env:
+          # Only the pool's own tokens, named one by one (GitHub flags workflows
+          # that pass toJSON(secrets) to a step as possibly malicious).
+          TOK_STERLING: ${{ secrets.CLAUDE_TOKEN_STERLING }}
+          TOK_MONGOOSE: ${{ secrets.CLAUDE_TOKEN_MONGOOSE }}
+          TOK_ELEPHANT: ${{ secrets.CLAUDE_TOKEN_ELEPHANT }}
+          TOK_DOLPHIN: ${{ secrets.CLAUDE_TOKEN_DOLPHIN }}
+          TOK_GOSHAWK: ${{ secrets.CLAUDE_TOKEN_GOSHAWK }}
+          TOK_HEDGEHOG: ${{ secrets.CLAUDE_TOKEN_HEDGEHOG }}
+          TOK_MEERKAT: ${{ secrets.CLAUDE_TOKEN_MEERKAT }}
+          TOK_MOOSE: ${{ secrets.CLAUDE_TOKEN_MOOSE }}
+          TOK_NEWT: ${{ secrets.CLAUDE_TOKEN_NEWT }}
+          TOK_PANTHER: ${{ secrets.CLAUDE_TOKEN_PANTHER }}
+          TOK_PARROT: ${{ secrets.CLAUDE_TOKEN_PARROT }}
+          TOK_OTTER: ${{ secrets.CLAUDE_TOKEN_OTTER }}
+          TOK_FALCON: ${{ secrets.CLAUDE_TOKEN_FALCON }}
+          TOK_BADGER: ${{ secrets.CLAUDE_TOKEN_BADGER }}
+          TOK_KOALA: ${{ secrets.CLAUDE_TOKEN_KOALA }}
+          TOK_LLAMA: ${{ secrets.CLAUDE_TOKEN_LLAMA }}
+          TOK_NARWHAL: ${{ secrets.CLAUDE_TOKEN_NARWHAL }}
+          TOK_PENGUIN: ${{ secrets.CLAUDE_TOKEN_PENGUIN }}
+          MODEL: ${{ steps.select.outputs.fallback_model || steps.select.outputs.model }}
+          SKIP_SEATS: ${{ steps.pick.outputs.tried }}
+        run: python3 "$RUNNER_TEMP/pick_seat.py"
+
       # The runner process still holds this job's secrets in memory. Without
       # root, and with ptrace limited to root, nothing in the session can read
       # that memory. Docker access amounts to root, so it goes as well.
@@ -1235,6 +1266,8 @@ jobs:
       # show_full_output and display_report stay off: the repo is public, and
       # the session's output includes ORC paths, job ids and queue listings.
       - name: Run Claude Code
+        id: claude
+        continue-on-error: true
         uses: anthropics/claude-code-action@v1
         env:
           # Upload-only request links for the Box and OneDrive copies of ORC bundles
@@ -1264,6 +1297,459 @@ jobs:
             --permission-mode bypassPermissions
             --thinking-display summarized
 
+      # Did the first attempt die because its allowance was spent, or for some
+      # ordinary reason? A failed run still writes its execution JSON and still
+      # sets the execution_file output, and the answer is in the run's own error
+      # records: an "api_error" result carrying HTTP 429, and a rate_limit_event
+      # whose status is "rejected".
+      #
+      # Only those error records are searched, never the transcript, so a
+      # comment that happens to discuss usage limits cannot trigger a retry.
+      #
+      # Besides retry/reason, this step emits "note": one line for the next
+      # step to append to the first attempt's comment. Empty means the comment
+      # is left alone.
+      - name: Check whether the model ran out of credits
+        id: billing
+        if: ${{ !cancelled() && steps.claude.outcome == 'failure' }}
+        env:
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
+          PRIMARY_MODEL_RESOLVED: ${{ steps.select.outputs.model }}
+          FALLBACK_MODEL_RESOLVED: ${{ steps.select.outputs.fallback_model }}
+          SEAT: ${{ steps.pick.outputs.seat }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+
+          path = os.environ.get("EXECUTION_FILE", "")
+          primary = os.environ.get("PRIMARY_MODEL_RESOLVED", "") or "the primary model"
+          fallback = os.environ.get("FALLBACK_MODEL_RESOLVED", "")
+          retry_any = os.environ.get("RETRY_ON_ANY_FAILURE", "false").lower() == "true"
+
+          # The CLI's own wording for a spent allowance, plus the API's
+          # credit-balance wording.
+          BILLING = re.compile(
+              r"out of (usage |extra )?credits|out of extra usage"
+              r"|credit balance (is )?too low|(reached|hit) your .{0,40}limit"
+              r"|usage limit reached|requires usage credits|out of usage"
+              r"|seat type doesn.t include usage|usage allocation has been disabled"
+              r"|monthly spend limit",
+              re.I,
+          )
+
+          # The CLI's wording when a model's safeguards (Fable's classifiers)
+          # refuse a request. These fire on ordinary work too, and the model
+          # named in the message can't continue, so it is worth one retry on
+          # the fallback model.
+          SAFEGUARD = re.compile(
+              r"safeguards (flagged|stopped)|can.t respond to this message with"
+              r"|model_refusal",
+              re.I,
+          )
+
+          messages = []
+          if path and os.path.isfile(path):
+              try:
+                  messages = json.load(open(path))
+              except Exception as exc:
+                  print(f"Could not parse {path}: {exc}")
+          else:
+              print(f"No execution file to inspect (execution_file={path!r})")
+
+          billing = False
+          reason = "the failure does not look like a spent allowance"
+
+          for m in messages:
+              if m.get("type") == "rate_limit_event":
+                  info = m.get("rate_limit_info") or {}
+                  if info.get("status") == "rejected":
+                      billing = True
+                      reason = (
+                          f"rate_limit_event rejected: {info.get('rateLimitType')}"
+                          f" (overage {info.get('overageStatus')}"
+                          f"/{info.get('overageDisabledReason')})"
+                      )
+
+          # Safeguard notices the CLI wrote into the run ("... safeguards
+          # stopped the response above"). Only non-model records are read.
+          flagged = False
+          notices = sum(
+              1 for m in messages
+              if m.get("type") not in ("assistant", "user")
+              and SAFEGUARD.search(str(m.get("content", "")))
+          )
+
+          results = [m for m in messages if m.get("type") == "result"]
+          if results and results[-1].get("is_error"):
+              last = results[-1]
+              text = " ".join(str(last.get(k, "")) for k in ("result", "errors"))
+              status = last.get("api_error_status")
+              if status in (402, 429) or BILLING.search(text):
+                  billing = True
+                  reason = f"HTTP {status}: {last.get('result') or last.get('errors')}"
+              elif SAFEGUARD.search(text) or notices:
+                  flagged = True
+                  reason = f"{primary}'s safeguards flagged the request: {text}"
+              # Diagnostics for the log. Only the final error record is
+              # printed, and its text only when it reads as an API or CLI
+              # error, so a model's own last message never reaches the log.
+              looks_like_error = bool(
+                  status or text.lstrip().startswith("API Error")
+                  or BILLING.search(text) or SAFEGUARD.search(text)
+              )
+              shown = text if looks_like_error else f"(withheld: {len(text)} characters that don't read as an API error)"
+              print(
+                  f"Final result record: subtype={last.get('subtype')}"
+                  f" api_error_status={status} num_turns={last.get('num_turns')}"
+                  f" duration_ms={last.get('duration_ms')}"
+              )
+              print("Final error text: " + re.sub(r"\s+", " ", shown).strip()[:1000])
+          print(f"Safeguard notices in the run: {notices}")
+
+          if not messages:
+              reason = "no execution file, so the cause is unknown"
+
+          # A spent allowance belongs to one seat, so with a seat pool the
+          # retry can stay on the same model and move to another seat.
+          seat = os.environ.get("SEAT", "")
+          retry_model = fallback or primary
+          retry = (
+              (billing and bool(fallback or seat))
+              or (flagged and bool(fallback) and fallback != primary)
+              or (retry_any and bool(fallback))
+          )
+          if not fallback and not seat:
+              reason += "; no fallback model or seat pool is configured"
+          elif retry_any and not billing:
+              reason += "; retrying anyway because RETRY_ON_ANY_FAILURE is true"
+
+          if billing and retry:
+              where = f"seat {seat} (`{primary}`)" if seat else f"`{primary}`"
+              how = " on another seat from the pool" if seat else ""
+              note = (f"Out of usage credits on {where}. Retrying with"
+                      f" `{retry_model}`{how} in this same job; the retry posts its own"
+                      " progress comment in this thread.")
+          elif billing:
+              note = (f"Out of usage credits for `{primary}`, and there is no"
+                      " seat pool or different fallback model, so there is no retry.")
+          elif flagged and retry:
+              note = (f"`{primary}`'s safeguards flagged this request, which also"
+                      f" happens with ordinary work. Retrying with `{retry_model}` in"
+                      " this same job; the retry posts its own progress comment in"
+                      " this thread.")
+          elif flagged:
+              note = (f"`{primary}`'s safeguards flagged this request, and there is"
+                      " no different fallback model to retry with.")
+          elif retry:
+              note = (f"The `{primary}` attempt failed with something other"
+                      f" than a spent allowance. Retrying with `{fallback}` in"
+                      " this same job (RETRY_ON_ANY_FAILURE is on); the retry"
+                      " posts its own progress comment in this thread.")
+          else:
+              note = ""
+
+          reason = re.sub(r"\s+", " ", reason).strip()[:300]
+          note = re.sub(r"\s+", " ", note).strip()
+          print(f"Allowance spent: {billing}")
+          print(f"Safeguards flagged: {flagged}")
+          print(f"Retry with {retry_model if retry else '(none)'}: {retry}")
+          print(f"Reason: {reason}")
+          print(f"Note: {note or '(none)'}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"retry={'true' if retry else 'false'}\n")
+              fh.write(f"reason={reason}\n")
+              fh.write(f"note={note}\n")
+              cause = ("when its allowance ran out" if billing else
+                       "when the model's safeguards flagged the request" if flagged else
+                       "with an error")
+              fh.write(f"cause={cause}\n")
+          PY
+
+      # The first attempt's comment currently ends at "Claude encountered an
+      # error". Append one line saying why and what the job is doing about it,
+      # so the thread explains itself while the retry spins up. The comment is
+      # found by the run link it carries: at this point only the first attempt
+      # has posted a comment holding this run's id. On
+      # pull_request_review_comment events the tracking comment is a reply in
+      # the review thread, which lives on a different endpoint than issue and
+      # PR conversation comments. Editing either needs the write permissions
+      # declared at the top of the job.
+      - name: Explain the failure on the first attempt's comment
+        if: ${{ !cancelled() && steps.billing.outputs.note != '' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTE: ${{ steps.billing.outputs.note }}
+          RUN_MARK: /actions/runs/${{ github.run_id }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request_review_comment" ]]; then
+            number=$(jq -r '.pull_request.number' "$GITHUB_EVENT_PATH")
+            list="repos/$GITHUB_REPOSITORY/pulls/$number/comments"
+            edit="repos/$GITHUB_REPOSITORY/pulls/comments"
+          else
+            number=$(jq -r '.issue.number // .pull_request.number' "$GITHUB_EVENT_PATH")
+            list="repos/$GITHUB_REPOSITORY/issues/$number/comments"
+            edit="repos/$GITHUB_REPOSITORY/issues/comments"
+          fi
+          comment_id=$(gh api --paginate "$list" \
+            --jq '.[] | select(.user.type == "Bot") | select(.body | contains(env.RUN_MARK)) | .id' \
+            | head -n1)
+          if [[ -z "$comment_id" ]]; then
+            echo "No comment from this run found under $list, so there is nothing to annotate."
+            exit 0
+          fi
+          body=$(gh api "$edit/$comment_id" --jq .body)
+          printf -v new_body '%s\n\n> [!WARNING]\n> %s' "$body" "$NOTE"
+          gh api -X PATCH "$edit/$comment_id" -f body="$new_body" --jq .id >/dev/null
+          echo "Annotated comment $comment_id: $NOTE"
+
+      # The first attempt left its GitHub App token in origin's URL and
+      # revoked it on exit. The retry's branch setup runs `git fetch` before
+      # it configures its own auth, so that dead token made every retry die
+      # in branch setup ("Invalid username or token"). Point origin back at
+      # the plain URL with the job's own token, as actions/checkout does; the
+      # retry then replaces this with its own token as usual.
+      - name: Reset git auth for the retry
+        if: ${{ !cancelled() && steps.billing.outputs.retry == 'true' }}
+        env:
+          JOB_TOKEN: ${{ github.token }}
+        run: |
+          git remote set-url origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          basic=$(printf 'x-access-token:%s' "$JOB_TOKEN" | base64 -w0)
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ${basic}"
+          git ls-remote --heads origin main >/dev/null && echo "origin reachable with the job token"
+
+          # The first attempt can leave uncommitted files, and the retry's branch
+          # setup then can't check out its base ("Your local changes ... would be
+          # overwritten by checkout"; byu-finances issue 131, run 45967038494).
+          # Keep them in a local commit on a claude/ branch, where the retry's
+          # prompt tells it to look, so the tree is clean.
+          # - Changes to tracked files are committed.
+          # - Ignored files are never added (git honours .gitignore).
+          # - Each untracked file is checked first. Names that look like
+          #   credentials, caches and virtualenvs, nested git repositories, files
+          #   over 5 MB and anything past the 300th new file are moved to
+          #   $RUNNER_TEMP/first-attempt-set-aside instead (same job, so the
+          #   retry can still reach them). Only their paths are logged, and the
+          #   commit message lists them. Nothing is pushed here.
+          if [ -n "$(git status --porcelain)" ]; then
+            wip="claude/first-attempt-wip-${GITHUB_RUN_ID}"
+            aside="${RUNNER_TEMP}/first-attempt-set-aside"
+            git switch -q -c "$wip"
+            git add -u
+            kept=0
+            notes="$(mktemp)"
+            while IFS= read -r -d '' f; do
+              reason=""
+              case "/$f" in
+                */) reason="a nested git repository" ;;
+                */.env|*/.env.*|*.pem|*.key|*.p12|*.pfx|*/id_rsa*|*/id_ed25519*|*/.netrc|*/.npmrc|*/.pypirc|*credential*|*secret*|*token*|*cookie*|*storage_state*|*storage-state*|*/state.json|*.pickle|*.pkl|*/settings.local.json|*.har)
+                  reason="the name looks like a credential" ;;
+                */.venv/*|*/venv/*|*/node_modules/*|*/__pycache__/*|*.pyc|*/.cache/*|*/.pytest_cache/*|*/.mypy_cache/*|*/.ruff_cache/*|*/.ipynb_checkpoints/*|*.egg-info/*|*/.tox/*)
+                  reason="a cache or virtualenv" ;;
+              esac
+              if [ -z "$reason" ] && [ -f "$f" ] && [ "$(stat -c %s "$f")" -gt 5242880 ]; then
+                reason="over 5 MB"
+              fi
+              if [ -z "$reason" ] && [ "$kept" -ge 300 ]; then
+                reason="past the 300th new file"
+              fi
+              if [ -n "$reason" ]; then
+                mkdir -p "$aside/$(dirname "$f")"
+                mv "$f" "$aside/${f%/}"
+                echo "- ${f} (${reason})" >> "$notes"
+              else
+                git add -- "$f"
+                kept=$((kept + 1))
+              fi
+            done < <(git ls-files -z --others --exclude-standard)
+            if [ -s "$notes" ]; then
+              echo "Set aside in $aside, not committed:"
+              cat "$notes"
+            fi
+            if git diff --cached --quiet; then
+              echo "Nothing left to commit after setting files aside"
+            else
+              {
+                echo "First attempt's uncommitted changes (run ${GITHUB_RUN_ID}), kept for the retry"
+                if [ -s "$notes" ]; then
+                  echo
+                  echo "Set aside in $aside, not committed:"
+                  cat "$notes"
+                fi
+              } > "${notes}.msg"
+              git -c user.name="claude[bot]" -c user.email="41898282+claude[bot]@users.noreply.github.com" \
+                commit -q --no-verify -F "${notes}.msg"
+              echo "Kept the first attempt's changes on local branch $wip ($(git rev-parse --short HEAD)): tracked changes and $kept new files"
+            fi
+            if [ -n "$(git status --porcelain)" ]; then
+              echo "::warning::The tree still isn't clean after keeping the first attempt's changes"
+              git status --short | head -20
+            fi
+          else
+            echo "The first attempt left no uncommitted changes"
+          fi
+
+      # The action pins a comment-triggered PR run to the version the commenter
+      # saw: it won't start if the branch's latest push is at or after the
+      # trigger ("PR #N was updated after the trigger"). If the first attempt
+      # pushed to the PR branch before it failed, that check refused the retry,
+      # which then did nothing (byu-vcl PR 394, run 45781437965). This step
+      # moves the retry's trigger time to just after the first attempt's last
+      # push, and only when every push since the trigger was a plain push by
+      # the Claude app, chained from the head the trigger saw, the trigger
+      # comment wasn't edited, and nobody but a bot has posted in the thread
+      # since. Otherwise it changes nothing and the action decides.
+      #
+      # How: the line where the action takes its trigger time
+      # (src/modes/tag/index.ts in the copy the retry runs) is pointed at
+      # CLAUDE_RETRY_TRIGGER_TIME, set through GITHUB_ENV. Rewriting the event
+      # payload file doesn't work: the runner rewrites event.json before every
+      # action step (digital-alloy-lab PR 249, run 45933150247). If the action's
+      # line isn't there exactly once, nothing is changed.
+      - name: Let the retry build on the first attempt's pushes
+        if: ${{ !cancelled() && steps.billing.outputs.retry == 'true' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, subprocess, sys
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          event_name = os.environ["GITHUB_EVENT_NAME"]
+          path = os.environ["GITHUB_EVENT_PATH"]
+          ev = json.load(open(path))
+
+          def api(route):
+              out = subprocess.run(["gh", "api", route], capture_output=True, text=True, check=True).stdout
+              return json.loads(out)
+
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
+              fh.write("CLAUDE_RETRY_TRIGGER_TIME=\n")
+
+          def stop(msg):
+              print(f"Leaving the trigger time alone: {msg}")
+              sys.exit(0)
+
+          def ts(s):
+              return datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+          if event_name == "issue_comment" and ev.get("issue", {}).get("pull_request"):
+              obj, field, number = "comment", "created_at", ev["issue"]["number"]
+              comment_route = f"repos/{repo}/issues/comments/{ev['comment']['id']}"
+          elif event_name == "pull_request_review_comment":
+              obj, field, number = "comment", "created_at", ev["pull_request"]["number"]
+              comment_route = f"repos/{repo}/pulls/comments/{ev['comment']['id']}"
+          elif event_name == "pull_request_review":
+              obj, field, number = "review", "submitted_at", ev["pull_request"]["number"]
+              comment_route = None
+          else:
+              stop("not a comment or review on a PR")
+
+          trigger = ts(ev[obj][field])
+          pr = api(f"repos/{repo}/pulls/{number}")
+          if pr["state"] != "open":
+              stop("the PR is not open")
+          if pr["head"]["repo"] is None or pr["head"]["repo"]["full_name"] != repo:
+              stop("the PR's branch is not in this repo")
+          branch, head = pr["head"]["ref"], pr["head"]["sha"]
+
+          pushes = api(f"repos/{repo}/activity?ref=refs/heads/{branch}&per_page=100")
+          if not pushes or pushes[0]["after"] != head:
+              stop("the branch's push record doesn't end at the PR head")
+          if ts(pushes[0]["timestamp"]) < trigger:
+              stop("nothing was pushed after the trigger")
+
+          after = [p for p in pushes if ts(p["timestamp"]) >= trigger]
+          before = [p for p in pushes if ts(p["timestamp"]) < trigger]
+          if not before:
+              stop("no push before the trigger in the record")
+          for p in after:
+              if p.get("activity_type") != "push" or (p.get("actor") or {}).get("login") != "claude[bot]":
+                  stop(f"a push after the trigger was a {p.get('activity_type')} by {(p.get('actor') or {}).get('login')}")
+          chain = after + [before[0]]
+          for newer, older in zip(chain, chain[1:]):
+              if newer["before"] != older["after"]:
+                  stop("the pushes after the trigger don't chain from the head the trigger saw")
+
+          if comment_route:
+              c = api(comment_route)
+              if c["updated_at"] != c["created_at"]:
+                  stop("the trigger comment was edited")
+
+          def human_since(items, key):
+              return [i for i in items if (i.get("user") or {}).get("type") != "Bot" and i.get(key) and ts(i[key]) >= trigger]
+
+          since = f"since={ev[obj][field]}"
+          people = human_since(api(f"repos/{repo}/issues/{number}/comments?{since}&per_page=100"), "created_at")
+          people += human_since(api(f"repos/{repo}/pulls/{number}/comments?{since}&per_page=100"), "created_at")
+          people += [r for r in human_since(api(f"repos/{repo}/pulls/{number}/reviews?per_page=100"), "submitted_at")
+                     if r.get("id") != ev.get("review", {}).get("id")]
+          if comment_route:
+              people = [p for p in people if p.get("id") != ev["comment"]["id"]]
+          if people:
+              stop(f"{len(people)} comment(s) or review(s) by people since the trigger")
+
+          new = (ts(pushes[0]["timestamp"]) + datetime.timedelta(seconds=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+          src_path = os.path.join(os.path.dirname(os.environ["RUNNER_WORKSPACE"]), "_actions", "anthropics",
+                                  "claude-code-action", "v1", "src", "modes", "tag", "index.ts")
+          old_line = "const triggerTime = await resolveTriggerTimestamp(context, octokit);"
+          new_line = ("const triggerTime = process.env.CLAUDE_RETRY_TRIGGER_TIME || "
+                      "(await resolveTriggerTimestamp(context, octokit));")
+          if not os.path.isfile(src_path):
+              stop(f"the action's source isn't at {src_path}")
+          src = open(src_path, encoding="utf-8").read()
+          if src.count(old_line) != 1:
+              stop("the action's trigger-time line has changed, so the action's own check decides")
+          with open(src_path, "w", encoding="utf-8") as fh:
+              fh.write(src.replace(old_line, new_line))
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
+              fh.write(f"CLAUDE_RETRY_TRIGGER_TIME={new}\n")
+          print(f"The first attempt pushed {len(after)} time(s) to {branch} after the trigger "
+                f"({before[0]['after'][:7]} -> {head[:7]}), all plain pushes by claude[bot]. "
+                f"The retry's trigger time is now {new} (was {trigger:%Y-%m-%dT%H:%M:%SZ}).")
+          PY
+
+      - name: Run Claude Code on the fallback model
+        id: fallback
+        if: ${{ !cancelled() && steps.billing.outputs.retry == 'true' }}
+        uses: anthropics/claude-code-action@v1
+        env:
+          # Upload-only request links for the Box and OneDrive copies of ORC bundles
+          # (CLAUDE.md, ORC provenance). Read on the runner only, never sent to ORC.
+          BOX_ORC_UPLOAD_LINK: ${{ secrets.BOX_ORC_UPLOAD_LINK }}
+          ONEDRIVE_ORC_UPLOAD_LINK: ${{ secrets.ONEDRIVE_ORC_UPLOAD_LINK }}
+          # Recipients for the age-encrypted ORC artifacts (CLAUDE.md, ORC provenance). Public keys.
+          ORC_DATA_AGE_RECIPIENT: ${{ vars.ORC_DATA_AGE_RECIPIENT }}
+          CLAUDE_TRANSCRIPT_AGE_RECIPIENT: ${{ vars.CLAUDE_TRANSCRIPT_AGE_RECIPIENT || 'age1kf0wgmqu2h03tmr3v5q48ql4dwafyhf7m7fdamhlns7kdlqv03kq2e69pf' }}
+        with:
+          claude_code_oauth_token: ${{ secrets[format('CLAUDE_TOKEN_{0}', steps.pick2.outputs.seat)] || secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # claude-code-action v1.0.273+ denies python, pip, node and other code-running
+          # commands on PRs whose author lacks write access, and treats every bot as such.
+          # Lift that only for PRs the Claude app opened (in-repo branches that only
+          # writers can push to); everyone else's PRs keep the guard.
+          restrict_untrusted_prs: ${{ (github.event.issue.user.login || github.event.pull_request.user.login) == 'claude[bot]' && 'false' || 'true' }}
+          trigger_phrase: ${{ steps.select.outputs.phrase }}
+          # Needed alongside prompt: keeps tag mode, so the task still comes
+          # from the triggering comment and the prompt below is added to it.
+          track_progress: true
+          additional_permissions: |
+            actions: read
+          branch_prefix: claude/retry-
+          prompt: |
+            An SSH connection to BYU's supercomputer (ORC) is open for this job. Run commands there with `ssh orc 'bash -lc "<command>"'`. See "BYU supercomputer (ORC)" in CLAUDE.md and hpc/README.md before using it. Other ORC sessions of this repo may be running at the same time: keep this session's ORC work in its own folder, `~/vcl_hpc/runs/${{ github.event.issue.number || github.event.pull_request.number }}-${{ github.run_id }}`, as CLAUDE.md describes.
+
+            An earlier attempt at this same task ran on ${{ steps.select.outputs.model }} and stopped ${{ steps.billing.outputs.cause || 'when its allowance ran out' }}. You are the retry, running on ${{ steps.select.outputs.fallback_model || steps.select.outputs.model }} with a different seat. Before you start, check this thread for anything that attempt already posted, and check the claude/ branches left in this checkout (git branch --list 'claude/*') for anything it committed, whether or not it pushed; carry on from there rather than redoing it. Its progress comment is the one above yours that reports an error.
+          claude_args: |
+            --model ${{ steps.select.outputs.fallback_model || steps.select.outputs.model }}
+            --effort ${{ steps.select.outputs.effort }}
+            --permission-mode bypassPermissions
+            --thinking-display summarized
+
+
       # Whatever the session left in $RUNNER_TEMP/orc-artifacts/ goes out as one artifact, for
       # orc-data.yml. The repo is public and anyone signed in can download its artifacts, so only
       # .age files and MANIFEST.csv (names, sizes, sha256) may be there; anything else stops the upload.
@@ -1288,3 +1774,38 @@ jobs:
       - name: Close the ORC connection
         if: always()
         run: ssh -O exit orc 2>/dev/null || true
+
+      # continue-on-error above hides the first attempt's failure from the job
+      # status, so put it back when nothing succeeded.
+      - name: Fail if no attempt succeeded
+        if: ${{ !cancelled() && steps.claude.outcome == 'failure' && steps.fallback.outcome != 'success' }}
+        env:
+          REASON: ${{ steps.billing.outputs.reason }}
+          RETRIED: ${{ steps.billing.outputs.retry }}
+        run: |
+          echo "First attempt (${{ steps.select.outputs.model }}) failed: $REASON"
+          if [[ "$RETRIED" == "true" ]]; then
+            echo "Retry on ${{ steps.select.outputs.fallback_model || steps.select.outputs.model }} (seat ${{ steps.pick2.outputs.seat || 'CLAUDE_CODE_OAUTH_TOKEN' }}) also failed."
+          fi
+          exit 1
+
+  # The ORC handle ("claude-orc" in place of "claude" in the tag) starts a
+  # Claude session with an open SSH connection to BYU's supercomputer (Office
+  # of Research Computing, ORC). Ported from sparks-baird/matsci-opt-benchmarks,
+  # where the same job runs. See "BYU supercomputer (ORC)" in CLAUDE.md and
+  # hpc/README.md.
+  #
+  # Gates, any one of which stops a run:
+  #   1. The `if:` below: only the ORC handle, and only from sgbaird.
+  #   2. The byu-rc environment holds the ORC login and waits for sgbaird to
+  #      approve every run (Actions tab -> the waiting run -> Review
+  #      deployments). Set it to deploy from main only, as the other
+  #      environments here are, so a workflow pushed on another branch can't
+  #      read its secrets.
+  #   3. One session per thread (concurrency below); a second ping in the
+  #      same thread waits. Other threads' sessions run at the same time.
+  # The "Connect to ORC" step asks in the thread for a verification code and
+  # logs in with the environment's password. The session gets the open
+  # connection (ssh orc ...), never the password. A login with no accepted code
+  # within 15 minutes fails the job, and nothing retries it. There is no retry
+  # on a spent allowance here either: ping again instead.
