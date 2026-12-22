@@ -1,0 +1,324 @@
+{
+ "file": ".5081.0.gcode",
+ "md5": "0ac048318d2a15e16ee1347e40cb1852",
+ "header": {
+  "model printing time": "1h 53m 47s; total estimated time: 1h 59m 45s",
+  "total layer number": "100",
+  "total filament length [mm]": "17711.68",
+  "total filament volume [cm^3]": "42601.58",
+  "total filament weight [g]": "53.68",
+  "model label id": "165,187,209,231,308,330,352,374",
+  "object max height": "19.00,20.00,8.80,3.20,19.00,20.00,8.80,3.20",
+  "filament_density": "1.26",
+  "filament_diameter": "1.75",
+  "max_z_height": "20.00",
+  "filament": "1",
+  "support_material_on_wipe_tower": "0"
+ },
+ "config": {
+  "printer_model": "Bambu Lab A1 mini",
+  "printer_settings_id": "Bambu Lab A1 mini 0.4 nozzle",
+  "print_settings_id": "0.20mm Standard @BBL A1M",
+  "filament_settings_id": "\"Bambu PLA Basic @BBL A1M\"",
+  "nozzle_diameter": "0.4",
+  "curr_bed_type": "Textured PEI Plate",
+  "layer_height": "0.2",
+  "initial_layer_print_height": "0.2",
+  "wall_loops": "4",
+  "sparse_infill_density": "30%",
+  "sparse_infill_pattern": "grid",
+  "top_shell_layers": "5",
+  "bottom_shell_layers": "3",
+  "elefant_foot_compensation": "0.15",
+  "enable_support": "0",
+  "support_type": "tree(auto)",
+  "support_on_build_plate_only": "0",
+  "support_threshold_angle": "30",
+  "brim_type": "auto_brim",
+  "filament_type": "PLA",
+  "filament_colour": "#00AE42",
+  "nozzle_temperature": "220",
+  "nozzle_temperature_initial_layer": "220",
+  "textured_plate_temp": "65",
+  "textured_plate_temp_initial_layer": "65",
+  "enable_prime_tower": "0",
+  "timelapse_type": "0",
+  "xy_hole_compensation": "0",
+  "xy_contour_compensation": "0",
+  "enable_arc_fitting": "1",
+  "seam_position": "aligned",
+  "fan_max_speed": "80",
+  "filament_max_volumetric_speed": "21"
+ },
+ "objects": {
+  "base_compact#1": {
+   "label_id": 165,
+   "max_height_mm": 19.0,
+   "layer1_box_xy": [
+    115.4,
+    163.6,
+    120.4,
+    163.6
+   ],
+   "layer1_size_mm": [
+    48.2,
+    43.2
+   ],
+   "features": {
+    "Bottom surface": 353,
+    "Bridge": 728,
+    "Floating vertical shell": 541,
+    "Gap infill": 3907,
+    "Inner wall": 4462,
+    "Internal solid infill": 3676,
+    "Outer wall": 3902,
+    "Overhang wall": 24,
+    "Sparse infill": 1484,
+    "Top surface": 1178
+   }
+  },
+  "collar#1": {
+   "label_id": 187,
+   "max_height_mm": 20.0,
+   "layer1_box_xy": [
+    66.7,
+    110.58,
+    118.68,
+    164.8
+   ],
+   "layer1_size_mm": [
+    43.87,
+    46.11
+   ],
+   "features": {
+    "Bottom surface": 80,
+    "Bridge": 607,
+    "Floating vertical shell": 1286,
+    "Gap infill": 2715,
+    "Inner wall": 10524,
+    "Internal solid infill": 3287,
+    "Outer wall": 3882,
+    "Overhang wall": 95,
+    "Sparse infill": 1347,
+    "Support": 4110,
+    "Support interface": 970,
+    "Top surface": 466
+   },
+   "support": {
+    "z_mm": [
+     0.2,
+     2.8
+    ],
+    "box_xy": [
+     66.7,
+     110.58,
+     118.68,
+     164.8
+    ]
+   }
+  },
+  "frame_v2#1": {
+   "label_id": 209,
+   "max_height_mm": 8.8,
+   "layer1_box_xy": [
+    115.4,
+    163.6,
+    16.4,
+    59.6
+   ],
+   "layer1_size_mm": [
+    48.2,
+    43.2
+   ],
+   "features": {
+    "Bottom surface": 425,
+    "Bridge": 576,
+    "Floating vertical shell": 966,
+    "Gap infill": 3119,
+    "Inner wall": 3810,
+    "Internal solid infill": 4622,
+    "Outer wall": 1410,
+    "Sparse infill": 1910,
+    "Top surface": 577
+   }
+  },
+  "magnet_carrier#1": {
+   "label_id": 231,
+   "max_height_mm": 3.2,
+   "layer1_box_xy": [
+    43.4,
+    61.58,
+    145.41,
+    163.6
+   ],
+   "layer1_size_mm": [
+    18.18,
+    18.19
+   ],
+   "features": {
+    "Bottom surface": 70,
+    "Custom": 1,
+    "Floating vertical shell": 403,
+    "Gap infill": 432,
+    "Inner wall": 3108,
+    "Internal solid infill": 1296,
+    "Outer wall": 946,
+    "Sparse infill": 625,
+    "Top surface": 130
+   }
+  },
+  "base_compact#2": {
+   "label_id": 308,
+   "max_height_mm": 19.0,
+   "layer1_box_xy": [
+    115.4,
+    163.6,
+    68.4,
+    111.6
+   ],
+   "layer1_size_mm": [
+    48.2,
+    43.2
+   ],
+   "features": {
+    "Bottom surface": 354,
+    "Bridge": 728,
+    "Floating vertical shell": 540,
+    "Gap infill": 3857,
+    "Inner wall": 4462,
+    "Internal solid infill": 3672,
+    "Outer wall": 3954,
+    "Overhang wall": 24,
+    "Sparse infill": 1482,
+    "Top surface": 1182
+   }
+  },
+  "collar#2": {
+   "label_id": 330,
+   "max_height_mm": 20.0,
+   "layer1_box_xy": [
+    66.7,
+    110.58,
+    66.68,
+    112.8
+   ],
+   "layer1_size_mm": [
+    43.87,
+    46.11
+   ],
+   "features": {
+    "Bottom surface": 80,
+    "Bridge": 608,
+    "Floating vertical shell": 1282,
+    "Gap infill": 2663,
+    "Inner wall": 10524,
+    "Internal solid infill": 3263,
+    "Outer wall": 3947,
+    "Overhang wall": 95,
+    "Sparse infill": 1351,
+    "Support": 4109,
+    "Support interface": 974,
+    "Top surface": 471
+   },
+   "support": {
+    "z_mm": [
+     0.2,
+     2.8
+    ],
+    "box_xy": [
+     66.7,
+     110.58,
+     66.68,
+     112.8
+    ]
+   }
+  },
+  "frame_v2#2": {
+   "label_id": 352,
+   "max_height_mm": 8.8,
+   "layer1_box_xy": [
+    58.4,
+    106.6,
+    16.4,
+    59.6
+   ],
+   "layer1_size_mm": [
+    48.2,
+    43.2
+   ],
+   "features": {
+    "Bottom surface": 424,
+    "Bridge": 577,
+    "Floating vertical shell": 967,
+    "Gap infill": 3117,
+    "Inner wall": 3810,
+    "Internal solid infill": 4598,
+    "Outer wall": 1422,
+    "Sparse infill": 1923,
+    "Top surface": 577
+   }
+  },
+  "magnet_carrier#2": {
+   "label_id": 374,
+   "max_height_mm": 3.2,
+   "layer1_box_xy": [
+    43.4,
+    61.58,
+    80.91,
+    99.09
+   ],
+   "layer1_size_mm": [
+    18.18,
+    18.19
+   ],
+   "features": {
+    "Bottom surface": 70,
+    "Floating vertical shell": 402,
+    "Gap infill": 438,
+    "Inner wall": 3108,
+    "Internal solid infill": 1300,
+    "Outer wall": 945,
+    "Sparse infill": 617,
+    "Top surface": 130
+   }
+  }
+ },
+ "objects_with_support": [
+  "collar#1",
+  "collar#2"
+ ],
+ "objects_with_sparse_infill": [
+  "base_compact#1",
+  "base_compact#2",
+  "collar#1",
+  "collar#2",
+  "frame_v2#1",
+  "frame_v2#2",
+  "magnet_carrier#1",
+  "magnet_carrier#2"
+ ],
+ "heater_commands": [
+  "M104 S0",
+  "M104 S140",
+  "M104 S170",
+  "M104 S180",
+  "M104 S220",
+  "M109 S100 H170",
+  "M109 S140",
+  "M109 S170",
+  "M109 S180",
+  "M109 S200",
+  "M109 S220",
+  "M140 S0",
+  "M140 S65",
+  "M190 S65"
+ ],
+ "tool_commands": [
+  "M620 S0A",
+  "M620 S255",
+  "T0",
+  "T1000",
+  "T255"
+ ],
+ "layers_counted": 100
+}
