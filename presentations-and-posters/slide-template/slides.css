@@ -1,0 +1,79 @@
+/* slides.css: 16:9 slides that follow Jean-luc Doumont's rules ("Creating effective slides",
+ * Stanford, 2013; Trees, maps, and theorems). See ../principles.md for the reasoning.
+ *
+ *   - one message per slide, stated as a sentence in the title area (.message)
+ *   - the rest of the slide is evidence for that message: one visual, labelled directly
+ *   - one or two sharp alignment axes, generous empty space, no decoration
+ *   - logo on the title slide only; nothing repeated on every slide (no footers, no slide furniture)
+ *   - a wallpaper slide to leave up during Q&A, not "Questions?"
+ *
+ * Each <section class="slide"> prints as one 13.333 x 7.5 in page; build with
+ *   python ../poster-template/build.py slides.html
+ */
+@font-face { font-family: "PosterSans"; font-weight: 300; src: url("../poster-template/fonts/PosterSans-Light.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 400; src: url("../poster-template/fonts/PosterSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 400; font-style: italic; src: url("../poster-template/fonts/PosterSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 700; src: url("../poster-template/fonts/PosterSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "PosterSans"; font-weight: 900; src: url("../poster-template/fonts/PosterSans-Black.woff2") format("woff2"); }
+
+@page { size: 13.333in 7.5in; margin: 0; }
+
+:root {
+  --sw: 13.333in; --sh: 7.5in;
+  --font: "PosterSans", "Lato", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --bg: #f4f3f1; --ink: #3a3a3a; --strong: #1c1c1c; --muted: #8b8b8b; --accent: #d1452f;
+  --axis-1: 0.75in;          /* left axis: message, text, figure all start here */
+  --axis-2: 7.4in;           /* optional second axis for a text column beside a figure */
+  --top: 0.62in;             /* title area: the most prominent spot, so it holds the message */
+  --fs-message: 28pt; --fs-body: 22pt; --fs-label: 19pt;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: #777; font-family: var(--font); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.slide { width: var(--sw); height: var(--sh); position: relative; overflow: hidden; background: var(--bg);
+         color: var(--ink); font-size: var(--fs-body); line-height: 1.3; break-after: page;
+         padding: var(--top) var(--axis-1) 0.6in var(--axis-1); display: flex; flex-direction: column; }
+.slide:last-of-type { break-after: auto; }
+
+/* The message: a full sentence, sentence case, in the title area. Not a topic label. */
+.message { font-size: var(--fs-message); font-weight: 400; color: var(--strong); line-height: 1.22; margin: 0;
+           max-width: 10.5in; }
+.message b, .message strong { font-weight: 900; }
+.message .so-what { display: block; color: var(--muted); font-size: 0.78em; margin-top: 0.3em; }
+
+/* Evidence: one visual that proves the message, labelled directly (no legend, no colour key). */
+.evidence { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: flex-start; margin-top: 0.45in; }
+.evidence > img, .evidence > svg { max-width: 100%; max-height: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.evidence.split { display: grid; grid-template-columns: calc(var(--axis-2) - var(--axis-1)) 1fr; gap: 0.5in; align-items: start; }
+.evidence.split img { width: 100%; height: auto; }
+.points { list-style: none; padding: 0; margin: 0; }
+.points li { margin: 0 0 0.55em; }
+.points li .sub { display: block; color: var(--muted); font-size: var(--fs-label); }
+.label { font-size: var(--fs-label); color: var(--muted); }
+.hl { color: var(--accent); }
+
+/* Title slide: the one place for the logo and the formal title. */
+.title-slide { justify-content: center; }
+.title-slide h1 { font-size: 40pt; font-weight: 300; color: var(--strong); margin: 0 0 0.5in; max-width: 10in; line-height: 1.15; }
+.title-slide .who { font-size: var(--fs-body); }
+.title-slide .who .muted { color: var(--muted); display: block; font-size: var(--fs-label); }
+.title-slide .logo { position: absolute; right: var(--axis-1); bottom: 0.6in; height: 0.8in; }
+
+/* Divider / map slide: the talk's structure, with where we are now highlighted. */
+.divider ol { list-style: none; padding: 0; margin: auto 0; counter-reset: part; }
+.divider li { counter-increment: part; color: var(--muted); margin: 0.35em 0; font-size: 26pt; }
+.divider li::before { content: counter(part); display: inline-block; width: 1.4em; }
+.divider li.now { color: var(--accent); }
+.divider li .sub { display: block; padding-left: 1.4em; font-size: var(--fs-label); opacity: 0.85; }
+
+/* Wallpaper: what stays up during questions. An image or the logo, nothing to read. */
+.wallpaper { align-items: center; justify-content: center; padding: 0; }
+.wallpaper img { max-width: 70%; max-height: 70%; }
+
+.notes { display: none; }   /* speaker notes / handout text: kept in the source, never projected */
+
+@media screen {
+  body { display: flex; flex-direction: column; align-items: center; gap: 0.25in; padding: 0.25in 0; }
+  .slide { box-shadow: 0 0.04in 0.2in rgba(0, 0, 0, 0.35); }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slide template (Doumont rules)</title>
+<link rel="stylesheet" href="slides.css">
+</head>
+<!--
+  One <section class="slide"> per slide. Build:  python ../poster-template/build.py slides.html
+  The example slides explain the rules they follow; replace their text with your own.
+-->
+<body>
+
+<!-- Title slide: the formal title, who, where, when. The only slide with a logo. -->
+<section class="slide title-slide">
+  <h1>Formal title of the talk, which may be long and precise</h1>
+  <p class="who">Presenter Name<span class="muted">Dept. of Mechanical Engineering, Brigham Young University &middot; 2 December 2026</span></p>
+  <img class="logo" src="../poster-template/assets/logo-placeholder.svg" alt="Logo">
+</section>
+
+<!-- Map slide: show the structure up front, then come back to it at each transition
+     with the current part highlighted. -->
+<section class="slide divider">
+  <ol>
+    <li>Why the problem matters<span class="sub">what the audience gains from listening</span></li>
+    <li class="now">What we did<span class="sub">only as much method as the message needs</span></li>
+    <li>What it means<span class="sub">the conclusion, restated</span></li>
+  </ol>
+</section>
+
+<!-- Message + evidence: the title area says what to conclude; the figure proves it. -->
+<section class="slide">
+  <h2 class="message">Each slide carries <b>one message</b>, written as a full sentence where the title would go</h2>
+  <div class="evidence">
+    <img src="../poster-template/assets/example-figure.svg" alt="Example graph with labels placed directly on the lines">
+  </div>
+  <aside class="notes">Say what the axes are before you say what the data show.</aside>
+</section>
+
+<!-- Split: evidence on the left axis, a few short points on the second axis, each tied
+     visually to what it explains. -->
+<section class="slide">
+  <h2 class="message">Show the evidence on the slide and <b>say</b> the explanation, so the two channels add up</h2>
+  <div class="evidence split">
+    <img src="../poster-template/assets/example-figure.svg" alt="Example graph">
+    <ul class="points">
+      <li>Label the lines on the graph<span class="sub">a legend makes the eye travel back and forth</span></li>
+      <li>One <span class="hl">accent colour</span> for what matters<span class="sub">grey for everything else</span></li>
+      <li>Details go in the handout<span class="sub">people can't read and listen at once</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Wallpaper: leave this up during questions. Nothing to read. -->
+<section class="slide wallpaper">
+  <img src="../poster-template/assets/logo-placeholder.svg" alt="Logo">
+</section>
+
+</body>
+</html>

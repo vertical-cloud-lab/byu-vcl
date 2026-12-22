@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Example: the powder-doser poster in the portrait template (36 x 46 in)</title>
+<link rel="stylesheet" href="../../betterposter.css">
+<style>
+  @page { size: 36in 46in; margin: 0; }
+  /* The original poster's yellow punchline, kept: colour belongs in the band. */
+  .takeaway strong { color: #f8d98b; }
+  .takeaway .hat { height: 7.2in; flex: none; border: 0.12in solid #fff; }
+  .footer .qr-label { font-size: 40pt; line-height: 1.15; margin: 0; max-width: 7in; }
+  .footer .qr-label b { font-weight: 900; }
+</style>
+</head>
+<!--
+  Worked example: content and figures from the lab's own powder-doser poster
+  (https://vertical-cloud-lab.github.io/powder-doser/static/powder-doser-poster.pdf), rearranged into
+  the portrait #betterposter and following ../../../reviews/README.md. No claim here is new.
+  Build:  python ../../build.py poster.html
+-->
+<body class="layout-portrait theme-charcoal" style="--w: 36in; --h: 46in;">
+<main class="poster-page">
+
+  <header class="band takeaway region">
+    <h2 class="main-finding">AI agents designed a working <strong>$200 powder dispenser</strong> without
+      traditional CAD, but <strong>an engineer still had to fix it</strong>.</h2>
+    <img class="hat" src="cartoon.png" alt="Cartoon: an over-engineered dispenser; 'Let's turn off the anti-gravity... We're building a powder doser, not a spaceship.'">
+  </header>
+
+  <div class="body region">
+    <p class="title"><i>Spatial reasoning, the final AI frontier: agent-designed hardware for autonomous labs</i></p>
+
+    <p class="callout"><b>Background:</b> powder dispensing is a major bottleneck for autonomous labs, and
+      commercial dispensers cost <b>$75k–300k</b>.</p>
+
+    <section class="cards">
+      <article class="card">
+        <h3><b>Result 1:</b> agents produced a <b>full design</b> that rotates, taps, vibrates and tilts,
+          for $200 plus a $1,500 scale.</h3>
+        <figure><img src="cad-render.jpg" alt="CAD render of the dispenser with rotation, tapping, vibration and tilt mechanisms"></figure>
+      </article>
+      <article class="card">
+        <h3><b>Result 2:</b> AI-only parts didn't work; <b>AI plus an expert</b> did, because people are
+          good spatial reasoners.</h3>
+        <figure><img src="ai-only-vs-expert.jpg" alt="A bearing block designed by AI alone (rejected) next to the same part after an engineer's fix (accepted)"></figure>
+      </article>
+    </section>
+
+    <section>
+      <div class="section-head">Methods <span class="tag">GitHub Copilot</span><span class="tag">zoo.dev</span><span class="tag">CADSmith</span></div>
+      <ol class="steps">
+        <li>A <b>part-by-part</b> approach with commercial generative CAD gave the best results.
+          <img src="cad-tools.jpg" alt="The same dispenser generated with GitHub Copilot, zoo.dev and CADSmith"></li>
+        <li>Agents also wrote <b>modular test scripts</b> for each electrical component and kept a
+          <b>chronological record</b> of every design.</li>
+      </ol>
+    </section>
+  </div>
+
+  <footer class="band footer">
+    <div class="qr" data-qr="https://vertical-cloud-lab.github.io/powder-doser/"></div>
+    <p class="qr-label"><b>Scan</b> for the paper, <b>video demo</b> and design log</p>
+    <p class="authors"><span class="nowrap">Sam Charles</span>, <span class="nowrap">Will Mulberry</span>,
+      <span class="nowrap">Luke Winters</span>, <span class="nowrap">Sterling Baird</span>
+      <span class="affil">Dept. of Mechanical Engineering, Brigham Young University</span></p>
+    <img class="logo" src="../../assets/logo-placeholder.svg" alt="Logo">
+  </footer>
+
+</main>
+<script src="../../preview.js"></script>
+</body>
+</html>
