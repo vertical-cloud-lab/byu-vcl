@@ -389,6 +389,10 @@ rerun on the head (the request on byu-vcl PR 589, 23 December).
 | [`runs/runs.jsonl`](runs/runs.jsonl) | One line per campaign: gate days and dollars, every qualification process, counts, spend, the parts' own readings, the sources used, the commit, CPU seconds |
 | [`runs/conventional_d914284.jsonl`](runs/conventional_d914284.jsonl) | The conventional lab's 72 campaigns before its N1 rule was fixed (replaced in `runs.jsonl` by the rerun at `35ae03d`) |
 | [`runs/placeholder.jsonl`](runs/placeholder.jsonl) | The same code on the labeled placeholder matrix, seeds 0-5, for the comparison |
+| [`variants.md`](variants.md) | The issue 569 synthesis's two variants beside the grid (I1's pKGFN knowing a failed tensile stops the set; E2 over ten years) and the relabel check, with every gate per arm, the paired changes and the failures |
+| [`runs/i1_pkgfn_tg.jsonl`](runs/i1_pkgfn_tg.jsonl), [`runs/i1_pkgfn_runner.jsonl`](runs/i1_pkgfn_runner.jsonl) | I1's variant, seeds 0-11, and its control (pKGFN as in the grid, on the same runner) |
+| [`runs/e2_ten_years.jsonl`](runs/e2_ten_years.jsonl) | E2's 48 campaigns over 3,652 days; each line keeps its report at day 1,826 (`at_draw_d`) |
+| [`runs/relabel.jsonl`](runs/relabel.jsonl), [`runs/relabel_before.jsonl`](runs/relabel_before.jsonl) | E2 and I3, seed 0, every arm, after and before the labels changed |
 | [`runs/env.json`](runs/env.json) | The runner's numerical set-up |
 | [`sources/`](sources/) | Copies of thread 1's `market/cross-field/part_volumes.csv` and thread 3's `qualification/cross-field/test_matrix.csv` with the commits and SHA-256 sums they were read at; [`placeholder/`](sources/placeholder/) holds the labeled placeholder matrix; [`polls.md`](sources/polls.md) the polls |
 
@@ -405,6 +409,8 @@ python -m twin.parts6.bench run --wave beyond --seeds 6 --workers 4 --file place
     --src out/parts6-beyond/sources/placeholder                                     # runs/placeholder.jsonl
 python -m twin.parts6.compare_beyond              # compare_placeholder.md
 python -m twin.parts6.compare_beyond readme       # copies the tables into this README
+python -m twin.parts6.variants run --workers 4     # the variants' runs (resumes), runs/*.jsonl above
+python -m twin.parts6.variants report             # variants.md
 ```
 
 To redo the conventional lab's rerun: move its lines out of `runs/runs.jsonl` and run the bench line above with

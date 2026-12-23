@@ -156,3 +156,62 @@ def test_the_conventional_lab_thins_struts_for_pressure_drop():
     c.u = np.full(9, 0.5)
     c._rule_x("wall_dev", {"r_wall": 0.95})
     assert c.u[8] > 0.5
+
+
+# ---------------------------------------------------------------------------------------- the synthesis's requests
+def test_the_labels_follow_the_synthesis():
+    """DAL PR 645, C2 and C8: E2's stand-in is PSM's rebuilt 501F-class vane and its first article a trailing-edge
+    coupon, the alloy unnamed; I3's anchor is K163579's printed Ti-6Al-4V plate. HIP still follows the material."""
+    e2, i3 = N.PARTS["E2-cooled-vane"], N.PARTS["I3-patient-specific"]
+    assert "501F-class row-1 vane" in e2.name and "SGT-800 vane 1" in e2.name
+    assert e2.ft1_piece.startswith("a trailing-edge coupon with the in-wall cooling (0.6-1 mm channels) and crack "
+                                   "coupons")
+    assert "ABD-900" not in e2.name + e2.material + e2.facts and e2.facts.startswith("alloy not stated")
+    assert i3.facts.startswith("Ti-6Al-4V plate (K163579's printed version)") and "CP Ti plate" not in i3.facts
+    assert i3.material.startswith("Ti") and not e2.material.startswith(("Ti", "Inconel"))
+
+
+def test_a_ten_year_run_is_the_five_year_one_until_day_1826():
+    """Breakdowns up to day 1,826 + 500 are drawn as a five-year run draws them; later ones on each station's own
+    stream. So the ten-year campaign's report at day 1,826 is the five-year campaign's, field for field."""
+    import json
+    SRC.apply(None, "beyond")
+    r5 = E.Run("E2-cooled-vane", "conventional", 0, days=1826)
+    r10 = E.Run("E2-cooled-vane", "conventional", 0, days=3652)
+    assert set(r5.F.res) == set(r10.F.res)
+    more = 0
+    for k in r5.F.res:
+        a, b = r5.F.res[k].down, r10.F.res[k].down
+        assert b[:len(a)] == a, k
+        assert all(t0 >= r5.h_draw for t0, _ in b[len(a):]), k
+        more += len(b) - len(a)
+    assert more > 0
+    o5 = json.loads(json.dumps(r5.run(P.ARMS["conventional"](r5, 0)), default=float))
+    o10 = r10.run(P.ARMS["conventional"](r10, 0))
+    assert o10["days"] == 3652 and o10["at_draw_d"]["days"] == 1826
+    assert {k: v for k, v in o10["at_draw_d"].items()} == {k: v for k, v in o5.items()}
+
+
+def test_runs_of_five_years_or_less_have_no_snapshot():
+    SRC.apply(None, "beyond")
+    r = E.Run("N2-irradiation-capsule", "conventional", 1, days=1826)
+    assert r.h_draw == (1826 + 500) * E.H and "at_draw_d" not in r.run(P.ARMS["conventional"](r, 1))
+
+
+def test_the_variant_scores_no_improvement_where_the_tensile_screen_fails():
+    """PKGFN_TG: a sample whose tensile-level margin is below go_on's -0.10 counts no improvement; pKGFN as run in
+    the grid counts it. Same streams, so the two differ only through the score."""
+    SRC.apply(None, "beyond")
+    r = E.Run("I1-interbody-cage", "pkgfn_tg", 0, days=60)
+    base, var = P.PKGFN(r, 0), P.PKGFN_TG(r, 0)
+    part = r.part
+    ys, el = part.req["tensile_ys"][0], part.req["tensile_el"][0]
+    o = dict(dens=np.full((2, 3), 99.9), defects=np.full((2, 3), 0.01), ys=np.full((2, 3), 1.2 * ys),
+             el=np.array([[1.2, 0.85, 0.95], [1.2, 1.2, 0.85]]) * el, margin=np.array([[0.1, -0.15, -0.05],
+                                                                                      [0.2, 0.0, -0.15]]))
+    best = -0.5
+    eb, ev = base._score(o, best), var._score(o, best)
+    assert np.allclose(eb, np.mean(np.maximum(o["margin"] - best + base.XI, 0.0), axis=0))
+    assert np.allclose(ev, [eb[0], (0.0 + 0.52) / 2, (0.47 + 0.0) / 2])
+    assert var.stats["gated"] == 2 and var.stats["scored"] == 6 and base.stats["gated"] == 0
+    assert np.array_equal(base.sob, var.sob) and P.ARMS["pkgfn_tg"] is P.PKGFN_TG
