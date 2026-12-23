@@ -1,0 +1,66 @@
+{
+ "what": "the numerical set-up of the runner that ran the variants and the relabel check (runs/i1_pkgfn_tg.jsonl, runs/i1_pkgfn_runner.jsonl, runs/e2_ten_years.jsonl, runs/relabel*.jsonl), from `python -m twin.repro env`. It has no AVX-512, so the twin's default pin can't apply; the grid's runner (runs/env.json) had it. On this runner the grid's code reproduces BOFN's, the standard GP's and the conventional lab's E2 and I3 seed-0 campaigns field for field, and not pKGFN's (variants.md).",
+ "recorded_utc": "2026-12-23T08:30Z",
+ "python": "3.14.4",
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "avx512": false,
+ "pin": "unpinned (no AVX-512)",
+ "pin_late": false,
+ "hash_pinned": true,
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "torch": null,
+ "botorch": null,
+ "gpytorch": null,
+ "linear_operator": null,
+ "blas": null,
+ "cpu_vendor": "AuthenticAMD",
+ "glibc": "glibc-2.43",
+ "numpy_simd": {
+  "baseline": [
+   "X86_V2"
+  ],
+  "enabled": [
+   "X86_V3"
+  ],
+  "off": [
+   "X86_V4",
+   "AVX512_ICL",
+   "AVX512_SPR"
+  ]
+ },
+ "pin_env": {
+  "ATEN_CPU_CAPABILITY": null,
+  "MKL_CBWR": null,
+  "MKL_DYNAMIC": null,
+  "MKL_ENABLE_INSTRUCTIONS": null,
+  "MKL_NUM_THREADS": "1",
+  "NPY_DISABLE_CPU_FEATURES": null,
+  "NPY_ENABLE_CPU_FEATURES": null,
+  "OMP_DYNAMIC": null,
+  "OMP_NUM_THREADS": "1",
+  "ONEDNN_MAX_CPU_ISA": null,
+  "OPENBLAS_CORETYPE": null,
+  "OPENBLAS_L2_SIZE": null,
+  "OPENBLAS_NUM_THREADS": "1",
+  "PYTHONHASHSEED": "0"
+ },
+ "mkl": null,
+ "problems": [
+  "the CPU (AMD EPYC 7763 64-Core Processor) has no AVX-512; round 3's rows were made with AVX-512 kernels",
+  "the pin is 'unpinned (no AVX-512)', not 'avx512'"
+ ],
+ "problems6": [
+  "the pin is 'unpinned (no AVX-512)', not 'portable'",
+  "MKL's state inside torch can't be read",
+  "OPENBLAS_CORETYPE is None, not 'Haswell'",
+  "ATEN_CPU_CAPABILITY is None, not 'avx2'",
+  "MKL_ENABLE_INSTRUCTIONS is None, not 'AVX2'",
+  "MKL_CBWR is None, not 'COMPATIBLE'",
+  "MKL_DYNAMIC is None, not 'FALSE'",
+  "OMP_DYNAMIC is None, not 'FALSE'",
+  "NPY_DISABLE_CPU_FEATURES is None, not 'X86_V4,AVX512_ICL,AVX512_SPR'",
+  "ONEDNN_MAX_CPU_ISA is None, not 'AVX2'",
+  "OPENBLAS_L2_SIZE is None, not '256'"
+ ]
+}

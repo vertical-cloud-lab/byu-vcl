@@ -226,6 +226,18 @@ def e2_section():
          "(`at_draw_d`). Every requirement is the grid's: rupture life at 900 C and 200 MPa of at least 500 h, as "
          "the mean less one standard deviation over three lots with the lot effect, and thread 3's specimen counts "
          "and G5 rows.", ""]
+    five = _by(_load("relabel.jsonl"))
+    chk = []
+    for r in ten:
+        f = five.get((r["part"], r["arm"], r["seed"]))
+        if f is None:
+            continue
+        sn = _snap(r)
+        d = [k for k in f if k not in SKIP and json.loads(json.dumps(f[k])) != sn.get(k)]
+        chk.append(f"{ALAB[r['arm']]} seed {r['seed']}: " + ("identical" if not d else "differs in " + ", ".join(d)))
+    if chk:
+        L += ["**Check of the mechanism:** the ten-year run's report at day 1,826 against a five-year run of the same "
+              "code on this runner (the relabel check's seed 0): " + "; ".join(chk) + ".", ""]
     L += ["### Seeds reaching G4 and G5", "",
           "| Arm | seeds run | G4: the grid, 5 years | G4: day 1,826 here | G4: 10 years | G5: the grid, 5 years "
           "| G5: day 1,826 here | G5: 10 years |", "|---|---|---|---|---|---|---|---|"]
