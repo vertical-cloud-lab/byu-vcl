@@ -241,6 +241,24 @@ def i1_section():
     for kd in kinds:
         L.append(f"| {kd} | " + " | ".join(str(sum(1 for r in rows if why(r).startswith(kd)))
                                           for rows in (grid, ctl, var)) + " |")
+    dg = RUNS / "i1_reuse_diag.json"
+    if dg.exists():
+        D = json.loads(dg.read_text())
+        L += ["", "### Is it the powder? Replays of eight campaigns", "",
+              "pKGFN's tensile node reads a lot's oxygen as measured when the lot was made; the truth's tensile reads "
+              "the build's, which rises with every reuse of the powder. If that gap drove the stalls, the sets that "
+              "stop after their tensile would be on powder reused many times. `python -m twin.parts6.variants diag` "
+              "replays four campaigns of each version (three that stall, one that qualifies) and reads every bars "
+              "set (the replays give the same gate days as the runs above):", "",
+              "| Version | Seed | G4 | sets stopped after the tensile | of them on fresh powder | mean reuses | build's "
+              "oxygen over the lot's (wt%) | their elongation margin (median) | sets run through | of them on fresh "
+              "powder | their elongation margin (median) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for d in D:
+            st_, fu = d["stopped"] or {}, d["full"] or {}
+            L.append(f"| {'control' if d['arm'] == 'pkgfn' else 'variant'} | {d['seed']} | {R.fmt_d(d['g4'])} | "
+                     f"{st_.get('n', 0):,} | {st_.get('fresh_share', 0):.0%} | {st_.get('reuse_mean', 0):.2f} | "
+                     f"{st_.get('d_ox_mean', 0):+.4f} | {st_.get('el_margin_median', 0):+.2f} | {fu.get('n', 0):,} | "
+                     f"{fu.get('fresh_share', 0):.0%} | {fu.get('el_margin_median', 0):+.2f} |")
     return "\n".join(L)
 
 
@@ -277,6 +295,35 @@ def e2_section():
             return f"{sum(1 for r in rows if _d(r, g) is not None)}/{len(rows)}" if rows else "-"
         L.append(f"| {ALAB[a]} | {len(tr)} | {n(gr, 'G4')} | {n(sn, 'G4')} | {n(tr, 'G4')} | {n(gr, 'G5')} | "
                  f"{n(sn, 'G5')} | {n(tr, 'G5')} |")
+    L += ["", "### Seed by seed: G4 and G5 within ten years", "",
+          "| Arm | " + " | ".join(f"seed {s}" for s in range(12)) + " |", "|---|" + "---|" * 12]
+    for a in ARMS:
+        T = {r["seed"]: r for r in ten if r["arm"] == a}
+
+        def gg(r):
+            if r is None:
+                return "-"
+            g4, g5 = _d(r, "G4"), _d(r, "G5")
+            if g4 is None:
+                last = [g for g in GATES if _d(r, g) is not None]
+                return f"stops at {last[-1] if last else 'D0'}"
+            return f"G4 {g4:,.0f}" + (f", G5 {g5:,.0f}" if g5 is not None else "")
+        L.append(f"| {ALAB[a]} | " + " | ".join(gg(T.get(s)) for s in range(12)) + " |")
+    L += ["", "A cell is the gate day; \"stops at\" names the last gate a campaign reaches in ten years."]
+    f5 = _load("e2_five_years_runner.jsonl")
+    if f5:
+        T10 = _by(ten)
+        res = []
+        for r in f5:
+            t = T10.get((r["part"], r["arm"], r["seed"]))
+            if t is None:
+                continue
+            sn = _snap(t)
+            d = [k for k in r if k not in SKIP and json.loads(json.dumps(r[k])) != sn.get(k)]
+            res.append(f"{ALAB[r['arm']]} seed {r['seed']}: {'identical' if not d else 'differs'}")
+        L += ["", "**Where day 1,826 here differs from the grid, it is the machine:** five-year runs on this runner "
+              "([`runs/e2_five_years_runner.jsonl`](runs/e2_five_years_runner.jsonl)) of four campaigns whose "
+              "day-1,826 report differs from the grid's give that report exactly (" + "; ".join(res) + ")."]
     for a in ARMS:
         gr = [r for r in grid if r["arm"] == a]
         tr = [r for r in ten if r["arm"] == a]
@@ -302,11 +349,13 @@ def main():
             "[`runs/runs.jsonl`](runs/runs.jsonl) and not replacing it, and the check that the new labels move "
             "nothing (C2, C8). Seeds 0-11, paired with the grid's. Every requirement is the grid's, and so are "
             "thread 3's matrix (`2b3bc42`) and thread 1's values.", "",
-            "**The grid ran on an AVX-512 runner and these on one without** (an AMD EPYC 7763). The conventional "
-            "lab draws nothing from the kernels that differ, and its campaigns match the grid's records field for "
-            "field here. The GP arms' floating point can differ in the last bits, enough to move a near-tie in a "
-            "ranking (twin/repro.py). So each variant is set against a control run on this runner, and the "
-            "machine's effect is shown separately.", "",
+            "**The grid ran on an AVX-512 runner and these on one without** (an AMD EPYC 7763, "
+            "[`runs/env_variants.json`](runs/env_variants.json)). Here the grid's code gives the conventional lab's "
+            "and the standard GP's campaigns field for field, and BOFN's in all but two of E2's twelve. pKGFN's "
+            "differ: its Monte Carlo uses numpy kernels that numpy picks by CPU, and a last-bit difference can move "
+            "a near-tie in a ranking (twin/repro.py). So I1's variant is set against a control run on this runner, "
+            "E2's ten years against each campaign's own report at day 1,826, and the machine's effect is shown "
+            "separately. The findings are in the README's section \"Variants from the issue 569 synthesis\".", "",
             f"Code: `{bench._commit()}` and its runs' tags in the files. Built by `python -m twin.parts6.variants "
             "report`.", ""]
     body = [relabel_section(), "", i1_section(), "", e2_section(), ""]

@@ -72,8 +72,9 @@ Code: the campaigns ran at `d914284` for pKGFN, BOFN, standard GP; `35ae03d` for
     0.0062 is 0.132, against 0.13). BOFN never reuses powder, keeps the literature's 0.005 wt% and so screens more
     leniently; G3, on powder reused ten times with the true pickup, still passes in 9 of its 12 seeds.
 
-  A pKGFN whose knowledge gradient knew that a set failing its tensile yields no downstream data would probably not
-  stall; it was not tried here.
+  A pKGFN whose acquisition knows that a set failing its tensile yields no downstream data was tried after the grid
+  (below, [Variants](#variants-from-the-issue-569-synthesis)): it qualifies 7 seeds of 12 against 3 for its control,
+  but it isn't a clean fix.
 - **Where both qualify, the vertical lab's lead is smaller than on the aerospace six; most of the value is in parts
   the conventional lab never qualifies.** The speed-up to G4 over the three parts where both reach it (N2, I3, N1) is
   1.20x for BOFN, 1.17x for pKGFN and 1.08x for the standard GP, against 1.27-1.37x over four aerospace parts. Valued
@@ -341,8 +342,69 @@ PSM vane now "a proprietary nickel superalloy", and N1's cobalt planning limit 0
 [`sources/polls.md`](sources/polls.md) reached the same conclusion for the commits up to `26918c8`. The grid was not
 rerun on the head (the request on byu-vcl PR 589, 23 December).
 
+## Variants from the issue 569 synthesis
+
+The DAL issue 569 synthesis ([DAL PR 645](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/645),
+`market/cross-field/synthesis/`, "What it would take") asked for two variants, beside the grid and not replacing it.
+Each has 12 seeds, paired with the grid's seeds 0-11. Every requirement is the grid's: the design-value rule (mean
+less one standard deviation), E2's 500 h at 900 C and 200 MPa over three lots with the lot effect, I1's 0.13 wt%
+oxygen after ten reuses, and thread 3's specimen counts and matrix (`2b3bc42`). [`variants.md`](variants.md) has every
+gate per arm (median seed, 25th-75th percentile, seeds reaching), the paired changes, and the first-article and
+design-value failures. The code is `twin/parts6/variants.py` (the runs) and `variants_report.py` (the tables).
+
+**These ran on a runner without AVX-512** (an AMD EPYC 7763; [`runs/env_variants.json`](runs/env_variants.json)); the
+grid's had it. On this runner the grid's code gives BOFN's, the standard GP's and the conventional lab's campaigns
+field for field, with two exceptions in BOFN's E2 counts. pKGFN's differ, because its Monte Carlo uses numpy kernels
+that numpy picks by CPU (`twin/repro.py`). So I1's variant is set against a control, pKGFN as in the grid rerun on this
+runner, and E2's ten years against each campaign's own report at day 1,826. The relabeled code was also checked here:
+E2's and I3's seed 0 in every arm give the same report, field for field, before (`e64cc79`) and after the labels
+changed (8 of 8).
+
+**Findings (simulated):**
+
+- **I1: pKGFN with an acquisition that knows a failed tensile stops the set. It helps, but it isn't a clean fix.**
+  The variant (`policies.PKGFN_TG`) counts no improvement in the samples where a set would fail its tensile screen
+  and stop there, since such a set gets no measured margin. It qualifies I1 (G4) in 7 seeds of 12, against 3 for its
+  control (4 in the grid). It passes the coupon screen in 9 against 6, and 6 seeds are approved (G5) against 3. Its
+  median seed reaches G4 on day 1,517; the control's median seed misses the horizon. BOFN is still better: 9 seeds, day
+  981 at the median seed in the grid. Seed by seed, 7 seeds do better, 3 worse and 2 the same:
+  - Better: seeds 3 and 8 stop stalling, seeds 4, 9, 10 and 11 now qualify, and seed 7 now passes the screen but fails
+    its design values.
+  - Worse: seed 2, which the control qualifies on day 749, now stalls (654 of 675 sets stop after the tensile).
+    Seed 0 falls short at the screen, and seed 1 qualifies 915 days later.
+- **So the stall was mostly the acquisition, not the powder.** Two of the control's three stalled seeds (most sets
+  stopped after the tensile) recover, and two of its three seeds whose best screen fell short qualify. The powder's
+  own limit stays in one to three seeds of twelve in either version. There, the lab's estimate of the oxygen picked
+  up per reuse runs 3-25 % above the truth, and its projection to ten reuses fails ASTM F3001's 0.13 wt% (control
+  seeds 7, 10 and 11; variant seed 0).
+- **What is left of the stall isn't powder reuse either.** Replays of the stalled seeds (control 3, 6 and 8; variant 2
+  and 6) show 654-782 sets stopped after the tensile. About half of them are on fresh powder, their builds carry only
+  0.001-0.003 wt% more oxygen than their lots, and they miss the elongation requirement by a median 29-33 %. The
+  model's elongation node keeps predicting that such sets pass. The gate removes improvement only where the model
+  itself predicts a failure, so it can't help where the model's predictions are wrong.
+- **E2 over ten years: time is not the main limit.** With 3,652 days, G4 is reached in 4 seeds of 12 for pKGFN, 6
+  for BOFN, 3 for the standard GP and 2 for the conventional lab. At day 1,826 of the same campaigns it was 2, 2, 0
+  and 0. G5 is reached in 4, 4, 2 and 0. The median seed of every arm still misses G4, and every G4 after year five
+  comes on day 2,080-3,536.
+- **The extra years go into retries that mostly fail.** Programs started rise from 29 to 55 (pKGFN), 25 to 45 (BOFN),
+  24 to 46 (standard GP) and 6 to 24 (conventional). Design-value sets fail 42, 34, 37 and 15 times over ten years,
+  0.62-0.80 per program. First articles fail about as often as in the first five years (58 % for pKGFN, 72 % for
+  BOFN). Half or more of every arm's campaigns end with a process locked (G2) and no design values in hand.
+- **So E2's limit is the material against the requirement, as the synthesis said.** A ten-year horizon gives room for
+  retries, and the retries mostly fail. Neither variant changes a requirement, and in the stand-in truth only 0.64 %
+  of designs meet them all.
+
 ## Caveats
 
+- **The I1 variant anticipates only the deterministic half of pKGFN's stop rule** (a tensile-level margin below
+  -0.10 stops the set). The other half, which lets a set go on if the node GPs give it at least a 1 % chance once the
+  part's own nodes have 15 sets, depends on the measured tensile, and the acquisition doesn't anticipate it.
+- **A ten-year run is the five-year one only up to day 1,826.** Breakdowns up to day 2,326 are drawn as a five-year
+  run draws them, and later ones on each station's own stream (`engine.DRAW_D`). A booking made before day 1,826 that
+  runs past day 2,326 could in principle meet a breakdown that a five-year run doesn't draw. The checks found none.
+  14 campaigns were run both ways on this runner: six conventional ones, E2's seed 0 in all four arms, BOFN's seeds 1
+  and 11 and pKGFN's seeds 2 and 3. Their day-1,826 reports match field for field. The standard GP's and the
+  conventional lab's 24 E2 campaigns also match the grid's records at day 1,826.
 - **FT-1's powders are AlSi10Mg and then 316L only.** N2's 316H is the closest; for IN718, Ti-6Al-4V and the
   superalloy, FT-1 builds test geometry, and the twin's truth supplies the alloys' windows and properties. Thread 3
   puts every part's process qualification on a production LPBF machine at a service bureau.
@@ -393,6 +455,9 @@ rerun on the head (the request on byu-vcl PR 589, 23 December).
 | [`runs/i1_pkgfn_tg.jsonl`](runs/i1_pkgfn_tg.jsonl), [`runs/i1_pkgfn_runner.jsonl`](runs/i1_pkgfn_runner.jsonl) | I1's variant, seeds 0-11, and its control (pKGFN as in the grid, on the same runner) |
 | [`runs/e2_ten_years.jsonl`](runs/e2_ten_years.jsonl) | E2's 48 campaigns over 3,652 days; each line keeps its report at day 1,826 (`at_draw_d`) |
 | [`runs/relabel.jsonl`](runs/relabel.jsonl), [`runs/relabel_before.jsonl`](runs/relabel_before.jsonl) | E2 and I3, seed 0, every arm, after and before the labels changed |
+| [`runs/e2_five_years_runner.jsonl`](runs/e2_five_years_runner.jsonl) | Four of E2's campaigns at five years on the variants' runner, which match the ten-year runs' day-1,826 reports |
+| [`runs/i1_reuse_diag.json`](runs/i1_reuse_diag.json) | Replays of eight I1 campaigns: the reuse, oxygen and elongation of the sets that stop after their tensile and of those run through |
+| [`runs/env_variants.json`](runs/env_variants.json) | The variants' runner's numerical set-up (no AVX-512) |
 | [`runs/env.json`](runs/env.json) | The runner's numerical set-up |
 | [`sources/`](sources/) | Copies of thread 1's `market/cross-field/part_volumes.csv` and thread 3's `qualification/cross-field/test_matrix.csv` with the commits and SHA-256 sums they were read at; [`placeholder/`](sources/placeholder/) holds the labeled placeholder matrix; [`polls.md`](sources/polls.md) the polls |
 
@@ -482,3 +547,21 @@ To redo the conventional lab's rerun: move its lines out of `runs/runs.jsonl` an
   04:10.
 - **05:37:** P6's pKGFN campaign (seed 0) rerun on the final code: PR 580's gate days, counts and spend exactly,
   like the other three of the four checked.
+- **07:53 (session 2, the issue 569 synthesis's requests on PR 589):** DAL PR 645 read at `fbbf961` (C2, C7, C8,
+  "What it would take"); the grid is not rerun. **07:58:** thread 3's head `2a570c9a` diffed against `2b3bc42` (two
+  rows' costs, one specimen count and one label; no gate day moves).
+- **08:02 (`eaaecec`):** E2's and I3's labels; breakdowns past day 1,826 on each station's own stream (a ten-year
+  run's day-1,826 report equals a five-year run's in six conventional campaigns); the variant `pkgfn_tg`. This runner
+  is an AMD EPYC 7763 without AVX-512 ([`runs/env_variants.json`](runs/env_variants.json)); the conventional lab gives
+  the grid's records here (6 of 6 checked).
+- **08:03-09:09:** the variants' 80 campaigns on four workers (`variants.py`; 66 minutes), and the relabel check's 8 on
+  `e64cc79` from a worktree. A ten-year E2 pKGFN campaign took 240-1,250 CPU-seconds.
+- **08:17:** the relabel check's first half: on this runner the grid's code gives BOFN's, the standard GP's and the
+  conventional lab's E2 and I3 seed-0 campaigns field for field, and not pKGFN's (I3's gate days move), hence the I1
+  control. **08:38:** token re-minted.
+- **09:11-09:21:** replays of eight I1 campaigns (`variants.py diag`); four five-year E2 runs on this runner give the
+  ten-year runs' day-1,826 reports exactly, so the differences from the grid at day 1,826 are the machine's.
+- **09:25:** [`variants.md`](variants.md) and this README. The builders were rerun (`dagfig`, `stations`, `report`,
+  `compare_beyond`); only E2's and I3's network figures and two headings in `tables.md` change. 39 tests pass, 4 of
+  them new: the labels, the ten-year run against the five-year one, the runs that keep no snapshot, and the variant's
+  score.

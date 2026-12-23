@@ -2,9 +2,9 @@
 
 **Every number here is simulated.** Two variants asked for by the DAL issue 569 synthesis ([DAL PR 645](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/645), `market/cross-field/synthesis/`: README, "What it would take"), beside the 288-campaign grid in [`runs/runs.jsonl`](runs/runs.jsonl) and not replacing it, and the check that the new labels move nothing (C2, C8). Seeds 0-11, paired with the grid's. Every requirement is the grid's, and so are thread 3's matrix (`2b3bc42`) and thread 1's values.
 
-**The grid ran on an AVX-512 runner and these on one without** (an AMD EPYC 7763). The conventional lab draws nothing from the kernels that differ, and its campaigns match the grid's records field for field here. The GP arms' floating point can differ in the last bits, enough to move a near-tie in a ranking (twin/repro.py). So each variant is set against a control run on this runner, and the machine's effect is shown separately.
+**The grid ran on an AVX-512 runner and these on one without** (an AMD EPYC 7763, [`runs/env_variants.json`](runs/env_variants.json)). Here the grid's code gives the conventional lab's and the standard GP's campaigns field for field, and BOFN's in all but two of E2's twelve. pKGFN's differ: its Monte Carlo uses numpy kernels that numpy picks by CPU, and a last-bit difference can move a near-tie in a ranking (twin/repro.py). So I1's variant is set against a control run on this runner, E2's ten years against each campaign's own report at day 1,826, and the machine's effect is shown separately. The findings are in the README's section "Variants from the issue 569 synthesis".
 
-Code: `5f3eef4` and its runs' tags in the files. Built by `python -m twin.parts6.variants report`.
+Code: `ea4a3b4` and its runs' tags in the files. Built by `python -m twin.parts6.variants report`.
 
 ## Relabeling moves no result
 
@@ -96,6 +96,21 @@ In the grid, pKGFN's acquisition scored a candidate set by its expected improvem
 | first article | 0 | 0 | 0 |
 | time | 1 | 1 | 0 |
 
+### Is it the powder? Replays of eight campaigns
+
+pKGFN's tensile node reads a lot's oxygen as measured when the lot was made; the truth's tensile reads the build's, which rises with every reuse of the powder. If that gap drove the stalls, the sets that stop after their tensile would be on powder reused many times. `python -m twin.parts6.variants diag` replays four campaigns of each version (three that stall, one that qualifies) and reads every bars set (the replays give the same gate days as the runs above):
+
+| Version | Seed | G4 | sets stopped after the tensile | of them on fresh powder | mean reuses | build's oxygen over the lot's (wt%) | their elongation margin (median) | sets run through | of them on fresh powder | their elongation margin (median) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| control | 3 | not reached | 716 | 52% | 0.55 | +0.0032 | -0.29 | 16 | 31% | +0.36 |
+| control | 6 | not reached | 688 | 53% | 0.53 | +0.0024 | -0.32 | 16 | 62% | +0.36 |
+| control | 8 | not reached | 782 | 50% | 0.60 | +0.0018 | -0.30 | 16 | 38% | +0.30 |
+| control | 5 | 898 | 53 | 79% | 0.28 | -0.0057 | -0.28 | 373 | 72% | +0.08 |
+| variant | 2 | not reached | 654 | 53% | 0.55 | +0.0009 | -0.30 | 16 | 38% | +0.17 |
+| variant | 6 | not reached | 722 | 52% | 0.57 | +0.0016 | -0.33 | 15 | 47% | +0.28 |
+| variant | 8 | 792 | 90 | 44% | 0.71 | +0.0019 | -0.13 | 428 | 43% | +0.09 |
+| variant | 5 | 891 | 34 | 74% | 0.41 | +0.0004 | -0.27 | 227 | 75% | +0.10 |
+
 ## E2: the same campaigns over ten years
 
 Each campaign runs 3,652 days. It is the five-year campaign until day 1,826 (breakdowns past that day come from each station's own stream, `engine.DRAW_D`), and it keeps the report a five-year run gives (`at_draw_d`). Every requirement is the grid's: rupture life at 900 C and 200 MPa of at least 500 h, as the mean less one standard deviation over three lots with the lot effect, and thread 3's specimen counts and G5 rows.
@@ -110,6 +125,19 @@ Each campaign runs 3,652 days. It is the five-year campaign until day 1,826 (bre
 | BOFN | 12 | 2/12 | 2/12 | 6/12 | 0/12 | 0/12 | 4/12 |
 | standard GP | 12 | 0/12 | 0/12 | 3/12 | 0/12 | 0/12 | 2/12 |
 | conventional lab | 12 | 0/12 | 0/12 | 2/12 | 0/12 | 0/12 | 0/12 |
+
+### Seed by seed: G4 and G5 within ten years
+
+| Arm | seed 0 | seed 1 | seed 2 | seed 3 | seed 4 | seed 5 | seed 6 | seed 7 | seed 8 | seed 9 | seed 10 | seed 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pKGFN | G4 2,333, G5 3,193 | stops at G2 | stops at G2 | stops at G2 | stops at G2 | stops at G2 | stops at G3 | G4 2,771, G5 3,384 | G4 1,018, G5 1,572 | stops at G3 | G4 1,047, G5 1,787 | stops at G2 |
+| BOFN | G4 1,188, G5 2,048 | G4 2,830, G5 3,364 | stops at D2 | stops at G2 | G4 1,688, G5 2,460 | stops at G2 | stops at G2 | stops at G2 | G4 2,588, G5 3,142 | stops at G2 | G4 3,052 | G4 3,497 |
+| standard GP | stops at G2 | stops at G2 | stops at G2 | stops at G2 | stops at G2 | G4 3,536 | stops at G3 | stops at G2 | G4 2,405, G5 2,959 | stops at G2 | stops at G2 | G4 2,080, G5 2,728 |
+| conventional lab | G4 3,389 | stops at G2 | stops at G2 | stops at G2 | G4 3,466 | stops at G2 | stops at D2 | stops at G2 | stops at G2 | stops at G3 | stops at D2 | stops at G2 |
+
+A cell is the gate day; "stops at" names the last gate a campaign reaches in ten years.
+
+**Where day 1,826 here differs from the grid, it is the machine:** five-year runs on this runner ([`runs/e2_five_years_runner.jsonl`](runs/e2_five_years_runner.jsonl)) of four campaigns whose day-1,826 report differs from the grid's give that report exactly (BOFN seed 1: identical; BOFN seed 11: identical; pKGFN seed 2: identical; pKGFN seed 3: identical).
 
 ### pKGFN
 
