@@ -43,3 +43,40 @@ report time, so the report takes thread 1's latest copy without rerunning a camp
 `b88bf82d`). Thread 3's later commits still change only row I1-M05: its cost (G3 dollars, $300-2,700 more) and its
 specimen count, which the twin doesn't read (I1's design values rest on I1-M02, the tensile row). No gate day moves;
 the campaigns keep the copy at `2b3bc42`.
+
+```
+04:02:32 UTC
+part_volumes: branch head 21a14a5, file last changed 21a14a5 2026-12-23T03:49:25Z ; ran on ae11b5c -> CHANGED
+   rows 34 -> 34 ; added 0 removed 0
+    (('N1-debris-filter', 'total|all (total)'), 'value_per_month_earlier_usd_mid', '1200000', '1050000')
+   changed cells (of the columns the twin reads): 1
+test_matrix: branch head 012faa8, file last changed 012faa8 2026-12-23T04:00:13Z ; ran on 2b3bc42 -> CHANGED
+   rows 143 -> 143 ; added 0 removed 0
+    (('I1-interbody-cage', 'I1-M05'), 'cost_high_usd', '21000', '23700')
+    (('I1-interbody-cage', 'I1-M05'), 'cost_low_usd', '1900', '2200')
+    (('I1-interbody-cage', 'I1-M05'), 'specimens', '16', '19')
+    (('I3-patient-specific', 'I3-T02'), 'cost_high_usd', '2400', '8000')
+   changed cells (of the columns the twin reads): 4
+```
+
+At 04:02, thread 1's latest commit (`21a14a5`) still differs from the copy only in N1's value of a month. Thread 3's
+latest (`012faa8`) adds one cell: the high-case cost of I3-T02, the optical 3D scan of the test plates (G4), from
+$2,400 to $8,000. The first article takes the row's low case, so only I3's G4 spend can move, by at most $5,600;
+no gate day moves.
+
+```
+04:22:30 UTC
+part_volumes: branch head 9eb8c20, file last changed 865e79a 2026-12-23T04:10:32Z ; ran on ae11b5c -> CHANGED
+   rows 34 -> 34 ; added 0 removed 0
+    (('N1-debris-filter', 'total|all (total)'), 'value_per_month_earlier_usd_mid', '1200000', '1050000')
+   changed cells (of the columns the twin reads): 1
+test_matrix: branch head 26918c8, file last changed f0c83eb 2026-12-23T04:08:38Z ; ran on 2b3bc42 -> CHANGED
+   rows 143 -> 143 ; added 0 removed 0
+    (('I1-interbody-cage', 'I1-M05'), 'cost_high_usd', '21000', '23700')
+    (('I1-interbody-cage', 'I1-M05'), 'cost_low_usd', '1900', '2200')
+    (('I1-interbody-cage', 'I1-M05'), 'specimens', '16', '19')
+    (('I3-patient-specific', 'I3-T02'), 'cost_high_usd', '2400', '8000')
+   changed cells (of the columns the twin reads): 4
+```
+
+At 04:22, both files had moved again, but not in a column the twin reads: the same four cells as at 04:02.
