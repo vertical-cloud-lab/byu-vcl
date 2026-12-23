@@ -270,7 +270,10 @@ def e2_section():
          "come from each station's own stream, `engine.DRAW_D`), and it keeps the report a five-year run gives "
          "(`at_draw_d`). Every requirement is the grid's: rupture life at 900 C and 200 MPa of at least 500 h, as "
          "the mean less one standard deviation over three lots with the lot effect, and thread 3's specimen counts "
-         "and G5 rows.", ""]
+         "and G5 rows. As in the grid, a campaign reports D1 and D2 when first reached and every later gate from "
+         "the one process that got furthest (`engine.gates_of_furthest`), so where a process locked after year five "
+         "gets further than the earlier ones, its D3-G2 days replace theirs: that is why those gates \"change\" "
+         "between day 1,826 and ten years.", ""]
     five = _by(_load("relabel.jsonl"))
     chk = []
     for r in ten:
@@ -332,10 +335,10 @@ def e2_section():
         L += ["", f"### {ALAB[a]}", "",
               gate_table([("the grid, 5 years (AVX-512 runner)", gr), (f"day 1,826 of the 10-year run ({len(tr)} "
                                                                        "seeds)", sn), ("10 years", tr)]), "",
-              "| Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) |",
-              "|---|---|---|"]
+              "| Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) | 10 years "
+              "against the grid |", "|---|---|---|---|"]
         for g in GATES:
-            L.append(f"| {g} | {_pc(*paired(T, S, g))} | {_pc(*paired(S, G, g))} |")
+            L.append(f"| {g} | {_pc(*paired(T, S, g))} | {_pc(*paired(S, G, g))} | {_pc(*paired(T, G, g))} |")
         L += ["", fail_table([("the grid, 5 years", gr), ("day 1,826 here", sn), ("10 years", tr)])]
     return "\n".join(L)
 

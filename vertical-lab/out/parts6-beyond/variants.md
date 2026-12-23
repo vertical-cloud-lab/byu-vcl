@@ -4,7 +4,7 @@
 
 **The grid ran on an AVX-512 runner and these on one without** (an AMD EPYC 7763, [`runs/env_variants.json`](runs/env_variants.json)). Here the grid's code gives the conventional lab's and the standard GP's campaigns field for field, and BOFN's in all but two of E2's twelve. pKGFN's differ: its Monte Carlo uses numpy kernels that numpy picks by CPU, and a last-bit difference can move a near-tie in a ranking (twin/repro.py). So I1's variant is set against a control run on this runner, E2's ten years against each campaign's own report at day 1,826, and the machine's effect is shown separately. The findings are in the README's section "Variants from the issue 569 synthesis".
 
-Code: `ea4a3b4` and its runs' tags in the files. Built by `python -m twin.parts6.variants report`.
+Code: `30cdcc9` and its runs' tags in the files. Built by `python -m twin.parts6.variants report`.
 
 ## Relabeling moves no result
 
@@ -113,7 +113,7 @@ pKGFN's tensile node reads a lot's oxygen as measured when the lot was made; the
 
 ## E2: the same campaigns over ten years
 
-Each campaign runs 3,652 days. It is the five-year campaign until day 1,826 (breakdowns past that day come from each station's own stream, `engine.DRAW_D`), and it keeps the report a five-year run gives (`at_draw_d`). Every requirement is the grid's: rupture life at 900 C and 200 MPa of at least 500 h, as the mean less one standard deviation over three lots with the lot effect, and thread 3's specimen counts and G5 rows.
+Each campaign runs 3,652 days. It is the five-year campaign until day 1,826 (breakdowns past that day come from each station's own stream, `engine.DRAW_D`), and it keeps the report a five-year run gives (`at_draw_d`). Every requirement is the grid's: rupture life at 900 C and 200 MPa of at least 500 h, as the mean less one standard deviation over three lots with the lot effect, and thread 3's specimen counts and G5 rows. As in the grid, a campaign reports D1 and D2 when first reached and every later gate from the one process that got furthest (`engine.gates_of_furthest`), so where a process locked after year five gets further than the earlier ones, its D3-G2 days replace theirs: that is why those gates "change" between day 1,826 and ten years.
 
 **Check of the mechanism:** the ten-year run's report at day 1,826 against a five-year run of the same code on this runner (the relabel check's seed 0): pKGFN seed 0: identical; BOFN seed 0: identical; conventional lab seed 0: identical; standard GP seed 0: identical.
 
@@ -152,16 +152,16 @@ A cell is the gate day; "stops at" names the last gate a campaign reaches in ten
 | G4 (part qualified) | **not reached** (not reached; 1/12) | **not reached** (not reached; 2/12) | **not reached** (2,662-not reached; 4/12) |
 | G5 (approved for service) | **not reached** (not reached; 1/12) | **not reached** (not reached; 2/12) | **not reached** (3,336-not reached; 4/12) |
 
-| Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) |
-|---|---|---|
-| D1 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
-| D2 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 1/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
-| D3 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
-| G1 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
-| G2 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
-| G3 | 4/12 changed; +0 d (both reached: 3); only here 3, only there 0 | 1/12 changed; +0 d (both reached: 3); only here 0, only there 1 |
-| G4 | 2/12 changed; +0 d (both reached: 2); only here 2, only there 0 | 1/12 changed; +0 d (both reached: 1); only here 1, only there 0 |
-| G5 | 2/12 changed; +0 d (both reached: 2); only here 2, only there 0 | 1/12 changed; +0 d (both reached: 1); only here 1, only there 0 |
+| Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) | 10 years against the grid |
+|---|---|---|---|
+| D1 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D2 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 1/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 1/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D3 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 7/12 changed; +81 d (both reached: 12); only here 0, only there 0 |
+| G1 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 7/12 changed; +81 d (both reached: 12); only here 0, only there 0 |
+| G2 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 4/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 7/12 changed; +81 d (both reached: 12); only here 0, only there 0 |
+| G3 | 4/12 changed; +0 d (both reached: 3); only here 3, only there 0 | 1/12 changed; +0 d (both reached: 3); only here 0, only there 1 | 4/12 changed; +312 d (both reached: 4); only here 2, only there 0 |
+| G4 | 2/12 changed; +0 d (both reached: 2); only here 2, only there 0 | 1/12 changed; +0 d (both reached: 1); only here 1, only there 0 | 3/12 changed; +0 d (both reached: 1); only here 3, only there 0 |
+| G5 | 2/12 changed; +0 d (both reached: 2); only here 2, only there 0 | 1/12 changed; +0 d (both reached: 1); only here 1, only there 0 | 3/12 changed; +0 d (both reached: 1); only here 3, only there 0 |
 
 | Count, summed over the seeds | the grid, 5 years | day 1,826 here | 10 years |
 |---|---|---|---|
@@ -190,16 +190,16 @@ A cell is the gate day; "stops at" names the last gate a campaign reaches in ten
 | G4 (part qualified) | **not reached** (not reached; 2/12) | **not reached** (not reached; 2/12) | **not reached** (2,769-not reached; 6/12) |
 | G5 (approved for service) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (3,308-not reached; 4/12) |
 
-| Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) |
-|---|---|---|
-| D1 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
-| D2 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
-| D3 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
-| G1 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
-| G2 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
-| G3 | 4/12 changed; +0 d (both reached: 2); only here 4, only there 0 | 0/12 changed; +0 d (both reached: 2); only here 0, only there 0 |
-| G4 | 4/12 changed; +0 d (both reached: 2); only here 4, only there 0 | 0/12 changed; +0 d (both reached: 2); only here 0, only there 0 |
-| G5 | 4/12 changed; - d (both reached: 0); only here 4, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
+| Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) | 10 years against the grid |
+|---|---|---|---|
+| D1 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D2 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D3 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
+| G1 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
+| G2 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
+| G3 | 4/12 changed; +0 d (both reached: 2); only here 4, only there 0 | 0/12 changed; +0 d (both reached: 2); only here 0, only there 0 | 4/12 changed; +0 d (both reached: 2); only here 4, only there 0 |
+| G4 | 4/12 changed; +0 d (both reached: 2); only here 4, only there 0 | 0/12 changed; +0 d (both reached: 2); only here 0, only there 0 | 4/12 changed; +0 d (both reached: 2); only here 4, only there 0 |
+| G5 | 4/12 changed; - d (both reached: 0); only here 4, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 | 4/12 changed; - d (both reached: 0); only here 4, only there 0 |
 
 | Count, summed over the seeds | the grid, 5 years | day 1,826 here | 10 years |
 |---|---|---|---|
@@ -228,16 +228,16 @@ A cell is the gate day; "stops at" names the last gate a campaign reaches in ten
 | G4 (part qualified) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 3/12) |
 | G5 (approved for service) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 2/12) |
 
-| Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) |
-|---|---|---|
-| D1 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
-| D2 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
-| D3 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
-| G1 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
-| G2 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
-| G3 | 4/12 changed; - d (both reached: 0); only here 4, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
-| G4 | 3/12 changed; - d (both reached: 0); only here 3, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
-| G5 | 2/12 changed; - d (both reached: 0); only here 2, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
+| Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) | 10 years against the grid |
+|---|---|---|---|
+| D1 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D2 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D3 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 |
+| G1 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 |
+| G2 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 |
+| G3 | 4/12 changed; - d (both reached: 0); only here 4, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 | 4/12 changed; - d (both reached: 0); only here 4, only there 0 |
+| G4 | 3/12 changed; - d (both reached: 0); only here 3, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 | 3/12 changed; - d (both reached: 0); only here 3, only there 0 |
+| G5 | 2/12 changed; - d (both reached: 0); only here 2, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 | 2/12 changed; - d (both reached: 0); only here 2, only there 0 |
 
 | Count, summed over the seeds | the grid, 5 years | day 1,826 here | 10 years |
 |---|---|---|---|
@@ -266,16 +266,16 @@ A cell is the gate day; "stops at" names the last gate a campaign reaches in ten
 | G4 (part qualified) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 2/12) |
 | G5 (approved for service) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
 
-| Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) |
-|---|---|---|
-| D1 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
-| D2 | 2/12 changed; +0 d (both reached: 10); only here 2, only there 0 | 0/12 changed; +0 d (both reached: 10); only here 0, only there 0 |
-| D3 | 6/12 changed; +0 d (both reached: 6); only here 4, only there 0 | 0/12 changed; +0 d (both reached: 6); only here 0, only there 0 |
-| G1 | 7/12 changed; +0 d (both reached: 5); only here 5, only there 0 | 0/12 changed; +0 d (both reached: 5); only here 0, only there 0 |
-| G2 | 8/12 changed; +0 d (both reached: 3); only here 7, only there 0 | 0/12 changed; +0 d (both reached: 3); only here 0, only there 0 |
-| G3 | 3/12 changed; - d (both reached: 0); only here 3, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
-| G4 | 2/12 changed; - d (both reached: 0); only here 2, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
-| G5 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
+| Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) | 10 years against the grid |
+|---|---|---|---|
+| D1 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D2 | 2/12 changed; +0 d (both reached: 10); only here 2, only there 0 | 0/12 changed; +0 d (both reached: 10); only here 0, only there 0 | 2/12 changed; +0 d (both reached: 10); only here 2, only there 0 |
+| D3 | 6/12 changed; +0 d (both reached: 6); only here 4, only there 0 | 0/12 changed; +0 d (both reached: 6); only here 0, only there 0 | 6/12 changed; +0 d (both reached: 6); only here 4, only there 0 |
+| G1 | 7/12 changed; +0 d (both reached: 5); only here 5, only there 0 | 0/12 changed; +0 d (both reached: 5); only here 0, only there 0 | 7/12 changed; +0 d (both reached: 5); only here 5, only there 0 |
+| G2 | 8/12 changed; +0 d (both reached: 3); only here 7, only there 0 | 0/12 changed; +0 d (both reached: 3); only here 0, only there 0 | 8/12 changed; +0 d (both reached: 3); only here 7, only there 0 |
+| G3 | 3/12 changed; - d (both reached: 0); only here 3, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 | 3/12 changed; - d (both reached: 0); only here 3, only there 0 |
+| G4 | 2/12 changed; - d (both reached: 0); only here 2, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 | 2/12 changed; - d (both reached: 0); only here 2, only there 0 |
+| G5 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
 
 | Count, summed over the seeds | the grid, 5 years | day 1,826 here | 10 years |
 |---|---|---|---|
