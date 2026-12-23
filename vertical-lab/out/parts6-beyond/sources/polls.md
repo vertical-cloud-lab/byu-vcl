@@ -25,4 +25,21 @@ test_matrix: branch head c218e20, file last changed 3f5e749 2026-12-23T03:23:24Z
     (('I1-interbody-cage', 'I1-M05'), 'cost_low_usd', '1900', '2200')
     (('I1-interbody-cage', 'I1-M05'), 'specimens', '16', '19')
    changed cells (of the columns the twin reads): 3
+03:43:08 UTC
+part_volumes: branch head 3d6f148, file last changed 3d6f148 2026-12-23T03:31:55Z ; ran on ae11b5c -> CHANGED
+   rows 34 -> 34 ; added 0 removed 0
+    (('N1-debris-filter', 'total|all (total)'), 'value_per_month_earlier_usd_mid', '1200000', '1050000')
+   changed cells (of the columns the twin reads): 1
+test_matrix: branch head 8d013d0, file last changed f063d9b 2026-12-23T03:42:00Z ; ran on 2b3bc42 -> CHANGED
+   rows 143 -> 143 ; added 0 removed 0
+    (('I1-interbody-cage', 'I1-M05'), 'cost_high_usd', '21000', '23700')
+    (('I1-interbody-cage', 'I1-M05'), 'cost_low_usd', '1900', '2200')
+    (('I1-interbody-cage', 'I1-M05'), 'specimens', '16', '19')
+   changed cells (of the columns the twin reads): 3
 ```
+
+At 03:43, thread 1 lowered N1's value of a month earlier from $1.2M to $1.05M (`3d6f148`). Values are read at
+report time, so the report takes thread 1's latest copy without rerunning a campaign (PR 580 did the same at
+`b88bf82d`). Thread 3's later commits still change only row I1-M05: its cost (G3 dollars, $300-2,700 more) and its
+specimen count, which the twin doesn't read (I1's design values rest on I1-M02, the tensile row). No gate day moves;
+the campaigns keep the copy at `2b3bc42`.

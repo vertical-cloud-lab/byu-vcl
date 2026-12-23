@@ -1,6 +1,7 @@
 """What thread 1's and thread 3's real files changed against the labeled placeholders (byu-vcl issue 588).
 
-    python -m twin.parts6.compare_beyond      # out/parts6-beyond/compare_placeholder.md
+    python -m twin.parts6.compare_beyond          # out/parts6-beyond/compare_placeholder.md
+    python -m twin.parts6.compare_beyond readme   # its tables and tables.md's, copied into the README
 
 The same campaigns (part, arm, seed), on the same code, once on the placeholder test matrix
 (``out/parts6-beyond/runs/placeholder.jsonl``, sources ``sources/placeholder/``) and once on thread 3's matrix (the grid,
@@ -157,6 +158,62 @@ def main(argv=None):
     print("wrote", OUT / "compare_placeholder.md")
 
 
+def _sections(md, heads, level=3):
+    """The sections of a markdown file under the given headings (each up to the next heading of the same or a
+    higher level), in the order asked, their headings moved so that each section starts at ``level``."""
+    lines = md.splitlines()
+    lev_of = lambda x: len(x) - len(x.lstrip("#")) if x.startswith("#") else 0  # noqa: E731
+    out = []
+    for h in heads:
+        i = lines.index(h)
+        lev = lev_of(h)
+        j = i + 1
+        while j < len(lines) and not (0 < lev_of(lines[j]) <= lev):
+            j += 1
+        out.append("\n".join("#" * (lev_of(x) + level - lev) + x.lstrip("#") if lev_of(x) else x
+                             for x in lines[i:j]).rstrip())
+    return "\n\n".join(out)
+
+
+def _put(s, tag, body):
+    a, b = f"<!-- {tag}-START -->", f"<!-- {tag}-END -->"
+    i, j = s.index(a) + len(a), s.index(b)
+    return s[:i] + "\n" + body.strip() + "\n" + s[j:]
+
+
+def readme(argv=None):
+    """Copy the grid's tables (``tables.md``) and the placeholder comparison's campaign table
+    (``compare_placeholder.md``) between the README's markers, so its numbers are the report's own."""
+    t = (OUT / "tables.md").read_text()
+    head = t.split("\n\n")[1]
+    res = ["## Results", "", head, "",
+           "![Days to G4 and G5, twelve parts and four arms](fig/beside_aerospace.png)", "",
+           "[`fig/gates.png`](fig/gates.png) has every gate for this wave's six, and "
+           "[`fig/curves.png`](fig/curves.png) the best measured coupon margin over time. [`tables.md`](tables.md) "
+           "holds a detail table per part (every gate, spend, failures, months sooner) and is the table view of both "
+           "figures.", "",
+           _sections(t, ["### Days to G4 (part qualified), twelve parts",
+                         "### Days to G5 (approved for flight or service), twelve parts",
+                         "### The median part at every gate, both waves",
+                         "### Seeds reaching G4 and G5, and the value of reaching them sooner"]), "",
+           _sections(t, ["## The parts' own nodes: what the campaigns read"])]
+    s = (OUT / "README.md").read_text()
+    s = _put(s, "RESULTS", "\n".join(res))
+    c = (OUT / "compare_placeholder.md").read_text()
+    ch = [x for x in c.splitlines() if x.startswith("## Campaigns")]
+    body = ["## What the real files changed", ""]
+    if ch:
+        body += [_sections(c, [ch[0]]), ""]
+    body += ["The values and the gates' own calendars, placeholder against real, are in "
+             "[`compare_placeholder.md`](compare_placeholder.md)."]
+    s = _put(s, "CHANGED", "\n".join(body))
+    (OUT / "README.md").write_text(s)
+    print("README tables from", OUT / "tables.md", "and", OUT / "compare_placeholder.md")
+
+
 if __name__ == "__main__":
     import sys
-    main(sys.argv[1:])
+    if sys.argv[1:2] == ["readme"]:
+        readme(sys.argv[2:])
+    else:
+        main(sys.argv[1:])

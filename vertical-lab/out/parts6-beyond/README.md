@@ -119,9 +119,11 @@ from the print-side loop (powder, FT-1, heat treatment, tensile), not the part's
   fatigue is a coupon test, not ASTM F2077's construct tests, which thread 3 runs at G4. N1's pressure drop is
   computed from the printed struts by a screen formula, not measured in a flow loop. N2's burst is a thin-wall
   formula on the printed wall.
-- **The part-level fine-feature check is PR 580's** (`truth.feature`, from the atomized powder's median, the
-  defects and the energy density), so first articles and qualification units can fail on it, as they do for P1, P3
-  and P6. For E1, I1 and N1 it partly double-counts the geometry nodes.
+- **The part-level fine-feature check.** PR 580's (`truth.feature`: the atomized powder's median, the defects and
+  the energy density) is kept for E2 and I3. For E1, I1, N1 and N2, whose own print-geometry node already carries the
+  energy's effect on the printed features, the proxy keeps the powder, the defects and the density only (fixed at
+  `d914284`, after seed 0 of the first grid showed the double count; see the run history). First articles and
+  qualification units can still fail on it, as they do for P1, P3 and P6.
 - **Long rows end the horizon.** Thread 3's G5 holds multi-year rows: field validation in a customer engine (E1, E2),
   long-term rupture to 10,000-30,000 h (E2), lead use assemblies over refueling outages (N1). Where those rows run past
   day 1,826, G5 reads "not reached" whatever the arm.
@@ -184,3 +186,22 @@ python -m twin.parts6.report out/parts6-beyond/runs/runs.jsonl out/parts6-beyond
   - The conventional lab got two rules at the same time: an ELI part's strength comes from the heat treatment
     instead of more oxygen, and at the oxygen floor it lowers the atomizer's pickup. Neither gets it through I1's
     screen (seeds 0-2): its oxygen after 10 reuses stays at 0.135-0.155 wt%.
+- **03:36:** #568's six checked again at `d914284`: P5 BOFN, P2 standard GP and P6 conventional (seed 0) give PR
+  580's gate days exactly. The only fields that differ are `best` (a tuple that JSON returns as a list), `sources`
+  (PR 580 updated its own source labels after its grid, at `b88bf82d`, without changing a gate) and the run's own
+  tag and wall time.
+- **03:40:** while the grid ran, the conventional lab's stalls were traced in memory (its campaigns cost 0.1 CPU-s
+  each, so all 72 can be rerun in seconds):
+  - **N1, my bug:** the new rule for a failing pressure drop cut laser power whenever the struts printed oversize,
+    down to zero, and never thinned the CAD struts, so 8 of 12 seeds never passed the coupon screen. Fixed after the
+    grid: a failing pressure drop thins the CAD struts; an oversize strut lowers power down to a floor, then scales
+    the CAD. On N1 that turns 6 of 12 seeds around (screen passed in 10 seeds instead of 4, G4 in 7 instead of 3);
+    every other part's conventional campaigns are unchanged, seed for seed, and the three vertical-lab arms never
+    use the rule. All 72 conventional campaigns were rerun on the fix.
+  - **PR 580's ladder, kept:** when a lot is too light for a bars build, the conventional lab orders another lot
+    at the same settings, and keeps doing so if every lot comes out light (here: seed 4 of I1, N2 and I3, 40 lots
+    and no bars). PR 580's own grid has the same loop in seeds 4 and 12 of P2, P4 and P5. It stays in both waves so
+    that the comparison is like for like, and it is listed under the caveats.
+  - **Kept as results:** I1's conventional lab trades oxygen after reuse against lattice fatigue with one rule at a
+    time (both through the atomizer's superheat) and passes the screen in 4 seeds of 12; E1's trades the holes
+    against oxidation; E2's raises the solution temperature, then the gamma prime, and gets there slowly.
