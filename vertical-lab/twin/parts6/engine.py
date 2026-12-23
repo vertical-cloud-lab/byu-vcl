@@ -95,8 +95,10 @@ STATIONS = {
                        ext=True, booking=7.0, turn=None, source="placeholder until thread 3"),
     "qual_ext": dict(name="Qualification tests (outside test house)", units=2, hours="24/7", fee=0.0, ext=True,
                      booking=21.0, turn=None, source="placeholder until thread 3"),
-    # the next wave's outside tests (issue 588; stand-ins). A rupture test's hours are its own: until the last
-    # specimen breaks or the 1,000 h cap
+}
+STATIONS_X = {
+    # the next wave's outside tests (issue 588; stand-ins), added only for its parts (so #568's six draw the same
+    # station streams as before). A rupture test's hours are its own: until the last specimen breaks or the 1,000 h cap
     "creep": dict(name="Stress-rupture lab (outside; no station in PR 318)", units=6, hours="24/7", fee=4500.0,
                   ext=True, booking=14.0, turn=3.0, source="stand-in: 3 specimens at $1,500"),
     "oxid": dict(name="Oxidation exposure, 950 C (a lab furnace; PR 318's tray F furnace is for heat treatment)",
@@ -188,7 +190,7 @@ class Run:
     def _add_stations(self):
         F = self.F
         rng = np.random.default_rng(579_100 + self.seed)
-        for k, s in STATIONS.items():
+        for k, s in list(STATIONS.items()) + (list(STATIONS_X.items()) if self.part.wave != "aerospace" else []):
             turn = s.get("turn")
             if k == "accept_rig":
                 turn = self.part.accept_days
@@ -331,7 +333,6 @@ class Run:
             role, hours = B.MEASURE[k]
             if k == "creep":
                 hours = float(meas.get("creep_h", B.CREEP_CAP_H)) + 2.0
-                d["creep_t0"] = t
             if role in seen:                     # one CT session reads every artifact of the build
                 continue
             seen.add(role)
@@ -339,6 +340,9 @@ class Run:
             e, c = self._route(steps, t, k, d["aid"])
             ends.append(e)
             usd += c
+            if k == "creep":                     # when the rupture frames start and stop (the specimens break
+                d["creep_end"] = e - STATIONS_X["creep"]["turn"] * H     # as they go; the lab sees each one)
+                d["creep_start"] = d["creep_end"] - hours
         if self.pid == "I1-interbody-cage":      # the build's oxygen (inert-gas fusion, outside)
             e, c = self._route([("nsl", 0.25)], t, "oxygen", d["aid"])
             ends.append(e)
@@ -526,9 +530,8 @@ class Run:
                 go = bool(self.policy.go_on(self, rec))
             if go and (self.beyond or len([n for n in self.part.needs if n != "tensile"])):
                 tb = self.more_tests(d, t)
-                if self.beyond and "creep_t0" in d:
-                    rec["creep_t0"] = d["creep_t0"]
-                    rec["t_due"] = tb
+                if self.beyond and "creep_start" in d:
+                    rec["creep_start"], rec["creep_end"] = d["creep_start"], d["creep_end"]
                 self._push(tb, "bars_full", dict(i=len(self.bars) - 1))
             elif go:
                 self._push(t, "bars_full", dict(i=len(self.bars) - 1))

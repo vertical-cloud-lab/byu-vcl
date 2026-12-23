@@ -34,8 +34,6 @@ import math
 
 import numpy as np
 
-from twin.parts6 import network as N
-
 WAVE = "beyond"
 ORDER = ("E1-h2-burner", "I1-interbody-cage", "E2-cooled-vane", "N2-irradiation-capsule", "I3-patient-specific",
          "N1-debris-filter")
@@ -121,15 +119,19 @@ REQ_N1 = dict(REQ_IN718, **{
     "debris": (1.0, "mm", "stand-in: mesh opening at most 1.0 mm (the patent's debris stops: 1.0-2.5 mm)",
                dict(max=True, of="opening"))})
 
-# which outputs the optimizers model with a GP, and on what: 'prop' = the property node's inputs (hardness, density,
-# defects, oxygen, heat treatment), 'geo' = those plus the powder's D50, FT-1's settings and the geometry input. The
-# checks not listed here are derived from them by the public formulas in ``derive`` (cell rule, mesh pitch, drawing)
-GP_OUTS = {"E1-h2-burner": {"fatigue": "prop", "oxid": "prop", "holes": "geo"},
-           "I1-interbody-cage": {"r_strut": "geo", "lat_fat": "geo"},
-           "E2-cooled-vane": {"creep": "prop"},
-           "N2-irradiation-capsule": {"r_wall": "geo", "burst": "geo"},
-           "I3-patient-specific": {"dev": "geo"},
+# which outputs the optimizers model with a GP per node, and on which inputs (the kinds below). The checks not listed
+# here are derived from them by the public formulas in ``derive`` (cell rule, mesh pitch, drawing)
+GP_OUTS = {"E1-h2-burner": {"fatigue": "prop", "oxid": "chem", "holes": "geo"},
+           "I1-interbody-cage": {"r_strut": "geo", "lat_fat": "latf"},
+           "E2-cooled-vane": {"creep": "chem"},
+           "N2-irradiation-capsule": {"r_wall": "geo", "burst": "burst"},
+           "I3-patient-specific": {"dev": "geoT"},
            "N1-debris-filter": {"r_strut": "geo"}}
+# the inputs of each kind of node GP (``policies.NetModel.feat``): 'prop' = the heat node's hardness, the print
+# node's density and defects, the powder's oxygen and the heat treatment (as #568's property nodes); 'chem' = the
+# composition, density, defects and heat treatment; 'geo' = defects, the powder's D50, FT-1's settings (P, v, hatch)
+# and the geometry input; 'geoT' = the same with the heat treatment instead; 'latf' = 'prop' with the printed strut
+# and its nominal; 'burst' = hardness, density, defects, the printed wall and its nominal
 # the measured outputs a bars set carries beyond tensile (what more_tests books), with the station that measures them
 MEASURE = {"holes": ("ct", 2.0), "oxid": ("oxid", 500.0), "fatigue": ("fatigue", 60.0), "r_strut": ("ct", 2.0),
            "lat_fat": ("lat_fat", 60.0), "creep": ("creep", None), "r_wall": ("ct", 2.0), "burst": ("burst", 2.0),
@@ -186,6 +188,7 @@ def o_r(o_build, reuse, pick):
 
 # ---------------------------------------------------------------------------------------------- the parts' own nodes
 def _xnodes(pid):
+    from twin.parts6 import network as N     # network imports this module at its end (no import cycle at load)
     Nd = N.Node
     if pid == "E1-h2-burner":
         return (Nd("holes", "Holes, bores\nopen, to size", "print", ("print", "sieve"), (4, 5, 6, 8), ("holes_ok",),
@@ -233,6 +236,7 @@ TITLES = {"E1-h2-burner": {"fatigue": "LCF\n(650 C)", "heat": "HIP, solution\nan
 
 
 def _parts():
+    from twin.parts6 import network as N
     P = N.Part
     out = {}
     out["E1-h2-burner"] = P(
@@ -339,6 +343,7 @@ SCREEN_TEXT = {
 
 
 def register(parts: dict, waves: dict):
+    from twin.parts6 import network as N
     new = _parts()
     for pid in ORDER:
         parts[pid] = new[pid]

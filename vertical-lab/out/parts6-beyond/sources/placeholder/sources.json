@@ -1,0 +1,15 @@
+{
+ "test_matrix": {
+  "source": "placeholder test matrix (thread 5, byu-vcl issue 588): placeholder until thread 3's qualification/cross-field/test_matrix.csv (DAL issue 638)",
+  "placeholder": true,
+  "path": "out/parts6-beyond/sources/test_matrix.csv",
+  "written_by": "twin/parts6/beyond.py placeholder_matrix_rows()",
+  "sha256": "4a83c466c00f2531b3f1454038e70355b051ebbca042c36eb706a1471972a4e3",
+  "rows": 65
+ },
+ "part_volumes": {
+  "source": "placeholder until thread 1's market/cross-field/part_volumes.csv (DAL issue 636)",
+  "placeholder": true,
+  "note": "no file yet: each part's volume and price are the geometric means of DAL PR 630's anchor_inputs.csv ranges (beyond.py)"
+ }
+}
