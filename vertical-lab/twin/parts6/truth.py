@@ -452,7 +452,15 @@ class Truth:
         out.update(self._extras(u, out))
         x8 = self.phys(u)[:, 8] if len(self.lo) > 8 else None
         B.derive(pid, out, x8)
-        out["feature"] = self.feature(u, a[:, 1], p[:, 0], p[:, 1])
+        if any(n.stage == "print" for n in self.part.xnodes):
+            # a part with its own print-geometry node (E1's holes, I1's and N1's struts, N2's wall): that node carries
+            # the melt pool's and the energy's effect on the fine features, so the part-level check keeps only the
+            # printed powder, the defects and the density (PR 580's proxy, without its energy term)
+            d50p = np.clip(20.0 + 0.25 * (a[:, 1] - 20.0), 20.0, 45.0)
+            out["feature"] = FINE[pid] - 0.004 * np.maximum(0.0, d50p - 40.0) - 0.35 * p[:, 1] \
+                - 0.04 * np.maximum(0.0, self.f["d_need"] - p[:, 0])
+        else:
+            out["feature"] = self.feature(u, a[:, 1], p[:, 0], p[:, 1])
         out["margin"] = self.margin(out)
         return out
 
@@ -595,7 +603,8 @@ class Truth:
         if pid == "I1-interbody-cage":
             pk = B.PICK_PRIOR if pick_est is None else pick_est
             o["o_R"] = B.o_r(o["o_build"], m.get("reuse", 0), pk)
-            o["o_R_sd"] = 0.004 + 0.05 * o["o_R"] + 0.0015 * (B.R_REUSE - m.get("reuse", 0))
+            o["o_R_sd"] = 0.004 + 0.04 * o["o_R"] + 0.0005 * (B.R_REUSE - m.get("reuse", 0))   # oxygen's scatter
+            # and a small allowance for the projection (the reuse study, thread 3's I1-P03, pins it down at G2)
         return o
 
     def _margins_x(self, o) -> dict:

@@ -745,7 +745,9 @@ class Conventional:
                 self.step = 0.08
                 self.state = "window"
                 return self.decide(run, t, free)
-            if worst == "ys":
+            if worst == "ys" and "o_max" in N.checks(p) and self.u[7] > 0.1:
+                self.u[7] = max(0.0, self.u[7] - 0.08)   # an ELI part's oxygen is capped: strength from the heat
+            elif worst == "ys":                          # treatment instead (issue 588)
                 if fam == "TI64" and self.u[2] < 0.9:
                     self.u[2] += 0.12
                     new_lot = True
@@ -820,8 +822,11 @@ class Conventional:
                 return False, False
             u[0] = min(1.0, u[0] + 0.12)
             return True, False
-        if worst == "o_max":                      # a leaner heat (ELI oxygen)
-            u[2] = max(0.0, u[2] - 0.15)
+        if worst == "o_max":                      # a leaner heat (ELI oxygen), then less pickup in the atomizer
+            if u[2] > 0.05:
+                u[2] = max(0.0, u[2] - 0.15)
+            else:
+                u[3] = max(0.0, u[3] - 0.25)
             return True, False
         if worst == "por_min":                    # less spill on the struts: less power
             u[4] = max(0.0, u[4] - 0.08)
