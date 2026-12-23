@@ -2,7 +2,7 @@
 
 Every number here is simulated. 288 campaigns: 12 seeds per arm and part, a 1,826-day horizon (five years), no stopping rule. Days count from the day the money arrives; the vertical lab's facility is ready between day 60 and day 100 (drawn per seed). A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate; "not reached" means later than the horizon. Gates: D1 print window; D2 coupon screen; D3 first article (FT-1); G1 feedstock accepted; G2 process locked; G3 design values in hand; G4 part qualified; G5 approved for flight or service.
 
-Values: DAL market/cross-field/part_volumes.csv (thread 1, draft PR 643) at DAL commit ae11b5c (branch `claude/issue-636-20261223-0210`, issue 636).
+Values: DAL market/cross-field/part_volumes.csv (thread 1, draft PR 643) at DAL commit 9eb8c20 (branch `claude/issue-636-20261223-0210`, issue 636).
 Gates: DAL qualification/cross-field/test_matrix.csv (thread 3, draft PR 642) at DAL commit 2b3bc42 (branch `claude/issue-638-20261223-0210`, issue 638).
 Code: the campaigns ran at `d914284` for pKGFN, BOFN, standard GP; `35ae03d` for conventional lab. `runs/runs.jsonl` records each run's commit.
 
@@ -45,9 +45,9 @@ Speed-up: the conventional lab's median days over the arm's, geometric mean over
 
 | Arm | seeds reaching G4 | seeds reaching G5 | speed-up to G4 | speed-up to G5 | value of reaching G4 sooner | value of reaching G5 sooner | spend to G5 (median part) | qualification programs, all five years (median part) |
 |---|---|---|---|---|---|---|---|---|
-| pKGFN (vertical lab) | 49/72 | 35/72 | 1.17x (n=3) | 1.12x (n=2) | >= $39.3M | $1.7M | $1,892k | $769k |
-| BOFN (vertical lab) | 55/72 | 39/72 | 1.20x (n=3) | 1.10x (n=2) | >= $53.0M | >= $14.6M | $1,730k | $786k |
-| standard GP (vertical lab) | 43/72 | 31/72 | 1.08x (n=3) | 1.07x (n=2) | $5.2M | $1.2M | $1,562k | $623k |
+| pKGFN (vertical lab) | 49/72 | 35/72 | 1.17x (n=3) | 1.12x (n=2) | >= $38.0M | $1.7M | $1,892k | $769k |
+| BOFN (vertical lab) | 55/72 | 39/72 | 1.20x (n=3) | 1.10x (n=2) | >= $51.2M | >= $14.6M | $1,730k | $786k |
+| standard GP (vertical lab) | 43/72 | 31/72 | 1.08x (n=3) | 1.07x (n=2) | $4.7M | $1.2M | $1,562k | $623k |
 | conventional lab | 31/72 | 22/72 | - | - | - | - | $526k | $218k |
 
 ## E1-h2-burner: Hydrogen-ready premix burner tip; stand-in: Stuttgart micro-injector pilot (Inconel 718)
@@ -117,7 +117,7 @@ Qualification program (thread 3): 18 rows, $149k-$790k; 2 powder lot(s) for G1; 
 
 ## N1-debris-filter: Debris-filtering bottom nozzle; stand-in: Westinghouse AMBN (filter strip) (Inconel 718 (low-cobalt variant: placeholder))
 
-Value: $1,200k a month earlier (thread 1: value of qualifying a month earlier (benefit a year / 12, middle case)); 19,030 a year at $8k each (bottom nozzles and lower tie plates loaded a year worldwide (one per fuel assembly), any route). FT-1 piece: a full-size filter strip, 8 x 3 cells, D40.
+Value: $1,050k a month earlier (thread 1: value of qualifying a month earlier (benefit a year / 12, middle case)); 19,030 a year at $8k each (bottom nozzles and lower tie plates loaded a year worldwide (one per fuel assembly), any route). FT-1 piece: a full-size filter strip, 8 x 3 cells, D40.
 
 Qualification program (thread 3): 25 rows, $1,069k-$5,583k; 3 powder lot(s) for G1; design values from 20 specimens.
 
@@ -186,11 +186,11 @@ Value as in each wave's own tables: months earlier than the conventional lab at 
 | Arm | Wave | seeds reaching G4 | seeds reaching G5 | value of reaching G4 sooner | value of reaching G5 sooner |
 |---|---|---|---|---|---|
 | pKGFN (vertical lab) | aerospace | 139/144 | 134/144 | >= $28.8M | >= $28.2M |
-| pKGFN (vertical lab) | outside aerospace | 49/72 | 35/72 | >= $39.3M | $1.7M |
+| pKGFN (vertical lab) | outside aerospace | 49/72 | 35/72 | >= $38.0M | $1.7M |
 | BOFN (vertical lab) | aerospace | 133/144 | 129/144 | >= $28.2M | >= $27.7M |
-| BOFN (vertical lab) | outside aerospace | 55/72 | 39/72 | >= $53.0M | >= $14.6M |
+| BOFN (vertical lab) | outside aerospace | 55/72 | 39/72 | >= $51.2M | >= $14.6M |
 | standard GP (vertical lab) | aerospace | 134/144 | 130/144 | >= $26.5M | >= $26.3M |
-| standard GP (vertical lab) | outside aerospace | 43/72 | 31/72 | $5.2M | $1.2M |
+| standard GP (vertical lab) | outside aerospace | 43/72 | 31/72 | $4.7M | $1.2M |
 | conventional lab | aerospace | 86/144 | 81/144 | - | - |
 | conventional lab | outside aerospace | 31/72 | 22/72 | - | - |
 

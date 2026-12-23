@@ -80,3 +80,14 @@ test_matrix: branch head 26918c8, file last changed f0c83eb 2026-12-23T04:08:38Z
 ```
 
 At 04:22, both files had moved again, but not in a column the twin reads: the same four cells as at 04:02.
+
+```
+05:21:33 UTC
+part_volumes: branch head 9eb8c20, file last changed 865e79a 2026-12-23T04:10:32Z ; ran on ae11b5c -> CHANGED
+   (the same one cell as at 04:22: N1's value of a month earlier, $1.2M -> $1.05M)
+test_matrix: branch head 26918c8, file last changed f0c83eb 2026-12-23T04:08:38Z ; ran on 2b3bc42 -> CHANGED
+   (the same four cells as at 04:22: I1-M05's cost and specimens, I3-T02's high-case cost)
+```
+
+The polls due at 04:42 and 05:02 were missed while the grid finished and the conventional arm was rerun. Neither
+branch has moved since 04:22 (heads `9eb8c20` and `26918c8`), so nothing was lost.

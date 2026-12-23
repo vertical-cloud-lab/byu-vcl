@@ -73,9 +73,10 @@ Every number here is simulated. 288 campaigns: 12 seeds per arm and part, a 1,82
 - **Where both qualify, the vertical lab's lead is smaller than on the aerospace six; most of the value is in parts
   the conventional lab never qualifies.** The speed-up to G4 over the three parts where both reach it (N2, I3, N1) is
   1.20x for BOFN, 1.17x for pKGFN and 1.08x for the standard GP, against 1.27-1.37x over four aerospace parts. Valued
-  with thread 1, reaching G4 sooner is worth at least $53.0M (BOFN) and $39.3M (pKGFN) summed over the six. These are
-  lower bounds: most of it is E1 and I1, where the conventional lab's median seed misses the horizon and the months
-  are counted to day 1,826 only. The aerospace six: at least $28.2M and $28.8M.
+  with thread 1, reaching G4 sooner is worth at least $51.2M (BOFN) and $38.0M (pKGFN) summed over the six. Most of
+  it is E1 ($20.1M and $27.6M) and, for BOFN, I1 ($17.0M), where the conventional lab's median seed misses the
+  horizon and the months are counted to day 1,826 only, so these are lower bounds; N1 adds $12.8M and $8.9M. The
+  aerospace six: at least $28.2M and $28.8M.
 - **The parts' own nodes, as the campaigns read them.**
   - E2: the vertical-lab arms' median seed reads 17-26 bars sets with a rupture run-out at the 1,000 h cap, and
     the conventional lab's reads 3.
@@ -138,11 +139,11 @@ Value as in each wave's own tables: months earlier than the conventional lab at 
 | Arm | Wave | seeds reaching G4 | seeds reaching G5 | value of reaching G4 sooner | value of reaching G5 sooner |
 |---|---|---|---|---|---|
 | pKGFN (vertical lab) | aerospace | 139/144 | 134/144 | >= $28.8M | >= $28.2M |
-| pKGFN (vertical lab) | outside aerospace | 49/72 | 35/72 | >= $39.3M | $1.7M |
+| pKGFN (vertical lab) | outside aerospace | 49/72 | 35/72 | >= $38.0M | $1.7M |
 | BOFN (vertical lab) | aerospace | 133/144 | 129/144 | >= $28.2M | >= $27.7M |
-| BOFN (vertical lab) | outside aerospace | 55/72 | 39/72 | >= $53.0M | >= $14.6M |
+| BOFN (vertical lab) | outside aerospace | 55/72 | 39/72 | >= $51.2M | >= $14.6M |
 | standard GP (vertical lab) | aerospace | 134/144 | 130/144 | >= $26.5M | >= $26.3M |
-| standard GP (vertical lab) | outside aerospace | 43/72 | 31/72 | $5.2M | $1.2M |
+| standard GP (vertical lab) | outside aerospace | 43/72 | 31/72 | $4.7M | $1.2M |
 | conventional lab | aerospace | 86/144 | 81/144 | - | - |
 | conventional lab | outside aerospace | 31/72 | 22/72 | - | - |
 
@@ -170,9 +171,11 @@ crack-prone superalloy with rupture tests that run for years) are what this wave
 | `E2-cooled-vane` | Cooled first-stage vane; Siemens SGT-800 vane 1 (`energy/siemens-sgt-800-am-vane-1`) | gamma-prime nickel superalloy (alloy not stated) | D | a full-size slice of the in-wall cooling and crack coupons, T3 | 33,800 first-stage vane segments a year worldwide; $51,300; $2.40M |
 | `N2-irradiation-capsule` | Irradiation-test capsule; ORNL LPBF 316H HFIR rabbit (`nuclear-fission/ornl-lpbf-316h-hfir-rabbit-irradiation-capsule`) | 316H | B | the whole capsule, 64 × 11 × 11 mm, T3 | 455 capsules a year in US test reactors; $8,020; $200K |
 | `I3-patient-specific` | Patient-specific implant; KLS Martin IPS mandible plate (`medical-implants/kls-martin-ips-implants-mandibular-reconstruction`) | Ti-6Al-4V ELI (the plate is CP Ti) | B | the whole plate, 89.6 × 29.9 × 2.5 mm, T3 | 2,250 patient-specific implants a year in the US; $8,330; $281K |
-| `N1-debris-filter` | Debris-filtering bottom nozzle; Westinghouse AMBN (`nuclear-fission/westinghouse-am-bottom-nozzle-ambn-farley`) | IN718 (cobalt limit a placeholder) | C | a full-size filter strip, 8 × 3 cells, D40 | 19,030 bottom nozzles a year worldwide; $7,820; $1.20M |
+| `N1-debris-filter` | Debris-filtering bottom nozzle; Westinghouse AMBN (`nuclear-fission/westinghouse-am-bottom-nozzle-ambn-farley`) | IN718 (cobalt limit a placeholder) | C | a full-size filter strip, 8 × 3 cells, D40 | 19,030 bottom nozzles a year worldwide; $7,820; $1.05M |
 
-Thread 1's values are its `all (total)` rows (`value_per_month_earlier_usd_mid`, its benefit a year over twelve).
+Thread 1's values are its `all (total)` rows (`value_per_month_earlier_usd_mid`, its benefit a year over twelve),
+at `9eb8c20`. The campaigns ran with the copy at `ae11b5c`, which differs only in N1's value ($1.20M); values are read
+at report time, so no campaign depends on them.
 Until thread 1 landed, each part carried a labeled placeholder: the geometric mean of PR 630's `anchor_inputs.csv`
 volume and price ranges (`beyond.py`, `PH1`).
 
