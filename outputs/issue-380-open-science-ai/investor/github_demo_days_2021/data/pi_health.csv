@@ -1,0 +1,18 @@
+utc,phase,load_1min,wlan0_rx_KiB_s,wlan0_tx_KiB_s,device_service,mem_available_MB,note
+2026-12-23T21:11:44Z,before,1.66,,,active,156,"booted 13:00:14 MST by its own root cron (0 5,13,21 * * *); stream-watchdog.timer active; Wi-Fi -56 dBm, 130 Mbit/s, channel 6"
+2026-12-23T21:12:30Z,before,,3,181,active,,"5 s sample; tx is the live stream's RTMP upload"
+2026-12-23T21:12:35Z,before,,3,161,active,,"5 s sample"
+2026-12-23T21:20:06Z,after,3.25,3,172,active,139,"first sample after the downloads (21:14:17-21:19:35); 30 s samples from here"
+2026-12-23T21:20:36Z,after,2.74,3,173,active,139,
+2026-12-23T21:21:06Z,after,2.59,3,173,active,141,
+2026-12-23T21:21:36Z,after,2.28,3,173,active,136,
+2026-12-23T21:22:06Z,after,1.43,3,173,active,137,
+2026-12-23T21:22:36Z,after,2.26,3,173,active,145,
+2026-12-23T21:23:06Z,after,2.19,3,172,active,143,
+2026-12-23T21:23:37Z,after,1.90,3,173,active,145,
+2026-12-23T21:24:07Z,after,1.36,3,172,active,142,
+2026-12-23T21:24:37Z,after,2.20,3,172,active,141,
+2026-12-23T21:25:07Z,after,1.98,3,173,active,143,
+2026-12-23T21:25:37Z,after,1.43,3,173,active,144,
+2026-12-23T21:26:07Z,after,1.13,3,173,active,146,
+2026-12-23T21:26:37Z,after,1.98,3,173,active,143,"device.service NRestarts=0; no watchdog action in the journal"
