@@ -22,11 +22,138 @@ counts and spend exactly on the code here. Two of them are a test
 the run history below has the rest.
 
 <!-- RESULTS-START -->
+## Results
+
+Every number here is simulated. 288 campaigns: 12 seeds per arm and part, a 1,826-day horizon (five years), no stopping rule. Days count from the day the money arrives; the vertical lab's facility is ready between day 60 and day 100 (drawn per seed). A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate; "not reached" means later than the horizon. Gates: D1 print window; D2 coupon screen; D3 first article (FT-1); G1 feedstock accepted; G2 process locked; G3 design values in hand; G4 part qualified; G5 approved for flight or service.
+
+![Days to G4 and G5, twelve parts and four arms](fig/beside_aerospace.png)
+
+[`fig/gates.png`](fig/gates.png) has every gate for this wave's six, and [`fig/curves.png`](fig/curves.png) the best measured coupon margin over time. [`tables.md`](tables.md) holds a detail table per part (every gate, spend, failures, months sooner) and is the table view of both figures.
 <!-- RESULTS-END -->
 
-**Findings (simulated; median seed, 12 seeds a cell):** to come when the grid is done.
+**Findings (simulated; median seed, 12 seeds a cell):**
+
+- **Two of the six qualify about as fast as #568's aerospace parts, and the other four don't.** N2's capsule
+  reaches G4 on day 441-482 in the vertical lab (506 for the conventional lab) and I3's mandible plate on day 627-682
+  (760). Both reach G5 in every arm, in 734-997 days. N1's filter strip qualifies on day 1,222 (BOFN), 1,335 (pKGFN),
+  1,482 (standard GP) and 1,592 (conventional). E1's burner tip qualifies on day 1,161 with pKGFN and 1,342 with BOFN;
+  the median seeds of the standard GP and the conventional lab miss the five years (6 and 2 seeds of 12 qualify).
+  I1's cage qualifies at the median seed only with BOFN (day 981, 9 seeds of 12; pKGFN 4, the standard GP 6, the
+  conventional lab none). E2's vane qualifies in 1-2 seeds of 12 with pKGFN and BOFN, and never with the other two.
+- **Across the six, the median part takes about twice as long as the aerospace six.** It reaches G4 on day 1,101
+  with BOFN and 1,248 with pKGFN, against 523 and 564 for #568's parts. The standard GP's and the conventional lab's
+  median part don't qualify within five years (aerospace: 576 and 1,109). The discovery gates are close to
+  aerospace's (BOFN's median part passes the coupon screen on day 328, against 264); the gap opens at G3.
+- **G3's design values are where the wave fails most.** The coupon screen rests on three bars, the design values on
+  thread 3's 6-60 specimens. E2's are rupture specimens over the program's three lots, with a lot-to-lot offset and a
+  cap at 10,000 h, and fail in 14-17 of the vertical lab's 24-28 programs; E2's first articles also fail often (41 of
+  73 for pKGFN, 51 of 78 for BOFN). I1's design values are on powder reused ten times and fail in 17-19 of 28-30
+  programs for BOFN and the standard GP. E1's fail in 6-13 of 15-28. N2's, I3's and N1's rarely fail (0-5 of
+  11-18).
+- **For E2, E1 and N1, G5 sits past the horizon whatever the arm.** Thread 3's G5 rows take 455-1,370 days for E2
+  (long-term rupture and field service), 425-940 for E1 (field validation in a customer engine) and 750-2,185 for N1
+  (lead use assemblies over refueling outages, after G3's irradiated tensile at 365-900 days). Only 0-5 seeds of 12
+  reach G5 for those three parts.
+- **BOFN beats pKGFN on this wave; on #568's six they were even.** BOFN qualifies 55 of 72 campaigns and pKGFN 49
+  (standard GP 43, conventional 31). pKGFN is faster on E1 (1,161 against 1,342) and I3 (627 against 658). BOFN is
+  faster on N1 (1,222 against 1,335), N2 (441 against 452) and above all I1, where pKGFN passes the coupon screen in
+  only 6 seeds of 12. Two mechanisms, one per group of seeds:
+  - In seeds 3, 6 and 8, pKGFN abandons almost every set after its tensile (in seed 3, 563 of 736 because the
+    elongation fails clearly, 157 more because the node GPs give them under a 1 % chance). So its lattice and strut
+    nodes rarely see data, and it never tests a set whose true margin is positive.
+  - In seeds 7, 10 and 11, it does test sets whose true margin is positive (the best +0.03 to +0.07), but its best
+    measured screen falls short by 0.007-0.034. pKGFN reuses powder, so it learns the oxygen pickup per reuse
+    (0.0060-0.0064 wt% by the end, against the truth's 0.0052-0.0062) and projects more oxygen after ten reuses: in
+    seed 11 the oxygen after reuse is the one check its best set fails (0.071 wt% in the build plus ten reuses at
+    0.0062 is 0.132, against 0.13). BOFN never reuses powder, keeps the literature's 0.005 wt% and so screens more
+    leniently; G3, on powder reused ten times with the true pickup, still passes in 9 of its 12 seeds.
+
+  A pKGFN whose knowledge gradient knew that a set failing its tensile yields no downstream data would probably not
+  stall; it was not tried here.
+- **Where both qualify, the vertical lab's lead is smaller than on the aerospace six; most of the value is in parts
+  the conventional lab never qualifies.** The speed-up to G4 over the three parts where both reach it (N2, I3, N1) is
+  1.20x for BOFN, 1.17x for pKGFN and 1.08x for the standard GP, against 1.27-1.37x over four aerospace parts. Valued
+  with thread 1, reaching G4 sooner is worth at least $53.0M (BOFN) and $39.3M (pKGFN) summed over the six. These are
+  lower bounds: most of it is E1 and I1, where the conventional lab's median seed misses the horizon and the months
+  are counted to day 1,826 only. The aerospace six: at least $28.2M and $28.8M.
+- **The parts' own nodes, as the campaigns read them.**
+  - E2: the vertical-lab arms' median seed reads 17-26 bars sets with a rupture run-out at the 1,000 h cap, and
+    the conventional lab's reads 3.
+  - I1: pKGFN's estimate of the oxygen picked up per reuse is off by 7 % at the median seed; BOFN's and the
+    standard GP's by 13 %, and the conventional lab's by 32 %.
+  - I3: after G4, 90-95 % of 20 patient parts, each its own lot, come out inside the envelope.
 
 <!-- TABLES-START -->
+### Days to G4 (part qualified), twelve parts
+
+| Wave | Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
+|---|---|---|---|---|---|
+| aerospace | P1-injector | **797** (732-1,049; 23/24) | **832** (713-1,135; 21/24) | **870** (717-1,223; 21/24) | **1,502** (1,148-not reached; 14/24) |
+| aerospace | P2-tank | **608** (517-738; 24/24) | **538** (496-588; 24/24) | **592** (512-639; 24/24) | **716** (623-960; 22/24) |
+| aerospace | P3-fuelnozzle | **1,168** (744-1,427; 20/24) | **1,185** (833-not reached; 17/24) | **1,190** (963-not reached; 17/24) | **not reached** (not reached; 0/24) |
+| aerospace | P4-pylonbracket | **520** (482-600; 24/24) | **497** (445-608; 24/24) | **560** (492-632; 24/24) | **582** (537-642; 22/24) |
+| aerospace | P5-kickbracket | **430** (391-494; 24/24) | **429** (379-469; 24/24) | **455** (381-496; 24/24) | **539** (522-563; 22/24) |
+| aerospace | P6-horn | **492** (418-590; 24/24) | **508** (423-587; 23/24) | **508** (423-641; 24/24) | **not reached** (not reached; 6/24) |
+| outside aerospace | E1-h2-burner | **1,161** (1,003-1,466; 11/12) | **1,342** (1,183-1,566; 10/12) | **not reached** (1,240-not reached; 6/12) | **not reached** (not reached; 2/12) |
+| outside aerospace | I1-interbody-cage | **not reached** (1,412-not reached; 4/12) | **981** (802-not reached; 9/12) | **not reached** (1,388-not reached; 6/12) | **not reached** (not reached; 0/12) |
+| outside aerospace | E2-cooled-vane | **not reached** (not reached; 1/12) | **not reached** (not reached; 2/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
+| outside aerospace | N2-irradiation-capsule | **452** (420-467; 12/12) | **441** (396-506; 12/12) | **482** (420-506; 12/12) | **506** (480-566; 11/12) |
+| outside aerospace | I3-patient-specific | **627** (533-940; 12/12) | **658** (585-774; 12/12) | **682** (645-855; 12/12) | **760** (660-1,111; 11/12) |
+| outside aerospace | N1-debris-filter | **1,335** (1,138-not reached; 9/12) | **1,222** (987-1,550; 10/12) | **1,482** (1,140-not reached; 7/12) | **1,592** (1,275-not reached; 7/12) |
+
+### Days to G5 (approved for flight or service), twelve parts
+
+| Wave | Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
+|---|---|---|---|---|---|
+| aerospace | P1-injector | **866** (774-1,089; 23/24) | **894** (751-1,171; 21/24) | **915** (757-1,272; 21/24) | **1,543** (1,190-not reached; 14/24) |
+| aerospace | P2-tank | **667** (557-783; 24/24) | **577** (541-647; 24/24) | **642** (560-703; 24/24) | **792** (656-1,030; 22/24) |
+| aerospace | P3-fuelnozzle | **1,251** (840-1,551; 20/24) | **1,287** (936-not reached; 17/24) | **1,279** (1,039-not reached; 17/24) | **not reached** (not reached; 0/24) |
+| aerospace | P4-pylonbracket | **563** (519-652; 24/24) | **541** (485-653; 24/24) | **614** (526-673; 24/24) | **634** (572-715; 22/24) |
+| aerospace | P5-kickbracket | **1,159** (989-1,607; 19/24) | **1,154** (927-1,569; 20/24) | **1,185** (966-1,646; 20/24) | **1,326** (1,058-not reached; 17/24) |
+| aerospace | P6-horn | **510** (435-620; 24/24) | **522** (437-608; 23/24) | **527** (437-657; 24/24) | **not reached** (not reached; 6/24) |
+| outside aerospace | E1-h2-burner | **not reached** (1,614-not reached; 5/12) | **not reached** (1,773-not reached; 4/12) | **not reached** (not reached; 3/12) | **not reached** (not reached; 0/12) |
+| outside aerospace | I1-interbody-cage | **not reached** (1,604-not reached; 4/12) | **1,171** (982-not reached; 9/12) | **not reached** (1,558-not reached; 4/12) | **not reached** (not reached; 0/12) |
+| outside aerospace | E2-cooled-vane | **not reached** (not reached; 1/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
+| outside aerospace | N2-irradiation-capsule | **749** (648-825; 12/12) | **734** (603-842; 12/12) | **765** (606-843; 12/12) | **771** (694-949; 11/12) |
+| outside aerospace | I3-patient-specific | **825** (685-1,116; 12/12) | **870** (749-966; 12/12) | **874** (808-1,017; 12/12) | **997** (833-1,274; 11/12) |
+| outside aerospace | N1-debris-filter | **not reached** (not reached; 1/12) | **not reached** (not reached; 2/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
+
+### The median part at every gate, both waves
+
+| Arm | Wave | D1 | D2 | D3 | G1 | G2 | G3 | G4 | G5 |
+|---|---|---|---|---|---|---|---|---|---|
+| pKGFN (vertical lab) | aerospace | 119 (6/6) | 264 (6/6) | 371 (6/6) | 389 (6/6) | 479 (6/6) | 520 (6/6) | 564 (6/6) | 766 (6/6) |
+| pKGFN (vertical lab) | outside aerospace | 100 (6/6) | 340 (5/6) | 526 (5/6) | 551 (5/6) | 728 (5/6) | 1,088 (4/6) | 1,248 (4/6) | not reached (2/6) |
+| BOFN (vertical lab) | aerospace | 137 (6/6) | 264 (6/6) | 354 (6/6) | 375 (6/6) | 442 (6/6) | 473 (6/6) | 523 (6/6) | 736 (6/6) |
+| BOFN (vertical lab) | outside aerospace | 169 (6/6) | 328 (6/6) | 388 (6/6) | 415 (6/6) | 584 (6/6) | 968 (5/6) | 1,101 (5/6) | not reached (3/6) |
+| standard GP (vertical lab) | aerospace | 143 (6/6) | 273 (6/6) | 369 (6/6) | 389 (6/6) | 495 (6/6) | 529 (6/6) | 576 (6/6) | 779 (6/6) |
+| standard GP (vertical lab) | outside aerospace | 167 (6/6) | 610 (6/6) | 790 (6/6) | 815 (6/6) | 952 (6/6) | 1,542 (4/6) | not reached (3/6) | not reached (2/6) |
+| conventional lab | aerospace | 184 (6/6) | 395 (5/6) | 517 (5/6) | 666 (5/6) | 746 (5/6) | 864 (4/6) | 1,109 (4/6) | 1,435 (4/6) |
+| conventional lab | outside aerospace | 193 (6/6) | 770 (5/6) | 1,148 (4/6) | 1,226 (4/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (2/6) |
+
+### Seeds reaching G4 and G5, and the value of reaching them sooner
+
+Value as in each wave's own tables: months earlier than the conventional lab at the median seed times the part's value per month (each wave's thread 1), summed over its six parts; >= where the conventional lab's median seed misses the horizon.
+
+| Arm | Wave | seeds reaching G4 | seeds reaching G5 | value of reaching G4 sooner | value of reaching G5 sooner |
+|---|---|---|---|---|---|
+| pKGFN (vertical lab) | aerospace | 139/144 | 134/144 | >= $28.8M | >= $28.2M |
+| pKGFN (vertical lab) | outside aerospace | 49/72 | 35/72 | >= $39.3M | $1.7M |
+| BOFN (vertical lab) | aerospace | 133/144 | 129/144 | >= $28.2M | >= $27.7M |
+| BOFN (vertical lab) | outside aerospace | 55/72 | 39/72 | >= $53.0M | >= $14.6M |
+| standard GP (vertical lab) | aerospace | 134/144 | 130/144 | >= $26.5M | >= $26.3M |
+| standard GP (vertical lab) | outside aerospace | 43/72 | 31/72 | $5.2M | $1.2M |
+| conventional lab | aerospace | 86/144 | 81/144 | - | - |
+| conventional lab | outside aerospace | 31/72 | 22/72 | - | - |
+
+### The parts' own nodes: what the campaigns read
+
+| Arm | E2: bars sets with a rupture run-out at 1,000 h (median seed) | I1: error of the lab's oxygen-pickup estimate (median seed) | I3: patient parts within the envelope after G4 (median over the seeds reaching G4; the expected share) |
+|---|---|---|---|
+| pKGFN (vertical lab) | 23 | 7% | 90% of 20 (93% expected; 12 seeds) |
+| BOFN (vertical lab) | 26 | 13% | 92% of 20 (94% expected; 12 seeds) |
+| standard GP (vertical lab) | 17 | 13% | 95% of 20 (98% expected; 12 seeds) |
+| conventional lab | 3 | 32% | 95% of 20 (93% expected; 11 seeds) |
 <!-- TABLES-END -->
 
 ## The six parts
@@ -108,6 +235,9 @@ exposure would hold tray F's furnace for most of a month. So the vertical lab's 
 from the print-side loop (powder, FT-1, heat treatment, tensile), not the part's own measurements.
 
 <!-- CHANGED-START -->
+## What the real files changed
+
+The values and the gates' own calendars, placeholder against real, are in [`compare_placeholder.md`](compare_placeholder.md).
 <!-- CHANGED-END -->
 
 ## Caveats
@@ -131,6 +261,12 @@ from the print-side loop (powder, FT-1, heat treatment, tensile), not the part's
   energy's effect on the printed features, the proxy keeps the powder, the defects and the density only (fixed at
   `d914284`, after seed 0 of the first grid showed the double count; see the run history). First articles and
   qualification units can still fail on it, as they do for P1, P3 and P6.
+- **The conventional lab is PR 580's, with rules added for the new checks** (in `policies.Conventional._rule_x`:
+  the oxidation, holes, rupture, oxygen, strut, wall, pressure-drop and envelope corrections, one at a time). One of
+  them was a dead end and was fixed after the grid (N1's pressure drop; see the run history). One of PR 580's own
+  loops is kept: a lot too light for a bars build makes it order the same lot again, forever if every lot comes out
+  light. That stalls seed 4 of I1, N2 and I3 here (40 lots, no bars), as it does seeds 4 and 12 of P2, P4 and P5 in
+  PR 580's grid. Its share of the conventional lab's failures here is 3 campaigns of 72.
 - **Long rows end the horizon.** Thread 3's G5 holds multi-year rows: field validation in a customer engine (E1, E2),
   long-term rupture to 10,000-30,000 h (E2), lead use assemblies over refueling outages (N1). Where those rows run past
   day 1,826, G5 reads "not reached" whatever the arm.

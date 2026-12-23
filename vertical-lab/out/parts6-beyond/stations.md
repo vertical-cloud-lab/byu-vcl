@@ -13,7 +13,7 @@ Vertical lab stations from PR 318 (`claude/issue-303-20261103-1736` at `fe6dc11d
 | `fatigue` | none | none (an outside lab) | `fatigue` | fatigue: no station in PR 318 |
 | `accept` | `vlm2` (tray I: FT-1 piece); `wire_edm` (off the plate); `vlm` (tray F: heat) | FT-1; Utah Nanofab's Xradia CT | `ft1`, `edm`, `furnace`, `hip`, `ct`, `accept_rig` | CT and the acceptance rig: no station in PR 318 |
 | `qual` | `packaging` (pack and ship to the test house) | none (outside test houses) | `qual_ext` | qualification tests: outside |
-| `holes` | `vlm2` (tray K: VHX (hole openings at the surface)); `wire_edm` (the tip off the plate) | Utah Nanofab's Xradia CT (all 342 holes and the 19 bores in 3D); the VHX-style optical check DAL lacks | `ct` | CT: no station in PR 318 |
+| `holes` | `vlm2` (tray K: VHX (hole openings at the surface)); `wire_edm` (the tip off the plate) | Utah Nanofab's Xradia CT (all 342 holes and the 19 bores in 3D) | `ct` | CT: no station in PR 318 |
 | `oxid` | `vlm` (tray F: furnace (a 500 h exposure would hold it a month)) | none (a box furnace and a balance, or an outside lab) | `oxid` | a long-exposure furnace: no station (tray F is for heat treatment) |
 | `reuse` | `sieve_cell` (re-sieve between builds); `glovebox` (powder kept under argon) | 63 and 250 um sieves; oxygen sent out (inert-gas fusion, outside) | `nsl` | oxygen: no station in PR 318 |
 | `strut` | `vlm2` (tray K: VHX (strut diameters at the surface)); `wire_edm` (the coupons off the plate) | Utah Nanofab's Xradia CT; SEM for strut surfaces | `ct` | CT: no station in PR 318 |

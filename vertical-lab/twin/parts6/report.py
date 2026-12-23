@@ -107,6 +107,8 @@ def summarize(rows, src=None):
          "qual_gate": "G4" if "G5" in keys else final, "parts": {}, "sources": src0,
          "gates_commit_by_part": gates_by_part(rows),
          "commit": sorted({r.get("tag") for r in rows if r.get("tag")}), "runs": len(rows),
+         "commit_by_arm": {a: sorted({r.get("tag") for r in rows if r["arm"] == a and r.get("tag")}) for a in
+                           dict.fromkeys(r["arm"] for r in rows)},
          "values_now": values_now}
     if wave != "aerospace":
         S["wave"] = wave
@@ -304,6 +306,14 @@ def tables(S) -> str:
         else:
             L.append(f"{name}: {s.get('source')} at DAL commit {str(s.get('commit'))[:7]} (branch "
                      f"`{s.get('branch')}`, issue {s.get('issue')}).")
+    cba = S.get("commit_by_arm") or {}
+    if S.get("wave") and len({c for cs in cba.values() for c in cs}) > 1:   # an arm rerun on a later commit
+        per = {}
+        for a in ARMS:
+            if cba.get(a):
+                per.setdefault(", ".join(cba[a]), []).append(P.ARM_LABEL[a].replace(" (vertical lab)", ""))
+        L.append("Code: the campaigns ran at " + "; ".join(f"`{c}` for {', '.join(v)}" for c, v in per.items()) +
+                 ". `runs/runs.jsonl` records each run's commit.")
     L.append("")
     for g in ([qg, final] if qg != final else [final]):
         L.append(f"## Benchmark: days to {g} ({lab[g]}) by part and arm\n")
