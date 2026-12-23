@@ -44,6 +44,12 @@ FEED_USD_KG = {"IN625": 70.0, "TI64": 60.0, "COCR": 80.0, "ALSI": 12.0,    # bar
 G_AL = {"coupons": 45.0, "bars": 151.0, "piece_D40": 45.0, "piece_T3": 151.0}
 FT1_H = {"coupons": 2.0, "bars": 4.6, "piece_D40": 3.0, "piece_T3": 4.6}   # PR 294 / PR 562 build times
 WIP = {"vertical": 8, "conventional": 3}
+# Breakdowns are drawn up to a horizon from streams the stations share, so a longer horizon would redraw them from day
+# 0. Runs longer than DRAW_D (the grids' five years) draw them to DRAW_D + 500 days exactly as a five-year run does,
+# then go on from there on a stream of each station's own (``Run._extend_down``): a ten-year campaign is then the
+# five-year one, bit for bit, until day DRAW_D (issue 588's ten-year variant), and every run of DRAW_D days or less
+# is unchanged. A longer run also keeps its own report as of day DRAW_D (``snap``)
+DRAW_D = 1826
 # the gates a run reports. Without thread 3's file: the four placeholder gates. With it: the three discovery
 # milestones (D1-D3) and thread 3's five qualification gates (DAL qualification/test_matrix.csv, column ``gate``)
 GATE_LABEL = {"G1": "print window", "G2": "coupon allowables", "G3": "first article", "G4": "qualified"}
@@ -136,7 +142,8 @@ class Run:
         self.plan = "external" if self.lab == "conventional" else "parallel"
         self.days = int(days)
         self.h_end = days * H
-        self.F = R6.Facility6(self.plan, seed, self.h_end + 500 * H, dict(lab=self.lab, atom="derived", used=True))
+        self.h_draw = (min(self.days, DRAW_D) + 500) * H     # breakdowns as a run of at most DRAW_D days draws them
+        self.F = R6.Facility6(self.plan, seed, self.h_draw, dict(lab=self.lab, atom="derived", used=True))
         self.key = "flaime_al" if self.part.family == "al" else "onr_cu"
         self.values = values or {}
         self.gates_src = gates or {}
@@ -155,6 +162,9 @@ class Run:
         self.cands_done: list = []   # per process that passed its first article: {gate: day, gate_usd: $}
         self.cand = None
         self._add_stations()
+        if self.h_end + 500 * H > self.h_draw:
+            self._extend_down(self.h_end + 500 * H)
+        self.snap = None             # a longer run's report as of day DRAW_D
         rho = T.FAM[self.fam]["rho"]
         self.charge_g = CHARGE_CM3 * rho
         bed = self.part.bed
@@ -205,8 +215,27 @@ class Run:
                              external=bool(s.get("ext")), booking_days=float(s.get("booking", 0.0)),
                              turnaround_days=float(turn or 0.0), source=s["source"])
             online = FT1_READY_D * H if k == "ft1" else 0.0
-            F.res[k] = R4.Resource4(st, rng, self.h_end + 500 * H, online)
+            F.res[k] = R4.Resource4(st, rng, self.h_draw, online)
             F.routes[k] = [k]
+
+    def _extend_down(self, end_h):
+        """Breakdowns from ``h_draw`` to ``end_h`` for every station, each on its own stream (seed, station's name),
+        so the draws before ``h_draw`` stay those of a run of DRAW_D days. A renewal starts afresh at ``h_draw``
+        (the time to the next breakdown is exponential, so that is the same process)."""
+        import zlib
+        seen = set()
+        for k in sorted(self.F.res):
+            R = self.F.res[k]
+            st = getattr(R, "st", None)
+            if st is None or not getattr(st, "mtbf_h", None) or not hasattr(R, "down") or id(R.down) in seen:
+                continue
+            seen.add(id(R.down))
+            rng = np.random.default_rng([588_950, self.seed, zlib.crc32(k.encode())])
+            t = self.h_draw + rng.exponential(st.mtbf_h * 2.0)
+            while t < end_h:
+                d = st.mttr_h * math.exp(rng.normal(0, 0.5))
+                R.down.append((t, t + d))
+                t += d + rng.exponential(st.mtbf_h * 2.0)
 
     # ------------------------------------------------------------------------------------------ booking
     def _route(self, steps, ready_h, what, aid):
@@ -615,8 +644,12 @@ class Run:
         t = 0.0
         t_dec = 8.0 if self.lab == "vertical" else working_day_at(0.0, 13.0, min_gap_h=0.0)
         pending = True
+        snap_h = DRAW_D * H if self.days > DRAW_D else None
         while True:
             t_ev = self.heap[0][0] if self.heap else math.inf
+            if snap_h is not None and min(t_ev, t_dec) > snap_h:
+                self.snap = self._snapshot()
+                snap_h = None
             if min(t_ev, t_dec) > self.h_end:
                 break
             if t_ev <= t_dec:
@@ -667,7 +700,15 @@ class Run:
             u[k] = best.get(k + "_usd") if best else None
         return t, u
 
-    def report(self) -> dict:
+    def _snapshot(self) -> dict:
+        """The report a run of DRAW_D days would give: taken when the next event or decision is past day DRAW_D,
+        which is where such a run stops (the report reads the state and draws nothing)."""
+        import json
+        r = self.report(snap=False)
+        r["days"] = DRAW_D
+        return json.loads(json.dumps(r, default=float))
+
+    def report(self, snap=True) -> dict:
         g_t, g_u = self.gates_of_furthest()
         g = {k: (round(v / H, 2) if v is not None else None) for k, v in g_t.items()}
         g_first = {k: (round(v / H, 2) if v is not None else None) for k, v in self.gate_t.items()}
@@ -693,4 +734,5 @@ class Run:
                             creep_censored=sum(1 for b in self.bars if b["meas"].get("creep_cens")),
                             pick_true=round(self.truth.pick, 5) if self.pid == "I1-interbody-cage" else None,
                             pick_est=round(self.pick_est(), 5) if self.pid == "I1-interbody-cage" else None)
-                       if self.beyond else {}))
+                       if self.beyond else {}),
+                    **(dict(at_draw_d=self.snap) if snap and self.snap is not None else {}))

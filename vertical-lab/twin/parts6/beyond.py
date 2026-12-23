@@ -268,10 +268,11 @@ def _parts():
                                                                                      "lat_fat"),
         xnodes=_xnodes("I1-interbody-cage"), wave=WAVE)
     out["E2-cooled-vane"] = P(
-        "E2-cooled-vane", "Cooled first-stage vane; stand-in: Siemens SGT-800 vane 1 (grade D)",
+        "E2-cooled-vane", "Cooled first-stage vane; stand-in: PSM's 501F-class row-1 vane (rebuilt to grade C in DAL PR "
+        "641: 166 mm span, 247 mm chord), beside the Siemens SGT-800 vane 1 (grade D)",
         "energy/siemens-sgt-800-am-vane-1", "gamma-prime nickel superalloy (IN939 / CM247LC class)", "hot",
         "gas-turbine hot section: OEMs and upgraders (Siemens Energy, GE Vernova, PSM, EthosEnergy)",
-        "a full-size slice of the in-wall cooling (0.6-1 mm channels) and crack coupons, T3", "T3",
+        "a trailing-edge coupon with the in-wall cooling (0.6-1 mm channels) and crack coupons, T3", "T3",
         ("Al+Ti", "Hf", "C", "superheat", "P", "v", "hatch", "T_ht"),
         ("wt%", "wt%", "wt%", "C", "W", "mm/s", "um", "C"),
         ((4.0, 8.0), (0.0, 1.5), (0.02, 0.16), (50.0, 250.0), (150.0, 360.0), (600.0, 2500.0), (60.0, 140.0),
@@ -281,8 +282,10 @@ def _parts():
         "geometric means)",
         "CT and cold flow of a vane slice", "OEM rig at full load (thermo-crystals), then engine validation", 365.0,
         30.0, 1_000_000.0, 15_000.0,
-        "alloy not stated (S1: in-wall channels, more than 20 % less cooling air, 56 C cooler; EOS M400-4); geometry "
-        "grade D", xchecks=("creep",), xnodes=_xnodes("E2-cooled-vane"), wave=WAVE)
+        "alloy not stated. PSM's 501F-class row-1 vane, rebuilt to grade C by thread 2 (DAL PR 641) from EPRI report "
+        "1011622: 166 mm span, 247 mm chord, too big for FT-1 even as a slice, so FT-1 prints a trailing-edge coupon. "
+        "Beside it, the SGT-800 vane 1 (S1: in-wall channels, more than 20 % less cooling air, 56 C cooler; EOS "
+        "M400-4; grade D)", xchecks=("creep",), xnodes=_xnodes("E2-cooled-vane"), wave=WAVE)
     out["N2-irradiation-capsule"] = P(
         "N2-irradiation-capsule", "Irradiation-test capsule; stand-in: ORNL LPBF 316H HFIR rabbit",
         "nuclear-fission/ornl-lpbf-316h-hfir-rabbit-irradiation-capsule", "316H stainless", "hot",
@@ -301,7 +304,8 @@ def _parts():
         wave=WAVE)
     out["I3-patient-specific"] = P(
         "I3-patient-specific", "Patient-specific implant; stand-in: KLS Martin IPS mandible plate",
-        "medical-implants/kls-martin-ips-implants-mandibular-reconstruction", "Ti-6Al-4V ELI (the plate is CP Ti)",
+        "medical-implants/kls-martin-ips-implants-mandibular-reconstruction",
+        "Ti-6Al-4V ELI (K163579's printed plates are Ti-6Al-4V; its machined ones CP Ti)",
         "hot", "patient-matched CMF and foot devices (KLS Martin, Materialise, Paragon 28 in Englewood CO)",
         "the whole plate at full size, 89.6 x 29.9 x 2.5 mm, T3", "T3", *_TI_ELI_X,
         ("tensile",), REQ_I3, 99.5,
@@ -309,7 +313,8 @@ def _parts():
         "estimates; geometric means)",
         "dimensional scan of the worst-case plate", "ASTM F382 bending (worst case), ISO 10993", 180.0, 14.0, 120_000.0,
         5_000.0,
-        "CP Ti plate (K163579): thickness 1-3 mm, width 7-8.5 mm, length 31-320 mm, hole pitch 8 mm or more (S1)",
+        "Ti-6Al-4V plate (K163579's printed version): thickness 1-3 mm, width 7-8.5 mm, length 31-320 mm, hole pitch "
+        "8 mm or more (S1)",
         xchecks=("env",), xnodes=_xnodes("I3-patient-specific"), wave=WAVE)
     out["N1-debris-filter"] = P(
         "N1-debris-filter", "Debris-filtering bottom nozzle; stand-in: Westinghouse AMBN (filter strip)",

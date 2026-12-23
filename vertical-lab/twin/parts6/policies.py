@@ -455,6 +455,8 @@ class PKGFN:
     WIN_PER_LOT = 1           # coupon plates per lot (the print node on that powder)
     LOTS_AT_ONCE = 3
     XI = 0.02                 # improvement counted from 2 % below the best (keeps the ranking alive when EI is 0)
+    EARLY_STOP = -0.10        # go_on: a set whose tensile-level margin is below this stops after its tensile
+    GATE = False              # the variant (PKGFN_TG): the acquisition knows that rule (issue 588)
 
     def __init__(self, run, seed):
         self.rng = np.random.default_rng(820 + seed)
@@ -463,6 +465,7 @@ class PKGFN:
         self.net = NetModel(run)
         self.busy_lots = set()
         self.rng_go = np.random.default_rng(840 + seed)       # the next wave's stop rule (its own stream)
+        self.stats = dict(stop_early=0, stop_mc=0, gated=0, scored=0)   # counted only; no decision reads them
 
     def _costs(self, run):
         part = run.part
@@ -481,10 +484,30 @@ class PKGFN:
         c = lambda usd, h: usd + self.USD_PER_H * h  # noqa: E731
         return c(lot_usd, lot_h), c(bars_usd, bars_h), c(win_usd, win_h)
 
+    def _score(self, o, best):
+        """The value of a candidate: its expected improvement on the best measured margin, over the samples ``o``.
+        A set only gets a measured margin if it goes on after its tensile (``go_on``); one that stops has none and
+        leaves the best where it was. The arm as run in the grid counts every sample's improvement; with ``GATE``
+        (PKGFN_TG), a sample whose tensile-level margin is below EARLY_STOP counts none, because the set would stop
+        there and yield no downstream data (the deterministic part of ``go_on``; its Monte Carlo part, which needs
+        the measured tensile, is not anticipated)."""
+        imp = np.maximum(o["margin"] - best + self.XI, 0.0)
+        if self.GATE:
+            part = self.net.part
+            req = part.req
+            early = np.minimum.reduce([(o["dens"] - part.density_min) * 0.5, (0.12 - o["defects"]) / 0.12,
+                                       (o["ys"] - req["tensile_ys"][0]) / req["tensile_ys"][0],
+                                       (o["el"] - req["tensile_el"][0]) / req["tensile_el"][0]])
+            imp = imp * (early >= self.EARLY_STOP)
+            self.stats["gated"] += int(np.sum(early < self.EARLY_STOP))
+            self.stats["scored"] += int(early.size)
+        return np.mean(imp, axis=0)
+
     def _go_on_x(self, run, rec, early):
         """The next wave: the chance that the set passes every remaining check, by Monte Carlo through the node
         GPs from its measured upstream (hardness, density, defects, the lot's powder)."""
-        if early < -0.10:
+        if early < self.EARLY_STOP:
+            self.stats["stop_early"] += 1
             return False
         self.net.update(rec["t"])
         if min(len(self.net.g[k].y) for k in self.net.gout) < self.MIN_DOWN:
@@ -498,7 +521,9 @@ class PKGFN:
         ok = np.ones(S, bool)
         for k in N.checks(part):
             ok &= np.asarray(N.margin1(part, k, o[N.of_key(part, k)])).reshape(S) > 0.0
-        return float(ok.mean()) > 0.01
+        go = float(ok.mean()) > 0.01
+        self.stats["stop_mc"] += int(not go)
+        return go
 
     def go_on(self, run, rec):
         """After a bars set's tensile: run fatigue, cryo and thermal only if the set can still pass."""
@@ -560,7 +585,7 @@ class PKGFN:
                 V = np.vstack([V, np.clip(u[None, 4:] + self.rng.normal(0, 0.07, size=(24, dv)), 0, 1)])
             U = np.hstack([np.broadcast_to(L["u4"], (len(V), 4)), V])
             o = self.net.sample(U, S=self.S, rng=self.rng, powder=powder)
-            sc = np.mean(np.maximum(o["margin"] - best + self.XI, 0.0), axis=0)
+            sc = self._score(o, best)
             i = int(np.argmax(sc))
             L["score"] = float(sc[i])
             menu.append((sc[i] / c_bars, dict(kind="bars", lot=L["id"], u=U[i], full=True)))
@@ -578,7 +603,7 @@ class PKGFN:
         if n_new:
             U = pool(self.rng, 192, run, around=top_designs(run), n_local=64, d=run.part.d)
             o = self.net.sample(U, S=self.S, rng=self.rng)
-            sc = np.mean(np.maximum(o["margin"] - best + self.XI, 0.0), axis=0)
+            sc = self._score(o, best)
             sc = sc * np.mean(o["usable"] * run.charge_g * 12 >= run.need_g["bars"], axis=0)
             for u in greedy_batch(U, sc, n_new, taken=in_flight_designs(run)):
                 i = int(np.argmin(np.linalg.norm(U - u, axis=1)))
@@ -856,6 +881,17 @@ class Conventional:
         return False, False
 
 
+class PKGFN_TG(PKGFN):
+    """Issue 588's variant for I1: pKGFN whose acquisition knows that a set failing its tensile screen stops there and
+    yields no downstream data (``PKGFN._score``). Everything else, streams included, is pKGFN's, so seed s pairs
+    with pKGFN's seed s until the first decision the gate changes. It reads only the lab's own model and stop rule."""
+    name = "pkgfn_tg"
+    GATE = True
+
+
 ARMS = {"pkgfn": PKGFN, "bofn": BOFN, "gp": StdGP, "conventional": Conventional}
+VARIANTS = {"pkgfn_tg": PKGFN_TG}       # labeled variants (issue 588), beside the grid's four arms
+ARMS.update(VARIANTS)
 ARM_LABEL = {"pkgfn": "pKGFN (vertical lab)", "bofn": "BOFN (vertical lab)", "gp": "standard GP (vertical lab)",
-             "conventional": "conventional lab"}
+             "conventional": "conventional lab",
+             "pkgfn_tg": "pKGFN, knowing a failed tensile stops the set (variant)"}

@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "out" / "parts6"
 RUNS = OUT / "runs"
 OUT_X = HERE.parents[1] / "out" / "parts6-beyond"      # the next wave (issue 588): --wave beyond
-ARMS = ("pkgfn", "bofn", "gp", "conventional")
+ARMS = ("pkgfn", "bofn", "gp", "conventional")         # the grid's arms; ``--arms pkgfn_tg`` runs issue 588's variant
 DAYS = 1826            # round 6c's grid horizon: five years (twin/bench6.py DAYS6C)
 
 
@@ -45,7 +45,10 @@ def run_one(args):
     w0 = time.time()
     srcs = S.apply(src, N.wave_of(part))
     r = E.Run(part, arm, seed, days)
-    out = r.run(P.ARMS[arm](r, seed))
+    pol = P.ARMS[arm](r, seed)
+    out = r.run(pol)
+    if getattr(pol, "stats", None) and r.beyond:      # pKGFN's stop rule and its variant's gate, counted (issue 588)
+        out["policy_stats"] = dict(pol.stats)
     out.update(cpu_s=round(time.process_time() - t0, 2), wall_s=round(time.time() - w0, 2), tag=tag,
                sources=srcs)
     return out
