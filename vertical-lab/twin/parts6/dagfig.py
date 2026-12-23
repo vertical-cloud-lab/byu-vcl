@@ -7,6 +7,7 @@ marked on the node that decides them.
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 from twin.parts6 import network as N  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "out" / "parts6" / "fig"
+OUT_X = Path(__file__).resolve().parents[2] / "out" / "parts6-beyond" / "fig"     # the next wave (issue 588)
 
 # FLAIME's stage colors (green, blue, orange, pink), plus purple for heat treatment and teal for the part tests
 COLOR = {"composition": "#43a047", "powder": "#1e88e5", "print": "#fb8c00", "heat": "#8e24aa",
@@ -49,6 +51,10 @@ def layout(nodes):
     xs = {"composition": 1.2, "powder": 3.6, "print": 6.0, "heat": 8.4, "properties": 10.8, "part": 13.4}
     pos = {}
     for s, ns in cols.items():
+        if s == "powder" and len(ns) == 3:      # the next wave's I1: a powder-reuse node under the sieve
+            for n, y in zip(ns, (5.6, 3.4, 1.2)):
+                pos[n.key] = (xs[s], y)
+            continue
         if s == "powder":                       # the two powder nodes side by side in a wider panel
             pos[ns[0].key] = (xs[s] - 0.0, 4.6)
             pos[ns[1].key] = (xs[s] - 0.0, 2.4)
@@ -149,7 +155,10 @@ def draw(part: N.Part, ax=None, title=True):
         ys = min(pos[n.key][1] for n in nodes if n.stage == s) - bh / 2 - 0.05
         ax.annotate("", xy=(x, ys), xytext=(x, -0.85),
                     arrowprops=dict(arrowstyle="-|>", ls=(0, (4, 3)), color="#9e9e9e", lw=1.2))
-        ax.text(x, -1.2, INPUT_LABEL[s].format(lab), ha="center", va="center", fontsize=8.2, color="#616161")
+        txt = INPUT_LABEL[s].format(lab)
+        if s == "print" and len(names) > 8:     # the next wave's ninth input: the CAD geometry
+            txt = f"FT-1 laser ({lab})\nand CAD ({names[8]}, {part.x_units[8]})"
+        ax.text(x, -1.2, txt, ha="center", va="center", fontsize=8.2, color="#616161")
     # objective
     xq, yq = pos["qual"]
     ax.annotate("", xy=(xq + 0.0, yq - bh / 2 - 0.62), xytext=(xq, yq - bh / 2 - 0.05),
@@ -187,9 +196,16 @@ def gate_legend(ax, part):
                 ("G3", "Design values", f"{e.get('dv_specimens')} specimens a property: mean - 1 sd >= minimum"),
                 ("G4", "Part qualified", (part_tests[:150] + "...") if len(part_tests) > 150 else part_tests),
                 ("G5", "Approved", "data package and sign-off for flight or service")]
+        if part.wave != "aerospace":
+            rows[-1] = ("G5", "Approved", "release for service (thread 3's G5 rows: " + "; ".join(
+                re.split(r" \(|:|,", r["test"])[0].strip()[:44] for r in q if r["gate"] == "G5")[:170] + ")")
         txt = "\n".join(f"{g}  {t}: {r}" for g, t, r in rows)
         src = (f"Qualification: thread 3's test matrix ({len(q)} rows; DAL qualification/test_matrix.csv); value: "
                "thread 1 (DAL market/part_volumes.csv). Commits in out/parts6/sources/sources.json.")
+        if part.wave != "aerospace":
+            src = (f"Qualification: thread 3's cross-field test matrix ({len(q)} rows; DAL qualification/cross-field/"
+                   "test_matrix.csv); value: thread 1 (DAL market/cross-field/part_volumes.csv). Commits in "
+                   "out/parts6-beyond/sources/sources.json.")
         ax.text(0.2, -1.75, txt + "\n" + src, fontsize=7.3, color="#37474f", va="top", ha="left")
         return
     rows = [("G1", "Print window", "FT-1 coupons at density >= %.1f %%, no cracks" % part.density_min),
@@ -203,28 +219,33 @@ def gate_legend(ax, part):
 
 def main(argv=None):
     from twin.parts6 import sources as SRC
-    used = SRC.apply()
+    argv = list(argv or [])
+    wave = "beyond" if "--wave=beyond" in argv or "beyond" in argv else "aerospace"
+    used = SRC.apply(None, wave)
     print("sources:", {k: v.get("source") for k, v in used.items()})
-    OUT.mkdir(parents=True, exist_ok=True)
-    for pid, part in N.PARTS.items():
+    out = OUT if wave == "aerospace" else OUT_X
+    parts = N.wave_parts(wave)
+    out.mkdir(parents=True, exist_ok=True)
+    for pid, part in parts.items():
         fig = draw(part)
         gate_legend(fig.axes[0], part)
         fig.tight_layout()
-        fig.savefig(OUT / f"dag_{pid}.png", dpi=110)
+        fig.savefig(out / f"dag_{pid}.png", dpi=110)
         plt.close(fig)
-        print("wrote", OUT / f"dag_{pid}.png")
+        print("wrote", out / f"dag_{pid}.png")
     fig, axs = plt.subplots(3, 2, figsize=(26, 19))
-    for ax, (pid, part) in zip(axs.ravel(), N.PARTS.items()):
+    for ax, (pid, part) in zip(axs.ravel(), parts.items()):
         draw(part, ax=ax, title=False)
         ax.set_title(f"{pid}: {part.name.split(' (')[0]} ({part.material.split(' (')[0]})", fontsize=13,
                      fontweight="bold")
-    fig.suptitle("Six anchor parts, one function network each: composition to qualification "
+    fig.suptitle(("Six anchor parts outside aerospace" if wave != "aerospace" else "Six anchor parts") +
+                 ", one function network each: composition to qualification "
                  + ("(D1-D3 discovery, G1-G5 thread 3's qualification gates)" if _t3(part) else "(gates G1-G4)"),
                  fontsize=16, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.97))
-    fig.savefig(OUT / "dag_all.png", dpi=80)
+    fig.savefig(out / "dag_all.png", dpi=80)
     plt.close(fig)
-    print("wrote", OUT / "dag_all.png")
+    print("wrote", out / "dag_all.png")
 
 
 if __name__ == "__main__":

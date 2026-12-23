@@ -26,6 +26,7 @@ from twin.parts6 import dagfig as D  # noqa: E402
 from twin.parts6 import network as N  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "out" / "parts6"
+OUT_X = Path(__file__).resolve().parents[2] / "out" / "parts6-beyond"     # the next wave (issue 588)
 PR318 = "fe6dc11d"
 ROOM = (-12900, 12900, -12900, 3867)          # point_of_use_batch.py WALL_W, WALL_E, WALL_S, WALL_N (PR 318)
 FLOOR = {   # PR 318 out/tray_plan.json floor.machines at fe6dc11d: [x0, x1, y0, y1] mm
@@ -75,6 +76,28 @@ MAP = {
                "CT and the acceptance rig: no station in PR 318"),
     "qual": ([("packaging", "pack and ship to the test house")], "none (outside test houses)", ["qual_ext"],
              "qualification tests: outside"),
+    # the next wave's own nodes (issue 588)
+    "holes": ([("vlm2", "tray K: VHX (hole openings at the surface)"), ("wire_edm", "the tip off the plate")],
+              "Utah Nanofab's Xradia CT (all 342 holes and the 19 bores in 3D)", ["ct"], "CT: no station in PR 318"),
+    "oxid": ([("vlm", "tray F: furnace (a 500 h exposure would hold it a month)")],
+             "none (a box furnace and a balance, or an outside lab)", ["oxid"],
+             "a long-exposure furnace: no station (tray F is for heat treatment)"),
+    "reuse": ([("sieve_cell", "re-sieve between builds"), ("glovebox", "powder kept under argon")],
+              "63 and 250 um sieves; oxygen sent out (inert-gas fusion, outside)", ["nsl"],
+              "oxygen: no station in PR 318"),
+    "strut": ([("vlm2", "tray K: VHX (strut diameters at the surface)"), ("wire_edm", "the coupons off the plate")],
+              "Utah Nanofab's Xradia CT; SEM for strut surfaces", ["ct"], "CT: no station in PR 318"),
+    "lat_fat": ([("instron_floor", "Instron 68FM-100: static compression only")],
+                "none (an outside fatigue lab)", ["lat_fat"], "fatigue: no station in PR 318"),
+    "creep": ([], "none (an outside creep lab)", ["creep"], "rupture frames: no station in PR 318"),
+    "wall": ([("vlm2", "tray K: VHX (wall sections)"), ("wire_edm", "rings off the plate")],
+             "Utah Nanofab's Xradia CT; a micrometer", ["ct"], "CT: no station in PR 318"),
+    "burst": ([], "none (an outside hydrostatic rig)", ["burst"], "burst rig: no station in PR 318"),
+    "envelope": ([("vlm2", "tray K: VHX 3D profile (small fields only)")],
+                 "none (thread 3 puts the optical 3D scan at BYU: a scanner DAL does not have yet)", ["ct"],
+                 "3D scanner: no station in PR 318"),
+    "hydraulic": ([], "computed from the measured struts (the flow loop is thread 3's, outside)", [],
+                  "flow loop: outside"),
 }
 
 STAGE_OF = {}
@@ -83,14 +106,23 @@ for _p in N.PARTS.values():
         STAGE_OF[_n.key] = _n.stage
 
 
-SHORT = {"calphad": "CALPHAD\nBYU HPC\n(software only)", "sieve": "oxygen\n(NSL or a LECO)",
+SHORT = {"holes": "CT of the\nholes, bores\n(outside)", "oxid": "oxidation\nfurnace,\n500 h", "reuse": "oxygen\nafter reuse\n(outside)",
+         "strut": "CT of the\nstruts\n(outside)", "lat_fat": "lattice\nfatigue\n(outside)",
+         "creep": "rupture\nframes\n(outside)", "wall": "CT of the\nwalls\n(outside)",
+         "burst": "burst rig\n(outside)", "envelope": "3D scanner\n(BYU, not\nyet owned)",
+         "hydraulic": "flow loop\n(outside;\ncomputed)",
+         "calphad": "CALPHAD\nBYU HPC\n(software only)", "sieve": "oxygen\n(NSL or a LECO)",
          "print": "Archimedes\ndensity (PR 318\nuses the VHX)", "heat": "HIP\n(outside)",
          "fatigue": "fatigue lab\n(outside)", "cryo": "77 K tensile\n(chamber stops\nat -150 C)",
          "thermal": "conductivity\n(laser flash,\noutside)", "accept": "CT and the\nacceptance rig\n(outside)",
          "qual": "qualification\ntest house\n(outside)"}
 
 
-def table() -> str:
+def table(wave="aerospace") -> str:
+    keys = None
+    if wave != "aerospace":                  # only the nodes the wave's networks use, base nodes first
+        used = {n.key for p in N.wave_parts(wave).values() for n in N.build(p)}
+        keys = [k for k in MAP if k in used]
     L = ["# Network nodes, vertical lab stations and DAL equipment\n",
          f"Vertical lab stations from PR 318 (`claude/issue-303-20261103-1736` at `{PR318}`, read only); DAL "
          "equipment from DAL's records (PR 294 at `169c14b`, `atomizer-runs/runs.csv` at `8320f13`, PR 481, PR 263, "
@@ -98,16 +130,27 @@ def table() -> str:
          "| Node | Vertical lab station (PR 318) | DAL equipment today | Twin roles booked | Gap |",
          "|---|---|---|---|---|"]
     for k, (vl, dal, roles, gap) in MAP.items():
+        if keys is not None and k not in keys:
+            continue
         v = "; ".join(f"`{s}` ({w})" for s, w in vl) or "none"
         L.append(f"| `{k}` | {v} | {dal} | {', '.join(f'`{r}`' for r in roles)} | {gap or '-'} |")
-    parts = [p for p in N.PARTS.values() if (p.extra or {}).get("qual_rows")]
+    if wave != "aerospace":
+        L += ["\nWhich part uses which of the wave's own nodes: " + "; ".join(
+            f"{p.id}: " + ", ".join(f"`{n.key}`" for n in p.xnodes) for p in N.wave_parts(wave).values()) + "."]
+    parts = [p for p in N.wave_parts(wave).values() if (p.extra or {}).get("qual_rows")]
     if parts:
         L += ["\n## Thread 3's qualification rows: who runs them\n",
-              "From DAL `qualification/test_matrix.csv` (thread 3; the commit read is in `sources/sources.json`), "
-              "column `byu_or_outside`. PR 318's vertical lab has no station for the part-level rigs (proof and "
-              "burst, vibration, thermal vacuum, the RF range, hot fire, engine tests), so the twin books none of "
-              "these rows on a station: each runs as its own days and dollars after the FT-1 first article, except "
-              "G1's powder lots, which the twin's atomizer makes.\n",
+              ("From DAL `qualification/test_matrix.csv` (thread 3; the commit read is in `sources/sources.json`), "
+               "column `byu_or_outside`. PR 318's vertical lab has no station for the part-level rigs (proof and "
+               "burst, vibration, thermal vacuum, the RF range, hot fire, engine tests), so the twin books none of "
+               "these rows on a station: each runs as its own days and dollars after the FT-1 first article, except "
+               "G1's powder lots, which the twin's atomizer makes.\n") if wave == "aerospace" else
+              ("From DAL `qualification/cross-field/test_matrix.csv` (thread 3 of the next wave, DAL issue 638; the "
+               "commit read is in `sources/sources.json`), column `byu_or_outside`. PR 318's vertical lab has no "
+               "station for the part-level rigs (combustion rigs, ASTM F2077 frames, flow loops, burst rigs, test "
+               "engines and reactors), so the twin books none of these rows on a station: each runs as its own days "
+               "and dollars after the FT-1 first article, except G1's powder lots, which the twin's atomizer "
+               "makes.\n"),
               "| Part | rows | BYU | BYU + outside | outside | rows BYU runs alone |", "|---|---|---|---|---|---|"]
         for p in parts:
             q = p.extra["qual_rows"]
@@ -200,12 +243,16 @@ def side_by_side(part, path):
 
 def main(argv=None):
     from twin.parts6 import sources as SRC
-    SRC.apply()
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "stations.md").write_text(table())
-    for pid in (argv or list(N.PARTS)):
-        side_by_side(N.PARTS[pid], OUT / "fig" / f"dag_floor_{pid}.png")
-        print("wrote", OUT / "fig" / f"dag_floor_{pid}.png")
+    argv = list(argv or [])
+    wave = "beyond" if "beyond" in argv else "aerospace"
+    argv = [a for a in argv if a != "beyond"]
+    SRC.apply(None, wave)
+    out = OUT if wave == "aerospace" else OUT_X
+    (out / "fig").mkdir(parents=True, exist_ok=True)
+    (out / "stations.md").write_text(table(wave))
+    for pid in (argv or list(N.wave_parts(wave))):
+        side_by_side(N.PARTS[pid], out / "fig" / f"dag_floor_{pid}.png")
+        print("wrote", out / "fig" / f"dag_floor_{pid}.png")
 
 
 if __name__ == "__main__":
