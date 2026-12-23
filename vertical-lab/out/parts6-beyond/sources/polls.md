@@ -15,4 +15,14 @@ test_matrix: branch head 90906f9, file last changed 90906f9 2026-12-23T03:08:11Z
     (('I1-interbody-cage', 'I1-M05'), 'cost_low_usd', '1900', '2200')
     (('I1-interbody-cage', 'I1-M05'), 'specimens', '16', '19')
    changed cells (of the columns the twin reads): 3
+03:26:37 UTC
+part_volumes: branch head 3505c48, file last changed bc1bfeb 2026-12-23T03:10:23Z ; ran on ae11b5c -> CHANGED
+   rows 34 -> 34 ; added 0 removed 0
+   changed cells (of the columns the twin reads): 0
+test_matrix: branch head c218e20, file last changed 3f5e749 2026-12-23T03:23:24Z ; ran on 2b3bc42 -> CHANGED
+   rows 143 -> 143 ; added 0 removed 0
+    (('I1-interbody-cage', 'I1-M05'), 'cost_high_usd', '21000', '23700')
+    (('I1-interbody-cage', 'I1-M05'), 'cost_low_usd', '1900', '2200')
+    (('I1-interbody-cage', 'I1-M05'), 'specimens', '16', '19')
+   changed cells (of the columns the twin reads): 3
 ```

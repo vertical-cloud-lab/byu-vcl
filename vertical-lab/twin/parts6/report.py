@@ -454,6 +454,74 @@ def fig_gates(S, path):
     plt.close(fig)
 
 
+ARM_MK = {"pkgfn": "o", "bofn": "s", "gp": "D", "conventional": "^"}     # shape: identity beyond color
+
+
+def fig_beside(S, A, path):
+    """The next wave beside #568's six: days to G4 and to G5 for all twelve parts and four arms (dot: median seed;
+    line: 25th-75th percentile; a hollow arrow: the median seed past the horizon). Shape and color both carry the arm;
+    tables.md is the table view."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from twin.parts6 import policies as P
+    H = S["horizon_days"]
+    waves = [("aerospace (#568, PR 580)", A), ("outside aerospace (this run)", S)]
+    parts = [(w, pid, X["parts"][pid]) for w, X in waves for pid in X["parts"]]
+    gs = [g for g in ("G4", "G5") if g in S["gate_keys"]]
+    fig, axs = plt.subplots(1, len(gs), figsize=(8.2 * len(gs), 10.5), sharey=True)
+    axs = np.atleast_1d(axs)
+    off = {a: (i - (len(ARMS) - 1) / 2) * 0.19 for i, a in enumerate(ARMS)}
+    n = len(parts)
+    for ax, g in zip(axs, gs):
+        for i, (w, pid, d) in enumerate(parts):
+            y0 = n - 1 - i + (0.9 if i < 6 else 0.0)
+            if i % 2 == 0:
+                ax.axhspan(y0 - 0.47, y0 + 0.47, color="#f6f6f6", lw=0, zorder=0)
+            for a in ARMS:
+                if a not in d:
+                    continue
+                gg = d[a]["gates"][g]
+                y = y0 - off[a]
+                c = ARM_COL[a]
+                lo = gg["p25"]
+                hi = gg["p75"] if gg["p75"] is not None else H
+                if lo is not None:
+                    ax.plot([lo, hi], [y, y], color=c, lw=2.0, solid_capstyle="round", zorder=2)
+                if gg["median"] is not None:
+                    ax.plot(gg["median"], y, ARM_MK[a], color=c, ms=7, mec="white", mew=1.2, zorder=3)
+                else:
+                    ax.plot(H + 30, y, ">", color=c, ms=6, mfc="white", mew=1.3, zorder=3)
+        ax.axhline(n - 6 - 0.5 + 0.45, color="#999999", lw=0.8)
+        ax.set_xlim(0, H + 70)
+        ax.axvspan(60, 100, color="#666666", alpha=0.12, lw=0, zorder=0)
+        ax.axvline(H, color="#999999", lw=0.8, ls=":")
+        ax.set_title(f"days to {g} ({S['gate_labels'][g]})", fontsize=11.5, fontweight="bold", loc="left",
+                     color="#191919")
+        ax.set_xlabel("days from the day the money arrives", color="#666666")
+        _style(ax)
+    ys = [n - 1 - i + (0.9 if i < 6 else 0.0) for i in range(n)]
+    axs[0].set_yticks(ys)
+    axs[0].set_yticklabels([pid for _, pid, _ in parts], fontsize=9, color="#191919")
+    axs[0].set_ylim(-0.7, n + 0.6)
+    for k, (w, _) in enumerate(waves):
+        axs[0].text(-0.02, (n + 0.45) if k == 0 else (n - 6 - 0.08), w, transform=axs[0].get_yaxis_transform(),
+                    ha="right", va="bottom" if k == 0 else "top", fontsize=9.5, fontweight="bold", color="#455a64")
+    hs = [plt.Line2D([], [], color=ARM_COL[a], marker=ARM_MK[a], lw=2, mec="white", ms=7, label=P.ARM_LABEL[a])
+          for a in ARMS]
+    hs.append(plt.Line2D([], [], color="#666666", marker=">", lw=0, mfc="white", label="median seed past the horizon"))
+    hs.append(plt.Rectangle((0, 0), 1, 1, color="#666666", alpha=0.2, label="facility ready (day 60-100)"))
+    fig.legend(handles=hs, loc="lower center", ncol=3, fontsize=9.5, frameon=False)
+    seeds_a = min(a["seeds"] for p in A["parts"].values() for a in p.values())
+    seeds_s = min(a["seeds"] for p in S["parts"].values() for a in p.values())
+    fig.suptitle(f"Simulated: twelve parts on one engine, {seeds_a} seeds a cell (aerospace) and {seeds_s} (outside "
+                 f"aerospace); dot: median seed, line: 25th-75th percentile, {H:,}-day horizon", fontsize=12,
+                 fontweight="bold", color="#191919")
+    fig.tight_layout(rect=(0.04, 0.07, 1, 0.96))
+    fig.savefig(path, dpi=105)
+    plt.close(fig)
+
+
 def fig_curves(rows, S, path):
     import matplotlib
     matplotlib.use("Agg")
@@ -509,6 +577,8 @@ def main(argv=None):
         A = json.loads((OUT / "summary.json").read_text())
         (out / "tables.md").write_text("# Six parts outside aerospace on the twin: benchmark tables\n\n" + tables(S)
                                        + "\n" + beside(S, A) + "\n" + own_table(S))
+        (out / "fig").mkdir(parents=True, exist_ok=True)
+        fig_beside(S, A, out / "fig" / "beside_aerospace.png")
     else:
         (out / "tables.md").write_text("# Six parts on the twin: benchmark tables\n\n" + tables(S) + "\n")
     fig_gates(S, out / "fig" / "gates.png")
