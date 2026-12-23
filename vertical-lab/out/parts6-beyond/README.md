@@ -16,11 +16,18 @@ test matrix sets the qualification gates, and thread 1's cross-field volumes and
 landed before the grid started; they are read at the DAL commits in [`sources/sources.json`](sources/sources.json).
 
 The six aerospace parts are untouched: the new parts run on their own random streams and their own stations, and
-four of PR 580's campaigns (P6 pKGFN and conventional, P2 standard GP, P5 BOFN, seed 0) reproduce bit for bit on the
-code here ([test](../../twin/tests/test_parts6_beyond.py) and the run history below).
+four of PR 580's campaigns (P6 pKGFN and conventional, P2 standard GP, P5 BOFN, seed 0) give PR 580's gate days,
+counts and spend exactly on the code here. Two of them are a test
+(`test_aerospace_campaigns_reproduce_pr580` in [`test_parts6_beyond.py`](../../twin/tests/test_parts6_beyond.py));
+the run history below has the rest.
 
 <!-- RESULTS-START -->
 <!-- RESULTS-END -->
+
+**Findings (simulated; median seed, 12 seeds a cell):** to come when the grid is done.
+
+<!-- TABLES-START -->
+<!-- TABLES-END -->
 
 ## The six parts
 

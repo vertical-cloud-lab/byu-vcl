@@ -191,14 +191,15 @@ def readme(argv=None):
            "[`fig/gates.png`](fig/gates.png) has every gate for this wave's six, and "
            "[`fig/curves.png`](fig/curves.png) the best measured coupon margin over time. [`tables.md`](tables.md) "
            "holds a detail table per part (every gate, spend, failures, months sooner) and is the table view of both "
-           "figures.", "",
-           _sections(t, ["### Days to G4 (part qualified), twelve parts",
+           "figures."]
+    tab = [_sections(t, ["### Days to G4 (part qualified), twelve parts",
                          "### Days to G5 (approved for flight or service), twelve parts",
                          "### The median part at every gate, both waves",
                          "### Seeds reaching G4 and G5, and the value of reaching them sooner"]), "",
            _sections(t, ["## The parts' own nodes: what the campaigns read"])]
     s = (OUT / "README.md").read_text()
     s = _put(s, "RESULTS", "\n".join(res))
+    s = _put(s, "TABLES", "\n".join(tab))
     c = (OUT / "compare_placeholder.md").read_text()
     ch = [x for x in c.splitlines() if x.startswith("## Campaigns")]
     body = ["## What the real files changed", ""]
