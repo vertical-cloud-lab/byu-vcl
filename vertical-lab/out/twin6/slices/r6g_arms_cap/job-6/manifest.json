@@ -10,20 +10,20 @@
  },
  "checkpoints": {
   "r6g_vertical_parallel_bofn3_generous_s14_no6c-uncap": {
-   "day": 933.0,
-   "bytes": 55756464
+   "day": 1001.0,
+   "bytes": 84904556
   },
   "r6g_vertical_parallel_bofn3_generous_s7_no6c-uncap": {
-   "day": 951.0,
-   "bytes": 72898612
+   "day": 1012.0,
+   "bytes": 62199360
   },
   "r6g_vertical_parallel_pkgfn3_generous_s14_no6c-uncap": {
-   "day": 1060.0,
-   "bytes": 59615848
+   "day": 1123.0,
+   "bytes": 59745248
   },
   "r6g_vertical_parallel_pkgfn3_generous_s7_no6c-uncap": {
-   "day": 987.0,
-   "bytes": 54680412
+   "day": 1074.0,
+   "bytes": 55948784
   }
  },
  "errors": [],
