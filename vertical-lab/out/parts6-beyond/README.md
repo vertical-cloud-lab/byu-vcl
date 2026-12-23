@@ -172,10 +172,21 @@ crack-prone superalloy with rupture tests that run for years) are what this wave
 |---|---|---|---|---|---|
 | `E1-h2-burner` | Hydrogen-ready premix burner tip; Stuttgart micro-injector pilot (`energy/stuttgart-am-micro-injector-porous-pilot`) | IN718 | B | the whole injector tip at full size: 19 tubes, 342 holes of 250 µm, D40 | 20,920 burner assemblies a year worldwide; $17,600; $1.26M |
 | `I1-interbody-cage` | Porous titanium interbody fusion cage; Stryker Tritanium PL (`medical-implants/stryker-tritanium-pl-cage`) | Ti-6Al-4V ELI | B | the whole cage, 28 × 9 × 10 mm | 330,000 metal cages a year in the US; $3,000; $612K |
-| `E2-cooled-vane` | Cooled first-stage vane; Siemens SGT-800 vane 1 (`energy/siemens-sgt-800-am-vane-1`) | gamma-prime nickel superalloy (alloy not stated) | D | a full-size slice of the in-wall cooling and crack coupons, T3 | 33,800 first-stage vane segments a year worldwide; $51,300; $2.40M |
+| `E2-cooled-vane` | Cooled first-stage vane; PSM's 501F-class row-1 vane, rebuilt to grade C in DAL PR 641 (166 mm span, 247 mm chord), beside the Siemens SGT-800 vane 1 (`energy/siemens-sgt-800-am-vane-1`) | gamma-prime nickel superalloy (alloy not stated) | C (the SGT-800's: D) | a trailing-edge coupon with the in-wall cooling (0.6-1 mm channels) and crack coupons, T3 | 33,800 first-stage vane segments a year worldwide; $51,300; $2.40M |
 | `N2-irradiation-capsule` | Irradiation-test capsule; ORNL LPBF 316H HFIR rabbit (`nuclear-fission/ornl-lpbf-316h-hfir-rabbit-irradiation-capsule`) | 316H | B | the whole capsule, 64 × 11 × 11 mm, T3 | 455 capsules a year in US test reactors; $8,020; $200K |
-| `I3-patient-specific` | Patient-specific implant; KLS Martin IPS mandible plate (`medical-implants/kls-martin-ips-implants-mandibular-reconstruction`) | Ti-6Al-4V ELI (the plate is CP Ti) | B | the whole plate, 89.6 × 29.9 × 2.5 mm, T3 | 2,250 patient-specific implants a year in the US; $8,330; $281K |
+| `I3-patient-specific` | Patient-specific implant; KLS Martin IPS mandible plate (`medical-implants/kls-martin-ips-implants-mandibular-reconstruction`) | Ti-6Al-4V ELI (K163579's printed plates are Ti-6Al-4V; its machined ones CP Ti) | B | the whole plate, 89.6 × 29.9 × 2.5 mm, T3 | 2,250 patient-specific implants a year in the US; $8,330; $281K |
 | `N1-debris-filter` | Debris-filtering bottom nozzle; Westinghouse AMBN (`nuclear-fission/westinghouse-am-bottom-nozzle-ambn-farley`) | IN718 (cobalt limit a placeholder) | C | a full-size filter strip, 8 × 3 cells, D40 | 19,030 bottom nozzles a year worldwide; $7,820; $1.05M |
+
+**Two labels changed after the grid ran** (DAL PR 645's synthesis, checks C2 and C8). E2's stand-in was the
+SGT-800 vane 1 (grade D) with "a full-size slice of the in-wall cooling" as its first article. The part the energy
+thread chose as E2's anchor is PSM's 501F-class row-1 vane, which thread 2 rebuilt to grade C (DAL PR 641): about
+twice the SGT-800's chord and too big for FT-1 even as a slice, so the first article is now a trailing-edge coupon.
+PSM calls its alloy proprietary, so the alloy stays "not stated". I3's anchor was labeled a "CP Ti plate (K163579)";
+K163579's printed plates are Ti-6Al-4V, which is what the truth model uses, so it is now the "Ti-6Al-4V plate
+(K163579's printed version)". The campaigns don't read these labels. [`variants.md`](variants.md) shows it with E2's
+and I3's seed 0 in every arm, run on the code before and after the change. The `folder` column still names the
+SGT-800's catalog folder: the PSM vane's catalog folder is named for an alloy its source doesn't confirm (C1), and
+renaming it is the energy thread's call.
 
 Thread 1's values are its `all (total)` rows (`value_per_month_earlier_usd_mid`, its benefit a year over twelve),
 at `9eb8c20`. The campaigns ran with the copy at `ae11b5c`, which differs only in N1's value ($1.20M); values are read
@@ -310,6 +321,26 @@ A pair is the same part, arm and seed on both matrices. The discovery gates can 
 The values and the gates' own calendars, placeholder against real, are in [`compare_placeholder.md`](compare_placeholder.md).
 <!-- CHANGED-END -->
 
+### Thread 3's head: the grid ran on `2b3bc42`
+
+Every campaign here (the grid, the placeholder comparison's real side and the variants) reads thread 3's matrix at
+`2b3bc42`. Thread 3's head is now `2a570c9a` (05:47 UTC; DAL PR 645's check C7). Diffed here cell by cell, the two
+have the same 143 rows, and they differ in the columns the twin reads in two rows only:
+
+| Row | Column | `2b3bc42` (the campaigns) | `2a570c9a` (head) | What it moves in the twin |
+|---|---|---|---|---|
+| `I1-M05` (G3: static shear and tension of the porous structure, and shear fatigue) | `specimens` | 16 | 19 | nothing: design values take their specimen count from the part's tensile row, `I1-M02` |
+| `I1-M05` | `cost_low_usd`, `cost_high_usd` | $1,900-21,000 | $2,200-23,700 | I1's G3 spend, +$300 to +$2,700 at a seed's pace; no day |
+| `I3-T02` (G4: optical 3D scan of the test plates) | `cost_high_usd` | $2,400 | $8,000 | I3's G4 spend, up to +$5,600; no day |
+| `I3-T02` | `byu_or_outside` | BYU | BYU+outside | nothing a campaign reports: the animation's station label and the row counts in [`stations.md`](stations.md) |
+
+So no gate day moves, and spend moves by at most $5,600 in a campaign, against median spends of $1.3M-2.8M for the
+vertical lab's arms on I1 and I3. The other differences are text the twin doesn't read: `notes` in 22 rows, `source`
+in 25, `lab` in 19, `test` in 5, `standard` in 3 and `estimate_method` in 2 (sources and wording, for example E2's
+PSM vane now "a proprietary nickel superalloy", and N1's cobalt planning limit 0.05 wt% in the notes). The polls in
+[`sources/polls.md`](sources/polls.md) reached the same conclusion for the commits up to `26918c8`. The grid was not
+rerun on the head (the request on byu-vcl PR 589, 23 December).
+
 ## Caveats
 
 - **FT-1's powders are AlSi10Mg and then 316L only.** N2's 316H is the closest; for IN718, Ti-6Al-4V and the
@@ -386,7 +417,9 @@ To redo the conventional lab's rerun: move its lines out of `runs/runs.jsonl` an
 | The engine and #568's six | byu-vcl PR 580, `claude/issue-579-20261217-2131` | `27ca4d1` |
 | The six parts and their field threads | DAL PR 630, `reference-parts/cross-field/ANCHORS_NEXT.md`; `energy/ANCHORS.md`, `medical-implants/ANCHORS.md`, `nuclear-fission/ANCHORS.md` | `91b692d`; `74b8cb1`, `d9554d5`, `d9014e4` |
 | Thread 1: volumes, prices, value of a month | DAL PR 643, `claude/issue-636-20261223-0210`, `market/cross-field/part_volumes.csv` | `ae11b5c` (the campaigns' records); `9eb8c20` (the values in the tables) |
-| Thread 3: qualification test matrix | DAL PR 642, `claude/issue-638-20261223-0210`, `qualification/cross-field/test_matrix.csv` | `2b3bc42` |
+| Thread 3: qualification test matrix | DAL PR 642, `claude/issue-638-20261223-0210`, `qualification/cross-field/test_matrix.csv` | `2b3bc42` (every campaign); its head `2a570c9a` diffed against it (above) |
+| Thread 2: E2's rebuilt vane (166 mm span, 247 mm chord, grade C) | DAL PR 641, `claude/issue-637-20261223-0210`, `assemblies/cross-field/` | `95775af` (as the synthesis read it) |
+| The issue 569 synthesis: checks C2, C7 and C8, and "What it would take" | DAL PR 645, `claude/issue-569-20261223-0708`, `market/cross-field/synthesis/` | `fbbf961` |
 | The vertical lab's floor and stations | byu-vcl PR 318, `claude/issue-303-20261103-1736` | `fe6dc11d` |
 
 ## Run history

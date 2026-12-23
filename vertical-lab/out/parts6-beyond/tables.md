@@ -76,9 +76,9 @@ Qualification program (thread 3): 30 rows, $199k-$1,058k; 3 powder lot(s) for G1
 | standard GP (vertical lab) | **151** (99-171; 12/12) | **838** (615-1,175; 11/12) | **1,067** (937-1,373; 11/12) | **1,088** (961-1,400; 11/12) | **1,214** (1,092-1,581; 11/12) | **1,646** (1,241-not reached; 8/12) | **not reached** (1,388-not reached; 6/12) | **not reached** (1,558-not reached; 4/12) | $2,329k | 0 / 0 / 0 | - | 5 (G4) |
 | conventional lab | **165** (153-175; 12/12) | **not reached** (900-not reached; 4/12) | **not reached** (1,187-not reached; 4/12) | **not reached** (1,312-not reached; 4/12) | **not reached** (1,478-not reached; 4/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | - | 0 / 0 / 0 | - | 0 (D1) |
 
-## E2-cooled-vane: Cooled first-stage vane; stand-in: Siemens SGT-800 vane 1 (grade D) (gamma-prime nickel superalloy (IN939 / CM247LC class))
+## E2-cooled-vane: Cooled first-stage vane; stand-in: PSM's 501F-class row-1 vane (rebuilt to grade C in DAL PR 641: 166 mm span, 247 mm chord), beside the Siemens SGT-800 vane 1 (grade D) (gamma-prime nickel superalloy (IN939 / CM247LC class))
 
-Value: $2,400k a month earlier (thread 1: value of qualifying a month earlier (benefit a year / 12, middle case)); 33,800 a year at $51k each (first-stage vane or nozzle segments made a year worldwide (sets x segments per set), new engines plus hot-gas-path replacements, any route; printed share today under 1 % (est.)). FT-1 piece: a full-size slice of the in-wall cooling (0.6-1 mm channels) and crack coupons, T3.
+Value: $2,400k a month earlier (thread 1: value of qualifying a month earlier (benefit a year / 12, middle case)); 33,800 a year at $51k each (first-stage vane or nozzle segments made a year worldwide (sets x segments per set), new engines plus hot-gas-path replacements, any route; printed share today under 1 % (est.)). FT-1 piece: a trailing-edge coupon with the in-wall cooling (0.6-1 mm channels) and crack coupons, T3.
 
 Qualification program (thread 3): 24 rows, $460k-$2,433k; 3 powder lot(s) for G1; design values from 20 specimens.
 
@@ -102,7 +102,7 @@ Qualification program (thread 3): 20 rows, $132k-$846k; 2 powder lot(s) for G1; 
 | standard GP (vertical lab) | **141** (98-183; 12/12) | **254** (209-294; 12/12) | **299** (270-331; 12/12) | **326** (292-353; 12/12) | **405** (371-443; 12/12) | **405** (371-443; 12/12) | **482** (420-506; 12/12) | **765** (606-843; 12/12) | $1,017k | 0 / 0 / 0 | 0.2 | 11 (G5) |
 | conventional lab | **187** (178-193; 12/12) | **214** (207-220; 11/12) | **266** (250-272; 11/12) | **376** (358-387; 11/12) | **452** (431-485; 11/12) | **452** (431-485; 11/12) | **506** (480-566; 11/12) | **771** (694-949; 11/12) | $481k | 0 / 0 / 0 | - | 7 (G5) |
 
-## I3-patient-specific: Patient-specific implant; stand-in: KLS Martin IPS mandible plate (Ti-6Al-4V ELI (the plate is CP Ti))
+## I3-patient-specific: Patient-specific implant; stand-in: KLS Martin IPS mandible plate (Ti-6Al-4V ELI (K163579's printed plates are Ti-6Al-4V; its machined ones CP Ti))
 
 Value: $281k a month earlier (thread 1: value of qualifying a month earlier (benefit a year / 12, middle case)); 2,250 a year at $8k each (patient-specific metal implants a year in the US, any maker (sum of the four indications)). FT-1 piece: the whole plate at full size, 89.6 x 29.9 x 2.5 mm, T3.
 
