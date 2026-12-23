@@ -229,10 +229,10 @@ def _xnodes(pid):
     return ()
 
 
-TITLES = {"E1-h2-burner": {"fatigue": "LCF\n(650 C)", "heat": "HIP, solution\nand age"},
-          "N1-debris-filter": {"heat": "HIP, solution\nand age"},
-          "E2-cooled-vane": {"heat": "HIP, solution\nand age"},
-          "N2-irradiation-capsule": {"heat": "Solution anneal\n(no HIP)"}}
+TITLES = {"E1-h2-burner": {"fatigue": "LCF\n(650 C)", "heat": "Solution, age\n(HIP above 1,150 C)"},
+          "N1-debris-filter": {"heat": "Solution, age\n(HIP above 1,150 C)"},
+          "E2-cooled-vane": {"heat": "Solution, age\n(HIP above 1,180 C)"},
+          "N2-irradiation-capsule": {"heat": "Anneal\n(HIP above 1,120 C)"}}   # the truth's HIP thresholds
 
 
 def _parts():

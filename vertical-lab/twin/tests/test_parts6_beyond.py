@@ -31,6 +31,24 @@ def test_aerospace_networks_are_unchanged():
         assert {n.key for n in N.build(part)} <= BASE, pid
 
 
+@pytest.mark.parametrize("pid,arm", [("P6-horn", "conventional"), ("P2-tank", "gp")])
+def test_aerospace_campaigns_reproduce_pr580(pid, arm):
+    """Two of #568's campaigns (seed 0) give PR 580's gate days exactly, on the wave's code (about 15 s for P2's GP).
+    The session's own check also ran P6's pKGFN and P5's BOFN; see out/parts6-beyond/README.md, run history."""
+    import json
+    from pathlib import Path
+    from twin.parts6 import bench
+    ref = Path(__file__).resolve().parents[2] / "out" / "parts6" / "runs" / "runs.jsonl"
+    if not ref.exists():
+        pytest.skip("PR 580's runs.jsonl not present")
+    want = next(r for r in map(json.loads, ref.read_text().splitlines())
+                if (r["part"], r["arm"], r["seed"]) == (pid, arm, 0))
+    got = bench.run_one((pid, arm, 0, 1826, "test", None))
+    SRC.apply(None, "aerospace")
+    assert got["gates_d"] == want["gates_d"]
+    assert got["counts"] == want["counts"] and got["spend_usd"] == want["spend_usd"]
+
+
 def test_every_new_network_is_a_dag_with_its_own_nodes():
     for pid in B.ORDER:
         part = N.PARTS[pid]
@@ -119,3 +137,22 @@ def test_a_conventional_run_of_the_wave_reports_an_ordered_ladder(pid):
     assert out["wave"] == "beyond"
     late = [g[k] for k in out["gate_keys"][2:] if g[k] is not None]
     assert late == sorted(late)
+
+
+def test_the_conventional_lab_thins_struts_for_pressure_drop():
+    """A failing pressure drop thins the CAD struts whatever the measured size ratio; an oversize strut lowers the
+    power to a floor, then scales the CAD (a rule that cut power to zero and never touched the struts stalled N1)."""
+    c = P.Conventional.__new__(P.Conventional)
+    c.u = np.full(9, 0.5)
+    c._rule_x("dp", {"r_strut": 1.05})
+    assert c.u[8] < 0.5 and c.u[4] == 0.5
+    c.u = np.full(9, 0.5)
+    c._rule_x("strut_err", {"r_strut": 1.05})
+    assert c.u[4] < 0.5 and c.u[8] == 0.5
+    c.u = np.full(9, 0.5)
+    c.u[4] = 0.2
+    c._rule_x("strut_err", {"r_strut": 1.05})
+    assert c.u[4] == 0.2 and c.u[8] < 0.5
+    c.u = np.full(9, 0.5)
+    c._rule_x("wall_dev", {"r_wall": 0.95})
+    assert c.u[8] > 0.5

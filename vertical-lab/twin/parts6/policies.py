@@ -839,12 +839,12 @@ class Conventional:
             return False, False
         if worst in ("strut_err", "dp", "wall_dev"):
             r = m.get("r_strut", m.get("r_wall", 1.0))
-            if r > 1.0:
-                u[4] = max(0.0, u[4] - 0.08)
-            elif worst == "dp":
+            if worst == "dp":                     # the open area: thinner struts in the CAD
                 u[8] = max(0.0, u[8] - 0.08)
-            else:
-                u[8] = min(1.0, u[8] + 0.08)
+            elif r > 1.0 and u[4] > 0.25:         # printed oversize: less power (less spill), down to a floor
+                u[4] = max(0.0, u[4] - 0.08)
+            else:                                 # then the CAD, by the measured ratio's sign
+                u[8] = float(np.clip(u[8] + (0.08 if r < 1.0 else -0.08), 0.0, 1.0))
             return False, False
         if worst == "env":                        # warp: a hotter stress relief, then a cooler window
             if u[7] < 0.85:
