@@ -19,7 +19,7 @@ property minima are typical published specification minima for each alloy (cited
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -101,6 +101,16 @@ class Part:
     accept_usd: float
     facts: str = ""
     extra: dict = field(default_factory=dict)
+    # the next wave (byu-vcl issue 588): checks beyond tensile, fatigue, cryo and thermal, the part's own nodes, and
+    # which wave the part belongs to. Empty for #568's six, so their networks and campaigns are as they were
+    xchecks: tuple = ()
+    xnodes: tuple = ()
+    wave: str = "aerospace"
+
+    @property
+    def d(self) -> int:
+        """How many design inputs: 8 for #568's six; 9 where a part adds a geometry input (column 8)."""
+        return len(self.x_bounds)
 
 
 PH1 = "placeholder until thread 1's market/part_volumes.csv"
@@ -265,7 +275,7 @@ def checks(part) -> list:
     out = [k for k in ("fatigue", "cryo", "thermal") if k in part.needs]
     if "thermal" in part.needs and "thermal2" in part.req:
         out.append("thermal2")
-    return out
+    return out + list(part.xchecks)
 
 
 SCREEN_TEXT = {   # what D2 (three bars) and G3 (thread 3's specimen count) check, for the figures' legends
@@ -294,7 +304,31 @@ def allow(part, k, mean, sd):
     if rule and rule.get("r90"):
         r90 = rule["r90"]
         return np.minimum((mean - lo) / lo, (mean - Z90 * sd - r90) / r90)
+    if rule and rule.get("max"):            # an upper limit (issue 588): the mean plus one sd at or below it
+        return (lo - (mean + sd)) / rule.get("scale", lo)
+    if rule and rule.get("scale"):          # a margin in the rule's own units (log rupture life: decades)
+        return (mean - sd - lo) / rule["scale"]
     return (mean - sd - lo) / lo
+
+
+def rule_of(part, k) -> dict:
+    r = req_of(part, k)
+    return r[3] if len(r) > 3 else {}
+
+
+def of_key(part, k) -> str:
+    """The output a check reads: itself, unless its rule names another (a band's two sides read one output)."""
+    return rule_of(part, k).get("of", k)
+
+
+def margin1(part, k, val):
+    """A check's margin on a value without scatter (the truth's network output): (value - minimum) / minimum, or
+    (maximum - value) / maximum for an upper limit, or over the rule's own scale."""
+    lo = req_of(part, k)[0]
+    rule = rule_of(part, k)
+    if rule.get("max"):
+        return (lo - val) / rule.get("scale", lo)
+    return (val - lo) / rule.get("scale", lo)
 
 
 # --------------------------------------------------------------------------------------------- the network
@@ -345,8 +379,17 @@ def build(part: Part) -> list[Node]:
                           1000.0 if two else 500.0,
                           "laser flash conductivity" if al else "elevated-temperature tensile" +
                           (" at two temperatures" if two else "")))
+    if part.xnodes:                          # the part's own nodes (issue 588), each after its stage's last node
+        order = {s_: i for i, s_ in enumerate(STAGES)}
+        for xn in part.xnodes:
+            at = max(i for i, n in enumerate(nodes) if order[n.stage] <= order[xn.stage])
+            nodes.insert(at + 1, xn)
     props = tuple(n.key for n in nodes if n.stage == "properties")
-    nodes.append(Node("accept", "First article\n(" + part.bed + ")", "part", ("print", "tensile"), (),
+    geo = tuple(n.key for n in part.xnodes if n.stage in ("print", "heat"))
+    titles = (part.extra or {}).get("titles") or {}
+    if titles:                               # the next wave's own titles for shared nodes (LCF, HIP)
+        nodes = [replace(n, title=titles[n.key]) if n.key in titles else n for n in nodes]
+    nodes.append(Node("accept", "First article\n(" + part.bed + ")", "part", ("print", "tensile") + geo, (),
                       ("accept_margin",), (("ft1", 10.0), ("edm", 1.0), ("ct", 2.0), ("accept_rig", 4.0)),
                       part.accept_usd, part.accept_tests))
     q = (part.extra or {}).get("qual_rows")
@@ -380,3 +423,20 @@ GATES = (
 
 def n_design() -> int:
     return 8
+
+
+# --------------------------------------------------------------------------------------------- the next wave
+# byu-vcl issue 588: six anchor parts outside aerospace (DAL PR 630, reference-parts/cross-field/ANCHORS_NEXT.md),
+# defined in ``beyond.py`` on this module's classes and added to PARTS, so the twelve networks share one engine.
+WAVES = {"aerospace": tuple(PARTS)}
+from twin.parts6 import beyond as _beyond  # noqa: E402
+
+_beyond.register(PARTS, WAVES)
+
+
+def wave_of(pid: str) -> str:
+    return PARTS[pid].wave
+
+
+def wave_parts(wave: str = "aerospace") -> dict:
+    return {k: PARTS[k] for k in WAVES[wave]}
