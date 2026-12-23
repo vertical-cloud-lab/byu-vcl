@@ -11,7 +11,8 @@ Notes from the run on 2026-12-23:
   frame 99,999 the number grows a digit, which broke a parser that read five.
 - The talk is one two-camera layout from 03:40 to 73:31. The only large layout changes are the countdown
   -> host (02:04), host -> guests (03:17-03:40) and the end card (73:31). Viewer comments come up as a
-  gray box across the lower band (y 580-706 of 720); 10 showings, 2 s or longer.
+  gray box across the lower band (y 580-706 of 720), always starting at the left edge; 14 showings,
+  2 s or longer. A first pass that tested the whole band missed the one short box (59:22).
 """
 import json, os, subprocess, sys, tempfile
 import numpy as np
@@ -38,7 +39,8 @@ def banners(d, out):
     Y0, Y1, X0, X1 = 580, 706, 16, 1264
     share = []
     for n in names:
-        a = np.asarray(Image.open(os.path.join(d, n)).convert("RGB").crop((X0, Y0, X1, Y1)).resize((156, 16)), dtype=np.int16)
+        # Every box starts at the left edge, but a short comment's box ends early, so test the left third only.
+        a = np.asarray(Image.open(os.path.join(d, n)).convert("RGB").crop((X0, Y0, 480, Y1)).resize((58, 16)), dtype=np.int16)
         r, g, b = a[..., 0], a[..., 1], a[..., 2]
         share.append(float(((abs(r - g) < 10) & (abs(g - b) < 12) & (r > 22) & (r < 70)).mean()))
     on = np.array(share) > 0.35
@@ -60,7 +62,7 @@ def banners(d, out):
         res.append({"t_start": round(int(names[s][2:7]) * 1.001, 1), "t_end": round(int(names[e][2:7]) * 1.001, 1),
                     "still": mid, "ocr": " ".join(txt.split())})
     json.dump(res, open(out, "w"), indent=1)
-    print(len(res), "showings (the first, 02:04-03:16, is the host's gray webcam, not a banner)")
+    print(len(res), "showings (any before 03:17 are the host's gray webcam, not banners)")
 
 def sheet(d, out, ks, cols=3, width=426):
     tiles = []

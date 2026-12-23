@@ -36,30 +36,31 @@ ax.set_title("What GitHub's 2021 \"Why open source?\" conversation touched on", 
 ax.text(0, 1.025, "Whisper transcript, one-minute windows; word lists in scripts/analyze.py",
         transform=ax.transAxes, fontsize=9.5, color=INK2)
 
-# Panel 2: when the money, hiring and security talk happens, against the uploader's chapters.
+# Panel 2: when money, hiring and security come up, against the uploader's chapters and the viewer questions.
 rows = [("money", "Money"), ("hiring", "Hiring and careers"), ("security", "Security")]
 for j, (key, label) in enumerate(rows):
     hit = mins[mins[key] > 0]
     at.bar((hit.minute_start_s + 30) / 60, 0.62, bottom=j - 0.31, width=0.9, color=BLUE)
-at.set_yticks(range(len(rows)), [r[1] for r in rows])
-at.set_ylim(len(rows) - 0.4, -1.6)
-for _, c in chap.iterrows():
-    at.axvline(c.start_s / 60, color=MUTED, linewidth=0.8, linestyle=(0, (2, 2)))
-short = {"Welcome and introductions": "Intro", "Open source origins": "Origins", "The role of a professional": "Professional",
-         "Community and collaboration": "Community", "Open source for business": "For business",
-         "Sustainable project growth": "Sustainability", "Selling open source to bosses": "Selling to bosses",
-         "Audience Q&A": "Audience Q&A", "Closing thoughts": "Close"}
-for _, c in chap.iterrows():
-    at.text((c.start_s + c.end_s) / 120, -1.05, short.get(c.title, c.title), ha="center", va="center", fontsize=8.6,
-            color=INK2, rotation=0 if (c.end_s - c.start_s) > 300 else 90)
-for _, b in ban[ban.kind == "question"].iterrows():
-    at.annotate("", xy=(b.t_start_s / 60, len(rows) - 0.45), xytext=(b.t_start_s / 60, len(rows) - 0.05),
-                arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.2), annotation_clip=False)
-at.text(ban[ban.kind == "question"].t_start_s.min() / 60 - 0.8, len(rows) - 0.22, "viewer questions →",
-        ha="right", va="center", fontsize=9, color=INK)
+q = ban[ban.kind == "question"]
+jq = len(rows)
+at.scatter(q.t_start_s / 60, [jq] * len(q), marker="v", s=70, color=INK, zorder=3)
+labels = [r[1] for r in rows] + ["Viewer question on screen"]
+at.set_yticks(range(len(labels)), labels)
+at.set_ylim(jq + 0.6, -2.3)
+short = {"Welcome and introductions": "Intro", "Open source origins": "Origins",
+         "The role of a professional": "Role of a\nprofessional", "Community and collaboration": "Community",
+         "Open source for business": "For\nbusiness", "Sustainable project growth": "Sustain-\nability",
+         "Selling open source to bosses": "Selling\nto bosses", "Audience Q&A": "Audience Q&A",
+         "Closing thoughts": "Closing thoughts"}
+for i, (_, c) in enumerate(chap.iterrows()):
+    if c.start_s > 0:
+        at.axvline(c.start_s / 60, color=MUTED, linewidth=0.8, linestyle=(0, (2, 2)), zorder=1)
+    y = -1.75 if i % 2 == 0 else -0.95
+    at.text((c.start_s + c.end_s) / 120, y, short.get(c.title, c.title), ha="center", va="center",
+            fontsize=8.4, color=INK2, linespacing=0.95)
 at.set_xlim(0, 74)
 at.set_xlabel("Minute of the video (dashed lines: the uploader's chapters)")
-at.grid(axis="y", visible=False)
+at.grid(False)
 at.set_title("When money, hiring and security come up", pad=10)
 
 os.makedirs("figures", exist_ok=True)

@@ -26,7 +26,7 @@ THEMES = [
     ("hiring", "Hiring and careers", r"\bhir(e|ed|es|ing)\b|\brecruit|\bcareer|\binterview|\bcv\b|\breferences?\b|\bemployers?\b|\bget a job|\ba job (at|there)"),
     ("money", "Money (paid, cost, sold, sponsor, monetize)", r"\bmoney\b|\bmonetiz|\brevenue|\bprofit|\bpaid\b|\bpay(ing|s)?\b|\bsponsor|\bfunding\b|\bfunded\b|\binvest|\bsold\b|\bcosts?\b|\bbudget|\bpric(e|es|ing)\b|\bbillions?\b|\bmillions?\b|\bbusiness model|\blicen[cs]e fees?"),
     ("security", "Security", r"\bsecur|\bvulnerab|\btokens?\b|\bpasswords?\b|\bprivate keys?\b|\bsecrets?\b"),
-    ("licence", "Licenses", r"\blicen[cs]"),
+    ("license", "Licenses", r"\blicen[cs]"),
     ("burnout", "Burnout and work-life balance", r"\bburn(ed)?[- ]?out|\bmental health|\bwork[- ]life balance"),
     ("data", "Data", r"\bdata\b"),
     ("science", "Science and research", r"\bscien(ce|tific|tists?)\b|\bresearch|\bacadem|\buniversit"),

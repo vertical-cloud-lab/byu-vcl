@@ -7,7 +7,7 @@ report of the findings. **Start with [`FINDINGS.md`](FINDINGS.md).**
 | | |
 | --- | --- |
 | Video | *Why open source? Why would a company want to open source? Why would you? #DemoDays*, GitHub's channel |
-| Published | 2021-04-16, 1 h 13 min 59 s, 9 chapters, English. No human-made captions, only YouTube's automatic ones |
+| Published | 2021-04-16 (a live stream, posted afterwards), 1 h 13 min 59 s, 9 chapters, English. No human-made captions, only YouTube's automatic ones |
 | People | AJ, a GitHub product manager, hosts the opening. Andrea Griffiths (GitHub) interviews Eddie Jaoude, an open-source consultant and community founder (EddieHub). Viewers' comments and questions are shown on screen |
 | Reach when fetched | 3,517 views, 94 likes, 15 comments (2026-12-23) |
 
@@ -37,7 +37,7 @@ sends yt-dlp through it, so YouTube sees BYU's network (AS6510) instead of Micro
 | Automatic captions | [`json3_to_segments.py`](scripts/json3_to_segments.py) | 2,471 caption lines, 15,077 words |
 | Transcript | [`transcribe.py`](scripts/transcribe.py) | faster-whisper `small.en` with punctuation. It agrees with YouTube's captions word for word except for the rate in [`data/transcript_check.json`](data/transcript_check.json) |
 | Stills | [`frames.py`](scripts/frames.py) `extract`, `layout` | 4,435 stills, one a second. One two-camera layout from 03:40 to 73:31, with no slides or screen shares |
-| On-screen text | [`frames.py`](scripts/frames.py) `banners` | 10 viewer comments and questions read by OCR (tesseract 5.5) and checked by eye: [`data/banners.csv`](data/banners.csv). Viewers' names and photos are left out |
+| On-screen text | [`frames.py`](scripts/frames.py) `banners` | 14 viewer comments and questions read by OCR (tesseract 5.5) and checked by eye: [`data/banners.csv`](data/banners.csv). Viewers' names and photos are left out |
 | Themes | [`analyze.py`](scripts/analyze.py) | Minute-by-minute word-list counts ([`data/themes_by_minute.csv`](data/themes_by_minute.csv), [`data/themes_summary.csv`](data/themes_summary.csv)) and the chapters ([`data/chapters.csv`](data/chapters.csv)) |
 | Figure | [`figures.py`](scripts/figures.py) | [`figures/themes.png`](figures/themes.png); [`figures/contact_sheet.jpg`](figures/contact_sheet.jpg) is six stills |
 
