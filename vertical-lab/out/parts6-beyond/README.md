@@ -353,8 +353,9 @@ gate per arm (median seed, 25th-75th percentile, seeds reaching), the paired cha
 design-value failures. The code is `twin/parts6/variants.py` (the runs) and `variants_report.py` (the tables).
 
 **These ran on a runner without AVX-512** (an AMD EPYC 7763; [`runs/env_variants.json`](runs/env_variants.json)); the
-grid's had it. On this runner the grid's code gives BOFN's, the standard GP's and the conventional lab's campaigns
-field for field, with two exceptions in BOFN's E2 counts. pKGFN's differ, because its Monte Carlo uses numpy kernels
+grid's had it. In the campaigns checked here (E2's 12 seeds, I3's seed 0), the grid's code gives the standard GP's
+and the conventional lab's campaigns field for field, and BOFN's too except E2's seeds 1 and 11 (counts and spend; no
+gate day). pKGFN's differ, because its Monte Carlo uses numpy kernels
 that numpy picks by CPU (`twin/repro.py`). So I1's variant is set against a control, pKGFN as in the grid rerun on this
 runner, and E2's ten years against each campaign's own report at day 1,826. The relabeled code was also checked here:
 E2's and I3's seed 0 in every arm give the same report, field for field, before (`e64cc79`) and after the labels
@@ -389,7 +390,7 @@ changed (8 of 8).
 - **The extra years go into retries that mostly fail.** Programs started rise from 29 to 55 (pKGFN), 25 to 45 (BOFN),
   24 to 46 (standard GP) and 6 to 24 (conventional). Design-value sets fail 42, 34, 37 and 15 times over ten years,
   0.62-0.80 per program. First articles fail about as often as in the first five years (58 % for pKGFN, 72 % for
-  BOFN). Half or more of every arm's campaigns end with a process locked (G2) and no design values in hand.
+  BOFN). In every arm, 5 to 8 of the 12 campaigns end with a process locked (G2) and no design values in hand.
 - **So E2's limit is the material against the requirement, as the synthesis said.** A ten-year horizon gives room for
   retries, and the retries mostly fail. Neither variant changes a requirement, and in the stand-in truth only 0.64 %
   of designs meet them all.
