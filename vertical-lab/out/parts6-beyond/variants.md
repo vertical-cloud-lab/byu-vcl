@@ -4,7 +4,7 @@
 
 **The grid ran on an AVX-512 runner and these on one without** (an AMD EPYC 7763). The conventional lab draws nothing from the kernels that differ, and its campaigns match the grid's records field for field here. The GP arms' floating point can differ in the last bits, enough to move a near-tie in a ranking (twin/repro.py). So each variant is set against a control run on this runner, and the machine's effect is shown separately.
 
-Code: `add8a84` and its runs' tags in the files. Built by `python -m twin.parts6.variants report`.
+Code: `5f3eef4` and its runs' tags in the files. Built by `python -m twin.parts6.variants report`.
 
 ## Relabeling moves no result
 
@@ -12,7 +12,14 @@ E2's and I3's labels are text the campaigns don't read (the one label the engine
 
 | Part | Arm | Seed | this commit against `e64cc79` | against the grid's record (AVX-512 runner) |
 |---|---|---|---|---|
+| E2-cooled-vane | pKGFN | 0 | identical | differs: gates_usd, gates_first_usd, processes, gates_counts, spend_usd, spend_total (gates moved: none) |
+| E2-cooled-vane | BOFN | 0 | identical | identical |
+| E2-cooled-vane | standard GP | 0 | identical | identical |
+| E2-cooled-vane | conventional lab | 0 | identical | identical |
 | I3-patient-specific | pKGFN | 0 | identical | differs: gates_d, gates_usd, gates_first_d, gates_first_usd, processes, gates_counts (gates moved: D3, G1, G2, G3, G4, G5) |
+| I3-patient-specific | BOFN | 0 | identical | identical |
+| I3-patient-specific | standard GP | 0 | identical | identical |
+| I3-patient-specific | conventional lab | 0 | identical | identical |
 
 ## I1: pKGFN whose acquisition knows a failed tensile stops the set
 
@@ -20,77 +27,89 @@ In the grid, pKGFN's acquisition scored a candidate set by its expected improvem
 
 ### Every gate (median seed in bold, 25th-75th percentile; seeds reaching)
 
-| Gate | pKGFN, the grid (AVX-512 runner) | pKGFN, this runner (control; 6 seeds) | variant, this runner (6 seeds) |
+| Gate | pKGFN, the grid (AVX-512 runner) | pKGFN, this runner (control; 12 seeds) | variant, this runner (12 seeds) |
 |---|---|---|---|
-| D1 (print window) | **94** (74-161; 12/12) | **151** (90-205; 6/6) | **151** (90-205; 6/6) |
-| D2 (coupon screen) | **not reached** (429-not reached; 6/12) | **984** (438-not reached; 4/6) | **560** (477-734; 5/6) |
-| D3 (first article (FT-1)) | **not reached** (504-not reached; 6/12) | **1,016** (484-not reached; 4/6) | **601** (516-783; 5/6) |
-| G1 (feedstock accepted) | **not reached** (534-not reached; 6/12) | **1,042** (509-not reached; 4/6) | **636** (540-817; 5/6) |
-| G2 (process locked) | **not reached** (721-not reached; 6/12) | **1,235** (669-not reached; 4/6) | **833** (707-997; 5/6) |
-| G3 (design values in hand) | **not reached** (1,230-not reached; 4/12) | **not reached** (not reached; 2/6) | **866** (737-1,028; 5/6) |
-| G4 (part qualified) | **not reached** (1,412-not reached; 4/12) | **not reached** (not reached; 2/6) | **1,075** (921-1,217; 5/6) |
-| G5 (approved for service) | **not reached** (1,604-not reached; 4/12) | **not reached** (not reached; 2/6) | **1,289** (1,114-1,415; 5/6) |
+| D1 (print window) | **94** (74-161; 12/12) | **94** (74-161; 12/12) | **94** (74-161; 12/12) |
+| D2 (coupon screen) | **not reached** (429-not reached; 6/12) | **not reached** (461-not reached; 6/12) | **638** (459-not reached; 9/12) |
+| D3 (first article (FT-1)) | **not reached** (504-not reached; 6/12) | **not reached** (496-not reached; 6/12) | **724** (511-not reached; 9/12) |
+| G1 (feedstock accepted) | **not reached** (534-not reached; 6/12) | **not reached** (515-not reached; 6/12) | **759** (537-not reached; 9/12) |
+| G2 (process locked) | **not reached** (721-not reached; 6/12) | **not reached** (678-not reached; 6/12) | **953** (699-not reached; 9/12) |
+| G3 (design values in hand) | **not reached** (1,230-not reached; 4/12) | **not reached** (not reached; 3/12) | **1,377** (885-not reached; 7/12) |
+| G4 (part qualified) | **not reached** (1,412-not reached; 4/12) | **not reached** (not reached; 3/12) | **1,517** (1,107-not reached; 7/12) |
+| G5 (approved for service) | **not reached** (1,604-not reached; 4/12) | **not reached** (not reached; 3/12) | **not reached** (1,333-not reached; 6/12) |
 
 ### Paired change, seed by seed
 
 | Gate | variant against the control (the variant's effect) | the control against the grid (the machine's) | variant against the grid |
 |---|---|---|---|
-| D1 | 1/6 changed; +0 d (both reached: 6); only here 0, only there 0 | 0/6 changed; +0 d (both reached: 6); only here 0, only there 0 | 1/6 changed; +0 d (both reached: 6); only here 0, only there 0 |
-| D2 | 6/6 changed; +5 d (both reached: 3); only here 2, only there 1 | 1/6 changed; +0 d (both reached: 4); only here 0, only there 0 | 6/6 changed; +5 d (both reached: 3); only here 2, only there 1 |
-| D3 | 6/6 changed; -8 d (both reached: 3); only here 2, only there 1 | 2/6 changed; +0 d (both reached: 4); only here 0, only there 0 | 6/6 changed; -578 d (both reached: 3); only here 2, only there 1 |
-| G1 | 6/6 changed; -7 d (both reached: 3); only here 2, only there 1 | 2/6 changed; +0 d (both reached: 4); only here 0, only there 0 | 6/6 changed; -573 d (both reached: 3); only here 2, only there 1 |
-| G2 | 6/6 changed; -7 d (both reached: 3); only here 2, only there 1 | 2/6 changed; +0 d (both reached: 4); only here 0, only there 0 | 6/6 changed; -573 d (both reached: 3); only here 2, only there 1 |
-| G3 | 6/6 changed; -7 d (both reached: 1); only here 4, only there 1 | 2/6 changed; +20 d (both reached: 2); only here 0, only there 1 | 6/6 changed; -290 d (both reached: 2); only here 3, only there 1 |
-| G4 | 6/6 changed; -7 d (both reached: 1); only here 4, only there 1 | 2/6 changed; +20 d (both reached: 2); only here 0, only there 1 | 6/6 changed; -290 d (both reached: 2); only here 3, only there 1 |
-| G5 | 6/6 changed; -7 d (both reached: 1); only here 4, only there 1 | 2/6 changed; +20 d (both reached: 2); only here 0, only there 1 | 6/6 changed; -290 d (both reached: 2); only here 3, only there 1 |
+| D1 | 1/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 1/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D2 | 11/12 changed; +67 d (both reached: 4); only here 5, only there 2 | 1/12 changed; +0 d (both reached: 6); only here 0, only there 0 | 11/12 changed; +67 d (both reached: 4); only here 5, only there 2 |
+| D3 | 11/12 changed; +63 d (both reached: 4); only here 5, only there 2 | 2/12 changed; +0 d (both reached: 6); only here 0, only there 0 | 11/12 changed; -293 d (both reached: 4); only here 5, only there 2 |
+| G1 | 11/12 changed; +64 d (both reached: 4); only here 5, only there 2 | 2/12 changed; +0 d (both reached: 6); only here 0, only there 0 | 11/12 changed; -290 d (both reached: 4); only here 5, only there 2 |
+| G2 | 11/12 changed; +64 d (both reached: 4); only here 5, only there 2 | 2/12 changed; +0 d (both reached: 6); only here 0, only there 0 | 11/12 changed; -290 d (both reached: 4); only here 5, only there 2 |
+| G3 | 8/12 changed; +454 d (both reached: 2); only here 5, only there 1 | 2/12 changed; +0 d (both reached: 3); only here 0, only there 1 | 8/12 changed; -7 d (both reached: 3); only here 4, only there 1 |
+| G4 | 8/12 changed; +454 d (both reached: 2); only here 5, only there 1 | 2/12 changed; +0 d (both reached: 3); only here 0, only there 1 | 8/12 changed; -7 d (both reached: 3); only here 4, only there 1 |
+| G5 | 8/12 changed; -7 d (both reached: 1); only here 5, only there 2 | 2/12 changed; +0 d (both reached: 3); only here 0, only there 1 | 8/12 changed; -290 d (both reached: 2); only here 4, only there 2 |
 
 "Only here" counts the seeds that reach the gate in the first of the two and not the second.
 
 ### Failures, and pKGFN's stop rule
 
-| Count, summed over the seeds | pKGFN, the grid (AVX-512 runner) | pKGFN, this runner (control; 6 seeds) | variant, this runner (6 seeds) |
+| Count, summed over the seeds | pKGFN, the grid (AVX-512 runner) | pKGFN, this runner (control; 12 seeds) | variant, this runner (12 seeds) |
 |---|---|---|---|
-| seeds | 12 | 6 | 6 |
-| qualification programs started | 11 | 8 | 5 |
-| first articles (failed) | 11 (0) | 9 (0) | 5 (0) |
-| design-value sets failed (G3) | 5 | 5 | 0 |
+| seeds | 12 | 12 | 12 |
+| qualification programs started | 11 | 14 | 19 |
+| first articles (failed) | 11 (0) | 15 (0) | 19 (0) |
+| design-value sets failed (G3) | 5 | 9 | 10 |
 | qualification units failed (G4) | 0 | 0 | 0 |
-| bars sets built | 6,087 | 3,254 | 2,557 |
-| stopped after the tensile (pKGFN's rule) | 3,232 | 1,571 | 983 |
-| run through to every check | 2,814 | 1,658 | 1,554 |
-| median seed: best true margin of a set run through | +0.066 | +0.074 | +0.080 |
-| median seed: best measured margin | +0.006 | +0.044 | +0.032 |
-| median seed: spend | $1.7M | $2.0M | $2.2M |
+| bars sets built | 6,087 | 6,000 | 5,209 |
+| stopped after the tensile (pKGFN's rule) | 3,232 | 3,218 | 2,185 |
+| run through to every check | 2,814 | 2,737 | 2,983 |
+| median seed: best true margin of a set run through | +0.066 | +0.067 | +0.068 |
+| median seed: best measured margin | +0.006 | +0.018 | +0.027 |
+| median seed: spend | $1.7M | $1.5M | $2.2M |
 
 ### Seed by seed
 
-| Seed | grid: D2, G4 | control: D2, G4 | variant: D2, G4 | control: stopped / built (clear fail, under 1 %) | variant: stopped / built (clear fail, under 1 %) | variant: best true margin run through | variant: share of samples gated |
-|---|---|---|---|---|---|---|---|
-| 0 | 472, not reached | - | - | - | - | - | - |
-| 1 | 430, 779 | - | - | - | - | - | - |
-| 2 | 388, 709 | 471, 749 | not reached, not reached | 74 / 546 (57, 17) | 658 / 675 (522, 136) | -0.005 | 62% |
-| 3 | not reached, not reached | - | - | - | - | - | - |
-| 4 | 427, 1,584 | 427, not reached | 555, 1,010 | 51 / 488 (41, 10) | 25 / 293 (23, 2) | +0.063 | 42% |
-| 5 | 425, 898 | 425, 898 | 430, 891 | 51 / 428 (40, 11) | 34 / 261 (26, 8) | +0.085 | 51% |
-| 6 | not reached, not reached | - | - | - | - | - | - |
-| 7 | not reached, not reached | - | - | - | - | - | - |
-| 8 | not reached, not reached | not reached, not reached | 451, 792 | 787 / 805 (612, 175) | 82 / 518 (54, 28) | +0.088 | 54% |
-| 9 | 1,497, not reached | 1,497, not reached | 565, 1,140 | 512 / 637 (338, 174) | 86 / 481 (65, 21) | +0.075 | 49% |
-| 10 | not reached, not reached | not reached, not reached | 791, 1,243 | 96 / 350 (57, 39) | 98 / 329 (80, 18) | +0.086 | 48% |
-| 11 | not reached, not reached | - | - | - | - | - | - |
+| Seed | grid: D2, G4 | control: D2, G4 | variant: D2, G4 | control: stopped / built (clear fail, under 1 %) | variant: stopped / built (clear fail, under 1 %) | variant: share of samples gated | control: short of G4 because | variant: short of G4 because |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 472, not reached | 472, not reached | not reached, not reached | 40 / 402 (36, 4) | 42 / 200 (39, 3) | 51% | design values failed 4 times | screen short: best true margin +0.072, measured -0.086; pickup estimate 0.0070 against the truth's 0.0056 wt% a reuse |
+| 1 | 430, 779 | 430, 779 | 1,363, 1,694 | 47 / 298 (41, 6) | 131 / 407 (83, 48) | 48% | qualified | qualified |
+| 2 | 388, 709 | 471, 749 | not reached, not reached | 74 / 546 (57, 17) | 658 / 675 (522, 136) | 62% | qualified | stop rule: 658 of 675 sets stop after the tensile |
+| 3 | not reached, not reached | not reached, not reached | 398, not reached | 720 / 737 (563, 157) | 132 / 520 (111, 21) | 51% | stop rule: 720 of 737 sets stop after the tensile | design values failed 4 times |
+| 4 | 427, 1,584 | 427, not reached | 555, 1,010 | 51 / 488 (41, 10) | 25 / 293 (23, 2) | 42% | design values failed 5 times | qualified |
+| 5 | 425, 898 | 425, 898 | 430, 891 | 51 / 428 (40, 11) | 34 / 261 (26, 8) | 51% | qualified | qualified |
+| 6 | not reached, not reached | not reached, not reached | not reached, not reached | 694 / 714 (579, 115) | 723 / 741 (590, 133) | 59% | stop rule: 694 of 714 sets stop after the tensile | stop rule: 723 of 741 sets stop after the tensile |
+| 7 | not reached, not reached | not reached, not reached | 461, not reached | 95 / 369 (90, 5) | 67 / 355 (52, 15) | 46% | screen short: best true margin +0.032, measured -0.034; pickup estimate 0.0064 against the truth's 0.0062 wt% a reuse | design values failed 5 times |
+| 8 | not reached, not reached | not reached, not reached | 451, 792 | 787 / 805 (612, 175) | 82 / 518 (54, 28) | 54% | stop rule: 787 of 805 sets stop after the tensile | qualified |
+| 9 | 1,497, not reached | 1,497, not reached | 565, 1,140 | 512 / 637 (338, 174) | 86 / 481 (65, 21) | 49% | time: still in qualification at the horizon | qualified |
+| 10 | not reached, not reached | not reached, not reached | 791, 1,243 | 96 / 350 (57, 39) | 98 / 329 (80, 18) | 48% | screen short: best true margin +0.070, measured -0.010; pickup estimate 0.0065 against the truth's 0.0052 wt% a reuse | qualified |
+| 11 | not reached, not reached | not reached, not reached | 711, 1,339 | 51 / 226 (41, 10) | 107 / 429 (72, 35) | 53% | screen short: best true margin +0.060, measured -0.007; pickup estimate 0.0062 against the truth's 0.0058 wt% a reuse | qualified |
+
+| Short of G4 because | grid | control | variant |
+|---|---|---|---|
+| qualified | 4 | 3 | 7 |
+| stop rule | 3 | 3 | 2 |
+| screen short | 3 | 3 | 1 |
+| no set with | 0 | 0 | 0 |
+| design values | 1 | 2 | 2 |
+| first article | 0 | 0 | 0 |
+| time | 1 | 1 | 0 |
 
 ## E2: the same campaigns over ten years
 
 Each campaign runs 3,652 days. It is the five-year campaign until day 1,826 (breakdowns past that day come from each station's own stream, `engine.DRAW_D`), and it keeps the report a five-year run gives (`at_draw_d`). Every requirement is the grid's: rupture life at 900 C and 200 MPa of at least 500 h, as the mean less one standard deviation over three lots with the lot effect, and thread 3's specimen counts and G5 rows.
+
+**Check of the mechanism:** the ten-year run's report at day 1,826 against a five-year run of the same code on this runner (the relabel check's seed 0): pKGFN seed 0: identical; BOFN seed 0: identical; conventional lab seed 0: identical; standard GP seed 0: identical.
 
 ### Seeds reaching G4 and G5
 
 | Arm | seeds run | G4: the grid, 5 years | G4: day 1,826 here | G4: 10 years | G5: the grid, 5 years | G5: day 1,826 here | G5: 10 years |
 |---|---|---|---|---|---|---|---|
 | pKGFN | 12 | 1/12 | 2/12 | 4/12 | 1/12 | 2/12 | 4/12 |
-| BOFN | 7 | 2/12 | 1/7 | 3/7 | 0/12 | 0/7 | 3/7 |
-| standard GP | 0 | 0/12 | - | - | 0/12 | - | - |
-| conventional lab | 0 | 0/12 | - | - | 0/12 | - | - |
+| BOFN | 12 | 2/12 | 2/12 | 6/12 | 0/12 | 0/12 | 4/12 |
+| standard GP | 12 | 0/12 | 0/12 | 3/12 | 0/12 | 0/12 | 2/12 |
+| conventional lab | 12 | 0/12 | 0/12 | 2/12 | 0/12 | 0/12 | 0/12 |
 
 ### pKGFN
 
@@ -132,114 +151,114 @@ Each campaign runs 3,652 days. It is the five-year campaign until day 1,826 (bre
 
 ### BOFN
 
-| Gate | the grid, 5 years (AVX-512 runner) | day 1,826 of the 10-year run (7 seeds) | 10 years |
+| Gate | the grid, 5 years (AVX-512 runner) | day 1,826 of the 10-year run (12 seeds) | 10 years |
 |---|---|---|---|
-| D1 (print window) | **271** (223-357; 12/12) | **322** (259-382; 7/7) | **322** (259-382; 7/7) |
-| D2 (coupon screen) | **520** (460-586; 12/12) | **568** (468-617; 7/7) | **568** (468-617; 7/7) |
-| D3 (first article (FT-1)) | **745** (624-890; 11/12) | **822** (745-936; 6/7) | **1,027** (794-2,356; 6/7) |
-| G1 (feedstock accepted) | **769** (658-918; 11/12) | **853** (769-966; 6/7) | **1,062** (819-2,379; 6/7) |
-| G2 (process locked) | **919** (839-1,081; 11/12) | **980** (919-1,153; 6/7) | **1,297** (978-2,503; 6/7) |
-| G3 (design values in hand) | **not reached** (not reached; 2/12) | **not reached** (not reached; 1/7) | **not reached** (2,709-not reached; 3/7) |
-| G4 (part qualified) | **not reached** (not reached; 2/12) | **not reached** (not reached; 1/7) | **not reached** (2,709-not reached; 3/7) |
-| G5 (approved for service) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/7) | **not reached** (3,253-not reached; 3/7) |
+| D1 (print window) | **271** (223-357; 12/12) | **271** (223-357; 12/12) | **271** (223-357; 12/12) |
+| D2 (coupon screen) | **520** (460-586; 12/12) | **520** (460-586; 12/12) | **520** (460-586; 12/12) |
+| D3 (first article (FT-1)) | **745** (624-890; 11/12) | **745** (624-890; 11/12) | **1,112** (725-2,507; 11/12) |
+| G1 (feedstock accepted) | **769** (658-918; 11/12) | **769** (658-918; 11/12) | **1,142** (747-2,530; 11/12) |
+| G2 (process locked) | **919** (839-1,081; 11/12) | **919** (839-1,081; 11/12) | **1,347** (926-2,664; 11/12) |
+| G3 (design values in hand) | **not reached** (not reached; 2/12) | **not reached** (not reached; 2/12) | **not reached** (2,769-not reached; 6/12) |
+| G4 (part qualified) | **not reached** (not reached; 2/12) | **not reached** (not reached; 2/12) | **not reached** (2,769-not reached; 6/12) |
+| G5 (approved for service) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (3,308-not reached; 4/12) |
 
 | Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) |
 |---|---|---|
-| D1 | 0/7 changed; +0 d (both reached: 7); only here 0, only there 0 | 0/7 changed; +0 d (both reached: 7); only here 0, only there 0 |
-| D2 | 0/7 changed; +0 d (both reached: 7); only here 0, only there 0 | 0/7 changed; +0 d (both reached: 7); only here 0, only there 0 |
-| D3 | 2/7 changed; +0 d (both reached: 6); only here 0, only there 0 | 0/7 changed; +0 d (both reached: 6); only here 0, only there 0 |
-| G1 | 2/7 changed; +0 d (both reached: 6); only here 0, only there 0 | 0/7 changed; +0 d (both reached: 6); only here 0, only there 0 |
-| G2 | 2/7 changed; +0 d (both reached: 6); only here 0, only there 0 | 0/7 changed; +0 d (both reached: 6); only here 0, only there 0 |
-| G3 | 2/7 changed; +0 d (both reached: 1); only here 2, only there 0 | 0/7 changed; +0 d (both reached: 1); only here 0, only there 0 |
-| G4 | 2/7 changed; +0 d (both reached: 1); only here 2, only there 0 | 0/7 changed; +0 d (both reached: 1); only here 0, only there 0 |
-| G5 | 3/7 changed; - d (both reached: 0); only here 3, only there 0 | 0/7 changed; - d (both reached: 0); only here 0, only there 0 |
+| D1 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D2 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D3 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
+| G1 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
+| G2 | 4/12 changed; +0 d (both reached: 11); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
+| G3 | 4/12 changed; +0 d (both reached: 2); only here 4, only there 0 | 0/12 changed; +0 d (both reached: 2); only here 0, only there 0 |
+| G4 | 4/12 changed; +0 d (both reached: 2); only here 4, only there 0 | 0/12 changed; +0 d (both reached: 2); only here 0, only there 0 |
+| G5 | 4/12 changed; - d (both reached: 0); only here 4, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
 
 | Count, summed over the seeds | the grid, 5 years | day 1,826 here | 10 years |
 |---|---|---|---|
-| seeds | 12 | 7 | 7 |
-| qualification programs started | 25 | 12 | 22 |
-| first articles (failed) | 78 (51) | 47 (34) | 93 (70) |
-| design-value sets failed (G3) | 16 | 7 | 16 |
-| qualification units failed (G4) | 0 | 0 | 1 |
-| bars sets built | 1,900 | 1,028 | 2,054 |
+| seeds | 12 | 12 | 12 |
+| qualification programs started | 25 | 25 | 45 |
+| first articles (failed) | 78 (51) | 78 (51) | 165 (118) |
+| design-value sets failed (G3) | 16 | 16 | 34 |
+| qualification units failed (G4) | 0 | 0 | 2 |
+| bars sets built | 1,900 | 1,914 | 3,695 |
 | stopped after the tensile (pKGFN's rule) | 0 | 0 | 0 |
-| run through to every check | 1,830 | 988 | 2,025 |
-| median seed: best true margin of a set run through | +0.079 | +0.081 | +0.086 |
-| median seed: best measured margin | +0.075 | +0.084 | +0.089 |
+| run through to every check | 1,830 | 1,840 | 3,638 |
+| median seed: best true margin of a set run through | +0.079 | +0.079 | +0.083 |
+| median seed: best measured margin | +0.075 | +0.074 | +0.082 |
 | median seed: spend | $2.2M | $2.2M | $5.2M |
 
 ### standard GP
 
-| Gate | the grid, 5 years (AVX-512 runner) | day 1,826 of the 10-year run (0 seeds) | 10 years |
+| Gate | the grid, 5 years (AVX-512 runner) | day 1,826 of the 10-year run (12 seeds) | 10 years |
 |---|---|---|---|
-| D1 (print window) | **309** (240-329; 12/12) | - | - |
-| D2 (coupon screen) | **811** (610-1,056; 12/12) | - | - |
-| D3 (first article (FT-1)) | **1,062** (801-1,172; 11/12) | - | - |
-| G1 (feedstock accepted) | **1,087** (827-1,194; 11/12) | - | - |
-| G2 (process locked) | **1,255** (997-1,367; 11/12) | - | - |
-| G3 (design values in hand) | **not reached** (not reached; 0/12) | - | - |
-| G4 (part qualified) | **not reached** (not reached; 0/12) | - | - |
-| G5 (approved for service) | **not reached** (not reached; 0/12) | - | - |
+| D1 (print window) | **309** (240-329; 12/12) | **309** (240-329; 12/12) | **309** (240-329; 12/12) |
+| D2 (coupon screen) | **811** (610-1,056; 12/12) | **811** (610-1,056; 12/12) | **811** (610-1,056; 12/12) |
+| D3 (first article (FT-1)) | **1,062** (801-1,172; 11/12) | **1,062** (801-1,172; 11/12) | **1,169** (1,050-1,762; 12/12) |
+| G1 (feedstock accepted) | **1,087** (827-1,194; 11/12) | **1,087** (827-1,194; 11/12) | **1,198** (1,076-1,783; 12/12) |
+| G2 (process locked) | **1,255** (997-1,367; 11/12) | **1,255** (997-1,367; 11/12) | **1,397** (1,215-1,925; 12/12) |
+| G3 (design values in hand) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (3,253-not reached; 4/12) |
+| G4 (part qualified) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 3/12) |
+| G5 (approved for service) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 2/12) |
 
 | Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) |
 |---|---|---|
-| D1 | - | - |
-| D2 | - | - |
-| D3 | - | - |
-| G1 | - | - |
-| G2 | - | - |
-| G3 | - | - |
-| G4 | - | - |
-| G5 | - | - |
+| D1 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D2 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D3 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
+| G1 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
+| G2 | 5/12 changed; +0 d (both reached: 11); only here 1, only there 0 | 0/12 changed; +0 d (both reached: 11); only here 0, only there 0 |
+| G3 | 4/12 changed; - d (both reached: 0); only here 4, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
+| G4 | 3/12 changed; - d (both reached: 0); only here 3, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
+| G5 | 2/12 changed; - d (both reached: 0); only here 2, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
 
 | Count, summed over the seeds | the grid, 5 years | day 1,826 here | 10 years |
 |---|---|---|---|
-| seeds | 12 | - | - |
-| qualification programs started | 24 | - | - |
-| first articles (failed) | 36 (12) | - | - |
-| design-value sets failed (G3) | 14 | - | - |
-| qualification units failed (G4) | 0 | - | - |
-| bars sets built | 2,534 | - | - |
-| stopped after the tensile (pKGFN's rule) | 0 | - | - |
-| run through to every check | 2,441 | - | - |
-| median seed: best true margin of a set run through | +0.062 | - | - |
-| median seed: best measured margin | +0.050 | - | - |
-| median seed: spend | $2.1M | - | - |
+| seeds | 12 | 12 | 12 |
+| qualification programs started | 24 | 24 | 46 |
+| first articles (failed) | 36 (12) | 36 (12) | 73 (26) |
+| design-value sets failed (G3) | 14 | 14 | 37 |
+| qualification units failed (G4) | 0 | 0 | 2 |
+| bars sets built | 2,534 | 2,534 | 5,846 |
+| stopped after the tensile (pKGFN's rule) | 0 | 0 | 0 |
+| run through to every check | 2,441 | 2,441 | 5,753 |
+| median seed: best true margin of a set run through | +0.062 | +0.062 | +0.065 |
+| median seed: best measured margin | +0.050 | +0.050 | +0.052 |
+| median seed: spend | $2.1M | $2.1M | $5.1M |
 
 ### conventional lab
 
-| Gate | the grid, 5 years (AVX-512 runner) | day 1,826 of the 10-year run (0 seeds) | 10 years |
+| Gate | the grid, 5 years (AVX-512 runner) | day 1,826 of the 10-year run (12 seeds) | 10 years |
 |---|---|---|---|
-| D1 (print window) | **272** (246-290; 12/12) | - | - |
-| D2 (coupon screen) | **995** (878-1,441; 10/12) | - | - |
-| D3 (first article (FT-1)) | **not reached** (1,537-not reached; 6/12) | - | - |
-| G1 (feedstock accepted) | **not reached** (1,657-not reached; 5/12) | - | - |
-| G2 (process locked) | **not reached** (not reached; 3/12) | - | - |
-| G3 (design values in hand) | **not reached** (not reached; 0/12) | - | - |
-| G4 (part qualified) | **not reached** (not reached; 0/12) | - | - |
-| G5 (approved for service) | **not reached** (not reached; 0/12) | - | - |
+| D1 (print window) | **272** (246-290; 12/12) | **272** (246-290; 12/12) | **272** (246-290; 12/12) |
+| D2 (coupon screen) | **995** (878-1,441; 10/12) | **995** (878-1,441; 10/12) | **995** (878-1,441; 12/12) |
+| D3 (first article (FT-1)) | **not reached** (1,537-not reached; 6/12) | **not reached** (1,537-not reached; 6/12) | **2,803** (1,738-3,214; 10/12) |
+| G1 (feedstock accepted) | **not reached** (1,657-not reached; 5/12) | **not reached** (1,657-not reached; 5/12) | **2,934** (1,860-3,345; 10/12) |
+| G2 (process locked) | **not reached** (not reached; 3/12) | **not reached** (not reached; 3/12) | **3,119** (2,002-3,526; 10/12) |
+| G3 (design values in hand) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 3/12) |
+| G4 (part qualified) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 2/12) |
+| G5 (approved for service) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
 
 | Gate | 10 years against day 1,826 (time alone) | day 1,826 against the grid (the machine) |
 |---|---|---|
-| D1 | - | - |
-| D2 | - | - |
-| D3 | - | - |
-| G1 | - | - |
-| G2 | - | - |
-| G3 | - | - |
-| G4 | - | - |
-| G5 | - | - |
+| D1 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 | 0/12 changed; +0 d (both reached: 12); only here 0, only there 0 |
+| D2 | 2/12 changed; +0 d (both reached: 10); only here 2, only there 0 | 0/12 changed; +0 d (both reached: 10); only here 0, only there 0 |
+| D3 | 6/12 changed; +0 d (both reached: 6); only here 4, only there 0 | 0/12 changed; +0 d (both reached: 6); only here 0, only there 0 |
+| G1 | 7/12 changed; +0 d (both reached: 5); only here 5, only there 0 | 0/12 changed; +0 d (both reached: 5); only here 0, only there 0 |
+| G2 | 8/12 changed; +0 d (both reached: 3); only here 7, only there 0 | 0/12 changed; +0 d (both reached: 3); only here 0, only there 0 |
+| G3 | 3/12 changed; - d (both reached: 0); only here 3, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
+| G4 | 2/12 changed; - d (both reached: 0); only here 2, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
+| G5 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 | 0/12 changed; - d (both reached: 0); only here 0, only there 0 |
 
 | Count, summed over the seeds | the grid, 5 years | day 1,826 here | 10 years |
 |---|---|---|---|
-| seeds | 12 | - | - |
-| qualification programs started | 6 | - | - |
-| first articles (failed) | 21 (14) | - | - |
-| design-value sets failed (G3) | 1 | - | - |
-| qualification units failed (G4) | 0 | - | - |
-| bars sets built | 177 | - | - |
-| stopped after the tensile (pKGFN's rule) | 0 | - | - |
-| run through to every check | 165 | - | - |
-| median seed: best true margin of a set run through | +0.018 | - | - |
-| median seed: best measured margin | +0.054 | - | - |
-| median seed: spend | $0.1M | - | - |
+| seeds | 12 | 12 | 12 |
+| qualification programs started | 6 | 6 | 24 |
+| first articles (failed) | 21 (14) | 21 (14) | 50 (26) |
+| design-value sets failed (G3) | 1 | 1 | 15 |
+| qualification units failed (G4) | 0 | 0 | 1 |
+| bars sets built | 177 | 177 | 373 |
+| stopped after the tensile (pKGFN's rule) | 0 | 0 | 0 |
+| run through to every check | 165 | 165 | 363 |
+| median seed: best true margin of a set run through | +0.018 | +0.018 | +0.063 |
+| median seed: best measured margin | +0.054 | +0.054 | +0.060 |
+| median seed: spend | $0.1M | $0.1M | $1.2M |

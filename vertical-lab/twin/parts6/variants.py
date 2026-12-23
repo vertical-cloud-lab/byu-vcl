@@ -4,6 +4,7 @@ synthesis (DAL PR 645, ``market/cross-field/synthesis/``: README, "What it would
     python -m twin.parts6.variants run [--workers 4]      # every job below; resumes (a run already in its file is kept)
     python -m twin.parts6.variants status
     python -m twin.parts6.variants report                 # variants.md
+    python -m twin.parts6.variants diag                   # runs/i1_reuse_diag.json: replays of 8 I1 campaigns
 
 Jobs (files in ``out/parts6-beyond/runs/``):
 
@@ -93,6 +94,53 @@ def run(workers=4):
         h.close()
 
 
+def _diag_one(args):
+    """Replay one I1 campaign and read its bars sets: the reuse count of each set's powder, its build's oxygen over
+    the lot's fresh oxygen, and whether it stopped after its tensile. pKGFN's tensile node reads the lot's fresh
+    oxygen (``NetModel.lot_oxy``), while the truth's tensile reads the build's, which rises with every reuse."""
+    from twin.parts6 import bench, engine as E, network as N, policies as P, sources as S
+    arm, seed = args
+    S.apply(None, N.wave_of("I1-interbody-cage"))
+    r = E.Run("I1-interbody-cage", arm, seed, 1826)
+    pol = P.ARMS[arm](r, seed)
+    rep = r.run(pol)
+    req = r.part.req
+    rows = []
+    for b in r.bars:
+        m = b["meas"]
+        L = r.lots[b["lot"]]
+        if L.get("oxy") is None or "o_build" not in m:
+            continue
+        el_m = (m["el"] - req["tensile_el"][0]) / req["tensile_el"][0]
+        rows.append(dict(full=bool(b.get("full")), reuse=int(m.get("reuse", 0)), d_ox=float(m["o_build"] - L["oxy"]),
+                         el=float(el_m), ys=float((m["ys"] - req["tensile_ys"][0]) / req["tensile_ys"][0])))
+    import numpy as np
+
+    def agg(sel):
+        if not sel:
+            return None
+        return dict(n=len(sel), reuse_mean=round(float(np.mean([x["reuse"] for x in sel])), 2),
+                    reuse_median=float(np.median([x["reuse"] for x in sel])),
+                    d_ox_mean=round(float(np.mean([x["d_ox"] for x in sel])), 4),
+                    el_margin_median=round(float(np.median([x["el"] for x in sel])), 3),
+                    fresh_share=round(float(np.mean([x["reuse"] == 0 for x in sel])), 3))
+    stopped = [x for x in rows if not x["full"]]
+    full = [x for x in rows if x["full"]]
+    return dict(arm=arm, seed=seed, g4=rep["gates_d"].get("G4"), d2=rep["gates_d"].get("D2"), stopped=agg(stopped),
+                full=agg(full), pick_est=rep.get("pick_est"), pick_true=rep.get("pick_true"),
+                tag=bench._commit())
+
+
+def diag(workers=4):
+    """runs/i1_reuse_diag.json: the reuse behind I1's stalled and qualifying seeds, control and variant."""
+    jobs = [("pkgfn", s) for s in (3, 6, 8, 5)] + [("pkgfn_tg", s) for s in (2, 6, 8, 5)]
+    with Pool(workers) as pool:
+        out = list(pool.imap(_diag_one, jobs))
+    (RUNS / "i1_reuse_diag.json").write_text(json.dumps(out, indent=1))
+    for d in out:
+        print(d["arm"], d["seed"], "G4", d["g4"], "stopped", d["stopped"], "full", d["full"], flush=True)
+
+
 def status():
     from twin.parts6 import bench
     for f, j in JOBS.items():
@@ -102,13 +150,15 @@ def status():
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("run", "status", "report"))
+    ap.add_argument("cmd", choices=("run", "status", "report", "diag"))
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args(argv)
     if a.cmd == "run":
         run(a.workers)
     elif a.cmd == "status":
         status()
+    elif a.cmd == "diag":
+        diag(a.workers)
     else:
         from twin.parts6 import variants_report
         variants_report.main()

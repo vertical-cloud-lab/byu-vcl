@@ -106,6 +106,29 @@ def failures(rows):
                 spend=_med([r.get("spend_total") for r in rows]))
 
 
+def why(r):
+    """Where a campaign stops short of G4, from its own record (I1)."""
+    if r is None:
+        return "-"
+    g, c = r["gates_d"], r["counts"]
+    if g.get("G4") is not None:
+        return "qualified"
+    bt, bm = r.get("best_true_tested"), r.get("best_measured")
+    if g.get("D2") is None:
+        if c["bars"] and c["stopped"] / c["bars"] >= 0.8:
+            return f"stop rule: {c['stopped']} of {c['bars']} sets stop after the tensile"
+        if bt is not None and bt > 0 and (bm is None or bm <= 0):
+            pe, pt = r.get("pick_est"), r.get("pick_true")
+            extra = f"; pickup estimate {pe:.4f} against the truth's {pt:.4f} wt% a reuse" if pe and pt else ""
+            return f"screen short: best true margin {bt:+.3f}, measured {bm:+.3f}{extra}"
+        return "no set with a positive true margin run through"
+    if c.get("dv_fail"):
+        return f"design values failed {c['dv_fail']} times"
+    if c.get("fa_fail"):
+        return f"first article failed {c['fa_fail']} times"
+    return "time: still in qualification at the horizon"
+
+
 def _f(x, fmt="{:,.0f}"):
     return "-" if x is None else fmt.format(x)
 
@@ -195,8 +218,8 @@ def i1_section():
           "### Failures, and pKGFN's stop rule", "", fail_table(cols), "",
           "### Seed by seed", "",
           "| Seed | grid: D2, G4 | control: D2, G4 | variant: D2, G4 | control: stopped / built (clear fail, under 1 %) "
-          "| variant: stopped / built (clear fail, under 1 %) | variant: best true margin run through | variant: "
-          "share of samples gated |", "|---|---|---|---|---|---|---|---|"]
+          "| variant: stopped / built (clear fail, under 1 %) | variant: share of samples gated | control: short of G4 "
+          "because | variant: short of G4 because |", "|---|---|---|---|---|---|---|---|---|"]
     for s in range(12):
         k = ("I1-interbody-cage", "x", s)
         g, c, v = G.get(k), C.get(k), V.get(k)
@@ -210,10 +233,14 @@ def i1_section():
             ps = r.get("policy_stats") or {}
             return (f"{r['counts']['stopped']} / {r['counts']['bars']} ({ps.get('stop_early', '-')}, "
                     f"{ps.get('stop_mc', '-')})")
-        bt = "-" if v is None or v.get("best_true_tested") is None else f"{v['best_true_tested']:+.3f}"
         ps = (v or {}).get("policy_stats") or {}
         sh = f"{ps['gated'] / ps['scored']:.0%}" if ps.get("scored") else "-"
-        L.append(f"| {s} | {two(g)} | {two(c)} | {two(v)} | {stop(c)} | {stop(v)} | {bt} | {sh} |")
+        L.append(f"| {s} | {two(g)} | {two(c)} | {two(v)} | {stop(c)} | {stop(v)} | {sh} | {why(c)} | {why(v)} |")
+    L += ["", "| Short of G4 because | grid | control | variant |", "|---|---|---|---|"]
+    kinds = ("qualified", "stop rule", "screen short", "no set with", "design values", "first article", "time")
+    for kd in kinds:
+        L.append(f"| {kd} | " + " | ".join(str(sum(1 for r in rows if why(r).startswith(kd)))
+                                          for rows in (grid, ctl, var)) + " |")
     return "\n".join(L)
 
 
