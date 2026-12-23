@@ -5,12 +5,12 @@
  "runs": {
   "r6g_conventional_external_pkgfn3_generous_s4": "row (an earlier wave)",
   "r6g_conventional_external_bofn3_generous_s14": "no row, no checkpoint",
-  "r6g_conventional_external_bofn3_generous_s8": "row",
+  "r6g_conventional_external_bofn3_generous_s8": "row (an earlier wave)",
   "r6g_vertical_parallel_expert_generous_s10": "row (an earlier wave)",
   "r6g_vertical_parallel_expert_generous_s4": "row (an earlier wave)"
  },
  "checkpoints": {},
  "errors": [],
- "n_rows": 1,
+ "n_rows": 0,
  "n_waiting": 1
 }

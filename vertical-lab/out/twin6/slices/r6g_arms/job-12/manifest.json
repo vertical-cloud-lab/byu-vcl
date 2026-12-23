@@ -4,13 +4,18 @@
  "slice": "r6g_arms-12",
  "runs": {
   "r6g_conventional_external_pkgfn3_generous_s5": "row (an earlier wave)",
-  "r6g_conventional_external_bofn3_generous_s15": "row",
-  "r6g_conventional_external_bofn3_generous_s9": "no row, no checkpoint",
+  "r6g_conventional_external_bofn3_generous_s15": "row (an earlier wave)",
+  "r6g_conventional_external_bofn3_generous_s9": "checkpoint",
   "r6g_vertical_parallel_expert_generous_s11": "row (an earlier wave)",
   "r6g_vertical_parallel_expert_generous_s5": "row (an earlier wave)"
  },
- "checkpoints": {},
+ "checkpoints": {
+  "r6g_conventional_external_bofn3_generous_s9": {
+   "day": 1754.0,
+   "bytes": 464846324
+  }
+ },
  "errors": [],
- "n_rows": 1,
+ "n_rows": 0,
  "n_waiting": 1
 }
