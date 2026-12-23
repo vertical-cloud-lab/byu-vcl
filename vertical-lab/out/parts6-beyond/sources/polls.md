@@ -91,3 +91,13 @@ test_matrix: branch head 26918c8, file last changed f0c83eb 2026-12-23T04:08:38Z
 
 The polls due at 04:42 and 05:02 were missed while the grid finished and the conventional arm was rerun. Neither
 branch has moved since 04:22 (heads `9eb8c20` and `26918c8`), so nothing was lost.
+
+```
+05:41:51 UTC
+part_volumes: branch head 9eb8c20, file last changed 865e79a 2026-12-23T04:10:32Z ; ran on 9eb8c20
+   changed cells (of the columns the twin reads): 0      (the values now come from this copy)
+test_matrix: branch head 26918c8, file last changed f0c83eb 2026-12-23T04:08:38Z ; ran on 2b3bc42 -> CHANGED
+   changed cells (of the columns the twin reads): 4      (the same four as at 04:22: spend only)
+```
+
+The last poll before the final report. Neither branch has moved since 04:10.

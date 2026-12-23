@@ -26,6 +26,10 @@ the run history below has the rest.
 
 Every number here is simulated. 288 campaigns: 12 seeds per arm and part, a 1,826-day horizon (five years), no stopping rule. Days count from the day the money arrives; the vertical lab's facility is ready between day 60 and day 100 (drawn per seed). A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate; "not reached" means later than the horizon. Gates: D1 print window; D2 coupon screen; D3 first article (FT-1); G1 feedstock accepted; G2 process locked; G3 design values in hand; G4 part qualified; G5 approved for flight or service.
 
+Values: DAL market/cross-field/part_volumes.csv (thread 1, draft PR 643) at DAL commit 9eb8c20 (branch `claude/issue-636-20261223-0210`, issue 636).  
+Gates: DAL qualification/cross-field/test_matrix.csv (thread 3, draft PR 642) at DAL commit 2b3bc42 (branch `claude/issue-638-20261223-0210`, issue 638).  
+Code: the campaigns ran at `d914284` for pKGFN, BOFN, standard GP; `35ae03d` for conventional lab. `runs/runs.jsonl` records each run's commit.
+
 ![Days to G4 and G5, twelve parts and four arms](fig/beside_aerospace.png)
 
 [`fig/gates.png`](fig/gates.png) has every gate for this wave's six, and [`fig/curves.png`](fig/curves.png) the best measured coupon margin over time. [`tables.md`](tables.md) holds a detail table per part (every gate, spend, failures, months sooner) and is the table view of both figures.
@@ -221,8 +225,9 @@ What is new in the engine and the arms for this wave, and only for its parts:
   fatigue, a burst rig. CT, as in PR 580, is outside.
 - **Arms:** node GPs per part on their parents' outputs (`beyond.GP_OUTS`: hardness, density, defects and oxygen for
   properties; composition for oxidation and rupture; powder median and FT-1's settings plus the geometry input for
-  holes, struts and walls; the printed strut or wall for lattice fatigue and burst). pKGFN's stop rule runs Monte
-  Carlo through the part's own nodes. The conventional lab gets handbook starts (IN718 solution 980 C and double age;
+  holes, struts and walls; the printed strut or wall for lattice fatigue and burst). pKGFN's rule for abandoning a
+  set after its tensile runs Monte Carlo through the part's own nodes (a set goes on if it has at least a 1 % chance
+  of passing). The conventional lab gets handbook starts (IN718 solution 980 C and double age;
   the superalloy HIP, solution 1,200 C and age; 316H solution anneal 1,050 C; ELI oxygen 0.10 wt%), the drawing's
   geometry (250 µm holes, 0.30 mm lattice struts, 0.5 mm filter struts, the 0.55 mm wall) and one rule per new check.
   When the superalloy keeps cracking, it lowers Hf, then Al + Ti.
@@ -237,8 +242,70 @@ scanner (thread 3 puts the scan at BYU, on a scanner DAL does not have yet) and 
 exposure would hold tray F's furnace for most of a month. So the vertical lab's advantage on these parts has to come
 from the print-side loop (powder, FT-1, heat treatment, tensile), not the part's own measurements.
 
-<!-- CHANGED-START -->
 ## What the real files changed
+
+Both files landed before any campaign ran, so every result above is on them. To say what they changed, the six
+parts ran again on the labeled placeholders (seeds 0-5, all four arms, the same code), paired campaign by campaign
+([`compare_placeholder.md`](compare_placeholder.md) has every table):
+
+- **Thread 1's values replaced the placeholders' month of sales** (PR 630's volume x price / 12) with its benefit
+  of a month earlier. Most of the change is that definition. The campaigns don't read values, so only the value
+  columns move.
+- **Thread 3's matrix moved every gate from the first article on, and made qualification longer.** D1 and D2 are
+  the same in all 144 pairs. Where both reach the gate, the median pair reaches G2 87 days later on the real matrix,
+  G3 97, G4 152 and G5 211 days later. 62 pairs reach G5 within five years instead of 100. N1 moves most: G4 on day
+  1,335-1,592 at the median seed instead of 571-848, from thread 3's irradiated tensile at G3 (365-900 days), which
+  the placeholder did not have; its G5 leaves the horizon. E1's G4 moves 256-402 days later and its G5 leaves the
+  horizon. N2's G4 moves 96-107 days in the vertical lab (161 for the conventional lab) and its G5 303-368. I1's G4
+  moves 118-515 days, and I3's from 10 days sooner (the conventional lab) to 240 later. E2 doesn't qualify on either
+  matrix. The placeholder was too short for every part, so the numbers above are the ones to use.
+
+<!-- CHANGED-START -->
+### Campaigns: 144 pairs (seeds 0-5, four arms, six parts)
+
+A pair is the same part, arm and seed on both matrices. The discovery gates can differ only after the first first-article verdict: the matrix sets the first article's rows, the qualification lots share the atomizer with discovery, and every verdict draws from the measurement stream that later coupons use.
+
+| Gate | pairs where it changed | median change where both reached (days; real - placeholder) | reached: placeholder / real |
+|---|---|---|---|
+| D1 | 0/144 | +0 | 144 / 144 |
+| D2 | 0/144 | +0 | 133 / 133 |
+| D3 | 129/144 | -5 | 128 / 129 |
+| G1 | 128/144 | +1 | 127 / 128 |
+| G2 | 128/144 | +87 | 127 / 126 |
+| G3 | 108/144 | +97 | 105 / 98 |
+| G4 | 105/144 | +152 | 103 / 95 |
+| G5 | 101/144 | +211 | 100 / 62 |
+
+#### By part and arm: median seed over the paired seeds, placeholder → real
+
+| Part | Arm | D1 | D2 | D3 | G1 | G2 | G3 | G4 | G5 |
+|---|---|---|---|---|---|---|---|---|---|
+| E1-h2-burner | pkgfn | 134 | 541 | 621 → 678 | 636 → 699 | 666 → 813 | 716 → 913 | 845 → 1,101 | 913 → nr |
+| E1-h2-burner | bofn | 221 | 607 | 816 → 832 | 832 → 856 | 868 → 989 | 927 → 1,257 | 1,063 → 1,465 | 1,134 → nr |
+| E1-h2-burner | gp | 192 | 1,081 | 1,316 → 1,153 | 1,333 → 1,176 | 1,372 → 1,317 | 1,533 → nr | nr | nr |
+| E1-h2-burner | conventional | 211 | 1,171 | 1,470 → 1,228 | 1,545 → 1,312 | 1,545 → 1,465 | nr | nr | nr |
+| I1-interbody-cage | pkgfn | 117 | 428 | 703 → 498 | 725 → 525 | 784 → 708 | 846 → 1,058 | 938 → 1,241 | 1,159 → 1,433 |
+| I1-interbody-cage | bofn | 150 | 348 | 543 → 447 | 569 → 475 | 625 → 650 | 684 → 735 | 772 → 890 | 983 → 1,059 |
+| I1-interbody-cage | gp | 113 | 1,002 | 1,070 → 1,138 | 1,085 → 1,165 | 1,121 → 1,331 | 1,159 → 1,525 | 1,222 → 1,737 | 1,404 → nr |
+| I1-interbody-cage | conventional | 175 | nr | nr | nr | nr | nr | nr | nr |
+| E2-cooled-vane | pkgfn | 258 | 416 | 677 → 615 | 703 → 648 | 725 → 846 | nr | nr | nr |
+| E2-cooled-vane | bofn | 337 | 571 | 785 → 887 | 810 → 917 | 836 → 1,122 | nr | nr | nr |
+| E2-cooled-vane | gp | 230 | 643 | 1,043 → 1,047 | 1,069 → 1,071 | 1,090 → 1,220 | nr | nr | nr |
+| E2-cooled-vane | conventional | 268 | 1,032 | nr | nr | nr | nr | nr | nr |
+| N2-irradiation-capsule | pkgfn | 126 | 168 | 283 → 281 | 298 → 302 | 324 → 385 | 339 → 385 | 355 → 457 | 478 → 781 |
+| N2-irradiation-capsule | bofn | 159 | 236 | 282 → 278 | 298 → 301 | 333 → 399 | 353 → 399 | 372 → 468 | 496 → 804 |
+| N2-irradiation-capsule | gp | 117 | 266 | 307 → 304 | 322 → 326 | 350 → 405 | 366 → 405 | 380 → 487 | 521 → 838 |
+| N2-irradiation-capsule | conventional | 193 | 220 | 271 → 269 | 377 → 381 | 377 → 480 | 392 → 480 | 397 → 558 | 530 → 898 |
+| I3-patient-specific | pkgfn | 92 | 143 | 346 → 443 | 364 → 469 | 445 → 653 | 463 → 696 | 552 → 792 | 742 → 995 |
+| I3-patient-specific | bofn | 128 | 221 | 404 → 314 | 426 → 334 | 499 → 512 | 520 → 556 | 629 → 666 | 824 → 890 |
+| I3-patient-specific | gp | 83 | 245 | 483 → 454 | 498 → 476 | 554 → 652 | 570 → 690 | 652 → 772 | 841 → 949 |
+| I3-patient-specific | conventional | 175 | 218 | 711 → 509 | 859 → 624 | 859 → 790 | 876 → 829 | 925 → 915 | 1,107 → 1,110 |
+| N1-debris-filter | pkgfn | 134 | 278 | 389 → 376 | 408 → 403 | 484 → 612 | 585 → 1,335 | 585 → 1,335 | 826 → nr |
+| N1-debris-filter | bofn | 212 | 304 | 380 → 352 | 403 → 378 | 476 → 587 | 571 → 1,349 | 571 → 1,511 | 832 → nr |
+| N1-debris-filter | gp | 203 | 455 | 681 → 518 | 700 → 544 | 766 → 690 | 848 → 1,455 | 848 → 1,455 | 1,050 → nr |
+| N1-debris-filter | conventional | 211 | 457 | 599 → 514 | 677 → 589 | 688 → 754 | 761 → 1,592 | 761 → 1,592 | 948 → nr |
+
+"nr": the median seed is past the horizon. With 6 seeds a cell, these medians are rough; the grid's 12 seeds are in [`tables.md`](tables.md).
 
 The values and the gates' own calendars, placeholder against real, are in [`compare_placeholder.md`](compare_placeholder.md).
 <!-- CHANGED-END -->
@@ -282,11 +349,15 @@ The values and the gates' own calendars, placeholder against real, are in [`comp
 |---|---|
 | [`tables.md`](tables.md) | All benchmark tables: days to every gate by part and arm (median seed, 25th-75th percentile, seeds reaching), the across-arm table, the value of the speed-up, a detail table per part, the twelve parts beside each other, and the parts' own readings |
 | [`summary.json`](summary.json) | The same numbers, machine-readable, with every seed's days per gate |
+| [`fig/beside_aerospace.png`](fig/beside_aerospace.png) | Days to G4 and G5 for the twelve parts of both waves and the four arms |
 | [`fig/gates.png`](fig/gates.png), [`fig/curves.png`](fig/curves.png) | Calendar days to each gate, and the best measured coupon margin over time, per part and arm |
+| [`compare_placeholder.md`](compare_placeholder.md) | What thread 1's and thread 3's files changed against the labeled placeholders: values, each gate's calendar, and the same campaigns paired seed by seed |
 | [`fig/dag_<part>.png`](fig/), [`fig/dag_all.png`](fig/dag_all.png) | Each part's function network |
 | [`fig/dag_floor_<part>.png`](fig/) | Each network beside PR 318's floor plan |
 | [`stations.md`](stations.md) | Node → PR 318 station → DAL equipment → twin roles → gaps; who runs each of thread 3's rows |
-| [`runs/runs.jsonl`](runs/runs.jsonl) | One line per campaign: gate days and dollars, every qualification process, counts, spend, the parts' own readings, the sources used, CPU seconds |
+| [`runs/runs.jsonl`](runs/runs.jsonl) | One line per campaign: gate days and dollars, every qualification process, counts, spend, the parts' own readings, the sources used, the commit, CPU seconds |
+| [`runs/conventional_d914284.jsonl`](runs/conventional_d914284.jsonl) | The conventional lab's 72 campaigns before its N1 rule was fixed (replaced in `runs.jsonl` by the rerun at `35ae03d`) |
+| [`runs/placeholder.jsonl`](runs/placeholder.jsonl) | The same code on the labeled placeholder matrix, seeds 0-5, for the comparison |
 | [`runs/env.json`](runs/env.json) | The runner's numerical set-up |
 | [`sources/`](sources/) | Copies of thread 1's `market/cross-field/part_volumes.csv` and thread 3's `qualification/cross-field/test_matrix.csv` with the commits and SHA-256 sums they were read at; [`placeholder/`](sources/placeholder/) holds the labeled placeholder matrix; [`polls.md`](sources/polls.md) the polls |
 
@@ -299,7 +370,14 @@ python -m twin.parts6.dagfig beyond               # fig/dag_<part>.png, fig/dag_
 python -m twin.parts6.stations beyond             # stations.md, fig/dag_floor_<part>.png
 python -m twin.parts6.bench run --wave beyond --seeds 12 --workers 4     # runs/runs.jsonl (resumes)
 python -m twin.parts6.report out/parts6-beyond/runs/runs.jsonl out/parts6-beyond   # summary.json, tables.md, figures
+python -m twin.parts6.bench run --wave beyond --seeds 6 --workers 4 --file placeholder.jsonl \
+    --src out/parts6-beyond/sources/placeholder                                     # runs/placeholder.jsonl
+python -m twin.parts6.compare_beyond              # compare_placeholder.md
+python -m twin.parts6.compare_beyond readme       # copies the tables into this README
 ```
+
+To redo the conventional lab's rerun: move its lines out of `runs/runs.jsonl` and run the bench line above with
+`--arms conventional` (72 campaigns, a few seconds).
 
 ## Commits read
 
@@ -307,7 +385,7 @@ python -m twin.parts6.report out/parts6-beyond/runs/runs.jsonl out/parts6-beyond
 |---|---|---|
 | The engine and #568's six | byu-vcl PR 580, `claude/issue-579-20261217-2131` | `27ca4d1` |
 | The six parts and their field threads | DAL PR 630, `reference-parts/cross-field/ANCHORS_NEXT.md`; `energy/ANCHORS.md`, `medical-implants/ANCHORS.md`, `nuclear-fission/ANCHORS.md` | `91b692d`; `74b8cb1`, `d9554d5`, `d9014e4` |
-| Thread 1: volumes, prices, value of a month | DAL PR 643, `claude/issue-636-20261223-0210`, `market/cross-field/part_volumes.csv` | `ae11b5c` |
+| Thread 1: volumes, prices, value of a month | DAL PR 643, `claude/issue-636-20261223-0210`, `market/cross-field/part_volumes.csv` | `ae11b5c` (the campaigns' records); `9eb8c20` (the values in the tables) |
 | Thread 3: qualification test matrix | DAL PR 642, `claude/issue-638-20261223-0210`, `qualification/cross-field/test_matrix.csv` | `2b3bc42` |
 | The vertical lab's floor and stations | byu-vcl PR 318, `claude/issue-303-20261103-1736` | `fe6dc11d` |
 
@@ -351,3 +429,17 @@ python -m twin.parts6.report out/parts6-beyond/runs/runs.jsonl out/parts6-beyond
   - **Kept as results:** I1's conventional lab trades oxygen after reuse against lattice fatigue with one rule at a
     time (both through the atomizer's superheat) and passes the screen in 4 seeds of 12; E1's trades the holes
     against oxidation; E2's raises the solution temperature, then the gamma prime, and gets there slowly.
+- **04:45:** the grid finished (288 campaigns, 86 minutes on four workers) and was committed unchanged (`0031538`).
+- **04:47:** the N1 rule fixed and the heat nodes retitled with the truth's HIP thresholds (`35ae03d`; the 35 tests
+  of `test_parts6.py` and `test_parts6_beyond.py` pass, two of them new: the rule, and two of #568's campaigns against
+  PR 580). The conventional lab's 72 campaigns were moved to `runs/conventional_d914284.jsonl` and rerun at `35ae03d`
+  in 4 seconds. Only N1's changed: gate days in seeds 0, 1, 3, 6, 8 and 9, spend and counts alone in seeds 2, 4 and
+  7. Every other part's campaigns match field for field.
+- **04:47-05:36:** the placeholder comparison: seeds 0-5 of all six parts and four arms again (144 campaigns, code at
+  `35ae03d`), on the labeled placeholder matrix instead of thread 3's.
+- **05:10:** pKGFN's I1 campaigns traced in memory (no code change): seed 3's abandoned sets by reason, and seed 11's
+  binding check (see the findings).
+- **05:22:** thread 1's latest copy (`9eb8c20`) taken for the values. Both sibling branches had been still since
+  04:10.
+- **05:37:** P6's pKGFN campaign (seed 0) rerun on the final code: PR 580's gate days, counts and spend exactly,
+  like the other three of the four checked.

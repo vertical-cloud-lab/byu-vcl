@@ -186,7 +186,8 @@ def readme(argv=None):
     (``compare_placeholder.md``) between the README's markers, so its numbers are the report's own."""
     t = (OUT / "tables.md").read_text()
     head = t.split("\n\n")[1]
-    res = ["## Results", "", head, "",
+    srcs = t.split("\n\n")[2].replace("\n", "  \n")         # values, gates and code, one line each
+    res = ["## Results", "", head, "", srcs, "",
            "![Days to G4 and G5, twelve parts and four arms](fig/beside_aerospace.png)", "",
            "[`fig/gates.png`](fig/gates.png) has every gate for this wave's six, and "
            "[`fig/curves.png`](fig/curves.png) the best measured coupon margin over time. [`tables.md`](tables.md) "
@@ -202,7 +203,7 @@ def readme(argv=None):
     s = _put(s, "TABLES", "\n".join(tab))
     c = (OUT / "compare_placeholder.md").read_text()
     ch = [x for x in c.splitlines() if x.startswith("## Campaigns")]
-    body = ["## What the real files changed", ""]
+    body = []
     if ch:
         body += [_sections(c, [ch[0]]), ""]
     body += ["The values and the gates' own calendars, placeholder against real, are in "
