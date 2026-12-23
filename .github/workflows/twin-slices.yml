@@ -182,7 +182,7 @@ jobs:
         run: |
           python ci/twin_slices.py ids "$PLAN" "$JOB" > "$RUNNER_TEMP/ids.txt"
           set +e
-          python -m twin.bench6 ids "$RUNNER_TEMP/ids.txt" --slice "$NAME-$JOB" --workers 4 --hours 5.2 2>&1 \
+          python -m twin.bench6 ids "$RUNNER_TEMP/ids.txt" --slice "$NAME-$JOB" --workers 4 --hours 4.4 2>&1 \
             | tee "out/twin6/slices/$NAME/job-$JOB/ids.log"
           echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
       - name: What became of each run
