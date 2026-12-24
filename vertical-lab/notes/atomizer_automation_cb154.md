@@ -172,6 +172,19 @@ the cone for the station. If the station can't go there, the lid goes on at a be
 Daily looks by camera. Weekly and longer jobs stay with a person or AMAZEMET: the pump's oil and filters, the KF
 clamps, the safety filter and flapper seals, the HEPA into sand, the hinges.
 
+## What to ask AMAZEMET first
+
+The vertical lab's note has the full list ([`atomizer_automation.md`](atomizer_automation.md), "Questions for
+AMAZEMET"). These five decide steps here:
+
+1. Is there an API or any remote interface to the HMI's keys? Without one, the touchscreen needs a stylus and a base
+   that reaches it.
+2. When the Vent Valve opens after a run, does only the run's argon go out, or does room air come in? The open pot's
+   argon layer depends on it.
+3. Is the lab's twist-collar pot acceptable in place of their cup?
+4. May a pressure switch go on a chamber port, and sensor brackets on the machine's frame, for the interlocks?
+5. How is the latch adjusted, and what torque is "snug" for the crucible's nut on new and used graphite?
+
 ## The order to automate them in
 
 Simplest useful step first. Each step is useful before the next exists.

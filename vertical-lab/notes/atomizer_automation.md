@@ -284,9 +284,10 @@ moment it slides out of the adapter until its lid is locked on. Each step of the
 6. The vent. When the Vent Valve opens after a run, is the chamber above atmosphere, so that only the run's argon
    goes out, or below it, so that room air comes in? Can the vent end on argon? The open pot's argon layer depends on
    it ("The open pot", above).
-7. For the cup's interlocks and the arm (PR 647's measurements 13, 21 and 26): a free 1/4 NPT or KF port on the
-   chamber or its vent line for a "vented" pressure switch; which way the cone swings out, and its path; and whether
-   the cone comes back to the same place, within ±2 mm and ±1°, each time it is swung out and latched.
+7. For the cup's interlocks and the arm (PR 647's measurements 13, 21 and 26-28): a free 1/4 NPT or KF port on the
+   chamber or its vent line for a "vented" pressure switch; whether brackets may be fixed to the machine's frame for
+   the "locked" sensor and the "cool" thermocouples; which way the cone swings out, and its path; and whether the
+   cone comes back to the same place, within ±2 mm and ±1°, each time it is swung out and latched.
 
 ## The model, corrected on the way
 
