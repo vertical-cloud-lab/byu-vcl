@@ -1,8 +1,8 @@
-# Round 6 plan `r6g_arms`: status after workflow run 51414486147
+# Round 6 plan `r6g_arms`: status after workflow run 51476124881
 
-63 of 64 runs have rows (1 new in this wave); 1 are waiting on a checkpoint and 0 have neither. Everything is simulated.
+63 of 64 runs have rows (0 new in this wave); 1 are waiting on a checkpoint and 0 have neither. Everything is simulated.
 
-**To carry on:** dispatch the workflow again with the same branch and plan and `resume_run_id` = `51414486147`: each job restores its checkpoints from this run's `ckpt-...` artifacts and carries those runs on first.
+**To carry on:** dispatch the workflow again with the same branch and plan and `resume_run_id` = `51476124881`: each job restores its checkpoints from this run's `ckpt-...` artifacts and carries those runs on first.
 
 ## Waiting on a checkpoint
 
@@ -12,5 +12,4 @@
 
 ## Files
 
-* rows-r6g_arms-11: g_arms.slice-r6g_arms-11.jsonl: 1 new rows (5 in the file)
 * rows-r6g_arms-3: g_arms.slice-r6g_arms-3.jsonl: 0 new rows (5 in the file)
