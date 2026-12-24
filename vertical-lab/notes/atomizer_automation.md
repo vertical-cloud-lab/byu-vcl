@@ -9,6 +9,16 @@ cameras with their displays.
 This note is the map. It takes every line of the lab's own run checklist and says who does it in the automated cell,
 with what, and what is sensed, and which clip shows it. The clips' own notes (`atom_*.md`) have the details.
 
+**The collection cup changed on 2026-12-24.** Sterling on PR #318: "Update the atomizer automation plan and the
+container animation to use the new twist-lock collection cup." The stock cup (a KF-50 flange, a DN65 butterfly valve
+and a borosilicate tube, which failed on Nov 13) is replaced by the lab's twist-collar cup
+([digital-alloy-lab PR 647](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/647),
+`atomizer-collection-cup/robot/`): a steel pot that one arm unlocks by turning a collar 45°, with no valve and nothing
+in its bore. Every row below that named the old container or its valve now says what the new cup needs, and
+["The open pot"](#the-open-pot-no-valve-until-the-lid-is-on) says what having no valve means. The cup is still a
+design: nothing in PR 647 has been built or run on an arm. **For CB 154**, where the atomizer gets one fixed UR10e and
+no mobile base, the same steps are gone through in [`atomizer_automation_cb154.md`](atomizer_automation_cb154.md).
+
 **Sources.** Unless a line says otherwise, the procedure is the lab's, not ours:
 
 - DAL's current SOP checklist, Gage's notes checked against the training videos and the runs from Oct 2 to Nov 5
@@ -30,10 +40,12 @@ with what, and what is sensed, and which clip shows it. The clips' own notes (`a
 
 - **Two MiR250 + UR10e units**, the same as chapter 2's: each a UR10e with a Robotiq 2F-85 and a RealSense D405 on the
   wrist, on a MiR250 with a 131 kg steel ballast plate under its cabinet (round 9; `alloy_atomize.stability()` checks
-  tipping and sliding). Arm 1 works from the front (the furnace, the lid, the container); arm 2 from the left, beside
-  the chamber's door (the stack, the plate, the nut under the crucible, the inside of the chamber). Many steps need
-  both at once, as they need two hands now: one holds, the other turns (the crucible and its nut, the plate's two
-  wrench flats), or one supports while the other clamps (the container).
+  tipping and sliding). Arm 1 works from the front (the furnace, the lid, the collection cup); arm 2 from the left,
+  beside the chamber's door (the stack, the plate, the nut under the crucible, the inside of the chamber). Many steps
+  need both at once, as they need two hands now: one holds, the other turns (the crucible and its nut, the plate's two
+  wrench flats). The collection cup no longer does. The old container needed one arm to hold its weight while the
+  other worked its clamp; the twist-collar pot is unlocked, carried, lidded and refitted by one arm, with a lid fork
+  and a rest stand on that arm's MiR250 (DAL PR 647).
 - **Tools the 2F-85 holds by a handle**, as chapter 2's loading tong does, each with its own holder: the vacuum wand,
   brushes, a scraper, tweezer fingers, insulation paddles, a crucible gripper, a nut key, a torque-limited stack wrench,
   a gauge plate, a BN spray-can tool. Where a tool has to deliver or react a torque the gripper can't (50 N·m on the
@@ -88,7 +100,7 @@ a person, with the reason.
 | Rebuild: nozzle in holder white side up; crucible snug, never forced; seal, bottom insulation, crucible into the coil, **graphite nut on from below**; the TC hole lined up with the thermocouple | **arms 1 and 2** | [`atom_crucible.md`](atom_crucible.md), clip `atom_crucible_in` |
 | Side insulation's hole on the TC port; TC bent close; top insulation pushed in | arm 1 | Same clip |
 | Sealing rod: tip clean; stood on the nozzle; lever down; safety pin; SEALING ROD | arm 1 | Same clip, and chapter 2 |
-| Splash disc in the container's flange; container clamped with its valve open; catch bowl in | **arms 1 and 2** | [`atom_latch_container.md`](atom_latch_container.md), clip `atom_container` |
+| Clean collection cup on: the pot (its catch puck and liner inside) pushed up into the adapter's socket and its collar turned 45° to lock; catch bowl in. The old cup's splash disc, flange clamp and valve are gone: nothing sits in the bore now | **arm 1** | The pot taken from the rest stand on arm 1's MiR250, held under its collar by DAL PR 647's fingertips. Locked is sensed three ways: the force sensor feels the collar drop into its notch, the turn reaches 45°, and an inductive sensor sees a screw in the collar. The pump-down's rate of rise checks the seal. [`atom_latch_container.md`](atom_latch_container.md), clip `atom_container` |
 | Charge cleaned and weighed (250-300 g Al) | arm 1 | Chapter 1 makes the charge cups; chapter 2 loads them with the tong |
 | Furnace seal wiped with IPA; **lid closed; latch adjusted until nothing hisses** | **arms 1 and 2** | Clip `atom_latch`, and chapter 2 with the same moves (`atom_latch.Work`): arm 2 the lid by its knob, arm 1 the loop and the lever; since round 14 no arm presses on the lid |
 
@@ -118,7 +130,7 @@ the transducer's cable and cooling air, and whether the plate may move while it 
 | Step | In the cell | How |
 | --- | --- | --- |
 | Wait to ~400 °C | machine | Graphite is safe in air below it |
-| Melting Pressure off; Pressure Control off; **Vent Valve**; open | machine, then arms | The chamber door locks off atmosphere (T5 44:19) and the latch's bolt locks the lid; the arms open both only after the HMI reads atmosphere |
+| Melting Pressure off; Pressure Control off; **Vent Valve**; open | machine, then arms | The chamber door locks off atmosphere (T5 44:19) and the latch's bolt locks the lid; the arms open both only after the HMI reads atmosphere. The cup's collar is turned only once the "vented" pressure switch (DAL PR 647) tells the UR so |
 | Argon cylinder closed | valve | A solenoid on the regulator's outlet (ours); "a cylinder left open leaks empty" |
 | ~100 °C: heat exchanger off, chilled water, compressed air, power | valves, person | |
 | Lid closed against dust | arms 1 and 2 | Clip `atom_latch` |
@@ -128,14 +140,16 @@ the transducer's cable and cooling air, and whether the plate may move while it 
 | Step | In the cell | How |
 | --- | --- | --- |
 | Paper under the opening | arm | A tray on the MiR under the door (ours) |
-| Powder brushed from the plate, cone, view port and bowl into the cup; dust settles | **arm 2** | Clip `atom_container`. Round 14: the brush has a square grip between two collars and a V-rest with a fin slot, and **one disposable head per run** from a magazine on its rest, stripped into a grounded can after (`atom_brush.py`; ultrasonic IPA cleaning rejected, [`atom_latch_container.md`](atom_latch_container.md)) |
-| **Cup's valve closed; cup removed**; powder into a jar; cup cleaned | **arms 1 and 2** | Clip `atom_container`; the jar and its 6-character ID go on through chapter 3 |
+| Powder brushed from the plate, cone, view port and bowl into the cup; dust settles | **arm 1** | Clip `atom_container`, which since 2026-12-24 has one unit do the whole cup sequence, from the brush to the refit. Round 14: the brush has a square grip between two collars and a V-rest with a fin slot, and **one disposable head per run** from a magazine on its rest, stripped into a grounded can after (`atom_brush.py`; ultrasonic IPA cleaning rejected, [`atom_latch_container.md`](atom_latch_container.md)). The pot stays locked on through the brushing and the settle |
+| **Cup unlocked and taken off**: only when the pot's bottom reads below 60 °C and the chamber reads vented; the collar turned back 45°, which lowers the pot 6 mm, then the pot lowered to 18.5 mm below seated and slid 260 mm out toward the front | **arm 1** | DAL PR 647's cycle, clip `atom_container`. The tool comes in open and 4.5 mm low, touches off upward in force mode until its ribs are in the collar's notches, closes, and twists with a 9 N·m limit (the collar takes 3.7 N·m greased, 8.9 N·m dry). Two inputs to the UR: "cool", from two washer thermocouples behind the pot (one through a 4-20 mA transmitter into an analog input), and "vented", from a pressure switch on a chamber port. Without the switch the 9 N·m limit still can't turn the collar above +0.3 bar |
+| **Lid on**: the open pot carried upright, about 3.0 m and 15-20 s, to the lid fork on arm 1's MiR250; pushed up into the lid and the collar turned 45° to lock it; let go, the lidded pot hanging in the fork | **arm 1** | DAL PR 647; clip `atom_container`. The lid is the adapter's twin (the same socket, O-ring and pins), hung in the fork by its flange and keyed by a dowel. Then argon into the pot through the lid's check valve. How the cell does that purge isn't designed: a person with an argon line until it is. See "The open pot" below |
+| Powder into a jar; pot cleaned (liner and puck out, the spigot's sealing band wiped at the rest stand) | arm | The lidded pot rides the MiR250 to the sieve, where chapter 3 empties it (chapter 3 still shows the old container); the jar and its 6-character ID go on through chapter 3. Not animated for the new pot |
 | Splashes, bowl metal and leftovers weighed separately | arm | On chapter 1's balance |
 | Door, sonotrode and plate cleaned; **plate off if cracked**; never ground; one alloy per plate; condition logged | arm 2 | Clip `atom_plate` |
 | Chamber, view port, crucible stand, splash plate and cone cleaned: **vacuumed with the ATEX vacuum**, then wiped; never compressed air | **arm 2** | [`atom_vacuum.md`](atom_vacuum.md), clip `atom_vacuum` |
 | Once cool: slag out, nozzle checked, **furnace rebuilt** | **arms 1 and 2** | Clips `atom_crucible_out`, `atom_bn`, `atom_crucible_in` |
 | Every seal and its face wiped with IPA before closing | arms | A wipe tool (pre-saturated 70 % IPA wipes: the vacuum SOP's choice, no spray bottle near powder) |
-| Cup back on, valve open | arms 1 and 2 | Clip `atom_container` |
+| Clean pot back on, from the rest stand: the same path backward, pushed up and its collar turned 45° to lock | arm 1 | Clip `atom_container`. Checked by the collar's drop into its notch, the full 45°, the "locked" sensor, the pot's weight coming off the fingertips as the tool drops 4.5 mm to let go, and the rate of rise after the next pump-down |
 | Screens and handles wiped | arm | |
 | Floor swept outside the yellow lines; sweepings and full liners to their buckets; pickup request | person | The vacuum's liner is sealed by a gooseneck twist and carried to the grounded pail: a person's job here ([`atom_vacuum.md`](atom_vacuum.md)) |
 | Jar and leftovers to the closet; videos to YouTube | arm / software | |
@@ -151,7 +165,17 @@ person or AMAZEMET. `upkeep.py` already books these into the lab's year.
 The lab's rules, and what each becomes when an arm does the work:
 
 - **Never open the chamber above atmosphere: vent first.** The machine locks the door and, through the latch's bolt,
-  the lid. The arms' programs read atmosphere on the HMI before reaching for a clamp or the latch.
+  the lid. The arms' programs read atmosphere on the HMI before reaching for the door's clamps or the latch. The cup
+  has its own reading: a pressure switch on a chamber port into the UR's input (DAL PR 647, BOM line T1). Above
+  +0.3 bar its pins sit loaded in their notches and the arm's 9 N·m limit can't turn the collar, so a missed reading
+  stops the twist rather than opening the cup.
+- **The cup comes off cool.** The arm turns the collar only when the pot's bottom reads below 60 °C (B′'s rule, from
+  two washer thermocouples on a spring bracket behind the pot). By PR 647's FEA a good powder run leaves the bottom at
+  68 °C, but a full 816 g charge that turns to shot still leaves it at 145 °C an hour later, so the wait can be long.
+  The fingertips touch only the collar and the tube near it, which stay cooler than the bottom.
+- **If the arm stops while it holds the pot,** its joint brakes hold, the pot stays on the fingertips by their shape
+  even if the gripper opens, and the collar's helix can't turn back by itself. A person finishes the twist by hand,
+  lifts the pot 4.5 mm off the fingertips' ledges and slides it out (PR 647).
 - **Never compressed air once powder has been in the machine.** No tool in the cell uses it; cleaning is brush,
   vacuum and dry wipe, as the SOP says.
 - **Combustible metal dust: bonding and grounding.** The vacuum's ground chain is checked before every use, joint by
@@ -163,7 +187,10 @@ The lab's rules, and what each becomes when an arm does the work:
   sprung copper-graphite shoes onto it when parked, and no arm moves near the powder until shoe to shoe and plate to bar
   both read 1 ohm or less (the MiR's bond lamp turns green). Nothing to clip on, nothing trailing. Shown in the vacuum
   clip and on both units in chapter 2. The vacuum SOP's isolated-conductor sweep covers the MiRs and their carried
-  parts: every metal object near the powder bonded or out of the zone.
+  parts: every metal object near the powder bonded or out of the zone. The cup (DAL PR 647): on the machine the pot
+  is bonded through metal (shoulder, collar, pins, adapter, KF clamp, cone), so the collar's bearing face stays bare or
+  MoS₂-coated, never a PTFE washer, and pot to machine must read under 10 Ω; on the MiR250 the lid fork is bonded to
+  its frame (BOM line T4), and so is the rest stand, through a lug.
 - **A Class D extinguisher at the station**, never water, CO₂ or ABC. The two units stay outside the yellow lines
   while powder is out unless they are working.
 - **Hearing protection while the ultrasonics or induction run**, the full-face P3 respirator before the chamber
@@ -179,6 +206,44 @@ The lab's rules, and what each becomes when an arm does the work:
   off at a stand on the tape line, one set per family ([`atom_sleeve.md`](atom_sleeve.md), with how far up the arm the
   powder reaches in each clip).
 
+### The open pot: no valve until the lid is on
+
+The old cup had a valve. After the brushing and the settle the SOP shut it, so "the shut valve keeps the argon in its
+bottom" (178_sop After a run 3, T6 00:03), and the cup came off closed. The twist-collar pot has no valve, on purpose:
+a valve in the bore is what burned on Nov 13, and PR 647 keeps the bore empty. So the pot is open to the room from the
+moment it slides out of the adapter until its lid is locked on. Each step of the plan, and what it does about that:
+
+- **Cool first, with the chamber shut.** PR 647's own order is: wait for the pot's bottom to read below 60 °C, then
+  vent, then unlock. The cell keeps that order and puts the SOP's brushing between the vent and the unlock: wait for
+  "cool" with the chamber still closed, vent, open the door, brush, settle, unlock. If "cool" were checked only after
+  the brushing, the wait (up to an hour or more after a run that made shot) would happen with the door open and air
+  mixing into the chamber over the powder.
+- **Venting.** PR 647 assumes the chamber is vented with argon: it is still full of the run's argon at atmosphere when
+  the door opens. Argon is 1.4 times as dense as air, so the pot, the lowest point under the cone, keeps a layer of it
+  over the powder. That is also all the old cup had: its valve stayed open through the brushing and the settle. Whether
+  the rePowder's Vent Valve only lets the run's argon out, or lets room air in as it vents, is not known here (a
+  question for AMAZEMET below). If air comes in, there is no layer to keep, and the open pot matters more.
+- **The settle.** The SOP's 60 s settle (T2 50:32) stays where it was, after the brushing and before the unlock, and
+  it doesn't add to the open time: until the collar turns, the pot is sealed to the chamber by its O-ring, and the
+  dust that settles in the cone falls into it. The same 60 s keeps a person out of the enclosure, as before.
+- **The unlock and the carry.** The open time runs from the slide-out to the lid: the 260 mm slide, the lift and the
+  carry to the lid fork, then the lid's twist. PR 647's path is 3.0 m long, about 15-20 s at 0.25 m/s (not timed). In
+  still gas, oxygen diffuses about 2.5-3 cm into argon in 15-20 s, and the top of an 816 g pile sits 84 mm under the
+  pot's rim, so diffusion alone doesn't reach the powder. What isn't known is how much the carry's motion stirs the
+  layer: measuring it needs an O₂ sensor in a pot on the bench (PR 647, "Not done yet"). The arm carries the pot
+  upright, with gentle accelerations. On the vertical lab's MiR250 the fork is set close to the machine's front so
+  the carry is short ([`atom_latch_container.md`](atom_latch_container.md) gives the clip's path and its length).
+- **The lid.** The lid is the adapter's twin (the same socket, O-ring and three pins), so the same 45° twist that
+  unlocked the pot locks it into the lid. Once it is on, argon goes in through the lid's check valve to purge the air
+  that got in. The cell has no purge fitting yet: until one is designed (a nozzle at the fork that seats on the check
+  valve, say), a person purges by hand.
+- **Powders that can take no air at all.** PR 647 names fine Al, Mg, Ti and Zr. For them the open carry is not
+  enough, and there are two ways: a lid station at the machine's front, where the lid goes on within seconds of the
+  slide-out with argon flowing down from the cone (not designed; PR 647's measurement 23 asks for a free 150 x 150 mm
+  space 30-90 mm under the KF face, within 250 mm of the axis), or the glovebox route. Until one of them exists, the
+  cell doesn't collect those powders and a person does. Note that "fine Al" is on the list, so this isn't only about
+  exotic alloys: which of the lab's alloys and size cuts count is for DAL and EHS to set.
+
 ## What stays a person's job, and why
 
 - The stack's booster, transducer and its 65 / 60 N·m joints: rare, and a slip costs $5-10k (DAL issue 161).
@@ -189,6 +254,9 @@ The lab's rules, and what each becomes when an arm does the work:
 - The first "snug" on new graphite: the torque limits the arms use are set from bench trials with spare graphite, by a
   person who has the feel Bartosz taught (DAL SOP: "have someone show you the first time").
 - Watching the first automated pours, and every pour of a new alloy family.
+- The cup: purging the lidded pot with argon through the lid's check valve, until the cell has a purge fitting;
+  collecting powders that can take no air at all, until there is a lid station at the machine's front; and finishing
+  a twist by hand if the arm stops while it holds the pot (above).
 
 ## Questions for AMAZEMET
 
@@ -199,7 +267,16 @@ The lab's rules, and what each becomes when an arm does the work:
    engage? The model's over-centre geometry is ours ([`repowder_refine.md`](repowder_refine.md), third pass).
 3. The crucible's and the nut's thread: pitch, and a torque figure for "snug" on new and on used graphite.
 4. The chamber door's opening angle, and whether anything may be fixed to the door (the left camera unit rides on it).
-5. The container: its mass empty, and whether a second container can be bought, so one is cleaned while the other is on.
+5. The collection cup. The lab is replacing the stock cup (KF-50 flange, DN65 butterfly valve, glass tube), which
+   failed on Nov 13, with its own twist-collar pot on an adapter clamped to the cone's KF-50 flange (DAL PR 647). Is
+   that acceptable to them in place of their cup? (This replaces the old question, about the stock container's mass
+   and a second container: the lab now builds its own pots, so it can make a spare.)
+6. The vent. When the Vent Valve opens after a run, is the chamber above atmosphere, so that only the run's argon
+   goes out, or below it, so that room air comes in? Can the vent end on argon? The open pot's argon layer depends on
+   it ("The open pot", above).
+7. For the cup's interlocks and the arm (PR 647's measurements 13, 21 and 26): a free 1/4 NPT or KF port on the
+   chamber or its vent line for a "vented" pressure switch; which way the cone swings out, and its path; and whether
+   the cone comes back to the same place, within ±2 mm and ±1°, each time it is swung out and latched.
 
 ## The model, corrected on the way
 
@@ -209,6 +286,13 @@ The lab's rules, and what each becomes when an arm does the work:
 - **The latch is built as the footage shows it:** the lever pivots at its top, and the loop has its own pivot and
   hooks a keeper on the lid. The latch clip found three faults in the parts and draws corrected ones
   ([`atom_latch_container.md`](atom_latch_container.md)).
+- **The outlet under the cone is drawn from DAL's model in the container clip only.** The rePowder model's stack under
+  the chamber (a valve with a green handle, a flange clamp, the container's own valve and a 130 mm container) is an
+  older reading. DAL's cone (PR 647's `machine_cone_section.step`) ends in a KF-50 flange whose face is 240 mm above
+  the floor, with nothing between it and the cup, so the stock cup's butterfly valve was the only valve there. The
+  container clip hides the old stack and draws DAL's cone and PR 647's cup in its place; `repowder/model.py` isn't
+  changed, so the other clips still show the old stack (the list is in
+  [`atom_latch_container.md`](atom_latch_container.md)).
 
 ## The clips
 
@@ -216,7 +300,7 @@ The lab's rules, and what each becomes when an arm does the work:
 | --- | --- | --- |
 | `atom_cameras` | DAL PR 189's three viewport cameras, each with its live view on its own display; the top arm parked and back | [`atom_cameras.md`](atom_cameras.md) |
 | `atom_latch` | The latch unclamped (bolt back, lever through dead centre, loop off) and clamped; the lid about its left hinge | [`atom_latch_container.md`](atom_latch_container.md) |
-| `atom_container` | Powder brushed into the container, the dust settled, the valve shut (the removal is written but not rendered) | [`atom_latch_container.md`](atom_latch_container.md) |
+| `atom_container` | Since 2026-12-24, with DAL PR 647's twist-collar cup and one MiR250 + UR10e: the powder brushed into the pot, the dust settled, the collar turned 45°, the pot slid out and carried to the lid fork on the MiR, its lid locked on; a clean pot from the rest stand pushed up and locked. Round 21's upload (`qpX7egB_iPw`) has the old container and its valve | [`atom_latch_container.md`](atom_latch_container.md) |
 | `atom_vacuum` | The Nilfisk CFM 118EXP: continuity check, equalization touch, slow passes inside the chamber, run-on, settle | [`atom_vacuum.md`](atom_vacuum.md) |
 | `atom_plate` | The plate swapped through the open door, 50 N·m with the stack wrench, gauge plate, wet test | [`atom_plate.md`](atom_plate.md) |
 | `atom_crucible_out` | Thermocouple, rod, insulation; the crucible off its graphite nut, held from below | [`atom_crucible.md`](atom_crucible.md) |
