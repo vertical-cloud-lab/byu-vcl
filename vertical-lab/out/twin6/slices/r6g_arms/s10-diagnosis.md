@@ -13,7 +13,7 @@ started; the checkpoint is not committed. Everything is simulated.
   up to 5 attempts.
 - **What it is: a very slow model fit** **[measured]**. It isn't an endless loop or a deadlock: L-BFGS-B's iteration
   count goes up in every stack sample. One evaluation of the marginal likelihood takes 34.5 s at 4,095 rows on the
-  7763, and an iteration about 40 CPU-s. By 05:38:49 UTC, 1.0 h into the call, the first output's first attempt was at iteration 79 and still improving (f from 24.013434 to 1.106597).
+  7763, and an iteration about 40 CPU-s. By 06:38:41 UTC, 2.0 h into the call, the first output's first attempt was at iteration 176 and still improving (f from 24.013434 to 1.106498).
 - **How long** **[inferred]**. The two waves on a 9V45 imply the call needs more than about 800 evaluations: more than
   4.4 h on a 9V45 and about 7.7 h on a 7763. That is longer than any wave has left after the 0.8-1.9 h it takes to get
   there. A wave saves only at a simulated day's boundary, so **no wave on a GitHub-hosted runner can get past hour
@@ -131,8 +131,8 @@ memory swings between 2 and 7 GB.
 | 04:28:26 | 6,030 | 1764.54 | 19.6 | 3.98 | 3,987 |
 | 04:38:26 | 6,630 | 1799.54 | 17.1 | 6.85 | 4,068 |
 | 04:48:26 | 7,226 | 1806.54 | (in the refit) | 7.86 | 4,077 |
-| ... | | | (4 more samples, all in the refit at day 1806.54) | | |
-| 05:38:26 | 10,200 | 1806.54 | (in the refit) | 7.86 | 4,077 |
+| ... | | | (10 more samples, all in the refit at day 1806.54) | | |
+| 06:38:26 | 13,788 | 1806.54 | (in the refit) | 7.86 | 4,077 |
 
 From 04:41 UTC the worker is inside the refit at hour 43,357 (day 1806.54) and the day stops moving. The print rows column shows the last proposal before it (4,077 rows); the refit sees 4,095. The CPU seconds include time shared with the instrumented copy and the offline fits on the runner's two cores (two threads each), so they are higher than an unshared run's.
 
@@ -150,7 +150,7 @@ in a small GP fit and eight elsewhere in the twin. The trimmed stack of a typica
 **The stuck step** (from 04:41 UTC). Every sample since is in the same call:
 
 ```
-# 2026-12-24T05:38:49Z cpu_s=10223.4 rss_gb=7.54521
+# 2026-12-24T06:38:41Z cpu_s=13803.3 rss_gb=7.54521
     _engine_run_backward (torch/autograd/graph.py:1113)
     backward (torch/autograd/__init__.py:395)
     Tensor.backward (torch/_tensor.py:623)
@@ -168,8 +168,8 @@ in a small GP fit and eight elsewhere in the twin. The trimmed stack of a typica
             maxiter: 15000
             maxls: 20
             n: 26
-            f: 1.1065972670724498
-            n_iterations: 79
+            f: 1.1064979554428922
+            n_iterations: 176
     minimize (scipy/optimize/_minimize.py:784)
     minimize_with_timeout (botorch/optim/utils/timeout.py:86)
     scipy_minimize (botorch/optim/core.py:115)
@@ -232,6 +232,20 @@ below), so the fit is making progress. It isn't a loop and it isn't waiting on a
 | 05:33:49 | 9,924 | print, 4095 | 1 | 71 | 1.106643 | 33 |
 | 05:38:26 | 10,200 | print, 4095 | 1 | 78 | 1.106600 | 39 |
 | 05:38:49 | 10,223 | print, 4095 | 1 | 79 | 1.106597 | 23 |
+| 05:48:26 | 10,798 | print, 4095 | 1 | 95 | 1.106551 | 36 |
+| 05:49:14 | 10,846 | print, 4095 | 1 | 96 | 1.106550 | 48 |
+| 05:57:05 | 11,316 | print, 4095 | 1 | 108 | 1.106537 | 39 |
+| 05:58:26 | 11,397 | print, 4095 | 1 | 110 | 1.106536 | 40 |
+| 06:04:35 | 11,765 | print, 4095 | 1 | 120 | 1.106531 | 37 |
+| 06:08:26 | 11,995 | print, 4095 | 1 | 127 | 1.106524 | 33 |
+| 06:12:36 | 12,243 | print, 4095 | 1 | 133 | 1.106517 | 41 |
+| 06:18:26 | 12,593 | print, 4095 | 1 | 142 | 1.106510 | 39 |
+| 06:19:36 | 12,662 | print, 4095 | 1 | 143 | 1.106510 | 69 |
+| 06:26:01 | 13,046 | print, 4095 | 1 | 154 | 1.106506 | 35 |
+| 06:28:26 | 13,190 | print, 4095 | 1 | 159 | 1.106505 | 29 |
+| 06:32:21 | 13,425 | print, 4095 | 1 | 166 | 1.106503 | 34 |
+| 06:38:26 | 13,788 | print, 4095 | 1 | 175 | 1.106499 | 40 |
+| 06:38:41 | 13,803 | print, 4095 | 1 | 176 | 1.106498 | 15 |
 
 ## 5. Compared with finished campaigns
 
@@ -307,7 +321,9 @@ are fit from BoTorch's defaults by `fit_gpytorch_mll` (`gp.py:109`): L-BFGS-B at
 iterations and 15,000 evaluations, `ftol` 2.2e-9, `gtol` 1e-5) inside BoTorch's `_fit_fallback`. That retries up to
 5 times from hyperparameters drawn from the priors whenever an attempt ends with an optimization warning (other than
 hitting the iteration limit). Output 1 is fit after output 0, in the same call. The simulated clock doesn't move until
-both are done.
+both are done. The data are 4,095 rows of 24 inputs and one output. Each evaluation builds and factors the 4,095 ×
+4,095 kernel matrix (134 MB in float64) and back-propagates through it, and the worker holds 7.3-8.1 GB throughout
+the fit (the RSS in section 4's dumps).
 
 **One evaluation** **[measured]**, `data/probe_n4095.jsonl`, from the training data the instrumented copy saved
 as it reached the same refit (the same hour and the same 4,095 rows):
@@ -318,12 +334,12 @@ as it reached the same refit (the same hour and the same 4,095 rows):
   (24.01343371590725, gradient norm 3,240.855). Above 800 rows the training likelihood still uses an exact Cholesky
   factor, not CG and Lanczos, so the first attempt is deterministic. Only a retry's starting point uses the random
   number generator. The stuck worker's first value was the same 24.01343371590725.
-- At 3,150 rows (day 1446) an evaluation took 15-28 s depending on how busy the other core was. That scales as
-  about n³: (4,095/3,150)³ = 2.2.
+- At 3,150 rows (day 1446) an evaluation takes 15.5 s with one other busy process on the runner and 28.0 s with three
+  (`data/busy_slowdown.json`). 15.5 s × (4,095/3,150)³ = 34.1 s, so the time goes as n³.
 
 **How many evaluations.**
 
-- **[measured]** The stuck worker's fit of output 0 (the table in section 4): iteration 79 of its first attempt at 05:38:49 UTC, 1.0 h into the call, with f down from 24.013434 to 1.106597. After the first few iterations, whose line searches take several evaluations each, an iteration costs about 39 CPU-s, a little more than one evaluation. It was still in its first attempt on output 0 when the samples stopped, so output 0 alone takes more than 79 iterations.
+- **[measured]** The stuck worker's fit of output 0 (the table in section 4): iteration 176 of its first attempt at 06:38:41 UTC, 2.0 h into the call, with f down from 24.013434 to 1.106498. After the first few iterations, whose line searches take several evaluations each, an iteration costs about 38 CPU-s, a little more than one evaluation. It was still in its first attempt on output 0 when the samples stopped, so output 0 alone takes more than 176 iterations.
 
 - **[measured]** Every other GP fit between day 1446 and the stuck step (the instrumented copy's log): 22 fits, each
   in one attempt, taking 53-709 evaluations (median 141). Aluminum's nodes of 200 rows or more took 82-709
@@ -361,7 +377,7 @@ as it reached the same refit (the same hour and the same 4,095 rows):
 
 </details>
 
-- **[measured]** The print node at 3,150 rows (its day-1446 rows), fit offline: still in its first attempt after 189 evaluations from BoTorch's defaults, f from 22.834809 to 1.094244 (the warm start below began at 1.094363), 17.4 s an evaluation (`data/fit_n3150_print0.jsonl`; paused from 03:22 to 04:57 UTC to give the copies the CPU).
+- **[measured]** The print node at 3,150 rows (its day-1446 rows), fit offline: still in its first attempt after 422 evaluations from BoTorch's defaults, f from 22.834809 to 1.094121 (the warm start below began at 1.094363), 16.3 s an evaluation (`data/fit_n3150_print0.jsonl`; paused from 03:22 to 04:57 UTC to give the copies the CPU).
 - **[measured]** The same fit started from the node's previous hyperparameters (fitted at 2,916 rows) was still
   improving after 144 evaluations (f from 1.094363 to 1.094156, a relative reduction per evaluation of about 1e-6,
   against L-BFGS-B's stopping threshold of 2.2e-9 per iteration). It was stopped there, so a warm start alone would
@@ -472,11 +488,11 @@ did **[inferred]**.
 
 ## 7. What to do, and what it does to the comparison
 
-**Recommendation: (a), finish it unchanged on an AMD machine that lets one process run for a day or more, from the
-day-1446 checkpoint.** It is the only option that leaves the comparison exactly as designed: all 64 rows from one
+**Recommendation: (a), finish it unchanged on an AMD machine that lets one process run for 48 h, from the day-1446
+checkpoint.** It is the only option that leaves the comparison exactly as designed: all 64 rows from one
 engine (`b44b98b`) and one set of rules, nothing rerun, and nothing under `twin/` touched, so the capped batch
-carries on. The cost is one run of probably 10-16 CPU-hours on a Zen 3, or 6-9 on a 9V45 (section 6's estimate; at
-least 10 and 6). In the meantime the arm's two- and three-year comparisons
+carries on. The cost is one run of probably 10-16 CPU-hours on a Zen 3, or 5-9 on a 9V45 (section 6's estimate; the
+waves' bound alone says at least about 9.5 and 5.3). In the meantime the arm's two- and three-year comparisons
 can already include seed 10, from the checkpoint (7c).
 
 ### 7a. Finish it unchanged where the step fits
@@ -512,7 +528,9 @@ can already include seed 10, from the checkpoint (7c).
 - **The threshold: 4,000 rows.** **[inferred]** No finished row of this plan refit above about 3,563 rows (section 5,
   BOFN seed 4, to within about 10 rows), and no `r6g_sens` row above about 1,441 (its two-year runs, the same way).
   `r6g_arms_cap`'s nodes are capped. At 4,000 none of those rows would change: the fixed engine would compute them
-  bit for bit, and only seed 10 changes, from hour 43,357 on.
+  bit for bit, and only seed 10 changes, from hour 43,357 on. The finished rows did run this code, at smaller sizes: a
+  threshold below about 3,563 rows would change the rows in section 5's table whose refits exceeded it, and those would
+  need rerunning.
 - **What it costs.** Any change under `twin/` changes the twin tree, so `check-tree` stops every plan cut on
   `b44b98b`. `r6g_arms_cap` has to finish first. Seed 10 then needs a plan of its own cut on the new tree, and its row
   records a different `twin_tree` from the other 63. `r6g_arms_orc` (not started) would need re-cutting too.
