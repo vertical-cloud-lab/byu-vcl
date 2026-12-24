@@ -122,6 +122,12 @@ sits in its bore, and one arm can take it off. A lid, the adapter's twin, goes o
     PR 647's at the stand. And the ribs went 3 mm into the collar, because the 2F-85 swings its fingertips 2.4 mm
     back as it opens.
   - The final render's own audit: 0 of 1276, movers 0 ([`out/collisions/atom_container.json`](out/collisions/atom_container.json)).
+  - Round 21's other two, in one audit-only pass on the final code (`audit_baycam.py audit_mir.py`, tag `r22cup`):
+    the MiR250's own body, cabinet and what stands on it, 0 of 1276 frames
+    ([`_mir.json`](out/collisions/atom_container_r22cup_mir.json)), with 23 frames of the stripper's designed
+    contact allowed, 1.5 mm deep at most; and the bay cameras, 0 arm and 0 mover frames, the closest 2.7 m away
+    ([`_baycam.json`](out/collisions/atom_container_r22cup_baycam.json)). The same pass rewrote the arm audit's
+    file, with the same result.
 - **On YouTube, unlisted,** subscribers not notified:
   [Vertical cloud lab: the atomizer's powder pot off, lidded, and a clean one on (3-D, twist cup)](https://www.youtube.com/watch?v=RFvjUSDNbbk),
   from the 720p file at `a001a4b`.
@@ -147,7 +153,7 @@ sits in its bore, and one arm can take it off. A lid, the adapter's twin, goes o
 cd vertical-lab
 python3 twist_cup.py check                                      # PR 647's parts in the model's frame
 PREVIEW=1 python3 atom_container.py                             # one frame a sub-step: /tmp/preview_atom_container.png
-ARM_AUDIT=1 VIZ3D_FPS=15 ARM_AUDIT_TAG=r22cup python3 atom_container.py
+ARM_AUDIT=1 VIZ3D_FPS=15 ARM_AUDIT_TAG=r22cup python3 audit_baycam.py audit_mir.py atom_container.py   # all three audits
 VIZ3D_HD=1 VIZ3D_SIZE=1920x1080 VIZ3D_FPS=15 VIZ3D_HD_DIR=hd VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 python3 atom_container.py
 ffmpeg -i out/hd/atom_container.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264 -crf 21 -pix_fmt yuv420p \
   -movflags +faststart out/mp4/atom_container.mp4 && cp out/clean/atom_container.json out/atom_container.json

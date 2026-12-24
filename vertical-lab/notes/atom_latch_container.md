@@ -196,6 +196,12 @@ brushing, as before, and put back for the cup.
 - The first pass, before the two fingertip fixes, had 28 frames in 6 runs: the stock fingertips 6 mm into PR 647's at
   the stand, and the ribs 3 mm into the collar.
 - `audit_mir.py`'s allowance for the brush's stripper follows its step from 4/6 to 4/8.
+- On the final code, one audit-only pass ran all three of round 21's audits (`audit_baycam.py audit_mir.py`, tag
+  `r22cup`): the arms 0 of 1276 frames and movers 0, as before; the MiR250's own body, cabinet and what stands on it
+  0 of 1276 (`out/collisions/atom_container_r22cup_mir.json`), with 23 frames of the stripper's designed contact
+  allowed, 1.5 mm deep at most; and the bay cameras 0 arm and 0 mover frames, the closest 2.7 m away
+  (`out/collisions/atom_container_r22cup_baycam.json`).
+- The 1080p render's own audit (`VIZ3D_AUDIT=1`): 0 of 1276 frames, movers 0 (`out/collisions/atom_container.json`).
 
 **Mass.** The pot is 2.84 kg empty, with its collar, ring, puck and liner (PR 647). With 0.14-1.6 kg of powder that is
 up to 4.4 kg in the 2F-85. That is under its 5 kg form-fit rating, and the fingertips' ledge under the collar is a
