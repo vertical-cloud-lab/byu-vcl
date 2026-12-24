@@ -141,7 +141,9 @@ sits in its bore, and one arm can take it off. A lid, the adapter's twin, goes o
 
 ### Not done (2026-12-24)
 
-- Adding RFvjUSDNbbk to the project's public playlist: the upload token can't, so it needs a `@claude-youtube` run.
+- Adding RFvjUSDNbbk to the public playlist *The Vertical Cloud Lab: every 3-D clip, version by version*
+  (`PLcAbXADhAOYU`), which has round 21's qpX7egB_iPw at position 180: the upload token can only read playlists,
+  so it needs a `@claude-youtube` run. Read at 01:57 UTC, the playlist doesn't have V9's 54MON9RMxmA either.
 - A clip for CB 154: it waits until the base's position is settled.
 - The argon purge through the lid's check valve has no fitting: the clip says a person does it.
 - Ours, not designed: the fingertips' quick change (the clip slips them over the stock ones), the brackets on the
