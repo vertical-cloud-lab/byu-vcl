@@ -14,5 +14,6 @@ for f in fit_n3150_print0.jsonl fit_n3150_print0_warm.jsonl probe_n3150.jsonl pr
 done
 xz -9 -T1 -c /tmp/s10/instr.jsonl > $D/data/instr.jsonl.xz
 cp /tmp/s10/repo_staging/README.md $D/README.md
+python3 /tmp/s10/scripts/plot_stall.py /tmp/s10/dumps $D/stall.png
 python3 /tmp/s10/scripts/fill_doc.py /tmp/s10/doc_template.md $R/out/twin6/slices/r6g_arms/s10-diagnosis.md
 du -sh $D; ls $D/stacks | wc -l

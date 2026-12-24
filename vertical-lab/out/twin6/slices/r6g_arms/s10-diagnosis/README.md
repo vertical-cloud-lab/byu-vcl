@@ -20,18 +20,20 @@ The scripts ran from `/tmp/s10` on the job's runner (AMD EPYC 7763, 4 vCPUs), wi
 | `scripts/seed_by_arm.py`, `scripts/seed10_table.py` | Seed 10 against each arm's other seeds at two, three and five years |
 | `scripts/refits_by_seed.py` | Every finished network row's largest refit, inferred from its longest charged call |
 | `scripts/cpu_speeds.py` | Each runner CPU's speed on this engine, from every r6g GP check in git history |
-| `scripts/gpcheck_match.py` | Whether each of those GP checks reproduced the reference hashes bit for bit, by CPU |
 | `scripts/fitpeek.sh` | An extra `--locals` dump of the worker inside the fit, and the fit's node, rows, attempt and iteration from it |
 | `scripts/watch_kill.py` | Stopped the instrumented copy once it had saved the 4,095-row refit's data (two copies inside that fit would not fit in 16 GB) |
 | `scripts/wave_bounds.py` | What each stuck wave implies about the step (section 6) |
 | `scripts/excerpt.py` | A `--locals` dump trimmed to its frames and a few locals, for the write-up |
 | `scripts/fill_doc.py`, `scripts/sync_repo.sh` | Filled the write-up's measured tables and copied this folder from `/tmp/s10` |
 | `scripts/status.py` | The one-line progress check used while the copies ran |
+| `scripts/plot_stall.py`, `stall.png` | The figure at the top of the write-up, from the `--locals` stack samples |
+| `scripts/busy.py` | The GP-like load that measured how much sharing the runner slows an evaluation (section 6) |
+| `scripts/fits_vs_charge.py`, `scripts/gpcheck_match.py` | The rows' measured fit seconds against the law's charge; whether each GP check matched the reference, by CPU |
 | `stacks/` | The raw `py-spy dump` output: `dump_*` once a minute (`_locals` every tenth), `extra_*` by hand inside the fit, `cpu.tsv` the worker's CPU seconds and RSS a minute |
 | `data/instr.jsonl.xz` | The instrumented copy's log: every proposal (time, prediction calls, node sizes) and GP fit, days 1446-1806.5 |
 | `data/probe_n4095.jsonl`, `data/probe_n3150.jsonl` | Timed marginal-likelihood evaluations at 4,095 and 3,150 rows, gpytorch's defaults against Cholesky forced |
 | `data/fit_n3150_print0.jsonl`, `data/fit_n3150_print0_warm.jsonl` | The 3,150-row print-node fit, from BoTorch's defaults and warm-started, every evaluation |
-| `data/*.json` | The tables of sections 5, 6a and 7c (`refits_by_seed`, `cpu_speeds`, `gpcheck_match`, `s10_partial`, `seed_by_arm`, `paired_s10`) |
+| `data/*.json` | The tables of sections 5, 6a and 7c (`refits_by_seed`, `cpu_speeds`, `gpcheck_match`, `fits_vs_charge`, `busy_slowdown`, `s10_partial`, `seed_by_arm`, `paired_s10`) |
 
 ## A typical sample before the stuck step
 

@@ -23,7 +23,13 @@ for line in open(sys.argv[2]):
 print("| UTC | worker CPU-s | simulated day | CPU-s a day since the last | RSS GB | aluminum print rows |")
 print("|---|---|---|---|---|---|")
 prev = None
-for t, cpu, day, rss, infit in pts:
+fit_idx = [i for i, x in enumerate(pts) if x[4]]
+keep = set(range(len(pts))) - set(fit_idx[1:-1])  # inside the refit: only its first and last sample
+for j, (t, cpu, day, rss, infit) in enumerate(pts):
+    if j not in keep:
+        continue
+    if infit and fit_idx and j == fit_idx[-1] and len(fit_idx) > 2:
+        print(f"| ... | | | ({len(fit_idx) - 2} more samples, all in the refit at day 1806.54) | | |")
     i = bisect.bisect_right(days, day) - 1
     r = f"{rows[i]:,}" if i >= 0 and days and day <= days[-1] + 1 else "(instrumented copy not there yet)"
     rate = f"{(cpu - prev[1]) / (day - prev[2]):.1f}" if prev and day > prev[2] and not infit else ""
