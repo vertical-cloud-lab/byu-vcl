@@ -1,0 +1,21 @@
+# 2026-12-24T03:13:26Z cpu_s=1548.9 rss_gb=3.87
+Process 4426: /usr/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=9, pipe_handle=13) --multiprocessing-fork
+Python v3.14.4 (/usr/bin/python3.14)
+
+Thread 4426 (active+gil): "MainThread"
+    _sum (numpy/_core/_methods.py:49)
+    polyfit (numpy/lib/_polynomial_impl.py:675)
+    AlSolidification.run (twin/thermo.py:159)
+    AlTruth.sim_open (twin/truth_al.py:91)
+    Twin6._stream_tick (twin/round6.py:962)
+    Twin6.run_async (twin/round6.py:840)
+    Twin.run (twin/campaign.py:1375)
+    simulate (twin/bench6.py:490)
+    run_one (twin/bench6.py:637)
+    _safe (twin/bench6.py:652)
+    _process_worker (concurrent/futures/process.py:254)
+    BaseProcess.run (multiprocessing/process.py:108)
+    BaseProcess._bootstrap (multiprocessing/process.py:320)
+    _main (multiprocessing/spawn.py:135)
+    spawn_main (multiprocessing/spawn.py:122)
+    <module> (<string>:1)

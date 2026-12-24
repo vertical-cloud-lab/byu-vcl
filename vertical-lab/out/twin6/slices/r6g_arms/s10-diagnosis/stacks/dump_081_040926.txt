@@ -1,0 +1,2 @@
+# 2026-12-24T04:09:26Z cpu_s=4895.1 rss_gb=4.78
+Error: Failed to find a python interpreter in the .data section

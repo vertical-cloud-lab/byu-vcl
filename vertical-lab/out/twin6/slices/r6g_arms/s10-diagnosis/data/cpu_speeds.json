@@ -1,0 +1,51 @@
+{
+ "AMD EPYC 9V45 96-Core Processor": {
+  "n": 22,
+  "probe_s": 14.75,
+  "run_s": 50.150000000000006,
+  "probe_x": 1.0,
+  "run_x": 1.0
+ },
+ "Intel(R) Xeon(R) 6975P-C": {
+  "n": 16,
+  "probe_s": 13.850000000000001,
+  "run_s": 66.5,
+  "probe_x": 0.9389830508474577,
+  "run_x": 1.3260219341974075
+ },
+ "Intel(R) Xeon(R) 6973P-C": {
+  "n": 3,
+  "probe_s": 15.9,
+  "run_s": 74.0,
+  "probe_x": 1.0779661016949154,
+  "run_x": 1.4755732801595212
+ },
+ "AMD EPYC 9V74 80-Core Processor": {
+  "n": 19,
+  "probe_s": 19.7,
+  "run_s": 77.0,
+  "probe_x": 1.335593220338983,
+  "run_x": 1.5353938185443667
+ },
+ "INTEL(R) XEON(R) PLATINUM 8573C": {
+  "n": 17,
+  "probe_s": 21.1,
+  "run_s": 90.3,
+  "probe_x": 1.4305084745762713,
+  "run_x": 1.8005982053838483
+ },
+ "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz": {
+  "n": 2,
+  "probe_s": 24.6,
+  "run_s": 103.15,
+  "probe_x": 1.6677966101694917,
+  "run_x": 2.056829511465603
+ },
+ "AMD EPYC 7763 64-Core Processor": {
+  "n": 23,
+  "probe_s": 26.1,
+  "run_s": 113.3,
+  "probe_x": 1.769491525423729,
+  "run_x": 2.259222333000997
+ }
+}

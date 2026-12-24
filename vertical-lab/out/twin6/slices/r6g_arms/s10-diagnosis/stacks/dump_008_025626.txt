@@ -1,0 +1,25 @@
+# 2026-12-24T02:56:26Z cpu_s=530.7 rss_gb=4.04
+Process 4426: /usr/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=9, pipe_handle=13) --multiprocessing-fork
+Python v3.14.4 (/usr/bin/python3.14)
+
+Thread 4426 (active+gil): "MainThread"
+    Node._predict (twin/opt/gp.py:156)
+    Node.predict (twin/opt/gp.py:142)
+    _Six._p_powder (twin/opt/net6.py:195)
+    Net3._cands_new (twin/opt/net3.py:848)
+    _Six._cands_new (twin/opt/net6.py:262)
+    Net3._candidates (twin/opt/net3.py:369)
+    _Six._candidates (twin/opt/net6.py:90)
+    Net3.propose (twin/opt/net3.py:344)
+    SeedGate.propose (twin/round6b.py:801)
+    Twin6.run_async (twin/round6.py:874)
+    Twin.run (twin/campaign.py:1375)
+    simulate (twin/bench6.py:490)
+    run_one (twin/bench6.py:637)
+    _safe (twin/bench6.py:652)
+    _process_worker (concurrent/futures/process.py:254)
+    BaseProcess.run (multiprocessing/process.py:108)
+    BaseProcess._bootstrap (multiprocessing/process.py:320)
+    _main (multiprocessing/spawn.py:135)
+    spawn_main (multiprocessing/spawn.py:122)
+    <module> (<string>:1)
