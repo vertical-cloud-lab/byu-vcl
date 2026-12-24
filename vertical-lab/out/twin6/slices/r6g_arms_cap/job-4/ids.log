@@ -1,5 +1,5 @@
 4 ids, 0 already done, 4 to run (4 carried on from a checkpoint)
-  g_arms_cap r6g_vertical_parallel_bofn3_generous_s12_no6c-uncap: stopped at day 998 and saved to out/twin6/checkpoints/r6g_vertical_parallel_bofn3_generous_s12_no6c-uncap.ckpt.xz (75.5 MB); the next job given this id carries it on
-  g_arms_cap r6g_vertical_parallel_pkgfn3_generous_s5_no6c-uncap: stopped at day 1326 and saved to out/twin6/checkpoints/r6g_vertical_parallel_pkgfn3_generous_s5_no6c-uncap.ckpt.xz (63.0 MB); the next job given this id carries it on
-  g_arms_cap r6g_vertical_parallel_bofn3_generous_s5_no6c-uncap: stopped at day 1096 and saved to out/twin6/checkpoints/r6g_vertical_parallel_bofn3_generous_s5_no6c-uncap.ckpt.xz (62.4 MB); the next job given this id carries it on
-  g_arms_cap r6g_vertical_parallel_pkgfn3_generous_s12_no6c-uncap: stopped at day 924 and saved to out/twin6/checkpoints/r6g_vertical_parallel_pkgfn3_generous_s12_no6c-uncap.ckpt.xz (50.3 MB); the next job given this id carries it on
+  g_arms_cap r6g_vertical_parallel_bofn3_generous_s5_no6c-uncap: stopped at day 1173 and saved to out/twin6/checkpoints/r6g_vertical_parallel_bofn3_generous_s5_no6c-uncap.ckpt.xz (78.5 MB); the next job given this id carries it on
+  g_arms_cap r6g_vertical_parallel_bofn3_generous_s12_no6c-uncap: stopped at day 1151 and saved to out/twin6/checkpoints/r6g_vertical_parallel_bofn3_generous_s12_no6c-uncap.ckpt.xz (81.4 MB); the next job given this id carries it on
+  g_arms_cap r6g_vertical_parallel_pkgfn3_generous_s5_no6c-uncap: stopped at day 1432 and saved to out/twin6/checkpoints/r6g_vertical_parallel_pkgfn3_generous_s5_no6c-uncap.ckpt.xz (67.7 MB); the next job given this id carries it on
+  g_arms_cap r6g_vertical_parallel_pkgfn3_generous_s12_no6c-uncap: stopped at day 961 and saved to out/twin6/checkpoints/r6g_vertical_parallel_pkgfn3_generous_s12_no6c-uncap.ckpt.xz (52.2 MB); the next job given this id carries it on
