@@ -180,15 +180,41 @@ def tool0_from_pr647() -> np.ndarray:
     return T((0.0, 0.0, Z_AX)) @ RM @ T((0.0, 0.0, -ZC))
 
 
-def fingertip_meshes() -> dict[str, pv.PolyData]:
+POCKET_CLEAR = 0.5                      # mm round the stock fingertip's end in the pocket (ours)
+
+
+@functools.lru_cache(maxsize=None)
+def fingertip_meshes(pocket: bool = True) -> dict[str, pv.PolyData]:
     """PR 647's two fingertips, each in its 2F-85 fingertip's own frame (ur_arm.gripper_fk): the +x one on the
     left finger (ur_arm's left knuckle is at +x), the -x one, its mirror, on the right. Placed at the 79 mm gap, so
-    their pad faces lie on the 2F-85's own pad faces."""
+    their pad faces lie on the 2F-85's own pad faces.
+
+    In PR 647 they replace the stock fingertips, so the last 5 mm of a stock fingertip lies inside one. The clip has the
+    arm slip them on over the stock ones from a stand instead (ours), so with `pocket` that end is cut out of each,
+    POCKET_CLEAR all round: a pocket the stock fingertip enters along the approach. The quick-change's latch isn't
+    designed."""
     G = ur_arm.gripper_fk(C_CLOSED)
     M = tool0_from_pr647()
+    stock = ur_arm.gripper_meshes()
     out = {}
     for tip, m in (("left_finger_tip", mesh("fingertip")), ("right_finger_tip", mirror_x(mesh("fingertip")))):
-        out[tip] = m.transform(np.linalg.inv(G[tip]) @ M, inplace=False)
+        m = m.transform(np.linalg.inv(G[tip]) @ M, inplace=False)
+        if pocket:
+            import manifold3d as m3
+            body = stock[tip][0][0]                          # the stock fingertip's body, in the same frame
+            x0, x1, y0, y1, _, z1 = body.bounds
+            mb = m.bounds
+            c = POCKET_CLEAR
+            box = m3.Manifold.cube((x1 - x0 + 2 * c, y1 - y0 + 2 * c, z1 + c - (mb[4] - 1.0))).translate(
+                (x0 - c, y0 - c, mb[4] - 1.0))
+            tri = m.triangulate()
+            f = np.asarray(tri.faces).reshape(-1, 4)[:, 1:]
+            solid = m3.Manifold(m3.Mesh(vert_properties=np.asarray(tri.points, np.float32),
+                                        tri_verts=np.asarray(f, np.uint32)))
+            cut = (solid - box).to_mesh()
+            v, t = np.asarray(cut.vert_properties)[:, :3], np.asarray(cut.tri_verts)
+            m = pv.PolyData(v.astype(float), np.c_[np.full(len(t), 3), t].ravel())
+        out[tip] = m
     return out
 
 

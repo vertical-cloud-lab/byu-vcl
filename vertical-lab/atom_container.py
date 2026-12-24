@@ -1,21 +1,33 @@
-"""Taking the powder container off the rePowder after a run, and putting a clean one on (PR #353, #303).
+"""The powder collected after a run: the pot off the rePowder, lidded, and a clean one on (PR #353, PR #318, #303).
 
-DAL SOP "Powder Collection and Cleaning" 1-3, 10 (/tmp/dalpr/253_atomizer-sop.md) and 178_sop "After a run", powder
-collection 1-3, "Chamber and container" 1 (T2 43:37, 50:32, 53:39; T6 00:03; T5 03:44-04:48): with the chamber vented,
-cold and open, brush the powder off the cone, the view port and the catch bowl down into the container, in a circle;
-let the dust settle; close the container's valve ("pull down and move"); brush the powder off its top; take it off
-("heavier than it looks": one person holds its weight while the other works the clamp); a clean container with a
-fresh splash disc goes back on, clamped, its valve open.
+DAL SOP "Powder Collection and Cleaning" 1-3, 10 and 178_sop "After a run", powder collection 1-3 (T2 43:37, 50:32):
+with the chamber vented, cold and open, brush the powder off the cone, the view port and the catch bowl down into the
+collection cup, in a circle; let the dust settle; take the cup off; put a clean one on.
 
-Who does what here: arm 1 (MiR250 1) brushes, works the valve, the flange clamp and the cap; arm 2 (MiR250 2) holds the
-container's weight from below with a fork (ours: the 2F-85 opens to 85 mm, the container is 130 mm across) and carries
-it. Tools and fixtures drawn here are ours and assumed unless the notes say otherwise (notes/atom_latch_container.md).
+Since 2026-12-24 (Sterling, PR #318: "Update the atomizer automation plan and the container animation to use the new
+twist-lock collection cup ... Render the vertical lab's version with one mobile arm") the cup is DAL's twist-collar
+cup (digital-alloy-lab PR 647, its parts in twist_cup.py, from its own CAD): a steel pot that hangs from an adapter
+on the cone's KF-50 flange and is locked by turning a bronze collar 45 deg. It has no valve and nothing in its bore,
+and one arm takes it off: the stock cup's flange clamp, its valve, the fork that held its weight and the second unit
+are gone. One MiR250 + UR10e does everything here. Its deck carries PR 647's lid fork with a clean lid, its rest stand
+with a clean pot, and a stand for PR 647's fingertips (ours: PR 647 swaps them with a tool changer and a second 2F-85,
+its optional lines T6-T8; here they fit onto the 2F-85's own fingertips from a stand, as chapter 5's specimen fingers
+do). The cycle is PR 647's (twist_cup.py): open and 4.5 mm low, touch off up into the collar's notches, close, turn
+the collar back 45 deg with the pot following the helix down, drop to 18.5 mm below seated, slide out; carry it to the
+fork, push it up into the lid and lock the lid on with the same collar; the clean pot back on the same way.
+
+The model's outlet stack (its second valve with a green handle, the flange clamp, the container with its own valve and
+splash disc, and its short cone) is hidden in this clip only, and DAL's cone (PR 647's machine_cone_section.step) is
+drawn in its place: repowder/model.py isn't changed, so the other clips keep the old stack.
 
 Round 14 (Sterling, PR #318, 2026-11-20): the brush is a tool the 2F-85 can't drop (a square grip between two
 collars), it lies one way only on its rest (V-blocks and a fin in a slot), and its head is disposable, one per run:
 pushed onto a spring-detent spigot from a spring-fed magazine in the rest's pocket, stripped into a grounded waste can
-after brushing (atom_brush.py, which also says why an ultrasonic IPA wash was not chosen). The clip's steps: 1 the
-state, 2 the brush taken, 3 brushing, 4 the used head off and a fresh one on, 5 the dust settles, 6 the valve shut.
+after brushing (atom_brush.py, which also says why an ultrasonic IPA wash was not chosen).
+
+The clip's steps: 1 the state, 2 the brush taken, 3 brushing, 4 the used head off and a fresh one on, 5 the dust
+settles while the arm fits PR 647's fingertips, then the MiR250 drives to the cup, 6 the pot unlocked and slid out,
+7 carried to the lid fork and its lid locked on, 8 the clean pot locked on and the fingertips put back.
 """
 from __future__ import annotations
 
@@ -35,159 +47,43 @@ import atom_brush as BR                # noqa: E402
 import atom_latch_tools as LT          # noqa: E402
 import alloy_atomize as AA             # noqa: E402
 import props as P                      # noqa: E402
+import robot as RB                     # noqa: E402
+import twist_cup as TC                 # noqa: E402
+import ur_arm as UA                    # noqa: E402
 from scene import OUT, PREVIEW, AUDIT, T, R, mix, window  # noqa: E402
 
 M = AB.M
 NAME = "atom_container"
-TITLE = "Vertical cloud lab: the powder container off, a clean one on"
-CX = M.CHUTE_X                          # the container's axis, x (y = 0)
-Z0, Z1 = M.CONT_Z                       # the container body, z 60..262
-ZV1 = M.CVALVE_Z[1]                     # its valve's top flange, 288
-ZC = (M.CLAMP_Z[0] + M.CLAMP_Z[1]) / 2  # the flange clamp's mid-height, 294
+TITLE = "Vertical cloud lab: the powder pot off, lidded, and a clean one on"
+CX = M.CHUTE_X                          # the outlet's axis, x (y = 0): PR 647's cone axis
 A_LEFT = (-700.0, -420.0, -45.0)        # MiR250 1 front-left of the open door, for the brushing; round 15 (PR #318):
 #                                         70 mm further forward, as at y -350 its back corner was 18 mm into the vacuum
 #                                         pump (x -880..-420, y 120..340); 52 mm clear
-A_FRONT = (CX - 320.0, -950.0, 0.0)     # MiR250 1 left of the container, for the valve, clamp and cap (chapter 2's spot)
-B_FRONT = (800.0, -600.0, 90.0)         # MiR250 2 right of the container, with the fork: it comes in from the right;
-#                                         round 15 (PR #318): 120 mm further forward, as at y -480 its front end stood
-#                                         70 mm over the rePowder's right base rail and front-right foot; 50 mm clear
-STEEL_KG_CM3 = 7.9e-3                   # stainless, kg/cm3
-FORK_KG = 0.9                           # the fork, aluminium (ours, estimated from its drawn volume below)
-GRIPPER_PAYLOAD = 5.0                   # kg, Robotiq 2F-85 (Robotiq's spec sheet)
+A_CUP = (CX, -1030.0, 0.0)              # 2026-12-24: MiR250 1 square in front of the cup, its arm's base 900 mm in
+#                                         front of the pot's axis and 800 mm up, where PR 647's reach study puts it
+#                                         (ur_reach_r.py: only there does the elbow clear both the chamber and the cart)
+A_FRONT = (CX - 320.0, -950.0, 0.0)     # until 2026-12-24: MiR250 1 left of the old container, for its valve (unused)
+B_FRONT = (800.0, -600.0, 90.0)         # until 2026-12-24: MiR250 2 with the old container's fork (unused; kept for
+#                                         atom_parks_check.py and atom_ground.py, which read it)
+OLD_STACK = ("chute", "valve", "valve_handle", "flange_clamp", "flange_clamp_b", "container", "container_handle",
+             "splash_plate")
+GRIPPER_PAYLOAD = 5.0                   # kg, Robotiq 2F-85, form fit (Robotiq's spec sheet)
 UR10E_PAYLOAD = 12.5                    # kg, UR10e (UR's spec sheet)
-
-# the fork (ours): grip block, stem, cross bar, two prongs; in the TCP frame (tool z down the stem, prongs along -y)
-FORK_STEM = 265.0                       # from the TCP down to the prongs' top
-FORK_Y0, FORK_Y1 = -10.0, -245.0        # the prongs, along tool y (world +y when the fork faces +y)
-FORK_X = 45.0                           # prong centres, +-x
-FORK_REACH = 160.0                      # the container's axis this far along the prongs from the stem
-
-
-def fork_meshes() -> dict:
-    blk = pv.Box(bounds=(-15, 15, -20, 20, -25, 25))
-    stem = pv.Box(bounds=(-10, 10, -10, 10, 25, FORK_STEM))
-    bar = pv.Box(bounds=(-53, 53, -10, 10, FORK_STEM, FORK_STEM + 12))
-    prongs = [pv.Box(bounds=(s * FORK_X - 8, s * FORK_X + 8, FORK_Y1, FORK_Y0, FORK_STEM, FORK_STEM + 12))
-              for s in (-1, 1)]
-    al = (0.72, 0.74, 0.78)
-    return {"atc fork": (blk.merge(stem).merge(bar).merge(prongs[0]).merge(prongs[1]).triangulate(), al)}
+# MiR250 1's deck for the cup (MiR-local mm; ours: PR 647 puts the fork on a bracket off its cart's side, at (430, 40)
+# from the arm's base, and doesn't place the rest stand). Both go off the cabinet's -x end: at its +x end the forearm
+# met the fork's bracket while brushing (preview of 2026-12-24 00:57)
+FORK_AT = (-470.0, 210.0, 1068.0)       # the lid's frame (its socket's KF-joint plane) in the fork, on a bracket off
+#                                         the cabinet's -x end; the pot hangs from it 856 mm up, clear of the cabinet top
+FORK_YAW = -90.0                        # deg: the fork's open side (its -y, where a lidded pot slides out) faces out of
+#                                         the MiR's end, and the tool comes from there (twist_cup.grasp_frame)
+REST_AT = (-470.0, 30.0, 812.0)         # the rest stand's frame (the pot's bottom) on a second bracket, beside the fork
+REST_YAW = 180.0                        # its tab outward
+PSI_REST = 90.0                         # the tool's yaw in the rest stand's frame: from outside the MiR's end
+TIPS_AT = (-270.0, 90.0)                # PR 647's fingertips in their stand on the cabinet top (ours)
+TIPS_SPIN = 0.0
+BRUSH_TIP = BR.BRUSH_TIP                # the bristles' tips, TCP frame (atom_brush.py)
 
 
-# The anti-static brush (ours; AMAZEMET ships a set of anti-static brushes, 178_manual) is atom_brush.py's since round
-# 14: a long stainless shaft, so the arm stays outside the door while the bristles reach the outlet 400 mm in, with a
-# square grip between two collars at the TCP and a disposable head (bristles along tool -x) at its far end.
-BRUSH_TIP = BR.BRUSH_TIP                # the bristles' tips, TCP frame
-
-
-def cradle_meshes(slot_dir: float) -> pv.PolyData:
-    """A slotted cradle (ours): a ring the container stands in on two rails, a slot in its wall where the fork's
-    prongs pass under the container. Local frame: origin on the cabinet top at the cradle's axis; the slot faces
-    slot_dir (deg about z)."""
-    parts = [pv.Box(bounds=(-80, 80, -80, 80, 0, 3))]
-    for s in (-1, 1):
-        parts.append(pv.Box(bounds=(-60, 60, s * 20 - 8, s * 20 + 8, 3, 22)))       # rails along x (slot at +x)
-    n = 28
-    for k in range(n):
-        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
-        am = (a0 + a1) / 2
-        in_slot = abs(math.atan2(math.sin(am), math.cos(am))) < math.radians(62)
-        z0 = 40.0 if in_slot else 3.0
-        r0, r1 = 69.0, 75.0
-        pts = np.array([[r0 * math.cos(a0), r0 * math.sin(a0)], [r1 * math.cos(a0), r1 * math.sin(a0)],
-                        [r1 * math.cos(a1), r1 * math.sin(a1)], [r0 * math.cos(a1), r0 * math.sin(a1)]])
-        seg = pv.PolyData(np.c_[pts, np.full(4, z0)], faces=[4, 0, 1, 2, 3]).extrude((0, 0, 70.0 - z0), capping=True)
-        parts.append(seg.triangulate())
-    m = parts[0]
-    for p in parts[1:]:
-        m = m.merge(p)
-    return m.triangulate().rotate_z(slot_dir, inplace=False)
-
-
-CRADLE_RAIL_TOP = 22.0                  # the container's bottom stands this far over the cabinet top in the cradle
-
-
-# ------------------------------------------------------------------------------------------------ the flange clamp
-CL_HINGE = np.array([CX + 66.0, 0.0])   # the hinge pin, right side (ours, assumed)
-CL_LUG_X = CX - 74.0                    # the T-bolt's lugs, left side
-
-
-def clamp_meshes() -> dict:
-    """A two-part hinged flange clamp (ours, assumed: the footage only shows it finger-tightened, T5 03:44-04:48):
-    front and back half-rings round the joint, hinged at the right, joined at the left by a T-handle bolt through two
-    lugs. Model frame, closed."""
-    def half(front: bool):
-        th = np.linspace(math.pi, 2 * math.pi, 25) if front else np.linspace(0, math.pi, 25)
-        ring = None
-        for a0, a1 in zip(th[:-1], th[1:]):
-            r0, r1 = 56.5, 64.0
-            pts = np.array([[r0 * math.cos(a0), r0 * math.sin(a0)], [r1 * math.cos(a0), r1 * math.sin(a0)],
-                            [r1 * math.cos(a1), r1 * math.sin(a1)], [r0 * math.cos(a1), r0 * math.sin(a1)]])
-            seg = pv.PolyData(np.c_[pts + (CX, 0), np.full(4, M.CLAMP_Z[0] - 4)], faces=[4, 0, 1, 2, 3]).extrude(
-                (0, 0, M.CLAMP_Z[1] - M.CLAMP_Z[0] + 8), capping=True).triangulate()
-            ring = seg if ring is None else ring.merge(seg)
-        s = -1 if front else 1
-        lug = pv.Box(bounds=(CL_LUG_X - 8, CX - 60, min(s * 2, s * 14), max(s * 2, s * 14), ZC + 4, ZC + 7)).merge(
-            pv.Box(bounds=(CL_LUG_X - 8, CX - 60, min(s * 2, s * 14), max(s * 2, s * 14), ZC - 7, ZC - 4)))   # a slot
-        z_k = (M.CLAMP_Z[0] - 4, ZC) if front else (ZC, M.CLAMP_Z[1] + 4)
-        knuckle = pv.Cylinder(center=(CL_HINGE[0], 0, (z_k[0] + z_k[1]) / 2), direction=(0, 0, 1), radius=6.0,
-                              height=z_k[1] - z_k[0], resolution=20).triangulate()
-        leaf = pv.Box(bounds=(CX + 58, CL_HINGE[0], min(0, s * 6), max(0, s * 6), z_k[0], z_k[1]))
-        return ring.merge(lug.triangulate()).merge(knuckle).merge(leaf.triangulate()).triangulate()
-    bolt = pv.Cylinder(center=(CL_LUG_X, -14.0, ZC), direction=(0, 1, 0), radius=3.5, height=60.0,
-                       resolution=16).triangulate()           # y -44 .. 16
-    tee = pv.Cylinder(center=(CL_LUG_X, -46.0, ZC), direction=(0, 0, 1), radius=4.5, height=38.0,
-                      resolution=16).triangulate()
-    return {"atc clamp front": (half(True), M.STEEL_DK), "atc clamp back": (half(False), M.STEEL_DK),
-            "atc tbolt": (bolt.merge(tee).triangulate(), (0.10, 0.10, 0.11))}
-
-
-TEE = np.array([CL_LUG_X, -46.0, ZC])   # the T-handle's middle
-BOLT_PITCH = 1.25                       # mm per turn (M8, assumed)
-BOLT_TURNS = 0.5
-BOLT_PULL = 24.0                        # mm the bolt slides out once unscrewed: its tip clears the back lug
-
-
-def front_open(deg):
-    """The front half (and the bolt riding on it) swung open about the hinge (z axis at CL_HINGE)."""
-    return R((0, 0, 1), deg, (CL_HINGE[0], CL_HINGE[1], 0))
-
-
-def back_open(deg):
-    return R((0, 0, 1), -deg, (CL_HINGE[0], CL_HINGE[1], 0))
-
-
-# ------------------------------------------------------------------------------------------------ the valve lever
-LEVER_PIVOT = np.array([CX, -94.0, 275.0])   # the container valve's stem, along y (model.py's boss and handle)
-
-
-def valve_lever_mesh() -> pv.PolyData:
-    return pv.Box(bounds=(CX - 4, CX + 85, -100, -88, 269, 281)).triangulate()
-
-
-def lever_rot(closed: float):
-    """closed 0 = open (the model's: along +x), 1 = pulled down 90 deg about the stem: closed (assumed direction,
-    from "pull down and move", T2 53:39)."""
-    return R((0, 1, 0), 90.0 * closed, tuple(LEVER_PIVOT))
-
-
-LEVER_END = np.array([CX + 70.0, -94.0, 275.0])   # where the arm takes the lever
-
-
-def mass_sums() -> dict:
-    ms = M.meshes()
-    vol = {n: abs(ms[n]["whole"].volume) / 1000.0 for n in ("container", "container_handle", "splash_plate")}
-    steel = sum(vol.values()) * STEEL_KG_CM3
-    runs = {"four Al cups (chapter 2)": 0.143, "225 cm3 crucible of Al, as Oct 27": 0.50,
-            "225 cm3 crucible of NAB bronze": 1.6}
-    out = dict(drawn_cm3={k: round(v, 1) for k, v in vol.items()}, container_kg=round(steel, 2),
-               powder_kg=runs, fork_kg=FORK_KG, gripper_payload_kg=GRIPPER_PAYLOAD, ur10e_payload_kg=UR10E_PAYLOAD,
-               note=("Stainless at 7.9 g/cm3 on the model's drawn volumes (a 4 mm wall; its valve drawn as a plain tube, "
-                     "so a real ball valve adds more); powder from chapter 2's sums."))
-    out["worst_on_fork_kg"] = round(steel + max(runs.values()) + FORK_KG, 2)
-    return out
-
-
-# ------------------------------------------------------------------------------------------------ the clip
 def drop_actor(sc, name):
     a = sc.actors.pop(name, None)
     if a is not None:
@@ -201,30 +97,148 @@ def drop_part(sc, part):
         drop_actor(sc, n)
 
 
+# ------------------------------------------------------------------------------------------------ the cup
+def add_pot(sc, grp: str, parent: str, gmat, collar_deg: float, powder: bool):
+    """A pot with its retaining ring (and the run's powder), and its collar as a child group turned collar_deg from
+    home. Meshes in PR 647's seated frame."""
+    sc.add(f"{grp} body", TC.mesh("pot_body"), TC.STEEL, grp, specular=0.55)
+    sc.add(f"{grp} ring", TC.mesh("retaining_ring"), TC.STEEL_DK, grp, specular=0.4)
+    if powder:
+        sc.add(f"{grp} powder", TC.powder_mesh(), TC.POWDER, grp, specular=0.0)
+    sc.parent[grp] = parent
+    sc.gmat[grp] = gmat
+    cg = grp.replace("pot", "collar")
+    sc.add(cg, TC.mesh("collar"), TC.BRONZE, cg, specular=0.6)
+    sc.parent[cg] = grp
+    sc.gmat[cg] = TC.collar_rot(collar_deg)
+
+
+def add_socket_parts(sc, grp: str, body: str, color, pins_color=TC.STEEL_DK):
+    """The adapter or the lid (the same socket, O-ring and pins), in PR 647's frame."""
+    sc.add(f"{grp} body", TC.mesh(body), color, grp, specular=0.5)
+    sc.add(f"{grp} pins", TC.mesh("adapter_pins"), pins_color, grp, specular=0.5)
+    sc.add(f"{grp} oring", TC.mesh("oring_AS568-235"), TC.FKM, grp, specular=0.1)
+    sc.soft = set(getattr(sc, "soft", set())) | {f"{grp} oring"}      # squeezed by the spigot, as drawn
+
+
+def tips_stand_meshes(F_tool0: np.ndarray) -> pv.PolyData:
+    """A stand for PR 647's fingertips (ours), MiR-local: a base under them and a pocket round each one's far end,
+    1 mm clear, from where they are on the open 2F-85 pointing down at F_tool0."""
+    G = UA.gripper_fk(TC.C_OPEN)
+    parts = []
+    los = []
+    for tip, m in TC.fingertip_meshes().items():
+        b = np.asarray(m.transform(F_tool0 @ G[tip], inplace=False).bounds)
+        los.append(b)
+        x0, x1, y0, y1, z0 = b[0] - 1, b[1] + 1, b[2] - 1, b[3] + 1, b[4]
+        w, h = 5.0, 18.0
+        for bb in ((x0 - w, x0, y0 - w, y1 + w), (x1, x1 + w, y0 - w, y1 + w), (x0, x1, y0 - w, y0),
+                   (x0, x1, y1, y1 + w)):
+            parts.append(pv.Box(bounds=(*bb, z0 - 0.5, z0 + h)))
+    lo = np.min([b[0::2] for b in los], 0)
+    hi = np.max([b[1::2] for b in los], 0)
+    top = P.MIR["H"] + P.CAB_H
+    parts.append(pv.Box(bounds=(lo[0] - 12, hi[0] + 12, lo[1] - 12, hi[1] + 12, top, lo[2] - 0.5)))
+    out = parts[0].triangulate()
+    for p in parts[1:]:
+        out = out.merge(p.triangulate())
+    return out
+
+
+def bracket_meshes() -> pv.PolyData:
+    """The fork's and the rest stand's brackets off the cabinet's end (ours), MiR-local."""
+    top = P.MIR["H"] + P.CAB_H
+    fx, fy, fz = FORK_AT
+    rx, ry, rz = REST_AT
+    s = float(np.sign(fx))
+    x0, x1 = s * P.CAB_X, s * (P.CAB_X + 14.0)
+
+    def bx(xa, xb, y0, y1, z0, z1):
+        return pv.Box(bounds=(min(xa, xb), max(xa, xb), y0, y1, z0, z1))
+    parts = [
+        bx(x0, x1, fy - 50.0, fy + 50.0, top - 60.0, fz - 21.0),          # the fork's upright
+        bx(x0, fx - s * 74.0, fy - 50.0, fy + 50.0, fz - 52.0, fz - 40.0),  # its arm, under the fork's closed side
+        bx(x0, rx + s * 92.0, ry - 60.0, ry + 60.0, rz - 27.0, rz - 12.0),  # the rest stand's shelf
+        bx(x0, x1, ry - 60.0, ry + 60.0, top - 60.0, rz - 12.0),          # its upright
+    ]
+    out = parts[0].triangulate()
+    for p in parts[1:]:
+        out = out.merge(p.triangulate())
+    return out
+
+
+def level_move(rb, Tw, max_tilt=1.0, n_chk=41):
+    """update(u): a joint move to the tool pose Tw that keeps the tool level (its y straight down) the whole way, so
+    an open pot in the fingertips stays upright. With the tool level at both ends in the same IK branch, the straight
+    joint line keeps wrist 2's axis vertical and the tool level throughout (shoulder + elbow + wrist 1 stay constant),
+    which a planned move (robot.Robot.joint_to: via poses round obstacles) doesn't. Of the IK solutions at Tw, nearest
+    first, the first whose line holds the tool within max_tilt deg of level and hits nothing (collide.Checker, as now);
+    failing that, the one with the fewest hits, reported."""
+    import collide
+    sc = rb.sc
+    q0 = rb.q.copy()
+    Wr = sc.world(rb.root)
+    sols = collide.ik_all(rb.model, np.linalg.inv(Wr) @ Tw, q0) or [rb.solve(Tw, q0)]
+    cands = []
+    for q in sols:                  # and each wrist joint a turn the other way: the gripper swings round the other side
+        for k3 in (0, -1, 1):
+            for k4 in (0, -1, 1):
+                q1 = np.asarray(q, float).copy()
+                q1[3] += 2 * math.pi * k3
+                q1[4] += 2 * math.pi * k4
+                if np.all(np.abs(q1) <= 2 * math.pi + 1e-9):
+                    cands.append(q1)
+    chk = rb.checker()
+    world = chk.snapshot()
+    best = None
+    for q1 in cands:
+        tilt, hits = 0.0, 0
+        for u in np.linspace(0.0, 1.0, n_chk):
+            q = q0 + (q1 - q0) * u
+            Rt = (Wr @ UA.fk(rb.model, q)["tool0"])[:3, :3]
+            tilt = max(tilt, math.degrees(math.acos(max(-1.0, min(1.0, -float(Rt[2, 1]))))))
+        if tilt > max_tilt:
+            continue
+        what = set()
+        for u in np.linspace(0.0, 1.0, n_chk)[1:-1]:
+            h = chk.collisions(q0 + (q1 - q0) * u, rb.close, world)
+            hits += len(h)
+            what |= {(x[0], x[1], x[2]) for x in h}
+        if best is None or hits < best[1]:
+            best = (q1, hits, tilt, sorted(what)[:8])
+        if hits == 0:
+            break
+    if best is None:
+        raise ValueError(f"{sc.label}: no IK branch at the goal keeps the tool level from here")
+    q1, hits, tilt, what = best
+    print(f"{sc.name} {sc.label}: level move, the tool within {tilt:.2f} deg of level, {hits} hit(s) on the way"
+          + (f": {what}" if what else ""), flush=True)
+
+    def up(u):
+        rb.set(q0 + (q1 - q0) * u)
+    return up
+
+
 def main():
-    sc, ma, mb = AB.build(NAME, TITLE)
-    rb, rbB = ma.rb, mb.rb
-    sums = mass_sums()
+    sc, ma, _ = AB.build(NAME, TITLE, mirs=1)
+    rb = ma.rb
     AB.set_joints(sc, lid=0.0, latch=0.0, loop=0.0, bolt=1.0, door=1.0, clamp0=1.0, clamp1=1.0)
-    for n in ("container_handle", "flange_clamp", "flange_clamp_b"):
+    for n in OLD_STACK:
         drop_part(sc, n)
-    ms = M.meshes()
-    # the container's valve lever as its own group, riding on the container
-    sc.add("atc lever", valve_lever_mesh(), M.RED, "atc lever")
-    sc.parent["atc lever"] = AB.g("container")
-    sc.gmat["atc lever"] = np.eye(4)
-    # the clamp
-    for name, (mesh, col) in clamp_meshes().items():
-        sc.add(name, mesh, col, name, specular=0.4)
-        sc.parent[name] = "rp"
-        sc.gmat[name] = np.eye(4)
-    sc.parent["atc tbolt"] = "atc clamp front"
+    # DAL's cone, and PR 647's adapter on its KF-50 flange (PR 647's frame -> the model's: twist_cup.OFF)
+    sc.add("tc cone", TC.mesh("machine_cone"), TC.CONE_C, "tc cone", specular=0.35)
+    sc.parent["tc cone"] = "rp"
+    sc.gmat["tc cone"] = T(tuple(TC.OFF))
+    add_socket_parts(sc, "tc adapter", "adapter", TC.STEEL)
+    sc.parent["tc adapter"] = "rp"
+    sc.gmat["tc adapter"] = T(tuple(TC.OFF))
+    # the full pot, locked: hanging on the pins (twist_cup.SEATED_HANG), its collar at 45 deg
+    add_pot(sc, "tc pot1", "tc adapter", T((0.0, 0.0, -TC.SEATED_HANG)), TC.TWIST, powder=True)
     # the paper under the door's opening (DAL SOP Powder Collection 1)
     sc.add("atc paper", pv.Box(bounds=(-700, -120, -260, 140, 0.5, 1.5)).translate(tuple(AB.RP), inplace=False),
            (0.97, 0.97, 0.95), "floor", ambient=0.6)
     # dust on the cone, the bowl and the view port's glass: fades as it is brushed
     dust = {}
-    zc = M.chamber_floor(60.0) + 1.0
     dust["cone"] = pv.Box(bounds=(-80, 200, -95, 95, -0.8, 0.8)).rotate_y(45.0, inplace=False).translate(
         (60.0 + 0.5, 0.0, M.chamber_floor(60.0) + 1.2), inplace=False)
     dust["bowl"] = pv.Disc(center=(CX, 0, 429.5), inner=8.0, outer=47.0, normal=(0, 0, 1), c_res=48).triangulate()
@@ -235,18 +249,10 @@ def main():
                specular=0.0)
     sc.fluids = set(getattr(sc, "fluids", set())) | {f"atc dust {k}" for k in dust}
 
-    # MiR 1: the brush on a rest, the cap on a peg, a slotted cradle (for the full container) in place of its ring
+    # MiR250 1: the brush on its rest (round 14), and for the cup the lid fork with a clean lid, the rest stand with a
+    # clean pot, and PR 647's fingertips in their stand
     drop_actor(sc, "amr/cradle")
-    cx_l, cy_l, cz_l = AA.CRADLE_AT
-    sc.add("atc cradle A", cradle_meshes(0.0).translate((cx_l, cy_l, cz_l), inplace=False), (0.30, 0.32, 0.36),
-           "amr")
-    seatA = np.array([cx_l, cy_l, cz_l + CRADLE_RAIL_TOP])
     top = P.MIR["H"] + P.CAB_H
-    # Round 14 (Sterling, PR #318, 2026-11-20: "not much of an automation-friendly grip for the gripper. Seems like it
-    # would slip out"; "Cross-contamination for the anti-static brush ... Disposable heads?"): the brush is a tool with
-    # a square grip between two collars, it lies one way only on V-blocks (a fin in a slot), and its head is
-    # disposable, one per run, pushed onto a spigot from a spring-fed magazine and stripped into a grounded can
-    # (atom_brush.py). It lies along MiR-local x (tool y along local +x, tool z down), as round 12's did.
     for name, (mesh, col) in BR.brush_meshes().items():
         sc.add(name, mesh, col, "atc brush", specular=0.35)
     brush_home = BR.rest_pose_local(top)
@@ -274,51 +280,53 @@ def main():
         else:
             sc.parent[grp] = "amr"
             sc.gmat[grp] = BR.head_slot_local(k, top)
-    cap_at = np.array([-250.0, 150.0, top])
-    sc.add("atc cap peg", pv.Cylinder(center=(cap_at[0], cap_at[1], top + 20), direction=(0, 0, 1), radius=30.0,
-                                      height=40.0, resolution=36).triangulate(), (0.30, 0.32, 0.36), "amr")
-    cap = pv.Cylinder(center=(0, 0, 5), direction=(0, 0, 1), radius=56.0, height=10.0, resolution=48).triangulate()
-    cap = cap.merge(pv.Cylinder(center=(0, 0, 22), direction=(0, 0, 1), radius=10.0, height=24.0,
-                                resolution=24).triangulate())
-    sc.add("atc cap", cap, (0.85, 0.20, 0.15), "atc cap")
-    sc.parent["atc cap"] = "amr"
-    sc.gmat["atc cap"] = T((cap_at[0], cap_at[1], top + 40.0))
-    # MiR 2: the fork in a stand, the clean container in a slotted cradle
-    for name, (mesh, col) in fork_meshes().items():
-        sc.add(name, mesh, col, "atc fork", specular=0.4)
-    fork_home_local = T((-300.0, -200.0, top + FORK_STEM + 12.0)) @ np.diag([1.0, -1.0, -1.0, 1.0])
-    sc.parent["atc fork"] = "amrB"
-    sc.gmat["atc fork"] = fork_home_local
-    for k, xs in enumerate((-22.0, 12.0)):
-        sc.add(f"atc fork stand {k}", pv.Box(bounds=(xs, xs + 10, -18, 18, 0, 80)).translate((-300.0, -200.0, top),
-                                                                                          inplace=False),
-               (0.30, 0.32, 0.36), "amrB")
-    sc.add("atc cradle B", cradle_meshes(90.0).translate((cx_l, cy_l, cz_l), inplace=False), (0.30, 0.32, 0.36),
-           "amrB")
-    seatB = np.array([cx_l, cy_l, cz_l + CRADLE_RAIL_TOP])
-    for n in ("container", "splash_plate"):
-        sc.add(f"atc c2 {n}", ms[n]["whole"], ms[n]["color"], "atc c2")
-    sc.add("atc c2 lever", valve_lever_mesh(), M.RED, "atc c2 lever")
-    sc.parent["atc c2 lever"] = "atc c2"
-    sc.gmat["atc c2 lever"] = lever_rot(1.0)               # its valve shut while it travels
-    sc.parent["atc c2"] = "amrB"
-    sc.gmat["atc c2"] = T(seatB) @ R((0, 0, 1), 90.0) @ T((-CX, 0.0, -Z0))    # its valve 90 deg from the fork's stem, as installed
+    sc.add("tc brackets", bracket_meshes(), (0.30, 0.32, 0.36), "amr", specular=0.3)
+    sc.add("tc fork", TC.mesh("lid_fork"), TC.ALU, "tc fork", specular=0.4)
+    sc.parent["tc fork"] = "amr"
+    sc.gmat["tc fork"] = T(FORK_AT) @ R((0, 0, 1), FORK_YAW)
+    add_socket_parts(sc, "tc lid", "lid", TC.ALU)
+    sc.add("tc lid valve", TC.lid_valve_mesh(), (0.78, 0.66, 0.32), "tc lid", specular=0.5)
+    sc.parent["tc lid"] = "tc fork"
+    sc.gmat["tc lid"] = np.eye(4)
+    sc.add("tc rest", TC.mesh("rest_stand"), (0.35, 0.36, 0.38), "tc rest", specular=0.3)
+    sc.parent["tc rest"] = "amr"
+    sc.gmat["tc rest"] = T(REST_AT) @ R((0, 0, 1), REST_YAW)
+    # the clean pot on it, its collar turned so that the tool takes it at PSI_REST (collar = yaw + 22.5)
+    add_pot(sc, "tc pot2", "tc rest", T((0.0, 0.0, -TC.POT_BOTTOM)), PSI_REST - TC.NOTCH0, powder=False)
+    # PR 647's fingertips, in a stand where the open 2F-85 pointing down takes them (FingerSet: they ride on its
+    # fingertips once fitted, as chapter 5's specimen fingers do)
+    tips_tcp = P.tcp_frame((TIPS_AT[0], TIPS_AT[1], 0.0), (0.0, 0.0, -1.0), TIPS_SPIN)
+    G_open = UA.gripper_fk(TC.C_OPEN)
+    reach = TC.Z_AX + 19.0                              # tool0 to the fingertips' far ends (PR 647's y_front 19)
+    tool0_z = top + 12.0 + reach
+    tips_tcp[2, 3] = tool0_z - UA.TCP_MM
+    F_tool0 = tips_tcp @ T((0.0, 0.0, -UA.TCP_MM))
+    sc.add("tcf stand", tips_stand_meshes(F_tool0), (0.30, 0.32, 0.36), "amr", specular=0.3)
+    sc.parent["tcf"] = "amr"
+    sc.gmat["tcf"] = T((TIPS_AT[0], TIPS_AT[1], top))
+    tcf_parts = {}
+    for tip, mesh in TC.fingertip_meshes().items():
+        grp = f"tcf_{tip}"
+        sc.add(f"tcf {tip}", mesh, (0.66, 0.70, 0.78), grp, specular=0.5)
+        sc.parent[grp] = "tcf"
+        sc.gmat[grp] = np.linalg.inv(T((TIPS_AT[0], TIPS_AT[1], top))) @ F_tool0 @ G_open[tip]
+        tcf_parts[tip] = grp
+    fs = RB.FingerSet(rb, "tcf", tcf_parts)
     AB.mir_at(ma, A_LEFT)
-    AB.mir_at(mb, B_FRONT)
     if __import__("os").environ.get("ATOM_COMBINED_AUDIT") and not (PREVIEW or AUDIT):
         import collide                      # the ARM_AUDIT=1 checks run alongside the render: one pass for both
         sc.auditor = collide.Auditor(sc)
         sc.frame_hooks.append(sc.auditor)
 
     def rows(**kw):
-        base = dict(Chamber="vented, open, cold", Container=None, Valve=None, Clamp=None, Arm_1=None, Arm_2=None)
+        base = dict(Chamber="vented, open, cold", Pot=None, Collar=None, Lid=None, Arm=None)
         base.update(kw)
         AB.caption_rows(sc, **base)
 
     CAM_DOOR = AB.cam((-950, -1550, 1700), (-250, -100, 850))
     CAM_IN = AB.cam((120, -1350, 950), (110, 0, 640))       # the chamber's front half cut away (set_cut) to see in
-    CAM_CONT = AB.cam((480, -1500, 1300), (300, -70, 260))
-    CAM_WIDE = AB.cam((900, -2800, 1800), (100, -300, 500))
+    CAM_WIDE = AB.cam((1500, -2700, 1700), (350, -500, 500))
+    CAM_END = AB.cam((-1500, -2400, 1450), (60, -520, 520))  # the cup on the machine and the lidded pot on the MiR
     sc.cam = CAM_DOOR
 
     # ---------------------------------------------------------------- 1. the state
@@ -333,29 +341,31 @@ def main():
     CAM_GRIP = mir_cam((-520.0, -690.0, zr + 300.0), (-230.0, -190.0, zr - 15.0))     # the grip on its rest
     CAM_REST = mir_cam((150.0, -1100.0, zr + 450.0), (150.0, -190.0, zr))               # the whole brush, the pocket
     CAM_STATION = mir_cam((600.0, -700.0, zr + 380.0), (350.0, -130.0, zr + 40.0))     # the can and its bar
-    rows(Container="under the outlet, full", Valve="open", Clamp="closed", Arm_1="parked", Arm_2="parked",
+    rows(Pot="locked on, full", Collar="locked (45 deg)", Lid="clean, in the fork on MiR250 1", Arm="parked",
          Brush="on its rest, a fresh head on")
     cap1 = ("After the run: cold, vented (Pressure Control off, Vent Valve), the door's two clamps swung off, then the "
-            "door opened (178_sop After a run; T2 39:00). Paper under the opening catches what falls (DAL SOP 1).")
-    sc.step("1/6", cap1, 2.4, None, hold=1.2,
+            "door opened (178_sop After a run; T2 39:00). Paper under the opening catches what falls (DAL SOP 1). "
+            "Under the cone: DAL's twist-collar cup (PR 647), its pot locked on.")
+    sc.step("1/8", cap1, 2.4, None, hold=1.2,
             labels=[("powder on the cone, bowl, view port", tuple(AB.W((80, -40, 640))), (0.62, 0.20)),
                     ("anti-static brush on its rest, a fresh head on (ours)", tuple(L((40.0, -190.0, zr + 20.0))),
-                     (0.10, 0.62))])
+                     (0.10, 0.62)),
+                    ("twist-collar cup (DAL PR 647)", tuple(AB.W((CX, -60.0, 170.0))), (0.70, 0.62))])
 
     # ---------------------------------------------------------------- 2. the brush
     brush_w = sc.world("atc brush")
     pre = T((0, 0, 120)) @ brush_w
-    rows(Arm_1="takes the brush")
-    cap2 = ("Arm 1 takes the brush by its grip (ours): a square block between two collars. Flat pads on flat faces "
+    rows(Arm="takes the brush")
+    cap2 = ("The arm takes the brush by its grip (ours): a square block between two collars. Flat pads on flat faces "
             "can't turn on it, and the collars, 1 mm clear of the fingertips, stop it sliding along the fingers or "
             "pivoting out of them. On its rest it lies one way only: two V-blocks, and a fin under the shaft in a slot.")
-    sc.step("2/6", cap2, 2.4, AB.both(rb.joint_to(Tw=pre), rb.grip_to(0.3)), hold=0.05, cam_to=CAM_GRIP,
+    sc.step("2/8", cap2, 2.4, AB.both(rb.joint_to(Tw=pre), rb.grip_to(0.3)), hold=0.05, cam_to=CAM_GRIP,
             labels=[("square grip between two collars (ours)", tuple(L((BR.REST[0], BR.REST[1], zr + 22.0))),
                      (0.08, 0.20)),
                     ("fin in the rest's slot: one way only", tuple(L((-200.0, -190.0, zr - 28.0))), (0.08, 0.74)),
                     ("V-blocks", tuple(L((-190.0, -170.0, zr - 12.0))), (0.66, 0.78))])
-    sc.step("2/6", cap2, 0.8, rb.line_to(brush_w), hold=0.05)
-    sc.step("2/6", cap2, 0.4, rb.grip_to(LT.close_for_gap(BR.GRIP_CLOSE_GAP)), hold=0.8)
+    sc.step("2/8", cap2, 0.8, rb.line_to(brush_w), hold=0.05)
+    sc.step("2/8", cap2, 0.4, rb.grip_to(LT.close_for_gap(BR.GRIP_CLOSE_GAP)), hold=0.8)
     rb.grasp("atc brush")
     f_lift = rb.line_to(pre)
     feed0 = {k: sc.gmat[f"atc head{k}"].copy() for k in (2, 3)}
@@ -369,7 +379,7 @@ def main():
     cap2b = ("It lifts the brush out with a fresh head on: one head per run (ours). Its spring slides the magazine's "
              "next head into the rest's pocket, ready for the end of this run.")
     rows(Brush="fresh head on; the next one in the pocket")
-    sc.step("2/6", cap2b, 1.8, lift_feed, hold=0.5, cam_to=CAM_REST,
+    sc.step("2/8", cap2b, 1.8, lift_feed, hold=0.5, cam_to=CAM_REST,
             labels=[("fresh head: orange ferrule on a spring-detent spigot", tuple(L((360.0, -190.0, zr + 150.0))),
                      (0.62, 0.20)),
                     ("magazine, spring-fed (ours)", tuple(L((360.0, -300.0, zr + 10.0))), (0.70, 0.66))])
@@ -404,15 +414,15 @@ def main():
     bowl = [tcp_for_tip((CX - 20 + 12 * math.cos(a), 12 * math.sin(a), 448.0), hb, (-0.665, 0.0, -0.747))
             for a in np.linspace(math.pi, 3 * math.pi, 13)]
     entry = tcp_for_tip((-60.0, 0.0, 860.0), hy, nz)
-    rows(Arm_1="brushing", Brush="in use")
-    cap3 = ("It brushes the powder down the cone into the container, then round the catch bowl, in a circle (178_sop "
+    rows(Arm="brushing", Brush="in use")
+    cap3 = ("It brushes the powder down the cone into the pot, then round the catch bowl, in a circle (178_sop "
             "After a run 2; T2 43:37, T4 08:47). The view port is not brushed here: from the door the grip meets the "
             "stack on the open door.")
     # round 15 (PR #318): from A_LEFT's new spot (70 mm further forward, off the vacuum pump) the nearest clear branch
     # at the entry ended the bowl's circle with the forearm on MiR250 1's cabinet: take the branch that is clear down
     # the whole path (alloy_atomize.path_branch, as chapter 2's tong)
     q_entry = AA.path_branch(rb, sc, [entry] + cone + bowl, rb.close)
-    sc.step("3/6", cap3, 2.4, AB.both(rb.joint_to(q1=q_entry), lambda u: AA.set_cut(sc, u, AA.CH_G)), hold=0.05,
+    sc.step("3/8", cap3, 2.4, AB.both(rb.joint_to(q1=q_entry), lambda u: AA.set_cut(sc, u, AA.CH_G)), hold=0.05,
             cam_to=CAM_IN)
     f_cone = AA.follow(rb, [entry] + cone)
 
@@ -423,15 +433,15 @@ def main():
         f_cone(u)
         sc.alpha["atc dust cone"] = 1.0 - window(u, 0.15, 1.0)
         bristles(0.6 * window(u, 0.1, 1.0))
-    sc.step("3/6", cap3, 4.5, brush_cone, hold=0.05)
+    sc.step("3/8", cap3, 4.5, brush_cone, hold=0.05)
     f_bowl = AA.follow(rb, [cone[-1]] + bowl)
 
     def brush_bowl(u):
         f_bowl(u)
         sc.alpha["atc dust bowl"] = 1.0 - window(u, 0.2, 1.0)
         bristles(0.6 + 0.4 * window(u, 0.1, 1.0))
-    sc.step("3/6", cap3, 3.6, brush_bowl, hold=0.05)
-    sc.step("3/6", cap3, 1.6, rb.joint_to(Tw=entry), hold=0.05)
+    sc.step("3/8", cap3, 3.6, brush_bowl, hold=0.05)
+    sc.step("3/8", cap3, 1.6, rb.joint_to(Tw=entry), hold=0.05)
 
     # ---------------------------------------------------------------- 4. the used head off, a fresh one on
     Wm = sc.world("amr")                              # MiR250 1 stays put until step 5
@@ -457,17 +467,17 @@ def main():
     cap4 = ("The used head goes into a grounded waste can on MiR250 1 (ours). The shaft drops into the slot of a "
             "stripper bar across the can's mouth and pulls back: the bar holds the head's orange ferrule, the head "
             "comes off the spigot's spring detent and falls into the can, with this run's powder on it.")
-    rows(Arm_1="the used head off", Brush="dusty head: into the waste")
+    rows(Arm="the used head off", Brush="dusty head: into the waste")
     # round 15 (PR #318): with the base cameras' mast back on the MiR's back-left corner, the branch picked at the
     # stripper put wrist 1 into the mast as the shaft pulled back (the r15 render stopped here); take the branch that is
     # clear through the drop, the pull and the lift (alloy_atomize.path_branch), and the same for the rest below
     q_strip = AA.path_branch(rb, sc, [strip_w(dz=60.0), strip_w(), strip_w(dx=-BR.STRIP_PULL),
                                       strip_w(dx=-BR.STRIP_PULL, dz=60.0)], rb.close)
-    sc.step("4/6", cap4, 2.8, AB.both(rb.joint_to(q1=q_strip), lambda u: AA.set_cut(sc, 1.0 - u, AA.CH_G)),
+    sc.step("4/8", cap4, 2.8, AB.both(rb.joint_to(q1=q_strip), lambda u: AA.set_cut(sc, 1.0 - u, AA.CH_G)),
             hold=0.05, cam_to=CAM_STATION,
             labels=[("waste can, bonded to the MiR (ours)", can_lbl, (0.72, 0.70)),
                     ("stripper bar", tuple(L((BR.BAR_X[1], cy_c - 30.0, top + BR.STRIP[2] + 20.0))), (0.70, 0.30))])
-    sc.step("4/6", cap4, 1.0, rb.line_to(strip_w()), hold=0.1)
+    sc.step("4/8", cap4, 1.0, rb.line_to(strip_w()), hold=0.1)
     pull = rb.line_to(strip_w(dx=-BR.STRIP_PULL))
     off_at = 3.0 / BR.STRIP_PULL                      # the ferrule meets the bar 3 mm into the pull
     st_h = {"off": False}
@@ -481,313 +491,276 @@ def main():
             checkers_reread()
             st_h["off"] = True
         pull(u)
-    sc.step("4/6", cap4, 1.4, strip, hold=0.1)
+    sc.step("4/8", cap4, 1.4, strip, hold=0.1)
     W_off = sc.world("atc head1")
     drop = BR.STRIP[2] - BR.BLOCK["z"][1] - 1.5        # its block's end down onto the can's floor
 
     def fall(u):
         sc.gmat["atc head1"] = T((0.0, 0.0, -drop * u * u)) @ W_off
-    sc.step("4/6", cap4, 0.6, fall, hold=0.3)
+    sc.step("4/8", cap4, 0.6, fall, hold=0.3)
     Wh = sc.world("atc head1")
     sc.parent["atc head1"] = "amr"
     sc.gmat["atc head1"] = AA.inv(sc.world("amr")) @ Wh
-    sc.step("4/6", cap4, 0.8, rb.line_to(strip_w(dx=-BR.STRIP_PULL, dz=60.0)), hold=0.05)
+    sc.step("4/8", cap4, 0.8, rb.line_to(strip_w(dx=-BR.STRIP_PULL, dz=60.0)), hold=0.05)
     cap4b = (f"A fresh head on: the headless shaft goes down onto its rest {BR.PUSH:.0f} mm short and pushes along its "
              "axis onto the head waiting in the pocket, until the detent clicks. One head per run, so no bristle "
              "that touched this alloy touches the next, and nothing is washed: an ultrasonic IPA bath would put "
              "reactive fines in a solvent, needs drying, and can't show the bristles' roots are clean.")
-    rows(Arm_1="a fresh head on", Brush="headless, to its rest")
+    rows(Arm="a fresh head on", Brush="headless, to its rest")
     q_rest = AA.path_branch(rb, sc, [rest_w(dx=-BR.PUSH, dz=60.0), rest_w(dx=-BR.PUSH), rest_w(dx=-BR.PUSH_SHORT),
                                      T((0, 0, 120)) @ rest_w(dx=-BR.PUSH_SHORT)], rb.close)
-    sc.step("4/6", cap4b, 2.6, rb.joint_to(q1=q_rest), hold=0.05, cam_to=CAM_REST,
+    sc.step("4/8", cap4b, 2.6, rb.joint_to(q1=q_rest), hold=0.05, cam_to=CAM_REST,
             labels=[("next head, in the rest's pocket", tuple(L((360.0, -190.0, zr + 10.0))), (0.66, 0.24))])
-    sc.step("4/6", cap4b, 1.0, rb.line_to(rest_w(dx=-BR.PUSH)), hold=0.1)
-    sc.step("4/6", cap4b, 1.4, rb.line_to(rest_w(dx=-BR.PUSH_SHORT)), hold=0.3)
+    sc.step("4/8", cap4b, 1.0, rb.line_to(rest_w(dx=-BR.PUSH)), hold=0.1)
+    sc.step("4/8", cap4b, 1.4, rb.line_to(rest_w(dx=-BR.PUSH_SHORT)), hold=0.3)
     Wh2 = sc.world("atc head2")
     sc.parent["atc head2"] = "atc brush"
     sc.gmat["atc head2"] = AA.inv(sc.world("atc brush")) @ Wh2
     checkers_reread()
     rows(Brush="on its rest, a fresh head on")
     rb.release("amr")
-    sc.step("4/6", cap4b, 0.4, rb.grip_to(0.3), hold=0.05)
-    sc.step("4/6", cap4b, 0.7, rb.line_to(T((0, 0, 120)) @ rest_w(dx=-BR.PUSH_SHORT)), hold=0.05)
+    sc.step("4/8", cap4b, 0.4, rb.grip_to(0.3), hold=0.05)
+    sc.step("4/8", cap4b, 0.7, rb.line_to(T((0, 0, 120)) @ rest_w(dx=-BR.PUSH_SHORT)), hold=0.05)
 
-    # ---------------------------------------------------------------- 5. the dust settles
-    def settle(u):
-        rows(Container="dust settling", Arm_1="parked", Clock=f"{60 * u:4.0f} s of 60")
-    cap5 = "The dust settles for a minute before anyone reaches in again (178_sop After a run 2; T2 50:32). Time-lapse."
-    sc.step("5/6", cap5, 2.4, AB.both(rb.joint_to(np.radians(AA.A.PARK_DEG)), settle), hold=0.4)
-    rows(Container="under the outlet, full", Arm_1="to the container")
-    drive, secs = AB.mir_drive(ma, A_FRONT)
-    sc.step("5/6", "MiR250 1 drives round to the container.", secs, drive, hold=0.1, cam_to=CAM_CONT)
 
-    # ---------------------------------------------------------------- 6. the valve shut
-    lev_g0 = AB.tcp(tuple(LEVER_END), (0.0, 1.0, 0.0), 90.0)       # from the front, fingers across the bar (vertical)
-    def lever_pose(c):
-        return T(AB.RP) @ lever_rot(c) @ T(-AB.RP) @ lev_g0
-    cap6 = ("Arm 1 closes the container's valve: its lever pulled down a quarter turn (\"pull down and move\", T2 "
-            "53:39). Shut, it keeps the argon in the container's bottom (T6 00:03).")
-    rows(Arm_1="closing the valve")
-    # the fingers open only 12 mm over the 12 mm bar: opened to 62 mm, the upper one met the chamber's outlet above it
-    lev_open = LT.close_for_gap(24.8)
-    sc.step("6/6", cap6, 2.2, AB.both(rb.joint_to(Tw=lever_pose(0.0) @ T((0, 0, -90))), rb.grip_to(lev_open)),
+    # ---------------------------------------------------------------- 5. the dust settles; PR 647's fingertips on
+    def Ts_tips():
+        return sc.world("amr") @ tips_tcp
+
+    def take(g):
+        """The fingertips have closed on group g: the arm holds g from here, and the fingertips ride on it."""
+        rb.release(None)
+        rb.grasp(g)
+        rb.reparent("tcf", g)
+
+    def give(g, parent):
+        """g goes to `parent`; the arm holds the fingertips again."""
+        rb.release(parent)
+        rb.grasp("tcf")
+
+    def clock(t0, t1, **kw):
+        def up(u):
+            rows(**dict(kw, Clock=f"{t0 + (t1 - t0) * u:4.0f} s of 60"))
+        return up
+
+    def cam_tips():
+        return mir_cam((-130.0, -680.0, top + 640.0), (-270.0, 90.0, top + 70.0))
+    CAM_TIPS = cam_tips()
+    st5 = dict(Pot="locked, dust settling", Collar="locked (45 deg)", Lid="clean, in the fork on MiR250 1",
+               Arm="fitting PR 647's fingertips")
+    cap5 = ("The dust settles for a minute before anyone reaches in again (178_sop After a run 2; T2 50:32), the pot "
+            "still locked and sealed on its O-ring. Meanwhile the arm fits PR 647's fingertips for the collar: here "
+            "they slip over the 2F-85's own from a stand (ours; PR 647's option is a second 2F-85 on a tool changer).")
+    Ts = Ts_tips()
+    sc.step("5/8", cap5, 2.0, AB.both(rb.joint_to(Tw=T((0.0, 0.0, 90.0)) @ Ts), rb.grip_to(TC.C_OPEN),
+                                      clock(0, 20, **st5)), hold=0.05, cam_to=CAM_TIPS,
+            labels=[("PR 647's fingertips, in their stand (stand ours)", tuple(L((TIPS_AT[0], TIPS_AT[1], top + 40.0))),
+                     (0.10, 0.70))])
+    sc.step("5/8", cap5, 0.9, AB.both(rb.line_to(Ts), clock(20, 32, **st5)), hold=0.05)
+    rb.grasp("tcf")
+    fs.on = True
+    sc.step("5/8", cap5, 0.8, AB.both(rb.line_to(T((0.0, 0.0, 90.0)) @ Ts), clock(32, 42, **st5)), hold=0.05,
+            labels=[])
+    st5["Arm"] = "PR 647's fingertips on"
+    sc.step("5/8", cap5, 1.6, AB.both(rb.joint_to(np.radians(AA.A.PARK_DEG)), clock(42, 60, **st5)), hold=0.3)
+    rows(Pot="locked, settled", Collar="locked (45 deg)", Lid="clean, in the fork on MiR250 1",
+         Arm="parked, PR 647's fingertips on")
+    drive, secs = AB.mir_drive(ma, A_CUP)
+    sc.step("5/8", "MiR250 1 drives round to the front of the cup.", secs, drive, hold=0.2, cam_to=CAM_END)
+
+    # ---------------------------------------------------------------- 6. the pot unlocked and slid out
+    S_m = sc.world("tc adapter")                          # PR 647's frame at the adapter, world
+
+    def TCPm(psi, S=None, dy=0.0, dz=0.0, back=0.0, low=0.0):
+        """The TCP for PR 647's grip: its fingertips' mid-plane on the pot's axis at frame S (default the adapter),
+        the tool's yaw psi there (twist_cup.grasp_frame), the pot dz over seated, dy along S's y, `back` mm back
+        along the approach, `low` mm under the collar."""
+        return TC.tcp_for(TC.grasp_frame(S_m if S is None else S, psi, dy, dz, back, low))
+
+    def dz_t(phi):
+        """The pot's height over seated as its collar turns: on the helix, the dwell, then 1 mm down into the notch,
+        hanging on the pins there (twist_cup.SEATED_HANG)."""
+        return TC.pot_dz(phi) - TC.SEATED_HANG * float(np.clip((phi - 42.03) / 2.97, 0.0, 1.0))
+
+    hang = -TC.SEATED_HANG
+    # the 2F-85's linkage swings its fingertips 2.4 mm back along the approach as it opens from PR 647's 79 mm gap to
+    # its 85: while open at the collar, the tool goes that much further in, so the ribs stay over the notches
+    FWD = float(UA.gripper_fk(TC.C_CLOSED)["left_finger_tip"][2, 3] - UA.gripper_fk(TC.C_OPEN)["left_finger_tip"][2, 3])
+    psiL = TC.psi_for_twist(TC.TWIST)                       # 22.5: the tool's yaw on a locked collar
+    psiH = TC.psi_for_twist(0.0)                            # -22.5: on a collar at home
+    CAM_CUP = AB.cam((-330.0, -470.0, 360.0), (288.0, -70.0, 150.0))
+    CAM_CUP_R = AB.cam((760.0, -520.0, 330.0), (288.0, -70.0, 150.0))
+    CAM_CUP_LS = AB.cam((-430.0, -160.0, 270.0), (288.0, -40.0, 150.0))      # from the left: the tool sweeps the front
+    CAM_SLIDE = AB.cam((-420.0, -980.0, 640.0), (288.0, -200.0, 180.0))
+    AA.set_cut(sc, 0.0, AA.CH_G)
+    st6 = dict(Pot="locked on, full", Collar="locked (45 deg)", Vented="yes (pressure switch)",
+               Pot_temp="54 C at its bottom: under 60", Arm="to the cup")
+    rows(**st6)
+    cap6 = ("The collar is turned only when both interlocks pass (PR 647): the chamber vented (a pressure switch) and "
+            "the pot's bottom under 60 C. The fingertips go in open and 4.5 mm low, touch off up under the collar and "
+            "close: a ledge under it, a rib in one of its notches.")
+    sc.step("6/8", cap6, 2.8, AB.both(rb.joint_to(Tw=TCPm(psiL, dz=hang, back=TC.TOOL_IN, low=TC.ENGAGE)),
+                                      rb.grip_to(TC.C_OPEN)), hold=0.1, cam_to=CAM_CUP,
+            labels=[("adapter on the cone's KF-50 flange (PR 647)", tuple(AB.W((CX - 40.0, -40.0, 205.0))),
+                     (0.08, 0.18)),
+                    ("collar, bronze: turned 45 deg to lock", tuple(AB.W((CX - 50.0, -30.0, 172.0))), (0.08, 0.80)),
+                    ("pot, steel, full of powder", tuple(AB.W((CX + 40.0, -40.0, 90.0))), (0.70, 0.82))])
+    sc.step("6/8", cap6, 1.1, rb.line_to(TCPm(psiL, dz=hang, low=TC.ENGAGE, back=-FWD)), hold=0.05)
+    sc.step("6/8", cap6, 0.5, rb.line_to(TCPm(psiL, dz=hang, back=-FWD)), hold=0.05)
+    sc.step("6/8", cap6, 0.4, AB.both(rb.line_to(TCPm(psiL, dz=hang)), rb.grip_to(TC.C_CLOSED)), hold=0.3)
+    take("tc pot1")
+    phis = np.linspace(TC.TWIST, 0.0, 46)
+    f_un = AA.follow(rb, [TCPm(TC.psi_for_twist(p), dz=dz_t(p)) for p in phis])
+    st6.update(Arm="turning the collar")
+
+    def unlock(u):
+        f_un(u)
+        p = TC.TWIST * (1.0 - u)
+        rows(**dict(st6, Collar=f"{p:4.1f} deg" + (": out of its notch" if 40 < p < 44 else ""),
+                    Torque="3.7 N m greased, 8.9 dry; the arm stops at 9"))
+    cap6b = ("It turns the collar back 45 deg: up 1 mm out of its notch, then down the three helical slots, the pot "
+             "following them 6 mm down (3.7 N m greased, 8.9 dry; PR 647). The arm's limit is 9 N m.")
+    sc.step("6/8", cap6b, 2.8, unlock, hold=0.3, cam_to=CAM_CUP_R)
+    st6.update(Pot="unlocked", Collar="home (0 deg)", Arm="sliding the pot out", Torque=None)
+    rows(**st6)
+    cap6c = ("It lowers the pot 18.5 mm, out of the socket and off the pins, and slides it out to the front between "
+             "the base frame's rails. From here the pot is open: no valve, until the lid is on.")
+    sc.step("6/8", cap6c, 0.8, rb.line_to(TCPm(psiH, dz=-TC.DROP)), hold=0.05)
+    t_open = {"t": 0.0}
+
+    tilt = {}
+
+    def tilt_of(g):
+        """How far group g's axis is off vertical (deg), kept as the largest seen per group."""
+        z = sc.world(g)[:3, 2]
+        a = math.degrees(math.acos(max(-1.0, min(1.0, float(z[2])))))
+        tilt[g] = max(tilt.get(g, 0.0), a)
+
+    def opened(secs, f):
+        t0 = t_open["t"]
+        t_open["t"] += secs
+
+        def up(u):
+            f(u)
+            tilt_of("tc pot1")
+            rows(**dict(st6, Open_pot=f"{t0 + secs * u:4.1f} s in the clip"))
+        return up
+    sc.step("6/8", cap6c, 1.6, opened(1.6, rb.line_to(TCPm(psiH, dy=TC.PULL_OUT_Y, dz=-TC.DROP))), hold=0.1,
+            cam_to=CAM_SLIDE)
+
+    # ---------------------------------------------------------------- 7. to the lid fork, the lid locked on
+    S_f = sc.world("tc lid")
+    lift = T((0.0, 0.0, 260.0)) @ TCPm(psiH, dy=TC.PULL_OUT_Y, dz=-TC.DROP)
+    F0 = TCPm(psiH, S=S_f, dz=-TC.DROP, back=150.0)
+    CAM_FORK = mir_cam((-1050.0, -520.0, 1250.0), (-470.0, 110.0, 930.0))
+    st7 = dict(st6, Pot="open, full", Arm="carrying the pot")
+    cap7 = ("It carries the open pot to the lid fork on its MiR250, upright and short (PR 647: about 3 m and 15-20 s "
+            "from its cart; ours is closer). Argon is 1.4 times as dense as air, so the pot's top layer is what air "
+            "reaches first.")
+    sc.step("7/8", cap7, 1.0, opened(1.0, rb.line_to(lift)), hold=0.05)
+    sc.step("7/8", cap7, 2.6, opened(2.6, level_move(rb, F0)), hold=0.05, cam_to=CAM_FORK,
+            labels=[("lid fork with a clean lid (PR 647), on a bracket (ours)", tuple(L((FORK_AT[0], FORK_AT[1] + 60.0,
+                                                                                         FORK_AT[2] + 10.0))),
+                     (0.06, 0.16)),
+                    ("rest stand with a clean pot (PR 647)", tuple(L((REST_AT[0], REST_AT[1] - 40.0,
+                                                                      REST_AT[2] + 120.0))), (0.66, 0.80))])
+    sc.step("7/8", cap7, 1.0, opened(1.0, rb.line_to(TCPm(psiH, S=S_f, dz=-TC.DROP))), hold=0.05)
+    sc.step("7/8", cap7, 0.6, opened(0.6, rb.line_to(TCPm(psiH, S=S_f, dz=TC.pot_dz(0.0)))), hold=0.05)
+    f_lk = AA.follow(rb, [TCPm(TC.psi_for_twist(p), S=S_f, dz=dz_t(p)) for p in phis[::-1]])
+    st7["Arm"] = "locking the lid on"
+    cap7b = ("Up into the lid's socket, and the same collar turned 45 deg locks the lid on: the helix draws it up, then "
+             "1 mm down into the notch. Then a person purges it with argon through the lid's check valve (that fitting "
+             "isn't designed yet).")
+
+    def lock_lid(u):
+        p = TC.TWIST * u
+        f_lk(u)
+        t = t_open["t"] + 2.4 * u
+        rows(**dict(st7, Collar=f"{p:4.1f} deg", Open_pot=f"{t:4.1f} s in the clip" if p < 44.9 else
+                    f"closed after {t:4.1f} s in the clip"))
+    sc.step("7/8", cap7b, 2.4, lock_lid, hold=0.3,
+            labels=[("check valve: a person purges with argon (ours: not designed yet)",
+                     tuple(L((FORK_AT[0], FORK_AT[1], FORK_AT[2] + 30.0))), (0.56, 0.14))])
+    t_closed = t_open["t"] + 2.4
+    st7.update(Pot="lidded, in the fork", Collar="locked (45 deg)", Lid="on the full pot",
+               Open_pot=f"{t_closed:4.1f} s in the clip", Arm="letting go")
+    rows(**st7)
+    give("tc pot1", "tc lid")
+    sc.step("7/8", cap7b, 0.4, AB.both(rb.line_to(TCPm(psiL, S=S_f, dz=hang, back=-FWD)), rb.grip_to(TC.C_OPEN)),
             hold=0.05)
-    sc.step("6/6", cap6, 0.8, rb.line_to(lever_pose(0.0)), hold=0.05)
-    sc.step("6/6", cap6, 0.4, rb.grip_to(LT.close_for_gap(12.8)), hold=0.05)
-    rb.events.append((sc.n, "grasp", "atc lever", None))
-    f_lev = AA.follow(rb, [lever_pose(c) for c in np.linspace(0, 1, 10)])
+    sc.step("7/8", cap7b, 0.5, rb.line_to(TCPm(psiL, S=S_f, dz=hang, low=TC.ENGAGE, back=-FWD)), hold=0.05)
+    sc.step("7/8", cap7b, 0.8, rb.line_to(TCPm(psiL, S=S_f, dz=hang, low=TC.ENGAGE, back=TC.TOOL_IN)), hold=0.1)
 
-    def shut(u):
-        f_lev(u)
-        sc.gmat["atc lever"] = lever_rot(u)
-        rows(Valve="shut" if u > 0.98 else "closing")
-    sc.step("6/6", cap6, 1.8, shut, hold=0.1)
-    rb.events.append((sc.n, "grasp", "atc lever", None))
-    sc.step("6/6", cap6, 0.4, rb.grip_to(lev_open), hold=0.05)
-    rb.events.append((sc.n, "release", "atc lever", None))
-    sc.step("6/6", cap6, 0.7, rb.line_to(lever_pose(1.0) @ T((0, 0, -90))), hold=0.05)
-    if not FULL:
-        # the rest (the fork under it, the clamp, onto MiR250 1, the cap, the clean container) is drawn below but its
-        # two-arm moves still collide (audit of 2026-11-19 01:42: 994 frames in steps 6-8), so the clip stops here
-        rows(Container="valve shut, ready to come off", Valve="shut", Arm_1="parked")
-        sc.step("6/6", "Arm 1 stands back.", 1.4, rb.joint_to(np.radians(AA.A.PARK_DEG)), hold=0.2, cam_to=CAM_WIDE)
-        capN = (f"Next, not animated yet: arm 2 holds the weight from below with a fork (ours; the 2F-85 opens to 85 mm, "
-                f"the container is 130 mm across), arm 1 opens the clamp, the container goes onto MiR250 1, capped, and a "
-                f"clean one with a fresh splash disc goes on. It weighs about {sums['container_kg']:.1f} kg empty "
-                f"(the model's stainless) plus 0.14-1.6 kg of powder: under the UR10e's {UR10E_PAYLOAD:g} kg, near or over "
-                f"the 2F-85's {GRIPPER_PAYLOAD:g} kg.")
-        sc.step("6/6", capN, 0.5, None, hold=8.0)
-        if not (PREVIEW or AUDIT):
-            (OUT / "atom").mkdir(parents=True, exist_ok=True)
-            (OUT / "atom" / "atom_container_mass.json").write_text(json.dumps(sums, indent=1) + "\n")
-        AB.finish(sc)
-        if getattr(sc, "auditor", None) is not None and not AUDIT:
-            sc.auditor.save()
-        return
+    # ---------------------------------------------------------------- 8. the clean pot on
+    S_r = sc.world("tc rest") @ T((0.0, 0.0, -TC.POT_BOTTOM))     # the clean pot's seated frame, on the rest stand
+    st8 = dict(Pot="clean, on the rest stand", Collar="home (0 deg)", Lid="on the full pot, in the fork",
+               Arm="to the clean pot")
+    rows(**st8)
+    cap8 = ("A clean pot comes off the rest stand on the same MiR250, its collar already turned to home (ours: a person "
+            "loads it so).")
+    CAM_REST2 = mir_cam((-1000.0, -700.0, 1150.0), (-480.0, 20.0, 900.0))
+    sc.step("8/8", cap8, 1.6, rb.joint_to(Tw=TCPm(PSI_REST, S=S_r, back=TC.TOOL_IN, low=TC.ENGAGE)), hold=0.05,
+            cam_to=CAM_REST2)
+    sc.step("8/8", cap8, 0.9, rb.line_to(TCPm(PSI_REST, S=S_r, low=TC.ENGAGE, back=-FWD)), hold=0.05)
+    sc.step("8/8", cap8, 0.4, rb.line_to(TCPm(PSI_REST, S=S_r, back=-FWD)), hold=0.05)
+    sc.step("8/8", cap8, 0.4, AB.both(rb.line_to(TCPm(PSI_REST, S=S_r)), rb.grip_to(TC.C_CLOSED)), hold=0.2)
+    take("tc pot2")
+    sc.step("8/8", cap8, 0.7, rb.line_to(T((0.0, 0.0, 80.0)) @ TCPm(PSI_REST, S=S_r)), hold=0.05)
+    sc.step("8/8", cap8, 0.9, rb.line_to(T((0.0, 0.0, 80.0)) @ TCPm(PSI_REST, S=S_r, back=220.0)), hold=0.05)
+    sc.step("8/8", cap8, 0.8, rb.line_to(T((0.0, 0.0, 300.0)) @ TCPm(PSI_REST, S=S_r, back=220.0)), hold=0.05)
+    st8.update(Pot="clean, to the cone", Arm="carrying the clean pot")
+    rows(**st8)
+    print(f"{NAME}: the open pot's largest tilt from vertical while carried {tilt.get('tc pot1', 0.0):.1f} deg",
+          flush=True)
+    cap8b = ("It puts the clean pot on the way the full one came off: slid in under the socket, pushed up 12.5 mm onto "
+             "the pins and turned 45 deg until it drops into the notches. The \"locked\" sensor (an inductive switch "
+             "on one of the collar's screws) confirms it.")
+    sc.step("8/8", cap8b, 2.6, level_move(rb, T((0.0, 0.0, 260.0)) @ TCPm(psiH, dy=TC.PULL_OUT_Y, dz=-TC.DROP)),
+            hold=0.05, cam_to=CAM_SLIDE)
+    sc.step("8/8", cap8b, 1.0, rb.line_to(TCPm(psiH, dy=TC.PULL_OUT_Y, dz=-TC.DROP)), hold=0.05)
+    sc.step("8/8", cap8b, 1.6, rb.line_to(TCPm(psiH, dz=-TC.DROP)), hold=0.05, cam_to=CAM_CUP)
+    sc.step("8/8", cap8b, 0.7, rb.line_to(TCPm(psiH, dz=TC.pot_dz(0.0))), hold=0.05)
+    f_on = AA.follow(rb, [TCPm(TC.psi_for_twist(p), dz=dz_t(p)) for p in phis[::-1]])
+    st8.update(Arm="locking the clean pot on")
 
-    # ---------------------------------------------------------------- 5. the fork under it, the clamp open
-    yaw_f = 0.0
-    def fork_tcp(z_top, dx=0.0, at=(CX, 0.0)):
-        """The TCP holding the fork with its prongs' top at z_top under a container whose axis is at `at` (model),
-        the fork coming from the right (prongs along -x), dx mm further out."""
-        return T(AB.W((at[0] + FORK_REACH + dx, at[1], z_top + FORK_STEM))) @ R((0, 0, 1), 90.0) @ \
-            np.diag([1.0, -1.0, -1.0, 1.0])
-    fork_w = sc.world("atc fork")
-    rows(Arm_2="takes the fork")
-    cap7 = (f"Arm 2 takes a fork (ours) and slides it under the container: it weighs about {sums['container_kg']:.1f} kg "
-            "empty (the model's steel), and the 2F-85 opens to 85 mm while the container is 130 mm across. "
-            "\"Keep it fully supported until the clamp is closed\" (178_sop Chamber 1).")
-    sc.step("6/8", cap7, 2.2, AB.both(rbB.joint_to(Tw=T((0, 0, 130)) @ fork_w), rbB.grip_to(0.3)), hold=0.05)
-    sc.step("6/8", cap7, 0.8, rbB.line_to(fork_w), hold=0.05)
-    sc.step("6/8", cap7, 0.4, rbB.grip_to(LT.close_for_gap(30.8)), hold=0.05)
-    rbB.grasp("atc fork")
-    sc.step("6/8", cap7, 0.8, rbB.line_to(T((0, 0, 130)) @ fork_w), hold=0.05)
-    under0 = fork_tcp(Z0 - 4.0, dx=140.0)
-    under1 = fork_tcp(Z0 - 4.0)
-    sc.step("6/8", cap7, 2.4, rbB.joint_to(Tw=under0), hold=0.05, cam_to=CAM_CONT)
-    sc.step("6/8", cap7, 1.4, rbB.line_to(under1), hold=0.05)
-    sc.step("6/8", cap7, 0.5, rbB.line_to(fork_tcp(Z0 - 0.5)), hold=0.05)
-    rbB.reparent(AB.g("container"), "atc fork")         # the fork bears on its bottom from here
-    rbB.events.append((sc.n, "grasp", AB.g("container"), "atc fork"))
-    sc.step("6/8", cap7, 0.5, rbB.line_to(fork_tcp(Z0 + 0.5)), hold=0.2,
-            labels=[("fork (ours) under the container", tuple(AB.W((CX, -120, Z0))), (0.20, 0.70))])
-    rows(Container="held from below", Arm_2="holding the weight")
-
-    # arm 1: the T-bolt out, the front half open
-    tee_g = AB.tcp(tuple(TEE), (0.0, 1.0, 0.0), 0.0)
-    def tee_pose(turn_deg, pull, swing):
-        return T(AB.RP) @ front_open(swing) @ T((0, -pull, 0)) @ R((0, 1, 0), -turn_deg, tuple(TEE)) @ T(-AB.RP) @ tee_g
-    cap8 = (f"Arm 1 opens the flange clamp: half a turn of its T-handle, the bolt slid out of the back lug, "
-            "the front half swung open on its hinge (a two-part clamp; its exact type is not in the footage).")
-    rows(Arm_1="opening the clamp", Clamp="closed")
-    sc.step("6/8", cap8, 2.2, AB.both(rb.joint_to(Tw=tee_pose(0, 0, 0) @ T((0, 0, -90))), rb.grip_to(0.4)), hold=0.05)
-    sc.step("6/8", cap8, 0.8, rb.line_to(tee_pose(0, 0, 0)), hold=0.05)
-    sc.step("6/8", cap8, 0.4, rb.grip_to(LT.close_for_gap(9.8)), hold=0.05)
-    rb.events.append((sc.n, "grasp", "atc tbolt", "atc clamp front"))
-    turns = 360.0 * BOLT_TURNS
-    f_turn = AA.follow(rb, [tee_pose(a, a / 360.0 * BOLT_PITCH, 0) for a in np.linspace(0, turns, 28)])
-
-    def unscrew(u):
-        f_turn(u)
-        a = turns * u
-        sc.gmat["atc tbolt"] = T((0, -a / 360.0 * BOLT_PITCH, 0)) @ R((0, 1, 0), -a, tuple(TEE))
-    sc.step("6/8", cap8, 2.4, unscrew, hold=0.05)
-    rb.events.append((sc.n, "grasp", "atc tbolt", "atc clamp front"))
-    p0 = turns / 360.0 * BOLT_PITCH
-    f_pull = AA.follow(rb, [tee_pose(turns, p0 + BOLT_PULL * s, 0) for s in np.linspace(0, 1, 6)])
-
-    def pull(u):
-        f_pull(u)
-        sc.gmat["atc tbolt"] = T((0, -(p0 + BOLT_PULL * u), 0)) @ R((0, 1, 0), -turns, tuple(TEE))
-    sc.step("6/8", cap8, 0.9, pull, hold=0.05)
-    f_swing = AA.follow(rb, [tee_pose(turns, p0 + BOLT_PULL, d) for d in np.linspace(0, SWING, 10)])
-
-    def swing(u):
-        f_swing(u)
-        sc.gmat["atc clamp front"] = front_open(SWING * u)
-        rows(Clamp="open" if u > 0.98 else "opening")
-    sc.step("6/8", cap8, 1.8, swing, hold=0.1)
-    rb.events.append((sc.n, "grasp", "atc tbolt", "atc clamp front"))
-    sc.step("6/8", cap8, 0.4, rb.grip_to(0.4), hold=0.05)
-    rb.events.append((sc.n, "release", "atc tbolt", "atc clamp front"))
-    sc.step("6/8", cap8, 0.7, rb.line_to(tee_pose(turns, p0 + BOLT_PULL, SWING) @ T((0, 0, -90))), hold=0.05)
-    sc.step("6/8", cap8, 1.6, rb.joint_to(np.radians(AA.A.PARK_DEG)), hold=0.05)
-
-    # ---------------------------------------------------------------- 6. down, out, onto MiR 1
-    rows(Container="on the fork", Arm_2="carrying it", Clamp="open")
-    cap9 = (f"Arm 2 lowers it out of the clamp, still level, and carries it to MiR250 1's cradle: container, powder "
-            f"and fork are at most {sums['worst_on_fork_kg']:.1f} kg, inside the UR10e's {UR10E_PAYLOAD:g} kg but over "
-            f"the 2F-85's {GRIPPER_PAYLOAD:g} kg with a full bronze charge.")
-    sc.step("7/8", cap9, 1.2, rbB.line_to(fork_tcp(Z0 - 45.0)), hold=0.05)
-    sc.step("7/8", cap9, 1.4, rbB.line_to(fork_tcp(Z0 - 45.0, dx=200.0)), hold=0.05)
-    seat_w = ma.world(seatA)
-    # the container's bottom on the cradle's rails, the fork's prongs through its slot (the slot faces MiR-local -x)
-    psiA = ma.yaw + 90.0                                # the fork's yaw: its prongs in through the slot (MiR-local +x)
-    fork_seat = T(seat_w + (0, 0, -4.0 + FORK_STEM)) @ R((0, 0, 1), psiA) @ T((0, -FORK_REACH, 0)) @ \
-        np.diag([1.0, -1.0, -1.0, 1.0])
-    sc.step("7/8", cap9, 3.0, rbB.joint_to(Tw=T((0, 0, 60)) @ fork_seat), hold=0.05, cam_to=CAM_WIDE)
-    sc.step("7/8", cap9, 0.9, rbB.line_to(T((0, 0, 3.5)) @ fork_seat), hold=0.05)
-    rbB.reparent(AB.g("container"), "amr")
-    rbB.events.append((sc.n, "release", AB.g("container"), "amr"))
-    sc.step("7/8", cap9, 0.5, rbB.line_to(fork_seat), hold=0.05)
-    sc.step("7/8", cap9, 1.2, rbB.line_to(back_off(fork_seat, psiA, FORK_REACH + 40.0)), hold=0.05)
-    # arm 2 waits with the fork over its own MiR, out of arm 1's way
-    psiB0 = mb.yaw + 180.0
-    wait_B = T((0, 0, 250.0)) @ back_off(T(mb.world(seatB) + (0, 0, -4.0 + FORK_STEM)) @ R((0, 0, 1), psiB0) @
-                                          T((0, -FORK_REACH, 0)) @ np.diag([1.0, -1.0, -1.0, 1.0]), psiB0,
-                                          FORK_REACH + 40.0)
-    sc.step("7/8", cap9, 2.0, rbB.joint_to(Tw=wait_B), hold=0.05)
-    rows(Container="on MiR250 1, valve shut", Arm_2="to the clean container")
-
-    # arm 1 caps it
-    cap_w = sc.world("atc cap")
-    cap_g = cap_w @ T((0, 0, 22.0)) @ np.diag([1.0, -1.0, -1.0, 1.0])
-    on_top = ma.world(seatA) + (0, 0, ZV1 - Z0 + 1.0)
-    cap10 = ("Arm 1 caps it (ours: a blank on its top flange), so the splashes on its disc and the powder stay in; "
-             "its valve is shut, so the argon stays in its bottom (178_sop After a run 3).")
-    rows(Arm_1="capping it")
-    sc.step("7/8", cap10, 2.0, AB.both(rb.joint_to(Tw=T((0, 0, 100)) @ cap_g), rb.grip_to(0.5)), hold=0.05)
-    sc.step("7/8", cap10, 0.7, rb.line_to(cap_g), hold=0.05)
-    sc.step("7/8", cap10, 0.4, rb.grip_to(LT.close_for_gap(20.8)), hold=0.05)
-    rb.grasp("atc cap")
-    sc.step("7/8", cap10, 0.7, rb.line_to(T((0, 0, 100)) @ cap_g), hold=0.05)
-    cap_on = T(on_top + (0, 0, 22.0)) @ np.diag([1.0, -1.0, -1.0, 1.0])
-    sc.step("7/8", cap10, 2.0, rb.joint_to(Tw=T((0, 0, 80)) @ cap_on), hold=0.05)
-    sc.step("7/8", cap10, 0.7, rb.line_to(cap_on), hold=0.05)
-    rb.release(AB.g("container"))
-    sc.step("7/8", cap10, 0.4, rb.grip_to(0.5), hold=0.05)
-    sc.step("7/8", cap10, 0.6, rb.line_to(T((0, 0, 80)) @ cap_on), hold=0.05)
-    sc.step("7/8", cap10, 1.4, rb.joint_to(np.radians(AA.A.PARK_DEG)), hold=0.05)
-
-    # ---------------------------------------------------------------- 7. the clean container on
-    rows(Container="clean one, fresh splash disc", Arm_2="fetching it")
-    c2_w = sc.world("atc c2")
-    seatB_w = mb.world(seatB)
-    psiB = mb.yaw + 180.0                               # cradle B's slot faces MiR-local +y
-    forkB = T(seatB_w + (0, 0, -4.0 + FORK_STEM)) @ R((0, 0, 1), psiB) @ T((0, -FORK_REACH, 0)) @ \
-        np.diag([1.0, -1.0, -1.0, 1.0])
-    cap11 = ("Arm 2 takes a clean container, a fresh splash disc in its top flange (178_sop Chamber 1; T5 02:21), from "
-             "MiR250 2's cradle, and lifts it under the outlet.")
-    sc.step("8/8", cap11, 2.2, rbB.joint_to(Tw=back_off(forkB, psiB, FORK_REACH + 40.0)), hold=0.05)
-    sc.step("8/8", cap11, 1.1, rbB.line_to(forkB), hold=0.05)
-    sc.step("8/8", cap11, 0.5, rbB.line_to(T((0, 0, 3.5)) @ forkB), hold=0.05)
-    rbB.reparent("atc c2", "atc fork")
-    rbB.events.append((sc.n, "grasp", "atc c2", "amrB"))
-    sc.step("8/8", cap11, 0.8, rbB.line_to(T((0, 0, 60.0)) @ forkB), hold=0.05)
-    sc.step("8/8", cap11, 3.0, rbB.joint_to(Tw=fork_tcp(Z0 - 45.0, dx=200.0)), hold=0.05, cam_to=CAM_CONT)
-    sc.step("8/8", cap11, 1.4, rbB.line_to(fork_tcp(Z0 - 45.0)), hold=0.05)
-    sc.step("8/8", cap11, 1.2, rbB.line_to(fork_tcp(Z0 - 0.5)), hold=0.1)
-    rows(Container="clean one, held up", Arm_2="holding the weight")
-    # arm 1 closes the clamp and opens the valve
-    cap12 = ("Arm 1 swings the clamp shut, slides the bolt in and turns it finger-tight while arm 2 holds the weight: "
-             "\"one holding the weight while the other closes the clamp\" (178_sop Chamber 1).")
-    rows(Arm_1="closing the clamp")
-    sc.step("8/8", cap12, 2.2, AB.both(rb.joint_to(Tw=tee_pose(turns, p0 + BOLT_PULL, SWING) @ T((0, 0, -90))),
-                                       rb.grip_to(0.4)), hold=0.05)
-    sc.step("8/8", cap12, 0.7, rb.line_to(tee_pose(turns, p0 + BOLT_PULL, SWING)), hold=0.05)
-    sc.step("8/8", cap12, 0.4, rb.grip_to(LT.close_for_gap(9.8)), hold=0.05)
-    rb.events.append((sc.n, "grasp", "atc tbolt", "atc clamp front"))
-    f_sw2 = AA.follow(rb, [tee_pose(turns, p0 + BOLT_PULL, d) for d in np.linspace(SWING, 0, 10)])
-
-    def swing_shut(u):
-        f_sw2(u)
-        sc.gmat["atc clamp front"] = front_open(SWING * (1 - u))
-    sc.step("8/8", cap12, 1.8, swing_shut, hold=0.05)
-    f_push = AA.follow(rb, [tee_pose(turns, p0 + BOLT_PULL * (1 - s), 0) for s in np.linspace(0, 1, 6)])
-
-    def push(u):
-        f_push(u)
-        sc.gmat["atc tbolt"] = T((0, -(p0 + BOLT_PULL * (1 - u)), 0)) @ R((0, 1, 0), -turns, tuple(TEE))
-    sc.step("8/8", cap12, 0.9, push, hold=0.05)
-    f_scr = AA.follow(rb, [tee_pose(a, a / 360.0 * BOLT_PITCH, 0) for a in np.linspace(turns, 0, 28)])
-
-    def screw(u):
-        f_scr(u)
-        a = turns * (1 - u)
-        sc.gmat["atc tbolt"] = T((0, -a / 360.0 * BOLT_PITCH, 0)) @ R((0, 1, 0), -a, tuple(TEE))
-        rows(Clamp="finger-tight" if u > 0.98 else "tightening")
-    sc.step("8/8", cap12, 2.4, screw, hold=0.05)
-    rb.events.append((sc.n, "grasp", "atc tbolt", "atc clamp front"))
-    sc.step("8/8", cap12, 0.4, rb.grip_to(0.4), hold=0.05)
-    rb.events.append((sc.n, "release", "atc tbolt", "atc clamp front"))
-    sc.step("8/8", cap12, 0.7, rb.line_to(tee_pose(0, 0, 0) @ T((0, 0, -90))), hold=0.05)
-    # the new container's valve open
-    def lever2_pose(c):
-        return T(AB.RP) @ lever_rot(c) @ T(-AB.RP) @ lev_g0
-    cap13 = "Then its valve open, lever back up (DAL SOP Powder Collection 10: \"reattach the cup with its valve open\")."
-    rows(Arm_1="opening the valve")
-    sc.step("8/8", cap13, 1.8, rb.joint_to(Tw=lever2_pose(1.0) @ T((0, 0, -90))), hold=0.05)
-    sc.step("8/8", cap13, 0.7, rb.line_to(lever2_pose(1.0)), hold=0.05)
-    sc.step("8/8", cap13, 0.4, rb.grip_to(LT.close_for_gap(12.8)), hold=0.05)
-    rb.events.append((sc.n, "grasp", "atc c2 lever", None))
-    f_op = AA.follow(rb, [lever2_pose(c) for c in np.linspace(1, 0, 10)])
-
-    def open_(u):
-        f_op(u)
-        sc.gmat["atc c2 lever"] = lever_rot(1 - u)
-        rows(Valve="open" if u > 0.98 else "opening")
-    sc.step("8/8", cap13, 1.6, open_, hold=0.05)
-    rb.events.append((sc.n, "grasp", "atc c2 lever", None))
-    sc.step("8/8", cap13, 0.4, rb.grip_to(0.3), hold=0.05)
-    rb.events.append((sc.n, "release", "atc c2 lever", None))
-    sc.step("8/8", cap13, 0.7, rb.line_to(lever2_pose(0.0) @ T((0, 0, -90))), hold=0.05)
-    rows(Container="clean, clamped, valve open", Arm_2="fork out")
-    cap14 = "Arm 2 lowers the fork 3 mm, slides it out and puts it back; both arms park."
-    rbB.reparent("atc c2", "rp")                       # the clamp holds it now
-    rbB.events.append((sc.n, "release", "atc c2", "rp"))
-    sc.step("8/8", cap14, 0.5, rbB.line_to(fork_tcp(Z0 - 4.0)), hold=0.05)
-    sc.step("8/8", cap14, 1.3, rbB.line_to(fork_tcp(Z0 - 4.0, dx=140.0)), hold=0.05)
-    sc.step("8/8", cap14, 1.6, AB.both(rb.joint_to(np.radians(AA.A.PARK_DEG)), rbB.joint_to(Tw=T((0, 0, 130)) @
-                                                                                             fork_w)), hold=0.05,
-            cam_to=CAM_WIDE)
-    sc.step("8/8", cap14, 0.8, rbB.line_to(fork_w), hold=0.05)
-    rbB.release("amrB")
-    sc.step("8/8", cap14, 0.4, rbB.grip_to(0.3), hold=0.05)
-    sc.step("8/8", cap14, 0.7, rbB.line_to(T((0, 0, 130)) @ fork_w), hold=0.05)
-    sc.step("8/8", cap14, 1.4, rbB.joint_to(np.radians(AA.A.PARK_DEG)), hold=0.3)
-    s = sums
-    cap15 = (f"Mass: the container {s['container_kg']:.1f} kg (the model's stainless), the powder 0.14-1.6 kg, the "
-             f"fork {FORK_KG:g}: under the UR10e's {UR10E_PAYLOAD:g} kg, near or over the 2F-85's {GRIPPER_PAYLOAD:g}. "
-             "The used container rides on MiR250 1, capped, to the sieve.")
-    sc.step("8/8", cap15, 0.5, None, hold=5.0)
+    def lock_on(u):
+        p = TC.TWIST * u
+        f_on(u)
+        rows(**dict(st8, Collar=f"{p:4.1f} deg", Locked="yes (inductive sensor)" if p > 44.9 else "no"))
+    sc.step("8/8", cap8b, 2.4, lock_on, hold=0.3, cam_to=CAM_CUP_LS)
+    st8.update(Pot="clean, locked on", Collar="locked (45 deg)", Locked="yes (inductive sensor)",
+               Arm="letting go")
+    rows(**st8)
+    give("tc pot2", "tc adapter")
+    sc.step("8/8", cap8b, 0.4, AB.both(rb.line_to(TCPm(psiL, dz=hang, back=-FWD)), rb.grip_to(TC.C_OPEN)), hold=0.05)
+    sc.step("8/8", cap8b, 0.5, rb.line_to(TCPm(psiL, dz=hang, low=TC.ENGAGE, back=-FWD)), hold=0.05)
+    sc.step("8/8", cap8b, 0.9, rb.line_to(TCPm(psiL, dz=hang, low=TC.ENGAGE, back=TC.TOOL_IN)), hold=0.1)
+    st8["Arm"] = "putting PR 647's fingertips back"
+    rows(**st8)
+    cap8c = "The fingertips go back in their stand, and the arm parks."
+    Ts = Ts_tips()
+    sc.step("8/8", cap8c, 2.6, rb.joint_to(Tw=T((0.0, 0.0, 90.0)) @ Ts), hold=0.05, cam_to=cam_tips())
+    sc.step("8/8", cap8c, 0.9, rb.line_to(Ts), hold=0.05)
+    fs.on = False
+    rb.release("amr")
+    sc.step("8/8", cap8c, 0.8, rb.line_to(T((0.0, 0.0, 90.0)) @ Ts), hold=0.05)
+    st8["Arm"] = "parked"
+    rows(**st8)
+    sc.step("8/8", cap8c, 1.6, rb.joint_to(np.radians(AA.A.PARK_DEG)), hold=0.2, cam_to=CAM_END)
+    held = TC.MASS["pot_empty"] + 1.6
+    capN = (f"Mass: the pot {TC.MASS['pot_empty']:g} kg empty with its collar, plus 0.14-1.6 kg of powder, so up to "
+            f"{held:.1f} kg in the 2F-85 (a shape hold, its form-fit rating {GRIPPER_PAYLOAD:g} kg) and with PR 647's "
+            f"fingertips well under the UR10e's {UR10E_PAYLOAD:g} kg. The lidded pot rides on MiR250 1 to the sieve.")
+    sc.step("8/8", capN, 0.5, None, hold=6.0)
     if not (PREVIEW or AUDIT):
         (OUT / "atom").mkdir(parents=True, exist_ok=True)
-        (OUT / "atom" / "atom_container_mass.json").write_text(json.dumps(sums, indent=1) + "\n")
+        (OUT / "atom" / "atom_container_mass.json").write_text(json.dumps(dict(
+            source="digital-alloy-lab PR 647 (twist_cup.py)", pot_kg=TC.MASS["pot_empty"], powder_kg=[0.14, 1.6],
+            held_max_kg=round(held, 2), gripper_form_fit_kg=GRIPPER_PAYLOAD, ur10e_kg=UR10E_PAYLOAD,
+            open_pot_clip_s=round(t_closed, 1)), indent=1) + "\n")
     AB.finish(sc)
-
-
-SWING = 45.0                            # deg the clamp's front half swings open
-FULL = bool(__import__("os").environ.get("ATOM_CONTAINER_FULL"))   # the whole sequence (its steps 6-8 still collide)
-
-
-def back_off(Mx, psi, d):
-    """The fork's TCP pose Mx moved d mm back along its prongs (away from what they carry), in the world."""
-    a = math.radians(psi)
-    return T((d * math.sin(a), -d * math.cos(a), 0.0)) @ Mx
-
-
-def MiRw(mir, p_local):
-    return mir.world(np.asarray(p_local, float))
+    if getattr(sc, "auditor", None) is not None and not AUDIT:
+        sc.auditor.save()
 
 
 if __name__ == "__main__":

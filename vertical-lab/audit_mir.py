@@ -49,9 +49,9 @@ BODY = "amr body"            # props.mir250()'s first mesh: every unit is drawn 
 # the other body's group) pairs; see the docstring for the rest of the conditions.
 ALLOW = {
     "atom_container's stripper": dict(
-        clip="atom_container", label="4/6", unit="amr",
+        clip="atom_container", label="4/8", unit="amr",    # "4/6" until 2026-12-24, when the clip got the new cup's steps
         pairs=(("atc head stripper bar (ours)", "atc head1"), ("atc head waste can (ours)", "atc head1")),
-        why="atom_container.py's step 4/6 with atom_brush.py's stripper: the brush's shaft drops into the 20 mm slot "
+        why="atom_container.py's step 4/8 with atom_brush.py's stripper: the brush's shaft drops into the 20 mm slot "
             "of a bar across the waste can's mouth and pulls back; 3 mm into the pull the bar stops the head's 22 mm "
             "ferrule, the head comes off the spigot and rests against the bar until it falls into the can. The bar "
             "and the can ride on MiR250 1 ('amr'), so the freed head touches parts that unit carries, by design "
