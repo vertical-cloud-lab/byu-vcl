@@ -1,0 +1,41 @@
+{
+ "what": "The 3,150-row print-node evaluation (fitprobe.py fit, one thread) timed with the stuck worker on the other core (two busy processes on the 7763's 2 cores x 2 threads) and then with two more one-thread GP-like loads (scripts/busy.py: Cholesky factor and solve of a 2,000-row kernel matrix) for 242 s from t0",
+ "t0_utc": "2026-12-24T05:13:27Z",
+ "base_s": [
+  15.445,
+  15.422,
+  15.383,
+  16.585,
+  15.65,
+  15.474,
+  15.378,
+  16.309,
+  15.497,
+  15.309,
+  15.871,
+  15.34,
+  15.385,
+  15.206,
+  16.012,
+  15.72,
+  15.488,
+  15.463,
+  15.493,
+  15.355,
+  15.387,
+  15.576
+ ],
+ "loaded_s": [
+  27.922,
+  27.853,
+  28.15,
+  28.277,
+  27.562,
+  28.686,
+  28.598,
+  27.931
+ ],
+ "base_median": 15.468499999999999,
+ "loaded_median": 28.0405,
+ "slowdown": 1.8127484888644667
+}

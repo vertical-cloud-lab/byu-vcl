@@ -56,11 +56,17 @@ t = t.replace("ITERS_PARA", (
     f"first few iterations, whose line searches take several evaluations each, an iteration costs about {rate:.0f} "
     f"CPU-s, a little more than one evaluation. It was still in its first attempt on output 0 when the samples "
     f"stopped, so output 0 alone takes more than {last[4]} iterations."))
+t = t.replace("SUMMARY_ITERS", (
+    f"By {last[0]} UTC, {hours:.1f} h into the call, the first output's first attempt was at iteration {last[4]} and "
+    f"still improving (f from 24.013434 to {last[5]:.6f})."))
 t = t.replace("STUCK_EXCERPT", run(f"{S}/excerpt.py", last[6]))
+t = t.replace("FITS_TABLE", run(f"{S}/fits_table.py", f"{D}/instr.jsonl"))
 t = t.replace("WAVE_TABLE", run(f"{S}/wave_bounds.py", f"{D}/cpu_speeds.json"))
 t = t.replace("PROGRESS_TABLE_PLACEHOLDER", run(f"{S}/progress_table.py", f"{D}/dumps", f"{D}/instr.jsonl") +
-              "\n\nThe CPU seconds include time shared with the instrumented copy and the offline fits on the runner's "
-              "two cores, so they are higher than a wave's. The last row is the step that doesn't end (section 4).")
+              "\n\nFrom 04:41 UTC the worker is inside the refit at hour 43,357 (day 1806.54) and the day stops moving. The print "
+              "rows column shows the last proposal before it (4,077 rows); the refit sees 4,095. The CPU seconds include time "
+              "shared with the instrumented copy and the offline fits on the runner's two cores (two threads each), so "
+              "they are higher than an unshared run's.")
 L = [json.loads(x) for x in open(f"{D}/fit_n3150_print0.jsonl") if x.strip()]
 ev = [x for x in L if x["ev"] == "mll_eval"]
 end = [x for x in L if x["ev"] in ("attempt_end", "fit_end")]
@@ -78,6 +84,9 @@ else:
         f"still in its first attempt after {len(ev)} evaluations from BoTorch's defaults, f from {ev[0]['f']:.6f} to "
         f"{ev[-1]['f']:.6f} (the warm start below began at 1.094363), {sum(fast) / len(fast):.1f} s an evaluation "
         f"(`data/fit_n3150_print0.jsonl`; paused from 03:22 to 04:57 UTC to give the copies the CPU)."))
+gm = [x for x in open(f"{D}/gpcheck_match.md").read().splitlines() if x.startswith("|")]
+t = t.replace("FITS_VS_CHARGE", "\n".join("  " + x for x in open(f"{D}/fits_vs_charge.md").read().splitlines() if x.startswith("|")))
+t = t.replace("GPMATCH_TABLE", "\n".join(gm))
 open(sys.argv[2], "w").write(t)
-left = [x for x in ("PROGRESS_TABLE_PLACEHOLDER", "STUCK_EXCERPT", "FIT_TRACE", "ITERS_PARA", "FIT3150_PARA", "WAVE_TABLE") if x in t]
+left = [x for x in ("PROGRESS_TABLE_PLACEHOLDER", "STUCK_EXCERPT", "FIT_TRACE", "ITERS_PARA", "FIT3150_PARA", "WAVE_TABLE", "GPMATCH_TABLE", "FITS_VS_CHARGE") if x in t]
 print("filled; left:", left, "| fit rows", len(rows), "| last", last[:6])

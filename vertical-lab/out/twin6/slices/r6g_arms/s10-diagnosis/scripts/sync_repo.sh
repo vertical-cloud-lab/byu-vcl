@@ -8,7 +8,7 @@ mkdir -p $D/scripts $D/stacks $D/data
 cp /tmp/s10/scripts/*.py /tmp/s10/scripts/*.sh $D/scripts/
 cp /tmp/s10/dumps/*.txt $D/stacks/
 [ -f /tmp/s10/dumps/cpu.tsv ] && cp /tmp/s10/dumps/cpu.tsv $D/stacks/
-for f in fit_n3150_print0.jsonl fit_n3150_print0_warm.jsonl probe_n3150.jsonl probe_n4095.jsonl cpu_speeds.json \
+for f in fit_n3150_print0.jsonl fit_n3150_print0_warm.jsonl probe_n3150.jsonl probe_n4095.jsonl cpu_speeds.json gpcheck_match.json busy_slowdown.json fits_vs_charge.json \
          refits_by_seed.json s10_partial.json seed_by_arm.json paired_s10.json; do
   [ -f /tmp/s10/$f ] && cp /tmp/s10/$f $D/data/
 done

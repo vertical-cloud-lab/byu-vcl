@@ -23,5 +23,9 @@ for w, cpu, hrs in waves:
     need = sorted(l / e for l, e in zip(left, ev))
     name = cpu.replace("AMD EPYC ", "").split(" ")[0] if cpu.startswith("AMD") else "Xeon 8573C"
     note = " (Intel: its numbers can differ from the AMD runners', so its path may too)" if "INTEL" in cpu else ""
-    print(f"| {w} | {name}{note} | {hrs} | {min(reach) / 3600:.1f}-{max(reach) / 3600:.1f} h | "
-          f"{min(left) / 3600:.1f}-{max(left) / 3600:.1f} h | {min(ev):.0f}-{max(ev):.0f} s | more than {need[0]:,.0f}-{need[1]:,.0f} |")
+    def rng(a, b, fmt):
+        x, y = fmt.format(a), fmt.format(b)
+        return x if x == y else f"{x}-{y}"
+    print(f"| {w} | {name}{note} | {hrs} | {rng(min(reach) / 3600, max(reach) / 3600, '{:.1f}')} h | "
+          f"{rng(min(left) / 3600, max(left) / 3600, '{:.1f}')} h | {rng(min(ev), max(ev), '{:.0f}')} s | "
+          f"more than {rng(need[0], need[1], '{:,.0f}')} |")

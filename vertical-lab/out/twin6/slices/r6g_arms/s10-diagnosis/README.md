@@ -20,6 +20,7 @@ The scripts ran from `/tmp/s10` on the job's runner (AMD EPYC 7763, 4 vCPUs), wi
 | `scripts/seed_by_arm.py`, `scripts/seed10_table.py` | Seed 10 against each arm's other seeds at two, three and five years |
 | `scripts/refits_by_seed.py` | Every finished network row's largest refit, inferred from its longest charged call |
 | `scripts/cpu_speeds.py` | Each runner CPU's speed on this engine, from every r6g GP check in git history |
+| `scripts/gpcheck_match.py` | Whether each of those GP checks reproduced the reference hashes bit for bit, by CPU |
 | `scripts/fitpeek.sh` | An extra `--locals` dump of the worker inside the fit, and the fit's node, rows, attempt and iteration from it |
 | `scripts/watch_kill.py` | Stopped the instrumented copy once it had saved the 4,095-row refit's data (two copies inside that fit would not fit in 16 GB) |
 | `scripts/wave_bounds.py` | What each stuck wave implies about the step (section 6) |
@@ -30,7 +31,7 @@ The scripts ran from `/tmp/s10` on the job's runner (AMD EPYC 7763, 4 vCPUs), wi
 | `data/instr.jsonl.xz` | The instrumented copy's log: every proposal (time, prediction calls, node sizes) and GP fit, days 1446-1806.5 |
 | `data/probe_n4095.jsonl`, `data/probe_n3150.jsonl` | Timed marginal-likelihood evaluations at 4,095 and 3,150 rows, gpytorch's defaults against Cholesky forced |
 | `data/fit_n3150_print0.jsonl`, `data/fit_n3150_print0_warm.jsonl` | The 3,150-row print-node fit, from BoTorch's defaults and warm-started, every evaluation |
-| `data/*.json` | The tables of sections 5, 6a and 7c (`refits_by_seed`, `cpu_speeds`, `s10_partial`, `seed_by_arm`, `paired_s10`) |
+| `data/*.json` | The tables of sections 5, 6a and 7c (`refits_by_seed`, `cpu_speeds`, `gpcheck_match`, `s10_partial`, `seed_by_arm`, `paired_s10`) |
 
 ## A typical sample before the stuck step
 

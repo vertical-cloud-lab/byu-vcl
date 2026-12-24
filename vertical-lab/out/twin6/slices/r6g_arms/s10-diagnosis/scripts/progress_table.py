@@ -9,7 +9,8 @@ for p in sorted(glob.glob(sys.argv[1] + "/dump_*_locals.txt")):
     h = re.match(r"# (\S+) cpu_s=(\S+) rss_gb=(\S+)", txt.splitlines()[0])
     m = re.search(r"Twin6\.run_async.*?\n(?:.*\n)*?\s+step: (\d+)", txt)
     if m:
-        pts.append((h.group(1)[11:19], float(h.group(2)), int(m.group(1)) / 24.0, float(h.group(3))))
+        pts.append((h.group(1)[11:19], float(h.group(2)), int(m.group(1)) / 24.0, float(h.group(3)),
+                    "fit_gpytorch_mll" in txt))
 days, rows = [], []
 for line in open(sys.argv[2]):
     try:
@@ -22,9 +23,11 @@ for line in open(sys.argv[2]):
 print("| UTC | worker CPU-s | simulated day | CPU-s a day since the last | RSS GB | aluminum print rows |")
 print("|---|---|---|---|---|---|")
 prev = None
-for t, cpu, day, rss in pts:
+for t, cpu, day, rss, infit in pts:
     i = bisect.bisect_right(days, day) - 1
     r = f"{rows[i]:,}" if i >= 0 and days and day <= days[-1] + 1 else "(instrumented copy not there yet)"
-    rate = f"{(cpu - prev[1]) / (day - prev[2]):.1f}" if prev and day > prev[2] else ""
+    rate = f"{(cpu - prev[1]) / (day - prev[2]):.1f}" if prev and day > prev[2] and not infit else ""
+    if infit:
+        rate = "(in the refit)"
     print(f"| {t} | {cpu:,.0f} | {day:.2f} | {rate} | {rss:.2f} | {r} |")
     prev = (t, cpu, day)

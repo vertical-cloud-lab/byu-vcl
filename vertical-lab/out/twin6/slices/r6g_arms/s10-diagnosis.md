@@ -3,7 +3,32 @@
 Diagnosis only (PR 427, 2026-12-24). Nothing under `vertical-lab/twin/` was changed; no batch or cluster run was
 started; the checkpoint is not committed. Everything is simulated.
 
-**Work in progress.** This file is committed early and updated as the runs below go on.
+## Summary
+
+- **Where it stops** **[measured]**. Resumed from the day-1446 checkpoint with the workflow's own command, the run
+  reaches simulated **day 1806.5** (hour 43,357, 19.5 days before its end) after 1 h 54 min on an AMD EPYC 7763.
+  There aluminum's pKGFN proposal refits the hyperparameters of its **print node, now 4,095 rows** (24 inputs). Its
+  rows have passed ⌈1.4 × 2,916⌉ = 4,083 since its last fit. Both of its outputs are refit from BoTorch's defaults in
+  that one call (`twin/opt/gp.py:109` via `twin/opt/policies2.py:648`), by L-BFGS-B at scipy's default limits, with
+  up to 5 attempts.
+- **What it is: a very slow model fit** **[measured]**. It isn't an endless loop or a deadlock: L-BFGS-B's iteration
+  count goes up in every stack sample. One evaluation of the marginal likelihood takes 34.5 s at 4,095 rows on the
+  7763, and an iteration about 40 CPU-s. By 05:18:26 UTC, 0.6 h into the call, the first output's first attempt was at iteration 46 and still improving (f from 24.013434 to 1.107156).
+- **How long** **[inferred]**. The two waves on a 9V45 imply the call needs more than about 800 evaluations: more than
+  4.4 h on a 9V45 and about 7.7 h on a 7763. That is longer than any wave has left after the 0.8-1.9 h it takes to get
+  there. A wave saves only at a simulated day's boundary, so **no wave on a GitHub-hosted runner can get past hour
+  43,357, whatever `--hours` is**. Every wave restarts from day 1446 and meets the same call. Seed 10's earlier refits
+  of the same node took about 310-720 evaluations an output (from its measured fit seconds). If this one's two
+  outputs take as many, the call takes about 800-1,440 evaluations: **8-14 h on a 7763, 4.4-8 h on a 9V45**.
+- **Against the finished seeds** **[inferred]**: the largest refit any finished row of the plan made was about 3,563
+  rows (BOFN seed 4). Seed 10's is the largest, 1.5 times as costly per evaluation. pKGFN seed 7, the nearest in
+  size, ended 233 rows short of its next refit.
+- **Recommendation: finish it unchanged**, on an AMD machine that allows one process 48 h, from the day-1446
+  checkpoint (7a): probably 10-16 h on a Zen 3. An engine fix that engages only above 4,000 rows (7b) would change no finished row, but it needs a
+  new twin tree; `r6g_arms_orc` will probably need such a fix anyway. Reporting the arm on 15 seeds (7c) would bias
+  it, because seed 10 is the arm's best aluminum seed. The medians barely move but the means do: copper against BOFN
+  at three years changes sign. Seed 10's two- and three-year readouts are already fixed by the checkpoint and can be
+  used now.
 
 Every finding is marked **[measured]** (read off a run, a log, a checkpoint or a row) or **[inferred]** (worked out
 from measured numbers and the code, not observed directly).
@@ -11,8 +36,8 @@ from measured numbers and the code, not observed directly).
 ## 1. The stuck waves
 
 The run was saved once, at simulated day 1446, by the plan's first wave. Every later wave restored that same
-checkpoint and was killed by the slice step's 325-minute timeout before it saved again. **[measured]**: the job logs
-and the artifacts.
+checkpoint and saved nothing: five were killed by the slice step's 325-minute timeout and one was cancelled.
+**[measured]**: the job logs and the artifacts.
 
 | Wave (workflow run) | Job | Runner CPU | `--hours` | Restored | Slice started (UTC) | Killed (UTC) |
 |---|---|---|---|---|---|---|
@@ -62,8 +87,10 @@ sha256 `836c15da0bbd38b834d6dd44b7023e91b1c62037c281064ed9327c033491ca3c`. **[me
 
 **[measured]** This job's runner: a GitHub-hosted AMD EPYC 7763 (4 vCPUs on 2 cores, 16 GB), the image's Python
 3.14.4, torch 2.15.0+cpu and `out/twin6/requirements.txt` (BoTorch 0.18.1, gpytorch 1.15.2), with `TWIN_PIN=portable`
-and `PYTHONHASHSEED=0`. The twin tree is `b44b98b`, the plan's. Under the portable pin every AMD runner computes the
-same numbers, so this copy follows the same trajectory as the 9V45, 9V74 and 7763 waves.
+and `PYTHONHASHSEED=0`. The twin tree is `b44b98b`, the plan's. Under the portable pin the AMD runners compute the same
+numbers: every r6g GP check in git history on a 7763, 9V45 or 9V74 reproduced the reference hashes bit for bit, and
+every one on an Intel CPU differed (section 6a). So this copy follows the same trajectory as the 9V45, 9V74 and 7763
+waves **[inferred]**.
 
 - **The workflow's own command.** The ids are `python ci/twin_slices.py ids out/twin6/slices/r6g_arms.json 3`, the
   checkpoint goes in `out/twin6/checkpoints/` (git-ignored), and the run is
@@ -74,7 +101,9 @@ same numbers, so this copy follows the same trajectory as the 9V45, 9V74 and 776
   `bench6.simulate` with logging hooks. It logs every aluminum and copper proposal (wall and CPU time, GP prediction
   calls, every node's rows) and every GP hyperparameter fit (rows, BoTorch attempts, L-BFGS-B iterations and
   evaluations). For a fit of 1,000 rows or more it also logs the time of each marginal-likelihood evaluation and saves
-  the fit's training data. It runs about 50 simulated days behind the first copy.
+  the fit's training data. It ran about 50 simulated days behind the first copy. It reached the same refit at
+  04:53 UTC (hour 43,357, 4,095 rows, the same as the first copy, as the pin says it should), saved the fit's training
+  data and was stopped there: two copies inside that fit would not have fit in the runner's 16 GB.
 
 **What a day is made of** **[measured]**, from the stack samples and the instrumented copy's log. The worker spends
 almost all its time in aluminum's proposals. `Net3._candidates` → `_cands_al` / `_cands_new` →
@@ -99,10 +128,12 @@ memory swings between 2 and 7 GB.
 | 04:18:26 | 5,432 | 1734.08 | 27.7 | 6.20 | 3,924 |
 | 04:28:26 | 6,030 | 1764.54 | 19.6 | 3.98 | 3,987 |
 | 04:38:26 | 6,630 | 1799.54 | 17.1 | 6.85 | 4,068 |
-| 04:48:26 | 7,226 | 1806.54 | 85.3 | 7.86 | 4,077 |
-| 04:58:26 | 7,824 | 1806.54 |  | 7.73 | 4,077 |
+| 04:48:26 | 7,226 | 1806.54 | (in the refit) | 7.86 | 4,077 |
+| 04:58:26 | 7,824 | 1806.54 | (in the refit) | 7.73 | 4,077 |
+| 05:08:26 | 8,422 | 1806.54 | (in the refit) | 7.86 | 4,077 |
+| 05:18:26 | 9,004 | 1806.54 | (in the refit) | 7.86 | 4,077 |
 
-The CPU seconds include time shared with the instrumented copy and the offline fits on the runner's two cores, so they are higher than a wave's. The last row is the step that doesn't end (section 4).
+From 04:41 UTC the worker is inside the refit at hour 43,357 (day 1806.54) and the day stops moving. The print rows column shows the last proposal before it (4,077 rows); the refit sees 4,095. The CPU seconds include time shared with the instrumented copy and the offline fits on the runner's two cores (two threads each), so they are higher than an unshared run's.
 
 ## 4. Stack samples
 
@@ -118,7 +149,7 @@ in a small GP fit and eight elsewhere in the twin. The trimmed stack of a typica
 **The stuck step** (from 04:41 UTC). Every sample since is in the same call:
 
 ```
-# 2026-12-24T05:02:44Z cpu_s=8081.47 rss_gb=7.67622
+# 2026-12-24T05:18:26Z cpu_s=9004.3 rss_gb=7.86
     _engine_run_backward (torch/autograd/graph.py:1113)
     backward (torch/autograd/__init__.py:395)
     Tensor.backward (torch/_tensor.py:623)
@@ -136,8 +167,8 @@ in a small GP fit and eight elsewhere in the twin. The trimmed stack of a typica
             maxiter: 15000
             maxls: 20
             n: 26
-            f: 1.1098101218241525
-            n_iterations: 25
+            f: 1.1071559204856782
+            n_iterations: 46
     minimize (scipy/optimize/_minimize.py:784)
     minimize_with_timeout (botorch/optim/utils/timeout.py:86)
     scipy_minimize (botorch/optim/core.py:115)
@@ -188,6 +219,11 @@ below), so the fit is making progress. It isn't a loop and it isn't waiting on a
 | 04:59:10 | 7,868 | print, 4095 | 1 | 19 | 1.111273 | 40 |
 | 05:01:40 | 8,018 | print, 4095 | 1 | 23 | 1.110649 | 38 |
 | 05:02:44 | 8,081 | print, 4095 | 1 | 25 | 1.109810 | 32 |
+| 05:04:34 | 8,191 | print, 4095 | 1 | 27 | 1.109419 | 55 |
+| 05:05:44 | 8,261 | print, 4095 | 1 | 29 | 1.109221 | 35 |
+| 05:07:18 | 8,354 | print, 4095 | 1 | 32 | 1.108285 | 31 |
+| 05:08:26 | 8,422 | print, 4095 | 1 | 33 | 1.108226 | 68 |
+| 05:18:26 | 9,004 | print, 4095 | 1 | 46 | 1.107156 | 45 |
 
 ## 5. Compared with finished campaigns
 
@@ -254,8 +290,10 @@ and its own checkpoint says 2,898. The next refit is ⌈1.4 n⌉.
 ## 6. How long the step takes
 
 **What the step is** **[measured]**. At hour 43,357 (day 1806.5) aluminum's proposal (`Net3._candidates`,
-`twin/opt/net3.py:361`) fits its nodes (`BOFN.fit`, `twin/opt/policies2.py:648`). The print node's rows have reached
-4,095 since its last fit at 2,916, past the refit rule's ⌈1.4 × 2,916⌉ = 4,083 (`twin/opt/gp.py:64`). So each of
+`twin/opt/net3.py:361`) fits its nodes (`BOFN.fit`, `twin/opt/policies2.py:648`). At the proposal an hour earlier the
+print node had 4,077 rows. A lot of 18 more came back, taking it to 4,095 since its last fit at 2,916, past the refit
+rule's ⌈1.4 × 2,916⌉ = 4,083 (`twin/opt/gp.py:64`). No other node is due then: atomize has 555 rows against 636,
+section 255 against 322, pip 253 against 328, test 245 against 299. So each of
 its two outputs gets a fresh `SingleTaskGP` whose 26 hyperparameters (24 lengthscales, the noise, the constant mean)
 are fit from BoTorch's defaults by `fit_gpytorch_mll` (`gp.py:109`): L-BFGS-B at scipy's defaults (at most 15,000
 iterations and 15,000 evaluations, `ftol` 2.2e-9, `gtol` 1e-5) inside BoTorch's `_fit_fallback`. That retries up to
@@ -277,42 +315,110 @@ as it reached the same refit (the same hour and the same 4,095 rows):
 
 **How many evaluations.**
 
-- **[measured]** The stuck worker's fit of output 0 (the table in section 4): iteration 25 of its first attempt at 05:02:44 UTC, 0.4 h into the call, with f down from 24.013434 to 1.109810. After the first few iterations, whose line searches take several evaluations each, an iteration costs about 39 CPU-s, a little more than one evaluation. It was still in its first attempt on output 0 when the samples stopped, so output 0 alone takes more than 25 iterations.
+- **[measured]** The stuck worker's fit of output 0 (the table in section 4): iteration 46 of its first attempt at 05:18:26 UTC, 0.6 h into the call, with f down from 24.013434 to 1.107156. After the first few iterations, whose line searches take several evaluations each, an iteration costs about 41 CPU-s, a little more than one evaluation. It was still in its first attempt on output 0 when the samples stopped, so output 0 alone takes more than 46 iterations.
 
-- **[measured]** Complete fits from this resume: aluminum's atomize node at 454 rows took 380 evaluations
-  (330 iterations, one attempt, ended by the relative reduction of f) and 20.7 s. Copper's atomize node at 27 rows
-  took 200.
-- **[measured]** The print node at 3,150 rows (its day-1446 rows), fit offline: still in its first attempt after 59 evaluations from BoTorch's defaults, f from 22.834809 to 1.095451 (the warm start below began at 1.094363), 19.6 s an evaluation (`data/fit_n3150_print0.jsonl`; paused from 03:22 to 04:57 UTC to give the copies the CPU).
+- **[measured]** Every other GP fit between day 1446 and the stuck step (the instrumented copy's log): 22 fits, each
+  in one attempt, taking 53-709 evaluations (median 141). Aluminum's nodes of 200 rows or more took 82-709
+  (median 300): its pip node at 234 rows took 585 and 709, its atomize node at 454 rows 380. Bigger nodes don't need
+  fewer evaluations.
+
+<details><summary>The 22 fits</summary>
+
+| Day | Node | Rows | Rows at its last fit | Iterations | Evaluations | Seconds | How it ended |
+|---|---|---|---|---|---|---|---|
+| 1464.5 | onr_cu:atomize[0] | 27 | 19 | 145 | 200 | 0.4 | relative reduction of f |
+| 1473.5 | flaime_al:atomize[0] | 454 | 323 | 330 | 380 | 20.73 | relative reduction of f |
+| 1509.5 | onr_cu:immersion[0] | 9 | 6 | 41 | 72 | 0.27 | relative reduction of f |
+| 1509.5 | onr_cu:immersion[1] | 9 | 6 | 39 | 65 | 0.23 | relative reduction of f |
+| 1544.5 | onr_cu:ded[0] | 160 | 112 | 97 | 115 | 0.61 | projected gradient |
+| 1544.5 | onr_cu:ded[1] | 160 | 112 | 42 | 53 | 0.29 | relative reduction of f |
+| 1544.5 | onr_cu:ded[2] | 160 | 112 | 102 | 130 | 0.74 | relative reduction of f |
+| 1565.5 | onr_cu:screen[0] | 33 | 23 | 96 | 152 | 0.51 | relative reduction of f |
+| 1565.5 | onr_cu:screen[1] | 33 | 23 | 48 | 66 | 0.23 | relative reduction of f |
+| 1572.5 | flaime_al:test[0] | 213 | 152 | 52 | 82 | 1.44 | projected gradient |
+| 1572.5 | flaime_al:test[1] | 213 | 152 | 150 | 187 | 3.27 | relative reduction of f |
+| 1593.5 | onr_cu:pip[0] | 34 | 24 | 147 | 191 | 0.44 | relative reduction of f |
+| 1593.5 | onr_cu:pip[1] | 34 | 24 | 60 | 93 | 0.19 | relative reduction of f |
+| 1593.5 | onr_cu:pip[2] | 34 | 24 | 78 | 108 | 0.22 | relative reduction of f |
+| 1642.5 | flaime_al:section[0] | 230 | 164 | 354 | 434 | 8.12 | relative reduction of f |
+| 1642.5 | flaime_al:section[1] | 230 | 164 | 182 | 219 | 4.45 | relative reduction of f |
+| 1674.5 | flaime_al:pip[0] | 234 | 167 | 495 | 585 | 6.22 | relative reduction of f |
+| 1674.5 | flaime_al:pip[1] | 234 | 167 | 591 | 709 | 7.68 | relative reduction of f |
+| 1674.5 | flaime_al:pip[2] | 234 | 167 | 166 | 196 | 2.17 | relative reduction of f |
+| 1698.5 | onr_cu:tensile[0] | 19 | 13 | 63 | 104 | 0.34 | relative reduction of f |
+| 1698.5 | onr_cu:tensile[1] | 19 | 13 | 73 | 116 | 0.38 | relative reduction of f |
+| 1740.5 | onr_cu:imm_cond[0] | 40 | 28 | 178 | 196 | 0.39 | relative reduction of f |
+
+22 fits, every one in a single attempt; evaluations 53-709, median 141; aluminum's nodes of 200 rows or more: 82-709, median 300.
+
+</details>
+
+- **[measured]** The print node at 3,150 rows (its day-1446 rows), fit offline: still in its first attempt after 112 evaluations from BoTorch's defaults, f from 22.834809 to 1.094712 (the warm start below began at 1.094363), 18.7 s an evaluation (`data/fit_n3150_print0.jsonl`; paused from 03:22 to 04:57 UTC to give the copies the CPU).
 - **[measured]** The same fit started from the node's previous hyperparameters (fitted at 2,916 rows) was still
   improving after 144 evaluations (f from 1.094363 to 1.094156, a relative reduction per evaluation of about 1e-6,
   against L-BFGS-B's stopping threshold of 2.2e-9 per iteration). It was stopped there, so a warm start alone would
   not bound the fit.
 - **[measured]** `twin/opt/think6.py` charges a fit 199 evaluations: the median of three timed fits (34, 199 and 305
   evaluations) at 600-2,000 rows.
+- **[inferred]** The plan's earlier print-node refits, from the rows' measured GP-fit seconds
+  (`scripts/fits_vs_charge.py`). The law charges each row's aluminum fits, to within 1%, as if they were only the print
+  node's refits at n, n/1.4, n/1.4², ... (two outputs, 199 evaluations each: 2 × 199 × law(n) × 1/(1 − 1.4⁻³)), so
+  those refits take nearly all of the fitting time. The same sum at the real time of an evaluation (34.5 s ×
+  (n/4,095)³ on the 7763, which the 3,150-row evaluation matches; scaled by CPU as in section 6a), set against the
+  row's measured GP-fit seconds, gives E × c. E is the evaluations an output, weighted by cost (so mostly the largest
+  refit's), and c is how much the job's other workers slowed the fits, between 1 and 1.81. That 1.81 is **[measured]**:
+  with all four of the 7763's vCPUs running GP-like work, the 3,150-row evaluation took 28.0 s instead of 15.5 s
+  (`scripts/busy.py`, `data/busy_slowdown.json`; 05:13-05:17 UTC, so the stuck worker's iterations then were slower
+  too). Rows computed on one AMD CPU:
+
+  | Policy | Seed | CPU | Largest refit (rows) | Fits charged, s (the law) | 2 x 199 x law(n) x 1.573, s | GP fits measured, s | E x c | E, evaluations an output (c from 1 to 1.81) |
+  |---|---|---|---|---|---|---|---|---|
+  | pkgfn3 | 9 | 9V74 | 3,014 | 10,953 | 11,047 | 10,965 | 336-373 | 185-373 |
+  | pkgfn3 | 10 (to day 1446) | 9V45 | 2,916 | 9,967 | 10,006 | 12,521 | 565-722 | 312-722 |
+  | bofn3 | 8 | 7763 | 2,906 | 9,835 | 9,900 | 11,748 | 303 | 167-303 |
+  | pkgfn3 | 8 | 9V45 | 2,780 | 8,596 | 8,670 | 6,952 | 362-462 | 200-462 |
+  | bofn3 | 2 | 9V45 | 2,780 | 8,610 | 8,669 | 9,815 | 511-653 | 282-653 |
+  | bofn3 | 1 | 9V45 | 2,420 | 5,666 | 5,722 | 6,415 | 506-646 | 279-646 |
+  | pkgfn3 | 13 | 9V45 | 2,393 | 5,484 | 5,531 | 7,161 | 585-747 | 323-747 |
+  | bofn3 | 3 | 9V45 | 2,105 | 3,717 | 3,766 | 3,665 | 439-561 | 242-561 |
+  | pkgfn3 | 5 | 7763 | 1,979 | 3,098 | 3,129 | 7,609 | 621 | 343-621 |
+  | pkgfn3 | 11 | 9V74 | 1,485 | 1,310 | 1,321 | 2,043 | 523-581 | 289-581 |
+  | pkgfn3 | 15 | 9V74 | 1,485 | 1,312 | 1,321 | 1,919 | 491-545 | 271-545 |
+
+  The rows' refits took roughly 170-750 evaluations an output, against the law's 199. Seed 10's own, before day 1446,
+  took 310-720, at the high end.
 
 **What the stuck waves say** **[inferred]**. Every wave restarts from day 1446 and follows the same path to the same
-refit, since the AMD waves compute the same numbers as this copy. So each wave reached hour 43,357 and spent the rest
+refit, since the AMD waves compute the same numbers as this copy (section 6a). So each wave reached hour 43,357 and spent the rest
 of its 325 minutes inside this call. Scaling this copy's time to reach the step (about 6,750 CPU-s here) and the
 evaluation's 34.5 s by each CPU's speed in the GP checks (section 6a), each wave had this long inside the call, and
 would have needed at least this many evaluations to get out of it:
 
 | Wave | CPU | `--hours` | To reach hour 43,357 | Left of the 325 min | One evaluation at 4,095 rows | Evaluations the call must take |
 |---|---|---|---|---|---|---|
-| 50437352752 | 7763 | 5.2 | 1.9-1.9 h | 3.5-3.5 h | 34-34 s | more than 370-370 |
+| 50437352752 | 7763 | 5.2 | 1.9 h | 3.5 h | 34 s | more than 370 |
 | 51223794131 | 9V74 | 5.2 | 1.3-1.4 h | 4.0-4.1 h | 23-26 s | more than 553-636 |
-| 51278550181 | Xeon 8573C (Intel: its numbers can differ from the AMD runners', so its path may too) | 5.2 | 1.5-1.5 h | 3.9-3.9 h | 27-28 s | more than 504-514 |
+| 51278550181 | Xeon 8573C (Intel: its numbers can differ from the AMD runners', so its path may too) | 5.2 | 1.5 h | 3.9 h | 27-28 s | more than 504-514 |
 | 51342959216 | 9V45 | 4.4 | 0.8-1.1 h | 4.4-4.6 h | 15-19 s | more than 804-1,081 |
 | 51414486147 | 9V45 | 4.4 | 0.8-1.1 h | 4.4-4.6 h | 15-19 s | more than 804-1,081 |
 
-The two 9V45 waves at `--hours 4.4` are the strongest bound: **the step needs more than about 850 evaluations in
-all**, about 425 per output, or retries. That is more than 4.6 h on a 9V45 and 8 h on this 7763, after the 0.8-1.9 h
-it takes to get there. The run's remaining 19.5 days after the step take a few minutes.
+The two 9V45 waves at `--hours 4.4` give the strongest bound. The call outlasted the 4.4-4.6 h they had left, so
+**it needs more than about 800 evaluations in all**: about 400 an output, or retries. That is more than 4.4 h on a
+9V45 and about 7.7 h on this 7763 (800 × 34.5 s), on top of the 0.8-1.9 h it takes to get there. The run's remaining
+19.5 days after the step take a few minutes: no other aluminum node is near its next refit (above), and pKGFN seed
+12's last three days took 34 CPU-s.
+
+**The estimate** **[inferred]**. If the stuck refit's two outputs each take as many evaluations as seed 10's earlier
+refits (310-720), the call takes 620-1,440; the waves say more than about 800. So **about 800-1,440 evaluations: 7.7-14
+h on a 7763 and 4.4-8 h on a 9V45**, and 10-16 h for the whole run from the checkpoint on a Zen 3. That is an
+estimate, not a bound: a bigger fit can take more evaluations than smaller ones did, and a retry adds a whole attempt.
 
 **The condition that can't be met** **[measured code, inferred timing]**: a wave can only save at a simulated day's
 boundary, checked before each simulated hour (`twin/bench6.py` `_stop`, `twin/round6.py:806`). Hour 43,357 is a single
 step that takes longer than all of a wave's 325 minutes after the 0.8-1.9 h it takes to get there. So no wave on
-GitHub-hosted runners can get past it, whatever `--hours` is. The fit itself will end, and nothing in it is endless:
-L-BFGS-B stops at 15,000 evaluations at the latest. A machine without the 325-minute limit would finish the run.
+GitHub-hosted runners can get past it, whatever `--hours` is. The fit itself will end, because nothing in it is
+endless: L-BFGS-B stops after at most 15,000 evaluations an attempt, and BoTorch makes at most 5 attempts an output.
+A machine without the 325-minute limit would finish the run.
 
 ### 6a. How fast each runner CPU is on this engine
 
@@ -333,23 +439,43 @@ probe (GP fit, BLAS and math kernels) and the check's short pKGFN run (mostly th
 The plan's own estimate puts the 7763 at 2.1 times the 9V45. A GP evaluation at thousands of rows is dense linear
 algebra and memory traffic, so section 6 scales it by both ratios and gives the range.
 
+**The same checks, for whether a CPU computes the plan's numbers** **[measured]** (`scripts/gpcheck_match.py`,
+`data/gpcheck_match.json`). Each GP check hashes its probes and its short runs' rows, event logs and GP states and
+compares them with the reference:
+
+| CPU | GP checks matching the reference | not matching |
+|---|---|---|
+| AMD EPYC 7763 64-Core Processor | 23 | 0 |
+| AMD EPYC 9V45 96-Core Processor | 22 | 0 |
+| AMD EPYC 9V74 80-Core Processor | 19 | 0 |
+| INTEL(R) XEON(R) PLATINUM 8573C | 0 | 17 |
+| Intel(R) Xeon(R) 6973P-C | 0 | 3 |
+| Intel(R) Xeon(R) 6975P-C | 0 | 16 |
+| Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 0 | 2 |
+
+Every Intel check differed in the same three hashes: torch's BLAS probe, torch's math probe, and the GP states of one
+short run (the round-6c conventional BOFN run). Its rows and event logs still matched. So an Intel runner can reach a
+different GP state from the same inputs, and the Intel wave (51278550181) may not have followed this copy's path; the
+AMD waves did.
+
 ## 7. What to do, and what it does to the comparison
 
 **Recommendation: (a), finish it unchanged on an AMD machine that lets one process run for a day or more, from the
 day-1446 checkpoint.** It is the only option that leaves the comparison exactly as designed: all 64 rows from one
 engine (`b44b98b`) and one set of rules, nothing rerun, and nothing under `twin/` touched, so the capped batch
-carries on. The cost is one run of more than about 6 CPU-hours on a 9V45, or 10 on a Zen 3, and more if the fit needs more
-than the minimum the waves imply (section 6). In the meantime the arm's two- and three-year comparisons
+carries on. The cost is one run of probably 10-16 CPU-hours on a Zen 3, or 6-9 on a 9V45 (section 6's estimate; at
+least 10 and 6). In the meantime the arm's two- and three-year comparisons
 can already include seed 10, from the checkpoint (7c).
 
 ### 7a. Finish it unchanged where the step fits
 
 - **What it needs** **[inferred]**: one uninterrupted process for the 0.8-1.9 h to hour 43,357, then the step, then a
-  few minutes. The step takes more than 4.6 h on a 9V45 and more than 8 h on a 7763 or another Zen 3 (section 6).
-  Nothing measured bounds it from above short of L-BFGS-B's 15,000 evaluations an attempt, so give it a wall limit
-  of 48-72 h, not the 19 h of `r6g_arms_orc` or the 24 h of the ORC batch script's `TIME`.
-- **Where**: an AMD CPU, so the row is the one every AMD wave was computing (the portable pin makes AMD CPUs agree
-  bit for bit; an Intel CPU can differ in the last bits, as 51278550181 might have). ORC's `m12` (Zen 3,
+  few minutes. The step takes more than 4.4 h on a 9V45 and about 7.7 h on a 7763 or another Zen 3, probably 7.7-14 h
+  (section 6), so the whole run takes probably 10-16 h on a Zen 3. Nothing measured bounds it from above short of
+  L-BFGS-B's 15,000 evaluations an attempt, so give it 48 h, not the 19 h of `r6g_arms_orc` or the 24 h of the ORC
+  batch script's `TIME`. If it hasn't finished in 48 h, it is far outside the estimate: stop it and take (b).
+- **Where**: an AMD CPU, so the row is the one every AMD wave was computing and the first wave's 9V45 started
+  (section 6a: AMD CPUs reproduce the plan's hashes bit for bit and Intel CPUs don't). ORC's `m12` (Zen 3,
   `CONSTRAINT=zen3`, `slices/README.md`) with a longer `TIME`, or any lab machine with an AMD CPU and the pinned
   environment. A GitHub-hosted runner can't do it: no job runs longer than 6 hours.
 - **How**: with the checkpoint in `out/twin6/checkpoints/`,
