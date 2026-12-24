@@ -151,6 +151,15 @@ pot slides out that way; the rest stand is beside it at (-470, 30). PR 647 puts 
 base on its cart; ours is at (-470, 80), the same distance on the other side. At the +x end the forearm met the fork's
 bracket while brushing (preview, 00:57). PR 647's fingertips stand on the cabinet's top at (-270, 90).
 
+**PR 647 has moved on since.** The clip uses PR 647 at `d5fabf4`, where the fork and the rest stand rode on a cart. Its
+later commits (at `81ce48a`, 2026-12-24 01:41 UTC) are for CB 154's fixed arm. They replace the cart's fork and rest
+stand with a lid station at the machine, raised in front of the cone, and a pot stand with two nests. The pot then
+moves 0.47 m and is open for about 5-8 s. Its base study also found that from the cart's spot (0.9 m in front of
+the cone, centered), the forearm passes through such a station. So the vertical lab's MiR250, parked about there,
+keeps the cart's layout. The cup's own parts (adapter, pot, collar, lid, fingertips, O-ring, ring and pins) are
+unchanged: their STLs are the same files. [`atomizer_automation_cb154.md`](atomizer_automation_cb154.md) follows the
+newer layout.
+
 **The carry keeps the pot upright.** A planned joint move (`robot.Robot.joint_to`) goes round obstacles through via
 poses, and on the way to the fork it tilted the open pot 57.6°. The clip's `level_move` takes the straight joint line
 between two IK solutions of one branch instead. That keeps wrist 2's axis vertical, so the tool stays level the whole
@@ -438,7 +447,8 @@ It's also still missing the typical 'unlatching' step that has to happen before 
    empty.
 6. ~~Which way does the container's valve lever turn?~~ Moot: the new pot has no valve.
 7. Where should the lid fork and the rest stand go on a MiR250, and who loads clean pots (collars at home) and lids?
-   The clip's places are ours.
+   The clip's places are ours. Could the MiR250 park somewhere else and use a lid station at the machine, as PR 647's
+   fixed arm does? Not checked; its arm's base is 800 mm up, against the pedestal's 400 mm.
 8. How is the lidded pot purged with argon through the lid's check valve, and by whom? PR 647 leaves the fitting
    undesigned.
 9. The fork's spring gate, which keeps the lidded pot in the fork while the MiR250 drives, isn't drawn (PR 647 hasn't

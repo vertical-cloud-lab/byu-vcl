@@ -72,6 +72,89 @@ six branches (PRs 406, 410, 427 and 489) had runs in progress that day, so they 
   1.5-2.1 times sooner on copper with the funnel), and with all the money at the start, the automated lab spends
   90 % of two years' money in about a year and then idles.
 
+## The twist-collar collection cup: the atomizer plan, the container clip, and a plan for CB 154 (2026-12-24)
+
+Sterling on PR #318 (2026-12-24): "Update the atomizer automation plan and the container animation to use the new
+twist-lock collection cup, and add a version of the plan for CB 154, where the UR10e is fixed in place." The cup is
+[digital-alloy-lab PR 647](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/647)'s. It is a steel pot that
+hangs from an adapter on the cone's KF-50 flange and locks by turning a bronze collar 45°. It has no valve, nothing
+sits in its bore, and one arm can take it off. A lid, the adapter's twin, goes on after the pot comes off.
+
+![The clean pot locked on, 85 s into the clip](out/atom_container_still.png)
+
+- **PR 647's parts in the model.** [`repowder/twist_cup/`](repowder/twist_cup/) has PR 647's 10 STLs, copied
+  unchanged from `atomizer-collection-cup/robot/out/cad/` at `d5fabf4`, and the cone tessellated from its STEP. Its
+  README lists each file with its sha256. [`twist_cup.py`](twist_cup.py) maps them into the model's frame and holds
+  the cup's numbers, each with its source. PR 647 has moved on since (to `81ce48a`, 01:41 UTC). Its cup's files are
+  byte-identical there, but for CB 154's fixed arm it now has a lid station at the machine and a two-nest pot stand in
+  place of the cart's fork and rest stand. The clip keeps the cart's layout: from the cart's spot, PR 647 found, the
+  forearm passes through such a station.
+- **The plan.** [`notes/atomizer_automation.md`](notes/atomizer_automation.md) has the new cup in the loading, powder
+  collection and refit rows, the cooldown's order, the safety notes and the questions for AMAZEMET. A new section,
+  "The open pot: no valve until the lid is on", covers the wait for "cool" with the chamber shut, the venting, the
+  settle, the carry and the lid, and powders that can take no air.
+- **CB 154, one fixed UR10e.** [`notes/atomizer_automation_cb154.md`](notes/atomizer_automation_cb154.md) goes through
+  every step for one arm on a fixed base. For each, it says whether the arm does it alone, needs a fixture (named),
+  needs a second arm, or stays a person's. It ends with the order to automate them in, from the interlocks (no arm
+  yet) to the furnace rebuild, and what each needs. It is written to be read on its own, for Kanade (DAL issue 648).
+  It doesn't place the base, which is for the run on PR 647. It reports that run's recommended spot and fallback,
+  what each reaches, and its lid station and pot stand, and marks the steps whose answer depends on the spot
+  **(base)**.
+- **The clip, `atom_container`, rewritten** ([`atom_container.py`](atom_container.py);
+  [notes](notes/atom_latch_container.md#the-collection-cup-clip-atom_container-since-2026-12-24)). One MiR250 + UR10e
+  now does the whole sequence in 8 steps. The removal and the refit are drawn for the first time.
+  - The steps: the brushing, as before; the dust settling while the arm fits PR 647's fingertips from a stand; the
+    pot unlocked and slid out by PR 647's cycle; carried upright to a lid fork on the same MiR250 and lidded; a clean
+    pot from a rest stand, locked on.
+  - 1920 x 1080 at 15 fps, 1505 frames, 100.3 s: [`out/hd/atom_container.mp4`](out/hd/atom_container.mp4), with a
+    720p copy in `out/mp4/`, and the GIF and still made from it (`r16_gifs.py`).
+  - **The open pot stays level.** It is carried on a straight joint move between two level poses (`level_move`),
+    checked for hits before it is used. A planned move had tilted it 57.6°; in the render it stays at 0.0°. Its path
+    from the socket to under the lid is 2.2 m (PR 647's cart: 3.0 m), and it is open for 9.2 s of the clip.
+  - **The cup stays in view.** The model's old outlet stack is hidden in this clip only, with DAL's cone in its
+    place, and the chamber's front half is cut away for the brushing. The first two renders showed five places where
+    the arm hid the view or a camera move passed through the arm or the MiR's cabinet. Now the unlock is seen from
+    the left side and the fingertips' return from the MiR's far end, and three moves are cuts.
+- **Audits.**
+  - The strict arm audit (`ARM_AUDIT=1`, 15 fps): 0 of 1276 frames, movers 0
+    ([`out/collisions/atom_container_r22cup.json`](out/collisions/atom_container_r22cup.json)).
+  - Its first pass had 28 frames in 6 runs, from two fingertip faults, both fixed. The stock fingertips sat inside
+    PR 647's at the stand. And the ribs went 3 mm into the collar, because the 2F-85 swings its fingertips 2.4 mm
+    back as it opens.
+  - The final render's own audit: 0 of 1276, movers 0 ([`out/collisions/atom_container.json`](out/collisions/atom_container.json)).
+- **On YouTube, unlisted,** subscribers not notified:
+  [Vertical cloud lab: the atomizer's powder pot off, lidded, and a clean one on (3-D, twist cup)](https://www.youtube.com/watch?v=RFvjUSDNbbk),
+  from the 720p file at `a001a4b`.
+  - It supersedes round 21's [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) in
+    [`out/youtube.json`](out/youtube.json) and [`out/youtube.md`](out/youtube.md). That video stays up.
+  - `youtube_upload.py` now counts a round 21 upload of a clip as replaced when the clip's file under `out/mp4/` was
+    committed after it.
+- **Still showing the old container,** none re-rendered: round 21's clip, the long-form x6InOLb7cOE (public), the
+  turnaround reel, chapters 2 and 3, the alloy route, and the highlight and the overview (in the background). The
+  list, with links, is in [the notes](notes/atom_latch_container.md#clips-and-videos-that-still-show-the-old-container).
+
+### Not done (2026-12-24)
+
+- Adding RFvjUSDNbbk to the project's public playlist: the upload token can't, so it needs a `@claude-youtube` run.
+- A clip for CB 154: it waits until the base's position is settled.
+- The argon purge through the lid's check valve has no fitting: the clip says a person does it.
+- Ours, not designed: the fingertips' quick change (the clip slips them over the stock ones), the brackets on the
+  MiR250 for the fork, the rest stand and the fingertip stand, and how clean pots and lids are loaded.
+
+### Running it (2026-12-24)
+
+```bash
+cd vertical-lab
+python3 twist_cup.py check                                      # PR 647's parts in the model's frame
+PREVIEW=1 python3 atom_container.py                             # one frame a sub-step: /tmp/preview_atom_container.png
+ARM_AUDIT=1 VIZ3D_FPS=15 ARM_AUDIT_TAG=r22cup python3 atom_container.py
+VIZ3D_HD=1 VIZ3D_SIZE=1920x1080 VIZ3D_FPS=15 VIZ3D_HD_DIR=hd VIZ3D_HD_CLEAN=0 VIZ3D_AUDIT=1 python3 atom_container.py
+ffmpeg -i out/hd/atom_container.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264 -crf 21 -pix_fmt yuv420p \
+  -movflags +faststart out/mp4/atom_container.mp4 && cp out/clean/atom_container.json out/atom_container.json
+GIFS_DIR=hd python3 r16_gifs.py atom_container                  # the GIF and the still
+python3 youtube_upload.py upload atom_container.mp4 && python3 youtube_upload.py table
+```
+
 ## Round 21, V9: the machining route's dock camera under the cable tray, and the records after the YouTube-admin run (2026-12-09)
 
 Sterling's `@claude-super` hand-off on PR #318 (2026-12-09): "Aim the camera below the tray, so the tray isn't in

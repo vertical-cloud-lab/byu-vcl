@@ -5,8 +5,13 @@ These meshes are copied unchanged from
 `claude/issue-646-20261223-1913`, commit `d5fabf4` (`d5fabf45d74ae0ae26d36629a33466d8ee94df18`), folder
 `atomizer-collection-cup/robot/out/cad/`. That PR designed the cup. It replaces the atomizer's stock glass cup and
 its valve with a steel pot that hangs from an adapter on the cone's KF-50 flange and is locked by turning a bronze
-collar 45°. The PR's later commits up to `e6bd00e` changed only its README and added a measuring sheet, so the CAD
-here is the same as at its head on 2026-12-24.
+collar 45°. The PR's later commits up to `e6bd00e` changed only its README and added a measuring sheet.
+
+Checked again against PR 647 at `81ce48a` (2026-12-24, 01:41 UTC), by git blob id: the nine files here that PR 647
+still has are byte-identical there. Those later commits are for CB 154's fixed arm. They removed
+`rest_stand.stl` (its two-nest `pot_stand.stl` replaces it) and added `lid_station.stl`, a raised station at the
+machine that `lid_fork.stl` is the fork of. The clip keeps the cart's layout, so `rest_stand.stl` stays here as it was
+at `d5fabf4`.
 
 `machine_cone.stl` is the exception. It is ours: solids 0–3 (the flange and neck, the side port, the shell, the water
 jacket) of PR 647's `atomizer-collection-cup/cad/out/machine_cone_section.step` at `d5fabf4` (sha256

@@ -18,6 +18,9 @@ in its bore. Every row below that named the old container or its valve now says 
 ["The open pot"](#the-open-pot-no-valve-until-the-lid-is-on) says what having no valve means. The cup is still a
 design: nothing in PR 647 has been built or run on an arm. **For CB 154**, where the atomizer gets one fixed UR10e and
 no mobile base, the same steps are gone through in [`atomizer_automation_cb154.md`](atomizer_automation_cb154.md).
+PR 647's own run has since (at `81ce48a`) designed that cell's lid station and pot stand and studied where its base
+goes, and that note follows it. This note keeps PR 647's cart layout, a lid fork on the mobile unit, for the reason in
+"Powders that can take no air at all".
 
 **Sources.** Unless a line says otherwise, the procedure is the lab's, not ours:
 
@@ -227,26 +230,29 @@ moment it slides out of the adapter until its lid is locked on. Each step of the
   it doesn't add to the open time: until the collar turns, the pot is sealed to the chamber by its O-ring, and the
   dust that settles in the cone falls into it. The same 60 s keeps a person out of the enclosure, as before.
 - **The unlock and the carry.** The open time runs from the slide-out to the lid: the 260 mm slide, the lift and the
-  carry to the lid fork, then the lid's twist. PR 647's path is 3.0 m long, about 15-20 s at 0.25 m/s (not timed). In
-  still gas, oxygen diffuses about 2.5-3 cm into argon in 15-20 s, and the top of an 816 g pile sits 84 mm under the
-  pot's rim, so diffusion alone doesn't reach the powder. What isn't known is how much the carry's motion stirs the
-  layer: measuring it needs an O₂ sensor in a pot on the bench (PR 647, "Not done yet"). The arm carries the pot
-  upright, with gentle accelerations: a straight move in joint space between two level poses, so the tool, and the
-  pot, stay level all the way (0.0° in the clip). In the clip the lid fork is on a bracket off one end of the arm's own
-  MiR250, and the open pot's path from the socket to under the lid is 2.2 m, against PR 647's 3.0 m from its cart:
-  9.2 s of the clip from the slide-out to the lid locked on. A shorter one needs the lid nearer the machine, which is
-  the lid station below ([`atom_latch_container.md`](atom_latch_container.md#the-collection-cup-clip-atom_container-since-2026-12-24)
-  has the clip's steps).
+  carry to the lid fork, then the lid's twist. On PR 647's cart the path was 3.0 m long, about 15-20 s at 0.25 m/s
+  (not timed). In still gas, oxygen diffuses about 2.5-3 cm into argon in 15-20 s, and the top of an 816 g pile sits
+  84 mm under the pot's rim, so diffusion alone doesn't reach the powder. What isn't known is how much the carry's
+  motion stirs the layer: measuring it needs an O₂ sensor in a pot on the bench (PR 647, "Not done yet"). The arm
+  carries the pot upright, with gentle accelerations: a straight move in joint space between two level poses, so the
+  tool, and the pot, stay level all the way (0.0° in the clip). In the clip the lid fork is on a bracket off one end
+  of the arm's own MiR250, and the open pot's path from the socket to under the lid is 2.2 m: 9.2 s of the clip from
+  the slide-out to the lid locked on. A shorter one needs the lid nearer the machine, which is PR 647's lid station
+  for CB 154 (below). [`atom_latch_container.md`](atom_latch_container.md#the-collection-cup-clip-atom_container-since-2026-12-24)
+  has the clip's steps.
 - **The lid.** The lid is the adapter's twin (the same socket, O-ring and three pins), so the same 45° twist that
   unlocked the pot locks it into the lid. Once it is on, argon goes in through the lid's check valve to purge the air
   that got in. The cell has no purge fitting yet: until one is designed (a nozzle at the fork that seats on the check
   valve, say), a person purges by hand.
 - **Powders that can take no air at all.** PR 647 names fine Al, Mg, Ti and Zr. For them the open carry is not
-  enough, and there are two ways: a lid station at the machine's front, where the lid goes on within seconds of the
-  slide-out with argon flowing down from the cone (not designed; PR 647's measurement 23 asks for a free 150 x 150 mm
-  space 30-90 mm under the KF face, within 250 mm of the axis), or the glovebox route. Until one of them exists, the
-  cell doesn't collect those powders and a person does. Note that "fine Al" is on the list, so this isn't only about
-  exotic alloys: which of the lab's alloys and size cuts count is for DAL and EHS to set.
+  enough. For CB 154's fixed arm, PR 647 has since moved the lid to a lid station at the machine, raised in front of
+  the cone: the pot slides out under the lid and rises into it, 0.47 m and about 5-8 s from socket to lid. For these
+  powders it adds an argon nozzle over the lane between the cone and the station (not designed), or the glovebox
+  route. That station doesn't suit the vertical lab's mobile unit where it parks now: from the cart's spot, 0.9 m in
+  front of the cone and centered, PR 647 found that the forearm passes through it. Whether the MiR250 could park
+  elsewhere and use a station isn't checked. Until one of these exists, the cell doesn't collect those powders and a
+  person does. Note that "fine Al" is on the list, so this isn't only about exotic alloys: which of the lab's alloys
+  and size cuts count is for DAL and EHS to set.
 
 ## What stays a person's job, and why
 
@@ -259,7 +265,7 @@ moment it slides out of the adapter until its lid is locked on. Each step of the
   person who has the feel Bartosz taught (DAL SOP: "have someone show you the first time").
 - Watching the first automated pours, and every pour of a new alloy family.
 - The cup: purging the lidded pot with argon through the lid's check valve, until the cell has a purge fitting;
-  collecting powders that can take no air at all, until there is a lid station at the machine's front; and finishing
+  collecting powders that can take no air at all, until the cell has a lid station it can reach; and finishing
   a twist by hand if the arm stops while it holds the pot (above).
 
 ## Questions for AMAZEMET
@@ -304,7 +310,7 @@ moment it slides out of the adapter until its lid is locked on. Each step of the
 | --- | --- | --- |
 | `atom_cameras` | DAL PR 189's three viewport cameras, each with its live view on its own display; the top arm parked and back | [`atom_cameras.md`](atom_cameras.md) |
 | `atom_latch` | The latch unclamped (bolt back, lever through dead centre, loop off) and clamped; the lid about its left hinge | [`atom_latch_container.md`](atom_latch_container.md) |
-| `atom_container` | Since 2026-12-24, with DAL PR 647's twist-collar cup and one MiR250 + UR10e: the powder brushed into the pot, the dust settled, the collar turned 45°, the pot slid out and carried to the lid fork on the MiR, its lid locked on; a clean pot from the rest stand pushed up and locked. Round 21's upload (`qpX7egB_iPw`) has the old container and its valve | [`atom_latch_container.md`](atom_latch_container.md) |
+| `atom_container` | Since 2026-12-24, with DAL PR 647's twist-collar cup and one MiR250 + UR10e: the powder brushed into the pot, the dust settled, the collar turned 45°, the pot slid out and carried to the lid fork on the MiR, its lid locked on; a clean pot from the rest stand pushed up and locked. On YouTube, unlisted: [RFvjUSDNbbk](https://www.youtube.com/watch?v=RFvjUSDNbbk). Round 21's upload (`qpX7egB_iPw`) has the old container and its valve | [`atom_latch_container.md`](atom_latch_container.md) |
 | `atom_vacuum` | The Nilfisk CFM 118EXP: continuity check, equalization touch, slow passes inside the chamber, run-on, settle | [`atom_vacuum.md`](atom_vacuum.md) |
 | `atom_plate` | The plate swapped through the open door, 50 N·m with the stack wrench, gauge plate, wet test | [`atom_plate.md`](atom_plate.md) |
 | `atom_crucible_out` | Thermocouple, rod, insulation; the crucible off its graphite nut, held from below | [`atom_crucible.md`](atom_crucible.md) |
