@@ -365,7 +365,8 @@
     "replaces": [],
     "hf": "r21/m2/atom_container.mp4",
     "title_at_upload": "Vertical cloud lab: atom container (3-D animation) (round 21)",
-    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC"
+    "retitled": "2026-12-09, by a @claude-youtube run (actions run 48197614033), read back at 03:27 UTC",
+    "superseded_by": "RFvjUSDNbbk"
    }
   ],
   "../r21/atom_crucible_in.mp4": [
@@ -1770,6 +1771,17 @@
     "title": "Vertical cloud lab, alloy route 4/4: depowder, wire EDM, rinse, tensile test (3-D animation)",
     "privacy": "unlisted",
     "superseded_by": "dE0QzV0Ajc8"
+   }
+  ],
+  "atom_container.mp4": [
+   {
+    "id": "RFvjUSDNbbk",
+    "sha256": "9c3b0f89ca6a17e8d586a5f1710b71bd992cd25efcadd7e019f6b4323d101502",
+    "bytes": 9061914,
+    "commit": "a001a4b",
+    "uploaded": "2026-12-24T01:45:47Z",
+    "title": "Vertical cloud lab: the atomizer's powder pot off, lidded, and a clean one on (3-D, twist cup)",
+    "privacy": "unlisted"
    }
   ],
   "atom_reel.mp4": [

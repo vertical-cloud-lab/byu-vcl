@@ -113,7 +113,7 @@ These files are not in the repo (`out/r21/` and `out/r21v4/` are git-ignored). E
 | `r21/waste_clip.mp4` | M1 | [5l5NTGN4vRI](https://www.youtube.com/watch?v=5l5NTGN4vRI) | unlisted | 1:57 | 2026-12-06 10:35 |  |  |
 | `r21/atom_latch.mp4` | M2 | [QmXzucWW1hg](https://www.youtube.com/watch?v=QmXzucWW1hg) | unlisted | 1:33 | 2026-12-06 10:37 |  |  |
 | `r21/alloy_atomize.mp4` | M1 | [G-KyeawVPgg](https://www.youtube.com/watch?v=G-KyeawVPgg) | unlisted | 5:05 | 2026-12-06 10:38 | [1yb9NnB0yMo](https://www.youtube.com/watch?v=1yb9NnB0yMo) |  |
-| `r21/atom_container.mp4` | M2 | [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) | unlisted | 1:02 | 2026-12-06 10:38 |  |  |
+| `r21/atom_container.mp4` | M2 | [qpX7egB_iPw](https://www.youtube.com/watch?v=qpX7egB_iPw) | unlisted | 1:02 | 2026-12-06 10:38 |  | [RFvjUSDNbbk](https://www.youtube.com/watch?v=RFvjUSDNbbk) |
 | `r21/base_cameras_atomizer.mp4` | M2 | [vwKEQFPcqsk](https://www.youtube.com/watch?v=vwKEQFPcqsk) | unlisted | 0:21 | 2026-12-06 10:38 |  |  |
 | `r21/base_cameras.mp4` | M2 | [HxonxsuIvO0](https://www.youtube.com/watch?v=HxonxsuIvO0) | unlisted | 0:46 | 2026-12-06 10:38 |  |  |
 | `r21/floor_clean_people.mp4` | M1 | [UKCK9EgMVKg](https://www.youtube.com/watch?v=UKCK9EgMVKg) | unlisted | 0:33 | 2026-12-06 10:41 |  |  |
@@ -143,7 +143,7 @@ These files are not in the repo (`out/r21/` and `out/r21v4/` are git-ignored). E
 
 ## Every MP4 under `out/mp4/` and its video
 
-Each was uploaded unlisted. "Video" is the upload made from the file as it is now (the same sha256); "not uploaded" means the file was rendered again after its last upload, which is then under "Earlier uploads", or was never uploaded on its own. Clips were uploaded one by one on 4 days, the last on 2026-11-19; a clip drawn again since its upload is on YouTube only inside the long-form.
+Each was uploaded unlisted. "Video" is the upload made from the file as it is now (the same sha256); "not uploaded" means the file was rendered again after its last upload, which is then under "Earlier uploads", or was never uploaded on its own. Clips were uploaded one by one on 5 days, the last on 2026-12-24; a clip drawn again since its upload is on YouTube only inside the long-form.
 
 | File | Length | Video | Earlier uploads |
 |---|---|---|---|
@@ -158,7 +158,7 @@ Each was uploaded unlisted. "Video" is the upload made from the file as it is no
 | [`alloy_workflow.mp4`](mp4/alloy_workflow.mp4) | 6:52 | not uploaded | [YVdpGTLvxhI](https://www.youtube.com/watch?v=YVdpGTLvxhI), [T16hQ4M-IkU](https://www.youtube.com/watch?v=T16hQ4M-IkU), [vl7qz8VY3ig](https://www.youtube.com/watch?v=vl7qz8VY3ig) |
 | [`atom_bn.mp4`](mp4/atom_bn.mp4) | 2:34 | not uploaded |  |
 | [`atom_cameras.mp4`](mp4/atom_cameras.mp4) | 1:45 | not uploaded |  |
-| [`atom_container.mp4`](mp4/atom_container.mp4) | 1:02 | not uploaded |  |
+| [`atom_container.mp4`](mp4/atom_container.mp4) | 1:40 | [RFvjUSDNbbk](https://www.youtube.com/watch?v=RFvjUSDNbbk) |  |
 | [`atom_crucible_in.mp4`](mp4/atom_crucible_in.mp4) | 2:27 | not uploaded |  |
 | [`atom_crucible_out.mp4`](mp4/atom_crucible_out.mp4) | 1:53 | not uploaded |  |
 | [`atom_latch.mp4`](mp4/atom_latch.mp4) | 1:33 | not uploaded |  |
