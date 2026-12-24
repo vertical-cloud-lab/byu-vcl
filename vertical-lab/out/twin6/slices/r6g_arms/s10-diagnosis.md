@@ -13,18 +13,20 @@ started; the checkpoint is not committed. Everything is simulated.
   up to 5 attempts.
 - **What it is: a very slow model fit** **[measured]**. It isn't an endless loop or a deadlock: L-BFGS-B's iteration
   count goes up in every stack sample. One evaluation of the marginal likelihood takes 34.5 s at 4,095 rows on the
-  7763, and an iteration about 40 CPU-s. By 06:38:41 UTC, 2.0 h into the call, the first output's first attempt was at iteration 176 and still improving (f from 24.013434 to 1.106498).
+  7763, and an iteration about 40 CPU-s. By 07:29:01 UTC, 2.8 h into the call, the first output's first attempt was at iteration 254 and still improving (f from 24.013434 to 1.106440).
 - **How long** **[inferred]**. The two waves on a 9V45 imply the call needs more than about 800 evaluations: more than
   4.4 h on a 9V45 and about 7.7 h on a 7763. That is longer than any wave has left after the 0.8-1.9 h it takes to get
   there. A wave saves only at a simulated day's boundary, so **no wave on a GitHub-hosted runner can get past hour
-  43,357, whatever `--hours` is**. Every wave restarts from day 1446 and meets the same call. Seed 10's earlier refits
-  of the same node took about 310-720 evaluations an output (from its measured fit seconds). If this one's two
-  outputs take as many, the call takes about 800-1,440 evaluations: **8-14 h on a 7763, 4.4-8 h on a 9V45**.
+  43,357, whatever `--hours` is**. Every wave restarts from day 1446 and meets the same call. The same node's
+  output 0 at 3,150 rows, fit offline to the end, took 521 evaluations **[measured]**, and seed 10's earlier refits
+  took about 310-720 an output (from its measured fit seconds). If this one's two outputs take as many, the call
+  takes about 800-1,440 evaluations, most likely about 1,000: **8-14 h on a 7763 (most likely 10 h), 4.4-8 h on a
+  9V45**.
 - **Against the finished seeds** **[inferred]**: the largest refit any finished row of the plan made was about 3,563
   rows (BOFN seed 4). Seed 10's is the largest, 1.5 times as costly per evaluation. pKGFN seed 7, the nearest in
   size, ended 233 rows short of its next refit.
 - **Recommendation: finish it unchanged**, on an AMD machine that allows one process 48 h, from the day-1446
-  checkpoint (7a): probably 10-16 h on a Zen 3. An engine fix that engages only above 4,000 rows (7b) would change no finished row, but it needs a
+  checkpoint (7a): probably 10-16 h on a Zen 3, most likely 12 h. An engine fix that engages only above 4,000 rows (7b) would change no finished row, but it needs a
   new twin tree; `r6g_arms_orc` will probably need such a fix anyway. Reporting the arm on 15 seeds (7c) would bias
   it, because seed 10 is the arm's best aluminum seed. The medians barely move but the means do: copper against BOFN
   at three years changes sign. Seed 10's two- and three-year readouts are already fixed by the checkpoint and can be
@@ -131,8 +133,8 @@ memory swings between 2 and 7 GB.
 | 04:28:26 | 6,030 | 1764.54 | 19.6 | 3.98 | 3,987 |
 | 04:38:26 | 6,630 | 1799.54 | 17.1 | 6.85 | 4,068 |
 | 04:48:26 | 7,226 | 1806.54 | (in the refit) | 7.86 | 4,077 |
-| ... | | | (10 more samples, all in the refit at day 1806.54) | | |
-| 06:38:26 | 13,788 | 1806.54 | (in the refit) | 7.86 | 4,077 |
+| ... | | | (15 more samples, all in the refit at day 1806.54) | | |
+| 07:28:26 | 16,779 | 1806.54 | (in the refit) | 7.73 | 4,077 |
 
 From 04:41 UTC the worker is inside the refit at hour 43,357 (day 1806.54) and the day stops moving. The print rows column shows the last proposal before it (4,077 rows); the refit sees 4,095. The CPU seconds include time shared with the instrumented copy and the offline fits on the runner's two cores (two threads each), so they are higher than an unshared run's.
 
@@ -150,7 +152,7 @@ in a small GP fit and eight elsewhere in the twin. The trimmed stack of a typica
 **The stuck step** (from 04:41 UTC). Every sample since is in the same call:
 
 ```
-# 2026-12-24T06:38:41Z cpu_s=13803.3 rss_gb=7.54521
+# 2026-12-24T07:29:01Z cpu_s=16813.4 rss_gb=7.54521
     _engine_run_backward (torch/autograd/graph.py:1113)
     backward (torch/autograd/__init__.py:395)
     Tensor.backward (torch/_tensor.py:623)
@@ -168,8 +170,8 @@ in a small GP fit and eight elsewhere in the twin. The trimmed stack of a typica
             maxiter: 15000
             maxls: 20
             n: 26
-            f: 1.1064979554428922
-            n_iterations: 176
+            f: 1.1064396798208385
+            n_iterations: 254
     minimize (scipy/optimize/_minimize.py:784)
     minimize_with_timeout (botorch/optim/utils/timeout.py:86)
     scipy_minimize (botorch/optim/core.py:115)
@@ -225,27 +227,24 @@ below), so the fit is making progress. It isn't a loop and it isn't waiting on a
 | 05:07:18 | 8,354 | print, 4095 | 1 | 32 | 1.108285 | 31 |
 | 05:08:26 | 8,422 | print, 4095 | 1 | 33 | 1.108226 | 68 |
 | 05:18:26 | 9,004 | print, 4095 | 1 | 46 | 1.107156 | 45 |
-| 05:19:57 | 9,094 | print, 4095 | 1 | 49 | 1.107088 | 30 |
-| 05:22:39 | 9,256 | print, 4095 | 1 | 53 | 1.106967 | 41 |
-| 05:28:26 | 9,602 | print, 4095 | 1 | 62 | 1.106758 | 38 |
-| 05:28:49 | 9,625 | print, 4095 | 1 | 62 | 1.106758 |  |
-| 05:33:49 | 9,924 | print, 4095 | 1 | 71 | 1.106643 | 33 |
-| 05:38:26 | 10,200 | print, 4095 | 1 | 78 | 1.106600 | 39 |
-| 05:38:49 | 10,223 | print, 4095 | 1 | 79 | 1.106597 | 23 |
-| 05:48:26 | 10,798 | print, 4095 | 1 | 95 | 1.106551 | 36 |
-| 05:49:14 | 10,846 | print, 4095 | 1 | 96 | 1.106550 | 48 |
-| 05:57:05 | 11,316 | print, 4095 | 1 | 108 | 1.106537 | 39 |
+| 05:28:26 | 9,602 | print, 4095 | 1 | 62 | 1.106758 | 37 |
+| 05:38:26 | 10,200 | print, 4095 | 1 | 78 | 1.106600 | 37 |
+| 05:48:26 | 10,798 | print, 4095 | 1 | 95 | 1.106551 | 35 |
 | 05:58:26 | 11,397 | print, 4095 | 1 | 110 | 1.106536 | 40 |
-| 06:04:35 | 11,765 | print, 4095 | 1 | 120 | 1.106531 | 37 |
-| 06:08:26 | 11,995 | print, 4095 | 1 | 127 | 1.106524 | 33 |
-| 06:12:36 | 12,243 | print, 4095 | 1 | 133 | 1.106517 | 41 |
-| 06:18:26 | 12,593 | print, 4095 | 1 | 142 | 1.106510 | 39 |
-| 06:19:36 | 12,662 | print, 4095 | 1 | 143 | 1.106510 | 69 |
-| 06:26:01 | 13,046 | print, 4095 | 1 | 154 | 1.106506 | 35 |
-| 06:28:26 | 13,190 | print, 4095 | 1 | 159 | 1.106505 | 29 |
-| 06:32:21 | 13,425 | print, 4095 | 1 | 166 | 1.106503 | 34 |
-| 06:38:26 | 13,788 | print, 4095 | 1 | 175 | 1.106499 | 40 |
-| 06:38:41 | 13,803 | print, 4095 | 1 | 176 | 1.106498 | 15 |
+| 06:08:26 | 11,995 | print, 4095 | 1 | 127 | 1.106524 | 35 |
+| 06:18:26 | 12,593 | print, 4095 | 1 | 142 | 1.106510 | 40 |
+| 06:28:26 | 13,190 | print, 4095 | 1 | 159 | 1.106505 | 35 |
+| 06:38:26 | 13,788 | print, 4095 | 1 | 175 | 1.106499 | 37 |
+| 06:48:26 | 14,386 | print, 4095 | 1 | 191 | 1.106492 | 37 |
+| 06:58:26 | 14,985 | print, 4095 | 1 | 206 | 1.106463 | 40 |
+| 07:08:26 | 15,583 | print, 4095 | 1 | 222 | 1.106445 | 37 |
+| 07:18:26 | 16,181 | print, 4095 | 1 | 237 | 1.106443 | 40 |
+| 07:27:41 | 16,734 | print, 4095 | 1 | 252 | 1.106440 | 37 |
+| 07:29:01 | 16,813 | print, 4095 | 1 | 254 | 1.106440 | 40 |
+
+Every sample is in `s10-diagnosis/stacks/`. This table keeps all of them to 05:10 UTC and one about every ten
+minutes after that. The last was taken at 07:29, when the runs were stopped to write this up: 2 h 47 min into the call,
+the first output's first attempt was still going.
 
 ## 5. Compared with finished campaigns
 
@@ -339,7 +338,7 @@ as it reached the same refit (the same hour and the same 4,095 rows):
 
 **How many evaluations.**
 
-- **[measured]** The stuck worker's fit of output 0 (the table in section 4): iteration 176 of its first attempt at 06:38:41 UTC, 2.0 h into the call, with f down from 24.013434 to 1.106498. After the first few iterations, whose line searches take several evaluations each, an iteration costs about 38 CPU-s, a little more than one evaluation. It was still in its first attempt on output 0 when the samples stopped, so output 0 alone takes more than 176 iterations.
+- **[measured]** The stuck worker's fit of output 0 (the table in section 4): iteration 254 of its first attempt at 07:29:01 UTC, 2.8 h into the call, with f down from 24.013434 to 1.106440. After the first few iterations, whose line searches take several evaluations each, an iteration costs about 38 CPU-s, a little more than one evaluation. It was still in its first attempt on output 0 when the samples stopped, so output 0 alone takes more than 254 iterations.
 
 - **[measured]** Every other GP fit between day 1446 and the stuck step (the instrumented copy's log): 22 fits, each
   in one attempt, taking 53-709 evaluations (median 141). Aluminum's nodes of 200 rows or more took 82-709
@@ -377,11 +376,17 @@ as it reached the same refit (the same hour and the same 4,095 rows):
 
 </details>
 
-- **[measured]** The print node at 3,150 rows (its day-1446 rows), fit offline: still in its first attempt after 426 evaluations from BoTorch's defaults, f from 22.834809 to 1.094121 (the warm start below began at 1.094363), 16.3 s an evaluation (`data/fit_n3150_print0.jsonl`; paused from 03:22 to 04:57 UTC to give the copies the CPU).
-- **[measured]** The same fit started from the node's previous hyperparameters (fitted at 2,916 rows) was still
-  improving after 144 evaluations (f from 1.094363 to 1.094156, a relative reduction per evaluation of about 1e-6,
-  against L-BFGS-B's stopping threshold of 2.2e-9 per iteration). It was stopped there, so a warm start alone would
-  not bound the fit.
+- **[measured]** **The one fit of this node measured to its end.** Print output 0 at 3,150 rows (its day-1446 data),
+  built as `Node.fit` builds it (the 4,095-row probe reproduces the worker's first value exactly) and fit offline from
+  BoTorch's defaults: **521 evaluations** (452 iterations) in one attempt, ending on L-BFGS-B's relative-reduction test
+  (`CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH`), with f from 22.834809 to 1.094116, at 15.5 s an evaluation
+  with one other busy process (`data/fit_n3150_print0.jsonl`; paused from 03:22 to 04:57 UTC to give the copies the
+  CPU, finished at 07:04). Most of the evaluations go to the last digits: it was within 1e-3 of its final f after 67
+  evaluations, 1e-4 after 240, 1e-5 after 365 and 1e-6 after 492.
+- **[measured]** The same fit started from the node's previous hyperparameters (fitted at 2,916 rows) began at
+  f = 1.094363, where the fresh fit was after 128 evaluations, and reached 1.094156 after 144, where the fresh fit was
+  after 298 (`data/fit_n3150_print0_warm.jsonl`; stopped there). So a warm start saves roughly 130-170 of the 521
+  evaluations, and the long tail remains.
 - **[measured]** `twin/opt/think6.py` charges a fit 199 evaluations: the median of three timed fits (34, 199 and 305
   evaluations) at 600-2,000 rows.
 - **[inferred]** The plan's earlier print-node refits, from the rows' measured GP-fit seconds
@@ -433,10 +438,13 @@ The two 9V45 waves at `--hours 4.4` give the strongest bound. The call outlasted
 19.5 days after the step take a few minutes: no other aluminum node is near its next refit (above), and pKGFN seed
 12's last three days took 34 CPU-s.
 
-**The estimate** **[inferred]**. If the stuck refit's two outputs each take as many evaluations as seed 10's earlier
-refits (310-720), the call takes 620-1,440; the waves say more than about 800. So **about 800-1,440 evaluations: 7.7-14
-h on a 7763 and 4.4-8 h on a 9V45**, and 10-16 h for the whole run from the checkpoint on a Zen 3. That is an
-estimate, not a bound: a bigger fit can take more evaluations than smaller ones did, and a retry adds a whole attempt.
+**The estimate** **[inferred]**. The one fit of this node measured to its end took 521 evaluations, and the rows' fit
+seconds put seed 10's earlier refits at 310-720 an output. If each of the stuck refit's two outputs takes about as
+many, the call takes about 1,040 evaluations (620-1,440); the waves say more than about 800. So **about 800-1,440
+evaluations, most likely about 1,000: 7.7-14 h on a 7763 (most likely 10 h) and 4.4-8 h on a 9V45 (most likely 5 h)**,
+and 10-16 h for the whole run from the checkpoint on a Zen 3, most likely 12 h. That is an estimate, not a bound: a
+bigger fit can take more evaluations than smaller ones did, and a retry adds a whole attempt. The stuck worker agrees
+so far: its first output's iterations cost 1.1-1.2 evaluations each, as the 3,150-row fit's did (521 for 452).
 **Not measured: the whole call.** It needs more time than this job had (a GitHub-hosted job stops at 6 h, and the
 step began 1 h 54 min in), so the job measured its rate, not its end.
 
@@ -500,7 +508,7 @@ can already include seed 10, from the checkpoint (7c).
 
 - **What it needs** **[inferred]**: one uninterrupted process for the 0.8-1.9 h to hour 43,357, then the step, then a
   few minutes. The step takes more than 4.4 h on a 9V45 and about 7.7 h on a 7763 or another Zen 3, probably 7.7-14 h
-  (section 6), so the whole run takes probably 10-16 h on a Zen 3. Nothing measured bounds it from above short of
+  and most likely 10 h (section 6), so the whole run takes probably 10-16 h on a Zen 3, most likely 12 h. Nothing measured bounds it from above short of
   L-BFGS-B's 15,000 evaluations an attempt, so give it 48 h, not the 19 h of `r6g_arms_orc` or the 24 h of the ORC
   batch script's `TIME`. If it hasn't finished in 48 h, it is far outside the estimate: stop it and take (b).
 - **Where**: an AMD CPU, so the row is the one every AMD wave was computing and the first wave's 9V45 started
@@ -523,9 +531,11 @@ can already include seed 10, from the checkpoint (7c).
      clock is the same as if it had refit;
   2. start from the hyperparameters it has and cap L-BFGS-B's evaluations
      (`fit_gpytorch_mll(..., optimizer_kwargs={"options": {"maxfun": K}})`). At K = 50 the step is about
-     2 × 50 × 15-19 s, half an hour on a 9V45.
+     2 × 50 × 15-19 s, half an hour on a 9V45. On the 3,150-row data the warm start began 2.5e-4 above the
+     converged f and was 4e-5 above it after 144 evaluations (section 6), so the capped fit lands close to the full
+     one.
 
-  A warm start alone isn't enough (section 6: still improving after 144 evaluations at 3,150 rows).
+  A warm start alone isn't enough (section 6: it saves roughly 130-170 of the 521 evaluations at 3,150 rows).
 - **The threshold: 4,000 rows.** **[inferred]** No finished row of this plan refit above about 3,563 rows (section 5,
   BOFN seed 4, to within about 10 rows), and no `r6g_sens` row above about 1,441 (its two-year runs, the same way).
   `r6g_arms_cap`'s nodes are capped. At 4,000 none of those rows would change: the fixed engine would compute them

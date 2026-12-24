@@ -33,6 +33,7 @@ The scripts ran from `/tmp/s10` on the job's runner (AMD EPYC 7763, 4 vCPUs), wi
 | `data/instr.jsonl.xz` | The instrumented copy's log: every proposal (time, prediction calls, node sizes) and GP fit, days 1446-1806.5 |
 | `data/probe_n4095.jsonl`, `data/probe_n3150.jsonl` | Timed marginal-likelihood evaluations at 4,095 and 3,150 rows, gpytorch's defaults against Cholesky forced |
 | `data/fit_n3150_print0.jsonl`, `data/fit_n3150_print0_warm.jsonl` | The 3,150-row print-node fit, from BoTorch's defaults and warm-started, every evaluation |
+| `data/run.log`, `data/run_start.txt` | Everything the workflow-command copy (`bench6 ids ... --hours 5.2`) printed, and when it started |
 | `data/*.json` | The tables of sections 5, 6a and 7c (`refits_by_seed`, `cpu_speeds`, `gpcheck_match`, `fits_vs_charge`, `busy_slowdown`, `s10_partial`, `seed_by_arm`, `paired_s10`) |
 
 ## A typical sample before the stuck step

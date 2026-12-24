@@ -35,6 +35,15 @@ for p in glob.glob(f"{D}/dumps/*_locals.txt"):
     rows.append((h.group(1)[11:19], h.group(2), F.get("BOFN.fit", {}).get("n", "?"), F["_fit_fallback"].get("attempt"),
                  int(F["_minimize_lbfgsb"].get("n_iterations", "0")), float(F["_minimize_lbfgsb"].get("f", "nan")), p))
 rows.sort()
+# thin the trace: every sample up to 05:10 UTC, then one at least 9 minutes after the last kept, and the last sample
+def _s(w):
+    return int(w[:2]) * 3600 + int(w[3:5]) * 60 + int(w[6:8])
+thin, last_kept = [], None
+for i, r in enumerate(rows):
+    if _s(r[0]) <= _s("05:10:00") or last_kept is None or _s(r[0]) - _s(last_kept[0]) >= 540 or i == len(rows) - 1:
+        thin.append(r)
+        last_kept = r
+all_rows, rows = rows, thin
 tr = ["| UTC | worker CPU-s | node, rows | BoTorch attempt | L-BFGS-B iterations | f (the objective: negative marginal log likelihood per row, with the priors) | "
       "CPU-s an iteration since the previous |", "|---|---|---|---|---|---|---|"]
 prev = None
