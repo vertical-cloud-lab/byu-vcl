@@ -2,22 +2,22 @@
  "by_cpu": {
   "Intel(R) Xeon(R) 6975P-C": [
    0,
-   16
+   19
   ],
   "Intel(R) Xeon(R) 6973P-C": [
    0,
    3
   ],
   "AMD EPYC 7763 64-Core Processor": [
-   23,
+   24,
    0
   ],
   "AMD EPYC 9V74 80-Core Processor": [
-   19,
+   21,
    0
   ],
   "AMD EPYC 9V45 96-Core Processor": [
-   22,
+   24,
    0
   ],
   "INTEL(R) XEON(R) PLATINUM 8573C": [
@@ -370,6 +370,19 @@
   },
   {
    "file": "out/twin6/slices/r6g_arms_cap/job-1/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-1/gpcheck.json",
    "commit": "0b301569",
    "cpu": "AMD EPYC 7763 64-Core Processor",
    "match": true,
@@ -417,6 +430,14 @@
    "file": "out/twin6/slices/r6g_arms_cap/job-1/gpcheck.json",
    "commit": "708d7013",
    "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-2/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
    "match": true,
    "differed": [],
    "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
@@ -476,6 +497,14 @@
   },
   {
    "file": "out/twin6/slices/r6g_arms_cap/job-3/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-3/gpcheck.json",
    "commit": "0b301569",
    "cpu": "AMD EPYC 7763 64-Core Processor",
    "match": true,
@@ -525,6 +554,19 @@
    "cpu": "AMD EPYC 7763 64-Core Processor",
    "match": true,
    "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-4/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
    "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
   },
   {
@@ -597,6 +639,14 @@
   },
   {
    "file": "out/twin6/slices/r6g_arms_cap/job-5/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-5/gpcheck.json",
    "commit": "0b301569",
    "cpu": "Intel(R) Xeon(R) 6975P-C",
    "match": false,
@@ -659,6 +709,14 @@
    "file": "out/twin6/slices/r6g_arms_cap/job-5/gpcheck.json",
    "commit": "708d7013",
    "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-6/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
    "match": true,
    "differed": [],
    "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
@@ -738,6 +796,19 @@
   },
   {
    "file": "out/twin6/slices/r6g_arms_cap/job-7/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-7/gpcheck.json",
    "commit": "0b301569",
    "cpu": "AMD EPYC 7763 64-Core Processor",
    "match": true,
@@ -784,6 +855,14 @@
   {
    "file": "out/twin6/slices/r6g_arms_cap/job-7/gpcheck.json",
    "commit": "708d7013",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-8/gpcheck.json",
+   "commit": "18030f39",
    "cpu": "AMD EPYC 9V74 80-Core Processor",
    "match": true,
    "differed": [],

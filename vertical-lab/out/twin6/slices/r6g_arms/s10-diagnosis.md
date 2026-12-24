@@ -90,7 +90,7 @@ sha256 `836c15da0bbd38b834d6dd44b7023e91b1c62037c281064ed9327c033491ca3c`. **[me
 **[measured]** This job's runner: a GitHub-hosted AMD EPYC 7763 (4 vCPUs on 2 cores, 16 GB), the image's Python
 3.14.4, torch 2.15.0+cpu and `out/twin6/requirements.txt` (BoTorch 0.18.1, gpytorch 1.15.2), with `TWIN_PIN=portable`
 and `PYTHONHASHSEED=0`. The twin tree is `b44b98b`, the plan's. Under the portable pin the AMD runners compute the same
-numbers: every r6g GP check in git history on a 7763, 9V45 or 9V74 reproduced the reference hashes bit for bit, and
+numbers: every r6g GP check in git history (to commit `18030f3`) on a 7763, 9V45 or 9V74 reproduced the reference hashes bit for bit, and
 every one on an Intel CPU differed (section 6a). So this copy follows the same trajectory as the 9V45, 9V74 and 7763
 waves **[inferred]**.
 
@@ -377,7 +377,7 @@ as it reached the same refit (the same hour and the same 4,095 rows):
 
 </details>
 
-- **[measured]** The print node at 3,150 rows (its day-1446 rows), fit offline: still in its first attempt after 422 evaluations from BoTorch's defaults, f from 22.834809 to 1.094121 (the warm start below began at 1.094363), 16.3 s an evaluation (`data/fit_n3150_print0.jsonl`; paused from 03:22 to 04:57 UTC to give the copies the CPU).
+- **[measured]** The print node at 3,150 rows (its day-1446 rows), fit offline: still in its first attempt after 426 evaluations from BoTorch's defaults, f from 22.834809 to 1.094121 (the warm start below began at 1.094363), 16.3 s an evaluation (`data/fit_n3150_print0.jsonl`; paused from 03:22 to 04:57 UTC to give the copies the CPU).
 - **[measured]** The same fit started from the node's previous hyperparameters (fitted at 2,916 rows) was still
   improving after 144 evaluations (f from 1.094363 to 1.094156, a relative reduction per evaluation of about 1e-6,
   against L-BFGS-B's stopping threshold of 2.2e-9 per iteration). It was stopped there, so a warm start alone would
@@ -397,7 +397,7 @@ as it reached the same refit (the same hour and the same 4,095 rows):
 
   | Policy | Seed | CPU | Largest refit (rows) | Fits charged, s (the law) | 2 x 199 x law(n) x 1.573, s | GP fits measured, s | E x c | E, evaluations an output (c from 1 to 1.81) |
   |---|---|---|---|---|---|---|---|---|
-  | pkgfn3 | 9 | 9V74 | 3,014 | 10,953 | 11,047 | 10,965 | 336-373 | 185-373 |
+  | pkgfn3 | 9 | 9V74 | 3,014 | 10,953 | 11,047 | 10,965 | 332-373 | 183-373 |
   | pkgfn3 | 10 (to day 1446) | 9V45 | 2,916 | 9,967 | 10,006 | 12,521 | 565-722 | 312-722 |
   | bofn3 | 8 | 7763 | 2,906 | 9,835 | 9,900 | 11,748 | 303 | 167-303 |
   | pkgfn3 | 8 | 9V45 | 2,780 | 8,596 | 8,670 | 6,952 | 362-462 | 200-462 |
@@ -406,8 +406,8 @@ as it reached the same refit (the same hour and the same 4,095 rows):
   | pkgfn3 | 13 | 9V45 | 2,393 | 5,484 | 5,531 | 7,161 | 585-747 | 323-747 |
   | bofn3 | 3 | 9V45 | 2,105 | 3,717 | 3,766 | 3,665 | 439-561 | 242-561 |
   | pkgfn3 | 5 | 7763 | 1,979 | 3,098 | 3,129 | 7,609 | 621 | 343-621 |
-  | pkgfn3 | 11 | 9V74 | 1,485 | 1,310 | 1,321 | 2,043 | 523-581 | 289-581 |
-  | pkgfn3 | 15 | 9V74 | 1,485 | 1,312 | 1,321 | 1,919 | 491-545 | 271-545 |
+  | pkgfn3 | 11 | 9V74 | 1,485 | 1,310 | 1,321 | 2,043 | 518-581 | 286-581 |
+  | pkgfn3 | 15 | 9V74 | 1,485 | 1,312 | 1,321 | 1,919 | 486-545 | 268-545 |
 
   The rows' refits took roughly 170-750 evaluations an output, against the law's 199. Seed 10's own, before day 1446,
   took 310-720, at the high end.
@@ -422,7 +422,7 @@ copy and the offline fits, so its time to reach the step is if anything too long
 | Wave | CPU | `--hours` | To reach hour 43,357 | Left of the 325 min | One evaluation at 4,095 rows | Evaluations the call must take |
 |---|---|---|---|---|---|---|
 | 50437352752 | 7763 | 5.2 | 1.9 h | 3.5 h | 34 s | more than 370 |
-| 51223794131 | 9V74 | 5.2 | 1.3-1.4 h | 4.0-4.1 h | 23-26 s | more than 553-636 |
+| 51223794131 | 9V74 | 5.2 | 1.3-1.4 h | 4.0-4.1 h | 23-26 s | more than 546-636 |
 | 51278550181 | Xeon 8573C (Intel: its numbers can differ from the AMD runners', so its path may too) | 5.2 | 1.5 h | 3.9 h | 27-28 s | more than 504-514 |
 | 51342959216 | 9V45 | 4.4 | 0.8-1.1 h | 4.4-4.6 h | 15-19 s | more than 804-1,081 |
 | 51414486147 | 9V45 | 4.4 | 0.8-1.1 h | 4.4-4.6 h | 15-19 s | more than 804-1,081 |
@@ -449,19 +449,20 @@ A machine without the 325-minute limit would finish the run.
 
 ### 6a. How fast each runner CPU is on this engine
 
-**[measured]** from every version in git history of every r6g plan's GP check (`job-*/gpcheck.json`): the kernel
+**[measured]** from every version in git history, up to commit `18030f3` (06:10 UTC), of every r6g plan's GP check
+(`job-*/gpcheck.json`): the kernel
 probe (GP fit, BLAS and math kernels) and the check's short pKGFN run (mostly the simulation), medians by CPU.
 `scripts/cpu_speeds.py`.
 
 | CPU | GP checks | kernel probe, s (median) | × 9V45 | short pKGFN run, s (median) | × 9V45 |
 |---|---|---|---|---|---|
-| AMD EPYC 9V45 96-Core Processor | 22 | 14.8 | 1.00 | 50.2 | 1.00 |
-| Intel(R) Xeon(R) 6975P-C | 16 | 13.9 | 0.94 | 66.5 | 1.33 |
+| AMD EPYC 9V45 96-Core Processor | 24 | 14.8 | 1.00 | 50.2 | 1.00 |
+| Intel(R) Xeon(R) 6975P-C | 19 | 13.8 | 0.94 | 66.5 | 1.33 |
 | Intel(R) Xeon(R) 6973P-C | 3 | 15.9 | 1.08 | 74.0 | 1.48 |
-| AMD EPYC 9V74 80-Core Processor | 19 | 19.7 | 1.34 | 77.0 | 1.54 |
+| AMD EPYC 9V74 80-Core Processor | 21 | 19.9 | 1.35 | 77.0 | 1.54 |
 | INTEL(R) XEON(R) PLATINUM 8573C | 17 | 21.1 | 1.43 | 90.3 | 1.80 |
 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 2 | 24.6 | 1.67 | 103.2 | 2.06 |
-| AMD EPYC 7763 64-Core Processor | 23 | 26.1 | 1.77 | 113.3 | 2.26 |
+| AMD EPYC 7763 64-Core Processor | 24 | 26.1 | 1.77 | 113.3 | 2.26 |
 
 The plan's own estimate puts the 7763 at 2.1 times the 9V45. A GP evaluation at thousands of rows is dense linear
 algebra and memory traffic, so section 6 scales it by both ratios and gives the range.
@@ -472,12 +473,12 @@ compares them with the reference:
 
 | CPU | GP checks matching the reference | not matching |
 |---|---|---|
-| AMD EPYC 7763 64-Core Processor | 23 | 0 |
-| AMD EPYC 9V45 96-Core Processor | 22 | 0 |
-| AMD EPYC 9V74 80-Core Processor | 19 | 0 |
+| AMD EPYC 7763 64-Core Processor | 24 | 0 |
+| AMD EPYC 9V45 96-Core Processor | 24 | 0 |
+| AMD EPYC 9V74 80-Core Processor | 21 | 0 |
 | INTEL(R) XEON(R) PLATINUM 8573C | 0 | 17 |
 | Intel(R) Xeon(R) 6973P-C | 0 | 3 |
-| Intel(R) Xeon(R) 6975P-C | 0 | 16 |
+| Intel(R) Xeon(R) 6975P-C | 0 | 19 |
 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 0 | 2 |
 
 Every Intel check differed in the same three hashes: torch's BLAS probe, torch's math probe, and the GP states of one

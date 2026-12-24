@@ -7,9 +7,9 @@
   "charged_s": 10953,
   "model_charge_s": 11047,
   "measured_s": 10965,
-  "Ec_lo": 336,
+  "Ec_lo": 332,
   "Ec_hi": 373,
-  "E_lo": 185,
+  "E_lo": 183,
   "E_hi": 373
  },
  {
@@ -124,9 +124,9 @@
   "charged_s": 1310,
   "model_charge_s": 1321,
   "measured_s": 2043,
-  "Ec_lo": 523,
+  "Ec_lo": 518,
   "Ec_hi": 581,
-  "E_lo": 289,
+  "E_lo": 286,
   "E_hi": 581
  },
  {
@@ -137,9 +137,9 @@
   "charged_s": 1312,
   "model_charge_s": 1321,
   "measured_s": 1919,
-  "Ec_lo": 491,
+  "Ec_lo": 486,
   "Ec_hi": 545,
-  "E_lo": 271,
+  "E_lo": 268,
   "E_hi": 545
  }
 ]

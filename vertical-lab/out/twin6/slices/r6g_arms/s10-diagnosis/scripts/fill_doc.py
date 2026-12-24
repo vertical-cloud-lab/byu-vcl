@@ -87,6 +87,7 @@ else:
 gm = [x for x in open(f"{D}/gpcheck_match.md").read().splitlines() if x.startswith("|")]
 t = t.replace("FITS_VS_CHARGE", "\n".join("  " + x for x in open(f"{D}/fits_vs_charge.md").read().splitlines() if x.startswith("|")))
 t = t.replace("GPMATCH_TABLE", "\n".join(gm))
+t = t.replace("CPU_TABLE", "\n".join(x for x in open(f"{D}/cpu_speeds.md").read().splitlines() if x.startswith("|")))
 open(sys.argv[2], "w").write(t)
-left = [x for x in ("PROGRESS_TABLE_PLACEHOLDER", "STUCK_EXCERPT", "FIT_TRACE", "ITERS_PARA", "FIT3150_PARA", "WAVE_TABLE", "GPMATCH_TABLE", "FITS_VS_CHARGE") if x in t]
+left = [x for x in ("PROGRESS_TABLE_PLACEHOLDER", "STUCK_EXCERPT", "FIT_TRACE", "ITERS_PARA", "FIT3150_PARA", "WAVE_TABLE", "GPMATCH_TABLE", "FITS_VS_CHARGE", "CPU_TABLE") if x in t]
 print("filled; left:", left, "| fit rows", len(rows), "| last", last[:6])
