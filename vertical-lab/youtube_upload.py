@@ -171,6 +171,8 @@ LAB = {
         "DAL's ONR YIP function network (network_dag.py), brought in one stage at a time before chapter 4 of the alloy route (route_dag.py, PR #318)."),
     'dag/route_dag_ch5.mp4': ('Vertical cloud lab: the alloy route as a function network, stage 5 of 5',
         "DAL's ONR YIP function network (network_dag.py), brought in one stage at a time before chapter 5 of the alloy route (route_dag.py, PR #318)."),
+    'atom_container.mp4': ("Vertical cloud lab: the atomizer's powder pot off, lidded, and a clean one on (3-D, twist cup)",
+        "The rePowder atomizer's collection cup after a run, changed by one UR10e on a MiR250 (atom_container.py, 2026-12-24): the chamber brushed into the pot, the dust left to settle, the pot unlocked by turning its bronze collar back 45 deg, carried upright to a lid fork and lidded, and a clean pot locked on. The twist-collar cup is DAL's design, with no valve (vertical-cloud-lab/digital-alloy-lab PR 647), drawn from its CAD. Every arm move collision-checked: 0 frames in collision."),
 }
 # Clips added by later rounds get a title from their file name until they have a line here.
 
@@ -377,7 +379,7 @@ def description(rel: str, commit: str, replaces: list[str]) -> str:
     head: list[str] = []
     if replaces:
         olds = ", ".join(f"https://www.youtube.com/watch?v={v}" for v in replaces)
-        head.append(f"Replaces {olds}, an earlier render of the same file.")
+        head.append(f"Replaces {olds}, an earlier render of the same clip.")
     if row:
         tour = "fabrication tour" if rel.startswith("fabrication/") else "instrument tour"
         where = WHERE_KEY.get(key) or WHERE.get(row.get("where", ""), "")
@@ -427,9 +429,23 @@ def pending(rec: dict, only: list[str] | None = None) -> list[dict]:
                                                       or rel == "alloy_route.mp4" else "lab")
         # an upload made from another branch (``branch``) is that branch's video, not an older render of this one
         olds = [u["id"] for u in rec["videos"].get(rel, []) if not u.get("superseded_by") and not u.get("branch")]
+        olds += [u["id"] for u in r21_uploads(rec, rel) if not u.get("superseded_by") and u["id"] not in olds]
         rows.append(dict(rel=rel, sha256=digest, bytes=(MP4 / rel).stat().st_size, kind=kind, replaces=olds))
     rows.sort(key=lambda r: (order.get(r["kind"], 9), r["rel"]))
     return rows
+
+
+def r21_uploads(rec: dict, rel: str) -> list[dict]:
+    """Round 21 kept its renders out of the repo and recorded their uploads under "../r21/<rel>" (and V4's under
+    "../r21v4/<rel>"). The file under out/mp4/ replaces such an upload only if it was committed after it, as a later
+    render of the same clip (atom_container, 2026-12-24); an older file under out/mp4/ doesn't."""
+    path = str((MP4 / rel).relative_to(ROOT))
+    when = sh("git", "log", "-1", "--format=%cI", "--", path).strip()
+    if not when:
+        return []
+    t = dt.datetime.fromisoformat(when)
+    return [u for k in (f"../r21/{rel}", f"../r21v4/{rel}") for u in rec["videos"].get(k, [])
+            if dt.datetime.fromisoformat(u["uploaded"].replace("Z", "+00:00")) < t]
 
 
 def plan(rec: dict, only=None) -> list[dict]:
@@ -481,7 +497,7 @@ def upload(rec: dict, only=None) -> None:
                 time.sleep(10 * (attempt + 1))
         vid = resp["id"]
         now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        for old in rec["videos"].get(r["rel"], []):
+        for old in rec["videos"].get(r["rel"], []) + r21_uploads(rec, r["rel"]):
             if old["id"] in r["replaces"]:
                 old["superseded_by"] = vid
         rec["videos"].setdefault(r["rel"], []).append(dict(id=vid, sha256=r["sha256"], bytes=r["bytes"],

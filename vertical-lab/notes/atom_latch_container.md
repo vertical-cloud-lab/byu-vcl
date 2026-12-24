@@ -1,12 +1,14 @@
-# The furnace latch, unclamped and clamped; the powder container off and on (PR #353, #303)
+# The furnace latch, unclamped and clamped; the collection cup off and on (PR #353, #303)
 
 Sterling on PR #318 (2026-11-19): "it doesn't seem like you actually used the heat chamber latch correctly (i.e., actually
-clamping it down and then unclamping it)" and "removing of the dispense container". Two clips:
+clamping it down and then unclamping it)" and "removing of the dispense container". Two clips. Since 2026-12-24 the
+second uses the new twist-collar cup (DAL PR 647) with one arm; [the section on it](#the-collection-cup-clip-atom_container-since-2026-12-24)
+says what changed, and the stock container's version is kept below it.
 
 | Clip | Script | What |
 | --- | --- | --- |
 | `atom_latch` | [`atom_latch.py`](../atom_latch.py), tools in [`atom_latch_tools.py`](../atom_latch_tools.py) | unclamping after a run, clamping before the next, the leak check |
-| `atom_container` | [`atom_container.py`](../atom_container.py) | brushing the powder down, the container off onto MiR250 1, a clean one on |
+| `atom_container` | [`atom_container.py`](../atom_container.py), the cup's parts in [`twist_cup.py`](../twist_cup.py) | brushing the powder down; the pot unlocked and slid out, lidded at the lid fork, a clean pot locked on: one MiR250 + UR10e (since 2026-12-24) |
 
 Sources: DAL's SOP checklist (`253_atomizer-sop.md`), the detailed SOP with video times (`178_sop.md`), the manual notes
 (`178_manual.md`), and the third pass of the model (notes/repowder_refine.md, "Third pass", T4 5:29.5-5:41). Loads and
@@ -106,9 +108,125 @@ O-ring's 5 mm section is assumed (the model's `oring` part is not measured).
 With the ballast plates every load has at least 3 times the stiff latch's 200 N; without them the press (370 N to tip) would
 leave 1.85 times. Numbers from `out/atom/atom_latch_stability.json`.
 
-## The container (clip `atom_container`)
+## The collection cup (clip `atom_container`, since 2026-12-24)
 
-**What the rendered clip shows: steps 1-5 below** (the state, the brushing, the dust settling, the valve shut), with,
+Sterling (PR #318, 2026-12-24): "Update the atomizer automation plan and the container animation to use the new
+twist-lock collection cup", "Use the real CAD from PR 647 and keep the cup in view: ghost or cut away what blocks it",
+and "Render the vertical lab's version with one mobile arm."
+
+**The cup.** [DAL PR 647](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/647) replaces the stock glass cup
+and its valve with a steel pot.
+
+- The pot (80.0 f7 spigot, 72.9 bore) hangs from a 316L adapter on the cone's KF-50 flange, sealed by an FKM O-ring in
+  the adapter's socket.
+- A bronze collar on the pot has three helical slots over the adapter's three Ø6 pins. Turning it 45° counterclockwise
+  (seen from above) draws the pot up 7 mm over 40°, holds it on a 2° dwell, and drops it 1 mm into a notch: locked.
+- Nothing sits in the bore and there is no valve, so one arm can take it off.
+- The lid is the adapter's twin. It hangs in a lid fork by its Ø125 flange, keyed by a dowel, with a check valve in its
+  top.
+- A rest stand holds a clean pot.
+
+The meshes are PR 647's own (`atomizer-collection-cup/robot/out/cad/` at `d5fabf4`), copied unchanged into
+[`../repowder/twist_cup/`](../repowder/twist_cup/), whose README lists them with their sha256s. The cone is solids 0-3 of
+PR 647's `machine_cone_section.step`, tessellated. [`../twist_cup.py`](../twist_cup.py) maps them into the model's frame
+(PR 647's frame + (288, 0, 238) mm) and holds the cup's numbers, each with its source.
+
+**What the clip shows.** One MiR250 + UR10e does it all; MiR250 2 isn't in this clip any more.
+
+| # | Step | Clip | Source |
+| --- | --- | --- | --- |
+| 1 | Vented, cold, the door open, paper under it; the pot locked on under the cone | 1/8 | as before |
+| 2 | The brush taken; the cone and the catch bowl brushed into the pot; the used head stripped off and a fresh one pushed on | 2/8-4/8 | as before (round 14) |
+| 3 | The dust settles, 60 s. Meanwhile the arm fits PR 647's fingertips from a stand on its MiR250 | 5/8 | 178_sop After a run 2; the stand and the slip-on fit are ours (PR 647's option is a second 2F-85 on a tool changer, its optional lines T6-T8) |
+| 4 | The MiR250 drives from the door's left to square in front of the cup, its arm's base 900 mm in front of the pot's axis and 800 mm up | 5/8 | PR 647's reach study (`ur_reach_r.py`) |
+| 5 | The "vented" switch and the "cool" thermocouples read; the tool in open, 4.5 mm low, from 110 mm back; touched off 4.5 mm up; closed to 79 mm | 6/8 | PR 647's cycle, 1-3 |
+| 6 | The collar turned back 45° (the tool's yaw 22.5° to -22.5°): the pot 1 mm up out of the notch, then down the helix to 6 mm below seated; lowered to 18.5 mm below seated, off the pins and out of the socket; slid 260 mm out between the base frame's rails | 6/8 | PR 647's cycle, 4-6 |
+| 7 | Lifted 260 mm and carried upright to the lid fork on the same MiR250; slid in under the lid, pushed up 12.5 mm and the collar turned 45° to lock the lid on; let go (open, 4.5 mm down, out) | 7/8 | PR 647's cycle, 7-9 |
+| 8 | A clean pot from the rest stand, its collar already at home, carried to the front of the cup the same way; slid in, pushed up, turned 45° to lock; the "locked" sensor; let go | 8/8 | PR 647: "Refit is the same path backward" |
+| 9 | The fingertips back in their stand; the arm parks; the lidded pot rides on the MiR250 to the sieve | 8/8 | |
+
+**The MiR250's deck (ours).** The lid fork with a clean lid and the rest stand with a clean pot are on brackets off the
+cabinet's -x end. The fork is at (-470, 210) in the MiR's frame, its open side facing out of the MiR's end, so a lidded
+pot slides out that way; the rest stand is beside it at (-470, 30). PR 647 puts the fork at (430, 40) from the arm's
+base on its cart; ours is at (-470, 80), the same distance on the other side. At the +x end the forearm met the fork's
+bracket while brushing (preview, 00:57). PR 647's fingertips stand on the cabinet's top at (-270, 90).
+
+**The carry keeps the pot upright.** A planned joint move (`robot.Robot.joint_to`) goes round obstacles through via
+poses, and on the way to the fork it tilted the open pot 57.6°. The clip's `level_move` takes the straight joint line
+between two IK solutions of one branch instead. That keeps wrist 2's axis vertical, so the tool stays level the whole
+way: 0.0° in the render. It tries each wrist joint a turn either way, to find one that keeps the gripper off the
+forearm, and checks the line for hits before it is used.
+
+**How long the pot is open.** The pot's path from the socket to under the lid is 2.2 m, and in the clip 9.2 s pass
+between the pot leaving the socket and the lid locking on: the clip's own timing, not a planned speed. PR 647 estimated
+15-20 s for its 3.0 m carry from a cart; at that pace the clip's 2.2 m would take 11-15 s.
+
+**The fingertips.** The 2F-85's linkage swings its fingertips 2.4 mm back along the approach as it opens from PR 647's
+79 mm gap to its 85. PR 647's cycle has them open while the ribs are in the collar's notches, at the touch-off and the
+let-go, so the tool goes 2.4 mm further in while it is open. Without that, the first audit put the ribs 3 mm into the
+collar (25 frames).
+
+PR 647's fingertips replace the stock ones. The clip slips them on over the stock ones from a stand instead, so each
+has the stock fingertip's last 5 mm cut out of it, 0.5 mm clear (`twist_cup.fingertip_meshes`). The quick-change's
+latch isn't designed.
+
+**Hidden, cut away and kept in view.** The model's outlet stack is hidden in this clip only: the chamber's second valve
+with its green handle, the flange clamp, the old container with its valve and splash disc, and its chute. DAL's cone is
+drawn in its place. `repowder/model.py` isn't changed, so every other clip keeps the old stack. The cone's top sits
+6 mm under the model's chamber, which is left as it is.
+
+The cup's own shots look from the front-left and the left side, below the chamber. Nothing stands between those
+cameras and the cup, so nothing needed ghosting there. A first render also had a shot from the front-right, but the
+camera's move there passed through the arm during the unlock, so the unlock is seen from the left side instead. The chamber's front half is cut away for the
+brushing, as before, and put back for the cup.
+
+**The audits.**
+
+- The strict arm audit (`ARM_AUDIT=1`, 15 fps) found 0 of 1276 frames in collision, and movers 0
+  (`out/collisions/atom_container_r22cup.json`).
+- The first pass, before the two fingertip fixes, had 28 frames in 6 runs: the stock fingertips 6 mm into PR 647's at
+  the stand, and the ribs 3 mm into the collar.
+- `audit_mir.py`'s allowance for the brush's stripper follows its step from 4/6 to 4/8.
+
+**Mass.** The pot is 2.84 kg empty, with its collar, ring, puck and liner (PR 647). With 0.14-1.6 kg of powder that is
+up to 4.4 kg in the 2F-85. That is under its 5 kg form-fit rating, and the fingertips' ledge under the collar is a
+shape hold. It is well under the UR10e's 12.5 kg with PR 647's fingertips (`out/atom/atom_container_mass.json`).
+
+**Assumed (ours):**
+
+- the brackets, and where the fork, the rest stand and the fingertip stand go on the MiR250;
+- the slip-on fingertips;
+- the MiR250's spot;
+- that a person loads clean pots, with their collars at home, and clean lids;
+- that a person purges the lidded pot with argon through the lid's check valve, since that fitting isn't designed.
+
+### Clips and videos that still show the old container
+
+None is re-rendered here; each shows the stock cup until its next render.
+
+- **The clip itself, round 21:** [`qpX7egB_iPw`](https://youtu.be/qpX7egB_iPw), unlisted. It is superseded by this
+  clip's upload but stays up.
+- **The long-form, round 21:** [`x6InOLb7cOE`](https://youtu.be/x6InOLb7cOE), public. Its atomizer turnaround includes
+  the old `atom_container`. In chapter 2 an arm carries the container to the MiR250's cradle by its valve's red lever,
+  and in chapter 3 the container is sieved.
+- **The turnaround reel** (`atom_reel`): [`60cEq9odW8s`](https://youtu.be/60cEq9odW8s), unlisted. Its card reads
+  "Brushed into the container, its valve shut, one arm holding it while the other opens the clamp".
+- **Chapter 2** (`alloy_atomize`, round 21): [`G-KyeawVPgg`](https://youtu.be/G-KyeawVPgg), unlisted. **Chapter 3**
+  (`alloy_print`, round 21): [`r5jcW4IxdwA`](https://youtu.be/r5jcW4IxdwA), unlisted.
+- **The alloy route, start to finish:** [`BqvjTnnDs9U`](https://youtu.be/BqvjTnnDs9U), unlisted. It contains chapters
+  2 and 3 as they were.
+- **The highlight** [`ka0Jadq1s9I`](https://youtu.be/ka0Jadq1s9I) and **the overview**
+  [`hhlSLno8VHI`](https://youtu.be/hhlSLno8VHI), both public. Their atomizer shots (the pour, and the plate swap in
+  the highlight) draw the rePowder with its old outlet stack under the cone, in the background.
+- **Every other rePowder clip**, because `repowder/model.py` still draws the old stack: `atom_latch`, `atom_vacuum`,
+  `atom_plate`, `atom_crucible_out`, `atom_crucible_in`, `atom_bn`, `atom_cameras` and the atomizer half of
+  `base_cameras` (round 21's uploads are listed in [`../out/youtube.md`](../out/youtube.md)). Chapter 3's sieve,
+  `instruments_char.py`'s sieve, `atom_ground.py`, `atom_timeline.py`, `longform.py` and `render_r21.py` also name or
+  draw the container.
+
+### Before 2026-12-24: the stock container, its valve and the fork (superseded)
+
+**What the rendered clip showed: steps 1-5 below** (the state, the brushing, the dust settling, the valve shut), with,
 since round 14, the brush's used head stripped off and a fresh one pushed on between steps 3 and 4 (the clip's own
 step 4/6; "Round 14" below). Steps 6-13
 are written in `atom_container.py` (`ATOM_CONTAINER_FULL=1` runs them) but their two-arm moves still collide: its audit at
@@ -288,7 +406,8 @@ It's also still missing the typical 'unlatching' step that has to happen before 
   for lack of time: lift the bar off the hook and let the loop fall onto the lever's web (what T4 5:29.5-5:35 shows: "lets
   it fall"), then fold the lever by its free end; for hooking, raise the lever with the loop on it and turn the loop over
   onto the plate with a regrasp, or by letting it tip past vertical.
-- **atom_container** (the final pass at 10 fps, 50.9 s, 509 frames; it stops after the valve is shut, see above): **18 of
+- **atom_container, before 2026-12-24** (the final pass at 10 fps, 50.9 s, 509 frames; it stopped after the valve was
+  shut, see above; the new cup's results are in its section): **18 of
   384 checked frames have an arm in collision**: 12 in 3/5 (the bristles on the catch bowl's rim and the chamber, up to 12 mm,
   and arm 1's left finger up to 25 mm into the chamber at the door's edge as the brush comes out of the bowl) and 6 in 5/5 (arm
   1's right fingertip 12 mm into the chamber's outlet as it backs off the shut valve's lever). Movers: 0.
@@ -302,14 +421,25 @@ It's also still missing the typical 'unlatching' step that has to happen before 
   the part (`close_for_gap`); the audit is told which group each grasp handles (`rb.events`), so a pad touching it counts as the
   grasp, up to 1.5 mm deep.
 - Assumed: the bolt's release on venting; the loop's preload (0.30 mm); the force curve's scale (100 N); the O-ring's section;
-  the adjuster; the lid's balance point; the clamp's type and its 1.5 turns; the valve lever's direction; the fork, cradles,
-  brush, rests, cap and peg (all ours).
+  the adjuster; the lid's balance point; the brush, its rest, magazine and can (ours). For the new cup, the list in its
+  section. Until 2026-12-24 also the clamp's type and its 1.5 turns, the valve lever's direction, and the fork, cradles,
+  cap and peg (all ours).
 
 ## Open questions for the lab
 
 1. How is the furnace latch adjusted, if at all (a threaded loop, shims, a screw in the keeper)?
 2. Does the lid open to a stop at ~105 deg over the left, as the turned model has it?
-3. What clamp joins the container to the outlet, and how many turns free it?
-4. Is the chamber's own valve (above the clamp) shut before the container comes off, or only the container's?
-5. What does a full container weigh (valve included)? The model says at least 4.3 kg empty.
-6. Which way does the container's valve lever turn to shut ("pull down and move")?
+3. ~~What clamp joins the container to the outlet?~~ Moot with PR 647's cup: the adapter goes on the cone's KF-50
+   flange with a KF clamp (PR 647's measurement 1 reads its stamp).
+4. ~~Is the chamber's own valve shut before the container comes off?~~ DAL's cone model (PR 647's
+   `machine_cone_section.step`) has no valve between the cone and the cup; the model's second valve was ours to
+   question, and the clip hides it.
+5. ~~What does a full container weigh?~~ PR 647's measurement 11 puts the stock cup at about 6 kg; the new pot is 2.84 kg
+   empty.
+6. ~~Which way does the container's valve lever turn?~~ Moot: the new pot has no valve.
+7. Where should the lid fork and the rest stand go on a MiR250, and who loads clean pots (collars at home) and lids?
+   The clip's places are ours.
+8. How is the lidded pot purged with argon through the lid's check valve, and by whom? PR 647 leaves the fitting
+   undesigned.
+9. The fork's spring gate, which keeps the lidded pot in the fork while the MiR250 drives, isn't drawn (PR 647 hasn't
+   drawn it either).

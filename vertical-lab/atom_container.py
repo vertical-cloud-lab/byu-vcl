@@ -562,6 +562,7 @@ def main():
     sc.step("5/8", cap5, 0.8, AB.both(rb.line_to(T((0.0, 0.0, 90.0)) @ Ts), clock(32, 42, **st5)), hold=0.05,
             labels=[])
     st5["Arm"] = "PR 647's fingertips on"
+    sc.cam = list(CAM_END)      # a cut: parking, the upper arm passes right in front of the fingertips' camera
     sc.step("5/8", cap5, 1.6, AB.both(rb.joint_to(np.radians(AA.A.PARK_DEG)), clock(42, 60, **st5)), hold=0.3)
     rows(Pot="locked, settled", Collar="locked (45 deg)", Lid="clean, in the fork on MiR250 1",
          Arm="parked, PR 647's fingertips on")
@@ -589,7 +590,6 @@ def main():
     psiL = TC.psi_for_twist(TC.TWIST)                       # 22.5: the tool's yaw on a locked collar
     psiH = TC.psi_for_twist(0.0)                            # -22.5: on a collar at home
     CAM_CUP = AB.cam((-330.0, -470.0, 360.0), (288.0, -70.0, 150.0))
-    CAM_CUP_R = AB.cam((760.0, -520.0, 330.0), (288.0, -70.0, 150.0))
     CAM_CUP_LS = AB.cam((-430.0, -160.0, 270.0), (288.0, -40.0, 150.0))      # from the left: the tool sweeps the front
     CAM_SLIDE = AB.cam((-420.0, -980.0, 640.0), (288.0, -200.0, 180.0))
     AA.set_cut(sc, 0.0, AA.CH_G)
@@ -620,7 +620,7 @@ def main():
                     Torque="3.7 N m greased, 8.9 dry; the arm stops at 9"))
     cap6b = ("It turns the collar back 45 deg: up 1 mm out of its notch, then down the three helical slots, the pot "
              "following them 6 mm down (3.7 N m greased, 8.9 dry; PR 647). The arm's limit is 9 N m.")
-    sc.step("6/8", cap6b, 2.8, unlock, hold=0.3, cam_to=CAM_CUP_R)
+    sc.step("6/8", cap6b, 2.8, unlock, hold=0.3, cam_to=CAM_CUP_LS)     # a camera on the right flew through the arm
     st6.update(Pot="unlocked", Collar="home (0 deg)", Arm="sliding the pot out", Torque=None)
     rows(**st6)
     cap6c = ("It lowers the pot 18.5 mm, out of the socket and off the pins, and slides it out to the front between "
@@ -636,6 +636,8 @@ def main():
         a = math.degrees(math.acos(max(-1.0, min(1.0, float(z[2])))))
         tilt[g] = max(tilt.get(g, 0.0), a)
 
+    path = {"mm": 0.0, "at": None}
+
     def opened(secs, f):
         t0 = t_open["t"]
         t_open["t"] += secs
@@ -643,6 +645,10 @@ def main():
         def up(u):
             f(u)
             tilt_of("tc pot1")
+            p = sc.world("tc pot1")[:3, 3]                  # the open pot's path, for the notes
+            if path["at"] is not None:
+                path["mm"] += float(np.linalg.norm(p - path["at"]))
+            path["at"] = p
             rows(**dict(st6, Open_pot=f"{t0 + secs * u:4.1f} s in the clip"))
         return up
     sc.step("6/8", cap6c, 1.6, opened(1.6, rb.line_to(TCPm(psiH, dy=TC.PULL_OUT_Y, dz=-TC.DROP))), hold=0.1,
@@ -710,13 +716,14 @@ def main():
     sc.step("8/8", cap8, 0.8, rb.line_to(T((0.0, 0.0, 300.0)) @ TCPm(PSI_REST, S=S_r, back=220.0)), hold=0.05)
     st8.update(Pot="clean, to the cone", Arm="carrying the clean pot")
     rows(**st8)
-    print(f"{NAME}: the open pot's largest tilt from vertical while carried {tilt.get('tc pot1', 0.0):.1f} deg",
-          flush=True)
+    print(f"{NAME}: the open pot's largest tilt from vertical while carried {tilt.get('tc pot1', 0.0):.1f} deg; "
+          f"its path from the socket to under the lid {path['mm'] / 1000:.2f} m", flush=True)
     cap8b = ("It puts the clean pot on the way the full one came off: slid in under the socket, pushed up 12.5 mm onto "
              "the pins and turned 45 deg until it drops into the notches. The \"locked\" sensor (an inductive switch "
              "on one of the collar's screws) confirms it.")
+    sc.cam = list(CAM_SLIDE)    # a cut: a move from CAM_REST2 passed the MiR's cabinet end at arm's length
     sc.step("8/8", cap8b, 2.6, level_move(rb, T((0.0, 0.0, 260.0)) @ TCPm(psiH, dy=TC.PULL_OUT_Y, dz=-TC.DROP)),
-            hold=0.05, cam_to=CAM_SLIDE)
+            hold=0.05)
     sc.step("8/8", cap8b, 1.0, rb.line_to(TCPm(psiH, dy=TC.PULL_OUT_Y, dz=-TC.DROP)), hold=0.05)
     sc.step("8/8", cap8b, 1.6, rb.line_to(TCPm(psiH, dz=-TC.DROP)), hold=0.05, cam_to=CAM_CUP)
     sc.step("8/8", cap8b, 0.7, rb.line_to(TCPm(psiH, dz=TC.pot_dz(0.0))), hold=0.05)
@@ -739,7 +746,10 @@ def main():
     rows(**st8)
     cap8c = "The fingertips go back in their stand, and the arm parks."
     Ts = Ts_tips()
-    sc.step("8/8", cap8c, 2.6, rb.joint_to(Tw=T((0.0, 0.0, 90.0)) @ Ts), hold=0.05, cam_to=cam_tips())
+    # from the MiR250's -x end: from cam_tips()'s side, the elbow hid the stand
+    CAM_TIPS2 = mir_cam((-1000.0, -150.0, top + 700.0), (-270.0, 90.0, top + 60.0))
+    sc.cam = list(CAM_TIPS2)    # a cut: a move there from the cup passed the MiR's cabinet end too
+    sc.step("8/8", cap8c, 2.6, rb.joint_to(Tw=T((0.0, 0.0, 90.0)) @ Ts), hold=0.05)
     sc.step("8/8", cap8c, 0.9, rb.line_to(Ts), hold=0.05)
     fs.on = False
     rb.release("amr")
