@@ -65,6 +65,26 @@ The task was still running, so nothing was fetched. Two more samples, from this 
   it ends about **10:00-16:30 UTC on 2026-12-25, most likely around 12:45 UTC**. The last 20 simulated days after the refit
   take minutes at the measured pace. The task's limit is still 2026-12-27 00:43 UTC.
 
+## Finished: 09:27 UTC on 2026-12-25 (ORC session 427-51741765495)
+
+The run finished, and its row is folded into `claude/twin-round6`: **[`status.md`](../status.md) says 64 of 64 runs have
+rows.** This is ORC session 427-51741765495 (PR 427, Actions run 51741765495).
+
+- **Result:** `g_arms r6g_conventional_external_pkgfn3_generous_s10: Al 0.867 Cu 0.618 (49611.2 s; 30898 s in)`. That
+  is line 6 of 6 in `out/twin6/runs/g_arms.slice-r6g_arms-3.jsonl`, 1,826 simulated days.
+- **The task:** `16699322_3` was COMPLETED with exit 0:0 at 09:27:14 UTC, after 8 h 43 min 43 s and 8 h 48 min of CPU.
+  Peak memory was 10,047,004 KiB (about 10.3 GB) of the 64G it asked for. That is before the 10:00-16:30 UTC window
+  inferred above, so the stuck refit took about 7 h.
+- **The fetch:** `orc.sh pack` made `fetch/twin-20261225T094524Z.tar.gz` (sha256 `6639e7d0…c921`, scrubbed with 0
+  files holding a mention). It was folded as `orc-20261225T094524Z` with the command below.
+- **The event log isn't in the repo**, because the plan keeps event logs of seeds 0 and 1 only (`events_kept`
+  false). It is on ORC under `stage/rows-r6g_arms-3/events/`. The Box and OneDrive copies are listed in
+  [`../../orc-stop-20261225/transfer/`](../../orc-stop-20261225/transfer/).
+- **Updated records:** [`PROVENANCE.json`](PROVENANCE.json) (`slurm`, `outputs`) and [`MANIFEST.csv`](MANIFEST.csv), plus the
+  task's final Slurm log, [`logs/twin6-r6g_arms_16699322_3.out`](logs/twin6-r6g_arms_16699322_3.out).
+- **The environment lock was never committed before.** The repo's `.gitignore` leaves out every folder named `env/`.
+  It is now in [`envlock/`](envlock/): the 11 files from ORC, each matching the sha256 already recorded here.
+
 ## Where everything is on ORC
 
 All of it is in this session's folder, `~/vcl_hpc/runs/427-51694073321/`:
@@ -76,7 +96,7 @@ All of it is in this session's folder, `~/vcl_hpc/runs/427-51694073321/`:
 | `twin6/r6g_arms/keep/ckpt/job-3/r6g_conventional_external_pkgfn3_generous_s10/20261225T004151Z.ckpt.xz` | the day-1446 checkpoint, hard-linked; `bench6` deletes the worktree's copy once the row is written |
 | `twin6/.plans/r6g_arms.json` | the plan's name, so `orc.sh status` and `pack` find it when `VCL_HPC_DIR` is this folder |
 | `logs/twin6-r6g_arms_16699322_3.out` | the task's Slurm log (a snapshot is in [`logs/`](logs/)) |
-| `provenance/`, `stacks/` | the environment lock and the GP check record ([`env/`](env/), the file above here), the stack samples |
+| `provenance/`, `stacks/` | the environment lock and the GP check record ([`envlock/`](envlock/), the file above here), the stack samples |
 | `tools/pyspy/` | py-spy 0.4.4 in its own venv; nothing shared was changed |
 | `prep.sh`, `submit_job3.sh`, `envlock.sh`, `peek.sh` | copies in [`scripts/`](scripts/) |
 | `fetch/twin-20261225T005955Z.tar.gz` | an empty tarball from testing the fetch commands below |

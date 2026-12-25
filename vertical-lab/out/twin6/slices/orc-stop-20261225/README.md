@@ -179,5 +179,5 @@ decade_bofn3 3,887 (0 of 12), saas_orc 7,321 (40 of 48) and saas_max 4,985 (4 of
 - `progress_20261225T0707Z.*`: every plan's progress at 07:07 UTC ([`scripts/progress.py`](scripts/progress.py)).
 - `readtest/`: the read test's outputs, its pick list and its Slurm log.
 - `stacks/`: one stack sample of r6g_arms job 3 (s10), 07:05 UTC.
-- `env/`: the twin6 environment lock: conda and pip lists, Python, the image's sha256 and OS.
+- `envlock/`: the twin6 environment lock: conda and pip lists, Python, the image's sha256 and OS. (Named `envlock/` because the repo's `.gitignore` leaves out folders named `env/`.)
 - `scripts/`: everything this session ran on ORC and on the runner (see each file's header).
