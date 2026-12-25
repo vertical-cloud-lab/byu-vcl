@@ -146,3 +146,61 @@ def _fingerprint(c) -> dict:
     deps = [(did, D.get("lot"), D.get("mode"), [r(m.get("rel_density")) for m in D["measured"]])
             for did, D in c.deposits.items()]
     return dict(lots=lots, builds=builds, tests=tests, deposits=deps)
+
+
+# ------------------------------------------------------------------------------------- item 8: no swallowed fit error
+def test_made_classifier_records_a_failed_fit_and_never_uses_an_unfitted_model(monkeypatch):
+    """Issue 593's item 4 / 594's item 4: the "made" classifier's fit used to swallow an error and keep the unfitted
+    model. Now the error is recorded, the last good fit stays (P = 1 before any), and the next row tries again."""
+    import botorch.fit
+    import torch
+    from twin.opt import bo7
+    rng = np.random.default_rng(0)
+    X = rng.random((30, 4))
+    y = (X[:, 0] > 0.4).astype(float)
+    m = bo7.MadeModel([0, 1, 2, 3])
+    assert m.update(X[:20], y[:20]) == "fit"
+    good = m.model
+    p0 = m.log_p(torch.as_tensor(X[:5])).detach().numpy()
+
+    def boom(*a, **k):
+        raise RuntimeError("no convergence")
+
+    monkeypatch.setattr(botorch.fit, "fit_gpytorch_mll", boom)
+    assert m.update(X, y) == "error"
+    assert m.model is good and m.errors and "no convergence" in m.errors[-1][2]
+    np.testing.assert_allclose(m.log_p(torch.as_tensor(X[:5])).detach().numpy(), p0)
+    m2 = bo7.MadeModel([0, 1, 2, 3])
+    assert m2.update(X, y) == "error" and m2.model is None
+    assert np.all(m2.log_p(torch.as_tensor(X[:5])).numpy() == 0.0)        # P = 1 until a fit works
+    monkeypatch.undo()
+    assert m2.update(X, y) == "fit" and m2.model is not None
+
+
+# ------------------------------------------------------------------------------------- item 5: filtered random search
+def test_random_filtered_proposes_only_what_its_models_expect_to_work():
+    """``random_filtered``: random search's uniform draws, of which only those with P(made), P(density bar met) and
+    P(crack-free) at least ``P_MIN`` under the planner's own models are proposed."""
+    from twin.opt import bo7
+    pol = bo7.make("random_filtered", "flaime_al", 0)
+    pol._setup_opt()
+    dom = pol.dom
+    cand = pol._uniform(64, 1)
+    Z = np.array([dom.from_design(d) for d in cand])
+    # a view in which every lot with high pour pressure failed and every build was porous at low power
+    U = dom.to_unit(Z)
+    j_pour = dom.E + [v.name for v in dom.proc].index("pour_mbar")
+    j_pw = dom.E + [v.name for v in dom.proc].index("P_W")
+    lots, builds = {}, {}
+    for i, d in enumerate(cand):
+        lots[i] = dict(design=i, proc={k: d[k] for k in ("superheat_K", "pour_mbar", "amplitude")},
+                       measured=dict(cut_g=10.0 if U[i, j_pour] > 0.5 else 80.0))
+        if U[i, j_pour] <= 0.5:
+            builds[i] = dict(lot=i, design=i, bars_at=0,
+                             measured=[dict(rel_density=0.95 if U[i, j_pw] < 0.5 else 0.999, crack_density=0.0,
+                                            params={k: d[k] for k in ("P_W", "v_mm_s", "h_um", "t_um", "T0_C")})])
+    v = dict(lots=lots, builds=builds, tests=[], design_inputs={i: d for i, d in enumerate(cand)})
+    P = pol.p_pass(v, Z)
+    ok = (P >= pol.P_MIN).all(1)
+    assert ok.any() and not ok.all()
+    assert np.mean(U[ok, j_pour] <= 0.5) > 0.8 and np.mean(U[ok, j_pw] >= 0.5) > 0.7

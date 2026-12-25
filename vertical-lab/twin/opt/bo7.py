@@ -58,7 +58,7 @@ from twin.opt import gpbo_ga as GG
 from twin.opt import policies2 as P2
 from twin.opt import policies3 as P3
 
-POLICIES = ("gpbo7", "saasbo7")
+POLICIES = ("gpbo7", "saasbo7", "random_filtered")
 WHY = "qLogNEI on the measured quantities (density bar and cracks as constraints) x P(made) per $"
 
 # measured quantities: (name, how the planner's reading becomes the model's output)
@@ -419,6 +419,7 @@ class MadeModel:
         self.n_fit_rows = 0
         self.n_fail_fit = 0
         self.log = []
+        self.errors = []              # (rows, failures, the error) of each fit that raised (round 8)
 
     def update(self, X, y):
         torch = _t()
@@ -445,12 +446,23 @@ class MadeModel:
         m = SingleTaskVariationalGP(Xt, yt, likelihood=BernoulliLikelihood(), num_outputs=1,
                                     inducing_points=min(n, self.M), input_transform=Normalize(d, bounds=bounds))
         mll = VariationalELBO(m.likelihood, m.model, num_data=n)
+        err = None
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             try:
                 fit_gpytorch_mll(mll)
-            except Exception:                                  # noqa: BLE001
-                pass
+            except Exception as e:                             # noqa: BLE001 (recorded below, never swallowed)
+                err = f"{type(e).__name__}: {e}"[:400]
+        if err is not None:
+            # round 8 (issue 593's item 4): a failed fit is recorded and its unfitted model is never used. The last
+            # good fit stays (or P = 1 if there is none), and the next row tries again
+            if not hasattr(self, "errors"):
+                self.errors = []
+            self.errors.append((n, nf, err))
+            self.log.append((n, nf, round(time.perf_counter() - t0, 4), "error"))
+            if self.model is None:
+                self.n_fit_rows, self.n_fail_fit = 0, 0
+            return "error"
         m.eval()
         self.model, self.n_fit_rows, self.n_fail_fit = m, n, nf
         self.log.append((n, nf, round(time.perf_counter() - t0, 4)))
@@ -521,6 +533,7 @@ class Acq:
         lp = math.log(1.0 - (AL_DENSE if al else CU_DENSE))
         lc = math.log(CRACK_FREE + CRACK_OFF)
         cons = [lambda Z: Z[..., ix["log_por"]] - lp, lambda Z: Z[..., ix["log_crack"]] - lc]
+        self.objective_fn, self.cons = objective, cons          # round 8: the recommendation rule (``recommend``)
         self.model = ModelListGP(*[models[k] for k in names])
         Xb = torch.as_tensor(np.asarray(base, float), dtype=torch.double).reshape(-1, dom.d)
         Xp = torch.as_tensor(np.asarray(pending, float), dtype=torch.double).reshape(-1, dom.d)
@@ -647,6 +660,8 @@ class _BO7(GG._Opt):
                                 np.array(D.made[1]))
         if mw == "fit":
             self.counts["made_fit"] += 1
+        elif mw == "error":
+            self.counts["made_fit_error"] = self.counts.get("made_fit_error", 0) + 1
         what["made"] = mw
         return what
 
@@ -806,9 +821,119 @@ def _saas_cls():
     return SAASBO7
 
 
+class RandomFiltered(GG.RandomUniform):
+    """Random search with gpbo7's two failure filters (round 8 of issue 591, item 5): random search's uniform draws
+    (``RandomUniform``: the same constrained region, the same grid, the same steps after the powder), of which only
+    those the planner's own models expect to work are proposed: P(made) from gpbo7's "made" classifier
+    (``MadeModel``) and P(density bar met) and P(crack-free) from gpbo7's porosity and crack models (``Fit``: BoTorch
+    ``SingleTaskGP``s, refitted at the same growth), each at least ``P_MIN``. If fewer than a call needs pass, the most
+    likely to pass of the rest fill the call. No utility model: this arm shows how much of gpbo7's gain is avoiding
+    failures and how much is choosing better alloys. The constraint probabilities are the posterior's, Phi((bar -
+    mu) / sd), as qLogNEI's constraints weigh them."""
+    name = "random_filtered"
+    N_CAND = 256
+    P_MIN = 0.5
+    REFIT_GROWTH, REFIT_MIN = _BO7.REFIT_GROWTH, _BO7.REFIT_MIN
+
+    def _setup_opt(self):
+        first = getattr(self, "dom", None) is None
+        super()._setup_opt()
+        if first:
+            self.fits = {k: Fit(k, "gp", self.REFIT_GROWTH, self.REFIT_MIN, seed=int(self.seed) * 31 + i)
+                         for i, k in enumerate(("log_por", "log_crack"))}
+            self.made_m = MadeModel(list(range(self.dom.E + 3)), self.REFIT_GROWTH, seed=int(self.seed))
+            self.counts.update(filt_calls=0, filt_cands=0, filt_kept=0, filt_short=0, filt_models=0)
+
+    def p_pass(self, v, Z) -> np.ndarray:
+        """(N, 3): P(made), P(density bar met), P(crack-free) at designs Z (the domain's units), from the planner's own
+        measurements in view ``v``."""
+        torch = _t()
+        from torch.distributions import Normal
+        D = data_al(None, v, self.dom) if self.al else data_cu(None, v, self.dom)
+        X = torch.as_tensor(self.dom.to_unit(np.asarray(Z, float)), dtype=torch.double)
+        P = np.ones((len(Z), 3))
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            if D.made[0]:
+                self.made_m.update(np.array(D.made[0]), np.array(D.made[1]))
+            live = []
+            for j, k in enumerate(("log_por", "log_crack")):
+                Xk, Yk = D.q[k]
+                if len(Xk) >= 2:
+                    self.fits[k].update(np.array(Xk), np.array(Yk))
+                    live.append((j, k))
+        with torch.no_grad(), warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            P[:, 0] = torch.exp(self.made_m.log_p(X)).numpy()
+            bars = dict(log_por=math.log(1.0 - (AL_DENSE if self.al else CU_DENSE)),
+                        log_crack=math.log(CRACK_FREE + CRACK_OFF))
+            for j, k in live:
+                f = self.fits[k]
+                post = f.model.posterior(X)
+                mu, sd = post.mean.reshape(-1), post.variance.clamp_min(1e-12).sqrt().reshape(-1)
+                P[:, j + 1] = Normal(0.0, 1.0).cdf((bars[k] - mu) / sd).numpy()
+                self.counts["filt_models"] += 1
+        return P
+
+    def propose(self, v, n):
+        self._setup_opt()
+        self.advance2(v)
+        acts = self.take(n)
+        if len(acts) >= n or not self.can_start_new(v):
+            return acts[:n]
+        k = min(n - len(acts), self.N_PICK)
+        seed = int(self.opt_rng.integers(1 << 30))
+        cand = self._uniform(self.N_CAND, seed)
+        P = self.p_pass(v, [self.dom.from_design(d) for d in cand])
+        ok = (P >= self.P_MIN).all(1)
+        order = np.random.default_rng([seed, 8]).permutation(len(cand))
+        pick = [i for i in order if ok[i]][:k]
+        if len(pick) < k:
+            self.counts["filt_short"] += 1
+            rest = sorted((i for i in range(len(cand)) if not ok[i]), key=lambda i: -float(np.prod(P[i])))
+            pick += rest[:k - len(pick)]
+        self.counts["filt_calls"] += 1
+        self.counts["filt_cands"] += len(cand)
+        self.counts["filt_kept"] += int(ok.sum())
+        self.counts["picks"] += len(pick)
+        return acts + [P2._ann(self.powder_action(cand[i], v=v), "random search, filtered by P(made) and the density "
+                               "and crack models", float(np.prod(P[i])), p_made=float(P[i, 0]),
+                               p_dense=float(P[i, 1]), p_crackfree=float(P[i, 2])) for i in pick]
+
+
+def recommend(key, models, Xb, dom, ref_rate=CU_REF_STATED, mc=512, seed=0):
+    """Round 8 (item 4): the posterior mean of the planner's utility with the density bar and crack-free rule as hard
+    constraints, E[u(Z) 1{por ok} 1{crack-free}], at each tested design (rows ``Xb``, unit coordinates) under quantity
+    models ``models`` (``AL_OUT`` or ``CU_OUT`` names to fitted models): the recommendation rule every arm is scored by
+    (the alloy with the largest). The objective and constraints are ``Acq``'s; MC with a seeded Sobol sampler."""
+    torch = _t()
+    from botorch.sampling import SobolQMCNormalSampler
+    Xb = np.asarray(Xb, float).reshape(-1, dom.d)
+    if not len(Xb):
+        return np.zeros(0)
+    acq = Acq(key, models, Xb, np.zeros((0, dom.d)), MadeModel([0]), AO.CostModel(1000.0, np.zeros(dom.E)), dom,
+              seed=seed, ref_rate=ref_rate, mc=8)
+    X = torch.as_tensor(Xb, dtype=torch.double)
+    out = np.empty(len(Xb))
+    with torch.no_grad(), warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        sampler = SobolQMCNormalSampler(sample_shape=torch.Size([int(mc)]), seed=int(seed))
+        for i in range(0, len(Xb), 64):
+            x = X[i:i + 64].unsqueeze(-2)                       # (b, 1, d): each design on its own
+            S = sampler(acq.model.posterior(x))                 # (mc, b, 1, m)
+            u = acq.objective_fn(S, x)
+            feas = torch.ones_like(u)
+            for c in acq.cons:
+                feas = feas * (c(S) <= 0).to(u)
+            out[i:i + 64] = (u * feas).mean(0).reshape(-1).numpy()
+    return out
+
+
 def make(name, key, seed, crucible=None):
     if name == "gpbo7":
         return GPBO7(key, seed, crucible)
     if name == "saasbo7":
         return _saas_cls()(key, seed, crucible)
+    if name == "random_filtered":
+        return RandomFiltered(key, seed, crucible)
     raise ValueError(name)
