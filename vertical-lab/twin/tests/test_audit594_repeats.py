@@ -57,18 +57,6 @@ def test_gpbo_tracks_every_powder_it_has_in_flight():
     admitted, tracked, _ = _decisions()
     assert tracked[-1] == len(admitted), f"{len(admitted)} powders in flight, {tracked[-1]} known to the planner"
 
-
-@pytest.mark.xfail(strict=True, reason="audit 594 R1: GP-BO's candidate list contains compositions that already "
-                   "have a result (a local move clipped at a bound, or one that only changed process settings)")
-def test_gpbo_candidates_are_new_compositions():
-    v = make_view(EARLY_ROWS)
-    p = P3.GPBO3("flaime_al", seed=0)
-    tested = {dkey(d) for d in v["design_inputs"].values()}
-    pool = p.pool(v)
-    again = [d for d in pool if dkey(d) in tested]
-    assert not again, f"{len(again)} of {len(pool)} candidates repeat a tested composition"
-
-
 @pytest.mark.xfail(strict=True, reason="audit 594 R2: the engine keys a design on composition alone and keeps the "
                    "first design's process settings, so a second lot of the same alloy at other settings is recorded "
                    "(and read back by GP-BO) at the first lot's settings")

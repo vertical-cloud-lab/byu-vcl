@@ -2,7 +2,7 @@
 numbers (twin/campaign.py to round6g.py, bench6.py, ckpt6.py, opt/think6.py, oracle.py, the committed rows).
 
 Tests marked ``xfail(strict=True)`` assert the CORRECT behavior and fail today; each names its finding in
-/tmp/audit/engine/FINDINGS.md.  The others assert things the audit verified.  Every twin run here is one simulated day
+vertical-lab/notes/twin_audit594.md.  The others assert things the audit verified.  Every twin run here is one simulated day
 (``TWIN6_DAYS``), nothing is written into the repository, and nothing uses the network.
 """
 from __future__ import annotations

@@ -185,7 +185,6 @@ def test_the_networks_proxy_is_not_the_hidden_truths_table():
     assert same < len(els), f"{same} of {len(els)} coefficients are the truth's"
 
 
-# ------------------------------------------------------------------------------------------------ N9
 # ------------------------------------------------------------------------------------------------ verified correct
 def test_samples_go_through_the_network():
     """Each downstream node is sampled at the sampled outputs of its parents (S draws x M candidates), not at their

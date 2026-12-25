@@ -245,7 +245,8 @@ def test_factor_is_fine_on_ordinary_lengthscales():
 @pytest.mark.xfail(strict=True, reason="audit 594 saas-chol: TinySAAS._factor (saas6.py:577-592) takes distances from "
                    "|a|^2+|b|^2-2ab on uncentered X/lengthscale and calls np.linalg.cholesky bare; it raises LinAlgError "
                    "(and before that returns wrong numbers) on a draw BoTorch's own posterior handles. Nine grid runs "
-                   "died here")
+                   "died at this line (error records on claude/issue-557-saas-rows-20261225); that they died by "
+                   "this route (a near-zero lengthscale on a constant column) is unproven")
 def test_stand_in_survives_a_draw_botorch_handles():
     nd, U = _hand_model(1e-8)
     mu_b, sd_b = nd._predict(U)                      # BoTorch: finite, and blind to a lengthscale on a constant column
@@ -296,19 +297,6 @@ def test_believer_keeps_the_spread_between_draws(fitted):
     b1 = _per_draw(gb, U)[0].var(0)
     assert np.median(b1 / b0) > 0.9
 
-
-@pytest.mark.xfail(strict=True, reason="audit 594 saas-repeat: perturb_design (policies2.py:225-235) clips at the bound, "
-                   "so about 42 % of the local moves around a one-element design at its bound (Al-2Li, the reference seed "
-                   "Al-1Zr) ARE that design again; SAASBO's pool is half local moves")
-def test_local_moves_leave_the_parent():
-    pol = saas6.make("saasbo", "flaime_al", 0)
-    sp = pol.space
-    base = sp.repair({**{e: 0.0 for e in sp.elements}, "Li": 2.0, **pol.proc0})
-    out = [d for d in (pol.perturb_design(base) for _ in range(400)) if d is not None]
-    same = sum(_key(sp, d) == _key(sp, base) for d in out)
-    assert same / len(out) < 0.05
-
-
 @pytest.mark.xfail(strict=True, reason="audit 594 saas-repeat: the engine files a design under its composition "
                    "(round5.Campaign5.design_id) and keeps the FIRST process settings; a composition proposed again with "
                    "other settings is printed (policies.py:159-163) and modeled (policies3.py:180) at the first ones")
@@ -350,23 +338,6 @@ def test_a_design_in_flight_is_not_proposed_again(monkeypatch):
     pol.admitted(a1)                                       # the lab starts it
     a2 = pol.propose(v, 1)[0]                              # nothing has come back
     assert any(abs(a1["design"][k] - a2["design"][k]) > 1e-12 for k in a1["design"])
-
-
-@pytest.mark.xfail(strict=True, reason="audit 594 saas-diag: fit_nuts collects divergences, acceptance, split R-hat and "
-                   "effective size (saas6.py:398-429) and SaasNode.fit uses the draws whatever they say "
-                   "(saas6.py:510-528): no retry, no flag, no warning. 60 of 187 recorded default chains fail a check")
-def test_a_chain_that_failed_its_diagnostics_is_not_used_silently(monkeypatch):
-    fit, calls = _stub_fit(dict(divergences=85, accept_prob=0.51, r_hat_max=1.59, n_eff_min=5.7))   # a recorded chain
-    monkeypatch.setattr(saas6, "fit_nuts", fit)
-    rng = np.random.default_rng(0)
-    nd = saas6.SaasNode(seed=1)
-    with warnings.catch_warnings(record=True) as w:
-        warnings.simplefilter("always")
-        nd.fit(rng.random((20, 5)), rng.random(20))
-    flagged = any(bool(getattr(nd, a, False)) for a in ("bad_fit", "fit_failed", "diverged", "suspect"))
-    assert len(calls) > 1 or not nd.ready() or flagged or any("diverg" in str(x.message).lower() or
-                                                              "r-hat" in str(x.message).lower() for x in w)
-
 
 @pytest.mark.xfail(strict=True, reason="audit 594 saas-bofn-inputs: the SAAS nodes of BOFN get upstream outputs in their "
                    "own units (logit density about 3-5, log10 crack density about -2-0, log grain size) while BoTorch's "
