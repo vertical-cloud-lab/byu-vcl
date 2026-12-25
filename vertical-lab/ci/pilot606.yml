@@ -6,15 +6,17 @@
 #
 # Jobs (vertical-lab/out/twin6/checks/pilot606/jobs606.py): in both labs gpbo7, gpbo7_score, gpbo7_ei, bofn7,
 # random_filtered and random_uniform, and saasbo7 in the conventional lab only, seeds 0-7: 104 runs, one run a job.
-# `arms` adds gpbo7_cal (step 3's fix) or picks a subset; `only` names single jobs.
+# `arms` replaces the list (to add gpbo7_cal, step 3's fix, name all eight; saasbo7 always runs in the conventional lab
+# only); `only` names single jobs.
 #
 # Each job:
 #   1. checks out the branch, restores its own run directory from a previous dispatch (`resume_run_id`) if given,
 #   2. installs the pinned environment (Python 3.14.4, torch 2.15.0 CPU, out/twin6/requirements.txt, which now pins pymoo 0.6.2),
 #   3. skips itself if that directory already holds the run's row,
-#   4. runs `pilot606.py LAB POLICY SEED 365 DIR hours=5.3` under a 3.5 GB address-space cap, one thread, with its
-#      console log saved in DIR: a run still going at 5.3 hours stops at its next simulated day and is saved to
-#      DIR/NAME.ckpt.xz, to be carried on by the next dispatch,
+#   4. runs `pilot606.py LAB POLICY SEED 365 DIR hours=5.0` under a 3.5 GB address-space cap, one thread, with its
+#      console log saved in DIR: a run still going at 5 hours stops at its next simulated day and is saved to
+#      DIR/NAME.ckpt.xz, to be carried on by the next dispatch (the 35 minutes to the step's limit cover the last
+#      simulated day, which can take several minutes late in an automated-lab year, and the save),
 #   5. uploads DIR (row, trace, recommendations and confirmations, memory log, decision logs, console logs and any
 #      checkpoint) as the artifact `pilot606-NAME`, kept 90 days.
 # A last job gathers every finished run into `pilot606-collected` (collected.json and status.json) and writes the
@@ -31,7 +33,7 @@ on:
         required: true
         default: claude/issue-605-20261225-1556
       arms:
-        description: "Planners, comma-separated (empty: the pilot's six in both labs, saasbo7 in the conventional lab)"
+        description: "Planners, comma-separated (empty: the pilot's six in both labs and saasbo7; saasbo7 runs in the conventional lab only)"
         required: false
         default: ""
       seeds:
@@ -103,7 +105,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.jobs != '[]'
     runs-on: ubuntu-latest
-    # a hosted job's limit is 6 h: set-up (about 5 min), 5.3 h of run, the last simulated day, the save and the upload
+    # a hosted job's limit is 6 h: set-up (about 5 min), 5 h of run, the last simulated day, the save and the upload
     timeout-minutes: 355
     strategy:
       fail-fast: false
@@ -138,7 +140,7 @@ jobs:
           pip install -r out/twin6/requirements.txt
           nproc
           grep -m1 "model name" /proc/cpuinfo
-      - name: The run (pilot606.py, stopped and saved at 5.3 h if still going)
+      - name: The run (pilot606.py, stopped and saved at 5 h if still going)
         id: run
         timeout-minutes: 335
         working-directory: vertical-lab
@@ -150,7 +152,7 @@ jobs:
           read LAB POLICY SEED DAYS < <(python out/twin6/checks/pilot606/jobs606.py spec "$JOB")
           log="$DIR/console_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.log"
           set +e
-          bash -c "ulimit -v 3500000; exec python out/twin6/checks/pilot606/pilot606.py $LAB $POLICY $SEED $DAYS $DIR hours=5.3" \
+          bash -c "ulimit -v 3500000; exec python out/twin6/checks/pilot606/pilot606.py $LAB $POLICY $SEED $DAYS $DIR hours=5.0" \
             > "$log" 2>&1
           rc=$?
           tail -n 20 "$log"
@@ -184,6 +186,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: vertical-lab/out/twin6/requirements.txt
+      - name: The pinned environment (the rows unpickle against torch)
+        working-directory: vertical-lab
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          pip install -r out/twin6/requirements.txt
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -192,7 +201,6 @@ jobs:
       - name: Gather the finished runs; list the ones waiting on a checkpoint
         working-directory: vertical-lab
         run: |
-          pip install numpy
           mkdir -p "$RUNNER_TEMP/collected"
           for d in "$RUNNER_TEMP"/pilot/pilot606-*; do
             [ -d "$d" ] || continue

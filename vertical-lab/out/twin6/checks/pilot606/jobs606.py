@@ -39,10 +39,13 @@ CPU_H = {
 }
 
 
-def jobs(arms=ARMS, seeds=SEEDS, conv_only=CONV_ONLY):
+def jobs(arms=ARMS + CONV_ONLY, seeds=SEEDS):
+    """The jobs for these planners and seeds, in both labs; a planner in ``CONV_ONLY`` in the conventional lab only."""
     out = []
     for lab in LABS:
-        for pol in tuple(arms) + (tuple(conv_only) if lab == "conventional" else ()):
+        for pol in arms:
+            if pol in CONV_ONLY and lab != "conventional":
+                continue
             for s in seeds:
                 out.append(dict(name=f"{lab}_{pol}_s{s}", lab=lab, policy=pol, seed=int(s), days=DAYS))
     return out
@@ -86,10 +89,16 @@ def collect(d: Path) -> list:
         row_p, rec_p = sub / f"{sub.name}.row.pkl.xz", sub / f"{sub.name}.rec.json"
         if not row_p.exists():
             continue
-        with lzma.open(row_p, "rb") as fh:
-            row = pickle.load(fh)
         rec = json.loads(rec_p.read_text()) if rec_p.exists() else {}
+        try:                                       # the row unpickles with the run's own environment (torch included)
+            with lzma.open(row_p, "rb") as fh:
+                row = pickle.load(fh)
+        except Exception as e:                     # noqa: BLE001  (record what the JSON files hold, and why)
+            row = dict(cfg=rec.get("cfg"), timing=None, unpickle_error=repr(e),
+                       campaigns={k: {} for x in rec.get("rec") or [] for k in x})
         r = dict(name=sub.name, cfg=row.get("cfg"), timing=row.get("timing"), campaigns={})
+        if row.get("unpickle_error"):
+            r["unpickle_error"] = row["unpickle_error"]
         for k, c in row["campaigns"].items():
             r["campaigns"][k] = dict(best_new=c.get("best_new"), n_new_alloys=c.get("n_new_alloys"),
                                      rec=[x.get(k) for x in rec.get("rec") or []],
@@ -103,7 +112,7 @@ def collect(d: Path) -> list:
 def main(argv):
     cmd = argv[0]
     kv = _args(argv[1:])
-    arms = tuple(kv["arms"].split(",")) if kv.get("arms") else ARMS
+    arms = tuple(kv["arms"].split(",")) if kv.get("arms") else ARMS + CONV_ONLY
     seeds = _seeds(kv["seeds"]) if kv.get("seeds") else SEEDS
     J = jobs(arms, seeds)
     if kv.get("only"):
