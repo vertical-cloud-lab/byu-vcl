@@ -856,7 +856,7 @@ def analyse(ds, fs, s_req, n, models=("gp", "saas"), do_logo=True, do_sobol=True
         lg = M.get("logo", {}).get("metrics", {})
         log(f"  {ds['name']} {fs} n={n} {mname}: LOO rmse {lm_['rmse']:.3f} lpd {lm_['lpd']:.2f} cov "
             f"{lm_['coverage95']:.2f} | LOGO rmse {lg.get('rmse', float('nan')):.3f} lpd "
-            f"{lg.get('lpd', float('nan')):.2f} | {M['wall_s']:.0f} s")
+            f"{lg.get('lpd', float('nan')):.2f} | {M['wall_s']:.0f} s", flush=True)
     return out
 
 

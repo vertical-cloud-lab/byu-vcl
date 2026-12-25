@@ -846,6 +846,95 @@ def timing_rows(R):
             for k, vs in sorted(by.items()) if vs}
 
 
+def key_numbers(rows, I, H, FL, TR, PV, PA):
+    """The handful of aggregates the README quotes, by metal (raw inputs)."""
+    out = {}
+    P = paired(rows)
+    for metal in ("al", "cu"):
+        k = {}
+        for ch in CHECKS:
+            for m in ("rmse", "lpd", "spearman", "top_rmse"):
+                pairs = [(v["gp"][m], v["saas"][m]) for kk, v in P.items() if kk[2] == ch and v["gp"]["metal"] == metal
+                         and v["gp"][m] is not None and v["saas"][m] is not None]
+                if pairs:
+                    a = np.array(pairs, float)
+                    better = (a[:, 1] > a[:, 0]) if BETTER[m] > 0 else (a[:, 1] < a[:, 0])
+                    k[f"{ch}_{m}"] = dict(pairs=len(a), saas_better=int(better.sum()),
+                                          median_diff_saas_minus_gp=float(np.median(a[:, 1] - a[:, 0])))
+            base = [(v["gp"]["base_rmse"], v["gp"]["rmse"], v["saas"]["rmse"]) for kk, v in P.items()
+                    if kk[2] == ch and v["gp"]["metal"] == metal and v["gp"].get("base_rmse") is not None]
+            if base:
+                b = np.array(base, float)
+                k[f"{ch}_beats_mean"] = dict(gp=int((b[:, 1] < b[:, 0]).sum()), saas=int((b[:, 2] < b[:, 0]).sum()),
+                                             of=len(b), median_skill_gp=float(np.median(1 - b[:, 1] / b[:, 0])),
+                                             median_skill_saas=float(np.median(1 - b[:, 2] / b[:, 0])))
+        hs = [h for h in H if h["metal"] == metal and h["fs"] == "raw"]
+        for m in ("gp", "saas"):
+            big = [h["noise_share_median"] for h in hs if h["model"] == m and h["n"] >= 90]
+            if big:
+                k[f"noise_share_n100plus_{m}"] = [round(min(big), 2), round(max(big), 2)]
+        sa = [h for h in hs if h["model"] == "saas"]
+        if sa:
+            k["saas_rhat_max"] = float(np.nanmax([h.get("r_hat_max") or np.nan for h in sa]))
+            k["saas_draws_noise_mode_n100plus"] = [f"{h['draws_noise_mode']}/{h['draws']}" for h in sa if h["n"] >= 90]
+        ii = [x for x in I if x["metal"] == metal and x["model"] == "saas" and x.get("draw_pair_rho_median") is not None]
+        if ii:
+            k["saas_draw_pair_rho_median"] = float(np.median([x["draw_pair_rho_median"] for x in ii]))
+            k["saas_draw_top1_distinct_median"] = float(np.median([x["draw_top1_distinct"] for x in ii]))
+        for m in ("gp", "saas"):
+            xx = [x for x in I if x["metal"] == metal and x["model"] == m and x["n"] >= 90]
+            if xx:
+                k[f"rho_local_n100plus_{m}"] = float(np.median([x.get("rho_vs_local_ST", np.nan) for x in xx]))
+                k[f"rho_global_n100plus_{m}"] = float(np.median([x.get("rho_vs_oracle_ST", np.nan) for x in xx]))
+                k[f"n90_n100plus_{m}"] = float(np.median([x["n90"] for x in xx]))
+                k[f"ls_below_1_n100plus_{m}"] = float(np.median([x["n_ls_below_1"] for x in xx]))
+        orc, loc = oracle_sobol(metal), oracle_local(metal)
+        if orc:
+            k["oracle_inputs_ST_over_0_05"] = int((np.array(orc["ST"]) > 0.05).sum())
+            k["oracle_sum_S1"] = float(np.sum(orc["S1"]))
+            k["oracle_sum_ST"] = float(np.sum(orc["ST"]))
+            k["oracle_zero_share"] = orc["frac_zero"]
+        if loc and loc["anchors"]:
+            k["local_inputs_ST_over_0_05"] = [sum(1 for v in a_["ST"] if v is not None and v > 0.05) for a_ in loc["anchors"]]
+            k["local_zero_share"] = [round(a_["frac_zero"], 2) for a_ in loc["anchors"]]
+        fl = [x for x in FL if x["dataset"].endswith("_" + metal)]
+        if fl:
+            k["ei_clamp"] = {f"{x['dataset']} {x['lo']}-{x['hi'] if x['hi'] < 10 ** 6 else ''}": round(x["ei_floor"], 2)
+                             for x in fl if x["ei_floor"] > 0}
+        tr = {nm: v for nm, v in TR.items() if nm.endswith("_" + metal)}
+        if tr:
+            k["measured_vs_true_r"] = {nm: round(float(np.corrcoef(v["y"], v["true_u"])[0, 1]), 2) for nm, v in tr.items()
+                                       if np.std(v["true_u"]) > 0}
+        pa = [x for x in PA if x["dataset"].endswith("_" + metal)]
+        if pa:
+            for m in ("gp", "saas"):
+                for rule in ("planner_rule", "planner_rule_no_inflight", "ei_plugin", "ei_plugin_no_inflight",
+                             "greedy"):
+                    v = [np.mean(x["models"][m][f"{rule}_true_u"]) for x in pa if m in x["models"]]
+                    if v:
+                        k[f"picks_{m}_{rule}_mean_true_u"] = round(float(np.mean(v)), 3)
+                hit = [np.mean(np.array(x["models"][m]["planner_rule_true_u"]) > 0) for x in pa if m in x["models"]]
+                if hit:
+                    k[f"picks_{m}_planner_rule_share_nonzero"] = round(float(np.mean(hit)), 2)
+                k[f"picks_{m}_decisions"] = sum(1 for x in pa if m in x["models"])
+            k["picks_best_candidate_mean_true_u"] = round(float(np.mean([max(x["true_u"]) for x in pa])), 3)
+            k["picks_ei_at_clamp_share"] = {m: round(float(np.mean([x["models"][m]["ei_at_clamp"] for x in pa
+                                                                       if m in x["models"]])), 2)
+                                            for m in ("gp", "saas")}
+        out[metal] = k
+    return out
+
+
+def picksall_rows():
+    out = []
+    for f in sorted(glob.glob(str(RES / "*" / "picks" / "n*.json.xz"))):
+        try:
+            out.append(load(f))
+        except Exception:
+            pass
+    return out
+
+
 # ===================================================================================================================
 def main(a=None):
     FIG.mkdir(exist_ok=True)
@@ -996,6 +1085,54 @@ def main(a=None):
     for k, v in T.items():
         m, f, s, mt = k.split("|")
         md.append(f"| {m} | {f} | {s} | {mt} | {v['median_s']:.1f} | {v['fits']} |")
+    PV = json.loads((RES / "picks_variants.json").read_text()) if (RES / "picks_variants.json").exists() else []
+    PA = picksall_rows()
+    KN = key_numbers(rows, I, H, FL, TR, PV, PA)
+    if PV:
+        md += ["", "## Picks under two other rules (`picks2`)", "", "The same candidate lists and fits as the table "
+               "above, picked by EI against the largest posterior mean at the training rows (plug-in, a noise-aware "
+               "incumbent) and by the largest posterior mean (greedy), with and without the designs in flight. True "
+               "utility of each pick.", "",
+               "| dataset | n | best on the list | in flight | GP plug-in | GP plug-in, no in-flight | GP greedy | "
+               "SAAS plug-in | SAAS plug-in, no in-flight | SAAS greedy |", "|---|---:|---:|---:|---|---|---|---|---|---|"]
+        f3 = lambda v: ", ".join(f"{u:.2f}" for u in v)
+        for x in sorted(PV, key=lambda x: (x["dataset"].split("_")[-1], x["dataset"], x["n"])):
+            md.append(f"| {x['dataset']} | {x['n']} | {fmt(x['best_true'])} | {x['n_inflight']} | "
+                      + " | ".join(f3(x.get(k, [])) for k in ("gp_ei_plugin", "gp_ei_plugin_no_inflight", "gp_greedy",
+                                                             "saas_ei_plugin", "saas_ei_plugin_no_inflight",
+                                                             "saas_greedy")) + " |")
+        for metal in ("al", "cu"):
+            xs = [x for x in PV if x["dataset"].endswith("_" + metal)]
+            if xs:
+                KN[metal]["picks2_mean_true_u"] = {k: round(float(np.mean([np.mean(x[k]) for x in xs if k in x])), 3)
+                                                   for k in xs[0] if k.startswith(("gp_", "saas_"))}
+                KN[metal]["picks2_share_nonzero"] = {k: round(float(np.mean([np.mean(np.array(x[k]) > 0) for x in xs
+                                                                             if k in x])), 2)
+                                                     for k in xs[0] if k.startswith(("gp_", "saas_"))}
+                KN[metal]["picks2_decisions"] = len(xs)
+    summary["key_numbers"] = KN
+    if PA:
+        md += ["", "## Picks at every 25 results (`picksall`)", "", "Mean true utility of each model's three picks, by "
+               "rule: the planner's (EI per dollar against the largest measured value, the kriging believer for the "
+               "designs in flight), the same without the designs in flight, EI against the largest posterior mean "
+               "(plug-in), and the largest posterior mean (greedy). 'clamp': every candidate's EI at 1e-12.", "",
+               "| dataset | n | best on the list | planner's own | GP: planner rule | GP: no in-flight | GP: plug-in | "
+               "GP: greedy | GP clamp | SAAS: planner rule | SAAS: no in-flight | SAAS: plug-in | SAAS: greedy | "
+               "SAAS clamp |", "|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|"]
+        for x in sorted(PA, key=lambda x: (x["dataset"].split("_")[-1], x["dataset"], x["n"])):
+            cells = []
+            for m in ("gp", "saas"):
+                M = x["models"].get(m)
+                if M is None:
+                    cells += ["–"] * 5
+                    continue
+                cells += [fmt(np.mean(M["planner_rule_true_u"])), fmt(np.mean(M["planner_rule_no_inflight_true_u"])),
+                          fmt(np.mean(M["ei_plugin_true_u"])), fmt(np.mean(M["greedy_true_u"])),
+                          "yes" if M["ei_at_clamp"] else ""]
+            pl = [u for u in x["planner_true_u"] if u is not None]
+            md.append(f"| {x['dataset']} | {x['n']} | {fmt(max(x['true_u']))} | {fmt(np.mean(pl)) if pl else '–'} | "
+                      + " | ".join(cells) + " |")
+    md = md[:1] + ["", "## Key numbers", "", "```json", json.dumps(KN, indent=1), "```", ""] + md[1:]
     (HERE / "report.md").write_text("\n".join(md) + "\n")
     (HERE / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
     print("wrote report.md, summary.json and", len([f for f in figs if f]), "figures")
