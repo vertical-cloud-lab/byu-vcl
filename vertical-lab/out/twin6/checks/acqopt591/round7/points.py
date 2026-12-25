@@ -107,19 +107,27 @@ def loo(X, Y):
     return mu, sd
 
 
-def logo(X, Y, E):
+LOGO_MAX = 40
+
+
+def logo(X, Y, E, max_groups=LOGO_MAX):
     """Leave one design out: the rows of one composition (and its lot) form a group. Hand-written because BoTorch's
-    folds are equal-sized and groups are not; each fold is a ``SingleTaskGP`` fitted the same way."""
+    folds are equal-sized and groups are not; each fold is a ``SingleTaskGP`` fitted the same way. At most
+    ``max_groups`` groups (a fixed random subset), scored on their own rows."""
     keys = [tuple(np.round(x[:E], 6)) for x in X]
     groups = sorted(set(keys))
-    mu, sd = np.zeros(len(Y)), np.zeros(len(Y))
-    for g in groups:
+    if len(groups) < 2:
+        return None
+    pick = groups if len(groups) <= max_groups else [groups[i] for i in sorted(
+        np.random.default_rng(0).choice(len(groups), max_groups, replace=False))]
+    idx, mu, sd = [], [], []
+    for g in pick:
         te = np.array([k == g for k in keys])
-        if te.all():
-            return None
         m = _gp(X[~te], Y[~te])
-        mu[te], sd[te] = _pred(m, X[te])
-    return mu, sd, len(groups)
+        a, b = _pred(m, X[te])
+        idx += list(np.flatnonzero(te)); mu += list(a); sd += list(b)
+    idx = np.array(idx)
+    return np.array(mu), np.array(sd), len(groups), idx
 
 
 def importances(model, names, saas=False):
@@ -296,7 +304,8 @@ def point(spec, key, outdir, do_saas, do_search, tag):
         res["loo"][k] = dict(y=Y.tolist(), mu=mu.tolist(), sd=sd.tolist(), metrics=_metrics(Y, mu, sd))
         lg = logo(X, Y, dom.E)
         if lg is not None:
-            res["logo"][k] = dict(metrics=_metrics(Y, lg[0], lg[1]), groups=lg[2])
+            res["logo"][k] = dict(metrics=_metrics(Y[lg[3]], lg[0], lg[1]), groups=lg[2],
+                                  scored_groups=min(lg[2], LOGO_MAX))
         f = bo7.Fit(k, "gp", n_min=2)
         f.update(X, Y)
         fits[k] = f
