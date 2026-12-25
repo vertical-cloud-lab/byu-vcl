@@ -105,11 +105,11 @@
   ],
   "saas_draw_pair_rho_median": 0.05187747035573123,
   "saas_draw_top1_distinct_median": 9.0,
-  "rho_local_n100plus_gp": -0.06927877220194617,
+  "rho_local_n100plus_gp": -0.06024878640896643,
   "rho_global_n100plus_gp": 0.14278656126482214,
   "n90_n100plus_gp": 18.5,
   "ls_below_1_n100plus_gp": 3.0,
-  "rho_local_n100plus_saas": 0.09423950630411793,
+  "rho_local_n100plus_saas": 0.09174916368617281,
   "rho_global_n100plus_saas": 0.015109059191572904,
   "n90_n100plus_saas": 10.0,
   "ls_below_1_n100plus_saas": 1.5,
@@ -119,19 +119,19 @@
   "oracle_zero_share": 0.987060546875,
   "local_inputs_ST_over_0_05": [
    6,
-   8,
-   6
+   7,
+   7
   ],
   "local_zero_share": [
    0.53,
-   0.6,
-   0.34
+   0.06,
+   0.65
   ],
   "ei_clamp": {
    "conventional_gpbo_s0_al 25-50": 0.1,
    "vertical_gpbo_s0_al 100-200": 0.19,
    "vertical_gpbo_s0_al 200-400": 1.0,
-   "vertical_gpbo_s0_al 400-": 0.35,
+   "vertical_gpbo_s0_al 400-": 0.37,
    "vertical_gpbo_s1_al 25-50": 0.25,
    "vertical_gpbo_s1_al 50-100": 0.38,
    "vertical_gpbo_s1_al 200-400": 0.71,
@@ -146,18 +146,24 @@
    "vertical_saasbo_s0_al": 0.56,
    "vertical_saasbo_s1_al": 0.38
   },
-  "picks_gp_planner_rule_mean_true_u": 0.008,
-  "picks_gp_planner_rule_no_inflight_mean_true_u": 0.019,
-  "picks_gp_ei_plugin_mean_true_u": 0.179,
-  "picks_gp_ei_plugin_no_inflight_mean_true_u": 0.192,
-  "picks_gp_greedy_mean_true_u": 0.205,
-  "picks_gp_planner_rule_share_nonzero": 0.01,
-  "picks_gp_decisions": 26,
-  "picks_saas_decisions": 0,
-  "picks_best_candidate_mean_true_u": 0.716,
+  "picks_gp_planner_rule_mean_true_u": 0.013,
+  "picks_gp_planner_rule_no_inflight_mean_true_u": 0.022,
+  "picks_gp_ei_plugin_mean_true_u": 0.158,
+  "picks_gp_ei_plugin_no_inflight_mean_true_u": 0.168,
+  "picks_gp_greedy_mean_true_u": 0.178,
+  "picks_gp_planner_rule_share_nonzero": 0.02,
+  "picks_gp_decisions": 34,
+  "picks_saas_planner_rule_mean_true_u": 0.0,
+  "picks_saas_planner_rule_no_inflight_mean_true_u": 0.014,
+  "picks_saas_ei_plugin_mean_true_u": 0.0,
+  "picks_saas_ei_plugin_no_inflight_mean_true_u": 0.014,
+  "picks_saas_greedy_mean_true_u": 0.158,
+  "picks_saas_planner_rule_share_nonzero": 0.0,
+  "picks_saas_decisions": 4,
+  "picks_best_candidate_mean_true_u": 0.723,
   "picks_ei_at_clamp_share": {
-   "gp": 0.38,
-   "saas": NaN
+   "gp": 0.47,
+   "saas": 0.0
   },
   "picks2_mean_true_u": {
    "gp_ei_plugin": 0.165,
@@ -287,11 +293,11 @@
   ],
   "saas_draw_pair_rho_median": 0.1208791208791209,
   "saas_draw_top1_distinct_median": 5.0,
-  "rho_local_n100plus_gp": 0.6162864024209278,
+  "rho_local_n100plus_gp": 0.38895621255732027,
   "rho_global_n100plus_gp": 0.4664469269213912,
   "n90_n100plus_gp": 11.0,
   "ls_below_1_n100plus_gp": 2.0,
-  "rho_local_n100plus_saas": 0.015574024609915145,
+  "rho_local_n100plus_saas": 0.011049892402196598,
   "rho_global_n100plus_saas": 0.1584159374450008,
   "n90_n100plus_saas": 12.0,
   "ls_below_1_n100plus_saas": 14.0,
@@ -301,13 +307,13 @@
   "oracle_zero_share": 0.9140625,
   "local_inputs_ST_over_0_05": [
    6,
-   2,
-   6
+   6,
+   5
   ],
   "local_zero_share": [
+   0.5,
    0.61,
-   0.19,
-   0.04
+   0.2
   ],
   "ei_clamp": {
    "vertical_gpbo_s1_cu 100-200": 0.01,
@@ -317,17 +323,17 @@
    "vertical_gpbo_s0_cu": 0.64,
    "vertical_gpbo_s1_cu": 0.38
   },
-  "picks_gp_planner_rule_mean_true_u": 0.329,
-  "picks_gp_planner_rule_no_inflight_mean_true_u": 0.302,
-  "picks_gp_ei_plugin_mean_true_u": 0.469,
-  "picks_gp_ei_plugin_no_inflight_mean_true_u": 0.441,
-  "picks_gp_greedy_mean_true_u": 0.441,
-  "picks_gp_planner_rule_share_nonzero": 0.5,
-  "picks_gp_decisions": 8,
+  "picks_gp_planner_rule_mean_true_u": 0.247,
+  "picks_gp_planner_rule_no_inflight_mean_true_u": 0.168,
+  "picks_gp_ei_plugin_mean_true_u": 0.282,
+  "picks_gp_ei_plugin_no_inflight_mean_true_u": 0.258,
+  "picks_gp_greedy_mean_true_u": 0.277,
+  "picks_gp_planner_rule_share_nonzero": 0.39,
+  "picks_gp_decisions": 18,
   "picks_saas_decisions": 0,
-  "picks_best_candidate_mean_true_u": 0.704,
+  "picks_best_candidate_mean_true_u": 0.711,
   "picks_ei_at_clamp_share": {
-   "gp": 0.0,
+   "gp": 0.06,
    "saas": NaN
   },
   "picks2_mean_true_u": {
@@ -387,30 +393,56 @@
     17
    ]
   },
-  "vertical_gpbo_s1_al gp": {
+  "vertical_gpbo_s0_al saas": {
    "planner_rule_true_u": [
     0,
-    9
+    4
    ],
    "planner_rule_no_inflight_true_u": [
-    0,
-    9
+    1,
+    4
    ],
    "ei_plugin_true_u": [
     0,
-    9
+    4
    ],
    "ei_plugin_no_inflight_true_u": [
-    0,
-    9
+    1,
+    4
    ],
    "logei_true_u": [
-    1,
-    9
+    0,
+    4
    ],
    "greedy_true_u": [
-    0,
-    9
+    3,
+    4
+   ]
+  },
+  "vertical_gpbo_s1_al gp": {
+   "planner_rule_true_u": [
+    1,
+    17
+   ],
+   "planner_rule_no_inflight_true_u": [
+    1,
+    17
+   ],
+   "ei_plugin_true_u": [
+    3,
+    17
+   ],
+   "ei_plugin_no_inflight_true_u": [
+    3,
+    17
+   ],
+   "logei_true_u": [
+    2,
+    17
+   ],
+   "greedy_true_u": [
+    3,
+    17
    ]
   },
   "vertical_gpbo_s0_cu gp": {
@@ -437,6 +469,32 @@
    "greedy_true_u": [
     6,
     8
+   ]
+  },
+  "vertical_gpbo_s1_cu gp": {
+   "planner_rule_true_u": [
+    6,
+    10
+   ],
+   "planner_rule_no_inflight_true_u": [
+    2,
+    10
+   ],
+   "ei_plugin_true_u": [
+    4,
+    10
+   ],
+   "ei_plugin_no_inflight_true_u": [
+    4,
+    10
+   ],
+   "logei_true_u": [
+    6,
+    10
+   ],
+   "greedy_true_u": [
+    4,
+    10
    ]
   }
  }
@@ -587,6 +645,7 @@ SAAS better / pairs (median GP vs median SAAS), by training size.
 | vertical_gpbo_s0_al | 100 | 0.284 | **0.279** | 0.300 | **-0.20** | -0.23 | 0.91 | 0.93 | **0.12** | -0.16 | **0.481** | 0.544 |
 | vertical_gpbo_s1_cu | 25 | 0.157 | 0.160 | **0.158** | -1.21 | **0.55** | 0.84 | 0.96 | **0.06** | -0.02 | 0.418 | **0.403** |
 | vertical_gpbo_s1_cu | 50 | 0.154 | 0.157 | **0.153** | -1.79 | **0.56** | 0.82 | 0.86 | **0.03** | -0.18 | 0.438 | **0.429** |
+| vertical_gpbo_s1_cu | 100 | 0.229 | **0.225** | 0.243 | -0.20 | **-0.15** | 0.86 | 0.91 | **0.19** | -0.20 | **0.463** | 0.570 |
 
 ## LOGO-CV, feature set featonly
 
@@ -595,6 +654,8 @@ SAAS better / pairs (median GP vs median SAAS), by training size.
 | vertical_gpbo_s0_al | 25 | 0.329 | 0.351 | **0.335** | -1.00 | **-0.38** | 0.76 | 1.00 | -0.28 | **-0.15** | 0.529 | **0.492** |
 | vertical_gpbo_s0_al | 50 | 0.279 | 0.307 | **0.277** | -0.58 | **-0.12** | 0.70 | 0.88 | -0.11 | **0.04** | 0.547 | **0.467** |
 | vertical_gpbo_s0_al | 100 | 0.284 | **0.284** | 0.305 | **-0.23** | -0.30 | 0.91 | 0.89 | **0.10** | -0.15 | **0.477** | 0.535 |
+| vertical_gpbo_s1_cu | 25 | 0.157 | 0.158 | **0.152** | -0.91 | **0.56** | 0.84 | 0.96 | **0.15** | 0.04 | 0.414 | **0.379** |
+| vertical_gpbo_s1_cu | 50 | 0.154 | 0.156 | **0.154** | 0.17 | **0.46** | 0.86 | 0.88 | **-0.30** | -0.36 | **0.420** | 0.428 |
 
 ## Importances
 
@@ -602,54 +663,54 @@ rho: Spearman's rank correlation of the model's importances with the oracle's to
 
 | dataset | n | model | inputs for 90 % | lengthscales < 1 | top 5 | rho vs oracle ST | top-5 overlap | rho vs ST near the best | top-5 overlap | rho (model's own Sobol vs oracle) |
 |---|---:|---|---:|---:|---|---:|---:|---:|---:|---:|
-| conventional_gpbo_s0_al | 10 | gp | 20 | 0 | Zn, Sc, h_um, v_mm_s, Mg | 0.12 | 2 | 0.02 | 2 | – |
-| conventional_gpbo_s0_al | 10 | saas | 20 | 0 | Sc, superheat_K, amplitude, Zr, pour_mbar | -0.15 | 0 | -0.04 | 0 | 0.18 |
-| conventional_gpbo_s0_al | 25 | gp | 21 | 0 | pour_mbar, T0_C, Zn, Si, superheat_K | -0.23 | 0 | -0.08 | 0 | -0.27 |
-| conventional_gpbo_s0_al | 25 | saas | 1 | 1 | Cr, Sc, Ti, pour_mbar, Zr | 0.08 | 0 | -0.34 | 0 | 0.19 |
+| conventional_gpbo_s0_al | 10 | gp | 20 | 0 | Zn, Sc, h_um, v_mm_s, Mg | 0.12 | 2 | 0.12 | 2 | – |
+| conventional_gpbo_s0_al | 10 | saas | 20 | 0 | Sc, superheat_K, amplitude, Zr, pour_mbar | -0.15 | 0 | -0.14 | 0 | 0.18 |
+| conventional_gpbo_s0_al | 25 | gp | 21 | 0 | pour_mbar, T0_C, Zn, Si, superheat_K | -0.23 | 0 | -0.03 | 0 | -0.27 |
+| conventional_gpbo_s0_al | 25 | saas | 1 | 1 | Cr, Sc, Ti, pour_mbar, Zr | 0.08 | 0 | -0.39 | 0 | 0.19 |
 | conventional_gpbo_s0_al | 50 | gp | 11 | 17 | T0_C, pour_mbar, Zr, Ce, t_um | 0.13 | 1 | -0.09 | 1 | 0.07 |
 | conventional_gpbo_s0_al | 50 | saas | 19 | 23 | T0_C, pour_mbar, Ni, Ce, Sc | -0.00 | 0 | -0.07 | 0 | 0.19 |
-| vertical_gpbo_s0_al | 10 | gp | 19 | 7 | Ce, Ni, Li, Mn, Zn | 0.07 | 0 | 0.09 | 1 | 0.03 |
-| vertical_gpbo_s0_al | 10 | saas | 20 | 4 | Ce, Si, Mg, Li, T0_C | -0.06 | 0 | -0.09 | 1 | 0.25 |
-| vertical_gpbo_s0_al | 25 | gp | 20 | 7 | Ce, amplitude, superheat_K, Mn, Zn | -0.19 | 0 | -0.22 | 0 | -0.32 |
-| vertical_gpbo_s0_al | 25 | saas | 19 | 20 | Ce, Zn, t_um, Si, Er | 0.31 | 1 | 0.16 | 1 | -0.20 |
-| vertical_gpbo_s0_al | 50 | gp | 13 | 11 | v_mm_s, P_W, pour_mbar, Si, Fe | 0.04 | 2 | -0.10 | 2 | 0.15 |
-| vertical_gpbo_s0_al | 50 | saas | 20 | 0 | T0_C, Mn, Zn, Si, Er | 0.06 | 0 | 0.19 | 0 | -0.08 |
-| vertical_gpbo_s0_al | 100 | gp | 19 | 7 | P_W, Ce, superheat_K, v_mm_s, Cu | 0.18 | 3 | -0.00 | 2 | 0.03 |
-| vertical_gpbo_s0_al | 100 | saas | 20 | 0 | P_W, superheat_K, Ce, Mn, Cr | 0.17 | 1 | 0.10 | 1 | -0.01 |
-| vertical_gpbo_s0_al | 200 | gp | 20 | 1 | P_W, Sc, Si, amplitude, Ce | 0.03 | 1 | -0.34 | 1 | 0.01 |
-| vertical_gpbo_s0_al | 200 | saas | 20 | 0 | Fe, T0_C, Li, Ce, Ti | -0.17 | 0 | 0.09 | 1 | -0.07 |
-| vertical_gpbo_s0_al | 400 | gp | 18 | 4 | P_W, Ce, Sc, Zn, Si | 0.23 | 1 | -0.28 | 1 | 0.20 |
+| vertical_gpbo_s0_al | 10 | gp | 19 | 7 | Ce, Ni, Li, Mn, Zn | 0.07 | 0 | 0.12 | 1 | 0.03 |
+| vertical_gpbo_s0_al | 10 | saas | 20 | 4 | Ce, Si, Mg, Li, T0_C | -0.06 | 0 | -0.05 | 1 | 0.25 |
+| vertical_gpbo_s0_al | 25 | gp | 20 | 7 | Ce, amplitude, superheat_K, Mn, Zn | -0.19 | 0 | -0.20 | 0 | -0.32 |
+| vertical_gpbo_s0_al | 25 | saas | 19 | 20 | Ce, Zn, t_um, Si, Er | 0.31 | 1 | 0.18 | 1 | -0.20 |
+| vertical_gpbo_s0_al | 50 | gp | 13 | 11 | v_mm_s, P_W, pour_mbar, Si, Fe | 0.04 | 2 | -0.03 | 2 | 0.15 |
+| vertical_gpbo_s0_al | 50 | saas | 20 | 0 | T0_C, Mn, Zn, Si, Er | 0.06 | 0 | 0.25 | 0 | -0.08 |
+| vertical_gpbo_s0_al | 100 | gp | 19 | 7 | P_W, Ce, superheat_K, v_mm_s, Cu | 0.18 | 3 | 0.03 | 2 | 0.03 |
+| vertical_gpbo_s0_al | 100 | saas | 20 | 0 | P_W, superheat_K, Ce, Mn, Cr | 0.17 | 1 | 0.08 | 1 | -0.01 |
+| vertical_gpbo_s0_al | 200 | gp | 20 | 1 | P_W, Sc, Si, amplitude, Ce | 0.03 | 1 | -0.25 | 1 | 0.01 |
+| vertical_gpbo_s0_al | 200 | saas | 20 | 0 | Fe, T0_C, Li, Ce, Ti | -0.17 | 0 | 0.13 | 1 | -0.07 |
+| vertical_gpbo_s0_al | 400 | gp | 18 | 4 | P_W, Ce, Sc, Zn, Si | 0.23 | 1 | -0.21 | 1 | 0.20 |
 | vertical_gpbo_s0_al | 400 | saas | 1 | 1 | Ce, Mn, Zr, Cr, Si | 0.10 | 0 | 0.10 | 0 | -0.14 |
-| vertical_gpbo_s0_cu | 10 | gp | 12 | 4 | Mn, Ni, Nb, Al, Si | 0.40 | 3 | 0.23 | 3 | 0.50 |
-| vertical_gpbo_s0_cu | 10 | saas | 12 | 0 | Al, Ti, Si, Mn, superheat_K | 0.35 | 2 | 0.37 | 2 | 0.14 |
-| vertical_gpbo_s0_cu | 25 | gp | 11 | 3 | Ni, Mn, P_W, feed_g_min, Si | 0.24 | 3 | 0.22 | 4 | 0.77 |
-| vertical_gpbo_s0_cu | 25 | saas | 11 | 1 | Ni, Mn, amplitude, v_mm_min, P_W | 0.29 | 2 | 0.54 | 3 | 0.57 |
-| vertical_gpbo_s0_cu | 50 | gp | 7 | 4 | Al, Mn, Ni, v_mm_min, feed_g_min | 0.36 | 4 | 0.49 | 4 | 0.12 |
-| vertical_gpbo_s0_cu | 50 | saas | 6 | 2 | Al, Ni, superheat_K, Mn, v_mm_min | 0.38 | 3 | 0.68 | 3 | 0.39 |
-| vertical_gpbo_s0_cu | 100 | gp | 8 | 6 | Al, Ni, feed_g_min, Ti, P_W | 0.47 | 3 | 0.71 | 4 | 0.40 |
-| vertical_gpbo_s0_cu | 100 | saas | 12 | 14 | amplitude, feed_g_min, P_W, Nb, v_mm_min | -0.24 | 1 | -0.00 | 2 | 0.04 |
-| vertical_gpbo_s1_al | 10 | gp | 19 | 1 | Ce, Ni, v_mm_s, T0_C, pour_mbar | 0.10 | 1 | 0.44 | 1 | -0.06 |
-| vertical_gpbo_s1_al | 10 | saas | 1 | 1 | Ce, Sn, Ti, superheat_K, pour_mbar | -0.43 | 0 | -0.21 | 0 | -0.03 |
-| vertical_gpbo_s1_al | 25 | gp | 20 | 2 | Mg, superheat_K, Ti, Er, pour_mbar | -0.25 | 0 | -0.14 | 0 | -0.23 |
-| vertical_gpbo_s1_al | 25 | saas | 20 | 23 | amplitude, T0_C, Ce, Zn, v_mm_s | 0.02 | 1 | 0.18 | 1 | -0.26 |
-| vertical_gpbo_s1_al | 50 | gp | 21 | 0 | v_mm_s, superheat_K, pour_mbar, Zn, h_um | 0.04 | 2 | 0.34 | 2 | -0.17 |
-| vertical_gpbo_s1_al | 50 | saas | 20 | 23 | t_um, Li, Mn, v_mm_s, superheat_K | -0.11 | 2 | 0.19 | 3 | -0.18 |
-| vertical_gpbo_s1_al | 100 | gp | 10 | 8 | Fe, v_mm_s, Li, P_W, h_um | 0.13 | 3 | 0.42 | 4 | 0.13 |
-| vertical_gpbo_s1_al | 100 | saas | 1 | 2 | pour_mbar, Fe, Er, Ti, Sn | -0.45 | 0 | -0.32 | 0 | -0.15 |
-| vertical_gpbo_s1_al | 200 | gp | 20 | 2 | Zr, Ce, Mn, pour_mbar, v_mm_s | 0.16 | 1 | 0.24 | 1 | 0.04 |
-| vertical_gpbo_s1_al | 200 | saas | 19 | 23 | v_mm_s, Li, Zr, Ti, Mg | -0.07 | 1 | 0.08 | 2 | -0.11 |
-| vertical_gpbo_s1_al | 400 | gp | 16 | 1 | Li, Mn, Ti, Zr, Zn | 0.08 | 0 | -0.14 | 1 | 0.01 |
-| vertical_gpbo_s1_al | 400 | saas | 1 | 3 | Li, Mn, Cu, Zr, Mg | 0.14 | 1 | 0.12 | 1 | 0.03 |
-| vertical_gpbo_s1_cu | 10 | gp | 10 | 1 | Cr, Si, Mn, Fe, superheat_K | -0.31 | 2 | -0.56 | 1 | 0.15 |
-| vertical_gpbo_s1_cu | 10 | saas | 1 | 1 | Cr, Mn, feed_g_min, Fe, Al | 0.37 | 4 | -0.12 | 3 | 0.12 |
-| vertical_gpbo_s1_cu | 25 | gp | 12 | 4 | Ti, P_W, superheat_K, Ni, Mn | 0.21 | 2 | 0.20 | 3 | 0.23 |
-| vertical_gpbo_s1_cu | 25 | saas | 12 | 0 | P_W, Ti, Mn, superheat_K, Cr | -0.00 | 1 | -0.05 | 2 | 0.17 |
-| vertical_gpbo_s1_cu | 50 | gp | 9 | 3 | Al, Ni, Cr, Si, Ti | 0.18 | 2 | 0.17 | 2 | 0.21 |
-| vertical_gpbo_s1_cu | 50 | saas | 12 | 1 | Ni, Cr, feed_g_min, superheat_K, Al | 0.37 | 3 | 0.27 | 3 | 0.39 |
-| vertical_gpbo_s1_cu | 100 | gp | 12 | 2 | Mn, Ti, Al, Si, P_W | 0.32 | 2 | 0.43 | 3 | 0.40 |
-| vertical_gpbo_s1_cu | 100 | saas | 12 | 14 | Ni, superheat_K, Mn, Nb, Fe | 0.26 | 3 | 0.02 | 2 | 0.42 |
-| vertical_gpbo_s1_cu | 200 | gp | 11 | 2 | Ni, feed_g_min, v_mm_min, Al, Mn | 0.52 | 4 | 0.62 | 4 | 0.62 |
-| vertical_gpbo_s1_cu | 200 | saas | 13 | 0 | pour_mbar, Al, P_W, v_mm_min, Ni | 0.16 | 2 | 0.54 | 3 | 0.37 |
+| vertical_gpbo_s0_cu | 10 | gp | 12 | 4 | Mn, Ni, Nb, Al, Si | 0.40 | 3 | -0.02 | 2 | 0.50 |
+| vertical_gpbo_s0_cu | 10 | saas | 12 | 0 | Al, Ti, Si, Mn, superheat_K | 0.35 | 2 | 0.17 | 1 | 0.14 |
+| vertical_gpbo_s0_cu | 25 | gp | 11 | 3 | Ni, Mn, P_W, feed_g_min, Si | 0.24 | 3 | 0.04 | 3 | 0.77 |
+| vertical_gpbo_s0_cu | 25 | saas | 11 | 1 | Ni, Mn, amplitude, v_mm_min, P_W | 0.29 | 2 | 0.35 | 2 | 0.57 |
+| vertical_gpbo_s0_cu | 50 | gp | 7 | 4 | Al, Mn, Ni, v_mm_min, feed_g_min | 0.36 | 4 | 0.30 | 3 | 0.12 |
+| vertical_gpbo_s0_cu | 50 | saas | 6 | 2 | Al, Ni, superheat_K, Mn, v_mm_min | 0.38 | 3 | 0.51 | 2 | 0.39 |
+| vertical_gpbo_s0_cu | 100 | gp | 8 | 6 | Al, Ni, feed_g_min, Ti, P_W | 0.47 | 3 | 0.46 | 4 | 0.40 |
+| vertical_gpbo_s0_cu | 100 | saas | 12 | 14 | amplitude, feed_g_min, P_W, Nb, v_mm_min | -0.24 | 1 | -0.04 | 2 | 0.04 |
+| vertical_gpbo_s1_al | 10 | gp | 19 | 1 | Ce, Ni, v_mm_s, T0_C, pour_mbar | 0.10 | 1 | 0.47 | 1 | -0.06 |
+| vertical_gpbo_s1_al | 10 | saas | 1 | 1 | Ce, Sn, Ti, superheat_K, pour_mbar | -0.43 | 0 | -0.18 | 0 | -0.03 |
+| vertical_gpbo_s1_al | 25 | gp | 20 | 2 | Mg, superheat_K, Ti, Er, pour_mbar | -0.25 | 0 | -0.08 | 0 | -0.23 |
+| vertical_gpbo_s1_al | 25 | saas | 20 | 23 | amplitude, T0_C, Ce, Zn, v_mm_s | 0.02 | 1 | 0.15 | 1 | -0.26 |
+| vertical_gpbo_s1_al | 50 | gp | 21 | 0 | v_mm_s, superheat_K, pour_mbar, Zn, h_um | 0.04 | 2 | 0.37 | 2 | -0.17 |
+| vertical_gpbo_s1_al | 50 | saas | 20 | 23 | t_um, Li, Mn, v_mm_s, superheat_K | -0.11 | 2 | 0.29 | 3 | -0.18 |
+| vertical_gpbo_s1_al | 100 | gp | 10 | 8 | Fe, v_mm_s, Li, P_W, h_um | 0.13 | 3 | 0.51 | 4 | 0.13 |
+| vertical_gpbo_s1_al | 100 | saas | 1 | 2 | pour_mbar, Fe, Er, Ti, Sn | -0.45 | 0 | -0.29 | 0 | -0.15 |
+| vertical_gpbo_s1_al | 200 | gp | 20 | 2 | Zr, Ce, Mn, pour_mbar, v_mm_s | 0.16 | 1 | 0.26 | 1 | 0.04 |
+| vertical_gpbo_s1_al | 200 | saas | 19 | 23 | v_mm_s, Li, Zr, Ti, Mg | -0.07 | 1 | -0.06 | 2 | -0.11 |
+| vertical_gpbo_s1_al | 400 | gp | 16 | 1 | Li, Mn, Ti, Zr, Zn | 0.08 | 0 | -0.15 | 1 | 0.01 |
+| vertical_gpbo_s1_al | 400 | saas | 1 | 3 | Li, Mn, Cu, Zr, Mg | 0.14 | 1 | 0.20 | 1 | 0.03 |
+| vertical_gpbo_s1_cu | 10 | gp | 10 | 1 | Cr, Si, Mn, Fe, superheat_K | -0.31 | 2 | -0.45 | 1 | 0.15 |
+| vertical_gpbo_s1_cu | 10 | saas | 1 | 1 | Cr, Mn, feed_g_min, Fe, Al | 0.37 | 4 | 0.01 | 3 | 0.12 |
+| vertical_gpbo_s1_cu | 25 | gp | 12 | 4 | Ti, P_W, superheat_K, Ni, Mn | 0.21 | 2 | 0.14 | 2 | 0.23 |
+| vertical_gpbo_s1_cu | 25 | saas | 12 | 0 | P_W, Ti, Mn, superheat_K, Cr | -0.00 | 1 | -0.08 | 1 | 0.17 |
+| vertical_gpbo_s1_cu | 50 | gp | 9 | 3 | Al, Ni, Cr, Si, Ti | 0.18 | 2 | 0.03 | 2 | 0.21 |
+| vertical_gpbo_s1_cu | 50 | saas | 12 | 1 | Ni, Cr, feed_g_min, superheat_K, Al | 0.37 | 3 | 0.25 | 3 | 0.39 |
+| vertical_gpbo_s1_cu | 100 | gp | 12 | 2 | Mn, Ti, Al, Si, P_W | 0.32 | 2 | 0.07 | 2 | 0.40 |
+| vertical_gpbo_s1_cu | 100 | saas | 12 | 14 | Ni, superheat_K, Mn, Nb, Fe | 0.26 | 3 | 0.01 | 2 | 0.42 |
+| vertical_gpbo_s1_cu | 200 | gp | 11 | 2 | Ni, feed_g_min, v_mm_min, Al, Mn | 0.52 | 4 | 0.39 | 3 | 0.62 |
+| vertical_gpbo_s1_cu | 200 | saas | 13 | 0 | pour_mbar, Al, P_W, v_mm_min, Ni | 0.16 | 2 | 0.30 | 3 | 0.37 |
 
 ### How the ranking settles
 
@@ -809,12 +870,13 @@ Share of the planner's own decisions (the reruns' records) at which every candid
 | vertical_gpbo_s0_al | 50–100 | 59 | 0.00 | 162 | 0.727 |
 | vertical_gpbo_s0_al | 100–200 | 374 | 0.19 | 242 | 0.906 |
 | vertical_gpbo_s0_al | 200–400 | 605 | 1.00 | 720 | 0.906 |
-| vertical_gpbo_s0_al | 400– | 392 | 0.35 | 984 | 0.906 |
+| vertical_gpbo_s0_al | 400– | 479 | 0.37 | 1009 | 0.906 |
 | vertical_gpbo_s0_cu | 0–10 | 6 | 0.00 | 20 | 0.566 |
 | vertical_gpbo_s0_cu | 10–25 | 19 | 0.00 | 16 | 0.566 |
 | vertical_gpbo_s0_cu | 25–50 | 65 | 0.00 | 39 | 0.667 |
 | vertical_gpbo_s0_cu | 50–100 | 83 | 0.00 | 77 | 0.771 |
-| vertical_gpbo_s0_cu | 100–200 | 170 | 0.00 | 92 | 0.771 |
+| vertical_gpbo_s0_cu | 100–200 | 191 | 0.00 | 97 | 0.771 |
+| vertical_gpbo_s0_cu | 200–400 | 1 | 0.00 | 137 | 0.777 |
 | vertical_gpbo_s1_al | 0–10 | 27 | 0.00 | 95 | 0.000 |
 | vertical_gpbo_s1_al | 10–25 | 24 | 0.00 | 112 | 0.594 |
 | vertical_gpbo_s1_al | 25–50 | 102 | 0.25 | 165 | 0.594 |
@@ -885,12 +947,18 @@ Noise share: the fitted noise variance as a share of the targets' variance (the 
 | vertical_gpbo_s1_cu | elem | 25 | 0.76 | saas | 0.45 | 5/16 | 0 | 4 | 1.03 | 106.8 | 0 | 142 |
 | vertical_gpbo_s1_cu | elem | 50 | 0.80 | gp | 0.31 | 0/1 | 0 | 2 | – | – | – | – |
 | vertical_gpbo_s1_cu | elem | 50 | 0.80 | saas | 0.41 | 3/16 | 0 | 6 | 1.04 | 67.0 | 0 | 187 |
+| vertical_gpbo_s1_cu | elem | 100 | 0.76 | gp | 0.74 | 1/1 | 0 | 1 | – | – | – | – |
+| vertical_gpbo_s1_cu | elem | 100 | 0.76 | saas | 0.17 | 0/16 | 4 | 83 | 1.03 | 71.0 | 0 | 331 |
 | vertical_gpbo_s0_al | featonly | 25 | 0.68 | gp | 0.67 | 1/1 | 0 | 0 | – | – | – | – |
 | vertical_gpbo_s0_al | featonly | 25 | 0.68 | saas | 0.09 | 4/16 | 1 | 66 | 1.17 | 7.7 | 0 | 88 |
 | vertical_gpbo_s0_al | featonly | 50 | 0.74 | gp | 0.62 | 1/1 | 0 | 2 | – | – | – | – |
 | vertical_gpbo_s0_al | featonly | 50 | 0.74 | saas | 0.05 | 0/16 | 2 | 26 | 1.19 | 12.1 | 0 | 109 |
 | vertical_gpbo_s0_al | featonly | 100 | 0.66 | gp | 0.74 | 1/1 | 0 | 5 | – | – | – | – |
 | vertical_gpbo_s0_al | featonly | 100 | 0.66 | saas | 0.05 | 0/16 | 14 | 88 | 1.03 | 50.8 | 1 | 228 |
+| vertical_gpbo_s1_cu | featonly | 25 | 0.76 | gp | 0.38 | 0/1 | 0 | 1 | – | – | – | – |
+| vertical_gpbo_s1_cu | featonly | 25 | 0.76 | saas | 0.49 | 8/16 | 0 | 8 | 1.02 | 113.0 | 0 | 122 |
+| vertical_gpbo_s1_cu | featonly | 50 | 0.80 | gp | 0.36 | 0/1 | 0 | 5 | – | – | – | – |
+| vertical_gpbo_s1_cu | featonly | 50 | 0.80 | saas | 0.45 | 7/16 | 0 | 12 | 1.01 | 105.9 | 0 | 84 |
 | conventional_gpbo_s0_al | raw | 10 | 1.00 | gp | 0.01 | 0/1 | 0 | 0 | – | – | – | – |
 | conventional_gpbo_s0_al | raw | 10 | 1.00 | saas | 0.00 | 0/16 | 0 | 0 | 1.01 | 104.9 | 4 | 75 |
 | conventional_gpbo_s0_al | raw | 25 | 0.96 | gp | 0.85 | 1/1 | 0 | 0 | – | – | – | – |
@@ -981,6 +1049,9 @@ One input: draws whose largest importance is over half the total, and the input 
 | vertical_gpbo_s1_cu | calphad | 100 | 0/16 | 1 | 16 | amplitude | 4/16 | calphad:liquidus (3), amplitude (1) | 0 | 1/96 | 10 | 0 | 0.009 | 0 |
 | vertical_gpbo_s1_cu | elem | 25 | 0/16 | 0 | 1 | – | 0/16 | – | 0 | 0/48 | 0 | 0 | 0.06 | 0 |
 | vertical_gpbo_s1_cu | elem | 50 | 0/16 | 0 | 0 | – | 0/16 | – | 0 | 0/80 | 0 | 0 | 0.19 | 0 |
+| vertical_gpbo_s1_cu | elem | 100 | 0/16 | 1 | 15 | elem:dev_Atomic_Number | 1/16 | elem:dev_Atomic_Number (1) | 0 | 0/96 | 14 | 0 | 0.0012 | 0 |
+| vertical_gpbo_s1_cu | featonly | 25 | 0/16 | 0 | 2 | – | 0/16 | – | 0 | 0/48 | 0 | 0 | 0.028 | 0 |
+| vertical_gpbo_s1_cu | featonly | 50 | 0/16 | 0 | 2 | – | 0/16 | – | 0 | 0/80 | 1 | 0 | 0.082 | 0 |
 | vertical_gpbo_s1_cu | raw | 10 | 0/16 | 0 | 0 | – | 16/16 | Cr (16) | 0 | 0/0 | 0 | 0 | 0.27 | 0 |
 | vertical_gpbo_s1_cu | raw | 25 | 0/16 | 0 | 0 | – | 3/16 | P_W (2), Cr (1) | 0 | 0/48 | 0 | 0 | 0.19 | 0 |
 | vertical_gpbo_s1_cu | raw | 50 | 0/16 | 0 | 1 | – | 3/16 | Mn (2), Ni (1) | 0 | 0/80 | 1 | 0 | 0.049 | 0 |
@@ -992,6 +1063,7 @@ One input: draws whose largest importance is over half the total, and the input 
 | dataset | n | model | RMSE shortcut | RMSE refit | LPD shortcut | LPD refit | cov. shortcut | cov. refit | mean abs diff of means | rho |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | vertical_gpbo_s0_al | 25 | gp | 0.295 | 0.333 | -0.28 | -0.67 | 0.92 | 0.92 | 0.0306 | 0.887 |
+| vertical_gpbo_s0_al | 25 | saas | 0.290 | 0.320 | -0.23 | -0.38 | 1.00 | 0.96 | 0.0398 | 0.708 |
 | vertical_gpbo_s0_cu | 25 | gp | 0.099 | 0.143 | 0.95 | -54.30 | 0.88 | 0.84 | 0.0301 | 0.838 |
 | vertical_gpbo_s0_cu | 25 | saas | 0.112 | 0.146 | 1.05 | -54.00 | 0.96 | 0.88 | 0.0237 | 0.866 |
 
@@ -1010,8 +1082,11 @@ One input: draws whose largest importance is over half the total, and the input 
 | gp | elem | 50 | al | 0.3 | 4 |
 | gp | elem | 50 | cu | 0.6 | 6 |
 | gp | elem | 100 | al | 0.4 | 5 |
+| gp | elem | 100 | cu | 0.3 | 7 |
 | gp | featonly | 25 | al | 0.1 | 4 |
+| gp | featonly | 25 | cu | 0.4 | 4 |
 | gp | featonly | 50 | al | 0.3 | 4 |
+| gp | featonly | 50 | cu | 0.5 | 6 |
 | gp | featonly | 100 | al | 0.4 | 5 |
 | gp | raw | 10 | al | 0.2 | 9 |
 | gp | raw | 10 | cu | 0.4 | 4 |
@@ -1035,8 +1110,11 @@ One input: draws whose largest importance is over half the total, and the input 
 | saas | elem | 50 | al | 27.0 | 4 |
 | saas | elem | 50 | cu | 30.9 | 6 |
 | saas | elem | 100 | al | 41.8 | 5 |
+| saas | elem | 100 | cu | 53.0 | 7 |
 | saas | featonly | 25 | al | 26.7 | 4 |
+| saas | featonly | 25 | cu | 27.5 | 4 |
 | saas | featonly | 50 | al | 28.2 | 4 |
+| saas | featonly | 50 | cu | 25.9 | 6 |
 | saas | featonly | 100 | al | 41.0 | 5 |
 | saas | raw | 10 | al | 17.8 | 9 |
 | saas | raw | 10 | cu | 19.3 | 4 |
@@ -1075,10 +1153,10 @@ Mean true utility of each model's three picks, by rule: the planner's (EI per do
 
 | dataset | n | best on the list | planner's own | GP: planner rule | GP: no in-flight | GP: plug-in | GP: greedy | GP clamp | SAAS: planner rule | SAAS: no in-flight | SAAS: plug-in | SAAS: greedy | SAAS clamp |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| vertical_gpbo_s0_al | 10 | 0.660 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
-| vertical_gpbo_s0_al | 25 | 0.660 | 0.000 | 0.000 | 0.186 | 0.388 | 0.399 |  | – | – | – | – | – |
-| vertical_gpbo_s0_al | 50 | 0.699 | 0.000 | 0.208 | 0.208 | 0.208 | 0.208 |  | – | – | – | – | – |
-| vertical_gpbo_s0_al | 75 | 0.722 | 0.000 | 0.000 | 0.112 | 0.112 | 0.231 |  | – | – | – | – | – |
+| vertical_gpbo_s0_al | 10 | 0.660 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | 0.000 | 0.000 | 0.000 | 0.208 |  |
+| vertical_gpbo_s0_al | 25 | 0.660 | 0.000 | 0.000 | 0.186 | 0.388 | 0.399 |  | 0.000 | 0.000 | 0.000 | 0.000 |  |
+| vertical_gpbo_s0_al | 50 | 0.699 | 0.000 | 0.208 | 0.208 | 0.208 | 0.208 |  | 0.000 | 0.056 | 0.000 | 0.215 |  |
+| vertical_gpbo_s0_al | 75 | 0.722 | 0.000 | 0.000 | 0.112 | 0.112 | 0.231 |  | 0.000 | 0.000 | 0.000 | 0.208 |  |
 | vertical_gpbo_s0_al | 100 | 0.707 | 0.000 | 0.000 | 0.000 | 0.341 | 0.654 |  | – | – | – | – | – |
 | vertical_gpbo_s0_al | 126 | 0.719 | 0.000 | 0.000 | 0.000 | 0.000 | 0.235 |  | – | – | – | – | – |
 | vertical_gpbo_s0_al | 150 | 0.747 | 0.000 | 0.000 | 0.000 | 0.229 | 0.229 |  | – | – | – | – | – |
@@ -1101,6 +1179,14 @@ Mean true utility of each model's three picks, by rule: the planner's (EI per do
 | vertical_gpbo_s1_al | 150 | 0.722 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
 | vertical_gpbo_s1_al | 175 | 0.751 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
 | vertical_gpbo_s1_al | 200 | 0.750 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_al | 225 | 0.744 | 0.000 | 0.242 | 0.242 | 0.242 | 0.242 |  | – | – | – | – | – |
+| vertical_gpbo_s1_al | 250 | 0.741 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_al | 275 | 0.755 | 0.000 | 0.000 | 0.000 | 0.235 | 0.235 | yes | – | – | – | – | – |
+| vertical_gpbo_s1_al | 300 | 0.746 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | yes | – | – | – | – | – |
+| vertical_gpbo_s1_al | 325 | 0.751 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | yes | – | – | – | – | – |
+| vertical_gpbo_s1_al | 350 | 0.731 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | yes | – | – | – | – | – |
+| vertical_gpbo_s1_al | 375 | 0.755 | 0.000 | 0.000 | 0.000 | 0.243 | 0.243 | yes | – | – | – | – | – |
+| vertical_gpbo_s1_al | 400 | 0.740 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | yes | – | – | – | – | – |
 | vertical_gpbo_s0_cu | 10 | 0.702 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
 | vertical_gpbo_s0_cu | 25 | 0.673 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
 | vertical_gpbo_s0_cu | 50 | 0.693 | 0.667 | 0.675 | 0.679 | 0.667 | 0.667 |  | – | – | – | – | – |
@@ -1109,6 +1195,16 @@ Mean true utility of each model's three picks, by rule: the planner's (EI per do
 | vertical_gpbo_s0_cu | 125 | 0.722 | 0.635 | 0.635 | 0.635 | 0.651 | 0.439 |  | – | – | – | – | – |
 | vertical_gpbo_s0_cu | 150 | 0.706 | 0.094 | 0.000 | 0.000 | 0.416 | 0.631 |  | – | – | – | – | – |
 | vertical_gpbo_s0_cu | 175 | 0.717 | 0.000 | 0.000 | 0.000 | 0.694 | 0.690 |  | – | – | – | – | – |
+| vertical_gpbo_s1_cu | 10 | 0.726 | 0.185 | 0.185 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_cu | 25 | 0.579 | 0.147 | 0.147 | 0.000 | 0.274 | 0.268 |  | – | – | – | – | – |
+| vertical_gpbo_s1_cu | 50 | 0.722 | 0.000 | 0.000 | 0.150 | 0.139 | 0.270 |  | – | – | – | – | – |
+| vertical_gpbo_s1_cu | 75 | 0.714 | 0.696 | 0.694 | 0.458 | 0.695 | 0.694 |  | – | – | – | – | – |
+| vertical_gpbo_s1_cu | 100 | 0.716 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_cu | 125 | 0.750 | 0.228 | 0.228 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_cu | 150 | 0.740 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_cu | 175 | 0.744 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_cu | 200 | 0.740 | 0.318 | 0.314 | 0.000 | 0.218 | 0.218 | yes | – | – | – | – | – |
+| vertical_gpbo_s1_cu | 225 | 0.739 | 0.246 | 0.246 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
 
 ### Picks at every 25 results, by campaign
 
@@ -1117,5 +1213,7 @@ Decisions at which at least one of the model's three picks has a true utility ab
 | dataset | model | decisions | best on the list (mean) | planner's own | planner rule | no in-flight | plug-in | plug-in, no in-flight | log EI | greedy |
 |---|---|---:|---:|---|---|---|---|---|---|---|
 | vertical_gpbo_s0_al | gp | 17 | 0.73 | 0/17 (0.00) | 1/17 (0.01) | 3/17 (0.03) | 14/17 (0.27) | 14/17 (0.29) | 1/17 (0.01) | 15/17 (0.31) |
-| vertical_gpbo_s1_al | gp | 9 | 0.68 | 0/9 (0.00) | 0/9 (0.00) | 0/9 (0.00) | 0/9 (0.00) | 0/9 (0.00) | 1/9 (0.01) | 0/9 (0.00) |
+| vertical_gpbo_s0_al | saas | 4 | 0.69 | 0/4 (0.00) | 0/4 (0.00) | 1/4 (0.01) | 0/4 (0.00) | 1/4 (0.01) | 0/4 (0.00) | 3/4 (0.16) |
+| vertical_gpbo_s1_al | gp | 17 | 0.71 | 0/17 (0.00) | 1/17 (0.01) | 1/17 (0.01) | 3/17 (0.04) | 3/17 (0.04) | 2/17 (0.02) | 3/17 (0.04) |
 | vertical_gpbo_s0_cu | gp | 8 | 0.70 | 5/8 (0.34) | 4/8 (0.33) | 4/8 (0.30) | 6/8 (0.47) | 6/8 (0.44) | 4/8 (0.33) | 6/8 (0.44) |
+| vertical_gpbo_s1_cu | gp | 10 | 0.72 | 6/10 (0.18) | 6/10 (0.18) | 2/10 (0.06) | 4/10 (0.13) | 4/10 (0.11) | 6/10 (0.18) | 4/10 (0.15) |

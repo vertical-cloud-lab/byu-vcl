@@ -16,11 +16,22 @@ below is simulated (twin round 6c) and rests on two seeds per campaign.
   tested; none of it carries over to a new family.
 - **How many inputs matter.** Over all designs, the oracle's total Sobol index is above 0.05 for 17 of aluminum's 23
   inputs and 10 of copper's 14, and almost all of it is interaction. Near the best alloys, where the campaigns spend
-  most of their results, fewer matter: 6 to 8 for aluminum, led by the laser's power and speed, and 2 to 6 for
-  copper (nickel, aluminum and the powder feed). ⟦IMP⟧
+  most of their results, fewer matter: 6 or 7 for aluminum, led by the laser's power, speed and hatch spacing, and 5
+  or 6 for copper (the powder feed, nickel, aluminum, iron and the laser's power). ⟦IMP⟧
 - **Picks.** ⟦PICKS⟧
-- **Features.** ⟦FEAT⟧
-- **Collapse onto one input.** ⟦COLLAPSE⟧
+- **Features.** None of the three feature sets clearly helps on LOGO, the check that matters for features. With
+  CALPHAD outputs, element properties, or features without the amounts, LOGO's RMSE stays close to that of predicting
+  the training mean, as it does with the raw inputs. The most any set did was rescue one GP fit that was worse than the
+  mean (aluminum, 100 results: 0.338 raw, 0.279 with element properties, 0.284 for the mean). This rests on one
+  campaign per metal. So no feature experiment is proposed; the smallest planner experiment worth running is on the
+  acquisition (below).
+- **Collapse onto one input.** It happens, and more as data grow. At 400 aluminum results, all 16 SAAS draws in both
+  seeds put a lengthscale of about 1e-5 on a single element (cerium in one seed, lithium in the other) and nothing
+  into noise. That fit memorizes the tested designs and knows nothing about new ones. It looks fine on LOO and on the
+  next results, which by then are mostly repeats and zeros, and is no better than the training mean on LOGO. Earlier,
+  when nearly every result is 0, SAAS collapses onto one irrelevant input (the atomizer's pour pressure at seed 1, 100
+  results), and that fit is badly overconfident about the next 25 results (log predictive density −144, against −4
+  for GP). Round 6g's bare Cholesky would not have failed on any of these draws.
 - **The search.** Neither planner optimizes the acquisition, with gradients or with a genetic algorithm. Each decision
   scores a pool of up to 384 candidates (`policies2.Base2.pool`): 192 Sobol designs, and up to 192 random
   perturbations of the six best *measured* alloys and the soundest parts, some of which are measurement flukes. Issue
@@ -45,7 +56,12 @@ in flight, its picks, the incumbent best and every candidate's cost. The recorde
 
 `python modelcheck.py verify` checks each rerun against the ORC run's event log ([`results/verify.json`](results/verify.json)):
 
-<!-- VERIFY -->
+⟦VERIFY_TABLE⟧
+
+GP-BO's reruns are ORC's runs: the same designs in the same order, compositions within the event log's rounding.
+SAASBO seed 1's matches as far as it was checked. SAASBO seed 0's matches for 20 aluminum results and then drifts (see
+Caveats). The conventional lab's GP-BO rows in `compare_orc.md` are round 6f's, from another tree, so that rerun has
+no ORC log to match; its data are still the round 6c engine's.
 
 ### The models
 
@@ -130,7 +146,7 @@ the aggregates quoted here. The raw results are under [`results/`](results).
 
 ### Prediction
 
-⟦DATASETS⟧
+Campaigns and sizes analysed, raw inputs and the three feature sets: ⟦DATASETS_LIST⟧.
 
 ![LOO, LOGO and next results by size, aluminum](figures/metrics_al.png)
 
@@ -195,15 +211,30 @@ own 16 draws disagree: ⟦DRAWS⟧. The figure below shows each draw's importanc
 
 ### Collapse
 
-No SAAS draw had a lengthscale below 1e-3 on the raw inputs at any size, and round 6g's bare Cholesky (the crash PR
-590 fixed) would not have failed on any draw fitted here, main fits and LOGO folds alike. ⟦COLLNUM⟧
+Up to 200 aluminum results, no SAAS draw on the raw inputs had a lengthscale below 1e-3. At 400, every draw did, in
+both seeds: all 16 put a lengthscale of about 1e-5 (on the unit scale) on one element, cerium in seed 0 and lithium
+in seed 1, and put no variance into noise. Every LOGO fold's draws did the same in seed 0, and a third of them in
+seed 1. Round 6g's bare Cholesky would still not have failed on any of these draws, and no jitter retry was needed.
+⟦COLLNUM⟧
 
-What does happen is collapse onto one input: draws whose largest importance holds more than half of the total. It is
-rare when the data are mixed, and takes over when nearly every result is 0. At seed 1, 15 of 16 draws single out
-cerium at 10 results (90 % of the rows are 0), and all 16 single out the atomizer's pour pressure at 100 results (92 %
-are 0). That fit describes the past well (LOO RMSE 0.086 against GP's 0.105) and the future badly: on the next 25
-results its log predictive density is −144, against −4.1 for GP, because it is confident about an input that doesn't
-matter (the oracle's total Sobol index for pour pressure is 0.009 over all designs and 0 near each of the three best alloys).
+A lengthscale of 1e-5 on an element whose amount differs from design to design makes each tested design its own
+island. The fit then reproduces the designs it was trained on exactly and gives any new design the prior mean and
+sd. It has stopped modelling the utility. Whether that hurts depends on the check:
+
+- **LOO and the next results** don't show it, because at that stage many results repeat an earlier design and nearly
+  all measure 0. In seed 0, 63 % of the results between 300 and 400 and 88 % of those between 400 and 500 re-test an
+  earlier design (EI at its clamp picks the cheapest candidate, and a design whose powder exists is cheapest). The
+  collapsed fit predicts those repeats exactly: its log predictive density on the next 25 results is 5.2 against
+  GP's 0.8.
+- **LOGO** does: there it is no better than predicting the training mean (RMSE 0.192 and 0.270, against 0.219 and
+  0.300).
+
+Collapse onto one input with a moderate lengthscale shows up earlier, whenever nearly every result is 0. At seed 1,
+15 of 16 draws single out cerium at 10 results (90 % of the rows are 0), and all 16 single out the atomizer's pour
+pressure at 100 results (92 % are 0). That fit describes the past well (LOO RMSE 0.086 against GP's 0.105) and the
+future badly: on the next 25 results its log predictive density is −144, against −4.1 for GP, because it is
+confident about an input that doesn't matter (the oracle's total Sobol index for pour pressure is 0.009 over all
+designs and 0 near each of the three best alloys).
 
 ⟦COLLTABLE⟧
 
@@ -223,13 +254,26 @@ model starts to matter, and GP's picks are at least as good as SAAS's.
 
 ![LOGO RMSE by feature set](figures/features_logo_rmse.png)
 
-⟦FEATTEXT⟧
+LOGO RMSE at 25, 50 and 100 results, GP / SAAS, against predicting the training mean (aluminum: GP-BO's seed 0;
+copper: seed 1):
+
+⟦FEATTABLE⟧
+
+Every set stays close to the training mean, as the raw inputs do. The CALPHAD outputs change almost nothing: the
+oracle's own physics is in them, but behind the same measured gate. The element properties and the set without
+amounts move GP's error by up to 0.06, in both directions, and SAAS's by less. The log predictive densities
+(`figures/features_logo_lpd.png`) tell the same story.
 
 ### What the models are fitting
 
 ![Measured utility against the truth](figures/truth.png)
 
-⟦TRUTHTEXT⟧
+The oracle scores every row's design at its own settings (`python modelcheck.py truth`).
+The planners fit the measured utility, so this is the ceiling on what any model of it can learn about the truth.
+
+⟦TRUTH_TABLE⟧
+
+Repeated designs report the same measured utility, so the campaigns' repeats carry no information about the noise.
 
 ## Why SAASBO doesn't beat GP-BO here
 
@@ -238,7 +282,8 @@ Four reasons, in the order they matter.
 **1. Most of what the models fit is noise at a gate.** The planners fit the utility computed from the lab's own
 measurements. It is 0 unless the part measures dense enough (0.995 for aluminum, 0.99 for copper) and crack-free, and
 about 0.4 to 0.8 otherwise. The gate is measured with error, so near it the same design can measure 0 or about 0.6.
-⟦TRUTHNUM⟧ The engine's own true utility for each part it made (the event log's `u_true`) agrees with the oracle at
+Against the oracle's expected utility of the same designs (the mean of 8 draws of the
+process scatter), the measured utility correlates at ⟦TRUTH_R⟧. The engine's own true utility for each part it made (the event log's `u_true`) agrees with the oracle at
 r = 0.97, so the disagreement comes from the measurement, not from the scoring. Faced with this, each fit takes one of
 two readings of the data:
 
@@ -251,10 +296,10 @@ Both models switch between the two from one size to the next, which is why neith
 **2. The utility isn't sparse in the way SAAS assumes.** SAAS's prior says that a few inputs matter and the rest
 don't. Over all designs, the oracle disagrees: 17 of aluminum's 23 inputs and 10 of copper's 14 have a total Sobol
 index above 0.05. Almost all of it is interaction (the first-order indices sum to 0.07 for aluminum and 0.28 for
-copper), because any element can push a design across a gate. Near the best alloys, the oracle is sparser: 6 to 8
-inputs for aluminum, led by the laser's power and speed, and 2 to 6 for copper. But that structure sits under the
-gate's noise. SAAS's posterior then has the same two modes as above, and one NUTS chain mixes between them poorly
-(r-hat up to ⟦RHAT⟧). Its 16 draws barely agree with each other: the median rank correlation between two draws'
+copper), because any element can push a design across a gate. Near the best alloys, the oracle is sparser: 6 or 7
+inputs for aluminum, led by the laser's power, speed and hatch spacing, and 5 or 6 for copper. But that structure
+sits under the gate's noise. SAAS's posterior then has the same two modes as above, and one NUTS chain mixes between
+them poorly (r-hat up to ⟦RHAT⟧). Its 16 draws barely agree with each other: the median rank correlation between two draws'
 importances is ⟦DRAWRHO⟧, and the draws rank ⟦DISTINCT⟧ different inputs first. GP's single fit, by contrast, finds the
 laser's power and speed by 50 to 100 aluminum results in seed 0.
 
@@ -262,7 +307,7 @@ laser's power and speed by 50 to 100 aluminum results in seed 0.
 over the largest *measured* utility so far. The noise inflates that incumbent: for GP-BO's seed 0, aluminum, it is
 0.906 measured against 0.742 true. Against an incumbent that high, EI ranks candidates by their uncertainty and their
 cost, not by their predicted value. Once most candidates' EI is at its 1e-12 clamp, EI per dollar just takes the
-cheapest; this happens in ⟦CLAMP⟧ of GP-BO's aluminum decisions past 200 results. On the same candidate lists, the
+cheapest. Among GP-BO's aluminum decisions, the share at the clamp is ⟦CLAMP⟧. On the same candidate lists, the
 two models' picks under this rule are almost all alloys with a true utility of 0, and so were the planner's own picks.
 The two other rules show where the problem is:
 
@@ -299,10 +344,10 @@ to the largest posterior mean takes GP's picks at seed 0 from true utility 0 to 
 - **Design:** GP-BO against GP-BO with the plug-in incumbent, automated lab, `generous`, paired seeds 0 to 3. Run the
   first 800 days, which covers T1 to T3 for both metals in the ORC rows (days 217 to 464). Compare the day each target
   is first reached and the best true utility at 1 and 2 years, as `compare_orc.md` does.
-- **Cost:** the baseline arm exists already (ORC's rows and this folder's reruns). The new arm's first 800 days took
-  0.9 CPU-hours a seed here (GP-BO seed 1 to day 805: 3,272 CPU-seconds), so about 4 CPU-hours for four seeds, or
-  under 2 hours on one 4-core hosted runner. Five full years on ORC would be about 4 × 22 to 52 hours (GP-BO's rows
-  took 78,600 and 187,000 s).
+- **Cost:** the baseline arm exists already (ORC's rows for seeds 0 to 3, and this folder's reruns). A GP-BO
+  campaign's first 800 days took 0.9 CPU-hours here (seed 1 to day 805: 3,272 CPU-seconds), and the new arm should
+  cost about the same: about 4 CPU-hours for four seeds, or about an hour on one 4-core hosted runner. Five full
+  years on ORC would be four runs of 22 to 52 hours each (GP-BO's seeds 0 and 1 took 78,600 and 187,000 s).
 - **Confound to remove first:** issue 591's stale in-flight designs. If its fix lands before this runs, run both arms
   with it.
 
@@ -321,8 +366,8 @@ core of the runner, from the fits above (`report.md`, "Fit times").
    optimistic for GP, because the lengthscales were fitted with the held-out family included (RMSE 0.258 against
    0.338 refitted, at 100 aluminum results). SAAS: the closed-form version at fixed hyperparameters (`Post.lgo`, block
    deletion) is close to refitting (RMSE 0.272 against 0.283 at 100 results). Run it at every check, and refit 8
-   NUTS chains only every 100 results: at ⟦T200⟧ CPU-seconds a chain at 200 results and ⟦T400⟧ at 400, that is
-   ⟦TREFIT⟧ CPU-minutes per refit check.
+   NUTS chains only every 100 results. A chain took a median of 26 CPU-seconds at 100 results, 47 at 200 and 166 at
+   400, so a refit check costs about 3.5, 6 and 22 CPU-minutes at those sizes.
 4. **Importances:** the lengthscales, at no cost. The Sobol indices of the posterior mean take a few seconds.
 5. **What to act on:**
    - coverage far from 95 %;
@@ -333,8 +378,12 @@ core of the runner, from the fits above (`report.md`, "Fit times").
    - an incumbent well above the largest posterior mean (the measured best is probably noise).
 
 A five-year automated campaign makes about 1,630 to 2,080 aluminum and 610 to 930 copper results (GP-BO's ORC event
-logs, seeds 0 and 1), so about 90 to 120 checks. GP needs about ⟦GPMIN⟧ CPU-minutes for all of them. SAAS needs about ⟦SAASMIN⟧
-CPU-minutes with the closed-form LOGO and refits every 100 results up to 400. Neither has to block an acquisition: run
+logs, seeds 0 and 1), so about 90 to 120 checks. For GP, a check with LOGO refitted is under 30 CPU-seconds up to
+400 results (a fit took 3.4 s at 400), and GP-BO caps its training set at 600 rows, so all the checks of a five-year
+run take at most a few CPU-hours, against the 22 to 52 hours a GP-BO run took on ORC. For SAAS, the closed-form checks
+every 25 results add about a CPU-minute in all, and refits every 100 results up to 400 about 35 CPU-minutes. Past
+400, one chain grows faster than n² (166 s at 400 against 47 s at 200), and SAASBO switches to the GP at about 900
+aluminum results anyway, so refit every 200 results there, or not at all. Neither has to block an acquisition: run
 the check beside the next fit.
 
 ### What each planner decision should log

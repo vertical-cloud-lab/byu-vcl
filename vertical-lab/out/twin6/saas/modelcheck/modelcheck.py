@@ -1327,8 +1327,11 @@ def cmd_picksall(a):
             if n < 10 or n > a.max_n:
                 continue
             q = RESULTS / ds["name"] / "picks" / f"n{n:04d}.json.xz"
+            old = None
             if q.exists():
-                continue
+                old = load_run(q)
+                if all(m in old["models"] for m in a.models):
+                    continue
             q.parent.mkdir(parents=True, exist_ok=True)
             t0 = time.time()
             Xc = np.array(cl["x"], float)
@@ -1341,7 +1344,11 @@ def cmd_picksall(a):
             rec = dict(dataset=ds["name"], n=n, t_h=cl["t_h"], best_obs=cl["best"], n_inflight=len(Xp),
                        true_u=_r(tu, 5), cost=cl["cost"], planner_picks=planner,
                        planner_true_u=[None if j is None else float(tu[j]) for j in planner], models={})
+            if old is not None:                            # keep the models already there, add the rest
+                rec["models"] = dict(old["models"])
             for m in a.models:
+                if m in rec["models"]:
+                    continue
                 seed = 557 + ds["seed"] * 1000 + n
                 post, info, _ = fit(m, X_all[:n], y_all[:n], seed, ctx=dict(dataset=ds["name"], n=n, fit="picks"))
                 pk, first = picks(post, Xc, cl["cost"], Xp, float(cl["best"]))

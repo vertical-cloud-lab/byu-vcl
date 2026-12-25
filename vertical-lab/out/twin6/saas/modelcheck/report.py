@@ -877,7 +877,7 @@ def loocheck_rows():
 
 def timing_rows(R):
     """CPU seconds of one fit (the main fit and every LOGO fold's), by model, feature set, size and metal. CPU time,
-    not wall time: the runner's cores were shared between two processes for much of the run."""
+    not wall time: the runner's cores were shared between up to four processes each for much of the run."""
     by = defaultdict(list)
     for r in R:
         for m, M in r["models"].items():
