@@ -204,3 +204,43 @@ def test_random_filtered_proposes_only_what_its_models_expect_to_work():
     ok = (P >= pol.P_MIN).all(1)
     assert ok.any() and not ok.all()
     assert np.mean(U[ok, j_pour] <= 0.5) > 0.8 and np.mean(U[ok, j_pw] >= 0.5) > 0.7
+
+
+# ------------------------------------------------------------------ item 7: a search's later picks, warm-started
+def test_gpbo7_warm_start_seeds_later_picks_from_the_last_population_and_is_off_by_default():
+    """``WARM_GENS`` (off unless set): a search's second and later picks start from the previous pick's last population
+    (``acqopt.optimize`` returns it, best first) and run ``WARM_GENS`` generations. Off, every pick runs the full GA
+    from the planner's own seeds, as round 8's paired runs did."""
+    from twin.opt import acqopt as AO
+    from twin.opt import bo7
+    from twin.tests.test_round7 import _al_view
+    assert bo7._BO7.WARM_GENS == 0
+    calls = []
+    real = AO.optimize
+
+    def spy(acq, dom, seeds=None, seed=0, cfg=None, **kw):
+        r = real(acq, dom, seeds, seed, cfg, **kw)
+        calls.append(dict(gens=cfg.gens, n_seed=cfg.n_seed, seeds=None if seeds is None else np.asarray(seeds).copy(),
+                          pop=r["pop"].copy()))
+        return r
+
+    for warm in (0, 2):
+        calls.clear()
+        pol = bo7.make("gpbo7", "flaime_al", 0)
+        pol.GA = dict(pop=16, gens=4, n_seed=4, polish_top=0, polish_rand=0, polish_iter=5)
+        pol.WARM_GENS = warm
+        pol.init = []
+        AO.optimize = spy
+        try:
+            acts = pol.propose(_al_view(), 3)
+        finally:
+            AO.optimize = real
+        assert len(calls) == 3 and all(len(c["pop"]) == 16 for c in calls)
+        if warm:
+            assert calls[0]["gens"] == 4 and [c["gens"] for c in calls[1:]] == [2, 2]
+            for prev, c in zip(calls, calls[1:]):        # the last population's best 12, in order
+                assert c["n_seed"] == 12 and np.array_equal(c["seeds"], prev["pop"][:12])
+            assert pol.counts["warm"] == 2
+        else:
+            assert [c["gens"] for c in calls] == [4, 4, 4] and "warm" not in pol.counts
+        assert [a for a in acts if a.get("kind") == "powder"]

@@ -1085,7 +1085,7 @@ def optimize(acq, dom: Domain, seeds=None, seed: int = 0, cfg: GAConfig | None =
         same = np.array([np.any(np.all(Ex == x, axis=1)) for x in ga["X"]])
         ok &= ~same
     out = dict(ga_n_eval=ga["n_eval"], ga_acq_evals=int(n_acq_ga), ga_s=round(t_ga, 4), log=ga["log"], seed=int(seed),
-               cfg=cfg.state())
+               cfg=cfg.state(), pop=ga["X"][np.argsort(-ga["F"], kind="stable")])  # the last population, best first
     if not ok.any():
         out.update(z=None, value=-np.inf, source="none")
         return out

@@ -616,6 +616,11 @@ class _BO7(GG._Opt):
     REFIT_MIN = 8                     # and at every new row below this many
     MBS_CAP = True                    # aluminum: the mineral-burden limit as a linear limit of the search
     N_MIN_TESTS = 3                   # designs tested before the models rank designs (the old start until then)
+    WARM_GENS = 0                     # > 0: a search's later picks start from the previous pick's last population
+                                      # (its best pop - 4, and 4 new draws) and run this many generations instead of
+                                      # GA["gens"] (round 8, item 7: at 25, half those picks' CPU and no loss at the
+                                      # day 214, 270 and 330 points; out/twin6/checks/acqopt591/round8/warm/). Off: as
+                                      # round 8's paired runs
     REPLAN_H = 24.0                   # search at most once a simulated day, sooner when its picks run out (0: every
                                       # time the work in flight changes, which in the automated lab is 4-8 times a day)
     MC = 128
@@ -732,14 +737,22 @@ class _BO7(GG._Opt):
         picked, picks = [], []
         n_eval = n_ga = n_pol = n_search = 0
         pend = list(Xp)
+        last_pop = None
         for i in range(self.N_PICK):
             acq = Acq(self.key, {k: f.model for k, f in self.fits.items()}, D.base, np.array(pend), self.made_m, cost,
                       dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=getattr(D, 'cu_ref', (None, 9.0))[1], mc=self.MC)
             gseed = int(self.opt_rng.integers(1 << 30))
             taboo = [(U_made, self.D_TAKEN), (dom.comp_u(np.array(picked)) if picked else np.zeros((0, dom.E)),
                                               self.D_BATCH)]
-            res = AO.optimize(acq, dom, seedZ, seed=gseed, cfg=self.cfg, exclude=np.array(picked) if picked else None,
+            cfg, seeds_i = self.cfg, seedZ
+            if self.WARM_GENS and last_pop is not None and len(last_pop):
+                n_w = min(len(last_pop), self.cfg.pop - 4)
+                cfg = AO.GAConfig(**dict(self.GA, gens=int(self.WARM_GENS), n_seed=n_w))
+                seeds_i = last_pop[:n_w]
+                self.counts["warm"] = self.counts.get("warm", 0) + 1
+            res = AO.optimize(acq, dom, seeds_i, seed=gseed, cfg=cfg, exclude=np.array(picked) if picked else None,
                               taboo=taboo)
+            last_pop = res.get("pop")
             n_eval += acq.n_eval
             n_search += 1
             n_ga += res.get("ga_acq_evals", 0)
