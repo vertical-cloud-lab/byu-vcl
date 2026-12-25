@@ -426,8 +426,14 @@ def make_policies(name, seed):
     from twin.opt import net6
     from twin.opt import saas6
     from twin.opt import expert6
+    from twin.opt import gpbo_ga                  # issue 591: the planners that optimize their acquisition
+    from twin.opt import net_ga
+    from twin.opt import bo7                      # issue 591, round 7: BoTorch's models of what the lab measures
     return {k: (saas6.make(v, k, seed) if v in saas6.POLICIES else
-                expert6.make(v, k, seed) if v in expert6.POLICIES else net6.make6(v, k, seed))
+                expert6.make(v, k, seed) if v in expert6.POLICIES else
+                gpbo_ga.make(v, k, seed) if v in gpbo_ga.POLICIES else
+                bo7.make(v, k, seed) if v in bo7.POLICIES else
+                net_ga.make(v, k, seed) if v in net_ga.POLICIES else net6.make6(v, k, seed))
             for k, v in pol_names(name).items()}
 
 
@@ -513,6 +519,10 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
     if len(segments) > 1:
         out["timing"]["segments"] = segments
     T = B2.targets()
+    from twin import round6c as _R6C
+    if _R6C.a7_of(cfg.get("opts")).get("targets"):      # round 7's ``a7.targets``: each seed's own, at tuned settings
+        from twin import targets7
+        T = targets7.targets(cfg["seed"])
     r6 = tw.report6()
     sp = r6["spend"]
     for k in specs:
@@ -529,6 +539,9 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
             curve_new.append((round(d["t_h"] / 24.0, 3), round(d["spent"], 2), round(best, 4)))
         pol = pols[k]
         n_new = len({d["design"] for d in new})
+        from twin import round6c as _R6C
+        if _R6C.a7_of(cfg.get("opts")).get("lots"):         # round 7's ``a7.lots``: an alloy is a composition
+            n_new = len({camp.designs[d["design"]]["key"][0] for d in new})
         # money: to each target, and per new alloy tested, without and with the lab's fixed costs (capital,
         # facility and labour, shared between the campaigns 2 : 1 as round 5's budgets were)
         share = sp["fixed_share"][k]

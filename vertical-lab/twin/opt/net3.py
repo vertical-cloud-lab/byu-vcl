@@ -1,4 +1,11 @@
-"""Round 3: BOFN and pKGFN on every node of every part, on the asynchronous engine (``Twin(mode="async")``).
+"""**Read first (issue 591).** The acquisition search of `bofn3` and `pkgfn3` was a short random candidate list: at
+most 384 designs from the random stream of simulated compositions, with process settings from 64 or 128 random
+tries, not an optimization of the acquisition over the design space. Results from these planners should not be used
+to compare planners. See issues 591, 593 and 594: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+https://github.com/vertical-cloud-lab/byu-vcl/issues/593 https://github.com/vertical-cloud-lab/byu-vcl/issues/594 .
+The replacements are in ``twin/opt/gpbo_ga.py``, ``twin/opt/bo7.py`` and ``twin/opt/net_ga.py``.
+
+Round 3: BOFN and pKGFN on every node of every part, on the asynchronous engine (``Twin(mode="async")``).
 
 Round 2's BOFN (``policies2.BOFN``, ``BOFNBlend``) chose new designs by network expected improvement (EI) per dollar,
 ran the cheap nodes (PIP, section, screen) on every sound part at once, and decided the dear steps (bars, a 1 kg

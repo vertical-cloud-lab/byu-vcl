@@ -1,0 +1,828 @@
+[
+ {
+  "campaign": "flaime_al",
+  "day": 730,
+  "arm": "conventional s0",
+  "planners": [
+   "gpbo",
+   "gpbo_ga",
+   "random_uniform"
+  ],
+  "at": [
+   {
+    "best_new": 0.5815,
+    "n_new": 22,
+    "first_pos": 123.4,
+    "spent_new": 287339.23,
+    "mean_u": 0.0469,
+    "share_pos": 0.091
+   },
+   {
+    "best_new": 0.5815,
+    "n_new": 22,
+    "first_pos": 123.4,
+    "spent_new": 287339.23,
+    "mean_u": 0.0469,
+    "share_pos": 0.091
+   },
+   {
+    "best_new": 0.7384,
+    "n_new": 28,
+    "first_pos": 249.4,
+    "spent_new": 256902.78,
+    "mean_u": 0.0264,
+    "share_pos": 0.036
+   }
+  ],
+  "counts": [
+   {},
+   {
+    "decisions": 0,
+    "picks": 0,
+    "polished": 0,
+    "ga_only": 0,
+    "none": 0,
+    "off_grid": 0,
+    "evals": 0,
+    "failed": 0,
+    "inflight": 0,
+    "stale_private": 0,
+    "old_start": 3599
+   },
+   {
+    "decisions": 0,
+    "picks": 10695,
+    "polished": 0,
+    "ga_only": 0,
+    "none": 0,
+    "off_grid": 0,
+    "evals": 0,
+    "failed": 0,
+    "inflight": 0,
+    "stale_private": 0
+   }
+  ],
+  "seconds": [
+   5575.3,
+   3821.6,
+   5082.7
+  ],
+  "dirty": [
+   true,
+   false,
+   true
+  ],
+  "commit": [
+   "53c6bc9f05979265a51582f2b992b68eaf977aa2",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6"
+  ],
+  "tree_start": [
+   "b268b7470ef37df003be73dcb6bc93b2ac149c9a",
+   "2663b90f39d67111827fd7165cea35066716653d",
+   "65c595af8d1eb492fa2ceb257d60ff5f96177df2"
+  ],
+  "rows": [
+   "row_gpbo_conv_s0_d730.pkl.xz",
+   "row_gpbo_ga_conv_s0_d730.pkl.xz",
+   "row_random_uniform_conv_s0_d730.pkl.xz"
+  ],
+  "think": [
+   {
+    "charged_h": 0.019,
+    "delay_h": 0.019,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.019
+    }
+   },
+   {
+    "charged_h": 0.019,
+    "delay_h": 0.019,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.019
+    }
+   },
+   {
+    "charged_h": 0.0,
+    "delay_h": 0.0,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.0
+    }
+   }
+  ],
+  "switches": [
+   "atom",
+   "dec4",
+   "decisions",
+   "hpc",
+   "lab",
+   "r6c",
+   "used"
+  ]
+ },
+ {
+  "campaign": "onr_cu",
+  "day": 730,
+  "arm": "conventional s0",
+  "planners": [
+   "gpbo",
+   "gpbo_ga",
+   "random_uniform"
+  ],
+  "at": [
+   {
+    "best_new": 0.4342,
+    "n_new": 3,
+    "first_pos": 482.3,
+    "spent_new": 232676.49,
+    "mean_u": 0.1447,
+    "share_pos": 0.333
+   },
+   {
+    "best_new": 0.4342,
+    "n_new": 3,
+    "first_pos": 482.3,
+    "spent_new": 232676.49,
+    "mean_u": 0.1447,
+    "share_pos": 0.333
+   },
+   {
+    "best_new": 0.6311,
+    "n_new": 3,
+    "first_pos": 527.0,
+    "spent_new": 190154.01,
+    "mean_u": 0.2104,
+    "share_pos": 0.333
+   }
+  ],
+  "counts": [
+   {},
+   {
+    "decisions": 0,
+    "picks": 0,
+    "polished": 0,
+    "ga_only": 0,
+    "none": 0,
+    "off_grid": 0,
+    "evals": 0,
+    "failed": 0,
+    "inflight": 0,
+    "stale_private": 0,
+    "old_start": 3479
+   },
+   {
+    "decisions": 0,
+    "picks": 10305,
+    "polished": 0,
+    "ga_only": 0,
+    "none": 0,
+    "off_grid": 0,
+    "evals": 0,
+    "failed": 0,
+    "inflight": 0,
+    "stale_private": 0
+   }
+  ],
+  "seconds": [
+   5575.3,
+   3821.6,
+   5082.7
+  ],
+  "dirty": [
+   true,
+   false,
+   true
+  ],
+  "commit": [
+   "53c6bc9f05979265a51582f2b992b68eaf977aa2",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6"
+  ],
+  "tree_start": [
+   "b268b7470ef37df003be73dcb6bc93b2ac149c9a",
+   "2663b90f39d67111827fd7165cea35066716653d",
+   "65c595af8d1eb492fa2ceb257d60ff5f96177df2"
+  ],
+  "rows": [
+   "row_gpbo_conv_s0_d730.pkl.xz",
+   "row_gpbo_ga_conv_s0_d730.pkl.xz",
+   "row_random_uniform_conv_s0_d730.pkl.xz"
+  ],
+  "think": [
+   {
+    "charged_h": 0.0,
+    "delay_h": 0.0,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.0
+    }
+   },
+   {
+    "charged_h": 0.0,
+    "delay_h": 0.0,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.0
+    }
+   },
+   {
+    "charged_h": 0.0,
+    "delay_h": 0.0,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.0
+    }
+   }
+  ],
+  "switches": [
+   "atom",
+   "dec4",
+   "decisions",
+   "hpc",
+   "lab",
+   "r6c",
+   "used"
+  ]
+ },
+ {
+  "campaign": "flaime_al",
+  "day": 365,
+  "arm": "vertical s0",
+  "planners": [
+   "gpbo",
+   "gpbo_ga (old incumbent)",
+   "random_uniform"
+  ],
+  "at": [
+   {
+    "best_new": 0.7826,
+    "n_new": 174,
+    "first_pos": 178.4,
+    "spent_new": 794480.54,
+    "mean_u": 0.0697,
+    "share_pos": 0.109
+   },
+   {
+    "best_new": 0.0,
+    "n_new": 73,
+    "first_pos": null,
+    "spent_new": 849693.02,
+    "mean_u": 0.0,
+    "share_pos": 0.0
+   },
+   {
+    "best_new": 0.5202,
+    "n_new": 49,
+    "first_pos": 156.7,
+    "spent_new": 708436.97,
+    "mean_u": 0.0256,
+    "share_pos": 0.061
+   }
+  ],
+  "counts": [
+   {},
+   {
+    "decisions": 648,
+    "picks": 1944,
+    "polished": 1884,
+    "ga_only": 60,
+    "none": 0,
+    "off_grid": 0,
+    "evals": 9334951,
+    "failed": 379,
+    "inflight": 3,
+    "stale_private": 379,
+    "old_start": 622
+   },
+   {
+    "decisions": 0,
+    "picks": 10680,
+    "polished": 0,
+    "ga_only": 0,
+    "none": 0,
+    "off_grid": 0,
+    "evals": 0,
+    "failed": 0,
+    "inflight": 0,
+    "stale_private": 0
+   }
+  ],
+  "seconds": [
+   3624.0,
+   6452.9,
+   3300.0
+  ],
+  "dirty": [
+   true,
+   true,
+   true
+  ],
+  "commit": [
+   "53c6bc9f05979265a51582f2b992b68eaf977aa2",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6"
+  ],
+  "tree_start": [
+   "47b927478581167d8ae10de15a4263127ff2ce03",
+   "65c595af8d1eb492fa2ceb257d60ff5f96177df2",
+   "65c595af8d1eb492fa2ceb257d60ff5f96177df2"
+  ],
+  "rows": [
+   "row_gpbo_vert_s0_d365.pkl.xz",
+   "row_gpbo_ga_oldincumbent_vert_s0_d365.pkl.xz",
+   "row_random_uniform_vert_s0_d365.pkl.xz"
+  ],
+  "think": [
+   {
+    "charged_h": 0.062,
+    "delay_h": 0.062,
+    "by": {
+     "fit": 0.002,
+     "rebuild": 0.001,
+     "nuts": 0.0,
+     "acq": 0.06
+    }
+   },
+   {
+    "charged_h": 0.362,
+    "delay_h": 0.362,
+    "by": {
+     "fit": 0.092,
+     "rebuild": 0.002,
+     "nuts": 0.0,
+     "acq": 0.268
+    }
+   },
+   {
+    "charged_h": 0.0,
+    "delay_h": 0.0,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.0
+    }
+   }
+  ],
+  "switches": [
+   "atom",
+   "dec4",
+   "decisions",
+   "hpc",
+   "lab",
+   "r6c",
+   "used"
+  ]
+ },
+ {
+  "campaign": "onr_cu",
+  "day": 365,
+  "arm": "vertical s0",
+  "planners": [
+   "gpbo",
+   "gpbo_ga (old incumbent)",
+   "random_uniform"
+  ],
+  "at": [
+   {
+    "best_new": 0.0,
+    "n_new": 6,
+    "first_pos": null,
+    "spent_new": 1352461.26,
+    "mean_u": 0.0,
+    "share_pos": 0.0
+   },
+   {
+    "best_new": 0.0,
+    "n_new": 4,
+    "first_pos": null,
+    "spent_new": 1348919.16,
+    "mean_u": 0.0,
+    "share_pos": 0.0
+   },
+   {
+    "best_new": 0.0,
+    "n_new": 8,
+    "first_pos": null,
+    "spent_new": 1350668.19,
+    "mean_u": 0.0,
+    "share_pos": 0.0
+   }
+  ],
+  "counts": [
+   {},
+   {
+    "decisions": 8,
+    "picks": 24,
+    "polished": 20,
+    "ga_only": 4,
+    "none": 0,
+    "off_grid": 0,
+    "evals": 111558,
+    "failed": 9,
+    "inflight": 18,
+    "stale_private": 9,
+    "old_start": 3541
+   },
+   {
+    "decisions": 0,
+    "picks": 10398,
+    "polished": 0,
+    "ga_only": 0,
+    "none": 0,
+    "off_grid": 0,
+    "evals": 0,
+    "failed": 0,
+    "inflight": 0,
+    "stale_private": 0
+   }
+  ],
+  "seconds": [
+   3624.0,
+   6452.9,
+   3300.0
+  ],
+  "dirty": [
+   true,
+   true,
+   true
+  ],
+  "commit": [
+   "53c6bc9f05979265a51582f2b992b68eaf977aa2",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6"
+  ],
+  "tree_start": [
+   "47b927478581167d8ae10de15a4263127ff2ce03",
+   "65c595af8d1eb492fa2ceb257d60ff5f96177df2",
+   "65c595af8d1eb492fa2ceb257d60ff5f96177df2"
+  ],
+  "rows": [
+   "row_gpbo_vert_s0_d365.pkl.xz",
+   "row_gpbo_ga_oldincumbent_vert_s0_d365.pkl.xz",
+   "row_random_uniform_vert_s0_d365.pkl.xz"
+  ],
+  "think": [
+   {
+    "charged_h": 0.003,
+    "delay_h": 0.003,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.003
+    }
+   },
+   {
+    "charged_h": 0.003,
+    "delay_h": 0.003,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.003
+    }
+   },
+   {
+    "charged_h": 0.0,
+    "delay_h": 0.0,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.0
+    }
+   }
+  ],
+  "switches": [
+   "atom",
+   "dec4",
+   "decisions",
+   "hpc",
+   "lab",
+   "r6c",
+   "used"
+  ]
+ },
+ {
+  "campaign": "flaime_al",
+  "day": 365,
+  "arm": "conventional s0",
+  "planners": [
+   "bofn3",
+   "bofn3_ga",
+   "random_uniform"
+  ],
+  "at": [
+   {
+    "best_new": 0.7659,
+    "n_new": 29,
+    "first_pos": 95.5,
+    "spent_new": 192700.89,
+    "mean_u": 0.4129,
+    "share_pos": 0.793
+   },
+   {
+    "best_new": 0.8249,
+    "n_new": 45,
+    "first_pos": 99.7,
+    "spent_new": 230254.09,
+    "mean_u": 0.6558,
+    "share_pos": 0.889
+   },
+   {
+    "best_new": 0.7384,
+    "n_new": 11,
+    "first_pos": 249.4,
+    "spent_new": 143000.66,
+    "mean_u": 0.0671,
+    "share_pos": 0.091
+   }
+  ],
+  "counts": [
+   {
+    "calls": 3997,
+    "recompute": 411,
+    "new_recompute": 370,
+    "kg_flat": 0,
+    "stops": 0,
+    "new_calls": 370,
+    "new_offered": 2864,
+    "new_none_free": 0,
+    "new_none_eligible": 0,
+    "new_low_ei": 0,
+    "prescreened": 370
+   },
+   {
+    "calls": 1964,
+    "recompute": 150,
+    "new_recompute": 246,
+    "kg_flat": 0,
+    "stops": 0,
+    "new_calls": 246,
+    "new_offered": 1052,
+    "new_none_free": 0,
+    "new_none_eligible": 0,
+    "new_low_ei": 104,
+    "prescreened": 246,
+    "ga_runs": 39,
+    "ga_skipped": 4,
+    "ga_finalists": 624,
+    "ga_evals": 61883,
+    "ga_finalists_kept": 14740,
+    "set_tried": 279,
+    "set_polished": 180,
+    "atom_tried": 1024,
+    "atom_polished": 0,
+    "atom_rows_lot_settings": 95
+   },
+   {
+    "decisions": 0,
+    "picks": 5046,
+    "polished": 0,
+    "ga_only": 0,
+    "none": 0,
+    "off_grid": 0,
+    "evals": 0,
+    "failed": 0,
+    "inflight": 0,
+    "stale_private": 0
+   }
+  ],
+  "seconds": [
+   8974.7,
+   4722.4,
+   3225.5
+  ],
+  "dirty": [
+   true,
+   true,
+   true
+  ],
+  "commit": [
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6"
+  ],
+  "tree_start": [
+   "e87b1eec90da1433e6df977c2ef759f595d0a571",
+   "93f0d9bba4f5e43952160336a7dcee0aeb92ebdd",
+   "65c595af8d1eb492fa2ceb257d60ff5f96177df2"
+  ],
+  "rows": [
+   "row_bofn3_conv_s0_d730.pkl.xz",
+   "row_bofn3_ga_conv_s0_d365.pkl.xz",
+   "row_random_uniform_conv_r6g_s0_d365.pkl.xz"
+  ],
+  "think": [
+   {
+    "charged_h": 1.032,
+    "delay_h": 1.032,
+    "by": {
+     "fit": 0.116,
+     "rebuild": 0.012,
+     "nuts": 0.0,
+     "acq": 0.904
+    }
+   },
+   {
+    "charged_h": 0.634,
+    "delay_h": 0.634,
+    "by": {
+     "fit": 0.019,
+     "rebuild": 0.002,
+     "nuts": 0.0,
+     "acq": 0.612
+    }
+   },
+   {
+    "charged_h": 0.0,
+    "delay_h": 0.0,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.0
+    }
+   }
+  ],
+  "switches": [
+   "atom",
+   "dec4",
+   "decisions",
+   "hpc",
+   "lab",
+   "r6c",
+   "r6g",
+   "used"
+  ]
+ },
+ {
+  "campaign": "onr_cu",
+  "day": 365,
+  "arm": "conventional s0",
+  "planners": [
+   "bofn3",
+   "bofn3_ga",
+   "random_uniform"
+  ],
+  "at": [
+   {
+    "best_new": 0.6619,
+    "n_new": 2,
+    "first_pos": 219.9,
+    "spent_new": 135619.92,
+    "mean_u": 0.5293,
+    "share_pos": 1.0
+   },
+   {
+    "best_new": 0.3967,
+    "n_new": 2,
+    "first_pos": 224.8,
+    "spent_new": 222415.6,
+    "mean_u": 0.1983,
+    "share_pos": 0.5
+   },
+   {
+    "best_new": 0.0,
+    "n_new": 2,
+    "first_pos": null,
+    "spent_new": 132542.04,
+    "mean_u": 0.0,
+    "share_pos": 0.0
+   }
+  ],
+  "counts": [
+   {
+    "calls": 3859,
+    "recompute": 95,
+    "new_recompute": 95,
+    "kg_flat": 0,
+    "stops": 3,
+    "new_calls": 95,
+    "new_offered": 640,
+    "new_none_free": 0,
+    "new_none_eligible": 0,
+    "new_low_ei": 0,
+    "prescreened": 95
+   },
+   {
+    "calls": 1864,
+    "recompute": 58,
+    "new_recompute": 58,
+    "kg_flat": 0,
+    "stops": 0,
+    "new_calls": 58,
+    "new_offered": 396,
+    "new_none_free": 0,
+    "new_none_eligible": 0,
+    "new_low_ei": 0,
+    "prescreened": 58,
+    "ga_runs": 16,
+    "ga_skipped": 6,
+    "ga_finalists": 256,
+    "ga_evals": 19575,
+    "ga_finalists_kept": 4800,
+    "set_tried": 540,
+    "set_polished": 539,
+    "atom_tried": 5,
+    "atom_polished": 5,
+    "atom_rows_lot_settings": 8
+   },
+   {
+    "decisions": 0,
+    "picks": 4752,
+    "polished": 0,
+    "ga_only": 0,
+    "none": 0,
+    "off_grid": 0,
+    "evals": 0,
+    "failed": 0,
+    "inflight": 0,
+    "stale_private": 0
+   }
+  ],
+  "seconds": [
+   8974.7,
+   4722.4,
+   3225.5
+  ],
+  "dirty": [
+   true,
+   true,
+   true
+  ],
+  "commit": [
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6",
+   "5cff8ea0f7cc63bfb3a1199610ba3b144a810ca6"
+  ],
+  "tree_start": [
+   "e87b1eec90da1433e6df977c2ef759f595d0a571",
+   "93f0d9bba4f5e43952160336a7dcee0aeb92ebdd",
+   "65c595af8d1eb492fa2ceb257d60ff5f96177df2"
+  ],
+  "rows": [
+   "row_bofn3_conv_s0_d730.pkl.xz",
+   "row_bofn3_ga_conv_s0_d365.pkl.xz",
+   "row_random_uniform_conv_r6g_s0_d365.pkl.xz"
+  ],
+  "think": [
+   {
+    "charged_h": 0.004,
+    "delay_h": 0.004,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.003
+    }
+   },
+   {
+    "charged_h": 0.004,
+    "delay_h": 0.004,
+    "by": {
+     "fit": 0.002,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.002
+    }
+   },
+   {
+    "charged_h": 0.0,
+    "delay_h": 0.0,
+    "by": {
+     "fit": 0.0,
+     "rebuild": 0.0,
+     "nuts": 0.0,
+     "acq": 0.0
+    }
+   }
+  ],
+  "switches": [
+   "atom",
+   "dec4",
+   "decisions",
+   "hpc",
+   "lab",
+   "r6c",
+   "r6g",
+   "used"
+  ]
+ }
+]

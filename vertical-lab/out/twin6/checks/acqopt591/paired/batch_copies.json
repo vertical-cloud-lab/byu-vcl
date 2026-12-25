@@ -1,0 +1,55 @@
+[
+ {
+  "run": "old planner: flaime_al_vertical_gpbo_s*",
+  "decisions": 314,
+  "max_corr_median": 0.37210728716673935,
+  "share_over_0_9": 0.17197452229299362,
+  "share_over_0_99": 0.03503184713375796,
+  "min_dist_median": 0.630353273902881,
+  "share_closer_than_0_15": 0.006369426751592357
+ },
+ {
+  "run": "vpair/flaime_al_gpbo_ga_s0",
+  "decisions": 648,
+  "days": [
+   154.4167,
+   365.0
+  ],
+  "max_corr_median": 0.8520648281444695,
+  "share_over_0_9": 0.13117283950617284,
+  "share_over_0_99": 0.037037037037037035,
+  "min_dist_median": 3.0,
+  "share_closer_than_0_15": 0.029320987654320986,
+  "polished": 1884,
+  "ga_only": 60,
+  "last": {
+   "day": 365.0,
+   "results": 73,
+   "failed": 379,
+   "in_flight": 3,
+   "old_private_list": 382
+  }
+ },
+ {
+  "run": "vpair2/flaime_al_gpbo_ga_s0",
+  "decisions": 610,
+  "days": [
+   154.4167,
+   362.0833
+  ],
+  "max_corr_median": 0.8327564681060162,
+  "share_over_0_9": 0.4311475409836066,
+  "share_over_0_99": 0.3016393442622951,
+  "min_dist_median": 2.6551526149391558,
+  "share_closer_than_0_15": 0.018032786885245903,
+  "polished": 1313,
+  "ga_only": 517,
+  "last": {
+   "day": 362.0833,
+   "results": 89,
+   "failed": 320,
+   "in_flight": 2,
+   "old_private_list": 322
+  }
+ }
+]

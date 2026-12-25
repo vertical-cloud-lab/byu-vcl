@@ -1,4 +1,11 @@
-"""Round-2 policies: the baselines an optimizer has to beat, standard Bayesian optimization, SAASBO, and Bayesian
+"""**Read first (issue 591).** The acquisition search of `gpbo` and `saasbo` (``GPBO``, ``SAASBO``) was a short random
+candidate list: the best of the 384 designs of ``pool`` (192 Sobol points and 192 local moves), not an optimization
+of the acquisition over the design space. Results from these planners should not be used to compare planners. See
+issues 591, 593 and 594: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+https://github.com/vertical-cloud-lab/byu-vcl/issues/593 https://github.com/vertical-cloud-lab/byu-vcl/issues/594 .
+The replacements are in ``twin/opt/gpbo_ga.py``, ``twin/opt/bo7.py`` and ``twin/opt/net_ga.py``.
+
+Round-2 policies: the baselines an optimizer has to beat, standard Bayesian optimization, SAASBO, and Bayesian
 optimization of function networks with partial evaluations (BOFN), all on ``propose(view, n_free)``.
 
 * ``Sobol``: a scrambled Sobol design of the whole space (composition and process), made and tested in order. The

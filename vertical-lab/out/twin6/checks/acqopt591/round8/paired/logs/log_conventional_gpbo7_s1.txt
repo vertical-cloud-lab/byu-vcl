@@ -1,0 +1,4 @@
+r6c_conventional_external_gpbo7_generous_s1_a7-edge,lots,targets,ids,keyed,routes 2476.1 s
+flaime_al best_new 0.7493221490320698 tested 59
+onr_cu best_new 0.0 tested 2
+written conventional_gpbo7_s1 cpu_run_s 1447.8 hook 38.2

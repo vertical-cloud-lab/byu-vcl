@@ -1,0 +1,4 @@
+r6c_vertical_parallel_random_filtered_generous_s2_a7-edge,lots,targets,ids,keyed,routes 1923.8 s
+flaime_al best_new 0.7837887654006868 tested 317
+onr_cu best_new 0.0 tested 21
+written vertical_random_filtered_s2 cpu_run_s 1819.4 hook 65.4

@@ -1,4 +1,11 @@
-"""Round 6c's SAAS arm (issue 551): SAASBO at BoTorch's default NUTS settings, refit at every new result, BOFN with
+"""**Read first (issue 591).** The acquisition search of `saasbo` (round 6c's SAAS arm) was a short random candidate
+list: the best of the 384 designs of ``policies2.Base2.pool``, not an optimization of the acquisition over the
+design space. Results from these planners should not be used to compare planners. See issues 591, 593 and 594:
+https://github.com/vertical-cloud-lab/byu-vcl/issues/591 https://github.com/vertical-cloud-lab/byu-vcl/issues/593
+https://github.com/vertical-cloud-lab/byu-vcl/issues/594 . The replacements are in ``twin/opt/gpbo_ga.py``,
+``twin/opt/bo7.py`` and ``twin/opt/net_ga.py``.
+
+Round 6c's SAAS arm (issue 551): SAASBO at BoTorch's default NUTS settings, refit at every new result, BOFN with
 SAAS nodes, and a record of what every NUTS fit and every acquisition costs.
 
 Round 2 found SAASBO worse than the default GP (notes/twin_round2.md, 5.5), but ran it lighter than BoTorch's defaults:
