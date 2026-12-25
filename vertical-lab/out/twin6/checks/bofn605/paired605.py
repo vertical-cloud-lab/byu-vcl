@@ -300,8 +300,15 @@ def report(agg, pairs, runs):
                      f"{f(c.get('n_tested'))} | {f(c.get('n_lots'))} | {f(c.get('n_failed'))} | {f(c.get('n_inflight'))} | "
                      f"{f(c.get('T1_day_seed'), 0)} | {f(c.get('T2_day_seed'), 0)} | "
                      + (f"{r['cpu_s'] / 3600:.2f}" if r.get("cpu_s") else "–") + " |")
-    return "\n".join(L) + "\n\n" + P7.report({a: b for a, b in agg.items() if not a.startswith("_")}, {}, runs).split(
-        "Paired differences in best true utility")[0]
+    # round 7's report after these tables, less its own paired table (above, at the common day too): its per-run
+    # partial-year table, the oracle check (no run above its seed's oracle) and aluminum's failed designs by step
+    t7 = P7.report({a: b for a, b in agg.items() if not a.startswith("_")}, {}, runs)
+    head, _, tail = t7.partition("Paired differences in best true utility")
+    tl = tail.split("\n")
+    i = 1
+    while i < len(tl) and (not tl[i].strip() or tl[i].startswith("|")):
+        i += 1
+    return "\n".join(L) + "\n\n" + head + "\n".join(tl[i:])
 
 
 def figure_common(runs, path, camp="flaime_al"):
