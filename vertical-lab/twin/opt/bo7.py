@@ -824,6 +824,11 @@ class _BO7(GG._Opt):
             self.last_cens = dict(info, ids=[int(i) if isinstance(i, (int, np.integer)) else str(i) for i in cz[3]])
         return models
 
+    def acq_kw(self, D) -> dict:
+        """Extra keyword arguments of every ``Acq`` a decision builds (PR 606: ``arms606.GPBO7EI`` passes round 8's
+        ablation (d), ``incumbent="best_f"``). None for ``gpbo7``, so its acquisition is unchanged."""
+        return {}
+
     def cu_ref_rate(self, v):
         """Copper's reference rate and its scale (``cu_reference``); ``CU_RATE="r30"`` keeps the old rule."""
         return cu_reference(v) if self.CU_RATE == "rinf" else ("r30", CU_REF_PRIOR, 1.0)
@@ -879,7 +884,8 @@ class _BO7(GG._Opt):
         models = self.acq_models(D)
         for i in range(self.N_PICK):
             acq = Acq(self.key, models, D.base, np.array(pend), self.made_m, cost,
-                      dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=getattr(D, 'cu_ref', (None, 9.0))[1], mc=self.MC)
+                      dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=getattr(D, 'cu_ref', (None, 9.0))[1], mc=self.MC,
+                      **self.acq_kw(D))
             gseed = int(self.opt_rng.integers(1 << 30))
             taboo = [(U_made, self.D_TAKEN), (dom.comp_u(np.array(picked)) if picked else np.zeros((0, dom.E)),
                                               self.D_BATCH)]
