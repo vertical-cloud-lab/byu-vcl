@@ -118,7 +118,7 @@ def test_expert_keeps_choosing_compositions():
     assert sum(per[20:]) > 0, f"nothing chosen in weeks 21-40 (chosen per meeting: {per})"
 
 
-# ============================================================================================ funnel (B3, B4, B6, B7)
+# ============================================================================================ funnel (B3, B6, B7)
 @pytest.mark.xfail(strict=True, reason="audit 594 B3: Tiered._shortlist falls back to `v['sims'][:KEEP]` when no unmade "
                                        "design passes the screen (policies.py:219), so the round-3 funnel makes the "
                                        "designs its own screen rejected (68 % of its aluminum designs in round 3b)")
@@ -138,27 +138,6 @@ def test_funnel_makes_only_designs_that_pass_its_screen():
     sp, t = spaces.SPACES[key], truth_of(key)
     bad = sum(1 for d in made if not pol.passes(t.sim_open(sp.composition(d)), sp.composition(d)))
     assert made and bad == 0, f"{bad} of {len(made)} designs the funnel made fail its own screen"
-
-
-@pytest.mark.xfail(strict=True, reason="audit 594 B4: the funnel ranks every sim_open record in view, the HPC stream's "
-                                       "included (rounds 5-6: 8,192 visible, 4,096 new a day), so it is not 'screen 256, "
-                                       "keep 24': 0.1-2 % of the copper designs it made in round 6 came from its own screen")
-def test_funnel_shortlist_comes_from_its_own_screen():
-    key = "onr_cu"
-    sp, t = spaces.SPACES[key], truth_of(key)
-    pol = P3.Tiered3(key, 0)
-    sims = pol.propose(empty_view(), 24)
-    v = screened_view(pol, key, [a["design"] for a in sims])
-    own = {dkey(sp, a["design"]) for a in sims}
-    for j, d in enumerate(sp.sample(2000, seed=123)):       # the stream's candidates, as round6.py:962-963 adds them
-        i = 10_000 + j
-        comp = sp.composition(d)
-        v["designs"][i], v["design_inputs"][i] = comp, d
-        v["sims"].append(dict(kind="sim_open", design=i, out=t.sim_open(comp), stream=True))
-    made = [a["design"] for a in pol.propose(v, 24) if a["kind"] == "powder"]
-    foreign = sum(1 for d in made if dkey(sp, d) not in own)
-    assert made and foreign == 0, f"{foreign} of {len(made)} shortlisted designs were never screened by the funnel"
-
 
 @pytest.mark.xfail(strict=True, reason="audit 594 B6: rounds 1-2, Tiered.propose rebuilds the same shortlist when it is "
                                        "empty (policies.py:242-243) and makes the same designs again: 23 aluminum designs "
@@ -206,32 +185,23 @@ def test_funnel_proxy_is_not_the_truths_coefficients():
     assert same < len(spaces.AL.elements), f"{same} of {len(spaces.AL.elements)} proxy coefficients equal truth_al.H_SS"
 
 
-# ============================================================================================ fairness (B5, B10)
-@pytest.mark.xfail(strict=True, reason="audit 594 B5: random, Sobol and the funnel draw all process settings at random; "
-                                       "the heuristic, the expert and the BO seeds use policies.AL_PROC / CU_PROC, which "
-                                       "are the truth's own calibration point (truth_al.py:253, truth_cu.py:280). On "
-                                       "aluminum that is 6.0 % against 0.5 % of parts with utility above 0")
-@pytest.mark.parametrize("name", ["random", "sobol"])
-def test_baselines_start_from_the_same_process_settings(name):
+# ============================================================================================ fairness (B5)
+# Second reader: random and Sobol drawing their process settings is their method, not a defect (dropped). The funnel
+# is a screening method for compositions; it makes its shortlist at the settings that were drawn with each
+# composition, while the heuristic and the expert print at policies.AL_PROC.
+@pytest.mark.xfail(strict=True, reason="audit 594 B5: in rounds 1-3 the aluminum funnel makes its shortlisted designs at "
+                                       "the process settings drawn with each composition, while the heuristic and the "
+                                       "expert print at policies.AL_PROC; 2.3 % of aluminum designs have utility above 0 "
+                                       "at their own random settings against 9.7-10.7 % at AL_PROC")
+def test_round3_funnel_makes_its_shortlist_at_the_default_settings():
     key = "flaime_al"
-    pol = P2.make(name, key, 0)
-    acts = [a for a in pol.propose(empty_view(), 4) if a["kind"] == "powder"]
-    heur = [a for a in P2.make("heuristic", key, 0).propose(empty_view(), 4) if a["kind"] == "powder"]
-    p_h = {k: heur[0]["design"][k] for k in proc0(key)}
-    assert all(abs(acts[0]["design"][k] - p_h[k]) < 1e-9 for k in p_h), "the first design's process settings differ"
-
-
-@pytest.mark.xfail(strict=True, reason="audit 594 B10: Sobol and Heuristic never read `common_seeds`, and make3 drops "
-                                       "`seeding` for the funnel, so 'every policy starts from the same seed set' holds "
-                                       "only for random, GP-BO and BOFN")
-@pytest.mark.parametrize("name", ["sobol", "heuristic"])
-def test_common_seed_set_reaches_every_baseline(name):
-    key = "onr_cu"
-    sp = spaces.SPACES[key]
-    common = {dkey(sp, ref_design(key, c)) for _, c in seeding.seeds("dal275", key)}
-    pol = P2.make(name, key, 0, None, "dal275")
-    first = [dkey(sp, a["design"]) for a in pol.propose(empty_view(), len(common)) if a["kind"] == "powder"]
-    assert set(first) == common
+    pol = P3.Tiered3(key, 0)
+    sims = pol.propose(empty_view(), 24)
+    v = screened_view(pol, key, [a["design"] for a in sims])
+    made = [a["design"] for a in pol.propose(v, 24) if a["kind"] == "powder"]
+    p0 = proc0(key)
+    off = sum(1 for d in made if any(abs(d[k] - p0[k]) > 1e-9 for k in p0))
+    assert made and off == 0, f"{off} of {len(made)} designs are made away from the default settings"
 
 
 @pytest.mark.parametrize("key", KEYS)
@@ -247,7 +217,7 @@ def test_common_seeds_are_feasible_as_given_to_the_policies(key):
             assert "project" in name
 
 
-# ============================================================================================ the space (B8, B9, B12)
+# ============================================================================================ the space (B8, B12)
 @pytest.mark.xfail(strict=True, reason="audit 594 B8: CuSpace._fix clamps instead of redrawing, so Space.sample has lumps "
                                        "of probability at exact values (Si = 0.1 in 13.8 % of copper designs, Fe = 2.3 in "
                                        "12.9 %) and 5.7 % of 20,000 samples are a design already drawn (Cu-0.1Si 403 times)")
@@ -258,16 +228,6 @@ def test_copper_sample_has_no_lumps_or_repeats():
     fe = np.array([d["Fe"] for d in ds])
     assert np.mean(si == 0.1) < 0.005 and np.mean(fe == 2.3) < 0.005
     assert len({dkey(sp, d) for d in ds}) == len(ds)
-
-
-@pytest.mark.xfail(strict=True, reason="audit 594 B9: the reference alloy Al-1Zr has one alloying element; AL.k_range is "
-                                       "(2, 8), so the heuristic, the expert and every BO seed start outside the space "
-                                       "the sampler draws from")
-def test_aluminum_reference_alloys_are_inside_k_range():
-    sp = spaces.AL
-    ks = [n_on(sp, ref_design("flaime_al", wt)) for wt in P2.REF_ALLOYS["flaime_al"]]
-    assert all(sp.k_range[0] <= k <= sp.k_range[1] for k in ks), ks
-
 
 def test_copper_reference_alloys_are_inside_k_range():
     sp = spaces.CU

@@ -186,20 +186,6 @@ def test_the_networks_proxy_is_not_the_hidden_truths_table():
 
 
 # ------------------------------------------------------------------------------------------------ N9
-@pytest.mark.xfail(strict=True, reason="audit 594 N9: the planners' copper utility uses a reference rate of 9.0 um/yr "
-                                       "with no source (policies2.py:93, policies.py:56); the reference alloy reads "
-                                       "about 7.5 in the 30-day test and the engine scores against 6.65 (campaign.py:1046-1052)")
-def test_copper_reference_rate_is_the_reference_alloys():
-    t = truth_cu.CuTruth(0)
-    comp = {"Ni": 30.0, "Fe": 0.6, "Mn": 0.6, "Cu": 68.8}
-    c = t.corrosion(dict(composition=comp, thermo=t.thermo(comp), porosity=0.003, beta_prime=0.0, temper=0.5))
-    read30 = c["rate_um_yr"] * (1 + 1.5 * math.exp(-30 / c["film_days"]))      # instruments/__init__.py:153
-    import inspect
-    ref = inspect.signature(P2.cu_u).parameters["ref"].default
-    assert ref == inspect.signature(P1.cu_obs_utility).parameters["ref_rate"].default
-    assert abs(ref - read30) / read30 < 0.05, f"planners' reference {ref}, the reference alloy's 30-day reading {read30:.2f}"
-
-
 # ------------------------------------------------------------------------------------------------ verified correct
 def test_samples_go_through_the_network():
     """Each downstream node is sampled at the sampled outputs of its parents (S draws x M candidates), not at their

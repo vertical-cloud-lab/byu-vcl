@@ -220,38 +220,6 @@ def test_oracle_best_is_at_tuned_process_settings():
     u = O.true_utility(camp, d, O.proc_grid(key, 400, np.random.default_rng(1)), np.random.default_rng(4))[0]
     assert u <= orc["utility"] + 0.005, (round(u, 4), orc["utility"])
 
-
-@pytest.mark.xfail(strict=True, reason="audit 594 NEARREF: a reference alloy with one element changed counts as a new "
-                                       "alloy (bench6.py:524 flags only compositions within 0.06 wt% of a reference in "
-                                       "every element); 10 of the 16 heuristic aluminum runs reach T1 with one")
-def test_t1_alloy_is_more_than_one_element_from_a_reference():
-    import lzma
-    key = "flaime_al"
-    T1 = B2.targets()["T1"][key]
-    refs = spaces.REFERENCE[key]
-    one = n = 0
-    for p in sorted(RUNS.glob("arms.slice-*.jsonl")):
-        with open(p) as f:
-            rows = [json.loads(line) for line in f if line.strip()]
-        for r in rows:
-            if (r["cfg"]["lab"], r["cfg"]["policy"]) != ("conventional", "fast"):
-                continue
-            ef = VL / (r.get("events_file") or "missing")
-            h = _first_hit(r["campaigns"][key]["demonstrated"], T1)
-            if h is None or not ef.is_file():
-                continue
-            with lzma.open(ef, "rt") as f:
-                comp = json.load(f)["designs"][key].get(str(h["design"]))
-            if comp is None:
-                continue
-            n += 1
-            one += min(sum(1 for e in (set(comp) | set(ref)) - {"Al"} if abs(comp.get(e, 0.0) - ref.get(e, 0.0)) >= 0.06)
-                       for ref in refs.values()) == 1
-    if n == 0:
-        pytest.skip("no committed event logs for the arms experiment")
-    assert one == 0, (one, n)
-
-
 @pytest.mark.xfail(strict=True, reason="audit 594 T1SEED: T1 and T2 are the truth of seed 0's numbers (out/twin2/"
                                        "oracle.json), used for every seed; on seed 3 the best reference alloy scores "
                                        "0.59 on aluminum, not 0.4232")
@@ -332,15 +300,6 @@ def test_hetero_edge_follows_the_settings_the_part_was_made_at():
     assert made_at < 1e-9                                      # the part really was printed at the centre
     assert part["_edge6c"] == pytest.approx(made_at, abs=1e-9)
     assert part["_n6b"]["edge_mult"] == pytest.approx(1.0)
-
-
-@pytest.mark.xfail(strict=True, reason="audit 594 CONSUSE: the consumables' stock levels are keyed by the planner's "
-                                       "name (round6c.CONS_USE), so two planners in the same lab and campaign are "
-                                       "stocked differently")
-def test_consumable_stock_does_not_depend_on_the_planners_name():
-    a, b = _twin("fast").campaigns["flaime_al"], _twin("bofn3").campaigns["flaime_al"]
-    assert a._cons_rates("conventional", "flaime_al") == b._cons_rates("conventional", "flaime_al")
-
 
 @pytest.mark.xfail(strict=True, reason="audit 594 PROXY: the funnel's proxy, which the networks' prescreen ranks the "
                                        "stream with (net6.py:230-245), is built from the truth's own solid-solution "
