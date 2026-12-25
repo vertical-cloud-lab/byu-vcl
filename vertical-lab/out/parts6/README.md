@@ -30,6 +30,16 @@ asked for by DAL PR 629's consistency check (`market/synthesis/CONSISTENCY.md`):
 
 576 campaigns: four arms × 24 seeds × six parts, 1,826 days each. P3's 96 ran at b88bf82 on thread 3's final matrix (`0270678`). The other 480 are the run reported at `394e5fa`, on thread 3 at `a92010e`: P6 and P5 at 1ae4030, P1 at fd643d9, P2 and P4 at 56ce720. The simulation code is the same at all four commits. Thread 3's rows for those five parts are the same at both matrix commits as far as the twin reads them. A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate. Full tables, including every gate for every part: [`tables.md`](tables.md). P3 before, in the control and after, campaign by campaign, and what moved the value of the speed-up: [`compare.md`](compare.md).
 
+**Random search (issue 592)** adds 432 campaigns at 24 seeds, on thread 3's final matrix (`0270678`, which differs
+from `a92010e` only in P3's rows): random search and Sobol in the vertical lab, and random search in the conventional
+lab, each drawing new designs uniformly on the cube every arm searches, each draw a full evaluation, every slot filled
+(twin/parts6/policies.py `RandomSearch`). Against it, seed by seed at G4: pKGFN, BOFN and the standard GP are clearly
+sooner on P3 (by a median of 300-455 days) and P6 (735-755 days) and not clearly different on P1, P2, P4 and P5 (-26
+to +103 days); random search's median seed qualifies five of the six parts (118 of 144 campaigns reach G4, against
+133-139 for the three); Sobol is never clearly different from random search; and in the conventional lab the
+metallurgist is sooner than random search on P1, P2, P4 and P5. The optimizers' rows are provisional: the twin's
+acquisition search was weak (byu-vcl issue 591). The tables below and `tables.md` have every arm.
+
 **Findings (simulated; median seed, 24 seeds a cell):**
 
 - **Without the engine tests, every optimizer qualifies P3 sooner, and BOFN's median seed qualifies again.** pKGFN's
@@ -112,25 +122,25 @@ changed](#the-rerun-with-thread-3s-property-checks)):
 
 ### Benchmark: days to G4 (part qualified) by part and arm
 
-| Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
-|---|---|---|---|---|
-| P1-injector | **797** (732-1,049; 23/24) | **832** (713-1,135; 21/24) | **870** (717-1,223; 21/24) | **1,502** (1,148-not reached; 14/24) |
-| P2-tank | **608** (517-738; 24/24) | **538** (496-588; 24/24) | **592** (512-639; 24/24) | **716** (623-960; 22/24) |
-| P3-fuelnozzle | **1,168** (744-1,427; 20/24) | **1,185** (833-not reached; 17/24) | **1,190** (963-not reached; 17/24) | **not reached** (not reached; 0/24) |
-| P4-pylonbracket | **520** (482-600; 24/24) | **497** (445-608; 24/24) | **560** (492-632; 24/24) | **582** (537-642; 22/24) |
-| P5-kickbracket | **430** (391-494; 24/24) | **429** (379-469; 24/24) | **455** (381-496; 24/24) | **539** (522-563; 22/24) |
-| P6-horn | **492** (418-590; 24/24) | **508** (423-587; 23/24) | **508** (423-641; 24/24) | **not reached** (not reached; 6/24) |
+| Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | random search (vertical lab) | Sobol (vertical lab) | conventional lab | random search (conventional lab) |
+|---|---|---|---|---|---|---|---|
+| P1-injector | **797** (732-1,049; 23/24) | **832** (713-1,135; 21/24) | **870** (717-1,223; 21/24) | **909** (766-1,226; 22/24) | **799** (650-1,097; 22/24) | **1,502** (1,148-not reached; 14/24) | **not reached** (not reached; 4/24) |
+| P2-tank | **608** (517-738; 24/24) | **538** (496-588; 24/24) | **592** (512-639; 24/24) | **598** (526-686; 24/24) | **626** (532-789; 24/24) | **716** (623-960; 22/24) | **1,540** (959-not reached; 14/24) |
+| P3-fuelnozzle | **1,168** (744-1,427; 20/24) | **1,185** (833-not reached; 17/24) | **1,190** (963-not reached; 17/24) | **not reached** (not reached; 6/24) | **not reached** (not reached; 4/24) | **not reached** (not reached; 0/24) | **not reached** (not reached; 0/24) |
+| P4-pylonbracket | **520** (482-600; 24/24) | **497** (445-608; 24/24) | **560** (492-632; 24/24) | **574** (493-686; 24/24) | **591** (495-768; 24/24) | **582** (537-642; 22/24) | **1,240** (808-not reached; 14/24) |
+| P5-kickbracket | **430** (391-494; 24/24) | **429** (379-469; 24/24) | **455** (381-496; 24/24) | **408** (370-498; 24/24) | **436** (382-492; 24/24) | **539** (522-563; 22/24) | **663** (555-836; 24/24) |
+| P6-horn | **492** (418-590; 24/24) | **508** (423-587; 23/24) | **508** (423-641; 24/24) | **1,290** (846-not reached; 18/24) | **1,407** (927-not reached; 16/24) | **not reached** (not reached; 6/24) | **not reached** (not reached; 2/24) |
 
 ### Benchmark: days to G5 (approved for flight or service) by part and arm
 
-| Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
-|---|---|---|---|---|
-| P1-injector | **866** (774-1,089; 23/24) | **894** (751-1,171; 21/24) | **915** (757-1,272; 21/24) | **1,543** (1,190-not reached; 14/24) |
-| P2-tank | **667** (557-783; 24/24) | **577** (541-647; 24/24) | **642** (560-703; 24/24) | **792** (656-1,030; 22/24) |
-| P3-fuelnozzle | **1,251** (840-1,551; 20/24) | **1,287** (936-not reached; 17/24) | **1,279** (1,039-not reached; 17/24) | **not reached** (not reached; 0/24) |
-| P4-pylonbracket | **563** (519-652; 24/24) | **541** (485-653; 24/24) | **614** (526-673; 24/24) | **634** (572-715; 22/24) |
-| P5-kickbracket | **1,159** (989-1,607; 19/24) | **1,154** (927-1,569; 20/24) | **1,185** (966-1,646; 20/24) | **1,326** (1,058-not reached; 17/24) |
-| P6-horn | **510** (435-620; 24/24) | **522** (437-608; 23/24) | **527** (437-657; 24/24) | **not reached** (not reached; 6/24) |
+| Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | random search (vertical lab) | Sobol (vertical lab) | conventional lab | random search (conventional lab) |
+|---|---|---|---|---|---|---|---|
+| P1-injector | **866** (774-1,089; 23/24) | **894** (751-1,171; 21/24) | **915** (757-1,272; 21/24) | **946** (820-1,263; 22/24) | **848** (690-1,170; 21/24) | **1,543** (1,190-not reached; 14/24) | **not reached** (not reached; 4/24) |
+| P2-tank | **667** (557-783; 24/24) | **577** (541-647; 24/24) | **642** (560-703; 24/24) | **667** (570-774; 24/24) | **700** (571-829; 24/24) | **792** (656-1,030; 22/24) | **1,578** (1,030-not reached; 14/24) |
+| P3-fuelnozzle | **1,251** (840-1,551; 20/24) | **1,287** (936-not reached; 17/24) | **1,279** (1,039-not reached; 17/24) | **not reached** (not reached; 6/24) | **not reached** (not reached; 3/24) | **not reached** (not reached; 0/24) | **not reached** (not reached; 0/24) |
+| P4-pylonbracket | **563** (519-652; 24/24) | **541** (485-653; 24/24) | **614** (526-673; 24/24) | **636** (531-742; 24/24) | **669** (534-810; 24/24) | **634** (572-715; 22/24) | **1,288** (895-not reached; 14/24) |
+| P5-kickbracket | **1,159** (989-1,607; 19/24) | **1,154** (927-1,569; 20/24) | **1,185** (966-1,646; 20/24) | **1,112** (924-1,698; 19/24) | **1,164** (916-1,665; 20/24) | **1,326** (1,058-not reached; 17/24) | **1,398** (1,268-not reached; 17/24) |
+| P6-horn | **510** (435-620; 24/24) | **522** (437-608; 23/24) | **527** (437-657; 24/24) | **1,319** (860-not reached; 18/24) | **1,429** (946-not reached; 16/24) | **not reached** (not reached; 6/24) | **not reached** (not reached; 2/24) |
 
 ### Benchmark across arms: the median part at every gate
 
@@ -141,7 +151,38 @@ Each cell is the median over the six parts of each part's median-seed days, with
 | pKGFN (vertical lab) | 119 (6/6) | 264 (6/6) | 371 (6/6) | 389 (6/6) | 479 (6/6) | 520 (6/6) | 564 (6/6) | 766 (6/6) |
 | BOFN (vertical lab) | 137 (6/6) | 264 (6/6) | 354 (6/6) | 375 (6/6) | 442 (6/6) | 473 (6/6) | 523 (6/6) | 736 (6/6) |
 | standard GP (vertical lab) | 143 (6/6) | 273 (6/6) | 369 (6/6) | 389 (6/6) | 495 (6/6) | 529 (6/6) | 576 (6/6) | 779 (6/6) |
+| random search (vertical lab) | 156 (6/6) | 298 (6/6) | 452 (6/6) | 477 (6/6) | 611 (6/6) | 640 (5/6) | 753 (5/6) | 1,029 (5/6) |
+| Sobol (vertical lab) | 163 (6/6) | 283 (6/6) | 370 (5/6) | 394 (5/6) | 542 (5/6) | 579 (5/6) | 712 (5/6) | 1,006 (5/6) |
 | conventional lab | 184 (6/6) | 395 (5/6) | 517 (5/6) | 666 (5/6) | 746 (5/6) | 864 (4/6) | 1,109 (4/6) | 1,435 (4/6) |
+| random search (conventional lab) | 173 (6/6) | 857 (4/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) |
+
+### Against random search, seed by seed
+
+Each arm against random search in the same lab: the vertical lab's arms against random search there, the conventional lab's metallurgist against random search in the conventional lab. Seed s of every arm shares the seed's random numbers (the facility's ready day, the truth's draws), so the arms are paired by seed. A cell is the median over the seeds of the days random search took less the arm's (positive: the arm was sooner; a seed past the horizon counts at the horizon, so a difference with one is a bound), how many seeds the arm was sooner and later, and the two-sided sign test's p (ties dropped). Random search's own row is in the tables above. The model-based arms (pKGFN, BOFN, standard GP) are provisional: the twin's acquisition search was weak (byu-vcl issue 591).
+
+#### Days to G4 (part qualified) against random search
+
+| Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | Sobol (vertical lab) | conventional lab |
+|---|---|---|---|---|---|
+| P1-injector | **+103** (13 sooner, 11 later; p 0.84) | **+14** (13 sooner, 11 later; p 0.84) | **+74** (13 sooner, 11 later; p 0.84) | **+64** (15 sooner, 9 later; p 0.31) | **+63** (12 sooner, 2 later; p 0.013) |
+| P2-tank | **-26** (11 sooner, 13 later; p 0.84) | **+66** (17 sooner, 7 later; p 0.064) | **+16** (13 sooner, 11 later; p 0.84) | **+17** (14 sooner, 10 later; p 0.54) | **+476** (19 sooner, 4 later; p 0.0026) |
+| P3-fuelnozzle | **+455** (16 sooner, 4 later; p 0.012) | **+320** (15 sooner, 4 later; p 0.019) | **+302** (14 sooner, 4 later; p 0.031) | **+0** (3 sooner, 6 later; p 0.51) | **+0** (0 sooner, 0 later; p 1) |
+| P4-pylonbracket | **+40** (15 sooner, 9 later; p 0.31) | **+60** (16 sooner, 7 later; p 0.093) | **+48** (15 sooner, 9 later; p 0.31) | **+19** (14 sooner, 10 later; p 0.54) | **+455** (19 sooner, 3 later; p 0.00086) |
+| P5-kickbracket | **-6** (10 sooner, 14 later; p 0.54) | **+0** (12 sooner, 12 later; p 1) | **+0** (11 sooner, 11 later; p 1) | **-3** (10 sooner, 13 later; p 0.68) | **+102** (19 sooner, 5 later; p 0.0066) |
+| P6-horn | **+755** (21 sooner, 3 later; p 0.00028) | **+736** (20 sooner, 4 later; p 0.0015) | **+735** (22 sooner, 2 later; p 3.6e-05) | **-32** (8 sooner, 13 later; p 0.38) | **+0** (6 sooner, 2 later; p 0.29) |
+| parts where the arm was sooner or later than random search (p < 0.05) | sooner on 2, later on 0, no clear difference on 4 | sooner on 2, later on 0, no clear difference on 4 | sooner on 2, later on 0, no clear difference on 4 | sooner on 0, later on 0, no clear difference on 6 | sooner on 4, later on 0, no clear difference on 2 |
+
+#### Days to G5 (approved for flight or service) against random search
+
+| Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | Sobol (vertical lab) | conventional lab |
+|---|---|---|---|---|---|
+| P1-injector | **+103** (13 sooner, 11 later; p 0.84) | **+14** (13 sooner, 11 later; p 0.84) | **+74** (13 sooner, 11 later; p 0.84) | **+64** (15 sooner, 9 later; p 0.31) | **+63** (12 sooner, 2 later; p 0.013) |
+| P2-tank | **-26** (11 sooner, 13 later; p 0.84) | **+66** (17 sooner, 7 later; p 0.064) | **+16** (13 sooner, 11 later; p 0.84) | **+17** (14 sooner, 10 later; p 0.54) | **+476** (19 sooner, 4 later; p 0.0026) |
+| P3-fuelnozzle | **+392** (16 sooner, 4 later; p 0.012) | **+306** (15 sooner, 4 later; p 0.019) | **+261** (14 sooner, 4 later; p 0.031) | **+0** (2 sooner, 6 later; p 0.29) | **+0** (0 sooner, 0 later; p 1) |
+| P4-pylonbracket | **+40** (15 sooner, 9 later; p 0.31) | **+59** (16 sooner, 7 later; p 0.093) | **+48** (15 sooner, 9 later; p 0.31) | **+19** (14 sooner, 10 later; p 0.54) | **+455** (19 sooner, 3 later; p 0.00086) |
+| P5-kickbracket | **+0** (8 sooner, 11 later; p 0.65) | **+0** (10 sooner, 10 later; p 1) | **+0** (8 sooner, 10 later; p 0.81) | **+0** (9 sooner, 11 later; p 0.82) | **+34** (15 sooner, 3 later; p 0.0075) |
+| P6-horn | **+755** (21 sooner, 3 later; p 0.00028) | **+736** (20 sooner, 4 later; p 0.0015) | **+735** (22 sooner, 2 later; p 3.6e-05) | **-26** (8 sooner, 13 later; p 0.38) | **+0** (6 sooner, 2 later; p 0.29) |
+| parts where the arm was sooner or later than random search (p < 0.05) | sooner on 2, later on 0, no clear difference on 4 | sooner on 2, later on 0, no clear difference on 4 | sooner on 2, later on 0, no clear difference on 4 | sooner on 0, later on 0, no clear difference on 6 | sooner on 4, later on 0, no clear difference on 2 |
 
 ### What the speed is worth
 
@@ -152,7 +193,10 @@ Speed-up: the conventional lab's median days over the arm's, geometric mean over
 | pKGFN (vertical lab) | 139/144 | 134/144 | 1.33x (n=4) | 1.29x (n=4) | >= $28.8M | >= $28.2M | $1,046k | $542k |
 | BOFN (vertical lab) | 133/144 | 129/144 | 1.37x (n=4) | 1.34x (n=4) | >= $28.2M | >= $27.7M | $843k | $465k |
 | standard GP (vertical lab) | 134/144 | 130/144 | 1.27x (n=4) | 1.25x (n=4) | >= $26.5M | >= $26.3M | $1,008k | $483k |
+| random search (vertical lab) | 118/144 | 113/144 | 1.28x (n=4) | 1.23x (n=4) | >= $15.7M | >= $17.3M | $967k | $493k |
+| Sobol (vertical lab) | 114/144 | 108/144 | 1.27x (n=4) | 1.22x (n=4) | >= $16.9M | >= $17.7M | $1,155k | $306k |
 | conventional lab | 86/144 | 81/144 | - | - | - | - | $366k | $257k |
+| random search (conventional lab) | 58/144 | 51/144 | 0.56x (n=3) | 0.62x (n=3) | $-7.7M | $-6.6M | $459k | $90k |
 
 ![Calendar days to each gate](fig/gates.png)
 
