@@ -1355,6 +1355,13 @@ def report6f(tw) -> dict:
                               rows_all={str(nd.bound.get("node")): int(getattr(nd, "rows", nd.n) or 0)
                                         for nd in bnd if nd.ready()},
                               switched=[dict(nd.bounded) for nd in bnd if getattr(nd, "bounded", None) is not None])
+        # issue 557 (2026-12-25): every factorization of a numpy posterior (TinySAAS, TinyGP) that np.linalg.cholesky
+        # refused, and what it took: the day, the matrix's rows and the GP's own, the draw, and the jitter (0 when the
+        # kernel from direct differences factored at once). A run that never needed a retry has no such key, so its
+        # row is as it was
+        rt = [dict(x) for nd in nds for x in (getattr(nd, "chol_retries", None) or [])]
+        if rt:
+            r["chol_retries"] = rt
         out["campaigns"][k] = r
     return out
 
