@@ -169,6 +169,32 @@ def test_bofn7_acquisition_is_botorchs_qlognei_and_deterministic():
     assert torch.isfinite(X.grad).all() and X.grad.abs().sum() > 0
 
 
+def test_bofn7_baseline_is_pruned_alone_when_designs_in_flight_beat_it(monkeypatch):
+    """Issue 605's crash: when the designs in flight beat every tested design in every sample, the joint pruning kept
+    no tested design and the fallback kept them all (129, out of memory). The baseline is now pruned alone, as BoTorch's
+    ``prune_baseline`` does for gpbo7, so it keeps the baseline's own best designs whatever the designs in flight do."""
+    import botorch.acquisition.utils as BU
+    pol, U = _net("flaime_al")
+    net = pol.network()
+    obj, cons = pol.objective(9.0)
+    cost = AO.CostModel(1000.0, np.full(pol.dom.E, 10.0))
+    real, calls = BU.prune_inferior_points, []
+    Xb, Xp = U[:20], U[20:26]
+    Tp = torch.as_tensor(Xp, dtype=torch.double)
+
+    def prune(model, X, **kw):              # a joint call (one with designs in flight) keeps only designs in flight
+        calls.append(len(X))
+        n_p = int((X.unsqueeze(1) == Tp.unsqueeze(0)).all(-1).any(-1).sum())
+        return X[-n_p:] if n_p else real(model, X, **kw)
+    monkeypatch.setattr(BU, "prune_inferior_points", prune)
+    acq = BF.NetAcq(net, Xb, Xp, pol.made_m, cost, pol.dom, obj, cons, seed=1, mc=64)
+    alone = real(net, torch.as_tensor(Xb, dtype=torch.double), objective=obj, constraints=cons, num_samples=64,
+                 sampler=acq._sampler(len(Xb), 2))
+    assert calls[0] == len(Xb) and acq.n_base_kept == len(alone) < len(Xb)
+    assert torch.equal(acq.Xb_kept, alone) and acq.n_pend == len(Xp)
+    assert np.all(np.isfinite(acq(pol.dom.from_unit(U[30:34]))))
+
+
 def test_bofn7_models_keep_every_row_and_condition_between_refits():
     """No row cap: a node conditions on new rows between refits and refits at 10 % growth (bo7.Fit's rule)."""
     pol, U = _net("flaime_al", nrow=40)

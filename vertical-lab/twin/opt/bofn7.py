@@ -37,7 +37,8 @@ objective and constraints (taken from a ``bo7.Acq``, so the two can't drift apar
 ``GenericMCObjective``, the density bar and the crack-free rule as ``constraints=``). The designs tested are the noisy
 baseline, designs in flight are ``X_pending`` (``incremental=True``), with 128 fixed Sobol base samples, ``gpbo7``'s
 "made" classifier (``bo7.MadeModel``) and its cost line (``acqopt.CostModel``): log qLogNEI + log P(made) - log cost.
-The baseline and the designs in flight are pruned together with BoTorch's ``prune_inferior_points``, once a decision.
+Once a decision the baseline is pruned alone with BoTorch's ``prune_inferior_points`` (as BoTorch's
+``prune_baseline`` does for gpbo7) and the designs in flight jointly with the kept baseline.
 
 **Powder reuse.** Each pick compares the best new design (``acqopt.optimize``: ``gpbo7``'s GA and polish over the whole
 space, every limit exact) with new print settings on an aluminum lot already in stock (at least 30 g left and its
@@ -1036,9 +1037,9 @@ class NetAcq:
     """The acquisition ``acqopt.optimize`` maximizes for a new design: log qLogNEI(x | baseline, pending) through the
     network + log P(made | x) - log cost(x). ``reuse_values`` is a reprint's: log qLogNEI(x) - log ``REUSE_USD``.
     BoTorch's ``qLogNoisyExpectedImprovement`` with ``gpbo7``'s objective and constraints and 128 Sobol base samples;
-    ``cache_root=False`` because the network caches the baseline itself. The baseline and the designs in flight are
-    pruned together by BoTorch's ``prune_inferior_points``, with the same 128 samples (its default 2,048 would sample
-    the network at every baseline point 2,048 times)."""
+    ``cache_root=False`` because the network caches the baseline itself. BoTorch's ``prune_inferior_points`` prunes
+    the baseline alone (as ``prune_baseline`` does for gpbo7), then the designs in flight jointly with the kept
+    baseline, with the same 128 samples (its default 2,048 would sample the network at every point 2,048 times)."""
 
     kind = "net_qlognei_made_per_usd"
 
@@ -1051,15 +1052,23 @@ class NetAcq:
         self.n_base, self.n_pend0 = int(len(Xb)), int(len(Xp))
         torch.manual_seed(self.seed % (1 << 31))
         if prune and len(Xb) + len(Xp) > 1:
-            both = torch.cat([Xb, Xp])
             with warnings.catch_warnings(), torch.no_grad():
                 warnings.simplefilter("ignore")
-                kept = prune_inferior_points(model=net, X=both, objective=obj, constraints=cons, num_samples=self.mc,
-                                             sampler=self._sampler(len(both), self.seed + 1))
-            kb = (kept.unsqueeze(1) == Xb.unsqueeze(0)).all(-1).any(0)
-            kp = (kept.unsqueeze(1) == Xp.unsqueeze(0)).all(-1).any(0) if len(Xp) else torch.zeros(0, dtype=torch.bool)
-            Xb = Xb[kb] if bool(kb.any()) else Xb
-            Xp = Xp[kp]
+                # The baseline alone, as BoTorch's own ``prune_baseline`` does for gpbo7: the incumbent is the
+                # baseline's best in each sample, so a tested design that is the baseline's best in some sample stays
+                # even when a design in flight beats it there. (Pruning it jointly with the designs in flight kept no
+                # tested design whenever those beat them all, and the fallback then kept every tested design: 129 of
+                # them, and the run out of memory, in the automated lab's seed 0 at day 278; issue 605.)
+                if len(Xb) > 1:
+                    Xb = prune_inferior_points(model=net, X=Xb, objective=obj, constraints=cons, num_samples=self.mc,
+                                               sampler=self._sampler(len(Xb), self.seed + 1))
+                # Designs in flight jointly with the kept baseline: one never the best of the two in any sample adds
+                # nothing to the q-batch's improvement (BoTorch keeps them all; each costs the network a sample).
+                if len(Xp):
+                    both = torch.cat([Xb, Xp])
+                    kept = prune_inferior_points(model=net, X=both, objective=obj, constraints=cons,
+                                                 num_samples=self.mc, sampler=self._sampler(len(both), self.seed + 2))
+                    Xp = Xp[(kept.unsqueeze(1) == Xp.unsqueeze(0)).all(-1).any(0)]
         self.Xb_kept, self.Xp_kept = Xb, Xp.numpy()
         self._make()
 
