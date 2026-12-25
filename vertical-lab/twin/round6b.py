@@ -292,25 +292,31 @@ class Campaign6b(R6.Campaign6):
         return t, usd
 
     # ---------------------------------------------------------------------------------------- the queue (switch 5)
+    def _queue_key(self, a, now_h):
+        """What the queue rule files the roles of an action's routes under (``_kind_st``): its kind. Round 8's
+        ``a7.routes`` (``Campaign6c._queue_key``) adds the action's gating role."""
+        return a.get("kind")
+
     def gate_ok(self, a, now_h) -> bool:
         """Round 5's admission rule, and (``queue``) no action while a role its kind's routes used has no station
         that, with its helpers, is booked less than ``QUEUE['max_d']`` days ahead (other bookings only: a partner's
         own lead time doesn't count)."""
         kind = a.get("kind")
-        self._gate_kind = kind
+        qk = self._queue_key(a, now_h)
+        self._gate_kind = qk
         ok = super().gate_ok(a, now_h)
         if ok and self.d4.get("queue"):
-            if self._qcache[0] == now_h and self._qcache[1] == kind:
+            if self._qcache[0] == now_h and self._qcache[1] == qk:
                 ok = self._qcache[2]
             else:
                 lim, F = QUEUE["max_d"] * H, self.fac
                 ok = True
-                for role, (sts, h) in sorted(self._kind_st.get(kind, {}).items()):
+                for role, (sts, h) in sorted(self._kind_st.get(qk, {}).items()):
                     ks = [k for k in F.cands(role, now_h) if k in F.res] or sorted(k for k in sts if k in F.res)
                     if ks and not any(_joint_wait(F, k, now_h, _probe_h(F.res[k], h), self.key) <= lim for k in ks):
                         ok = False
                         break
-                self._qcache = (now_h, kind, ok)
+                self._qcache = (now_h, qk, ok)
             if not ok:
                 self.queue_refused[kind] = self.queue_refused.get(kind, 0) + 1
         if ok and getattr(self, "supply_opt", None) and kind in SUPPLY["kinds"] and not self._supply_ok(a, now_h):

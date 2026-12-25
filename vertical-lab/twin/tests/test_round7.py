@@ -42,7 +42,7 @@ def test_a7_off_by_default_and_named_in_run_ids():
     c0 = B6._cfg("vertical", "parallel", "gpbo7", "generous", 0, r6c=True)
     c1 = B6._cfg("vertical", "parallel", "gpbo7", "generous", 0, r6c=True, a7="edge,lots")
     assert R6C.a7_of(c0["opts"]) == {} and "a7" not in B6.run_id(c0)
-    assert R6C.a7_of(c1["opts"]) == {"edge": True, "lots": True, "targets": False, "ids": False, "keyed": False} and "a7" in B6.run_id(c1)
+    assert R6C.a7_of(c1["opts"]) == {"edge": True, "lots": True, "targets": False, "ids": False, "keyed": False, "routes": False} and "a7" in B6.run_id(c1)
     with pytest.raises(ValueError):
         R6C.a7_of({"a7": "edges"})
 
@@ -375,7 +375,7 @@ def test_a7_targets_are_each_seeds_own(tmp_path, monkeypatch):
     off, round 6's (seed 0's) targets."""
     import json
     from twin import bench2 as B2, round6c as R6C, targets7
-    assert R6C.a7_of({"a7": "targets"}) == {"edge": False, "lots": False, "targets": True, "ids": False, "keyed": False}
+    assert R6C.a7_of({"a7": "targets"}) == {"edge": False, "lots": False, "targets": True, "ids": False, "keyed": False, "routes": False}
     monkeypatch.setattr(targets7, "CACHE", tmp_path)
     o = dict(campaigns={k: dict(T1=0.5 + i, T2=0.6 + i, oracle=0.7 + i) for i, k in enumerate(("flaime_al", "onr_cu"))})
     (tmp_path / "seed3.json").write_text(json.dumps(o))

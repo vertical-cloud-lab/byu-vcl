@@ -536,8 +536,9 @@ HETERO = {
 # registered settings) and ``lots`` (designs keyed by composition and settings: a repeat lot at new settings keeps them).
 # Round 8 (issue 591, from issue 592): ``ids`` (the HPC stream numbers its designs on a counter of its own) and
 # ``keyed`` (every random draw keyed to the object it is about, so two planners at the same seed face the same luck),
-# both in twin/keyed7.py
-A7_KEYS = ("edge", "lots", "targets", "ids", "keyed")
+# both in twin/keyed7.py; ``routes`` (round 6b's queue rule probes the route an action takes now, by its gating role,
+# not every route its kind has taken: ``Campaign6c._queue_key``)
+A7_KEYS = ("edge", "lots", "targets", "ids", "keyed", "routes")
 
 
 def a7_of(opts) -> dict:
@@ -924,8 +925,22 @@ class Campaign6c(R6B.Campaign6b):
                                   else a) for d, k, q, u, w, a in self.stock_orders]
         # round 8 (``a7.ids``, ``a7.keyed``; twin/keyed7.py)
         self._sids = itertools.count(K7.STREAM_ID0) if a7_on(self, "ids") else None
+        self._sindex, self._in_stream = {}, False
         if a7_on(self, "keyed"):
             K7.install(self)
+
+    # ---------------------------------------------------------------------------------------- round 8: queue routes
+    def _queue_key(self, a, now_h):
+        """With ``a7.routes``: round 6b's queue rule files the roles a route used under the action's kind and its
+        gating role (``gate``), so it probes only the route the action takes now. Without it every route the kind has
+        taken counts: copper's large deposits went to Mines' X2 (one session in 52 days) until the lab's own MX-Lab
+        came online, and from then on a Mines session booked weeks ahead turned away every large deposit the idle
+        in-house MX-Lab could have made (gpbo7, automated lab, seed 0: none in the 52 days it was online; issue 591)."""
+        if a.get("kind") == "stop" or not a7_on(self, "routes"):
+            return super()._queue_key(a, now_h)
+        self.now_h = now_h                         # round 4's gate reads the hour (the in-house MX-Lab's online date)
+        g = self.gate(a)
+        return a.get("kind") if g is None else (a.get("kind"), g[1])
 
     # ---------------------------------------------------------------------------------------- round 8: keyed draws
     def _keyed(self):
@@ -1184,22 +1199,84 @@ class Campaign6c(R6B.Campaign6b):
     def design_id(self, design: dict) -> int:
         """Round 5's design id (keyed by the composition to 0.001 wt%), or with round 7's ``a7.lots`` keyed by the
         composition and the process settings (each to six significant figures), so a repeat of a composition at new
-        settings is its own design and is printed at its own settings, not at the first ones registered."""
-        if not a7_on(self, "lots"):
-            return super().design_id(design)
+        settings is its own design and is printed at its own settings, not at the first ones registered.
+
+        Round 8's ``a7.ids``: the stream's designs and the lab's are indexed apart. The stream (``_in_stream``) numbers
+        its own from ``keyed7.STREAM_ID0`` and treats a composition the lab already has as a repeat, as before; the
+        lab looks only at its own designs, so a design the lab makes always takes the lab's next id, whether or not
+        the stream had drawn the same composition (copper's sparse compositions often had: at 64x the lab's first
+        copper design was a stream design, and every later id moved by one)."""
+        lots = a7_on(self, "lots")
+        if getattr(self, "_sids", None) is None:
+            if not lots:
+                return super().design_id(design)
         comp = {e: round(design.get(e, 0.0), 3) for e in self.space.elements}
-        proc = tuple((v.name, float(f"{float(design[v.name]):.6g}")) for v in self.space.process if v.name in design)
-        key = (tuple(sorted(comp.items())), proc)
+        ck = tuple(sorted(comp.items()))
+        if lots:
+            proc = tuple((v.name, float(f"{float(design[v.name]):.6g}")) for v in self.space.process if v.name in design)
+            key = (ck, proc)
+        else:
+            key = ck
+        stream = getattr(self, "_sids", None) is not None and getattr(self, "_in_stream", False)
         i = self._dindex.get(key)
+        if i is None and stream:
+            i = self._sindex.get(key)
         if i is not None:
             return i
-        i = next(self.ids)
+        i = next(self._sids if stream else self.ids)
         c = self.space.composition(comp)
         self.designs[i] = dict(key=key, composition=c, design=dict(design))
-        self._dindex[key] = i
+        (self._sindex if stream else self._dindex)[key] = i
         self._vd[i] = c
         self._vi[i] = self.designs[i]["design"]
         return i
+
+    def _forget(self, did):
+        if getattr(self, "_sids", None) is None or did < K7.STREAM_ID0:
+            return super()._forget(did)
+        d = self.designs.pop(did, None)               # a stream design: out of the stream's own index
+        if d is None:
+            return
+        if self._sindex.get(d["key"]) == did:
+            self._sindex.pop(d["key"], None)
+        dict.pop(self._vd, did, None)
+        dict.pop(self._vi, did, None)
+        self._gone += 1
+
+    def _restore(self, did):
+        """Round 6's rebuild of a dropped stream design; with ``a7.ids`` into the stream's own index (never over a lab
+        design's entry), keyed as ``design_id`` keys it."""
+        if getattr(self, "_sids", None) is None or did < K7.STREAM_ID0:
+            return super()._restore(did)
+        starts, metas = self._batches
+        j = bisect.bisect_right(starts, did) - 1
+        if j < 0:
+            return None
+        seed, n, ids = metas[j]
+        if ids is None:
+            if not (starts[j] <= did < starts[j] + n):
+                return None
+            pos = did - starts[j]
+        else:
+            if did not in ids:
+                return None
+            pos = ids.index(did)
+        ds = self.space.sample(n, seed=seed)
+        if pos >= len(ds):
+            return None
+        design = ds[pos]
+        comp = {e: round(design.get(e, 0.0), 3) for e in self.space.elements}
+        key = tuple(sorted(comp.items()))
+        if a7_on(self, "lots"):
+            key = (key, tuple((v.name, float(f"{float(design[v.name]):.6g}")) for v in self.space.process
+                              if v.name in design))
+        rec = dict(key=key, composition=self.space.composition(comp), design=dict(design))
+        self.designs[did] = rec
+        self._sindex[key] = did
+        dict.__setitem__(self._vd, did, rec["composition"])
+        dict.__setitem__(self._vi, did, rec["design"])
+        self._gone -= 1
+        return rec
 
     def _part_noise(self, part) -> dict:
         if not self._hetero() or part.get("_n6b") is not None:
@@ -1340,14 +1417,14 @@ class Twin6c(R6B.Twin6b):
     def _stream_tick(self, g):
         """With ``a7.ids`` the stream numbers its designs on each campaign's own stream counter (``Campaign6c._sids``),
         so the lab's ids are the same whatever the stream's size."""
-        sw = [(c, c.ids) for c in self.campaigns.values() if getattr(c, "_sids", None) is not None]
-        for c, _ in sw:
-            c.ids = c._sids
+        sw = [c for c in self.campaigns.values() if getattr(c, "_sids", None) is not None]
+        for c in sw:
+            c._in_stream = True
         try:
             return super()._stream_tick(g)
         finally:
-            for c, ids in sw:
-                c.ids = ids
+            for c in sw:
+                c._in_stream = False
 
     def _stage_tick(self, g):
         """With ``a7.keyed`` each campaign's stage work of the day draws in its own context (``keyed7.stage``)."""
