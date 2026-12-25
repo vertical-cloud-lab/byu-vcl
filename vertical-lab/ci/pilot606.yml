@@ -4,16 +4,16 @@
 #
 # To install: copy this file to .github/workflows/pilot606.yml (the Claude app can't write there).
 #
-# Jobs (vertical-lab/out/twin6/checks/pilot606/jobs606.py): in both labs gpbo7, gpbo7_score, gpbo7_ei, bofn7,
-# random_filtered and random_uniform, and saasbo7 in the conventional lab only, seeds 0-7: 104 runs, one run a job.
-# `arms` replaces the list (to add gpbo7_cal, step 3's fix, name all eight; saasbo7 always runs in the conventional lab
-# only); `only` names single jobs.
+# Jobs (vertical-lab/out/twin6/checks/pilot606/jobs606.py): in both labs gpbo7, gpbo7_score, gpbo7_ei, gpbo7_cal,
+# bofn7, random_filtered and random_uniform, and saasbo7 in the conventional lab only, seeds 0-7: 120 runs, one run a
+# job. `arms` replaces the list (saasbo7 always runs in the conventional lab only); `only` names single jobs.
 #
 # Each job:
 #   1. checks out the branch, restores its own run directory from a previous dispatch (`resume_run_id`) if given,
 #   2. installs the pinned environment (Python 3.14.4, torch 2.15.0 CPU, out/twin6/requirements.txt, which now pins pymoo 0.6.2),
 #   3. skips itself if that directory already holds the run's row,
-#   4. runs `pilot606.py LAB POLICY SEED 365 DIR hours=5.0` under a 3.5 GB address-space cap, one thread, with its
+#   4. runs `pilot606.py LAB POLICY SEED 365 DIR hours=5.0` under an address-space cap (3.5 GB; 8 GB for saasbo7,
+#      gpbo7_cal and bofn7: jobs606.MEM_KB), one thread, with its
 #      console log saved in DIR: a run still going at 5 hours stops at its next simulated day and is saved to
 #      DIR/NAME.ckpt.xz, to be carried on by the next dispatch (the 35 minutes to the step's limit cover the last
 #      simulated day, which can take several minutes late in an automated-lab year, and the save),
@@ -33,7 +33,7 @@ on:
         required: true
         default: claude/issue-605-20261225-1556
       arms:
-        description: "Planners, comma-separated (empty: the pilot's six in both labs and saasbo7; saasbo7 runs in the conventional lab only)"
+        description: "Planners, comma-separated (empty: the pilot's seven in both labs and saasbo7; saasbo7 runs in the conventional lab only)"
         required: false
         default: ""
       seeds:
@@ -153,10 +153,10 @@ jobs:
           if [ -f "$DIR/$JOB.row.pkl.xz" ]; then
             echo "already done"; echo "exit=0" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          read LAB POLICY SEED DAYS < <(python out/twin6/checks/pilot606/jobs606.py spec "$JOB")
+          read LAB POLICY SEED DAYS MEMKB < <(python out/twin6/checks/pilot606/jobs606.py spec "$JOB")
           log="$DIR/console_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.log"
           set +e
-          bash -c "ulimit -v 3500000; exec python out/twin6/checks/pilot606/pilot606.py $LAB $POLICY $SEED $DAYS $DIR hours=5.0" \
+          bash -c "ulimit -v $MEMKB; exec python out/twin6/checks/pilot606/pilot606.py $LAB $POLICY $SEED $DAYS $DIR hours=5.0" \
             > "$log" 2>&1
           rc=$?
           tail -n 20 "$log"

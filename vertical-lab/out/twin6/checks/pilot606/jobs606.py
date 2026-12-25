@@ -22,10 +22,17 @@ from pathlib import Path
 sys.path.insert(0, ".")                  # rows unpickle against twin/ (run from vertical-lab)
 
 LABS = ("vertical", "conventional")
-ARMS = ("gpbo7", "gpbo7_score", "gpbo7_ei", "bofn7", "random_filtered", "random_uniform")
+# gpbo7_cal earned its place by section 7's rule 6: step 3's fully Bayesian porosity model improved the next 30 days'
+# log predictive density and coverage over the default fit (calib/calib606.md)
+ARMS = ("gpbo7", "gpbo7_score", "gpbo7_ei", "gpbo7_cal", "bofn7", "random_filtered", "random_uniform")
 CONV_ONLY = ("saasbo7",)
 SEEDS = tuple(range(8))
 DAYS = 365
+# the address-space cap a job runs under (ulimit -v, kB). A hosted runner has 16 GB and runs one job. The MAP arms
+# peaked at 1.4 GB here; the fully Bayesian ones (saasbo7, gpbo7_cal: NUTS fits, an acquisition over 16 draws) were
+# past 3.1 GB by day 140-170, and bofn7's automated-lab run died at 3.5 GB after day 329 (step 1), so they get 8 GB
+MEM_KB = {"saasbo7": 8000000, "gpbo7_cal": 8000000, "bofn7": 8000000}
+MEM_KB_DEFAULT = 3500000
 # CPU-hours for one simulated year of one run (engine, HPC stream, planner, hooks), measured on GitHub-hosted-class
 # 4-vCPU runners, one thread a run; filled from the README's cost table (measured where a run exists, else projected
 # and marked so there)
@@ -130,11 +137,11 @@ def main(argv):
     elif cmd == "collect":
         Path(argv[2]).write_text(json.dumps(collect(Path(argv[1])), indent=1, default=str))
         print("collected", argv[2])
-    elif cmd == "spec":                                    # one job's arguments: LAB POLICY SEED DAYS
+    elif cmd == "spec":                                    # one job's arguments: LAB POLICY SEED DAYS MEM_KB
         name = argv[1]
         lab, rest = name.split("_", 1)
         pol, s = rest.rsplit("_s", 1)
-        print(lab, pol, int(s), DAYS)
+        print(lab, pol, int(s), DAYS, MEM_KB.get(pol, MEM_KB_DEFAULT))
     else:
         raise SystemExit(__doc__)
 
