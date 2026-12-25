@@ -1,12 +1,13 @@
 {
  "vertical_bofn7_s0": {
-  "day": 316.0,
+  "day": 329.0,
   "finished": false,
   "stopped": null,
-  "vm_hwm_mb": 1652.5,
-  "vm_peak_mb": 2165.4,
-  "cpu_h": 0.83,
-  "wall_h": 0.84,
+  "oom": true,
+  "vm_hwm_mb": 2663.6,
+  "vm_peak_mb": 3176.3,
+  "cpu_h": 1.12,
+  "wall_h": 1.14,
   "hwm_at": {
    "100": 702,
    "200": 775,
@@ -16,43 +17,43 @@
   },
   "counts": {
    "flaime_al": {
-    "decisions": 101,
-    "picks": 303,
-    "reuse": 20,
+    "decisions": 116,
+    "picks": 348,
+    "reuse": 21,
     "reuse_retry": 98,
-    "reuse_cands": 131796,
-    "warm": 202,
-    "fit": 256
+    "reuse_cands": 177480,
+    "warm": 232,
+    "fit": 290
    },
    "onr_cu": {
-    "decisions": 11,
-    "picks": 33,
+    "decisions": 23,
+    "picks": 69,
     "reuse": 0,
     "reuse_cands": 0,
-    "warm": 22,
-    "fit": 41
+    "warm": 46,
+    "fit": 93
    }
   },
   "pruning": {
    "flaime_al": {
-    "decisions": 101,
-    "tested_max": 149,
-    "kept_max": 36,
-    "kept_mean": 11.9,
+    "decisions": 117,
+    "tested_max": 179,
+    "kept_max": 44,
+    "kept_mean": 15.4,
     "kept_all": 0,
-    "kept_max_after_day_260": 36,
+    "kept_max_after_day_260": 44,
     "pend_kept_max": 53,
-    "search_wall_s_max": 62.1
+    "search_wall_s_max": 82.9
    },
    "onr_cu": {
-    "decisions": 11,
+    "decisions": 23,
     "tested_max": 3,
     "kept_max": 3,
-    "kept_mean": 3.0,
+    "kept_mean": 2.9,
     "kept_all": 0,
     "kept_max_after_day_260": 3,
-    "pend_kept_max": 26,
-    "search_wall_s_max": 12.7
+    "pend_kept_max": 32,
+    "search_wall_s_max": 14.5
    }
   },
   "issue605": "out of memory at day 278 (the pruning fallback kept 129 tested designs; it fired in 52 of 170 searches)"
@@ -61,6 +62,7 @@
   "day": 365.0,
   "finished": true,
   "stopped": null,
+  "oom": false,
   "vm_hwm_mb": 1049.4,
   "vm_peak_mb": 1570.4,
   "cpu_h": 0.52,
