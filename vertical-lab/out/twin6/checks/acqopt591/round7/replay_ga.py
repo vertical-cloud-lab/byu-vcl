@@ -15,7 +15,8 @@ charge (``opt_acq_s``) needs the split of each pick's evaluations between the GA
 keep: the GA's share is taken as its feasible share of 61 generations of 96, from the nearest decision whose GA
 populations were saved. That changes each decision's charge by well under a second (a submit time by under 1e-3 h).
 
-Every replayed decision is checked against the log: the same campaign and decision index at the same day (to 1e-3),
+Past the log's last decision (the run stopped there) the planner starts no new designs, and every design already
+started carries on to the year's end. Every replayed decision is checked against the log: the same campaign and decision index at the same day (to 1e-3),
 the same rows, results, failed designs and designs pending. ``OUT_PREFIX.replay.json`` lists the checks and the
 first mismatch, after which the trace is no longer the original run. The generator seeds are compared too, but only
 as a note: they seed the search alone, which is replayed. Hand-written because nothing built in replays a
@@ -68,8 +69,11 @@ def _batch(self, post, best, cost, seedZ, U_made):
     recs = LOG[camp]
     st = CHECK["by_campaign"].setdefault(camp, dict(n=0))
     if i >= len(recs):
-        CHECK["mismatch"] = CHECK["mismatch"] or dict(campaign=camp, idx=i, why="more decisions than logged")
-        raise RuntimeError(f"{camp}: decision {i} not in the log")
+        # past the log's end (the run stopped there): no new designs from here, every started one carries on
+        st["beyond_log"] = st.get("beyond_log", 0) + 1
+        st.setdefault("beyond_day", round(self._now_h / 24.0, 4))
+        self._replay_rec = None
+        return [], post, 0, 0, 0, 0
     rec = recs[i]
     out, n_eval, n_ga, n_pol = [], 0, 0, 0
     f = _feas(camp, i)
@@ -91,12 +95,16 @@ def _batch(self, post, best, cost, seedZ, U_made):
         out.append(dict(z=z, res=res, parts=parts, gseed=gseed, n_eval=ne, best=p["best"]))
     st["n"] += 1
     CHECK["n"] += 1
+    if CHECK["n"] % 50 == 0:
+        print("replayed", CHECK["n"], camp, i, rec["day"], "mismatch" if CHECK["mismatch"] else "ok", flush=True)
     self._replay_rec = rec
     return out, post, n_eval, n_ga, n_pol, len(out)
 
 
 def _log_decision(self, v, X, y, Xp, post0, cost, seedZ, picks, logs, t_fit, wall, n_eval):
     rec = self._replay_rec
+    if rec is None:
+        return
     day = round(v["now_h"] / 24.0, 4)
     got = dict(day=day, n=int(len(y)), pending=int(len(Xp)), n_failed=self._work_rec.get("n_failed"),
                n_obs=self._work_rec.get("n_obs"))
@@ -108,8 +116,17 @@ def _log_decision(self, v, X, y, Xp, post0, cost, seedZ, picks, logs, t_fit, wal
     CHECK["by_campaign"][self.key]["last"] = dict(idx=rec["idx"], **got)
 
 
+_propose = GG._Opt.propose
+
+
+def propose(self, v, n):
+    self._now_h = v["now_h"]
+    return _propose(self, v, n)
+
+
 GG._Opt._batch = _batch
 GG._Opt._log_decision = _log_decision
+GG._Opt.propose = propose
 
 sys.argv = [str(HERE / "trace_row.py"), lab, "gpbo_ga", str(seed), str(days), prefix]
 try:
