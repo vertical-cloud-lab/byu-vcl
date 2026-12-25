@@ -38,10 +38,13 @@ def _uniform_given_k(sp, n, seed=0):
 
 
 # ---------------------------------------------------------------------------------------------- the funnel's proxy
-@pytest.mark.xfail(strict=True, reason="issue 593 BASE-2: the funnel's aluminum proxy is the hidden truth's own solid-solution model (truth_al.H_SS)")
+@pytest.mark.xfail(strict=True, reason="issue 593 BASE-2 (low after review): the funnel's aluminum proxy shares the truth's assumed solid-solution coefficients (truth_al.H_SS)")
 def test_funnel_al_proxy_is_not_the_truths_strength_model(monkeypatch):
     """BASE-2: the funnel ranks screened designs by a strength proxy. For aluminum its solid-solution coefficients
-    (MPa per wt%^0.75) are the hidden truth's own ``truth_al.H_SS``, element for element; no real screen knows them."""
+    (MPa per wt%^0.75) are the truth's ``truth_al.H_SS``, element for element. A second reader found this a shared
+    assumption (the truth labels them 'assumed', from the literature), disclosed in TieredMis's docstring, and worth no
+    measurable ranking advantage: round 2's mis-specified proxy did as well, and at round 6's pool size the top 24 by
+    the exact and a mis-specified proxy score the same true utility (0.469). Kept as a pin, low severity."""
     from twin import truth_al
     monkeypatch.setattr(P1.usgs, "mineral_burden", lambda comp: {"cmdri_log": 0.0, "mbs_lin": 0.0})
     pol = P1.Tiered("flaime_al", 0)
@@ -52,7 +55,7 @@ def test_funnel_al_proxy_is_not_the_truths_strength_model(monkeypatch):
     assert len(same) < len(S.AL.elements), f"proxy coefficients equal the truth's for {same}"
 
 
-@pytest.mark.xfail(strict=True, reason="issue 593 BASE-2: the funnel's copper proxy uses the truth's own MPa per wt% of Al and Mn")
+@pytest.mark.xfail(strict=True, reason="issue 593 BASE-2 (low after review): the funnel's copper proxy shares the truth's MPa per wt% of Al, Ni and Mn")
 def test_funnel_cu_proxy_is_not_the_truths_strength_model():
     """BASE-2: for copper the proxy's MPa per wt% of Al (14) and Mn (6) are the truth's own (truth_cu.CuTruth.strength;
     the code says so itself in TieredMis's docstring). Round 6's 'fast' arm runs this funnel for copper."""
@@ -73,13 +76,14 @@ def test_funnel_cu_proxy_is_not_the_truths_strength_model():
     assert not all(abs(truth[e] - proxy[e]) < 1e-6 for e in truth), (truth, proxy)
 
 
-@pytest.mark.xfail(strict=True, reason="issue 593 BASE-3: the funnel's 'screen complete' test counts the HPC stream's sims, so in round 6 it ranks the stream")
+@pytest.mark.xfail(strict=True, reason="issue 593 BASE-3 (low after review): the funnel's 'screen complete' test counts the HPC stream's sims")
 def test_funnel_shortlists_only_after_its_own_screen():
     """BASE-3: the funnel screens its own 256 designs, then makes its shortlist ``when the screen is complete``
     (policies3._Tiered3). Its completeness test counts every visible open-CALPHAD result, the HPC stream's too, so
-    with the stream on it shortlists (and makes) stream candidates before its own screen is back. In round 6 (HPC
-    scale 64: about 4,000 stream candidates a day) 2-11 of each run's copper designs came from its own screen and the
-    rest (37 to 1,931) from the stream (count_funnel_stream.py)."""
+    with the stream on the gate does nothing. Ranking the stream is round 6's documented design (notes, round 6,
+    section 4), and in the seed-0 logs nothing was made before the funnel's own screen came back, so a fix changes at
+    most the first shortlist of 24 (second reader). In round 6, 2-11 of each run's copper designs came from its own
+    screen and 37 to 1,931 from the stream, about its 3 % share of the visible pool (base_count_funnel_stream.py)."""
     from twin.opt import policies3 as P3
     pol = P3.Tiered3("onr_cu", 0)
     first = pol.propose(dict(sims=[]), 4)

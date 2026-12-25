@@ -1,7 +1,12 @@
-"""Atomizer failure probability per run (twin/physics.py atomize p_fail) for the process settings each arm uses:
+"""NOTE (second reader): this uses the nominal superheat; the engine melts at the open-CALPHAD liquidus, through
+which aluminum fails 0.350 per run at random settings against 0.303 at the standard ones (1.16x), copper 0.233
+against 0.123 (1.9x).
+
+Atomizer failure probability per run (twin/physics.py atomize p_fail) for the process settings each arm uses:
 proc0 (heuristic, expert, every seed) vs Space.sample's random settings (random, Sobol, the funnel's and the stream's
 candidates). Copper also pays for a melt above 1300 C; liquidus from the open-CALPHAD node of each sampled design."""
 import sys, math, numpy as np
+from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from twin import spaces as S, policies as P1, truth_cu, truth_al
 def pf(sh, pour, T_melt=None, cu=False):
