@@ -1,0 +1,7 @@
+251 rows, d = 23, 16 draws; failing draw 8: output scale 1.170, noise 1.0e-04
+each draw's shortest lengthscale is on column [0] (1.0e-06 to 1.2e-05); next shortest at least 30
+column 0: 81 rows at 0, 6 at 1, 166 distinct values
+expanded (_k)                  smallest eigenvalue -4.99e-05; np.linalg.cholesky refuses it; max |difference from direct| 1.2e-04
+direct (fix)                   smallest eigenvalue +1.00e-04; factors; max |difference from direct| 0.0e+00
+BoTorch posterior (GPyTorch)   smallest eigenvalue -7.31e-05; np.linalg.cholesky refuses it; max |difference from direct| 6.1e-05
+linear_operator 0.6.1 (cholesky_max_tries 6): psd_safe_cholesky on BoTorch's matrix: A not p.d., added jitter of 1.0e-08 to the diagonal; A not p.d., added jitter of 1.0e-07 to the diagonal; A not p.d., added jitter of 1.0e-06 to the diagonal; A not p.d., added jitter of 1.0e-05 to the diagonal; A not p.d., added jitter of 1.0e-04 to the diagonal

@@ -3722,13 +3722,23 @@ switch thresholds, so that every seed of the SAASBO comparison can finish. Branc
 * **The cause.** `_k`'s squared distances, |a|² + |b|² − 2a·b on the inputs over the lengthscales. On a column many
   rows share, that is zero plus rounding of about 2.2e-16 · c²/ℓ², and a draw with ℓ ≲ 1e-5 there makes the matrix
   indefinite though the kernel isn't (smallest eigenvalue −7e-4 at 1e-5 and −68 at 1e-8 on the real designs; built
-  from direct differences, as BoTorch builds them, it factors). With the shared value in designs in flight, on a column
+  from direct differences, as BoTorch's SAAS likelihood builds them, it factors). With the shared value in designs in flight, on a column
   the observed rows leave at zero, only the believer copy fails, which is how seed 10 failed. Near-duplicate rows, a
   noise draw at its floor and an output scale of 1e8 don't fail on their own. SAAS leaves such a column's lengthscale
   at its prior, ℓ = 1/√(τ²λ). Two healthy chains on the bench data at 259 rows are far from it (shortest 0.044), so a
   crash takes an atypical posterior: a much larger τ², or a broken chain like seed 7's. Which hit seeds 7 and 10 isn't
   known: their own matrices weren't reached, because JAX's NUTS on this runner's Intel CPU parts from ORC's EPYC 7763
   at seed 10's 68th chain (day 270.8), even with `XLA_FLAGS=--xla_cpu_max_isa=AVX2`.
+* **A measured case** (README, sections 2 and 6). The conventional lab's seed 6, replayed on the fixed engine on this
+  runner (its own trajectory, not ORC's), reached the condition at day 1460.542 with 251 aluminum rows, in
+  `TinySAAS.__init__`. A converged chain (R-hat 1.014) had put a lengthscale of 1.0e-6 to 1.2e-5 on column 0 in all 16
+  draws, with the noise at its floor. That column varies (81 rows at 0, the rest mostly distinct), so it was the data
+  that drove the lengthscale down, not the prior or a broken chain: the posterior had collapsed onto one column. One
+  draw's expanded matrix had smallest eigenvalue −5.0e-5, where round 6g's engine raises; from direct differences it
+  factored with no jitter (`tries: 0`), and the run carried on. BoTorch's own posterior object (GPyTorch's
+  `MaternKernel`, centered expanded distances) is indefinite on that draw too (−7.3e-5) and factors only after
+  GPyTorch adds jitter up to 1e-4. Seed 4 had no retry up to day 1520. Across the two replays' 304 NUTS fits, 32 had
+  R-hat above 1.1 and none of them failed.
 * **The fix** (commit f0ecf9d, twin tree `bf8792c`). Only when `np.linalg.cholesky` refuses `_k`'s matrix is it built
   again from direct differences, as BoTorch's kernel builds it. Only if that fails too is jitter added: 1e-8, 1e-7
   and 1e-6 of the mean diagonal, as GPyTorch's `psd_safe_cholesky`. Past that, `NotPSD` names the GP, rows, day and

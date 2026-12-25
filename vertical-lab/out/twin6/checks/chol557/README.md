@@ -36,7 +36,12 @@ that column adds c²/ℓ² + c²/ℓ² − 2c²/ℓ² between them: zero in exac
 2.2e-16 · c²/ℓ². With ℓ = 1e-5 and c = 0.7 the error in r² is about 1e-6 per entry, and in the Matérn-5/2 kernel
 (k ≈ σ²(1 − 5r²/6) near r = 0) about σ² · 1e-6. With σ² = 10 that's 1e-5 per entry, spread over 259 rows, against
 a noise term of 1e-4, and the matrix goes indefinite. Direct differences have no such term: the column adds exactly
-0. BoTorch's own `compute_dists` builds distances that way, so BoTorch's posterior from the same draw is fine.
+0. BoTorch's SAAS likelihood builds its distances that way (`compute_dists` in `botorch/models/fully_bayesian.py`), so
+the draws come from a posterior defined with direct differences. BoTorch's posterior object doesn't: it goes through
+GPyTorch's `MaternKernel`, which centers the inputs and then uses the expanded form. Centering removes a column with
+one value in every row exactly, but not a value that a group of rows shares in a column that varies. On seed 6's
+draw in section 6, BoTorch's own matrix is indefinite too, and gets through only because GPyTorch adds 1e-4 to its
+diagonal.
 
 On the real designs (`synth.py`, `synth.txt`; `saas6.bench_data("flaime_al", 263)`, the automated lab's aluminum
 designs, d = 23: columns 15-17 hold one value in all 263 rows, column 14 is zero in all of them, five columns hold
@@ -61,7 +66,7 @@ Gamma(2, 0.15) prior makes implausible, does. The rounding in `_k`'s squared dis
 posterior itself when the shared column is in the observed rows (seed 7 failed there), and only the believer copy
 when the shared value is in designs in flight on a column the observed rows all leave at zero, which add exactly 0
 there whatever the lengthscale. Seed 10 failed that way: its posterior factored at day 442.542 and its believer copy
-didn't. GPyTorch-style jitter alone (at most 1e-6 of the diagonal) wouldn't rescue the rounding cases: they need
+didn't. Jitter alone, at the sizes the fix allows (at most 1e-6 of the mean diagonal), wouldn't rescue the rounding cases: they need
 1e-4 to 10 times the mean diagonal, which would change the posterior. Built from direct differences, the same matrix
 factors with nothing added.
 
@@ -84,6 +89,18 @@ magnitude larger, which the closely spaced designs of a late campaign can ask fo
 hit seeds 7 and 10 isn't known:** their own matrices can't be rebuilt on this runner (section 6), and this is
 inferred from the prior and from bench chains, not measured on the failing draws.
 
+**A measured case, and a third route.** Replayed on this runner, the conventional lab's seed 6 reached the condition
+on its own trajectory, at day 1460.542 with 251 aluminum rows (section 6). The chain was healthy (R-hat 1.014, 1
+divergence), and it had converged on a degenerate posterior. Every one of its 16 draws put a lengthscale of 1.0e-6 to
+1.2e-5 on column 0 and the noise at its floor, with every other lengthscale 30 or more. Column 0 varies: 81 rows at 0,
+6 at 1, and the rest spread from 0.37 to 0.98. So here it was the data, not the prior on a constant column or a broken
+chain, that drove the lengthscale there: the model treats rows that differ in column 0 as unrelated and fits each one
+exactly. The rounding then falls on the rows with a nonzero value in that column, where (x/ℓ)² reaches 5e11. It hits
+each row's distance to itself, so the kernel's diagonal drops by up to 1.2e-4, more than the noise floor of 1e-4 adds
+back, and the distances between the 6 rows that share 1.0. One draw's matrix failed. A broken chain isn't needed
+and isn't enough: across the two replays' 304 NUTS fits, 32 had R-hat above 1.1 (up to 4.3) and none of them gave a
+matrix that failed, while the one fit that did was converged.
+
 The fix doesn't depend on knowing which. The direct form removes the rounding entirely, jitter covers a matrix that is
 ill-conditioned in itself, and each retry's record says which it was (`kernel: direct` with `tries: 0` is the
 rounding; `tries` of 1 or more, a matrix that needed jitter).
@@ -98,6 +115,10 @@ rounding; `tries` of 1 or more, a matrix that needed jitter).
    the direct form for its cross-covariances too (`_post_t`), and so do the believer copies (`with_rows`).
 3. Only if that fails too, jitter scaled to the kernel: 1e-8, 1e-7, then 1e-6 of the matrix's mean diagonal (as in
    GPyTorch's `psd_safe_cholesky`: 1e-8, ten times more each try, three tries, but relative rather than absolute).
+   Correction: the comment above `JITTER` in `tinygp.py` gives GPyTorch's three tries, but linear_operator 0.6.1,
+   the version installed in this session, tries six times, up to 1e-3 (`cholesky_max_tries` 6). The comment is left
+   as it is, so that the plans' twin tree doesn't change. Three tries relative to the mean diagonal keep the jitter
+   below the noise floor; GPyTorch's six reach ten times it.
 4. Past that, `NotPSD` (a `LinAlgError`) names the GP, its rows, the day, the draw, the smallest eigenvalue and the
    last jitter. A matrix with entries that aren't finite stops at once.
 
@@ -171,7 +192,38 @@ ORC's AMD EPYC 7763, even with the vector width capped, and ORC's state at day 4
 machine. On Zen 3 it can: ORC itself, where the plans pin `CONSTRAINT=zen3` for this reason. So the cause in section 2
 rests on matrices built with the failing condition, not on the seeds' own matrices.
 
-**On this runner, the conventional lab's seeds 4 and 6 on the new engine:** pending (section 6b).
+**The conventional lab's seeds 4 and 6, replayed on the fixed engine on this runner** ([`replay.py`](replay.py):
+bench6's cfg for each run id, the pin, from day 0). These are this CPU's trajectories, not ORC's, and ORC's error
+records give no day for these two runs, so nothing here can be lined up with ORC's crashes. Both were stopped at
+06:00 UTC, with the job's time running out, short of day 1826.
+
+- **Seed 6 reached the condition at day 1460.542**, in aluminum with 251 rows, in `TinySAAS.__init__`: the posterior
+  itself, where ORC's run of this seed failed too. The failing draw was draw 9 of 16, with a lengthscale of 1.4e-6 on
+  column 0, noise 1e-4 (the floor) and an output scale of 1.17.
+  - From `_k`'s expanded distances the smallest eigenvalue is −5.0e-5 and `np.linalg.cholesky` refuses the matrix,
+    which is where round 6g's engine raises. Up to that point the fixed engine is round 6g's bit for bit (section 5),
+    so round 6g's engine would have stopped there.
+  - From direct differences the smallest eigenvalue is +1.0e-4 and the matrix factors with no jitter. The row's
+    record is `{day: 1460.542, n_rows: 251, n: 251, draw: 8, kernel: direct, jitter: 0, jitter_rel: 0, tries: 0}`:
+    the rounding route.
+  - The next acquisition, at day 1460.667, rebuilt the same posterior and recorded a second retry. The run carried
+    on to day 1474.5, with 254 rows, without another.
+  - The draw's inputs and diagnostics are in [`replay_s6/`](replay_s6/): `retry0.npz` holds X, the 16 draws'
+    lengthscales, output scales and noise, and `retryN.json` the diagnostics.
+- **BoTorch's own posterior on the same 16 draws** ([`botorch_s6.py`](botorch_s6.py),
+  [`botorch_s6.txt`](botorch_s6.txt)) computes, but only because GPyTorch adds jitter. Its matrix for that draw,
+  built from centered expanded distances, has a smallest eigenvalue of −7.3e-5. `psd_safe_cholesky` adds 1e-8, then
+  ten times more on each try, until 1e-4 (the size of the noise floor) lets it factor. BoTorch's matrix differs from
+  the direct one by up to 6.1e-5, and `_k`'s by up to 1.2e-4.
+- **Seed 4: no retry** up to day 1520.4: 155 NUTS fits and 474 acquisitions, with 247 aluminum rows. Both
+  replays' counts are in [`replays.json`](replays.json).
+- **The chains:** across both replays, 99 of 304 NUTS fits had divergences (up to 237) and 32 had R-hat above 1.1
+  (up to 4.3). Only the one posterior at day 1460.5 failed. It came from a healthy chain (step 0.40, 1 divergence,
+  smallest n_eff 83, R-hat 1.014) that had converged on the degenerate posterior described in section 2.
+
+On Zen 3, `replay.py` should take seeds 7 and 10 to their crash states on ORC's own trajectories and save their
+matrices, if JAX's draws there match ORC's as they did in the plans' checks. That hasn't been run. The reruns'
+`chol_retries` will in any case say which route each crash took.
 
 ## 7. The plans (not submitted)
 
@@ -257,7 +309,11 @@ each planner has finished.
 column every row shares gets a lengthscale of about 1e-5 or less (section 2). That depends on the data the run has
 collected and on how the chain behaves with it. Seed 7's last two chains were broken (96 and 196 divergences, R-hat
 1.4 and 2.2). So a crash isn't a coin toss independent of the run. Seeds where SAAS finds the function rough, or its
-chain mixes badly, may also be seeds where SAASBO does worse, or better. Leaving them out can bias the comparison,
+chain mixes badly, may also be seeds where SAASBO does worse, or better. In the one case measured (section 6, seed 6
+on this runner), the failure marked a posterior that had collapsed onto one column with a lengthscale near 1e-6 and
+the noise at its floor. In that state SAASBO's model treats any candidate that matches no observed value in that column as unknown,
+so its suggestions are nearly uninformed for as long as the state lasts. That hints that crashed seeds are ones where
+SAAS's model had broken down, at least for a while, but it is one case. Leaving them out can bias the comparison,
 and which way isn't known.
 
 What is known: up to the crash, each of these runs is the same at all three thresholds, and the fix changes nothing
