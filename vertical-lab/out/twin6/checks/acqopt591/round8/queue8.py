@@ -6,7 +6,8 @@
 Each JOB is ``LAB:POLICY:SEED`` (one year). Runs ``run8.py`` for each, at most SLOTS at once, each one thread (torch and
 OpenBLAS) under a
 memory cap (``MEM_KB``) at low priority, longest first, and keeps ``OUT_DIR/queue.json`` up to date (start, end, return
-code, wall minutes; ``QUEUE_TAG`` names a second queue's file). A job whose row exists is skipped. Logs go to ``OUT_DIR/log_NAME.txt``. Everything is simulated.
+code, wall minutes; ``QUEUE_TAG`` names a second queue's file; ``QUEUE_MAX_TOTAL`` holds new jobs while that many
+``run8.py`` run, this queue's or another's). A job whose row exists is skipped. Logs go to ``OUT_DIR/log_NAME.txt``. Everything is simulated.
 """
 import json
 import os
@@ -40,8 +41,20 @@ def main(argv):
     def save():
         qp.write_text(json.dumps(Q, indent=1))
 
+    max_total = int(os.environ.get("QUEUE_MAX_TOTAL", "0"))     # > 0: no new job while this many run8.py run in all
+
+    def n_running():
+        n = 0
+        for d in Path("/proc").iterdir():
+            if d.name.isdigit():
+                try:
+                    n += b"run8.py" in (d / "cmdline").read_bytes()
+                except OSError:
+                    pass
+        return n
+
     while todo or live:
-        while todo and len(live) < slots:
+        while todo and len(live) < slots and (not max_total or n_running() < max_total):
             _, lab, pol, seed, name = todo.pop(0)
             log = open(out / f"log_{name}.txt", "w")
             cmd = ["bash", "-c", f"ulimit -v {MEM_KB}; exec nice -n 8 python {HERE / 'run8.py'} {lab} {pol} {seed} "
