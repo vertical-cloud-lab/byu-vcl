@@ -75,8 +75,8 @@ rows; `gpbo7` is charged 1. `bofn7` costs a GP posterior per node with parents f
 takes 11.8 times `gpbo7`'s (6.3 against 0.53 ms) and a gradient evaluation 3.8 times, so the charge is of the right
 size.
 
-**Tests:** [`twin/tests/test_bofn7.py`](../../../../twin/tests/test_bofn7.py), 13 tests (listed with the
-checklists below).
+**Tests:** [`twin/tests/test_bofn7.py`](../../../../twin/tests/test_bofn7.py), 14 tests, 2 minutes together
+(listed with the checklists below).
 
 ## 2. No leaks: the CALPHAD node
 
@@ -142,7 +142,44 @@ estimate is a plain function, so there is no truth to reach).
 
 <!-- COST -->
 
-<!-- CHECKLISTS -->
+### Issue 593's checklist (14 items), for `bofn7`
+
+"Passes" means a test in [`test_bofn7.py`](../../../../twin/tests/test_bofn7.py) (or round 7's for what `bofn7`
+inherits from `gpbo7` unchanged) or a count in this report shows it; "partly" says what is missing.
+
+| # | Item | `bofn7` | Evidence |
+|---|---|---|---|
+| 1 | Acquisition gap to a strong reference search, with times | partly | The search is `gpbo7`'s (`acqopt.optimize`), checked by round 7 and round 8 on `gpbo7`'s acquisition. <!-- SEARCHGAP --> |
+| 2 | Every design meets every limit exactly; element order changes nothing | passes | New designs go through `gpbo7`'s `Domain.make_exact` and `check_exact` (`test_bofn7_runs_on_a_view_with_no_campaign_behind_it` checks every pick); a reprint changes only print settings, each inside its limit even when the search hands it a corner (`test_bofn7_reprint_settings_meet_every_limit`) |
+| 3 | Each model holds every result; new rows change it | passes | `test_bofn7_models_keep_every_row_and_condition_between_refits`: every node keeps every row; refits at 10 % growth, `condition_on_observations` in between |
+| 4 | Every failure reaches the model, or the report says why not | aluminum passes; copper partly | A lot that made no powder is a row of the "made" classifier only; a build that missed the density gate is a row of the part nodes, not of the properties (`test_bofn7_node_rows_carry_the_settings_they_were_made_at`, and the row counts in the sealed test). A row whose parent reading is missing (a lot whose powder is not measured yet) waits and is counted (`skipped` in each decision's log). Copper: a stopped coupon's interim corrosion readings are not a censored row, as in `gpbo7` |
+| 5 | Each row carries the settings its result was made at | passes | Each part and property node's rows are `gpbo7`'s rows for that quantity, row for row; a lot's powder rows sit at the lot's own atomizer settings (`test_bofn7_node_rows_carry_the_settings_they_were_made_at`); the CALPHAD node's rows are the compositions made, each calculated once (`test_bofn7_asks_for_the_calculation_of_what_it_started_only`) |
+| 6 | Pending from the engine by design id; none without work; modeled | passes | `gpbo7`'s `work_state` (engine pending, by id); designs in flight are `X_pending` through the network; a reprint is pending at its own settings until its build is back and tested or skipped, and doesn't hold its design in flight (`test_bofn7_reprint_is_pending_until_its_build_is_back_and_tested`) |
+| 7 | Noise-free utility ranks alloys as the score does; constants sourced | as `gpbo7` | The objective and both constraints are `gpbo7`'s own objects (`test_bofn7_objective_and_constraints_are_gpbo7s`); round 7's step 6 has the ranking (aluminum exact, copper Spearman 0.88–0.94) |
+| 8 | No hidden truth; a sealed-truth test passes | passes | `test_bofn7_never_reaches_the_truth`, `test_bofn7_runs_on_a_view_with_no_campaign_behind_it`; copper's open node has its own error (`calphad7`, section 2) |
+| 9 | Departures from the method listed; unit test against the reference on a toy problem; fallback rates | partly | Departures listed in section 1. The network's GP math equals `SingleTaskGP.posterior` (`test_bofn7_gp_part_matches_botorch`), the cached sampler equals the plain one (`test_bofn7_cached_equals_plain`), the acquisition is BoTorch's class (`test_bofn7_acquisition_is_botorchs_qlognei_and_deterministic`). No campaign on a toy network against PR 656's BOFN. Fallback: `gpbo7`'s old start until three tests |
+| 10 | Fixed base samples; repeated picks agree; log-EI; noise-aware incumbent | passes | qLogNEI with 128 fixed Sobol base samples and the noisy baseline; the same candidate scores the same at every call (`test_bofn7_acquisition_is_botorchs_qlognei_and_deterministic`); a restored pickle picks the same (`test_bofn7_resumes_from_a_pickle_to_the_same_picks`) |
+| 11 | Fair starts, settings freedom, fidelity, thinking time, decision delays | partly | The same start, settings freedom, daily plan and search as `gpbo7`; its thinking time is charged at 12 (aluminum) or 11 (copper) draws against `gpbo7`'s 1 (section 1). Random search is charged none. No generated table |
+| 12 | Random search over the same space, at least 12 paired seeds, censored days to target | partly | Random search is in, over the same space, in both labs; two paired seeds per lab (a check, section 4) |
+| 13 | Reproduces from its seed; resumes to the same row | partly | Resumes from a `ckpt6` pickle to the same picks (test). As for every GP planner, runs do not reproduce across CPU models |
+| 14 | Each item a test that runs in seconds | partly | 14 tests in `test_bofn7.py` (2 minutes together, most in seconds); items 11 and 12 are not tests |
+
+### Issue 594's checklist (11 items), for `bofn7`
+
+| # | Item | `bofn7` | Evidence |
+|---|---|---|---|
+| 1 | Inputs are what was made | passes | As 593's item 5 |
+| 2 | Failures end pending work | passes | As 593's item 6; a reprint leaves the pending set when its build is back and tested, or skipped |
+| 3 | No accidental repeats | passes | <!-- REPEATS --> |
+| 4 | Every result reaches the model; no cap, stale cache, swallowed error, two-row hyperparameters | partly | No cap (test); each node is a `gpbo7` fit (`NodeFit` is `bo7.Fit`: refit at every new row below 8 rows, then at 10 % growth); the baseline cache is rebuilt at every decision. The "made" classifier keeps `gpbo7`'s behavior (a fit error keeps its unfitted state). A row waiting for a parent's reading is counted, not dropped silently |
+| 5 | The acquisition is optimized and checked | partly | As 593's item 1 |
+| 6 | No leaks | passes | As 593's item 8; no proxy, no prescreen; copper's open node has its own error |
+| 7 | Fair against the other arms; crashed seeds count as failures | partly | As 593's item 11; `paired605.py` counts a crashed run as round 7 does (best utility 0) and compares runs that stopped at their deadline at a common day |
+| 8 | Search space traced; every bound enforced | partly | As `gpbo7`: the space is `spaces.py`'s, every limit exact. Copper's 1,250 °C liquidus cap is still not a constraint of the acquisition, though `bofn7`'s CALPHAD node now predicts the liquidus and could carry it |
+| 9 | Keeps working to the horizon | <!-- HORIZON --> | <!-- HORIZON_EV --> |
+| 10 | Targets per seed at tuned settings; no run beats the oracle | passes | `targets7.py`'s targets; `paired605.py` (round 7's check) flags any run above its seed's oracle <!-- ORACLE --> |
+| 11 | Departures, each with a one-seed ablation | partly | The network is ablated at frozen points (section 3: the same data, the network against `gpbo7`'s models). No campaign ablation of reuse alone |
+
 
 ## Files
 
