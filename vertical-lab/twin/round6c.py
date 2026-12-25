@@ -72,6 +72,7 @@ from __future__ import annotations
 import csv
 import dataclasses
 import hashlib
+import itertools
 import math
 from pathlib import Path
 
@@ -82,6 +83,7 @@ from twin import round4 as R4
 from twin import round5 as R5
 from twin import round6 as R6
 from twin import round6b as R6B
+from twin import keyed7 as K7
 from twin import spaces, supply, thermo
 
 H, WEEK = 24.0, 168.0
@@ -531,8 +533,11 @@ HETERO = {
 
 # Round 7's audit (issue 591): fixes that would spoil a rerun, each a switch of ``opts['a7']`` (off unless given, so
 # old rows reproduce): ``edge`` (round 6c's part scatter from the settings the part was made at, not the design's first
-# registered settings) and ``lots`` (designs keyed by composition and settings: a repeat lot at new settings keeps them)
-A7_KEYS = ("edge", "lots", "targets")
+# registered settings) and ``lots`` (designs keyed by composition and settings: a repeat lot at new settings keeps them).
+# Round 8 (issue 591, from issue 592): ``ids`` (the HPC stream numbers its designs on a counter of its own) and
+# ``keyed`` (every random draw keyed to the object it is about, so two planners at the same seed face the same luck),
+# both in twin/keyed7.py
+A7_KEYS = ("edge", "lots", "targets", "ids", "keyed")
 
 
 def a7_of(opts) -> dict:
@@ -917,6 +922,32 @@ class Campaign6c(R6B.Campaign6b):
                     o.arrival_day = max(o.arrival_day - days, 0.0)
             self.stock_orders = [(d, k, q, u, w, max(a - days, 0.0) if (k in items and d == 0.0 and w == "initial")
                                   else a) for d, k, q, u, w, a in self.stock_orders]
+        # round 8 (``a7.ids``, ``a7.keyed``; twin/keyed7.py)
+        self._sids = itertools.count(K7.STREAM_ID0) if a7_on(self, "ids") else None
+        if a7_on(self, "keyed"):
+            K7.install(self)
+
+    # ---------------------------------------------------------------------------------------- round 8: keyed draws
+    def _keyed(self):
+        return getattr(self, "_k7", None) is not None
+
+    def submit3(self, a: dict, now_h: float) -> str:
+        """With ``a7.keyed``: the action inside its own context (``keyed7.submit``)."""
+        if not self._keyed() or a.get("kind") == "stop":
+            return super().submit3(a, now_h)
+        return K7.submit(self, a, now_h, super().submit3)
+
+    def release3(self, t_h, p) -> bool:
+        """With ``a7.keyed``: a result coming back inside its own context (``keyed7.release``)."""
+        if not self._keyed():
+            return super().release3(t_h, p)
+        return K7.release(self, t_h, p, super().release3)
+
+    def _visit(self, station, t_h):
+        if not self._keyed():
+            return super()._visit(station, t_h)
+        f = super()._visit
+        return K7.visit(self, station, lambda: f(station, t_h))
 
     # ---------------------------------------------------------------------------------------- 3: generous stock
     def _gen_rates(self, lab, key) -> dict:
@@ -986,8 +1017,16 @@ class Campaign6c(R6B.Campaign6b):
         return super()._reorder(day, keys=keys, initial=initial)
 
     def _place(self, key, q, day, why):
-        """Round 6d: a consumable's opening order is on the shelf at t = 0 (ordered ahead, charged at t = 0)."""
-        o = super()._place(key, q, day, why)
+        """Round 6d: a consumable's opening order is on the shelf at t = 0 (ordered ahead, charged at t = 0). With
+        ``a7.keyed`` the order draws its lead's luck in its own context (its item and how many of it were ordered)."""
+        if getattr(self, "_k7", None) is None and getattr(self, "fac", None) is not None and a7_on(self, "keyed") \
+                and getattr(self, "market", None) is not None:
+            K7.install(self)                         # the opening orders come before __init__ ends
+        if self._keyed():
+            f = super()._place
+            o = K7.order(self, key, lambda: f(key, q, day, why))
+        else:
+            o = super()._place(key, q, day, why)
         genc = getattr(self, "_genc", None)
         if genc and key in genc and why == "initial" and day == 0.0 and o.arrival_day > 0.0:
             o.arrival_day = 0.0
@@ -1229,8 +1268,13 @@ class Campaign6c(R6B.Campaign6b):
         ks = [k for k in out if k in F and isinstance(out.get(k), (int, float)) and not isinstance(out.get(k), bool)]
         if ks:
             self._hrng_n += 1
-            rs = np.random.default_rng([int(self.spec.seed), 278, 1 if self.key == "flaime_al" else 2,
-                                        self._hrng_n])
+            if self._keyed() and self._k7.depth > 0:
+                rs = self.rng                       # round 8 (``a7.keyed``): the object's own generator
+            else:
+                if self._keyed():
+                    self._k7.loose["c._hrng"] = self._k7.loose.get("c._hrng", 0) + 1
+                rs = np.random.default_rng([int(self.spec.seed), 278, 1 if self.key == "flaime_al" else 2,
+                                            self._hrng_n])
             out = dict(out)
             for k in sorted(ks):
                 out[k] = float(out[k]) + fm * F[k] * float(rs.normal())
@@ -1293,9 +1337,51 @@ class Twin6c(R6B.Twin6b):
                     if isinstance(nd, SaasNode):
                         nd.fallback_h = self.saas_max_h
 
+    def _stream_tick(self, g):
+        """With ``a7.ids`` the stream numbers its designs on each campaign's own stream counter (``Campaign6c._sids``),
+        so the lab's ids are the same whatever the stream's size."""
+        sw = [(c, c.ids) for c in self.campaigns.values() if getattr(c, "_sids", None) is not None]
+        for c, _ in sw:
+            c.ids = c._sids
+        try:
+            return super()._stream_tick(g)
+        finally:
+            for c, ids in sw:
+                c.ids = ids
+
+    def _stage_tick(self, g):
+        """With ``a7.keyed`` each campaign's stage work of the day draws in its own context (``keyed7.stage``)."""
+        if not any(getattr(c, "_k7", None) is not None for c in self.campaigns.values()):
+            return super()._stage_tick(g)
+        f = super()._stage_tick
+        allc = self.campaigns
+        try:
+            for k, c in list(allc.items()):
+                self.campaigns = {k: c}
+                if getattr(c, "_k7", None) is not None:
+                    K7.stage(c, int(g // H), lambda: f(g))
+                else:
+                    f(g)
+        finally:
+            self.campaigns = allc
+
+    def keyed_report(self) -> dict:
+        """Round 8: each campaign's keyed contexts by kind and the draws made outside every context (0 when all
+        are keyed)."""
+        out = {}
+        for k, c in self.campaigns.items():
+            st = getattr(c, "_k7", None)
+            out[k] = dict(on=st is not None, ids=getattr(c, "_sids", None) is not None,
+                          n=dict(st.n) if st is not None else None,
+                          loose=K7.loose_counts(c) if st is not None else None)
+        return out
+
     def report6(self) -> dict:
         r = super().report6()
         r["r6c"] = report6c(self)
+        if any(getattr(c, "_k7", None) is not None or getattr(c, "_sids", None) is not None
+               for c in self.campaigns.values()):
+            r["keyed7"] = self.keyed_report()
         return r
 
 

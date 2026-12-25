@@ -1,0 +1,148 @@
+"""Round 8 of issue 591: the engine's keyed draws and the stream's own ids (``opts['a7']`` ``keyed`` and ``ids``,
+twin/keyed7.py). Everything is simulated."""
+import math
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+import numpy as np  # noqa: E402
+import pytest  # noqa: E402
+
+from twin import spaces  # noqa: E402
+
+AL = spaces.AL
+
+
+def _twin6c(policy="random_uniform", a7=None, lab="vertical", hpc=None):
+    """A round 6c twin as ``bench6.simulate`` builds it (seed 0), not run."""
+    from twin import bench2 as B2, bench6 as B6, campaign as C, repro as R, round6 as R6, round6c as R6C
+    kw = dict(r6c=True)
+    if a7:
+        kw["a7"] = a7
+    if hpc is not None:
+        kw["hpc"] = hpc
+    cfg = B6._cfg(lab, "parallel" if lab == "vertical" else "external", policy, "generous", 0, **kw)
+    R.seed_globals(0)
+    specs = {k: C.Spec(k, R6.REFERENCE_USD[k], B2.WIP[k], 0, 1.0, stock="generous") for k in ("flaime_al", "onr_cu")}
+    pols = B6.make_policies(policy, 0)
+    return R6C.Twin6c(specs, pols, plan=cfg["plan"], seed=0, horizon_days=365, opts=cfg["opts"],
+                      pol_names=B6.pol_names(policy))
+
+
+def _powder(seed, **proc):
+    d = AL.sample(1, seed=seed, kind="sobol")[0]
+    d.update(proc)
+    return dict(kind="powder", design=d, runs=2)
+
+
+def _until_ok(c, a, t, step=6.0, n=400):
+    """Submit ``a`` at ``t`` or the first ``step`` after it that the lab admits it; the hour it went in."""
+    for i in range(n):
+        if c.submit3(dict(a), t + i * step) == "ok":
+            return t + i * step
+    raise AssertionError("never admitted")
+
+
+def _lot_draws(camp, lid):
+    """What the atomizer's luck decided for a lot: each run's outcome and the powder's own scatter (the truth, before
+    any instrument reads it)."""
+    lt = camp._lot_truth[lid]
+    out = []
+    for r in lt.get("runs", []):
+        out.append(tuple(round(float(r.get(k, 0.0)), 12) if isinstance(r.get(k), (int, float)) else r.get(k)
+                         for k in ("failed", "usable_frac", "cut_frac", "d50_um", "p_fail", "cause")))
+    return out
+
+
+def test_a7_switches_are_named_and_off_by_default():
+    from twin import round6c as R6C
+    assert set(R6C.A7_KEYS) >= {"ids", "keyed"}
+    assert R6C.a7_of({"a7": "ids,keyed"}) == {k: k in ("ids", "keyed") for k in R6C.A7_KEYS}
+    tw = _twin6c()
+    for c in tw.campaigns.values():
+        assert getattr(c, "_k7", None) is None and getattr(c, "_sids", None) is None
+        assert type(c.rng).__name__ == "Generator"
+
+
+def test_a7_ids_the_stream_numbers_its_designs_on_its_own_counter():
+    """With ``a7.ids`` the stream's designs take ids from ``STREAM_ID0`` up and the lab's counter is untouched, so the
+    next lab design gets the same id at 1x and 64x; without it the stream uses the lab's counter (round 6 as it ran)."""
+    from twin import keyed7 as K7
+    nxt = {}
+    for a7 in (None, "ids"):
+        for scale in (1, 64):
+            tw = _twin6c(a7=a7, hpc=scale)
+            for h in range(0, 48):
+                tw._stream_tick(float(h))
+            c = tw.campaigns["flaime_al"]
+            sids = [d for d in c.designs if d >= K7.STREAM_ID0]
+            assert (len(sids) > 0) == (a7 == "ids")
+            nxt[(a7, scale)] = c.design_id(_powder(5)["design"])
+    assert nxt[("ids", 1)] == nxt[("ids", 64)]
+    assert nxt[(None, 1)] != nxt[(None, 64)]
+
+
+def test_a7_keyed_the_same_design_gets_the_same_draws_from_two_planners():
+    """Two planners at the same seed (random search and old gpbo, each with its own setup), the same design made first
+    by one and after another design by the other: with ``a7.keyed`` its lot's draws are the same; without it they
+    depend on what was drawn before (round 6c as it ran). A second lot of the same design (a repeat) gets new luck."""
+    a, b = _powder(21), _powder(22)
+    got = {}
+    for keyed in (False, True):
+        for pol, first in (("random_uniform", None), ("gpbo", b)):
+            tw = _twin6c(pol, "keyed" if keyed else None)
+            c = tw.campaigns["flaime_al"]
+            t = c.fac.start_h + 1.0
+            if first is not None:
+                assert _until_ok(c, first, t) < t + 24.0 * 30
+            assert _until_ok(c, a, t + 24.0 * 30) < t + 24.0 * 60       # the same hour in both twins
+            lid = max(c._lot_truth)
+            got[(keyed, pol)] = _lot_draws(c, lid)
+            if keyed and first is None:
+                _until_ok(c, a, t + 24.0 * 60)                           # the same design again: a repeat lot
+                lid2 = max(c._lot_truth)
+                assert lid2 != lid
+                got["repeat"] = _lot_draws(c, lid2)
+            if keyed:
+                from twin import keyed7 as K7
+                assert K7.loose_counts(c) == {}
+    assert got[(True, "random_uniform")] == got[(True, "gpbo")]
+    assert got[(False, "random_uniform")] != got[(False, "gpbo")]
+    assert got["repeat"] != got[(True, "random_uniform")]
+
+
+@pytest.mark.skipif(os.environ.get("TWIN_SLOW") != "1", reason="two short campaigns (about 2 CPU-minutes); TWIN_SLOW=1")
+def test_a7_random_search_is_the_same_campaign_at_1x_and_64x_stream():
+    """Random search never reads the stream, so with ``a7.ids`` and ``a7.keyed`` it makes, measures and tests the
+    same things, under the same ids, whatever the stream's size; and no draw is made outside an object's context."""
+    from twin import bench6 as B6
+    from twin import keyed7 as K7
+    os.environ["TWIN6_DAYS"] = "200"
+    try:
+        fps = {}
+        for scale in (1, 64):
+            cfg = B6._cfg("vertical", "parallel", "random_uniform", "generous", 0, r6c=True, hpc=scale, a7="ids,keyed")
+            _, tw = B6.simulate(cfg)
+            fps[scale] = {k: _fingerprint(c) for k, c in tw.campaigns.items()}
+            for c in tw.campaigns.values():
+                assert K7.loose_counts(c) == {}
+        assert fps[1] == fps[64]
+        assert fps[1]["flaime_al"]["tests"]                          # the campaign got as far as tensile results
+    finally:
+        os.environ.pop("TWIN6_DAYS", None)
+
+
+def _fingerprint(c) -> dict:
+    r = lambda x: round(float(x), 9) if isinstance(x, (int, float)) and not isinstance(x, bool) else x   # noqa: E731
+    lots = [(lid, c.designs[L["design"]]["key"], sorted((k, r(v)) for k, v in L["measured"].items()
+                                                      if isinstance(v, (int, float))))
+            for lid, L in c.lots.items()]
+    builds = [(bid, B["lot"], [(r(m.get("rel_density")), r(m.get("crack_density"))) for m in B["measured"]])
+              for bid, B in c.builds.items()]
+    tests = [(t.get("build"), sorted((k, r(v)) for k, v in t["measured"].items() if isinstance(v, float)))
+             for t in c.tests]
+    deps = [(did, D.get("lot"), D.get("mode"), [r(m.get("rel_density")) for m in D["measured"]])
+            for did, D in c.deposits.items()]
+    return dict(lots=lots, builds=builds, tests=tests, deposits=deps)
