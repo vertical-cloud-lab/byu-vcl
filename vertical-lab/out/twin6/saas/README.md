@@ -11,6 +11,7 @@ to the same file. The code is [`twin/opt/saas6.py`](../../../twin/opt/saas6.py).
 | `timings.md` | The record as tables (`python -m twin.opt.saas6 summary`). |
 | `cost.json`, `cost.md` | What the SAAS comparison costs: the cost model ([`twin/opt/saas6_cost.py`](../../../twin/opt/saas6_cost.py), `python -m twin.opt.saas6 estimate`). `bench6.timings` reads `cost.json`'s `groups`. |
 | `runs/` | Rows of round 6c runs made by `python -m twin.opt.saas6 run` (`<run id>.json.xz`: bench6's row plus `results_at`, the days each campaign's results came back). |
+| `compare_orc.py`, `compare_orc.md`, `compare_orc.json` | SAASBO against GP-BO on the ORC plans' finished rows (`out/twin6/runs/saas*.slice-saas_*.jsonl`), provisional while seeds are missing |
 
 ## Adding to it
 
