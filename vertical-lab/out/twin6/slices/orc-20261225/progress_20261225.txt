@@ -1,0 +1,237 @@
+== tier1b_orc: 0/32 rows; cpu_h 10229 (planned None); tasks 138 {'CANCELLED': 9, 'OUT_OF_MEMORY': 10, 'COMPLETED': 103, 'FAILED': 8, 'RUNNING': 8}; first 2026-12-11T06:01:00; last end 2026-12-24T10:56:01
+   unfinished days min/med/max 1181/1368/1762; horizons [1826]
+   last-wave gain (advancing runs) min/med/max 19/37/58
+   p median 2.04; states {'advancing': 32}
+   finish (last run) at last pace: 2027-01-18 03:27; trend: 2027-02-02 17:28
+   job 1: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T102551Z
+   job 2: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T102551Z
+   job 3: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T112608Z
+   job 4: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T102556Z
+   job 5: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T102559Z
+   job 6: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T102600Z
+   job 7: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T112540Z
+   job 8: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T102538Z
+     r6c_vertical_parallel_pkgfn3_generous_s0 (job 1): day 1545/1826, advancing, gains [63, 64, 57, 50, 42, 41], p 3.38, err 0, ckpt 2026-12-24 09:31, finish last/trend 2026-12-30 19:25 / 2027-01-01 15:25
+     r6c_vertical_parallel_pkgfn3_generous_s2 (job 1): day 1403/1826, advancing, gains [56, 53, 48, 46, 38, 39], p 2.47, err 0, ckpt 2026-12-24 09:38, finish last/trend 2027-01-03 11:24 / 2027-01-07 03:24
+     r6c_vertical_parallel_bofn3_generous_s0 (job 1): day 1349/1826, advancing, gains [62, 56, 50, 45, 40, 37], p 2.87, err 0, ckpt 2026-12-24 09:37, finish last/trend 2027-01-05 07:24 / 2027-01-09 21:24
+     r6c_vertical_parallel_bofn3_generous_s2 (job 1): day 1326/1826, advancing, gains [49, 48, 35, 34, 34, 29], p 3.73, err 0, ckpt 2026-12-24 10:05, finish last/trend 2027-01-09 21:24 / 2027-01-16 07:23
+     r6c_vertical_parallel_pkgfn3_generous_s1 (job 2): day 1339/1826, advancing, gains [49, 47, 42, 37, 31, 34], p 3.22, err 0, ckpt 2026-12-24 09:39, finish last/trend 2027-01-07 03:26 / 2027-01-11 17:26
+     r6c_vertical_parallel_pkgfn3_generous_s3 (job 2): day 1407/1826, advancing, gains [49, 41, 44, 39, 42, 42], p 0, err 0, ckpt 2026-12-24 09:43, finish last/trend 2027-01-02 13:26 / 2027-01-06 05:26
+     r6c_vertical_parallel_bofn3_generous_s1 (job 2): day 1279/1826, advancing, gains [50, 44, 41, 43, 38, 35], p 1.53, err 0, ckpt 2026-12-24 09:44, finish last/trend 2027-01-08 01:26 / 2027-01-15 09:26
+     r6c_vertical_parallel_bofn3_generous_s3 (job 2): day 1359/1826, advancing, gains [43, 48, 53, 54, 47, 38], p 1.37, err 0, ckpt 2026-12-24 09:34, finish last/trend 2027-01-05 07:26 / 2027-01-08 23:26
+     r6c_vertical_parallel_pkgfn3_generous_s10 (job 3): day 1434/1826, advancing, gains [47, 43, 40, 46, 46, 28], p 2.13, err 0, ckpt 2026-12-24 10:28, finish last/trend 2027-01-06 06:28 / 2027-01-10 20:29
+     r6c_vertical_parallel_pkgfn3_generous_s4 (job 3): day 1281/1826, advancing, gains [81, 65, 54, 42, 36, 34], p 4.45, err 0, ckpt 2026-12-24 10:49, finish last/trend 2027-01-09 00:29 / 2027-01-15 10:30
+     r6c_vertical_parallel_bofn3_generous_s10 (job 3): day 1192/1826, advancing, gains [37, 36, 36, 32, 32, 34], p 0.78, err 0, ckpt 2026-12-24 10:36, finish last/trend 2027-01-10 20:29 / 2027-01-21 20:31
+     r6c_vertical_parallel_bofn3_generous_s4 (job 3): day 1436/1826, advancing, gains [59, 57, 54, 46, 37, 39], p 3.26, err 0, ckpt 2026-12-24 10:55, finish last/trend 2027-01-02 14:27 / 2027-01-05 08:28
+     r6c_vertical_parallel_pkgfn3_generous_s11 (job 4): day 1428/1826, advancing, gains [35, 34, 37, 36, 46, 45], p 0, err 0, ckpt 2026-12-24 09:42, finish last/trend 2027-01-01 15:25 / 2027-01-04 09:25
+     r6c_vertical_parallel_pkgfn3_generous_s5 (job 4): day 1438/1826, advancing, gains [66, 53, 49, 45, 40, 37], p 2.72, err 0, ckpt 2026-12-24 09:47, finish last/trend 2027-01-03 11:25 / 2027-01-06 05:24
+     r6c_vertical_parallel_bofn3_generous_s11 (job 4): day 1219/1826, advancing, gains [36, 37, 39, 34, 33, 29], p 2.09, err 0, ckpt 2026-12-24 09:42, finish last/trend 2027-01-12 15:24 / 2027-01-24 13:23
+     r6c_vertical_parallel_bofn3_generous_s5 (job 4): day 1260/1826, advancing, gains [39, 40, 38, 34, 34, 30], p 2.28, err 0, ckpt 2026-12-24 09:28, finish last/trend 2027-01-10 19:24 / 2027-01-19 23:23
+     r6c_vertical_parallel_pkgfn3_generous_s12 (job 5): day 1326/1826, advancing, gains [38, 36, 35, 31, 58, 58], p 0, err 0, ckpt 2026-12-24 09:33, finish last/trend 2027-01-01 15:26 / 2027-01-05 07:27
+     r6c_vertical_parallel_pkgfn3_generous_s6 (job 5): day 1654/1826, advancing, gains [67, 59, 56, 48, 44, 41], p 2.99, err 0, ckpt 2026-12-24 09:46, finish last/trend 2026-12-28 23:26 / 2026-12-28 23:26
+     r6c_vertical_parallel_bofn3_generous_s12 (job 5): day 1442/1826, advancing, gains [48, 46, 45, 44, 47, 46], p 0, err 0, ckpt 2026-12-24 09:34, finish last/trend 2027-01-01 15:26 / 2027-01-03 11:26
+     r6c_vertical_parallel_bofn3_generous_s6 (job 5): day 1404/1826, advancing, gains [40, 37, 39, 34, 32, 34], p 1.38, err 0, ckpt 2026-12-24 09:32, finish last/trend 2027-01-05 07:27 / 2027-01-08 23:27
+     r6c_vertical_parallel_pkgfn3_generous_s13 (job 6): day 1318/1826, advancing, gains [60, 60, 56, 50, 47, 46], p 1.65, err 0, ckpt 2026-12-24 09:43, finish last/trend 2027-01-04 09:26 / 2027-01-08 01:26
+     r6c_vertical_parallel_pkgfn3_generous_s7 (job 6): day 1378/1826, advancing, gains [60, 39, 36, 43, 46, 43], p 0, err 0, ckpt 2026-12-24 09:55, finish last/trend 2027-01-03 11:26 / 2027-01-06 05:26
+     r6c_vertical_parallel_bofn3_generous_s13 (job 6): day 1206/1826, advancing, gains [38, 39, 37, 30, 25, 23], p 5.27, err 0, ckpt 2026-12-24 10:09, finish last/trend 2027-01-18 03:27 / 2027-02-02 17:28
+     r6c_vertical_parallel_bofn3_generous_s7 (job 6): day 1486/1826, advancing, gains [61, 54, 48, 41, 44, 41], p 2.0, err 0, ckpt 2026-12-24 09:34, finish last/trend 2027-01-01 15:26 / 2027-01-03 11:26
+     r6c_vertical_parallel_pkgfn3_generous_s14 (job 7): day 1445/1826, advancing, gains [69, 59, 53, 56, 52, 45], p 1.35, err 0, ckpt 2026-12-24 09:50, finish last/trend 2027-01-01 16:26 / 2027-01-03 12:27
+     r6c_vertical_parallel_pkgfn3_generous_s8 (job 7): day 1395/1826, advancing, gains [43, 38, 40, 32, 32, 19], p 6.03, err 0, ckpt 2026-12-24 09:39, finish last/trend 2027-01-14 12:28 / 2027-01-21 20:29
+     r6c_vertical_parallel_bofn3_generous_s14 (job 7): day 1271/1826, advancing, gains [65, 54, 47, 37, 24, 22], p 7.76, err 0, ckpt 2026-12-24 10:18, finish last/trend 2027-01-17 06:29 / 2027-01-28 06:30
+     r6c_vertical_parallel_bofn3_generous_s8 (job 7): day 1267/1826, advancing, gains [39, 38, 44, 33, 33, 31], p 2.24, err 0, ckpt 2026-12-24 09:58, finish last/trend 2027-01-10 20:28 / 2027-01-19 02:29
+     r6c_vertical_parallel_pkgfn3_generous_s15 (job 8): day 1181/1826, advancing, gains [37, 42, 35, 33, 34, 32], p 1.86, err 0, ckpt 2026-12-24 10:13, finish last/trend 2027-01-12 15:25 / 2027-01-24 13:25
+     r6c_vertical_parallel_pkgfn3_generous_s9 (job 8): day 1762/1826, advancing, gains [53, 54, 53, 48, 51, 50], p 0.63, err 0, ckpt 2026-12-24 09:28, finish last/trend 2026-12-26 05:25 / 2026-12-26 05:25
+     r6c_vertical_parallel_bofn3_generous_s15 (job 8): day 1463/1826, advancing, gains [58, 52, 46, 46, 45, 47], p 0.67, err 0, ckpt 2026-12-24 09:44, finish last/trend 2026-12-31 17:25 / 2027-01-02 13:25
+     r6c_vertical_parallel_bofn3_generous_s9 (job 8): day 1212/1826, advancing, gains [39, 34, 34, 30, 28, 29], p 1.9, err 0, ckpt 2026-12-24 09:30, finish last/trend 2027-01-13 13:25 / 2027-01-24 13:25
+== bound_max: 0/24 rows; cpu_h 7489 (planned None); tasks 107 {'CANCELLED': 12, 'COMPLETED': 83, 'FAILED': 6, 'RUNNING': 6}; first 2026-12-11T06:06:10; last end 2026-12-25T02:18:16
+   unfinished days min/med/max 1114/1366/1583; horizons [1826]
+   last-wave gain (advancing runs) min/med/max 23/32/52
+   p median 1.97; states {'advancing': 24}
+   finish (last run) at last pace: 2027-01-21 14:31; trend: 2027-02-11 16:32
+   job 1: 0/4 rows, queue RUNNING, wave period 21.0 h, last wave 20261224T053040Z
+   job 2: 0/4 rows, queue RUNNING, wave period 21.0 h, last wave 20261224T053042Z
+   job 3: 0/4 rows, queue RUNNING, wave period 21.0 h, last wave 20261225T013042Z
+   job 4: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T063110Z
+   job 5: 0/4 rows, queue RUNNING, wave period 21.0 h, last wave 20261225T013046Z
+   job 6: 0/4 rows, queue RUNNING, wave period 21.1 h, last wave 20261224T053058Z
+     r6c_vertical_parallel_bofn3_generous_s0_bound_h-1.0 (job 1): day 1176/1826, advancing, gains [21, 33, 31, 56, 26, 25], p 1.98, err 0, ckpt 2026-12-25 02:13, finish last/trend 2027-01-16 19:37 / 2027-01-31 16:37
+     r6c_vertical_parallel_bofn3_generous_s4_bound_h-1.0 (job 1): day 1324/1826, advancing, gains [30, 51, 35, 72, 38, 35], p 1.55, err 0, ckpt 2026-12-25 01:56, finish last/trend 2027-01-07 04:37 / 2027-01-12 10:37
+     r6c_vertical_parallel_bofn3_generous_s0_bound_h-0.25 (job 1): day 1556/1826, advancing, gains [56, 69, 44, 92, 40, 35], p 3.27, err 0, ckpt 2026-12-25 01:39, finish last/trend 2027-01-01 01:37 / 2027-01-01 22:37
+     r6c_vertical_parallel_bofn3_generous_s4_bound_h-0.25 (job 1): day 1557/1826, advancing, gains [41, 55, 51, 105, 46, 41], p 1.3, err 0, ckpt 2026-12-25 01:34, finish last/trend 2026-12-31 04:37 / 2027-01-01 01:37
+     r6c_vertical_parallel_bofn3_generous_s10_bound_h-1.0 (job 2): day 1160/1826, advancing, gains [31, 32, 27, 28, 27, 26], p 1.66, err 0, ckpt 2026-12-25 01:35, finish last/trend 2027-01-16 19:49 / 2027-01-31 16:57
+     r6c_vertical_parallel_bofn3_generous_s5_bound_h-1.0 (job 2): day 1231/1826, advancing, gains [31, 30, 49, 42, 34, 30], p 0.91, err 0, ckpt 2026-12-25 02:14, finish last/trend 2027-01-11 13:46 / 2027-01-21 04:51
+     r6c_vertical_parallel_bofn3_generous_s10_bound_h-0.25 (job 2): day 1458/1826, advancing, gains [46, 73, 65, 53, 42, 42], p 3.76, err 0, ckpt 2026-12-25 02:03, finish last/trend 2027-01-01 22:41 / 2027-01-03 16:42
+     r6c_vertical_parallel_bofn3_generous_s5_bound_h-0.25 (job 2): day 1520/1826, advancing, gains [43, 41, 43, 58, 53, 47], p 0, err 0, ckpt 2026-12-25 01:44, finish last/trend 2026-12-31 04:40 / 2027-01-01 01:40
+     r6c_vertical_parallel_bofn3_generous_s11_bound_h-1.0 (job 3): day 1115/1826, advancing, gains [33, 30, 27, 24, 26, 27], p 1.04, err 0, ckpt 2026-12-25 00:43, finish last/trend 2027-01-17 15:32 / 2027-02-03 06:32
+     r6c_vertical_parallel_bofn3_generous_s6_bound_h-1.0 (job 3): day 1362/1826, advancing, gains [44, 37, 34, 31, 30, 29], p 2.48, err 0, ckpt 2026-12-25 01:18, finish last/trend 2027-01-08 00:31 / 2027-01-13 06:31
+     r6c_vertical_parallel_bofn3_generous_s11_bound_h-0.25 (job 3): day 1481/1826, advancing, gains [61, 55, 47, 37, 39, 37], p 3.32, err 0, ckpt 2026-12-25 00:34, finish last/trend 2027-01-02 18:31 / 2027-01-04 12:31
+     r6c_vertical_parallel_bofn3_generous_s6_bound_h-0.25 (job 3): day 1575/1826, advancing, gains [47, 39, 43, 39, 36, 52], p 0, err 0, ckpt 2026-12-25 00:52, finish last/trend 2026-12-29 09:30 / 2026-12-30 06:30
+     r6c_vertical_parallel_bofn3_generous_s1_bound_h-1.0 (job 4): day 1114/1826, advancing, gains [34, 29, 28, 17, 24, 23], p 2.95, err 0, ckpt 2026-12-24 05:21, finish last/trend 2027-01-21 14:31 / 2027-02-11 16:32
+     r6c_vertical_parallel_bofn3_generous_s7_bound_h-1.0 (job 4): day 1377/1826, advancing, gains [49, 43, 44, 25, 41, 32], p 2.43, err 0, ckpt 2026-12-24 05:40, finish last/trend 2027-01-06 22:31 / 2027-01-10 14:31
+     r6c_vertical_parallel_bofn3_generous_s1_bound_h-0.25 (job 4): day 1395/1826, advancing, gains [51, 47, 45, 43, 41, 32], p 2.56, err 0, ckpt 2026-12-24 05:15, finish last/trend 2027-01-06 00:31 / 2027-01-09 16:31
+     r6c_vertical_parallel_bofn3_generous_s7_bound_h-0.25 (job 4): day 1583/1826, advancing, gains [59, 59, 56, 53, 50, 43], p 2.03, err 0, ckpt 2026-12-24 04:52, finish last/trend 2026-12-29 16:31 / 2026-12-30 14:31
+     r6c_vertical_parallel_bofn3_generous_s2_bound_h-1.0 (job 5): day 1182/1826, advancing, gains [29, 27, 25, 24, 25, 25], p 0.71, err 0, ckpt 2026-12-25 01:00, finish last/trend 2027-01-16 18:53 / 2027-01-30 19:07
+     r6c_vertical_parallel_bofn3_generous_s8_bound_h-1.0 (job 5): day 1282/1826, advancing, gains [38, 33, 31, 27, 27, 25], p 2.97, err 0, ckpt 2026-12-25 01:16, finish last/trend 2027-01-13 06:49 / 2027-01-22 00:58
+     r6c_vertical_parallel_bofn3_generous_s2_bound_h-0.25 (job 5): day 1440/1826, advancing, gains [52, 45, 44, 36, 37, 37], p 1.96, err 0, ckpt 2026-12-25 01:05, finish last/trend 2027-01-03 15:39 / 2027-01-06 06:42
+     r6c_vertical_parallel_bofn3_generous_s8_bound_h-0.25 (job 5): day 1562/1826, advancing, gains [50, 42, 53, 55, 49, 37], p 0.85, err 0, ckpt 2026-12-25 00:36, finish last/trend 2027-01-01 00:37 / 2027-01-01 21:37
+     r6c_vertical_parallel_bofn3_generous_s3_bound_h-1.0 (job 6): day 1196/1826, advancing, gains [35, 30, 30, 26, 28, 25], p 1.75, err 0, ckpt 2026-12-25 01:47, finish last/trend 2027-01-16 22:01 / 2027-01-30 02:28
+     r6c_vertical_parallel_bofn3_generous_s9_bound_h-1.0 (job 6): day 1127/1826, advancing, gains [32, 30, 30, 31, 25, 25], p 1.98, err 0, ckpt 2026-12-25 02:18, finish last/trend 2027-01-18 16:13 / 2027-02-05 06:08
+     r6c_vertical_parallel_bofn3_generous_s3_bound_h-0.25 (job 6): day 1371/1826, advancing, gains [47, 43, 41, 37, 36, 34], p 2.02, err 0, ckpt 2026-12-25 02:07, finish last/trend 2027-01-06 08:52 / 2027-01-09 21:15
+     r6c_vertical_parallel_bofn3_generous_s9_bound_h-0.25 (job 6): day 1358/1826, advancing, gains [45, 40, 35, 38, 37, 33], p 1.13, err 0, ckpt 2026-12-25 01:47, finish last/trend 2027-01-07 05:58 / 2027-01-11 15:27
+== decade_pkgfn3: 0/12 rows; cpu_h 3830 (planned None); tasks 54 {'FAILED': 6, 'CANCELLED': 4, 'OUT_OF_MEMORY': 2, 'COMPLETED': 39, 'RUNNING': 3}; first 2026-12-11T05:47:23; last end 2026-12-24T10:45:16
+   unfinished days min/med/max 1278/1402/1745; horizons [3652]
+   last-wave gain (advancing runs) min/med/max 30/41/54
+   p median 2.75; states {'advancing': 12}
+   finish (last run) at last pace: 2027-03-05 00:18; trend: some never (<400 waves)
+   job 1: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T101148Z
+   job 2: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T111147Z
+   job 3: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T101030Z
+     r6c_vertical_parallel_pkgfn3_generous_s0_d3652 (job 1): day 1548/3652, advancing, gains [65, 64, 54, 48, 44, 40], p 3.33, err 0, ckpt 2026-12-24 09:25, finish last/trend 2027-02-10 23:11 / 2027-08-07 19:11
+     r6c_vertical_parallel_pkgfn3_generous_s1_d3652 (job 1): day 1334/3652, advancing, gains [49, 45, 41, 39, 32, 34], p 2.66, err 0, ckpt 2026-12-24 09:37, finish last/trend 2027-02-25 15:11 / -
+     r6c_vertical_parallel_pkgfn3_generous_s4_d3652 (job 1): day 1278/3652, advancing, gains [84, 57, 51, 41, 37, 32], p 3.97, err 0, ckpt 2026-12-24 09:31, finish last/trend 2027-03-03 03:11 / -
+     r6c_vertical_parallel_pkgfn3_generous_s7_d3652 (job 1): day 1372/3652, advancing, gains [64, 37, 35, 44, 46, 43], p 0, err 0, ckpt 2026-12-24 09:15, finish last/trend 2027-02-11 21:11 / 2027-10-19 05:11
+     r6c_vertical_parallel_pkgfn3_generous_s10_d3652 (job 2): day 1407/3652, advancing, gains [54, 47, 42, 40, 48, 42], p 0.29, err 0, ckpt 2026-12-24 10:45, finish last/trend 2027-02-11 22:16 / 2027-10-04 14:37
+     r6c_vertical_parallel_pkgfn3_generous_s2_d3652 (job 2): day 1404/3652, advancing, gains [56, 54, 48, 46, 40, 36], p 2.84, err 0, ckpt 2026-12-24 10:40, finish last/trend 2027-02-20 04:16 / 2027-11-24 00:42
+     r6c_vertical_parallel_pkgfn3_generous_s5_d3652 (job 2): day 1399/3652, advancing, gains [61, 67, 52, 49, 45, 37], p 3.45, err 0, ckpt 2026-12-24 10:33, finish last/trend 2027-02-18 08:16 / 2027-11-17 14:41
+     r6c_vertical_parallel_pkgfn3_generous_s8_d3652 (job 2): day 1369/3652, advancing, gains [48, 43, 39, 40, 33, 30], p 2.99, err 0, ckpt 2026-12-24 10:43, finish last/trend 2027-03-05 00:18 / -
+     r6c_vertical_parallel_pkgfn3_generous_s11_d3652 (job 3): day 1414/3652, advancing, gains [35, 35, 37, 31, 42, 46], p 0, err 0, ckpt 2026-12-24 09:14, finish last/trend 2027-02-07 07:08 / 2027-09-06 02:56
+     r6c_vertical_parallel_pkgfn3_generous_s3_d3652 (job 3): day 1395/3652, advancing, gains [53, 41, 44, 38, 39, 44], p 0, err 0, ckpt 2026-12-24 09:47, finish last/trend 2027-02-10 01:07 / 2027-09-29 00:55
+     r6c_vertical_parallel_pkgfn3_generous_s6_d3652 (job 3): day 1639/3652, advancing, gains [70, 61, 59, 44, 42, 42], p 3.42, err 0, ckpt 2026-12-24 09:30, finish last/trend 2027-02-06 09:08 / 2027-06-24 19:00
+     r6c_vertical_parallel_pkgfn3_generous_s9_d3652 (job 3): day 1745/3652, advancing, gains [50, 54, 52, 48, 45, 54], p 0.5, err 0, ckpt 2026-12-24 09:34, finish last/trend 2027-01-26 09:08 / 2027-04-21 15:04
+== decade_bofn3: 0/12 rows; cpu_h 3834 (planned None); tasks 51 {'FAILED': 6, 'CANCELLED': 3, 'COMPLETED': 39, 'RUNNING': 3}; first 2026-12-11T05:50:02; last end 2026-12-24T10:59:23
+   unfinished days min/med/max 1194/1310/1463; horizons [3652]
+   last-wave gain (advancing runs) min/med/max 28/30/39
+   p median 2.24; states {'advancing': 12}
+   finish (last run) at last pace: 2027-03-12 08:28; trend: some never (<400 waves)
+   job 1: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T101741Z
+   job 2: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T101528Z
+   job 3: 0/4 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T111622Z
+     r6c_vertical_parallel_bofn3_generous_s0_d3652 (job 1): day 1370/3652, advancing, gains [57, 53, 43, 42, 38, 28], p 4.26, err 0, ckpt 2026-12-24 09:47, finish last/trend 2027-03-09 13:41 / 2027-11-06 15:01
+     r6c_vertical_parallel_bofn3_generous_s1_d3652 (job 1): day 1263/3652, advancing, gains [52, 45, 41, 44, 38, 30], p 2.47, err 0, ckpt 2026-12-24 09:45, finish last/trend 2027-03-07 17:41 / 2027-12-17 21:14
+     r6c_vertical_parallel_bofn3_generous_s4_d3652 (job 1): day 1421/3652, advancing, gains [59, 57, 55, 43, 40, 31], p 4.32, err 0, ckpt 2026-12-24 09:24, finish last/trend 2027-02-28 09:38 / 2027-09-12 14:43
+     r6c_vertical_parallel_bofn3_generous_s7_d3652 (job 1): day 1463/3652, advancing, gains [61, 55, 52, 42, 42, 37], p 3.0, err 0, ckpt 2026-12-24 09:29, finish last/trend 2027-02-17 09:35 / 2027-07-17 18:24
+     r6c_vertical_parallel_bofn3_generous_s10_d3652 (job 2): day 1194/3652, advancing, gains [36, 36, 35, 31, 33, 35], p 0.41, err 0, ckpt 2026-12-24 09:40, finish last/trend 2027-02-27 11:27 / 2027-12-09 14:18
+     r6c_vertical_parallel_bofn3_generous_s2_d3652 (job 2): day 1356/3652, advancing, gains [47, 37, 34, 35, 28, 30], p 2.39, err 0, ckpt 2026-12-24 09:59, finish last/trend 2027-03-04 23:28 / 2027-10-23 20:10
+     r6c_vertical_parallel_bofn3_generous_s5_d3652 (job 2): day 1257/3652, advancing, gains [38, 41, 37, 34, 34, 30], p 2.37, err 0, ckpt 2026-12-24 09:30, finish last/trend 2027-03-07 17:28 / 2027-12-22 10:21
+     r6c_vertical_parallel_bofn3_generous_s8_d3652 (job 2): day 1263/3652, advancing, gains [38, 37, 43, 37, 33, 32], p 1.7, err 0, ckpt 2026-12-24 09:54, finish last/trend 2027-03-03 03:27 / 2027-11-25 20:16
+     r6c_vertical_parallel_bofn3_generous_s11_d3652 (job 3): day 1217/3652, advancing, gains [34, 37, 39, 34, 31, 30], p 2.11, err 0, ckpt 2026-12-24 10:27, finish last/trend 2027-03-09 14:28 / -
+     r6c_vertical_parallel_bofn3_generous_s3_d3652 (job 3): day 1356/3652, advancing, gains [40, 46, 54, 56, 45, 39], p 1.17, err 0, ckpt 2026-12-24 10:33, finish last/trend 2027-02-16 12:25 / 2027-08-14 06:54
+     r6c_vertical_parallel_bofn3_generous_s6_d3652 (job 3): day 1399/3652, advancing, gains [36, 37, 39, 35, 30, 35], p 1.41, err 0, ckpt 2026-12-24 10:59, finish last/trend 2027-02-22 00:25 / 2027-08-22 12:55
+     r6c_vertical_parallel_bofn3_generous_s9_d3652 (job 3): day 1211/3652, advancing, gains [36, 34, 34, 31, 27, 29], p 2.02, err 0, ckpt 2026-12-24 10:21, finish last/trend 2027-03-12 08:28 / -
+== saas_orc: 40/48 rows; cpu_h 7253 (planned None); tasks 128 {'COMPLETED': 29, 'FAILED': 84, 'TIMEOUT': 10, 'RUNNING': 4, 'CANCELLED': 1}; first 2026-12-11T06:39:55; last end 2026-12-25T02:17:08
+   unfinished days min/med/max 0/364/1667; horizons [1826]
+   last-wave gain (advancing runs) min/med/max 21/108/196
+   p median 4.55; states {'raises from day 0': 4, 'no save for 310 h, raises from its checkpoint': 1, 'no save for 193 h': 1, 'advancing': 2}
+   finish (last run) at last pace: 2027-01-03 07:43; trend: 2027-01-05 05:45
+   job 1: 4/7 rows, queue RUNNING, wave period 25.0 h, last wave 20261224T093730Z
+   job 2: 6/7 rows, queue None, wave period 5.0 h, last wave 20261225T013629Z
+   job 3: 5/7 rows, queue RUNNING, wave period 23.0 h, last wave 20261224T183700Z
+   job 4: 7/7 rows, queue None, wave period 23.0 h, last wave 20261222T193656Z
+   job 5: 9/10 rows, queue RUNNING, wave period 3.0 h, last wave 20261225T003725Z
+   job 6: 9/10 rows, queue RUNNING, wave period 23.0 h, last wave 20261225T003554Z
+     r6c_vertical_parallel_saasbo_generous_s14 (job 1): day 729/1826, no save for 310 h, raises from its checkpoint, gains [], p 0, err 14, ckpt 2026-12-12 05:00, finish last/trend - / -
+     r6c_vertical_parallel_gpbo_generous_s4 (job 1): day 1667/1826, no save for 193 h, gains [84, 277, 101, 84], p 0, err 0, ckpt 2026-12-17 01:57, finish last/trend - / -
+     r6c_conventional_external_saasbo_generous_s6 (job 1): day 0/1826, raises from day 0, gains [], p 0, err 11, ckpt None, finish last/trend - / -
+     r6c_vertical_parallel_saasbo_generous_s7 (job 2): day 0/1826, raises from day 0, gains [], p 0, err 34, ckpt None, finish last/trend - / -
+     r6c_vertical_parallel_saasbo_generous_s10 (job 3): day 0/1826, raises from day 0, gains [], p 0, err 15, ckpt None, finish last/trend - / -
+     r6c_vertical_parallel_saasbo_generous_s8 (job 3): day 1633/1826, advancing, gains [540, 207, 80, 106, 29, 21], p 9.11, err 0, ckpt 2026-12-24 18:03, finish last/trend 2027-01-03 07:43 / 2027-01-05 05:45
+     r6c_conventional_external_saasbo_generous_s4 (job 5): day 0/1826, raises from day 0, gains [], p 0, err 29, ckpt None, finish last/trend - / -
+     r6c_vertical_parallel_saasbo_generous_s5 (job 6): day 1478/1826, advancing, gains [19, 18, 413, 80, 123, 196], p 0, err 0, ckpt 2026-12-25 00:06, finish last/trend 2026-12-26 21:36 / 2026-12-27 20:38
+== saas_max: 4/24 rows; cpu_h 4914 (planned None); tasks 64 {'FAILED': 20, 'COMPLETED': 39, 'TIMEOUT': 1, 'RUNNING': 4}; first 2026-12-11T05:53:44; last end 2026-12-24T16:45:53
+   unfinished days min/med/max 0/719/1267; horizons [1826]
+   last-wave gain (advancing runs) min/med/max 8/21/243
+   p median 2.68; states {'not started': 3, 'raises from day 0': 4, 'advancing': 13}
+   finish (last run) at last pace: 2027-05-08 17:46; trend: some never (<400 waves)
+   job 1: 1/6 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T132050Z
+   job 2: 1/6 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T152029Z
+   job 3: 1/6 rows, queue RUNNING, wave period 22.0 h, last wave 20261224T132049Z
+   job 4: 1/6 rows, queue RUNNING, wave period 23.0 h, last wave 20261224T172126Z
+     r6c_vertical_parallel_saasbo_generous_s0_saas_max_h-1.0 (job 1): day 1101/1826, advancing, gains [27, 15, 16, 15, 10, 11], p 8.37, err 0, ckpt 2026-12-24 12:30, finish last/trend 2027-02-23 00:37 / 2027-05-09 04:57
+     r6c_vertical_parallel_saasbo_generous_s2_saas_max_h-1.0 (job 1): day 1259/1826, advancing, gains [89, 53, 63, 36, 25, 16], p 8.84, err 0, ckpt 2026-12-24 11:23, finish last/trend 2027-01-26 12:29 / 2027-02-20 06:36
+     r6c_vertical_parallel_saasbo_generous_s6_saas_max_h-1.0 (job 1): day 1146/1826, advancing, gains [100, 52, 66, 58, 38, 41], p 1.87, err 0, ckpt 2026-12-24 11:37, finish last/trend 2027-01-09 02:24 / 2027-01-24 16:29
+     r6c_vertical_parallel_saasbo_generous_s2_saas_max_h-0.25 (job 1): day 808/1826, advancing, gains [133, 97, 124], p 0.25, err 0, ckpt 2026-12-24 11:24, finish last/trend 2027-01-01 18:22 / 2027-01-23 18:28
+     r6c_vertical_parallel_saasbo_generous_s6_saas_max_h-0.25 (job 1): day 0/1826, not started, gains [], p 0, err 0, ckpt None, finish last/trend - / -
+     r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-1.0 (job 2): day 0/1826, raises from day 0, gains [], p 0, err 16, ckpt None, finish last/trend - / -
+     r6c_vertical_parallel_saasbo_generous_s3_saas_max_h-1.0 (job 2): day 810/1826, advancing, gains [53, 67, 14, 17, 23, 21], p 7.72, err 0, ckpt 2026-12-24 14:51, finish last/trend 2027-02-07 12:30 / 2027-06-24 03:03
+     r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-1.0 (job 2): day 0/1826, raises from day 0, gains [], p 0, err 14, ckpt None, finish last/trend - / -
+     r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-0.25 (job 2): day 0/1826, raises from day 0, gains [], p 0, err 14, ckpt None, finish last/trend - / -
+     r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-0.25 (job 2): day 0/1826, raises from day 0, gains [], p 0, err 13, ckpt None, finish last/trend - / -
+     r6c_vertical_parallel_saasbo_generous_s11_saas_max_h-1.0 (job 3): day 736/1826, advancing, gains [25, 24, 25, 17, 12, 8], p 10.77, err 0, ckpt 2026-12-24 11:58, finish last/trend 2027-04-29 02:52 / -
+     r6c_vertical_parallel_saasbo_generous_s4_saas_max_h-1.0 (job 3): day 729/1826, advancing, gains [24, 29, 37, 40, 22, 21], p 2.19, err 0, ckpt 2026-12-24 12:28, finish last/trend 2027-02-11 02:32 / 2027-08-26 07:22
+     r6c_vertical_parallel_saasbo_generous_s8_saas_max_h-1.0 (job 3): day 709/1826, advancing, gains [19, 16, 12, 16, 18, 10], p 2.32, err 0, ckpt 2026-12-24 11:46, finish last/trend 2027-04-06 04:46 / -
+     r6c_vertical_parallel_saasbo_generous_s4_saas_max_h-0.25 (job 3): day 452/1826, advancing, gains [102, 32], p 0, err 0, ckpt 2026-12-24 11:25, finish last/trend 2027-02-01 22:30 / -
+     r6c_vertical_parallel_saasbo_generous_s8_saas_max_h-0.25 (job 3): day 0/1826, not started, gains [], p 0, err 0, ckpt None, finish last/trend - / -
+     r6c_vertical_parallel_saasbo_generous_s1_saas_max_h-1.0 (job 4): day 941/1826, advancing, gains [10, 46, 106, 50, 51, 48], p 0.66, err 0, ckpt 2026-12-24 15:56, finish last/trend 2027-01-11 20:16 / 2027-02-15 08:07
+     r6c_vertical_parallel_saasbo_generous_s5_saas_max_h-1.0 (job 4): day 702/1826, advancing, gains [7, 14, 21, 10, 8, 8], p 10.7, err 0, ckpt 2026-12-24 15:50, finish last/trend 2027-05-08 17:46 / -
+     r6c_vertical_parallel_saasbo_generous_s9_saas_max_h-1.0 (job 4): day 936/1826, advancing, gains [19, 15, 40, 13, 18, 15], p 3.04, err 0, ckpt 2026-12-24 16:45, finish last/trend 2027-02-20 03:06 / 2027-06-16 01:36
+     r6c_vertical_parallel_saasbo_generous_s5_saas_max_h-0.25 (job 4): day 1267/1826, advancing, gains [96, 30, 460, 243], p 0, err 0, ckpt 2026-12-24 15:25, finish last/trend 2026-12-27 12:20 / 2026-12-28 11:20
+     r6c_vertical_parallel_saasbo_generous_s9_saas_max_h-0.25 (job 4): day 0/1826, not started, gains [], p 0, err 0, ckpt None, finish last/trend - / -
+== saas_bofn: 12/12 rows; cpu_h 460 (planned None); tasks 6 {'COMPLETED': 6}; first 2026-12-11T07:00:40; last end 2026-12-13T02:29:25
+   job 1: 4/4 rows, queue None, wave period None h, last wave 20261212T064726Z
+   job 2: 4/4 rows, queue None, wave period None h, last wave 20261212T064727Z
+   job 3: 4/4 rows, queue None, wave period None h, last wave 20261212T064529Z
+== tier2_orc: 224/224 rows; cpu_h 7101 (planned None); tasks 125 {'CANCELLED': 14, 'OUT_OF_MEMORY': 17, 'COMPLETED': 88, 'FAILED': 6}; first 2026-12-11T06:57:43; last end 2026-12-15T23:11:32
+   job 1: 11/11 rows, queue None, wave period None h, last wave 20261214T084124Z
+   job 2: 11/11 rows, queue None, wave period None h, last wave 20261215T034132Z
+   job 3: 11/11 rows, queue None, wave period None h, last wave 20261215T064117Z
+   job 4: 11/11 rows, queue None, wave period None h, last wave 20261214T074139Z
+   job 5: 11/11 rows, queue None, wave period None h, last wave 20261214T044115Z
+   job 6: 11/11 rows, queue None, wave period None h, last wave 20261214T074121Z
+   job 7: 11/11 rows, queue None, wave period None h, last wave 20261215T074242Z
+   job 8: 11/11 rows, queue None, wave period None h, last wave 20261213T104404Z
+   job 9: 11/11 rows, queue None, wave period None h, last wave 20261213T094113Z
+   job 10: 11/11 rows, queue None, wave period None h, last wave 20261215T034131Z
+   job 11: 11/11 rows, queue None, wave period None h, last wave 20261214T044102Z
+   job 12: 10/10 rows, queue None, wave period None h, last wave 20261214T044107Z
+   job 13: 10/10 rows, queue None, wave period None h, last wave 20261214T044114Z
+   job 14: 10/10 rows, queue None, wave period None h, last wave 20261214T054144Z
+   job 15: 11/11 rows, queue None, wave period None h, last wave 20261214T044225Z
+   job 16: 11/11 rows, queue None, wave period None h, last wave 20261215T044121Z
+   job 17: 11/11 rows, queue None, wave period None h, last wave 20261215T044127Z
+   job 18: 10/10 rows, queue None, wave period None h, last wave 20261214T074122Z
+   job 19: 10/10 rows, queue None, wave period None h, last wave 20261214T074117Z
+   job 20: 10/10 rows, queue None, wave period None h, last wave 20261214T084448Z
+   job 21: 10/10 rows, queue None, wave period None h, last wave 20261214T044227Z
+== tier3_orc: 64/64 rows; cpu_h 2910 (planned None); tasks 57 {'CANCELLED': 16, 'OUT_OF_MEMORY': 2, 'COMPLETED': 39}; first 2026-12-11T07:38:53; last end 2026-12-14T01:42:31
+   job 1: 4/4 rows, queue None, wave period None h, last wave 20261212T100056Z
+   job 2: 4/4 rows, queue None, wave period None h, last wave 20261212T070103Z
+   job 3: 4/4 rows, queue None, wave period None h, last wave 20261213T075653Z
+   job 4: 4/4 rows, queue None, wave period None h, last wave 20261213T090054Z
+   job 5: 4/4 rows, queue None, wave period None h, last wave 20261212T070059Z
+   job 6: 4/4 rows, queue None, wave period None h, last wave 20261213T072242Z
+   job 7: 4/4 rows, queue None, wave period None h, last wave 20261212T070103Z
+   job 8: 4/4 rows, queue None, wave period None h, last wave 20261213T075758Z
+   job 9: 4/4 rows, queue None, wave period None h, last wave 20261212T071652Z
+   job 10: 4/4 rows, queue None, wave period None h, last wave 20261213T075901Z
+   job 11: 4/4 rows, queue None, wave period None h, last wave 20261213T080701Z
+   job 12: 4/4 rows, queue None, wave period None h, last wave 20261212T073031Z
+   job 13: 4/4 rows, queue None, wave period None h, last wave 20261212T073032Z
+   job 14: 4/4 rows, queue None, wave period None h, last wave 20261212T073027Z
+   job 15: 4/4 rows, queue None, wave period None h, last wave 20261213T080730Z
+   job 16: 4/4 rows, queue None, wave period None h, last wave 20261212T073811Z
+== tier4_orc: 128/128 rows; cpu_h 5380 (planned None); tasks 93 {'CANCELLED': 16, 'OUT_OF_MEMORY': 9, 'COMPLETED': 68}; first 2026-12-11T07:15:01; last end 2026-12-15T12:37:00
+   job 1: 8/8 rows, queue None, wave period None h, last wave 20261213T105126Z
+   job 2: 8/8 rows, queue None, wave period None h, last wave 20261213T095544Z
+   job 3: 8/8 rows, queue None, wave period None h, last wave 20261214T105046Z
+   job 4: 8/8 rows, queue None, wave period None h, last wave 20261214T125054Z
+   job 5: 8/8 rows, queue None, wave period None h, last wave 20261214T045214Z
+   job 6: 8/8 rows, queue None, wave period None h, last wave 20261214T045103Z
+   job 7: 8/8 rows, queue None, wave period None h, last wave 20261215T045104Z
+   job 8: 8/8 rows, queue None, wave period None h, last wave 20261215T045114Z
+   job 9: 8/8 rows, queue None, wave period None h, last wave 20261214T095139Z
+   job 10: 8/8 rows, queue None, wave period None h, last wave 20261214T075056Z
+   job 11: 8/8 rows, queue None, wave period None h, last wave 20261215T045131Z
+   job 12: 8/8 rows, queue None, wave period None h, last wave 20261214T080029Z
+   job 13: 8/8 rows, queue None, wave period None h, last wave 20261215T065111Z
+   job 14: 8/8 rows, queue None, wave period None h, last wave 20261214T065108Z
+   job 15: 8/8 rows, queue None, wave period None h, last wave 20261215T045129Z
+   job 16: 8/8 rows, queue None, wave period None h, last wave 20261215T045134Z
+== tier5_orc: 32/32 rows; cpu_h 1548 (planned None); tasks 36 {'CANCELLED': 8, 'FAILED': 6, 'COMPLETED': 22}; first 2026-12-11T07:22:20; last end 2026-12-13T23:26:33
+   job 1: 4/4 rows, queue None, wave period None h, last wave 20261212T065545Z
+   job 2: 4/4 rows, queue None, wave period None h, last wave 20261213T071649Z
+   job 3: 4/4 rows, queue None, wave period None h, last wave 20261213T080852Z
+   job 4: 4/4 rows, queue None, wave period None h, last wave 20261213T073553Z
+   job 5: 4/4 rows, queue None, wave period None h, last wave 20261213T073744Z
+   job 6: 4/4 rows, queue None, wave period None h, last wave 20261212T065610Z
+   job 7: 4/4 rows, queue None, wave period None h, last wave 20261213T074240Z
+   job 8: 4/4 rows, queue None, wave period None h, last wave 20261213T075546Z
