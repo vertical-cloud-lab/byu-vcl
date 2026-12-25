@@ -1,0 +1,23 @@
+{
+ "plan": "tier1",
+ "job": 14,
+ "slice": "tier1-14",
+ "runs": {
+  "r6_vertical_parallel_pkgfn3_lean_s7": "row (an earlier wave)",
+  "r6_vertical_parallel_pkgfn3_reorder_s7": "row (an earlier wave)",
+  "r6_vertical_parallel_bofn3_lean_s7": "row",
+  "r6_vertical_parallel_bofn3_reorder_s7": "row",
+  "r6_conventional_external_pkgfn3_lean_s7": "row (an earlier wave)",
+  "r6_conventional_external_pkgfn3_reorder_s7": "row (an earlier wave)",
+  "r6_conventional_external_bofn3_lean_s7": "row (an earlier wave)",
+  "r6_conventional_external_bofn3_reorder_s7": "row (an earlier wave)",
+  "r6_vertical_parallel_fast_lean_s7": "row (an earlier wave)",
+  "r6_vertical_parallel_fast_reorder_s7": "row (an earlier wave)",
+  "r6_conventional_external_fast_lean_s7": "row (an earlier wave)",
+  "r6_conventional_external_fast_reorder_s7": "row (an earlier wave)"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 2,
+ "n_waiting": 0
+}

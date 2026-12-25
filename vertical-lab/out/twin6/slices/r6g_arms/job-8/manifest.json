@@ -1,0 +1,16 @@
+{
+ "plan": "r6g_arms",
+ "job": 8,
+ "slice": "r6g_arms-8",
+ "runs": {
+  "r6g_conventional_external_pkgfn3_generous_s15": "row (an earlier wave)",
+  "r6g_conventional_external_bofn3_generous_s11": "row",
+  "r6g_conventional_external_bofn3_generous_s5": "row",
+  "r6g_conventional_external_expert_generous_s9": "row (an earlier wave)",
+  "r6g_vertical_parallel_expert_generous_s9": "row (an earlier wave)"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 2,
+ "n_waiting": 0
+}

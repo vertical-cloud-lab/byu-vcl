@@ -1,0 +1,7 @@
+6 ids, 0 already done, 6 to run (0 carried on from a checkpoint)
+  decade r6c_vertical_parallel_fast_generous_s10_d3652: Al 0.831 Cu 0.757 (10027.4 s; 10055 s in)
+  decade r6c_conventional_external_pkgfn3_generous_s3_d3652: Al 0.836 Cu 0.704 (10820.7 s; 10826 s in)
+  decade r6c_conventional_external_bofn3_generous_s3_d3652: Al 0.852 Cu 0.703 (11868.4 s; 11873 s in)
+  decade r6c_conventional_external_fast_generous_s3_d3652: Al 0.806 Cu 0.741 (5181.6 s; 16019 s in)
+  decade r6c_conventional_external_bofn3_generous_s10_d3652: Al 0.830 Cu 0.668 (17537.2 s; 17541 s in)
+  decade r6c_vertical_parallel_fast_generous_s7_d3652: Al 0.815 Cu 0.740 (7936.5 s; 18025 s in)

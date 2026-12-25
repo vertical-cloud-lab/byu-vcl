@@ -1,0 +1,23 @@
+{
+ "factors": {
+  "vertical": {
+   "r6d_over_r6b": 1.007,
+   "consum_over_none": 0.904,
+   "median_cpu_s": {
+    "on2y": 101.45,
+    "no-consum": 112.25,
+    "r6b": 100.7
+   }
+  },
+  "conventional": {
+   "r6d_over_r6b": 1.244,
+   "consum_over_none": 1.049,
+   "median_cpu_s": {
+    "on2y": 32.400000000000006,
+    "no-consum": 30.9,
+    "r6b": 26.05
+   }
+  }
+ },
+ "same_rows": true
+}

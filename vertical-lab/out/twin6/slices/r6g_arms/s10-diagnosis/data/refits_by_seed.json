@@ -1,0 +1,718 @@
+[
+ {
+  "policy": "bofn3",
+  "seed": 4,
+  "rows_end": 3726,
+  "max_call_h": 3.2214,
+  "refit_n": 3563,
+  "next_refit": 4988,
+  "short": 1262,
+  "fits": 190,
+  "fit_s": 13147.245,
+  "cpu_s": 19157.6,
+  "segments": [
+   [
+    "Xeon 6975P-C",
+    0.0,
+    1760.0,
+    18715.8
+   ],
+   [
+    "9V45",
+    1760.0,
+    1826.0,
+    441.8
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 9,
+  "rows_end": 3483,
+  "max_call_h": 2.7795,
+  "refit_n": 3392,
+  "next_refit": 4749,
+  "short": 1266,
+  "fits": 187,
+  "fit_s": 13630.439,
+  "cpu_s": 19291.2,
+  "segments": [
+   [
+    "Xeon 6975P-C",
+    0.0,
+    1754.0,
+    18773.8
+   ],
+   [
+    "9V74",
+    1754.0,
+    1826.0,
+    517.4
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 14,
+  "rows_end": 3402,
+  "max_call_h": 2.6704,
+  "refit_n": 3347,
+  "next_refit": 4686,
+  "short": 1284,
+  "fits": 189,
+  "fit_s": 14256.294,
+  "cpu_s": 19363.7,
+  "segments": [
+   [
+    "9V45",
+    0.0,
+    1800.0,
+    19177.3
+   ],
+   [
+    "9V74",
+    1800.0,
+    1826.0,
+    186.4
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 9,
+  "rows_end": 3663,
+  "max_call_h": 1.9503,
+  "refit_n": 3014,
+  "next_refit": 4220,
+  "short": 557,
+  "fits": 195,
+  "fit_s": 10964.575,
+  "cpu_s": 18214.9,
+  "segments": [
+   [
+    "9V74",
+    0.0,
+    1826,
+    18214.9
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 8,
+  "rows_end": 3807,
+  "max_call_h": 1.7479,
+  "refit_n": 2906,
+  "next_refit": 4069,
+  "short": 262,
+  "fits": 187,
+  "fit_s": 11748.263,
+  "cpu_s": 23560.9,
+  "segments": [
+   [
+    "7763",
+    0.0,
+    1472.0,
+    19105.0
+   ],
+   [
+    "7763",
+    1472.0,
+    1826.0,
+    4455.9
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 7,
+  "rows_end": 3825,
+  "max_call_h": 1.7483,
+  "refit_n": 2906,
+  "next_refit": 4069,
+  "short": 244,
+  "fits": 193,
+  "fit_s": 10927.424,
+  "cpu_s": 22404.3,
+  "segments": [
+   [
+    "Xeon 8573C",
+    0.0,
+    1471.0,
+    18551.4
+   ],
+   [
+    "7763",
+    1471.0,
+    1826.0,
+    3852.9
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 10,
+  "rows_end": 3852,
+  "max_call_h": 1.7317,
+  "refit_n": 2897,
+  "next_refit": 4056,
+  "short": 204,
+  "fits": 192,
+  "fit_s": 15670.4,
+  "cpu_s": 28808.1,
+  "segments": [
+   [
+    "7763",
+    0.0,
+    1306.0,
+    18157.4
+   ],
+   [
+    "Xeon 6975P-C",
+    1306.0,
+    1826.0,
+    10650.7
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 2,
+  "rows_end": 2871,
+  "max_call_h": 1.6841,
+  "refit_n": 2870,
+  "next_refit": 4018,
+  "short": 1147,
+  "fits": 183,
+  "fit_s": 9240.926,
+  "cpu_s": 15543.5,
+  "segments": [
+   [
+    "Xeon 8573C",
+    0.0,
+    1826,
+    15543.5
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 0,
+  "rows_end": 3375,
+  "max_call_h": 1.6681,
+  "refit_n": 2861,
+  "next_refit": 4006,
+  "short": 631,
+  "fits": 200,
+  "fit_s": 10448.275,
+  "cpu_s": 19574.2,
+  "segments": [
+   [
+    "7763",
+    0.0,
+    1696.0,
+    18701.9
+   ],
+   [
+    "9V45",
+    1696.0,
+    1826.0,
+    872.3
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 5,
+  "rows_end": 3483,
+  "max_call_h": 1.668,
+  "refit_n": 2861,
+  "next_refit": 4006,
+  "short": 523,
+  "fits": 182,
+  "fit_s": 11669.084,
+  "cpu_s": 20277.5,
+  "segments": [
+   [
+    "9V74",
+    0.0,
+    1536.0,
+    18628.9
+   ],
+   [
+    "Xeon 6975P-C",
+    1536.0,
+    1826.0,
+    1648.6
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 0,
+  "rows_end": 3681,
+  "max_call_h": 1.5604,
+  "refit_n": 2798,
+  "next_refit": 3918,
+  "short": 237,
+  "fits": 191,
+  "fit_s": 6150.982,
+  "cpu_s": 13476.4,
+  "segments": [
+   [
+    "Xeon 6975P-C",
+    0.0,
+    1826,
+    13476.4
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 15,
+  "rows_end": 3735,
+  "max_call_h": 1.5612,
+  "refit_n": 2798,
+  "next_refit": 3918,
+  "short": 183,
+  "fits": 201,
+  "fit_s": 9106.949,
+  "cpu_s": 20179.7,
+  "segments": [
+   [
+    "7763",
+    0.0,
+    1696.0,
+    18691.1
+   ],
+   [
+    "9V74",
+    1696.0,
+    1826.0,
+    1488.6
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 3,
+  "rows_end": 3672,
+  "max_call_h": 1.5454,
+  "refit_n": 2789,
+  "next_refit": 3905,
+  "short": 233,
+  "fits": 183,
+  "fit_s": 7131.382,
+  "cpu_s": 14370.1,
+  "segments": [
+   [
+    "Xeon 6973P-C",
+    0.0,
+    1826,
+    14370.1
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 8,
+  "rows_end": 3672,
+  "max_call_h": 1.5306,
+  "refit_n": 2780,
+  "next_refit": 3892,
+  "short": 220,
+  "fits": 191,
+  "fit_s": 6952.118,
+  "cpu_s": 15331.9,
+  "segments": [
+   [
+    "9V45",
+    0.0,
+    1826,
+    15331.9
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 2,
+  "rows_end": 3177,
+  "max_call_h": 1.5304,
+  "refit_n": 2780,
+  "next_refit": 3892,
+  "short": 715,
+  "fits": 192,
+  "fit_s": 9815.38,
+  "cpu_s": 14786.1,
+  "segments": [
+   [
+    "9V45",
+    0.0,
+    1826,
+    14786.1
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 11,
+  "rows_end": 3402,
+  "max_call_h": 1.5303,
+  "refit_n": 2780,
+  "next_refit": 3892,
+  "short": 490,
+  "fits": 178,
+  "fit_s": 12338.212,
+  "cpu_s": 20200.8,
+  "segments": [
+   [
+    "9V74",
+    0.0,
+    1527.0,
+    18729.5
+   ],
+   [
+    "Xeon 6975P-C",
+    1527.0,
+    1826.0,
+    1471.3
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 6,
+  "rows_end": 2772,
+  "max_call_h": 1.5159,
+  "refit_n": 2771,
+  "next_refit": 3880,
+  "short": 1108,
+  "fits": 187,
+  "fit_s": 7642.212,
+  "cpu_s": 14141.3,
+  "segments": [
+   [
+    "Xeon 6975P-C",
+    0.0,
+    1826,
+    14141.3
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 4,
+  "rows_end": 2943,
+  "max_call_h": 1.3454,
+  "refit_n": 2663,
+  "next_refit": 3729,
+  "short": 786,
+  "fits": 194,
+  "fit_s": 11408.065,
+  "cpu_s": 20012.5,
+  "segments": [
+   [
+    "9V45",
+    0.0,
+    1699.0,
+    18407.0
+   ],
+   [
+    "7763",
+    1699.0,
+    1826.0,
+    1605.5
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 1,
+  "rows_end": 3186,
+  "max_call_h": 1.0102,
+  "refit_n": 2420,
+  "next_refit": 3389,
+  "short": 203,
+  "fits": 196,
+  "fit_s": 6414.614,
+  "cpu_s": 12966.1,
+  "segments": [
+   [
+    "9V45",
+    0.0,
+    1826,
+    12966.1
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 13,
+  "rows_end": 3321,
+  "max_call_h": 0.9764,
+  "refit_n": 2393,
+  "next_refit": 3351,
+  "short": 30,
+  "fits": 184,
+  "fit_s": 8867.876,
+  "cpu_s": 20663.6,
+  "segments": [
+   [
+    "7763",
+    0.0,
+    1373.0,
+    18158.1
+   ],
+   [
+    "Xeon 6973P-C",
+    1373.0,
+    1826.0,
+    2505.5
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 1,
+  "rows_end": 3015,
+  "max_call_h": 0.9764,
+  "refit_n": 2393,
+  "next_refit": 3351,
+  "short": 336,
+  "fits": 193,
+  "fit_s": 7305.717,
+  "cpu_s": 16075.5,
+  "segments": [
+   [
+    "Xeon 8573C",
+    0.0,
+    1826,
+    16075.5
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 12,
+  "rows_end": 2970,
+  "max_call_h": 0.9764,
+  "refit_n": 2393,
+  "next_refit": 3351,
+  "short": 381,
+  "fits": 193,
+  "fit_s": 7483.797,
+  "cpu_s": 18558.0,
+  "segments": [
+   [
+    "Xeon 8573C",
+    0.0,
+    1823.0,
+    18524.3
+   ],
+   [
+    "7763",
+    1823.0,
+    1826.0,
+    33.7
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 13,
+  "rows_end": 3276,
+  "max_call_h": 0.9764,
+  "refit_n": 2393,
+  "next_refit": 3351,
+  "short": 75,
+  "fits": 185,
+  "fit_s": 7161.497,
+  "cpu_s": 13448.1,
+  "segments": [
+   [
+    "9V45",
+    0.0,
+    1826,
+    13448.1
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 3,
+  "rows_end": 2835,
+  "max_call_h": 0.6649,
+  "refit_n": 2105,
+  "next_refit": 2948,
+  "short": 113,
+  "fits": 188,
+  "fit_s": 3664.592,
+  "cpu_s": 10376.2,
+  "segments": [
+   [
+    "9V45",
+    0.0,
+    1826,
+    10376.2
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 14,
+  "rows_end": 2394,
+  "max_call_h": 0.6069,
+  "refit_n": 2042,
+  "next_refit": 2860,
+  "short": 466,
+  "fits": 178,
+  "fit_s": 6872.038,
+  "cpu_s": 19138.2,
+  "segments": [
+   [
+    "7763",
+    0.0,
+    1634.0,
+    18128.2
+   ],
+   [
+    "Xeon 6975P-C",
+    1634.0,
+    1826.0,
+    1010.0
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 7,
+  "rows_end": 2628,
+  "max_call_h": 0.5603,
+  "refit_n": 1989,
+  "next_refit": 2785,
+  "short": 157,
+  "fits": 177,
+  "fit_s": 6999.966,
+  "cpu_s": 18977.8,
+  "segments": [
+   [
+    "7763",
+    0.0,
+    1699.0,
+    18166.8
+   ],
+   [
+    "Xeon 6973P-C",
+    1699.0,
+    1826.0,
+    811.0
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 6,
+  "rows_end": 2097,
+  "max_call_h": 0.5527,
+  "refit_n": 1980,
+  "next_refit": 2772,
+  "short": 675,
+  "fits": 175,
+  "fit_s": 4295.259,
+  "cpu_s": 13606.5,
+  "segments": [
+   [
+    "Xeon 8573C",
+    0.0,
+    1826,
+    13606.5
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 5,
+  "rows_end": 2268,
+  "max_call_h": 0.5525,
+  "refit_n": 1979,
+  "next_refit": 2772,
+  "short": 504,
+  "fits": 176,
+  "fit_s": 7609.302,
+  "cpu_s": 19908.1,
+  "segments": [
+   [
+    "7763",
+    0.0,
+    1598.0,
+    18112.8
+   ],
+   [
+    "7763",
+    1598.0,
+    1826.0,
+    1795.3
+   ]
+  ]
+ },
+ {
+  "policy": "bofn3",
+  "seed": 12,
+  "rows_end": 2556,
+  "max_call_h": 0.4877,
+  "refit_n": 1899,
+  "next_refit": 2659,
+  "short": 103,
+  "fits": 180,
+  "fit_s": 4419.867,
+  "cpu_s": 14387.2,
+  "segments": [
+   [
+    "Xeon 8573C",
+    0.0,
+    1826,
+    14387.2
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 11,
+  "rows_end": 1818,
+  "max_call_h": 0.2332,
+  "refit_n": 1485,
+  "next_refit": 2079,
+  "short": 261,
+  "fits": 178,
+  "fit_s": 2043.167,
+  "cpu_s": 9703.5,
+  "segments": [
+   [
+    "9V74",
+    0.0,
+    1826,
+    9703.5
+   ]
+  ]
+ },
+ {
+  "policy": "pkgfn3",
+  "seed": 15,
+  "rows_end": 1962,
+  "max_call_h": 0.2333,
+  "refit_n": 1485,
+  "next_refit": 2079,
+  "short": 117,
+  "fits": 179,
+  "fit_s": 1919.006,
+  "cpu_s": 10261.1,
+  "segments": [
+   [
+    "9V74",
+    0.0,
+    1826,
+    10261.1
+   ]
+  ]
+ }
+]

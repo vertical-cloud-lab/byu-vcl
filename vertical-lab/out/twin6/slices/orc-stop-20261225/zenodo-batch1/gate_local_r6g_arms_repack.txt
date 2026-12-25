@@ -1,0 +1,7 @@
+Local run of the redaction gate (vertical-cloud-lab/.github redaction_gate.py, patterns from byu-vcl transcripts.py,
+gitleaks 8.30.1) on the files that changed when r6g_arms job 3 was repacked after s10 finished: README.md,
+MANIFEST.csv, REVIEW.json, zen-r6g_arms-job-3.20261225T094854Z.tar.zst, zen-r6g_arms-plan.20261225T094854Z.tar.zst.
+The other 111 bundles are unchanged from the three partition runs in gate_local_part0-2.txt.
+
+Without REVIEW.json:  redaction gate: 0 file(s) with pattern hits, 1 other problem(s)  (the missing REVIEW.json)
+With REVIEW.json:     Redaction gate passed: 4 files scanned, no pattern hits, review says publish.

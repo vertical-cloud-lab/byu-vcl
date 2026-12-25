@@ -1,0 +1,29 @@
+{
+ "plan": "tier2",
+ "job": 17,
+ "slice": "tier2-17",
+ "runs": {
+  "r6c_conventional_external_pkgfn3_reorder_s0_no6c-stock_d730": "row",
+  "r6c_conventional_external_bofn3_generous_s13_no6c-consum_d730": "row",
+  "r6c_conventional_external_bofn3_generous_s6_no6c-consum_d730": "row",
+  "r6c_vertical_wait_fast_generous_s0_d730": "row",
+  "r6c_vertical_parallel_fast_generous_s0_no6c-consum_d730": "row",
+  "r6c_vertical_parallel_fast_reorder_s13_no6c-stock_d730": "row",
+  "r6c_vertical_external_fast_generous_s2_d730": "row",
+  "r6c_conventional_external_fast_generous_s6_no6c-consum_d730": "row",
+  "r6c_conventional_external_pkgfn3_generous_s0_hpc16_d730": "row",
+  "r6c_conventional_external_bofn3_generous_s13_hpc16_d730": "row",
+  "r6c_conventional_external_pkgfn3_generous_s6_hpc4_d730": "row",
+  "r6c_conventional_external_bofn3_generous_s2_hpc4_d730": "row",
+  "r6c_conventional_external_bofn3_generous_s2_hpc1_d730": "row",
+  "r6c_conventional_external_fast_generous_s0_hpc16_d730": "row",
+  "r6c_conventional_external_fast_generous_s2_hpc16_d730": "row",
+  "r6c_vertical_parallel_fast_generous_s13_hpc1_d730": "row",
+  "r6c_conventional_external_fast_generous_s13_hpc4_d730": "row",
+  "r6c_conventional_external_fast_generous_s6_hpc1_d730": "row"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 18,
+ "n_waiting": 0
+}

@@ -1,0 +1,213 @@
+# 2026-12-25T00:55:45Z cpu_s=207.1 rss_gb=2.826 node=m12-1-5 job=16699322
+Process 421885: ~/.conda/envs/twin6/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=8, pipe_handle=12) --multiprocessing-fork
+Python v3.14.4 (~/.conda/envs/twin6/bin/python3.14)
+
+Thread 421885 (active+gil): "MainThread"
+    _build_evaluation_coefficients (scipy/interpolate/_rbfinterp_np.py:20)
+        Arguments:
+            x: <numpy.ndarray at 0x7f70255217d0>
+            y: <numpy.ndarray at 0x7f70278ff3f0>
+            kernel: "thin_plate_spline"
+            epsilon: 1
+            powers: <numpy.ndarray at 0x7f70278ff930>
+            shift: <numpy.ndarray at 0x7f70278ff510>
+            scale: <numpy.ndarray at 0x7f70278ff570>
+            xp: <module at 0x7f7024368bd0>
+    compute_interpolation (scipy/interpolate/_rbfinterp_np.py:92)
+        Arguments:
+            x: <numpy.ndarray at 0x7f70255217d0>
+            y: <numpy.ndarray at 0x7f70278ff3f0>
+            kernel: "thin_plate_spline"
+            epsilon: 1
+            powers: <numpy.ndarray at 0x7f70278ff930>
+            shift: <numpy.ndarray at 0x7f70278ff510>
+            scale: <numpy.ndarray at 0x7f70278ff570>
+            coeffs: <numpy.ndarray at 0x7f70278ffab0>
+            xp: <module at 0x7f7024368bd0>
+    RBFInterpolator._chunk_evaluator (scipy/interpolate/_rbfinterp.py:436)
+        Arguments:
+            self: <RBFInterpolator at 0x7f70267fbcb0>
+            x: <numpy.ndarray at 0x7f70255217d0>
+            y: <numpy.ndarray at 0x7f70278ff3f0>
+            shift: <numpy.ndarray at 0x7f70278ff510>
+            scale: <numpy.ndarray at 0x7f70278ff570>
+            coeffs: <numpy.ndarray at 0x7f70278ffab0>
+            memory_budget: 1000000
+        Locals:
+            _backend: <module at 0x7f702774d030>
+            nx: 1
+            ndim: 8
+            nnei: 458
+            chunksize: 2142
+    RBFInterpolator.__call__ (scipy/interpolate/_rbfinterp.py:480)
+        Arguments:
+            self: <RBFInterpolator at 0x7f70267fbcb0>
+            x: <numpy.ndarray at 0x7f70255217d0>
+        Locals:
+            nx: 1
+            ndim: 8
+            memory_budget: 1000000
+    CuThermo.run (twin/thermo.py:229)
+        Arguments:
+            self: <CuThermo at 0x7f701e7a2350>
+            wt: {"Al": 4.096, "Fe": 0.673, "Mn": 0.859, "Ti": 0.34, "Cu": 94.032}
+        Locals:
+            f: <RBFInterpolator at 0x7f70267fbcb0>
+            _: 458
+            x: <numpy.ndarray at 0x7f70255217d0>
+    CuTruth.sim_open (twin/truth_cu.py:74)
+        Arguments:
+            self: <CuTruth at 0x7f701e703620>
+            comp: {"Al": 4.096, "Fe": 0.673, "Mn": 0.859, "Ti": 0.34, "Cu": 94.032}
+    Twin6._stream_tick (twin/round6.py:962)
+        Arguments:
+            self: <Twin6g at 0x7f702954cc20>
+            g: 35163
+        Locals:
+            hp: {"cores": 256, "node": "sim_open", "core_h": 0.05, "keep": 8192, "add_per_day": 4096, ...}
+            per_h: 5120
+            k: "onr_cu"
+            c: <Campaign6c at 0x7f701e6f82d0>
+            S: {"rng": <numpy.random._generator.Generator at 0x7f6f9656eb20>, "acc": 0.6666666663335263, ...}
+            n: 171
+            live: {162818: {"kind": "sim_open", "design": 162818, ...}, ...}
+            seed: 513514504
+            ds: [{"Ni": 0, "Al": 0, "Fe": 2.3, "Mn": 1.208960696181659, "Cr": 0, "Si": 0.07883506135965541, "Nb": 0, "Ti": 0, ...}, ...]
+            ids: [5654496, 5654497, 5654498, 5654499, 5654500, 5654501, 5654502, 5654503, 5654504, 5654505, 5654506, 5654507, 5654508, ...]
+            made: [5654496, 5654497, 5654498, 5654499, 5654500, 5654501, 5654502, 5654503, 5654504, 5654505, 5654506, 5654507, 5654508, ...]
+            d: {"Ni": 0, "Al": 4.095680802310457, "Fe": 0.672532063624657, "Mn": 0.8585902831113351, "Cr": 0, "Si": 0, "Nb": 0, ...}
+            n0: 12181
+            did: 5654570
+            comp: {"Al": 4.096, "Fe": 0.673, "Mn": 0.859, "Ti": 0.34, "Cu": 94.032}
+            proc: {"superheat_K": 117.24651899250406, "pour_mbar": 394.0963568382515, "amplitude": 0.8748206218803156, ...}
+            rec: {"kind": "sim_open", "design": 5654569, ...}
+            run: True
+            refs: <set at 0x7f702944f3e0>
+            nd: 171
+            drop: <set at 0x7f701e77ac00>
+            L: [(35140, <set at 0x7f6f9656edc0>), (35141, <set at 0x7f6f9656dc40>), (35142, <set at 0x7f6fe0e3d8c0>), (35143, ...), ...]
+            _: 35139
+    Twin6.run_async (twin/round6.py:840)
+        Arguments:
+            self: <cell at 0x7f7029625ed0>
+            verbose: False
+        Locals:
+            F: <Facility6c at 0x7f702942b620>
+            ends: [35166.20907477713, 35170, 35168.5, 35171, 35173.5, 35170.5, 35168.75, 35173, 35175.95907477713, 35196.5, 35294, 35199, ...]
+            k: "onr_cu"
+            dirty: {"flaime_al": False, "onr_cu": False}
+            last: {"flaime_al": 35154, "onr_cu": 35154}
+            keys: ["flaime_al", "onr_cu"]
+            held: {"flaime_al": {"review": [], "meeting": []}, "onr_cu": {"review": [], "meeting": []}}
+            step: 35163
+            thk: {"flaime_al": None, "onr_cu": None}
+            r: <Resource4 at 0x7f7029455610>
+            tot_b: 360000
+            start: 0
+            flush: <function at 0x7f7029487e20>
+            tr: 35090.63255132687
+            _: 1702
+            p: {"type": "lot", "id": 5523323, "design": 5349143, ...}
+            c: <Campaign6c at 0x7f701e6f82d0>
+            cls: "meeting"
+            L: []
+            sp: 348460.09415012307
+            nd: 8
+            d: {"t_h": 35031.6, "spent": 844880.0086732212, "u": 0, "design": 5837755, "ys": 301.8076691919193, ...}
+            freed: False
+            order: ["onr_cu", "flaime_al"]
+            D: {"spent": 847269.13, "asked": 0, "proposed": 0, "held": 0, "pending": 9, "st": {}}
+            v: {"key": "flaime_al", "now_h": 35154, "budget_left": inf, "spent": 847269.1322464042, ...}
+            led: {"s": 28261.221757347135, "fit_s": 9967.172256254225, "rebuild_s": 1283.416693078555, "nuts_s": 0, ...}
+            s0: 28261.221757347135
+            acts: [{"kind": "print", "lot": 5913669, ...}, {"kind": "print", "lot": 5954632, ...}, {"kind": "print", "lot": 4135074, ...}, ...]
+            now: 35154
+            s_h: 0
+    Twin.run (twin/campaign.py:1375)
+        Arguments:
+            self: <Twin6g at 0x7f702954cc20>
+            verbose: False
+    simulate (twin/bench6.py:490)
+        Arguments:
+            cfg: {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, "days": 1826, ...}
+            ckpt: <PosixPath at 0x7f7048c0a6c0>
+            stop_at: 1798325525.1827826
+            stop_day: None
+        Locals:
+            torch: <module at 0x7f704394c720>
+            ckpt6: <module at 0x7f704394e6b0>
+            R: <module at 0x7f7048c47100>
+            C: <module at 0x7f704394e7a0>
+            R6: <module at 0x7f7029507330>
+            SP: <module at 0x7f70296b7740>
+            STATS: {"fits": 1, "fit_s": 0.6627824306488037, "nuts": 0, "nuts_s": 0}
+            rid: "r6g_conventional_external_pkgfn3_generous_s10"
+            days: 1826
+            saas6: <module at 0x7f7029590630>
+            st: {"run_id": "r6g_conventional_external_pkgfn3_generous_s10", "days": 1826, "tw": <Twin6g at 0x7f702954cc20>, ...}
+            tw: <Twin6g at 0x7f702954cc20>
+            specs: {"flaime_al": <Spec at 0x7f701e7a2850>, "onr_cu": <Spec at 0x7f701e7ae3f0>}
+            pols: {"flaime_al": <PKGFN6 at 0x7f7029489400>, "onr_cu": <PKGFN6 at 0x7f701e7a0e10>}
+            code0: {"commit": "26ded0c885d57c2649ec729e3070f8816133c699", "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7", ...}
+            rng0: <Tensor at 0x7f6f96271250>
+            segments: [{"cpu": "AMD EPYC 9V45 96-Core Processor", "from_day": 0, "cpu_seconds": 18489.1, "wall_seconds": 18739, ...}]
+            k: <cell at 0x7f7043b82fb0>
+            fits0: {"fits": -178, "nuts_s": 0, "fit_s": -12521.302183628082, "nuts": 0}
+            t0: 1798159948.0768893
+            c0: 14.915048026
+            load0: (66.70361328125, 69.2900390625, 73.35205078125)
+            _stop: <function at 0x7f701e6f5c70>
+    run_one (twin/bench6.py:637)
+        Arguments:
+            cfg: {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, "days": 1826, ...}
+            name: "g_arms"
+            stop_at: 1798325525.1827826
+        Locals:
+            rid: "r6g_conventional_external_pkgfn3_generous_s10"
+            ck: <PosixPath at 0x7f7048c0a6c0>
+    _safe (twin/bench6.py:652)
+        Arguments:
+            args: ("g_arms", {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, ...}, ...)
+        Locals:
+            name: "g_arms"
+            cfg: {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, "days": 1826, ...}
+            stop_at: 1798325525.1827826
+    _process_worker (concurrent/futures/process.py:254)
+        Arguments:
+            call_queue: <_SafeQueue at 0x7f7048bbaf90>
+            result_queue: <SimpleQueue at 0x7f7043af1fd0>
+            initializer: None
+            initargs: ()
+            max_tasks: 1
+        Locals:
+            num_tasks: 1
+            exit_pid: 421885
+            call_item: <_CallItem at 0x7f7048d1c1a0>
+    BaseProcess.run (multiprocessing/process.py:108)
+        Arguments:
+            self: <SpawnProcess at 0x7f7048bbae40>
+    BaseProcess._bootstrap (multiprocessing/process.py:320)
+        Arguments:
+            self: <SpawnProcess at 0x7f7048bbae40>
+            parent_sentinel: 3
+        Locals:
+            util: <module at 0x7f7048dd3970>
+            context: <module at 0x7f7048e9ecf0>
+    _main (multiprocessing/spawn.py:135)
+        Arguments:
+            fd: 12
+            parent_sentinel: 3
+        Locals:
+            from_parent: <_io.BufferedReader at 0x7f7048e97270>
+            preparation_data: {"log_to_stderr": False, "authkey": <AuthenticationString at 0x7f7048c0a4a0>, "name": "SpawnProcess-1", ...}
+            self: <SpawnProcess at 0x7f7048bbae40>
+    spawn_main (multiprocessing/spawn.py:122)
+        Arguments:
+            pipe_handle: 12
+            parent_pid: None
+            tracker_fd: 8
+        Locals:
+            fd: 12
+            parent_sentinel: 3
+            resource_tracker: <module at 0x7f7048bc0680>
+    <module> (<string>:1)

@@ -1,0 +1,818 @@
+{
+ "name": "tier1b",
+ "what": "round 6's compute plan 'tier1b': the runs of arms packed into 16 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 5.2`, a wave at a time, a run still going at 5.2 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
+ "made_by": "python -m twin.bench6 plan arms --name tier1b --jobs 16 --where light",
+ "where": "light",
+ "twin_tree": "619127a99b1b87baae07c952d61d7f83116c9273",
+ "commit": "54b34a1aa32ce1a6c7af5a6b9fa1d531311e8253",
+ "twin_dirty": false,
+ "hours": 5.2,
+ "workers": 4,
+ "overhead_h": 0.25,
+ "concurrency": 20,
+ "speeds": {
+  "9V45": 1.0,
+  "7763": 2.1
+ },
+ "n_runs": 64,
+ "cpu_hours": 76.4,
+ "expected": {
+  "9V45": {
+   "waves": 1,
+   "wall_h": 1.87,
+   "runner_h": 29.9,
+   "per_wave": [
+    {
+     "jobs": 16,
+     "wall_h": 1.87,
+     "runner_h": 29.9
+    }
+   ],
+   "least_waves": 1
+  },
+  "7763": {
+   "waves": 1,
+   "wall_h": 3.65,
+   "runner_h": 58.3,
+   "per_wave": [
+    {
+     "jobs": 16,
+     "wall_h": 3.65,
+     "runner_h": 58.3
+    }
+   ],
+   "least_waves": 1
+  }
+ },
+ "alternatives": {
+  "4": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 5.03,
+    "runner_h": 20.1
+   },
+   "7763": {
+    "waves": 2,
+    "wall_h": 10.53,
+    "runner_h": 42.1
+   }
+  },
+  "5": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 4.5,
+    "runner_h": 22.1
+   },
+   "7763": {
+    "waves": 2,
+    "wall_h": 9.43,
+    "runner_h": 46.3
+   }
+  },
+  "6": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 3.6,
+    "runner_h": 21.6
+   },
+   "7763": {
+    "waves": 2,
+    "wall_h": 7.53,
+    "runner_h": 45.2
+   }
+  },
+  "7": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 3.41,
+    "runner_h": 23.9
+   },
+   "7763": {
+    "waves": 2,
+    "wall_h": 7.13,
+    "runner_h": 49.9
+   }
+  },
+  "8": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.69,
+    "runner_h": 21.5
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 5.38,
+    "runner_h": 43.0
+   }
+  },
+  "9": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.69,
+    "runner_h": 24.0
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 5.38,
+    "runner_h": 47.9
+   }
+  },
+  "10": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.69,
+    "runner_h": 25.4
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 5.38,
+    "runner_h": 50.6
+   }
+  },
+  "11": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 2.5,
+    "runner_h": 26.0
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 4.98,
+    "runner_h": 51.7
+   }
+  },
+  "12": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 1.98,
+    "runner_h": 23.7
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 3.88,
+    "runner_h": 46.6
+   }
+  },
+  "13": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 1.98,
+    "runner_h": 25.3
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 3.88,
+    "runner_h": 49.5
+   }
+  },
+  "14": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 1.98,
+    "runner_h": 26.9
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 3.88,
+    "runner_h": 52.6
+   }
+  },
+  "15": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 1.9,
+    "runner_h": 28.1
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 3.71,
+    "runner_h": 55.0
+   }
+  },
+  "16": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 1.87,
+    "runner_h": 29.9
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 3.65,
+    "runner_h": 58.3
+   }
+  },
+  "17": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 1.87,
+    "runner_h": 31.6
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 3.65,
+    "runner_h": 61.6
+   }
+  },
+  "18": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 1.87,
+    "runner_h": 33.2
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 3.65,
+    "runner_h": 64.8
+   }
+  },
+  "19": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 1.87,
+    "runner_h": 34.9
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 3.65,
+    "runner_h": 68.1
+   }
+  },
+  "20": {
+   "9V45": {
+    "waves": 1,
+    "wall_h": 1.87,
+    "runner_h": 36.6
+   },
+   "7763": {
+    "waves": 1,
+    "wall_h": 3.65,
+    "runner_h": 71.4
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job": 1,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s0",
+    "r6c_conventional_external_bofn3_generous_s0",
+    "r6c_vertical_parallel_fast_generous_s0",
+    "r6c_conventional_external_fast_generous_s0"
+   ]
+  },
+  {
+   "job": 2,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s1",
+    "r6c_conventional_external_bofn3_generous_s1",
+    "r6c_vertical_parallel_fast_generous_s1",
+    "r6c_conventional_external_fast_generous_s1"
+   ]
+  },
+  {
+   "job": 3,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s10",
+    "r6c_conventional_external_bofn3_generous_s10",
+    "r6c_vertical_parallel_fast_generous_s10",
+    "r6c_conventional_external_fast_generous_s10"
+   ]
+  },
+  {
+   "job": 4,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s11",
+    "r6c_conventional_external_bofn3_generous_s11",
+    "r6c_vertical_parallel_fast_generous_s11",
+    "r6c_conventional_external_fast_generous_s11"
+   ]
+  },
+  {
+   "job": 5,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s12",
+    "r6c_conventional_external_bofn3_generous_s12",
+    "r6c_vertical_parallel_fast_generous_s12",
+    "r6c_conventional_external_fast_generous_s12"
+   ]
+  },
+  {
+   "job": 6,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s13",
+    "r6c_conventional_external_bofn3_generous_s13",
+    "r6c_vertical_parallel_fast_generous_s13",
+    "r6c_conventional_external_fast_generous_s13"
+   ]
+  },
+  {
+   "job": 7,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s14",
+    "r6c_conventional_external_bofn3_generous_s14",
+    "r6c_vertical_parallel_fast_generous_s14",
+    "r6c_conventional_external_fast_generous_s14"
+   ]
+  },
+  {
+   "job": 8,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s15",
+    "r6c_conventional_external_bofn3_generous_s15",
+    "r6c_vertical_parallel_fast_generous_s15",
+    "r6c_conventional_external_fast_generous_s15"
+   ]
+  },
+  {
+   "job": 9,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s2",
+    "r6c_conventional_external_bofn3_generous_s2",
+    "r6c_vertical_parallel_fast_generous_s2",
+    "r6c_conventional_external_fast_generous_s2"
+   ]
+  },
+  {
+   "job": 10,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s3",
+    "r6c_conventional_external_bofn3_generous_s3",
+    "r6c_vertical_parallel_fast_generous_s3",
+    "r6c_conventional_external_fast_generous_s3"
+   ]
+  },
+  {
+   "job": 11,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s4",
+    "r6c_conventional_external_bofn3_generous_s4",
+    "r6c_vertical_parallel_fast_generous_s4",
+    "r6c_conventional_external_fast_generous_s4"
+   ]
+  },
+  {
+   "job": 12,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s5",
+    "r6c_conventional_external_bofn3_generous_s5",
+    "r6c_vertical_parallel_fast_generous_s5",
+    "r6c_conventional_external_fast_generous_s5"
+   ]
+  },
+  {
+   "job": 13,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s6",
+    "r6c_conventional_external_bofn3_generous_s6",
+    "r6c_vertical_parallel_fast_generous_s6",
+    "r6c_conventional_external_fast_generous_s6"
+   ]
+  },
+  {
+   "job": 14,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s7",
+    "r6c_conventional_external_bofn3_generous_s7",
+    "r6c_vertical_parallel_fast_generous_s7",
+    "r6c_conventional_external_fast_generous_s7"
+   ]
+  },
+  {
+   "job": 15,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s8",
+    "r6c_conventional_external_bofn3_generous_s8",
+    "r6c_vertical_parallel_fast_generous_s8",
+    "r6c_conventional_external_fast_generous_s8"
+   ]
+  },
+  {
+   "job": 16,
+   "est_cpu_h": 4.78,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "runs": [
+    "r6c_conventional_external_pkgfn3_generous_s9",
+    "r6c_conventional_external_bofn3_generous_s9",
+    "r6c_vertical_parallel_fast_generous_s9",
+    "r6c_conventional_external_fast_generous_s9"
+   ]
+  }
+ ],
+ "runs": {
+  "r6c_conventional_external_pkgfn3_generous_s0": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s1": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s10": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s11": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s12": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s13": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s14": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s15": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s2": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s3": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s4": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s5": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s6": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s7": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s8": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_pkgfn3_generous_s9": {
+   "experiment": "arms",
+   "est_cpu_s": 5823,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.3 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s0": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s1": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s10": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s11": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s12": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s13": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s14": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s15": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s2": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s3": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s4": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s5": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s6": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s7": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s8": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_conventional_external_bofn3_generous_s9": {
+   "experiment": "arms",
+   "est_cpu_s": 5146,
+   "how": "measured (two years, seed 0); the Dec 4 notes' factor not measured (taken as 1); times 1826/730 days; round 6f: plus 0.2 h of GP work the cap left out (twin/opt/think6_cost.py; seconds_high 1.5x that)"
+  },
+  "r6c_vertical_parallel_fast_generous_s0": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s1": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s10": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s11": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s12": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s13": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s14": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s15": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s2": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s3": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s4": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s5": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s6": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s7": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s8": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_vertical_parallel_fast_generous_s9": {
+   "experiment": "arms",
+   "est_cpu_s": 3256,
+   "how": "measured (two years, seed 0); its work (less the stream) x 1.02 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s0": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s1": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s10": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s11": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s12": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s13": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s14": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s15": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s2": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s3": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s4": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s5": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s6": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s7": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s8": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  },
+  "r6c_conventional_external_fast_generous_s9": {
+   "experiment": "arms",
+   "est_cpu_s": 2966,
+   "how": "measured (two years, seed 0); its work (less the stream) x 0.92 for the Dec 4 notes (measured); times 1826/730 days"
+  }
+ },
+ "note": "Tier 1b, round 6c (notes, section 14), on Actions: the grid's arms with Sterling's answers of 2026-12-05 that stay small (round 6f, notes 17: both labs' heuristic and funnel and the conventional lab's BOFN and pKGFN; the automated lab's BOFN and pKGFN are tier1b_orc.json), 16 seeds (64 runs), five years from the day the money arrives, read at two, three and five years (round6c.readouts), generous stock for metal and, from round 6d (notes 15), for argon, the plates, the crucibles, the hBN nozzles and the BN spray, sized from round 6e (notes 16) by each lab's own use; every Dec 4 switch and every round 6c switch (used, hetero, stock, consum, round 6e's cold, and round 6f's uncap and think: every GP keeps all its rows, and a suggestion's computing time on the reference machine holds back its actions) on, the supply limit off; ids r6c_... Past two years: tier 1's median late rate a day for the automated lab's BOFN and pKGFN from day 560 on (checks/r6c/cost.json), by days for everything else (the heuristic's work grows faster than its days, but at scale 64 its HPC stream, which doesn't, is most of its time: notes 14.7). Seconds: CPU seconds on the EPYC 9V45 that timed round 6 (left.md). To two years as tier 1b's estimates were: the Dec 4 notes' factor on a heuristic or funnel run's work less its HPC stream (checks/dec4_pilot.json), BOFN and pKGFN taken as 1. Round 6c's, 6d's and 6e's own factor, measured for the heuristic and funnel at two years (round 6c's in checks/r6c/pilot_6c/pilot_summary.json: 1.07 automated, 1.17 conventional; round 6d's, with the consumables stocked too, in checks/r6c/pilot_6d/pilot_summary.json, timed alone in checks/r6d/retime.md: 1.01 automated, 1.24 conventional; round 6e's, with the consumables sized from the lab's own use and the lab learning from cold melts, against round 6d's engine on the same runner, in checks/r6c/pilot_summary.json: 1.16 automated, 1.02 conventional), is not applied, and BOFN's and pKGFN's is not measured: a run still going at a wave's end is carried on by checkpoint. Round 6f (notes 17): every GP keeps all its rows and a suggestion's computing time is simulated time; a run of a GP arm (BOFN, pKGFN, GP-BO, SAASBO) is its round 6e estimate plus the GP work the cap left out, or, for GP-BO and SAASBO, the SAAS cost model's engine plus its GP work uncapped (twin/opt/think6_cost.py, checks/r6f/cost6f.md), priced by think6's laws in seconds on the reference machine (one core of an EPYC 9V74, round 6's pin), taken as the 9V45's. 7763: 2.1 x slower for the same code (checks/batch.md). Overhead: set-up, the GP check (tier 1's, round 6b's and round 6c's references; round 6c's re-written on round 6f's engine) and uploads, 0.25 h a job. Wall-clock: the jobs of a wave at once, plus the time between a wave's end and the next dispatch, not counted. Everything is simulated."
+}

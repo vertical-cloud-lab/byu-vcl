@@ -1,0 +1,16 @@
+{
+ "note": "zenscan.py over every member of the batch-1 bundles (decompressed, saves included); counts per category, never values. Only short compute-node names were found. r6g_arms job 3 was rescanned after it was repacked (20261225T094854Z) once s10 finished.",
+ "bundles": 113,
+ "members_with_a_hit": 1534,
+ "per_category": {
+  "node": 1534
+ },
+ "categories_checked": [
+  "username",
+  "home",
+  "domain",
+  "login_host",
+  "node",
+  "email"
+ ]
+}

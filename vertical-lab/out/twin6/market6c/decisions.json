@@ -1,0 +1,993 @@
+{
+ "made_by": "python out/twin6/market6c/decisions.py --against <round 6's summary.csv>",
+ "rows": [
+  {
+   "item": "chamber",
+   "name": "Instron 3119-608 environmental chamber (to 600 C)",
+   "capex_new": 50000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.8385,
+   "days_sooner": 23.4,
+   "score": 4.349,
+   "p_dud": 0.0454,
+   "p_fault": 0.256,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.8385,
+     "days_sooner": 23.4,
+     "score": 4.349
+    },
+    "pickup": {
+     "saving": 0.5791,
+     "days_sooner": 23.4,
+     "score": 3.052
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.8522,
+    "days_sooner": 24.0,
+    "score": 4.421
+   }
+  },
+  {
+   "item": "instron",
+   "name": "Instron 68FM-100 floor frame with grips and extensometer",
+   "capex_new": 175000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.8105,
+   "days_sooner": 13.0,
+   "score": 4.139,
+   "p_dud": 0.0673,
+   "p_fault": 0.239,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.8105,
+     "days_sooner": 13.0,
+     "score": 4.139
+    },
+    "pickup": {
+     "saving": 0.7422,
+     "days_sooner": 13.0,
+     "score": 3.798
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.7811,
+    "days_sooner": 12.3,
+    "score": 3.987
+   }
+  },
+  {
+   "item": "hardness",
+   "name": "Mitutoyo HM-220 micro-Vickers with AVPAK",
+   "capex_new": 70000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.831,
+   "days_sooner": -5.8,
+   "score": 4.116,
+   "p_dud": 0.0418,
+   "p_fault": 0.232,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.831,
+     "days_sooner": -5.8,
+     "score": 4.116
+    },
+    "pickup": {
+     "saving": 0.6425,
+     "days_sooner": -5.8,
+     "score": 3.174
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.8378,
+    "days_sooner": -5.5,
+    "score": 4.153
+   }
+  },
+  {
+   "item": "xrf",
+   "name": "Bruker S2 PUMA Series 2 EDXRF with XY autochanger",
+   "capex_new": 120000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.7401,
+   "days_sooner": -18.3,
+   "score": 3.579,
+   "p_dud": 0.1294,
+   "p_fault": 0.268,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.7401,
+     "days_sooner": -18.3,
+     "score": 3.579
+    },
+    "pickup": {
+     "saving": 0.6497,
+     "days_sooner": -18.3,
+     "score": 3.127
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.7534,
+    "days_sooner": -17.2,
+    "score": 3.652
+   }
+  },
+  {
+   "item": "couplings",
+   "name": "CombiTac docks and tray plates on 12 powered trays and 2 bays (notes/coupling.md)",
+   "capex_new": 56000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 1.0,
+   "saving": 0.7527,
+   "days_sooner": -2.8,
+   "score": 3.574,
+   "p_dud": 0.045,
+   "p_fault": 0.25,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.7527,
+     "days_sooner": -2.8,
+     "score": 3.574
+    },
+    "pickup": {
+     "saving": 0.5455,
+     "days_sooner": -2.8,
+     "score": 2.538
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.7535,
+    "days_sooner": -2.8,
+    "score": 3.582
+   }
+  },
+  {
+   "item": "edm",
+   "name": "FANUC ROBOCUT wire EDM",
+   "capex_new": 230000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.6821,
+   "days_sooner": 17.6,
+   "score": 3.528,
+   "p_dud": 0.1029,
+   "p_fault": 0.303,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.6821,
+     "days_sooner": 17.6,
+     "score": 3.528
+    },
+    "pickup": {
+     "saving": 0.6114,
+     "days_sooner": 17.6,
+     "score": 3.174
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.6527,
+    "days_sooner": 18.1,
+    "score": 3.384
+   }
+  },
+  {
+   "item": "furnaces",
+   "name": "Nabertherm NAT 15/65 forced-convection furnaces (tray F)",
+   "capex_new": 40000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.6686,
+   "days_sooner": -5.9,
+   "score": 3.303,
+   "p_dud": 0.0437,
+   "p_fault": 0.291,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.6686,
+     "days_sooner": -5.9,
+     "score": 3.303
+    },
+    "pickup": {
+     "saving": 0.368,
+     "days_sooner": -5.9,
+     "score": 1.8
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.7358,
+    "days_sooner": -6.0,
+    "score": 3.639
+   }
+  },
+  {
+   "item": "polish",
+   "name": "LECO PX500 grinder/polisher, MX400 mounting press, sectioning saw",
+   "capex_new": 55000.0,
+   "market": "yes (polisher, press, saw)",
+   "used_ok": true,
+   "w": 0.308,
+   "saving": 0.6609,
+   "days_sooner": -6.6,
+   "score": 3.168,
+   "p_dud": 0.05,
+   "p_fault": 0.485,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.6609,
+     "days_sooner": -6.6,
+     "score": 3.168
+    },
+    "pickup": {
+     "saving": 0.3578,
+     "days_sooner": -6.6,
+     "score": 1.652
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.6457,
+    "days_sooner": -6.6,
+    "score": 3.092
+   }
+  },
+  {
+   "item": "mastersizer",
+   "name": "Malvern Mastersizer 3000 with Aero S",
+   "capex_new": 110000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.6608,
+   "days_sooner": -20.8,
+   "score": 3.165,
+   "p_dud": 0.1343,
+   "p_fault": 0.256,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.6608,
+     "days_sooner": -20.8,
+     "score": 3.165
+    },
+    "pickup": {
+     "saving": 0.5552,
+     "days_sooner": -20.8,
+     "score": 2.637
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.6605,
+    "days_sooner": -20.3,
+    "score": 3.167
+   }
+  },
+  {
+   "item": "carvera",
+   "name": "Makera Carvera desktop CNC (tray M)",
+   "capex_new": 5799.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.6252,
+   "days_sooner": -5.0,
+   "score": 3.092,
+   "p_dud": 0.0734,
+   "p_fault": 0.4,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.6252,
+     "days_sooner": -5.0,
+     "score": 3.092
+    },
+    "pickup": {
+     "saving": -0.5678,
+     "days_sooner": -5.0,
+     "score": -2.873
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.4818,
+    "days_sooner": -4.6,
+    "score": 2.378
+   }
+  },
+  {
+   "item": "sem",
+   "name": "Hitachi TM4000PlusII benchtop SEM",
+   "capex_new": 100000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.297,
+   "saving": 0.6903,
+   "days_sooner": -20.7,
+   "score": 3.043,
+   "p_dud": 0.132,
+   "p_fault": 0.2,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.6903,
+     "days_sooner": -20.7,
+     "score": 3.043
+    },
+    "pickup": {
+     "saving": 0.5267,
+     "days_sooner": -20.7,
+     "score": 2.225
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.708,
+    "days_sooner": -17.4,
+    "score": 3.196
+   }
+  },
+  {
+   "item": "nanoindenter",
+   "name": "KLA iMicro nanoindenter",
+   "capex_new": 250000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.6077,
+   "days_sooner": 0.1,
+   "score": 3.039,
+   "p_dud": 0.18,
+   "p_fault": 0.35,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.6077,
+     "days_sooner": 0.1,
+     "score": 3.039
+    },
+    "pickup": {
+     "saving": 0.5555,
+     "days_sooner": 0.1,
+     "score": 2.778
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.6481,
+    "days_sooner": -2.3,
+    "score": 3.225
+   }
+  },
+  {
+   "item": "xrd",
+   "name": "Rigaku MiniFlex 600-C benchtop XRD with prep station",
+   "capex_new": 105000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.6243,
+   "days_sooner": -20.9,
+   "score": 2.983,
+   "p_dud": 0.1344,
+   "p_fault": 0.263,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.6243,
+     "days_sooner": -20.9,
+     "score": 2.983
+    },
+    "pickup": {
+     "saving": 0.5168,
+     "days_sooner": -20.9,
+     "score": 2.445
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.6063,
+    "days_sooner": -20.0,
+    "score": 2.898
+   }
+  },
+  {
+   "item": "glovebox",
+   "name": "Inert PureLab HE glovebox with purifier, O2 and dew-point sensors",
+   "capex_new": 55000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.5779,
+   "days_sooner": -9.8,
+   "score": 2.824,
+   "p_dud": 0.0743,
+   "p_fault": 0.264,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.5779,
+     "days_sooner": -9.8,
+     "score": 2.824
+    },
+    "pickup": {
+     "saving": 0.3566,
+     "days_sooner": -9.8,
+     "score": 1.718
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.5959,
+    "days_sooner": -9.5,
+    "score": 2.916
+   }
+  },
+  {
+   "item": "eds",
+   "name": "Oxford Instruments AZtecOne EDS for the TM4000",
+   "capex_new": 55000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.297,
+   "saving": 0.6054,
+   "days_sooner": -22.1,
+   "score": 2.591,
+   "p_dud": 0.1651,
+   "p_fault": 0.3,
+   "how": "freight",
+   "bought_used": true,
+   "options": {
+    "freight": {
+     "saving": 0.6054,
+     "days_sooner": -22.1,
+     "score": 2.591
+    },
+    "pickup": {
+     "saving": 0.5004,
+     "days_sooner": -22.1,
+     "score": 2.066
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.3752,
+    "days_sooner": -21.0,
+    "score": 1.461
+   }
+  },
+  {
+   "item": "mxlab",
+   "name": "InssTek MX-Lab blown-powder DED",
+   "capex_new": 300000.0,
+   "market": "none",
+   "used_ok": false,
+   "w": 1.0,
+   "saving": 0.4385,
+   "days_sooner": 40.4,
+   "score": 4.886,
+   "p_dud": 0.1,
+   "p_fault": 0.25,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.4385,
+     "days_sooner": 40.4,
+     "score": 4.886
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.4385,
+    "days_sooner": 40.4,
+    "score": 4.886
+   }
+  },
+  {
+   "item": "ebsd",
+   "name": "EBSD detector on the SEM (assumed in the lab's plan)",
+   "capex_new": 120000.0,
+   "market": "thin",
+   "used_ok": false,
+   "w": 0.1,
+   "saving": 0.763,
+   "days_sooner": 3.6,
+   "score": 3.839,
+   "p_dud": 0.15,
+   "p_fault": 0.3,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.763,
+     "days_sooner": 3.6,
+     "score": 3.839
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.763,
+    "days_sooner": 3.6,
+    "score": 3.839
+   }
+  },
+  {
+   "item": "cameras",
+   "name": "Tray, bay and security cameras with their Pi 5s and switches (notes/security_cameras.md, notes/base_cameras.md)",
+   "capex_new": 18900.0,
+   "market": "n/a (new only)",
+   "used_ok": false,
+   "w": 0.1,
+   "saving": 0.4818,
+   "days_sooner": -1.4,
+   "score": 2.399,
+   "p_dud": 0.05,
+   "p_fault": 0.25,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.4818,
+     "days_sooner": -1.4,
+     "score": 2.399
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.4818,
+    "days_sooner": -1.4,
+    "score": 2.399
+   }
+  },
+  {
+   "item": "ups",
+   "name": "UPSs on the powered trays (six PSI5-800, five GXT5LI-1500, one GXT5LI-3000; notes/ups.md)",
+   "capex_new": 22000.0,
+   "market": "n/a (new only)",
+   "used_ok": false,
+   "w": 0.1,
+   "saving": 0.4818,
+   "days_sooner": -2.1,
+   "score": 2.395,
+   "p_dud": 0.05,
+   "p_fault": 0.25,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.4818,
+     "days_sooner": -2.1,
+     "score": 2.395
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.4818,
+    "days_sooner": -2.1,
+    "score": 2.395
+   }
+  },
+  {
+   "item": "pip",
+   "name": "Plastometrex PLX-Benchtop (indentation plastometry)",
+   "capex_new": 130000.0,
+   "market": "none",
+   "used_ok": false,
+   "w": 0.1,
+   "saving": 0.4818,
+   "days_sooner": -3.7,
+   "score": 2.384,
+   "p_dud": 0.05,
+   "p_fault": 0.25,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.4818,
+     "days_sooner": -3.7,
+     "score": 2.384
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.4818,
+    "days_sooner": -3.7,
+    "score": 2.384
+   }
+  },
+  {
+   "item": "midi",
+   "name": "Aconity3D AconityMIDI+ laser powder-bed fusion",
+   "capex_new": 700000.0,
+   "market": "none",
+   "used_ok": false,
+   "w": 0.1,
+   "saving": 0.4491,
+   "days_sooner": -8.8,
+   "score": 2.187,
+   "p_dud": 0.0912,
+   "p_fault": 0.25,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.4491,
+     "days_sooner": -8.8,
+     "score": 2.187
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.4596,
+    "days_sooner": -7.4,
+    "score": 2.249
+   }
+  },
+  {
+   "item": "vhx",
+   "name": "Keyence VHX-7000 with VHX-S750E stand and EA-300 LIBS head",
+   "capex_new": 190000.0,
+   "market": "yes (microscope)",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.3345,
+   "days_sooner": -5.6,
+   "score": 1.635,
+   "p_dud": 0.05,
+   "p_fault": 0.265,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.3345,
+     "days_sooner": -5.6,
+     "score": 1.635
+    },
+    "pickup": {
+     "saving": 0.2301,
+     "days_sooner": -5.6,
+     "score": 1.113
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.2369,
+    "days_sooner": -5.6,
+    "score": 1.147
+   }
+  },
+  {
+   "item": "floor_unit",
+   "name": "Third MiR250 unit for the floor, with a Nilfisk CFM 118EXP explosion-proof vacuum (notes/floor_cleaning.md)",
+   "capex_new": 155000.0,
+   "market": "yes (mir, arm, vacuum)",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.2933,
+   "days_sooner": -17.5,
+   "score": 1.35,
+   "p_dud": 0.1,
+   "p_fault": 0.6,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.2933,
+     "days_sooner": -17.5,
+     "score": 1.35
+    },
+    "pickup": {
+     "saving": 0.2256,
+     "days_sooner": -17.5,
+     "score": 1.011
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.157,
+    "days_sooner": -17.5,
+    "score": 0.668
+   }
+  },
+  {
+   "item": "shuttle",
+   "name": "Kardex Shuttle XP 500, 9.15 m (30 ft), 2450 x 864 mm trays",
+   "capex_new": 420000.0,
+   "market": "thin",
+   "used_ok": false,
+   "w": 1.0,
+   "saving": 0.4516,
+   "days_sooner": -14.2,
+   "score": 1.309,
+   "p_dud": 0.0869,
+   "p_fault": 0.274,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.4516,
+     "days_sooner": -14.2,
+     "score": 1.309
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.4576,
+    "days_sooner": -12.6,
+    "score": 1.451
+   }
+  },
+  {
+   "item": "icpms",
+   "name": "Agilent 7850 ICP-MS with SPS 4, chiller, trace-metals hood, hot block and dilutor (notes/icpms.md)",
+   "capex_new": 260000.0,
+   "market": "yes (instrument, autosampler)",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.2485,
+   "days_sooner": -29.8,
+   "score": 1.044,
+   "p_dud": 0.15,
+   "p_fault": 0.428,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.2485,
+     "days_sooner": -29.8,
+     "score": 1.044
+    },
+    "pickup": {
+     "saving": 0.1754,
+     "days_sooner": -29.8,
+     "score": 0.679
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.274,
+    "days_sooner": -29.8,
+    "score": 1.172
+   }
+  },
+  {
+   "item": "hoods",
+   "name": "Ducted 6 ft fume hoods, installed",
+   "capex_new": 70000.0,
+   "market": "yes (hood)",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.123,
+   "days_sooner": -13.2,
+   "score": 0.527,
+   "p_dud": 0.08,
+   "p_fault": 0.289,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.123,
+     "days_sooner": -13.2,
+     "score": 0.527
+    },
+    "pickup": {
+     "saving": -0.1241,
+     "days_sooner": -13.2,
+     "score": -0.708
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.1569,
+    "days_sooner": -13.2,
+    "score": 0.697
+   }
+  },
+  {
+   "item": "units",
+   "name": "MiR250 + UR12e + Robotiq 2F-85 mobile manipulator, with cabinet, cameras, Class D unit, integration",
+   "capex_new": 280000.0,
+   "market": "yes (mir, arm)",
+   "used_ok": true,
+   "w": 1.0,
+   "saving": 0.3232,
+   "days_sooner": -17.5,
+   "score": 0.449,
+   "p_dud": 0.1,
+   "p_fault": 0.402,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.3232,
+     "days_sooner": -17.5,
+     "score": 0.449
+    },
+    "pickup": {
+     "saving": 0.2741,
+     "days_sooner": -17.5,
+     "score": 0.204
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": 0.2118,
+    "days_sooner": -17.5,
+    "score": -0.107
+   }
+  },
+  {
+   "item": "machining",
+   "name": "Machining cell (PR 373): lathe, pedestal UR10e, wash and accumulator (notes/machining.md)",
+   "capex_new": 275000.0,
+   "market": "yes (lathe, bar_feeder, robot_arm)",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": 0.1252,
+   "days_sooner": -30.8,
+   "score": 0.421,
+   "p_dud": 0.1,
+   "p_fault": 0.655,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": 0.1252,
+     "days_sooner": -30.8,
+     "score": 0.421
+    },
+    "pickup": {
+     "saving": 0.0342,
+     "days_sooner": -30.8,
+     "score": -0.034
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": -0.0402,
+    "days_sooner": -30.8,
+    "score": -0.406
+   }
+  },
+  {
+   "item": "sieve_cell",
+   "name": "Sieve cell: Retsch AS 200, tipper, wash module, downdraft enclosure",
+   "capex_new": 60000.0,
+   "market": "yes (shaker)",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": -0.0219,
+   "days_sooner": -8.0,
+   "score": -0.163,
+   "p_dud": 0.05,
+   "p_fault": 0.266,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": -0.0219,
+     "days_sooner": -8.0,
+     "score": -0.163
+    },
+    "pickup": {
+     "saving": -0.2469,
+     "days_sooner": -8.0,
+     "score": -1.288
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": -0.0303,
+    "days_sooner": -8.0,
+    "score": -0.205
+   }
+  },
+  {
+   "item": "doser",
+   "name": "Multi-doser carousel, A&D HR-202i balance, Specac Atlas Autotouch 15T with vacuum dies and an Edwards RV3 pump",
+   "capex_new": 50000.0,
+   "market": "yes (balance, pump)",
+   "used_ok": true,
+   "w": 0.207,
+   "saving": -0.0334,
+   "days_sooner": -9.4,
+   "score": -0.297,
+   "p_dud": 0.05,
+   "p_fault": 0.441,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": -0.0334,
+     "days_sooner": -9.4,
+     "score": -0.297
+    },
+    "pickup": {
+     "saving": -0.3156,
+     "days_sooner": -9.4,
+     "score": -1.708
+    }
+   },
+   "before": {
+    "bought_used": false,
+    "saving": -0.001,
+    "days_sooner": -9.4,
+    "score": -0.135
+   }
+  },
+  {
+   "item": "zwick",
+   "name": "ZwickRoell zwickiLine Z5.0 TN with testControl II",
+   "capex_new": 35000.0,
+   "market": "yes",
+   "used_ok": true,
+   "w": 0.1,
+   "saving": -0.0664,
+   "days_sooner": -6.3,
+   "score": -0.374,
+   "p_dud": 0.0361,
+   "p_fault": 0.192,
+   "how": "freight",
+   "bought_used": false,
+   "options": {
+    "freight": {
+     "saving": -0.0664,
+     "days_sooner": -6.3,
+     "score": -0.374
+    },
+    "pickup": {
+     "saving": -0.4475,
+     "days_sooner": -6.3,
+     "score": -2.28
+    }
+   },
+   "before": {
+    "bought_used": true,
+    "saving": 0.5192,
+    "days_sooner": -6.6,
+    "score": 2.552
+   }
+  }
+ ]
+}

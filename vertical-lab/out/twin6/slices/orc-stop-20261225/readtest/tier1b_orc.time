@@ -1,0 +1,23 @@
+	Command being timed: "apptainer exec --cleanenv --env PYTHONHASHSEED=0,TWIN_PIN=portable,PYTHONDONTWRITEBYTECODE=1 ~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif ~/.conda/envs/twin6/bin/python ~/vcl_hpc/runs/427-51741765495/ckread.py /tmp/tmp.kxFzCMkWhc/copy.ckpt.xz ~/vcl_hpc/runs/427-51741765495/ckread/tier1b_orc.json"
+	User time (seconds): 20.51
+	System time (seconds): 3.59
+	Percent of CPU this job got: 67%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:35.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2951440
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 101
+	Minor (reclaiming a frame) page faults: 996305
+	Voluntary context switches: 10287
+	Involuntary context switches: 78
+	Swaps: 0
+	File system inputs: 88752
+	File system outputs: 56
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

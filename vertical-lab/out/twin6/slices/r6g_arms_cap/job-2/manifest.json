@@ -1,0 +1,28 @@
+{
+ "plan": "r6g_arms_cap",
+ "job": 2,
+ "slice": "r6g_arms_cap-2",
+ "runs": {
+  "r6g_vertical_parallel_bofn3_generous_s10_no6c-uncap": "checkpoint",
+  "r6g_vertical_parallel_bofn3_generous_s3_no6c-uncap": "checkpoint",
+  "r6g_vertical_parallel_pkgfn3_generous_s10_no6c-uncap": "checkpoint",
+  "r6g_vertical_parallel_pkgfn3_generous_s3_no6c-uncap": "row"
+ },
+ "checkpoints": {
+  "r6g_vertical_parallel_bofn3_generous_s10_no6c-uncap": {
+   "day": 1476.0,
+   "bytes": 81767156
+  },
+  "r6g_vertical_parallel_bofn3_generous_s3_no6c-uncap": {
+   "day": 1421.0,
+   "bytes": 88139380
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s10_no6c-uncap": {
+   "day": 1381.0,
+   "bytes": 64472032
+  }
+ },
+ "errors": [],
+ "n_rows": 1,
+ "n_waiting": 3
+}
