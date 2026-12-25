@@ -1,0 +1,4 @@
+r6c_conventional_external_random_filtered_generous_s0_a7-edge,lots,targets,ids,keyed,routes 997.6 s
+flaime_al best_new 0.6652486892071925 tested 34
+onr_cu best_new 0.0 tested 1
+written conventional_random_filtered_s0 cpu_run_s 955.4 hook 30.7

@@ -90,9 +90,14 @@ def rec_of(d: Path, name: str):
     out = {}
     for at in o["rec"]:
         for k, r in at.items():
-            out.setdefault(k, []).append(dict(day=float(r["day"]), rec_true=r.get("rec_true"), best_true=r.get("best_true"),
+            rt, why = r.get("rec_true"), r.get("why")
+            if r.get("rec") is not None and (r.get("rec_post") or 0.0) <= 0.0:
+                # The models rate every tested alloy at 0: no ranking, and run8's tie-break (the lowest design id)
+                # would be an arbitrary pick. Scored as no recommendation (0), as for too few rows.
+                rt, why = None, "every tested alloy's posterior utility is 0: no ranking"
+            out.setdefault(k, []).append(dict(day=float(r["day"]), rec_true=rt, best_true=r.get("best_true"),
                                               n_tested=r.get("n_tested"), rec_post=r.get("rec_post"),
-                                              rec=r.get("rec"), why=r.get("why")))
+                                              rec=r.get("rec"), why=why, rec_true_tiebreak=r.get("rec_true")))
     return dict(rec=out, cpu_hook_s=o.get("cpu_hook_s"), cpu_run_s=o.get("cpu_run_s"))
 
 
@@ -135,7 +140,20 @@ def _rec_at(day):
     def get(r, k):
         R = ((r.get("rec") or {}).get("rec") or {}).get(k) or []
         x = next((a for a in R if abs(a["day"] - day) < 0.5), None)
-        return None if x is None or x.get("rec_true") is None else float(x["rec_true"])
+        if x is None:
+            return None                                   # no record on the day (run stopped before it)
+        return 0.0 if x.get("rec_true") is None else float(x["rec_true"])      # no recommendation scores 0
+    return get
+
+
+def _rec_late(days=(270.0, 300.0, 330.0, 365.0)):
+    """The recommended alloy's true utility averaged over the last dates (one noisy late reading can flip the rule's
+    pick at a single date); None unless the run has a record at every one of them."""
+    gets = [_rec_at(d) for d in days]
+
+    def get(r, k):
+        xs = [g(r, k) for g in gets]
+        return None if any(x is None for x in xs) else float(np.mean(xs))
     return get
 
 
@@ -207,7 +225,8 @@ def report8(runs, agg, pairs, recs, fair):
     L = ["## Every run", "", P7.report(agg, {}, runs).split("\n\nPaired differences")[0], ""]
     L += ["## Paired differences", "",
           "Same lab, campaign and seed. Best tested: the best true utility of a new alloy the arm tested in the year. "
-          "Recommended, day 365: the true utility of the alloy the arm would recommend at the end (0 if none).", "",
+          "Recommended, day 365: the true utility of the alloy the arm would recommend at the end (0 if none). "
+          "Recommended, mean of days 270-365: the same at days 270, 300, 330 and 365, averaged.", "",
           "| Lab | Campaign | Comparison | Measure | Seeds | Mean difference (sd) | Wins / losses | Per seed |",
           "|---|---|---|---|---|---|---|---|"]
     for key, p in pairs.items():
@@ -239,9 +258,10 @@ def report8(runs, agg, pairs, recs, fair):
                 L.append(f"| {LABEL[pol]} | {n} | " + " | ".join(cells) + " |")
             L.append("")
     L += ["## Fairness", "", FAIR_SAME, "",
-          "| Planner | Start | Chooses | Filters | Plan | Lab | Thinking charged, h (al / cu) | Delay it caused, h (al / cu) "
+          "| Planner | Start | Chooses | Filters | Plan | Lab | Thinking charged, min (al / cu) | Delay it caused, min (al / cu) "
           "| Searches (al / cu) | CPU-h a run |", "|---|---|---|---|---|---|---|---|---|---|"]
     f2 = lambda d_, k: "–" if d_.get(k) is None else f"{d_[k]:.1f}"            # noqa: E731
+    fm = lambda d_, k: "–" if d_.get(k) is None else f"{60.0 * d_[k]:.1f}"     # noqa: E731  (hours to minutes)
     for pol in ARMS:
         for lab in LABS:
             x = fair.get(f"{lab}|{pol}")
@@ -249,8 +269,8 @@ def report8(runs, agg, pairs, recs, fair):
                 continue
             F = FAIR[pol]
             L.append(f"| {LABEL[pol]} | {F['start']} | {F['chooses']} | {F['filters']} | {F['plan']} | {LAB_LABEL[lab]} | "
-                     f"{f2(x['charged_h'], 'flaime_al')} / {f2(x['charged_h'], 'onr_cu')} | "
-                     f"{f2(x['delay_h'], 'flaime_al')} / {f2(x['delay_h'], 'onr_cu')} | "
+                     f"{fm(x['charged_h'], 'flaime_al')} / {fm(x['charged_h'], 'onr_cu')} | "
+                     f"{fm(x['delay_h'], 'flaime_al')} / {fm(x['delay_h'], 'onr_cu')} | "
                      f"{f2(x['searches'], 'flaime_al')} / {f2(x['searches'], 'onr_cu')} | "
                      + ("–" if x["cpu_run_h"] is None else f"{x['cpu_run_h']:.2f}") + " |")
     return "\n".join(L) + "\n"
@@ -322,6 +342,16 @@ def main(argv):
             o = json.loads((tdir / f"seed{int(s)}.json").read_text())
             T_seed = {t: {k: o["campaigns"][k][t] for k in o["campaigns"]} for t in ("T1", "T2", "oracle")}
         r = P7.run_stats(d, lab, pol, int(s), queue, T_seed, T_r6)
+        if r["status"] == "stopped":                     # paired7 reads round 7's log layout: refill from round 8's
+            r["partial"] = {}
+            for k in CAMPS:
+                f = d / f"logs_{lab}_{pol}_s{s}" / f"{k}_{pol}_s{s}" / "decisions.jsonl"
+                if f.exists():
+                    L = [json.loads(x) for x in open(f)]
+                    if L:
+                        r["partial"][k] = dict(day=L[-1]["day"], best_obs=L[-1].get("best_obs"), searches=len(L),
+                                               n_tested=(L[-1].get("n_q") or {}).get("ys"),
+                                               wall_s=float(sum(x.get("wall_s", 0.0) for x in L)))
         r["rec"] = rec_of(d, nm)
         r["think"] = think_of(d, nm)
         runs.append(r)
@@ -332,7 +362,8 @@ def main(argv):
     for lab in LABS:
         for k in CAMPS:
             for a_, b_ in PAIRS:
-                for what, get in (("best tested", _best), ("recommended, day 365", _rec_at(365.0))):
+                for what, get in (("best tested", _best), ("recommended, day 365", _rec_at(365.0)),
+                                  ("recommended, mean of days 270-365", _rec_late())):
                     p = _pair(done, lab, k, a_, b_, get)
                     if p:
                         pairs[f"{lab}|{k}|{what}|{a_}-{b_}"] = p

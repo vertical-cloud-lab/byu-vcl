@@ -1,0 +1,12 @@
+{
+ "vertical_gpbo_s0": {
+  "status": "running",
+  "start": "16:33:05",
+  "pid": 7564
+ },
+ "vertical_gpbo_s1": {
+  "status": "running",
+  "start": "16:33:05",
+  "pid": 7565
+ }
+}

@@ -1,0 +1,4 @@
+r6c_vertical_parallel_gpbo7_generous_s3_a7-edge,lots,targets,ids,keyed,routes 10377.4 s
+flaime_al best_new 0.8446210664445576 tested 401
+onr_cu best_new 0.7345851513211682 tested 47
+written vertical_gpbo7_s3 cpu_run_s 7177.2 hook 78.7

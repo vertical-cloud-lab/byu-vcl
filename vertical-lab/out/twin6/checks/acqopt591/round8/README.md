@@ -5,7 +5,57 @@ touched. Engine fixes went first, in small commits, each behind an `a7` switch t
 interfaces did not change (new switches are optional arguments and class attributes whose defaults keep the old
 behaviour).
 
-RESULTS_LEAD
+## Results first: does `gpbo7` still beat random search and filtered random search?
+
+**On the best alloy tested in the automated lab, yes, on every paired seed.** On aluminum, `gpbo7`'s best alloy beat:
+
+- random search's by **+0.18** in true utility (+0.10, +0.30, +0.14 on seeds 0, 2 and 3);
+- filtered random search's by **+0.05** (+0.085, +0.049, +0.029);
+- old `gpbo`'s by +0.22.
+
+Most of the gap to random search is avoiding failures. Filtered random search, which is random search behind
+`gpbo7`'s own "made", porosity and crack models, recovers +0.125 of the +0.18 on the same seeds. `gpbo7` gets the
+remaining +0.05 by choosing better alloys, and it wins that part on every seed.
+
+**On copper, no better than old `gpbo`.** `gpbo7` found a copper alloy that passes the truth's rules on 2 of 3 seeds
+(0.28 and 0.73). The 0.28 on seed 2 is the same alloy old `gpbo` found, from the start the two share. Old `gpbo` found
+one on 3 of 4 seeds (0.62, 0.28, 0.70). Random and filtered random search found none on any of their 8 runs.
+
+**On the alloy each arm would recommend, the margin is not reliable.** The one rule for every arm is fooled by noise
+(section 4). At day 365 the recommended aluminum alloy scored 0 in truth on:
+
+- `gpbo7`: 2 of 3 seeds;
+- filtered random search: 4 of 4;
+- random search: 2 of 4;
+- old `gpbo`: none of 4.
+
+In each of these runs the arm's own models rated the alloy 0.64 to 0.84. Averaged over days 270 to 365, `gpbo7`'s
+recommendation is ahead of random search by +0.41 (2 of 3 seeds) and of filtered random search by +0.41 (3 of 3), but
+the spread across seeds is wide.
+
+**In the conventional lab (seeds 0 and 1) `gpbo7` leads by more on aluminum and trails on copper.**
+
+- **Aluminum, best alloy tested:** `gpbo7` 0.77, filtered random 0.58, old `gpbo` 0.09 and random 0.00. Random search tested only 11 alloys a year there, and none passed. `gpbo7` is ahead of each arm on both seeds: by +0.18 over filtered random search, +0.68 over old `gpbo` and +0.77 over random search.
+- **Copper:** every arm tests 0 to 3 alloys a year. Random search and filtered random search each found one passing alloy on seed 1 (0.42 and 0.38). `gpbo7`, which tested 0 and 2, found none.
+
+One simulated year. Every `a7` switch was on, so the same object gets the same draws in every arm. Seeds and runs:
+
+- automated lab: seeds 0 to 3 for every arm except `gpbo7`, whose seed 1 was stopped for time at day 286
+  (section 7);
+- conventional lab: seeds 0 and 1.
+
+Values are true utilities from the twin's truth, which no planner sees; ± is the sd over seeds.
+
+| Automated lab, aluminum | Seeds | Best alloy tested | `gpbo7` minus this arm, best tested (ahead / seeds) | Recommended, day 365 | Recommended, days 270–365 | Alloys tested | Failed designs per alloy tested | CPU-h a run |
+|---|---|---|---|---|---|---|---|---|
+| `gpbo7` | 3 | 0.843 ± 0.009 | – | 0.270 | 0.658 | 383 ± 19 | 0.27 ± 0.08 | 1.84 |
+| filtered random | 4 | 0.788 ± 0.021 | +0.054 (3 / 3) | 0.000 | 0.186 | 332 ± 52 | 0.52 ± 0.08 | 0.55 |
+| old `gpbo` | 4 | 0.627 ± 0.079 | +0.217 (3 / 3) | 0.583 | 0.573 | 252 ± 91 | 1.13 ± 0.46 | 0.24 |
+| random | 4 | 0.686 ± 0.101 | +0.179 (3 / 3) | 0.341 | 0.327 | 70 ± 21 | 7.09 ± 0.99 | 0.24 |
+
+**Cost of a seed-year in the automated lab:** `gpbo7` 1.84 CPU-h, against 0.24 for random search, 0.24 for old
+`gpbo` and 0.55 for filtered random search. Projected to five years at 16 seeds, `gpbo7` needs about 1,700 CPU-h, or
+about 1,200 with warm-started picks (section 7).
 
 ## 1. The engine's shared id counter: `a7.ids` and `a7.keyed`
 
@@ -115,7 +165,58 @@ models (`bo7.Fit`, a MAP `SingleTaskGP` per measured quantity, refitted on the d
 the new alloys it has tested. The hook saves and restores every random state and is timed apart, so it changes
 nothing in the run.
 
-PAIRED_REC
+**In the paired year** ([`paired/paired8.md`](paired/paired8.md), "The recommended alloy"; [`rec8.png`](paired/rec8.png)).
+The table gives the mean true utility over seeds, as recommended / best tested, at four of the nine dates:
+
+| Lab, campaign | Planner | Seeds | day 210 | day 270 | day 330 | day 365 |
+|---|---|---|---|---|---|---|
+| automated lab, aluminum | `gpbo7` | 3 | 0.42 / 0.63 | 0.77 / 0.81 | 0.79 / 0.82 | 0.27 / 0.84 |
+| automated lab, aluminum | filtered random | 4 | 0.18 / 0.18 | 0.37 / 0.74 | 0.18 / 0.75 | 0.00 / 0.79 |
+| automated lab, aluminum | old `gpbo` | 4 | 0.31 / 0.32 | 0.55 / 0.59 | 0.59 / 0.63 | 0.58 / 0.63 |
+| automated lab, aluminum | random | 4 | 0.13 / 0.56 | 0.29 / 0.64 | 0.34 / 0.69 | 0.34 / 0.69 |
+| automated lab, copper | `gpbo7` | 3 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.24 | 0.17 / 0.34 |
+| automated lab, copper | filtered random | 4 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 |
+| automated lab, copper | old `gpbo` | 4 | 0.00 / 0.00 | 0.04 / 0.04 | 0.16 / 0.26 | 0.32 / 0.40 |
+| automated lab, copper | random | 4 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 |
+| conventional lab, aluminum | `gpbo7` | 2 | 0.34 / 0.61 | 0.34 / 0.73 | 0.36 / 0.76 | 0.36 / 0.77 |
+| conventional lab, aluminum | filtered random | 2 | 0.00 / 0.21 | 0.00 / 0.33 | 0.00 / 0.33 | 0.00 / 0.58 |
+| conventional lab, aluminum | old `gpbo` | 2 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.07 | 0.00 / 0.09 |
+| conventional lab, aluminum | random | 2 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 |
+
+![The recommended alloy and the best tested, by arm](paired/rec8.png)
+
+**The rule is often fooled by noise.**
+
+- **How often.** At day 365 the recommended aluminum alloy had a true utility of 0 in:
+  - `gpbo7`: 2 of 3 seeds;
+  - filtered random search: 4 of 4;
+  - random search: 2 of 4;
+  - old `gpbo`: none of 4.
+
+  In each of these runs the arm's own models rated the alloy 0.64 to 0.84 (posterior mean, constraints included), so
+  the models judged it feasible.
+- **Why (likely).** The truth scores a tested alloy 0 unless the printed part reaches 99.5 % density, is crack-free
+  and stays under the mineral-burden cap. Every one of these alloys had a single test, and the models rated it as
+  passing. Among hundreds of tested alloys with near-equal posteriors, the largest posterior mean goes to the one
+  whose readings were luckiest: the winner's curse.
+- **The models make it worse.** On new designs they are overconfident (section 6: z sd about 1.45), so a design that
+  passed on one build is rated as more likely feasible than it is.
+- **Which arms.** `gpbo7` and filtered random search, which both aim at alloys the models expect to pass, tested 270
+  to 400 alloys in the year; random search tested 50 to 100.
+- **In the automated lab old `gpbo` was never fooled,** though it tested 160 to 360. Its recommendations scored 0.50 to 0.63 at day 365,
+  within 0.08 of its best tested. So the number tested alone doesn't explain it. Where an arm's alloys sit relative to
+  the bar probably does, but that wasn't checked alloy by alloy.
+- **One date is fragile.** `gpbo7`'s recommendation was within 0.05 of its best tested from day 270 to day 330, then
+  fell to 0 at day 365 on two seeds, each time to an alloy with a single test. Averaged over days 270 to 365, the paired
+  differences are steadier (section 7). They are still wide.
+
+**For the rerun:** keep this rule as the common yardstick, but add a guard on the recommendation and report both. Two
+options:
+
+- recommend by a low quantile of the posterior utility (for example its 10th percentile) instead of its mean;
+- confirm the top three with a repeat build before naming one.
+
+Either way the model's overconfidence on new designs needs fixing first (section 6). Neither guard was run here.
 
 ## 5. Where the gain comes from
 
@@ -150,7 +251,28 @@ whether the truth's atomizer makes its lots:
 P >= 0.5) runs in the paired year beside plain random search (section 7). The gap between the two is what avoiding
 failures is worth; the gap between filtered random search and `gpbo7` is what choosing better alloys is worth.
 
-PAIRED_FILTER
+**In the paired year** (automated lab, aluminum; [`paired/paired8.md`](paired/paired8.md)):
+
+| Automated lab, aluminum | Seeds | Best true utility | New alloys tested | Failed designs per alloy tested | Powder lots per alloy tested |
+|---|---|---|---|---|---|
+| random | 4 | 0.686 ± 0.101 | 70 ± 21 | 7.09 ± 0.99 | 8.10 ± 0.99 |
+| filtered random | 4 | 0.788 ± 0.021 | 332 ± 52 | 0.52 ± 0.08 | 1.53 ± 0.08 |
+| `gpbo7` | 3 | 0.843 ± 0.009 | 383 ± 19 | 0.27 ± 0.08 | 1.28 ± 0.08 |
+
+- **Avoiding failures is most of `gpbo7`'s gain over random search.** Filtered random search cuts failed designs per
+  alloy tested from 7.1 to 0.52 (`gpbo7`: 0.27). The same lab and money then test 4.7 times as many alloys (332
+  against 70). Its best alloy beats random search's on all 4 seeds, by +0.10 on average (+0.02 to +0.25).
+- **Choosing better alloys is the rest, and it is consistent.** With about as many alloys tested and a similar failure
+  rate, `gpbo7` is +0.054 above filtered random search, ahead on all 3 paired seeds. On those seeds, `gpbo7`'s +0.179
+  over random search splits into +0.125 from avoiding failures and +0.054 from choosing better alloys.
+- **Seed 2 weighs heavily.** There random search's best was only 0.54. Leaving seed 2 out, the split is closer to
+  half and half: +0.064 and +0.057.
+- **Copper:** filtered random search tested 32 copper alloys a run on average and found none that pass the truth's
+  rules. Copper's true utility is 0 unless density and cracks pass and the corrosion rate is under three times the
+  reference, with strength, elongation and nickel content in range. The filters screen only for being made, porosity
+  and cracks.
+- **Old `gpbo`'s settings**, by contrast, avoid only some failures (1.13 failed designs per alloy tested). Its best
+  aluminum alloy is below random search's on 3 of 4 seeds and level on the fourth (−0.06 on average).
 
 ## 6. Calibration and the copper reference
 
@@ -182,11 +304,147 @@ porosity at 10 % and at 5 % growth (the replay at 10 % refitted, conditioned or 
 
 ## 7. The paired year, and the cost
 
-PAIRED_MAIN
+**What ran** ([`run8.py`](run8.py), [`queue8.py`](queue8.py); every log in [`paired/logs/`](paired/logs/)):
+
+- **Length and labs:** one simulated year (365 days) of both campaigns, aluminum and copper, run together as in the
+  lab, in the automated lab (`vertical`, the parallel plan) and the conventional lab.
+- **Engine:** every `a7` switch on (`edge`, `lots`, `targets`, `ids`, `keyed`, `routes`). The HPC stream ran at 64x on
+  its own ids, and every engine draw was keyed to its object, so two arms at the same seed face the same luck for the
+  same design.
+- **Arms:**
+  - `gpbo7` as changed in this round (GA 64 × 50 with no polish; `WARM_GENS` and the liquidus cap off);
+  - old `gpbo`;
+  - filtered random search;
+  - random search.
+- **Seeds:** 0–3 in the automated lab, 0–1 in the conventional lab.
+- **How:** one thread a run (`OMP`, `OpenBLAS` and `MKL` at 1 thread) under a 3.5 GB memory cap, at most four at a time
+  on this 4-vCPU runner. All runs came from a frozen worktree of
+  [04ae6f8](https://github.com/vertical-cloud-lab/byu-vcl/commit/04ae6f8), whose `twin/` equals 574708d's, and every
+  row records a clean tree.
+- **A false start, kept in the logs:** the first start, at 16:33 UTC, ran every job with four BLAS threads. It
+  oversubscribed the machine and was restarted at 16:53 ([`paired/logs/aborted_threads/`](paired/logs/aborted_threads/)).
+
+**Stopped for time:** `gpbo7`, automated lab, seed 1, at day 286 (19:05 UTC). By then it had tested 339 aluminum
+alloys, more than any other seed, and its searches were taking about 230 s of CPU per simulated day. The rest of the
+year would have needed about 6 more hours. It is left out of the means and the pairs. Its partial record (measured
+best 0.946, 213 searches) is in `paired8.md` and [`paired/logs/stopped.json`](paired/logs/stopped.json).
+
+| Lab | Campaign | Planner | Seeds | Best true utility | New alloys tested | Failed designs per alloy tested | Powder lots per alloy tested | T1 hits (own seed's) | CPU-h a run (hook apart) |
+|---|---|---|---|---|---|---|---|---|---|
+| automated lab | aluminum | `gpbo7` | 3 | 0.843 ± 0.009 | 383 ± 19 | 0.27 ± 0.08 | 1.28 ± 0.08 | 3 of 3 | 1.84 |
+| automated lab | aluminum | filtered random | 4 | 0.788 ± 0.021 | 332 ± 52 | 0.52 ± 0.08 | 1.53 ± 0.08 | 2 of 4 | 0.55 |
+| automated lab | aluminum | old `gpbo` | 4 | 0.627 ± 0.079 | 252 ± 91 | 1.13 ± 0.46 | 2.15 ± 0.45 | 0 of 4 | 0.24 |
+| automated lab | aluminum | random | 4 | 0.686 ± 0.101 | 70 ± 21 | 7.09 ± 0.99 | 8.10 ± 0.99 | 1 of 4 | 0.24 |
+| automated lab | copper | `gpbo7` | 3 | 0.339 ± 0.371 | 18 ± 25 | 2.93 ± 2.85 | 11.04 ± 8.49 | 1 of 3 | 1.84 |
+| automated lab | copper | filtered random | 4 | 0.000 ± 0.000 | 32 ± 26 | 2.67 ± 4.89 | 18.74 ± 32.85 | 0 of 4 | 0.55 |
+| automated lab | copper | old `gpbo` | 4 | 0.401 ± 0.324 | 20 ± 18 | 1.98 ± 1.48 | 9.98 ± 11.32 | 2 of 4 | 0.24 |
+| automated lab | copper | random | 4 | 0.000 ± 0.000 | 20 ± 18 | 2.58 ± 3.29 | 9.26 ± 10.72 | 0 of 4 | 0.24 |
+| conventional lab | aluminum | `gpbo7` | 2 | 0.767 ± 0.025 | 60 ± 1 | 0.59 ± 0.14 | 1.72 ± 0.11 | 2 of 2 | 0.40 |
+| conventional lab | aluminum | filtered random | 2 | 0.583 ± 0.116 | 31 ± 4 | 2.22 ± 0.65 | 3.39 ± 0.71 | 0 of 2 | 0.27 |
+| conventional lab | aluminum | old `gpbo` | 2 | 0.088 ± 0.124 | 24 ± 8 | 3.54 ± 1.28 | 4.71 ± 1.43 | 0 of 2 | 0.18 |
+| conventional lab | aluminum | random | 2 | 0.000 ± 0.000 | 11 ± 1 | 8.42 ± 0.82 | 9.47 ± 0.90 | 0 of 2 | 0.20 |
+| conventional lab | copper | `gpbo7` | 2 | 0.000 ± 0.000 | 1 ± 1 | 3.50 | 9.50 | 0 of 2 | 0.40 |
+| conventional lab | copper | filtered random | 2 | 0.191 ± 0.270 | 2 ± 1 | 4.67 ± 1.89 | 14.50 ± 9.19 | 0 of 2 | 0.27 |
+| conventional lab | copper | old `gpbo` | 2 | 0.000 ± 0.000 | 2 ± 2 | 2.33 | 6.67 | 0 of 2 | 0.18 |
+| conventional lab | copper | random | 2 | 0.211 ± 0.298 | 2 ± 1 | 5.17 ± 4.01 | 13.50 ± 9.19 | 0 of 2 | 0.20 |
+
+**Paired differences** (same lab, campaign and seed; true utility; the full table, with old `gpbo` and every measure,
+is in [`paired/paired8.md`](paired/paired8.md)):
+
+| Lab | Campaign | Comparison | Best tested: mean (ahead / seeds) | Per seed | Recommended, days 270–365: mean (ahead / seeds) |
+|---|---|---|---|---|---|
+| automated lab | aluminum | `gpbo7` − random | +0.179 (3 / 3) | +0.102, +0.296, +0.139 | +0.410 (2 / 3) |
+| automated lab | aluminum | `gpbo7` − filtered random | +0.054 (3 / 3) | +0.085, +0.049, +0.029 | +0.411 (3 / 3) |
+| automated lab | aluminum | filtered random − random | +0.102 (4 / 4) | +0.017, +0.034, +0.247, +0.111 | -0.142 (2 / 4) |
+| automated lab | aluminum | `gpbo7` − old `gpbo` | +0.217 (3 / 3) | +0.196, +0.315, +0.139 | +0.089 (2 / 3) |
+| automated lab | aluminum | old `gpbo` − random | -0.059 (0 / 4) | -0.094, -0.122, -0.018, -0.000 | +0.245 (4 / 4) |
+| automated lab | copper | `gpbo7` − random | +0.339 (2 / 3) | +0.000, +0.281, +0.735 | +0.044 (1 / 3) |
+| automated lab | copper | `gpbo7` − filtered random | +0.339 (2 / 3) | +0.000, +0.281, +0.735 | +0.044 (1 / 3) |
+| automated lab | copper | filtered random − random | +0.000 (0 / 4) | +0.000, +0.000, +0.000, +0.000 | +0.000 (0 / 4) |
+| automated lab | copper | `gpbo7` − old `gpbo` | +0.010 (1 / 3) | +0.000, +0.000, +0.030 | -0.079 (0 / 3) |
+| automated lab | copper | old `gpbo` − random | +0.401 (3 / 4) | +0.000, +0.618, +0.281, +0.704 | +0.128 (2 / 4) |
+| conventional lab | aluminum | `gpbo7` − random | +0.767 (2 / 2) | +0.784, +0.749 | +0.357 (1 / 2) |
+| conventional lab | aluminum | `gpbo7` − filtered random | +0.183 (2 / 2) | +0.119, +0.248 | +0.357 (1 / 2) |
+| conventional lab | aluminum | filtered random − random | +0.583 (2 / 2) | +0.665, +0.502 | +0.000 (0 / 2) |
+| conventional lab | aluminum | `gpbo7` − old `gpbo` | +0.679 (2 / 2) | +0.784, +0.574 | +0.357 (1 / 2) |
+| conventional lab | aluminum | old `gpbo` − random | +0.088 (1 / 2) | +0.000, +0.176 | +0.000 (0 / 2) |
+| conventional lab | copper | `gpbo7` − random | -0.211 (0 / 2) | +0.000, -0.421 | -0.053 (0 / 2) |
+| conventional lab | copper | `gpbo7` − filtered random | -0.191 (0 / 2) | +0.000, -0.382 | +0.000 (0 / 2) |
+| conventional lab | copper | filtered random − random | -0.019 (0 / 2) | +0.000, -0.039 | -0.053 (0 / 2) |
+| conventional lab | copper | `gpbo7` − old `gpbo` | +0.000 (0 / 2) | +0.000, +0.000 | +0.000 (0 / 2) |
+| conventional lab | copper | old `gpbo` − random | -0.211 (0 / 2) | +0.000, -0.421 | -0.053 (0 / 2) |
+
+![Paired check, aluminum](paired/paired8.png)
+
+![Paired check, copper](paired/paired8_cu.png)
+
+- **`gpbo7` against random search, aluminum:** +0.179 on the best tested, ahead on all 3 paired seeds. `gpbo7`
+  reached its own seed's T1 on 3 of 3 seeds; random search reached it on 1 of 4.
+- **Failures:** `gpbo7`'s failure rate is 0.27 failed designs per alloy tested, against random search's
+  7.1. It tests 5.5 times as many alloys in the same year (383 against 70).
+- **Old `gpbo`:** below random search on aluminum (−0.06 on average, behind or level on all 4 seeds), though it
+  tests 3.6 times as many alloys (252 against 70) at 1.13 failed designs per alloy tested. `gpbo7` beats it by +0.22,
+  on all 3 paired seeds.
+- **Copper:** `gpbo7` found a copper alloy that passes the truth's rules on 2 of 3 seeds. The first, 0.28 on seed 2,
+  is the alloy old `gpbo` also found, from the start the two share. The second, 0.73 on seed 3, came from its own
+  searches between days 300 and 330. Old `gpbo` found one on 3 of 4 seeds (0.62, 0.28, 0.70). Random and filtered
+  random search found none on any of their 8 runs, though they tested 20 and 32 copper alloys a run.
+- **Conventional lab:** seeds 0 and 1.
+  - Aluminum, best alloy tested: `gpbo7` 0.767 ± 0.025, filtered random 0.583 ± 0.116, old `gpbo` 0.088 ± 0.124 and random 0.000. Random search tested 11 alloys a year and none passed.
+  - `gpbo7` is ahead of each arm on both seeds: +0.77 over random, +0.18 over filtered random, +0.68 over old `gpbo`.
+  - Copper barely moves in this lab: every arm tests 0 to 3 alloys a year. Random search and filtered random search each found one passing alloy on seed 1 (0.42 and 0.38); `gpbo7` and old `gpbo` found none.
 
 ### Cost
 
-PAIRED_COST
+[`cost8.py`](cost8.py) → [`paired/cost8.md`](paired/cost8.md). **Measured** is one year of this round's paired
+runs: each run's own CPU (engine, HPC stream at 64x, and planner), one thread, on this runner. The recommendation hook
+is timed apart and left out.
+
+| Lab | Planner | Seeds | CPU-h a run | Mean | 12 seeds | 16 seeds | Hook, CPU-h a run |
+|---|---|---|---|---|---|---|---|
+| automated lab | gpbo7 | 0, 2, 3 | 1.98, 1.54, 1.99 | 1.84 | 22.0 | 29.4 | 0.02, 0.02, 0.02 |
+| automated lab | old gpbo | 0, 1, 2, 3 | 0.23, 0.26, 0.22, 0.25 | 0.24 | 2.9 | 3.9 | 0.01, 0.02, 0.01, 0.02 |
+| automated lab | filtered random | 0, 1, 2, 3 | 0.54, 0.63, 0.51, 0.51 | 0.55 | 6.5 | 8.7 | 0.02, 0.04, 0.02, 0.03 |
+| automated lab | random | 0, 1, 2, 3 | 0.24, 0.25, 0.24, 0.24 | 0.24 | 2.9 | 3.8 | 0.01, 0.02, 0.01, 0.02 |
+| conventional lab | gpbo7 | 0, 1 | 0.40, 0.40 | 0.40 | 4.8 | 6.4 | 0.01, 0.01 |
+| conventional lab | old gpbo | 0, 1 | 0.19, 0.16 | 0.18 | 2.1 | 2.8 | 0.00, 0.01 |
+| conventional lab | filtered random | 0, 1 | 0.27, 0.28 | 0.27 | 3.3 | 4.4 | 0.01, 0.01 |
+| conventional lab | random | 0, 1 | 0.20, 0.19 | 0.20 | 2.4 | 3.2 | 0.01, 0.01 |
+
+**Projected to three and five years** from the measured year. These are projections, not measurements: nothing here
+ran past day 365. The method is round 7's:
+
+- the engine (random search's CPU on the same seed and lab) is the same every year;
+- `gpbo7`'s searches continue at the rate of the year's last 60 days, with a search's CPU growing with rows as fitted
+  on year 1's searches;
+- hyperparameter refits run at every 10 % growth;
+- the other planners' own work grows linearly with rows.
+
+`gpbo7`, warm: the same projection with its later picks warm-started (`WARM_GENS = 25`; a search's GA CPU × 0.66, from
+`warm/warm8.md`).
+
+| Lab | Planner | Seeds | 3 years, a seed | 12 seeds | 16 seeds | 5 years, a seed | 12 seeds | 16 seeds |
+|---|---|---|---|---|---|---|---|---|
+| automated lab | gpbo7 | 0, 2, 3 | 36.4 | 437 | 583 | 107.4 | 1289 | 1718 |
+| automated lab | gpbo7, warm | 0, 2, 3 | 25.6 | 307 | 410 | 76.7 | 920 | 1227 |
+| automated lab | old gpbo | 0, 1, 2, 3 | 0.8 | 9 | 12 | 1.3 | 16 | 21 |
+| automated lab | filtered random | 0, 1, 2, 3 | 2.6 | 31 | 41 | 5.8 | 69 | 92 |
+| automated lab | random | 0, 1, 2, 3 | 0.7 | 9 | 12 | 1.2 | 14 | 19 |
+| conventional lab | gpbo7 | 0, 1 | 1.7 | 20 | 27 | 3.3 | 39 | 52 |
+| conventional lab | gpbo7, warm | 0, 1 | 1.4 | 16 | 22 | 2.6 | 31 | 41 |
+| conventional lab | old gpbo | 0, 1 | 0.6 | 7 | 10 | 1.0 | 12 | 16 |
+| conventional lab | filtered random | 0, 1 | 1.1 | 13 | 17 | 2.1 | 26 | 34 |
+| conventional lab | random | 0, 1 | 0.6 | 7 | 10 | 1.0 | 12 | 16 |
+
+- **Year 1:** `gpbo7` costs 7.7 times what random search does (1.84 against 0.24 CPU-h a seed). Its searches grow
+  with rows, so the ratio widens every year.
+- **Five years at 16 seeds:** about 1,720 CPU-h cold, or about 1,230 with warm-started picks, in the automated lab.
+  That is a batch job, not a runner job.
+- **Old `gpbo` and filtered random search:** old `gpbo` costs about what random search does (0.24 CPU-h a seed-year).
+  Filtered random search costs 2.3 times as much, for its model fits. Both need at most 6 CPU-h a seed over five years.
+- **Against round 7's projection.** Round 7 projected 137–170 CPU-h a seed for five years. This round's search (64 × 50
+  with no polish) projects about 107, or about 77 with warm-started picks. Those are projections from one measured
+  year, not measurements.
 
 **Where `gpbo7`'s CPU goes.** Searches are about nine tenths of a year (round 7: 1.90 of 2.13 CPU-h; this round in
 the table above). Within a search at day 270 ([`search/search.md`](search/search.md), profile): qLogNEI's forward
@@ -267,7 +525,12 @@ unless set ([5e11dc1](https://github.com/vertical-cloud-lab/byu-vcl/commit/5e11d
   recommendation hook; [`trace8.py`](trace8.py): round 7's trace, importable.
 - [`paired8.py`](paired8.py) → [`paired/paired8.md`](paired/paired8.md), `paired8.json`, `paired8.png`,
   `paired8_cu.png`, `rec8.png`; [`cost8.py`](cost8.py) → [`paired/cost8.md`](paired/cost8.md).
-- `paired/runs/`: every run's row, trace (with the thinking-time report) and recommendations; `paired/logs/`: the
-  planners' decision logs (one record a search) and the queue's logs.
+- [`collect8.py`](collect8.py) → `paired/runs/` and `paired/logs/`, the full logs, losslessly compressed:
+  - `paired/runs/`: every run's row, trace (with the thinking-time report and `keyed7`) and recommendations.
+  - `paired/logs/`: every run's console log; the queues' state and console logs; and `stopped.json`.
+  - `paired/logs/decisions/NAME/`: `gpbo7`'s decision log, one record per search (`*.decisions.jsonl.xz`), and the
+    model inputs of every search (`*.snapshots.tar.xz`, the `dNNNNN.npz` files re-saved uncompressed into one tar.xz;
+    bit-identical, checked on every file).
+  - `paired/logs/aborted_threads/`: the false start with four BLAS threads a run.
 - [`search/`](search/), [`warm/`](warm/), [`ablate/`](ablate/), [`calib/`](calib/), [`item2/`](item2/): items 3, 7,
   5, 6 and 2.

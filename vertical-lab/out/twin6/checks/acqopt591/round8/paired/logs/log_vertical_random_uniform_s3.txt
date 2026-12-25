@@ -1,0 +1,4 @@
+r6c_vertical_parallel_random_uniform_generous_s3_a7-edge,lots,targets,ids,keyed,routes 1426.9 s
+flaime_al best_new 0.7054541291087599 tested 74
+onr_cu best_new 0.0 tested 37
+written vertical_random_uniform_s3 cpu_run_s 852.1 hook 59.9

@@ -1,0 +1,44 @@
+{
+ "vertical_random_uniform_s0": {
+  "status": "done",
+  "start": "18:00:24",
+  "pid": 15444,
+  "rc": 0,
+  "end": "18:25:05",
+  "wall_min": 24.7
+ },
+ "vertical_random_uniform_s1": {
+  "status": "done",
+  "start": "18:01:24",
+  "pid": 15482,
+  "rc": 0,
+  "end": "18:28:05",
+  "wall_min": 26.7
+ },
+ "vertical_random_uniform_s2": {
+  "status": "done",
+  "start": "18:25:05",
+  "pid": 16164,
+  "rc": 0,
+  "end": "18:48:45",
+  "wall_min": 23.7
+ },
+ "vertical_random_uniform_s3": {
+  "status": "done",
+  "start": "18:28:05",
+  "pid": 16262,
+  "rc": 0,
+  "end": "18:53:25",
+  "wall_min": 25.3
+ },
+ "vertical_random_filtered_s0": {
+  "status": "running",
+  "start": "18:48:45",
+  "pid": 16889
+ },
+ "vertical_random_filtered_s1": {
+  "status": "running",
+  "start": "18:53:25",
+  "pid": 17016
+ }
+}
