@@ -30,9 +30,9 @@ def main():
     L += [f"| `{n}` | {a} | {b} |" for n, (a, b) in have.items()]
     if left:
         sec = sum(s or 0.0 for _, _, s in left)
-        L += ["", f"{len(left)} runs left, about {sec / 3600:.1f} core-hours on a GitHub-hosted runner's core when it "
-              "has the core to itself (cost.json; with four runs on a 4-vCPU runner each takes about twice that). "
-              "To run them (from `vertical-lab/`, on a checkout of this branch):", "",
+        L += ["", f"{len(left)} runs left, about {sec / 3600:.1f} hours of runs at the times measured on a "
+              f"GitHub-hosted 4-vCPU runner running four at once (cost.json), so about {sec / 3600 / 4:.1f} h on such a "
+              "runner. To run them (from `vertical-lab/`, on a checkout of this branch):", "",
               "```bash", "python -m twin.bench6 ids out/twin6/random/left.txt --workers 4", "```", "",
               "| Experiment | Run id | Seconds (cost.json) |", "|---|---|---|"]
         L += [f"| `{n}` | `{i}` | {'' if s is None else f'{s:,.0f}'} |" for n, i, s in left]

@@ -38,12 +38,20 @@ over the sign-off limit waiting for sign-off, as for BOFN and pKGFN.
 | `rand6g` | round 6g (`r6g_arms`'s) | both | `random6`, `sobol6` | 0-15 (`r6g_arms`'s 16) | the baseline for round 6g's and the SAAS comparison |
 | `rand6g_old` | round 6g | both | `random6_old` | 0-15 | the old sampler on campaigns |
 | `rand6c` | round 6c (the SAAS comparison's) | both | `random6` | 0-1 | the rows are the same as `rand6g`'s |
-| `rand6g_hpc64` | round 6g, HPC stream at 64x | both | `random6` | 0 | the rows are the same as at 1x |
+| `rand6g_hpc64` | round 6g, HPC stream at 64x | both | `random6` | 0 | whether the rows are the same as at 1x (they aren't) |
 
 Generous stock, five years (1,826 days), every engine switch as the arm it is compared with has it. Random search
-never reads the simulated HPC stream (97 % of a run's time at the grid's 64x), so its arms run the stream at 1x;
-[`checks/stream_identity.md`](checks/stream_identity.md) checks that seed 0's rows are the same at 64x, and that
-`rand6c`'s are the same as `rand6g`'s. Event logs are kept for every seed (`out/twin6/events/`). Costs:
+never reads the simulated HPC stream (97 % of a run's time at the grid's 64x), so its arms run the stream at 1x.
+That is not quite free. [`checks/stream_identity.md`](checks/stream_identity.md) finds `rand6c`'s rows the same as
+`rand6g`'s, but seed 0's rows at 64x are not the same as at 1x.
+[`checks/stream_divergence.md`](checks/stream_divergence.md) finds where they part: the event logs match booking for
+booking, ids aside, until day 676 in the conventional lab and day 374 in the automated lab. The stream takes its ids
+from the counter the lab's designs, lots, builds and deposits use, so every id is a different number at 64x, and
+some step draws or orders by those numbers (which one is not pinned down). After that the campaigns test different
+alloys: they are different samples of the same random search. On seed 0 the year-five bests moved by -0.031 to
++0.028, both ways. One seed a lab can't show whether the stream's scale shifts random search's average, so every
+comparison carries that caveat. Settling it takes `random6` at 64x on more seeds (about three hours a run on a
+4-vCPU runner beside three other runs), or finding the step and giving the stream ids of its own. Event logs are kept for every seed (`out/twin6/events/`). Costs:
 [`cost.json`](cost.json).
 
 ## Results
@@ -54,3 +62,32 @@ never reads the simulated HPC stream (97 % of a run's time at the grid's 64x), s
   [`../checks/r6g/fig6g.png`](../checks/r6g/fig6g.png).
 - The BO planners' rows (BOFN, pKGFN, GP-BO, SAASBO) are **provisional**: their acquisition search scored a random
   candidate list instead of optimizing (issue 591).
+
+**Which planners beat random search** (round 6g's engine, 16 seeds, five years, paired by seed; compare.md's first
+table). In the conventional lab nearly every planner does: on aluminum BOFN and pKGFN reach T3 about 1,600 days
+sooner in every seed and end year five 0.18 higher, the conventional planner and the heuristic 0.10 higher; on copper
+BOFN, pKGFN, the funnel and GP-BO end year five 0.15-0.21 higher. GP-BO's aluminum lead by year two is gone by year
+five, and the conventional planner's copper lead by year five is not clear (11 of 16 seeds). The automated lab tests
+hundreds of alloys a campaign, and random search is close there: on aluminum the conventional planner (+0.04 by year
+five) and the heuristic (+0.08) beat it; on copper random search reaches T3 in 14 of 16 seeds, only the funnel is
+sooner (about 400 days), and the conventional planner ends year five slightly behind it (-0.014, ahead in only 3 of
+16 seeds). The
+automated lab has no five-year BOFN or pKGFN rows on round 6g's engine (`r6g_arms_cap` and `r6g_arms_orc` were
+stopped on ORC). In the SAAS comparison SAASBO and GP-BO reach the automated lab's aluminum T3 900-1,060 days sooner
+than random search (8 of 10 seeds), and GP-BO ends year five higher there (+0.07); in the conventional lab only
+GP-BO's aluminum by year two (+0.26) and copper by year five (+0.19) are clearly better.
+
+**The two samplers on campaigns** (`random6_old` against `random6`, 16 seeds a lab). The old sampler's random search
+ends year five higher on the automated lab's aluminum (median 0.758 against 0.714; +0.044 paired, 13 of 16 seeds,
+p 0.02) and reaches T3 in 9 seeds against 5. Elsewhere the difference is not clear (conventional lab, copper: +0.117,
+11 of 16 seeds, p 0.21; the other two within 0.003). Against the old sampler, the conventional planner's lead on the
+automated lab's aluminum by year five is gone (-0.001), and on the conventional lab's copper it has none at all; the
+heuristic, the funnel, BOFN and pKGFN keep theirs (compare.md, "The same against random search with the old
+sampler"). So the uniform sampler is the weaker baseline on aluminum in the automated lab. A likely reason: the old
+sampler draws fewer elements (5.0 against 6.3 for aluminum, [`sampler.md`](sampler.md)), and more of its aluminum
+alloys pass the supply-burden part of the feasibility rule (60 % against 46 % in the automated lab) and are
+crack-free (55 % against 49 %; compare.md's last section).
+
+**Sobol** (`sobol6`, 32 of 32 runs). It is not clearly different from random search anywhere. It trails on the
+automated lab's copper (-0.020 by year five, better in 4 of 16 seeds, p 0.08; T3 in 8 of 16 seeds against random
+search's 14 of 16, p 0.06), and is level elsewhere (within 0.015 by year five).

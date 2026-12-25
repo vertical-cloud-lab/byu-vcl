@@ -16,7 +16,10 @@ funnel (tier 1b, round 6c's engine: round 6g's switches leave them as they were)
 conventional lab's GP-BO from round 6f on Actions), beside the same random-search rows: on the SAAS comparison's
 engine (round 6c's switches, round 6g's off) a random arm's rows are round 6g's, which ``rand6c`` checks on seeds 0 and
 1 (checks/stream_identity.md), so the 16 seeds of ``rand6g`` serve both. Each SAAS table keeps the seeds all three
-arms have, as compare_orc.py keeps the seeds its two have.
+arms have, as compare_orc.py keeps the seeds its two have. The random arms run the HPC stream at 1x, the planners at
+64x; random search does not read the stream, but its campaigns at 64x part from those at 1x (on seed 0, day 676 in the
+conventional lab and day 374 in the automated lab) because the stream shares the lab's id counter
+(checks/stream_divergence.md), so the random rows are another sample of the same random search.
 
 **Measures** (per campaign, per seed, the first five years): the first day a new alloy reaches T1, T2, T3 (round 6g's
 targets, twin/like6.py) and W5 (within 5 % of the oracle's best); the best new alloy by years two, three and five; the
@@ -319,9 +322,15 @@ def build(rows, saas_rows):
         for lab, camps in labs.items():
             for k, arms in camps.items():
                 rnd = next((a for a in arms if a["key"] == RANDOM), None)
+                old = next((a for a in arms if a["key"] == "random6_old" and a["summary"]["n"]), None)
                 for a in arms:
                     a["vs_random"] = (paired(a["per_seed"], rnd["per_seed"])
                                       if rnd and a["key"] != RANDOM and a["summary"]["n"] else None)
+                    # the planners against random search with the old sampler too (issue 592: how much the two
+                    # samplers differ, on campaigns)
+                    a["vs_old"] = (paired(a["per_seed"], old["per_seed"])
+                                   if old and a["key"] not in (RANDOM, "sobol6", "random6_old") and a["summary"]["n"]
+                                   else None)
     return res
 
 
@@ -360,6 +369,30 @@ def verdicts(res):
                              f"{_v(C['best1826'], 'higher', 'lower', lambda x: f'{x:+.3f}')} | "
                              f"{_v(C['T3'], 'earlier', 'later', lambda x: f'{x:+,.0f} d')} |")
     return L + [""]
+
+
+def verdicts_old(res):
+    """The planners against random search with the old sampler (``random6_old``, Space.sample), as ``verdicts`` sets
+    them against the uniform sampler: round 6g's comparison, where the old sampler has its rows."""
+    L = ["## The same against random search with the old sampler", "",
+         "Random search drawn with the old `Space.sample` (k elements first, a design that breaks a cap scaled back "
+         "onto it) instead of uniformly: the same measures and test as the table above, round 6g's comparison. The "
+         "row *random search, old sampler* in the table above sets the two samplers against each other.", "",
+         "| Lab | Campaign | Planner | Paired seeds | Best by year 2 | Best by year 5 | Days to T3 |",
+         "|---|---|---|---|---|---|---|"]
+    n0 = len(L)
+    for lab in ("vertical", "conventional"):
+        for k in CAMPS:
+            for a in res.get("round 6g", {}).get(lab, {}).get(k, []):
+                C = a.get("vs_old")
+                if not C or not C["n"]:
+                    continue
+                name = ("heuristic" if k == "flaime_al" else "funnel") if a["key"] == "fast" else a["label"]
+                L.append(f"| {LABS[lab]} | {NAMES[k]} | {name}{' (provisional)' if a['provisional'] else ''} | "
+                         f"{C['n']} | {_v(C['best730'], 'higher', 'lower', lambda x: f'{x:+.3f}')} | "
+                         f"{_v(C['best1826'], 'higher', 'lower', lambda x: f'{x:+.3f}')} | "
+                         f"{_v(C['T3'], 'earlier', 'later', lambda x: f'{x:+,.0f} d')} |")
+    return (L + [""]) if len(L) > n0 else []
 
 
 def al_rule(rows):
@@ -405,8 +438,14 @@ def markdown(res, saas_ref, rows=None):
          "utility by the end of years two, three and five, feasible share is the median share of the new alloys tested by year five that passed the campaign's feasibility rule (one that fails it scores 0; the last section takes aluminum's rule apart), and the paired table sets each planner against random "
          "search seed by seed (two-sided sign test, ties dropped; days to a target that a seed never reached counted "
          "at the 1,826-day horizon). **Provisional:** BOFN, pKGFN, GP-BO and SAASBO scored a random candidate list "
-         "instead of optimizing their acquisition function (issue 591); a better search may move their rows.", ""]
+         "instead of optimizing their acquisition function (issue 591); a better search may move their rows. "
+         "**The stream's scale:** the random arms run the HPC stream at 1x and the planners at the grid's 64x. "
+         "Random search never reads the stream, but its campaign at 64x is not the same as at 1x: on seed 0 the "
+         "two part on day 676 (conventional lab) and day 374 (automated lab), because the stream shares the lab's id "
+         "counter (checks/stream_divergence.md). So the random rows are another sample of random search than 64x "
+         "would draw; whether the scale shifts its average is not yet tested.", ""]
     L += verdicts(res)
+    L += verdicts_old(res)
     for comp, title in (("round 6g", "Round 6g's comparison (its engine, generous stock, five years)"),
                         ("SAAS", f"The SAAS comparison (SAASBO and GP-BO as `out/twin6/saas/compare_orc.py` reads "
                                  f"them at {saas_ref[:7]})")):

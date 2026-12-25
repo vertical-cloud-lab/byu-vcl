@@ -1,0 +1,112 @@
+[
+ {
+  "run_64x": "r6g_conventional_external_random6_generous_s0",
+  "run_1x": "r6g_conventional_external_random6_generous_s0_hpc1",
+  "lab": "conventional",
+  "events_1x": 16058,
+  "events_64x": 16068,
+  "first_difference_ids_dropped": 5546,
+  "day": 676.5,
+  "booking_1x": {
+   "t0_h": 16235.357,
+   "t1_h": 16236.107,
+   "station": "sieve",
+   "campaign": "onr_cu",
+   "what": "powder QC",
+   "design": 41480,
+   "node": "powder",
+   "sample": "L41481"
+  },
+  "booking_64x": {
+   "t0_h": 16237.0,
+   "t1_h": 16240.357,
+   "station": "atomizer",
+   "campaign": "onr_cu",
+   "what": "atomize",
+   "design": 1250388,
+   "node": "powder",
+   "sample": "L2553290",
+   "run": 2
+  },
+  "first_difference_ids_renumbered": 522,
+  "best_1x": {
+   "flaime_al": {
+    "y2": 0.6632,
+    "y3": 0.6632,
+    "y5": 0.6632281996150164
+   },
+   "onr_cu": {
+    "y2": 0.2311,
+    "y3": 0.4921,
+    "y5": 0.5310642924250606
+   }
+  },
+  "best_64x": {
+   "flaime_al": {
+    "y2": 0.6632,
+    "y3": 0.6632,
+    "y5": 0.6632281996150164
+   },
+   "onr_cu": {
+    "y2": 0.2311,
+    "y3": 0.5001,
+    "y5": 0.5000965646422258
+   }
+  }
+ },
+ {
+  "run_64x": "r6g_vertical_parallel_random6_generous_s0",
+  "run_1x": "r6g_vertical_parallel_random6_generous_s0_hpc1",
+  "lab": "vertical",
+  "events_1x": 142790,
+  "events_64x": 141954,
+  "first_difference_ids_dropped": 11282,
+  "day": 373.7,
+  "booking_1x": {
+   "t0_h": 8968.522,
+   "t1_h": 8969.125,
+   "station": "tensile@vcl",
+   "campaign": "onr_cu",
+   "what": "tensile",
+   "design": 23588,
+   "node": "tensile",
+   "sample": "D23681"
+  },
+  "booking_64x": {
+   "t0_h": 8968.756,
+   "t1_h": 8970.756,
+   "station": "byu_sem@vcl",
+   "campaign": "onr_cu",
+   "what": "blown_small",
+   "design": 1436074,
+   "node": "ded_small",
+   "sample": "D1440577",
+   "lot": 1436075
+  },
+  "first_difference_ids_renumbered": 906,
+  "best_1x": {
+   "flaime_al": {
+    "y2": 0.6616,
+    "y3": 0.6616,
+    "y5": 0.7095544458209729
+   },
+   "onr_cu": {
+    "y2": 0.6622,
+    "y3": 0.7032,
+    "y5": 0.7187031457276032
+   }
+  },
+  "best_64x": {
+   "flaime_al": {
+    "y2": 0.7381,
+    "y3": 0.7381,
+    "y5": 0.7381308264369818
+   },
+   "onr_cu": {
+    "y2": 0.702,
+    "y3": 0.702,
+    "y5": 0.7226381689895399
+   }
+  }
+ }
+]

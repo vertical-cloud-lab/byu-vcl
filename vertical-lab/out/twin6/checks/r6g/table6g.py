@@ -85,7 +85,8 @@ def arm_of(r):
     sc = (o.get("hpc") or {}).get("scale", 64)
     if str(c["policy"]) in RANDOM:
         # random search reads nothing from the HPC stream, so its arms run it at 1x (twin/bench6.py RAND_HPC) and are
-        # the main arms there; seed 0 at the grid's 64x is the check that the rows match (out/twin6/random)
+        # the main arms there; seed 0 at the grid's 64x checks whether the rows match, and they don't
+        # (out/twin6/random/checks/stream_divergence.md): another sample of the same random search
         if sc != 1:
             extra.append(f"hpc{sc}")
     elif sc != 64:
@@ -313,7 +314,9 @@ def main(argv):
           "settings uniformly from the constrained space the planners search, **sobol6** the same from a scrambled "
           "Sobol sequence, **random6_old** from the old `Space.sample` (twin/opt/random6.py; "
           "out/twin6/random/compare.md sets every planner against it seed by seed). Their arms run the HPC stream at 1x, "
-          "which they never read. Rows of BO planners (GP-BO, SAASBO, BOFN, pKGFN) are marked *provisional*: their "
+          "which they never read; at 64x seed 0's campaigns part from the 1x ones after a year or two, because the "
+          "stream shares the lab's id counter, so the random rows are another sample than 64x would draw "
+          "(out/twin6/random/checks/stream_divergence.md). Rows of BO planners (GP-BO, SAASBO, BOFN, pKGFN) are marked *provisional*: their "
           "acquisition search scored a random candidate list instead of optimizing (issue 591).", ""]
     for k in CAMPS:
         md += [f"## {k}", "", table(S, k), ""]
