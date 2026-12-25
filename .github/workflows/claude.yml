@@ -373,8 +373,11 @@ jobs:
                   except ValueError:
                       continue
                   if m.get("type") == "rate_limit_event":
-                      w = (m.get("rate_limit_info") or {}).get("unifiedWindows") or {}
+                      info = m.get("rate_limit_info") or {}
+                      w = info.get("unifiedWindows") or {}
                       use = {k: (w.get(k) or {}).get("utilization") for k in ("five_hour", "seven_day")}
+                      # A model with a weekly limit of its own (Fable) reports it here.
+                      use["model"] = ((info.get("usageScopes") or {}).get("claimed") or {}).get("utilization")
                   elif m.get("type") == "result":
                       res = m
               if res and not res.get("is_error"):
@@ -384,17 +387,19 @@ jobs:
               return name, None, f"skipped ({msg})"
 
           # Tier 0: 5-hour under 50 % and 7-day under 80 %. Tier 1: under 80 % and 95 %. Tier 2: the rest.
+          # The model's own weekly limit, if it has one, counts like the 7-day one.
           # A seat that reports no usage counts as tier 0, as the old picker treated every seat.
           def tier(use):
               f = float(use.get("five_hour") or 0.0)
-              s = float(use.get("seven_day") or 0.0)
+              s = max(float(use.get("seven_day") or 0.0), float(use.get("model") or 0.0))
               return 0 if (f < 0.5 and s < 0.8) else 1 if (f < 0.8 and s < 0.95) else 2
 
           with ThreadPoolExecutor(max_workers=8) as ex:
               results = {n: (use, why) for n, use, why in ex.map(probe, order)}
           for n in order:
               use, why = results[n]
-              shown = "" if use is None else f" (5-hour {use.get('five_hour')}, 7-day {use.get('seven_day')}, tier {tier(use)})"
+              own = "" if use is None or use.get("model") is None else f"{model} {use['model']}, "
+              shown = "" if use is None else f" (5-hour {use.get('five_hour')}, 7-day {use.get('seven_day')}, {own}tier {tier(use)})"
               print(f"  {n}: {why}{shown}")
 
           # The first seat in the rotation order within the best tier, so runs that start together
@@ -1177,8 +1182,11 @@ jobs:
                   except ValueError:
                       continue
                   if m.get("type") == "rate_limit_event":
-                      w = (m.get("rate_limit_info") or {}).get("unifiedWindows") or {}
+                      info = m.get("rate_limit_info") or {}
+                      w = info.get("unifiedWindows") or {}
                       use = {k: (w.get(k) or {}).get("utilization") for k in ("five_hour", "seven_day")}
+                      # A model with a weekly limit of its own (Fable) reports it here.
+                      use["model"] = ((info.get("usageScopes") or {}).get("claimed") or {}).get("utilization")
                   elif m.get("type") == "result":
                       res = m
               if res and not res.get("is_error"):
@@ -1188,17 +1196,19 @@ jobs:
               return name, None, f"skipped ({msg})"
 
           # Tier 0: 5-hour under 50 % and 7-day under 80 %. Tier 1: under 80 % and 95 %. Tier 2: the rest.
+          # The model's own weekly limit, if it has one, counts like the 7-day one.
           # A seat that reports no usage counts as tier 0, as the old picker treated every seat.
           def tier(use):
               f = float(use.get("five_hour") or 0.0)
-              s = float(use.get("seven_day") or 0.0)
+              s = max(float(use.get("seven_day") or 0.0), float(use.get("model") or 0.0))
               return 0 if (f < 0.5 and s < 0.8) else 1 if (f < 0.8 and s < 0.95) else 2
 
           with ThreadPoolExecutor(max_workers=8) as ex:
               results = {n: (use, why) for n, use, why in ex.map(probe, order)}
           for n in order:
               use, why = results[n]
-              shown = "" if use is None else f" (5-hour {use.get('five_hour')}, 7-day {use.get('seven_day')}, tier {tier(use)})"
+              own = "" if use is None or use.get("model") is None else f"{model} {use['model']}, "
+              shown = "" if use is None else f" (5-hour {use.get('five_hour')}, 7-day {use.get('seven_day')}, {own}tier {tier(use)})"
               print(f"  {n}: {why}{shown}")
 
           # The first seat in the rotation order within the best tier, so runs that start together
