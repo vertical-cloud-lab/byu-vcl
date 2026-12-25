@@ -1,3 +1,6 @@
+> [!WARNING]
+> **WARNING: weak acquisition search.** The BO planners built on this code do not optimize their acquisition function. They score a short random list of designs (at most about 384) and take the best. Treat results from these planners as provisional, and do not copy this search into new work. Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 # Digital twin: SAASBO at BoTorch's default settings, and what a full campaign costs (issue 551)
 
 Asked on issue 551 (2026-12-09): round 2 found SAASBO worse than the default GP ([`twin_round2.md`](twin_round2.md)
