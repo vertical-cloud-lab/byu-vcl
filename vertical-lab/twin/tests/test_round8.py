@@ -321,3 +321,269 @@ def test_refit_growth_by_quantity_is_off_by_default():
     for g, at21 in ((0.05, "fit"), (0.10, "cond")):
         f = bo7.Fit("log_por", "gp", growth=g, n_min=8)
         assert f.update(X[:20], Y[:20]) == "fit" and f.update(X[:21], Y[:21]) == at21
+
+
+# ------------------------------------------------------------------------- item 8: the search against optimize_acqf
+TOY_TOL = 0.01          # log acquisition: gpbo7's search reaches optimize_acqf's value less 1 %
+
+
+def _toy_domain():
+    """Four elements, every one allowed (k from 1 to 4, as copper's search has it), under one linear cap (their total
+    at most 18 of 30 wt%), and two settings: a problem on which the GA's element choice gives it nothing
+    ``optimize_acqf`` lacks. ``optimize_acqf`` gets the relaxed problem (``acqopt.relaxed``'s: the same box and cap, and
+    amounts between 0 and the floor besides), so its optimum is at least the GA's."""
+    sp = spaces.Space(key="toy", balance="X", bounds={"A": (0, 10.0), "B": (0, 5.0), "C": (0, 10.0), "D": (0, 5.0)},
+                      min_balance=82.0, process=[spaces.Var("p", 0.0, 1.0), spaces.Var("q", 100.0, 200.0)],
+                      k_range=(1, 4), floor=0.05)
+    from twin.opt import acqopt as AO
+    return AO.Domain(sp)
+
+
+class _ToyAcq:
+    """BoTorch's analytic ``LogExpectedImprovement`` of a ``SingleTaskGP`` fitted to 12 uniform draws of a smooth toy
+    function with several optima, in the two forms the searches use: exact values of designs in their own units
+    (``__call__``, ``acqopt.optimize``) and differentiable ones in unit coordinates (``torch_unit``, ``optimize_acqf``
+    through ``acqopt._acq_module``)."""
+
+    def __init__(self, dom, seed):
+        import torch
+        from botorch.acquisition.analytic import LogExpectedImprovement
+        from botorch.fit import fit_gpytorch_mll
+        from botorch.models import SingleTaskGP
+        from botorch.models.transforms import Standardize
+        from gpytorch.mlls import ExactMarginalLogLikelihood
+        rng = np.random.default_rng(seed)
+        U = dom.to_unit(dom.sample_uniform(12, rng))
+        w = rng.normal(size=(2, dom.d))
+        y = np.sin(2.0 * U @ w[0]) + np.cos(1.5 * U @ w[1]) - ((U - 0.5) ** 2).sum(1)
+        torch.manual_seed(seed)
+        X, Y = torch.as_tensor(U), torch.as_tensor(y).unsqueeze(-1)
+        m = SingleTaskGP(X, Y, outcome_transform=Standardize(1))
+        fit_gpytorch_mll(ExactMarginalLogLikelihood(m.likelihood, m))
+        m.eval()
+        self.af, self.dom, self.n_eval = LogExpectedImprovement(m, best_f=Y.max()), dom, 0
+
+    def torch_unit(self, X):
+        self.n_eval += len(X)
+        return self.af(X.unsqueeze(-2))
+
+    def __call__(self, Z):
+        import torch
+        with torch.no_grad():
+            return self.torch_unit(torch.as_tensor(self.dom.to_unit(Z), dtype=torch.double)).numpy()
+
+
+def _optimize_acqf(acq, dom, seed, restarts=16, raw=1024):
+    """BoTorch's ``optimize_acqf`` on the relaxed problem (the box and the linear cap): SLSQP from ``restarts`` starts
+    that ``initialize_q_batch`` picks from ``raw`` uniform draws. ``acqopt.relaxed`` is the same call with BoTorch's
+    own draws, whose hit-and-run sampler takes about a minute here, so the draws are made by rejection instead."""
+    import torch
+    from botorch.optim import optimize_acqf
+    from botorch.optim.initializers import initialize_q_batch
+    from twin.opt import acqopt as AO
+    R = torch.as_tensor(dom.to_unit(dom.sample_uniform(raw, np.random.default_rng([seed, 8]), relax=True)),
+                        dtype=torch.double)
+    with torch.no_grad():
+        v = acq.torch_unit(R)
+    torch.manual_seed(seed)
+    ic, _ = initialize_q_batch(R.unsqueeze(1), v, n=restarts)
+    ineq = [(np.concatenate([row * dom.hi, np.zeros(dom.P)]), float(cap)) for row, cap in zip(dom.A, dom.b)]
+    B = torch.stack([torch.zeros(dom.d, dtype=torch.double), torch.ones(dom.d, dtype=torch.double)])
+    cand, _ = optimize_acqf(AO._acq_module(acq), bounds=B, q=1, num_restarts=restarts, batch_initial_conditions=ic,
+                            inequality_constraints=AO._botorch_ineq(ineq, dom.d), options=dict(maxiter=200),
+                            retry_on_optimization_warning=False)
+    z = dom.make_exact(dom.from_unit(cand.detach().numpy().reshape(-1))[0], relax=True)
+    return z, float(acq(z[None])[0])
+
+
+@pytest.mark.parametrize("seed", [2, 3])
+def test_gpbo7_search_reaches_optimize_acqf_on_a_toy_problem(seed):
+    """Issue 593's item 9: gpbo7's search (``acqopt.optimize`` at gpbo7's own ``GA``: 64 designs, 50 generations, no
+    polish) finds an acquisition value within ``TOY_TOL`` (log units) of BoTorch's ``optimize_acqf`` with 16 restarts on
+    the same acquisition and the same linear cap. Seeds 0-5 of this problem: short by 0.00001-0.0013 (2-3 s for each
+    search); on a copper-sized one (8 elements, 6 settings), by 0.0015-0.0051 against 32 restarts from 2,048 draws
+    (6 seeds). Seeds 2 and 3 run here, the two whose ``optimize_acqf`` is quickest."""
+    from twin.opt import acqopt as AO
+    from twin.opt import bo7
+    dom = _toy_domain()
+    acq = _ToyAcq(dom, seed)
+    res = AO.optimize(acq, dom, None, seed=seed, cfg=AO.GAConfig(**bo7.GPBO7.GA))
+    z_ref, v_ref = _optimize_acqf(acq, dom, seed)
+    assert res["source"] == "ga" and not dom.check_exact(res["z"])
+    assert z_ref is not None and not dom.check_exact(z_ref, relax=True)
+    assert res["value"] >= v_ref - TOY_TOL, (res["value"], v_ref)
+
+
+# ----------------------------------------------------------------------------- item 8: copper's interim readings
+CU = spaces.CU
+
+
+def _cu_view(n_tested=8, seed=5):
+    """A copper view: ``n_tested`` large deposits with their tensile and day-30 results (the 30-day rate falls with Ni),
+    then three coupons with interim readings and no day-30 result, two still in immersion and one stopped, each on the
+    lab's film law (``campaign._interim``: the uncleaned coupon reads ``CU_UNCLEANED`` of the mean rate so far) with a
+    long-term rate of 4 um/yr and an early rate of 20."""
+    from twin.instruments.corrosion import _r30
+    from twin.opt import bo7
+    ds = CU.sample(n_tested + 3, seed=seed, kind="sobol")
+    v = dict(key="onr_cu", now_h=5000.0, lots={}, deposits={}, builds={}, tests=[], sims=[], designs={},
+             design_inputs={}, budget_left=1e9, crucible_cm3=225, vertical=True, large_g=1000.0, pending=[],
+             estimate=lambda a: 1000.0 + 10.0 * sum(a["design"].get(e, 0.0) for e in CU.elements), spent=0.0)
+    atom = {x.name for x in spaces.ATOMIZER}
+    for i, d in enumerate(ds):
+        did = i + 1
+        v["design_inputs"][did] = dict(d)
+        v["designs"][did] = CU.composition({e: d.get(e, 0.0) for e in CU.elements})
+        v["lots"][100 + did] = dict(design=did, measured=dict(cut_g=1500.0, runs=2, failed_runs=0),
+                                    proc={k: d[k] for k in atom}, _stage="large", remaining_g=500.0)
+        Dp = dict(lot=100 + did, design=did, mode="blown_large", _tested=True,
+                  tensile=dict(ys_MPa=200.0 + 5 * i, el_pct=15.0 + i),
+                  measured=[dict(rel_density=0.993 + 0.0007 * i, crack_density=0.02 * (i % 3),
+                                 params={x.name: d[x.name] for x in CU.process if x.name not in atom})])
+        if i < n_tested:
+            Dp["immersion"] = dict(rate30_um_yr=30.0 / (1.0 + d.get("Ni", 0.0) / 8.0))
+        else:
+            days = (1, 3, 7, 14) if i < n_tested + 2 else (1, 3)
+            Dp["immersion"] = "pending" if i < n_tested + 2 else "stopped"
+            Dp["imm_interim"] = {dd: dict(day=dd, mass_change_mg=3.0,
+                                          rate_um_yr=bo7.CU_UNCLEANED * _r30(4.0, 20.0, bo7.CU_TAU_D, float(dd)))
+                                 for dd in days}
+        v["deposits"][200 + did] = Dp
+    return v
+
+
+def test_copper_interim_readings_bound_the_long_term_rate():
+    """Issue 593's item 4: a coupon with interim readings and no day-30 result (in immersion, or stopped) is a
+    censored row of the rate model, at the deposit's own settings, bounded above by its latest reading corrected for
+    the uncleaned coupon: on the lab's law the mean rate so far is at least the long-term rate. Exact rows unchanged."""
+    from twin.opt import acqopt as AO
+    from twin.opt import bo7
+    dom = AO.Domain(CU)
+    v = _cu_view()
+    D = bo7.data_cu(None, v, dom)
+    X, c, s, ids = D.cens["log_rate"]
+    assert ids == [209, 210, 211] and len(D.q["log_rate"][0]) == 8
+    latest = {209: 14, 210: 14, 211: 3}
+    for x, cb, sd, did in zip(X, c, s, ids):
+        Dp = v["deposits"][did]
+        r = Dp["imm_interim"][latest[did]]["rate_um_yr"] / bo7.CU_UNCLEANED
+        assert cb == pytest.approx(math.log(r)) and math.exp(cb) >= 4.0 and 0.1 < sd < 0.2
+        proc = dict(v["lots"][Dp["lot"]]["proc"], **Dp["measured"][0]["params"])
+        assert np.allclose(x, dom.to_unit(bo7._z(dom, v["design_inputs"][Dp["design"]], proc))[0])
+    assert bo7.cu_interim_bound(None) is None
+    del v["deposits"][209]["imm_interim"]
+    assert bo7.data_cu(None, v, dom).cens["log_rate"][3] == [210, 211]      # no reading, no row
+
+
+def test_censored_rows_enter_at_the_posterior_mean_truncated_at_their_bound():
+    """``censored_model``: a row's value is E[y | y <= bound] under the model's own posterior (with the bound's noise),
+    added by ``condition_on_observations``: a bound far below the model's mean pulls it down to about the bound; one far
+    above adds the model's own mean. The hyperparameters stay the exact rows' (the fitted model is not changed)."""
+    import torch
+    from twin.opt import acqopt as AO
+    from twin.opt import bo7
+    dom = AO.Domain(CU)
+    D = bo7.data_cu(None, _cu_view(), dom)
+    f = bo7.Fit("log_rate")
+    f.update(np.array(D.q["log_rate"][0]), np.array(D.q["log_rate"][1]))
+    X = np.array(D.cens["log_rate"][0][:2])
+    Xt = torch.as_tensor(X)
+    with torch.no_grad():
+        p0 = f.model.posterior(Xt, observation_noise=True)
+        mu, sd = p0.mean.reshape(-1).detach().numpy(), p0.variance.sqrt().reshape(-1).detach().numpy()
+    bound = np.array([mu[0] - 4 * sd[0], mu[1] + 6 * sd[1]])            # the first binds, the second doesn't
+    mc, info = bo7.censored_model(f.model, X, bound, [0.05, 0.05])
+    y = np.array(info["imputed"])
+    assert np.all(y <= mu + 1e-12)
+    assert y[0] < bound[0] + 0.1 * sd[0] and abs(y[1] - mu[1]) < 1e-3 * sd[1]
+    with torch.no_grad():
+        m1 = mc.posterior(Xt).mean.reshape(-1).detach().numpy()
+    assert m1[0] < mu[0] - 2 * sd[0] and abs(m1[1] - mu[1]) < 0.5 * sd[1]
+    assert len(f.model.train_targets.reshape(-1)) == 8 and len(mc.train_targets.reshape(-1)) == 10
+
+
+def test_censored_rows_are_off_by_default_and_only_in_the_acquisition():
+    """``CU_CENSORED`` (off by default): with it, gpbo7's acquisition uses the rate model with the censored rows added
+    (qLogNEI runs on it); the fitted models, and so the refit schedule, keep the exact rows only. Off, the
+    acquisition's models are the fitted ones."""
+    from twin.opt import acqopt as AO
+    from twin.opt import bo7
+    pol = bo7.make("gpbo7", "onr_cu", 0)
+    assert pol.CU_CENSORED is False
+    pol._setup_opt()
+    v = _cu_view()
+    D = pol.data(v)
+    pol.update_models(D)
+    ms = pol.acq_models(D)
+    assert all(ms[k] is f.model for k, f in pol.fits.items())
+    pol.CU_CENSORED = True
+    ms = pol.acq_models(D)
+    assert ms["log_rate"] is not pol.fits["log_rate"].model and pol.last_cens["ids"] == [209, 210, 211]
+    assert all(ms[k] is f.model for k, f in pol.fits.items() if k != "log_rate")
+    assert len(pol.fits["log_rate"].model.train_targets.reshape(-1)) == 8
+    dom = pol.dom
+    acq = bo7.Acq("onr_cu", ms, D.base, np.zeros((0, dom.d)), bo7.MadeModel([0]), AO.CostModel(1000.0, np.zeros(dom.E)),
+                  dom, ref_rate=bo7.CU_REF_STATED, mc=16)
+    val = acq(dom.sample_uniform(8, np.random.default_rng(0)))
+    assert np.all(np.isfinite(val))
+
+
+# ------------------------------------------------------------------------------------- item 8: copper's liquidus cap
+def _screen_liquidus(d):
+    """The liquidus the funnel's screen reads for design ``d`` as the lab makes it (``Campaign.design_id``: amounts to
+    0.001 wt%; ``sim_open``, the open CALPHAD node), against which ``policies.Tiered.passes`` applies <= 1250 degC."""
+    from twin import truth_cu
+    comp = CU.composition({e: round(d.get(e, 0.0), 3) for e in CU.elements})
+    return truth_cu.CuTruth(0).sim_open(comp)["liquidus_C"]
+
+
+def test_copper_liquidus_cap_in_the_search():
+    """Issue 594's B12: with ``CU_LIQUIDUS_CAP`` (off by default) copper's 1,250 degC liquidus cap is a limit of the
+    search: the planner's own computation is the screen's to the last bits, uniform draws and the GA's returned design
+    meet it, and a search pushed toward the highest liquidus stops just under the cap. Without it the same search goes
+    far above."""
+    from twin.opt import acqopt as AO
+    from twin.opt import bo7
+    pol = bo7.make("gpbo7", "onr_cu", 0)
+    pol._setup_opt()
+    assert pol.CU_LIQUIDUS_CAP is False and pol.dom.bb == []
+    on = bo7.make("gpbo7", "onr_cu", 0)
+    on.CU_LIQUIDUS_CAP = True
+    on._setup_opt()
+    dom = on.dom
+    assert len(dom.bb) == 1 and dom.labels[-1].startswith("liquidus <= 1250") and dom.m == pol.dom.m + 1
+    Z = pol.dom.sample_uniform(64, np.random.default_rng(3))
+    liq = AO.cu_liquidus_open(dom, Z)
+    scr = np.array([_screen_liquidus(dom.to_design(z)) for z in Z])
+    assert np.allclose(liq, scr, rtol=0, atol=1e-9) and (scr > 1250.0).any()
+    assert all(_screen_liquidus(d) <= 1250.0 for d in on._uniform(64, 5))         # random search's draws, gridded
+
+    class _Hottest:                      # an acquisition that wants the highest liquidus
+        n_eval = 0
+
+        def __call__(self, Z):
+            return AO.cu_liquidus_open(dom, Z) / 100.0
+
+    cfg = AO.GAConfig(**bo7.GPBO7.GA)
+    capped = AO.optimize(_Hottest(), dom, None, seed=1, cfg=cfg)
+    free = AO.optimize(_Hottest(), pol.dom, None, seed=1, cfg=cfg)
+    for res, d0 in ((capped, dom), (free, pol.dom)):
+        assert not d0.check_exact(res["z"])
+    zg = dom.to_grid(capped["z"])
+    assert zg is not None and not dom.check_exact(zg)
+    assert 1245.0 < _screen_liquidus(dom.to_design(zg)) <= 1250.0
+    assert _screen_liquidus(dom.to_design(free["z"])) > 1300.0
+
+
+def test_gpbo7_copper_decision_with_the_cap_and_the_censored_rows():
+    """Both switches on, one copper decision of gpbo7 (a small GA): its picks are all under the screen's 1,250 degC,
+    and its acquisition used the three censored rows. (Off, the same decision picked one at 1,297 degC.)"""
+    from twin.opt import bo7
+    pol = bo7.make("gpbo7", "onr_cu", 0)
+    pol.GA = dict(pop=16, gens=3, n_seed=4, polish_top=0, polish_rand=0, polish_iter=5)
+    pol.init = []
+    pol.CU_LIQUIDUS_CAP = pol.CU_CENSORED = True
+    new = [a for a in pol.propose(_cu_view(), 3) if a.get("kind") == "powder"]
+    assert len(new) == 3 and all(_screen_liquidus(a["design"]) <= 1250.0 for a in new)
+    assert all(not pol.dom.check_exact(pol.dom.from_design(a["design"])) for a in new)
+    assert pol.last_decision["cens"]["ids"] == [209, 210, 211] and pol.counts["cens_rows"] == 3

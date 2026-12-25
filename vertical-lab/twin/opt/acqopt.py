@@ -58,6 +58,13 @@ inside the caps instead (``Space.repair``), which piles designs up near the caps
 ``relaxed`` is the gradient search alone, on the problem without the element limit, the floor and copper's rules:
 a reference for how much those limits cost and how much the GA leaves to gradients.
 
+**Black-box limits** (round 8, off unless added: ``Domain.add_bb``): a limit computed from a design by a function the
+planner may run, not a linear one, such as copper's calculated-liquidus cap (``add_cu_liquidus_cap``: the open
+CALPHAD node's liquidus at most 1,250 degC, the cap ``spaces.py`` states and the funnel's screen applies). It is a
+column of ``violations`` (so the GA ranks by it, and uniform samples meet it) and a check of ``check_exact`` (so no
+design that breaks it is returned, gridded or polished). The polish's linear pieces don't hold it; a polished design
+that breaks it is rejected by ``make_exact``.
+
 Everything is simulated.
 """
 from __future__ import annotations
@@ -73,6 +80,9 @@ CU_RULES = ("Cr and Nb only where Al <= 3", "Si only where Al < 7", "Si above 0.
             "above 7 % Al, Ni >= Fe", "below 1.5 % Al, Fe <= 2.3")
 CU_SI_AL_MAX = 6.999           # Si only where Al is below 7 % (the proposal's table), on the 0.001 wt% grid
 CU_K_RANGE = (1, 8)            # no cap on copper's element count (the proposal sets none); a cap is an option
+CU_LIQUIDUS_MAX = 1250.0       # degC: the ONR proposal's calculated-liquidus cap (spaces.py; policies.Tiered.passes)
+CU_LIQUIDUS_ULP = 1e-6         # degC kept below the cap: a batch and a one-row call of the same interpolator may differ
+                               # in the last bits (BLAS blocking), and the screen evaluates one row
 
 
 def _relu(x):
@@ -119,6 +129,15 @@ class Domain:
         self.cu_rules[1] = f"Si only where Al <= {self.si_al:g}"
         self.labels = ["bounds", "floor", "k_range"] + lab + (self.cu_rules if self.cu else []) + ["process"]
         self.m = len(self.labels)
+        self.bb = []                   # black-box limits (label, fn): none unless added (``add_bb``, round 8)
+
+    def add_bb(self, label: str, fn):
+        """A black-box limit: ``fn(Z)`` (N, d designs in their own units) -> (N,) violations, 0 where met and positive
+        where broken. Its column comes after every other (``violations``) and ``check_exact`` reports ``label``."""
+        self.bb = list(getattr(self, "bb", [])) + [(str(label), fn)]
+        self.labels = list(self.labels) + [str(label)]
+        self.m = len(self.labels)
+        return self
 
     # ---------------------------------------------------------------------------------------- conversions
     def from_design(self, d: dict) -> np.ndarray:
@@ -221,7 +240,11 @@ class Domain:
             G[:, j + 2] = np.where(c("Nb") > 0, 0.0, _relu(c("Si") - 0.1))
             G[:, j + 3] = np.minimum(_relu(al - 7.0), _relu(c("Fe") - c("Ni")))
             G[:, j + 4] = np.minimum(_relu(1.5 - al), _relu(c("Fe") - 2.3))
-        G[:, -1] = (_relu(self.plo - Pz) + _relu(Pz - self.phi)).sum(1)
+        bb = getattr(self, "bb", [])
+        G[:, self.m - 1 - len(bb)] = (_relu(self.plo - Pz) + _relu(Pz - self.phi)).sum(1)   # the last column with none
+        if bb and not relax and len(Z):
+            for i, (_, fn) in enumerate(bb):
+                G[:, self.m - len(bb) + i] = _relu(np.asarray(fn(Z), float).reshape(-1))
         return G
 
     def feasible(self, Z, relax: bool = False) -> np.ndarray:
@@ -263,6 +286,10 @@ class Domain:
             x = float(z[self.E + j])
             if not (v.lo <= x <= v.hi):
                 bad.append(f"{v.name} outside {v.lo:g}-{v.hi:g}")
+        if not relax:
+            for lab, fn in getattr(self, "bb", []):           # black-box limits: the same function on the same floats
+                if float(np.asarray(fn(z[None]), float).reshape(-1)[0]) > 0:
+                    bad.append(lab)
         return bad
 
     def make_exact(self, z, relax: bool = False, extra=()):
@@ -499,6 +526,30 @@ class Domain:
         if not self.cu:
             self.last_sides_nat = []
         return lo, hi, fixed, ineq, sides
+
+
+def cu_liquidus_open(dom: Domain, Z) -> np.ndarray:
+    """Copper's calculated liquidus (degC) of designs Z (N, d, own units) as the lab will make them: each amount on the
+    lab's 0.001 wt% grid (``Campaign.design_id`` rounds so), through the open CALPHAD node the funnel's screen reads
+    (``sim_open``: ``thermo.CuThermo('open')``, the mc_ni emulator, a function of the composition alone and the same in
+    every seed; not the truth, which corrects it to the handbook). One call for all rows."""
+    from twin import thermo
+    Z = np.atleast_2d(np.asarray(Z, float))
+    f, _ = thermo._cu_model()
+    W = np.zeros((len(Z), len(thermo.CU_ORDER)))
+    for j, e in enumerate(thermo.CU_ORDER):
+        if e in dom.ix:
+            W[:, j] = [round(float(w), 3) for w in Z[:, dom.ix[e]]]
+    return np.asarray(f(W / thermo.CU_SCALE), float)[:, thermo.CU_KEYS.index("liquidus_C")]
+
+
+def add_cu_liquidus_cap(dom: Domain, cap: float = CU_LIQUIDUS_MAX):
+    """Copper's calculated-liquidus cap as a black-box limit of the search (``Domain.add_bb``): violation =
+    liquidus - (cap - ``CU_LIQUIDUS_ULP``), positive above it."""
+    if dom.key != "onr_cu":
+        raise ValueError("the liquidus cap is copper's")
+    lim = float(cap) - CU_LIQUIDUS_ULP
+    return dom.add_bb(f"liquidus <= {cap:g} degC (open CALPHAD)", lambda Z: cu_liquidus_open(dom, Z) - lim)
 
 
 # ================================================================================================== cost per design

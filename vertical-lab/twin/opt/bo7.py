@@ -33,6 +33,19 @@ polish, every limit exact, the lab's 0.001 wt% grid, net3's distances) and chang
   ``condition_on_observations``, which keeps the hyperparameters and updates the posterior. The old planners refitted
   every four rows, the cost that made issue 591's estimate of 14,000 to 48,000 hours a run.
 
+Round 8 adds two copper switches, both off by default (round 7's planner):
+
+* ``CU_CENSORED``: a coupon with interim corrosion readings and no day-30 result (still in immersion, or stopped) is an
+  upper-censored row of the rate model. On the lab's film law the mean rate so far falls toward the long-term rate, so
+  the latest reading, corrected for the uncleaned coupon, bounds the long-term rate (and the 30-day rate) above
+  (``cu_interim_bound``). The row enters the acquisition's rate model at its expected value under the model's own
+  posterior truncated at that bound, with the bound's noise (single imputation, recomputed at every decision), by
+  ``condition_on_observations``; the fitted model, its hyperparameters and its refit schedule keep the exact rows only
+  (``censored_model``, ``_BO7.acq_models``).
+* ``CU_LIQUIDUS_CAP`` (on ``gpbo_ga._Opt``, so random search can share it): copper's 1,250 degC calculated-liquidus
+  cap, which the funnel's screen applies, as a limit of the search (``acqopt.add_cu_liquidus_cap``). The liquidus is the
+  open CALPHAD node's (``sim_open``), a function of the composition alone, not the truth.
+
 ``saasbo7`` is the same with each quantity model a ``SaasFullyBayesianSingleTaskGP`` fitted by
 ``fit_fully_bayesian_model_nuts`` (BoTorch's defaults), so it differs from ``gpbo7`` only in the model. Between NUTS
 refits its new rows are added with ``condition_on_observations``, which conditions every draw.
@@ -182,7 +195,8 @@ def add_cap(dom, row, cap: float, label: str):
     dom.A = np.vstack([dom.A, np.asarray(row, float)[None]])
     dom.b = np.append(dom.b, float(cap))
     dom.cap_labels = list(dom.cap_labels) + [label]
-    dom.labels = ["bounds", "floor", "k_range"] + dom.cap_labels + (dom.cu_rules if dom.cu else []) + ["process"]
+    dom.labels = ["bounds", "floor", "k_range"] + dom.cap_labels + (dom.cu_rules if dom.cu else []) + ["process"] + \
+        [lab for lab, _ in getattr(dom, "bb", [])]          # black-box limits stay last (``Domain.add_bb``)
     dom.m = len(dom.labels)
     return dom
 
@@ -293,7 +307,81 @@ def data_cu(pol, v, dom) -> Data:
                                            float(m["rel_density"]), float(m["crack_density"]) < CRACK_FREE,
                                            ref_rate=cref[1]))
     D.cu_ref = cref
+    D.cens = dict(log_rate=cu_censored_rows(v, dom))     # used only with ``CU_CENSORED`` (round 8)
     return D
+
+
+def cu_interim_bound(interim):
+    """The upper bound one coupon's interim readings put on its long-term corrosion rate, ``(log bound, its log sd,
+    day)``, or None without a reading. The lab's immersion law has the mean rate to day d fall from the early rate to
+    the long-term one, r(d) = r_inf + (r_1h - r_inf) tau/d (1 - exp(-d/tau)) with r_1h >= r_inf, so every interim
+    reading (corrected for the uncleaned coupon, ``CU_UNCLEANED``) is at least r_inf, and so at least the 30-day rate;
+    the latest is the tightest and the most precise. Its sd is the reading's own (the scatter, the bias's scatter and
+    the balance's 0.1 mg, as ``cu_rate_inf`` weighs it)."""
+    best = None
+    for d, m in (interim or {}).items():
+        r = float(m.get("rate_um_yr", 0.0)) / CU_UNCLEANED
+        if not (r > 0 and float(d) > 0) or (best is not None and float(d) <= best[2]):
+            continue
+        w_mg = float(m.get("mass_change_mg") or 0.0) / CU_UNCLEANED
+        sd = math.sqrt(0.06 ** 2 + CU_SD_BIAS ** 2 + (0.1 / max(w_mg, 1e-3)) ** 2)
+        best = (math.log(max(r, 0.01)), sd, float(d))
+    return best
+
+
+def cu_censored_rows(v, dom):
+    """Copper's censored rows of the rate model (round 8): each large deposit whose coupon has interim readings but no
+    day-30 result (still in immersion, or stopped), at the composition, the lot's atomizer settings and the deposit's
+    own settings (the row its result would have), with the bound of ``cu_interim_bound``. ``(X, bound, sd, ids)``."""
+    X, c, s, ids = [], [], [], []
+    lots = v["lots"]
+    for did, Dp in v["deposits"].items():
+        if Dp.get("mode") != "blown_large" or Dp.get("lot") is None or isinstance(Dp.get("immersion"), dict):
+            continue
+        b = cu_interim_bound(Dp.get("imm_interim"))
+        if b is None or not Dp.get("measured"):
+            continue
+        L = lots.get(Dp["lot"]) or {}
+        m = Dp["measured"][0]
+        proc = dict(L.get("proc") or {})
+        proc.update({k: x for k, x in (m.get("params") or {}).items() if k not in proc})
+        X.append(dom.to_unit(_z(dom, v["design_inputs"][Dp["design"]], proc))[0])
+        c.append(b[0])
+        s.append(b[1])
+        ids.append(did)
+    return X, c, s, ids
+
+
+def censored_model(model, X, bound, sd):
+    """The model with upper-censored rows added (round 8): each row's value is its expected value under the model's own
+    posterior truncated at its bound, E[y | y <= bound] (single imputation, the E-step of a Tobit model), with the
+    bound's own noise ``sd`` (so the event is y <= bound + e, e ~ N(0, sd^2): the mean of a Gaussian tilted by a probit,
+    mu - s^2 / sqrt(s^2 + sd^2) lambda(a), a = (bound - mu) / sqrt(s^2 + sd^2), lambda the inverse Mills ratio), y the
+    model's noisy observation; then added with BoTorch's ``condition_on_observations``, which keeps the hyperparameters
+    the exact rows were fitted to. Imputed from the marginals, all at once. Returns (model, info)."""
+    torch = _t()
+    X = torch.as_tensor(np.asarray(X, float), dtype=torch.double).reshape(len(bound), -1)
+    c = torch.as_tensor(np.asarray(bound, float), dtype=torch.double)
+    sc = torch.as_tensor(np.asarray(sd, float), dtype=torch.double)
+    from botorch.utils.transforms import is_ensemble
+    with torch.no_grad(), warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        post = model.posterior(X, observation_noise=True)
+        mu, var = post.mean[..., 0], post.variance[..., 0]
+        if is_ensemble(model):                        # a fully Bayesian model: the mixture over its draws
+            m0 = mu.mean(0)
+            var, mu = (var + mu ** 2).mean(0) - m0 ** 2, m0
+        mu, var = mu.reshape(-1), var.reshape(-1).clamp_min(1e-12)
+        tot = torch.sqrt(var + sc ** 2)
+        a = (c - mu) / tot
+        lam = torch.exp(torch.distributions.Normal(0.0, 1.0).log_prob(a) - torch.special.log_ndtr(a))
+        y = mu - var / tot * lam
+        model.posterior(X[:1])                        # the prediction caches conditioning needs
+        mc = model.condition_on_observations(X, y.reshape(-1, 1))
+    mc.eval()
+    info = dict(n=int(len(y)), mu=mu.tolist(), sd=var.sqrt().tolist(), bound=c.tolist(), imputed=y.tolist(),
+                p_above=(1.0 - torch.special.ndtr(a)).tolist())
+    return mc, info
 
 
 # ================================================================================================== the models
@@ -717,6 +805,24 @@ class _BO7(GG._Opt):
             think6.charge(led, "rebuild", think6.rebuild_s(n, d))
 
     CU_RATE = "rinf"                  # copper's corrosion term: "rinf" (step 6) or "r30" (the old planners' rule)
+    # round 8 (issue 593's item 4): copper's interim corrosion readings as upper-censored rows of the rate model in
+    # the acquisition (``cu_censored_rows``, ``censored_model``). Off: round 7's rows (a coupon's rate is a row only
+    # once its day-30 result is back)
+    CU_CENSORED = False
+
+    def acq_models(self, D) -> dict:
+        """The quantity models the acquisition uses: the fitted ones, and with ``CU_CENSORED`` copper's rate model
+        with the censored rows of ``D`` added (``censored_model``; the fitted model itself keeps only exact rows, so
+        its refit schedule is unchanged)."""
+        models = {k: f.model for k, f in self.fits.items()}
+        cz = (getattr(D, "cens", None) or {}).get("log_rate") if (self.CU_CENSORED and not self.al) else None
+        if self.CU_CENSORED and not self.al:
+            self.last_cens = None
+        if cz and len(cz[0]):
+            models["log_rate"], info = censored_model(models["log_rate"], cz[0], cz[1], cz[2])
+            self.counts["cens_rows"] = self.counts.get("cens_rows", 0) + info["n"]
+            self.last_cens = dict(info, ids=[int(i) if isinstance(i, (int, np.integer)) else str(i) for i in cz[3]])
+        return models
 
     def cu_ref_rate(self, v):
         """Copper's reference rate and its scale (``cu_reference``); ``CU_RATE="r30"`` keeps the old rule."""
@@ -770,8 +876,9 @@ class _BO7(GG._Opt):
         n_eval = n_ga = n_pol = n_search = 0
         pend = list(Xp)
         last_pop = None
+        models = self.acq_models(D)
         for i in range(self.N_PICK):
-            acq = Acq(self.key, {k: f.model for k, f in self.fits.items()}, D.base, np.array(pend), self.made_m, cost,
+            acq = Acq(self.key, models, D.base, np.array(pend), self.made_m, cost,
                       dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=getattr(D, 'cu_ref', (None, 9.0))[1], mc=self.MC)
             gseed = int(self.opt_rng.integers(1 << 30))
             taboo = [(U_made, self.D_TAKEN), (dom.comp_u(np.array(picked)) if picked else np.zeros((0, dom.E)),
@@ -833,6 +940,8 @@ class _BO7(GG._Opt):
                                   n_lots=len(D.made[1]), n_fail_lots=int(sum(1 for y in D.made[1] if y < 0.5)),
                                   pending=int(len(Xp)), what=what, picks=picks, fit_s=round(t_fit, 4),
                                   wall_s=round(wall, 4), cu_ref=getattr(D, "cu_ref", None))
+        if self.CU_CENSORED and not self.al:                  # round 8: the censored rows this decision used
+            self.last_decision["cens"] = getattr(self, "last_cens", None)
         if not self.log.on:
             return
         rec = dict(campaign=self.key, policy=self.name, seed=int(self.seed), **self.last_decision,
