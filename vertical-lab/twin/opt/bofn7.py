@@ -513,6 +513,13 @@ class BOFN7(B7._BO7, P3.GPBO3):
             self.counts["sims_rejected"] += 1
             return None
         if a.get("kind") == "print" and a.get("_reuse"):
+            if why in ("capacity", "plan"):
+                # the printer is busy: the reprint waits for its station and stays in flight, as gpbo7's downstream
+                # steps do (``GPBO3.rejected``). Dropping it (as in issue 605's paired runs) lost almost every reprint
+                # in the conventional lab, where most actions are first turned away for capacity
+                self.todo.insert(0, a)
+                self.counts["reuse_retry"] = self.counts.get("reuse_retry", 0) + 1
+                return None
             self._reuse = [r for r in self._reuse if not (r["lot"] == a["lot"] and r["params"] == a["params"][0])]
             return None
         return super().rejected(a, why)

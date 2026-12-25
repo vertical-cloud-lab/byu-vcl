@@ -37,7 +37,10 @@ qLogNEI + log P(made) − log cost. The baseline and the designs in flight are p
 every limit exact) with new print settings on an aluminum lot already in stock (at least 30 g left, its first print
 back). A reprint is valued by the same qLogNEI with P(made) = 1 and the cost of what follows a powder ($900). Its
 settings are searched with BoTorch's `optimize_acqf_mixed`, one fixed-feature set per lot (its composition and
-atomizer settings). Copper has no reuse: a copper lot goes to its small deposit and then into the large one.
+atomizer settings). Copper has no reuse: a copper lot goes to its small deposit and then into the large one. A
+reprint the engine turns away for capacity (the printer busy or the plan full) waits for the printer and stays in
+flight, as `gpbo7`'s downstream steps do (`test_bofn7_reprint_turned_away_for_capacity_waits_for_the_printer`). In the
+paired runs below it was dropped instead, which this found and fixed only after they ran (section 4).
 
 **Everything else is `gpbo7`'s:** the old planner's start until three tests, the daily plan, three picks a decision
 (each joining `X_pending` before the next), pending work from the engine by design id, refits at every 10 % more rows
@@ -80,7 +83,7 @@ rows; `gpbo7` is charged 1. `bofn7` costs a GP posterior per node with parents f
 takes 11.8 times `gpbo7`'s (6.3 against 0.53 ms) and a gradient evaluation 3.8 times, so the charge is of the right
 size.
 
-**Tests:** [`twin/tests/test_bofn7.py`](../../../../twin/tests/test_bofn7.py), 18 tests, about 3 minutes together
+**Tests:** [`twin/tests/test_bofn7.py`](../../../../twin/tests/test_bofn7.py), 19 tests, about 3 minutes together
 (listed with the checklists below). `test_bofn7_copper_decision_meets_the_liquidus_cap` is a full copper decision
 through all nine copper nodes: the paired runs below never got that far in copper (section 4).
 
@@ -234,7 +237,7 @@ inherits from `gpbo7` unchanged) or a count in this report shows it; "partly" sa
 | 3 | Each model holds every result; new rows change it | passes | `test_bofn7_models_keep_every_row_and_condition_between_refits`: every node keeps every row; refits at 10 % growth, `condition_on_observations` in between |
 | 4 | Every failure reaches the model, or the report says why not | aluminum passes; copper partly | A lot that made no powder is a row of the "made" classifier only; a build that missed the density gate is a row of the part nodes, not of the properties (`test_bofn7_node_rows_carry_the_settings_they_were_made_at`, and the row counts in the sealed test). A row whose parent reading is missing (a lot whose powder is not measured yet) waits and is counted (`skipped` in each decision's log). Copper: a coupon's interim corrosion readings are not a row, as in `gpbo7` at the defaults; round 8's `CU_CENSORED` (recommended off) makes them censored rows of `gpbo7`'s rate model only, so `bofn7` refuses that switch for copper (`test_bofn7_takes_round8s_rerun_switches`) |
 | 5 | Each row carries the settings its result was made at | passes | Each part and property node's rows are `gpbo7`'s rows for that quantity, row for row; a lot's powder rows sit at the lot's own atomizer settings (`test_bofn7_node_rows_carry_the_settings_they_were_made_at`); the CALPHAD node's rows are the compositions made, each calculated once (`test_bofn7_asks_for_the_calculation_of_what_it_started_only`) |
-| 6 | Pending from the engine by design id; none without work; modeled | passes | `gpbo7`'s `work_state` (engine pending, by id); designs in flight are `X_pending` through the network; a reprint is pending at its own settings until its build is back and tested or skipped, and doesn't hold its design in flight (`test_bofn7_reprint_is_pending_until_its_build_is_back_and_tested`) |
+| 6 | Pending from the engine by design id; none without work; modeled | passes | `gpbo7`'s `work_state` (engine pending, by id); designs in flight are `X_pending` through the network; a reprint is pending at its own settings until its build is back and tested or skipped, and doesn't hold its design in flight (`test_bofn7_reprint_is_pending_until_its_build_is_back_and_tested`); a reprint turned away for capacity waits for the printer, still pending, and one turned away for any other reason leaves the pending set (`test_bofn7_reprint_turned_away_for_capacity_waits_for_the_printer`) |
 | 7 | Noise-free utility ranks alloys as the score does; constants sourced | as `gpbo7` | The objective and both constraints are `gpbo7`'s own objects (`test_bofn7_objective_and_constraints_are_gpbo7s`); round 7's step 6 has the ranking (aluminum exact, copper Spearman 0.88–0.94) |
 | 8 | No hidden truth; a sealed-truth test passes | passes | `test_bofn7_never_reaches_the_truth`, `test_bofn7_runs_on_a_view_with_no_campaign_behind_it`; copper's open node has its own error (`calphad7`, section 2) |
 | 9 | Departures from the method listed; unit test against the reference on a toy problem; fallback rates | partly | Departures listed in section 1. On a synthetic network in both spaces, the network's samples equal the textbook BOFN sampler's (Astudillo and Frazier; PR 656's): each node's own `SingleTaskGP.posterior` at its parents' sampled values, chained node by node, from the same base samples, before and after conditioning (`test_bofn7_network_samples_are_botorchs_chained_posteriors`); each node's GP math equals `SingleTaskGP.posterior` (`test_bofn7_gp_part_matches_botorch`); the cached sampler equals the plain one (`test_bofn7_cached_equals_plain`); the acquisition is BoTorch's class (`test_bofn7_acquisition_is_botorchs_qlognei_and_deterministic`). No optimization campaign on a toy network against PR 656's BOFN. Fallback: `gpbo7`'s old start until three tests |
@@ -242,7 +245,7 @@ inherits from `gpbo7` unchanged) or a count in this report shows it; "partly" sa
 | 11 | Fair starts, settings freedom, fidelity, thinking time, decision delays | partly | The same start, settings freedom, daily plan and search as `gpbo7`; its thinking time is charged at 12 (aluminum) or 11 (copper) draws against `gpbo7`'s 1 (section 1). Random search is charged none. No generated table |
 | 12 | Random search over the same space, at least 12 paired seeds, censored days to target | partly | Random search is in, over the same space, in both labs; two paired seeds per lab (a check, section 4) |
 | 13 | Reproduces from its seed; resumes to the same row | partly | Resumes from a `ckpt6` pickle to the same picks (test). As for every GP planner, runs do not reproduce across CPU models |
-| 14 | Each item a test that runs in seconds | partly | 18 tests in `test_bofn7.py` (about 3 minutes together on an idle core, most in seconds); items 11 and 12 are not tests |
+| 14 | Each item a test that runs in seconds | partly | 19 tests in `test_bofn7.py` (about 3 minutes together on an idle core, most in seconds); items 11 and 12 are not tests |
 
 ### Issue 594's checklist (11 items), for `bofn7`
 

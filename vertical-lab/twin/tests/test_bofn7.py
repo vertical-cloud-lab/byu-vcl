@@ -278,6 +278,27 @@ def test_bofn7_reprint_is_pending_until_its_build_is_back_and_tested():
     assert len(pol.reuse_state(v)) == 0
 
 
+def test_bofn7_reprint_turned_away_for_capacity_waits_for_the_printer():
+    """A reprint the engine turns away for capacity (the printer busy, or the plan full) waits in ``todo`` and stays in
+    flight, as gpbo7's downstream steps do (``GPBO3.rejected``), and is offered again at the next call before any new
+    design; turned away for any other reason it is dropped. (In issue 605's paired runs it was dropped either way, and
+    almost no reprint was made in the conventional lab.)"""
+    pol = BF.make("bofn7", "flaime_al", 0)
+    pol._setup_opt()
+    v = _al_view()
+    pol.net_data(v)
+    lid = next(lid for lid, L in v["lots"].items() if L["measured"]["cut_g"] > 30 and lid - 100 + 200 in v["builds"])
+    did = v["lots"][lid]["design"]
+    x = pol.dom.to_unit(bo7._z(pol.dom, v["design_inputs"][did], v["lots"][lid]["proc"]))[0]
+    a = pol.reprint(v, dict(lot=lid, x=x, value=-10.0, log_nei=-3.0), -11.0)
+    pol.rejected(a, "capacity")
+    assert pol.todo and pol.todo[0] is a and len(pol.reuse_state(v)) == 1 and pol.counts["reuse_retry"] == 1
+    again = pol.take(1)
+    assert again == [a]
+    pol.rejected(a, "lot empty")
+    assert a not in pol.todo and len(pol.reuse_state(v)) == 0
+
+
 # ------------------------------------------------------------------------------------- copper's open node
 def test_calphad7_copper_node_has_its_own_error_and_keeps_the_liquidus():
     from twin.truth_cu import CuTruth
