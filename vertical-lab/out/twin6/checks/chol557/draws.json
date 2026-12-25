@@ -1,0 +1,734 @@
+{
+ "what": "Issue 557: where one real NUTS chain puts the lengthscales of the columns every row shares, and how close its draws\ncome to the matrix that fails. The automated lab's aluminum bench data at seed 10's size when it failed (259 rows,\n``saas6.bench_data``: a campaign's own designs, d = 23), targets standardized as ``SaasNode`` has them, BoTorch's SAAS\nmodel, ``saas6.fit_nuts`` at BoTorch's defaults (512 warmup, 256 samples, thinning 16: 16 draws). For each draw:\nthe output scale, the noise, the shortest lengthscale on a column with one value in all rows and on the others, and\nthe smallest eigenvalue of ``_k``'s matrix (expanded) and of the direct one. Then the same draws with that column's\nlengthscale divided down until ``_k``'s matrix fails: how far each draw is from failing.",
+ "n": 259,
+ "d": 23,
+ "data_sha256": "41f8c5c3fa2b686ab90996c47fc84d6ad661e6639ee472d5f56cd2e7f30a72fc",
+ "constant_nonzero_columns": [
+  15,
+  16,
+  17
+ ],
+ "constant_zero_columns": [
+  14
+ ],
+ "chains": {
+  "269": {
+   "seconds": 96.5,
+   "nuts": {
+    "step_size": 0.41691696643829346,
+    "tree_depth": {
+     "mean": 3.594,
+     "max": 5,
+     "hist": {
+      "3": 111,
+      "4": 138,
+      "5": 7
+     },
+     "at_max": 0
+    },
+    "leapfrog": {
+     "total": 3040,
+     "mean": 11.88,
+     "max": 31
+    },
+    "accept_prob": 0.8802,
+    "divergences": 0,
+    "n_eff_min": 110.6,
+    "r_hat_max": 1.0231,
+    "warmup": 512,
+    "samples": 256,
+    "thinning": 16,
+    "kept": 16,
+    "max_tree_depth": 6,
+    "dense_mass": true,
+    "progress_bar": false,
+    "seed": 269,
+    "compile_s": 16.799,
+    "compile_events": 1028,
+    "mcmc_wall_s": 94.999,
+    "mcmc_cpu_s": 121.003
+   },
+   "draws": [
+    {
+     "outputscale": 1.3514052629470825,
+     "noise": 0.0066396873444318745,
+     "ls_constant_min": 0.24854861199855804,
+     "ls_constant": [
+      0.24854861199855804,
+      0.31897902488708496,
+      0.5351544618606567
+     ],
+     "ls_other_min": 0.010348056443035599,
+     "ls_other_median": 0.6929164230823517,
+     "mineig_expanded": 0.0066396973449943655,
+     "mineig_direct": 0.0066396973449978315,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 15,
+      "factor": 1000000.0,
+      "lengthscale": 2.4854861199855807e-07
+     }
+    },
+    {
+     "outputscale": 1.7301331758499146,
+     "noise": 0.006636974401772022,
+     "ls_constant_min": 0.35409876704216003,
+     "ls_constant": [
+      1.6377017498016357,
+      0.35409876704216003,
+      1.1390445232391357
+     ],
+     "ls_other_min": 0.010220826603472231,
+     "ls_other_median": 1.0089523792266846,
+     "mineig_expanded": 0.0066369844018899955,
+     "mineig_direct": 0.006636984401889862,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 1000000.0,
+      "lengthscale": 3.5409876704216e-07
+     }
+    },
+    {
+     "outputscale": 1.7128918170928955,
+     "noise": 0.006909610237926243,
+     "ls_constant_min": 0.044222045689821236,
+     "ls_constant": [
+      0.044222045689821236,
+      0.9803582429885864,
+      1.518827199935913
+     ],
+     "ls_other_min": 0.01058342587202787,
+     "ls_other_median": 0.5211798995733261,
+     "mineig_expanded": 0.006909620238703845,
+     "mineig_direct": 0.006909620238749651,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 15,
+      "factor": 100000.0,
+      "lengthscale": 4.422204568982124e-07
+     }
+    },
+    {
+     "outputscale": 2.6949424743652344,
+     "noise": 0.00509636988863349,
+     "ls_constant_min": 0.16548626124858856,
+     "ls_constant": [
+      0.16548626124858856,
+      0.6334834694862366,
+      0.6422983407974243
+     ],
+     "ls_other_min": 0.015124070458114144,
+     "ls_other_median": 0.6323863714933395,
+     "mineig_expanded": 0.005096379889009158,
+     "mineig_direct": 0.005096379889011589,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 15,
+      "factor": 1000000.0,
+      "lengthscale": 1.6548626124858855e-07
+     }
+    },
+    {
+     "outputscale": 2.357545852661133,
+     "noise": 0.006597966887056829,
+     "ls_constant_min": 0.2895187437534333,
+     "ls_constant": [
+      0.6326838731765747,
+      0.2895187437534333,
+      0.33666896820068365
+     ],
+     "ls_other_min": 0.0124392518773675,
+     "ls_other_median": 0.730614423751831,
+     "mineig_expanded": 0.00659797688733996,
+     "mineig_direct": 0.006597976887337966,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 1000000.0,
+      "lengthscale": 2.8951874375343327e-07
+     }
+    },
+    {
+     "outputscale": 1.8356374502182007,
+     "noise": 0.007992126047611237,
+     "ls_constant_min": 0.42131525278091436,
+     "ls_constant": [
+      3.1941325664520264,
+      0.42131525278091436,
+      1.2390329837799072
+     ],
+     "ls_other_min": 0.012139266356825832,
+     "ls_other_median": 0.6972225904464722,
+     "mineig_expanded": 0.007992136048224505,
+     "mineig_direct": 0.007992136048225856,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 10000000.0,
+      "lengthscale": 4.213152527809144e-08
+     }
+    },
+    {
+     "outputscale": 1.4629294872283936,
+     "noise": 0.005674350541085003,
+     "ls_constant_min": 0.8626546263694763,
+     "ls_constant": [
+      0.8626546263694763,
+      3.8082542419433594,
+      0.953056812286377
+     ],
+     "ls_other_min": 0.009761132299900051,
+     "ls_other_median": 0.8973149955272675,
+     "mineig_expanded": 0.005674360541800232,
+     "mineig_direct": 0.005674360541800009,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 15,
+      "factor": 10000000.0,
+      "lengthscale": 8.626546263694763e-08
+     }
+    },
+    {
+     "outputscale": 2.198251724243164,
+     "noise": 0.006736687384545801,
+     "ls_constant_min": 0.755702555179596,
+     "ls_constant": [
+      1.0296205282211304,
+      2.3237273693084717,
+      0.755702555179596
+     ],
+     "ls_other_min": 0.015872888267040246,
+     "ls_other_median": 0.521608904004097,
+     "mineig_expanded": 0.00673669738470213,
+     "mineig_direct": 0.006736697384702681,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 17,
+      "factor": 1000000.0,
+      "lengthscale": 7.557025551795959e-07
+     }
+    },
+    {
+     "outputscale": 3.0327272415161133,
+     "noise": 0.007353099063038826,
+     "ls_constant_min": 0.10991142690181734,
+     "ls_constant": [
+      0.10991142690181734,
+      0.8515985012054443,
+      0.2687433362007141
+     ],
+     "ls_other_min": 0.02236735634505748,
+     "ls_other_median": 0.349959060549736,
+     "mineig_expanded": 0.007353109063282347,
+     "mineig_direct": 0.00735310906332515,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 15,
+      "factor": 1000000.0,
+      "lengthscale": 1.0991142690181734e-07
+     }
+    },
+    {
+     "outputscale": 1.6994681358337402,
+     "noise": 0.006268426775932315,
+     "ls_constant_min": 0.25889769196510315,
+     "ls_constant": [
+      0.8764841556549073,
+      0.25889769196510315,
+      0.33035948872566223
+     ],
+     "ls_other_min": 0.018275743350386613,
+     "ls_other_median": 0.6434810161590576,
+     "mineig_expanded": 0.006268436776374606,
+     "mineig_direct": 0.006268436776376411,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 1000000.0,
+      "lengthscale": 2.5889769196510316e-07
+     }
+    },
+    {
+     "outputscale": 1.3875528573989866,
+     "noise": 0.007644627708941697,
+     "ls_constant_min": 0.20811180770397186,
+     "ls_constant": [
+      0.20811180770397186,
+      0.33848050236701965,
+      1.3166158199310303
+     ],
+     "ls_other_min": 0.016615349799394608,
+     "ls_other_median": 0.5235955715179443,
+     "mineig_expanded": 0.007644637709265235,
+     "mineig_direct": 0.007644637709264851,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 15,
+      "factor": 1000000.0,
+      "lengthscale": 2.0811180770397185e-07
+     }
+    },
+    {
+     "outputscale": 1.5114718675613406,
+     "noise": 0.005612859968096018,
+     "ls_constant_min": 0.6549792289733887,
+     "ls_constant": [
+      1.3568314313888552,
+      1.975307583808899,
+      0.6549792289733887
+     ],
+     "ls_other_min": 0.013107820414006707,
+     "ls_other_median": 0.49134835600852966,
+     "mineig_expanded": 0.0056128699684082906,
+     "mineig_direct": 0.005612869968408406,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 17,
+      "factor": 1000000.0,
+      "lengthscale": 6.549792289733887e-07
+     }
+    },
+    {
+     "outputscale": 1.9878958463668825,
+     "noise": 0.0072637675330042865,
+     "ls_constant_min": 0.30985376238822937,
+     "ls_constant": [
+      0.4842751920223236,
+      0.7577780485153198,
+      0.30985376238822937
+     ],
+     "ls_other_min": 0.014141916297376152,
+     "ls_other_median": 0.4535757154226303,
+     "mineig_expanded": 0.007263777533220334,
+     "mineig_direct": 0.007263777533218869,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 17,
+      "factor": 1000000.0,
+      "lengthscale": 3.0985376238822937e-07
+     }
+    },
+    {
+     "outputscale": 2.6990299224853516,
+     "noise": 0.006536019034683705,
+     "ls_constant_min": 0.5317471623420715,
+     "ls_constant": [
+      1.445019245147705,
+      0.5317471623420715,
+      1.0930523872375488
+     ],
+     "ls_other_min": 0.017120109871029847,
+     "ls_other_median": 0.8575695753097534,
+     "mineig_expanded": 0.006536029035201063,
+     "mineig_direct": 0.006536029035201436,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 10000000.0,
+      "lengthscale": 5.317471623420715e-08
+     }
+    },
+    {
+     "outputscale": 2.1698973178863525,
+     "noise": 0.007106385193765164,
+     "ls_constant_min": 0.8843642473220826,
+     "ls_constant": [
+      0.8843642473220826,
+      2.0904929637908936,
+      1.6504924297332764
+     ],
+     "ls_other_min": 0.01535212434828282,
+     "ls_other_median": 0.6344282329082489,
+     "mineig_expanded": 0.007106395194065335,
+     "mineig_direct": 0.007106395194065039,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 15,
+      "factor": 10000000.0,
+      "lengthscale": 8.843642473220826e-08
+     }
+    },
+    {
+     "outputscale": 2.0125274658203125,
+     "noise": 0.006800423841923474,
+     "ls_constant_min": 0.34272792935371404,
+     "ls_constant": [
+      1.291372537612915,
+      2.325474500656128,
+      0.34272792935371404
+     ],
+     "ls_other_min": 0.011108208447694778,
+     "ls_other_median": 0.8078389167785645,
+     "mineig_expanded": 0.006800433842127785,
+     "mineig_direct": 0.006800433842126681,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 17,
+      "factor": 1000000.0,
+      "lengthscale": 3.4272792935371403e-07
+     }
+    }
+   ]
+  },
+  "1": {
+   "seconds": 110.5,
+   "nuts": {
+    "step_size": 0.32741549611091614,
+    "tree_depth": {
+     "mean": 3.973,
+     "max": 5,
+     "hist": {
+      "3": 8,
+      "4": 247,
+      "5": 1
+     },
+     "at_max": 0
+    },
+    "leapfrog": {
+     "total": 3792,
+     "mean": 14.81,
+     "max": 31
+    },
+    "accept_prob": 0.9093,
+    "divergences": 0,
+    "n_eff_min": 35.9,
+    "r_hat_max": 1.0284,
+    "warmup": 512,
+    "samples": 256,
+    "thinning": 16,
+    "kept": 16,
+    "max_tree_depth": 6,
+    "dense_mass": true,
+    "progress_bar": false,
+    "seed": 1,
+    "compile_s": 16.04,
+    "compile_events": 1028,
+    "mcmc_wall_s": 109.436,
+    "mcmc_cpu_s": 137.944
+   },
+   "draws": [
+    {
+     "outputscale": 1.9143497943878174,
+     "noise": 0.007580653298646213,
+     "ls_constant_min": 0.7173996567726134,
+     "ls_constant": [
+      1.4509954452514648,
+      0.7173996567726134,
+      0.7345277667045593
+     ],
+     "ls_other_min": 0.016128456220030788,
+     "ls_other_median": 0.7730571329593658,
+     "mineig_expanded": 0.00758066329892355,
+     "mineig_direct": 0.007580663298926029,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 10000000.0,
+      "lengthscale": 7.173996567726134e-08
+     }
+    },
+    {
+     "outputscale": 1.7600045204162598,
+     "noise": 0.0063197719864547235,
+     "ls_constant_min": 0.6839973330497742,
+     "ls_constant": [
+      0.7678744196891785,
+      0.6839973330497742,
+      1.7171467542648315
+     ],
+     "ls_other_min": 0.009821579791605474,
+     "ls_other_median": 0.9490792155265808,
+     "mineig_expanded": 0.0063197819867379535,
+     "mineig_direct": 0.006319781986736205,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 10000000.0,
+      "lengthscale": 6.839973330497742e-08
+     }
+    },
+    {
+     "outputscale": 1.8882323503494263,
+     "noise": 0.006543412804603579,
+     "ls_constant_min": 0.2081008106470108,
+     "ls_constant": [
+      0.43033853173255926,
+      0.2081008106470108,
+      0.5879753828048706
+     ],
+     "ls_other_min": 0.0008520577102899552,
+     "ls_other_median": 0.38438381254673004,
+     "mineig_expanded": 0.006543422804901608,
+     "mineig_direct": 0.006543422804899824,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 1000000.0,
+      "lengthscale": 2.081008106470108e-07
+     }
+    },
+    {
+     "outputscale": 1.7764056921005251,
+     "noise": 0.006653642281889914,
+     "ls_constant_min": 0.24196627736091617,
+     "ls_constant": [
+      0.24196627736091617,
+      0.9066442251205444,
+      0.4958108067512512
+     ],
+     "ls_other_min": 0.009466055780649187,
+     "ls_other_median": 0.44049930572509766,
+     "mineig_expanded": 0.006653652282022534,
+     "mineig_direct": 0.006653652282030156,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 15,
+      "factor": 1000000.0,
+      "lengthscale": 2.4196627736091617e-07
+     }
+    },
+    {
+     "outputscale": 1.8514584302902222,
+     "noise": 0.0066903624683618546,
+     "ls_constant_min": 0.5458135008811951,
+     "ls_constant": [
+      2.6161742210388184,
+      0.5458135008811951,
+      1.7727699279785156
+     ],
+     "ls_other_min": 0.012024230323731901,
+     "ls_other_median": 0.6686531007289886,
+     "mineig_expanded": 0.006690372468360847,
+     "mineig_direct": 0.006690372468362248,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 10000000.0,
+      "lengthscale": 5.458135008811951e-08
+     }
+    },
+    {
+     "outputscale": 3.4978585243225098,
+     "noise": 0.006661127321422098,
+     "ls_constant_min": 0.544040322303772,
+     "ls_constant": [
+      0.544040322303772,
+      0.8847075700759888,
+      1.2319183349609375
+     ],
+     "ls_other_min": 0.015429805032908922,
+     "ls_other_median": 0.7781655490398407,
+     "mineig_expanded": 0.006661137321641536,
+     "mineig_direct": 0.006661137321638253,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 15,
+      "factor": 1000000.0,
+      "lengthscale": 5.44040322303772e-07
+     }
+    },
+    {
+     "outputscale": 2.1136343479156494,
+     "noise": 0.006592541933059694,
+     "ls_constant_min": 0.3923808038234711,
+     "ls_constant": [
+      0.7199877500534057,
+      0.3923808038234711,
+      0.872725546360016
+     ],
+     "ls_other_min": 0.012328376062214373,
+     "ls_other_median": 0.6307926774024963,
+     "mineig_expanded": 0.006592551933284892,
+     "mineig_direct": 0.006592551933285071,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 1000000.0,
+      "lengthscale": 3.923808038234711e-07
+     }
+    },
+    {
+     "outputscale": 0.9507877826690674,
+     "noise": 0.00635569216683507,
+     "ls_constant_min": 0.30348941683769226,
+     "ls_constant": [
+      0.30348941683769226,
+      0.40988248586654663,
+      0.34668079018592834
+     ],
+     "ls_other_min": 0.017893489450216286,
+     "ls_other_median": 0.32132452726364136,
+     "mineig_expanded": 0.006355702166954507,
+     "mineig_direct": 0.006355702166953748,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 15,
+      "factor": 1000000.0,
+      "lengthscale": 3.0348941683769226e-07
+     }
+    },
+    {
+     "outputscale": 3.147130012512207,
+     "noise": 0.007915929891169073,
+     "ls_constant_min": 0.3242965340614319,
+     "ls_constant": [
+      0.7438574433326721,
+      2.523982048034668,
+      0.3242965340614319
+     ],
+     "ls_other_min": 0.01322824228554964,
+     "ls_other_median": 0.6631377041339874,
+     "mineig_expanded": 0.007915939891211383,
+     "mineig_direct": 0.007915939891212026,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 17,
+      "factor": 1000000.0,
+      "lengthscale": 3.242965340614319e-07
+     }
+    },
+    {
+     "outputscale": 3.3544259071350098,
+     "noise": 0.006730230525135996,
+     "ls_constant_min": 0.8248389363288878,
+     "ls_constant": [
+      0.8726779222488403,
+      0.8248389363288878,
+      2.094923973083496
+     ],
+     "ls_other_min": 0.015880748629570018,
+     "ls_other_median": 0.7807444930076599,
+     "mineig_expanded": 0.006730240525417579,
+     "mineig_direct": 0.006730240525417609,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 10000000.0,
+      "lengthscale": 8.248389363288879e-08
+     }
+    },
+    {
+     "outputscale": 2.150026559829712,
+     "noise": 0.006482808850705624,
+     "ls_constant_min": 0.2721389830112457,
+     "ls_constant": [
+      0.9675285816192627,
+      0.2721389830112457,
+      0.7423772215843201
+     ],
+     "ls_other_min": 0.02026394382119179,
+     "ls_other_median": 0.5350899398326874,
+     "mineig_expanded": 0.006482818850770209,
+     "mineig_direct": 0.0064828188507704805,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 1000000.0,
+      "lengthscale": 2.721389830112457e-07
+     }
+    },
+    {
+     "outputscale": 1.919926643371582,
+     "noise": 0.007649138569831847,
+     "ls_constant_min": 0.37174910306930536,
+     "ls_constant": [
+      0.647554337978363,
+      0.7693435549736024,
+      0.37174910306930536
+     ],
+     "ls_other_min": 0.016019783914089203,
+     "ls_other_median": 0.576805830001831,
+     "mineig_expanded": 0.007649148570511026,
+     "mineig_direct": 0.007649148570506476,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 17,
+      "factor": 1000000.0,
+      "lengthscale": 3.7174910306930535e-07
+     }
+    },
+    {
+     "outputscale": 2.4567832946777344,
+     "noise": 0.00651665311306715,
+     "ls_constant_min": 0.43109306693077093,
+     "ls_constant": [
+      0.43109306693077093,
+      0.5257204174995422,
+      0.9132534265518188
+     ],
+     "ls_other_min": 0.017109548673033714,
+     "ls_other_median": 0.7595508396625519,
+     "mineig_expanded": 0.006516663113228037,
+     "mineig_direct": 0.006516663113228503,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 15,
+      "factor": 1000000.0,
+      "lengthscale": 4.310930669307709e-07
+     }
+    },
+    {
+     "outputscale": 2.09397292137146,
+     "noise": 0.007096033543348315,
+     "ls_constant_min": 0.6399783492088318,
+     "ls_constant": [
+      1.4449456930160522,
+      0.6399783492088318,
+      1.6282929182052612
+     ],
+     "ls_other_min": 0.011702170595526694,
+     "ls_other_median": 0.8280807435512543,
+     "mineig_expanded": 0.007096043543908849,
+     "mineig_direct": 0.0070960435439095,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 16,
+      "factor": 10000000.0,
+      "lengthscale": 6.399783492088318e-08
+     }
+    },
+    {
+     "outputscale": 2.8991246223449707,
+     "noise": 0.006231344304978846,
+     "ls_constant_min": 0.1603754758834839,
+     "ls_constant": [
+      1.4044406414031982,
+      0.4398379921913147,
+      0.1603754758834839
+     ],
+     "ls_other_min": 0.01239846367388964,
+     "ls_other_median": 0.7169913351535797,
+     "mineig_expanded": 0.006231354305128805,
+     "mineig_direct": 0.006231354305138074,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 17,
+      "factor": 1000000.0,
+      "lengthscale": 1.6037547588348388e-07
+     }
+    },
+    {
+     "outputscale": 2.479027032852173,
+     "noise": 0.005739401094615461,
+     "ls_constant_min": 0.6267236471176147,
+     "ls_constant": [
+      1.6421271562576292,
+      0.747306227684021,
+      0.6267236471176147
+     ],
+     "ls_other_min": 0.018975310027599338,
+     "ls_other_median": 0.6403539478778839,
+     "mineig_expanded": 0.005739411094729199,
+     "mineig_direct": 0.005739411094729749,
+     "fails_expanded": false,
+     "fails_when": {
+      "column": 17,
+      "factor": 1000000.0,
+      "lengthscale": 6.267236471176147e-07
+     }
+    }
+   ]
+  }
+ }
+}

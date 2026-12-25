@@ -1,0 +1,1234 @@
+{
+ "what": "What the finished SAASBO rows can say before the runs that crash are rerun (issue 557, item 5).",
+ "orc_ref": "b74588b4",
+ "r6f_ref": "e73a3fee",
+ "oracle": {
+  "flaime_al": 0.8554,
+  "onr_cu": 0.7572
+ },
+ "targets": {
+  "T1": {
+   "flaime_al": 0.4232,
+   "onr_cu": 0.5559
+  },
+  "T2": {
+   "flaime_al": 0.6393,
+   "onr_cu": 0.6565
+  },
+  "T3": {
+   "flaime_al": 0.7474,
+   "onr_cu": 0.7069
+  },
+  "W5": {
+   "flaime_al": 0.81263,
+   "onr_cu": 0.71934
+  }
+ },
+ "labs": {
+  "vertical": {
+   "saasbo_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    9,
+    11,
+    12,
+    13,
+    15
+   ],
+   "gpbo_seeds": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "paired": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    9,
+    11,
+    12,
+    13,
+    15
+   ],
+   "saasbo_missing": [
+    5,
+    7,
+    8,
+    10,
+    14
+   ],
+   "why": {
+    "5": "still running (day 1478)",
+    "7": "raises LinAlgError (day 600.7)",
+    "8": "still running (day 1633)",
+    "10": "raises LinAlgError (day 442.5)",
+    "14": "raises LinAlgError (from its day-729 save, about day 734.6)"
+   },
+   "sources": [
+    "b74588b (twin tree 8a547b5)"
+   ],
+   "campaigns": {
+    "flaime_al": {
+     "T1": {
+      "saasbo_paired": 217.8,
+      "gpbo_paired": 216.9,
+      "saasbo_earlier": 5,
+      "saasbo_later": 4,
+      "level": 1,
+      "saasbo_16_best_case": 191.9,
+      "saasbo_16_worst_case": 247.5,
+      "gpbo_all": 207.4,
+      "per_seed": {
+       "0": [
+        168.4,
+        178.4
+       ],
+       "1": [
+        223.576,
+        255.504
+       ],
+       "2": [
+        269.597,
+        289.584
+       ],
+       "3": [
+        212.043,
+        306.567
+       ],
+       "6": [
+        249.528,
+        129.4
+       ],
+       "9": [
+        207.422,
+        207.422
+       ],
+       "11": [
+        325.442,
+        226.4
+       ],
+       "12": [
+        245.483,
+        242.672
+       ],
+       "13": [
+        136.4,
+        165.595
+       ],
+       "15": [
+        176.4,
+        171.4
+       ]
+      }
+     },
+     "T2": {
+      "saasbo_paired": 299.5,
+      "gpbo_paired": 224.3,
+      "saasbo_earlier": 3,
+      "saasbo_later": 6,
+      "level": 1,
+      "saasbo_16_best_case": 220.0,
+      "saasbo_16_worst_case": 395.4,
+      "gpbo_all": 226.4,
+      "per_seed": {
+       "0": [
+        212.419,
+        178.4
+       ],
+       "1": [
+        400.942,
+        296.192
+       ],
+       "2": [
+        341.233,
+        423.65
+       ],
+       "3": [
+        227.535,
+        306.567
+       ],
+       "6": [
+        257.766,
+        219.957
+       ],
+       "9": [
+        207.422,
+        207.422
+       ],
+       "11": [
+        389.775,
+        226.4
+       ],
+       "12": [
+        511.525,
+        242.672
+       ],
+       "13": [
+        136.4,
+        198.515
+       ],
+       "15": [
+        980.442,
+        222.209
+       ]
+      }
+     },
+     "T3": {
+      "saasbo_paired": 397.4,
+      "gpbo_paired": 419.5,
+      "saasbo_earlier": 5,
+      "saasbo_later": 5,
+      "level": 0,
+      "saasbo_16_best_case": 296.6,
+      "saasbo_16_worst_case": 765.0,
+      "gpbo_all": 415.3,
+      "per_seed": {
+       "0": [
+        212.419,
+        null
+       ],
+       "1": [
+        457.709,
+        307.942
+       ],
+       "2": [
+        353.442,
+        423.65
+       ],
+       "3": [
+        387.442,
+        342.698
+       ],
+       "6": [
+        266.067,
+        888.692
+       ],
+       "9": [
+        298.525,
+        332.508
+       ],
+       "11": [
+        407.317,
+        415.317
+       ],
+       "12": [
+        1089.942,
+        720.692
+       ],
+       "13": [
+        null,
+        198.515
+       ],
+       "15": [
+        1072.317,
+        821.942
+       ]
+      }
+     },
+     "W5": {
+      "saasbo_paired": null,
+      "gpbo_paired": null,
+      "saasbo_earlier": 2,
+      "saasbo_later": 3,
+      "level": 5,
+      "saasbo_16_best_case": 494.5,
+      "saasbo_16_worst_case": null,
+      "gpbo_all": null,
+      "per_seed": {
+       "0": [
+        null,
+        null
+       ],
+       "1": [
+        null,
+        null
+       ],
+       "2": [
+        519.317,
+        1133.483
+       ],
+       "3": [
+        null,
+        null
+       ],
+       "6": [
+        298.067,
+        null
+       ],
+       "9": [
+        null,
+        null
+       ],
+       "11": [
+        469.729,
+        415.317
+       ],
+       "12": [
+        null,
+        1037.567
+       ],
+       "13": [
+        null,
+        1021.067
+       ],
+       "15": [
+        null,
+        null
+       ]
+      }
+     },
+     "best_y2": {
+      "saasbo_paired": 0.7732,
+      "gpbo_paired": 0.7558,
+      "saasbo_higher": 7,
+      "saasbo_lower": 3,
+      "saasbo_16_best_case": 0.8359,
+      "saasbo_16_worst_case": 0.7544,
+      "gpbo_all": 0.7602
+     },
+     "best_y3": {
+      "saasbo_paired": 0.7732,
+      "gpbo_paired": 0.7599,
+      "saasbo_higher": 8,
+      "saasbo_lower": 2,
+      "saasbo_16_best_case": 0.8359,
+      "saasbo_16_worst_case": 0.7611,
+      "gpbo_all": 0.773
+     },
+     "best_y5": {
+      "saasbo_paired": 0.7733,
+      "gpbo_paired": 0.7631,
+      "saasbo_higher": 8,
+      "saasbo_lower": 2,
+      "saasbo_16_best_case": 0.8359,
+      "saasbo_16_worst_case": 0.765,
+      "gpbo_all": 0.773
+     }
+    },
+    "onr_cu": {
+     "T1": {
+      "saasbo_paired": 368.9,
+      "gpbo_paired": 367.7,
+      "saasbo_earlier": 6,
+      "saasbo_later": 4,
+      "level": 0,
+      "saasbo_16_best_case": 311.3,
+      "saasbo_16_worst_case": 386.5,
+      "gpbo_all": 355.5,
+      "per_seed": {
+       "0": [
+        387.171,
+        414.091
+       ],
+       "1": [
+        356.228,
+        393.564
+       ],
+       "2": [
+        428.384,
+        477.953
+       ],
+       "3": [
+        381.601,
+        362.763
+       ],
+       "6": [
+        562.746,
+        512.869
+       ],
+       "9": [
+        385.803,
+        372.614
+       ],
+       "11": [
+        339.6,
+        355.511
+       ],
+       "12": [
+        302.643,
+        301.858
+       ],
+       "13": [
+        301.916,
+        310.188
+       ],
+       "15": [
+        319.96,
+        323.735
+       ]
+      }
+     },
+     "T2": {
+      "saasbo_paired": 398.4,
+      "gpbo_paired": 382.8,
+      "saasbo_earlier": 4,
+      "saasbo_later": 6,
+      "level": 0,
+      "saasbo_16_best_case": 350.3,
+      "saasbo_16_worst_case": 425.2,
+      "gpbo_all": 362.8,
+      "per_seed": {
+       "0": [
+        387.171,
+        431.285
+       ],
+       "1": [
+        356.228,
+        393.564
+       ],
+       "2": [
+        519.963,
+        491.452
+       ],
+       "3": [
+        422.229,
+        362.763
+       ],
+       "6": [
+        603.363,
+        551.428
+       ],
+       "9": [
+        407.131,
+        462.907
+       ],
+       "11": [
+        389.587,
+        372.034
+       ],
+       "12": [
+        344.302,
+        309.319
+       ],
+       "13": [
+        428.081,
+        316.488
+       ],
+       "15": [
+        324.771,
+        333.829
+       ]
+      }
+     },
+     "T3": {
+      "saasbo_paired": 639.4,
+      "gpbo_paired": 464.0,
+      "saasbo_earlier": 2,
+      "saasbo_later": 8,
+      "level": 0,
+      "saasbo_16_best_case": 479.4,
+      "saasbo_16_worst_case": 837.7,
+      "gpbo_all": 499.7,
+      "per_seed": {
+       "0": [
+        1058.292,
+        869.245
+       ],
+       "1": [
+        500.096,
+        428.352
+       ],
+       "2": [
+        771.296,
+        535.659
+       ],
+       "3": [
+        845.737,
+        403.47
+       ],
+       "6": [
+        829.566,
+        589.225
+       ],
+       "9": [
+        507.488,
+        591.963
+       ],
+       "11": [
+        458.798,
+        372.034
+       ],
+       "12": [
+        417.791,
+        499.738
+       ],
+       "13": [
+        793.196,
+        414.382
+       ],
+       "15": [
+        430.539,
+        401.362
+       ]
+      }
+     },
+     "W5": {
+      "saasbo_paired": 782.2,
+      "gpbo_paired": 524.9,
+      "saasbo_earlier": 2,
+      "saasbo_later": 8,
+      "level": 0,
+      "saasbo_16_best_case": 504.8,
+      "saasbo_16_worst_case": 848.7,
+      "gpbo_all": 540.1,
+      "per_seed": {
+       "0": [
+        1331.337,
+        901.274
+       ],
+       "1": [
+        502.129,
+        708.379
+       ],
+       "2": [
+        771.296,
+        540.091
+       ],
+       "3": [
+        845.737,
+        417.783
+       ],
+       "6": [
+        829.566,
+        627.06
+       ],
+       "9": [
+        507.488,
+        665.946
+       ],
+       "11": [
+        458.798,
+        372.034
+       ],
+       "12": [
+        851.76,
+        509.783
+       ],
+       "13": [
+        793.196,
+        414.382
+       ],
+       "15": [
+        430.539,
+        401.362
+       ]
+      }
+     },
+     "best_y2": {
+      "saasbo_paired": 0.7069,
+      "gpbo_paired": 0.7412,
+      "saasbo_higher": 1,
+      "saasbo_lower": 9,
+      "saasbo_16_best_case": 0.7299,
+      "saasbo_16_worst_case": 0.6998,
+      "gpbo_all": 0.7386
+     },
+     "best_y3": {
+      "saasbo_paired": 0.74,
+      "gpbo_paired": 0.7436,
+      "saasbo_higher": 3,
+      "saasbo_lower": 7,
+      "saasbo_16_best_case": 0.754,
+      "saasbo_16_worst_case": 0.7226,
+      "gpbo_all": 0.7426
+     },
+     "best_y5": {
+      "saasbo_paired": 0.7468,
+      "gpbo_paired": 0.7576,
+      "saasbo_higher": 5,
+      "saasbo_lower": 5,
+      "saasbo_16_best_case": 0.7572,
+      "saasbo_16_worst_case": 0.7439,
+      "gpbo_all": 0.7535
+     }
+    }
+   }
+  },
+  "conventional": {
+   "saasbo_seeds": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "gpbo_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "paired": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "saasbo_missing": [
+    4,
+    6
+   ],
+   "why": {
+    "4": "raises LinAlgError (before its first save)",
+    "6": "raises LinAlgError (before its first save)"
+   },
+   "sources": [
+    "b74588b (twin tree 8a547b5)",
+    "e73a3fe (twin tree 619127a)"
+   ],
+   "campaigns": {
+    "flaime_al": {
+     "T1": {
+      "saasbo_paired": 224.9,
+      "gpbo_paired": 248.0,
+      "saasbo_earlier": 2,
+      "saasbo_later": 8,
+      "level": 4,
+      "saasbo_16_best_case": 191.5,
+      "saasbo_16_worst_case": 415.4,
+      "gpbo_all": 264.5,
+      "per_seed": {
+       "0": [
+        123.4,
+        123.4
+       ],
+       "1": [
+        595.483,
+        402.4
+       ],
+       "2": [
+        1702.483,
+        623.4
+       ],
+       "3": [
+        116.4,
+        116.4
+       ],
+       "5": [
+        164.525,
+        130.4
+       ],
+       "7": [
+        null,
+        938.4
+       ],
+       "8": [
+        256.4,
+        311.4
+       ],
+       "9": [
+        1708.65,
+        897.65
+       ],
+       "10": [
+        64.4,
+        64.4
+       ],
+       "11": [
+        574.4,
+        645.442
+       ],
+       "12": [
+        1095.65,
+        336.442
+       ],
+       "13": [
+        193.4,
+        165.4
+       ],
+       "14": [
+        102.4,
+        102.4
+       ],
+       "15": [
+        189.65,
+        184.65
+       ]
+      }
+     },
+     "T2": {
+      "saasbo_paired": 1199.6,
+      "gpbo_paired": 744.9,
+      "saasbo_earlier": 6,
+      "saasbo_later": 5,
+      "level": 3,
+      "saasbo_16_best_case": 803.6,
+      "saasbo_16_worst_case": 1345.5,
+      "gpbo_all": 744.9,
+      "per_seed": {
+       "0": [
+        511.586,
+        809.4
+       ],
+       "1": [
+        null,
+        null
+       ],
+       "2": [
+        null,
+        623.4
+       ],
+       "3": [
+        260.4,
+        280.421
+       ],
+       "5": [
+        164.525,
+        130.4
+       ],
+       "7": [
+        null,
+        1494.525
+       ],
+       "8": [
+        256.4,
+        311.4
+       ],
+       "9": [
+        1708.65,
+        966.4
+       ],
+       "10": [
+        64.4,
+        64.4
+       ],
+       "11": [
+        1303.525,
+        null
+       ],
+       "12": [
+        1095.65,
+        393.4
+       ],
+       "13": [
+        1387.4,
+        null
+       ],
+       "14": [
+        null,
+        null
+       ],
+       "15": [
+        239.65,
+        680.4
+       ]
+      }
+     },
+     "T3": {
+      "saasbo_paired": null,
+      "gpbo_paired": null,
+      "saasbo_earlier": 5,
+      "saasbo_later": 5,
+      "level": 4,
+      "saasbo_16_best_case": null,
+      "saasbo_16_worst_case": null,
+      "gpbo_all": null,
+      "per_seed": {
+       "0": [
+        null,
+        1523.4
+       ],
+       "1": [
+        null,
+        null
+       ],
+       "2": [
+        null,
+        1110.4
+       ],
+       "3": [
+        441.525,
+        null
+       ],
+       "5": [
+        875.442,
+        847.4
+       ],
+       "7": [
+        null,
+        1810.4
+       ],
+       "8": [
+        256.4,
+        null
+       ],
+       "9": [
+        1708.65,
+        null
+       ],
+       "10": [
+        null,
+        322.4
+       ],
+       "11": [
+        null,
+        null
+       ],
+       "12": [
+        1453.442,
+        null
+       ],
+       "13": [
+        null,
+        null
+       ],
+       "14": [
+        null,
+        null
+       ],
+       "15": [
+        556.4,
+        null
+       ]
+      }
+     },
+     "W5": {
+      "saasbo_paired": null,
+      "gpbo_paired": null,
+      "saasbo_earlier": 1,
+      "saasbo_later": 0,
+      "level": 13,
+      "saasbo_16_best_case": null,
+      "saasbo_16_worst_case": null,
+      "gpbo_all": null,
+      "per_seed": {
+       "0": [
+        null,
+        null
+       ],
+       "1": [
+        null,
+        null
+       ],
+       "2": [
+        null,
+        null
+       ],
+       "3": [
+        null,
+        null
+       ],
+       "5": [
+        null,
+        null
+       ],
+       "7": [
+        null,
+        null
+       ],
+       "8": [
+        970.592,
+        null
+       ],
+       "9": [
+        null,
+        null
+       ],
+       "10": [
+        null,
+        null
+       ],
+       "11": [
+        null,
+        null
+       ],
+       "12": [
+        null,
+        null
+       ],
+       "13": [
+        null,
+        null
+       ],
+       "14": [
+        null,
+        null
+       ],
+       "15": [
+        null,
+        null
+       ]
+      }
+     },
+     "best_y2": {
+      "saasbo_paired": 0.5118,
+      "gpbo_paired": 0.5888,
+      "saasbo_higher": 7,
+      "saasbo_lower": 5,
+      "saasbo_16_best_case": 0.6331,
+      "saasbo_16_worst_case": 0.4765,
+      "gpbo_all": 0.6126
+     },
+     "best_y3": {
+      "saasbo_paired": 0.6314,
+      "gpbo_paired": 0.6962,
+      "saasbo_higher": 7,
+      "saasbo_lower": 7,
+      "saasbo_16_best_case": 0.7055,
+      "saasbo_16_worst_case": 0.5483,
+      "gpbo_all": 0.6962
+     },
+     "best_y5": {
+      "saasbo_paired": 0.7412,
+      "gpbo_paired": 0.7401,
+      "saasbo_higher": 9,
+      "saasbo_lower": 5,
+      "saasbo_16_best_case": 0.7528,
+      "saasbo_16_worst_case": 0.7111,
+      "gpbo_all": 0.7401
+     }
+    },
+    "onr_cu": {
+     "T1": {
+      "saasbo_paired": 1610.4,
+      "gpbo_paired": 1267.7,
+      "saasbo_earlier": 4,
+      "saasbo_later": 9,
+      "level": 1,
+      "saasbo_16_best_case": 1344.0,
+      "saasbo_16_worst_case": null,
+      "gpbo_all": 1173.5,
+      "per_seed": {
+       "0": [
+        854.372,
+        892.1
+       ],
+       "1": [
+        1196.072,
+        1580.163
+       ],
+       "2": [
+        null,
+        null
+       ],
+       "3": [
+        null,
+        1148.79
+       ],
+       "5": [
+        1728.896,
+        926.691
+       ],
+       "7": [
+        1015.688,
+        1198.274
+       ],
+       "8": [
+        1491.92,
+        1337.037
+       ],
+       "9": [
+        null,
+        1486.143
+       ],
+       "10": [
+        1016.808,
+        null
+       ],
+       "11": [
+        null,
+        649.199
+       ],
+       "12": [
+        null,
+        1504.143
+       ],
+       "13": [
+        702.162,
+        550.518
+       ],
+       "14": [
+        null,
+        1589.543
+       ],
+       "15": [
+        608.285,
+        583.459
+       ]
+      }
+     },
+     "T2": {
+      "saasbo_paired": null,
+      "gpbo_paired": 1630.4,
+      "saasbo_earlier": 4,
+      "saasbo_later": 8,
+      "level": 2,
+      "saasbo_16_best_case": null,
+      "saasbo_16_worst_case": null,
+      "gpbo_all": 1551.8,
+      "per_seed": {
+       "0": [
+        null,
+        892.1
+       ],
+       "1": [
+        null,
+        1580.163
+       ],
+       "2": [
+        null,
+        null
+       ],
+       "3": [
+        null,
+        1521.267
+       ],
+       "5": [
+        null,
+        1523.359
+       ],
+       "7": [
+        1482.088,
+        null
+       ],
+       "8": [
+        1491.92,
+        null
+       ],
+       "9": [
+        null,
+        1680.678
+       ],
+       "10": [
+        1016.808,
+        null
+       ],
+       "11": [
+        null,
+        1514.503
+       ],
+       "12": [
+        null,
+        1504.143
+       ],
+       "13": [
+        1619.845,
+        550.518
+       ],
+       "14": [
+        null,
+        null
+       ],
+       "15": [
+        608.285,
+        null
+       ]
+      }
+     },
+     "T3": {
+      "saasbo_paired": null,
+      "gpbo_paired": null,
+      "saasbo_earlier": 0,
+      "saasbo_later": 0,
+      "level": 14,
+      "saasbo_16_best_case": null,
+      "saasbo_16_worst_case": null,
+      "gpbo_all": null,
+      "per_seed": {
+       "0": [
+        null,
+        null
+       ],
+       "1": [
+        null,
+        null
+       ],
+       "2": [
+        null,
+        null
+       ],
+       "3": [
+        null,
+        null
+       ],
+       "5": [
+        null,
+        null
+       ],
+       "7": [
+        null,
+        null
+       ],
+       "8": [
+        null,
+        null
+       ],
+       "9": [
+        null,
+        null
+       ],
+       "10": [
+        null,
+        null
+       ],
+       "11": [
+        null,
+        null
+       ],
+       "12": [
+        null,
+        null
+       ],
+       "13": [
+        null,
+        null
+       ],
+       "14": [
+        null,
+        null
+       ],
+       "15": [
+        null,
+        null
+       ]
+      }
+     },
+     "W5": {
+      "saasbo_paired": null,
+      "gpbo_paired": null,
+      "saasbo_earlier": 0,
+      "saasbo_later": 0,
+      "level": 14,
+      "saasbo_16_best_case": null,
+      "saasbo_16_worst_case": null,
+      "gpbo_all": null,
+      "per_seed": {
+       "0": [
+        null,
+        null
+       ],
+       "1": [
+        null,
+        null
+       ],
+       "2": [
+        null,
+        null
+       ],
+       "3": [
+        null,
+        null
+       ],
+       "5": [
+        null,
+        null
+       ],
+       "7": [
+        null,
+        null
+       ],
+       "8": [
+        null,
+        null
+       ],
+       "9": [
+        null,
+        null
+       ],
+       "10": [
+        null,
+        null
+       ],
+       "11": [
+        null,
+        null
+       ],
+       "12": [
+        null,
+        null
+       ],
+       "13": [
+        null,
+        null
+       ],
+       "14": [
+        null,
+        null
+       ],
+       "15": [
+        null,
+        null
+       ]
+      }
+     },
+     "best_y2": {
+      "saasbo_paired": 0.1545,
+      "gpbo_paired": 0.3334,
+      "saasbo_higher": 3,
+      "saasbo_lower": 7,
+      "saasbo_16_best_case": 0.3318,
+      "saasbo_16_worst_case": 0.0,
+      "gpbo_all": 0.3334
+     },
+     "best_y3": {
+      "saasbo_paired": 0.529,
+      "gpbo_paired": 0.5078,
+      "saasbo_higher": 7,
+      "saasbo_lower": 6,
+      "saasbo_16_best_case": 0.5408,
+      "saasbo_16_worst_case": 0.4863,
+      "gpbo_all": 0.5432
+     },
+     "best_y5": {
+      "saasbo_paired": 0.5924,
+      "gpbo_paired": 0.673,
+      "saasbo_higher": 4,
+      "saasbo_lower": 10,
+      "saasbo_16_best_case": 0.619,
+      "saasbo_16_worst_case": 0.5682,
+      "gpbo_all": 0.6782
+     }
+    }
+   }
+  }
+ }
+}

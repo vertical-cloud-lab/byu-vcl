@@ -307,3 +307,27 @@ and `fetch` from a later session, on this branch's checkout until it merges. Sub
 of 4 CPUs (376 cores) and about 2.3 TB of memory (69 x 24 GB, 13 x 16 GB, 6 x 48 GB, 6 x 32 GB), about 53,400
 CPU-hours at the plans' estimates (9V45), more on Zen 3. `THROTTLE=k` holds a plan to k tasks at a time. Everything
 is simulated.
+
+## Issue 557: the SAASBO runs that stop in `TinySAAS._factor` (Sterling, 2026-12-25)
+
+Nine SAASBO runs raise `LinAlgError` in `TinySAAS._factor` on round 6g's tree every time they run. Six were named in
+the ORC report of 12 December: the automated lab's seeds 7 and 10 at all three thresholds. Three more appeared in the
+fetch of 25 December: the automated lab's seed 14 and the conventional lab's seeds 4 and 6. Branch
+`claude/issue-557-20261225-0158` fixes it on twin tree `bf8792c`: a matrix `np.linalg.cholesky` refuses is rebuilt
+from direct differences, then jittered. A run that never needed that is unchanged
+(`../checks/chol557/README.md`). `cut_saas_fix.py` cuts two plans for those runs on that tree, from day 0, each run
+in its own experiment. They don't overlap, and neither has been submitted:
+
+| Plan | Runs | CPU-hours (9V45) | Jobs | Waves 9V45 / Zen 3 | `HOURS` | `MEM` |
+|---|---:|---:|---:|---:|---:|---:|
+| [`saas_fix.json`](saas_fix.json) | 6 | 1,272 | 1 | 18 / 36 | 21 | 16G |
+| [`saas_fix_more.json`](saas_fix_more.json) | 3 | 196 | 1 | 8 / 17 | 22 | 16G |
+
+```bash
+TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=16G HOURS=21 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/saas_fix.json claude/issue-557-20261225-0158
+TWIN_SIF=~/vcl_hpc/apps/twin6-ubuntu26.04-amd64v3.sif EXCLUDE=m12-2-25 CONSTRAINT=zen3 MEM=16G HOURS=22 bash ~/vcl_hpc/orc-sif/hpc/byu_rc/orc.sh submit twin out/twin6/slices/saas_fix_more.json claude/issue-557-20261225-0158
+```
+
+then a cron line each, as for the SAAS plans. Name the branch on the first submit. The old plans (`saas_orc`,
+`saas_max`) keep running these runs on the old tree, where they fail again, so their jobs can't finish
+(`../checks/chol557/README.md`, section 7). Everything is simulated.

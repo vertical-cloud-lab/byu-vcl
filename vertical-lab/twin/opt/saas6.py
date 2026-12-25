@@ -57,6 +57,7 @@ from pathlib import Path
 
 import numpy as np
 
+from twin.opt import tinygp as TG
 from twin.opt.gp import STATS, Node
 
 HERE = Path(__file__).resolve().parent
@@ -551,10 +552,19 @@ class TinySAAS:
     each kept draw a GP with a Matern-5/2 ARD kernel scaled by its outputscale, a constant mean and Gaussian noise;
     predictions the mixture over the draws (mean, and variance by the law of total variance), as ``Node.predict``
     computes them; ``with_rows`` conditions every draw on extra (pseudo-)observations at fixed hyperparameters, the
-    kriging believer."""
+    kriging believer.
+
+    Issue 557 (2026-12-25): a draw whose matrix ``np.linalg.cholesky`` refuses is built again from direct differences,
+    as BoTorch's own kernel is, with jitter only if that fails too (``tinygp.safe_factor``), and that draw keeps the
+    direct kernel for the rest of this posterior and its copies (``_exact``). ``_k``'s expanded squared distances keep
+    only their rounding once a lengthscale is very short: SAAS leaves the lengthscale of a column the data don't inform
+    (one where every row has the same value, for instance) at its half-Cauchy prior, whose tail reaches 1e-5 and less,
+    and on such a column a lengthscale of 1e-5 already makes ``_k``'s matrix indefinite. A draw that factors at the
+    first attempt is computed exactly as before."""
 
     def __init__(self, node):
         m = node.model
+        self._node = node                # issue 557: where a retry is kept, and named
         self.X = m.train_inputs[0].detach().numpy().astype(float)
         if self.X.ndim == 3:
             self.X = self.X[0]
@@ -582,14 +592,38 @@ class TinySAAS:
         s5 = math.sqrt(5.0) * r
         return self.os[s] * (1.0 + s5 + 5.0 / 3.0 * r * r) * np.exp(-s5)
 
+    def _kd(self, A, B, s):
+        """``_k`` with its squared distances from direct differences (``tinygp.sqdist``, as BoTorch's ``compute_dists``),
+        for a draw whose ``_k`` matrix would not factor (issue 557)."""
+        r = np.sqrt(TG.sqdist(np.asarray(A, float) / self.ls[s], np.asarray(B, float) / self.ls[s]))
+        s5 = math.sqrt(5.0) * r
+        return self.os[s] * (1.0 + s5 + 5.0 / 3.0 * r * r) * np.exp(-s5)
+
     def _factor(self):
         self.L, self.alpha = [], []
         n = len(self.X)
+        exact = set(self.__dict__.get("_exact") or ())       # issue 557: draws on the direct kernel
+        nd = self.__dict__.get("_node")
         for s in range(len(self.os)):
-            K = self._k(self.X, self.X, s) + (self.noise[s] + 1e-8) * np.eye(n)
-            L = np.linalg.cholesky(K)
+            noise = (self.noise[s] + 1e-8) * np.eye(n)
+            which = f", draw {s + 1} of {len(self.os)}"
+            if s in exact:                                   # a copy of a posterior whose draw s needed it
+                try:
+                    L, rec = TG.safe_cholesky(self._kd(self.X, self.X, s) + noise)
+                except TG.NotPSD as e:
+                    raise TG.NotPSD(f"{TG.where(nd, which)}: the kernel matrix from direct differences would not "
+                                    f"factor: {e}") from None
+                if rec is not None:
+                    TG.note_retry(nd, dict(n=int(n), draw=int(s), kernel="direct", **rec))
+            else:
+                K = self._k(self.X, self.X, s) + noise
+                L, rec = TG.safe_factor(K, lambda: self._kd(self.X, self.X, s) + noise, nd, which, draw=int(s))
+                if rec is not None:
+                    exact.add(s)
             self.L.append(L)
             self.alpha.append(np.linalg.solve(L.T, np.linalg.solve(L, self.Yt - self.c[s])))
+        if exact:
+            self._exact = frozenset(exact)
 
     def to_t(self, y):
         return ((np.asarray(y, float) - self.ymean) / self.ystd - self.m_ot) / self.s_ot
@@ -603,8 +637,9 @@ class TinySAAS:
         sh = U.shape[:-1]
         U2 = U.reshape(-1, U.shape[-1])
         mus, vs = [], []
+        ex = self.__dict__.get("_exact") or ()               # issue 557: draws on the direct kernel
         for s in range(len(self.os)):
-            Ks = self._k(U2, self.X, s)
+            Ks = self._kd(U2, self.X, s) if s in ex else self._k(U2, self.X, s)
             mus.append(self.c[s] + Ks @ self.alpha[s])
             V = np.linalg.solve(self.L[s], Ks.T)
             vs.append(np.maximum(self.os[s] - (V * V).sum(0), 0.0))

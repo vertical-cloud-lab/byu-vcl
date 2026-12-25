@@ -1,0 +1,36 @@
+{
+ "s4": {
+  "last_day": 1520.417,
+  "last_t": "2026-12-25T06:00:09Z",
+  "nuts_fits": 155,
+  "acquisitions": 474,
+  "rows_by_campaign": {
+   "flaime_al": 247,
+   "onr_cu": 11
+  },
+  "retries": 0,
+  "fits_with_divergences": 45,
+  "max_divergences": 237,
+  "r_hat_max": 2.744,
+  "r_hat_over_1_1": 9,
+  "min_step": 0.0317,
+  "fit_wall_s_last": 90.5
+ },
+ "s6": {
+  "last_day": 1474.542,
+  "last_t": "2026-12-25T05:57:45Z",
+  "nuts_fits": 149,
+  "acquisitions": 454,
+  "rows_by_campaign": {
+   "flaime_al": 254,
+   "onr_cu": 12
+  },
+  "retries": 2,
+  "fits_with_divergences": 54,
+  "max_divergences": 142,
+  "r_hat_max": 4.348,
+  "r_hat_over_1_1": 23,
+  "min_step": 0.0324,
+  "fit_wall_s_last": 77.0
+ }
+}
