@@ -67,13 +67,22 @@ def batch(browser, ps, log, bno):
                 except Exception:
                     pass
             if which == "onedrive" and m == "PUT" and r.status in (200, 201):
-                j = r.json()
+                cr = r.request.headers.get("content-range", "")
+                try:
+                    j = r.json()
+                except Exception:
+                    j = {}
+                if not j.get("size"):
+                    mm = re.match(r"bytes (\d+)-(\d+)/(\d+)", cr)
+                    if mm and int(mm.group(2)) + 1 == int(mm.group(3)):
+                        # the session's last range was accepted (201): the server holds all bytes of the declared total
+                        j = dict(size=int(mm.group(3)), size_from="content-range of the completed session", id=None)
                 nm = sess.get(r.url.split("?")[0])
                 if nm is None:      # match on the session's item path if the host or API version differs
                     tail = re.search(r"items/[^?]+", r.url)
                     for k, v in sess.items():
                         if tail and k.endswith(tail.group(0)): nm = v
-                got.append(dict(name=nm, size=j.get("size"), id=bool(j.get("id")), keys=sorted(j)[:8]))
+                got.append(dict(name=nm, size=j.get("size"), id=bool(j.get("id")), keys=sorted(j)[:8], status=r.status))
             if which == "box" and "json" in r.headers.get("content-type", ""):
                 acc = []
                 entries(r.json(), acc)

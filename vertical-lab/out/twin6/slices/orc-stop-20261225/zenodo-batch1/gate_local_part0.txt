@@ -1,0 +1,26 @@
+Redaction gate FAILED; nothing was published (the Zenodo draft, if any, stays a draft).
+- no REVIEW.json: the Claude review (byu-vcl transcripts-archive/REVIEW.md) didn't sign off
+::error::redaction gate: 0 file(s) with pattern hits, 1 other problem(s)
+Command exited with non-zero status 1
+	User time (seconds): 2095.88
+	System time (seconds): 8.68
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 36:18.29
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 124632
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1799584
+	Voluntary context switches: 46832
+	Involuntary context switches: 157639
+	Swaps: 0
+	File system inputs: 5224784
+	File system outputs: 6326072
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

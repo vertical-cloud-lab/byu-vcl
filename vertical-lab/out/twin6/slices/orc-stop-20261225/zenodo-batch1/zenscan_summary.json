@@ -1,0 +1,15 @@
+{
+ "note": "zenscan.py over every member of the batch-1 bundles (decompressed, saves included); counts per category, never values. Only short compute-node names were found.",
+ "bundles": 113,
+ "per_category": {
+  "node": 1534
+ },
+ "categories_checked": [
+  "username",
+  "home",
+  "domain",
+  "login_host",
+  "node",
+  "email"
+ ]
+}
