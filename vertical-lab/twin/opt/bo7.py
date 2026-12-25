@@ -643,6 +643,8 @@ class _BO7(GG._Opt):
     # search/). Round 7's search: dict(pop=64, gens=25, n_seed=12, polish_top=1, polish_rand=0, polish_iter=40)
     GA = dict(pop=64, gens=50, n_seed=12, polish_top=0, polish_rand=0, polish_iter=40)
     REFIT_GROWTH = 0.10               # refit a model's hyperparameters when its rows have grown by this share
+    REFIT_GROWTH_BY = None            # per quantity, e.g. {"log_por": 0.05}; None: REFIT_GROWTH for every model (round 8,
+                                      # item 6: out/twin6/checks/acqopt591/round8/calib/calib.md)
     REFIT_MIN = 8                     # and at every new row below this many
     MBS_CAP = True                    # aluminum: the mineral-burden limit as a linear limit of the search
     N_MIN_TESTS = 3                   # designs tested before the models rank designs (the old start until then)
@@ -662,8 +664,8 @@ class _BO7(GG._Opt):
             if self.al and self.MBS_CAP:
                 add_cap(self.dom, mbs_row(self.dom), AL_MBS_MAX, f"MBS <= {AL_MBS_MAX}")
             names = AL_OUT if self.al else CU_OUT
-            self.fits = {k: Fit(k, self.KIND, self.REFIT_GROWTH, self.REFIT_MIN, seed=int(self.seed) * 31 + i)
-                         for i, k in enumerate(names)}
+            self.fits = {k: Fit(k, self.KIND, (self.REFIT_GROWTH_BY or {}).get(k, self.REFIT_GROWTH), self.REFIT_MIN,
+                                seed=int(self.seed) * 31 + i) for i, k in enumerate(names)}
             self.made_m = MadeModel(list(range(self.dom.E + 3)), self.REFIT_GROWTH, seed=int(self.seed))
             self.counts.update(fit=0, cond=0, rebuild=0, made_fit=0)
         self.node = getattr(self, "node", None)
@@ -879,14 +881,14 @@ class RandomFiltered(GG.RandomUniform):
     name = "random_filtered"
     N_CAND = 256
     P_MIN = 0.5
-    REFIT_GROWTH, REFIT_MIN = _BO7.REFIT_GROWTH, _BO7.REFIT_MIN
+    REFIT_GROWTH, REFIT_MIN, REFIT_GROWTH_BY = _BO7.REFIT_GROWTH, _BO7.REFIT_MIN, _BO7.REFIT_GROWTH_BY
 
     def _setup_opt(self):
         first = getattr(self, "dom", None) is None
         super()._setup_opt()
         if first:
-            self.fits = {k: Fit(k, "gp", self.REFIT_GROWTH, self.REFIT_MIN, seed=int(self.seed) * 31 + i)
-                         for i, k in enumerate(("log_por", "log_crack"))}
+            self.fits = {k: Fit(k, "gp", (self.REFIT_GROWTH_BY or {}).get(k, self.REFIT_GROWTH), self.REFIT_MIN,
+                                seed=int(self.seed) * 31 + i) for i, k in enumerate(("log_por", "log_crack"))}
             self.made_m = MadeModel(list(range(self.dom.E + 3)), self.REFIT_GROWTH, seed=int(self.seed))
             self.counts.update(filt_calls=0, filt_cands=0, filt_kept=0, filt_short=0, filt_models=0)
 

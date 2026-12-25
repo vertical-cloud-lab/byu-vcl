@@ -299,3 +299,25 @@ def test_acquisition_ablation_switches_are_off_by_default_and_each_changes_its_o
     d2 = bo7.Acq(*args, seed=0, mc=16, incumbent="best_f", best_f=0.5)
     assert type(d1.acqf).__name__ == "qLogExpectedImprovement"
     assert np.all(d1(Zc) >= d2(Zc)) and np.any(d1(Zc) > d2(Zc))
+
+# ------------------------------------------------------------------------------------- item 6: refit growth per quantity
+def test_refit_growth_by_quantity_is_off_by_default():
+    """``REFIT_GROWTH_BY`` (round 8, item 6): a per-quantity refit growth for gpbo7's (and random_filtered's) models.
+    Unset, every model refits at ``REFIT_GROWTH``; set for porosity, only porosity's model changes, and at 5 % it
+    refits at 21 rows after a fit at 20 where 10 % conditions until 22."""
+    from twin.opt import bo7
+    for name in ("gpbo7", "random_filtered"):
+        pol = bo7.make(name, "flaime_al", 0)
+        pol._setup_opt()
+        assert pol.REFIT_GROWTH_BY is None and {f.growth for f in pol.fits.values()} == {0.10}
+        pol = bo7.make(name, "flaime_al", 0)
+        pol.REFIT_GROWTH_BY = {"log_por": 0.05}
+        pol._setup_opt()
+        assert pol.fits["log_por"].growth == 0.05
+        assert {f.growth for k, f in pol.fits.items() if k != "log_por"} == {0.10}
+    rng = np.random.default_rng(2)
+    X = rng.random((22, 4))
+    Y = X.sum(1) + 0.05 * rng.normal(size=22)
+    for g, at21 in ((0.05, "fit"), (0.10, "cond")):
+        f = bo7.Fit("log_por", "gp", growth=g, n_min=8)
+        assert f.update(X[:20], Y[:20]) == "fit" and f.update(X[:21], Y[:21]) == at21
