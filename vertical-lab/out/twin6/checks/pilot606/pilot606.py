@@ -92,9 +92,12 @@ bo7.RandomFiltered.REFIT_GROWTH_BY = {"log_por": 0.05}
 # one extra planner call on day 52 changed the conventional lab's whole start; bofn7.BOFN7.DEFER_SIMS)
 DEFER_SIMS = kv.pop("defer_sims", "1") == "1"
 bofn7.BOFN7.DEFER_SIMS = DEFER_SIMS
+# and frees each decision's acquisition and network caches when it ends (step 1: they piled up between decisions and
+# the automated lab's seed 0 died at the 3.5 GB cap after day 329; bofn7.BOFN7.RELEASE)
+bofn7.BOFN7.RELEASE = True
 SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log_por": 0.05}, CU_CENSORED=False,
                 confirm=dict(on=CONFIRM, days=CF.DAYS, top_k=CF.TOP_K, quant=CF.QUANT), calphad7=calphad7.installed(),
-                DEFER_SIMS=DEFER_SIMS)
+                DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True)
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
     calib606.use_in_arms606()

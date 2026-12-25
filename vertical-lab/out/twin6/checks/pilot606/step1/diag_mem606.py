@@ -68,12 +68,74 @@ def snapshot(day):
             pass
     rec = dict(day=day, t=round(time.time(), 1), tensors=n_t, tensor_MB=round(b_t / 2 ** 20, 1),
                gc_objects=len(gc.get_objects()), **_status())
+    if b_t > DUMP_MB * 2 ** 20 and not DUMPED:
+        DUMPED.append(day)
+        rec["dump"] = dump()
     if _libc is not None:
         m = _libc.mallinfo2()
         rec.update(heap_MB=round(m.arena / 2 ** 20, 1), heap_used_MB=round(m.uordblks / 2 ** 20, 1),
                    heap_free_MB=round(m.fordblks / 2 ** 20, 1), mmap_MB=round(m.hblkhd / 2 ** 20, 1))
     with HEAP.open("a") as fh:
         fh.write(json.dumps(rec) + "\n")
+
+
+DUMP_MB = float(os.environ.get("DIAG_DUMP_MB", "300"))
+DUMPED = []
+
+
+def _owner(o, depth=0, seen=None):
+    """Who holds a tensor: the chain of referrers (type, and the attribute or key it sits under), up to 6 levels."""
+    seen = seen if seen is not None else set()
+    out = []
+    for r in gc.get_referrers(o):
+        if id(r) in seen or r is seen or isinstance(r, type(sys._getframe())):
+            continue
+        seen.add(id(r))
+        name = type(r).__name__
+        where = None
+        if isinstance(r, dict):
+            for k, v in r.items():
+                if v is o:
+                    where = str(k)[:40]
+                    break
+        elif isinstance(r, (list, tuple)):
+            where = f"[{len(r)}]"
+        out.append(f"{name}:{where}" if where else name)
+        if depth < 5 and len(out) <= 3 and not isinstance(r, (list,)) or (isinstance(r, list) and len(r) < 50):
+            if depth < 5:
+                sub = _owner(r, depth + 1, seen)
+                if sub:
+                    out.append("<" + " | ".join(sub[:3]) + ">")
+        if len(out) > 6:
+            break
+    return out
+
+
+def dump():
+    """The live tensors grouped by shape (count, MB), and for the five largest groups the referrer chain of one."""
+    groups = {}
+    for o in gc.get_objects():
+        try:
+            if isinstance(o, torch.Tensor) and not o.is_sparse:
+                k = (tuple(o.shape), str(o.dtype))
+                g = groups.setdefault(k, [0, 0, None])
+                g[0] += 1
+                g[1] += o.element_size() * o.nelement()
+                if g[2] is None:
+                    g[2] = o
+        except Exception:                                # noqa: BLE001
+            pass
+    top = sorted(groups.items(), key=lambda kv: -kv[1][1])[:12]
+    out = []
+    for i, (k, (n, b, ex)) in enumerate(top):
+        e = dict(shape=list(k[0]), dtype=k[1], n=n, MB=round(b / 2 ** 20, 1))
+        if i < 5:
+            try:
+                e["held_by"] = _owner(ex)[:8]
+            except Exception as err:                     # noqa: BLE001
+                e["held_by"] = [f"error {err!r}"[:100]]
+        out.append(e)
+    return out
 
 
 _run_async = R6.Twin6.run_async

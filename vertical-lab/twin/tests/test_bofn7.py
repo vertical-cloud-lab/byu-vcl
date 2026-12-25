@@ -323,6 +323,31 @@ def test_bofn7_defers_calculations_while_the_old_start_decides(monkeypatch):
     assert [a for a in acts if a.get("kind") == "sim_open"]      # asked for now that the network decides
 
 
+def test_bofn7_releases_a_decisions_caches_without_changing_it(monkeypatch):
+    """``RELEASE`` (PR 606): at the end of a decision every acquisition it built drops its BoTorch acquisition and
+    the network its cached samples, and the decision is the same as without."""
+    picks = {}
+    released = []
+    orig = BF.NetAcq.release
+
+    def rec(self):
+        released.append(self)
+        return orig(self)
+
+    monkeypatch.setattr(BF.NetAcq, "release", rec)
+    for on in (False, True):
+        monkeypatch.setattr(BF.BOFN7, "RELEASE", on)
+        pol = BF.make("bofn7", "flaime_al", 0)
+        pol.GA = dict(pop=16, gens=3, n_seed=4, polish_top=1, polish_rand=0, polish_iter=5)
+        pol.init = []
+        pol.REUSE_SCREEN, pol.REUSE_ITER = 4, 3
+        acts = pol.propose(_al_view(), 3)
+        picks[on] = [json.dumps(a, sort_keys=True, default=str) for a in acts]
+    assert picks[True] == picks[False]
+    assert len(released) == BF.BOFN7.N_PICK
+    assert all(a.acqf is None and a.net._cache is None and not a.net.parts for a in released)
+
+
 def test_bofn7_reprint_is_pending_until_its_build_is_back_and_tested():
     """A reprint joins X_pending at its own settings until its build is back and tested (or skipped), and its design is
     not counted in flight because of it."""

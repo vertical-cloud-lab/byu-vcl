@@ -216,6 +216,14 @@ class NetModel(Model):
         self._XB = None if XB is None else XB.detach()
         self._cache = None
 
+    def release(self):
+        """Drop what a decision built (the baseline's cached samples, one (MC, n, n) inverse factor a node, and the
+        nodes' explicit posteriors). PR 606: the decision's acquisition objects outlived it, so these piled up
+        between decisions (0.5 GB of (128, n, n) tensors by day 235 of the automated lab's seed 0, the run dying at
+        3.5 GB after day 329)."""
+        self._XB, self._cache = None, None
+        self.parts = {}
+
     def _inputs(self, nd, X, vals):
         xin = X.index_select(-1, self.cols[nd.name])
         if not nd.parents:
@@ -766,6 +774,9 @@ class BOFN7(B7._BO7, P3.GPBO3):
     # gpbo7's initial designs in another order from then on (``out/twin6/checks/pilot606/step1/diag3``, ``diag4``).
     # Off: issue 605's runs (asked for every composition made, from the first lot)
     DEFER_SIMS = False
+    # PR 606: at the end of a decision, free its acquisitions' and network's caches (``NetAcq.release``). Off: issue
+    # 605's runs, where they piled up between decisions until the automated lab's seed 0 died at the 3.5 GB cap
+    RELEASE = False
 
     def propose(self, v, n):
         self._old_start = False
@@ -831,12 +842,14 @@ class BOFN7(B7._BO7, P3.GPBO3):
         n_eval = n_ga = n_pol = n_search = 0
         acq = NetAcq(net, D.base, Xp, self.made_m, cost, dom, obj, cons, seed=int(self.opt_rng.integers(1 << 30)),
                      mc=self.MC)
+        made_acqs = [acq]
         rcands = None
         last_pop = None
         for i in range(self.N_PICK):
             if i:
                 acq = acq.with_pending(np.vstack([acq.Xp_kept.reshape(-1, dom.d)] + pend_new),
                                        seed=int(self.opt_rng.integers(1 << 30)))
+                made_acqs.append(acq)
             gseed = int(self.opt_rng.integers(1 << 30))
             taboo = [(U_made, self.D_TAKEN), (dom.comp_u(np.array(picked)) if picked else np.zeros((0, dom.E)),
                                               self.D_BATCH)]
@@ -904,6 +917,9 @@ class BOFN7(B7._BO7, P3.GPBO3):
             nrow = int(np.mean([len(N.rows[nd.name][2]) for nd in self.nodes])) + len(Xp)
             think6.charge(led, "acq", GG.opt_acq_s(nrow, n_ga, n_pol, self.think_draws(), n_search))
         self._log_net(v, N, Xp, what, picks, t_fit, time.perf_counter() - t0, acq, n_ga, n_pol)
+        if self.RELEASE:
+            for a in made_acqs:
+                a.release()
         self._freeze(v, N, Xp, cost, seedZ, U_made, picks, acts[n0:])
         self.n_dec += 1
         return acts[:n]
@@ -1105,6 +1121,11 @@ class NetAcq:
         self.net.set_baseline(self.acqf.X_baseline)
         self.n_base_kept, self.n_pend = int(len(self.Xb_kept)), int(len(Xp))
         self.chunk = 64
+
+    def release(self):
+        """Drop the BoTorch acquisition (its cached baseline samples and factors) and the network's caches."""
+        self.acqf = self.sampler = None
+        self.net.release()
 
     def with_pending(self, Xp_new, seed):
         """The same acquisition with more designs in flight (the decision's earlier picks): the baseline stays as
