@@ -2,23 +2,24 @@ Redaction gate FAILED; nothing was published (the Zenodo draft, if any, stays a 
 - no REVIEW.json: the Claude review (byu-vcl transcripts-archive/REVIEW.md) didn't sign off
 ::error::redaction gate: 0 file(s) with pattern hits, 1 other problem(s)
 Command exited with non-zero status 1
-	User time (seconds): 2269.55
-	System time (seconds): 11.78
-	Percent of CPU this job got: 97%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 39:04.12
+	Command being timed: "python3 -I /tmp/gate/redaction_gate.py"
+	User time (seconds): 2149.39
+	System time (seconds): 33.96
+	Percent of CPU this job got: 62%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 58:01.44
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 112324
+	Maximum resident set size (kbytes): 125168
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 1864915
-	Voluntary context switches: 45073
-	Involuntary context switches: 210112
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 1557813
+	Voluntary context switches: 301388
+	Involuntary context switches: 1697080
 	Swaps: 0
-	File system inputs: 350608
-	File system outputs: 6325064
+	File system inputs: 13926848
+	File system outputs: 5588688
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

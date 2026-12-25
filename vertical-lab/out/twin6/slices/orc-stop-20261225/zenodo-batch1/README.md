@@ -10,8 +10,8 @@ as pending forever. Results from these runs describe those planners, bugs includ
 
 ## This batch
 
-1. **All 12 plans' records** (`zen-<plan>-job-<k>.20261225T072023Z.tar.zst`, `zen-<plan>-plan.*`, and
-   `zen-r6g_arms-*.20261225T094854Z.tar.zst`): each finished
+1. **All 12 plans' records**, one bundle a plan (`zen-<plan>-records.20261225T072023Z.tar.zst`, and
+   `zen-r6g_arms-records.20261225T094854Z.tar.zst`), with files under `<plan>/job-<k>/` and `<plan>/plan/`: each finished
    run's row (`runs/*.jsonl`) and event log (`events/*.json`), the rows staged for collection, SAAS timing rows
    (`saas/timings.d/*.jsonl`), errors files, every wave's `ids.log` and GP check (`gpcheck.json`), every Slurm
    log, the plan file, the keep index (sha256 of every save kept on ORC) and one `PROVENANCE.json` per job
@@ -19,7 +19,8 @@ as pending forever. Results from these runs describe those planners, bugs includ
    Plans: tier1b_orc, bound_max, decade_pkgfn3, decade_bofn3, saas_orc, saas_max, saas_bofn, tier2_orc, tier3_orc,
    tier4_orc, tier5_orc, and r6g_arms job 3 (packed after its run s10 finished on 25 December, so its row and event log are here). Left out: the 136 staged copies of event logs (`stage/events/`), each identical (sha256)
    to the run's `events/` copy here; they are kept in the lab's Box and OneDrive copies.
-2. **Every kept save of `saas_orc`** (`zen-saas_orc-job-<k>.20261225T073742Z.tar.zst`, 167 saves): the SAASBO and
+2. **Every kept save of `saas_orc`** (`zen-saas_orc-saves.20261225T073742Z.tar.zst`, 167 saves, under
+   `saas_orc/job-<k>/checkpoints/<run>/`): the SAASBO and
    GP-BO arms, saved at the end of each one-day compute wave. A save holds the whole twin at that simulated day
    (campaign histories, policies and their fitted GP models, random-generator states), so a run can be resumed or
    read back from it.
@@ -39,7 +40,8 @@ as pending forever. Results from these runs describe those planners, bugs includ
 
 ## MANIFEST.csv
 
-One row per file: `kind` bundle (a file in this record), member (a file inside a bundle) or doc. `sha256` is of
+One row per file: `kind` bundle (a file in this record), member (a file inside a bundle) or doc. A record holds at
+most 100 files, so the per-job bundles kept in the lab's Box and OneDrive copies are merged here, one bundle a plan. `sha256` is of
 the file as stored here; `raw_sha256` of a re-wrapped member's decompressed content; `orc_sha256` of the original
-file on ORC; `source_bundle` names the bundle this one was re-wrapped from, which is also kept, unchanged, in the
+file on ORC; `source_bundle` names the bundle (or, for a merged bundle, the bundles, separated by `; `) it was re-wrapped from, which is also kept, unchanged, in the
 lab's Box and OneDrive (its sha256 in `source_bundle_sha256`). Later batches add more saves to this record.

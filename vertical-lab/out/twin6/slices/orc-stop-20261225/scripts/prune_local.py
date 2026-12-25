@@ -11,5 +11,7 @@ for p in sys.argv[2:]:
 freed = n = 0
 for f in sorted(os.listdir(d)):
     if ok.get(f, set()) >= {"box", "onedrive"}:
-        freed += os.path.getsize(os.path.join(d, f)); os.remove(os.path.join(d, f)); n += 1
+        try: sz = os.path.getsize(os.path.join(d, f)); os.remove(os.path.join(d, f))
+        except FileNotFoundError: continue     # an upload worker pruned it first
+        freed += sz; n += 1
 print(f"{d}: deleted {n} runner copies held by both services ({freed/1e9:.1f} GB); {len(os.listdir(d))} left")

@@ -18,6 +18,6 @@ HERE="$HOME/vcl_hpc/orc-sif/hpc/byu_rc"
 echo "pack3 $OUT ($SEL) at $(date -u +%FT%TZ)"
 python3 "$HERE/twin_archive.py" inventory "$S/inv_$OUT.all.json"
 python3 "$S/select_saves.py" "$S/inv_$OUT.all.json" "$S/inv_$OUT.json" $SEL
-PACK_WORKERS=6 python3 "$HERE/twin_archive.py" pack "$S/inv_$OUT.json" "$S/$OUT" --env "$S/env"
-PACK_WORKERS=8 python3 "$S/deepscan.py" "$S/inv_$OUT.json" "$S/deepscan_$OUT.json"
+PACK_WORKERS=${PW:-6} python3 "$HERE/twin_archive.py" pack "$S/inv_$OUT.json" "$S/$OUT" --env "$S/env"
+[ "${DEEPSCAN:-1}" = 0 ] || PACK_WORKERS=8 python3 "$S/deepscan.py" "$S/inv_$OUT.json" "$S/deepscan_$OUT.json"
 echo "done at $(date -u +%FT%TZ): $(ls "$S/$OUT/bundles" | wc -l) bundles, $(du -sb "$S/$OUT/bundles" | cut -f1) bytes"

@@ -28,7 +28,10 @@ while True:
         subprocess.run(UP + [svc, out, "3e9"] + [f"{d}/bundles/{f}" for f in todo[:4]], env=dict(os.environ, UP_WATCH="1"))
     elif fetched:
         if shard == 0:
-            stamp = next((re.search(r"\.(\d{8}T\d{6}Z)\.", f).group(1) for f in b), None) or time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+            seen = b + (open(f"{d}/fetched.txt").read().split() if os.path.exists(f"{d}/fetched.txt") else [])
+            stamp = next((re.search(r"\.(\d{8}T\d{6}Z)\.", f).group(1) for f in seen if re.search(r"\.(\d{8}T\d{6}Z)\.", f)), None)
+            if not stamp:      # never invent a name: one fixed name, or nothing
+                print(f"{svc} shard {shard}: no bundle name to take the stamp from; manifest left for later", flush=True); break
             m = f"{d}/{pack}-{stamp}.MANIFEST.csv"
             if not os.path.exists(m): subprocess.run(["cp", f"{d}/MANIFEST.csv", m])
             if os.path.basename(m) not in names and tries.get(m, 0) < 2:

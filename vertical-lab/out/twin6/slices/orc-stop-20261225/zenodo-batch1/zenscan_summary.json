@@ -1,6 +1,8 @@
 {
- "note": "zenscan.py over every member of the batch-1 bundles (decompressed, saves included); counts per category, never values. Only short compute-node names were found. r6g_arms job 3 was rescanned after it was repacked (20261225T094854Z) once s10 finished.",
- "bundles": 113,
+ "note": "zenscan.py over every member of batch 1's per-job bundles (decompressed, saves included); counts per category, never values. Only short compute-node names were found. r6g_arms job 3 was rescanned after it was repacked (20261225T094854Z) once s10 finished. The batch as uploaded merges those 113 per-job bundles into 13, one a plan (scripts/zen_merge.py), so that it fits Zenodo's 100-file limit; each of the 4,460 members was checked by sha256 while merging, so these counts hold for the merged bundles too.",
+ "bundles_scanned": 113,
+ "bundles_uploaded": 13,
+ "members": 4460,
  "members_with_a_hit": 1534,
  "per_category": {
   "node": 1534

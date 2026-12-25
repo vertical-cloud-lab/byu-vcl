@@ -5,7 +5,8 @@ the save's own sha256 on ORC.
 Priority: 1 each run's newest save (stopped plans and saas_bofn), 2 each finished tier2-5 run's newest save,
 3 four evenly spaced saves a run (oldest and newest included), 4 the rest.
 Zenodo column: batch 1 = the saas_orc saves in the prepared batch 1; batch 2 (planned) = the other SAAS saves;
-batch 3 (planned) = each stopped-plan run's save nearest day 730 (all three under 50 GB together).
+batch 3 candidate = each stopped-plan run's save nearest day 730; re-wrapped at zstd 12 (about 1.21 times the xz size,
+as measured on the saas_orc saves) they don't all fit under Zenodo's 50 GB a record, so batch 3 takes some of them.
   python resume_list.py OUT.csv --saves S1.csv [S2.csv ...] --ledgers L1.csv [L2.csv ...]"""
 import csv, sys
 from collections import defaultdict
@@ -40,7 +41,7 @@ for key, rs in runs.items():
             mism.append((r["plan"], r["job"], r["run_id"], r["saved_utc"])); h = None
         if r["plan"] == "saas_orc" and h and h[0].endswith("20261225T073742Z.tar.zst"): zen = "batch 1 (prepared)"
         elif r["plan"].startswith("saas_"): zen = "batch 2 (planned)"
-        elif r is z3: zen = "batch 3 (planned: the run's save nearest day 730)"
+        elif r is z3: zen = "batch 3 candidate (the run's save nearest day 730)"
         else: zen = ""
         out.append(dict(priority=pr, plan=r["plan"], job=r["job"], run_id=r["run_id"], saved_utc=r["saved_utc"], day=r["day"],
                         bytes=r["bytes"], sha256=r["sha256"], orc=r["path"], bundle=h[0] if h else "",
@@ -58,4 +59,4 @@ print(f"orc_sha256 mismatches between bundle and kept save: {len(mism)} {mism[:5
 zc = Counter(r["zenodo"].split(" (")[0] for r in out if r["zenodo"]); zg = defaultdict(float)
 for r in out:
     if r["zenodo"]: zg[r["zenodo"].split(" (")[0]] += int(r["bytes"]) / 1e9
-for k in sorted(zc): print(f"Zenodo {k}: {zc[k]} saves, {zg[k]:.1f} GB (sizes as kept on ORC, xz)")
+for k in sorted(zc): print(f"Zenodo {k}: {zc[k]} saves, {zg[k]:.1f} GB as kept on ORC (xz), about {1.21 * zg[k]:.1f} GB re-wrapped at zstd 12")

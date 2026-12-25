@@ -70,6 +70,58 @@ restart it if ORC preempts it or a node fails; that would carry on from its last
 At 07:34 UTC, 14 runs in these tasks had stopped and saved, 5 had failed earlier (saas_max job 2's four known
 crashers, saas_orc s10) and 84 were still going. [`scripts/stopwatch.py`](scripts/stopwatch.py) prints this per task.
 
+<!-- end-of-session:tasks -->
+### At the end of this session (11:43 UTC)
+
+[`scripts/endstate.py`](scripts/endstate.py) read every task's Slurm state and the last attempt in its Slurm log:
+
+| Plan | Task | State | Started (UTC) | Ended (UTC) | Runs | Stopped and saved | Error | Still going | Days saved |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| decade_pkgfn3 | `16682602_1` | COMPLETED | 24 Dec 10:02 | 25 Dec 07:42 | 4 | 4 | 0 | 0 | 1306, 1581, 1361, 1406 |
+| decade_pkgfn3 | `16682602_3` | COMPLETED | 24 Dec 10:02 | 25 Dec 07:43 | 4 | 4 | 0 | 0 | 1676, 1793, 1457, 1434 |
+| decade_pkgfn3 | `16683422_2` | COMPLETED | 24 Dec 11:02 | 25 Dec 09:21 | 4 | 4 | 0 | 0 | 1466, 1471, 1476, 1411 |
+| decade_bofn3 | `16682643_1` | COMPLETED | 24 Dec 10:07 | 25 Dec 08:05 | 4 | 4 | 0 | 0 | 1290, 1455, 1498, 1399 |
+| decade_bofn3 | `16682643_2` | COMPLETED | 24 Dec 10:07 | 25 Dec 07:57 | 4 | 4 | 0 | 0 | 1387, 1306, 1228, 1294 |
+| decade_bofn3 | `16683498_3` | COMPLETED | 24 Dec 11:07 | 25 Dec 09:08 | 4 | 4 | 0 | 0 | 1392, 1249, 1430, 1238 |
+| tier1b_orc | `16682796_1` | COMPLETED | 24 Dec 10:17 | 25 Dec 08:15 | 4 | 4 | 0 | 0 | 1385, 1582, 1443, 1356 |
+| tier1b_orc | `16682796_2` | COMPLETED | 24 Dec 10:17 | 25 Dec 08:18 | 4 | 4 | 0 | 0 | 1443, 1368, 1395, 1315 |
+| tier1b_orc | `16682796_4` | COMPLETED | 24 Dec 10:17 | 25 Dec 07:44 | 4 | 4 | 0 | 0 | 1251, 1473, 1308, 1470 |
+| tier1b_orc | `16682796_5` | COMPLETED | 24 Dec 10:17 | 25 Dec 07:50 | 4 | 4 | 0 | 0 | 1432, 1479, 1382, 1687 |
+| tier1b_orc | `16682796_6` | COMPLETED | 24 Dec 10:17 | 25 Dec 09:05 | 4 | 4 | 0 | 0 | 1357, 1528, 1413, 1228 |
+| tier1b_orc | `16682796_8` | COMPLETED | 24 Dec 10:17 | 25 Dec 08:09 | 4 | 4 | 0 | 0 | 1211, 1816, 1505, 1239 |
+| tier1b_orc | `16683662_3` | COMPLETED | 24 Dec 11:17 | 25 Dec 08:57 | 4 | 4 | 0 | 0 | 1475, 1224, 1310, 1465 |
+| tier1b_orc | `16683662_7` | COMPLETED | 24 Dec 11:17 | 25 Dec 09:02 | 4 | 4 | 0 | 0 | 1485, 1413, 1290, 1295 |
+| saas_max | `16685256_1` | COMPLETED | 24 Dec 13:12 | 25 Dec 10:56 | 5 | 4 | 0 | 0 | 1221, 1119, 1274, 1170 |
+| saas_max | `16685256_3` | RUNNING | 24 Dec 13:12 |  | 5 | 1 | 0 | 3 | 479 |
+| saas_max | `16687064_2` | RUNNING | 24 Dec 15:12 |  | 5 | 0 | 4 | 1 |  |
+| saas_max | `16689243_4` | RUNNING | 24 Dec 17:12 |  | 5 | 0 | 0 | 5 |  |
+| saas_orc | `16682062_1` | CANCELLED | 24 Dec 09:27 | 25 Dec 07:12 | 3 | 0 | 2 | 1 (task ended) |  |
+| saas_orc | `16690430_3` | RUNNING | 24 Dec 18:27 |  | 2 | 0 | 1 | 1 |  |
+| saas_orc | `16698873_6` | RUNNING | 25 Dec 00:27 |  | 1 | 0 | 0 | 1 |  |
+| bound_max | `16700169_3` | RUNNING | 25 Dec 01:22 |  | 4 | 0 | 0 | 4 |  |
+| bound_max | `16700169_5` | RUNNING | 25 Dec 01:22 |  | 4 | 0 | 0 | 4 |  |
+| bound_max | `16701688_1` | RUNNING | 25 Dec 02:22 |  | 4 | 0 | 0 | 4 |  |
+| bound_max | `16701688_2` | RUNNING | 25 Dec 02:22 |  | 4 | 0 | 0 | 4 |  |
+| bound_max | `16701688_6` | RUNNING | 25 Dec 02:22 |  | 4 | 0 | 0 | 4 |  |
+| bound_max | `16703292_4` | RUNNING | 25 Dec 03:22 |  | 4 | 0 | 0 | 4 |  |
+
+- **All 14 `tier1b_orc` and `decade_*` tasks ended by themselves** (COMPLETED, 07:42–09:21 UTC), and every one of their
+  56 runs stopped at a day boundary and saved. `saas_max` `16685256_1` ended the same way at 10:56 UTC: 4 runs saved,
+  and its fifth (`…saasbo_generous_s6_saas_max_h-0.25`) was not started because the task's time was up, so its newest
+  save is still the one an earlier task made (kept). Nothing was cancelled after `16682062_1`.
+- **Still running at 11:43 UTC:** 11 tasks of `saas_max`, `saas_orc` and `bound_max`, with 35 runs going. Each of
+  those runs saved at the end of each of its last three waves ([`scripts/lastsave.py`](scripts/lastsave.py)), so none is
+  in `gpbo_s4`'s position, and none was cancelled.
+- The 7 errors are all `LinAlgError` (matrix not positive definite) and were known before this session: `saas_max`
+  job 2's four and `saas_orc`'s three (two in job 1, one in job 3). "Not started" means the task's time ran out before
+  that run's turn; its newest save is kept and a resumed plan carries it on.
+- **The last should end at about 23:30–24:00 UTC tonight** (`bound_max` `16703292_4`), and no later than 03:22 UTC on
+  26 December. The `twin6-keep` line keeps each final save within 10 minutes; the next session can confirm it with
+  `keepcheck.py` and copy those saves (they are not in this session's copies).
+- ORC's crontab still matched [`crontab_after_20261225T0704Z.txt`](crontab_after_20261225T0704Z.txt) at 11:43 UTC (sha256
+  `1521f867…`, 21 lines).
+<!-- /end-of-session:tasks -->
+
 ## 3. Every save is kept
 
 [`scripts/keepcheck.py`](scripts/keepcheck.py) walked each plan's `keep/index.tsv` and `keep/moved.tsv` at 07:20 UTC.
@@ -95,6 +147,29 @@ the saves made as the running tasks stop are kept within 10 minutes (sooner thro
 - [`saves_newest_20261225T0720Z.csv`](saves_newest_20261225T0720Z.csv): each run's newest save, with its day, size
   and sha256. The saves made as the tasks stop today will supersede these; a later file here lists them.
 - [`keep_20261225T0720Z.json`](keep_20261225T0720Z.json): the same per run.
+
+<!-- end-of-session:keep -->
+**Rechecked at 11:43 UTC for all 11 plans** (same script; r6g_arms's one save is in `~/vcl_hpc/runs/427-51694073321/`):
+
+| Plan | Kept saves | GB | Problems |
+| --- | --- | --- | --- |
+| tier1b_orc | 445 | 260.9 | 0 |
+| bound_max | 336 | 206.9 | 0 |
+| decade_pkgfn3 | 168 | 97.7 | 0 |
+| decade_bofn3 | 168 | 98.9 | 0 |
+| saas_orc | 167 | 3.6 | 0 |
+| saas_max | 179 | 3.1 | 0 |
+| saas_bofn | 10 | 4.1 | 0 |
+| tier2_orc | 218 | 85.2 | 0 |
+| tier3_orc | 64 | 27.5 | 0 |
+| tier4_orc | 165 | 66.7 | 0 |
+| tier5_orc | 36 | 15.0 | 0 |
+| **total** | 1,956 | 869.7 | |
+
+Every save is still kept, with no size mismatch, no log line without its kept file and no live checkpoint that isn't
+a kept inode. The final saves of the 15 tasks that have ended, and the one `saas_max` `16685256_3` has made so far, are among them. [`saves_20261225T1143Z.csv`](saves_20261225T1143Z.csv) lists every kept
+save and [`saves_newest_20261225T1143Z.csv`](saves_newest_20261225T1143Z.csv) each run's newest; they supersede the 07:20 files.
+<!-- /end-of-session:keep -->
 
 ### Resuming a plan
 
@@ -175,9 +250,17 @@ decade_bofn3 3,887 (0 of 12), saas_orc 7,321 (40 of 48) and saas_max 4,985 (4 of
 ## Files
 
 - `crontab_*.txt`: before and after.
-- `saves_*.csv`, `keep_*.json`: the save manifests above.
+- `saves_*.csv`, `keep_*.json`: the save manifests above (the `T1143Z` ones are the newest).
+- `endstate_20261225T1143Z.txt`: every task's state at the end of this session ([`scripts/endstate.py`](scripts/endstate.py)).
 - `progress_20261225T0707Z.*`: every plan's progress at 07:07 UTC ([`scripts/progress.py`](scripts/progress.py)).
 - `readtest/`: the read test's outputs, its pick list and its Slurm log.
 - `stacks/`: one stack sample of r6g_arms job 3 (s10), 07:05 UTC.
 - `envlock/`: the twin6 environment lock: conda and pip lists, Python, the image's sha256 and OS. (Named `envlock/` because the repo's `.gitignore` leaves out folders named `env/`.)
+- `transfer/`: the copy off ORC: each pack's ledger (`packN.MANIFEST.csv`, with what Box and OneDrive hold), the
+  uploader's records, and [`transfer/saves_copy_status.csv`](transfer/saves_copy_status.csv), the list a later session
+  resumes from. See [`transfer/README.md`](transfer/README.md).
+- `zenodo-batch1/`: the public batch prepared for Zenodo (`MANIFEST.csv`, `README.md`, `REVIEW.json`), the local gate
+  on the 13 bundles as uploaded (`gate_local_part*.txt`: 0 pattern hits; it fails only for want of `REVIEW.json`, by
+  design), the earlier gate on the per-job bundles (`gate_local_perjob_*`) and the scan summary. The encrypted files are
+  this run's artifact `orc-data-51741765495`.
 - `scripts/`: everything this session ran on ORC and on the runner (see each file's header).
