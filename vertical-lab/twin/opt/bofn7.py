@@ -16,8 +16,8 @@ per measured quantity, at BoTorch's defaults (its RBF kernel and dimension-scale
 * CALPHAD: the open calculation the engine runs (``sim_open``: pycalphad on MatCalc mc_al and COST 507 for aluminum,
   MatCalc mc_ni for copper; ``twin/thermo.py``). Aluminum: Kou's crack index and the liquidus. Copper: the freezing
   range, beta at 900 degC, kappa at 700 degC and the liquidus (the old network's features). Input: the composition.
-  ``bofn7`` asks the engine for the calculation of every design it starts ($1 each, like any simulation), and the
-  node learns from those. It does not learn from the HPC stream's random compositions: an exact GP on its 8,192 rows
+  ``bofn7`` asks the engine for the calculation of every composition it starts, once its lot exists ($1 each, like
+  any simulation), and the node learns from those; a new design's features are the node's prediction. It does not learn from the HPC stream's random compositions: an exact GP on its 8,192 rows
   would need a cap or an approximation.
 * Powder: the lot's measured oxygen (log ppm) and satellite fraction (SEM), from the composition, the CALPHAD features
   and the lot's own atomizer settings. Each lot is read as it was first seen, since powder returned from a print
@@ -481,11 +481,13 @@ class BOFN7(B7._BO7, P3.GPBO3):
         return out
 
     def sim_requests(self, v, acts) -> list:
-        """The open calculation of every design started or being started that has none and hasn't been asked for."""
+        """The open calculation of every composition the planner has started (it has a lot) that has none and hasn't
+        been asked for. A design only proposed is not calculated: the CALPHAD node predicts it, and asking for every
+        proposal (the old start offers up to the engine's ``n`` designs a call) filled the node with thousands of
+        compositions never made, an exact GP on which took minutes a fit."""
         self._setup_opt()
         have = set(self.calphad(v))
         want = [v["design_inputs"][L["design"]] for L in v["lots"].values()]
-        want += [a["design"] for a in acts if a.get("kind") == "powder" and not a.get("into")]
         out = []
         for d in want:
             k = comp_key(self.space, self.space.composition(d))
@@ -513,7 +515,7 @@ class BOFN7(B7._BO7, P3.GPBO3):
         N = NetData(self.nodes, D)
         cal = self.calphad(v)
         C = [c for c, _ in (AL_CALPHAD if self.al else CU_CALPHAD)]
-        started = {comp_key(sp, v["designs"][L["design"]]) for L in v["lots"].values()} | self._sim_req
+        started = {comp_key(sp, v["designs"][L["design"]]) for L in v["lots"].values()}
         for k in sorted(started & set(cal)):
             u = dom.to_unit(dom.from_design(dict(dict(zip(sp.elements, k)), **self.proc0)))[0]
             for j, c in enumerate(C):

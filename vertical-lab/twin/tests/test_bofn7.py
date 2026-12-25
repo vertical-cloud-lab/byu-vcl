@@ -186,7 +186,7 @@ def test_bofn7_runs_on_a_view_with_no_campaign_behind_it():
     assert new or reprints
     assert all(not pol.dom.check_exact(pol.dom.from_design(a["design"])) for a in new)
     sims = [a for a in acts if a.get("kind") == "sim_open"]
-    assert len(sims) == len(new)                   # every design in the view has its calculation already
+    assert not sims                                # every composition with a lot has its calculation; picks are predicted
     ld = pol.last_decision
     assert ld["n_rows"]["c_kou"] == 6 and ld["n_rows"]["p_ox"] == 4
     assert ld["n_rows"]["log_por"] == 4 and ld["n_rows"]["ys"] == 3
@@ -195,6 +195,24 @@ def test_bofn7_runs_on_a_view_with_no_campaign_behind_it():
         assert L["remaining_g"] >= BF.PRINT_FILL_G and len(a["params"]) == 9
         atom = {x.name for x in spaces.ATOMIZER}
         assert all(a["params"][0][k] == v["design_inputs"][L["design"]][k] for k in atom)
+
+
+def test_bofn7_asks_for_the_calculation_of_what_it_started_only():
+    """The open calculation is asked for each composition with a lot and none yet, once; never for a design only
+    proposed (the CALPHAD node predicts those)."""
+    pol = BF.make("bofn7", "flaime_al", 0)
+    pol._setup_opt()
+    v = _al_view()
+    lid = next(iter(v["lots"]))
+    did = v["lots"][lid]["design"]
+    v["sims"] = [s for s in v["sims"] if s["design"] != did]
+    prop = [dict(kind="powder", design=dict(v["design_inputs"][d], Mg=1.234)) for d in list(v["designs"])[:3]]
+    req = pol.sim_requests(v, prop)
+    assert [comp_key for comp_key in (BF.comp_key(pol.space, pol.space.composition(a["design"])) for a in req)] == \
+        [BF.comp_key(pol.space, pol.space.composition(v["design_inputs"][did]))]
+    assert pol.sim_requests(v, prop) == []         # asked once
+    N = pol.net_data(v)
+    assert len(N.rows["c_kou"][2]) == len(v["lots"]) - 1
 
 
 def test_bofn7_reprint_is_pending_until_its_build_is_back_and_tested():
