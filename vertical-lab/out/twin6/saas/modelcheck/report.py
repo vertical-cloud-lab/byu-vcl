@@ -717,8 +717,10 @@ def fig_picks(P, path=None):
     axes[0, 0].invert_yaxis()
     h, l = axes[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=3, frameon=False, fontsize=7.5)
-    fig.suptitle("The same candidate lists, picked by each model (simulated)", fontsize=9, color=C["text"])
-    fig.tight_layout(rect=(0, 0.045, 1, 1))
+    H = fig.get_figheight()                         # margins in inches, so a tall figure keeps them small
+    fig.suptitle("The same candidate lists, picked by each model (simulated)", fontsize=9, color=C["text"],
+                 y=1 - 0.10 / H)
+    fig.tight_layout(rect=(0, 0.40 / H, 1, 1 - 0.40 / H))
     path = path or FIG / "picks.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
