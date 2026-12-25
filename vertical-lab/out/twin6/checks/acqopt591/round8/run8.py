@@ -155,6 +155,16 @@ def _hook(g, _days=tuple(d * 24.0 for d in REC_DAYS)):
 _orig_init = None
 
 
+def _r6f(tw):
+    """Round 6f's report: the hours each campaign's planner was charged for its own computing (``think``), the delays
+    that caused, and its GP rows (the fairness table's thinking time)."""
+    try:
+        from twin import round6c as R6C
+        return R6C.report6f(tw) if (tw.r6c.get("uncap") or tw.r6c.get("think")) else None
+    except Exception as e:                                   # noqa: BLE001
+        return dict(error=repr(e))
+
+
 def main():
     global _orig_init
     cfg = B6._cfg(lab, "parallel" if lab == "vertical" else "external", policy, "generous", seed, r6c=True,
@@ -182,6 +192,7 @@ def main():
     tr = dict(cfg=cfg, run_id=B6.run_id(cfg), wall_s=round(wall, 1), cpu_s=round(cpu, 1),
               cpu_hook_s=round(HOOK["cpu_s"], 1), cpu_run_s=round(cpu - HOOK["cpu_s"], 1),
               keyed7=tw.keyed_report() if hasattr(tw, "keyed_report") else None,
+              r6f=_r6f(tw),
               campaigns={k: trace8.trace_campaign(c) for k, c in tw.campaigns.items()})
     with lzma.open(out_dir / f"{NAME}.trace.json.xz", "wt") as fh:
         json.dump(tr, fh, default=str)

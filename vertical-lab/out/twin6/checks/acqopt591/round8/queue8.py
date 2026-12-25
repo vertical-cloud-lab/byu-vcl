@@ -3,7 +3,8 @@
     cd vertical-lab
     python out/twin6/checks/acqopt591/round8/queue8.py OUT_DIR SLOTS JOB [JOB ...]
 
-Each JOB is ``LAB:POLICY:SEED`` (one year). Runs ``run8.py`` for each, at most SLOTS at once, each one thread under a
+Each JOB is ``LAB:POLICY:SEED`` (one year). Runs ``run8.py`` for each, at most SLOTS at once, each one thread (torch and
+OpenBLAS) under a
 memory cap (``MEM_KB``) at low priority, longest first, and keeps ``OUT_DIR/queue.json`` up to date (start, end, return
 code, wall minutes; ``QUEUE_TAG`` names a second queue's file). A job whose row exists is skipped. Logs go to ``OUT_DIR/log_NAME.txt``. Everything is simulated.
 """
@@ -45,7 +46,10 @@ def main(argv):
             log = open(out / f"log_{name}.txt", "w")
             cmd = ["bash", "-c", f"ulimit -v {MEM_KB}; exec nice -n 8 python {HERE / 'run8.py'} {lab} {pol} {seed} "
                                  f"{DAYS} {out}"]
-            p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
+            # one thread a run: torch is set to one thread in run8.py, and numpy's OpenBLAS would otherwise start one
+            # thread a core (round 8's first start ran at a load of 13 on 4 cores)
+            env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
+            p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
             live[name] = (p, time.time(), log)
             Q[name] = dict(status="running", start=time.strftime("%H:%M:%S", time.gmtime()), pid=p.pid)
             save()
