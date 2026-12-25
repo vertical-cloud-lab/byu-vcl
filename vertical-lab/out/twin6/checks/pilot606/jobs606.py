@@ -8,10 +8,10 @@
 
 **The pilot** (one simulated year, both labs, 8 paired seeds, round 8's engine with every switch on; Sterling's step 6
 in PR 606): in both labs ``gpbo7``, ``gpbo7_score`` and ``gpbo7_ei`` (step 2's variants), ``bofn7``,
-``random_filtered`` (filtered random search) and ``random_uniform`` (uniform random search); ``saasbo7`` in the
-conventional lab only; ``gpbo7_cal`` (step 3's fix) only if it earns a place (``--arms`` adds it). One run a job
-(``pilot606.py``). ``CPU_H`` is each job's measured or projected CPU-hours for the year on this runner's CPUs (see the
-README: what each number rests on). Everything is simulated.
+``random_filtered`` (filtered random search) and ``random_uniform`` (uniform random search); ``gpbo7_cal`` (step 3's
+fix, which earned its place by section 7's rule 6); ``saasbo7`` in the conventional lab only. One run a job
+(``pilot606.py``). Each job's CPU-hours for the year come from ``cost606.json`` (``cpu_h()``: the budget, the larger
+of every basis, largest seed; see ``cost606.md`` for what each rests on). Everything is simulated.
 """
 import json
 import lzma
@@ -33,9 +33,8 @@ DAYS = 365
 # past 3.1 GB by day 140-170, and bofn7's automated-lab run died at 3.5 GB after day 329 (step 1), so they get 8 GB
 MEM_KB = {"saasbo7": 8000000, "gpbo7_cal": 8000000, "bofn7": 8000000}
 MEM_KB_DEFAULT = 3500000
-# CPU-hours for one simulated year of one run (engine, HPC stream, planner, hooks), measured on GitHub-hosted-class
-# 4-vCPU runners, one thread a run; filled from the README's cost table (measured where a run exists, else projected
-# and marked so there)
+# CPU-hours for one simulated year of one run (engine, HPC stream, planner, hooks), one thread: the fallback when
+# cost606.json is absent (round 8's measured years; None where no year was measured before PR 606)
 CPU_H = {
     ("vertical", "gpbo7"): 1.84, ("vertical", "gpbo7_score"): None, ("vertical", "gpbo7_ei"): None,
     ("vertical", "gpbo7_cal"): None, ("vertical", "bofn7"): None, ("vertical", "random_filtered"): 0.55,
@@ -44,6 +43,18 @@ CPU_H = {
     ("conventional", "gpbo7_cal"): None, ("conventional", "bofn7"): None, ("conventional", "random_filtered"): 0.27,
     ("conventional", "random_uniform"): 0.20, ("conventional", "saasbo7"): None,
 }
+
+
+def cpu_h():
+    """Each (lab, planner)'s CPU-hours for one simulated year: ``cost606.json``'s budget (the larger of every basis,
+    largest seed) where it exists, else ``CPU_H``."""
+    out = dict(CPU_H)
+    f = Path(__file__).resolve().parent / "cost606.json"
+    if f.exists():
+        for k, v in json.loads(f.read_text()).get("budget", {}).items():
+            lab, pol = k.split("|")
+            out[(lab, pol)] = round(float(v["y1_max"]), 2)
+    return out
 
 
 def jobs(arms=ARMS + CONV_ONLY, seeds=SEEDS):
@@ -128,10 +139,15 @@ def main(argv):
     if cmd == "list":
         print(json.dumps([j["name"] for j in J]))
     elif cmd == "table":
-        print("| Job | Lab | Planner | Seed | CPU-h (year 1) |\n|---|---|---|---|---|")
+        H = cpu_h()
+        print("| Job | Lab | Planner | Seed | Memory cap, GB | CPU-h (year 1) |\n|---|---|---|---|---|---|")
+        tot = 0.0
         for j in J:
-            h = CPU_H.get((j["lab"], j["policy"]))
-            print(f"| `{j['name']}` | {j['lab']} | `{j['policy']}` | {j['seed']} | {h if h is not None else '?'} |")
+            h = H.get((j["lab"], j["policy"]))
+            tot += h or 0.0
+            cap = MEM_KB.get(j["policy"], MEM_KB_DEFAULT) / 1e6
+            print(f"| `{j['name']}` | {j['lab']} | `{j['policy']}` | {j['seed']} | {cap:.1f} | {h if h is not None else '?'} |")
+        print(f"| **{len(J)} jobs** | | | | | **{tot:.1f}** |")
     elif cmd == "status":
         print(json.dumps(status(Path(argv[1])), indent=1))
     elif cmd == "collect":
