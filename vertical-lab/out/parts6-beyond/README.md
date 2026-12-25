@@ -24,13 +24,13 @@ the run history below has the rest.
 <!-- RESULTS-START -->
 ## Results
 
-Every number here is simulated. 288 campaigns: 12 seeds per arm and part, a 1,826-day horizon (five years), no stopping rule. Days count from the day the money arrives; the vertical lab's facility is ready between day 60 and day 100 (drawn per seed). A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate; "not reached" means later than the horizon. Gates: D1 print window; D2 coupon screen; D3 first article (FT-1); G1 feedstock accepted; G2 process locked; G3 design values in hand; G4 part qualified; G5 approved for flight or service.
+Every number here is simulated. 504 campaigns: 12 seeds per arm and part, a 1,826-day horizon (five years), no stopping rule. Days count from the day the money arrives; the vertical lab's facility is ready between day 60 and day 100 (drawn per seed). A cell is the median seed in bold, then the 25th-75th percentile across seeds and how many seeds reached the gate; "not reached" means later than the horizon. Gates: D1 print window; D2 coupon screen; D3 first article (FT-1); G1 feedstock accepted; G2 process locked; G3 design values in hand; G4 part qualified; G5 approved for flight or service.
 
 Values: DAL market/cross-field/part_volumes.csv (thread 1, draft PR 643) at DAL commit 9eb8c20 (branch `claude/issue-636-20261223-0210`, issue 636).  
 Gates: DAL qualification/cross-field/test_matrix.csv (thread 3, draft PR 642) at DAL commit 2b3bc42 (branch `claude/issue-638-20261223-0210`, issue 638).  
-Code: the campaigns ran at `d914284` for pKGFN, BOFN, standard GP; `35ae03d` for conventional lab. `runs/runs.jsonl` records each run's commit.
+Code: the campaigns ran at `d914284` for pKGFN, BOFN, standard GP; `97ef29c` for random search, Sobol, random search (conventional lab); `35ae03d` for conventional lab. `runs/runs.jsonl` records each run's commit.
 
-![Days to G4 and G5, twelve parts and four arms](fig/beside_aerospace.png)
+![Days to G4 and G5, twelve parts and every arm](fig/beside_aerospace.png)
 
 [`fig/gates.png`](fig/gates.png) has every gate for this wave's six, and [`fig/curves.png`](fig/curves.png) the best measured coupon margin over time. [`tables.md`](tables.md) holds a detail table per part (every gate, spend, failures, months sooner) and is the table view of both figures.
 <!-- RESULTS-END -->
@@ -92,37 +92,37 @@ Code: the campaigns ran at `d914284` for pKGFN, BOFN, standard GP; `35ae03d` for
 <!-- TABLES-START -->
 ### Days to G4 (part qualified), twelve parts
 
-| Wave | Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
-|---|---|---|---|---|---|
-| aerospace | P1-injector | **797** (732-1,049; 23/24) | **832** (713-1,135; 21/24) | **870** (717-1,223; 21/24) | **1,502** (1,148-not reached; 14/24) |
-| aerospace | P2-tank | **608** (517-738; 24/24) | **538** (496-588; 24/24) | **592** (512-639; 24/24) | **716** (623-960; 22/24) |
-| aerospace | P3-fuelnozzle | **1,168** (744-1,427; 20/24) | **1,185** (833-not reached; 17/24) | **1,190** (963-not reached; 17/24) | **not reached** (not reached; 0/24) |
-| aerospace | P4-pylonbracket | **520** (482-600; 24/24) | **497** (445-608; 24/24) | **560** (492-632; 24/24) | **582** (537-642; 22/24) |
-| aerospace | P5-kickbracket | **430** (391-494; 24/24) | **429** (379-469; 24/24) | **455** (381-496; 24/24) | **539** (522-563; 22/24) |
-| aerospace | P6-horn | **492** (418-590; 24/24) | **508** (423-587; 23/24) | **508** (423-641; 24/24) | **not reached** (not reached; 6/24) |
-| outside aerospace | E1-h2-burner | **1,161** (1,003-1,466; 11/12) | **1,342** (1,183-1,566; 10/12) | **not reached** (1,240-not reached; 6/12) | **not reached** (not reached; 2/12) |
-| outside aerospace | I1-interbody-cage | **not reached** (1,412-not reached; 4/12) | **981** (802-not reached; 9/12) | **not reached** (1,388-not reached; 6/12) | **not reached** (not reached; 0/12) |
-| outside aerospace | E2-cooled-vane | **not reached** (not reached; 1/12) | **not reached** (not reached; 2/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
-| outside aerospace | N2-irradiation-capsule | **452** (420-467; 12/12) | **441** (396-506; 12/12) | **482** (420-506; 12/12) | **506** (480-566; 11/12) |
-| outside aerospace | I3-patient-specific | **627** (533-940; 12/12) | **658** (585-774; 12/12) | **682** (645-855; 12/12) | **760** (660-1,111; 11/12) |
-| outside aerospace | N1-debris-filter | **1,335** (1,138-not reached; 9/12) | **1,222** (987-1,550; 10/12) | **1,482** (1,140-not reached; 7/12) | **1,592** (1,275-not reached; 7/12) |
+| Wave | Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | random search (vertical lab) | Sobol (vertical lab) | conventional lab | random search (conventional lab) |
+|---|---|---|---|---|---|---|---|---|
+| aerospace | P1-injector | **797** (732-1,049; 23/24) | **832** (713-1,135; 21/24) | **870** (717-1,223; 21/24) | **909** (766-1,226; 22/24) | **799** (650-1,097; 22/24) | **1,502** (1,148-not reached; 14/24) | **not reached** (not reached; 4/24) |
+| aerospace | P2-tank | **608** (517-738; 24/24) | **538** (496-588; 24/24) | **592** (512-639; 24/24) | **598** (526-686; 24/24) | **626** (532-789; 24/24) | **716** (623-960; 22/24) | **1,540** (959-not reached; 14/24) |
+| aerospace | P3-fuelnozzle | **1,168** (744-1,427; 20/24) | **1,185** (833-not reached; 17/24) | **1,190** (963-not reached; 17/24) | **not reached** (not reached; 6/24) | **not reached** (not reached; 4/24) | **not reached** (not reached; 0/24) | **not reached** (not reached; 0/24) |
+| aerospace | P4-pylonbracket | **520** (482-600; 24/24) | **497** (445-608; 24/24) | **560** (492-632; 24/24) | **574** (493-686; 24/24) | **591** (495-768; 24/24) | **582** (537-642; 22/24) | **1,240** (808-not reached; 14/24) |
+| aerospace | P5-kickbracket | **430** (391-494; 24/24) | **429** (379-469; 24/24) | **455** (381-496; 24/24) | **408** (370-498; 24/24) | **436** (382-492; 24/24) | **539** (522-563; 22/24) | **663** (555-836; 24/24) |
+| aerospace | P6-horn | **492** (418-590; 24/24) | **508** (423-587; 23/24) | **508** (423-641; 24/24) | **1,290** (846-not reached; 18/24) | **1,407** (927-not reached; 16/24) | **not reached** (not reached; 6/24) | **not reached** (not reached; 2/24) |
+| outside aerospace | E1-h2-burner | **1,161** (1,003-1,466; 11/12) | **1,342** (1,183-1,566; 10/12) | **not reached** (1,240-not reached; 6/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 1/12) | **not reached** (not reached; 2/12) | **not reached** (not reached; 0/12) |
+| outside aerospace | I1-interbody-cage | **not reached** (1,412-not reached; 4/12) | **981** (802-not reached; 9/12) | **not reached** (1,388-not reached; 6/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 1/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
+| outside aerospace | E2-cooled-vane | **not reached** (not reached; 1/12) | **not reached** (not reached; 2/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
+| outside aerospace | N2-irradiation-capsule | **452** (420-467; 12/12) | **441** (396-506; 12/12) | **482** (420-506; 12/12) | **449** (430-475; 12/12) | **457** (381-512; 12/12) | **506** (480-566; 11/12) | **873** (693-1,153; 11/12) |
+| outside aerospace | I3-patient-specific | **627** (533-940; 12/12) | **658** (585-774; 12/12) | **682** (645-855; 12/12) | **691** (578-867; 12/12) | **715** (627-923; 12/12) | **760** (660-1,111; 11/12) | **1,437** (1,079-not reached; 8/12) |
+| outside aerospace | N1-debris-filter | **1,335** (1,138-not reached; 9/12) | **1,222** (987-1,550; 10/12) | **1,482** (1,140-not reached; 7/12) | **not reached** (1,509-not reached; 5/12) | **1,583** (1,109-not reached; 7/12) | **1,592** (1,275-not reached; 7/12) | **not reached** (not reached; 0/12) |
 
 ### Days to G5 (approved for flight or service), twelve parts
 
-| Wave | Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | conventional lab |
-|---|---|---|---|---|---|
-| aerospace | P1-injector | **866** (774-1,089; 23/24) | **894** (751-1,171; 21/24) | **915** (757-1,272; 21/24) | **1,543** (1,190-not reached; 14/24) |
-| aerospace | P2-tank | **667** (557-783; 24/24) | **577** (541-647; 24/24) | **642** (560-703; 24/24) | **792** (656-1,030; 22/24) |
-| aerospace | P3-fuelnozzle | **1,251** (840-1,551; 20/24) | **1,287** (936-not reached; 17/24) | **1,279** (1,039-not reached; 17/24) | **not reached** (not reached; 0/24) |
-| aerospace | P4-pylonbracket | **563** (519-652; 24/24) | **541** (485-653; 24/24) | **614** (526-673; 24/24) | **634** (572-715; 22/24) |
-| aerospace | P5-kickbracket | **1,159** (989-1,607; 19/24) | **1,154** (927-1,569; 20/24) | **1,185** (966-1,646; 20/24) | **1,326** (1,058-not reached; 17/24) |
-| aerospace | P6-horn | **510** (435-620; 24/24) | **522** (437-608; 23/24) | **527** (437-657; 24/24) | **not reached** (not reached; 6/24) |
-| outside aerospace | E1-h2-burner | **not reached** (1,614-not reached; 5/12) | **not reached** (1,773-not reached; 4/12) | **not reached** (not reached; 3/12) | **not reached** (not reached; 0/12) |
-| outside aerospace | I1-interbody-cage | **not reached** (1,604-not reached; 4/12) | **1,171** (982-not reached; 9/12) | **not reached** (1,558-not reached; 4/12) | **not reached** (not reached; 0/12) |
-| outside aerospace | E2-cooled-vane | **not reached** (not reached; 1/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
-| outside aerospace | N2-irradiation-capsule | **749** (648-825; 12/12) | **734** (603-842; 12/12) | **765** (606-843; 12/12) | **771** (694-949; 11/12) |
-| outside aerospace | I3-patient-specific | **825** (685-1,116; 12/12) | **870** (749-966; 12/12) | **874** (808-1,017; 12/12) | **997** (833-1,274; 11/12) |
-| outside aerospace | N1-debris-filter | **not reached** (not reached; 1/12) | **not reached** (not reached; 2/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
+| Wave | Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | random search (vertical lab) | Sobol (vertical lab) | conventional lab | random search (conventional lab) |
+|---|---|---|---|---|---|---|---|---|
+| aerospace | P1-injector | **866** (774-1,089; 23/24) | **894** (751-1,171; 21/24) | **915** (757-1,272; 21/24) | **946** (820-1,263; 22/24) | **848** (690-1,170; 21/24) | **1,543** (1,190-not reached; 14/24) | **not reached** (not reached; 4/24) |
+| aerospace | P2-tank | **667** (557-783; 24/24) | **577** (541-647; 24/24) | **642** (560-703; 24/24) | **667** (570-774; 24/24) | **700** (571-829; 24/24) | **792** (656-1,030; 22/24) | **1,578** (1,030-not reached; 14/24) |
+| aerospace | P3-fuelnozzle | **1,251** (840-1,551; 20/24) | **1,287** (936-not reached; 17/24) | **1,279** (1,039-not reached; 17/24) | **not reached** (not reached; 6/24) | **not reached** (not reached; 3/24) | **not reached** (not reached; 0/24) | **not reached** (not reached; 0/24) |
+| aerospace | P4-pylonbracket | **563** (519-652; 24/24) | **541** (485-653; 24/24) | **614** (526-673; 24/24) | **636** (531-742; 24/24) | **669** (534-810; 24/24) | **634** (572-715; 22/24) | **1,288** (895-not reached; 14/24) |
+| aerospace | P5-kickbracket | **1,159** (989-1,607; 19/24) | **1,154** (927-1,569; 20/24) | **1,185** (966-1,646; 20/24) | **1,112** (924-1,698; 19/24) | **1,164** (916-1,665; 20/24) | **1,326** (1,058-not reached; 17/24) | **1,398** (1,268-not reached; 17/24) |
+| aerospace | P6-horn | **510** (435-620; 24/24) | **522** (437-608; 23/24) | **527** (437-657; 24/24) | **1,319** (860-not reached; 18/24) | **1,429** (946-not reached; 16/24) | **not reached** (not reached; 6/24) | **not reached** (not reached; 2/24) |
+| outside aerospace | E1-h2-burner | **not reached** (1,614-not reached; 5/12) | **not reached** (1,773-not reached; 4/12) | **not reached** (not reached; 3/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
+| outside aerospace | I1-interbody-cage | **not reached** (1,604-not reached; 4/12) | **1,171** (982-not reached; 9/12) | **not reached** (1,558-not reached; 4/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 1/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
+| outside aerospace | E2-cooled-vane | **not reached** (not reached; 1/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
+| outside aerospace | N2-irradiation-capsule | **749** (648-825; 12/12) | **734** (603-842; 12/12) | **765** (606-843; 12/12) | **724** (629-820; 12/12) | **742** (579-845; 12/12) | **771** (694-949; 11/12) | **1,172** (1,036-1,344; 11/12) |
+| outside aerospace | I3-patient-specific | **825** (685-1,116; 12/12) | **870** (749-966; 12/12) | **874** (808-1,017; 12/12) | **857** (744-1,069; 11/12) | **899** (821-1,081; 12/12) | **997** (833-1,274; 11/12) | **not reached** (1,240-not reached; 6/12) |
+| outside aerospace | N1-debris-filter | **not reached** (not reached; 1/12) | **not reached** (not reached; 2/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 1/12) | **not reached** (not reached; 1/12) | **not reached** (not reached; 0/12) | **not reached** (not reached; 0/12) |
 
 ### The median part at every gate, both waves
 
@@ -134,8 +134,14 @@ Code: the campaigns ran at `d914284` for pKGFN, BOFN, standard GP; `35ae03d` for
 | BOFN (vertical lab) | outside aerospace | 169 (6/6) | 328 (6/6) | 388 (6/6) | 415 (6/6) | 584 (6/6) | 968 (5/6) | 1,101 (5/6) | not reached (3/6) |
 | standard GP (vertical lab) | aerospace | 143 (6/6) | 273 (6/6) | 369 (6/6) | 389 (6/6) | 495 (6/6) | 529 (6/6) | 576 (6/6) | 779 (6/6) |
 | standard GP (vertical lab) | outside aerospace | 167 (6/6) | 610 (6/6) | 790 (6/6) | 815 (6/6) | 952 (6/6) | 1,542 (4/6) | not reached (3/6) | not reached (2/6) |
+| random search (vertical lab) | aerospace | 156 (6/6) | 298 (6/6) | 452 (6/6) | 477 (6/6) | 611 (6/6) | 640 (5/6) | 753 (5/6) | 1,029 (5/6) |
+| random search (vertical lab) | outside aerospace | 201 (6/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (2/6) | not reached (2/6) | not reached (2/6) |
+| Sobol (vertical lab) | aerospace | 163 (6/6) | 283 (6/6) | 370 (5/6) | 394 (5/6) | 542 (5/6) | 579 (5/6) | 712 (5/6) | 1,006 (5/6) |
+| Sobol (vertical lab) | outside aerospace | 193 (6/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (2/6) |
 | conventional lab | aerospace | 184 (6/6) | 395 (5/6) | 517 (5/6) | 666 (5/6) | 746 (5/6) | 864 (4/6) | 1,109 (4/6) | 1,435 (4/6) |
 | conventional lab | outside aerospace | 193 (6/6) | 770 (5/6) | 1,148 (4/6) | 1,226 (4/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (2/6) |
+| random search (conventional lab) | aerospace | 173 (6/6) | 857 (4/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) |
+| random search (conventional lab) | outside aerospace | 304 (5/6) | not reached (2/6) | not reached (2/6) | not reached (2/6) | not reached (2/6) | not reached (2/6) | not reached (2/6) | not reached (1/6) |
 
 ### Seeds reaching G4 and G5, and the value of reaching them sooner
 
@@ -149,8 +155,42 @@ Value as in each wave's own tables: months earlier than the conventional lab at 
 | BOFN (vertical lab) | outside aerospace | 55/72 | 39/72 | >= $51.2M | >= $14.6M |
 | standard GP (vertical lab) | aerospace | 134/144 | 130/144 | >= $26.5M | >= $26.3M |
 | standard GP (vertical lab) | outside aerospace | 43/72 | 31/72 | $4.7M | $1.2M |
+| random search (vertical lab) | aerospace | 118/144 | 113/144 | >= $15.7M | >= $17.3M |
+| random search (vertical lab) | outside aerospace | 29/72 | 24/72 | $1.0M | $1.6M |
+| Sobol (vertical lab) | aerospace | 114/144 | 108/144 | >= $16.9M | >= $17.7M |
+| Sobol (vertical lab) | outside aerospace | 33/72 | 26/72 | $1.1M | $1.1M |
 | conventional lab | aerospace | 86/144 | 81/144 | - | - |
 | conventional lab | outside aerospace | 31/72 | 22/72 | - | - |
+| random search (conventional lab) | aerospace | 58/144 | 51/144 | $-7.7M | $-6.6M |
+| random search (conventional lab) | outside aerospace | 19/72 | 17/72 | $-8.7M | $-2.6M |
+
+### Against random search, seed by seed
+
+Each arm against random search in the same lab: the vertical lab's arms against random search there, the conventional lab's metallurgist against random search in the conventional lab. Seed s of every arm shares the seed's random numbers (the facility's ready day, the truth's draws), so the arms are paired by seed. A cell is the median over the seeds of the days random search took less the arm's (positive: the arm was sooner; a seed past the horizon counts at the horizon, so a difference with one is a bound), how many seeds the arm was sooner and later, and the two-sided sign test's p (ties dropped). Random search's own row is in the tables above. The model-based arms (pKGFN, BOFN, standard GP) are provisional: the twin's acquisition search was weak (byu-vcl issue 591).
+
+#### Days to G4 (part qualified) against random search
+
+| Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | Sobol (vertical lab) | conventional lab |
+|---|---|---|---|---|---|
+| E1-h2-burner | **+665** (11 sooner, 0 later; p 0.00098) | **+484** (10 sooner, 0 later; p 0.002) | **+265** (6 sooner, 0 later; p 0.031) | **+0** (1 sooner, 0 later; p 1) | **+0** (2 sooner, 0 later; p 0.5) |
+| I1-interbody-cage | **+0** (4 sooner, 0 later; p 0.12) | **+845** (9 sooner, 0 later; p 0.0039) | **+32** (6 sooner, 0 later; p 0.031) | **+0** (1 sooner, 0 later; p 1) | **+0** (0 sooner, 0 later; p 1) |
+| E2-cooled-vane | **+0** (1 sooner, 0 later; p 1) | **+0** (2 sooner, 0 later; p 0.5) | **+0** (0 sooner, 0 later; p 1) | **+0** (0 sooner, 0 later; p 1) | **+0** (0 sooner, 0 later; p 1) |
+| N2-irradiation-capsule | **+1** (6 sooner, 6 later; p 1) | **-2** (6 sooner, 6 later; p 1) | **-16** (3 sooner, 9 later; p 0.15) | **+7** (8 sooner, 4 later; p 0.39) | **+252** (9 sooner, 1 later; p 0.021) |
+| I3-patient-specific | **+38** (7 sooner, 5 later; p 0.77) | **+21** (8 sooner, 4 later; p 0.39) | **+8** (6 sooner, 6 later; p 1) | **+35** (7 sooner, 5 later; p 0.77) | **+582** (8 sooner, 3 later; p 0.23) |
+| N1-debris-filter | **+214** (9 sooner, 1 later; p 0.021) | **+205** (10 sooner, 1 later; p 0.012) | **+40** (6 sooner, 3 later; p 0.51) | **+36** (6 sooner, 3 later; p 0.51) | **+234** (7 sooner, 0 later; p 0.016) |
+| parts where the arm was sooner or later than random search (p < 0.05) | sooner on 2, later on 0, no clear difference on 4 | sooner on 3, later on 0, no clear difference on 3 | sooner on 2, later on 0, no clear difference on 4 | sooner on 0, later on 0, no clear difference on 6 | sooner on 2, later on 0, no clear difference on 4 |
+
+#### Days to G5 (approved for flight or service) against random search
+
+| Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | Sobol (vertical lab) | conventional lab |
+|---|---|---|---|---|---|
+| E1-h2-burner | **+0** (5 sooner, 0 later; p 0.062) | **+0** (4 sooner, 0 later; p 0.12) | **+0** (3 sooner, 0 later; p 0.25) | **+0** (0 sooner, 0 later; p 1) | **+0** (0 sooner, 0 later; p 1) |
+| I1-interbody-cage | **+0** (4 sooner, 0 later; p 0.12) | **+655** (9 sooner, 0 later; p 0.0039) | **+0** (4 sooner, 0 later; p 0.12) | **+0** (1 sooner, 0 later; p 1) | **+0** (0 sooner, 0 later; p 1) |
+| E2-cooled-vane | **+0** (1 sooner, 0 later; p 1) | **+0** (0 sooner, 0 later; p 1) | **+0** (0 sooner, 0 later; p 1) | **+0** (0 sooner, 0 later; p 1) | **+0** (0 sooner, 0 later; p 1) |
+| N2-irradiation-capsule | **+1** (6 sooner, 6 later; p 1) | **-2** (6 sooner, 6 later; p 1) | **-16** (3 sooner, 9 later; p 0.15) | **+7** (8 sooner, 4 later; p 0.39) | **+252** (9 sooner, 1 later; p 0.021) |
+| I3-patient-specific | **+38** (7 sooner, 5 later; p 0.77) | **+21** (8 sooner, 4 later; p 0.39) | **+8** (6 sooner, 6 later; p 1) | **+36** (7 sooner, 5 later; p 0.77) | **+574** (8 sooner, 3 later; p 0.23) |
+| N1-debris-filter | **+0** (1 sooner, 0 later; p 1) | **+0** (2 sooner, 0 later; p 0.5) | **+0** (0 sooner, 1 later; p 1) | **+0** (1 sooner, 0 later; p 1) | **+0** (0 sooner, 0 later; p 1) |
+| parts where the arm was sooner or later than random search (p < 0.05) | sooner on 0, later on 0, no clear difference on 6 | sooner on 1, later on 0, no clear difference on 5 | sooner on 0, later on 0, no clear difference on 6 | sooner on 0, later on 0, no clear difference on 6 | sooner on 1, later on 0, no clear difference on 5 |
 
 ### The parts' own nodes: what the campaigns read
 
@@ -159,7 +199,10 @@ Value as in each wave's own tables: months earlier than the conventional lab at 
 | pKGFN (vertical lab) | 23 | 7% | 90% of 20 (93% expected; 12 seeds) |
 | BOFN (vertical lab) | 26 | 13% | 92% of 20 (94% expected; 12 seeds) |
 | standard GP (vertical lab) | 17 | 13% | 95% of 20 (98% expected; 12 seeds) |
+| random search (vertical lab) | 12 | 13% | 92% of 20 (98% expected; 12 seeds) |
+| Sobol (vertical lab) | 16 | 13% | 92% of 20 (95% expected; 12 seeds) |
 | conventional lab | 3 | 32% | 95% of 20 (93% expected; 11 seeds) |
+| random search (conventional lab) | 1 | 13% | 95% of 20 (99% expected; 8 seeds) |
 <!-- TABLES-END -->
 
 ## The six parts

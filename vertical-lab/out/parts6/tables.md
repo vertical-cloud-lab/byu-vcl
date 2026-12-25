@@ -41,6 +41,35 @@ Each cell is the median over the six parts of each part's median-seed days, with
 | conventional lab | 184 (6/6) | 395 (5/6) | 517 (5/6) | 666 (5/6) | 746 (5/6) | 864 (4/6) | 1,109 (4/6) | 1,435 (4/6) |
 | random search (conventional lab) | 173 (6/6) | 857 (4/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) | not reached (3/6) |
 
+## Against random search, seed by seed
+
+Each arm against random search in the same lab: the vertical lab's arms against random search there, the conventional lab's metallurgist against random search in the conventional lab. Seed s of every arm shares the seed's random numbers (the facility's ready day, the truth's draws), so the arms are paired by seed. A cell is the median over the seeds of the days random search took less the arm's (positive: the arm was sooner; a seed past the horizon counts at the horizon, so a difference with one is a bound), how many seeds the arm was sooner and later, and the two-sided sign test's p (ties dropped). Random search's own row is in the tables above. The model-based arms (pKGFN, BOFN, standard GP) are provisional: the twin's acquisition search was weak (byu-vcl issue 591).
+
+### Days to G4 (part qualified) against random search
+
+| Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | Sobol (vertical lab) | conventional lab |
+|---|---|---|---|---|---|
+| P1-injector | **+103** (13 sooner, 11 later; p 0.84) | **+14** (13 sooner, 11 later; p 0.84) | **+74** (13 sooner, 11 later; p 0.84) | **+64** (15 sooner, 9 later; p 0.31) | **+63** (12 sooner, 2 later; p 0.013) |
+| P2-tank | **-26** (11 sooner, 13 later; p 0.84) | **+66** (17 sooner, 7 later; p 0.064) | **+16** (13 sooner, 11 later; p 0.84) | **+17** (14 sooner, 10 later; p 0.54) | **+476** (19 sooner, 4 later; p 0.0026) |
+| P3-fuelnozzle | **+455** (16 sooner, 4 later; p 0.012) | **+320** (15 sooner, 4 later; p 0.019) | **+302** (14 sooner, 4 later; p 0.031) | **+0** (3 sooner, 6 later; p 0.51) | **+0** (0 sooner, 0 later; p 1) |
+| P4-pylonbracket | **+40** (15 sooner, 9 later; p 0.31) | **+60** (16 sooner, 7 later; p 0.093) | **+48** (15 sooner, 9 later; p 0.31) | **+19** (14 sooner, 10 later; p 0.54) | **+455** (19 sooner, 3 later; p 0.00086) |
+| P5-kickbracket | **-6** (10 sooner, 14 later; p 0.54) | **+0** (12 sooner, 12 later; p 1) | **+0** (11 sooner, 11 later; p 1) | **-3** (10 sooner, 13 later; p 0.68) | **+102** (19 sooner, 5 later; p 0.0066) |
+| P6-horn | **+755** (21 sooner, 3 later; p 0.00028) | **+736** (20 sooner, 4 later; p 0.0015) | **+735** (22 sooner, 2 later; p 3.6e-05) | **-32** (8 sooner, 13 later; p 0.38) | **+0** (6 sooner, 2 later; p 0.29) |
+| parts where the arm was sooner or later than random search (p < 0.05) | sooner on 2, later on 0, no clear difference on 4 | sooner on 2, later on 0, no clear difference on 4 | sooner on 2, later on 0, no clear difference on 4 | sooner on 0, later on 0, no clear difference on 6 | sooner on 4, later on 0, no clear difference on 2 |
+
+### Days to G5 (approved for flight or service) against random search
+
+| Part | pKGFN (vertical lab) | BOFN (vertical lab) | standard GP (vertical lab) | Sobol (vertical lab) | conventional lab |
+|---|---|---|---|---|---|
+| P1-injector | **+103** (13 sooner, 11 later; p 0.84) | **+14** (13 sooner, 11 later; p 0.84) | **+74** (13 sooner, 11 later; p 0.84) | **+64** (15 sooner, 9 later; p 0.31) | **+63** (12 sooner, 2 later; p 0.013) |
+| P2-tank | **-26** (11 sooner, 13 later; p 0.84) | **+66** (17 sooner, 7 later; p 0.064) | **+16** (13 sooner, 11 later; p 0.84) | **+17** (14 sooner, 10 later; p 0.54) | **+476** (19 sooner, 4 later; p 0.0026) |
+| P3-fuelnozzle | **+392** (16 sooner, 4 later; p 0.012) | **+306** (15 sooner, 4 later; p 0.019) | **+261** (14 sooner, 4 later; p 0.031) | **+0** (2 sooner, 6 later; p 0.29) | **+0** (0 sooner, 0 later; p 1) |
+| P4-pylonbracket | **+40** (15 sooner, 9 later; p 0.31) | **+59** (16 sooner, 7 later; p 0.093) | **+48** (15 sooner, 9 later; p 0.31) | **+19** (14 sooner, 10 later; p 0.54) | **+455** (19 sooner, 3 later; p 0.00086) |
+| P5-kickbracket | **+0** (8 sooner, 11 later; p 0.65) | **+0** (10 sooner, 10 later; p 1) | **+0** (8 sooner, 10 later; p 0.81) | **+0** (9 sooner, 11 later; p 0.82) | **+34** (15 sooner, 3 later; p 0.0075) |
+| P6-horn | **+755** (21 sooner, 3 later; p 0.00028) | **+736** (20 sooner, 4 later; p 0.0015) | **+735** (22 sooner, 2 later; p 3.6e-05) | **-26** (8 sooner, 13 later; p 0.38) | **+0** (6 sooner, 2 later; p 0.29) |
+| parts where the arm was sooner or later than random search (p < 0.05) | sooner on 2, later on 0, no clear difference on 4 | sooner on 2, later on 0, no clear difference on 4 | sooner on 2, later on 0, no clear difference on 4 | sooner on 0, later on 0, no clear difference on 6 | sooner on 4, later on 0, no clear difference on 2 |
+
+
 ## What the speed is worth
 
 Speed-up: the conventional lab's median days over the arm's, geometric mean over the parts where both reached the gate. Value: months earlier than the conventional lab at the median seed times the part's value per month, summed over parts; where the conventional lab's median seed misses the horizon the months are counted to day 1,826 only (a lower bound, marked >=).

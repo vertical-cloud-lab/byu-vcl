@@ -135,6 +135,7 @@ def summarize(rows, src=None):
             med = lambda f: float(np.median([f(r) for r in rr]))
             S["parts"][pid][arm] = dict(
                 seeds=len(rr), gates=st, median_seed=ms, median_seed_gate=mg,
+                seed_days={g: {str(r["seed"]): r["gates_d"].get(g) for r in rr} for g in keys},
                 spend_total_median=med(lambda r: r["spend_total"]),
                 spend_qual_median=med(lambda r: r["spend_usd"].get("qual", 0.0)),
                 cpu_s_median=med(lambda r: r.get("cpu_s", 0.0)),
@@ -287,6 +288,84 @@ def money(x, unit=1e3, suf="k"):
     return "-" if x is None else f"${x / unit:,.{0 if unit == 1e3 else 1}f}{suf}"
 
 
+RANDOM_OF = {"pkgfn": "random", "bofn": "random", "gp": "random", "sobol": "random", "conventional": "random_conv"}
+
+
+def sign_p(n_plus, n_minus):
+    """Two-sided exact sign test, ties dropped."""
+    n = n_plus + n_minus
+    if not n:
+        return 1.0
+    k = min(n_plus, n_minus)
+    return min(1.0, 2.0 * sum(math.comb(n, i) for i in range(k + 1)) / 2.0 ** n)
+
+
+def against_random(S, pid, a, g):
+    """Arm ``a`` against random search in its own lab on part ``pid``, gate ``g``, seed by seed: the days random search
+    took less the arm's (positive: the arm was sooner; a seed past the horizon counted at the horizon, so a difference
+    with one is a bound), how many seeds were sooner and later (within half a day: level), and the sign test's p."""
+    d = S["parts"][pid]
+    ra = RANDOM_OF.get(a)
+    if a not in d or ra not in d or "seed_days" not in d[a] or "seed_days" not in d[ra]:
+        return None
+    H = S["horizon_days"]
+    xa, xr = d[a]["seed_days"][g], d[ra]["seed_days"][g]
+    seeds = sorted(set(xa) & set(xr), key=int)
+    if not seeds:
+        return None
+    diff = [(H if xr[s] is None else xr[s]) - (H if xa[s] is None else xa[s]) for s in seeds]
+    plus, minus = sum(x > 0.5 for x in diff), sum(x < -0.5 for x in diff)
+    return dict(n=len(seeds), sooner=plus, later=minus, level=len(seeds) - plus - minus,
+                median=float(np.median(diff)), p=sign_p(plus, minus))
+
+
+def verdict(c):
+    if c is None:
+        return ""
+    if c["p"] < 0.05:
+        return "sooner" if c["sooner"] > c["later"] else "later"
+    return "no clear difference"
+
+
+def vs_random(S):
+    """Every arm against random search in its own lab, seed by seed (issue 592)."""
+    from twin.parts6 import policies as P
+    arms = [a for a in present(S) if a in RANDOM_OF and RANDOM_OF[a] in present(S)]
+    if not arms:
+        return []
+    keys, lab = S["gate_keys"], S["gate_labels"]
+    gs = [g for g in (S["qual_gate"], S["final"]) if g in keys]
+    gs = list(dict.fromkeys(gs))
+    L = ["## Against random search, seed by seed\n",
+         "Each arm against random search in the same lab: the vertical lab's arms against random search there, the "
+         "conventional lab's metallurgist against random search in the conventional lab. Seed s of every arm shares "
+         "the seed's random numbers (the facility's ready day, the truth's draws), so the arms are paired by seed. A "
+         "cell is the median over the seeds of the days random search took less the arm's (positive: the arm was "
+         "sooner; a seed past the horizon counts at the horizon, so a difference with one is a bound), how many seeds "
+         "the arm was sooner and later, and the two-sided sign test's p (ties dropped). Random search's own row is in "
+         "the tables above. The model-based arms (pKGFN, BOFN, standard GP) are provisional: the twin's acquisition "
+         "search was weak (byu-vcl issue 591).\n"]
+    for g in gs:
+        L.append(f"### Days to {g} ({lab[g]}) against random search\n")
+        L.append("| Part | " + " | ".join(P.ARM_LABEL[a] for a in arms) + " |")
+        L.append("|---|" + "---|" * len(arms))
+        for pid in S["parts"]:
+            cells = []
+            for a in arms:
+                c = against_random(S, pid, a, g)
+                cells.append("" if c is None else f"**{c['median']:+,.0f}** ({c['sooner']} sooner, {c['later']} later; "
+                             f"p {c['p']:.2g})")
+            L.append(f"| {pid} | " + " | ".join(cells) + " |")
+        row = []
+        for a in arms:
+            v = [verdict(against_random(S, pid, a, g)) for pid in S["parts"]]
+            row.append(f"sooner on {v.count('sooner')}, later on {v.count('later')}, no clear difference on "
+                       f"{v.count('no clear difference')}")
+        L.append("| parts where the arm was sooner or later than random search (p < 0.05) | " + " | ".join(row) + " |")
+        L.append("")
+    return L
+
+
 def tables(S) -> str:
     from twin.parts6 import network as N
     from twin.parts6 import policies as P
@@ -349,6 +428,8 @@ def tables(S) -> str:
             k = sum(m is not None for m in ms)
             row.append(f"{med:,.0f} ({k}/{len(ms)})" if med is not None else f"not reached ({k}/{len(ms)})")
         L.append("| " + " | ".join(row) + " |")
+    L.append("")
+    L += vs_random(S)
     L.append("\n## What the speed is worth\n")
     L.append(f"Speed-up: the conventional lab's median days over the arm's, geometric mean over the parts where both "
              f"reached the gate. Value: months earlier than the conventional lab at the median seed times the part's "
