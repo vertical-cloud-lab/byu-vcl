@@ -25,8 +25,9 @@ the same space.
 
 ``install()`` patches the class, so every planner in a run sees the same open node. It draws nothing from the engine's
 random streams. Only a planner that reads simulations can see the change. ``gpbo7`` and random search read none, and
-the liquidus the atomizer is set by doesn't change, so their rows stay the same; ``test_calphad7_leaves_rows_of_
-planners_without_sims_alone`` checks this. Everything is simulated.
+the liquidus the atomizer is set by doesn't change, so their rows stay the same
+(``out/twin6/checks/bofn605/calphad605.py --invariance`` compares a random-search run's rows with and without the
+patch). Everything is simulated.
 """
 from __future__ import annotations
 
