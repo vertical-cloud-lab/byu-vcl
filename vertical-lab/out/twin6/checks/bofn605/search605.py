@@ -2,7 +2,7 @@
 ``bofn7``'s own acquisition, with times, at frozen points of the paired runs.
 
     cd vertical-lab
-    python out/twin6/checks/bofn605/search605.py FREEZE_DIR --out DIR [--only NAME,...] [--seeds 2]
+    python out/twin6/checks/bofn605/search605.py FREEZE_DIR --out DIR [--only NAME,...] [--seeds 2] [--ref-seeds 1]
 
 At each dump (``TWIN605_FREEZE``), the network is fitted on the dump's rows (``frozen605.fit_net``) and ``bofn7``'s
 first-pick acquisition is built as the planner builds it (``bofn7.NetAcq``: qLogNEI through the network with
@@ -13,7 +13,7 @@ lots, the dump's cost line). ``acqopt.optimize`` then maximizes it with the dump
 * round 8's search, which the merged code uses (GA 64 x 50, no polish);
 * a reference 8 times round 8's evaluations (GA 128 x 200, then a 150-step polish of the best six and three others).
 
-Each with ``--seeds`` search seeds. Reported: the best log acquisition found, the gap to the best any search found at
+Each with ``--seeds`` search seeds (the reference with ``--ref-seeds``). Reported: the best log acquisition found, the gap to the best any search found at
 that point, the evaluations and the CPU seconds. Writes ``DIR/search605.json`` and ``DIR/search605.md``. Everything is
 simulated.
 """
@@ -41,7 +41,7 @@ BUDGETS = {
 }
 
 
-def point(rec, n_seeds):
+def point(rec, n_seeds, ref_seeds=1):
     pol = F.planner(rec)
     dom = pol.dom
     _fits, net = F.fit_net(rec, pol)
@@ -59,7 +59,7 @@ def point(rec, n_seeds):
                n_base_kept=acq.n_base_kept, n_pend=acq.n_pend, runs={})
     for name, ga in BUDGETS.items():
         cfg = AO.GAConfig(**ga)
-        for s in range(n_seeds):
+        for s in range(ref_seeds if name.startswith("reference") else n_seeds):
             n0, t0 = acq.n_eval, time.process_time()
             res = AO.optimize(acq, dom, seedZ, seed=1000 + s, cfg=cfg, taboo=taboo)
             cpu = time.process_time() - t0
@@ -98,6 +98,7 @@ def main(argv):
     outdir = Path(argv[argv.index("--out") + 1]) if "--out" in argv else d
     only = argv[argv.index("--only") + 1].split(",") if "--only" in argv else None
     n_seeds = int(argv[argv.index("--seeds") + 1]) if "--seeds" in argv else 2
+    ref_seeds = int(argv[argv.index("--ref-seeds") + 1]) if "--ref-seeds" in argv else 1
     outdir.mkdir(parents=True, exist_ok=True)
     prev = json.loads((outdir / "search605.json").read_text()) if (outdir / "search605.json").exists() else []
     seen = {(r["campaign"], r["seed"], round(r["day"])) for r in prev}
@@ -108,7 +109,7 @@ def main(argv):
         rec = F.load(p)
         if (rec["campaign"], rec["seed"], round(rec["day"])) in seen:
             continue
-        results.append(point(rec, n_seeds))
+        results.append(point(rec, n_seeds, ref_seeds))
         (outdir / "search605.json").write_text(json.dumps(results, indent=1, default=float))
         (outdir / "search605.md").write_text(report(results))
     print(report(results))
