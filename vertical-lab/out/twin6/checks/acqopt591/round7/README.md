@@ -89,7 +89,133 @@ Hand-written pieces, one line each:
 `gpbo_ga` never left the old start. `gpbo7` on day 203 had 3 tests, all 0, but 20 density rows. Its log NEI ranged
 from −2.6 to −3.8 rather than flat, and it predicted 272–278 MPa (sd 83–94 MPa) at its picks.
 
-## 3–8
+## 3. `saasbo7`
 
-To come: SAASBO, the search comparison, fit cost, copper's objective, the audit switches, and the paired check.
-Interim numbers are in the tracking comment on PR 604.
+`saasbo7` is the same planner. The only change is the model: each quantity is a `SaasFullyBayesianSingleTaskGP`
+fitted by `fit_fully_bayesian_model_nuts` at BoTorch's defaults (512 warmup steps, 256 samples, thinning 16).
+Between refits, new rows are added with `condition_on_observations`, which conditions every draw (tested). NUTS is
+cheap at these sizes: 6–29 CPU s a model at 10–100 rows on this runner ([`fitcost/`](fitcost/),
+[`points/`](points/)).
+
+**SAAS is better calibrated than the MAP GP.** At frozen decision points of `gpbo7` (each model fitted on the
+decision's rows), I scored the rows the lab measured next, which neither model had seen:
+
+| Point | Model | Train / held out | Log predictive density, MAP GP / SAAS | RMSE, MAP GP / SAAS |
+|---|---|---|---|---|
+| automated, day 177 | log elongation | 7 / 3 | −5.02 / −2.04 | 1.02 / 0.99 |
+| automated, day 177 | log porosity | 17 / 8 | −5.25 / −1.96 | 1.57 / 1.49 |
+| automated, day 177 | log crack density | 17 / 8 | −1.94 / −1.88 | 1.31 / 1.43 |
+| automated, day 177 | yield strength | 7 / 3 | −5.91 / −6.10 | 103 / 113 MPa |
+| conventional, day 197 | log porosity | 18 / 18 | −3.37 / −1.49 | 1.17 / 1.02 |
+| conventional, day 197 | log crack density | 18 / 18 | −3.76 / −1.95 | 1.45 / 1.35 |
+
+The errors are about the same. The MAP GP's uncertainty is too small: its leave-one-out z-scores have sd 1.3–2.0
+where 1 is right. SAAS's priors keep the uncertainty honest when rows are few and dimensions many (23 here). EI
+depends on that uncertainty, so for the full rerun this argues for `saasbo7`, or a MAP GP with SAAS-like priors.
+
+## 4. The search
+
+The space and limits are unchanged from `gpbo_ga`: the full continuous space, every limit exact, the lab's 0.001 wt%
+grid. At frozen decision points I compared it with pymoo's `MixedVariableGA` on the same acquisition, with the same
+population (64) and generations (25). In `MixedVariableGA` each element is a `Binary` (present or not) times a `Real`
+amount between the floor and its bound, and each setting a `Real`; every limit is a constraint. It ran alone and
+followed by the same gradient polish. Every result was made exact on the grid and scored exactly.
+`optimize_acqf_mixed_alternating` was not tried: its linear constraints can't express the caps on amount × presence.
+
+| Point | gpbo7's GA + polish | MixedVariableGA | MixedVariableGA + polish |
+|---|---|---|---|
+| automated, day 165 (3 seeds) | −10.62 to −10.63 | −10.90 to −10.94 | −10.76 to −10.79 |
+| automated, day 177 (3 seeds) | −10.18 to −10.26 | −10.54 to −10.81 | −10.30 to −10.54 |
+
+(log acquisition, so 0.1 is 10 % more expected improvement per dollar.) **`gpbo7`'s own GA finds better designs at
+every point and seed.** Its operators add, drop and swap elements, which a generic mixed-variable GA does not, so it
+stays. No trust region was added: the failures in step 1 are not a boundary effect, and the "made" model handles
+the failure region. How often each planner picks a bound is in the paired check (step 8).
+
+## 5. Fit cost
+
+[`fitcost/fitcost.md`](fitcost/fitcost.md): old `gpbo`'s seed-0 rows from the automated lab (162 tests, 278 density
+rows), replayed every 7 days.
+
+| Rows | MAP fit (CPU s) | Add one row with `condition_on_observations` (CPU s) | NUTS fit (CPU s) |
+|---|---|---|---|
+| 25 | 2.3 | 0.007 | 22 |
+| 50 | 0.4 | 0.005 | 17 |
+| 100 | 0.8 | 0.007 | 29 |
+| 200 | 2.4 | 0.010 | – |
+| 400 | 28.5 | 0.020 | – |
+| 800 | 216 | 0.091 | – |
+
+The 400 and 800 rows are the trace's rows drawn again with 0.01 jitter, which makes the fits harder than fresh rows
+would; they are an upper end. A fit grows much faster than the rows, and conditioning stays near zero. That is
+where the round 6 estimate of 14,000–48,000 hours a run came from: a refit every 4 rows, with failures as GP rows.
+
+Refitting when the rows have grown 10 % halves the fit CPU at weekly decision points: 15.7 against 36.8 s for
+strength, and 25 against 43 s for porosity. At daily decisions the saving is larger, because most decisions add no
+rows: of `gpbo7`'s model updates in the paired runs so far, 565 were unchanged, 28 conditioned and 107 refits. Where
+the hyperparameters were kept:
+
+- RMSE on the next 30 days' rows was within 4 % of refitting every time;
+- posterior means moved by a median 0.06–0.18 of the outcome's sd (at most 0.59);
+- posterior sd was unchanged (median ratio 0.99–1.01);
+- **porosity's calibration worsened**: log predictive density −7.3 against −4.8.
+
+Held hyperparameters make an overconfident model a little more overconfident. For the rerun, refit porosity at
+5 % growth, or use SAAS (step 3).
+
+## 6. Copper's objective
+
+The reported score (`campaign._cu_check`) compares the **long-term** corrosion rate with wrought C71500's, which is
+6.65 µm/yr in every seed. The old planners compared the **30-day** reading with 9.0. `gpbo7` estimates each coupon's
+long-term rate from its own readings. It fits the day 1, 3, 7 and 14 interim readings (corrected for the uncleaned
+coupon) and the day-30 rate to the film-growth law the lab's immersion model states (`bo7.cu_rate_inf`). It then
+compares the estimate with the score's stated reference.
+
+Against the reported score, for 600 random designs at the standard settings and 600 at random settings, with true
+strength, Ni and feasibility in both rules ([`cu_objective/`](cu_objective/)):
+
+| Designs | Readings | Spearman, feasible: old / gpbo7 | Spearman, score above 0: old / gpbo7 | Planner's best of 10 is the score's best: old / gpbo7 |
+|---|---|---|---|---|
+| standard settings | noise-free | 0.70 / 0.88 | 0.78 / 0.83 | 0.66 / 0.83 |
+| standard settings | noisy | 0.74 / 0.75 | 0.65 / 0.47 | 0.61 / 0.64 |
+| random settings | noise-free | 0.78 / 0.93 | 0.87 / 0.94 | 0.79 / 0.92 |
+| random settings | noisy | 0.78 / 0.79 | 0.85 / 0.82 | 0.78 / 0.77 |
+
+With noise-free readings, which is what the GP converges to as rows accumulate, `gpbo7`'s objective ranks alloys
+much closer to the score. One coupon's noisy readings are level with the old rule, because extrapolating to the
+long-term rate amplifies noise (a log error of 0.16–0.19, against 0.07 for the 30-day reading).
+
+**A judgment call to flag.** The reference 6.65 is the twin's truth for wrought C71500, a constant of the score
+for every seed. I gave it to the planner as part of the objective, like the 0.995 density bar. It is not a hidden
+property of any design the planner evaluates. Using the planner's own DED C71500 deposit as the reference instead
+ranks *worse* than the old rule (0.55 noise-free), because DED C71500 is porous and corrodes about 1.5 times faster
+than wrought. If the stated constant counts as hidden truth, the honest alternative is a lab action that immerses a
+wrought C71500 coupon. The lab stocks C71500 plate as DED substrate, but the twin has no such action yet.
+
+## 7. Audit items behind a switch
+
+`opts["a7"]` (`twin/round6c.py`) holds a comma list of switches. Each is off by default, so old rows reproduce
+(PR 601's and PR 595's own tests still pass, with the same expected failures):
+
+| Item | Switch | What it does | Test (`twin/tests/test_round7.py`) |
+|---|---|---|---|
+| Scatter from the part's own settings | `edge` | round 6c's `hetero` takes the edge from `part["proc"]`, not the design's first registered settings | `test_a7_edge_scatter_from_the_parts_own_settings` |
+| Repeat lots keyed by composition and settings | `lots` | a composition proposed again at other settings is its own design, printed at its own settings; the alloy count stays by composition | `test_a7_lots_a_repeat_at_new_settings_is_printed_at_them` |
+| Targets and oracle per seed at tuned settings | `targets` | T1 and T2 from each seed's own truth, every reference at 400 settings (`twin/targets7.py`, cached) | `test_a7_targets_are_each_seeds_own` |
+| Crashed seeds are failures | (in the summary) | `paired7.py` counts a crashed run as best utility 0 | `test_a_crashed_seed_counts_as_a_failure` |
+
+The repeat share per planner is in the paired check. The tests from PRs 595 and 601, run on the new planner:
+
+- sealed truth: no planner file reaches `__self__`, `_lot_truth`, `_part_truth`, `.truth` or `demonstrated`, and
+  `gpbo7` decides from a view with no campaign behind it;
+- a design given up on is a failure, not work in flight;
+- an admitted design is kept away from in the next view;
+- copper rows sit at the tested deposit's own settings;
+- no row cap (700 rows in, 700 in the model);
+- resuming: a `gpbo7` restored from a `ckpt6` pickle makes the next decision exactly as the one that carried on.
+
+19 tests, about 30 s.
+
+## 8. The paired check
+
+Running. See the tracking comment on PR 604.
