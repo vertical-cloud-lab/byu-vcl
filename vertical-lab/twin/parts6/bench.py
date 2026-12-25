@@ -23,7 +23,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "out" / "parts6"
 RUNS = OUT / "runs"
-ARMS = ("pkgfn", "bofn", "gp", "conventional")
+OUT_X = HERE.parents[1] / "out" / "parts6-beyond"      # the next wave (issue 588): --wave beyond
+ARMS = ("pkgfn", "bofn", "gp", "conventional")         # the grid's arms; ``--arms pkgfn_tg`` runs issue 588's variant
 DAYS = 1826            # round 6c's grid horizon: five years (twin/bench6.py DAYS6C)
 
 
@@ -39,12 +40,15 @@ def run_one(args):
     part, arm, seed, days, tag = args[:5]
     src = args[5] if len(args) > 5 else None
     os.environ.setdefault("OMP_NUM_THREADS", "1")
-    from twin.parts6 import engine as E, policies as P, sources as S
+    from twin.parts6 import engine as E, network as N, policies as P, sources as S
     t0 = time.process_time()
     w0 = time.time()
-    srcs = S.apply(src)
+    srcs = S.apply(src, N.wave_of(part))
     r = E.Run(part, arm, seed, days)
-    out = r.run(P.ARMS[arm](r, seed))
+    pol = P.ARMS[arm](r, seed)
+    out = r.run(pol)
+    if getattr(pol, "stats", None) and r.beyond:      # pKGFN's stop rule and its variant's gate, counted (issue 588)
+        out["policy_stats"] = dict(pol.stats)
     out.update(cpu_s=round(time.process_time() - t0, 2), wall_s=round(time.time() - w0, 2), tag=tag,
                sources=srcs)
     return out
@@ -72,13 +76,16 @@ def main(argv=None):
     ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--file", default="runs.jsonl")
     ap.add_argument("--src", default="", help="directory of thread 1's and thread 3's copies (default out/parts6/sources)")
+    ap.add_argument("--wave", default="aerospace", choices=("aerospace", "beyond"),
+                    help="#568's six (out/parts6) or the next wave's six outside aerospace (out/parts6-beyond)")
     a = ap.parse_args(argv)
     src = str(Path(a.src).resolve()) if a.src else None
     from twin.parts6 import network as N
-    parts = [p for p in (a.parts.split(",") if a.parts else N.PARTS)]
+    parts = [p for p in (a.parts.split(",") if a.parts else N.wave_parts(a.wave))]
     arms = a.arms.split(",")
-    RUNS.mkdir(parents=True, exist_ok=True)
-    path = RUNS / a.file
+    runs = RUNS if a.wave == "aerospace" else OUT_X / "runs"
+    runs.mkdir(parents=True, exist_ok=True)
+    path = runs / a.file
     have = done_keys(path)
     todo = [(p, arm, s, a.days, _commit(), src) for s in range(a.seeds) for arm in arms for p in parts
             if (p, arm, s, a.days) not in have]

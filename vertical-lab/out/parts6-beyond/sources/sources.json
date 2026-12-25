@@ -1,0 +1,32 @@
+{
+ "part_volumes": {
+  "repo": "vertical-cloud-lab/digital-alloy-lab",
+  "path": "market/cross-field/part_volumes.csv",
+  "branch": "claude/issue-636-20261223-0210",
+  "pr": 643,
+  "issue": 636,
+  "commit": "9eb8c200386b84157374a731f85f7fec931ff743",
+  "read_utc": "2026-12-23T05:21Z",
+  "sha256": "54cac82bd369a2dc1fe5ced4e71215ca0b05353c4e31158f78dd329dd9afce38",
+  "source": "DAL market/cross-field/part_volumes.csv (thread 1, draft PR 643)",
+  "note": "the draft PR's head when read (unchanged since 04:10 UTC); against the copy the campaigns ran with, the one cell the twin reads that differs is N1's value of a month earlier ($1.2M -> $1.05M)",
+  "earlier": {
+   "commit": "ae11b5ce82a8c8b6bfdf788e1f8f3a9f38b2bf69",
+   "read_utc": "2026-12-23T03:01Z",
+   "sha256": "a59abe22bd5691886bd836796299826288c9d90756061fa74b5918a76a25b48c",
+   "used_for": "the campaigns' records (runs/runs.jsonl, runs/placeholder.jsonl); values are read at report time, so the tables use the copy above"
+  }
+ },
+ "test_matrix": {
+  "repo": "vertical-cloud-lab/digital-alloy-lab",
+  "path": "qualification/cross-field/test_matrix.csv",
+  "branch": "claude/issue-638-20261223-0210",
+  "pr": 642,
+  "issue": 638,
+  "commit": "2b3bc42ece7bf1bb6dcacd0663eb3575282b9b0a",
+  "read_utc": "2026-12-23T03:01Z",
+  "sha256": "c4d1696329a2172c087a654855239cde9b781b330988728b903a501536f6b5d9",
+  "source": "DAL qualification/cross-field/test_matrix.csv (thread 3, draft PR 642)",
+  "note": "the draft PR's head when read; the sibling session is still running, so a later commit may change it"
+ }
+}

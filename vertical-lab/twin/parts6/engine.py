@@ -28,6 +28,7 @@ from twin import facility as fac
 from twin import round4 as R4
 from twin import round5 as R5
 from twin import round6 as R6
+from twin.parts6 import beyond as B
 from twin.parts6 import network as N
 from twin.parts6 import truth as T
 
@@ -38,10 +39,17 @@ MAX_RUNS = 12
 # Al-equivalent powder per build (FT-1: D40 coupons 45 g, a T3 plate of three bars 151 g; DAL PR 562), scaled by the
 # alloy's density; a charge is the 225 cm3 crucible's usual load (250-300 g of aluminum by DAL's SOP: 103 cm3)
 CHARGE_CM3 = 103.0
-FEED_USD_KG = {"IN625": 70.0, "TI64": 60.0, "COCR": 80.0, "ALSI": 12.0}    # bar and master alloy, stand-ins
+FEED_USD_KG = {"IN625": 70.0, "TI64": 60.0, "COCR": 80.0, "ALSI": 12.0,    # bar and master alloy, stand-ins
+               "IN718": 60.0, "GPNI": 120.0, "SS316": 20.0}
 G_AL = {"coupons": 45.0, "bars": 151.0, "piece_D40": 45.0, "piece_T3": 151.0}
 FT1_H = {"coupons": 2.0, "bars": 4.6, "piece_D40": 3.0, "piece_T3": 4.6}   # PR 294 / PR 562 build times
 WIP = {"vertical": 8, "conventional": 3}
+# Breakdowns are drawn up to a horizon from streams the stations share, so a longer horizon would redraw them from day
+# 0. Runs longer than DRAW_D (the grids' five years) draw them to DRAW_D + 500 days exactly as a five-year run does,
+# then go on from there on a stream of each station's own (``Run._extend_down``): a ten-year campaign is then the
+# five-year one, bit for bit, until day DRAW_D (issue 588's ten-year variant), and every run of DRAW_D days or less
+# is unchanged. A longer run also keeps its own report as of day DRAW_D (``snap``)
+DRAW_D = 1826
 # the gates a run reports. Without thread 3's file: the four placeholder gates. With it: the three discovery
 # milestones (D1-D3) and thread 3's five qualification gates (DAL qualification/test_matrix.csv, column ``gate``)
 GATE_LABEL = {"G1": "print window", "G2": "coupon allowables", "G3": "first article", "G4": "qualified"}
@@ -94,6 +102,18 @@ STATIONS = {
     "qual_ext": dict(name="Qualification tests (outside test house)", units=2, hours="24/7", fee=0.0, ext=True,
                      booking=21.0, turn=None, source="placeholder until thread 3"),
 }
+STATIONS_X = {
+    # the next wave's outside tests (issue 588; stand-ins), added only for its parts (so #568's six draw the same
+    # station streams as before). A rupture test's hours are its own: until the last specimen breaks or the 1,000 h cap
+    "creep": dict(name="Stress-rupture lab (outside; no station in PR 318)", units=6, hours="24/7", fee=4500.0,
+                  ext=True, booking=14.0, turn=3.0, source="stand-in: 3 specimens at $1,500"),
+    "oxid": dict(name="Oxidation exposure, 950 C (a lab furnace; PR 318's tray F furnace is for heat treatment)",
+                 units=2, hours="24/7", fee=600.0, ext=True, booking=3.0, turn=3.0, source="stand-in"),
+    "lat_fat": dict(name="Lattice fatigue, compression to 5 x 10^6 cycles (outside)", units=4, hours="24/7",
+                    fee=3600.0, ext=True, booking=7.0, turn=10.0, source="stand-in: 6 lattice coupons at $600"),
+    "burst": dict(name="Hydrostatic burst (outside)", units=2, hours="24/7", fee=1200.0, ext=True, booking=7.0,
+                  turn=5.0, source="stand-in: 2 housings"),
+}
 
 
 def working_day_at(t_h: float, hour: float, days=(0, 1, 2, 3, 4), min_gap_h: float = 2.0) -> float:
@@ -115,12 +135,15 @@ class Run:
         self.part = N.PARTS[part_id]
         self.pid, self.arm, self.seed = part_id, arm, int(seed)
         self.truth = T.Truth(self.part, seed)
+        self.beyond = self.part.wave != "aerospace"
+        self.patient = None          # I3: the per-part envelope check's yield after the first G4 (issue 588)
         self.fam = T.FAMILY_OF[part_id]
         self.lab = "conventional" if arm == "conventional" else "vertical"
         self.plan = "external" if self.lab == "conventional" else "parallel"
         self.days = int(days)
         self.h_end = days * H
-        self.F = R6.Facility6(self.plan, seed, self.h_end + 500 * H, dict(lab=self.lab, atom="derived", used=True))
+        self.h_draw = (min(self.days, DRAW_D) + 500) * H     # breakdowns as a run of at most DRAW_D days draws them
+        self.F = R6.Facility6(self.plan, seed, self.h_draw, dict(lab=self.lab, atom="derived", used=True))
         self.key = "flaime_al" if self.part.family == "al" else "onr_cu"
         self.values = values or {}
         self.gates_src = gates or {}
@@ -139,6 +162,9 @@ class Run:
         self.cands_done: list = []   # per process that passed its first article: {gate: day, gate_usd: $}
         self.cand = None
         self._add_stations()
+        if self.h_end + 500 * H > self.h_draw:
+            self._extend_down(self.h_end + 500 * H)
+        self.snap = None             # a longer run's report as of day DRAW_D
         rho = T.FAM[self.fam]["rho"]
         self.charge_g = CHARGE_CM3 * rho
         bed = self.part.bed
@@ -174,7 +200,7 @@ class Run:
     def _add_stations(self):
         F = self.F
         rng = np.random.default_rng(579_100 + self.seed)
-        for k, s in STATIONS.items():
+        for k, s in list(STATIONS.items()) + (list(STATIONS_X.items()) if self.part.wave != "aerospace" else []):
             turn = s.get("turn")
             if k == "accept_rig":
                 turn = self.part.accept_days
@@ -189,8 +215,27 @@ class Run:
                              external=bool(s.get("ext")), booking_days=float(s.get("booking", 0.0)),
                              turnaround_days=float(turn or 0.0), source=s["source"])
             online = FT1_READY_D * H if k == "ft1" else 0.0
-            F.res[k] = R4.Resource4(st, rng, self.h_end + 500 * H, online)
+            F.res[k] = R4.Resource4(st, rng, self.h_draw, online)
             F.routes[k] = [k]
+
+    def _extend_down(self, end_h):
+        """Breakdowns from ``h_draw`` to ``end_h`` for every station, each on its own stream (seed, station's name),
+        so the draws before ``h_draw`` stay those of a run of DRAW_D days. A renewal starts afresh at ``h_draw``
+        (the time to the next breakdown is exponential, so that is the same process)."""
+        import zlib
+        seen = set()
+        for k in sorted(self.F.res):
+            R = self.F.res[k]
+            st = getattr(R, "st", None)
+            if st is None or not getattr(st, "mtbf_h", None) or not hasattr(R, "down") or id(R.down) in seen:
+                continue
+            seen.add(id(R.down))
+            rng = np.random.default_rng([588_950, self.seed, zlib.crc32(k.encode())])
+            t = self.h_draw + rng.exponential(st.mtbf_h * 2.0)
+            while t < end_h:
+                d = st.mttr_h * math.exp(rng.normal(0, 0.5))
+                R.down.append((t, t + d))
+                t += d + rng.exponential(st.mtbf_h * 2.0)
 
     # ------------------------------------------------------------------------------------------ booking
     def _route(self, steps, ready_h, what, aid):
@@ -237,7 +282,7 @@ class Run:
     def lot_steps(self, u4, target_g, t, aid):
         """Atomizer runs until the lot holds ``target_g`` of usable powder (at most MAX_RUNS), then sieve and PSD;
         oxygen goes out to NSL. Returns (time the lot is measured, time oxygen is back, lot record)."""
-        u = np.r_[u4, 0.5, 0.5, 0.5, 0.5]
+        u = np.r_[u4, np.full(self.part.d - 4, 0.5)]
         true = self.truth.chain(u[None, :])
         usable = float(true["usable"][0])
         per_run = self.charge_g * max(usable, 1e-3)
@@ -279,6 +324,7 @@ class Run:
         if kind == "window":
             L = self.lots[a["lot"]]
             L["mass"] -= self.need_g["coupons"]
+            L["uses"] = L.get("uses", 0) + 1
             tr, c = self._route([("ft1", FT1_H["coupons"]), ("edm", 0.75), ("density", 0.5), ("prep", 1.0)], t,
                                 "coupons", aid)
             self.charge(c)
@@ -296,14 +342,61 @@ class Run:
             self.charge(c)
             self.inflight += 1
             self.counts["bars"] += 1
-            meas = self.truth.measure_bars(u[None, :])
+            if self.beyond:                    # the build's lot (E2's lot effect) and its powder's reuses (I1)
+                meas = self.truth.measure_bars(u[None, :], lot=a["lot"], reuse=L.get("uses", 0))
+            else:
+                meas = self.truth.measure_bars(u[None, :])
+            L["uses"] = L.get("uses", 0) + 1
             self._push(tr, "tensile", dict(lot=a["lot"], u=u, meas=meas, full=bool(a.get("full", True)),
                                            aid=aid))
             return aid
         raise ValueError(kind)
 
+    def more_tests_x(self, d, t):
+        """The next wave's tests on a bars set whose tensile is back, each on its own station in parallel (the
+        artifacts printed with the bars: a hole tip, lattice or filter coupons, wall rings, the worst-case plate);
+        E2's rupture specimens run until the last breaks or the cap. Returns the time all are back."""
+        ends, usd, seen = [t], 0.0, set()
+        meas = d["meas"]
+        for k in B.GP_OUTS[self.pid]:
+            role, hours = B.MEASURE[k]
+            if k == "creep":
+                hours = float(meas.get("creep_h", B.CREEP_CAP_H)) + 2.0
+            if role in seen:                     # one CT session reads every artifact of the build
+                continue
+            seen.add(role)
+            steps = ([("shop", 2.0)] if role in ("fatigue", "lat_fat", "creep") else []) + [(role, hours)]
+            e, c = self._route(steps, t, k, d["aid"])
+            ends.append(e)
+            usd += c
+            if k == "creep":                     # when the rupture frames start and stop (the specimens break
+                d["creep_end"] = e - STATIONS_X["creep"]["turn"] * H     # as they go; the lab sees each one)
+                d["creep_start"] = d["creep_end"] - hours
+        if self.pid == "I1-interbody-cage":      # the build's oxygen (inert-gas fusion, outside)
+            e, c = self._route([("nsl", 0.25)], t, "oxygen", d["aid"])
+            ends.append(e)
+            usd += c
+        self.charge(usd, "tests")
+        return max(ends)
+
+    def pick_est(self):
+        """I1: the lab's estimate of oxygen picked up per reuse, from every build's oxygen against its lot's and
+        its reuse count, shrunk toward the literature's value (PICK_PRIOR) with the weight of three reuses."""
+        num, den, k0 = 0.0, 0.0, 3.0
+        for b in self.bars:
+            L = self.lots.get(b["lot"])
+            m = b["meas"]
+            k = m.get("reuse", 0)
+            if L is None or L.get("oxy") is None or "o_build" not in m or k <= 0:
+                continue
+            num += (m["o_build"] - L["oxy"]) * k
+            den += k * k
+        return float((num + B.PICK_PRIOR * k0 * k0) / (den + k0 * k0))
+
     def more_tests(self, d, t):
         """Fatigue, cryo and thermal on a bars set whose tensile is back. Returns the time all are back."""
+        if self.beyond:
+            return self.more_tests_x(d, t)
         steps = []
         needs = self.part.needs
         ends = [t]
@@ -436,7 +529,7 @@ class Run:
     def handle(self, t, kind, d):
         if kind == "lot":
             L = self.lots[d["lot"]]
-            m = self.truth.measure_lot(np.r_[L["u4"], 0.5, 0.5, 0.5, 0.5][None, :])
+            m = self.truth.measure_lot(np.r_[L["u4"], np.full(self.part.d - 4, 0.5)][None, :])
             L["meas"] = dict(yield_=float(m["yield_"][0]), d50=float(m["d50"][0]), usable=float(m["usable"][0]))
             self.inflight -= 1
             nxt = L.get("then")
@@ -447,7 +540,7 @@ class Run:
                     self.failed.append(dict(t=t, lot=d["lot"], u=np.asarray(nxt, float)))
         elif kind == "oxy":
             L = self.lots[d["lot"]]
-            m = self.truth.measure_lot(np.r_[L["u4"], 0.5, 0.5, 0.5, 0.5][None, :])
+            m = self.truth.measure_lot(np.r_[L["u4"], np.full(self.part.d - 4, 0.5)][None, :])
             L["oxy"] = float(m["oxy"][0])
         elif kind == "window":
             U = d["U"]
@@ -457,14 +550,17 @@ class Run:
         elif kind == "tensile":
             meas = d["meas"]
             self._on_coupons(t, d["lot"], d["u"][None, :], meas["dens"], meas["defects"])
-            rec = dict(t=t, lot=d["lot"], u=d["u"], meas={k: float(np.asarray(v).reshape(-1)[0]) for k, v in
-                                                            meas.items()}, margin=None, full=False)
+            rec = dict(t=t, lot=d["lot"], u=d["u"], meas={k: (v if isinstance(v, (list, bool, int)) else
+                                                               float(np.asarray(v).reshape(-1)[0]))
+                                                           for k, v in meas.items()}, margin=None, full=False)
             self.bars.append(rec)
             go = d["full"]
             if go and hasattr(self.policy, "go_on"):                # pKGFN may stop a set after its tensile
                 go = bool(self.policy.go_on(self, rec))
-            if go and len([n for n in self.part.needs if n != "tensile"]):
+            if go and (self.beyond or len([n for n in self.part.needs if n != "tensile"])):
                 tb = self.more_tests(d, t)
+                if self.beyond and "creep_start" in d:
+                    rec["creep_start"], rec["creep_end"] = d["creep_start"], d["creep_end"]
                 self._push(tb, "bars_full", dict(i=len(self.bars) - 1))
             elif go:
                 self._push(t, "bars_full", dict(i=len(self.bars) - 1))
@@ -475,7 +571,10 @@ class Run:
             rec = self.bars[d["i"]]
             rec["full"] = True
             rec["t_full"] = t
-            mm = {k: np.array([v]) for k, v in rec["meas"].items()}
+            if self.beyond:                      # the derived checks, as the lab computes them
+                mm = self.truth.derive_meas(rec["meas"], rec["u"], self.pick_est())
+            else:
+                mm = {k: np.array([v]) for k, v in rec["meas"].items()}
             rec["margin"] = float(self.truth.coupon_margin(mm)[0])
             self.counts["bars_full"] += 1
             self.inflight -= 1
@@ -509,7 +608,11 @@ class Run:
             self.charge(d["usd"], "qual")
             ok = True
             if g == "G3":                                          # design values from the matrix's specimen count
-                meas, _ = self.truth.design_values(d["u"][None, :], self.dv_n)
+                if self.beyond:
+                    meas, _ = self.truth.design_values(d["u"][None, :], self.dv_n, prog=d["prog"],
+                                                       n_lots=int(self.part.extra.get("q_lots") or 1))
+                else:
+                    meas, _ = self.truth.design_values(d["u"][None, :], self.dv_n)
                 ok = meas > 0
                 self.counts["dv_fail"] += int(not ok)
             elif g == "G4":                                        # the qualification unit's tests
@@ -518,6 +621,9 @@ class Run:
                 self.counts["qual_fail"] += int(not ok)
             if ok:
                 self._gate(g, t)
+                if g == "G4" and self.pid == "I3-patient-specific" and self.patient is None:
+                    y, ey = self.truth.patient_yield(d["u"])
+                    self.patient = dict(day=round(t / H, 2), yield_=y, expected=round(ey, 4), parts=B.ENV_PARTS)
             if not ok or d["last"]:
                 self.prog_id = None
                 self.promo_busy = False
@@ -538,8 +644,12 @@ class Run:
         t = 0.0
         t_dec = 8.0 if self.lab == "vertical" else working_day_at(0.0, 13.0, min_gap_h=0.0)
         pending = True
+        snap_h = DRAW_D * H if self.days > DRAW_D else None
         while True:
             t_ev = self.heap[0][0] if self.heap else math.inf
+            if snap_h is not None and min(t_ev, t_dec) > snap_h:
+                self.snap = self._snapshot()
+                snap_h = None
             if min(t_ev, t_dec) > self.h_end:
                 break
             if t_ev <= t_dec:
@@ -590,7 +700,15 @@ class Run:
             u[k] = best.get(k + "_usd") if best else None
         return t, u
 
-    def report(self) -> dict:
+    def _snapshot(self) -> dict:
+        """The report a run of DRAW_D days would give: taken when the next event or decision is past day DRAW_D,
+        which is where such a run stops (the report reads the state and draws nothing)."""
+        import json
+        r = self.report(snap=False)
+        r["days"] = DRAW_D
+        return json.loads(json.dumps(r, default=float))
+
+    def report(self, snap=True) -> dict:
         g_t, g_u = self.gates_of_furthest()
         g = {k: (round(v / H, 2) if v is not None else None) for k, v in g_t.items()}
         g_first = {k: (round(v / H, 2) if v is not None else None) for k, v in self.gate_t.items()}
@@ -611,4 +729,10 @@ class Run:
                     spend_total=round(sum(self.spend.values()), 2), counts=self.counts, best=self.best,
                     best_measured=None if not np.isfinite(self.best_m) else round(self.best_m, 4),
                     best_true_tested=None if true_best is None else round(true_best, 4),
-                    decisions=self.decisions, ft1_delta=round(self.truth.delta, 4))
+                    decisions=self.decisions, ft1_delta=round(self.truth.delta, 4),
+                    **(dict(wave=self.part.wave, patient=self.patient,
+                            creep_censored=sum(1 for b in self.bars if b["meas"].get("creep_cens")),
+                            pick_true=round(self.truth.pick, 5) if self.pid == "I1-interbody-cage" else None,
+                            pick_est=round(self.pick_est(), 5) if self.pid == "I1-interbody-cage" else None)
+                       if self.beyond else {}),
+                    **(dict(at_draw_d=self.snap) if snap and self.snap is not None else {}))

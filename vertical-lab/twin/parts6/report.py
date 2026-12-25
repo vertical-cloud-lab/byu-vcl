@@ -18,6 +18,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "out" / "parts6"
+OUT_X = HERE.parents[1] / "out" / "parts6-beyond"      # the next wave (issue 588)
 GATE_LABEL_OLD = {"G1": "print window", "G2": "coupon allowables", "G3": "first article", "G4": "qualified"}
 ARMS = ("pkgfn", "bofn", "gp", "conventional")
 # categorical slots 1-4 of the dataviz reference palette, in fixed order (validated: CVD and normal-vision separation
@@ -41,6 +42,8 @@ def keys_of(rows):
 def q(vals, p):
     """Percentile ``p`` of gate days with not-reached as +inf; None if it falls on a not-reached run."""
     v = np.array([x if x is not None else math.inf for x in vals], float)
+    if not len(v):                       # a partial grid: an arm with no campaigns yet
+        return None
     v.sort()
     k = (len(v) - 1) * p / 100.0
     lo, hi = int(math.floor(k)), int(math.ceil(k))
@@ -93,9 +96,10 @@ def summarize(rows, src=None):
     from twin.parts6 import network as N
     from twin.parts6 import sources as SRC
     src0 = rows[0].get("sources") or {}
+    wave = N.wave_of(rows[0]["part"])
     values_now = None
     if any((src0.get(k) or {}).get("source", "placeholder") != "placeholder" for k in ("values", "gates")):
-        values_now = SRC.apply(src).get("values")
+        values_now = SRC.apply(src, wave).get("values")
     keys, lab = keys_of(rows)
     H = max(r["days"] for r in rows)
     final = keys[-1]
@@ -103,7 +107,11 @@ def summarize(rows, src=None):
          "qual_gate": "G4" if "G5" in keys else final, "parts": {}, "sources": src0,
          "gates_commit_by_part": gates_by_part(rows),
          "commit": sorted({r.get("tag") for r in rows if r.get("tag")}), "runs": len(rows),
+         "commit_by_arm": {a: sorted({r.get("tag") for r in rows if r["arm"] == a and r.get("tag")}) for a in
+                           dict.fromkeys(r["arm"] for r in rows)},
          "values_now": values_now}
+    if wave != "aerospace":
+        S["wave"] = wave
     for pid, part in N.PARTS.items():
         S["parts"][pid] = {}
         vm, vm_src = _value_month(part)
@@ -127,6 +135,8 @@ def summarize(rows, src=None):
                 programs_median=med(lambda r: r["counts"].get("programs", r["counts"].get("qual", 0))),
                 room_d_median=med(lambda r: r["room_d"] or 0.0),
                 value_month_usd=vm, value_source=vm_src)
+            if wave != "aerospace":
+                S["parts"][pid][arm]["own"] = own_readings(pid, rr)
         conv = S["parts"][pid].get("conventional")
         for arm, x in S["parts"][pid].items():
             for g in (S["qual_gate"], final):
@@ -142,6 +152,108 @@ def summarize(rows, src=None):
                 x[f"value_saved_{g}_usd"] = None if months is None else round(months * vm, 0)
     S["parts"] = {k: v for k, v in S["parts"].items() if v}      # a partial grid: only the parts that have runs
     return S
+
+
+def own_readings(pid, rr):
+    """The next wave's part-specific readings, per arm (issue 588)."""
+    out = {}
+    if pid == "E2-cooled-vane":
+        out["creep_censored_median"] = float(np.median([r.get("creep_censored") or 0 for r in rr]))
+    if pid == "I1-interbody-cage":
+        e = [abs(r["pick_est"] - r["pick_true"]) / r["pick_true"] for r in rr if r.get("pick_est") and
+             r.get("pick_true")]
+        out["pick_rel_err_median"] = float(np.median(e)) if e else None
+    if pid == "I3-patient-specific":
+        y = [r["patient"]["yield_"] for r in rr if r.get("patient")]
+        ey = [r["patient"]["expected"] for r in rr if r.get("patient")]
+        out.update(patient_yield_median=float(np.median(y)) if y else None,
+                   patient_expected_median=float(np.median(ey)) if ey else None, patient_seeds=len(y))
+    return out
+
+
+def across(S, a, g):
+    """The median part's days at gate g for arm a (a part whose median seed misses counts as later than all)."""
+    ms = [d[a]["gates"][g]["median"] for d in S["parts"].values() if a in d and g in d[a]["gates"]]
+    return q(ms, 50) if ms else None, sum(m is not None for m in ms), len(ms)
+
+
+def beside(S, A) -> str:
+    """The next wave's benchmark set beside #568's six aerospace parts (PR 580's summary.json)."""
+    from twin.parts6 import policies as P
+    L = ["## Beside #568's six aerospace parts\n",
+         f"The aerospace six are PR 580's grid as committed there (`out/parts6/summary.json`: {A['runs']} campaigns, "
+         f"{min(a['seeds'] for p in A['parts'].values() for a in p.values())} seeds per arm and part, thread 3's "
+         "aerospace matrix); this wave's six are the grid above (" + f"{S['runs']} campaigns). Same engine, same "
+         "arms, same horizon and facility; each wave's own thread 1 and thread 3 files. A cell is the median seed "
+         "in bold, the 25th-75th percentile and how many seeds reached the gate.\n"]
+    for g in [k for k in ("G4", "G5") if k in S["gate_keys"]]:
+        L.append(f"### Days to {g} ({S['gate_labels'][g]}), twelve parts\n")
+        L.append("| Wave | Part | " + " | ".join(P.ARM_LABEL[a] for a in ARMS) + " |")
+        L.append("|---|---|" + "---|" * len(ARMS))
+        for wave_name, X in (("aerospace", A), ("outside aerospace", S)):
+            for pid, d in X["parts"].items():
+                L.append(f"| {wave_name} | {pid} | " + " | ".join(cell(d[a]["gates"][g]) if a in d else ""
+                                                                  for a in ARMS) + " |")
+        L.append("")
+    L.append("### The median part at every gate, both waves\n")
+    keys = S["gate_keys"]
+    L.append("| Arm | Wave | " + " | ".join(keys) + " |")
+    L.append("|---|---|" + "---|" * len(keys))
+    for a in ARMS:
+        for wave_name, X in (("aerospace", A), ("outside aerospace", S)):
+            row = [P.ARM_LABEL[a], wave_name]
+            for g in keys:
+                med, k, n = across(X, a, g)
+                row.append(f"{med:,.0f} ({k}/{n})" if med is not None else f"not reached ({k}/{n})")
+            L.append("| " + " | ".join(row) + " |")
+    L.append("")
+    L.append("### Seeds reaching G4 and G5, and the value of reaching them sooner\n")
+    L.append("Value as in each wave's own tables: months earlier than the conventional lab at the median seed times "
+             "the part's value per month (each wave's thread 1), summed over its six parts; >= where the conventional "
+             "lab's median seed misses the horizon.\n")
+    L.append("| Arm | Wave | seeds reaching G4 | seeds reaching G5 | value of reaching G4 sooner | value of reaching G5 "
+             "sooner |")
+    L.append("|---|---|---|---|---|---|")
+    for a in ARMS:
+        for wave_name, X in (("aerospace", A), ("outside aerospace", S)):
+            row = [P.ARM_LABEL[a], wave_name]
+            for g in ("G4", "G5"):
+                sq = sum(d[a]["gates"][g]["reached"] for d in X["parts"].values() if a in d)
+                tot = sum(d[a]["gates"][g]["n"] for d in X["parts"].values() if a in d)
+                row.append(f"{sq}/{tot}")
+            for g in ("G4", "G5"):
+                vals = [d[a].get(f"value_saved_{g}_usd") for d in X["parts"].values() if a in d]
+                lb = any(d[a].get(f"months_saved_{g}_is_lower_bound") for d in X["parts"].values() if a in d)
+                v = [x for x in vals if x is not None]
+                row.append("-" if a == "conventional" or not v else (">= " if lb else "") + money(sum(v), 1e6, "M"))
+            L.append("| " + " | ".join(row) + " |")
+    L.append("")
+    return "\n".join(L)
+
+
+def own_table(S) -> str:
+    """The parts' own readings (issue 588): E2's censored rupture sets, I1's pickup estimate, I3's patient parts."""
+    from twin.parts6 import policies as P
+    L = ["## The parts' own nodes: what the campaigns read\n",
+         "| Arm | E2: bars sets with a rupture run-out at 1,000 h (median seed) | I1: error of the lab's oxygen-pickup "
+         "estimate (median seed) | I3: patient parts within the envelope after G4 (median over the seeds reaching "
+         "G4; the expected share) |", "|---|---|---|---|"]
+    for a in ARMS:
+        o = {pid: (S["parts"].get(pid, {}).get(a) or {}).get("own", {}) for pid in S["parts"]}
+        e2 = o.get("E2-cooled-vane", {}).get("creep_censored_median")
+        i1 = o.get("I1-interbody-cage", {}).get("pick_rel_err_median")
+        i3 = o.get("I3-patient-specific", {})
+        i3t = "-" if not i3.get("patient_seeds") else (f"{i3['patient_yield_median']:.0%} of {B_ENV()} "
+                                                        f"({i3['patient_expected_median']:.0%} expected; "
+                                                        f"{i3['patient_seeds']} seeds)")
+        L.append(f"| {P.ARM_LABEL[a]} | {'-' if e2 is None else f'{e2:.0f}'} | "
+                 f"{'-' if i1 is None else f'{i1:.0%}'} | {i3t} |")
+    return "\n".join(L) + "\n"
+
+
+def B_ENV():
+    from twin.parts6 import beyond as B
+    return B.ENV_PARTS
 
 
 def fmt_d(x):
@@ -194,6 +306,14 @@ def tables(S) -> str:
         else:
             L.append(f"{name}: {s.get('source')} at DAL commit {str(s.get('commit'))[:7]} (branch "
                      f"`{s.get('branch')}`, issue {s.get('issue')}).")
+    cba = S.get("commit_by_arm") or {}
+    if S.get("wave") and len({c for cs in cba.values() for c in cs}) > 1:   # an arm rerun on a later commit
+        per = {}
+        for a in ARMS:
+            if cba.get(a):
+                per.setdefault(", ".join(cba[a]), []).append(P.ARM_LABEL[a].replace(" (vertical lab)", ""))
+        L.append("Code: the campaigns ran at " + "; ".join(f"`{c}` for {', '.join(v)}" for c, v in per.items()) +
+                 ". `runs/runs.jsonl` records each run's commit.")
     L.append("")
     for g in ([qg, final] if qg != final else [final]):
         L.append(f"## Benchmark: days to {g} ({lab[g]}) by part and arm\n")
@@ -335,11 +455,80 @@ def fig_gates(S, path):
     hs.append(plt.Line2D([], [], color="#666666", marker=">", lw=0, mfc="white", label="median seed past the horizon"))
     hs.append(plt.Rectangle((0, 0), 1, 1, color="#666666", alpha=0.2, label="facility ready (day 60-100)"))
     fig.legend(handles=hs, loc="lower center", ncol=6, fontsize=9.5, frameon=False)
-    fig.suptitle(f"Simulated: calendar days to each gate, six parts, {S['runs']} campaigns (dot: median seed; "
+    fig.suptitle(f"Simulated: calendar days to each gate, six parts"
+                 + (" outside aerospace" if S.get("wave") else "") + f", {S['runs']} campaigns (dot: median seed; "
                  f"line: 25th-75th percentile; {H:,}-day horizon)", fontsize=12.5, fontweight="bold",
                  color="#191919")
     fig.tight_layout(rect=(0, 0.035, 1, 0.97))
     fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
+ARM_MK = {"pkgfn": "o", "bofn": "s", "gp": "D", "conventional": "^"}     # shape: identity beyond color
+
+
+def fig_beside(S, A, path):
+    """The next wave beside #568's six: days to G4 and to G5 for all twelve parts and four arms (dot: median seed;
+    line: 25th-75th percentile; a hollow arrow: the median seed past the horizon). Shape and color both carry the arm;
+    tables.md is the table view."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from twin.parts6 import policies as P
+    H = S["horizon_days"]
+    waves = [("aerospace (#568, PR 580)", A), ("outside aerospace (this run)", S)]
+    parts = [(w, pid, X["parts"][pid]) for w, X in waves for pid in X["parts"]]
+    gs = [g for g in ("G4", "G5") if g in S["gate_keys"]]
+    fig, axs = plt.subplots(1, len(gs), figsize=(8.2 * len(gs), 10.5), sharey=True)
+    axs = np.atleast_1d(axs)
+    off = {a: (i - (len(ARMS) - 1) / 2) * 0.19 for i, a in enumerate(ARMS)}
+    n = len(parts)
+    for ax, g in zip(axs, gs):
+        for i, (w, pid, d) in enumerate(parts):
+            y0 = n - 1 - i + (0.9 if i < 6 else 0.0)
+            if i % 2 == 0:
+                ax.axhspan(y0 - 0.47, y0 + 0.47, color="#f6f6f6", lw=0, zorder=0)
+            for a in ARMS:
+                if a not in d:
+                    continue
+                gg = d[a]["gates"][g]
+                y = y0 - off[a]
+                c = ARM_COL[a]
+                lo = gg["p25"]
+                hi = gg["p75"] if gg["p75"] is not None else H
+                if lo is not None:
+                    ax.plot([lo, hi], [y, y], color=c, lw=2.0, solid_capstyle="round", zorder=2)
+                if gg["median"] is not None:
+                    ax.plot(gg["median"], y, ARM_MK[a], color=c, ms=7, mec="white", mew=1.2, zorder=3)
+                else:
+                    ax.plot(H + 30, y, ">", color=c, ms=6, mfc="white", mew=1.3, zorder=3)
+        ax.axhline(n - 6 - 0.5 + 0.45, color="#999999", lw=0.8)
+        ax.set_xlim(0, H + 70)
+        ax.axvspan(60, 100, color="#666666", alpha=0.12, lw=0, zorder=0)
+        ax.axvline(H, color="#999999", lw=0.8, ls=":")
+        ax.set_title(f"days to {g} ({S['gate_labels'][g]})", fontsize=11.5, fontweight="bold", loc="left",
+                     color="#191919")
+        ax.set_xlabel("days from the day the money arrives", color="#666666")
+        _style(ax)
+    ys = [n - 1 - i + (0.9 if i < 6 else 0.0) for i in range(n)]
+    axs[0].set_yticks(ys)
+    axs[0].set_yticklabels([pid for _, pid, _ in parts], fontsize=9, color="#191919")
+    axs[0].set_ylim(-0.7, n + 0.6)
+    for k, (w, _) in enumerate(waves):
+        axs[0].text(-0.02, (n + 0.45) if k == 0 else (n - 6 - 0.08), w, transform=axs[0].get_yaxis_transform(),
+                    ha="right", va="bottom" if k == 0 else "top", fontsize=9.5, fontweight="bold", color="#455a64")
+    hs = [plt.Line2D([], [], color=ARM_COL[a], marker=ARM_MK[a], lw=2, mec="white", ms=7, label=P.ARM_LABEL[a])
+          for a in ARMS]
+    hs.append(plt.Line2D([], [], color="#666666", marker=">", lw=0, mfc="white", label="median seed past the horizon"))
+    hs.append(plt.Rectangle((0, 0), 1, 1, color="#666666", alpha=0.2, label="facility ready (day 60-100)"))
+    fig.legend(handles=hs, loc="lower center", ncol=3, fontsize=9.5, frameon=False)
+    seeds_a = min(a["seeds"] for p in A["parts"].values() for a in p.values())
+    seeds_s = min(a["seeds"] for p in S["parts"].values() for a in p.values())
+    fig.suptitle(f"Simulated: twelve parts on one engine, {seeds_a} seeds a cell (aerospace) and {seeds_s} (outside "
+                 f"aerospace); dot: median seed, line: 25th-75th percentile, {H:,}-day horizon", fontsize=12,
+                 fontweight="bold", color="#191919")
+    fig.tight_layout(rect=(0.04, 0.07, 1, 0.96))
+    fig.savefig(path, dpi=105)
     plt.close(fig)
 
 
@@ -390,10 +579,18 @@ def main(argv=None):
     argv = argv or []
     rows = load(argv[0] if argv else None)
     out = Path(argv[1]) if len(argv) > 1 else OUT
-    S = summarize(rows)
+    src = argv[2] if len(argv) > 2 else None                  # thread 1's and 3's copies to value the parts with
+    S = summarize(rows, src)
     (out / "fig").mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(S, indent=1))
-    (out / "tables.md").write_text("# Six parts on the twin: benchmark tables\n\n" + tables(S) + "\n")
+    if S.get("wave"):                                          # the next wave: beside the aerospace six, own nodes
+        A = json.loads((OUT / "summary.json").read_text())
+        (out / "tables.md").write_text("# Six parts outside aerospace on the twin: benchmark tables\n\n" + tables(S)
+                                       + "\n" + beside(S, A) + "\n" + own_table(S))
+        (out / "fig").mkdir(parents=True, exist_ok=True)
+        fig_beside(S, A, out / "fig" / "beside_aerospace.png")
+    else:
+        (out / "tables.md").write_text("# Six parts on the twin: benchmark tables\n\n" + tables(S) + "\n")
     fig_gates(S, out / "fig" / "gates.png")
     fig_curves(rows, S, out / "fig" / "curves.png")
     print("wrote", out / "summary.json", out / "tables.md", out / "fig" / "gates.png", out / "fig" / "curves.png")
