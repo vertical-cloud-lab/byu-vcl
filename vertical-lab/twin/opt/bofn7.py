@@ -860,6 +860,7 @@ class BOFN7(B7._BO7, P3.GPBO3):
             nrow = int(np.mean([len(N.rows[nd.name][2]) for nd in self.nodes])) + len(Xp)
             think6.charge(led, "acq", GG.opt_acq_s(nrow, n_ga, n_pol, self.think_draws(), n_search))
         self._log_net(v, N, Xp, what, picks, t_fit, time.perf_counter() - t0, acq, n_ga, n_pol)
+        self._freeze(v, N, Xp, cost, seedZ, U_made, picks, acts[n0:])
         self.n_dec += 1
         return acts[:n]
 
@@ -944,6 +945,36 @@ class BOFN7(B7._BO7, P3.GPBO3):
             return []
         vals = acq.reuse_values(np.array([r["x"] for r in keep]))
         return [dict(r, value=float(x), log_nei=float(x) + math.log(REUSE_USD)) for r, x in zip(keep, vals)]
+
+    def _freeze(self, v, N, Xp, cost, seedZ, U_made, picks, acts):
+        """With ``TWIN605_FREEZE=<dir>:<day>,<day>,...``, the decision's data at the first decision on or after each day,
+        for issue 605's frozen-point comparison (``frozen605.py``): every node's rows (full unit vectors), ``gpbo7``'s
+        rows, the designs in flight, the cost line, the GA's seeds, the taboo set and the picks. Reads only the view;
+        decides nothing."""
+        import os
+        spec_ = os.environ.get("TWIN605_FREEZE")
+        if not spec_:
+            return
+        root, _, days = spec_.rpartition(":")
+        day = v["now_h"] / 24.0
+        done = self.__dict__.setdefault("_frozen", set())
+        due = [float(x) for x in days.split(",") if x and float(x) <= day and float(x) not in done]
+        if not due:
+            return
+        import lzma
+        import pickle
+        from pathlib import Path
+        done.update(due)
+        rec = dict(campaign=self.key, seed=int(self.seed), day=day, due=due, rows=N.rows, skipped=N.skipped,
+                   D=dict(q=N.D.q, made=N.D.made, base=N.D.base, obs=N.D.obs, cu_ref=getattr(N.D, "cu_ref", None),
+                          lot_ids=N.D.lot_ids),
+                   Xp=np.asarray(Xp), cost=cost.state(), seedZ=np.asarray(seedZ), U_made=np.asarray(U_made),
+                   picks=picks, acts=[{k: x for k, x in a.items()} for a in acts], obs=self.observed(v),
+                   names=self.dom.names, nodes=[(nd.name, nd.cols, nd.parents) for nd in self.nodes],
+                   n_tests=len(v["tests"]), n_builds=len(v["builds"]), n_lots=len(v["lots"]))
+        Path(root).mkdir(parents=True, exist_ok=True)
+        with lzma.open(Path(root) / f"{self.key}_s{int(self.seed)}_d{int(min(due))}.pkl.xz", "wb") as fh:
+            pickle.dump(rec, fh)
 
     def _log_net(self, v, N, Xp, what, picks, t_fit, wall, acq, n_ga, n_pol):
         D = N.D
