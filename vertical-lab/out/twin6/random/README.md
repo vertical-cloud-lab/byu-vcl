@@ -88,5 +88,8 @@ sampler draws fewer elements (5.0 against 6.3 for aluminum, [`sampler.md`](sampl
 alloys pass the supply-burden part of the feasibility rule (60 % against 46 % in the automated lab) and are
 crack-free (55 % against 49 %; compare.md's last section).
 
-**Sobol** (`sobol6`): its rows in compare.md have the seeds that finished on this runner; [`left.md`](left.md) lists
-any still to run.
+**Sobol** (`sobol6`, 31 of 32 runs: the automated lab's seed 15 is left, [`left.md`](left.md)). It is not clearly
+different from random search, except on the automated lab's copper, where it does worse: -0.026 by year five (better
+in 3 of 15 seeds, p 0.035), and T3 in 7 of 15 seeds against random search's 14 of 16 (p 0.02). Why is not checked;
+its points go through the same rejection step as random search's, which a low-discrepancy sequence may not survive
+intact.

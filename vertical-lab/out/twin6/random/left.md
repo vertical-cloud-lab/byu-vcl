@@ -2,12 +2,12 @@
 
 | Experiment | Rows | Of |
 |---|---|---|
-| `rand6g` | 41 | 64 |
-| `rand6g_old` | 26 | 32 |
+| `rand6g` | 63 | 64 |
+| `rand6g_old` | 32 | 32 |
 | `rand6c` | 4 | 4 |
 | `rand6g_hpc64` | 2 | 2 |
 
-29 runs left, about 4.7 hours of runs at the times measured on a GitHub-hosted 4-vCPU runner running four at once (cost.json), so about 1.2 h on such a runner. To run them (from `vertical-lab/`, on a checkout of this branch):
+1 runs left, about 0.3 hours of runs at the times measured on a GitHub-hosted 4-vCPU runner running four at once (cost.json), so about 0.1 h on such a runner. To run them (from `vertical-lab/`, on a checkout of this branch):
 
 ```bash
 python -m twin.bench6 ids out/twin6/random/left.txt --workers 4
@@ -15,32 +15,4 @@ python -m twin.bench6 ids out/twin6/random/left.txt --workers 4
 
 | Experiment | Run id | Seconds (cost.json) |
 |---|---|---|
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s4_hpc1` | 916 |
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s5_hpc1` | 916 |
-| `rand6g` | `r6g_conventional_external_sobol6_generous_s5_hpc1` | 184 |
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s6_hpc1` | 916 |
-| `rand6g` | `r6g_conventional_external_sobol6_generous_s6_hpc1` | 184 |
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s7_hpc1` | 916 |
-| `rand6g` | `r6g_conventional_external_sobol6_generous_s7_hpc1` | 184 |
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s8_hpc1` | 916 |
-| `rand6g` | `r6g_conventional_external_sobol6_generous_s8_hpc1` | 184 |
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s9_hpc1` | 916 |
-| `rand6g` | `r6g_conventional_external_sobol6_generous_s9_hpc1` | 184 |
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s10_hpc1` | 916 |
-| `rand6g` | `r6g_conventional_external_sobol6_generous_s10_hpc1` | 184 |
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s11_hpc1` | 916 |
-| `rand6g` | `r6g_conventional_external_sobol6_generous_s11_hpc1` | 184 |
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s12_hpc1` | 916 |
-| `rand6g` | `r6g_conventional_external_sobol6_generous_s12_hpc1` | 184 |
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s13_hpc1` | 916 |
-| `rand6g` | `r6g_conventional_external_sobol6_generous_s13_hpc1` | 184 |
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s14_hpc1` | 916 |
-| `rand6g` | `r6g_conventional_external_sobol6_generous_s14_hpc1` | 184 |
 | `rand6g` | `r6g_vertical_parallel_sobol6_generous_s15_hpc1` | 916 |
-| `rand6g` | `r6g_conventional_external_sobol6_generous_s15_hpc1` | 184 |
-| `rand6g_old` | `r6g_vertical_parallel_random6_old_generous_s12_hpc1` | 916 |
-| `rand6g_old` | `r6g_vertical_parallel_random6_old_generous_s13_hpc1` | 916 |
-| `rand6g_old` | `r6g_vertical_parallel_random6_old_generous_s14_hpc1` | 916 |
-| `rand6g_old` | `r6g_conventional_external_random6_old_generous_s14_hpc1` | 184 |
-| `rand6g_old` | `r6g_vertical_parallel_random6_old_generous_s15_hpc1` | 916 |
-| `rand6g_old` | `r6g_conventional_external_random6_old_generous_s15_hpc1` | 184 |
