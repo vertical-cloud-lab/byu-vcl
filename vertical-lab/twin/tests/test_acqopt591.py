@@ -461,3 +461,41 @@ def test_new_planners_never_cap_their_gp():
     n0 = pol.node.n
     pol.node.fit(X, y)
     assert n0 == 601 and pol.node.n == 602
+
+
+def test_a_decisions_picks_are_not_copies():
+    """At a saved decision point of seed 0's automated run (day 247: 46 results, 163 designs in flight, the GP's mean
+    above the best result at designs in flight), the old incumbent (the best result alone) lets an exact search pick
+    three designs the GP can't tell apart; with the believed means in the incumbent (``KB_BEST``) the picks spread out.
+    Alikeness is the GP's own kernel correlation (RBF, its fitted lengthscales) between two picks."""
+    import lzma
+    import pickle
+    from pathlib import Path
+    from twin.opt import gpbo_ga
+    path = Path(__file__).resolve().parents[2] / "out/twin6/checks/acqopt591/snaps/flaime_al_vertical_gpbo_s0_d0108.pkl.xz"
+    if not path.exists():
+        pytest.skip("saved decision point not present")
+    with lzma.open(path, "rb") as fh:
+        snap = pickle.load(fh)
+    ls = np.asarray(snap["post"]["ls"], float).reshape(-1)
+    assert gpbo_ga.kb_incumbent(0.5, np.array([0.3, 0.7])) == 0.7 and gpbo_ga.kb_incumbent(0.5, np.zeros(0)) == 0.5
+    out = {}
+    for kb in (False, True):
+        pol = gpbo_ga.make("gpbo_ga", "flaime_al", 0)
+        pol.GA = dict(pop=48, gens=20, n_seed=12, polish_top=1, polish_rand=1, polish_iter=60)
+        pol.KB_BEST = kb
+        pol._setup_opt()
+        dom = pol.dom
+        post = AO.Post.from_state(snap["post"])
+        mu_p = post.predict(snap["Xp"])[0]
+        post = post.with_rows(snap["Xp"], mu_p)
+        cost = AO.CostModel(snap["cost"]["c0"], np.array(snap["cost"]["s"]))
+        best_obs = float(np.max(snap["y"]))
+        best = gpbo_ga.kb_incumbent(best_obs, mu_p) if kb else best_obs
+        U = dom.comp_u_from_features(np.vstack([snap["X"], snap["Xp"]]))
+        picks = pol._batch(post, best, cost, snap["seedZ"], U)[0]
+        assert len(picks) == 3 and all(dom.check_exact(b["z"]) == [] for b in picks)
+        A = np.array([pol.space.encode(dom.to_design(b["z"])) for b in picks])
+        out[kb] = max(float(np.exp(-0.5 * np.sum(((A[i] - A[j]) / ls) ** 2))) for i in range(3) for j in range(i + 1, 3))
+    assert out[False] > 0.95, out          # copies, to the GP
+    assert out[True] < 0.8, out            # spread out

@@ -34,9 +34,15 @@ and atomstd apply as the run's switches say. Everything else is theirs, and ``bo
   taken best first from every generation's designs, keep ``D_BATCH`` (0.08) from each other. Without that the 16 were
   near copies of one design (median distance to the nearest 0.002-0.04), and net3's batch rule lets only one such
   design through. When the results are back, the finalists compete in ``_cands_new``
-  with the stream's candidates on their real features. The stream's prescreen never cuts them. The GA's computing
+  with the stream's candidates on their real features, so the final choice is each planner's own: for ``pkgfn3_ga``
+  that is pKGFN's, while its GA searches by the EI value above (the criterion its shortlist uses), not by knowledge
+  gradient. The stream's prescreen never cuts them. The GA's computing
   (and the emulator's fits) are charged as thinking time (``think``): round 6f's law for valuing new designs, scaled
   by the number of designs valued.
+
+* **Atomize rows at the settings used** (``datasets``): each atomize row is built from its lot's own atomizer
+  settings (``L["proc"]``), not the design's, so the node learns yield at the settings a lot was really run with
+  (issue 593's audit).
 
 Everything is simulated.
 """

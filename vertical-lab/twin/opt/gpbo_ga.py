@@ -10,13 +10,31 @@ the old planners': the GP and its fit, the seeds, the data, the batch, the cache
 
 What changes with it:
 
+* **The believed means are in the incumbent** (``KB_BEST``, ``kb_incumbent``): under the kriging believer a design in
+  flight, or an earlier pick, is treated as a result at the GP's mean, so the bar EI improves on is the best of the
+  results and those means, as in Ginsbourger et al. (2010) and as BoTorch's qNEI treats pending points. The old
+  planners kept the best result alone. Then a design the GP rates above it keeps an EI of about mean - best after it
+  is believed, and an exact search returns copies of it: in seed 0's automated run every decision's three picks had a
+  kernel correlation (the GP's own) of at least 0.995, where the old list's picks were about 0. The old list only
+  escaped this because it was random.
 * **Picks keep their distance** (net3's rule, ``D_TAKEN`` and ``D_BATCH``): a pick's composition features (amount
   over bound) sit at least 0.03 from every design tested or in flight and 0.08 from the decision's earlier picks, a
-  constraint in the GA and a check on the polish and the grid. Without it the exact search re-picks designs in
-  flight: the kriging believer gives such a design its own mean as a result, and when the GP rates it above the best,
-  its EI stays about mean - best (seed 0's first run picked one composition three times a decision, with settings
-  apart in the third decimal). The old list almost never drew a design that close, so it didn't need the rule.
+  constraint in the GA and a check on the polish and the grid. Seed 0's first run, with neither rule, picked one
+  composition three times a decision, with settings apart in the third decimal. The distances alone don't stop
+  copies: 0.08 in composition features is nothing to a GP whose lengthscales there are 4 to 7, and the settings are
+  not spaced at all. The incumbent above is what spreads a batch.
 
+* **Pending work comes from the engine** (``work_state``), by design id: a design is in flight while the engine
+  has work pending on it (``v["pending"]``: an action on the design, or on one of its lots, builds or deposits) or
+  this planner has a step queued for it. A design that was started and has no work left and no final result has
+  failed: it is never pending, it is recorded in the decision log, and it enters the GP as a result of ``FAILED_U``
+  (0, the utility of an alloy the lab can't use), so the model learns where designs fail. GP-BO's own
+  ``inflight_x`` dropped a design only when a result for its recipe came back, so a design that failed on the way
+  stayed pending forever (issue 591: 1,399 of the 1,863 designs SAASBO started in one automated run).
+* **The GP keeps every row** (``max_n = None``): ``Node.fit`` otherwise stops refitting past 600 rows.
+* **SAASBO's EI is averaged over its NUTS draws** (``LogEIPerCost.AVERAGE``: the log of the mean of each draw's EI),
+  as BoTorch's fully Bayesian models average an acquisition over their samples, not EI of one normal with the
+  mixture's mean and variance.
 * **The acquisition is in log form**: log EI - log cost, EI from BoTorch's ``_log_ei_helper``. The old planners clamp
   EI at 1e-12, so once the GP is sure no design beats the best, every candidate scores 1e-12 per dollar and the pick
   is the cheapest; the log form still ranks them by their chance of improving.
@@ -40,6 +58,9 @@ What changes with it:
   each generation's best, median and feasible count (and its whole population with ``TWIN_ACQOPT_LOG_FULL=1``), the
   polish restarts, the picks and the timings, under ``<dir>/<campaign>_<policy>_s<seed>/``.
 
+``random_uniform`` is random search, the baseline every comparison shows (Sterling, issue 591): each new design
+uniform on the same constrained region (``Domain.sample_uniform``), no model.
+
 Everything is simulated.
 """
 from __future__ import annotations
@@ -57,7 +78,7 @@ from twin.opt import policies2 as P2
 from twin.opt import policies3 as P3
 
 POLICIES = ("gpbo_ga", "saasbo_ga", "random_uniform")
-WHY = "log EI per $, optimized over the whole space (GA + gradient polish; kriging believer)"
+WHY = "log EI per $, optimized over the whole space (GA + gradient polish; kriging believer, believed means in the incumbent)"
 
 # A decision's computing time on the reference machine (twin/opt/think6.py ``REF``), from the work it did, in two
 # parts: the GA's evaluations of the acquisition (a vectorized population at a time) and the polish's (torch, with
@@ -74,6 +95,17 @@ def opt_acq_s(n: int, n_ga: int, n_pol: int, draws: int = 1, picks: int = 1) -> 
     sn2 = draws * n * n
     return float(picks * L["c0"] + n_ga * (L["ga_eval"] + L["ga_eval_sn2"] * sn2)
                  + n_pol * (L["pol_eval"] + L["pol_eval_sn2"] * sn2))
+
+
+def kb_incumbent(best_obs: float, mu_believed) -> float:
+    """The incumbent EI improves on under the kriging believer (Ginsbourger et al. 2010): the best of the measured
+    results and of the means believed for designs in flight and earlier picks, since a believed design is treated as a
+    result. BoTorch's qNEI does the same with pending points (they enter the improvement's max). The old planners kept
+    the best measured result: then a design the GP rates above it keeps an EI of about mean - best after it is believed,
+    and an exact search returns copies of it. In seed 0's automated run every decision's three picks had a kernel
+    correlation of at least 0.995 (the old list's picks: about 0)."""
+    mu = np.asarray(mu_believed, float).reshape(-1)
+    return float(max(float(best_obs), float(mu.max()))) if mu.size else float(best_obs)
 
 
 def _versions() -> dict:
@@ -125,6 +157,10 @@ class _Opt:
     N_SEED_OBS = 8
     FLAT = 1e-9                   # results whose range is at most this carry no ranking (all equal)
     D_TAKEN, D_BATCH = 0.03, 0.08  # net3's distances (composition features) to designs made or in flight, and in a batch
+    # The kriging believer's incumbent (``kb_incumbent``): a design in flight, or an earlier pick, counts as a result at
+    # the GP's mean, so the bar is the best of the results and those means (True), or the best result alone (False: the
+    # old planners, under which an exact search returns copies of the design it rates best)
+    KB_BEST = True
     # A design started whose work has ended without a final result (a bad powder, an unsound part, a deposit dropped
     # at its screen) enters the GP at this utility, the score a part that fails gets (None: left out, as before)
     FAILED_U = 0.0
@@ -264,20 +300,53 @@ class _Opt:
         post = AO.Post.from_node(self.node)
         Xp = np.array([self.space.encode(v["design_inputs"][d]) for d in inflight]) if inflight else \
             np.zeros((0, X.shape[1]))
+        mu_p = post.predict(Xp)[0] if len(Xp) else np.zeros(0)
         if len(Xp):
-            post = post.with_rows(Xp, post.predict(Xp)[0])           # the kriging believer
+            post = post.with_rows(Xp, mu_p)                          # the kriging believer
         post0 = post
         cost = AO.CostModel.from_view(self, v, dom, self.opt_rng)
-        best = float(max(u for _, u in obs))
+        best_obs = float(max(u for _, u in obs))
+        best = kb_incumbent(best_obs, mu_p) if self.KB_BEST else best_obs
         seedZ = self._seeds(v, obs)
         n0 = len(acts)
-        picks, logs, picked = [], [], []
-        n_eval = n_ga = n_pol = n_search = 0
-        # keep away from what the lab has made or has in flight, and from this decision's earlier picks (net3's
-        # D_TAKEN and D_BATCH): with the kriging believer a design in flight that the GP rates above the best keeps
-        # its EI (about mu - best), and an exact search would pick it again (seed 0's uniform-start run did, three
-        # times a decision; the old list almost never drew so close)
         U_made = dom.comp_u_from_features(np.vstack([X, Xp]))
+        batch, post, n_eval, n_ga, n_pol, n_search = self._batch(post, best, cost, seedZ, U_made)
+        picks, logs = [], []
+        for b in batch:
+            z, res, parts = b["z"], b["res"], b["parts"]
+            design = dom.to_design(z)
+            mu, sd, le, c = (float(parts[k][0]) for k in ("mu", "sd", "log_ei", "cost"))
+            a = P2._ann(self.powder_action(design, v=v), WHY, float(np.exp(res["value"])), ei=float(np.exp(le)), mu=mu,
+                        sd=sd, cost=c, best_obs=best_obs, best=b["best"], log_acq=float(res["value"]))
+            acts.append(a)
+            picks.append(dict(z=z.tolist(), value=res["value"], source=res["source"], ga_value=res.get("ga_value"),
+                              mu=mu, sd=sd, log_ei=le, cost=c, best=b["best"], seed=b["gseed"], n_eval=b["n_eval"],
+                              ga_s=res.get("ga_s"), polish_s=res.get("polish_s"), polish=res.get("polish"),
+                              k=int(dom.counts(z)[0])))
+            logs.append(res["log"])
+        self.counts["decisions"] += 1
+        self.counts["picks"] += len(picks)
+        self.counts["evals"] += n_eval
+        self._cache_state, self._cache = state, [dict(a) for a in acts[n0:]]
+        led = getattr(self, "think", None)
+        draws = len(post0.os)
+        if led is not None:
+            from twin.opt import think6
+            think6.charge(led, "acq", opt_acq_s(len(post0.X), n_ga, n_pol, draws, n_search))
+        wall = time.perf_counter() - t0
+        self._log_decision(v, X, y, Xp, post0, cost, seedZ, picks, logs, t_fit, wall, n_eval)
+        self.n_dec += 1
+        return acts[:n]
+
+    def _batch(self, post, best, cost, seedZ, U_made):
+        """A decision's ``N_PICK`` picks, one at a time: each the design that maximizes log EI per dollar over the whole
+        space (``acqopt.optimize``), on the lab's grid, kept ``D_TAKEN`` from the designs made or in flight (``U_made``)
+        and ``D_BATCH`` from the earlier picks, then believed (a row at the GP's mean) before the next. With ``KB_BEST``
+        the incumbent rises to each believed mean as well (``kb_incumbent``). Returns the picks, the posterior with
+        them believed, and the work done (acquisition evaluations: all, the GA's, the polish's; searches)."""
+        dom = self.dom
+        out, picked = [], []
+        n_eval = n_ga = n_pol = n_search = 0
         for i in range(self.N_PICK):
             acq = AO.LogEIPerCost(post, best, cost, dom)
             gseed = int(self.opt_rng.integers(1 << 30))
@@ -303,31 +372,13 @@ class _Opt:
                 z = zg
                 res["value"] = float(acq(z[None])[0])
             parts = acq.parts(z[None])
-            design = dom.to_design(z)
-            mu, sd, le, c = (float(parts[k][0]) for k in ("mu", "sd", "log_ei", "cost"))
-            a = P2._ann(self.powder_action(design, v=v), WHY, float(np.exp(res["value"])), ei=float(np.exp(le)), mu=mu,
-                        sd=sd, cost=c, best_obs=best, log_acq=float(res["value"]))
-            acts.append(a)
-            picks.append(dict(z=z.tolist(), value=res["value"], source=res["source"], ga_value=res.get("ga_value"),
-                              mu=mu, sd=sd, log_ei=le, cost=c, seed=gseed, n_eval=acq.n_eval,
-                              ga_s=res.get("ga_s"), polish_s=res.get("polish_s"), polish=res.get("polish"),
-                              k=int(dom.counts(z)[0])))
-            logs.append(res["log"])
+            mu = float(parts["mu"][0])
+            out.append(dict(z=z, res=res, parts=parts, gseed=gseed, n_eval=acq.n_eval, best=best))
             picked.append(z)
             post = post.with_rows(dom.features(z), np.array([mu]))
-        self.counts["decisions"] += 1
-        self.counts["picks"] += len(picks)
-        self.counts["evals"] += n_eval
-        self._cache_state, self._cache = state, [dict(a) for a in acts[n0:]]
-        led = getattr(self, "think", None)
-        draws = len(post0.os)
-        if led is not None:
-            from twin.opt import think6
-            think6.charge(led, "acq", opt_acq_s(len(post0.X), n_ga, n_pol, draws, n_search))
-        wall = time.perf_counter() - t0
-        self._log_decision(v, X, y, Xp, post0, cost, seedZ, picks, logs, t_fit, wall, n_eval)
-        self.n_dec += 1
-        return acts[:n]
+            if self.KB_BEST:
+                best = kb_incumbent(best, np.array([mu]))
+        return out, post, n_eval, n_ga, n_pol, n_search
 
     def _log_decision(self, v, X, y, Xp, post0, cost, seedZ, picks, logs, t_fit, wall, n_eval):
         if not self.log.on:
@@ -401,7 +452,9 @@ def _saas_cls():
                 return out                          # the old planner's decision, recorded by it
             if st1 is not None and st1 is not st0 and self.node.ready():
                 saas6._acq_row(self, v, t0, c0, nw0, nc0, n=int(self.node.n), d=int(self.space.dim),
-                               acq=dict(kind="log_ei_per_usd_opt", pending=len(self.inflight_x), picks=self.N_PICK))
+                               acq=dict(kind="log_ei_per_usd_opt", picks=self.N_PICK,
+                                        pending=getattr(self, "_work_rec", {}).get("n_inflight",
+                                                                                   len(self.inflight_x))))
             return out
 
     return SAASBOGA
