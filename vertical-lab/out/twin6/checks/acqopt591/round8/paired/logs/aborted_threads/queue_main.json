@@ -1,0 +1,22 @@
+{
+ "vertical_gpbo7_s0": {
+  "status": "running",
+  "start": "16:46:15",
+  "pid": 8478
+ },
+ "vertical_gpbo7_s1": {
+  "status": "running",
+  "start": "16:46:15",
+  "pid": 8479
+ },
+ "vertical_gpbo7_s2": {
+  "status": "running",
+  "start": "16:46:15",
+  "pid": 8480
+ },
+ "vertical_gpbo7_s3": {
+  "status": "running",
+  "start": "16:46:15",
+  "pid": 8481
+ }
+}

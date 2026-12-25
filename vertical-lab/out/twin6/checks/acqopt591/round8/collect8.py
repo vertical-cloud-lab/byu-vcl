@@ -31,6 +31,10 @@ def pack_snapshots(src: Path, out: Path) -> int:
     files = sorted(src.glob("d*.npz"))
     if not files:
         return 0
+    if out.exists() and out.stat().st_mtime >= max(f.stat().st_mtime for f in files):
+        with lzma.open(out, "rb") as xz, tarfile.open(fileobj=xz, mode="r") as tar:     # packed and checked before
+            if sorted(m.name for m in tar.getmembers()) == [f.name for f in files]:
+                return len(files)
     with lzma.open(out, "wb", preset=6) as xz, tarfile.open(fileobj=xz, mode="w") as tar:
         for f in files:
             z = np.load(f, allow_pickle=False)
