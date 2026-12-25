@@ -335,3 +335,34 @@ def test_copper_model_inputs_are_the_settings_of_the_tested_deposit():
     want = dom.to_unit(bo7._z(dom, d, dict(atom, **dep)))[0]
     assert np.allclose(D.q["ys"][0][0], want) and np.allclose(D.q["log_por"][0][0], want)
     assert not np.allclose(want, dom.to_unit(dom.from_design(d)[None])[0])
+
+
+# ------------------------------------------------------------------------------------- per-seed targets, crashed seeds
+def test_a7_targets_are_each_seeds_own(tmp_path, monkeypatch):
+    """``a7.targets``: bench6 reads each seed's own T1/T2 (twin/targets7.py, cached per seed) in bench2's shape;
+    off, round 6's (seed 0's) targets."""
+    import json
+    from twin import bench2 as B2, round6c as R6C, targets7
+    assert R6C.a7_of({"a7": "targets"}) == {"edge": False, "lots": False, "targets": True}
+    monkeypatch.setattr(targets7, "CACHE", tmp_path)
+    o = dict(campaigns={k: dict(T1=0.5 + i, T2=0.6 + i, oracle=0.7 + i) for i, k in enumerate(("flaime_al", "onr_cu"))})
+    (tmp_path / "seed3.json").write_text(json.dumps(o))
+    T = targets7.targets(3)
+    assert T == {"T1": {"flaime_al": 0.5, "onr_cu": 1.5}, "T2": {"flaime_al": 0.6, "onr_cu": 1.6}}
+    assert set(B2.targets()) == set(T)
+
+
+def test_a_crashed_seed_counts_as_a_failure(tmp_path):
+    """The paired summary counts a run that crashed as best utility 0, not a dropped row."""
+    import importlib.util
+    p = HERE.parent / "out" / "twin6" / "checks" / "acqopt591" / "round7" / "paired7.py"
+    spec = importlib.util.spec_from_file_location("paired7", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    from twin import bench2 as B2
+    r = m.run_stats(tmp_path, "vertical", "gpbo7", 5, {"vertical_gpbo7_s5": dict(status="crashed", rc=1)}, None,
+                    B2.targets())
+    assert r["status"] == "crashed" and all(c["best_true"] == 0.0 and c["crashed"] for c in r["campaigns"].values())
+    agg, _ = m.aggregate([r])
+    assert agg["vertical|flaime_al|gpbo7"]["n_crashed"] == 1
+    assert agg["vertical|flaime_al|gpbo7"]["best_true"]["per_seed"] == [0.0]
