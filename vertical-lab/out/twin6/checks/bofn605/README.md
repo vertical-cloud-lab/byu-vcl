@@ -128,7 +128,12 @@ The sealed-truth tests pass: `test_bofn7_never_reaches_the_truth` (no planner co
 truth's stores) and `test_bofn7_runs_on_a_view_with_no_campaign_behind_it` (a decision from a synthetic view whose
 estimate is a plain function, so there is no truth to reach).
 
-<!-- INVARIANCE -->
+**The patch changes nothing for a planner that reads no simulations.** `gpbo7`, its old start and random search never
+read `v["sims"]` (only the old network planners and the funnel do), and `calphad7` draws nothing from the engine's
+random streams. Checked on a run: random search in the automated lab, seed 0, 45 days, with and without the patch,
+gives the same row and the same trace field by field, wall times aside
+([`calphad/invariance/`](calphad/invariance/), compared by `calphad605.py --invariance`). That is why the paired
+check's `gpbo7` and random-search runs, launched through round 7's `trace_row.py` without the patch, stand as they are.
 
 ## 4. The paired check
 

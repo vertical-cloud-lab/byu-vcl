@@ -24,3 +24,5 @@ Open CALPHAD node against the hidden truth's thermodynamics: 1000 designs drawn 
 | onr_cu | freezing range (K) | old (the truth's own beta and kappa) | 1 | 12.01 | -6.08 | 0.991 | 0.990 | 124.6 |
 | onr_cu | freezing range (K) | calphad7 | 0 | 11.86 | -6.19 | 0.991 | 0.988 | 123.5 |
 | onr_cu | freezing range (K) | calphad7 | 1 | 12.01 | -6.08 | 0.991 | 0.990 | 124.6 |
+
+Rows with and without the patch (random_uniform, 45 days): identical, field by field (wall times aside).

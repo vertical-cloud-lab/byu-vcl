@@ -288,5 +288,34 @@
    },
    "copper_node": "calphad7-1"
   }
+ },
+ "invariance": {
+  "files": [
+   "/tmp/runs605/chk/with.row.pkl.xz",
+   "/tmp/runs605/chk/without.row.pkl.xz"
+  ],
+  "differences": [],
+  "identical": true,
+  "cfg": {
+   "lab": "vertical",
+   "plan": "parallel",
+   "policy": "random_uniform",
+   "stock": "generous",
+   "seed": 0,
+   "days": 1826,
+   "opts": {
+    "lab": "vertical",
+    "decisions": "nominal",
+    "atom": "derived",
+    "used": true,
+    "hpc": {
+     "scale": 64
+    },
+    "dec4": true,
+    "r6c": true,
+    "a7": "edge,lots,targets"
+   }
+  },
+  "days": 45
  }
 }
