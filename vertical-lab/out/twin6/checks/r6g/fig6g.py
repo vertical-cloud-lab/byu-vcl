@@ -147,7 +147,7 @@ def main(argv):
     fig.suptitle("Round 6g: days and money to each target, by lab and planner, random search first (simulated)\n"
                  "The pilots are 2-year runs of a few seeds (n beside each); tier 1 is an older engine; BO rows are "
                  "provisional (issue 591)", fontsize=11, color=INK, x=0.01, y=0.998, ha="left", va="top")
-    fig.tight_layout(rect=(0, 0, 1, 0.965))
+    fig.tight_layout(rect=(0, 0, 1, 0.978))
     out = HERE / "fig6g.png"
     fig.savefig(out, dpi=150)
     print(out)

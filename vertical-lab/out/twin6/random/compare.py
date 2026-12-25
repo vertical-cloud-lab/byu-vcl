@@ -20,7 +20,7 @@ arms have, as compare_orc.py keeps the seeds its two have.
 
 **Measures** (per campaign, per seed, the first five years): the first day a new alloy reaches T1, T2, T3 (round 6g's
 targets, twin/like6.py) and W5 (within 5 % of the oracle's best); the best new alloy by years two, three and five; the
-new alloys tested by year five. Medians over seeds, a seed that never reaches a target counted as later than any that
+new alloys tested by year five and the share of them that passed the campaign's feasibility rule. Medians over seeds, a seed that never reaches a target counted as later than any that
 did ("never" when half or more don't). **Against random search, paired by seed** (seed s of every arm draws the same
 market, breakdowns and measurement noise streams): for each planner, the seeds both have, how many are better, worse or
 level, the median of the paired differences (days to a target: a seed that never reaches it counted at the horizon,
@@ -134,7 +134,25 @@ def per_seed(r, k):
     for y in YEARS:
         d[f"best{y}"] = T6.best_by(r, k, y)
     d["alloys5"] = sum(1 for t in T6.first_tests(r, k) if t <= H5)
+    d["feasible5"] = feasible_share(r, k)
     return d
+
+
+def tested_by_design(r, k, day=H5):
+    """{design: [its tests by ``day``]}, new alloys only (a reference alloy's tests left out)."""
+    by = {}
+    for x in r["campaigns"][k]["demonstrated"]:
+        if not x.get("ref") and x["t_h"] / 24.0 <= day:
+            by.setdefault(x["design"], []).append(x)
+    return by
+
+
+def feasible_share(r, k, day=H5):
+    """The share of the new alloys tested by ``day`` with a test that passed the campaign's feasibility rule
+    (twin/campaign.py; an alloy that fails it scores 0): aluminum, a part at least 99.5 % dense, crack-free, and a
+    mineral-supply burden at most a tenth of the reference alloy's; copper, at least 99 % dense and crack-free."""
+    by = tested_by_design(r, k, day)
+    return sum(any(x.get("feasible") for x in xs) for xs in by.values()) / len(by) if by else None
 
 
 def med_days(xs):
@@ -173,6 +191,7 @@ def summary(seeds, k):
         b = [p[f"best{y}"] for p in P.values()]
         out[f"best{y}"] = dict(median=median(b), q25=quant(b, 0.25), q75=quant(b, 0.75))
     out["alloys5"] = median([p["alloys5"] for p in P.values()])
+    out["feasible5"] = median([p["feasible5"] for p in P.values() if p["feasible5"] is not None])
     return out, P
 
 
@@ -245,11 +264,12 @@ def fu(x):
 
 def table_arms(rows_):
     L = ["| Planner | Rows | Seeds | T1 day | T2 day | T3 day (IQR; reached) | W5 day (reached) | Best y2 / y3 / y5 "
-         "(y5 IQR) | New alloys by y5 |", "|---|---|---|---|---|---|---|---|---|"]
+         "(y5 IQR) | New alloys by y5 | Feasible share |", "|---|---|---|---|---|---|---|---|---|---|"]
     for lab_, key, label, prov, S, src in rows_:
         if not S["n"]:
-            L.append(f"| {label}{' (provisional)' if prov else ''} | {src} | 0 | | | | | not run yet | |")
+            L.append(f"| {label}{' (provisional)' if prov else ''} | {src} | 0 | | | | | not run yet | | |")
             continue
+        fs = "" if S.get("feasible5") is None else f"{100 * S['feasible5']:.0f} %"
         t3 = S["T3"]
         iqr = f"{fd(t3['q25'])}-{fd(t3['q75'])}; " if t3["n_hit"] else ""
         b5 = S["best1826"]
@@ -258,7 +278,7 @@ def table_arms(rows_):
                  f"{fd(S['T2']['median'])} | {fd(t3['median'])} ({iqr}{t3['n_hit']}/{S['n']}) | "
                  f"{fd(S['W5']['median'])} ({S['W5']['n_hit']}/{S['n']}) | "
                  f"{fu(S['best730']['median'])} / {fu(S['best1096']['median'])} / {fu(b5['median'])} "
-                 f"({fu(b5['q25'])}-{fu(b5['q75'])}) | {S['alloys5']:.0f} |")
+                 f"({fu(b5['q25'])}-{fu(b5['q75'])}) | {S['alloys5']:.0f} | {fs} |")
     return L
 
 
@@ -342,13 +362,47 @@ def verdicts(res):
     return L + [""]
 
 
-def markdown(res, saas_ref):
+def al_rule(rows):
+    """Why random search's aluminum alloys score 0 so often: each part of aluminum's feasibility rule, as the share of
+    the new alloys tested by year five that met it in any test, pooled over seeds, for round 6g's arms."""
+    if str(VL) not in sys.path:
+        sys.path.insert(0, str(VL))
+    from twin import usgs
+    ref_m = usgs.mineral_burden({"Al": 94.4, "Mg": 4.6, "Sc": 0.7, "Zr": 0.3})["mbs_lin"]  # campaign.py's reference
+    L = ["## Why random search's aluminum alloys score 0", "",
+         "An alloy that fails its campaign's feasibility rule scores 0 (twin/campaign.py). For aluminum the rule has "
+         "three parts: a printed part at least 99.5 % dense, crack-free, and a mineral-supply burden (`mbs`) at most a "
+         "tenth of the reference alloy's. Below, the share of the new alloys tested by year five that met each part in "
+         "at least one test, pooled over the seeds (round 6g's comparison). Random search draws the composition and the "
+         "printing settings uniformly, so most of its alloys miss at least one part.", "",
+         "| Lab | Planner | Seeds | New alloys tested | Dense | Crack-free | Supply burden | All three |",
+         "|---|---|---|---|---|---|---|---|"]
+    for comp, lab, key, label, prov, seeds, src in comparisons(rows, []):
+        if comp != "round 6g" or not seeds:
+            continue
+        n = dense = crack = mbs = every = 0
+        for r in seeds.values():
+            for xs in tested_by_design(r, "flaime_al").values():
+                n += 1
+                dense += any(x.get("rel_density", 0.0) >= 0.995 for x in xs)
+                crack += any(x.get("crack_free") for x in xs)
+                mbs += any(x.get("mbs", math.inf) <= 0.10 * ref_m for x in xs)
+                every += any(x.get("feasible") for x in xs)
+        if n:
+            name = "heuristic" if key == "fast" else label
+            L.append(f"| {LABS[lab]} | {name}{' (provisional)' if prov else ''} | {len(seeds)} | {n:,} | "
+                     f"{100 * dense / n:.0f} % | {100 * crack / n:.0f} % | {100 * mbs / n:.0f} % | "
+                     f"{100 * every / n:.0f} % |")
+    return L + [""]
+
+
+def markdown(res, saas_ref, rows=None):
     L = ["# Random search beside every planner (generated by compare.py)", "",
          "Made by `python out/twin6/random/compare.py` (in `vertical-lab/`). Every number is simulated. The method, "
          "the rows each comparison uses and the paired test are in the script's docstring; in short: a day is the "
          "median over seeds of the first simulated day a new alloy reached the target (a seed that never did counts "
          "as later than any, *never* when half or more didn't), best y2 / y3 / y5 is the median best new alloy's "
-         "utility by the end of years two, three and five, and the paired table sets each planner against random "
+         "utility by the end of years two, three and five, feasible share is the median share of the new alloys tested by year five that passed the campaign's feasibility rule (one that fails it scores 0; the last section takes aluminum's rule apart), and the paired table sets each planner against random "
          "search seed by seed (two-sided sign test, ties dropped; days to a target that a seed never reached counted "
          "at the 1,826-day horizon). **Provisional:** BOFN, pKGFN, GP-BO and SAASBO scored a random candidate list "
          "instead of optimizing their acquisition function (issue 591); a better search may move their rows.", ""]
@@ -371,6 +425,8 @@ def markdown(res, saas_ref):
                 L += table_vs([(lab, a["key"], a["label"], a["provisional"], a["vs_random"]) for a in arms
                                if a["key"] != RANDOM])
                 L.append("")
+    if rows is not None:
+        L += al_rule(rows)
     return "\n".join(L) + "\n"
 
 
@@ -397,7 +453,7 @@ def main(argv):
             per_seed={str(s): p for s, p in arm["per_seed"].items()}) for arm in arms]
                    for k, arms in labs.items()} for lab, labs in v.items()} for c, v in res.items()}), indent=1)
         + "\n")
-    (HERE / "compare.md").write_text(markdown(res, a.saas_ref))
+    (HERE / "compare.md").write_text(markdown(res, a.saas_ref, rows))
     from importlib import import_module  # noqa: F401
     sys.path.insert(0, str(HERE))
     import fig_random
