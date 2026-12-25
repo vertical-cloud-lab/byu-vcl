@@ -143,15 +143,84 @@ check's `gpbo7` and random-search runs, launched through round 7's `trace_row.py
 
 ## 4. The paired check
 
-<!-- PAIRED -->
+**Setup.** One year in both labs, seeds 0 and 1, three arms: `bofn7`, `gpbo7` and uniform random search. Round 6c's
+engine at `e218c76` (the base this PR branched from) with round 7's audit switches `a7=edge,lots,targets`, generous
+stock, parallel plan in the automated lab and external in the conventional lab; each seed's own targets
+(`targets7`). `gpbo7` and random search ran through round 7's `trace_row.py`; `bofn7` through
+[`run605.py`](run605.py), which registers it and installs `calphad7` (which changes nothing for the other two,
+section 2). One thread a run, 3.5 GB address-space cap each.
+
+**What the runs are not.** Round 8 (PR 604, merged here) changed `gpbo7`'s search to a 64 × 50 GA with no polish,
+added the model-based recommendation (`bo7.recommend`) and the switches `ids`, `keyed` and `routes`. The full rerun
+will use those; this check kept round 7's code so that its arms match round 7's paired check. Without `a7.routes`,
+copper's large deposits stall in the automated lab (round 8's finding), for every arm alike.
+
+**Stopped runs.** The runner had 4 cores for 9 to 11 runs at a time. A `bofn7` decision costs several times a `gpbo7`
+decision at the same rows (its acquisition samples the network node by node), and in stretches where the automated
+lab's engine asks for designs every simulated hour (it does so for every arm at `e218c76`: designs pile up in its
+queue) a `bofn7` run made 24 decisions a simulated day at 30 to 110 s of wall time each. So `bofn7`'s runs were the
+slowest. A run still going at 20:40 UTC ended at the next simulated day (`run605.py`'s `TWIN605_STOP_AT`) and wrote
+its row and trace for that shorter year. Up to that day it is the same run as an unstopped one, so each seed's three
+arms are compared at that seed's common day: the earliest day any of them ended on, with the same function cutting
+every arm's record at that day (`paired605.at_day`). Process priorities were changed during the runs to keep the
+slowest arms moving (`nice`; it changes no result).
+
+**`gpbo7` in the automated lab, seed 1** could not reach day 365 in time: at day 312 it had 52 days left at about two
+minutes a decision. A second copy of the same run, started at 18:08 with the deadline, made the same decisions pick
+for pick (every decision both had made when the first was stopped), so that copy stands in, at its own last day. The
+first copy's decision log, to day 312, is kept with the logs.
+
+**The recommended alloy** is the tested alloy with the best mean of the planner's own measured utility at that day, and
+its true utility is the twin's for the same tests. This is the same rule for every arm. It is not round 8's
+model-based rule, which needs the run's live state and the merged code.
+
+<!-- PAIRED_RESULTS -->
+
 
 ## 3. A fair test of the network at frozen points
 
-<!-- FROZEN -->
+[`frozen605.py`](frozen605.py) takes the data of a `bofn7` decision at chosen days of the paired runs (180, 244 and
+300; `TWIN605_FREEZE` dumps every node's rows, `gpbo7`'s rows, the designs in flight, the cost line, the GA's seeds and
+the picks) and fits both models on the same rows with the same fitting: `gpbo7`'s one `SingleTaskGP` per measured
+quantity on the design's unit vector, and `bofn7`'s network. So the two differ only in the model. At each point:
+
+* **Leave one alloy out**: every row of one composition (its CALPHAD row, its lots' powder, its builds and tests) out of
+  every model, the models rebuilt on the rest at their fitted hyperparameters, and the alloy's readings predicted from
+  its design alone (the network samples every node, as the acquisition does for a new design). Up to 40 alloys a point.
+* **Leave one family out**: every alloy whose largest addition is the same element held out together (families of at
+  least three alloys).
+* **Next 30 days**: the rows that are new in the same run's dump 25 to 40 days later, predicted from the point's fit.
+* **Calibration**: the share of held-out readings inside the central 90 % predictive interval (noise included), and
+  the mean negative log predictive density.
+* **The picks' true utility**: `bofn7`'s picks at that decision (the ones it made in the run) and `gpbo7`'s picks from
+  the same data (its acquisition and the paired runs' search, with the dump's cost line, seeds, taboo set and designs
+  in flight), each scored by the seed's own truth (`oracle.true_utility`, 8 draws of the part's scatter).
+
+Only aluminum: no copper decision of either planner left the old start in time to be frozen (section 4).
+
+<!-- FROZEN_RESULTS -->
+
 
 ## 5. Cost and readiness
 
-<!-- COST -->
+**Measured.** Each run's CPU time is its process's, on this runner (one thread a run, shared with up to ten other
+runs, so wall times are 2 to 5 times the CPU). [`cost605.py`](cost605.py) projects the full rerun from the paired
+runs with round 7's method (`acqopt591/round7/cost7.py`): a stopped run is carried on to day 365 at the decision rate
+of its last 60 days; for years 2 to 5, rows grow in proportion to time, a search's CPU grows with rows as fitted on
+the run's own searches, and every model (`gpbo7`: one per measured quantity; `bofn7`: one per node) is refit at every
+10 % more rows at the larger of the run's own refit times and round 7's fit benchmark extended past 800 rows. The
+runs used round 7's search (GA 64 × 25 and a 40-step polish); round 8's (64 × 50, no polish) costs the same CPU a pick
+at these points (`search605`, below), and round 8's `WARM_GENS = 25` cuts a decision's search by about a third
+(round 8, item 7), so these numbers are an upper bound for the rerun's searches.
+
+<!-- COST_RESULTS -->
+
+**Search gap** (issue 593's item 1, [`search605.py`](search605.py)): at frozen points, `bofn7`'s own first-pick
+acquisition maximized by the paired runs' search, round 8's search, and a reference with eight times round 8's
+evaluations, each from the dump's own seeds and taboo set.
+
+<!-- SEARCH_RESULTS -->
+
 
 ### Issue 593's checklist (14 items), for `bofn7`
 
