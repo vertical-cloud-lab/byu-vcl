@@ -309,12 +309,12 @@ def figure_common(runs, path, camp="flaime_al"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    metrics = [("best_true", "best true utility, new alloy tested"),
-               ("recommended_true", "true utility of the recommended alloy"),
+    metrics = [("best_true", "best true utility of an alloy tested"),
+               ("recommended_true", "recommended alloy's true utility"),
                ("failed_per_tested", "failed designs per alloy tested"), ("lots_per_tested", "powder lots per alloy tested")]
     arms = [a for a in ARMS if any(r["policy"] == a for r in runs)]
     labs = [lab for lab in P7.LABS if any(r["lab"] == lab for r in runs)]
-    fig, axs = plt.subplots(len(metrics), len(labs), figsize=(3.8 * len(labs), 2.35 * len(metrics)), dpi=150,
+    fig, axs = plt.subplots(len(metrics), len(labs), figsize=(3.8 * len(labs), 2.5 * len(metrics)), dpi=150,
                             squeeze=False)
     for j, lab in enumerate(labs):
         days = sorted({round(r["at_common_day"][camp]["day"]) for r in runs if r["lab"] == lab and r.get("at_common_day")})
@@ -337,17 +337,21 @@ def figure_common(runs, path, camp="flaime_al"):
             ax.set_xlim(-0.5, len(arms) - 0.5)
             ax.set_xticklabels([P7.LABEL[a] for a in arms], fontsize=7.5, color="#191919")
             ax.tick_params(axis="y", labelsize=7, colors="#666666")
-            ax.set_title(f"{P7.LAB_LABEL[lab]} (day {', '.join(map(str, days))}): {title}", fontsize=7.5,
+            ax.set_title(f"{P7.LAB_LABEL[lab]}, common day {', '.join(map(str, days))}\n{title}", fontsize=7.5,
                          color="#191919", loc="left")
+            if m in ("best_true", "recommended_true"):            # utilities on one honest scale, from 0
+                ax.set_ylim(-0.03, max(1.0, ax.get_ylim()[1]))        # a little below 0, so zeros show
+            else:
+                ax.set_ylim(bottom=-0.03 * max(1.0, ax.get_ylim()[1]))
             for sp_ in ("top", "right"):
                 ax.spines[sp_].set_visible(False)
             for sp_ in ("left", "bottom"):
                 ax.spines[sp_].set_color("#e6e6e6")
             ax.grid(axis="y", color="#e6e6e6", lw=0.6)
             ax.set_axisbelow(True)
-    fig.suptitle(f"Paired check, {'aluminum' if camp == 'flaime_al' else 'copper'}, at each seed's common day: dots are "
-                 "seeds (lines join a seed's arms), bars are means. Simulated.", fontsize=8.5, color="#191919", x=0.01,
-                 ha="left")
+    fig.suptitle(f"Paired check, {'aluminum' if camp == 'flaime_al' else 'copper'}, at each seed's common day.\n"
+                 "Dots are seeds (grey lines join a seed's arms), bars are means. Simulated.", fontsize=8.5,
+                 color="#191919", x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
@@ -377,6 +381,7 @@ def curves(runs, path):
             ax.set_title(f"{P7.LAB_LABEL[lab]}, {'aluminum' if k == 'flaime_al' else 'copper'}", fontsize=8.5,
                          color="#191919", loc="left")
             ax.set_xlim(0, 365)
+            ax.set_ylim(-0.03, max(1.0, ax.get_ylim()[1]))            # a little below 0, so zero lines show
             ax.set_xlabel("simulated day", fontsize=7.5, color="#666666")
             ax.set_ylabel("best true utility of a new alloy", fontsize=7.5, color="#666666")
             ax.tick_params(labelsize=7, colors="#666666")
@@ -387,9 +392,9 @@ def curves(runs, path):
             ax.grid(color="#e6e6e6", lw=0.6)
             ax.set_axisbelow(True)
             if i == 0 and j == 0:
-                ax.legend(fontsize=6.5, frameon=False, ncol=2)
-    fig.suptitle("Best true utility of a new alloy against the simulated day (solid: seed 0, dashed: seed 1; a bar "
-                 "marks a run that stopped at its deadline). Simulated.",
+                ax.legend(fontsize=6.5, frameon=False, ncol=2, loc="upper left")
+    fig.suptitle("Best true utility of a new alloy against the simulated day. Solid: seed 0, dashed: seed 1;\n"
+                 "a bar marks a run that stopped at its deadline. Simulated.",
                  fontsize=8.5, color="#191919", x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(path)
@@ -404,7 +409,10 @@ def main(argv):
     queue = json.loads((d / "queue.json").read_text()) if (d / "queue.json").exists() else {}
     from twin import bench2 as B2
     T_r6 = B2.targets()
+    import re
     names = sorted({p.name.split(".")[0] for p in d.glob("*_s*.trace.json.xz")} | {k for k in queue if not k.startswith("_")})
+    # runs only: <lab>_<planner>_s<seed> (the queue also lists other logs, e.g. the frozen-point loop's, and a backup)
+    names = [nm for nm in names if re.fullmatch(r"(vertical|conventional)_.+_s\d+", nm)]
     COMMON.update(common_days(d, [nm for nm in names if nm.split("_", 1)[1].rsplit("_s", 1)[0] in ARMS]))
     runs = []
     for nm in names:
