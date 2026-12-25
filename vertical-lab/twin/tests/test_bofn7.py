@@ -277,6 +277,52 @@ def test_bofn7_asks_for_the_calculation_of_what_it_started_only():
     assert len(N.rows["c_kou"][2]) == len(v["lots"]) - 1
 
 
+def test_bofn7_defers_calculations_while_the_old_start_decides(monkeypatch):
+    """``DEFER_SIMS`` (PR 606): no calculation is asked for while the old start decides, so the old start is gpbo7's
+    call for call; at the first decision the network cannot fit without them, the old start decides once more, the
+    calculations are asked for then, and the steps taken from the list go back on it, in order (issue 605's code
+    dropped them)."""
+    monkeypatch.setattr(BF.BOFN7, "DEFER_SIMS", True)
+    pol = BF.make("bofn7", "flaime_al", 0)
+    pol.GA = dict(pop=16, gens=3, n_seed=4, polish_top=1, polish_rand=0, polish_iter=5)
+    v = _al_view()
+    pol.init = [dict(v["design_inputs"][d]) for d in list(v["designs"])[:2]]
+    pol._init_kinds = ["initial design"] * 2
+    acts = pol.propose(v, 3)
+    assert pol._old_start and not [a for a in acts if a.get("kind") == "sim_open"]
+    monkeypatch.setattr(BF.BOFN7, "DEFER_SIMS", False)
+    pol2 = BF.make("bofn7", "flaime_al", 0)
+    pol2.init = [dict(v["design_inputs"][d]) for d in list(v["designs"])[:2]]
+    pol2._init_kinds = ["initial design"] * 2
+    v2 = _al_view()
+    v2["sims"] = []
+    assert [a for a in pol2.propose(v2, 3) if a.get("kind") == "sim_open"]     # issue 605: asked from the start
+    monkeypatch.setattr(BF.BOFN7, "DEFER_SIMS", True)
+    pol3 = BF.make("bofn7", "flaime_al", 0)
+    pol3.GA = dict(pol.GA)
+    pol3.init = []
+    v3 = _al_view()
+    v3["sims"] = []                                   # informative, but no calculation back: c_kou has no rows
+    for B in v3["builds"].values():
+        B["_asked"] = True
+    for L in v3["lots"].values():
+        L["_printed"] = 1
+    steps = [dict(kind="test", build=b) for b in list(v3["builds"])[:2]]
+    pol3.todo = [dict(a) for a in steps]
+    seen = {}
+    orig = BF.P3.GPBO3.propose
+
+    def old_start(self, v, n):
+        seen["todo"] = [dict(a) for a in self.todo]
+        return orig(self, v, n)
+
+    monkeypatch.setattr(BF.P3.GPBO3, "propose", old_start)
+    acts = pol3.propose(v3, 4)
+    assert seen["todo"][:2] == steps                 # back on the list, in order, before the old start decides
+    assert acts[:2] == steps and not pol3._old_start
+    assert [a for a in acts if a.get("kind") == "sim_open"]      # asked for now that the network decides
+
+
 def test_bofn7_reprint_is_pending_until_its_build_is_back_and_tested():
     """A reprint joins X_pending at its own settings until its build is back and tested (or skipped), and its design is
     not counted in flight because of it."""

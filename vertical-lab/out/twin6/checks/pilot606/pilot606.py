@@ -82,8 +82,13 @@ bo7._BO7.WARM_GENS = 25
 gpbo_ga._Opt.CU_LIQUIDUS_CAP = True
 bo7._BO7.REFIT_GROWTH_BY = {"log_por": 0.05}
 bo7.RandomFiltered.REFIT_GROWTH_BY = {"log_por": 0.05}
+# bofn7 asks for calculations only once its network decides, so that its old start is gpbo7's call for call (step 1:
+# one extra planner call on day 52 changed the conventional lab's whole start; bofn7.BOFN7.DEFER_SIMS)
+DEFER_SIMS = kv.pop("defer_sims", "1") == "1"
+bofn7.BOFN7.DEFER_SIMS = DEFER_SIMS
 SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log_por": 0.05}, CU_CENSORED=False,
-                confirm=dict(on=CONFIRM, days=CF.DAYS, top_k=CF.TOP_K, quant=CF.QUANT), calphad7=calphad7.installed())
+                confirm=dict(on=CONFIRM, days=CF.DAYS, top_k=CF.TOP_K, quant=CF.QUANT), calphad7=calphad7.installed(),
+                DEFER_SIMS=DEFER_SIMS)
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
     calib606.use_in_arms606()

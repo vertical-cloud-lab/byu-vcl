@@ -12,6 +12,7 @@ Writes ``NAME.sub.json``. Everything is simulated.
 """
 import collections
 import json
+import os
 import runpy
 import sys
 from pathlib import Path
@@ -37,6 +38,9 @@ def submit3(self, a, now_h):
 
 
 R6.Campaign6.submit3 = submit3
+if os.environ.get("DIAG_DEFER_SIMS") == "1":           # bofn7's switch from this PR (twin/opt/bofn7.py, DEFER_SIMS)
+    from twin.opt import bofn7 as BF                     # noqa: E402
+    BF.BOFN7.DEFER_SIMS = True
 _old_init = P3.GPBO3.__init__
 
 

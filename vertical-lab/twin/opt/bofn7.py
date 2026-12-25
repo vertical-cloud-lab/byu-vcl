@@ -758,14 +758,27 @@ class BOFN7(B7._BO7, P3.GPBO3):
             self.todo = saved
 
     # ------------------------------------------------------------------------------------------ deciding
+    # PR 606: calculations asked for only once the network decides. While the old start decides (no model yet) the
+    # network has no use for them, and asking adds planner calls (a result coming back wakes the planner) that
+    # change the old start itself: each call proposes the same initial designs, the busy atomizer refuses them and
+    # ``GPBO3.rejected`` puts each back at the front in turn, reversing their order, and the space-filling designs
+    # after them are drawn afresh on every call. With one extra call on day 52, the conventional lab's seed 0 took
+    # gpbo7's initial designs in another order from then on (``out/twin6/checks/pilot606/step1/diag3``, ``diag4``).
+    # Off: issue 605's runs (asked for every composition made, from the first lot)
+    DEFER_SIMS = False
+
     def propose(self, v, n):
+        self._old_start = False
         acts = self._propose(v, n)
+        if self.DEFER_SIMS and self._old_start:
+            return acts
         return acts + self.sim_requests(v, acts)
 
     def _propose(self, v, n):
         self._setup_opt()
         if self.OLD_START and not self._informative(v):
             self.counts["old_start"] = self.counts.get("old_start", 0) + 1
+            self._old_start = True
             return P3.GPBO3.propose(self, v, n)
         self.advance2(v)
         acts = self.take(n)
@@ -795,6 +808,10 @@ class BOFN7(B7._BO7, P3.GPBO3):
         N = self.data(v)
         what = self.update_models(N)
         if what is None:
+            # a node has fewer than two rows (with ``DEFER_SIMS``, the calculations asked for at the first decision
+            # are not back yet): the old start decides, and the steps taken from the list above go back on it first,
+            # where they were (issue 605's code dropped them here)
+            self.todo[0:0] = acts
             return P3.GPBO3.propose(self, v, n)
         t_fit = time.perf_counter() - t0
         D, dom = N.D, self.dom

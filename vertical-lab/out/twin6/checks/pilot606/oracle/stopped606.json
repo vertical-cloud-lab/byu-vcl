@@ -1,0 +1,70 @@
+{
+ "run": "vertical_gpbo7_s1",
+ "campaign": "flaime_al",
+ "seed": 1,
+ "snapshot": "d00212.npz",
+ "n_tested": 339,
+ "top": [
+  {
+   "measured": 0.9461,
+   "true_max_over_melts": 0.7854,
+   "true_at_design_superheat": 0.7836
+  },
+  {
+   "measured": 0.9176,
+   "true_max_over_melts": 0.7689,
+   "true_at_design_superheat": 0.0
+  },
+  {
+   "measured": 0.9113,
+   "true_max_over_melts": 0.7992,
+   "true_at_design_superheat": 0.7935
+  },
+  {
+   "measured": 0.9083,
+   "true_max_over_melts": 0.779,
+   "true_at_design_superheat": 0.7783
+  },
+  {
+   "measured": 0.9016,
+   "true_max_over_melts": 0.8174,
+   "true_at_design_superheat": 0.7891
+  },
+  {
+   "measured": 0.8997,
+   "true_max_over_melts": 0.7715,
+   "true_at_design_superheat": 0.7587
+  },
+  {
+   "measured": 0.8943,
+   "true_max_over_melts": 0.8074,
+   "true_at_design_superheat": 0.8061
+  },
+  {
+   "measured": 0.8883,
+   "true_max_over_melts": 0.8204,
+   "true_at_design_superheat": 0.8035
+  },
+  {
+   "measured": 0.8856,
+   "true_max_over_melts": 0.0,
+   "true_at_design_superheat": 0.0
+  },
+  {
+   "measured": 0.8738,
+   "true_max_over_melts": 0.764,
+   "true_at_design_superheat": 0.7613
+  },
+  {
+   "measured": 0.8735,
+   "true_max_over_melts": 0.7666,
+   "true_at_design_superheat": 0.766
+  },
+  {
+   "measured": 0.8673,
+   "true_max_over_melts": 0.7831,
+   "true_at_design_superheat": 0.7725
+  }
+ ],
+ "max_true": 0.8204
+}

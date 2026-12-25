@@ -1,0 +1,90 @@
+r6c_conventional_external_bofn7_generous_s0_a7-edge,lots,targets,ids,keyed,routes 620.9 s
+flaime_al best_new 0.0 tested 0
+onr_cu best_new 0.0 tested 0
+written conventional_bofn7_s0 cpu_run_s 312.4 hook 0.0
+memory {'VmPeak_MB': 1428.2, 'VmSize_MB': 1364.2, 'VmHWM_MB': 840.9, 'VmRSS_MB': 777.1}
+{"day": 45, "calls": 3, "empty": 0, "proposed": {"powder": 28}, "submitted": {"powder:ok": 1, "powder:capacity": 27}}
+{"day": 46, "calls": 2, "empty": 0, "proposed": {"powder": 17}, "submitted": {"powder:ok": 1, "powder:capacity": 16}}
+{"day": 47, "calls": 1, "empty": 0, "proposed": {"powder": 8}, "submitted": {"powder:capacity": 8}}
+{"day": 48, "calls": 1, "empty": 0, "proposed": {"powder": 8}, "submitted": {"powder:capacity": 8}}
+{"day": 49, "calls": 7, "empty": 0, "proposed": {"powder": 56}, "submitted": {"powder:capacity": 56}}
+{"day": 50, "calls": 10, "empty": 0, "proposed": {"powder": 76}, "submitted": {"powder:capacity": 75, "powder:ok": 1}}
+{"day": 51, "calls": 9, "empty": 0, "proposed": {"powder": 63}, "submitted": {"powder:capacity": 63}}
+{"day": 52, "calls": 3, "empty": 0, "proposed": {"powder": 21, "sim_open": 2}, "submitted": {"powder:capacity": 21, "sim_open:ok": 2}}
+{"day": 53, "calls": 2, "empty": 0, "proposed": {"powder": 13}, "submitted": {"powder:ok": 1, "powder:capacity": 12}}
+{"day": 54, "calls": 1, "empty": 0, "proposed": {"powder": 6}, "submitted": {"powder:capacity": 6}}
+{"day": 55, "calls": 1, "empty": 0, "proposed": {"powder": 6}, "submitted": {"powder:capacity": 6}}
+{"day": 56, "calls": 8, "empty": 0, "proposed": {"powder": 48}, "submitted": {"powder:capacity": 48}}
+{"day": 57, "calls": 9, "empty": 0, "proposed": {"powder": 48}, "submitted": {"powder:capacity": 47, "powder:ok": 1}}
+{"day": 58, "calls": 7, "empty": 0, "proposed": {"powder": 35}, "submitted": {"powder:capacity": 35}}
+{"day": 59, "calls": 6, "empty": 0, "proposed": {"powder": 30, "sim_open": 2}, "submitted": {"powder:capacity": 30, "sim_open:ok": 2}}
+{"day": 60, "calls": 2, "empty": 0, "proposed": {"powder": 9}, "submitted": {"powder:ok": 1, "powder:capacity": 8}}
+{"day": 61, "calls": 1, "empty": 0, "proposed": {"powder": 4}, "submitted": {"powder:capacity": 4}}
+{"day": 62, "calls": 1, "empty": 0, "proposed": {"powder": 4}, "submitted": {"powder:capacity": 4}}
+{"day": 63, "calls": 8, "empty": 0, "proposed": {"powder": 25}, "submitted": {"powder:ok": 1, "powder:capacity": 24}}
+{"day": 64, "calls": 8, "empty": 0, "proposed": {"powder": 22}, "submitted": {"powder:capacity": 21, "powder:ok": 1}}
+{"day": 65, "calls": 6, "empty": 0, "proposed": {"powder": 12, "print": 3, "sim_open": 2}, "submitted": {"powder:capacity": 12, "print:capacity": 3, "sim_open:ok": 2}}
+{"day": 66, "calls": 3, "empty": 0, "proposed": {"print": 3, "powder": 6}, "submitted": {"print:capacity": 3, "powder:capacity": 6}}
+{"day": 67, "calls": 2, "empty": 0, "proposed": {"print": 2, "powder": 4}, "submitted": {"print:capacity": 2, "powder:capacity": 4}}
+{"day": 68, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:capacity": 1, "powder:capacity": 2}}
+{"day": 69, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:ok": 1, "powder:capacity": 2}}
+{"day": 70, "calls": 8, "empty": 0, "proposed": {"powder": 16}, "submitted": {"powder:capacity": 12, "powder:ok": 4}}
+{"day": 71, "calls": 10, "empty": 0, "proposed": {"powder": 20}, "submitted": {"powder:capacity": 20}}
+{"day": 72, "calls": 7, "empty": 0, "proposed": {"powder": 14}, "submitted": {"powder:capacity": 14}}
+{"day": 73, "calls": 6, "empty": 0, "proposed": {"powder": 12, "print": 4, "test": 1, "sim_open": 2}, "submitted": {"powder:capacity": 12, "print:capacity": 4, "test:ok": 1, "sim_open:ok": 2}}
+{"day": 74, "calls": 6, "empty": 0, "proposed": {"print": 6, "powder": 12, "sim_open": 1}, "submitted": {"print:capacity": 6, "powder:capacity": 12, "sim_open:ok": 1}}
+{"day": 75, "calls": 2, "empty": 0, "proposed": {"print": 2, "powder": 4}, "submitted": {"print:capacity": 2, "powder:capacity": 4}}
+{"day": 76, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:ok": 1, "powder:capacity": 2}}
+{"day": 77, "calls": 7, "empty": 0, "proposed": {"powder": 14}, "submitted": {"powder:capacity": 14}}
+{"day": 78, "calls": 10, "empty": 0, "proposed": {"powder": 20}, "submitted": {"powder:capacity": 20}}
+{"day": 79, "calls": 10, "empty": 0, "proposed": {"powder": 20}, "submitted": {"powder:capacity": 19, "powder:ok": 1}}
+{"day": 80, "calls": 5, "empty": 0, "proposed": {"powder": 10, "print": 2, "sim_open": 1}, "submitted": {"powder:capacity": 10, "print:capacity": 2, "sim_open:ok": 1}}
+{"day": 81, "calls": 5, "empty": 0, "proposed": {"print": 5, "powder": 10, "sim_open": 1}, "submitted": {"print:capacity": 5, "powder:capacity": 10, "sim_open:ok": 1}}
+{"day": 82, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:capacity": 1, "powder:capacity": 2}}
+{"day": 83, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:ok": 1, "powder:capacity": 2}}
+{"day": 84, "calls": 6, "empty": 0, "proposed": {"powder": 12, "sim_open": 1}, "submitted": {"powder:capacity": 7, "powder:ok": 5, "sim_open:ok": 1}}
+{"day": 85, "calls": 9, "empty": 0, "proposed": {"powder": 18}, "submitted": {"powder:capacity": 18}}
+{"day": 86, "calls": 9, "empty": 0, "proposed": {"powder": 18, "sim_open": 1}, "submitted": {"powder:capacity": 18, "sim_open:ok": 1}}
+{"day": 87, "calls": 5, "empty": 0, "proposed": {"powder": 10}, "submitted": {"powder:capacity": 10}}
+{"day": 88, "calls": 5, "empty": 0, "proposed": {"powder": 10}, "submitted": {"powder:capacity": 10}}
+{"day": 89, "calls": 2, "empty": 0, "proposed": {"powder": 4}, "submitted": {"powder:capacity": 4}}
+{"day": 90, "calls": 1, "empty": 0, "proposed": {"powder": 2}, "submitted": {"powder:capacity": 2}}
+{"day": 91, "calls": 6, "empty": 0, "proposed": {"powder": 12}, "submitted": {"powder:capacity": 12}}
+{"day": 92, "calls": 8, "empty": 0, "proposed": {"powder": 16}, "submitted": {"powder:capacity": 16}}
+{"day": 93, "calls": 9, "empty": 0, "proposed": {"powder": 18}, "submitted": {"powder:capacity": 18}}
+{"day": 94, "calls": 3, "empty": 0, "proposed": {"powder": 6}, "submitted": {"powder:capacity": 6}}
+{"day": 95, "calls": 6, "empty": 0, "proposed": {"powder": 12, "print": 4, "sim_open": 2}, "submitted": {"powder:capacity": 12, "print:capacity": 4, "sim_open:ok": 2}}
+{"day": 96, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:capacity": 1, "powder:capacity": 2}}
+{"day": 97, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:capacity": 1, "powder:capacity": 2}}
+{"day": 98, "calls": 8, "empty": 0, "proposed": {"print": 1, "powder": 16}, "submitted": {"print:ok": 1, "powder:capacity": 16}}
+{"day": 99, "calls": 8, "empty": 0, "proposed": {"powder": 16}, "submitted": {"powder:capacity": 16}}
+{"day": 100, "calls": 8, "empty": 0, "proposed": {"powder": 16}, "submitted": {"powder:capacity": 16}}
+{"day": 101, "calls": 4, "empty": 0, "proposed": {"powder": 8, "sim_open": 2}, "submitted": {"powder:capacity": 8, "sim_open:ok": 2}}
+{"day": 102, "calls": 4, "empty": 0, "proposed": {"powder": 8}, "submitted": {"powder:capacity": 7, "powder:ok": 1}}
+{"day": 103, "calls": 1, "empty": 0, "proposed": {"powder": 2}, "submitted": {"powder:capacity": 2}}
+{"day": 104, "calls": 1, "empty": 0, "proposed": {"powder": 2}, "submitted": {"powder:capacity": 2}}
+{"day": 105, "calls": 9, "empty": 0, "proposed": {"powder": 18}, "submitted": {"powder:capacity": 17, "powder:ok": 1}}
+{"day": 106, "calls": 10, "empty": 0, "proposed": {"powder": 20}, "submitted": {"powder:capacity": 19, "powder:ok": 1}}
+{"day": 107, "calls": 10, "empty": 0, "proposed": {"powder": 20, "sim_open": 1}, "submitted": {"powder:capacity": 19, "powder:ok": 1, "sim_open:ok": 1}}
+{"day": 108, "calls": 5, "empty": 0, "proposed": {"powder": 10, "sim_open": 2}, "submitted": {"powder:capacity": 10, "sim_open:ok": 2}}
+{"day": 109, "calls": 6, "empty": 0, "proposed": {"powder": 12, "sim_open": 1}, "submitted": {"powder:ok": 1, "powder:capacity": 11, "sim_open:ok": 1}}
+{"day": 110, "calls": 2, "empty": 0, "proposed": {"powder": 4}, "submitted": {"powder:capacity": 4}}
+{"day": 111, "calls": 1, "empty": 0, "proposed": {"powder": 2}, "submitted": {"powder:capacity": 2}}
+{"day": 112, "calls": 10, "empty": 0, "proposed": {"powder": 20}, "submitted": {"powder:capacity": 19, "powder:ok": 1}}
+{"day": 113, "calls": 8, "empty": 0, "proposed": {"powder": 16}, "submitted": {"powder:capacity": 16}}
+{"day": 114, "calls": 8, "empty": 0, "proposed": {"powder": 16}, "submitted": {"powder:capacity": 16}}
+{"day": 115, "calls": 4, "empty": 0, "proposed": {"powder": 8, "sim_open": 2}, "submitted": {"powder:capacity": 8, "sim_open:ok": 2}}
+{"day": 116, "calls": 4, "empty": 0, "proposed": {"powder": 8}, "submitted": {"powder:capacity": 7, "powder:ok": 1}}
+{"day": 117, "calls": 1, "empty": 0, "proposed": {"powder": 2}, "submitted": {"powder:capacity": 2}}
+{"day": 118, "calls": 1, "empty": 0, "proposed": {"powder": 2}, "submitted": {"powder:capacity": 2}}
+{"day": 119, "calls": 9, "empty": 0, "proposed": {"powder": 18}, "submitted": {"powder:capacity": 17, "powder:ok": 1}}
+{"day": 120, "calls": 8, "empty": 0, "proposed": {"powder": 16}, "submitted": {"powder:capacity": 13, "powder:ok": 3}}
+{"day": 121, "calls": 11, "empty": 0, "proposed": {"powder": 22, "print": 5, "sim_open": 2}, "submitted": {"powder:capacity": 22, "print:capacity": 5, "sim_open:ok": 2}}
+{"day": 122, "calls": 5, "empty": 0, "proposed": {"print": 5, "powder": 10, "sim_open": 1}, "submitted": {"print:capacity": 5, "powder:capacity": 10, "sim_open:ok": 1}}
+{"day": 123, "calls": 6, "empty": 0, "proposed": {"print": 6, "powder": 12}, "submitted": {"print:capacity": 6, "powder:capacity": 12}}
+{"day": 124, "calls": 2, "empty": 0, "proposed": {"print": 2, "powder": 4}, "submitted": {"print:capacity": 2, "powder:capacity": 4}}
+{"day": 125, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:ok": 1, "powder:capacity": 2}}
+{"day": 126, "calls": 9, "empty": 0, "proposed": {"powder": 18}, "submitted": {"powder:capacity": 18}}
+{"day": 127, "calls": 8, "empty": 0, "proposed": {"powder": 16}, "submitted": {"powder:capacity": 16}}
+{"day": 128, "calls": 9, "empty": 0, "proposed": {"powder": 18}, "submitted": {"powder:capacity": 18}}
+{"day": 129, "calls": 5, "empty": 0, "proposed": {"powder": 10, "print": 2, "sim_open": 1}, "submitted": {"powder:capacity": 10, "print:capacity": 2, "sim_open:ok": 1}}
