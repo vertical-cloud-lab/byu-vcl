@@ -239,9 +239,10 @@ def report8(runs, agg, pairs, recs, fair):
                 L.append(f"| {LABEL[pol]} | {n} | " + " | ".join(cells) + " |")
             L.append("")
     L += ["## Fairness", "", FAIR_SAME, "",
-          "| Planner | Start | Chooses | Filters | Plan | Lab | Thinking charged, h (al / cu) | Delay it caused, h (al / cu) "
+          "| Planner | Start | Chooses | Filters | Plan | Lab | Thinking charged, min (al / cu) | Delay it caused, min (al / cu) "
           "| Searches (al / cu) | CPU-h a run |", "|---|---|---|---|---|---|---|---|---|---|"]
     f2 = lambda d_, k: "–" if d_.get(k) is None else f"{d_[k]:.1f}"            # noqa: E731
+    fm = lambda d_, k: "–" if d_.get(k) is None else f"{60.0 * d_[k]:.1f}"     # noqa: E731  (hours to minutes)
     for pol in ARMS:
         for lab in LABS:
             x = fair.get(f"{lab}|{pol}")
@@ -249,8 +250,8 @@ def report8(runs, agg, pairs, recs, fair):
                 continue
             F = FAIR[pol]
             L.append(f"| {LABEL[pol]} | {F['start']} | {F['chooses']} | {F['filters']} | {F['plan']} | {LAB_LABEL[lab]} | "
-                     f"{f2(x['charged_h'], 'flaime_al')} / {f2(x['charged_h'], 'onr_cu')} | "
-                     f"{f2(x['delay_h'], 'flaime_al')} / {f2(x['delay_h'], 'onr_cu')} | "
+                     f"{fm(x['charged_h'], 'flaime_al')} / {fm(x['charged_h'], 'onr_cu')} | "
+                     f"{fm(x['delay_h'], 'flaime_al')} / {fm(x['delay_h'], 'onr_cu')} | "
                      f"{f2(x['searches'], 'flaime_al')} / {f2(x['searches'], 'onr_cu')} | "
                      + ("–" if x["cpu_run_h"] is None else f"{x['cpu_run_h']:.2f}") + " |")
     return "\n".join(L) + "\n"

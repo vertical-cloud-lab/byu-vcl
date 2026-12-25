@@ -38,6 +38,7 @@ ARMS = ("gpbo7", "gpbo", "random_filtered", "random_uniform")
 LABEL = dict(gpbo7="gpbo7", gpbo="old gpbo", random_filtered="filtered random", random_uniform="random")
 GROW = 1.10
 YEARS = (3, 5)
+WARM = 0.66      # warm/warm8.md: a 3-pick search's GA CPU with picks 2-3 warm-started (25 generations) over cold, 0.65-0.67
 
 
 def decisions(run_dir, lab, camp, seed):
@@ -53,18 +54,24 @@ def decisions(run_dir, lab, camp, seed):
     return out
 
 
-def gpbo7_years(L, cpu_wall, Y, map_n, map_s, map_slope):
-    """Year 1's searches (CPU s), and years 2..Y's searches and refits (CPU s) for one campaign, as cost7."""
+def gpbo7_years(L, cpu_wall, Y, map_n, map_s, map_slope, end=365.0, warm=1.0):
+    """Year 1's searches (CPU s), and years 2..Y's searches and refits (CPU s) for one campaign, as cost7; searches
+    in later years at the rate of the year's last 60 days (days ``end`` - 60 to ``end``; none there, none later).
+    ``warm``: the factor on later years' search CPU (warm-started later picks, ``bo7._BO7.WARM_GENS``)."""
     w = np.array([d["wall_s"] for d in L]) * cpu_wall
     n = np.array([max(d["n_base"], 1) for d in L], float)
     day = np.array([d["day"] for d in L])
     ok = n >= 30
     b = max(float(np.polyfit(np.log(n[ok]), np.log(w[ok]), 1)[0]), 0.0) if ok.sum() >= 10 else 0.5
-    late = day >= day.max() - 60
-    c_late, n_late, n1 = float(w[late].mean()), float(n[late].mean()), float(n.max())
-    rate = late.sum() / max(day.max() - max(day.min(), day.max() - 60), 1.0) * 365.0
+    late = day >= end - 60.0
+    n1 = float(n.max())
+    if late.any():
+        c_late, n_late = float(w[late].mean()), float(n[late].mean())
+        rate = late.sum() / 60.0 * 365.0
+    else:
+        c_late, n_late, rate = 0.0, n1, 0.0
     integ = (Y ** (b + 1) - 1) / (b + 1)
-    s2y = rate * c_late * (n1 / n_late) ** b * integ
+    s2y = warm * rate * c_late * (n1 / n_late) ** b * integ
     rf = 0.0
     for k, m in (L[-1].get("n_q") or {}).items():
         i = 1
@@ -102,21 +109,24 @@ def main(argv):
     for lab in LABS:
         for pol in ARMS:
             ks = sorted(k for k in cpu if k[0] == lab and k[1] == pol)
-            if not ks or lab not in eng_mean:
+            if not ks or (lab not in eng_mean and pol != "gpbo7"):
                 continue
             per_seed = {}
             for k in ks:
                 seed = k[2]
-                eng = cpu.get((lab, "random_uniform", seed), eng_mean[lab])
+                eng = cpu.get((lab, "random_uniform", seed), eng_mean.get(lab))     # None only for gpbo7 (not used)
                 out = {}
                 for Y in YEARS:
                     if pol == "gpbo7":
                         cw = cpu[k] / wall[k] if wall.get(k) else 1.0
-                        parts = [gpbo7_years(L, cw, Y, map_n, map_s, map_slope)
-                                 for L in (decisions(run_dir, lab, c, seed) for c in CAMPS) if L]
+                        Ls = [L for L in (decisions(run_dir, lab, c, seed) for c in CAMPS) if L]
+                        parts = [gpbo7_years(L, cw, Y, map_n, map_s, map_slope) for L in Ls]
                         s1 = sum(p_["search_1y"] for p_ in parts)
                         eng1 = max(cpu[k] - s1, 0.0)
                         tot = cpu[k] + sum(p_["search_2y"] + p_["refit_2y"] for p_ in parts) + (Y - 1) * eng1
+                        pw = [gpbo7_years(L, cw, Y, map_n, map_s, map_slope, warm=WARM) for L in Ls]
+                        out[f"{Y}y_warm_h"] = (cpu[k] - (1 - WARM) * s1 + sum(p_["search_2y"] + p_["refit_2y"]
+                                                                             for p_ in pw) + (Y - 1) * eng1) / 3600
                         if Y == 5:
                             rep["gpbo7"][f"{lab}/s{seed}"] = dict(
                                 cpu_h_1y=cpu[k] / 3600, search_h_1y=s1 / 3600, rest_h_1y=eng1 / 3600,
@@ -128,6 +138,8 @@ def main(argv):
                     out[f"{Y}y_h"] = tot / 3600
                 per_seed[seed] = out
             m = {f"{Y}y": float(np.mean([v[f"{Y}y_h"] for v in per_seed.values()])) for Y in YEARS}
+            if pol == "gpbo7":
+                m.update({f"{Y}y_warm": float(np.mean([v[f"{Y}y_warm_h"] for v in per_seed.values()])) for Y in YEARS})
             rep["projected"][f"{lab}/{pol}"] = dict(per_seed=per_seed, **{f"{key}_mean": v for key, v in m.items()},
                                                     **{f"{key}_x12": 12 * v for key, v in m.items()},
                                                     **{f"{key}_x16": 16 * v for key, v in m.items()})
@@ -145,12 +157,18 @@ def main(argv):
                  f"{', '.join(f'{x:.2f}' for x in m['cpu_h'])} | {m['mean']:.2f} | {m['x12']:.1f} | {m['x16']:.1f} | "
                  f"{', '.join(f'{x:.2f}' for x in m['hook_h'])} |")
     L += ["", "### Projected: three and five years, 12 and 16 seeds (CPU-hours)", "",
-          "| Lab | Planner | 3 years, a seed | 12 seeds | 16 seeds | 5 years, a seed | 12 seeds | 16 seeds |",
-          "|---|---|---|---|---|---|---|---|"]
+          "From the measured year (above), by the rules in `cost8.py`'s docstring. `gpbo7`, warm: the same with its "
+          f"later picks warm-started (`bo7._BO7.WARM_GENS = 25`; a search's GA CPU x {WARM}, from `warm/warm8.md`).", "",
+          "| Lab | Planner | Seeds | 3 years, a seed | 12 seeds | 16 seeds | 5 years, a seed | 12 seeds | 16 seeds |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for key, p in rep["projected"].items():
         lab, pol = key.split("/")
-        L.append(f"| {LAB_LABEL[lab]} | {LABEL[pol]} | {p['3y_mean']:.1f} | {p['3y_x12']:.0f} | {p['3y_x16']:.0f} | "
+        sd = ", ".join(map(str, sorted(p["per_seed"])))
+        L.append(f"| {LAB_LABEL[lab]} | {LABEL[pol]} | {sd} | {p['3y_mean']:.1f} | {p['3y_x12']:.0f} | {p['3y_x16']:.0f} | "
                  f"{p['5y_mean']:.1f} | {p['5y_x12']:.0f} | {p['5y_x16']:.0f} |")
+        if pol == "gpbo7":
+            L.append(f"| {LAB_LABEL[lab]} | gpbo7, warm | {sd} | {p['3y_warm_mean']:.1f} | {p['3y_warm_x12']:.0f} | "
+                     f"{p['3y_warm_x16']:.0f} | {p['5y_warm_mean']:.1f} | {p['5y_warm_x12']:.0f} | {p['5y_warm_x16']:.0f} |")
     L += ["", "`gpbo7`, year 1 and its searches (from its decision logs):", "",
           "| Run | CPU-h, year 1 (searches / rest) | Campaign | Searches | A year, at the last 60 days' rate | b "
           "| Late CPU s a search (rows) | Rows at the end |", "|---|---|---|---|---|---|---|---|"]
