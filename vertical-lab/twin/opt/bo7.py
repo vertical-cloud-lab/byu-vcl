@@ -549,6 +549,7 @@ class Acq:
                                                      cache_root=True, incremental=True, marginalize_dim=mdim)
         self.n_pend = int(len(Xp))
         self.n_base_kept = int(self.acqf.X_baseline.shape[-2]) if hasattr(self.acqf, "X_baseline") else None
+        self.chunk = 8 if mdim is not None else 256
 
     def torch_unit(self, X):
         torch = _t()
@@ -557,8 +558,11 @@ class Acq:
         v = self.acqf(X.unsqueeze(-2))
         return v + self.made.log_p(X) - torch.log(self.cost.torch(X[:, :self.dom.E] * hi))
 
-    def __call__(self, Z, chunk: int = 256) -> np.ndarray:
+    def __call__(self, Z, chunk: int | None = None) -> np.ndarray:
         torch = _t()
+        # a fully Bayesian model holds every candidate's joint posterior with the baseline once per MCMC draw: 64 at
+        # once took saasbo7 past 3 GB at 88-148 rows (round 7), so it scores 8 at a time
+        chunk = chunk or self.chunk
         Z = np.atleast_2d(np.asarray(Z, float))
         U = self.dom.to_unit(Z)
         out = np.empty(len(Z))
