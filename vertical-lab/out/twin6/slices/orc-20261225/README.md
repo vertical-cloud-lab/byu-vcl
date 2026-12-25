@@ -77,7 +77,8 @@ What the numbers rest on:
   is pessimistic if the cost of a simulated day levels off.
 - Both estimates assume the cron line keeps resubmitting within the hour and that the queue doesn't hold tasks back.
   So far the waves have been 22 h apart.
-- **saas_max:** the 1 h runs set the finish. They now gain 8 to 25 days a wave, against 97 to 243 for the 0.25 h runs.
+- **saas_max:** the 1 h runs set the finish. In the last wave they gained 8 to 48 days (median 16), against 32 to 243 for
+  the 0.25 h runs.
 
 ## Files
 
