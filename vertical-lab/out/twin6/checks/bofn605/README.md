@@ -80,7 +80,7 @@ rows; `gpbo7` is charged 1. `bofn7` costs a GP posterior per node with parents f
 takes 11.8 times `gpbo7`'s (6.3 against 0.53 ms) and a gradient evaluation 3.8 times, so the charge is of the right
 size.
 
-**Tests:** [`twin/tests/test_bofn7.py`](../../../../twin/tests/test_bofn7.py), 16 tests, about 3 minutes together
+**Tests:** [`twin/tests/test_bofn7.py`](../../../../twin/tests/test_bofn7.py), 18 tests, about 3 minutes together
 (listed with the checklists below). `test_bofn7_copper_decision_meets_the_liquidus_cap` is a full copper decision
 through all nine copper nodes: the paired runs below never got that far in copper (section 4).
 
@@ -237,12 +237,12 @@ inherits from `gpbo7` unchanged) or a count in this report shows it; "partly" sa
 | 6 | Pending from the engine by design id; none without work; modeled | passes | `gpbo7`'s `work_state` (engine pending, by id); designs in flight are `X_pending` through the network; a reprint is pending at its own settings until its build is back and tested or skipped, and doesn't hold its design in flight (`test_bofn7_reprint_is_pending_until_its_build_is_back_and_tested`) |
 | 7 | Noise-free utility ranks alloys as the score does; constants sourced | as `gpbo7` | The objective and both constraints are `gpbo7`'s own objects (`test_bofn7_objective_and_constraints_are_gpbo7s`); round 7's step 6 has the ranking (aluminum exact, copper Spearman 0.88–0.94) |
 | 8 | No hidden truth; a sealed-truth test passes | passes | `test_bofn7_never_reaches_the_truth`, `test_bofn7_runs_on_a_view_with_no_campaign_behind_it`; copper's open node has its own error (`calphad7`, section 2) |
-| 9 | Departures from the method listed; unit test against the reference on a toy problem; fallback rates | partly | Departures listed in section 1. The network's GP math equals `SingleTaskGP.posterior` (`test_bofn7_gp_part_matches_botorch`), the cached sampler equals the plain one (`test_bofn7_cached_equals_plain`), the acquisition is BoTorch's class (`test_bofn7_acquisition_is_botorchs_qlognei_and_deterministic`). No campaign on a toy network against PR 656's BOFN. Fallback: `gpbo7`'s old start until three tests |
+| 9 | Departures from the method listed; unit test against the reference on a toy problem; fallback rates | partly | Departures listed in section 1. On a synthetic network in both spaces, the network's samples equal the textbook BOFN sampler's (Astudillo and Frazier; PR 656's): each node's own `SingleTaskGP.posterior` at its parents' sampled values, chained node by node, from the same base samples, before and after conditioning (`test_bofn7_network_samples_are_botorchs_chained_posteriors`); each node's GP math equals `SingleTaskGP.posterior` (`test_bofn7_gp_part_matches_botorch`); the cached sampler equals the plain one (`test_bofn7_cached_equals_plain`); the acquisition is BoTorch's class (`test_bofn7_acquisition_is_botorchs_qlognei_and_deterministic`). No optimization campaign on a toy network against PR 656's BOFN. Fallback: `gpbo7`'s old start until three tests |
 | 10 | Fixed base samples; repeated picks agree; log-EI; noise-aware incumbent | passes | qLogNEI with 128 fixed Sobol base samples and the noisy baseline; the same candidate scores the same at every call (`test_bofn7_acquisition_is_botorchs_qlognei_and_deterministic`); a restored pickle picks the same (`test_bofn7_resumes_from_a_pickle_to_the_same_picks`) |
 | 11 | Fair starts, settings freedom, fidelity, thinking time, decision delays | partly | The same start, settings freedom, daily plan and search as `gpbo7`; its thinking time is charged at 12 (aluminum) or 11 (copper) draws against `gpbo7`'s 1 (section 1). Random search is charged none. No generated table |
 | 12 | Random search over the same space, at least 12 paired seeds, censored days to target | partly | Random search is in, over the same space, in both labs; two paired seeds per lab (a check, section 4) |
 | 13 | Reproduces from its seed; resumes to the same row | partly | Resumes from a `ckpt6` pickle to the same picks (test). As for every GP planner, runs do not reproduce across CPU models |
-| 14 | Each item a test that runs in seconds | partly | 16 tests in `test_bofn7.py` (about 3 minutes together, most in seconds); items 11 and 12 are not tests |
+| 14 | Each item a test that runs in seconds | partly | 18 tests in `test_bofn7.py` (about 3 minutes together on an idle core, most in seconds); items 11 and 12 are not tests |
 
 ### Issue 594's checklist (11 items), for `bofn7`
 

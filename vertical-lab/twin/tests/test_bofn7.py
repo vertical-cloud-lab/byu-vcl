@@ -93,6 +93,42 @@ def test_bofn7_cached_equals_plain(key):
     assert torch.allclose(a, b, atol=1e-6)
 
 
+@pytest.mark.parametrize("key", ["flaime_al", "onr_cu"])
+def test_bofn7_network_samples_are_botorchs_chained_posteriors(key):
+    """593's item 9, against a reference: the network sampled the textbook way (Astudillo and Frazier 2021, and PR 656's
+    sampler): node by node, each node's own BoTorch ``SingleTaskGP.posterior`` at its design columns and its parents'
+    sampled values, jointly over a sample's points, factored by linear_operator's ``psd_safe_cholesky``. From the same
+    base samples it gives NetModel's samples, before and after the nodes are conditioned on new rows."""
+    from linear_operator.utils.cholesky import psd_safe_cholesky
+    pol, U = _net(key, nrow=40)
+    Q, S = 5, 16
+    X = torch.as_tensor(U[40:40 + Q] if len(U) > 40 + Q else U[:Q], dtype=torch.double)
+    eps = torch.randn(S, Q, len(pol.nodes), dtype=torch.double, generator=torch.Generator().manual_seed(3))
+    for step in range(2):
+        net = pol.network()
+        ours = net._sample_plain(X, eps)                                     # (S, Q, outputs)
+        vals = {}
+        with torch.no_grad():
+            for k, nd in enumerate(pol.nodes):
+                xin = X[:, nd.cols].expand(S, Q, len(nd.cols))
+                if nd.parents:
+                    xin = torch.cat([xin, torch.stack([vals[p] for p in nd.parents], -1)], -1)
+                post = pol.nfits[nd.name].model.posterior(xin)               # a batch of S, Q points each
+                L = psd_safe_cholesky(post.covariance_matrix)
+                vals[nd.name] = post.mean.squeeze(-1) + (L @ eps[..., k].unsqueeze(-1)).squeeze(-1)
+        ref = torch.stack([vals[o] for o in net.out], -1)
+        assert ours.shape == ref.shape == (S, Q, len(net.out))
+        assert torch.allclose(ours, ref, rtol=1e-6, atol=1e-6)
+        if step == 0:                                    # new rows: every node conditioned (condition_on_observations)
+            rng = np.random.default_rng(5)
+            U2 = pol.dom.to_unit(pol.dom.sample_uniform(3, rng))
+            for nd in pol.nodes:
+                f = pol.nfits[nd.name]
+                X2 = np.hstack([U2[:, nd.cols], rng.normal(size=(3, len(nd.parents)))])
+                f.update(np.vstack([f.X.numpy(), X2]), np.concatenate([f.Y.numpy().reshape(-1), rng.normal(size=3)]))
+            assert all(f.log[-1][1] == "cond" for f in pol.nfits.values())
+
+
 def test_bofn7_objective_and_constraints_are_gpbo7s():
     """bofn7 scores a sample with gpbo7's own objective and constraints (taken from a bo7.Acq)."""
     for key in ("flaime_al", "onr_cu"):
