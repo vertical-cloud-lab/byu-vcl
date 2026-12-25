@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VL = HERE.parents[2]
+VL = HERE.parents[3]                      # vertical-lab
 OLD = "dbcb3030b6e0d7343df75e4378e35dcf864137ee"
 RUNS = {"vertical_saasbo_s0": ("vertical", "parallel", "saasbo", 0),
         "conventional_saasbo_s0": ("conventional", "external", "saasbo", 0),
