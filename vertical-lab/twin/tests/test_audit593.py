@@ -57,3 +57,13 @@ def test_cu_network_utility_reference_rate_is_the_score_s():
     camp = O._camp("onr_cu")
     default = inspect.signature(P2.cu_u).parameters["ref"].default
     assert default == pytest.approx(camp._cu_ref_rate(), rel=0.02)
+
+
+# ------------------------------------------------------------------------------------------- the comparisons
+@pytest.mark.xfail(strict=True, reason="issue 593 FAIR-1: round 6 has no random-search (or Sobol) arm in any "
+                                       "experiment, so no round 6 comparison shows whether a planner beats random")
+def test_round6_grid_includes_random_search():
+    from twin import bench6 as B6
+    arms = {cfg["policy"] for cfgs in B6.EXPERIMENTS.values() for cfg in cfgs}
+    assert {"fast", "bofn3", "pkgfn3", "gpbo", "saasbo", "expert"} <= arms     # what the grid has
+    assert "random" in arms
