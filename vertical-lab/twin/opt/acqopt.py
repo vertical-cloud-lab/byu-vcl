@@ -15,12 +15,18 @@ order, so the order a ``Space`` lists them in never changes a result.
 **Every limit is a constraint, checked exactly** (``Domain.violations``, ``Domain.check_exact``):
 
 * each amount is zero or between the 0.05 wt% floor and its bound (semi-continuous);
-* the number of elements present is in ``k_range`` (2-8 for aluminum, 1-6 for copper). ``Space`` only drew designs
-  that way: ``Space.check`` doesn't check it and ``perturb_design`` can break it. Here it is a real constraint;
+* the number of elements present is in ``k_range``. Aluminum: 2-8, from FLAIME's plan of ternary to 9-component
+  subsystems (``spaces.py``'s FLAIME note). ``Space`` only drew designs that way: ``Space.check`` doesn't check it and
+  ``perturb_design`` can break it. Here it is a real constraint. Copper: 1-8, every element at once if the rules
+  allow. The ONR proposal searches all eight and sets no cap; ``Space``'s 1-6 has no source (Sterling, issue 591).
+  A cap is an option (``Domain(..., k_range=)``, ``CU_K_RANGE``), off by default;
 * the linear caps: the base metal's minimum (alloying total <= 15 or 35 wt%), and for aluminum Mg + Zn + Li <= 10,
   Cu + Mg <= 5, Sc + Zr <= 1.5;
-* copper's conditional rules (Cr and Nb only where Al <= 3; Si only where Al <= 3; Si above 0.1 only with Nb; above
-  7 % Al, Ni >= Fe; below 1.5 % Al, Fe <= 2.3), each a disjunction;
+* copper's conditional rules (Cr and Nb only where Al <= 3; Si only where Al is below 7 %; Si above 0.1 only with Nb;
+  above 7 % Al, Ni >= Fe; below 1.5 % Al, Fe <= 2.3), each a disjunction. The silicon rule follows the proposal's
+  table ("silicon: below 7 %", as Sterling read it on issue 591), held as Al <= 6.999 on the lab's 0.001 wt% grid;
+  ``Space``'s rule (and so the old planners') allows silicon only where Al <= 3 (``CU_SI_AL_MAX``, ``si_al_max=3.0``
+  for that);
 * the process settings' ranges.
 
 ``check_exact`` sums with ``fractions.Fraction``, so a design it passes meets every linear cap in exact arithmetic on
@@ -63,8 +69,10 @@ from fractions import Fraction
 import numpy as np
 
 AL_GROUPS = ((("Mg", "Zn", "Li"), 10.0), (("Cu", "Mg"), 5.0), (("Sc", "Zr"), 1.5))
-CU_RULES = ("Cr and Nb only where Al <= 3", "Si only where Al <= 3", "Si above 0.1 only with Nb",
+CU_RULES = ("Cr and Nb only where Al <= 3", "Si only where Al < 7", "Si above 0.1 only with Nb",
             "above 7 % Al, Ni >= Fe", "below 1.5 % Al, Fe <= 2.3")
+CU_SI_AL_MAX = 6.999           # Si only where Al is below 7 % (the proposal's table), on the 0.001 wt% grid
+CU_K_RANGE = (1, 8)            # no cap on copper's element count (the proposal sets none); a cap is an option
 
 
 def _relu(x):
@@ -76,7 +84,7 @@ class Domain:
     """A campaign's designs as vectors ``z`` = (amounts in wt%, elements alphabetical; process settings in their own
     units, in the ``Space``'s order). ``features`` maps them to the GP's inputs (``Space.encode``'s numbers)."""
 
-    def __init__(self, space, k_range=None):
+    def __init__(self, space, k_range=None, si_al_max=None):
         self.space = space
         self.key = space.key
         self.elements = sorted(space.elements)
@@ -87,7 +95,8 @@ class Domain:
         self.names = self.elements + [v.name for v in self.proc]
         self.hi = np.array([float(space.bounds[e][1]) for e in self.elements])
         self.floor = float(space.floor)
-        self.k_range = tuple(int(k) for k in (k_range or space.k_range))
+        self.k_range = tuple(int(k) for k in (k_range or (CU_K_RANGE if space.key == "onr_cu" else space.k_range)))
+        self.si_al = float(CU_SI_AL_MAX if si_al_max is None else si_al_max)
         self.plo = np.array([float(v.lo) for v in self.proc])
         self.phi = np.array([float(v.hi) for v in self.proc])
         self.plog = np.array([bool(v.log) for v in self.proc])
@@ -106,7 +115,9 @@ class Domain:
                 lab.append(" + ".join(grp) + f" <= {cap:g}")
         self.A, self.b, self.cap_labels = np.array(rows), np.array(b), lab
         self.cu = self.key == "onr_cu"
-        self.labels = ["bounds", "floor", "k_range"] + lab + (list(CU_RULES) if self.cu else []) + ["process"]
+        self.cu_rules = list(CU_RULES)
+        self.cu_rules[1] = f"Si only where Al <= {self.si_al:g}"
+        self.labels = ["bounds", "floor", "k_range"] + lab + (self.cu_rules if self.cu else []) + ["process"]
         self.m = len(self.labels)
 
     # ---------------------------------------------------------------------------------------- conversions
@@ -206,7 +217,7 @@ class Domain:
             c = lambda e: W[:, self.ix[e]]                                   # noqa: E731
             al = c("Al")
             G[:, j] = np.minimum(_relu(al - 3.0), c("Cr") + c("Nb"))
-            G[:, j + 1] = np.minimum(_relu(al - 3.0), c("Si"))
+            G[:, j + 1] = np.minimum(_relu(al - self.si_al), c("Si"))
             G[:, j + 2] = np.where(c("Nb") > 0, 0.0, _relu(c("Si") - 0.1))
             G[:, j + 3] = np.minimum(_relu(al - 7.0), _relu(c("Fe") - c("Ni")))
             G[:, j + 4] = np.minimum(_relu(1.5 - al), _relu(c("Fe") - 2.3))
@@ -236,16 +247,17 @@ class Domain:
                 bad.append(lab)
         if self.cu and not relax:
             g = {e: W[self.ix[e]] for e in self.elements}
+            R = self.cu_rules
             if not (g["Al"] <= 3 or (g["Cr"] == 0 and g["Nb"] == 0)):
-                bad.append(CU_RULES[0])
-            if not (g["Al"] <= 3 or g["Si"] == 0):
-                bad.append(CU_RULES[1])
+                bad.append(R[0])
+            if not (g["Al"] <= Fraction(self.si_al) or g["Si"] == 0):
+                bad.append(R[1])
             if not (g["Si"] <= Fraction(0.1) or g["Nb"] > 0):
-                bad.append(CU_RULES[2])
+                bad.append(R[2])
             if not (g["Al"] <= 7 or g["Ni"] >= g["Fe"]):
-                bad.append(CU_RULES[3])
+                bad.append(R[3])
             if not (g["Al"] >= Fraction(1.5) or g["Fe"] <= Fraction(2.3)):
-                bad.append(CU_RULES[4])
+                bad.append(R[4])
         for j, v in enumerate(self.proc):
             x = float(z[self.E + j])
             if not (v.lo <= x <= v.hi):
@@ -460,9 +472,12 @@ class Domain:
                 ineq.append((c, float(rhs)))
                 self._nat.append((cn, float(rhs)))
             g = {e: W[ix[e]] for e in self.elements}
-            s1 = bool(g["Cr"] > 0 or g["Nb"] > 0 or g["Si"] > 0)
+            s1 = bool(g["Cr"] > 0 or g["Nb"] > 0)
             if s1:
                 lin({"Al": 1.0}, 3.0)
+            s1b = bool(g["Si"] > 0)
+            if s1b:
+                lin({"Al": 1.0}, self.si_al)
             s2 = bool(g["Si"] > 0 and not g["Nb"] > 0)
             if s2:
                 lin({"Si": 1.0}, 0.1)
@@ -476,7 +491,7 @@ class Domain:
                 lin({"Fe": 1.0}, 2.3)
             else:
                 lin({"Al": -1.0}, -1.5)
-            sides = (s1, s2, s3, s4)
+            sides = (s1, s1b, s2, s3, s4)
         self.last_sides_nat = list(self._nat)
         if not self.cu:
             self.last_sides_nat = []
@@ -648,7 +663,8 @@ class Post:
         return Post(np.vstack([self.X, Xn]), np.concatenate([self.Yt, yt]), self.ls, self.os, self.noise, self.c,
                     self.m_ot, self.s_ot, self.ymean, self.ystd, self.kernel)
 
-    def _post_t(self, U):
+    def _draws_t(self, U):
+        """Each draw's posterior mean and variance (S, N), in the GP's transformed units."""
         U = np.atleast_2d(np.asarray(U, float))
         mus, vs = [], []
         for s in range(len(self.os)):
@@ -656,9 +672,18 @@ class Post:
             mus.append(self.c[s] + Ks @ self.alpha[s])
             V = Ks @ self.Kinv[s].T
             vs.append(np.maximum(self.os[s] - (V * V).sum(1), 0.0))
-        mu, var = np.array(mus), np.array(vs)
+        return np.array(mus), np.array(vs)
+
+    def _post_t(self, U):
+        mu, var = self._draws_t(U)
         m = mu.mean(0)
         return m, (var + mu ** 2).mean(0) - m ** 2
+
+    def predict_draws(self, U):
+        """Each draw's posterior mean and standard deviation (S, N), in the utility's units."""
+        mu, var = self._draws_t(U)
+        sc = self.s_ot * self.ystd
+        return (mu * self.s_ot + self.m_ot) * self.ystd + self.ymean, np.sqrt(np.maximum(var, 1e-12)) * sc
 
     def predict(self, U):
         """Posterior mean and standard deviation in the utility's units at GP inputs U (N, d)."""
@@ -676,8 +701,8 @@ class Post:
                                alpha=[torch.as_tensor(a, dtype=dt) for a in self.alpha])
         return self._torch
 
-    def predict_torch(self, U):
-        """The same posterior in torch, differentiable in U (N, d)."""
+    def predict_torch(self, U, draws: bool = False):
+        """The same posterior in torch, differentiable in U (N, d); ``draws``: each draw's (S, N)."""
         import torch
         T = self._t()
         mus, vs = [], []
@@ -695,9 +720,11 @@ class Post:
             V = torch.linalg.solve_triangular(T["L"][s], Ks.T, upper=False)
             vs.append((self.os[s] - (V * V).sum(0)).clamp_min(0.0))
         mu, var = torch.stack(mus), torch.stack(vs)
+        sc = self.s_ot * self.ystd
+        if draws:
+            return (mu * self.s_ot + self.m_ot) * self.ystd + self.ymean, torch.sqrt(var.clamp_min(1e-12)) * sc
         m = mu.mean(0)
         v = (var + mu ** 2).mean(0) - m ** 2
-        sc = self.s_ot * self.ystd
         return (m * self.s_ot + self.m_ot) * self.ystd + self.ymean, torch.sqrt(v.clamp_min(1e-12)) * sc
 
 
@@ -721,12 +748,24 @@ class LogEIPerCost:
     lists its elements in."""
 
     kind = "log_ei_per_usd"
+    AVERAGE = True        # several draws (SAASBO's NUTS samples): EI averaged over the draws, as BoTorch's fully
+    #                       Bayesian models average an acquisition over their MCMC samples (not EI of the moment-matched
+    #                       mixture); one draw (GP-BO): plain EI
 
     def __init__(self, post: Post, best: float, cost: CostModel, dom: Domain):
         self.post0 = post
         self.post = post.permuted(dom.canon_cols)
         self.best, self.cost, self.dom = float(best), cost, dom
         self.n_eval = 0
+        self.S = len(self.post.os)
+
+    def _log_ei(self, F):
+        if self.S > 1 and self.AVERAGE:
+            from scipy.special import logsumexp
+            mu, sd = self.post.predict_draws(F)
+            return logsumexp(log_ei(mu, sd, self.best), axis=0) - math.log(self.S)
+        mu, sd = self.post.predict(F)
+        return log_ei(mu, sd, self.best)
 
     def __call__(self, Z, chunk: int = 2048) -> np.ndarray:
         """Exact values for designs Z (N, d) in their own units (the design as it would be made)."""
@@ -734,25 +773,29 @@ class LogEIPerCost:
         out = np.empty(len(Z))
         for i in range(0, len(Z), chunk):
             F = self.dom.features_canon(Z[i:i + chunk])
-            mu, sd = self.post.predict(F)
-            out[i:i + chunk] = log_ei(mu, sd, self.best) - np.log(self.cost(Z[i:i + chunk]))
+            out[i:i + chunk] = self._log_ei(F) - np.log(self.cost(Z[i:i + chunk]))
         self.n_eval += len(Z)
         return out
 
     def parts(self, Z) -> dict:
         Z = np.atleast_2d(np.asarray(Z, float))
-        mu, sd = self.post.predict(self.dom.features_canon(Z))
-        le = log_ei(mu, sd, self.best)
-        return dict(mu=mu, sd=sd, log_ei=le, cost=self.cost(Z))
+        F = self.dom.features_canon(Z)
+        mu, sd = self.post.predict(F)
+        return dict(mu=mu, sd=sd, log_ei=self._log_ei(F), cost=self.cost(Z))
 
     def torch_unit(self, X):
         """Values at alphabetical unit vectors X (N, d), differentiable (the polish works in these coordinates; they
         are the GP's inputs in alphabetical order)."""
         import torch
         hi = torch.as_tensor(self.dom.hi, dtype=X.dtype)
-        mu, sd = self.post.predict_torch(X)
         self.n_eval += len(X)
-        return log_ei(mu, sd, self.best) - torch.log(self.cost.torch(X[:, :self.dom.E] * hi))
+        if self.S > 1 and self.AVERAGE:
+            mu, sd = self.post.predict_torch(X, draws=True)
+            le = torch.logsumexp(log_ei(mu, sd, self.best), dim=0) - math.log(self.S)
+        else:
+            mu, sd = self.post.predict_torch(X)
+            le = log_ei(mu, sd, self.best)
+        return le - torch.log(self.cost.torch(X[:, :self.dom.E] * hi))
 
 
 # ================================================================================================== the GA (pymoo)

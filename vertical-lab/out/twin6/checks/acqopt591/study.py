@@ -7,6 +7,8 @@ the value ``gpbo_ga`` maximizes and, up to the clamp, what ``gpbo`` ranks by) is
 * ``list384``: round 6's ``pool`` (192 designs from ``Space.sample``, 192 ``perturb_design`` moves around the best
   six results and the soundest parts), a fresh draw per repeat; repeat ``old`` is the list the planner itself scored;
 * ``list65k``: the same recipe at 65,536 designs (32,768 + 32,768);
+* ``uniform384``, ``uniform65k``: random search, the baseline every comparison shows: 384 or 65,536 designs uniform
+  on the same constrained region the GA searches (``Domain.sample_uniform``), the best taken;
 * ``ga``: the GA alone (``acqopt.optimize`` without the polish), 96 x 60;
 * ``ga_polish``: the GA and the gradient polish (``gpbo_ga``'s search);
 * ``grad_relaxed``: BoTorch's ``optimize_acqf`` alone (16 restarts from 1,024 raw samples) on the problem without the
@@ -49,8 +51,8 @@ sys.path.insert(0, str(VL))
 
 ROWS = HERE / "study.jsonl"
 LOGS = HERE / "logs"
-METHODS = ("list384", "list65k", "ga", "ga_polish", "grad_relaxed")
-SLOW = ("list65k", "grad_relaxed")       # 15-40 s a repeat on a loaded runner: the first SLOW_REPS repeats only
+METHODS = ("list384", "list65k", "uniform384", "uniform65k", "ga", "ga_polish", "grad_relaxed")
+SLOW = ("list65k", "uniform65k", "grad_relaxed")   # 15-40 s a repeat on a loaded runner: the first SLOW_REPS only
 SLOW_REPS = 2
 T_REPS = 8
 D_TAKEN = 0.03                           # gpbo_ga._Opt.D_TAKEN
@@ -83,7 +85,7 @@ def true_score(key, seed, design, reps=T_REPS):
     return float(np.mean(us)), float(np.std(us))
 
 
-def one_snapshot(path, reps=5, keep_log=True):
+def one_snapshot(path, reps=5, keep_log=True, methods=None):
     import torch
     torch.set_num_threads(1)
     from twin import spaces
@@ -126,17 +128,18 @@ def one_snapshot(path, reps=5, keep_log=True):
 
     # the old planner's own list and picks
     clock["c0"] = time.process_time()
-    P = snap["pool"]
-    v = np.where(keep(P), acq(P), -np.inf)
-    j = int(np.argmax(v))
-    row("list384", "old", P[j], v[j], snap.get("old_wall_s", 0.0), len(P),
-        dict(old_pick_value=float(acq(snap["picks"][:1])[0]) if len(snap["picks"]) else None,
-             old_pick_taboo_ok=bool(keep(snap["picks"][:1])[0]) if len(snap["picks"]) else None,
-             frac_list_exact=float(np.mean([dom.check_exact(z) == [] for z in P])),
-             frac_list_taboo_ok=float(np.mean(keep(P)))))
+    if methods is None:
+        P = snap["pool"]
+        v = np.where(keep(P), acq(P), -np.inf)
+        j = int(np.argmax(v))
+        row("list384", "old", P[j], v[j], snap.get("old_wall_s", 0.0), len(P),
+            dict(old_pick_value=float(acq(snap["picks"][:1])[0]) if len(snap["picks"]) else None,
+                 old_pick_taboo_ok=bool(keep(snap["picks"][:1])[0]) if len(snap["picks"]) else None,
+                 frac_list_exact=float(np.mean([dom.check_exact(z) == [] for z in P])),
+                 frac_list_taboo_ok=float(np.mean(keep(P)))))
     logs = {}
     for rep in range(reps):
-        for method in METHODS:
+        for method in (methods or METHODS):
             if method in SLOW and rep >= SLOW_REPS:
                 continue
             t0 = time.perf_counter()
@@ -150,6 +153,13 @@ def one_snapshot(path, reps=5, keep_log=True):
                 j = int(np.argmax(v))
                 row(method, rep, L[j], v[j], time.perf_counter() - t0, len(L),
                     dict(frac_list_exact=float(np.mean(dom.feasible(L))), frac_list_taboo_ok=float(np.mean(ok))))
+            elif method in ("uniform384", "uniform65k"):
+                n = 384 if method == "uniform384" else 65536
+                L = dom.sample_uniform(n, np.random.default_rng([1000 * rep + 7, 384]))
+                ok = keep(L)
+                v = np.where(ok, acq(L), -np.inf)
+                j = int(np.argmax(v))
+                row(method, rep, L[j], v[j], time.perf_counter() - t0, len(L), dict(frac_list_taboo_ok=float(np.mean(ok))))
             elif method in ("ga", "ga_polish"):
                 cfg = AO.GAConfig(keep_log=keep_log and rep == 0)
                 r = AO.optimize(acq, dom, snap["seedZ"], seed=rep, cfg=cfg, polish_on=(method == "ga_polish"),
@@ -199,25 +209,31 @@ def pick_snapshots(snap_dir, per_run):
     return out
 
 
-def run(snap_dir, per_run=6, reps=5, workers=2):
+def run(snap_dir, per_run=6, reps=5, workers=2, methods=None):
+    """Every method at every decision point not yet in ``study.jsonl``; with ``methods``, only those methods, at every
+    decision point that lacks them (to add a method to a finished study)."""
     paths = pick_snapshots(snap_dir, per_run)
     done = set()
     if ROWS.exists():
-        done = {json.loads(l)["snap"] for l in open(ROWS)}
-    todo = [p for p in paths if p.name not in done]
+        done = {(r["snap"], r["method"]) for r in map(json.loads, open(ROWS))}
+    if methods:
+        todo = [p for p in paths if any((p.name, m) not in done for m in methods)]
+    else:
+        todo = [p for p in paths if p.name not in {sn for sn, _ in done}]
     print(len(paths), "decision points,", len(todo), "to do", flush=True)
     with ProcessPoolExecutor(workers) as ex:
-        for rows in ex.map(one_snapshot, todo, [reps] * len(todo)):
+        for rows in ex.map(one_snapshot, todo, [reps] * len(todo), [True] * len(todo), [methods] * len(todo)):
             with open(ROWS, "a") as fh:
                 for r in rows:
                     fh.write(json.dumps(r) + "\n")
             r0 = rows[0]
-            print(r0["snap"], {m: round(np.mean([r["value"] for r in rows if r["method"] == m]), 3) for m in METHODS},
-                  flush=True)
+            print(r0["snap"], {m: round(np.mean([r["value"] for r in rows if r["method"] == m]), 3)
+                               for m in (methods or METHODS) if any(r["method"] == m for r in rows)}, flush=True)
 
 
 # ================================================================================================== the report
-LABEL = {"list384": "old list (384)", "list65k": "list of 65,536", "ga": "GA alone", "ga_polish": "GA + gradient polish",
+LABEL = {"list384": "old list (384)", "list65k": "list of 65,536", "uniform384": "random search (384)",
+         "uniform65k": "random search (65,536)", "ga": "GA alone", "ga_polish": "GA + gradient polish",
          "grad_relaxed": "gradients, no element limit"}
 INK, INK2, GRID, BLUE, GRAY = "#191919", "#666666", "#e6e6e6", "#257de0", "#9c9c9c"
 
@@ -503,4 +519,6 @@ if __name__ == "__main__":
                 kw["reps"] = int(a[i + 1])
             if x == "--workers":
                 kw["workers"] = int(a[i + 1])
+            if x == "--methods":
+                kw["methods"] = tuple(a[i + 1].split(","))
         run(a[1], **kw)

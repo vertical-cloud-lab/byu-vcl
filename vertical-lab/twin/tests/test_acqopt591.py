@@ -58,19 +58,37 @@ CFG = AO.GAConfig(pop=64, gens=50)
 
 
 # ------------------------------------------------------------------------------------------------ the limits
-@pytest.mark.parametrize("key", ["flaime_al", "onr_cu"])
-def test_limits_are_the_space_rules_plus_the_element_count(key):
+def _proposal_check(sp, d, si_al):
+    """``Space.check``, with copper's silicon rule as the proposal's table has it (Si only where Al <= si_al)."""
+    bad = sp.check(d)
+    if sp.key == "onr_cu":
+        bad = [b for b in bad if b != "Si only where Al <= 3"]
+        if not (d["Al"] <= si_al or d["Si"] == 0):
+            bad.append("Si")
+    return bad
+
+
+@pytest.mark.parametrize("key,opts", [("flaime_al", {}), ("onr_cu", {}), ("onr_cu", dict(si_al_max=3.0, k_range=(1, 6)))])
+def test_limits_are_the_space_rules_plus_the_element_count(key, opts):
+    """The limits are the Space's rules plus the element count. Copper by default: no element cap and silicon only
+    where Al is below 7 % (the proposal); with ``si_al_max=3.0, k_range=(1, 6)`` exactly the Space's (the old
+    planners')."""
     sp = spaces.SPACES[key]
-    dom = AO.Domain(sp)
+    dom = AO.Domain(sp, **opts)
+    if key == "onr_cu":
+        assert dom.k_range == (opts.get("k_range") or (1, 8))
     rng = np.random.default_rng(0)
     U = rng.random((3000, dom.d))
-    U[:, :dom.E] *= rng.random((3000, dom.E)) < 0.4
+    U[:, :dom.E] *= rng.random((3000, dom.E)) < (0.6 if key == "onr_cu" and not opts else 0.4)
     Z = dom.from_unit(U)
     Z[:, :dom.E][(Z[:, :dom.E] > 0) & (Z[:, :dom.E] < dom.floor)] = 0.0
     mine = dom.feasible(Z)
-    theirs = np.array([not sp.check(dom.to_design(z)) and dom.k_range[0] <= dom.counts(z)[0] <= dom.k_range[1]
-                       for z in Z])
+    theirs = np.array([not _proposal_check(sp, dom.to_design(z), dom.si_al) and
+                       dom.k_range[0] <= dom.counts(z)[0] <= dom.k_range[1] for z in Z])
     assert (mine == theirs).all()
+    if key == "onr_cu" and not opts:                   # designs the proposal allows and the Space doesn't
+        assert any(dom.counts(z)[0] > 6 for z in Z[mine])
+        assert any(3 < z[dom.ix["Al"]] < 7 and z[dom.ix["Si"]] > 0 for z in Z[mine])
     assert 0.2 < mine.mean() < 0.95
     exact = np.array([not dom.check_exact(z) for z in Z[:400]])
     assert (exact == mine[:400]).all()
@@ -247,7 +265,7 @@ def test_returned_designs_meet_every_limit_exactly(key):
     for seed in range(2):
         r = AO.optimize(acq, dom, Z[np.argsort(-y)[:6]], seed=seed, cfg=AO.GAConfig(pop=48, gens=20, polish_top=2))
         for z in [r["z"], r["ga_z"]]:
-            assert dom.check_exact(z) == [] and sp.check(dom.to_design(z)) == []
+            assert dom.check_exact(z) == [] and _proposal_check(sp, dom.to_design(z), dom.si_al) == []
             assert dom.k_range[0] <= dom.counts(z)[0] <= dom.k_range[1]
             assert np.all((z[:dom.E] == 0) | (z[:dom.E] >= dom.floor))
         assert r["value"] == float(acq(r["z"][None])[0])          # the value is the returned design's own
@@ -378,7 +396,7 @@ def test_to_grid_keeps_every_limit(key):
         plain[:dom.E] = [round(float(w), 3) for w in z[:dom.E]]
         broke += bool(dom.check_exact(plain))
         g = dom.to_grid(z)
-        assert g is not None and dom.check_exact(g) == [] and sp.check(dom.to_design(g)) == []
+        assert g is not None and dom.check_exact(g) == [] and _proposal_check(sp, dom.to_design(g), dom.si_al) == []
         assert all(round(float(w), 3) == w for w in g[:dom.E])
         k = int(dom.counts(z)[0])                     # a cap's sum grows by at most half a thousandth a member
         assert np.max(np.abs(g[:dom.E] - z[:dom.E])) <= 0.0005 + 0.001 * math.ceil(0.5 * k) + 1e-12
@@ -401,3 +419,45 @@ def test_net_ga_pieces():
     lin = net_ga._Linear(f, dom, {v.name: v.lo for v in spaces.CU.process})
     Z = dom.sample_uniform(20, rng)
     assert np.allclose(lin(Z), [f(dom.to_design(z)) for z in Z], rtol=1e-12)
+
+
+def test_no_design_without_work_stays_pending():
+    """gpbo_ga's designs in flight come from the engine's pending work and the planner's queued steps, by design id:
+    a design whose powder came out short or whose part was unsound, with nothing left to do and no result, is failed,
+    never pending (GP-BO's own inflight_x keeps such a design forever: issue 591)."""
+    from twin.opt import gpbo_ga
+    pol = gpbo_ga.make("gpbo_ga", "flaime_al", 0)
+    pol.todo = [dict(kind="print", lot="L5")]                                   # queued by advance2
+    v = dict(pending=[dict(kind="powder", key=("design", "d2"), t=0.0),          # powder running
+                      dict(kind="test", key=("build", "B3"), t=0.0)],            # its part in test
+             lots={"L1": dict(design="d1", remaining_g=10.0), "L3": dict(design="d3", remaining_g=0.0),
+                   "L4": dict(design="d4", remaining_g=0.0), "L5": dict(design="d5", remaining_g=50.0),
+                   "L6": dict(design="d6", remaining_g=0.0)},
+             builds={"B3": dict(design="d3", lot="L3"), "B4": dict(design="d4", lot="L4"),
+                     "B6": dict(design="d6", lot="L6", skip=True)},
+             deposits={})
+    obs = [("d4", 0.5)]
+    inflight, failed = pol.work_state(v, obs)
+    assert inflight == ["d2", "d3", "d5"]
+    assert failed == ["d1", "d6"]                                               # no work left, no result
+    assert not set(failed) & set(inflight) and "d4" not in inflight + failed
+    pol.todo = []
+    v["pending"] = []                                                           # everything has ended
+    inflight, failed = pol.work_state(v, obs)
+    assert inflight == [] and failed == ["d1", "d2", "d3", "d5", "d6"]         # d2's powder ended without a lot
+
+
+def test_new_planners_never_cap_their_gp():
+    """Past ``max_n`` rows ``Node.fit`` returns early on every later call; gpbo_ga's GP has no cap, so a new row
+    always reaches it."""
+    from twin.opt import gpbo_ga
+    pol = gpbo_ga.make("gpbo_ga", "flaime_al", 0)
+    pol._setup_opt()
+    assert pol.node.max_n is None
+    rng = np.random.default_rng(0)
+    X = rng.random((602, pol.space.dim))
+    y = rng.random(602)
+    pol.node.fit(X[:601], y[:601])
+    n0 = pol.node.n
+    pol.node.fit(X, y)
+    assert n0 == 601 and pol.node.n == 602

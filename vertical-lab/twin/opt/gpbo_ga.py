@@ -56,7 +56,7 @@ from twin.opt import acqopt as AO
 from twin.opt import policies2 as P2
 from twin.opt import policies3 as P3
 
-POLICIES = ("gpbo_ga", "saasbo_ga")
+POLICIES = ("gpbo_ga", "saasbo_ga", "random_uniform")
 WHY = "log EI per $, optimized over the whole space (GA + gradient polish; kriging believer)"
 
 # A decision's computing time on the reference machine (twin/opt/think6.py ``REF``), from the work it did, in two
@@ -125,6 +125,9 @@ class _Opt:
     N_SEED_OBS = 8
     FLAT = 1e-9                   # results whose range is at most this carry no ranking (all equal)
     D_TAKEN, D_BATCH = 0.03, 0.08  # net3's distances (composition features) to designs made or in flight, and in a batch
+    # A design started whose work has ended without a final result (a bad powder, an unsound part, a deposit dropped
+    # at its screen) enters the GP at this utility, the score a part that fails gets (None: left out, as before)
+    FAILED_U = 0.0
     # Before the first results that differ, the old planner's own designs (True), or uniform space-filling ones (False:
     # in the automated lab, seed 0, those scored 0 for more than 280 days, where the old planner, whose clamped EI per
     # dollar picks the cheapest, leanest designs of its list, had a result to learn from at day 154)
@@ -137,7 +140,10 @@ class _Opt:
             self.log = _Logger(self)
             self.opt_rng = np.random.default_rng([int(self.seed), 591, 3 if self.al else 5])
             self.n_dec = 0
-            self.counts = dict(decisions=0, picks=0, polished=0, ga_only=0, none=0, off_grid=0, evals=0)
+            self.counts = dict(decisions=0, picks=0, polished=0, ga_only=0, none=0, off_grid=0, evals=0, failed=0,
+                               inflight=0, stale_private=0)
+        if getattr(self, "node", None) is not None:
+            self.node.max_n = None          # no silent cap: past max_n rows Node.fit stops learning (issue 591's audit)
 
     def _uniform(self, n, seed):
         self._setup_opt()
@@ -152,6 +158,41 @@ class _Opt:
         ranked += [d for d in self.sound_parents(v) if d not in ranked]
         Z = [dom.from_design(v["design_inputs"][d]) for d in ranked]
         return np.array(Z) if Z else np.zeros((0, dom.d))
+
+    @staticmethod
+    def _design_of(v, f, ident):
+        """The design id an action's target belongs to (``Campaign.akey``'s (artifact type, id))."""
+        if f == "design":
+            return ident
+        rec = {"lot": v["lots"], "into": v["lots"], "build": v["builds"], "deposit": v["deposits"]}.get(f, {}).get(ident)
+        return rec.get("design") if rec else None
+
+    def work_state(self, v, obs, acts=()):
+        """Which designs are in flight and which have failed, by design id, from the engine's own list of pending work
+        (``v["pending"]``: an action on the design, or on one of its lots, builds or deposits) and the steps this
+        planner has queued (``todo``, after ``advance2``) or is returning now. In flight: work left and no final
+        result. Failed: started (a lot made, or its powder seen pending) with no work left and no final result. GP-BO's own
+        ``inflight_x`` drops a design only when a result for its recipe comes back, so a design that fails on the way
+        stays pending forever (issue 591); this replaces it."""
+        live = set()
+        for p in v.get("pending", []):
+            k = p.get("key")
+            if k is not None:
+                live.add(self._design_of(v, k[0], k[1]))
+        for a in list(self.todo) + list(acts):
+            for f in ("into", "lot", "build", "deposit"):
+                if a.get(f) is not None:
+                    live.add(self._design_of(v, f, a[f]))
+                    break
+        live.discard(None)
+        ever = self.__dict__.setdefault("_started_ids", set())           # a powder that ends without a lot is failed too
+        ever |= {L["design"] for L in v["lots"].values()} | \
+            {p["key"][1] for p in v.get("pending", []) if p.get("key") is not None and p["key"][0] == "design"}
+        started = ever
+        done = {d for d, _ in obs}
+        inflight = sorted(live - done, key=str)
+        failed = sorted(started - live - done, key=str)
+        return inflight, failed
 
     def _informative(self, v):
         """Whether the acquisition can rank designs: at least four results, not all the same, initial designs made."""
@@ -202,22 +243,32 @@ class _Opt:
             self.counts["flat"] = self.counts.get("flat", 0) + (len(obs) >= 4)
             return acts + [P2._ann(self.powder_action(d, v=v), why + " (uniform on the feasible region)")
                            for d in more]
-        state = (len(obs), tuple(sorted(self.inflight_x)))
+        # designs in flight and designs failed, by id, from the engine's pending work (not GP-BO's inflight_x, which
+        # keeps a failed design forever); a failed design is a result at FAILED_U
+        inflight, failed = self.work_state(v, obs, acts)
+        self.counts["failed"], self.counts["inflight"] = len(failed), len(inflight)
+        self.counts["stale_private"] = max(len(self.inflight_x) - len(inflight), 0)
+        self._work_rec = dict(n_obs=len(obs), n_failed=len(failed), n_inflight=len(inflight),
+                              n_inflight_private=len(self.inflight_x), failed=[str(d) for d in failed],
+                              failed_u=self.FAILED_U)
+        state = (len(obs), tuple(inflight), tuple(failed))
         if getattr(self, "_cache_state", None) == state and self._cache:
             return acts + [dict(a) for a in self._cache[:n - len(acts)]]
         t0 = time.perf_counter()
         dom = self.dom
-        X = np.array([self.space.encode(v["design_inputs"][d]) for d, _ in obs])
-        y = np.array([u for _, u in obs])
+        rows = [(d, u) for d, u in obs] + ([(d, self.FAILED_U) for d in failed] if self.FAILED_U is not None else [])
+        X = np.array([self.space.encode(v["design_inputs"][d]) for d, _ in rows])
+        y = np.array([u for _, u in rows], float)
         self.node.fit(X, y)
         t_fit = time.perf_counter() - t0
         post = AO.Post.from_node(self.node)
-        Xp = np.array(list(self.inflight_x.values())) if self.inflight_x else np.zeros((0, X.shape[1]))
+        Xp = np.array([self.space.encode(v["design_inputs"][d]) for d in inflight]) if inflight else \
+            np.zeros((0, X.shape[1]))
         if len(Xp):
             post = post.with_rows(Xp, post.predict(Xp)[0])           # the kriging believer
         post0 = post
         cost = AO.CostModel.from_view(self, v, dom, self.opt_rng)
-        best = float(y.max())
+        best = float(max(u for _, u in obs))
         seedZ = self._seeds(v, obs)
         n0 = len(acts)
         picks, logs, picked = [], [], []
@@ -288,7 +339,8 @@ class _Opt:
                               m_ot=post0.m_ot, s_ot=post0.s_ot, ymean=post0.ymean, ystd=post0.ystd),
                    cost=cost.state(), cfg=self.cfg.state(), picks=picks, n_eval=int(n_eval), fit_s=round(t_fit, 4),
                    wall_s=round(wall, 4), retries=post0.retries, versions=_versions(),
-                   elements=self.dom.elements, process=[p.name for p in self.dom.proc])
+                   elements=self.dom.elements, process=[p.name for p in self.dom.proc],
+                   **getattr(self, "_work_rec", {}))
         arr = dict(X=X.astype(np.float64), y=y.astype(np.float64), Xp=np.asarray(Xp, np.float64),
                    post_X=post0.X, post_Yt=post0.Yt, seeds=np.asarray(seedZ, np.float64))
         for i, lg in enumerate(logs):
@@ -306,6 +358,25 @@ class _Opt:
 
 class GPBOGA(_Opt, P3.GPBO3):
     name = "gpbo_ga"
+
+
+class RandomUniform(_Opt, P3.GPBO3):
+    """Random search, the baseline every comparison shows (Sterling, issue 591): each new design drawn uniformly from
+    the same constrained region the new planners search (``Domain.sample_uniform``: the element count, the floor, the
+    caps, copper's rules, every process setting), on the lab's 0.001 wt% grid, up to ``N_PICK`` a call as the planners
+    propose, while the money allows. No model and no reference seeds; every step after the powder is GP-BO's."""
+    name = "random_uniform"
+
+    def propose(self, v, n):
+        self._setup_opt()
+        self.advance2(v)
+        acts = self.take(n)
+        if len(acts) >= n or not self.can_start_new(v):
+            return acts[:n]
+        more = self._uniform(min(n - len(acts), self.N_PICK), int(self.opt_rng.integers(1 << 30)))
+        self.counts["picks"] += len(more)
+        return acts + [P2._ann(self.powder_action(d, v=v), "random search (uniform on the feasible region)")
+                       for d in more]
 
 
 def _saas_cls():
@@ -339,6 +410,8 @@ def _saas_cls():
 def make(name, key, seed, crucible=None):
     if name == "gpbo_ga":
         return GPBOGA(key, seed, crucible)
+    if name == "random_uniform":
+        return RandomUniform(key, seed, crucible)
     if name == "saasbo_ga":
         return _saas_cls()(key, seed, crucible)
     raise ValueError(name)
