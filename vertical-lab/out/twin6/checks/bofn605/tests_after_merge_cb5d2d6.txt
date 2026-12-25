@@ -1,0 +1,30 @@
+................                                                         [100%]
+=============================== warnings summary ===============================
+twin/tests/test_bofn7.py::test_bofn7_models_keep_every_row_and_condition_between_refits
+  /tmp/venv/lib/python3.14/site-packages/botorch/models/utils/assorted.py:276: InputDataWarning: Data (input features) is not contained to the unit cube. Please consider min-max scaling the input data.
+    check_min_max_scaling(
+
+twin/tests/test_bofn7.py::test_bofn7_runs_on_a_view_with_no_campaign_behind_it
+twin/tests/test_bofn7.py::test_bofn7_resumes_from_a_pickle_to_the_same_picks
+twin/tests/test_bofn7.py::test_bofn7_takes_round8s_rerun_switches
+twin/tests/test_bofn7.py::test_bofn7_takes_round8s_rerun_switches
+  /tmp/venv/lib/python3.14/site-packages/botorch/models/utils/assorted.py:279: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.], dtype=torch.float64), mean = tensor([0.], dtype=torch.float64)).Please consider scaling the input to zero mean and unit variance.
+    check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+
+twin/tests/test_bofn7.py::test_bofn7_runs_on_a_view_with_no_campaign_behind_it
+twin/tests/test_bofn7.py::test_bofn7_resumes_from_a_pickle_to_the_same_picks
+twin/tests/test_bofn7.py::test_bofn7_takes_round8s_rerun_switches
+twin/tests/test_bofn7.py::test_bofn7_takes_round8s_rerun_switches
+  /tmp/venv/lib/python3.14/site-packages/botorch/models/utils/assorted.py:279: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.5164], dtype=torch.float64), mean = tensor([0.6667], dtype=torch.float64)).Please consider scaling the input to zero mean and unit variance.
+    check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+
+twin/tests/test_bofn7.py::test_bofn7_runs_on_a_view_with_no_campaign_behind_it
+twin/tests/test_bofn7.py::test_bofn7_resumes_from_a_pickle_to_the_same_picks
+twin/tests/test_bofn7.py::test_bofn7_takes_round8s_rerun_switches
+twin/tests/test_bofn7.py::test_bofn7_takes_round8s_rerun_switches
+  /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py:645: UserInputWarning: Using an input transform with `SingleTaskVariationalGP`. If this model is trained in minibatches, a input transform with learnable parameters would update its parameters for each minibatch, which is undesirable. If you do intend to train in minibatches, we recommend you not use a input transform and instead pre-transform your whole data set before fitting the model.
+    mw = self.made_m.update(np.array(D.made[0]) if D.made[0] else np.zeros((0, self.dom.d)), np.array(D.made[1]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 13 warnings in 327.76s (0:05:27)
+exit 0

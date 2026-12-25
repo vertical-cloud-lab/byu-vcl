@@ -337,3 +337,70 @@ def test_bofn7_node_rows_carry_the_settings_they_were_made_at():
     with_powder = [x for lid, x in made if v["lots"][lid]["measured"]["cut_g"] > 30]
     assert np.allclose(np.array(N.rows["p_ox"][0]), np.array(with_powder))
     assert len(D.made[1]) == 6 and len(N.rows["p_ox"][2]) == len(with_powder) == 4
+
+
+# ------------------------------------------------------------------------------------- round 8's switches (PR 604)
+def test_bofn7_takes_round8s_rerun_switches():
+    """Round 8's switches for the rerun reach bofn7 as they reach gpbo7, so the two keep differing only in the network:
+    copper's liquidus cap is a limit of the same search domain, ``REFIT_GROWTH_BY`` sets a node's refit growth by name,
+    ``WARM_GENS`` warm-starts a decision's later picks. ``CU_CENSORED``, which the network can't carry, stops a copper
+    run at its first decision rather than letting the two differ silently."""
+    cu, g = BF.make("bofn7", "onr_cu", 0), bo7.make("gpbo7", "onr_cu", 0)
+    for p in (cu, g):
+        p.CU_LIQUIDUS_CAP = True
+        p._setup_opt()
+    assert cu.dom.labels == g.dom.labels and cu.dom.labels[-1].startswith("liquidus <= 1250")
+    off = BF.make("bofn7", "onr_cu", 0)
+    off._setup_opt()
+    assert off.dom.bb == [] and off.dom.m == cu.dom.m - 1
+    al = BF.make("bofn7", "flaime_al", 0)
+    al.REFIT_GROWTH_BY = {"log_por": 0.05}
+    al._setup_opt()
+    assert al.nfits["log_por"].growth == 0.05 and al.nfits["log_crack"].growth == al.REFIT_GROWTH == 0.10
+    pol = _small_bofn7()
+    pol.WARM_GENS = 2
+    pol.propose(_al_view(), 3)
+    assert pol.counts.get("warm", 0) >= 1
+    cold = _small_bofn7()
+    cold.propose(_al_view(), 3)
+    assert cold.counts.get("warm", 0) == 0
+    bad = BF.make("bofn7", "onr_cu", 0)
+    bad.CU_CENSORED = True
+    with pytest.raises(NotImplementedError):
+        bad._setup_opt()
+
+
+def _cu_net_view():
+    """Round 8's copper view (eight tested large deposits, three coupons without a day-30 result) with each lot's powder
+    measured and each design's open calculation back, so every copper node has rows. Synthetic numbers throughout."""
+    from twin.tests.test_round8 import _cu_view
+    v = _cu_view()
+    r = np.random.default_rng(2)
+    for L in v["lots"].values():
+        L["measured"].update(oxygen_ppm=float(r.uniform(200, 800)),
+                             sem=dict(satellite_frac=float(r.uniform(0.05, 0.3)), sphericity=0.9))
+    for did in v["designs"]:
+        v["sims"].append(dict(kind="sim_open", design=did, proc={}, t=0.0,
+                              out=dict(freezing_range_K=float(r.uniform(20, 80)), beta_900=float(r.uniform(0, 0.3)),
+                                       kappa_700=float(r.uniform(0, 0.1)), liquidus_C=float(r.uniform(1030, 1100)))))
+    return v
+
+
+def test_bofn7_copper_decision_meets_the_liquidus_cap():
+    """A copper decision through the whole network (four CALPHAD nodes, powder, part, strength, elongation and the
+    corrosion rate), with round 8's liquidus cap on: every new design meets every limit exactly and has a liquidus,
+    as the funnel's screen computes it, at or under 1,250 degC; every node took the view's rows."""
+    from twin.tests.test_round8 import _screen_liquidus
+    pol = BF.make("bofn7", "onr_cu", 0)
+    pol.GA = dict(pop=16, gens=3, n_seed=4, polish_top=0, polish_rand=0, polish_iter=5)
+    pol.init = []
+    pol.CU_LIQUIDUS_CAP = True
+    acts = pol.propose(_cu_net_view(), 3)
+    new = [a for a in acts if a.get("kind") == "powder"]
+    assert len(new) == 3
+    assert all(not pol.dom.check_exact(pol.dom.from_design(a["design"])) for a in new)
+    assert all(_screen_liquidus(a["design"]) <= 1250.0 for a in new)
+    ld = pol.last_decision
+    assert all(ld["n_rows"][c] == 11 for c in ("c_fr", "c_b9", "c_k7", "c_tl", "p_ox", "p_sat"))
+    assert ld["n_rows"]["log_rate"] == 8 and ld["n_rows"]["ys"] >= 8
+    assert not [a for a in acts if a.get("kind") == "print"]            # copper: no reuse

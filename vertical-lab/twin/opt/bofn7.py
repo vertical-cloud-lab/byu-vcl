@@ -51,7 +51,10 @@ small deposit and then into the large one.
 **Everything else is ``gpbo7``'s** (``bo7._BO7`` and ``gpbo_ga._Opt``): the old planner's start until three tests, the
 daily plan, three picks a decision (each joining ``X_pending`` before the next), net3's distances, pending work from
 the engine by design id, refits at 10 % growth with ``condition_on_observations`` in between, no row cap, the same GA
-budget and the 0.001 wt% grid.
+budget and the 0.001 wt% grid. Round 8's switches for the rerun reach it the same way: ``gpbo_ga._Opt.CU_LIQUIDUS_CAP``
+(the search's domain is ``gpbo7``'s), ``bo7._BO7.WARM_GENS`` (the same warm start of a decision's later picks) and
+``bo7._BO7.REFIT_GROWTH_BY`` (by node name, e.g. ``log_por``). ``CU_CENSORED`` has no counterpart in the network, so
+``bofn7`` refuses to run copper with it on rather than differ from ``gpbo7`` silently (round 8 recommends it off).
 
 **Hand-written, one line each:**
 
@@ -455,10 +458,16 @@ class BOFN7(B7._BO7, P3.GPBO3):
 
     def _setup_opt(self):
         first = getattr(self, "nfits", None) is None
-        super()._setup_opt()
+        if self.CU_CENSORED and not self.al:
+            # round 8's censored copper coupons are rows of gpbo7's rate model; the network's rate node has no such
+            # rows, so with the switch on the two planners would differ in more than the network (round 8 recommends
+            # it off for the rerun)
+            raise NotImplementedError("bofn7 has no censored rows: switch CU_CENSORED off, or on for neither planner")
+        super()._setup_opt()               # gpbo7's: the domain (with round 8's CU_LIQUIDUS_CAP when on), the MBS cap
         if first:
             self.nodes, self.out = spec(self.dom, self.al)
-            self.nfits = {nd.name: NodeFit(nd.name, len(nd.cols), self.REFIT_GROWTH, self.REFIT_MIN,
+            grow = self.REFIT_GROWTH_BY or {}                  # round 8's per-quantity refit growth, by node name
+            self.nfits = {nd.name: NodeFit(nd.name, len(nd.cols), grow.get(nd.name, self.REFIT_GROWTH), self.REFIT_MIN,
                                            seed=int(self.seed) * 31 + 100 + i)
                           for i, nd in enumerate(self.nodes)}
             self.counts.update(reuse=0, reuse_cands=0, sims_asked=0, sims_rejected=0, net_skipped=0)
@@ -798,6 +807,7 @@ class BOFN7(B7._BO7, P3.GPBO3):
         acq = NetAcq(net, D.base, Xp, self.made_m, cost, dom, obj, cons, seed=int(self.opt_rng.integers(1 << 30)),
                      mc=self.MC)
         rcands = None
+        last_pop = None
         for i in range(self.N_PICK):
             if i:
                 acq = acq.with_pending(np.vstack([acq.Xp_kept.reshape(-1, dom.d)] + pend_new),
@@ -805,8 +815,15 @@ class BOFN7(B7._BO7, P3.GPBO3):
             gseed = int(self.opt_rng.integers(1 << 30))
             taboo = [(U_made, self.D_TAKEN), (dom.comp_u(np.array(picked)) if picked else np.zeros((0, dom.E)),
                                               self.D_BATCH)]
-            res = AO.optimize(acq, dom, seedZ, seed=gseed, cfg=self.cfg, exclude=np.array(picked) if picked else None,
+            cfg, seeds_i = self.cfg, seedZ
+            if self.WARM_GENS and last_pop is not None and len(last_pop):     # round 8's warm start, as gpbo7's
+                n_w = min(len(last_pop), self.cfg.pop - 4)
+                cfg = AO.GAConfig(**dict(self.GA, gens=int(self.WARM_GENS), n_seed=n_w))
+                seeds_i = last_pop[:n_w]
+                self.counts["warm"] = self.counts.get("warm", 0) + 1
+            res = AO.optimize(acq, dom, seeds_i, seed=gseed, cfg=cfg, exclude=np.array(picked) if picked else None,
                               taboo=taboo)
+            last_pop = res.get("pop")
             n_search += 1
             n_ga += res.get("ga_acq_evals", 0)
             z, new_val = res["z"], -np.inf

@@ -42,6 +42,11 @@ atomizer settings). Copper has no reuse: a copper lot goes to its small deposit 
 **Everything else is `gpbo7`'s:** the old planner's start until three tests, the daily plan, three picks a decision
 (each joining `X_pending` before the next), pending work from the engine by design id, refits at every 10 % more rows
 with `condition_on_observations` in between, no row cap, the same search over the same space (no prescreen).
+Round 8's switches for the rerun (PR 604's `cb5d2d6`) reach it the same way: `gpbo_ga._Opt.CU_LIQUIDUS_CAP` (the
+search's domain is `gpbo7`'s), `bo7._BO7.WARM_GENS` (the same warm start of a decision's later picks) and
+`bo7._BO7.REFIT_GROWTH_BY` (by node name, e.g. `log_por`). `CU_CENSORED` has no counterpart in the network, so `bofn7`
+refuses to run copper with it on rather than differ from `gpbo7` silently; round 8 recommends it off
+(`test_bofn7_takes_round8s_rerun_switches`).
 
 **Built-ins used:** `SingleTaskGP`, `fit_gpytorch_mll`, `Normalize`, `Standardize`, `condition_on_observations`,
 `qLogNoisyExpectedImprovement` (with `constraints=`, `X_pending`, `prune_baseline`), `GenericMCObjective`,
@@ -75,8 +80,9 @@ rows; `gpbo7` is charged 1. `bofn7` costs a GP posterior per node with parents f
 takes 11.8 times `gpbo7`'s (6.3 against 0.53 ms) and a gradient evaluation 3.8 times, so the charge is of the right
 size.
 
-**Tests:** [`twin/tests/test_bofn7.py`](../../../../twin/tests/test_bofn7.py), 14 tests, 2 minutes together
-(listed with the checklists below).
+**Tests:** [`twin/tests/test_bofn7.py`](../../../../twin/tests/test_bofn7.py), 16 tests, about 3 minutes together
+(listed with the checklists below). `test_bofn7_copper_decision_meets_the_liquidus_cap` is a full copper decision
+through all nine copper nodes: the paired runs below never got that far in copper (section 4).
 
 ## 2. No leaks: the CALPHAD node
 
@@ -157,7 +163,7 @@ inherits from `gpbo7` unchanged) or a count in this report shows it; "partly" sa
 | 1 | Acquisition gap to a strong reference search, with times | partly | The search is `gpbo7`'s (`acqopt.optimize`), checked by round 7 and round 8 on `gpbo7`'s acquisition. <!-- SEARCHGAP --> |
 | 2 | Every design meets every limit exactly; element order changes nothing | passes | New designs go through `gpbo7`'s `Domain.make_exact` and `check_exact` (`test_bofn7_runs_on_a_view_with_no_campaign_behind_it` checks every pick); a reprint changes only print settings, each inside its limit even when the search hands it a corner (`test_bofn7_reprint_settings_meet_every_limit`) |
 | 3 | Each model holds every result; new rows change it | passes | `test_bofn7_models_keep_every_row_and_condition_between_refits`: every node keeps every row; refits at 10 % growth, `condition_on_observations` in between |
-| 4 | Every failure reaches the model, or the report says why not | aluminum passes; copper partly | A lot that made no powder is a row of the "made" classifier only; a build that missed the density gate is a row of the part nodes, not of the properties (`test_bofn7_node_rows_carry_the_settings_they_were_made_at`, and the row counts in the sealed test). A row whose parent reading is missing (a lot whose powder is not measured yet) waits and is counted (`skipped` in each decision's log). Copper: a stopped coupon's interim corrosion readings are not a censored row, as in `gpbo7` |
+| 4 | Every failure reaches the model, or the report says why not | aluminum passes; copper partly | A lot that made no powder is a row of the "made" classifier only; a build that missed the density gate is a row of the part nodes, not of the properties (`test_bofn7_node_rows_carry_the_settings_they_were_made_at`, and the row counts in the sealed test). A row whose parent reading is missing (a lot whose powder is not measured yet) waits and is counted (`skipped` in each decision's log). Copper: a coupon's interim corrosion readings are not a row, as in `gpbo7` at the defaults; round 8's `CU_CENSORED` (recommended off) makes them censored rows of `gpbo7`'s rate model only, so `bofn7` refuses that switch for copper (`test_bofn7_takes_round8s_rerun_switches`) |
 | 5 | Each row carries the settings its result was made at | passes | Each part and property node's rows are `gpbo7`'s rows for that quantity, row for row; a lot's powder rows sit at the lot's own atomizer settings (`test_bofn7_node_rows_carry_the_settings_they_were_made_at`); the CALPHAD node's rows are the compositions made, each calculated once (`test_bofn7_asks_for_the_calculation_of_what_it_started_only`) |
 | 6 | Pending from the engine by design id; none without work; modeled | passes | `gpbo7`'s `work_state` (engine pending, by id); designs in flight are `X_pending` through the network; a reprint is pending at its own settings until its build is back and tested or skipped, and doesn't hold its design in flight (`test_bofn7_reprint_is_pending_until_its_build_is_back_and_tested`) |
 | 7 | Noise-free utility ranks alloys as the score does; constants sourced | as `gpbo7` | The objective and both constraints are `gpbo7`'s own objects (`test_bofn7_objective_and_constraints_are_gpbo7s`); round 7's step 6 has the ranking (aluminum exact, copper Spearman 0.88–0.94) |
@@ -167,7 +173,7 @@ inherits from `gpbo7` unchanged) or a count in this report shows it; "partly" sa
 | 11 | Fair starts, settings freedom, fidelity, thinking time, decision delays | partly | The same start, settings freedom, daily plan and search as `gpbo7`; its thinking time is charged at 12 (aluminum) or 11 (copper) draws against `gpbo7`'s 1 (section 1). Random search is charged none. No generated table |
 | 12 | Random search over the same space, at least 12 paired seeds, censored days to target | partly | Random search is in, over the same space, in both labs; two paired seeds per lab (a check, section 4) |
 | 13 | Reproduces from its seed; resumes to the same row | partly | Resumes from a `ckpt6` pickle to the same picks (test). As for every GP planner, runs do not reproduce across CPU models |
-| 14 | Each item a test that runs in seconds | partly | 14 tests in `test_bofn7.py` (2 minutes together, most in seconds); items 11 and 12 are not tests |
+| 14 | Each item a test that runs in seconds | partly | 16 tests in `test_bofn7.py` (about 3 minutes together, most in seconds); items 11 and 12 are not tests |
 
 ### Issue 594's checklist (11 items), for `bofn7`
 
@@ -180,7 +186,7 @@ inherits from `gpbo7` unchanged) or a count in this report shows it; "partly" sa
 | 5 | The acquisition is optimized and checked | partly | As 593's item 1 |
 | 6 | No leaks | passes | As 593's item 8; no proxy, no prescreen; copper's open node has its own error |
 | 7 | Fair against the other arms; crashed seeds count as failures | partly | As 593's item 11; `paired605.py` counts a crashed run as round 7 does (best utility 0) and compares runs that stopped at their deadline at a common day |
-| 8 | Search space traced; every bound enforced | partly | As `gpbo7`: the space is `spaces.py`'s, every limit exact. Copper's 1,250 °C liquidus cap is still not a constraint of the acquisition, though `bofn7`'s CALPHAD node now predicts the liquidus and could carry it |
+| 8 | Search space traced; every bound enforced | passes with round 8's switch | As `gpbo7`: the space is `spaces.py`'s, every limit exact. With round 8's `CU_LIQUIDUS_CAP` (recommended on for every arm) copper's 1,250 °C cap on the open liquidus is a limit of `bofn7`'s search, as of `gpbo7`'s: a copper decision's picks all sit under it (`test_bofn7_copper_decision_meets_the_liquidus_cap`). The paired runs here predate the switch, for every arm |
 | 9 | Keeps working to the horizon | <!-- HORIZON --> | <!-- HORIZON_EV --> |
 | 10 | Targets per seed at tuned settings; no run beats the oracle | passes | `targets7.py`'s targets; `paired605.py` (round 7's check) flags any run above its seed's oracle <!-- ORACLE --> |
 | 11 | Departures, each with a one-seed ablation | partly | The network is ablated at frozen points (section 3: the same data, the network against `gpbo7`'s models). No campaign ablation of reuse alone |
