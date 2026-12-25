@@ -430,6 +430,29 @@ class _NetGA:
             think6.charge(led, "acq", think6.net_acq_s(fam, self.key, sizes, "new") * n_eval[0] / self.N_NET)
         return out
 
+    def datasets(self, v):
+        """The old networks' training rows, with one fix (issue 591's audit): the atomize node learns each lot's yield
+        at the settings that lot was atomized with (``L["proc"]``), not the design's first registered settings
+        (``design_inputs``), which ``Base2.datasets`` used, so a lot made at polished settings taught the node
+        about settings never run."""
+        D = super().datasets(v)
+        if "atomize" not in D:
+            return D
+        X = []
+        for lid, L in v["lots"].items():                     # Base2.datasets' loop and filters, in its order
+            m = L["measured"]
+            if L.get("gas") or "yield" not in m or self.sim_of(v, L["design"]) is None:
+                continue
+            if ((m["yield_node"] if "yield_node" in m else m["yield"]) or {}).get("cut_yield_frac") is None:
+                continue
+            d = dict(v["design_inputs"][L["design"]])
+            d.update({k: L["proc"][k] for k in ATOM if isinstance(L.get("proc"), dict) and k in L["proc"]})
+            X.append(self.atom_x(v, L["design"], d))
+        if len(X) == len(D["atomize"][0]):
+            self.counts["atom_rows_lot_settings"] = len(X)
+            D["atomize"] = (X, D["atomize"][1])
+        return D
+
     def _prescreen(self, v, free):
         keep = super()._prescreen(v, free)
         if not getattr(self, "_ga_keys", None):
