@@ -206,21 +206,27 @@ def report(res):
                      f"{r['nuts_fit_cpu']:.0f} |" if "nuts_fit_cpu" in r else
                      f"| {r['n']} | {r['map_fit_cpu']:.2f} | {r['cond_cpu']:.4f} | – |")
         L.append("")
-    L += ["| Model | Points | Refits / conditioned / unchanged | CPU s, growing interval / refit every time | "
-          "Next 30 days' LPD, growing / every time | RMSE, growing / every time | Mean shift / sd of y | sd ratio |",
-          "|---|---|---|---|---|---|---|---|"]
+    L += ["Over every point, then (the last four columns) over the points where the growing interval kept its "
+          "hyperparameters (conditioned or unchanged), where the two can differ: at a refit they are the same model.", "",
+          "| Model | Points | Refits / conditioned / unchanged | CPU s, growing interval / refit every time | "
+          "Next 30 days' LPD, growing / every time | RMSE, growing / every time | Kept points: LPD, growing / every time "
+          "| Kept: RMSE | Kept: mean shift / sd of y (median, max) | Kept: sd ratio (median) |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for k in ("ys", "log_el", "log_por", "log_crack"):
         R = [rec[k] for rec in res["replay"] if k in rec]
         if not R:
             continue
         H = [r for r in R if "lpd_growth" in r]
         w = {x: sum(1 for r in R if r["what"] == x) for x in ("fit", "cond", "same", "rebuild")}
-        med = lambda key: float(np.median([r[key] for r in H])) if H else float("nan")
+        K = [r for r in H if r["what"] in ("cond", "same", "rebuild")]
+        mk = lambda key: float(np.mean([r[key] for r in K])) if K else float("nan")           # noqa: E731
         L.append(f"| {k} | {len(R)} (rows {R[0]['n']}-{R[-1]['n']}) | {w['fit']} / {w['cond'] + w['rebuild']} / "
                  f"{w['same']} | {sum(r['cpu_growth'] for r in R):.1f} / {sum(r['cpu_refit'] for r in R):.1f} | "
                  f"{np.mean([r['lpd_growth'] for r in H]):.3f} / {np.mean([r['lpd_refit'] for r in H]):.3f} | "
                  f"{np.mean([r['rmse_growth'] for r in H]):.3f} / {np.mean([r['rmse_refit'] for r in H]):.3f} | "
-                 f"{med('dmu_over_ysd'):.3f} | {med('sd_ratio'):.3f} |")
+                 f"{mk('lpd_growth'):.3f} / {mk('lpd_refit'):.3f} | {mk('rmse_growth'):.3f} / {mk('rmse_refit'):.3f} | "
+                 + (f"{float(np.median([r['dmu_over_ysd'] for r in K])):.3f}, {max(r['dmu_over_ysd'] for r in K):.3f} | "
+                    f"{float(np.median([r['sd_ratio'] for r in K])):.3f} |" if K else "– | – |"))
     return "\n".join(L) + "\n"
 
 
