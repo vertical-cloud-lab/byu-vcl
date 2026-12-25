@@ -188,7 +188,7 @@ def readme(argv=None):
     head = t.split("\n\n")[1]
     srcs = t.split("\n\n")[2].replace("\n", "  \n")         # values, gates and code, one line each
     res = ["## Results", "", head, "", srcs, "",
-           "![Days to G4 and G5, twelve parts and four arms](fig/beside_aerospace.png)", "",
+           "![Days to G4 and G5, twelve parts and every arm](fig/beside_aerospace.png)", "",
            "[`fig/gates.png`](fig/gates.png) has every gate for this wave's six, and "
            "[`fig/curves.png`](fig/curves.png) the best measured coupon margin over time. [`tables.md`](tables.md) "
            "holds a detail table per part (every gate, spend, failures, months sooner) and is the table view of both "
@@ -196,8 +196,10 @@ def readme(argv=None):
     tab = [_sections(t, ["### Days to G4 (part qualified), twelve parts",
                          "### Days to G5 (approved for flight or service), twelve parts",
                          "### The median part at every gate, both waves",
-                         "### Seeds reaching G4 and G5, and the value of reaching them sooner"]), "",
-           _sections(t, ["## The parts' own nodes: what the campaigns read"])]
+                         "### Seeds reaching G4 and G5, and the value of reaching them sooner"]), ""]
+    if "## Against random search, seed by seed" in t.splitlines():       # issue 592: every comparison has it
+        tab += [_sections(t, ["## Against random search, seed by seed"]), ""]
+    tab += [_sections(t, ["## The parts' own nodes: what the campaigns read"])]
     s = (OUT / "README.md").read_text()
     s = _put(s, "RESULTS", "\n".join(res))
     s = _put(s, "TABLES", "\n".join(tab))

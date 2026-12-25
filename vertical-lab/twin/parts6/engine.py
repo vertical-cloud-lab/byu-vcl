@@ -44,6 +44,7 @@ FEED_USD_KG = {"IN625": 70.0, "TI64": 60.0, "COCR": 80.0, "ALSI": 12.0,    # bar
 G_AL = {"coupons": 45.0, "bars": 151.0, "piece_D40": 45.0, "piece_T3": 151.0}
 FT1_H = {"coupons": 2.0, "bars": 4.6, "piece_D40": 3.0, "piece_T3": 4.6}   # PR 294 / PR 562 build times
 WIP = {"vertical": 8, "conventional": 3}
+CONVENTIONAL_ARMS = ("conventional", "random_conv")    # the arms run in the conventional lab (random_conv: issue 592)
 # Breakdowns are drawn up to a horizon from streams the stations share, so a longer horizon would redraw them from day
 # 0. Runs longer than DRAW_D (the grids' five years) draw them to DRAW_D + 500 days exactly as a five-year run does,
 # then go on from there on a stream of each station's own (``Run._extend_down``): a ten-year campaign is then the
@@ -138,7 +139,7 @@ class Run:
         self.beyond = self.part.wave != "aerospace"
         self.patient = None          # I3: the per-part envelope check's yield after the first G4 (issue 588)
         self.fam = T.FAMILY_OF[part_id]
-        self.lab = "conventional" if arm == "conventional" else "vertical"
+        self.lab = "conventional" if arm in CONVENTIONAL_ARMS else "vertical"
         self.plan = "external" if self.lab == "conventional" else "parallel"
         self.days = int(days)
         self.h_end = days * H
