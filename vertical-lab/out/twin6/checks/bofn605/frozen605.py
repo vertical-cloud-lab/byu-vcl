@@ -347,7 +347,7 @@ def report(results):
         f"{w}: RMSE, rank corr., in 90 %" for w in ("LOAO ys", "LOAO log por", "LOAO log crack")) +
          " | LOAO utility RMSE, rank corr. | LOFO ys RMSE | LOFO utility RMSE | next 30 d ys RMSE, in 90 % | next 30 d log por RMSE |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
-    f = lambda d, k, nd=3: "–" if not d or not d.get(k) or d[k] is None else f"{d[k]:.{nd}f}"       # noqa: E731
+    f = lambda d, k, nd=3: "–" if not d or d.get(k) is None else f"{d[k]:.{nd}f}"       # noqa: E731
     for r in results:
         for m in ("gpbo7", "bofn7"):
             lo, lf, nx = r["loao"].get(m, {}), (r.get("lofo") or {}).get(m, {}), (r.get("next30") or {}).get(m, {})
@@ -369,6 +369,43 @@ def report(results):
         kinds = ", ".join(p["kind"] for p in r["picks"]["bofn7"])
         L.append(f"| {r['campaign']} s{r['seed']} d{r['day']:.0f} | {f(r, 'best_obs')} | {f(r, 'gpbo7_pick_true_mean')}, "
                  f"{f(r, 'gpbo7_pick_true_max')} | {f(r, 'bofn7_pick_true_mean')}, {f(r, 'bofn7_pick_true_max')} | {kinds} |")
+    L += ["", "Over all points, by campaign (mean over points; ``bofn7 better`` counts the points where the network's "
+          "number is the better one):", "",
+          "| Campaign | Measure | Points | gpbo7 | bofn7 | bofn7 better |", "|---|---|---|---|---|---|"]
+    for camp in sorted({r["campaign"] for r in results}):
+        rs = [r for r in results if r["campaign"] == camp]
+        meas = []
+        for blk, lbl in (("loao", "leave one alloy out"), ("lofo", "leave one family out"), ("next30", "next 30 days")):
+            for q in ("ys", "log_el", "log_por", "log_crack", "log_rate", "utility"):
+                for stat, better in (("rmse", -1), ("spearman", 1), ("cover90", 0), ("nlpd", -1)):
+                    meas.append((blk, lbl, q, stat, better))
+        for blk, lbl, q, stat, better in meas:
+            pairs = []
+            for r in rs:
+                a = ((r.get(blk) or {}).get("gpbo7") or {}).get(q) or {}
+                b = ((r.get(blk) or {}).get("bofn7") or {}).get(q) or {}
+                if a.get(stat) is not None and b.get(stat) is not None:
+                    pairs.append((float(a[stat]), float(b[stat])))
+            if not pairs:
+                continue
+            A, B = np.array(pairs).T
+            if better == 0:                                   # coverage: closer to 0.90 is better
+                wins = int(np.sum(np.abs(B - 0.9) < np.abs(A - 0.9) - 1e-12))
+            else:
+                wins = int(np.sum(better * (B - A) > 1e-12))
+            L.append(f"| {camp} | {lbl}, {q}, {stat} | {len(pairs)} | {A.mean():.3g} | {B.mean():.3g} | {wins} of {len(pairs)} |")
+        pk = [(r["gpbo7_pick_true_mean"], r["bofn7_pick_true_mean"]) for r in rs
+              if r.get("gpbo7_pick_true_mean") is not None and r.get("bofn7_pick_true_mean") is not None]
+        if pk:
+            A, B = np.array(pk).T
+            L.append(f"| {camp} | true utility of the picks (mean over a decision's picks) | {len(pk)} | {A.mean():.3f} | "
+                     f"{B.mean():.3f} | {int(np.sum(B > A + 1e-12))} of {len(pk)} |")
+        pk = [(r["gpbo7_pick_true_max"], r["bofn7_pick_true_max"]) for r in rs
+              if r.get("gpbo7_pick_true_max") is not None and r.get("bofn7_pick_true_max") is not None]
+        if pk:
+            A, B = np.array(pk).T
+            L.append(f"| {camp} | true utility of the picks (best of a decision's picks) | {len(pk)} | {A.mean():.3f} | "
+                     f"{B.mean():.3f} | {int(np.sum(B > A + 1e-12))} of {len(pk)} |")
     return "\n".join(L) + "\n"
 
 
