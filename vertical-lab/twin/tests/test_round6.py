@@ -191,9 +191,11 @@ def test_grid():
     # Sterling's "at least 12"), SAASBO's threshold sensitivity's and BOFN-SAAS's
     short = lambda name: name.startswith("decade") or (name in B6.SAAS_EXPERIMENTS and name != "saas")
     assert all(sorted(s) == list(range(B6.FLOOR if short(name) else 16))
-               for (name, _), s in groups.items())
+               for (name, _), s in groups.items() if name not in B6.RAND_EXPERIMENTS)   # (test_random6.py)
     for name in B6.EXPERIMENTS:                                              # every sensitivity with all three
         if name.startswith("decade") or name in B6.SAAS_EXPERIMENTS:        # (the SAAS comparison: test_saas6.py)
+            continue
+        if name in B6.RAND_EXPERIMENTS:                                      # (random search: test_random6.py)
             continue
         if name in B6.G_EXPERIMENTS:                                         # (round 6g's: test_round6g.py)
             continue
