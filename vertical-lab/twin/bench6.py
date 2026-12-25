@@ -270,6 +270,17 @@ G_DECIDE_H = (0, 8)                    # the conventional planner's hours to dec
 # round 6g's experiments: the 2 x 2 (five years) and its sensitivities (two years); their planners are the conventional
 # planner and the networks, not round 6's three (tests/test_round6g.py checks them)
 G_EXPERIMENTS = ("g_arms", "g_arms_cap", "g_dec_none", "g_dec_slow", "g_batch", "g_decide")
+# random search, the baseline every comparison includes (issue 592; twin/opt/random6.py, twin/uniform6.py): uniform
+# random designs (``random6``), the same distribution from a scrambled Sobol sequence (``sobol6``) and the old sampler
+# (``random6_old``, Space.sample), each with the routine steps after the alloy (``Base2.advance2``)
+# They read nothing from the HPC stream (the simulated candidates only the funnel and the networks look at; its own
+# random stream, its CALPHAD deterministic), which is 97 % of a run's time, so they run with it at 1x (``hpc=1``, ids
+# ``..._hpc1``); ``rand6g_hpc64`` runs seed 0 at the grid's 64x to show the lab's rows do not change
+# (out/twin6/random/checks/stream_identity.py)
+RAND_POLICIES = ("random6", "sobol6")
+RAND_OLD = ("random6_old",)
+RAND_HPC = 1
+RAND_EXPERIMENTS = ("rand6g", "rand6g_old", "rand6c", "rand6g_hpc64")
 SAAS_EXPERIMENTS = ("saas", "saas_max", "saas_bofn", "decade_saas")
 # round 6f (Sterling, PR 427, 2026-12-09): SAASBO's switch to the default GP, at round6c.SAAS_MAX_H (0.5 h) in the
 # grid; its sensitivity runs the automated lab's SAASBO at these thresholds instead (the conventional lab's SAAS GP
@@ -353,12 +364,22 @@ EXPERIMENTS = {
     + _arms6c(_S, ARMS6C[1:], ("pkgfn3", "bofn3"), days=SENS_DAYS, decisions="slow", r6g=True),
     "g_batch": _arms6c(_S, policies=("expert",), days=SENS_DAYS, xbatch=8, r6g=True),
     "g_decide": [c for h in G_DECIDE_H for c in _arms6c(_S, policies=("expert",), days=SENS_DAYS, xdecide=h, r6g=True)],
+    # random search on round 6g's engine (issue 592): the 2 x 2's labs, stock, horizon and 16 seeds, every switch as
+    # ``g_arms`` (round 6g's own switches touch network planners only, so these rows are round 6c's too); the old
+    # sampler's arm for the comparison of the two samplers on campaigns
+    "rand6g": _arms6c(_S, policies=RAND_POLICIES, r6g=True, hpc=dict(scale=RAND_HPC)),
+    "rand6g_old": _arms6c(_S, policies=RAND_OLD, r6g=True, hpc=dict(scale=RAND_HPC)),
+    # the SAAS comparison's engine (``saas``: round 6c's switches, round 6g's off), its 16 seeds and both labs
+    "rand6c": _arms6c(_S, policies=RAND_POLICIES, hpc=dict(scale=RAND_HPC)),
+    # the stream at the grid's 64x, seed 0: the lab's rows must be rand6g's
+    "rand6g_hpc64": _arms6c(range(1), policies=("random6",), r6g=True),
 }
 # the order of work: the comparison first, then what it rests on, then the sensitivities, then the decade run
 TIERS = {"arms_pre": 0, "arms": 1, "plans": 2, "hpc": 2, "nostock": 2, "nocons": 2, "noused": 3, "crucibles_late": 3,
          "atom": 4, "dec_none": 4, "dec_slow": 4, f"hpc{HPC_SCALES[-1]}": 5, "decade": 6, "decade_pkgfn3": 7,
          "decade_bofn3": 7, "saas": 8, "saas_max": 8, "saas_bofn": 9, "decade_saas": 9, "g_arms": 10,
-         "g_arms_cap": 10, "g_dec_none": 11, "g_dec_slow": 11, "g_batch": 11, "g_decide": 11}
+         "g_arms_cap": 10, "g_dec_none": 11, "g_dec_slow": 11, "g_batch": 11, "g_decide": 11, "rand6g": 12,
+         "rand6g_old": 12, "rand6c": 12, "rand6g_hpc64": 12}
 
 
 def run_id(cfg):
@@ -426,8 +447,10 @@ def make_policies(name, seed):
     from twin.opt import net6
     from twin.opt import saas6
     from twin.opt import expert6
+    from twin.opt import random6
     return {k: (saas6.make(v, k, seed) if v in saas6.POLICIES else
-                expert6.make(v, k, seed) if v in expert6.POLICIES else net6.make6(v, k, seed))
+                expert6.make(v, k, seed) if v in expert6.POLICIES else
+                random6.make(v, k, seed) if v in random6.POLICIES else net6.make6(v, k, seed))
             for k, v in pol_names(name).items()}
 
 
@@ -598,7 +621,7 @@ def events_kept(name, cfg) -> bool:
     """Event logs that go into the repository: the comparison's (``arms``, and tier 1's ``arms_pre``) and seeds 0-1
     of everything else. Every row carries its log's sha256, so a rerun can be checked against a log that was not
     kept."""
-    return name in ("arms", "arms_pre") or cfg["seed"] < 2
+    return name in ("arms", "arms_pre") or name in RAND_EXPERIMENTS or cfg["seed"] < 2
 
 
 def event_log(tw, cfg) -> dict:
@@ -936,7 +959,18 @@ def timings(groups=None, k=None, dec4f=None, saas=None, r6f=None, r6g=None) -> d
     for g, v in (r6g or {}).items():
         if g in real:
             out[g] = dict(v)
+    # random search (issue 592): its groups as timed on the runner (out/twin6/random/cost.json)
+    for g, v in rand_costs().items():
+        if g in real and g not in out:
+            out[g] = dict(v)
     return out
+
+
+def rand_costs() -> dict:
+    """Seconds of each random-search group's run (issue 592: ``seconds_2y``, ``seconds``, ``how``), from a timed
+    five-year run of seed 0 in each lab (out/twin6/random/cost.json, ``groups``)."""
+    p = HERE.parent / "out" / "twin6" / "random" / "cost.json"
+    return (json.loads(p.read_text()).get("groups") or {}) if p.exists() else {}
 
 
 def r6g_costs() -> dict:

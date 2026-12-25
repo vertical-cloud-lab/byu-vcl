@@ -36,6 +36,7 @@ TARGETS = ("T1", "T2", "T3", "W5")
 YEARS = (730, 1096, 1826)
 DIRECT = ("stock", "consumables", "partners_services")
 R6G_ALL = ("keepsim", "atomstd")       # twin.round6g.R6G
+RANDOM = ("random6", "sobol6", "random6_old")    # random search (issue 592: twin/opt/random6.py), in every table
 
 
 def _lines(p):
@@ -75,7 +76,12 @@ def arm_of(r):
         if off:
             extra.append("no6g-" + "-".join(off))
     sc = (o.get("hpc") or {}).get("scale", 64)
-    if sc != 64:
+    if str(c["policy"]) in RANDOM:
+        # random search reads nothing from the HPC stream, so its arms run it at 1x (twin/bench6.py RAND_HPC) and are
+        # the main arms there; seed 0 at the grid's 64x is the check that the rows match (out/twin6/random)
+        if sc != 1:
+            extra.append(f"hpc{sc}")
+    elif sc != 64:
         extra.append(f"hpc{sc}")
     if o.get("atom", "derived") != "derived":
         extra.append(f"atom-{o['atom']}")
