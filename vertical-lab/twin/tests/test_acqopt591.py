@@ -175,6 +175,10 @@ def test_taboo_keeps_away_from_designs_made_and_picked():
         made = dom.comp_u(np.array([[target.get(e, 0.0) for e in dom.elements]]))
         assert np.allclose(made, dom.comp_u_from_features(dom.space.encode({**target, "p1": 0.5, "p2": 100.0})))
         taboo = [(made, 0.03)]
+        z_made = dom.from_design({**target, "p1": 0.3, "p2": 100.0})
+        moved = dom.move_out(z_made[None], taboo, np.random.default_rng(0))   # a seed at the made design, moved out
+        assert len(moved) == 1 and not dom.check_exact(moved[0]) and np.all(dom.taboo_g(moved, taboo) <= 0)
+        assert np.linalg.norm(dom.comp_u(moved) - made) < 2 * 0.03 + 1e-12
         r = AO.optimize(acq, dom, None, seed=2, cfg=CFG, taboo=taboo)
         assert not dom.check_exact(r["z"]) and np.all(dom.taboo_g(r["z"][None], taboo) <= 0)
         assert -0.0225 - 0.01 < r["value"] < -0.0225 + 1e-9       # the ball's edge: 0.03 x 5 wt% away, squared

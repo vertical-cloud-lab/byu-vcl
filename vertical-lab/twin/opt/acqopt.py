@@ -327,6 +327,36 @@ class Domain:
             out[:, j] = r - np.sqrt(d2)
         return out
 
+    def move_out(self, Z, taboo, rng, tries: int = 48):
+        """Seeds moved just outside ``taboo`` (``taboo_g``): a design inside a ball is moved by random steps over its
+        present elements, growing from 1.05 to 2 radii in composition features, until it meets every limit exactly and
+        the rule; one that can't be moved is dropped. Designs already outside are returned as they are. The GA's
+        feasibility ranking would discard a seed inside a ball within a generation or two, and with it the region
+        around the best results so far, where the best designs that keep the rule often lie."""
+        Z = np.atleast_2d(np.asarray(Z, float))
+        if not len(Z) or not taboo:
+            return Z
+        r = max(float(rr) for _, rr in taboo)
+        out = []
+        for z in Z:
+            if not np.any(self.taboo_g(z[None], taboo) > 0):
+                out.append(z)
+                continue
+            on = z[:self.E] > 0
+            for t in range(tries):
+                d = rng.normal(size=self.E) * on
+                nd = np.linalg.norm(d)
+                if nd == 0:
+                    break
+                step = r * (1.05 + 0.95 * t / max(tries - 1, 1))
+                zz = z.copy()
+                zz[:self.E] = np.where(on, np.maximum(z[:self.E] + step * d / nd * self.hi, 0.0), 0.0)
+                zz = self.make_exact(zz)
+                if zz is not None and not self.check_exact(zz) and not np.any(self.taboo_g(zz[None], taboo) > 0):
+                    out.append(zz)
+                    break
+        return np.array(out) if out else np.zeros((0, self.d))
+
     def to_grid(self, z):
         """The design with its amounts on the lab's grid, 0.001 wt% (``Campaign.design_id`` keeps a composition to three
         decimals, and the lab makes the rounded alloy), still meeting every limit exactly. Each amount is rounded to the
@@ -996,6 +1026,8 @@ def optimize(acq, dom: Domain, seeds=None, seed: int = 0, cfg: GAConfig | None =
     t0 = time.perf_counter()
     rng = np.random.default_rng([int(seed), 591])
     n_acq0 = getattr(acq, "n_eval", 0)
+    if taboo and seeds is not None and len(seeds):
+        seeds = dom.move_out(seeds, taboo, np.random.default_rng([int(seed), 592]))
     ga = run_ga(acq, dom, seeds, seed, cfg, taboo=taboo)
     t_ga = time.perf_counter() - t0
     n_acq_ga = getattr(acq, "n_eval", 0) - n_acq0          # the acquisition's evaluations in the GA (feasible designs)

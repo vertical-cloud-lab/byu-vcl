@@ -28,8 +28,12 @@ and atomstd apply as the run's switches say. Everything else is theirs, and ``bo
   run them.
   The CALPHAD features the network needs (``sim_of``) come from an emulator inside the GA: a GP per feature, fitted
   on the open-CALPHAD results the lab has. A planner can't run CALPHAD itself; it asks the engine. So the ``K_FINAL``
-  best distinct designs, on the lab's 0.001 wt% grid, go to the real calculation (``sim_open``, charged by the engine
-  like every simulation: $1 and the HPC's time). When the results are back, the finalists compete in ``_cands_new``
+  best designs, on the lab's 0.001 wt% grid, go to the real calculation (``sim_open``, charged by the engine like
+  every simulation: $1 and the HPC's time). They keep net3's distances in composition features: the GA keeps
+  ``D_TAKEN`` (0.03) from every design started, pending or already calculated (a constraint), and the finalists,
+  taken best first from every generation's designs, keep ``D_BATCH`` (0.08) from each other. Without that the 16 were
+  near copies of one design (median distance to the nearest 0.002-0.04), and net3's batch rule lets only one such
+  design through. When the results are back, the finalists compete in ``_cands_new``
   with the stream's candidates on their real features. The stream's prescreen never cuts them. The GA's computing
   (and the emulator's fits) are charged as thinking time (``think``): round 6f's law for valuing new designs, scaled
   by the number of designs valued.
@@ -110,7 +114,7 @@ class _Linear:
 
 class _NetGA:
     SET_TOP = 4
-    GA_NET = dict(pop=64, gens=25, n_seed=12, polish_top=0, keep_log=False)
+    GA_NET = dict(pop=64, gens=25, n_seed=12, polish_top=0, keep_log=True)   # every generation: the finalists' pool
     K_FINAL = 16
     GA_EVERY_H = 168.0             # a GA at most weekly (when the nodes have new data): 16 finalists a week
     EMU_N = 256                    # the emulator's rows (a 500-row fit took about 100 s on a loaded runner)
@@ -362,16 +366,32 @@ class _NetGA:
         cfg = AO.GAConfig(**self.GA_NET)
         gseed = int(self._ga_rng.integers(1 << 30))
         self._n_ga += 1
-        r = AO.run_ga(acq, dom, seeds, gseed, cfg)
-        ok = np.isfinite(r["F"]) & (r["CV"] <= 0)
-        order = [i for i in np.argsort(-r["F"]) if ok[i]]
-        done = {self._ckey(v["designs"][s["design"]]) for s in v["sims"] if s["kind"] == self.sim_kind
-                and s["design"] in v["designs"]}
+        # keep D_TAKEN from every design started, pending or calculated (net3's _cands_new skips a calculated design
+        # that close to one started; one that close to one calculated adds nothing)
+        simmed = [s["design"] for s in v["sims"] if s["kind"] == self.sim_kind and s["design"] in v["designs"]]
+        used = {L["design"] for L in v["lots"].values()} | {D["design"] for D in v["deposits"].values()}
+        pend_d = {k[1] for k, kinds in P.items() if k[0] == "design" and kinds & {"powder", "blend_ded"}}
+        near = sorted((set(simmed) | self.started | used | pend_d) & set(v["designs"]))
+        T = dom.comp_u_from_features(np.array([_feat_comp(self.space, v["designs"][d]) for d in near])) if near \
+            else np.zeros((0, dom.E))
+        taboo = [(T, self.D_TAKEN)]
+        r = AO.run_ga(acq, dom, seeds, gseed, cfg, taboo=taboo)
+        # the finalists' pool: every generation's designs (the last population alone sits in one basin)
+        lo, hi = np.concatenate([np.zeros(dom.E), dom.plo]), np.concatenate([dom.hi, dom.phi])
+        X = np.clip(np.vstack([r["X"]] + [np.asarray(g["X"], float) for g in r["log"]]), lo, hi)   # the log is float32
+        F = np.concatenate([r["F"]] + [np.asarray(g["F"], float) for g in r["log"]])
+        CV = np.concatenate([r["CV"]] + [np.asarray(g["CV"], float) for g in r["log"]])
+        ok = np.isfinite(F) & (CV <= 0)
+        order = [i for i in np.argsort(-F, kind="stable") if ok[i]]
+        done = {self._ckey(v["designs"][d]) for d in simmed}
         std = self.atom_std and self.al
-        out, keys, top = [], [], []
+        out, keys, top, U = [], [], [], []
         for i in order:
-            z = dom.to_grid(r["X"][i])
-            if z is None:
+            rule = taboo + [(np.array(U).reshape(-1, dom.E), self.D_BATCH)]
+            if np.any(dom.taboo_g(X[i][None], rule) > 0):
+                continue
+            z = dom.to_grid(X[i])
+            if z is None or np.any(dom.taboo_g(z[None], rule) > 0):
                 continue
             d = dom.to_design(z)
             d.update({k: bp[k] for k in bp if k not in ATOM})          # printed at the best settings so far
@@ -383,6 +403,7 @@ class _NetGA:
             val = float(acq(z[None])[0])
             keys.append(kd)
             top.append(val)
+            U.append(dom.comp_u(z[None])[0])
             out.append(_ann(dict(kind=self.sim_kind, design=d), "GA finalist: the network's EI x p(powder) per "
                             "bottleneck-hour, CALPHAD emulated; to the real calculation ($1)", float(np.exp(val))))
             if len(out) >= self.K_FINAL:
@@ -395,11 +416,12 @@ class _NetGA:
         rec = dict(day=round(now / 24.0, 3), seed=gseed, n_eval=n_eval[0], wall_s=round(wall, 3), best=float(best),
                    finalists=len(out), values=[round(x, 4) for x in top], emu_n=int(self._emu_n), nodes=list(key),
                    atom_std=bool(std), print_settings={k: bp[k] for k in bp if k not in ATOM},
-                   gens=[(g["gen"], g.get("best"), g.get("n_feasible")) for g in r["log"]],
+                   gens=[(g["gen"], float(np.max(np.where(g["CV"] <= 0, g["F"], -np.inf))), int(np.sum(g["CV"] <= 0)))
+                         for g in r["log"]],
                    designs=[a["design"] for a in out])
         self.ga_log.append(rec)
         self._ga_logger.write(rec, dict(X=r["X"].astype(np.float32), F=r["F"].astype(np.float32),
-                                        CV=r["CV"].astype(np.float32)))
+                                        CV=r["CV"].astype(np.float32), taken=T.astype(np.float32)))
         led = getattr(self, "think", None)
         if led is not None:
             from twin.opt import think6

@@ -253,6 +253,53 @@ def _fmt_x(g):
     return f"{math.exp(-g):,.2f}x" if g > -50 else "> 1e21x"
 
 
+def _rule_and_truth(rows, pts):
+    """The distance rule (how often the old planner's own picks broke it, what it cost the GA against the first pass
+    without it) and the picks' true utilities, old list against GA + polish, point by point."""
+    L = ["## The distance rule", ""]
+    olds = [r for r in rows if r["rep"] == "old"]
+    bad = [r for r in olds if r.get("old_pick_taboo_ok") is False]
+    near = [1 - r["frac_list_taboo_ok"] for r in rows if r.get("frac_list_taboo_ok") is not None and
+            r["method"] == "list384"]
+    gr = [r for r in rows if r["method"] == "grad_relaxed" and "taboo_ok" in r]
+    L.append(f"Every method's pick keeps {D_TAKEN} (composition features) from every design tested or in flight, "
+             "`gpbo_ga`'s rule. The old planner had no such rule: at "
+             f"{len(bad)} of {len(olds)} decision points its own first pick sat closer than that"
+             + (f"; of its lists, a median {np.median(near):.1%} of designs did" if near else "") + "."
+             + (f" The gradient search without the element limit can't take the rule as a constraint; "
+                f"{sum(not r['taboo_ok'] for r in gr)} of its {len(gr)} picks broke it." if gr else ""))
+    first = HERE / "notaboo" / "study.jsonl"
+    if first.exists():
+        R0 = load_rows(first)
+        d = []
+        for m in ("ga_polish", "list384"):
+            a = {(r["snap"], r["rep"]): r["value"] for r in R0 if r["method"] == m and r["rep"] != "old"}
+            b = {(r["snap"], r["rep"]): r["value"] for r in rows if r["method"] == m and r["rep"] != "old"}
+            dd = [b[k] - a[k] for k in a if k in b]
+            if dd:
+                d.append(f"{LABEL.get(m, m)} by a median {np.median(dd):+.3f} (range {min(dd):+.3f} to {max(dd):+.3f})")
+        if d:
+            L.append("")
+            L.append("Against the first pass without the rule (`notaboo/`, the same decision points and seeds), the "
+                     "rule changed the log value reached by " + "; ".join(d) + ".")
+    L += ["", "## The picks' true utility", "",
+          "| Method | picks | share above 0 | mean | median |", "|---|---|---|---|---|"]
+    for m in ("old",) + METHODS:
+        T = [t for p in pts if m in p["m"] for t in p["m"][m]["true"]]
+        if T:
+            L.append(f"| {dict(LABEL, old="old list, the planner's own").get(m, m)} | {len(T)} | "
+                     f"{np.mean(np.array(T) > 0):.0%} | {np.mean(T):.3f} | {np.median(T):.3f} |")
+    w = sum(np.mean(p["m"]["ga_polish"]["true"]) > np.mean(p["m"]["old"]["true"]) + 1e-9 for p in pts
+            if "ga_polish" in p["m"] and "old" in p["m"])
+    l_ = sum(np.mean(p["m"]["ga_polish"]["true"]) < np.mean(p["m"]["old"]["true"]) - 1e-9 for p in pts
+             if "ga_polish" in p["m"] and "old" in p["m"])
+    L += ["", f"Point by point, GA + polish's picks (mean over repeats) scored higher than the old planner's own at {w} "
+          f"of {len(pts)} decision points and lower at {l_}. A pick's true utility is one draw of what the lab would "
+          "find, the mean of 8 makes at its own settings; a high EI per dollar is a bet on improvement, not a "
+          "promise, so this is a check of direction, not of size.", ""]
+    return L
+
+
 def report(rows=None, out_dir=HERE):
     import matplotlib
     matplotlib.use("Agg")
@@ -309,6 +356,7 @@ def report(rows=None, out_dir=HERE):
                  f"{cell('list65k')} | {cell('ga')} | {cell('ga_polish')} | {cell('grad_relaxed')}"
                  f"{f' ({np.median(kr):.0f})' if kr else ''} | {tr('old')} | {tr('ga_polish')} |")
     L += ["", "Values are log EI per dollar (mean ± sd over the repeats).", ""]
+    L += _rule_and_truth(rows, pts)
     # ---- figures
     fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.9), sharey=True,
                              gridspec_kw=dict(width_ratios=[1.35, 1, 1], wspace=0.12))
