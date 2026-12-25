@@ -1,12 +1,14 @@
-"""Issue 591: the short paired campaigns, old search against new, as a check (not a result: one seed a pair).
+"""Issue 591: the short paired campaigns, old search against new, with random search alongside, as a check (not a
+result: one seed an arm).
 
-Each pair is two rows of ``bench6.simulate`` (saved by ``snap.py`` as ``row_<run id>_d<days>.pkl.xz``, or by the
-command in README.md) with the same lab, stock, seed and switches, one planner each. Read at the same day (the
-shorter run's last), both campaigns: the best new alloy's measured utility, how many new alloys were tested, the
-first day a new alloy scored above 0, the money spent, the targets' days, the thinking time charged, the planner's
-counters and the run's wall time. The figure is each campaign's best new alloy so far against the day.
+Each arm is three rows of ``bench6.simulate`` with the same lab, stock, seed and switches, one planner each: the old
+planner, its replacement, and ``random_uniform`` (random search: every new design uniform on the same constrained
+region). Read at the same day (the shortest run's last), both campaigns: the best new alloy's measured utility, how
+many new alloys were tested, the first day a new alloy scored above 0, the share above 0, the thinking time charged
+and the run's wall time (a shared runner: a rough guide only). The figure is each campaign's best new alloy so far
+against the day.
 
-    python out/twin6/checks/acqopt591/paired.py OLD_ROW NEW_ROW [OLD_ROW NEW_ROW ...] [--days D]
+    python out/twin6/checks/acqopt591/paired.py OLD_ROW NEW_ROW RANDOM_ROW [OLD NEW RANDOM ...] [--days D]
 
 Everything is simulated.
 """
@@ -55,22 +57,24 @@ def label(row):
     return f"{c['lab']} s{c['seed']}"
 
 
-def compare(pairs, days=None):
-    rows, lines = [], []
-    for po, pn in pairs:
-        o, n = load(po), load(pn)
-        d = days or min(o["days_run"], n["days_run"])
-        for k in o["campaigns"]:
-            a, b = at_day(o["campaigns"][k], d), at_day(n["campaigns"][k], d)
-            rows.append(dict(campaign=k, day=d, old=o["cfg"]["policy"], new=n["cfg"]["policy"], arm=label(o),
-                             a=a, b=b,
-                             old_counts=o["campaigns"][k]["policy_counts"], new_counts=n["campaigns"][k]["policy_counts"],
-                             old_s=o.get("seconds"), new_s=n.get("seconds"), old_dirty=o["code"].get("twin_dirty"),
-                             new_dirty=n["code"].get("twin_dirty"), old_commit=o["code"].get("commit"),
-                             new_commit=n["code"].get("commit"), curve_old=o["campaigns"][k]["curve_new"],
-                             curve_new=n["campaigns"][k]["curve_new"], old_row=Path(po).name, new_row=Path(pn).name,
-                             think_old=think_h(o, k), think_new=think_h(n, k)))
+def compare(arms, days=None):
+    rows = []
+    for paths in arms:
+        R = [load(p) for p in paths]
+        d = days or min(r["days_run"] for r in R)
+        for k in R[0]["campaigns"]:
+            rows.append(dict(campaign=k, day=d, arm=label(R[0]), planners=[r["cfg"]["policy"] for r in R],
+                             at=[at_day(r["campaigns"][k], d) for r in R],
+                             counts=[r["campaigns"][k]["policy_counts"] for r in R],
+                             seconds=[r.get("seconds") for r in R], dirty=[r["code"].get("twin_dirty") for r in R],
+                             commit=[r["code"].get("commit") for r in R],
+                             curves=[r["campaigns"][k]["curve_new"] for r in R], rows=[Path(p).name for p in paths],
+                             think=[think_h(r, k) for r in R], switches=sorted((R[0]["cfg"].get("opts") or {}).keys())))
     return rows
+
+
+COLORS = (GRAY, BLUE, "#e08a2c")                 # old search, new search, random search
+NAMES = ("old search", "new search", "random search")
 
 
 def report(rows, out=HERE / "paired"):
@@ -78,45 +82,52 @@ def report(rows, out=HERE / "paired"):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     out.mkdir(parents=True, exist_ok=True)
-    L = ["# Issue 591: short paired campaigns, old search against new (a check, one seed a pair)", "",
-         "| Arm | Planners | Campaign | Day | Best new (old → new) | New alloys tested | First new alloy above 0 (day) | "
+    L = ["# Issue 591: short paired campaigns, old search against new, random search alongside (a check, one seed an "
+         "arm)", "",
+         "Each cell is old → new · random. Everything is simulated.", "",
+         "| Arm | Planners | Campaign | Day | Best new alloy | New alloys tested | First new alloy above 0 (day) | "
          "Share of new alloys above 0 | Thinking charged, h | Run wall s |", "|---|---|---|---|---|---|---|---|---|---|"]
+    f3 = lambda xs, f: f"{f(xs[0])} → {f(xs[1])} · {f(xs[2])}" if len(xs) > 2 else " → ".join(f(x) for x in xs)
+    _th = lambda t: "-" if not t else f"{t['charged_h']:.2f}"           # noqa: E731
     for r in rows:
-        a, b = r["a"], r["b"]
-        th = lambda t: "-" if not t else f"{t['charged_h']:.2f}"
-        L.append(f"| {r['arm']} | `{r['old']}` → `{r['new']}` | {r['campaign']} | {r['day']:.0f} | "
-                 f"{a['best_new']:.3f} → {b['best_new']:.3f} | {a['n_new']} → {b['n_new']} | "
-                 f"{a['first_pos']} → {b['first_pos']} | {a['share_pos']} → {b['share_pos']} | "
-                 f"{th(r['think_old'])} → {th(r['think_new'])} | "
-                 f"{r['old_s'] and round(r['old_s'])} → {r['new_s'] and round(r['new_s'])} |")
-    L += ["", "Counters of the new planners (decisions, picks, polished picks, GA runs and finalists, settings polished):", ""]
+        a = r["at"]
+        L.append(f"| {r['arm']} | {' / '.join('`' + p + '`' for p in r['planners'])} | {r['campaign']} | {r['day']:.0f} | "
+                 f"{f3([x['best_new'] for x in a], lambda x: f'{x:.3f}')} | {f3([x['n_new'] for x in a], str)} | "
+                 f"{f3([x['first_pos'] for x in a], str)} | {f3([x['share_pos'] for x in a], str)} | "
+                 f"{f3(r['think'], _th)} | "
+                 f"{f3(r['seconds'], lambda x: '-' if x is None else str(round(x)))} |")
+    L += ["", "The new planners' counters (decisions, picks, polished picks, failed designs, designs in flight, GA runs "
+          "and finalists, settings polished):", ""]
     for r in rows:
-        c = {k: v for k, v in r["new_counts"].items() if isinstance(v, (int, float)) and v}
-        L.append(f"- {r['arm']} `{r['new']}`, {r['campaign']}: {json.dumps(c)}")
+        c = {k: v for k, v in r["counts"][1].items() if isinstance(v, (int, float)) and v}
+        L.append(f"- {r['arm']} `{r['planners'][1]}`, {r['campaign']}: {json.dumps(c)}")
+    L += ["", "Rows (commit, `twin_dirty`):", ""]
+    for r in rows[::2]:
+        L += [f"- `{n}`: {str(c)[:7]}, dirty {d}" for n, c, d in zip(r["rows"], r["commit"], r["dirty"])]
     (out / "paired.md").write_text("\n".join(L) + "\n")
     n = len(rows)
-    fig, axes = plt.subplots(1, n, figsize=(3.4 * n, 3.1), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, n, figsize=(3.3 * n, 3.2), sharey=True, squeeze=False)
     for ax, r in zip(axes[0], rows):
-        for cur, col, lab in ((r["curve_old"], GRAY, "old search"), (r["curve_new"], BLUE, "new search")):
+        for cur, col, lab in zip(r["curves"], COLORS, NAMES):
             xs = [0.0] + [x[0] for x in cur if x[0] <= r["day"]] + [r["day"]]
             ys = [0.0] + [x[2] for x in cur if x[0] <= r["day"]]
             ys = ys + [ys[-1]]
             ax.step(xs, ys, where="post", color=col, lw=2, label=lab)
-        ax.set_title(f"{r['arm']}, {r['campaign']}\n{r['old']} vs {r['new']}", fontsize=8.5, color=INK, loc="left")
+        ax.set_title(f"{r['arm']}, {r['campaign']}\n{' / '.join(r['planners'])}", fontsize=8, color=INK, loc="left")
         ax.set_xlabel("day", color=INK2, fontsize=8.5)
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.tick_params(colors=INK2, labelsize=8, length=0)
-        for s in ax.spines.values():
-            s.set_visible(False)
+        for sp_ in ax.spines.values():
+            sp_.set_visible(False)
     axes[0][0].set_ylabel("best new alloy so far (utility)", color=INK2, fontsize=8.5)
     axes[0][0].legend(frameon=False, fontsize=8, labelcolor=INK, loc="upper left")
-    fig.suptitle("Paired campaigns, old search (gray) against new (blue), one seed each (simulated)", x=0.01,
-                 ha="left", color=INK, fontsize=10)
+    fig.suptitle("Paired campaigns: old search (gray), new search (blue), random search (orange); one seed each "
+                 "(simulated)", x=0.01, ha="left", color=INK, fontsize=10)
     fig.tight_layout()
     fig.savefig(out / "paired.png", dpi=150)
     plt.close(fig)
-    (out / "paired.json").write_text(json.dumps([{k: v for k, v in r.items() if not k.startswith("curve")}
-                                                 for r in rows], indent=1, default=str))
+    (out / "paired.json").write_text(json.dumps([{k: v for k, v in r.items() if k != "curves"} for r in rows],
+                                                indent=1, default=str))
     return rows
 
 
@@ -127,5 +138,4 @@ if __name__ == "__main__":
         i = a.index("--days")
         days = float(a[i + 1])
         a = a[:i] + a[i + 2:]
-    pairs = list(zip(a[0::2], a[1::2]))
-    report(compare(pairs, days))
+    report(compare([a[i:i + 3] for i in range(0, len(a), 3)], days))
