@@ -49,6 +49,22 @@ That is 12.2 CPU-s a simulated day, at about 100 % of one core. The diagnosis's 
 - **If it runs long:** the task's limit is 2026-12-27 00:43 UTC. Past 46 h, the run would stop at its next simulated
   day and save, but it can't save inside the refit.
 
+## Check at 02:42 UTC on 2026-12-25 (ORC session 427-51705904394)
+
+The task was still running, so nothing was fetched. Two more samples, from this session's folder
+`~/vcl_hpc/runs/427-51705904394/stacks/` (same `peek.sh`, copied here to [`stacks/`](stacks/)):
+
+| UTC | Worker CPU-s | RSS | Simulated hour (day) | Where |
+|---|---|---|---|---|
+| 02:04:28 | 4,303 | 4.6 GB | 42,253 (1760.5) | predictions (`BOFN.p_sound`, `Net3._cands_al`) |
+| 02:42:01 | 6,542 | 7.8 GB | 43,357 (1806.54) | the stuck refit: `BOFN.fit` → `Node.fit` → `fit_gpytorch_mll` → L-BFGS-B, campaign `flaime_al` |
+
+- **Pace:** 14.0 CPU-s a simulated day between the 00:58:56 sample above and 02:04:28, and 99 % of one core between
+  02:04 and 02:42. So the run reached the refit at about 02:15 UTC.
+- **New expected finish (inferred):** the diagnosis's 800-1,440 evaluations of 34-35 s each make the refit 7.6-14 h, so
+  it ends about **10:00-16:30 UTC on 2026-12-25, most likely around 12:45 UTC**. The last 20 simulated days after the refit
+  take minutes at the measured pace. The task's limit is still 2026-12-27 00:43 UTC.
+
 ## Where everything is on ORC
 
 All of it is in this session's folder, `~/vcl_hpc/runs/427-51694073321/`:
