@@ -58,8 +58,14 @@ def load(p):
     return pickle.load(lzma.open(p))
 
 
+RUN_GA = dict(pop=64, gens=25, n_seed=12, polish_top=1, polish_rand=0, polish_iter=40)   # e218c76's, the paired runs'
+
+
 def planner(rec):
+    """A bofn7 for the dump's campaign and seed, searching with the paired runs' GA (``e218c76``: 64 x 25 and a 40-step
+    polish), so that gpbo7's picks here come from the search bofn7's picks in the run came from."""
     pol = BF.BOFN7(rec["campaign"], rec["seed"], None)
+    pol.GA = dict(RUN_GA)
     pol._setup_opt()
     return pol
 
