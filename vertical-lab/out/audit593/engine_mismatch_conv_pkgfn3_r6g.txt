@@ -1,0 +1,3 @@
+pkgfn3 365 conventional r6g s 78.0
+flaime_al lots 96 atomizer settings != design_inputs: 93 example: {"lot": 3233, "design": 2890, "actual": {"superheat_K": 150.0, "pour_mbar": 200.0, "amplitude": 0.8}, "design_inputs": {"superheat_K": 126.94, "pour_mbar": 337.847, "amplitude": 0.625}}
+onr_cu lots 9 atomizer settings != design_inputs: 5 example: {"lot": 8180, "design": 6190, "actual": {"superheat_K": 144.242, "pour_mbar": 234.41, "amplitude": 0.75}, "design_inputs": {"superheat_K": 139.764, "pour_mbar": 114.37, "amplitude": 0.505}}
