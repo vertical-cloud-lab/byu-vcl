@@ -260,3 +260,78 @@ def test_copper_long_term_rate_from_the_coupons_own_readings():
     scale, ref, k = bo7.cu_reference(v)
     assert (scale, ref) == ("rinf", bo7.CU_REF_STATED) and k == pytest.approx(r_inf / imm["rate30_um_yr"])
     assert bo7.cu_rate(dict(immersion=imm), (scale, ref, k)) == pytest.approx(r_inf)   # no interim: day 30 x k
+
+
+# ------------------------------------------------------------------------------------- PR 595 / 601's planner tests, for gpbo7
+def _small(pol):
+    pol.GA = dict(pop=16, gens=3, n_seed=4, polish_top=1, polish_rand=0, polish_iter=5)
+    pol.init = []
+    return pol
+
+
+def test_gpbo7_resumes_from_a_pickle_to_the_same_picks():
+    """A checkpoint pickles the twin with its planners (twin/ckpt6.py): a gpbo7 restored from a pickle taken after a
+    decision makes the next decision exactly as the one that carried on."""
+    import pickle
+    from twin import ckpt6
+    pol = _small(bo7.make("gpbo7", "flaime_al", 0))
+    v = _al_view()
+    pol.propose(v, 3)
+    blob, g = ckpt6.dumps(pol), ckpt6.globals_state()         # what ckpt6.save keeps: the objects and the global RNGs
+    v2 = _al_view()
+    v2["now_h"] += 48.0
+    b4 = v2["builds"][204]["measured"][0]
+    b4["rel_density"] = 0.996                                 # a new reading: the state changes, the models update
+    first = [a["design"] for a in pol.propose(v2, 3) if a.get("kind") == "powder"]
+    ckpt6.set_globals_state(g)
+    again = [a["design"] for a in pickle.loads(blob).propose(v2, 3) if a.get("kind") == "powder"]
+    assert first and first == again
+
+
+def test_a_design_the_planner_gave_up_on_is_no_longer_pending():
+    """Audit 594 (PR 601): a build that missed the gate is never tested; its design is a failure, not work in flight,
+    and a lot that gave no powder is a failure too."""
+    pol = _small(bo7.make("gpbo7", "flaime_al", 0))
+    v = _al_view()
+    pol.propose(v, 3)
+    inflight, failed = pol.work_state(v, pol.observed(v))
+    assert 4 not in inflight and 4 in failed                  # the gate miss
+    assert {5, 6} <= set(failed)                              # the lots with no powder
+
+
+def test_an_admitted_design_is_kept_away_from_in_the_next_view():
+    """Audit 594 (PR 601, ``test_an_admitted_design_is_not_offered_again``): the engine shows an admitted pick as
+    pending work in the next view; gpbo7 keeps its next picks 0.03 away from it (net3's distance)."""
+    pol = _small(bo7.make("gpbo7", "flaime_al", 0))
+    v = _al_view()
+    p1 = [a for a in pol.propose(v, 3) if a.get("kind") == "powder"][0]
+    pol.admitted(p1)
+    v2 = _al_view()
+    v2["design_inputs"][99] = dict(p1["design"])
+    v2["designs"][99] = AL.composition({e: p1["design"].get(e, 0.0) for e in AL.elements})
+    v2["pending"] = [dict(key=("design", 99))]
+    nxt = [a for a in pol.propose(v2, 3) if a.get("kind") == "powder"]
+    dom = pol.dom
+    u1 = dom.comp_u(dom.from_design(p1["design"])[None])
+    for a in nxt:
+        u = dom.comp_u(dom.from_design(a["design"])[None])
+        assert np.abs(u - u1).max() > 0 and float(np.linalg.norm(u - u1)) >= pol.D_TAKEN - 1e-9
+
+
+def test_copper_model_inputs_are_the_settings_of_the_tested_deposit():
+    """Audit 594 gpbo (PR 601): a tested large deposit's rows are at its lot's atomizer settings and its own deposit
+    settings, not the design's first registered ones."""
+    dom = AO.Domain(CU)
+    d = CU.sample(1, seed=3, kind="sobol")[0]
+    atom = {"superheat_K": 180.0, "pour_mbar": 150.0, "amplitude": 0.5}
+    dep = {"P_W": 820.0, "v_mm_min": 400.0, "feed_g_min": 9.0}
+    dep = {k: v for k, v in dep.items() if k in {x.name for x in CU.process}}
+    v = dict(lots={"L1": dict(design=1, measured=dict(cut_g=1500.0), proc=atom, _stage="large")},
+             deposits={"D2": dict(lot="L1", design=1, mode="blown_large", tensile=dict(ys_MPa=250.0, el_pct=25.0),
+                                  immersion=dict(rate30_um_yr=8.0),
+                                  measured=[dict(rel_density=0.998, crack_density=0.0, params=dep)])},
+             design_inputs={1: dict(d)}, designs={1: CU.composition({e: d.get(e, 0.0) for e in CU.elements})})
+    D = bo7.data_cu(None, v, dom)
+    want = dom.to_unit(bo7._z(dom, d, dict(atom, **dep)))[0]
+    assert np.allclose(D.q["ys"][0][0], want) and np.allclose(D.q["log_por"][0][0], want)
+    assert not np.allclose(want, dom.to_unit(dom.from_design(d)[None])[0])
