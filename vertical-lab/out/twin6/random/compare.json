@@ -255,25 +255,30 @@
      "provisional": false,
      "source": "rand6g (this PR)",
      "summary": {
-      "n": 0,
-      "seeds": [],
+      "n": 4,
+      "seeds": [
+       0,
+       1,
+       2,
+       3
+      ],
       "T1": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 267.4945,
+       "n_hit": 4,
+       "q25": 246.208,
+       "q75": 288.781
       },
       "T2": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 320.504,
+       "n_hit": 4,
+       "q25": 318.65,
+       "q75": 322.358
       },
       "T3": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 788.317,
+       "n_hit": 3,
+       "q25": 609.317,
+       "q75": 967.317
       },
       "W5": {
        "median": null,
@@ -282,25 +287,127 @@
        "q75": null
       },
       "best730": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.74185,
+       "q25": 0.7345,
+       "q75": 0.7492
       },
       "best1096": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.75345,
+       "q25": 0.7492,
+       "q75": 0.7577
       },
       "best1826": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.75345,
+       "q25": 0.7492,
+       "q75": 0.7577
       },
-      "alloys5": null,
-      "feasible5": null
+      "alloys5": 343.5,
+      "feasible5": 0.0410116668685156
      },
-     "vs_random": null,
-     "per_seed": {}
+     "vs_random": {
+      "seeds": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "n": 4,
+      "T1": {
+       "earlier": 1,
+       "later": 3,
+       "level": 0,
+       "median_days_earlier": -65.221,
+       "p": 0.625
+      },
+      "T2": {
+       "earlier": 3,
+       "later": 1,
+       "level": 0,
+       "median_days_earlier": 328.54449999999997,
+       "p": 0.625
+      },
+      "T3": {
+       "earlier": 3,
+       "later": 0,
+       "level": 1,
+       "median_days_earlier": 575.3140000000001,
+       "p": 0.25
+      },
+      "W5": {
+       "earlier": 0,
+       "later": 1,
+       "level": 3,
+       "median_days_earlier": 0.0,
+       "p": 1.0
+      },
+      "best730": {
+       "higher": 3,
+       "lower": 1,
+       "level": 0,
+       "median_gain": 0.09765000000000007,
+       "p": 0.625
+      },
+      "best1096": {
+       "higher": 3,
+       "lower": 1,
+       "level": 0,
+       "median_gain": 0.051000000000000045,
+       "p": 0.625
+      },
+      "best1826": {
+       "higher": 3,
+       "lower": 1,
+       "level": 0,
+       "median_gain": 0.027000000000000024,
+       "p": 0.625
+      }
+     },
+     "per_seed": {
+      "1": {
+       "T1": 202.729,
+       "T2": 202.729,
+       "T3": 967.317,
+       "W5": null,
+       "best730": 0.7345,
+       "best1096": 0.7905,
+       "best1826": 0.7905,
+       "alloys5": 342,
+       "feasible5": 0.05555555555555555
+      },
+      "3": {
+       "T1": 246.208,
+       "T2": 346.717,
+       "T3": 346.717,
+       "W5": null,
+       "best730": 0.7492,
+       "best1096": 0.7492,
+       "best1826": 0.7492,
+       "alloys5": 359,
+       "feasible5": 0.05013927576601671
+      },
+      "0": {
+       "T1": 318.65,
+       "T2": 318.65,
+       "T3": 609.317,
+       "W5": null,
+       "best730": 0.7577,
+       "best1096": 0.7577,
+       "best1826": 0.7577,
+       "alloys5": 345,
+       "feasible5": 0.03188405797101449
+      },
+      "2": {
+       "T1": 288.781,
+       "T2": 322.358,
+       "T3": null,
+       "W5": null,
+       "best730": 0.7246,
+       "best1096": 0.7246,
+       "best1826": 0.7246,
+       "alloys5": 300,
+       "feasible5": 0.03
+      }
+     }
     },
     {
      "key": "random6_old",
@@ -308,24 +415,37 @@
      "provisional": false,
      "source": "rand6g (this PR)",
      "summary": {
-      "n": 0,
-      "seeds": [],
+      "n": 12,
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
       "T1": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 298.967,
+       "n_hit": 12,
+       "q25": 264.705,
+       "q75": 328.567
       },
       "T2": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 611.9,
+       "n_hit": 12,
+       "q25": 318.463,
+       "q75": 777.733
       },
       "T3": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
+       "median": 1308.8295,
+       "n_hit": 7,
+       "q25": 934.192,
        "q75": null
       },
       "W5": {
@@ -335,25 +455,223 @@
        "q75": null
       },
       "best730": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.6649499999999999,
+       "q25": 0.6192,
+       "q75": 0.7436
       },
       "best1096": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.7516,
+       "q25": 0.7423,
+       "q75": 0.7763
       },
       "best1826": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.7645,
+       "q25": 0.7436,
+       "q75": 0.7798
       },
-      "alloys5": null,
-      "feasible5": null
+      "alloys5": 334.5,
+      "feasible5": 0.058382102647650425
      },
-     "vs_random": null,
-     "per_seed": {}
+     "vs_random": {
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
+      "n": 12,
+      "T1": {
+       "earlier": 5,
+       "later": 7,
+       "level": 0,
+       "median_days_earlier": -13.857,
+       "p": 0.7744140625
+      },
+      "T2": {
+       "earlier": 7,
+       "later": 5,
+       "level": 0,
+       "median_days_earlier": 31.110000000000014,
+       "p": 0.7744140625
+      },
+      "T3": {
+       "earlier": 6,
+       "later": 3,
+       "level": 3,
+       "median_days_earlier": 103.45399999999995,
+       "p": 0.5078125
+      },
+      "W5": {
+       "earlier": 0,
+       "later": 1,
+       "level": 11,
+       "median_days_earlier": 0.0,
+       "p": 1.0
+      },
+      "best730": {
+       "higher": 6,
+       "lower": 6,
+       "level": 0,
+       "median_gain": 0.02645000000000003,
+       "p": 1.0
+      },
+      "best1096": {
+       "higher": 9,
+       "lower": 3,
+       "level": 0,
+       "median_gain": 0.031850000000000045,
+       "p": 0.14599609375
+      },
+      "best1826": {
+       "higher": 10,
+       "lower": 2,
+       "level": 0,
+       "median_gain": 0.05135000000000001,
+       "p": 0.03857421875
+      }
+     },
+     "per_seed": {
+      "0": {
+       "T1": 435.573,
+       "T2": 751.067,
+       "T3": 1619.092,
+       "W5": null,
+       "best730": 0.6316,
+       "best1096": 0.6867,
+       "best1826": 0.7724,
+       "alloys5": 331,
+       "feasible5": 0.08157099697885196
+      },
+      "1": {
+       "T1": 291.865,
+       "T2": 934.192,
+       "T3": 934.192,
+       "W5": null,
+       "best730": 0.6192,
+       "best1096": 0.7763,
+       "best1826": 0.7763,
+       "alloys5": 339,
+       "feasible5": 0.05309734513274336
+      },
+      "2": {
+       "T1": 530.608,
+       "T2": 530.608,
+       "T3": 998.567,
+       "W5": null,
+       "best730": 0.7196,
+       "best1096": 0.783,
+       "best1826": 0.783,
+       "alloys5": 347,
+       "feasible5": 0.05475504322766571
+      },
+      "3": {
+       "T1": 328.567,
+       "T2": 516.817,
+       "T3": null,
+       "W5": null,
+       "best730": 0.6604,
+       "best1096": 0.681,
+       "best1826": 0.681,
+       "alloys5": 310,
+       "feasible5": 0.041935483870967745
+      },
+      "4": {
+       "T1": 317.317,
+       "T2": 799.817,
+       "T3": 942.317,
+       "W5": null,
+       "best730": 0.459,
+       "best1096": 0.7702,
+       "best1826": 0.8106,
+       "alloys5": 324,
+       "feasible5": 0.05555555555555555
+      },
+      "5": {
+       "T1": 451.678,
+       "T2": 1356.442,
+       "T3": null,
+       "W5": null,
+       "best730": 0.5792,
+       "best1096": 0.5792,
+       "best1826": 0.669,
+       "alloys5": 281,
+       "feasible5": 0.060498220640569395
+      },
+      "7": {
+       "T1": 275.954,
+       "T2": 275.954,
+       "T3": null,
+       "W5": null,
+       "best730": 0.7436,
+       "best1096": 0.7436,
+       "best1826": 0.7436,
+       "alloys5": 338,
+       "feasible5": 0.07988165680473373
+      },
+      "6": {
+       "T1": 306.069,
+       "T2": 777.733,
+       "T3": null,
+       "W5": null,
+       "best730": 0.586,
+       "best1096": 0.7423,
+       "best1826": 0.7423,
+       "alloys5": 391,
+       "feasible5": 0.056265984654731455
+      },
+      "8": {
+       "T1": 264.705,
+       "T2": 264.705,
+       "T3": 264.705,
+       "W5": null,
+       "best730": 0.7847,
+       "best1096": 0.7847,
+       "best1826": 0.7847,
+       "alloys5": 329,
+       "feasible5": 0.060790273556231005
+      },
+      "9": {
+       "T1": 231.65,
+       "T2": 318.463,
+       "T3": null,
+       "W5": null,
+       "best730": 0.7466,
+       "best1096": 0.7466,
+       "best1826": 0.7466,
+       "alloys5": 315,
+       "feasible5": 0.047619047619047616
+      },
+      "10": {
+       "T1": 100.65,
+       "T2": 693.192,
+       "T3": 917.442,
+       "W5": null,
+       "best730": 0.6695,
+       "best1096": 0.7566,
+       "best1826": 0.7566,
+       "alloys5": 359,
+       "feasible5": 0.07520891364902507
+      },
+      "11": {
+       "T1": 246.4,
+       "T2": 290.383,
+       "T3": 290.383,
+       "W5": null,
+       "best730": 0.7798,
+       "best1096": 0.7798,
+       "best1826": 0.7798,
+       "alloys5": 339,
+       "feasible5": 0.0855457227138643
+      }
+     }
     },
     {
      "key": "expert",
@@ -1348,52 +1666,159 @@
      "provisional": false,
      "source": "rand6g (this PR)",
      "summary": {
-      "n": 0,
-      "seeds": [],
+      "n": 4,
+      "seeds": [
+       0,
+       1,
+       2,
+       3
+      ],
       "T1": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 363.3465,
+       "n_hit": 4,
+       "q25": 358.526,
+       "q75": 368.167
       },
       "T2": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 373.56449999999995,
+       "n_hit": 4,
+       "q25": 368.167,
+       "q75": 378.962
       },
       "T3": {
        "median": null,
-       "n_hit": 0,
-       "q25": null,
+       "n_hit": 2,
+       "q25": 1254.374,
        "q75": null
       },
       "W5": {
        "median": null,
-       "n_hit": 0,
+       "n_hit": 1,
        "q25": null,
        "q75": null
       },
       "best730": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.67765,
+       "q25": 0.6764,
+       "q75": 0.6789
       },
       "best1096": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.6940500000000001,
+       "q25": 0.6934,
+       "q75": 0.6947
       },
       "best1826": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.7053,
+       "q25": 0.6947,
+       "q75": 0.7159
       },
-      "alloys5": null,
-      "feasible5": null
+      "alloys5": 1019.0,
+      "feasible5": 0.446776498791992
      },
-     "vs_random": null,
-     "per_seed": {}
+     "vs_random": {
+      "seeds": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "n": 4,
+      "T1": {
+       "earlier": 2,
+       "later": 2,
+       "level": 0,
+       "median_days_earlier": 12.800500000000028,
+       "p": 1.0
+      },
+      "T2": {
+       "earlier": 2,
+       "later": 2,
+       "level": 0,
+       "median_days_earlier": 2.680000000000007,
+       "p": 1.0
+      },
+      "T3": {
+       "earlier": 1,
+       "later": 3,
+       "level": 0,
+       "median_days_earlier": -645.1474999999999,
+       "p": 0.625
+      },
+      "W5": {
+       "earlier": 0,
+       "later": 3,
+       "level": 1,
+       "median_days_earlier": -484.14549999999997,
+       "p": 0.25
+      },
+      "best730": {
+       "higher": 1,
+       "lower": 3,
+       "level": 0,
+       "median_gain": -0.022299999999999986,
+       "p": 0.625
+      },
+      "best1096": {
+       "higher": 0,
+       "lower": 4,
+       "level": 0,
+       "median_gain": -0.02100000000000002,
+       "p": 0.125
+      },
+      "best1826": {
+       "higher": 0,
+       "lower": 4,
+       "level": 0,
+       "median_gain": -0.023350000000000037,
+       "p": 0.125
+      }
+     },
+     "per_seed": {
+      "1": {
+       "T1": 337.778,
+       "T2": 337.778,
+       "T3": null,
+       "W5": null,
+       "best730": 0.6789,
+       "best1096": 0.6789,
+       "best1826": 0.6827,
+       "alloys5": 1032,
+       "feasible5": 0.4496124031007752
+      },
+      "3": {
+       "T1": 358.526,
+       "T2": 569.531,
+       "T3": 1016.404,
+       "W5": 1016.404,
+       "best730": 0.6764,
+       "best1096": 0.7211,
+       "best1826": 0.7211,
+       "alloys5": 1046,
+       "feasible5": 0.4359464627151052
+      },
+      "0": {
+       "T1": 378.962,
+       "T2": 378.962,
+       "T3": 1254.374,
+       "W5": null,
+       "best730": 0.6934,
+       "best1096": 0.6934,
+       "best1826": 0.7159,
+       "alloys5": 957,
+       "feasible5": 0.44723092998955066
+      },
+      "2": {
+       "T1": 368.167,
+       "T2": 368.167,
+       "T3": null,
+       "W5": null,
+       "best730": 0.6647,
+       "best1096": 0.6947,
+       "best1826": 0.6947,
+       "alloys5": 1006,
+       "feasible5": 0.4463220675944334
+      }
+     }
     },
     {
      "key": "random6_old",
@@ -1401,52 +1826,263 @@
      "provisional": false,
      "source": "rand6g (this PR)",
      "summary": {
-      "n": 0,
-      "seeds": [],
+      "n": 12,
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
       "T1": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 306.58000000000004,
+       "n_hit": 12,
+       "q25": 279.927,
+       "q75": 334.063
       },
       "T2": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 400.9885,
+       "n_hit": 12,
+       "q25": 362.045,
+       "q75": 441.969
       },
       "T3": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 693.547,
+       "n_hit": 11,
+       "q25": 583.11,
+       "q75": 883.166
       },
       "W5": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 876.524,
+       "n_hit": 11,
+       "q25": 759.409,
+       "q75": 1103.233
       },
       "best730": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.7076,
+       "q25": 0.6907,
+       "q75": 0.7166
       },
       "best1096": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.7276,
+       "q25": 0.709,
+       "q75": 0.7423
       },
       "best1826": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.72995,
+       "q25": 0.7223,
+       "q75": 0.7423
       },
-      "alloys5": null,
-      "feasible5": null
+      "alloys5": 1111.5,
+      "feasible5": 0.5726386616037241
      },
-     "vs_random": null,
-     "per_seed": {}
+     "vs_random": {
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
+      "n": 12,
+      "T1": {
+       "earlier": 9,
+       "later": 3,
+       "level": 0,
+       "median_days_earlier": 31.81649999999999,
+       "p": 0.14599609375
+      },
+      "T2": {
+       "earlier": 8,
+       "later": 4,
+       "level": 0,
+       "median_days_earlier": 55.67999999999995,
+       "p": 0.3876953125
+      },
+      "T3": {
+       "earlier": 8,
+       "later": 4,
+       "level": 0,
+       "median_days_earlier": 126.87049999999996,
+       "p": 0.3876953125
+      },
+      "W5": {
+       "earlier": 6,
+       "later": 6,
+       "level": 0,
+       "median_days_earlier": 198.5925000000001,
+       "p": 1.0
+      },
+      "best730": {
+       "higher": 7,
+       "lower": 5,
+       "level": 0,
+       "median_gain": 0.01605000000000001,
+       "p": 0.7744140625
+      },
+      "best1096": {
+       "higher": 7,
+       "lower": 5,
+       "level": 0,
+       "median_gain": 0.018199999999999994,
+       "p": 0.7744140625
+      },
+      "best1826": {
+       "higher": 6,
+       "lower": 6,
+       "level": 0,
+       "median_gain": -0.00040000000000001146,
+       "p": 1.0
+      }
+     },
+     "per_seed": {
+      "0": {
+       "T1": 365.604,
+       "T2": 401.142,
+       "T3": 766.594,
+       "W5": 766.594,
+       "best730": 0.6907,
+       "best1096": 0.7207,
+       "best1826": 0.7207,
+       "alloys5": 1088,
+       "feasible5": 0.5762867647058824
+      },
+      "1": {
+       "T1": 311.488,
+       "T2": 438.352,
+       "T3": 620.5,
+       "W5": 869.882,
+       "best730": 0.7166,
+       "best1096": 0.7423,
+       "best1826": 0.7423,
+       "alloys5": 1130,
+       "feasible5": 0.5725663716814159
+      },
+      "2": {
+       "T1": 295.472,
+       "T2": 519.878,
+       "T3": 1103.233,
+       "W5": 1103.233,
+       "best730": 0.7062,
+       "best1096": 0.7062,
+       "best1826": 0.7223,
+       "alloys5": 1114,
+       "feasible5": 0.5727109515260324
+      },
+      "3": {
+       "T1": 301.672,
+       "T2": 301.672,
+       "T3": 301.672,
+       "W5": 360.942,
+       "best730": 0.7546,
+       "best1096": 0.7546,
+       "best1826": 0.7546,
+       "alloys5": 1157,
+       "feasible5": 0.6084701815038893
+      },
+      "4": {
+       "T1": 264.419,
+       "T2": 302.79,
+       "T3": 366.822,
+       "W5": 759.409,
+       "best730": 0.7106,
+       "best1096": 0.7582,
+       "best1826": 0.7591,
+       "alloys5": 1146,
+       "feasible5": 0.5706806282722513
+      },
+      "5": {
+       "T1": 311.926,
+       "T2": 379.44,
+       "T3": 610.136,
+       "W5": 1405.155,
+       "best730": 0.709,
+       "best1096": 0.709,
+       "best1826": 0.726,
+       "alloys5": 1144,
+       "feasible5": 0.5786713286713286
+      },
+      "7": {
+       "T1": 125.179,
+       "T2": 441.969,
+       "T3": null,
+       "W5": null,
+       "best730": 0.6576,
+       "best1096": 0.6907,
+       "best1826": 0.6907,
+       "alloys5": 1091,
+       "feasible5": 0.5719523373052245
+      },
+      "6": {
+       "T1": 526.802,
+       "T2": 606.109,
+       "T3": 883.166,
+       "W5": 883.166,
+       "best730": 0.6585,
+       "best1096": 0.7339,
+       "best1826": 0.7339,
+       "alloys5": 1017,
+       "feasible5": 0.5811209439528023
+      },
+      "8": {
+       "T1": 152.896,
+       "T2": 533.186,
+       "T3": 1499.148,
+       "W5": 1587.461,
+       "best730": 0.6948,
+       "best1096": 0.6948,
+       "best1826": 0.7244,
+       "alloys5": 1082,
+       "feasible5": 0.5646950092421442
+      },
+      "9": {
+       "T1": 334.063,
+       "T2": 362.045,
+       "T3": 778.184,
+       "W5": 978.593,
+       "best730": 0.6852,
+       "best1096": 0.7213,
+       "best1826": 0.7213,
+       "alloys5": 1109,
+       "feasible5": 0.5825067628494139
+      },
+      "10": {
+       "T1": 279.927,
+       "T2": 279.927,
+       "T3": 279.927,
+       "W5": 282.761,
+       "best730": 0.7215,
+       "best1096": 0.7518,
+       "best1826": 0.7538,
+       "alloys5": 1101,
+       "feasible5": 0.5613079019073569
+      },
+      "11": {
+       "T1": 344.357,
+       "T2": 400.835,
+       "T3": 583.11,
+       "W5": 583.11,
+       "best730": 0.7379,
+       "best1096": 0.7393,
+       "best1826": 0.7393,
+       "alloys5": 1125,
+       "feasible5": 0.56
+      }
+     }
     },
     {
      "key": "expert",
@@ -2443,23 +3079,29 @@
      "provisional": false,
      "source": "rand6g (this PR)",
      "summary": {
-      "n": 0,
-      "seeds": [],
+      "n": 5,
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
       "T1": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
-       "q75": null
+       "median": 809.4,
+       "n_hit": 5,
+       "q25": 695.65,
+       "q75": 1572.4
       },
       "T2": {
-       "median": null,
-       "n_hit": 0,
-       "q25": null,
+       "median": 1572.4,
+       "n_hit": 3,
+       "q25": 1326.4,
        "q75": null
       },
       "T3": {
        "median": null,
-       "n_hit": 0,
+       "n_hit": 1,
        "q25": null,
        "q75": null
       },
@@ -2470,25 +3112,139 @@
        "q75": null
       },
       "best730": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.1894,
+       "q25": 0.0,
+       "q75": 0.4797
       },
       "best1096": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.464,
+       "q25": 0.1894,
+       "q75": 0.5159
       },
       "best1826": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.6485,
+       "q25": 0.6233,
+       "q75": 0.6878
       },
-      "alloys5": null,
-      "feasible5": null
+      "alloys5": 66,
+      "feasible5": 0.058823529411764705
      },
-     "vs_random": null,
-     "per_seed": {}
+     "vs_random": {
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "n": 5,
+      "T1": {
+       "earlier": 2,
+       "later": 3,
+       "level": 0,
+       "median_days_earlier": -560.0,
+       "p": 1.0
+      },
+      "T2": {
+       "earlier": 2,
+       "later": 1,
+       "level": 2,
+       "median_days_earlier": 0.0,
+       "p": 1.0
+      },
+      "T3": {
+       "earlier": 1,
+       "later": 0,
+       "level": 4,
+       "median_days_earlier": 0.0,
+       "p": 1.0
+      },
+      "W5": {
+       "earlier": 0,
+       "later": 0,
+       "level": 5,
+       "median_days_earlier": 0.0,
+       "p": 1.0
+      },
+      "best730": {
+       "higher": 1,
+       "lower": 3,
+       "level": 1,
+       "median_gain": -0.03190000000000004,
+       "p": 0.625
+      },
+      "best1096": {
+       "higher": 2,
+       "lower": 3,
+       "level": 0,
+       "median_gain": -0.10029999999999994,
+       "p": 1.0
+      },
+      "best1826": {
+       "higher": 2,
+       "lower": 3,
+       "level": 0,
+       "median_gain": -0.013400000000000079,
+       "p": 1.0
+      }
+     },
+     "per_seed": {
+      "0": {
+       "T1": 1572.4,
+       "T2": 1572.4,
+       "T3": null,
+       "W5": null,
+       "best730": 0.1894,
+       "best1096": 0.1894,
+       "best1826": 0.6485,
+       "alloys5": 68,
+       "feasible5": 0.058823529411764705
+      },
+      "2": {
+       "T1": 809.4,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.464,
+       "best1826": 0.464,
+       "alloys5": 66,
+       "feasible5": 0.015151515151515152
+      },
+      "4": {
+       "T1": 695.65,
+       "T2": 1326.4,
+       "T3": null,
+       "W5": null,
+       "best730": 0.5159,
+       "best1096": 0.5159,
+       "best1826": 0.6878,
+       "alloys5": 64,
+       "feasible5": 0.09375
+      },
+      "1": {
+       "T1": 1663.4,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.0,
+       "best1826": 0.6233,
+       "alloys5": 54,
+       "feasible5": 0.05555555555555555
+      },
+      "3": {
+       "T1": 648.4,
+       "T2": 883.4,
+       "T3": 1128.4,
+       "W5": null,
+       "best730": 0.4797,
+       "best1096": 0.7382,
+       "best1826": 0.7494,
+       "alloys5": 70,
+       "feasible5": 0.1
+      }
+     }
     },
     {
      "key": "random6_old",
@@ -2496,26 +3252,38 @@
      "provisional": false,
      "source": "rand6g (this PR)",
      "summary": {
-      "n": 2,
+      "n": 14,
       "seeds": [
        0,
-       1
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
       ],
       "T1": {
-       "median": 1332.4,
-       "n_hit": 2,
-       "q25": 1281.4,
-       "q75": 1383.4
+       "median": 857.9,
+       "n_hit": 13,
+       "q25": 493.4,
+       "q75": 1281.4
       },
       "T2": {
        "median": null,
-       "n_hit": 0,
-       "q25": null,
+       "n_hit": 5,
+       "q25": 1379.4,
        "q75": null
       },
       "T3": {
        "median": null,
-       "n_hit": 0,
+       "n_hit": 1,
        "q25": null,
        "q75": null
       },
@@ -2526,76 +3294,88 @@
        "q75": null
       },
       "best730": {
-       "median": 0.199,
+       "median": 0.15175,
        "q25": 0.0,
-       "q75": 0.398
+       "q75": 0.5246
       },
       "best1096": {
-       "median": 0.35785,
-       "q25": 0.3177,
-       "q75": 0.398
+       "median": 0.55635,
+       "q25": 0.398,
+       "q75": 0.6391
       },
       "best1826": {
        "median": 0.6164000000000001,
-       "q25": 0.6162,
-       "q75": 0.6166
+       "q25": 0.5742,
+       "q75": 0.6592
       },
-      "alloys5": 72.5,
-      "feasible5": 0.062119482496194825
+      "alloys5": 73.5,
+      "feasible5": 0.06111111111111111
      },
      "vs_random": {
       "seeds": [
        0,
-       1
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
       ],
-      "n": 2,
+      "n": 14,
       "T1": {
-       "earlier": 0,
-       "later": 2,
+       "earlier": 7,
+       "later": 7,
        "level": 0,
-       "median_days_earlier": -1124.9375,
-       "p": 0.5
+       "median_days_earlier": -17.375,
+       "p": 1.0
       },
       "T2": {
-       "earlier": 0,
-       "later": 1,
-       "level": 1,
-       "median_days_earlier": -802.3,
+       "earlier": 5,
+       "later": 5,
+       "level": 4,
+       "median_days_earlier": 0.0,
        "p": 1.0
       },
       "T3": {
-       "earlier": 0,
-       "later": 0,
-       "level": 2,
+       "earlier": 1,
+       "later": 1,
+       "level": 12,
        "median_days_earlier": 0.0,
        "p": 1.0
       },
       "W5": {
        "earlier": 0,
        "later": 0,
-       "level": 2,
+       "level": 14,
        "median_days_earlier": 0.0,
        "p": 1.0
       },
       "best730": {
-       "higher": 0,
-       "lower": 2,
-       "level": 0,
-       "median_gain": -0.40449999999999997,
-       "p": 0.5
+       "higher": 5,
+       "lower": 6,
+       "level": 3,
+       "median_gain": 0.0,
+       "p": 1.0
       },
       "best1096": {
-       "higher": 0,
-       "lower": 2,
-       "level": 0,
-       "median_gain": -0.24564999999999998,
-       "p": 0.5
+       "higher": 7,
+       "lower": 6,
+       "level": 1,
+       "median_gain": 0.03249999999999997,
+       "p": 1.0
       },
       "best1826": {
-       "higher": 1,
-       "lower": 1,
+       "higher": 7,
+       "lower": 7,
        "level": 0,
-       "median_gain": 0.012900000000000023,
+       "median_gain": -0.01649999999999996,
        "p": 1.0
       }
      },
@@ -2621,6 +3401,138 @@
        "best1826": 0.6162,
        "alloys5": 73,
        "feasible5": 0.0547945205479452
+      },
+      "2": {
+       "T1": null,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.0,
+       "best1826": 0.0,
+       "alloys5": 64,
+       "feasible5": 0.046875
+      },
+      "3": {
+       "T1": 913.4,
+       "T2": 1813.575,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.5796,
+       "best1826": 0.6592,
+       "alloys5": 75,
+       "feasible5": 0.04
+      },
+      "4": {
+       "T1": 743.483,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.4536,
+       "best1826": 0.4536,
+       "alloys5": 85,
+       "feasible5": 0.047058823529411764
+      },
+      "5": {
+       "T1": 1074.65,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.5789,
+       "best1826": 0.5789,
+       "alloys5": 58,
+       "feasible5": 0.034482758620689655
+      },
+      "6": {
+       "T1": 1359.4,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.0,
+       "best1826": 0.5742,
+       "alloys5": 80,
+       "feasible5": 0.0875
+      },
+      "7": {
+       "T1": 493.4,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.6112,
+       "best1096": 0.6112,
+       "best1826": 0.6112,
+       "alloys5": 74,
+       "feasible5": 0.08108108108108109
+      },
+      "8": {
+       "T1": 605.4,
+       "T2": 605.4,
+       "T3": 605.4,
+       "W5": null,
+       "best730": 0.7855,
+       "best1096": 0.7855,
+       "best1826": 0.7855,
+       "alloys5": 72,
+       "feasible5": 0.05555555555555555
+      },
+      "9": {
+       "T1": 802.4,
+       "T2": 802.4,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.7466,
+       "best1826": 0.7466,
+       "alloys5": 75,
+       "feasible5": 0.06666666666666667
+      },
+      "10": {
+       "T1": 98.535,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.5049,
+       "best1096": 0.5338,
+       "best1826": 0.5338,
+       "alloys5": 68,
+       "feasible5": 0.07352941176470588
+      },
+      "11": {
+       "T1": 452.4,
+       "T2": 1379.4,
+       "T3": null,
+       "W5": null,
+       "best730": 0.5246,
+       "best1096": 0.5246,
+       "best1826": 0.6436,
+       "alloys5": 79,
+       "feasible5": 0.11392405063291139
+      },
+      "12": {
+       "T1": 388.4,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.5641,
+       "best1096": 0.6391,
+       "best1826": 0.6391,
+       "alloys5": 77,
+       "feasible5": 0.05194805194805195
+      },
+      "13": {
+       "T1": 963.4,
+       "T2": 1046.4,
+       "T3": null,
+       "W5": null,
+       "best730": 0.3035,
+       "best1096": 0.6906,
+       "best1826": 0.6906,
+       "alloys5": 63,
+       "feasible5": 0.09523809523809523
       }
      }
     },
@@ -4446,17 +5358,23 @@
      "provisional": false,
      "source": "rand6g (this PR)",
      "summary": {
-      "n": 0,
-      "seeds": [],
+      "n": 5,
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
       "T1": {
        "median": null,
-       "n_hit": 0,
-       "q25": null,
+       "n_hit": 2,
+       "q25": 1437.555,
        "q75": null
       },
       "T2": {
        "median": null,
-       "n_hit": 0,
+       "n_hit": 1,
        "q25": null,
        "q75": null
       },
@@ -4473,25 +5391,139 @@
        "q75": null
       },
       "best730": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.4379,
+       "q25": 0.0,
+       "q75": 0.5217
       },
       "best1096": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.5217,
+       "q25": 0.4379,
+       "q75": 0.5391
       },
       "best1826": {
-       "median": null,
-       "q25": null,
-       "q75": null
+       "median": 0.5481,
+       "q25": 0.5391,
+       "q75": 0.6528
       },
-      "alloys5": null,
-      "feasible5": null
+      "alloys5": 21,
+      "feasible5": 0.44
      },
-     "vs_random": null,
-     "per_seed": {}
+     "vs_random": {
+      "seeds": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "n": 5,
+      "T1": {
+       "earlier": 0,
+       "later": 3,
+       "level": 2,
+       "median_days_earlier": -648.1440000000001,
+       "p": 0.25
+      },
+      "T2": {
+       "earlier": 0,
+       "later": 2,
+       "level": 3,
+       "median_days_earlier": 0.0,
+       "p": 0.5
+      },
+      "T3": {
+       "earlier": 0,
+       "later": 0,
+       "level": 5,
+       "median_days_earlier": 0.0,
+       "p": 1.0
+      },
+      "W5": {
+       "earlier": 0,
+       "later": 0,
+       "level": 5,
+       "median_days_earlier": 0.0,
+       "p": 1.0
+      },
+      "best730": {
+       "higher": 1,
+       "lower": 4,
+       "level": 0,
+       "median_gain": -0.14869999999999994,
+       "p": 0.375
+      },
+      "best1096": {
+       "higher": 1,
+       "lower": 4,
+       "level": 0,
+       "median_gain": -0.14869999999999994,
+       "p": 0.375
+      },
+      "best1826": {
+       "higher": 2,
+       "lower": 3,
+       "level": 0,
+       "median_gain": -0.01759999999999995,
+       "p": 1.0
+      }
+     },
+     "per_seed": {
+      "0": {
+       "T1": null,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.5481,
+       "best1826": 0.5481,
+       "alloys5": 19,
+       "feasible5": 0.42105263157894735
+      },
+      "2": {
+       "T1": 1437.555,
+       "T2": 1437.555,
+       "T3": null,
+       "W5": null,
+       "best730": 0.4379,
+       "best1096": 0.4379,
+       "best1826": 0.6579,
+       "alloys5": 18,
+       "feasible5": 0.4444444444444444
+      },
+      "4": {
+       "T1": 1164.747,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.5217,
+       "best1096": 0.5217,
+       "best1826": 0.6528,
+       "alloys5": 23,
+       "feasible5": 0.43478260869565216
+      },
+      "1": {
+       "T1": null,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.0,
+       "best1826": 0.4444,
+       "alloys5": 25,
+       "feasible5": 0.44
+      },
+      "3": {
+       "T1": null,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.5391,
+       "best1096": 0.5391,
+       "best1826": 0.5391,
+       "alloys5": 21,
+       "feasible5": 0.5238095238095238
+      }
+     }
     },
     {
      "key": "random6_old",
@@ -4499,107 +5531,131 @@
      "provisional": false,
      "source": "rand6g (this PR)",
      "summary": {
-      "n": 2,
+      "n": 14,
       "seeds": [
        0,
-       1
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
       ],
       "T1": {
-       "median": 551.4404999999999,
-       "n_hit": 2,
+       "median": 1141.7015000000001,
+       "n_hit": 12,
        "q25": 511.509,
-       "q75": 591.372
+       "q75": 1671.635
       },
       "T2": {
        "median": null,
-       "n_hit": 0,
+       "n_hit": 3,
        "q25": null,
        "q75": null
       },
       "T3": {
        "median": null,
-       "n_hit": 0,
+       "n_hit": 2,
        "q25": null,
        "q75": null
       },
       "W5": {
        "median": null,
-       "n_hit": 0,
+       "n_hit": 1,
        "q25": null,
        "q75": null
       },
       "best730": {
-       "median": 0.6554,
-       "q25": 0.6548,
-       "q75": 0.656
+       "median": 0.44225000000000003,
+       "q25": 0.3707,
+       "q75": 0.6154
       },
       "best1096": {
-       "median": 0.6554,
-       "q25": 0.6548,
-       "q75": 0.656
+       "median": 0.54145,
+       "q25": 0.4718,
+       "q75": 0.6548
       },
       "best1826": {
-       "median": 0.6554,
-       "q25": 0.6548,
+       "median": 0.6402000000000001,
+       "q25": 0.5673,
        "q75": 0.656
       },
-      "alloys5": 23.0,
-      "feasible5": 0.6521739130434783
+      "alloys5": 22.0,
+      "feasible5": 0.5780632411067194
      },
      "vs_random": {
       "seeds": [
        0,
-       1
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
       ],
-      "n": 2,
+      "n": 14,
       "T1": {
-       "earlier": 2,
-       "later": 0,
-       "level": 0,
-       "median_days_earlier": 1274.5595,
-       "p": 0.5
+       "earlier": 9,
+       "later": 3,
+       "level": 2,
+       "median_days_earlier": 238.9235,
+       "p": 0.14599609375
       },
       "T2": {
-       "earlier": 0,
-       "later": 0,
-       "level": 2,
+       "earlier": 3,
+       "later": 3,
+       "level": 8,
        "median_days_earlier": 0.0,
        "p": 1.0
       },
       "T3": {
-       "earlier": 0,
+       "earlier": 2,
        "later": 0,
-       "level": 2,
+       "level": 12,
        "median_days_earlier": 0.0,
-       "p": 1.0
+       "p": 0.5
       },
       "W5": {
-       "earlier": 0,
+       "earlier": 1,
        "later": 0,
-       "level": 2,
+       "level": 13,
        "median_days_earlier": 0.0,
        "p": 1.0
       },
       "best730": {
-       "higher": 2,
-       "lower": 0,
-       "level": 0,
-       "median_gain": 0.37050000000000005,
-       "p": 0.5
+       "higher": 8,
+       "lower": 4,
+       "level": 2,
+       "median_gain": 0.06739999999999999,
+       "p": 0.3876953125
       },
       "best1096": {
-       "higher": 2,
-       "lower": 0,
+       "higher": 9,
+       "lower": 5,
        "level": 0,
-       "median_gain": 0.24000000000000005,
-       "p": 0.5
+       "median_gain": 0.10624999999999998,
+       "p": 0.4239501953125
       },
       "best1826": {
-       "higher": 2,
-       "lower": 0,
+       "higher": 10,
+       "lower": 4,
        "level": 0,
-       "median_gain": 0.22050000000000003,
-       "p": 0.5
+       "median_gain": 0.11715000000000003,
+       "p": 0.1795654296875
       }
      },
      "per_seed": {
@@ -4624,6 +5680,138 @@
        "best1826": 0.6548,
        "alloys5": 23,
        "feasible5": 0.5652173913043478
+      },
+      "2": {
+       "T1": 319.845,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.5574,
+       "best1096": 0.5574,
+       "best1826": 0.5574,
+       "alloys5": 21,
+       "feasible5": 0.8571428571428571
+      },
+      "3": {
+       "T1": 1340.607,
+       "T2": 1340.607,
+       "T3": 1340.607,
+       "W5": null,
+       "best730": 0.3707,
+       "best1096": 0.5255,
+       "best1826": 0.7078,
+       "alloys5": 21,
+       "feasible5": 0.47619047619047616
+      },
+      "4": {
+       "T1": 1448.363,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.4718,
+       "best1096": 0.4718,
+       "best1826": 0.6557,
+       "alloys5": 23,
+       "feasible5": 0.391304347826087
+      },
+      "5": {
+       "T1": 1817.738,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.0,
+       "best1826": 0.575,
+       "alloys5": 22,
+       "feasible5": 0.3181818181818182
+      },
+      "6": {
+       "T1": 1502.518,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.4937,
+       "best1096": 0.4937,
+       "best1826": 0.5673,
+       "alloys5": 23,
+       "feasible5": 0.5652173913043478
+      },
+      "7": {
+       "T1": 134.247,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.6447,
+       "best1096": 0.6447,
+       "best1826": 0.6447,
+       "alloys5": 22,
+       "feasible5": 0.5909090909090909
+      },
+      "8": {
+       "T1": 149.5,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.6154,
+       "best1096": 0.6357,
+       "best1826": 0.6357,
+       "alloys5": 26,
+       "feasible5": 0.6153846153846154
+      },
+      "9": {
+       "T1": null,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.0,
+       "best1096": 0.3939,
+       "best1826": 0.3939,
+       "alloys5": 18,
+       "feasible5": 0.5555555555555556
+      },
+      "10": {
+       "T1": 942.796,
+       "T2": 942.796,
+       "T3": 999.396,
+       "W5": 999.396,
+       "best730": 0.3657,
+       "best1096": 0.7202,
+       "best1826": 0.7202,
+       "alloys5": 21,
+       "feasible5": 0.6666666666666666
+      },
+      "11": {
+       "T1": 1671.635,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.3999,
+       "best1096": 0.5028,
+       "best1826": 0.5975,
+       "alloys5": 23,
+       "feasible5": 0.5217391304347826
+      },
+      "12": {
+       "T1": null,
+       "T2": null,
+       "T3": null,
+       "W5": null,
+       "best730": 0.3838,
+       "best1096": 0.3838,
+       "best1826": 0.4536,
+       "alloys5": 21,
+       "feasible5": 0.7142857142857143
+      },
+      "13": {
+       "T1": 763.841,
+       "T2": 763.841,
+       "T3": null,
+       "W5": null,
+       "best730": 0.4127,
+       "best1096": 0.691,
+       "best1826": 0.691,
+       "alloys5": 20,
+       "feasible5": 0.65
       }
      }
     },

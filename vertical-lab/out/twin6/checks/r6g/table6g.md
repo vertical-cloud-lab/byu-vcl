@@ -2,7 +2,7 @@
 
 Round 6g (PR 427, 2026-12-18): days and money to each target, by lab and planner, from the rows (notes 18).
 
-Random search is in every comparison (issue 592), in bold: **random6** draws each new alloy and its process settings uniformly from the constrained space the planners search, **sobol6** the same from a scrambled Sobol sequence, **random6_old** from the old `Space.sample` (twin/opt/random6.py; out/twin6/random/compare.md sets every planner against it seed by seed). Their arms run the HPC stream at 1x, which they never read. Rows of BO planners (GP-BO, SAASBO, BOFN, pKGFN) are marked *provisional*: their acquisition search scored a random candidate list instead of optimizing (issue 591).
+Random search is in every comparison (issue 592), in bold: **random6** draws each new alloy and its process settings uniformly from the constrained space the planners search, **sobol6** the same from a scrambled Sobol sequence, **random6_old** from the old `Space.sample` (twin/opt/random6.py; out/twin6/random/compare.md sets every planner against it seed by seed). Their arms run the HPC stream at 1x, which they never read; at 64x seed 0's campaigns part from the 1x ones after a year or two, because the stream shares the lab's id counter, so the random rows are another sample than 64x would draw (out/twin6/random/checks/stream_divergence.md). Rows of BO planners (GP-BO, SAASBO, BOFN, pKGFN) are marked *provisional*: their acquisition search scored a random candidate list instead of optimizing (issue 591).
 
 ## flaime_al
 
@@ -82,7 +82,9 @@ Random search is in every comparison (issue 592), in bold: **random6** draws eac
 | r6g conventional external pkgfn3 730 dec-slow (provisional) | 16 | 146 | 171 | 195 (178-205) | 16/16 | $144k | $184k | 483 (11/16) | 77 /  /  | 0.828 /  /  |
 | r6g conventional external pkgfn3 1826  (provisional) | 15 | 140 | 151 | 227 (148-301) | 15/15 | $158k | $210k | 893 (12/15) | 76 / 116 / 195 | 0.807 / 0.831 / 0.832 |
 | r6g conventional external **random6** 1826  | 16 | 924 | 1619 | never (never-never) | 1/16 | $365k | $546k | never (0/16) | 26 / 44 / 74 | 0.0 / 0.514 / 0.663 |
-| r6g conventional external **random6_old** 1826  | 2 | 1332 | never | never | 0/2 |  |  | never (0/2) | 21 / 34 / 72 | 0.0 / 0.318 / 0.616 |
+| r6g conventional external **random6** 1826 hpc64 | 1 | 221 | 221 | never | 0/1 |  |  | never (0/1) | 28 / 48 / 76 | 0.663 / 0.663 / 0.663 |
+| r6g conventional external **random6_old** 1826  | 14 | 858 | never | never (never-never) | 1/14 | $255k | $385k | never (0/14) | 24 / 40 / 73 | 0.0 / 0.534 / 0.616 |
+| r6g conventional external **sobol6** 1826  | 5 | 809 | 1572 | never (never-never) | 1/5 | $426k | $673k | never (0/5) | 19 / 36 / 66 | 0.189 / 0.464 / 0.648 |
 | r6g vertical parallel expert 730 dec-none | 16 | 71 | 256 | 355 (293-never) | 10/16 | $584k | $3413k | never (1/16) | 251 /  /  | 0.768 /  /  |
 | r6g vertical parallel expert 730 dec-slow | 16 | 70 | 383 | never (never-never) | 3/16 | $587k | $3776k | never (0/16) | 176 /  /  | 0.729 /  /  |
 | r6g vertical parallel expert 730 xbatch-8 | 16 | 68 | 269 | 447 (361-never) | 9/16 | $579k | $3508k | never (1/16) | 260 /  /  | 0.763 /  /  |
@@ -90,6 +92,9 @@ Random search is in every comparison (issue 592), in bold: **random6** draws eac
 | r6g vertical parallel expert 730 xdecide-8 | 16 | 70 | 317 | never (619-never) | 6/16 | $609k | $3691k | never (1/16) | 253 /  /  | 0.735 /  /  |
 | r6g vertical parallel expert 1826  | 16 | 73 | 270 | 436 (388-472) | 12/16 | $602k | $3578k | never (1/16) | 229 / 229 / 229 | 0.76 / 0.76 / 0.76 |
 | r6g vertical parallel **random6** 1826  | 16 | 283 | 526 | never (1731-never) | 5/16 | $1082k | $4594k | never (1/16) | 112 / 184 / 332 | 0.662 / 0.709 / 0.719 |
+| r6g vertical parallel **random6** 1826 hpc64 | 1 | 218 | 218 | never | 0/1 |  |  | never (0/1) | 111 / 175 / 300 | 0.738 / 0.738 / 0.738 |
+| r6g vertical parallel **random6_old** 1826  | 12 | 299 | 612 | 1309 (934-never) | 7/12 | $1106k | $4699k | never (0/12) | 118 / 190 / 338 | 0.669 / 0.757 / 0.772 |
+| r6g vertical parallel **sobol6** 1826  | 4 | 267 | 321 | 788 (609-967) | 3/4 | $906k | $4106k | never (0/4) | 123 / 195 / 345 | 0.749 / 0.758 / 0.758 |
 
 ## onr_cu
 
@@ -169,7 +174,9 @@ Random search is in every comparison (issue 592), in bold: **random6** draws eac
 | r6g conventional external pkgfn3 730 dec-slow (provisional) | 16 | 350 | 413 | never (never-never) | 2/16 | $113k | $160k | never (1/16) | 4 /  /  | 0.684 /  /  |
 | r6g conventional external pkgfn3 1826  (provisional) | 15 | 302 | 361 | never (never-never) | 2/15 | $332k | $520k | never (0/15) | 4 / 5 / 7 | 0.68 / 0.681 / 0.685 |
 | r6g conventional external **random6** 1826  | 16 | never | never | never | 0/16 |  |  | never (0/16) | 6 / 11 / 20 | 0.339 / 0.492 / 0.507 |
-| r6g conventional external **random6_old** 1826  | 2 | 551 | never | never | 0/2 |  |  | never (0/2) | 6 / 11 / 23 | 0.655 / 0.655 / 0.655 |
+| r6g conventional external **random6** 1826 hpc64 | 1 | never | never | never | 0/1 |  |  | never (0/1) | 4 / 9 / 15 | 0.231 / 0.5 / 0.5 |
+| r6g conventional external **random6_old** 1826  | 14 | 1142 | never | never (never-never) | 2/14 | $293k | $403k | never (1/14) | 8 / 12 / 22 | 0.413 / 0.525 / 0.636 |
+| r6g conventional external **sobol6** 1826  | 5 | never | never | never | 0/5 |  |  | never (0/5) | 8 / 13 / 21 | 0.438 / 0.522 / 0.548 |
 | r6g vertical parallel expert 730 dec-none | 16 | 308 | 389 | never (471-never) | 7/16 | $1718k | $3284k | never (4/16) | 179 /  /  | 0.7 /  /  |
 | r6g vertical parallel expert 730 dec-slow | 16 | 322 | 389 | 592 (443-never) | 9/16 | $1473k | $2982k | never (7/16) | 100 /  /  | 0.712 /  /  |
 | r6g vertical parallel expert 730 xbatch-8 | 16 | 298 | 372 | 591 (466-never) | 9/16 | $1702k | $3192k | never (6/16) | 176 /  /  | 0.708 /  /  |
@@ -177,4 +184,7 @@ Random search is in every comparison (issue 592), in bold: **random6** draws eac
 | r6g vertical parallel expert 730 xdecide-8 | 16 | 339 | 405 | 489 (410-never) | 11/16 | $1496k | $2986k | never (7/16) | 111 /  /  | 0.715 /  /  |
 | r6g vertical parallel expert 1826  | 16 | 334 | 387 | 594 (451-never) | 9/16 | $1540k | $3036k | never (6/16) | 115 / 115 / 115 | 0.715 / 0.715 / 0.715 |
 | r6g vertical parallel **random6** 1826  | 16 | 337 | 411 | 854 (519-1410) | 14/16 | $2842k | $4524k | 1050 (11/16) | 297 / 541 / 1036 | 0.707 / 0.724 / 0.729 |
+| r6g vertical parallel **random6** 1826 hpc64 | 1 | 407 | 463 | 1679 (1679-1679) | 1/1 | $6816k | $9058k | 1679 (1/1) | 269 / 498 / 1012 | 0.702 / 0.702 / 0.723 |
+| r6g vertical parallel **random6_old** 1826  | 12 | 307 | 401 | 694 (583-883) | 11/12 | $2794k | $4442k | 877 (11/12) | 316 / 584 / 1114 | 0.709 / 0.734 / 0.734 |
+| r6g vertical parallel **sobol6** 1826  | 4 | 363 | 374 | never (1254-never) | 2/4 | $4268k | $6112k | never (1/4) | 313 / 561 / 1032 | 0.679 / 0.695 / 0.716 |
 
