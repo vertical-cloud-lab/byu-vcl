@@ -268,10 +268,12 @@ def outcome(c, conf_records, g):
             if "how" not in s:
                 continue
             did = s["design"]
-            tests = [t for t in v["tests"] if t.get("design") == did and t.get("build") is not None]
-            tested_b = {t["build"]: t for t in tests}
-            # a test and its true score are recorded at the same hour (``Campaign.release``): matched by design and hour
-            u_at = {round(float(d["t_h"]), 6): float(d["u"]) for d in c.demonstrated if d["design"] == did}
+            tests = [t for t in v["tests"] if t.get("design") == did]
+            tested_b = {t["build"]: t for t in tests if t.get("build") is not None}
+            # a test and its true score are appended together (``Campaign.release``), so the k-th test of a design is
+            # its k-th demonstration
+            dem = [float(d["u"]) for d in c.demonstrated if d["design"] == did]
+            u_of = {id(t): (dem[i] if i < len(dem) else None) for i, t in enumerate(tests)}
             builds = [(bid, B) for bid, B in v["builds"].items() if B["design"] == did and bid > s["of_build"]]
             rows = []
             for bid, B in builds:
@@ -280,8 +282,8 @@ def outcome(c, conf_records, g):
                 rows.append(dict(build=int(bid), rel_density=round(float(m["rel_density"]), 5),
                                  crack=round(float(m["crack_density"]), 4), tested=t is not None,
                                  measured_u=round(_measured_u(v, B, t), 4) if t is not None else None,
-                                 true_u=(round(u_at[round(float(t["t"]), 6)], 4)
-                                         if t is not None and round(float(t["t"]), 6) in u_at else None)))
+                                 true_u=(round(u_of[id(t)], 4) if t is not None and u_of.get(id(t)) is not None
+                                         else None)))
             out.append(dict(day_sent=r["day"], design=did, builds=rows, t_sent_h=t_sent))
     return out
 

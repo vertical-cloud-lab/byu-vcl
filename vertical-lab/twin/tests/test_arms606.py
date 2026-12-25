@@ -160,3 +160,36 @@ def test_confirmation_waits_for_the_printer():
     b = dict(kind="test", build=5)
     pol.rejected(b, "capacity")
     assert pol.todo == [b]
+
+
+def test_confirmation_outcome_reads_each_tests_own_truth():
+    """What became of a repeat: the builds of the design after the one repeated, each with its measured utility and
+    the true utility of its own test (the k-th test of a design is its k-th demonstration)."""
+    import copy
+
+    v = copy.deepcopy(_al_view())
+    did = 1
+    B0 = v["builds"][200 + did]
+    t0 = next(t for t in v["tests"] if t["build"] == 200 + did)
+    v["builds"][400] = dict(copy.deepcopy(B0), id=400, t=B0.get("t", 0.0) + 500.0)
+    v["tests"].append(dict(copy.deepcopy(t0), build=400, t=t0.get("t", 0.0) + 600.0))
+    v["builds"][401] = dict(copy.deepcopy(B0), id=401, t=B0.get("t", 0.0) + 700.0)   # built, not tested yet
+
+    class _C:
+        demonstrated = []
+
+        def view(self, g):
+            return v
+
+    c = _C()
+    for t in v["tests"]:     # one demonstration per test, in the same order; design 1's repeat is the second
+        n = sum(1 for d in c.demonstrated if d["design"] == t["design"])
+        c.demonstrated.append(dict(t_h=t.get("t", 0.0), design=t["design"], u=0.11 * (t["design"] + 1) + 0.5 * n))
+    rec = dict(day=10.0, sent=[dict(design=did, how="same lot", of_build=200 + did)])
+    out = CF.outcome(c, [rec], 24.0 * 400)
+    assert len(out) == 1 and out[0]["design"] == did
+    rows = {r["build"]: r for r in out[0]["builds"]}
+    assert set(rows) == {400, 401}
+    assert rows[400]["tested"] and rows[400]["true_u"] == round(0.11 * 2 + 0.5, 4)
+    assert rows[400]["measured_u"] is not None
+    assert not rows[401]["tested"] and rows[401]["true_u"] is None
