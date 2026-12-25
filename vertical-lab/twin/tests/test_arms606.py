@@ -193,3 +193,32 @@ def test_confirmation_outcome_reads_each_tests_own_truth():
     assert rows[400]["tested"] and rows[400]["true_u"] == round(0.11 * 2 + 0.5, 4)
     assert rows[400]["measured_u"] is not None
     assert not rows[401]["tested"] and rows[401]["true_u"] is None
+
+
+def test_gpbo7_cal_fits_porosity_fully_bayesian_and_is_charged_for_it(monkeypatch):
+    """``gpbo7_cal`` with step 3's verdict (``calib606.use_in_arms606``): the porosity model is BoTorch's
+    ``FullyBayesianSingleTaskGP`` fitted by NUTS, every other quantity model is gpbo7's, and the lab's thinking time
+    charges the porosity fit as a NUTS run and the acquisition as an ensemble of 16 draws, as saasbo7's are."""
+    from twin.opt import calib606, think6
+    saved = (dict(A6.CAL_FITS), A6.CAL_NOTE)
+    charged = []
+    monkeypatch.setattr(think6, "charge", lambda led, kind, s: charged.append((kind, float(s))))
+    try:
+        calib606.use_in_arms606()
+        pol = _small("gpbo7_cal")
+        pol.think = object()
+        pol.propose(_al_view(), 3)
+        from botorch.models.fully_bayesian import FullyBayesianSingleTaskGP
+        assert isinstance(pol.fits["log_por"], calib606.FitFB)
+        assert isinstance(pol.fits["log_por"].model, FullyBayesianSingleTaskGP)
+        assert all(type(f) is bo7.Fit for k, f in pol.fits.items() if k != "log_por")
+        assert pol.acq_draws() == 16 and bo7.make("gpbo7", "flaime_al", 0).acq_draws() == 1
+        n_por = len(bo7.data_al(None, _al_view(), pol.dom).q["log_por"][0])
+        fits = [s for k, s in charged if k == "fit"]
+        assert pytest.approx(think6.nuts_s(n_por, pol.dom.d)) in fits
+        assert len([s for s in fits if s == pytest.approx(think6.nuts_s(n_por, pol.dom.d))]) == 1
+        assert any(k == "acq" for k, _ in charged)
+    finally:
+        A6.CAL_FITS.clear()
+        A6.CAL_FITS.update(saved[0])
+        A6.CAL_NOTE = saved[1]

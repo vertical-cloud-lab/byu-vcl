@@ -168,6 +168,30 @@ class GPBO7Cal(B7.GPBO7):
                 self.fits[k] = cls(f.name, f.kind, f.growth, f.n_min, seed=f.seed)
             self.cal_note = CAL_NOTE
 
+    def _fully_bayesian(self) -> list:
+        return [f for f in self.fits.values() if getattr(f, "kind", "gp") == "saas"]
+
+    def _charge_fit(self, what, n):
+        """A fit of a fully Bayesian model (step 3's porosity model) is a NUTS run, charged as saasbo7's are
+        (``think6.nuts_s``); the MAP models as gpbo7's. ``update_models`` charges right after each model's ``update``,
+        so the model just fitted is the one whose fit count moved."""
+        fb = self._fully_bayesian()
+        seen = getattr(self, "_fb_seen", None) or {}
+        hit = any(f.n_fit != seen.get(f.name, 0) for f in fb)
+        self._fb_seen = {f.name: f.n_fit for f in fb}
+        if hit and what == "fit":
+            led = getattr(self, "think", None)
+            if led is not None:
+                from twin.opt import think6
+                think6.charge(led, "fit", think6.nuts_s(n, self.dom.d))
+            return
+        super()._charge_fit(what, n)
+
+    def acq_draws(self) -> int:
+        """With one fully Bayesian model in the list the acquisition is an ensemble over its draws (``Acq`` scores
+        8 candidates at a time), charged as saasbo7's: 16 draws."""
+        return 16 if self._fully_bayesian() else 1
+
 
 def make(name, key, seed, crucible=None):
     if name == "gpbo7_score":

@@ -793,6 +793,12 @@ class _BO7(GG._Opt):
         what["made"] = mw
         return what
 
+    def acq_draws(self) -> int:
+        """Hyperparameter draws the acquisition carries, for its thinking time: 16 for saasbo7's fully Bayesian models
+        (NUTS at BoTorch's defaults keeps 16), 1 for MAP models. A hook so that an arm with one fully Bayesian model
+        among MAP ones (``arms606.GPBO7Cal``) is charged for the ensemble its acquisition becomes."""
+        return 16 if self.KIND == "saas" else 1
+
     def _charge_fit(self, what, n):
         led = getattr(self, "think", None)
         if led is None:
@@ -935,7 +941,7 @@ class _BO7(GG._Opt):
         if led is not None:
             from twin.opt import think6
             nrow = sum(len(D.q[k][0]) for k in D.q) // max(len(D.q), 1) + len(pend)
-            think6.charge(led, "acq", GG.opt_acq_s(nrow, n_ga, n_pol, 16 if self.KIND == "saas" else 1, n_search))
+            think6.charge(led, "acq", GG.opt_acq_s(nrow, n_ga, n_pol, self.acq_draws(), n_search))
         wall = time.perf_counter() - t0
         self._log7(v, D, Xp, what, picks, t_fit, wall)
         self.n_dec += 1
