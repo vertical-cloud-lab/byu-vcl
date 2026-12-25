@@ -451,7 +451,7 @@ class BOFN7(B7._BO7, P3.GPBO3):
     REUSE_TOP = 3                     # lots whose settings optimize_acqf_mixed searches, after the screen
     REUSE_SCREEN = 16                 # Sobol print settings per lot in the screen (plus its own and the best design's)
     REUSE_RESTARTS, REUSE_RAW, REUSE_ITER = 3, 32, 40
-    THINK_DRAWS_PER_SAMPLE = 1.0 / 16.0   # see ``think_draws``; measured on the reference machine (issue 605)
+    THINK_DRAWS_PER_SAMPLE = 1.0 / 16.0   # see ``think_draws``: 12 draws for aluminum, 11 for copper
 
     def _setup_opt(self):
         first = getattr(self, "nfits", None) is None
@@ -690,14 +690,20 @@ class BOFN7(B7._BO7, P3.GPBO3):
         tested = {t["build"] for t in v["tests"] if t.get("build") is not None}
         pend = {p["key"][1] for p in v.get("pending", []) if p.get("key") and p["key"][0] == "build"}
         queued = {a.get("build") for a in self.todo}
+        claimed = {r["build"] for r in self._reuse if r.get("seen")}
         Xp = []
         for r in self._reuse:
             if r.get("done"):
                 continue
             if not r.get("seen"):
-                for bid, B in by_lot.get(r["lot"], []):
+                # the reprint's build: on its lot, back after it was issued, at its settings, not the lot's first
+                # build and not another reprint's
+                for bid, B in sorted(by_lot.get(r["lot"], []), key=lambda t: t[0])[1:]:
+                    if bid in claimed or float(B.get("t", np.inf)) < r["t"]:
+                        continue
                     if (B["measured"][int(B.get("bars_at", 0))].get("params") or {}) == r["params"]:
                         r["seen"], r["build"] = True, bid
+                        claimed.add(bid)
                         break
             if r.get("seen"):
                 bid = r["build"]
@@ -858,9 +864,11 @@ class BOFN7(B7._BO7, P3.GPBO3):
         return acts[:n]
 
     def think_draws(self) -> int:
-        """The thinking-time law's draws (``gpbo_ga.opt_acq_s`` is per posterior draw on the rows). The network costs a
-        GP posterior per node with parents for each of the 128 samples, where ``gpbo7``'s cached posterior costs about
-        one per quantity; scaled by the ratio measured on the reference machine (``THINK_DRAWS_PER_SAMPLE``)."""
+        """The thinking-time law's draws (``gpbo_ga.opt_acq_s`` is per posterior draw on the rows; ``gpbo7`` is charged 1).
+        The network costs a GP posterior per node with parents for each of the 128 samples, where ``gpbo7``'s cached
+        posterior costs about one per quantity, so draws = (nodes with parents) x 128 / 16 / (quantities): 12 for
+        aluminum, 11 for copper. Measured on the reference machine at 200 rows (issue 605): a GA evaluation of bofn7's
+        acquisition takes 11.8 times gpbo7's (6.3 against 0.53 ms), a gradient evaluation 3.8 times."""
         n_child = sum(1 for nd in self.nodes if nd.parents)
         return max(1, int(round(n_child * self.MC * self.THINK_DRAWS_PER_SAMPLE / len(self.out))))
 

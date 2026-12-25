@@ -1,0 +1,245 @@
+"""Issue 605: ``bofn7`` (twin/opt/bofn7.py) and copper's open CALPHAD node with its own error (twin/opt/calphad7.py).
+Each test runs in seconds to a minute; no twin is run to its end. Everything is simulated."""
+import re
+import sys
+import warnings
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+import numpy as np  # noqa: E402
+import pytest  # noqa: E402
+import torch  # noqa: E402
+
+from twin import spaces  # noqa: E402
+from twin.opt import acqopt as AO  # noqa: E402
+from twin.opt import bo7  # noqa: E402
+from twin.opt import bofn7 as BF  # noqa: E402
+from twin.opt import calphad7 as C7  # noqa: E402
+
+AL, CU = spaces.AL, spaces.CU
+HERE = Path(__file__).resolve().parents[1]
+warnings.simplefilter("ignore")
+
+
+def _gp(n=30, d=5, seed=0):
+    from botorch.fit import fit_gpytorch_mll
+    from botorch.models import SingleTaskGP
+    from botorch.models.transforms import Normalize, Standardize
+    from gpytorch.mlls import ExactMarginalLogLikelihood
+    g = torch.Generator().manual_seed(seed)
+    X = torch.rand(n, d, dtype=torch.double, generator=g) * 3
+    Y = X.sin().sum(-1, keepdim=True) + 0.1 * torch.randn(n, 1, dtype=torch.double, generator=g)
+    b = torch.stack([X.min(0).values - 0.1, X.max(0).values + 0.1])
+    gp = SingleTaskGP(X, Y, input_transform=Normalize(d, bounds=b), outcome_transform=Standardize(1))
+    fit_gpytorch_mll(ExactMarginalLogLikelihood(gp.likelihood, gp))
+    return gp.eval()
+
+
+def _net(key="flaime_al", nrow=60, seed=0):
+    """A bofn7 planner whose nodes are fitted on a synthetic network (each node a smooth function of its inputs)."""
+    pol = BF.BOFN7(key, 0, None)
+    pol._setup_opt()
+    dom = pol.dom
+    rng = np.random.default_rng(seed)
+    U = dom.to_unit(dom.sample_uniform(nrow, rng))
+    vals = {}
+    for nd in pol.nodes:
+        P = np.stack([vals[p] for p in nd.parents], -1) if nd.parents else np.zeros((nrow, 0))
+        X = np.hstack([U[:, nd.cols], P])
+        y = np.sin(X @ rng.normal(size=X.shape[1])) + 0.05 * rng.normal(size=nrow)
+        if nd.name == "log_por":
+            y = y - 6.0
+        if nd.name == "log_crack":
+            y = y - 4.0
+        if nd.name == "ys":
+            y = 250.0 + 60.0 * y
+        vals[nd.name] = y
+        pol.nfits[nd.name].update(X, y)
+    return pol, U
+
+
+# ------------------------------------------------------------------------------------- the network's arithmetic
+def test_bofn7_gp_part_matches_botorch():
+    """``_GPPart`` is SingleTaskGP's own posterior: the same mean and covariance, fresh and after
+    ``condition_on_observations``."""
+    gp = _gp()
+    Z = torch.rand(7, 5, dtype=torch.double) * 3
+    gp.posterior(Z[:1])
+    cond = gp.condition_on_observations(torch.rand(4, 5, dtype=torch.double) * 3, torch.randn(4, 1, dtype=torch.double))
+    for m in (gp, cond.eval()):
+        p = m.posterior(Z)
+        part = BF._GPPart(m)
+        mu, cov = part.mean_cov(part.scaled(Z))
+        assert torch.allclose(part.raw(mu), p.mean.squeeze(-1), atol=1e-9)
+        assert torch.allclose(cov * part.ysd ** 2, p.covariance_matrix, atol=1e-9)
+
+
+@pytest.mark.parametrize("key", ["flaime_al", "onr_cu"])
+def test_bofn7_cached_equals_plain(key):
+    """The baseline cache gives the joint samples the plain path gives, for every candidate of a batch."""
+    pol, U = _net(key)
+    net = pol.network()
+    nB = 25
+    XB = torch.as_tensor(U[:nB], dtype=torch.double)
+    net.set_baseline(XB)
+    Xc = torch.as_tensor(U[nB:nB + 6], dtype=torch.double)
+    Xf = torch.cat([XB.expand(6, nB, XB.shape[-1]), Xc.unsqueeze(1)], -2)
+    eps = torch.randn(32, 1, nB + 1, net.K, dtype=torch.double).expand(32, 6, nB + 1, net.K)
+    a = net.sample(Xf, eps)
+    assert net.n_cached == 1
+    b = net._sample_plain(Xf, eps)
+    assert torch.allclose(a, b, atol=1e-6)
+
+
+def test_bofn7_objective_and_constraints_are_gpbo7s():
+    """bofn7 scores a sample with gpbo7's own objective and constraints (taken from a bo7.Acq)."""
+    for key in ("flaime_al", "onr_cu"):
+        pol = BF.BOFN7(key, 0, None)
+        pol._setup_opt()
+        obj, cons = pol.objective(6.65)
+        names = bo7.AL_OUT if key == "flaime_al" else bo7.CU_OUT
+        from botorch.models import SingleTaskGP
+        X1 = torch.rand(2, pol.dom.d, dtype=torch.double)
+        ms = {k: SingleTaskGP(X1, torch.rand(2, 1, dtype=torch.double)).eval() for k in names}
+        ref = bo7.Acq(key, ms, X1[:1].numpy(), np.zeros((0, pol.dom.d)), pol.made_m, None, pol.dom, ref_rate=6.65, mc=4)
+        Z = torch.randn(16, 3, 1, len(names), dtype=torch.double)
+        Z[..., names.index("ys")] = 200 + 80 * Z[..., names.index("ys")]
+        X = torch.rand(3, 1, pol.dom.d, dtype=torch.double)
+        assert torch.allclose(obj(Z, X), ref.acqf.objective(Z, X))
+        for c, r in zip(cons, ref.acqf._constraints):
+            assert torch.allclose(c(Z), r(Z))
+
+
+def test_bofn7_acquisition_is_botorchs_qlognei_and_deterministic():
+    """NetAcq is BoTorch's qLogNEI (a subclass that computes the incumbent once) on the network, with X_pending; the
+    same design scores the same at every call, and a pending copy of a design lowers its value."""
+    pol, U = _net("flaime_al")
+    net = pol.network()
+    obj, cons = pol.objective(9.0)
+    cost = AO.CostModel(1000.0, np.full(pol.dom.E, 10.0))
+    acq = BF.NetAcq(net, U[:20], U[20:23], pol.made_m, cost, pol.dom, obj, cons, seed=1, mc=64)
+    from botorch.acquisition.logei import qLogNoisyExpectedImprovement
+    assert isinstance(acq.acqf, qLogNoisyExpectedImprovement) and acq.acqf.incremental
+    Z = pol.dom.from_unit(U[30:40])
+    v1, v2 = acq(Z), acq(Z)
+    assert np.array_equal(v1, v2) and np.all(np.isfinite(v1))
+    i = int(np.argmax(v1))
+    a2 = acq.with_pending(np.vstack([acq.Xp_kept.reshape(-1, pol.dom.d), U[30 + i][None]]), seed=1)
+    assert a2(Z[i:i + 1])[0] < v1[i] - 1.0
+    X = torch.as_tensor(U[30:33], dtype=torch.double).requires_grad_(True)
+    acq.torch_unit(X).sum().backward()
+    assert torch.isfinite(X.grad).all() and X.grad.abs().sum() > 0
+
+
+def test_bofn7_models_keep_every_row_and_condition_between_refits():
+    """No row cap: a node conditions on new rows between refits and refits at 10 % growth (bo7.Fit's rule)."""
+    pol, U = _net("flaime_al", nrow=40)
+    f = pol.nfits["log_por"]
+    X, Y = f.X.numpy(), f.Y.numpy().reshape(-1)
+    Xn = np.vstack([X, X[:2] + 0.01])
+    Yn = np.concatenate([Y, Y[:2]])
+    assert f.update(Xn, Yn) == "cond" and f.model.train_inputs[0].shape[0] == 42
+    X3 = np.vstack([Xn] + [X[:1] + 0.02 * (i + 1) for i in range(3)])
+    Y3 = np.concatenate([Yn, Y[:3]])
+    assert f.update(X3, Y3) == "fit" and f.model.train_inputs[0].shape[0] == 45
+
+
+# ------------------------------------------------------------------------------------- the sealed truth
+def test_bofn7_never_reaches_the_truth():
+    """Like round 7's test for bo7.py: no planner file dereferences the campaign or the truth's stores."""
+    txt = (HERE / "opt" / "bofn7.py").read_text()
+    assert not re.search(r"__self__|_lot_truth|_part_truth|\.truth\b|demonstrated", txt)
+    assert not re.search(r"\.proxy\(|Tiered|_prescreen|sim_of\(", txt)      # no proxy prior, no private prescreen
+
+
+def _al_view():
+    """Round 7's synthetic view (six designs: three tested, an unsound build, two lots without powder), with each lot's
+    powder measured and each design's open calculation back, so every node has rows."""
+    from twin.tests.test_round7 import _al_view as base
+    v = base()
+    r = np.random.default_rng(1)
+    for lid, L in v["lots"].items():
+        if L["measured"]["cut_g"] > 30:
+            L["measured"].update(oxygen_ppm=float(r.uniform(300, 900)),
+                                 sem=dict(satellite_frac=float(r.uniform(0.05, 0.3)), sphericity=0.9))
+    for did in v["designs"]:
+        v["sims"].append(dict(kind="sim_open", design=did, proc={},
+                              out=dict(kou_K=float(r.uniform(200, 900)), liquidus_C=float(r.uniform(630, 700)),
+                                       freezing_range_K=50.0, Q_K=10.0, eutectic_liquid=0.05), t=0.0))
+    return v
+
+
+def test_bofn7_runs_on_a_view_with_no_campaign_behind_it():
+    """A sealed run: bofn7 decides from a synthetic view whose ``estimate`` is a plain function (no campaign, so no
+    truth to reach). Its picks meet every limit exactly, it asks for the open calculation of what it starts, and the
+    nodes take the rows the view has."""
+    pol = BF.make("bofn7", "flaime_al", 0)
+    pol.GA = dict(pop=16, gens=3, n_seed=4, polish_top=1, polish_rand=0, polish_iter=5)
+    pol.init = []
+    pol.REUSE_SCREEN, pol.REUSE_ITER = 4, 3
+    v = _al_view()
+    acts = pol.propose(v, 3)
+    new = [a for a in acts if a.get("kind") == "powder"]
+    reprints = [a for a in acts if a.get("kind") == "print" and a.get("_reuse")]
+    assert new or reprints
+    assert all(not pol.dom.check_exact(pol.dom.from_design(a["design"])) for a in new)
+    sims = [a for a in acts if a.get("kind") == "sim_open"]
+    assert len(sims) == len(new)                   # every design in the view has its calculation already
+    ld = pol.last_decision
+    assert ld["n_rows"]["c_kou"] == 6 and ld["n_rows"]["p_ox"] == 4
+    assert ld["n_rows"]["log_por"] == 4 and ld["n_rows"]["ys"] == 3
+    for a in reprints:
+        L = v["lots"][a["lot"]]
+        assert L["remaining_g"] >= BF.PRINT_FILL_G and len(a["params"]) == 9
+        atom = {x.name for x in spaces.ATOMIZER}
+        assert all(a["params"][0][k] == v["design_inputs"][L["design"]][k] for k in atom)
+
+
+def test_bofn7_reprint_is_pending_until_its_build_is_back_and_tested():
+    """A reprint joins X_pending at its own settings until its build is back and tested (or skipped), and its design is
+    not counted in flight because of it."""
+    pol = BF.make("bofn7", "flaime_al", 0)
+    pol._setup_opt()
+    v = _al_view()
+    pol.net_data(v)                                # snapshots the lots' powder
+    lid = next(lid for lid, L in v["lots"].items() if L["measured"]["cut_g"] > 30 and lid - 100 + 200 in v["builds"])
+    did = v["lots"][lid]["design"]
+    x = pol.dom.to_unit(bo7._z(pol.dom, v["design_inputs"][did], v["lots"][lid]["proc"]))[0]
+    rz = dict(lot=lid, x=x, value=-10.0, log_nei=-3.0)
+    a = pol.reprint(v, rz, -11.0)
+    assert len(pol.reuse_state(v)) == 1
+    v["pending"].append(dict(kind="print", key=("lot", lid), t=0.0))
+    obs = pol.observed(v)
+    inflight, _ = pol.work_state(v, obs)
+    assert did not in inflight
+    v["builds"][999] = dict(design=did, lot=lid, bars_at=0, measured=[dict(rel_density=0.999, crack_density=0.0,
+                                                                          params=a["params"][0])])
+    v["pending"] = [dict(kind="test", key=("build", 999), t=0.0)]
+    v["builds"][999]["_asked"] = True
+    assert len(pol.reuse_state(v)) == 1
+    v["pending"] = []
+    v["tests"].append(dict(design=did, build=999, measured=dict(ys_MPa=250.0, el_pct=6.0)))
+    assert len(pol.reuse_state(v)) == 0
+
+
+# ------------------------------------------------------------------------------------- copper's open node
+def test_calphad7_copper_node_has_its_own_error_and_keeps_the_liquidus():
+    from twin.truth_cu import CuTruth
+    C7.uninstall()
+    T = CuTruth(0)
+    comp = {"Al": 9.5, "Ni": 5.0, "Fe": 4.5, "Mn": 1.0}
+    comp["Cu"] = 100 - sum(comp.values())
+    old = T.sim_open(comp)
+    th = T.thermo(comp)
+    assert old["beta_900"] == pytest.approx(th["beta_900"]) and old["kappa_700"] == pytest.approx(th["kappa_700"])
+    C7.install()
+    try:
+        new = T.sim_open(comp)
+        assert new["liquidus_C"] == old["liquidus_C"] and new["freezing_range_K"] == old["freezing_range_K"]
+        b10 = T.open.run(comp)["beta_1000"]
+        assert new["beta_900"] == pytest.approx(min(max(th["beta_900"] + 0.7 * (b10 - th["beta_900"]), 0), 1))
+        assert new["kappa_700"] != pytest.approx(th["kappa_700"])
+        assert T.sim_open(comp) == new                       # deterministic: no random stream drawn
+    finally:
+        C7.uninstall()
