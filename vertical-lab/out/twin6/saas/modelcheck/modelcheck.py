@@ -1035,9 +1035,10 @@ def cmd_sobol(a):
                         inputs="independent: each element on with probability p at a uniform amount, process "
                                "uniform; then the space's repair (oracle_inputs)", truth_seed=0)
         print(key, "ST", dict(zip(sp.names(), np.round(ST, 3))), f"({res[key]['wall_s']:.0f} s)", flush=True)
-    p = HERE / "results" / "oracle_sobol.json"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(res, indent=1))
+    for key, v in res.items():                         # one file per metal, so the two can run apart
+        p = RESULTS / f"oracle_sobol_{'al' if key == 'flaime_al' else 'cu'}.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({key: v}, indent=1))
 
 
 def cmd_local(a):

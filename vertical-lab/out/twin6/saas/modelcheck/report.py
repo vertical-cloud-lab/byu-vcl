@@ -90,6 +90,24 @@ def plt_():
 # ===================================================================================================================
 # tables
 # ===================================================================================================================
+def baseline_rmse(r, ch, M):
+    """The RMSE of predicting the training rows' mean (leave-one-out mean, the mean outside the held-out group, or
+    the mean of the first n): the reference a model has to beat to know anything."""
+    n = r["n"]
+    y_all = np.array(r["rows"]["y"], float)
+    y = y_all[:n]
+    if ch == "loo":
+        pred = (y.sum() - y) / (n - 1)
+        return float(np.sqrt(np.mean((pred - y) ** 2)))
+    if ch == "next":
+        nx = np.array(r["next_rows"], int)
+        return float(np.sqrt(np.mean((y.mean() - y_all[nx]) ** 2))) if len(nx) else None
+    grp = np.array(r["groups"]["of_row"], int)
+    done = np.array(M["logo"]["rows_scored"], int)
+    pred = np.array([y[grp != grp[i]].mean() for i in done])
+    return float(np.sqrt(np.mean((pred - y[done]) ** 2)))
+
+
 def metric_rows(R):
     """One row per (dataset, feature set, n, model, check) with the check's metrics."""
     rows = []
@@ -98,11 +116,12 @@ def metric_rows(R):
             for ch in CHECKS:
                 if ch not in M:
                     continue
-                mt = M[ch]["metrics"]
+                mt = dict(M[ch]["metrics"], base_rmse=baseline_rmse(r, ch, M))
                 rows.append(dict(dataset=r["dataset"], lab=r["lab"], policy=r["policy"], seed=r["seed"],
                                  metal=metal_of(r), fs=r["fs"], s=r["size_requested"], n=r["n"], d=r["d"], model=m,
                                  check=ch, **{k: mt.get(k) for k in ("rmse", "lpd", "coverage95", "spearman",
-                                                                     "top_rmse", "top_bias", "top_n", "mean_sd")},
+                                                                     "top_rmse", "top_bias", "top_n", "mean_sd",
+                                                                     "base_rmse")},
                                  n_scored=mt.get("n")))
     return rows
 
@@ -119,8 +138,9 @@ def paired(rows, fs="raw"):
 def table_metrics(rows, check, fs="raw"):
     P = paired(rows, fs)
     keys = sorted((k for k in P if k[2] == check), key=lambda k: (k[0].split("_")[-1], k[0], k[1]))
-    out = [f"| dataset | n | RMSE GP | RMSE SAAS | LPD GP | LPD SAAS | cov. GP | cov. SAAS | rho GP | rho SAAS | "
-           f"top RMSE GP | top RMSE SAAS |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    out = [f"| dataset | n | RMSE, training mean | RMSE GP | RMSE SAAS | LPD GP | LPD SAAS | cov. GP | cov. SAAS | "
+           f"rho GP | rho SAAS | top RMSE GP | top RMSE SAAS |",
+           "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for k in keys:
         g, s = P[k]["gp"], P[k]["saas"]
 
@@ -133,7 +153,7 @@ def table_metrics(rows, check, fs="raw"):
         cells = []
         for m, kk in (("rmse", 3), ("lpd", 2), ("coverage95", 2), ("spearman", 2), ("top_rmse", 3)):
             cells += list(b(m, g.get(m), s.get(m), kk))
-        out.append(f"| {k[0]} | {k[1]} | " + " | ".join(cells) + " |")
+        out.append(f"| {k[0]} | {k[1]} | {fmt(g.get('base_rmse'))} | " + " | ".join(cells) + " |")
     return "\n".join(out)
 
 
@@ -413,11 +433,11 @@ def fig_importance(R, metal, path=None, dataset=None):
     extra = []
     if orc is not None:
         st = np.array(orc["ST"], float)
-        extra.append(("oracle ST\n(all designs)", st / st.sum()))
+        extra.append(("oracle,\nall\ndesigns", st / st.sum()))
     if loc is not None:
         st = np.mean([np.array([0.0 if x is None else x for x in v["ST"]], float)
                       / max(sum(x for x in v["ST"] if x is not None), 1e-12) for v in loc["anchors"]], 0)
-        extra.append(("oracle ST\n(near the best)", st))
+        extra.append(("oracle,\nnear\nthe best", st))
     ncol = sum(len(b[2]) for b in blocks) + len(extra)
     fig, ax = plt.subplots(figsize=(1.6 + 0.42 * ncol + 1.2, 0.26 * len(names) + 1.6))
     M = np.concatenate([b[1] for b in blocks] + [e[1][:, None] for e in extra], 1)
@@ -773,6 +793,36 @@ def hyper_rows(R):
     return out
 
 
+def logo_kind_rows(R, fs="raw"):
+    """LOGO-CV split by fold: the rows of held-out big families against the 'other families' fold (families the model
+    has never seen), RMSE, mean LPD and rank correlation of each."""
+    from scipy.stats import spearmanr
+    out = []
+    for r in R:
+        if r["fs"] != fs:
+            continue
+        grp = np.array(r["groups"]["of_row"], int)
+        kinds = np.array([r["groups"]["labels"][g]["kind"] for g in grp])
+        y = np.array(r["rows"]["y"][:r["n"]], float)
+        for m, M in r["models"].items():
+            if "logo" not in M:
+                continue
+            mu = np.array(M["logo"]["pred"]["mu"], float)
+            lpd = np.array(M["logo"]["pred"]["lpd"], float)
+            done = np.zeros(len(y), bool)
+            done[np.array(M["logo"]["rows_scored"], int)] = True
+            for kd in ("family", "others", "cluster"):
+                sel = done & (kinds == kd)
+                if sel.sum() >= 3:
+                    out.append(dict(dataset=r["dataset"], n=r["n"], model=m, kind=kd, rows=int(sel.sum()),
+                                    rmse=float(np.sqrt(np.mean((mu[sel] - y[sel]) ** 2))),
+                                    lpd=float(np.mean(lpd[sel])),
+                                    spearman=float(spearmanr(mu[sel], y[sel]).statistic)
+                                    if np.std(y[sel]) > 0 and np.std(mu[sel]) > 0 else None,
+                                    sd_y=float(np.std(y[sel]))))
+    return out
+
+
 def loocheck_rows():
     out = []
     for p in sorted(glob.glob(str(RES / "loocheck" / "*.json.xz"))):
@@ -870,6 +920,23 @@ def main(a=None):
                   f"{', '.join(fmt(u) for u in p.get('saas', []))} | {', '.join(fmt(u) for u in p['planner'])} | "
                   f"{p.get('shared', '–')} | {', '.join(fmt(u) for u in p.get('gp_free', []))} | "
                   f"{', '.join(fmt(u) for u in p.get('saas_free', []))} |")
+    LK = logo_kind_rows(R)
+    summary["logo_by_kind"] = LK
+    if LK:
+        md += ["", "## LOGO-CV by fold", "", "Held-out big families ('family') against the 'other families' fold "
+               "(families never seen in training). sd(y): the spread of the measured values in those rows, the RMSE of "
+               "always predicting their mean.", "",
+               "| dataset | n | rows | sd(y) | fold | RMSE GP | RMSE SAAS | LPD GP | LPD SAAS | rho GP | rho SAAS |",
+               "|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|"]
+        keys = sorted({(x["dataset"], x["n"], x["kind"]) for x in LK}, key=lambda k: (k[0].split("_")[-1], k[0], k[1], k[2]))
+        for k in keys:
+            g = next((x for x in LK if (x["dataset"], x["n"], x["kind"]) == k and x["model"] == "gp"), None)
+            sa = next((x for x in LK if (x["dataset"], x["n"], x["kind"]) == k and x["model"] == "saas"), None)
+            if g is None or sa is None:
+                continue
+            md.append(f"| {k[0]} | {k[1]} | {g['rows']} | {g['sd_y']:.3f} | {k[2]} | {fmt(g['rmse'])} | "
+                      f"{fmt(sa['rmse'])} | {fmt(g['lpd'], 2)} | {fmt(sa['lpd'], 2)} | {fmt(g['spearman'], 2)} | "
+                      f"{fmt(sa['spearman'], 2)} |")
     FL = floor_rows()
     summary["ei_floor"] = FL
     if FL:
