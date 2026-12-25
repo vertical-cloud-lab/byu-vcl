@@ -1,4 +1,11 @@
-"""Round 6: round 3's BOFN and pKGFN (``net3``) without their money rules, and able to face a large simulated pool.
+"""**Read first (issue 591).** The acquisition search of `bofn3` and `pkgfn3` (round 6's) was a short random candidate
+list: at most 384 designs from the random stream of simulated compositions, with process settings from 64 or 128
+random tries, not an optimization of the acquisition over the design space. Results from these planners should not
+be used to compare planners. See issues 591, 593 and 594: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+https://github.com/vertical-cloud-lab/byu-vcl/issues/593 https://github.com/vertical-cloud-lab/byu-vcl/issues/594 .
+The replacements are in ``twin/opt/gpbo_ga.py``, ``twin/opt/bo7.py`` and ``twin/opt/net_ga.py``.
+
+Round 6: round 3's BOFN and pKGFN (``net3``) without their money rules, and able to face a large simulated pool.
 
 * **No money rules.** ``can_start_new`` (more than $1,500 or $3,000 left) and copper's cap on blend screens
   (``_screen_share_ok``: a quarter of the money spent so far plus $2,500) are gone, with every other money gate of the

@@ -1,4 +1,11 @@
-"""Round-3 policies: every policy on the asynchronous engine (``Twin(mode="async")``), with the same capacity and the
+"""**Read first (issue 591).** The acquisition search of `gpbo` (``GPBO3``) was a short random candidate list: the best
+of the 384 designs of ``policies2.Base2.pool``, not an optimization of the acquisition over the design space.
+Results from these planners should not be used to compare planners. See issues 591, 593 and 594:
+https://github.com/vertical-cloud-lab/byu-vcl/issues/591 https://github.com/vertical-cloud-lab/byu-vcl/issues/593
+https://github.com/vertical-cloud-lab/byu-vcl/issues/594 . The replacements are in ``twin/opt/gpbo_ga.py``,
+``twin/opt/bo7.py`` and ``twin/opt/net_ga.py``.
+
+Round-3 policies: every policy on the asynchronous engine (``Twin(mode="async")``), with the same capacity and the
 same freedom to fill it.
 
 Round 2 asked a policy for ``wip - inflight`` actions whenever one of its results came back. Round 3 asks, every hour a
