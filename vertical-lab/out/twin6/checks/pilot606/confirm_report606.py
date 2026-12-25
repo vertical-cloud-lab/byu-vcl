@@ -61,8 +61,8 @@ def main(argv):
             why = "; ".join(f"day {c['day']:.0f}: {c.get('why', 'nothing sent')}" for c in r.get("confirm") or [])
             L += [f"No confirmation sent ({why or 'no confirmation date reached'}).", ""]
         L += ["Recommendations (aluminum; true utility in brackets, **0** marked):", "",
-              "| Day | Best tested (true) | Posterior mean rule: alloy (mean, true) | 10th percentile rule: alloy (10th pct., true) | Top 5 by mean (alloy, mean, 10th pct., tests) |",
-              "|---|---|---|---|---|"]
+              "| Day | Best tested (true) | Posterior mean rule: alloy (mean, true) | 10th percentile rule: alloy (10th pct., true) | Tested twice, by mean: alloy (mean, true) | Top 5 by mean (alloy, mean, 10th pct., tests) |",
+              "|---|---|---|---|---|---|"]
         for x in r.get("rec") or []:
             a = x.get("flaime_al") or {}
             if not a:
@@ -76,11 +76,14 @@ def main(argv):
                 mark = "**0**" if tv is not None and tv <= 0 else f"{tv}"
                 return f"{v['design']} ({v[key]:.3f}, {mark})"
             top = ", ".join(f"[{t[0]}, {t[1]:.2f}, {t[2]:.2f}, {t[3]}]" for t in a.get("top5") or [])
-            L.append(f"| {a['day']:.0f} | {a.get('best_true')} | {cell('rec', 'mean')} | {cell('rec_q', 'q')} | {top} |")
+            L.append(f"| {a['day']:.0f} | {a.get('best_true')} | {cell('rec', 'mean')} | {cell('rec_q', 'q')} | "
+                     f"{cell('rec_conf', 'mean')} | {top} |")
             e["rec"][str(a["day"])] = dict(best_true=a.get("best_true"),
                                            rec=(a.get("rec") or {}).get("design"), rec_true=(a.get("rec") or {}).get("true"),
                                            rec_q=(a.get("rec_q") or {}).get("design"),
-                                           rec_q_true=(a.get("rec_q") or {}).get("true"))
+                                           rec_q_true=(a.get("rec_q") or {}).get("true"),
+                                           rec_conf=(a.get("rec_conf") or {}).get("design"),
+                                           rec_conf_true=(a.get("rec_conf") or {}).get("true"))
         L.append("")
         cu = [x.get("onr_cu") for x in r.get("rec") or [] if x.get("onr_cu") and x["onr_cu"].get("rec")]
         if cu:
@@ -91,6 +94,30 @@ def main(argv):
                          f"{a['rec_q']['design']} ({a['rec_q']['true']}) |")
             L.append("")
         rep[nm] = e
+    # the summary first: each run's day-365 recommendation by each rule, its true utility, and how many are 0
+    S = ["## Day 365, every run (aluminum; true utility, **0** marked)", "",
+         "| Run | Best tested | Posterior mean rule | 10th percentile rule | Tested twice, by mean |", "|---|---|---|---|---|"]
+    zero = {"rec": 0, "rec_q": 0, "rec_conf": 0}
+    have = {"rec": 0, "rec_q": 0, "rec_conf": 0}
+    for nm, e in rep.items():
+        last = e["rec"].get("365.0") or {}
+        if not last:
+            continue
+
+        def z(t):
+            tv = last.get(t + "_true")
+            if last.get(t) is None:
+                return "none"
+            have[t] += 1
+            if tv is not None and tv <= 0:
+                zero[t] += 1
+                return f"{last[t]} (**0**)"
+            return f"{last[t]} ({tv})"
+        S.append(f"| `{nm}` | {last.get('best_true')} | {z('rec')} | {z('rec_q')} | {z('rec_conf')} |")
+    S += ["", f"True utility 0 at day 365: posterior mean rule {zero['rec']} of {have['rec']}, 10th percentile rule "
+          f"{zero['rec_q']} of {have['rec_q']}, tested twice {zero['rec_conf']} of {have['rec_conf']} (runs with a "
+          f"recommendation).", ""]
+    L = L[:4] + S + L[4:]
     (HERE / "confirm_report606.json").write_text(json.dumps(rep, indent=1))
     (HERE / "confirm_report606.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))

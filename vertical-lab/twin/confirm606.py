@@ -161,8 +161,9 @@ def _true(c, did, g):
 
 
 def recommend(c, g, seed=None):
-    """Both rules at hour ``g`` for campaign ``c`` (its planner's view): the alloy with the largest posterior mean and
-    the one with the largest 10th percentile, each with its true utility (the twin's score of its tested parts, for
+    """The rules at hour ``g`` for campaign ``c`` (its planner's view): the alloy with the largest posterior mean
+    (``rec``), the one with the largest 10th percentile (``rec_q``) and the one with the largest posterior mean among
+    alloys tested at least twice (``rec_conf``), each with its true utility (the twin's score of its tested parts, for
     the report only)."""
     t0 = time.process_time()
     v = c.view(g)
@@ -170,11 +171,18 @@ def recommend(c, g, seed=None):
     dem = [d for d in c.demonstrated if d["t_h"] <= g + 1e-9 and not d.get("ref")]
     out = dict(day=round(g / 24.0, 3), best_true=round(max((float(d["u"]) for d in dem), default=0.0), 4), **info)
     if not sc:
-        out.update(rec=None, rec_q=None, why="fewer than 2 rows of a quantity, or no new alloy tested")
+        out.update(rec=None, rec_q=None, rec_conf=None, why="fewer than 2 rows of a quantity, or no new alloy tested")
     else:
         best = max(sc, key=lambda d: (sc[d]["mean"], -d))
         best_q = max(sc, key=lambda d: (sc[d]["q"], sc[d]["mean"], -d))
-        for tag, d in (("rec", best), ("rec_q", best_q)):
+        # a third rule, recorded beside the two: the largest posterior mean among alloys tested at least twice (a
+        # repeat that came out unsound and was never tested does not count), None while no alloy has two tests
+        conf = [d for d in sc if sc[d]["n"] >= 2]
+        best_c = max(conf, key=lambda d: (sc[d]["mean"], -d)) if conf else None
+        out["rec_conf"] = None
+        for tag, d in (("rec", best), ("rec_q", best_q), ("rec_conf", best_c)):
+            if d is None:
+                continue
             tm, parts = _true(c, d, g)
             out[tag] = dict(design=int(d), **{k: round(x, 4) if isinstance(x, float) else x for k, x in sc[d].items()},
                             true=tm, true_parts=parts)

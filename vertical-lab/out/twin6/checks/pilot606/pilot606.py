@@ -76,6 +76,12 @@ calphad7.install()
 CF.install()
 if CONF_DAYS:
     CF.DAYS = {"flaime_al": tuple(int(x) for x in CONF_DAYS.split(","))}
+elif LAB == "conventional":
+    # the conventional lab's repeats need longer: a print waits for the weekly shipment to the Utah printer and the
+    # bars go out to be tested. Of gpbo7_score's three repeats sent on day 330 (measure/), none was tested by day 365
+    # (one built, two never built), and both rules then named an alloy tested once whose true utility is 0. Days 270
+    # and 300 there, for every arm; 300 and 330 in the automated lab
+    CF.DAYS = {"flaime_al": (270, 300)}
 if REC_DAYS:
     CF.REC_DAYS = tuple(int(x) for x in REC_DAYS.split(","))
 bo7._BO7.WARM_GENS = 25
