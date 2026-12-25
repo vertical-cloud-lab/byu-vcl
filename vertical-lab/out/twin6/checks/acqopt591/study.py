@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import json
 import lzma
+import math
 import os
 import pickle
 import sys
@@ -190,8 +191,175 @@ def run(snap_dir, per_run=6, reps=5, workers=2):
                   flush=True)
 
 
+# ================================================================================================== the report
+LABEL = {"list384": "old list (384)", "list65k": "list of 65,536", "ga": "GA alone", "ga_polish": "GA + gradient polish",
+         "grad_relaxed": "gradients, no element limit"}
+INK, INK2, GRID, BLUE, GRAY = "#191919", "#666666", "#e6e6e6", "#257de0", "#9c9c9c"
+
+
+def load_rows(path=ROWS):
+    return [json.loads(l) for l in open(path)] if Path(path).exists() else []
+
+
+def summarize(rows):
+    """Per decision point: the best exactly feasible value any method reached (the reference), and each method's
+    repeats against it (log units; exp() of a gap is the share of the best EI per dollar a method reached)."""
+    by = {}
+    for r in rows:
+        by.setdefault(r["snap"], []).append(r)
+    pts = []
+    for snap, rs in sorted(by.items(), key=lambda kv: (kv[1][0]["policy"], kv[1][0]["seed"], kv[1][0]["day"])):
+        ref = max(r["value"] for r in rs if r["exact"])
+        p = dict(snap=snap, policy=rs[0]["policy"], seed=rs[0]["seed"], key=rs[0]["key"], day=rs[0]["day"],
+                 n=rs[0]["n"], pending=rs[0]["pending"], ref=ref, kernel=rs[0]["kernel"], m={})
+        for m in ("old",) + METHODS:
+            rr = [r for r in rs if (r["rep"] == "old") == (m == "old") and (m == "old" or r["method"] == m)]
+            if not rr:
+                continue
+            p["m"][m] = dict(gap=[r["value"] - ref for r in rr], value=[r["value"] for r in rr],
+                             true=[r["true"] for r in rr], s=[r["s"] for r in rr], exact=[r["exact"] for r in rr],
+                             k=[r["k"] for r in rr], n_eval=[r["n_eval"] for r in rr])
+        pts.append(p)
+    return pts
+
+
+def _fmt_x(g):
+    """A gap in logs as the factor of EI per dollar left behind (exp(-gap))."""
+    return f"{math.exp(-g):,.2f}x" if g > -50 else "> 1e21x"
+
+
+def report(rows=None, out_dir=HERE):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
+    rows = load_rows() if rows is None else rows
+    pts = summarize(rows)
+    if not pts:
+        raise SystemExit("no rows")
+    ms = ("old",) + METHODS
+    name = dict(LABEL, old="old list, the planner's own")
+    L = ["# Issue 591: the old list against the new search at saved decision points", "",
+         f"{len(pts)} decision points from the automated lab's runs (round 6c, generous stock, aluminum unless stated), "
+         "each with the planner's own fitted model held fixed (its posterior, its designs in flight as kriging-believer "
+         "rows, today's cost line). Every method maximizes the same function: the first pick's log EI per dollar, the "
+         "value `gpbo_ga` maximizes and, up to its 1e-12 clamp, what `gpbo` ranks by. The *reference* at a decision "
+         "point is the best value any method reached with a design that meets every limit. A gap of g (logs) means "
+         "the method reached exp(g) of the reference's EI per dollar; the tables give exp(-g), how many times more "
+         "EI per dollar the reference found. Repeats use different seeds. *True* is the truth's utility of the picked "
+         "design at its own settings (the run's truth seed), the mean of 8 makes. Everything is simulated.", ""]
+    L += ["## Each method over all decision points", "",
+          "| Method | median left behind | worst | median repeat sd (logs) | exact | median elements | mean true | "
+          "median s | designs scored |", "|---|---|---|---|---|---|---|---|---|"]
+    for m in ms:
+        G = [g for p in pts if m in p["m"] for g in p["m"][m]["gap"]]
+        if not G:
+            continue
+        sds = [float(np.std(p["m"][m]["value"])) for p in pts if m in p["m"] and len(p["m"][m]["value"]) > 1]
+        ex = [e for p in pts if m in p["m"] for e in p["m"][m]["exact"]]
+        K = [k for p in pts if m in p["m"] for k in p["m"][m]["k"]]
+        T = [t for p in pts if m in p["m"] for t in p["m"][m]["true"]]
+        S = [t for p in pts if m in p["m"] for t in p["m"][m]["s"]]
+        NE = [t for p in pts if m in p["m"] for t in p["m"][m]["n_eval"]]
+        L.append(f"| {name[m]} | {_fmt_x(float(np.median(G)))} | {_fmt_x(float(np.min(G)))} | "
+                 f"{(f'{np.median(sds):.3f}' if sds else '-')} | {np.mean(ex):.0%} | {np.median(K):.0f} | "
+                 f"{np.mean(T):.3f} | {np.median(S):.2f} | {np.median(NE):,.0f} |")
+    L += ["", "*Left behind*: exp(-gap), the reference's EI per dollar over the method's (1.00x: the method found the "
+          "reference). *Exact*: the share of picks that meet every limit, the element count included; the gradient "
+          "search without the element limit is scored on a problem the lab forbids, so its value is an upper bound "
+          "that its picks can't use. The old list's own picks come from `Space.sample` and `perturb_design`, which "
+          "repair by scaling down, and do not count elements.", ""]
+    L += ["## Each decision point", "",
+          "| Run | Day | Results | In flight | Old list | List of 65,536 | GA | GA + polish | No element limit "
+          "(elements) | Old pick's true | GA + polish true |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for p in pts:
+        def cell(m):
+            if m not in p["m"]:
+                return "-"
+            v = p["m"][m]["value"]
+            return f"{np.mean(v):.3f}" + (f" ± {np.std(v):.3f}" if len(v) > 1 else "")
+        kr = p["m"].get("grad_relaxed", {}).get("k", [])
+        tr = lambda m: f"{np.mean(p['m'][m]['true']):.3f}" if m in p["m"] else "-"
+        L.append(f"| {p['policy']} s{p['seed']} | {p['day']:.0f} | {p['n']} | {p['pending']} | {cell('old')} | "
+                 f"{cell('list65k')} | {cell('ga')} | {cell('ga_polish')} | {cell('grad_relaxed')}"
+                 f"{f' ({np.median(kr):.0f})' if kr else ''} | {tr('old')} | {tr('ga_polish')} |")
+    L += ["", "Values are log EI per dollar (mean ± sd over the repeats).", ""]
+    # ---- figures
+    fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.9), sharey=True,
+                             gridspec_kw=dict(width_ratios=[1.35, 1, 1], wspace=0.12))
+    order = [m for m in ms if any(m in p["m"] for p in pts)][::-1]
+    rng = np.random.default_rng(0)
+    for ax, (what, xl) in zip(axes, [("gap", "EI per dollar, share of the best found (log scale)"),
+                                     ("true", "true utility of the pick"), ("s", "seconds per search (log scale)")]):
+        for yi, m in enumerate(order):
+            if what == "s" and m == "old":                 # the planner's own time includes its model's fit
+                continue
+            vals = [x for p in pts if m in p["m"] for x in p["m"][m][what]]
+            if what == "gap":
+                vals = [math.exp(max(g, -30)) for g in vals]
+            jit = rng.uniform(-0.18, 0.18, len(vals))
+            ax.scatter(vals, yi + jit, s=14, color=BLUE if m == "ga_polish" else GRAY, alpha=0.55, linewidths=0,
+                       zorder=2)
+            med = float(np.median(vals))
+            ax.plot([med, med], [yi - 0.32, yi + 0.32], color=INK, lw=2, zorder=3, solid_capstyle="round")
+        if what in ("gap", "s"):
+            ax.set_xscale("log")
+            ax.xaxis.set_minor_locator(NullLocator())
+        if what == "gap":
+            lo = min(math.exp(max(g, -30)) for p in pts for m in order if m in p["m"] for g in p["m"][m]["gap"])
+            ticks = [t for t in (1e-4, 1e-3, 0.01, 0.03, 0.1, 0.25, 0.5, 1.0) if t >= lo / 1.5]
+            ax.xaxis.set_major_locator(FixedLocator(ticks))
+            ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.0%}" if x >= 0.01 else f"{x:.1g}"))
+        if what == "s":
+            ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}"))
+        ax.set_xlabel(xl, color=INK2, fontsize=9)
+        ax.grid(axis="x", color=GRID, lw=0.8, zorder=0)
+        ax.tick_params(colors=INK2, labelsize=8.5, length=0)
+        for sp_ in ax.spines.values():
+            sp_.set_visible(False)
+    axes[0].set_yticks(range(len(order)), [name[m] for m in order], color=INK, fontsize=9)
+    axes[0].axvline(1.0, color=INK2, lw=0.8, ls=(0, (2, 2)), zorder=1)
+    fig.suptitle(f"The same acquisition, maximized six ways, at {len(pts)} decision points (median: black tick; "
+                 "simulated)", x=0.01, ha="left", color=INK, fontsize=11)
+    fig.subplots_adjust(left=0.165, right=0.99, bottom=0.16, top=0.86, wspace=0.14)
+    fig.savefig(out_dir / "study_methods.png", dpi=150)
+    plt.close(fig)
+    # per decision point: how much the old list left behind
+    fig, ax = plt.subplots(figsize=(8.5, 3.6))
+    xs = np.arange(len(pts))
+    for m, col, lab in (("old", GRAY, "old list (the planner's own)"), ("list65k", "#84b9f3", "list of 65,536"),
+                        ("ga", "#1b64be", "GA alone")):
+        y = [math.exp(-float(np.mean(p["m"][m]["gap"]))) if m in p["m"] else np.nan for p in pts]
+        ax.plot(xs, y, "o", color=col, ms=6, label=lab, zorder=3, mec="white", mew=1)
+    ax.set_yscale("log")
+    ax.yaxis.set_minor_locator(NullLocator())
+    hi = np.nanmax([math.exp(-float(np.mean(p["m"][m]["gap"]))) for p in pts for m in ("old", "list65k", "ga")
+                    if m in p["m"]])
+    ax.yaxis.set_major_locator(FixedLocator([t for t in (1, 1.25, 1.5, 2, 3, 5, 10, 30, 100, 1e3, 1e4)
+                                             if t <= hi * 1.5]))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}x"))
+    ax.axhline(1.0, color=INK2, lw=0.8, ls=(0, (2, 2)))
+    ax.set_xticks(xs, [f"{p['policy']} s{p['seed']}\nday {p['day']:.0f}" for p in pts], fontsize=7, color=INK2,
+                  rotation=90)
+    ax.set_ylabel("times more EI per dollar\nin the best design found", color=INK2, fontsize=9)
+    ax.grid(axis="y", color=GRID, lw=0.8, zorder=0)
+    ax.tick_params(colors=INK2, labelsize=8, length=0)
+    for sp_ in ax.spines.values():
+        sp_.set_visible(False)
+    ax.legend(frameon=False, fontsize=8.5, loc="upper left", labelcolor=INK)
+    ax.set_title("What each search left behind at each decision point (simulated)", loc="left", color=INK, fontsize=11)
+    fig.tight_layout()
+    fig.savefig(out_dir / "study_points.png", dpi=150)
+    plt.close(fig)
+    (out_dir / "study.md").write_text("\n".join(L) + "\n")
+    return pts
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[0] == "report":
+        report()
+        sys.exit(0)
     if a[0] == "run":
         kw = dict(per_run=6, reps=5, workers=2)
         for i, x in enumerate(a):

@@ -108,6 +108,10 @@ class _Opt:
     N_PICK = 3
     N_SEED_OBS = 8
     FLAT = 1e-9                   # results whose range is at most this carry no ranking (all equal)
+    # Before the first results that differ, the old planner's own designs (True), or uniform space-filling ones (False:
+    # in the automated lab, seed 0, those scored 0 for more than 280 days, where the old planner, whose clamped EI per
+    # dollar picks the cheapest, leanest designs of its list, had a result to learn from at day 154)
+    OLD_START = True
 
     def _setup_opt(self):
         if getattr(self, "dom", None) is None:
@@ -132,8 +136,20 @@ class _Opt:
         Z = [dom.from_design(v["design_inputs"][d]) for d in ranked]
         return np.array(Z) if Z else np.zeros((0, dom.d))
 
+    def _informative(self, v):
+        """Whether the acquisition can rank designs: at least four results, not all the same, initial designs made."""
+        obs = self.observed(v)
+        return self.init is not None and not self.init and len(obs) >= 4 and \
+            np.ptp([u for _, u in obs]) > self.FLAT
+
     def propose(self, v, n):
         self._setup_opt()
+        if self.OLD_START and not self._informative(v):
+            # before the acquisition carries information, exactly the old planner (its Sobol initial designs; while
+            # every result is the same, its list, where the clamped EI per dollar picks the cheapest), so that a
+            # paired run against it measures the search alone
+            self.counts["old_start"] = self.counts.get("old_start", 0) + 1
+            return super().propose(v, n)
         self.advance2(v)
         acts = self.take(n)
         if len(acts) >= n:
@@ -276,8 +292,12 @@ def _saas_cls():
             nw0, nc0 = saas6.REC.nuts_wall, saas6.REC.nuts_cpu
             st0 = getattr(self, "_cache_state", None)
             self.node.sim_h = v.get("now_h") if isinstance(v, dict) else None
+            self._setup_opt()
+            os0 = self.counts.get("old_start", 0)
             out = _Opt.propose(self, v, n)
             st1 = getattr(self, "_cache_state", None)
+            if self.counts.get("old_start", 0) != os0:
+                return out                          # the old planner's decision, recorded by it
             if st1 is not None and st1 is not st0 and self.node.ready():
                 saas6._acq_row(self, v, t0, c0, nw0, nc0, n=int(self.node.n), d=int(self.space.dim),
                                acq=dict(kind="log_ei_per_usd_opt", pending=len(self.inflight_x), picks=self.N_PICK))
