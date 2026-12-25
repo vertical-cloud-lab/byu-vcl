@@ -1,7 +1,9 @@
 """Issue 557: the engine with the retry (this tree) against round 6g's (commit dbcb303, twin tree 8a547b5, the tree the
-ORC plans run) on short SAASBO and GP-BO runs that never need a retry: the row (apart from its timing and the commit
-it names), the event log, the GP state and every SAAS timing row's deterministic fields (each NUTS chain's step size,
-leapfrog steps, acceptance, divergences, tree depths; each acquisition's n) must be the same, bit for bit.
+ORC plans run) on short SAASBO and GP-BO runs that never need a retry: the row (less what the GP check leaves out of
+it, ``gpcheck6.NOT_IN_ROW``: timing, provenance and the paths of its outputs), the event log, the GP state and every
+SAAS timing row's deterministic fields (each NUTS chain's step size, leapfrog steps, acceptance, divergences, tree
+depths; each acquisition's n) must be the same, bit for bit. Each top-level key of the row is hashed too, so a
+difference is named.
 
     python out/twin6/checks/chol557/identity.py [--days D] [RUN ...]    # from vertical-lab; writes identity.json
 
@@ -33,8 +35,8 @@ from twin.opt import saas6
 lab, plan, pol, seed = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
 cfg = B6._cfg(lab, plan, pol, "generous", seed, r6c=True)
 out, tw = B6.simulate(cfg)
-row = {k: v for k, v in out.items() if k not in ("seconds", "timing", "code")}
-row = json.loads(json.dumps(B6.B2._jsonable(row)))
+full = json.loads(json.dumps(B6.B2._jsonable(out)))
+row = {k: v for k, v in full.items() if k not in G6.NOT_IN_ROW}
 log = json.dumps(B6.event_log(tw, cfg)).encode()
 sha = lambda b: hashlib.sha256(b).hexdigest()
 keep = ("event", "campaign", "sim_day", "n", "n_rows", "d", "acq")
@@ -48,7 +50,9 @@ if saas6.REC.path is not None and saas6.REC.path.exists():
             x["nuts"] = {k: r["nuts"].get(k) for k in nz}
         rows.append(x)
 camp = {k: dict(n_demonstrated=c["n_demonstrated"], best_new=c["best_new"]) for k, c in out["campaigns"].items()}
-print(json.dumps(dict(row=sha(json.dumps(row, sort_keys=True).encode()), log=sha(log),
+keys = {k: sha(json.dumps(v, sort_keys=True).encode()) for k, v in full.items()}
+print(json.dumps(dict(row=sha(json.dumps(row, sort_keys=True).encode()), log=sha(log), keys=keys,
+                      not_in_row=list(G6.NOT_IN_ROW),
                       gp=sha(json.dumps(G6.gp_state(tw), sort_keys=True).encode()),
                       saas_rows=sha(json.dumps(rows, sort_keys=True).encode()), n_saas_rows=len(rows),
                       nuts_fits=sum(1 for r in rows if r["event"] == "nuts_fit"),
@@ -96,9 +100,10 @@ def main(argv):
         a = child(wt / "vertical-lab", run, days, Path(f"/tmp/chol557_identity/old/{name}"))
         b = child(VL, run, days, Path(f"/tmp/chol557_identity/new/{name}"))
         same = {k: a[k] == b[k] for k in ("row", "log", "gp", "saas_rows")}
+        differ = sorted(k for k in set(a["keys"]) | set(b["keys"]) if a["keys"].get(k) != b["keys"].get(k))
         ok = ok and all(same.values()) and not b["retries"]
-        res["runs"][name] = dict(same=same, old=a, new=b)
-        print(name, same, "nuts fits", b["nuts_fits"], "acquisitions", b["acq"], "seconds", a["seconds"], b["seconds"],
+        res["runs"][name] = dict(same=same, row_keys_that_differ=differ, old=a, new=b)
+        print(name, same, "row keys that differ:", differ, "nuts fits", b["nuts_fits"], "acquisitions", b["acq"], "seconds", a["seconds"], b["seconds"],
               flush=True)
     res["ok"] = ok
     (HERE / "identity.json").write_text(json.dumps(res, indent=1) + "\n")

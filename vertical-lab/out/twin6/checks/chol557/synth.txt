@@ -1,0 +1,19 @@
+X (263, 23) distinct rows 263 min pairwise distance 0.00024999999999997247
+per column: (col, distinct values, nonzero rows) [(0, 31, 49), (1, 15, 16), (2, 11, 226), (3, 18, 245), (4, 41, 260), (5, 24, 23), (6, 23, 28), (7, 19, 25), (8, 20, 21), (9, 11, 10), (10, 24, 26), (11, 25, 31), (12, 18, 19), (13, 25, 24), (14, 1, 0), (15, 1, 263), (16, 1, 263), (17, 1, 263), (18, 2, 263), (19, 2, 263), (20, 2, 263), (21, 2, 263), (22, 2, 263)]
+typical draw: os 10, noise 1e-4 (floor)                    | k_expand: ok    min eig +1.000e-04 | k_direct: ok    min eig +1.000e-04
+os 1e4, noise 1e-4                                         | k_expand: ok    min eig +1.000e-04 | k_direct: ok    min eig +1.000e-04
+os 1e8, noise 1e-4                                         | k_expand: ok    min eig +9.963e-05 | k_direct: ok    min eig +9.957e-05
+10 duplicated rows (5 exact, 5 within 1e-9), os 10         | k_expand: ok    min eig +1.000e-04 | k_direct: ok    min eig +1.000e-04
+column with the most equal nonzero values: 17 count 263
+ls[17] = 0.01 (max |x/ls|^2 5.1e+03), os 10                | k_expand: ok    min eig +1.000e-04 | k_direct: ok    min eig +1.000e-04
+ls[17] = 0.001 (max |x/ls|^2 5.1e+05), os 10               | k_expand: ok    min eig +9.998e-05 | k_direct: ok    min eig +1.000e-04
+ls[17] = 0.0001 (max |x/ls|^2 5.1e+07), os 10              | k_expand: ok    min eig +9.463e-05 | k_direct: ok    min eig +1.000e-04
+ls[17] = 1e-05 (max |x/ls|^2 5.1e+09), os 10               | k_expand: FAILS min eig -7.443e-04 (needs jitter 0.0001 x mean diag) | k_direct: ok    min eig +1.000e-04
+ls[17] = 1e-06 (max |x/ls|^2 5.1e+11), os 10               | k_expand: FAILS min eig -5.481e-02 (needs jitter 0.01 x mean diag) | k_direct: ok    min eig +1.000e-04
+ls[17] = 1e-07 (max |x/ls|^2 5.1e+13), os 10               | k_expand: FAILS min eig -1.541e+00 (needs jitter 1 x mean diag) | k_direct: ok    min eig +1.000e-04
+ls[17] = 1e-08 (max |x/ls|^2 5.1e+15), os 10               | k_expand: FAILS min eig -6.756e+01 (needs jitter 10 x mean diag) | k_direct: ok    min eig +1.000e-04
+ls[17] = 1e-05, os 10, with the duplicated rows            | k_expand: FAILS min eig -7.560e-04 (needs jitter 0.0001 x mean diag) | k_direct: ok    min eig +1.000e-04
+ls[17] = 1e-06, os 10, with the duplicated rows            | k_expand: FAILS min eig -5.611e-02 (needs jitter 0.01 x mean diag) | k_direct: ok    min eig +1.000e-04
+ls[17] = 1e-07, os 10, with the duplicated rows            | k_expand: FAILS min eig -1.832e+00 (needs jitter 1 x mean diag) | k_direct: ok    min eig +1.000e-04
+all ls = 0.001, os 10                                      | k_expand: ok    min eig +4.905e-01 | k_direct: ok    min eig +4.905e-01
+all ls = 1e-05, os 10                                      | k_expand: ok    min eig +1.000e+01 | k_direct: ok    min eig +1.000e+01

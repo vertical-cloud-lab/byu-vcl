@@ -1,0 +1,37 @@
+# Issue 557: the twin's tests on the fixed tree (twin bf8792c), 2026-12-25, on a GitHub runner (Intel Xeon Platinum 8573C, 4 vCPUs)
+# TWIN_PIN=portable PYTHONHASHSEED=0 JAX_PLATFORMS=cpu python -m pytest -q -p no:cacheprovider <files>; two processes, as round 6g ran them
+
+## A: test_round6c test_saas6 test_think6 test_bound6g test_chol557 and every test file outside round 6's own suites
+FAILED twin/tests/test_narration.py::test_rebuilds_without_the_speech_model - ModuleNotFoundError: No module named 'soundfile'
+FAILED twin/tests/test_narration.py::test_lines_fit_the_narrated_cut - AssertionError: Traceback (most recent call last):
+FAILED twin/tests/test_round3.py::test_round2_reproduces_on_the_refactored_engine - assert 0.5421033031864272 == 0.5421033031864367
+3 failed, 263 passed, 4 skipped, 156 warnings in 969.04s (0:16:09)
+
+## test_narration again, with soundfile installed (missing from this session's environment)
+3 passed in 6.40s
+
+## test_round3::test_round2_reproduces_on_the_refactored_engine on round 6g's tree (dbcb303), same machine
+FAILED twin/tests/test_round3.py::test_round2_reproduces_on_the_refactored_engine - assert 0.5421033031864272 == 0.5421033031864367
+1 failed in 6.92s
+
+## B: test_round6 test_round6b test_like6 test_market6
+48 passed, 3 warnings in 1249.01s (0:20:49)
+
+## slowest (A)
+============================= slowest 15 durations =============================
+306.03s call     twin/tests/test_round3.py::test_net3_runs_a_short_twin
+260.61s call     twin/tests/test_saas6.py::test_saasbo_short_run
+66.53s call     twin/tests/test_saas6.py::test_saas_node_refits_at_every_new_result
+53.23s call     twin/tests/test_saas6.py::test_saas_node_checkpoints
+52.55s call     twin/tests/test_saas6.py::test_saas_node_keeps_the_default_gps_data
+36.31s call     twin/tests/test_saas6.py::test_fit_nuts_is_botorchs
+20.39s call     twin/tests/test_round3.py::test_interim_readings_and_stop
+18.13s call     twin/tests/test_saas6.py::test_saas_node_predicts_batches
+15.91s call     twin/tests/test_think6.py::test_nuts_fit_clears_jax_caches
+15.87s call     twin/tests/test_saas6.py::test_tinysaas_is_the_node
+10.53s call     twin/tests/test_bound6g.py::test_cost_model_bounds_the_networks
+7.79s call     twin/tests/test_think6.py::test_cost_model_runs
+7.78s setup    twin/tests/test_round6c.py::test_prefix_identity
+6.36s setup    twin/tests/test_round6c.py::test_cold_learns_and_pours_hotter
+4.84s call     twin/tests/test_round5.py::test_money_at_t0_and_atomizer_cap_in_the_conventional_lab
+=========================== short test summary info ============================
