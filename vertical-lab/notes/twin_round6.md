@@ -1,3 +1,6 @@
+> [!WARNING]
+> **WARNING: weak acquisition search.** The BO planners built on this code do not optimize their acquisition function. They score a short random list of designs (at most about 384) and take the best. Treat results from these planners as provisional, and do not copy this search into new work. Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 # Digital twin, round 6: money tracked, the used market, crucibles, the HPC at scale (the engine and the grid)
 
 Sterling, on PR 405 (2026-11-27 17:46 UTC): "Twin round 6. Branch from this PR's head … This job builds and validates

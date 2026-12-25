@@ -1,3 +1,6 @@
+> [!WARNING]
+> **WARNING: weak acquisition search.** The BO planners built on this code do not optimize their acquisition function. They score a short random list of designs (at most about 384) and take the best. Treat results from these planners as provisional, and do not copy this search into new work. Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 # A digital twin of the manufacturing network, for synthetic benchmarks
 
 Sterling, on PR 318 (2026-11-24): "open a new PR focused on building a best-effort digital twin optimization function
