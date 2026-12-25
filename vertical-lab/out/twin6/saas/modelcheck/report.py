@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import glob
 import json
+from collections import Counter
 import lzma
 import math
 import os
@@ -665,30 +666,45 @@ def pick_rows(R, fs="raw"):
 
 
 def fig_picks(P, path=None):
+    """Two panels on the same rows: the planners' rule, and EI against the best posterior mean without the designs in
+    flight (picks2). Each dot is one pick; the tick is the best candidate on the list."""
     plt = plt_()
     P = [p for p in P if "gp" in p and "saas" in p]
     if not P:
         return None
-    fig, ax = plt.subplots(figsize=(7.5, 0.28 * len(P) + 1.4))
-    style(ax)
-    for i, p in enumerate(P):
-        ax.plot([0, p["best"]], [i, i], color=C["grid"], lw=4, solid_capstyle="round", zorder=1)
-        ax.scatter([p["best"]], [i], marker="|", s=90, color=C["text"], linewidth=1.5, zorder=4,
-                   label="best candidate on the list" if i == 0 else None)
-        for k, u in enumerate(p["gp"]):
-            ax.scatter([u], [i - 0.17], s=16, color=C["gp"], edgecolor="white", linewidth=0.5, zorder=3,
-                       label="GP's three picks" if (i == 0 and k == 0) else None)
-        for k, u in enumerate(p["saas"]):
-            ax.scatter([u], [i + 0.17], s=16, color=C["saas"], edgecolor="white", linewidth=0.5, zorder=3,
-                       label="SAAS's three picks" if (i == 0 and k == 0) else None)
-    ax.set_yticks(range(len(P)))
-    ax.set_yticklabels([f"{p['dataset']}  n = {p['n']}" for p in P], fontsize=6.5)
-    ax.invert_yaxis()
-    ax.set_xlabel("true utility of the pick (the oracle, mean of 8 draws)")
-    ax.legend(loc="lower right", frameon=False)
-    ax.set_title("The same candidate list: each model's three picks, by expected improvement per dollar as "
-                 "the planners pick\n(true utility from the oracle; simulated)", fontsize=8, color=C["text"])
-    fig.tight_layout()
+    pv = {}
+    if (RES / "picks_variants.json").exists():
+        for x in json.loads((RES / "picks_variants.json").read_text()):
+            pv[(x["dataset"], x["n"])] = x
+    panels = [("The planners' rule:\nEI per dollar against the largest measured value", lambda p, m: p[m])]
+    if pv:
+        panels.append(("A noise-aware incumbent:\nEI against the largest posterior mean, no designs in flight",
+                       lambda p, m: pv.get((p["dataset"], p["n"]), {}).get(f"{m}_ei_plugin_no_inflight")))
+    fig, axes = plt.subplots(1, len(panels), figsize=(4.6 * len(panels) + 1.6, 0.30 * len(P) + 1.7), sharey=True,
+                             squeeze=False)
+    for a, (title, get) in enumerate(panels):
+        ax = axes[0, a]
+        style(ax)
+        for i, p in enumerate(P):
+            ax.plot([0, p["best"]], [i, i], color=C["grid"], lw=4, solid_capstyle="round", zorder=1)
+            ax.scatter([p["best"]], [i], marker="|", s=90, color=C["text"], linewidth=1.5, zorder=4,
+                       label="best candidate on the list" if i == 0 else None)
+            for m, dy, lab in (("gp", -0.17, "GP's three picks"), ("saas", 0.17, "SAAS's three picks")):
+                us = get(p, m)
+                if us is None:
+                    continue
+                ax.scatter(us, [i + dy] * len(us), s=16, color=C[m], edgecolor="white", linewidth=0.5, zorder=3,
+                           label=lab if i == 0 else None)
+        ax.set_yticks(range(len(P)))
+        ax.set_yticklabels([f"{p['dataset']}  n = {p['n']}" for p in P], fontsize=6.5)
+        ax.set_xlabel("true utility of the pick (oracle, mean of 8 draws)", fontsize=7.5)
+        ax.set_title(title, fontsize=8, color=C["text"])
+        ax.set_xlim(-0.03, 0.85)
+    axes[0, 0].invert_yaxis()
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=3, frameon=False, fontsize=7.5)
+    fig.suptitle("The same candidate lists, picked by each model (simulated)", fontsize=9, color=C["text"])
+    fig.tight_layout(rect=(0, 0.045, 1, 1))
     path = path or FIG / "picks.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -761,8 +777,20 @@ def collapse_rows(R):
                         fold_bare_fail=sum(c["bare_chol_fails"] for c in folds),
                         retries=len(M.get("retries") or []) + sum(len(f.get("retries") or [])
                                                                   for f in M.get("logo", {}).get("folds", [])),
-                        fold_err=fold_err, nuts=M["fit"].get("nuts")))
+                        fold_err=fold_err, nuts=M["fit"].get("nuts"), **one_input(r, M)))
     return out
+
+
+def one_input(r, M):
+    """Collapse onto one input: the draws whose largest normalized importance (inverse lengthscale) is over half the
+    total, and the inputs they single out."""
+    pd_ = np.array(M["importance"]["per_draw"], float)
+    pd_ = pd_ / pd_.sum(axis=1, keepdims=True)
+    top = pd_.max(axis=1)
+    who = [r["names"][j] for j in pd_.argmax(axis=1)[top > 0.5]]
+    c = Counter(who)
+    return dict(one_input_draws=int((top > 0.5).sum()), one_input_cols=", ".join(f"{k} ({v})" for k, v in c.most_common()),
+                top_share_median=float(np.median(top)))
 
 
 def hyper_rows(R):
@@ -1063,12 +1091,14 @@ def main(a=None):
                   f"{fmt(h.get('n_eff_min'), 1)} | {h.get('divergences', '–')} | {fmt(h.get('fit_s'), 0)} |")
     md += ["", "## SAAS collapse", "", "Per draw, the shortest lengthscale (unit scale). Collapsed: below 1e-3. Bare "
            "Cholesky fails: round 6g's `TinySAAS._factor` would have raised on the draw (the crash PR 590 fixed).", "",
-           "| dataset | fs | n | main fit: draws < 1e-3 | < 0.01 | < 0.1 | inputs < 0.01 | bare Cholesky fails | "
-           "LOGO folds: draws < 1e-3 | < 0.01 | bare fails | shortest | jitter retries |",
-           "|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|"]
+           "One input: draws whose largest importance is over half the total, and the input (draws).", "",
+           "| dataset | fs | n | main fit: draws < 1e-3 | < 0.01 | < 0.1 | inputs < 0.01 | one input | which | "
+           "bare Cholesky fails | LOGO folds: draws < 1e-3 | < 0.01 | bare fails | shortest | jitter retries |",
+           "|---|---|---:|---:|---:|---:|---|---:|---|---:|---:|---:|---:|---:|---:|"]
     for c in CL:
         md.append(f"| {c['dataset']} | {c['fs']} | {c['n']} | {c['main_collapsed']}/{c['main_draws']} | "
                   f"{c['main_below_0_01']} | {c['main_below_0_1']} | {', '.join(c['main_short_cols']) or '–'} | "
+                  f"{c['one_input_draws']}/{c['main_draws']} | {c['one_input_cols'] or '–'} | "
                   f"{c['main_bare_fail']} | {c['fold_collapsed']}/{c['fold_draws']} | {c['fold_below_0_01']} | "
                   f"{c['fold_bare_fail']} | {c['min_ls']:.2g} | {c['retries']} |")
     if LC:

@@ -167,90 +167,90 @@
  },
  "cu": {
   "loo_rmse": {
-   "pairs": 1,
+   "pairs": 2,
    "saas_better": 0,
-   "median_diff_saas_minus_gp": 0.026165498445227447
+   "median_diff_saas_minus_gp": 0.019583104751999744
   },
   "loo_lpd": {
-   "pairs": 1,
-   "saas_better": 1,
-   "median_diff_saas_minus_gp": 0.07061762250327963
+   "pairs": 2,
+   "saas_better": 2,
+   "median_diff_saas_minus_gp": 0.0832120363934365
   },
   "loo_spearman": {
-   "pairs": 1,
+   "pairs": 2,
    "saas_better": 0,
-   "median_diff_saas_minus_gp": -0.26844003062453525
+   "median_diff_saas_minus_gp": -0.2359952100895231
   },
   "loo_top_rmse": {
-   "pairs": 1,
+   "pairs": 2,
    "saas_better": 0,
-   "median_diff_saas_minus_gp": 0.05914828668894112
+   "median_diff_saas_minus_gp": 0.040037507316755164
   },
   "loo_beats_mean": {
-   "gp": 1,
-   "saas": 1,
-   "of": 1,
-   "median_skill_gp": 0.26070695240432706,
-   "median_skill_saas": 0.1352429232562974
+   "gp": 2,
+   "saas": 2,
+   "of": 2,
+   "median_skill_gp": 0.308495328898086,
+   "median_skill_saas": 0.203376886612382
   },
   "logo_rmse": {
-   "pairs": 1,
+   "pairs": 2,
    "saas_better": 0,
-   "median_diff_saas_minus_gp": 0.0012196747774525785
+   "median_diff_saas_minus_gp": 0.003909955780584007
   },
   "logo_lpd": {
-   "pairs": 1,
-   "saas_better": 1,
-   "median_diff_saas_minus_gp": 0.3058840617984261
+   "pairs": 2,
+   "saas_better": 2,
+   "median_diff_saas_minus_gp": 0.7412999586114091
   },
   "logo_spearman": {
-   "pairs": 1,
+   "pairs": 2,
    "saas_better": 0,
-   "median_diff_saas_minus_gp": -0.09002729366071352
+   "median_diff_saas_minus_gp": -0.13142899176665246
   },
   "logo_top_rmse": {
-   "pairs": 1,
+   "pairs": 2,
    "saas_better": 1,
-   "median_diff_saas_minus_gp": -0.0010170928506500476
+   "median_diff_saas_minus_gp": 0.007994066823053203
   },
   "logo_beats_mean": {
-   "gp": 0,
-   "saas": 0,
-   "of": 1,
-   "median_skill_gp": -0.034664545642039135,
-   "median_skill_saas": -0.041144559117363144
+   "gp": 1,
+   "saas": 1,
+   "of": 2,
+   "median_skill_gp": 0.029809902047544967,
+   "median_skill_saas": 0.006265221654808584
   },
   "next_rmse": {
-   "pairs": 1,
-   "saas_better": 1,
-   "median_diff_saas_minus_gp": -0.011449230576723313
+   "pairs": 2,
+   "saas_better": 2,
+   "median_diff_saas_minus_gp": -0.01035929226214749
   },
   "next_lpd": {
-   "pairs": 1,
-   "saas_better": 1,
-   "median_diff_saas_minus_gp": 0.03747248554045879
+   "pairs": 2,
+   "saas_better": 2,
+   "median_diff_saas_minus_gp": 1.0779244280535651
   },
   "next_spearman": {
-   "pairs": 1,
-   "saas_better": 0,
-   "median_diff_saas_minus_gp": 0.0
+   "pairs": 2,
+   "saas_better": 1,
+   "median_diff_saas_minus_gp": 0.006518142206959426
   },
   "next_top_rmse": {
-   "pairs": 1,
-   "saas_better": 0,
-   "median_diff_saas_minus_gp": 0.013992469528422202
+   "pairs": 2,
+   "saas_better": 1,
+   "median_diff_saas_minus_gp": 0.005591820908711881
   },
   "next_beats_mean": {
-   "gp": 0,
-   "saas": 0,
-   "of": 1,
-   "median_skill_gp": -0.23706962590654124,
-   "median_skill_saas": -0.14577684295668458
+   "gp": 1,
+   "saas": 1,
+   "of": 2,
+   "median_skill_gp": -0.02220909591451642,
+   "median_skill_saas": 0.03737693759652072
   },
-  "saas_rhat_max": 1.0051,
+  "saas_rhat_max": 1.0274,
   "saas_draws_noise_mode_n100plus": [],
-  "saas_draw_pair_rho_median": -0.017582417582417582,
-  "saas_draw_top1_distinct_median": 9.0,
+  "saas_draw_pair_rho_median": 0.0967032967032967,
+  "saas_draw_top1_distinct_median": 6.0,
   "oracle_inputs_ST_over_0_05": 10,
   "oracle_sum_S1": 0.28149,
   "oracle_sum_ST": 2.73705,
@@ -295,6 +295,7 @@ Bold: the better of the two models.
 | vertical_gpbo_s1_al | 100 | 0.152 | 0.105 | **0.086** | 2.50 | **3.01** | 0.97 | 0.98 | 0.32 | **0.45** | 0.327 | **0.253** |
 | vertical_gpbo_s1_al | 200 | 0.274 | 0.248 | **0.213** | -0.05 | **0.93** | 0.96 | 1.00 | 0.39 | **0.57** | 0.463 | **0.379** |
 | vertical_gpbo_s0_cu | 10 | 0.209 | **0.154** | 0.180 | 0.27 | **0.34** | 0.80 | 0.90 | **0.43** | 0.16 | **0.241** | 0.300 |
+| vertical_gpbo_s0_cu | 25 | 0.153 | **0.099** | 0.112 | 0.95 | **1.05** | 0.88 | 0.96 | **0.54** | 0.33 | **0.228** | 0.249 |
 
 ## LOGO-CV, raw inputs
 
@@ -313,6 +314,7 @@ Bold: the better of the two models.
 | vertical_gpbo_s1_al | 100 | 0.162 | 0.169 | **0.163** | **-1.51** | -3.56 | 0.90 | 0.93 | **0.02** | -0.04 | 0.532 | **0.475** |
 | vertical_gpbo_s1_al | 200 | 0.295 | 0.280 | **0.272** | -0.83 | **-0.19** | 0.83 | 0.93 | **0.16** | 0.11 | **0.543** | 0.584 |
 | vertical_gpbo_s0_cu | 10 | 0.188 | **0.195** | 0.196 | 0.11 | **0.42** | 0.80 | 1.00 | **0.02** | -0.08 | 0.344 | **0.342** |
+| vertical_gpbo_s0_cu | 25 | 0.163 | **0.147** | 0.154 | -3.79 | **-2.61** | 0.84 | 0.88 | **0.17** | -0.00 | **0.398** | 0.415 |
 
 ## next 25 results, raw inputs
 
@@ -331,6 +333,7 @@ Bold: the better of the two models.
 | vertical_gpbo_s1_al | 100 | 0.383 | **0.367** | 0.430 | **-4.06** | -144.23 | 0.44 | 0.48 | **0.01** | -0.19 | **0.524** | 0.617 |
 | vertical_gpbo_s1_al | 200 | 0.445 | **0.365** | 0.374 | -0.60 | **-0.55** | 0.88 | 0.96 | **0.32** | 0.19 | 0.499 | **0.393** |
 | vertical_gpbo_s0_cu | 10 | 0.125 | 0.155 | **0.144** | 0.65 | **0.68** | 0.92 | 0.96 | -0.09 | -0.09 | **0.267** | 0.281 |
+| vertical_gpbo_s0_cu | 25 | 0.332 | 0.268 | **0.259** | -2.35 | **-0.24** | 0.60 | 0.88 | 0.42 | **0.43** | 0.220 | **0.217** |
 
 ## How often SAAS beats GP
 
@@ -350,18 +353,18 @@ SAAS better / pairs (median GP vs median SAAS), by training size.
 | al | next 25 results | mean log predictive density | 2/2 (-30.917 vs -5.653) | 1/2 (0.207 vs 0.189) | 2/2 (-0.007 vs 2.517) | 1/2 (-2.127 vs -72.184) | 2/2 (-0.136 vs -0.084) |
 | al | next 25 results | Spearman's rho | 1/2 (0.037 vs 0.020) | 0/1 (0.003 vs -0.308) | 1/1 (0.181 vs 0.261) | 0/2 (0.039 vs -0.082) | 0/1 (0.319 vs 0.188) |
 | al | next 25 results | RMSE on the top tenth | 0/2 (0.124 vs 0.130) | 2/2 (0.273 vs 0.237) | 0/2 (0.214 vs 0.222) | 0/2 (0.424 vs 0.489) | 2/2 (0.289 vs 0.230) |
-| cu | LOO-CV | RMSE | 0/1 (0.154 vs 0.180) | – | – | – | – |
-| cu | LOO-CV | mean log predictive density | 1/1 (0.271 vs 0.342) | – | – | – | – |
-| cu | LOO-CV | Spearman's rho | 0/1 (0.425 vs 0.157) | – | – | – | – |
-| cu | LOO-CV | RMSE on the top tenth | 0/1 (0.241 vs 0.300) | – | – | – | – |
-| cu | LOGO-CV | RMSE | 0/1 (0.195 vs 0.196) | – | – | – | – |
-| cu | LOGO-CV | mean log predictive density | 1/1 (0.110 vs 0.416) | – | – | – | – |
-| cu | LOGO-CV | Spearman's rho | 0/1 (0.015 vs -0.075) | – | – | – | – |
-| cu | LOGO-CV | RMSE on the top tenth | 1/1 (0.344 vs 0.342) | – | – | – | – |
-| cu | next 25 results | RMSE | 1/1 (0.155 vs 0.144) | – | – | – | – |
-| cu | next 25 results | mean log predictive density | 1/1 (0.646 vs 0.684) | – | – | – | – |
-| cu | next 25 results | Spearman's rho | 0/1 (-0.090 vs -0.090) | – | – | – | – |
-| cu | next 25 results | RMSE on the top tenth | 0/1 (0.267 vs 0.281) | – | – | – | – |
+| cu | LOO-CV | RMSE | 0/1 (0.154 vs 0.180) | 0/1 (0.099 vs 0.112) | – | – | – |
+| cu | LOO-CV | mean log predictive density | 1/1 (0.271 vs 0.342) | 1/1 (0.953 vs 1.049) | – | – | – |
+| cu | LOO-CV | Spearman's rho | 0/1 (0.425 vs 0.157) | 0/1 (0.535 vs 0.332) | – | – | – |
+| cu | LOO-CV | RMSE on the top tenth | 0/1 (0.241 vs 0.300) | 0/1 (0.228 vs 0.249) | – | – | – |
+| cu | LOGO-CV | RMSE | 0/1 (0.195 vs 0.196) | 0/1 (0.147 vs 0.154) | – | – | – |
+| cu | LOGO-CV | mean log predictive density | 1/1 (0.110 vs 0.416) | 1/1 (-3.791 vs -2.614) | – | – | – |
+| cu | LOGO-CV | Spearman's rho | 0/1 (0.015 vs -0.075) | 0/1 (0.168 vs -0.005) | – | – | – |
+| cu | LOGO-CV | RMSE on the top tenth | 1/1 (0.344 vs 0.342) | 0/1 (0.398 vs 0.415) | – | – | – |
+| cu | next 25 results | RMSE | 1/1 (0.155 vs 0.144) | 1/1 (0.268 vs 0.259) | – | – | – |
+| cu | next 25 results | mean log predictive density | 1/1 (0.646 vs 0.684) | 1/1 (-2.354 vs -0.235) | – | – | – |
+| cu | next 25 results | Spearman's rho | 0/1 (-0.090 vs -0.090) | 1/1 (0.420 vs 0.433) | – | – | – |
+| cu | next 25 results | RMSE on the top tenth | 0/1 (0.267 vs 0.281) | 1/1 (0.220 vs 0.217) | – | – | – |
 
 ## LOGO-CV, feature set calphad
 
@@ -389,6 +392,7 @@ SAAS better / pairs (median GP vs median SAAS), by training size.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | vertical_gpbo_s0_al | 25 | 0.329 | 0.351 | **0.335** | -1.00 | **-0.38** | 0.76 | 1.00 | -0.28 | **-0.15** | 0.529 | **0.492** |
 | vertical_gpbo_s0_al | 50 | 0.279 | 0.307 | **0.277** | -0.58 | **-0.12** | 0.70 | 0.88 | -0.11 | **0.04** | 0.547 | **0.467** |
+| vertical_gpbo_s0_al | 100 | 0.284 | **0.284** | 0.305 | **-0.23** | -0.30 | 0.91 | 0.89 | **0.10** | -0.15 | **0.477** | 0.535 |
 
 ## Importances
 
@@ -408,6 +412,8 @@ rho: Spearman's rank correlation of the model's importances with the oracle's to
 | vertical_gpbo_s0_al | 200 | saas | 20 | 0 | Fe, T0_C, Li, Ce, Ti | -0.17 | 0 | 0.09 | 1 | -0.07 |
 | vertical_gpbo_s0_cu | 10 | gp | 12 | 4 | Mn, Ni, Nb, Al, Si | 0.40 | 3 | 0.23 | 3 | 0.50 |
 | vertical_gpbo_s0_cu | 10 | saas | 12 | 0 | Al, Ti, Si, Mn, superheat_K | 0.35 | 2 | 0.37 | 2 | 0.14 |
+| vertical_gpbo_s0_cu | 25 | gp | 11 | 3 | Ni, Mn, P_W, feed_g_min, Si | 0.24 | 3 | 0.22 | 4 | 0.77 |
+| vertical_gpbo_s0_cu | 25 | saas | 11 | 1 | Ni, Mn, amplitude, v_mm_min, P_W | 0.29 | 2 | 0.54 | 3 | 0.57 |
 | vertical_gpbo_s1_al | 10 | gp | 19 | 1 | Ce, Ni, v_mm_s, T0_C, pour_mbar | 0.10 | 1 | 0.44 | 1 | -0.06 |
 | vertical_gpbo_s1_al | 10 | saas | 1 | 1 | Ce, Sn, Ti, superheat_K, pour_mbar | -0.43 | 0 | -0.21 | 0 | -0.03 |
 | vertical_gpbo_s1_al | 25 | gp | 20 | 2 | Mg, superheat_K, Ti, Er, pour_mbar | -0.25 | 0 | -0.14 | 0 | -0.23 |
@@ -435,8 +441,10 @@ Spearman's rho between a model's importances at one size and at the next size, a
 | vertical_gpbo_s0_al | saas | 50 | -0.00 | 0.04 | 0.05 | 10 |
 | vertical_gpbo_s0_al | saas | 100 | -0.18 | -0.18 | 0.02 | 12 |
 | vertical_gpbo_s0_al | saas | 200 | – | – | 0.04 | 12 |
-| vertical_gpbo_s0_cu | gp | 10 | – | – | – | – |
-| vertical_gpbo_s0_cu | saas | 10 | – | – | -0.02 | 9 |
+| vertical_gpbo_s0_cu | gp | 10 | 0.31 | 0.31 | – | – |
+| vertical_gpbo_s0_cu | gp | 25 | – | – | – | – |
+| vertical_gpbo_s0_cu | saas | 10 | 0.03 | 0.03 | -0.02 | 9 |
+| vertical_gpbo_s0_cu | saas | 25 | – | – | 0.21 | 3 |
 | vertical_gpbo_s1_al | gp | 10 | 0.39 | 0.35 | – | – |
 | vertical_gpbo_s1_al | gp | 25 | 0.37 | 0.11 | – | – |
 | vertical_gpbo_s1_al | gp | 50 | 0.48 | 0.10 | – | – |
@@ -465,6 +473,7 @@ True utility of each model's three picks (the oracle, mean of 8 draws); 'no in-f
 | vertical_gpbo_s1_al | 100 | 384 | 0.98 | 0.693 | 210 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s1_al | 200 | 381 | 0.97 | 0.750 | 269 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s0_cu | 10 | 381 | 0.94 | 0.702 | 19 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
+| vertical_gpbo_s0_cu | 25 | 381 | 0.91 | 0.673 | 21 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 1 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 
 ## LOGO-CV by fold
 
@@ -493,6 +502,8 @@ Held-out big families ('family') against the 'other families' fold (families nev
 | vertical_gpbo_s1_al | 200 | 55 | 0.179 | others | 0.215 | 0.205 | -0.01 | -0.00 | 0.15 | 0.20 |
 | vertical_gpbo_s0_cu | 10 | 3 | 0.144 | family | 0.168 | 0.173 | -0.16 | 0.53 | -0.50 | -0.50 |
 | vertical_gpbo_s0_cu | 10 | 7 | 0.203 | others | 0.205 | 0.205 | 0.22 | 0.37 | 0.22 | 0.04 |
+| vertical_gpbo_s0_cu | 25 | 15 | 0.076 | family | 0.080 | 0.085 | -5.37 | -4.46 | -0.46 | -0.46 |
+| vertical_gpbo_s0_cu | 25 | 10 | 0.198 | others | 0.211 | 0.220 | -1.42 | 0.16 | -0.08 | -0.17 |
 
 ## How often the acquisition had nothing to go on
 
@@ -588,6 +599,8 @@ Noise share: the fitted noise variance as a share of the targets' variance (the 
 | vertical_gpbo_s0_al | featonly | 25 | 0.68 | saas | 0.09 | 4/16 | 1 | 66 | 1.17 | 7.7 | 0 | 88 |
 | vertical_gpbo_s0_al | featonly | 50 | 0.74 | gp | 0.62 | 1/1 | 0 | 2 | – | – | – | – |
 | vertical_gpbo_s0_al | featonly | 50 | 0.74 | saas | 0.05 | 0/16 | 2 | 26 | 1.19 | 12.1 | 0 | 109 |
+| vertical_gpbo_s0_al | featonly | 100 | 0.66 | gp | 0.74 | 1/1 | 0 | 5 | – | – | – | – |
+| vertical_gpbo_s0_al | featonly | 100 | 0.66 | saas | 0.05 | 0/16 | 14 | 88 | 1.03 | 50.8 | 1 | 228 |
 | vertical_gpbo_s0_al | raw | 10 | 0.60 | gp | 0.01 | 0/1 | 0 | 7 | – | – | – | – |
 | vertical_gpbo_s0_al | raw | 10 | 0.60 | saas | 0.07 | 0/16 | 0 | 6 | 1.03 | 45.6 | 0 | 35 |
 | vertical_gpbo_s0_al | raw | 25 | 0.68 | gp | 0.66 | 1/1 | 0 | 7 | – | – | – | – |
@@ -610,36 +623,42 @@ Noise share: the fitted noise variance as a share of the targets' variance (the 
 | vertical_gpbo_s1_al | raw | 200 | 0.77 | saas | 0.00 | 0/16 | 5 | 23 | 1.03 | 72.0 | 0 | 176 |
 | vertical_gpbo_s0_cu | raw | 10 | 0.70 | gp | 0.14 | 0/1 | 0 | 4 | – | – | – | – |
 | vertical_gpbo_s0_cu | raw | 10 | 0.70 | saas | 0.22 | 0/16 | 0 | 0 | 1.01 | 125.9 | 0 | 64 |
+| vertical_gpbo_s0_cu | raw | 25 | 0.84 | gp | 0.12 | 0/1 | 0 | 3 | – | – | – | – |
+| vertical_gpbo_s0_cu | raw | 25 | 0.84 | saas | 0.21 | 0/16 | 0 | 1 | 1.03 | 89.6 | 0 | 69 |
 
 ## SAAS collapse
 
 Per draw, the shortest lengthscale (unit scale). Collapsed: below 1e-3. Bare Cholesky fails: round 6g's `TinySAAS._factor` would have raised on the draw (the crash PR 590 fixed).
 
-| dataset | fs | n | main fit: draws < 1e-3 | < 0.01 | < 0.1 | inputs < 0.01 | bare Cholesky fails | LOGO folds: draws < 1e-3 | < 0.01 | bare fails | shortest | jitter retries |
-|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
-| vertical_gpbo_s0_al | calphad | 25 | 0/16 | 1 | 5 | amplitude | 0 | 0/48 | 2 | 0 | 0.0045 | 0 |
-| vertical_gpbo_s0_al | calphad | 50 | 0/16 | 0 | 4 | – | 0 | 0/48 | 2 | 0 | 0.027 | 0 |
-| vertical_gpbo_s0_al | calphad | 100 | 0/16 | 1 | 12 | P_W | 0 | 0/64 | 2 | 0 | 0.0038 | 0 |
-| vertical_gpbo_s0_al | elem | 25 | 0/16 | 2 | 11 | Ti, elem:avg_crystal_radius | 0 | 0/48 | 1 | 0 | 0.0073 | 0 |
-| vertical_gpbo_s0_al | elem | 50 | 0/16 | 3 | 8 | elem:avg_Number_of_unfilled_p_valence_electrons, elem:dev_Mendeleev_Number, elem:dev_Period | 0 | 1/48 | 13 | 0 | 0.0078 | 0 |
-| vertical_gpbo_s0_al | elem | 100 | 0/16 | 4 | 14 | Ce, Si, elem:avg_Period, elem:dev_Mulliken_EN | 0 | 0/64 | 15 | 0 | 0.0026 | 0 |
-| vertical_gpbo_s0_al | featonly | 25 | 0/16 | 0 | 12 | – | 0 | 0/48 | 5 | 0 | 0.017 | 0 |
-| vertical_gpbo_s0_al | featonly | 50 | 4/16 | 11 | 16 | calphad:liquidus, elem:avg_valence_d, elem:dev_valence_d | 0 | 0/48 | 19 | 0 | 0.00044 | 0 |
-| vertical_gpbo_s0_al | raw | 10 | 0/16 | 0 | 4 | – | 0 | 0/32 | 0 | 0 | 0.037 | 0 |
-| vertical_gpbo_s0_al | raw | 25 | 0/16 | 3 | 10 | Mg, P_W, t_um | 0 | 0/48 | 0 | 0 | 0.005 | 0 |
-| vertical_gpbo_s0_al | raw | 50 | 0/16 | 0 | 2 | – | 0 | 0/48 | 3 | 0 | 0.029 | 0 |
-| vertical_gpbo_s0_al | raw | 100 | 0/16 | 0 | 0 | – | 0 | 0/64 | 3 | 0 | 0.34 | 0 |
-| vertical_gpbo_s0_al | raw | 200 | 0/16 | 0 | 0 | – | 0 | 0/64 | 0 | 0 | 0.47 | 0 |
-| vertical_gpbo_s0_cu | raw | 10 | 0/16 | 0 | 0 | – | 0 | 0/32 | 0 | 0 | 0.2 | 0 |
-| vertical_gpbo_s1_al | raw | 10 | 0/16 | 0 | 0 | – | 0 | 0/32 | 0 | 0 | 0.11 | 0 |
-| vertical_gpbo_s1_al | raw | 25 | 0/16 | 1 | 16 | t_um | 0 | 0/32 | 0 | 0 | 0.0021 | 0 |
-| vertical_gpbo_s1_al | raw | 50 | 0/16 | 7 | 16 | Si, Zn, Zr, t_um | 0 | 0/64 | 30 | 0 | 0.0032 | 0 |
-| vertical_gpbo_s1_al | raw | 100 | 0/16 | 15 | 16 | pour_mbar | 0 | 0/80 | 49 | 0 | 0.0054 | 0 |
-| vertical_gpbo_s1_al | raw | 200 | 0/16 | 3 | 16 | Cu, v_mm_s | 0 | 5/80 | 22 | 0 | 0.0066 | 0 |
-| vertical_gpbo_s1_cu | calphad | 25 | 0/16 | 0 | 1 | – | 0 | 0/48 | 0 | 0 | 0.031 | 0 |
-| vertical_gpbo_s1_cu | calphad | 50 | 0/16 | 0 | 3 | – | 0 | 0/80 | 1 | 0 | 0.033 | 0 |
-| vertical_gpbo_s1_cu | calphad | 100 | 0/16 | 1 | 16 | amplitude | 0 | 1/96 | 10 | 0 | 0.009 | 0 |
-| vertical_gpbo_s1_cu | elem | 25 | 0/16 | 0 | 1 | – | 0 | 0/48 | 0 | 0 | 0.06 | 0 |
+One input: draws whose largest importance is over half the total, and the input (draws).
+
+| dataset | fs | n | main fit: draws < 1e-3 | < 0.01 | < 0.1 | inputs < 0.01 | one input | which | bare Cholesky fails | LOGO folds: draws < 1e-3 | < 0.01 | bare fails | shortest | jitter retries |
+|---|---|---:|---:|---:|---:|---|---:|---|---:|---:|---:|---:|---:|---:|
+| vertical_gpbo_s0_al | calphad | 25 | 0/16 | 1 | 5 | amplitude | 1/16 | amplitude (1) | 0 | 0/48 | 2 | 0 | 0.0045 | 0 |
+| vertical_gpbo_s0_al | calphad | 50 | 0/16 | 0 | 4 | – | 0/16 | – | 0 | 0/48 | 2 | 0 | 0.027 | 0 |
+| vertical_gpbo_s0_al | calphad | 100 | 0/16 | 1 | 12 | P_W | 2/16 | P_W (1), calphad:kou_index (1) | 0 | 0/64 | 2 | 0 | 0.0038 | 0 |
+| vertical_gpbo_s0_al | elem | 25 | 0/16 | 2 | 11 | Ti, elem:avg_crystal_radius | 0/16 | – | 0 | 0/48 | 1 | 0 | 0.0073 | 0 |
+| vertical_gpbo_s0_al | elem | 50 | 0/16 | 3 | 8 | elem:avg_Number_of_unfilled_p_valence_electrons, elem:dev_Mendeleev_Number, elem:dev_Period | 0/16 | – | 0 | 1/48 | 13 | 0 | 0.0078 | 0 |
+| vertical_gpbo_s0_al | elem | 100 | 0/16 | 4 | 14 | Ce, Si, elem:avg_Period, elem:dev_Mulliken_EN | 0/16 | – | 0 | 0/64 | 15 | 0 | 0.0026 | 0 |
+| vertical_gpbo_s0_al | featonly | 25 | 0/16 | 0 | 12 | – | 0/16 | – | 0 | 0/48 | 5 | 0 | 0.017 | 0 |
+| vertical_gpbo_s0_al | featonly | 50 | 4/16 | 11 | 16 | calphad:liquidus, elem:avg_valence_d, elem:dev_valence_d | 11/16 | elem:avg_valence_d (6), elem:dev_valence_d (4), calphad:liquidus (1) | 0 | 0/48 | 19 | 0 | 0.00044 | 0 |
+| vertical_gpbo_s0_al | featonly | 100 | 0/16 | 8 | 16 | P_W, calphad:kou_index, elem:avg_crystal_radius, elem:avg_families, elem:dev_Atomic_Weight, elem:dev_Melting_point_(K), elem:dev_valence_f, t_um | 0/16 | – | 0 | 0/64 | 3 | 0 | 0.0043 | 0 |
+| vertical_gpbo_s0_al | raw | 10 | 0/16 | 0 | 4 | – | 1/16 | Cr (1) | 0 | 0/32 | 0 | 0 | 0.037 | 0 |
+| vertical_gpbo_s0_al | raw | 25 | 0/16 | 3 | 10 | Mg, P_W, t_um | 1/16 | t_um (1) | 0 | 0/48 | 0 | 0 | 0.005 | 0 |
+| vertical_gpbo_s0_al | raw | 50 | 0/16 | 0 | 2 | – | 0/16 | – | 0 | 0/48 | 3 | 0 | 0.029 | 0 |
+| vertical_gpbo_s0_al | raw | 100 | 0/16 | 0 | 0 | – | 0/16 | – | 0 | 0/64 | 3 | 0 | 0.34 | 0 |
+| vertical_gpbo_s0_al | raw | 200 | 0/16 | 0 | 0 | – | 0/16 | – | 0 | 0/64 | 0 | 0 | 0.47 | 0 |
+| vertical_gpbo_s0_cu | raw | 10 | 0/16 | 0 | 0 | – | 0/16 | – | 0 | 0/32 | 0 | 0 | 0.2 | 0 |
+| vertical_gpbo_s0_cu | raw | 25 | 0/16 | 0 | 1 | – | 6/16 | Ni (5), Mn (1) | 0 | 0/64 | 0 | 0 | 0.06 | 0 |
+| vertical_gpbo_s1_al | raw | 10 | 0/16 | 0 | 0 | – | 15/16 | Ce (15) | 0 | 0/32 | 0 | 0 | 0.11 | 0 |
+| vertical_gpbo_s1_al | raw | 25 | 0/16 | 1 | 16 | t_um | 3/16 | amplitude (2), t_um (1) | 0 | 0/32 | 0 | 0 | 0.0021 | 0 |
+| vertical_gpbo_s1_al | raw | 50 | 0/16 | 7 | 16 | Si, Zn, Zr, t_um | 2/16 | t_um (2) | 0 | 0/64 | 30 | 0 | 0.0032 | 0 |
+| vertical_gpbo_s1_al | raw | 100 | 0/16 | 15 | 16 | pour_mbar | 16/16 | pour_mbar (16) | 0 | 0/80 | 49 | 0 | 0.0054 | 0 |
+| vertical_gpbo_s1_al | raw | 200 | 0/16 | 3 | 16 | Cu, v_mm_s | 1/16 | v_mm_s (1) | 0 | 5/80 | 22 | 0 | 0.0066 | 0 |
+| vertical_gpbo_s1_cu | calphad | 25 | 0/16 | 0 | 1 | – | 2/16 | P_W (2) | 0 | 0/48 | 0 | 0 | 0.031 | 0 |
+| vertical_gpbo_s1_cu | calphad | 50 | 0/16 | 0 | 3 | – | 3/16 | Ni (2), Mn (1) | 0 | 0/80 | 1 | 0 | 0.033 | 0 |
+| vertical_gpbo_s1_cu | calphad | 100 | 0/16 | 1 | 16 | amplitude | 4/16 | calphad:liquidus (3), amplitude (1) | 0 | 1/96 | 10 | 0 | 0.009 | 0 |
+| vertical_gpbo_s1_cu | elem | 25 | 0/16 | 0 | 1 | – | 0/16 | – | 0 | 0/48 | 0 | 0 | 0.06 | 0 |
 
 ## Fit times (median CPU seconds of one fit on one core of the runner, an AMD EPYC 9V45)
 
@@ -657,9 +676,11 @@ Per draw, the shortest lengthscale (unit scale). Collapsed: below 1e-3. Bare Cho
 | gp | elem | 100 | al | 0.4 | 5 |
 | gp | featonly | 25 | al | 0.1 | 4 |
 | gp | featonly | 50 | al | 0.3 | 4 |
+| gp | featonly | 100 | al | 0.4 | 5 |
 | gp | raw | 10 | al | 0.2 | 6 |
 | gp | raw | 10 | cu | 0.4 | 3 |
 | gp | raw | 25 | al | 0.1 | 7 |
+| gp | raw | 25 | cu | 0.3 | 5 |
 | gp | raw | 50 | al | 0.2 | 9 |
 | gp | raw | 100 | al | 1.0 | 11 |
 | gp | raw | 200 | al | 0.5 | 11 |
@@ -675,9 +696,11 @@ Per draw, the shortest lengthscale (unit scale). Collapsed: below 1e-3. Bare Cho
 | saas | elem | 100 | al | 41.8 | 5 |
 | saas | featonly | 25 | al | 26.7 | 4 |
 | saas | featonly | 50 | al | 28.2 | 4 |
+| saas | featonly | 100 | al | 41.0 | 5 |
 | saas | raw | 10 | al | 17.4 | 6 |
 | saas | raw | 10 | cu | 19.3 | 3 |
 | saas | raw | 25 | al | 19.4 | 7 |
+| saas | raw | 25 | cu | 21.3 | 5 |
 | saas | raw | 50 | al | 22.1 | 9 |
 | saas | raw | 100 | al | 26.1 | 11 |
 | saas | raw | 200 | al | 47.1 | 11 |

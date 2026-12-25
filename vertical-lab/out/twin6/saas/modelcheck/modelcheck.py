@@ -1179,7 +1179,9 @@ def cmd_lgofixed(a):
 def picks_rule(post, Xc, cost, Xp, best, rule, k=3):
     """Three picks by a variant of the planner's rule, the kriging believer between picks as the planner does:
     ``ei_plugin``: expected improvement per dollar, but against the largest posterior mean at the observed designs
-    instead of the largest measured value (a noise-aware incumbent); ``greedy``: the largest posterior mean."""
+    instead of the largest measured value (a noise-aware incumbent); ``greedy``: the largest posterior mean;
+    ``logei``: the planner's incumbent, but log EI minus log cost, without the clamp (BoTorch's ``_log_ei_helper``,
+    as in its ``LogExpectedImprovement``), so candidates far below the incumbent still rank by the model."""
     g = post
     if len(Xp):
         g = g.with_rows(Xp, g.predict(Xp)[0])
@@ -1191,6 +1193,12 @@ def picks_rule(post, Xc, cost, Xp, best, rule, k=3):
         mu, sd = g.predict(Xc)
         if rule == "greedy":
             score = mu.copy()
+        elif rule == "logei":
+            import torch
+            from botorch.acquisition.analytic import _log_ei_helper
+            sdc = np.maximum(sd, 1e-9)
+            z = torch.as_tensor((mu - best) / sdc, dtype=torch.float64)
+            score = np.log(sdc) + _log_ei_helper(z).numpy() - np.log(np.where(np.isfinite(cost), cost, 1.0))
         else:
             z = (mu - best) / np.maximum(sd, 1e-9)
             score = np.maximum((mu - best) * norm.cdf(z) + sd * norm.pdf(z), 1e-12) / cost
@@ -1223,7 +1231,7 @@ def cmd_picks2(a):
         rec = dict(dataset=r["dataset"], n=r["n"], best_true=float(tu.max()), n_inflight=len(Xp))
         for m in r["models"]:
             post = rebuild(pth, m)
-            for rule in ("ei_plugin", "greedy"):
+            for rule in ("ei_plugin", "greedy", "logei"):
                 for inf_ in (True, False):
                     pk = picks_rule(post, Xc, cl["cost"], Xp if inf_ else Xp[:0], float(cl["best"]), rule)
                     rec[f"{m}_{rule}{'' if inf_ else '_no_inflight'}"] = [float(tu[j]) for j in pk]
@@ -1274,7 +1282,7 @@ def cmd_picksall(a):
                          ei_at_clamp=bool(max(first["ei"]) <= 1e-11))
                 pk2, _ = picks(post, Xc, cl["cost"], Xp[:0], float(cl["best"]))
                 M["planner_rule_no_inflight_true_u"] = [float(tu[j]) for j in pk2]
-                for rule in ("ei_plugin", "greedy"):
+                for rule in ("ei_plugin", "greedy", "logei"):
                     for inf_ in (True, False):
                         pk3 = picks_rule(post, Xc, cl["cost"], Xp if inf_ else Xp[:0], float(cl["best"]), rule)
                         M[f"{rule}{'' if inf_ else '_no_inflight'}_true_u"] = [float(tu[j]) for j in pk3]
