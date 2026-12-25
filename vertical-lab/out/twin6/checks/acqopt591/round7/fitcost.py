@@ -191,7 +191,37 @@ def main(argv):
         res["fit_vs_rows"] = fit_vs_rows(rows, saas_sizes=() if "--no-saas" in argv else (25, 50, 100))
     res["replay"] = replay(rows, growth, every)
     (outdir / "fitcost.json").write_text(json.dumps(res, indent=1))
-    print(json.dumps(res["n_rows"]))
+    (outdir / "fitcost.md").write_text(report(res))
+    print(report(res))
+
+
+def report(res):
+    L = [f"Trace `{res['run_id']}`, decision points every {res['every']:g} days, refit when the rows grow by "
+         f"{100 * res['growth']:.0f} %. Rows: " + ", ".join(f"{k} {v}" for k, v in res["n_rows"].items()) + ".", ""]
+    if res.get("fit_vs_rows"):
+        L += ["| Rows | MAP fit (CPU s) | Condition on one row (CPU s) | NUTS fit, BoTorch defaults (CPU s) |",
+              "|---|---|---|---|"]
+        for r in res["fit_vs_rows"]:
+            L.append(f"| {r['n']} | {r['map_fit_cpu']:.2f} | {r['cond_cpu']:.4f} | "
+                     f"{r['nuts_fit_cpu']:.0f} |" if "nuts_fit_cpu" in r else
+                     f"| {r['n']} | {r['map_fit_cpu']:.2f} | {r['cond_cpu']:.4f} | – |")
+        L.append("")
+    L += ["| Model | Points | Refits / conditioned / unchanged | CPU s, growing interval / refit every time | "
+          "Next 30 days' LPD, growing / every time | RMSE, growing / every time | Mean shift / sd of y | sd ratio |",
+          "|---|---|---|---|---|---|---|---|"]
+    for k in ("ys", "log_el", "log_por", "log_crack"):
+        R = [rec[k] for rec in res["replay"] if k in rec]
+        if not R:
+            continue
+        H = [r for r in R if "lpd_growth" in r]
+        w = {x: sum(1 for r in R if r["what"] == x) for x in ("fit", "cond", "same", "rebuild")}
+        med = lambda key: float(np.median([r[key] for r in H])) if H else float("nan")
+        L.append(f"| {k} | {len(R)} (rows {R[0]['n']}-{R[-1]['n']}) | {w['fit']} / {w['cond'] + w['rebuild']} / "
+                 f"{w['same']} | {sum(r['cpu_growth'] for r in R):.1f} / {sum(r['cpu_refit'] for r in R):.1f} | "
+                 f"{np.mean([r['lpd_growth'] for r in H]):.3f} / {np.mean([r['lpd_refit'] for r in H]):.3f} | "
+                 f"{np.mean([r['rmse_growth'] for r in H]):.3f} / {np.mean([r['rmse_refit'] for r in H]):.3f} | "
+                 f"{med('dmu_over_ysd'):.3f} | {med('sd_ratio'):.3f} |")
+    return "\n".join(L) + "\n"
 
 
 if __name__ == "__main__":
