@@ -1,0 +1,21 @@
+{
+ "bofn7": "registered in bench6.make_policies",
+ "calphad7": "calphad7-1",
+ "switches": {
+  "WARM_GENS": 25,
+  "CU_LIQUIDUS_CAP": true,
+  "REFIT_GROWTH_BY": {
+   "log_por": 0.05
+  },
+  "CU_CENSORED": false
+ },
+ "a7": "edge,lots,targets,ids,keyed,routes",
+ "stop_at": null,
+ "argv": [
+  "vertical",
+  "bofn7",
+  "0",
+  "365",
+  "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/step1/mmap"
+ ]
+}
