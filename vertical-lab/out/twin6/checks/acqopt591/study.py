@@ -26,8 +26,12 @@ exactly (``Domain.check_exact``: the element count included), its number of elem
 truth's utility of the design at its own process settings (``oracle.true_utility``; the run's own truth seed), the
 mean of ``T`` independent makes.
 
-    python out/twin6/checks/acqopt591/study.py run SNAP_DIR [--per-run K] [--reps R] [--workers W]
+    python out/twin6/checks/acqopt591/study.py run SNAP_DIR [--per-run K] [--reps R] [--workers W] [--methods a,b]
     python out/twin6/checks/acqopt591/study.py report       # study.md and the figures from study.jsonl
+    python out/twin6/checks/acqopt591/study.py laws         # laws.json: the thinking-time law from the timed searches
+
+``--methods`` runs only those methods, adding them to decision points already done (the rows are resumed per
+decision point and method).
 
 Everything is simulated.
 """
@@ -235,7 +239,13 @@ def run(snap_dir, per_run=6, reps=5, workers=2, methods=None):
 LABEL = {"list384": "old list (384)", "list65k": "list of 65,536", "uniform384": "random search (384)",
          "uniform65k": "random search (65,536)", "ga": "GA alone", "ga_polish": "GA + gradient polish",
          "grad_relaxed": "gradients, no element limit"}
-INK, INK2, GRID, BLUE, GRAY = "#191919", "#666666", "#e6e6e6", "#257de0", "#9c9c9c"
+INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+# one color per kind of search, the same in paired.py: categorical slots 1-4 in order (validated for color-vision
+# deficiency; below 3:1 on white, so every figure has a legend or labeled rows and study.md has the tables); gray is
+# context: the gradient search the element limit forbids
+NEW, OLD, RAND, LONG, CTX = "#257de0", "#f47230", "#00b894", "#f2a600", "#9c9c9c"
+COLOR = dict(old=OLD, list384=OLD, list65k=LONG, uniform384=RAND, uniform65k=RAND, ga=NEW, ga_polish=NEW,
+             grad_relaxed=CTX)
 
 
 def load_rows(path=ROWS):
@@ -316,6 +326,30 @@ def _rule_and_truth(rows, pts):
     return L
 
 
+def _pow10(x):
+    return f"$10^{{{int(round(math.log10(x)))}}}$"
+
+
+def _share_ticks(lo):
+    """Ticks for a share axis that may span many decades (log scale), never crowded."""
+    dec = math.floor(math.log10(lo))
+    if dec > -3:
+        return [t for t in (1e-3, 0.01, 0.03, 0.1, 0.25, 0.5, 1.0) if t >= lo / 1.5]
+    step = max(1, math.ceil(-dec / 5))
+    return [10.0 ** k for k in range(0, dec - 1, -step)][::-1]
+
+
+def _factor_ticks(hi):
+    """Ticks for a 'times more' axis from 1x up to hi (log scale), never crowded."""
+    if hi <= 4:
+        return [t for t in (1, 1.25, 1.5, 2, 3, 4) if t <= hi * 1.5]
+    if hi <= 100:
+        return [t for t in (1, 2, 5, 10, 30, 100) if t <= hi * 1.5]
+    top = math.ceil(math.log10(hi))
+    step = max(1, math.ceil(top / 5))
+    return [10.0 ** k for k in range(0, top + step, step)]
+
+
 def report(rows=None, out_dir=HERE):
     import matplotlib
     matplotlib.use("Agg")
@@ -358,8 +392,9 @@ def report(rows=None, out_dir=HERE):
           "that its picks can't use. The old list's own picks come from `Space.sample` and `perturb_design`, which "
           "repair by scaling down, and do not count elements.", ""]
     L += ["## Each decision point", "",
-          "| Run | Day | Results | In flight | Old list | List of 65,536 | GA | GA + polish | No element limit "
-          "(elements) | Old pick's true | GA + polish true |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| Run | Day | Results | In flight | Old list | List of 65,536 | Random search (65,536) | GA | GA + polish | "
+          "No element limit (elements) | Old pick's true | GA + polish true |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for p in pts:
         def cell(m):
             if m not in p["m"]:
@@ -369,7 +404,7 @@ def report(rows=None, out_dir=HERE):
         kr = p["m"].get("grad_relaxed", {}).get("k", [])
         tr = lambda m: f"{np.mean(p['m'][m]['true']):.3f}" if m in p["m"] else "-"
         L.append(f"| {p['policy']} s{p['seed']} | {p['day']:.0f} | {p['n']} | {p['pending']} | {cell('old')} | "
-                 f"{cell('list65k')} | {cell('ga')} | {cell('ga_polish')} | {cell('grad_relaxed')}"
+                 f"{cell('list65k')} | {cell('uniform65k')} | {cell('ga')} | {cell('ga_polish')} | {cell('grad_relaxed')}"
                  f"{f' ({np.median(kr):.0f})' if kr else ''} | {tr('old')} | {tr('ga_polish')} |")
     L += ["", "Values are log EI per dollar (mean ± sd over the repeats).", ""]
     L += _rule_and_truth(rows, pts)
@@ -387,7 +422,7 @@ def report(rows=None, out_dir=HERE):
             if what == "gap":
                 vals = [math.exp(max(g, -30)) for g in vals]
             jit = rng.uniform(-0.18, 0.18, len(vals))
-            ax.scatter(vals, yi + jit, s=14, color=BLUE if m == "ga_polish" else GRAY, alpha=0.55, linewidths=0,
+            ax.scatter(vals, yi + jit, s=14, color=COLOR[m], alpha=0.6, linewidths=0,
                        zorder=2)
             med = float(np.median(vals))
             ax.plot([med, med], [yi - 0.32, yi + 0.32], color=INK, lw=2, zorder=3, solid_capstyle="round")
@@ -396,9 +431,8 @@ def report(rows=None, out_dir=HERE):
             ax.xaxis.set_minor_locator(NullLocator())
         if what == "gap":
             lo = min(math.exp(max(g, -30)) for p in pts for m in order if m in p["m"] for g in p["m"][m]["gap"])
-            ticks = [t for t in (1e-4, 1e-3, 0.01, 0.03, 0.1, 0.25, 0.5, 1.0) if t >= lo / 1.5]
-            ax.xaxis.set_major_locator(FixedLocator(ticks))
-            ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.0%}" if x >= 0.01 else f"{x:.1g}"))
+            ax.xaxis.set_major_locator(FixedLocator(_share_ticks(lo)))
+            ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.0%}" if x >= 0.01 else _pow10(x)))
         if what == "s":
             ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}"))
         ax.set_xlabel(xl, color=INK2, fontsize=9)
@@ -408,7 +442,7 @@ def report(rows=None, out_dir=HERE):
             sp_.set_visible(False)
     axes[0].set_yticks(range(len(order)), [name[m] for m in order], color=INK, fontsize=9)
     axes[0].axvline(1.0, color=INK2, lw=0.8, ls=(0, (2, 2)), zorder=1)
-    fig.suptitle(f"The same acquisition, maximized six ways, at {len(pts)} decision points (median: black tick; "
+    fig.suptitle(f"The same acquisition, maximized by each search, at {len(pts)} decision points (median: black tick; "
                  "simulated)", x=0.01, ha="left", color=INK, fontsize=11)
     fig.subplots_adjust(left=0.165, right=0.99, bottom=0.16, top=0.86, wspace=0.14)
     fig.savefig(out_dir / "study_methods.png", dpi=150)
@@ -416,17 +450,18 @@ def report(rows=None, out_dir=HERE):
     # per decision point: how much the old list left behind
     fig, ax = plt.subplots(figsize=(8.5, 3.6))
     xs = np.arange(len(pts))
-    for m, col, lab in (("old", GRAY, "old list (the planner's own)"), ("list65k", "#84b9f3", "list of 65,536"),
-                        ("ga", "#1b64be", "GA alone")):
+    shown = (("old", "old list (the planner's own)"), ("list65k", "list of 65,536"),
+             ("uniform65k", "random search (65,536)"), ("ga", "GA alone"))
+    for m, lab in shown:
+        col = COLOR[m]
         y = [math.exp(-float(np.mean(p["m"][m]["gap"]))) if m in p["m"] else np.nan for p in pts]
         ax.plot(xs, y, "o", color=col, ms=6, label=lab, zorder=3, mec="white", mew=1)
     ax.set_yscale("log")
     ax.yaxis.set_minor_locator(NullLocator())
-    hi = np.nanmax([math.exp(-float(np.mean(p["m"][m]["gap"]))) for p in pts for m in ("old", "list65k", "ga")
+    hi = np.nanmax([math.exp(-float(np.mean(p["m"][m]["gap"]))) for p in pts for m, _ in shown
                     if m in p["m"]])
-    ax.yaxis.set_major_locator(FixedLocator([t for t in (1, 1.25, 1.5, 2, 3, 5, 10, 30, 100, 1e3, 1e4)
-                                             if t <= hi * 1.5]))
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}x"))
+    ax.yaxis.set_major_locator(FixedLocator(_factor_ticks(hi)))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: (f"{x:,g}x" if x < 1e4 else _pow10(x) + "x")))
     ax.axhline(1.0, color=INK2, lw=0.8, ls=(0, (2, 2)))
     ax.set_xticks(xs, [f"{p['policy']} s{p['seed']}\nday {p['day']:.0f}" for p in pts], fontsize=7, color=INK2,
                   rotation=90)

@@ -1,0 +1,44 @@
+{
+ "c0": 0.3252871513358771,
+ "ga_eval": 2.9654201226573094e-06,
+ "ga_eval_sn2": 2.0378707235113255e-10,
+ "pol_eval": 0.0004947644784465501,
+ "pol_eval_sn2": 1.844164692080543e-09,
+ "fit": {
+  "pairs": 85,
+  "ga": {
+   "median_abs_rel_err": 0.0986,
+   "max_abs_rel_err": 0.2903
+  },
+  "polish": {
+   "median_abs_rel_err": 0.3367,
+   "max_abs_rel_err": 0.7431
+  },
+  "total": {
+   "median_abs_rel_err": 0.1768,
+   "max_abs_rel_err": 0.6032
+  },
+  "runner": "AMD EPYC 7763 (GitHub-hosted, 4 vCPUs, shared by up to seven processes: CPU seconds, which on a shared core run long, so the law errs toward charging more)",
+  "scale": "divided by 2.1 (the 7763's time against the reference's, from round 6's network rows)",
+  "N": [
+   40.0,
+   421.0
+  ],
+  "draws": [
+   1.0,
+   16.0
+  ],
+  "n_ga": [
+   4483.0,
+   5718.0
+  ],
+  "n_pol": [
+   13.0,
+   5046.0
+  ],
+  "median_cpu_s": {
+   "ga": 0.8636,
+   "polish": 0.8036
+  }
+ }
+}

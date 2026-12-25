@@ -23,7 +23,8 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-INK, INK2, GRID, BLUE, GRAY = "#191919", "#666666", "#e6e6e6", "#257de0", "#9c9c9c"
+INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+NEW, OLD, RAND = "#257de0", "#f47230", "#00b894"   # as in study.py: categorical slots 1-3 (validated)
 
 
 def load(p):
@@ -73,7 +74,7 @@ def compare(arms, days=None):
     return rows
 
 
-COLORS = (GRAY, BLUE, "#e08a2c")                 # old search, new search, random search
+COLORS = (OLD, NEW, RAND)                        # old search, new search, random search
 NAMES = ("old search", "new search", "random search")
 
 
