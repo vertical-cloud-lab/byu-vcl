@@ -1,0 +1,39 @@
+{
+ "n": 684,
+ "mismatch": null,
+ "seed_mismatch": null,
+ "seeds_ok": 2052,
+ "seeds_bad": 0,
+ "by_campaign": {
+  "flaime_al": {
+   "n": 610,
+   "last": {
+    "idx": 609,
+    "day": 362.0833,
+    "n": 409,
+    "pending": 2,
+    "n_failed": 320,
+    "n_obs": 89
+   },
+   "beyond_log": 26,
+   "beyond_day": 362.2917
+  },
+  "onr_cu": {
+   "n": 74,
+   "last": {
+    "idx": 73,
+    "day": 361.5833,
+    "n": 27,
+    "pending": 14,
+    "n_failed": 22,
+    "n_obs": 5
+   },
+   "beyond_log": 28,
+   "beyond_day": 362.25
+  }
+ },
+ "logged": {
+  "flaime_al": 610,
+  "onr_cu": 74
+ }
+}

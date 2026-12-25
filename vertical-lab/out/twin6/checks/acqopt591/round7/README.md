@@ -17,19 +17,36 @@ a cause by counterfactual on the noise-free truth:
 
 Automated lab, seed 0, one year: the same seed as the README's paired row (one seed each: a check).
 
-| Step that ended it | Cause | random | old `gpbo` | `gpbo_ga` |
+**The paired `gpbo_ga` run is replayed, not rerun.** That run (the fixed `gpbo_ga`, 89 alloys tested against 320
+failed designs by day 362) stopped on a logger bug, so it has no row, only its decision logs. Rerunning it here would
+not remake it: a GP run differs between CPU models, as old `gpbo` did here (0.665 against 0.783 on the 7763). Random
+search, which fits no model, reproduced exactly. So [`replay_ga.py`](replay_ga.py) runs the same row through
+`trace_row.py` with every search replaced by the picks the original search returned. Everything else is the run's
+own: the engine, the old planner's start and the GP fits. It checks each replayed decision against the log: the same
+day, rows, results, failed designs and designs in flight. One thing is approximate. The search's think charge splits
+its evaluations between GA and polish, which the log does not record, so the split is estimated. That moves a
+decision's submit time by well under 1e-3 h.
+
+| Step that ended it | Cause | random | old `gpbo` | `gpbo_ga` (replayed) |
 |---|---|---|---|---|
-| powder: less than 30 g in the 20–63 µm cut | settings | 194 | 155 | (running) |
-| print: density bar (bars part < 0.98) | settings | 52 | 39 | |
-| print: density and cracks | composition | 22 | 30 | |
-| atomizing (every run failed) | composition | 18 | 26 | |
-| print: density | composition | 14 | 23 | |
-| print: cracks (≥ 0.3 mm/mm²) | composition | 16 | 7 | |
-| print: density | part scatter | 11 | 14 | |
-| atomizing / powder | chance | 14 | 12 | |
-| other | | 7 | 5 | |
-| **failed / started** | | **348 / 404** | **311 / 475** | |
-| results (scored) | | 49 | 162 | |
+| powder: less than 30 g in the 20–63 µm cut | settings | 194 | 155 | 163 |
+| print: density bar (bars part < 0.98) | settings | 52 | 39 | 32 |
+| print: density and cracks | composition | 22 | 30 | 16 |
+| atomizing (every run failed) | composition | 18 | 26 | 27 |
+| print: density | composition | 14 | 23 | 51 |
+| print: cracks (≥ 0.3 mm/mm²) | composition | 16 | 7 | 11 |
+| print: density | part scatter | 11 | 14 | 9 |
+| atomizing / powder | chance | 14 | 12 | 10 |
+| other | | 7 | 5 | 4 |
+| **failed / started** | | **348 / 404** | **311 / 475** | **323 / 412** |
+| results (scored), above 0 | | 49, 5 | 162, 42 | 89, 18 |
+| best true utility of a new alloy | | 0.520 | 0.665 | 0.648 |
+
+The replay matched all 684 of the paired run's logged decisions (610 aluminum, 74 copper) on day, rows, results,
+failed designs and designs in flight. All 2,052 generator seeds matched too
+([`step1/vert_gpbo_ga_s0_replay.check.json`](step1/vert_gpbo_ga_s0_replay.check.json)). At day 362 it stood where the
+original's log stops: 89 results, 320 failed, 2 in flight. By day 365 three more had failed. The original never had a
+true utility. The replay gives it: **0.648**, below the 0.783 of old `gpbo`'s README row and above random search's 0.520.
 
 Where the failures sit (medians of the failed designs' settings):
 
@@ -38,10 +55,16 @@ Where the failures sit (medians of the failed designs' settings):
 - Atomizer failures come at 346–350 mbar, in the flooding term.
 - Print failures are keyholing (57–66 designs) and lack of fusion (46–52) by the truth's own pore types, at a
   median 240–250 W and 520–590 mm/s.
-- The share of a design's eight settings within 5 % of a bound is 0.11–0.18 for every outcome, results included. In
-  these two planners the failures are **not** a boundary effect. They are a region inside the box: high pour
-  pressure with low amplitude. `gpbo_ga`, with 80 % of its settings at a bound, is the case to check (its trace is
-  still running).
+- For random search and old `gpbo`, the share of a design's eight settings within 5 % of a bound is 0.11–0.18 for
+  every outcome, results included, and no single setting is at a bound in more than 17 % of any outcome's designs.
+  Their failures are **not** a boundary effect. They are a region inside the box: high pour pressure with low
+  amplitude.
+- **`gpbo_ga`'s failures are at the bounds.** 0.60–0.88 of its settings sit within 5 % of a bound, whatever the
+  outcome. Of its 169 powder failures, 50 % have the amplitude at its floor (0.3) and 43 % the pour pressure at its
+  ceiling (400 mbar), a median 338 mbar and 0.36. Its 92 density failures have low power (51 % at the floor), wide
+  hatch (52 % at the ceiling) and thick layers (50 % at the ceiling): lack of fusion. Its search, an EI per dollar on
+  one GP of the zeroed score, drives settings to the box's corners. There the twin's failure laws rest mostly on
+  assumed coefficients.
 
 **Cited basis or artifact?** The direction of every failure law has a source. Most of the sizes are assumed:
 
@@ -57,9 +80,11 @@ Where the failures sit (medians of the failed designs' settings):
 | Scatter of a part taken from **its design's first registered settings**, not its own (round 6c) | – | **An artifact.** `a7.edge` fixes it behind a switch |
 
 The twin's failures at the limits are therefore partly assumed. Above all, the powder yield at high pour pressure and
-low amplitude rests on unsourced coefficients. Calibrating them against the lab's atomizer runs (DAL PR 286 spans only
-the middle of the window) is the measurement that would settle it. Until then, a planner that learns to avoid the
-region is learning the twin's assumption.
+low amplitude rests on unsourced coefficients, and so does flooding above 340 mbar. That is exactly the corner where
+half of `gpbo_ga`'s failures are. Calibrating these laws against the lab's atomizer runs (DAL PR 286 spans only the
+middle of the window) is the measurement that would settle it. Until then, a planner that learns to avoid the corner
+is learning the twin's assumption. A planner that keeps going there, as `gpbo_ga` did, is paying for the twin's
+assumption. Part scatter taken from the first registered settings is an artifact either way.
 
 ## 2. `gpbo7`: models of what the lab measures
 
@@ -104,6 +129,13 @@ fitted by `fit_fully_bayesian_model_nuts` at BoTorch's defaults (512 warmup step
 Between refits, new rows are added with `condition_on_observations`, which conditions every draw (tested). NUTS is
 cheap at these sizes: 6–29 CPU s a model at 10–100 rows on this runner ([`fitcost/`](fitcost/),
 [`points/`](points/)).
+
+**A bug found and fixed on the way.** Timing `saasbo7`'s search at a frozen decision point raised a shape error. A
+fully Bayesian model's samples carry its MCMC draws as an extra batch dimension. The objective's terms computed from
+the inputs (aluminum's mineral burden, copper's Ni) lacked that dimension, so they did not broadcast. `saasbo7` would
+have crashed at its first search. Those terms now get the dimension. Designs in flight are also pruned over the draws,
+as BoTorch does for fully Bayesian models (`marginalize_dim`). `gpbo7` is unchanged. Test:
+`test_saasbo7_acquisition_runs_on_fully_bayesian_models`, for both metals.
 
 **SAAS is better calibrated than the MAP GP.** At frozen decision points of `gpbo7` (each model fitted on the
 decision's rows), I scored the rows the lab measured next, which neither model had seen:
