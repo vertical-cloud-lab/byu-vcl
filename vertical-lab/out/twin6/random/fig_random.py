@@ -103,11 +103,12 @@ def fig_best(res, T, out):
                plt.Line2D([], [], marker="^", ls="", color=INK, ms=8, label="by year 3"),
                plt.Line2D([], [], marker="s", ls="", color=INK, ms=8, label="by year 5 (bar: middle half of seeds)"),
                matplotlib.patches.Patch(color="#d9d9d9", label="random search, year 5: middle half (line: median)")]
-    fig.legend(handles=handles, loc="upper right", frameon=False, fontsize=8.5, ncol=4)
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.962), frameon=False, fontsize=8.5,
+               ncol=4)
     fig.suptitle("Best new alloy found by years 2, 3 and 5, every planner beside random search (simulated; "
                  "provisional: the BO planners' acquisition search was weak, issue 591)", fontsize=11, color=INK,
-                 x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
+                 x=0.01, y=0.995, ha="left", va="top")
+    fig.tight_layout(rect=(0, 0, 1, 0.925))
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out
@@ -163,10 +164,11 @@ def fig_days(res, out):
                plt.Line2D([], [], marker="^", ls="", color=INK, ms=8, label="T2"),
                plt.Line2D([], [], marker="s", ls="", color=INK, ms=8, label="T3 (bar: middle half of seeds)"),
                matplotlib.patches.Patch(color="#d9d9d9", label="random search's T3: middle half (line: median)")]
-    fig.legend(handles=handles, loc="upper right", frameon=False, fontsize=8.5, ncol=4)
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.962), frameon=False, fontsize=8.5,
+               ncol=4)
     fig.suptitle("Days to each target, every planner beside random search (simulated; provisional: the BO "
-                 "planners' acquisition search was weak, issue 591)", fontsize=11, color=INK, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
+                 "planners' acquisition search was weak, issue 591)", fontsize=11, color=INK, x=0.01, y=0.995, ha="left", va="top")
+    fig.tight_layout(rect=(0, 0, 1, 0.925))
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out
