@@ -16,7 +16,13 @@ seed's T1 and T2), with these additions:
   test);
 * **reprints**: prints on a lot already in stock (``bofn7`` only), and the true utility they reached;
 * the paired differences bofn7 - gpbo7, bofn7 - random and gpbo7 - random;
-* a figure of the best true utility against the simulated day per run, random search included.
+* a figure of the best true utility against the simulated day per run, random search included;
+* **at a common day**: a run that ``run605.py`` stopped at its wall-clock deadline (``<name>.stopped.json``) ended on
+  day D, not 365, so each seed's three arms are also compared at that seed's D (the earliest stop of its runs in that
+  lab), with one function for every arm (``at_day``): what was demonstrated, tested, made and picked by day D. Up to
+  D a stopped run is the same run as an unstopped one (the stop only moves the end), so cutting a finished run's
+  trace at D gives what it would have reported had it stopped there, except for which designs count as failed
+  rather than in flight (a design with nothing after D counts as failed at D).
 
 Writes ``DIR/paired605.json``, ``DIR/paired605.md``, ``DIR/paired605_al.png``, ``DIR/paired605_cu.png`` and
 ``DIR/curves605.png``. Everything is simulated.
@@ -42,6 +48,7 @@ P7.ARMS = ARMS
 P7.LABEL.update({"bofn7": "bofn7", "random_uniform": "random"})
 P7.COLOR.update({"bofn7": "#7b4fd6"})
 PAIRS = (("bofn7", "gpbo7"), ("bofn7", "random_uniform"), ("gpbo7", "random_uniform"))
+COMMON = {}                     # (lab|seed) -> the common day (``common_days``), set by ``main``
 
 
 def recommended(trace_campaign: dict) -> dict:
@@ -77,6 +84,78 @@ def reprints(trace_campaign: dict) -> dict:
     return dict(n=n, n_tested=n_t, best_true_multi_test=best)
 
 
+def _comp(x, space):
+    return tuple(round(float(x["design"].get(e, 0.0)), 3) for e in space.elements)
+
+
+def at_day(row: dict, tr: dict, k: str, D: float) -> dict:
+    """A run's measures at simulated day ``D``, from its row (the demonstrations, with their times) and its trace (each
+    design's lots, builds and tests, with their days). The same function for every arm."""
+    from twin import spaces as SP
+    space = SP.SPACES[k]
+    c, tc = row["campaigns"][k], tr["campaigns"][k]
+    by_id = {x["id"]: x for x in tc["designs"]}
+    eps = 1e-9
+    dem = [x for x in c["demonstrated"] if not x.get("ref") and x["t_h"] / 24.0 <= D + eps]
+    refs = {x["design"] for x in c["demonstrated"] if x.get("ref")}
+    best_true = max((float(x["u"]) for x in dem), default=0.0)
+    tested = {_comp(by_id[x["design"]], space) for x in dem if x["design"] in by_id}
+    rec = None
+    for x in tc["designs"]:
+        if x["id"] in refs:
+            continue
+        obs, true = x.get("obs") or [], x.get("true") or []
+        if not obs or len(obs) != len(true):
+            continue
+        ii = [i for i, t in enumerate(true) if t.get("t_d") is not None and float(t["t_d"]) <= D + eps]
+        if not ii:
+            continue
+        mo = float(np.mean([obs[i] for i in ii]))
+        mt = float(np.mean([true[i]["u"] or 0.0 for i in ii]))
+        if rec is None or mo > rec[0] + 1e-12:
+            rec = (mo, mt, x["id"])
+    started, failed, live, lots, own = [], [], [], 0, []
+    for x in tc["designs"]:
+        ls = [L for L in x.get("lots") or [] if L.get("t_d") is not None and float(L["t_d"]) <= D + eps]
+        if not ls:
+            continue
+        started.append(x)
+        lots += len(ls)
+        own += [(x, L) for L in ls if L.get("into") is None]
+        res = any(t.get("t_d") is not None and float(t["t_d"]) <= D + eps for t in x.get("true") or [])
+        if res:
+            continue
+        later = any(float(e["t_d"]) > D + eps for e in (x.get("lots") or []) + (x.get("builds") or []) +
+                    (x.get("true") or []) if e.get("t_d") is not None)
+        if later or x.get("pending") or x.get("todo"):
+            live.append(x)
+        else:
+            failed.append(x)
+    comps = {}
+    for x, _ in own:
+        comps[_comp(x, space)] = comps.get(_comp(x, space), 0) + 1
+    n_t = len(tested)
+    bs = [b for b in (P7._bound_share(x["design"], space) for x in started) if b is not None]
+    return dict(day=float(D), best_true=best_true, recommended_true=rec[1] if rec else 0.0,
+                recommended_obs=rec[0] if rec else None, n_tested=n_t, n_started=len(started), n_failed=len(failed),
+                n_inflight=len(live), n_lots=lots, failed_per_tested=len(failed) / n_t if n_t else None,
+                lots_per_tested=lots / n_t if n_t else None, bound_share=float(np.mean(bs)) if bs else None,
+                repeat_lot_share=(len(own) - len(comps)) / len(own) if own else None)
+
+
+def common_days(d: Path, names) -> dict:
+    """Each (lab, seed)'s common day: the earliest day any of its runs ended on (365 when none was stopped)."""
+    out = {}
+    for nm in names:
+        lab, rest = nm.split("_", 1)
+        pol, s = rest.rsplit("_s", 1)
+        f = d / f"{nm}.stopped.json"
+        day = float(json.loads(f.read_text())["day"]) if f.exists() else 365.0
+        key = f"{lab}|{int(s)}"
+        out[key] = min(out.get(key, 365.0), day)
+    return out
+
+
 def run_stats(d, lab, pol, seed, queue, T_seed, T_r6):
     out = P7.run_stats(d, lab, pol, seed, queue, T_seed, T_r6)
     trp = d / f"{lab}_{pol}_s{seed}.trace.json.xz"
@@ -91,6 +170,10 @@ def run_stats(d, lab, pol, seed, queue, T_seed, T_r6):
         import pickle
         row = pickle.load(lzma.open(rowp))
         out["curves"] = {k: row["campaigns"][k].get("curve_new") or [] for k in P7.CAMPS}
+        out["days_run"] = float(row.get("days_run") or 365.0)
+        out["stopped"] = row.get("stopped")
+        D = COMMON.get(f"{lab}|{seed}", 365.0)
+        out["at_common_day"] = {k: at_day(row, tr, k, D) for k in P7.CAMPS}
     pp = d / f"{lab}_{pol}_s{seed}.patches.json"
     out["patches"] = json.loads(pp.read_text()) if pp.exists() else None
     return out
@@ -123,20 +206,69 @@ def aggregate(runs):
                         pairs[f"{lab}|{k}|{a_}-{b_}|{m}"] = dict(n=len(dd), mean=float(np.mean(dd)),
                                                                  wins=sum(x > 1e-9 for x in dd),
                                                                  losses=sum(x < -1e-9 for x in dd), per_seed=dd)
+    common = {}
+    for lab in P7.LABS:
+        for k in P7.CAMPS:
+            for pol in ARMS:
+                rs = [r for r in runs if r["lab"] == lab and r["policy"] == pol and r.get("at_common_day")]
+                if not rs:
+                    continue
+                e = dict(days=[r["at_common_day"][k]["day"] for r in rs], seeds=[r["seed"] for r in rs])
+                for m in ("best_true", "recommended_true", "n_tested", "failed_per_tested", "lots_per_tested",
+                          "bound_share", "repeat_lot_share", "n_lots", "n_failed", "n_inflight"):
+                    v = [r["at_common_day"][k][m] for r in rs if r["at_common_day"][k][m] is not None]
+                    e[m] = dict(mean=float(np.mean(v)) if v else None,
+                                sd=float(np.std(v, ddof=1)) if len(v) > 1 else None, per_seed=v)
+                common[f"{lab}|{k}|{pol}"] = e
+            for a_, b_ in PAIRS:
+                for m in ("best_true", "recommended_true"):
+                    dd = []
+                    for s_ in sorted({r["seed"] for r in runs}):
+                        ra = next((r for r in runs if (r["lab"], r["policy"], r["seed"]) == (lab, a_, s_)), None)
+                        rb = next((r for r in runs if (r["lab"], r["policy"], r["seed"]) == (lab, b_, s_)), None)
+                        if ra and rb and ra.get("at_common_day") and rb.get("at_common_day"):
+                            dd.append(ra["at_common_day"][k][m] - rb["at_common_day"][k][m])
+                    if dd:
+                        pairs[f"{lab}|{k}|{a_}-{b_}|{m}@common"] = dict(n=len(dd), mean=float(np.mean(dd)),
+                                                                        wins=sum(x > 1e-9 for x in dd),
+                                                                        losses=sum(x < -1e-9 for x in dd), per_seed=dd)
+    agg["_common"] = common
     return agg, pairs
 
 
 def report(agg, pairs, runs):
     fmt = lambda a, key, nd=3: "–" if not a or not a.get(key) or a[key]["mean"] is None else (     # noqa: E731
         f"{a[key]['mean']:.{nd}f}" + (f" ± {a[key]['sd']:.{nd}f}" if a[key]["sd"] is not None else ""))
-    L = ["| Lab | Campaign | Planner | Seeds (crashed) | Best true utility | Recommended true utility | Alloys tested "
+    C = agg.get("_common", {})
+    L = ["At each seed's common day (the earliest day any of that lab and seed's runs ended on; a run that reached "
+         "its wall-clock deadline ended early). Mean ± SD over seeds.", "",
+         "| Lab | Campaign | Planner | Common days | Best true utility | Recommended true utility | Alloys tested "
+         "| Failed designs per alloy tested | Powder lots per alloy tested | Settings at a bound | Repeat lots |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for lab in P7.LABS:
+        for k in P7.CAMPS:
+            for pol in ARMS:
+                e = C.get(f"{lab}|{k}|{pol}")
+                if not e:
+                    continue
+                L.append(f"| {P7.LAB_LABEL[lab]} | {k} | {P7.LABEL[pol]} | {', '.join(f'{x:.0f}' for x in e['days'])} | "
+                         f"{fmt(e, 'best_true')} | {fmt(e, 'recommended_true')} | {fmt(e, 'n_tested', 1)} | "
+                         f"{fmt(e, 'failed_per_tested', 2)} | {fmt(e, 'lots_per_tested', 2)} | {fmt(e, 'bound_share', 2)} | "
+                         f"{fmt(e, 'repeat_lot_share', 2)} |")
+    L += ["", "Where each run ended (its row's own measures, below, are at that day):", ""]
+    for r in runs:
+        if r.get("days_run") is not None:
+            L.append(f"- {r['name']}: day {r['days_run']:.0f}" + (" (stopped at its wall-clock deadline)"
+                                                                     if r.get("stopped") else ""))
+    L += ["", "At each run's own end:", ""]
+    L += ["| Lab | Campaign | Planner | Seeds (crashed) | Best true utility | Recommended true utility | Alloys tested "
          "| Failed designs per alloy tested | Powder lots per alloy tested | Settings at a bound | Any setting at a bound "
          "| Repeat lots | Reprints (tested) | T1 / T2 hits | CPU-h a run |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for lab in P7.LABS:
         for k in P7.CAMPS:
             for pol in ARMS:
                 a = agg.get(f"{lab}|{k}|{pol}")
-                if not a:
+                if not a or not a.get("best_true"):
                     continue
                 rp = a.get("reprints")
                 rps = "–" if not rp else ", ".join(f"{n} ({t})" for n, t in zip(rp["n"], rp["n_tested"]))
@@ -151,6 +283,7 @@ def report(agg, pairs, runs):
           "|---|---|---|---|---|---|---|---|"]
     for key, p in pairs.items():
         lab, k, cmp_, m = key.split("|")
+        m = m.replace("@common", ", common day")
         a_, b_ = cmp_.split("-")
         L.append(f"| {P7.LAB_LABEL[lab]} | {k} | {P7.LABEL[a_]} − {P7.LABEL[b_]} | {m.replace('_', ' ')} | {p['n']} | "
                  f"{p['mean']:+.3f} | {p['wins']} / {p['losses']} | " + ", ".join(f"{x:+.3f}" for x in p["per_seed"]) + " |")
@@ -163,7 +296,8 @@ def report(agg, pairs, runs):
                      f"{f(c.get('n_tested'))} | {f(c.get('n_lots'))} | {f(c.get('n_failed'))} | {f(c.get('n_inflight'))} | "
                      f"{f(c.get('T1_day_seed'), 0)} | {f(c.get('T2_day_seed'), 0)} | "
                      + (f"{r['cpu_s'] / 3600:.2f}" if r.get("cpu_s") else "–") + " |")
-    return "\n".join(L) + "\n\n" + P7.report(agg, {}, runs).split("Paired differences in best true utility")[0]
+    return "\n".join(L) + "\n\n" + P7.report({a: b for a, b in agg.items() if not a.startswith("_")}, {}, runs).split(
+        "Paired differences in best true utility")[0]
 
 
 def curves(runs, path):
@@ -180,10 +314,13 @@ def curves(runs, path):
                 c = r["curves"].get(k) or []
                 if not c:
                     continue
-                days = [0.0] + [float(x[0]) for x in c] + [365.0]
+                end = float(r.get("days_run") or 365.0)
+                days = [0.0] + [float(x[0]) for x in c] + [end]
                 best = [0.0] + [float(x[2]) for x in c] + [float(c[-1][2])]
                 ax.step(days, best, where="post", color=P7.COLOR[r["policy"]], lw=1.6,
                         ls="-" if r["seed"] == 0 else "--", label=f"{P7.LABEL[r['policy']]} s{r['seed']}")
+                if end < 365.0 - 1e-6:                  # stopped at its deadline: a mark where it ended
+                    ax.plot([end], [best[-1]], marker="|", ms=9, mew=1.6, color=P7.COLOR[r["policy"]])
             ax.set_title(f"{P7.LAB_LABEL[lab]}, {'aluminum' if k == 'flaime_al' else 'copper'}", fontsize=8.5,
                          color="#191919", loc="left")
             ax.set_xlim(0, 365)
@@ -198,7 +335,8 @@ def curves(runs, path):
             ax.set_axisbelow(True)
             if i == 0 and j == 0:
                 ax.legend(fontsize=6.5, frameon=False, ncol=2)
-    fig.suptitle("Best true utility of a new alloy against the simulated day (solid: seed 0, dashed: seed 1). Simulated.",
+    fig.suptitle("Best true utility of a new alloy against the simulated day (solid: seed 0, dashed: seed 1; a bar "
+                 "marks a run that stopped at its deadline). Simulated.",
                  fontsize=8.5, color="#191919", x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(path)
@@ -214,6 +352,7 @@ def main(argv):
     from twin import bench2 as B2
     T_r6 = B2.targets()
     names = sorted({p.name.split(".")[0] for p in d.glob("*_s*.trace.json.xz")} | {k for k in queue if not k.startswith("_")})
+    COMMON.update(common_days(d, [nm for nm in names if nm.split("_", 1)[1].rsplit("_s", 1)[0] in ARMS]))
     runs = []
     for nm in names:
         lab, rest = nm.split("_", 1)
