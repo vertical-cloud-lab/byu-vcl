@@ -244,3 +244,58 @@ def test_gpbo7_warm_start_seeds_later_picks_from_the_last_population_and_is_off_
         else:
             assert [c["gens"] for c in calls] == [4, 4, 4] and "warm" not in pol.counts
         assert [a for a in acts if a.get("kind") == "powder"]
+
+# ------------------------------------------------------------------------------- item 5: where the gain comes from
+def test_acquisition_ablation_switches_are_off_by_default_and_each_changes_its_own_part():
+    """Round 8's ablations of ``bo7.Acq`` (out/twin6/checks/acqopt591/round8/ablate/): off by default, the acquisition
+    is today's exactly; (a) ``use_made=False`` drops log P(made) and nothing else; (b) ``constraints=False`` stops
+    marking down designs predicted below the density bar; (c) ``models={SCORE: m}`` values one model of the score with
+    no constraints; (d) ``incumbent="best_f"`` is BoTorch's qLogEI at the given best, needing that best."""
+    import torch
+    from twin.opt import acqopt as AO
+    from twin.opt import bo7
+    dom = AO.Domain(AL)
+    rng = np.random.default_rng(4)
+    n = 40
+    Z = dom.sample_uniform(n, rng)
+    U = dom.to_unit(Z)
+    good = U[:, -3] > 0.5                                       # one print setting decides the porosity
+    lev = {"ys": 300 + 5 * rng.normal(size=n), "log_el": np.log(8) + 0.05 * rng.normal(size=n),
+           "log_crack": np.log(0.01) + 0.01 * rng.normal(size=n),
+           "log_por": np.where(good, np.log(0.002), np.log(0.03)) + 0.05 * rng.normal(size=n)}
+    models = {}
+    for k in bo7.AL_OUT:
+        f = bo7.Fit(k, "gp", n_min=2)
+        f.update(U, lev[k])
+        models[k] = f.model
+    made = bo7.MadeModel(list(range(dom.E + 3)))
+    assert made.update(U, (U[:, dom.E + 1] < 0.6).astype(float)) == "fit"
+    args = ("flaime_al", models, U[:16], U[16:20], made, AO.CostModel(1000.0, np.zeros(dom.E)), dom)
+    Zc, Uc = Z[20:], U[20:]
+    full = bo7.Acq(*args, seed=0, mc=16)
+    v = full(Zc)
+    assert full.use_made and full.incumbent == "noisy" and type(full.acqf).__name__ == "qLogNoisyExpectedImprovement"
+    # (a)
+    lp = made.log_p(torch.as_tensor(Uc)).detach().numpy()
+    assert lp.min() < -0.5
+    np.testing.assert_allclose(bo7.Acq(*args, seed=0, mc=16, use_made=False)(Zc), v - lp, rtol=0, atol=1e-9)
+    # (b)
+    nb = bo7.Acq(*args, seed=0, mc=16, constraints=False)
+    assert len(full.cons) == 2 and nb.cons == []
+    g, b = good[20:], ~good[20:]
+    gap_full = np.median(v[g]) - np.median(v[b])
+    gap_nb = np.median(nb(Zc)[g]) - np.median(nb(Zc)[b])
+    assert gap_full > 2.0 and abs(gap_nb) < gap_full - 2.0
+    # (c)
+    f = bo7.Fit(bo7.SCORE, "gp", n_min=2)
+    f.update(U, np.where(good, 0.6, 0.0) + 0.01 * rng.normal(size=n))
+    nc = bo7.Acq("flaime_al", {bo7.SCORE: f.model}, U[:16], U[16:20], made, args[5], dom, seed=0, mc=16)
+    vc = nc(Zc)
+    assert nc.cons == [] and np.all(np.isfinite(vc)) and np.median(vc[g]) > np.median(vc[b]) + 2.0
+    # (d)
+    with pytest.raises(ValueError):
+        bo7.Acq(*args, seed=0, mc=16, incumbent="best_f")
+    d1 = bo7.Acq(*args, seed=0, mc=16, incumbent="best_f", best_f=0.2)
+    d2 = bo7.Acq(*args, seed=0, mc=16, incumbent="best_f", best_f=0.5)
+    assert type(d1.acqf).__name__ == "qLogExpectedImprovement"
+    assert np.all(d1(Zc) >= d2(Zc)) and np.any(d1(Zc) > d2(Zc))

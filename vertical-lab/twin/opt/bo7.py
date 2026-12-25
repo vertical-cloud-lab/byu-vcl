@@ -484,27 +484,46 @@ def _desir_t(x, lo, hi):
     return ((x - lo) / (hi - lo)).clamp(0.0, 1.0)
 
 
+SCORE = "u"                     # round 8's ablation (c): ``Acq(models={SCORE: model})``, a GP of the utility itself
+
+
 class Acq:
     """The acquisition ``acqopt.optimize`` maximizes: log qLogNEI(x | baseline, pending) + log P(made | x) - log cost(x),
     qLogNEI (BoTorch, ``incremental=True``) on the quantity models, the planner's utility as the objective and the
     density bar and crack-free rule as constraints (``eta`` = 1e-3 of each constraint's scale, BoTorch's default
     temperature). Exact values for designs in their own units (``__call__``), differentiable ones in alphabetical unit
-    coordinates (``torch_unit``)."""
+    coordinates (``torch_unit``).
+
+    Round 8's ablations (item 5, ``out/twin6/checks/acqopt591/round8/ablate/``), each off by default, so that without
+    them the acquisition is the one above exactly: ``use_made=False`` drops log P(made) (the classifier is still fitted
+    and ``parts`` still reports it); ``constraints=False`` drops the density bar and crack-free constraints (the
+    utility is valued as if every part met them; the porosity and crack models stay in the model list, unused, so the
+    other outputs' samples are the same); ``models={SCORE: model}``: one model of the planner's utility itself in place
+    of the quantity models, the objective that output and no constraints (the bar is inside the score);
+    ``incumbent="best_f"``: BoTorch's ``qLogExpectedImprovement`` at ``best_f`` (the best observed utility) in place of
+    qLogNEI's noisy incumbent, with the same objective, constraints, sampler and designs in flight (``X_pending``)."""
 
     kind = "qlognei_made_per_usd"
     MC = 64
     PRUNE_PENDING = True
 
-    def __init__(self, campaign, models, base, pending, made, cost, dom, seed=0, ref_rate=9.0, mc=None):
+    def __init__(self, campaign, models, base, pending, made, cost, dom, seed=0, ref_rate=9.0, mc=None,
+                 use_made=True, constraints=True, incumbent="noisy", best_f=None):
         torch = _t()
         from botorch.acquisition.logei import qLogNoisyExpectedImprovement
         from botorch.acquisition.objective import GenericMCObjective
         from botorch.models.model_list_gp_regression import ModelListGP
         from botorch.sampling import SobolQMCNormalSampler
+        if incumbent not in ("noisy", "best_f"):
+            raise ValueError(f"incumbent must be 'noisy' or 'best_f', not {incumbent!r}")
+        if incumbent == "best_f" and best_f is None:
+            raise ValueError("incumbent='best_f' needs best_f (the best observed utility)")
         self.dom, self.cost, self.made, self.campaign = dom, cost, made, campaign
+        self.use_made, self.incumbent = bool(use_made), incumbent
         self.n_eval = 0
         al = campaign == "flaime_al"
-        names = AL_OUT if al else CU_OUT
+        score = SCORE in models
+        names = (SCORE,) if score else (AL_OUT if al else CU_OUT)
         ix = {k: i for i, k in enumerate(names)}
         hi = torch.as_tensor(dom.hi, dtype=torch.double)
         crow = torch.as_tensor(cmdri_row(dom), dtype=torch.double)
@@ -512,6 +531,8 @@ class Acq:
         ref_c = usgs.mineral_burden({"Al": 89.65, "Si": 10.0, "Mg": 0.35})["cmdri_log"]
 
         def objective(Z, X=None):
+            if score:
+                return Z[..., 0]
             ys = Z[..., ix["ys"]]
             el = torch.exp(Z[..., ix["log_el"]])
             # a fully Bayesian model's samples carry its MCMC draws as a batch dimension just before q (``MCMC_DIM``),
@@ -532,7 +553,8 @@ class Acq:
 
         lp = math.log(1.0 - (AL_DENSE if al else CU_DENSE))
         lc = math.log(CRACK_FREE + CRACK_OFF)
-        cons = [lambda Z: Z[..., ix["log_por"]] - lp, lambda Z: Z[..., ix["log_crack"]] - lc]
+        cons = [lambda Z: Z[..., ix["log_por"]] - lp, lambda Z: Z[..., ix["log_crack"]] - lc] \
+            if (constraints and not score) else []
         self.objective_fn, self.cons = objective, cons          # round 8: the recommendation rule (``recommend``)
         self.model = ModelListGP(*[models[k] for k in names])
         Xb = torch.as_tensor(np.asarray(base, float), dtype=torch.double).reshape(-1, dom.d)
@@ -551,15 +573,21 @@ class Acq:
                 from botorch.acquisition.utils import prune_inferior_points
                 both = torch.cat([Xb, Xp])
                 torch.manual_seed(int(seed) % (1 << 31))
-                kept = prune_inferior_points(model=self.model, X=both, objective=obj, constraints=cons,
+                kept = prune_inferior_points(model=self.model, X=both, objective=obj, constraints=cons or None,
                                              marginalize_dim=mdim)
                 keep = (kept.unsqueeze(1) == Xp.unsqueeze(0)).all(-1).any(0)
                 Xp = Xp[keep]
             self.sampler = SobolQMCNormalSampler(sample_shape=torch.Size([int(mc or self.MC)]), seed=int(seed))
-            self.acqf = qLogNoisyExpectedImprovement(model=self.model, X_baseline=Xb, sampler=self.sampler,
-                                                     objective=obj, constraints=cons, eta=1e-3,
-                                                     X_pending=Xp if len(Xp) else None, prune_baseline=True,
-                                                     cache_root=True, incremental=True, marginalize_dim=mdim)
+            if incumbent == "best_f":                       # round 8's ablation (d): EI at the best observed utility
+                from botorch.acquisition.logei import qLogExpectedImprovement
+                self.acqf = qLogExpectedImprovement(model=self.model, best_f=float(best_f), sampler=self.sampler,
+                                                    objective=obj, constraints=cons or None, eta=1e-3,
+                                                    X_pending=Xp if len(Xp) else None)
+            else:
+                self.acqf = qLogNoisyExpectedImprovement(model=self.model, X_baseline=Xb, sampler=self.sampler,
+                                                         objective=obj, constraints=cons or None, eta=1e-3,
+                                                         X_pending=Xp if len(Xp) else None, prune_baseline=True,
+                                                         cache_root=True, incremental=True, marginalize_dim=mdim)
         self.n_pend = int(len(Xp))
         self.n_base_kept = int(self.acqf.X_baseline.shape[-2]) if hasattr(self.acqf, "X_baseline") else None
         self.chunk = 8 if mdim is not None else 256
@@ -569,7 +597,9 @@ class Acq:
         self.n_eval += len(X)
         hi = torch.as_tensor(self.dom.hi, dtype=X.dtype)
         v = self.acqf(X.unsqueeze(-2))
-        return v + self.made.log_p(X) - torch.log(self.cost.torch(X[:, :self.dom.E] * hi))
+        if getattr(self, "use_made", True):
+            v = v + self.made.log_p(X)
+        return v - torch.log(self.cost.torch(X[:, :self.dom.E] * hi))
 
     def __call__(self, Z, chunk: int | None = None) -> np.ndarray:
         torch = _t()
