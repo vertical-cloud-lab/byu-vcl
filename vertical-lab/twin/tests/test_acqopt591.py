@@ -163,6 +163,29 @@ def test_gradient_polish_beats_the_ga_on_a_cap():
     assert abs(r1["value"] - (-12.0)) < 1e-5
 
 
+def test_taboo_keeps_away_from_designs_made_and_picked():
+    """A design the lab has made sits at the optimum. The search returns a valid design at least the taboo distance
+    (composition features, amount over bound) from it, near the edge of that ball, whatever the element order; a
+    second pick keeps the batch distance from the first."""
+    target = {"A": 3.0, "C": 2.0}
+    out = []
+    for order in (tuple("ABCDEFGH"), tuple("HGFEDCBA")):
+        dom = AO.Domain(small_space(order=order, k_range=(1, 2)))
+        acq = Quad(dom, target, target_p=[0.3, 0.7])
+        made = dom.comp_u(np.array([[target.get(e, 0.0) for e in dom.elements]]))
+        assert np.allclose(made, dom.comp_u_from_features(dom.space.encode({**target, "p1": 0.5, "p2": 100.0})))
+        taboo = [(made, 0.03)]
+        r = AO.optimize(acq, dom, None, seed=2, cfg=CFG, taboo=taboo)
+        assert not dom.check_exact(r["z"]) and np.all(dom.taboo_g(r["z"][None], taboo) <= 0)
+        assert -0.0225 - 0.01 < r["value"] < -0.0225 + 1e-9       # the ball's edge: 0.03 x 5 wt% away, squared
+        taboo2 = taboo + [(dom.comp_u(r["z"][None]), 0.08)]
+        r2 = AO.optimize(acq, dom, None, seed=3, cfg=CFG, taboo=taboo2)
+        assert not dom.check_exact(r2["z"]) and np.all(dom.taboo_g(r2["z"][None], taboo2) <= 0)
+        out.append((dom.to_design(r["z"]), r["value"]))
+    d0, d1 = out[0][0], out[1][0]
+    assert out[0][1] == out[1][1] and all(d0[k] == d1[k] for k in d0)
+
+
 # ------------------------------------------------------------------------------------------------ element order
 def test_element_order_never_changes_a_result():
     target = {"A": 3.0, "C": 2.0, "E": 1.5, "G": 0.5}
@@ -358,3 +381,19 @@ def test_to_grid_keeps_every_limit(key):
         assert np.array_equal(g[dom.E:], z[dom.E:])
         assert dom.counts(g)[0] == dom.counts(z)[0]
     assert broke > 0                                  # plain rounding does break limits at the caps
+
+
+def test_net_ga_pieces():
+    """The networks' settings polish finds a box optimum from its trials, and a money-linear function of the
+    composition (``_denom`` for a new design) is recovered exactly from its probes."""
+    from twin.opt import net_ga
+    u = net_ga._box_max(lambda U: -((U - torch.tensor([0.3, 0.8], dtype=U.dtype)) ** 2).sum(-1),
+                        np.random.default_rng(0).random((3, 2)))
+    assert np.allclose(u, [0.3, 0.8], atol=1e-4)
+    dom = AO.Domain(spaces.CU)
+    rng = np.random.default_rng(3)
+    w = rng.uniform(1, 9, dom.E)
+    f = lambda d: 41.0 + sum(w[i] * d[e] for i, e in enumerate(dom.elements))
+    lin = net_ga._Linear(f, dom, {v.name: v.lo for v in spaces.CU.process})
+    Z = dom.sample_uniform(20, rng)
+    assert np.allclose(lin(Z), [f(dom.to_design(z)) for z in Z], rtol=1e-12)

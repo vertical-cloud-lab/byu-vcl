@@ -266,3 +266,18 @@ bash ci/test_twin_slices.sh                               # the workflow's steps
 ```
 
 Round 5's code is unchanged: round 6 subclasses `Facility5`, `Campaign5` and `Twin5`, and `net3`'s policies.
+
+## Issue 591 (2026-12-25): planners that optimize their acquisition
+
+New planners, separately named, that search the whole continuous design space instead of scoring a random list:
+`gpbo_ga`, `saasbo_ga` (`opt/gpbo_ga.py`), `bofn3_ga`, `pkgfn3_ga` (`opt/net_ga.py`). `gpbo`, `saasbo`, `bofn3` and
+`pkgfn3` are unchanged, so finished rows reproduce, and no experiment of the grid uses the new names yet.
+
+| Piece | Code |
+|---|---|
+| The space: one variable per element (absent = exact 0) plus every setting; every limit exact, the element count included; uniform sampling of the constrained region; the lab's 0.001 wt% grid | `opt/acqopt.py` (`Domain`: `check_exact`, `make_exact`, `sample_uniform`, `polytope`, `to_grid`) |
+| The search: a pymoo GA (add, drop and swap elements, move amounts; feasibility ranking), then BoTorch's `optimize_acqf` on the convex piece holding the GA's design (caps and copper's active rules as linear constraints), kept only if better and still exact | `opt/acqopt.py` (`run_ga`, `polish`, `optimize`, `relaxed`) |
+| GP-BO and SAASBO: log EI per dollar, maximized; the old planner's start until results differ; picks kept 0.03 from designs tested or in flight and 0.08 apart (net3's distances); a posterior that can't hit issue 557's crash | `opt/gpbo_ga.py`, `opt/acqopt.py` (`Post`, `LogEIPerCost`, `CostModel`) |
+| BOFN and pKGFN: atomizer and print/DED settings polished by gradients; new designs proposed weekly by a GA on the network's own value, with a GP emulator for the CALPHAD features and the finalists sent to the real calculation | `opt/net_ga.py` |
+| Tests: exact limits, element order never changes a result, known optima with an element limit, uniformity, the grid, the distances | `tests/test_acqopt591.py` |
+| The fixed-model study at saved decision points, and paired campaigns | `../out/twin6/checks/acqopt591/` |

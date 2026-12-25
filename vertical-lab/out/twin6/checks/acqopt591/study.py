@@ -13,6 +13,11 @@ the value ``gpbo_ga`` maximizes and, up to the clamp, what ``gpbo`` ranks by) is
   element limit, the floor or copper's rules (only the bounds and the linear caps): a value the limits forbid, and how
   far gradients get without the GA.
 
+Every method keeps ``gpbo_ga``'s distances: its pick must sit at least ``D_TAKEN`` (0.03, composition features: amount
+over bound, as net3's ``D_TAKEN``) from every design tested or in flight. Without that rule a design in flight that the
+kriging believer rates above the best keeps its EI, and an exact search returns a near copy of it (``notaboo/``
+keeps the first study, which had no such rule). ``grad_relaxed`` cannot take that constraint and is only flagged.
+
 Each is repeated ``R`` times with different seeds (the two slow ones, the long list and the unconstrained gradients,
 ``SLOW_REPS`` times). For each pick: the value reached, whether it meets every limit
 exactly (``Domain.check_exact``: the element count included), its number of elements, the time, and its true score: the
@@ -48,6 +53,7 @@ METHODS = ("list384", "list65k", "ga", "ga_polish", "grad_relaxed")
 SLOW = ("list65k", "grad_relaxed")       # 15-40 s a repeat on a loaded runner: the first SLOW_REPS repeats only
 SLOW_REPS = 2
 T_REPS = 8
+D_TAKEN = 0.03                           # gpbo_ga._Opt.D_TAKEN
 
 
 def _list(pol, snap, n_global, n_local, seed):
@@ -96,6 +102,11 @@ def one_snapshot(path, reps=5, keep_log=True):
     best = float(np.max(snap["y"]))
     acq = AO.LogEIPerCost(post, best, cost, dom)
     pol = P3.GPBO3(key, 0)
+    # gpbo_ga's rule: keep D_TAKEN from every design tested or in flight (snap X and Xp are Space.encode rows)
+    taboo = [(dom.comp_u_from_features(np.vstack([snap["X"], Xp]) if len(Xp) else snap["X"]), D_TAKEN)]
+
+    def keep(L):
+        return dom.taboo_g(L, taboo)[:, 0] <= 0
     base = dict(snap=Path(path).name, key=key, lab=snap["lab"], policy=snap["policy"], seed=seed, idx=snap["idx"],
                 day=round(snap["day"], 3), n=int(snap["n"]), pending=int(len(Xp)), best=best,
                 kernel=snap["post"]["kernel"], draws=len(snap["post"]["os"]), cost_err=snap["cost"].get("err"))
@@ -116,11 +127,13 @@ def one_snapshot(path, reps=5, keep_log=True):
     # the old planner's own list and picks
     clock["c0"] = time.process_time()
     P = snap["pool"]
-    v = acq(P)
+    v = np.where(keep(P), acq(P), -np.inf)
     j = int(np.argmax(v))
     row("list384", "old", P[j], v[j], snap.get("old_wall_s", 0.0), len(P),
         dict(old_pick_value=float(acq(snap["picks"][:1])[0]) if len(snap["picks"]) else None,
-             frac_list_exact=float(np.mean([dom.check_exact(z) == [] for z in P]))))
+             old_pick_taboo_ok=bool(keep(snap["picks"][:1])[0]) if len(snap["picks"]) else None,
+             frac_list_exact=float(np.mean([dom.check_exact(z) == [] for z in P])),
+             frac_list_taboo_ok=float(np.mean(keep(P)))))
     logs = {}
     for rep in range(reps):
         for method in METHODS:
@@ -132,13 +145,15 @@ def one_snapshot(path, reps=5, keep_log=True):
             if method in ("list384", "list65k"):
                 n = 192 if method == "list384" else 32768
                 L = np.array([dom.from_design(d) for d in _list(pol, snap, n, n, 1000 * rep + 7)])
-                v = acq(L)
+                ok = keep(L)
+                v = np.where(ok, acq(L), -np.inf)
                 j = int(np.argmax(v))
                 row(method, rep, L[j], v[j], time.perf_counter() - t0, len(L),
-                    dict(frac_list_exact=float(np.mean(dom.feasible(L)))))
+                    dict(frac_list_exact=float(np.mean(dom.feasible(L))), frac_list_taboo_ok=float(np.mean(ok))))
             elif method in ("ga", "ga_polish"):
                 cfg = AO.GAConfig(keep_log=keep_log and rep == 0)
-                r = AO.optimize(acq, dom, snap["seedZ"], seed=rep, cfg=cfg, polish_on=(method == "ga_polish"))
+                r = AO.optimize(acq, dom, snap["seedZ"], seed=rep, cfg=cfg, polish_on=(method == "ga_polish"),
+                                taboo=taboo)
                 if r["z"] is None:
                     continue
                 row(method, rep, r["z"], r["value"], time.perf_counter() - t0, acq.n_eval - n0,
@@ -153,7 +168,8 @@ def one_snapshot(path, reps=5, keep_log=True):
                 if z is None:
                     continue
                 row(method, rep, z, val, time.perf_counter() - t0, acq.n_eval - n0,
-                    dict(strict=info.get("strict"), relaxed_exact=dom.check_exact(z, relax=True) == []))
+                    dict(strict=info.get("strict"), relaxed_exact=dom.check_exact(z, relax=True) == [],
+                         taboo_ok=bool(keep(z[None])[0])))
     if logs:
         LOGS.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(LOGS / (Path(path).name.replace(".pkl.xz", "") + "_rep0.npz"),
@@ -364,8 +380,69 @@ def report(rows=None, out_dir=HERE):
     return pts
 
 
+# ================================================================================================== the law
+SPEED_7763 = 2.1       # an EPYC 7763 core against the reference's (9V45/9V74: out/twin6/slices/*.json ``speeds``)
+
+
+def laws(rows=None, out=HERE / "laws.json"):
+    """``gpbo_ga.OPT_LAW`` from the study's timed searches, CPU seconds on this runner, in two parts, since a GA
+    evaluation (a vectorized population of 96) costs far less than a polish evaluation (torch, with gradients):
+
+    * the GA (``ga`` rows): t = c0 + n_ga (g1 + g2 S N^2 / 1e4);
+    * the polish (``ga_polish`` minus ``ga`` at the same snapshot and seed, which run the same GA):
+      t = n_pol (p1 + p2 S N^2 / 1e4);
+
+    N the posterior's rows (results and designs in flight), S its draws (1 for GP-BO's GP, 16 for SAASBO's mixture).
+    Non-negative least squares on relative error, then divided by ``SPEED_7763`` for the reference machine."""
+    from scipy.optimize import nnls
+    rows = load_rows() if rows is None else rows
+    by = {}
+    for r in rows:
+        if r["method"] in ("ga", "ga_polish") and r.get("cpu_s") is not None:
+            by.setdefault((r["snap"], r["rep"]), {})[r["method"]] = r
+    pairs = [d for d in by.values() if len(d) == 2]
+    if len(pairs) < 4:
+        raise SystemExit("too few timed pairs")
+    N = np.array([d["ga"]["n"] + d["ga"]["pending"] for d in pairs], float)
+    S = np.array([d["ga"]["draws"] for d in pairs], float)
+    n_ga = np.array([d["ga"]["n_eval"] for d in pairs], float)
+    t_ga = np.array([d["ga"]["cpu_s"] for d in pairs], float)
+    n_pol = np.array([d["ga_polish"]["n_eval"] - d["ga"]["n_eval"] for d in pairs], float)
+    t_pol = np.array([d["ga_polish"]["cpu_s"] - d["ga"]["cpu_s"] for d in pairs], float)
+    sn2 = S * N ** 2 / 1e4
+
+    def fit(A, t):
+        c, _ = nnls(A / t[:, None], np.ones_like(t))
+        return c, A @ c / t - 1
+
+    cg, eg = fit(np.stack([np.ones_like(t_ga), n_ga, n_ga * sn2], axis=1), t_ga)
+    ok = (n_pol > 0) & (t_pol > 0)
+    cp, ep = fit(np.stack([n_pol[ok], n_pol[ok] * sn2[ok]], axis=1), t_pol[ok])
+    pred = cg[0] + n_ga * (cg[1] + cg[2] * sn2) + np.maximum(n_pol, 0) * (cp[0] + cp[1] * sn2)
+    et = pred / np.array([d["ga_polish"]["cpu_s"] for d in pairs]) - 1
+
+    def errs(e):
+        return dict(median_abs_rel_err=round(float(np.median(np.abs(e))), 4), max_abs_rel_err=round(float(np.max(np.abs(e))), 4))
+
+    k = SPEED_7763
+    law = dict(c0=cg[0] / k, ga_eval=cg[1] / k, ga_eval_sn2=cg[2] / k / 1e4, pol_eval=cp[0] / k,
+               pol_eval_sn2=cp[1] / k / 1e4,
+               fit=dict(pairs=len(pairs), ga=errs(eg), polish=errs(ep), total=errs(et),
+                        runner="AMD EPYC 7763 (GitHub-hosted, 4 vCPUs, shared by up to seven processes: CPU seconds, "
+                               "which on a shared core run long, so the law errs toward charging more)",
+                        scale=f"divided by {k} (the 7763's time against the reference's, from round 6's network rows)",
+                        N=[float(N.min()), float(N.max())], draws=sorted(set(S.tolist())),
+                        n_ga=[float(n_ga.min()), float(n_ga.max())], n_pol=[float(n_pol.min()), float(n_pol.max())],
+                        median_cpu_s=dict(ga=float(np.median(t_ga)), polish=float(np.median(t_pol)))))
+    out.write_text(json.dumps(law, indent=1) + "\n")
+    return law
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[0] == "laws":
+        print(json.dumps(laws(), indent=1))
+        sys.exit(0)
     if a[0] == "report":
         report()
         sys.exit(0)

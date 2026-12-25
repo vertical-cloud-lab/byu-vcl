@@ -10,6 +10,13 @@ the old planners': the GP and its fit, the seeds, the data, the batch, the cache
 
 What changes with it:
 
+* **Picks keep their distance** (net3's rule, ``D_TAKEN`` and ``D_BATCH``): a pick's composition features (amount
+  over bound) sit at least 0.03 from every design tested or in flight and 0.08 from the decision's earlier picks, a
+  constraint in the GA and a check on the polish and the grid. Without it the exact search re-picks designs in
+  flight: the kriging believer gives such a design its own mean as a result, and when the GP rates it above the best,
+  its EI stays about mean - best (seed 0's first run picked one composition three times a decision, with settings
+  apart in the third decimal). The old list almost never drew a design that close, so it didn't need the rule.
+
 * **The acquisition is in log form**: log EI - log cost, EI from BoTorch's ``_log_ei_helper``. The old planners clamp
   EI at 1e-12, so once the GP is sure no design beats the best, every candidate scores 1e-12 per dollar and the pick
   is the cheapest; the log form still ranks them by their chance of improving.
@@ -26,8 +33,9 @@ What changes with it:
   retries: issue 557's crash (``TinySAAS._factor``) can't happen here. PR 590's fix of the old SAASBO had not landed
   on ``claude/twin-round6`` when this was written; this planner doesn't need it.
 * **Thinking time** (round 6f's ``think``): a decision is charged ``opt_acq_s`` seconds on the reference machine, a
-  law in the work it did (rows, inputs, evaluations, draws), never the clock of the machine running the twin, so runs
-  still reproduce bit for bit.
+  law in the work it did (the posterior's rows and draws, the GA's and the polish's evaluations of the acquisition),
+  never the clock of the machine running the twin, so runs still reproduce bit for bit. The GP's fit is charged as
+  the old planners' is.
 * **Logs** (``TWIN_ACQOPT_LOG=<dir>``): every decision's data, the fitted posterior, the cost model, the GA's seeds,
   each generation's best, median and feasible count (and its whole population with ``TWIN_ACQOPT_LOG_FULL=1``), the
   polish restarts, the picks and the timings, under ``<dir>/<campaign>_<policy>_s<seed>/``.
@@ -51,19 +59,21 @@ from twin.opt import policies3 as P3
 POLICIES = ("gpbo_ga", "saasbo_ga")
 WHY = "log EI per $, optimized over the whole space (GA + gradient polish; kriging believer)"
 
-# A decision's computing time on the reference machine (twin/opt/think6.py ``REF``), from the work it did: a fixed
-# part, the GA's and the polish's evaluations of the acquisition (each a kernel row against n training rows of d
-# inputs and a product with the n x n inverse factor, per draw), and the posterior's factorizations. Fitted to this
-# module's timed decisions (out/twin6/checks/acqopt591/, ``laws``) and scaled to the reference machine by the ratio of
-# round 6's own GP-BO acquisition law to its time here.
-OPT_LAW = dict(c0=0.35, per_eval=1.6e-4, per_eval_nd=2.0e-9, per_eval_n2=1.2e-9, per_factor_n3=6e-10, ref_scale=1.0)
+# A decision's computing time on the reference machine (twin/opt/think6.py ``REF``), from the work it did, in two
+# parts: the GA's evaluations of the acquisition (a vectorized population at a time) and the polish's (torch, with
+# gradients, a few designs at a time), each a fixed part plus a part in draws x rows^2 (a kernel row against N rows and
+# a product with the N x N inverse factor, per draw), plus a fixed part per pick. Fitted to the timed searches of
+# out/twin6/checks/acqopt591/ (``study.py laws``, laws.json: CPU seconds on a shared AMD EPYC 7763, divided by 2.1).
+OPT_LAW = dict(c0=0.3253, ga_eval=2.965e-06, ga_eval_sn2=2.038e-10, pol_eval=4.948e-04, pol_eval_sn2=1.844e-09)
 
 
-def opt_acq_s(n: int, d: int, n_eval: int, draws: int = 1, n_factor: int = 1) -> float:
+def opt_acq_s(n: int, n_ga: int, n_pol: int, draws: int = 1, picks: int = 1) -> float:
+    """Seconds on the reference machine for a decision's searches: ``picks`` searches, ``n_ga`` GA and ``n_pol``
+    polish evaluations of an acquisition on ``n`` posterior rows with ``draws`` hyperparameter draws."""
     L = OPT_LAW
-    t = L["c0"] + n_eval * (L["per_eval"] + draws * (L["per_eval_nd"] * n * d + L["per_eval_n2"] * n * n)) \
-        + n_factor * draws * L["per_factor_n3"] * n ** 3
-    return float(t * L["ref_scale"])
+    sn2 = draws * n * n
+    return float(picks * L["c0"] + n_ga * (L["ga_eval"] + L["ga_eval_sn2"] * sn2)
+                 + n_pol * (L["pol_eval"] + L["pol_eval_sn2"] * sn2))
 
 
 def _versions() -> dict:
@@ -114,6 +124,7 @@ class _Opt:
     N_PICK = 3
     N_SEED_OBS = 8
     FLAT = 1e-9                   # results whose range is at most this carry no ranking (all equal)
+    D_TAKEN, D_BATCH = 0.03, 0.08  # net3's distances (composition features) to designs made or in flight, and in a batch
     # Before the first results that differ, the old planner's own designs (True), or uniform space-filling ones (False:
     # in the automated lab, seed 0, those scored 0 for more than 280 days, where the old planner, whose clamped EI per
     # dollar picks the cheapest, leanest designs of its list, had a result to learn from at day 154)
@@ -210,18 +221,31 @@ class _Opt:
         seedZ = self._seeds(v, obs)
         n0 = len(acts)
         picks, logs, picked = [], [], []
-        n_eval = 0
+        n_eval = n_ga = n_pol = n_search = 0
+        # keep away from what the lab has made or has in flight, and from this decision's earlier picks (net3's
+        # D_TAKEN and D_BATCH): with the kriging believer a design in flight that the GP rates above the best keeps
+        # its EI (about mu - best), and an exact search would pick it again (seed 0's uniform-start run did, three
+        # times a decision; the old list almost never drew so close)
+        U_made = dom.comp_u_from_features(np.vstack([X, Xp]))
         for i in range(self.N_PICK):
             acq = AO.LogEIPerCost(post, best, cost, dom)
             gseed = int(self.opt_rng.integers(1 << 30))
-            res = AO.optimize(acq, dom, seedZ, seed=gseed, cfg=self.cfg, exclude=np.array(picked) if picked else None)
+            taboo = [(U_made, self.D_TAKEN), (dom.comp_u(np.array(picked)) if picked else np.zeros((0, dom.E)),
+                                              self.D_BATCH)]
+            res = AO.optimize(acq, dom, seedZ, seed=gseed, cfg=self.cfg, exclude=np.array(picked) if picked else None,
+                              taboo=taboo)
             n_eval += acq.n_eval
+            n_search += 1
+            n_ga += res.get("ga_acq_evals", 0)
+            n_pol += acq.n_eval - res.get("ga_acq_evals", 0)
             z = res["z"]
             if z is None:
                 self.counts["none"] += 1
                 break
             self.counts["polished" if res["source"] == "ga+polish" else "ga_only"] += 1
             zg = dom.to_grid(z)                       # the lab's 0.001 wt% grid, every limit still exact
+            if zg is not None and np.any(dom.taboo_g(zg[None], taboo) > 0):
+                zg = None
             if zg is None:
                 self.counts["off_grid"] += 1
             else:
@@ -248,7 +272,7 @@ class _Opt:
         draws = len(post0.os)
         if led is not None:
             from twin.opt import think6
-            think6.charge(led, "acq", opt_acq_s(len(post0.X), X.shape[1], n_eval, draws, 1 + len(picks)))
+            think6.charge(led, "acq", opt_acq_s(len(post0.X), n_ga, n_pol, draws, n_search))
         wall = time.perf_counter() - t0
         self._log_decision(v, X, y, Xp, post0, cost, seedZ, picks, logs, t_fit, wall, n_eval)
         self.n_dec += 1

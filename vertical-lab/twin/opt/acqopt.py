@@ -298,6 +298,35 @@ class Domain:
                 break
         return z if not self.check_exact(z, relax) else None
 
+    def comp_u(self, Z) -> np.ndarray:
+        """Composition features in this domain's order: each amount over its bound (the planners' ``_feat_comp``,
+        whose distances between designs are the same in any element order)."""
+        return np.atleast_2d(np.asarray(Z, float))[:, :self.E] / self.hi
+
+    def comp_u_from_features(self, X) -> np.ndarray:
+        """The same from ``Space.encode`` rows (the Space's element order)."""
+        X = np.atleast_2d(np.asarray(X, float))
+        U = np.empty((len(X), self.E))
+        U[:, self.perm] = X[:, :self.E]
+        return U
+
+    def taboo_g(self, Z, taboo) -> np.ndarray:
+        """(N, len(taboo)) violations of ``taboo``, a list of (U, r): a design's composition features must be at
+        least r from every row of U (a design already made or in flight, an earlier pick). Positive: too close."""
+        C = self.comp_u(Z)
+        out = np.zeros((len(C), len(taboo)))
+        for j, (U, r) in enumerate(taboo):
+            U = np.atleast_2d(np.asarray(U, float))
+            if not len(U):
+                continue
+            d2 = np.full(len(C), np.inf)
+            for c0 in range(0, len(C), 1024):                    # blocks of at most 1024 x 512 differences
+                for i0 in range(0, len(U), 512):
+                    D = C[c0:c0 + 1024, None, :] - U[None, i0:i0 + 512, :]
+                    d2[c0:c0 + 1024] = np.minimum(d2[c0:c0 + 1024], np.einsum("ijk,ijk->ij", D, D).min(axis=1))
+            out[:, j] = r - np.sqrt(d2)
+        return out
+
     def to_grid(self, z):
         """The design with its amounts on the lab's grid, 0.001 wt% (``Campaign.design_id`` keeps a composition to three
         decimals, and the lab makes the rounded alloy), still meeting every limit exactly. Each amount is rounded to the
@@ -819,9 +848,11 @@ def _ops(dom: Domain, cfg: GAConfig):
     return _Sampling, _Crossover, _Mutation, _Repair, repair
 
 
-def run_ga(acq, dom: Domain, seeds, seed: int, cfg: GAConfig, relax: bool = False):
+def run_ga(acq, dom: Domain, seeds, seed: int, cfg: GAConfig, relax: bool = False, taboo=None):
     """The GA on ``acq`` (exact values of designs in their own units; maximized). Returns the final population
-    (designs, values, violations) and the log of every generation."""
+    (designs, values, violations) and the log of every generation. ``taboo`` (``Domain.taboo_g``) adds constraints:
+    keep away from designs made, in flight or already picked."""
+    taboo = list(taboo or [])
     _pymoo()
     from pymoo.algorithms.soo.nonconvex.ga import GA
     from pymoo.core.callback import Callback
@@ -834,10 +865,12 @@ def run_ga(acq, dom: Domain, seeds, seed: int, cfg: GAConfig, relax: bool = Fals
         def __init__(self):
             xl = np.concatenate([np.zeros(dom.E), dom.plo])
             xu = np.concatenate([dom.hi, dom.phi])
-            super().__init__(n_var=dom.d, n_obj=1, n_ieq_constr=dom.m, xl=xl, xu=xu)
+            super().__init__(n_var=dom.d, n_obj=1, n_ieq_constr=dom.m + len(taboo), xl=xl, xu=xu)
 
         def _evaluate(self, X, out, *a, **kw):
             G = dom.violations(X, relax)
+            if taboo:
+                G = np.hstack([G, dom.taboo_g(X, taboo)])
             f = np.full(len(X), np.inf)
             ok = ~np.any(G > 0, axis=1)
             vals = np.full(len(X), -np.inf)
@@ -953,20 +986,28 @@ def _in_poly(u, lo, hi, ineq):
 
 # ================================================================================================== the search
 def optimize(acq, dom: Domain, seeds=None, seed: int = 0, cfg: GAConfig | None = None, polish_on: bool = True,
-             exclude=None):
+             exclude=None, taboo=None):
     """The GA, then the gradient polish of its best few designs. Returns the best design (in its own units), its
-    exact value and a log. ``exclude``: designs (own units) the search may not return (a batch's earlier picks)."""
+    exact value and a log. ``exclude``: designs (own units) the search may not return. ``taboo``: designs it must keep
+    away from (``Domain.taboo_g``: made or in flight, a batch's earlier picks), a constraint in the GA and a check on
+    each polished design."""
     cfg = cfg or GAConfig()
+    taboo = list(taboo or [])
     t0 = time.perf_counter()
     rng = np.random.default_rng([int(seed), 591])
-    ga = run_ga(acq, dom, seeds, seed, cfg)
+    n_acq0 = getattr(acq, "n_eval", 0)
+    ga = run_ga(acq, dom, seeds, seed, cfg, taboo=taboo)
     t_ga = time.perf_counter() - t0
+    n_acq_ga = getattr(acq, "n_eval", 0) - n_acq0          # the acquisition's evaluations in the GA (feasible designs)
     ok = np.array([not dom.check_exact(x) for x in ga["X"]]) & np.isfinite(ga["F"])
+    if taboo:
+        ok &= ~np.any(dom.taboo_g(ga["X"], taboo) > 0, axis=1)
     if exclude is not None and len(exclude):
         Ex = np.asarray(exclude, float).reshape(-1, dom.d)
         same = np.array([np.any(np.all(Ex == x, axis=1)) for x in ga["X"]])
         ok &= ~same
-    out = dict(ga_n_eval=ga["n_eval"], ga_s=round(t_ga, 4), log=ga["log"], seed=int(seed), cfg=cfg.state())
+    out = dict(ga_n_eval=ga["n_eval"], ga_acq_evals=int(n_acq_ga), ga_s=round(t_ga, 4), log=ga["log"], seed=int(seed),
+               cfg=cfg.state())
     if not ok.any():
         out.update(z=None, value=-np.inf, source="none")
         return out
@@ -984,6 +1025,8 @@ def optimize(acq, dom: Domain, seeds=None, seed: int = 0, cfg: GAConfig | None =
                 continue
             seen.add(key)
             zp, vp, info = polish(acq, dom, z, rng, cfg.polish_rand, cfg.polish_iter)
+            if zp is not None and taboo and np.any(dom.taboo_g(zp[None], taboo) > 0):
+                zp, vp, info["reason"] = None, -np.inf, "too close to a design made, in flight or picked"
             info.update(start_value=float(ga["F"][i]), value=vp, k=int((z[:dom.E] > 0).sum()))
             pol.append(info)
             if zp is not None and vp > vb:
@@ -993,6 +1036,7 @@ def optimize(acq, dom: Domain, seeds=None, seed: int = 0, cfg: GAConfig | None =
         out["polish_s"] = round(time.perf_counter() - t1, 4)
     out.update(z=zb, value=vb, source=src, polish=pol, s=round(time.perf_counter() - t0, 4))
     assert not dom.check_exact(zb), dom.check_exact(zb)
+    assert not taboo or not np.any(dom.taboo_g(zb[None], taboo) > 0)
     return out
 
 
