@@ -242,3 +242,21 @@ def test_mbs_cap_is_exact_and_matches_the_planners_rule():
     sc = dom.from_design(dict(AL.sample(1, seed=1)[0], Sc=0.8, Zr=0.0))
     if usgs.mineral_burden(AL.composition({e: dom.to_design(sc)[e] for e in AL.elements}))["mbs_lin"] > 0.174:
         assert any("MBS" in b for b in dom.check_exact(sc))
+
+
+# ------------------------------------------------------------------------------------- copper's objective (step 6)
+def test_copper_long_term_rate_from_the_coupons_own_readings():
+    """Noise-free readings on the film-growth law give back the long-term rate; the stated reference is the score's."""
+    from twin import oracle
+    from twin.instruments.corrosion import _r30
+    r_inf, r0 = 8.0, 21.0
+    imm = dict(rate30_um_yr=_r30(r_inf, r0, bo7.CU_TAU_D, 30.0))
+    interim = {d: dict(rate_um_yr=bo7.CU_UNCLEANED * _r30(r_inf, r0, bo7.CU_TAU_D, float(d)), mass_change_mg=1.0)
+               for d in (1, 3, 7, 14)}
+    assert bo7.cu_rate_inf(imm, interim) == pytest.approx(r_inf, rel=1e-6)
+    assert bo7.cu_rate_inf(imm, None) is None
+    assert bo7.CU_REF_STATED == pytest.approx(oracle._camp("onr_cu", 0)._cu_ref_rate(), abs=0.01)
+    v = dict(deposits={1: dict(mode="blown_large", design=1, immersion=imm, imm_interim=interim)}, designs={1: {}})
+    scale, ref, k = bo7.cu_reference(v)
+    assert (scale, ref) == ("rinf", bo7.CU_REF_STATED) and k == pytest.approx(r_inf / imm["rate30_um_yr"])
+    assert bo7.cu_rate(dict(immersion=imm), (scale, ref, k)) == pytest.approx(r_inf)   # no interim: day 30 x k

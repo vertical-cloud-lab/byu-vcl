@@ -72,6 +72,79 @@ CRACK_FREE = 0.05                       # crack-free: crack density below 0.05 (
 AL_MBS_MAX = 0.174                      # policies.al_obs_utility: 0 above this mineral-burden score
 PRINT_G, SCREEN_G = 30.0, 450.0         # powder a lot needs for its next step (policies2.Base2.advance2)
 
+# copper's corrosion term (issue 591 step 6). The reported score compares the long-term rate with wrought C71500's
+# (``campaign._cu_check``); the old planners compared the 30-day reading with 9.0 um/yr, which ranks good alloys
+# differently (issues 593 and 594). gpbo7 estimates each coupon's long-term rate from its own readings and compares it
+# with the score's stated reference. Checked in out/twin6/checks/acqopt591/round7/cu_objective.md.
+CU_TAU_D = 12.0                 # the film's time constant (days) the lab's immersion model states (instruments/corrosion.py)
+CU_UNCLEANED = 0.75             # an uncleaned coupon's interim mass change reads about 25 % low (campaign._interim)
+CU_SD30, CU_SD_BIAS = 0.07, 0.10        # the day-30 reading's scatter; the uncleaned bias's scatter (log units)
+CU_REF_PRIOR = 9.0              # the old planners' constant, on the 30-day scale (``CU_RATE="r30"``)
+CU_REF_STATED = 6.65            # the score's reference, wrought C71500's long-term rate (campaign._cu_ref_rate): a constant
+                                # of the objective, the same in every seed, stated to the planner like the 0.995 bar.
+                                # The planner's own DED C71500 is not that material (its porosity raises the rate about
+                                # 1.5x) and ranks worse as a reference (cu_objective.md)
+
+
+def _gfilm(d, tau=CU_TAU_D):
+    return tau / d * (1.0 - math.exp(-d / tau))
+
+
+def cu_rate_inf(imm, interim=None, tau=CU_TAU_D):
+    """The long-term corrosion rate (um/yr) from one coupon's own readings: the cleaned coupon's day-30 rate and the
+    uncleaned one's interim rates (days 1, 3, 7, 14; corrected by ``CU_UNCLEANED``), fitted to the film-growth law the
+    lab's immersion model states, mean rate to day d = r_inf + (r_1h - r_inf) tau/d (1 - exp(-d/tau)), which is
+    linear in r_inf and r_1h for a fixed tau: weighted least squares with bounds (``scipy.optimize.lsq_linear``) on
+    relative errors (the balance's 0.1 mg and the bias's scatter for the interim readings). Hand-written because no
+    library fits this law; it is two unknowns. Without interim readings, the day-30 reading alone cannot separate the
+    two rates, and ``None`` is returned."""
+    from scipy.optimize import lsq_linear
+    r30 = float(imm["rate30_um_yr"]) if isinstance(imm, dict) and imm.get("rate30_um_yr") is not None else None
+    rows, ys, ws = [], [], []
+    if r30 is not None:
+        g = _gfilm(30.0, tau)
+        rows.append((1.0 - g, g)); ys.append(r30); ws.append(1.0 / (CU_SD30 * max(r30, 1e-6)))
+    for d, m in sorted((interim or {}).items(), key=lambda kv: float(kv[0])):
+        d = float(d)
+        r = float(m.get("rate_um_yr", 0.0)) / CU_UNCLEANED
+        if not (r > 0 and d > 0):
+            continue
+        w_mg = float(m.get("mass_change_mg") or 0.0) / CU_UNCLEANED
+        sd = math.sqrt(0.06 ** 2 + CU_SD_BIAS ** 2 + (0.1 / max(w_mg, 1e-3)) ** 2)
+        g = _gfilm(d, tau)
+        rows.append((1.0 - g, g)); ys.append(r); ws.append(1.0 / (sd * r))
+    if r30 is None or len(rows) < 2:
+        return None
+    A = np.array(rows) * np.array(ws)[:, None]
+    b = np.array(ys) * np.array(ws)
+    sol = lsq_linear(A, b, bounds=([0.01, 0.01], [np.inf, np.inf]))
+    return float(sol.x[0])
+
+
+def cu_reference(v):
+    """Copper's reference rate and the scale it is on, ``(scale, ref, k)``: the score's stated reference on the long-term
+    scale, and ``k``, the planner's own median ratio of fitted long-term to 30-day rate over its coupons with interim
+    readings (for a coupon without them)."""
+    ks = []
+    for Dp in v["deposits"].values():
+        if Dp.get("mode") != "blown_large" or not isinstance(Dp.get("immersion"), dict):
+            continue
+        r = cu_rate_inf(Dp["immersion"], Dp.get("imm_interim"))
+        if r is not None:
+            ks.append(r / max(float(Dp["immersion"]["rate30_um_yr"]), 1e-6))
+    return "rinf", CU_REF_STATED, float(np.median(ks)) if ks else 1.0
+
+
+def cu_rate(Dp, ref):
+    """A tested large deposit's corrosion rate on the reference's scale (``ref``, from ``cu_reference``). A coupon
+    with no interim readings (a stopped or synchronous immersion) has its day-30 reading scaled by ``k``."""
+    scale, _, k = ref
+    r30 = float(Dp["immersion"]["rate30_um_yr"])
+    if scale == "rinf":
+        r = cu_rate_inf(Dp["immersion"], Dp.get("imm_interim"))
+        return r if r is not None else r30 * k
+    return r30
+
 
 def _t():
     import torch
@@ -178,6 +251,7 @@ def data_al(pol, v, dom) -> Data:
 
 def data_cu(pol, v, dom) -> Data:
     D = Data(CU_OUT)
+    cref = pol.cu_ref_rate(v) if pol is not None and hasattr(pol, "cu_ref_rate") else ("r30", CU_REF_PRIOR, 1.0)
     lots = v["lots"]
     for lid, L in lots.items():
         if L.get("gas"):
@@ -210,13 +284,15 @@ def data_cu(pol, v, dom) -> Data:
             D.q["ys"][1].append(float(T["ys_MPa"]))
             D.q["log_el"][0].append(x)
             D.q["log_el"][1].append(math.log(max(float(T["el_pct"]), EL_FLOOR)))
+            rate = cu_rate(Dp, cref)
             D.q["log_rate"][0].append(x)
-            D.q["log_rate"][1].append(math.log(max(float(I["rate30_um_yr"]), 0.01)))
+            D.q["log_rate"][1].append(math.log(max(rate, 0.01)))
             D.base.append(x)
             comp = v["designs"][Dp["design"]]
-            D.obs.append(P1.cu_obs_utility(T["ys_MPa"], T["el_pct"], I["rate30_um_yr"], comp.get("Ni", 0),
+            D.obs.append(P1.cu_obs_utility(T["ys_MPa"], T["el_pct"], rate, comp.get("Ni", 0),
                                            float(m["rel_density"]), float(m["crack_density"]) < CRACK_FREE,
-                                           **({"ref_rate": pol.cu_ref_rate(v)} if hasattr(pol, "cu_ref_rate") else {})))
+                                           ref_rate=cref[1]))
+    D.cu_ref = cref
     return D
 
 
@@ -572,8 +648,11 @@ class _BO7(GG._Opt):
         else:
             think6.charge(led, "rebuild", think6.rebuild_s(n, d))
 
+    CU_RATE = "rinf"                  # copper's corrosion term: "rinf" (step 6) or "r30" (the old planners' rule)
+
     def cu_ref_rate(self, v):
-        return 9.0
+        """Copper's reference rate and its scale (``cu_reference``); ``CU_RATE="r30"`` keeps the old rule."""
+        return cu_reference(v) if self.CU_RATE == "rinf" else ("r30", CU_REF_PRIOR, 1.0)
 
     def propose(self, v, n):
         self._setup_opt()
@@ -611,7 +690,7 @@ class _BO7(GG._Opt):
         pend = list(Xp)
         for i in range(self.N_PICK):
             acq = Acq(self.key, {k: f.model for k, f in self.fits.items()}, D.base, np.array(pend), self.made_m, cost,
-                      dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=self.cu_ref_rate(v), mc=self.MC)
+                      dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=getattr(D, 'cu_ref', (None, 9.0))[1], mc=self.MC)
             gseed = int(self.opt_rng.integers(1 << 30))
             taboo = [(U_made, self.D_TAKEN), (dom.comp_u(np.array(picked)) if picked else np.zeros((0, dom.E)),
                                               self.D_BATCH)]
@@ -663,7 +742,7 @@ class _BO7(GG._Opt):
         self.last_decision = dict(day=round(v["now_h"] / 24.0, 4), n_base=len(D.base), n_q={k: len(D.q[k][0]) for k in D.q},
                                   n_lots=len(D.made[1]), n_fail_lots=int(sum(1 for y in D.made[1] if y < 0.5)),
                                   pending=int(len(Xp)), what=what, picks=picks, fit_s=round(t_fit, 4),
-                                  wall_s=round(wall, 4))
+                                  wall_s=round(wall, 4), cu_ref=getattr(D, "cu_ref", None))
         if not self.log.on:
             return
         rec = dict(campaign=self.key, policy=self.name, seed=int(self.seed), **self.last_decision,
