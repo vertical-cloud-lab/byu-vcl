@@ -535,6 +535,9 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
             curve_new.append((round(d["t_h"] / 24.0, 3), round(d["spent"], 2), round(best, 4)))
         pol = pols[k]
         n_new = len({d["design"] for d in new})
+        from twin import round6c as _R6C
+        if _R6C.a7_of(cfg.get("opts")).get("lots"):         # round 7's ``a7.lots``: an alloy is a composition
+            n_new = len({camp.designs[d["design"]]["key"][0] for d in new})
         # money: to each target, and per new alloy tested, without and with the lab's fixed costs (capital,
         # facility and labour, shared between the campaigns 2 : 1 as round 5's budgets were)
         share = sp["fixed_share"][k]

@@ -506,9 +506,9 @@ class _BO7(GG._Opt):
     """``gpbo_ga._Opt``'s search with this module's models and acquisition (see the module docstring)."""
 
     KIND = "gp"                       # the quantity models: 'gp' (SingleTaskGP) or 'saas' (SAAS, NUTS)
-    # the search: gpbo_ga's GA and polish at a third of its evaluations (qLogNEI costs more per design than the old
-    # analytic EI; round 7's step 4 compares search budgets and BoTorch's mixed optimizer on frozen decision points)
-    GA = dict(pop=64, gens=30, n_seed=12, polish_top=2, polish_rand=2, polish_iter=60)
+    # the search: gpbo_ga's GA at about a quarter of its evaluations and one polish (qLogNEI with its gradient costs
+    # more per design than the old analytic EI; round 7's step 4 compares budgets on frozen decision points)
+    GA = dict(pop=64, gens=25, n_seed=12, polish_top=1, polish_rand=0, polish_iter=40)
     REFIT_GROWTH = 0.10               # refit a model's hyperparameters when its rows have grown by this share
     REFIT_MIN = 8                     # and at every new row below this many
     MBS_CAP = True                    # aluminum: the mineral-burden limit as a linear limit of the search

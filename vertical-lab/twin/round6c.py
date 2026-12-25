@@ -529,6 +529,33 @@ HETERO = {
 }
 
 
+# Round 7's audit (issue 591): fixes that would spoil a rerun, each a switch of ``opts['a7']`` (off unless given, so
+# old rows reproduce): ``edge`` (round 6c's part scatter from the settings the part was made at, not the design's first
+# registered settings) and ``lots`` (designs keyed by composition and settings: a repeat lot at new settings keeps them)
+A7_KEYS = ("edge", "lots")
+
+
+def a7_of(opts) -> dict:
+    v = (opts or {}).get("a7")
+    if v is None or v is False:
+        return {}
+    if v is True:
+        return {k: True for k in A7_KEYS}
+    if isinstance(v, str):
+        v = {w.strip(): True for w in v.split(",") if w.strip()}
+    bad = sorted(set(v) - set(A7_KEYS))
+    if bad:
+        raise ValueError(f"a7: unknown switches {bad} (give {', '.join(A7_KEYS)})")
+    return {k: bool(v.get(k)) for k in A7_KEYS}
+
+
+def a7_on(camp, key) -> bool:
+    a7 = getattr(camp, "_a7", None)
+    if a7 is None:
+        a7 = camp._a7 = a7_of(getattr(getattr(camp, "fac", None), "opts", None))
+    return bool(a7.get(key))
+
+
 def _edge(design: dict, vars_) -> float:
     """How close a design's process inputs are to their limits: max over the variables of |2z - 1|, z its position in
     [lo, hi] (log scale where the variable is), 0 when none is given."""
@@ -1109,9 +1136,31 @@ class Campaign6c(R6B.Campaign6b):
     def _psample(self, part, did, hot=False):
         if self._hetero() and "_n6b" not in part:
             d = self.designs.get(did, {}).get("design") or {}
+            if a7_on(self, "edge") and isinstance(part.get("proc"), dict):
+                d = part["proc"]                  # round 7's audit: the settings this part was made at
             atom = {v.name for v in spaces.ATOMIZER}
             part["_edge6c"] = _edge(d, [v for v in self.space.process if v.name not in atom])
         return super()._psample(part, did, hot=hot)
+
+    def design_id(self, design: dict) -> int:
+        """Round 5's design id (keyed by the composition to 0.001 wt%), or with round 7's ``a7.lots`` keyed by the
+        composition and the process settings (each to six significant figures), so a repeat of a composition at new
+        settings is its own design and is printed at its own settings, not at the first ones registered."""
+        if not a7_on(self, "lots"):
+            return super().design_id(design)
+        comp = {e: round(design.get(e, 0.0), 3) for e in self.space.elements}
+        proc = tuple((v.name, float(f"{float(design[v.name]):.6g}")) for v in self.space.process if v.name in design)
+        key = (tuple(sorted(comp.items())), proc)
+        i = self._dindex.get(key)
+        if i is not None:
+            return i
+        i = next(self.ids)
+        c = self.space.composition(comp)
+        self.designs[i] = dict(key=key, composition=c, design=dict(design))
+        self._dindex[key] = i
+        self._vd[i] = c
+        self._vi[i] = self.designs[i]["design"]
+        return i
 
     def _part_noise(self, part) -> dict:
         if not self._hetero() or part.get("_n6b") is not None:
