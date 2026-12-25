@@ -1,0 +1,17 @@
+{
+ "VmPeak_MB": 1569.2,
+ "VmSize_MB": 1505.2,
+ "VmHWM_MB": 1008.1,
+ "VmRSS_MB": 944.2,
+ "wall_s": 2559.8,
+ "cpu_s": 1361.5,
+ "stopped": null,
+ "switches": {
+  "WARM_GENS": 25,
+  "CU_LIQUIDUS_CAP": true,
+  "REFIT_GROWTH_BY": {
+   "log_por": 0.05
+  },
+  "CU_CENSORED": false
+ }
+}
