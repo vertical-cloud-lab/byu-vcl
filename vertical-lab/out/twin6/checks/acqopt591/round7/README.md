@@ -225,9 +225,10 @@ would; they are an upper end. A fit grows much faster than the rows, and conditi
 where the round 6 estimate of 14,000–48,000 hours a run came from: a refit every 4 rows, with failures as GP rows.
 
 Refitting when the rows have grown 10 % halves the fit CPU at weekly decision points: 15.7 against 36.8 s for
-strength, and 25 against 43 s for porosity. At daily decisions the saving is larger, because most decisions add no
-rows: of `gpbo7`'s model updates in the paired runs so far, 565 were unchanged, 28 conditioned and 107 refits. Where
-the hyperparameters were kept:
+strength, and 25 against 43 s for porosity. At daily decisions the saving is larger, because many decisions add no
+rows. Over the automated lab's 923 `gpbo7` searches (four seeds), the quantity models' 3,765 updates were 1,611 with
+no new rows, 1,448 conditioned on new rows and 706 refits. Every update below 8 rows is a refit. Where the
+hyperparameters were kept:
 
 - RMSE on the next 30 days' rows was within 4 % of refitting every time;
 - posterior means moved by a median 0.06–0.18 of the outcome's sd (at most 0.59);
@@ -268,8 +269,10 @@ wrought C71500 coupon. The lab stocks C71500 plate as DED substrate, but the twi
 
 ## 7. Audit items behind a switch
 
-`opts["a7"]` (`twin/round6c.py`) holds a comma list of switches. Each is off by default, so old rows reproduce
-(PR 601's and PR 595's own tests still pass, with the same expected failures):
+`opts["a7"]` (`twin/round6c.py`) holds a comma list of switches. Each is off by default, so old rows reproduce.
+PR 595's and PR 601's own test files (14 files; not their `parts6` files, which need those PRs' checkouts) were run
+at 75d0178 with `test_acqopt591.py` and `test_round7.py`: 114 passed, 85 expected failures that document old bugs,
+none failed and none passed unexpectedly.
 
 | Item | Switch | What it does | Test (`twin/tests/test_round7.py`) |
 |---|---|---|---|
@@ -286,9 +289,11 @@ The repeat share per planner is in the paired check. The tests from PRs 595 and 
 - an admitted design is kept away from in the next view;
 - copper rows sit at the tested deposit's own settings;
 - no row cap (700 rows in, 700 in the model);
-- resuming: a `gpbo7` restored from a `ckpt6` pickle makes the next decision exactly as the one that carried on.
+- resuming: a `gpbo7` restored from a `ckpt6` pickle makes the next decision exactly as the one that carried on;
+- the daily plan never offers a pick that has been started since;
+- `saasbo7`'s acquisition runs on fully Bayesian models for both metals.
 
-19 tests, about 30 s.
+22 tests, about two minutes on a busy runner (the two SAAS tests run short NUTS chains).
 
 ## 8. The paired check
 
