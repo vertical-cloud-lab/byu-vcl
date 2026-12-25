@@ -889,9 +889,63 @@ class PKGFN_TG(PKGFN):
     GATE = True
 
 
+# --------------------------------------------------------------------------------------------- random search
+class RandomSearch:
+    """Random search (byu-vcl issue 592), the baseline every comparison includes. Each new design is uniform on the
+    space every arm searches: the unit cube of the part's ``d`` inputs, each mapped linearly onto its range
+    (``Part.x_bounds``), with no other limit (the planners' candidate pools draw from the same cube: ``pool``). Every
+    evaluation is a full one, as the standard GP's: a new powder lot at the design's powder settings, then a bars plate
+    at its print and heat-treatment settings, hardness, tensile and every test the part needs; the gates after that
+    (G2's process lock, the first article, design values, qualification) are the engine's own rules, the same for every
+    arm. It fills every slot the lab offers it (8 in flight in the vertical lab, 3 in the conventional lab), at the
+    lab's decision times. Nothing is modeled, and it reads nothing but the slots it is offered."""
+    name = "random"
+
+    def __init__(self, run, seed):
+        self.d = run.part.d
+        self.rng = np.random.default_rng(592_000 + int(seed))
+        self.n = 0
+
+    def _u(self):
+        return self.rng.random(self.d)
+
+    def decide(self, run, t, free):
+        out = []
+        for _ in range(max(int(free), 0)):
+            u = self._u()
+            self.n += 1
+            out.append(dict(kind="lot", u4=u[:4], then=u))
+        return out
+
+
+class SobolSearch(RandomSearch):
+    """The same, from a scrambled Sobol sequence of the cube (a design of experiments)."""
+    name = "sobol"
+
+    def __init__(self, run, seed):
+        super().__init__(run, seed)
+        self.sob = qmc.Sobol(self.d, scramble=True, seed=592_100 + int(seed))
+
+    def _u(self):
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")              # draws of one: Sobol's balance warning
+            return self.sob.random(1)[0]
+
+
+class RandomConventional(RandomSearch):
+    """Random search in the conventional lab (the engine's lab for this arm: ``engine.CONVENTIONAL_ARMS``), to set
+    beside the conventional lab's metallurgist; the same draws as ``random`` for the same seed."""
+    name = "random_conv"
+
+
 ARMS = {"pkgfn": PKGFN, "bofn": BOFN, "gp": StdGP, "conventional": Conventional}
+RANDOM_ARMS = {"random": RandomSearch, "sobol": SobolSearch, "random_conv": RandomConventional}   # issue 592
+ARMS.update(RANDOM_ARMS)
 VARIANTS = {"pkgfn_tg": PKGFN_TG}       # labeled variants (issue 588), beside the grid's four arms
 ARMS.update(VARIANTS)
 ARM_LABEL = {"pkgfn": "pKGFN (vertical lab)", "bofn": "BOFN (vertical lab)", "gp": "standard GP (vertical lab)",
              "conventional": "conventional lab",
-             "pkgfn_tg": "pKGFN, knowing a failed tensile stops the set (variant)"}
+             "pkgfn_tg": "pKGFN, knowing a failed tensile stops the set (variant)",
+             "random": "random search (vertical lab)", "sobol": "Sobol (vertical lab)",
+             "random_conv": "random search (conventional lab)"}

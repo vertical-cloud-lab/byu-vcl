@@ -80,21 +80,21 @@ def gate_tables(Sb, Sa, g, parts, names, changed):
     L = []
     for name, S in zip(names, (Sb, Sa)):
         L.append(f"**{name}**\n")
-        L.append("| Part | " + " | ".join(P.ARM_LABEL[a] for a in R.ARMS) + " |")
-        L.append("|---|" + "---|" * len(R.ARMS))
+        L.append("| Part | " + " | ".join(P.ARM_LABEL[a] for a in R.PLANNER_ARMS) + " |")
+        L.append("|---|" + "---|" * len(R.PLANNER_ARMS))
         for pid in parts:
             d = S["parts"].get(pid, {})
-            L.append(f"| {pid} | " + " | ".join(R.cell(d[a]["gates"][g]) if a in d else "not run" for a in R.ARMS)
+            L.append(f"| {pid} | " + " | ".join(R.cell(d[a]["gates"][g]) if a in d else "not run" for a in R.PLANNER_ARMS)
                      + " |")
         L.append("")
     L.append("**Change in the median seed's days (after minus before; negative is sooner), and in seeds reaching "
              f"{g}**\n")
-    L.append("| Part | What changed | " + " | ".join(P.ARM_LABEL[a] for a in R.ARMS) + " |")
-    L.append("|---|---|" + "---|" * len(R.ARMS))
+    L.append("| Part | What changed | " + " | ".join(P.ARM_LABEL[a] for a in R.PLANNER_ARMS) + " |")
+    L.append("|---|---|" + "---|" * len(R.PLANNER_ARMS))
     for pid in parts:
         db, da = Sb["parts"].get(pid, {}), Sa["parts"].get(pid, {})
         row = []
-        for a in R.ARMS:
+        for a in R.PLANNER_ARMS:
             if a not in db or a not in da:
                 row.append("not run")
                 continue
@@ -125,7 +125,7 @@ def paired(rb, ra, parts, g, n_boot=4000):
         sg = lambda x: f"{int(round(x)) + 0:+,d}"  # noqa: E731  (no "-0")
         return f"**{sg(np.median(d))}** ({sg(lo)} to {sg(hi)}; sooner in {int((d < 0).sum())}/{len(d)})"
 
-    others = [a for a in ("bofn", "gp") if a in R.ARMS]
+    others = [a for a in ("bofn", "gp") if a in R.PLANNER_ARMS]
     L = ["| Part | " + " | ".join(f"pKGFN - {P.ARM_LABEL[o].split(' (')[0]}, {w}" for o in others
                                    for w in ("before", "after")) + " |",
          "|---|" + "---|" * (2 * len(others))]
@@ -151,7 +151,7 @@ def every_gate(Sb, Sa, parts, keys, lab, skip=()):
     for pid in parts:
         if pid in skip:
             continue
-        for a in R.ARMS:
+        for a in R.PLANNER_ARMS:
             db, da = Sb["parts"].get(pid, {}).get(a), Sa["parts"].get(pid, {}).get(a)
             if not db or not da:
                 continue
@@ -321,11 +321,11 @@ CLS_ORDER = ["identical", "first G4 passed in both", "first G4 failed in both",
 def class_table(C):
     from twin.parts6 import policies as P
     used = [k for k in CLS_ORDER + sorted({c["cls"] for c in C} - set(CLS_ORDER)) if any(c["cls"] == k for c in C)]
-    L = ["| Campaign | " + " | ".join(P.ARM_LABEL[a] for a in R.ARMS) + " | all |", "|---|" + "---|" * (len(R.ARMS) + 1)]
+    L = ["| Campaign | " + " | ".join(P.ARM_LABEL[a] for a in R.PLANNER_ARMS) + " | all |", "|---|" + "---|" * (len(R.PLANNER_ARMS) + 1)]
     for k in used:
-        L.append(f"| {k} | " + " | ".join(str(sum(c['cls'] == k and c['arm'] == a for c in C)) for a in R.ARMS) +
+        L.append(f"| {k} | " + " | ".join(str(sum(c['cls'] == k and c['arm'] == a for c in C)) for a in R.PLANNER_ARMS) +
                  f" | {sum(c['cls'] == k for c in C)} |")
-    L.append("| total | " + " | ".join(str(sum(c['arm'] == a for c in C)) for a in R.ARMS) + f" | {len(C)} |")
+    L.append("| total | " + " | ".join(str(sum(c['arm'] == a for c in C)) for a in R.PLANNER_ARMS) + f" | {len(C)} |")
     L.append("")
     return L
 
@@ -334,16 +334,16 @@ def three_way(Sb, Sc, Sa, g, pid="P3-fuelnozzle"):
     """One gate of one part: before, control and after, and the change split into the machine's and the row's."""
     from twin.parts6 import policies as P
     db, dc, da = (S["parts"][pid] for S in (Sb, Sc, Sa))
-    L = [f"| {pid}, {g} | " + " | ".join(P.ARM_LABEL[a] for a in R.ARMS) + " |", "|---|" + "---|" * len(R.ARMS)]
+    L = [f"| {pid}, {g} | " + " | ".join(P.ARM_LABEL[a] for a in R.PLANNER_ARMS) + " |", "|---|" + "---|" * len(R.PLANNER_ARMS)]
     for name, d in (("before: `394e5fa` (Xeon 6975P-C), thread 3 at `a92010e`", db),
                     ("control: this runner (EPYC 7763), thread 3 at `a92010e`", dc),
                     ("after: this runner, thread 3 at `0270678`", da)):
-        L.append(f"| {name} | " + " | ".join(R.cell(d[a]["gates"][g]) for a in R.ARMS) + " |")
+        L.append(f"| {name} | " + " | ".join(R.cell(d[a]["gates"][g]) for a in R.PLANNER_ARMS) + " |")
     for name, x, y in (("change, after minus before", db, da), ("the engine row: after minus control", dc, da),
                        ("the machine: control minus before", db, dc)):
         L.append(f"| {name} | " + " | ".join(
             f"{delta(x[a]['gates'][g], y[a]['gates'][g])} ({x[a]['gates'][g]['reached']}/{x[a]['gates'][g]['n']} → "
-            f"{y[a]['gates'][g]['reached']}/{y[a]['gates'][g]['n']})" for a in R.ARMS) + " |")
+            f"{y[a]['gates'][g]['reached']}/{y[a]['gates'][g]['n']})" for a in R.PLANNER_ARMS) + " |")
     L.append("")
     return L
 
@@ -370,7 +370,7 @@ def p3_section(rb, rc, ra, horizon):
     L.append("| Arm | campaigns | identical to `394e5fa` | the same up to the first G3 verdict, parted after it | "
              "parted before the first G3 verdict | day the search first parts, median (range) |")
     L.append("|---|---|---|---|---|---|")
-    for a in R.ARMS:
+    for a in R.PLANNER_ARMS:
         cc = [c for c in M if c["arm"] == a]
         sp = [first_split(ob[(a, c["seed"])], oc[(a, c["seed"])]) for c in cc if c["cls"] != "identical"]
         sp = [x for x in sp if x is not None]
@@ -410,7 +410,7 @@ def p3_section(rb, rc, ra, horizon):
               else "") + ":\n")
     L.append("| Arm | campaigns | days sooner at G4, median (range) | at G5 |")
     L.append("|---|---|---|---|")
-    for a in R.ARMS:
+    for a in R.PLANNER_ARMS:
         cc = [c for c in ex if c["arm"] == a]
         d4 = [c["g4b"] - c["g4a"] for c in cc if None not in (c["g4b"], c["g4a"])]
         d5 = [c["g5b"] - c["g5a"] for c in cc if None not in (c["g5b"], c["g5a"])]
@@ -425,7 +425,7 @@ def p3_section(rb, rc, ra, horizon):
     vs = {"b": {k: verdicts(r, rows_b, horizon) for k, r in ob.items()},
           "c": {k: verdicts(r, rows_b, horizon) for k, r in oc.items()},
           "a": {k: verdicts(r, rows_a, horizon) for k, r in oa.items()}}
-    for a in R.ARMS:
+    for a in R.PLANNER_ARMS:
         cnt = {w: collections.Counter(v[2] for k, vv in vs[w].items() if k[0] == a for v in vv) for w in vs}
         L.append(f"| {P.ARM_LABEL[a]} | " + " | ".join(f"{cnt[w]['pass']} / {cnt[w]['fail']}" for w in "bca") +
                  " | " + ", ".join(str(cnt[w]["past the horizon"]) for w in "bca") + " |")
@@ -435,13 +435,13 @@ def p3_section(rb, rc, ra, horizon):
              "upper bound on its days, since a campaign whose earlier program failed would also start its next "
              "candidate sooner. The same estimate from the control, and the rerun, which draws the verdicts again:\n")
     for g in ("G4", "G5"):
-        L.append(f"| {g}, median seed (seeds reaching it) | " + " | ".join(P.ARM_LABEL[a] for a in R.ARMS) + " |")
-        L.append("|---|" + "---|" * len(R.ARMS))
+        L.append(f"| {g}, median seed (seeds reaching it) | " + " | ".join(P.ARM_LABEL[a] for a in R.PLANNER_ARMS) + " |")
+        L.append("|---|" + "---|" * len(R.PLANNER_ARMS))
         for name, src, est in (("before (`394e5fa`)", ob, False), ("C10's estimate: before less the row", ob, True),
                                ("control (this runner, `a92010e`)", oc, False),
                                ("control less the row, verdicts kept", oc, True), ("after (this runner, `0270678`)", oa, False)):
             cells = []
-            for a in R.ARMS:
+            for a in R.PLANNER_ARMS:
                 rr = [src[k] for k in sorted(src) if k[0] == a]
                 v = [r["gates_d"].get(g) for r in rr]
                 if est:                         # the row's duration at the seed's pace
@@ -458,7 +458,7 @@ def p3_section(rb, rc, ra, horizon):
     L.append("|---|---|---|---|---|---|---|---|---|")
     code = {"pass": "p", "fail": "f", "past the horizon": "h"}
     mm = {(c["arm"], c["seed"]): c["cls"] for c in M}
-    for c in sorted(C, key=lambda c: (R.ARMS.index(c["arm"]), c["seed"])):
+    for c in sorted(C, key=lambda c: (R.PLANNER_ARMS.index(c["arm"]), c["seed"])):
         L.append(f"| {P.ARM_LABEL[c['arm']].split(' (')[0]} | {c['seed']} | {c['th']:.3f} | {c['dur']:.0f} | "
                  f"{R.fmt_d(c['g4b'])} → {R.fmt_d(c['g4a'])} | {R.fmt_d(c['g5b'])} → {R.fmt_d(c['g5a'])} | "
                  f"{''.join(code[v[2]] for v in c['vb']) or '-'} → {''.join(code[v[2]] for v in c['va']) or '-'} | "
@@ -486,7 +486,7 @@ def value_moves(Sb, Sc, Sa, gs=("G4", "G5")):
     def sg(x):                         # under a million in thousands, so that P2's share shows
         m = (lambda y: R.money(y, 1e6, "M")) if abs(x) >= 1e6 else R.money
         return "0" if abs(x) < 500 else (f"+{m(x)}" if x > 0 else f"-{m(-x)}")
-    for a in R.ARMS:
+    for a in R.PLANNER_ARMS:
         if a == "conventional":
             continue
         for g in gs:
@@ -572,7 +572,7 @@ def main_p3(out=None, after=None, control=None):
     L.append("|---|" + "---|" * (len(keys) + 1))
     from twin.parts6 import policies as P
     pid = "P3-fuelnozzle"
-    for a in R.ARMS:
+    for a in R.PLANNER_ARMS:
         ds = [S["parts"][pid][a] for S in (Sb, Sc, Sa)]
         L.append(f"| {P.ARM_LABEL[a]} | " + " | ".join(" → ".join(R.fmt_d(d["gates"][k]["median"]) for d in ds) +
                                                        f" ({' → '.join(str(d['gates'][k]['reached']) for d in ds)})"

@@ -24,7 +24,8 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "out" / "parts6"
 RUNS = OUT / "runs"
 OUT_X = HERE.parents[1] / "out" / "parts6-beyond"      # the next wave (issue 588): --wave beyond
-ARMS = ("pkgfn", "bofn", "gp", "conventional")         # the grid's arms; ``--arms pkgfn_tg`` runs issue 588's variant
+ARMS = ("pkgfn", "bofn", "gp", "conventional", "random", "sobol", "random_conv")   # the grid's arms, random search
+# in both labs among them (issue 592); ``--arms pkgfn_tg`` runs issue 588's variant
 DAYS = 1826            # round 6c's grid horizon: five years (twin/bench6.py DAYS6C)
 
 

@@ -20,11 +20,22 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "out" / "parts6"
 OUT_X = HERE.parents[1] / "out" / "parts6-beyond"      # the next wave (issue 588)
 GATE_LABEL_OLD = {"G1": "print window", "G2": "coupon allowables", "G3": "first article", "G4": "qualified"}
-ARMS = ("pkgfn", "bofn", "gp", "conventional")
+PLANNER_ARMS = ("pkgfn", "bofn", "gp", "conventional")
+# random search (issue 592): every comparison includes it, in each lab, so it is in every table and figure; an arm with
+# no runs in a file is left out of that file's figures and its table cells are blank
+RANDOM_ARMS = ("random", "sobol", "random_conv")
+ARMS = ("pkgfn", "bofn", "gp", "random", "sobol", "conventional", "random_conv")     # vertical lab first, then conventional
 # categorical slots 1-4 of the dataviz reference palette, in fixed order (validated: CVD and normal-vision separation
-# pass on white; three sit below 3:1 contrast, so every mark also has a legend and tables.md is the table view)
-ARM_COL = {"pkgfn": "#257de0", "bofn": "#f47230", "gp": "#00b894", "conventional": "#f2a600"}
+# pass on white; three sit below 3:1 contrast, so every mark also has a legend and tables.md is the table view);
+# random search in grays (no hue: the baseline, not a planner), told apart by marker shape as well
+ARM_COL = {"pkgfn": "#257de0", "bofn": "#f47230", "gp": "#00b894", "conventional": "#f2a600",
+           "random": "#4d4d4d", "sobol": "#8c8c8c", "random_conv": "#b3b3b3"}
 DPM = 365.25 / 12.0          # days a month
+
+
+def present(*Ss):
+    """The arms with campaigns in any of the summaries, in ARMS order (a file without random search keeps its own)."""
+    return [a for a in ARMS if any(a in d for S in Ss for d in S["parts"].values())]
 
 
 def load(path=None):
@@ -180,6 +191,7 @@ def across(S, a, g):
 def beside(S, A) -> str:
     """The next wave's benchmark set beside #568's six aerospace parts (PR 580's summary.json)."""
     from twin.parts6 import policies as P
+    arms = present(S, A)
     L = ["## Beside #568's six aerospace parts\n",
          f"The aerospace six are PR 580's grid as committed there (`out/parts6/summary.json`: {A['runs']} campaigns, "
          f"{min(a['seeds'] for p in A['parts'].values() for a in p.values())} seeds per arm and part, thread 3's "
@@ -188,18 +200,18 @@ def beside(S, A) -> str:
          "in bold, the 25th-75th percentile and how many seeds reached the gate.\n"]
     for g in [k for k in ("G4", "G5") if k in S["gate_keys"]]:
         L.append(f"### Days to {g} ({S['gate_labels'][g]}), twelve parts\n")
-        L.append("| Wave | Part | " + " | ".join(P.ARM_LABEL[a] for a in ARMS) + " |")
-        L.append("|---|---|" + "---|" * len(ARMS))
+        L.append("| Wave | Part | " + " | ".join(P.ARM_LABEL[a] for a in arms) + " |")
+        L.append("|---|---|" + "---|" * len(arms))
         for wave_name, X in (("aerospace", A), ("outside aerospace", S)):
             for pid, d in X["parts"].items():
                 L.append(f"| {wave_name} | {pid} | " + " | ".join(cell(d[a]["gates"][g]) if a in d else ""
-                                                                  for a in ARMS) + " |")
+                                                                  for a in arms) + " |")
         L.append("")
     L.append("### The median part at every gate, both waves\n")
     keys = S["gate_keys"]
     L.append("| Arm | Wave | " + " | ".join(keys) + " |")
     L.append("|---|---|" + "---|" * len(keys))
-    for a in ARMS:
+    for a in arms:
         for wave_name, X in (("aerospace", A), ("outside aerospace", S)):
             row = [P.ARM_LABEL[a], wave_name]
             for g in keys:
@@ -214,7 +226,7 @@ def beside(S, A) -> str:
     L.append("| Arm | Wave | seeds reaching G4 | seeds reaching G5 | value of reaching G4 sooner | value of reaching G5 "
              "sooner |")
     L.append("|---|---|---|---|---|---|")
-    for a in ARMS:
+    for a in arms:
         for wave_name, X in (("aerospace", A), ("outside aerospace", S)):
             row = [P.ARM_LABEL[a], wave_name]
             for g in ("G4", "G5"):
@@ -238,7 +250,7 @@ def own_table(S) -> str:
          "| Arm | E2: bars sets with a rupture run-out at 1,000 h (median seed) | I1: error of the lab's oxygen-pickup "
          "estimate (median seed) | I3: patient parts within the envelope after G4 (median over the seeds reaching "
          "G4; the expected share) |", "|---|---|---|---|"]
-    for a in ARMS:
+    for a in present(S):
         o = {pid: (S["parts"].get(pid, {}).get(a) or {}).get("own", {}) for pid in S["parts"]}
         e2 = o.get("E2-cooled-vane", {}).get("creep_censored_median")
         i1 = o.get("I1-interbody-cage", {}).get("pick_rel_err_median")
@@ -279,6 +291,7 @@ def tables(S) -> str:
     from twin.parts6 import network as N
     from twin.parts6 import policies as P
     H, keys, lab, final, qg = S["horizon_days"], S["gate_keys"], S["gate_labels"], S["final"], S["qual_gate"]
+    arms = present(S)
     seeds = min(a["seeds"] for p in S["parts"].values() for a in p.values())
     L = [f"Every number here is simulated. {S['runs']} campaigns: {seeds} seeds per arm and part, a "
          f"{H:,}-day horizon (five years), no stopping rule. Days count from the day the money arrives; the "
@@ -309,7 +322,7 @@ def tables(S) -> str:
     cba = S.get("commit_by_arm") or {}
     if S.get("wave") and len({c for cs in cba.values() for c in cs}) > 1:   # an arm rerun on a later commit
         per = {}
-        for a in ARMS:
+        for a in arms:
             if cba.get(a):
                 per.setdefault(", ".join(cba[a]), []).append(P.ARM_LABEL[a].replace(" (vertical lab)", ""))
         L.append("Code: the campaigns ran at " + "; ".join(f"`{c}` for {', '.join(v)}" for c, v in per.items()) +
@@ -317,10 +330,10 @@ def tables(S) -> str:
     L.append("")
     for g in ([qg, final] if qg != final else [final]):
         L.append(f"## Benchmark: days to {g} ({lab[g]}) by part and arm\n")
-        L.append("| Part | " + " | ".join(P.ARM_LABEL[a] for a in ARMS) + " |")
-        L.append("|---|" + "---|" * len(ARMS))
+        L.append("| Part | " + " | ".join(P.ARM_LABEL[a] for a in arms) + " |")
+        L.append("|---|" + "---|" * len(arms))
         for pid, d in S["parts"].items():
-            L.append(f"| {pid} | " + " | ".join(cell(d[a]["gates"][g]) if a in d else "" for a in ARMS) + " |")
+            L.append(f"| {pid} | " + " | ".join(cell(d[a]["gates"][g]) if a in d else "" for a in arms) + " |")
         L.append("")
     L.append("## Benchmark across arms: the median part at every gate\n")
     L.append("Each cell is the median over the six parts of each part's median-seed days, with a part whose median "
@@ -328,7 +341,7 @@ def tables(S) -> str:
              "many parts' median seeds reached the gate.\n")
     L.append("| Arm | " + " | ".join(f"{k} {lab[k]}" for k in keys) + " |")
     L.append("|---|" + "---|" * len(keys))
-    for a in ARMS:
+    for a in arms:
         row = [P.ARM_LABEL[a]]
         for g in keys:
             ms = [d[a]["gates"][g]["median"] for d in S["parts"].values() if a in d]
@@ -347,7 +360,7 @@ def tables(S) -> str:
              " | ".join(f"value of reaching {g} sooner" for g in gs) +
              f" | spend to {final} (median part) | qualification programs, all five years (median part) |")
     L.append("|---|" + "---|" * (3 * len(gs) + 2))
-    for a in ARMS:
+    for a in arms:
         row = [P.ARM_LABEL[a]]
         for g in gs:
             sq = sum(d[a]["gates"][g]["reached"] for d in S["parts"].values() if a in d)
@@ -391,7 +404,7 @@ def tables(S) -> str:
                  "first articles / design values / qualifications failed (median) | months sooner than "
                  f"conventional, {final} | median seed |")
         L.append("|---|" + "---|" * (len(keys) + 4))
-        for a in ARMS:
+        for a in arms:
             if a not in d:
                 continue
             x = d[a]
@@ -421,13 +434,15 @@ def fig_gates(S, path):
     from twin.parts6 import policies as P
     H, keys, lab = S["horizon_days"], S["gate_keys"], S["gate_labels"]
     fig, axs = plt.subplots(3, 2, figsize=(15, 13), sharex=True)
-    off = {a: (i - (len(ARMS) - 1) / 2) * 0.17 for i, a in enumerate(ARMS)}
+    arms = [a for a in ARMS if any(a in d for d in S["parts"].values())]
+    step = min(0.17, 0.84 / max(len(arms) - 1, 1))
+    off = {a: (i - (len(arms) - 1) / 2) * step for i, a in enumerate(arms)}
     for ax, (pid, d) in zip(axs.ravel(), S["parts"].items()):
         for j, g in enumerate(keys):
             y0 = len(keys) - 1 - j
             if j % 2 == 0:
                 ax.axhspan(y0 - 0.45, y0 + 0.45, color="#f6f6f6", lw=0, zorder=0)
-            for a in ARMS:
+            for a in arms:
                 if a not in d:
                     continue
                 gg = d[a]["gates"][g]
@@ -438,7 +453,7 @@ def fig_gates(S, path):
                 if lo is not None:
                     ax.plot([lo, hi], [y, y], color=c, lw=2.0, solid_capstyle="round", zorder=2)
                 if gg["median"] is not None:
-                    ax.plot(gg["median"], y, "o", color=c, ms=6.5, mec="white", mew=1.2, zorder=3)
+                    ax.plot(gg["median"], y, ARM_MK[a], color=c, ms=6.5, mec="white", mew=1.2, zorder=3)
                 else:
                     ax.plot(H + 25, y, ">", color=c, ms=5.5, mfc="white", mew=1.2, zorder=3)
         ax.set_yticks(range(len(keys)))
@@ -451,20 +466,22 @@ def fig_gates(S, path):
         _style(ax)
     for ax in axs[-1]:
         ax.set_xlabel("days from the day the money arrives", color="#666666")
-    hs = [plt.Line2D([], [], color=ARM_COL[a], marker="o", lw=2, mec="white", label=P.ARM_LABEL[a]) for a in ARMS]
+    hs = [plt.Line2D([], [], color=ARM_COL[a], marker=ARM_MK[a], lw=2, mec="white", label=P.ARM_LABEL[a])
+          for a in arms]
     hs.append(plt.Line2D([], [], color="#666666", marker=">", lw=0, mfc="white", label="median seed past the horizon"))
     hs.append(plt.Rectangle((0, 0), 1, 1, color="#666666", alpha=0.2, label="facility ready (day 60-100)"))
-    fig.legend(handles=hs, loc="lower center", ncol=6, fontsize=9.5, frameon=False)
+    fig.legend(handles=hs, loc="lower center", ncol=5 if len(arms) > 4 else 6, fontsize=9.5, frameon=False)
     fig.suptitle(f"Simulated: calendar days to each gate, six parts"
                  + (" outside aerospace" if S.get("wave") else "") + f", {S['runs']} campaigns (dot: median seed; "
                  f"line: 25th-75th percentile; {H:,}-day horizon)", fontsize=12.5, fontweight="bold",
                  color="#191919")
-    fig.tight_layout(rect=(0, 0.035, 1, 0.97))
+    fig.tight_layout(rect=(0, 0.05 if len(arms) > 4 else 0.035, 1, 0.97))
     fig.savefig(path, dpi=110)
     plt.close(fig)
 
 
-ARM_MK = {"pkgfn": "o", "bofn": "s", "gp": "D", "conventional": "^"}     # shape: identity beyond color
+ARM_MK = {"pkgfn": "o", "bofn": "s", "gp": "D", "conventional": "^",     # shape: identity beyond color
+          "random": "v", "sobol": "P", "random_conv": "X"}
 
 
 def fig_beside(S, A, path):
@@ -479,16 +496,18 @@ def fig_beside(S, A, path):
     waves = [("aerospace (#568, PR 580)", A), ("outside aerospace (this run)", S)]
     parts = [(w, pid, X["parts"][pid]) for w, X in waves for pid in X["parts"]]
     gs = [g for g in ("G4", "G5") if g in S["gate_keys"]]
-    fig, axs = plt.subplots(1, len(gs), figsize=(8.2 * len(gs), 10.5), sharey=True)
+    arms = [a for a in ARMS if any(a in d for _, _, d in parts)]
+    fig, axs = plt.subplots(1, len(gs), figsize=(8.2 * len(gs), 10.5 if len(arms) <= 4 else 13.5), sharey=True)
     axs = np.atleast_1d(axs)
-    off = {a: (i - (len(ARMS) - 1) / 2) * 0.19 for i, a in enumerate(ARMS)}
+    step = min(0.19, 0.86 / max(len(arms) - 1, 1))
+    off = {a: (i - (len(arms) - 1) / 2) * step for i, a in enumerate(arms)}
     n = len(parts)
     for ax, g in zip(axs, gs):
         for i, (w, pid, d) in enumerate(parts):
             y0 = n - 1 - i + (0.9 if i < 6 else 0.0)
             if i % 2 == 0:
                 ax.axhspan(y0 - 0.47, y0 + 0.47, color="#f6f6f6", lw=0, zorder=0)
-            for a in ARMS:
+            for a in arms:
                 if a not in d:
                     continue
                 gg = d[a]["gates"][g]
@@ -518,7 +537,7 @@ def fig_beside(S, A, path):
         axs[0].text(-0.02, (n + 0.45) if k == 0 else (n - 6 - 0.08), w, transform=axs[0].get_yaxis_transform(),
                     ha="right", va="bottom" if k == 0 else "top", fontsize=9.5, fontweight="bold", color="#455a64")
     hs = [plt.Line2D([], [], color=ARM_COL[a], marker=ARM_MK[a], lw=2, mec="white", ms=7, label=P.ARM_LABEL[a])
-          for a in ARMS]
+          for a in arms]
     hs.append(plt.Line2D([], [], color="#666666", marker=">", lw=0, mfc="white", label="median seed past the horizon"))
     hs.append(plt.Rectangle((0, 0), 1, 1, color="#666666", alpha=0.2, label="facility ready (day 60-100)"))
     fig.legend(handles=hs, loc="lower center", ncol=3, fontsize=9.5, frameon=False)
