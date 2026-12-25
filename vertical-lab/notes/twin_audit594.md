@@ -330,8 +330,9 @@ keeping the highest old values, the unequal starts and `XI`, and the incumbent o
 4. **How often pKGFN falls back on copper.** Issue 593 says rarely (3 of 48 at one checkpoint). Here it is 44-81 %, as
    bounds from the counters over every round-6 row. The counters can't separate the two cases, and issue 593's figure
    is a single checkpoint. Unresolved.
-5. **Whether the cap reaches GP-BO and SAASBO.** Issue 593 lists them at their 600-row cap. In the committed rows
-   they never pass 333 rows, so the freeze reaches only the networks. The code is the same; the reach differs.
+5. **Whether the cap reaches GP-BO and SAASBO.** Issue 593 lists them at their 600-row cap. In every committed run
+   where the cap applies, they stay below it (at most 187 rows, in rounds 2-3; round 6 runs are uncapped), so the
+   freeze reaches only the networks. The code is the same; the reach differs.
 6. **How much the fixed print settings matter.** Issue 593 lists the heuristic's under "lower". Here they are 4th,
    from truth probes: 8 % against 18 % of designs usable, and the Al-Mn-Cr-Zr reference at 0 against 0.77.
 7. **What can still be used.** Both say no claim that one planner beats another stands, and that lab comparisons
