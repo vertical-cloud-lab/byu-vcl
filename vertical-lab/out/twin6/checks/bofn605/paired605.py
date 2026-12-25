@@ -24,8 +24,9 @@ seed's T1 and T2), with these additions:
   trace at D gives what it would have reported had it stopped there, except for which designs count as failed
   rather than in flight (a design with nothing after D counts as failed at D).
 
-Writes ``DIR/paired605.json``, ``DIR/paired605.md``, ``DIR/paired605_al.png``, ``DIR/paired605_cu.png`` and
-``DIR/curves605.png``. Everything is simulated.
+Writes ``DIR/paired605.json``, ``DIR/paired605.md``, ``DIR/paired605_al.png`` and ``DIR/paired605_cu.png`` (the
+measures at the common day, every arm, random search included) and ``DIR/curves605.png`` (the best true utility against
+the day, every run). Everything is simulated.
 """
 from __future__ import annotations
 
@@ -46,7 +47,10 @@ import paired7 as P7  # noqa: E402
 ARMS = ("bofn7", "gpbo7", "random_uniform")
 P7.ARMS = ARMS
 P7.LABEL.update({"bofn7": "bofn7", "random_uniform": "random"})
-P7.COLOR.update({"bofn7": "#7b4fd6"})
+# the reference palette's first three categorical slots, in order (validated together: every pair passes the CVD and
+# normal-vision checks); gpbo7 keeps round 7's orange, random search moves off round 7's yellow, which is too close to
+# that orange for readers with full color vision (normal-vision separation 12.4 against a floor of 15)
+P7.COLOR.update({"bofn7": "#257de0", "gpbo7": "#f47230", "random_uniform": "#00b894"})
 PAIRS = (("bofn7", "gpbo7"), ("bofn7", "random_uniform"), ("gpbo7", "random_uniform"))
 COMMON = {}                     # (lab|seed) -> the common day (``common_days``), set by ``main``
 
@@ -300,6 +304,55 @@ def report(agg, pairs, runs):
         "Paired differences in best true utility")[0]
 
 
+def figure_common(runs, path, camp="flaime_al"):
+    """``paired7.figure`` at each seed's common day, with the recommended alloy's true utility added."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    metrics = [("best_true", "best true utility, new alloy tested"),
+               ("recommended_true", "true utility of the recommended alloy"),
+               ("failed_per_tested", "failed designs per alloy tested"), ("lots_per_tested", "powder lots per alloy tested")]
+    arms = [a for a in ARMS if any(r["policy"] == a for r in runs)]
+    labs = [lab for lab in P7.LABS if any(r["lab"] == lab for r in runs)]
+    fig, axs = plt.subplots(len(metrics), len(labs), figsize=(3.8 * len(labs), 2.35 * len(metrics)), dpi=150,
+                            squeeze=False)
+    for j, lab in enumerate(labs):
+        days = sorted({round(r["at_common_day"][camp]["day"]) for r in runs if r["lab"] == lab and r.get("at_common_day")})
+        for i, (m, title) in enumerate(metrics):
+            ax = axs[i, j]
+            for s_ in sorted({r["seed"] for r in runs if r["lab"] == lab}):    # a thin line joins a seed's arms
+                ys = []
+                for a in arms:
+                    r = next((r for r in runs if (r["lab"], r["policy"], r["seed"]) == (lab, a, s_)), None)
+                    v = (r.get("at_common_day") or {}).get(camp, {}).get(m) if r else None
+                    ys.append(np.nan if v is None else v)
+                ax.plot(range(len(arms)), ys, color="#d0d0d0", lw=1, zorder=1)
+            for x, a in enumerate(arms):
+                vs = [r["at_common_day"][camp][m] for r in runs if r["lab"] == lab and r["policy"] == a
+                      and r.get("at_common_day") and r["at_common_day"][camp].get(m) is not None]
+                if vs:
+                    ax.scatter([x] * len(vs), vs, s=36, color=P7.COLOR[a], edgecolor="white", linewidth=1.5, zorder=3)
+                    ax.plot([x - 0.22, x + 0.22], [np.mean(vs)] * 2, color="#191919", lw=2, zorder=4)
+            ax.set_xticks(range(len(arms)))
+            ax.set_xlim(-0.5, len(arms) - 0.5)
+            ax.set_xticklabels([P7.LABEL[a] for a in arms], fontsize=7.5, color="#191919")
+            ax.tick_params(axis="y", labelsize=7, colors="#666666")
+            ax.set_title(f"{P7.LAB_LABEL[lab]} (day {', '.join(map(str, days))}): {title}", fontsize=7.5,
+                         color="#191919", loc="left")
+            for sp_ in ("top", "right"):
+                ax.spines[sp_].set_visible(False)
+            for sp_ in ("left", "bottom"):
+                ax.spines[sp_].set_color("#e6e6e6")
+            ax.grid(axis="y", color="#e6e6e6", lw=0.6)
+            ax.set_axisbelow(True)
+    fig.suptitle(f"Paired check, {'aluminum' if camp == 'flaime_al' else 'copper'}, at each seed's common day: dots are "
+                 "seeds (lines join a seed's arms), bars are means. Simulated.", fontsize=8.5, color="#191919", x=0.01,
+                 ha="left")
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
 def curves(runs, path):
     import matplotlib
     matplotlib.use("Agg")
@@ -369,8 +422,8 @@ def main(argv):
     agg, pairs = aggregate(done)
     (outdir / "paired605.json").write_text(json.dumps(dict(runs=runs, agg=agg, pairs=pairs), indent=1, default=float))
     (outdir / "paired605.md").write_text(report(agg, pairs, runs))
-    P7.figure(done, outdir / "paired605_al.png")
-    P7.figure(done, outdir / "paired605_cu.png", camp="onr_cu")
+    figure_common(done, outdir / "paired605_al.png")
+    figure_common(done, outdir / "paired605_cu.png", camp="onr_cu")
     curves(done, outdir / "curves605.png")
     print(report(agg, pairs, runs))
 
