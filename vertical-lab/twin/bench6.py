@@ -428,9 +428,11 @@ def make_policies(name, seed):
     from twin.opt import expert6
     from twin.opt import gpbo_ga                  # issue 591: the planners that optimize their acquisition
     from twin.opt import net_ga
+    from twin.opt import bo7                      # issue 591, round 7: BoTorch's models of what the lab measures
     return {k: (saas6.make(v, k, seed) if v in saas6.POLICIES else
                 expert6.make(v, k, seed) if v in expert6.POLICIES else
                 gpbo_ga.make(v, k, seed) if v in gpbo_ga.POLICIES else
+                bo7.make(v, k, seed) if v in bo7.POLICIES else
                 net_ga.make(v, k, seed) if v in net_ga.POLICIES else net6.make6(v, k, seed))
             for k, v in pol_names(name).items()}
 

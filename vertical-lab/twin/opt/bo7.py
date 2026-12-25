@@ -1,0 +1,708 @@
+"""Round 7 of GP-BO and SAASBO (issue 591): BoTorch's own models of what the lab measures, with failures handled.
+
+``gpbo_ga`` (issue 591's first pass) searched the whole design space exactly, but its model was the old one: one GP
+from the design to the planner's own score, a score that is 0 below the 0.995 density bar, so in the automated lab's
+first year most rows were 0, failed designs entered as 0 as well, and EI peaked where the GP knew least, at the
+settings' limits. ``gpbo7`` and ``saasbo7`` keep ``gpbo_ga``'s search (``acqopt.optimize``: the GA and the gradient
+polish, every limit exact, the lab's 0.001 wt% grid, net3's distances) and change the model and the acquisition:
+
+* **The measured quantities, one model each** (BoTorch ``SingleTaskGP``s in a ``ModelListGP``): for aluminum the
+  tensile yield strength, log elongation, log porosity (1 - the reported density, the lower of Archimedes and the
+  section) and log crack density; for copper the same and the log 30-day corrosion rate. Each is trained on the
+  planner's own measurements of every part that has one, at the composition, the lot's atomizer settings and the
+  part's own print or deposit settings. A build that missed the density gate has no tensile result, but it has a
+  density, so it teaches the density model where parts come out porous. The score's other terms (the mineral
+  burden, Ni) are known functions of the composition and are computed, not modelled.
+* **The score is a BoTorch objective** (``GenericMCObjective``: the planner's own utility, ``policies.al_obs_utility``
+  or ``cu_obs_utility``, evaluated on posterior samples), and **the density bar and crack-free rule are outcome
+  constraints** of ``qLogNoisyExpectedImprovement`` (``constraints=``), so the zeros below the bar never enter a
+  model: the bar is a constraint on a quantity the models learn smoothly. The incumbent is qLogNEI's own noisy one
+  over the designs tested, and designs in flight are ``X_pending`` (``incremental=True``: they join the baseline, so
+  a candidate is valued by what it adds to them).
+* **Could it be made at all** is a separate model: a GP classifier (BoTorch ``SingleTaskVariationalGP`` with
+  gpytorch's ``BernoulliLikelihood``) on every lot, labelled made if it gave the powder its next step needs (a print
+  for aluminum, a screening deposit for copper), on the composition and the atomizer settings. A failure with no
+  measurement (every atomizer run failed, too little powder) goes there and nowhere else. The acquisition is
+  ``log qLogNEI + log P(made) - log cost``: expected improvement with unknown constraints (Gelbart, Snoek and Adams
+  2014; Gardner et al. 2014), per dollar (the cost line of ``acqopt.CostModel``, the only custom piece).
+* **The mineral-burden cap** (``MBS_CAP``): the planner's utility is 0 above MBS 0.174 by a rule the lab knows
+  (USGS prices and import reliance), and MBS is linear in the amounts, so it is a linear limit of the search, exact
+  like the others.
+* **Refits at growing intervals** (``REFIT_GROWTH``): a model's hyperparameters are refitted when its rows have
+  grown by 10 % since the last fit (and at the first ``REFIT_MIN`` rows); in between, new rows are added with
+  ``condition_on_observations``, which keeps the hyperparameters and updates the posterior. The old planners refitted
+  every four rows, the cost that made issue 591's estimate of 14,000 to 48,000 hours a run.
+
+``saasbo7`` is the same with each quantity model a ``SaasFullyBayesianSingleTaskGP`` fitted by
+``fit_fully_bayesian_model_nuts`` (BoTorch's defaults), so it differs from ``gpbo7`` only in the model. Between NUTS
+refits its new rows are added with ``condition_on_observations``, which conditions every draw.
+
+Everything else is ``gpbo_ga``'s (``gpbo_ga._Opt``): the old planner's start until the models can rank designs,
+pending work and failures from the engine by design id, the batch of three picks a decision (each pick joins
+``X_pending`` before the next, BoTorch's sequential greedy batch), net3's distances, thinking time from a law.
+Everything is simulated.
+"""
+from __future__ import annotations
+
+import math
+import os
+import time
+import warnings
+
+import numpy as np
+
+from twin import policies as P1
+from twin import usgs
+from twin.opt import acqopt as AO
+from twin.opt import gpbo_ga as GG
+from twin.opt import policies2 as P2
+from twin.opt import policies3 as P3
+
+POLICIES = ("gpbo7", "saasbo7")
+WHY = "qLogNEI on the measured quantities (density bar and cracks as constraints) x P(made) per $"
+
+# measured quantities: (name, how the planner's reading becomes the model's output)
+LOG_POR_FLOOR = 1e-4            # log(max(1 - density, 1e-4)): Archimedes' floor reading is 1.0
+CRACK_OFF = 0.01                # log(crack + 0.01): the section reports 0 below 0.02 mm/mm^2
+EL_FLOOR = 0.05
+AL_OUT = ("ys", "log_el", "log_por", "log_crack")
+CU_OUT = ("ys", "log_el", "log_rate", "log_por", "log_crack")
+AL_DENSE, CU_DENSE = 0.995, 0.99        # the planners' density bars (policies.al_obs_utility, cu_obs_utility)
+CRACK_FREE = 0.05                       # crack-free: crack density below 0.05 (policies2.Base2.observed)
+AL_MBS_MAX = 0.174                      # policies.al_obs_utility: 0 above this mineral-burden score
+PRINT_G, SCREEN_G = 30.0, 450.0         # powder a lot needs for its next step (policies2.Base2.advance2)
+
+
+def _t():
+    import torch
+    return torch
+
+
+def mbs_row(dom) -> np.ndarray:
+    """MBS_lin as a row over the domain's amounts (wt%): sum_i NIR_i (c_i / c_base) w_i / 100 (``usgs.mineral_burden``,
+    linear in the amounts; elements without a USGS price count 0, as there)."""
+    base = dom.space.balance
+    cb = usgs.price(base, "2024")
+    r = np.zeros(dom.E)
+    for i, e in enumerate(dom.elements):
+        c = usgs.price(e, "2024")
+        if c is None or cb is None:
+            continue
+        r[i] = usgs.nir(e, "2025") * (c / cb) / 100.0
+    return r
+
+
+def cmdri_row(dom) -> np.ndarray:
+    base = dom.space.balance
+    cb = usgs.price(base, "2024")
+    r = np.zeros(dom.E)
+    for i, e in enumerate(dom.elements):
+        c = usgs.price(e, "2024")
+        if c is None or cb is None:
+            continue
+        r[i] = usgs.nir(e, "2025") * math.log10(1.0 + c / cb) / 100.0
+    return r
+
+
+def add_cap(dom, row, cap: float, label: str):
+    """A linear limit ``row . w <= cap`` on the amounts (wt%), checked exactly like the others (``Domain``'s caps)."""
+    dom.A = np.vstack([dom.A, np.asarray(row, float)[None]])
+    dom.b = np.append(dom.b, float(cap))
+    dom.cap_labels = list(dom.cap_labels) + [label]
+    dom.labels = ["bounds", "floor", "k_range"] + dom.cap_labels + (dom.cu_rules if dom.cu else []) + ["process"]
+    dom.m = len(dom.labels)
+    return dom
+
+
+# ================================================================================================== the data
+class Data:
+    """What the planner has measured, as model rows (unit coordinates: amounts over bounds and settings on their unit
+    range, alphabetical, ``Domain.to_unit``). ``q[name]``: (X, Y) per measured quantity; ``made``: (X, y) per lot on
+    the composition and the atomizer settings; ``base``: the designs tested (each at the settings its result was made
+    at), qLogNEI's baseline; ``obs``: the planner's own utilities of those, for the log."""
+
+    def __init__(self, names):
+        self.q = {k: ([], []) for k in names}
+        self.made = ([], [])
+        self.base = []
+        self.obs = []
+        self.lot_ids = []
+
+
+def _z(dom, design, proc=None):
+    z = dom.from_design(design)
+    if proc:
+        for j, v in enumerate(dom.proc):
+            if proc.get(v.name) is not None:
+                z[dom.E + j] = float(proc[v.name])
+    return z
+
+
+def data_al(pol, v, dom) -> Data:
+    D = Data(AL_OUT)
+    lots = v["lots"]
+    for lid, L in lots.items():
+        if L.get("gas"):
+            continue
+        z = _z(dom, v["design_inputs"][L["design"]], L.get("proc"))
+        D.made[0].append(dom.to_unit(z)[0])
+        D.made[1].append(1.0 if float(L["measured"].get("cut_g") or 0.0) >= PRINT_G else 0.0)
+        D.lot_ids.append(lid)
+    tested = {t["build"]: t for t in v["tests"] if t.get("build") is not None}
+    for bid, B in v["builds"].items():
+        L = lots.get(B["lot"]) or {}
+        des = v["design_inputs"][B["design"]]
+        i = int(B.get("bars_at", 0))
+        m = B["measured"][i]
+        proc = dict(L.get("proc") or {})
+        proc.update({k: x for k, x in (m.get("params") or {}).items() if k not in proc})
+        z = _z(dom, des, proc)
+        x = dom.to_unit(z)[0]
+        rho = float(m["rel_density"])
+        D.q["log_por"][0].append(x)
+        D.q["log_por"][1].append(math.log(max(1.0 - rho, LOG_POR_FLOOR)))
+        D.q["log_crack"][0].append(x)
+        D.q["log_crack"][1].append(math.log(max(float(m["crack_density"]), 0.0) + CRACK_OFF))
+        t = tested.get(bid)
+        if t is not None:
+            tm = t["measured"]
+            D.q["ys"][0].append(x)
+            D.q["ys"][1].append(float(tm["ys_MPa"]))
+            D.q["log_el"][0].append(x)
+            D.q["log_el"][1].append(math.log(max(float(tm["el_pct"]), EL_FLOOR)))
+            D.base.append(x)
+            D.obs.append(P1.al_obs_utility(tm["ys_MPa"], tm["el_pct"], v["designs"][B["design"]], rho,
+                                           float(m["crack_density"]) < CRACK_FREE))
+    return D
+
+
+def data_cu(pol, v, dom) -> Data:
+    D = Data(CU_OUT)
+    lots = v["lots"]
+    for lid, L in lots.items():
+        if L.get("gas"):
+            continue
+        z = _z(dom, v["design_inputs"][L["design"]], L.get("proc"))
+        D.made[0].append(dom.to_unit(z)[0])
+        cut = float(L["measured"].get("cut_g") or 0.0)
+        D.made[1].append(1.0 if cut >= SCREEN_G or L.get("_stage") not in (None, "new") else 0.0)
+        D.lot_ids.append(lid)
+    for did, Dp in v["deposits"].items():
+        if Dp.get("lot") is None:
+            continue
+        L = lots.get(Dp["lot"]) or {}
+        des = v["design_inputs"][Dp["design"]]
+        for j, m in enumerate(Dp["measured"]):
+            proc = dict(L.get("proc") or {})
+            proc.update({k: x for k, x in (m.get("params") or {}).items() if k not in proc})
+            x = dom.to_unit(_z(dom, des, proc))[0]
+            D.q["log_por"][0].append(x)
+            D.q["log_por"][1].append(math.log(max(1.0 - float(m["rel_density"]), LOG_POR_FLOOR)))
+            D.q["log_crack"][0].append(x)
+            D.q["log_crack"][1].append(math.log(max(float(m["crack_density"]), 0.0) + CRACK_OFF))
+        if Dp["mode"] == "blown_large" and isinstance(Dp.get("tensile"), dict) and isinstance(Dp.get("immersion"), dict):
+            m = Dp["measured"][0]
+            proc = dict(L.get("proc") or {})
+            proc.update({k: x for k, x in (m.get("params") or {}).items() if k not in proc})
+            x = dom.to_unit(_z(dom, des, proc))[0]
+            T, I = Dp["tensile"], Dp["immersion"]
+            D.q["ys"][0].append(x)
+            D.q["ys"][1].append(float(T["ys_MPa"]))
+            D.q["log_el"][0].append(x)
+            D.q["log_el"][1].append(math.log(max(float(T["el_pct"]), EL_FLOOR)))
+            D.q["log_rate"][0].append(x)
+            D.q["log_rate"][1].append(math.log(max(float(I["rate30_um_yr"]), 0.01)))
+            D.base.append(x)
+            comp = v["designs"][Dp["design"]]
+            D.obs.append(P1.cu_obs_utility(T["ys_MPa"], T["el_pct"], I["rate30_um_yr"], comp.get("Ni", 0),
+                                           float(m["rel_density"]), float(m["crack_density"]) < CRACK_FREE,
+                                           **({"ref_rate": pol.cu_ref_rate(v)} if hasattr(pol, "cu_ref_rate") else {})))
+    return D
+
+
+# ================================================================================================== the models
+class Fit:
+    """One measured quantity's model, refitted at growing intervals and conditioned on new rows in between.
+
+    ``kind='gp'``: BoTorch's ``SingleTaskGP`` (its default kernel and priors, ``Standardize``), fitted by
+    ``fit_gpytorch_mll``; new rows by ``condition_on_observations``. ``kind='saas'``: ``SaasFullyBayesianSingleTaskGP``
+    fitted by ``fit_fully_bayesian_model_nuts`` at BoTorch's defaults; new rows by ``condition_on_observations`` (every
+    draw conditioned). A refit when the rows have grown by ``growth`` since the last (and always below
+    ``n_min`` rows); ``growth=0`` refits at every new row."""
+
+    def __init__(self, name, kind="gp", growth=0.10, n_min=8, seed=0):
+        self.name, self.kind, self.growth, self.n_min, self.seed = name, kind, float(growth), int(n_min), int(seed)
+        self.model = None
+        self.X = self.Y = None
+        self.n_fit = 0
+        self.log = []                 # (rows, what, seconds)
+        self.mcmc = None
+
+    def _new(self, X, Y):
+        torch = _t()
+        from botorch.models.transforms import Normalize, Standardize
+        d = X.shape[1]
+        bounds = torch.stack([torch.zeros(d, dtype=torch.double), torch.ones(d, dtype=torch.double)])
+        if self.kind == "saas":
+            from botorch.models.fully_bayesian import SaasFullyBayesianSingleTaskGP
+            return SaasFullyBayesianSingleTaskGP(X, Y, input_transform=Normalize(d, bounds=bounds),
+                                                 outcome_transform=Standardize(1))
+        from botorch.models import SingleTaskGP
+        return SingleTaskGP(X, Y, input_transform=Normalize(d, bounds=bounds), outcome_transform=Standardize(1))
+
+    def _fit(self, X, Y):
+        torch = _t()
+        t0 = time.perf_counter()
+        torch.manual_seed(self.seed * 7919 + self.n_fit)
+        m = self._new(X, Y)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            if self.kind == "saas":
+                from botorch.fit import fit_fully_bayesian_model_nuts
+                fit_fully_bayesian_model_nuts(m, disable_progbar=True)
+            else:
+                from botorch.fit import fit_gpytorch_mll
+                from gpytorch.mlls import ExactMarginalLogLikelihood
+                fit_gpytorch_mll(ExactMarginalLogLikelihood(m.likelihood, m))
+        m.eval()
+        self.n_fit_rows = len(X)
+        self.n_fit += 1
+        self.log.append((len(X), "fit", round(time.perf_counter() - t0, 4)))
+        return m
+
+    def _rebuild(self, X, Y):
+        """All rows, the last fit's hyperparameters kept (a fallback if conditioning fails; a SAAS model is refitted)."""
+        if self.kind == "saas":
+            return self._fit(X, Y)
+        t0 = time.perf_counter()
+        m = self._new(X, Y)
+        m.load_state_dict(self.model.state_dict(), strict=False)
+        m.eval()
+        self.log.append((len(X), "rebuild", round(time.perf_counter() - t0, 4)))
+        return m
+
+    def update(self, X, Y):
+        """The model for rows (X, Y): refit, condition or keep. Returns what was done ('fit', 'cond', 'rebuild',
+        'same')."""
+        torch = _t()
+        X = torch.as_tensor(np.asarray(X, float), dtype=torch.double)
+        Y = torch.as_tensor(np.asarray(Y, float), dtype=torch.double).reshape(-1, 1)
+        n = len(X)
+        prev = self.X
+        append = prev is not None and n >= len(prev) and torch.equal(X[:len(prev)], prev) and \
+            torch.equal(Y[:len(prev)], self.Y)
+        if self.model is not None and append and n == len(prev):
+            return "same"
+        need = self.model is None or not append or n < self.n_min or \
+            n >= math.ceil(self.n_fit_rows * (1.0 + self.growth)) or self.growth <= 0
+        if need:
+            self.model = self._fit(X, Y)
+            what = "fit"
+        else:
+            t0 = time.perf_counter()
+            Xn, Yn = X[len(prev):], Y[len(prev):]
+            try:
+                with torch.no_grad():
+                    self.model.posterior(Xn[:1])             # the prediction caches conditioning needs
+                    m = self.model.condition_on_observations(Xn, Yn)
+                m.eval()
+                self.model = m
+                what = "cond"
+                self.log.append((n, "cond", round(time.perf_counter() - t0, 4)))
+            except Exception:                                 # noqa: BLE001 (a failed update: rebuild with the same hyperparameters)
+                self.model = self._rebuild(X, Y)
+                what = "rebuild"
+        self.X, self.Y = X, Y
+        return what
+
+    def hyper(self) -> dict:
+        m = self.model
+        out = dict(n=int(len(self.X)), n_fit_rows=int(getattr(self, "n_fit_rows", 0)))
+        try:
+            ls = m.covar_module.lengthscale if hasattr(m.covar_module, "lengthscale") else \
+                m.covar_module.base_kernel.lengthscale
+            out["ls"] = ls.detach().reshape(-1, ls.shape[-1]).median(0).values.tolist()
+            out["noise"] = float(m.likelihood.noise.detach().reshape(-1).median())
+        except Exception:                                     # noqa: BLE001
+            pass
+        return out
+
+
+class MadeModel:
+    """P(the lot gives the powder its next step needs | composition, atomizer settings): a GP classifier, BoTorch's
+    ``SingleTaskVariationalGP`` with gpytorch's ``BernoulliLikelihood`` (probit), every training row an inducing point
+    up to ``M``, fitted by ``fit_gpytorch_mll`` on the variational ELBO. Refitted when its rows have grown by
+    ``growth`` (or at a first failure); between refits new rows are not yet in it (a variational GP has no exact
+    conditioning). Before the first failure there is nothing to learn: P = 1."""
+
+    M = 128
+
+    def __init__(self, cols, growth=0.10, seed=0):
+        self.cols, self.growth, self.seed = list(cols), float(growth), int(seed)
+        self.model = None
+        self.n_fit_rows = 0
+        self.n_fail_fit = 0
+        self.log = []
+
+    def update(self, X, y):
+        torch = _t()
+        X = np.asarray(X, float)
+        y = np.asarray(y, float)
+        n, nf = len(y), int((y < 0.5).sum())
+        if nf == 0:
+            self.model = None
+            return "none"
+        if self.model is not None and n < math.ceil(self.n_fit_rows * (1 + self.growth)) and \
+                not (self.n_fail_fit == 0 and nf > 0):
+            return "same"
+        from botorch.fit import fit_gpytorch_mll
+        from botorch.models import SingleTaskVariationalGP
+        from botorch.models.transforms import Normalize
+        from gpytorch.likelihoods import BernoulliLikelihood
+        from gpytorch.mlls import VariationalELBO
+        t0 = time.perf_counter()
+        torch.manual_seed(self.seed * 104729 + n)
+        Xt = torch.as_tensor(X[:, self.cols], dtype=torch.double)
+        yt = torch.as_tensor(y, dtype=torch.double).reshape(-1, 1)
+        d = Xt.shape[1]
+        bounds = torch.stack([torch.zeros(d, dtype=torch.double), torch.ones(d, dtype=torch.double)])
+        m = SingleTaskVariationalGP(Xt, yt, likelihood=BernoulliLikelihood(), num_outputs=1,
+                                    inducing_points=min(n, self.M), input_transform=Normalize(d, bounds=bounds))
+        mll = VariationalELBO(m.likelihood, m.model, num_data=n)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            try:
+                fit_gpytorch_mll(mll)
+            except Exception:                                  # noqa: BLE001
+                pass
+        m.eval()
+        self.model, self.n_fit_rows, self.n_fail_fit = m, n, nf
+        self.log.append((n, nf, round(time.perf_counter() - t0, 4)))
+        return "fit"
+
+    def log_p(self, X):
+        """log P(made) at unit rows X (N, d), differentiable."""
+        torch = _t()
+        if self.model is None:
+            return torch.zeros(X.shape[0], dtype=X.dtype)
+        post = self.model.posterior(X[:, self.cols])
+        mu = post.mean.reshape(-1)
+        var = post.variance.reshape(-1)
+        return torch.special.log_ndtr(mu / torch.sqrt(1.0 + var))
+
+
+# ================================================================================================== the acquisition
+def _desir_t(x, lo, hi):
+    return ((x - lo) / (hi - lo)).clamp(0.0, 1.0)
+
+
+class Acq:
+    """The acquisition ``acqopt.optimize`` maximizes: log qLogNEI(x | baseline, pending) + log P(made | x) - log cost(x),
+    qLogNEI (BoTorch, ``incremental=True``) on the quantity models, the planner's utility as the objective and the
+    density bar and crack-free rule as constraints (``eta`` = 1e-3 of each constraint's scale, BoTorch's default
+    temperature). Exact values for designs in their own units (``__call__``), differentiable ones in alphabetical unit
+    coordinates (``torch_unit``)."""
+
+    kind = "qlognei_made_per_usd"
+    MC = 64
+    PRUNE_PENDING = True
+
+    def __init__(self, campaign, models, base, pending, made, cost, dom, seed=0, ref_rate=9.0, mc=None):
+        torch = _t()
+        from botorch.acquisition.logei import qLogNoisyExpectedImprovement
+        from botorch.acquisition.objective import GenericMCObjective
+        from botorch.models.model_list_gp_regression import ModelListGP
+        from botorch.sampling import SobolQMCNormalSampler
+        self.dom, self.cost, self.made, self.campaign = dom, cost, made, campaign
+        self.n_eval = 0
+        al = campaign == "flaime_al"
+        names = AL_OUT if al else CU_OUT
+        ix = {k: i for i, k in enumerate(names)}
+        hi = torch.as_tensor(dom.hi, dtype=torch.double)
+        crow = torch.as_tensor(cmdri_row(dom), dtype=torch.double)
+        ni = dom.ix.get("Ni")
+        ref_c = usgs.mineral_burden({"Al": 89.65, "Si": 10.0, "Mg": 0.35})["cmdri_log"]
+
+        def objective(Z, X=None):
+            ys = Z[..., ix["ys"]]
+            el = torch.exp(Z[..., ix["log_el"]])
+            if al:
+                w = X[..., :dom.E] * hi
+                cm = (w * crow).sum(-1)
+                dc = _desir_t(1.5 * ref_c - cm, 0.0, 1.5 * ref_c)
+                u = (_desir_t(ys, 150.0, 400.0) * _desir_t(el, 2.0, 15.0) * dc).clamp_min(0.0) ** (1.0 / 3.0)
+            else:
+                rate = torch.exp(Z[..., ix["log_rate"]])
+                w_ni = X[..., ni] * hi[ni]
+                u = (_desir_t(ys, 100.0, 400.0) * _desir_t(el, 5.0, 35.0)
+                     * _desir_t(3.0 * ref_rate - rate, 0.0, 2.5 * ref_rate)
+                     * _desir_t(30.0 - w_ni, 0.0, 30.0)).clamp_min(0.0) ** 0.25
+            return u
+
+        lp = math.log(1.0 - (AL_DENSE if al else CU_DENSE))
+        lc = math.log(CRACK_FREE + CRACK_OFF)
+        cons = [lambda Z: Z[..., ix["log_por"]] - lp, lambda Z: Z[..., ix["log_crack"]] - lc]
+        self.model = ModelListGP(*[models[k] for k in names])
+        Xb = torch.as_tensor(np.asarray(base, float), dtype=torch.double).reshape(-1, dom.d)
+        Xp = torch.as_tensor(np.asarray(pending, float), dtype=torch.double).reshape(-1, dom.d)
+        obj = GenericMCObjective(objective)
+        self.n_base, self.n_pend0 = int(len(Xb)), int(len(Xp))
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            if len(Xp) and self.PRUNE_PENDING:
+                # designs in flight that are (almost) never the best of the baseline and the designs in flight under
+                # the posterior add nothing to the incumbent: BoTorch's own pruning (``prune_inferior_points``, as
+                # ``prune_baseline`` does for the baseline), on both sets together, before they become X_pending
+                from botorch.acquisition.utils import prune_inferior_points
+                both = torch.cat([Xb, Xp])
+                torch.manual_seed(int(seed) % (1 << 31))
+                kept = prune_inferior_points(model=self.model, X=both, objective=obj, constraints=cons)
+                keep = (kept.unsqueeze(1) == Xp.unsqueeze(0)).all(-1).any(0)
+                Xp = Xp[keep]
+            self.sampler = SobolQMCNormalSampler(sample_shape=torch.Size([int(mc or self.MC)]), seed=int(seed))
+            self.acqf = qLogNoisyExpectedImprovement(model=self.model, X_baseline=Xb, sampler=self.sampler,
+                                                     objective=obj, constraints=cons, eta=1e-3,
+                                                     X_pending=Xp if len(Xp) else None, prune_baseline=True,
+                                                     cache_root=True, incremental=True)
+        self.n_pend = int(len(Xp))
+        self.n_base_kept = int(self.acqf.X_baseline.shape[-2]) if hasattr(self.acqf, "X_baseline") else None
+
+    def torch_unit(self, X):
+        torch = _t()
+        self.n_eval += len(X)
+        hi = torch.as_tensor(self.dom.hi, dtype=X.dtype)
+        v = self.acqf(X.unsqueeze(-2))
+        return v + self.made.log_p(X) - torch.log(self.cost.torch(X[:, :self.dom.E] * hi))
+
+    def __call__(self, Z, chunk: int = 256) -> np.ndarray:
+        torch = _t()
+        Z = np.atleast_2d(np.asarray(Z, float))
+        U = self.dom.to_unit(Z)
+        out = np.empty(len(Z))
+        with torch.no_grad(), warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for i in range(0, len(Z), chunk):
+                X = torch.as_tensor(U[i:i + chunk], dtype=torch.double)
+                out[i:i + chunk] = self.torch_unit(X).numpy()
+        return out
+
+    def parts(self, Z) -> dict:
+        torch = _t()
+        Z = np.atleast_2d(np.asarray(Z, float))
+        X = torch.as_tensor(self.dom.to_unit(Z), dtype=torch.double)
+        with torch.no_grad(), warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            nei = self.acqf(X.unsqueeze(-2)).numpy()
+            lpm = self.made.log_p(X).numpy()
+            post = self.model.posterior(X)
+            mu = post.mean.numpy()
+            sd = post.variance.clamp_min(0).sqrt().numpy()
+        return dict(log_nei=nei, log_p_made=lpm, cost=self.cost(Z), mu=mu, sd=sd,
+                    log_ei=nei)
+
+
+# ================================================================================================== the planners
+class _BO7(GG._Opt):
+    """``gpbo_ga._Opt``'s search with this module's models and acquisition (see the module docstring)."""
+
+    KIND = "gp"                       # the quantity models: 'gp' (SingleTaskGP) or 'saas' (SAAS, NUTS)
+    # the search: gpbo_ga's GA and polish at a third of its evaluations (qLogNEI costs more per design than the old
+    # analytic EI; round 7's step 4 compares search budgets and BoTorch's mixed optimizer on frozen decision points)
+    GA = dict(pop=64, gens=30, n_seed=12, polish_top=2, polish_rand=2, polish_iter=60)
+    REFIT_GROWTH = 0.10               # refit a model's hyperparameters when its rows have grown by this share
+    REFIT_MIN = 8                     # and at every new row below this many
+    MBS_CAP = True                    # aluminum: the mineral-burden limit as a linear limit of the search
+    N_MIN_TESTS = 3                   # designs tested before the models rank designs (the old start until then)
+    MC = 128
+
+    def _setup_opt(self):
+        first = getattr(self, "dom", None) is None
+        super()._setup_opt()
+        if first:
+            if self.al and self.MBS_CAP:
+                add_cap(self.dom, mbs_row(self.dom), AL_MBS_MAX, f"MBS <= {AL_MBS_MAX}")
+            names = AL_OUT if self.al else CU_OUT
+            self.fits = {k: Fit(k, self.KIND, self.REFIT_GROWTH, self.REFIT_MIN, seed=int(self.seed) * 31 + i)
+                         for i, k in enumerate(names)}
+            self.made_m = MadeModel(list(range(self.dom.E + 3)), self.REFIT_GROWTH, seed=int(self.seed))
+            self.counts.update(fit=0, cond=0, rebuild=0, made_fit=0)
+        self.node = getattr(self, "node", None)
+        if self.node is not None:
+            self.node.max_n = None
+
+    def _informative(self, v):
+        """Whether the models can rank designs: at least ``N_MIN_TESTS`` designs tested (their measured quantities;
+        the score may still be 0 everywhere), the initial designs made."""
+        if self.init is None or self.init:
+            return False
+        n = len(v["tests"]) if self.al else sum(
+            1 for D in v["deposits"].values() if D["mode"] == "blown_large" and isinstance(D.get("tensile"), dict)
+            and isinstance(D.get("immersion"), dict))
+        return n >= self.N_MIN_TESTS
+
+    def data(self, v) -> Data:
+        return data_al(self, v, self.dom) if self.al else data_cu(self, v, self.dom)
+
+    def update_models(self, D: Data):
+        what = {}
+        for k, f in self.fits.items():
+            X, Y = D.q[k]
+            if not len(X):
+                return None
+            w = f.update(np.array(X), np.array(Y))
+            what[k] = w
+            if w in ("fit", "cond", "rebuild"):
+                self.counts[w] += 1
+                self._charge_fit(w, len(X))
+        mw = self.made_m.update(np.array(D.made[0]) if D.made[0] else np.zeros((0, self.dom.d)),
+                                np.array(D.made[1]))
+        if mw == "fit":
+            self.counts["made_fit"] += 1
+        what["made"] = mw
+        return what
+
+    def _charge_fit(self, what, n):
+        led = getattr(self, "think", None)
+        if led is None:
+            return
+        from twin.opt import think6
+        d = self.dom.d
+        if what == "fit":
+            think6.charge(led, "fit", think6.nuts_s(n, d) if self.KIND == "saas" else think6.map_fit_s(n, d))
+        else:
+            think6.charge(led, "rebuild", think6.rebuild_s(n, d))
+
+    def cu_ref_rate(self, v):
+        return 9.0
+
+    def propose(self, v, n):
+        self._setup_opt()
+        if self.OLD_START and not self._informative(v):
+            self.counts["old_start"] = self.counts.get("old_start", 0) + 1
+            return P3.GPBO3.propose(self, v, n)
+        self.advance2(v)
+        acts = self.take(n)
+        if len(acts) >= n or not self.can_start_new(v):
+            return acts[:n]
+        obs = self.observed(v)
+        inflight, failed = self.work_state(v, obs, acts)
+        self.counts["failed"], self.counts["inflight"] = len(failed), len(inflight)
+        state = (len(obs), len(v["builds"]) if self.al else len(v["deposits"]), len(v["lots"]), tuple(inflight))
+        if getattr(self, "_cache_state", None) == state and self._cache:
+            return acts + [dict(a) for a in self._cache[:n - len(acts)]]
+        t0 = time.perf_counter()
+        D = self.data(v)
+        what = self.update_models(D)
+        if what is None:
+            return P3.GPBO3.propose(self, v, n)
+        t_fit = time.perf_counter() - t0
+        dom = self.dom
+        Zp = [dom.from_design(v["design_inputs"][d]) for d in inflight]
+        Xp = dom.to_unit(np.array(Zp)) if Zp else np.zeros((0, dom.d))
+        cost = AO.CostModel.from_view(self, v, dom, self.opt_rng)
+        # net3's distances from every design started (made, failed or in flight) and from the decision's picks
+        started = sorted({L["design"] for L in v["lots"].values()} | set(inflight) | {d for d, _ in obs}, key=str)
+        U_made = dom.comp_u(np.array([dom.from_design(v["design_inputs"][d]) for d in started])) if started else \
+            np.zeros((0, dom.E))
+        seedZ = self._seeds(v, obs)
+        n0 = len(acts)
+        picked, picks = [], []
+        n_eval = n_ga = n_pol = n_search = 0
+        pend = list(Xp)
+        for i in range(self.N_PICK):
+            acq = Acq(self.key, {k: f.model for k, f in self.fits.items()}, D.base, np.array(pend), self.made_m, cost,
+                      dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=self.cu_ref_rate(v), mc=self.MC)
+            gseed = int(self.opt_rng.integers(1 << 30))
+            taboo = [(U_made, self.D_TAKEN), (dom.comp_u(np.array(picked)) if picked else np.zeros((0, dom.E)),
+                                              self.D_BATCH)]
+            res = AO.optimize(acq, dom, seedZ, seed=gseed, cfg=self.cfg, exclude=np.array(picked) if picked else None,
+                              taboo=taboo)
+            n_eval += acq.n_eval
+            n_search += 1
+            n_ga += res.get("ga_acq_evals", 0)
+            n_pol += acq.n_eval - res.get("ga_acq_evals", 0)
+            z = res["z"]
+            if z is None:
+                self.counts["none"] += 1
+                break
+            self.counts["polished" if res["source"] == "ga+polish" else "ga_only"] += 1
+            zg = dom.to_grid(z)
+            if zg is not None and np.any(dom.taboo_g(zg[None], taboo) > 0):
+                zg = None
+            if zg is None:
+                self.counts["off_grid"] += 1
+            else:
+                z = zg
+                res["value"] = float(acq(z[None])[0])
+            parts = acq.parts(z[None])
+            a = P2._ann(self.powder_action(dom.to_design(z), v=v), WHY, float(np.exp(res["value"])),
+                        log_acq=float(res["value"]), log_nei=float(parts["log_nei"][0]),
+                        p_made=float(np.exp(parts["log_p_made"][0])), cost=float(parts["cost"][0]))
+            acts.append(a)
+            picks.append(dict(z=z.tolist(), value=res["value"], source=res["source"], ga_value=res.get("ga_value"),
+                              log_nei=float(parts["log_nei"][0]), log_p_made=float(parts["log_p_made"][0]),
+                              cost=float(parts["cost"][0]), mu=parts["mu"][0].tolist(), sd=parts["sd"][0].tolist(),
+                              k=int(dom.counts(z)[0]), edge=float(_edge_share(dom, z))))
+            picked.append(z)
+            pend.append(dom.to_unit(z)[0])
+        self.counts["decisions"] += 1
+        self.counts["picks"] += len(picks)
+        self.counts["evals"] += n_eval
+        self._cache_state, self._cache = state, [dict(a) for a in acts[n0:]]
+        led = getattr(self, "think", None)
+        if led is not None:
+            from twin.opt import think6
+            nrow = sum(len(D.q[k][0]) for k in D.q) // max(len(D.q), 1) + len(pend)
+            think6.charge(led, "acq", GG.opt_acq_s(nrow, n_ga, n_pol, 16 if self.KIND == "saas" else 1, n_search))
+        wall = time.perf_counter() - t0
+        self._log7(v, D, Xp, what, picks, t_fit, wall)
+        self.n_dec += 1
+        return acts[:n]
+
+    def _log7(self, v, D, Xp, what, picks, t_fit, wall):
+        self.last_decision = dict(day=round(v["now_h"] / 24.0, 4), n_base=len(D.base), n_q={k: len(D.q[k][0]) for k in D.q},
+                                  n_lots=len(D.made[1]), n_fail_lots=int(sum(1 for y in D.made[1] if y < 0.5)),
+                                  pending=int(len(Xp)), what=what, picks=picks, fit_s=round(t_fit, 4),
+                                  wall_s=round(wall, 4))
+        if not self.log.on:
+            return
+        rec = dict(campaign=self.key, policy=self.name, seed=int(self.seed), **self.last_decision,
+                   best_obs=max(D.obs) if D.obs else None,
+                   hyper={k: f.hyper() for k, f in self.fits.items()}, made_log=self.made_m.log[-1:] or None,
+                   fit_log={k: f.log[-1:] for k, f in self.fits.items()}, versions=GG._versions())
+        arr = dict(made_X=np.array(D.made[0]), made_y=np.array(D.made[1]), base=np.array(D.base), Xp=np.asarray(Xp),
+                   obs=np.array(D.obs))
+        for k in D.q:
+            arr[f"{k}_X"] = np.array(D.q[k][0])
+            arr[f"{k}_Y"] = np.array(D.q[k][1])
+        self.log.write(rec, arr)
+
+
+def _edge_share(dom, z, tol=0.05) -> float:
+    """The share of a design's process settings within ``tol`` of a bound (on the unit scale, log where the variable
+    is)."""
+    u = dom.to_unit(np.asarray(z, float))[0, dom.E:]
+    return float(np.mean((u <= tol) | (u >= 1 - tol)))
+
+
+class GPBO7(_BO7, P3.GPBO3):
+    name = "gpbo7"
+
+
+def _saas_cls():
+    from twin.opt import saas6
+
+    class SAASBO7(_BO7, saas6._saasbo_cls()):
+        """``gpbo7`` with each quantity model a SAAS GP fitted by NUTS (``KIND = 'saas'``); the old SAASBO's start."""
+        name = "saasbo7"
+        KIND = "saas"
+
+    return SAASBO7
+
+
+def make(name, key, seed, crucible=None):
+    if name == "gpbo7":
+        return GPBO7(key, seed, crucible)
+    if name == "saasbo7":
+        return _saas_cls()(key, seed, crucible)
+    raise ValueError(name)

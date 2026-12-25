@@ -242,7 +242,8 @@ class Domain:
         if not relax and not (self.k_range[0] <= k <= self.k_range[1]):
             bad.append(f"{k} elements, outside {self.k_range[0]}-{self.k_range[1]}")
         for row, cap, lab in zip(self.A, self.b, self.cap_labels):
-            s = sum((w for w, a in zip(W, row) if a), Fraction(0))
+            # each member at its coefficient (1 for the caps of a Space: the same sums; round 7's MBS cap is weighted)
+            s = sum((w if a == 1 else Fraction(float(a)) * w for w, a in zip(W, row) if a), Fraction(0))
             if s > Fraction(float(cap)):
                 bad.append(lab)
         if self.cu and not relax:
@@ -389,14 +390,16 @@ class Domain:
                     Fraction(float(cap))
                 if ex > 0:
                     worst = (idx, ex)
+                    row_of = row
                     break
             if worst is None:
                 break
             idx, ex = worst
-            steps = max(1, math.ceil(float(ex) * 1000 - 1e-9))
             for i in sorted(idx, key=lambda j: -W[j]):
-                if W[i] <= 0:
+                if W[i] <= 0 or row_of[i] <= 0:
                     continue
+                # thousandths to lower member i by: the excess over its coefficient (1 for a Space's caps)
+                steps = max(1, math.ceil(float(ex / Fraction(float(row_of[i]))) * 1000 - 1e-9))
                 old = W[i]
                 W[i] = (int(round(old * 1000)) - steps) / 1000
                 bad = [b for b in self.check_exact(z) if b not in self.cap_labels]
