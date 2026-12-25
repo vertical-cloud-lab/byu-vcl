@@ -263,4 +263,22 @@ inherits from `gpbo7` unchanged) or a count in this report shows it; "partly" sa
 
 ## Files
 
-<!-- FILES -->
+* The planner: [`twin/opt/bofn7.py`](../../../../twin/opt/bofn7.py); copper's open node with its own error:
+  [`twin/opt/calphad7.py`](../../../../twin/opt/calphad7.py); tests:
+  [`twin/tests/test_bofn7.py`](../../../../twin/tests/test_bofn7.py) (the merged tree's run:
+  [`tests_after_merge_cb5d2d6.txt`](tests_after_merge_cb5d2d6.txt)).
+* [`run605.py`](run605.py): one paired run of `bofn7` (or any round 7 arm) with `calphad7` installed, the wall-clock
+  deadline (`TWIN605_STOP_AT`) and the frozen-point dumps (`TWIN605_FREEZE`).
+* [`paired605.py`](paired605.py) → [`paired/paired605.md`](paired/paired605.md), `paired605.json`, the figures
+  `paired605_al.png`, `paired605_cu.png` and `curves605.png`; [`collect605.py`](collect605.py) gathers the runs.
+* `paired/runs/`: every run's row and trace (and a stopped run's `stopped.json`), and `queue.json` (each run's status);
+  `paired/decisions/`: the planners' decision logs (one record a search, xz), with the first copy of `gpbo7`'s
+  automated seed 1 to day 312 kept beside the copy that stands in; `paired/logs/`: every run's log (xz), including the
+  `bofn7` runs stopped and restarted at 17:07 and 17:25 UTC (`killed/`, `killed2/`); `paired/freeze/`: the
+  frozen-point dumps.
+* [`frozen605.py`](frozen605.py) → `frozen/<lab>/frozen605.md` and `.json` (section 3).
+* [`cost605.py`](cost605.py) → [`paired/cost605.md`](paired/cost605.md) (section 5).
+* [`search605.py`](search605.py) → `search/<lab>/search605.md` and `.json` (section 5).
+* [`calphad605.py`](calphad605.py) → [`calphad/calphad605.md`](calphad/calphad605.md) and the invariance check in
+  [`calphad/invariance/`](calphad/invariance/) (section 2).
+
