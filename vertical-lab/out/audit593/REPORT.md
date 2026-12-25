@@ -1,6 +1,6 @@
 ### Planner audit (issue 593)
 
-**Short answer.** Yes, there are more. Several are as serious as the two found yesterday. Five readers went through the planner and engine code independently. Second readers then tried to break every serious finding, and their corrections are folded in below. Beyond the unoptimized acquisition and GP-BO's never-cleared pending designs, these change results most:
+**Short answer.** Yes, there are more. Several are as serious as the two found earlier today. Five readers went through the planner and engine code independently. Second readers then tried to break every serious finding, and their corrections are folded in below. Beyond the unoptimized acquisition and GP-BO's never-cleared pending designs, these change results most:
 
 1. **Every capped GP stops learning for good.** Once its data pass `max_n`, `gp.Node.fit` returns early on every later call. In round 6 tier 1, every network node in the automated lab froze around day 300 of 730. In round 3b, aluminum's print node froze around day 186.
    - Round 6f found this, documented it and added `uncap`.
@@ -20,7 +20,7 @@
 - **Lab comparisons that run the heuristic or the funnel in both labs** mostly survive.
 - **Lab comparisons with BOFN, pKGFN, GP-BO or SAASBO:** their direction may hold, but not their size. The GP freeze hits the lab with more results first, so it biases them against the automated lab.
 
-**Before any rerun,** fix rows 1–4 and 7 of the table, and add random search.
+**Before any rerun,** fix rows 1–4 and 7 of the table (and rows 5, 8 and 9 for parts6), and add random search.
 
 **Evidence.** 41 tests on PR #595. 38 are strict expected failures, each showing a bug. 3 pass, pinning things found correct. The count scripts are in [`out/audit593/`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e1a40ea/vertical-lab/out/audit593/README.md). No planner code was changed and no campaign was run.
 
