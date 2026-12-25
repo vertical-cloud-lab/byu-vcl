@@ -8,7 +8,8 @@ than half the seeds reach it, plotted at the horizon) and to within 5 % of the o
 the seeds or more reach it; how many did is written beside T3), and the
 money spent by the day T3 was reached (median over the seeds that reached it): the campaign's own spending, and that
 plus its share of the lab's capital, facility and labor. Color is the lab; each row names its planner and its rows.
-Everything is simulated.
+Random search (issue 592) is the first row of each lab, and the BO rows are labeled provisional (issue 591). Everything
+is simulated.
 """
 from __future__ import annotations
 
@@ -24,14 +25,33 @@ import matplotlib.pyplot as plt  # noqa: E402
 HERE = Path(__file__).resolve().parent
 LAB = {"vertical": ("#257de0", "automated lab"), "conventional": ("#f47230", "conventional lab")}
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
-PLANNER = {"fast": "heuristic", "pkgfn3": "pKGFN", "bofn3": "BOFN", "expert": "expert planner", "gpbo": "GP-BO"}
+PLANNER = {"fast": "heuristic", "pkgfn3": "pKGFN", "bofn3": "BOFN", "expert": "expert planner", "gpbo": "GP-BO",
+           "random6": "random search", "sobol6": "Sobol", "random6_old": "random search, old sampler"}
+PROVISIONAL = {"pkgfn3", "bofn3", "gpbo"}     # weak acquisition search (issue 591)
 
 # the arms shown, top to bottom: (engine, lab, plan, policy, stock, days, extra, label suffix)
+# Random search (issue 592: twin/opt/random6.py) is the first row of each lab, so every reading has the baseline beside
+# it; then round 6g's own five-year arms (r6g_arms, 16 seeds; the automated lab's networks from r6g_arms_orc, uncapped,
+# or r6g_arms_cap, capped, when their rows land). A row with no rows yet is left out.
 ROWS = [
+    ("r6g", "vertical", "parallel", "random6", "generous", 1826, "", "uniform on the constrained space, 5 y"),
+    ("r6g", "vertical", "parallel", "sobol6", "generous", 1826, "", "the same, scrambled Sobol, 5 y"),
+    ("r6g", "vertical", "parallel", "random6_old", "generous", 1826, "", "Space.sample (k first, repaired), 5 y"),
+    ("r6g", "vertical", "parallel", "expert", "generous", 1826, "", "r6g_arms, 5 y"),
+    ("r6g", "vertical", "parallel", "pkgfn3", "generous", 1826, "", "r6g_arms_orc (uncapped), 5 y"),
+    ("r6g", "vertical", "parallel", "bofn3", "generous", 1826, "", "r6g_arms_orc (uncapped), 5 y"),
+    ("r6g", "vertical", "parallel", "pkgfn3", "generous", 1826, "no6c-uncap", "r6g_arms_cap (GPs capped), 5 y"),
+    ("r6g", "vertical", "parallel", "bofn3", "generous", 1826, "no6c-uncap", "r6g_arms_cap (GPs capped), 5 y"),
     ("r6c", "vertical", "parallel", "fast", "generous", 1826, "", "tier 1b (the video's), 5 y"),
     ("r6g", "vertical", "parallel", "expert", "generous", 730, "", "pilot, 2 y"),
     ("r6", "vertical", "parallel", "pkgfn3", "reorder", 730, "", "tier 1: older engine, GPs capped, 2 y"),
     ("r6", "vertical", "parallel", "bofn3", "reorder", 730, "", "tier 1: older engine, GPs capped, 2 y"),
+    ("r6g", "conventional", "external", "random6", "generous", 1826, "", "uniform on the constrained space, 5 y"),
+    ("r6g", "conventional", "external", "sobol6", "generous", 1826, "", "the same, scrambled Sobol, 5 y"),
+    ("r6g", "conventional", "external", "random6_old", "generous", 1826, "", "Space.sample (k first, repaired), 5 y"),
+    ("r6g", "conventional", "external", "expert", "generous", 1826, "", "r6g_arms, 5 y"),
+    ("r6g", "conventional", "external", "pkgfn3", "generous", 1826, "", "r6g_arms, both fixes, 5 y"),
+    ("r6g", "conventional", "external", "bofn3", "generous", 1826, "", "r6g_arms, both fixes, 5 y"),
     ("r6c", "conventional", "external", "fast", "generous", 1826, "", "tier 1b (the video's), 5 y"),
     ("r6g", "conventional", "external", "expert", "generous", 730, "", "pilot, 2 y"),
     ("r6c", "conventional", "external", "pkgfn3", "generous", 1826, "", "tier 1b, before the fixes, 5 y"),
@@ -102,7 +122,8 @@ def main(argv):
                 axm.text(t3["direct_usd"] / 1e3 * 1.04, y + 0.17, f"${t3['direct_usd'] / 1e3:,.0f}k", va="center",
                          fontsize=8, color=INK2)
             pl = "funnel" if (r[3] == "fast" and k == "onr_cu") else PLANNER.get(r[3], r[3])   # copper's `fast`
-            ylabels.append((y, f"{pl}, {LAB[r[1]][1]}\n{r[7]}  (n={rec['n']})"))
+            prov = ", provisional" if r[3] in PROVISIONAL else ""
+            ylabels.append((y, f"{pl}, {LAB[r[1]][1]}{prov}\n{r[7]}  (n={rec['n']})"))
         for ax in (axd, axm):
             ax.set_yticks([y for y, _ in ylabels])
             ax.set_yticklabels([s for _, s in ylabels] if ax is axd else [], fontsize=8, color=INK)
@@ -123,9 +144,9 @@ def main(argv):
                       fontsize=10, color=INK, loc="left")
     handles = [plt.Line2D([], [], marker="s", ls="", color=c, ms=8, label=l) for c, l in LAB.values()]
     fig.legend(handles=handles, loc="upper right", frameon=False, fontsize=9, ncol=2)
-    fig.suptitle("Round 6g: days and money to each target, by lab and planner (simulated; the pilots are 2-year "
-                 "runs of a few seeds, n beside each; tier 1 is an older engine)", fontsize=11, color=INK, x=0.01,
-                 ha="left")
+    fig.suptitle("Round 6g: days and money to each target, by lab and planner, random search first (simulated; the "
+                 "pilots are 2-year runs of a few seeds, n beside each; tier 1 is an older engine; BO rows provisional, "
+                 "issue 591)", fontsize=11, color=INK, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     out = HERE / "fig6g.png"
     fig.savefig(out, dpi=150)

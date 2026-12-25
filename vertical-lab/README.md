@@ -21,6 +21,10 @@ BoTorch policies (GP-BO, SAASBO, BOFN), the conventional lab, DAL #256's schedul
 [on YouTube](https://www.youtube.com/watch?v=Pz7hxqfODmE)). Everything in it is simulated. The package is
 self-contained in [`twin/`](twin/README.md), with its outputs in `out/twin/` and `out/twin2/`.
 
+Every campaign comparison includes random search: uniform draws from the same constrained space, in every table and
+figure (issue 592; [`twin/uniform6.py`](twin/uniform6.py), [`twin/opt/random6.py`](twin/opt/random6.py),
+[`out/twin6/random/`](out/twin6/random/compare.md)).
+
 ## Round 15: everything brought together, one lab in every clip, re-rendered at 720p (2026-11-23)
 
 Sterling on #318 (2026-11-23): "pull in the latest results from all the other relevant PRs (use gh api to retrieve
