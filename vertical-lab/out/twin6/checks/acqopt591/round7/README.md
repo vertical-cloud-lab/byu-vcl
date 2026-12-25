@@ -162,15 +162,49 @@ amount between the floor and its bound, and each setting a `Real`; every limit i
 followed by the same gradient polish. Every result was made exact on the grid and scored exactly.
 `optimize_acqf_mixed_alternating` was not tried: its linear constraints can't express the caps on amount × presence.
 
+Early in the year (the first runs' points, few rows):
+
 | Point | gpbo7's GA + polish | MixedVariableGA | MixedVariableGA + polish |
 |---|---|---|---|
 | automated, day 165 (3 seeds) | −10.62 to −10.63 | −10.90 to −10.94 | −10.76 to −10.79 |
 | automated, day 177 (3 seeds) | −10.18 to −10.26 | −10.54 to −10.81 | −10.30 to −10.54 |
+| paired run, seed 0, day 214 (13 strength rows, 31 porosity rows) | −10.68 to −10.75 | −11.03 to −11.58 | −10.76 to −11.21 |
 
-(log acquisition, so 0.1 is 10 % more expected improvement per dollar.) **`gpbo7`'s own GA finds better designs at
-every point and seed.** Its operators add, drop and swap elements, which a generic mixed-variable GA does not, so it
-stays. No trust region was added: the failures in step 1 are not a boundary effect, and the "made" model handles
-the failure region. How often each planner picks a bound is in the paired check (step 8).
+(log acquisition, so 0.1 is 10 % more expected improvement per dollar.) There, `gpbo7`'s own GA found better designs
+at every point and seed. Its operators add, drop and swap elements, which a generic mixed-variable GA does not.
+
+**Later in the year it is not reliably better, and neither search converges.** At two later points of the same run, each
+search ran at `gpbo7`'s budget (population 64, 25 generations, one polish start) and at old `gpbo_ga`'s (96, 60)
+([`search_budget.py`](search_budget.py), [`search_budget/`](search_budget/)):
+
+| Point (rows: strength, porosity) | Budget | gpbo7's GA + polish, 3 seeds (mean s) | MixedVariableGA + polish, 3 seeds (mean s) |
+|---|---|---|---|
+| day 270 (88, 148) | 64 × 25 | −12.15, −13.34, −13.54 (5 s) | −11.25, −12.09, −12.46 (5 s) |
+| day 270 (88, 148) | 96 × 60 | −11.13, −12.03, −12.02 (11 s) | −12.02, −12.09, −11.53 (17 s) |
+| day 333 (276, 327) | 64 × 25 | −13.45, −13.78, −14.24 (15 s) | −13.94, −13.98, −13.98 (14 s) |
+| day 333 (276, 327) | 96 × 60 | −13.86, −13.57, −14.43 (41 s) | −14.59, −14.44, −13.48 (51 s) |
+
+At day 270, at `gpbo7`'s budget, `MixedVariableGA` + polish beat `gpbo7`'s GA at every seed, by 0.9–1.3. At
+`gpbo_ga`'s budget the two were level. At day 333 they were level at both budgets. Three seeds of one search differ
+by up to 1.4 there, more than the gap between the searches. So late in the year the paired runs' picks were often
+well short of the acquisition's maximum, and the budget cut made in round 7 for cost made that worse at day 270.
+
+For the rerun: keep `gpbo7`'s GA, which is level or better in 3 of the 4 late comparisons. Restore `gpbo_ga`'s polish
+(4 best and 3 random starts, 150 iterations), since the polish is what lifted `MixedVariableGA` most at day 270.
+Take the best of several seeds per search, and check convergence by the seed spread at saved points.
+
+**Settings at a bound.** `gpbo7` picks bounds far more often than chance:
+
+- 98 % of its picks in the automated lab have at least one setting within 5 % of a bound, and 0.16–0.45 of its
+  settings are at one (mean by seed). Seed 0 sets the amplitude at its ceiling in 66 % of picks, the scan speed in
+  74 %, the superheat in 49 %, and the hatch at its floor in 61 %.
+- Uniform random settings put a setting at a bound in 57 % of designs (1 − 0.9⁸), and random search's designs did in
+  60 %. Old `gpbo`'s did in 75 %.
+- Some of these bounds are where the twin's laws say the optimum is: finer powder at high amplitude, fewer cold
+  melts at high superheat. Others are an extrapolating GP's usual pull toward the edges of the box.
+- The paired check's failure table (step 8) shows whether `gpbo7`'s failures sit there, as `gpbo_ga`'s did. No trust
+  region was added in this round. If they do, the published remedy is SCBO (TuRBO with constraints), and it belongs
+  in the rerun.
 
 ## 5. Fit cost
 
