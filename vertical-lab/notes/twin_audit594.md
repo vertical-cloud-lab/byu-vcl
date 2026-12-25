@@ -89,7 +89,9 @@ campaign is rerun, then each arm checked against the checklist at the end.
   designs that can never score (B12).
 - **Mineral gate:** 0.174 vs the engine's 0.174303, a window of 0.065 % of designs (B13).
 - **Copper reference rate:** the planners score the 30-day reading against 9.0 µm/yr, while the reference alloy's own
-  30-day rate is 10.05; rank correlation 0.98 (B14).
+  30-day rate is 10.05; rank correlation 0.98 between the two (B14). The objective itself agrees with the score
+  less well among good alloys (0.69 on 36 designs with utility above 0). Issue 593 ranks this higher, and I
+  agree (see the comparison).
 - **Target dates:** human-decided target hits are dated 1.7-3.9 days early, though no within-lab comparison mixes
   human and automatic arms (HITTIME).
 - **GP-BO details:**
@@ -219,7 +221,8 @@ campaign is rerun, then each arm checked against the checklist at the end.
 - **"The heuristic stalls at about 0.78 in either lab, so throughput isn't what binds":** this describes this
   heuristic (rows 4 and 13), not labs.
 - **The expert's numbers:** the pilots in 18.5, `g_arms` and the `g_*` sensitivities (rows 3 and 4).
-- **Rounds 1-3 "acceleration over random" and the funnel rows** (row 16).
+- **Rounds 1-3 comparisons against random,** such as round 2's "cost-aware model 0.63 ± 0.03, random recipes
+  0.15 ± 0.06", **and the funnel rows** (row 16).
 - **Every `parts6` comparison between BOFN, pKGFN and the standard GP** (P1-P4).
 
 ## Checklist for every new planner before its results are reported
@@ -257,3 +260,84 @@ Each item is a test in `twin/tests/`, not a sentence in a note. A planner that f
     than a reference the run tested.
 11. **Method check.** A list of the planner's departures from the paper and reference code it is named after, each
     with a one-seed ablation showing whether it changes the result.
+
+## Comparison with issue 593
+
+Issue 593's audit ran on Opus, finished in 38 minutes, and has its tests in PR 595, with its report at
+`out/audit593/REPORT.md` on `claude/issue-593-20261225-0638`. I read it only after this report was pushed at
+`07ca2e8`.
+
+**Found by both.** The facts agree:
+- capped GP nodes freeze (593's row 3; row 6 here);
+- the atomizer rows use the wrong settings (593's 4; 2 here);
+- pKGFN falls back to BOFN's rule (593's 6; 14 here);
+- stopped coupons are censored (593's 11; 8 here);
+- SAASBO's EI is moment-matched (593's 15; 11 here);
+- GP-BO's pending designs go dead (593's 2; 9 here; issue 591's second flaw);
+- copper GP-BO's inputs are the nominal settings (GP-2; 15 here);
+- in round 1-3, random tests every part (BASE-6; 16 here);
+- the heuristic never moves its print settings (BASE-5; 4 here);
+- the proxy holds the truth's coefficients, with little effect on its own (BASE-2; minor B7 here);
+- the EI clamp, the swallowed fit errors, and the unscaled network inputs.
+
+In `parts6`, both found BOFN's lost powder lots, the CALPHAD input without model error, EI from 12 draws, the GPs
+keeping the highest old values, the unequal starts and `XI`, and the incumbent on another scale.
+
+**Only issue 593 found:**
+- No random-search arm in rounds 5 and 6 (0 of 1,916 configured runs). I found the same gap only in `parts6`.
+- The copper planner paired with each aluminum planner differs between arms that share stations, so copper
+  atomizer hours differ (BOFN 7,300-8,700 against 4,650-5,500 for the heuristic arm's copper; ENG-4).
+- `view["estimate"].__self__` reaches the truth, though no planner uses it (ENG-5). In `parts6`, `run.bars` holds
+  `true_margin`, unread.
+- Pending work isn't modeled in the networks' acquisition (unproven there).
+- Random, Sobol and the funnel's stream picks use random atomizer settings. I found only the print-settings side, for
+  the r1-r3 funnel.
+- The `g_arms_cap` comment describes a sliding window that the code doesn't implement.
+- It checked that the engine's own pending list is exact; this audit didn't check that.
+
+**Only this audit found:**
+- The networks' prescreened candidate list against GP-BO's Sobol pool (row 1). Issue 593 judged the stream ranking
+  "by design" and the proxy harmless; both audits agree on that for the funnel. It didn't compare candidate sources
+  across arms.
+- The expert runs out of moves (row 3).
+- The expert also never changes print settings, and the size of that handicap (row 4).
+- T1 and the oracle use too few settings and come from seed 0 (row 5). Issue 593 listed the targets as not covered.
+- GP-BO's repeat loop and first-registered settings (row 7): pure aluminum 212 times in one seed.
+- Stopped coupons stay "in flight" and inflate the copper incumbent (row 8, second half).
+- The engine takes the scatter multiplier from the registered settings (row 10).
+- On SAASBO (row 11):
+  - the believer conditions every draw on the mixture mean;
+  - nine runs crashed;
+  - after about 898 results it switches to GP-BO.
+- Copper's open node returns the truth's β and κ (row 12).
+- The heuristic repeats an alloy in a third of its lots (row 13).
+- The r1-r3 funnel's defects (row 16).
+- In `parts6`: hyperparameters are held from a 2-row fit (P2), and the CALPHAD calls are never booked (P1).
+
+**Where the two disagree:**
+1. **Copper's open-CALPHAD node.** Issue 593 lists "`sim_open` is the biased open-database model" as checked and
+   correct. That is true for aluminum. For copper, the open node returns the truth's own `beta_900` and `kappa_700`
+   (`thermo.py:226-238`, `truth_cu.py:73-76`; test CUOPEN). I am confident in this one.
+2. **Copper's objective.** Issue 593 ranks it 7th: a noise-free Spearman of 0.72-0.78 against the reported score,
+   with different picks 29 % of the time. I filed it as minor, from 0.94 over all feasible designs and 0.98 between
+   the two reference constants. But on the 36 designs with utility above 0, my reader measured 0.69, which agrees
+   with issue 593. Issue 593's reading is the better one: among the alloys that matter, the planners rank copper
+   differently from the score. I would move it up to about 9th.
+3. **The sign of pKGFN's KG noise.** Issue 593 finds that fresh draws bias KG up (+0.008 for a fantasy that carries no
+   information). Here the mean is 0.000 against a reference of 0.003, and KG is ≤ 0 in 30-47 % of calls, which are
+   then dropped. Both say the estimate is mostly noise. The sign is unresolved and may depend on the comparison
+   value.
+4. **How often pKGFN falls back on copper.** Issue 593 says rarely (3 of 48 at one checkpoint). Here it is 44-81 %, as
+   bounds from the counters over every round-6 row. The counters can't separate the two cases, and issue 593's figure
+   is a single checkpoint. Unresolved.
+5. **Whether the cap reaches GP-BO and SAASBO.** Issue 593 lists them at their 600-row cap. In the committed rows
+   they never pass 333 rows, so the freeze reaches only the networks. The code is the same; the reach differs.
+6. **How much the fixed print settings matter.** Issue 593 lists the heuristic's under "lower". Here they are 4th,
+   from truth probes: 8 % against 18 % of designs usable, and the Al-Mn-Cr-Zr reference at 0 against 0.77.
+7. **What can still be used.** Both say no claim that one planner beats another stands, and that lab comparisons
+   running the same rule-based planner mostly do. For lab comparisons run with a model-based planner, issue 593
+   allows "direction perhaps, size no". I wouldn't use them at all.
+
+**Not contradictions.** Issue 593 checked that TinySAAS matches `SaasNode`, and so did this audit on ordinary
+lengthscales; the nine crashes happened elsewhere. Issue 593 checked that `HETERO["fast"]` is keyed by instrument,
+which is correct; row 10 is about a different line.
