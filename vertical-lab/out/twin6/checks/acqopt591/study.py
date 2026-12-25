@@ -13,7 +13,8 @@ the value ``gpbo_ga`` maximizes and, up to the clamp, what ``gpbo`` ranks by) is
   element limit, the floor or copper's rules (only the bounds and the linear caps): a value the limits forbid, and how
   far gradients get without the GA.
 
-Each is repeated ``R`` times with different seeds. For each pick: the value reached, whether it meets every limit
+Each is repeated ``R`` times with different seeds (the two slow ones, the long list and the unconstrained gradients,
+``SLOW_REPS`` times). For each pick: the value reached, whether it meets every limit
 exactly (``Domain.check_exact``: the element count included), its number of elements, the time, and its true score: the
 truth's utility of the design at its own process settings (``oracle.true_utility``; the run's own truth seed), the
 mean of ``T`` independent makes.
@@ -44,6 +45,8 @@ sys.path.insert(0, str(VL))
 ROWS = HERE / "study.jsonl"
 LOGS = HERE / "logs"
 METHODS = ("list384", "list65k", "ga", "ga_polish", "grad_relaxed")
+SLOW = ("list65k", "grad_relaxed")       # 15-40 s a repeat on a loaded runner: the first SLOW_REPS repeats only
+SLOW_REPS = 2
 T_REPS = 8
 
 
@@ -97,11 +100,13 @@ def one_snapshot(path, reps=5, keep_log=True):
                 day=round(snap["day"], 3), n=int(snap["n"]), pending=int(len(Xp)), best=best,
                 kernel=snap["post"]["kernel"], draws=len(snap["post"]["os"]), cost_err=snap["cost"].get("err"))
     rows = []
+    clock = dict(c0=time.process_time())
 
     def row(method, rep, z, val, s, n_eval, extra=None):
+        cpu = time.process_time() - clock["c0"]          # this process's CPU seconds (the runner was shared)
         d = dom.to_design(z)
         ts, tsd = true_score(key, seed, d)
-        r = dict(base, method=method, rep=rep, value=float(val), s=round(s, 4), n_eval=int(n_eval),
+        r = dict(base, method=method, rep=rep, value=float(val), s=round(s, 4), cpu_s=round(cpu, 4), n_eval=int(n_eval),
                  exact=dom.check_exact(z) == [], k=int(dom.counts(z)[0]), true=ts, true_sd=tsd,
                  z=[round(float(x), 6) for x in z])
         if extra:
@@ -109,6 +114,7 @@ def one_snapshot(path, reps=5, keep_log=True):
         rows.append(r)
 
     # the old planner's own list and picks
+    clock["c0"] = time.process_time()
     P = snap["pool"]
     v = acq(P)
     j = int(np.argmax(v))
@@ -118,7 +124,10 @@ def one_snapshot(path, reps=5, keep_log=True):
     logs = {}
     for rep in range(reps):
         for method in METHODS:
+            if method in SLOW and rep >= SLOW_REPS:
+                continue
             t0 = time.perf_counter()
+            clock["c0"] = time.process_time()
             n0 = acq.n_eval
             if method in ("list384", "list65k"):
                 n = 192 if method == "list384" else 32768
