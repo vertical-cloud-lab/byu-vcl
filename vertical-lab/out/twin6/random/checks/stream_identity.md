@@ -22,11 +22,77 @@ results, curves, stock and designs, in order.
 
 | Check | Run | Against | Result | Differences outside the expected ones | Expected differences (where) | Seconds (run / against) |
 |---|---|---|---|---|---|---|
-| stream scale: 64x against 1x | `r6g_vertical_parallel_random6_generous_s0` | `r6g_vertical_parallel_random6_generous_s0_hpc1` | **missing** | - | - (none) | - / - |
-| stream scale: 64x against 1x | `r6g_conventional_external_random6_generous_s0` | `r6g_conventional_external_random6_generous_s0_hpc1` | **missing** | - | - (none) | - / - |
+| stream scale: 64x against 1x | `r6g_vertical_parallel_random6_generous_s0` | `r6g_vertical_parallel_random6_generous_s0_hpc1` | **different** | 2400876 | 255 (`campaigns/flaime_al/n_designs`, `campaigns/onr_cu/n_designs`, `r6/counters/flaime_al/designed`, `r6/counters/onr_cu/designed`, `r6/hpc/add_per_day`, `r6/hpc/campaigns/flaime_al/designs_in_memory` ...) | 11,129 / 1,126 |
+| stream scale: 64x against 1x | `r6g_conventional_external_random6_generous_s0` | `r6g_conventional_external_random6_generous_s0_hpc1` | **different** | 228662 | 255 (`campaigns/flaime_al/n_designs`, `campaigns/onr_cu/n_designs`, `r6/counters/flaime_al/designed`, `r6/counters/onr_cu/designed`, `r6/hpc/add_per_day`, `r6/hpc/campaigns/flaime_al/designs_in_memory` ...) | 10,212 / 222 |
 | engine: round 6c against round 6g | `r6c_vertical_parallel_random6_generous_s0_hpc1` | `r6g_vertical_parallel_random6_generous_s0_hpc1` | **same** | 0 | 1 (`r6/r6g`) | 1,638 / 1,126 |
 | engine: round 6c against round 6g | `r6c_conventional_external_random6_generous_s0_hpc1` | `r6g_conventional_external_random6_generous_s0_hpc1` | **same** | 0 | 1 (`r6/r6g`) | 316 / 222 |
 | engine: round 6c against round 6g | `r6c_vertical_parallel_random6_generous_s1_hpc1` | `r6g_vertical_parallel_random6_generous_s1_hpc1` | **same** | 0 | 1 (`r6/r6g`) | 1,820 / 1,338 |
 | engine: round 6c against round 6g | `r6c_conventional_external_random6_generous_s1_hpc1` | `r6g_conventional_external_random6_generous_s1_hpc1` | **same** | 0 | 1 (`r6/r6g`) | 310 / 244 |
 
-Compared in each pair: events/events (142,790 entries); events/results (16,574 entries); events/curves; events/round6; events/designs (flaime_al 2,730, onr_cu 2,002); campaigns; gp; r4; r6; readouts.
+Compared in each pair: events/events (141,954 entries); events/results (16,737 entries); events/curves; events/round6; events/designs (flaime_al 2,528, onr_cu 2,092); campaigns; gp; r4; r6; readouts.
+
+Differences in `r6g_vertical_parallel_random6_generous_s0` against `r6g_vertical_parallel_random6_generous_s0_hpc1` (first 30 of 2400876):
+
+- events/events: 141954 items against 142790
+- events/events[115]/lot: 190806 against 2985
+- events/events[117]/lot: 190806 against 2985
+- events/events[125]/lot: 190806 against 2985
+- events/events[126]/lot: 190806 against 2985
+- events/events[128]/lot: 190806 against 2985
+- events/events[129]/lot: 190806 against 2985
+- events/events[130]/lot: 190806 against 2985
+- events/events[131]/lot: 190806 against 2985
+- events/events[132]/lot: 190806 against 2985
+- events/events[133]/lot: 190806 against 2985
+- events/events[196]/lot: 259764 against 4071
+- events/events[198]/lot: 259764 against 4071
+- events/events[207]/lot: 259764 against 4071
+- events/events[209]/lot: 259764 against 4071
+- events/events[210]/lot: 259764 against 4071
+- events/events[211]/lot: 259764 against 4071
+- events/events[214]/lot: 259764 against 4071
+- events/events[215]/lot: 259764 against 4071
+- events/events[262]/lot: 245356 against 3976
+- events/events[265]/lot: 245356 against 3976
+- events/events[266]/lot: 245356 against 3976
+- events/events[267]/lot: 245356 against 3976
+- events/events[270]/lot: 245356 against 3976
+- events/events[271]/lot: 245356 against 3976
+- events/events[273]/lot: 305507 against 4790
+- events/events[275]/lot: 305507 against 4790
+- events/events[290]/lot: 245356 against 3976
+- events/events[291]/lot: 245356 against 3976
+- events/events[304]/lot: 305507 against 4790
+
+Differences in `r6g_conventional_external_random6_generous_s0` against `r6g_conventional_external_random6_generous_s0_hpc1` (first 30 of 228662):
+
+- events/events: 16068 items against 16058
+- events/events[122]/lot: 190806 against 2985
+- events/events[123]/lot: 190806 against 2985
+- events/events[127]/lot: 190806 against 2985
+- events/events[128]/lot: 190806 against 2985
+- events/events[130]/lot: 190806 against 2985
+- events/events[131]/lot: 190806 against 2985
+- events/events[132]/lot: 190806 against 2985
+- events/events[133]/lot: 190806 against 2985
+- events/events[222]/lot: 259764 against 4071
+- events/events[225]/lot: 259764 against 4071
+- events/events[270]/lot: 277347 against 4350
+- events/events[272]/lot: 277347 against 4350
+- events/events[281]/lot: 277347 against 4350
+- events/events[282]/lot: 277347 against 4350
+- events/events[284]/lot: 277347 against 4350
+- events/events[285]/lot: 277347 against 4350
+- events/events[288]/lot: 277347 against 4350
+- events/events[289]/lot: 277347 against 4350
+- events/events[305]/lot: 259764 against 4071
+- events/events[306]/lot: 259764 against 4071
+- events/events[310]/lot: 259764 against 4071
+- events/events[312]/lot: 259764 against 4071
+- events/events[313]/lot: 277349 against 4352
+- events/events[315]/lot: 277349 against 4352
+- events/events[316]/lot: 259764 against 4071
+- events/events[317]/lot: 259764 against 4071
+- events/events[318]/lot: 259764 against 4071
+- events/events[319]/lot: 259764 against 4071
+- events/events[324]/lot: 277349 against 4352
