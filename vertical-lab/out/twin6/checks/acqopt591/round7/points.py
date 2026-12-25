@@ -108,6 +108,7 @@ def loo(X, Y):
 
 
 LOGO_MAX = 40
+SAAS_SEARCH = False         # --saas-search: also time saasbo7's search at each point
 
 
 def logo(X, Y, E, max_groups=LOGO_MAX):
@@ -337,6 +338,26 @@ def point(spec, key, outdir, do_saas, do_search, tag):
         acq = bo7.Acq(key, {k: f.model for k, f in fits.items()}, D["base"], D["Xp"], made,
                       AO.CostModel(1000.0, np.zeros(dom.E)), dom, seed=0, mc=128)
         res["search"] = search(acq, dom)
+        if SAAS_SEARCH:
+            # saasbo7's search at the same point: every quantity a SaasFullyBayesianSingleTaskGP (NUTS at BoTorch's
+            # defaults), the same acquisition and the same GA as gpbo7's, one seed, timed against gpbo7's search
+            t0 = time.process_time()
+            sf = {}
+            for k, (X, Y) in D["q"].items():
+                sf[k] = bo7.Fit(k, "saas", n_min=2)
+                sf[k].update(X, Y)
+            t_fit = time.process_time() - t0
+            acq_s = bo7.Acq(key, {k: f.model for k, f in sf.items()}, D["base"], D["Xp"], made,
+                            AO.CostModel(1000.0, np.zeros(dom.E)), dom, seed=0, mc=128)
+            t0, w0 = time.process_time(), time.perf_counter()
+            r = AO.optimize(acq_s, dom, None, 0, AO.GAConfig(pop=64, gens=25, n_seed=12, polish_top=1, polish_rand=0,
+                                                             polish_iter=40))
+            res["saas_search"] = dict(fit_cpu=round(t_fit, 1), search_cpu=round(time.process_time() - t0, 1),
+                                      search_wall=round(time.perf_counter() - w0, 1), evals=int(acq_s.n_eval),
+                                      value=r.get("value"), map_search_wall=res["search"][0]["ours_s"],
+                                      map_evals=res["search"][0]["ours_evals"],
+                                      rows={k: len(v[1]) for k, v in D["q"].items()})
+            print(tag, "SAAS search", res["saas_search"], flush=True)
     stem = outdir / tag
     parity_fig(res, f"{stem}_parity.png", f"{tag}: leave-one-out parity of gpbo7's models (simulated)")
     importance_fig(res, f"{stem}_importance.png", f"{tag}: feature importance, 1 / lengthscale normalised (simulated)")
@@ -374,12 +395,23 @@ def report(allres):
                 f = lambda v: "none" if v is None or not np.isfinite(v) else f"{v:.3f}"
                 L.append(f"| {tag} | {s['seed']} | {f(s['ours'])} ({s['ours_s']:.0f} s, {s['ours_edge'] or 0:.2f}) | "
                          f"{f(s['mvga'])} ({s['mvga_s']:.0f} s, {s['mvga_edge'] or 0:.2f}) | {f(s['mvga_polish'])} |")
+    if any(r.get("saas_search") for r in allres.values()):
+        L += ["", "### saasbo7's search at the same points (one seed; the same acquisition and GA as gpbo7's)", "",
+              "| Point | Rows (per quantity) | SAAS fits, all quantities (CPU s) | Search (wall s) | gpbo7's search (wall s) "
+              "| Acquisition evaluations, SAAS / gpbo7 |", "|---|---|---|---|---|---|"]
+        for tag, r in allres.items():
+            x = r.get("saas_search")
+            if x:
+                L.append(f"| {tag} | " + ", ".join(f"{k} {n}" for k, n in x["rows"].items()) + f" | {x['fit_cpu']:.0f} | "
+                         f"{x['search_wall']:.0f} | {x['map_search_wall']:.0f} | {x['evals']} / {x['map_evals']} |")
     return "\n".join(L) + "\n"
 
 
 def main(argv):
     outdir = Path(argv[argv.index("--out") + 1]) if "--out" in argv else Path(".")
     outdir.mkdir(parents=True, exist_ok=True)
+    global SAAS_SEARCH
+    SAAS_SEARCH = "--saas-search" in argv
     specs = [a for a in argv if a.endswith(".npz") or ".npz:" in a]
     allres = {}
     for spec in specs:

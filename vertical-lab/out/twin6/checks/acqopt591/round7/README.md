@@ -85,6 +85,14 @@ Hand-written pieces, one line each:
 - the copper long-term-rate fit (`cu_rate_inf`): two unknowns of the lab's film law, solved with `scipy.optimize.lsq_linear`;
 - the data routing (`data_al`, `data_cu`): the twin's records.
 
+**It plans once a day** (`REPLAN_H = 24`, [ab1d8d7](https://github.com/vertical-cloud-lab/byu-vcl/commit/ab1d8d7)).
+The engine asks a planner again whenever a lot, build or test comes back, and the first paired runs in the automated
+lab searched again on each of those: 1.4–3.7 searches a simulated day on average, 4.1–6.5 over their last 20 days, at
+a median 12–13.5 s a search. That would have cost about 3.7 more hours for four seeds, and a lab replans its queue
+daily, not on every reading. Within a day of its last search, `gpbo7` now offers what is left of that search's picks,
+less any that have been started since (made, failed or in flight, by the same distance it keeps from started designs).
+It searches again when none is left. Test: `test_gpbo7_plans_daily_and_never_reoffers_a_started_pick`.
+
 **The conventional planner no longer sees only zeros.** In round 6 it held three results, all scored 0, and
 `gpbo_ga` never left the old start. `gpbo7` on day 203 had 3 tests, all 0, but 20 density rows. Its log NEI ranged
 from −2.6 to −3.8 rather than flat, and it predicted 272–278 MPa (sd 83–94 MPa) at its picks.
