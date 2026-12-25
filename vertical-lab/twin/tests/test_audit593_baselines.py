@@ -40,7 +40,7 @@ def _uniform_given_k(sp, n, seed=0):
 # ---------------------------------------------------------------------------------------------- the funnel's proxy
 @pytest.mark.xfail(strict=True, reason="issue 593 BASE-2: the funnel's aluminum proxy is the hidden truth's own solid-solution model (truth_al.H_SS)")
 def test_funnel_al_proxy_is_not_the_truths_strength_model(monkeypatch):
-    """BASE-2: the funnel ranks screened designs by a strength proxy. For aluminium its solid-solution coefficients
+    """BASE-2: the funnel ranks screened designs by a strength proxy. For aluminum its solid-solution coefficients
     (MPa per wt%^0.75) are the hidden truth's own ``truth_al.H_SS``, element for element; no real screen knows them."""
     from twin import truth_al
     monkeypatch.setattr(P1.usgs, "mineral_burden", lambda comp: {"cmdri_log": 0.0, "mbs_lin": 0.0})
@@ -104,7 +104,7 @@ def test_funnel_shortlists_only_after_its_own_screen():
 @pytest.mark.xfail(strict=True, reason="issue 593 SPACE-1: Space.sample repairs instead of rejecting, piling mass on the caps")
 def test_space_sample_puts_no_mass_on_the_repairs_faces():
     """SPACE-1: Space.sample repairs instead of rejecting, so it piles probability on faces a uniform sampler of the
-    constrained region gives zero mass: about 10 % of aluminium designs sit exactly on the 15 wt% solute cap, and for
+    constrained region gives zero mass: about 10 % of aluminum designs sit exactly on the 15 wt% solute cap, and for
     copper 13 % have Si exactly 0.1, 13 % Fe exactly 2.3, and 28 % of those over 7 % Al have Ni exactly equal to Fe."""
     al = S.AL.sample(2000, seed=3)
     at_cap = np.mean([abs(sum(d[e] for e in S.AL.elements) - (100.0 - S.AL.min_balance)) < 1e-6 for d in al])
@@ -144,18 +144,18 @@ def test_sobol_kind_is_space_filling_in_composition():
 
 # ---------------------------------------------------------------------------------------------- the space's rules
 @pytest.mark.xfail(strict=True, reason="issue 593 SPACE-2: Space.check does not enforce k_range")
-def test_check_enforces_aluminium_k_range():
-    """SPACE-2: k_range (2-8 alloying elements for aluminium, from FLAIME's ternary-to-9-component plan) is only how
-    Space.sample draws; Space.check accepts a binary alloy. The heuristic and the expert make 1-element aluminium
+def test_check_enforces_aluminum_k_range():
+    """SPACE-2: k_range (2-8 alloying elements for aluminum, from FLAIME's ternary-to-9-component plan) is only how
+    Space.sample draws; Space.check accepts a binary alloy. The heuristic and the expert make 1-element aluminum
     designs (16 of 4,041 and 14 of 473 made in round 6's seed-0 logs; count_k_range.py), and policies2.REF_ALLOYS
     itself starts every model-based arm from Al-1Zr, outside the space."""
     d = {**_zeros(S.AL), "Zr": 1.0}
-    assert S.AL.check(d), "a 1-element aluminium design passes Space.check"
+    assert S.AL.check(d), "a 1-element aluminum design passes Space.check"
 
 
 @pytest.mark.xfail(strict=True, reason="issue 593 SPACE-3: repair() can return designs check() rejects")
 def test_repair_returns_a_feasible_design():
-    """SPACE-3: repair() can return a design check() rejects: the aluminium group caps scale an element below the
+    """SPACE-3: repair() can return a design check() rejects: the aluminum group caps scale an element below the
     0.05 wt% floor without zeroing it, and copper's total-solute scaling can take Al below 1.5 % with Fe still over
     2.3. Space.sample and decode() then reject the draw (a further bias); callers that trust repair() would get an
     infeasible design."""
