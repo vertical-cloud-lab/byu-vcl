@@ -94,7 +94,7 @@ Random search is in every comparison (issue 592), in bold: **random6** draws eac
 | r6g vertical parallel **random6** 1826  | 16 | 283 | 526 | never (1731-never) | 5/16 | $1082k | $4594k | never (1/16) | 112 / 184 / 332 | 0.662 / 0.709 / 0.719 |
 | r6g vertical parallel **random6** 1826 hpc64 | 1 | 218 | 218 | never | 0/1 |  |  | never (0/1) | 111 / 175 / 300 | 0.738 / 0.738 / 0.738 |
 | r6g vertical parallel **random6_old** 1826  | 16 | 273 | 540 | 1668 (942-never) | 9/16 | $1211k | $4904k | never (0/16) | 115 / 190 / 334 | 0.669 / 0.744 / 0.759 |
-| r6g vertical parallel **sobol6** 1826  | 15 | 267 | 347 | never (1089-never) | 6/15 | $906k | $4106k | never (0/15) | 111 / 178 / 321 | 0.712 / 0.721 / 0.741 |
+| r6g vertical parallel **sobol6** 1826  | 16 | 278 | 356 | never (1089-never) | 6/16 | $906k | $4106k | never (0/16) | 111 / 178 / 321 | 0.712 / 0.721 / 0.741 |
 
 ## onr_cu
 
@@ -186,5 +186,5 @@ Random search is in every comparison (issue 592), in bold: **random6** draws eac
 | r6g vertical parallel **random6** 1826  | 16 | 337 | 411 | 854 (519-1410) | 14/16 | $2842k | $4524k | 1050 (11/16) | 297 / 541 / 1036 | 0.707 / 0.724 / 0.729 |
 | r6g vertical parallel **random6** 1826 hpc64 | 1 | 407 | 463 | 1679 (1679-1679) | 1/1 | $6816k | $9058k | 1679 (1/1) | 269 / 498 / 1012 | 0.702 / 0.702 / 0.723 |
 | r6g vertical parallel **random6_old** 1826  | 16 | 307 | 383 | 615 (470-883) | 15/16 | $2624k | $4237k | 818 (14/16) | 320 / 589 / 1125 | 0.711 / 0.734 / 0.734 |
-| r6g vertical parallel **sobol6** 1826  | 15 | 359 | 515 | never (1165-never) | 7/15 | $4268k | $6112k | never (4/15) | 296 / 542 / 1023 | 0.68 / 0.693 / 0.705 |
+| r6g vertical parallel **sobol6** 1826  | 16 | 360 | 503 | never (1016-never) | 8/16 | $4268k | $6112k | never (5/16) | 299 / 545 / 1023 | 0.681 / 0.695 / 0.715 |
 

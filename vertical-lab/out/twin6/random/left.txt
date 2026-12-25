@@ -1,1 +1,0 @@
-r6g_vertical_parallel_sobol6_generous_s15_hpc1

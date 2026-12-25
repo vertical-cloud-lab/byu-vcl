@@ -2,17 +2,9 @@
 
 | Experiment | Rows | Of |
 |---|---|---|
-| `rand6g` | 63 | 64 |
+| `rand6g` | 64 | 64 |
 | `rand6g_old` | 32 | 32 |
 | `rand6c` | 4 | 4 |
 | `rand6g_hpc64` | 2 | 2 |
 
-1 runs left, about 0.3 hours of runs at the times measured on a GitHub-hosted 4-vCPU runner running four at once (cost.json), so about 0.1 h on such a runner. To run them (from `vertical-lab/`, on a checkout of this branch):
-
-```bash
-python -m twin.bench6 ids out/twin6/random/left.txt --workers 4
-```
-
-| Experiment | Run id | Seconds (cost.json) |
-|---|---|---|
-| `rand6g` | `r6g_vertical_parallel_sobol6_generous_s15_hpc1` | 916 |
+None: every run has its row.

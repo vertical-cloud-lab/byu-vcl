@@ -328,6 +328,7 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6g vertical sobol6 1826 | 12 | 324 | 465 | - | - | 114 / 191 / 333 |
 | r6g vertical sobol6 1826 | 13 | 88 | 88 | - | - | 88 / 163 / 302 |
 | r6g vertical sobol6 1826 | 14 | 728 | 952 | 1096 | - | 111 / 194 / 359 |
+| r6g vertical sobol6 1826 | 15 | 1288 | 1288 | - | - | 105 / 170 / 305 |
 
 ## onr_cu
 
@@ -655,4 +656,5 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6g vertical sobol6 1826 | 12 | 362 | 757 | - | - | 313 / 564 / 1043 |
 | r6g vertical sobol6 1826 | 13 | 428 | 573 | 1165 | - | 328 / 545 / 1042 |
 | r6g vertical sobol6 1826 | 14 | 424 | 578 | - | - | 324 / 580 / 1034 |
+| r6g vertical sobol6 1826 | 15 | 417 | 417 | 583 | 709 | 299 / 551 / 1015 |
 

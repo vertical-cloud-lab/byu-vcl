@@ -8,11 +8,11 @@ Each planner against random search in the same lab and campaign, paired by seed:
 
 | Comparison | Lab | Campaign | Planner | Paired seeds | Best by year 2 | Best by year 5 | Days to T3 |
 |---|---|---|---|---|---|---|---|
-| round 6g | automated lab | aluminum | Sobol | 15 | no clear difference: +0.027 (10/15 seeds better, p 0.3) | no clear difference: +0.006 (8/15 seeds better, p 0.79) | no clear difference: +0 d (6/15 seeds better, p 0.75) |
+| round 6g | automated lab | aluminum | Sobol | 16 | no clear difference: +0.019 (10/16 seeds better, p 0.45) | no clear difference: +0.015 (9/16 seeds better, p 0.61) | no clear difference: +0 d (6/16 seeds better, p 0.75) |
 | round 6g | automated lab | aluminum | random search, old sampler | 16 | no clear difference: +0.023 (9/16 seeds better, p 0.8) | **better**: +0.044 (13/16 seeds better, p 0.021) | no clear difference: +0 d (7/16 seeds better, p 0.55) |
 | round 6g | automated lab | aluminum | conventional planner | 16 | **better**: +0.097 (14/16 seeds better, p 0.0042) | **better**: +0.041 (13/16 seeds better, p 0.021) | **better**: +1,320 d (11/16 seeds better, p 0.022) |
 | round 6g | automated lab | aluminum | heuristic | 16 | **better**: +0.119 (15/16 seeds better, p 0.00052) | **better**: +0.080 (15/16 seeds better, p 0.00052) | **better**: +1,482 d (15/16 seeds better, p 0.00052) |
-| round 6g | automated lab | copper | Sobol | 15 | no clear difference: -0.013 (4/15 seeds better, p 0.12) | **worse**: -0.026 (3/15 seeds better, p 0.035) | **worse**: -504 d (2/15 seeds better, p 0.022) |
+| round 6g | automated lab | copper | Sobol | 16 | no clear difference: -0.012 (5/16 seeds better, p 0.21) | no clear difference: -0.020 (4/16 seeds better, p 0.077) | no clear difference: -417 d (3/16 seeds better, p 0.057) |
 | round 6g | automated lab | copper | random search, old sampler | 16 | no clear difference: +0.019 (11/16 seeds better, p 0.21) | no clear difference: +0.003 (9/16 seeds better, p 0.8) | no clear difference: +127 d (10/16 seeds better, p 0.45) |
 | round 6g | automated lab | copper | conventional planner | 16 | no clear difference: -0.013 (6/16 seeds better, p 0.45) | **worse**: -0.014 (3/16 seeds better, p 0.021) | no clear difference: -73 d (6/16 seeds better, p 0.61) |
 | round 6g | automated lab | copper | funnel | 16 | **better**: +0.042 (12/16 seeds better, p 0.035) | no clear difference: +0.025 (12/16 seeds better, p 0.077) | **better**: +396 d (13/16 seeds better, p 0.021) |
@@ -67,7 +67,7 @@ Random search drawn with the old `Space.sample` (k elements first, a design that
 | Planner | Rows | Seeds | T1 day | T2 day | T3 day (IQR; reached) | W5 day (reached) | Best y2 / y3 / y5 (y5 IQR) | New alloys by y5 | Feasible share |
 |---|---|---|---|---|---|---|---|---|---|
 | **random search** | rand6g (this PR) | 16 | 283 | 526 | never (1,731-never; 5/16) | never (1/16) | 0.657 / 0.709 / 0.714 (0.702-0.749) | 330 | 4 % |
-| Sobol | rand6g (this PR) | 15 | 267 | 347 | never (1,089-never; 6/15) | never (0/15) | 0.712 / 0.721 / 0.741 (0.723-0.757) | 321 | 4 % |
+| Sobol | rand6g (this PR) | 16 | 278 | 356 | never (1,089-never; 6/16) | never (0/16) | 0.709 / 0.716 / 0.737 (0.723-0.757) | 318 | 4 % |
 | random search, old sampler | rand6g (this PR) | 16 | 273 | 540 | 1,668 (942-never; 9/16) | never (0/16) | 0.667 / 0.743 / 0.758 (0.742-0.776) | 332 | 6 % |
 | conventional planner | r6g_arms | 16 | 73 | 270 | 436 (388-472; 12/16) | never (1/16) | 0.759 / 0.759 / 0.759 (0.750-0.767) | 227 | 59 % |
 | BOFN (provisional) | r6g_arms_cap (capped GPs) | 0 | | | | | not run yet | | |
@@ -78,7 +78,7 @@ Against random search, paired by seed:
 
 | Planner | Paired seeds | Best y2: higher / lower / level (median gain) | Best y5: higher / lower / level (median gain) | T3: earlier / later / level (median days earlier) | T1: earlier / later / level (median days earlier) | Verdict (best y5; T3) |
 |---|---|---|---|---|---|---|
-| Sobol | 15 | 10 / 5 / 0 (+0.027, p 0.3) | 8 / 6 / 1 (+0.006, p 0.79) | 6 / 4 / 5 (+0, p 0.75) | 6 / 8 / 1 (-29, p 0.79) | **no clear difference; no clear difference** |
+| Sobol | 16 | 10 / 6 / 0 (+0.019, p 0.45) | 9 / 6 / 1 (+0.015, p 0.61) | 6 / 4 / 6 (+0, p 0.75) | 6 / 9 / 1 (-45, p 0.61) | **no clear difference; no clear difference** |
 | random search, old sampler | 16 | 9 / 7 / 0 (+0.023, p 0.8) | 13 / 3 / 0 (+0.044, p 0.021) | 7 / 4 / 5 (+0, p 0.55) | 9 / 7 / 0 (+3, p 0.8) | **beats random; no clear difference** |
 | conventional planner | 16 | 14 / 2 / 0 (+0.097, p 0.0042) | 13 / 3 / 0 (+0.041, p 0.021) | 11 / 2 / 3 (+1,320, p 0.022) | 16 / 0 / 0 (+204, p 3.1e-05) | **beats random; beats random** |
 | heuristic / funnel | 16 | 15 / 1 / 0 (+0.119, p 0.00052) | 15 / 1 / 0 (+0.080, p 0.00052) | 15 / 1 / 0 (+1,482, p 0.00052) | 16 / 0 / 0 (+209, p 3.1e-05) | **beats random; beats random** |
@@ -88,7 +88,7 @@ Against random search, paired by seed:
 | Planner | Rows | Seeds | T1 day | T2 day | T3 day (IQR; reached) | W5 day (reached) | Best y2 / y3 / y5 (y5 IQR) | New alloys by y5 | Feasible share |
 |---|---|---|---|---|---|---|---|---|---|
 | **random search** | rand6g (this PR) | 16 | 337 | 411 | 854 (519-1,410; 14/16) | 1,050 (11/16) | 0.706 / 0.723 / 0.728 (0.719-0.739) | 1034 | 44 % |
-| Sobol | rand6g (this PR) | 15 | 359 | 515 | never (1,165-never; 7/15) | never (4/15) | 0.680 / 0.693 / 0.705 (0.691-0.718) | 1023 | 44 % |
+| Sobol | rand6g (this PR) | 16 | 360 | 503 | never (1,016-never; 8/16) | never (5/16) | 0.681 / 0.694 / 0.710 (0.691-0.721) | 1023 | 44 % |
 | random search, old sampler | rand6g (this PR) | 16 | 307 | 383 | 615 (470-883; 15/16) | 818 (14/16) | 0.710 / 0.729 / 0.730 (0.722-0.748) | 1124 | 57 % |
 | conventional planner | r6g_arms | 16 | 334 | 387 | 594 (451-never; 9/16) | never (6/16) | 0.712 / 0.712 / 0.712 (0.673-0.722) | 110 | 76 % |
 | BOFN (provisional) | r6g_arms_cap (capped GPs) | 0 | | | | | not run yet | | |
@@ -99,7 +99,7 @@ Against random search, paired by seed:
 
 | Planner | Paired seeds | Best y2: higher / lower / level (median gain) | Best y5: higher / lower / level (median gain) | T3: earlier / later / level (median days earlier) | T1: earlier / later / level (median days earlier) | Verdict (best y5; T3) |
 |---|---|---|---|---|---|---|
-| Sobol | 15 | 4 / 11 / 0 (-0.013, p 0.12) | 3 / 12 / 0 (-0.026, p 0.035) | 2 / 11 / 2 (-504, p 0.022) | 6 / 9 / 0 (-7, p 0.61) | **loses to random; loses to random** |
+| Sobol | 16 | 5 / 11 / 0 (-0.012, p 0.21) | 4 / 12 / 0 (-0.020, p 0.077) | 3 / 11 / 2 (-417, p 0.057) | 6 / 10 / 0 (-15, p 0.45) | **no clear difference; no clear difference** |
 | random search, old sampler | 16 | 11 / 5 / 0 (+0.019, p 0.21) | 9 / 7 / 0 (+0.003, p 0.8) | 10 / 6 / 0 (+127, p 0.45) | 11 / 5 / 0 (+16, p 0.21) | **no clear difference; no clear difference** |
 | conventional planner | 16 | 6 / 10 / 0 (-0.013, p 0.45) | 3 / 13 / 0 (-0.014, p 0.021) | 6 / 9 / 1 (-73, p 0.61) | 8 / 8 / 0 (+3, p 1) | **loses to random; no clear difference** |
 | heuristic / funnel | 16 | 12 / 3 / 1 (+0.042, p 0.035) | 12 / 4 / 0 (+0.025, p 0.077) | 13 / 3 / 0 (+396, p 0.021) | 14 / 2 / 0 (+149, p 0.0042) | **no clear difference; beats random** |
@@ -223,7 +223,7 @@ An alloy that fails its campaign's feasibility rule scores 0 (twin/campaign.py).
 | Lab | Planner | Seeds | New alloys tested | Dense | Crack-free | Supply burden | All three |
 |---|---|---|---|---|---|---|---|
 | automated lab | random search | 16 | 5,294 | 19 % | 49 % | 46 % | 4 % |
-| automated lab | Sobol | 15 | 4,898 | 18 % | 47 % | 46 % | 4 % |
+| automated lab | Sobol | 16 | 5,203 | 18 % | 47 % | 46 % | 4 % |
 | automated lab | random search, old sampler | 16 | 5,312 | 19 % | 55 % | 60 % | 6 % |
 | automated lab | conventional planner | 16 | 4,040 | 71 % | 87 % | 100 % | 62 % |
 | automated lab | heuristic | 16 | 26,640 | 42 % | 79 % | 92 % | 29 % |
