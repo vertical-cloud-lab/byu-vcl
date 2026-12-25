@@ -78,7 +78,20 @@ def test_a_second_lot_at_other_settings_is_not_recorded_at_the_first_lots_settin
     second = design({"Zr": 1.0}, P_W=257.0, v_mm_s=1372.0)
     i, j = camp.design_id(first), camp.design_id(second)
     assert i == j                                     # one alloy: correct
-    assert camp.designs[j]["design"]["P_W"] == 257.0  # ... but what GP-BO encodes as x is the first lot's 320 W
+    assert camp.designs[j]["design"]["P_W"] == 257.0  # ... but what GP-BO encodes as x is the first lot's 300 W
+
+
+@pytest.mark.xfail(strict=True, reason="audit 594 R2: print_action reads the design's first-seen settings, so a powder "
+                   "GP-BO proposed for an existing alloy at new print settings is printed at the old ones")
+def test_a_repeat_lot_is_printed_at_the_settings_gpbo_asked_for():
+    v = make_view(EARLY_ROWS)
+    p = P3.GPBO3("flaime_al", seed=0)
+    asked = design({"Zr": 1.0}, P_W=257.0, v_mm_s=1372.0)
+    did = next(i for i, d in v["design_inputs"].items() if dkey(d) == dkey(asked))
+    v["lots"][9999] = dict(id=9999, design=did, remaining_g=500.0, measured=dict(runs=2, failed_runs=0, cut_g=60.0))
+    a = p.print_action(v, 9999)
+    bars = a["params"][a["bars_at"]]                  # the cube the tensile bars are printed with
+    assert (bars["P_W"], bars["v_mm_s"]) == (257.0, 1372.0), (bars["P_W"], bars["v_mm_s"])
 
 
 @pytest.mark.xfail(strict=True, reason="audit 594 R3: perturb_design can switch off the only alloying element, and "
