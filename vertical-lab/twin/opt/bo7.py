@@ -606,9 +606,12 @@ class _BO7(GG._Opt):
     """``gpbo_ga._Opt``'s search with this module's models and acquisition (see the module docstring)."""
 
     KIND = "gp"                       # the quantity models: 'gp' (SingleTaskGP) or 'saas' (SAAS, NUTS)
-    # the search: gpbo_ga's GA at about a quarter of its evaluations and one polish (qLogNEI with its gradient costs
-    # more per design than the old analytic EI; round 7's step 4 compares budgets on frozen decision points)
-    GA = dict(pop=64, gens=25, n_seed=12, polish_top=1, polish_rand=0, polish_iter=40)
+    # the search: gpbo_ga's GA, 64 designs for 50 generations, and no polish (round 8, item 3: at the day 214 and 270
+    # points of round 7's paired run, the GA's length is what helps; the 40-step polish added 0.3 in log acquisition
+    # after 25 or 50 generations at half the search's time, 0.05 after 100; this matches round 7's 25 generations
+    # plus polish at day 214 and beats it by 0.34 at day 270, at the same time; out/twin6/checks/acqopt591/round8/
+    # search/). Round 7's search: dict(pop=64, gens=25, n_seed=12, polish_top=1, polish_rand=0, polish_iter=40)
+    GA = dict(pop=64, gens=50, n_seed=12, polish_top=0, polish_rand=0, polish_iter=40)
     REFIT_GROWTH = 0.10               # refit a model's hyperparameters when its rows have grown by this share
     REFIT_MIN = 8                     # and at every new row below this many
     MBS_CAP = True                    # aluminum: the mineral-burden limit as a linear limit of the search

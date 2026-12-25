@@ -506,7 +506,7 @@ def run_profile(day, outdir, env, n_top=25):
 
 
 # ---------------------------------------------------------------------------------------------------- the report
-METHODS = ("cur", "G50", "K2x25", "G100", "K2x50", "A", "B1", "B2", "B3", "C")
+METHODS = ("cur", "G50", "K2x25", "G100", "K2x50", "A", "B1", "B2", "B3", "C", "G25np", "G50np", "G75np", "G100np")
 
 
 def summarize(pt):
@@ -573,7 +573,9 @@ def report(outdir):
                B1="B1: one GA (64 x {g}), polish of the best (1 + 3) x 150",
                B2="B2: best of 2 GAs (64 x {g}), polish of the best (1 + 3) x 150",
                B3="B3: best of 3 GAs (64 x {g}), polish of the best (1 + 3) x 150",
-               C="C: MixedVariableGA 64 x {g}, polish 4 x (1 + 3) x 150")
+               C="C: MixedVariableGA 64 x {g}, polish 4 x (1 + 3) x 150",
+               G25np="GA 64 x 25, no polish", G50np="GA 64 x 50, no polish (gpbo7 from round 8)",
+               G75np="GA 64 x 75, no polish", G100np="GA 64 x 100, no polish")
     L = ["# gpbo7's acquisition search at equal wall time (issue 591, round 8)", "",
          "Frozen decision points of the paired gpbo7 run (automated lab, seed 0, aluminum), rebuilt from its trace "
          "(`frozen.py`); models and acquisition as round 7's `search_budget.py` built them (cost held at $1000). "
