@@ -3,9 +3,10 @@
 | Lab | Planner | Seeds | CPU-h a run | 12 seeds | 16 seeds |
 |---|---|---|---|---|---|
 | automated lab | random | 0, 1, 2, 3 | 0.21, 0.24, 0.23, 0.24 | 2.8 | 3.7 |
-| automated lab | old gpbo | 0 | 0.63 | 7.5 | 10.1 |
-| automated lab | gpbo7 | 0 | 2.13 | 25.6 | 34.2 |
-| conventional lab | random | 0 | 0.23 | 2.7 | 3.6 |
+| automated lab | old gpbo | 0, 3 | 0.63, 0.26 | 5.3 | 7.1 |
+| automated lab | gpbo7 | 0, 3 | 2.13, 2.75 | 29.3 | 39.1 |
+| conventional lab | random | 0, 1, 2 | 0.23, 0.23, 0.22 | 2.7 | 3.6 |
+| conventional lab | old gpbo | 0, 1, 2 | 0.22, 0.23, 0.20 | 2.6 | 3.4 |
 | conventional lab | gpbo7 | 0, 1 | 0.43, 0.42 | 5.1 | 6.9 |
 
 ### Projected: `gpbo7` for five years, and `saasbo7` for one year
@@ -13,6 +14,7 @@
 | Run | CPU-h, year 1 (searches / engine) | Years 2-5: searches, refits (h) | Five years (h) | `saasbo7`, year 1 (h) |
 |---|---|---|---|---|
 | automated lab, s0 | 2.13 (1.90 / 0.23) | 151.4, 15.7 | 170.2 | 56.5 |
+| automated lab, s3 | 2.75 (2.51 / 0.24) | 108.5, 24.9 | 137.1 | 69.6 |
 | conventional lab, s0 | 0.43 (0.21 / 0.23) | 1.5, 0.0 | 2.9 | 2.2 |
 | conventional lab, s1 | 0.43 (0.20 / 0.23) | 1.3, 0.0 | 2.7 | 2.1 |
 
@@ -22,6 +24,8 @@ Per campaign (year 1's searches, the fitted growth b of a search's CPU with rows
 |---|---|---|---|---|---|---|
 | automated lab, s0 | flaime_al | 254 | 584 | 1.07 | 51.2 (305) | 414 |
 | automated lab, s0 | onr_cu | 26 | 167 | 0.50 | 7.3 (3) | 3 |
+| automated lab, s3 | flaime_al | 277 | 420 | 0.92 | 69.2 (321) | 387 |
+| automated lab, s3 | onr_cu | 76 | 292 | 0.00 | 11.0 (43) | 64 |
 | conventional lab, s0 | flaime_al | 86 | 170 | 0.00 | 8.1 (38) | 45 |
 | conventional lab, s1 | flaime_al | 93 | 158 | 0.00 | 7.4 (30) | 34 |
 

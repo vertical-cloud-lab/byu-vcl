@@ -319,11 +319,12 @@ The repeat share per planner is in the paired check. The tests from PRs 595 and 
 
 ## 8. The paired check
 
-**On aluminum, `gpbo7` beat random search and old `gpbo` in every paired seed that finished.**
+**`gpbo7` won every paired comparison in which any planner scored, in both labs and both metals.**
 
-- **Automated lab:** its true best was 0.823 and (seed 3 not finished) on seeds 0 and 3. On the same seeds random search reached 0.520 and 0.688, and old `gpbo` 0.665 and (not run). It reached its seed's T1 in seed 0.
-- **Conventional lab:** it was level with random search or a little ahead (seed 0: 0.780 against 0.738; seed 1: 0.723, random search not run).
-- **Copper:** no planner scored above 0, in either lab or any seed. In the automated lab `gpbo7`'s copper campaign also tested fewer new alloys (1) than random search (8 and 37 on the same seeds) and old `gpbo` (10 on seed 0).
+- **Aluminum, automated lab:** its true best was 0.823 and 0.862 on seeds 0 and 3. On the same seeds random search reached 0.520 and 0.688, and old `gpbo` 0.665 and 0.754. It reached its seed's T1 on both seeds, and T2 on seed 0.
+- **Aluminum, conventional lab:** it beat random search on both seeds by a little (seed 0: 0.780 against 0.738; seed 1: 0.723 against 0.669). It beat old `gpbo` by far: 0.451 and 0.000 on the same seeds, because old `gpbo` rarely leaves its start there.
+- **Copper, automated lab, seed 3:** `gpbo7` found the best copper of any arm, 0.623, against old `gpbo`'s 0.371 and random search's 0.
+- **Copper elsewhere:** on seed 0 no arm scored above 0, and in the conventional lab no arm did on any seed.
 
 **This is a check, not a result:** two paired seeds for `gpbo7` in each lab, not the 12 or more a result needs.
 
@@ -338,20 +339,22 @@ Missing runs:
 
 - **`saasbo7` was not a paired arm.** Its searches cost 5–16 `gpbo7` searches each (step 3), which would have taken the whole session. One `saasbo7` run in the conventional lab, started late at low priority, was stopped before its first decision.
 - **`gpbo7`'s seeds 1 and 2 in the automated lab were stopped** at days 290 and 300 to give the conventional lab CPU. They have no row and are out of the means; their own measured best is in [`paired/paired7.md`](paired/paired7.md).
-- Not run for time: none.
+- Not run for time: `gpbo7` seed 2 (conventional lab), `gpbo7` seed 3 (conventional lab), random search seed 3 (conventional lab), old `gpbo` seed 3 (conventional lab), old `gpbo` seed 1 (automated lab), old `gpbo` seed 2 (automated lab).
 
 | Lab | Campaign | Planner | Seeds (crashed) | Best true utility | New alloys tested | Failed designs per alloy tested | Powder lots per alloy tested | Settings at a bound | Repeat lots | T1 / T2 hits (own seed's targets) | T1 hits (round 6's) | CPU-h a run |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| automated lab | flaime_al | old gpbo | 1 (0) | 0.665 | 162.0 | 1.92 | 2.92 | 0.15 | 0.00 | 0 / 0 | 1 | 0.63 |
-| automated lab | flaime_al | gpbo7 | 1 (0) | 0.823 | 414.0 | 0.25 | 1.26 | 0.52 | 0.00 | 1 / 1 | 1 | 2.13 |
+| automated lab | flaime_al | old gpbo | 2 (0) | 0.710 ± 0.062 | 164.0 ± 2.8 | 2.00 ± 0.11 | 3.00 ± 0.11 | 0.19 ± 0.05 | 0.00 ± 0.00 | 0 / 0 | 2 | 0.44 |
+| automated lab | flaime_al | gpbo7 | 2 (0) | 0.843 ± 0.028 | 402.5 ± 16.3 | 0.32 ± 0.10 | 1.33 ± 0.09 | 0.39 ± 0.18 | 0.00 ± 0.00 | 2 / 1 | 2 | 2.44 |
 | automated lab | flaime_al | random | 4 (0) | 0.579 ± 0.155 | 67.0 ± 16.7 | 6.91 ± 0.34 | 7.91 ± 0.34 | 0.10 ± 0.00 | 0.00 ± 0.00 | 0 / 0 | 3 | 0.23 |
-| automated lab | onr_cu | old gpbo | 1 (0) | 0.000 | 10.0 | 1.50 | 6.30 | 0.10 | 0.37 | 0 / 0 | 0 | 0.63 |
-| automated lab | onr_cu | gpbo7 | 1 (0) | 0.000 | 1.0 | 7.00 | 38.00 | 0.24 | 0.21 | 0 / 0 | 0 | 2.13 |
+| automated lab | onr_cu | old gpbo | 2 (0) | 0.186 ± 0.263 | 19.0 ± 12.7 | 1.55 ± 0.08 | 5.20 ± 1.55 | 0.11 ± 0.01 | 0.30 ± 0.10 | 0 / 0 | 0 | 0.44 |
+| automated lab | onr_cu | gpbo7 | 2 (0) | 0.312 ± 0.441 | 25.5 ± 34.6 | 3.63 ± 4.77 | 20.04 ± 25.40 | 0.21 ± 0.04 | 0.18 ± 0.04 | 0 / 0 | 1 | 2.44 |
 | automated lab | onr_cu | random | 4 (0) | 0.000 ± 0.000 | 24.0 ± 17.4 | 0.85 ± 0.49 | 4.29 ± 2.41 | 0.10 ± 0.01 | 0.20 ± 0.05 | 0 / 0 | 0 | 0.23 |
+| conventional lab | flaime_al | old gpbo | 3 (0) | 0.150 ± 0.260 | 16.0 ± 12.3 | 7.79 ± 5.37 | 9.06 ± 5.49 | 0.11 ± 0.02 | 0.00 ± 0.00 | 0 / 0 | 1 | 0.21 |
 | conventional lab | flaime_al | gpbo7 | 2 (0) | 0.751 ± 0.041 | 39.0 ± 8.5 | 1.52 ± 0.55 | 2.70 ± 0.55 | 0.16 ± 0.00 | 0.00 ± 0.00 | 1 / 0 | 2 | 0.43 |
-| conventional lab | flaime_al | random | 1 (0) | 0.738 | 11.0 | 8.09 | 9.18 | 0.12 | 0.00 | 0 / 0 | 1 | 0.23 |
+| conventional lab | flaime_al | random | 3 (0) | 0.676 ± 0.059 | 12.0 ± 1.0 | 7.64 ± 0.43 | 8.80 ± 0.36 | 0.10 ± 0.02 | 0.00 ± 0.00 | 0 / 0 | 3 | 0.22 |
+| conventional lab | onr_cu | old gpbo | 3 (0) | 0.000 ± 0.000 | 0.3 ± 0.6 | 7.00 | 20.00 | 0.11 ± 0.04 | 0.02 ± 0.03 | 0 / 0 | 0 | 0.21 |
 | conventional lab | onr_cu | gpbo7 | 2 (0) | 0.000 ± 0.000 | 0.5 ± 0.7 | 7.00 | 20.00 | 0.09 ± 0.01 | 0.00 ± 0.00 | 0 / 0 | 0 | 0.43 |
-| conventional lab | onr_cu | random | 1 (0) | 0.000 | 2.0 | 4.50 | 8.50 | 0.14 | 0.00 | 0 / 0 | 0 | 0.23 |
+| conventional lab | onr_cu | random | 3 (0) | 0.000 ± 0.000 | 1.0 ± 1.0 | 7.25 ± 3.89 | 15.75 ± 10.25 | 0.11 ± 0.03 | 0.00 ± 0.00 | 0 / 0 | 0 | 0.22 |
 
 ![paired check, aluminum](paired/paired7.png)
 
@@ -359,14 +362,18 @@ Paired differences in best true utility (same lab, campaign and seed):
 
 | Lab | Campaign | Comparison | Seeds | Mean difference | Wins / losses | Per seed |
 |---|---|---|---|---|---|---|
-| automated lab | flaime_al | gpbo7 − random | 1 | +0.303 | 1 / 0 | +0.303 |
-| automated lab | flaime_al | gpbo7 − old gpbo | 1 | +0.158 | 1 / 0 | +0.158 |
-| automated lab | flaime_al | old gpbo − random | 1 | +0.145 | 1 / 0 | +0.145 |
-| automated lab | onr_cu | gpbo7 − random | 1 | +0.000 | 0 / 0 | +0.000 |
-| automated lab | onr_cu | gpbo7 − old gpbo | 1 | +0.000 | 0 / 0 | +0.000 |
-| automated lab | onr_cu | old gpbo − random | 1 | +0.000 | 0 / 0 | +0.000 |
-| conventional lab | flaime_al | gpbo7 − random | 1 | +0.042 | 1 / 0 | +0.042 |
-| conventional lab | onr_cu | gpbo7 − random | 1 | +0.000 | 0 / 0 | +0.000 |
+| automated lab | flaime_al | gpbo7 − random | 2 | +0.238 | 2 / 0 | +0.303, +0.174 |
+| automated lab | flaime_al | gpbo7 − old gpbo | 2 | +0.133 | 2 / 0 | +0.158, +0.108 |
+| automated lab | flaime_al | old gpbo − random | 2 | +0.105 | 2 / 0 | +0.145, +0.065 |
+| automated lab | onr_cu | gpbo7 − random | 2 | +0.312 | 1 / 0 | +0.000, +0.623 |
+| automated lab | onr_cu | gpbo7 − old gpbo | 2 | +0.126 | 1 / 0 | +0.000, +0.252 |
+| automated lab | onr_cu | old gpbo − random | 2 | +0.186 | 1 / 0 | +0.000, +0.371 |
+| conventional lab | flaime_al | gpbo7 − random | 2 | +0.048 | 2 / 0 | +0.042, +0.054 |
+| conventional lab | flaime_al | gpbo7 − old gpbo | 2 | +0.526 | 2 / 0 | +0.329, +0.723 |
+| conventional lab | flaime_al | old gpbo − random | 3 | -0.526 | 0 / 3 | -0.287, -0.669, -0.622 |
+| conventional lab | onr_cu | gpbo7 − random | 2 | +0.000 | 0 / 0 | +0.000, +0.000 |
+| conventional lab | onr_cu | gpbo7 − old gpbo | 2 | +0.000 | 0 / 0 | +0.000, +0.000 |
+| conventional lab | onr_cu | old gpbo − random | 3 | +0.000 | 0 / 0 | +0.000, +0.000, +0.000 |
 
 **Why `gpbo7` did better on aluminum: it fails far less, so the same atomizer gives it many more alloys to test.**
 On seed 0 in the automated lab:
@@ -384,50 +391,57 @@ On seed 0 in the automated lab:
 - **Fewer prints miss the bar.** The density bar is a constraint of its acquisition, and its density model learns from the misses as rows.
 - **So it tested 2.6 times as many alloys as old `gpbo`,** and its GP had that many more readings to learn strength and elongation from.
 
-**Its picks are at the settings' bounds, but its failures are not.** 97 % of its designs have a setting within 5 % of a bound, and 0.52 of their settings are at one. That is far more than random search (0.10) or old `gpbo` (0.15). Yet it fails far less.
+**Its picks are at the settings' bounds, but its failures are not.** 97 % and 87 % of its designs (seeds 0 and 3) have a setting within 5 % of a bound, and 0.52 and 0.26 of their settings are at one. That is far more than random search (0.10) or old `gpbo` (0.15–0.23). Yet it fails far less.
 
 - **Step 1's concern does not recur.** `gpbo_ga`'s failures piled up in the corner where the twin's coarsening and flooding laws are unsourced. `gpbo7`'s failure model learned to avoid that corner.
 - **The bounds it does pick are mostly where the twin's laws put the optimum.** On seed 0 it picks the amplitude at its ceiling (66 % of picks), the superheat at its ceiling (49 %), the scan speed at its ceiling (74 %) and the hatch at its floor (61 %). High amplitude and superheat give finer powder and fewer cold melts in the twin.
 - So step 1 and step 2 together don't call for a trust region, and none was added.
 - What its picks at the bounds do measure is the twin's assumed laws there (step 1's table). The lab would need to confirm those before trusting the corner.
 
-**Its own best reading overshoots the truth.** `gpbo7`'s best measured utility at the year's end was 0.926, above each seed's oracle (0.871); the true best was 0.823 and (seed 3 not finished). With 400 alloys each read once with noise, the highest reading is mostly noise. The planner's own incumbent is the noisy-EI baseline, so this doesn't mislead its search. But a lab would pick its "best" alloy by that reading, so the rerun should also report the true utility of the alloy the planner would recommend.
+**Its own best reading overshoots the truth.** `gpbo7`'s best measured utility at the year's end was 0.926 and 0.959, above each seed's oracle (0.871 and 0.899); the true best was 0.823 and 0.862. With 400 alloys each read once with noise, the highest reading is mostly noise. The planner's own incumbent is the noisy-EI baseline, so this doesn't mislead its search. But a lab would pick its "best" alloy by that reading, so the rerun should also report the true utility of the alloy the planner would recommend.
 
-**Why copper didn't improve:**
+**Copper, seed by seed (automated lab):**
 
-- `gpbo7`'s copper searches began only on day 274 (seed 0) and day 270 (seed 3), when the old planner's start had 3 tests. None of the designs from its searches finished in the year. On seed 0, 20 were in flight at the end and 7 had failed.
-- It also got fewer copper builds: 36 on seed 0, against old `gpbo`'s 98 and random search's 97. They came from 38 copper lots against 63 and 55, while its aluminum campaign made 523 lots against 473 and 397.
-- The two campaigns share the automated lab's stations (atomizer, EDM, tensile frames), so a busier aluminum campaign probably delayed copper. I have not checked this station by station.
-- A copper coupon needs a deposit, machining and a 30-day immersion, and the old start takes most of the year. One year can't show a copper planner's effect; the five-year rerun can.
+| Copper, automated lab | random | old `gpbo` | `gpbo7` |
+|---|---|---|---|
+| seed 3: best true utility, new alloys tested, large deposits built | 0, 37, 65 | 0.371, 28, 68 | **0.623**, 50, 89 |
+| seed 0: best true utility, new alloys tested, large deposits built | 0, 8, 46 | 0, 10, 41 | 0, 1, 4 |
 
-**The conventional lab** tests about 40 alloys a year. There `gpbo7` failed 1.5 designs per alloy tested, against random search's 8.1, and tested 45 and 33 alloys against random search's 11 and –. Its true best was level with random search's (seed 0: 0.780 against 0.738; seed 1: 0.723, random search not run). With so few tests the GP has little to learn from in one year.
+- On both seeds `gpbo7`'s copper searches began only on day 270–274, when the old planner's start had 3 tests. Its own designs had about 95 days to reach a 30-day immersion result.
+- **On seed 3 they did.** It first scored above 0 on day 309 and tested 50 copper alloys, more than either other arm.
+- **On seed 0 they didn't.** 16 of its copper designs passed the small build and then waited all year for a large deposit, and only 4 large deposits were built: old `gpbo` built 41 on the same seed, and `gpbo7` built 89 on seed 3.
+- Its aluminum load was about the same on both seeds (414 and 391 alloys tested). So the busy aluminum campaign doesn't explain it on its own. I haven't found the cause in the engine's deposit queue; it needs a look before copper results are trusted.
+- One year is too short for copper in any case. A coupon needs a deposit, machining and a 30-day immersion, and the old start takes most of the year. The five-year rerun can judge copper.
 
-**Failures by step and settings at bounds** (aluminum, summed over seeds):
+**In the conventional lab,** which starts about 100 aluminum designs a year, `gpbo7` failed 1.5 designs per alloy tested, against random search's 8.1, and so tested 45 and 33 alloys against random search's 11 and 12. Its true best was a little above random search's (seed 0: 0.780 against 0.738; seed 1: 0.723 against 0.669). With so few tests the GP has little to learn from in one year.
 
 Aluminum's failed designs by the step that ended them (sum over seeds):
 
 | Lab | Planner | atomize | powder | print: density | print: cracks | print: both | other |
 |---|---|---|---|---|---|---|---|
-| automated lab | old gpbo | 33 | 162 | 77 | 9 | 30 | 0 |
-| automated lab | gpbo7 | 15 | 23 | 55 | 3 | 6 | 0 |
+| automated lab | old gpbo | 60 | 342 | 165 | 21 | 66 | 1 |
+| automated lab | gpbo7 | 25 | 59 | 130 | 23 | 17 | 0 |
 | automated lab | random | 113 | 993 | 449 | 92 | 200 | 0 |
+| conventional lab | old gpbo | 39 | 131 | 45 | 13 | 22 | 0 |
 | conventional lab | gpbo7 | 20 | 37 | 34 | 12 | 11 | 0 |
-| conventional lab | random | 10 | 58 | 9 | 3 | 9 | 0 |
+| conventional lab | random | 25 | 162 | 47 | 12 | 28 | 0 |
 
 Designs started with any setting within 5 % of a bound, designs in flight at the end, and CPU-h per seed:
 
 | Lab | Campaign | Planner | Any setting at a bound | In flight at the end | CPU-h per seed |
 |---|---|---|---|---|---|
-| automated lab | flaime_al | old gpbo | 0.75 | 0.0 | 0.63 |
-| automated lab | flaime_al | gpbo7 | 0.97 | 7.0 | 2.13 |
+| automated lab | flaime_al | old gpbo | 0.78 ± 0.04 | 0.5 ± 0.7 | 0.63, 0.26 |
+| automated lab | flaime_al | gpbo7 | 0.92 ± 0.07 | 4.5 ± 3.5 | 2.13, 2.75 |
 | automated lab | flaime_al | random | 0.57 ± 0.02 | 0.0 ± 0.0 | 0.21, 0.24, 0.23, 0.24 |
-| automated lab | onr_cu | old gpbo | 0.47 | 14.0 | 0.63 |
-| automated lab | onr_cu | gpbo7 | 0.73 | 20.0 | 2.13 |
+| automated lab | onr_cu | old gpbo | 0.48 ± 0.01 | 14.0 ± 0.0 | 0.63, 0.26 |
+| automated lab | onr_cu | gpbo7 | 0.67 ± 0.08 | 21.0 ± 1.4 | 2.13, 2.75 |
 | automated lab | onr_cu | random | 0.45 ± 0.04 | 19.0 ± 7.3 | 0.21, 0.24, 0.23, 0.24 |
+| conventional lab | flaime_al | old gpbo | 0.57 ± 0.07 | 3.3 ± 1.5 | 0.22, 0.23, 0.20 |
 | conventional lab | flaime_al | gpbo7 | 0.67 ± 0.01 | 6.5 ± 2.1 | 0.43, 0.42 |
-| conventional lab | flaime_al | random | 0.68 | 1.0 | 0.23 |
+| conventional lab | flaime_al | random | 0.58 ± 0.09 | 2.0 ± 1.0 | 0.23, 0.23, 0.22 |
+| conventional lab | onr_cu | old gpbo | 0.44 ± 0.09 | 9.7 ± 1.5 | 0.22, 0.23, 0.20 |
 | conventional lab | onr_cu | gpbo7 | 0.40 ± 0.07 | 11.0 ± 0.0 | 0.43, 0.42 |
-| conventional lab | onr_cu | random | 0.47 | 6.0 | 0.23 |
+| conventional lab | onr_cu | random | 0.40 ± 0.09 | 9.7 ± 3.2 | 0.23, 0.23, 0.22 |
 
 **Repeats.** No arm made a second powder lot of an aluminum composition it had already made (repeat share 0 for every arm). Copper's repeat lots are the lab's top-ups for large deposits, which `paired7.py` leaves out.
 
@@ -435,8 +449,8 @@ Designs started with any setting within 5 % of a bound, designs in flight at the
 
 | Lab | Campaign | Planner | Searches a run | Per simulated day (run / last 60 days) | Median s a search | Picks with a setting at a bound | Updates |
 |---|---|---|---|---|---|---|---|
-| automated lab | flaime_al | gpbo7 | 254 | 1.19 / 1.60 | 18.3 | 0.99 | same 567, cond 514, fit 189 |
-| automated lab | onr_cu | gpbo7 | 26 | 0.46 / 0.43 | 9.0 | 0.88 | same 123, fit 29, cond 4 |
+| automated lab | flaime_al | gpbo7 | 266 | 1.08 / 1.38 | 19.1 | 0.93 | same 1250, cond 1010, fit 395 |
+| automated lab | onr_cu | gpbo7 | 51 | 0.63 / 0.62 | 10.6 | 0.83 | same 346, cond 148, fit 118 |
 | conventional lab | flaime_al | gpbo7 | 90 | 0.44 / 0.45 | 8.9 | 0.82 | same 615, cond 154, fit 126 |
 
 **Leave-one-out parity and feature importances at frozen points.** At three decisions of `gpbo7`'s seed 0 in the automated lab, [`points.py`](points.py) refits each quantity model on that decision's rows.
@@ -463,9 +477,10 @@ Designs started with any setting within 5 % of a bound, designs in flight at the
 | Lab | Planner | Seeds | CPU-h a run | 12 seeds | 16 seeds |
 |---|---|---|---|---|---|
 | automated lab | random | 0, 1, 2, 3 | 0.21, 0.24, 0.23, 0.24 | 2.8 | 3.7 |
-| automated lab | old gpbo | 0 | 0.63 | 7.5 | 10.1 |
-| automated lab | gpbo7 | 0 | 2.13 | 25.6 | 34.2 |
-| conventional lab | random | 0 | 0.23 | 2.7 | 3.6 |
+| automated lab | old gpbo | 0, 3 | 0.63, 0.26 | 5.3 | 7.1 |
+| automated lab | gpbo7 | 0, 3 | 2.13, 2.75 | 29.3 | 39.1 |
+| conventional lab | random | 0, 1, 2 | 0.23, 0.23, 0.22 | 2.7 | 3.6 |
+| conventional lab | old gpbo | 0, 1, 2 | 0.22, 0.23, 0.20 | 2.6 | 3.4 |
 | conventional lab | gpbo7 | 0, 1 | 0.43, 0.42 | 5.1 | 6.9 |
 
 The full rerun is 16 seeds, both labs and five years. Projected with [`cost7.py`](cost7.py) (assumptions in [`paired/cost7.md`](paired/cost7.md)):
@@ -473,16 +488,17 @@ The full rerun is 16 seeds, both labs and five years. Projected with [`cost7.py`
 | Run | CPU-h, year 1 (searches / engine) | Years 2-5: searches, refits (h) | Five years (h) | `saasbo7`, year 1 (h) |
 |---|---|---|---|---|
 | automated lab, s0 | 2.13 (1.90 / 0.23) | 151.4, 15.7 | 170.2 | 56.5 |
+| automated lab, s3 | 2.75 (2.51 / 0.24) | 108.5, 24.9 | 137.1 | 69.6 |
 | conventional lab, s0 | 0.43 (0.21 / 0.23) | 1.5, 0.0 | 2.9 | 2.2 |
 | conventional lab, s1 | 0.43 (0.20 / 0.23) | 1.3, 0.0 | 2.7 | 2.1 |
 
-- **`gpbo7` in the automated lab:** about 170–170 h a seed for five years, or about 2,724 h for 16 seeds. That is far below round 6's 14,000–48,000 h a run, which assumed failures as GP rows and a refit every 4 rows.
+- **`gpbo7` in the automated lab:** about 137–170 h a seed for five years, or about 2,459 h for 16 seeds. That is far below round 6's 14,000–48,000 h a run, which assumed failures as GP rows and a refit every 4 rows.
   - Searches make up most of it. The search rate stays at the end of year 1's (about 580 a year), and each search's CPU grows about linearly with rows.
-  - Refits at 10 % growth add about 16 h.
-- **Cheaper levers for the rerun:** more picks per search (each search now gives 3), a cap on the baseline rows the acquisition carries, or SAAS's search only where rows are few.
+  - Refits at 10 % growth add 16–25 h.
+- **Cheaper levers for the rerun:** more picks per search (each search gives 3, and late in the year the lab starts all 3 within hours), or a sparse or subsampled GP for the acquisition once rows pass a few hundred.
 - **`gpbo7` in the conventional lab:** about 3 h a seed for five years.
-- **`saasbo7`:** about 56 h a seed for one year in the automated lab, and about 2 h in the conventional lab.
-  - Five years in the automated lab is not practical as it stands. A NUTS fit took 222 CPU s at 327 rows and grows about as rows³, and its search costs 16 times `gpbo7`'s at 150 rows, more with more rows.
+- **`saasbo7`:** about 63 h a seed for one year in the automated lab, and about 2 h in the conventional lab.
+  - Five years in the automated lab is not practical as it stands. A NUTS fit took 222 CPU s at 327 rows and grows about as rows³, and its search cost 16 times `gpbo7`'s at 88–148 rows, more with more rows.
   - It needs a switch to the MAP GP past a few hundred rows, as round 6's `saasbo` switched at 898 results.
   - In the conventional lab it is affordable as it is.
 - **Random search:** about 0.2 h a seed a year, the engine alone.

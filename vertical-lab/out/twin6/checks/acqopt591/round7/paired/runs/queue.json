@@ -14,8 +14,10 @@
   "why": "paused at day 299.1 at 13:51 UTC; ended at 14:44 UTC without a row (no time to finish)"
  },
  "vertical_gpbo7_s3": {
-  "status": "running",
-  "start": "12:25:30"
+  "status": "done",
+  "start": "12:25:30",
+  "end": "15:51:03",
+  "watched": true
  },
  "_saasbo7": "left out of the paired runs (measured at frozen decision points)",
  "vertical_random_uniform_s1": {
@@ -57,15 +59,70 @@
   "watched": true
  },
  "vertical_gpbo_s3": {
-  "status": "running",
-  "start": "15:06:33"
+  "status": "done",
+  "start": "15:06:33",
+  "rc": 0,
+  "wall_min": 17.5,
+  "end": "15:24:03"
  },
  "conventional_gpbo_s0": {
-  "status": "running",
-  "start": "15:06:53"
+  "status": "done",
+  "start": "15:06:53",
+  "rc": 0,
+  "wall_min": 15.3,
+  "end": "15:22:13"
  },
  "conventional_random_uniform_s1": {
-  "status": "running",
-  "start": "15:12:33"
- }
+  "status": "done",
+  "start": "15:12:33",
+  "rc": 0,
+  "wall_min": 15.3,
+  "end": "15:27:53"
+ },
+ "conventional_gpbo_s1": {
+  "status": "done",
+  "start": "15:22:13",
+  "rc": 0,
+  "wall_min": 15.0,
+  "end": "15:37:13"
+ },
+ "conventional_random_uniform_s2": {
+  "status": "done",
+  "start": "15:24:03",
+  "rc": 0,
+  "wall_min": 14.7,
+  "end": "15:38:43"
+ },
+ "conventional_gpbo_s2": {
+  "status": "done",
+  "start": "15:27:53",
+  "rc": 0,
+  "wall_min": 12.7,
+  "end": "15:40:33"
+ },
+ "conventional_gpbo7_s2": {
+  "status": "not run",
+  "why": "would not finish by 15:50 UTC"
+ },
+ "conventional_gpbo7_s3": {
+  "status": "not run",
+  "why": "would not finish by 15:50 UTC"
+ },
+ "conventional_random_uniform_s3": {
+  "status": "not run",
+  "why": "would not finish by 15:50 UTC"
+ },
+ "conventional_gpbo_s3": {
+  "status": "not run",
+  "why": "would not finish by 15:50 UTC"
+ },
+ "vertical_gpbo_s1": {
+  "status": "not run",
+  "why": "would not finish by 15:50 UTC"
+ },
+ "vertical_gpbo_s2": {
+  "status": "not run",
+  "why": "would not finish by 15:50 UTC"
+ },
+ "_all_done": "15:51:03"
 }
