@@ -3708,3 +3708,46 @@ to its first commit whatever branch is named, so if any was first-submitted from
   on four threads (18.3). GP-BO's takes less on one thread than the wall-clock its law was fitted on; SAASBO's wasn't
   re-timed. A later timing study should set one thread before numpy loads, as `checks/r6g/timing.py` now does.
 * **JAX stays outside the GP check** (17.12): no SAAS run is in it.
+
+## 19. SAASBO runs that stop in `TinySAAS._factor` (issue 557, 2026-12-25)
+
+Sterling's comment of 25 December: fix the crash that stops SAASBO seeds 7 and 10 of the automated lab at all three
+switch thresholds, so that every seed of the SAASBO comparison can finish. Branch `claude/issue-557-20261225-0158`
+(PR 590), from this branch's head (dbcb303); the details are in `out/twin6/checks/chol557/README.md`.
+
+* **What fails.** Six runs in the ORC report of 12 December (seed 10 at day 442.542 in the kriging believer, seed 7
+  at day 600.708 in the posterior itself, after a broken NUTS chain), and three more in ORC's rows fetched on 25
+  December: the automated lab's seed 14 (day 734.6) and the conventional lab's seeds 4 and 6. All nine raise
+  `LinAlgError` in `TinySAAS._factor`, which called `np.linalg.cholesky` once with no retry.
+* **The cause.** `_k`'s squared distances, |a|² + |b|² − 2a·b on the inputs over the lengthscales. On a column many
+  rows share, that is zero plus rounding of about 2.2e-16 · c²/ℓ², and a draw with ℓ ≲ 1e-5 there makes the matrix
+  indefinite though the kernel isn't (smallest eigenvalue −7e-4 at 1e-5 and −68 at 1e-8 on the real designs; built
+  from direct differences, as BoTorch builds them, it factors). With the shared value in designs in flight, on a column
+  the observed rows leave at zero, only the believer copy fails, which is how seed 10 failed. Near-duplicate rows, a
+  noise draw at its floor and an output scale of 1e8 don't fail on their own. SAAS leaves such a column's lengthscale
+  at its prior, ℓ = 1/√(τ²λ). Two healthy chains on the bench data at 259 rows are far from it (shortest 0.044), so a
+  crash takes an atypical posterior: a much larger τ², or a broken chain like seed 7's. Which hit seeds 7 and 10 isn't
+  known: their own matrices weren't reached, because JAX's NUTS on this runner's Intel CPU parts from ORC's EPYC 7763
+  at seed 10's 68th chain (day 270.8), even with `XLA_FLAGS=--xla_cpu_max_isa=AVX2`.
+* **The fix** (commit f0ecf9d, twin tree `bf8792c`). Only when `np.linalg.cholesky` refuses `_k`'s matrix is it built
+  again from direct differences, as BoTorch's kernel builds it. Only if that fails too is jitter added: 1e-8, 1e-7
+  and 1e-6 of the mean diagonal, as GPyTorch's `psd_safe_cholesky`. Past that, `NotPSD` names the GP, rows, day and
+  draw. Each retry goes into the row (`r6.r6c.r6f.campaigns.<campaign>.chol_retries`). A factorization that succeeds
+  the first time is unchanged, so every finished row still counts. `TinyGP._factor` had the same bare call and gets
+  the same treatment.
+* **Checks** (on this session's Intel runner, `checks/chol557/README.md`, section 5).
+  - Tests: 313 passed and 4 skipped across the suite. The one failure, `test_round3`'s round-2 reproduction, fails the
+    same way on round 6g's tree on that machine.
+  - GP check: every row and event log matches. Round 6g's engine on the same machine gives the same 200 hashes, so
+    its three mismatches (two torch probe groups and one GP state) come from the CPU.
+  - Identity against round 6g's engine, row, event log, GP state and SAAS timing rows bit for bit: the same on three 200-day runs (both labs' SAASBO, the automated lab's GP-BO). The row's only differences are its timing and provenance keys.
+* **Plans, not submitted.** `slices/saas_fix.json`: the six, 1 job, 1,272 CPU-hours on the 9V45, 36 waves of 21 h on
+  Zen 3. `slices/saas_fix_more.json`: the other three, 196 CPU-hours, 17 waves of 22 h. `CONSTRAINT=zen3 MEM=16G`,
+  branch named on the first submit (checks/chol557/README.md, section 7). The old plans keep rerunning these runs on
+  the old tree, and their jobs can't finish without them.
+* **SAASBO before the reruns** (`checks/chol557/survivors.md`). On the seeds both planners have finished (10 in the
+  automated lab, 14 in the conventional), SAASBO is level with GP-BO on the automated lab's aluminum and behind on
+  its copper (later to T3 and to within 5 % on 8 of 10 seeds). In the conventional lab it is mostly behind or level.
+  None of it is decisive, and the missing seeds can still move SAASBO's 16-seed medians a long way. Label it as
+  paired, provisional and conditional on SAASBO not crashing: a crash depends on the run's posterior (a large τ²; a
+  broken chain for seed 7), so the crashed seeds aren't a random sample.

@@ -30,41 +30,63 @@ SAASBO seeds 4 and 6 (each before its first save). So nine runs in all.
 
 ## 2. The cause
 
-`_k` builds each squared distance in the expanded form |a|² + |b|² − 2a·b, on inputs divided by the lengthscales.
-On a column where every row has the same nonzero value c, that column adds c²/ℓ² + c²/ℓ² − 2c²/ℓ², zero in exact
-arithmetic, but each term is rounded to about 2.2e-16 · c²/ℓ². With ℓ = 1e-5 and c = 0.7 the error in r² is about
-1e-6 per entry, and in the Matérn-5/2 kernel (k ≈ σ²(1 − 5r²/6) near r = 0) about σ² · 1e-6. With σ² = 10 that's
-1e-5 per entry, spread over 259 rows, against a noise term of 1e-4. The matrix goes indefinite. Direct differences
-(BoTorch's own `compute_dists` builds them that way) have no such term: the column adds exactly 0.
+**What makes `_k`'s matrix fail when the kernel itself doesn't.** `_k` builds each squared distance in the expanded
+form |a|² + |b|² − 2a·b, on inputs divided by the lengthscales. On a column where many rows share one nonzero value c,
+that column adds c²/ℓ² + c²/ℓ² − 2c²/ℓ² between them: zero in exact arithmetic, but each term is rounded to about
+2.2e-16 · c²/ℓ². With ℓ = 1e-5 and c = 0.7 the error in r² is about 1e-6 per entry, and in the Matérn-5/2 kernel
+(k ≈ σ²(1 − 5r²/6) near r = 0) about σ² · 1e-6. With σ² = 10 that's 1e-5 per entry, spread over 259 rows, against
+a noise term of 1e-4, and the matrix goes indefinite. Direct differences have no such term: the column adds exactly
+0. BoTorch's own `compute_dists` builds distances that way, so BoTorch's posterior from the same draw is fine.
 
-**Why a lengthscale that short.** A column with one value in every row doesn't change the likelihood at all, so its
-lengthscale's posterior is its prior. BoTorch's SAAS prior is ℓ = 1/√(τ²λ) with τ² ~ HalfCauchy(0.1) and λ ~
-HalfCauchy(1) per column (`botorch/models/fully_bayesian.py`, `sample_lengthscale`), so such a column's draws are
-as short as the global scale τ² lets them be. The automated lab's aluminum designs have three such columns (15-17:
-one value in all 263 rows) and five with two values (`synth.txt`). For ℓ < 1e-5 you need τ²λ > 1e10, which is a
-probability of about 2τ²/(π · 1e10) per draw and column. That is negligible at τ² near 1 and becomes likely only
-when the data push τ² up to around 1e4-1e6. This is inferred from the prior, not measured on the failing draws.
-
-**Ruled out, on the real designs** (`synth.py`, `synth.txt`; `saas6.bench_data("flaime_al", 263)`, d = 23):
+On the real designs (`synth.py`, `synth.txt`; `saas6.bench_data("flaime_al", 263)`, the automated lab's aluminum
+designs, d = 23: columns 15-17 hold one value in all 263 rows, column 14 is zero in all of them, five columns hold
+two values):
 
 | Condition | `_k` (expanded) | direct differences |
 |---|---|---|
 | a typical draw, noise at its floor (1e-4) | factors, smallest eigenvalue 1.0e-4 | the same |
-| output scale 1e4, or 1e8 | factors (1.0e-4; 9.96e-5) | factors |
-| 10 duplicated rows (5 exact, 5 within 1e-9) | factors (1.0e-4) | factors |
-| lengthscale 1e-2, 1e-3, 1e-4 on column 17 (one value in all 263 rows) | factors (down to 9.46e-5 at 1e-4) | factors (1.0e-4) |
+| output scale 1e4, or 1e8 | factors | factors |
+| 10 duplicated rows (5 exact, 5 within 1e-9) | factors | factors |
+| lengthscale 1e-2, 1e-3, 1e-4 on column 17 | factors (down to 9.46e-5 at 1e-4) | factors (1.0e-4) |
 | **lengthscale 1e-5 on column 17** | **fails: −7.4e-4; needs jitter 1e-4 × the mean diagonal** | factors (1.0e-4) |
-| lengthscale 1e-6, 1e-7, 1e-8 | fails: −5.5e-2, −1.5, −68; needs 1e-2, 1, 10 × | factors (1.0e-4) |
+| lengthscale 1e-6, 1e-7, 1e-8 on column 17 | fails: −5.5e-2, −1.5, −68; needs 1e-2, 1, 10 × | factors |
+| the observed rows, lengthscale down to 1e-6 on column 14 (zero in all of them) | factors | factors |
+| **the same plus 20 designs in flight sharing 0.3 in column 14, lengthscale 1e-6** (5 such designs factor) | **fails: −4.1e-4** | factors |
 | every lengthscale 1e-3 or 1e-5 | factors | factors |
+| every lengthscale 100, output scale 1e10 / 1e12 (a nearly rank-one kernel) | factors / fails | factors / fails; jitter 1e-8 × the diagonal fixes both |
 
-Near-duplicate rows, a very small noise draw and a large output scale don't fail on their own: the noise floor
-(`MIN_INFERRED_NOISE_LEVEL`, 1e-4) holds the smallest eigenvalue at 1e-4. The rounding in `_k`'s squared distances
-does fail, once a column that every row shares gets a lengthscale of about 1e-5 or less. GPyTorch-style jitter alone
-(at most 1e-6 of the diagonal) would not rescue those matrices: they need 1e-4 to 10 times the mean diagonal, which
-would change the posterior. Built from direct differences, the same matrix factors with nothing added.
+So on their own, near-duplicate rows, a noise draw at its floor (`MIN_INFERRED_NOISE_LEVEL`, 1e-4, which holds the
+smallest eigenvalue at 1e-4) and a large output scale don't fail. Only an output scale of about 1e12, which SAAS's
+Gamma(2, 0.15) prior makes implausible, does. The rounding in `_k`'s squared distances does fail. It hits the
+posterior itself when the shared column is in the observed rows (seed 7 failed there), and only the believer copy
+when the shared value is in designs in flight on a column the observed rows all leave at zero, which add exactly 0
+there whatever the lengthscale. Seed 10 failed that way: its posterior factored at day 442.542 and its believer copy
+didn't. GPyTorch-style jitter alone (at most 1e-6 of the diagonal) wouldn't rescue the rounding cases: they need
+1e-4 to 10 times the mean diagonal, which would change the posterior. Built from direct differences, the same matrix
+factors with nothing added.
 
-**From the seeds themselves:** see section 6 (the replay of seed 10, and the conventional seeds 4 and 6 on the new
-engine).
+**Why a lengthscale that short, and how far real chains are from it.** A column with one value in every row doesn't
+change the likelihood, so its lengthscale's posterior is its prior. BoTorch's SAAS prior is ℓ = 1/√(τ²λ), with τ² ~
+HalfCauchy(0.1) and λ ~ HalfCauchy(1) per column (`botorch/models/fully_bayesian.py`, `sample_lengthscale`), so
+such a column's draws are only as short as the global scale τ² lets them be.
+
+Two NUTS chains on the same bench data at seed 10's size, 259 rows ([`draws.py`](draws.py), [`draws.json`](draws.json),
+BoTorch's defaults, 16 draws each), are far from failing:
+
+- the shortest lengthscale any draw put on a shared column was 0.044 and 0.16;
+- the noise draws were 0.005-0.006, not the floor;
+- the closest draw would have failed only with that lengthscale cut 1e5-fold, to about 4e-8.
+
+Under the prior, ℓ < 1e-5 needs τ²λ > 1e10, a probability of about 2τ²/(π · 1e10) per draw and column. That is
+negligible at the τ² these chains imply. So **a crash takes a posterior far from these**: τ² several orders of
+magnitude larger, which the closely spaced designs of a late campaign can ask for (the closest two of these 263 are
+2.5e-4 apart), with noise near its floor, or a chain that has broken down, as seed 7's last two had. **Which of these
+hit seeds 7 and 10 isn't known:** their own matrices can't be rebuilt on this runner (section 6), and this is
+inferred from the prior and from bench chains, not measured on the failing draws.
+
+The fix doesn't depend on knowing which. The direct form removes the rounding entirely, jitter covers a matrix that is
+ill-conditioned in itself, and each retry's record says which it was (`kernel: direct` with `tries: 0` is the
+rounding; `tries` of 1 or more, a matrix that needed jitter).
 
 ## 3. The fix (commit f0ecf9d, twin tree `bf8792c`)
 
@@ -132,7 +154,7 @@ All on this session's GitHub runner (Intel Xeon Platinum 8573C, 4 vCPUs), under 
   machine** ([`gpcheck_old.json`](gpcheck_old.json), 1,160 s) gives the same 200 hashes, apart from each run's
   seconds, and the same three mismatches. So they come from this Intel CPU, not from the fix. Round 6g's own checks
   matched on an EPYC 9V45, and earlier rounds' on the plans' EPYC 7763.
-- **Identity** ([`identity.py`](identity.py), [`identity.json`](identity.json)): IDENTITY_LINE
+- **Identity** ([`identity.py`](identity.py), [`identity.json`](identity.json)): **the same** on all three 200-day runs, round 6g's engine (dbcb303) against the fixed one: the automated lab's SAASBO, seed 0 (6 NUTS fits, 19 acquisitions), the conventional lab's SAASBO (1 and 3), and the automated lab's GP-BO, whose acquisitions go through `TinyGP`. The row (less `gpcheck6.NOT_IN_ROW`), event log, GP state and SAAS timing rows match bit for bit, with no retries. The only top-level row keys that differ are `code`, `gp` (the fit counts with their wall seconds), `seconds` and `timing`. So only a failed factorization changes anything, and the finished SAASBO rows still count.
 
 ## 6. Reproducing it from the seeds
 
@@ -163,8 +185,8 @@ joins the others of its experiment.
 | [`saas_fix_more.json`](../../slices/saas_fix_more.json) | the three found since: automated seed 14 (175 h), conventional seeds 4 and 6 (10.6 h each) | 196 | 1 | 22 | 8 / 17 | about 16 days | 16G |
 
 The CPU-hours are round 6f's cost model (`twin/opt/think6_cost.py`), as for `saas_orc.json` and `saas_max.json`.
-The ORC report found that model 4-8 times too slow for the networks, but "the SAAS arms may be the exception" (NUTS
-gets dearer as rows grow). The wall-clock is set by the two 1 h runs. The 0.5 h runs, which are the main comparison,
+The ORC report found that the model puts the networks at 4-8 times their real time, but "the SAAS arms may be the
+exception" (NUTS gets dearer as rows grow). The wall-clock is set by the two 1 h runs. The 0.5 h runs, which are the main comparison,
 are in the first wave and take about 18 waves on Zen 3. `MEM` is the SAAS plans' 16G: four SAASBO runs per task, and
 `saas_max`'s 16G tasks held 6.5-7.8 GiB at 1 h (ORC report, section 4).
 
@@ -185,7 +207,8 @@ then one cron line each, e.g.
 
 **The old plans keep rerunning these runs.** `twin_slices.sbatch` retries a run that raised. So every task of
 `saas_orc` jobs 1, 2, 3 and 5 and of `saas_max` job 2 still runs its failing runs on the old tree, from day 0 (seed
-14 from day 729), and they fail again: about 1 h (seed 14) to 6 h (seed 7) of a CPU each time. Those jobs can't
+14 from day 729), and they fail again, costing hours of a CPU each time (about 1 h for seed 14, 6 h for seed
+7). Those jobs can't
 reach "nothing left", because rows from the new plans land in other job directories. When `status` shows only these
 runs left in a job, that plan's cron line can go. Alternatively, take the nine ids out of the plan copies under
 `~/vcl_hpc/twin6/saas_orc/` and `~/vcl_hpc/twin6/saas_max/`. Neither has been done.

@@ -74,3 +74,23 @@ for lsj in (1e-5, 1e-6, 1e-7):
 # every lengthscale short
 for v in (1e-3, 1e-5):
     test(f"all ls = {v:g}, os 10", X, np.full(d, v), 10.0, 1e-4)
+
+# The believer only (seed 10 failed in with_rows, after its own posterior factored): designs in flight that share a
+# nonzero value in a column every observed row leaves at zero. The observed rows alone add exactly 0 there whatever
+# the lengthscale; the rows in flight cancel like column 17's.
+zcol = [j for j in range(d) if (X[:, j] == 0).all()]
+print("columns zero in every observed row:", zcol)
+if zcol:
+    z = zcol[0]
+    for npend in (5, 20):
+        P = X[:npend].copy(); P[:, z] = 0.3
+        Xp = np.vstack([X, P])
+        for lsz in (1e-4, 1e-5, 1e-6):
+            ls = base.copy(); ls[z] = lsz
+            test(f"observed rows only, ls[{z}] = {lsz:g}", X, ls, 10.0, 1e-4) if npend == 5 else None
+            test(f"+ {npend} in flight at x[{z}] = 0.3, ls[{z}] = {lsz:g}", Xp, ls, 10.0, 1e-4)
+# A very large output scale with long lengthscales (a nearly rank-one kernel): the matrix is ill-conditioned however
+# its distances are built, so direct differences don't help; jitter scaled to the diagonal does. Not plausible under
+# SAAS's Gamma(2, 0.15) prior on the output scale, but it is what the jitter is for.
+for os_ in (1e10, 1e12):
+    test(f"all ls = 100, os {os_:g}", X, np.full(d, 100.0), os_, 1e-4)
