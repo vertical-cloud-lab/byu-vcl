@@ -1,0 +1,98 @@
+run | days | campaign | node | rows at end | day rows first > 300 (model frozen from then) | share of horizon frozen
+r3_proposed_bofn3_s0 | 1095 | flaime_al | print | 1062 | 166 | 85%
+r3_proposed_bofn3_s0_stock-lean | 1095 | flaime_al | atomize | 302 | 772 | 29%
+r3_proposed_bofn3_s0_stock-lean | 1095 | flaime_al | print | 1683 | 249 | 77%
+r3_proposed_bofn3_s1 | 1095 | flaime_al | atomize | 308 | 633 | 42%
+r3_proposed_bofn3_s1 | 1095 | flaime_al | print | 1926 | 199 | 82%
+r3_proposed_bofn3_s1_stock-lean | 1095 | flaime_al | atomize | 324 | 494 | 55%
+r3_proposed_bofn3_s1_stock-lean | 1095 | flaime_al | print | 1476 | 230 | 79%
+r3_proposed_bofn3_s2 | 1095 | flaime_al | atomize | 304 | 541 | 51%
+r3_proposed_bofn3_s2 | 1095 | flaime_al | print | 1755 | 188 | 83%
+r3_proposed_bofn3_s2_stock-lean | 1095 | flaime_al | atomize | 312 | 557 | 49%
+r3_proposed_bofn3_s2_stock-lean | 1095 | flaime_al | print | 1971 | 249 | 77%
+r3_proposed_bofn3_s3 | 1095 | flaime_al | print | 927 | 227 | 79%
+r3_proposed_bofn3_s3_stock-lean | 1095 | flaime_al | print | 1944 | 257 | 77%
+r3_proposed_pkgfn3_s0 | 1095 | flaime_al | atomize | 304 | 604 | 45%
+r3_proposed_pkgfn3_s0 | 1095 | flaime_al | print | 1449 | 166 | 85%
+r3_proposed_pkgfn3_s0_stock-lean | 1095 | flaime_al | print | 1404 | 230 | 79%
+r3_proposed_pkgfn3_s1 | 1095 | flaime_al | atomize | 328 | 479 | 56%
+r3_proposed_pkgfn3_s1 | 1095 | flaime_al | print | 1773 | 173 | 84%
+r3_proposed_pkgfn3_s1_stock-lean | 1095 | flaime_al | print | 1332 | 234 | 79%
+r3_proposed_pkgfn3_s2 | 1095 | flaime_al | atomize | 311 | 607 | 45%
+r3_proposed_pkgfn3_s2 | 1095 | flaime_al | print | 1863 | 178 | 84%
+r3_proposed_pkgfn3_s2_stock-lean | 1095 | flaime_al | print | 1638 | 254 | 77%
+r3_proposed_pkgfn3_s3 | 1095 | flaime_al | print | 630 | 221 | 80%
+r3_proposed_pkgfn3_s3_stock-lean | 1095 | flaime_al | print | 1944 | 248 | 77%
+r3_vertical_lab_bofn3_s0 | 365 | flaime_al | print | 1161 | 116 | 68%
+r3_vertical_lab_bofn3_s0_stock-lean | 365 | flaime_al | print | 1233 | 194 | 47%
+r3_vertical_lab_bofn3_s1 | 365 | flaime_al | print | 684 | 143 | 61%
+r3_vertical_lab_bofn3_s10 | 365 | flaime_al | print | 648 | 219 | 40%
+r3_vertical_lab_bofn3_s10_stock-lean | 365 | flaime_al | print | 1386 | 185 | 49%
+r3_vertical_lab_bofn3_s11 | 365 | flaime_al | print | 1161 | 161 | 56%
+r3_vertical_lab_bofn3_s11_stock-lean | 365 | flaime_al | print | 1323 | 188 | 48%
+r3_vertical_lab_bofn3_s1_stock-lean | 365 | flaime_al | print | 1224 | 181 | 51%
+r3_vertical_lab_bofn3_s2 | 365 | flaime_al | print | 1278 | 191 | 48%
+r3_vertical_lab_bofn3_s2_stock-lean | 365 | flaime_al | print | 1125 | 211 | 42%
+r3_vertical_lab_bofn3_s3 | 365 | flaime_al | print | 459 | 268 | 26%
+r3_vertical_lab_bofn3_s3_stock-lean | 365 | flaime_al | print | 828 | 173 | 53%
+r3_vertical_lab_bofn3_s4 | 365 | flaime_al | print | 1341 | 115 | 69%
+r3_vertical_lab_bofn3_s4_stock-lean | 365 | flaime_al | print | 1215 | 203 | 45%
+r3_vertical_lab_bofn3_s5 | 365 | flaime_al | print | 594 | 124 | 66%
+r3_vertical_lab_bofn3_s5_stock-lean | 365 | flaime_al | print | 1107 | 206 | 43%
+r3_vertical_lab_bofn3_s6 | 365 | flaime_al | print | 972 | 172 | 53%
+r3_vertical_lab_bofn3_s6_stock-lean | 365 | flaime_al | print | 1269 | 154 | 58%
+r3_vertical_lab_bofn3_s7 | 365 | flaime_al | print | 549 | 172 | 53%
+r3_vertical_lab_bofn3_s7_stock-lean | 365 | flaime_al | print | 693 | 226 | 38%
+r3_vertical_lab_bofn3_s8 | 365 | flaime_al | print | 324 | 322 | 12%
+r3_vertical_lab_bofn3_s8_stock-lean | 365 | flaime_al | print | 954 | 248 | 32%
+r3_vertical_lab_bofn3_s9 | 365 | flaime_al | print | 1125 | 125 | 66%
+r3_vertical_lab_bofn3_s9_stock-lean | 365 | flaime_al | print | 1170 | 195 | 46%
+r3_vertical_lab_bofn3_usd_s0 | 365 | flaime_al | print | 540 | 129 | 65%
+r3_vertical_lab_bofn3_usd_s1 | 365 | flaime_al | print | 675 | 143 | 61%
+r3_vertical_lab_bofn3_usd_s10 | 365 | flaime_al | print | 576 | 271 | 26%
+r3_vertical_lab_bofn3_usd_s11 | 365 | flaime_al | print | 936 | 183 | 50%
+r3_vertical_lab_bofn3_usd_s2 | 365 | flaime_al | print | 1044 | 222 | 39%
+r3_vertical_lab_bofn3_usd_s3 | 365 | flaime_al | print | 828 | 203 | 44%
+r3_vertical_lab_bofn3_usd_s4 | 365 | flaime_al | print | 1143 | 112 | 69%
+r3_vertical_lab_bofn3_usd_s5 | 365 | flaime_al | print | 603 | 124 | 66%
+r3_vertical_lab_bofn3_usd_s6 | 365 | flaime_al | print | 954 | 136 | 63%
+r3_vertical_lab_bofn3_usd_s7 | 365 | flaime_al | print | 720 | 196 | 46%
+r3_vertical_lab_bofn3_usd_s8 | 365 | flaime_al | print | 558 | 294 | 20%
+r3_vertical_lab_bofn3_usd_s9 | 365 | flaime_al | print | 1008 | 125 | 66%
+r3_vertical_lab_pkgfn3_s0 | 365 | flaime_al | print | 576 | 163 | 55%
+r3_vertical_lab_pkgfn3_s0_stock-lean | 365 | flaime_al | print | 1251 | 181 | 50%
+r3_vertical_lab_pkgfn3_s1 | 365 | flaime_al | print | 1062 | 136 | 63%
+r3_vertical_lab_pkgfn3_s10 | 365 | flaime_al | print | 684 | 236 | 35%
+r3_vertical_lab_pkgfn3_s10_stock-lean | 365 | flaime_al | print | 1287 | 196 | 46%
+r3_vertical_lab_pkgfn3_s11 | 365 | flaime_al | print | 936 | 165 | 55%
+r3_vertical_lab_pkgfn3_s11_stock-lean | 365 | flaime_al | print | 1332 | 199 | 46%
+r3_vertical_lab_pkgfn3_s1_stock-lean | 365 | flaime_al | print | 1260 | 180 | 51%
+r3_vertical_lab_pkgfn3_s2 | 365 | flaime_al | print | 378 | 251 | 31%
+r3_vertical_lab_pkgfn3_s2_stock-lean | 365 | flaime_al | print | 1215 | 207 | 43%
+r3_vertical_lab_pkgfn3_s3 | 365 | flaime_al | print | 729 | 131 | 64%
+r3_vertical_lab_pkgfn3_s3_stock-lean | 365 | flaime_al | print | 612 | 173 | 53%
+r3_vertical_lab_pkgfn3_s4 | 365 | flaime_al | print | 1449 | 102 | 72%
+r3_vertical_lab_pkgfn3_s4_stock-lean | 365 | flaime_al | print | 1080 | 195 | 47%
+r3_vertical_lab_pkgfn3_s5 | 365 | flaime_al | print | 1008 | 107 | 71%
+r3_vertical_lab_pkgfn3_s5_stock-lean | 365 | flaime_al | print | 1116 | 210 | 42%
+r3_vertical_lab_pkgfn3_s6 | 365 | flaime_al | print | 774 | 140 | 62%
+r3_vertical_lab_pkgfn3_s6_stock-lean | 365 | flaime_al | print | 1512 | 157 | 57%
+r3_vertical_lab_pkgfn3_s7 | 365 | flaime_al | print | 1161 | 157 | 57%
+r3_vertical_lab_pkgfn3_s7_stock-lean | 365 | flaime_al | print | 1170 | 211 | 42%
+r3_vertical_lab_pkgfn3_s8 | 365 | flaime_al | print | 1152 | 86 | 76%
+r3_vertical_lab_pkgfn3_s8_stock-lean | 365 | flaime_al | print | 954 | 226 | 38%
+r3_vertical_lab_pkgfn3_s9 | 365 | flaime_al | print | 1170 | 109 | 70%
+r3_vertical_lab_pkgfn3_s9_stock-lean | 365 | flaime_al | print | 1116 | 180 | 51%
+
+node | runs with the node frozen / runs | median day frozen | median share of horizon frozen
+('flaime_al', 'atomize') | 8/76 | 581 | 47%
+('flaime_al', 'pip') | 0/76 | - | -
+('flaime_al', 'print') | 76/76 | 186 | 56%
+('flaime_al', 'section') | 0/76 | - | -
+('flaime_al', 'test') | 0/76 | - | -
+('onr_cu', 'atomize') | 0/76 | - | -
+('onr_cu', 'ded') | 0/76 | - | -
+('onr_cu', 'immersion') | 0/76 | - | -
+('onr_cu', 'pip') | 0/76 | - | -
+('onr_cu', 'screen') | 0/76 | - | -
+('onr_cu', 'tensile') | 0/76 | - | -
