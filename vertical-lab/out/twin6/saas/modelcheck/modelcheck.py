@@ -879,6 +879,72 @@ def rebuild(path, model="saas", fold=None):
                 spec["s_ot"], spec["ymean"], spec["ystd"])
 
 
+def botorch_model(path, model="saas"):
+    """A result file's main fit as BoTorch's own model, hyperparameters set from the file: ``SingleTaskGP`` (GP-BO's)
+    or ``SaasFullyBayesianSingleTaskGP`` with its 16 draws (SAASBO's), on the training rows as analysed and the
+    targets standardized as the planners do. Returns the model (in eval mode) and the numpy posterior it should
+    match (``rebuild``)."""
+    import torch
+    r = load_run(path)
+    spec = r["models"][model]["model"]
+    n = r["n"]
+    X = torch.tensor(np.array(r["X"][:n], float), dtype=torch.double)
+    y = np.array(r["rows"]["y"][:n], float)
+    Y = torch.tensor(((y - spec["ymean"]) / spec["ystd"]).reshape(-1, 1), dtype=torch.double)
+    t = lambda v: torch.as_tensor(np.asarray(v, float), dtype=torch.double)
+    if model == "gp":
+        from botorch.models import SingleTaskGP
+        m = SingleTaskGP(X, Y)
+        ck = m.covar_module
+        base = getattr(ck, "base_kernel", ck)
+        base.lengthscale = t(spec["ls"]).reshape(base.lengthscale.shape)
+        if hasattr(ck, "outputscale"):
+            ck.outputscale = t(spec["outputscale"]).reshape(ck.outputscale.shape)
+        m.likelihood.noise = t(spec["noise"]).reshape(m.likelihood.noise.shape)
+        m.mean_module.constant = t(spec["mean"]).reshape(m.mean_module.constant.shape)
+    else:
+        from botorch.models.fully_bayesian import SaasFullyBayesianSingleTaskGP
+        m = SaasFullyBayesianSingleTaskGP(X, Y)
+        m.load_mcmc_samples(dict(lengthscale=t(spec["ls"]), outputscale=t(spec["outputscale"]), noise=t(spec["noise"]),
+                                 mean=t(spec["mean"])))
+    m.eval()
+    return m, rebuild(path, model)
+
+
+def cmd_export(a):
+    """Every size's main fit (not the folds') as a BoTorch model: ``models/<dataset>/<features>/n<size>_<model>.pt``
+    holds the ``state_dict``, the training inputs and standardized targets, the input names and the targets'
+    standardization, and the check against the numpy posterior the checks used. Load with ``torch.load`` and
+    ``model.load_state_dict`` after building the same class on the same tensors, or with ``botorch_model``."""
+    import torch
+    out = []
+    for pth in sorted(glob.glob(str(RESULTS / "*" / "*" / "n*.json.xz"))):
+        if Path(pth).parent.name in ("picks", "loocheck"):
+            continue
+        r = load_run(pth)
+        for m in r["models"]:
+            q = HERE / "models" / r["dataset"] / r["fs"] / f"n{r['n']:04d}_{m}.pt"
+            if q.exists() and not a.force:
+                continue
+            bm, post = botorch_model(pth, m)
+            U = np.array(r["X"][:r["n"]], float)
+            if r.get("next_rows"):
+                U = np.vstack([U, np.array(r["X"][r["n"]:r["n"] + NEXT_B], float)])
+            chk = check_against_botorch(post, bm, U)
+            q.parent.mkdir(parents=True, exist_ok=True)
+            torch.save(dict(model_class=type(bm).__name__, state_dict=bm.state_dict(),
+                            train_X=bm.train_inputs[0].detach().clone(),
+                            train_Y_standardized=torch.tensor(((np.array(r["rows"]["y"][:r["n"]], float)
+                                                                 - post.ymean) / post.ystd).reshape(-1, 1)),
+                            y_mean=post.ymean, y_std=post.ystd, names=r["names"], dataset=r["dataset"],
+                            features=r["fs"], n=r["n"], source=str(Path(pth).relative_to(HERE)),
+                            check_vs_numpy=chk, versions=r.get("versions")), q)
+            out.append(dict(file=str(q.relative_to(HERE)), **chk))
+            print(q.relative_to(HERE), chk, flush=True)
+    if out:
+        print("largest mean difference", max(o["max_abs_mean"] for o in out), "sd", max(o["max_abs_sd"] for o in out))
+
+
 def result_path(ds, fs, n):
     return RESULTS / ds["name"] / fs / f"n{n:04d}.json.xz"
 
@@ -1152,6 +1218,8 @@ def cmd_lgofixed(a):
     result file: is the cheap version good enough to run at every check?"""
     out = []
     for pth in sorted(glob.glob(str(RESULTS / "*" / "*" / "n*.json.xz"))):
+        if Path(pth).parent.name in ("picks", "loocheck"):
+            continue
         r = load_run(pth)
         n = r["n"]
         y = np.array(r["rows"]["y"][:n], float)
@@ -1386,6 +1454,8 @@ def main(argv=None):
     pv.add_argument("--data", nargs="+", default=[str(HERE / "data" / "*.json.xz")])
     ve = sub.add_parser("verify")
     ve.add_argument("--data", nargs="+", default=[str(HERE / "data" / "*.json.xz")])
+    ex = sub.add_parser("export")
+    ex.add_argument("--force", action="store_true")
     rep = sub.add_parser("report")
     rep.add_argument("--out", default=str(HERE))
     a = ap.parse_args(argv)
@@ -1407,6 +1477,8 @@ def main(argv=None):
         cmd_picks2(a)
     elif a.cmd == "picksall":
         cmd_picksall(a)
+    elif a.cmd == "export":
+        cmd_export(a)
     elif a.cmd == "report":
         from report import main as rmain           # noqa: E402  (report.py, next to this file)
         rmain(a)

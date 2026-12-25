@@ -6,85 +6,85 @@
 {
  "al": {
   "loo_rmse": {
-   "pairs": 10,
-   "saas_better": 5,
-   "median_diff_saas_minus_gp": 4.0944089180289245e-05
+   "pairs": 14,
+   "saas_better": 6,
+   "median_diff_saas_minus_gp": 0.006488622092855667
   },
   "loo_lpd": {
-   "pairs": 10,
-   "saas_better": 6,
-   "median_diff_saas_minus_gp": 0.12048742133205043
+   "pairs": 14,
+   "saas_better": 9,
+   "median_diff_saas_minus_gp": 0.35480008856003453
   },
   "loo_spearman": {
-   "pairs": 10,
-   "saas_better": 5,
-   "median_diff_saas_minus_gp": 0.027388615243939887
+   "pairs": 14,
+   "saas_better": 6,
+   "median_diff_saas_minus_gp": -0.05389894440657811
   },
   "loo_top_rmse": {
-   "pairs": 10,
-   "saas_better": 4,
-   "median_diff_saas_minus_gp": 0.01740587116710035
+   "pairs": 14,
+   "saas_better": 5,
+   "median_diff_saas_minus_gp": 0.03056710002182686
   },
   "loo_beats_mean": {
-   "gp": 9,
-   "saas": 10,
-   "of": 10,
-   "median_skill_gp": 0.08966458123324833,
-   "median_skill_saas": 0.07033750956676066
+   "gp": 12,
+   "saas": 14,
+   "of": 14,
+   "median_skill_gp": 0.12794788442788518,
+   "median_skill_saas": 0.07815371771598978
   },
   "logo_rmse": {
-   "pairs": 10,
-   "saas_better": 8,
-   "median_diff_saas_minus_gp": -0.006249732956998114
+   "pairs": 14,
+   "saas_better": 11,
+   "median_diff_saas_minus_gp": -0.00645685019734174
   },
   "logo_lpd": {
-   "pairs": 10,
-   "saas_better": 7,
-   "median_diff_saas_minus_gp": 0.6086723338879139
+   "pairs": 14,
+   "saas_better": 9,
+   "median_diff_saas_minus_gp": 0.5043600333627317
   },
   "logo_spearman": {
-   "pairs": 10,
-   "saas_better": 4,
-   "median_diff_saas_minus_gp": -0.05419343343577071
+   "pairs": 14,
+   "saas_better": 8,
+   "median_diff_saas_minus_gp": 0.04491168369720777
   },
   "logo_top_rmse": {
-   "pairs": 10,
-   "saas_better": 6,
+   "pairs": 14,
+   "saas_better": 8,
    "median_diff_saas_minus_gp": -0.0007964116847824776
   },
   "logo_beats_mean": {
-   "gp": 4,
-   "saas": 5,
-   "of": 10,
-   "median_skill_gp": -0.017839754165545285,
-   "median_skill_saas": -0.0023896156979598127
+   "gp": 8,
+   "saas": 9,
+   "of": 14,
+   "median_skill_gp": 0.022581241031227606,
+   "median_skill_saas": 0.004959731433563763
   },
   "next_rmse": {
-   "pairs": 10,
-   "saas_better": 3,
-   "median_diff_saas_minus_gp": 0.003690783499030497
+   "pairs": 15,
+   "saas_better": 6,
+   "median_diff_saas_minus_gp": 0.001314885123355567
   },
   "next_lpd": {
-   "pairs": 10,
-   "saas_better": 8,
-   "median_diff_saas_minus_gp": 0.056185870528877
+   "pairs": 15,
+   "saas_better": 12,
+   "median_diff_saas_minus_gp": 1.0114071196484344
   },
   "next_spearman": {
-   "pairs": 7,
+   "pairs": 9,
    "saas_better": 2,
-   "median_diff_saas_minus_gp": -0.042911787959542716
+   "median_diff_saas_minus_gp": -0.09400536763771233
   },
   "next_top_rmse": {
-   "pairs": 10,
-   "saas_better": 4,
-   "median_diff_saas_minus_gp": 0.006095364471644811
+   "pairs": 15,
+   "saas_better": 8,
+   "median_diff_saas_minus_gp": -0.001318042516736423
   },
   "next_beats_mean": {
-   "gp": 4,
-   "saas": 4,
-   "of": 10,
-   "median_skill_gp": -0.0894914325795848,
-   "median_skill_saas": -0.09854330590712268
+   "gp": 7,
+   "saas": 6,
+   "of": 15,
+   "median_skill_gp": -2.3349665756455806e-07,
+   "median_skill_saas": -0.02790259392315697
   },
   "noise_share_n100plus_gp": [
    0.0,
@@ -99,18 +99,20 @@
    "16/16",
    "16/16",
    "0/16",
+   "0/16",
+   "0/16",
    "0/16"
   ],
-  "saas_draw_pair_rho_median": 0.046941948075051546,
+  "saas_draw_pair_rho_median": 0.05187747035573123,
   "saas_draw_top1_distinct_median": 9.0,
-  "rho_local_n100plus_gp": 0.11665322672239462,
+  "rho_local_n100plus_gp": -0.06927877220194617,
   "rho_global_n100plus_gp": 0.14278656126482214,
-  "n90_n100plus_gp": 19.5,
-  "ls_below_1_n100plus_gp": 4.5,
-  "rho_local_n100plus_saas": 0.08557965977887466,
-  "rho_global_n100plus_saas": -0.11857707509881424,
-  "n90_n100plus_saas": 19.5,
-  "ls_below_1_n100plus_saas": 1.0,
+  "n90_n100plus_gp": 18.5,
+  "ls_below_1_n100plus_gp": 3.0,
+  "rho_local_n100plus_saas": 0.09423950630411793,
+  "rho_global_n100plus_saas": 0.015109059191572904,
+  "n90_n100plus_saas": 10.0,
+  "ls_below_1_n100plus_saas": 1.5,
   "oracle_inputs_ST_over_0_05": 17,
   "oracle_sum_S1": 0.07056000000000001,
   "oracle_sum_ST": 5.0084,
@@ -129,11 +131,12 @@
    "conventional_gpbo_s0_al 25-50": 0.1,
    "vertical_gpbo_s0_al 100-200": 0.19,
    "vertical_gpbo_s0_al 200-400": 1.0,
-   "vertical_gpbo_s0_al 400-": 0.42,
+   "vertical_gpbo_s0_al 400-": 0.35,
    "vertical_gpbo_s1_al 25-50": 0.25,
    "vertical_gpbo_s1_al 50-100": 0.38,
    "vertical_gpbo_s1_al 200-400": 0.71,
    "vertical_gpbo_s1_al 400-": 0.99,
+   "vertical_saasbo_s0_al 100-200": 0.02,
    "vertical_saasbo_s1_al 25-50": 0.57,
    "vertical_saasbo_s1_al 50-100": 0.2
   },
@@ -143,114 +146,155 @@
    "vertical_saasbo_s0_al": 0.56,
    "vertical_saasbo_s1_al": 0.38
   },
+  "picks_gp_planner_rule_mean_true_u": 0.008,
+  "picks_gp_planner_rule_no_inflight_mean_true_u": 0.019,
+  "picks_gp_ei_plugin_mean_true_u": 0.179,
+  "picks_gp_ei_plugin_no_inflight_mean_true_u": 0.192,
+  "picks_gp_greedy_mean_true_u": 0.205,
+  "picks_gp_planner_rule_share_nonzero": 0.01,
+  "picks_gp_decisions": 26,
+  "picks_saas_decisions": 0,
+  "picks_best_candidate_mean_true_u": 0.716,
+  "picks_ei_at_clamp_share": {
+   "gp": 0.38,
+   "saas": NaN
+  },
   "picks2_mean_true_u": {
-   "gp_ei_plugin": 0.206,
-   "gp_ei_plugin_no_inflight": 0.22,
-   "gp_greedy": 0.247,
-   "gp_greedy_no_inflight": 0.247,
-   "saas_ei_plugin": 0.07,
-   "saas_ei_plugin_no_inflight": 0.064,
-   "saas_greedy": 0.15,
-   "saas_greedy_no_inflight": 0.146
+   "gp_ei_plugin": 0.165,
+   "gp_ei_plugin_no_inflight": 0.176,
+   "gp_greedy": 0.197,
+   "gp_greedy_no_inflight": 0.197,
+   "gp_logei": 0.029,
+   "gp_logei_no_inflight": 0.039,
+   "saas_ei_plugin": 0.056,
+   "saas_ei_plugin_no_inflight": 0.051,
+   "saas_greedy": 0.12,
+   "saas_greedy_no_inflight": 0.117,
+   "saas_logei": 0.0,
+   "saas_logei_no_inflight": 0.006
   },
   "picks2_share_nonzero": {
-   "gp_ei_plugin": 0.33,
-   "gp_ei_plugin_no_inflight": 0.33,
-   "gp_greedy": 0.38,
-   "gp_greedy_no_inflight": 0.38,
-   "saas_ei_plugin": 0.12,
-   "saas_ei_plugin_no_inflight": 0.12,
-   "saas_greedy": 0.25,
-   "saas_greedy_no_inflight": 0.25
+   "gp_ei_plugin": 0.27,
+   "gp_ei_plugin_no_inflight": 0.27,
+   "gp_greedy": 0.3,
+   "gp_greedy_no_inflight": 0.3,
+   "gp_logei": 0.07,
+   "gp_logei_no_inflight": 0.07,
+   "saas_ei_plugin": 0.1,
+   "saas_ei_plugin_no_inflight": 0.1,
+   "saas_greedy": 0.2,
+   "saas_greedy_no_inflight": 0.2,
+   "saas_logei": 0.0,
+   "saas_logei_no_inflight": 0.03
   },
-  "picks2_decisions": 8
+  "picks2_decisions": 10
  },
  "cu": {
   "loo_rmse": {
-   "pairs": 2,
-   "saas_better": 0,
-   "median_diff_saas_minus_gp": 0.019583104751999744
+   "pairs": 9,
+   "saas_better": 1,
+   "median_diff_saas_minus_gp": 0.013000711058772041
   },
   "loo_lpd": {
-   "pairs": 2,
-   "saas_better": 2,
-   "median_diff_saas_minus_gp": 0.0832120363934365
+   "pairs": 9,
+   "saas_better": 7,
+   "median_diff_saas_minus_gp": 0.07061762250327963
   },
   "loo_spearman": {
-   "pairs": 2,
-   "saas_better": 0,
-   "median_diff_saas_minus_gp": -0.2359952100895231
+   "pairs": 9,
+   "saas_better": 2,
+   "median_diff_saas_minus_gp": -0.02721858084978801
   },
   "loo_top_rmse": {
-   "pairs": 2,
-   "saas_better": 0,
-   "median_diff_saas_minus_gp": 0.040037507316755164
+   "pairs": 9,
+   "saas_better": 1,
+   "median_diff_saas_minus_gp": 0.027176487918157244
   },
   "loo_beats_mean": {
-   "gp": 2,
-   "saas": 2,
-   "of": 2,
-   "median_skill_gp": 0.308495328898086,
-   "median_skill_saas": 0.203376886612382
+   "gp": 9,
+   "saas": 9,
+   "of": 9,
+   "median_skill_gp": 0.25612874341131253,
+   "median_skill_saas": 0.1352429232562974
   },
   "logo_rmse": {
-   "pairs": 2,
-   "saas_better": 0,
-   "median_diff_saas_minus_gp": 0.003909955780584007
+   "pairs": 8,
+   "saas_better": 3,
+   "median_diff_saas_minus_gp": 0.0018026907992292618
   },
   "logo_lpd": {
-   "pairs": 2,
-   "saas_better": 2,
+   "pairs": 8,
+   "saas_better": 8,
    "median_diff_saas_minus_gp": 0.7412999586114091
   },
   "logo_spearman": {
-   "pairs": 2,
-   "saas_better": 0,
-   "median_diff_saas_minus_gp": -0.13142899176665246
+   "pairs": 8,
+   "saas_better": 2,
+   "median_diff_saas_minus_gp": -0.07129861678171368
   },
   "logo_top_rmse": {
-   "pairs": 2,
-   "saas_better": 1,
-   "median_diff_saas_minus_gp": 0.007994066823053203
+   "pairs": 8,
+   "saas_better": 6,
+   "median_diff_saas_minus_gp": -0.0034269205855647356
   },
   "logo_beats_mean": {
-   "gp": 1,
-   "saas": 1,
-   "of": 2,
-   "median_skill_gp": 0.029809902047544967,
-   "median_skill_saas": 0.006265221654808584
+   "gp": 3,
+   "saas": 3,
+   "of": 8,
+   "median_skill_gp": -0.0176766510497538,
+   "median_skill_saas": -0.02473458734392131
   },
   "next_rmse": {
-   "pairs": 2,
-   "saas_better": 2,
-   "median_diff_saas_minus_gp": -0.01035929226214749
+   "pairs": 9,
+   "saas_better": 6,
+   "median_diff_saas_minus_gp": -0.009269353947571668
   },
   "next_lpd": {
-   "pairs": 2,
-   "saas_better": 2,
-   "median_diff_saas_minus_gp": 1.0779244280535651
+   "pairs": 9,
+   "saas_better": 7,
+   "median_diff_saas_minus_gp": 0.03747248554045879
   },
   "next_spearman": {
-   "pairs": 2,
-   "saas_better": 1,
-   "median_diff_saas_minus_gp": 0.006518142206959426
+   "pairs": 9,
+   "saas_better": 3,
+   "median_diff_saas_minus_gp": -0.05167492885642916
   },
   "next_top_rmse": {
-   "pairs": 2,
-   "saas_better": 1,
-   "median_diff_saas_minus_gp": 0.005591820908711881
+   "pairs": 9,
+   "saas_better": 4,
+   "median_diff_saas_minus_gp": 0.013992469528422202
   },
   "next_beats_mean": {
-   "gp": 1,
-   "saas": 1,
-   "of": 2,
-   "median_skill_gp": -0.02220909591451642,
-   "median_skill_saas": 0.03737693759652072
+   "gp": 6,
+   "saas": 6,
+   "of": 9,
+   "median_skill_gp": 0.041760798148455014,
+   "median_skill_saas": 0.0465030901343112
   },
-  "saas_rhat_max": 1.0274,
-  "saas_draws_noise_mode_n100plus": [],
-  "saas_draw_pair_rho_median": 0.0967032967032967,
-  "saas_draw_top1_distinct_median": 6.0,
+  "noise_share_n100plus_gp": [
+   0.27,
+   0.75
+  ],
+  "noise_share_n100plus_saas": [
+   0.04,
+   0.78
+  ],
+  "saas_rhat_max": 1.0407,
+  "saas_draws_noise_mode_n100plus": [
+   "0/16",
+   "0/16",
+   "16/16"
+  ],
+  "saas_draw_pair_rho_median": 0.1208791208791209,
+  "saas_draw_top1_distinct_median": 5.0,
+  "rho_local_n100plus_gp": 0.6162864024209278,
+  "rho_global_n100plus_gp": 0.4664469269213912,
+  "n90_n100plus_gp": 11.0,
+  "ls_below_1_n100plus_gp": 2.0,
+  "rho_local_n100plus_saas": 0.015574024609915145,
+  "rho_global_n100plus_saas": 0.1584159374450008,
+  "n90_n100plus_saas": 12.0,
+  "ls_below_1_n100plus_saas": 14.0,
   "oracle_inputs_ST_over_0_05": 10,
   "oracle_sum_S1": 0.28149,
   "oracle_sum_ST": 2.73705,
@@ -272,6 +316,128 @@
   "measured_vs_true_r": {
    "vertical_gpbo_s0_cu": 0.64,
    "vertical_gpbo_s1_cu": 0.38
+  },
+  "picks_gp_planner_rule_mean_true_u": 0.329,
+  "picks_gp_planner_rule_no_inflight_mean_true_u": 0.302,
+  "picks_gp_ei_plugin_mean_true_u": 0.469,
+  "picks_gp_ei_plugin_no_inflight_mean_true_u": 0.441,
+  "picks_gp_greedy_mean_true_u": 0.441,
+  "picks_gp_planner_rule_share_nonzero": 0.5,
+  "picks_gp_decisions": 8,
+  "picks_saas_decisions": 0,
+  "picks_best_candidate_mean_true_u": 0.704,
+  "picks_ei_at_clamp_share": {
+   "gp": 0.0,
+   "saas": NaN
+  },
+  "picks2_mean_true_u": {
+   "gp_ei_plugin": 0.0,
+   "gp_ei_plugin_no_inflight": 0.0,
+   "gp_greedy": 0.0,
+   "gp_greedy_no_inflight": 0.0,
+   "gp_logei": 0.0,
+   "gp_logei_no_inflight": 0.0,
+   "saas_ei_plugin": 0.0,
+   "saas_ei_plugin_no_inflight": 0.0,
+   "saas_greedy": 0.0,
+   "saas_greedy_no_inflight": 0.0,
+   "saas_logei": 0.0,
+   "saas_logei_no_inflight": 0.0
+  },
+  "picks2_share_nonzero": {
+   "gp_ei_plugin": 0.0,
+   "gp_ei_plugin_no_inflight": 0.0,
+   "gp_greedy": 0.0,
+   "gp_greedy_no_inflight": 0.0,
+   "gp_logei": 0.0,
+   "gp_logei_no_inflight": 0.0,
+   "saas_ei_plugin": 0.0,
+   "saas_ei_plugin_no_inflight": 0.0,
+   "saas_greedy": 0.0,
+   "saas_greedy_no_inflight": 0.0,
+   "saas_logei": 0.0,
+   "saas_logei_no_inflight": 0.0
+  },
+  "picks2_decisions": 2
+ },
+ "picksall_by_dataset": {
+  "vertical_gpbo_s0_al gp": {
+   "planner_rule_true_u": [
+    1,
+    17
+   ],
+   "planner_rule_no_inflight_true_u": [
+    3,
+    17
+   ],
+   "ei_plugin_true_u": [
+    14,
+    17
+   ],
+   "ei_plugin_no_inflight_true_u": [
+    14,
+    17
+   ],
+   "logei_true_u": [
+    1,
+    17
+   ],
+   "greedy_true_u": [
+    15,
+    17
+   ]
+  },
+  "vertical_gpbo_s1_al gp": {
+   "planner_rule_true_u": [
+    0,
+    9
+   ],
+   "planner_rule_no_inflight_true_u": [
+    0,
+    9
+   ],
+   "ei_plugin_true_u": [
+    0,
+    9
+   ],
+   "ei_plugin_no_inflight_true_u": [
+    0,
+    9
+   ],
+   "logei_true_u": [
+    1,
+    9
+   ],
+   "greedy_true_u": [
+    0,
+    9
+   ]
+  },
+  "vertical_gpbo_s0_cu gp": {
+   "planner_rule_true_u": [
+    4,
+    8
+   ],
+   "planner_rule_no_inflight_true_u": [
+    4,
+    8
+   ],
+   "ei_plugin_true_u": [
+    6,
+    8
+   ],
+   "ei_plugin_no_inflight_true_u": [
+    6,
+    8
+   ],
+   "logei_true_u": [
+    4,
+    8
+   ],
+   "greedy_true_u": [
+    6,
+    8
+   ]
   }
  }
 }
@@ -284,18 +450,30 @@ Bold: the better of the two models.
 
 | dataset | n | RMSE, training mean | RMSE GP | RMSE SAAS | LPD GP | LPD SAAS | cov. GP | cov. SAAS | rho GP | rho SAAS | top RMSE GP | top RMSE SAAS |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conventional_gpbo_s0_al | 10 | 0.000 | **0.000** | 0.000 | 13.65 | **17.24** | 1.00 | 1.00 | – | – | **0.000** | 0.000 |
+| conventional_gpbo_s0_al | 25 | 0.144 | 0.150 | **0.137** | 0.31 | **2.36** | 0.96 | 0.96 | -0.25 | **0.14** | 0.703 | **0.666** |
+| conventional_gpbo_s0_al | 50 | 0.298 | **0.117** | 0.187 | **0.43** | 0.14 | 0.98 | 0.96 | **0.74** | 0.67 | **0.194** | 0.403 |
 | vertical_gpbo_s0_al | 10 | 0.351 | **0.141** | 0.261 | **0.41** | -0.23 | 1.00 | 1.00 | **0.81** | 0.59 | **0.125** | 0.234 |
 | vertical_gpbo_s0_al | 25 | 0.304 | 0.295 | **0.290** | -0.28 | **-0.23** | 0.92 | 1.00 | 0.09 | **0.18** | 0.515 | **0.458** |
 | vertical_gpbo_s0_al | 50 | 0.272 | **0.222** | 0.262 | **0.16** | -0.11 | 0.96 | 0.96 | **0.55** | 0.12 | **0.436** | 0.505 |
 | vertical_gpbo_s0_al | 100 | 0.283 | **0.264** | 0.272 | **-0.11** | -0.14 | 0.99 | 0.98 | **0.33** | 0.21 | **0.416** | 0.445 |
 | vertical_gpbo_s0_al | 200 | 0.278 | **0.254** | 0.259 | **-0.08** | -0.08 | 0.98 | 0.98 | **0.40** | 0.35 | **0.415** | 0.446 |
+| vertical_gpbo_s0_al | 400 | 0.215 | **0.179** | 0.188 | 0.28 | **2.93** | 0.91 | 1.00 | **0.49** | 0.41 | **0.397** | 0.440 |
 | vertical_gpbo_s1_al | 10 | 0.198 | **0.137** | 0.155 | 1.07 | **3.39** | 0.90 | 1.00 | **0.52** | 0.41 | **0.407** | 0.455 |
 | vertical_gpbo_s1_al | 25 | 0.190 | 0.191 | **0.180** | 0.14 | **0.33** | 0.88 | 0.88 | -0.14 | **0.12** | 0.474 | **0.453** |
 | vertical_gpbo_s1_al | 50 | 0.138 | 0.134 | **0.128** | 0.51 | **1.20** | 0.92 | 0.96 | 0.16 | **0.33** | **0.429** | 0.434 |
 | vertical_gpbo_s1_al | 100 | 0.152 | 0.105 | **0.086** | 2.50 | **3.01** | 0.97 | 0.98 | 0.32 | **0.45** | 0.327 | **0.253** |
 | vertical_gpbo_s1_al | 200 | 0.274 | 0.248 | **0.213** | -0.05 | **0.93** | 0.96 | 1.00 | 0.39 | **0.57** | 0.463 | **0.379** |
+| vertical_gpbo_s1_al | 400 | 0.257 | **0.215** | 0.235 | 0.10 | **1.87** | 0.94 | 0.98 | **0.49** | 0.41 | **0.397** | 0.524 |
 | vertical_gpbo_s0_cu | 10 | 0.209 | **0.154** | 0.180 | 0.27 | **0.34** | 0.80 | 0.90 | **0.43** | 0.16 | **0.241** | 0.300 |
 | vertical_gpbo_s0_cu | 25 | 0.153 | **0.099** | 0.112 | 0.95 | **1.05** | 0.88 | 0.96 | **0.54** | 0.33 | **0.228** | 0.249 |
+| vertical_gpbo_s0_cu | 50 | 0.249 | **0.153** | 0.153 | 0.70 | **0.74** | 0.92 | 0.96 | 0.57 | **0.58** | **0.072** | 0.090 |
+| vertical_gpbo_s0_cu | 100 | 0.298 | **0.222** | 0.240 | 0.08 | **0.17** | 0.90 | 0.98 | **0.65** | 0.63 | **0.235** | 0.284 |
+| vertical_gpbo_s1_cu | 10 | 0.084 | **0.043** | 0.074 | 3.11 | **4.82** | 1.00 | 1.00 | 0.52 | 0.52 | **0.135** | 0.233 |
+| vertical_gpbo_s1_cu | 25 | 0.158 | **0.132** | 0.142 | 0.55 | **0.58** | 0.92 | 0.92 | **0.28** | 0.27 | **0.320** | 0.346 |
+| vertical_gpbo_s1_cu | 50 | 0.145 | **0.110** | 0.127 | **0.82** | 0.71 | 0.94 | 0.94 | **0.47** | 0.38 | **0.286** | 0.326 |
+| vertical_gpbo_s1_cu | 100 | 0.220 | 0.200 | **0.188** | 0.17 | **0.38** | 0.91 | 0.97 | 0.39 | **0.43** | 0.427 | **0.425** |
+| vertical_gpbo_s1_cu | 200 | 0.273 | **0.247** | 0.252 | **-0.04** | -0.05 | 0.97 | 0.97 | **0.40** | 0.31 | **0.424** | 0.452 |
 
 ## LOGO-CV, raw inputs
 
@@ -303,18 +481,29 @@ Bold: the better of the two models.
 
 | dataset | n | RMSE, training mean | RMSE GP | RMSE SAAS | LPD GP | LPD SAAS | cov. GP | cov. SAAS | rho GP | rho SAAS | top RMSE GP | top RMSE SAAS |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conventional_gpbo_s0_al | 10 | 0.000 | **0.000** | 0.000 | 12.98 | **14.11** | 1.00 | 1.00 | – | – | **0.000** | 0.000 |
+| conventional_gpbo_s0_al | 25 | 0.214 | 0.192 | **0.163** | **-25.19** | -25.57 | 0.96 | 0.96 | -0.30 | **-0.28** | **0.703** | 0.703 |
+| conventional_gpbo_s0_al | 50 | 0.399 | **0.356** | 0.388 | **-157.95** | -158.05 | 0.74 | 0.76 | -0.51 | **-0.41** | **0.740** | 0.740 |
 | vertical_gpbo_s0_al | 10 | 0.625 | 0.640 | **0.632** | -165.94 | **-12.34** | 0.00 | 0.10 | -0.80 | **-0.63** | 0.678 | **0.674** |
 | vertical_gpbo_s0_al | 25 | 0.329 | 0.319 | **0.302** | -1.01 | **-0.35** | 0.76 | 1.00 | **-0.07** | -0.15 | **0.451** | 0.517 |
 | vertical_gpbo_s0_al | 50 | 0.279 | 0.289 | **0.284** | -0.59 | **-0.19** | 0.76 | 0.88 | **-0.03** | -0.17 | **0.543** | 0.570 |
 | vertical_gpbo_s0_al | 100 | 0.284 | 0.338 | **0.283** | -0.76 | **-0.18** | 0.76 | 0.99 | -0.04 | **0.04** | 0.568 | **0.490** |
 | vertical_gpbo_s0_al | 200 | 0.280 | **0.272** | 0.278 | **-0.19** | -0.23 | 0.96 | 0.95 | **0.30** | 0.21 | **0.458** | 0.472 |
+| vertical_gpbo_s0_al | 400 | 0.219 | 0.214 | **0.192** | 0.10 | **2.61** | 0.89 | 0.99 | 0.26 | **0.41** | 0.482 | **0.450** |
 | vertical_gpbo_s1_al | 10 | 0.198 | 0.200 | **0.198** | -61.06 | **-60.10** | 0.90 | 0.90 | -0.26 | **-0.06** | 0.594 | **0.594** |
 | vertical_gpbo_s1_al | 25 | 0.186 | 0.213 | **0.205** | -1.68 | **-0.11** | 0.80 | 0.88 | -0.31 | **-0.03** | 0.500 | **0.465** |
 | vertical_gpbo_s1_al | 50 | 0.143 | **0.140** | 0.177 | **0.27** | -1.63 | 0.92 | 0.92 | **0.03** | -0.09 | 0.450 | **0.449** |
 | vertical_gpbo_s1_al | 100 | 0.162 | 0.169 | **0.163** | **-1.51** | -3.56 | 0.90 | 0.93 | **0.02** | -0.04 | 0.532 | **0.475** |
 | vertical_gpbo_s1_al | 200 | 0.295 | 0.280 | **0.272** | -0.83 | **-0.19** | 0.83 | 0.93 | **0.16** | 0.11 | **0.543** | 0.584 |
+| vertical_gpbo_s1_al | 400 | 0.300 | 0.275 | **0.270** | -0.64 | **-0.21** | 0.87 | 0.89 | -0.22 | **-0.13** | 0.630 | **0.602** |
 | vertical_gpbo_s0_cu | 10 | 0.188 | **0.195** | 0.196 | 0.11 | **0.42** | 0.80 | 1.00 | **0.02** | -0.08 | 0.344 | **0.342** |
 | vertical_gpbo_s0_cu | 25 | 0.163 | **0.147** | 0.154 | -3.79 | **-2.61** | 0.84 | 0.88 | **0.17** | -0.00 | **0.398** | 0.415 |
+| vertical_gpbo_s0_cu | 50 | 0.266 | 0.210 | **0.193** | 0.18 | **0.48** | 0.84 | 1.00 | **0.46** | 0.43 | 0.318 | **0.285** |
+| vertical_gpbo_s0_cu | 100 | 0.342 | 0.396 | **0.350** | -4.44 | **-0.57** | 0.64 | 0.89 | -0.28 | **-0.15** | 0.558 | **0.488** |
+| vertical_gpbo_s1_cu | 25 | 0.157 | 0.179 | **0.163** | -0.77 | **0.59** | 0.88 | 0.92 | -0.19 | **-0.14** | 0.428 | **0.422** |
+| vertical_gpbo_s1_cu | 50 | 0.154 | **0.154** | 0.158 | -12.26 | **1.01** | 0.86 | 0.84 | **-0.12** | -0.18 | 0.446 | **0.445** |
+| vertical_gpbo_s1_cu | 100 | 0.229 | **0.243** | 0.245 | -0.30 | **-0.11** | 0.89 | 0.91 | **-0.07** | -0.19 | 0.587 | **0.545** |
+| vertical_gpbo_s1_cu | 200 | 0.285 | **0.275** | 0.280 | -0.19 | **-0.17** | 0.95 | 0.97 | **0.14** | -0.01 | **0.481** | 0.520 |
 
 ## next 25 results, raw inputs
 
@@ -322,49 +511,61 @@ Bold: the better of the two models.
 
 | dataset | n | RMSE, training mean | RMSE GP | RMSE SAAS | LPD GP | LPD SAAS | cov. GP | cov. SAAS | rho GP | rho SAAS | top RMSE GP | top RMSE SAAS |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conventional_gpbo_s0_al | 10 | 0.278 | **0.278** | 0.278 | -96.82 | **-93.82** | 0.84 | 0.84 | – | 0.08 | **0.695** | 0.695 |
+| conventional_gpbo_s0_al | 25 | 0.434 | **0.393** | 0.446 | **-3.04** | -18.42 | 0.56 | 0.60 | **0.32** | -0.16 | 0.641 | **0.618** |
+| conventional_gpbo_s0_al | 50 | 0.345 | 0.465 | **0.356** | -3.22 | **-0.49** | 0.52 | 0.88 | **0.15** | 0.06 | 0.452 | **0.426** |
 | vertical_gpbo_s0_al | 10 | 0.275 | 0.601 | **0.509** | -13.35 | **-1.11** | 0.20 | 0.88 | -0.06 | **-0.05** | **0.091** | 0.096 |
 | vertical_gpbo_s0_al | 25 | 0.246 | **0.270** | 0.280 | **-0.12** | -0.17 | 1.00 | 1.00 | **0.00** | -0.31 | 0.372 | **0.359** |
 | vertical_gpbo_s0_al | 50 | 0.278 | 0.301 | **0.269** | -1.13 | **-0.12** | 0.84 | 1.00 | 0.18 | **0.26** | **0.421** | 0.429 |
 | vertical_gpbo_s0_al | 100 | 0.256 | 0.283 | **0.275** | -0.20 | **-0.14** | 1.00 | 1.00 | **0.06** | 0.03 | **0.324** | 0.360 |
 | vertical_gpbo_s0_al | 200 | 0.177 | **0.062** | 0.067 | 0.33 | **0.38** | 1.00 | 1.00 | – | – | 0.080 | **0.067** |
+| vertical_gpbo_s0_al | 400 | 0.089 | 0.001 | **0.000** | 0.82 | **5.22** | 1.00 | 1.00 | – | – | 0.001 | **0.000** |
 | vertical_gpbo_s1_al | 10 | 0.150 | **0.474** | 0.494 | -48.48 | **-10.19** | 0.20 | 0.24 | **0.14** | 0.09 | **0.156** | 0.165 |
 | vertical_gpbo_s1_al | 25 | 0.078 | **0.088** | 0.091 | 0.53 | **0.55** | 1.00 | 1.00 | – | – | 0.174 | **0.115** |
 | vertical_gpbo_s1_al | 50 | 0.039 | **0.005** | 0.007 | 1.12 | **5.15** | 1.00 | 1.00 | – | – | **0.008** | 0.015 |
 | vertical_gpbo_s1_al | 100 | 0.383 | **0.367** | 0.430 | **-4.06** | -144.23 | 0.44 | 0.48 | **0.01** | -0.19 | **0.524** | 0.617 |
 | vertical_gpbo_s1_al | 200 | 0.445 | **0.365** | 0.374 | -0.60 | **-0.55** | 0.88 | 0.96 | **0.32** | 0.19 | 0.499 | **0.393** |
+| vertical_gpbo_s1_al | 400 | 0.120 | 0.010 | **0.000** | 0.61 | **4.95** | 1.00 | 1.00 | – | – | 0.013 | **0.000** |
 | vertical_gpbo_s0_cu | 10 | 0.125 | 0.155 | **0.144** | 0.65 | **0.68** | 0.92 | 0.96 | -0.09 | -0.09 | **0.267** | 0.281 |
 | vertical_gpbo_s0_cu | 25 | 0.332 | 0.268 | **0.259** | -2.35 | **-0.24** | 0.60 | 0.88 | 0.42 | **0.43** | 0.220 | **0.217** |
+| vertical_gpbo_s0_cu | 50 | 0.383 | 0.361 | **0.350** | -6.75 | **-1.62** | 0.72 | 0.72 | **0.12** | -0.12 | 0.143 | **0.121** |
+| vertical_gpbo_s0_cu | 100 | 0.321 | 0.279 | **0.260** | -0.27 | **-0.05** | 0.84 | 1.00 | 0.05 | **0.39** | **0.152** | 0.292 |
+| vertical_gpbo_s1_cu | 10 | 0.153 | 0.147 | **0.146** | **-73.75** | -94.72 | 0.80 | 0.80 | 0.21 | **0.23** | 0.329 | **0.327** |
+| vertical_gpbo_s1_cu | 25 | 0.134 | **0.157** | 0.164 | 0.54 | **0.57** | 0.88 | 0.96 | **0.49** | 0.35 | **0.218** | 0.235 |
+| vertical_gpbo_s1_cu | 50 | 0.251 | 0.253 | **0.238** | -0.55 | **0.00** | 0.60 | 0.80 | **0.38** | 0.33 | **0.351** | 0.408 |
+| vertical_gpbo_s1_cu | 100 | 0.307 | **0.293** | 0.303 | -0.30 | **-0.26** | 0.88 | 0.88 | **0.27** | 0.12 | 0.551 | **0.534** |
+| vertical_gpbo_s1_cu | 200 | 0.255 | **0.249** | 0.259 | **-0.04** | -0.08 | 0.96 | 0.96 | **0.25** | 0.06 | **0.425** | 0.443 |
 
 ## How often SAAS beats GP
 
 SAAS better / pairs (median GP vs median SAAS), by training size.
 
-| metal | check | metric | n ≈ 10 | n ≈ 25 | n ≈ 50 | n ≈ 100 | n ≈ 200 |
-|---|---|---|---:|---:|---:|---:|---:|
-| al | LOO-CV | RMSE | 0/2 (0.139 vs 0.208) | 2/2 (0.243 vs 0.235) | 1/2 (0.178 vs 0.195) | 1/2 (0.184 vs 0.179) | 1/2 (0.251 vs 0.236) |
-| al | LOO-CV | mean log predictive density | 1/2 (0.744 vs 1.578) | 2/2 (-0.071 vs 0.050) | 1/2 (0.335 vs 0.544) | 1/2 (1.196 vs 1.438) | 1/2 (-0.067 vs 0.425) |
-| al | LOO-CV | Spearman's rho | 0/2 (0.664 vs 0.497) | 2/2 (-0.029 vs 0.154) | 1/2 (0.355 vs 0.224) | 1/2 (0.323 vs 0.330) | 1/2 (0.395 vs 0.459) |
-| al | LOO-CV | RMSE on the top tenth | 0/2 (0.266 vs 0.344) | 2/2 (0.495 vs 0.455) | 0/2 (0.432 vs 0.470) | 1/2 (0.372 vs 0.349) | 1/2 (0.439 vs 0.413) |
-| al | LOGO-CV | RMSE | 2/2 (0.420 vs 0.415) | 2/2 (0.266 vs 0.254) | 1/2 (0.214 vs 0.230) | 2/2 (0.253 vs 0.223) | 1/2 (0.276 vs 0.275) |
-| al | LOGO-CV | mean log predictive density | 2/2 (-113.501 vs -36.221) | 2/2 (-1.344 vs -0.230) | 1/2 (-0.165 vs -0.910) | 1/2 (-1.134 vs -1.873) | 1/2 (-0.510 vs -0.209) |
-| al | LOGO-CV | Spearman's rho | 2/2 (-0.530 vs -0.347) | 1/2 (-0.189 vs -0.090) | 0/2 (0.003 vs -0.129) | 1/2 (-0.010 vs -0.001) | 0/2 (0.227 vs 0.156) |
-| al | LOGO-CV | RMSE on the top tenth | 2/2 (0.636 vs 0.634) | 1/2 (0.475 vs 0.491) | 1/2 (0.497 vs 0.509) | 2/2 (0.550 vs 0.482) | 0/2 (0.501 vs 0.528) |
-| al | next 25 results | RMSE | 1/2 (0.538 vs 0.502) | 0/2 (0.179 vs 0.185) | 1/2 (0.153 vs 0.138) | 1/2 (0.325 vs 0.352) | 0/2 (0.214 vs 0.220) |
-| al | next 25 results | mean log predictive density | 2/2 (-30.917 vs -5.653) | 1/2 (0.207 vs 0.189) | 2/2 (-0.007 vs 2.517) | 1/2 (-2.127 vs -72.184) | 2/2 (-0.136 vs -0.084) |
-| al | next 25 results | Spearman's rho | 1/2 (0.037 vs 0.020) | 0/1 (0.003 vs -0.308) | 1/1 (0.181 vs 0.261) | 0/2 (0.039 vs -0.082) | 0/1 (0.319 vs 0.188) |
-| al | next 25 results | RMSE on the top tenth | 0/2 (0.124 vs 0.130) | 2/2 (0.273 vs 0.237) | 0/2 (0.214 vs 0.222) | 0/2 (0.424 vs 0.489) | 2/2 (0.289 vs 0.230) |
-| cu | LOO-CV | RMSE | 0/1 (0.154 vs 0.180) | 0/1 (0.099 vs 0.112) | – | – | – |
-| cu | LOO-CV | mean log predictive density | 1/1 (0.271 vs 0.342) | 1/1 (0.953 vs 1.049) | – | – | – |
-| cu | LOO-CV | Spearman's rho | 0/1 (0.425 vs 0.157) | 0/1 (0.535 vs 0.332) | – | – | – |
-| cu | LOO-CV | RMSE on the top tenth | 0/1 (0.241 vs 0.300) | 0/1 (0.228 vs 0.249) | – | – | – |
-| cu | LOGO-CV | RMSE | 0/1 (0.195 vs 0.196) | 0/1 (0.147 vs 0.154) | – | – | – |
-| cu | LOGO-CV | mean log predictive density | 1/1 (0.110 vs 0.416) | 1/1 (-3.791 vs -2.614) | – | – | – |
-| cu | LOGO-CV | Spearman's rho | 0/1 (0.015 vs -0.075) | 0/1 (0.168 vs -0.005) | – | – | – |
-| cu | LOGO-CV | RMSE on the top tenth | 1/1 (0.344 vs 0.342) | 0/1 (0.398 vs 0.415) | – | – | – |
-| cu | next 25 results | RMSE | 1/1 (0.155 vs 0.144) | 1/1 (0.268 vs 0.259) | – | – | – |
-| cu | next 25 results | mean log predictive density | 1/1 (0.646 vs 0.684) | 1/1 (-2.354 vs -0.235) | – | – | – |
-| cu | next 25 results | Spearman's rho | 0/1 (-0.090 vs -0.090) | 1/1 (0.420 vs 0.433) | – | – | – |
-| cu | next 25 results | RMSE on the top tenth | 0/1 (0.267 vs 0.281) | 1/1 (0.220 vs 0.217) | – | – | – |
+| metal | check | metric | n ≈ 10 | n ≈ 25 | n ≈ 50 | n ≈ 100 | n ≈ 200 | n ≈ 400 |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| al | LOO-CV | RMSE | 0/2 (0.139 vs 0.208) | 3/3 (0.191 vs 0.180) | 1/3 (0.134 vs 0.187) | 1/2 (0.184 vs 0.179) | 1/2 (0.251 vs 0.236) | 0/2 (0.197 vs 0.212) |
+| al | LOO-CV | mean log predictive density | 1/2 (0.744 vs 1.578) | 3/3 (0.138 vs 0.331) | 1/3 (0.427 vs 0.139) | 1/2 (1.196 vs 1.438) | 1/2 (-0.067 vs 0.425) | 2/2 (0.190 vs 2.402) |
+| al | LOO-CV | Spearman's rho | 0/2 (0.664 vs 0.497) | 3/3 (-0.143 vs 0.142) | 1/3 (0.546 vs 0.327) | 1/2 (0.323 vs 0.330) | 1/2 (0.395 vs 0.459) | 0/2 (0.491 vs 0.411) |
+| al | LOO-CV | RMSE on the top tenth | 0/2 (0.266 vs 0.344) | 3/3 (0.515 vs 0.458) | 0/3 (0.429 vs 0.434) | 1/2 (0.372 vs 0.349) | 1/2 (0.439 vs 0.413) | 0/2 (0.397 vs 0.482) |
+| al | LOGO-CV | RMSE | 2/2 (0.420 vs 0.415) | 3/3 (0.213 vs 0.205) | 1/3 (0.289 vs 0.284) | 2/2 (0.253 vs 0.223) | 1/2 (0.276 vs 0.275) | 2/2 (0.245 vs 0.231) |
+| al | LOGO-CV | mean log predictive density | 2/2 (-113.501 vs -36.221) | 2/3 (-1.682 vs -0.349) | 1/3 (-0.595 vs -1.627) | 1/2 (-1.134 vs -1.873) | 1/2 (-0.510 vs -0.209) | 2/2 (-0.272 vs 1.201) |
+| al | LOGO-CV | Spearman's rho | 2/2 (-0.530 vs -0.347) | 2/3 (-0.298 vs -0.146) | 1/3 (-0.029 vs -0.172) | 1/2 (-0.010 vs -0.001) | 0/2 (0.227 vs 0.156) | 2/2 (0.019 vs 0.140) |
+| al | LOGO-CV | RMSE on the top tenth | 2/2 (0.636 vs 0.634) | 1/3 (0.500 vs 0.517) | 1/3 (0.543 vs 0.570) | 2/2 (0.550 vs 0.482) | 0/2 (0.501 vs 0.528) | 2/2 (0.556 vs 0.526) |
+| al | next 25 results | RMSE | 1/3 (0.474 vs 0.494) | 0/3 (0.270 vs 0.280) | 2/3 (0.301 vs 0.269) | 1/2 (0.325 vs 0.352) | 0/2 (0.214 vs 0.220) | 2/2 (0.006 vs 0.000) |
+| al | next 25 results | mean log predictive density | 3/3 (-48.482 vs -10.195) | 1/3 (-0.115 vs -0.174) | 3/3 (-1.130 vs -0.119) | 1/2 (-2.127 vs -72.184) | 2/2 (-0.136 vs -0.084) | 2/2 (0.717 vs 5.087) |
+| al | next 25 results | Spearman's rho | 1/2 (0.037 vs 0.020) | 0/2 (0.159 vs -0.236) | 1/2 (0.167 vs 0.160) | 0/2 (0.039 vs -0.082) | 0/1 (0.319 vs 0.188) | – |
+| al | next 25 results | RMSE on the top tenth | 0/3 (0.156 vs 0.165) | 3/3 (0.372 vs 0.359) | 1/3 (0.421 vs 0.426) | 0/2 (0.424 vs 0.489) | 2/2 (0.289 vs 0.230) | 2/2 (0.007 vs 0.000) |
+| cu | LOO-CV | RMSE | 0/2 (0.098 vs 0.127) | 0/2 (0.116 vs 0.127) | 0/2 (0.131 vs 0.140) | 1/2 (0.211 vs 0.214) | 0/1 (0.247 vs 0.252) | – |
+| cu | LOO-CV | mean log predictive density | 2/2 (1.692 vs 2.582) | 2/2 (0.753 vs 0.816) | 1/2 (0.759 vs 0.727) | 2/2 (0.123 vs 0.274) | 0/1 (-0.036 vs -0.048) | – |
+| cu | LOO-CV | Spearman's rho | 0/2 (0.474 vs 0.339) | 0/2 (0.408 vs 0.302) | 1/2 (0.520 vs 0.478) | 1/2 (0.522 vs 0.529) | 0/1 (0.400 vs 0.310) | – |
+| cu | LOO-CV | RMSE on the top tenth | 0/2 (0.188 vs 0.266) | 0/2 (0.274 vs 0.298) | 0/2 (0.179 vs 0.208) | 1/2 (0.331 vs 0.355) | 0/1 (0.424 vs 0.452) | – |
+| cu | LOGO-CV | RMSE | 0/1 (0.195 vs 0.196) | 1/2 (0.163 vs 0.158) | 1/2 (0.182 vs 0.176) | 1/2 (0.319 vs 0.298) | 0/1 (0.275 vs 0.280) | – |
+| cu | LOGO-CV | mean log predictive density | 1/1 (0.110 vs 0.416) | 2/2 (-2.283 vs -1.014) | 2/2 (-6.042 vs 0.742) | 2/2 (-2.373 vs -0.340) | 1/1 (-0.194 vs -0.174) | – |
+| cu | LOGO-CV | Spearman's rho | 0/1 (0.015 vs -0.075) | 1/2 (-0.013 vs -0.073) | 0/2 (0.166 vs 0.127) | 1/2 (-0.174 vs -0.170) | 0/1 (0.136 vs -0.014) | – |
+| cu | LOGO-CV | RMSE on the top tenth | 1/1 (0.344 vs 0.342) | 1/2 (0.413 vs 0.418) | 2/2 (0.382 vs 0.365) | 2/2 (0.573 vs 0.517) | 0/1 (0.481 vs 0.520) | – |
+| cu | next 25 results | RMSE | 2/2 (0.151 vs 0.145) | 1/2 (0.213 vs 0.212) | 2/2 (0.307 vs 0.294) | 1/2 (0.286 vs 0.281) | 0/1 (0.249 vs 0.259) | – |
+| cu | next 25 results | mean log predictive density | 1/2 (-36.551 vs -47.018) | 2/2 (-0.905 vs 0.168) | 2/2 (-3.649 vs -0.807) | 2/2 (-0.283 vs -0.157) | 0/1 (-0.044 vs -0.078) | – |
+| cu | next 25 results | Spearman's rho | 1/2 (0.062 vs 0.072) | 1/2 (0.453 vs 0.390) | 0/2 (0.250 vs 0.105) | 1/2 (0.161 vs 0.257) | 0/1 (0.254 vs 0.061) | – |
+| cu | next 25 results | RMSE on the top tenth | 1/2 (0.298 vs 0.304) | 1/2 (0.219 vs 0.226) | 1/2 (0.247 vs 0.264) | 1/2 (0.351 vs 0.413) | 0/1 (0.425 vs 0.443) | – |
 
 ## LOGO-CV, feature set calphad
 
@@ -385,6 +586,7 @@ SAAS better / pairs (median GP vs median SAAS), by training size.
 | vertical_gpbo_s0_al | 50 | 0.279 | 0.300 | **0.282** | -0.47 | **-0.15** | 0.78 | 0.92 | -0.34 | **-0.01** | 0.586 | **0.530** |
 | vertical_gpbo_s0_al | 100 | 0.284 | **0.279** | 0.300 | **-0.20** | -0.23 | 0.91 | 0.93 | **0.12** | -0.16 | **0.481** | 0.544 |
 | vertical_gpbo_s1_cu | 25 | 0.157 | 0.160 | **0.158** | -1.21 | **0.55** | 0.84 | 0.96 | **0.06** | -0.02 | 0.418 | **0.403** |
+| vertical_gpbo_s1_cu | 50 | 0.154 | 0.157 | **0.153** | -1.79 | **0.56** | 0.82 | 0.86 | **0.03** | -0.18 | 0.438 | **0.429** |
 
 ## LOGO-CV, feature set featonly
 
@@ -400,6 +602,12 @@ rho: Spearman's rank correlation of the model's importances with the oracle's to
 
 | dataset | n | model | inputs for 90 % | lengthscales < 1 | top 5 | rho vs oracle ST | top-5 overlap | rho vs ST near the best | top-5 overlap | rho (model's own Sobol vs oracle) |
 |---|---:|---|---:|---:|---|---:|---:|---:|---:|---:|
+| conventional_gpbo_s0_al | 10 | gp | 20 | 0 | Zn, Sc, h_um, v_mm_s, Mg | 0.12 | 2 | 0.02 | 2 | – |
+| conventional_gpbo_s0_al | 10 | saas | 20 | 0 | Sc, superheat_K, amplitude, Zr, pour_mbar | -0.15 | 0 | -0.04 | 0 | 0.18 |
+| conventional_gpbo_s0_al | 25 | gp | 21 | 0 | pour_mbar, T0_C, Zn, Si, superheat_K | -0.23 | 0 | -0.08 | 0 | -0.27 |
+| conventional_gpbo_s0_al | 25 | saas | 1 | 1 | Cr, Sc, Ti, pour_mbar, Zr | 0.08 | 0 | -0.34 | 0 | 0.19 |
+| conventional_gpbo_s0_al | 50 | gp | 11 | 17 | T0_C, pour_mbar, Zr, Ce, t_um | 0.13 | 1 | -0.09 | 1 | 0.07 |
+| conventional_gpbo_s0_al | 50 | saas | 19 | 23 | T0_C, pour_mbar, Ni, Ce, Sc | -0.00 | 0 | -0.07 | 0 | 0.19 |
 | vertical_gpbo_s0_al | 10 | gp | 19 | 7 | Ce, Ni, Li, Mn, Zn | 0.07 | 0 | 0.09 | 1 | 0.03 |
 | vertical_gpbo_s0_al | 10 | saas | 20 | 4 | Ce, Si, Mg, Li, T0_C | -0.06 | 0 | -0.09 | 1 | 0.25 |
 | vertical_gpbo_s0_al | 25 | gp | 20 | 7 | Ce, amplitude, superheat_K, Mn, Zn | -0.19 | 0 | -0.22 | 0 | -0.32 |
@@ -410,10 +618,16 @@ rho: Spearman's rank correlation of the model's importances with the oracle's to
 | vertical_gpbo_s0_al | 100 | saas | 20 | 0 | P_W, superheat_K, Ce, Mn, Cr | 0.17 | 1 | 0.10 | 1 | -0.01 |
 | vertical_gpbo_s0_al | 200 | gp | 20 | 1 | P_W, Sc, Si, amplitude, Ce | 0.03 | 1 | -0.34 | 1 | 0.01 |
 | vertical_gpbo_s0_al | 200 | saas | 20 | 0 | Fe, T0_C, Li, Ce, Ti | -0.17 | 0 | 0.09 | 1 | -0.07 |
+| vertical_gpbo_s0_al | 400 | gp | 18 | 4 | P_W, Ce, Sc, Zn, Si | 0.23 | 1 | -0.28 | 1 | 0.20 |
+| vertical_gpbo_s0_al | 400 | saas | 1 | 1 | Ce, Mn, Zr, Cr, Si | 0.10 | 0 | 0.10 | 0 | -0.14 |
 | vertical_gpbo_s0_cu | 10 | gp | 12 | 4 | Mn, Ni, Nb, Al, Si | 0.40 | 3 | 0.23 | 3 | 0.50 |
 | vertical_gpbo_s0_cu | 10 | saas | 12 | 0 | Al, Ti, Si, Mn, superheat_K | 0.35 | 2 | 0.37 | 2 | 0.14 |
 | vertical_gpbo_s0_cu | 25 | gp | 11 | 3 | Ni, Mn, P_W, feed_g_min, Si | 0.24 | 3 | 0.22 | 4 | 0.77 |
 | vertical_gpbo_s0_cu | 25 | saas | 11 | 1 | Ni, Mn, amplitude, v_mm_min, P_W | 0.29 | 2 | 0.54 | 3 | 0.57 |
+| vertical_gpbo_s0_cu | 50 | gp | 7 | 4 | Al, Mn, Ni, v_mm_min, feed_g_min | 0.36 | 4 | 0.49 | 4 | 0.12 |
+| vertical_gpbo_s0_cu | 50 | saas | 6 | 2 | Al, Ni, superheat_K, Mn, v_mm_min | 0.38 | 3 | 0.68 | 3 | 0.39 |
+| vertical_gpbo_s0_cu | 100 | gp | 8 | 6 | Al, Ni, feed_g_min, Ti, P_W | 0.47 | 3 | 0.71 | 4 | 0.40 |
+| vertical_gpbo_s0_cu | 100 | saas | 12 | 14 | amplitude, feed_g_min, P_W, Nb, v_mm_min | -0.24 | 1 | -0.00 | 2 | 0.04 |
 | vertical_gpbo_s1_al | 10 | gp | 19 | 1 | Ce, Ni, v_mm_s, T0_C, pour_mbar | 0.10 | 1 | 0.44 | 1 | -0.06 |
 | vertical_gpbo_s1_al | 10 | saas | 1 | 1 | Ce, Sn, Ti, superheat_K, pour_mbar | -0.43 | 0 | -0.21 | 0 | -0.03 |
 | vertical_gpbo_s1_al | 25 | gp | 20 | 2 | Mg, superheat_K, Ti, Er, pour_mbar | -0.25 | 0 | -0.14 | 0 | -0.23 |
@@ -424,6 +638,18 @@ rho: Spearman's rank correlation of the model's importances with the oracle's to
 | vertical_gpbo_s1_al | 100 | saas | 1 | 2 | pour_mbar, Fe, Er, Ti, Sn | -0.45 | 0 | -0.32 | 0 | -0.15 |
 | vertical_gpbo_s1_al | 200 | gp | 20 | 2 | Zr, Ce, Mn, pour_mbar, v_mm_s | 0.16 | 1 | 0.24 | 1 | 0.04 |
 | vertical_gpbo_s1_al | 200 | saas | 19 | 23 | v_mm_s, Li, Zr, Ti, Mg | -0.07 | 1 | 0.08 | 2 | -0.11 |
+| vertical_gpbo_s1_al | 400 | gp | 16 | 1 | Li, Mn, Ti, Zr, Zn | 0.08 | 0 | -0.14 | 1 | 0.01 |
+| vertical_gpbo_s1_al | 400 | saas | 1 | 3 | Li, Mn, Cu, Zr, Mg | 0.14 | 1 | 0.12 | 1 | 0.03 |
+| vertical_gpbo_s1_cu | 10 | gp | 10 | 1 | Cr, Si, Mn, Fe, superheat_K | -0.31 | 2 | -0.56 | 1 | 0.15 |
+| vertical_gpbo_s1_cu | 10 | saas | 1 | 1 | Cr, Mn, feed_g_min, Fe, Al | 0.37 | 4 | -0.12 | 3 | 0.12 |
+| vertical_gpbo_s1_cu | 25 | gp | 12 | 4 | Ti, P_W, superheat_K, Ni, Mn | 0.21 | 2 | 0.20 | 3 | 0.23 |
+| vertical_gpbo_s1_cu | 25 | saas | 12 | 0 | P_W, Ti, Mn, superheat_K, Cr | -0.00 | 1 | -0.05 | 2 | 0.17 |
+| vertical_gpbo_s1_cu | 50 | gp | 9 | 3 | Al, Ni, Cr, Si, Ti | 0.18 | 2 | 0.17 | 2 | 0.21 |
+| vertical_gpbo_s1_cu | 50 | saas | 12 | 1 | Ni, Cr, feed_g_min, superheat_K, Al | 0.37 | 3 | 0.27 | 3 | 0.39 |
+| vertical_gpbo_s1_cu | 100 | gp | 12 | 2 | Mn, Ti, Al, Si, P_W | 0.32 | 2 | 0.43 | 3 | 0.40 |
+| vertical_gpbo_s1_cu | 100 | saas | 12 | 14 | Ni, superheat_K, Mn, Nb, Fe | 0.26 | 3 | 0.02 | 2 | 0.42 |
+| vertical_gpbo_s1_cu | 200 | gp | 11 | 2 | Ni, feed_g_min, v_mm_min, Al, Mn | 0.52 | 4 | 0.62 | 4 | 0.62 |
+| vertical_gpbo_s1_cu | 200 | saas | 13 | 0 | pour_mbar, Al, P_W, v_mm_min, Ni | 0.16 | 2 | 0.54 | 3 | 0.37 |
 
 ### How the ranking settles
 
@@ -431,30 +657,54 @@ Spearman's rho between a model's importances at one size and at the next size, a
 
 | dataset | model | n | rho with the next size | rho with the largest | SAAS draws: median pair rho | SAAS draws: distinct top inputs |
 |---|---|---:|---:|---:|---:|---:|
-| vertical_gpbo_s0_al | gp | 10 | 0.44 | 0.10 | – | – |
-| vertical_gpbo_s0_al | gp | 25 | 0.35 | 0.59 | – | – |
-| vertical_gpbo_s0_al | gp | 50 | 0.39 | 0.50 | – | – |
-| vertical_gpbo_s0_al | gp | 100 | 0.56 | 0.56 | – | – |
-| vertical_gpbo_s0_al | gp | 200 | – | – | – | – |
-| vertical_gpbo_s0_al | saas | 10 | 0.07 | 0.44 | 0.03 | 9 |
-| vertical_gpbo_s0_al | saas | 25 | 0.45 | -0.20 | 0.00 | 11 |
-| vertical_gpbo_s0_al | saas | 50 | -0.00 | 0.04 | 0.05 | 10 |
-| vertical_gpbo_s0_al | saas | 100 | -0.18 | -0.18 | 0.02 | 12 |
-| vertical_gpbo_s0_al | saas | 200 | – | – | 0.04 | 12 |
-| vertical_gpbo_s0_cu | gp | 10 | 0.31 | 0.31 | – | – |
-| vertical_gpbo_s0_cu | gp | 25 | – | – | – | – |
-| vertical_gpbo_s0_cu | saas | 10 | 0.03 | 0.03 | -0.02 | 9 |
-| vertical_gpbo_s0_cu | saas | 25 | – | – | 0.21 | 3 |
-| vertical_gpbo_s1_al | gp | 10 | 0.39 | 0.35 | – | – |
-| vertical_gpbo_s1_al | gp | 25 | 0.37 | 0.11 | – | – |
-| vertical_gpbo_s1_al | gp | 50 | 0.48 | 0.10 | – | – |
-| vertical_gpbo_s1_al | gp | 100 | -0.00 | -0.00 | – | – |
-| vertical_gpbo_s1_al | gp | 200 | – | – | – | – |
-| vertical_gpbo_s1_al | saas | 10 | -0.25 | -0.27 | 0.14 | 1 |
-| vertical_gpbo_s1_al | saas | 25 | 0.06 | -0.16 | 0.02 | 8 |
-| vertical_gpbo_s1_al | saas | 50 | -0.19 | -0.03 | 0.05 | 9 |
-| vertical_gpbo_s1_al | saas | 100 | -0.22 | -0.22 | 0.27 | 1 |
-| vertical_gpbo_s1_al | saas | 200 | – | – | 0.23 | 4 |
+| conventional_gpbo_s0_al | gp | 10 | 0.53 | 0.12 | – | – |
+| conventional_gpbo_s0_al | gp | 25 | 0.18 | 0.18 | – | – |
+| conventional_gpbo_s0_al | gp | 50 | – | – | – | – |
+| conventional_gpbo_s0_al | saas | 10 | 0.32 | -0.10 | 0.05 | 12 |
+| conventional_gpbo_s0_al | saas | 25 | -0.02 | -0.02 | 0.13 | 2 |
+| conventional_gpbo_s0_al | saas | 50 | – | – | 0.18 | 9 |
+| vertical_gpbo_s0_al | gp | 10 | 0.44 | 0.28 | – | – |
+| vertical_gpbo_s0_al | gp | 25 | 0.35 | 0.05 | – | – |
+| vertical_gpbo_s0_al | gp | 50 | 0.39 | 0.14 | – | – |
+| vertical_gpbo_s0_al | gp | 100 | 0.56 | 0.20 | – | – |
+| vertical_gpbo_s0_al | gp | 200 | 0.47 | 0.47 | – | – |
+| vertical_gpbo_s0_al | gp | 400 | – | – | – | – |
+| vertical_gpbo_s0_al | saas | 10 | 0.07 | 0.35 | 0.03 | 9 |
+| vertical_gpbo_s0_al | saas | 25 | 0.45 | 0.35 | 0.00 | 11 |
+| vertical_gpbo_s0_al | saas | 50 | -0.00 | 0.16 | 0.05 | 10 |
+| vertical_gpbo_s0_al | saas | 100 | -0.18 | 0.29 | 0.02 | 12 |
+| vertical_gpbo_s0_al | saas | 200 | 0.26 | 0.26 | 0.04 | 12 |
+| vertical_gpbo_s0_al | saas | 400 | – | – | 1.00 | 1 |
+| vertical_gpbo_s0_cu | gp | 10 | 0.31 | 0.15 | – | – |
+| vertical_gpbo_s0_cu | gp | 25 | 0.20 | 0.08 | – | – |
+| vertical_gpbo_s0_cu | gp | 50 | 0.15 | 0.15 | – | – |
+| vertical_gpbo_s0_cu | gp | 100 | – | – | – | – |
+| vertical_gpbo_s0_cu | saas | 10 | 0.03 | -0.29 | -0.02 | 9 |
+| vertical_gpbo_s0_cu | saas | 25 | 0.20 | 0.19 | 0.21 | 3 |
+| vertical_gpbo_s0_cu | saas | 50 | -0.41 | -0.41 | 0.33 | 1 |
+| vertical_gpbo_s0_cu | saas | 100 | – | – | 0.04 | 4 |
+| vertical_gpbo_s1_al | gp | 10 | 0.39 | -0.19 | – | – |
+| vertical_gpbo_s1_al | gp | 25 | 0.37 | -0.00 | – | – |
+| vertical_gpbo_s1_al | gp | 50 | 0.48 | -0.36 | – | – |
+| vertical_gpbo_s1_al | gp | 100 | -0.00 | -0.29 | – | – |
+| vertical_gpbo_s1_al | gp | 200 | 0.37 | 0.37 | – | – |
+| vertical_gpbo_s1_al | gp | 400 | – | – | – | – |
+| vertical_gpbo_s1_al | saas | 10 | -0.25 | -0.24 | 0.14 | 1 |
+| vertical_gpbo_s1_al | saas | 25 | 0.06 | -0.37 | 0.02 | 8 |
+| vertical_gpbo_s1_al | saas | 50 | -0.19 | 0.49 | 0.05 | 9 |
+| vertical_gpbo_s1_al | saas | 100 | -0.22 | -0.46 | 0.27 | 1 |
+| vertical_gpbo_s1_al | saas | 200 | 0.21 | 0.21 | 0.23 | 4 |
+| vertical_gpbo_s1_al | saas | 400 | – | – | 1.00 | 1 |
+| vertical_gpbo_s1_cu | gp | 10 | 0.35 | -0.55 | – | – |
+| vertical_gpbo_s1_cu | gp | 25 | 0.46 | -0.16 | – | – |
+| vertical_gpbo_s1_cu | gp | 50 | 0.45 | 0.12 | – | – |
+| vertical_gpbo_s1_cu | gp | 100 | 0.40 | 0.40 | – | – |
+| vertical_gpbo_s1_cu | gp | 200 | – | – | – | – |
+| vertical_gpbo_s1_cu | saas | 10 | -0.16 | -0.35 | 0.18 | 1 |
+| vertical_gpbo_s1_cu | saas | 25 | 0.02 | -0.26 | 0.13 | 7 |
+| vertical_gpbo_s1_cu | saas | 50 | 0.41 | 0.21 | 0.09 | 5 |
+| vertical_gpbo_s1_cu | saas | 100 | -0.25 | -0.25 | 0.12 | 8 |
+| vertical_gpbo_s1_cu | saas | 200 | – | – | 0.01 | 9 |
 
 ## Picks on the same candidate list
 
@@ -462,18 +712,30 @@ True utility of each model's three picks (the oracle, mean of 8 draws); 'no in-f
 
 | dataset | n | candidates | zero share | best | in flight | GP's picks | SAAS's picks | planner's | shared | GP, no in-flight | SAAS, no in-flight |
 |---|---:|---:|---:|---:|---:|---|---|---|---:|---|---|
+| conventional_gpbo_s0_al | 10 | 381 | 0.96 | 0.733 | 149 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
+| conventional_gpbo_s0_al | 25 | 381 | 0.95 | 0.733 | 229 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
+| conventional_gpbo_s0_al | 50 | 384 | 0.86 | 0.734 | 242 | 0.000, 0.000, 0.698 | 0.000, 0.698, 0.000 | 0.711, 0.000, 0.000 | 1 | 0.000, 0.000, 0.698 | 0.000, 0.000, 0.698 |
 | vertical_gpbo_s0_al | 10 | 384 | 0.94 | 0.660 | 39 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s0_al | 25 | 381 | 0.93 | 0.660 | 154 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 2 | 0.559, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s0_al | 50 | 381 | 0.89 | 0.699 | 158 | 0.624, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.624, 0.000 | 0.169, 0.000, 0.000 |
 | vertical_gpbo_s0_al | 100 | 384 | 0.85 | 0.707 | 140 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s0_al | 200 | 381 | 0.77 | 0.768 | 442 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 3 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
+| vertical_gpbo_s0_al | 400 | 382 | 0.77 | 0.767 | 876 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s1_al | 10 | 384 | 0.93 | 0.711 | 107 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s1_al | 25 | 381 | 0.91 | 0.467 | 108 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s1_al | 50 | 384 | 0.92 | 0.701 | 195 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s1_al | 100 | 384 | 0.98 | 0.693 | 210 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s1_al | 200 | 381 | 0.97 | 0.750 | 269 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
+| vertical_gpbo_s1_al | 400 | 382 | 0.96 | 0.740 | 1225 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s0_cu | 10 | 381 | 0.94 | 0.702 | 19 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 | vertical_gpbo_s0_cu | 25 | 381 | 0.91 | 0.673 | 21 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 1 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
+| vertical_gpbo_s0_cu | 50 | 381 | 0.74 | 0.693 | 66 | 0.667, 0.693, 0.667 | 0.000, 0.000, 0.000 | 0.667, 0.693, 0.642 | 0 | 0.667, 0.693, 0.677 | 0.584, 0.658, 0.000 |
+| vertical_gpbo_s0_cu | 100 | 382 | 0.60 | 0.721 | 86 | 0.697, 0.667, 0.675 | 0.678, 0.613, 0.654 | 0.697, 0.667, 0.675 | 0 | 0.667, 0.675, 0.655 | 0.678, 0.654, 0.631 |
+| vertical_gpbo_s1_cu | 10 | 381 | 0.94 | 0.726 | 20 | 0.000, 0.000, 0.555 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.555 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
+| vertical_gpbo_s1_cu | 25 | 384 | 0.94 | 0.579 | 27 | 0.000, 0.442, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.442, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
+| vertical_gpbo_s1_cu | 50 | 381 | 0.87 | 0.722 | 34 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.589 | 0.000, 0.000, 0.000 | 1 | 0.449, 0.000, 0.000 | 0.000, 0.000, 0.452 |
+| vertical_gpbo_s1_cu | 100 | 382 | 0.86 | 0.716 | 75 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 | 0 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
+| vertical_gpbo_s1_cu | 200 | 382 | 0.87 | 0.740 | 154 | 0.520, 0.422, 0.000 | 0.000, 0.000, 0.000 | 0.422, 0.000, 0.531 | 1 | 0.000, 0.000, 0.000 | 0.000, 0.000, 0.000 |
 
 ## LOGO-CV by fold
 
@@ -481,6 +743,11 @@ Held-out big families ('family') against the 'other families' fold (families nev
 
 | dataset | n | rows | sd(y) | fold | RMSE GP | RMSE SAAS | LPD GP | LPD SAAS | rho GP | rho SAAS |
 |---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| conventional_gpbo_s0_al | 10 | 10 | 0.000 | cluster | 0.000 | 0.000 | 12.98 | 14.11 | – | – |
+| conventional_gpbo_s0_al | 25 | 4 | 0.304 | family | 0.352 | 0.352 | -157.31 | -156.16 | – | – |
+| conventional_gpbo_s0_al | 25 | 21 | 0.000 | others | 0.143 | 0.090 | -0.02 | -0.69 | – | – |
+| conventional_gpbo_s0_al | 50 | 26 | 0.342 | family | 0.464 | 0.464 | -303.63 | -303.05 | – | – |
+| conventional_gpbo_s0_al | 50 | 24 | 0.000 | others | 0.174 | 0.282 | -0.12 | -0.96 | – | – |
 | vertical_gpbo_s0_al | 10 | 3 | 0.044 | family | 0.678 | 0.674 | -164.08 | -22.59 | 0.50 | -0.50 |
 | vertical_gpbo_s0_al | 10 | 7 | 0.176 | others | 0.623 | 0.613 | -166.74 | -7.95 | -0.42 | 0.41 |
 | vertical_gpbo_s0_al | 25 | 18 | 0.312 | family | 0.334 | 0.328 | -1.32 | -0.34 | -0.04 | -0.18 |
@@ -491,6 +758,8 @@ Held-out big families ('family') against the 'other families' fold (families nev
 | vertical_gpbo_s0_al | 100 | 20 | 0.241 | others | 0.282 | 0.257 | -0.30 | -0.09 | 0.12 | 0.17 |
 | vertical_gpbo_s0_al | 200 | 103 | 0.285 | family | 0.297 | 0.292 | -0.24 | -0.22 | 0.09 | 0.11 |
 | vertical_gpbo_s0_al | 200 | 97 | 0.263 | others | 0.242 | 0.263 | -0.13 | -0.23 | 0.56 | 0.36 |
+| vertical_gpbo_s0_al | 400 | 211 | 0.211 | family | 0.209 | 0.195 | -0.07 | 2.78 | 0.30 | 0.43 |
+| vertical_gpbo_s0_al | 400 | 189 | 0.218 | others | 0.220 | 0.189 | 0.29 | 2.43 | 0.31 | 0.45 |
 | vertical_gpbo_s1_al | 10 | 10 | 0.178 | cluster | 0.200 | 0.198 | -61.06 | -60.10 | -0.26 | -0.26 |
 | vertical_gpbo_s1_al | 25 | 9 | 0.203 | family | 0.255 | 0.242 | -4.74 | -0.37 | 0.07 | 0.16 |
 | vertical_gpbo_s1_al | 25 | 16 | 0.168 | others | 0.185 | 0.180 | 0.04 | 0.04 | -0.49 | -0.19 |
@@ -500,10 +769,24 @@ Held-out big families ('family') against the 'other families' fold (families nev
 | vertical_gpbo_s1_al | 100 | 33 | 0.000 | others | 0.131 | 0.156 | -1.71 | 0.23 | – | – |
 | vertical_gpbo_s1_al | 200 | 145 | 0.294 | family | 0.301 | 0.294 | -1.14 | -0.26 | 0.25 | 0.24 |
 | vertical_gpbo_s1_al | 200 | 55 | 0.179 | others | 0.215 | 0.205 | -0.01 | -0.00 | 0.15 | 0.20 |
+| vertical_gpbo_s1_al | 400 | 155 | 0.321 | family | 0.351 | 0.337 | -1.65 | -0.42 | 0.29 | 0.39 |
+| vertical_gpbo_s1_al | 400 | 245 | 0.176 | others | 0.214 | 0.217 | -0.01 | -0.08 | 0.04 | 0.25 |
 | vertical_gpbo_s0_cu | 10 | 3 | 0.144 | family | 0.168 | 0.173 | -0.16 | 0.53 | -0.50 | -0.50 |
 | vertical_gpbo_s0_cu | 10 | 7 | 0.203 | others | 0.205 | 0.205 | 0.22 | 0.37 | 0.22 | 0.04 |
 | vertical_gpbo_s0_cu | 25 | 15 | 0.076 | family | 0.080 | 0.085 | -5.37 | -4.46 | -0.46 | -0.46 |
 | vertical_gpbo_s0_cu | 25 | 10 | 0.198 | others | 0.211 | 0.220 | -1.42 | 0.16 | -0.08 | -0.17 |
+| vertical_gpbo_s0_cu | 50 | 35 | 0.267 | family | 0.213 | 0.174 | 0.16 | 0.57 | 0.56 | 0.66 |
+| vertical_gpbo_s0_cu | 50 | 15 | 0.169 | others | 0.201 | 0.232 | 0.21 | 0.27 | 0.12 | -0.03 |
+| vertical_gpbo_s0_cu | 100 | 71 | 0.297 | family | 0.425 | 0.359 | -6.00 | -0.66 | -0.10 | 0.11 |
+| vertical_gpbo_s0_cu | 100 | 29 | 0.230 | others | 0.314 | 0.325 | -0.63 | -0.33 | -0.01 | 0.32 |
+| vertical_gpbo_s1_cu | 25 | 13 | 0.130 | family | 0.176 | 0.144 | -1.74 | 0.84 | -0.34 | -0.34 |
+| vertical_gpbo_s1_cu | 25 | 12 | 0.167 | others | 0.182 | 0.181 | 0.27 | 0.32 | -0.20 | 0.00 |
+| vertical_gpbo_s1_cu | 50 | 30 | 0.089 | family | 0.093 | 0.105 | -19.95 | 2.07 | -0.26 | -0.26 |
+| vertical_gpbo_s1_cu | 50 | 20 | 0.179 | others | 0.215 | 0.214 | -0.73 | -0.59 | -0.33 | -0.25 |
+| vertical_gpbo_s1_cu | 100 | 59 | 0.256 | family | 0.273 | 0.265 | -0.61 | -0.13 | 0.06 | -0.09 |
+| vertical_gpbo_s1_cu | 100 | 41 | 0.131 | others | 0.191 | 0.213 | 0.14 | -0.09 | -0.18 | -0.22 |
+| vertical_gpbo_s1_cu | 200 | 124 | 0.300 | family | 0.294 | 0.296 | -0.28 | -0.21 | 0.23 | 0.25 |
+| vertical_gpbo_s1_cu | 200 | 76 | 0.183 | others | 0.242 | 0.253 | -0.05 | -0.11 | 0.01 | 0.31 |
 
 ## How often the acquisition had nothing to go on
 
@@ -514,22 +797,24 @@ Share of the planner's own decisions (the reruns' records) at which every candid
 | conventional_gpbo_s0_al | 0–10 | 77 | 0.00 | 95 | 0.000 |
 | conventional_gpbo_s0_al | 10–25 | 78 | 0.00 | 190 | 0.000 |
 | conventional_gpbo_s0_al | 25–50 | 42 | 0.10 | 240 | 0.725 |
-| conventional_gpbo_s0_al | 50–100 | 1 | 0.00 | 242 | 0.806 |
+| conventional_gpbo_s0_al | 50–100 | 38 | 0.00 | 245 | 0.806 |
+| conventional_gpbo_s0_cu | 0–10 | 7 | 0.00 | 50 | 0.533 |
 | conventional_saasbo_s1_al | 0–10 | 13 | 0.00 | 45 | 0.670 |
 | conventional_saasbo_s1_al | 10–25 | 23 | 0.00 | 55 | 0.706 |
-| conventional_saasbo_s1_al | 25–50 | 1 | 0.00 | 60 | 0.735 |
+| conventional_saasbo_s1_al | 25–50 | 57 | 0.00 | 66 | 0.735 |
+| conventional_saasbo_s1_al | 50–100 | 1 | 0.00 | 96 | 0.735 |
 | vertical_gpbo_s0_al | 0–10 | 11 | 0.00 | 36 | 0.727 |
 | vertical_gpbo_s0_al | 10–25 | 66 | 0.00 | 114 | 0.727 |
 | vertical_gpbo_s0_al | 25–50 | 34 | 0.00 | 157 | 0.727 |
 | vertical_gpbo_s0_al | 50–100 | 59 | 0.00 | 162 | 0.727 |
 | vertical_gpbo_s0_al | 100–200 | 374 | 0.19 | 242 | 0.906 |
 | vertical_gpbo_s0_al | 200–400 | 605 | 1.00 | 720 | 0.906 |
-| vertical_gpbo_s0_al | 400– | 331 | 0.42 | 973 | 0.906 |
+| vertical_gpbo_s0_al | 400– | 392 | 0.35 | 984 | 0.906 |
 | vertical_gpbo_s0_cu | 0–10 | 6 | 0.00 | 20 | 0.566 |
 | vertical_gpbo_s0_cu | 10–25 | 19 | 0.00 | 16 | 0.566 |
 | vertical_gpbo_s0_cu | 25–50 | 65 | 0.00 | 39 | 0.667 |
 | vertical_gpbo_s0_cu | 50–100 | 83 | 0.00 | 77 | 0.771 |
-| vertical_gpbo_s0_cu | 100–200 | 151 | 0.00 | 91 | 0.771 |
+| vertical_gpbo_s0_cu | 100–200 | 170 | 0.00 | 92 | 0.771 |
 | vertical_gpbo_s1_al | 0–10 | 27 | 0.00 | 95 | 0.000 |
 | vertical_gpbo_s1_al | 10–25 | 24 | 0.00 | 112 | 0.594 |
 | vertical_gpbo_s1_al | 25–50 | 102 | 0.25 | 165 | 0.594 |
@@ -547,14 +832,17 @@ Share of the planner's own decisions (the reruns' records) at which every candid
 | vertical_saasbo_s0_al | 10–25 | 41 | 0.00 | 80 | 0.749 |
 | vertical_saasbo_s0_al | 25–50 | 48 | 0.00 | 160 | 0.801 |
 | vertical_saasbo_s0_al | 50–100 | 95 | 0.00 | 156 | 0.867 |
-| vertical_saasbo_s0_al | 100–200 | 171 | 0.00 | 201 | 0.867 |
+| vertical_saasbo_s0_al | 100–200 | 410 | 0.02 | 272 | 0.867 |
+| vertical_saasbo_s0_al | 200–400 | 1 | 0.00 | 495 | 0.867 |
 | vertical_saasbo_s1_al | 0–10 | 39 | 0.00 | 105 | 0.000 |
 | vertical_saasbo_s1_al | 10–25 | 59 | 0.00 | 165 | 0.250 |
 | vertical_saasbo_s1_al | 25–50 | 60 | 0.57 | 178 | 0.488 |
 | vertical_saasbo_s1_al | 50–100 | 106 | 0.20 | 222 | 0.594 |
-| vertical_saasbo_s1_al | 100–200 | 167 | 0.00 | 265 | 0.659 |
+| vertical_saasbo_s1_al | 100–200 | 210 | 0.00 | 268 | 0.659 |
+| vertical_saasbo_s1_al | 200–400 | 14 | 0.00 | 292 | 0.790 |
 | vertical_saasbo_s1_cu | 0–10 | 9 | 0.00 | 17 | 0.000 |
-| vertical_saasbo_s1_cu | 10–25 | 1 | 0.00 | 18 | 0.000 |
+| vertical_saasbo_s1_cu | 10–25 | 25 | 0.00 | 24 | 0.313 |
+| vertical_saasbo_s1_cu | 25–50 | 1 | 0.00 | 26 | 0.493 |
 
 ## How much of the measured utility belongs to the design
 
@@ -595,12 +883,20 @@ Noise share: the fitted noise variance as a share of the targets' variance (the 
 | vertical_gpbo_s0_al | elem | 100 | 0.66 | saas | 0.09 | 2/16 | 10 | 98 | 1.05 | 34.0 | 0 | 182 |
 | vertical_gpbo_s1_cu | elem | 25 | 0.76 | gp | 0.39 | 0/1 | 0 | 2 | – | – | – | – |
 | vertical_gpbo_s1_cu | elem | 25 | 0.76 | saas | 0.45 | 5/16 | 0 | 4 | 1.03 | 106.8 | 0 | 142 |
+| vertical_gpbo_s1_cu | elem | 50 | 0.80 | gp | 0.31 | 0/1 | 0 | 2 | – | – | – | – |
+| vertical_gpbo_s1_cu | elem | 50 | 0.80 | saas | 0.41 | 3/16 | 0 | 6 | 1.04 | 67.0 | 0 | 187 |
 | vertical_gpbo_s0_al | featonly | 25 | 0.68 | gp | 0.67 | 1/1 | 0 | 0 | – | – | – | – |
 | vertical_gpbo_s0_al | featonly | 25 | 0.68 | saas | 0.09 | 4/16 | 1 | 66 | 1.17 | 7.7 | 0 | 88 |
 | vertical_gpbo_s0_al | featonly | 50 | 0.74 | gp | 0.62 | 1/1 | 0 | 2 | – | – | – | – |
 | vertical_gpbo_s0_al | featonly | 50 | 0.74 | saas | 0.05 | 0/16 | 2 | 26 | 1.19 | 12.1 | 0 | 109 |
 | vertical_gpbo_s0_al | featonly | 100 | 0.66 | gp | 0.74 | 1/1 | 0 | 5 | – | – | – | – |
 | vertical_gpbo_s0_al | featonly | 100 | 0.66 | saas | 0.05 | 0/16 | 14 | 88 | 1.03 | 50.8 | 1 | 228 |
+| conventional_gpbo_s0_al | raw | 10 | 1.00 | gp | 0.01 | 0/1 | 0 | 0 | – | – | – | – |
+| conventional_gpbo_s0_al | raw | 10 | 1.00 | saas | 0.00 | 0/16 | 0 | 0 | 1.01 | 104.9 | 4 | 75 |
+| conventional_gpbo_s0_al | raw | 25 | 0.96 | gp | 0.85 | 1/1 | 0 | 0 | – | – | – | – |
+| conventional_gpbo_s0_al | raw | 25 | 0.96 | saas | 0.00 | 0/16 | 1 | 1 | 1.02 | 38.7 | 0 | 84 |
+| conventional_gpbo_s0_al | raw | 50 | 0.76 | gp | 0.01 | 0/1 | 3 | 17 | – | – | – | – |
+| conventional_gpbo_s0_al | raw | 50 | 0.76 | saas | 0.08 | 0/16 | 3 | 22 | 1.02 | 48.4 | 0 | 94 |
 | vertical_gpbo_s0_al | raw | 10 | 0.60 | gp | 0.01 | 0/1 | 0 | 7 | – | – | – | – |
 | vertical_gpbo_s0_al | raw | 10 | 0.60 | saas | 0.07 | 0/16 | 0 | 6 | 1.03 | 45.6 | 0 | 35 |
 | vertical_gpbo_s0_al | raw | 25 | 0.68 | gp | 0.66 | 1/1 | 0 | 7 | – | – | – | – |
@@ -611,6 +907,8 @@ Noise share: the fitted noise variance as a share of the targets' variance (the 
 | vertical_gpbo_s0_al | raw | 100 | 0.66 | saas | 0.80 | 16/16 | 0 | 0 | 1.03 | 116.1 | 0 | 56 |
 | vertical_gpbo_s0_al | raw | 200 | 0.70 | gp | 0.81 | 1/1 | 0 | 1 | – | – | – | – |
 | vertical_gpbo_s0_al | raw | 200 | 0.70 | saas | 0.80 | 16/16 | 0 | 0 | 1.01 | 107.9 | 2 | 106 |
+| vertical_gpbo_s0_al | raw | 400 | 0.85 | gp | 0.66 | 1/1 | 0 | 4 | – | – | – | – |
+| vertical_gpbo_s0_al | raw | 400 | 0.85 | saas | 0.00 | 0/16 | 1 | 1 | 1.02 | 98.5 | 0 | 726 |
 | vertical_gpbo_s1_al | raw | 10 | 0.90 | gp | 0.01 | 0/1 | 0 | 1 | – | – | – | – |
 | vertical_gpbo_s1_al | raw | 10 | 0.90 | saas | 0.00 | 0/16 | 0 | 1 | 1.02 | 119.0 | 0 | 35 |
 | vertical_gpbo_s1_al | raw | 25 | 0.84 | gp | 0.65 | 1/1 | 0 | 2 | – | – | – | – |
@@ -621,10 +919,26 @@ Noise share: the fitted noise variance as a share of the targets' variance (the 
 | vertical_gpbo_s1_al | raw | 100 | 0.92 | saas | 0.00 | 0/16 | 1 | 2 | 1.04 | 35.9 | 0 | 81 |
 | vertical_gpbo_s1_al | raw | 200 | 0.77 | gp | 0.79 | 1/1 | 0 | 2 | – | – | – | – |
 | vertical_gpbo_s1_al | raw | 200 | 0.77 | saas | 0.00 | 0/16 | 5 | 23 | 1.03 | 72.0 | 0 | 176 |
+| vertical_gpbo_s1_al | raw | 400 | 0.81 | gp | 0.68 | 1/1 | 0 | 1 | – | – | – | – |
+| vertical_gpbo_s1_al | raw | 400 | 0.81 | saas | 0.00 | 0/16 | 3 | 3 | 1.03 | 100.2 | 0 | 1291 |
 | vertical_gpbo_s0_cu | raw | 10 | 0.70 | gp | 0.14 | 0/1 | 0 | 4 | – | – | – | – |
 | vertical_gpbo_s0_cu | raw | 10 | 0.70 | saas | 0.22 | 0/16 | 0 | 0 | 1.01 | 125.9 | 0 | 64 |
 | vertical_gpbo_s0_cu | raw | 25 | 0.84 | gp | 0.12 | 0/1 | 0 | 3 | – | – | – | – |
 | vertical_gpbo_s0_cu | raw | 25 | 0.84 | saas | 0.21 | 0/16 | 0 | 1 | 1.03 | 89.6 | 0 | 69 |
+| vertical_gpbo_s0_cu | raw | 50 | 0.72 | gp | 0.04 | 0/1 | 1 | 4 | – | – | – | – |
+| vertical_gpbo_s0_cu | raw | 50 | 0.72 | saas | 0.08 | 0/16 | 1 | 2 | 1.01 | 95.3 | 0 | 79 |
+| vertical_gpbo_s0_cu | raw | 100 | 0.51 | gp | 0.27 | 0/1 | 1 | 6 | – | – | – | – |
+| vertical_gpbo_s0_cu | raw | 100 | 0.51 | saas | 0.04 | 0/16 | 3 | 14 | 1.03 | 25.5 | 0 | 122 |
+| vertical_gpbo_s1_cu | raw | 10 | 0.90 | gp | 0.00 | 0/1 | 0 | 1 | – | – | – | – |
+| vertical_gpbo_s1_cu | raw | 10 | 0.90 | saas | 0.00 | 0/16 | 0 | 1 | 1.02 | 70.9 | 0 | 65 |
+| vertical_gpbo_s1_cu | raw | 25 | 0.76 | gp | 0.40 | 0/1 | 0 | 4 | – | – | – | – |
+| vertical_gpbo_s1_cu | raw | 25 | 0.76 | saas | 0.48 | 5/16 | 0 | 1 | 1.02 | 109.5 | 0 | 48 |
+| vertical_gpbo_s1_cu | raw | 50 | 0.80 | gp | 0.31 | 0/1 | 0 | 3 | – | – | – | – |
+| vertical_gpbo_s1_cu | raw | 50 | 0.80 | saas | 0.40 | 4/16 | 0 | 2 | 1.03 | 73.3 | 0 | 64 |
+| vertical_gpbo_s1_cu | raw | 100 | 0.76 | gp | 0.71 | 1/1 | 0 | 2 | – | – | – | – |
+| vertical_gpbo_s1_cu | raw | 100 | 0.76 | saas | 0.16 | 0/16 | 4 | 14 | 1.04 | 72.3 | 0 | 97 |
+| vertical_gpbo_s1_cu | raw | 200 | 0.66 | gp | 0.75 | 1/1 | 0 | 2 | – | – | – | – |
+| vertical_gpbo_s1_cu | raw | 200 | 0.66 | saas | 0.78 | 16/16 | 0 | 0 | 1.02 | 100.4 | 1 | 171 |
 
 ## SAAS collapse
 
@@ -634,6 +948,9 @@ One input: draws whose largest importance is over half the total, and the input 
 
 | dataset | fs | n | main fit: draws < 1e-3 | < 0.01 | < 0.1 | inputs < 0.01 | one input | which | bare Cholesky fails | LOGO folds: draws < 1e-3 | < 0.01 | bare fails | shortest | jitter retries |
 |---|---|---:|---:|---:|---:|---|---:|---|---:|---:|---:|---:|---:|---:|
+| conventional_gpbo_s0_al | raw | 10 | 0/16 | 0 | 0 | – | 0/16 | – | 0 | 0/32 | 0 | 0 | 21 | 0 |
+| conventional_gpbo_s0_al | raw | 25 | 0/16 | 5 | 16 | Cr | 16/16 | Cr (15), P_W (1) | 0 | 0/32 | 0 | 0 | 0.0037 | 0 |
+| conventional_gpbo_s0_al | raw | 50 | 0/16 | 0 | 16 | – | 0/16 | – | 0 | 0/32 | 0 | 0 | 0.014 | 0 |
 | vertical_gpbo_s0_al | calphad | 25 | 0/16 | 1 | 5 | amplitude | 1/16 | amplitude (1) | 0 | 0/48 | 2 | 0 | 0.0045 | 0 |
 | vertical_gpbo_s0_al | calphad | 50 | 0/16 | 0 | 4 | – | 0/16 | – | 0 | 0/48 | 2 | 0 | 0.027 | 0 |
 | vertical_gpbo_s0_al | calphad | 100 | 0/16 | 1 | 12 | P_W | 2/16 | P_W (1), calphad:kou_index (1) | 0 | 0/64 | 2 | 0 | 0.0038 | 0 |
@@ -648,17 +965,35 @@ One input: draws whose largest importance is over half the total, and the input 
 | vertical_gpbo_s0_al | raw | 50 | 0/16 | 0 | 2 | – | 0/16 | – | 0 | 0/48 | 3 | 0 | 0.029 | 0 |
 | vertical_gpbo_s0_al | raw | 100 | 0/16 | 0 | 0 | – | 0/16 | – | 0 | 0/64 | 3 | 0 | 0.34 | 0 |
 | vertical_gpbo_s0_al | raw | 200 | 0/16 | 0 | 0 | – | 0/16 | – | 0 | 0/64 | 0 | 0 | 0.47 | 0 |
+| vertical_gpbo_s0_al | raw | 400 | 16/16 | 16 | 16 | Ce | 16/16 | Ce (16) | 0 | 80/80 | 80 | 0 | 3.9e-06 | 0 |
 | vertical_gpbo_s0_cu | raw | 10 | 0/16 | 0 | 0 | – | 0/16 | – | 0 | 0/32 | 0 | 0 | 0.2 | 0 |
 | vertical_gpbo_s0_cu | raw | 25 | 0/16 | 0 | 1 | – | 6/16 | Ni (5), Mn (1) | 0 | 0/64 | 0 | 0 | 0.06 | 0 |
+| vertical_gpbo_s0_cu | raw | 50 | 0/16 | 0 | 12 | – | 13/16 | Al (13) | 0 | 0/112 | 0 | 0 | 0.033 | 0 |
+| vertical_gpbo_s0_cu | raw | 100 | 0/16 | 0 | 16 | – | 2/16 | P_W (2) | 0 | 0/64 | 4 | 0 | 0.016 | 0 |
 | vertical_gpbo_s1_al | raw | 10 | 0/16 | 0 | 0 | – | 15/16 | Ce (15) | 0 | 0/32 | 0 | 0 | 0.11 | 0 |
 | vertical_gpbo_s1_al | raw | 25 | 0/16 | 1 | 16 | t_um | 3/16 | amplitude (2), t_um (1) | 0 | 0/32 | 0 | 0 | 0.0021 | 0 |
 | vertical_gpbo_s1_al | raw | 50 | 0/16 | 7 | 16 | Si, Zn, Zr, t_um | 2/16 | t_um (2) | 0 | 0/64 | 30 | 0 | 0.0032 | 0 |
 | vertical_gpbo_s1_al | raw | 100 | 0/16 | 15 | 16 | pour_mbar | 16/16 | pour_mbar (16) | 0 | 0/80 | 49 | 0 | 0.0054 | 0 |
 | vertical_gpbo_s1_al | raw | 200 | 0/16 | 3 | 16 | Cu, v_mm_s | 1/16 | v_mm_s (1) | 0 | 5/80 | 22 | 0 | 0.0066 | 0 |
+| vertical_gpbo_s1_al | raw | 400 | 16/16 | 16 | 16 | Li | 16/16 | Li (16) | 0 | 16/48 | 18 | 0 | 4.3e-05 | 0 |
 | vertical_gpbo_s1_cu | calphad | 25 | 0/16 | 0 | 1 | – | 2/16 | P_W (2) | 0 | 0/48 | 0 | 0 | 0.031 | 0 |
 | vertical_gpbo_s1_cu | calphad | 50 | 0/16 | 0 | 3 | – | 3/16 | Ni (2), Mn (1) | 0 | 0/80 | 1 | 0 | 0.033 | 0 |
 | vertical_gpbo_s1_cu | calphad | 100 | 0/16 | 1 | 16 | amplitude | 4/16 | calphad:liquidus (3), amplitude (1) | 0 | 1/96 | 10 | 0 | 0.009 | 0 |
 | vertical_gpbo_s1_cu | elem | 25 | 0/16 | 0 | 1 | – | 0/16 | – | 0 | 0/48 | 0 | 0 | 0.06 | 0 |
+| vertical_gpbo_s1_cu | elem | 50 | 0/16 | 0 | 0 | – | 0/16 | – | 0 | 0/80 | 0 | 0 | 0.19 | 0 |
+| vertical_gpbo_s1_cu | raw | 10 | 0/16 | 0 | 0 | – | 16/16 | Cr (16) | 0 | 0/0 | 0 | 0 | 0.27 | 0 |
+| vertical_gpbo_s1_cu | raw | 25 | 0/16 | 0 | 0 | – | 3/16 | P_W (2), Cr (1) | 0 | 0/48 | 0 | 0 | 0.19 | 0 |
+| vertical_gpbo_s1_cu | raw | 50 | 0/16 | 0 | 1 | – | 3/16 | Mn (2), Ni (1) | 0 | 0/80 | 1 | 0 | 0.049 | 0 |
+| vertical_gpbo_s1_cu | raw | 100 | 0/16 | 1 | 16 | v_mm_min | 2/16 | amplitude (1), v_mm_min (1) | 0 | 12/96 | 21 | 0 | 0.0036 | 0 |
+| vertical_gpbo_s1_cu | raw | 200 | 0/16 | 0 | 0 | – | 1/16 | Si (1) | 0 | 0/112 | 10 | 0 | 0.21 | 0 |
+
+## LOO shortcut against refitting for every point
+
+| dataset | n | model | RMSE shortcut | RMSE refit | LPD shortcut | LPD refit | cov. shortcut | cov. refit | mean abs diff of means | rho |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| vertical_gpbo_s0_al | 25 | gp | 0.295 | 0.333 | -0.28 | -0.67 | 0.92 | 0.92 | 0.0306 | 0.887 |
+| vertical_gpbo_s0_cu | 25 | gp | 0.099 | 0.143 | 0.95 | -54.30 | 0.88 | 0.84 | 0.0301 | 0.838 |
+| vertical_gpbo_s0_cu | 25 | saas | 0.112 | 0.146 | 1.05 | -54.00 | 0.96 | 0.88 | 0.0237 | 0.866 |
 
 ## Fit times (median CPU seconds of one fit on one core of the runner, an AMD EPYC 9V45)
 
@@ -673,17 +1008,22 @@ One input: draws whose largest importance is over half the total, and the input 
 | gp | elem | 25 | al | 0.1 | 4 |
 | gp | elem | 25 | cu | 0.3 | 4 |
 | gp | elem | 50 | al | 0.3 | 4 |
+| gp | elem | 50 | cu | 0.6 | 6 |
 | gp | elem | 100 | al | 0.4 | 5 |
 | gp | featonly | 25 | al | 0.1 | 4 |
 | gp | featonly | 50 | al | 0.3 | 4 |
 | gp | featonly | 100 | al | 0.4 | 5 |
-| gp | raw | 10 | al | 0.2 | 6 |
-| gp | raw | 10 | cu | 0.4 | 3 |
-| gp | raw | 25 | al | 0.1 | 7 |
-| gp | raw | 25 | cu | 0.3 | 5 |
-| gp | raw | 50 | al | 0.2 | 9 |
+| gp | raw | 10 | al | 0.2 | 9 |
+| gp | raw | 10 | cu | 0.4 | 4 |
+| gp | raw | 25 | al | 0.1 | 10 |
+| gp | raw | 25 | cu | 0.3 | 9 |
+| gp | raw | 50 | al | 0.3 | 12 |
+| gp | raw | 50 | cu | 1.1 | 14 |
 | gp | raw | 100 | al | 1.0 | 11 |
+| gp | raw | 100 | cu | 0.7 | 12 |
 | gp | raw | 200 | al | 0.5 | 11 |
+| gp | raw | 200 | cu | 0.7 | 8 |
+| gp | raw | 400 | al | 3.4 | 10 |
 | saas | calphad | 25 | al | 20.1 | 4 |
 | saas | calphad | 25 | cu | 22.1 | 4 |
 | saas | calphad | 50 | al | 21.5 | 4 |
@@ -693,17 +1033,22 @@ One input: draws whose largest importance is over half the total, and the input 
 | saas | elem | 25 | al | 26.1 | 4 |
 | saas | elem | 25 | cu | 28.6 | 4 |
 | saas | elem | 50 | al | 27.0 | 4 |
+| saas | elem | 50 | cu | 30.9 | 6 |
 | saas | elem | 100 | al | 41.8 | 5 |
 | saas | featonly | 25 | al | 26.7 | 4 |
 | saas | featonly | 50 | al | 28.2 | 4 |
 | saas | featonly | 100 | al | 41.0 | 5 |
-| saas | raw | 10 | al | 17.4 | 6 |
-| saas | raw | 10 | cu | 19.3 | 3 |
-| saas | raw | 25 | al | 19.4 | 7 |
-| saas | raw | 25 | cu | 21.3 | 5 |
-| saas | raw | 50 | al | 22.1 | 9 |
+| saas | raw | 10 | al | 17.8 | 9 |
+| saas | raw | 10 | cu | 19.3 | 4 |
+| saas | raw | 25 | al | 19.9 | 10 |
+| saas | raw | 25 | cu | 21.3 | 9 |
+| saas | raw | 50 | al | 23.1 | 12 |
+| saas | raw | 50 | cu | 22.6 | 14 |
 | saas | raw | 100 | al | 26.1 | 11 |
+| saas | raw | 100 | cu | 25.7 | 12 |
 | saas | raw | 200 | al | 47.1 | 11 |
+| saas | raw | 200 | cu | 41.5 | 8 |
+| saas | raw | 400 | al | 166.4 | 10 |
 
 ## Picks under two other rules (`picks2`)
 
@@ -719,3 +1064,58 @@ The same candidate lists and fits as the table above, picked by EI against the l
 | vertical_gpbo_s1_al | 10 | 0.711 | 107 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 |
 | vertical_gpbo_s1_al | 25 | 0.467 | 108 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 |
 | vertical_gpbo_s1_al | 50 | 0.701 | 195 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 |
+| vertical_gpbo_s1_al | 100 | 0.693 | 210 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 |
+| vertical_gpbo_s1_al | 200 | 0.750 | 269 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 |
+| vertical_gpbo_s0_cu | 10 | 0.702 | 19 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 |
+| vertical_gpbo_s0_cu | 25 | 0.673 | 21 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 | 0.00, 0.00, 0.00 |
+
+## Picks at every 25 results (`picksall`)
+
+Mean true utility of each model's three picks, by rule: the planner's (EI per dollar against the largest measured value, the kriging believer for the designs in flight), the same without the designs in flight, EI against the largest posterior mean (plug-in), and the largest posterior mean (greedy). 'clamp': every candidate's EI at 1e-12.
+
+| dataset | n | best on the list | planner's own | GP: planner rule | GP: no in-flight | GP: plug-in | GP: greedy | GP clamp | SAAS: planner rule | SAAS: no in-flight | SAAS: plug-in | SAAS: greedy | SAAS clamp |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
+| vertical_gpbo_s0_al | 10 | 0.660 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s0_al | 25 | 0.660 | 0.000 | 0.000 | 0.186 | 0.388 | 0.399 |  | – | – | – | – | – |
+| vertical_gpbo_s0_al | 50 | 0.699 | 0.000 | 0.208 | 0.208 | 0.208 | 0.208 |  | – | – | – | – | – |
+| vertical_gpbo_s0_al | 75 | 0.722 | 0.000 | 0.000 | 0.112 | 0.112 | 0.231 |  | – | – | – | – | – |
+| vertical_gpbo_s0_al | 100 | 0.707 | 0.000 | 0.000 | 0.000 | 0.341 | 0.654 |  | – | – | – | – | – |
+| vertical_gpbo_s0_al | 126 | 0.719 | 0.000 | 0.000 | 0.000 | 0.000 | 0.235 |  | – | – | – | – | – |
+| vertical_gpbo_s0_al | 150 | 0.747 | 0.000 | 0.000 | 0.000 | 0.229 | 0.229 |  | – | – | – | – | – |
+| vertical_gpbo_s0_al | 175 | 0.749 | 0.000 | 0.000 | 0.000 | 0.248 | 0.248 |  | – | – | – | – | – |
+| vertical_gpbo_s0_al | 200 | 0.768 | 0.000 | 0.000 | 0.000 | 0.712 | 0.712 | yes | – | – | – | – | – |
+| vertical_gpbo_s0_al | 225 | 0.751 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | yes | – | – | – | – | – |
+| vertical_gpbo_s0_al | 250 | 0.743 | 0.000 | 0.000 | 0.000 | 0.247 | 0.247 | yes | – | – | – | – | – |
+| vertical_gpbo_s0_al | 275 | 0.750 | 0.000 | 0.000 | 0.000 | 0.247 | 0.247 | yes | – | – | – | – | – |
+| vertical_gpbo_s0_al | 300 | 0.746 | 0.000 | 0.000 | 0.000 | 0.472 | 0.472 | yes | – | – | – | – | – |
+| vertical_gpbo_s0_al | 325 | 0.753 | 0.000 | 0.000 | 0.000 | 0.245 | 0.245 | yes | – | – | – | – | – |
+| vertical_gpbo_s0_al | 351 | 0.756 | 0.000 | 0.000 | 0.000 | 0.243 | 0.243 | yes | – | – | – | – | – |
+| vertical_gpbo_s0_al | 375 | 0.756 | 0.000 | 0.000 | 0.000 | 0.478 | 0.478 | yes | – | – | – | – | – |
+| vertical_gpbo_s0_al | 400 | 0.767 | 0.000 | 0.000 | 0.000 | 0.476 | 0.476 | yes | – | – | – | – | – |
+| vertical_gpbo_s1_al | 10 | 0.711 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_al | 25 | 0.467 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_al | 50 | 0.701 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | yes | – | – | – | – | – |
+| vertical_gpbo_s1_al | 75 | 0.754 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_al | 100 | 0.693 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_al | 125 | 0.612 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_al | 150 | 0.722 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_al | 175 | 0.751 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s1_al | 200 | 0.750 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s0_cu | 10 | 0.702 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s0_cu | 25 | 0.673 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |  | – | – | – | – | – |
+| vertical_gpbo_s0_cu | 50 | 0.693 | 0.667 | 0.675 | 0.679 | 0.667 | 0.667 |  | – | – | – | – | – |
+| vertical_gpbo_s0_cu | 75 | 0.699 | 0.635 | 0.643 | 0.435 | 0.643 | 0.645 |  | – | – | – | – | – |
+| vertical_gpbo_s0_cu | 100 | 0.721 | 0.680 | 0.680 | 0.666 | 0.680 | 0.457 |  | – | – | – | – | – |
+| vertical_gpbo_s0_cu | 125 | 0.722 | 0.635 | 0.635 | 0.635 | 0.651 | 0.439 |  | – | – | – | – | – |
+| vertical_gpbo_s0_cu | 150 | 0.706 | 0.094 | 0.000 | 0.000 | 0.416 | 0.631 |  | – | – | – | – | – |
+| vertical_gpbo_s0_cu | 175 | 0.717 | 0.000 | 0.000 | 0.000 | 0.694 | 0.690 |  | – | – | – | – | – |
+
+### Picks at every 25 results, by campaign
+
+Decisions at which at least one of the model's three picks has a true utility above 0, and the mean true utility of the picks.
+
+| dataset | model | decisions | best on the list (mean) | planner's own | planner rule | no in-flight | plug-in | plug-in, no in-flight | log EI | greedy |
+|---|---|---:|---:|---|---|---|---|---|---|---|
+| vertical_gpbo_s0_al | gp | 17 | 0.73 | 0/17 (0.00) | 1/17 (0.01) | 3/17 (0.03) | 14/17 (0.27) | 14/17 (0.29) | 1/17 (0.01) | 15/17 (0.31) |
+| vertical_gpbo_s1_al | gp | 9 | 0.68 | 0/9 (0.00) | 0/9 (0.00) | 0/9 (0.00) | 0/9 (0.00) | 0/9 (0.00) | 1/9 (0.01) | 0/9 (0.00) |
+| vertical_gpbo_s0_cu | gp | 8 | 0.70 | 5/8 (0.34) | 4/8 (0.33) | 4/8 (0.30) | 6/8 (0.47) | 6/8 (0.44) | 4/8 (0.33) | 6/8 (0.44) |

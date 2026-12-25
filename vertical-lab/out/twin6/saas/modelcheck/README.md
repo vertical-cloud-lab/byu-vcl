@@ -21,6 +21,11 @@ below is simulated (twin round 6c) and rests on two seeds per campaign.
 - **Picks.** ⟦PICKS⟧
 - **Features.** ⟦FEAT⟧
 - **Collapse onto one input.** ⟦COLLAPSE⟧
+- **The search.** Neither planner optimizes the acquisition, with gradients or with a genetic algorithm. Each decision
+  scores a pool of up to 384 candidates (`policies2.Base2.pool`): 192 Sobol designs, and up to 192 random
+  perturbations of the six best *measured* alloys and the soundest parts, some of which are measurement flukes. Issue
+  591's genetic algorithm plus gradients hasn't landed, so every pick here comes from that pool. A better search
+  would only find the top of the acquisition more precisely; the problem here is which acquisition.
 - **Two seeds.** ⟦SEEDS⟧
 
 
@@ -62,7 +67,8 @@ On held-out rows the numpy posterior matches BoTorch's own to about 1e-9.
 
 - **LOO-CV**, in closed form at the fitted hyperparameters: for each row, mean y_i − α_i/[K⁻¹]_ii and variance
   1/[K⁻¹]_ii, then the mixture over SAAS's draws. `python modelcheck.py loocheck` checks this shortcut against
-  refitting for every point at n = 25 (table below).
+  refitting for every point at n = 25: it is optimistic in absolute terms but ranks the two models the same way
+  ("LOGO against LOO" below).
 - **LOGO-CV**, refitting for every group. A family is the exact set of alloying elements switched on, so repeats of an
   alloy stay in one group. The campaigns' data are lopsided: once a planner finds a family that works, it perturbs it.
   So each of the 7 largest families with at least max(3, n/20) rows is its own group, and every other row goes into one
@@ -83,8 +89,14 @@ On held-out rows the numpy posterior matches BoTorch's own to about 1e-9.
   its predicted mean before the next. The oracle scores every candidate (`oracle.true_utility` at the design's own
   settings, the mean of 8 draws of the process scatter). Issue 591 found that GP-BO's and SAASBO's in-flight set never
   drops a design that failed on the way, so most of it is stale. The picks are therefore repeated without the designs
-  in flight. Issue 591's new search (a genetic algorithm plus gradients) has not landed, so the picks come from the
-  planner's own candidate list.
+  in flight, and under three other rules on the same fits (`python modelcheck.py picks2`):
+  - **plug-in:** EI per dollar against the largest posterior mean at the tested designs, a noise-aware incumbent;
+  - **log EI:** the planner's incumbent, but log EI minus log cost, which has no clamp (BoTorch's
+    `LogExpectedImprovement` helper);
+  - **greedy:** the largest posterior mean.
+
+  Issue 591's new search (a genetic algorithm plus gradients) has not landed, so the picks come from the planner's own
+  candidate list.
 
 Each check reports RMSE, Spearman's rank correlation, the mean log predictive density, 95 % interval coverage, and the
 RMSE on the top-scoring tenth of the rows. The planners only need to find the best alloys, so that last one matters
@@ -139,7 +151,25 @@ seen.
 
 ### LOGO against LOO
 
-⟦LOGOTEXT⟧
+LOO asks about a design whose family the model has seen, usually with near-repeats of the same alloy in the
+training set. LOGO asks about a family it hasn't seen. ⟦LOGONUM⟧
+
+The LOGO table by fold (`report.md`, "LOGO-CV by fold") splits this further. On a held-out large family, both models
+are about as far off as a constant at the family's own mean would be (RMSE close to the family's sd), so they get the
+level roughly right and nothing within the family. On the "other families" fold (every small family at once, the
+closest thing to a new region of the space), neither is consistently better than that constant either.
+
+Two smaller points:
+
+- **The LOO shortcut is optimistic, for both models, but ranks them the same way.** Closed-form LOO at the fitted
+  hyperparameters keeps the held-out row's influence on the hyperparameters. Against refitting for every point at 25
+  results of GP-BO's seed 0 (`report.md`, "LOO shortcut"), its RMSE is 10 % to 45 % lower: aluminum GP 0.295 against
+  0.333 refitted and SAAS 0.290 against 0.320; copper GP 0.099 against 0.143 and SAAS 0.112 against 0.146. Which
+  model is better doesn't change (SAAS for that aluminum set, GP for that copper set), so the shortcut is fine for
+  comparing the two, not for the absolute error.
+- **LOGO at fixed hyperparameters** (`lgofixed`) is optimistic for GP in the same way (RMSE 0.258 against 0.338
+  refitted, at 100 aluminum results, seed 0), and close for SAAS (0.272 against 0.283). The LOGO numbers in this
+  folder are all refitted.
 
 ### Importances
 
@@ -147,7 +177,17 @@ seen.
 
 ![Importances against the oracle's Sobol indices, copper](figures/importance_cu.png)
 
-⟦IMPTEXT⟧
+Ax's importances are inverse lengthscales, normalized. When a fit puts most of the variance into noise, all its
+lengthscales are long and the normalized importances come out flat, so "inputs holding 90 % of the importance" is
+about 20 of 23 for either model most of the time, and says little. The number of inputs with a lengthscale below 1
+(the utility varies within the input's range) says more. GP switches on 0 to 11 of aluminum's inputs. SAAS switches on
+either none (the noise mode) or nearly all 23 (the short-lengthscale mode), and rarely the handful its prior favors.
+
+Against the oracle, neither model's ranking agrees with the oracle's total Sobol indices, over all designs or near the
+best: ⟦IMPRHO⟧. The Sobol indices of the models' own posterior means agree no better. GP's ranking settles somewhat
+(rank correlation 0.35 to 0.56 from one size to the next in seed 0), and from 50 aluminum results on it puts the laser's
+power or speed first, as the oracle does near the best. SAAS's doesn't settle (−0.22 to 0.45 between sizes), and its
+own 16 draws disagree: ⟦DRAWS⟧. The figure below shows each draw's importances at each size.
 
 ![SAAS's 16 draws](figures/draws_vertical_gpbo_s0_al.png)
 
@@ -155,13 +195,29 @@ seen.
 
 ### Collapse
 
-⟦COLLTEXT⟧
+No SAAS draw had a lengthscale below 1e-3 on the raw inputs at any size, and round 6g's bare Cholesky (the crash PR
+590 fixed) would not have failed on any draw fitted here, main fits and LOGO folds alike. ⟦COLLNUM⟧
+
+What does happen is collapse onto one input: draws whose largest importance holds more than half of the total. It is
+rare when the data are mixed, and takes over when nearly every result is 0. At seed 1, 15 of 16 draws single out
+cerium at 10 results (90 % of the rows are 0), and all 16 single out the atomizer's pour pressure at 100 results (92 %
+are 0). That fit describes the past well (LOO RMSE 0.086 against GP's 0.105) and the future badly: on the next 25
+results its log predictive density is −144, against −4.1 for GP, because it is confident about an input that doesn't
+matter (the oracle's total Sobol index for pour pressure is 0.009 over all designs and 0 near each of the three best alloys).
+
+⟦COLLTABLE⟧
 
 ### Picks
 
 ![Picks on the same candidate lists](figures/picks.png)
 
-⟦PICKTEXT⟧
+At each analysed size, both models pick three designs from the planner's own candidate list, under the planner's
+rule and three others (`report.md`, "Picks on the same candidate list" and "Picks under the other rules"). The oracle
+scores every candidate. ⟦PICKNUM⟧
+
+So better predictions don't lead to better picks under the planners' rule, because the rule doesn't use them: EI
+against an incumbent inflated by noise ranks candidates by uncertainty and cost. With a noise-aware incumbent, the
+model starts to matter, and GP's picks are at least as good as SAAS's.
 
 ### Feature sets
 
@@ -318,7 +374,7 @@ about 2 MB for the event log alone (the automated lab's are 1.9 to 2.1 MB). The 
   not Ax's own call. BoTorch 0.18.1 offers `median_lengthscale` and nothing more.
 - **CBFV 1.1's `generate_features` fails under pandas 3.1**, so its formulas are re-implemented (`cbfv_features`).
 - **Issue 591's new search hasn't landed,** so every pick comes from the planner's own candidate list (192 Sobol
-  designs and 192 perturbations of tested ones). The picks should be repeated with it when it lands.
+  designs and up to 192 perturbations of the best measured alloys). The picks should be repeated with it when it lands.
 - **The next-25 check is often uninformative.** At several sizes the next 25 results are all 0, so its RMSE only says
   how far the prediction is from 0, and its rank correlation is undefined.
 - **LOO leaks a little on repeats.** Repeated designs report the same measured utility, so leaving one out keeps its

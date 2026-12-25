@@ -42,7 +42,7 @@ def results(fs=None):
     out = []
     for p in sorted(glob.glob(str(RES / "*" / "*" / "n*.json.xz"))):
         parts = Path(p).parts
-        if fs is not None and parts[-2] != fs:
+        if parts[-2] in ("picks", "loocheck") or (fs is not None and parts[-2] != fs):
             continue
         try:
             r = load(p)
@@ -127,13 +127,18 @@ def metric_rows(R):
     return rows
 
 
-def paired(rows, fs="raw"):
-    """GP and SAAS side by side: {(dataset, n, check): {model: row}}."""
+def paired(rows, fs="raw", informative=False):
+    """GP and SAAS side by side: {(dataset, n, check): {model: row}}. ``informative``: only checks whose targets are not
+    all equal to the training mean (e.g. the conventional lab's first 10 results, all 0), which every model gets
+    exactly right; the win counts and skills leave those out."""
     P = defaultdict(dict)
     for x in rows:
         if x["fs"] == fs:
             P[(x["dataset"], x["n"], x["check"])][x["model"]] = x
-    return {k: v for k, v in P.items() if "gp" in v and "saas" in v}
+    out = {k: v for k, v in P.items() if "gp" in v and "saas" in v}
+    if informative:
+        out = {k: v for k, v in out.items() if v["gp"].get("base_rmse") is None or v["gp"]["base_rmse"] > 1e-9}
+    return out
 
 
 def table_metrics(rows, check, fs="raw"):
@@ -160,7 +165,7 @@ def table_metrics(rows, check, fs="raw"):
 
 def wins(rows, fs="raw", metals=("al", "cu")):
     """How often SAAS beats GP, per check, metric and metal, by size bucket; and the medians of both."""
-    P = paired(rows, fs)
+    P = paired(rows, fs, informative=True)
     out = {}
     for metal in metals:
         for ch in CHECKS:
@@ -386,6 +391,15 @@ def fig_metrics(rows, metal, path=None, fs="raw"):
                             label=f"{MODEL_NAME[model]}, median" if (i == 0 and j == 0) else None)
             if m == "coverage95":
                 ax.axhline(0.95, color=C["diag"], lw=0.8, ls="--", zorder=1)
+            if m == "rmse":                                   # the baseline: predicting the training mean
+                bv = defaultdict(list)
+                for x in X:
+                    if x["check"] == ch and x["model"] == "gp" and x.get("base_rmse") is not None:
+                        bv[min((10, 25, 50, 100, 200, 400), key=lambda s: abs(s - x["n"]))].append(x["base_rmse"])
+                if bv:
+                    ss = sorted(bv)
+                    ax.plot(ss, [np.median(bv[s]) for s in ss], color=C["diag"], lw=1.4, ls="--", zorder=2,
+                            label="predicting the training mean, median" if (i == 0 and j == 0) else None)
             if m == "lpd":                                    # a few tiny-n folds score -100 or worse
                 ax.set_yscale("symlog", linthresh=1.0)
             ax.set_xscale("log")
@@ -398,10 +412,10 @@ def fig_metrics(rows, metal, path=None, fs="raw"):
             if i == len(CHECKS) - 1:
                 ax.set_xlabel("results the model was trained on")
     h, l_ = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, l_, loc="upper right", frameon=False, ncol=2)
+    fig.legend(h, l_, loc="lower center", frameon=False, ncol=3)
     fig.suptitle(f"{'Aluminum' if metal == 'al' else 'Copper'}, {fs} inputs: thin lines one campaign each "
                  f"({len(dsets)}), thick the median (simulated)", color=C["text"], fontsize=9, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.tight_layout(rect=(0, 0.04, 1, 0.96))
     path = path or FIG / f"metrics_{metal}{'' if fs == 'raw' else '_' + fs}.png"
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -877,7 +891,7 @@ def timing_rows(R):
 def key_numbers(rows, I, H, FL, TR, PV, PA):
     """The handful of aggregates the README quotes, by metal (raw inputs)."""
     out = {}
-    P = paired(rows)
+    P = paired(rows, informative=True)
     for metal in ("al", "cu"):
         k = {}
         for ch in CHECKS:
@@ -950,6 +964,40 @@ def key_numbers(rows, I, H, FL, TR, PV, PA):
                                                                        if m in x["models"]])), 2)
                                             for m in ("gp", "saas")}
         out[metal] = k
+    return out
+
+
+def win_groups(rows, fs="raw"):
+    """SAAS against GP by group of campaigns (metal, lab, the planner that made the data, size band): for each check and
+    metric, how many (dataset, size) pairs SAAS wins, the median difference, and how often each beats the training
+    mean. The README's prediction table."""
+    P = paired(rows, fs, informative=True)
+    groups = {}
+    for (ds, n, ch), v in P.items():
+        lab, pol, seed, metal = ds.split("_")
+        for gk in (f"{metal} all", f"{metal} {lab} {pol}", f"{metal} n<=50" if n <= 55 else f"{metal} n>=100",
+                   f"{metal} {seed}"):
+            groups.setdefault(gk, {}).setdefault(ch, []).append(v)
+    out = {}
+    for gk, by in sorted(groups.items()):
+        o = {}
+        for ch, vs in by.items():
+            for m in ("rmse", "lpd", "spearman", "top_rmse"):
+                pr = [(v["gp"][m], v["saas"][m]) for v in vs if v["gp"][m] is not None and v["saas"][m] is not None]
+                if not pr:
+                    continue
+                a = np.array(pr, float)
+                better = (a[:, 1] > a[:, 0]) if BETTER[m] > 0 else (a[:, 1] < a[:, 0])
+                o[f"{ch}_{m}"] = f"{int(better.sum())}/{len(a)} (median diff {np.median(a[:, 1] - a[:, 0]):+.3f})"
+            b = [(v["gp"]["base_rmse"], v["gp"]["rmse"], v["saas"]["rmse"]) for v in vs
+                 if v["gp"].get("base_rmse") is not None]
+            if b:
+                b = np.array(b, float)
+                o[f"{ch}_beats_mean"] = (f"GP {int((b[:, 1] < b[:, 0]).sum())}/{len(b)} "
+                                         f"(median skill {np.median(1 - b[:, 1] / b[:, 0]):+.0%}), "
+                                         f"SAAS {int((b[:, 2] < b[:, 0]).sum())}/{len(b)} "
+                                         f"(median skill {np.median(1 - b[:, 2] / b[:, 0]):+.0%})")
+        out[gk] = o
     return out
 
 
@@ -1141,6 +1189,7 @@ def main(a=None):
                                                      for k in xs[0] if k.startswith(("gp_", "saas_"))}
                 KN[metal]["picks2_decisions"] = len(xs)
     summary["key_numbers"] = KN
+    summary["win_groups"] = win_groups(rows)
     if PA:
         md += ["", "## Picks at every 25 results (`picksall`)", "", "Mean true utility of each model's three picks, by "
                "rule: the planner's (EI per dollar against the largest measured value, the kriging believer for the "
@@ -1162,6 +1211,33 @@ def main(a=None):
             pl = [u for u in x["planner_true_u"] if u is not None]
             md.append(f"| {x['dataset']} | {x['n']} | {fmt(max(x['true_u']))} | {fmt(np.mean(pl)) if pl else '–'} | "
                       + " | ".join(cells) + " |")
+    if PA:
+        md += ["", "### Picks at every 25 results, by campaign", "", "Decisions at which at least one of the model's "
+               "three picks has a true utility above 0, and the mean true utility of the picks.", "",
+               "| dataset | model | decisions | best on the list (mean) | planner's own | planner rule | no in-flight | "
+               "plug-in | plug-in, no in-flight | log EI | greedy |", "|---|---|---:|---:|---|---|---|---|---|---|---|"]
+        KN["picksall_by_dataset"] = {}
+        for ds in sorted({x["dataset"] for x in PA}, key=lambda d: (d.split("_")[-1], d)):
+            xs = [x for x in PA if x["dataset"] == ds]
+            for m in ("gp", "saas"):
+                ys = [x for x in xs if m in x["models"]]
+                if not ys:
+                    continue
+                def cell(key, ys=ys, m=m):
+                    v = [x["models"][m].get(key) for x in ys if x["models"][m].get(key) is not None]
+                    if not v:
+                        return "–", None
+                    hit = sum(1 for u in v if max(u) > 0)
+                    return f"{hit}/{len(v)} ({np.mean([np.mean(u) for u in v]):.2f})", (hit, len(v))
+                pl = [[u for u in x["planner_true_u"] if u is not None] for x in ys]
+                pl = [u for u in pl if u]
+                plc = f"{sum(1 for u in pl if max(u) > 0)}/{len(pl)} ({np.mean([np.mean(u) for u in pl]):.2f})" if pl else "–"
+                keys = ("planner_rule_true_u", "planner_rule_no_inflight_true_u", "ei_plugin_true_u",
+                        "ei_plugin_no_inflight_true_u", "logei_true_u", "greedy_true_u")
+                cells = [cell(k) for k in keys]
+                KN["picksall_by_dataset"][f"{ds} {m}"] = {k: c[1] for k, c in zip(keys, cells)}
+                md.append(f"| {ds} | {m} | {len(ys)} | {np.mean([max(x['true_u']) for x in ys]):.2f} | {plc} | "
+                          + " | ".join(c[0] for c in cells) + " |")
     md = md[:1] + ["", "## Key numbers", "", "```json", json.dumps(KN, indent=1), "```", ""] + md[1:]
     (HERE / "report.md").write_text("\n".join(md) + "\n")
     (HERE / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
