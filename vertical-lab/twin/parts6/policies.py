@@ -1,3 +1,9 @@
+# WARNING: weak acquisition search
+# The BO planners in this file do not optimize their acquisition function. They score a random
+# list of about 250 to 640 designs and take the best.
+# Treat results from these planners as provisional, and do not copy this search into new work.
+# Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 """The four arms: pKGFN, BOFN, a standard GP, and the conventional lab's metallurgist.
 
 * ``StdGP``: one GP from the eight design inputs to the measured coupon margin (the network's output); expected
