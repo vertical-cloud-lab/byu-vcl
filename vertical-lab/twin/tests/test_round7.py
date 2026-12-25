@@ -42,7 +42,7 @@ def test_a7_off_by_default_and_named_in_run_ids():
     c0 = B6._cfg("vertical", "parallel", "gpbo7", "generous", 0, r6c=True)
     c1 = B6._cfg("vertical", "parallel", "gpbo7", "generous", 0, r6c=True, a7="edge,lots")
     assert R6C.a7_of(c0["opts"]) == {} and "a7" not in B6.run_id(c0)
-    assert R6C.a7_of(c1["opts"]) == {"edge": True, "lots": True} and "a7" in B6.run_id(c1)
+    assert R6C.a7_of(c1["opts"]) == {"edge": True, "lots": True, "targets": False} and "a7" in B6.run_id(c1)
     with pytest.raises(ValueError):
         R6C.a7_of({"a7": "edges"})
 
@@ -366,3 +366,25 @@ def test_a_crashed_seed_counts_as_a_failure(tmp_path):
     agg, _ = m.aggregate([r])
     assert agg["vertical|flaime_al|gpbo7"]["n_crashed"] == 1
     assert agg["vertical|flaime_al|gpbo7"]["best_true"]["per_seed"] == [0.0]
+
+
+def test_gpbo7_plans_daily_and_never_reoffers_a_started_pick():
+    """``REPLAN_H``: within a day of its last search gpbo7 offers what is left of the search's picks, less any started
+    since; it searches again when none is left or the day is over."""
+    pol = _small(bo7.make("gpbo7", "flaime_al", 0))
+    v = _al_view()
+    first = [a for a in pol.propose(v, 3) if a.get("kind") == "powder"]
+    n_dec = pol.counts["decisions"]
+    v2 = _al_view()
+    v2["now_h"] += 6.0
+    v2["design_inputs"][99] = dict(first[0]["design"])
+    v2["designs"][99] = AL.composition({e: first[0]["design"].get(e, 0.0) for e in AL.elements})
+    v2["pending"] = [dict(key=("design", 99))]                # the first pick was started
+    held = [a for a in pol.propose(v2, 3) if a.get("kind") == "powder"]
+    assert pol.counts["decisions"] == n_dec and held == first[1:]
+    v2["now_h"] += 24.0
+    v2["design_inputs"][98] = dict(first[1]["design"])
+    v2["designs"][98] = AL.composition({e: first[1]["design"].get(e, 0.0) for e in AL.elements})
+    v2["pending"].append(dict(key=("design", 98)))            # the second pick started too, a day later
+    pol.propose(v2, 3)
+    assert pol.counts["decisions"] == n_dec + 1               # a new search, not the last pick held

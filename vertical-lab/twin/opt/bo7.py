@@ -589,6 +589,8 @@ class _BO7(GG._Opt):
     REFIT_MIN = 8                     # and at every new row below this many
     MBS_CAP = True                    # aluminum: the mineral-burden limit as a linear limit of the search
     N_MIN_TESTS = 3                   # designs tested before the models rank designs (the old start until then)
+    REPLAN_H = 24.0                   # search at most once a simulated day, sooner when its picks run out (0: every
+                                      # time the work in flight changes, which in the automated lab is 4-8 times a day)
     MC = 128
 
     def _setup_opt(self):
@@ -669,6 +671,19 @@ class _BO7(GG._Opt):
         state = (len(obs), len(v["builds"]) if self.al else len(v["deposits"]), len(v["lots"]), tuple(inflight))
         if getattr(self, "_cache_state", None) == state and self._cache:
             return acts + [dict(a) for a in self._cache[:n - len(acts)]]
+        if self.REPLAN_H and getattr(self, "_cache", None) and v["now_h"] - getattr(self, "_cache_t", -1e9) < self.REPLAN_H:
+            # a daily plan (``REPLAN_H``): within a day of the last search, offer what is left of its picks, less any
+            # that are now started (made, failed or in flight: net3's distance from them); re-plan when none is left
+            started = sorted({L["design"] for L in v["lots"].values()} | set(inflight) | {d for d, _ in obs}, key=str)
+            left = self._cache
+            if started:
+                U = self.dom.comp_u(np.array([self.dom.from_design(v["design_inputs"][d]) for d in started]))
+                g = self.dom.taboo_g(np.array([self.dom.from_design(a["design"]) for a in left]), [(U, self.D_TAKEN)])
+                left = [a for a, gi in zip(left, g) if not np.any(gi > 0)]
+            if left:
+                self.counts["replan_held"] = self.counts.get("replan_held", 0) + 1
+                self._cache_state, self._cache = state, [dict(a) for a in left]
+                return acts + [dict(a) for a in left[:n - len(acts)]]
         t0 = time.perf_counter()
         D = self.data(v)
         what = self.update_models(D)
@@ -728,6 +743,7 @@ class _BO7(GG._Opt):
         self.counts["picks"] += len(picks)
         self.counts["evals"] += n_eval
         self._cache_state, self._cache = state, [dict(a) for a in acts[n0:]]
+        self._cache_t = v["now_h"]
         led = getattr(self, "think", None)
         if led is not None:
             from twin.opt import think6
