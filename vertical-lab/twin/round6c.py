@@ -532,7 +532,7 @@ HETERO = {
 # Round 7's audit (issue 591): fixes that would spoil a rerun, each a switch of ``opts['a7']`` (off unless given, so
 # old rows reproduce): ``edge`` (round 6c's part scatter from the settings the part was made at, not the design's first
 # registered settings) and ``lots`` (designs keyed by composition and settings: a repeat lot at new settings keeps them)
-A7_KEYS = ("edge", "lots")
+A7_KEYS = ("edge", "lots", "targets")
 
 
 def a7_of(opts) -> dict:

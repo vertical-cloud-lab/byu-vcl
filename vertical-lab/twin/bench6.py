@@ -519,6 +519,10 @@ def simulate(cfg: dict, ckpt=None, stop_at=None, stop_day=None):
     if len(segments) > 1:
         out["timing"]["segments"] = segments
     T = B2.targets()
+    from twin import round6c as _R6C
+    if _R6C.a7_of(cfg.get("opts")).get("targets"):      # round 7's ``a7.targets``: each seed's own, at tuned settings
+        from twin import targets7
+        T = targets7.targets(cfg["seed"])
     r6 = tw.report6()
     sp = r6["spend"]
     for k in specs:
