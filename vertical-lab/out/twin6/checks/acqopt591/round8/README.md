@@ -212,7 +212,53 @@ three picks). 15 generations save more and lose a little at day 214 (−0.13). N
 
 ## 8. The remaining partial items
 
-ITEM8
+All in [`twin/tests/test_round8.py`](../../../../../twin/tests/test_round8.py), each behind a switch that is off
+unless set ([5e11dc1](https://github.com/vertical-cloud-lab/byu-vcl/commit/5e11dc1),
+[b703c21](https://github.com/vertical-cloud-lab/byu-vcl/commit/b703c21)):
+
+- **A toy-problem check against `optimize_acqf`** (`test_gpbo7_search_reaches_optimize_acqf_on_a_toy_problem`).
+  - Set-up: four elements, every one allowed, one linear cap, two settings, BoTorch's `LogExpectedImprovement` on a
+    `SingleTaskGP` of 12 points.
+  - `gpbo7`'s search (64 x 50, no polish) comes within 0.01 in log acquisition of `optimize_acqf` (SLSQP, 16 restarts
+    from 1,024 draws) on the same box and cap.
+  - Measured gaps: 0.00001–0.0013 over six seeds; 0.0015–0.0051 on a copper-sized toy (8 elements, 6 settings)
+    against 32 restarts.
+- **Copper's interim readings as censored rows** (`bo7._BO7.CU_CENSORED`).
+  - `gpbo7` never stops a coupon, so the censored rows are coupons still in immersion with readings back. The latest
+    reading (uncleaned) bounds the long-term rate from above, under the lab's film law.
+  - Each such row enters only the acquisition's rate model, at E[y | y ≤ bound] under the model's own posterior. This
+    is single imputation, redone at every decision, with BoTorch's `condition_on_observations`; the fitted model and
+    its refits keep exact rows only.
+  - **Recommended off.** Checked against the truth for analysis only: the bound's premise (early rate at or above the
+    long-term rate) fails for 4–31 % of copper designs, rising with porosity; the noisy day-14 bound is below the true
+    rate for 4–29 % of coupons; the bound is loose (a median 0.17–0.45 log units); and the exact day-30 row comes 16–29
+    days later anyway. The risk is an optimistic bias for little gain.
+- **No swallowed fit errors in the classifier** (`test_made_classifier_records_a_failed_fit_and_never_uses_an_unfitted_model`).
+  A failed fit is logged and counted (`made_fit_error`). The previous model is kept, or P(made) is 1 if there is none,
+  so an unfitted model is never used.
+- **Copper's 1,250 °C liquidus cap in the search** (`gpbo_ga._Opt.CU_LIQUIDUS_CAP`, shared by `gpbo7`, `saasbo7` and
+  both random arms; `test_copper_liquidus_cap_in_the_search`).
+  - The screen's liquidus is the open CALPHAD node's (`thermo.CuThermo("open")`): a function of the composition alone,
+    the same in every seed, not the hidden truth. The search applies it to the design rounded as the lab makes it, and
+    matches the screen to 2e-11 °C.
+  - About 24 % of uniform copper designs are above it. With it on, every pick of a full `gpbo7` copper decision is
+    under 1,250 °C; without it, the same decision picked one at 1,297 °C.
+  - **Recommended on for the rerun, for every arm together.** Every seed's copper oracle sits at 1,101–1,117 °C, so no
+    target is cut off.
+  - It doesn't reach `gpbo7`'s old start (old `gpbo`'s pool before three tested deposits). Round 7's "never score" was
+    too strong: above the cap a design can still score, but it fails the atomizer more often above a 1,300 °C melt.
+- **The fairness table** is generated from the paired runs ([`paired/paired8.md`](paired/paired8.md), "Fairness").
+- **Found on the way, not changed:** `data_cu` adds a copper deposit's strength and elongation rows only once its
+  day-30 immersion is back, so tensile results reach the model up to 30 days late.
+
+**Switches for the rerun** (all off in this round's paired runs):
+
+| Switch | Recommended | Why |
+|---|---|---|
+| `bo7._BO7.WARM_GENS = 25` | on | The same or better picks, a search a third cheaper (section 7) |
+| `gpbo_ga._Opt.CU_LIQUIDUS_CAP = True` | on, every arm | No copper design the screen must reject |
+| `bo7._BO7.REFIT_GROWTH_BY = {"log_por": 0.05}` | either | A little better below 250 rows, 25 more refits a year |
+| `bo7._BO7.CU_CENSORED = True` | off | Optimistic bias for little gain |
 
 ## Files
 
