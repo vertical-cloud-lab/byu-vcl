@@ -1,0 +1,60 @@
+{
+ "name": "safety_batch_r21_props",
+ "fps": 15,
+ "n_frames": 581,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "Working at height (#484): the lift's bay",
+   "caption": "A 32 ft electric slab scissor parks and charges in a taped 2.4 x 3.6 m bay at the aisle's west end, a forbidden zone in the MiR fleet's map. Behind it, the gear cabinet: harnesses, restraint lanyards, hard hats, tool tethers. The drop-zone kit's eight stanchions stand chained round the lift, to ring a job 3 m out.",
+   "start_frame": 0,
+   "end_frame": 105
+  },
+  {
+   "label": "Respiratory protection (#472): the clean side",
+   "caption": "On rack W, the respirator cabinet (a bag per wearer, spare P100s, N95s) with the PAPR charging shelf on top, out of every classified area; past it, the respirator wash station, tempered water and a drying rack, apart from the hand-wash sink. Fit tests stay in the office.",
+   "start_frame": 106,
+   "end_frame": 203
+  },
+  {
+   "label": "Into the powder area: respiratory protection (#472), chemical hygiene (#486)",
+   "caption": "At the mat where people go in: RESPIRATOR REQUIRED FOR THE LISTED TASKS, and below it the chemical hygiene plan's printed SDS binder for the metal powders. The glovebox's west face carries the designated-area sign for particularly hazardous substances.",
+   "start_frame": 204,
+   "end_frame": 301
+  },
+  {
+   "label": "Exposure monitoring (#487): the DustTrak",
+   "caption": "A DustTrak photometer on its tripod, charged in its cabinet beside the packaging bench, is carried to any station's AirGradient to set the lab's own correction factors and to chase an alarm. At the rePowder, the earplugs now hang under a HEARING PROTECTION sign.",
+   "start_frame": 302,
+   "end_frame": 399
+  },
+  {
+   "label": "The chemical hygiene plan's SDS station (#486)",
+   "caption": "Inside the people's door, a tablet in a locked wall enclosure in kiosk mode, its screen 1.22 m up: the SDS for every chemical on the floor (1910.1200(g)(8)). The QR codes on the trays, hoods and cabinets open the same pages.",
+   "start_frame": 400,
+   "end_frame": 497
+  },
+  {
+   "label": "Exposure monitoring (#487): HEARING PROTECTION",
+   "caption": "The rePowder's earplug dispenser, now under its HEARING PROTECTION sign at eye level.",
+   "start_frame": 498,
+   "end_frame": 580
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/safety_batch_r21_props.mp4",
+  "sha256": "34e182c811f9b273b7e83b43a6a5f8b3d91929d2438ee9c8ccac96add990dba0",
+  "bytes": 2844358,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/safety_batch_r21_props.mp4",
+   "revision": "5e9095e"
+  },
+  "youtube": "R89AvyzpXHw",
+  "round": 21,
+  "run": "V3"
+ }
+}

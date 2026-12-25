@@ -1,0 +1,333 @@
+{
+ "file": "out/highlight/2026-12-06-overview/vertical_lab_overview_2026-12-06.mp4",
+ "sha256": "b9995cd17950ca7cd4e15a4cba2f5edd0191311ba1e3134713bbe0de9165da20",
+ "built": "2026-12-06T15:11:47Z",
+ "container": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_rate": 48000,
+  "seconds": 80.8,
+  "record_seconds": 80.77,
+  "bytes": 24967089,
+  "ok": true
+ },
+ "parts": {
+  "checked": 12,
+  "matched": 12,
+  "lowest_psnr_db": 37.7,
+  "rows": [
+   {
+    "part": "lab",
+    "kind": "clip",
+    "start_s": 0.0,
+    "seconds": 10.8,
+    "source": "byu-vcl/vertical-lab-renders: r21/m2/setup_lab.mp4",
+    "psnr_db": [
+     37.7,
+     38.8,
+     37.8
+    ],
+    "ok": true
+   },
+   {
+    "part": "safety",
+    "kind": "clip",
+    "start_s": 10.3,
+    "seconds": 6.533,
+    "source": "byu-vcl/vertical-lab-renders: r21/v5/safety_batch.mp4",
+    "psnr_db": [
+     39.4,
+     39.4,
+     39.4
+    ],
+    "ok": true
+   },
+   {
+    "part": "charge",
+    "kind": "clip",
+    "start_s": 16.3333,
+    "seconds": 7.2,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_charge.mp4",
+    "psnr_db": [
+     43.4,
+     43.7,
+     43.9
+    ],
+    "ok": true
+   },
+   {
+    "part": "atomize",
+    "kind": "clip",
+    "start_s": 23.0333,
+    "seconds": 5.467,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_atomize.mp4",
+    "psnr_db": [
+     44.3,
+     45.6,
+     45.6
+    ],
+    "ok": true
+   },
+   {
+    "part": "sieve",
+    "kind": "clip",
+    "start_s": 28.0,
+    "seconds": 5.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_print.mp4",
+    "psnr_db": [
+     44.7,
+     44.6,
+     46.7
+    ],
+    "ok": true
+   },
+   {
+    "part": "print",
+    "kind": "clip",
+    "start_s": 32.5,
+    "seconds": 7.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_print.mp4",
+    "psnr_db": [
+     49.5,
+     49.6,
+     50.1
+    ],
+    "ok": true
+   },
+   {
+    "part": "powder",
+    "kind": "clip",
+    "start_s": 39.0,
+    "seconds": 7.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_powder.mp4",
+    "psnr_db": [
+     44.5,
+     45.7,
+     46.3
+    ],
+    "ok": true
+   },
+   {
+    "part": "tensile",
+    "kind": "clip",
+    "start_s": 45.5,
+    "seconds": 7.067,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_workflow.mp4",
+    "psnr_db": [
+     45.8,
+     46.6,
+     47.1
+    ],
+    "ok": true
+   },
+   {
+    "part": "prep",
+    "kind": "clip",
+    "start_s": 52.0667,
+    "seconds": 7.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_prep.mp4",
+    "psnr_db": [
+     44.8,
+     44.6,
+     45.1
+    ],
+    "ok": true
+   },
+   {
+    "part": "characterize",
+    "kind": "clip",
+    "start_s": 58.5667,
+    "seconds": 7.0,
+    "source": "byu-vcl/vertical-lab-renders: r21/m1/alloy_characterize.mp4",
+    "psnr_db": [
+     45.1,
+     44.8,
+     45.0
+    ],
+    "ok": true
+   },
+   {
+    "part": "speed",
+    "kind": "render",
+    "start_s": 65.0667,
+    "seconds": 11.2,
+    "source": "out/highlight/2026-11-30-overview/speed_render.mp4",
+    "psnr_db": [
+     39.8,
+     39.6,
+     39.2
+    ],
+    "ok": true
+   },
+   {
+    "part": "end card",
+    "kind": "card",
+    "start_s": 75.7667,
+    "seconds": 5.0,
+    "source": "card",
+    "psnr_db": [
+     39.3,
+     39.3,
+     39.3
+    ],
+    "ok": true
+   }
+  ]
+ },
+ "black_and_frozen": {
+  "black": [],
+  "frozen": [
+   {
+    "start_s": 10.8,
+    "seconds": 5.6,
+    "part": "safety",
+    "by_design": false,
+    "file_least_alike_db": 66.7,
+    "cut_least_alike_db": 31.1,
+    "in_source": true
+   },
+   {
+    "start_s": 76.2,
+    "seconds": 4.57,
+    "part": "end card",
+    "by_design": true
+   }
+  ],
+  "black_count": 0,
+  "frozen_by_design": 1,
+  "frozen_in_moving_parts": 1,
+  "frozen_by_the_cut": 0
+ },
+ "loudness": {
+  "integrated_lufs": -16.1,
+  "lra_lu": 9.3,
+  "true_peak_dbtp": -1.4,
+  "ok": true
+ },
+ "subtitles": {
+  "lines": 8,
+  "record_lines": 8,
+  "overlapping": 0,
+  "outside_film": 0,
+  "outside_own_shot": [],
+  "ok": true
+ },
+ "bands": {
+  "checked": 11,
+  "ok": true,
+  "rows": [
+   {
+    "part": "lab",
+    "band_top": 642,
+    "samples": 30,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "safety",
+    "band_top": 642,
+    "samples": 17,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "charge",
+    "band_top": 594,
+    "samples": 19,
+    "rules_seen": [
+     594
+    ],
+    "ok": true
+   },
+   {
+    "part": "atomize",
+    "band_top": 594,
+    "samples": 14,
+    "rules_seen": [
+     594
+    ],
+    "ok": true
+   },
+   {
+    "part": "sieve",
+    "band_top": 642,
+    "samples": 12,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "print",
+    "band_top": 642,
+    "samples": 18,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "powder",
+    "band_top": 642,
+    "samples": 18,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "tensile",
+    "band_top": 618,
+    "samples": 18,
+    "rules_seen": [
+     618
+    ],
+    "ok": true
+   },
+   {
+    "part": "prep",
+    "band_top": 642,
+    "samples": 18,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "characterize",
+    "band_top": 642,
+    "samples": 18,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   },
+   {
+    "part": "speed",
+    "band_top": 642,
+    "samples": 31,
+    "rules_seen": [
+     642
+    ],
+    "ok": true
+   }
+  ]
+ },
+ "chapters": {
+  "count": 6,
+  "first_at_zero": true,
+  "shortest_s": 11,
+  "description_bytes": 1727,
+  "with_link_bytes": 1837,
+  "ok": true
+ },
+ "ok": true,
+ "checked": "2026-12-06T15:13:30Z"
+}

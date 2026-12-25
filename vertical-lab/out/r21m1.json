@@ -1,0 +1,329 @@
+{
+ "run": "M1",
+ "issue": "https://github.com/vertical-cloud-lab/byu-vcl/issues/303",
+ "dataset": "byu-vcl/vertical-lab-renders",
+ "dataset_dir": "r21/m1",
+ "private": true,
+ "note": "Round 21's merged-scene renders, queue M1 (render_r21.py Q1): each file as rendered into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with `python3 r21_keep.py fetch`. audit: the clip's own inline audit (out/collisions/<clip>.json): frames checked, arm frames in collision, all moving-part frames in collision.",
+ "files": {
+  "alloy_atomize.mp4": {
+   "job": "ch2",
+   "file": "vertical-lab/out/r21/alloy_atomize.mp4",
+   "sha256": "e154b0f94d2369ada15ddb03257342c51cf5dbb619232dc305f123884cf43089",
+   "bytes": 30580778,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 4568,
+   "seconds": 304.53,
+   "rendered": "2026-12-06T10:37:27Z",
+   "audit": {
+    "file": "out/collisions/alloy_atomize.json",
+    "fps": 15,
+    "frames_checked": 3391,
+    "arm_frames": 76,
+    "moving_part_frames": 76
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/alloy_atomize.mp4",
+    "revision": "3af4383"
+   },
+   "youtube": "G-KyeawVPgg"
+  },
+  "alloy_characterize.mp4": {
+   "job": "ch7",
+   "file": "vertical-lab/out/r21/alloy_characterize.mp4",
+   "sha256": "d2a5e7960b7d019499b7bb7ad92e5abcd51f581d6315267237d910f1d5167194",
+   "bytes": 31599604,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 3700,
+   "seconds": 246.67,
+   "rendered": "2026-12-06T10:00:16Z",
+   "audit": {
+    "file": "out/collisions/alloy_characterize.json",
+    "fps": 15,
+    "frames_checked": 3198,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/alloy_characterize.mp4",
+    "revision": "d91fe20"
+   },
+   "youtube": "PB2y5Ll9xZI"
+  },
+  "alloy_charge.mp4": {
+   "job": "ch1",
+   "file": "vertical-lab/out/r21/alloy_charge.mp4",
+   "sha256": "101ba1f0847e68a5f888f64b2d595a2f162187ed6e058298e06682f381754c6e",
+   "bytes": 38738604,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 4822,
+   "seconds": 321.47,
+   "rendered": "2026-12-06T09:25:58Z",
+   "audit": {
+    "file": "out/collisions/alloy_charge.json",
+    "fps": 15,
+    "frames_checked": 3572,
+    "arm_frames": 4,
+    "moving_part_frames": 4
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/alloy_charge.mp4",
+    "revision": "1a783a1"
+   },
+   "youtube": "X0AB901iPkg"
+  },
+  "alloy_powder.mp4": {
+   "job": "ch4",
+   "file": "vertical-lab/out/r21/alloy_powder.mp4",
+   "sha256": "b33b10997caed05f2af1b79fc5b2f38465711d051ae34e55d4dfac958c7ec17a",
+   "bytes": 29929151,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 3219,
+   "seconds": 214.6,
+   "rendered": "2026-12-06T10:25:08Z",
+   "audit": {
+    "file": "out/collisions/alloy_powder.json",
+    "fps": 15,
+    "frames_checked": 2634,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/alloy_powder.mp4",
+    "revision": "6e69202"
+   },
+   "youtube": "rta-NX0PJ1o"
+  },
+  "alloy_prep.mp4": {
+   "job": "ch6",
+   "file": "vertical-lab/out/r21/alloy_prep.mp4",
+   "sha256": "ce1f80a014987dbb198faeabf003b5a025460e65715b63509861617853b01ede",
+   "bytes": 34301617,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 4223,
+   "seconds": 281.53,
+   "rendered": "2026-12-06T09:48:59Z",
+   "audit": {
+    "file": "out/collisions/alloy_prep.json",
+    "fps": 15,
+    "frames_checked": 3564,
+    "arm_frames": 0,
+    "moving_part_frames": 2
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/alloy_prep.mp4",
+    "revision": "3ea9d76"
+   },
+   "youtube": "4HGfKHme_JM"
+  },
+  "alloy_print.mp4": {
+   "job": "ch3",
+   "file": "vertical-lab/out/r21/alloy_print.mp4",
+   "sha256": "35e6095d3ce807bf03c3251fdeebcc57b2830d131cda697419618fb78fd8e84f",
+   "bytes": 31237947,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 4018,
+   "seconds": 267.87,
+   "rendered": "2026-12-06T10:12:19Z",
+   "audit": {
+    "file": "out/collisions/alloy_print.json",
+    "fps": 15,
+    "frames_checked": 3410,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/alloy_print.mp4",
+    "revision": "e861b29"
+   },
+   "youtube": "r5jcW4IxdwA"
+  },
+  "alloy_workflow.mp4": {
+   "job": "ch5",
+   "file": "vertical-lab/out/r21/alloy_workflow.mp4",
+   "sha256": "3db7c1d19393ec6b4276b3a08bbcabde777c003abe8add1d7240217cf92611ae",
+   "bytes": 62494485,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 6322,
+   "seconds": 421.47,
+   "rendered": "2026-12-06T09:17:15Z",
+   "audit": {
+    "file": "out/collisions/alloy_workflow.json",
+    "fps": 15,
+    "frames_checked": 5734,
+    "arm_frames": 2,
+    "moving_part_frames": 3
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/alloy_workflow.mp4",
+    "revision": "581d886"
+   },
+   "youtube": "dE0QzV0Ajc8"
+  },
+  "floor_clean_people.mp4": {
+   "job": "floorclean",
+   "file": "vertical-lab/out/r21/floor_clean_people.mp4",
+   "sha256": "85704bfae9762353e318523d35499e7b8e8196619c25fa32e31aaf18d530d811",
+   "bytes": 4378406,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 500,
+   "seconds": 33.33,
+   "rendered": "2026-12-06T10:41:05Z",
+   "audit": {
+    "file": "out/collisions/floor_clean_people.json",
+    "fps": 15,
+    "frames_checked": 390,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/floor_clean_people.mp4",
+    "revision": "cb9b2df"
+   },
+   "youtube": "UKCK9EgMVKg"
+  },
+  "machining_route.mp4": {
+   "job": "machining_route",
+   "file": "vertical-lab/out/r21/machining_route.mp4",
+   "sha256": "60fb3b0eaed40aaf215cff8a4479407d2421346a3ba819ebb341654b483eeabc",
+   "bytes": 21770117,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 963,
+   "seconds": 64.2,
+   "rendered": "2026-12-06T10:43:18Z",
+   "audit": {
+    "file": "out/collisions/machining_route.json",
+    "fps": 15,
+    "frames_checked": 911,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/machining_route.mp4",
+    "revision": "a779118"
+   },
+   "youtube": "nEEeoOs6UJ8"
+  },
+  "safety_batch.mp4": {
+   "job": "safety_batch",
+   "file": "vertical-lab/out/r21/safety_batch.mp4",
+   "sha256": "6eb7c95bc7a6753f5a102d4f47680c7226034f15f1c3c2577c6d976e39dbf978",
+   "bytes": 23236620,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 1675,
+   "seconds": 111.67,
+   "rendered": "2026-12-06T08:37:16Z",
+   "audit": {
+    "file": "out/collisions/safety_batch.json",
+    "fps": 15,
+    "frames_checked": 946,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/safety_batch.mp4",
+    "revision": "5873b55"
+   },
+   "youtube": "UQpwsU-9_V8"
+  },
+  "waste_clip.mp4": {
+   "job": "waste",
+   "file": "vertical-lab/out/r21/waste_clip.mp4",
+   "sha256": "4f45ed1cb5a16216b77f9a6b6b1e0fd7bc658da7b95f2d16bac0f4e3ab79956b",
+   "bytes": 24700731,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 1759,
+   "seconds": 117.27,
+   "rendered": "2026-12-06T10:34:21Z",
+   "audit": {
+    "file": "out/collisions/waste_clip.json",
+    "fps": 15,
+    "frames_checked": 1399,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "M1",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/m1/waste_clip.mp4",
+    "revision": "2365938"
+   },
+   "youtube": "5l5NTGN4vRI"
+  }
+ }
+}

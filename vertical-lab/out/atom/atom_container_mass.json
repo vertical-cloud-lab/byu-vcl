@@ -1,0 +1,12 @@
+{
+ "source": "digital-alloy-lab PR 647 (twist_cup.py)",
+ "pot_kg": 2.84,
+ "powder_kg": [
+  0.14,
+  1.6
+ ],
+ "held_max_kg": 4.44,
+ "gripper_form_fit_kg": 5.0,
+ "ur10e_kg": 12.5,
+ "open_pot_clip_s": 9.2
+}

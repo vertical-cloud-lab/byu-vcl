@@ -1,0 +1,216 @@
+{
+ "name": "fabrication/lumenpnp",
+ "fps": 30,
+ "n_frames": 1233,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/8",
+   "caption": "Opulo's LumenPnP v4.2, built to Opulo's own CAD. A pasted board goes onto the build plate, between the board mounts.",
+   "start_frame": 0,
+   "end_frame": 98
+  },
+  {
+   "label": "2/8",
+   "caption": "The top camera finds the board's two fiducials.",
+   "start_frame": 99,
+   "end_frame": 149
+  },
+  {
+   "label": "3/8",
+   "caption": "",
+   "start_frame": 150,
+   "end_frame": 188
+  },
+  {
+   "label": "4/8",
+   "caption": "Nozzle 1 to a feeder's pick window (front and back rails, 25 slots each).",
+   "start_frame": 189,
+   "end_frame": 242
+  },
+  {
+   "label": "5/8",
+   "caption": "One Z motor drives both nozzles on one belt: as nozzle 1 goes down, nozzle 2 goes up. Vacuum picks the part.",
+   "start_frame": 243,
+   "end_frame": 287
+  },
+  {
+   "label": "6/8",
+   "caption": "",
+   "start_frame": 288,
+   "end_frame": 314
+  },
+  {
+   "label": "7/8",
+   "caption": "Over the up-looking camera, its ring light on: it measures the part's offset and angle, and the nozzle turns it square.",
+   "start_frame": 315,
+   "end_frame": 368
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 369,
+   "end_frame": 410
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 411,
+   "end_frame": 434
+  },
+  {
+   "label": "8/8",
+   "caption": "To its place, found from the fiducials; down, and the vacuum lets go.",
+   "start_frame": 435,
+   "end_frame": 488
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 489,
+   "end_frame": 521
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 522,
+   "end_frame": 548
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 549,
+   "end_frame": 590
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 591,
+   "end_frame": 620
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 621,
+   "end_frame": 647
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 648,
+   "end_frame": 686
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 687,
+   "end_frame": 719
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 720,
+   "end_frame": 743
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 744,
+   "end_frame": 782
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 783,
+   "end_frame": 812
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 813,
+   "end_frame": 839
+  },
+  {
+   "label": "8/8",
+   "caption": "The third part from a feeder on the back rail.",
+   "start_frame": 840,
+   "end_frame": 881
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 882,
+   "end_frame": 911
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 912,
+   "end_frame": 938
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 939,
+   "end_frame": 977
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 978,
+   "end_frame": 1010
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 1011,
+   "end_frame": 1034
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 1035,
+   "end_frame": 1073
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 1074,
+   "end_frame": 1103
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 1104,
+   "end_frame": 1130
+  },
+  {
+   "label": "8/8",
+   "caption": "Three parts placed; the head goes home and the board goes on to reflow.",
+   "start_frame": 1131,
+   "end_frame": 1169
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 1170,
+   "end_frame": 1232
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/fabrication/lumenpnp.mp4",
+  "sha256": "78cb7550272758fe511dc3349f41b0d64d7b54b8b17fd4e3d30a660b9863a2b7",
+  "bytes": 2594986,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/fabrication/lumenpnp.mp4",
+   "revision": "bb077c6"
+  },
+  "youtube": "A-N5RR04kdc",
+  "round": 21,
+  "run": "V3"
+ }
+}

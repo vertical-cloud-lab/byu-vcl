@@ -1,0 +1,1277 @@
+{
+ "name": "vertical_lab_longform",
+ "seconds": 5860.7,
+ "fps": 30,
+ "size": [
+  1280,
+  720
+ ],
+ "card_seconds": 6.0,
+ "built": "2026-12-06T14:11:35Z",
+ "parts": [
+  {
+   "chapter": "intro",
+   "kind": "card",
+   "start_s": 0.0,
+   "seconds": 6.0,
+   "src": null,
+   "label": "A real VLM, then the plan"
+  },
+  {
+   "chapter": "intro",
+   "kind": "footage",
+   "start_s": 6.0,
+   "seconds": 17.8,
+   "src": "out/footage/vlm_real_ck8QJhVqPiY.mp4",
+   "label": null
+  },
+  {
+   "chapter": "setup",
+   "kind": "card",
+   "start_s": 23.8,
+   "seconds": 6.0,
+   "src": null,
+   "label": "The lab set up from scratch"
+  },
+  {
+   "chapter": "setup",
+   "kind": "mp4",
+   "start_s": 29.8,
+   "seconds": 137.73,
+   "src": "out/r21/setup_lab.mp4",
+   "label": null
+  },
+  {
+   "chapter": "setup",
+   "kind": "still",
+   "start_s": 167.53,
+   "seconds": 14.0,
+   "src": "out/tray_plan.png",
+   "label": "What goes on which tray"
+  },
+  {
+   "chapter": "services",
+   "kind": "card",
+   "start_s": 181.53,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Services: UPS, automatic hookups, cabling and cameras"
+  },
+  {
+   "chapter": "services",
+   "kind": "mp4",
+   "start_s": 187.53,
+   "seconds": 39.67,
+   "src": "out/r21/vlm_hookups.mp4",
+   "label": "Storage to the bay: the hookups and the UPS"
+  },
+  {
+   "chapter": "services",
+   "kind": "mp4",
+   "start_s": 227.2,
+   "seconds": 76.5,
+   "src": "out/r21/vlm_coupling.mp4",
+   "label": "The coupling, part by part: St\u00e4ubli CombiTac on a floating dock"
+  },
+  {
+   "chapter": "services",
+   "kind": "mp4",
+   "start_s": 303.7,
+   "seconds": 37.8,
+   "src": "out/r21/vlm_services.mp4",
+   "label": "The docks in every slot"
+  },
+  {
+   "chapter": "services",
+   "kind": "still",
+   "start_s": 341.5,
+   "seconds": 12.0,
+   "src": "out/ups_lineup.png",
+   "label": "A real UPS for each tray"
+  },
+  {
+   "chapter": "services",
+   "kind": "mp4",
+   "start_s": 353.5,
+   "seconds": 35.4,
+   "src": "out/r21/vlm_cabling.mp4",
+   "label": "Cabling"
+  },
+  {
+   "chapter": "services",
+   "kind": "mp4",
+   "start_s": 388.9,
+   "seconds": 19.8,
+   "src": "out/r21/instruments/stream_cam.mp4",
+   "label": "The stream camera unit: height, pan, tilt"
+  },
+  {
+   "chapter": "services",
+   "kind": "mp4",
+   "start_s": 408.7,
+   "seconds": 33.27,
+   "src": "out/r21/bay_camera.mp4",
+   "label": "The cameras under the bay's roof, and what each sees"
+  },
+  {
+   "chapter": "services",
+   "kind": "mp4",
+   "start_s": 441.97,
+   "seconds": 46.0,
+   "src": "out/r21/base_cameras.mp4",
+   "label": "Three cameras on each MiR250"
+  },
+  {
+   "chapter": "services",
+   "kind": "still",
+   "start_s": 487.97,
+   "seconds": 12.0,
+   "src": "out/security_cameras_bay.png",
+   "label": "Considered: security cameras instead"
+  },
+  {
+   "chapter": "safety",
+   "kind": "card",
+   "start_s": 499.97,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Safety: Class D, showers, oxygen monitors, and eighteen more topics on one floor"
+  },
+  {
+   "chapter": "safety",
+   "kind": "mp4",
+   "start_s": 505.97,
+   "seconds": 55.27,
+   "src": "out/r21/safety.mp4",
+   "label": null
+  },
+  {
+   "chapter": "safety",
+   "kind": "still",
+   "start_s": 561.23,
+   "seconds": 11.0,
+   "src": "out/safety_plan.png",
+   "label": "Where the Class D units go"
+  },
+  {
+   "chapter": "safety",
+   "kind": "still",
+   "start_s": 572.23,
+   "seconds": 11.0,
+   "src": "out/safety_other_assets.png",
+   "label": "Ordinary extinguishers, showers and O2 monitors"
+  },
+  {
+   "chapter": "safety",
+   "kind": "mp4",
+   "start_s": 583.23,
+   "seconds": 112.73,
+   "src": "out/r21/safety_batch.mp4",
+   "label": "Eighteen more topics, one layout: a walk round the floor"
+  },
+  {
+   "chapter": "safety",
+   "kind": "still",
+   "start_s": 695.97,
+   "seconds": 16.0,
+   "src": "out/safety_layout.png",
+   "label": "The safety layout from above"
+  },
+  {
+   "chapter": "safety",
+   "kind": "still",
+   "start_s": 711.97,
+   "seconds": 12.0,
+   "src": "out/safety_top.png",
+   "label": "The same floor, in 3-D"
+  },
+  {
+   "chapter": "safety",
+   "kind": "still",
+   "start_s": 723.97,
+   "seconds": 11.0,
+   "src": "out/service_panels.png",
+   "label": "The Shuttles' side panels: the floor, measured"
+  },
+  {
+   "chapter": "corrosion",
+   "kind": "card",
+   "start_s": 734.97,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Tray A: the corrosion station, OT-2 and CubXL, and an ICP-MS station"
+  },
+  {
+   "chapter": "corrosion",
+   "kind": "mp4",
+   "start_s": 740.97,
+   "seconds": 26.5,
+   "src": "out/r21/instruments/ot2_corrosion_prep.mp4",
+   "label": "The OT-2: the CubXL's sulfide stock"
+  },
+  {
+   "chapter": "corrosion",
+   "kind": "mp4",
+   "start_s": 767.47,
+   "seconds": 102.4,
+   "src": "out/r21/instruments/cubxl_corrosion.mp4",
+   "label": "The CubXL's corrosion screen"
+  },
+  {
+   "chapter": "corrosion",
+   "kind": "still",
+   "start_s": 869.87,
+   "seconds": 11.0,
+   "src": "out/cubxl_evap.png",
+   "label": "The well: evaporation and sulfide loss"
+  },
+  {
+   "chapter": "corrosion",
+   "kind": "mp4",
+   "start_s": 880.87,
+   "seconds": 115.8,
+   "src": "out/r21/icpms.mp4",
+   "label": "An ICP-MS station, its acids in a fume hood"
+  },
+  {
+   "chapter": "corrosion",
+   "kind": "mp4",
+   "start_s": 996.67,
+   "seconds": 108.07,
+   "src": "out/r21/vlm_workflow.mp4",
+   "label": "Atomized powder dosed for the CubXL"
+  },
+  {
+   "chapter": "alloy1",
+   "kind": "card",
+   "start_s": 1104.73,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Alloy route 1/7: the charge cups, machined, dosed, weighed and pressed under vacuum"
+  },
+  {
+   "chapter": "alloy1",
+   "kind": "mp4",
+   "start_s": 1110.73,
+   "seconds": 13.5,
+   "src": "out/r21/dag/route_dag_ch1.mp4",
+   "label": "The route as a function network (DAL's ONR YIP DAG)"
+  },
+  {
+   "chapter": "alloy1",
+   "kind": "still",
+   "start_s": 1124.23,
+   "seconds": 14.0,
+   "src": "out/dal_workflow_table.png",
+   "label": "DAL's 17 steps, and where each runs"
+  },
+  {
+   "chapter": "alloy1",
+   "kind": "mp4",
+   "start_s": 1138.23,
+   "seconds": 155.6,
+   "src": "out/r21/machining_cell.mp4",
+   "label": "Machining the cups and plugs: a lathe, an IPA wash, a vacuum dryer"
+  },
+  {
+   "chapter": "alloy1",
+   "kind": "still",
+   "start_s": 1293.83,
+   "seconds": 10.0,
+   "src": "out/machining_sim.png",
+   "label": null
+  },
+  {
+   "chapter": "alloy1",
+   "kind": "still",
+   "start_s": 1303.83,
+   "seconds": 11.0,
+   "src": "out/machining_floor.png",
+   "label": "The cell's place on the floor"
+  },
+  {
+   "chapter": "alloy1",
+   "kind": "mp4",
+   "start_s": 1314.83,
+   "seconds": 321.47,
+   "src": "out/r21/alloy_charge.mp4",
+   "label": "The charge cups"
+  },
+  {
+   "chapter": "alloy1",
+   "kind": "still",
+   "start_s": 1636.3,
+   "seconds": 14.0,
+   "src": "out/doser_shield_section.png",
+   "label": "A shorter fall: a dose post and a draft shield"
+  },
+  {
+   "chapter": "alloy1",
+   "kind": "ext",
+   "start_s": 1650.3,
+   "seconds": 8.5,
+   "src": "out/mp4/ext/doser_drop_v10.mp4",
+   "label": null
+  },
+  {
+   "chapter": "alloy2",
+   "kind": "card",
+   "start_s": 1658.8,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Alloy route 2/7: melt and atomize in the rePowder"
+  },
+  {
+   "chapter": "alloy2",
+   "kind": "mp4",
+   "start_s": 1664.8,
+   "seconds": 6.9,
+   "src": "out/r21/dag/route_dag_ch2.mp4",
+   "label": null
+  },
+  {
+   "chapter": "alloy2",
+   "kind": "mp4",
+   "start_s": 1671.7,
+   "seconds": 304.53,
+   "src": "out/r21/alloy_atomize.mp4",
+   "label": null
+  },
+  {
+   "chapter": "atomizer",
+   "kind": "card",
+   "start_s": 1976.23,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Automating the atomizer's turnaround"
+  },
+  {
+   "chapter": "atomizer",
+   "kind": "mp4",
+   "start_s": 1982.23,
+   "seconds": 105.4,
+   "src": "out/r21/atom_cameras.mp4",
+   "label": "The melt and the stream, watched"
+  },
+  {
+   "chapter": "atomizer",
+   "kind": "mp4",
+   "start_s": 2087.63,
+   "seconds": 93.33,
+   "src": "out/r21/atom_latch.mp4",
+   "label": "The furnace latch, unclamped and clamped"
+  },
+  {
+   "chapter": "atomizer",
+   "kind": "mp4",
+   "start_s": 2180.97,
+   "seconds": 62.33,
+   "src": "out/r21/atom_container.mp4",
+   "label": "The powder down and the container off"
+  },
+  {
+   "chapter": "atomizer",
+   "kind": "mp4",
+   "start_s": 2243.3,
+   "seconds": 149.33,
+   "src": "out/r21/atom_vacuum.mp4",
+   "label": "Vacuuming the chamber"
+  },
+  {
+   "chapter": "atomizer",
+   "kind": "mp4",
+   "start_s": 2392.63,
+   "seconds": 151.87,
+   "src": "out/r21/atom_plate.mp4",
+   "label": "Swapping the plate"
+  },
+  {
+   "chapter": "atomizer",
+   "kind": "mp4",
+   "start_s": 2544.5,
+   "seconds": 113.07,
+   "src": "out/r21/atom_crucible_out.mp4",
+   "label": "Taking the furnace apart"
+  },
+  {
+   "chapter": "atomizer",
+   "kind": "mp4",
+   "start_s": 2657.57,
+   "seconds": 154.93,
+   "src": "out/r21/atom_bn.mp4",
+   "label": "Cleaning the crucible and recoating it with boron nitride"
+  },
+  {
+   "chapter": "atomizer",
+   "kind": "mp4",
+   "start_s": 2812.5,
+   "seconds": 147.6,
+   "src": "out/r21/atom_crucible_in.mp4",
+   "label": "The rebuild, and the graphite nut from below"
+  },
+  {
+   "chapter": "atomizer",
+   "kind": "still",
+   "start_s": 2960.1,
+   "seconds": 12.0,
+   "src": "out/atom/turnaround.png",
+   "label": "The turnaround, timed"
+  },
+  {
+   "chapter": "alloy3",
+   "kind": "card",
+   "start_s": 2972.1,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Alloy route 3/7: sieve and print"
+  },
+  {
+   "chapter": "alloy3",
+   "kind": "mp4",
+   "start_s": 2978.1,
+   "seconds": 6.9,
+   "src": "out/r21/dag/route_dag_ch3.mp4",
+   "label": null
+  },
+  {
+   "chapter": "alloy3",
+   "kind": "mp4",
+   "start_s": 2985.0,
+   "seconds": 267.87,
+   "src": "out/r21/alloy_print.mp4",
+   "label": null
+  },
+  {
+   "chapter": "alloy4",
+   "kind": "card",
+   "start_s": 3252.87,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Alloy route 4/7: the powder, checked"
+  },
+  {
+   "chapter": "alloy4",
+   "kind": "mp4",
+   "start_s": 3258.87,
+   "seconds": 6.9,
+   "src": "out/r21/dag/route_dag_ch4.mp4",
+   "label": null
+  },
+  {
+   "chapter": "alloy4",
+   "kind": "mp4",
+   "start_s": 3265.77,
+   "seconds": 214.6,
+   "src": "out/r21/alloy_powder.mp4",
+   "label": null
+  },
+  {
+   "chapter": "alloy5",
+   "kind": "card",
+   "start_s": 3480.37,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Alloy route 5/7: depowder, cut, heat treat, tensile at room and elevated temperature"
+  },
+  {
+   "chapter": "alloy5",
+   "kind": "mp4",
+   "start_s": 3486.37,
+   "seconds": 6.9,
+   "src": "out/r21/dag/route_dag_ch5.mp4",
+   "label": null
+  },
+  {
+   "chapter": "alloy5",
+   "kind": "mp4",
+   "start_s": 3493.27,
+   "seconds": 421.47,
+   "src": "out/r21/alloy_workflow.mp4",
+   "label": null
+  },
+  {
+   "chapter": "alloy5",
+   "kind": "still",
+   "start_s": 3914.73,
+   "seconds": 14.0,
+   "src": "out/edm_orientations.png",
+   "label": "Three build orientations through the wire EDM (PR #328)"
+  },
+  {
+   "chapter": "alloy6",
+   "kind": "card",
+   "start_s": 3928.73,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Alloy route 6/7: sample prep: section, mount, grind and polish"
+  },
+  {
+   "chapter": "alloy6",
+   "kind": "mp4",
+   "start_s": 3934.73,
+   "seconds": 6.9,
+   "src": "out/r21/dag/route_dag_ch6.mp4",
+   "label": null
+  },
+  {
+   "chapter": "alloy6",
+   "kind": "mp4",
+   "start_s": 3941.63,
+   "seconds": 281.53,
+   "src": "out/r21/alloy_prep.mp4",
+   "label": null
+  },
+  {
+   "chapter": "alloy7",
+   "kind": "card",
+   "start_s": 4223.17,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Alloy route 7/7: characterizing the build"
+  },
+  {
+   "chapter": "alloy7",
+   "kind": "mp4",
+   "start_s": 4229.17,
+   "seconds": 6.9,
+   "src": "out/r21/dag/route_dag_ch7.mp4",
+   "label": null
+  },
+  {
+   "chapter": "alloy7",
+   "kind": "mp4",
+   "start_s": 4236.07,
+   "seconds": 246.67,
+   "src": "out/r21/alloy_characterize.mp4",
+   "label": null
+  },
+  {
+   "chapter": "stations",
+   "kind": "card",
+   "start_s": 4482.73,
+   "seconds": 6.0,
+   "src": null,
+   "label": "The other stations: a tensile tester on its side, gloveboxes, fume hoods, stores, shipping"
+  },
+  {
+   "chapter": "stations",
+   "kind": "still",
+   "start_s": 4488.73,
+   "seconds": 9.0,
+   "src": "out/instruments_gallery.png",
+   "label": "Every instrument model"
+  },
+  {
+   "chapter": "stations",
+   "kind": "still",
+   "start_s": 4497.73,
+   "seconds": 11.0,
+   "src": "out/naming/floor_names.png",
+   "label": "A name for everything: stones and peaks"
+  },
+  {
+   "chapter": "stations",
+   "kind": "still",
+   "start_s": 4508.73,
+   "seconds": 11.0,
+   "src": "out/colour/bench.png",
+   "label": "Color coding: blue for Al, orange for Cu"
+  },
+  {
+   "chapter": "stations",
+   "kind": "mp4",
+   "start_s": 4519.73,
+   "seconds": 17.4,
+   "src": "out/r21/instruments/tensile_h.mp4",
+   "label": "A tensile tester on its side: zwickiLine Z5.0 TN"
+  },
+  {
+   "chapter": "stations",
+   "kind": "mp4",
+   "start_s": 4537.13,
+   "seconds": 31.1,
+   "src": "out/r21/instruments/glovebox_tray.mp4",
+   "label": "A glovebox on a tray"
+  },
+  {
+   "chapter": "stations",
+   "kind": "mp4",
+   "start_s": 4568.23,
+   "seconds": 9.8,
+   "src": "out/r21/instruments/glovebox.mp4",
+   "label": "The floor glovebox"
+  },
+  {
+   "chapter": "stations",
+   "kind": "mp4",
+   "start_s": 4578.03,
+   "seconds": 17.1,
+   "src": "out/r21/instruments/fumehood.mp4",
+   "label": "Fume hoods: a ducted XStream, a ductless tray hood"
+  },
+  {
+   "chapter": "stations",
+   "kind": "mp4",
+   "start_s": 4595.13,
+   "seconds": 14.0,
+   "src": "out/r21/instruments/fumehood_tray.mp4",
+   "label": null
+  },
+  {
+   "chapter": "stations",
+   "kind": "mp4",
+   "start_s": 4609.13,
+   "seconds": 30.8,
+   "src": "out/r21/instruments/storage.mp4",
+   "label": "The sample store: cups, plugs, vials"
+  },
+  {
+   "chapter": "stations",
+   "kind": "mp4",
+   "start_s": 4639.93,
+   "seconds": 21.9,
+   "src": "out/r21/instruments/powder_store_feed.mp4",
+   "label": "The powder-jar store: feedstock and atomized lots"
+  },
+  {
+   "chapter": "stations",
+   "kind": "mp4",
+   "start_s": 4661.83,
+   "seconds": 21.7,
+   "src": "out/r21/instruments/powder_store_lots.mp4",
+   "label": null
+  },
+  {
+   "chapter": "stations",
+   "kind": "mp4",
+   "start_s": 4683.53,
+   "seconds": 29.1,
+   "src": "out/r21/instruments/packaging.mp4",
+   "label": "Packaging"
+  },
+  {
+   "chapter": "fab",
+   "kind": "card",
+   "start_s": 4712.63,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Fabrication: metal printers, DED, resin and PCB assembly"
+  },
+  {
+   "chapter": "fab",
+   "kind": "mp4",
+   "start_s": 4718.63,
+   "seconds": 181.0,
+   "src": "out/r21/fabrication_tour.mp4",
+   "label": "Metal, resin and PCB tools"
+  },
+  {
+   "chapter": "fab",
+   "kind": "mp4",
+   "start_s": 4899.63,
+   "seconds": 24.4,
+   "src": "out/r21/instruments/ded.mp4",
+   "label": "InssTek MX-Lab DED"
+  },
+  {
+   "chapter": "scale",
+   "kind": "card",
+   "start_s": 4924.03,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Scaling up: large-format printing and ship-part repair"
+  },
+  {
+   "chapter": "scale",
+   "kind": "mp4",
+   "start_s": 4930.03,
+   "seconds": 119.6,
+   "src": "out/r21/scaleup.mp4",
+   "label": null
+  },
+  {
+   "chapter": "limits",
+   "kind": "card",
+   "start_s": 5049.63,
+   "seconds": 6.0,
+   "src": null,
+   "label": "What doesn't fit, and getting a tray out"
+  },
+  {
+   "chapter": "limits",
+   "kind": "mp4",
+   "start_s": 5055.63,
+   "seconds": 17.7,
+   "src": "out/r21/instruments/hip.mp4",
+   "label": "A HIP against a tray"
+  },
+  {
+   "chapter": "limits",
+   "kind": "still",
+   "start_s": 5073.33,
+   "seconds": 14.0,
+   "src": "out/tall_opening_bays.png",
+   "label": "Taller bays: Kardex and Modula"
+  },
+  {
+   "chapter": "limits",
+   "kind": "still",
+   "start_s": 5087.33,
+   "seconds": 10.0,
+   "src": "out/maintenance_access.png",
+   "label": "Getting a tray out for maintenance"
+  },
+  {
+   "chapter": "checks",
+   "kind": "card",
+   "start_s": 5097.33,
+   "seconds": 6.0,
+   "src": null,
+   "label": "How the models were checked"
+  },
+  {
+   "chapter": "checks",
+   "kind": "still",
+   "start_s": 5103.33,
+   "seconds": 16.0,
+   "src": "out/register/before_after.jpg",
+   "label": "Fitted to footage of the real machines"
+  },
+  {
+   "chapter": "checks",
+   "kind": "still",
+   "start_s": 5119.33,
+   "seconds": 11.0,
+   "src": "out/interference_sheet.png",
+   "label": "MuJoCo interference check"
+  },
+  {
+   "chapter": "checks",
+   "kind": "still",
+   "start_s": 5130.33,
+   "seconds": 12.0,
+   "src": "out/collisions/round11_sheet.png",
+   "label": "The stricter check, round 11"
+  },
+  {
+   "chapter": "checks",
+   "kind": "still",
+   "start_s": 5142.33,
+   "seconds": 18.0,
+   "src": "out/collisions/round21_table.png",
+   "label": "This video, checked frame by frame"
+  },
+  {
+   "chapter": "upkeep",
+   "kind": "card",
+   "start_s": 5160.33,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Maintenance over the long term, inside the workflow"
+  },
+  {
+   "chapter": "upkeep",
+   "kind": "mp4",
+   "start_s": 5166.33,
+   "seconds": 126.2,
+   "src": "out/r21/upkeep_clip.mp4",
+   "label": null
+  },
+  {
+   "chapter": "upkeep",
+   "kind": "still",
+   "start_s": 5292.53,
+   "seconds": 14.0,
+   "src": "out/upkeep_year.png",
+   "label": "A year of maintenance, booked"
+  },
+  {
+   "chapter": "floor",
+   "kind": "card",
+   "start_s": 5306.53,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Keeping the floor clean, and the waste"
+  },
+  {
+   "chapter": "floor",
+   "kind": "mp4",
+   "start_s": 5312.53,
+   "seconds": 33.33,
+   "src": "out/r21/floor_clean_people.mp4",
+   "label": "Unit 3, and a person for a visible spill"
+  },
+  {
+   "chapter": "floor",
+   "kind": "mp4",
+   "start_s": 5345.87,
+   "seconds": 90.47,
+   "src": "out/mp4/floor_pass.mp4",
+   "label": "A night's pass across the whole floor, from above",
+   "earlier_render": true
+  },
+  {
+   "chapter": "floor",
+   "kind": "still",
+   "start_s": 5436.33,
+   "seconds": 14.0,
+   "src": "out/waste_streams.png",
+   "label": "The waste, stream by stream"
+  },
+  {
+   "chapter": "floor",
+   "kind": "mp4",
+   "start_s": 5450.33,
+   "seconds": 117.27,
+   "src": "out/r21/waste_clip.mp4",
+   "label": "The waste, handled: a bottle's trip, the cabinets, the powder point"
+  },
+  {
+   "chapter": "bottlenecks",
+   "kind": "card",
+   "start_s": 5567.6,
+   "seconds": 6.0,
+   "src": null,
+   "label": "From one alloy a day to ten: the bottlenecks"
+  },
+  {
+   "chapter": "bottlenecks",
+   "kind": "still",
+   "start_s": 5573.6,
+   "seconds": 16.0,
+   "src": "out/bottleneck_ladder.png",
+   "label": null
+  },
+  {
+   "chapter": "floorspace",
+   "kind": "card",
+   "start_s": 5589.6,
+   "seconds": 6.0,
+   "src": null,
+   "label": "Floor space: four labs compared, and is the VLM worth it?"
+  },
+  {
+   "chapter": "floorspace",
+   "kind": "ext",
+   "start_s": 5595.6,
+   "seconds": 129.6,
+   "src": "6246a38:vertical-lab/out/floorspace/floorspace_textfree_silent.mp4",
+   "label": null
+  },
+  {
+   "chapter": "floorspace",
+   "kind": "still",
+   "start_s": 5725.2,
+   "seconds": 34.0,
+   "src": "out/longform_verdict.png",
+   "label": "PR #410's verdict: is the vertical lab worth it?"
+  },
+  {
+   "chapter": "finale",
+   "kind": "card",
+   "start_s": 5759.2,
+   "seconds": 6.0,
+   "src": null,
+   "label": "The whole lab at speed: an hour, a day, a week, a month"
+  },
+  {
+   "chapter": "finale",
+   "kind": "mp4",
+   "start_s": 5765.2,
+   "seconds": 87.53,
+   "src": "out/r21/timelapse.mp4",
+   "label": null
+  },
+  {
+   "chapter": "outro",
+   "kind": "outro",
+   "start_s": 5852.73,
+   "seconds": 8.0,
+   "src": null,
+   "label": null
+  }
+ ],
+ "youtube_chapters": [
+  {
+   "start_s": 0.0,
+   "stamp": "0:00",
+   "title": "A real VLM, then the plan"
+  },
+  {
+   "start_s": 23.8,
+   "stamp": "0:23",
+   "title": "The lab set up from scratch"
+  },
+  {
+   "start_s": 167.5,
+   "stamp": "2:47",
+   "title": "What goes on which tray"
+  },
+  {
+   "start_s": 181.5,
+   "stamp": "3:01",
+   "title": "Services: UPS, automatic hookups, cabling and cameras"
+  },
+  {
+   "start_s": 227.2,
+   "stamp": "3:47",
+   "title": "The coupling, part by part: St\u00e4ubli CombiTac on a floating dock"
+  },
+  {
+   "start_s": 303.7,
+   "stamp": "5:03",
+   "title": "The docks in every slot"
+  },
+  {
+   "start_s": 341.5,
+   "stamp": "5:41",
+   "title": "A real UPS for each tray"
+  },
+  {
+   "start_s": 353.5,
+   "stamp": "5:53",
+   "title": "Cabling"
+  },
+  {
+   "start_s": 388.9,
+   "stamp": "6:28",
+   "title": "The stream camera unit: height, pan, tilt"
+  },
+  {
+   "start_s": 408.7,
+   "stamp": "6:48",
+   "title": "The cameras under the bay's roof, and what each sees"
+  },
+  {
+   "start_s": 442.0,
+   "stamp": "7:22",
+   "title": "Three cameras on each MiR250"
+  },
+  {
+   "start_s": 488.0,
+   "stamp": "8:08",
+   "title": "Considered: security cameras instead"
+  },
+  {
+   "start_s": 500.0,
+   "stamp": "8:20",
+   "title": "Safety: Class D, showers, oxygen monitors, and eighteen more topics on one floor"
+  },
+  {
+   "start_s": 561.2,
+   "stamp": "9:21",
+   "title": "Where the Class D units go"
+  },
+  {
+   "start_s": 572.2,
+   "stamp": "9:32",
+   "title": "Ordinary extinguishers, showers and O2 monitors"
+  },
+  {
+   "start_s": 583.2,
+   "stamp": "9:43",
+   "title": "Eighteen more topics, one layout: a walk round the floor"
+  },
+  {
+   "start_s": 696.0,
+   "stamp": "11:36",
+   "title": "The safety layout from above"
+  },
+  {
+   "start_s": 712.0,
+   "stamp": "11:52",
+   "title": "The same floor, in 3-D"
+  },
+  {
+   "start_s": 724.0,
+   "stamp": "12:04",
+   "title": "The Shuttles' side panels: the floor, measured"
+  },
+  {
+   "start_s": 735.0,
+   "stamp": "12:15",
+   "title": "Tray A: the corrosion station, OT-2 and CubXL, and an ICP-MS station"
+  },
+  {
+   "start_s": 767.5,
+   "stamp": "12:47",
+   "title": "The CubXL's corrosion screen"
+  },
+  {
+   "start_s": 869.9,
+   "stamp": "14:29",
+   "title": "The well: evaporation and sulfide loss"
+  },
+  {
+   "start_s": 880.9,
+   "stamp": "14:40",
+   "title": "An ICP-MS station, its acids in a fume hood"
+  },
+  {
+   "start_s": 996.7,
+   "stamp": "16:36",
+   "title": "Atomized powder dosed for the CubXL"
+  },
+  {
+   "start_s": 1104.7,
+   "stamp": "18:24",
+   "title": "Alloy route 1/7: the charge cups, machined, dosed, weighed and pressed under vacuum"
+  },
+  {
+   "start_s": 1124.2,
+   "stamp": "18:44",
+   "title": "DAL's 17 steps, and where each runs"
+  },
+  {
+   "start_s": 1138.2,
+   "stamp": "18:58",
+   "title": "Machining the cups and plugs: a lathe, an IPA wash, a vacuum dryer"
+  },
+  {
+   "start_s": 1303.8,
+   "stamp": "21:43",
+   "title": "The cell's place on the floor"
+  },
+  {
+   "start_s": 1314.8,
+   "stamp": "21:54",
+   "title": "The charge cups"
+  },
+  {
+   "start_s": 1636.3,
+   "stamp": "27:16",
+   "title": "A shorter fall: a dose post and a draft shield"
+  },
+  {
+   "start_s": 1658.8,
+   "stamp": "27:38",
+   "title": "Alloy route 2/7: melt and atomize in the rePowder"
+  },
+  {
+   "start_s": 1976.2,
+   "stamp": "32:56",
+   "title": "Automating the atomizer's turnaround"
+  },
+  {
+   "start_s": 2087.6,
+   "stamp": "34:47",
+   "title": "The furnace latch, unclamped and clamped"
+  },
+  {
+   "start_s": 2181.0,
+   "stamp": "36:21",
+   "title": "The powder down and the container off"
+  },
+  {
+   "start_s": 2243.3,
+   "stamp": "37:23",
+   "title": "Vacuuming the chamber"
+  },
+  {
+   "start_s": 2392.6,
+   "stamp": "39:52",
+   "title": "Swapping the plate"
+  },
+  {
+   "start_s": 2544.5,
+   "stamp": "42:24",
+   "title": "Taking the furnace apart"
+  },
+  {
+   "start_s": 2657.6,
+   "stamp": "44:17",
+   "title": "Cleaning the crucible and recoating it with boron nitride"
+  },
+  {
+   "start_s": 2812.5,
+   "stamp": "46:52",
+   "title": "The rebuild, and the graphite nut from below"
+  },
+  {
+   "start_s": 2960.1,
+   "stamp": "49:20",
+   "title": "The turnaround, timed"
+  },
+  {
+   "start_s": 2972.1,
+   "stamp": "49:32",
+   "title": "Alloy route 3/7: sieve and print"
+  },
+  {
+   "start_s": 3252.9,
+   "stamp": "54:12",
+   "title": "Alloy route 4/7: the powder, checked"
+  },
+  {
+   "start_s": 3480.4,
+   "stamp": "58:00",
+   "title": "Alloy route 5/7: depowder, cut, heat treat, tensile at room and elevated temperature"
+  },
+  {
+   "start_s": 3914.7,
+   "stamp": "1:05:14",
+   "title": "Three build orientations through the wire EDM (PR #328)"
+  },
+  {
+   "start_s": 3928.7,
+   "stamp": "1:05:28",
+   "title": "Alloy route 6/7: sample prep: section, mount, grind and polish"
+  },
+  {
+   "start_s": 4223.2,
+   "stamp": "1:10:23",
+   "title": "Alloy route 7/7: characterizing the build"
+  },
+  {
+   "start_s": 4482.7,
+   "stamp": "1:14:42",
+   "title": "The other stations: a tensile tester on its side, gloveboxes, fume hoods, stores, shipping"
+  },
+  {
+   "start_s": 4497.7,
+   "stamp": "1:14:57",
+   "title": "A name for everything: stones and peaks"
+  },
+  {
+   "start_s": 4508.7,
+   "stamp": "1:15:08",
+   "title": "Color coding: blue for Al, orange for Cu"
+  },
+  {
+   "start_s": 4519.7,
+   "stamp": "1:15:19",
+   "title": "A tensile tester on its side: zwickiLine Z5.0 TN"
+  },
+  {
+   "start_s": 4537.1,
+   "stamp": "1:15:37",
+   "title": "A glovebox on a tray"
+  },
+  {
+   "start_s": 4568.2,
+   "stamp": "1:16:08",
+   "title": "The floor glovebox"
+  },
+  {
+   "start_s": 4609.1,
+   "stamp": "1:16:49",
+   "title": "The sample store: cups, plugs, vials"
+  },
+  {
+   "start_s": 4639.9,
+   "stamp": "1:17:19",
+   "title": "The powder-jar store: feedstock and atomized lots"
+  },
+  {
+   "start_s": 4683.5,
+   "stamp": "1:18:03",
+   "title": "Packaging"
+  },
+  {
+   "start_s": 4712.6,
+   "stamp": "1:18:32",
+   "title": "Fabrication: metal printers, DED, resin and PCB assembly"
+  },
+  {
+   "start_s": 4899.6,
+   "stamp": "1:21:39",
+   "title": "InssTek MX-Lab DED"
+  },
+  {
+   "start_s": 4924.0,
+   "stamp": "1:22:04",
+   "title": "Scaling up: large-format printing and ship-part repair"
+  },
+  {
+   "start_s": 5049.6,
+   "stamp": "1:24:09",
+   "title": "What doesn't fit, and getting a tray out"
+  },
+  {
+   "start_s": 5073.3,
+   "stamp": "1:24:33",
+   "title": "Taller bays: Kardex and Modula"
+  },
+  {
+   "start_s": 5087.3,
+   "stamp": "1:24:47",
+   "title": "How the models were checked"
+  },
+  {
+   "start_s": 5103.3,
+   "stamp": "1:25:03",
+   "title": "Fitted to footage of the real machines"
+  },
+  {
+   "start_s": 5119.3,
+   "stamp": "1:25:19",
+   "title": "MuJoCo interference check"
+  },
+  {
+   "start_s": 5130.3,
+   "stamp": "1:25:30",
+   "title": "The stricter check, round 11"
+  },
+  {
+   "start_s": 5142.3,
+   "stamp": "1:25:42",
+   "title": "This video, checked frame by frame"
+  },
+  {
+   "start_s": 5160.3,
+   "stamp": "1:26:00",
+   "title": "Maintenance over the long term, inside the workflow"
+  },
+  {
+   "start_s": 5292.5,
+   "stamp": "1:28:12",
+   "title": "A year of maintenance, booked"
+  },
+  {
+   "start_s": 5306.5,
+   "stamp": "1:28:26",
+   "title": "Keeping the floor clean, and the waste"
+  },
+  {
+   "start_s": 5345.9,
+   "stamp": "1:29:05",
+   "title": "A night's pass across the whole floor, from above"
+  },
+  {
+   "start_s": 5436.3,
+   "stamp": "1:30:36",
+   "title": "The waste, stream by stream"
+  },
+  {
+   "start_s": 5450.3,
+   "stamp": "1:30:50",
+   "title": "The waste, handled: a bottle's trip, the cabinets, the powder point"
+  },
+  {
+   "start_s": 5567.6,
+   "stamp": "1:32:47",
+   "title": "From one alloy a day to ten: the bottlenecks"
+  },
+  {
+   "start_s": 5589.6,
+   "stamp": "1:33:09",
+   "title": "Floor space: four labs compared, and is the VLM worth it?"
+  },
+  {
+   "start_s": 5725.2,
+   "stamp": "1:35:25",
+   "title": "PR #410's verdict: is the vertical lab worth it?"
+  },
+  {
+   "start_s": 5759.2,
+   "stamp": "1:35:59",
+   "title": "The whole lab at speed: an hour, a day, a week, a month"
+  }
+ ],
+ "narration": {
+  "voice": "Kokoro v1.0 af_heart, speed 0.96",
+  "lines": 97,
+  "spoken_s": 1050.2,
+  "srt": "out/longform_narration.srt"
+ }
+}

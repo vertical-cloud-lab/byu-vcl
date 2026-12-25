@@ -1,0 +1,554 @@
+{
+ "name": "vertical_lab_overview_2026-12-06",
+ "edition": "2026-12-06-overview",
+ "seconds": 80.77,
+ "size": [
+  1280,
+  720
+ ],
+ "fps": 30,
+ "built": "2026-12-06T15:11:47Z",
+ "script": "highlight_r21.py",
+ "request": "https://github.com/vertical-cloud-lab/byu-vcl/pull/318 (2026-12-06, round 21, part 4)",
+ "source": {
+  "longform": "https://www.youtube.com/watch?v=x6InOLb7cOE",
+  "longform_file": "byu-vcl/vertical-lab-renders: r21/v5/vertical_lab_longform.mp4",
+  "method": "each shot's frames from the kept clip file round 21's long-form plays (out/longform_provenance.md), by frame number; parts lossless, one final encode (x264 CRF 18, slow)",
+  "map": "out/r21_highlight_map.json (r21_highlight_map.py), checked in out/r21_highlight_check.json"
+ },
+ "supersedes": [
+  "RR4JHfYZnk0",
+  "Wv_pjhXhscs",
+  "-TYKu-9WcVo"
+ ],
+ "previous_edition": "out/highlight/2026-12-02-overview/overview.json (https://www.youtube.com/watch?v=RR4JHfYZnk0)",
+ "mp4_sha256": "b9995cd17950ca7cd4e15a4cba2f5edd0191311ba1e3134713bbe0de9165da20",
+ "mp4_bytes": 24967089,
+ "audio": {
+  "voice": "Kokoro v1.0 af_heart, speed 0.96",
+  "lines": 8,
+  "spoken_s": 38.4,
+  "line_rms_dbfs": -18.0,
+  "loudnorm": {
+   "target": "I -16 LUFS, TP -1.5 dBTP, LRA 11",
+   "measured_in": {
+    "input_i": "-18.62",
+    "input_tp": "-0.85",
+    "input_lra": "7.70"
+   },
+   "out": {
+    "output_i": "-16.14",
+    "output_tp": "-1.50",
+    "output_lra": "6.80",
+    "normalization_type": "dynamic"
+   }
+  },
+  "srt": "vertical_lab_overview_2026-12-06.srt",
+  "codec": "AAC 160 kb/s, 48 kHz"
+ },
+ "narration": [
+  {
+   "part": "lab",
+   "text": "The vertical cloud lab, a design study at BYU: instruments on trays in vertical lift modules, worked by arms on mobile bases.",
+   "t": 0.6,
+   "end": 9.603,
+   "seconds": 9.0,
+   "verbatim": false
+  },
+  {
+   "part": "safety",
+   "text": "Its floor is laid out for safety.",
+   "t": 10.75,
+   "end": 12.755,
+   "seconds": 2.01,
+   "verbatim": false
+  },
+  {
+   "part": "charge",
+   "text": "The alloy route begins with a charge weighed out by a powder doser, then the melt is atomized into powder.",
+   "t": 16.783,
+   "end": 23.098,
+   "seconds": 6.31,
+   "verbatim": false
+  },
+  {
+   "part": "sieve",
+   "text": "The powder is sieved, and the fine cut is printed into tensile bars.",
+   "t": 28.45,
+   "end": 32.354,
+   "seconds": 3.9,
+   "verbatim": false
+  },
+  {
+   "part": "powder",
+   "text": "The powder is checked by X-ray diffraction, and the bars are cut off and pulled apart.",
+   "t": 39.45,
+   "end": 44.506,
+   "seconds": 5.06,
+   "verbatim": false
+  },
+  {
+   "part": "prep",
+   "text": "Sections are polished, then imaged in a tabletop electron microscope.",
+   "t": 52.517,
+   "end": 57.082,
+   "seconds": 4.57,
+   "verbatim": false
+  },
+  {
+   "part": "speed",
+   "text": "And the whole lab at speed: the arms moving between the stations and the lift modules.",
+   "t": 65.517,
+   "end": 70.552,
+   "seconds": 5.03,
+   "verbatim": false
+  },
+  {
+   "part": "end card",
+   "text": "All of it is a design, drawn in 3-D.",
+   "t": 76.217,
+   "end": 78.777,
+   "seconds": 2.56,
+   "verbatim": false
+  }
+ ],
+ "chapters": [
+  {
+   "stamp": "0:00",
+   "chapter": "The vertical cloud lab and its safety layout",
+   "seconds": 16
+  },
+  {
+   "stamp": "0:16",
+   "chapter": "Charge and atomize",
+   "seconds": 12
+  },
+  {
+   "stamp": "0:28",
+   "chapter": "Sieve and print",
+   "seconds": 11
+  },
+  {
+   "stamp": "0:39",
+   "chapter": "Powder checks, machining and tensile",
+   "seconds": 13
+  },
+  {
+   "stamp": "0:52",
+   "chapter": "Sample prep and characterization",
+   "seconds": 13
+  },
+  {
+   "stamp": "1:05",
+   "chapter": "The whole lab at speed",
+   "seconds": 15
+  }
+ ],
+ "parts": [
+  {
+   "part": "lab",
+   "kind": "clip",
+   "start_s": 0.0,
+   "seconds": 10.8,
+   "title": "The vertical cloud lab",
+   "caption": "A 3-D design study at BYU: instruments on trays in vertical lift modules, worked by arms on mobile bases",
+   "chapter": "The vertical cloud lab and its safety layout",
+   "say": "The vertical cloud lab, a design study at BYU: instruments on trays in vertical lift modules, worked by arms on mobile bases.",
+   "band_top": 642,
+   "still_png": "stills/01_lab.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m2/setup_lab.mp4",
+    "sha256": "e92fc120af1279b59b63833e5134c38a7552a7381a49f4c9da493b236a153f9c",
+    "fps": 15.0,
+    "frames": [
+     1887,
+     2048
+    ],
+    "still_frame": 2037,
+    "clip": "setup_lab",
+    "in_longform_s": [
+     155.6,
+     166.4
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=155",
+    "was": {
+     "source": "round 19's long-form (IGm5YZ55c0I)",
+     "s": [
+      155.6,
+      166.4
+     ]
+    },
+    "matched_by": "sub-step 63 -> 63 (9/9: Set up: two Shuttles with trays A-S, the floor machines, two), 0.07 s in"
+   }
+  },
+  {
+   "part": "safety",
+   "kind": "clip",
+   "start_s": 10.3,
+   "seconds": 6.533,
+   "title": "Safety",
+   "caption": "exits, gas cylinders, extinguishers and chemical cabinets, placed around the floor",
+   "say": "Its floor is laid out for safety.",
+   "band_top": 642,
+   "still_png": "stills/02_safety.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/v5/safety_batch.mp4",
+    "sha256": "909787ef7e566497b789349328bab202071f3063fdfb798aa41d905de8903458",
+    "fps": 15.0,
+    "frames": [
+     19,
+     116
+    ],
+    "still_frame": 72,
+    "clip": "safety_batch",
+    "in_longform_s": [
+     584.5,
+     591.0
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=584",
+    "was": {
+     "source": "round 19's long-form (IGm5YZ55c0I)",
+     "s": [
+      584.5,
+      591.0
+     ]
+    },
+    "matched_by": "sub-step 0 -> 0 (The safety batch, on the floor: Eighteen safety topics (PRs #470-#487) settled into one layo), 1.27 s in"
+   }
+  },
+  {
+   "part": "charge",
+   "kind": "clip",
+   "start_s": 16.333,
+   "seconds": 7.2,
+   "title": "Charge",
+   "caption": "powder doser, balance and vacuum press",
+   "chapter": "Charge and atomize",
+   "say": "The alloy route begins with a charge weighed out by a powder doser, then the melt is atomized into powder.",
+   "band_top": 594,
+   "still_png": "stills/03_charge.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_charge.mp4",
+    "sha256": "101ba1f0847e68a5f888f64b2d595a2f162187ed6e058298e06682f381754c6e",
+    "fps": 15.0,
+    "frames": [
+     292,
+     399
+    ],
+    "still_frame": 326,
+    "clip": "alloy_charge",
+    "in_longform_s": [
+     1334.33,
+     1341.53
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=1334",
+    "was": {
+     "source": "round 19's long-form (IGm5YZ55c0I)",
+     "s": [
+      1273.2,
+      1280.4
+     ]
+    },
+    "matched_by": "sub-step 9 -> 9 (2/6: The UR10e takes an empty 5N Al cup from the rack, level, and), 0.70 s in"
+   }
+  },
+  {
+   "part": "atomize",
+   "kind": "clip",
+   "start_s": 23.033,
+   "seconds": 5.467,
+   "title": "Atomize",
+   "caption": "ultrasonic atomizer",
+   "band_top": 594,
+   "still_png": "stills/04_atomize.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_atomize.mp4",
+    "sha256": "e154b0f94d2369ada15ddb03257342c51cf5dbb619232dc305f123884cf43089",
+    "fps": 15.0,
+    "frames": [
+     3461,
+     3542
+    ],
+    "still_frame": 3519,
+    "clip": "alloy_atomize",
+    "in_longform_s": [
+     1902.42,
+     1907.92
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=1902",
+    "was": {
+     "source": "round 19's long-form (IGm5YZ55c0I)",
+     "s": [
+      1827.55,
+      1833.05
+     ]
+    },
+    "matched_by": "sub-step 150 -> 150 (4/5: Vibration on, then 200 mbar of argon over-pressure on the fu), 1.52 s in"
+   }
+  },
+  {
+   "part": "sieve",
+   "kind": "clip",
+   "start_s": 28.0,
+   "seconds": 5.0,
+   "title": "Sieve and print",
+   "caption": "sieve shaker",
+   "chapter": "Sieve and print",
+   "say": "The powder is sieved, and the fine cut is printed into tensile bars.",
+   "band_top": 642,
+   "still_png": "stills/05_sieve.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_print.mp4",
+    "sha256": "35e6095d3ce807bf03c3251fdeebcc57b2830d131cda697419618fb78fd8e84f",
+    "fps": 15.0,
+    "frames": [
+     884,
+     958
+    ],
+    "still_frame": 944,
+    "clip": "alloy_print",
+    "in_longform_s": [
+     3043.903,
+     3048.903
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=3043",
+    "was": {
+     "source": "round 19's long-form (IGm5YZ55c0I)",
+     "s": [
+      2969.0333,
+      2974.0333
+     ]
+    },
+    "matched_by": "sub-step 94 -> 94 (2/5: The lid comes off the tipper's roof, over the two rods and d), 0.24 s in"
+   }
+  },
+  {
+   "part": "print",
+   "kind": "clip",
+   "start_s": 32.5,
+   "seconds": 7.0,
+   "title": "Sieve and print",
+   "caption": "laser powder-bed printer",
+   "band_top": 642,
+   "still_png": "stills/06_print.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_print.mp4",
+    "sha256": "35e6095d3ce807bf03c3251fdeebcc57b2830d131cda697419618fb78fd8e84f",
+    "fps": 15.0,
+    "frames": [
+     3696,
+     3800
+    ],
+    "still_frame": 3749,
+    "clip": "alloy_print",
+    "in_longform_s": [
+     3231.403,
+     3238.403
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=3231",
+    "was": {
+     "source": "round 19's long-form (IGm5YZ55c0I)",
+     "s": [
+      3156.5333,
+      3163.5333
+     ]
+    },
+    "matched_by": "sub-step 353 -> 353 (5/5: The print, sped up and cut open: the recoater spreads a laye), 1.40 s in"
+   }
+  },
+  {
+   "part": "powder",
+   "kind": "clip",
+   "start_s": 39.0,
+   "seconds": 7.0,
+   "title": "Powder checks",
+   "caption": "X-ray diffraction",
+   "chapter": "Powder checks, machining and tensile",
+   "say": "The powder is checked by X-ray diffraction, and the bars are cut off and pulled apart.",
+   "band_top": 642,
+   "still_png": "stills/07_powder.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_powder.mp4",
+    "sha256": "b33b10997caed05f2af1b79fc5b2f38465711d051ae34e55d4dfac958c7ec17a",
+    "fps": 15.0,
+    "frames": [
+     917,
+     1021
+    ],
+    "still_frame": 932,
+    "clip": "alloy_powder",
+    "in_longform_s": [
+     3326.903,
+     3333.903
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=3326",
+    "was": {
+     "source": "round 19's long-form (IGm5YZ55c0I)",
+     "s": [
+      3252.0333,
+      3259.0333
+     ]
+    },
+    "matched_by": "sub-step 58 -> 58 (3/7: In past the door and onto the stage, turned a little so the ), 0.13 s in"
+   }
+  },
+  {
+   "part": "tensile",
+   "kind": "clip",
+   "start_s": 45.5,
+   "seconds": 7.067,
+   "title": "Machining and tensile",
+   "caption": "tensile tester and its heated chamber",
+   "band_top": 618,
+   "still_png": "stills/08_tensile.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_workflow.mp4",
+    "sha256": "3db7c1d19393ec6b4276b3a08bbcabde777c003abe8add1d7240217cf92611ae",
+    "fps": 15.0,
+    "frames": [
+     4972,
+     5077
+    ],
+    "still_frame": 4980,
+    "clip": "alloy_workflow",
+    "in_longform_s": [
+     3824.753,
+     3831.803
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=3824",
+    "was": {
+     "source": "round 19's long-form (IGm5YZ55c0I)",
+     "s": [
+      3713.5333,
+      3720.5333
+     ]
+    },
+    "matched_by": "sub-step 255 -> 299 (7/7: Straight down between the lower wedge grip's open jaws, whic), 0.47 s in"
+   }
+  },
+  {
+   "part": "prep",
+   "kind": "clip",
+   "start_s": 52.067,
+   "seconds": 7.0,
+   "title": "Sample prep",
+   "caption": "grinder-polisher",
+   "chapter": "Sample prep and characterization",
+   "say": "Sections are polished, then imaged in a tabletop electron microscope.",
+   "band_top": 642,
+   "still_png": "stills/09_prep.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_prep.mp4",
+    "sha256": "ce1f80a014987dbb198faeabf003b5a025460e65715b63509861617853b01ede",
+    "fps": 15.0,
+    "frames": [
+     2575,
+     2679
+    ],
+    "still_frame": 2627,
+    "clip": "alloy_prep",
+    "in_longform_s": [
+     4113.293,
+     4120.293
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=4113",
+    "was": {
+     "source": "round 19's long-form (IGm5YZ55c0I)",
+     "s": [
+      4002.0333,
+      4009.0333
+     ]
+    },
+    "matched_by": "the same offset: the old render's sub-steps aren't on record (the JSON at f6153c0b is 302.67 s at 6 fps against the part's 281.60 s); round 21's render is 281.53 s"
+   }
+  },
+  {
+   "part": "characterize",
+   "kind": "clip",
+   "start_s": 58.567,
+   "seconds": 7.0,
+   "title": "Characterization",
+   "caption": "tabletop electron microscope",
+   "band_top": 642,
+   "still_png": "stills/10_characterize.png",
+   "source": {
+    "file": "byu-vcl/vertical-lab-renders: r21/m1/alloy_characterize.mp4",
+    "sha256": "d2a5e7960b7d019499b7bb7ad92e5abcd51f581d6315267237d910f1d5167194",
+    "fps": 15.0,
+    "frames": [
+     287,
+     391
+    ],
+    "still_frame": 347,
+    "clip": "alloy_characterize",
+    "in_longform_s": [
+     4255.233,
+     4262.233
+    ],
+    "in_longform_link": "https://youtu.be/x6InOLb7cOE?t=4255",
+    "was": {
+     "source": "round 19's long-form (IGm5YZ55c0I)",
+     "s": [
+      4144.0333,
+      4151.0333
+     ]
+    },
+    "matched_by": "sub-step 10 -> 10 (SEM: The arm sets the hot mount in the cup. The plunger presses i), 0.56 s in"
+   }
+  },
+  {
+   "part": "speed",
+   "kind": "render",
+   "start_s": 65.067,
+   "seconds": 11.2,
+   "title": "The whole lab at speed",
+   "caption": "the arms at work between the stations and the lift modules",
+   "chapter": "The whole lab at speed",
+   "say": "And the whole lab at speed: the arms moving between the stations and the lift modules.",
+   "band_top": 642,
+   "still_png": "stills/11_speed.png",
+   "source": {
+    "file": "out/highlight/2026-11-30-overview/speed_render.mp4",
+    "sha256": "33108798e24313ece9004ad5f96e0304a9a44aa604158a3ba789976a741e8992",
+    "fps": 30,
+    "frames": [
+     0,
+     335
+    ],
+    "still_frame": 108,
+    "script": "overview_speed.py (round 16's scene, 2026-11-30)"
+   }
+  },
+  {
+   "part": "end card",
+   "kind": "card",
+   "start_s": 75.767,
+   "seconds": 5.0
+  }
+ ],
+ "kept": {
+  "repo": "byu-vcl/vertical-lab-renders",
+  "path": "r21/v8/vertical_lab_overview_2026-12-06.mp4",
+  "revision": "4016720",
+  "sha256": "b9995cd17950ca7cd4e15a4cba2f5edd0191311ba1e3134713bbe0de9165da20",
+  "manifest": "out/r21v8.json"
+ },
+ "youtube": [
+  {
+   "id": "hhlSLno8VHI",
+   "url": "https://www.youtube.com/watch?v=hhlSLno8VHI",
+   "sha256": "b9995cd17950ca7cd4e15a4cba2f5edd0191311ba1e3134713bbe0de9165da20",
+   "privacy": "public",
+   "privacy_read_back": "public",
+   "title": "The vertical cloud lab: an overview (3-D, narrated, December 2026)",
+   "notified_subscribers": false,
+   "description_commit": "ef5320a",
+   "supersedes": [
+    "RR4JHfYZnk0",
+    "Wv_pjhXhscs",
+    "-TYKu-9WcVo"
+   ],
+   "uploaded": "2026-12-06T15:20:20Z"
+  }
+ ]
+}

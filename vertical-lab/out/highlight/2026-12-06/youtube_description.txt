@@ -1,0 +1,55 @@
+BYU's vertical cloud lab design study as of 6 December 2026, in 3-D: the alloy route; the lab's own atomizer; what the lab model gained, the newest the safety batch; floor space, and PR #410's answer to whether the vertical lab is worth it; the whole lab at speed. Narrated.
+
+Every 3-D shot is cut from the clip file round 21's long-form plays, not from a video copy: https://www.youtube.com/watch?v=x6InOLb7cOE
+It replaces every earlier highlight, the newest the 1 December edition, cut from round 18: https://www.youtube.com/watch?v=q08kX-WFmWQ
+
+0:00 The alloy route: 1/7 The charge
+0:21 The alloy route: 2/7 Melt and atomize
+0:33 The alloy route: 3/7 Sieve and print
+0:44 The alloy route: 4/7 The powder, checked
+0:57 The alloy route: 5/7 Depowder, cut, heat treat, test
+1:09 The alloy route: 6/7 Sample prep
+1:21 The alloy route: 7/7 Characterizing the build
+1:33 In the real lab: The lab's own atomizer (DAL)
+1:43 New in the lab: Automating the atomizer (#353)
+1:54 New in the lab: Services on every tray
+2:04 New in the lab: Safety assets (#379)
+2:15 New in rounds 17-21: The safety batch (#470-#487)
+2:26 New in the lab: Cleaning the floor (#369)
+2:37 New in the lab: Waste (#371)
+2:47 New in the lab: Scaling up
+2:58 Floor space: Four layouts, the same instruments (#406)
+3:09 The verdict: Is the vertical lab worth it? (#410)
+3:22 The whole lab at speed: a model year, month by month
+
+Each shot in the full video:
+The charge: https://youtu.be/x6InOLb7cOE?t=1335
+Melt and atomize: https://youtu.be/x6InOLb7cOE?t=1895
+Sieve and print: https://youtu.be/x6InOLb7cOE?t=3043
+The powder, checked: https://youtu.be/x6InOLb7cOE?t=3329
+Depowder, cut, heat treat, test: https://youtu.be/x6InOLb7cOE?t=3826
+Sample prep: https://youtu.be/x6InOLb7cOE?t=4113
+Characterizing the build: https://youtu.be/x6InOLb7cOE?t=4258
+Automating the atomizer (#353): https://youtu.be/x6InOLb7cOE?t=2446
+Services on every tray: https://youtu.be/x6InOLb7cOE?t=254
+Safety assets (#379): https://youtu.be/x6InOLb7cOE?t=540
+The safety batch (#470-#487): https://youtu.be/x6InOLb7cOE?t=587
+Cleaning the floor (#369): https://youtu.be/x6InOLb7cOE?t=5313
+Waste (#371): https://youtu.be/x6InOLb7cOE?t=5536
+Scaling up: https://youtu.be/x6InOLb7cOE?t=4955
+Four layouts, the same instruments (#406): https://youtu.be/x6InOLb7cOE?t=5681
+Is the vertical lab worth it? (#410): https://youtu.be/x6InOLb7cOE?t=5725
+The whole lab at speed: a model year, month by month: https://youtu.be/x6InOLb7cOE?t=5833
+
+A 3-D animation of a design study at BYU's Vertical Cloud Lab, not footage of a working lab: two Kardex vertical lift modules hold the instruments on powered trays, and UR12e arms on MiR250 mobile bases work at their openings and at the floor machines. Panels that aren't measured are badged computed or illustrative. The narration is a synthetic voice (Kokoro, an open text-to-speech model).
+The safety batch (PRs #470-#487): eighteen safety topics, from exits and the gas bank to fire blankets and a visitor bay, in one floor layout, each prop checked against the robots' docks, lanes and reach. A design, not an installation.
+Floor space (PR #406): the same 43 instruments laid out four ways; the vertical lab takes 3,145 sq ft against 4,280 for a conventional lab, 27 % less, and needs a 9.15 m high bay. Design layouts, not built labs.
+Is it worth it? (PR #410, a queue model replaying the digital twin's year): for the lab the twin simulates, no. The mobile arms are 1-2 % busy, so transport never binds; money, the atomizer, the printers and people's decisions do. Floor is the one real gain. The twin's figures are simulated.
+
+The real-lab shot is the lab's own AMAZEMET rePowder (https://github.com/vertical-cloud-lab/digital-alloy-lab): 630 nickel aluminum bronze, molten and atomizing on 27 Oct 2026 (https://youtu.be/2brsz-90seg), and its powder sieved; with 28 Oct's run, 1,015 g came out under 250 um from 1,938 g charged (DAL PR 286).
+
+Cut with https://github.com/vertical-cloud-lab/byu-vcl/blob/ef5320a/vertical-lab/highlight_r21.py from the kept clip files (byu-vcl/vertical-lab-renders, round 21).
+Code, notes and sources: https://github.com/vertical-cloud-lab/byu-vcl/tree/ef5320a/vertical-lab
+PR: https://github.com/vertical-cloud-lab/byu-vcl/pull/318
+
+Requested in https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-7459179665

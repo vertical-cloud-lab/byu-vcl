@@ -1,0 +1,60 @@
+{
+ "run": "V5",
+ "issue": "https://github.com/vertical-cloud-lab/byu-vcl/issues/303",
+ "dataset": "byu-vcl/vertical-lab-renders",
+ "dataset_dir": "r21/v5",
+ "private": true,
+ "note": "Round 21, part 3 (V5): the re-render a fix touched (the safety walk's move to the fume hood with a via point) and the long-form built from this round's kept files (out/mp4/vertical_lab_longform.mp4, linked into out/r21/ to be kept): each file as rendered into out/r21/ (git-ignored), kept in the dataset under dataset_dir. Fetch with `python3 r21_keep.py fetch`. audit: the clip's own inline audit (out/collisions/<clip>.json): frames checked, arm frames in collision, all moving-part frames in collision.",
+ "files": {
+  "safety_batch.mp4": {
+   "job": "safety_batch",
+   "file": "vertical-lab/out/r21/safety_batch.mp4",
+   "sha256": "909787ef7e566497b789349328bab202071f3063fdfb798aa41d905de8903458",
+   "bytes": 24203430,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 15.0,
+   "frames": 1691,
+   "seconds": 112.73,
+   "rendered": "2026-12-06T13:48:10Z",
+   "audit": {
+    "file": "out/collisions/safety_batch.json",
+    "fps": 15,
+    "frames_checked": 962,
+    "arm_frames": 0,
+    "moving_part_frames": 0
+   },
+   "round": 21,
+   "run": "V5",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v5/safety_batch.mp4",
+    "revision": "c6d738b"
+   },
+   "youtube": "K8-an125CDk"
+  },
+  "vertical_lab_longform.mp4": {
+   "job": "",
+   "file": "vertical-lab/out/r21/vertical_lab_longform.mp4",
+   "sha256": "f6724ce093e96efa51625fc42d0f1d36561e5977d195c59fe73888a9f24fb547",
+   "bytes": 864036507,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 175822,
+   "seconds": 5860.73,
+   "rendered": "2026-12-06T14:13:25Z",
+   "round": 21,
+   "run": "V5",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v5/vertical_lab_longform.mp4",
+    "revision": "44ca6a2"
+   }
+  }
+ }
+}

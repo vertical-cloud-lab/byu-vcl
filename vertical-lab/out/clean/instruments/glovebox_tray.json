@@ -1,0 +1,78 @@
+{
+ "name": "instruments/glovebox_tray",
+ "fps": 30,
+ "n_frames": 933,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/9",
+   "caption": "The arm slides the mini antechamber's outer door open. It slides rather than swings, so it never leaves the tray's footprint.",
+   "start_frame": 0,
+   "end_frame": 86
+  },
+  {
+   "label": "2/9",
+   "caption": "In goes a sealed jar of atomized powder, on a sled.",
+   "start_frame": 87,
+   "end_frame": 167
+  },
+  {
+   "label": "3/9",
+   "caption": "Door shut. The PLC pumps the antechamber down and refills it with N2 from the tray's dock line, three times.",
+   "start_frame": 168,
+   "end_frame": 290
+  },
+  {
+   "label": "4/9",
+   "caption": "The inner door slides up.",
+   "start_frame": 291,
+   "end_frame": 347
+  },
+  {
+   "label": "5/9",
+   "caption": "The sled runs onto the shelf inside.",
+   "start_frame": 348,
+   "end_frame": 422
+  },
+  {
+   "label": "6/9",
+   "caption": "The capper unscrews the jar's lid and lifts it clear.",
+   "start_frame": 423,
+   "end_frame": 545
+  },
+  {
+   "label": "7/9",
+   "caption": "Two arms lift the jar's cradle and tip it: the powder pours into the storage jar on the balance.",
+   "start_frame": 546,
+   "end_frame": 668
+  },
+  {
+   "label": "8/9",
+   "caption": "Upright and down again. The capper puts the first jar's lid back, then screws the storage jar's lid on.",
+   "start_frame": 669,
+   "end_frame": 839
+  },
+  {
+   "label": "9/9",
+   "caption": "Sealed under N2, the jar leaves the same way. Purge-only: no purifier to regenerate inside the VLM. The box is 1100 x 520 x 640 mm; 810 mm tall with its fittings.",
+   "start_frame": 840,
+   "end_frame": 932
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/instruments/glovebox_tray.mp4",
+  "sha256": "52a6bf2d875182c635c53183adcc19c2b26ede9e5b7286ba7ace63e29a1ddfc4",
+  "bytes": 2051709,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/instruments/glovebox_tray.mp4",
+   "revision": "1ba1a1d"
+  },
+  "youtube": "ff7-2FWJKPg",
+  "round": 21,
+  "run": "V3"
+ }
+}
