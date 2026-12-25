@@ -16,7 +16,8 @@ log porosity, log crack density; copper adds the log corrosion rate) and for the
   as the acquisition does for a new design. Up to ``--max-alloys`` alloys a point, drawn at random.
 * **Leave one family out**: the same with every alloy of a family held out together. A family is the largest
   alloying addition (aluminum: Mg, Si, Cu, Zn, Mn, ...; copper: Al, Ni, Mn, ...), for families of at least three alloys.
-* **Next 30 days**: models fitted on the point's data, predicting the rows of the point 30 days later that are new.
+* **Next 30 days**: models fitted on the point's data, predicting the rows that are new in the same run's dump 25 to
+  40 days later (the closest to 30).
 * **Calibration**: the share of held-out readings inside the central 50 % and 90 % predictive intervals (noise
   included: the GP's fitted noise; for the network, its Monte Carlo spread plus the output node's noise), and the
   mean negative log predictive density under a normal approximation.
@@ -428,7 +429,11 @@ def main(argv):
         if (rec["campaign"], rec["seed"], round(rec["day"])) in seen:
             continue
         day = int(p.name.rsplit("_d", 1)[1].split(".")[0])
-        nxt = recs.get(p.name.replace(f"_d{day}.", f"_d{day + 30}."))
+        stem = p.name.rsplit("_d", 1)[0]
+        # the same run's dump closest to 30 days later (25 to 40 days)
+        later = [(abs(int(q.rsplit("_d", 1)[1].split(".")[0]) - day - 30), q) for q in recs
+                 if q.rsplit("_d", 1)[0] == stem and 25 <= int(q.rsplit("_d", 1)[1].split(".")[0]) - day <= 40]
+        nxt = recs[min(later)[1]] if later else None
         rec30 = load(nxt) if nxt is not None else None
         t0 = time.perf_counter()
         r = point(rec, rec30, max_alloys, np.random.default_rng(day))
