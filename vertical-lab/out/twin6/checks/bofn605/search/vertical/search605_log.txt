@@ -1,0 +1,12 @@
+flaime_al 0 182 round 7 (paired runs) 0 -10.971089326489583 2.7
+flaime_al 0 182 round 7 (paired runs) 1 -10.971755263159412 3.1
+flaime_al 0 182 round 8 (merged code) 0 -10.981439373655178 3.0
+flaime_al 0 182 round 8 (merged code) 1 -11.003878773231952 2.8
+flaime_al 0 182 reference (8x) 0 -10.973891411574733 28.4
+Best log acquisition found by each search at each frozen point (mean over search seeds), its gap to the best any search found there, evaluations and CPU seconds a search:
+
+| Point | Baseline kept / tested | round 7 (paired runs): gap, evals, CPU s | round 8 (merged code): gap, evals, CPU s | reference (8x): gap, evals, CPU s |
+|---|---|---|---|---|
+| flaime_al s0 d182 | 1 / 6 | 0.000 (max 0.001), 1590, 2.9 | 0.022 (max 0.033), 3079, 2.9 | 0.003 (max 0.003), 25654, 28.4 |
+
+exit 0
