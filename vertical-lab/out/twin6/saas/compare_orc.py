@@ -14,12 +14,20 @@ oracle's best), as in round 6g's table6g.py; the median over the paired seeds, a
 as later than any that did ("never" when half or more don't); and the best new alloy by two, three and five years
 (median). Also SAASBO's switch to the default GP (``r6.r6c.r6f``) and each arm's suggestion delay. Everything is
 simulated.
+
+Random search is in every table (byu-vcl issue 592): ``random6``, uniform draws from the same constrained space, on the
+same seeds. Its rows are round 6g's ``rand6g`` (out/twin6/runs/rand6g.jsonl on issue 592's branch, read at
+``--random-ref`` with ``git show``): it fits no model, so it runs with the HPC stream at 1x, and its rows are the same
+on round 6c's engine (the one these rows use) as on round 6g's, and at the stream's 1x as at 64x (that branch's
+out/twin6/random/checks/stream_identity.md). The ``bound`` switch here changes GP fits only, so it cannot reach it. The
+BO rows are provisional: their acquisition search was weak (issue 591).
 """
 from __future__ import annotations
 
 import argparse
 import glob
 import json
+import lzma
 import math
 import subprocess
 from pathlib import Path
@@ -37,6 +45,9 @@ T["W5"] = {k: 0.95 * ORACLE[k] for k in CAMPS}
 TARGETS = ("T1", "T2", "T3", "W5")
 YEARS = (730, 1096, 1826)
 R6F_FILES = [f"vertical-lab/out/twin6/runs/saas.slice-saas-{k}.jsonl" for k in (1, 2, 3, 4)]
+RANDOM_FILE = "vertical-lab/out/twin6/runs/rand6g.jsonl"      # issue 592's random search (round 6g's engine, 1x)
+RANDOM_REF = "ca45ec4"                                         # issue 592's branch, the commit with all 16 seeds
+RANDOM = ("random6", "random search")
 
 
 def rows_of(lines):
@@ -85,7 +96,7 @@ def median(xs):
     return None if not n else (v[(n - 1) // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2.0)
 
 
-def load(r6f_ref):
+def load(r6f_ref, random_ref=RANDOM_REF):
     A = {}
     for f in sorted(glob.glob(str(RUNS / "saas*.slice-saas_*.jsonl"))):
         if f.endswith(".errors.jsonl"):
@@ -99,7 +110,39 @@ def load(r6f_ref):
             if r["cfg"]["lab"] == "conventional" and r["cfg"]["policy"] == "gpbo":
                 r["_src"] = f"Actions, claude/twin-round6 {r6f_ref[:7]}, twin tree {r['code']['twin_tree'][:7]}"
                 A.setdefault(arm(r), {})[r["cfg"]["seed"]] = r
+    txt = ""
+    for f in (RANDOM_FILE + ".xz", RANDOM_FILE):           # packed (bench6 pack) or not
+        got = subprocess.run(["git", "show", f"{random_ref}:{f}"], cwd=VL, capture_output=True)
+        if got.returncode == 0:
+            txt = (lzma.decompress(got.stdout) if f.endswith(".xz") else got.stdout).decode()
+            break
+    if not txt:
+        raise SystemExit(f"random search's rows are not at {random_ref} ({RANDOM_FILE}[.xz]): fetch issue 592's "
+                         "branch (claude/issue-592-20261225-0609) or pass --random-ref")
+    for r in rows_of(txt.splitlines()):
+        if r["cfg"]["policy"] == RANDOM[0]:
+            r["_src"] = f"Actions, issue 592's branch {random_ref[:7]}, twin tree {r['code']['twin_tree'][:7]}"
+            A.setdefault(arm(r), {})[r["cfg"]["seed"]] = r
     return A
+
+
+def random_on(A, lab, plan, seeds):
+    """Random search's targets and best on ``seeds`` (the seeds the planners are paired on), as ``summarize``."""
+    key = (lab, plan, RANDOM[0], "generous", 1826, "")
+    have = A.get(key, {})
+    rs = [have[s] for s in seeds if s in have]
+    rec = dict(arm=list(key), src=sorted({r["_src"] for r in rs}), seeds=[s for s in seeds if s in have],
+               missing=[s for s in seeds if s not in have], campaigns={})
+    for k in CAMPS:
+        C = dict(targets={}, best={})
+        for tn in TARGETS:
+            hs = [hit(r["campaigns"][k]["curve_new"], T[tn][k]) for r in rs]
+            C["targets"][tn] = dict(median_day=med_censored(hs), n_hit=sum(h is not None for h in hs),
+                                    per_seed={str(s): h for s, h in zip(rec["seeds"], hs)})
+        for y in YEARS:
+            C["best"][str(y)] = median([best_by(r, k, y) for r in rs])
+        rec["campaigns"][k] = C
+    return rec
 
 
 def src_line(srcs):
@@ -154,14 +197,18 @@ def fmt_day(t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--r6f-ref", default="e73a3fee")
+    ap.add_argument("--random-ref", default=RANDOM_REF, help="issue 592's commit with rand6g.jsonl")
     a = ap.parse_args()
-    A = load(a.r6f_ref)
+    A = load(a.r6f_ref, a.random_ref)
     pairs = [("automated lab", ("vertical", "parallel", "saasbo", "generous", 1826, ""),
               ("vertical", "parallel", "gpbo", "generous", 1826, "")),
              ("conventional lab", ("conventional", "external", "saasbo", "generous", 1826, ""),
               ("conventional", "external", "gpbo", "generous", 1826, ""))]
     res = {}
-    md = ["# SAASBO against GP-BO on ORC's finished rows (provisional)", "",
+    md = ["# SAASBO against GP-BO on ORC's finished rows, with random search (provisional)", "",
+          "**Random search is in every table** (issue 592): uniform draws from the same constrained space on the same "
+          "seeds, nothing modeled. **The SAASBO and GP-BO rows are provisional:** their acquisition search was weak "
+          "(issue 591).", "",
           "**Provisional while seeds 7 and 10 are missing.** The automated lab's SAASBO seeds 7 and 10 raise `LinAlgError` "
           "(a Cholesky factor in `saas6.TinySAAS`) and have no rows; they will be rerun once that is fixed. Also missing so far: "
           "automated SAASBO seeds 5 and 8 (still running) and 14 (raises `LinAlgError` from its day-729 checkpoint), automated "
@@ -174,15 +221,23 @@ def main():
           "The ORC rows are from twin tree 8a547b5 (issue 557's branch). The conventional lab's GP-BO rows are round 6f's, from "
           "twin tree 619127a on GitHub Actions: issue 557's notes say 8a547b5 gives round 6f's rows below its bound's threshold, "
           "and the conventional lab's GPs stay far below it (largest call about 0.04 h), but it is not the same code.", "",
-          f"Made by `python out/twin6/saas/compare_orc.py --r6f-ref {a.r6f_ref[:7]}` (in `vertical-lab/`).", ""]
+          "Random search's rows are round 6g's `rand6g` from issue 592's branch: it fits no model and none of the "
+          "switches that differ between these engines act on it, and that branch checks its rows are the same on round "
+          "6c's engine and at either HPC-stream scale (`out/twin6/random/checks/stream_identity.md`).", "",
+          f"Made by `python out/twin6/saas/compare_orc.py --r6f-ref {a.r6f_ref[:7]} --random-ref {a.random_ref[:7]}` "
+          "(in `vertical-lab/`).", ""]
     for lab, sa, gp in pairs:
         S = summarize(A, sa, gp)
+        S["arms"]["R"] = random_on(A, sa[0], sa[1], S["seeds"])
         res[lab] = S
-        md += [f"### {lab.capitalize()}: SAASBO against GP-BO, {S['n']} paired seeds ({', '.join(map(str, S['seeds']))})", "",
+        miss = S["arms"]["R"]["missing"]
+        md += [f"### {lab.capitalize()}: SAASBO against GP-BO and random search, {S['n']} paired seeds "
+               f"({', '.join(map(str, S['seeds']))})", "",
                "| Campaign | Planner | T1 day (seeds) | T2 day (seeds) | T3 day (seeds) | Within 5 % day (seeds) | Best y2 / y3 / y5 |",
                "|---|---|---|---|---|---|---|"]
         for k in CAMPS:
-            for nm, who in (("SAASBO", "A"), ("GP-BO", "B")):
+            for nm, who in (("SAASBO, provisional", "A"), ("GP-BO, provisional", "B"),
+                            ("random search" + (f" (without seeds {', '.join(map(str, miss))})" if miss else ""), "R")):
                 C = S["arms"][who]["campaigns"][k]
                 b = " / ".join(f"{C['best'][str(y)]:.3f}" for y in YEARS)
                 md.append(f"| {NAMES[k]} | {nm} | " + " | ".join(fmt_day(C["targets"][tn]) for tn in TARGETS) + f" | {b} |")
@@ -192,14 +247,16 @@ def main():
             notes.append(f"{NAMES[k]} {w['n']} of {S['n']}" + (f" (median day {median(w['days']):.0f}, at {median(w['rows']):.0f} rows)" if w["n"] else ""))
         md += ["", f"SAASBO switched to the default GP (0.5 h a suggestion): {'; '.join(notes)}. Suggestion time the lab waited, "
                f"median over the seeds: SAASBO {S['arms']['A']['delay_h']:.1f} h, GP-BO {S['arms']['B']['delay_h']:.1f} h in five years.", "",
-               f"Rows: SAASBO from {src_line(S['arms']['A']['src'])}; GP-BO from {src_line(S['arms']['B']['src'])}.", ""]
+               f"Rows: SAASBO from {src_line(S['arms']['A']['src'])}; GP-BO from {src_line(S['arms']['B']['src'])}; "
+               f"random search from {src_line(S['arms']['R']['src'])}.", ""]
     # SAASBO's threshold (saas_max): 0.25 h and 1 h against the grid's 0.5 h and GP-BO, on the seeds all have finished
     for h in (0.25, 1.0):
         key = ("vertical", "parallel", "saasbo", "generous", 1826, f"saas_max {h} h")
         if key not in A:
             continue
         sa, gp = ("vertical", "parallel", "saasbo", "generous", 1826, ""), ("vertical", "parallel", "gpbo", "generous", 1826, "")
-        seeds = sorted(set(A[key]) & set(A.get(sa, {})) & set(A.get(gp, {})))
+        rk = ("vertical", "parallel", RANDOM[0], "generous", 1826, "")
+        seeds = sorted(set(A[key]) & set(A.get(sa, {})) & set(A.get(gp, {})) & set(A.get(rk, {})))
         if not seeds:
             continue
         md += [f"### Automated lab, SAASBO's threshold at {h:g} h ({len(seeds)} seeds: {', '.join(map(str, seeds))})", "",
@@ -207,7 +264,8 @@ def main():
                "|---|---|---|---|---|---|---|"]
         res[f"saas_max_{h:g}"] = {}
         for k in CAMPS:
-            for nm, kk in ((f"SAASBO, {h:g} h", key), ("SAASBO, 0.5 h", sa), ("GP-BO", gp)):
+            for nm, kk in ((f"SAASBO, {h:g} h, provisional", key), ("SAASBO, 0.5 h, provisional", sa),
+                           ("GP-BO, provisional", gp), ("random search", rk)):
                 rs = [A[kk][s] for s in seeds]
                 tg = {}
                 for tn in TARGETS:
