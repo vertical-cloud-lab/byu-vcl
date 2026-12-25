@@ -93,6 +93,19 @@ def run_stats(d: Path, lab, pol, seed, queue, T_seed, T_r6):
     rowp, trp = d / f"{name}.row.pkl.xz", d / f"{name}.trace.json.xz"
     out = dict(name=name, lab=lab, policy=pol, seed=seed, status=q.get("status", "done" if trp.exists() else "missing"),
                queue=q, campaigns={})
+    stopped = json.loads((d / "stopped.json").read_text()) if (d / "stopped.json").exists() else {}
+    if name in stopped and not trp.exists():
+        # stopped for time, not crashed: no row, so out of the means; its decision logs give the planner's own measured
+        # best on the day it stopped
+        out.update(status="stopped", why=stopped[name], partial={})
+        for k in CAMPS:
+            f = d / f"logs_{lab}" / f"{k}_{pol}_s{seed}" / "decisions.jsonl"
+            if f.exists():
+                L = [json.loads(x) for x in open(f)]
+                if L:
+                    out["partial"][k] = dict(day=L[-1]["day"], best_obs=L[-1].get("best_obs"), searches=len(L),
+                                             n_tested=(L[-1].get("n_q") or {}).get("ys"))
+        return out
     if not (rowp.exists() and trp.exists()):
         if out["status"] == "crashed":
             out["campaigns"] = {k: dict(best_true=0.0, crashed=True) for k in CAMPS}
@@ -275,6 +288,15 @@ def report(agg, pairs, runs):
                 L.append(f"| {LAB_LABEL[lab]} | {k} | {LABEL[pol]} | {x['searches']:.0f} | {x['per_day']:.2f} / "
                          f"{x['per_day_last60']:.2f} | {x['wall_s_median']:.1f} | {x['pick_edge_share']:.2f} | "
                          + ", ".join(f"{u} {n}" for u, n in sorted(x["updates"].items(), key=lambda kv: -kv[1])) + " |")
+    st = [r for r in runs if r.get("status") == "stopped"]
+    if st:
+        L += ["", "Runs stopped for time (not crashed; out of the means above), with the planner's own measured best on the "
+              "day they stopped (its noisy readings, not the true utility):", "",
+              "| Run | Campaign | Day | Measured best | Searches | Alloys tested |", "|---|---|---|---|---|---|"]
+        for r in st:
+            for k, x in r.get("partial", {}).items():
+                L.append(f"| {r['name']} | {k} | {x['day']:.1f} | " + (f"{x['best_obs']:.3f}" if x.get("best_obs") is not None
+                         else "–") + f" | {x['searches']} | {x.get('n_tested') or '–'} |")
     L += ["", "Paired differences in best true utility (same lab, campaign and seed):", "",
           "| Lab | Campaign | Comparison | Seeds | Mean difference | Wins / losses | Per seed |", "|---|---|---|---|---|---|---|"]
     for key, p in pairs.items():
