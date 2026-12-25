@@ -1,0 +1,27 @@
+{
+ "plan": "saas_orc",
+ "job": 6,
+ "slice": "saas_orc-6",
+ "runs": {
+  "r6c_vertical_parallel_saasbo_generous_s13": "row",
+  "r6c_vertical_parallel_saasbo_generous_s5": "checkpoint",
+  "r6c_vertical_parallel_gpbo_generous_s1": "row",
+  "r6c_vertical_parallel_gpbo_generous_s11": "row",
+  "r6c_vertical_parallel_gpbo_generous_s13": "row",
+  "r6c_vertical_parallel_gpbo_generous_s15": "row",
+  "r6c_vertical_parallel_gpbo_generous_s3": "row",
+  "r6c_vertical_parallel_gpbo_generous_s9": "row",
+  "r6c_conventional_external_saasbo_generous_s13": "row",
+  "r6c_conventional_external_saasbo_generous_s5": "row"
+ },
+ "checkpoints": {
+  "r6c_vertical_parallel_saasbo_generous_s5": {
+   "day": 1478.0,
+   "bytes": 29358800
+  }
+ },
+ "errors": [],
+ "n_rows": 9,
+ "n_waiting": 1,
+ "packed_by": "ORC session 427-51705904394 (PR 427), read from the job's worktree; n_rows counts every row of the slice, not only the last wave's"
+}

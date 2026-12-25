@@ -1,0 +1,5 @@
+6 ids, 1 already done, 5 to run (1 carried on from a checkpoint)
+  saas_max r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-0.25: ERROR numpy.linalg.LinAlgError: Matrix is not positive definite
+  saas_max r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-1.0: ERROR numpy.linalg.LinAlgError: Matrix is not positive definite
+  saas_max r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-1.0: ERROR numpy.linalg.LinAlgError: Matrix is not positive definite
+  saas_max r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-0.25: ERROR numpy.linalg.LinAlgError: Matrix is not positive definite

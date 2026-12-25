@@ -1,0 +1,35 @@
+{
+ "plan": "saas_max",
+ "job": 3,
+ "slice": "saas_max-3",
+ "runs": {
+  "r6c_vertical_parallel_saasbo_generous_s11_saas_max_h-1.0": "checkpoint",
+  "r6c_vertical_parallel_saasbo_generous_s4_saas_max_h-1.0": "checkpoint",
+  "r6c_vertical_parallel_saasbo_generous_s8_saas_max_h-1.0": "checkpoint",
+  "r6c_vertical_parallel_saasbo_generous_s11_saas_max_h-0.25": "row",
+  "r6c_vertical_parallel_saasbo_generous_s4_saas_max_h-0.25": "checkpoint",
+  "r6c_vertical_parallel_saasbo_generous_s8_saas_max_h-0.25": "no row, no checkpoint"
+ },
+ "checkpoints": {
+  "r6c_vertical_parallel_saasbo_generous_s11_saas_max_h-1.0": {
+   "day": 736.0,
+   "bytes": 17090168
+  },
+  "r6c_vertical_parallel_saasbo_generous_s4_saas_max_h-1.0": {
+   "day": 729.0,
+   "bytes": 17189836
+  },
+  "r6c_vertical_parallel_saasbo_generous_s8_saas_max_h-1.0": {
+   "day": 709.0,
+   "bytes": 16554924
+  },
+  "r6c_vertical_parallel_saasbo_generous_s4_saas_max_h-0.25": {
+   "day": 452.0,
+   "bytes": 11932692
+  }
+ },
+ "errors": [],
+ "n_rows": 1,
+ "n_waiting": 5,
+ "packed_by": "ORC session 427-51705904394 (PR 427), read from the job's worktree; n_rows counts every row of the slice, not only the last wave's"
+}

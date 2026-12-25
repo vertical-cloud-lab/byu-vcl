@@ -1,0 +1,3 @@
+7 ids, 4 already done, 3 to run (2 carried on from a checkpoint)
+  saas r6c_vertical_parallel_saasbo_generous_s14: ERROR numpy.linalg.LinAlgError: Matrix is not positive definite
+  saas r6c_conventional_external_saasbo_generous_s6: ERROR numpy.linalg.LinAlgError: Matrix is not positive definite

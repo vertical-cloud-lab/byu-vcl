@@ -1,0 +1,40 @@
+{
+ "plan": "saas_orc",
+ "job": 3,
+ "slice": "saas_orc-3",
+ "runs": {
+  "r6c_vertical_parallel_saasbo_generous_s10": "no row, no checkpoint",
+  "r6c_vertical_parallel_saasbo_generous_s2": "row",
+  "r6c_vertical_parallel_saasbo_generous_s8": "checkpoint",
+  "r6c_vertical_parallel_gpbo_generous_s6": "row",
+  "r6c_conventional_external_saasbo_generous_s10": "row",
+  "r6c_conventional_external_saasbo_generous_s2": "row",
+  "r6c_conventional_external_saasbo_generous_s8": "row"
+ },
+ "checkpoints": {
+  "r6c_vertical_parallel_saasbo_generous_s8": {
+   "day": 1633.0,
+   "bytes": 31810488
+  }
+ },
+ "errors": [
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite",
+  "numpy.linalg.LinAlgError: Matrix is not positive definite"
+ ],
+ "n_rows": 5,
+ "n_waiting": 2,
+ "packed_by": "ORC session 427-51705904394 (PR 427), read from the job's worktree; n_rows counts every row of the slice, not only the last wave's"
+}

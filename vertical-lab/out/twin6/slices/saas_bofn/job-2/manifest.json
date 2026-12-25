@@ -1,0 +1,16 @@
+{
+ "plan": "saas_bofn",
+ "job": 2,
+ "slice": "saas_bofn-2",
+ "runs": {
+  "r6c_conventional_external_bofn3_saas_generous_s1": "row",
+  "r6c_conventional_external_bofn3_saas_generous_s2": "row",
+  "r6c_conventional_external_bofn3_saas_generous_s5": "row",
+  "r6c_conventional_external_bofn3_saas_generous_s8": "row"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 4,
+ "n_waiting": 0,
+ "packed_by": "ORC session 427-51705904394 (PR 427), read from the job's worktree; n_rows counts every row of the slice, not only the last wave's"
+}
