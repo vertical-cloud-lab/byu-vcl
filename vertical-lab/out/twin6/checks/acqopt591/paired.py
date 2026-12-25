@@ -3,12 +3,14 @@ result: one seed an arm).
 
 Each arm is three rows of ``bench6.simulate`` with the same lab, stock, seed and switches, one planner each: the old
 planner, its replacement, and ``random_uniform`` (random search: every new design uniform on the same constrained
-region). Read at the same day (the shortest run's last), both campaigns: the best new alloy's measured utility, how
+region). Read at the same day (the shortest run's last), both campaigns: the best new alloy's utility (its true value, from the campaign's record), how
 many new alloys were tested, the first day a new alloy scored above 0, the share above 0, the thinking time charged
 and the run's wall time (a shared runner: a rough guide only). The figure is each campaign's best new alloy so far
 against the day.
 
     python out/twin6/checks/acqopt591/paired.py OLD_ROW NEW_ROW RANDOM_ROW [OLD NEW RANDOM ...] [--days D]
+
+A row may be given as ``PATH=label`` to name it in place of its policy (two runs of one planner).
 
 Everything is simulated.
 """
@@ -60,15 +62,19 @@ def label(row):
 
 def compare(arms, days=None):
     rows = []
-    for paths in arms:
+    for spec in arms:
+        paths = [x.split("=")[0] for x in spec]                   # ROW or ROW=label (the label replaces the policy)
+        names = [x.split("=", 1)[1] if "=" in x else None for x in spec]
         R = [load(p) for p in paths]
         d = days or min(r["days_run"] for r in R)
         for k in R[0]["campaigns"]:
-            rows.append(dict(campaign=k, day=d, arm=label(R[0]), planners=[r["cfg"]["policy"] for r in R],
+            rows.append(dict(campaign=k, day=d, arm=label(R[0]),
+                             planners=[nm or r["cfg"]["policy"] for r, nm in zip(R, names)],
                              at=[at_day(r["campaigns"][k], d) for r in R],
                              counts=[r["campaigns"][k]["policy_counts"] for r in R],
                              seconds=[r.get("seconds") for r in R], dirty=[r["code"].get("twin_dirty") for r in R],
                              commit=[r["code"].get("commit") for r in R],
+                             tree_start=[r["code"].get("twin_tree_start") for r in R],
                              curves=[r["campaigns"][k]["curve_new"] for r in R], rows=[Path(p).name for p in paths],
                              think=[think_h(r, k) for r in R], switches=sorted((R[0]["cfg"].get("opts") or {}).keys())))
     return rows
@@ -102,9 +108,15 @@ def report(rows, out=HERE / "paired"):
     for r in rows:
         c = {k: v for k, v in r["counts"][1].items() if isinstance(v, (int, float)) and v}
         L.append(f"- {r['arm']} `{r['planners'][1]}`, {r['campaign']}: {json.dumps(c)}")
-    L += ["", "Rows (commit, `twin_dirty`):", ""]
-    for r in rows[::2]:
-        L += [f"- `{n}`: {str(c)[:7]}, dirty {d}" for n, c, d in zip(r["rows"], r["commit"], r["dirty"])]
+    L += ["", "Rows: the twin/ tree each run started from, the commit at its end, and `twin_dirty` (true when twin/ "
+          "changed while the run went, which commits during this session did; each run imports its code at the "
+          "start):", ""]
+    seen = set()
+    for r in rows:
+        for nm, t, c, d in zip(r["rows"], r["tree_start"], r["commit"], r["dirty"]):
+            if nm not in seen:
+                seen.add(nm)
+                L.append(f"- `{nm}`: tree {str(t)[:7]} at the start, commit {str(c)[:7]} at the end, dirty {d}")
     (out / "paired.md").write_text("\n".join(L) + "\n")
     n = len(rows)
     fig, axes = plt.subplots(1, n, figsize=(3.3 * n, 3.2), sharey=True, squeeze=False)
@@ -122,8 +134,8 @@ def report(rows, out=HERE / "paired"):
             sp_.set_visible(False)
     axes[0][0].set_ylabel("best new alloy so far (utility)", color=INK2, fontsize=8.5)
     axes[0][0].legend(frameon=False, fontsize=8, labelcolor=INK, loc="upper left")
-    fig.suptitle("Paired campaigns: old search (gray), new search (blue), random search (orange); one seed each "
-                 "(simulated)", x=0.01, ha="left", color=INK, fontsize=10)
+    fig.suptitle("Paired campaigns: old search, new search and random search; one seed each, a check (simulated)",
+                 x=0.01, ha="left", color=INK, fontsize=10)
     fig.tight_layout()
     fig.savefig(out / "paired.png", dpi=150)
     plt.close(fig)

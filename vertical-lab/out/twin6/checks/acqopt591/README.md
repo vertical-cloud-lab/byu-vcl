@@ -87,11 +87,95 @@ names yet. Everything is simulated.
 | 07:18: SAASBO not averaging over draws | EI is averaged over the NUTS draws | `acqopt.LogEIPerCost` |
 | 07:48: use libraries, not hand-written versions | See [the table below](#hand-written-pieces-and-the-built-in-that-should-replace-each) | |
 
-<!-- STUDY -->
+## The fixed-model study
+
+At 18 decision points the old planners actually faced, each search maximized the same function: the first pick's log
+EI per dollar, on the planner's own fitted model held fixed (its posterior, its designs in flight as kriging-believer
+rows, the day's cost line). The decision points are 12 from GP-BO (automated lab, seeds 0 and 1, days 168–308) and 6
+from SAASBO (seed 0, days 170–242), saved by `snap.py`. Every pick also keeps 0.03 from the designs made or in flight.
+The *reference* at a point is the best value any search reached with a design that meets every limit; "left behind"
+is the reference's EI per dollar over the search's. Five repeats per search, two for the slow ones. Full tables:
+[`study.md`](study.md). Everything is simulated.
+
+| Search | EI per dollar left behind: median over points | worst point | picks exact | median elements | mean true utility of the pick | median seconds |
+|---|---|---|---|---|---|---|
+| Old list, the planner's own pick | 3.9× | 2.8e9× | 94% | 6 | 0.119 | 2.3 (with its fit) |
+| Old list, fresh draws (384) | 3.1× | 5.3e8× | 96% | 6 | 0.149 | 0.22 |
+| List of 65,536 | 1.8× | 9.7e5× | 97% | 6 | 0.122 | 31 |
+| Random search (384) | 17× | 7.3e7× | 100% | 6 | 0.000 | 0.07 |
+| Random search (65,536) | 5.2× | 2.0e5× | 100% | 6 | 0.059 | 8.1 |
+| GA alone | 1.04× | 2.5× | 100% | 7 | 0.162 | 2.3 |
+| **GA + gradient polish** (`gpbo_ga`'s search) | **1.01×** | **2.3×** | **100%** | 7 | 0.149 | 4.1 |
+| Gradients alone, no element limit | 1.02× | 7.3e4× | **8%** | **12** | 0.127 | 33 |
+
+(Per point, the mean over repeats; seconds are on a GitHub-hosted AMD EPYC 7763 shared by up to twelve processes.)
+
+- **What the old search left behind.** The old planner's own pick reached a median 1/3.9 of the best EI per dollar
+  found: 13× at GP-BO's points, 2.2× at SAASBO's. It was more than 2× short at 14 of 18 points, more than 10× at 6,
+  and more than 1,000× at 3 (GP-BO seed 1, days 238, 252 and 285). At those three, every design in the list sat far in
+  EI's tail. A list of 65,536 designs halves the median shortfall (1.8×) but still misses by 1e4–1e6× at two points.
+- **The new search** reached the reference at the median point (1.01×), was within 2.3× everywhere, and met every
+  limit exactly in every pick. Its worst point is SAASBO's day 219, a 16-draw mixture where the 65,536 list did
+  better; there its repeats also spread most (sd 0.41 in logs). It beat the old planner's own pick at 17 of 18 points,
+  by a median 1.37 in logs (3.9×).
+- **The element limit costs nothing at the median.** Gradients alone, without the limit, reached about the same value
+  (1.02×), but only 8% of their picks were legal: they used a median of 12 elements against a limit of 8, with
+  amounts under the 0.05 wt% floor.
+- **Random search** does worse than the old list (17× against 3.1× at 384 designs), because the old list also
+  perturbs the best results so far.
+- **Are the picks better?** Their true utility (the truth's, at the pick's own settings, the mean of 8 makes)
+  favors the new search, weakly. GA + polish's picks scored above 0 in 22% of repeats (the old planner's own picks:
+  17%; random search: 0% and 11%), mean 0.149 against 0.119. Point by point, the new pick scored higher at 4 points
+  and lower at 3, and at the other 11 both scored 0: in the automated lab's first year most designs fail in the
+  truth. A high EI per dollar is a bet on improvement, so 18 points test direction, not size.
+- **The distance rule** changed GA + polish's value by a median 0.000 in logs against the first pass without it
+  ([`notaboo/`](notaboo/)). The old planner's own pick broke it at 1 of 18 points.
+- **This measures the search, on the old acquisition.** `gpbo_ga` now also counts the kriging believer's means in the
+  incumbent (`KB_BEST`, below), which changes the function where a design in flight is rated above the best. The
+  study keeps the old function so that the searches are compared on the same one.
+
+![The same acquisition maximized by each search](study_methods.png)
+
+![What each search left behind at each decision point](study_points.png)
+
+### Copies in a batch: found in the paired run, fixed in `gpbo_ga`
+
+The study looks at the first pick only. In the paired automated-lab run, `gpbo_ga`'s first eight decisions each picked
+one design three times over: the same settings, compositions about 0.08 apart (the distance rule's floor), kernel
+correlation at least 0.995 under the GP's own RBF kernel and lengthscales. The cause is the old planners' kriging
+believer, which never raises the incumbent above the best measured result. A design the GP rates above that result
+keeps an EI of about mean − best after it is believed, so an exact search returns it again, just outside the 0.08
+rule. To a GP whose composition lengthscales are 4–7, 0.08 is nothing, and the settings are not spaced at all. The old
+list escaped this only because it was random.
+
+`gpbo_ga` and `saasbo_ga` now count the believed means of designs in flight and of earlier picks in the incumbent
+(`KB_BEST`, `kb_incumbent`). That is how the kriging believer is defined (Ginsbourger et al. 2010), and how BoTorch's
+qNEI treats pending points. `test_a_decisions_picks_are_not_copies` holds both directions at a saved decision point.
+
+How often a decision held two picks closer than 0.15 in the GP's inputs (amounts over bounds, settings on their unit
+range), measured by [`paired/batch_copies.py`](paired/batch_copies.py):
+
+<!-- COPYTABLE -->
+
+With few results the GP's lengthscales are long (median 11–15), so every pair of designs looks alike to it: kernel
+correlation alone overstates copies early in a run.
+<!-- COPIES -->
 
 <!-- PAIRED -->
 
-<!-- LAW -->
+## Thinking time
+
+A decision is charged `opt_acq_s` seconds on the reference machine, a law in the work done (`gpbo_ga.OPT_LAW`),
+never the clock, so runs reproduce:
+
+t = picks × c0 + n_GA (g1 + g2 S N²) + n_polish (p1 + p2 S N²),
+
+where N is the posterior's rows (results and designs in flight) and S its draws (1 for GP-BO, 16 for SAASBO). The law
+in the code was fitted to the first pass's 85 timed searches ([`notaboo/laws.json`](notaboo/laws.json): median error
+18%, GA 10%, polish 34%). A refit on the final pass's 90 searches, SAASBO's included ([`laws.json`](laws.json)),
+charges 0.74–1.30× as much over N = 50–2,000 and S = 1–16, with a worse fit (polish 77%), so the code keeps the first
+law. Both are CPU seconds on a shared 7763 divided by 2.1. A GP-BO pick costs about 0.7 s at 300 rows and 7.6 s at
+2,000; a SAASBO pick 3 s at 300 rows. The N² term is extrapolated past the 421 rows it was fitted on.
 
 ## Issue 593's checklist, item by item
 
@@ -109,8 +193,8 @@ another branch and were not run here.
 | 6 | Pending from the engine, by design id; a design with no work left is not pending | Done for GP-BO and SAASBO (tested) | Pending designs enter as kriging-believer rows, not fantasies. The networks use `v["pending"]` as before |
 | 7 | The utility ranks alloys as the reported score does | Not done | Copper's planners still aim at a different objective from the reported score (rank correlation 0.72–0.78 in the audit) |
 | 8 | No hidden truth | Not tested here | The new planners see only what the old ones see (`view()`). PR 595's sealed-truth test was not run on them |
-| 9 | Departures from the method listed; unit test against the reference; fallback rates | Partly | Departures: the kriging believer, EI per dollar, the old start, the distance rule. Log EI comes from BoTorch's helper, but there is no toy test against `qLogEI`, and no KG. Fallback rates: <!-- FALLBACK --> |
-| 10 | Fixed base samples, repeated picks agree, log EI, a noise-aware incumbent | Partly | GP-BO's EI is analytic; SAASBO averages over its draws; the network value uses fixed common random numbers. Repeated searches agree: <!-- REPSD -->. Log EI: yes. The incumbent is the best observed result, not noise-aware |
+| 9 | Departures from the method listed; unit test against the reference; fallback rates | Partly | Departures: the kriging believer (with its means in the incumbent) instead of fantasies, EI per dollar, the old start, the distance rule. Log EI comes from BoTorch's helper, but there is no toy test against `qLogEI`, and no KG. Fallback rates: <!-- FALLBACK --> |
+| 10 | Fixed base samples, repeated picks agree, log EI, a noise-aware incumbent | Partly | GP-BO's EI is analytic; SAASBO averages over its draws; the network value uses fixed common random numbers. Repeated searches agree: the median spread of GA + polish's value over five seeds is 0.013 in logs (1% of EI per dollar), against 0.16 for the old list (the study). Log EI: yes. The incumbent is the best measured result or believed mean, not noise-aware |
 | 11 | Same starts, start-up rule, settings freedom, thinking-time accounting and delays | Done, with one difference by design | Paired runs share the lab, stock, seed and start (the old planner's own), and thinking time is charged from a law. The new planners search the settings continuously, where the old ones tried 64 or 128: that is the difference under test |
 | 12 | Random search, 12 paired seeds, days to target censored at the horizon | Partly | Random search is in every table and figure. One seed an arm here (a hosted-runner check), not 12; the first day above 0 is reported, not days to target |
 | 13 | Reproduces from its seed, resumes from a checkpoint to the same row | Partly | Thinking time comes from a law, never the clock. Resuming was not tested for the new planners |
@@ -140,7 +224,41 @@ Sterling asked (07:48) for library built-ins wherever one fits.
 | `net_ga`'s value function: network EI × chance of usable powder per bottleneck-hour, Monte Carlo through the nodes with common random numbers | The old `bofn3`/`pkgfn3` shortlist criterion, so the paired run differs only in the search | For `bofn3_ga`, the BOFN reference code's Gaussian-process network and network EI (Astudillo & Frazier 2021). For `pkgfn3_ga`, `partial_kgfn`'s network and its fantasy-based partial knowledge gradient |
 | Ax: not used | Ax's parameter constraints are linear only: no semicontinuous floor, no element count (facebook/Ax 727), no disjunctions such as copper's rules | Ax would fit a settings-only search |
 
-<!-- RERUN -->
+## The full rerun: proposal and cost
+
+No ORC jobs were started. CPU-hours below are on the reference machine (one AMD EPYC 9V45 core), as
+[`out/twin6/slices/`](../../slices/) counts them.
+
+**First: `saas` becomes `saas_ga`.** It keeps the same 16 seeds, both labs, generous stock and five years (round 6c),
+with `gpbo_ga`, `saasbo_ga` and `random_uniform` in place of `gpbo` and `saasbo`: 96 runs in place of 64.
+`decade_saas` (48 runs, ten years) would follow the same way.
+
+| Arm | Old arm, h a run | Search added, h a run | Runs |
+|---|---|---|---|
+| conventional `gpbo_ga` | 1.3 | 0.1 | 16 |
+| conventional `saasbo_ga` | 10.8 | 0.2 | 16 |
+| conventional `random_uniform` | about 0.8 (engine only, as the expert arm) | 0 | 16 |
+| automated `gpbo_ga` | 37.1 | 1.9 | 16 |
+| automated `saasbo_ga` | 175.1 | 5.4 | 16 |
+| automated `random_uniform` | 0.8–2.9 (engine only) | 0 | 16 |
+
+The search's share is the thinking-time law summed over a run's picks. That assumes one pick per result: 1,950
+aluminum and 502 copper results in five years of the automated lab, and 367 and 22 in the conventional lab
+([`saas/cost.md`](../../saas/cost.md)). It also assumes 150 designs in flight in the automated lab and 15 in the
+conventional one, and SAASBO's switch to the default GP at 898 results. Under those assumptions the search adds about
+5% to `saas`'s 3,589 h, for about 3,750 h in all, nearly all of it the automated lab's SAASBO, which goes to ORC as
+`saas_orc` did.
+
+<!-- FAILCOST -->
+
+**Not yet: the networks.** `bofn3_ga` and `pkgfn3_ga` would replace the network arms of `arms`, `g_arms`,
+`g_arms_cap`, `decade_bofn3` and `decade_pkgfn3`. They should wait for pKGFN's fantasy-based KG (`partial_kgfn`) and
+the copper objective fix: rerunning before then would measure a better search on top of known faults.
+In the paired conventional run, `bofn3_ga`'s year took about as long as the old planner's (4,724 s of wall time
+against 8,976 s for two years, both on the shared runner). It charged less thinking time: 0.63 h for aluminum by day 365,
+against 1.03 h. Its GA ran 39 times for aluminum and 16 for copper, at about 1,600 evaluations a run. So the networks'
+rerun would cost about what the old arms do: 2.1 h a run in the conventional lab, and 40–50 h (capped) or 700–1,000 h
+(uncapped, ORC) in the automated lab.
 
 ## Files
 
