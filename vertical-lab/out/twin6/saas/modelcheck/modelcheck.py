@@ -364,6 +364,23 @@ class Post:
             vs.append(1.0 / dinv)
         return np.array(mus), np.array(vs)
 
+    def lgo(self, grp):
+        """Leave-one-group-out predictive means and variances (S, n), model units, at fixed hyperparameters (the
+        block form of ``loo``): for group G and each draw, mu_G = y_G - B^-1 [K^-1 (y - c)]_G and the marginal
+        variances diag(B^-1), with B = [K^-1]_GG. No refits: the cheap version of LOGO-CV a planner could run."""
+        grp = np.asarray(grp)
+        n = len(self.X)
+        mus, vs = np.zeros((self.S, n)), np.zeros((self.S, n))
+        for s in range(self.S):
+            Li = solve_triangular(self.L[s], np.eye(n), lower=True)
+            Kinv = Li.T @ Li
+            for g in np.unique(grp):
+                G = np.flatnonzero(grp == g)
+                Binv = np.linalg.inv(Kinv[np.ix_(G, G)])
+                mus[s, G] = self.Yt[G] - Binv @ self.alpha[s][G]
+                vs[s, G] = np.diag(Binv)
+        return mus, np.maximum(vs, 1e-12)
+
     def with_rows(self, Xn, yn):
         """Conditioned on extra rows (original units) at fixed hyperparameters: the kriging believer."""
         g = object.__new__(Post)
@@ -805,6 +822,11 @@ def analyse(ds, fs, s_req, n, models=("gp", "saas"), do_logo=True, do_sobol=True
                               if np.std(tu) > 0 else None,
                               spearman_mu_vs_true=float(spearmanr(first["mu"], tu).statistic) if np.std(tu) > 0
                               else None)
+            # the same without the designs in flight: GP-BO's and SAASBO's private in-flight set never drops a design
+            # that failed on the way (issue 591), so most of it is stale; this is the pick without that distortion
+            pk2, _ = picks(post, Xc, cl["cost"], np.zeros((0, d)), float(cl["best"]))
+            M["picks_no_inflight"] = dict(idx=pk2, true_u=[float(tu[j]) for j in pk2],
+                                          rank_of_picks=[int((tu > tu[j]).sum()) + 1 for j in pk2])
         # LOGO, refit for every group
         if do_logo and len(glabels) > 1:
             folds, mu_all, var_all = [], {}, {}
@@ -836,6 +858,25 @@ def analyse(ds, fs, s_req, n, models=("gp", "saas"), do_logo=True, do_sobol=True
             f"{lm_['coverage95']:.2f} | LOGO rmse {lg.get('rmse', float('nan')):.3f} lpd "
             f"{lg.get('lpd', float('nan')):.2f} | {M['wall_s']:.0f} s")
     return out
+
+
+def rebuild(path, model="saas", fold=None):
+    """The fitted model kept in a result file, rebuilt as the numpy posterior the checks used (``Post``): every draw's
+    hyperparameters, the training rows (the inputs as analysed, rounded to 7 decimals) and the target transforms.
+    ``fold``: a LOGO fold's model instead of the main fit. ``post.predict(X)`` then gives the mixture's mean and sd in
+    utility units for inputs ``X`` of the same feature set (``r["names"]``)."""
+    r = load_run(path)
+    M = r["models"][model]
+    spec = M["model"] if fold is None else M["logo"]["folds"][fold]["model"]
+    n = r["n"]
+    X = np.array(r["X"][:n], float)
+    y = np.array(r["rows"]["y"][:n], float)
+    if fold is not None:
+        keep = np.setdiff1d(np.arange(n), M["logo"]["folds"][fold]["test"])
+        X, y = X[keep], y[keep]
+    Yt = ((y - spec["ymean"]) / spec["ystd"] - spec["m_ot"]) / spec["s_ot"]
+    return Post(spec["kind"], X, Yt, spec["ls"], spec["outputscale"], spec["noise"], spec["mean"], spec["m_ot"],
+                spec["s_ot"], spec["ymean"], spec["ystd"])
 
 
 def result_path(ds, fs, n):
@@ -999,6 +1040,257 @@ def cmd_sobol(a):
     p.write_text(json.dumps(res, indent=1))
 
 
+def cmd_local(a):
+    """The oracle's Sobol indices near the best alloys a campaign found: the planner's own neighborhood
+    (``policies2.Base2.perturb_design``: N(0, 0.08) on the unit scale for the elements that are on and for every process
+    setting), here uniform with the same spread (half-width 0.08 * sqrt(3)) and clipped to [0, 1], elements that are off
+    kept off (the perturbation's occasional on/off flip left out). Anchors: the best distinct alloy families the data
+    hold by true utility. Inputs held fixed have no index (reported as None)."""
+    from twin import oracle, spaces
+    paths = sorted(set(p for g in a.data for p in glob.glob(g)))
+    for key in a.keys:
+        sp = spaces.SPACES[key]
+        ne = len(sp.elements)
+        cand = []
+        for ds in datasets(paths, metals=(key,)):
+            rows = sorted(ds["rows"], key=lambda r: -r["y"])[:40]
+            tu = true_u(key, ds["seed"], [r["design"] for r in rows])
+            for r, u in zip(rows, tu):
+                cand.append((float(u), ds["seed"], ds["name"], r))
+        cand.sort(key=lambda t: -t[0])
+        anchors, fams = [], set()
+        for u, seed, name, r in cand:
+            fam = frozenset(e for e in sp.elements if r["design"].get(e, 0.0) > 0)
+            if fam in fams or u <= 0:
+                continue
+            fams.add(fam)
+            anchors.append((u, seed, name, r))
+            if len(anchors) == a.anchors:
+                break
+        out = dict(key=key, names=sp.names(), N=a.N, draws=a.draws, half_width=round(0.08 * math.sqrt(3), 4),
+                   note=cmd_local.__doc__.split("\n\n")[0], anchors=[])
+        for u0, seed, name, r in anchors:
+            t0 = time.time()
+            x0 = np.array(r["x"], float)
+            var_idx = [j for j in range(len(x0)) if j >= ne or x0[j] > 0]
+            h = 0.08 * math.sqrt(3)
+            camp = oracle._camp(key, seed)
+            rng = np.random.default_rng(557 + seed)
+            k = len(var_idx)
+            A, B = rng.random((a.N, k)), rng.random((a.N, k))
+
+            def f(U):
+                vals = []
+                for uu in U:
+                    x = x0.copy()
+                    x[var_idx] = np.clip(x0[var_idx] + (2 * uu - 1) * h, 0, 1)
+                    for j in var_idx:                          # an element that is on stays on (at the floor)
+                        if j < ne:
+                            x[j] = max(x[j], sp.floor / sp.bounds[sp.elements[j]][1])
+                    d = sp.repair(sp.decode(x))
+                    us = [oracle.true_utility(camp, d, [dict()], np.random.default_rng([557, kk]))[0]
+                          for kk in range(a.draws)]
+                    vals.append(np.mean(us))
+                return np.array(vals)
+
+            fA, fB = f(A), f(B)
+            var = float(np.var(np.concatenate([fA, fB])))
+            S1 = [None] * len(x0)
+            ST = [None] * len(x0)
+            for i, j in enumerate(var_idx):
+                ABj = A.copy()
+                ABj[:, i] = B[:, i]
+                fj = f(ABj)
+                S1[j] = round(float(np.mean(fB * (fj - fA)) / var), 5) if var > 0 else 0.0
+                ST[j] = round(float(0.5 * np.mean((fA - fj) ** 2) / var), 5) if var > 0 else 0.0
+            rec = dict(dataset=name, truth_seed=seed, did=r["did"], design=r["design"], true_u=round(u0, 5),
+                       measured_y=r["y"], varied=[sp.names()[j] for j in var_idx], S1=S1, ST=ST, var=var,
+                       mean=float(np.mean(fA)), frac_zero=float(np.mean(fA <= 0)), wall_s=round(time.time() - t0, 1))
+            out["anchors"].append(rec)
+            top = sorted([(st, n_) for st, n_ in zip(ST, sp.names()) if st is not None], reverse=True)[:8]
+            print(f"{key} anchor {name} did {r['did']} u {u0:.3f}: zero share {rec['frac_zero']:.2f}, top ST "
+                  f"{[(n_, round(st, 3)) for st, n_ in top]} ({rec['wall_s']:.0f} s)", flush=True)
+        q = RESULTS / f"oracle_local_{'al' if key == 'flaime_al' else 'cu'}.json"
+        q.parent.mkdir(parents=True, exist_ok=True)
+        q.write_text(json.dumps(out, indent=1, default=float))
+
+
+def cmd_truth(a):
+    """The oracle's utility of every row's design (the mean of ``ORACLE_DRAWS`` draws of the atomizer's and the
+    build's scatter, as for the candidates), next to the utility the planner measured: how much of the measured
+    values' variance no model of the design could explain."""
+    paths = sorted(set(p for g in a.data for p in glob.glob(g)))
+    out = {}
+    for ds in datasets(paths):
+        t0 = time.time()
+        designs = [r["design"] for r in ds["rows"]]
+        y = np.array([r["y"] for r in ds["rows"]], float)
+        tu = true_u(ds["key"], ds["seed"], designs)
+        rec = dict(n=len(y), y=_r(y, 6), true_u=_r(tu, 6), wall_s=round(time.time() - t0, 1))
+        for k in (25, 50, 100, 200, 400, len(y)):
+            if k <= len(y):
+                yy, tt = y[:k], tu[:k]
+                v = float(np.var(yy))
+                rec[f"n{k}"] = dict(var_y=v, var_resid=float(np.var(yy - tt)),
+                                    unexplainable_share=float(np.var(yy - tt) / v) if v > 0 else None,
+                                    rmse_truth=float(np.sqrt(np.mean((yy - tt) ** 2))),
+                                    zero_y=float(np.mean(yy <= 0)), zero_true=float(np.mean(tt <= 0)),
+                                    spearman=float(spearmanr(yy, tt).statistic) if np.std(tt) > 0 else None)
+        out[ds["name"]] = rec
+        last = rec[f"n{len(y)}"]
+        print(f"{ds['name']}: {len(y)} rows, measured vs oracle RMSE {last['rmse_truth']:.3f}, unexplainable share "
+              f"{last['unexplainable_share']:.2f}, zero share measured {last['zero_y']:.2f} / true "
+              f"{last['zero_true']:.2f} ({rec['wall_s']:.0f} s)", flush=True)
+    q = RESULTS / "truth_rows.json"
+    q.parent.mkdir(parents=True, exist_ok=True)
+    q.write_text(json.dumps(out))
+
+
+def cmd_lgofixed(a):
+    """LOGO-CV at the main fit's hyperparameters (``Post.lgo``, no refits) against the refitted LOGO-CV of every
+    result file: is the cheap version good enough to run at every check?"""
+    out = []
+    for pth in sorted(glob.glob(str(RESULTS / "*" / "*" / "n*.json.xz"))):
+        r = load_run(pth)
+        n = r["n"]
+        y = np.array(r["rows"]["y"][:n], float)
+        grp = np.array(r["groups"]["of_row"], int)
+        for m, M in r["models"].items():
+            if "logo" not in M:
+                continue
+            post = rebuild(pth, m)
+            mu_t, var_t = post.lgo(grp)
+            done = np.array(M["logo"]["rows_scored"], int)
+            sc = mixture_scores(mu_t[:, done], var_t[:, done], y[done], post)
+            topm = np.flatnonzero(np.isin(done, r["top_train"]))
+            fixed = metrics(y[done], sc, topm)
+            refit = M["logo"]["metrics"]
+            mu_ref = np.array(M["logo"]["pred"]["mu"], float)[done]
+            out.append(dict(dataset=r["dataset"], fs=r["fs"], n=n, model=m, fixed=fixed, refit=refit,
+                            mean_abs_mu_diff=float(np.mean(np.abs(sc["mu"] - mu_ref))),
+                            spearman_mu=float(spearmanr(sc["mu"], mu_ref).statistic) if np.std(mu_ref) > 0 else None))
+            print(f"{r['dataset']} {r['fs']} n={n} {m}: LOGO rmse fixed {fixed['rmse']:.3f} refit {refit['rmse']:.3f}"
+                  f" | lpd fixed {fixed['lpd']:.2f} refit {refit['lpd']:.2f}", flush=True)
+    q = RESULTS / "logo_fixed.json"
+    q.write_text(json.dumps(out, indent=1))
+
+
+def picks_rule(post, Xc, cost, Xp, best, rule, k=3):
+    """Three picks by a variant of the planner's rule, the kriging believer between picks as the planner does:
+    ``ei_plugin``: expected improvement per dollar, but against the largest posterior mean at the observed designs
+    instead of the largest measured value (a noise-aware incumbent); ``greedy``: the largest posterior mean."""
+    g = post
+    if len(Xp):
+        g = g.with_rows(Xp, g.predict(Xp)[0])
+    if rule == "ei_plugin":
+        best = float(np.max(post.predict(post.X)[0]))
+    cost = np.array(cost, float).copy()
+    out = []
+    for _ in range(k):
+        mu, sd = g.predict(Xc)
+        if rule == "greedy":
+            score = mu.copy()
+        else:
+            z = (mu - best) / np.maximum(sd, 1e-9)
+            score = np.maximum((mu - best) * norm.cdf(z) + sd * norm.pdf(z), 1e-12) / cost
+        score[~np.isfinite(cost)] = -np.inf
+        j = int(np.argmax(score))
+        out.append(j)
+        g = g.with_rows(Xc[j:j + 1], mu[j:j + 1])
+        cost[j] = np.inf
+    return out
+
+
+def cmd_picks2(a):
+    """The picks again, at every raw result file with a candidate list, under two variants of the planner's rule
+    (``picks_rule``), with and without the designs in flight: would better predictions lead to better picks if the
+    acquisition did not stall at EI's clamp?"""
+    paths = sorted(set(p for g in a.data for p in glob.glob(g)))
+    dss = {ds["name"]: ds for ds in datasets(paths)}
+    out = []
+    for pth in sorted(glob.glob(str(RESULTS / "*" / "raw" / "n*.json.xz"))):
+        r = load_run(pth)
+        if "candidates" not in r or r["dataset"] not in dss:
+            continue
+        ds = dss[r["dataset"]]
+        cl = next((c for c in ds["cands"] if c["n"] == r["n"]), None)
+        if cl is None:
+            continue
+        Xc = np.array(cl["x"], float)
+        Xp = np.array(cl["inflight"], float) if cl["inflight"] else np.zeros((0, Xc.shape[1]))
+        tu = np.array(r["candidates"]["true_u"], float)
+        rec = dict(dataset=r["dataset"], n=r["n"], best_true=float(tu.max()), n_inflight=len(Xp))
+        for m in r["models"]:
+            post = rebuild(pth, m)
+            for rule in ("ei_plugin", "greedy"):
+                for inf_ in (True, False):
+                    pk = picks_rule(post, Xc, cl["cost"], Xp if inf_ else Xp[:0], float(cl["best"]), rule)
+                    rec[f"{m}_{rule}{'' if inf_ else '_no_inflight'}"] = [float(tu[j]) for j in pk]
+        out.append(rec)
+        print(r["dataset"], r["n"], {k: [round(v, 3) for v in vv] for k, vv in rec.items() if isinstance(vv, list)},
+              flush=True)
+    q = RESULTS / "picks_variants.json"
+    q.write_text(json.dumps(out, indent=1))
+
+
+def cmd_picksall(a):
+    """Picks at every decision the reruns kept a candidate list for (every 25 results), not only at the analysed
+    sizes: both models fitted on exactly the rows the planner had (main fit only), every candidate's true utility, and
+    three picks under the planner's rule and the two variants of ``picks_rule``, with and without the designs in
+    flight. Writes ``results/<dataset>/picks/n<size>.json.xz`` (the fit's hyperparameters, every candidate's mean, sd
+    and true utility, and the picks) and skips files that exist."""
+    paths = sorted(set(p for g in a.data for p in glob.glob(g)))
+    for ds in datasets(paths, metals=a.metals):
+        if a.only and ds["name"] not in a.only:
+            continue
+        X_all = np.array([r["x"] for r in ds["rows"]], float)
+        y_all = np.array([r["y"] for r in ds["rows"]], float)
+        for cl in ds["cands"]:
+            n = int(cl["n"])
+            if n < 10 or n > a.max_n:
+                continue
+            q = RESULTS / ds["name"] / "picks" / f"n{n:04d}.json.xz"
+            if q.exists():
+                continue
+            q.parent.mkdir(parents=True, exist_ok=True)
+            t0 = time.time()
+            Xc = np.array(cl["x"], float)
+            Xp = np.array(cl["inflight"], float) if cl["inflight"] else np.zeros((0, Xc.shape[1]))
+            tu = true_u(ds["key"], ds["seed"], cl["designs"])
+            planner = []
+            for pk_ in cl["picks"]:
+                dist = np.abs(Xc - np.array(pk_["x"])).max(1)
+                planner.append(int(np.argmin(dist)) if dist.min() < 1e-6 else None)
+            rec = dict(dataset=ds["name"], n=n, t_h=cl["t_h"], best_obs=cl["best"], n_inflight=len(Xp),
+                       true_u=_r(tu, 5), cost=cl["cost"], planner_picks=planner,
+                       planner_true_u=[None if j is None else float(tu[j]) for j in planner], models={})
+            for m in a.models:
+                seed = 557 + ds["seed"] * 1000 + n
+                post, info, _ = fit(m, X_all[:n], y_all[:n], seed, ctx=dict(dataset=ds["name"], n=n, fit="picks"))
+                pk, first = picks(post, Xc, cl["cost"], Xp, float(cl["best"]))
+                M = dict(fit=info, model=post.spec(), first_round=first, planner_rule=pk,
+                         planner_rule_true_u=[float(tu[j]) for j in pk],
+                         ei_at_clamp=bool(max(first["ei"]) <= 1e-11))
+                pk2, _ = picks(post, Xc, cl["cost"], Xp[:0], float(cl["best"]))
+                M["planner_rule_no_inflight_true_u"] = [float(tu[j]) for j in pk2]
+                for rule in ("ei_plugin", "greedy"):
+                    for inf_ in (True, False):
+                        pk3 = picks_rule(post, Xc, cl["cost"], Xp if inf_ else Xp[:0], float(cl["best"]), rule)
+                        M[f"{rule}{'' if inf_ else '_no_inflight'}_true_u"] = [float(tu[j]) for j in pk3]
+                mu = np.array(first["mu"])
+                M["spearman_mu_vs_true"] = float(spearmanr(mu, tu).statistic) if np.std(tu) > 0 else None
+                rec["models"][m] = M
+            rec["wall_s"] = round(time.time() - t0, 1)
+            tmp = q.with_suffix(".tmp")
+            with lzma.open(tmp, "wt") as fh:
+                json.dump(rec, fh, default=float)
+            os.replace(tmp, q)
+            print(f"{ds['name']} n={n}: " + " | ".join(
+                f"{m}: planner {np.round(rec['models'][m]['planner_rule_true_u'], 2).tolist()} plug-in "
+                f"{np.round(rec['models'][m]['ei_plugin_true_u'], 2).tolist()}" for m in rec["models"])
+                + f" ({rec['wall_s']:.0f} s)", flush=True)
+
+
 def cmd_verify(a):
     """Whether each regenerated campaign is the ORC run's: its rows' design ids, in order, against the committed event
     log's ``demonstrated`` results (``out/twin6/events/<run id>.json.xz``), and their compositions."""
@@ -1066,6 +1358,23 @@ def main(argv=None):
     so.add_argument("--keys", nargs="+", default=["flaime_al", "onr_cu"])
     so.add_argument("--N", type=int, default=1024)
     so.add_argument("--draws", type=int, default=2)
+    lo_ = sub.add_parser("local")
+    lo_.add_argument("--data", nargs="+", default=[str(HERE / "data" / "*.json.xz")])
+    lo_.add_argument("--keys", nargs="+", default=["flaime_al", "onr_cu"])
+    lo_.add_argument("--N", type=int, default=1024)
+    lo_.add_argument("--draws", type=int, default=2)
+    lo_.add_argument("--anchors", type=int, default=3)
+    tr_ = sub.add_parser("truth")
+    tr_.add_argument("--data", nargs="+", default=[str(HERE / "data" / "*.json.xz")])
+    sub.add_parser("lgofixed")
+    pa = sub.add_parser("picksall")
+    pa.add_argument("--data", nargs="+", default=[str(HERE / "data" / "*.json.xz")])
+    pa.add_argument("--models", nargs="+", default=["gp", "saas"])
+    pa.add_argument("--metals", nargs="+", default=["flaime_al", "onr_cu"])
+    pa.add_argument("--only", nargs="*", default=None)
+    pa.add_argument("--max-n", type=int, default=400)
+    pv = sub.add_parser("picks2")
+    pv.add_argument("--data", nargs="+", default=[str(HERE / "data" / "*.json.xz")])
     ve = sub.add_parser("verify")
     ve.add_argument("--data", nargs="+", default=[str(HERE / "data" / "*.json.xz")])
     rep = sub.add_parser("report")
@@ -1079,6 +1388,16 @@ def main(argv=None):
         cmd_sobol(a)
     elif a.cmd == "verify":
         cmd_verify(a)
+    elif a.cmd == "local":
+        cmd_local(a)
+    elif a.cmd == "truth":
+        cmd_truth(a)
+    elif a.cmd == "lgofixed":
+        cmd_lgofixed(a)
+    elif a.cmd == "picks2":
+        cmd_picks2(a)
+    elif a.cmd == "picksall":
+        cmd_picksall(a)
     elif a.cmd == "report":
         from report import main as rmain           # noqa: E402  (report.py, next to this file)
         rmain(a)

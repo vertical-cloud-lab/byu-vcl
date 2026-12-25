@@ -137,49 +137,68 @@ def table_metrics(rows, check, fs="raw"):
     return "\n".join(out)
 
 
-def wins(rows, fs="raw"):
-    """How often SAAS beats GP, per check and metric, by size bucket; and the mean difference."""
+def wins(rows, fs="raw", metals=("al", "cu")):
+    """How often SAAS beats GP, per check, metric and metal, by size bucket; and the medians of both."""
     P = paired(rows, fs)
     out = {}
-    for ch in CHECKS:
-        for m in ("rmse", "lpd", "spearman", "top_rmse"):
-            by = defaultdict(list)
-            for k, v in P.items():
-                if k[2] != ch:
-                    continue
-                a, b = v["gp"].get(m), v["saas"].get(m)
-                if a is None or b is None:
-                    continue
-                s = v["gp"]["s"]
-                by[s].append((a, b))
-            out[f"{ch}:{m}"] = {s: dict(pairs=len(ab), saas_better=int(sum(((b > a) if BETTER[m] > 0 else (b < a))
-                                                                          for a, b in ab)),
-                                        mean_gp=float(np.mean([a for a, _ in ab])),
-                                        mean_saas=float(np.mean([b for _, b in ab])))
-                                for s, ab in sorted(by.items())}
+    for metal in metals:
+        for ch in CHECKS:
+            for m in ("rmse", "lpd", "spearman", "top_rmse"):
+                by = defaultdict(list)
+                for k, v in P.items():
+                    if k[2] != ch or v["gp"]["metal"] != metal:
+                        continue
+                    a, b = v["gp"].get(m), v["saas"].get(m)
+                    if a is None or b is None:
+                        continue
+                    by[v["gp"]["s"]].append((a, b))
+                if by:
+                    out[f"{metal}:{ch}:{m}"] = {
+                        s: dict(pairs=len(ab), saas_better=int(sum(((b > a) if BETTER[m] > 0 else (b < a))
+                                                                   for a, b in ab)),
+                                median_gp=float(np.median([a for a, _ in ab])),
+                                median_saas=float(np.median([b for _, b in ab])))
+                        for s, ab in sorted(by.items())}
     return out
 
 
 def table_wins(W):
     sizes = sorted({s for v in W.values() for s in v})
-    head = "| check | metric | " + " | ".join(f"n ≈ {s}" for s in sizes) + " |"
-    out = [head, "|---|---|" + "---:|" * len(sizes)]
+    head = "| metal | check | metric | " + " | ".join(f"n ≈ {s}" for s in sizes) + " |"
+    out = [head, "|---|---|---|" + "---:|" * len(sizes)]
     for key, v in W.items():
-        ch, m = key.split(":")
+        metal, ch, m = key.split(":")
         cells = []
         for s in sizes:
             if s in v:
                 x = v[s]
-                cells.append(f"{x['saas_better']}/{x['pairs']} ({fmt(x['mean_gp'], 3)} vs {fmt(x['mean_saas'], 3)})")
+                cells.append(f"{x['saas_better']}/{x['pairs']} ({fmt(x['median_gp'], 3)} vs "
+                             f"{fmt(x['median_saas'], 3)})")
             else:
                 cells.append("–")
-        out.append(f"| {CHECK_NAME[ch]} | {METRIC_NAME[m]} | " + " | ".join(cells) + " |")
+        out.append(f"| {metal} | {CHECK_NAME[ch]} | {METRIC_NAME[m]} | " + " | ".join(cells) + " |")
     return "\n".join(out)
 
 
 # ===================================================================================================================
 # importances
 # ===================================================================================================================
+def settling(I):
+    """How the importance ranking settles: Spearman's rho between a model's importances at one size and at the next,
+    and at the largest size, per campaign; and, for SAAS, the median rho between pairs of its draws."""
+    from scipy.stats import spearmanr
+    out = []
+    for ds in sorted({x["dataset"] for x in I}):
+        for m in ("gp", "saas"):
+            X = sorted([x for x in I if x["dataset"] == ds and x["model"] == m], key=lambda x: x["n"])
+            for k, x in enumerate(X):
+                rec = dict(dataset=ds, model=m, n=x["n"],
+                           rho_next=float(spearmanr(x["imp"], X[k + 1]["imp"]).statistic) if k + 1 < len(X) else None,
+                           rho_last=float(spearmanr(x["imp"], X[-1]["imp"]).statistic) if k + 1 < len(X) else None)
+                out.append(rec)
+    return out
+
+
 def oracle_sobol(metal):
     p = RES / f"oracle_sobol_{metal}.json"
     if not p.exists():
@@ -203,6 +222,7 @@ def n_for_share(p, share=0.9):
 
 
 def importance_rows(R):
+    from scipy.stats import spearmanr
     out = []
     for r in R:
         if r["fs"] != "raw":
@@ -222,6 +242,15 @@ def importance_rows(R):
                 ranks = np.argsort(np.argsort(-per, 1), 1)
                 rec["draw_rank_sd_top5"] = float(np.mean(np.std(ranks[:, np.argsort(-imp)[:5]], 0)))
                 rec["draw_top1"] = [r["names"][j] for j in np.argmax(per, 1)]
+                rr = [spearmanr(per[a], per[b]).statistic for a in range(len(per)) for b in range(a + 1, len(per))]
+                rec["draw_pair_rho_median"] = float(np.nanmedian(rr))
+                rec["draw_top1_distinct"] = len(set(rec["draw_top1"]))
+            loc = oracle_local(metal_of(r))
+            if loc is not None and loc["names"] == r["names"] and loc["anchors"]:
+                from scipy.stats import spearmanr
+                stl = np.mean([[0.0 if v is None else v for v in a_["ST"]] for a_ in loc["anchors"]], 0)
+                rec["rho_vs_local_ST"] = float(spearmanr(imp, stl).statistic)
+                rec["top5_overlap_local"] = len(set(np.argsort(-imp)[:5]) & set(np.argsort(-stl)[:5]))
             if orc is not None and orc["names"] == r["names"]:
                 st = np.array(orc["ST"], float)
                 from scipy.stats import spearmanr
@@ -245,9 +274,9 @@ def fig_parity(R, dataset, sizes=None, path=None):
         return None
     if sizes:
         rs = [r for r in rs if r["size_requested"] in sizes] or rs
-    if len(rs) > 4:
-        idx = np.unique(np.round(np.linspace(0, len(rs) - 1, 4)).astype(int))
-        rs = [rs[i] for i in idx]
+    elif len(rs) > 3:                                   # 25, 100 and the largest the campaign reached
+        keep = [r for r in rs if r["size_requested"] in (25, 100)] + [rs[-1]]
+        rs = sorted({id(r): r for r in keep}.values(), key=lambda r: r["n"])
     cols = [("loo", "gp"), ("loo", "saas"), ("logo", "gp"), ("logo", "saas")]
     fig, axes = plt.subplots(len(rs), 4, figsize=(9.2, 2.25 * len(rs) + 0.5), squeeze=False)
     for i, r in enumerate(rs):
@@ -326,10 +355,6 @@ def fig_metrics(rows, metal, path=None, fs="raw"):
                         continue
                     a = np.array(pts, float)
                     ax.plot(a[:, 0], a[:, 1], color=C[model], lw=0.7, alpha=0.35, marker="o", ms=2.2, zorder=2)
-                    for x in sorted({x["s"] for x in X if x["dataset"] == ds and x["model"] == model and
-                                     x["check"] == ch and x[m] is not None}):
-                        v = [x[m] for x in X if x["dataset"] == ds and x["model"] == model and x["check"] == ch
-                             and x["s"] == x["s"] and x[m] is not None and x["s"] == x["s"]]
                     for nn, vv in pts:
                         s_ = min((10, 25, 50, 100, 200, 400), key=lambda s: abs(s - nn))
                         allv[s_].append(vv)
@@ -340,6 +365,8 @@ def fig_metrics(rows, metal, path=None, fs="raw"):
                             label=f"{MODEL_NAME[model]}, median" if (i == 0 and j == 0) else None)
             if m == "coverage95":
                 ax.axhline(0.95, color=C["diag"], lw=0.8, ls="--", zorder=1)
+            if m == "lpd":                                    # a few tiny-n folds score -100 or worse
+                ax.set_yscale("symlog", linthresh=1.0)
             ax.set_xscale("log")
             ax.set_xticks([10, 25, 50, 100, 200, 400])
             ax.set_xticklabels(["10", "25", "50", "100", "200", "400"])
@@ -360,12 +387,13 @@ def fig_metrics(rows, metal, path=None, fs="raw"):
     return path
 
 
-def fig_importance(R, metal, path=None):
+def fig_importance(R, metal, path=None, dataset=None):
     """Heatmap: inputs (rows) by training size (columns), GP's and SAAS's importances (Ax's convention, normalized),
-    averaged over the campaigns of the metal; and the oracle's total Sobol indices, normalized, as the last column."""
+    averaged over the campaigns of the metal (or one campaign's); and the oracle's total Sobol indices, normalized, as
+    the last columns."""
     plt = plt_()
     from matplotlib.colors import LinearSegmentedColormap
-    rs = [r for r in R if metal_of(r) == metal and r["fs"] == "raw"]
+    rs = [r for r in R if metal_of(r) == metal and r["fs"] == "raw" and (dataset is None or r["dataset"] == dataset)]
     if not rs:
         return None
     names = rs[0]["names"]
@@ -387,7 +415,8 @@ def fig_importance(R, metal, path=None):
         st = np.array(orc["ST"], float)
         extra.append(("oracle ST\n(all designs)", st / st.sum()))
     if loc is not None:
-        st = np.mean([np.array(v["ST"], float) / max(np.sum(v["ST"]), 1e-12) for v in loc["anchors"]], 0)
+        st = np.mean([np.array([0.0 if x is None else x for x in v["ST"]], float)
+                      / max(sum(x for x in v["ST"] if x is not None), 1e-12) for v in loc["anchors"]], 0)
         extra.append(("oracle ST\n(near the best)", st))
     ncol = sum(len(b[2]) for b in blocks) + len(extra)
     fig, ax = plt.subplots(figsize=(1.6 + 0.42 * ncol + 1.2, 0.26 * len(names) + 1.6))
@@ -419,11 +448,13 @@ def fig_importance(R, metal, path=None):
     cb.set_label("share of importance (columns sum to 1)", color=C["text"], fontsize=7)
     cb.ax.tick_params(labelsize=6.5, colors=C["muted"])
     cb.outline.set_visible(False)
-    ax.set_xlabel("results the model was trained on (mean over the metal's campaigns)", color=C["text"])
-    ax.set_title(f"{'Aluminum' if metal == 'al' else 'Copper'}: feature importances (inverse lengthscales, "
-                 f"Ax's convention) against the oracle (simulated)", color=C["text"], fontsize=8.5, pad=22)
+    ax.set_xlabel("results the model was trained on" + (" (mean over the metal's campaigns)" if dataset is None
+                                                         else f" ({dataset})"), color=C["text"])
+    ax.set_title(f"{'Aluminum' if metal == 'al' else 'Copper'}: feature importances\n(inverse lengthscales, "
+                 f"Ax's convention)\nagainst the oracle's Sobol indices (simulated)", color=C["text"], fontsize=8,
+                 pad=24)
     fig.tight_layout()
-    path = path or FIG / f"importance_{metal}.png"
+    path = path or FIG / (f"importance_{metal}.png" if dataset is None else f"importance_{dataset}.png")
     fig.savefig(path, dpi=150)
     plt.close(fig)
     return path
@@ -467,6 +498,123 @@ def fig_draws(R, dataset, path=None):
     return path
 
 
+def fig_ninputs(I, path=None):
+    """Inputs that hold 90 % of each model's importance, and inputs with a median lengthscale below 1 (the function
+    varies within the input's range), against the size; the oracle's count of inputs with a total Sobol index above
+    0.05 (all designs, and near the best) as reference lines."""
+    plt = plt_()
+    fig, axes = plt.subplots(2, 2, figsize=(8.4, 5.2), squeeze=False)
+    for i, metal in enumerate(("al", "cu")):
+        X = [x for x in I if x["metal"] == metal]
+        if not X:
+            continue
+        orc = oracle_sobol(metal)
+        loc = oracle_local(metal)
+        for j, (k, lab) in enumerate((("n90", "inputs holding 90 % of the importance"),
+                                      ("n_ls_below_1", "inputs with median lengthscale < 1"))):
+            ax = axes[i, j]
+            style(ax)
+            for m in ("gp", "saas"):
+                for ds in sorted({x["dataset"] for x in X}):
+                    pts = sorted((x["n"], x[k]) for x in X if x["dataset"] == ds and x["model"] == m)
+                    if pts:
+                        a = np.array(pts, float)
+                        ax.plot(a[:, 0], a[:, 1], color=C[m], lw=0.8, alpha=0.5, marker="o", ms=2.5, zorder=2,
+                                label=MODEL_NAME[m] if ds == sorted({x["dataset"] for x in X})[0] else None)
+            if orc is not None:
+                n_o = int((np.array(orc["ST"]) > 0.05).sum())
+                ax.axhline(n_o, color=C["text"], lw=0.9, ls="--", zorder=1)
+                ax.text(1.0, n_o, f" oracle, all designs: {n_o}", transform=ax.get_yaxis_transform(), fontsize=6.5,
+                        va="center", ha="left", color=C["text"])
+            if loc is not None and loc["anchors"]:
+                n_l = np.mean([sum(1 for v in a_["ST"] if v is not None and v > 0.05) for a_ in loc["anchors"]])
+                ax.axhline(n_l, color=C["muted"], lw=0.9, ls=":", zorder=1)
+                ax.text(1.0, n_l, f" oracle, near the best: {n_l:.1f}", transform=ax.get_yaxis_transform(),
+                        fontsize=6.5, va="center", ha="left", color=C["muted"])
+            ax.set_xscale("log")
+            ax.set_xticks([10, 25, 50, 100, 200, 400])
+            ax.set_xticklabels(["10", "25", "50", "100", "200", "400"])
+            ax.set_ylim(0, (23 if metal == "al" else 14) + 1)
+            ax.set_title(f"{'Aluminum (23 inputs)' if metal == 'al' else 'Copper (14 inputs)'}:\n{lab}", fontsize=7.5)
+            if i == 1:
+                ax.set_xlabel("results the model was trained on")
+    h, l_ = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l_, loc="lower center", frameon=False, ncol=2)
+    fig.suptitle("How many inputs each model uses, against how many move the oracle's utility (total Sobol index "
+                 "> 0.05; simulated)", fontsize=8.5, color=C["text"], x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0.05, 0.9, 0.95))
+    path = path or FIG / "ninputs.png"
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+
+BINS = ((0, 10), (10, 25), (25, 50), (50, 100), (100, 200), (200, 400), (400, 10 ** 6))
+
+
+def floor_rows():
+    """From the reruns' decision records: how often the planner's acquisition had nothing to go on. EI is clamped at
+    1e-12 (``policies3.GPBO3.propose``), so when every candidate's EI is at the clamp, EI per dollar picks the cheapest
+    candidates whatever the model says. Also the incumbent the EI is measured against, and the designs in flight."""
+    out = []
+    for f in sorted(glob.glob(str(HERE / "data" / "*.json.xz"))):
+        d = load(f)
+        cfg = d["cfg"]
+        for key, c in d["campaigns"].items():
+            dec = c["decisions"]
+            if len(dec) < 5:
+                continue
+            n = np.array([x["n"] for x in dec])
+            ei = np.array([max(p_["ei"] for p_ in x["picks"]) if x["picks"] else np.nan for x in dec])
+            inf = np.array([x.get("n_inflight", np.nan) for x in dec], float)
+            best = np.array([x.get("best", np.nan) for x in dec], float)
+            for lo, hi in BINS:
+                m = (n >= lo) & (n < hi)
+                if m.sum():
+                    out.append(dict(dataset=f"{cfg['lab']}_{cfg['policy']}_s{cfg['seed']}_{'al' if key == 'flaime_al' else 'cu'}",
+                                    lo=lo, hi=hi, decisions=int(m.sum()), ei_floor=float(np.mean(ei[m] <= 1e-11)),
+                                    inflight_median=float(np.nanmedian(inf[m])), best_median=float(np.nanmedian(best[m]))))
+    return out
+
+
+def truth_rows():
+    p = RES / "truth_rows.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def fig_truth(TR, path=None):
+    """Measured utility (what the planners fit) against the oracle's expected utility of the same design."""
+    plt = plt_()
+    names = [n for n in ("vertical_gpbo_s0_al", "vertical_gpbo_s0_cu", "vertical_saasbo_s1_al") if n in TR]
+    if not names:
+        return None
+    fig, axes = plt.subplots(1, len(names), figsize=(3.0 * len(names), 3.1), squeeze=False)
+    for k, nm in enumerate(names):
+        ax = axes[0, k]
+        style(ax)
+        y, t = np.array(TR[nm]["y"], float), np.array(TR[nm]["true_u"], float)
+        ax.scatter(t, y, s=9, color=C["gp"] if "gpbo" in nm else C["saas"], edgecolor="white", linewidth=0.3,
+                   alpha=0.8, zorder=3)
+        ax.plot([0, 1], [0, 1], color=C["diag"], lw=0.8, ls="--", zorder=1)
+        r_ = np.corrcoef(y, t)[0, 1] if np.std(t) > 0 and np.std(y) > 0 else float("nan")
+        ax.text(0.03, 0.97, f"{len(y)} rows, r = {r_:.2f}\nmeasured > 0, true 0: {int(((y > 0) & (t <= 0)).sum())}"
+                f"\nmeasured 0, true > 0: {int(((y <= 0) & (t > 0)).sum())}", transform=ax.transAxes, va="top",
+                fontsize=6.5, color=C["text"])
+        ax.set_xlim(-0.03, 1)
+        ax.set_ylim(-0.03, 1)
+        ax.set_xlabel("oracle's expected utility of the design")
+        if k == 0:
+            ax.set_ylabel("measured utility (what the models fit)")
+        ax.set_title(nm, fontsize=7.5)
+    fig.suptitle("The measured utility is a noisy, gated copy of the truth (simulated)", fontsize=8.5,
+                 color=C["text"], x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    path = path or FIG / "truth.png"
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+
 def pick_rows(R, fs="raw"):
     out = []
     for r in R:
@@ -476,12 +624,15 @@ def pick_rows(R, fs="raw"):
         rec = dict(dataset=r["dataset"], n=r["n"], metal=metal_of(r), n_cand=len(c["true_u"]),
                    best=c["best_true_u"], q90=c["q90_true_u"], frac_zero=c["frac_zero"], best_obs=c["best_obs"],
                    planner=[u for u in c["planner_pick_true_u"] if u is not None])
+        rec["n_inflight"] = c.get("n_inflight")
         for m, M in r["models"].items():
             if "picks" in M:
                 rec[m] = M["picks"]["true_u"]
                 rec[m + "_idx"] = M["picks"]["idx"]
                 rec[m + "_rank"] = M["picks"]["rank_of_picks"]
                 rec[m + "_rho_mu"] = M["picks"]["spearman_mu_vs_true"]
+            if "picks_no_inflight" in M:
+                rec[m + "_free"] = M["picks_no_inflight"]["true_u"]
         if "gp_idx" in rec and "saas_idx" in rec:
             rec["shared"] = len(set(rec["gp_idx"]) & set(rec["saas_idx"]))
         pl = [j for j in c["planner_picks"] if j is not None]
@@ -515,8 +666,8 @@ def fig_picks(P, path=None):
     ax.invert_yaxis()
     ax.set_xlabel("true utility of the pick (the oracle, mean of 8 draws)")
     ax.legend(loc="lower right", frameon=False)
-    ax.set_title("The same candidate list, each model's three picks (expected improvement per dollar, as the "
-                 "planners pick; simulated)", fontsize=8.5, color=C["text"])
+    ax.set_title("The same candidate list: each model's three picks, by expected improvement per dollar as "
+                 "the planners pick\n(true utility from the oracle; simulated)", fontsize=8, color=C["text"])
     fig.tight_layout()
     path = path or FIG / "picks.png"
     fig.savefig(path, dpi=150)
@@ -582,11 +733,43 @@ def collapse_rows(R):
                         main_bare_fail=sum(c["bare_chol_fails"] for c in main),
                         main_cols=sorted({c["name"] for c in main if c["collapsed"]}),
                         min_ls=min(c["min_ls"] for c in main),
+                        main_below_0_01=sum(c["min_ls"] < 0.01 for c in main),
+                        main_below_0_1=sum(c["min_ls"] < 0.1 for c in main),
+                        fold_below_0_01=sum(c["min_ls"] < 0.01 for c in folds),
+                        main_short_cols=sorted({c["name"] for c in main if c["min_ls"] < 0.01}),
                         fold_collapsed=sum(c["collapsed"] for c in folds), fold_draws=len(folds),
                         fold_bare_fail=sum(c["bare_chol_fails"] for c in folds),
                         retries=len(M.get("retries") or []) + sum(len(f.get("retries") or [])
                                                                   for f in M.get("logo", {}).get("folds", [])),
                         fold_err=fold_err, nuts=M["fit"].get("nuts")))
+    return out
+
+
+def hyper_rows(R):
+    """What each fit says about the data: the share of the (standardized) variance it puts in noise, how many inputs
+    it switches on, and, for SAAS, how the 16 draws split between a noise mode and a short-lengthscale mode, and the
+    chain's diagnostics."""
+    out = []
+    for r in R:
+        for m, M in r["models"].items():
+            sp = M["model"]
+            ls = np.array(sp["ls"], float)
+            os_ = np.array(sp["outputscale"], float).reshape(-1)
+            nz = np.array(sp["noise"], float).reshape(-1)
+            share = nz * (float(sp.get("s_ot", 1.0)) ** 2)   # the targets are standardized: noise is a share of y's variance
+            rec = dict(dataset=r["dataset"], fs=r["fs"], n=r["n"], metal=metal_of(r), model=m, d=r["d"],
+                       noise_share_median=float(np.median(share)), noise_share=share.round(4).tolist(),
+                       draws_noise_mode=int((share > 0.5).sum()), draws=int(len(share)),
+                       min_ls_median=float(np.median(ls.min(1))),
+                       n_ls_below_0_1=float(np.median((ls < 0.1).sum(1))),
+                       n_ls_below_1=float(np.median((ls < 1.0).sum(1))),
+                       y_zero_share=float(np.mean(np.array(r["rows"]["y"][:r["n"]]) <= 0)))
+            nuts = M["fit"].get("nuts")
+            if nuts:
+                rec.update(r_hat_max=nuts.get("r_hat_max"), n_eff_min=nuts.get("n_eff_min"),
+                           divergences=nuts.get("divergences"), at_max_depth=(nuts.get("tree_depth") or {}).get("at_max"),
+                           fit_s=M["fit"].get("wall_s"))
+            out.append(rec)
     return out
 
 
@@ -601,12 +784,16 @@ def loocheck_rows():
 
 
 def timing_rows(R):
+    """CPU seconds of one fit (the main fit and every LOGO fold's), by model, feature set, size and metal. CPU time,
+    not wall time: the runner's cores were shared between two processes for much of the run."""
     by = defaultdict(list)
     for r in R:
         for m, M in r["models"].items():
-            by[(m, r["fs"], r["size_requested"], metal_of(r))].append(M["fit"].get("wall_s"))
-    return {f"{k[0]}|{k[1]}|{k[2]}|{k[3]}": dict(median_s=float(np.median([v for v in vs if v is not None])),
-                                                 fits=len(vs)) for k, vs in sorted(by.items())}
+            fits = [M["fit"]] + [f["fit"] for f in M.get("logo", {}).get("folds", [])]
+            by[(m, r["fs"], r["size_requested"], metal_of(r))] += [f.get("cpu_s") for f in fits
+                                                                   if f.get("cpu_s") is not None]
+    return {f"{k[0]}|{k[1]}|{k[2]}|{k[3]}": dict(median_s=float(np.median(vs)), fits=len(vs))
+            for k, vs in sorted(by.items()) if vs}
 
 
 # ===================================================================================================================
@@ -620,50 +807,114 @@ def main(a=None):
     CL = collapse_rows(R)
     LC = loocheck_rows()
     T = timing_rows(R)
+    H = hyper_rows(R)
     ver = json.loads((RES / "verify.json").read_text()) if (RES / "verify.json").exists() else {}
     figs = []
     for ds in sorted({r["dataset"] for r in R}):
         figs.append(fig_parity(R, ds))
         figs.append(fig_draws(R, ds))
+        figs.append(fig_importance(R, ds.split("_")[-1], dataset=ds))
     for metal in ("al", "cu"):
         figs.append(fig_metrics(rows, metal))
         figs.append(fig_importance(R, metal))
     figs.append(fig_picks(P))
+    figs.append(fig_ninputs(I))
+    TR = truth_rows()
+    figs.append(fig_truth(TR))
     figs.append(fig_features(rows))
     figs.append(fig_features(rows, metric="lpd"))
-    summary = dict(metric_rows=rows, wins=W, importance=I, picks=P, collapse=CL, loocheck=LC, timing=T, verify=ver,
+    summary = dict(metric_rows=rows, wins=W, importance=I, picks=P, collapse=CL, loocheck=LC, timing=T, hyper=H,
+                   verify=ver,
                    oracle_sobol={m: oracle_sobol(m) for m in ("al", "cu")},
                    oracle_local={m: oracle_local(m) for m in ("al", "cu")},
                    figures=[str(Path(f).relative_to(HERE)) for f in figs if f])
-    (HERE / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
     md = ["# Model check tables (generated by report.py; simulated)", ""]
     for ch in CHECKS:
         md += [f"## {CHECK_NAME[ch]}, raw inputs", "", "Bold: the better of the two models.", "",
                table_metrics(rows, ch), ""]
-    md += ["## How often SAAS beats GP", "", "SAAS better / pairs (mean GP vs mean SAAS), by training size.", "",
+    md += ["## How often SAAS beats GP", "", "SAAS better / pairs (median GP vs median SAAS), by training size.", "",
            table_wins(W), ""]
     for fs in ("calphad", "elem", "featonly"):
         if any(x["fs"] == fs for x in rows):
             md += [f"## LOGO-CV, feature set {fs}", "", table_metrics(rows, "logo", fs), ""]
-    md += ["## Importances", "", "| dataset | n | model | inputs for 90 % | lengthscales < 1 | top 5 | rho vs oracle ST "
-           "| top-5 overlap | rho (model's Sobol) |", "|---|---:|---|---:|---:|---|---:|---:|---:|"]
+    md += ["## Importances", "", "rho: Spearman's rank correlation of the model's importances with the oracle's total "
+           "Sobol indices, over all designs and near the best alloys (`oracle_local`).", "",
+           "| dataset | n | model | inputs for 90 % | lengthscales < 1 | top 5 | rho vs oracle ST | top-5 overlap | "
+           "rho vs ST near the best | top-5 overlap | rho (model's own Sobol vs oracle) |",
+           "|---|---:|---|---:|---:|---|---:|---:|---:|---:|---:|"]
     for x in sorted(I, key=lambda x: (x["dataset"], x["n"], x["model"])):
         md.append(f"| {x['dataset']} | {x['n']} | {x['model']} | {x['n90']} | {x['n_ls_below_1']} | "
                   f"{', '.join(x['top5'])} | {fmt(x.get('rho_vs_oracle_ST'), 2)} | {x.get('top5_overlap_oracle', '–')}"
-                  f" | {fmt(x.get('rho_modelST_vs_oracle_ST'), 2)} |")
-    md += ["", "## Picks on the same candidate list", "", "| dataset | n | candidates | zero share | best | GP's picks "
-           "| SAAS's picks | planner's | shared |", "|---|---:|---:|---:|---:|---|---|---|---:|"]
+                  f" | {fmt(x.get('rho_vs_local_ST'), 2)} | {x.get('top5_overlap_local', '–')} | "
+                  f"{fmt(x.get('rho_modelST_vs_oracle_ST'), 2)} |")
+    ST_ = settling(I)
+    summary["settling"] = ST_
+    md += ["", "### How the ranking settles", "", "Spearman's rho between a model's importances at one size and at the "
+           "next size, and at the largest size the campaign reached; for SAAS at each size, the median rho between "
+           "pairs of its 16 draws and how many different inputs its draws rank first.", "",
+           "| dataset | model | n | rho with the next size | rho with the largest | SAAS draws: median pair rho | "
+           "SAAS draws: distinct top inputs |", "|---|---|---:|---:|---:|---:|---:|"]
+    for x in ST_:
+        imp = next((i for i in I if i["dataset"] == x["dataset"] and i["model"] == x["model"] and i["n"] == x["n"]),
+                   {})
+        md.append(f"| {x['dataset']} | {x['model']} | {x['n']} | {fmt(x['rho_next'], 2)} | {fmt(x['rho_last'], 2)} | "
+                  f"{fmt(imp.get('draw_pair_rho_median'), 2)} | {imp.get('draw_top1_distinct', '–')} |")
+    md += ["", "## Picks on the same candidate list", "", "True utility of each model's three picks (the oracle, "
+           "mean of 8 draws); 'no in-flight' is the same without the planner's in-flight designs, most of them stale "
+           "(issue 591).", "", "| dataset | n | candidates | zero share | best | in flight | GP's picks | SAAS's picks | "
+           "planner's | shared | GP, no in-flight | SAAS, no in-flight |",
+           "|---|---:|---:|---:|---:|---:|---|---|---|---:|---|---|"]
     for p in P:
         md.append(f"| {p['dataset']} | {p['n']} | {p['n_cand']} | {fmt(p['frac_zero'], 2)} | {fmt(p['best'])} | "
-                  f"{', '.join(fmt(u) for u in p.get('gp', []))} | {', '.join(fmt(u) for u in p.get('saas', []))} | "
-                  f"{', '.join(fmt(u) for u in p['planner'])} | {p.get('shared', '–')} |")
-    md += ["", "## SAAS collapse", "", "| dataset | fs | n | main: draws collapsed | main: bare Cholesky fails | "
-           "LOGO folds: draws collapsed | bare fails | min lengthscale | jitter retries |",
-           "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+                  f"{p.get('n_inflight', '–')} | {', '.join(fmt(u) for u in p.get('gp', []))} | "
+                  f"{', '.join(fmt(u) for u in p.get('saas', []))} | {', '.join(fmt(u) for u in p['planner'])} | "
+                  f"{p.get('shared', '–')} | {', '.join(fmt(u) for u in p.get('gp_free', []))} | "
+                  f"{', '.join(fmt(u) for u in p.get('saas_free', []))} |")
+    FL = floor_rows()
+    summary["ei_floor"] = FL
+    if FL:
+        md += ["", "## How often the acquisition had nothing to go on", "", "Share of the planner's own decisions (the "
+               "reruns' records) at which every candidate's expected improvement was at the 1e-12 clamp, so that EI per "
+               "dollar picked the cheapest candidates; by the number of results the planner had. Also the median "
+               "number of designs in flight (the kriging believer's extra rows) and the incumbent EI is measured "
+               "against (the largest measured utility so far).", "",
+               "| dataset | results | decisions | EI at the clamp | in flight (median) | incumbent (median) |",
+               "|---|---|---:|---:|---:|---:|"]
+        for x in FL:
+            md.append(f"| {x['dataset']} | {x['lo']}–{x['hi'] if x['hi'] < 10 ** 6 else ''} | {x['decisions']} | "
+                      f"{x['ei_floor']:.2f} | {x['inflight_median']:.0f} | {x['best_median']:.3f} |")
+    if TR:
+        md += ["", "## How much of the measured utility belongs to the design", "", "The oracle's expected utility of "
+               "each row's design (mean of 8 draws of the process scatter) against the utility the planner measured.",
+               "", "| dataset | rows | r | measured > 0, true 0 | measured 0, true > 0 | zero share measured | zero share "
+               "true |", "|---|---:|---:|---:|---:|---:|---:|"]
+        for nm, v in sorted(TR.items()):
+            y, t = np.array(v["y"], float), np.array(v["true_u"], float)
+            r_ = np.corrcoef(y, t)[0, 1] if np.std(t) > 0 and np.std(y) > 0 else float("nan")
+            md.append(f"| {nm} | {len(y)} | {r_:.2f} | {int(((y > 0) & (t <= 0)).sum())} | "
+                      f"{int(((y <= 0) & (t > 0)).sum())} | {np.mean(y <= 0):.2f} | {np.mean(t <= 0):.2f} |")
+    md += ["", "## What the fits say about the data", "", "Noise share: the fitted noise variance as a share of the "
+           "targets' variance (the targets are standardized, so this is the share the model leaves unexplained); for "
+           "SAAS the median over its 16 draws, and how many draws leave more than half unexplained. Lengthscales on the "
+           "unit scale of each input (median over draws).", "",
+           "| dataset | fs | n | zero share of y | model | noise share | draws in noise mode | inputs ls < 0.1 | "
+           "inputs ls < 1 | r-hat max | n_eff min | divergences | fit s |",
+           "|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for h in sorted(H, key=lambda h: (h["fs"], h["metal"], h["dataset"], h["n"], h["model"])):
+        md.append(f"| {h['dataset']} | {h['fs']} | {h['n']} | {fmt(h['y_zero_share'], 2)} | {h['model']} | "
+                  f"{fmt(h['noise_share_median'], 2)} | {h['draws_noise_mode']}/{h['draws']} | "
+                  f"{h['n_ls_below_0_1']:.0f} | {h['n_ls_below_1']:.0f} | {fmt(h.get('r_hat_max'), 2)} | "
+                  f"{fmt(h.get('n_eff_min'), 1)} | {h.get('divergences', '–')} | {fmt(h.get('fit_s'), 0)} |")
+    md += ["", "## SAAS collapse", "", "Per draw, the shortest lengthscale (unit scale). Collapsed: below 1e-3. Bare "
+           "Cholesky fails: round 6g's `TinySAAS._factor` would have raised on the draw (the crash PR 590 fixed).", "",
+           "| dataset | fs | n | main fit: draws < 1e-3 | < 0.01 | < 0.1 | inputs < 0.01 | bare Cholesky fails | "
+           "LOGO folds: draws < 1e-3 | < 0.01 | bare fails | shortest | jitter retries |",
+           "|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|"]
     for c in CL:
         md.append(f"| {c['dataset']} | {c['fs']} | {c['n']} | {c['main_collapsed']}/{c['main_draws']} | "
-                  f"{c['main_bare_fail']} | {c['fold_collapsed']}/{c['fold_draws']} | {c['fold_bare_fail']} | "
-                  f"{c['min_ls']:.2g} | {c['retries']} |")
+                  f"{c['main_below_0_01']} | {c['main_below_0_1']} | {', '.join(c['main_short_cols']) or '–'} | "
+                  f"{c['main_bare_fail']} | {c['fold_collapsed']}/{c['fold_draws']} | {c['fold_below_0_01']} | "
+                  f"{c['fold_bare_fail']} | {c['min_ls']:.2g} | {c['retries']} |")
     if LC:
         md += ["", "## LOO shortcut against refitting for every point", "", "| dataset | n | model | RMSE shortcut | "
                "RMSE refit | LPD shortcut | LPD refit | cov. shortcut | cov. refit | mean abs diff of means | rho |",
@@ -673,12 +924,13 @@ def main(a=None):
                       f"{fmt(x['refit']['rmse'])} | {fmt(x['shortcut']['lpd'], 2)} | {fmt(x['refit']['lpd'], 2)} | "
                       f"{fmt(x['shortcut']['coverage95'], 2)} | {fmt(x['refit']['coverage95'], 2)} | "
                       f"{fmt(x['mean_abs_mu_diff'], 4)} | {fmt(x['spearman_mu'], 3)} |")
-    md += ["", "## Fit times (median wall seconds of one fit, this runner)", "", "| model | features | n ≈ | metal | "
-           "median s | fits |", "|---|---|---:|---|---:|---:|"]
+    md += ["", "## Fit times (median CPU seconds of one fit on one core of the runner, an AMD EPYC 9V45)", "",
+           "| model | features | n ≈ | metal | median CPU s | fits |", "|---|---|---:|---|---:|---:|"]
     for k, v in T.items():
         m, f, s, mt = k.split("|")
         md.append(f"| {m} | {f} | {s} | {mt} | {v['median_s']:.1f} | {v['fits']} |")
     (HERE / "report.md").write_text("\n".join(md) + "\n")
+    (HERE / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
     print("wrote report.md, summary.json and", len([f for f in figs if f]), "figures")
 
 
