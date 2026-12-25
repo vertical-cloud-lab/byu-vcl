@@ -140,15 +140,27 @@ class Domain:
                 F[:, self.E + j] = (x - v.lo) / (v.hi - v.lo)
         return np.clip(F, 0.0, 1.0)
 
+    @property
+    def canon_cols(self) -> np.ndarray:
+        """Columns of the GP's (Space-order) inputs in alphabetical order: ``F[:, canon_cols]`` is ``features_canon``."""
+        inv = np.argsort(self.perm)
+        return np.concatenate([inv, self.E + np.arange(self.P)])
+
+    def features_canon(self, Z) -> np.ndarray:
+        """``features`` with the element columns in alphabetical order (the same floats, permuted)."""
+        return self.features(Z)[:, self.canon_cols]
+
     def to_unit(self, Z) -> np.ndarray:
         """Designs in [0, 1] (amount / bound; settings as encoded), alphabetical: the operators' working units."""
         Z = np.atleast_2d(np.asarray(Z, float))
         U = np.empty_like(Z)
         U[:, :self.E] = Z[:, :self.E] / self.hi
         P = Z[:, self.E:]
-        lin = (P - self.plo) / (self.phi - self.plo)
-        lg = (np.log(np.maximum(P, 1e-300)) - np.log(self.plo)) / (np.log(self.phi) - np.log(self.plo))
-        U[:, self.E:] = np.where(self.plog, lg, lin)
+        U[:, self.E:] = (P - self.plo) / (self.phi - self.plo)
+        g = self.plog
+        if g.any():
+            lo, hi = np.log(self.plo[g]), np.log(self.phi[g])
+            U[:, self.E:][:, g] = (np.log(np.maximum(P[:, g], 1e-300)) - lo) / (hi - lo)
         return U
 
     def from_unit(self, U) -> np.ndarray:
@@ -156,9 +168,11 @@ class Domain:
         Z = np.empty_like(U)
         Z[:, :self.E] = np.clip(U[:, :self.E], 0.0, 1.0) * self.hi
         Q = np.clip(U[:, self.E:], 0.0, 1.0)
-        lin = self.plo + Q * (self.phi - self.plo)
-        lg = np.exp(np.log(self.plo) + Q * (np.log(self.phi) - np.log(self.plo)))
-        Z[:, self.E:] = np.where(self.plog, lg, lin)
+        Z[:, self.E:] = self.plo + Q * (self.phi - self.plo)
+        g = self.plog
+        if g.any():
+            lo, hi = np.log(self.plo[g]), np.log(self.phi[g])
+            Z[:, self.E:][:, g] = np.exp(lo + Q[:, g] * (hi - lo))
         return Z
 
     def features_from_unit(self, X) -> np.ndarray:
@@ -522,6 +536,13 @@ class Post:
             self.Kinv.append(solve_triangular(L, np.eye(n), lower=True))       # L^-1: V = L^-1 k* by one product
         self._torch = None
 
+    def permuted(self, cols):
+        """The same posterior with its input columns in the order ``cols`` (refactored, so that every sum over the
+        columns runs in that order)."""
+        cols = np.asarray(cols)
+        return Post(self.X[:, cols], self.Yt, self.ls[:, cols], self.os, self.noise, self.c, self.m_ot, self.s_ot,
+                    self.ymean, self.ystd, self.kernel)
+
     def with_rows(self, Xn, yn):
         Xn = np.asarray(Xn, float).reshape(-1, self.X.shape[1])
         if not len(Xn):
@@ -598,12 +619,16 @@ def log_ei(mu, sd, best):
 
 class LogEIPerCost:
     """GP-BO's acquisition (``GPBO3``: expected improvement per dollar of finding out) in log form,
-    log EI(z) - log cost(z), on a ``Post`` (kriging believer included) and a ``CostModel``."""
+    log EI(z) - log cost(z), on a ``Post`` (kriging believer included) and a ``CostModel``. The posterior is taken
+    into alphabetical columns (``Post.permuted``), so a design's value is the same float whatever order the ``Space``
+    lists its elements in."""
 
     kind = "log_ei_per_usd"
 
     def __init__(self, post: Post, best: float, cost: CostModel, dom: Domain):
-        self.post, self.best, self.cost, self.dom = post, float(best), cost, dom
+        self.post0 = post
+        self.post = post.permuted(dom.canon_cols)
+        self.best, self.cost, self.dom = float(best), cost, dom
         self.n_eval = 0
 
     def __call__(self, Z, chunk: int = 2048) -> np.ndarray:
@@ -611,7 +636,7 @@ class LogEIPerCost:
         Z = np.atleast_2d(np.asarray(Z, float))
         out = np.empty(len(Z))
         for i in range(0, len(Z), chunk):
-            F = self.dom.features(Z[i:i + chunk])
+            F = self.dom.features_canon(Z[i:i + chunk])
             mu, sd = self.post.predict(F)
             out[i:i + chunk] = log_ei(mu, sd, self.best) - np.log(self.cost(Z[i:i + chunk]))
         self.n_eval += len(Z)
@@ -619,21 +644,18 @@ class LogEIPerCost:
 
     def parts(self, Z) -> dict:
         Z = np.atleast_2d(np.asarray(Z, float))
-        mu, sd = self.post.predict(self.dom.features(Z))
+        mu, sd = self.post.predict(self.dom.features_canon(Z))
         le = log_ei(mu, sd, self.best)
         return dict(mu=mu, sd=sd, log_ei=le, cost=self.cost(Z))
 
     def torch_unit(self, X):
-        """Values at alphabetical unit vectors X (N, d), differentiable (the polish works in these coordinates)."""
+        """Values at alphabetical unit vectors X (N, d), differentiable (the polish works in these coordinates; they
+        are the GP's inputs in alphabetical order)."""
         import torch
-        dom = self.dom
-        hi = torch.as_tensor(dom.hi, dtype=X.dtype)
-        W = X[:, :dom.E] * hi
-        perm = torch.as_tensor(dom.perm)
-        F = torch.cat([X[:, :dom.E][:, perm], X[:, dom.E:]], dim=1)
-        mu, sd = self.post.predict_torch(F)
+        hi = torch.as_tensor(self.dom.hi, dtype=X.dtype)
+        mu, sd = self.post.predict_torch(X)
         self.n_eval += len(X)
-        return log_ei(mu, sd, self.best) - torch.log(self.cost.torch(W))
+        return log_ei(mu, sd, self.best) - torch.log(self.cost.torch(X[:, :self.dom.E] * hi))
 
 
 # ================================================================================================== the GA (pymoo)

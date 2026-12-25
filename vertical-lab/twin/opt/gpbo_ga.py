@@ -1,0 +1,287 @@
+"""Issue 591: GP-BO and SAASBO that optimize their acquisition over the whole design space (``twin/opt/acqopt.py``).
+
+``gpbo_ga`` is round 3's GP-BO (``policies3.GPBO3``: one GP from the design to the measured utility, expected
+improvement per dollar of finding out, three designs a decision with the kriging believer for designs in flight and
+between picks) and ``saasbo_ga`` round 6c's SAASBO (``saas6``: the same with a fully Bayesian SAAS GP), with one
+change: each pick is the design that maximizes the acquisition over the whole continuous space, found by the GA and
+the gradient polish of ``acqopt.optimize``, instead of the best of the 384 designs of ``pool``. Everything else is
+the old planners': the GP and its fit, the seeds, the data, the batch, the cache, the downstream steps. ``gpbo`` and
+``saasbo`` are unchanged, so finished rows reproduce.
+
+What changes with it:
+
+* **The acquisition is in log form**: log EI - log cost, EI from BoTorch's ``_log_ei_helper``. The old planners clamp
+  EI at 1e-12, so once the GP is sure no design beats the best, every candidate scores 1e-12 per dollar and the pick
+  is the cheapest; the log form still ranks them by their chance of improving.
+* **Every limit holds exactly**, the element count (``k_range``) included, which ``Space.check`` doesn't check and
+  ``perturb_design`` could break. The initial and space-filling designs come from ``Domain.sample_uniform`` (uniform
+  on the constrained region), not from ``Space.sample``'s scaled repairs.
+* **The posterior** is ``acqopt.Post``, from the node's fitted numbers, with direct squared distances and jittered
+  retries: issue 557's crash (``TinySAAS._factor``) can't happen here. PR 590's fix of the old SAASBO had not landed
+  on ``claude/twin-round6`` when this was written; this planner doesn't need it.
+* **Thinking time** (round 6f's ``think``): a decision is charged ``opt_acq_s`` seconds on the reference machine, a
+  law in the work it did (rows, inputs, evaluations, draws), never the clock of the machine running the twin, so runs
+  still reproduce bit for bit.
+* **Logs** (``TWIN_ACQOPT_LOG=<dir>``): every decision's data, the fitted posterior, the cost model, the GA's seeds,
+  each generation's best, median and feasible count (and its whole population with ``TWIN_ACQOPT_LOG_FULL=1``), the
+  polish restarts, the picks and the timings, under ``<dir>/<campaign>_<policy>_s<seed>/``.
+
+Everything is simulated.
+"""
+from __future__ import annotations
+
+import json
+import os
+import platform
+import time
+from pathlib import Path
+
+import numpy as np
+
+from twin.opt import acqopt as AO
+from twin.opt import policies2 as P2
+from twin.opt import policies3 as P3
+
+POLICIES = ("gpbo_ga", "saasbo_ga")
+WHY = "log EI per $, optimized over the whole space (GA + gradient polish; kriging believer)"
+
+# A decision's computing time on the reference machine (twin/opt/think6.py ``REF``), from the work it did: a fixed
+# part, the GA's and the polish's evaluations of the acquisition (each a kernel row against n training rows of d
+# inputs and a product with the n x n inverse factor, per draw), and the posterior's factorizations. Fitted to this
+# module's timed decisions (out/twin6/checks/acqopt591/, ``laws``) and scaled to the reference machine by the ratio of
+# round 6's own GP-BO acquisition law to its time here.
+OPT_LAW = dict(c0=0.35, per_eval=1.6e-4, per_eval_nd=2.0e-9, per_eval_n2=1.2e-9, per_factor_n3=6e-10, ref_scale=1.0)
+
+
+def opt_acq_s(n: int, d: int, n_eval: int, draws: int = 1, n_factor: int = 1) -> float:
+    L = OPT_LAW
+    t = L["c0"] + n_eval * (L["per_eval"] + draws * (L["per_eval_nd"] * n * d + L["per_eval_n2"] * n * n)) \
+        + n_factor * draws * L["per_factor_n3"] * n ** 3
+    return float(t * L["ref_scale"])
+
+
+def _versions() -> dict:
+    out = dict(python=platform.python_version())
+    for m in ("numpy", "scipy", "torch", "botorch", "gpytorch", "pymoo"):
+        try:
+            out[m] = __import__(m).__version__
+        except Exception:
+            out[m] = None
+    return out
+
+
+class _Logger:
+    """One planner's decision log (``TWIN_ACQOPT_LOG``)."""
+
+    def __init__(self, pol):
+        root = os.environ.get("TWIN_ACQOPT_LOG")
+        self.on = bool(root)
+        self.full = os.environ.get("TWIN_ACQOPT_LOG_FULL", "0").lower() in ("1", "true", "yes", "on")
+        if self.on:
+            self.dir = Path(root) / f"{pol.key}_{pol.name}_s{pol.seed}"
+            self.dir.mkdir(parents=True, exist_ok=True)
+            self.i = 0
+
+    def write(self, rec: dict, arrays: dict):
+        if not self.on:
+            return
+        rec = dict(rec, idx=self.i)
+        with open(self.dir / "decisions.jsonl", "a") as fh:
+            fh.write(json.dumps(rec, default=_json) + "\n")
+        np.savez_compressed(self.dir / f"d{self.i:05d}.npz", **arrays)
+        self.i += 1
+
+
+def _json(x):
+    if isinstance(x, (np.floating,)):
+        return float(x)
+    if isinstance(x, (np.integer,)):
+        return int(x)
+    if isinstance(x, np.ndarray):
+        return x.tolist()
+    return str(x)
+
+
+class _Opt:
+    """The search that replaces ``GPBO3``'s pool (see the module docstring)."""
+    GA = dict(pop=96, gens=60, n_seed=12, polish_top=4, polish_rand=3, polish_iter=150)
+    N_PICK = 3
+    N_SEED_OBS = 8
+    FLAT = 1e-9                   # results whose range is at most this carry no ranking (all equal)
+
+    def _setup_opt(self):
+        if getattr(self, "dom", None) is None:
+            self.dom = AO.Domain(self.space)
+            self.cfg = AO.GAConfig(**self.GA)
+            self.log = _Logger(self)
+            self.opt_rng = np.random.default_rng([int(self.seed), 591, 3 if self.al else 5])
+            self.n_dec = 0
+            self.counts = dict(decisions=0, picks=0, polished=0, ga_only=0, none=0, evals=0)
+
+    def _uniform(self, n, seed):
+        self._setup_opt()
+        Z = self.dom.sample_uniform(n, np.random.default_rng([int(seed), 591]))
+        return [self.dom.to_design(z) for z in Z]
+
+    def _seeds(self, v, obs):
+        """The GA's seeds: the best designs so far (by measured utility), then the soundest strong parts."""
+        dom = self.dom
+        ranked = [d for d, _ in sorted(obs, key=lambda r: -r[1])[:self.N_SEED_OBS]]
+        ranked += [d for d in self.sound_parents(v) if d not in ranked]
+        Z = [dom.from_design(v["design_inputs"][d]) for d in ranked]
+        return np.array(Z) if Z else np.zeros((0, dom.d))
+
+    def propose(self, v, n):
+        self._setup_opt()
+        self.advance2(v)
+        acts = self.take(n)
+        if len(acts) >= n:
+            return acts[:n]
+        if self.init is None:
+            seeds = self.reference_seeds()
+            more = [] if self.common_seeds is not None else \
+                self._uniform(self.N_INIT - len(P2.REF_ALLOYS[self.key]), 2000 + self.seed)
+            self.init = seeds + more
+            self._init_kinds = [self.seed_label()] * len(seeds) + ["initial design (uniform on the feasible region)"] * \
+                len(more)
+        if not self.can_start_new(v):
+            return acts[:n]
+        obs = self.observed(v)
+        done = {self._dkey(v["design_inputs"][d]) for d, _ in obs}
+        for k in list(self.inflight_x):
+            if k in done:
+                del self.inflight_x[k]
+        while len(acts) < n and self.init:
+            a = P2._ann(self.powder_action(self.init.pop(0), v=v), self._init_kinds.pop(0))
+            a["_init"] = True
+            acts.append(a)
+        if len(acts) >= n:
+            return acts[:n]
+        if len(obs) < 4 or np.ptp([u for _, u in obs]) <= self.FLAT:
+            # nothing to learn from yet, or every result the same (in the automated lab's first months every part
+            # scores 0): the GP's EI is flat, and its maximum is wherever rounding puts it (the box's corners, as the
+            # smoke run showed). The old planners' clamp made such a pick the cheapest of a random list; here the
+            # designs are space-filling (uniform on the feasible region), a few at a time, as before any results
+            more = self._uniform(min(n - len(acts), 2), int(self.gen.integers(1 << 30)))
+            why = "space-filling while the first results come back" if len(obs) < 4 else \
+                "space-filling: every result so far is the same, so the GP can't rank designs"
+            self.counts["flat"] = self.counts.get("flat", 0) + (len(obs) >= 4)
+            return acts + [P2._ann(self.powder_action(d, v=v), why + " (uniform on the feasible region)")
+                           for d in more]
+        state = (len(obs), tuple(sorted(self.inflight_x)))
+        if getattr(self, "_cache_state", None) == state and self._cache:
+            return acts + [dict(a) for a in self._cache[:n - len(acts)]]
+        t0 = time.perf_counter()
+        dom = self.dom
+        X = np.array([self.space.encode(v["design_inputs"][d]) for d, _ in obs])
+        y = np.array([u for _, u in obs])
+        self.node.fit(X, y)
+        t_fit = time.perf_counter() - t0
+        post = AO.Post.from_node(self.node)
+        Xp = np.array(list(self.inflight_x.values())) if self.inflight_x else np.zeros((0, X.shape[1]))
+        if len(Xp):
+            post = post.with_rows(Xp, post.predict(Xp)[0])           # the kriging believer
+        post0 = post
+        cost = AO.CostModel.from_view(self, v, dom, self.opt_rng)
+        best = float(y.max())
+        seedZ = self._seeds(v, obs)
+        n0 = len(acts)
+        picks, logs, picked = [], [], []
+        n_eval = 0
+        for i in range(self.N_PICK):
+            acq = AO.LogEIPerCost(post, best, cost, dom)
+            gseed = int(self.opt_rng.integers(1 << 30))
+            res = AO.optimize(acq, dom, seedZ, seed=gseed, cfg=self.cfg, exclude=np.array(picked) if picked else None)
+            n_eval += acq.n_eval
+            z = res["z"]
+            if z is None:
+                self.counts["none"] += 1
+                break
+            self.counts["polished" if res["source"] == "ga+polish" else "ga_only"] += 1
+            parts = acq.parts(z[None])
+            design = dom.to_design(z)
+            mu, sd, le, c = (float(parts[k][0]) for k in ("mu", "sd", "log_ei", "cost"))
+            a = P2._ann(self.powder_action(design, v=v), WHY, float(np.exp(res["value"])), ei=float(np.exp(le)), mu=mu,
+                        sd=sd, cost=c, best_obs=best, log_acq=float(res["value"]))
+            acts.append(a)
+            picks.append(dict(z=z.tolist(), value=res["value"], source=res["source"], ga_value=res.get("ga_value"),
+                              mu=mu, sd=sd, log_ei=le, cost=c, seed=gseed, n_eval=acq.n_eval,
+                              ga_s=res.get("ga_s"), polish_s=res.get("polish_s"), polish=res.get("polish"),
+                              k=int(dom.counts(z)[0])))
+            logs.append(res["log"])
+            picked.append(z)
+            post = post.with_rows(dom.features(z), np.array([mu]))
+        self.counts["decisions"] += 1
+        self.counts["picks"] += len(picks)
+        self.counts["evals"] += n_eval
+        self._cache_state, self._cache = state, [dict(a) for a in acts[n0:]]
+        led = getattr(self, "think", None)
+        draws = len(post0.os)
+        if led is not None:
+            from twin.opt import think6
+            think6.charge(led, "acq", opt_acq_s(len(post0.X), X.shape[1], n_eval, draws, 1 + len(picks)))
+        wall = time.perf_counter() - t0
+        self._log_decision(v, X, y, Xp, post0, cost, seedZ, picks, logs, t_fit, wall, n_eval)
+        self.n_dec += 1
+        return acts[:n]
+
+    def _log_decision(self, v, X, y, Xp, post0, cost, seedZ, picks, logs, t_fit, wall, n_eval):
+        if not self.log.on:
+            return
+        rec = dict(campaign=self.key, policy=self.name, seed=int(self.seed), day=round(v["now_h"] / 24.0, 4),
+                   n=int(len(y)), d=int(X.shape[1]), pending=int(len(Xp)), best=float(y.max()),
+                   node_kind=getattr(self.node, "kind", "gp"), kernel=post0.kernel, draws=len(post0.os),
+                   hyper=dict(ls=post0.ls.tolist(), os=post0.os.tolist(), noise=post0.noise.tolist(), c=post0.c.tolist(),
+                              m_ot=post0.m_ot, s_ot=post0.s_ot, ymean=post0.ymean, ystd=post0.ystd),
+                   cost=cost.state(), cfg=self.cfg.state(), picks=picks, n_eval=int(n_eval), fit_s=round(t_fit, 4),
+                   wall_s=round(wall, 4), retries=post0.retries, versions=_versions(),
+                   elements=self.dom.elements, process=[p.name for p in self.dom.proc])
+        arr = dict(X=X.astype(np.float64), y=y.astype(np.float64), Xp=np.asarray(Xp, np.float64),
+                   post_X=post0.X, post_Yt=post0.Yt, seeds=np.asarray(seedZ, np.float64))
+        for i, lg in enumerate(logs):
+            if not lg:
+                continue
+            if "X" in lg[0]:
+                if self.log.full:
+                    arr[f"pick{i}_pop_X"] = np.stack([g["X"] for g in lg])
+                arr[f"pick{i}_pop_F"] = np.stack([g["F"] for g in lg])
+                arr[f"pick{i}_pop_CV"] = np.stack([g["CV"] for g in lg])
+                arr[f"pick{i}_elite_X"] = np.stack([g["X"][np.argsort(-np.where(g["CV"] <= 0, g["F"], -np.inf))[:8]]
+                                                    for g in lg])
+        self.log.write(rec, arr)
+
+
+class GPBOGA(_Opt, P3.GPBO3):
+    name = "gpbo_ga"
+
+
+def _saas_cls():
+    from twin.opt import saas6
+
+    class SAASBOGA(_Opt, saas6._saasbo_cls()):
+        """SAASBO (round 6c: BoTorch's default NUTS, a fresh chain at every new result, the default GP past
+        ``fallback_h``) with the acquisition optimized (``_Opt``)."""
+        name = "saasbo_ga"
+        kind = "saas_nuts"
+
+        def propose(self, v, n):
+            t0, c0 = time.perf_counter(), time.process_time()
+            nw0, nc0 = saas6.REC.nuts_wall, saas6.REC.nuts_cpu
+            st0 = getattr(self, "_cache_state", None)
+            self.node.sim_h = v.get("now_h") if isinstance(v, dict) else None
+            out = _Opt.propose(self, v, n)
+            st1 = getattr(self, "_cache_state", None)
+            if st1 is not None and st1 is not st0 and self.node.ready():
+                saas6._acq_row(self, v, t0, c0, nw0, nc0, n=int(self.node.n), d=int(self.space.dim),
+                               acq=dict(kind="log_ei_per_usd_opt", pending=len(self.inflight_x), picks=self.N_PICK))
+            return out
+
+    return SAASBOGA
+
+
+def make(name, key, seed, crucible=None):
+    if name == "gpbo_ga":
+        return GPBOGA(key, seed, crucible)
+    if name == "saasbo_ga":
+        return _saas_cls()(key, seed, crucible)
+    raise ValueError(name)

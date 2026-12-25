@@ -1,0 +1,311 @@
+"""Issue 591: the acquisition search over the full continuous space (twin/opt/acqopt.py) and the planners that use it
+(twin/opt/gpbo_ga.py).
+
+* every design the search returns meets every limit exactly (in exact arithmetic), the element count included;
+* the order a Space lists its elements in never changes a result;
+* the search finds known optima on small problems with an n-choose-k limit (and a cap);
+* the domain's limits are the Space's rules plus the element count, its GP inputs are Space.encode's floats, and its
+  uniform sampler is uniform (no pile-up at the caps, every k equally likely);
+* the posterior is TinyGP's, the cost model is cost_new, and the old planners are untouched.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import replace
+
+import numpy as np
+import pytest
+import torch
+
+from twin import spaces
+from twin.opt import acqopt as AO
+
+torch.set_num_threads(1)
+
+
+# ------------------------------------------------------------------------------------------------ synthetic problems
+class Quad:
+    """A known acquisition: minus the squared distance to a target design (element amounts by name, settings in unit
+    coordinates), in exact values and in torch (for the polish)."""
+
+    def __init__(self, dom, target_w: dict, target_p=None):
+        self.dom = dom
+        self.cw = np.array([float(target_w.get(e, 0.0)) for e in dom.elements])
+        self.cp = np.full(dom.P, 0.5) if target_p is None else np.asarray(target_p, float)
+        self.n_eval = 0
+
+    def __call__(self, Z):
+        Z = np.atleast_2d(np.asarray(Z, float))
+        self.n_eval += len(Z)
+        U = self.dom.to_unit(Z)
+        return -(((Z[:, :self.dom.E] - self.cw) ** 2).sum(1) + ((U[:, self.dom.E:] - self.cp) ** 2).sum(1))
+
+    def torch_unit(self, X):
+        self.n_eval += len(X)
+        W = X[:, :self.dom.E] * torch.as_tensor(self.dom.hi, dtype=X.dtype)
+        return -(((W - torch.as_tensor(self.cw, dtype=X.dtype)) ** 2).sum(1)
+                 + ((X[:, self.dom.E:] - torch.as_tensor(self.cp, dtype=X.dtype)) ** 2).sum(1))
+
+
+def small_space(order=("A", "B", "C", "D", "E", "F", "G", "H"), k_range=(1, 2), cap=20.0, bounds=None):
+    b = bounds or {e: (0.0, 5.0) for e in "ABCDEFGH"}
+    return spaces.Space(key="toy", balance="X", bounds={e: b[e] for e in order}, min_balance=100.0 - cap,
+                        process=[spaces.Var("p1", 0.0, 1.0), spaces.Var("p2", 10.0, 1000.0, log=True)],
+                        k_range=k_range)
+
+
+CFG = AO.GAConfig(pop=64, gens=50)
+
+
+# ------------------------------------------------------------------------------------------------ the limits
+@pytest.mark.parametrize("key", ["flaime_al", "onr_cu"])
+def test_limits_are_the_space_rules_plus_the_element_count(key):
+    sp = spaces.SPACES[key]
+    dom = AO.Domain(sp)
+    rng = np.random.default_rng(0)
+    U = rng.random((3000, dom.d))
+    U[:, :dom.E] *= rng.random((3000, dom.E)) < 0.4
+    Z = dom.from_unit(U)
+    Z[:, :dom.E][(Z[:, :dom.E] > 0) & (Z[:, :dom.E] < dom.floor)] = 0.0
+    mine = dom.feasible(Z)
+    theirs = np.array([not sp.check(dom.to_design(z)) and dom.k_range[0] <= dom.counts(z)[0] <= dom.k_range[1]
+                       for z in Z])
+    assert (mine == theirs).all()
+    assert 0.2 < mine.mean() < 0.95
+    exact = np.array([not dom.check_exact(z) for z in Z[:400]])
+    assert (exact == mine[:400]).all()
+
+
+@pytest.mark.parametrize("key", ["flaime_al", "onr_cu"])
+def test_features_are_space_encode(key):
+    sp = spaces.SPACES[key]
+    dom = AO.Domain(sp)
+    Z = dom.sample_uniform(300, np.random.default_rng(1))
+    E = np.array([sp.encode(dom.to_design(z)) for z in Z])
+    assert np.array_equal(dom.features(Z), E)
+    assert np.array_equal(dom.features_canon(Z), E[:, dom.canon_cols])
+    d = dom.to_design(Z[0])
+    assert list(d)[:len(sp.elements)] == sp.elements and np.array_equal(dom.from_design(d), Z[0])
+
+
+@pytest.mark.parametrize("key", ["flaime_al", "onr_cu"])
+def test_uniform_sampler_is_uniform_and_exact(key):
+    sp = spaces.SPACES[key]
+    dom = AO.Domain(sp)
+    Z = dom.sample_uniform(6000, np.random.default_rng(2))
+    assert all(not dom.check_exact(z) for z in Z[:300])
+    k = dom.counts(Z)
+    ks = np.arange(dom.k_range[0], dom.k_range[1] + 1)
+    frac = np.array([(k == j).mean() for j in ks])
+    assert np.all(np.abs(frac - 1 / len(ks)) < 0.03)              # every k equally likely
+    # no pile-up at the alloying total's cap: Space.sample's repairs scale designs onto it
+    tot = Z[:, :dom.E].sum(1)
+    cap = 100.0 - sp.min_balance
+    at_cap = (tot > cap - 1e-6).mean()
+    old = sp.sample(1500, seed=3)
+    old_at_cap = np.mean([sum(d[e] for e in sp.elements) > cap - 1e-6 for d in old])
+    assert at_cap < 0.002
+    if key == "flaime_al":
+        assert old_at_cap > 0.05                                    # the bias issue 591 names (Ax issue 903)
+
+
+def test_uniform_within_a_polytope():
+    """Two elements present, a cap: the amounts are uniform on the triangle-cut box (rejection, never scaled)."""
+    sp = small_space(order=("A", "B", "C"), k_range=(2, 2), cap=6.0, bounds={"A": (0, 5.0), "B": (0, 5.0),
+                                                                            "C": (0, 5.0)})
+    dom = AO.Domain(sp)
+    Z = dom.sample_uniform(20000, np.random.default_rng(4), mask=np.array([True, True, False]))
+    a, b = Z[:, 0], Z[:, 1]
+    assert np.all(a + b <= 6.0) and np.all(Z[:, 2] == 0)
+    # uniform on {floor <= a, b <= 5, a + b <= 6}: the box less the corner a + b > 6 (a triangle of area 8), and
+    # P(a > 4) = (1.5 - floor) / that area
+    f = dom.floor
+    area = (5 - f) ** 2 - 8.0
+    assert abs((a > 4).mean() - (1.5 - f) / area) < 0.008
+    assert abs((b > 4).mean() - (1.5 - f) / area) < 0.008
+
+
+# ------------------------------------------------------------------------------------------------ known optima
+def test_known_optimum_with_an_element_limit():
+    """Targets on four elements, at most two present: the best two at their targets, the rest exactly zero."""
+    dom = AO.Domain(small_space(k_range=(1, 2)))
+    acq = Quad(dom, {"A": 3.0, "C": 2.0, "E": 1.5, "G": 0.5}, target_p=[0.3, 0.7])
+    for seed in range(3):
+        r = AO.optimize(acq, dom, None, seed=seed, cfg=CFG)
+        z = r["z"]
+        assert not dom.check_exact(z)
+        d = dom.to_design(z)
+        assert {e for e in dom.elements if d[e] > 0} == {"A", "C"}
+        assert abs(d["A"] - 3.0) < 1e-4 and abs(d["C"] - 2.0) < 1e-4
+        assert abs(r["value"] - (-(1.5 ** 2 + 0.5 ** 2))) < 1e-6
+
+
+@pytest.mark.parametrize("kmax,expect", [(2, -18.0), (3, -12.0)])
+def test_known_optimum_with_an_element_limit_and_a_cap(kmax, expect):
+    """Three targets of 4 under a total of 6: two elements at 3 each (k <= 2), or three at 2 each (k <= 3)."""
+    sp = small_space(order=("A", "B", "C", "D"), k_range=(1, kmax), cap=6.0,
+                     bounds={e: (0, 5.0) for e in "ABCD"})
+    dom = AO.Domain(sp)
+    acq = Quad(dom, {"A": 4.0, "B": 4.0, "C": 4.0})
+    r = AO.optimize(acq, dom, None, seed=0, cfg=CFG)
+    assert not dom.check_exact(r["z"])
+    assert abs(r["value"] - expect) < 1e-5
+    assert dom.counts(r["z"])[0] == kmax
+
+
+def test_gradient_polish_beats_the_ga_on_a_cap():
+    sp = small_space(order=("A", "B", "C", "D"), k_range=(1, 3), cap=6.0, bounds={e: (0, 5.0) for e in "ABCD"})
+    dom = AO.Domain(sp)
+    acq = Quad(dom, {"A": 4.0, "B": 4.0, "C": 4.0})
+    r0 = AO.optimize(acq, dom, None, seed=1, cfg=AO.GAConfig(pop=32, gens=10), polish_on=False)
+    r1 = AO.optimize(acq, dom, None, seed=1, cfg=AO.GAConfig(pop=32, gens=10), polish_on=True)
+    assert r1["value"] >= r0["value"] and r1["source"] == "ga+polish"
+    assert abs(r1["value"] - (-12.0)) < 1e-5
+
+
+# ------------------------------------------------------------------------------------------------ element order
+def test_element_order_never_changes_a_result():
+    target = {"A": 3.0, "C": 2.0, "E": 1.5, "G": 0.5}
+    out = []
+    for order in (tuple("ABCDEFGH"), tuple("HGFEDCBA"), tuple("DAFCHBEG")):
+        dom = AO.Domain(small_space(order=order, k_range=(1, 3)))
+        r = AO.optimize(Quad(dom, target), dom, None, seed=7, cfg=CFG)
+        out.append((dom.to_design(r["z"]), r["value"]))
+    for d, val in out[1:]:
+        assert val == out[0][1]
+        assert {k: d[k] for k in sorted(d)} == {k: out[0][0][k] for k in sorted(out[0][0])}
+
+
+def test_gp_acquisition_is_order_free():
+    """The same GP (hyperparameters and data permuted with the Space) gives the same value to the same design, bit
+    for bit, and the search the same pick."""
+    rng = np.random.default_rng(5)
+    base = small_space(k_range=(1, 3))
+    dom0 = AO.Domain(base)
+    Z = dom0.sample_uniform(40, rng)
+    y = np.sin(Z[:, :dom0.E].sum(1)) + 0.1 * rng.standard_normal(40)
+    ls = rng.uniform(0.3, 2.0, dom0.d)
+    res = []
+    for order in (tuple("ABCDEFGH"), tuple("FBHADCGE")):
+        sp = small_space(order=order, k_range=(1, 3))
+        dom = AO.Domain(sp)
+        F = dom.features(Z)                                     # the GP's inputs in this Space's order
+        ls_sp = np.concatenate([ls[:dom.E][dom.perm], ls[dom.E:]])  # each element keeps its own lengthscale
+        post = AO.Post(F, (y - y.mean()) / y.std(), ls_sp[None], 1.0, 1e-3, 0.0, 0.0, 1.0, 0.0, 1.0, "rbf")
+        acq = AO.LogEIPerCost(post, float(y.max()), AO.CostModel(100.0, np.ones(dom.E)), dom)
+        v = acq(Z)
+        r = AO.optimize(acq, dom, Z[:4], seed=3, cfg=AO.GAConfig(pop=48, gens=25))
+        res.append((v, dom.to_design(r["z"]), r["value"]))
+    assert np.array_equal(res[0][0], res[1][0])
+    assert res[0][2] == res[1][2]
+    assert {k: res[0][1][k] for k in sorted(res[0][1])} == {k: res[1][1][k] for k in sorted(res[1][1])}
+
+
+# ------------------------------------------------------------------------------------------------ real spaces
+@pytest.mark.parametrize("key", ["flaime_al", "onr_cu"])
+def test_returned_designs_meet_every_limit_exactly(key):
+    """On a fitted GP over the real space: the GA's and the polished picks, and the relaxed search's, meet their
+    limits in exact arithmetic, and the twin's own Space.check agrees."""
+    from twin.opt.gp import Node
+    sp = spaces.SPACES[key]
+    dom = AO.Domain(sp)
+    rng = np.random.default_rng(6)
+    Z = dom.sample_uniform(60, rng)
+    W = Z[:, :dom.E]
+    y = np.exp(-((W[:, 0] - 1.0) ** 2)) + 0.05 * rng.standard_normal(60)
+    nd = Node("gp", seed=0)
+    nd.fit(dom.features(Z), y)
+    post = AO.Post.from_node(nd)
+    acq = AO.LogEIPerCost(post, float(y.max()), AO.CostModel(900.0, rng.uniform(1, 30, dom.E)), dom)
+    for seed in range(2):
+        r = AO.optimize(acq, dom, Z[np.argsort(-y)[:6]], seed=seed, cfg=AO.GAConfig(pop=48, gens=20, polish_top=2))
+        for z in [r["z"], r["ga_z"]]:
+            assert dom.check_exact(z) == [] and sp.check(dom.to_design(z)) == []
+            assert dom.k_range[0] <= dom.counts(z)[0] <= dom.k_range[1]
+            assert np.all((z[:dom.E] == 0) | (z[:dom.E] >= dom.floor))
+        assert r["value"] == float(acq(r["z"][None])[0])          # the value is the returned design's own
+    zr, vr, info = AO.relaxed(acq, dom, seed=0, num_restarts=4, raw_samples=256, maxiter=60)
+    assert dom.check_exact(zr, relax=True) == []
+
+
+def test_make_exact_only_fixes_rounding():
+    dom = AO.Domain(spaces.AL)
+    z = dom.from_design({**{e: 0.0 for e in spaces.AL.elements}, "Mg": 5.0, "Si": 10.0, **{v.name: v.lo
+                                                                                       for v in spaces.AL.process}})
+    z[dom.ix["Si"]] = np.nextafter(10.0, 11.0)                      # total over 15 by one ulp
+    assert dom.check_exact(z)
+    ze = dom.make_exact(z)
+    assert ze is not None and not dom.check_exact(ze) and abs(ze[dom.ix["Si"]] - 10.0) < 1e-12
+    z[dom.ix["Si"]] = 10.5                                          # over by 0.5: not a rounding error
+    assert dom.make_exact(z) is None
+
+
+def test_copper_polytope_keeps_the_rules():
+    dom = AO.Domain(spaces.CU)
+    rng = np.random.default_rng(8)
+    Z = dom.sample_uniform(400, rng)
+    for z in Z[:60]:
+        lo, hi, fixed, ineq, sides = dom.polytope(z)
+        u = dom.to_unit(z)[0]
+        assert AO._in_poly(u, lo, hi, ineq)
+        R = dom.sample_uniform(30, rng, mask=z[:dom.E] > 0)
+        for r in R:                                                 # every point of the piece meets every rule
+            if AO._in_poly(dom.to_unit(r)[0], lo, hi, ineq):
+                assert dom.feasible(r[None])[0]
+
+
+# ------------------------------------------------------------------------------------------------ the GP and the cost
+def test_post_is_tinygp():
+    from twin.opt.gp import Node
+    from twin.opt.tinygp import TinyGP
+    dom = AO.Domain(spaces.CU)
+    rng = np.random.default_rng(9)
+    Z = dom.sample_uniform(50, rng)
+    F = dom.features(Z)
+    nd = Node("gp", seed=0)
+    nd.fit(F, rng.random(50))
+    g = TinyGP(nd)
+    p = AO.Post.from_node(nd)
+    U = dom.features(dom.sample_uniform(30, rng))
+    (m1, s1), (m2, s2) = g.predict(U), p.predict(U)
+    assert np.max(np.abs(m1 - m2)) < 1e-10 and np.max(np.abs(s1 - s2)) < 1e-10
+    Xp = U[:3]
+    g2, p2 = g.with_rows(Xp, g.predict(Xp)[0]), p.with_rows(Xp, p.predict(Xp)[0])
+    assert np.max(np.abs(g2.predict(U)[1] - p2.predict(U)[1])) < 1e-10
+    mt, st = p.predict_torch(torch.as_tensor(U))
+    assert np.max(np.abs(mt.numpy() - m2)) < 1e-10 and np.max(np.abs(st.numpy() - s2)) < 1e-10
+
+
+def test_log_ei_matches_ei():
+    from scipy.stats import norm
+    mu, sd = np.array([0.1, 0.5, 0.9]), np.array([0.2, 0.1, 0.05])
+    z = (mu - 0.6) / sd
+    ei = (mu - 0.6) * norm.cdf(z) + sd * norm.pdf(z)
+    assert np.allclose(np.exp(AO.log_ei(mu, sd, 0.6)), ei, rtol=1e-10)
+
+
+def test_cost_model_is_cost_new():
+    """The line through cost_new's probes is cost_new on uniform designs of both campaigns (a twin's estimate)."""
+    from twin import campaign as C
+    from twin import supply
+    from twin.facility import Facility
+    from twin.opt import policies3 as P3
+    for key in ("flaime_al", "onr_cu"):
+        camp = C.Campaign(C.Spec(key, 1e9, 1, 0), None, supply.Market("calm", 0, 400), Facility("vertical_lab", 0,
+                                                                                                24 * 400), 24 * 400)
+        pol = P3.GPBO3(key, 0)
+        v = dict(estimate=camp.estimate, crucible_cm3=225)
+        dom = AO.Domain(pol.space)
+        cm = AO.CostModel.from_view(pol, v, dom, np.random.default_rng(0), n_check=40)
+        assert cm.err < 1e-12
+
+
+def test_old_planners_untouched():
+    from twin import bench6 as B6
+    from twin.opt import gpbo_ga
+    from twin.opt import policies3 as P3
+    pols = B6.make_policies("gpbo", 0)
+    assert type(pols["flaime_al"]) is P3.GPBO3
+    new = B6.make_policies("gpbo_ga", 0)
+    assert isinstance(new["onr_cu"], gpbo_ga.GPBOGA) and new["onr_cu"].name == "gpbo_ga"
+    assert "gpbo_ga" not in {c["policy"] for cfgs in B6.EXPERIMENTS.values() for c in cfgs}
