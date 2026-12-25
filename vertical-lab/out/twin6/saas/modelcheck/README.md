@@ -450,18 +450,18 @@ The planners fit the measured utility, so this is the ceiling on what any model 
 
 | campaign | rows | r | true utility 0 | measured above 0, true 0 | measured 0, true above 0 |
 |---|---:|---:|---:|---:|---:|
-| `conventional_gpbo_s0_al` | 75 | 0.41 | 48 (64%) | 8 | 12 |
-| `conventional_saasbo_s1_al` | 75 | -0.13 | 72 (96%) | 22 | 3 |
-| `vertical_gpbo_s0_al` | 636 | 0.56 | 551 (87%) | 50 | 30 |
-| `vertical_gpbo_s1_al` | 436 | 0.16 | 424 (97%) | 68 | 6 |
-| `vertical_saasbo_s0_al` | 225 | 0.39 | 116 (52%) | 34 | 37 |
-| `vertical_saasbo_s1_al` | 226 | 0.53 | 98 (43%) | 9 | 56 |
-| `conventional_gpbo_s0_cu` | 6 | 0.02 | 4 (67%) | 1 | 1 |
-| `conventional_saasbo_s1_cu` | 7 | 0.25 | 6 (86%) | 2 | 0 |
-| `vertical_gpbo_s0_cu` | 226 | 0.60 | 87 (38%) | 20 | 28 |
-| `vertical_gpbo_s1_cu` | 226 | 0.35 | 171 (76%) | 41 | 21 |
-| `vertical_saasbo_s0_cu` | 19 | 0.39 | 18 (95%) | 4 | 0 |
-| `vertical_saasbo_s1_cu` | 33 | 0.46 | 32 (97%) | 3 | 0 |
+| `conventional_gpbo_s0_al` | 75 | 0.41 | 48 (64 %) | 8 | 12 |
+| `conventional_saasbo_s1_al` | 75 | -0.13 | 72 (96 %) | 22 | 3 |
+| `vertical_gpbo_s0_al` | 636 | 0.56 | 551 (87 %) | 50 | 30 |
+| `vertical_gpbo_s1_al` | 436 | 0.16 | 424 (97 %) | 68 | 6 |
+| `vertical_saasbo_s0_al` | 225 | 0.39 | 116 (52 %) | 34 | 37 |
+| `vertical_saasbo_s1_al` | 226 | 0.53 | 98 (43 %) | 9 | 56 |
+| `conventional_gpbo_s0_cu` | 6 | 0.02 | 4 (67 %) | 1 | 1 |
+| `conventional_saasbo_s1_cu` | 7 | 0.25 | 6 (86 %) | 2 | 0 |
+| `vertical_gpbo_s0_cu` | 226 | 0.60 | 87 (38 %) | 20 | 28 |
+| `vertical_gpbo_s1_cu` | 226 | 0.35 | 171 (76 %) | 41 | 21 |
+| `vertical_saasbo_s0_cu` | 19 | 0.39 | 18 (95 %) | 4 | 0 |
+| `vertical_saasbo_s1_cu` | 33 | 0.46 | 32 (97 %) | 3 | 0 |
 
 Repeated designs report the same measured utility, so the campaigns' repeats carry no information about the noise.
 
@@ -473,11 +473,12 @@ Five reasons, in the order they matter.
 measurements. It is 0 unless the part measures dense enough (0.995 for aluminum, 0.99 for copper) and crack-free, and
 about 0.4 to 0.8 otherwise. The gate is measured with error, so near it the same design can measure 0 or about 0.6.
 Against the oracle's expected utility of the same designs (the mean of 8 draws of the
-process scatter), the measured utility correlates at r = -0.13 to 0.56 for aluminum (6 campaigns) and 0.02 to 0.60 for copper (6). The engine's own true utility for each part it made (the event log's `u_true`) agrees with the oracle at
+process scatter), the measured utility correlates at r = −0.13 to 0.56 for aluminum (6 campaigns) and 0.35 to 0.60 for copper (2; campaigns with at least 50 results). The engine's own true utility for each part it made (the event log's `u_true`) agrees with the oracle at
 r = 0.97, so the disagreement comes from the measurement, not from the scoring. Faced with this, each fit takes one of
 two readings of the data:
 
-- most of the variance is noise (a noise share of 0.65 to 0.86), with no short lengthscales;
+- most of the variance is noise (a noise share of 0.6 to 0.86, in 16 of GP's 40 fits on the raw inputs and 8 of
+  SAAS's), with no short lengthscales;
 - almost none of it is noise, and a few inputs get very short lengthscales that fit the nonzero rows one by one.
 
 Both models switch between the two from one size to the next, which is why neither one's importances settle
@@ -497,8 +498,8 @@ laser's power and speed by 50 to 100 aluminum results in seed 0.
 over the largest *measured* utility so far. The noise inflates that incumbent: for GP-BO's seed 0, aluminum, it is
 0.906 measured against 0.742 true. Against an incumbent that high, EI ranks candidates by their uncertainty and their
 cost, not by their predicted value. Once most candidates' EI is at its 1e-12 clamp, EI per dollar just takes the
-cheapest. Among GP-BO's aluminum decisions, the share at the clamp is 100% (seed 0, 200 to 400 results), 44% (seed 0, 400 results on), 71% (seed 1, 200 to 400 results), 99% (seed 1, 400 results on). On the same candidate lists, the
-two models' picks under this rule are almost all alloys with a true utility of 0, and so were the planner's own picks.
+cheapest. Among GP-BO's aluminum decisions, the share at the clamp is 100 % (seed 0, 200 to 400 results), 44 % (seed 0, 400 results on), 71 % (seed 1, 200 to 400 results), 99 % (seed 1, 400 results on). On GP-BO's aluminum candidate lists,
+both models' picks under this rule are almost all alloys with a true utility of 0, and so were the planner's own.
 The two other rules show where the problem is:
 
 - **A noise-aware incumbent** (EI against the largest posterior mean at the tested designs): on the three aluminum
@@ -536,7 +537,7 @@ two seeds per planner can't say whether that is systematic. Either way, it didn'
 the targets reward the best alloy. In seed 1, SAASBO kept testing a family that works moderately (best 0.50 through
 200 results) while GP-BO, mostly testing zeros, found a 0.73. Copper shows no consistent difference.
 
-**5. In GP-BO's seed 1 the data hold almost nothing to find.** Of seed 1's first 436 aluminum results, 424 (97%) have a true
+**5. In GP-BO's seed 1 the data hold almost nothing to find.** Of seed 1's first 436 aluminum results, 424 (97 %) have a true
 utility of 0, and 68 of those measured above 0. Its candidate lists at 100 and 200 results are 97 % to 98 % true
 zeros. Over its 17 decisions to 400 results, no model under any rule picked a working alloy at more than
 3 of them.
@@ -589,7 +590,7 @@ core of the runner, from the fits above (`report.md`, "Fit times").
    optimistic, because the lengthscales were fitted with the held-out family included (RMSE a median 16 % below
    refitting, from 100 results on). SAAS: the closed-form version at fixed hyperparameters (`Post.lgo`, block
    deletion) is less optimistic (a median 9 %) and costs about nothing, so run it at every check to follow the trend,
-   and refit 8 NUTS chains only every 100 results for the real number. A chain took a median of 26 CPU-seconds at 100 results, 47 at 200 and 166 at
+   and refit 8 NUTS chains only every 100 results for the real number. A chain took a median of 26 CPU-seconds at 100 results, 46 at 200 and 166 at
    400, so a refit check costs about 3.5, 6 and 22 CPU-minutes at those sizes.
 4. **Importances:** the lengthscales, at no cost. The Sobol indices of the posterior mean take a few seconds.
 5. **What to act on:**
@@ -605,7 +606,7 @@ logs, seeds 0 and 1), so about 90 to 120 checks. For GP, a check with LOGO refit
 400 results (a fit took 3.4 s at 400), and GP-BO caps its training set at 600 rows, so all the checks of a five-year
 run take at most a few CPU-hours, against the 22 to 52 hours a GP-BO run took on ORC. For SAAS, the closed-form checks
 every 25 results add about a CPU-minute in all, and refits every 100 results up to 400 about 35 CPU-minutes. Past
-400, one chain grows faster than n² (166 s at 400 against 47 s at 200), and SAASBO switches to the GP at about 900
+400, one chain grows faster than n² (166 s at 400 against 46 s at 200), and SAASBO switches to the GP at about 900
 aluminum results anyway, so refit every 200 results there, or not at all. Neither has to block an acquisition: run
 the check beside the next fit.
 
@@ -635,7 +636,7 @@ about 2 MB for the event log alone (the automated lab's are 1.9 to 2.1 MB). The 
 
 ## Caveats
 
-- **Two seeds.** Every campaign here is seeds 0 and 1, and the two often disagree. Seed 1's aluminum campaign found
+- **Two seeds.** Every campaign here is seeds 0 and 1, and the two often disagree. GP-BO's seed-1 aluminum campaign found
   almost nothing in its first 400 results (97 % of its designs have a true utility of 0), so it tests the models on
   mostly noise. The findings that hold in both seeds are marked as such above; everything else is one seed's anecdote.
   `regen.py` and `modelcheck.py` take any seed, so the other seeds' event logs can be added as they come off ORC.
@@ -682,10 +683,15 @@ python out/twin6/saas/modelcheck/regen.py --lab vertical --policy saasbo --seed 
 python out/twin6/saas/modelcheck/regen.py --lab vertical --policy saasbo --seed 1 --target-al 226 --target-cu 25
 python out/twin6/saas/modelcheck/regen.py --lab conventional --policy gpbo   --seed 0 --target-al 226 --target-cu 36
 python out/twin6/saas/modelcheck/regen.py --lab conventional --policy saasbo --seed 1 --target-al 76  --target-cu 10
+# three of these were stopped by hand once their last dump had the rows needed (a record holds its stop state):
+# SAASBO seed 0 at 225 aluminum results (day 431; copper had 19), the conventional lab's GP-BO seed 0 at 75 (day
+# 1,040) and SAASBO seed 1 at 75 (day 803). A SAASBO rerun also writes the planner's own NUTS fits and timings to
+# data/<run>.saasrec.jsonl.xz (written by hand from /tmp/modelcheck_saasrec for the two stopped SAASBO reruns).
 
 # 2. the checks (in out/twin6/saas/modelcheck; run is resumable and can be split over processes with --only)
 cd out/twin6/saas/modelcheck
 python modelcheck.py verify                       # the reruns against the ORC event logs
+python modelcheck.py orclogs                      # what each ORC run tested, from its event log alone
 python modelcheck.py sobol --keys flaime_al --N 4096 --draws 2
 python modelcheck.py sobol --keys onr_cu --N 2048 --draws 2
 python modelcheck.py local --data "data/r6c_vertical_parallel_gpbo_*.json.xz" --N 512
@@ -716,7 +722,7 @@ takes any seed, and `modelcheck.py run` takes every `data/*.json.xz`. The event 
 because they lack the process settings and the measured utility. A rerun is the only way to recover those, and `verify`
 says how far it matches.
 
-**Sizes.** Everything is committed; nothing had to be left out. The folder is 20 MB: `data/` 6.4 MB (7 files), `results/` 3.6 MB (153 files), `models/` 3.5 MB (117 files), `figures/` 6.0 MB (36 files).
+**Sizes.** Everything is committed; nothing had to be left out. The folder is 20 MB: `data/` 6.5 MB (9 files), `results/` 3.6 MB (153 files), `models/` 3.5 MB (117 files), `figures/` 6.0 MB (36 files).
 
 Each `results/<campaign>/<features>/n<size>.json.xz` holds:
 
