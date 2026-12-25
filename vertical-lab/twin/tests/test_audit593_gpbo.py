@@ -44,7 +44,7 @@ def test_node_keeps_learning_past_max_n():
 
 
 # --------------------------------------------------------------------------------------------- GP-2: Cu inputs
-@pytest.mark.xfail(strict=True, reason="issue 593 GP-2: copper GP-BO encodes the design's DED settings, not the settings its 1 kg deposit was made at")
+@pytest.mark.xfail(strict=True, reason="issue 593 GP-2 (input noise, low after review): copper GP-BO encodes the design's DED settings, not the nearby block settings its 1 kg deposit was made at")
 def test_cu_gpbo_input_is_the_process_the_result_was_made_with():
     """Copper: the 1 kg deposit (and so the tensile and immersion result GP-BO learns from) is made at the best of the
     four small-DED settings (Base2.advance2: L['_best_params']), but GP-BO encodes the design's own DED settings
