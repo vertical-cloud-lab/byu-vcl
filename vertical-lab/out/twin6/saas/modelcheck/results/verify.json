@@ -1,0 +1,123 @@
+{
+ "r6c_vertical_parallel_gpbo_generous_s0": {
+  "event_log": "out/twin6/events/r6c_vertical_parallel_gpbo_generous_s0.json.xz",
+  "final": false,
+  "stopped": null,
+  "pin": null,
+  "campaigns": {
+   "flaime_al": {
+    "rows": 200,
+    "log_rows": 1632,
+    "first_mismatch": null,
+    "same_order_rows": 200,
+    "prefix_overlap": {
+     "10": 10,
+     "25": 25,
+     "50": 50,
+     "100": 100,
+     "200": 200
+    },
+    "max_abs_wt_diff": 0.000499
+   },
+   "onr_cu": {
+    "rows": 35,
+    "log_rows": 613,
+    "first_mismatch": null,
+    "same_order_rows": 35,
+    "prefix_overlap": {
+     "10": 10,
+     "25": 25
+    },
+    "max_abs_wt_diff": 0.000476
+   }
+  }
+ },
+ "r6c_vertical_parallel_gpbo_generous_s1": {
+  "event_log": "out/twin6/events/r6c_vertical_parallel_gpbo_generous_s1.json.xz",
+  "final": false,
+  "stopped": null,
+  "pin": null,
+  "campaigns": {
+   "flaime_al": {
+    "rows": 255,
+    "log_rows": 2081,
+    "first_mismatch": null,
+    "same_order_rows": 255,
+    "prefix_overlap": {
+     "10": 10,
+     "25": 25,
+     "50": 50,
+     "100": 100,
+     "200": 200
+    },
+    "max_abs_wt_diff": 0.000499
+   },
+   "onr_cu": {
+    "rows": 50,
+    "log_rows": 931,
+    "first_mismatch": null,
+    "same_order_rows": 50,
+    "prefix_overlap": {
+     "10": 10,
+     "25": 25,
+     "50": 50
+    },
+    "max_abs_wt_diff": 0.000497
+   }
+  }
+ },
+ "r6c_vertical_parallel_saasbo_generous_s0": {
+  "event_log": "out/twin6/events/r6c_vertical_parallel_saasbo_generous_s0.json.xz",
+  "final": false,
+  "stopped": null,
+  "pin": null,
+  "campaigns": {
+   "flaime_al": {
+    "rows": 25,
+    "log_rows": 2217,
+    "first_mismatch": 21,
+    "same_order_rows": 21,
+    "prefix_overlap": {
+     "10": 10,
+     "25": 24
+    },
+    "max_abs_wt_diff": 0.000494
+   },
+   "onr_cu": {
+    "rows": 0,
+    "log_rows": 1012,
+    "first_mismatch": null,
+    "same_order_rows": 0,
+    "prefix_overlap": {},
+    "max_abs_wt_diff": 0.0
+   }
+  }
+ },
+ "r6c_vertical_parallel_saasbo_generous_s1": {
+  "event_log": "out/twin6/events/r6c_vertical_parallel_saasbo_generous_s1.json.xz",
+  "final": false,
+  "stopped": null,
+  "pin": null,
+  "campaigns": {
+   "flaime_al": {
+    "rows": 25,
+    "log_rows": 1417,
+    "first_mismatch": null,
+    "same_order_rows": 25,
+    "prefix_overlap": {
+     "10": 10,
+     "25": 25
+    },
+    "max_abs_wt_diff": 0.000497
+   },
+   "onr_cu": {
+    "rows": 0,
+    "log_rows": 754,
+    "first_mismatch": null,
+    "same_order_rows": 0,
+    "prefix_overlap": {},
+    "max_abs_wt_diff": 0.0
+   }
+  }
+ }
+}
