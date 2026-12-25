@@ -1,0 +1,240 @@
+"""Issue 605's paired check: ``bofn7``, ``gpbo7`` and uniform random search, both labs, one year, paired seeds, with
+round 7's audit switches (``a7=edge,lots,targets``) and copper's open CALPHAD node with its own error
+(``twin/opt/calphad7.py``). A check, not a result: two seeds per arm and lab.
+
+    cd vertical-lab
+    python out/twin6/checks/bofn605/paired605.py RUN_DIR --out DIR --targets out/twin6/targets7
+
+``RUN_DIR`` holds the ``<lab>_<policy>_s<seed>.row.pkl.xz`` and ``.trace.json.xz`` files that ``run605.py`` (or round
+7's ``trace_row.py``) writes, ``logs_<lab>/<campaign>_<policy>_s<seed>/decisions.jsonl``, and ``queue.json`` (exit
+codes). Round 7's ``paired7.run_stats`` computes everything it computed (best true utility of a new alloy, alloys
+tested, failed designs and powder lots per alloy tested, the share of settings within 5 % of a bound, repeats, each
+seed's T1 and T2), with these additions:
+
+* **recommended true utility**: the true utility of the alloy the planner would recommend at the end, its tested
+  alloy with the best measured utility (the planner's own readings; the true utility is the twin's, from the same
+  test);
+* **reprints**: prints on a lot already in stock (``bofn7`` only), and the true utility they reached;
+* the paired differences bofn7 - gpbo7, bofn7 - random and gpbo7 - random;
+* a figure of the best true utility against the simulated day per run, random search included.
+
+Writes ``DIR/paired605.json``, ``DIR/paired605.md``, ``DIR/paired605_al.png``, ``DIR/paired605_cu.png`` and
+``DIR/curves605.png``. Everything is simulated.
+"""
+from __future__ import annotations
+
+import json
+import lzma
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+R7 = HERE.parent / "acqopt591" / "round7"
+sys.path.insert(0, str(R7))
+sys.path.insert(0, str(HERE.parents[3]))
+
+import paired7 as P7  # noqa: E402
+
+ARMS = ("bofn7", "gpbo7", "random_uniform")
+P7.ARMS = ARMS
+P7.LABEL.update({"bofn7": "bofn7", "random_uniform": "random"})
+P7.COLOR.update({"bofn7": "#7b4fd6"})
+PAIRS = (("bofn7", "gpbo7"), ("bofn7", "random_uniform"), ("gpbo7", "random_uniform"))
+
+
+def recommended(trace_campaign: dict) -> dict:
+    """The tested alloy with the best measured utility, and the true utility of its best-measured test."""
+    best = None
+    for x in trace_campaign["designs"]:
+        obs, true = x.get("obs") or [], x.get("true") or []
+        if not obs or not true:
+            continue
+        i = int(np.argmax(obs))
+        t = true[i]["u"] if len(true) == len(obs) else float(np.mean([y["u"] for y in true if y.get("u") is not None]))
+        if best is None or obs[i] > best["obs"]:
+            best = dict(id=x["id"], obs=float(obs[i]), true=float(t) if t is not None else None)
+    return best or dict(id=None, obs=None, true=0.0)
+
+
+def reprints(trace_campaign: dict) -> dict:
+    """Builds on a lot that had been printed before (aluminum): how many, how many were tested, and their true
+    utilities' best."""
+    n = n_t = 0
+    best = 0.0
+    for x in trace_campaign["designs"]:
+        by_lot = {}
+        for b in x.get("builds") or []:
+            by_lot.setdefault(b.get("lot"), []).append(b)
+        for bs in by_lot.values():
+            bs = sorted(bs, key=lambda b: b["id"])
+            n += max(len(bs) - 1, 0)
+            n_t += sum(1 for b in bs[1:] if b.get("tested"))
+    for x in trace_campaign["designs"]:
+        if len(x.get("tests") or []) > 1:
+            best = max(best, max((y["u"] or 0.0) for y in x.get("true") or [dict(u=0.0)]))
+    return dict(n=n, n_tested=n_t, best_true_multi_test=best)
+
+
+def run_stats(d, lab, pol, seed, queue, T_seed, T_r6):
+    out = P7.run_stats(d, lab, pol, seed, queue, T_seed, T_r6)
+    trp = d / f"{lab}_{pol}_s{seed}.trace.json.xz"
+    if out.get("status") == "done" and trp.exists():
+        tr = json.load(lzma.open(trp, "rt"))
+        for k, c in out["campaigns"].items():
+            rec = recommended(tr["campaigns"][k])
+            c["recommended_true"], c["recommended_obs"] = rec["true"], rec["obs"]
+            if k == "flaime_al":
+                c["reprints"] = reprints(tr["campaigns"][k])
+        rowp = d / f"{lab}_{pol}_s{seed}.row.pkl.xz"
+        import pickle
+        row = pickle.load(lzma.open(rowp))
+        out["curves"] = {k: row["campaigns"][k].get("curve_new") or [] for k in P7.CAMPS}
+    pp = d / f"{lab}_{pol}_s{seed}.patches.json"
+    out["patches"] = json.loads(pp.read_text()) if pp.exists() else None
+    return out
+
+
+def aggregate(runs):
+    agg, _ = P7.aggregate(runs)
+    for key, a in agg.items():
+        lab, k, pol = key.split("|")
+        cs = [r["campaigns"].get(k) for r in runs if r["lab"] == lab and r["policy"] == pol and r["campaigns"].get(k)]
+        v = [x["recommended_true"] for x in cs if x.get("recommended_true") is not None]
+        a["recommended_true"] = dict(mean=float(np.mean(v)) if v else None,
+                                     sd=float(np.std(v, ddof=1)) if len(v) > 1 else None, per_seed=v)
+        rp = [x["reprints"] for x in cs if x.get("reprints")]
+        if rp:
+            a["reprints"] = dict(n=[x["n"] for x in rp], n_tested=[x["n_tested"] for x in rp])
+    pairs = {}
+    for lab in P7.LABS:
+        for k in P7.CAMPS:
+            for a_, b_ in PAIRS:
+                for m in ("best_true", "recommended_true"):
+                    dd = []
+                    for s in sorted({r["seed"] for r in runs}):
+                        ra = next((r for r in runs if (r["lab"], r["policy"], r["seed"]) == (lab, a_, s)), None)
+                        rb = next((r for r in runs if (r["lab"], r["policy"], r["seed"]) == (lab, b_, s)), None)
+                        if ra and rb and ra["campaigns"].get(k) and rb["campaigns"].get(k) and \
+                                ra["campaigns"][k].get(m) is not None and rb["campaigns"][k].get(m) is not None:
+                            dd.append(ra["campaigns"][k][m] - rb["campaigns"][k][m])
+                    if dd:
+                        pairs[f"{lab}|{k}|{a_}-{b_}|{m}"] = dict(n=len(dd), mean=float(np.mean(dd)),
+                                                                 wins=sum(x > 1e-9 for x in dd),
+                                                                 losses=sum(x < -1e-9 for x in dd), per_seed=dd)
+    return agg, pairs
+
+
+def report(agg, pairs, runs):
+    fmt = lambda a, key, nd=3: "–" if not a or not a.get(key) or a[key]["mean"] is None else (     # noqa: E731
+        f"{a[key]['mean']:.{nd}f}" + (f" ± {a[key]['sd']:.{nd}f}" if a[key]["sd"] is not None else ""))
+    L = ["| Lab | Campaign | Planner | Seeds (crashed) | Best true utility | Recommended true utility | Alloys tested "
+         "| Failed designs per alloy tested | Powder lots per alloy tested | Settings at a bound | Any setting at a bound "
+         "| Repeat lots | Reprints (tested) | T1 / T2 hits | CPU-h a run |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for lab in P7.LABS:
+        for k in P7.CAMPS:
+            for pol in ARMS:
+                a = agg.get(f"{lab}|{k}|{pol}")
+                if not a:
+                    continue
+                rp = a.get("reprints")
+                rps = "–" if not rp else ", ".join(f"{n} ({t})" for n, t in zip(rp["n"], rp["n_tested"]))
+                L.append(f"| {P7.LAB_LABEL[lab]} | {k} | {P7.LABEL[pol]} | {a['n_seeds']} ({a['n_crashed']}) | "
+                         f"{fmt(a, 'best_true')} | {fmt(a, 'recommended_true')} | {fmt(a, 'n_tested', 1)} | "
+                         f"{fmt(a, 'failed_per_tested', 2)} | {fmt(a, 'lots_per_tested', 2)} | {fmt(a, 'bound_share', 2)} | "
+                         f"{fmt(a, 'any_bound_share', 2)} | {fmt(a, 'repeat_lot_share', 2)} | {rps} | "
+                         f"{a['T1_seed_hits']} / {a['T2_seed_hits']} | "
+                         + (f"{a['cpu_h']['mean']:.2f}" if a["cpu_h"]["mean"] else "–") + " |")
+    L += ["", "Paired differences (same lab, campaign and seed):", "",
+          "| Lab | Campaign | Comparison | Measure | Seeds | Mean difference | Wins / losses | Per seed |",
+          "|---|---|---|---|---|---|---|---|"]
+    for key, p in pairs.items():
+        lab, k, cmp_, m = key.split("|")
+        a_, b_ = cmp_.split("-")
+        L.append(f"| {P7.LAB_LABEL[lab]} | {k} | {P7.LABEL[a_]} − {P7.LABEL[b_]} | {m.replace('_', ' ')} | {p['n']} | "
+                 f"{p['mean']:+.3f} | {p['wins']} / {p['losses']} | " + ", ".join(f"{x:+.3f}" for x in p["per_seed"]) + " |")
+    L += ["", "Per run:", "", "| Run | Status | Campaign | Best true | Recommended true | Alloys tested | Lots | Failed "
+          "| In flight | T1 day | T2 day | CPU-h |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in runs:
+        for k, c in (r.get("campaigns") or {}).items():
+            f = lambda x, nd=3: "–" if x is None else (f"{x:.{nd}f}" if isinstance(x, float) else str(x))  # noqa: E731
+            L.append(f"| {r['name']} | {r['status']} | {k} | {f(c.get('best_true'))} | {f(c.get('recommended_true'))} | "
+                     f"{f(c.get('n_tested'))} | {f(c.get('n_lots'))} | {f(c.get('n_failed'))} | {f(c.get('n_inflight'))} | "
+                     f"{f(c.get('T1_day_seed'), 0)} | {f(c.get('T2_day_seed'), 0)} | "
+                     + (f"{r['cpu_s'] / 3600:.2f}" if r.get("cpu_s") else "–") + " |")
+    return "\n".join(L) + "\n\n" + P7.report(agg, {}, runs).split("Paired differences in best true utility")[0]
+
+
+def curves(runs, path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, axs = plt.subplots(2, 2, figsize=(8.0, 5.6), dpi=150, squeeze=False)
+    for i, k in enumerate(P7.CAMPS):
+        for j, lab in enumerate(P7.LABS):
+            ax = axs[i, j]
+            for r in runs:
+                if r["lab"] != lab or not r.get("curves") or r["policy"] not in ARMS:
+                    continue
+                c = r["curves"].get(k) or []
+                if not c:
+                    continue
+                days = [0.0] + [float(x[0]) for x in c] + [365.0]
+                best = [0.0] + [float(x[2]) for x in c] + [float(c[-1][2])]
+                ax.step(days, best, where="post", color=P7.COLOR[r["policy"]], lw=1.6,
+                        ls="-" if r["seed"] == 0 else "--", label=f"{P7.LABEL[r['policy']]} s{r['seed']}")
+            ax.set_title(f"{P7.LAB_LABEL[lab]}, {'aluminum' if k == 'flaime_al' else 'copper'}", fontsize=8.5,
+                         color="#191919", loc="left")
+            ax.set_xlim(0, 365)
+            ax.set_xlabel("simulated day", fontsize=7.5, color="#666666")
+            ax.set_ylabel("best true utility of a new alloy", fontsize=7.5, color="#666666")
+            ax.tick_params(labelsize=7, colors="#666666")
+            for sp_ in ("top", "right"):
+                ax.spines[sp_].set_visible(False)
+            for sp_ in ("left", "bottom"):
+                ax.spines[sp_].set_color("#e6e6e6")
+            ax.grid(color="#e6e6e6", lw=0.6)
+            ax.set_axisbelow(True)
+            if i == 0 and j == 0:
+                ax.legend(fontsize=6.5, frameon=False, ncol=2)
+    fig.suptitle("Best true utility of a new alloy against the simulated day (solid: seed 0, dashed: seed 1). Simulated.",
+                 fontsize=8.5, color="#191919", x=0.01, ha="left")
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def main(argv):
+    d = Path(argv[0])
+    outdir = Path(argv[argv.index("--out") + 1]) if "--out" in argv else d
+    tdir = Path(argv[argv.index("--targets") + 1]) if "--targets" in argv else None
+    outdir.mkdir(parents=True, exist_ok=True)
+    queue = json.loads((d / "queue.json").read_text()) if (d / "queue.json").exists() else {}
+    from twin import bench2 as B2
+    T_r6 = B2.targets()
+    names = sorted({p.name.split(".")[0] for p in d.glob("*_s*.trace.json.xz")} | {k for k in queue if not k.startswith("_")})
+    runs = []
+    for nm in names:
+        lab, rest = nm.split("_", 1)
+        pol, s = rest.rsplit("_s", 1)
+        if pol not in ARMS:
+            continue
+        T_seed = None
+        if tdir is not None and (tdir / f"seed{int(s)}.json").exists():
+            o = json.loads((tdir / f"seed{int(s)}.json").read_text())
+            T_seed = {t: {k: o["campaigns"][k][t] for k in o["campaigns"]} for t in ("T1", "T2", "oracle")}
+        runs.append(run_stats(d, lab, pol, int(s), queue, T_seed, T_r6))
+        print(nm, runs[-1]["status"], flush=True)
+    done = [r for r in runs if r["campaigns"]]
+    agg, pairs = aggregate(done)
+    (outdir / "paired605.json").write_text(json.dumps(dict(runs=runs, agg=agg, pairs=pairs), indent=1, default=float))
+    (outdir / "paired605.md").write_text(report(agg, pairs, runs))
+    P7.figure(done, outdir / "paired605_al.png")
+    P7.figure(done, outdir / "paired605_cu.png", camp="onr_cu")
+    curves(done, outdir / "curves605.png")
+    print(report(agg, pairs, runs))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
