@@ -1,0 +1,4220 @@
+{
+ "now": "2026-12-25 07:06",
+ "plans": [
+  {
+   "plan": "tier1b_orc",
+   "hours": 21.0,
+   "cpu_h_planned": null,
+   "jobs": [
+    {
+     "job": 1,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 21.998333333333335,
+     "last_wave": "20261224T102551Z"
+    },
+    {
+     "job": 2,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 22.00027777777778,
+     "last_wave": "20261224T102551Z"
+    },
+    {
+     "job": 3,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 22.003055555555555,
+     "last_wave": "20261224T112608Z"
+    },
+    {
+     "job": 4,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 21.99861111111111,
+     "last_wave": "20261224T102556Z"
+    },
+    {
+     "job": 5,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 22.001666666666665,
+     "last_wave": "20261224T102559Z"
+    },
+    {
+     "job": 6,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 22.000833333333333,
+     "last_wave": "20261224T102600Z"
+    },
+    {
+     "job": 7,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 22.002222222222223,
+     "last_wave": "20261224T112540Z"
+    },
+    {
+     "job": 8,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 21.99972222222222,
+     "last_wave": "20261224T102538Z"
+    }
+   ],
+   "runs": 32,
+   "rows": 0,
+   "unfinished": [
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s0",
+     "H": 1826,
+     "day": 1545.0,
+     "saves": [
+      1291.0,
+      1355.0,
+      1412.0,
+      1462.0,
+      1504.0,
+      1545.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:31",
+     "ckpt_age_h": 21.58246711121665,
+     "gain_last": 41.0,
+     "gains": [
+      63.0,
+      64.0,
+      57.0,
+      50.0,
+      42.0,
+      41.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798658715.0,
+     "p": 3.3842989992076187,
+     "waves_last_pace": 7,
+     "waves_trend": 9,
+     "finish_trend": 1798817103.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s2",
+     "H": 1826,
+     "day": 1403.0,
+     "saves": [
+      1179.0,
+      1232.0,
+      1280.0,
+      1326.0,
+      1364.0,
+      1403.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:38",
+     "ckpt_age_h": 21.46489502403471,
+     "gain_last": 39.0,
+     "gains": [
+      56.0,
+      53.0,
+      48.0,
+      46.0,
+      38.0,
+      39.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798975491.0,
+     "p": 2.4652866823411115,
+     "waves_last_pace": 11,
+     "waves_trend": 15,
+     "finish_trend": 1799292267.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_bofn3_generous_s0",
+     "H": 1826,
+     "day": 1349.0,
+     "saves": [
+      1121.0,
+      1177.0,
+      1227.0,
+      1272.0,
+      1312.0,
+      1349.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:37",
+     "ckpt_age_h": 21.468135943810147,
+     "gain_last": 37.0,
+     "gains": [
+      62.0,
+      56.0,
+      50.0,
+      45.0,
+      40.0,
+      37.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799133879.0,
+     "p": 2.8681107383862066,
+     "waves_last_pace": 13,
+     "waves_trend": 18,
+     "finish_trend": 1799529849.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_bofn3_generous_s2",
+     "H": 1826,
+     "day": 1326.0,
+     "saves": [
+      1146.0,
+      1194.0,
+      1229.0,
+      1263.0,
+      1297.0,
+      1326.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:05",
+     "ckpt_age_h": 21.008005798657734,
+     "gain_last": 29.0,
+     "gains": [
+      49.0,
+      48.0,
+      35.0,
+      34.0,
+      34.0,
+      29.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799529849.0,
+     "p": 3.73349350276485,
+     "waves_last_pace": 18,
+     "waves_trend": 25,
+     "finish_trend": 1800084207.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s1",
+     "H": 1826,
+     "day": 1339.0,
+     "saves": [
+      1148.0,
+      1195.0,
+      1237.0,
+      1274.0,
+      1305.0,
+      1339.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:39",
+     "ckpt_age_h": 21.445830990804566,
+     "gain_last": 34.0,
+     "gains": [
+      49.0,
+      47.0,
+      42.0,
+      37.0,
+      31.0,
+      34.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799292365.0,
+     "p": 3.215707149853206,
+     "waves_last_pace": 15,
+     "waves_trend": 20,
+     "finish_trend": 1799688370.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s3",
+     "H": 1826,
+     "day": 1407.0,
+     "saves": [
+      1199.0,
+      1240.0,
+      1284.0,
+      1323.0,
+      1365.0,
+      1407.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:43",
+     "ckpt_age_h": 21.3780894731813,
+     "gain_last": 42.0,
+     "gains": [
+      49.0,
+      41.0,
+      44.0,
+      39.0,
+      42.0,
+      42.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798896360.0,
+     "p": 0.0,
+     "waves_last_pace": 10,
+     "waves_trend": 14,
+     "finish_trend": 1799213164.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_bofn3_generous_s1",
+     "H": 1826,
+     "day": 1279.0,
+     "saves": [
+      1078.0,
+      1122.0,
+      1163.0,
+      1206.0,
+      1244.0,
+      1279.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:44",
+     "ckpt_age_h": 21.352994061907133,
+     "gain_last": 35.0,
+     "gains": [
+      50.0,
+      44.0,
+      41.0,
+      43.0,
+      38.0,
+      35.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799371566.0,
+     "p": 1.5251335452921049,
+     "waves_last_pace": 16,
+     "waves_trend": 24,
+     "finish_trend": 1800005174.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_bofn3_generous_s3",
+     "H": 1826,
+     "day": 1359.0,
+     "saves": [
+      1119.0,
+      1167.0,
+      1220.0,
+      1274.0,
+      1321.0,
+      1359.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:34",
+     "ckpt_age_h": 21.52030996620655,
+     "gain_last": 38.0,
+     "gains": [
+      43.0,
+      48.0,
+      53.0,
+      54.0,
+      47.0,
+      38.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799133963.0,
+     "p": 1.367626994268175,
+     "waves_last_pace": 13,
+     "waves_trend": 17,
+     "finish_trend": 1799450767.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s10",
+     "H": 1826,
+     "day": 1434.0,
+     "saves": [
+      1231.0,
+      1274.0,
+      1314.0,
+      1360.0,
+      1406.0,
+      1434.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:28",
+     "ckpt_age_h": 20.621080537372166,
+     "gain_last": 28.0,
+     "gains": [
+      47.0,
+      43.0,
+      40.0,
+      46.0,
+      46.0,
+      28.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799216911.0,
+     "p": 2.1267752287557546,
+     "waves_last_pace": 14,
+     "waves_trend": 19,
+     "finish_trend": 1799612966.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s4",
+     "H": 1826,
+     "day": 1281.0,
+     "saves": [
+      1050.0,
+      1115.0,
+      1169.0,
+      1211.0,
+      1247.0,
+      1281.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:49",
+     "ckpt_age_h": 20.268120121624733,
+     "gain_last": 34.0,
+     "gains": [
+      81.0,
+      65.0,
+      54.0,
+      42.0,
+      36.0,
+      34.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799454544.0,
+     "p": 4.4521053105483075,
+     "waves_last_pace": 17,
+     "waves_trend": 24,
+     "finish_trend": 1800009021.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_bofn3_generous_s10",
+     "H": 1826,
+     "day": 1192.0,
+     "saves": [
+      1022.0,
+      1058.0,
+      1094.0,
+      1126.0,
+      1158.0,
+      1192.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:36",
+     "ckpt_age_h": 20.492584806084633,
+     "gain_last": 34.0,
+     "gains": [
+      37.0,
+      36.0,
+      36.0,
+      32.0,
+      32.0,
+      34.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799612966.0,
+     "p": 0.7840671928938743,
+     "waves_last_pace": 19,
+     "waves_trend": 31,
+     "finish_trend": 1800563498.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_bofn3_generous_s4",
+     "H": 1826,
+     "day": 1436.0,
+     "saves": [
+      1203.0,
+      1260.0,
+      1314.0,
+      1360.0,
+      1397.0,
+      1436.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:55",
+     "ckpt_age_h": 20.1697620017661,
+     "gain_last": 39.0,
+     "gains": [
+      59.0,
+      57.0,
+      54.0,
+      46.0,
+      37.0,
+      39.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798900067.0,
+     "p": 3.2567886969729614,
+     "waves_last_pace": 10,
+     "waves_trend": 13,
+     "finish_trend": 1799137700.0
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s11",
+     "H": 1826,
+     "day": 1428.0,
+     "saves": [
+      1230.0,
+      1264.0,
+      1301.0,
+      1337.0,
+      1383.0,
+      1428.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:42",
+     "ckpt_age_h": 21.396120791700152,
+     "gain_last": 45.0,
+     "gains": [
+      35.0,
+      34.0,
+      37.0,
+      36.0,
+      46.0,
+      45.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798817116.0,
+     "p": 0.0,
+     "waves_last_pace": 9,
+     "waves_trend": 12,
+     "finish_trend": 1799054701.0
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s5",
+     "H": 1826,
+     "day": 1438.0,
+     "saves": [
+      1214.0,
+      1267.0,
+      1316.0,
+      1361.0,
+      1401.0,
+      1438.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:47",
+     "ckpt_age_h": 21.315415536231466,
+     "gain_last": 37.0,
+     "gains": [
+      66.0,
+      53.0,
+      49.0,
+      45.0,
+      40.0,
+      37.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798975506.0,
+     "p": 2.716460144093004,
+     "waves_last_pace": 11,
+     "waves_trend": 14,
+     "finish_trend": 1799213091.0
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_bofn3_generous_s11",
+     "H": 1826,
+     "day": 1219.0,
+     "saves": [
+      1047.0,
+      1084.0,
+      1123.0,
+      1157.0,
+      1190.0,
+      1219.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:42",
+     "ckpt_age_h": 21.400058947470452,
+     "gain_last": 29.0,
+     "gains": [
+      36.0,
+      37.0,
+      39.0,
+      34.0,
+      33.0,
+      29.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799767456.0,
+     "p": 2.0855467038080704,
+     "waves_last_pace": 21,
+     "waves_trend": 34,
+     "finish_trend": 1800796991.0
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_bofn3_generous_s5",
+     "H": 1826,
+     "day": 1260.0,
+     "saves": [
+      1084.0,
+      1124.0,
+      1162.0,
+      1196.0,
+      1230.0,
+      1260.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:28",
+     "ckpt_age_h": 21.623619152704876,
+     "gain_last": 30.0,
+     "gains": [
+      39.0,
+      40.0,
+      38.0,
+      34.0,
+      34.0,
+      30.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799609066.0,
+     "p": 2.277245613956709,
+     "waves_last_pace": 19,
+     "waves_trend": 29,
+     "finish_trend": 1800401016.0
+    },
+    {
+     "job": 5,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s12",
+     "H": 1826,
+     "day": 1326.0,
+     "saves": [
+      1108.0,
+      1144.0,
+      1179.0,
+      1210.0,
+      1268.0,
+      1326.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:33",
+     "ckpt_age_h": 21.543588247232968,
+     "gain_last": 58.0,
+     "gains": [
+      38.0,
+      36.0,
+      35.0,
+      31.0,
+      58.0,
+      58.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798817207.0,
+     "p": 0.0,
+     "waves_last_pace": 9,
+     "waves_trend": 13,
+     "finish_trend": 1799134031.0
+    },
+    {
+     "job": 5,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s6",
+     "H": 1826,
+     "day": 1654.0,
+     "saves": [
+      1406.0,
+      1465.0,
+      1521.0,
+      1569.0,
+      1613.0,
+      1654.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:46",
+     "ckpt_age_h": 21.330577344033454,
+     "gain_last": 41.0,
+     "gains": [
+      67.0,
+      59.0,
+      56.0,
+      48.0,
+      44.0,
+      41.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798500383.0,
+     "p": 2.994604167807741,
+     "waves_last_pace": 5,
+     "waves_trend": 5,
+     "finish_trend": 1798500383.0
+    },
+    {
+     "job": 5,
+     "run": "r6c_vertical_parallel_bofn3_generous_s12",
+     "H": 1826,
+     "day": 1442.0,
+     "saves": [
+      1214.0,
+      1260.0,
+      1305.0,
+      1349.0,
+      1396.0,
+      1442.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:34",
+     "ckpt_age_h": 21.53340135819382,
+     "gain_last": 46.0,
+     "gains": [
+      48.0,
+      46.0,
+      45.0,
+      44.0,
+      47.0,
+      46.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798817207.0,
+     "p": 0.0,
+     "waves_last_pace": 9,
+     "waves_trend": 11,
+     "finish_trend": 1798975619.0
+    },
+    {
+     "job": 5,
+     "run": "r6c_vertical_parallel_bofn3_generous_s6",
+     "H": 1826,
+     "day": 1404.0,
+     "saves": [
+      1228.0,
+      1265.0,
+      1304.0,
+      1338.0,
+      1370.0,
+      1404.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:32",
+     "ckpt_age_h": 21.564970668752988,
+     "gain_last": 34.0,
+     "gains": [
+      40.0,
+      37.0,
+      39.0,
+      34.0,
+      32.0,
+      34.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799134031.0,
+     "p": 1.3844136511282397,
+     "waves_last_pace": 13,
+     "waves_trend": 17,
+     "finish_trend": 1799450855.0
+    },
+    {
+     "job": 6,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s13",
+     "H": 1826,
+     "day": 1318.0,
+     "saves": [
+      1059.0,
+      1119.0,
+      1175.0,
+      1225.0,
+      1272.0,
+      1318.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:43",
+     "ckpt_age_h": 21.372974191572933,
+     "gain_last": 46.0,
+     "gains": [
+      60.0,
+      60.0,
+      56.0,
+      50.0,
+      47.0,
+      46.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799054793.0,
+     "p": 1.6487232645471612,
+     "waves_last_pace": 12,
+     "waves_trend": 16,
+     "finish_trend": 1799371605.0
+    },
+    {
+     "job": 6,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s7",
+     "H": 1826,
+     "day": 1378.0,
+     "saves": [
+      1171.0,
+      1210.0,
+      1246.0,
+      1289.0,
+      1335.0,
+      1378.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:55",
+     "ckpt_age_h": 21.179461553957726,
+     "gain_last": 43.0,
+     "gains": [
+      60.0,
+      39.0,
+      36.0,
+      43.0,
+      46.0,
+      43.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798975590.0,
+     "p": 0.0,
+     "waves_last_pace": 11,
+     "waves_trend": 14,
+     "finish_trend": 1799213199.0
+    },
+    {
+     "job": 6,
+     "run": "r6c_vertical_parallel_bofn3_generous_s13",
+     "H": 1826,
+     "day": 1206.0,
+     "saves": [
+      1052.0,
+      1091.0,
+      1128.0,
+      1158.0,
+      1183.0,
+      1206.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:09",
+     "ckpt_age_h": 20.94580835395389,
+     "gain_last": 23.0,
+     "gains": [
+      38.0,
+      39.0,
+      37.0,
+      30.0,
+      25.0,
+      23.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1800242838.0,
+     "p": 5.266657996931532,
+     "waves_last_pace": 27,
+     "waves_trend": 44,
+     "finish_trend": 1801589289.0
+    },
+    {
+     "job": 6,
+     "run": "r6c_vertical_parallel_bofn3_generous_s7",
+     "H": 1826,
+     "day": 1486.0,
+     "saves": [
+      1258.0,
+      1312.0,
+      1360.0,
+      1401.0,
+      1445.0,
+      1486.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:34",
+     "ckpt_age_h": 21.530319883624713,
+     "gain_last": 41.0,
+     "gains": [
+      61.0,
+      54.0,
+      48.0,
+      41.0,
+      44.0,
+      41.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798817184.0,
+     "p": 1.9997065646034915,
+     "waves_last_pace": 9,
+     "waves_trend": 11,
+     "finish_trend": 1798975590.0
+    },
+    {
+     "job": 7,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s14",
+     "H": 1826,
+     "day": 1445.0,
+     "saves": [
+      1180.0,
+      1239.0,
+      1292.0,
+      1348.0,
+      1400.0,
+      1445.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:50",
+     "ckpt_age_h": 21.259134755730628,
+     "gain_last": 45.0,
+     "gains": [
+      69.0,
+      59.0,
+      53.0,
+      56.0,
+      52.0,
+      45.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798820804.0,
+     "p": 1.3533981487698568,
+     "waves_last_pace": 9,
+     "waves_trend": 11,
+     "finish_trend": 1798979220.0
+    },
+    {
+     "job": 7,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s8",
+     "H": 1826,
+     "day": 1395.0,
+     "saves": [
+      1234.0,
+      1272.0,
+      1312.0,
+      1344.0,
+      1376.0,
+      1395.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:39",
+     "ckpt_age_h": 21.436903395321632,
+     "gain_last": 19.0,
+     "gains": [
+      43.0,
+      38.0,
+      40.0,
+      32.0,
+      32.0,
+      19.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799929716.0,
+     "p": 6.026730589497973,
+     "waves_last_pace": 23,
+     "waves_trend": 31,
+     "finish_trend": 1800563380.0
+    },
+    {
+     "job": 7,
+     "run": "r6c_vertical_parallel_bofn3_generous_s14",
+     "H": 1826,
+     "day": 1271.0,
+     "saves": [
+      1087.0,
+      1141.0,
+      1188.0,
+      1225.0,
+      1249.0,
+      1271.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:18",
+     "ckpt_age_h": 20.78733205947611,
+     "gain_last": 22.0,
+     "gains": [
+      65.0,
+      54.0,
+      47.0,
+      37.0,
+      24.0,
+      22.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1800167340.0,
+     "p": 7.758286421802291,
+     "waves_last_pace": 26,
+     "waves_trend": 38,
+     "finish_trend": 1801117836.0
+    },
+    {
+     "job": 7,
+     "run": "r6c_vertical_parallel_bofn3_generous_s8",
+     "H": 1826,
+     "day": 1267.0,
+     "saves": [
+      1088.0,
+      1126.0,
+      1170.0,
+      1203.0,
+      1236.0,
+      1267.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:58",
+     "ckpt_age_h": 21.124159600138665,
+     "gain_last": 31.0,
+     "gains": [
+      39.0,
+      38.0,
+      44.0,
+      33.0,
+      33.0,
+      31.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799612884.0,
+     "p": 2.236531339077324,
+     "waves_last_pace": 19,
+     "waves_trend": 28,
+     "finish_trend": 1800325756.0
+    },
+    {
+     "job": 8,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s15",
+     "H": 1826,
+     "day": 1181.0,
+     "saves": [
+      1005.0,
+      1047.0,
+      1082.0,
+      1115.0,
+      1149.0,
+      1181.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:13",
+     "ckpt_age_h": 20.871560967763266,
+     "gain_last": 32.0,
+     "gains": [
+      37.0,
+      42.0,
+      35.0,
+      33.0,
+      34.0,
+      32.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799767518.0,
+     "p": 1.8606239768776633,
+     "waves_last_pace": 21,
+     "waves_trend": 34,
+     "finish_trend": 1800797105.0
+    },
+    {
+     "job": 8,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s9",
+     "H": 1826,
+     "day": 1762.0,
+     "saves": [
+      1506.0,
+      1560.0,
+      1613.0,
+      1661.0,
+      1712.0,
+      1762.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:28",
+     "ckpt_age_h": 21.625251485175557,
+     "gain_last": 50.0,
+     "gains": [
+      53.0,
+      54.0,
+      53.0,
+      48.0,
+      51.0,
+      50.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798262737.0,
+     "p": 0.63085103536831,
+     "waves_last_pace": 2,
+     "waves_trend": 2,
+     "finish_trend": 1798262737.0
+    },
+    {
+     "job": 8,
+     "run": "r6c_vertical_parallel_bofn3_generous_s15",
+     "H": 1826,
+     "day": 1463.0,
+     "saves": [
+      1227.0,
+      1279.0,
+      1325.0,
+      1371.0,
+      1416.0,
+      1463.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:44",
+     "ckpt_age_h": 21.365581465562183,
+     "gain_last": 47.0,
+     "gains": [
+      58.0,
+      52.0,
+      46.0,
+      46.0,
+      45.0,
+      47.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798737931.0,
+     "p": 0.6746483816467109,
+     "waves_last_pace": 8,
+     "waves_trend": 10,
+     "finish_trend": 1798896329.0
+    },
+    {
+     "job": 8,
+     "run": "r6c_vertical_parallel_bofn3_generous_s9",
+     "H": 1826,
+     "day": 1212.0,
+     "saves": [
+      1057.0,
+      1091.0,
+      1125.0,
+      1155.0,
+      1183.0,
+      1212.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:30",
+     "ckpt_age_h": 21.58995274013943,
+     "gain_last": 29.0,
+     "gains": [
+      39.0,
+      34.0,
+      34.0,
+      30.0,
+      28.0,
+      29.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799846717.0,
+     "p": 1.8996813816579017,
+     "waves_last_pace": 22,
+     "waves_trend": 34,
+     "finish_trend": 1800797105.0
+    }
+   ],
+   "p_median": 2.042626634205781,
+   "sacct": {
+    "cpu_h": 10371.931111111107,
+    "tasks": 138,
+    "first_start": "2026-12-11T06:01:00",
+    "last_end": "2026-12-24T10:56:01",
+    "states": {
+     "CANCELLED": 9,
+     "OUT_OF_MEMORY": 10,
+     "COMPLETED": 103,
+     "FAILED": 8,
+     "RUNNING": 8
+    }
+   }
+  },
+  {
+   "plan": "bound_max",
+   "hours": 20.0,
+   "cpu_h_planned": null,
+   "jobs": [
+    {
+     "job": 1,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 21.003888888888888,
+     "last_wave": "20261225T023056Z"
+    },
+    {
+     "job": 2,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 20.99888888888889,
+     "last_wave": "20261225T023038Z"
+    },
+    {
+     "job": 3,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 21.000833333333333,
+     "last_wave": "20261225T013042Z"
+    },
+    {
+     "job": 4,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 22.00027777777778,
+     "last_wave": "20261225T033052Z"
+    },
+    {
+     "job": 5,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 21.015,
+     "last_wave": "20261225T013046Z"
+    },
+    {
+     "job": 6,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 21.09611111111111,
+     "last_wave": "20261225T023047Z"
+    }
+   ],
+   "runs": 24,
+   "rows": 0,
+   "unfinished": [
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_bofn3_generous_s0_bound_h-1.0",
+     "H": 1826,
+     "day": 1176.0,
+     "saves": [
+      1005.0,
+      1038.0,
+      1069.0,
+      1125.0,
+      1151.0,
+      1176.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 02:13",
+     "ckpt_age_h": 4.869557419220606,
+     "gain_last": 25.0,
+     "gains": [
+      21.0,
+      33.0,
+      31.0,
+      56.0,
+      26.0,
+      25.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1800128206.0,
+     "p": 1.9791544251315816,
+     "waves_last_pace": 26,
+     "waves_trend": 41,
+     "finish_trend": 1801262416.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_bofn3_generous_s4_bound_h-1.0",
+     "H": 1826,
+     "day": 1324.0,
+     "saves": [
+      1093.0,
+      1144.0,
+      1179.0,
+      1251.0,
+      1289.0,
+      1324.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 01:56",
+     "ckpt_age_h": 5.154090738230281,
+     "gain_last": 35.0,
+     "gains": [
+      30.0,
+      51.0,
+      35.0,
+      72.0,
+      38.0,
+      35.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799296452.0,
+     "p": 1.550597563545861,
+     "waves_last_pace": 15,
+     "waves_trend": 20,
+     "finish_trend": 1799674522.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_bofn3_generous_s0_bound_h-0.25",
+     "H": 1826,
+     "day": 1556.0,
+     "saves": [
+      1276.0,
+      1345.0,
+      1389.0,
+      1481.0,
+      1521.0,
+      1556.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 01:39",
+     "ckpt_age_h": 5.4485878873533675,
+     "gain_last": 35.0,
+     "gains": [
+      56.0,
+      69.0,
+      44.0,
+      92.0,
+      40.0,
+      35.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798767154.0,
+     "p": 3.2745148588659787,
+     "waves_last_pace": 8,
+     "waves_trend": 9,
+     "finish_trend": 1798842768.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_bofn3_generous_s4_bound_h-0.25",
+     "H": 1826,
+     "day": 1557.0,
+     "saves": [
+      1259.0,
+      1314.0,
+      1365.0,
+      1470.0,
+      1516.0,
+      1557.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 01:34",
+     "ckpt_age_h": 5.519827464222908,
+     "gain_last": 41.0,
+     "gains": [
+      41.0,
+      55.0,
+      51.0,
+      105.0,
+      46.0,
+      41.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798691540.0,
+     "p": 1.3019691518714724,
+     "waves_last_pace": 7,
+     "waves_trend": 8,
+     "finish_trend": 1798767154.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_bofn3_generous_s10_bound_h-1.0",
+     "H": 1826,
+     "day": 1160.0,
+     "saves": [
+      1020.0,
+      1052.0,
+      1079.0,
+      1107.0,
+      1134.0,
+      1160.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 01:35",
+     "ckpt_age_h": 5.504892382621765,
+     "gain_last": 26.0,
+     "gains": [
+      31.0,
+      32.0,
+      27.0,
+      28.0,
+      27.0,
+      26.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1800127738.0,
+     "p": 1.6608034206348248,
+     "waves_last_pace": 26,
+     "waves_trend": 41,
+     "finish_trend": 1801261678.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_bofn3_generous_s5_bound_h-1.0",
+     "H": 1826,
+     "day": 1231.0,
+     "saves": [
+      1046.0,
+      1076.0,
+      1125.0,
+      1167.0,
+      1201.0,
+      1231.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 02:14",
+     "ckpt_age_h": 4.863964264260398,
+     "gain_last": 30.0,
+     "gains": [
+      31.0,
+      30.0,
+      49.0,
+      42.0,
+      34.0,
+      30.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799674162.0,
+     "p": 0.9066376938155065,
+     "waves_last_pace": 20,
+     "waves_trend": 30,
+     "finish_trend": 1800430122.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_bofn3_generous_s10_bound_h-0.25",
+     "H": 1826,
+     "day": 1458.0,
+     "saves": [
+      1183.0,
+      1256.0,
+      1321.0,
+      1374.0,
+      1416.0,
+      1458.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 02:03",
+     "ckpt_age_h": 5.03605137096511,
+     "gain_last": 42.0,
+     "gains": [
+      46.0,
+      73.0,
+      65.0,
+      53.0,
+      42.0,
+      42.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798842606.0,
+     "p": 3.764919349563564,
+     "waves_last_pace": 9,
+     "waves_trend": 11,
+     "finish_trend": 1798993798.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_bofn3_generous_s5_bound_h-0.25",
+     "H": 1826,
+     "day": 1520.0,
+     "saves": [
+      1278.0,
+      1319.0,
+      1362.0,
+      1420.0,
+      1473.0,
+      1520.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 01:44",
+     "ckpt_age_h": 5.3533059500323406,
+     "gain_last": 47.0,
+     "gains": [
+      43.0,
+      41.0,
+      43.0,
+      58.0,
+      53.0,
+      47.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798691414.0,
+     "p": 0.0,
+     "waves_last_pace": 7,
+     "waves_trend": 8,
+     "finish_trend": 1798767010.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_bofn3_generous_s11_bound_h-1.0",
+     "H": 1826,
+     "day": 1115.0,
+     "saves": [
+      981.0,
+      1011.0,
+      1038.0,
+      1062.0,
+      1088.0,
+      1115.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 00:43",
+     "ckpt_age_h": 6.380294722649786,
+     "gain_last": 27.0,
+     "gains": [
+      33.0,
+      30.0,
+      27.0,
+      24.0,
+      26.0,
+      27.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1800199920.0,
+     "p": 1.0448353766979757,
+     "waves_last_pace": 27,
+     "waves_trend": 44,
+     "finish_trend": 1801485171.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_bofn3_generous_s6_bound_h-1.0",
+     "H": 1826,
+     "day": 1362.0,
+     "saves": [
+      1201.0,
+      1238.0,
+      1272.0,
+      1303.0,
+      1333.0,
+      1362.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 01:18",
+     "ckpt_age_h": 5.799142545726564,
+     "gain_last": 29.0,
+     "gains": [
+      44.0,
+      37.0,
+      34.0,
+      31.0,
+      30.0,
+      29.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799368287.0,
+     "p": 2.484757784522093,
+     "waves_last_pace": 16,
+     "waves_trend": 22,
+     "finish_trend": 1799821905.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_bofn3_generous_s11_bound_h-0.25",
+     "H": 1826,
+     "day": 1481.0,
+     "saves": [
+      1266.0,
+      1321.0,
+      1368.0,
+      1405.0,
+      1444.0,
+      1481.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 00:34",
+     "ckpt_age_h": 6.522855557137065,
+     "gain_last": 37.0,
+     "gains": [
+      61.0,
+      55.0,
+      47.0,
+      37.0,
+      39.0,
+      37.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798914669.0,
+     "p": 3.3164505177488524,
+     "waves_last_pace": 10,
+     "waves_trend": 12,
+     "finish_trend": 1799065875.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_bofn3_generous_s6_bound_h-0.25",
+     "H": 1826,
+     "day": 1575.0,
+     "saves": [
+      1366.0,
+      1405.0,
+      1448.0,
+      1487.0,
+      1523.0,
+      1575.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 00:52",
+     "ckpt_age_h": 6.2192077683740195,
+     "gain_last": 52.0,
+     "gains": [
+      47.0,
+      39.0,
+      43.0,
+      39.0,
+      36.0,
+      52.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798536654.0,
+     "p": 0.0,
+     "waves_last_pace": 5,
+     "waves_trend": 6,
+     "finish_trend": 1798612257.0
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_bofn3_generous_s1_bound_h-1.0",
+     "H": 1826,
+     "day": 1134.0,
+     "saves": [
+      1022.0,
+      1050.0,
+      1067.0,
+      1091.0,
+      1114.0,
+      1134.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 02:41",
+     "ckpt_age_h": 4.407969768908289,
+     "gain_last": 20.0,
+     "gains": [
+      29.0,
+      28.0,
+      17.0,
+      24.0,
+      23.0,
+      20.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1800934286.0,
+     "p": 1.8796372850822307,
+     "waves_last_pace": 35,
+     "waves_trend": 57,
+     "finish_trend": 1802676708.0
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_bofn3_generous_s7_bound_h-1.0",
+     "H": 1826,
+     "day": 1409.0,
+     "saves": [
+      1235.0,
+      1279.0,
+      1304.0,
+      1345.0,
+      1377.0,
+      1409.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 02:53",
+     "ckpt_age_h": 4.215531737605731,
+     "gain_last": 32.0,
+     "gains": [
+      43.0,
+      44.0,
+      25.0,
+      41.0,
+      32.0,
+      32.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799271065.0,
+     "p": 1.5679413223539875,
+     "waves_last_pace": 14,
+     "waves_trend": 17,
+     "finish_trend": 1799508668.0
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_bofn3_generous_s1_bound_h-0.25",
+     "H": 1826,
+     "day": 1425.0,
+     "saves": [
+      1234.0,
+      1279.0,
+      1322.0,
+      1363.0,
+      1395.0,
+      1425.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 02:41",
+     "ckpt_age_h": 4.404149939484067,
+     "gain_last": 30.0,
+     "gains": [
+      47.0,
+      45.0,
+      43.0,
+      41.0,
+      32.0,
+      30.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799271065.0,
+     "p": 3.7408491018942933,
+     "waves_last_pace": 14,
+     "waves_trend": 17,
+     "finish_trend": 1799508668.0
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_bofn3_generous_s7_bound_h-0.25",
+     "H": 1826,
+     "day": 1626.0,
+     "saves": [
+      1381.0,
+      1437.0,
+      1490.0,
+      1540.0,
+      1583.0,
+      1626.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 02:45",
+     "ckpt_age_h": 4.33718952331278,
+     "gain_last": 43.0,
+     "gains": [
+      59.0,
+      56.0,
+      53.0,
+      50.0,
+      43.0,
+      43.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798558256.0,
+     "p": 2.2624458482870407,
+     "waves_last_pace": 5,
+     "waves_trend": 6,
+     "finish_trend": 1798637457.0
+    },
+    {
+     "job": 5,
+     "run": "r6c_vertical_parallel_bofn3_generous_s2_bound_h-1.0",
+     "H": 1826,
+     "day": 1182.0,
+     "saves": [
+      1056.0,
+      1083.0,
+      1108.0,
+      1132.0,
+      1157.0,
+      1182.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 01:00",
+     "ckpt_age_h": 6.089544234871864,
+     "gain_last": 25.0,
+     "gains": [
+      29.0,
+      27.0,
+      25.0,
+      24.0,
+      25.0,
+      25.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1800125596.0,
+     "p": 0.7118076413393856,
+     "waves_last_pace": 26,
+     "waves_trend": 40,
+     "finish_trend": 1801184752.0
+    },
+    {
+     "job": 5,
+     "run": "r6c_vertical_parallel_bofn3_generous_s8_bound_h-1.0",
+     "H": 1826,
+     "day": 1282.0,
+     "saves": [
+      1139.0,
+      1172.0,
+      1203.0,
+      1230.0,
+      1257.0,
+      1282.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 01:16",
+     "ckpt_age_h": 5.823972914417585,
+     "gain_last": 25.0,
+     "gains": [
+      38.0,
+      33.0,
+      31.0,
+      27.0,
+      27.0,
+      25.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799822980.0,
+     "p": 2.972490526123697,
+     "waves_last_pace": 22,
+     "waves_trend": 31,
+     "finish_trend": 1800503866.0
+    },
+    {
+     "job": 5,
+     "run": "r6c_vertical_parallel_bofn3_generous_s2_bound_h-0.25",
+     "H": 1826,
+     "day": 1440.0,
+     "saves": [
+      1241.0,
+      1286.0,
+      1330.0,
+      1366.0,
+      1403.0,
+      1440.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 01:05",
+     "ckpt_age_h": 6.001090594265196,
+     "gain_last": 37.0,
+     "gains": [
+      52.0,
+      45.0,
+      44.0,
+      36.0,
+      37.0,
+      37.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798990786.0,
+     "p": 1.9641570583141261,
+     "waves_last_pace": 11,
+     "waves_trend": 13,
+     "finish_trend": 1799142094.0
+    },
+    {
+     "job": 5,
+     "run": "r6c_vertical_parallel_bofn3_generous_s8_bound_h-0.25",
+     "H": 1826,
+     "day": 1562.0,
+     "saves": [
+      1326.0,
+      1368.0,
+      1421.0,
+      1476.0,
+      1525.0,
+      1562.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 00:36",
+     "ckpt_age_h": 6.493406379686461,
+     "gain_last": 37.0,
+     "gains": [
+      50.0,
+      42.0,
+      53.0,
+      55.0,
+      49.0,
+      37.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798763824.0,
+     "p": 0.851768526399208,
+     "waves_last_pace": 8,
+     "waves_trend": 9,
+     "finish_trend": 1798839478.0
+    },
+    {
+     "job": 6,
+     "run": "r6c_vertical_parallel_bofn3_generous_s3_bound_h-1.0",
+     "H": 1826,
+     "day": 1196.0,
+     "saves": [
+      1057.0,
+      1087.0,
+      1117.0,
+      1143.0,
+      1171.0,
+      1196.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 01:47",
+     "ckpt_age_h": 5.315532903737492,
+     "gain_last": 25.0,
+     "gains": [
+      35.0,
+      30.0,
+      30.0,
+      26.0,
+      28.0,
+      25.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1800136497.0,
+     "p": 1.7546138925508732,
+     "waves_last_pace": 26,
+     "waves_trend": 39,
+     "finish_trend": 1801123795.0
+    },
+    {
+     "job": 6,
+     "run": "r6c_vertical_parallel_bofn3_generous_s9_bound_h-1.0",
+     "H": 1826,
+     "day": 1127.0,
+     "saves": [
+      986.0,
+      1016.0,
+      1046.0,
+      1077.0,
+      1102.0,
+      1127.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 02:18",
+     "ckpt_age_h": 4.799507662124104,
+     "gain_last": 25.0,
+     "gains": [
+      32.0,
+      30.0,
+      30.0,
+      31.0,
+      25.0,
+      25.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1800288389.0,
+     "p": 1.9829876452808908,
+     "waves_last_pace": 28,
+     "waves_trend": 46,
+     "finish_trend": 1801655417.0
+    },
+    {
+     "job": 6,
+     "run": "r6c_vertical_parallel_bofn3_generous_s3_bound_h-0.25",
+     "H": 1826,
+     "day": 1371.0,
+     "saves": [
+      1180.0,
+      1223.0,
+      1264.0,
+      1301.0,
+      1337.0,
+      1371.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 02:07",
+     "ckpt_age_h": 4.970248916414049,
+     "gain_last": 34.0,
+     "gains": [
+      47.0,
+      43.0,
+      41.0,
+      37.0,
+      36.0,
+      34.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799225145.0,
+     "p": 2.0153101831087636,
+     "waves_last_pace": 14,
+     "waves_trend": 18,
+     "finish_trend": 1799528929.0
+    },
+    {
+     "job": 6,
+     "run": "r6c_vertical_parallel_bofn3_generous_s9_bound_h-0.25",
+     "H": 1826,
+     "day": 1358.0,
+     "saves": [
+      1175.0,
+      1215.0,
+      1250.0,
+      1288.0,
+      1325.0,
+      1358.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 01:47",
+     "ckpt_age_h": 5.303735569980409,
+     "gain_last": 33.0,
+     "gains": [
+      45.0,
+      40.0,
+      35.0,
+      38.0,
+      37.0,
+      33.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799301091.0,
+     "p": 1.129451299245549,
+     "waves_last_pace": 15,
+     "waves_trend": 19,
+     "finish_trend": 1799604875.0
+    }
+   ],
+   "p_median": 1.8171255888165518,
+   "sacct": {
+    "cpu_h": 7594.63888888889,
+    "tasks": 108,
+    "first_start": "2026-12-11T06:06:10",
+    "last_end": "2026-12-25T02:53:15",
+    "states": {
+     "CANCELLED": 12,
+     "COMPLETED": 84,
+     "FAILED": 6,
+     "RUNNING": 6
+    }
+   }
+  },
+  {
+   "plan": "decade_pkgfn3",
+   "hours": 21.0,
+   "cpu_h_planned": null,
+   "jobs": [
+    {
+     "job": 1,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 22.0,
+     "last_wave": "20261224T101148Z"
+    },
+    {
+     "job": 2,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 22.00138888888889,
+     "last_wave": "20261224T111147Z"
+    },
+    {
+     "job": 3,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 21.999166666666667,
+     "last_wave": "20261224T101030Z"
+    }
+   ],
+   "runs": 12,
+   "rows": 0,
+   "unfinished": [
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s0_d3652",
+     "H": 3652,
+     "day": 1548.0,
+     "saves": [
+      1298.0,
+      1362.0,
+      1416.0,
+      1464.0,
+      1508.0,
+      1548.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:25",
+     "ckpt_age_h": 21.667856230603324,
+     "gain_last": 40.0,
+     "gains": [
+      65.0,
+      64.0,
+      54.0,
+      48.0,
+      44.0,
+      40.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1802301108.0,
+     "p": 3.332173969862896,
+     "waves_last_pace": 53,
+     "waves_trend": 247,
+     "finish_trend": 1817665908.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s1_d3652",
+     "H": 3652,
+     "day": 1334.0,
+     "saves": [
+      1143.0,
+      1188.0,
+      1229.0,
+      1268.0,
+      1300.0,
+      1334.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:37",
+     "ckpt_age_h": 21.472069949772624,
+     "gain_last": 34.0,
+     "gains": [
+      49.0,
+      45.0,
+      41.0,
+      39.0,
+      32.0,
+      34.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1803568308.0,
+     "p": 2.6637020239675633,
+     "waves_last_pace": 69,
+     "waves_trend": null,
+     "finish_trend": null
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s4_d3652",
+     "H": 3652,
+     "day": 1278.0,
+     "saves": [
+      1060.0,
+      1117.0,
+      1168.0,
+      1209.0,
+      1246.0,
+      1278.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:31",
+     "ckpt_age_h": 21.583014527757964,
+     "gain_last": 32.0,
+     "gains": [
+      84.0,
+      57.0,
+      51.0,
+      41.0,
+      37.0,
+      32.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1804043508.0,
+     "p": 3.974799558981273,
+     "waves_last_pace": 75,
+     "waves_trend": null,
+     "finish_trend": null
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s7_d3652",
+     "H": 3652,
+     "day": 1372.0,
+     "saves": [
+      1167.0,
+      1204.0,
+      1239.0,
+      1283.0,
+      1329.0,
+      1372.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:15",
+     "ckpt_age_h": 21.8410238850779,
+     "gain_last": 43.0,
+     "gains": [
+      64.0,
+      37.0,
+      35.0,
+      44.0,
+      46.0,
+      43.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1802380308.0,
+     "p": 0.0,
+     "waves_last_pace": 54,
+     "waves_trend": 326,
+     "finish_trend": 1823922708.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s10_d3652",
+     "H": 3652,
+     "day": 1407.0,
+     "saves": [
+      1188.0,
+      1235.0,
+      1277.0,
+      1317.0,
+      1365.0,
+      1407.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:45",
+     "ckpt_age_h": 20.34990018526713,
+     "gain_last": 42.0,
+     "gains": [
+      54.0,
+      47.0,
+      42.0,
+      40.0,
+      48.0,
+      42.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1802384172.0,
+     "p": 0.2850380577231546,
+     "waves_last_pace": 54,
+     "waves_trend": 310,
+     "finish_trend": 1822660652.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s2_d3652",
+     "H": 3652,
+     "day": 1404.0,
+     "saves": [
+      1180.0,
+      1234.0,
+      1282.0,
+      1328.0,
+      1368.0,
+      1404.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:40",
+     "ckpt_age_h": 20.42262731552124,
+     "gain_last": 36.0,
+     "gains": [
+      56.0,
+      54.0,
+      48.0,
+      46.0,
+      40.0,
+      36.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1803097017.0,
+     "p": 2.8433675252638757,
+     "waves_last_pace": 63,
+     "waves_trend": 365,
+     "finish_trend": 1827016927.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s5_d3652",
+     "H": 3652,
+     "day": 1399.0,
+     "saves": [
+      1149.0,
+      1216.0,
+      1268.0,
+      1317.0,
+      1362.0,
+      1399.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:33",
+     "ckpt_age_h": 20.545015718605782,
+     "gain_last": 37.0,
+     "gains": [
+      61.0,
+      67.0,
+      52.0,
+      49.0,
+      45.0,
+      37.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1802938607.0,
+     "p": 3.4549474713407564,
+     "waves_last_pace": 61,
+     "waves_trend": 358,
+     "finish_trend": 1826462492.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s8_d3652",
+     "H": 3652,
+     "day": 1369.0,
+     "saves": [
+      1184.0,
+      1227.0,
+      1266.0,
+      1306.0,
+      1339.0,
+      1369.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:43",
+     "ckpt_age_h": 20.37534256438414,
+     "gain_last": 30.0,
+     "gains": [
+      48.0,
+      43.0,
+      39.0,
+      40.0,
+      33.0,
+      30.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1804205887.0,
+     "p": 2.9877931813454053,
+     "waves_last_pace": 77,
+     "waves_trend": null,
+     "finish_trend": null
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s11_d3652",
+     "H": 3652,
+     "day": 1414.0,
+     "saves": [
+      1223.0,
+      1258.0,
+      1295.0,
+      1326.0,
+      1368.0,
+      1414.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:14",
+     "ckpt_age_h": 21.867112494111062,
+     "gain_last": 46.0,
+     "gains": [
+      35.0,
+      35.0,
+      37.0,
+      31.0,
+      42.0,
+      46.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1801984086.0,
+     "p": 0.0,
+     "waves_last_pace": 49,
+     "waves_trend": 279,
+     "finish_trend": 1820199396.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s3_d3652",
+     "H": 3652,
+     "day": 1395.0,
+     "saves": [
+      1189.0,
+      1230.0,
+      1274.0,
+      1312.0,
+      1351.0,
+      1395.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:47",
+     "ckpt_age_h": 21.3099961148368,
+     "gain_last": 44.0,
+     "gains": [
+      53.0,
+      41.0,
+      44.0,
+      38.0,
+      39.0,
+      44.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1802221677.0,
+     "p": 0.0,
+     "waves_last_pace": 52,
+     "waves_trend": 304,
+     "finish_trend": 1822179321.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s6_d3652",
+     "H": 3652,
+     "day": 1639.0,
+     "saves": [
+      1391.0,
+      1452.0,
+      1511.0,
+      1555.0,
+      1597.0,
+      1639.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:30",
+     "ckpt_age_h": 21.587014970050916,
+     "gain_last": 42.0,
+     "gains": [
+      70.0,
+      61.0,
+      59.0,
+      44.0,
+      42.0,
+      42.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1801904889.0,
+     "p": 3.4199633304004253,
+     "waves_last_pace": 48,
+     "waves_trend": 199,
+     "finish_trend": 1813863636.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_pkgfn3_generous_s9_d3652",
+     "H": 3652,
+     "day": 1745.0,
+     "saves": [
+      1492.0,
+      1546.0,
+      1598.0,
+      1646.0,
+      1691.0,
+      1745.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:34",
+     "ckpt_age_h": 21.531457740068436,
+     "gain_last": 54.0,
+     "gains": [
+      50.0,
+      54.0,
+      52.0,
+      48.0,
+      45.0,
+      54.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1800954525.0,
+     "p": 0.5045548261224468,
+     "waves_last_pace": 36,
+     "waves_trend": 129,
+     "finish_trend": 1808319846.0
+    }
+   ],
+   "p_median": 2.7535347746157193,
+   "sacct": {
+    "cpu_h": 3883.816666666665,
+    "tasks": 54,
+    "first_start": "2026-12-11T05:47:23",
+    "last_end": "2026-12-24T10:45:16",
+    "states": {
+     "FAILED": 6,
+     "CANCELLED": 4,
+     "OUT_OF_MEMORY": 2,
+     "COMPLETED": 39,
+     "RUNNING": 3
+    }
+   }
+  },
+  {
+   "plan": "decade_bofn3",
+   "hours": 21.0,
+   "cpu_h_planned": null,
+   "jobs": [
+    {
+     "job": 1,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 22.005,
+     "last_wave": "20261224T101741Z"
+    },
+    {
+     "job": 2,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 22.002777777777776,
+     "last_wave": "20261224T101528Z"
+    },
+    {
+     "job": 3,
+     "runs": 4,
+     "rows": 0,
+     "queued": "RUNNING",
+     "wave_period_h": 22.0025,
+     "last_wave": "20261224T111622Z"
+    }
+   ],
+   "runs": 12,
+   "rows": 0,
+   "unfinished": [
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_bofn3_generous_s0_d3652",
+     "H": 3652,
+     "day": 1370.0,
+     "saves": [
+      1166.0,
+      1219.0,
+      1262.0,
+      1304.0,
+      1342.0,
+      1370.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:47",
+     "ckpt_age_h": 21.30514575600624,
+     "gain_last": 28.0,
+     "gains": [
+      57.0,
+      53.0,
+      43.0,
+      42.0,
+      38.0,
+      28.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1804599719.0,
+     "p": 4.263431619353272,
+     "waves_last_pace": 82,
+     "waves_trend": 346,
+     "finish_trend": 1825513271.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_bofn3_generous_s1_d3652",
+     "H": 3652,
+     "day": 1263.0,
+     "saves": [
+      1065.0,
+      1110.0,
+      1151.0,
+      1195.0,
+      1233.0,
+      1263.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:45",
+     "ckpt_age_h": 21.348573376933732,
+     "gain_last": 30.0,
+     "gains": [
+      52.0,
+      45.0,
+      41.0,
+      44.0,
+      38.0,
+      30.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1804441283.0,
+     "p": 2.4668259112457327,
+     "waves_last_pace": 80,
+     "waves_trend": 391,
+     "finish_trend": 1829078081.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_bofn3_generous_s4_d3652",
+     "H": 3652,
+     "day": 1421.0,
+     "saves": [
+      1195.0,
+      1252.0,
+      1307.0,
+      1350.0,
+      1390.0,
+      1421.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:24",
+     "ckpt_age_h": 21.69595561073886,
+     "gain_last": 31.0,
+     "gains": [
+      59.0,
+      57.0,
+      55.0,
+      43.0,
+      40.0,
+      31.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1803807539.0,
+     "p": 4.321321040657035,
+     "waves_last_pace": 72,
+     "waves_trend": 286,
+     "finish_trend": 1820760191.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_bofn3_generous_s7_d3652",
+     "H": 3652,
+     "day": 1463.0,
+     "saves": [
+      1235.0,
+      1290.0,
+      1342.0,
+      1384.0,
+      1426.0,
+      1463.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:29",
+     "ckpt_age_h": 21.611644227637186,
+     "gain_last": 37.0,
+     "gains": [
+      61.0,
+      55.0,
+      52.0,
+      42.0,
+      42.0,
+      37.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1802856923.0,
+     "p": 3.0000862833960564,
+     "waves_last_pace": 60,
+     "waves_trend": 224,
+     "finish_trend": 1815848675.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_bofn3_generous_s10_d3652",
+     "H": 3652,
+     "day": 1194.0,
+     "saves": [
+      1024.0,
+      1060.0,
+      1095.0,
+      1126.0,
+      1159.0,
+      1194.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:40",
+     "ckpt_age_h": 21.418918570544985,
+     "gain_last": 35.0,
+     "gains": [
+      36.0,
+      36.0,
+      35.0,
+      31.0,
+      33.0,
+      35.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1803727628.0,
+     "p": 0.4068471583348355,
+     "waves_last_pace": 71,
+     "waves_trend": 382,
+     "finish_trend": 1828361938.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_bofn3_generous_s2_d3652",
+     "H": 3652,
+     "day": 1356.0,
+     "saves": [
+      1192.0,
+      1229.0,
+      1263.0,
+      1298.0,
+      1326.0,
+      1356.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:59",
+     "ckpt_age_h": 21.114441508849463,
+     "gain_last": 30.0,
+     "gains": [
+      47.0,
+      37.0,
+      34.0,
+      35.0,
+      28.0,
+      30.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1804202888.0,
+     "p": 2.394254267688966,
+     "waves_last_pace": 77,
+     "waves_trend": 331,
+     "finish_trend": 1824322228.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_bofn3_generous_s5_d3652",
+     "H": 3652,
+     "day": 1257.0,
+     "saves": [
+      1081.0,
+      1122.0,
+      1159.0,
+      1193.0,
+      1227.0,
+      1257.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:30",
+     "ckpt_age_h": 21.596384607288574,
+     "gain_last": 30.0,
+     "gains": [
+      38.0,
+      41.0,
+      37.0,
+      34.0,
+      34.0,
+      30.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1804440518.0,
+     "p": 2.3708986564485937,
+     "waves_last_pace": 80,
+     "waves_trend": 396,
+     "finish_trend": 1829470878.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_bofn3_generous_s8_d3652",
+     "H": 3652,
+     "day": 1263.0,
+     "saves": [
+      1081.0,
+      1118.0,
+      1161.0,
+      1198.0,
+      1231.0,
+      1263.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 09:54",
+     "ckpt_age_h": 21.194653476013077,
+     "gain_last": 32.0,
+     "gains": [
+      38.0,
+      37.0,
+      43.0,
+      37.0,
+      33.0,
+      32.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1804044468.0,
+     "p": 1.7049576086892955,
+     "waves_last_pace": 75,
+     "waves_trend": 367,
+     "finish_trend": 1827173788.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_bofn3_generous_s11_d3652",
+     "H": 3652,
+     "day": 1217.0,
+     "saves": [
+      1046.0,
+      1083.0,
+      1122.0,
+      1156.0,
+      1187.0,
+      1217.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:27",
+     "ckpt_age_h": 20.636988011466133,
+     "gain_last": 30.0,
+     "gains": [
+      34.0,
+      37.0,
+      39.0,
+      34.0,
+      31.0,
+      30.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1804602511.0,
+     "p": 2.1069443935906667,
+     "waves_last_pace": 82,
+     "waves_trend": null,
+     "finish_trend": null
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_bofn3_generous_s3_d3652",
+     "H": 3652,
+     "day": 1356.0,
+     "saves": [
+      1116.0,
+      1162.0,
+      1216.0,
+      1272.0,
+      1317.0,
+      1356.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:33",
+     "ckpt_age_h": 20.535758720172776,
+     "gain_last": 39.0,
+     "gains": [
+      40.0,
+      46.0,
+      54.0,
+      56.0,
+      45.0,
+      39.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1802780704.0,
+     "p": 1.168274090118949,
+     "waves_last_pace": 59,
+     "waves_trend": 254,
+     "finish_trend": 1818226459.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_bofn3_generous_s6_d3652",
+     "H": 3652,
+     "day": 1399.0,
+     "saves": [
+      1223.0,
+      1260.0,
+      1299.0,
+      1334.0,
+      1364.0,
+      1399.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:59",
+     "ckpt_age_h": 20.113259079323875,
+     "gain_last": 35.0,
+     "gains": [
+      36.0,
+      37.0,
+      39.0,
+      35.0,
+      30.0,
+      35.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1803255958.0,
+     "p": 1.4135185522316487,
+     "waves_last_pace": 65,
+     "waves_trend": 263,
+     "finish_trend": 1818939340.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_bofn3_generous_s9_d3652",
+     "H": 3652,
+     "day": 1211.0,
+     "saves": [
+      1056.0,
+      1090.0,
+      1124.0,
+      1155.0,
+      1182.0,
+      1211.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 10:21",
+     "ckpt_age_h": 20.73775519443883,
+     "gain_last": 29.0,
+     "gains": [
+      36.0,
+      34.0,
+      34.0,
+      31.0,
+      27.0,
+      29.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1804840138.0,
+     "p": 2.02325731961967,
+     "waves_last_pace": 85,
+     "waves_trend": null,
+     "finish_trend": null
+    }
+   ],
+   "p_median": 2.23892152501963,
+   "sacct": {
+    "cpu_h": 3887.2122222222238,
+    "tasks": 51,
+    "first_start": "2026-12-11T05:50:02",
+    "last_end": "2026-12-24T10:59:23",
+    "states": {
+     "FAILED": 6,
+     "CANCELLED": 3,
+     "COMPLETED": 39,
+     "RUNNING": 3
+    }
+   }
+  },
+  {
+   "plan": "saas_orc",
+   "hours": 22.0,
+   "cpu_h_planned": null,
+   "jobs": [
+    {
+     "job": 1,
+     "runs": 7,
+     "rows": 4,
+     "queued": "RUNNING",
+     "wave_period_h": 24.99972222222222,
+     "last_wave": "20261224T093730Z"
+    },
+    {
+     "job": 2,
+     "runs": 7,
+     "rows": 6,
+     "queued": null,
+     "wave_period_h": 5.012222222222222,
+     "last_wave": "20261225T013629Z"
+    },
+    {
+     "job": 3,
+     "runs": 7,
+     "rows": 5,
+     "queued": "RUNNING",
+     "wave_period_h": 23.0125,
+     "last_wave": "20261224T183700Z"
+    },
+    {
+     "job": 4,
+     "runs": 7,
+     "rows": 7,
+     "queued": null,
+     "wave_period_h": 23.0025,
+     "last_wave": "20261222T193656Z"
+    },
+    {
+     "job": 5,
+     "runs": 10,
+     "rows": 9,
+     "queued": null,
+     "wave_period_h": 3.0016666666666665,
+     "last_wave": "20261225T043538Z"
+    },
+    {
+     "job": 6,
+     "runs": 10,
+     "rows": 9,
+     "queued": "RUNNING",
+     "wave_period_h": 23.018055555555556,
+     "last_wave": "20261225T003554Z"
+    }
+   ],
+   "runs": 48,
+   "rows": 40,
+   "unfinished": [
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_saasbo_generous_s14",
+     "H": 1826,
+     "day": 729.0,
+     "saves": [
+      729.0
+     ],
+     "n_err": 14,
+     "ckpt_saved": "2026-12-12 05:00",
+     "ckpt_age_h": 314.09840793980493,
+     "gain_last": null,
+     "gains": [],
+     "state": "no save for 314 h, raises from its checkpoint"
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_gpbo_generous_s4",
+     "H": 1826,
+     "day": 1667.0,
+     "saves": [
+      1121.0,
+      1205.0,
+      1482.0,
+      1583.0,
+      1667.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-17 01:57",
+     "ckpt_age_h": 197.13417165146933,
+     "gain_last": 84.0,
+     "gains": [
+      84.0,
+      277.0,
+      101.0,
+      84.0
+     ],
+     "state": "no save for 197 h"
+    },
+    {
+     "job": 1,
+     "run": "r6c_conventional_external_saasbo_generous_s6",
+     "H": 1826,
+     "day": 0.0,
+     "saves": [],
+     "n_err": 11,
+     "ckpt_saved": null,
+     "ckpt_age_h": null,
+     "gain_last": null,
+     "gains": [],
+     "state": "raises from day 0"
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_saasbo_generous_s7",
+     "H": 1826,
+     "day": 0.0,
+     "saves": [],
+     "n_err": 34,
+     "ckpt_saved": null,
+     "ckpt_age_h": null,
+     "gain_last": null,
+     "gains": [],
+     "state": "raises from day 0"
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_saasbo_generous_s10",
+     "H": 1826,
+     "day": 0.0,
+     "saves": [],
+     "n_err": 15,
+     "ckpt_saved": null,
+     "ckpt_age_h": null,
+     "gain_last": null,
+     "gains": [],
+     "state": "raises from day 0"
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_saasbo_generous_s8",
+     "H": 1826,
+     "day": 1633.0,
+     "saves": [
+      1190.0,
+      1397.0,
+      1477.0,
+      1583.0,
+      1612.0,
+      1633.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 18:03",
+     "ckpt_age_h": 13.047099955214394,
+     "gain_last": 21.0,
+     "gains": [
+      540.0,
+      207.0,
+      80.0,
+      106.0,
+      29.0,
+      21.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798962225.0,
+     "p": 9.108401491696727,
+     "waves_last_pace": 10,
+     "waves_trend": 12,
+     "finish_trend": 1799127915.0
+    },
+    {
+     "job": 5,
+     "run": "r6c_conventional_external_saasbo_generous_s4",
+     "H": 1826,
+     "day": 0.0,
+     "saves": [],
+     "n_err": 31,
+     "ckpt_saved": null,
+     "ckpt_age_h": null,
+     "gain_last": null,
+     "gains": [],
+     "state": "raises from day 0"
+    },
+    {
+     "job": 6,
+     "run": "r6c_vertical_parallel_saasbo_generous_s5",
+     "H": 1826,
+     "day": 1478.0,
+     "saves": [
+      648.0,
+      666.0,
+      1079.0,
+      1159.0,
+      1282.0,
+      1478.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-25 00:06",
+     "ckpt_age_h": 6.989326948987113,
+     "gain_last": 196.0,
+     "gains": [
+      19.0,
+      18.0,
+      413.0,
+      80.0,
+      123.0,
+      196.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798321019.0,
+     "p": 0.0,
+     "waves_last_pace": 2,
+     "waves_trend": 3,
+     "finish_trend": 1798403884.0
+    }
+   ],
+   "p_median": 4.554200745848363,
+   "sacct": {
+    "cpu_h": 7320.843333333336,
+    "tasks": 129,
+    "first_start": "2026-12-11T06:39:55",
+    "last_end": "2026-12-25T06:55:39",
+    "states": {
+     "COMPLETED": 29,
+     "FAILED": 86,
+     "TIMEOUT": 10,
+     "RUNNING": 3,
+     "CANCELLED": 1
+    }
+   }
+  },
+  {
+   "plan": "saas_max",
+   "hours": 21.0,
+   "cpu_h_planned": null,
+   "jobs": [
+    {
+     "job": 1,
+     "runs": 6,
+     "rows": 1,
+     "queued": "RUNNING",
+     "wave_period_h": 22.004166666666666,
+     "last_wave": "20261224T132050Z"
+    },
+    {
+     "job": 2,
+     "runs": 6,
+     "rows": 1,
+     "queued": "RUNNING",
+     "wave_period_h": 22.003611111111113,
+     "last_wave": "20261224T152029Z"
+    },
+    {
+     "job": 3,
+     "runs": 6,
+     "rows": 1,
+     "queued": "RUNNING",
+     "wave_period_h": 22.003888888888888,
+     "last_wave": "20261224T132049Z"
+    },
+    {
+     "job": 4,
+     "runs": 6,
+     "rows": 1,
+     "queued": "RUNNING",
+     "wave_period_h": 22.995833333333334,
+     "last_wave": "20261224T172126Z"
+    }
+   ],
+   "runs": 24,
+   "rows": 4,
+   "unfinished": [
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_saasbo_generous_s0_saas_max_h-1.0",
+     "H": 1826,
+     "day": 1101.0,
+     "saves": [
+      1034.0,
+      1049.0,
+      1065.0,
+      1080.0,
+      1090.0,
+      1101.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 12:30",
+     "ckpt_age_h": 18.588942483531103,
+     "gain_last": 11.0,
+     "gains": [
+      27.0,
+      15.0,
+      16.0,
+      15.0,
+      10.0,
+      11.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1803343025.0,
+     "p": 8.370624797059,
+     "waves_last_pace": 66,
+     "waves_trend": 148,
+     "finish_trend": 1809838655.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_saasbo_generous_s2_saas_max_h-1.0",
+     "H": 1826,
+     "day": 1259.0,
+     "saves": [
+      1066.0,
+      1119.0,
+      1182.0,
+      1218.0,
+      1243.0,
+      1259.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 11:23",
+     "ckpt_age_h": 19.707438505159484,
+     "gain_last": 16.0,
+     "gains": [
+      89.0,
+      53.0,
+      63.0,
+      36.0,
+      25.0,
+      16.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1800966575.0,
+     "p": 8.839769912274944,
+     "waves_last_pace": 36,
+     "waves_trend": 63,
+     "finish_trend": 1803105380.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_saasbo_generous_s6_saas_max_h-1.0",
+     "H": 1826,
+     "day": 1146.0,
+     "saves": [
+      891.0,
+      943.0,
+      1009.0,
+      1067.0,
+      1105.0,
+      1146.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 11:37",
+     "ckpt_age_h": 19.46926342487335,
+     "gain_last": 41.0,
+     "gains": [
+      100.0,
+      52.0,
+      66.0,
+      58.0,
+      38.0,
+      41.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799461490.0,
+     "p": 1.86804053499899,
+     "waves_last_pace": 17,
+     "waves_trend": 34,
+     "finish_trend": 1800808145.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_saasbo_generous_s2_saas_max_h-0.25",
+     "H": 1826,
+     "day": 808.0,
+     "saves": [
+      454.0,
+      587.0,
+      684.0,
+      808.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 11:24",
+     "ckpt_age_h": 19.688124625086786,
+     "gain_last": 124.0,
+     "gains": [
+      133.0,
+      97.0,
+      124.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798827770.0,
+     "p": 0.2504311952034776,
+     "waves_last_pace": 9,
+     "waves_trend": 33,
+     "finish_trend": 1800728930.0
+    },
+    {
+     "job": 1,
+     "run": "r6c_vertical_parallel_saasbo_generous_s6_saas_max_h-0.25",
+     "H": 1826,
+     "day": 0.0,
+     "saves": [],
+     "n_err": 0,
+     "ckpt_saved": null,
+     "ckpt_age_h": null,
+     "gain_last": null,
+     "gains": [],
+     "state": "not started"
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-1.0",
+     "H": 1826,
+     "day": 0.0,
+     "saves": [],
+     "n_err": 16,
+     "ckpt_saved": null,
+     "ckpt_age_h": null,
+     "gain_last": null,
+     "gains": [],
+     "state": "raises from day 0"
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_saasbo_generous_s3_saas_max_h-1.0",
+     "H": 1826,
+     "day": 810.0,
+     "saves": [
+      668.0,
+      735.0,
+      749.0,
+      766.0,
+      789.0,
+      810.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 14:51",
+     "ckpt_age_h": 16.24905320637756,
+     "gain_last": 21.0,
+     "gains": [
+      53.0,
+      67.0,
+      14.0,
+      17.0,
+      23.0,
+      21.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1802003453.0,
+     "p": 7.724646046177381,
+     "waves_last_pace": 49,
+     "waves_trend": 198,
+     "finish_trend": 1813806190.0
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-1.0",
+     "H": 1826,
+     "day": 0.0,
+     "saves": [],
+     "n_err": 14,
+     "ckpt_saved": null,
+     "ckpt_age_h": null,
+     "gain_last": null,
+     "gains": [],
+     "state": "raises from day 0"
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-0.25",
+     "H": 1826,
+     "day": 0.0,
+     "saves": [],
+     "n_err": 14,
+     "ckpt_saved": null,
+     "ckpt_age_h": null,
+     "gain_last": null,
+     "gains": [],
+     "state": "raises from day 0"
+    },
+    {
+     "job": 2,
+     "run": "r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-0.25",
+     "H": 1826,
+     "day": 0.0,
+     "saves": [],
+     "n_err": 13,
+     "ckpt_saved": null,
+     "ckpt_age_h": null,
+     "gain_last": null,
+     "gains": [],
+     "state": "raises from day 0"
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_saasbo_generous_s11_saas_max_h-1.0",
+     "H": 1826,
+     "day": 736.0,
+     "saves": [
+      650.0,
+      674.0,
+      699.0,
+      716.0,
+      728.0,
+      736.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 11:58",
+     "ckpt_age_h": 19.120873180561595,
+     "gain_last": 8.0,
+     "gains": [
+      25.0,
+      24.0,
+      25.0,
+      17.0,
+      12.0,
+      8.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1808967153.0,
+     "p": 10.766999464355855,
+     "waves_last_pace": 137,
+     "waves_trend": null,
+     "finish_trend": null
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_saasbo_generous_s4_saas_max_h-1.0",
+     "H": 1826,
+     "day": 729.0,
+     "saves": [
+      580.0,
+      609.0,
+      646.0,
+      686.0,
+      708.0,
+      729.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 12:28",
+     "ckpt_age_h": 18.629710223674774,
+     "gain_last": 21.0,
+     "gains": [
+      24.0,
+      29.0,
+      37.0,
+      40.0,
+      22.0,
+      21.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1802313177.0,
+     "p": 2.187293362387624,
+     "waves_last_pace": 53,
+     "waves_trend": 267,
+     "finish_trend": 1819264973.0
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_saasbo_generous_s8_saas_max_h-1.0",
+     "H": 1826,
+     "day": 709.0,
+     "saves": [
+      637.0,
+      653.0,
+      665.0,
+      681.0,
+      699.0,
+      709.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 11:46",
+     "ckpt_age_h": 19.317549429072272,
+     "gain_last": 10.0,
+     "gains": [
+      19.0,
+      16.0,
+      12.0,
+      16.0,
+      18.0,
+      10.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1806986803.0,
+     "p": 2.3217828134473755,
+     "waves_last_pace": 112,
+     "waves_trend": null,
+     "finish_trend": null
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_saasbo_generous_s4_saas_max_h-0.25",
+     "H": 1826,
+     "day": 452.0,
+     "saves": [
+      318.0,
+      420.0,
+      452.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 11:25",
+     "ckpt_age_h": 19.681121698154342,
+     "gain_last": 32.0,
+     "gains": [
+      102.0,
+      32.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1801521037.0,
+     "p": null,
+     "waves_last_pace": 43,
+     "waves_trend": null,
+     "finish_trend": null
+    },
+    {
+     "job": 3,
+     "run": "r6c_vertical_parallel_saasbo_generous_s8_saas_max_h-0.25",
+     "H": 1826,
+     "day": 0.0,
+     "saves": [],
+     "n_err": 0,
+     "ckpt_saved": null,
+     "ckpt_age_h": null,
+     "gain_last": null,
+     "gains": [],
+     "state": "not started"
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_saasbo_generous_s1_saas_max_h-1.0",
+     "H": 1826,
+     "day": 941.0,
+     "saves": [
+      640.0,
+      686.0,
+      792.0,
+      842.0,
+      893.0,
+      941.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 15:56",
+     "ckpt_age_h": 15.163744221263462,
+     "gain_last": 48.0,
+     "gains": [
+      10.0,
+      46.0,
+      106.0,
+      50.0,
+      51.0,
+      48.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1799698616.0,
+     "p": 0.6592579750852322,
+     "waves_last_pace": 19,
+     "waves_trend": 55,
+     "finish_trend": 1802678876.0
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_saasbo_generous_s5_saas_max_h-1.0",
+     "H": 1826,
+     "day": 702.0,
+     "saves": [
+      641.0,
+      655.0,
+      676.0,
+      686.0,
+      694.0,
+      702.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 15:50",
+     "ckpt_age_h": 15.266126345660952,
+     "gain_last": 8.0,
+     "gains": [
+      7.0,
+      14.0,
+      21.0,
+      10.0,
+      8.0,
+      8.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1809798386.0,
+     "p": 10.700048174665104,
+     "waves_last_pace": 141,
+     "waves_trend": null,
+     "finish_trend": null
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_saasbo_generous_s9_saas_max_h-1.0",
+     "H": 1826,
+     "day": 936.0,
+     "saves": [
+      835.0,
+      850.0,
+      890.0,
+      903.0,
+      921.0,
+      936.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 16:45",
+     "ckpt_age_h": 14.337267613874541,
+     "gain_last": 15.0,
+     "gains": [
+      19.0,
+      15.0,
+      40.0,
+      13.0,
+      18.0,
+      15.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1803092801.0,
+     "p": 3.044642025089908,
+     "waves_last_pace": 60,
+     "waves_trend": 181,
+     "finish_trend": 1813109786.0
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_saasbo_generous_s5_saas_max_h-0.25",
+     "H": 1826,
+     "day": 1267.0,
+     "saves": [
+      438.0,
+      534.0,
+      564.0,
+      1024.0,
+      1267.0
+     ],
+     "n_err": 0,
+     "ckpt_saved": "2026-12-24 15:25",
+     "ckpt_age_h": 15.670570041735967,
+     "gain_last": 243.0,
+     "gains": [
+      96.0,
+      30.0,
+      460.0,
+      243.0
+     ],
+     "state": "advancing",
+     "finish_last_pace": 1798374056.0,
+     "p": 0.0,
+     "waves_last_pace": 3,
+     "waves_trend": 4,
+     "finish_trend": 1798456841.0
+    },
+    {
+     "job": 4,
+     "run": "r6c_vertical_parallel_saasbo_generous_s9_saas_max_h-0.25",
+     "H": 1826,
+     "day": 0.0,
+     "saves": [],
+     "n_err": 0,
+     "ckpt_saved": null,
+     "ckpt_age_h": null,
+     "gain_last": null,
+     "gains": [],
+     "state": "not started"
+    }
+   ],
+   "p_median": 2.6832124192686417,
+   "sacct": {
+    "cpu_h": 4985.049999999999,
+    "tasks": 64,
+    "first_start": "2026-12-11T05:53:44",
+    "last_end": "2026-12-24T16:45:53",
+    "states": {
+     "FAILED": 20,
+     "COMPLETED": 39,
+     "TIMEOUT": 1,
+     "RUNNING": 4
+    }
+   }
+  },
+  {
+   "plan": "saas_bofn",
+   "hours": 22.0,
+   "cpu_h_planned": null,
+   "jobs": [
+    {
+     "job": 1,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T064726Z"
+    },
+    {
+     "job": 2,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T064727Z"
+    },
+    {
+     "job": 3,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T064529Z"
+    }
+   ],
+   "runs": 12,
+   "rows": 12,
+   "unfinished": [],
+   "p_median": 0.0,
+   "sacct": {
+    "cpu_h": 460.2099999999999,
+    "tasks": 6,
+    "first_start": "2026-12-11T07:00:40",
+    "last_end": "2026-12-13T02:29:25",
+    "states": {
+     "COMPLETED": 6
+    }
+   }
+  },
+  {
+   "plan": "tier2_orc",
+   "hours": 22.0,
+   "cpu_h_planned": null,
+   "jobs": [
+    {
+     "job": 1,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T084124Z"
+    },
+    {
+     "job": 2,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T034132Z"
+    },
+    {
+     "job": 3,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T064117Z"
+    },
+    {
+     "job": 4,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T074139Z"
+    },
+    {
+     "job": 5,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T044115Z"
+    },
+    {
+     "job": 6,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T074121Z"
+    },
+    {
+     "job": 7,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T074242Z"
+    },
+    {
+     "job": 8,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T104404Z"
+    },
+    {
+     "job": 9,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T094113Z"
+    },
+    {
+     "job": 10,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T034131Z"
+    },
+    {
+     "job": 11,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T044102Z"
+    },
+    {
+     "job": 12,
+     "runs": 10,
+     "rows": 10,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T044107Z"
+    },
+    {
+     "job": 13,
+     "runs": 10,
+     "rows": 10,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T044114Z"
+    },
+    {
+     "job": 14,
+     "runs": 10,
+     "rows": 10,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T054144Z"
+    },
+    {
+     "job": 15,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T044225Z"
+    },
+    {
+     "job": 16,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T044121Z"
+    },
+    {
+     "job": 17,
+     "runs": 11,
+     "rows": 11,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T044127Z"
+    },
+    {
+     "job": 18,
+     "runs": 10,
+     "rows": 10,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T074122Z"
+    },
+    {
+     "job": 19,
+     "runs": 10,
+     "rows": 10,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T074117Z"
+    },
+    {
+     "job": 20,
+     "runs": 10,
+     "rows": 10,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T084448Z"
+    },
+    {
+     "job": 21,
+     "runs": 10,
+     "rows": 10,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T044227Z"
+    }
+   ],
+   "runs": 224,
+   "rows": 224,
+   "unfinished": [],
+   "p_median": 0.0,
+   "sacct": {
+    "cpu_h": 7101.222222222222,
+    "tasks": 125,
+    "first_start": "2026-12-11T06:57:43",
+    "last_end": "2026-12-15T23:11:32",
+    "states": {
+     "CANCELLED": 14,
+     "OUT_OF_MEMORY": 17,
+     "COMPLETED": 88,
+     "FAILED": 6
+    }
+   }
+  },
+  {
+   "plan": "tier3_orc",
+   "hours": 22.0,
+   "cpu_h_planned": null,
+   "jobs": [
+    {
+     "job": 1,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T100056Z"
+    },
+    {
+     "job": 2,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T070103Z"
+    },
+    {
+     "job": 3,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T075653Z"
+    },
+    {
+     "job": 4,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T090054Z"
+    },
+    {
+     "job": 5,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T070059Z"
+    },
+    {
+     "job": 6,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T072242Z"
+    },
+    {
+     "job": 7,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T070103Z"
+    },
+    {
+     "job": 8,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T075758Z"
+    },
+    {
+     "job": 9,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T071652Z"
+    },
+    {
+     "job": 10,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T075901Z"
+    },
+    {
+     "job": 11,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T080701Z"
+    },
+    {
+     "job": 12,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T073031Z"
+    },
+    {
+     "job": 13,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T073032Z"
+    },
+    {
+     "job": 14,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T073027Z"
+    },
+    {
+     "job": 15,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T080730Z"
+    },
+    {
+     "job": 16,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T073811Z"
+    }
+   ],
+   "runs": 64,
+   "rows": 64,
+   "unfinished": [],
+   "p_median": 0.0,
+   "sacct": {
+    "cpu_h": 2910.0388888888883,
+    "tasks": 57,
+    "first_start": "2026-12-11T07:38:53",
+    "last_end": "2026-12-14T01:42:31",
+    "states": {
+     "CANCELLED": 16,
+     "OUT_OF_MEMORY": 2,
+     "COMPLETED": 39
+    }
+   }
+  },
+  {
+   "plan": "tier4_orc",
+   "hours": 22.0,
+   "cpu_h_planned": null,
+   "jobs": [
+    {
+     "job": 1,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T105126Z"
+    },
+    {
+     "job": 2,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T095544Z"
+    },
+    {
+     "job": 3,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T105046Z"
+    },
+    {
+     "job": 4,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T125054Z"
+    },
+    {
+     "job": 5,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T045214Z"
+    },
+    {
+     "job": 6,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T045103Z"
+    },
+    {
+     "job": 7,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T045104Z"
+    },
+    {
+     "job": 8,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T045114Z"
+    },
+    {
+     "job": 9,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T095139Z"
+    },
+    {
+     "job": 10,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T075056Z"
+    },
+    {
+     "job": 11,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T045131Z"
+    },
+    {
+     "job": 12,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T080029Z"
+    },
+    {
+     "job": 13,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T065111Z"
+    },
+    {
+     "job": 14,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261214T065108Z"
+    },
+    {
+     "job": 15,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T045129Z"
+    },
+    {
+     "job": 16,
+     "runs": 8,
+     "rows": 8,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261215T045134Z"
+    }
+   ],
+   "runs": 128,
+   "rows": 128,
+   "unfinished": [],
+   "p_median": 0.0,
+   "sacct": {
+    "cpu_h": 5380.423333333333,
+    "tasks": 93,
+    "first_start": "2026-12-11T07:15:01",
+    "last_end": "2026-12-15T12:37:00",
+    "states": {
+     "CANCELLED": 16,
+     "OUT_OF_MEMORY": 9,
+     "COMPLETED": 68
+    }
+   }
+  },
+  {
+   "plan": "tier5_orc",
+   "hours": 22.0,
+   "cpu_h_planned": null,
+   "jobs": [
+    {
+     "job": 1,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T065545Z"
+    },
+    {
+     "job": 2,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T071649Z"
+    },
+    {
+     "job": 3,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T080852Z"
+    },
+    {
+     "job": 4,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T073553Z"
+    },
+    {
+     "job": 5,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T073744Z"
+    },
+    {
+     "job": 6,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261212T065610Z"
+    },
+    {
+     "job": 7,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T074240Z"
+    },
+    {
+     "job": 8,
+     "runs": 4,
+     "rows": 4,
+     "queued": null,
+     "wave_period_h": null,
+     "last_wave": "20261213T075546Z"
+    }
+   ],
+   "runs": 32,
+   "rows": 32,
+   "unfinished": [],
+   "p_median": 0.0,
+   "sacct": {
+    "cpu_h": 1547.6166666666668,
+    "tasks": 36,
+    "first_start": "2026-12-11T07:22:20",
+    "last_end": "2026-12-13T23:26:33",
+    "states": {
+     "CANCELLED": 8,
+     "FAILED": 6,
+     "COMPLETED": 22
+    }
+   }
+  }
+ ]
+}
