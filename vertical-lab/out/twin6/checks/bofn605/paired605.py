@@ -340,6 +340,10 @@ def figure_common(runs, path, camp="flaime_al"):
                 if vs:
                     ax.scatter([x] * len(vs), vs, s=36, color=P7.COLOR[a], edgecolor="white", linewidth=1.5, zorder=3)
                     ax.plot([x - 0.22, x + 0.22], [np.mean(vs)] * 2, color="#191919", lw=2, zorder=4)
+                nc = sum(1 for r in runs if r["lab"] == lab and r["policy"] == a and r.get("status") == "crashed")
+                if nc:                                        # a crashed run has no record to show: say so
+                    ax.text(x, 0.97, f"{nc} crashed", transform=ax.get_xaxis_transform(), ha="center", va="top",
+                            fontsize=6.5, color="#666666")
             ax.set_xticks(range(len(arms)))
             ax.set_xlim(-0.5, len(arms) - 0.5)
             ax.set_xticklabels([P7.LABEL[a] for a in arms], fontsize=7.5, color="#191919")
@@ -400,8 +404,10 @@ def curves(runs, path):
             ax.set_axisbelow(True)
             if i == 0 and j == 0:
                 ax.legend(fontsize=6.5, frameon=False, ncol=2, loc="upper left")
+    crashed = [f"{P7.LABEL[r['policy']]} s{r['seed']} ({P7.LAB_LABEL[r['lab']]})" for r in runs if r.get("status") == "crashed"]
     fig.suptitle("Best true utility of a new alloy against the simulated day. Solid: seed 0, dashed: seed 1;\n"
-                 "a bar marks a run that stopped at its deadline. Simulated.",
+                 "a bar marks a run that stopped at its deadline" + (f"; crashed, so not shown: {', '.join(crashed)}"
+                                                                     if crashed else "") + ". Simulated.",
                  fontsize=8.5, color="#191919", x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(path)

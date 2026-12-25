@@ -1,0 +1,11670 @@
+{
+ "runs": [
+  {
+   "name": "conventional_bofn7_s0",
+   "lab": "conventional",
+   "policy": "bofn7",
+   "seed": 0,
+   "status": "done",
+   "queue": {
+    "status": "done"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.7703685179825671,
+     "n_tested": 58,
+     "n_started": 101,
+     "n_results": 59,
+     "n_failed": 34,
+     "n_inflight": 8,
+     "n_lots": 101,
+     "failed_per_tested": 0.5862068965517241,
+     "lots_per_tested": 1.7413793103448276,
+     "bound_share": 0.20297029702970298,
+     "any_bound_share": 0.8316831683168316,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7723,
+     "T2_seed": 0.8219,
+     "oracle_seed": 0.8714,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": 148.65,
+     "T2_day_r6": 148.65,
+     "first_above_0": 148.65,
+     "policy_counts": {
+      "decisions": 137,
+      "picks": 411,
+      "polished": 397,
+      "ga_only": 14,
+      "none": 0,
+      "off_grid": 1,
+      "evals": 848708,
+      "failed": 34,
+      "inflight": 11,
+      "stale_private": 0,
+      "fit": 228,
+      "cond": 180,
+      "rebuild": 0,
+      "made_fit": 15,
+      "reuse": 143,
+      "reuse_cands": 84762,
+      "sims_asked": 101,
+      "sims_rejected": 0,
+      "net_skipped": 1,
+      "old_start": 338,
+      "replan_held": 41
+     },
+     "decisions": {
+      "searches": 137,
+      "first_day": 109.5417,
+      "last_day": 364.4167,
+      "per_day": 0.5375183913683178,
+      "per_day_last60": 0.6,
+      "wall_s_median": 41.6136,
+      "updates": {
+       "fit": 243,
+       "same": 810,
+       "cond": 180
+      },
+      "pick_edge_share": 0.9464720194647201
+     },
+     "recommended_true": 0.770369,
+     "recommended_obs": 0.8239745150861355,
+     "reprints": {
+      "n": 0,
+      "n_tested": 0,
+      "best_true_multi_test": 0.0
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 1,
+     "n_started": 21,
+     "n_results": 2,
+     "n_failed": 7,
+     "n_inflight": 12,
+     "n_lots": 21,
+     "failed_per_tested": 7.0,
+     "lots_per_tested": 21.0,
+     "bound_share": 0.0873015873015873,
+     "any_bound_share": 0.38095238095238093,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.5692,
+     "T2_seed": 0.6634,
+     "oracle_seed": 0.7577,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 0,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0,
+      "fit": 0,
+      "cond": 0,
+      "rebuild": 0,
+      "made_fit": 0,
+      "reuse": 0,
+      "reuse_cands": 0,
+      "sims_asked": 21,
+      "sims_rejected": 0,
+      "net_skipped": 0,
+      "old_start": 1795
+     },
+     "decisions": null,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0
+    }
+   },
+   "cpu_s": 4003.5,
+   "wall_s": 8391.4,
+   "run_id": "r6c_conventional_external_bofn7_generous_s0_a7-edge,lots,targets",
+   "al_failed_by_step": {
+    "atomize": 7,
+    "print: cracks": 4,
+    "powder": 11,
+    "print: both": 1,
+    "print: density": 11
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 9,
+    "print: density | settings": 7,
+    "atomize | composition": 5,
+    "print: cracks | composition": 4,
+    "print: density | scatter": 4,
+    "atomize | chance": 2,
+    "powder | chance": 2,
+    "print: both | composition": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 31,
+    "above 0": 20,
+    "burden or strength": 1,
+    "cracks": 7
+   },
+   "curves": {
+    "flaime_al": [
+     [
+      102.4,
+      97018.49,
+      0.0
+     ],
+     [
+      105.442,
+      97289.74,
+      0.0
+     ],
+     [
+      133.544,
+      102742.9,
+      0.0
+     ],
+     [
+      141.4,
+      110863.62,
+      0.0
+     ],
+     [
+      148.65,
+      113706.39,
+      0.6989
+     ],
+     [
+      151.4,
+      114250.07,
+      0.6989
+     ],
+     [
+      151.525,
+      114250.07,
+      0.6989
+     ],
+     [
+      155.4,
+      116188.42,
+      0.6989
+     ],
+     [
+      169.4,
+      121374.2,
+      0.6989
+     ],
+     [
+      176.4,
+      127147.28,
+      0.6989
+     ],
+     [
+      176.65,
+      127147.28,
+      0.6989
+     ],
+     [
+      178.431,
+      127419.45,
+      0.6989
+     ],
+     [
+      185.425,
+      131833.57,
+      0.6989
+     ],
+     [
+      192.4,
+      133845.6,
+      0.6989
+     ],
+     [
+      199.65,
+      137362.45,
+      0.6989
+     ],
+     [
+      203.442,
+      140901.76,
+      0.6989
+     ],
+     [
+      204.442,
+      141174.26,
+      0.6989
+     ],
+     [
+      211.442,
+      143992.85,
+      0.6989
+     ],
+     [
+      214.525,
+      144265.46,
+      0.6989
+     ],
+     [
+      218.4,
+      147808.69,
+      0.6989
+     ],
+     [
+      227.525,
+      152091.31,
+      0.6989
+     ],
+     [
+      231.4,
+      153248.16,
+      0.6989
+     ],
+     [
+      235.525,
+      154428.45,
+      0.6989
+     ],
+     [
+      245.4,
+      159205.39,
+      0.6989
+     ],
+     [
+      245.525,
+      159205.39,
+      0.6989
+     ],
+     [
+      249.525,
+      159501.4,
+      0.6989
+     ],
+     [
+      253.4,
+      164884.36,
+      0.7273
+     ],
+     [
+      259.4,
+      167667.66,
+      0.7273
+     ],
+     [
+      263.442,
+      167986.87,
+      0.7273
+     ],
+     [
+      266.483,
+      173375.26,
+      0.7273
+     ],
+     [
+      266.525,
+      173375.26,
+      0.7292
+     ],
+     [
+      277.65,
+      174167.63,
+      0.7292
+     ],
+     [
+      287.65,
+      181515.56,
+      0.7292
+     ],
+     [
+      288.4,
+      181515.56,
+      0.7582
+     ],
+     [
+      291.4,
+      181789.13,
+      0.7582
+     ],
+     [
+      291.442,
+      181789.13,
+      0.7582
+     ],
+     [
+      294.442,
+      182928.17,
+      0.7582
+     ],
+     [
+      298.4,
+      184364.07,
+      0.7582
+     ],
+     [
+      298.525,
+      184364.07,
+      0.7582
+     ],
+     [
+      305.4,
+      186439.0,
+      0.7582
+     ],
+     [
+      308.4,
+      186735.83,
+      0.7582
+     ],
+     [
+      309.4,
+      187009.63,
+      0.7582
+     ],
+     [
+      319.525,
+      191265.0,
+      0.7582
+     ],
+     [
+      322.4,
+      194015.69,
+      0.7582
+     ],
+     [
+      323.4,
+      195203.38,
+      0.7582
+     ],
+     [
+      330.442,
+      197938.64,
+      0.7582
+     ],
+     [
+      330.65,
+      197961.76,
+      0.7582
+     ],
+     [
+      333.4,
+      198235.86,
+      0.7582
+     ],
+     [
+      336.525,
+      202457.71,
+      0.7582
+     ],
+     [
+      337.4,
+      204575.22,
+      0.7616
+     ],
+     [
+      340.65,
+      205123.59,
+      0.7662
+     ],
+     [
+      343.525,
+      206712.54,
+      0.7672
+     ],
+     [
+      346.4,
+      207009.95,
+      0.7672
+     ],
+     [
+      351.4,
+      210659.21,
+      0.7672
+     ],
+     [
+      353.4,
+      210933.56,
+      0.7704
+     ],
+     [
+      354.525,
+      211254.24,
+      0.7704
+     ],
+     [
+      360.421,
+      215311.34,
+      0.7704
+     ],
+     [
+      361.4,
+      215585.79,
+      0.7704
+     ]
+    ],
+    "onr_cu": [
+     [
+      325.792,
+      162388.48,
+      0.0
+     ]
+    ]
+   },
+   "days_run": 365.0,
+   "stopped": null,
+   "at_common_day": {
+    "flaime_al": {
+     "day": 365.0,
+     "best_true": 0.7704,
+     "recommended_true": 0.770369,
+     "recommended_obs": 0.8239745150861355,
+     "n_tested": 58,
+     "n_started": 101,
+     "n_failed": 34,
+     "n_inflight": 8,
+     "n_lots": 101,
+     "failed_per_tested": 0.5862068965517241,
+     "lots_per_tested": 1.7413793103448276,
+     "bound_share": 0.20297029702970298,
+     "repeat_lot_share": 0.0
+    },
+    "onr_cu": {
+     "day": 365.0,
+     "best_true": 0.0,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0,
+     "n_tested": 1,
+     "n_started": 21,
+     "n_failed": 7,
+     "n_inflight": 12,
+     "n_lots": 21,
+     "failed_per_tested": 7.0,
+     "lots_per_tested": 21.0,
+     "bound_share": 0.0873015873015873,
+     "repeat_lot_share": 0.0
+    }
+   },
+   "patches": {
+    "bofn7": "registered in bench6.make_policies",
+    "calphad7": "calphad7-1",
+    "shift_K": 70.0,
+    "kappa_rms": 0.3,
+    "argv": [
+     "conventional",
+     "bofn7",
+     "0",
+     "365",
+     "/tmp/runs605/rows/conventional_bofn7_s0",
+     "a7=edge,lots,targets"
+    ]
+   }
+  },
+  {
+   "name": "conventional_bofn7_s1",
+   "lab": "conventional",
+   "policy": "bofn7",
+   "seed": 1,
+   "status": "done",
+   "queue": {
+    "status": "done"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.7657828483679247,
+     "n_tested": 59,
+     "n_started": 102,
+     "n_results": 61,
+     "n_failed": 34,
+     "n_inflight": 7,
+     "n_lots": 102,
+     "failed_per_tested": 0.576271186440678,
+     "lots_per_tested": 1.728813559322034,
+     "bound_share": 0.10049019607843138,
+     "any_bound_share": 0.5686274509803921,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7375,
+     "T2_seed": 0.7813,
+     "oracle_seed": 0.8252,
+     "above_oracle": false,
+     "T1_day_seed": 157.452,
+     "T2_day_seed": null,
+     "T1_day_r6": 154.4,
+     "T2_day_r6": 154.4,
+     "first_above_0": 154.4,
+     "policy_counts": {
+      "decisions": 137,
+      "picks": 411,
+      "polished": 396,
+      "ga_only": 15,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 867900,
+      "failed": 34,
+      "inflight": 10,
+      "stale_private": 0,
+      "fit": 228,
+      "cond": 192,
+      "rebuild": 0,
+      "made_fit": 15,
+      "reuse": 103,
+      "reuse_cands": 79686,
+      "sims_asked": 102,
+      "sims_rejected": 0,
+      "net_skipped": 0,
+      "old_start": 391,
+      "replan_held": 38
+     },
+     "decisions": {
+      "searches": 137,
+      "first_day": 109.5417,
+      "last_day": 364.5417,
+      "per_day": 0.5372549019607843,
+      "per_day_last60": 0.5166666666666667,
+      "wall_s_median": 47.8416,
+      "updates": {
+       "fit": 243,
+       "same": 798,
+       "cond": 192
+      },
+      "pick_edge_share": 0.6326034063260341
+     },
+     "recommended_true": 0.0,
+     "recommended_obs": 0.848292347370964,
+     "reprints": {
+      "n": 2,
+      "n_tested": 1,
+      "best_true_multi_test": 0.0
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.4174006466919106,
+     "n_tested": 3,
+     "n_started": 22,
+     "n_results": 3,
+     "n_failed": 8,
+     "n_inflight": 11,
+     "n_lots": 22,
+     "failed_per_tested": 2.6666666666666665,
+     "lots_per_tested": 7.333333333333333,
+     "bound_share": 0.08333333333333333,
+     "any_bound_share": 0.4090909090909091,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.5429,
+     "T2_seed": 0.6657,
+     "oracle_seed": 0.7886,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": 275.103,
+     "policy_counts": {
+      "decisions": 6,
+      "picks": 18,
+      "polished": 18,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 26237,
+      "failed": 8,
+      "inflight": 12,
+      "stale_private": 0,
+      "fit": 15,
+      "cond": 4,
+      "rebuild": 0,
+      "made_fit": 2,
+      "reuse": 0,
+      "reuse_cands": 0,
+      "sims_asked": 22,
+      "sims_rejected": 0,
+      "net_skipped": 1,
+      "old_start": 1744
+     },
+     "decisions": {
+      "searches": 6,
+      "first_day": 333.5417,
+      "last_day": 358.5417,
+      "per_day": 0.24,
+      "per_day_last60": 0.1,
+      "wall_s_median": 11.44095,
+      "updates": {
+       "fit": 17,
+       "same": 51,
+       "cond": 4
+      },
+      "pick_edge_share": 0.2222222222222222
+     },
+     "recommended_true": 0.417401,
+     "recommended_obs": 0.41500233817144205
+    }
+   },
+   "cpu_s": 4375.4,
+   "wall_s": 8830.2,
+   "run_id": "r6c_conventional_external_bofn7_generous_s1_a7-edge,lots,targets",
+   "al_failed_by_step": {
+    "powder": 12,
+    "atomize": 7,
+    "print: both": 1,
+    "print: cracks": 1,
+    "print: density": 13
+   },
+   "al_failed_by_step_cause": {
+    "print: density | settings": 11,
+    "powder | settings": 9,
+    "atomize | composition": 5,
+    "powder | chance": 3,
+    "atomize | chance": 2,
+    "print: both | composition": 1,
+    "print: cracks | composition": 1,
+    "print: density | composition": 1,
+    "print: density | scatter": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 34,
+    "cracks": 11,
+    "above 0": 16
+   },
+   "curves": {
+    "flaime_al": [
+     [
+      109.4,
+      95781.76,
+      0.0
+     ],
+     [
+      133.525,
+      107989.37,
+      0.0
+     ],
+     [
+      140.483,
+      109539.27,
+      0.0
+     ],
+     [
+      144.4,
+      109856.57,
+      0.0
+     ],
+     [
+      148.65,
+      111635.42,
+      0.0
+     ],
+     [
+      154.4,
+      113664.4,
+      0.6946
+     ],
+     [
+      157.452,
+      114027.52,
+      0.7589
+     ],
+     [
+      161.502,
+      115155.72,
+      0.7589
+     ],
+     [
+      169.65,
+      120700.21,
+      0.7658
+     ],
+     [
+      169.675,
+      120700.21,
+      0.7658
+     ],
+     [
+      172.4,
+      120972.31,
+      0.7658
+     ],
+     [
+      179.4,
+      125713.2,
+      0.7658
+     ],
+     [
+      182.442,
+      126843.03,
+      0.7658
+     ],
+     [
+      186.425,
+      127973.03,
+      0.7658
+     ],
+     [
+      190.483,
+      131599.52,
+      0.7658
+     ],
+     [
+      204.4,
+      136513.16,
+      0.7658
+     ],
+     [
+      205.65,
+      136513.16,
+      0.7658
+     ],
+     [
+      207.4,
+      136785.69,
+      0.7658
+     ],
+     [
+      214.4,
+      139604.41,
+      0.7658
+     ],
+     [
+      218.442,
+      144111.42,
+      0.7658
+     ],
+     [
+      218.65,
+      144111.42,
+      0.7658
+     ],
+     [
+      220.4,
+      144384.11,
+      0.7658
+     ],
+     [
+      234.671,
+      147780.13,
+      0.7658
+     ],
+     [
+      238.442,
+      148937.52,
+      0.7658
+     ],
+     [
+      238.467,
+      148937.52,
+      0.7658
+     ],
+     [
+      239.65,
+      150095.02,
+      0.7658
+     ],
+     [
+      242.4,
+      150390.94,
+      0.7658
+     ],
+     [
+      246.525,
+      152411.06,
+      0.7658
+     ],
+     [
+      249.4,
+      152707.08,
+      0.7658
+     ],
+     [
+      260.525,
+      161352.3,
+      0.7658
+     ],
+     [
+      262.4,
+      161625.51,
+      0.7658
+     ],
+     [
+      267.525,
+      163625.86,
+      0.7658
+     ],
+     [
+      270.4,
+      163922.17,
+      0.7658
+     ],
+     [
+      277.525,
+      165992.66,
+      0.7658
+     ],
+     [
+      288.4,
+      173027.04,
+      0.7658
+     ],
+     [
+      291.525,
+      173300.61,
+      0.7658
+     ],
+     [
+      295.4,
+      177872.99,
+      0.7658
+     ],
+     [
+      296.4,
+      177872.99,
+      0.7658
+     ],
+     [
+      298.4,
+      178146.65,
+      0.7658
+     ],
+     [
+      302.442,
+      180893.01,
+      0.7658
+     ],
+     [
+      304.442,
+      181166.75,
+      0.7658
+     ],
+     [
+      309.4,
+      183755.92,
+      0.7658
+     ],
+     [
+      318.4,
+      187641.43,
+      0.7658
+     ],
+     [
+      319.4,
+      187915.35,
+      0.7658
+     ],
+     [
+      323.525,
+      191961.77,
+      0.7658
+     ],
+     [
+      329.452,
+      196871.13,
+      0.7658
+     ],
+     [
+      329.525,
+      196871.13,
+      0.7658
+     ],
+     [
+      330.4,
+      197145.19,
+      0.7658
+     ],
+     [
+      336.65,
+      200196.18,
+      0.7658
+     ],
+     [
+      337.525,
+      201064.67,
+      0.7658
+     ],
+     [
+      338.4,
+      201087.8,
+      0.7658
+     ],
+     [
+      340.525,
+      201361.98,
+      0.7658
+     ],
+     [
+      343.4,
+      204163.44,
+      0.7658
+     ],
+     [
+      344.4,
+      206130.25,
+      0.7658
+     ],
+     [
+      347.525,
+      206427.67,
+      0.7658
+     ],
+     [
+      351.425,
+      209207.62,
+      0.7658
+     ],
+     [
+      357.452,
+      212097.76,
+      0.7658
+     ],
+     [
+      357.525,
+      212097.76,
+      0.7658
+     ],
+     [
+      361.4,
+      213311.68,
+      0.7658
+     ]
+    ],
+    "onr_cu": [
+     [
+      218.928,
+      115447.78,
+      0.0
+     ],
+     [
+      275.103,
+      154697.5,
+      0.4174
+     ],
+     [
+      330.302,
+      157873.98,
+      0.4174
+     ]
+    ]
+   },
+   "days_run": 365.0,
+   "stopped": null,
+   "at_common_day": {
+    "flaime_al": {
+     "day": 365.0,
+     "best_true": 0.7658,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.848292347370964,
+     "n_tested": 59,
+     "n_started": 102,
+     "n_failed": 34,
+     "n_inflight": 7,
+     "n_lots": 102,
+     "failed_per_tested": 0.576271186440678,
+     "lots_per_tested": 1.728813559322034,
+     "bound_share": 0.10049019607843138,
+     "repeat_lot_share": 0.0
+    },
+    "onr_cu": {
+     "day": 365.0,
+     "best_true": 0.4174,
+     "recommended_true": 0.417401,
+     "recommended_obs": 0.41500233817144205,
+     "n_tested": 3,
+     "n_started": 22,
+     "n_failed": 8,
+     "n_inflight": 11,
+     "n_lots": 22,
+     "failed_per_tested": 2.6666666666666665,
+     "lots_per_tested": 7.333333333333333,
+     "bound_share": 0.08333333333333333,
+     "repeat_lot_share": 0.0
+    }
+   },
+   "patches": {
+    "bofn7": "registered in bench6.make_policies",
+    "calphad7": "calphad7-1",
+    "shift_K": 70.0,
+    "kappa_rms": 0.3,
+    "argv": [
+     "conventional",
+     "bofn7",
+     "1",
+     "365",
+     "/tmp/runs605/rows/conventional_bofn7_s1",
+     "a7=edge,lots,targets"
+    ]
+   }
+  },
+  {
+   "name": "conventional_gpbo7_s0",
+   "lab": "conventional",
+   "policy": "gpbo7",
+   "seed": 0,
+   "status": "done",
+   "queue": {
+    "status": "done"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.7557494345977157,
+     "n_tested": 44,
+     "n_started": 98,
+     "n_results": 44,
+     "n_failed": 48,
+     "n_inflight": 6,
+     "n_lots": 98,
+     "failed_per_tested": 1.0909090909090908,
+     "lots_per_tested": 2.227272727272727,
+     "bound_share": 0.1875,
+     "any_bound_share": 0.7448979591836735,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7723,
+     "T2_seed": 0.8219,
+     "oracle_seed": 0.8714,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": 123.4,
+     "T2_day_r6": 280.692,
+     "first_above_0": 123.4,
+     "policy_counts": {
+      "decisions": 99,
+      "picks": 297,
+      "polished": 294,
+      "ga_only": 3,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 468292,
+      "failed": 48,
+      "inflight": 9,
+      "stale_private": 0,
+      "fit": 66,
+      "cond": 72,
+      "rebuild": 0,
+      "made_fit": 13,
+      "old_start": 443,
+      "replan_held": 30
+     },
+     "decisions": {
+      "searches": 99,
+      "first_day": 130.5417,
+      "last_day": 361.5417,
+      "per_day": 0.42857142857142855,
+      "per_day_last60": 0.4666666666666667,
+      "wall_s_median": 24.2214,
+      "updates": {
+       "fit": 79,
+       "same": 344,
+       "cond": 72
+      },
+      "pick_edge_share": 0.9259259259259259
+     },
+     "recommended_true": 0.0,
+     "recommended_obs": 0.7447299534051863,
+     "reprints": {
+      "n": 0,
+      "n_tested": 0,
+      "best_true_multi_test": 0.0
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 0,
+     "n_started": 22,
+     "n_results": 1,
+     "n_failed": 7,
+     "n_inflight": 14,
+     "n_lots": 22,
+     "failed_per_tested": null,
+     "lots_per_tested": null,
+     "bound_share": 0.1212121212121212,
+     "any_bound_share": 0.5,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.5692,
+     "T2_seed": 0.6634,
+     "oracle_seed": 0.7577,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 0,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0,
+      "fit": 0,
+      "cond": 0,
+      "rebuild": 0,
+      "made_fit": 0,
+      "old_start": 1735
+     },
+     "decisions": null,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0
+    }
+   },
+   "cpu_s": 2149.6,
+   "wall_s": 6227.6,
+   "run_id": "r6c_conventional_external_gpbo7_generous_s0_a7-edge,lots,targets",
+   "al_failed_by_step": {
+    "atomize": 9,
+    "print: both": 2,
+    "powder": 12,
+    "print: cracks": 1,
+    "print: density": 23,
+    "other": 1
+   },
+   "al_failed_by_step_cause": {
+    "print: density | settings": 16,
+    "powder | settings": 9,
+    "atomize | composition": 5,
+    "print: density | scatter": 5,
+    "powder | chance": 3,
+    "atomize | chance": 2,
+    "atomize | settings": 2,
+    "print: density | composition": 2,
+    "print: both | composition": 1,
+    "print: cracks | composition": 1,
+    "print: both | settings": 1,
+    "other | None": 1
+   },
+   "al_results_by_reason": {
+    "cracks": 5,
+    "above 0": 19,
+    "density bar": 20
+   },
+   "curves": {
+    "flaime_al": [
+     [
+      102.4,
+      99278.6,
+      0.0
+     ],
+     [
+      123.4,
+      104543.22,
+      0.4235
+     ],
+     [
+      130.4,
+      105782.34,
+      0.4235
+     ],
+     [
+      175.4,
+      114007.73,
+      0.4235
+     ],
+     [
+      179.4,
+      115251.33,
+      0.4235
+     ],
+     [
+      185.4,
+      117238.96,
+      0.4235
+     ],
+     [
+      199.425,
+      124635.84,
+      0.4235
+     ],
+     [
+      207.525,
+      125767.54,
+      0.4235
+     ],
+     [
+      211.442,
+      129354.19,
+      0.4235
+     ],
+     [
+      218.442,
+      133011.55,
+      0.4235
+     ],
+     [
+      221.4,
+      133284.26,
+      0.4235
+     ],
+     [
+      238.442,
+      141238.33,
+      0.5703
+     ],
+     [
+      246.442,
+      142373.37,
+      0.5703
+     ],
+     [
+      249.452,
+      142761.31,
+      0.5703
+     ],
+     [
+      255.525,
+      144759.53,
+      0.5703
+     ],
+     [
+      260.4,
+      148490.14,
+      0.5703
+     ],
+     [
+      263.425,
+      148786.36,
+      0.5703
+     ],
+     [
+      266.442,
+      153585.44,
+      0.5703
+     ],
+     [
+      266.544,
+      153654.46,
+      0.5703
+     ],
+     [
+      276.525,
+      156844.7,
+      0.5703
+     ],
+     [
+      277.525,
+      157118.1,
+      0.5855
+     ],
+     [
+      280.692,
+      162261.98,
+      0.7557
+     ],
+     [
+      281.4,
+      162261.98,
+      0.7557
+     ],
+     [
+      284.4,
+      162535.46,
+      0.7557
+     ],
+     [
+      288.525,
+      165301.79,
+      0.7557
+     ],
+     [
+      290.525,
+      165575.35,
+      0.7557
+     ],
+     [
+      298.4,
+      168038.06,
+      0.7557
+     ],
+     [
+      298.525,
+      168038.06,
+      0.7557
+     ],
+     [
+      309.483,
+      177248.79,
+      0.7557
+     ],
+     [
+      310.65,
+      177248.79,
+      0.7557
+     ],
+     [
+      310.675,
+      177248.79,
+      0.7557
+     ],
+     [
+      315.467,
+      180841.9,
+      0.7557
+     ],
+     [
+      319.4,
+      181115.82,
+      0.7557
+     ],
+     [
+      322.4,
+      183124.68,
+      0.7557
+     ],
+     [
+      323.4,
+      183398.65,
+      0.7557
+     ],
+     [
+      325.425,
+      183695.76,
+      0.7557
+     ],
+     [
+      330.421,
+      185798.22,
+      0.7557
+     ],
+     [
+      333.4,
+      186072.32,
+      0.7557
+     ],
+     [
+      337.4,
+      190540.91,
+      0.7557
+     ],
+     [
+      344.4,
+      191158.8,
+      0.7557
+     ],
+     [
+      345.4,
+      191158.8,
+      0.7557
+     ],
+     [
+      358.442,
+      198197.03,
+      0.7557
+     ],
+     [
+      361.4,
+      198745.91,
+      0.7557
+     ],
+     [
+      361.525,
+      198745.91,
+      0.7557
+     ]
+    ],
+    "onr_cu": []
+   },
+   "days_run": 365.0,
+   "stopped": null,
+   "at_common_day": {
+    "flaime_al": {
+     "day": 365.0,
+     "best_true": 0.7557,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.7447299534051863,
+     "n_tested": 44,
+     "n_started": 98,
+     "n_failed": 48,
+     "n_inflight": 6,
+     "n_lots": 98,
+     "failed_per_tested": 1.0909090909090908,
+     "lots_per_tested": 2.227272727272727,
+     "bound_share": 0.1875,
+     "repeat_lot_share": 0.0
+    },
+    "onr_cu": {
+     "day": 365.0,
+     "best_true": 0.0,
+     "recommended_true": 0.0,
+     "recommended_obs": null,
+     "n_tested": 0,
+     "n_started": 22,
+     "n_failed": 7,
+     "n_inflight": 14,
+     "n_lots": 22,
+     "failed_per_tested": null,
+     "lots_per_tested": null,
+     "bound_share": 0.1212121212121212,
+     "repeat_lot_share": 0.0
+    }
+   },
+   "patches": null
+  },
+  {
+   "name": "conventional_gpbo7_s1",
+   "lab": "conventional",
+   "policy": "gpbo7",
+   "seed": 1,
+   "status": "done",
+   "queue": {
+    "status": "done"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.7793415429208745,
+     "n_tested": 44,
+     "n_started": 106,
+     "n_results": 45,
+     "n_failed": 56,
+     "n_inflight": 5,
+     "n_lots": 106,
+     "failed_per_tested": 1.2727272727272727,
+     "lots_per_tested": 2.409090909090909,
+     "bound_share": 0.21816037735849056,
+     "any_bound_share": 0.7264150943396226,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7375,
+     "T2_seed": 0.7813,
+     "oracle_seed": 0.8252,
+     "above_oracle": false,
+     "T1_day_seed": 290.4,
+     "T2_day_seed": null,
+     "T1_day_r6": 193.525,
+     "T2_day_r6": 193.525,
+     "first_above_0": 193.525,
+     "policy_counts": {
+      "decisions": 91,
+      "picks": 273,
+      "polished": 262,
+      "ga_only": 11,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 419686,
+      "failed": 56,
+      "inflight": 8,
+      "stale_private": 0,
+      "fit": 60,
+      "cond": 68,
+      "rebuild": 0,
+      "made_fit": 10,
+      "old_start": 694,
+      "replan_held": 25
+     },
+     "decisions": {
+      "searches": 91,
+      "first_day": 165.5417,
+      "last_day": 364.4167,
+      "per_day": 0.45757385292269015,
+      "per_day_last60": 0.5,
+      "wall_s_median": 23.3429,
+      "updates": {
+       "fit": 70,
+       "same": 317,
+       "cond": 68
+      },
+      "pick_edge_share": 0.9120879120879121
+     },
+     "recommended_true": 0.779342,
+     "recommended_obs": 0.9266147449340769,
+     "reprints": {
+      "n": 0,
+      "n_tested": 0,
+      "best_true_multi_test": 0.0
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 3,
+     "n_started": 24,
+     "n_results": 3,
+     "n_failed": 12,
+     "n_inflight": 9,
+     "n_lots": 24,
+     "failed_per_tested": 4.0,
+     "lots_per_tested": 8.0,
+     "bound_share": 0.11111111111111112,
+     "any_bound_share": 0.5416666666666666,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.5429,
+     "T2_seed": 0.6657,
+     "oracle_seed": 0.7886,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 1,
+      "picks": 3,
+      "polished": 3,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 4217,
+      "failed": 12,
+      "inflight": 10,
+      "stale_private": 0,
+      "fit": 5,
+      "cond": 0,
+      "rebuild": 0,
+      "made_fit": 1,
+      "old_start": 1859
+     },
+     "decisions": {
+      "searches": 1,
+      "first_day": 361.5417,
+      "last_day": 361.5417,
+      "per_day": 1.0,
+      "per_day_last60": 0.016666666666666666,
+      "wall_s_median": 21.0895,
+      "updates": {
+       "fit": 6
+      },
+      "pick_edge_share": 1.0
+     },
+     "recommended_true": 0.0,
+     "recommended_obs": 0.49142343448360964
+    }
+   },
+   "cpu_s": 1994.0,
+   "wall_s": 5977.1,
+   "run_id": "r6c_conventional_external_gpbo7_generous_s1_a7-edge,lots,targets",
+   "al_failed_by_step": {
+    "powder": 24,
+    "print: density": 15,
+    "atomize": 11,
+    "print: both": 6
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 21,
+    "print: density | settings": 13,
+    "atomize | composition": 9,
+    "print: both | composition": 6,
+    "powder | chance": 3,
+    "print: density | scatter": 2,
+    "atomize | settings": 2
+   },
+   "al_results_by_reason": {
+    "density bar": 15,
+    "burden or strength": 1,
+    "cracks": 6,
+    "above 0": 23
+   },
+   "curves": {
+    "flaime_al": [
+     [
+      158.65,
+      104708.41,
+      0.0
+     ],
+     [
+      161.4,
+      105587.39,
+      0.0
+     ],
+     [
+      179.4,
+      111360.15,
+      0.0
+     ],
+     [
+      192.65,
+      124690.08,
+      0.0
+     ],
+     [
+      193.525,
+      124690.08,
+      0.7371
+     ],
+     [
+      211.65,
+      132512.68,
+      0.7371
+     ],
+     [
+      214.65,
+      132785.29,
+      0.7371
+     ],
+     [
+      218.4,
+      134732.93,
+      0.7371
+     ],
+     [
+      232.525,
+      138417.23,
+      0.7371
+     ],
+     [
+      235.4,
+      138690.11,
+      0.7371
+     ],
+     [
+      238.442,
+      141400.03,
+      0.7371
+     ],
+     [
+      241.4,
+      142557.56,
+      0.7371
+     ],
+     [
+      246.4,
+      146200.0,
+      0.7371
+     ],
+     [
+      252.4,
+      146473.06,
+      0.7371
+     ],
+     [
+      266.442,
+      152295.25,
+      0.7371
+     ],
+     [
+      270.4,
+      154459.09,
+      0.7371
+     ],
+     [
+      270.525,
+      154459.09,
+      0.7371
+     ],
+     [
+      274.442,
+      158336.84,
+      0.7371
+     ],
+     [
+      275.4,
+      158359.86,
+      0.7371
+     ],
+     [
+      277.4,
+      158633.26,
+      0.7371
+     ],
+     [
+      280.4,
+      161648.43,
+      0.7371
+     ],
+     [
+      280.65,
+      161648.43,
+      0.7371
+     ],
+     [
+      287.4,
+      167437.13,
+      0.7371
+     ],
+     [
+      287.525,
+      167437.13,
+      0.7371
+     ],
+     [
+      290.4,
+      169002.9,
+      0.7601
+     ],
+     [
+      296.4,
+      174448.75,
+      0.7601
+     ],
+     [
+      296.442,
+      174448.75,
+      0.7601
+     ],
+     [
+      296.65,
+      174448.75,
+      0.7601
+     ],
+     [
+      305.4,
+      175611.51,
+      0.7601
+     ],
+     [
+      319.525,
+      179320.22,
+      0.7793
+     ],
+     [
+      322.4,
+      182321.83,
+      0.7793
+     ],
+     [
+      322.525,
+      182321.83,
+      0.7793
+     ],
+     [
+      330.442,
+      186347.47,
+      0.7793
+     ],
+     [
+      333.65,
+      186370.59,
+      0.7793
+     ],
+     [
+      337.4,
+      189193.72,
+      0.7793
+     ],
+     [
+      340.4,
+      190050.82,
+      0.7793
+     ],
+     [
+      344.442,
+      193675.0,
+      0.7793
+     ],
+     [
+      346.4,
+      193972.41,
+      0.7793
+     ],
+     [
+      350.4,
+      197598.62,
+      0.7793
+     ],
+     [
+      351.4,
+      197942.42,
+      0.7793
+     ],
+     [
+      357.442,
+      200951.87,
+      0.7793
+     ],
+     [
+      357.65,
+      201226.28,
+      0.7793
+     ],
+     [
+      357.692,
+      201226.28,
+      0.7793
+     ],
+     [
+      358.4,
+      201249.46,
+      0.7793
+     ]
+    ],
+    "onr_cu": [
+     [
+      219.385,
+      140372.59,
+      0.0
+     ],
+     [
+      270.853,
+      144403.42,
+      0.0
+     ],
+     [
+      358.009,
+      170777.22,
+      0.0
+     ]
+    ]
+   },
+   "days_run": 365.0,
+   "stopped": null,
+   "at_common_day": {
+    "flaime_al": {
+     "day": 365.0,
+     "best_true": 0.7793,
+     "recommended_true": 0.779342,
+     "recommended_obs": 0.9266147449340769,
+     "n_tested": 44,
+     "n_started": 106,
+     "n_failed": 56,
+     "n_inflight": 5,
+     "n_lots": 106,
+     "failed_per_tested": 1.2727272727272727,
+     "lots_per_tested": 2.409090909090909,
+     "bound_share": 0.21816037735849056,
+     "repeat_lot_share": 0.0
+    },
+    "onr_cu": {
+     "day": 365.0,
+     "best_true": 0.0,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.49142343448360964,
+     "n_tested": 3,
+     "n_started": 24,
+     "n_failed": 12,
+     "n_inflight": 9,
+     "n_lots": 24,
+     "failed_per_tested": 4.0,
+     "lots_per_tested": 8.0,
+     "bound_share": 0.11111111111111112,
+     "repeat_lot_share": 0.0
+    }
+   },
+   "patches": null
+  },
+  {
+   "name": "conventional_random_uniform_s0",
+   "lab": "conventional",
+   "policy": "random_uniform",
+   "seed": 0,
+   "status": "done",
+   "queue": {
+    "status": "done"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.0,
+     "n_tested": 9,
+     "n_started": 100,
+     "n_results": 9,
+     "n_failed": 91,
+     "n_inflight": 0,
+     "n_lots": 100,
+     "failed_per_tested": 10.11111111111111,
+     "lots_per_tested": 11.11111111111111,
+     "bound_share": 0.1,
+     "any_bound_share": 0.57,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7723,
+     "T2_seed": 0.8219,
+     "oracle_seed": 0.8714,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 5091,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0,
+     "reprints": {
+      "n": 0,
+      "n_tested": 0,
+      "best_true_multi_test": 0.0
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 2,
+     "n_started": 20,
+     "n_results": 2,
+     "n_failed": 6,
+     "n_inflight": 12,
+     "n_lots": 20,
+     "failed_per_tested": 3.0,
+     "lots_per_tested": 10.0,
+     "bound_share": 0.058333333333333334,
+     "any_bound_share": 0.3,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.5692,
+     "T2_seed": 0.6634,
+     "oracle_seed": 0.7577,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 4803,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0
+    }
+   },
+   "cpu_s": 998.7,
+   "wall_s": 1825.9,
+   "run_id": "r6c_conventional_external_random_uniform_generous_s0_a7-edge,lots,targets",
+   "al_failed_by_step": {
+    "atomize": 16,
+    "powder": 44,
+    "print: both": 16,
+    "print: density": 14,
+    "print: cracks": 1
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 41,
+    "print: both | composition": 16,
+    "atomize | composition": 9,
+    "print: density | settings": 8,
+    "atomize | chance": 5,
+    "print: density | composition": 4,
+    "powder | chance": 3,
+    "atomize | settings": 2,
+    "print: density | scatter": 2,
+    "print: cracks | composition": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 6,
+    "cracks": 3
+   },
+   "curves": {
+    "flaime_al": [
+     [
+      98.483,
+      84990.9,
+      0.0
+     ],
+     [
+      116.442,
+      90078.52,
+      0.0
+     ],
+     [
+      179.425,
+      119079.59,
+      0.0
+     ],
+     [
+      192.4,
+      120301.47,
+      0.0
+     ],
+     [
+      217.65,
+      126240.26,
+      0.0
+     ],
+     [
+      249.4,
+      136542.84,
+      0.0
+     ],
+     [
+      291.4,
+      147808.03,
+      0.0
+     ],
+     [
+      295.567,
+      148081.65,
+      0.0
+     ],
+     [
+      360.4,
+      164219.75,
+      0.0
+     ]
+    ],
+    "onr_cu": [
+     [
+      162.951,
+      111827.64,
+      0.0
+     ],
+     [
+      276.465,
+      133183.33,
+      0.0
+     ]
+    ]
+   },
+   "days_run": 365.0,
+   "stopped": null,
+   "at_common_day": {
+    "flaime_al": {
+     "day": 365.0,
+     "best_true": 0.0,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0,
+     "n_tested": 9,
+     "n_started": 100,
+     "n_failed": 91,
+     "n_inflight": 0,
+     "n_lots": 100,
+     "failed_per_tested": 10.11111111111111,
+     "lots_per_tested": 11.11111111111111,
+     "bound_share": 0.1,
+     "repeat_lot_share": 0.0
+    },
+    "onr_cu": {
+     "day": 365.0,
+     "best_true": 0.0,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0,
+     "n_tested": 2,
+     "n_started": 20,
+     "n_failed": 6,
+     "n_inflight": 12,
+     "n_lots": 20,
+     "failed_per_tested": 3.0,
+     "lots_per_tested": 10.0,
+     "bound_share": 0.058333333333333334,
+     "repeat_lot_share": 0.0
+    }
+   },
+   "patches": null
+  },
+  {
+   "name": "conventional_random_uniform_s1",
+   "lab": "conventional",
+   "policy": "random_uniform",
+   "seed": 1,
+   "status": "done",
+   "queue": {
+    "status": "done"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.433541707445575,
+     "n_tested": 13,
+     "n_started": 102,
+     "n_results": 13,
+     "n_failed": 88,
+     "n_inflight": 1,
+     "n_lots": 102,
+     "failed_per_tested": 6.769230769230769,
+     "lots_per_tested": 7.846153846153846,
+     "bound_share": 0.08823529411764706,
+     "any_bound_share": 0.5196078431372549,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7375,
+     "T2_seed": 0.7813,
+     "oracle_seed": 0.8252,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": 252.442,
+     "T2_day_r6": null,
+     "first_above_0": 252.442,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 5175,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null,
+     "recommended_true": 0.433542,
+     "recommended_obs": 0.40520040718660905,
+     "reprints": {
+      "n": 0,
+      "n_tested": 0,
+      "best_true_multi_test": 0.0
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.4032690379600599,
+     "n_tested": 1,
+     "n_started": 23,
+     "n_results": 1,
+     "n_failed": 11,
+     "n_inflight": 11,
+     "n_lots": 23,
+     "failed_per_tested": 11.0,
+     "lots_per_tested": 23.0,
+     "bound_share": 0.08695652173913043,
+     "any_bound_share": 0.43478260869565216,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.5429,
+     "T2_seed": 0.6657,
+     "oracle_seed": 0.7886,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": 278.619,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 5166,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null,
+     "recommended_true": 0.403269,
+     "recommended_obs": 0.42865765800295286
+    }
+   },
+   "cpu_s": 1064.5,
+   "wall_s": 4694.4,
+   "run_id": "r6c_conventional_external_random_uniform_generous_s1_a7-edge,lots,targets",
+   "al_failed_by_step": {
+    "print: density": 8,
+    "powder": 57,
+    "atomize": 11,
+    "print: cracks": 2,
+    "print: both": 10
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 54,
+    "print: both | composition": 10,
+    "atomize | composition": 7,
+    "print: density | settings": 5,
+    "powder | chance": 3,
+    "atomize | chance": 2,
+    "atomize | settings": 2,
+    "print: density | composition": 2,
+    "print: cracks | settings": 1,
+    "print: cracks | composition": 1,
+    "print: density | scatter": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 10,
+    "cracks": 1,
+    "above 0": 1,
+    "burden or strength": 1
+   },
+   "curves": {
+    "flaime_al": [
+     [
+      60.4,
+      75997.84,
+      0.0
+     ],
+     [
+      94.4,
+      94318.25,
+      0.0
+     ],
+     [
+      105.4,
+      101645.1,
+      0.0
+     ],
+     [
+      126.503,
+      103737.32,
+      0.0
+     ],
+     [
+      130.425,
+      104008.9,
+      0.0
+     ],
+     [
+      220.4,
+      113436.12,
+      0.0
+     ],
+     [
+      245.4,
+      128194.76,
+      0.0
+     ],
+     [
+      252.442,
+      128536.71,
+      0.4335
+     ],
+     [
+      270.4,
+      130674.46,
+      0.4335
+     ],
+     [
+      291.4,
+      139985.19,
+      0.4335
+     ],
+     [
+      298.4,
+      146075.43,
+      0.4335
+     ],
+     [
+      329.4,
+      149981.49,
+      0.4335
+     ],
+     [
+      340.4,
+      152850.96,
+      0.4335
+     ]
+    ],
+    "onr_cu": [
+     [
+      278.619,
+      135850.94,
+      0.4033
+     ]
+    ]
+   },
+   "days_run": 365.0,
+   "stopped": null,
+   "at_common_day": {
+    "flaime_al": {
+     "day": 365.0,
+     "best_true": 0.4335,
+     "recommended_true": 0.433542,
+     "recommended_obs": 0.40520040718660905,
+     "n_tested": 13,
+     "n_started": 102,
+     "n_failed": 88,
+     "n_inflight": 1,
+     "n_lots": 102,
+     "failed_per_tested": 6.769230769230769,
+     "lots_per_tested": 7.846153846153846,
+     "bound_share": 0.08823529411764706,
+     "repeat_lot_share": 0.0
+    },
+    "onr_cu": {
+     "day": 365.0,
+     "best_true": 0.4033,
+     "recommended_true": 0.403269,
+     "recommended_obs": 0.42865765800295286,
+     "n_tested": 1,
+     "n_started": 23,
+     "n_failed": 11,
+     "n_inflight": 11,
+     "n_lots": 23,
+     "failed_per_tested": 11.0,
+     "lots_per_tested": 23.0,
+     "bound_share": 0.08695652173913043,
+     "repeat_lot_share": 0.0
+    }
+   },
+   "patches": null
+  },
+  {
+   "name": "vertical_bofn7_s0",
+   "lab": "vertical",
+   "policy": "bofn7",
+   "seed": 0,
+   "status": "crashed",
+   "queue": {
+    "status": "crashed",
+    "error": "RuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 29942784 bytes. Error code 12 (Cannot allocate memory)"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.0,
+     "crashed": true
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "crashed": true
+    }
+   },
+   "patches": {
+    "bofn7": "registered in bench6.make_policies",
+    "calphad7": "calphad7-1",
+    "shift_K": 70.0,
+    "kappa_rms": 0.3,
+    "argv": [
+     "vertical",
+     "bofn7",
+     "0",
+     "365",
+     "/tmp/runs605/rows/vertical_bofn7_s0",
+     "a7=edge,lots,targets"
+    ]
+   }
+  },
+  {
+   "name": "vertical_bofn7_s1",
+   "lab": "vertical",
+   "policy": "bofn7",
+   "seed": 1,
+   "status": "done",
+   "queue": {
+    "stopped": {
+     "day": 256.0,
+     "wall_utc": "2026-12-25T20:40:47Z",
+     "why": "wall-clock deadline TWIN605_STOP_AT",
+     "stop_at_epoch": 1798231200.0
+    },
+    "status": "done"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.8167194220568735,
+     "n_tested": 185,
+     "n_started": 300,
+     "n_results": 188,
+     "n_failed": 90,
+     "n_inflight": 22,
+     "n_lots": 300,
+     "failed_per_tested": 0.4864864864864865,
+     "lots_per_tested": 1.6216216216216217,
+     "bound_share": 0.20833333333333334,
+     "any_bound_share": 0.86,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7375,
+     "T2_seed": 0.7813,
+     "oracle_seed": 0.8252,
+     "above_oracle": false,
+     "T1_day_seed": 204.65,
+     "T2_day_seed": 224.568,
+     "T1_day_r6": 203.587,
+     "T2_day_r6": 204.65,
+     "first_above_0": 192.787,
+     "policy_counts": {
+      "decisions": 179,
+      "picks": 537,
+      "polished": 529,
+      "ga_only": 8,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 1248948,
+      "failed": 90,
+      "inflight": 24,
+      "stale_private": 0,
+      "fit": 400,
+      "cond": 372,
+      "rebuild": 0,
+      "made_fit": 24,
+      "reuse": 121,
+      "reuse_cands": 235188,
+      "sims_asked": 300,
+      "sims_rejected": 0,
+      "net_skipped": 0,
+      "old_start": 459,
+      "replan_held": 633
+     },
+     "decisions": {
+      "searches": 179,
+      "first_day": 121.6667,
+      "last_day": 255.0,
+      "per_day": 1.3425003356250838,
+      "per_day_last60": 1.9333333333333333,
+      "wall_s_median": 58.9556,
+      "updates": {
+       "fit": 424,
+       "same": 815,
+       "cond": 372
+      },
+      "pick_edge_share": 0.8621973929236499
+     },
+     "recommended_true": 0.0,
+     "recommended_obs": 0.8805867717589752,
+     "reprints": {
+      "n": 16,
+      "n_tested": 15,
+      "best_true_multi_test": 0.796373
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 1,
+     "n_started": 23,
+     "n_results": 1,
+     "n_failed": 3,
+     "n_inflight": 19,
+     "n_lots": 23,
+     "failed_per_tested": 3.0,
+     "lots_per_tested": 23.0,
+     "bound_share": 0.07246376811594203,
+     "any_bound_share": 0.391304347826087,
+     "repeat_lot_share": 0.34782608695652173,
+     "T1_seed": 0.5429,
+     "T2_seed": 0.6657,
+     "oracle_seed": 0.7886,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 0,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0,
+      "fit": 0,
+      "cond": 0,
+      "rebuild": 0,
+      "made_fit": 0,
+      "reuse": 0,
+      "reuse_cands": 0,
+      "sims_asked": 15,
+      "sims_rejected": 0,
+      "net_skipped": 0,
+      "old_start": 2561
+     },
+     "decisions": null,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0
+    }
+   },
+   "cpu_s": 7921.0,
+   "wall_s": 11747.8,
+   "run_id": "r6c_vertical_parallel_bofn7_generous_s1_a7-edge,lots,targets",
+   "al_failed_by_step": {
+    "powder": 20,
+    "atomize": 11,
+    "print: both": 5,
+    "print: density": 18,
+    "print: cracks": 36
+   },
+   "al_failed_by_step_cause": {
+    "print: cracks | composition": 35,
+    "powder | settings": 14,
+    "print: density | settings": 14,
+    "atomize | composition": 9,
+    "powder | chance": 6,
+    "print: both | composition": 5,
+    "print: density | composition": 2,
+    "print: density | scatter": 2,
+    "atomize | chance": 1,
+    "atomize | settings": 1,
+    "print: cracks | scatter": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 68,
+    "cracks": 34,
+    "above 0": 77,
+    "burden or strength": 9
+   },
+   "curves": {
+    "flaime_al": [
+     [
+      121.65,
+      489010.65,
+      0.0
+     ],
+     [
+      140.4,
+      494792.71,
+      0.0
+     ],
+     [
+      161.4,
+      502791.32,
+      0.0
+     ],
+     [
+      170.63,
+      505175.63,
+      0.0
+     ],
+     [
+      175.51,
+      507257.87,
+      0.0
+     ],
+     [
+      182.442,
+      510938.39,
+      0.0
+     ],
+     [
+      186.51,
+      529948.39,
+      0.0
+     ],
+     [
+      189.51,
+      554739.22,
+      0.0
+     ],
+     [
+      191.52,
+      557641.77,
+      0.0
+     ],
+     [
+      192.787,
+      557641.77,
+      0.3938
+     ],
+     [
+      198.4,
+      559209.92,
+      0.3938
+     ],
+     [
+      200.43,
+      560715.47,
+      0.3938
+     ],
+     [
+      200.51,
+      560715.47,
+      0.3938
+     ],
+     [
+      203.383,
+      563039.39,
+      0.3938
+     ],
+     [
+      203.587,
+      563649.37,
+      0.5016
+     ],
+     [
+      203.65,
+      563845.64,
+      0.5016
+     ],
+     [
+      204.4,
+      605054.35,
+      0.5016
+     ],
+     [
+      204.65,
+      605385.85,
+      0.7486
+     ],
+     [
+      206.167,
+      607083.98,
+      0.7486
+     ],
+     [
+      206.241,
+      607083.98,
+      0.7486
+     ],
+     [
+      210.0,
+      621384.32,
+      0.7486
+     ],
+     [
+      210.113,
+      621529.75,
+      0.7486
+     ],
+     [
+      210.228,
+      621529.75,
+      0.7486
+     ],
+     [
+      210.562,
+      621675.18,
+      0.7486
+     ],
+     [
+      210.672,
+      621675.18,
+      0.7486
+     ],
+     [
+      210.769,
+      621675.18,
+      0.7486
+     ],
+     [
+      211.429,
+      622450.22,
+      0.7486
+     ],
+     [
+      211.74,
+      622610.96,
+      0.7486
+     ],
+     [
+      212.629,
+      623406.52,
+      0.7486
+     ],
+     [
+      213.34,
+      624308.79,
+      0.7486
+     ],
+     [
+      213.358,
+      624308.79,
+      0.7486
+     ],
+     [
+      213.672,
+      624469.55,
+      0.7486
+     ],
+     [
+      213.735,
+      624469.55,
+      0.7486
+     ],
+     [
+      214.468,
+      625089.14,
+      0.7486
+     ],
+     [
+      214.511,
+      625089.14,
+      0.7486
+     ],
+     [
+      214.562,
+      625089.14,
+      0.7486
+     ],
+     [
+      216.584,
+      627456.9,
+      0.7486
+     ],
+     [
+      216.591,
+      627456.9,
+      0.7486
+     ],
+     [
+      216.757,
+      627770.39,
+      0.7486
+     ],
+     [
+      216.827,
+      627770.39,
+      0.7486
+     ],
+     [
+      216.951,
+      627770.39,
+      0.7486
+     ],
+     [
+      217.207,
+      627770.39,
+      0.7486
+     ],
+     [
+      217.249,
+      627770.39,
+      0.7486
+     ],
+     [
+      217.672,
+      628083.89,
+      0.7486
+     ],
+     [
+      218.198,
+      628374.78,
+      0.7486
+     ],
+     [
+      219.197,
+      629124.64,
+      0.7486
+     ],
+     [
+      219.348,
+      629277.33,
+      0.7486
+     ],
+     [
+      219.358,
+      629277.33,
+      0.759
+     ],
+     [
+      219.394,
+      629277.33,
+      0.759
+     ],
+     [
+      219.692,
+      629729.06,
+      0.759
+     ],
+     [
+      219.865,
+      629889.9,
+      0.759
+     ],
+     [
+      220.074,
+      630486.19,
+      0.759
+     ],
+     [
+      220.195,
+      630486.19,
+      0.759
+     ],
+     [
+      220.32,
+      630486.19,
+      0.759
+     ],
+     [
+      220.525,
+      630638.89,
+      0.759
+     ],
+     [
+      220.529,
+      630638.89,
+      0.759
+     ],
+     [
+      220.784,
+      630945.19,
+      0.759
+     ],
+     [
+      220.878,
+      631106.04,
+      0.759
+     ],
+     [
+      221.07,
+      631412.35,
+      0.759
+     ],
+     [
+      221.279,
+      644722.86,
+      0.759
+     ],
+     [
+      221.65,
+      645488.21,
+      0.759
+     ],
+     [
+      221.819,
+      645633.66,
+      0.7711
+     ],
+     [
+      222.072,
+      645947.25,
+      0.7711
+     ],
+     [
+      223.319,
+      647524.37,
+      0.7711
+     ],
+     [
+      223.948,
+      648128.94,
+      0.7711
+     ],
+     [
+      224.318,
+      648748.96,
+      0.7711
+     ],
+     [
+      224.567,
+      649039.88,
+      0.7711
+     ],
+     [
+      224.568,
+      649039.88,
+      0.8033
+     ],
+     [
+      224.779,
+      649185.34,
+      0.8033
+     ],
+     [
+      225.094,
+      649330.8,
+      0.8033
+     ],
+     [
+      225.193,
+      649527.18,
+      0.8033
+     ],
+     [
+      225.629,
+      649994.47,
+      0.8033
+     ],
+     [
+      225.776,
+      650139.93,
+      0.8033
+     ],
+     [
+      225.943,
+      650446.31,
+      0.8033
+     ],
+     [
+      226.318,
+      651050.92,
+      0.8033
+     ],
+     [
+      226.318,
+      651050.92,
+      0.8033
+     ],
+     [
+      226.639,
+      651655.55,
+      0.8033
+     ],
+     [
+      226.692,
+      651655.55,
+      0.8033
+     ],
+     [
+      226.942,
+      651816.48,
+      0.8033
+     ],
+     [
+      227.62,
+      652444.75,
+      0.8033
+     ],
+     [
+      227.942,
+      653194.89,
+      0.8033
+     ],
+     [
+      228.067,
+      653194.89,
+      0.8033
+     ],
+     [
+      228.192,
+      653347.68,
+      0.8033
+     ],
+     [
+      228.525,
+      653952.37,
+      0.8033
+     ],
+     [
+      228.775,
+      654113.32,
+      0.8033
+     ],
+     [
+      229.192,
+      654429.73,
+      0.8033
+     ],
+     [
+      229.442,
+      654743.5,
+      0.8033
+     ],
+     [
+      230.067,
+      655517.35,
+      0.8033
+     ],
+     [
+      230.192,
+      655517.35,
+      0.8033
+     ],
+     [
+      230.609,
+      677765.57,
+      0.8033
+     ],
+     [
+      230.7,
+      692165.5,
+      0.8033
+     ],
+     [
+      231.067,
+      692617.43,
+      0.8033
+     ],
+     [
+      231.325,
+      697702.14,
+      0.8033
+     ],
+     [
+      231.442,
+      697863.13,
+      0.8033
+     ],
+     [
+      231.942,
+      698460.55,
+      0.8033
+     ],
+     [
+      232.067,
+      698606.02,
+      0.8033
+     ],
+     [
+      232.317,
+      699057.19,
+      0.8033
+     ],
+     [
+      232.4,
+      699057.19,
+      0.8033
+     ],
+     [
+      232.65,
+      750685.18,
+      0.8033
+     ],
+     [
+      233.067,
+      751298.14,
+      0.8033
+     ],
+     [
+      233.192,
+      751749.34,
+      0.8033
+     ],
+     [
+      233.317,
+      751749.34,
+      0.8033
+     ],
+     [
+      233.775,
+      752413.29,
+      0.8033
+     ],
+     [
+      234.067,
+      752719.79,
+      0.8033
+     ],
+     [
+      234.233,
+      753018.14,
+      0.8033
+     ],
+     [
+      234.65,
+      753630.4,
+      0.8033
+     ],
+     [
+      235.067,
+      753962.4,
+      0.8033
+     ],
+     [
+      235.408,
+      754421.81,
+      0.8033
+     ],
+     [
+      235.5,
+      754567.29,
+      0.8033
+     ],
+     [
+      235.692,
+      754728.33,
+      0.8033
+     ],
+     [
+      236.108,
+      755341.4,
+      0.8033
+     ],
+     [
+      236.317,
+      755647.93,
+      0.8033
+     ],
+     [
+      236.567,
+      755954.47,
+      0.8033
+     ],
+     [
+      236.692,
+      756413.92,
+      0.8033
+     ],
+     [
+      236.942,
+      756559.4,
+      0.8033
+     ],
+     [
+      237.108,
+      756720.47,
+      0.8033
+     ],
+     [
+      237.608,
+      775629.33,
+      0.8033
+     ],
+     [
+      237.817,
+      775927.73,
+      0.8033
+     ],
+     [
+      238.067,
+      776387.23,
+      0.8033
+     ],
+     [
+      238.2,
+      776532.71,
+      0.8033
+     ],
+     [
+      238.525,
+      776984.77,
+      0.8033
+     ],
+     [
+      238.56,
+      776984.77,
+      0.8033
+     ],
+     [
+      238.781,
+      777130.26,
+      0.8033
+     ],
+     [
+      238.942,
+      777275.75,
+      0.8033
+     ],
+     [
+      239.192,
+      777888.2,
+      0.8033
+     ],
+     [
+      239.442,
+      778059.17,
+      0.8033
+     ],
+     [
+      239.567,
+      778059.17,
+      0.8033
+     ],
+     [
+      239.692,
+      778220.27,
+      0.8033
+     ],
+     [
+      240.067,
+      779123.73,
+      0.8033
+     ],
+     [
+      240.192,
+      779123.73,
+      0.8033
+     ],
+     [
+      240.317,
+      779269.22,
+      0.8033
+     ],
+     [
+      241.067,
+      783528.84,
+      0.8033
+     ],
+     [
+      241.067,
+      783528.84,
+      0.8033
+     ],
+     [
+      241.672,
+      784295.03,
+      0.8033
+     ],
+     [
+      242.067,
+      784747.15,
+      0.8033
+     ],
+     [
+      242.567,
+      785359.72,
+      0.8033
+     ],
+     [
+      242.781,
+      785811.85,
+      0.8033
+     ],
+     [
+      242.942,
+      786118.49,
+      0.8033
+     ],
+     [
+      243.067,
+      786118.49,
+      0.8033
+     ],
+     [
+      243.192,
+      786425.13,
+      0.8033
+     ],
+     [
+      243.317,
+      786570.62,
+      0.8033
+     ],
+     [
+      243.567,
+      787038.41,
+      0.8033
+     ],
+     [
+      243.817,
+      787345.06,
+      0.8033
+     ],
+     [
+      243.942,
+      787490.56,
+      0.8033
+     ],
+     [
+      244.192,
+      787958.37,
+      0.8033
+     ],
+     [
+      244.442,
+      788426.19,
+      0.8033
+     ],
+     [
+      244.692,
+      789047.03,
+      0.8033
+     ],
+     [
+      244.817,
+      789192.53,
+      0.8033
+     ],
+     [
+      245.067,
+      789813.4,
+      0.8033
+     ],
+     [
+      245.192,
+      789958.9,
+      0.8033
+     ],
+     [
+      245.442,
+      790257.42,
+      0.8033
+     ],
+     [
+      245.525,
+      790257.42,
+      0.8033
+     ],
+     [
+      245.65,
+      790402.92,
+      0.8033
+     ],
+     [
+      245.942,
+      790402.92,
+      0.8033
+     ],
+     [
+      246.39,
+      790846.95,
+      0.8033
+     ],
+     [
+      246.567,
+      791324.65,
+      0.8033
+     ],
+     [
+      246.677,
+      797383.66,
+      0.8033
+     ],
+     [
+      246.719,
+      797529.16,
+      0.8033
+     ],
+     [
+      246.942,
+      797835.86,
+      0.8033
+     ],
+     [
+      247.192,
+      798279.9,
+      0.8033
+     ],
+     [
+      247.192,
+      798279.9,
+      0.8033
+     ],
+     [
+      247.525,
+      798893.31,
+      0.8033
+     ],
+     [
+      247.671,
+      799038.81,
+      0.8033
+     ],
+     [
+      247.942,
+      799652.24,
+      0.8033
+     ],
+     [
+      248.067,
+      799652.24,
+      0.8033
+     ],
+     [
+      248.192,
+      799950.79,
+      0.8033
+     ],
+     [
+      248.4,
+      800249.35,
+      0.8033
+     ],
+     [
+      248.442,
+      800249.35,
+      0.8033
+     ],
+     [
+      248.525,
+      800249.35,
+      0.8033
+     ],
+     [
+      248.608,
+      800556.07,
+      0.8033
+     ],
+     [
+      249.067,
+      801169.52,
+      0.8033
+     ],
+     [
+      249.233,
+      801476.25,
+      0.8033
+     ],
+     [
+      249.645,
+      801782.99,
+      0.8033
+     ],
+     [
+      250.067,
+      802736.88,
+      0.8033
+     ],
+     [
+      250.192,
+      802736.88,
+      0.8033
+     ],
+     [
+      250.317,
+      802882.4,
+      0.8033
+     ],
+     [
+      250.442,
+      803196.71,
+      0.8033
+     ],
+     [
+      250.717,
+      803503.46,
+      0.8033
+     ],
+     [
+      251.192,
+      804116.98,
+      0.8033
+     ],
+     [
+      251.442,
+      833347.19,
+      0.8033
+     ],
+     [
+      251.617,
+      833798.89,
+      0.8033
+     ],
+     [
+      251.817,
+      834105.67,
+      0.8033
+     ],
+     [
+      252.067,
+      834412.45,
+      0.8045
+     ],
+     [
+      252.317,
+      834557.97,
+      0.8045
+     ],
+     [
+      252.421,
+      834557.97,
+      0.8045
+     ],
+     [
+      252.442,
+      834557.97,
+      0.8045
+     ],
+     [
+      252.775,
+      834703.48,
+      0.8045
+     ],
+     [
+      253.067,
+      835155.79,
+      0.8045
+     ],
+     [
+      253.108,
+      835155.79,
+      0.8101
+     ],
+     [
+      253.317,
+      835301.31,
+      0.8101
+     ],
+     [
+      253.442,
+      835454.42,
+      0.8101
+     ],
+     [
+      254.067,
+      836075.61,
+      0.8101
+     ],
+     [
+      254.525,
+      836681.07,
+      0.8101
+     ],
+     [
+      254.942,
+      837440.22,
+      0.8101
+     ],
+     [
+      255.067,
+      837747.04,
+      0.8167
+     ],
+     [
+      255.379,
+      838045.69,
+      0.8167
+     ],
+     [
+      255.525,
+      838352.52,
+      0.8167
+     ],
+     [
+      255.567,
+      838352.52,
+      0.8167
+     ],
+     [
+      255.577,
+      838352.52,
+      0.8167
+     ],
+     [
+      255.942,
+      838974.35,
+      0.8167
+     ]
+    ],
+    "onr_cu": [
+     [
+      205.219,
+      1431030.92,
+      0.0
+     ]
+    ]
+   },
+   "days_run": 256.0,
+   "stopped": {
+    "day": 256.0,
+    "wall_utc": "2026-12-25T20:40:47Z",
+    "why": "wall-clock deadline TWIN605_STOP_AT",
+    "stop_at_epoch": 1798231200.0
+   },
+   "at_common_day": {
+    "flaime_al": {
+     "day": 256.0,
+     "best_true": 0.8167,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.8805867717589752,
+     "n_tested": 185,
+     "n_started": 300,
+     "n_failed": 90,
+     "n_inflight": 22,
+     "n_lots": 300,
+     "failed_per_tested": 0.4864864864864865,
+     "lots_per_tested": 1.6216216216216217,
+     "bound_share": 0.20833333333333334,
+     "repeat_lot_share": 0.0
+    },
+    "onr_cu": {
+     "day": 256.0,
+     "best_true": 0.0,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0,
+     "n_tested": 1,
+     "n_started": 23,
+     "n_failed": 3,
+     "n_inflight": 19,
+     "n_lots": 23,
+     "failed_per_tested": 3.0,
+     "lots_per_tested": 23.0,
+     "bound_share": 0.07246376811594203,
+     "repeat_lot_share": 0.34782608695652173
+    }
+   },
+   "patches": {
+    "bofn7": "registered in bench6.make_policies",
+    "calphad7": "calphad7-1",
+    "shift_K": 70.0,
+    "kappa_rms": 0.3,
+    "argv": [
+     "vertical",
+     "bofn7",
+     "1",
+     "365",
+     "/tmp/runs605/rows/vertical_bofn7_s1",
+     "a7=edge,lots,targets"
+    ]
+   }
+  },
+  {
+   "name": "vertical_gpbo7_s0",
+   "lab": "vertical",
+   "policy": "gpbo7",
+   "seed": 0,
+   "status": "done",
+   "queue": {
+    "status": "done"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.8349543619834636,
+     "n_tested": 315,
+     "n_started": 421,
+     "n_results": 315,
+     "n_failed": 102,
+     "n_inflight": 4,
+     "n_lots": 421,
+     "failed_per_tested": 0.3238095238095238,
+     "lots_per_tested": 1.3365079365079364,
+     "bound_share": 0.3842042755344418,
+     "any_bound_share": 0.9311163895486936,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7723,
+     "T2_seed": 0.8219,
+     "oracle_seed": 0.8714,
+     "above_oracle": false,
+     "T1_day_seed": 301.317,
+     "T2_day_seed": 310.672,
+     "T1_day_r6": 179.425,
+     "T2_day_r6": 214.583,
+     "first_above_0": 179.425,
+     "policy_counts": {
+      "decisions": 248,
+      "picks": 744,
+      "polished": 729,
+      "ga_only": 15,
+      "none": 0,
+      "off_grid": 2,
+      "evals": 1109021,
+      "failed": 102,
+      "inflight": 24,
+      "stale_private": 0,
+      "fit": 176,
+      "cond": 364,
+      "rebuild": 0,
+      "made_fit": 26,
+      "old_start": 513,
+      "replan_held": 895
+     },
+     "decisions": {
+      "searches": 248,
+      "first_day": 140.5417,
+      "last_day": 364.7917,
+      "per_day": 1.1059085841694538,
+      "per_day_last60": 1.4166666666666667,
+      "wall_s_median": 9.96485,
+      "updates": {
+       "fit": 202,
+       "same": 674,
+       "cond": 364
+      },
+      "pick_edge_share": 0.9529569892473119
+     },
+     "recommended_true": 0.711128,
+     "recommended_obs": 0.9098238394852024,
+     "reprints": {
+      "n": 0,
+      "n_tested": 0,
+      "best_true_multi_test": 0.0
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 3,
+     "n_started": 56,
+     "n_results": 9,
+     "n_failed": 11,
+     "n_inflight": 36,
+     "n_lots": 56,
+     "failed_per_tested": 3.6666666666666665,
+     "lots_per_tested": 18.666666666666668,
+     "bound_share": 0.09226190476190477,
+     "any_bound_share": 0.42857142857142855,
+     "repeat_lot_share": 0.5178571428571429,
+     "T1_seed": 0.5692,
+     "T2_seed": 0.6634,
+     "oracle_seed": 0.7577,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 7,
+      "picks": 21,
+      "polished": 18,
+      "ga_only": 3,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 27314,
+      "failed": 11,
+      "inflight": 39,
+      "stale_private": 0,
+      "fit": 16,
+      "cond": 8,
+      "rebuild": 0,
+      "made_fit": 0,
+      "old_start": 3686,
+      "replan_held": 26
+     },
+     "decisions": {
+      "searches": 7,
+      "first_day": 358.4583,
+      "last_day": 364.4583,
+      "per_day": 1.1666666666666667,
+      "per_day_last60": 0.11666666666666667,
+      "wall_s_median": 23.2559,
+      "updates": {
+       "fit": 16,
+       "none": 7,
+       "cond": 8,
+       "same": 11
+      },
+      "pick_edge_share": 0.8571428571428571
+     },
+     "recommended_true": 0.0,
+     "recommended_obs": 0.37134922152951705
+    }
+   },
+   "cpu_s": 4705.6,
+   "wall_s": 10034.4,
+   "run_id": "r6c_vertical_parallel_gpbo7_generous_s0_a7-edge,lots,targets",
+   "al_failed_by_step": {
+    "atomize": 14,
+    "print: cracks": 16,
+    "powder": 24,
+    "print: density": 42,
+    "print: both": 6
+   },
+   "al_failed_by_step_cause": {
+    "print: density | settings": 36,
+    "powder | settings": 16,
+    "print: cracks | composition": 15,
+    "atomize | composition": 9,
+    "powder | chance": 8,
+    "print: density | scatter": 6,
+    "print: both | composition": 4,
+    "atomize | chance": 3,
+    "atomize | settings": 2,
+    "print: both | settings": 2,
+    "print: cracks | scatter": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 85,
+    "burden or strength": 5,
+    "above 0": 177,
+    "cracks": 48
+   },
+   "curves": {
+    "flaime_al": [
+     [
+      95.65,
+      457544.93,
+      0.0
+     ],
+     [
+      108.375,
+      459785.09,
+      0.0
+     ],
+     [
+      140.535,
+      465264.45,
+      0.0
+     ],
+     [
+      154.4,
+      468313.6,
+      0.0
+     ],
+     [
+      154.442,
+      468313.6,
+      0.0
+     ],
+     [
+      157.633,
+      469436.23,
+      0.0
+     ],
+     [
+      165.623,
+      471202.88,
+      0.0
+     ],
+     [
+      172.442,
+      473825.66,
+      0.0
+     ],
+     [
+      175.4,
+      476158.99,
+      0.0
+     ],
+     [
+      179.425,
+      477115.94,
+      0.5071
+     ],
+     [
+      185.671,
+      480774.9,
+      0.5071
+     ],
+     [
+      186.65,
+      480774.9,
+      0.5071
+     ],
+     [
+      189.425,
+      481587.33,
+      0.5071
+     ],
+     [
+      206.4,
+      488415.85,
+      0.5071
+     ],
+     [
+      211.743,
+      489469.73,
+      0.5071
+     ],
+     [
+      212.672,
+      489469.73,
+      0.5071
+     ],
+     [
+      214.583,
+      489945.84,
+      0.6537
+     ],
+     [
+      217.594,
+      511275.12,
+      0.6537
+     ],
+     [
+      218.744,
+      512553.02,
+      0.6537
+     ],
+     [
+      218.78,
+      512553.02,
+      0.6537
+     ],
+     [
+      220.72,
+      512553.02,
+      0.6537
+     ],
+     [
+      221.721,
+      512698.47,
+      0.6537
+     ],
+     [
+      227.51,
+      566061.76,
+      0.6537
+     ],
+     [
+      231.51,
+      573799.88,
+      0.6537
+     ],
+     [
+      231.672,
+      573799.88,
+      0.6537
+     ],
+     [
+      238.739,
+      577666.44,
+      0.6537
+     ],
+     [
+      239.535,
+      578273.88,
+      0.6537
+     ],
+     [
+      239.738,
+      578273.88,
+      0.6537
+     ],
+     [
+      239.738,
+      578273.88,
+      0.6537
+     ],
+     [
+      240.452,
+      578564.86,
+      0.6537
+     ],
+     [
+      240.63,
+      578564.86,
+      0.6537
+     ],
+     [
+      241.516,
+      579346.66,
+      0.6537
+     ],
+     [
+      241.732,
+      579507.79,
+      0.6537
+     ],
+     [
+      242.737,
+      580426.99,
+      0.6537
+     ],
+     [
+      245.62,
+      581975.85,
+      0.6537
+     ],
+     [
+      245.626,
+      581975.85,
+      0.6537
+     ],
+     [
+      245.719,
+      582137.03,
+      0.6537
+     ],
+     [
+      245.746,
+      582137.03,
+      0.6537
+     ],
+     [
+      246.51,
+      582742.23,
+      0.6563
+     ],
+     [
+      246.598,
+      582742.23,
+      0.6563
+     ],
+     [
+      246.738,
+      583048.93,
+      0.6563
+     ],
+     [
+      247.51,
+      583501.13,
+      0.6563
+     ],
+     [
+      247.645,
+      583501.13,
+      0.6563
+     ],
+     [
+      248.465,
+      584300.65,
+      0.6563
+     ],
+     [
+      249.62,
+      584760.44,
+      0.6563
+     ],
+     [
+      249.624,
+      584760.44,
+      0.7164
+     ],
+     [
+      252.52,
+      585389.64,
+      0.7164
+     ],
+     [
+      253.733,
+      586172.07,
+      0.7164
+     ],
+     [
+      254.733,
+      586317.59,
+      0.7164
+     ],
+     [
+      260.525,
+      588900.93,
+      0.7164
+     ],
+     [
+      260.602,
+      588900.93,
+      0.7164
+     ],
+     [
+      260.679,
+      589192.0,
+      0.748
+     ],
+     [
+      260.697,
+      589192.0,
+      0.748
+     ],
+     [
+      261.421,
+      589337.53,
+      0.748
+     ],
+     [
+      261.483,
+      589337.53,
+      0.748
+     ],
+     [
+      261.525,
+      589337.53,
+      0.748
+     ],
+     [
+      261.64,
+      589337.53,
+      0.748
+     ],
+     [
+      262.4,
+      589483.07,
+      0.748
+     ],
+     [
+      263.443,
+      598629.87,
+      0.7591
+     ],
+     [
+      266.4,
+      598945.0,
+      0.7591
+     ],
+     [
+      266.51,
+      598945.0,
+      0.7591
+     ],
+     [
+      267.525,
+      599550.82,
+      0.7591
+     ],
+     [
+      268.213,
+      599865.58,
+      0.7591
+     ],
+     [
+      268.4,
+      600011.13,
+      0.7591
+     ],
+     [
+      268.568,
+      600011.13,
+      0.7591
+     ],
+     [
+      269.4,
+      600625.19,
+      0.7591
+     ],
+     [
+      269.477,
+      600625.19,
+      0.7595
+     ],
+     [
+      270.525,
+      601101.9,
+      0.7595
+     ],
+     [
+      273.4,
+      601877.52,
+      0.7595
+     ],
+     [
+      273.442,
+      601877.52,
+      0.7595
+     ],
+     [
+      275.484,
+      602960.04,
+      0.7595
+     ],
+     [
+      276.4,
+      603454.31,
+      0.7595
+     ],
+     [
+      276.484,
+      603599.88,
+      0.7595
+     ],
+     [
+      277.455,
+      603599.88,
+      0.7595
+     ],
+     [
+      278.566,
+      604214.21,
+      0.7595
+     ],
+     [
+      280.51,
+      604521.38,
+      0.7595
+     ],
+     [
+      282.51,
+      604982.07,
+      0.7595
+     ],
+     [
+      283.547,
+      605281.13,
+      0.7595
+     ],
+     [
+      284.431,
+      606066.54,
+      0.7595
+     ],
+     [
+      286.736,
+      606706.67,
+      0.7604
+     ],
+     [
+      286.914,
+      606706.67,
+      0.7604
+     ],
+     [
+      287.296,
+      606706.67,
+      0.7681
+     ],
+     [
+      287.381,
+      606706.67,
+      0.7681
+     ],
+     [
+      288.091,
+      607474.83,
+      0.7681
+     ],
+     [
+      288.335,
+      607620.42,
+      0.7681
+     ],
+     [
+      288.622,
+      607620.42,
+      0.7681
+     ],
+     [
+      289.525,
+      608235.08,
+      0.7681
+     ],
+     [
+      289.667,
+      608235.08,
+      0.7681
+     ],
+     [
+      290.535,
+      609192.15,
+      0.7681
+     ],
+     [
+      290.731,
+      609192.15,
+      0.7681
+     ],
+     [
+      290.731,
+      609192.15,
+      0.7681
+     ],
+     [
+      294.731,
+      701266.08,
+      0.7681
+     ],
+     [
+      295.578,
+      702196.38,
+      0.7681
+     ],
+     [
+      295.73,
+      702503.81,
+      0.7681
+     ],
+     [
+      296.507,
+      703417.79,
+      0.7681
+     ],
+     [
+      296.512,
+      703417.79,
+      0.7681
+     ],
+     [
+      296.692,
+      703417.79,
+      0.7681
+     ],
+     [
+      297.697,
+      704365.76,
+      0.7681
+     ],
+     [
+      297.756,
+      704365.76,
+      0.7681
+     ],
+     [
+      298.114,
+      704835.09,
+      0.7681
+     ],
+     [
+      298.675,
+      729097.8,
+      0.7681
+     ],
+     [
+      298.944,
+      729259.67,
+      0.7681
+     ],
+     [
+      299.363,
+      729874.64,
+      0.7681
+     ],
+     [
+      299.444,
+      730182.14,
+      0.7681
+     ],
+     [
+      299.737,
+      730489.63,
+      0.7681
+     ],
+     [
+      299.818,
+      730635.25,
+      0.7681
+     ],
+     [
+      300.068,
+      730780.86,
+      0.7681
+     ],
+     [
+      300.318,
+      730942.75,
+      0.7681
+     ],
+     [
+      300.818,
+      731557.77,
+      0.7681
+     ],
+     [
+      301.192,
+      731865.28,
+      0.7717
+     ],
+     [
+      301.317,
+      732010.9,
+      0.7743
+     ],
+     [
+      301.688,
+      732010.9,
+      0.7743
+     ],
+     [
+      301.73,
+      732010.9,
+      0.7743
+     ],
+     [
+      301.73,
+      732010.9,
+      0.7743
+     ],
+     [
+      302.672,
+      733274.75,
+      0.7743
+     ],
+     [
+      302.942,
+      733436.68,
+      0.7743
+     ],
+     [
+      303.317,
+      734043.57,
+      0.7743
+     ],
+     [
+      303.688,
+      734658.6,
+      0.7743
+     ],
+     [
+      304.358,
+      735128.11,
+      0.7743
+     ],
+     [
+      304.394,
+      735128.11,
+      0.7743
+     ],
+     [
+      304.698,
+      735743.25,
+      0.7743
+     ],
+     [
+      304.942,
+      736050.82,
+      0.7743
+     ],
+     [
+      305.07,
+      736196.45,
+      0.7743
+     ],
+     [
+      305.317,
+      736649.58,
+      0.784
+     ],
+     [
+      305.648,
+      736957.17,
+      0.784
+     ],
+     [
+      305.673,
+      736957.17,
+      0.784
+     ],
+     [
+      306.067,
+      737897.37,
+      0.784
+     ],
+     [
+      306.067,
+      737897.37,
+      0.784
+     ],
+     [
+      306.317,
+      738042.99,
+      0.784
+     ],
+     [
+      306.321,
+      738042.99,
+      0.784
+     ],
+     [
+      306.859,
+      738820.17,
+      0.784
+     ],
+     [
+      307.067,
+      738982.14,
+      0.784
+     ],
+     [
+      307.442,
+      739921.34,
+      0.784
+     ],
+     [
+      307.567,
+      740066.97,
+      0.784
+     ],
+     [
+      307.817,
+      740212.6,
+      0.7869
+     ],
+     [
+      308.067,
+      740520.23,
+      0.7869
+     ],
+     [
+      308.192,
+      740853.48,
+      0.7869
+     ],
+     [
+      308.379,
+      741024.75,
+      0.7869
+     ],
+     [
+      308.562,
+      741170.38,
+      0.7869
+     ],
+     [
+      308.672,
+      741170.38,
+      0.7869
+     ],
+     [
+      308.776,
+      741170.38,
+      0.7869
+     ],
+     [
+      309.067,
+      741640.02,
+      0.7869
+     ],
+     [
+      309.548,
+      742085.09,
+      0.7869
+     ],
+     [
+      309.567,
+      742085.09,
+      0.7869
+     ],
+     [
+      309.692,
+      755407.94,
+      0.8021
+     ],
+     [
+      310.067,
+      756032.47,
+      0.8021
+     ],
+     [
+      310.192,
+      756032.47,
+      0.8021
+     ],
+     [
+      310.672,
+      756493.93,
+      0.835
+     ],
+     [
+      310.729,
+      756493.93,
+      0.835
+     ],
+     [
+      311.562,
+      757426.16,
+      0.835
+     ],
+     [
+      311.698,
+      757579.99,
+      0.835
+     ],
+     [
+      312.067,
+      757879.47,
+      0.835
+     ],
+     [
+      312.672,
+      758503.05,
+      0.835
+     ],
+     [
+      312.692,
+      758503.05,
+      0.835
+     ],
+     [
+      313.067,
+      758972.8,
+      0.835
+     ],
+     [
+      313.442,
+      759879.49,
+      0.835
+     ],
+     [
+      313.567,
+      760187.2,
+      0.835
+     ],
+     [
+      313.692,
+      760187.2,
+      0.835
+     ],
+     [
+      313.817,
+      760494.91,
+      0.835
+     ],
+     [
+      313.942,
+      760640.55,
+      0.835
+     ],
+     [
+      314.192,
+      761110.34,
+      0.835
+     ],
+     [
+      314.233,
+      761110.34,
+      0.835
+     ],
+     [
+      314.442,
+      761418.06,
+      0.835
+     ],
+     [
+      314.692,
+      761563.71,
+      0.835
+     ],
+     [
+      314.817,
+      761709.35,
+      0.835
+     ],
+     [
+      315.067,
+      761871.43,
+      0.835
+     ],
+     [
+      315.672,
+      762308.37,
+      0.835
+     ],
+     [
+      315.692,
+      762308.37,
+      0.835
+     ],
+     [
+      316.067,
+      762949.51,
+      0.835
+     ],
+     [
+      316.555,
+      763848.09,
+      0.835
+     ],
+     [
+      316.591,
+      764010.2,
+      0.835
+     ],
+     [
+      316.733,
+      764010.2,
+      0.835
+     ],
+     [
+      317.067,
+      764489.25,
+      0.835
+     ],
+     [
+      317.192,
+      764797.06,
+      0.835
+     ],
+     [
+      317.65,
+      765396.13,
+      0.835
+     ],
+     [
+      317.817,
+      766029.12,
+      0.835
+     ],
+     [
+      318.075,
+      766320.42,
+      0.835
+     ],
+     [
+      318.192,
+      766474.34,
+      0.835
+     ],
+     [
+      318.317,
+      766474.34,
+      0.835
+     ],
+     [
+      318.358,
+      766619.99,
+      0.835
+     ],
+     [
+      318.383,
+      766773.91,
+      0.835
+     ],
+     [
+      318.408,
+      766773.91,
+      0.835
+     ],
+     [
+      318.558,
+      766919.56,
+      0.835
+     ],
+     [
+      318.65,
+      767235.62,
+      0.835
+     ],
+     [
+      318.72,
+      767235.62,
+      0.835
+     ],
+     [
+      319.067,
+      767543.41,
+      0.835
+     ],
+     [
+      319.421,
+      767996.92,
+      0.835
+     ],
+     [
+      319.463,
+      768142.58,
+      0.835
+     ],
+     [
+      319.525,
+      768288.23,
+      0.835
+     ],
+     [
+      319.525,
+      768288.23,
+      0.835
+     ],
+     [
+      319.525,
+      768288.23,
+      0.835
+     ],
+     [
+      319.775,
+      768596.03,
+      0.835
+     ],
+     [
+      319.817,
+      768596.03,
+      0.835
+     ],
+     [
+      320.067,
+      769065.98,
+      0.835
+     ],
+     [
+      320.317,
+      769399.45,
+      0.835
+     ],
+     [
+      320.567,
+      769545.11,
+      0.835
+     ],
+     [
+      320.692,
+      769852.92,
+      0.835
+     ],
+     [
+      320.942,
+      770160.74,
+      0.835
+     ],
+     [
+      321.317,
+      770468.56,
+      0.835
+     ],
+     [
+      321.567,
+      770614.22,
+      0.835
+     ],
+     [
+      321.692,
+      770614.22,
+      0.835
+     ],
+     [
+      322.567,
+      771392.06,
+      0.835
+     ],
+     [
+      322.578,
+      771392.06,
+      0.835
+     ],
+     [
+      323.192,
+      772299.19,
+      0.835
+     ],
+     [
+      323.317,
+      772470.51,
+      0.835
+     ],
+     [
+      323.525,
+      772632.71,
+      0.835
+     ],
+     [
+      323.623,
+      772794.9,
+      0.835
+     ],
+     [
+      323.775,
+      773102.76,
+      0.835
+     ],
+     [
+      324.067,
+      773394.09,
+      0.835
+     ],
+     [
+      324.192,
+      773539.76,
+      0.835
+     ],
+     [
+      324.317,
+      773701.96,
+      0.835
+     ],
+     [
+      324.426,
+      773701.96,
+      0.835
+     ],
+     [
+      324.733,
+      774163.83,
+      0.835
+     ],
+     [
+      324.942,
+      774625.71,
+      0.835
+     ],
+     [
+      325.067,
+      774625.71,
+      0.835
+     ],
+     [
+      326.15,
+      775421.18,
+      0.835
+     ],
+     [
+      326.588,
+      776028.77,
+      0.835
+     ],
+     [
+      327.192,
+      776806.83,
+      0.835
+     ],
+     [
+      327.442,
+      777431.03,
+      0.835
+     ],
+     [
+      327.567,
+      777576.71,
+      0.835
+     ],
+     [
+      327.858,
+      777576.71,
+      0.835
+     ],
+     [
+      328.442,
+      778354.82,
+      0.835
+     ],
+     [
+      328.567,
+      778500.5,
+      0.835
+     ],
+     [
+      328.863,
+      778970.7,
+      0.835
+     ],
+     [
+      329.431,
+      779604.04,
+      0.835
+     ],
+     [
+      329.442,
+      779604.04,
+      0.835
+     ],
+     [
+      329.442,
+      779604.04,
+      0.835
+     ],
+     [
+      330.067,
+      780083.35,
+      0.835
+     ],
+     [
+      330.546,
+      797537.76,
+      0.835
+     ],
+     [
+      331.071,
+      798008.02,
+      0.835
+     ],
+     [
+      331.367,
+      798607.35,
+      0.835
+     ],
+     [
+      331.443,
+      798607.35,
+      0.835
+     ],
+     [
+      331.525,
+      798769.65,
+      0.835
+     ],
+     [
+      331.669,
+      799248.99,
+      0.835
+     ],
+     [
+      332.138,
+      799556.98,
+      0.835
+     ],
+     [
+      332.317,
+      800148.11,
+      0.835
+     ],
+     [
+      332.4,
+      800148.11,
+      0.835
+     ],
+     [
+      332.4,
+      800148.11,
+      0.835
+     ],
+     [
+      332.567,
+      800610.2,
+      0.835
+     ],
+     [
+      332.65,
+      800610.2,
+      0.835
+     ],
+     [
+      332.692,
+      800610.2,
+      0.835
+     ],
+     [
+      332.817,
+      800772.52,
+      0.835
+     ],
+     [
+      333.317,
+      801226.21,
+      0.835
+     ],
+     [
+      333.713,
+      801226.21,
+      0.835
+     ],
+     [
+      334.317,
+      802022.04,
+      0.835
+     ],
+     [
+      334.61,
+      802518.09,
+      0.835
+     ],
+     [
+      335.096,
+      802834.34,
+      0.835
+     ],
+     [
+      335.317,
+      803142.38,
+      0.835
+     ],
+     [
+      335.567,
+      803288.07,
+      0.835
+     ],
+     [
+      335.567,
+      803288.07,
+      0.835
+     ],
+     [
+      335.942,
+      803433.76,
+      0.835
+     ],
+     [
+      337.591,
+      804212.26,
+      0.835
+     ],
+     [
+      337.726,
+      804374.64,
+      0.835
+     ],
+     [
+      338.323,
+      805128.27,
+      0.835
+     ],
+     [
+      338.692,
+      805453.05,
+      0.835
+     ],
+     [
+      338.775,
+      805453.05,
+      0.835
+     ],
+     [
+      339.321,
+      806052.53,
+      0.835
+     ],
+     [
+      339.525,
+      806198.23,
+      0.835
+     ],
+     [
+      339.696,
+      806198.23,
+      0.835
+     ],
+     [
+      340.729,
+      806985.36,
+      0.835
+     ],
+     [
+      341.817,
+      808251.35,
+      0.835
+     ],
+     [
+      342.067,
+      808397.05,
+      0.835
+     ],
+     [
+      342.233,
+      808559.49,
+      0.835
+     ],
+     [
+      342.817,
+      809535.34,
+      0.835
+     ],
+     [
+      342.942,
+      809697.79,
+      0.835
+     ],
+     [
+      343.067,
+      809843.5,
+      0.835
+     ],
+     [
+      343.192,
+      809989.2,
+      0.835
+     ],
+     [
+      343.645,
+      810134.91,
+      0.835
+     ],
+     [
+      343.688,
+      810134.91,
+      0.835
+     ],
+     [
+      344.067,
+      810743.02,
+      0.835
+     ],
+     [
+      344.07,
+      810743.02,
+      0.835
+     ],
+     [
+      344.525,
+      811205.44,
+      0.835
+     ],
+     [
+      344.781,
+      811513.62,
+      0.835
+     ],
+     [
+      344.823,
+      811513.62,
+      0.835
+     ],
+     [
+      344.942,
+      811821.8,
+      0.835
+     ],
+     [
+      345.108,
+      812121.76,
+      0.835
+     ],
+     [
+      345.317,
+      812447.43,
+      0.835
+     ],
+     [
+      345.525,
+      812593.14,
+      0.835
+     ],
+     [
+      345.692,
+      812738.85,
+      0.835
+     ],
+     [
+      345.942,
+      812738.85,
+      0.835
+     ],
+     [
+      346.817,
+      813963.78,
+      0.835
+     ],
+     [
+      346.817,
+      813963.78,
+      0.835
+     ],
+     [
+      347.067,
+      813963.78,
+      0.835
+     ],
+     [
+      347.442,
+      814263.77,
+      0.835
+     ],
+     [
+      347.942,
+      814435.2,
+      0.835
+     ],
+     [
+      348.692,
+      814743.43,
+      0.835
+     ],
+     [
+      349.567,
+      815522.82,
+      0.835
+     ],
+     [
+      350.067,
+      815977.16,
+      0.835
+     ],
+     [
+      350.983,
+      816465.47,
+      0.835
+     ],
+     [
+      351.483,
+      817099.52,
+      0.835
+     ],
+     [
+      351.775,
+      817245.24,
+      0.835
+     ],
+     [
+      351.942,
+      817245.24,
+      0.835
+     ],
+     [
+      353.608,
+      819077.42,
+      0.835
+     ],
+     [
+      353.713,
+      819223.15,
+      0.835
+     ],
+     [
+      353.942,
+      833308.23,
+      0.835
+     ],
+     [
+      354.55,
+      833616.56,
+      0.835
+     ],
+     [
+      355.067,
+      833762.29,
+      0.835
+     ],
+     [
+      356.692,
+      834866.89,
+      0.835
+     ],
+     [
+      356.946,
+      834866.89,
+      0.835
+     ],
+     [
+      357.192,
+      835175.26,
+      0.835
+     ],
+     [
+      357.605,
+      835621.13,
+      0.835
+     ],
+     [
+      357.692,
+      835766.87,
+      0.835
+     ],
+     [
+      357.942,
+      835766.87,
+      0.835
+     ],
+     [
+      358.942,
+      841419.27,
+      0.835
+     ],
+     [
+      360.196,
+      842670.79,
+      0.835
+     ],
+     [
+      360.498,
+      842816.53,
+      0.835
+     ],
+     [
+      361.317,
+      843124.95,
+      0.835
+     ],
+     [
+      361.567,
+      843270.7,
+      0.835
+     ],
+     [
+      362.525,
+      843887.58,
+      0.835
+     ],
+     [
+      362.692,
+      843887.58,
+      0.835
+     ],
+     [
+      363.817,
+      845147.15,
+      0.835
+     ],
+     [
+      364.067,
+      845593.14,
+      0.835
+     ],
+     [
+      364.442,
+      845944.88,
+      0.835
+     ],
+     [
+      364.447,
+      845944.88,
+      0.835
+     ],
+     [
+      364.614,
+      846895.36,
+      0.835
+     ]
+    ],
+    "onr_cu": [
+     [
+      355.224,
+      1347323.49,
+      0.0
+     ],
+     [
+      356.346,
+      1348481.75,
+      0.0
+     ],
+     [
+      358.452,
+      1349328.23,
+      0.0
+     ],
+     [
+      358.564,
+      1349448.23,
+      0.0
+     ],
+     [
+      360.806,
+      1351081.12,
+      0.0
+     ],
+     [
+      361.195,
+      1351212.92,
+      0.0
+     ],
+     [
+      361.407,
+      1351549.75,
+      0.0
+     ],
+     [
+      361.54,
+      1351549.75,
+      0.0
+     ],
+     [
+      362.479,
+      1352420.65,
+      0.0
+     ]
+    ]
+   },
+   "days_run": 365.0,
+   "stopped": null,
+   "at_common_day": {
+    "flaime_al": {
+     "day": 365.0,
+     "best_true": 0.835,
+     "recommended_true": 0.711128,
+     "recommended_obs": 0.9098238394852024,
+     "n_tested": 315,
+     "n_started": 421,
+     "n_failed": 102,
+     "n_inflight": 4,
+     "n_lots": 421,
+     "failed_per_tested": 0.3238095238095238,
+     "lots_per_tested": 1.3365079365079364,
+     "bound_share": 0.3842042755344418,
+     "repeat_lot_share": 0.0
+    },
+    "onr_cu": {
+     "day": 365.0,
+     "best_true": 0.0,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.37134922152951705,
+     "n_tested": 3,
+     "n_started": 56,
+     "n_failed": 11,
+     "n_inflight": 36,
+     "n_lots": 56,
+     "failed_per_tested": 3.6666666666666665,
+     "lots_per_tested": 18.666666666666668,
+     "bound_share": 0.09226190476190477,
+     "repeat_lot_share": 0.5178571428571429
+    }
+   },
+   "patches": null
+  },
+  {
+   "name": "vertical_gpbo7_s1",
+   "lab": "vertical",
+   "policy": "gpbo7",
+   "seed": 1,
+   "status": "done",
+   "queue": {
+    "stopped": {
+     "day": 293.0,
+     "wall_utc": "2026-12-25T20:40:03Z",
+     "why": "wall-clock deadline TWIN605_STOP_AT",
+     "stop_at_epoch": 1798231200.0
+    },
+    "status": "done"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.8628934620591162,
+     "n_tested": 360,
+     "n_started": 499,
+     "n_results": 362,
+     "n_failed": 130,
+     "n_inflight": 7,
+     "n_lots": 499,
+     "failed_per_tested": 0.3611111111111111,
+     "lots_per_tested": 1.386111111111111,
+     "bound_share": 0.3900300601202405,
+     "any_bound_share": 0.9579158316633266,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7375,
+     "T2_seed": 0.7813,
+     "oracle_seed": 0.8252,
+     "above_oracle": true,
+     "T1_day_seed": 174.643,
+     "T2_day_seed": 194.075,
+     "T1_day_r6": 174.043,
+     "T2_day_r6": 174.643,
+     "first_above_0": 174.043,
+     "policy_counts": {
+      "decisions": 210,
+      "picks": 630,
+      "polished": 613,
+      "ga_only": 17,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 1006584,
+      "failed": 130,
+      "inflight": 25,
+      "stale_private": 0,
+      "fit": 146,
+      "cond": 452,
+      "rebuild": 0,
+      "made_fit": 25,
+      "old_start": 632,
+      "replan_held": 1154
+     },
+     "decisions": {
+      "searches": 210,
+      "first_day": 161.4583,
+      "last_day": 292.4583,
+      "per_day": 1.6030534351145038,
+      "per_day_last60": 1.7333333333333334,
+      "wall_s_median": 28.864649999999997,
+      "updates": {
+       "fit": 171,
+       "same": 427,
+       "cond": 452
+      },
+      "pick_edge_share": 0.9682539682539683
+     },
+     "recommended_true": 0.774477,
+     "recommended_obs": 0.9585706834240759,
+     "reprints": {
+      "n": 0,
+      "n_tested": 0,
+      "best_true_multi_test": 0.0
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 0,
+     "n_started": 32,
+     "n_results": 0,
+     "n_failed": 6,
+     "n_inflight": 26,
+     "n_lots": 32,
+     "failed_per_tested": null,
+     "lots_per_tested": null,
+     "bound_share": 0.08333333333333333,
+     "any_bound_share": 0.4375,
+     "repeat_lot_share": 0.46875,
+     "T1_seed": 0.5429,
+     "T2_seed": 0.6657,
+     "oracle_seed": 0.7886,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 0,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0,
+      "fit": 0,
+      "cond": 0,
+      "rebuild": 0,
+      "made_fit": 0,
+      "old_start": 3554
+     },
+     "decisions": null,
+     "recommended_true": 0.0,
+     "recommended_obs": null
+    }
+   },
+   "cpu_s": 5765.0,
+   "wall_s": 9135.6,
+   "run_id": "r6c_vertical_parallel_gpbo7_generous_s1_a7-edge,lots,targets",
+   "al_failed_by_step": {
+    "powder": 34,
+    "atomize": 16,
+    "print: density": 60,
+    "print: both": 4,
+    "print: cracks": 16
+   },
+   "al_failed_by_step_cause": {
+    "print: density | settings": 43,
+    "powder | settings": 26,
+    "print: density | scatter": 16,
+    "print: cracks | scatter": 10,
+    "powder | chance": 8,
+    "atomize | composition": 7,
+    "atomize | settings": 6,
+    "print: cracks | composition": 6,
+    "atomize | chance": 3,
+    "print: both | composition": 3,
+    "print: density | composition": 1,
+    "print: both | scatter": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 110,
+    "above 0": 181,
+    "burden or strength": 7,
+    "cracks": 64
+   },
+   "curves": {
+    "flaime_al": [
+     [
+      161.431,
+      493882.45,
+      0.0
+     ],
+     [
+      169.4,
+      499603.02,
+      0.0
+     ],
+     [
+      171.4,
+      500264.82,
+      0.0
+     ],
+     [
+      171.51,
+      500410.17,
+      0.0
+     ],
+     [
+      171.75,
+      500410.17,
+      0.0
+     ],
+     [
+      174.043,
+      501839.73,
+      0.576
+     ],
+     [
+      174.36,
+      503235.72,
+      0.576
+     ],
+     [
+      174.643,
+      503235.72,
+      0.7732
+     ],
+     [
+      176.662,
+      568139.42,
+      0.7732
+     ],
+     [
+      177.62,
+      568284.78,
+      0.7732
+     ],
+     [
+      177.632,
+      568284.78,
+      0.7732
+     ],
+     [
+      178.59,
+      568284.78,
+      0.7732
+     ],
+     [
+      183.727,
+      571397.5,
+      0.7732
+     ],
+     [
+      184.694,
+      571713.63,
+      0.7732
+     ],
+     [
+      189.672,
+      577896.64,
+      0.7732
+     ],
+     [
+      189.697,
+      577896.64,
+      0.7732
+     ],
+     [
+      189.718,
+      577896.64,
+      0.7732
+     ],
+     [
+      189.75,
+      577896.64,
+      0.7732
+     ],
+     [
+      189.839,
+      578042.02,
+      0.7732
+     ],
+     [
+      189.842,
+      578042.02,
+      0.7732
+     ],
+     [
+      189.96,
+      578187.41,
+      0.7732
+     ],
+     [
+      190.083,
+      578187.41,
+      0.7732
+     ],
+     [
+      190.167,
+      578187.41,
+      0.7732
+     ],
+     [
+      190.331,
+      578187.41,
+      0.7732
+     ],
+     [
+      190.358,
+      578358.19,
+      0.7732
+     ],
+     [
+      190.383,
+      578358.19,
+      0.7732
+     ],
+     [
+      190.468,
+      578358.19,
+      0.7732
+     ],
+     [
+      193.329,
+      579426.74,
+      0.7732
+     ],
+     [
+      193.33,
+      579426.74,
+      0.7732
+     ],
+     [
+      193.688,
+      579587.24,
+      0.7732
+     ],
+     [
+      193.701,
+      579587.24,
+      0.7732
+     ],
+     [
+      193.826,
+      589411.01,
+      0.7732
+     ],
+     [
+      194.075,
+      589571.51,
+      0.7888
+     ],
+     [
+      194.075,
+      589571.51,
+      0.7888
+     ],
+     [
+      194.449,
+      590208.71,
+      0.7888
+     ],
+     [
+      194.698,
+      590369.22,
+      0.7888
+     ],
+     [
+      195.198,
+      591006.45,
+      0.7888
+     ],
+     [
+      195.322,
+      591649.67,
+      0.7888
+     ],
+     [
+      195.447,
+      591649.67,
+      0.7888
+     ],
+     [
+      195.946,
+      591940.46,
+      0.7888
+     ],
+     [
+      196.196,
+      591940.46,
+      0.7888
+     ],
+     [
+      196.358,
+      592092.87,
+      0.7888
+     ],
+     [
+      196.383,
+      592092.87,
+      0.7888
+     ],
+     [
+      196.525,
+      592253.4,
+      0.7888
+     ],
+     [
+      197.071,
+      592719.88,
+      0.7888
+     ],
+     [
+      198.197,
+      593782.02,
+      0.7888
+     ],
+     [
+      198.239,
+      593934.45,
+      0.7888
+     ],
+     [
+      198.452,
+      594086.88,
+      0.7888
+     ],
+     [
+      198.945,
+      594698.82,
+      0.7888
+     ],
+     [
+      199.075,
+      595004.79,
+      0.7888
+     ],
+     [
+      199.319,
+      595302.64,
+      0.7888
+     ],
+     [
+      199.443,
+      595455.08,
+      0.7888
+     ],
+     [
+      199.944,
+      595947.05,
+      0.7888
+     ],
+     [
+      200.568,
+      596710.41,
+      0.7888
+     ],
+     [
+      200.819,
+      620224.71,
+      0.7968
+     ],
+     [
+      200.987,
+      620385.3,
+      0.7968
+     ],
+     [
+      201.568,
+      621004.38,
+      0.7968
+     ],
+     [
+      201.943,
+      621455.8,
+      0.7968
+     ],
+     [
+      202.193,
+      621761.82,
+      0.7968
+     ],
+     [
+      202.443,
+      621907.23,
+      0.7968
+     ],
+     [
+      202.568,
+      621907.23,
+      0.7968
+     ],
+     [
+      204.678,
+      636799.86,
+      0.7968
+     ],
+     [
+      204.943,
+      637251.34,
+      0.8001
+     ],
+     [
+      205.068,
+      637411.98,
+      0.8001
+     ],
+     [
+      205.193,
+      637557.4,
+      0.8001
+     ],
+     [
+      205.442,
+      637848.24,
+      0.8001
+     ],
+     [
+      205.65,
+      637848.24,
+      0.8001
+     ],
+     [
+      205.692,
+      637848.24,
+      0.8001
+     ],
+     [
+      205.776,
+      637848.24,
+      0.8001
+     ],
+     [
+      206.525,
+      638773.59,
+      0.8001
+     ],
+     [
+      206.692,
+      638944.43,
+      0.8001
+     ],
+     [
+      206.942,
+      639089.86,
+      0.8001
+     ],
+     [
+      207.067,
+      639089.86,
+      0.8001
+     ],
+     [
+      207.984,
+      640344.81,
+      0.8001
+     ],
+     [
+      208.317,
+      640490.24,
+      0.8001
+     ],
+     [
+      209.192,
+      641271.32,
+      0.8001
+     ],
+     [
+      209.442,
+      642204.01,
+      0.8001
+     ],
+     [
+      209.567,
+      642364.73,
+      0.8001
+     ],
+     [
+      209.821,
+      642816.3,
+      0.8001
+     ],
+     [
+      210.109,
+      643137.75,
+      0.8001
+     ],
+     [
+      210.65,
+      643887.36,
+      0.8001
+     ],
+     [
+      210.817,
+      644193.52,
+      0.8001
+     ],
+     [
+      211.073,
+      644338.95,
+      0.8001
+     ],
+     [
+      211.317,
+      644645.12,
+      0.8001
+     ],
+     [
+      211.358,
+      644645.12,
+      0.8001
+     ],
+     [
+      211.984,
+      645259.44,
+      0.8001
+     ],
+     [
+      212.192,
+      645404.88,
+      0.8001
+     ],
+     [
+      212.317,
+      645575.74,
+      0.8001
+     ],
+     [
+      212.541,
+      645736.49,
+      0.8001
+     ],
+     [
+      212.714,
+      646050.81,
+      0.8001
+     ],
+     [
+      212.942,
+      646365.13,
+      0.8001
+     ],
+     [
+      213.067,
+      646365.13,
+      0.8001
+     ],
+     [
+      213.562,
+      647147.42,
+      0.8001
+     ],
+     [
+      213.632,
+      647147.42,
+      0.8001
+     ],
+     [
+      214.192,
+      647614.37,
+      0.8001
+     ],
+     [
+      214.546,
+      648091.46,
+      0.8001
+     ],
+     [
+      214.567,
+      648091.46,
+      0.8001
+     ],
+     [
+      214.817,
+      648252.23,
+      0.8001
+     ],
+     [
+      215.192,
+      648871.86,
+      0.8001
+     ],
+     [
+      215.692,
+      649331.66,
+      0.8001
+     ],
+     [
+      216.192,
+      649959.47,
+      0.8001
+     ],
+     [
+      216.442,
+      650265.7,
+      0.8001
+     ],
+     [
+      216.567,
+      650571.95,
+      0.8001
+     ],
+     [
+      216.817,
+      650717.39,
+      0.8001
+     ],
+     [
+      216.942,
+      650717.39,
+      0.8001
+     ],
+     [
+      218.067,
+      651956.9,
+      0.8001
+     ],
+     [
+      218.317,
+      652288.62,
+      0.8001
+     ],
+     [
+      218.525,
+      652586.75,
+      0.8001
+     ],
+     [
+      218.692,
+      652732.2,
+      0.8004
+     ],
+     [
+      218.942,
+      652903.09,
+      0.8004
+     ],
+     [
+      219.193,
+      653048.54,
+      0.8004
+     ],
+     [
+      219.317,
+      653193.99,
+      0.8004
+     ],
+     [
+      219.574,
+      653652.96,
+      0.8004
+     ],
+     [
+      219.983,
+      654265.54,
+      0.8004
+     ],
+     [
+      220.192,
+      654563.68,
+      0.8004
+     ],
+     [
+      220.442,
+      654861.84,
+      0.8004
+     ],
+     [
+      220.525,
+      654861.84,
+      0.8027
+     ],
+     [
+      220.817,
+      655474.44,
+      0.8027
+     ],
+     [
+      220.863,
+      655474.44,
+      0.8027
+     ],
+     [
+      221.067,
+      655780.74,
+      0.8027
+     ],
+     [
+      221.442,
+      656377.07,
+      0.8027
+     ],
+     [
+      221.442,
+      656377.07,
+      0.8027
+     ],
+     [
+      221.65,
+      656522.53,
+      0.8027
+     ],
+     [
+      221.942,
+      656683.39,
+      0.8027
+     ],
+     [
+      222.442,
+      657296.04,
+      0.8027
+     ],
+     [
+      222.692,
+      657602.37,
+      0.8027
+     ],
+     [
+      222.942,
+      657908.7,
+      0.8027
+     ],
+     [
+      223.233,
+      672632.93,
+      0.8027
+     ],
+     [
+      223.442,
+      672793.82,
+      0.8027
+     ],
+     [
+      223.733,
+      673100.16,
+      0.8027
+     ],
+     [
+      224.067,
+      678684.46,
+      0.8027
+     ],
+     [
+      224.317,
+      679143.57,
+      0.8027
+     ],
+     [
+      224.567,
+      697096.26,
+      0.8027
+     ],
+     [
+      224.692,
+      697249.02,
+      0.8027
+     ],
+     [
+      224.775,
+      697249.02,
+      0.8027
+     ],
+     [
+      225.192,
+      697741.77,
+      0.8027
+     ],
+     [
+      226.192,
+      698688.23,
+      0.8027
+     ],
+     [
+      226.196,
+      698688.23,
+      0.8027
+     ],
+     [
+      226.525,
+      722705.5,
+      0.8027
+     ],
+     [
+      226.567,
+      723019.2,
+      0.8027
+     ],
+     [
+      226.567,
+      723019.2,
+      0.8027
+     ],
+     [
+      226.775,
+      723019.2,
+      0.8027
+     ],
+     [
+      227.067,
+      723325.6,
+      0.8027
+     ],
+     [
+      227.519,
+      723922.1,
+      0.8027
+     ],
+     [
+      227.629,
+      724253.97,
+      0.8027
+     ],
+     [
+      227.942,
+      724560.38,
+      0.8027
+     ],
+     [
+      228.067,
+      724866.79,
+      0.8027
+     ],
+     [
+      228.192,
+      725037.72,
+      0.8027
+     ],
+     [
+      228.467,
+      725488.79,
+      0.8027
+     ],
+     [
+      228.65,
+      725795.21,
+      0.8027
+     ],
+     [
+      228.817,
+      725795.21,
+      0.8027
+     ],
+     [
+      229.317,
+      726415.4,
+      0.8027
+     ],
+     [
+      229.692,
+      726892.78,
+      0.8027
+     ],
+     [
+      229.942,
+      727038.25,
+      0.8027
+     ],
+     [
+      230.192,
+      727038.25,
+      0.8027
+     ],
+     [
+      230.942,
+      728134.09,
+      0.8027
+     ],
+     [
+      231.192,
+      728593.38,
+      0.8027
+     ],
+     [
+      231.442,
+      728754.38,
+      0.8027
+     ],
+     [
+      231.817,
+      729402.74,
+      0.8027
+     ],
+     [
+      231.821,
+      729402.74,
+      0.8027
+     ],
+     [
+      232.067,
+      729693.69,
+      0.8027
+     ],
+     [
+      232.192,
+      729693.69,
+      0.8027
+     ],
+     [
+      232.317,
+      729839.16,
+      0.8027
+     ],
+     [
+      232.592,
+      730153.02,
+      0.8027
+     ],
+     [
+      233.192,
+      730612.36,
+      0.8027
+     ],
+     [
+      233.525,
+      730903.31,
+      0.8027
+     ],
+     [
+      233.775,
+      731225.35,
+      0.8027
+     ],
+     [
+      234.342,
+      731531.85,
+      0.8027
+     ],
+     [
+      235.442,
+      735761.2,
+      0.8027
+     ],
+     [
+      235.775,
+      735906.68,
+      0.8027
+     ],
+     [
+      236.192,
+      742430.76,
+      0.8054
+     ],
+     [
+      236.442,
+      768673.09,
+      0.8054
+     ],
+     [
+      236.692,
+      769132.54,
+      0.8054
+     ],
+     [
+      236.817,
+      769278.02,
+      0.8054
+     ],
+     [
+      237.108,
+      769439.08,
+      0.8054
+     ],
+     [
+      237.442,
+      770534.69,
+      0.8054
+     ],
+     [
+      237.692,
+      771139.67,
+      0.8054
+     ],
+     [
+      237.942,
+      771446.25,
+      0.8054
+     ],
+     [
+      238.192,
+      771897.6,
+      0.8054
+     ],
+     [
+      238.318,
+      772043.09,
+      0.8054
+     ],
+     [
+      238.525,
+      772663.72,
+      0.8054
+     ],
+     [
+      238.724,
+      772816.66,
+      0.8054
+     ],
+     [
+      239.358,
+      773286.08,
+      0.8054
+     ],
+     [
+      239.648,
+      773431.57,
+      0.8054
+     ],
+     [
+      239.942,
+      773722.55,
+      0.8054
+     ],
+     [
+      240.192,
+      773722.55,
+      0.8054
+     ],
+     [
+      240.606,
+      773883.66,
+      0.8054
+     ],
+     [
+      241.067,
+      774496.87,
+      0.8202
+     ],
+     [
+      241.233,
+      775835.32,
+      0.8202
+     ],
+     [
+      241.442,
+      776141.93,
+      0.8202
+     ],
+     [
+      241.775,
+      776499.54,
+      0.8202
+     ],
+     [
+      241.942,
+      776806.16,
+      0.8202
+     ],
+     [
+      242.067,
+      777112.78,
+      0.8202
+     ],
+     [
+      242.317,
+      777265.75,
+      0.8202
+     ],
+     [
+      243.025,
+      777886.5,
+      0.8202
+     ],
+     [
+      243.567,
+      778660.93,
+      0.8202
+     ],
+     [
+      243.693,
+      778806.43,
+      0.8254
+     ],
+     [
+      243.942,
+      779274.23,
+      0.8254
+     ],
+     [
+      244.192,
+      779580.88,
+      0.8254
+     ],
+     [
+      244.342,
+      780515.88,
+      0.8293
+     ],
+     [
+      244.567,
+      780814.39,
+      0.8293
+     ],
+     [
+      244.983,
+      781121.07,
+      0.8293
+     ],
+     [
+      245.067,
+      781121.07,
+      0.8293
+     ],
+     [
+      245.486,
+      781412.07,
+      0.8293
+     ],
+     [
+      245.567,
+      781557.57,
+      0.8293
+     ],
+     [
+      245.781,
+      781703.07,
+      0.8293
+     ],
+     [
+      246.108,
+      782170.93,
+      0.8293
+     ],
+     [
+      246.317,
+      782316.44,
+      0.8293
+     ],
+     [
+      246.442,
+      782614.97,
+      0.8293
+     ],
+     [
+      246.65,
+      782776.15,
+      0.8293
+     ],
+     [
+      247.067,
+      783415.05,
+      0.8293
+     ],
+     [
+      247.317,
+      783713.59,
+      0.8293
+     ],
+     [
+      247.442,
+      784012.13,
+      0.8293
+     ],
+     [
+      247.817,
+      784642.89,
+      0.8293
+     ],
+     [
+      247.823,
+      784642.89,
+      0.8293
+     ],
+     [
+      248.092,
+      784642.89,
+      0.8293
+     ],
+     [
+      248.567,
+      785240.0,
+      0.8293
+     ],
+     [
+      248.775,
+      814894.82,
+      0.8293
+     ],
+     [
+      249.781,
+      815201.55,
+      0.8293
+     ],
+     [
+      250.442,
+      816136.92,
+      0.8293
+     ],
+     [
+      250.817,
+      816282.43,
+      0.8293
+     ],
+     [
+      251.571,
+      817540.96,
+      0.8629
+     ],
+     [
+      251.692,
+      817686.48,
+      0.8629
+     ],
+     [
+      251.817,
+      817985.09,
+      0.8629
+     ],
+     [
+      252.067,
+      818291.87,
+      0.8629
+     ],
+     [
+      252.192,
+      818598.65,
+      0.8629
+     ],
+     [
+      252.442,
+      825677.71,
+      0.8629
+     ],
+     [
+      252.65,
+      826010.01,
+      0.8629
+     ],
+     [
+      252.942,
+      826461.74,
+      0.8629
+     ],
+     [
+      253.067,
+      826607.26,
+      0.8629
+     ],
+     [
+      253.317,
+      827075.34,
+      0.8629
+     ],
+     [
+      253.688,
+      827075.34,
+      0.8629
+     ],
+     [
+      254.092,
+      827859.98,
+      0.8629
+     ],
+     [
+      254.317,
+      828158.62,
+      0.8629
+     ],
+     [
+      254.317,
+      828158.62,
+      0.8629
+     ],
+     [
+      254.616,
+      828771.69,
+      0.8629
+     ],
+     [
+      255.095,
+      828968.26,
+      0.8629
+     ],
+     [
+      255.525,
+      829565.57,
+      0.8629
+     ],
+     [
+      255.525,
+      829565.57,
+      0.8629
+     ],
+     [
+      256.067,
+      830340.54,
+      0.8629
+     ],
+     [
+      256.317,
+      830639.21,
+      0.8629
+     ],
+     [
+      256.442,
+      830937.88,
+      0.8629
+     ],
+     [
+      256.525,
+      830937.88,
+      0.8629
+     ],
+     [
+      256.775,
+      831390.25,
+      0.8629
+     ],
+     [
+      256.777,
+      831390.25,
+      0.8629
+     ],
+     [
+      257.067,
+      831850.25,
+      0.8629
+     ],
+     [
+      257.192,
+      831850.25,
+      0.8629
+     ],
+     [
+      257.858,
+      831995.78,
+      0.8629
+     ],
+     [
+      259.067,
+      832609.52,
+      0.8629
+     ],
+     [
+      259.317,
+      832770.87,
+      0.8629
+     ],
+     [
+      259.692,
+      833376.47,
+      0.8629
+     ],
+     [
+      259.983,
+      833828.39,
+      0.8629
+     ],
+     [
+      260.192,
+      833981.59,
+      0.8629
+     ],
+     [
+      260.781,
+      834272.65,
+      0.8629
+     ],
+     [
+      260.942,
+      834434.03,
+      0.8629
+     ],
+     [
+      261.504,
+      834894.15,
+      0.8629
+     ],
+     [
+      262.442,
+      835499.84,
+      0.8629
+     ],
+     [
+      262.733,
+      835499.84,
+      0.8629
+     ],
+     [
+      263.65,
+      835806.78,
+      0.8629
+     ],
+     [
+      264.692,
+      836743.54,
+      0.8629
+     ],
+     [
+      265.067,
+      837034.62,
+      0.8629
+     ],
+     [
+      265.067,
+      837034.62,
+      0.8629
+     ],
+     [
+      265.317,
+      837357.48,
+      0.8629
+     ],
+     [
+      265.692,
+      837971.44,
+      0.8629
+     ],
+     [
+      265.942,
+      838278.43,
+      0.8629
+     ],
+     [
+      266.192,
+      838577.24,
+      0.8629
+     ],
+     [
+      266.32,
+      838577.24,
+      0.8629
+     ],
+     [
+      266.65,
+      838868.33,
+      0.8629
+     ],
+     [
+      267.446,
+      839490.08,
+      0.8629
+     ],
+     [
+      267.525,
+      839490.08,
+      0.8629
+     ],
+     [
+      268.317,
+      840103.68,
+      0.8629
+     ],
+     [
+      268.775,
+      840717.72,
+      0.8629
+     ],
+     [
+      269.073,
+      841170.3,
+      0.8629
+     ],
+     [
+      269.317,
+      841170.3,
+      0.8629
+     ],
+     [
+      269.318,
+      841170.3,
+      0.8629
+     ],
+     [
+      270.562,
+      842705.11,
+      0.8629
+     ],
+     [
+      270.698,
+      842866.61,
+      0.8629
+     ],
+     [
+      271.692,
+      843948.92,
+      0.8629
+     ],
+     [
+      271.942,
+      844110.44,
+      0.8629
+     ],
+     [
+      272.317,
+      862677.88,
+      0.8629
+     ],
+     [
+      272.567,
+      862823.44,
+      0.8629
+     ],
+     [
+      272.694,
+      862823.44,
+      0.8629
+     ],
+     [
+      273.072,
+      877769.77,
+      0.8629
+     ],
+     [
+      273.192,
+      878222.06,
+      0.8629
+     ],
+     [
+      273.317,
+      878520.99,
+      0.8629
+     ],
+     [
+      273.672,
+      878666.55,
+      0.8629
+     ],
+     [
+      273.692,
+      878666.55,
+      0.8629
+     ],
+     [
+      274.092,
+      879298.16,
+      0.8629
+     ],
+     [
+      274.192,
+      879459.72,
+      0.8629
+     ],
+     [
+      274.525,
+      879920.23,
+      0.8629
+     ],
+     [
+      274.781,
+      880211.35,
+      0.8629
+     ],
+     [
+      274.781,
+      880211.35,
+      0.8629
+     ],
+     [
+      275.067,
+      880211.35,
+      0.8629
+     ],
+     [
+      275.442,
+      880502.48,
+      0.8629
+     ],
+     [
+      275.494,
+      880502.48,
+      0.8629
+     ],
+     [
+      275.692,
+      880664.05,
+      0.8629
+     ],
+     [
+      276.073,
+      881303.88,
+      0.8629
+     ],
+     [
+      276.317,
+      881611.02,
+      0.8629
+     ],
+     [
+      276.672,
+      882079.75,
+      0.8629
+     ],
+     [
+      277.067,
+      882566.22,
+      0.8629
+     ],
+     [
+      277.317,
+      883018.59,
+      0.8629
+     ],
+     [
+      277.323,
+      883018.59,
+      0.8629
+     ],
+     [
+      277.667,
+      883325.75,
+      0.8629
+     ],
+     [
+      278.067,
+      883940.08,
+      0.8629
+     ],
+     [
+      278.317,
+      884247.25,
+      0.8629
+     ],
+     [
+      278.608,
+      884716.03,
+      0.8629
+     ],
+     [
+      278.692,
+      884716.03,
+      0.8629
+     ],
+     [
+      279.067,
+      885407.11,
+      0.8629
+     ],
+     [
+      279.317,
+      886684.03,
+      0.8629
+     ],
+     [
+      279.483,
+      886991.24,
+      0.8629
+     ],
+     [
+      279.692,
+      887298.45,
+      0.8629
+     ],
+     [
+      279.942,
+      887597.47,
+      0.8629
+     ],
+     [
+      280.067,
+      888058.15,
+      0.8629
+     ],
+     [
+      280.317,
+      888219.79,
+      0.8629
+     ],
+     [
+      280.567,
+      888672.59,
+      0.8629
+     ],
+     [
+      280.685,
+      888818.17,
+      0.8629
+     ],
+     [
+      280.692,
+      888818.17,
+      0.8629
+     ],
+     [
+      280.942,
+      889270.68,
+      0.8629
+     ],
+     [
+      281.233,
+      889739.57,
+      0.8629
+     ],
+     [
+      281.323,
+      889885.15,
+      0.8629
+     ],
+     [
+      281.565,
+      890192.39,
+      0.8629
+     ],
+     [
+      281.733,
+      890192.39,
+      0.8629
+     ],
+     [
+      282.233,
+      890337.96,
+      0.8629
+     ],
+     [
+      282.665,
+      890629.12,
+      0.8629
+     ],
+     [
+      282.946,
+      890774.7,
+      0.8629
+     ],
+     [
+      283.192,
+      891089.85,
+      0.8629
+     ],
+     [
+      284.067,
+      892011.61,
+      0.8629
+     ],
+     [
+      284.192,
+      892165.1,
+      0.8629
+     ],
+     [
+      284.358,
+      892165.1,
+      0.8629
+     ],
+     [
+      285.075,
+      893427.95,
+      0.8629
+     ],
+     [
+      285.158,
+      893427.95,
+      0.8629
+     ],
+     [
+      285.317,
+      893735.23,
+      0.8629
+     ],
+     [
+      285.567,
+      894068.09,
+      0.8629
+     ],
+     [
+      285.817,
+      894375.38,
+      0.8629
+     ],
+     [
+      285.942,
+      894682.66,
+      0.8629
+     ],
+     [
+      286.073,
+      894853.84,
+      0.8629
+     ],
+     [
+      286.358,
+      896122.98,
+      0.8629
+     ],
+     [
+      286.942,
+      896745.56,
+      0.8629
+     ],
+     [
+      287.578,
+      926137.03,
+      0.8629
+     ],
+     [
+      287.942,
+      926914.68,
+      0.8629
+     ],
+     [
+      288.067,
+      926914.68,
+      0.8629
+     ],
+     [
+      288.192,
+      927375.57,
+      0.8629
+     ],
+     [
+      288.358,
+      927521.16,
+      0.8629
+     ],
+     [
+      288.477,
+      927844.67,
+      0.8629
+     ],
+     [
+      288.552,
+      927844.67,
+      0.8629
+     ],
+     [
+      288.608,
+      927844.67,
+      0.8629
+     ],
+     [
+      289.067,
+      928135.85,
+      0.8629
+     ],
+     [
+      289.192,
+      928135.85,
+      0.8629
+     ],
+     [
+      289.692,
+      928281.44,
+      0.8629
+     ],
+     [
+      290.067,
+      929041.52,
+      0.8629
+     ],
+     [
+      290.317,
+      929187.12,
+      0.8629
+     ],
+     [
+      290.442,
+      929187.12,
+      0.8629
+     ],
+     [
+      291.067,
+      929656.25,
+      0.8629
+     ],
+     [
+      291.317,
+      930254.6,
+      0.8629
+     ],
+     [
+      291.525,
+      937853.93,
+      0.8629
+     ],
+     [
+      291.942,
+      972562.41,
+      0.8629
+     ],
+     [
+      292.317,
+      973040.99,
+      0.8629
+     ],
+     [
+      292.567,
+      973364.56,
+      0.8629
+     ],
+     [
+      292.567,
+      973364.56,
+      0.8629
+     ],
+     [
+      292.942,
+      973671.95,
+      0.8629
+     ]
+    ],
+    "onr_cu": []
+   },
+   "days_run": 293.0,
+   "stopped": {
+    "day": 293.0,
+    "wall_utc": "2026-12-25T20:40:03Z",
+    "why": "wall-clock deadline TWIN605_STOP_AT",
+    "stop_at_epoch": 1798231200.0
+   },
+   "at_common_day": {
+    "flaime_al": {
+     "day": 256.0,
+     "best_true": 0.8629,
+     "recommended_true": 0.774477,
+     "recommended_obs": 0.9585706834240759,
+     "n_tested": 239,
+     "n_started": 351,
+     "n_failed": 103,
+     "n_inflight": 7,
+     "n_lots": 351,
+     "failed_per_tested": 0.4309623430962343,
+     "lots_per_tested": 1.4686192468619246,
+     "bound_share": 0.3383190883190883,
+     "repeat_lot_share": 0.0
+    },
+    "onr_cu": {
+     "day": 256.0,
+     "best_true": 0.0,
+     "recommended_true": 0.0,
+     "recommended_obs": null,
+     "n_tested": 0,
+     "n_started": 24,
+     "n_failed": 4,
+     "n_inflight": 20,
+     "n_lots": 24,
+     "failed_per_tested": null,
+     "lots_per_tested": null,
+     "bound_share": 0.08333333333333333,
+     "repeat_lot_share": 0.4583333333333333
+    }
+   },
+   "patches": {
+    "bofn7": "registered in bench6.make_policies",
+    "calphad7": "calphad7-1",
+    "shift_K": 70.0,
+    "kappa_rms": 0.3,
+    "argv": [
+     "vertical",
+     "gpbo7",
+     "1",
+     "365",
+     "/tmp/runs605/rows_backup/vertical_gpbo7_s1",
+     "a7=edge,lots,targets"
+    ]
+   }
+  },
+  {
+   "name": "vertical_random_uniform_s0",
+   "lab": "vertical",
+   "policy": "random_uniform",
+   "seed": 0,
+   "status": "done",
+   "queue": {
+    "status": "done"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.7482663004483258,
+     "n_tested": 49,
+     "n_started": 410,
+     "n_results": 49,
+     "n_failed": 361,
+     "n_inflight": 0,
+     "n_lots": 410,
+     "failed_per_tested": 7.36734693877551,
+     "lots_per_tested": 8.36734693877551,
+     "bound_share": 0.09725609756097561,
+     "any_bound_share": 0.5414634146341464,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7723,
+     "T2_seed": 0.8219,
+     "oracle_seed": 0.8714,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": 221.535,
+     "T2_day_r6": 221.535,
+     "first_above_0": 221.535,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 10770,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.7486832666297614,
+     "reprints": {
+      "n": 0,
+      "n_tested": 0,
+      "best_true_multi_test": 0.0
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 8,
+     "n_started": 50,
+     "n_results": 8,
+     "n_failed": 11,
+     "n_inflight": 31,
+     "n_lots": 50,
+     "failed_per_tested": 1.375,
+     "lots_per_tested": 6.25,
+     "bound_share": 0.11,
+     "any_bound_share": 0.46,
+     "repeat_lot_share": 0.06,
+     "T1_seed": 0.5692,
+     "T2_seed": 0.6634,
+     "oracle_seed": 0.7577,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 10491,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0
+    }
+   },
+   "cpu_s": 901.3,
+   "wall_s": 902.5,
+   "run_id": "r6c_vertical_parallel_random_uniform_generous_s0_a7-edge,lots,targets",
+   "al_failed_by_step": {
+    "atomize": 22,
+    "powder": 193,
+    "print: both": 43,
+    "print: density": 76,
+    "print: cracks": 27
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 189,
+    "print: density | settings": 43,
+    "print: both | composition": 40,
+    "print: cracks | composition": 26,
+    "print: density | composition": 21,
+    "atomize | composition": 15,
+    "print: density | scatter": 9,
+    "atomize | settings": 5,
+    "powder | chance": 4,
+    "print: density | other": 3,
+    "print: both | settings": 3,
+    "atomize | chance": 2,
+    "print: cracks | scatter": 1
+   },
+   "al_results_by_reason": {
+    "cracks": 5,
+    "above 0": 6,
+    "density bar": 36,
+    "burden or strength": 2
+   },
+   "curves": {
+    "flaime_al": [
+     [
+      101.4,
+      455220.81,
+      0.0
+     ],
+     [
+      133.4,
+      459861.97,
+      0.0
+     ],
+     [
+      217.549,
+      490627.2,
+      0.0
+     ],
+     [
+      221.535,
+      536122.62,
+      0.6514
+     ],
+     [
+      224.465,
+      536750.68,
+      0.6514
+     ],
+     [
+      231.746,
+      538457.48,
+      0.6514
+     ],
+     [
+      232.442,
+      540548.83,
+      0.6514
+     ],
+     [
+      239.745,
+      541499.75,
+      0.6514
+     ],
+     [
+      245.632,
+      542790.41,
+      0.7426
+     ],
+     [
+      255.442,
+      544669.64,
+      0.7426
+     ],
+     [
+      256.4,
+      544669.64,
+      0.7426
+     ],
+     [
+      270.593,
+      546897.71,
+      0.7426
+     ],
+     [
+      274.591,
+      547366.36,
+      0.7426
+     ],
+     [
+      281.65,
+      548635.21,
+      0.7426
+     ],
+     [
+      293.589,
+      558439.78,
+      0.7426
+     ],
+     [
+      294.726,
+      558739.0,
+      0.7426
+     ],
+     [
+      297.461,
+      559072.06,
+      0.7426
+     ],
+     [
+      298.459,
+      559686.86,
+      0.7426
+     ],
+     [
+      300.104,
+      560463.56,
+      0.7426
+     ],
+     [
+      301.971,
+      561469.91,
+      0.7426
+     ],
+     [
+      305.358,
+      564099.19,
+      0.7426
+     ],
+     [
+      308.89,
+      565367.55,
+      0.7426
+     ],
+     [
+      309.452,
+      565513.19,
+      0.7426
+     ],
+     [
+      312.084,
+      591040.41,
+      0.7483
+     ],
+     [
+      312.964,
+      616097.94,
+      0.7483
+     ],
+     [
+      316.206,
+      616883.74,
+      0.7483
+     ],
+     [
+      316.955,
+      620632.24,
+      0.7483
+     ],
+     [
+      317.449,
+      621077.44,
+      0.7483
+     ],
+     [
+      317.546,
+      621077.44,
+      0.7483
+     ],
+     [
+      318.203,
+      621596.45,
+      0.7483
+     ],
+     [
+      319.525,
+      621904.24,
+      0.7483
+     ],
+     [
+      324.232,
+      628013.96,
+      0.7483
+     ],
+     [
+      325.201,
+      654789.32,
+      0.7483
+     ],
+     [
+      326.542,
+      655413.45,
+      0.7483
+     ],
+     [
+      330.779,
+      656532.73,
+      0.7483
+     ],
+     [
+      331.976,
+      656832.49,
+      0.7483
+     ],
+     [
+      334.071,
+      657619.22,
+      0.7483
+     ],
+     [
+      335.824,
+      695818.13,
+      0.7483
+     ],
+     [
+      338.443,
+      696613.32,
+      0.7483
+     ],
+     [
+      342.194,
+      706721.75,
+      0.7483
+     ],
+     [
+      342.693,
+      707081.3,
+      0.7483
+     ],
+     [
+      342.943,
+      707227.01,
+      0.7483
+     ],
+     [
+      346.193,
+      708501.8,
+      0.7483
+     ],
+     [
+      346.567,
+      708647.51,
+      0.7483
+     ],
+     [
+      351.193,
+      709922.7,
+      0.7483
+     ],
+     [
+      354.071,
+      711027.45,
+      0.7483
+     ],
+     [
+      354.942,
+      711327.54,
+      0.7483
+     ],
+     [
+      359.317,
+      726518.98,
+      0.7483
+     ],
+     [
+      361.317,
+      726990.08,
+      0.7483
+     ]
+    ],
+    "onr_cu": [
+     [
+      184.905,
+      1325289.62,
+      0.0
+     ],
+     [
+      239.088,
+      1327414.29,
+      0.0
+     ],
+     [
+      288.738,
+      1329290.55,
+      0.0
+     ],
+     [
+      343.935,
+      1344511.09,
+      0.0
+     ],
+     [
+      361.118,
+      1350070.81,
+      0.0
+     ],
+     [
+      361.149,
+      1350070.81,
+      0.0
+     ],
+     [
+      361.333,
+      1350109.05,
+      0.0
+     ],
+     [
+      362.259,
+      1350532.78,
+      0.0
+     ]
+    ]
+   },
+   "days_run": 365.0,
+   "stopped": null,
+   "at_common_day": {
+    "flaime_al": {
+     "day": 365.0,
+     "best_true": 0.7483,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.7486832666297614,
+     "n_tested": 49,
+     "n_started": 410,
+     "n_failed": 361,
+     "n_inflight": 0,
+     "n_lots": 410,
+     "failed_per_tested": 7.36734693877551,
+     "lots_per_tested": 8.36734693877551,
+     "bound_share": 0.09725609756097561,
+     "repeat_lot_share": 0.0
+    },
+    "onr_cu": {
+     "day": 365.0,
+     "best_true": 0.0,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0,
+     "n_tested": 8,
+     "n_started": 50,
+     "n_failed": 11,
+     "n_inflight": 31,
+     "n_lots": 50,
+     "failed_per_tested": 1.375,
+     "lots_per_tested": 6.25,
+     "bound_share": 0.11,
+     "repeat_lot_share": 0.06
+    }
+   },
+   "patches": null
+  },
+  {
+   "name": "vertical_random_uniform_s1",
+   "lab": "vertical",
+   "policy": "random_uniform",
+   "seed": 1,
+   "status": "done",
+   "queue": {
+    "status": "done"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.7431880634630558,
+     "n_tested": 92,
+     "n_started": 692,
+     "n_results": 92,
+     "n_failed": 600,
+     "n_inflight": 0,
+     "n_lots": 692,
+     "failed_per_tested": 6.521739130434782,
+     "lots_per_tested": 7.521739130434782,
+     "bound_share": 0.0986271676300578,
+     "any_bound_share": 0.5621387283236994,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7375,
+     "T2_seed": 0.7813,
+     "oracle_seed": 0.8252,
+     "above_oracle": false,
+     "T1_day_seed": 332.192,
+     "T2_day_seed": null,
+     "T1_day_r6": 205.73,
+     "T2_day_r6": 205.73,
+     "first_above_0": 205.73,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 14958,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.7789303525438523,
+     "reprints": {
+      "n": 0,
+      "n_tested": 0,
+      "best_true_multi_test": 0.0
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 40,
+     "n_started": 88,
+     "n_results": 49,
+     "n_failed": 20,
+     "n_inflight": 19,
+     "n_lots": 88,
+     "failed_per_tested": 0.5,
+     "lots_per_tested": 2.2,
+     "bound_share": 0.11742424242424242,
+     "any_bound_share": 0.5,
+     "repeat_lot_share": 0.22727272727272727,
+     "T1_seed": 0.5429,
+     "T2_seed": 0.6657,
+     "oracle_seed": 0.7886,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 14985,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.31796564681020284
+    }
+   },
+   "cpu_s": 983.6,
+   "wall_s": 988.7,
+   "run_id": "r6c_vertical_parallel_random_uniform_generous_s1_a7-edge,lots,targets",
+   "al_failed_by_step": {
+    "print: density": 155,
+    "powder": 317,
+    "atomize": 33,
+    "print: both": 71,
+    "print: cracks": 24
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 308,
+    "print: density | settings": 102,
+    "print: both | composition": 67,
+    "print: density | composition": 34,
+    "print: cracks | composition": 23,
+    "atomize | composition": 19,
+    "print: density | scatter": 19,
+    "powder | chance": 9,
+    "atomize | chance": 9,
+    "atomize | settings": 5,
+    "print: both | settings": 3,
+    "print: cracks | scatter": 1,
+    "print: both | scatter": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 55,
+    "burden or strength": 10,
+    "above 0": 14,
+    "cracks": 13
+   },
+   "curves": {
+    "flaime_al": [
+     [
+      66.65,
+      485219.41,
+      0.0
+     ],
+     [
+      94.4,
+      491278.06,
+      0.0
+     ],
+     [
+      105.4,
+      497903.83,
+      0.0
+     ],
+     [
+      123.442,
+      499028.67,
+      0.0
+     ],
+     [
+      137.4,
+      501675.73,
+      0.0
+     ],
+     [
+      165.733,
+      511114.59,
+      0.0
+     ],
+     [
+      184.504,
+      540056.08,
+      0.0
+     ],
+     [
+      185.465,
+      540056.08,
+      0.0
+     ],
+     [
+      190.764,
+      541621.17,
+      0.0
+     ],
+     [
+      192.562,
+      542578.09,
+      0.0
+     ],
+     [
+      199.529,
+      566176.14,
+      0.0
+     ],
+     [
+      201.538,
+      567276.92,
+      0.0
+     ],
+     [
+      202.619,
+      586853.42,
+      0.0
+     ],
+     [
+      205.282,
+      588076.58,
+      0.0
+     ],
+     [
+      205.358,
+      588076.58,
+      0.0
+     ],
+     [
+      205.73,
+      588222.0,
+      0.6955
+     ],
+     [
+      206.01,
+      588382.66,
+      0.6955
+     ],
+     [
+      207.098,
+      588688.75,
+      0.6955
+     ],
+     [
+      213.55,
+      591680.32,
+      0.6955
+     ],
+     [
+      216.215,
+      601124.6,
+      0.6955
+     ],
+     [
+      216.217,
+      601124.6,
+      0.6955
+     ],
+     [
+      216.338,
+      601124.6,
+      0.6955
+     ],
+     [
+      224.92,
+      679375.88,
+      0.6955
+     ],
+     [
+      224.96,
+      679375.88,
+      0.6955
+     ],
+     [
+      225.692,
+      679521.34,
+      0.6955
+     ],
+     [
+      230.081,
+      687141.89,
+      0.6955
+     ],
+     [
+      232.525,
+      688229.62,
+      0.6955
+     ],
+     [
+      234.175,
+      688229.62,
+      0.6955
+     ],
+     [
+      236.953,
+      718923.53,
+      0.6955
+     ],
+     [
+      240.202,
+      734575.52,
+      0.6955
+     ],
+     [
+      240.248,
+      734575.52,
+      0.6955
+     ],
+     [
+      240.951,
+      735035.07,
+      0.6955
+     ],
+     [
+      242.448,
+      735816.91,
+      0.6955
+     ],
+     [
+      243.449,
+      736284.68,
+      0.6955
+     ],
+     [
+      247.073,
+      776097.58,
+      0.6955
+     ],
+     [
+      248.488,
+      776404.29,
+      0.6955
+     ],
+     [
+      249.656,
+      777058.97,
+      0.6955
+     ],
+     [
+      250.448,
+      777552.46,
+      0.6955
+     ],
+     [
+      252.947,
+      778334.85,
+      0.6955
+     ],
+     [
+      254.688,
+      817921.49,
+      0.6955
+     ],
+     [
+      255.322,
+      818067.01,
+      0.6955
+     ],
+     [
+      256.321,
+      819301.42,
+      0.6955
+     ],
+     [
+      256.776,
+      819462.74,
+      0.6955
+     ],
+     [
+      257.196,
+      819930.92,
+      0.6955
+     ],
+     [
+      257.862,
+      820383.3,
+      0.6955
+     ],
+     [
+      258.07,
+      820544.64,
+      0.6955
+     ],
+     [
+      260.568,
+      821488.76,
+      0.6955
+     ],
+     [
+      261.319,
+      821795.66,
+      0.6955
+     ],
+     [
+      266.319,
+      837321.49,
+      0.6955
+     ],
+     [
+      269.318,
+      839033.08,
+      0.6955
+     ],
+     [
+      269.443,
+      839501.19,
+      0.6955
+     ],
+     [
+      271.485,
+      840131.27,
+      0.6955
+     ],
+     [
+      273.235,
+      840761.4,
+      0.6955
+     ],
+     [
+      275.109,
+      841383.43,
+      0.6955
+     ],
+     [
+      279.073,
+      843128.45,
+      0.6955
+     ],
+     [
+      282.64,
+      844551.05,
+      0.7021
+     ],
+     [
+      283.421,
+      845019.67,
+      0.7021
+     ],
+     [
+      285.067,
+      845795.6,
+      0.7021
+     ],
+     [
+      289.442,
+      846733.51,
+      0.7021
+     ],
+     [
+      291.317,
+      847356.21,
+      0.7021
+     ],
+     [
+      292.692,
+      848310.7,
+      0.7021
+     ],
+     [
+      295.07,
+      849265.37,
+      0.7021
+     ],
+     [
+      296.317,
+      859517.99,
+      0.7021
+     ],
+     [
+      297.692,
+      859817.25,
+      0.7021
+     ],
+     [
+      300.358,
+      860278.41,
+      0.7021
+     ],
+     [
+      303.192,
+      860901.55,
+      0.7021
+     ],
+     [
+      303.942,
+      861362.85,
+      0.7021
+     ],
+     [
+      307.692,
+      862472.07,
+      0.7021
+     ],
+     [
+      312.275,
+      867380.19,
+      0.7021
+     ],
+     [
+      318.606,
+      868635.95,
+      0.7021
+     ],
+     [
+      318.817,
+      868798.08,
+      0.7021
+     ],
+     [
+      320.567,
+      869763.68,
+      0.7021
+     ],
+     [
+      322.942,
+      875613.89,
+      0.7021
+     ],
+     [
+      328.067,
+      876732.94,
+      0.7021
+     ],
+     [
+      328.317,
+      877835.75,
+      0.7021
+     ],
+     [
+      328.817,
+      878152.77,
+      0.7021
+     ],
+     [
+      328.942,
+      878152.77,
+      0.7021
+     ],
+     [
+      332.067,
+      882780.18,
+      0.7021
+     ],
+     [
+      332.192,
+      882780.18,
+      0.7432
+     ],
+     [
+      334.317,
+      886762.26,
+      0.7432
+     ],
+     [
+      337.192,
+      887386.8,
+      0.7432
+     ],
+     [
+      338.192,
+      888165.58,
+      0.7432
+     ],
+     [
+      340.196,
+      888952.68,
+      0.7432
+     ],
+     [
+      341.067,
+      889252.58,
+      0.7432
+     ],
+     [
+      345.192,
+      890373.06,
+      0.7432
+     ],
+     [
+      346.317,
+      891452.56,
+      0.7432
+     ],
+     [
+      350.775,
+      893344.79,
+      0.7432
+     ],
+     [
+      358.192,
+      895571.1,
+      0.7432
+     ],
+     [
+      358.468,
+      896197.02,
+      0.7432
+     ],
+     [
+      360.192,
+      906421.56,
+      0.7432
+     ],
+     [
+      360.823,
+      906729.98,
+      0.7432
+     ],
+     [
+      364.942,
+      908144.5,
+      0.7432
+     ]
+    ],
+    "onr_cu": [
+     [
+      199.814,
+      1430619.66,
+      0.0
+     ],
+     [
+      298.836,
+      1449738.21,
+      0.0
+     ],
+     [
+      298.853,
+      1449738.21,
+      0.0
+     ],
+     [
+      302.05,
+      1451580.23,
+      0.0
+     ],
+     [
+      302.774,
+      1451700.23,
+      0.0
+     ],
+     [
+      304.72,
+      1452150.92,
+      0.0
+     ],
+     [
+      308.131,
+      1453962.63,
+      0.0
+     ],
+     [
+      308.852,
+      1454737.08,
+      0.0
+     ],
+     [
+      308.975,
+      1454906.26,
+      0.0
+     ],
+     [
+      309.215,
+      1455203.65,
+      0.0
+     ],
+     [
+      309.45,
+      1455203.65,
+      0.0
+     ],
+     [
+      309.6,
+      1455203.65,
+      0.0
+     ],
+     [
+      309.702,
+      1455323.65,
+      0.0
+     ],
+     [
+      310.195,
+      1455443.65,
+      0.0
+     ],
+     [
+      311.76,
+      1456889.19,
+      0.0
+     ],
+     [
+      312.318,
+      1456889.19,
+      0.0
+     ],
+     [
+      312.788,
+      1457159.58,
+      0.0
+     ],
+     [
+      313.562,
+      1457602.67,
+      0.0
+     ],
+     [
+      316.017,
+      1458876.41,
+      0.0
+     ],
+     [
+      316.101,
+      1458876.41,
+      0.0
+     ],
+     [
+      316.182,
+      1458876.41,
+      0.0
+     ],
+     [
+      316.452,
+      1459130.84,
+      0.0
+     ],
+     [
+      317.027,
+      1459289.05,
+      0.0
+     ],
+     [
+      317.117,
+      1459289.05,
+      0.0
+     ],
+     [
+      317.278,
+      1459289.05,
+      0.0
+     ],
+     [
+      330.271,
+      1461473.48,
+      0.0
+     ],
+     [
+      330.274,
+      1461473.48,
+      0.0
+     ],
+     [
+      330.66,
+      1461728.2,
+      0.0
+     ],
+     [
+      331.147,
+      1462029.17,
+      0.0
+     ],
+     [
+      334.647,
+      1462933.47,
+      0.0
+     ],
+     [
+      337.246,
+      1567514.25,
+      0.0
+     ],
+     [
+      337.417,
+      1567787.57,
+      0.0
+     ],
+     [
+      339.302,
+      1568846.1,
+      0.0
+     ],
+     [
+      340.231,
+      1569147.27,
+      0.0
+     ],
+     [
+      340.296,
+      1569147.27,
+      0.0
+     ],
+     [
+      340.631,
+      1569538.11,
+      0.0
+     ],
+     [
+      340.708,
+      1569790.11,
+      0.0
+     ],
+     [
+      340.905,
+      1569790.11,
+      0.0
+     ],
+     [
+      341.575,
+      1570125.25,
+      0.0
+     ],
+     [
+      341.957,
+      1570589.98,
+      0.0
+     ],
+     [
+      343.884,
+      1571128.88,
+      0.0
+     ],
+     [
+      344.199,
+      1571128.88,
+      0.0
+     ],
+     [
+      345.458,
+      1571249.31,
+      0.0
+     ],
+     [
+      345.532,
+      1571249.31,
+      0.0
+     ],
+     [
+      348.036,
+      1571501.39,
+      0.0
+     ],
+     [
+      348.486,
+      1571811.0,
+      0.0
+     ],
+     [
+      358.242,
+      1579722.87,
+      0.0
+     ],
+     [
+      359.9,
+      1579722.87,
+      0.0
+     ],
+     [
+      361.483,
+      1580162.51,
+      0.0
+     ]
+    ]
+   },
+   "days_run": 365.0,
+   "stopped": null,
+   "at_common_day": {
+    "flaime_al": {
+     "day": 256.0,
+     "best_true": 0.6955,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.7789303525438523,
+     "n_tested": 41,
+     "n_started": 350,
+     "n_failed": 306,
+     "n_inflight": 3,
+     "n_lots": 350,
+     "failed_per_tested": 7.463414634146342,
+     "lots_per_tested": 8.536585365853659,
+     "bound_share": 0.09785714285714285,
+     "repeat_lot_share": 0.0
+    },
+    "onr_cu": {
+     "day": 256.0,
+     "best_true": 0.0,
+     "recommended_true": 0.0,
+     "recommended_obs": 0.0,
+     "n_tested": 1,
+     "n_started": 20,
+     "n_failed": 2,
+     "n_inflight": 17,
+     "n_lots": 20,
+     "failed_per_tested": 2.0,
+     "lots_per_tested": 20.0,
+     "bound_share": 0.1,
+     "repeat_lot_share": 0.1
+    }
+   },
+   "patches": null
+  }
+ ],
+ "agg": {
+  "vertical|flaime_al|bofn7": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 1,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.40835971102843677,
+    "sd": 0.5775078416631733,
+    "per_seed": [
+     0.0,
+     0.8167194220568735
+    ]
+   },
+   "n_tested": {
+    "mean": 185.0,
+    "sd": null,
+    "per_seed": [
+     185
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 0.4864864864864865,
+    "sd": null,
+    "per_seed": [
+     0.4864864864864865
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 1.6216216216216217,
+    "sd": null,
+    "per_seed": [
+     1.6216216216216217
+    ]
+   },
+   "bound_share": {
+    "mean": 0.20833333333333334,
+    "sd": null,
+    "per_seed": [
+     0.20833333333333334
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.86,
+    "sd": null,
+    "per_seed": [
+     0.86
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": null,
+    "per_seed": [
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 90.0,
+    "sd": null,
+    "per_seed": [
+     90
+    ]
+   },
+   "n_lots": {
+    "mean": 300.0,
+    "sd": null,
+    "per_seed": [
+     300
+    ]
+   },
+   "n_inflight": {
+    "mean": 22.0,
+    "sd": null,
+    "per_seed": [
+     22
+    ]
+   },
+   "T1_seed_hits": 1,
+   "T2_seed_hits": 1,
+   "T1_r6_hits": 1,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 2.200277777777778,
+    "per_seed": [
+     2.2
+    ]
+   },
+   "decisions": {
+    "searches": 179.0,
+    "per_day": 1.3425003356250838,
+    "per_day_last60": 1.9333333333333333,
+    "wall_s_median": 58.9556,
+    "updates": {
+     "fit": 424,
+     "same": 815,
+     "cond": 372
+    },
+    "pick_edge_share": 0.8621973929236499
+   },
+   "recommended_true": {
+    "mean": 0.0,
+    "sd": null,
+    "per_seed": [
+     0.0
+    ]
+   },
+   "reprints": {
+    "n": [
+     16
+    ],
+    "n_tested": [
+     15
+    ]
+   }
+  },
+  "vertical|flaime_al|gpbo7": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.8489239120212899,
+    "sd": 0.01975592712374353,
+    "per_seed": [
+     0.8349543619834636,
+     0.8628934620591162
+    ]
+   },
+   "n_tested": {
+    "mean": 337.5,
+    "sd": 31.81980515339464,
+    "per_seed": [
+     315,
+     360
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 0.34246031746031746,
+    "sd": 0.026376205329974377,
+    "per_seed": [
+     0.3238095238095238,
+     0.3611111111111111
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 1.3613095238095236,
+    "sd": 0.03507474113028513,
+    "per_seed": [
+     1.3365079365079364,
+     1.386111111111111
+    ]
+   },
+   "bound_share": {
+    "mean": 0.3871171678273412,
+    "sd": 0.004119451786350314,
+    "per_seed": [
+     0.3842042755344418,
+     0.3900300601202405
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.94451611060601,
+    "sd": 0.018950067251273368,
+    "per_seed": [
+     0.9311163895486936,
+     0.9579158316633266
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 116.0,
+    "sd": 19.79898987322333,
+    "per_seed": [
+     102,
+     130
+    ]
+   },
+   "n_lots": {
+    "mean": 460.0,
+    "sd": 55.154328932550705,
+    "per_seed": [
+     421,
+     499
+    ]
+   },
+   "n_inflight": {
+    "mean": 5.5,
+    "sd": 2.1213203435596424,
+    "per_seed": [
+     4,
+     7
+    ]
+   },
+   "T1_seed_hits": 2,
+   "T2_seed_hits": 2,
+   "T1_r6_hits": 2,
+   "n_above_oracle": 1,
+   "cpu_h": {
+    "mean": 1.45425,
+    "per_seed": [
+     1.307,
+     1.601
+    ]
+   },
+   "decisions": {
+    "searches": 229.0,
+    "per_day": 1.3544810096419788,
+    "per_day_last60": 1.5750000000000002,
+    "wall_s_median": 19.414749999999998,
+    "updates": {
+     "fit": 373,
+     "same": 1101,
+     "cond": 816
+    },
+    "pick_edge_share": 0.9606054787506401
+   },
+   "recommended_true": {
+    "mean": 0.7428025,
+    "sd": 0.04479450748138659,
+    "per_seed": [
+     0.711128,
+     0.774477
+    ]
+   },
+   "reprints": {
+    "n": [
+     0,
+     0
+    ],
+    "n_tested": [
+     0,
+     0
+    ]
+   }
+  },
+  "vertical|flaime_al|random_uniform": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.7457271819556908,
+    "sd": 0.00359085580875674,
+    "per_seed": [
+     0.7482663004483258,
+     0.7431880634630558
+    ]
+   },
+   "n_tested": {
+    "mean": 70.5,
+    "sd": 30.405591591021544,
+    "per_seed": [
+     49,
+     92
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 6.944543034605147,
+    "sd": 0.5979350155020231,
+    "per_seed": [
+     7.36734693877551,
+     6.521739130434782
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 7.944543034605147,
+    "sd": 0.5979350155020231,
+    "per_seed": [
+     8.36734693877551,
+     7.521739130434782
+    ]
+   },
+   "bound_share": {
+    "mean": 0.0979416325955167,
+    "sd": 0.0009694929433299222,
+    "per_seed": [
+     0.09725609756097561,
+     0.0986271676300578
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.5518010714789229,
+    "sd": 0.014619654513041983,
+    "per_seed": [
+     0.5414634146341464,
+     0.5621387283236994
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 480.5,
+    "sd": 168.99852070358486,
+    "per_seed": [
+     361,
+     600
+    ]
+   },
+   "n_lots": {
+    "mean": 551.0,
+    "sd": 199.4041122946064,
+    "per_seed": [
+     410,
+     692
+    ]
+   },
+   "n_inflight": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0,
+     0
+    ]
+   },
+   "T1_seed_hits": 1,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 2,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.2617916666666667,
+    "per_seed": [
+     0.25,
+     0.273
+    ]
+   },
+   "recommended_true": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "reprints": {
+    "n": [
+     0,
+     0
+    ],
+    "n_tested": [
+     0,
+     0
+    ]
+   }
+  },
+  "vertical|onr_cu|bofn7": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 1,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_tested": {
+    "mean": 1.0,
+    "sd": null,
+    "per_seed": [
+     1
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 3.0,
+    "sd": null,
+    "per_seed": [
+     3.0
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 23.0,
+    "sd": null,
+    "per_seed": [
+     23.0
+    ]
+   },
+   "bound_share": {
+    "mean": 0.07246376811594203,
+    "sd": null,
+    "per_seed": [
+     0.07246376811594203
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.391304347826087,
+    "sd": null,
+    "per_seed": [
+     0.391304347826087
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.34782608695652173,
+    "sd": null,
+    "per_seed": [
+     0.34782608695652173
+    ]
+   },
+   "n_failed": {
+    "mean": 3.0,
+    "sd": null,
+    "per_seed": [
+     3
+    ]
+   },
+   "n_lots": {
+    "mean": 23.0,
+    "sd": null,
+    "per_seed": [
+     23
+    ]
+   },
+   "n_inflight": {
+    "mean": 19.0,
+    "sd": null,
+    "per_seed": [
+     19
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 0,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 2.200277777777778,
+    "per_seed": [
+     2.2
+    ]
+   },
+   "recommended_true": {
+    "mean": 0.0,
+    "sd": null,
+    "per_seed": [
+     0.0
+    ]
+   }
+  },
+  "vertical|onr_cu|gpbo7": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_tested": {
+    "mean": 1.5,
+    "sd": 2.1213203435596424,
+    "per_seed": [
+     3,
+     0
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 3.6666666666666665,
+    "sd": null,
+    "per_seed": [
+     3.6666666666666665
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 18.666666666666668,
+    "sd": null,
+    "per_seed": [
+     18.666666666666668
+    ]
+   },
+   "bound_share": {
+    "mean": 0.08779761904761904,
+    "sd": 0.006313453403451324,
+    "per_seed": [
+     0.09226190476190477,
+     0.08333333333333333
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.4330357142857143,
+    "sd": 0.006313453403451334,
+    "per_seed": [
+     0.42857142857142855,
+     0.4375
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.49330357142857145,
+    "sd": 0.03472399371898228,
+    "per_seed": [
+     0.5178571428571429,
+     0.46875
+    ]
+   },
+   "n_failed": {
+    "mean": 8.5,
+    "sd": 3.5355339059327378,
+    "per_seed": [
+     11,
+     6
+    ]
+   },
+   "n_lots": {
+    "mean": 44.0,
+    "sd": 16.97056274847714,
+    "per_seed": [
+     56,
+     32
+    ]
+   },
+   "n_inflight": {
+    "mean": 31.0,
+    "sd": 7.0710678118654755,
+    "per_seed": [
+     36,
+     26
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 0,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 1.45425,
+    "per_seed": [
+     1.307,
+     1.601
+    ]
+   },
+   "decisions": {
+    "searches": 7.0,
+    "per_day": 1.1666666666666667,
+    "per_day_last60": 0.11666666666666667,
+    "wall_s_median": 23.2559,
+    "updates": {
+     "fit": 16,
+     "none": 7,
+     "cond": 8,
+     "same": 11
+    },
+    "pick_edge_share": 0.8571428571428571
+   },
+   "recommended_true": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "vertical|onr_cu|random_uniform": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_tested": {
+    "mean": 24.0,
+    "sd": 22.627416997969522,
+    "per_seed": [
+     8,
+     40
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 0.9375,
+    "sd": 0.6187184335382291,
+    "per_seed": [
+     1.375,
+     0.5
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 4.225,
+    "sd": 2.8637824638055176,
+    "per_seed": [
+     6.25,
+     2.2
+    ]
+   },
+   "bound_share": {
+    "mean": 0.11371212121212121,
+    "sd": 0.005249732163354666,
+    "per_seed": [
+     0.11,
+     0.11742424242424242
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.48,
+    "sd": 0.028284271247461888,
+    "per_seed": [
+     0.46,
+     0.5
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.14363636363636362,
+    "sd": 0.1182796797621134,
+    "per_seed": [
+     0.06,
+     0.22727272727272727
+    ]
+   },
+   "n_failed": {
+    "mean": 15.5,
+    "sd": 6.363961030678928,
+    "per_seed": [
+     11,
+     20
+    ]
+   },
+   "n_lots": {
+    "mean": 69.0,
+    "sd": 26.870057685088806,
+    "per_seed": [
+     50,
+     88
+    ]
+   },
+   "n_inflight": {
+    "mean": 25.0,
+    "sd": 8.48528137423857,
+    "per_seed": [
+     31,
+     19
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 0,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.2617916666666667,
+    "per_seed": [
+     0.25,
+     0.273
+    ]
+   },
+   "recommended_true": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "conventional|flaime_al|bofn7": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.7680756831752459,
+    "sd": 0.0032425580807947875,
+    "per_seed": [
+     0.7703685179825671,
+     0.7657828483679247
+    ]
+   },
+   "n_tested": {
+    "mean": 58.5,
+    "sd": 0.7071067811865476,
+    "per_seed": [
+     58,
+     59
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 0.581239041496201,
+    "sd": 0.007025607995424445,
+    "per_seed": [
+     0.5862068965517241,
+     0.576271186440678
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 1.7350964348334308,
+    "sd": 0.008885327758919198,
+    "per_seed": [
+     1.7413793103448276,
+     1.728813559322034
+    ]
+   },
+   "bound_share": {
+    "mean": 0.1517302465540672,
+    "sd": 0.07246437431932612,
+    "per_seed": [
+     0.20297029702970298,
+     0.10049019607843138
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.700155309648612,
+    "sd": 0.186008481558488,
+    "per_seed": [
+     0.8316831683168316,
+     0.5686274509803921
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 34.0,
+    "sd": 0.0,
+    "per_seed": [
+     34,
+     34
+    ]
+   },
+   "n_lots": {
+    "mean": 101.5,
+    "sd": 0.7071067811865476,
+    "per_seed": [
+     101,
+     102
+    ]
+   },
+   "n_inflight": {
+    "mean": 7.5,
+    "sd": 0.7071067811865476,
+    "per_seed": [
+     8,
+     7
+    ]
+   },
+   "T1_seed_hits": 1,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 2,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 1.163736111111111,
+    "per_seed": [
+     1.112,
+     1.215
+    ]
+   },
+   "decisions": {
+    "searches": 137.0,
+    "per_day": 0.537386646664551,
+    "per_day_last60": 0.5583333333333333,
+    "wall_s_median": 44.727599999999995,
+    "updates": {
+     "fit": 486,
+     "same": 1608,
+     "cond": 372
+    },
+    "pick_edge_share": 0.7895377128953771
+   },
+   "recommended_true": {
+    "mean": 0.3851845,
+    "sd": 0.5447331439158994,
+    "per_seed": [
+     0.770369,
+     0.0
+    ]
+   },
+   "reprints": {
+    "n": [
+     0,
+     2
+    ],
+    "n_tested": [
+     0,
+     1
+    ]
+   }
+  },
+  "conventional|flaime_al|gpbo7": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.7675454887592952,
+    "sd": 0.0166821397777932,
+    "per_seed": [
+     0.7557494345977157,
+     0.7793415429208745
+    ]
+   },
+   "n_tested": {
+    "mean": 44.0,
+    "sd": 0.0,
+    "per_seed": [
+     44,
+     44
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 1.1818181818181817,
+    "sd": 0.12856486930664504,
+    "per_seed": [
+     1.0909090909090908,
+     1.2727272727272727
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 2.3181818181818183,
+    "sd": 0.1285648693066452,
+    "per_seed": [
+     2.227272727272727,
+     2.409090909090909
+    ]
+   },
+   "bound_share": {
+    "mean": 0.2028301886792453,
+    "sd": 0.02168016074392716,
+    "per_seed": [
+     0.1875,
+     0.21816037735849056
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.735656526761648,
+    "sd": 0.01306935906698285,
+    "per_seed": [
+     0.7448979591836735,
+     0.7264150943396226
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 52.0,
+    "sd": 5.656854249492381,
+    "per_seed": [
+     48,
+     56
+    ]
+   },
+   "n_lots": {
+    "mean": 102.0,
+    "sd": 5.656854249492381,
+    "per_seed": [
+     98,
+     106
+    ]
+   },
+   "n_inflight": {
+    "mean": 5.5,
+    "sd": 0.7071067811865476,
+    "per_seed": [
+     6,
+     5
+    ]
+   },
+   "T1_seed_hits": 1,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 2,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.5755,
+    "per_seed": [
+     0.597,
+     0.554
+    ]
+   },
+   "decisions": {
+    "searches": 95.0,
+    "per_day": 0.4430726407470593,
+    "per_day_last60": 0.48333333333333334,
+    "wall_s_median": 23.78215,
+    "updates": {
+     "fit": 149,
+     "same": 661,
+     "cond": 140
+    },
+    "pick_edge_share": 0.919006919006919
+   },
+   "recommended_true": {
+    "mean": 0.389671,
+    "sd": 0.5510780130634864,
+    "per_seed": [
+     0.0,
+     0.779342
+    ]
+   },
+   "reprints": {
+    "n": [
+     0,
+     0
+    ],
+    "n_tested": [
+     0,
+     0
+    ]
+   }
+  },
+  "conventional|flaime_al|random_uniform": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.2167708537227875,
+    "sd": 0.3065602812619604,
+    "per_seed": [
+     0.0,
+     0.433541707445575
+    ]
+   },
+   "n_tested": {
+    "mean": 11.0,
+    "sd": 2.8284271247461903,
+    "per_seed": [
+     9,
+     13
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 8.44017094017094,
+    "sd": 2.363066251657607,
+    "per_seed": [
+     10.11111111111111,
+     6.769230769230769
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 9.478632478632479,
+    "sd": 2.3086734223355654,
+    "per_seed": [
+     11.11111111111111,
+     7.846153846153846
+    ]
+   },
+   "bound_share": {
+    "mean": 0.09411764705882353,
+    "sd": 0.00831890330807703,
+    "per_seed": [
+     0.1,
+     0.08823529411764706
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.5448039215686274,
+    "sd": 0.035632635836263214,
+    "per_seed": [
+     0.57,
+     0.5196078431372549
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 89.5,
+    "sd": 2.1213203435596424,
+    "per_seed": [
+     91,
+     88
+    ]
+   },
+   "n_lots": {
+    "mean": 101.0,
+    "sd": 1.4142135623730951,
+    "per_seed": [
+     100,
+     102
+    ]
+   },
+   "n_inflight": {
+    "mean": 0.5,
+    "sd": 0.7071067811865476,
+    "per_seed": [
+     0,
+     1
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 1,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.2865555555555555,
+    "per_seed": [
+     0.277,
+     0.296
+    ]
+   },
+   "recommended_true": {
+    "mean": 0.216771,
+    "sd": 0.3065604881291782,
+    "per_seed": [
+     0.0,
+     0.433542
+    ]
+   },
+   "reprints": {
+    "n": [
+     0,
+     0
+    ],
+    "n_tested": [
+     0,
+     0
+    ]
+   }
+  },
+  "conventional|onr_cu|bofn7": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.2087003233459553,
+    "sd": 0.2951468277475003,
+    "per_seed": [
+     0.0,
+     0.4174006466919106
+    ]
+   },
+   "n_tested": {
+    "mean": 2.0,
+    "sd": 1.4142135623730951,
+    "per_seed": [
+     1,
+     3
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 4.833333333333333,
+    "sd": 3.064129385141706,
+    "per_seed": [
+     7.0,
+     2.6666666666666665
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 14.166666666666666,
+    "sd": 9.663792676216149,
+    "per_seed": [
+     21.0,
+     7.333333333333333
+    ]
+   },
+   "bound_share": {
+    "mean": 0.08531746031746032,
+    "sd": 0.0028059792904228074,
+    "per_seed": [
+     0.0873015873015873,
+     0.08333333333333333
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.39502164502164505,
+    "sd": 0.019896944059361762,
+    "per_seed": [
+     0.38095238095238093,
+     0.4090909090909091
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 7.5,
+    "sd": 0.7071067811865476,
+    "per_seed": [
+     7,
+     8
+    ]
+   },
+   "n_lots": {
+    "mean": 21.5,
+    "sd": 0.7071067811865476,
+    "per_seed": [
+     21,
+     22
+    ]
+   },
+   "n_inflight": {
+    "mean": 11.5,
+    "sd": 0.7071067811865476,
+    "per_seed": [
+     12,
+     11
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 0,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 1.163736111111111,
+    "per_seed": [
+     1.112,
+     1.215
+    ]
+   },
+   "decisions": {
+    "searches": 6.0,
+    "per_day": 0.24,
+    "per_day_last60": 0.1,
+    "wall_s_median": 11.44095,
+    "updates": {
+     "fit": 17,
+     "same": 51,
+     "cond": 4
+    },
+    "pick_edge_share": 0.2222222222222222
+   },
+   "recommended_true": {
+    "mean": 0.2087005,
+    "sd": 0.2951470775740461,
+    "per_seed": [
+     0.0,
+     0.417401
+    ]
+   }
+  },
+  "conventional|onr_cu|gpbo7": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_tested": {
+    "mean": 1.5,
+    "sd": 2.1213203435596424,
+    "per_seed": [
+     0,
+     3
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 4.0,
+    "sd": null,
+    "per_seed": [
+     4.0
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 8.0,
+    "sd": null,
+    "per_seed": [
+     8.0
+    ]
+   },
+   "bound_share": {
+    "mean": 0.11616161616161616,
+    "sd": 0.007142492739258043,
+    "per_seed": [
+     0.1212121212121212,
+     0.11111111111111112
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.5208333333333333,
+    "sd": 0.029462782549439452,
+    "per_seed": [
+     0.5,
+     0.5416666666666666
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 9.5,
+    "sd": 3.5355339059327378,
+    "per_seed": [
+     7,
+     12
+    ]
+   },
+   "n_lots": {
+    "mean": 23.0,
+    "sd": 1.4142135623730951,
+    "per_seed": [
+     22,
+     24
+    ]
+   },
+   "n_inflight": {
+    "mean": 11.5,
+    "sd": 3.5355339059327378,
+    "per_seed": [
+     14,
+     9
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 0,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.5755,
+    "per_seed": [
+     0.597,
+     0.554
+    ]
+   },
+   "decisions": {
+    "searches": 1.0,
+    "per_day": 1.0,
+    "per_day_last60": 0.016666666666666666,
+    "wall_s_median": 21.0895,
+    "updates": {
+     "fit": 6
+    },
+    "pick_edge_share": 1.0
+   },
+   "recommended_true": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "conventional|onr_cu|random_uniform": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.20163451898002996,
+    "sd": 0.28515427138413363,
+    "per_seed": [
+     0.0,
+     0.4032690379600599
+    ]
+   },
+   "n_tested": {
+    "mean": 1.5,
+    "sd": 0.7071067811865476,
+    "per_seed": [
+     2,
+     1
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 7.0,
+    "sd": 5.656854249492381,
+    "per_seed": [
+     3.0,
+     11.0
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 16.5,
+    "sd": 9.192388155425117,
+    "per_seed": [
+     10.0,
+     23.0
+    ]
+   },
+   "bound_share": {
+    "mean": 0.07264492753623189,
+    "sd": 0.020239650620919293,
+    "per_seed": [
+     0.058333333333333334,
+     0.08695652173913043
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.3673913043478261,
+    "sd": 0.09530569659470858,
+    "per_seed": [
+     0.3,
+     0.43478260869565216
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 8.5,
+    "sd": 3.5355339059327378,
+    "per_seed": [
+     6,
+     11
+    ]
+   },
+   "n_lots": {
+    "mean": 21.5,
+    "sd": 2.1213203435596424,
+    "per_seed": [
+     20,
+     23
+    ]
+   },
+   "n_inflight": {
+    "mean": 11.5,
+    "sd": 0.7071067811865476,
+    "per_seed": [
+     12,
+     11
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 0,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.2865555555555555,
+    "per_seed": [
+     0.277,
+     0.296
+    ]
+   },
+   "recommended_true": {
+    "mean": 0.2016345,
+    "sd": 0.2851542445423178,
+    "per_seed": [
+     0.0,
+     0.403269
+    ]
+   }
+  },
+  "_common": {
+   "vertical|flaime_al|bofn7": {
+    "days": [
+     256.0
+    ],
+    "seeds": [
+     1
+    ],
+    "best_true": {
+     "mean": 0.8167,
+     "sd": null,
+     "per_seed": [
+      0.8167
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.0,
+     "sd": null,
+     "per_seed": [
+      0.0
+     ]
+    },
+    "n_tested": {
+     "mean": 185.0,
+     "sd": null,
+     "per_seed": [
+      185
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 0.4864864864864865,
+     "sd": null,
+     "per_seed": [
+      0.4864864864864865
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 1.6216216216216217,
+     "sd": null,
+     "per_seed": [
+      1.6216216216216217
+     ]
+    },
+    "bound_share": {
+     "mean": 0.20833333333333334,
+     "sd": null,
+     "per_seed": [
+      0.20833333333333334
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.0,
+     "sd": null,
+     "per_seed": [
+      0.0
+     ]
+    },
+    "n_lots": {
+     "mean": 300.0,
+     "sd": null,
+     "per_seed": [
+      300
+     ]
+    },
+    "n_failed": {
+     "mean": 90.0,
+     "sd": null,
+     "per_seed": [
+      90
+     ]
+    },
+    "n_inflight": {
+     "mean": 22.0,
+     "sd": null,
+     "per_seed": [
+      22
+     ]
+    }
+   },
+   "vertical|flaime_al|gpbo7": {
+    "days": [
+     365.0,
+     256.0
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "best_true": {
+     "mean": 0.84895,
+     "sd": 0.0197282791951047,
+     "per_seed": [
+      0.835,
+      0.8629
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.7428025,
+     "sd": 0.04479450748138659,
+     "per_seed": [
+      0.711128,
+      0.774477
+     ]
+    },
+    "n_tested": {
+     "mean": 277.0,
+     "sd": 53.74011537017761,
+     "per_seed": [
+      315,
+      239
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 0.3773859334528791,
+     "sd": 0.07576848514088967,
+     "per_seed": [
+      0.3238095238095238,
+      0.4309623430962343
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 1.4025635916849306,
+     "sd": 0.09341680342274557,
+     "per_seed": [
+      1.3365079365079364,
+      1.4686192468619246
+     ]
+    },
+    "bound_share": {
+     "mean": 0.36126168192676505,
+     "sd": 0.03244572703599074,
+     "per_seed": [
+      0.3842042755344418,
+      0.3383190883190883
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_lots": {
+     "mean": 386.0,
+     "sd": 49.49747468305833,
+     "per_seed": [
+      421,
+      351
+     ]
+    },
+    "n_failed": {
+     "mean": 102.5,
+     "sd": 0.7071067811865476,
+     "per_seed": [
+      102,
+      103
+     ]
+    },
+    "n_inflight": {
+     "mean": 5.5,
+     "sd": 2.1213203435596424,
+     "per_seed": [
+      4,
+      7
+     ]
+    }
+   },
+   "vertical|flaime_al|random_uniform": {
+    "days": [
+     365.0,
+     256.0
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "best_true": {
+     "mean": 0.7219,
+     "sd": 0.03733523804664968,
+     "per_seed": [
+      0.7483,
+      0.6955
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_tested": {
+     "mean": 45.0,
+     "sd": 5.656854249492381,
+     "per_seed": [
+      49,
+      41
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 7.415380786460926,
+     "sd": 0.0679301188496786,
+     "per_seed": [
+      7.36734693877551,
+      7.463414634146342
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 8.451966152314585,
+     "sd": 0.11966963942430407,
+     "per_seed": [
+      8.36734693877551,
+      8.536585365853659
+     ]
+    },
+    "bound_share": {
+     "mean": 0.09755662020905922,
+     "sd": 0.0004250032047201308,
+     "per_seed": [
+      0.09725609756097561,
+      0.09785714285714285
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_lots": {
+     "mean": 380.0,
+     "sd": 42.42640687119285,
+     "per_seed": [
+      410,
+      350
+     ]
+    },
+    "n_failed": {
+     "mean": 333.5,
+     "sd": 38.890872965260115,
+     "per_seed": [
+      361,
+      306
+     ]
+    },
+    "n_inflight": {
+     "mean": 1.5,
+     "sd": 2.1213203435596424,
+     "per_seed": [
+      0,
+      3
+     ]
+    }
+   },
+   "vertical|onr_cu|bofn7": {
+    "days": [
+     256.0
+    ],
+    "seeds": [
+     1
+    ],
+    "best_true": {
+     "mean": 0.0,
+     "sd": null,
+     "per_seed": [
+      0.0
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.0,
+     "sd": null,
+     "per_seed": [
+      0.0
+     ]
+    },
+    "n_tested": {
+     "mean": 1.0,
+     "sd": null,
+     "per_seed": [
+      1
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 3.0,
+     "sd": null,
+     "per_seed": [
+      3.0
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 23.0,
+     "sd": null,
+     "per_seed": [
+      23.0
+     ]
+    },
+    "bound_share": {
+     "mean": 0.07246376811594203,
+     "sd": null,
+     "per_seed": [
+      0.07246376811594203
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.34782608695652173,
+     "sd": null,
+     "per_seed": [
+      0.34782608695652173
+     ]
+    },
+    "n_lots": {
+     "mean": 23.0,
+     "sd": null,
+     "per_seed": [
+      23
+     ]
+    },
+    "n_failed": {
+     "mean": 3.0,
+     "sd": null,
+     "per_seed": [
+      3
+     ]
+    },
+    "n_inflight": {
+     "mean": 19.0,
+     "sd": null,
+     "per_seed": [
+      19
+     ]
+    }
+   },
+   "vertical|onr_cu|gpbo7": {
+    "days": [
+     365.0,
+     256.0
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "best_true": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_tested": {
+     "mean": 1.5,
+     "sd": 2.1213203435596424,
+     "per_seed": [
+      3,
+      0
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 3.6666666666666665,
+     "sd": null,
+     "per_seed": [
+      3.6666666666666665
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 18.666666666666668,
+     "sd": null,
+     "per_seed": [
+      18.666666666666668
+     ]
+    },
+    "bound_share": {
+     "mean": 0.08779761904761904,
+     "sd": 0.006313453403451324,
+     "per_seed": [
+      0.09226190476190477,
+      0.08333333333333333
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.48809523809523814,
+     "sd": 0.042089689356342164,
+     "per_seed": [
+      0.5178571428571429,
+      0.4583333333333333
+     ]
+    },
+    "n_lots": {
+     "mean": 40.0,
+     "sd": 22.627416997969522,
+     "per_seed": [
+      56,
+      24
+     ]
+    },
+    "n_failed": {
+     "mean": 7.5,
+     "sd": 4.949747468305833,
+     "per_seed": [
+      11,
+      4
+     ]
+    },
+    "n_inflight": {
+     "mean": 28.0,
+     "sd": 11.313708498984761,
+     "per_seed": [
+      36,
+      20
+     ]
+    }
+   },
+   "vertical|onr_cu|random_uniform": {
+    "days": [
+     365.0,
+     256.0
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "best_true": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_tested": {
+     "mean": 4.5,
+     "sd": 4.949747468305833,
+     "per_seed": [
+      8,
+      1
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 1.6875,
+     "sd": 0.4419417382415922,
+     "per_seed": [
+      1.375,
+      2.0
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 13.125,
+     "sd": 9.722718241315029,
+     "per_seed": [
+      6.25,
+      20.0
+     ]
+    },
+    "bound_share": {
+     "mean": 0.10500000000000001,
+     "sd": 0.007071067811865472,
+     "per_seed": [
+      0.11,
+      0.1
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.08,
+     "sd": 0.02828427124746191,
+     "per_seed": [
+      0.06,
+      0.1
+     ]
+    },
+    "n_lots": {
+     "mean": 35.0,
+     "sd": 21.213203435596427,
+     "per_seed": [
+      50,
+      20
+     ]
+    },
+    "n_failed": {
+     "mean": 6.5,
+     "sd": 6.363961030678928,
+     "per_seed": [
+      11,
+      2
+     ]
+    },
+    "n_inflight": {
+     "mean": 24.0,
+     "sd": 9.899494936611665,
+     "per_seed": [
+      31,
+      17
+     ]
+    }
+   },
+   "conventional|flaime_al|bofn7": {
+    "days": [
+     365.0,
+     365.0
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "best_true": {
+     "mean": 0.7681,
+     "sd": 0.0032526911934580745,
+     "per_seed": [
+      0.7704,
+      0.7658
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.3851845,
+     "sd": 0.5447331439158994,
+     "per_seed": [
+      0.770369,
+      0.0
+     ]
+    },
+    "n_tested": {
+     "mean": 58.5,
+     "sd": 0.7071067811865476,
+     "per_seed": [
+      58,
+      59
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 0.581239041496201,
+     "sd": 0.007025607995424445,
+     "per_seed": [
+      0.5862068965517241,
+      0.576271186440678
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 1.7350964348334308,
+     "sd": 0.008885327758919198,
+     "per_seed": [
+      1.7413793103448276,
+      1.728813559322034
+     ]
+    },
+    "bound_share": {
+     "mean": 0.1517302465540672,
+     "sd": 0.07246437431932612,
+     "per_seed": [
+      0.20297029702970298,
+      0.10049019607843138
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_lots": {
+     "mean": 101.5,
+     "sd": 0.7071067811865476,
+     "per_seed": [
+      101,
+      102
+     ]
+    },
+    "n_failed": {
+     "mean": 34.0,
+     "sd": 0.0,
+     "per_seed": [
+      34,
+      34
+     ]
+    },
+    "n_inflight": {
+     "mean": 7.5,
+     "sd": 0.7071067811865476,
+     "per_seed": [
+      8,
+      7
+     ]
+    }
+   },
+   "conventional|flaime_al|gpbo7": {
+    "days": [
+     365.0,
+     365.0
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "best_true": {
+     "mean": 0.7675000000000001,
+     "sd": 0.01668772003600249,
+     "per_seed": [
+      0.7557,
+      0.7793
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.389671,
+     "sd": 0.5510780130634864,
+     "per_seed": [
+      0.0,
+      0.779342
+     ]
+    },
+    "n_tested": {
+     "mean": 44.0,
+     "sd": 0.0,
+     "per_seed": [
+      44,
+      44
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 1.1818181818181817,
+     "sd": 0.12856486930664504,
+     "per_seed": [
+      1.0909090909090908,
+      1.2727272727272727
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 2.3181818181818183,
+     "sd": 0.1285648693066452,
+     "per_seed": [
+      2.227272727272727,
+      2.409090909090909
+     ]
+    },
+    "bound_share": {
+     "mean": 0.2028301886792453,
+     "sd": 0.02168016074392716,
+     "per_seed": [
+      0.1875,
+      0.21816037735849056
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_lots": {
+     "mean": 102.0,
+     "sd": 5.656854249492381,
+     "per_seed": [
+      98,
+      106
+     ]
+    },
+    "n_failed": {
+     "mean": 52.0,
+     "sd": 5.656854249492381,
+     "per_seed": [
+      48,
+      56
+     ]
+    },
+    "n_inflight": {
+     "mean": 5.5,
+     "sd": 0.7071067811865476,
+     "per_seed": [
+      6,
+      5
+     ]
+    }
+   },
+   "conventional|flaime_al|random_uniform": {
+    "days": [
+     365.0,
+     365.0
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "best_true": {
+     "mean": 0.21675,
+     "sd": 0.30653078964436836,
+     "per_seed": [
+      0.0,
+      0.4335
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.216771,
+     "sd": 0.3065604881291782,
+     "per_seed": [
+      0.0,
+      0.433542
+     ]
+    },
+    "n_tested": {
+     "mean": 11.0,
+     "sd": 2.8284271247461903,
+     "per_seed": [
+      9,
+      13
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 8.44017094017094,
+     "sd": 2.363066251657607,
+     "per_seed": [
+      10.11111111111111,
+      6.769230769230769
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 9.478632478632479,
+     "sd": 2.3086734223355654,
+     "per_seed": [
+      11.11111111111111,
+      7.846153846153846
+     ]
+    },
+    "bound_share": {
+     "mean": 0.09411764705882353,
+     "sd": 0.00831890330807703,
+     "per_seed": [
+      0.1,
+      0.08823529411764706
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_lots": {
+     "mean": 101.0,
+     "sd": 1.4142135623730951,
+     "per_seed": [
+      100,
+      102
+     ]
+    },
+    "n_failed": {
+     "mean": 89.5,
+     "sd": 2.1213203435596424,
+     "per_seed": [
+      91,
+      88
+     ]
+    },
+    "n_inflight": {
+     "mean": 0.5,
+     "sd": 0.7071067811865476,
+     "per_seed": [
+      0,
+      1
+     ]
+    }
+   },
+   "conventional|onr_cu|bofn7": {
+    "days": [
+     365.0,
+     365.0
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "best_true": {
+     "mean": 0.2087,
+     "sd": 0.29514637046726494,
+     "per_seed": [
+      0.0,
+      0.4174
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.2087005,
+     "sd": 0.2951470775740461,
+     "per_seed": [
+      0.0,
+      0.417401
+     ]
+    },
+    "n_tested": {
+     "mean": 2.0,
+     "sd": 1.4142135623730951,
+     "per_seed": [
+      1,
+      3
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 4.833333333333333,
+     "sd": 3.064129385141706,
+     "per_seed": [
+      7.0,
+      2.6666666666666665
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 14.166666666666666,
+     "sd": 9.663792676216149,
+     "per_seed": [
+      21.0,
+      7.333333333333333
+     ]
+    },
+    "bound_share": {
+     "mean": 0.08531746031746032,
+     "sd": 0.0028059792904228074,
+     "per_seed": [
+      0.0873015873015873,
+      0.08333333333333333
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_lots": {
+     "mean": 21.5,
+     "sd": 0.7071067811865476,
+     "per_seed": [
+      21,
+      22
+     ]
+    },
+    "n_failed": {
+     "mean": 7.5,
+     "sd": 0.7071067811865476,
+     "per_seed": [
+      7,
+      8
+     ]
+    },
+    "n_inflight": {
+     "mean": 11.5,
+     "sd": 0.7071067811865476,
+     "per_seed": [
+      12,
+      11
+     ]
+    }
+   },
+   "conventional|onr_cu|gpbo7": {
+    "days": [
+     365.0,
+     365.0
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "best_true": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_tested": {
+     "mean": 1.5,
+     "sd": 2.1213203435596424,
+     "per_seed": [
+      0,
+      3
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 4.0,
+     "sd": null,
+     "per_seed": [
+      4.0
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 8.0,
+     "sd": null,
+     "per_seed": [
+      8.0
+     ]
+    },
+    "bound_share": {
+     "mean": 0.11616161616161616,
+     "sd": 0.007142492739258043,
+     "per_seed": [
+      0.1212121212121212,
+      0.11111111111111112
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_lots": {
+     "mean": 23.0,
+     "sd": 1.4142135623730951,
+     "per_seed": [
+      22,
+      24
+     ]
+    },
+    "n_failed": {
+     "mean": 9.5,
+     "sd": 3.5355339059327378,
+     "per_seed": [
+      7,
+      12
+     ]
+    },
+    "n_inflight": {
+     "mean": 11.5,
+     "sd": 3.5355339059327378,
+     "per_seed": [
+      14,
+      9
+     ]
+    }
+   },
+   "conventional|onr_cu|random_uniform": {
+    "days": [
+     365.0,
+     365.0
+    ],
+    "seeds": [
+     0,
+     1
+    ],
+    "best_true": {
+     "mean": 0.20165,
+     "sd": 0.2851761648525346,
+     "per_seed": [
+      0.0,
+      0.4033
+     ]
+    },
+    "recommended_true": {
+     "mean": 0.2016345,
+     "sd": 0.2851542445423178,
+     "per_seed": [
+      0.0,
+      0.403269
+     ]
+    },
+    "n_tested": {
+     "mean": 1.5,
+     "sd": 0.7071067811865476,
+     "per_seed": [
+      2,
+      1
+     ]
+    },
+    "failed_per_tested": {
+     "mean": 7.0,
+     "sd": 5.656854249492381,
+     "per_seed": [
+      3.0,
+      11.0
+     ]
+    },
+    "lots_per_tested": {
+     "mean": 16.5,
+     "sd": 9.192388155425117,
+     "per_seed": [
+      10.0,
+      23.0
+     ]
+    },
+    "bound_share": {
+     "mean": 0.07264492753623189,
+     "sd": 0.020239650620919293,
+     "per_seed": [
+      0.058333333333333334,
+      0.08695652173913043
+     ]
+    },
+    "repeat_lot_share": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_seed": [
+      0.0,
+      0.0
+     ]
+    },
+    "n_lots": {
+     "mean": 21.5,
+     "sd": 2.1213203435596424,
+     "per_seed": [
+      20,
+      23
+     ]
+    },
+    "n_failed": {
+     "mean": 8.5,
+     "sd": 3.5355339059327378,
+     "per_seed": [
+      6,
+      11
+     ]
+    },
+    "n_inflight": {
+     "mean": 11.5,
+     "sd": 0.7071067811865476,
+     "per_seed": [
+      12,
+      11
+     ]
+    }
+   }
+  }
+ },
+ "pairs": {
+  "vertical|flaime_al|bofn7-gpbo7|best_true": {
+   "n": 2,
+   "mean": -0.44056420099285315,
+   "wins": 0,
+   "losses": 2,
+   "per_seed": [
+    -0.8349543619834636,
+    -0.04617404000224268
+   ]
+  },
+  "vertical|flaime_al|bofn7-gpbo7|recommended_true": {
+   "n": 1,
+   "mean": -0.774477,
+   "wins": 0,
+   "losses": 1,
+   "per_seed": [
+    -0.774477
+   ]
+  },
+  "vertical|flaime_al|bofn7-random_uniform|best_true": {
+   "n": 2,
+   "mean": -0.337367470927254,
+   "wins": 1,
+   "losses": 1,
+   "per_seed": [
+    -0.7482663004483258,
+    0.07353135859381776
+   ]
+  },
+  "vertical|flaime_al|bofn7-random_uniform|recommended_true": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  },
+  "vertical|flaime_al|gpbo7-random_uniform|best_true": {
+   "n": 2,
+   "mean": 0.10319673006559915,
+   "wins": 2,
+   "losses": 0,
+   "per_seed": [
+    0.08668806153513786,
+    0.11970539859606044
+   ]
+  },
+  "vertical|flaime_al|gpbo7-random_uniform|recommended_true": {
+   "n": 2,
+   "mean": 0.7428025,
+   "wins": 2,
+   "losses": 0,
+   "per_seed": [
+    0.711128,
+    0.774477
+   ]
+  },
+  "vertical|onr_cu|bofn7-gpbo7|best_true": {
+   "n": 2,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.0
+   ]
+  },
+  "vertical|onr_cu|bofn7-gpbo7|recommended_true": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  },
+  "vertical|onr_cu|bofn7-random_uniform|best_true": {
+   "n": 2,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.0
+   ]
+  },
+  "vertical|onr_cu|bofn7-random_uniform|recommended_true": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  },
+  "vertical|onr_cu|gpbo7-random_uniform|best_true": {
+   "n": 2,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.0
+   ]
+  },
+  "vertical|onr_cu|gpbo7-random_uniform|recommended_true": {
+   "n": 2,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.0
+   ]
+  },
+  "conventional|flaime_al|bofn7-gpbo7|best_true": {
+   "n": 2,
+   "mean": 0.0005301944159507577,
+   "wins": 1,
+   "losses": 1,
+   "per_seed": [
+    0.014619083384851406,
+    -0.01355869455294989
+   ]
+  },
+  "conventional|flaime_al|bofn7-gpbo7|recommended_true": {
+   "n": 2,
+   "mean": -0.004486500000000004,
+   "wins": 1,
+   "losses": 1,
+   "per_seed": [
+    0.770369,
+    -0.779342
+   ]
+  },
+  "conventional|flaime_al|bofn7-random_uniform|best_true": {
+   "n": 2,
+   "mean": 0.5513048294524584,
+   "wins": 2,
+   "losses": 0,
+   "per_seed": [
+    0.7703685179825671,
+    0.33224114092234963
+   ]
+  },
+  "conventional|flaime_al|bofn7-random_uniform|recommended_true": {
+   "n": 2,
+   "mean": 0.1684135,
+   "wins": 1,
+   "losses": 1,
+   "per_seed": [
+    0.770369,
+    -0.433542
+   ]
+  },
+  "conventional|flaime_al|gpbo7-random_uniform|best_true": {
+   "n": 2,
+   "mean": 0.5507746350365076,
+   "wins": 2,
+   "losses": 0,
+   "per_seed": [
+    0.7557494345977157,
+    0.3457998354752995
+   ]
+  },
+  "conventional|flaime_al|gpbo7-random_uniform|recommended_true": {
+   "n": 2,
+   "mean": 0.1729,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.3458
+   ]
+  },
+  "conventional|onr_cu|bofn7-gpbo7|best_true": {
+   "n": 2,
+   "mean": 0.2087003233459553,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.4174006466919106
+   ]
+  },
+  "conventional|onr_cu|bofn7-gpbo7|recommended_true": {
+   "n": 2,
+   "mean": 0.2087005,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.417401
+   ]
+  },
+  "conventional|onr_cu|bofn7-random_uniform|best_true": {
+   "n": 2,
+   "mean": 0.0070658043659253544,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.014131608731850709
+   ]
+  },
+  "conventional|onr_cu|bofn7-random_uniform|recommended_true": {
+   "n": 2,
+   "mean": 0.007066000000000017,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.014132000000000033
+   ]
+  },
+  "conventional|onr_cu|gpbo7-random_uniform|best_true": {
+   "n": 2,
+   "mean": -0.20163451898002996,
+   "wins": 0,
+   "losses": 1,
+   "per_seed": [
+    0.0,
+    -0.4032690379600599
+   ]
+  },
+  "conventional|onr_cu|gpbo7-random_uniform|recommended_true": {
+   "n": 2,
+   "mean": -0.2016345,
+   "wins": 0,
+   "losses": 1,
+   "per_seed": [
+    0.0,
+    -0.403269
+   ]
+  },
+  "vertical|flaime_al|bofn7-gpbo7|best_true@common": {
+   "n": 1,
+   "mean": -0.04620000000000002,
+   "wins": 0,
+   "losses": 1,
+   "per_seed": [
+    -0.04620000000000002
+   ]
+  },
+  "vertical|flaime_al|bofn7-gpbo7|recommended_true@common": {
+   "n": 1,
+   "mean": -0.774477,
+   "wins": 0,
+   "losses": 1,
+   "per_seed": [
+    -0.774477
+   ]
+  },
+  "vertical|flaime_al|bofn7-random_uniform|best_true@common": {
+   "n": 1,
+   "mean": 0.12119999999999997,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.12119999999999997
+   ]
+  },
+  "vertical|flaime_al|bofn7-random_uniform|recommended_true@common": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  },
+  "vertical|flaime_al|gpbo7-random_uniform|best_true@common": {
+   "n": 2,
+   "mean": 0.12705,
+   "wins": 2,
+   "losses": 0,
+   "per_seed": [
+    0.0867,
+    0.1674
+   ]
+  },
+  "vertical|flaime_al|gpbo7-random_uniform|recommended_true@common": {
+   "n": 2,
+   "mean": 0.7428025,
+   "wins": 2,
+   "losses": 0,
+   "per_seed": [
+    0.711128,
+    0.774477
+   ]
+  },
+  "vertical|onr_cu|bofn7-gpbo7|best_true@common": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  },
+  "vertical|onr_cu|bofn7-gpbo7|recommended_true@common": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  },
+  "vertical|onr_cu|bofn7-random_uniform|best_true@common": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  },
+  "vertical|onr_cu|bofn7-random_uniform|recommended_true@common": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  },
+  "vertical|onr_cu|gpbo7-random_uniform|best_true@common": {
+   "n": 2,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.0
+   ]
+  },
+  "vertical|onr_cu|gpbo7-random_uniform|recommended_true@common": {
+   "n": 2,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.0
+   ]
+  },
+  "conventional|flaime_al|bofn7-gpbo7|best_true@common": {
+   "n": 2,
+   "mean": 0.0005999999999999894,
+   "wins": 1,
+   "losses": 1,
+   "per_seed": [
+    0.014699999999999935,
+    -0.013499999999999956
+   ]
+  },
+  "conventional|flaime_al|bofn7-gpbo7|recommended_true@common": {
+   "n": 2,
+   "mean": -0.004486500000000004,
+   "wins": 1,
+   "losses": 1,
+   "per_seed": [
+    0.770369,
+    -0.779342
+   ]
+  },
+  "conventional|flaime_al|bofn7-random_uniform|best_true@common": {
+   "n": 2,
+   "mean": 0.55135,
+   "wins": 2,
+   "losses": 0,
+   "per_seed": [
+    0.7704,
+    0.33230000000000004
+   ]
+  },
+  "conventional|flaime_al|bofn7-random_uniform|recommended_true@common": {
+   "n": 2,
+   "mean": 0.1684135,
+   "wins": 1,
+   "losses": 1,
+   "per_seed": [
+    0.770369,
+    -0.433542
+   ]
+  },
+  "conventional|flaime_al|gpbo7-random_uniform|best_true@common": {
+   "n": 2,
+   "mean": 0.5507500000000001,
+   "wins": 2,
+   "losses": 0,
+   "per_seed": [
+    0.7557,
+    0.3458
+   ]
+  },
+  "conventional|flaime_al|gpbo7-random_uniform|recommended_true@common": {
+   "n": 2,
+   "mean": 0.1729,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.3458
+   ]
+  },
+  "conventional|onr_cu|bofn7-gpbo7|best_true@common": {
+   "n": 2,
+   "mean": 0.2087,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.4174
+   ]
+  },
+  "conventional|onr_cu|bofn7-gpbo7|recommended_true@common": {
+   "n": 2,
+   "mean": 0.2087005,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.417401
+   ]
+  },
+  "conventional|onr_cu|bofn7-random_uniform|best_true@common": {
+   "n": 2,
+   "mean": 0.007050000000000001,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.014100000000000001
+   ]
+  },
+  "conventional|onr_cu|bofn7-random_uniform|recommended_true@common": {
+   "n": 2,
+   "mean": 0.007066000000000017,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.0,
+    0.014132000000000033
+   ]
+  },
+  "conventional|onr_cu|gpbo7-random_uniform|best_true@common": {
+   "n": 2,
+   "mean": -0.20165,
+   "wins": 0,
+   "losses": 1,
+   "per_seed": [
+    0.0,
+    -0.4033
+   ]
+  },
+  "conventional|onr_cu|gpbo7-random_uniform|recommended_true@common": {
+   "n": 2,
+   "mean": -0.2016345,
+   "wins": 0,
+   "losses": 1,
+   "per_seed": [
+    0.0,
+    -0.403269
+   ]
+  }
+ }
+}

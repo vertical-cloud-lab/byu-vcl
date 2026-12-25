@@ -1,0 +1,60 @@
+{
+ "conventional_bofn7_s0": {
+  "status": "done"
+ },
+ "conventional_bofn7_s1": {
+  "status": "done"
+ },
+ "conventional_gpbo7_s0": {
+  "status": "done"
+ },
+ "conventional_gpbo7_s1": {
+  "status": "done"
+ },
+ "conventional_random_uniform_s0": {
+  "status": "done"
+ },
+ "conventional_random_uniform_s1": {
+  "status": "done"
+ },
+ "vertical_bofn7_s1": {
+  "stopped": {
+   "day": 256.0,
+   "wall_utc": "2026-12-25T20:40:47Z",
+   "why": "wall-clock deadline TWIN605_STOP_AT",
+   "stop_at_epoch": 1798231200.0
+  },
+  "status": "done"
+ },
+ "vertical_gpbo7_s0": {
+  "status": "done"
+ },
+ "vertical_gpbo7_s1": {
+  "stopped": {
+   "day": 293.0,
+   "wall_utc": "2026-12-25T20:40:03Z",
+   "why": "wall-clock deadline TWIN605_STOP_AT",
+   "stop_at_epoch": 1798231200.0
+  },
+  "status": "done"
+ },
+ "vertical_random_uniform_s0": {
+  "status": "done"
+ },
+ "vertical_random_uniform_s1": {
+  "status": "done"
+ },
+ "backup_vertical_gpbo7_s1": {
+  "status": "running or killed"
+ },
+ "frozen_conventional": {
+  "status": "running or killed"
+ },
+ "frozen_vertical": {
+  "status": "running or killed"
+ },
+ "vertical_bofn7_s0": {
+  "status": "crashed",
+  "error": "RuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 29942784 bytes. Error code 12 (Cannot allocate memory)"
+ }
+}

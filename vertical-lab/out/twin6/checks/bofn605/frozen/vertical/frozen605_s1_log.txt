@@ -1,0 +1,75 @@
+flaime_al_s1_d244.pkl.xz done 51.7 s
+| Point | Tested / built | Model | LOAO ys: RMSE, rank corr., in 90 % | LOAO log por: RMSE, rank corr., in 90 % | LOAO log crack: RMSE, rank corr., in 90 % | LOAO utility RMSE, rank corr. | LOFO ys RMSE | LOFO utility RMSE | next 30 d ys RMSE, in 90 % | next 30 d log por RMSE |
+|---|---|---|---|---|---|---|---|---|---|---|
+| flaime_al s1 d182 | 8 / 15 | gpbo7 | 89.5, 0.95, 1.00 | 0.425, 0.97, 1.00 | 1.17, 0.78, 1.00 | 0.130, 0.58 | 103 | 0.182 | 98.4, 1.00 | 1.73 |
+| flaime_al s1 d182 | 8 / 15 | bofn7 | 92.3, 0.88, 1.00 | 0.446, 0.95, 1.00 | 1.18, 0.78, 1.00 | 0.157, 0.58 | 99 | 0.186 | 112, 1.00 | 1.63 |
+| flaime_al s1 d244 | 138 / 199 | gpbo7 | 29.6, 0.86, 0.90 | 0.68, 0.80, 0.93 | 1.11, 0.76, 0.93 | 0.315, 0.43 | 41.8 | 0.353 | – | – |
+| flaime_al s1 d244 | 138 / 199 | bofn7 | 26, 0.88, 0.97 | 0.703, 0.77, 0.91 | 1.12, 0.69, 0.93 | 0.334, 0.44 | 39.7 | 0.363 | – | – |
+
+True utility of the picks at each point (the mean of 8 draws of each pick's part, the seed's truth):
+
+| Point | Best measured so far | gpbo7: mean, best pick | bofn7: mean, best pick | bofn7's picks |
+|---|---|---|---|---|
+| flaime_al s1 d182 | 0.572 | 0.203, 0.609 | 0.000, 0.000 | new, new, new |
+| flaime_al s1 d244 | 0.881 | 0.733, 0.774 | 0.752, 0.784 | new, reuse, new |
+
+Over all points, by campaign (mean over points; ``bofn7 better`` counts the points where the network's number is the better one):
+
+| Campaign | Measure | Points | gpbo7 | bofn7 | bofn7 better |
+|---|---|---|---|---|---|
+| flaime_al | leave one alloy out, ys, rmse | 2 | 59.6 | 59.1 | 1 of 2 |
+| flaime_al | leave one alloy out, ys, spearman | 2 | 0.906 | 0.881 | 1 of 2 |
+| flaime_al | leave one alloy out, ys, cover90 | 2 | 0.95 | 0.983 | 0 of 2 |
+| flaime_al | leave one alloy out, ys, nlpd | 2 | 4.96 | 4.98 | 1 of 2 |
+| flaime_al | leave one alloy out, log_el, rmse | 2 | 0.32 | 0.323 | 1 of 2 |
+| flaime_al | leave one alloy out, log_el, spearman | 2 | 0.721 | 0.767 | 2 of 2 |
+| flaime_al | leave one alloy out, log_el, cover90 | 2 | 0.917 | 0.9 | 0 of 2 |
+| flaime_al | leave one alloy out, log_el, nlpd | 2 | -0.0104 | 0.0713 | 1 of 2 |
+| flaime_al | leave one alloy out, log_por, rmse | 2 | 0.553 | 0.574 | 0 of 2 |
+| flaime_al | leave one alloy out, log_por, spearman | 2 | 0.884 | 0.859 | 0 of 2 |
+| flaime_al | leave one alloy out, log_por, cover90 | 2 | 0.966 | 0.955 | 1 of 2 |
+| flaime_al | leave one alloy out, log_por, nlpd | 2 | 0.917 | 0.98 | 0 of 2 |
+| flaime_al | leave one alloy out, log_crack, rmse | 2 | 1.14 | 1.15 | 0 of 2 |
+| flaime_al | leave one alloy out, log_crack, spearman | 2 | 0.77 | 0.736 | 1 of 2 |
+| flaime_al | leave one alloy out, log_crack, cover90 | 2 | 0.966 | 0.966 | 0 of 2 |
+| flaime_al | leave one alloy out, log_crack, nlpd | 2 | 1.25 | 1.32 | 0 of 2 |
+| flaime_al | leave one alloy out, utility, rmse | 2 | 0.223 | 0.245 | 0 of 2 |
+| flaime_al | leave one alloy out, utility, spearman | 2 | 0.504 | 0.507 | 1 of 2 |
+| flaime_al | leave one family out, ys, rmse | 2 | 72.4 | 69.4 | 2 of 2 |
+| flaime_al | leave one family out, ys, spearman | 2 | 0.869 | 0.858 | 1 of 2 |
+| flaime_al | leave one family out, ys, cover90 | 2 | 0.99 | 0.976 | 1 of 2 |
+| flaime_al | leave one family out, ys, nlpd | 2 | 5.25 | 5.29 | 1 of 2 |
+| flaime_al | leave one family out, log_el, rmse | 2 | 0.402 | 0.395 | 2 of 2 |
+| flaime_al | leave one family out, log_el, spearman | 2 | 0.761 | 0.751 | 1 of 2 |
+| flaime_al | leave one family out, log_el, cover90 | 2 | 0.938 | 0.945 | 1 of 2 |
+| flaime_al | leave one family out, log_el, nlpd | 2 | 0.385 | 0.412 | 1 of 2 |
+| flaime_al | leave one family out, log_por, rmse | 2 | 0.826 | 0.819 | 2 of 2 |
+| flaime_al | leave one family out, log_por, spearman | 2 | 0.67 | 0.659 | 0 of 2 |
+| flaime_al | leave one family out, log_por, cover90 | 2 | 0.821 | 0.9 | 2 of 2 |
+| flaime_al | leave one family out, log_por, nlpd | 2 | 1.29 | 1.27 | 2 of 2 |
+| flaime_al | leave one family out, log_crack, rmse | 2 | 1.17 | 1.17 | 1 of 2 |
+| flaime_al | leave one family out, log_crack, spearman | 2 | 0.679 | 0.663 | 0 of 2 |
+| flaime_al | leave one family out, log_crack, cover90 | 2 | 0.956 | 0.961 | 0 of 2 |
+| flaime_al | leave one family out, log_crack, nlpd | 2 | 1.44 | 1.46 | 1 of 2 |
+| flaime_al | leave one family out, utility, rmse | 2 | 0.267 | 0.274 | 0 of 2 |
+| flaime_al | leave one family out, utility, spearman | 2 | 0.281 | 0.277 | 0 of 2 |
+| flaime_al | next 30 days, ys, rmse | 1 | 98.4 | 112 | 0 of 1 |
+| flaime_al | next 30 days, ys, spearman | 1 | 0.382 | 0.367 | 0 of 1 |
+| flaime_al | next 30 days, ys, cover90 | 1 | 1 | 1 | 0 of 1 |
+| flaime_al | next 30 days, ys, nlpd | 1 | 5.93 | 6.03 | 0 of 1 |
+| flaime_al | next 30 days, log_el, rmse | 1 | 0.656 | 0.658 | 0 of 1 |
+| flaime_al | next 30 days, log_el, spearman | 1 | 0.536 | 0.522 | 0 of 1 |
+| flaime_al | next 30 days, log_el, cover90 | 1 | 0.935 | 0.935 | 0 of 1 |
+| flaime_al | next 30 days, log_el, nlpd | 1 | 1.05 | 0.996 | 1 of 1 |
+| flaime_al | next 30 days, log_por, rmse | 1 | 1.73 | 1.63 | 1 of 1 |
+| flaime_al | next 30 days, log_por, spearman | 1 | -0.126 | -0.0333 | 1 of 1 |
+| flaime_al | next 30 days, log_por, cover90 | 1 | 0.736 | 0.722 | 0 of 1 |
+| flaime_al | next 30 days, log_por, nlpd | 1 | 2.67 | 2.22 | 1 of 1 |
+| flaime_al | next 30 days, log_crack, rmse | 1 | 1.86 | 1.81 | 1 of 1 |
+| flaime_al | next 30 days, log_crack, spearman | 1 | 0.436 | 0.466 | 1 of 1 |
+| flaime_al | next 30 days, log_crack, cover90 | 1 | 0.764 | 0.792 | 1 of 1 |
+| flaime_al | next 30 days, log_crack, nlpd | 1 | 2.16 | 2.09 | 1 of 1 |
+| flaime_al | true utility of the picks (mean over a decision's picks) | 2 | 0.468 | 0.376 | 1 of 2 |
+| flaime_al | true utility of the picks (best of a decision's picks) | 2 | 0.691 | 0.392 | 1 of 2 |
+
+exit 0
