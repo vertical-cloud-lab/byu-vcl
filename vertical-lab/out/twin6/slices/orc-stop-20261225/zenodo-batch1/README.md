@@ -11,13 +11,13 @@ as pending forever. Results from these runs describe those planners, bugs includ
 ## This batch
 
 1. **All 12 plans' records** (`zen-<plan>-job-<k>.20261225T072023Z.tar.zst`, `zen-<plan>-plan.*`, and
-   `zen-r6g_arms-*.20261225T083027Z.tar.zst`): each finished
+   `zen-r6g_arms-*.20261225T094854Z.tar.zst`): each finished
    run's row (`runs/*.jsonl`) and event log (`events/*.json`), the rows staged for collection, SAAS timing rows
    (`saas/timings.d/*.jsonl`), errors files, every wave's `ids.log` and GP check (`gpcheck.json`), every Slurm
    log, the plan file, the keep index (sha256 of every save kept on ORC) and one `PROVENANCE.json` per job
    (commit, image, environment lock, every Slurm task with node, times, state and peak memory).
    Plans: tier1b_orc, bound_max, decade_pkgfn3, decade_bofn3, saas_orc, saas_max, saas_bofn, tier2_orc, tier3_orc,
-   tier4_orc, tier5_orc, and r6g_arms job 3 (its run s10, still running when this was packed). Left out: the 135 staged copies of event logs (`stage/events/`), each identical (sha256)
+   tier4_orc, tier5_orc, and r6g_arms job 3 (packed after its run s10 finished on 25 December, so its row and event log are here). Left out: the 136 staged copies of event logs (`stage/events/`), each identical (sha256)
    to the run's `events/` copy here; they are kept in the lab's Box and OneDrive copies.
 2. **Every kept save of `saas_orc`** (`zen-saas_orc-job-<k>.20261225T073742Z.tar.zst`, 167 saves): the SAASBO and
    GP-BO arms, saved at the end of each one-day compute wave. A save holds the whole twin at that simulated day

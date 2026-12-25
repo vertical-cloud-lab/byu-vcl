@@ -117,6 +117,22 @@ def batch(browser, ps, log, bno):
                 if bx.count() == 0: bx = page.get_by_label(re.compile(label, re.I))
                 if bx.count(): bx.first.fill(value)
             page.get_by_role("button", name=re.compile(r"^\s*upload\s*$", re.I)).first.click()
+        if os.environ.get("UP_WATCH"):
+            t_end = time.time() + max(240, 120 + total / 1.5e6)
+            last_pct, last_t = None, time.time()
+            while time.time() < t_end:
+                txt = page.evaluate("() => document.body.innerText")
+                if re.search(r"success|submitted|thank|all done|files were sent|uploaded|complete", txt, re.I):
+                    break
+                mp = re.search(r"(\d+)%", txt)
+                pct = mp.group(1) if mp else None
+                if pct != last_pct:
+                    last_pct, last_t = pct, time.time()
+                elif time.time() - last_t > 240:
+                    raise PWT(f"stalled at {pct}% for 4 minutes")
+                page.screenshot(path=f"/tmp/up/watch_{which}.png")
+                print("watch", time.strftime("%H:%M:%S"), "PUTs", sum(1 for c in calls if c.startswith("PUT")), re.sub(r"\s+", " ", txt)[:160], flush=True)
+                page.wait_for_timeout(30000)
         page.wait_for_function("() => /success|submitted|thank|all done|files were sent|uploaded|complete/i.test(document.body.innerText)",
                                timeout=int(max(240, 120 + total / 1.5e6) * 1000))
         page.wait_for_timeout(5000)
@@ -154,7 +170,12 @@ with sync_playwright() as pw, open(out, "a") as log:
         if f is None or (cur and (size + f.stat().st_size > batch_bytes or len(cur) >= MAXN)):
             if cur:
                 bno += 1
-                batch(b, cur, log, bno)
+                recs = batch(b, cur, log, bno)
+                left = [p for p in cur if not (recs[p.name]["hash_match"] if which == "box" else recs[p.name]["size_match"])]
+                if left:
+                    bno += 1
+                    print(f"retrying {len(left)} file(s)", flush=True)
+                    batch(b, left, log, bno)
             cur, size = [], 0
         if f is not None:
             cur.append(f); size += f.stat().st_size
