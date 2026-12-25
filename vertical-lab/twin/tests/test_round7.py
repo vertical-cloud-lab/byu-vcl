@@ -216,6 +216,38 @@ def test_the_density_bar_is_a_constraint_of_the_acquisition():
     assert acq(lo).min() > acq(hi).max() + 2.0
 
 
+@pytest.mark.parametrize("key", ["flaime_al", "onr_cu"])
+def test_saasbo7_acquisition_runs_on_fully_bayesian_models(key):
+    """saasbo7's acquisition on SAAS GPs: the objective's terms computed from the inputs (aluminum's mineral burden,
+    copper's Ni) broadcast over the models' MCMC draws, with designs in flight pruned over the draws as BoTorch does
+    (``marginalize_dim``). Before the fix this raised a shape error at saasbo7's first search (found at a frozen
+    decision point, round 7). A short chain here (BoTorch's defaults in the planner)."""
+    import torch
+    from botorch.fit import fit_fully_bayesian_model_nuts
+    from botorch.models.fully_bayesian import SaasFullyBayesianSingleTaskGP
+    from botorch.models.transforms import Normalize, Standardize
+    from twin import spaces as SP
+    dom = AO.Domain(SP.SPACES[key])
+    rng = np.random.default_rng(7)
+    Z = dom.sample_uniform(24, rng)
+    U = dom.to_unit(Z)
+    names = bo7.AL_OUT if key == "flaime_al" else bo7.CU_OUT
+    lev = dict(ys=300.0, log_el=math.log(8.0), log_por=math.log(0.003), log_crack=math.log(0.01), log_rate=math.log(8.0))
+    models = {}
+    for k in names:
+        y = lev[k] + (5.0 if k == "ys" else 0.1) * rng.normal(size=len(U))
+        X, Y = torch.as_tensor(U), torch.as_tensor(y).reshape(-1, 1)
+        b = torch.stack([torch.zeros(dom.d, dtype=torch.double), torch.ones(dom.d, dtype=torch.double)])
+        m = SaasFullyBayesianSingleTaskGP(X, Y, input_transform=Normalize(dom.d, bounds=b),
+                                          outcome_transform=Standardize(1))
+        fit_fully_bayesian_model_nuts(m, warmup_steps=16, num_samples=16, thinning=4, disable_progbar=True)
+        models[k] = m
+    made = bo7.MadeModel(list(range(dom.E + 3)))
+    acq = bo7.Acq(key, models, U[:12], U[12:16], made, AO.CostModel(1000.0, np.zeros(dom.E)), dom, seed=0, mc=16)
+    v = acq(Z[16:])
+    assert v.shape == (8,) and np.all(np.isfinite(v))
+
+
 def test_powder_made_lowers_the_acquisition_where_lots_failed():
     import torch
     dom = AO.Domain(AL)

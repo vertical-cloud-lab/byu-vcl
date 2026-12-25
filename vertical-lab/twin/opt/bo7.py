@@ -502,14 +502,17 @@ class Acq:
         def objective(Z, X=None):
             ys = Z[..., ix["ys"]]
             el = torch.exp(Z[..., ix["log_el"]])
+            # a fully Bayesian model's samples carry its MCMC draws as a batch dimension just before q (``MCMC_DIM``),
+            # which X does not: the terms computed from X get that dimension too (saasbo7)
+            xb = (lambda t: t.unsqueeze(-2)) if Z.dim() == X.dim() + 2 else (lambda t: t)
             if al:
                 w = X[..., :dom.E] * hi
                 cm = (w * crow).sum(-1)
-                dc = _desir_t(1.5 * ref_c - cm, 0.0, 1.5 * ref_c)
+                dc = xb(_desir_t(1.5 * ref_c - cm, 0.0, 1.5 * ref_c))
                 u = (_desir_t(ys, 150.0, 400.0) * _desir_t(el, 2.0, 15.0) * dc).clamp_min(0.0) ** (1.0 / 3.0)
             else:
                 rate = torch.exp(Z[..., ix["log_rate"]])
-                w_ni = X[..., ni] * hi[ni]
+                w_ni = xb(X[..., ni] * hi[ni])
                 u = (_desir_t(ys, 100.0, 400.0) * _desir_t(el, 5.0, 35.0)
                      * _desir_t(3.0 * ref_rate - rate, 0.0, 2.5 * ref_rate)
                      * _desir_t(30.0 - w_ni, 0.0, 30.0)).clamp_min(0.0) ** 0.25
@@ -522,6 +525,9 @@ class Acq:
         Xb = torch.as_tensor(np.asarray(base, float), dtype=torch.double).reshape(-1, dom.d)
         Xp = torch.as_tensor(np.asarray(pending, float), dtype=torch.double).reshape(-1, dom.d)
         obj = GenericMCObjective(objective)
+        from botorch.posteriors.fully_bayesian import MCMC_DIM
+        from botorch.utils.transforms import is_ensemble
+        mdim = MCMC_DIM if is_ensemble(self.model) else None        # as BoTorch prunes for fully Bayesian models
         self.n_base, self.n_pend0 = int(len(Xb)), int(len(Xp))
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -532,14 +538,15 @@ class Acq:
                 from botorch.acquisition.utils import prune_inferior_points
                 both = torch.cat([Xb, Xp])
                 torch.manual_seed(int(seed) % (1 << 31))
-                kept = prune_inferior_points(model=self.model, X=both, objective=obj, constraints=cons)
+                kept = prune_inferior_points(model=self.model, X=both, objective=obj, constraints=cons,
+                                             marginalize_dim=mdim)
                 keep = (kept.unsqueeze(1) == Xp.unsqueeze(0)).all(-1).any(0)
                 Xp = Xp[keep]
             self.sampler = SobolQMCNormalSampler(sample_shape=torch.Size([int(mc or self.MC)]), seed=int(seed))
             self.acqf = qLogNoisyExpectedImprovement(model=self.model, X_baseline=Xb, sampler=self.sampler,
                                                      objective=obj, constraints=cons, eta=1e-3,
                                                      X_pending=Xp if len(Xp) else None, prune_baseline=True,
-                                                     cache_root=True, incremental=True)
+                                                     cache_root=True, incremental=True, marginalize_dim=mdim)
         self.n_pend = int(len(Xp))
         self.n_base_kept = int(self.acqf.X_baseline.shape[-2]) if hasattr(self.acqf, "X_baseline") else None
 
