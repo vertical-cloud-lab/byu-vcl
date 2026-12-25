@@ -1,5 +1,6 @@
 """Issue 605: ``bofn7`` (twin/opt/bofn7.py) and copper's open CALPHAD node with its own error (twin/opt/calphad7.py).
 Each test runs in seconds to a minute; no twin is run to its end. Everything is simulated."""
+import json
 import re
 import sys
 import warnings
@@ -243,3 +244,78 @@ def test_calphad7_copper_node_has_its_own_error_and_keeps_the_liquidus():
         assert T.sim_open(comp) == new                       # deterministic: no random stream drawn
     finally:
         C7.uninstall()
+
+
+# ------------------------------------------------------------------------------------- issue 593 / 594 items for bofn7
+def _small_bofn7():
+    pol = BF.make("bofn7", "flaime_al", 0)
+    pol.GA = dict(pop=16, gens=3, n_seed=4, polish_top=1, polish_rand=0, polish_iter=5)
+    pol.init = []
+    pol.REUSE_SCREEN, pol.REUSE_ITER = 4, 3
+    return pol
+
+
+def _acts_key(acts):
+    return [(a.get("kind"), json.dumps(a.get("design"), sort_keys=True, default=str), a.get("lot"),
+             json.dumps(a.get("params"), sort_keys=True, default=str)) for a in acts
+            if a.get("kind") in ("powder", "print", "sim_open")]
+
+
+def test_bofn7_resumes_from_a_pickle_to_the_same_picks():
+    """593's item 13: a checkpoint pickles the twin with its planners (twin/ckpt6.py); a bofn7 restored from a pickle
+    taken after a decision makes the next decision exactly as the one that carried on (network, reuse and all)."""
+    import pickle
+    from twin import ckpt6
+    pol = _small_bofn7()
+    pol.propose(_al_view(), 3)
+    blob, g = ckpt6.dumps(pol), ckpt6.globals_state()
+    v2 = _al_view()
+    v2["now_h"] += 48.0
+    v2["builds"][204]["measured"][0]["rel_density"] = 0.996   # a new reading: the nodes update
+    first = _acts_key(pol.propose(v2, 3))
+    ckpt6.set_globals_state(g)
+    again = _acts_key(pickle.loads(blob).propose(v2, 3))
+    assert first and first == again
+
+
+def test_bofn7_reprint_settings_meet_every_limit():
+    """593's item 2, 594's item 8: a reprint's settings (the bars' and the eight cubes' around them) are inside the
+    space's limits even when the search hands it a corner, and its atomizer settings are the lot's own."""
+    pol = BF.make("bofn7", "flaime_al", 0)
+    pol._setup_opt()
+    v = _al_view()
+    pol.net_data(v)
+    lid = next(lid for lid, L in v["lots"].items() if L["measured"]["cut_g"] > 30)
+    L = v["lots"][lid]
+    x = pol.dom.to_unit(bo7._z(pol.dom, v["design_inputs"][L["design"]], L["proc"]))[0]
+    for edge in (0.0, 1.0):
+        x2 = x.copy()
+        for j, p in enumerate(pol.dom.proc):
+            if p.name not in BF.ATOM:
+                x2[pol.dom.E + j] = edge
+        a = pol.reprint(v, dict(lot=lid, x=x2, value=-10.0, log_nei=-3.0), -11.0)
+        assert len(a["params"]) == 9
+        for prm in a["params"]:
+            for p in spaces.SPACES["flaime_al"].process:
+                assert p.lo - 1e-9 <= prm[p.name] <= p.hi + 1e-9, (p.name, prm[p.name])
+            for k in BF.ATOM:
+                assert prm[k] == pytest.approx(v["design_inputs"][L["design"]][k])
+
+
+def test_bofn7_node_rows_carry_the_settings_they_were_made_at():
+    """593's items 4 and 5, 594's item 1: each part and property node's rows are gpbo7's rows for the same quantity
+    (the lot's atomizer settings, the part's own print settings, the same readings), a lot's powder rows sit at the lot's
+    own atomizer settings, and a lot that made no powder is a row of the "made" classifier only."""
+    pol = BF.make("bofn7", "flaime_al", 0)
+    pol._setup_opt()
+    v = _al_view()
+    N = pol.net_data(v)
+    D = bo7.data_al(None, v, pol.dom)
+    for q in ("log_por", "log_crack", "ys", "log_el"):
+        U, Y = np.array(N.rows[q][0]), np.array(N.rows[q][2])
+        assert U.shape == np.array(D.q[q][0]).shape
+        assert np.allclose(U, np.array(D.q[q][0])) and np.allclose(Y, np.array(D.q[q][1]))
+    made = [(lid, x) for lid, x in zip(D.lot_ids, D.made[0])]
+    with_powder = [x for lid, x in made if v["lots"][lid]["measured"]["cut_g"] > 30]
+    assert np.allclose(np.array(N.rows["p_ox"][0]), np.array(with_powder))
+    assert len(D.made[1]) == 6 and len(N.rows["p_ox"][2]) == len(with_powder) == 4
