@@ -7,7 +7,7 @@ Each JOB is ``LAB:POLICY:SEED`` (one year). Runs ``run8.py`` for each, at most S
 OpenBLAS) under a
 memory cap (``MEM_KB``) at low priority, longest first, and keeps ``OUT_DIR/queue.json`` up to date (start, end, return
 code, wall minutes; ``QUEUE_TAG`` names a second queue's file; ``QUEUE_MAX_TOTAL`` holds new jobs while that many
-``run8.py`` run, this queue's or another's). A job whose row exists is skipped. Logs go to ``OUT_DIR/log_NAME.txt``. Everything is simulated.
+``run8.py`` run, this queue's or another's; ``QUEUE_ORDER=given`` keeps the jobs' order instead of longest first). A job whose row exists is skipped. Logs go to ``OUT_DIR/log_NAME.txt``. Everything is simulated.
 """
 import json
 import os
@@ -35,7 +35,8 @@ def main(argv):
         if (out / f"{name}.row.pkl.xz").exists():
             continue
         todo.append((COST.get(pol, 1.0) * (1.0 if lab == "vertical" else 0.25), lab, pol, seed, name))
-    todo.sort(key=lambda x: -x[0])
+    if os.environ.get("QUEUE_ORDER") != "given":               # "given": the jobs in the order named
+        todo.sort(key=lambda x: -x[0])
     live = {}
 
     def save():
