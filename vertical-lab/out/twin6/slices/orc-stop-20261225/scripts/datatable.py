@@ -6,7 +6,7 @@ print("| Pack | What | Bundles | GB | Saves | Manifest sha256 | Box (SHA-1 kept)
 print("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
 T = [0, 0.0, 0, 0, 0]
 for a in sys.argv[1:]:
-    label, rest = a.split("=", 1); led, orig, what, zen = rest.split(":", 3)
+    label, rest = a.split("=", 1); led, orig, rest2 = rest.split(":", 2); what, zen = rest2.rsplit(":", 1)
     rows = list(csv.DictReader(open(led)))
     b = [r for r in rows if r["kind"] == "bundle"]; gb = sum(int(r["bytes"]) for r in b) / 1e9
     sv = sum(1 for r in rows if r["kind"] in ("ckpt_kept", "ckpt_live"))
