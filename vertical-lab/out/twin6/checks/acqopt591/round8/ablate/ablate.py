@@ -418,6 +418,27 @@ def report(outdir):
                  f"({i['n_fail_lots']}) | {i['pending']} ({p['n_pend_kept']}) | {p['best_obs']:.4f} | "
                  f"{p.get('colds_by_day')} | {sr['tested']}, {sr['zero_untested']}, {sr['left_out']} |")
     L.append("")
+    if len(res["points"]) > 1:
+        days = ", ".join(f"{p['day']:g}" for p in res["points"])
+        L += [f"## Every point pooled (days {days})", "",
+              "| Variant | Picks | True utility mean | Feasible in truth | Made in truth, lab (true liquidus) | "
+              "True utility x made | Paired with gpbo7: mean change, better / worse | CPU s / search |",
+              "|---|---|---|---|---|---|---|---|"]
+        for v in VARIANTS:
+            S = [p["summary"][v] for p in res["points"] if v in p["summary"]]
+            if not S:
+                continue
+            n = sum(x["n"] for x in S)
+            w = lambda k: sum(x[k] * x["n"] for x in S) / n                         # noqa: E731
+            pr = [(x["paired_true_diff"], x["paired_n_better"], x["paired_n_worse"], x["n"]) for x in S
+                  if x["paired_true_diff"] is not None]
+            prs = "–" if v == "full" or not pr else \
+                f"{sum(a * m for a, _, _, m in pr) / sum(m for *_, m in pr):+.3f}, {sum(b for _, b, _, _ in pr)} / " \
+                f"{sum(c for _, _, c, _ in pr)}"
+            L.append(f"| {LABEL[v]} | {n} | {w('true_mean'):.3f} | {sum(x['true_n_positive'] for x in S)}/{n} | "
+                     f"{w('made_mean'):.2f} ({w('made_true_tl_mean'):.2f}) | {w('made_times_true_mean'):.3f} | {prs} | "
+                     f"{w('cpu_mean'):.1f} |")
+        L.append("")
     for p in res["points"]:
         S = p["summary"]
         L += [f"## Day {p['day']:g}", "",
