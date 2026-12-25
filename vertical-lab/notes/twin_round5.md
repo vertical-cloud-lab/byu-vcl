@@ -1,3 +1,6 @@
+> [!WARNING]
+> **WARNING: weak acquisition search.** The BO planners built on this code do not optimize their acquisition function. They score a short random list of designs (at most about 384) and take the best. Treat results from these planners as provisional, and do not copy this search into new work. Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 # Digital twin, round 5: two years from the day the money arrives
 
 Sterling, on PR 400 (2026-11-27): "Twin round 5: two years from the day the money arrives, with enough runs to trust
