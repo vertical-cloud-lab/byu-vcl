@@ -3,7 +3,7 @@ the decision's own data at chosen days), ``gpbo7``'s models and ``bofn7``'s netw
 compared on what they predict and on the true utility of what they pick.
 
     cd vertical-lab
-    python out/twin6/checks/bofn605/frozen605.py FREEZE_DIR --out DIR [--max-alloys 40]
+    python out/twin6/checks/bofn605/frozen605.py FREEZE_DIR --out DIR [--max-alloys 40] [--days 180,244,300] [--wait-next]
 
 The two differ only in the model: ``gpbo7`` has one BoTorch ``SingleTaskGP`` per measured quantity on the design's
 unit vector (``bo7.Fit``); ``bofn7`` has the network (``bofn7.NodeFit`` per node, ``bofn7.NetModel``). Same rows, same
@@ -415,6 +415,8 @@ def main(argv):
     outdir = Path(argv[argv.index("--out") + 1]) if "--out" in argv else d
     max_alloys = int(argv[argv.index("--max-alloys") + 1]) if "--max-alloys" in argv else 40
     only = argv[argv.index("--only") + 1].split(",") if "--only" in argv else None
+    days = {int(x) for x in argv[argv.index("--days") + 1].split(",")} if "--days" in argv else None
+    wait_next = "--wait-next" in argv          # leave a point until the dump 25-40 days later exists
     outdir.mkdir(parents=True, exist_ok=True)
     files = sorted(d.glob("*.pkl.xz"))
     recs = {p.name: p for p in files}
@@ -434,6 +436,10 @@ def main(argv):
         later = [(abs(int(q.rsplit("_d", 1)[1].split(".")[0]) - day - 30), q) for q in recs
                  if q.rsplit("_d", 1)[0] == stem and 25 <= int(q.rsplit("_d", 1)[1].split(".")[0]) - day <= 40]
         nxt = recs[min(later)[1]] if later else None
+        if days is not None and day not in days:
+            continue
+        if wait_next and nxt is None:
+            continue
         rec30 = load(nxt) if nxt is not None else None
         t0 = time.perf_counter()
         r = point(rec, rec30, max_alloys, np.random.default_rng(day))
