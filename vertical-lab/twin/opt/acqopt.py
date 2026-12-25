@@ -1093,7 +1093,7 @@ def optimize(acq, dom: Domain, seeds=None, seed: int = 0, cfg: GAConfig | None =
     zb, vb = ga["X"][order[0]].copy(), float(acq(ga["X"][order[0]][None])[0])
     out.update(ga_value=vb, ga_z=zb.copy())
     src, pol = "ga", []
-    if polish_on:
+    if polish_on and cfg.polish_top > 0:                  # polish_top=0: the GA's best as it is (round 8)
         t1 = time.perf_counter()
         seen = set()
         for i in order:
