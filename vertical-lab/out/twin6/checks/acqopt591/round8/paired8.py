@@ -90,9 +90,14 @@ def rec_of(d: Path, name: str):
     out = {}
     for at in o["rec"]:
         for k, r in at.items():
-            out.setdefault(k, []).append(dict(day=float(r["day"]), rec_true=r.get("rec_true"), best_true=r.get("best_true"),
+            rt, why = r.get("rec_true"), r.get("why")
+            if r.get("rec") is not None and (r.get("rec_post") or 0.0) <= 0.0:
+                # The models rate every tested alloy at 0: no ranking, and run8's tie-break (the lowest design id)
+                # would be an arbitrary pick. Scored as no recommendation (0), as for too few rows.
+                rt, why = None, "every tested alloy's posterior utility is 0: no ranking"
+            out.setdefault(k, []).append(dict(day=float(r["day"]), rec_true=rt, best_true=r.get("best_true"),
                                               n_tested=r.get("n_tested"), rec_post=r.get("rec_post"),
-                                              rec=r.get("rec"), why=r.get("why")))
+                                              rec=r.get("rec"), why=why, rec_true_tiebreak=r.get("rec_true")))
     return dict(rec=out, cpu_hook_s=o.get("cpu_hook_s"), cpu_run_s=o.get("cpu_run_s"))
 
 
@@ -135,7 +140,20 @@ def _rec_at(day):
     def get(r, k):
         R = ((r.get("rec") or {}).get("rec") or {}).get(k) or []
         x = next((a for a in R if abs(a["day"] - day) < 0.5), None)
-        return None if x is None or x.get("rec_true") is None else float(x["rec_true"])
+        if x is None:
+            return None                                   # no record on the day (run stopped before it)
+        return 0.0 if x.get("rec_true") is None else float(x["rec_true"])      # no recommendation scores 0
+    return get
+
+
+def _rec_late(days=(270.0, 300.0, 330.0, 365.0)):
+    """The recommended alloy's true utility averaged over the last dates (one noisy late reading can flip the rule's
+    pick at a single date); None unless the run has a record at every one of them."""
+    gets = [_rec_at(d) for d in days]
+
+    def get(r, k):
+        xs = [g(r, k) for g in gets]
+        return None if any(x is None for x in xs) else float(np.mean(xs))
     return get
 
 
@@ -207,7 +225,8 @@ def report8(runs, agg, pairs, recs, fair):
     L = ["## Every run", "", P7.report(agg, {}, runs).split("\n\nPaired differences")[0], ""]
     L += ["## Paired differences", "",
           "Same lab, campaign and seed. Best tested: the best true utility of a new alloy the arm tested in the year. "
-          "Recommended, day 365: the true utility of the alloy the arm would recommend at the end (0 if none).", "",
+          "Recommended, day 365: the true utility of the alloy the arm would recommend at the end (0 if none). "
+          "Recommended, mean of days 270-365: the same at days 270, 300, 330 and 365, averaged.", "",
           "| Lab | Campaign | Comparison | Measure | Seeds | Mean difference (sd) | Wins / losses | Per seed |",
           "|---|---|---|---|---|---|---|---|"]
     for key, p in pairs.items():
@@ -343,7 +362,8 @@ def main(argv):
     for lab in LABS:
         for k in CAMPS:
             for a_, b_ in PAIRS:
-                for what, get in (("best tested", _best), ("recommended, day 365", _rec_at(365.0))):
+                for what, get in (("best tested", _best), ("recommended, day 365", _rec_at(365.0)),
+                                  ("recommended, mean of days 270-365", _rec_late())):
                     p = _pair(done, lab, k, a_, b_, get)
                     if p:
                         pairs[f"{lab}|{k}|{what}|{a_}-{b_}"] = p
