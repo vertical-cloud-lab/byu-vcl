@@ -1,0 +1,20 @@
+{
+ "video_id": "w4BNGMO1uYg",
+ "url": "https://www.youtube.com/watch?v=w4BNGMO1uYg",
+ "channel": "BYU Vertical Cloud Lab (UCKC7WzMu6QEh7O55zZlT2lw)",
+ "privacy": "public",
+ "title": "Open science from an investor's chair, in plain terms: what 17 tests found",
+ "tags": [
+  "open science",
+  "open source",
+  "open data",
+  "venture capital",
+  "investing",
+  "AI for science",
+  "self-driving labs",
+  "BYU Vertical Cloud Lab"
+ ],
+ "description": "A plain-language readout of the BYU Vertical Cloud Lab's review of open science and open source from the chair of someone who pays for them: an investor, a funder or a company (issue 380, round 2). What do they get back, and what could go wrong? Seventeen tests were written down before any data was collected, and Edison Scientific's AI agents re-checked samples of the work independently and reviewed the drafts.\n\nThe short answer: being open is neither a reason to invest nor a reason to stay away. What matters is what the company sells, whether it can keep some of the value it creates, the price paid to get in, and how much money it needs.\n\nChapters\n0:00 What was asked, and the short answer\n0:36 Do open-source companies pay off?\n1:19 What AI and science budgets changed\n2:17 Who owns popular open source\n3:11 Does popularity turn into money?\n4:01 Science, and the shared projects\n4:53 Who funds open-source ventures\n6:03 Closed vs. open data\n6:49 Science models and AI bots\n7:47 Does closed data pay?\n8:59 What it means for DAL\n9:59 All 17 answers, and the limits\n\nWhat it covers\n- Part 1: how 39 software companies that listed on the stock market in 2014-22 did, US science funding, and what AI changed.\n- Part 2: who owns GitHub's 2,000 most-starred projects, and what the companies that sell an open project raised, were worth and became.\n- Part 3: who funds open-source-minded ventures. The full list has 1,955 funders of 739 ventures, each linked to a page that names it.\n- Part 4: closed vs. open data: datasets, AI models for science, AI bots, income from licensing data, investment and budgets.\n\nBefore the video is built, every number on screen and in the narration is recomputed from the data files in the pull request, or else matched to a sentence of the memo that it quotes. The samples are small and some were chosen, nothing here shows cause and effect, and some classifications are judgment calls that the independent reviewer read differently. The memo lists every limit.\n\nThis is a plainer version of an earlier, more technical readout of the same review.\n\nMemo: https://github.com/vertical-cloud-lab/byu-vcl/blob/67a0e3a/outputs/issue-380-open-science-ai/investor/INVESTOR_MEMO.md\nPull request (data, code, Edison's reviews): https://github.com/vertical-cloud-lab/byu-vcl/pull/386\nHow it was made and checked: outputs/issue-380-open-science-ai/investor/video/README.md in the pull request\n\nThe voice is synthetic: Kokoro v1.0 (open weights), stock voice af_heart. Nobody's voice was cloned.\n\nRequested in https://github.com/vertical-cloud-lab/byu-vcl/pull/386#issuecomment-7380697697",
+ "file_md5": "7b85b3c9d48586bdc5e0951fb8647216",
+ "seconds": 629.88
+}

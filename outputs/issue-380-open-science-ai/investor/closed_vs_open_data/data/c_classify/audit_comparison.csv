@@ -1,0 +1,61 @@
+owner,cls,judgment,basis,likes,edison_cls,edison_judgment,edison_basis,edison_source_url,agree,agree_sells_data
+HumanLLMs,community,0,two independent researchers' project org for one paper; no legal entity,266,community,1,Two-researcher open-model project; no separate nonprofit institute established,https://huggingface.co/HumanLLMs,True,True
+Agent-Ark,community,1,University of Washington and MIT-IBM Watson AI Lab collaboration; no clear lead,240,community,1,Open tool-agent research project; no controlling institution identified,https://huggingface.co/Agent-Ark,True,True
+McAuley-Lab,academic,0,Julian McAuley's lab at UC San Diego,410,academic,0,University machine-learning research lab,,True,True
+EdinburghNLP,academic,0,University of Edinburgh NLP group (XSum),157,academic,0,University natural-language-processing research group,,True,True
+huggan,community,1,"volunteer GAN sprint run with Hugging Face staff; no owning entity, like BigScience",243,community,0,"Open community GAN-training event, not a separate nonprofit institute",https://huggingface.co/huggan,True,True
+EleutherAI,nonprofit,0,nonprofit research institute; rules' example,990,nonprofit,0,Nonprofit AI research institute,,True,True
+HuggingFaceH4,complement,0,Hugging Face alignment team; company sells hosting and platform services,2474,complement,0,Company research team; parent provides AI hosting and developer platforms,,True,True
+pixparse,complement,0,"Hugging Face staff org (Montalvo, Wightman); loader in huggingface/chug",359,complement,1,Hugging Face researchers maintain document datasets and associated loading tools,https://huggingface.co/pixparse,True,True
+NousResearch,complement,0,AI lab selling model API access and products,1064,complement,0,AI company developing models and model-access services,,True,True
+hal-utokyo,academic,0,university lab (Manga109),85,academic,0,Verified University of Tokyo research lab,https://huggingface.co/hal-utokyo,True,True
+VNPT-AI,complement,1,AI unit of a state-owned telecom group; arguably government-owned body,100,government,0,AI unit of Vietnam’s state-owned VNPT telecommunications group,https://vnptai.io/vi,False,True
+IFM,academic,0,"institute launched by MBZUAI, a state-funded university",598,academic,0,University-launched foundation-model research institute,https://huggingface.co/IFM,True,True
+paperswithbacktest,complement,1,"sells backtested trading-strategy archive; data bundled, not sold separately",86,core,1,Subscription research archive and market datasets; paid product spans both,https://paperswithbacktest.com/,False,False
+openchat,community,1,open-source collective: Tsinghua-origin OpenChat plus community members,173,community,0,Independent open-model project; universities and companies listed as sponsors,https://huggingface.co/openchat,True,True
+LEMAS-Project,academic,0,"Shenzhen state-backed research institute (IDEA), comparable to BAAI",90,academic,1,Project of an academic AI research institute,https://lemas-project.github.io/LEMAS-Project/,True,True
+TheAgenticDataCompany,core,0,builds and sells conversational audio datasets for speech-model training,205,core,0,Builds conversational audio datasets for speech-model training,https://huggingface.co/TheAgenticDataCompany,True,True
+O1-OPEN,community,0,volunteer non-profit project reproducing o1; no owning entity named,388,community,0,Community-driven open-source reasoning-model project,https://huggingface.co/O1-OPEN,True,True
+allganize,complement,0,sells enterprise LLM app and agent platform (Alli),119,complement,0,"Enterprise AI agents and software, rather than datasets",,True,True
+spatialverse,complement,1,"unit of Manycore Tech, whose main business is interior-design software",316,complement,1,Parent develops spatial-design software; synthetic-data engine is one offering,https://www.spatial-verse.com/,True,True
+legacy-datasets,complement,1,"HF-staff namespace (sole member albertvillanova) for former canonical Wikipedia, C4, mC4",1163,complement,1,"Hugging Face-maintained legacy dataset namespace, not the original data creators",https://huggingface.co/legacy-datasets,True,True
+tomg-group-umd,academic,0,university ML lab,268,academic,0,University machine-learning research lab,,True,True
+foursquare,core,1,"sells Places POI data (API, licences) and location-data marketing products",308,core,0,Commercial location datasets and places-data APIs are central products,,True,True
+vidore,complement,0,"org states ViDoRe released by ILLUIN Technology, an AI consultancy",93,complement,0,Company’s document-retrieval project; parent provides enterprise AI software,https://huggingface.co/vidore,True,True
+LocalLaws,academic,0,LOCUS research corpus by UC Berkeley School of Information authors,100,community,1,Identifiable research project; institutional control not established,https://huggingface.co/datasets/LocalLaws/LOCUS-v1,False,True
+KodCode,community,1,"UW, UT Austin and Microsoft GenAI authors (internship work); no owning entity",109,complement,1,Microsoft GenAI-led university collaboration; lead authors worked there as interns,https://kodcode-ai.github.io/,False,True
+jupyter-agent,complement,0,dataset made by Hugging Face's Jupyter-Agent team,176,complement,1,"Hugging Face-led notebook-agent research, not an independent legal organization",https://huggingface.co/datasets/jupyter-agent/jupyter-agent-dataset,True,True
+microsoft,complement,0,research releases; revenue from software and cloud,1483,complement,0,"Software, cloud and AI-platform company",,True,True
+HAERAE-HUB,community,1,self-described non-profit Korean-LLM research group; no legal entity found,106,nonprofit,1,Explicitly describes itself as a nonprofit Korean-language-model research lab,https://huggingface.co/HAERAE-HUB,False,True
+HuggingFaceTB,complement,0,Hugging Face research team; company sells hosting and platform services,2669,complement,0,Company’s small-model research team; parent provides AI developer platforms,,True,True
+SynthLabsAI,complement,1,"post-training research lab; no paid product listed, partners on research",245,complement,1,AI post-training research company; standalone paid data service not established,https://www.synthlabs.ai,True,True
+m-a-p,community,0,self-described open-source AI research community; no owning company or university,1623,community,0,Explicitly an open-source AI research community,https://huggingface.co/m-a-p,True,True
+MarkrAI,complement,0,Korean ML company building RAG and industrial AI software,164,complement,1,Company publishing Korean AI models; paid data-service primacy not established,https://huggingface.co/MarkrAI,True,True
+code-search-net,complement,1,HF-staff namespace (sole member albertvillanova) for canonical CodeSearchNet; data from GitHub/Microsoft,343,complement,1,Hugging Face-maintained dataset mirror; original corpus developed by GitHub,https://huggingface.co/code-search-net,True,True
+uonlp,academic,0,university NLP group (CulturaX),665,academic,0,University natural-language-processing research group,https://huggingface.co/uonlp,True,True
+lightonai,complement,0,French company selling enterprise generative-AI platform,116,complement,0,Enterprise AI software and model-deployment company,,True,True
+cardiffnlp,academic,0,university NLP group,160,academic,0,University natural-language-processing research group,,True,True
+bigscience,community,0,one-year open research workshop without owning legal entity; listed community example,354,community,0,"Collaborative research workshop, not a separately owning legal entity",,True,True
+ARTPARK-IISc,academic,1,"IISc-promoted, state-funded not-for-profit research park; arguably nonprofit",201,nonprofit,1,"Separate not-for-profit Section-8 company at IISc, rather than a university lab",https://artpark.in/,False,True
+Intel,complement,0,chip maker,327,complement,0,Semiconductor and computing-products company,,True,True
+docling-project,nonprofit,1,Docling hosted by LF AI & Data; DocLayNet made by IBM Research,151,nonprofit,1,"Current project is a series of LF Projects, LLC",https://docling.ai,True,True
+nomic-ai,complement,0,sells Atlas data-mapping platform and embedding API,354,complement,0,"Embedding models and data-visualization software, rather than paid datasets",,True,True
+Open-Orca,community,0,volunteer research collective without owning legal entity; listed community example,2163,community,0,Volunteer open-source model and dataset collective,,True,True
+argilla,complement,0,"data-curation software maker, now part of Hugging Face",1736,complement,0,"Hugging Face-controlled annotation software, not outsourced labeling services",https://www.argilla.io/,True,True
+TigerResearch,complement,0,AI company behind TigerBot LLM and AI services,124,complement,0,Company research lab developing TigerBot models,https://huggingface.co/TigerResearch,True,True
+uoft-cs,academic,0,Department of Computer Science,126,academic,0,University computer-science department,,True,True
+MBZUAI,academic,0,state-funded graduate research university in Abu Dhabi,274,academic,0,University research organization,,True,True
+mercor,core,0,supplies expert contractors for AI labs' training data and evaluations,226,core,0,"Provides expert human training data, evaluations and benchmarks",https://mercor.com,True,True
+ropedia-ai,core,0,physical-AI data company selling egocentric datasets and data-collection services,248,core,0,Commercial physical-AI datasets and evaluation packages are central offerings,https://ropedia.com,True,True
+klue,complement,1,"KLUE hosted by Upstage, co-organized with NAVER AI Lab, NYU, KAIST",98,complement,1,Company-university benchmark collaboration explicitly hosted by Upstage,https://github.com/KLUE-benchmark/KLUE,True,True
+ai4bharat,academic,0,research lab at IIT Madras,263,academic,0,University-based Indian-language AI research initiative,,True,True
+opendatalab,academic,0,Shanghai AI Lab's open data platform,473,academic,0,Shanghai AI Laboratory data-research platform; institute explicitly academic under rules,https://huggingface.co/opendatalab,True,True
+GD-ML,complement,0,machine-learning team of Alibaba's Amap (Gaode) navigation service,91,complement,0,Mapping company’s machine-learning group; ultimate parent is Alibaba,https://huggingface.co/GD-ML,True,True
+lmarena-ai,core,1,sells AI model evaluations built on crowdsourced human preference votes,163,core,1,Commercial AI evaluation and human-preference benchmarking are the likely principal offering,https://huggingface.co/lmarena-ai,True,True
+MMMU,academic,1,multi-university benchmark project; corresponding authors at Ohio State and Waterloo,448,academic,1,University-led multimodal benchmark research consortium,https://mmmu-benchmark.github.io/,True,True
+Alibaba-Apsara,complement,0,Alibaba Cloud lab; revenue from cloud and e-commerce,290,complement,0,Company’s cloud-computing research lab,,True,True
+MahmoodLab,academic,0,academic computational-pathology lab (Faisal Mahmood) at Harvard Medical School,154,academic,0,University-affiliated pathology AI research lab,,True,True
+codepawl,complement,1,3D studio selling launch films and commissions; possibly one person,219,complement,0,Commercial 3D studio; datasets are free accompanying assets,https://huggingface.co/codepawl,True,True
+SciPhi,complement,0,startup selling R2R retrieval (RAG) software,285,complement,1,Develops retrieval and knowledge-management software; website unavailable during audit,https://huggingface.co/SciPhi,True,True
+mlfoundations,academic,1,"academic collaboration (UW, Stanford; Ludwig Schmidt) behind OpenCLIP, DataComp, DCLM",413,community,1,Cross-institution open-source research collaboration; no single controlling institution established,https://huggingface.co/mlfoundations,False,True
+GAIR,academic,0,"academic generative-AI lab (Pengfei Liu) within SII, formerly at SJTU",992,academic,0,Lab within an education and academic research institute,https://huggingface.co/GAIR,True,True

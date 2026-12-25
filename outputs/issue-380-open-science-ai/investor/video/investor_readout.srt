@@ -1,0 +1,539 @@
+1
+00:00:00,800 --> 00:00:06,467
+This video looks at open science and open source
+from the chair of someone who pays for them:
+
+2
+00:00:06,467 --> 00:00:11,470
+an investor, a funder or a company. What do they
+get back, and what could go wrong?
+
+3
+00:00:12,020 --> 00:00:17,138
+Seventeen tests were written down before any
+data was collected, in four parts.
+
+4
+00:00:17,138 --> 00:00:23,280
+Edison Scientific's AI agents checked samples of
+the work independently and reviewed the drafts.
+
+5
+00:00:23,830 --> 00:00:29,293
+The short answer: being open is neither a reason
+to invest nor a reason to stay away.
+
+6
+00:00:29,293 --> 00:00:35,200
+What matters is what the company sells, and
+whether it can keep some of the value it
+creates.
+
+7
+00:00:37,400 --> 00:00:40,382
+Part one starts with the stock market.
+
+8
+00:00:40,382 --> 00:00:46,806
+Fourteen software companies that began as open
+source listed between 2014 and 2022.
+
+9
+00:00:46,806 --> 00:00:57,052
+A dollar invested when each one listed ended up,
+at the median, worth 0.52 of what the same
+dollar in a tech-stock index fund became.
+
+10
+00:00:57,052 --> 00:01:00,570
+For 25 closed software companies, it was 0.84.
+
+11
+00:01:01,120 --> 00:01:04,856
+So the open-source companies did worse on every
+measure.
+
+12
+00:01:04,856 --> 00:01:10,494
+But half of them listed at the 2021 to 2022
+market peak, and the gap could be chance.
+
+13
+00:01:10,494 --> 00:01:16,197
+What it means: there is no sign of a reward for
+being open, and no proof of a penalty.
+
+14
+00:01:16,197 --> 00:01:18,360
+Judge the company, not the label.
+
+15
+00:01:20,560 --> 00:01:23,115
+Two things have changed since 2022.
+
+16
+00:01:23,115 --> 00:01:30,923
+AI now answers the questions people used to ask
+in public, which is how many open projects found
+their users.
+
+17
+00:01:30,923 --> 00:01:36,886
+New questions on Stack Overflow fell 99 percent
+from November 2022 to October 2026.
+
+18
+00:01:36,886 --> 00:01:44,410
+Tailwind, a popular open-source toolkit, saw its
+revenue fall about 80 percent while its use hit
+a record.
+
+19
+00:01:44,960 --> 00:01:51,742
+And US science money held roughly flat in
+dollars, while awards fell:
+
+20
+00:01:51,742 --> 00:01:57,361
+NSF made 10,937 awards in fiscal 2024, and 6,218
+in 2026.
+
+21
+00:01:57,361 --> 00:02:02,690
+Selling to university labs has become less
+predictable.
+
+22
+00:02:03,240 --> 00:02:04,177
+What it means:
+
+23
+00:02:04,177 --> 00:02:12,235
+a business that earns money when people visit
+its website, or that sells mainly to university
+labs, is more exposed than it was.
+
+24
+00:02:12,235 --> 00:02:16,170
+One that charges for running or supporting the
+work is less so.
+
+25
+00:02:18,370 --> 00:02:23,683
+Part two follows the money back from GitHub's
+2,000 most-starred projects.
+
+26
+00:02:23,683 --> 00:02:27,437
+A star is a bookmark, a rough measure of
+popularity.
+
+27
+00:02:27,437 --> 00:02:33,600
+Companies own 40 percent of the stars, personal
+accounts 30, and community projects 21.
+
+28
+00:02:34,150 --> 00:02:43,484
+Of the stars that companies hold, 59.5 percent
+sit with companies that sell the project in
+another form, such as a hosted version or
+support.
+
+29
+00:02:43,484 --> 00:02:48,086
+The rest sit with companies that give it away to
+sell something else:
+
+30
+00:02:48,086 --> 00:02:52,030
+Microsoft and Alphabet above all, which sell
+cloud services.
+
+31
+00:02:52,580 --> 00:03:04,184
+Judgment calls move that share anywhere from 38
+to 68 percent, so the worry that popular open
+source is paid for by companies that don't sell
+it is weakened, but not firmly.
+
+32
+00:03:04,184 --> 00:03:09,920
+What it means: a popular tool shows that it is
+useful, not that it can pay for itself.
+
+33
+00:03:12,120 --> 00:03:15,147
+Does popularity turn into money? Barely.
+
+34
+00:03:15,147 --> 00:03:21,348
+Among companies that sell the project, stars and
+company value line up only weakly:
+
+35
+00:03:21,348 --> 00:03:26,073
+a rank correlation of 0.18, where one would be a
+perfect match.
+
+36
+00:03:26,073 --> 00:03:30,060
+Against the money raised, it is 0.08, next to
+nothing.
+
+37
+00:03:30,610 --> 00:03:39,189
+Of the 339 companies selling one of these
+projects, 37, about one in nine, were ever
+valued at a billion dollars or more.
+
+38
+00:03:39,189 --> 00:03:46,362
+That is more often than for startups in general,
+and far less often than the famous examples
+suggest.
+
+39
+00:03:46,362 --> 00:03:52,480
+38 were bought, only 8 at a price made public,
+and 9 shut down, probably an undercount.
+
+40
+00:03:53,030 --> 00:03:58,118
+What it means: an investor can't judge an open-
+source company by its popularity.
+
+41
+00:03:58,118 --> 00:03:59,940
+What counts is what it sells.
+
+42
+00:04:02,140 --> 00:04:06,445
+In the 22 science topics on GitHub, private
+money is thin:
+
+43
+00:04:06,445 --> 00:04:13,378
+only 8 of the 55 companies that sell a science
+project have raised 10 million dollars or more.
+
+44
+00:04:13,378 --> 00:04:17,610
+Opentrons, the lab-robot maker, is the lab-
+automation one.
+
+45
+00:04:18,160 --> 00:04:22,954
+And the shared projects everyone relies on run
+on small budgets.
+
+46
+00:04:22,954 --> 00:04:30,476
+The typical US nonprofit that owns a popular
+project took in 2.45 million dollars in its
+latest year.
+
+47
+00:04:30,476 --> 00:04:36,008
+The Linux Foundation, at 221 million, has 59
+percent of the group's money.
+
+48
+00:04:36,008 --> 00:04:43,530
+Community projects on Open Collective, a
+donations site, have a median budget of 2,125
+dollars a year.
+
+49
+00:04:44,080 --> 00:04:45,044
+What it means:
+
+50
+00:04:45,044 --> 00:04:52,310
+an open science project should plan on grants
+first, and the open tools a lab depends on can
+shrink or disappear.
+
+51
+00:04:54,510 --> 00:05:00,036
+Part three listed who funds open-source-minded
+ventures.
+
+52
+00:05:00,036 --> 00:05:08,859
+Of 641 ventures researched by hand, 455
+disclosed outside money, from 1,654 named
+funders.
+
+53
+00:05:08,859 --> 00:05:12,640
+1,241 of those funders backed just one.
+
+54
+00:05:13,190 --> 00:05:16,949
+The most frequent backers are general venture
+firms:
+
+55
+00:05:16,949 --> 00:05:23,898
+Y Combinator, Accel, Andreessen Horowitz and
+Sequoia, with chip and cloud companies close
+behind.
+
+56
+00:05:23,898 --> 00:05:30,210
+Funds devoted to open source are rare and small:
+OSS Capital backed 15 of these ventures.
+
+57
+00:05:30,760 --> 00:05:37,428
+For an open, automated lab like DAL, the nearest
+money is public and philanthropic:
+
+58
+00:05:37,428 --> 00:05:48,700
+NSF's 380 million dollar program for
+programmable cloud labs, Sloan's 2026 grants for
+open lab tools, and Tool Foundry's 50,000 dollar
+awards.
+
+59
+00:05:49,250 --> 00:05:50,161
+What it means:
+
+60
+00:05:50,161 --> 00:05:57,083
+an open venture should look first to grants, and
+to the general investors who already back open-
+source companies.
+
+61
+00:05:57,083 --> 00:06:01,940
+Few private funders have backed more than two
+open hardware or science ventures.
+
+62
+00:06:04,140 --> 00:06:07,529
+Part four looks at data. Data is different from
+code:
+
+63
+00:06:07,529 --> 00:06:12,800
+once it is released, it can't be sold again, and
+it is what AI models are made from.
+
+64
+00:06:13,350 --> 00:06:26,351
+On Hugging Face, the main site for sharing AI
+datasets, companies that sell data hold just 9.9
+percent of the likes that companies hold on the
+thousand most-liked datasets.
+
+65
+00:06:26,351 --> 00:06:28,380
+For software, it was 59.5.
+
+66
+00:06:28,380 --> 00:06:33,190
+NVIDIA alone holds more likes than all 27 data
+sellers together.
+
+67
+00:06:33,740 --> 00:06:37,981
+So open data is nearly always given away to sell
+something else:
+
+68
+00:06:37,981 --> 00:06:41,308
+chips, cloud services or AI models. What it
+means:
+
+69
+00:06:41,308 --> 00:06:48,420
+when you publish data, others with more
+computing power are likely to build the most
+valuable things from it.
+
+70
+00:06:50,620 --> 00:06:53,476
+Open data trains the science models.
+
+71
+00:06:53,476 --> 00:07:02,508
+49 of 55 notable AI models for science with
+stated training data used open data only, such
+as the Protein Data Bank.
+
+72
+00:07:02,508 --> 00:07:13,470
+31 of them came from companies, and the
+companies' releases of their models for anyone
+to use fell from 10 of 17 before 2023 to 1 of 14
+since.
+
+73
+00:07:14,020 --> 00:07:20,181
+And open science websites are starting to shut
+out the bots that collect data for AI.
+
+74
+00:07:20,181 --> 00:07:25,840
+21 percent of open science hosts now block one,
+against 8 percent in mid-2023.
+
+75
+00:07:25,840 --> 00:07:29,422
+Preprint servers went from none of 11 to 6 of
+11.
+
+76
+00:07:29,422 --> 00:07:32,860
+Among subscription publishers, it is 70 percent.
+
+77
+00:07:33,410 --> 00:07:34,403
+What it means:
+
+78
+00:07:34,403 --> 00:07:43,468
+releasing data mostly helps whoever has the
+computing power to use it, and the open sites a
+lab depends on may start to restrict access.
+
+79
+00:07:43,468 --> 00:07:45,850
+Keep copies of the data you rely on.
+
+80
+00:07:48,050 --> 00:07:50,348
+Does keeping data closed pay?
+
+81
+00:07:50,348 --> 00:08:06,970
+For nine companies that disclose it, the median
+income from licensing data to AI developers is
+4.4 percent of revenue, or 1.9 percent against
+the whole parent company, and it fell for
+several of them in 2025 and 2026.
+
+82
+00:08:07,520 --> 00:08:10,883
+Where does investment in AI for science go?
+
+83
+00:08:10,883 --> 00:08:23,875
+Of 22.1 billion dollars raised by 86 companies,
+closed-data companies hold a third, and
+companies that say nothing about their data 55
+percent, Isomorphic Labs alone 36.
+
+84
+00:08:23,875 --> 00:08:27,620
+None of them opens the data its business runs
+on.
+
+85
+00:08:28,170 --> 00:08:35,025
+And open data infrastructure runs on a median
+budget of 6.2 million dollars a year.
+
+86
+00:08:35,025 --> 00:08:45,390
+Together, the 16 that publish a budget spend 427
+million, 3.7 percent of the revenue of seven
+closed scholarly-data businesses.
+
+87
+00:08:45,940 --> 00:08:46,954
+What it means:
+
+88
+00:08:46,954 --> 00:08:52,972
+keeping scientific data closed in the hope of
+selling it to AI companies is a weak plan.
+
+89
+00:08:52,972 --> 00:08:57,840
+What investors pay for is a lab that keeps
+producing new, reliable data.
+
+90
+00:09:00,040 --> 00:09:05,554
+What does this mean for DAL, the Digital Alloy
+Lab? Edison's advice to an investor:
+
+91
+00:09:05,554 --> 00:09:08,442
+judge the business, not the openness label.
+
+92
+00:09:08,442 --> 00:09:13,890
+Ask what customers will keep paying for once the
+code, designs and data are public.
+
+93
+00:09:14,440 --> 00:09:18,939
+One middle course. Open what brings users in and
+makes results credible:
+
+94
+00:09:18,939 --> 00:09:25,473
+drivers, methods, benchmarks, and the data
+behind each paper, with a DOI, a permanent link
+for citing it.
+
+95
+00:09:25,473 --> 00:09:34,040
+Then file before publishing anything worth
+patenting, and hold the bulk process data back
+for a stated period, with the rule written down.
+
+96
+00:09:34,040 --> 00:09:40,080
+Enveda, for example, put 1.2 million mass
+spectra online for anyone to use, while keeping
+its own.
+
+97
+00:09:40,630 --> 00:09:47,915
+And keep copies of the open databases the lab
+builds on, such as the Materials Project, whose
+budgets are small.
+
+98
+00:09:47,915 --> 00:09:57,650
+For whether DAL could ever become a business,
+paying customers, results that others can
+reproduce, and patents filed on time matter more
+than openness.
+
+99
+00:09:59,850 --> 00:10:04,325
+Across all seventeen tests, seven worries hold
+up, some only narrowly.
+
+100
+00:10:04,325 --> 00:10:06,909
+Four sit on the line, too close to call.
+
+101
+00:10:06,909 --> 00:10:13,400
+Two turned out less serious than feared, and for
+four the answer is unclear or depends on the
+business.
+
+102
+00:10:13,950 --> 00:10:14,696
+The limits:
+
+103
+00:10:14,696 --> 00:10:24,334
+the samples are small and some were chosen,
+nothing here shows cause and effect, and some
+classifications are judgment calls that Edison
+read differently.
+
+104
+00:10:24,334 --> 00:10:28,500
+Every figure in this video comes from the data
+in the pull request.

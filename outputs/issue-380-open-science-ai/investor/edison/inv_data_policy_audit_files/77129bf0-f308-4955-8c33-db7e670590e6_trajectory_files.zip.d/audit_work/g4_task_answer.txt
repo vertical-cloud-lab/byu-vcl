@@ -1,0 +1,44 @@
+## Files Ready for Analysis
+
+| File | Description | Format | Size |
+|---|---|---|---:|
+| `/workspace/audit_work/g4.json` | Analysis-ready audit rows for all six assigned companies, with verbatim evidence, dataset licences, weights evidence, uncertainty and alternative classifications. | JSON | 22,985 bytes |
+| `/workspace/audit_work/g4_notes.md` | Supporting research notes, methodological limitations, sensitivity checks and complete per-file provenance. | Markdown | 37,762 bytes |
+| `/workspace/audit_work/g4_sources.bib` | Supporting bibliography: 9 DOI references and 39 primary website/repository references, saved through e14c citation functions. | BibTeX | 19,613 bytes |
+
+### Audit results
+
+| Company | Data class | Open model weights |
+|---|---|---|
+| CHARM Therapeutics | closed | unknown |
+| Anew Labs | partial | yes |
+| Chai Discovery | unclear | yes |
+| Metaphore Biotechnologies | closed | unknown |
+| Nuritas | closed | unknown |
+| Holyvolt | closed | unknown |
+
+**Notable finding:** AnewDPSA is a verified company-attributable dataset under **CC BY 4.0**, containing thousands of original molecular-dynamics-derived feature records. Its archive was downloaded, inspected and checksum-validated. External peptide labels alone were not counted as the company's contribution.
+
+Chai's open weights were kept separate from data policy. Its internal data-generation platform is documented, but the evidence did not establish its core data ownership/default release policy clearly enough for an unqualified closed label. Closed is recorded as the plausible alternative.
+
+### Complete artifact list and provenance
+
+The notes contain exact source URLs, retrieval parameters, versions and transformations for every artifact below.
+
+- `/workspace/audit_work/g4.json`: Six manually adjudicated rows derived from the primary sources linked within each row. All basis quotations are verbatim and contain no more than 40 words.
+- `/workspace/audit_work/g4_notes.md`: Full audit reasoning, company attribution, exclusions, uncertainty and inventory. No financial figure informed classification.
+- `/workspace/audit_work/g4_sources.bib`: Combined full bibliography from DOI metadata and cited primary URLs; accessed 2 December 2026.
+- `/workspace/audit_work/g4_searches.json`: Exact discovery queries and search responses from `e14c.web.web_search`, with six requested results per query. Search hits are not automatically endorsed evidence.
+- `/workspace/audit_work/g4_pages.json`: Primary-page snapshots from `e14c.web.fetch_parsed_page`, plus raw repository README/licence text retrieved through HTTPS. Exact URLs are dictionary keys.
+- `/workspace/audit_work/g4_api.json`: Zenodo metadata from `https://zenodo.org/api/records/22249744`, including the dataset's explicit licence and archive checksum.
+- `/workspace/audit_work/g4_bibtex_doi_results.json`: Full BibTeX returned for the nine DOI identifiers through `e14c.web.cite_doi`; no citation retrieval failures.
+- `/workspace/audit_work/g4_source_registry.json`: Citation keys, exact primary URLs, DOI identifiers and canonical e14c bibliography location.
+- `/workspace/audit_work/g4_retrieve.py`: Reproduction script for refreshing the recorded searches and primary sources. Syntax-validated; classifications remain manual judgments.
+- `/workspace/audit_work/g4_sources/AnewDPSA_public_release.tar.gz`: Original version 1.0 archive from `https://zenodo.org/records/22249744/files/AnewDPSA_public_release.tar.gz?download=1`; 5,482,039 bytes; record-level CC BY 4.0. MD5 matched `f8156cab32a13f9f06b7cefd03e4f365`. No archive content was modified.
+- `/workspace/audit_work/g4_sources/anewdpsa_validation.json`: Dimensions and column names of all readable CSV tables in that archive, generated with `tarfile` and pandas.
+- `/workspace/audit_work/g4_sources/chai2_technical_report.pdf`: Original complete report from `https://chaiassets.com/chai-2/paper/technical_report.pdf`; 23,954,372 bytes; report DOI `10.1101/2025.07.05.663018`, July 2025 version.
+- `/workspace/audit_work/g4_sources/chai2_technical_report_extracted.md`: Full PDF text extracted using `e14c.read.read`, without manual content edits.
+- `/workspace/audit_work/g4_sources/download_log.json`: Successful binary-download URLs, UTC timestamps and response headers.
+- `/workspace/citations/default_project/5b659316-bf57-45de-a8cf-d58f01ddd324.bib`: Canonical bibliography written by the required e14c citation functions; a local combined copy is provided above.
+
+**Limitations:** The requested preregistration file was absent, so the explicit classification rules in your message were used. CHARM's paper PDF returned HTTP 403; its exact primary-paper quotation was retained from indexed extracts, but its full data-availability section could not be independently examined. These limitations and substantialness boundary cases are documented in the notes. No root deliverables manifest was written.

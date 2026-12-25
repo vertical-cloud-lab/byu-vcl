@@ -1,0 +1,749 @@
+from pathlib import Path
+print(Path('/workspace/part4_preregistration.md').read_text())
+Path('/workspace/audit_work').mkdir(exist_ok=True)
+
+
+# NEXT CELL
+
+from pathlib import Path
+p=Path('/workspace/part4_preregistration.md')
+print(p.read_text() if p.exists() else 'Requested preregistration is not present; use explicit user criteria and record limitation.')
+print([str(x) for x in Path('/workspace').iterdir()])
+Path('/workspace/audit_work').mkdir(exist_ok=True)
+
+
+# NEXT CELL
+
+import asyncio, json, re, datetime, httpx
+from e14c.web import web_search, fetch_parsed_page, save_citation, cite_doi
+queries=[
+'Latent Labs proprietary data open dataset weights Latent-X',
+'Mirador Therapeutics proprietary data Mirador360 dataset',
+'Evozyne dataset data availability open license ProT-VAE',
+'Osmo AI dataset release license olfactory data',
+'Generate Biomedicines Chroma dataset data availability license',
+'Healx proprietary data knowledge graph open dataset']
+results=await asyncio.gather(*[web_search(q,num_results=6) for q in queries])
+search_log=[{'query':q,'results':r} for q,r in zip(queries,results)]
+for q,r in zip(queries,results):
+ print('\nQUERY',q)
+ for x in r: print(x['title'],x['url'],x.get('snippet','')[:900])
+
+
+# NEXT CELL
+
+for i in [1,2,3,4]:
+ print('\nQUERY',queries[i])
+ for x in results[i]: print(x['title'],x['url'],'\n',x.get('snippet','')[:1500])
+
+
+# NEXT CELL
+
+for i in [2,3]:
+ print('\nQUERY',queries[i])
+ for x in results[i]: print(x['title'],x['url'],'\n',x.get('snippet','')[:2000])
+
+
+# NEXT CELL
+
+pages={}
+urls=['https://www.latentlabs.com/latent-x/','https://arxiv.org/html/2507.19375','https://www.miradortx.com/science','https://evozyne.com/platform/','https://www.osmo.ai/','https://github.com/osmoai/publications','https://github.com/osmoai/taxonomy','https://generatebiomedicines.com/platform','https://healx.ai/healnet/','https://www.nature.com/articles/s41467-024-50024-6','https://github.com/healx/automated-biological-evidence-generation-in-drug-discovery']
+async def fetch(url):
+ try:
+  text=await fetch_parsed_page(url);pages[url]=text;return url,text
+ except Exception as e: return url,str(e)
+fetched=await asyncio.gather(*[fetch(u) for u in urls])
+for u,t in fetched:
+ print('\nURL',u,'LENGTH',len(t))
+ for line in t.splitlines():
+  if any(w in line.lower() for w in ['proprietary','data availability','code availability','license','licence','weights','confidential','dataset','data set','github','zenodo','figshare','dryad']):print(line[:1600])
+
+
+# NEXT CELL
+
+for u in ['https://www.miradortx.com/science','https://evozyne.com/platform/','https://www.osmo.ai/','https://github.com/osmoai/publications','https://github.com/osmoai/taxonomy','https://generatebiomedicines.com/platform','https://healx.ai/healnet/']:
+ t=pages.get(u,''); print('\nURL',u,'LENGTH',len(t))
+ for line in t.splitlines():
+  if any(w in line.lower() for w in ['proprietary','dataset','data set','license','licence','million','experimental','data engine','data generation','in-house']):print(line[:1800])
+t=pages['https://www.nature.com/articles/s41467-024-50024-6']
+for key in ['Data availability','Code availability','The Healx KG is built']:
+ p=t.find(key);print('\nHEALX',t[p:p+3000])
+
+
+# NEXT CELL
+
+for u in ['https://www.miradortx.com/science','https://generatebiomedicines.com/platform','https://healx.ai/healnet/']:
+ print('\n',u);print(pages[u][-7500:])
+t=pages['https://www.nature.com/articles/s41467-024-50024-6']
+for key in ['## Data availability','## Code availability']:
+ p=t.find(key);print('\n',t[p:p+2000])
+
+
+# NEXT CELL
+
+more_queries=[
+'site.latentlabs.com proprietary data experimental dataset release weights',
+'site:latentlabs.com "data" "proprietary"',
+'site:miradortx.com "proprietary" "data"',
+'"Mirador Therapeutics" dataset github zenodo publication',
+'"Evozyne" "data availability"',
+'"Evozyne" github dataset license',
+'site:osmo.ai "proprietary" "data"',
+'site:generatebiomedicines.com "proprietary" "data"',
+'"Chroma" "Data availability" "Nature"',
+'"Healx" dataset zenodo figshare license']
+rr=await asyncio.gather(*[web_search(q,num_results=5) for q in more_queries])
+search_log += [{'query':q,'results':r} for q,r in zip(more_queries,rr)]
+for q,r in zip(more_queries,rr):
+ print('\n',q)
+ for x in r:print(x['url'],x.get('snippet','')[:1100])
+
+
+# NEXT CELL
+
+for i in [1,2,3,4,5,6,7,8]:
+ print('\n',more_queries[i]);
+ for x in rr[i]:print(x['url'],x.get('snippet','')[:1000])
+
+
+# NEXT CELL
+
+for i in [2,3,4,5]:
+ print('\n',more_queries[i]);
+ for x in rr[i]:print(x['url'],'\n',x.get('snippet','')[:1700])
+
+
+# NEXT CELL
+
+print('\nEVOZYNE PAPER SEARCH')
+for x in rr[4]:print(x['url'],x.get('snippet','')[:2200])
+print('\nOSMO')
+for x in rr[6]: print(x['url'],x.get('snippet','')[:2200])
+print('\nGENERATE')
+for x in rr[7]: print(x['url'],x.get('snippet','')[:2200])
+
+
+# NEXT CELL
+
+u_extra=['https://www.pnas.org/doi/10.1073/pnas.2408737122','https://www.nature.com/articles/s41586-023-06728-8','https://github.com/generatebio/chroma','https://www.miradortx.com/news/mirador-therapeutics-launches-accelerate-next-generation-precision-medicines-immune-mediated','https://docs.latentlabs.com/docs/user-license-agreement-1']
+f2=await asyncio.gather(*[fetch(u) for u in u_extra])
+for u,t in f2:
+ print('\n',u,len(t))
+ if 'pnas' in u or 'nature' in u:
+  for key in ['Data Availability','Data availability','Code availability','Data, Materials','github.com','zenodo.org']:
+   p=t.find(key)
+   if p>=0:print(t[max(0,p-100):p+2200])
+ elif 'mirador' in u:
+  for l in t.splitlines():
+   if 'data' in l.lower():print(l[:2000])
+ elif 'license-agreement' in u:
+  for l in t.splitlines():
+   if any(w in l.lower() for w in ['weights','reverse','source code','download','proprietary']): print(l[:1500])
+
+
+# NEXT CELL
+
+for u in ['https://www.pnas.org/doi/10.1073/pnas.2408737122','https://www.nature.com/articles/s41586-023-06728-8','https://www.nature.com/articles/s41467-024-50024-6']:
+ t=pages[u];print('\n',u)
+ if 'pnas' in u:
+  p=t.find('## Data,');print(t[p:p+2700])
+ else:
+  p=t.find('## Data availability');e=t.find('## References',p);print(t[p:min(e,p+6500)])
+ for l in t.splitlines():
+  if any(x in l.lower() for x in ['creative commons attribution','rights and permissions','licensed under','copyright ©','exclusive licence']):print(l[:1500])
+print('\nEVO PLATFORM LINKS',re.findall(r'\]\((https?[^)]+)\)',pages['https://evozyne.com/platform/']))
+
+
+# NEXT CELL
+
+t=pages['https://www.nature.com/articles/s41467-024-50024-6'];p=t.find('## Data availability');e=t.find('## Code availability',p)
+# Strip inline links for easier review, not quotations
+print(re.sub(r'\[([^\]]+)\]\([^)]*\)',r'\1',t[p:e]))
+qs=['"Evozyne" "microPublication"','"Evozyne" "ProT-VAE" data license','"Latent Labs" dataset github huggingface weights','"Mirador Therapeutics" "dataset" "license"','"Generate Biomedicines" dataset Zenodo experimental']
+r3=await asyncio.gather(*[web_search(q,num_results=5) for q in qs]);search_log += [{'query':q,'results':r} for q,r in zip(qs,r3)]
+for q,r in zip(qs,r3):
+ print('\n',q)
+ for x in r:print(x['url'],x.get('snippet','')[:1300])
+
+
+# NEXT CELL
+
+for i in [1,2,3]:
+ print('\n',qs[i])
+ for x in r3[i]:print(x['url'],x.get('snippet','')[:1100])
+newurls=['https://www.micropublication.org/journals/biology/micropub-biology-001773/','https://doi.org/10.22002/kpejh-m5258','https://evozyne.com/platform/science/']
+f3=await asyncio.gather(*[fetch(u) for u in newurls])
+for u,t in f3:
+ print('\n',u,'len',len(t))
+ for l in t.splitlines():
+  if any(x in l.lower() for x in ['license','licence','data','thousand','hundred','sequences','figshare']):print(l[:1800])
+
+
+# NEXT CELL
+
+# Read GitHub trees and small text sources through HTTPS API; record exact revisions.
+api_data={}; raw={}
+async with httpx.AsyncClient(follow_redirects=True,timeout=60) as client:
+ async def getj(url):
+  r=await client.get(url);r.raise_for_status();api_data[url]=r.json();return r.json()
+ repos=['osmoai/publications','osmoai/taxonomy','healx/automated-biological-evidence-generation-in-drug-discovery','generatebio/chroma']
+ trees=await asyncio.gather(*[getj('https://api.github.com/repos/'+r+'/git/trees/HEAD?recursive=1') for r in repos])
+ for repo,tree in zip(repos,trees):
+  print('\n',repo,'SHA',tree.get('sha'))
+  for x in tree.get('tree',[]):
+   if x['type']=='blob' and (any(w in x['path'].lower() for w in ['data','readme','license','csv','tsv','weights','checkpoint']) or repo=='osmoai/publications'):
+    print(x['path'],x.get('size'))
+
+
+# NEXT CELL
+
+api_data={}; raw={}
+async with httpx.AsyncClient(follow_redirects=True,timeout=60) as client:
+ async def getj(url):
+  r=await client.get(url)
+  if r.status_code!=200:return {'error':str(r.status_code),'url':url}
+  api_data[url]=r.json();return r.json()
+ repos=['osmoai/publications','osmoai/taxonomy','healx/automated-biological-evidence-generation-in-drug-discovery','generatebio/chroma']
+ trees=await asyncio.gather(*[getj('https://api.github.com/repos/'+r+'/git/trees/HEAD?recursive=1') for r in repos])
+ for repo,tree in zip(repos,trees):
+  print('\n',repo,'SHA',tree.get('sha'),tree.get('error',''))
+  for x in tree.get('tree',[]):
+   if x['type']=='blob' and (any(w in x['path'].lower() for w in ['data','readme','license','csv','tsv','weights','checkpoint']) or repo=='osmoai/publications'):
+    print(x['path'],x.get('size'))
+
+
+# NEXT CELL
+
+texturls=[
+'https://raw.githubusercontent.com/osmoai/publications/main/README.md',
+'https://raw.githubusercontent.com/osmoai/publications/main/lee_et_al_2023/README.md',
+'https://raw.githubusercontent.com/osmoai/publications/main/qian_et_al_2023/README.md',
+'https://raw.githubusercontent.com/osmoai/taxonomy/main/README.md',
+'https://raw.githubusercontent.com/osmoai/taxonomy/main/LICENSE.md',
+'https://raw.githubusercontent.com/healx/automated-biological-evidence-generation-in-drug-discovery/main/LICENSE',
+'https://raw.githubusercontent.com/healx/automated-biological-evidence-generation-in-drug-discovery/main/README.md']
+async with httpx.AsyncClient(follow_redirects=True,timeout=60) as client:
+ async def gettext(u):
+  r=await client.get(u)
+  if r.status_code==200:raw[u]=r.text
+  return u,r.status_code,r.text
+ rt=await asyncio.gather(*[gettext(u) for u in texturls])
+for u,s,t in rt:print('\n',u,s,'\n',t[:12000])
+
+
+# NEXT CELL
+
+print('OSMO candidates')
+for x in rr[6]: print(x['url'],x.get('snippet','')[:1800])
+print('Generate candidates')
+for x in rr[7][:3]: print(x['url'],x.get('snippet','')[:1800])
+print('Latent paper links relevant')
+t=pages['https://arxiv.org/html/2507.19375']
+for l in t.splitlines():
+ if any(w in l.lower() for w in ['availability','released','available at','weights','zenodo','github','huggingface','training data','supplementary data']):print(l[:2000])
+
+
+# NEXT CELL
+
+more=['https://github.com/osmoai/publications/tree/main/lee_et_al_2023','https://github.com/osmoai/publications/tree/main/qian_et_al_2023','https://www.osmo.ai/blog/osmo-scent-taxonomy','https://generatebiomedicines.com/generative-biology/','https://www.science.org/doi/10.1126/science.ade4401','https://github.com/healx/automated-biological-evidence-generation-in-drug-discovery/tree/main/data']
+f4=await asyncio.gather(*[fetch(u) for u in more])
+for u,t in f4:
+ print('\n',u,len(t))
+ if 'github' in u:
+  for l in t.splitlines():
+   if ('| [' in l) or ('data' in l.lower() and 'README' not in l):print(l[:1200])
+ elif 'generative' in u:
+  for l in t.splitlines():
+   if 'proprietary' in l:print(l)
+ elif 'science.org' in u:
+  for key in ['Data and materials availability','Competing interests','creativecommons']:
+   p=t.find(key);print(t[max(0,p-100):p+2200] if p>=0 else key+' missing')
+
+
+# NEXT CELL
+
+links=['https://github.com/osmoai/publications/tree/main/lee_et_al_2023/data','https://zenodo.org/records/10567080','https://zenodo.org/records/8285077']
+f5=await asyncio.gather(*[fetch(u) for u in links])
+for u,t in f5:
+ print('\n',u,len(t))
+ for l in t.splitlines():
+  if ('| [' in l) or any(w in l.lower() for w in ['license', 'licence','author','creator','copyright']):print(l[:2000])
+# inspect article supplement links
+for u in ['https://www.nature.com/articles/s41586-023-06728-8','https://www.nature.com/articles/s41467-024-50024-6']:
+ t=pages[u];p=t.find('## Supplementary');print('\n',u,t[p:p+7000])
+
+
+# NEXT CELL
+
+for u in ['https://www.nature.com/articles/s41586-023-06728-8','https://www.nature.com/articles/s41467-024-50024-6']:
+ print('\n',u)
+ for l in pages[u].splitlines():
+  if ('MediaObjects' in l and any(s in l.lower() for s in ['.xlsx','.csv','.zip','.pdf'])) or ('Source Data' in l):print(l[:2000])
+print(pages['https://zenodo.org/records/10567080'][-4000:])
+
+
+# NEXT CELL
+
+import hashlib
+out=Path('/workspace/audit_work'); evidence=out/'g3_evidence';evidence.mkdir(exist_ok=True)
+download_log=[]
+download_targets=[
+('evozyne_rubisco_data.csv','https://data.caltech.edu/records/kpejh-m5258/files/20251004_Data_table.csv?download=1'),
+('osmo_taxonomy.json','https://raw.githubusercontent.com/osmoai/taxonomy/refs/heads/main/data/taxonomy.json'),
+('generate_chroma_supplement.pdf','https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-06728-8/MediaObjects/41586_2023_6728_MOESM1_ESM.pdf'),
+('healx_supplement.pdf','https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-50024-6/MediaObjects/41467_2024_50024_MOESM1_ESM.pdf'),
+('healx_source_data.xlsx','https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-50024-6/MediaObjects/41467_2024_50024_MOESM4_ESM.xlsx')]
+for n in range(1,8):download_targets.append((f'osmo_lee_Data_S{n}.csv',f'https://raw.githubusercontent.com/osmoai/publications/main/lee_et_al_2023/data/Data%20S{n}.csv'))
+async with httpx.AsyncClient(follow_redirects=True,timeout=120) as client:
+ async def dl(name,url):
+  path=evidence/name
+  async with client.stream('GET',url) as r:
+   if r.status_code!=200:return name,r.status_code
+   with path.open('wb') as f:
+    async for chunk in r.aiter_bytes():f.write(chunk)
+  download_log.append({'file':str(path),'url':url,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'transformations':'None; downloaded bytes.'})
+  return name,path.stat().st_size
+ print(await asyncio.gather(*[dl(n,u) for n,u in download_targets]))
+import pandas as pd
+for f in evidence.glob('*.csv'):
+ try:
+  df=pd.read_csv(f);print(f.name,df.shape,df.columns[:12].tolist());print(df.iloc[:1,:6].to_string(index=False))
+ except Exception as e:print(f.name,str(e))
+xls=pd.ExcelFile(evidence/'healx_source_data.xlsx');print('HEALX workbook',[(s,pd.read_excel(xls,s).shape) for s in xls.sheet_names])
+
+
+# NEXT CELL
+
+from e14c.read import read
+readpaths={}
+for n in ['generate_chroma_supplement.pdf','healx_supplement.pdf']:
+ try:
+  rp=read(str(evidence/n));readpaths[n]=str(rp);print(n,rp)
+ except Exception as e:print(n,str(e))
+# Resolve actual LFS content, guarding against huge downloads.
+lfsinfo=[]
+for f in evidence.glob('osmo_lee*.csv'):
+ txt=f.read_text();size=int(re.search(r'size (\d+)',txt).group(1));lfsinfo.append((f.name,size));print(f.name,size)
+
+
+# NEXT CELL
+
+# The media URL is GitHub's documented Git LFS delivery route; validate against the pointer SHA256.
+async with httpx.AsyncClient(follow_redirects=True,timeout=120) as client:
+ for name,size in lfsinfo:
+  path=evidence/name;pointer=path.read_text();expected=re.search(r'oid sha256:([a-f0-9]+)',pointer).group(1)
+  url='https://media.githubusercontent.com/media/osmoai/publications/main/lee_et_al_2023/data/Data%20S'+re.search(r'_S(\d)',name).group(1)+'.csv'
+  async with client.stream('GET',url) as r:
+   if r.status_code!=200:print(name,r.status_code);continue
+   with path.open('wb') as f:
+    async for chunk in r.aiter_bytes():f.write(chunk)
+  sha=hashlib.sha256(path.read_bytes()).hexdigest();assert sha==expected and path.stat().st_size==size
+  download_log=[x for x in download_log if x['file']!=str(path)]
+  download_log.append({'file':str(path),'url':url,'bytes':size,'sha256':sha,'transformations':'Resolved Git LFS pointer; content verified against pointer size and SHA256.'})
+  df=pd.read_csv(path);print(name,df.shape,df.columns[:10].tolist());print(df.iloc[:1,:5].to_string(index=False))
+for n,rp in readpaths.items():
+ t=(Path(rp)/'contents.md').read_text();print('\nPDF',n,'chars',len(t))
+ for term in ['Table S1','Table S2','310','384','sequence','Creative Commons','licen','Supplementary Table 3','Supplementary Table 4']:
+  p=t.lower().find(term.lower())
+  if p>=0:print(term,t[max(0,p-100):p+750])
+
+
+# NEXT CELL
+
+q4=['"Latent-X" "weights" site:latentlabs.com','"Latent-X" "weights" site:arxiv.org','"Osmo" "POM" "weights"','site:github.com/osmoai "checkpoint"','"Mirador Therapeutics" "open source"','"Healx" "model weights"','"Evozyne" "weights"']
+r4=await asyncio.gather(*[web_search(q,num_results=4) for q in q4]);search_log += [{'query':q,'results':r} for q,r in zip(q4,r4)]
+for q,r in zip(q4,r4):
+ print('\n',q)
+ for x in r:print(x['url'],x.get('snippet','')[:1600])
+
+
+# NEXT CELL
+
+for i in [2,3,4,5]:
+ print('\n',q4[i]);
+ for x in r4[i]:print(x['url'],x.get('snippet','')[:1600])
+qs5=['site:latentlabs.com "Latent-X2" data','site:latentlabs.com "Latent-Y" data availability','site:miradortx.com "data" "exclusive"','site:osmo.ai "proprietary data"','"Osmo" "dataset" "open" "2026"']
+r5=await asyncio.gather(*[web_search(q,num_results=5) for q in qs5]);search_log += [{'query':q,'results':r} for q,r in zip(qs5,r5)]
+for q,r in zip(qs5,r5):
+ print('\n',q)
+ for x in r:print(x['url'],x.get('snippet','')[:1300])
+
+
+# NEXT CELL
+
+for i in range(4):
+ print('\n',qs5[i]);
+ for x in r5[i]:print(x['url'],x.get('snippet','')[:1600])
+
+
+# NEXT CELL
+
+u6=['https://www.latentlabs.com/latent-x2/','https://www.latentlabs.com/latent-y/','https://www.osmo.ai/blog/update-scent-teleportation-we-did-it','https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/']
+f6=await asyncio.gather(*[fetch(u) for u in u6])
+for u,t in f6:
+ print('\n',u,len(t))
+ for l in t.splitlines():
+  if any(w in l.lower() for w in ['proprietary','dataset','data set','technical report','arxiv.org','availability','weights','checkpoint','github.com/osmo']):print(l[:2200])
+# Show actual Healx source data cells to distinguish generated data from inputs
+for s in ['Supplementary Figure 2 - Raw','Supplementary Table 5','Supplementary Table 3','Supplementary Table 4']:
+ print('\n',s);print(pd.read_excel(xls,s).head(8).to_string(index=False))
+
+
+# NEXT CELL
+
+q6=['site:nature.com "supplementary" "Creative Commons" "same" "licence"','"Illuminating protein space" "data" "license"','"An experimentally validated approach" "Source Data" "Creative Commons"','"Latent Labs" "proprietary" "experimental data"']
+r6=await asyncio.gather(*[web_search(q,num_results=4) for q in q6]);search_log += [{'query':q,'results':r} for q,r in zip(q6,r6)]
+for q,r in zip(q6,r6):
+ print('\n',q)
+ for x in r:print(x['url'],x.get('snippet','')[:1800])
+f7=await asyncio.gather(*[fetch(u) for u in ['https://arxiv.org/html/2512.20263','https://arxiv.org/html/2603.29727']])
+for u,t in f7:
+ print('\n',u,len(t))
+ for l in t.splitlines():
+  if any(w in l.lower() for w in ['availability','proprietary','dataset','data set','weights','github.com','zenodo','huggingface']):print(l[:1800])
+
+
+# NEXT CELL
+
+for i in [1,2]:
+ print('\n',q6[i]);
+ for x in r6[i]:print(x['url'],x.get('snippet','')[:1400])
+print('\nOSMO proprietary exact')
+t=pages['https://www.osmo.ai/blog/update-scent-teleportation-we-did-it']
+for l in t.splitlines():
+ if any(w in l.lower() for w in ['data','library','largest']):print(l[:1700])
+print('\nSCIENCE provenance')
+t=pages['https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/']
+for key in ['Competing interests','Data and materials availability']:
+ p=t.find(key);print(t[p:p+2200])
+# supplementary license agreement primary publisher
+policy_url='https://mts-common.nature.com/rj_forms/MPL_LTP_OA_CCBY_Nov_2012.pdf'
+async with httpx.AsyncClient(follow_redirects=True,timeout=60) as c:
+ r=await c.get(policy_url)
+ if r.status_code==200:
+  f=evidence/'nature_ccby_publication_agreement.pdf';f.write_bytes(r.content)
+  download_log.append({'file':str(f),'url':policy_url,'bytes':len(r.content),'sha256':hashlib.sha256(r.content).hexdigest(),'transformations':'None.'})
+  rp=read(str(f));readpaths[f.name]=str(rp);pt=(rp/'contents.md').read_text();print(pt[:16000])
+
+
+# NEXT CELL
+
+# Extract only the short passages needed for final judgements.
+for u,term in [('https://www.osmo.ai/blog/update-scent-teleportation-we-did-it','largest'),('https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/','Competing interests'),('https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/','Data and materials'),('https://github.com/generatebio/chroma','Model Weights License'),('https://www.nature.com/articles/s41467-024-50024-6','The data described in this paper')]:
+ t=pages[u];p=t.lower().find(term.lower());print(u,'\n',t[max(0,p-100):p+1600])
+pt=(Path(readpaths['nature_ccby_publication_agreement.pdf'])/'contents.md').read_text();print('\nPUBLISHER',pt[:4700])
+# check count and own/natural mix for Evozyne.
+df=pd.read_csv(evidence/'evozyne_rubisco_data.csv');print(df['description'].value_counts(dropna=False).head(12).to_dict());print('Round counts',df['round'].value_counts(dropna=False).to_dict());print('nonmissing',df.notna().sum().to_dict())
+
+
+# NEXT CELL
+
+t=pages['https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/'];p=t.find('The code implementing');print(t[p:p+1800])
+t=pages['https://github.com/generatebio/chroma'];p=t.find('### Model Weights License');print(t[p:p+1600]);
+pt=(Path(readpaths['nature_ccby_publication_agreement.pdf'])/'contents.md').read_text();print(pt[:1600])
+t=pages['https://www.nature.com/articles/s41467-024-50024-6'];p=t.find('The data described in this paper');print(t[p:p+1500])
+
+
+# NEXT CELL
+
+rows=[]
+rows.append(dict(company='Latent Labs',data_class='unclear',data_basis='Users can keep and use the generated protein sequences via a non-exclusive license.',data_source='https://www.latentlabs.com/latent-x/',open_datasets=[],open_weights='unknown',judgment='Unclear, rather than closed: platform/customer confidentiality and proprietary models do not establish that company-owned data are a stated proprietary asset. No substantial company-released dataset with an explicit open data licence was verified. Plausible alternate: closed if independent evidence establishes an in-house proprietary data asset.',evidence_notes={
+'policy_scope':'The quoted sentence concerns user outputs, not a public data licence and not a declaration that the company publishes its experimental data.',
+'customer_confidentiality_quote':'All data is kept strictly confidential.',
+'customer_data_quote':'Latent Labs will not use or share your data.',
+'paper':'https://arxiv.org/html/2507.19375',
+'paper_findings':'Latent-X reports company wet-lab macrocycle and mini-binder assays and public-input PDB/AlphaFold database training. The manuscript is CC BY-NC-SA 4.0, not an unrestricted open data licence. Public-input training sets do not qualify. No separately licensed substantial experimental-data deposit was located.',
+'latest_reports':[{'url':'https://www.latentlabs.com/latent-x2/','report':'https://arxiv.org/html/2512.20263','finding':'Latent-X2 drug-like antibody and macrocycle results; technical report inspected for availability and external repositories.'},{'url':'https://www.latentlabs.com/latent-y/','report':'https://arxiv.org/html/2603.29727','finding':'Latent-Y agent report inspected; platform availability is not a weight release or open-data release.'}],
+'current_terms':'https://docs.latentlabs.com/docs/user-license-agreement-1',
+'identity_caution':'Search hits for github.com/latent-labs and huggingface.co/LatentLabs were not independently attributable to this protein-design company; no same-name account was counted.'},weights_source='https://www.latentlabs.com/latent-x/',search_notes='Searched company website and documentation, Latent-X/X2/Y company-authored technical reports, GitHub and Hugging Face identities, and dataset/weights/proprietary-data queries. Browser/API access alone was not counted as released weights. No direct statement of non-release was verified, so unknown rather than no.'))
+rows.append(dict(company='Mirador Therapeutics',data_class='closed',data_basis='Our comprehensive database of curated, harmonized, high-quality public and private data, with integrated multiomics and clinical data, is the foundation of our engine.',data_source='https://www.miradortx.com/science',open_datasets=[],open_weights='unknown',judgment='Closed, moderate confidence: the company explicitly describes its integrated public/private database as a foundational in-house resource and its discovery engine as proprietary; targeted searches found no substantial own open-licensed data release. Plausible alternate: unclear if privately licensed inputs are not accepted as a company in-house data asset.',evidence_notes={
+'asset_quote':'Mirador360™ houses one of the most extensive repositories of immune-mediated disease data and is continually expanding.',
+'analytics_quote':'Advanced analytics, proprietary AI/ML models and supercharged deep-learning algorithms unlock hidden value from our database to deliver novel insights that inform smarter drug design.',
+'launch_url':'https://www.miradortx.com/news/mirador-therapeutics-launches-accelerate-next-generation-precision-medicines-immune-mediated',
+'launch_quote':'To accelerate development, Mirador utilizes Mirador360™, its proprietary precision development engine that leverages recent breakthroughs in human genetics and cutting-edge data science.',
+'exclusions':'Use of external patient molecular profiles, public data, or licensed/partner data is not publication of a company-created dataset. Proprietary analytics alone would not establish closed; the positive database-as-foundation statement is the decisive additional evidence.',
+'limits':'No company-authored data-release paper with a qualifying deposit was located in targeted searches. This is a bounded public-evidence assessment, not proof that no release exists.'},weights_source='https://www.miradortx.com/science',search_notes='Searched Mirador website science, launch/news and vision results; company-name combinations with dataset, licence, paper, GitHub, Zenodo, and open source. Found proprietary models but neither released weight files nor an explicit weight non-release statement; unknown. Financial information was not used.'))
+rows.append(dict(company='Evozyne',data_class='partial',data_basis='Every design cycle generates proprietary datasets that refine EvoGen.',data_source='https://evozyne.com/platform/',open_datasets=[{
+'name':'Dataset: Synthetic Manihot esculenta Rubisco activase proteins with increased thermotolerance identified via machine learning','license':'CC BY 4.0','url':'https://doi.org/10.22002/kpejh-m5258','repository_url':'https://data.caltech.edu/records/kpejh-m5258','data_url':'https://data.caltech.edu/records/kpejh-m5258/files/20251004_Data_table.csv?download=1','version':'1.0 (2025)','attribution':'The company Science & Publications page features the associated study. The paper identifies Clayton Dilks, Rhiannon LaVine, Claire Buchanan and Daniel Russo as Evozyne Inc authors; the deposit creator is Clayton Dilks.','scope':'Downloaded and parsed 3,493 sequence rows, 13 columns, including 1,997 NR1 natural-round sequences and 88 DR0, 704 DR1 and 704 DR2 design-round entries. Includes sequence IDs, amino-acid sequences, room-temperature activity, heat-shock maximum, and residual activity at several temperatures. This includes substantial generated/experimentally characterized design data, not solely public training inputs.'}],open_weights='no',judgment='Partial, high confidence: a directly attributed, substantial experimental protein dataset has an explicit repository-level CC BY 4.0 data licence, alongside an explicit proprietary-data feedback loop. Plausible alternate: closed only if the later Rubisco data release were excluded from scope; there is no positive basis for open-by-default.',evidence_notes={
+'paper_url':'https://www.micropublication.org/journals/biology/micropub-biology-001773/',
+'paper_dataset_description':'Dataset containing sequence IDs, sequences, information on each sequence, and activity data used throughout manuscript.',
+'company_publications_url':'https://evozyne.com/platform/science/',
+'proprietary_asset_additional':'Proprietary, large-scale performance datasets',
+'protvae_url':'https://www.pnas.org/doi/10.1073/pnas.2408737122',
+'protvae_availability_quote':'The trained machine learning models and their outputs cannot be shared due to commercial and legal constraints.',
+'protvae_exclusions':'The PNAS ProT-VAE training sequences are external JGI/Pfam/NCBI data; the BioNeMo framework is code, not company model weights. The PNAS paper is CC BY-NC-ND rather than a qualifying unrestricted data licence. Neither is used as the qualifying open dataset.',
+'weights_scope':'The no finding is positive non-release evidence for the company ProT-VAE models in the 2025 paper; it is not an assertion that all third-party BioNeMo foundation-model weights are closed.'},weights_source='https://www.pnas.org/doi/10.1073/pnas.2408737122#data-availability',search_notes='Checked company platform and science/publications pages, official Evozyne GitHub search results, NVIDIA collaboration results, the 2025 PNAS availability statement, microPublication full text, and CaltechDATA deposit and actual CSV. The explicit CC BY 4.0 data deposit reverses a superficial closed reading based only on ProT-VAE.'))
+rows.append(dict(company='Osmo',data_class='partial',data_basis='This work is licensed under the Open Data Commons Open Database License (ODbL) v1.0.',data_source='https://raw.githubusercontent.com/osmoai/taxonomy/main/LICENSE.md',open_datasets=[{
+'name':'Principal Odor Map experimental human psychophysics, model predictions and embeddings (Lee et al. 2023, Data S1–S7)','license':'CC BY 4.0 (explicitly for all repository datasets; code is separately Apache 2.0)','url':'https://github.com/osmoai/publications/tree/main/lee_et_al_2023/data','license_url':'https://raw.githubusercontent.com/osmoai/publications/main/README.md','version':'Lee et al. 2023 release, main branch retrieved 2026-12-02','attribution':'The company repository calls these publications released by Osmo. The company-authored paper explicitly reports Google transfer of all relevant data/code/model/patent IP to Osmo. Thus this is not attributed solely on employee continuity.','scope':'Verified actual Git LFS content for seven CSVs. Data S1: 400×22; S2: 1,560×60; S3: 13,282×62 human-panel observations; S4 and S5: 418×56 each; S6: 418×3; S7: 209×2 identities. Human experimental responses, predictions and embeddings are not public-input training sets. Chemical identity coverage is incomplete.'},{
+'name':'The Osmo Scent Taxonomy','license':'Open Data Commons Open Database License 1.0 (ODbL-1.0)','url':'https://github.com/osmoai/taxonomy','license_url':'https://raw.githubusercontent.com/osmoai/taxonomy/main/LICENSE.md','data_url':'https://raw.githubusercontent.com/osmoai/taxonomy/refs/heads/main/data/taxonomy.json','version':'README citation version 1.2, 2026','attribution':'README says Osmo created it; LICENSE states copyright 2025–26 Osmo Lab, PBC. Company blog links and describes the resource.','scope':'Structured expert-curated reference vocabulary with 11 grand families, 63 subfamilies, 138 additional descriptors, 27 textures and 15 sensations; JSON and XLSX. This supports own release independently of the Google-origin experimental data; its substantiality as a vocabulary is less clear than that of the panel dataset.'}],open_weights='unknown',judgment='Partial, high-to-moderate confidence: explicitly data-licensed experimental data and an own ODbL taxonomy coexist with a proprietary Olfactory Intelligence business. Not open-by-default. Plausible alternate: closed if pre-company transferred-IP data and curated vocabularies are both excluded from substantial own data.',evidence_notes={
+'company_url':'https://www.osmo.ai/',
+'core_quote':"The foundation behind everything we build—from Osmo Studio to our enterprise solutions—Olfactory Intelligence (OI). Built on the world's largest interconnected scent dataset and the world's first olfactory world model, OI is transforming the fragrance industry while turning one of humanity's last uncharted senses into a new frontier for creativity, science, and digital innovation",
+'proprietary_platform_quote':'Describe your ideal fragrance using text, images, or simply your imagination. Our proprietary Olfactory Intelligence—built in direct collaboration with master perfumers—generates unique formulas in real-time.',
+'paper_url':'https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/',
+'paper_doi':'10.1126/science.ade4401',
+'ownership_quote':'Google has signed a transfer of ownership of all relevant IP (data, code, models, patents) to this new company.',
+'origin_quote':'The original work and funding for this manuscript was provided by Google Research.',
+'data_license_quote':'All datasets in this repository are released under the CC BY 4.0 International\nlicense, which can be found here:\nhttps://creativecommons.org/licenses/by/4.0/legalcode.',
+'identity_limitation_quote':'All material needed to critique and replicate this work will be made freely available, with the following exceptions as mandated by our agreement: ~45% of chemical structures used in the validation study.',
+'weights_evidence':'The paper says the GNN implementation/training code is unavailable and releases only data and figure-reproduction code not requiring internal model state. It does not explicitly make a blanket model-weight non-release statement. No company-attributed trained checkpoint was verified; unknown rather than no.',
+'exclusions':'GoodScents/Leffingwell training data and DREAM challenge inputs alone are not qualifying own data. No confusion with Meta OSMO emotion datasets or other same-name companies.'},weights_source='https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/#S12',search_notes='Checked current company site/blog/taxonomy, company GitHub publications and data directories, raw README and ODbL licence, Science paper via author manuscript, and targeted model-weight searches. Verified real CSV bytes rather than counting Git LFS pointer files as data.'))
+rows.append(dict(company='Generate:Biomedicines',data_class='partial',data_basis='All experimental and computational results are available in the Supplementary Information and Extended Data Tables 1 and 2.',data_source='https://www.nature.com/articles/s41586-023-06728-8#data-availability',open_datasets=[{
+'name':'Chroma experimental protein-design characterization data (Illuminating protein space with a programmable generative model, Supplementary Information and Extended Data Tables 1–2)','license':'CC BY 4.0 under the company-authored open-access article and associated supplementary contribution; not the Apache code licence','url':'https://www.nature.com/articles/s41586-023-06728-8','data_url':'https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-06728-8/MediaObjects/41586_2023_6728_MOESM1_ESM.pdf','version':'2023 version of record','attribution':'Paper states all authors are employees and shareholders of Generate Biomedicines; official company Chroma/GitHub pages identify the company release.','scope':'Experimental characterization of 310 generated proteins, including sequences and expression/solubility, stability and structural characterization results; downloaded 32.2 MB supplement and verified substantial experimental-data tables. Not the public-PDB training split CSV.','license_caveat':'The supplement has no separately embedded licence notice located. Qualification uses the explicit CC BY 4.0 article rights statement and publisher definition of the supplementary material as part of the licensed contribution. If a freestanding dataset-specific licence is mandatory, recode to closed; preserve this sensitivity.'}],open_weights='yes',judgment='Partial, moderate confidence: proprietary experimental training data plus a substantial own experimental benchmark released as CC BY 4.0 article-associated data. Plausible alternate: closed if article-associated data licences are disallowed without a freestanding dataset-specific licence. The Chroma weight-release yes is availability, not unrestricted licensing.',evidence_notes={
+'proprietary_source':'https://generatebiomedicines.com/generative-biology/',
+'proprietary_quote':'By training The Generate Platform™ on the entire compendium of protein structures and sequences found in nature—supplemented with proprietary experimental data—we can learn the generalizable rules by which a linear amino acid sequence encodes protein structure and function.',
+'paper_title':'Illuminating protein space with a programmable generative model',
+'paper_doi':'10.1038/s41586-023-06728-8',
+'data_availability_also':'Experimental structures solved as part of this study were deposited under PDB accession codes 8TNM and 8TNO.',
+'dataset_excluded':{'name':'Chroma training, test, and validation sets','url':'https://zenodo.org/records/8285077','reason':'Only PDB identifiers and split labels for public input structures; not substantial company-generated experimental data.'},
+'license_quote':'This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made.',
+'publisher_supplement_license_context':'https://mts-common.nature.com/rj_forms/MPL_LTP_OA_CCBY_Nov_2012.pdf',
+'weights_quote':'Chroma weights are freely available to academic researchers and non-profit entities who accept and agree to be bound under the terms of the Chroma Parameters License.',
+'weights_download':'https://chroma-weights.generatebiomedicines.com/',
+'weights_qualification':'Yes means actual downloadable pretrained weights exist, with API-key/licence acceptance, rather than an inference-only API. The custom licence limits eligibility and noncommercial use and prohibits redistribution. These are NOT fully open/unrestricted weights. If open_weights requires an open permissive weight licence rather than public academic availability, use no instead.',
+'code_distinction':'Apache 2.0 applies to Chroma code, not the weights and not the experimental-data licence.'},weights_source='https://github.com/generatebio/chroma#model-weights-license',search_notes='Checked company generative-biology/platform and Chroma release, primary Nature paper data availability and licence, full supplement, Zenodo training split, and company GitHub weight licence. No financial figure used.'))
+rows.append(dict(company='Healx',data_class='partial',data_basis='The Healx KG is built from several publicly available and proprietary data sources and internally curated data.',data_source='https://www.nature.com/articles/s41467-024-50024-6',open_datasets=[{
+'name':'Healx generated biological evidence-chain results and curated rules, Nature Communications Source Data workbook','license':'CC BY 4.0 under the company-authored article and associated supplementary/source-data contribution; not an inference from the MIT software licence','url':'https://www.nature.com/articles/s41467-024-50024-6#Sec24','data_url':'https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-50024-6/MediaObjects/41467_2024_50024_MOESM4_ESM.xlsx','version':'2024 version of record','attribution':'Company-authored paper describes results from Healx proprietary KG and directly links the Source Data file. GitHub software archive identifies Healx authors; licence copyright Healx.','scope':'Downloaded 17-sheet workbook. Supplementary Figure 2 - Raw has 32,199 rows and Supplementary Table 5 has 33,860 rows (including headers/blank layout rows), containing generated compound–gene/pathway–disease evidence chains; rules in Supplementary Tables 3 and 4. This is substantial company-generated analytical output, not merely upstream public training inputs.','license_caveat':'Workbook itself has no separately embedded data licence located. CC BY 4.0 is the article/supplement licence; restrictions on underlying third-party source databases do not become open by citation. Qualification is for company-generated released results, not the full underlying KG or all raw edges. If independent standalone data licensing is required, a closed alternate is defensible.'}],open_weights='unknown',judgment='Partial, moderate-to-low confidence: explicit proprietary/internally curated core KG and a substantial released workbook of generated evidence chains under the article-associated CC BY 4.0 licence. Plausible alternate: closed under a stricter standalone-data-licence rule or if derived evidence-chain outputs are excluded. Full KG is not open.',evidence_notes={
+'company_platform':'https://healx.ai/healnet/',
+'company_core_quote':'We bring together more than 50 sources of biology and chemistry data across 10,000 rare diseases, and enrich them with proprietary insights into rare disease biology.',
+'paper_doi':'10.1038/s41467-024-50024-6',
+'paper_title':'An experimentally validated approach to automated biological evidence generation in drug discovery using knowledge graphs',
+'proprietary_asset_quote':'The data described in this paper producing all experimental results shown in “Results” were sourced from Healx’s proprietary Knowledge graph (Healx KG) which includes internally curated edges for rare diseases, compounds, and other entities.',
+'availability_quote':'All rules shared in the supplementary files are from the full Healx KG.',
+'graph_subrelease':{'url':'https://github.com/healx/automated-biological-evidence-generation-in-drug-discovery','archive':'https://zenodo.org/records/10567080','version':'1.0.0','licence':'MIT software licence, copyright 2023 Healx; no explicit distinct DATA licence verified.','assessment':'Do not use MIT code licensing alone as proof that all included KG triples have an open data licence, especially given upstream restricted databases. The primary qualifying candidate is the CC BY source-data results workbook.'},
+'additional_unqualified_deposit':{'name':'Brain-specific gene expression changes in FXS mouse model after Sulindac or Ibudilast treatment','accession':'PRJNA1096445','url':'https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1096445','assessment':'Paper reports SRA deposition of own raw RNA-seq; public availability alone is not an explicit open data licence. Not used as qualifying data.'},
+'licence_context':'Paper explicitly details commercial/restricted data sources including CTD, SIDER, DrugBank, KEGG, OMIM and Pharmaprojects. No claim is made that these inputs or the full KG are relicensed CC BY.',
+'weights':'AnyBURL source and pipeline code are public and the README instructs users to train a model. No released pretrained company weight/checkpoint artifact or explicit blanket refusal to release weights was verified.'},weights_source='https://github.com/healx/automated-biological-evidence-generation-in-drug-discovery',search_notes='Checked company Healnet page, full company-authored 2024 paper including Data/Code availability and rights, supplementary PDF, actual 17-sheet Source Data workbook, GitHub README and MIT licence, and Zenodo archive. The example subgraph and public SRA deposit are separately flagged and not treated as automatically open data.'))
+# Validate requested schema, exact names and basis word limits.
+expected=['Latent Labs','Mirador Therapeutics','Evozyne','Osmo','Generate:Biomedicines','Healx']
+assert [x['company'] for x in rows]==expected
+for row in rows:
+ assert len(row['data_basis'].split())<=40,(row['company'],len(row['data_basis'].split()))
+ print(row['company'],row['data_class'],row['open_weights'],'basis words',len(row['data_basis'].split()))
+(out/'g3.json').write_text(json.dumps(rows,indent=2,ensure_ascii=False)+'\n')
+
+
+# NEXT CELL
+
+dois=['10.1073/pnas.2408737122','10.22002/kpejh-m5258','10.1126/science.ade4401','10.1038/s41586-023-06728-8','10.1038/s41467-024-50024-6','10.5281/zenodo.10567080','10.5281/zenodo.8285077','10.48550/arXiv.2507.19375','10.48550/arXiv.2512.20263','10.48550/arXiv.2603.29727']
+citation_entries=[];citation_paths=[];doi_errors=[]
+async def citation(d):
+ try:return d,await cite_doi(d)
+ except Exception as e:return d,{'error':str(e)}
+cr=await asyncio.gather(*[citation(d) for d in dois])
+for d,b in cr:
+ if isinstance(b,str):citation_entries.append(b);print(d,b[:180])
+ else:doi_errors.append((d,b));print('FAILED',d,b)
+
+
+# NEXT CELL
+
+t=pages['https://www.micropublication.org/journals/biology/micropub-biology-001773/']
+print('\n'.join(l for l in t.splitlines() if '10.17912' in l or 'Published' in l or '2025' in l))
+# Retain all inspected primary documents as a self-contained evidence archive rather than hundreds of loose files.
+source_records=[]
+for u,t in pages.items():
+ title=next((l.strip('# *\t ') for l in t.splitlines() if l.strip()),u)
+ source_records.append({'url':u,'title':title,'retrieved':'2026-12-02','method':'e14c.web.fetch_parsed_page','text':t})
+for u,t in raw.items():source_records.append({'url':u,'title':u.split('/')[-1]+' — '+u.split('/')[3]+'/'+u.split('/')[4],'retrieved':'2026-12-02','method':'httpx.AsyncClient HTTPS GET','text':t})
+# Assign corporate/web authors only where known from source domain, not invented person names.
+def author_for(u):
+ if 'latent' in u:return 'Latent Labs'
+ if 'miradortx' in u:return 'Mirador Therapeutics'
+ if 'evozyne' in u:return 'Evozyne'
+ if 'osmo' in u:return 'Osmo Labs, PBC'
+ if 'generatebio' in u:return 'Generate Biomedicines'
+ if 'healx' in u:return 'Healx'
+ if 'pnas.org' in u:return 'National Academy of Sciences'
+ if 'nature.com' in u or 'springer' in u:return 'Springer Nature'
+ if 'science.org' in u:return 'American Association for the Advancement of Science'
+ if 'zenodo' in u:return 'Zenodo'
+ if 'caltech' in u:return 'Caltech Library'
+ if 'ncbi' in u:return 'National Center for Biotechnology Information'
+ if 'arxiv' in u:return 'arXiv'
+ return 'Publisher'
+def tex(s):return s.replace('\\','\\textbackslash{}').replace('&','\\&').replace('%','\\%').replace('_','\\_').replace('#','\\#')
+# Cite all inspected primary pages and raw licence documents, including directories used to locate datasets.
+for i,s in enumerate(source_records,1):
+ u=s['url'];b='@misc{g3_web_%02d,\n  author = {{%s}},\n  title = {{%s}},\n  howpublished = {Web page or repository document},\n  url = {%s},\n  urldate = {2026-12-02},\n  note = {Accessed for independent company data-policy audit; full text retained in g3 evidence archive}\n}\n'%(i,tex(author_for(u)),tex(s['title']),u)
+ citation_entries.append(b);citation_paths.append(str(save_citation(b)));s['bibtex_key']='g3_web_%02d'%i
+# Each downloaded artifact gets an explicit URL-bearing citation too.
+for i,d in enumerate(download_log,1):
+ b='@misc{g3_data_%02d,\n  author = {{%s}},\n  title = {{%s}},\n  howpublished = {Downloaded research data or supporting publication artifact},\n  url = {%s},\n  urldate = {2026-12-02},\n  note = {SHA256: %s}\n}\n'%(i,tex(author_for(d['url'])),tex(Path(d['file']).name),d['url'],d['sha256'])
+ citation_entries.append(b);citation_paths.append(str(save_citation(b)));d['bibtex_key']='g3_data_%02d'%i
+(out/'g3_sources.bib').write_text('\n\n'.join(citation_entries))
+print('BibTeX entries',len(citation_entries),'e14c destination',sorted(set(citation_paths)))
+
+
+# NEXT CELL
+
+# Complete the paper citation and verify the short basis quotations against captured source text.
+b=await cite_doi('10.17912/micropub.biology.001773');citation_entries.append(b)
+(out/'g3_sources.bib').write_text('\n\n'.join(citation_entries))
+rows[3]['weights_source']='https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/'
+for row in rows:
+ url=row['data_source'].split('#')[0]
+ source=pages.get(url,raw.get(url,''))
+ # For the Generate sentence only, strip bibliographic link markup while retaining words.
+ normalized=re.sub(r'\[([^\]]+)\]\([^\n]*?\)',r'\1',source)
+ ok=row['data_basis'] in source or row['data_basis'] in normalized
+ print(row['company'],'verbatim short basis verified:',ok)
+ assert ok,row['company']
+(out/'g3.json').write_text(json.dumps(rows,indent=2,ensure_ascii=False)+'\n')
+print('Preregistration available now?',Path('/workspace/part4_preregistration.md').exists())
+
+
+# NEXT CELL
+
+# Save provenance and reproduction materials inside the evidence directory before archiving.
+archive_provenance={
+ 'audit_date':'2026-12-02','task':'Independent data-policy audit of six assigned companies under user-described H16 criteria',
+ 'preregistration_requested':'/workspace/part4_preregistration.md','preregistration_available':False,
+ 'scope':'Primary company websites, company-authored publications, company GitHub and linked data repositories. Search-engine hits used only for discovery.',
+ 'financial_information_used_for_classification':False,
+ 'retrieval_methods':['e14c.web.web_search','e14c.web.fetch_parsed_page','httpx.AsyncClient HTTPS streamed downloads','e14c.read.read for PDF text','pandas for CSV/XLSX validation'],
+ 'downloads':download_log,'sources':source_records,'doi_citations':dois+['10.17912/micropub.biology.001773'],
+ 'citation_api_paths':sorted(set(citation_paths)),
+ 'limitations':['Requested preregistration file absent; user-supplied definitions used.','GitHub tree API returned HTTP 403, so parsed directory pages and raw/media content were used.','No assertion that bounded searches prove a dataset does not exist.','Article-associated data licensing is a material interpretation for Generate and Healx.','Chroma public academic weight availability is not an unrestricted weight licence.']}
+(evidence/'source_provenance.json').write_text(json.dumps(archive_provenance,indent=2,ensure_ascii=False)+'\n')
+(evidence/'search_log.json').write_text(json.dumps(search_log,indent=2,ensure_ascii=False)+'\n')
+for n,rp in readpaths.items():
+ (evidence/(n+'.extracted.txt')).write_text((Path(rp)/'contents.md').read_text())
+# The reproduction script takes the saved exact URLs from the archive, streams bytes, and verifies hashes.
+script='''"""Re-download audit source artifacts from the evidence archive and verify SHA256.
+Usage: python /workspace/audit_work/g3_retrieve.py
+The evidence ZIP must be adjacent to this script. HTTPS is used throughout.
+Optional page re-fetching uses e14c and may differ as websites change.
+"""
+import asyncio, hashlib, json, zipfile
+from pathlib import Path
+import httpx
+
+async def main():
+    base = Path(__file__).resolve().parent
+    with zipfile.ZipFile(base / "g3_evidence.zip") as z:
+        prov = json.loads(z.read("source_provenance.json"))
+    target = base / "g3_retrieved"
+    target.mkdir(exist_ok=True)
+    async with httpx.AsyncClient(follow_redirects=True, timeout=180) as client:
+        for item in prov["downloads"]:
+            dest = target / Path(item["file"]).name
+            async with client.stream("GET", item["url"]) as response:
+                response.raise_for_status()
+                with dest.open("wb") as handle:
+                    async for chunk in response.aiter_bytes():
+                        handle.write(chunk)
+            digest = hashlib.sha256(dest.read_bytes()).hexdigest()
+            print(dest.name, "MATCH" if digest == item["sha256"] else "CHANGED", dest.stat().st_size)
+    # To refresh captured pages in an e14c-enabled notebook:
+    # from e14c.web import fetch_parsed_page
+    # text = await fetch_parsed_page(prov["sources"][0]["url"])
+    # Historical source texts, licence statements and query results are in the archive.
+
+if __name__ == "__main__":
+    asyncio.run(main())
+'''
+(out/'g3_retrieve.py').write_text(script)
+compile(script,str(out/'g3_retrieve.py'),'exec')
+# Supporting research notes.
+notes='''# Independent company data-policy evidence audit
+
+Audit date: 2 December 2026. These are supporting artifacts for the main audit, not a root deliverables manifest.
+
+## Scope and interpretation
+
+The requested preregistration at `/workspace/part4_preregistration.md` was absent at both the start and final verification. I therefore applied the definitions supplied in the task, not an unseen preregistration or a reconstructed threshold. “Closed” requires positive evidence that proprietary or in-house data are an asset; not finding a dataset is insufficient. “Partial” requires that core proprietary data coexist with at least one substantial own open-licensed dataset. “Open” requires publication of most generated data by default, or a business built on the open data it publishes. “Unclear” indicates insufficient public evidence.
+
+No financial figure was used in any classification. Search results and page navigation can contain financial information, but it did not inform these judgments.
+
+“Substantial” has no numeric threshold in the provided instructions. I counted coherent reusable experimental benchmarks or sizeable generated-result datasets, rather than illustrative figures, a few example sequences, public-input training splits, source code, or access-on-request. Company attribution can include a documented transfer of data ownership followed by company release. That matters for Osmo.
+
+`open_weights` is recorded separately. The Generate value `yes` means actual pretrained weights can be downloaded by eligible academic/nonprofit users, not merely that source code or an inference API exists. Those weights have a restrictive noncommercial, nonredistributable licence and are **not unrestricted/open-source weights**. If the parent audit uses “open weights” to require unrestricted use and redistribution, change that value to `no`; the underlying evidence is unchanged. Evozyne is `no` because its paper explicitly says trained models cannot be shared. The other companies are `unknown`, not inferred negatives.
+
+## Working results
+
+| Company | Data class | Model weights | Main evidence |
+|---|---|---|---|
+| Latent Labs | unclear | unknown | User/platform confidentiality is not evidence of a proprietary company data asset; no separately open-data-licensed substantial own release verified. |
+| Mirador Therapeutics | closed | unknown | Curated public/private multiomics and clinical database is explicitly the foundation of the proprietary engine; no qualifying release verified. |
+| Evozyne | partial | no | Explicit proprietary data feedback loop, but a CC BY 4.0 CaltechDATA release contains 3,493 protein sequence/activity entries. |
+| Osmo | partial | unknown | CC BY 4.0 experimental odor-response data and an ODbL scent taxonomy, alongside proprietary Olfactory Intelligence. Google-to-Osmo IP transfer is explicit. |
+| Generate:Biomedicines | partial | yes, restricted | Proprietary experimental training data plus substantial Chroma experimental benchmark in CC BY 4.0 article-associated supplementary material. |
+| Healx | partial | unknown | Proprietary/internally curated knowledge graph plus a substantial workbook of generated evidence chains under the CC BY 4.0 article-associated data release. |
+
+None is classified as open by default. Exact short quotations, exact source URLs, detailed attribution, dataset licences, exclusions and plausible alternate classes are in `g3.json`.
+
+## Company-specific research notes
+
+### Latent Labs
+
+I inspected the company Latent-X platform page, current platform licence terms, and Latent-X, Latent-X2 and Latent-Y company technical reports, including the newer reports at `https://arxiv.org/html/2512.20263` and `https://arxiv.org/html/2603.29727`. Public PDB/AlphaFold training inputs are not company-created data. Wet-lab validation figures do not establish an open data release. The original Latent-X manuscript is CC BY-NC-SA, not an unrestricted open data licence. The short basis quotation concerns user outputs and is deliberately not interpreted as company-wide openness or closedness. Proprietary model architecture is also not proprietary data. Same-name GitHub/Hugging Face accounts were not attributed without a verified company link. A closed alternative needs a clearer company-data-asset statement than was verified here.
+
+### Mirador Therapeutics
+
+`https://www.miradortx.com/science` explicitly calls its integrated curated public/private database the foundation of the engine. The company launch release describes a proprietary development engine that harmonizes patient molecular profiles. This is affirmative in-house asset evidence, not merely dataset absence. External licensing/partner access is not company publication. Searches for company papers, data releases, GitHub, Zenodo and open-source activity yielded no verified substantial open-data-licensed release. An unclear alternative is appropriate if the parent rubric refuses an integrated private/licensed database as a company in-house asset.
+
+### Evozyne
+
+A platform-only audit would miss the decisive release. The company science page points to the microPublication paper *Synthetic Manihot esculenta Rubisco activase proteins with increased thermotolerance identified via machine learning*, DOI `10.17912/micropub.biology.001773`. Its extended-data link leads to CaltechDATA DOI `10.22002/kpejh-m5258`, version 1.0, with an explicit **dataset-level CC BY 4.0 licence**. The downloaded CSV has 3,493 rows and 13 columns, including 88 DR0, 704 DR1, 704 DR2 and 1,997 NR1 entries. It includes sequences and experimental activity/thermostability fields, not only externally sourced natural training data. The first four paper authors are affiliated with Evozyne. This is a robust partial classification.
+
+The PNAS ProT-VAE paper, DOI `10.1073/pnas.2408737122`, says verbatim: “The trained machine learning models and their outputs cannot be shared due to commercial and legal constraints.” This establishes non-release of the company models; public BioNeMo framework code and underlying ProtT5 are not releases of Evozyne-trained parameters. Public JGI/Pfam/NCBI training inputs and the restricted CC BY-NC-ND paper licence are not qualifying own open data.
+
+### Osmo
+
+The repository `https://github.com/osmoai/publications` explicitly licences **all datasets** CC BY 4.0 and code separately Apache 2.0. I downloaded and parsed Data S1–S7 from the Lee et al. 2023 odor-map paper. Data S3 contains 13,282 human-panel observations across 62 columns. Other files include 400 prospective odorants, panel data, predictions and embeddings. The first raw downloads were Git LFS pointer text, not data; I resolved the actual bytes through GitHub media delivery and verified every file against the pointer SHA256 and declared size.
+
+The paper is explicit about origin and ownership. Research originated at Google, but it states: “Google has signed a transfer of ownership of all relevant IP (data, code, models, patents) to this new company.” Thus attribution is not based solely on the authors subsequently joining Osmo. The paper also withholds approximately 45% of validation chemical structures; this is a genuine coverage limitation. Existing GoodScents/Leffingwell and DREAM public inputs alone were excluded.
+
+Osmo also publishes its own scent taxonomy under ODbL 1.0. The downloaded JSON is valid structured data; documentation describes 11 grand families, 63 subfamilies, 138 additional descriptors, 27 textures and 15 sensations. This is an additional substantial reference resource, although vocabulary size is a weaker substantiality criterion than the experimental panel data. The associated code/model implementation limitation does not by itself prove that no weights are ever released; weights remain unknown.
+
+### Generate:Biomedicines
+
+The exact input name, including its colon, is preserved in the JSON. `https://generatebiomedicines.com/generative-biology/` explicitly describes proprietary experimental data supplementing public protein sequences and structures. The company-authored Nature paper *Illuminating protein space with a programmable generative model*, DOI `10.1038/s41586-023-06728-8`, reports experimental characterization of 310 generated proteins and releases the experimental/computational results in supplementary information and extended-data tables. The 32.2 MB supplementary PDF was retrieved and read, not merely inferred from a search snippet. It contains sequences, assay descriptions/results and experimental characterization tables.
+
+The Zenodo training-split dataset, DOI `10.5281/zenodo.8285077`, is **excluded** from the qualifying evidence: it contains public PDB identifiers and train/test/validation labels, not a company-generated experimental dataset. PDB entries 8TNM/8TNO are additional limited structural releases, not the sole substantiality argument.
+
+The partial class depends on applying the paper’s explicit **CC BY 4.0 licence to associated supplementary data**, not on Apache code licensing. See the licensing sensitivity discussion below. Chroma weights are available under a custom academic/nonprofit licence after registration/API-key issuance. Redistribution and commercial use are restricted; this is not an unrestricted model release.
+
+### Healx
+
+The company Healnet page describes proprietary rare-disease insights. The company-authored Nature Communications paper, DOI `10.1038/s41467-024-50024-6`, explicitly identifies Healx’s proprietary knowledge graph and internally curated edges. Its data availability section separately discusses upstream restricted/commercial database licences and a reproducibility subgraph.
+
+I downloaded the actual 17-sheet source-data XLSX. The “Supplementary Figure 2 - Raw” sheet has 32,199 rows and “Supplementary Table 5” has 33,860 rows, including layout/header/blank rows. These are generated compound–gene/pathway–disease evidence chains, not simply the original public input databases. Curated/generated rule lists are also included. These are sizeable company analytical outputs and provide the partial case under the article-associated CC BY licence.
+
+The GitHub/Zenodo package has an **MIT software licence**, but I did not infer a separately explicit open licence for all KG triples from that software licence. The RNA-seq BioProject PRJNA1096445 is publicly deposited, but no explicit open data licence was verified; it is not a qualifying dataset in this classification. Neither the entire Healx KG nor all upstream restricted inputs are asserted to be open. No released company pretrained weight file was verified; code that trains AnyBURL is not a weight release.
+
+## Material licence sensitivity: supplementary/source data
+
+Evozyne and Osmo have direct repository statements explicitly licensing DATA, independent of code. Generate and Healx are less clear-cut because the data are released as part of company-authored CC BY 4.0 publications rather than as independently licensed repository records. Their article rights statements explicitly specify CC BY 4.0. A primary Nature Publishing Group open-access publication-agreement form defines the licensed contribution as the paper **and all supplementary information**, including tables, graphs and images. This supports treating associated company-created experimental/results data as covered by the article licence. The historical 2012 generic form is contextual evidence, not a claim to possess the signed contracts for these articles and not a substitute for the actual articles’ CC BY 4.0 notices.
+
+No separately embedded licence notice was located inside the Chroma supplement or Healx workbook. Therefore, if “explicit open DATA licence” in the parent audit requires a freestanding dataset-specific licence rather than article-associated supplementary-data licensing, **recode Generate and Healx as closed**, while retaining their public supplementary data as nonqualifying candidates. This is the principal classification sensitivity. Do not silently relabel restricted third-party source databases as CC BY. Likewise, if “open weights” requires unrestricted licensing, recode Generate’s weight flag from yes to no. All these ambiguities are also recorded in each row’s judgment/evidence notes.
+
+## Provenance, validation and reproduction
+
+The evidence archive contains the full captured primary-page text, raw licence documents, search queries/results, downloaded datasets and paper supplements, extracted PDF text, exact HTTPS download URLs, sizes and SHA256 hashes. No large dataset was fetched over FTP. CSVs were parsed with pandas; the source-data workbook was opened and all sheet dimensions checked. PDFs were read through `e14c.read.read`. GitHub’s REST tree API returned 403; directory HTML and raw/media endpoints worked. No inaccessible API result is claimed as evidence.
+
+Every `data_basis` is a verbatim sentence of at most 40 whitespace-delimited words, checked against captured source text (link markup removed without changing words where applicable). There are exactly six JSON rows with the exact requested company names and required fields. `open_datasets` is a list of structured records, `evidence_notes` is a structured object, and other requested fields are strings.
+
+Files created for this sub-audit:
+
+- `/workspace/audit_work/g3.json`: analysis-ready six-company evidence rows; compiled from the primary sources identified in each row, no financial classification input.
+- `/workspace/audit_work/g3_notes.md`: these supporting research notes; no independent dataset or genome-build version applies.
+- `/workspace/audit_work/g3_sources.bib`: full DOI-resolved and URL-bearing BibTeX entries for papers, data deposits, webpages, repositories and downloaded artifacts. Saved through `e14c.web.cite_doi` / `save_citation` and mirrored here.
+- `/workspace/audit_work/g3_evidence.zip`: supporting source snapshots, query log and actual validation artifacts. Per-file URLs, parameters, data versions, transformations, sizes and SHA256 hashes are in its `source_provenance.json`.
+- `/workspace/audit_work/g3_retrieve.py`: reproduction script. Run `python /workspace/audit_work/g3_retrieve.py` to stream the exact downloaded artifacts to a separate `g3_retrieved` directory and check hashes. It does not overwrite the curated judgments.
+- The required citation API also writes `/workspace/citations/default_project/d12d1796-4b5e-4fa3-898a-64742193f4c1.bib`.
+
+No root deliverables manifest was written. Searches are bounded public-evidence checks as of the audit date; no claim of exhaustive absence is made.
+'''
+(out/'g3_notes.md').write_text(notes)
+# Zip and validate archived data, then remove loose supporting files to keep a clear five-file handoff.
+import zipfile, shutil
+zip_path=out/'g3_evidence.zip'
+with zipfile.ZipFile(zip_path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+ for f in sorted(evidence.iterdir()):z.write(f,arcname=f.name)
+with zipfile.ZipFile(zip_path) as z:
+ assert z.testzip() is None
+ assert len(json.loads(z.read('source_provenance.json'))['downloads'])==len(download_log)
+ print('Archive members:',len(z.namelist()))
+shutil.rmtree(evidence)
+print('Files:',[(p.name,p.stat().st_size) for p in out.glob('g3*')])

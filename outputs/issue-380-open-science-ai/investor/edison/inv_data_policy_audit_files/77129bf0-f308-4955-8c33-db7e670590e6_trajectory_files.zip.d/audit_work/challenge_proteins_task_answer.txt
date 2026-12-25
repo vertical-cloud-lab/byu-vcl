@@ -1,0 +1,47 @@
+## Files Ready for Analysis
+
+| File | Description | Format | Size |
+|---|---|---|---:|
+| `challenge_proteins.json` | Six-company findings, decisions, exact URLs and verified quotations of no more than 40 words | JSON; audit findings | 20.0 kB |
+| `evozyne_20251004_Data_table.csv` | Original Evozyne sequence–activity dataset, 3,493 rows × 13 columns | CSV; analysis-ready data | 1.80 MB |
+| `generate_chroma_split_gfp_clean.csv` | Generate sequence–assay dataset, 312 records × 57 columns | CSV; analysis-ready data | 588 kB |
+| `generate_chroma_split_gfp.xlsx` | Original Generate dataset, including descriptive header rows | XLSX; original data | 333 kB |
+| `generate_chroma_supplement.pdf` | Supplement that reveals the experimental-data Zenodo deposit | PDF; supporting publication | 32.2 MB |
+| `challenge_proteins_primary_sources.json` | 31 primary-source snapshots with URLs and text checksums | JSON; supporting evidence | 1.61 MB |
+| `challenge_proteins_searches.json` | 26 searches with result titles and URLs | JSON; supporting search trail | 26.2 kB |
+| `challenge_proteins_retrieve.py` | Reproduction code for downloads, checksums and table preparation | Python; supporting code | 1.9 kB |
+| `challenge_proteins_provenance.json` | Per-file sources, parameters, versions and transformations | JSON; supporting provenance | 5.1 kB |
+
+### Main findings
+
+**Two clear counterexamples to blanket “closed-data” classifications were found.**
+
+- **Generate:Biomedicines:** [Split-GFP data for experimentally addressed Chroma proteins](https://zenodo.org/records/8285063), version v1, is explicitly **CC BY 4.0**. The downloaded workbook contains **310 generated designs and two controls**, with protein/DNA sequences, raw sequencing counts, enrichment measurements and replicate scores. The company-authored Nature supplement directs readers to this deposit. Company attribution is explicit: “All authors are employees and shareholders of Generate Biomedicines.” This is original experimental data, not merely the separate PDB training-split list.
+- **Evozyne:** [Rubisco activase sequence–activity dataset](https://data.caltech.edu/records/kpejh-m5258), version 1.0, is explicitly **CC BY 4.0**, attributed to Clayton Dilks at Evozyne. It contains **3,493 unique sequence records**, including natural/reference sequences and engineered variants. The paper reports screening more than 1,400 synthetic enzymes. Dataset description: “Dataset containing sequence IDs, sequences, information on each sequence, and activity data used throughout manuscript.”
+
+**Other classifications require qualification.**
+
+- **LabGenius:** No qualifying dataset established. The inspected company-affiliated mAbs paper states: “The datasets generated and/or analyzed during the current study are not publicly available due to commercial sensitivity.” Its GitHub walk-jump repository is a Genentech fork, not evidence of LabGenius-generated open data.
+- **Chai Discovery:** No qualifying commercially reusable dataset established. The inspected Chai-2 report version is **CC BY-NC 4.0**; the official Hugging Face organization showed zero public datasets. **Chai-1 weights are clearly Apache-2.0**, explicitly covering code and weights. An official checkpoint URL returned HTTP 200 to a HEAD request; weights were not downloaded or executed.
+- **Latent Labs:** No qualifying dataset or downloadable weights established. Inspected Latent-X and Latent-X2 reports are **CC BY-NC-SA 4.0**. Hosted-platform commercial/internal-use permissions are not an open-data release; the July 2026 agreement also restricts competing products.
+- **Outpace Bio:** **Flag for consortium-attribution adjudication, rather than a categorical closed label.** OpenProteinSet and OpenFold parameters are genuinely **CC BY 4.0**, and Outpace has a company-affiliated coauthor and documented consortium involvement. However, the paper attributes data generation to the academic first author, not Outpace. No substantial independently attributable Outpace dataset was confirmed. The inspected OUTLAST preprint is CC BY 4.0, but its data statement does not establish a substantial separate dataset release.
+
+**Weight distinction:** Chroma’s Apache code licence does **not** cover its weights; the inspected weights terms restrict eligibility and require separate commercial permission. Evozyne’s ProT-VAE paper explicitly withholds trained models and outputs. Neither fact negates the open experimental datasets above.
+
+### Exact artifact paths and provenance
+
+All file-level details are also recorded in `/workspace/audit_work/challenge_proteins_provenance.json`.
+
+- `/workspace/audit_work/challenge_proteins.json` — Findings synthesized from the primary URLs recorded in each company entry; no data transformation.
+- `/workspace/audit_work/challenge_proteins_sources/evozyne_20251004_Data_table.csv` — Unmodified HTTPS GET from `https://data.caltech.edu/records/kpejh-m5258/files/20251004_Data_table.csv?download=1`; dataset v1.0. Repository MD5 matched; CSV parsed successfully.
+- `/workspace/audit_work/challenge_proteins_sources/generate_chroma_split_gfp.xlsx` — Unmodified HTTPS GET from `https://zenodo.org/records/8285063/files/Supplementary%20Information%20Split-GFP%20data.xlsx?download=1`; dataset v1. Repository MD5 matched; workbook parsed successfully.
+- `/workspace/audit_work/challenge_proteins_sources/generate_chroma_split_gfp_clean.csv` — Derived from that workbook using its fourth row as column names, removing pre-header material and exporting without a row index. No deliberate measurement changes; normal pandas numeric/missing-value serialization applies.
+- `/workspace/audit_work/challenge_proteins_sources/generate_chroma_supplement.pdf` — Unmodified download from `https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-06728-8/MediaObjects/41586_2023_6728_MOESM1_ESM.pdf`; published 2023 supplement, inspected using `e14c.read`.
+- `/workspace/audit_work/challenge_proteins_sources/challenge_proteins_primary_sources.json` — Primary pages retrieved with `e14c.web.fetch_parsed_page`; exact URLs, parsed text and checksums retained.
+- `/workspace/audit_work/challenge_proteins_searches.json` — `e14c.web.web_search`, 26 recorded queries, six requested results per query; titles and URLs retained rather than snippets.
+- `/workspace/audit_work/challenge_proteins_retrieve.py` — Reproduction script using exact source URLs, streamed HTTPS downloads and checksum/table validation.
+- `/workspace/audit_work/challenge_proteins_provenance.json` — Challenge-specific provenance inventory, not a root project manifest.
+
+Every relied-upon primary source was saved with `save_citation`; seven central paper/dataset DOIs were additionally cited with `cite_doi`. Bibliography: `/workspace/citations/default_project/39ab2b04-daeb-460f-8c49-8e4040ca0eee.bib`.
+
+**Limitation:** `/workspace/part4_preregistration.md` was absent and could not be recovered from available memory. These findings apply the criteria in your request, not an independently verified H16 threshold for dataset size or consortium attribution. Negative findings are bounded by the inspected sources. No root manifest was written.

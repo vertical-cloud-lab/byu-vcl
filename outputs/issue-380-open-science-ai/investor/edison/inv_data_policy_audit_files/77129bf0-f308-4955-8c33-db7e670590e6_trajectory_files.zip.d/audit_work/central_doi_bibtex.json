@@ -1,0 +1,54 @@
+[
+  [
+    "10.22002/kpejh-m5258",
+    "@misc{https://doi.org/10.22002/kpejh-m5258,\n  doi = {10.22002/KPEJH-M5258},\n  url = {https://data.caltech.edu/doi/10.22002/kpejh-m5258},\n  author = {Dilks, Clayton},\n  keywords = {other},\n  language = {en},\n  title = {Dataset: Synthetic Manihot esculenta Rubisco activase proteins with increased thermotolerance identified via machine learning},\n  publisher = {CaltechDATA},\n  year = {2025},\n  copyright = {Creative Commons Attribution 4.0 International}\n}"
+  ],
+  [
+    "10.5281/zenodo.8285063",
+    "@misc{https://doi.org/10.5281/zenodo.8285063,\n  doi = {10.5281/ZENODO.8285063},\n  url = {https://zenodo.org/record/8285063},\n  author = {{, Gevorg}},\n  title = {Split-GFP data for experimentally addressed Chroma proteins},\n  publisher = {Zenodo},\n  year = {2023},\n  copyright = {Creative Commons Attribution 4.0 International}\n}"
+  ],
+  [
+    "10.5281/zenodo.22249744",
+    "@misc{https://doi.org/10.5281/zenodo.22249744,\n  doi = {10.5281/ZENODO.22249744},\n  url = {https://zenodo.org/doi/10.5281/zenodo.22249744},\n  author = {Yu, Yiping and Guo, Zhiye},\n  keywords = {cyclic peptide, membrane permeability},\n  title = {AnewDPSA: Solvent-Conditioned Ensemble Representations for Regime-Aware Cyclic Peptide Permeability Prediction},\n  publisher = {Zenodo},\n  year = {2026},\n  copyright = {Creative Commons Attribution 4.0 International}\n}"
+  ],
+  [
+    "10.5281/zenodo.21346580",
+    "@misc{https://doi.org/10.5281/zenodo.21346580,\n  doi = {10.5281/ZENODO.21346580},\n  url = {https://zenodo.org/doi/10.5281/zenodo.21346580},\n  author = {Krettler, Christoph A. and Kind, Tobias and DeBloois, Erik and Killian, Marie and Prince, John and Taylor, James and Gadiya, Yojana and Domingo-Fernández, Daniel and Allen, August and Colluru, Viswa and Healey, David},\n  keywords = {tandem mass spectrometry, MS/MS, ion mobility, collision cross section, CCS, retention time, spectral library, metabolomics, small molecules, drug discovery, Enamine},\n  language = {en},\n  title = {Enveda-180: generation of a large open multimodal MS/MS and ion mobility spectral library for drug-like small molecules},\n  publisher = {Zenodo},\n  year = {2026},\n  copyright = {Creative Commons Attribution 4.0 International}\n}"
+  ],
+  [
+    "10.1038/s41467-024-50024-6",
+    "@article{Sudhahar_2024, title={An experimentally validated approach to automated biological evidence generation in drug discovery using knowledge graphs}, volume={15}, ISSN={2041-1723}, url={http://dx.doi.org/10.1038/s41467-024-50024-6}, DOI={10.1038/s41467-024-50024-6}, number={1}, journal={Nature Communications}, publisher={Springer Science and Business Media LLC}, author={Sudhahar, Saatviga and Ozer, Bugra and Chang, Jiakang and Chadwick, Wayne and O’Donovan, Daniel and Campbell, Aoife and Tulip, Emma and Thompson, Neil and Roberts, Ian}, year={2024}, month=July }"
+  ],
+  [
+    "10.1038/s41586-024-07487-w",
+    "@article{Abramson_2024, title={Accurate structure prediction of biomolecular interactions with AlphaFold 3}, volume={630}, ISSN={1476-4687}, url={http://dx.doi.org/10.1038/s41586-024-07487-w}, DOI={10.1038/s41586-024-07487-w}, number={8016}, journal={Nature}, publisher={Springer Science and Business Media LLC}, author={Abramson, Josh and Adler, Jonas and Dunger, Jack and Evans, Richard and Green, Tim and Pritzel, Alexander and Ronneberger, Olaf and Willmore, Lindsay and Ballard, Andrew J. and Bambrick, Joshua and Bodenstein, Sebastian W. and Evans, David A. and Hung, Chia-Chun and O’Neill, Michael and Reiman, David and Tunyasuvunakool, Kathryn and Wu, Zachary and Žemgulytė, Akvilė and Arvaniti, Eirini and Beattie, Charles and Bertolli, Ottavia and Bridgland, Alex and Cherepanov, Alexey and Congreve, Miles and Cowen-Rivers, Alexander I. and Cowie, Andrew and Figurnov, Michael and Fuchs, Fabian B. and Gladman, Hannah and Jain, Rishub and Khan, Yousuf A. and Low, Caroline M. R. and Perlin, Kuba and Potapenko, Anna and Savy, Pascal and Singh, Sukhdeep and Stecula, Adrian and Thillaisundaram, Ashok and Tong, Catherine and Yakneen, Sergei and Zhong, Ellen D. and Zielinski, Michal and Žídek, Augustin and Bapst, Victor and Kohli, Pushmeet and Jaderberg, Max and Hassabis, Demis and Jumper, John M.}, year={2024}, month=May, pages={493–500} }"
+  ],
+  [
+    "10.6084/m9.figshare.25559469.v1",
+    "@misc{https://doi.org/10.6084/m9.figshare.25559469.v1,\n  doi = {10.6084/M9.FIGSHARE.25559469.V1},\n  url = {https://figshare.com/articles/dataset/PharmaBench_Enhancing_ADMET_benchmarks_with_large_language_models/25559469/1},\n  author = {Xiao, XiangLu and Niu, Zhangming and Wu, Wenfan and Cai, QiWei and Jiang, Yinghui and Jin, Wangzhen and Wang, Minghao and Yang, Guojian and Kong, Lingkang and Jin, Xurui and Yang, Guang and Chen, Hongming},\n  keywords = {Computational chemistry, Cheminformatics and quantitative structure-activity relationships},\n  title = {PharmaBench: Enhancing ADMET benchmarks with large language models},\n  publisher = {figshare},\n  year = {2024},\n  copyright = {Creative Commons Zero v1.0 Universal}\n}"
+  ],
+  [
+    "10.1038/s41597-024-03793-0",
+    "@article{Niu_2024, title={PharmaBench: Enhancing ADMET benchmarks with large language models}, volume={11}, ISSN={2052-4463}, url={http://dx.doi.org/10.1038/s41597-024-03793-0}, DOI={10.1038/s41597-024-03793-0}, number={1}, journal={Scientific Data}, publisher={Springer Science and Business Media LLC}, author={Niu, Zhangming and Xiao, Xianglu and Wu, Wenfan and Cai, Qiwei and Jiang, Yinghui and Jin, Wangzhen and Wang, Minhao and Yang, Guojian and Kong, Lingkang and Jin, Xurui and Yang, Guang and Chen, Hongming}, year={2024}, month=Sept }"
+  ],
+  [
+    "10.5281/zenodo.4077338",
+    "@misc{https://doi.org/10.5281/zenodo.4077338,\n  doi = {10.5281/ZENODO.4077338},\n  url = {https://zenodo.org/record/4077338},\n  author = {{Shuangjia Zheng} and {Jiahua Rao} and Song, Ying and {Jixian Zhang} and {Xianglu Xiao} and Fang, Evandro Fei and {Yuedong Yang} and {Zhangming Niu}},\n  keywords = {knowledge graph, knowledge graph embedding, computational prediction model, drug repositioning, Alzheimer's disease},\n  title = {PharmKG: A Dedicated Knowledge Graph Benchmark for Biomedical Data Mining},\n  publisher = {Zenodo},\n  year = {2020},\n  copyright = {Creative Commons Attribution 4.0 International}\n}"
+  ],
+  [
+    "10.48550/arXiv.2609.30133",
+    "@misc{https://doi.org/10.48550/arxiv.2609.30133,\n  doi = {10.48550/ARXIV.2609.30133},\n  url = {https://arxiv.org/abs/2609.30133},\n  author = {Jenewein, Ken J. and Zadeh, Faezeh Habib and Wang, Xiaoxiao and Malkomes, Gustavo and Zhang, Huafan and Page, Natalie and Bang, Jae Jin and Santiago, Peter J. and Contreras, Karla V. and Li, Katherine K. and Perna, Allison and Britton, Lorena M. and Kilic, Fahrettin and Cruse, Kevin J. and Taheri, Armin and Mallayya, Krishnanand and Quinn, Harley and Durr, Rebecca A. and Beaucage, Peter A. and Miret, Santiago and Gregoire, John M. and Gómez-Bombarelli, Rafael},\n  keywords = {Materials Science (cond-mat.mtrl-sci), FOS: Physical sciences},\n  title = {AI-guided high-throughput discovery of iridium- and ruthenium-free palladium-oxide catalysts for durable acidic oxygen evolution},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {Creative Commons Attribution 4.0 International}\n}"
+  ],
+  [
+    "10.1038/s44286-026-00445-5",
+    "@article{Sriram_2026, title={An open dataset of gas adsorption in deformable metal–organic frameworks for direct air capture}, volume={3}, ISSN={2948-1198}, url={http://dx.doi.org/10.1038/s44286-026-00445-5}, DOI={10.1038/s44286-026-00445-5}, number={11}, journal={Nature Chemical Engineering}, publisher={Springer Science and Business Media LLC}, author={Sriram, Anuroop and Brabson, Logan M. and Yu, Xiaohan and Choi, Sihoon and Abdelmaqsoud, Kareem and Moubarak, Elias and de Haan, Pim and Löwe, Sindy and Brehmer, Johann and Shuaibi, Muhammed and Kitchin, John R. and Welling, Max and Zitnick, C. Lawrence and Ulissi, Zachary and Medford, Andrew J. and Sholl, David S.}, year={2026}, month=Oct, pages={656–667} }"
+  ],
+  [
+    "10.48550/arXiv.2512.01756",
+    "@misc{https://doi.org/10.48550/arxiv.2512.01756,\n  doi = {10.48550/ARXIV.2512.01756},\n  url = {https://arxiv.org/abs/2512.01756},\n  author = {Simkus, Vaidotas and Christensen, Anders and Bennett, Steven and Johnson, Ian and Neumann, Mark and Gin, James and Godwin, Jonathan and Rhodes, Benjamin},\n  keywords = {Machine Learning (cs.LG), Materials Science (cond-mat.mtrl-sci), FOS: Computer and information sciences, FOS: Computer and information sciences, FOS: Physical sciences, FOS: Physical sciences},\n  title = {Mofasa: A Step Change in Metal-Organic Framework Generation},\n  publisher = {arXiv},\n  year = {2025},\n  copyright = {Creative Commons Attribution 4.0 International}\n}"
+  ],
+  [
+    "10.1126/science.ade4401",
+    "@article{Lee_2023, title={A principal odor map unifies diverse tasks in olfactory perception}, volume={381}, ISSN={1095-9203}, url={http://dx.doi.org/10.1126/science.ade4401}, DOI={10.1126/science.ade4401}, number={6661}, journal={Science}, publisher={American Association for the Advancement of Science (AAAS)}, author={Lee, Brian K. and Mayhew, Emily J. and Sanchez-Lengeling, Benjamin and Wei, Jennifer N. and Qian, Wesley W. and Little, Kelsie A. and Andres, Matthew and Nguyen, Britney B. and Moloy, Theresa and Yasonik, Jacob and Parker, Jane K. and Gerkin, Richard C. and Mainland, Joel D. and Wiltschko, Alexander B.}, year={2023}, month=Sept, pages={999–1006} }"
+  ]
+]

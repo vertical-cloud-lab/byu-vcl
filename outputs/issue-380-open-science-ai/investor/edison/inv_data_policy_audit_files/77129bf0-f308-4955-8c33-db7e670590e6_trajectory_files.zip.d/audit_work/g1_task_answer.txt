@@ -1,0 +1,38 @@
+## Files Ready for Analysis
+
+| File | Description | Format | Size |
+|---|---|---|---:|
+| `/workspace/audit_work/g1.json` | Analysis-ready evidence table for all six assigned companies | JSON | 25.3 kB |
+| `/workspace/audit_work/g1_notes.md` | Detailed research notes, uncertainties, alternate classifications, and reproduction instructions | Markdown | 31.9 kB |
+| `/workspace/audit_work/g1_sources.bib` | Supporting bibliography: 81 source records, including seven full DOI citations | BibTeX | 35.0 kB |
+| `/workspace/audit_work/g1_source_cache.json` | Supporting primary-source snapshots, API responses, validation results, and access limitations | JSON | 1.53 MB |
+| `/workspace/audit_work/g1_search_results.json` | Supporting discovery queries and search results | JSON | 1.49 MB |
+| `/workspace/audit_work/g1_retrieve_sources.py` | Supporting source-refresh reproduction script | Python | 1.5 kB |
+| `/workspace/audit_work/g1_lila_catalyst_arxiv2609.30133.pdf` | Supporting full-text Lila catalyst manuscript | PDF | 17.99 MB |
+
+### Recorded judgments
+
+| Company | Data class | Open weights |
+|---|---|---|
+| Asteromorph | unclear | yes |
+| Seismic Therapeutic | closed | unknown |
+| Medra | unclear | unknown |
+| Earendil Labs | unclear | yes — affiliate Helixon |
+| Insilico Medicine | partial | yes |
+| Lila Sciences | partial | unknown |
+
+**Important limitations:** The referenced `/workspace/part4_preregistration.md` was absent from this worker workspace. I applied the definitions supplied in your message. Seismic’s closed classification is explicitly flagged as borderline with unclear: positive evidence establishes an internal clinical/biomarker data resource, but not an explicit proprietary-data policy. Earendil’s weights finding includes its documented affiliate Helixon; a direct-entity-only convention would change that value to unknown.
+
+The decisive qualifying releases are Insilico’s **1,000 expert-labelled reaction plausibility records under Apache 2.0**, and Lila’s **experimental catalyst data under a data-specific CC BY 4.0 licence**, including a validated 1,125-row experimental table. Noncommercial, no-derivatives, and evaluation-only datasets were not counted as open data. No financial figure was used for classification.
+
+### File provenance and reproduction
+
+- **`/workspace/audit_work/g1.json`** contains the requested ten columns, exact company names, and verbatim data-basis sentences of 40 words or fewer. Sources are identified per row through `data_source`, `weights_source`, and supporting URLs. The transformation was manual evidence coding under your definitions; plausible alternate classes are retained.
+- **`/workspace/audit_work/g1_notes.md`** expands those same primary sources into company dossiers and records search coverage, licences, attribution, uncertainties, and validation. It is derived research documentation, not downloaded company data.
+- **`/workspace/audit_work/g1_sources.bib`** contains full paper metadata retrieved with `e14c.web.cite_doi` and website/repository records saved with `e14c.web.save_citation`. The canonical e14c bibliography is also saved at **`/workspace/citations/default_project/da022868-f70f-4ea1-977b-8b91af135812.bib`**.
+- **`/workspace/audit_work/g1_source_cache.json`** preserves company pages, author-maintained repositories, raw licence text, and Hugging Face API responses. Exact endpoints and revision identifiers are retained, including Insilico benchmark revision `42fd2f24df04e2b24836a3019342f396e06c1209`. Transformations include parsed webpage text, CSV/JSON readability checks, and PDF text extraction.
+- **`/workspace/audit_work/g1_search_results.json`** records the exact queries and returned URLs from `e14c.web.web_search`. Third-party results were discovery leads, not primary classification evidence.
+- **`/workspace/audit_work/g1_retrieve_sources.py`** reproduces web/API retrieval from the cached endpoint inventory using `httpx.AsyncClient` and `fetch_parsed_page`. Run `python /workspace/audit_work/g1_retrieve_sources.py`; it writes a separate refreshed cache without overwriting judgments.
+- **`/workspace/audit_work/g1_lila_catalyst_arxiv2609.30133.pdf`** was streamed unchanged from **https://arxiv.org/pdf/2609.30133**, version **2609.30133v2**, and read with `e14c.read`. Its Data Availability section explicitly links the company data repository. File integrity details are retained in the source cache.
+
+All six JSON rows passed schema, label, quotation-length, and source-matching checks. No root deliverables manifest was written.

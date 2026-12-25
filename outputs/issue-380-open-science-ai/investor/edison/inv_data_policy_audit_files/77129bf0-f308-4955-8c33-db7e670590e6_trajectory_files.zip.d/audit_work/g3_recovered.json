@@ -1,0 +1,214 @@
+[
+  {
+    "company": "Latent Labs",
+    "data_class": "unclear",
+    "data_basis": "Users can keep and use the generated protein sequences via a non-exclusive license.",
+    "data_source": "https://www.latentlabs.com/latent-x/",
+    "open_datasets": [],
+    "open_weights": "unknown",
+    "judgment": "Unclear, rather than closed: platform/customer confidentiality and proprietary models do not establish that company-owned data are a stated proprietary asset. No substantial company-released dataset with an explicit open data licence was verified. Plausible alternate: closed if independent evidence establishes an in-house proprietary data asset.",
+    "evidence_notes": {
+      "policy_scope": "The quoted sentence concerns user outputs, not a public data licence and not a declaration that the company publishes its experimental data.",
+      "customer_confidentiality_quote": "All data is kept strictly confidential.",
+      "customer_data_quote": "Latent Labs will not use or share your data.",
+      "paper": "https://arxiv.org/html/2507.19375",
+      "paper_findings": "Latent-X reports company wet-lab macrocycle and mini-binder assays and public-input PDB/AlphaFold database training. The manuscript is CC BY-NC-SA 4.0, not an unrestricted open data licence. Public-input training sets do not qualify. No separately licensed substantial experimental-data deposit was located.",
+      "latest_reports": [
+        {
+          "url": "https://www.latentlabs.com/latent-x2/",
+          "report": "https://arxiv.org/html/2512.20263",
+          "finding": "Latent-X2 drug-like antibody and macrocycle results; technical report inspected for availability and external repositories."
+        },
+        {
+          "url": "https://www.latentlabs.com/latent-y/",
+          "report": "https://arxiv.org/html/2603.29727",
+          "finding": "Latent-Y agent report inspected; platform availability is not a weight release or open-data release."
+        }
+      ],
+      "current_terms": "https://docs.latentlabs.com/docs/user-license-agreement-1",
+      "identity_caution": "Search hits for github.com/latent-labs and huggingface.co/LatentLabs were not independently attributable to this protein-design company; no same-name account was counted."
+    },
+    "weights_source": "https://www.latentlabs.com/latent-x/",
+    "search_notes": "Searched company website and documentation, Latent-X/X2/Y company-authored technical reports, GitHub and Hugging Face identities, and dataset/weights/proprietary-data queries. Browser/API access alone was not counted as released weights. No direct statement of non-release was verified, so unknown rather than no."
+  },
+  {
+    "company": "Mirador Therapeutics",
+    "data_class": "closed",
+    "data_basis": "Our comprehensive database of curated, harmonized, high-quality public and private data, with integrated multiomics and clinical data, is the foundation of our engine.",
+    "data_source": "https://www.miradortx.com/science",
+    "open_datasets": [],
+    "open_weights": "unknown",
+    "judgment": "Closed, moderate confidence: the company explicitly describes its integrated public/private database as a foundational in-house resource and its discovery engine as proprietary; targeted searches found no substantial own open-licensed data release. Plausible alternate: unclear if privately licensed inputs are not accepted as a company in-house data asset.",
+    "evidence_notes": {
+      "asset_quote": "Mirador360™ houses one of the most extensive repositories of immune-mediated disease data and is continually expanding.",
+      "analytics_quote": "Advanced analytics, proprietary AI/ML models and supercharged deep-learning algorithms unlock hidden value from our database to deliver novel insights that inform smarter drug design.",
+      "launch_url": "https://www.miradortx.com/news/mirador-therapeutics-launches-accelerate-next-generation-precision-medicines-immune-mediated",
+      "launch_quote": "To accelerate development, Mirador utilizes Mirador360™, its proprietary precision development engine that leverages recent breakthroughs in human genetics and cutting-edge data science.",
+      "exclusions": "Use of external patient molecular profiles, public data, or licensed/partner data is not publication of a company-created dataset. Proprietary analytics alone would not establish closed; the positive database-as-foundation statement is the decisive additional evidence.",
+      "limits": "No company-authored data-release paper with a qualifying deposit was located in targeted searches. This is a bounded public-evidence assessment, not proof that no release exists."
+    },
+    "weights_source": "https://www.miradortx.com/science",
+    "search_notes": "Searched Mirador website science, launch/news and vision results; company-name combinations with dataset, licence, paper, GitHub, Zenodo, and open source. Found proprietary models but neither released weight files nor an explicit weight non-release statement; unknown. Financial information was not used."
+  },
+  {
+    "company": "Evozyne",
+    "data_class": "partial",
+    "data_basis": "Every design cycle generates proprietary datasets that refine EvoGen.",
+    "data_source": "https://evozyne.com/platform/",
+    "open_datasets": [
+      {
+        "name": "Dataset: Synthetic Manihot esculenta Rubisco activase proteins with increased thermotolerance identified via machine learning",
+        "license": "CC BY 4.0",
+        "url": "https://doi.org/10.22002/kpejh-m5258",
+        "repository_url": "https://data.caltech.edu/records/kpejh-m5258",
+        "data_url": "https://data.caltech.edu/records/kpejh-m5258/files/20251004_Data_table.csv?download=1",
+        "version": "1.0 (2025)",
+        "attribution": "The company Science & Publications page features the associated study. The paper identifies Clayton Dilks, Rhiannon LaVine, Claire Buchanan and Daniel Russo as Evozyne Inc authors; the deposit creator is Clayton Dilks.",
+        "scope": "Downloaded and parsed 3,493 sequence rows, 13 columns, including 1,997 NR1 natural-round sequences and 88 DR0, 704 DR1 and 704 DR2 design-round entries. Includes sequence IDs, amino-acid sequences, room-temperature activity, heat-shock maximum, and residual activity at several temperatures. This includes substantial generated/experimentally characterized design data, not solely public training inputs."
+      }
+    ],
+    "open_weights": "no",
+    "judgment": "Partial, high confidence: a directly attributed, substantial experimental protein dataset has an explicit repository-level CC BY 4.0 data licence, alongside an explicit proprietary-data feedback loop. Plausible alternate: closed only if the later Rubisco data release were excluded from scope; there is no positive basis for open-by-default.",
+    "evidence_notes": {
+      "paper_url": "https://www.micropublication.org/journals/biology/micropub-biology-001773/",
+      "paper_dataset_description": "Dataset containing sequence IDs, sequences, information on each sequence, and activity data used throughout manuscript.",
+      "company_publications_url": "https://evozyne.com/platform/science/",
+      "proprietary_asset_additional": "Proprietary, large-scale performance datasets",
+      "protvae_url": "https://www.pnas.org/doi/10.1073/pnas.2408737122",
+      "protvae_availability_quote": "The trained machine learning models and their outputs cannot be shared due to commercial and legal constraints.",
+      "protvae_exclusions": "The PNAS ProT-VAE training sequences are external JGI/Pfam/NCBI data; the BioNeMo framework is code, not company model weights. The PNAS paper is CC BY-NC-ND rather than a qualifying unrestricted data licence. Neither is used as the qualifying open dataset.",
+      "weights_scope": "The no finding is positive non-release evidence for the company ProT-VAE models in the 2025 paper; it is not an assertion that all third-party BioNeMo foundation-model weights are closed."
+    },
+    "weights_source": "https://www.pnas.org/doi/10.1073/pnas.2408737122#data-availability",
+    "search_notes": "Checked company platform and science/publications pages, official Evozyne GitHub search results, NVIDIA collaboration results, the 2025 PNAS availability statement, microPublication full text, and CaltechDATA deposit and actual CSV. The explicit CC BY 4.0 data deposit reverses a superficial closed reading based only on ProT-VAE."
+  },
+  {
+    "company": "Osmo",
+    "data_class": "partial",
+    "data_basis": "This work is licensed under the Open Data Commons Open Database License (ODbL) v1.0.",
+    "data_source": "https://raw.githubusercontent.com/osmoai/taxonomy/main/LICENSE.md",
+    "open_datasets": [
+      {
+        "name": "Principal Odor Map experimental human psychophysics, model predictions and embeddings (Lee et al. 2023, Data S1–S7)",
+        "license": "CC BY 4.0 (explicitly for all repository datasets; code is separately Apache 2.0)",
+        "url": "https://github.com/osmoai/publications/tree/main/lee_et_al_2023/data",
+        "license_url": "https://raw.githubusercontent.com/osmoai/publications/main/README.md",
+        "version": "Lee et al. 2023 release, main branch retrieved 2026-12-02",
+        "attribution": "The company repository calls these publications released by Osmo. The company-authored paper explicitly reports Google transfer of all relevant data/code/model/patent IP to Osmo. Thus this is not attributed solely on employee continuity.",
+        "scope": "Verified actual Git LFS content for seven CSVs. Data S1: 400×22; S2: 1,560×60; S3: 13,282×62 human-panel observations; S4 and S5: 418×56 each; S6: 418×3; S7: 209×2 identities. Human experimental responses, predictions and embeddings are not public-input training sets. Chemical identity coverage is incomplete."
+      },
+      {
+        "name": "The Osmo Scent Taxonomy",
+        "license": "Open Data Commons Open Database License 1.0 (ODbL-1.0)",
+        "url": "https://github.com/osmoai/taxonomy",
+        "license_url": "https://raw.githubusercontent.com/osmoai/taxonomy/main/LICENSE.md",
+        "data_url": "https://raw.githubusercontent.com/osmoai/taxonomy/refs/heads/main/data/taxonomy.json",
+        "version": "README citation version 1.2, 2026",
+        "attribution": "README says Osmo created it; LICENSE states copyright 2025–26 Osmo Lab, PBC. Company blog links and describes the resource.",
+        "scope": "Structured expert-curated reference vocabulary with 11 grand families, 63 subfamilies, 138 additional descriptors, 27 textures and 15 sensations; JSON and XLSX. This supports own release independently of the Google-origin experimental data; its substantiality as a vocabulary is less clear than that of the panel dataset."
+      }
+    ],
+    "open_weights": "unknown",
+    "judgment": "Partial, high-to-moderate confidence: explicitly data-licensed experimental data and an own ODbL taxonomy coexist with a proprietary Olfactory Intelligence business. Not open-by-default. Plausible alternate: closed if pre-company transferred-IP data and curated vocabularies are both excluded from substantial own data.",
+    "evidence_notes": {
+      "company_url": "https://www.osmo.ai/",
+      "core_quote": "The foundation behind everything we build—from Osmo Studio to our enterprise solutions—Olfactory Intelligence (OI). Built on the world's largest interconnected scent dataset and the world's first olfactory world model, OI is transforming the fragrance industry while turning one of humanity's last uncharted senses into a new frontier for creativity, science, and digital innovation",
+      "proprietary_platform_quote": "Describe your ideal fragrance using text, images, or simply your imagination. Our proprietary Olfactory Intelligence—built in direct collaboration with master perfumers—generates unique formulas in real-time.",
+      "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/",
+      "paper_doi": "10.1126/science.ade4401",
+      "ownership_quote": "Google has signed a transfer of ownership of all relevant IP (data, code, models, patents) to this new company.",
+      "origin_quote": "The original work and funding for this manuscript was provided by Google Research.",
+      "data_license_quote": "All datasets in this repository are released under the CC BY 4.0 International\nlicense, which can be found here:\nhttps://creativecommons.org/licenses/by/4.0/legalcode.",
+      "identity_limitation_quote": "All material needed to critique and replicate this work will be made freely available, with the following exceptions as mandated by our agreement: ~45% of chemical structures used in the validation study.",
+      "weights_evidence": "The paper says the GNN implementation/training code is unavailable and releases only data and figure-reproduction code not requiring internal model state. It does not explicitly make a blanket model-weight non-release statement. No company-attributed trained checkpoint was verified; unknown rather than no.",
+      "exclusions": "GoodScents/Leffingwell training data and DREAM challenge inputs alone are not qualifying own data. No confusion with Meta OSMO emotion datasets or other same-name companies."
+    },
+    "weights_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/#S12",
+    "search_notes": "Checked current company site/blog/taxonomy, company GitHub publications and data directories, raw README and ODbL licence, Science paper via author manuscript, and targeted model-weight searches. Verified real CSV bytes rather than counting Git LFS pointer files as data."
+  },
+  {
+    "company": "Generate:Biomedicines",
+    "data_class": "partial",
+    "data_basis": "All experimental and computational results are available in the Supplementary Information and Extended Data Tables 1 and 2.",
+    "data_source": "https://www.nature.com/articles/s41586-023-06728-8#data-availability",
+    "open_datasets": [
+      {
+        "name": "Chroma experimental protein-design characterization data (Illuminating protein space with a programmable generative model, Supplementary Information and Extended Data Tables 1–2)",
+        "license": "CC BY 4.0 under the company-authored open-access article and associated supplementary contribution; not the Apache code licence",
+        "url": "https://www.nature.com/articles/s41586-023-06728-8",
+        "data_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-06728-8/MediaObjects/41586_2023_6728_MOESM1_ESM.pdf",
+        "version": "2023 version of record",
+        "attribution": "Paper states all authors are employees and shareholders of Generate Biomedicines; official company Chroma/GitHub pages identify the company release.",
+        "scope": "Experimental characterization of 310 generated proteins, including sequences and expression/solubility, stability and structural characterization results; downloaded 32.2 MB supplement and verified substantial experimental-data tables. Not the public-PDB training split CSV.",
+        "license_caveat": "The supplement has no separately embedded licence notice located. Qualification uses the explicit CC BY 4.0 article rights statement and publisher definition of the supplementary material as part of the licensed contribution. If a freestanding dataset-specific licence is mandatory, recode to closed; preserve this sensitivity."
+      }
+    ],
+    "open_weights": "yes",
+    "judgment": "Partial, moderate confidence: proprietary experimental training data plus a substantial own experimental benchmark released as CC BY 4.0 article-associated data. Plausible alternate: closed if article-associated data licences are disallowed without a freestanding dataset-specific licence. The Chroma weight-release yes is availability, not unrestricted licensing.",
+    "evidence_notes": {
+      "proprietary_source": "https://generatebiomedicines.com/generative-biology/",
+      "proprietary_quote": "By training The Generate Platform™ on the entire compendium of protein structures and sequences found in nature—supplemented with proprietary experimental data—we can learn the generalizable rules by which a linear amino acid sequence encodes protein structure and function.",
+      "paper_title": "Illuminating protein space with a programmable generative model",
+      "paper_doi": "10.1038/s41586-023-06728-8",
+      "data_availability_also": "Experimental structures solved as part of this study were deposited under PDB accession codes 8TNM and 8TNO.",
+      "dataset_excluded": {
+        "name": "Chroma training, test, and validation sets",
+        "url": "https://zenodo.org/records/8285077",
+        "reason": "Only PDB identifiers and split labels for public input structures; not substantial company-generated experimental data."
+      },
+      "license_quote": "This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made.",
+      "publisher_supplement_license_context": "https://mts-common.nature.com/rj_forms/MPL_LTP_OA_CCBY_Nov_2012.pdf",
+      "weights_quote": "Chroma weights are freely available to academic researchers and non-profit entities who accept and agree to be bound under the terms of the Chroma Parameters License.",
+      "weights_download": "https://chroma-weights.generatebiomedicines.com/",
+      "weights_qualification": "Yes means actual downloadable pretrained weights exist, with API-key/licence acceptance, rather than an inference-only API. The custom licence limits eligibility and noncommercial use and prohibits redistribution. These are NOT fully open/unrestricted weights. If open_weights requires an open permissive weight licence rather than public academic availability, use no instead.",
+      "code_distinction": "Apache 2.0 applies to Chroma code, not the weights and not the experimental-data licence."
+    },
+    "weights_source": "https://github.com/generatebio/chroma#model-weights-license",
+    "search_notes": "Checked company generative-biology/platform and Chroma release, primary Nature paper data availability and licence, full supplement, Zenodo training split, and company GitHub weight licence. No financial figure used."
+  },
+  {
+    "company": "Healx",
+    "data_class": "partial",
+    "data_basis": "The Healx KG is built from several publicly available and proprietary data sources and internally curated data.",
+    "data_source": "https://www.nature.com/articles/s41467-024-50024-6",
+    "open_datasets": [
+      {
+        "name": "Healx generated biological evidence-chain results and curated rules, Nature Communications Source Data workbook",
+        "license": "CC BY 4.0 under the company-authored article and associated supplementary/source-data contribution; not an inference from the MIT software licence",
+        "url": "https://www.nature.com/articles/s41467-024-50024-6#Sec24",
+        "data_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-50024-6/MediaObjects/41467_2024_50024_MOESM4_ESM.xlsx",
+        "version": "2024 version of record",
+        "attribution": "Company-authored paper describes results from Healx proprietary KG and directly links the Source Data file. GitHub software archive identifies Healx authors; licence copyright Healx.",
+        "scope": "Downloaded 17-sheet workbook. Supplementary Figure 2 - Raw has 32,199 rows and Supplementary Table 5 has 33,860 rows (including headers/blank layout rows), containing generated compound–gene/pathway–disease evidence chains; rules in Supplementary Tables 3 and 4. This is substantial company-generated analytical output, not merely upstream public training inputs.",
+        "license_caveat": "Workbook itself has no separately embedded data licence located. CC BY 4.0 is the article/supplement licence; restrictions on underlying third-party source databases do not become open by citation. Qualification is for company-generated released results, not the full underlying KG or all raw edges. If independent standalone data licensing is required, a closed alternate is defensible."
+      }
+    ],
+    "open_weights": "unknown",
+    "judgment": "Partial, moderate-to-low confidence: explicit proprietary/internally curated core KG and a substantial released workbook of generated evidence chains under the article-associated CC BY 4.0 licence. Plausible alternate: closed under a stricter standalone-data-licence rule or if derived evidence-chain outputs are excluded. Full KG is not open.",
+    "evidence_notes": {
+      "company_platform": "https://healx.ai/healnet/",
+      "company_core_quote": "We bring together more than 50 sources of biology and chemistry data across 10,000 rare diseases, and enrich them with proprietary insights into rare disease biology.",
+      "paper_doi": "10.1038/s41467-024-50024-6",
+      "paper_title": "An experimentally validated approach to automated biological evidence generation in drug discovery using knowledge graphs",
+      "proprietary_asset_quote": "The data described in this paper producing all experimental results shown in “Results” were sourced from Healx’s proprietary Knowledge graph (Healx KG) which includes internally curated edges for rare diseases, compounds, and other entities.",
+      "availability_quote": "All rules shared in the supplementary files are from the full Healx KG.",
+      "graph_subrelease": {
+        "url": "https://github.com/healx/automated-biological-evidence-generation-in-drug-discovery",
+        "archive": "https://zenodo.org/records/10567080",
+        "version": "1.0.0",
+        "licence": "MIT software licence, copyright 2023 Healx; no explicit distinct DATA licence verified.",
+        "assessment": "Do not use MIT code licensing alone as proof that all included KG triples have an open data licence, especially given upstream restricted databases. The primary qualifying candidate is the CC BY source-data results workbook."
+      },
+      "additional_unqualified_deposit": {
+        "name": "Brain-specific gene expression changes in FXS mouse model after Sulindac or Ibudilast treatment",
+        "accession": "PRJNA1096445",
+        "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1096445",
+        "assessment": "Paper reports SRA deposition of own raw RNA-seq; public availability alone is not an explicit open data licence. Not used as qualifying data."
+      },
+      "licence_context": "Paper explicitly details commercial/restricted data sources including CTD, SIDER, DrugBank, KEGG, OMIM and Pharmaprojects. No claim is made that these inputs or the full KG are relicensed CC BY.",
+      "weights": "AnyBURL source and pipeline code are public and the README instructs users to train a model. No released pretrained company weight/checkpoint artifact or explicit blanket refusal to release weights was verified."
+    },
+    "weights_source": "https://github.com/healx/automated-biological-evidence-generation-in-drug-discovery",
+    "search_notes": "Checked company Healnet page, full company-authored 2024 paper including Data/Code availability and rights, supplementary PDF, actual 17-sheet Source Data workbook, GitHub README and MIT licence, and Zenodo archive. The example subgraph and public SRA deposit are separately flagged and not treated as automatically open data."
+  }
+]

@@ -1,0 +1,1 @@
+Failed to scrape https://www.medra.ai/technology (HTTP 404). The website you target respond with an unexpected status code (>400) - The scrapped url: https://www.medra.ai/technology respond with 404 - Not Found: . Hint: The page may not be accessible.
