@@ -108,7 +108,7 @@ def fig_best(res, T, out):
     fig.suptitle("Best new alloy found by years 2, 3 and 5, every planner beside random search (simulated; "
                  "provisional: the BO planners' acquisition search was weak, issue 591)", fontsize=11, color=INK,
                  x=0.01, y=0.995, ha="left", va="top")
-    fig.tight_layout(rect=(0, 0, 1, 0.925))
+    fig.tight_layout(rect=(0, 0, 1, 0.955))
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out
@@ -168,7 +168,7 @@ def fig_days(res, out):
                ncol=4)
     fig.suptitle("Days to each target, every planner beside random search (simulated; provisional: the BO "
                  "planners' acquisition search was weak, issue 591)", fontsize=11, color=INK, x=0.01, y=0.995, ha="left", va="top")
-    fig.tight_layout(rect=(0, 0, 1, 0.925))
+    fig.tight_layout(rect=(0, 0, 1, 0.955))
     fig.savefig(out, dpi=150)
     plt.close(fig)
     return out

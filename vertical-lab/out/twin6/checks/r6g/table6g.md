@@ -2,32 +2,34 @@
 
 Round 6g (PR 427, 2026-12-18): days and money to each target, by lab and planner, from the rows (notes 18).
 
+Random search is in every comparison (issue 592), in bold: **random6** draws each new alloy and its process settings uniformly from the constrained space the planners search, **sobol6** the same from a scrambled Sobol sequence, **random6_old** from the old `Space.sample` (twin/opt/random6.py; out/twin6/random/compare.md sets every planner against it seed by seed). Their arms run the HPC stream at 1x, which they never read. Rows of BO planners (GP-BO, SAASBO, BOFN, pKGFN) are marked *provisional*: their acquisition search scored a random candidate list instead of optimizing (issue 591).
+
 ## flaime_al
 
 | arm (engine, lab, plan, planner, stock if not generous, days, extra) | seeds | T1 day | T2 day | T3 day (IQR) | T3 reached | $ to T3 direct | $ to T3 all-in | W5 day (reached) | alloys y2 / y3 / y5 | best y2 / y3 / y5 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| r6 conventional external bofn3 lean 730  | 16 | 520 | 534 | 596 (452-never) | 9/16 | $54k | $137k | never (0/16) | 7 /  /  | 0.748 /  /  |
-| r6 conventional external bofn3 reorder 730  | 16 | 233 | 271 | 458 (417-never) | 11/16 | $85k | $163k | never (2/16) | 18 /  /  | 0.774 /  /  |
+| r6 conventional external bofn3 lean 730  (provisional) | 16 | 520 | 534 | 596 (452-never) | 9/16 | $54k | $137k | never (0/16) | 7 /  /  | 0.748 /  /  |
+| r6 conventional external bofn3 reorder 730  (provisional) | 16 | 233 | 271 | 458 (417-never) | 11/16 | $85k | $163k | never (2/16) | 18 /  /  | 0.774 /  /  |
 | r6 conventional external fast lean 730  | 16 | 131 | never | never (never-never) | 1/16 | $73k | $128k | never (0/16) | 72 /  /  | 0.64 /  /  |
 | r6 conventional external fast reorder 730  | 16 | 112 | 548 | never (never-never) | 1/16 | $212k | $317k | never (0/16) | 103 /  /  | 0.664 /  /  |
-| r6 conventional external pkgfn3 lean 730  | 16 | 426 | 567 | never (never-never) | 4/16 | $67k | $172k | never (1/16) | 11 /  /  | 0.723 /  /  |
-| r6 conventional external pkgfn3 reorder 730  | 16 | 220 | 265 | 569 (421-never) | 10/16 | $85k | $152k | never (2/16) | 19 /  /  | 0.778 /  /  |
-| r6 vertical parallel bofn3 lean 730  | 16 | 276 | 276 | 306 (277-382) | 16/16 | $135k | $3532k | 550 (9/16) | 110 /  /  | 0.818 /  /  |
-| r6 vertical parallel bofn3 reorder 730  | 16 | 201 | 201 | 245 (208-265) | 16/16 | $188k | $3446k | 557 (11/16) | 104 /  /  | 0.819 /  /  |
+| r6 conventional external pkgfn3 lean 730  (provisional) | 16 | 426 | 567 | never (never-never) | 4/16 | $67k | $172k | never (1/16) | 11 /  /  | 0.723 /  /  |
+| r6 conventional external pkgfn3 reorder 730  (provisional) | 16 | 220 | 265 | 569 (421-never) | 10/16 | $85k | $152k | never (2/16) | 19 /  /  | 0.778 /  /  |
+| r6 vertical parallel bofn3 lean 730  (provisional) | 16 | 276 | 276 | 306 (277-382) | 16/16 | $135k | $3532k | 550 (9/16) | 110 /  /  | 0.818 /  /  |
+| r6 vertical parallel bofn3 reorder 730  (provisional) | 16 | 201 | 201 | 245 (208-265) | 16/16 | $188k | $3446k | 557 (11/16) | 104 /  /  | 0.819 /  /  |
 | r6 vertical parallel fast lean 730  | 16 | 130 | 362 | never | 0/16 |  |  | never (0/16) | 597 /  /  | 0.697 /  /  |
 | r6 vertical parallel fast reorder 730  | 16 | 102 | 309 | never (never-never) | 2/16 | $296k | $3662k | never (0/16) | 593 /  /  | 0.708 /  /  |
-| r6 vertical parallel pkgfn3 lean 730  | 16 | 280 | 282 | 328 (288-355) | 16/16 | $148k | $3535k | never (5/16) | 110 /  /  | 0.807 /  /  |
-| r6 vertical parallel pkgfn3 reorder 730  | 16 | 197 | 223 | 257 (225-300) | 16/16 | $208k | $3512k | 515 (11/16) | 101 /  /  | 0.823 /  /  |
-| r6c conventional external bofn3 730 dec-none | 16 | 196 | 263 | 445 (387-571) | 14/16 | $161k | $249k | never (3/16) | 22 /  /  | 0.786 /  /  |
-| r6c conventional external bofn3 730 dec-slow | 16 | 321 | 349 | 487 (290-645) | 15/16 | $165k | $267k | never (3/16) | 18 /  /  | 0.791 /  /  |
-| r6c conventional external bofn3 730 hpc1 | 16 | 243 | 277 | 471 (387-never) | 11/16 | $172k | $257k | never (0/16) | 25 /  /  | 0.762 /  /  |
-| r6c conventional external bofn3 730 hpc16 | 16 | 216 | 280 | 446 (312-605) | 14/16 | $176k | $259k | never (4/16) | 30 /  /  | 0.78 /  /  |
-| r6c conventional external bofn3 730 hpc256 | 16 | 192 | 225 | 311 (189-410) | 15/16 | $143k | $204k | never (5/16) | 24 /  /  | 0.803 /  /  |
-| r6c conventional external bofn3 730 hpc4 | 16 | 240 | 277 | 401 (354-630) | 13/16 | $184k | $258k | never (1/16) | 30 /  /  | 0.771 /  /  |
-| r6c conventional external bofn3 730 no6c-consum | 16 | 225 | 225 | 280 (190-340) | 15/16 | $117k | $173k | never (7/16) | 29 /  /  | 0.812 /  /  |
-| r6c conventional external bofn3 1826  | 16 | 220 | 240 | 314 (264-366) | 16/16 | $156k | $224k | 1591 (10/16) | 27 / 44 / 75 | 0.787 / 0.806 / 0.825 |
-| r6c conventional external bofn3 3652  | 12 | 217 | 243 | 321 (285-439) | 12/12 | $163k | $240k | 1412 (10/12) | 27 / 45 / 78 | 0.791 / 0.806 / 0.83 |
-| r6c conventional external bofn3 reorder 730 no6c-stock | 16 | 220 | 241 | 325 (243-457) | 14/16 | $111k | $173k | never (1/16) | 25 /  /  | 0.776 /  /  |
+| r6 vertical parallel pkgfn3 lean 730  (provisional) | 16 | 280 | 282 | 328 (288-355) | 16/16 | $148k | $3535k | never (5/16) | 110 /  /  | 0.807 /  /  |
+| r6 vertical parallel pkgfn3 reorder 730  (provisional) | 16 | 197 | 223 | 257 (225-300) | 16/16 | $208k | $3512k | 515 (11/16) | 101 /  /  | 0.823 /  /  |
+| r6c conventional external bofn3 730 dec-none (provisional) | 16 | 196 | 263 | 445 (387-571) | 14/16 | $161k | $249k | never (3/16) | 22 /  /  | 0.786 /  /  |
+| r6c conventional external bofn3 730 dec-slow (provisional) | 16 | 321 | 349 | 487 (290-645) | 15/16 | $165k | $267k | never (3/16) | 18 /  /  | 0.791 /  /  |
+| r6c conventional external bofn3 730 hpc1 (provisional) | 16 | 243 | 277 | 471 (387-never) | 11/16 | $172k | $257k | never (0/16) | 25 /  /  | 0.762 /  /  |
+| r6c conventional external bofn3 730 hpc16 (provisional) | 16 | 216 | 280 | 446 (312-605) | 14/16 | $176k | $259k | never (4/16) | 30 /  /  | 0.78 /  /  |
+| r6c conventional external bofn3 730 hpc256 (provisional) | 16 | 192 | 225 | 311 (189-410) | 15/16 | $143k | $204k | never (5/16) | 24 /  /  | 0.803 /  /  |
+| r6c conventional external bofn3 730 hpc4 (provisional) | 16 | 240 | 277 | 401 (354-630) | 13/16 | $184k | $258k | never (1/16) | 30 /  /  | 0.771 /  /  |
+| r6c conventional external bofn3 730 no6c-consum (provisional) | 16 | 225 | 225 | 280 (190-340) | 15/16 | $117k | $173k | never (7/16) | 29 /  /  | 0.812 /  /  |
+| r6c conventional external bofn3 1826  (provisional) | 16 | 220 | 240 | 314 (264-366) | 16/16 | $156k | $224k | 1591 (10/16) | 27 / 44 / 75 | 0.787 / 0.806 / 0.825 |
+| r6c conventional external bofn3 3652  (provisional) | 12 | 217 | 243 | 321 (285-439) | 12/12 | $163k | $240k | 1412 (10/12) | 27 / 45 / 78 | 0.791 / 0.806 / 0.83 |
+| r6c conventional external bofn3 reorder 730 no6c-stock (provisional) | 16 | 220 | 241 | 325 (243-457) | 14/16 | $111k | $173k | never (1/16) | 25 /  /  | 0.776 /  /  |
 | r6c conventional external fast 730 dec-none | 16 | 71 | 87 | 228 (186-297) | 14/16 | $165k | $207k | never (1/16) | 121 /  /  | 0.774 /  /  |
 | r6c conventional external fast 730 dec-slow | 16 | 84 | 94 | 304 (179-647) | 12/16 | $192k | $259k | never (2/16) | 115 /  /  | 0.777 /  /  |
 | r6c conventional external fast 730 hpc1 | 16 | 83 | 100 | 236 (130-never) | 11/16 | $132k | $166k | never (1/16) | 123 /  /  | 0.762 /  /  |
@@ -38,17 +40,18 @@ Round 6g (PR 427, 2026-12-18): days and money to each target, by lab and planner
 | r6c conventional external fast 1826  | 16 | 82 | 89 | 251 (190-752) | 14/16 | $180k | $235k | never (2/16) | 123 / 190 / 321 | 0.776 / 0.776 / 0.777 |
 | r6c conventional external fast 3652  | 12 | 86 | 99 | 269 (234-752) | 12/12 | $208k | $273k | never (2/12) | 123 / 190 / 321 | 0.757 / 0.769 / 0.777 |
 | r6c conventional external fast reorder 730 no6c-stock | 16 | 95 | 115 | 232 (113-414) | 13/16 | $96k | $137k | never (1/16) | 118 /  /  | 0.771 /  /  |
-| r6c conventional external gpbo 1826  | 16 | 264 | 745 | never (1523-never) | 6/16 | $394k | $582k | never (0/16) | 76 / 109 / 163 | 0.644 / 0.735 / 0.74 |
-| r6c conventional external pkgfn3 730 dec-none | 16 | 237 | 304 | 378 (297-613) | 15/16 | $151k | $227k | never (4/16) | 25 /  /  | 0.793 /  /  |
-| r6c conventional external pkgfn3 730 dec-slow | 16 | 216 | 237 | 350 (269-577) | 14/16 | $137k | $197k | never (4/16) | 29 /  /  | 0.804 /  /  |
-| r6c conventional external pkgfn3 730 hpc1 | 16 | 234 | 302 | 464 (381-550) | 14/16 | $188k | $284k | never (2/16) | 35 /  /  | 0.785 /  /  |
-| r6c conventional external pkgfn3 730 hpc16 | 16 | 193 | 223 | 391 (294-669) | 13/16 | $177k | $254k | never (2/16) | 31 /  /  | 0.768 /  /  |
-| r6c conventional external pkgfn3 730 hpc256 | 16 | 181 | 185 | 230 (172-274) | 16/16 | $132k | $182k | never (6/16) | 43 /  /  | 0.805 /  /  |
-| r6c conventional external pkgfn3 730 hpc4 | 16 | 242 | 328 | 618 (339-never) | 11/16 | $177k | $262k | never (5/16) | 34 /  /  | 0.783 /  /  |
-| r6c conventional external pkgfn3 730 no6c-consum | 16 | 206 | 229 | 322 (199-479) | 13/16 | $116k | $154k | never (4/16) | 28 /  /  | 0.799 /  /  |
-| r6c conventional external pkgfn3 1826  | 16 | 204 | 223 | 345 (246-589) | 16/16 | $165k | $239k | never (7/16) | 31 / 59 / 96 | 0.797 / 0.81 / 0.812 |
-| r6c conventional external pkgfn3 3652  | 12 | 204 | 223 | 345 (246-589) | 12/12 | $165k | $239k | 1809 (10/12) | 31 / 58 / 85 | 0.8 / 0.808 / 0.813 |
-| r6c conventional external pkgfn3 reorder 730 no6c-stock | 16 | 199 | 214 | 378 (284-557) | 14/16 | $118k | $195k | never (3/16) | 36 /  /  | 0.785 /  /  |
+| r6c conventional external gpbo 1826  (provisional) | 16 | 264 | 745 | never (1523-never) | 6/16 | $394k | $582k | never (0/16) | 76 / 109 / 163 | 0.644 / 0.735 / 0.74 |
+| r6c conventional external pkgfn3 730 dec-none (provisional) | 16 | 237 | 304 | 378 (297-613) | 15/16 | $151k | $227k | never (4/16) | 25 /  /  | 0.793 /  /  |
+| r6c conventional external pkgfn3 730 dec-slow (provisional) | 16 | 216 | 237 | 350 (269-577) | 14/16 | $137k | $197k | never (4/16) | 29 /  /  | 0.804 /  /  |
+| r6c conventional external pkgfn3 730 hpc1 (provisional) | 16 | 234 | 302 | 464 (381-550) | 14/16 | $188k | $284k | never (2/16) | 35 /  /  | 0.785 /  /  |
+| r6c conventional external pkgfn3 730 hpc16 (provisional) | 16 | 193 | 223 | 391 (294-669) | 13/16 | $177k | $254k | never (2/16) | 31 /  /  | 0.768 /  /  |
+| r6c conventional external pkgfn3 730 hpc256 (provisional) | 16 | 181 | 185 | 230 (172-274) | 16/16 | $132k | $182k | never (6/16) | 43 /  /  | 0.805 /  /  |
+| r6c conventional external pkgfn3 730 hpc4 (provisional) | 16 | 242 | 328 | 618 (339-never) | 11/16 | $177k | $262k | never (5/16) | 34 /  /  | 0.783 /  /  |
+| r6c conventional external pkgfn3 730 no6c-consum (provisional) | 16 | 206 | 229 | 322 (199-479) | 13/16 | $116k | $154k | never (4/16) | 28 /  /  | 0.799 /  /  |
+| r6c conventional external pkgfn3 1826  (provisional) | 16 | 204 | 223 | 345 (246-589) | 16/16 | $165k | $239k | never (7/16) | 31 / 59 / 96 | 0.797 / 0.81 / 0.812 |
+| r6c conventional external pkgfn3 3652  (provisional) | 12 | 204 | 223 | 345 (246-589) | 12/12 | $165k | $239k | 1809 (10/12) | 31 / 58 / 85 | 0.8 / 0.808 / 0.813 |
+| r6c conventional external pkgfn3 reorder 730 no6c-stock (provisional) | 16 | 199 | 214 | 378 (284-557) | 14/16 | $118k | $195k | never (3/16) | 36 /  /  | 0.785 /  /  |
+| r6c conventional external **random6** 1826  | 2 | 207 | never | never | 0/2 |  |  | never (0/2) | 27 / 47 / 74 | 0.544 / 0.544 / 0.544 |
 | r6c vertical external fast 730  | 16 | 73 | 90 | 206 (106-463) | 13/16 | $507k | $547k | never (1/16) | 126 /  /  | 0.76 /  /  |
 | r6c vertical parallel fast 730 atom-3h | 16 | 73 | 90 | 243 (106-561) | 14/16 | $538k | $3250k | never (0/16) | 498 /  /  | 0.773 /  /  |
 | r6c vertical parallel fast 730 atom-slow | 16 | 73 | 90 | 277 (106-never) | 10/16 | $472k | $2269k | never (1/16) | 226 /  /  | 0.766 /  /  |
@@ -64,41 +67,56 @@ Round 6g (PR 427, 2026-12-18): days and money to each target, by lab and planner
 | r6c vertical parallel fast 1826  | 16 | 73 | 90 | 248 (106-491) | 15/16 | $620k | $3314k | never (3/16) | 606 / 964 / 1705 | 0.778 / 0.779 / 0.789 |
 | r6c vertical parallel fast 3652  | 12 | 77 | 104 | 307 (219-673) | 11/12 | $824k | $3695k | never (5/12) | 634 / 1002 / 1727 | 0.778 / 0.779 / 0.789 |
 | r6c vertical parallel fast reorder 730 no6c-stock | 16 | 73 | 130 | 229 (162-615) | 12/16 | $374k | $3140k | never (1/16) | 687 /  /  | 0.777 /  /  |
+| r6c vertical parallel **random6** 1826  | 2 | 195 | 680 | never | 0/2 |  |  | never (0/2) | 111 / 178 / 298 | 0.544 / 0.544 / 0.71 |
 | r6c vertical wait fast 730  | 16 | 287 | 301 | 474 (306-never) | 11/16 | $472k | $3281k | never (3/16) | 214 /  /  | 0.777 /  /  |
-| r6g conventional external bofn3 730  | 3 | 164 | 164 | 263 (249-402) | 3/3 | $159k | $222k | 654 (2/3) | 59 /  /  | 0.813 /  /  |
-| r6g conventional external bofn3 730 no6g-atomstd | 2 | 189 | 189 | never (337-never) | 1/2 | $178k | $250k | never (0/2) | 29 /  /  | 0.744 /  /  |
-| r6g conventional external expert 730  | 6 | 77 | 370 | never (618-never) | 2/6 | $342k | $474k | never (0/6) | 184 /  /  | 0.725 /  /  |
-| r6g conventional external pkgfn3 365 no6g-atomstd | 2 | 238 | 249 | 284 (270-299) | 2/2 | $141k | $198k | never (1/2) |  /  /  |  /  /  |
-| r6g conventional external pkgfn3 730  | 6 | 144 | 156 | 258 (151-277) | 6/6 | $165k | $223k | 387 (5/6) | 78 /  /  | 0.835 /  /  |
-| r6g conventional external pkgfn3 730 no6g-atomstd | 3 | 227 | 249 | 270 (254-299) | 3/3 | $159k | $212k | 429 (2/3) | 52 /  /  | 0.818 /  /  |
-| r6g vertical parallel expert 730  | 6 | 73 | 264 | 414 (352-never) | 4/6 | $600k | $3578k | never (0/6) | 217 /  /  | 0.75 /  /  |
+| r6g conventional external bofn3 730 dec-none (provisional) | 16 | 116 | 132 | 168 (128-226) | 16/16 | $131k | $165k | 492 (12/16) | 76 /  /  | 0.83 /  /  |
+| r6g conventional external bofn3 730 dec-slow (provisional) | 16 | 157 | 175 | 199 (172-257) | 16/16 | $151k | $193k | 373 (11/16) | 75 /  /  | 0.818 /  /  |
+| r6g conventional external bofn3 1826  (provisional) | 16 | 137 | 147 | 234 (158-277) | 16/16 | $154k | $208k | 728 (12/16) | 72 / 123 / 208 | 0.813 / 0.829 / 0.845 |
+| r6g conventional external expert 730 dec-none | 16 | 71 | 383 | never (694-never) | 5/16 | $333k | $445k | never (0/16) | 189 /  /  | 0.739 /  /  |
+| r6g conventional external expert 730 dec-slow | 16 | 76 | 331 | never (619-never) | 6/16 | $289k | $401k | never (1/16) | 160 /  /  | 0.743 /  /  |
+| r6g conventional external expert 730 xbatch-8 | 16 | 73 | 351 | 634 (406-never) | 9/16 | $264k | $360k | never (1/16) | 186 /  /  | 0.751 /  /  |
+| r6g conventional external expert 730 xdecide-0 | 16 | 70 | 417 | 619 (470-never) | 10/16 | $315k | $426k | never (0/16) | 190 /  /  | 0.761 /  /  |
+| r6g conventional external expert 730 xdecide-8 | 16 | 75 | 316 | 543 (330-never) | 10/16 | $234k | $310k | never (1/16) | 179 /  /  | 0.758 /  /  |
+| r6g conventional external expert 1826  | 16 | 77 | 349 | 698 (575-never) | 10/16 | $364k | $499k | never (1/16) | 187 / 214 / 214 | 0.757 / 0.766 / 0.766 |
+| r6g conventional external pkgfn3 730 dec-none (provisional) | 16 | 120 | 143 | 186 (151-229) | 16/16 | $147k | $184k | never (8/16) | 95 /  /  | 0.821 /  /  |
+| r6g conventional external pkgfn3 730 dec-slow (provisional) | 16 | 146 | 171 | 195 (178-205) | 16/16 | $144k | $184k | 483 (11/16) | 77 /  /  | 0.828 /  /  |
+| r6g conventional external pkgfn3 1826  (provisional) | 15 | 140 | 151 | 227 (148-301) | 15/15 | $158k | $210k | 893 (12/15) | 76 / 116 / 195 | 0.807 / 0.831 / 0.832 |
+| r6g conventional external **random6** 1826  | 16 | 924 | 1619 | never (never-never) | 1/16 | $365k | $546k | never (0/16) | 26 / 44 / 74 | 0.0 / 0.514 / 0.663 |
+| r6g conventional external **random6_old** 1826  | 2 | 1332 | never | never | 0/2 |  |  | never (0/2) | 21 / 34 / 72 | 0.0 / 0.318 / 0.616 |
+| r6g vertical parallel expert 730 dec-none | 16 | 71 | 256 | 355 (293-never) | 10/16 | $584k | $3413k | never (1/16) | 251 /  /  | 0.768 /  /  |
+| r6g vertical parallel expert 730 dec-slow | 16 | 70 | 383 | never (never-never) | 3/16 | $587k | $3776k | never (0/16) | 176 /  /  | 0.729 /  /  |
+| r6g vertical parallel expert 730 xbatch-8 | 16 | 68 | 269 | 447 (361-never) | 9/16 | $579k | $3508k | never (1/16) | 260 /  /  | 0.763 /  /  |
+| r6g vertical parallel expert 730 xdecide-0 | 16 | 69 | 251 | never (384-never) | 6/16 | $581k | $3434k | never (2/16) | 249 /  /  | 0.735 /  /  |
+| r6g vertical parallel expert 730 xdecide-8 | 16 | 70 | 317 | never (619-never) | 6/16 | $609k | $3691k | never (1/16) | 253 /  /  | 0.735 /  /  |
+| r6g vertical parallel expert 1826  | 16 | 73 | 270 | 436 (388-472) | 12/16 | $602k | $3578k | never (1/16) | 229 / 229 / 229 | 0.76 / 0.76 / 0.76 |
+| r6g vertical parallel **random6** 1826  | 16 | 283 | 526 | never (1731-never) | 5/16 | $1082k | $4594k | never (1/16) | 112 / 184 / 332 | 0.662 / 0.709 / 0.719 |
 
 ## onr_cu
 
 | arm (engine, lab, plan, planner, stock if not generous, days, extra) | seeds | T1 day | T2 day | T3 day (IQR) | T3 reached | $ to T3 direct | $ to T3 all-in | W5 day (reached) | alloys y2 / y3 / y5 | best y2 / y3 / y5 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| r6 conventional external bofn3 lean 730  | 16 | 448 | 560 | never (never-never) | 2/16 | $47k | $81k | never (1/16) | 4 /  /  | 0.673 /  /  |
-| r6 conventional external bofn3 reorder 730  | 16 | 361 | 427 | never (never-never) | 2/16 | $67k | $89k | never (1/16) | 5 /  /  | 0.683 /  /  |
+| r6 conventional external bofn3 lean 730  (provisional) | 16 | 448 | 560 | never (never-never) | 2/16 | $47k | $81k | never (1/16) | 4 /  /  | 0.673 /  /  |
+| r6 conventional external bofn3 reorder 730  (provisional) | 16 | 361 | 427 | never (never-never) | 2/16 | $67k | $89k | never (1/16) | 5 /  /  | 0.683 /  /  |
 | r6 conventional external fast lean 730  | 16 | 467 | never | never (never-never) | 1/16 | $105k | $165k | never (0/16) | 6 /  /  | 0.656 /  /  |
 | r6 conventional external fast reorder 730  | 16 | 386 | 545 | never (never-never) | 3/16 | $119k | $173k | never (1/16) | 7 /  /  | 0.676 /  /  |
-| r6 conventional external pkgfn3 lean 730  | 16 | 447 | 587 | never (never-never) | 3/16 | $48k | $82k | never (2/16) | 4 /  /  | 0.691 /  /  |
-| r6 conventional external pkgfn3 reorder 730  | 16 | 339 | 464 | never (never-never) | 3/16 | $75k | $109k | never (1/16) | 5 /  /  | 0.692 /  /  |
-| r6 vertical parallel bofn3 lean 730  | 16 | 380 | 399 | 420 (401-508) | 16/16 | $958k | $2702k | 462 (14/16) | 102 /  /  | 0.751 /  /  |
-| r6 vertical parallel bofn3 reorder 730  | 16 | 310 | 310 | 565 (474-never) | 11/16 | $2151k | $3955k | 576 (11/16) | 48 /  /  | 0.732 /  /  |
+| r6 conventional external pkgfn3 lean 730  (provisional) | 16 | 447 | 587 | never (never-never) | 3/16 | $48k | $82k | never (2/16) | 4 /  /  | 0.691 /  /  |
+| r6 conventional external pkgfn3 reorder 730  (provisional) | 16 | 339 | 464 | never (never-never) | 3/16 | $75k | $109k | never (1/16) | 5 /  /  | 0.692 /  /  |
+| r6 vertical parallel bofn3 lean 730  (provisional) | 16 | 380 | 399 | 420 (401-508) | 16/16 | $958k | $2702k | 462 (14/16) | 102 /  /  | 0.751 /  /  |
+| r6 vertical parallel bofn3 reorder 730  (provisional) | 16 | 310 | 310 | 565 (474-never) | 11/16 | $2151k | $3955k | 576 (11/16) | 48 /  /  | 0.732 /  /  |
 | r6 vertical parallel fast lean 730  | 16 | 295 | 301 | 381 (342-453) | 16/16 | $345k | $2037k | 425 (13/16) | 216 /  /  | 0.732 /  /  |
 | r6 vertical parallel fast reorder 730  | 16 | 282 | 304 | 329 (303-373) | 16/16 | $556k | $2257k | 487 (13/16) | 313 /  /  | 0.733 /  /  |
-| r6 vertical parallel pkgfn3 lean 730  | 16 | 366 | 385 | 528 (437-640) | 13/16 | $1359k | $3167k | 599 (12/16) | 55 /  /  | 0.737 /  /  |
-| r6 vertical parallel pkgfn3 reorder 730  | 16 | 311 | 315 | 552 (488-never) | 11/16 | $1895k | $3650k | 595 (11/16) | 58 /  /  | 0.741 /  /  |
-| r6c conventional external bofn3 730 dec-none | 16 | 377 | 599 | never (never-never) | 2/16 | $111k | $131k | never (1/16) | 3 /  /  | 0.67 /  /  |
-| r6c conventional external bofn3 730 dec-slow | 16 | 414 | 429 | never (never-never) | 2/16 | $158k | $196k | never (1/16) | 5 /  /  | 0.675 /  /  |
-| r6c conventional external bofn3 730 hpc1 | 16 | 349 | 431 | never (never-never) | 3/16 | $155k | $184k | never (1/16) | 3 /  /  | 0.681 /  /  |
-| r6c conventional external bofn3 730 hpc16 | 16 | 395 | 561 | never (never-never) | 4/16 | $147k | $186k | never (4/16) | 5 /  /  | 0.673 /  /  |
-| r6c conventional external bofn3 730 hpc256 | 16 | 288 | 305 | never (379-never) | 7/16 | $115k | $156k | never (0/16) | 3 /  /  | 0.701 /  /  |
-| r6c conventional external bofn3 730 hpc4 | 16 | 412 | 551 | never (516-never) | 7/16 | $164k | $236k | never (4/16) | 4 /  /  | 0.702 /  /  |
-| r6c conventional external bofn3 730 no6c-consum | 16 | 376 | 462 | never (never-never) | 4/16 | $104k | $159k | never (1/16) | 4 /  /  | 0.679 /  /  |
-| r6c conventional external bofn3 1826  | 16 | 385 | 452 | never (never-never) | 3/16 | $205k | $285k | never (1/16) | 3 / 4 / 7 | 0.681 / 0.686 / 0.693 |
-| r6c conventional external bofn3 3652  | 12 | 403 | 443 | never (1881-never) | 4/12 | $339k | $485k | never (2/12) | 3 / 4 / 7 | 0.691 / 0.691 / 0.702 |
-| r6c conventional external bofn3 reorder 730 no6c-stock | 16 | 358 | 478 | never | 0/16 |  |  | never (0/16) | 4 /  /  | 0.679 /  /  |
+| r6 vertical parallel pkgfn3 lean 730  (provisional) | 16 | 366 | 385 | 528 (437-640) | 13/16 | $1359k | $3167k | 599 (12/16) | 55 /  /  | 0.737 /  /  |
+| r6 vertical parallel pkgfn3 reorder 730  (provisional) | 16 | 311 | 315 | 552 (488-never) | 11/16 | $1895k | $3650k | 595 (11/16) | 58 /  /  | 0.741 /  /  |
+| r6c conventional external bofn3 730 dec-none (provisional) | 16 | 377 | 599 | never (never-never) | 2/16 | $111k | $131k | never (1/16) | 3 /  /  | 0.67 /  /  |
+| r6c conventional external bofn3 730 dec-slow (provisional) | 16 | 414 | 429 | never (never-never) | 2/16 | $158k | $196k | never (1/16) | 5 /  /  | 0.675 /  /  |
+| r6c conventional external bofn3 730 hpc1 (provisional) | 16 | 349 | 431 | never (never-never) | 3/16 | $155k | $184k | never (1/16) | 3 /  /  | 0.681 /  /  |
+| r6c conventional external bofn3 730 hpc16 (provisional) | 16 | 395 | 561 | never (never-never) | 4/16 | $147k | $186k | never (4/16) | 5 /  /  | 0.673 /  /  |
+| r6c conventional external bofn3 730 hpc256 (provisional) | 16 | 288 | 305 | never (379-never) | 7/16 | $115k | $156k | never (0/16) | 3 /  /  | 0.701 /  /  |
+| r6c conventional external bofn3 730 hpc4 (provisional) | 16 | 412 | 551 | never (516-never) | 7/16 | $164k | $236k | never (4/16) | 4 /  /  | 0.702 /  /  |
+| r6c conventional external bofn3 730 no6c-consum (provisional) | 16 | 376 | 462 | never (never-never) | 4/16 | $104k | $159k | never (1/16) | 4 /  /  | 0.679 /  /  |
+| r6c conventional external bofn3 1826  (provisional) | 16 | 385 | 452 | never (never-never) | 3/16 | $205k | $285k | never (1/16) | 3 / 4 / 7 | 0.681 / 0.686 / 0.693 |
+| r6c conventional external bofn3 3652  (provisional) | 12 | 403 | 443 | never (1881-never) | 4/12 | $339k | $485k | never (2/12) | 3 / 4 / 7 | 0.691 / 0.691 / 0.702 |
+| r6c conventional external bofn3 reorder 730 no6c-stock (provisional) | 16 | 358 | 478 | never | 0/16 |  |  | never (0/16) | 4 /  /  | 0.679 /  /  |
 | r6c conventional external fast 730 dec-none | 16 | 190 | 209 | never (never-never) | 4/16 | $148k | $192k | never (2/16) | 7 /  /  | 0.684 /  /  |
 | r6c conventional external fast 730 dec-slow | 16 | 231 | 241 | never (never-never) | 3/16 | $154k | $183k | never (2/16) | 7 /  /  | 0.684 /  /  |
 | r6c conventional external fast 730 hpc1 | 16 | 502 | 514 | never (never-never) | 4/16 | $202k | $256k | never (2/16) | 7 /  /  | 0.686 /  /  |
@@ -109,17 +127,18 @@ Round 6g (PR 427, 2026-12-18): days and money to each target, by lab and planner
 | r6c conventional external fast 1826  | 16 | 206 | 237 | never (833-never) | 8/16 | $254k | $353k | never (7/16) | 7 / 11 / 20 | 0.676 / 0.684 / 0.716 |
 | r6c conventional external fast 3652  | 12 | 209 | 213 | 2333 (833-never) | 7/12 | $254k | $353k | never (6/12) | 6 / 11 / 20 | 0.684 / 0.686 / 0.716 |
 | r6c conventional external fast reorder 730 no6c-stock | 16 | 230 | 262 | never (never-never) | 3/16 | $137k | $177k | never (2/16) | 6 /  /  | 0.67 /  /  |
-| r6c conventional external gpbo 1826  | 16 | 1174 | 1552 | never (never-never) | 1/16 | $176k | $214k | never (0/16) | 5 / 8 / 18 | 0.338 / 0.555 / 0.682 |
-| r6c conventional external pkgfn3 730 dec-none | 16 | 330 | 474 | never (632-never) | 6/16 | $162k | $204k | never (4/16) | 4 /  /  | 0.694 /  /  |
-| r6c conventional external pkgfn3 730 dec-slow | 16 | 348 | 348 | never | 0/16 |  |  | never (0/16) | 4 /  /  | 0.687 /  /  |
-| r6c conventional external pkgfn3 730 hpc1 | 16 | 476 | never | never (never-never) | 2/16 | $147k | $185k | never (0/16) | 4 /  /  | 0.658 /  /  |
-| r6c conventional external pkgfn3 730 hpc16 | 16 | 369 | 513 | never (665-never) | 5/16 | $147k | $200k | never (5/16) | 4 /  /  | 0.679 /  /  |
-| r6c conventional external pkgfn3 730 hpc256 | 16 | 296 | 309 | never (330-never) | 5/16 | $113k | $134k | never (1/16) | 3 /  /  | 0.677 /  /  |
-| r6c conventional external pkgfn3 730 hpc4 | 16 | 424 | never | never (never-never) | 4/16 | $208k | $268k | never (1/16) | 4 /  /  | 0.655 /  /  |
-| r6c conventional external pkgfn3 730 no6c-consum | 16 | 400 | 455 | never (542-never) | 7/16 | $142k | $195k | never (2/16) | 5 /  /  | 0.705 /  /  |
-| r6c conventional external pkgfn3 1826  | 16 | 284 | 376 | never (737-never) | 5/16 | $225k | $298k | never (3/16) | 3 / 4 / 6 | 0.691 / 0.695 / 0.697 |
-| r6c conventional external pkgfn3 3652  | 12 | 321 | 359 | never (2285-never) | 4/12 | $234k | $301k | never (4/12) | 3 / 4 / 4 | 0.695 / 0.698 / 0.698 |
-| r6c conventional external pkgfn3 reorder 730 no6c-stock | 16 | 372 | 420 | never (never-never) | 3/16 | $130k | $185k | never (3/16) | 4 /  /  | 0.679 /  /  |
+| r6c conventional external gpbo 1826  (provisional) | 16 | 1174 | 1552 | never (never-never) | 1/16 | $176k | $214k | never (0/16) | 5 / 8 / 18 | 0.338 / 0.555 / 0.682 |
+| r6c conventional external pkgfn3 730 dec-none (provisional) | 16 | 330 | 474 | never (632-never) | 6/16 | $162k | $204k | never (4/16) | 4 /  /  | 0.694 /  /  |
+| r6c conventional external pkgfn3 730 dec-slow (provisional) | 16 | 348 | 348 | never | 0/16 |  |  | never (0/16) | 4 /  /  | 0.687 /  /  |
+| r6c conventional external pkgfn3 730 hpc1 (provisional) | 16 | 476 | never | never (never-never) | 2/16 | $147k | $185k | never (0/16) | 4 /  /  | 0.658 /  /  |
+| r6c conventional external pkgfn3 730 hpc16 (provisional) | 16 | 369 | 513 | never (665-never) | 5/16 | $147k | $200k | never (5/16) | 4 /  /  | 0.679 /  /  |
+| r6c conventional external pkgfn3 730 hpc256 (provisional) | 16 | 296 | 309 | never (330-never) | 5/16 | $113k | $134k | never (1/16) | 3 /  /  | 0.677 /  /  |
+| r6c conventional external pkgfn3 730 hpc4 (provisional) | 16 | 424 | never | never (never-never) | 4/16 | $208k | $268k | never (1/16) | 4 /  /  | 0.655 /  /  |
+| r6c conventional external pkgfn3 730 no6c-consum (provisional) | 16 | 400 | 455 | never (542-never) | 7/16 | $142k | $195k | never (2/16) | 5 /  /  | 0.705 /  /  |
+| r6c conventional external pkgfn3 1826  (provisional) | 16 | 284 | 376 | never (737-never) | 5/16 | $225k | $298k | never (3/16) | 3 / 4 / 6 | 0.691 / 0.695 / 0.697 |
+| r6c conventional external pkgfn3 3652  (provisional) | 12 | 321 | 359 | never (2285-never) | 4/12 | $234k | $301k | never (4/12) | 3 / 4 / 4 | 0.695 / 0.698 / 0.698 |
+| r6c conventional external pkgfn3 reorder 730 no6c-stock (provisional) | 16 | 372 | 420 | never (never-never) | 3/16 | $130k | $185k | never (3/16) | 4 /  /  | 0.679 /  /  |
+| r6c conventional external **random6** 1826  | 2 | never | never | never | 0/2 |  |  | never (0/2) | 4 / 10 / 20 | 0.231 / 0.339 / 0.339 |
 | r6c vertical external fast 730  | 16 | 206 | 215 | never (never-never) | 3/16 | $1000k | $1029k | never (2/16) | 7 /  /  | 0.676 /  /  |
 | r6c vertical parallel fast 730 atom-3h | 16 | 188 | 193 | 349 (275-488) | 16/16 | $1689k | $3183k | 368 (14/16) | 332 /  /  | 0.734 /  /  |
 | r6c vertical parallel fast 730 atom-slow | 16 | 188 | 193 | 356 (285-582) | 14/16 | $1103k | $2558k | 471 (10/16) | 224 /  /  | 0.728 /  /  |
@@ -135,12 +154,27 @@ Round 6g (PR 427, 2026-12-18): days and money to each target, by lab and planner
 | r6c vertical parallel fast 1826  | 16 | 188 | 193 | 349 (281-534) | 16/16 | $1590k | $3049k | 422 (16/16) | 329 / 612 / 1176 | 0.739 / 0.746 / 0.749 |
 | r6c vertical parallel fast 3652  | 12 | 183 | 193 | 370 (282-534) | 12/12 | $1659k | $3126k | 422 (12/12) | 322 / 609 / 1176 | 0.736 / 0.745 / 0.749 |
 | r6c vertical parallel fast reorder 730 no6c-stock | 16 | 274 | 276 | 318 (291-447) | 15/16 | $908k | $2404k | 410 (15/16) | 295 /  /  | 0.734 /  /  |
+| r6c vertical parallel **random6** 1826  | 2 | 358 | 462 | 1228 (698-1758) | 2/2 | $3189k | $4884k | never (1/2) | 270 / 488 / 976 | 0.662 / 0.703 / 0.719 |
 | r6c vertical wait fast 730  | 16 | 314 | 317 | 397 (340-461) | 15/16 | $1879k | $3332k | 438 (13/16) | 328 /  /  | 0.735 /  /  |
-| r6g conventional external bofn3 730  | 3 | 282 | 282 | never (564-never) | 1/3 | $162k | $224k | never (0/3) | 5 /  /  | 0.681 /  /  |
-| r6g conventional external bofn3 730 no6g-atomstd | 2 | 309 | never | never | 0/2 |  |  | never (0/2) | 3 /  /  | 0.64 /  /  |
-| r6g conventional external expert 730  | 6 | never | never | never | 0/6 |  |  | never (0/6) | 6 /  /  | 0.43 /  /  |
-| r6g conventional external pkgfn3 365 no6g-atomstd | 2 | never | never | never | 0/2 |  |  | never (0/2) |  /  /  |  /  /  |
-| r6g conventional external pkgfn3 730  | 6 | 324 | 324 | never | 0/6 |  |  | never (0/6) | 4 /  /  | 0.673 /  /  |
-| r6g conventional external pkgfn3 730 no6g-atomstd | 3 | 311 | 375 | never | 0/3 |  |  | never (0/3) | 4 /  /  | 0.665 /  /  |
-| r6g vertical parallel expert 730  | 6 | 334 | 378 | 459 (417-569) | 5/6 | $1520k | $3036k | 533 (4/6) | 96 /  /  | 0.72 /  /  |
+| r6g conventional external bofn3 730 dec-none (provisional) | 16 | 375 | 392 | never (436-never) | 5/16 | $132k | $169k | never (4/16) | 3 /  /  | 0.671 /  /  |
+| r6g conventional external bofn3 730 dec-slow (provisional) | 16 | 429 | 554 | never (never-never) | 3/16 | $136k | $193k | never (3/16) | 4 /  /  | 0.674 /  /  |
+| r6g conventional external bofn3 1826  (provisional) | 16 | 286 | 303 | never (never-never) | 3/16 | $165k | $224k | never (3/16) | 3 / 4 / 9 | 0.681 / 0.681 / 0.692 |
+| r6g conventional external expert 730 dec-none | 16 | 713 | never | never | 0/16 |  |  | never (0/16) | 6 /  /  | 0.602 /  /  |
+| r6g conventional external expert 730 dec-slow | 16 | 694 | never | never | 0/16 |  |  | never (0/16) | 7 /  /  | 0.602 /  /  |
+| r6g conventional external expert 730 xbatch-8 | 16 | 689 | never | never | 0/16 |  |  | never (0/16) | 7 /  /  | 0.602 /  /  |
+| r6g conventional external expert 730 xdecide-0 | 16 | never | never | never | 0/16 |  |  | never (0/16) | 6 /  /  | 0.448 /  /  |
+| r6g conventional external expert 730 xdecide-8 | 16 | 694 | never | never | 0/16 |  |  | never (0/16) | 7 /  /  | 0.604 /  /  |
+| r6g conventional external expert 1826  | 16 | 719 | never | never | 0/16 |  |  | never (0/16) | 7 / 12 / 22 | 0.604 / 0.607 / 0.629 |
+| r6g conventional external pkgfn3 730 dec-none (provisional) | 16 | 433 | 631 | never (never-never) | 4/16 | $209k | $253k | never (4/16) | 4 /  /  | 0.664 /  /  |
+| r6g conventional external pkgfn3 730 dec-slow (provisional) | 16 | 350 | 413 | never (never-never) | 2/16 | $113k | $160k | never (1/16) | 4 /  /  | 0.684 /  /  |
+| r6g conventional external pkgfn3 1826  (provisional) | 15 | 302 | 361 | never (never-never) | 2/15 | $332k | $520k | never (0/15) | 4 / 5 / 7 | 0.68 / 0.681 / 0.685 |
+| r6g conventional external **random6** 1826  | 16 | never | never | never | 0/16 |  |  | never (0/16) | 6 / 11 / 20 | 0.339 / 0.492 / 0.507 |
+| r6g conventional external **random6_old** 1826  | 2 | 551 | never | never | 0/2 |  |  | never (0/2) | 6 / 11 / 23 | 0.655 / 0.655 / 0.655 |
+| r6g vertical parallel expert 730 dec-none | 16 | 308 | 389 | never (471-never) | 7/16 | $1718k | $3284k | never (4/16) | 179 /  /  | 0.7 /  /  |
+| r6g vertical parallel expert 730 dec-slow | 16 | 322 | 389 | 592 (443-never) | 9/16 | $1473k | $2982k | never (7/16) | 100 /  /  | 0.712 /  /  |
+| r6g vertical parallel expert 730 xbatch-8 | 16 | 298 | 372 | 591 (466-never) | 9/16 | $1702k | $3192k | never (6/16) | 176 /  /  | 0.708 /  /  |
+| r6g vertical parallel expert 730 xdecide-0 | 16 | 322 | 389 | never (446-never) | 8/16 | $1523k | $3022k | never (6/16) | 137 /  /  | 0.708 /  /  |
+| r6g vertical parallel expert 730 xdecide-8 | 16 | 339 | 405 | 489 (410-never) | 11/16 | $1496k | $2986k | never (7/16) | 111 /  /  | 0.715 /  /  |
+| r6g vertical parallel expert 1826  | 16 | 334 | 387 | 594 (451-never) | 9/16 | $1540k | $3036k | never (6/16) | 115 / 115 / 115 | 0.715 / 0.715 / 0.715 |
+| r6g vertical parallel **random6** 1826  | 16 | 337 | 411 | 854 (519-1410) | 14/16 | $2842k | $4524k | 1050 (11/16) | 297 / 541 / 1036 | 0.707 / 0.724 / 0.729 |
 

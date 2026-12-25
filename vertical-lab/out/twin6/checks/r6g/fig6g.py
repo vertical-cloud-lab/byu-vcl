@@ -144,10 +144,10 @@ def main(argv):
                       fontsize=10, color=INK, loc="left")
     handles = [plt.Line2D([], [], marker="s", ls="", color=c, ms=8, label=l) for c, l in LAB.values()]
     fig.legend(handles=handles, loc="upper right", frameon=False, fontsize=9, ncol=2)
-    fig.suptitle("Round 6g: days and money to each target, by lab and planner, random search first (simulated; the "
-                 "pilots are 2-year runs of a few seeds, n beside each; tier 1 is an older engine; BO rows provisional, "
-                 "issue 591)", fontsize=11, color=INK, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    fig.suptitle("Round 6g: days and money to each target, by lab and planner, random search first (simulated)\n"
+                 "The pilots are 2-year runs of a few seeds (n beside each); tier 1 is an older engine; BO rows are "
+                 "provisional (issue 591)", fontsize=11, color=INK, x=0.01, y=0.998, ha="left", va="top")
+    fig.tight_layout(rect=(0, 0, 1, 0.965))
     out = HERE / "fig6g.png"
     fig.savefig(out, dpi=150)
     print(out)
