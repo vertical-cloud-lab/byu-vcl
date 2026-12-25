@@ -62,3 +62,31 @@ comparison carries that caveat. Settling it takes `random6` at 64x on more seeds
   [`../checks/r6g/fig6g.png`](../checks/r6g/fig6g.png).
 - The BO planners' rows (BOFN, pKGFN, GP-BO, SAASBO) are **provisional**: their acquisition search scored a random
   candidate list instead of optimizing (issue 591).
+
+**Which planners beat random search** (round 6g's engine, 16 seeds, five years, paired by seed; compare.md's first
+table). In the conventional lab nearly every planner does: on aluminum BOFN and pKGFN reach T3 about 1,600 days
+sooner in every seed and end year five 0.18 higher, the conventional planner and the heuristic 0.10 higher; on copper
+BOFN, pKGFN, the funnel and GP-BO end year five 0.15-0.21 higher. GP-BO's aluminum lead by year two is gone by year
+five, and the conventional planner's copper lead by year five is not clear (11 of 16 seeds). The automated lab tests
+hundreds of alloys a campaign, and random search is close there: on aluminum the conventional planner (+0.04 by year
+five) and the heuristic (+0.08) beat it; on copper random search reaches T3 in 14 of 16 seeds, only the funnel is
+sooner (about 400 days), and the conventional planner ends year five slightly behind it (-0.014, ahead in only 3 of
+16 seeds). The
+automated lab has no five-year BOFN or pKGFN rows on round 6g's engine (`r6g_arms_cap` and `r6g_arms_orc` were
+stopped on ORC). In the SAAS comparison SAASBO and GP-BO reach the automated lab's aluminum T3 900-1,060 days sooner
+than random search (8 of 10 seeds), and GP-BO ends year five higher there (+0.07); in the conventional lab only
+GP-BO's aluminum by year two (+0.26) and copper by year five (+0.19) are clearly better.
+
+**The two samplers on campaigns** (`random6_old` against `random6`, 16 seeds a lab). The old sampler's random search
+ends year five higher on the automated lab's aluminum (median 0.758 against 0.714; +0.044 paired, 13 of 16 seeds,
+p 0.02) and reaches T3 in 9 seeds against 5. Elsewhere the difference is not clear (conventional lab, copper: +0.117,
+11 of 16 seeds, p 0.21; the other two within 0.003). Against the old sampler, the conventional planner's lead on the
+automated lab's aluminum by year five is gone (-0.001), and on the conventional lab's copper it has none at all; the
+heuristic, the funnel, BOFN and pKGFN keep theirs (compare.md, "The same against random search with the old
+sampler"). So the uniform sampler is the weaker baseline on aluminum in the automated lab. A likely reason: the old
+sampler draws fewer elements (5.0 against 6.3 for aluminum, [`sampler.md`](sampler.md)), and more of its aluminum
+alloys pass the supply-burden part of the feasibility rule (60 % against 46 % in the automated lab) and are
+crack-free (55 % against 49 %; compare.md's last section).
+
+**Sobol** (`sobol6`): its rows in compare.md have the seeds that finished on this runner; [`left.md`](left.md) lists
+any still to run.

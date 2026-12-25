@@ -322,9 +322,15 @@ def build(rows, saas_rows):
         for lab, camps in labs.items():
             for k, arms in camps.items():
                 rnd = next((a for a in arms if a["key"] == RANDOM), None)
+                old = next((a for a in arms if a["key"] == "random6_old" and a["summary"]["n"]), None)
                 for a in arms:
                     a["vs_random"] = (paired(a["per_seed"], rnd["per_seed"])
                                       if rnd and a["key"] != RANDOM and a["summary"]["n"] else None)
+                    # the planners against random search with the old sampler too (issue 592: how much the two
+                    # samplers differ, on campaigns)
+                    a["vs_old"] = (paired(a["per_seed"], old["per_seed"])
+                                   if old and a["key"] not in (RANDOM, "sobol6", "random6_old") and a["summary"]["n"]
+                                   else None)
     return res
 
 
@@ -363,6 +369,30 @@ def verdicts(res):
                              f"{_v(C['best1826'], 'higher', 'lower', lambda x: f'{x:+.3f}')} | "
                              f"{_v(C['T3'], 'earlier', 'later', lambda x: f'{x:+,.0f} d')} |")
     return L + [""]
+
+
+def verdicts_old(res):
+    """The planners against random search with the old sampler (``random6_old``, Space.sample), as ``verdicts`` sets
+    them against the uniform sampler: round 6g's comparison, where the old sampler has its rows."""
+    L = ["## The same against random search with the old sampler", "",
+         "Random search drawn with the old `Space.sample` (k elements first, a design that breaks a cap scaled back "
+         "onto it) instead of uniformly: the same measures and test as the table above, round 6g's comparison. The "
+         "row *random search, old sampler* in the table above sets the two samplers against each other.", "",
+         "| Lab | Campaign | Planner | Paired seeds | Best by year 2 | Best by year 5 | Days to T3 |",
+         "|---|---|---|---|---|---|---|"]
+    n0 = len(L)
+    for lab in ("vertical", "conventional"):
+        for k in CAMPS:
+            for a in res.get("round 6g", {}).get(lab, {}).get(k, []):
+                C = a.get("vs_old")
+                if not C or not C["n"]:
+                    continue
+                name = ("heuristic" if k == "flaime_al" else "funnel") if a["key"] == "fast" else a["label"]
+                L.append(f"| {LABS[lab]} | {NAMES[k]} | {name}{' (provisional)' if a['provisional'] else ''} | "
+                         f"{C['n']} | {_v(C['best730'], 'higher', 'lower', lambda x: f'{x:+.3f}')} | "
+                         f"{_v(C['best1826'], 'higher', 'lower', lambda x: f'{x:+.3f}')} | "
+                         f"{_v(C['T3'], 'earlier', 'later', lambda x: f'{x:+,.0f} d')} |")
+    return (L + [""]) if len(L) > n0 else []
 
 
 def al_rule(rows):
@@ -415,6 +445,7 @@ def markdown(res, saas_ref, rows=None):
          "counter (checks/stream_divergence.md). So the random rows are another sample of random search than 64x "
          "would draw; whether the scale shifts its average is not yet tested.", ""]
     L += verdicts(res)
+    L += verdicts_old(res)
     for comp, title in (("round 6g", "Round 6g's comparison (its engine, generous stock, five years)"),
                         ("SAAS", f"The SAAS comparison (SAASBO and GP-BO as `out/twin6/saas/compare_orc.py` reads "
                                  f"them at {saas_ref[:7]})")):
