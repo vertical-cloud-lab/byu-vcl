@@ -181,10 +181,16 @@ class _Opt:
     # in the automated lab, seed 0, those scored 0 for more than 280 days, where the old planner, whose clamped EI per
     # dollar picks the cheapest, leanest designs of its list, had a result to learn from at day 154)
     OLD_START = True
+    # Round 8 (issue 594's B12): copper's calculated-liquidus cap (1,250 degC on the open CALPHAD node, which the
+    # funnel's screen applies) as a limit of the search (``acqopt.add_cu_liquidus_cap``), so no copper design above it
+    # is proposed or drawn. Off: round 7's space. On a subclass it applies to that planner alone
+    CU_LIQUIDUS_CAP = False
 
     def _setup_opt(self):
         if getattr(self, "dom", None) is None:
             self.dom = AO.Domain(self.space)
+            if self.CU_LIQUIDUS_CAP and self.dom.key == "onr_cu":
+                AO.add_cu_liquidus_cap(self.dom)
             self.cfg = AO.GAConfig(**self.GA)
             self.log = _Logger(self)
             self.opt_rng = np.random.default_rng([int(self.seed), 591, 3 if self.al else 5])
