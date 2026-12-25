@@ -13,8 +13,9 @@ against rows) and the frozen points' ``saas_search`` timings in ``points/``. Wri
 Measured: each arm's CPU-hours a run for one year, times 12 and 16 seeds. Projected (stated assumptions, printed in
 the report):
 
-* ``gpbo7``, years 2-5: as many searches a year as in year 1 (it plans once a day); rows grow linearly to five times
-  year 1's; a search's CPU grows as rows^b, with b fitted on year 1's searches (log-log, rows >= 30); hyperparameters
+* ``gpbo7``, years 2-5: searches at year 1's rate over its last 60 days (the first months are the old planner's
+  start, with no searches); rows grow linearly to five times year 1's; a search's CPU grows as rows^b, with b fitted
+  on year 1's searches (log-log, rows >= 30, at least 0); hyperparameters
   refit at every 10 % growth, at fitcost's MAP fit time against rows (the 400 and 800 rows there are jittered copies,
   an upper end; past 800 rows the 400-800 slope is extended); the engine's own CPU (a run's CPU less its searches)
   five times year 1's.
@@ -126,14 +127,15 @@ def main(argv):
                 day = np.array([d["day"] for d in L])
                 tot_search += float(w.sum())
                 ok = n >= 30
-                b = float(np.polyfit(np.log(n[ok]), np.log(w[ok]), 1)[0]) if ok.sum() >= 10 else 0.5
+                b = max(float(np.polyfit(np.log(n[ok]), np.log(w[ok]), 1)[0]), 0.0) if ok.sum() >= 10 else 0.5
                 late = day >= day.max() - 60
                 c_late, n_late = float(w[late].mean()), float(n[late].mean())
                 n1 = float(n.max())
                 S1 = len(L)
-                # years 2-5: S1 searches a year, rows n1 * t at time t (years), CPU c_late * (n / n_late)^b
+                rate = late.sum() / max(day.max() - max(day.min(), day.max() - 60), 1.0) * 365.0   # searches a year
+                # years 2-5: `rate` searches a year, rows n1 * t at time t (years), CPU c_late * (n / n_late)^b
                 integ = (YEARS ** (b + 1) - 1) / (b + 1)
-                s25 = S1 * c_late * (n1 / n_late) ** b * integ
+                s25 = rate * c_late * (n1 / n_late) ** b * integ
                 # refits at 10 % growth, per quantity, from year 1's rows to five times them
                 q1 = L[-1]["n_q"]
                 rf = 0.0
@@ -152,7 +154,7 @@ def main(argv):
                                 nuts_extra += max(nuts_s(ent[0]) - ent[2], 0.0)
                 yrs25 += s25
                 refit25 += rf
-                per[camp] = dict(searches=S1, b=round(b, 3), late_cpu_s=round(c_late, 1), late_rows=round(n_late),
+                per[camp] = dict(searches=S1, rate=round(rate), b=round(b, 3), late_cpu_s=round(c_late, 1), late_rows=round(n_late),
                                  rows_end=int(n1), years2_5_search_h=round(s25 / 3600, 2), refits2_5_h=round(rf / 3600, 2))
             engine1 = max(r["cpu_s"] - tot_search, 0.0)
             five = r["cpu_s"] + yrs25 + refit25 + (YEARS - 1) * engine1
@@ -185,12 +187,12 @@ def main(argv):
         L.append(f"| {LAB_LABEL[lab]}, {seed} | {g['cpu_h_1y']:.2f} ({g['search_h_1y']:.2f} / {g['engine_h_1y']:.2f}) | "
                  f"{g['years2_5_search_h']:.1f}, {g['years2_5_refit_h']:.1f} | {g['five_y_h']:.1f} | {s['cpu_h']:.1f} |")
     L += ["", "Per campaign (year 1's searches, the fitted growth b of a search's CPU with rows, the last 60 days' "
-          "mean CPU a search):", "", "| Run | Campaign | Searches | b | Late CPU s a search (rows) | Rows at the end |",
-          "|---|---|---|---|---|---|"]
+          "mean CPU a search):", "", "| Run | Campaign | Searches | A year, at the last 60 days' rate | b | Late CPU s a search (rows) | Rows at the end |",
+          "|---|---|---|---|---|---|---|"]
     for key, g in rep["gpbo7"].items():
         lab, seed = key.split("/")
         for camp, c in g["per"].items():
-            L.append(f"| {LAB_LABEL[lab]}, {seed} | {camp} | {c['searches']} | {c['b']:.2f} | {c['late_cpu_s']:.1f} "
+            L.append(f"| {LAB_LABEL[lab]}, {seed} | {camp} | {c['searches']} | {c['rate']} | {c['b']:.2f} | {c['late_cpu_s']:.1f} "
                      f"({c['late_rows']}) | {c['rows_end']} |")
     a = rep["assumptions"]
     L += ["", "Inputs of the projection: MAP fit CPU s against rows " + ", ".join(f"{n}: {s:.1f}" for n, s in a["map_fit"])

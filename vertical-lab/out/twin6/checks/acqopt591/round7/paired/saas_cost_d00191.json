@@ -1,0 +1,13 @@
+{
+ "npz": "/tmp/r7/paired/logs_vertical/flaime_al_gpbo7_s0/d00191.npz",
+ "fits": {
+  "ys": {
+   "n": 276,
+   "nuts_fit_cpu": 143.3
+  },
+  "log_por": {
+   "n": 327,
+   "nuts_fit_cpu": 221.6
+  }
+ }
+}

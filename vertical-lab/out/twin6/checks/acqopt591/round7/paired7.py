@@ -132,6 +132,8 @@ def run_stats(d: Path, lab, pol, seed, queue, T_seed, T_r6):
                   bound_share=float(np.mean(bs)) if bs else None, any_bound_share=float(np.mean(ab)) if ab else None,
                   repeat_lot_share=(len(own) - len(comps)) / len(own) if own else None,
                   T1_seed=T_seed["T1"][k] if T_seed else None, T2_seed=T_seed["T2"][k] if T_seed else None,
+                  oracle_seed=T_seed["oracle"][k] if T_seed else None,
+                  above_oracle=bool(T_seed and float(c["best_new"]) > T_seed["oracle"][k] + 1e-9),
                   T1_day_seed=_hit(curve, T_seed["T1"][k]) if T_seed else None,
                   T2_day_seed=_hit(curve, T_seed["T2"][k]) if T_seed else None,
                   T1_day_r6=_hit(curve, T_r6["T1"][k]), T2_day_r6=_hit(curve, T_r6["T2"][k]),
@@ -169,6 +171,7 @@ def aggregate(runs):
                 a["T1_seed_hits"] = sum(1 for x in cs if x.get("T1_day_seed") is not None)
                 a["T2_seed_hits"] = sum(1 for x in cs if x.get("T2_day_seed") is not None)
                 a["T1_r6_hits"] = sum(1 for x in cs if x.get("T1_day_r6") is not None)
+                a["n_above_oracle"] = sum(1 for x in cs if x.get("above_oracle"))
                 a["cpu_h"] = dict(mean=float(np.mean([r["cpu_s"] for r in rs if r.get("cpu_s")]) / 3600)
                                   if any(r.get("cpu_s") for r in rs) else None,
                                   per_seed=[round(r["cpu_s"] / 3600, 3) for r in rs if r.get("cpu_s")])
@@ -304,6 +307,12 @@ def report(agg, pairs, runs):
         a_, b_ = cmp_.split("-")
         L.append(f"| {LAB_LABEL[lab]} | {k} | {LABEL[a_]} − {LABEL[b_]} | {p['n']} | {p['mean']:+.3f} | {p['wins']} / "
                  f"{p['losses']} | " + ", ".join(f"{x:+.3f}" for x in p["per_seed"]) + " |")
+    above = [(r["name"], k, x["best_true"], x["oracle_seed"]) for r in runs if r.get("status") == "done"
+             for k, x in r.get("campaigns", {}).items() if x.get("above_oracle")]
+    n_chk = sum(1 for r in runs if r.get("status") == "done" for x in r.get("campaigns", {}).values()
+                if x.get("oracle_seed") is not None)
+    L += ["", (f"No run's best true utility is above its seed's oracle ({n_chk} run-campaigns checked)." if not above else
+               "Runs above their seed's oracle: " + "; ".join(f"{n} {k} {b:.3f} > {o:.3f}" for n, k, b, o in above))]
     L += ["", "Aluminum's failed designs by the step that ended them (sum over seeds):", "",
           "| Lab | Planner | atomize | powder | print: density | print: cracks | print: both | other |", "|---|---|---|---|---|---|---|---|"]
     for lab in LABS:
@@ -336,7 +345,7 @@ def main(argv):
         T_seed = None
         if tdir is not None and (tdir / f"seed{int(s)}.json").exists():
             o = json.loads((tdir / f"seed{int(s)}.json").read_text())
-            T_seed = {t: {k: o["campaigns"][k][t] for k in o["campaigns"]} for t in ("T1", "T2")}
+            T_seed = {t: {k: o["campaigns"][k][t] for k in o["campaigns"]} for t in ("T1", "T2", "oracle")}
         runs.append(run_stats(d, lab, pol, int(s), queue, T_seed, T_r6))
         print(nm, runs[-1]["status"], flush=True)
     agg, pairs = aggregate([r for r in runs if r["campaigns"]])

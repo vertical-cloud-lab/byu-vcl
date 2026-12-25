@@ -1,6 +1,6 @@
 # Round 7 of issue 591: GP-BO and SAASBO on BoTorch's own models, with failures handled
 
-Draft, in progress. Everything here is simulated, in the digital twin. No ORC or batch jobs were started.
+Everything here is simulated, in the digital twin. No ORC or batch jobs were started.
 `claude/twin-round6` was not touched.
 
 ## 1. Why designs fail
@@ -224,9 +224,9 @@ Take the best of several seeds per search, and check convergence by the seed spr
   60 %. Old `gpbo`'s did in 75 %.
 - Some of these bounds are where the twin's laws say the optimum is: finer powder at high amplitude, fewer cold
   melts at high superheat. Others are an extrapolating GP's usual pull toward the edges of the box.
-- The paired check's failure table (step 8) shows whether `gpbo7`'s failures sit there, as `gpbo_ga`'s did. No trust
-  region was added in this round. If they do, the published remedy is SCBO (TuRBO with constraints), and it belongs
-  in the rerun.
+- The paired check (step 8) shows that `gpbo7`'s failures don't pile up there, as `gpbo_ga`'s did: it failed 0.25
+  designs per alloy tested, against old `gpbo`'s 1.92. Its failure model learned the corner, so no trust region was
+  added. If a later check finds failures at the bounds, the published remedy is SCBO (TuRBO with constraints).
 
 ## 5. Fit cost
 
@@ -319,4 +319,225 @@ The repeat share per planner is in the paired check. The tests from PRs 595 and 
 
 ## 8. The paired check
 
-Running. See the tracking comment on PR 604.
+**On aluminum, `gpbo7` beat random search and old `gpbo` in every paired seed that finished.**
+
+- **Automated lab:** its true best was 0.823 and (seed 3 not finished) on seeds 0 and 3. On the same seeds random search reached 0.520 and 0.688, and old `gpbo` 0.665 and (not run). It reached its seed's T1 in seed 0.
+- **Conventional lab:** it was level with random search or a little ahead (seed 0: 0.780 against 0.738; seed 1: 0.723, random search not run).
+- **Copper:** no planner scored above 0, in either lab or any seed. In the automated lab `gpbo7`'s copper campaign also tested fewer new alloys (1) than random search (8 and 37 on the same seeds) and old `gpbo` (10 on seed 0).
+
+**This is a check, not a result:** two paired seeds for `gpbo7` in each lab, not the 12 or more a result needs.
+
+**What ran.** One year (365 days) of round 6c with generous stock, in both labs, on seeds 0–3 where they fit.
+
+- `gpbo7` ran from [ab1d8d7](https://github.com/vertical-cloud-lab/byu-vcl/commit/ab1d8d7). Its code is unchanged since; the two `saasbo7` fixes don't touch it.
+- Every run was one thread under a 3 GB memory cap on this shared 4-CPU runner (AMD EPYC 9V74).
+- True utilities come from the twin's hidden truth after each run, never during it.
+- [`trace_row.py`](trace_row.py) makes the rows, [`paired7.py`](paired7.py) the tables and figures, and [`cost7.py`](cost7.py) the CPU-hours. Outputs are in [`paired/`](paired/); the rows, traces and decision logs are in `paired/runs/` and `paired/decisions/`.
+
+Missing runs:
+
+- **`saasbo7` was not a paired arm.** Its searches cost 5–16 `gpbo7` searches each (step 3), which would have taken the whole session. One `saasbo7` run in the conventional lab, started late at low priority, was stopped before its first decision.
+- **`gpbo7`'s seeds 1 and 2 in the automated lab were stopped** at days 290 and 300 to give the conventional lab CPU. They have no row and are out of the means; their own measured best is in [`paired/paired7.md`](paired/paired7.md).
+- Not run for time: none.
+
+| Lab | Campaign | Planner | Seeds (crashed) | Best true utility | New alloys tested | Failed designs per alloy tested | Powder lots per alloy tested | Settings at a bound | Repeat lots | T1 / T2 hits (own seed's targets) | T1 hits (round 6's) | CPU-h a run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| automated lab | flaime_al | old gpbo | 1 (0) | 0.665 | 162.0 | 1.92 | 2.92 | 0.15 | 0.00 | 0 / 0 | 1 | 0.63 |
+| automated lab | flaime_al | gpbo7 | 1 (0) | 0.823 | 414.0 | 0.25 | 1.26 | 0.52 | 0.00 | 1 / 1 | 1 | 2.13 |
+| automated lab | flaime_al | random | 4 (0) | 0.579 ± 0.155 | 67.0 ± 16.7 | 6.91 ± 0.34 | 7.91 ± 0.34 | 0.10 ± 0.00 | 0.00 ± 0.00 | 0 / 0 | 3 | 0.23 |
+| automated lab | onr_cu | old gpbo | 1 (0) | 0.000 | 10.0 | 1.50 | 6.30 | 0.10 | 0.37 | 0 / 0 | 0 | 0.63 |
+| automated lab | onr_cu | gpbo7 | 1 (0) | 0.000 | 1.0 | 7.00 | 38.00 | 0.24 | 0.21 | 0 / 0 | 0 | 2.13 |
+| automated lab | onr_cu | random | 4 (0) | 0.000 ± 0.000 | 24.0 ± 17.4 | 0.85 ± 0.49 | 4.29 ± 2.41 | 0.10 ± 0.01 | 0.20 ± 0.05 | 0 / 0 | 0 | 0.23 |
+| conventional lab | flaime_al | gpbo7 | 2 (0) | 0.751 ± 0.041 | 39.0 ± 8.5 | 1.52 ± 0.55 | 2.70 ± 0.55 | 0.16 ± 0.00 | 0.00 ± 0.00 | 1 / 0 | 2 | 0.43 |
+| conventional lab | flaime_al | random | 1 (0) | 0.738 | 11.0 | 8.09 | 9.18 | 0.12 | 0.00 | 0 / 0 | 1 | 0.23 |
+| conventional lab | onr_cu | gpbo7 | 2 (0) | 0.000 ± 0.000 | 0.5 ± 0.7 | 7.00 | 20.00 | 0.09 ± 0.01 | 0.00 ± 0.00 | 0 / 0 | 0 | 0.43 |
+| conventional lab | onr_cu | random | 1 (0) | 0.000 | 2.0 | 4.50 | 8.50 | 0.14 | 0.00 | 0 / 0 | 0 | 0.23 |
+
+![paired check, aluminum](paired/paired7.png)
+
+Paired differences in best true utility (same lab, campaign and seed):
+
+| Lab | Campaign | Comparison | Seeds | Mean difference | Wins / losses | Per seed |
+|---|---|---|---|---|---|---|
+| automated lab | flaime_al | gpbo7 − random | 1 | +0.303 | 1 / 0 | +0.303 |
+| automated lab | flaime_al | gpbo7 − old gpbo | 1 | +0.158 | 1 / 0 | +0.158 |
+| automated lab | flaime_al | old gpbo − random | 1 | +0.145 | 1 / 0 | +0.145 |
+| automated lab | onr_cu | gpbo7 − random | 1 | +0.000 | 0 / 0 | +0.000 |
+| automated lab | onr_cu | gpbo7 − old gpbo | 1 | +0.000 | 0 / 0 | +0.000 |
+| automated lab | onr_cu | old gpbo − random | 1 | +0.000 | 0 / 0 | +0.000 |
+| conventional lab | flaime_al | gpbo7 − random | 1 | +0.042 | 1 / 0 | +0.042 |
+| conventional lab | onr_cu | gpbo7 − random | 1 | +0.000 | 0 / 0 | +0.000 |
+
+**Why `gpbo7` did better on aluminum: it fails far less, so the same atomizer gives it many more alloys to test.**
+On seed 0 in the automated lab:
+
+| Seed 0, automated lab | random | old `gpbo` | `gpbo7` |
+|---|---|---|---|
+| designs started (one powder lot each) | 397 | 473 | 523 |
+| failed | 348 | 311 | 102 |
+| new alloys tested | 49 | 162 | 414 |
+| failed: powder / atomizing / print density | 200 / 28 / 77 | 162 / 33 / 77 | 23 / 15 / 55 |
+| first above 0, T1 reached, T2 reached (day) | 157, –, – | 178, –, – | 166, 271, 363 |
+
+- **Lots are the limit.** On seed 0 the atomizer made 400–520 lots in the year whatever the planner.
+- **`gpbo7` almost stopped making powder that fails.** It had 23 powder failures, against 162 and 200. The "made" classifier sees every lot, made or not.
+- **Fewer prints miss the bar.** The density bar is a constraint of its acquisition, and its density model learns from the misses as rows.
+- **So it tested 2.6 times as many alloys as old `gpbo`,** and its GP had that many more readings to learn strength and elongation from.
+
+**Its picks are at the settings' bounds, but its failures are not.** 97 % of its designs have a setting within 5 % of a bound, and 0.52 of their settings are at one. That is far more than random search (0.10) or old `gpbo` (0.15). Yet it fails far less.
+
+- **Step 1's concern does not recur.** `gpbo_ga`'s failures piled up in the corner where the twin's coarsening and flooding laws are unsourced. `gpbo7`'s failure model learned to avoid that corner.
+- **The bounds it does pick are mostly where the twin's laws put the optimum.** On seed 0 it picks the amplitude at its ceiling (66 % of picks), the superheat at its ceiling (49 %), the scan speed at its ceiling (74 %) and the hatch at its floor (61 %). High amplitude and superheat give finer powder and fewer cold melts in the twin.
+- So step 1 and step 2 together don't call for a trust region, and none was added.
+- What its picks at the bounds do measure is the twin's assumed laws there (step 1's table). The lab would need to confirm those before trusting the corner.
+
+**Its own best reading overshoots the truth.** `gpbo7`'s best measured utility at the year's end was 0.926, above each seed's oracle (0.871); the true best was 0.823 and (seed 3 not finished). With 400 alloys each read once with noise, the highest reading is mostly noise. The planner's own incumbent is the noisy-EI baseline, so this doesn't mislead its search. But a lab would pick its "best" alloy by that reading, so the rerun should also report the true utility of the alloy the planner would recommend.
+
+**Why copper didn't improve:**
+
+- `gpbo7`'s copper searches began only on day 274 (seed 0) and day 270 (seed 3), when the old planner's start had 3 tests. None of the designs from its searches finished in the year. On seed 0, 20 were in flight at the end and 7 had failed.
+- It also got fewer copper builds: 36 on seed 0, against old `gpbo`'s 98 and random search's 97. They came from 38 copper lots against 63 and 55, while its aluminum campaign made 523 lots against 473 and 397.
+- The two campaigns share the automated lab's stations (atomizer, EDM, tensile frames), so a busier aluminum campaign probably delayed copper. I have not checked this station by station.
+- A copper coupon needs a deposit, machining and a 30-day immersion, and the old start takes most of the year. One year can't show a copper planner's effect; the five-year rerun can.
+
+**The conventional lab** tests about 40 alloys a year. There `gpbo7` failed 1.5 designs per alloy tested, against random search's 8.1, and tested 45 and 33 alloys against random search's 11 and –. Its true best was level with random search's (seed 0: 0.780 against 0.738; seed 1: 0.723, random search not run). With so few tests the GP has little to learn from in one year.
+
+**Failures by step and settings at bounds** (aluminum, summed over seeds):
+
+Aluminum's failed designs by the step that ended them (sum over seeds):
+
+| Lab | Planner | atomize | powder | print: density | print: cracks | print: both | other |
+|---|---|---|---|---|---|---|---|
+| automated lab | old gpbo | 33 | 162 | 77 | 9 | 30 | 0 |
+| automated lab | gpbo7 | 15 | 23 | 55 | 3 | 6 | 0 |
+| automated lab | random | 113 | 993 | 449 | 92 | 200 | 0 |
+| conventional lab | gpbo7 | 20 | 37 | 34 | 12 | 11 | 0 |
+| conventional lab | random | 10 | 58 | 9 | 3 | 9 | 0 |
+
+Designs started with any setting within 5 % of a bound, designs in flight at the end, and CPU-h per seed:
+
+| Lab | Campaign | Planner | Any setting at a bound | In flight at the end | CPU-h per seed |
+|---|---|---|---|---|---|
+| automated lab | flaime_al | old gpbo | 0.75 | 0.0 | 0.63 |
+| automated lab | flaime_al | gpbo7 | 0.97 | 7.0 | 2.13 |
+| automated lab | flaime_al | random | 0.57 ± 0.02 | 0.0 ± 0.0 | 0.21, 0.24, 0.23, 0.24 |
+| automated lab | onr_cu | old gpbo | 0.47 | 14.0 | 0.63 |
+| automated lab | onr_cu | gpbo7 | 0.73 | 20.0 | 2.13 |
+| automated lab | onr_cu | random | 0.45 ± 0.04 | 19.0 ± 7.3 | 0.21, 0.24, 0.23, 0.24 |
+| conventional lab | flaime_al | gpbo7 | 0.67 ± 0.01 | 6.5 ± 2.1 | 0.43, 0.42 |
+| conventional lab | flaime_al | random | 0.68 | 1.0 | 0.23 |
+| conventional lab | onr_cu | gpbo7 | 0.40 ± 0.07 | 11.0 ± 0.0 | 0.43, 0.42 |
+| conventional lab | onr_cu | random | 0.47 | 6.0 | 0.23 |
+
+**Repeats.** No arm made a second powder lot of an aluminum composition it had already made (repeat share 0 for every arm). Copper's repeat lots are the lab's top-ups for large deposits, which `paired7.py` leaves out.
+
+**Searches and model updates** (from the decision logs):
+
+| Lab | Campaign | Planner | Searches a run | Per simulated day (run / last 60 days) | Median s a search | Picks with a setting at a bound | Updates |
+|---|---|---|---|---|---|---|---|
+| automated lab | flaime_al | gpbo7 | 254 | 1.19 / 1.60 | 18.3 | 0.99 | same 567, cond 514, fit 189 |
+| automated lab | onr_cu | gpbo7 | 26 | 0.46 / 0.43 | 9.0 | 0.88 | same 123, fit 29, cond 4 |
+| conventional lab | flaime_al | gpbo7 | 90 | 0.44 / 0.45 | 8.9 | 0.82 | same 615, cond 154, fit 126 |
+
+**Leave-one-out parity and feature importances at frozen points.** At three decisions of `gpbo7`'s seed 0 in the automated lab, [`points.py`](points.py) refits each quantity model on that decision's rows.
+
+- Each row is scored by BoTorch's leave-one-out (`gen_loo_cv_folds`, `batch_cross_validation`).
+- Importance is 1 / lengthscale of each input, normalised.
+- LOGO-CV holds out all rows of one composition. It scores about as LOO does, because nearly every row has its own composition.
+
+| Point | Rows (strength, porosity) | LOO R²: strength / elongation / porosity / cracks | LOO z-sd (1 is calibrated) | Top features |
+|---|---|---|---|---|
+| day 214 ([parity](points/paired_d214/vertical_flaime_al_gpbo7_s0_d00036_parity.png), [importance](points/paired_d214/vertical_flaime_al_gpbo7_s0_d00036_importance.png)) | 13, 31 | 0.32 / 0.14 / −0.16 / 0.06 | 1.4–2.2 | few rows; no clear driver |
+| day 270 ([parity](points/paired_d270/vertical_flaime_al_gpbo7_s0_d00108_parity.png), [importance](points/paired_d270/vertical_flaime_al_gpbo7_s0_d00108_importance.png)) | 88, 148 | 0.65 / 0.40 / 0.47 / 0.30 | 1.1–1.4 | strength: Mn, Sc, Cu; elongation: Mn; porosity: layer, power, hatch; cracks: Mg, Cu, Zr |
+
+
+![leave-one-out parity, day 270](points/paired_d270/vertical_flaime_al_gpbo7_s0_d00108_parity.png)
+
+![feature importance, day 270](points/paired_d270/vertical_flaime_al_gpbo7_s0_d00108_importance.png)
+
+- **Calibration improves as rows accumulate,** but the MAP GP stays overconfident (z-sd above 1).
+- **A reading of no cracks is a censored value treated as exact.** The section reports 0 below 0.02 mm/mm², and that enters the model as log(0.01), the column at −4.6 in the crack panel. A censored likelihood would be the correct model.
+
+**CPU-hours.** Measured: one year on this runner, one thread a run.
+
+| Lab | Planner | Seeds | CPU-h a run | 12 seeds | 16 seeds |
+|---|---|---|---|---|---|
+| automated lab | random | 0, 1, 2, 3 | 0.21, 0.24, 0.23, 0.24 | 2.8 | 3.7 |
+| automated lab | old gpbo | 0 | 0.63 | 7.5 | 10.1 |
+| automated lab | gpbo7 | 0 | 2.13 | 25.6 | 34.2 |
+| conventional lab | random | 0 | 0.23 | 2.7 | 3.6 |
+| conventional lab | gpbo7 | 0, 1 | 0.43, 0.42 | 5.1 | 6.9 |
+
+The full rerun is 16 seeds, both labs and five years. Projected with [`cost7.py`](cost7.py) (assumptions in [`paired/cost7.md`](paired/cost7.md)):
+
+| Run | CPU-h, year 1 (searches / engine) | Years 2-5: searches, refits (h) | Five years (h) | `saasbo7`, year 1 (h) |
+|---|---|---|---|---|
+| automated lab, s0 | 2.13 (1.90 / 0.23) | 151.4, 15.7 | 170.2 | 56.5 |
+| conventional lab, s0 | 0.43 (0.21 / 0.23) | 1.5, 0.0 | 2.9 | 2.2 |
+| conventional lab, s1 | 0.43 (0.20 / 0.23) | 1.3, 0.0 | 2.7 | 2.1 |
+
+- **`gpbo7` in the automated lab:** about 170–170 h a seed for five years, or about 2,724 h for 16 seeds. That is far below round 6's 14,000–48,000 h a run, which assumed failures as GP rows and a refit every 4 rows.
+  - Searches make up most of it. The search rate stays at the end of year 1's (about 580 a year), and each search's CPU grows about linearly with rows.
+  - Refits at 10 % growth add about 16 h.
+- **Cheaper levers for the rerun:** more picks per search (each search now gives 3), a cap on the baseline rows the acquisition carries, or SAAS's search only where rows are few.
+- **`gpbo7` in the conventional lab:** about 3 h a seed for five years.
+- **`saasbo7`:** about 56 h a seed for one year in the automated lab, and about 2 h in the conventional lab.
+  - Five years in the automated lab is not practical as it stands. A NUTS fit took 222 CPU s at 327 rows and grows about as rows³, and its search costs 16 times `gpbo7`'s at 150 rows, more with more rows.
+  - It needs a switch to the MAP GP past a few hundred rows, as round 6's `saasbo` switched at 898 results.
+  - In the conventional lab it is affordable as it is.
+- **Random search:** about 0.2 h a seed a year, the engine alone.
+
+## Acceptance items (issues 593 and 594)
+
+Each row is one of the two audits' checklist items for a new planner, judged for `gpbo7` (and `saasbo7` where it
+differs). "Passes" means a test in `twin/tests/` or a count below shows it; "partly" says what is missing.
+
+### Issue 593's checklist (14 items)
+
+| # | Item | `gpbo7` | Evidence |
+|---|---|---|---|
+| 1 | Acquisition gap to a strong reference search, with times | partly | Step 4, with times: ahead of pymoo's `MixedVariableGA` (alone and polished) at the three early frozen points; behind by 0.9–1.3 in log acquisition at day 270 at its own budget; level at day 333. Neither search converges late in the year (three seeds differ by up to 1.4) ([`points/`](points/), [`search_budget/`](search_budget/)) |
+| 2 | Every design meets every limit exactly; element order changes nothing | passes | Every pick goes through `Domain.make_exact` and `check_exact`; the mineral-burden cap is an exact limit (`test_mbs_cap_is_exact_and_matches_the_planners_rule`). `test_acqopt591.py`: `test_returned_designs_meet_every_limit_exactly`, `test_element_order_never_changes_a_result` |
+| 3 | Each model holds every result; new rows change it | passes | `test_models_keep_every_row` (700 rows in, 700 in the model), `test_refit_at_growing_intervals_and_condition_in_between` |
+| 4 | Every failure reaches the model, or the report says why not | partly | Aluminum: every lot, made or not, trains the "made" classifier; a build that missed the density gate is a row of porosity and cracks (`test_failures_go_where_they_have_measurements`). Copper: a stopped coupon's density and cracks are rows, but its interim corrosion readings are not a censored row of the rate model |
+| 5 | Each row carries the settings its result was made at | passes | Rows take the lot's own atomizer settings and the part's own print or deposit settings (`test_copper_model_inputs_are_the_settings_of_the_tested_deposit`) |
+| 6 | Pending from the engine by design id; none without work; modeled | passes | `work_state` (engine pending, by id); `X_pending` in qLogNEI; `test_a_design_the_planner_gave_up_on_is_no_longer_pending`, `test_an_admitted_design_is_kept_away_from_in_the_next_view` |
+| 7 | Noise-free utility ranks alloys as the score does; constants sourced | aluminum passes; copper partly | Aluminum's utility is the score's rule on the planner's readings. Copper: Spearman 0.88–0.94 against the score with noise-free readings (0.70–0.78 before), not 1. The reference 6.65 is the score's own constant (flagged in step 6) |
+| 8 | No hidden truth; a sealed-truth test passes | passes, one flag | `test_new_planners_never_reach_the_truth`, `test_gpbo7_runs_on_a_view_with_no_campaign_behind_it`. Flag: copper's stated reference 6.65 |
+| 9 | Departures from the method listed; unit test against the reference on a toy problem; fallback rates | partly | Departures listed after these tables. No toy-problem test against `optimize_acqf`. Fallback: the old planner's start until three tests (`old_start` in the counts) |
+| 10 | Fixed base samples; repeated picks agree; log-EI; noise-aware incumbent | passes | qLogNEI with a seeded `SobolQMCNormalSampler` (128 samples), the noisy baseline as incumbent; the resume test gives the same picks |
+| 11 | Fair starts, settings freedom, fidelity, thinking time, decision delays | partly | Same start as old `gpbo` (its own start until three tests) and the same settings freedom. Thinking time is charged by its own laws (`think6`), and its daily plan is a decision delay old `gpbo` doesn't have. Random search charges none. No generated table |
+| 12 | Random search over the same space, at least 12 paired seeds, censored days to target | partly | Random search is in, over the same constrained space, in both labs. Only 2 paired seeds of `gpbo7` per lab (a check, step 8). Days to T1 and T2 are censored at the horizon in `paired7.py` |
+| 13 | Reproduces from its seed; resumes to the same row | partly | Resumes from a `ckpt6` pickle to the same picks (test). GP runs do not reproduce across CPU models (old `gpbo`: 0.665 here, 0.783 on a 7763) |
+| 14 | Each item a test that runs in seconds | partly | 22 tests in `test_round7.py` (about 2 minutes, NUTS included); items 11 and 12 are not tests |
+
+### Issue 594's checklist (11 items)
+
+| # | Item | `gpbo7` | Evidence |
+|---|---|---|---|
+| 1 | Inputs are what was made | passes | As 593's item 5; with `a7.lots` two lots of one alloy at different settings are two designs (`test_a7_lots_a_repeat_at_new_settings_is_printed_at_them`) |
+| 2 | Failures end pending work | passes | As 593's item 6; designs in flight at the year's end are designs with engine work (table above) |
+| 3 | No accidental repeats | passes | No arm made a second powder lot of an aluminum composition (repeat share 0 in every run, step 8); copper's repeats are the lab's top-ups for large deposits |
+| 4 | Every result reaches the model; no cap, stale cache, swallowed error, two-row hyperparameters | partly | No cap (test); hyperparameters refit at every new row below 8 rows. The daily plan offers picks up to a day old, by design. The "made" classifier swallows a fit error and keeps its unfitted state; a failed conditioning rebuilds with the old hyperparameters (logged) |
+| 5 | The acquisition is optimized and checked | partly | Checked at frozen points against `MixedVariableGA` (593's item 1), but not converged late in the year; qLogNEI with fixed base samples (593's item 10); picks in a decision are taken in turn, each earlier pick in `X_pending` |
+| 6 | No leaks | passes, one flag | As 593's item 8; `gpbo7` uses no proxy and no simulator node |
+| 7 | Fair against the other arms; crashed seeds count as failures | partly | As 593's item 11; `paired7.py` counts a crashed run as best utility 0 (`test_a_crashed_seed_counts_as_a_failure`) |
+| 8 | Search space traced; every bound enforced | partly | The space is `spaces.py`'s, every limit exact. Copper's 1,250 °C liquidus cap is a black-box constraint that only the funnel's screen applies, so `gpbo7` can still make copper designs that never score (594's B12) |
+| 9 | Keeps working to the horizon | passes for aluminum | Aluminum's searches go on to the year's end in every run (decision logs). Copper's last search on seed 0 in the automated lab was on day 331, with 20 designs in flight to the end |
+| 10 | Targets per seed at tuned settings; no run beats the oracle | passes | `targets7.py` (each seed's own T1, T2 and oracle at 400 settings); `paired7.py` checks every run-campaign against its seed's oracle and none is above it (step 8) |
+| 11 | Departures, each with a one-seed ablation | partly | Ablations at frozen points, not campaigns: the search (step 4), the refit schedule (step 5), SAAS against MAP (step 3), copper's rule (step 6). No campaign ablation of the daily plan or of the "made" model |
+
+**Departures from a plain BoTorch loop** (`qLogNoisyExpectedImprovement` maximised by `optimize_acqf`), each with
+its reason:
+
+1. **The search** is a GA plus BoTorch's gradient polish (`acqopt.optimize`), not `optimize_acqf` alone. The space
+   has semicontinuous amounts, an element count and caps on amount × presence, which `optimize_acqf`'s linear
+   constraints and `optimize_acqf_mixed_alternating` can't express (step 4).
+2. **The acquisition** is log qLogNEI + log P(made) − log cost. It is EI per dollar on designs the lab can make; the
+   cost is the thin wrapper asked for.
+3. **Refits:** hyperparameters are refit at every 10 % more rows, with `condition_on_observations` in between
+   (step 5).
+4. **The daily plan:** a search's picks are offered for a day, less any started since (step 2).
+5. **The old planner's start** runs until three tests, as old `gpbo`'s does.
+6. **Copper's long-term rate** comes from the lab's film law fitted to each coupon's readings (step 6).
+7. **A reading of no cracks** enters as log(0.01): a censored value treated as exact (step 8).

@@ -1,0 +1,2288 @@
+{
+ "runs": [
+  {
+   "name": "conventional_gpbo7_s0",
+   "lab": "conventional",
+   "policy": "gpbo7",
+   "seed": 0,
+   "status": "done",
+   "queue": {
+    "status": "done",
+    "start": "14:33:15",
+    "end": "15:06:33",
+    "watched": true
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.7802379562041188,
+     "n_tested": 45,
+     "n_started": 104,
+     "n_results": 45,
+     "n_failed": 51,
+     "n_inflight": 8,
+     "n_lots": 104,
+     "failed_per_tested": 1.1333333333333333,
+     "lots_per_tested": 2.311111111111111,
+     "bound_share": 0.15625,
+     "any_bound_share": 0.6634615384615384,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7723,
+     "T2_seed": 0.8219,
+     "oracle_seed": 0.8714,
+     "above_oracle": false,
+     "T1_day_seed": 346.4,
+     "T2_day_seed": null,
+     "T1_day_r6": 123.4,
+     "T2_day_r6": 242.4,
+     "first_above_0": 123.4,
+     "policy_counts": {
+      "decisions": 86,
+      "picks": 258,
+      "polished": 255,
+      "ga_only": 3,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 407438,
+      "failed": 51,
+      "inflight": 10,
+      "stale_private": 0,
+      "fit": 52,
+      "cond": 78,
+      "rebuild": 0,
+      "made_fit": 9,
+      "old_start": 689,
+      "replan_held": 22
+     },
+     "decisions": {
+      "searches": 86,
+      "first_day": 179.5417,
+      "last_day": 364.5417,
+      "per_day": 0.4648648648648649,
+      "per_day_last60": 0.4666666666666667,
+      "wall_s_median": 8.71755,
+      "updates": {
+       "fit": 61,
+       "same": 291,
+       "cond": 78
+      },
+      "pick_edge_share": 0.810077519379845
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 0,
+     "n_started": 20,
+     "n_results": 0,
+     "n_failed": 9,
+     "n_inflight": 11,
+     "n_lots": 20,
+     "failed_per_tested": null,
+     "lots_per_tested": null,
+     "bound_share": 0.08333333333333333,
+     "any_bound_share": 0.35,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.5692,
+     "T2_seed": 0.6634,
+     "oracle_seed": 0.7577,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 0,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0,
+      "fit": 0,
+      "cond": 0,
+      "rebuild": 0,
+      "made_fit": 0,
+      "old_start": 1702
+     },
+     "decisions": null
+    }
+   },
+   "cpu_s": 1553.9,
+   "wall_s": 1923.7,
+   "run_id": "r6c_conventional_external_gpbo7_generous_s0",
+   "al_failed_by_step": {
+    "atomize": 8,
+    "print: both": 4,
+    "powder": 18,
+    "print: cracks": 4,
+    "print: density": 17
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 16,
+    "print: density | settings": 11,
+    "print: density | scatter": 6,
+    "atomize | composition": 4,
+    "atomize | chance": 3,
+    "print: both | composition": 3,
+    "powder | chance": 2,
+    "print: cracks | composition": 2,
+    "atomize | settings": 1,
+    "print: both | settings": 1,
+    "print: cracks | scatter": 1,
+    "print: cracks | settings": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 19,
+    "cracks": 8,
+    "above 0": 17,
+    "burden or strength": 1
+   }
+  },
+  {
+   "name": "conventional_gpbo7_s1",
+   "lab": "conventional",
+   "policy": "gpbo7",
+   "seed": 1,
+   "status": "done",
+   "queue": {
+    "status": "done",
+    "start": "14:34:15",
+    "end": "15:06:53",
+    "watched": true
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.7225448519418854,
+     "n_tested": 33,
+     "n_started": 102,
+     "n_results": 34,
+     "n_failed": 63,
+     "n_inflight": 5,
+     "n_lots": 102,
+     "failed_per_tested": 1.9090909090909092,
+     "lots_per_tested": 3.090909090909091,
+     "bound_share": 0.15931372549019607,
+     "any_bound_share": 0.6764705882352942,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7375,
+     "T2_seed": 0.7813,
+     "oracle_seed": 0.8252,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": 242.442,
+     "T2_day_r6": 280.4,
+     "first_above_0": 204.4,
+     "policy_counts": {
+      "decisions": 93,
+      "picks": 279,
+      "polished": 278,
+      "ga_only": 1,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 443382,
+      "failed": 63,
+      "inflight": 8,
+      "stale_private": 0,
+      "fit": 54,
+      "cond": 76,
+      "rebuild": 0,
+      "made_fit": 11,
+      "old_start": 583,
+      "replan_held": 28
+     },
+     "decisions": {
+      "searches": 93,
+      "first_day": 144.5417,
+      "last_day": 364.5833,
+      "per_day": 0.4226473539548885,
+      "per_day_last60": 0.43333333333333335,
+      "wall_s_median": 9.0188,
+      "updates": {
+       "fit": 65,
+       "same": 324,
+       "cond": 76
+      },
+      "pick_edge_share": 0.8279569892473119
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 1,
+     "n_started": 20,
+     "n_results": 2,
+     "n_failed": 7,
+     "n_inflight": 11,
+     "n_lots": 20,
+     "failed_per_tested": 7.0,
+     "lots_per_tested": 20.0,
+     "bound_share": 0.09166666666666667,
+     "any_bound_share": 0.45,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.5429,
+     "T2_seed": 0.6657,
+     "oracle_seed": 0.7886,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 0,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0,
+      "fit": 0,
+      "cond": 0,
+      "rebuild": 0,
+      "made_fit": 0,
+      "old_start": 1840
+     },
+     "decisions": null
+    }
+   },
+   "cpu_s": 1531.3,
+   "wall_s": 1891.1,
+   "run_id": "r6c_conventional_external_gpbo7_generous_s1",
+   "al_failed_by_step": {
+    "powder": 19,
+    "print: density": 17,
+    "atomize": 12,
+    "print: both": 7,
+    "print: cracks": 8
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 16,
+    "print: density | settings": 14,
+    "atomize | composition": 8,
+    "print: cracks | composition": 6,
+    "print: both | composition": 5,
+    "atomize | chance": 4,
+    "powder | chance": 3,
+    "print: density | composition": 2,
+    "print: both | settings": 2,
+    "print: cracks | scatter": 2,
+    "print: density | scatter": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 17,
+    "above 0": 10,
+    "cracks": 6,
+    "burden or strength": 1
+   }
+  },
+  {
+   "name": "conventional_gpbo_s0",
+   "lab": "conventional",
+   "policy": "gpbo",
+   "seed": 0,
+   "status": "running",
+   "queue": {
+    "status": "running",
+    "start": "15:06:53"
+   },
+   "campaigns": {}
+  },
+  {
+   "name": "conventional_random_uniform_s0",
+   "lab": "conventional",
+   "policy": "random_uniform",
+   "seed": 0,
+   "status": "done",
+   "queue": {
+    "status": "done",
+    "start": "14:11:59",
+    "end": "14:33:15",
+    "watched": true
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.7383955222738199,
+     "n_tested": 11,
+     "n_started": 101,
+     "n_results": 11,
+     "n_failed": 89,
+     "n_inflight": 1,
+     "n_lots": 101,
+     "failed_per_tested": 8.090909090909092,
+     "lots_per_tested": 9.181818181818182,
+     "bound_share": 0.1150990099009901,
+     "any_bound_share": 0.6831683168316832,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7723,
+     "T2_seed": 0.8219,
+     "oracle_seed": 0.8714,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": 249.4,
+     "T2_day_r6": 249.4,
+     "first_above_0": 249.4,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 5046,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 2,
+     "n_started": 17,
+     "n_results": 2,
+     "n_failed": 9,
+     "n_inflight": 6,
+     "n_lots": 17,
+     "failed_per_tested": 4.5,
+     "lots_per_tested": 8.5,
+     "bound_share": 0.1372549019607843,
+     "any_bound_share": 0.47058823529411764,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.5692,
+     "T2_seed": 0.6634,
+     "oracle_seed": 0.7577,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 4752,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null
+    }
+   },
+   "cpu_s": 810.2,
+   "wall_s": 1202.5,
+   "run_id": "r6c_conventional_external_random_uniform_generous_s0",
+   "al_failed_by_step": {
+    "atomize": 10,
+    "powder": 58,
+    "print: both": 9,
+    "print: density": 9,
+    "print: cracks": 3
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 57,
+    "print: both | composition": 9,
+    "print: density | settings": 6,
+    "atomize | composition": 5,
+    "atomize | chance": 3,
+    "print: cracks | composition": 3,
+    "atomize | settings": 2,
+    "print: density | scatter": 2,
+    "powder | chance": 1,
+    "print: density | composition": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 6,
+    "burden or strength": 2,
+    "cracks": 1,
+    "above 0": 2
+   }
+  },
+  {
+   "name": "conventional_random_uniform_s1",
+   "lab": "conventional",
+   "policy": "random_uniform",
+   "seed": 1,
+   "status": "running",
+   "queue": {
+    "status": "running",
+    "start": "15:12:33"
+   },
+   "campaigns": {}
+  },
+  {
+   "name": "vertical_gpbo7_s0",
+   "lab": "vertical",
+   "policy": "gpbo7",
+   "seed": 0,
+   "status": "done",
+   "queue": {
+    "status": "done",
+    "start": "12:25:30",
+    "end": "15:12:33",
+    "watched": true
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.8229602403598625,
+     "n_tested": 414,
+     "n_started": 523,
+     "n_results": 414,
+     "n_failed": 102,
+     "n_inflight": 7,
+     "n_lots": 523,
+     "failed_per_tested": 0.2463768115942029,
+     "lots_per_tested": 1.2632850241545894,
+     "bound_share": 0.5219885277246654,
+     "any_bound_share": 0.9674952198852772,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7723,
+     "T2_seed": 0.8219,
+     "oracle_seed": 0.8714,
+     "above_oracle": false,
+     "T1_day_seed": 270.62,
+     "T2_day_seed": 362.567,
+     "T1_day_r6": 165.65,
+     "T2_day_r6": 183.442,
+     "first_above_0": 165.65,
+     "policy_counts": {
+      "decisions": 254,
+      "picks": 762,
+      "polished": 743,
+      "ga_only": 19,
+      "none": 0,
+      "off_grid": 4,
+      "evals": 1192536,
+      "failed": 102,
+      "inflight": 13,
+      "stale_private": 0,
+      "fit": 162,
+      "cond": 514,
+      "rebuild": 0,
+      "made_fit": 27,
+      "old_start": 603,
+      "replan_held": 1186
+     },
+     "decisions": {
+      "searches": 254,
+      "first_day": 150.6667,
+      "last_day": 364.875,
+      "per_day": 1.1857617095135902,
+      "per_day_last60": 1.6,
+      "wall_s_median": 18.254849999999998,
+      "updates": {
+       "fit": 189,
+       "same": 567,
+       "cond": 514
+      },
+      "pick_edge_share": 0.9908136482939632
+     }
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 1,
+     "n_started": 30,
+     "n_results": 3,
+     "n_failed": 7,
+     "n_inflight": 20,
+     "n_lots": 38,
+     "failed_per_tested": 7.0,
+     "lots_per_tested": 38.0,
+     "bound_share": 0.2388888888888889,
+     "any_bound_share": 0.7333333333333333,
+     "repeat_lot_share": 0.21052631578947367,
+     "T1_seed": 0.5692,
+     "T2_seed": 0.6634,
+     "oracle_seed": 0.7577,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 26,
+      "picks": 78,
+      "polished": 75,
+      "ga_only": 3,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 113243,
+      "failed": 8,
+      "inflight": 19,
+      "stale_private": 0,
+      "fit": 23,
+      "cond": 4,
+      "rebuild": 0,
+      "made_fit": 6,
+      "old_start": 2011,
+      "replan_held": 47
+     },
+     "decisions": {
+      "searches": 26,
+      "first_day": 274.4583,
+      "last_day": 331.2083,
+      "per_day": 0.4581497797356828,
+      "per_day_last60": 0.43333333333333335,
+      "wall_s_median": 9.000350000000001,
+      "updates": {
+       "fit": 29,
+       "same": 123,
+       "cond": 4
+      },
+      "pick_edge_share": 0.8846153846153846
+     }
+    }
+   },
+   "cpu_s": 7684.8,
+   "wall_s": 9967.4,
+   "run_id": "r6c_vertical_parallel_gpbo7_generous_s0",
+   "al_failed_by_step": {
+    "atomize": 15,
+    "print: cracks": 3,
+    "powder": 23,
+    "print: both": 6,
+    "print: density": 55
+   },
+   "al_failed_by_step_cause": {
+    "print: density | settings": 41,
+    "powder | settings": 16,
+    "print: density | scatter": 13,
+    "atomize | composition": 10,
+    "powder | chance": 7,
+    "print: both | composition": 6,
+    "atomize | chance": 4,
+    "print: cracks | composition": 3,
+    "atomize | settings": 1,
+    "print: density | other": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 102,
+    "above 0": 221,
+    "cracks": 86,
+    "burden or strength": 5
+   }
+  },
+  {
+   "name": "vertical_gpbo7_s1",
+   "lab": "vertical",
+   "policy": "gpbo7",
+   "seed": 1,
+   "status": "stopped",
+   "queue": {
+    "status": "stopped",
+    "why": "paused at day 289.6 at 13:51 UTC; ended at 14:44 UTC without a row (no time to finish)"
+   },
+   "campaigns": {},
+   "why": "paused at day 289.6 at 13:51 UTC to give the conventional lab's runs CPU; ended at 14:44 UTC (no time to finish)",
+   "partial": {
+    "flaime_al": {
+     "day": 290.625,
+     "best_obs": 0.9549664302766265,
+     "searches": 196,
+     "n_tested": 272
+    }
+   }
+  },
+  {
+   "name": "vertical_gpbo7_s2",
+   "lab": "vertical",
+   "policy": "gpbo7",
+   "seed": 2,
+   "status": "stopped",
+   "queue": {
+    "status": "stopped",
+    "why": "paused at day 299.1 at 13:51 UTC; ended at 14:44 UTC without a row (no time to finish)"
+   },
+   "campaigns": {},
+   "why": "paused at day 299.1 at 13:51 UTC to give the conventional lab's runs CPU; ended at 14:44 UTC (no time to finish)",
+   "partial": {
+    "flaime_al": {
+     "day": 300.125,
+     "best_obs": 0.9355747790465736,
+     "searches": 196,
+     "n_tested": 217
+    }
+   }
+  },
+  {
+   "name": "vertical_gpbo7_s3",
+   "lab": "vertical",
+   "policy": "gpbo7",
+   "seed": 3,
+   "status": "running",
+   "queue": {
+    "status": "running",
+    "start": "12:25:30"
+   },
+   "campaigns": {}
+  },
+  {
+   "name": "vertical_gpbo_s0",
+   "lab": "vertical",
+   "policy": "gpbo",
+   "seed": 0,
+   "status": "done",
+   "queue": {},
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.6653638756639602,
+     "n_tested": 162,
+     "n_started": 473,
+     "n_results": 162,
+     "n_failed": 311,
+     "n_inflight": 0,
+     "n_lots": 473,
+     "failed_per_tested": 1.9197530864197532,
+     "lots_per_tested": 2.919753086419753,
+     "bound_share": 0.15169133192389006,
+     "any_bound_share": 0.7547568710359408,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7723,
+     "T2_seed": 0.8219,
+     "oracle_seed": 0.8714,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": 178.4,
+     "T2_day_r6": 178.4,
+     "first_above_0": 178.4,
+     "policy_counts": {},
+     "decisions": null
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 10,
+     "n_started": 40,
+     "n_results": 11,
+     "n_failed": 15,
+     "n_inflight": 14,
+     "n_lots": 63,
+     "failed_per_tested": 1.5,
+     "lots_per_tested": 6.3,
+     "bound_share": 0.10416666666666666,
+     "any_bound_share": 0.475,
+     "repeat_lot_share": 0.36507936507936506,
+     "T1_seed": 0.5692,
+     "T2_seed": 0.6634,
+     "oracle_seed": 0.7577,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {},
+     "decisions": null
+    }
+   },
+   "cpu_s": 2261.5,
+   "wall_s": 1608.7,
+   "run_id": "r6c_vertical_parallel_gpbo_generous_s0",
+   "al_failed_by_step": {
+    "atomize": 33,
+    "print: cracks": 9,
+    "powder": 162,
+    "print: both": 30,
+    "print: density": 77
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 155,
+    "print: density | settings": 39,
+    "print: both | composition": 30,
+    "atomize | composition": 26,
+    "print: density | composition": 23,
+    "print: density | scatter": 14,
+    "print: cracks | composition": 7,
+    "powder | chance": 7,
+    "atomize | chance": 5,
+    "atomize | settings": 2,
+    "print: cracks | scatter": 2,
+    "print: density | other": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 84,
+    "above 0": 42,
+    "cracks": 32,
+    "burden or strength": 4
+   }
+  },
+  {
+   "name": "vertical_gpbo_s3",
+   "lab": "vertical",
+   "policy": "gpbo",
+   "seed": 3,
+   "status": "running",
+   "queue": {
+    "status": "running",
+    "start": "15:06:33"
+   },
+   "campaigns": {}
+  },
+  {
+   "name": "vertical_random_uniform_s0",
+   "lab": "vertical",
+   "policy": "random_uniform",
+   "seed": 0,
+   "status": "done",
+   "queue": {},
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.5201811406103943,
+     "n_tested": 49,
+     "n_started": 397,
+     "n_results": 49,
+     "n_failed": 348,
+     "n_inflight": 0,
+     "n_lots": 397,
+     "failed_per_tested": 7.1020408163265305,
+     "lots_per_tested": 8.10204081632653,
+     "bound_share": 0.10579345088161209,
+     "any_bound_share": 0.5969773299748111,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7723,
+     "T2_seed": 0.8219,
+     "oracle_seed": 0.8714,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": 204.623,
+     "T2_day_r6": null,
+     "first_above_0": 156.65,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 10680,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 8,
+     "n_started": 45,
+     "n_results": 8,
+     "n_failed": 9,
+     "n_inflight": 28,
+     "n_lots": 55,
+     "failed_per_tested": 1.125,
+     "lots_per_tested": 6.875,
+     "bound_share": 0.10740740740740742,
+     "any_bound_share": 0.4888888888888889,
+     "repeat_lot_share": 0.18181818181818182,
+     "T1_seed": 0.5692,
+     "T2_seed": 0.6634,
+     "oracle_seed": 0.7577,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 10398,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null
+    }
+   },
+   "cpu_s": 752.6,
+   "wall_s": 1018.5,
+   "run_id": "r6c_vertical_parallel_random_uniform_generous_s0",
+   "al_failed_by_step": {
+    "atomize": 28,
+    "powder": 200,
+    "print: both": 25,
+    "print: density": 77,
+    "print: cracks": 18
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 194,
+    "print: density | settings": 52,
+    "print: both | composition": 22,
+    "atomize | composition": 18,
+    "print: cracks | composition": 16,
+    "print: density | composition": 14,
+    "print: density | scatter": 11,
+    "atomize | chance": 8,
+    "powder | chance": 6,
+    "atomize | settings": 2,
+    "print: both | settings": 2,
+    "print: cracks | scatter": 2,
+    "print: both | other": 1
+   },
+   "al_results_by_reason": {
+    "burden or strength": 2,
+    "density bar": 39,
+    "above 0": 5,
+    "cracks": 3
+   }
+  },
+  {
+   "name": "vertical_random_uniform_s1",
+   "lab": "vertical",
+   "policy": "random_uniform",
+   "seed": 1,
+   "status": "done",
+   "queue": {
+    "status": "done",
+    "start": "13:51:19",
+    "rc": 0,
+    "wall_min": 20.7,
+    "end": "14:11:59"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.7195727095195809,
+     "n_tested": 89,
+     "n_started": 686,
+     "n_results": 89,
+     "n_failed": 597,
+     "n_inflight": 0,
+     "n_lots": 686,
+     "failed_per_tested": 6.707865168539326,
+     "lots_per_tested": 7.707865168539326,
+     "bound_share": 0.09584548104956268,
+     "any_bound_share": 0.5481049562682215,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7375,
+     "T2_seed": 0.7813,
+     "oracle_seed": 0.8252,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": 137.644,
+     "T2_day_r6": 201.597,
+     "first_above_0": 137.644,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 15156,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 41,
+     "n_started": 74,
+     "n_results": 41,
+     "n_failed": 17,
+     "n_inflight": 16,
+     "n_lots": 87,
+     "failed_per_tested": 0.4146341463414634,
+     "lots_per_tested": 2.1219512195121952,
+     "bound_share": 0.10360360360360361,
+     "any_bound_share": 0.44594594594594594,
+     "repeat_lot_share": 0.14942528735632185,
+     "T1_seed": 0.5429,
+     "T2_seed": 0.6657,
+     "oracle_seed": 0.7886,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 15037,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null
+    }
+   },
+   "cpu_s": 871.4,
+   "wall_s": 1133.9,
+   "run_id": "r6c_vertical_parallel_random_uniform_generous_s1",
+   "al_failed_by_step": {
+    "print: density": 163,
+    "powder": 299,
+    "atomize": 33,
+    "print: cracks": 23,
+    "print: both": 79
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 292,
+    "print: density | settings": 110,
+    "print: both | composition": 71,
+    "print: density | composition": 35,
+    "atomize | composition": 24,
+    "print: cracks | composition": 21,
+    "print: density | scatter": 18,
+    "atomize | chance": 8,
+    "powder | chance": 7,
+    "print: both | settings": 5,
+    "print: both | scatter": 3,
+    "print: cracks | scatter": 2,
+    "atomize | settings": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 59,
+    "cracks": 11,
+    "burden or strength": 8,
+    "above 0": 11
+   }
+  },
+  {
+   "name": "vertical_random_uniform_s2",
+   "lab": "vertical",
+   "policy": "random_uniform",
+   "seed": 2,
+   "status": "done",
+   "queue": {
+    "status": "done",
+    "start": "13:51:19",
+    "rc": 0,
+    "wall_min": 20.3,
+    "end": "14:11:39"
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.38688049586877366,
+     "n_tested": 62,
+     "n_started": 468,
+     "n_results": 62,
+     "n_failed": 406,
+     "n_inflight": 0,
+     "n_lots": 468,
+     "failed_per_tested": 6.548387096774194,
+     "lots_per_tested": 7.548387096774194,
+     "bound_share": 0.09935897435897435,
+     "any_bound_share": 0.5662393162393162,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.7564,
+     "T2_seed": 0.8139,
+     "oracle_seed": 0.8714,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": 295.65,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 11346,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 10,
+     "n_started": 45,
+     "n_results": 10,
+     "n_failed": 14,
+     "n_inflight": 21,
+     "n_lots": 58,
+     "failed_per_tested": 1.4,
+     "lots_per_tested": 5.8,
+     "bound_share": 0.10370370370370371,
+     "any_bound_share": 0.4666666666666667,
+     "repeat_lot_share": 0.22413793103448276,
+     "T1_seed": 0.5921,
+     "T2_seed": 0.6771,
+     "oracle_seed": 0.7621,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 10339,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null
+    }
+   },
+   "cpu_s": 846.7,
+   "wall_s": 1102.8,
+   "run_id": "r6c_vertical_parallel_random_uniform_generous_s2",
+   "al_failed_by_step": {
+    "atomize": 18,
+    "powder": 240,
+    "print: both": 35,
+    "print: density": 90,
+    "print: cracks": 23
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 238,
+    "print: density | settings": 51,
+    "print: both | composition": 34,
+    "print: cracks | composition": 20,
+    "print: density | composition": 19,
+    "print: density | scatter": 18,
+    "atomize | composition": 14,
+    "atomize | chance": 4,
+    "print: cracks | scatter": 3,
+    "powder | chance": 2,
+    "print: density | other": 2,
+    "print: both | scatter": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 44,
+    "cracks": 5,
+    "burden or strength": 8,
+    "above 0": 5
+   }
+  },
+  {
+   "name": "vertical_random_uniform_s3",
+   "lab": "vertical",
+   "policy": "random_uniform",
+   "seed": 3,
+   "status": "done",
+   "queue": {
+    "status": "done",
+    "start": "14:11:39",
+    "end": "14:34:15",
+    "watched": true
+   },
+   "campaigns": {
+    "flaime_al": {
+     "best_true": 0.6882704140451152,
+     "n_tested": 68,
+     "n_started": 564,
+     "n_results": 68,
+     "n_failed": 496,
+     "n_inflight": 0,
+     "n_lots": 564,
+     "failed_per_tested": 7.294117647058823,
+     "lots_per_tested": 8.294117647058824,
+     "bound_share": 0.10172872340425532,
+     "any_bound_share": 0.5673758865248227,
+     "repeat_lot_share": 0.0,
+     "T1_seed": 0.837,
+     "T2_seed": 0.8679,
+     "oracle_seed": 0.8989,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": 211.788,
+     "T2_day_r6": 217.525,
+     "first_above_0": 200.4,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 13539,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null
+    },
+    "onr_cu": {
+     "best_true": 0.0,
+     "n_tested": 37,
+     "n_started": 65,
+     "n_results": 37,
+     "n_failed": 17,
+     "n_inflight": 11,
+     "n_lots": 87,
+     "failed_per_tested": 0.4594594594594595,
+     "lots_per_tested": 2.3513513513513513,
+     "bound_share": 0.07948717948717948,
+     "any_bound_share": 0.4,
+     "repeat_lot_share": 0.25287356321839083,
+     "T1_seed": 0.6435,
+     "T2_seed": 0.7091,
+     "oracle_seed": 0.7748,
+     "above_oracle": false,
+     "T1_day_seed": null,
+     "T2_day_seed": null,
+     "T1_day_r6": null,
+     "T2_day_r6": null,
+     "first_above_0": null,
+     "policy_counts": {
+      "decisions": 0,
+      "picks": 13245,
+      "polished": 0,
+      "ga_only": 0,
+      "none": 0,
+      "off_grid": 0,
+      "evals": 0,
+      "failed": 0,
+      "inflight": 0,
+      "stale_private": 0
+     },
+     "decisions": null
+    }
+   },
+   "cpu_s": 861.3,
+   "wall_s": 1270.3,
+   "run_id": "r6c_vertical_parallel_random_uniform_generous_s3",
+   "al_failed_by_step": {
+    "powder": 254,
+    "atomize": 34,
+    "print: both": 61,
+    "print: density": 119,
+    "print: cracks": 28
+   },
+   "al_failed_by_step_cause": {
+    "powder | settings": 247,
+    "print: density | settings": 72,
+    "print: both | composition": 58,
+    "print: cracks | composition": 26,
+    "print: density | composition": 25,
+    "print: density | scatter": 21,
+    "atomize | composition": 19,
+    "atomize | chance": 8,
+    "atomize | settings": 7,
+    "powder | chance": 7,
+    "print: cracks | scatter": 2,
+    "print: both | settings": 2,
+    "print: both | other": 1,
+    "print: density | other": 1
+   },
+   "al_results_by_reason": {
+    "density bar": 53,
+    "cracks": 7,
+    "burden or strength": 4,
+    "above 0": 4
+   }
+  }
+ ],
+ "agg": {
+  "vertical|flaime_al|gpbo": {
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.6653638756639602,
+    "sd": null,
+    "per_seed": [
+     0.6653638756639602
+    ]
+   },
+   "n_tested": {
+    "mean": 162.0,
+    "sd": null,
+    "per_seed": [
+     162
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 1.9197530864197532,
+    "sd": null,
+    "per_seed": [
+     1.9197530864197532
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 2.919753086419753,
+    "sd": null,
+    "per_seed": [
+     2.919753086419753
+    ]
+   },
+   "bound_share": {
+    "mean": 0.15169133192389006,
+    "sd": null,
+    "per_seed": [
+     0.15169133192389006
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.7547568710359408,
+    "sd": null,
+    "per_seed": [
+     0.7547568710359408
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": null,
+    "per_seed": [
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 311.0,
+    "sd": null,
+    "per_seed": [
+     311
+    ]
+   },
+   "n_lots": {
+    "mean": 473.0,
+    "sd": null,
+    "per_seed": [
+     473
+    ]
+   },
+   "n_inflight": {
+    "mean": 0.0,
+    "sd": null,
+    "per_seed": [
+     0
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 1,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.6281944444444445,
+    "per_seed": [
+     0.628
+    ]
+   }
+  },
+  "vertical|flaime_al|gpbo7": {
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.8229602403598625,
+    "sd": null,
+    "per_seed": [
+     0.8229602403598625
+    ]
+   },
+   "n_tested": {
+    "mean": 414.0,
+    "sd": null,
+    "per_seed": [
+     414
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 0.2463768115942029,
+    "sd": null,
+    "per_seed": [
+     0.2463768115942029
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 1.2632850241545894,
+    "sd": null,
+    "per_seed": [
+     1.2632850241545894
+    ]
+   },
+   "bound_share": {
+    "mean": 0.5219885277246654,
+    "sd": null,
+    "per_seed": [
+     0.5219885277246654
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.9674952198852772,
+    "sd": null,
+    "per_seed": [
+     0.9674952198852772
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": null,
+    "per_seed": [
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 102.0,
+    "sd": null,
+    "per_seed": [
+     102
+    ]
+   },
+   "n_lots": {
+    "mean": 523.0,
+    "sd": null,
+    "per_seed": [
+     523
+    ]
+   },
+   "n_inflight": {
+    "mean": 7.0,
+    "sd": null,
+    "per_seed": [
+     7
+    ]
+   },
+   "T1_seed_hits": 1,
+   "T2_seed_hits": 1,
+   "T1_r6_hits": 1,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 2.134666666666667,
+    "per_seed": [
+     2.135
+    ]
+   },
+   "decisions": {
+    "searches": 254.0,
+    "per_day": 1.1857617095135902,
+    "per_day_last60": 1.6,
+    "wall_s_median": 18.254849999999998,
+    "updates": {
+     "fit": 189,
+     "same": 567,
+     "cond": 514
+    },
+    "pick_edge_share": 0.9908136482939632
+   }
+  },
+  "vertical|flaime_al|random_uniform": {
+   "n_seeds": 4,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.578726190010966,
+    "sd": 0.15499459371985583,
+    "per_seed": [
+     0.5201811406103943,
+     0.7195727095195809,
+     0.38688049586877366,
+     0.6882704140451152
+    ]
+   },
+   "n_tested": {
+    "mean": 67.0,
+    "sd": 16.673332000533065,
+    "per_seed": [
+     49,
+     89,
+     62,
+     68
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 6.913102682174718,
+    "sd": 0.344485083005389,
+    "per_seed": [
+     7.1020408163265305,
+     6.707865168539326,
+     6.548387096774194,
+     7.294117647058823
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 7.913102682174719,
+    "sd": 0.3444850830053893,
+    "per_seed": [
+     8.10204081632653,
+     7.707865168539326,
+     7.548387096774194,
+     8.294117647058824
+    ]
+   },
+   "bound_share": {
+    "mean": 0.1006816574236011,
+    "sd": 0.004177913033061087,
+    "per_seed": [
+     0.10579345088161209,
+     0.09584548104956268,
+     0.09935897435897435,
+     0.10172872340425532
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.569674372251793,
+    "sd": 0.020230124836846674,
+    "per_seed": [
+     0.5969773299748111,
+     0.5481049562682215,
+     0.5662393162393162,
+     0.5673758865248227
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 461.75,
+    "sd": 108.80065869898644,
+    "per_seed": [
+     348,
+     597,
+     406,
+     496
+    ]
+   },
+   "n_lots": {
+    "mean": 528.75,
+    "sd": 125.1915199471061,
+    "per_seed": [
+     397,
+     686,
+     468,
+     564
+    ]
+   },
+   "n_inflight": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 3,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.2313888888888889,
+    "per_seed": [
+     0.209,
+     0.242,
+     0.235,
+     0.239
+    ]
+   }
+  },
+  "vertical|onr_cu|gpbo": {
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.0,
+    "sd": null,
+    "per_seed": [
+     0.0
+    ]
+   },
+   "n_tested": {
+    "mean": 10.0,
+    "sd": null,
+    "per_seed": [
+     10
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 1.5,
+    "sd": null,
+    "per_seed": [
+     1.5
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 6.3,
+    "sd": null,
+    "per_seed": [
+     6.3
+    ]
+   },
+   "bound_share": {
+    "mean": 0.10416666666666666,
+    "sd": null,
+    "per_seed": [
+     0.10416666666666666
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.475,
+    "sd": null,
+    "per_seed": [
+     0.475
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.36507936507936506,
+    "sd": null,
+    "per_seed": [
+     0.36507936507936506
+    ]
+   },
+   "n_failed": {
+    "mean": 15.0,
+    "sd": null,
+    "per_seed": [
+     15
+    ]
+   },
+   "n_lots": {
+    "mean": 63.0,
+    "sd": null,
+    "per_seed": [
+     63
+    ]
+   },
+   "n_inflight": {
+    "mean": 14.0,
+    "sd": null,
+    "per_seed": [
+     14
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 0,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.6281944444444445,
+    "per_seed": [
+     0.628
+    ]
+   }
+  },
+  "vertical|onr_cu|gpbo7": {
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.0,
+    "sd": null,
+    "per_seed": [
+     0.0
+    ]
+   },
+   "n_tested": {
+    "mean": 1.0,
+    "sd": null,
+    "per_seed": [
+     1
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 7.0,
+    "sd": null,
+    "per_seed": [
+     7.0
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 38.0,
+    "sd": null,
+    "per_seed": [
+     38.0
+    ]
+   },
+   "bound_share": {
+    "mean": 0.2388888888888889,
+    "sd": null,
+    "per_seed": [
+     0.2388888888888889
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.7333333333333333,
+    "sd": null,
+    "per_seed": [
+     0.7333333333333333
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.21052631578947367,
+    "sd": null,
+    "per_seed": [
+     0.21052631578947367
+    ]
+   },
+   "n_failed": {
+    "mean": 7.0,
+    "sd": null,
+    "per_seed": [
+     7
+    ]
+   },
+   "n_lots": {
+    "mean": 38.0,
+    "sd": null,
+    "per_seed": [
+     38
+    ]
+   },
+   "n_inflight": {
+    "mean": 20.0,
+    "sd": null,
+    "per_seed": [
+     20
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 0,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 2.134666666666667,
+    "per_seed": [
+     2.135
+    ]
+   },
+   "decisions": {
+    "searches": 26.0,
+    "per_day": 0.4581497797356828,
+    "per_day_last60": 0.43333333333333335,
+    "wall_s_median": 9.000350000000001,
+    "updates": {
+     "fit": 29,
+     "same": 123,
+     "cond": 4
+    },
+    "pick_edge_share": 0.8846153846153846
+   }
+  },
+  "vertical|onr_cu|random_uniform": {
+   "n_seeds": 4,
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "n_tested": {
+    "mean": 24.0,
+    "sd": 17.416467303484175,
+    "per_seed": [
+     8,
+     41,
+     10,
+     37
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 0.8497734014502307,
+    "sd": 0.4899626295102899,
+    "per_seed": [
+     1.125,
+     0.4146341463414634,
+     1.4,
+     0.4594594594594595
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 4.2870756427158865,
+    "sd": 2.4097776446538095,
+    "per_seed": [
+     6.875,
+     2.1219512195121952,
+     5.8,
+     2.3513513513513513
+    ]
+   },
+   "bound_share": {
+    "mean": 0.09855047355047357,
+    "sd": 0.012831528386955459,
+    "per_seed": [
+     0.10740740740740742,
+     0.10360360360360361,
+     0.10370370370370371,
+     0.07948717948717948
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.4503753753753753,
+    "sd": 0.03788577210674899,
+    "per_seed": [
+     0.4888888888888889,
+     0.44594594594594594,
+     0.4666666666666667,
+     0.4
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.2020637408568443,
+    "sd": 0.045642076231350005,
+    "per_seed": [
+     0.18181818181818182,
+     0.14942528735632185,
+     0.22413793103448276,
+     0.25287356321839083
+    ]
+   },
+   "n_failed": {
+    "mean": 14.25,
+    "sd": 3.774917217635375,
+    "per_seed": [
+     9,
+     17,
+     14,
+     17
+    ]
+   },
+   "n_lots": {
+    "mean": 71.75,
+    "sd": 17.651723239767083,
+    "per_seed": [
+     55,
+     87,
+     58,
+     87
+    ]
+   },
+   "n_inflight": {
+    "mean": 19.0,
+    "sd": 7.2571803523590805,
+    "per_seed": [
+     28,
+     16,
+     21,
+     11
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 0,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.2313888888888889,
+    "per_seed": [
+     0.209,
+     0.242,
+     0.235,
+     0.239
+    ]
+   }
+  },
+  "conventional|flaime_al|gpbo7": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.7513914040730021,
+    "sd": 0.04079518525152774,
+    "per_seed": [
+     0.7802379562041188,
+     0.7225448519418854
+    ]
+   },
+   "n_tested": {
+    "mean": 39.0,
+    "sd": 8.48528137423857,
+    "per_seed": [
+     45,
+     33
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 1.5212121212121212,
+    "sd": 0.5485434423750187,
+    "per_seed": [
+     1.1333333333333333,
+     1.9090909090909092
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 2.701010101010101,
+    "sd": 0.551400439470722,
+    "per_seed": [
+     2.311111111111111,
+     3.090909090909091
+    ]
+   },
+   "bound_share": {
+    "mean": 0.15778186274509803,
+    "sd": 0.0021663810698117187,
+    "per_seed": [
+     0.15625,
+     0.15931372549019607
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.6699660633484164,
+    "sd": 0.009198787311815991,
+    "per_seed": [
+     0.6634615384615384,
+     0.6764705882352942
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 57.0,
+    "sd": 8.48528137423857,
+    "per_seed": [
+     51,
+     63
+    ]
+   },
+   "n_lots": {
+    "mean": 103.0,
+    "sd": 1.4142135623730951,
+    "per_seed": [
+     104,
+     102
+    ]
+   },
+   "n_inflight": {
+    "mean": 6.5,
+    "sd": 2.1213203435596424,
+    "per_seed": [
+     8,
+     5
+    ]
+   },
+   "T1_seed_hits": 1,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 2,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.4285,
+    "per_seed": [
+     0.432,
+     0.425
+    ]
+   },
+   "decisions": {
+    "searches": 89.5,
+    "per_day": 0.4437561094098767,
+    "per_day_last60": 0.45,
+    "wall_s_median": 8.868175,
+    "updates": {
+     "fit": 126,
+     "same": 615,
+     "cond": 154
+    },
+    "pick_edge_share": 0.8190172543135784
+   }
+  },
+  "conventional|flaime_al|random_uniform": {
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.7383955222738199,
+    "sd": null,
+    "per_seed": [
+     0.7383955222738199
+    ]
+   },
+   "n_tested": {
+    "mean": 11.0,
+    "sd": null,
+    "per_seed": [
+     11
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 8.090909090909092,
+    "sd": null,
+    "per_seed": [
+     8.090909090909092
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 9.181818181818182,
+    "sd": null,
+    "per_seed": [
+     9.181818181818182
+    ]
+   },
+   "bound_share": {
+    "mean": 0.1150990099009901,
+    "sd": null,
+    "per_seed": [
+     0.1150990099009901
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.6831683168316832,
+    "sd": null,
+    "per_seed": [
+     0.6831683168316832
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": null,
+    "per_seed": [
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 89.0,
+    "sd": null,
+    "per_seed": [
+     89
+    ]
+   },
+   "n_lots": {
+    "mean": 101.0,
+    "sd": null,
+    "per_seed": [
+     101
+    ]
+   },
+   "n_inflight": {
+    "mean": 1.0,
+    "sd": null,
+    "per_seed": [
+     1
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 1,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.22505555555555556,
+    "per_seed": [
+     0.225
+    ]
+   }
+  },
+  "conventional|onr_cu|gpbo7": {
+   "n_seeds": 2,
+   "seeds": [
+    0,
+    1
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_tested": {
+    "mean": 0.5,
+    "sd": 0.7071067811865476,
+    "per_seed": [
+     0,
+     1
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 7.0,
+    "sd": null,
+    "per_seed": [
+     7.0
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 20.0,
+    "sd": null,
+    "per_seed": [
+     20.0
+    ]
+   },
+   "bound_share": {
+    "mean": 0.0875,
+    "sd": 0.005892556509887905,
+    "per_seed": [
+     0.08333333333333333,
+     0.09166666666666667
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.4,
+    "sd": 0.07071067811865477,
+    "per_seed": [
+     0.35,
+     0.45
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "per_seed": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 8.0,
+    "sd": 1.4142135623730951,
+    "per_seed": [
+     9,
+     7
+    ]
+   },
+   "n_lots": {
+    "mean": 20.0,
+    "sd": 0.0,
+    "per_seed": [
+     20,
+     20
+    ]
+   },
+   "n_inflight": {
+    "mean": 11.0,
+    "sd": 0.0,
+    "per_seed": [
+     11,
+     11
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 0,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.4285,
+    "per_seed": [
+     0.432,
+     0.425
+    ]
+   }
+  },
+  "conventional|onr_cu|random_uniform": {
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "n_crashed": 0,
+   "n_missing": 0,
+   "best_true": {
+    "mean": 0.0,
+    "sd": null,
+    "per_seed": [
+     0.0
+    ]
+   },
+   "n_tested": {
+    "mean": 2.0,
+    "sd": null,
+    "per_seed": [
+     2
+    ]
+   },
+   "failed_per_tested": {
+    "mean": 4.5,
+    "sd": null,
+    "per_seed": [
+     4.5
+    ]
+   },
+   "lots_per_tested": {
+    "mean": 8.5,
+    "sd": null,
+    "per_seed": [
+     8.5
+    ]
+   },
+   "bound_share": {
+    "mean": 0.1372549019607843,
+    "sd": null,
+    "per_seed": [
+     0.1372549019607843
+    ]
+   },
+   "any_bound_share": {
+    "mean": 0.47058823529411764,
+    "sd": null,
+    "per_seed": [
+     0.47058823529411764
+    ]
+   },
+   "repeat_lot_share": {
+    "mean": 0.0,
+    "sd": null,
+    "per_seed": [
+     0.0
+    ]
+   },
+   "n_failed": {
+    "mean": 9.0,
+    "sd": null,
+    "per_seed": [
+     9
+    ]
+   },
+   "n_lots": {
+    "mean": 17.0,
+    "sd": null,
+    "per_seed": [
+     17
+    ]
+   },
+   "n_inflight": {
+    "mean": 6.0,
+    "sd": null,
+    "per_seed": [
+     6
+    ]
+   },
+   "T1_seed_hits": 0,
+   "T2_seed_hits": 0,
+   "T1_r6_hits": 0,
+   "n_above_oracle": 0,
+   "cpu_h": {
+    "mean": 0.22505555555555556,
+    "per_seed": [
+     0.225
+    ]
+   }
+  }
+ },
+ "pairs": {
+  "vertical|flaime_al|gpbo7-random_uniform": {
+   "n": 1,
+   "mean": 0.30277909974946815,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.30277909974946815
+   ]
+  },
+  "vertical|flaime_al|gpbo7-gpbo": {
+   "n": 1,
+   "mean": 0.15759636469590232,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.15759636469590232
+   ]
+  },
+  "vertical|flaime_al|gpbo-random_uniform": {
+   "n": 1,
+   "mean": 0.14518273505356583,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.14518273505356583
+   ]
+  },
+  "vertical|onr_cu|gpbo7-random_uniform": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  },
+  "vertical|onr_cu|gpbo7-gpbo": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  },
+  "vertical|onr_cu|gpbo-random_uniform": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  },
+  "conventional|flaime_al|gpbo7-random_uniform": {
+   "n": 1,
+   "mean": 0.04184243393029896,
+   "wins": 1,
+   "losses": 0,
+   "per_seed": [
+    0.04184243393029896
+   ]
+  },
+  "conventional|onr_cu|gpbo7-random_uniform": {
+   "n": 1,
+   "mean": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "per_seed": [
+    0.0
+   ]
+  }
+ }
+}

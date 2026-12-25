@@ -1,0 +1,71 @@
+{
+ "vertical_gpbo7_s0": {
+  "status": "done",
+  "start": "12:25:30",
+  "end": "15:12:33",
+  "watched": true
+ },
+ "vertical_gpbo7_s1": {
+  "status": "stopped",
+  "why": "paused at day 289.6 at 13:51 UTC; ended at 14:44 UTC without a row (no time to finish)"
+ },
+ "vertical_gpbo7_s2": {
+  "status": "stopped",
+  "why": "paused at day 299.1 at 13:51 UTC; ended at 14:44 UTC without a row (no time to finish)"
+ },
+ "vertical_gpbo7_s3": {
+  "status": "running",
+  "start": "12:25:30"
+ },
+ "_saasbo7": "left out of the paired runs (measured at frozen decision points)",
+ "vertical_random_uniform_s1": {
+  "status": "done",
+  "start": "13:51:19",
+  "rc": 0,
+  "wall_min": 20.7,
+  "end": "14:11:59"
+ },
+ "vertical_random_uniform_s2": {
+  "status": "done",
+  "start": "13:51:19",
+  "rc": 0,
+  "wall_min": 20.3,
+  "end": "14:11:39"
+ },
+ "vertical_random_uniform_s3": {
+  "status": "done",
+  "start": "14:11:39",
+  "end": "14:34:15",
+  "watched": true
+ },
+ "conventional_random_uniform_s0": {
+  "status": "done",
+  "start": "14:11:59",
+  "end": "14:33:15",
+  "watched": true
+ },
+ "conventional_gpbo7_s0": {
+  "status": "done",
+  "start": "14:33:15",
+  "end": "15:06:33",
+  "watched": true
+ },
+ "conventional_gpbo7_s1": {
+  "status": "done",
+  "start": "14:34:15",
+  "end": "15:06:53",
+  "watched": true
+ },
+ "vertical_gpbo_s3": {
+  "status": "running",
+  "start": "15:06:33"
+ },
+ "conventional_gpbo_s0": {
+  "status": "running",
+  "start": "15:06:53"
+ },
+ "conventional_random_uniform_s1": {
+  "status": "running",
+  "start": "15:12:33"
+ }
+}
