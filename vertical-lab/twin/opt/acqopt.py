@@ -881,7 +881,7 @@ def _ops(dom: Domain, cfg: GAConfig):
 def run_ga(acq, dom: Domain, seeds, seed: int, cfg: GAConfig, relax: bool = False, taboo=None):
     """The GA on ``acq`` (exact values of designs in their own units; maximized). Returns the final population
     (designs, values, violations) and the log of every generation. ``taboo`` (``Domain.taboo_g``) adds constraints:
-    keep away from designs made, in flight or already picked."""
+    keep away from designs made, in flight or already picked; seeds inside them are first moved out (``move_out``)."""
     taboo = list(taboo or [])
     _pymoo()
     from pymoo.algorithms.soo.nonconvex.ga import GA
@@ -928,6 +928,8 @@ def run_ga(acq, dom: Domain, seeds, seed: int, cfg: GAConfig, relax: bool = Fals
                                 best=float(-F[ok].min()) if ok.any() else None, n_feasible=int(ok.sum())))
 
     seeds = np.asarray(seeds, float).reshape(-1, dom.d) if seeds is not None and len(seeds) else np.zeros((0, dom.d))
+    if taboo and len(seeds):                       # seeds inside the rule's balls, moved just outside (move_out)
+        seeds = dom.move_out(seeds, taboo, np.random.default_rng([int(seed), 592]))
     alg = GA(pop_size=cfg.pop, sampling=Smp(seeds, None), crossover=Cx(), mutation=Mut(), repair=Rep(),
              eliminate_duplicates=True)
     res = minimize(_P(), alg, ("n_gen", cfg.gens), seed=int(seed), callback=_Log(), verbose=False)
@@ -1026,8 +1028,6 @@ def optimize(acq, dom: Domain, seeds=None, seed: int = 0, cfg: GAConfig | None =
     t0 = time.perf_counter()
     rng = np.random.default_rng([int(seed), 591])
     n_acq0 = getattr(acq, "n_eval", 0)
-    if taboo and seeds is not None and len(seeds):
-        seeds = dom.move_out(seeds, taboo, np.random.default_rng([int(seed), 592]))
     ga = run_ga(acq, dom, seeds, seed, cfg, taboo=taboo)
     t_ga = time.perf_counter() - t0
     n_acq_ga = getattr(acq, "n_eval", 0) - n_acq0          # the acquisition's evaluations in the GA (feasible designs)
