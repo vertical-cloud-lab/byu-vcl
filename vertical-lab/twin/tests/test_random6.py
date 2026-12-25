@@ -75,11 +75,12 @@ def test_policies_and_grid():
             assert p.name == name
     E = B6.EXPERIMENTS
     g = [c for c in E["g_arms"]]
-    for name, pols, r6g in (("rand6g", {"random6", "sobol6"}, True), ("rand6g_old", {"random6_old"}, True),
-                            ("rand6c", {"random6", "sobol6"}, False)):
+    for name, pols, r6g, seeds in (("rand6g", {"random6", "sobol6"}, True, B6.N_SEEDS),
+                                   ("rand6g_old", {"random6_old"}, True, B6.N_SEEDS),
+                                   ("rand6c", {"random6"}, False, 2)):
         cs = E[name]
-        assert {c["policy"] for c in cs} == pols and {c["seed"] for c in cs} == set(range(B6.N_SEEDS))
-        assert len(cs) == 2 * len(pols) * B6.N_SEEDS
+        assert {c["policy"] for c in cs} == pols and {c["seed"] for c in cs} == set(range(seeds))
+        assert len(cs) == 2 * len(pols) * seeds
         assert {(c["lab"], c["plan"], c["stock"]) for c in cs} == set(B6.ARMS6C)
         assert all(c["days"] == B6.DAYS6C and c["opts"]["r6c"] is True and bool(c["opts"].get("r6g")) == r6g
                    and c["opts"]["hpc"]["scale"] == B6.RAND_HPC for c in cs)

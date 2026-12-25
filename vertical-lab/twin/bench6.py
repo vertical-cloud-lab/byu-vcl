@@ -275,8 +275,8 @@ G_EXPERIMENTS = ("g_arms", "g_arms_cap", "g_dec_none", "g_dec_slow", "g_batch", 
 # (``random6_old``, Space.sample), each with the routine steps after the alloy (``Base2.advance2``)
 # They read nothing from the HPC stream (the simulated candidates only the funnel and the networks look at; its own
 # random stream, its CALPHAD deterministic), which is 97 % of a run's time, so they run with it at 1x (``hpc=1``, ids
-# ``..._hpc1``); ``rand6g_hpc64`` runs seed 0 at the grid's 64x to show the lab's rows do not change
-# (out/twin6/random/checks/stream_identity.py)
+# ``..._hpc1``); ``rand6g_hpc64`` runs seed 0 at the grid's 64x to show the lab's rows do not change, and ``rand6c``
+# seeds 0-1 on the SAAS comparison's engine (out/twin6/random/checks/stream_identity.py)
 RAND_POLICIES = ("random6", "sobol6")
 RAND_OLD = ("random6_old",)
 RAND_HPC = 1
@@ -369,8 +369,10 @@ EXPERIMENTS = {
     # sampler's arm for the comparison of the two samplers on campaigns
     "rand6g": _arms6c(_S, policies=RAND_POLICIES, r6g=True, hpc=dict(scale=RAND_HPC)),
     "rand6g_old": _arms6c(_S, policies=RAND_OLD, r6g=True, hpc=dict(scale=RAND_HPC)),
-    # the SAAS comparison's engine (``saas``: round 6c's switches, round 6g's off), its 16 seeds and both labs
-    "rand6c": _arms6c(_S, policies=RAND_POLICIES, hpc=dict(scale=RAND_HPC)),
+    # the SAAS comparison's engine (``saas``: round 6c's switches, round 6g's off), seeds 0 and 1, both labs: round 6g's
+    # switches act on network planners only (twin/round6g.py), so these must be rand6g's rows, which the SAAS
+    # comparison's tables then use for all 16 seeds (out/twin6/random/checks/stream_identity.py)
+    "rand6c": _arms6c(range(2), policies=("random6",), hpc=dict(scale=RAND_HPC)),
     # the stream at the grid's 64x, seed 0: the lab's rows must be rand6g's
     "rand6g_hpc64": _arms6c(range(1), policies=("random6",), r6g=True),
 }
