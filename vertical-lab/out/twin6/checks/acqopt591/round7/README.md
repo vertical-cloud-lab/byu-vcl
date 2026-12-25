@@ -148,10 +148,32 @@ decision's rows), I scored the rows the lab measured next, which neither model h
 | automated, day 177 | yield strength | 7 / 3 | −5.91 / −6.10 | 103 / 113 MPa |
 | conventional, day 197 | log porosity | 18 / 18 | −3.37 / −1.49 | 1.17 / 1.02 |
 | conventional, day 197 | log crack density | 18 / 18 | −3.76 / −1.95 | 1.45 / 1.35 |
+| paired run, seed 0, day 214 | yield strength | 13 / 38 | −5.60 / −5.73 | 76 / 83 MPa |
+| paired run, seed 0, day 214 | log elongation | 13 / 38 | −1.43 / −0.80 | 0.56 / 0.52 |
+| paired run, seed 0, day 214 | log porosity | 31 / 58 | −3.95 / −2.04 | 2.11 / 1.69 |
+| paired run, seed 0, day 214 | log crack density | 31 / 58 | −3.20 / −1.63 | 1.58 / 1.19 |
+| paired run, seed 0, day 270 | yield strength | 88 / 92 | −5.15 / −5.04 | 46 / 36 MPa |
+| paired run, seed 0, day 270 | log elongation | 88 / 92 | −0.76 / −0.55 | 0.52 / 0.44 |
+| paired run, seed 0, day 270 | log porosity | 148 / 78 | −1.60 / −1.43 | 1.02 / 0.99 |
+| paired run, seed 0, day 270 | log crack density | 148 / 78 | −1.56 / −1.59 | 1.15 / 1.21 |
 
-The errors are about the same. The MAP GP's uncertainty is too small: its leave-one-out z-scores have sd 1.3–2.0
-where 1 is right. SAAS's priors keep the uncertainty honest when rows are few and dimensions many (23 here). EI
-depends on that uncertainty, so for the full rerun this argues for `saasbo7`, or a MAP GP with SAAS-like priors.
+The errors are about the same early and a little smaller for SAAS later (strength 36 against 46 MPa at day 270). The
+MAP GP's uncertainty is too small: its leave-one-out z-scores have sd 1.3–2.2 where 1 is right (1.1–1.4 by day 270).
+SAAS's priors keep the uncertainty honest when rows are few and dimensions many (23 here). EI depends on that
+uncertainty, so for the full rerun this argues for `saasbo7`, or a MAP GP with SAAS-like priors.
+
+**Its search costs 5–16 times `gpbo7`'s, and the ratio grows with rows** ([`points/`](points/)):
+
+| Point (paired run, seed 0) | Rows (strength, porosity) | SAAS fits, four quantities (CPU s) | `saasbo7`'s search (wall s) | `gpbo7`'s search (wall s) |
+|---|---|---|---|---|
+| day 214 | 13, 31 | 34 | 13.9 | 2.8 |
+| day 270 | 88, 148 | 118 | 94 | 5.8 |
+
+**A second fix: memory.** The first timing at day 270 was killed at its 3 GB cap. A fully Bayesian model holds each
+candidate's joint posterior once per MCMC draw (16 draws after thinning), so scoring 64 candidates at once at 88–148
+rows went past 3 GB. `saasbo7` now scores 8 candidates at a time
+([b87169b](https://github.com/vertical-cloud-lab/byu-vcl/commit/b87169b)); `gpbo7` still scores 256. With the
+searches this slow, `saasbo7` was left out of the paired runs and measured at these points instead (step 8).
 
 ## 4. The search
 
