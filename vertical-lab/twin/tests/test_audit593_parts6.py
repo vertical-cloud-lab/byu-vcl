@@ -54,7 +54,7 @@ def _measured_lot(run, u, mass=None):
 
 
 # ----------------------------------------------------------------------------------------------- 1. leaks
-@pytest.mark.xfail(strict=True, reason="issue 593 P6-2: BOFN's and pKGFN's CALPHAD node reads run.truth.calphad (PRs 580 and 589)")
+@pytest.mark.xfail(strict=True, reason="issue 593 P6-2 (structural guard, low after review): the network planners call run.truth.calphad, which is the twin's public CALPHAD model, not hidden state (PRs 580 and 589)")
 def test_network_arms_do_not_read_the_truth():
     """P6-2. BOFN's and pKGFN's CALPHAD node is ``run.truth.calphad`` (the truth's own hot-cracking index) plus 0.01
     of white noise (``NetModel.calphad``). A planner must compute it without the hidden truth."""
@@ -69,7 +69,7 @@ def test_network_arms_do_not_read_the_truth():
     nm.calphad(np.full((3, 8), 0.5))
 
 
-@pytest.mark.xfail(strict=True, reason="issue 593 P6-2: the promised model error is white noise that averages away (PRs 580 and 589)")
+@pytest.mark.xfail(strict=True, reason="issue 593 P6-2: CALPHAD has no model error: the network input is the exact index the simulated world uses, plus about 0.4 K of fresh white noise instead of the promised fixed 2 K error (PRs 580 and 589)")
 def test_calphad_model_error_is_a_fixed_error():
     """P6-2. The docstring promises 'the truth's node with a 2 K model error'. A model's error is a fixed function of
     the composition; the code redraws 0.01 of noise on the cracking index at every call, so it averages away and the
@@ -159,7 +159,7 @@ def test_gp_keeps_the_poor_results():
 
 
 # ----------------------------------------------------------------------------------------------- 5. fairness
-@pytest.mark.xfail(strict=True, reason="issue 593 P6-5: arms start from different Sobol seeds (PRs 580 and 589)")
+@pytest.mark.xfail(strict=True, reason="issue 593 P6-5 (variance, not bias, after review): arms start from different Sobol seeds (PRs 580 and 589)")
 def test_arms_start_from_the_same_designs():
     """P6-6. StdGP, BOFN and pKGFN draw their starting designs from three different scrambled Sobol sequences
     (seeds 900, 910 and 920 + seed), so seed s of one arm does not share its start with seed s of another."""
@@ -190,7 +190,7 @@ def test_network_arms_share_the_exploration_offset():
 
 
 # ----------------------------------------------------------------------------------------------- 6. Monte Carlo noise
-@pytest.mark.xfail(strict=True, reason="issue 593 P6-4: BOFN's pick from 12 fresh MC draws is mostly noise (PRs 580 and 589)")
+@pytest.mark.xfail(strict=True, reason="issue 593 P6-4: BOFN's pick from 12 fresh Monte Carlo draws rarely matches a 2,048-draw reference (it keeps 71-90 % of the best EI) (PRs 580 and 589)")
 def test_bofn_pick_is_not_monte_carlo_noise():
     """P6-7. BOFN scores each candidate with S = 12 Monte Carlo samples drawn afresh for every candidate (no common
     base samples, as BoTorch's MC acquisitions use). On a fitted model, two scorings of the same pool should agree on
@@ -208,7 +208,7 @@ def test_bofn_pick_is_not_monte_carlo_noise():
 
 
 # ----------------------------------------------------------------------------------------------- 7. committed runs
-@pytest.mark.xfail(strict=True, reason="issue 593 P6-1: BOFN ignores short lots, losing 36-68 % of them (PRs 580 and 589)")
+@pytest.mark.xfail(strict=True, reason="issue 593 P6-1: BOFN's acquisition ignores whether a lot will have enough powder; it loses 62-75 % of its lots by lot id against 21-44 % for pKGFN and 11 % for StdGP (PRs 580 and 589)")
 def test_bofn_lots_reach_a_bars_set():
     """P6-1. Counted from the committed rows (out/parts6/runs/runs.jsonl): BOFN's lots that never became a bars set
     (the lot came up short: ``Run.handle`` puts them in ``run.failed``) are 36-68 % of its lots per part, against 4-12 %

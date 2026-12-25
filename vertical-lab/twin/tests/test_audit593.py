@@ -8,7 +8,6 @@ Run from ``vertical-lab/``: ``python -m pytest twin/tests/test_audit593.py -q``.
 """
 from __future__ import annotations
 
-import inspect
 import sys
 from pathlib import Path
 
@@ -19,7 +18,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from twin import campaign as C  # noqa: E402
 from twin import oracle as O  # noqa: E402
 from twin import policies as P1  # noqa: E402
-from twin.opt import policies2 as P2  # noqa: E402
 
 
 # ------------------------------------------------------------------------------------------- the objective itself
@@ -38,29 +36,44 @@ def test_al_planner_objective_is_the_reported_score():
     assert 0.174 == pytest.approx(0.10 * ref_m, rel=0.01)
 
 
-@pytest.mark.xfail(strict=True, reason="issue 593 OBJ-1: every copper planner scores with an unsourced reference "
-                                       "corrosion rate of 9.0 um/yr; the reported score uses the twin's CuNi 70/30 "
-                                       "rate (6.65 um/yr), so the two rank alloys differently")
+@pytest.mark.xfail(strict=True, reason="issue 593 OBJ-1: copper's planners score alloys with an unsourced reference "
+                                       "corrosion rate (9.0) applied to the 30-day rate, while the reported score "
+                                       "applies 6.65 to the long-term rate: with noise-free data the two rank "
+                                       "feasible alloys with a Spearman correlation of about 0.7-0.8")
 def test_cu_planner_objective_ranks_like_the_reported_score():
+    """OBJ-1. Every copper planner's utility (policies.cu_obs_utility, policies2.cu_u: ``ref`` 9.0, no source) is
+    computed from the 30-day immersion rate, the only rate the lab sees; the score the twin reports
+    (``Campaign._cu_check``) uses the CuNi 70/30 long-term rate (6.65) on each alloy's long-term rate. Simply swapping
+    in 6.65 makes the ranking worse (second reader: Spearman 0.62); the fix is to calibrate one to the other (or score on
+    what the lab measures). Here: 150 Sobol designs at the standard settings, noise-free parts, feasible ones ranked by
+    both."""
+    from scipy.stats import spearmanr
+    from twin.instruments.corrosion import _r30
     camp = O._camp("onr_cu")
-    assert camp._cu_ref_rate() == pytest.approx(6.653, abs=0.01)
-    a, b = (300.0, 20.0, 4.0, 0.0), (350.0, 20.0, 8.0, 0.0)        # ys, el, corrosion rate, Ni: same rate to both
-    plan_a, plan_b = (P1.cu_obs_utility(*x, 1.0, True) for x in (a, b))
-    true_a, true_b = (_cu_score(camp, *x) for x in (a, b))
-    assert true_a > true_b                                          # the reported score prefers a
-    assert (plan_a > plan_b) == (true_a > true_b)                   # the planners prefer b
-
-
-@pytest.mark.xfail(strict=True, reason="issue 593 OBJ-1: the network planners' copper utility (policies2.cu_u) has "
-                                       "the same unsourced reference rate")
-def test_cu_network_utility_reference_rate_is_the_score_s():
-    camp = O._camp("onr_cu")
-    default = inspect.signature(P2.cu_u).parameters["ref"].default
-    assert default == pytest.approx(camp._cu_ref_rate(), rel=0.02)
+    sp, t, ref = camp.space, camp.truth, camp._cu_ref_rate()
+    rng = np.random.default_rng(0)
+    score, plan = [], []
+    for d in sp.sample(150, seed=1, kind="sobol"):
+        comp = sp.composition(d)
+        p = dict(d, **P1.CU_PROC)
+        run = t.atomize(comp, {k: p[k] for k in ("superheat_K", "pour_mbar", "amplitude")},
+                        t.thermo(comp)["liquidus_C"], rng)
+        lot = dict(composition=run["composition"], oxygen_ppm=run["oxygen_ppm"],
+                   satellite_frac=run["satellite_frac"], carbon_ppm=run.get("carbon_ppm", 30.0))
+        part = t.deposit(lot, p, "blown_large", rng)
+        if not (part["rel_density"] >= 0.99 and part["crack_free"]):
+            continue
+        st, co = t.strength(part), t.corrosion(part)
+        score.append(_cu_score(camp, st["ys_MPa"], st["el_pct"], co["rate_um_yr"], part["composition"].get("Ni", 0.0)))
+        r30 = _r30(co["rate_um_yr"], co["early_rate_um_yr"], co["film_days"], 30.0)
+        plan.append(P1.cu_obs_utility(st["ys_MPa"], st["el_pct"], r30, comp.get("Ni", 0.0), part["rel_density"], True))
+    assert len(score) > 30
+    assert ref == pytest.approx(6.653, abs=0.01)
+    assert spearmanr(score, plan).statistic > 0.95
 
 
 # ------------------------------------------------------------------------------------------- the comparisons
-@pytest.mark.xfail(strict=True, reason="issue 593 FAIR-1: round 6 has no random-search (or Sobol) arm in any "
+@pytest.mark.xfail(strict=True, reason="issue 593 BASE-1: round 6 has no random-search (or Sobol) arm in any "
                                        "experiment, so no round 6 comparison shows whether a planner beats random")
 def test_round6_grid_includes_random_search():
     from twin import bench6 as B6

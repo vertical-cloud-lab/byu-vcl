@@ -23,3 +23,9 @@ checkpoints in `out/twin6/checks/late/`) and run no campaign. The prefix says wh
 | `engine_count_logs.py` (`engine_counts_summary.txt`) | ENG-3, ENG-4, ENG-6, ENG-7 | per-run counts from 271 event logs: held results, atomizer hours, pending, refusals |
 | `engine_atom_mismatch.py` (`engine_mismatch_conv_pkgfn3_r6g.txt`) | ENG-1 | lots made at other settings than their design's registered ones (short runs) |
 | `parts_*.py` | P6-1 to P6-7 | parts6 counts and probes; pass a PR 580 or 589 checkout's `vertical-lab` (or its `out/parts6/runs/runs.jsonl`) as the first argument |
+
+**Correction from the second reader (parts6).** `parts_count_lots.py` counts `max(lots - bars sets, 0)` per run, which
+hides pKGFN's lost lots (it puts several bars sets on one lot), so its "pKGFN 0-2 %" is wrong. Counted by lot id
+(seed-level spot checks), lots that never became a bars set: BOFN 62-75 %, pKGFN 21-44 %, StdGP 11 %.
+`base_atom_fail.py` uses the nominal superheat; through the engine's liquidus the aluminum ratio is 1.16x, not 2.5x
+(copper 1.9x holds).
