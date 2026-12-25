@@ -1,0 +1,601 @@
+{
+ "name": "saas_fix",
+ "what": "round 6's compute plan 'saas_fix': six runs of saas and saas_max (seeds 7 and 10 of the automated lab's SAASBO) packed into 1 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 21`, a wave at a time, a run still going at 21 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
+ "made_by": "TWIN_PIN=portable PYTHONHASHSEED=0 python out/twin6/slices/cut_saas_fix.py",
+ "where": null,
+ "twin_tree": "bf8792c35db2773fdc90dfd35035d3be896b6e1a",
+ "commit": "f0ecf9dd8db7b4ced7bac5f23667f5627af4c08b",
+ "twin_dirty": false,
+ "hours": 21.0,
+ "workers": 4,
+ "overhead_h": 0.25,
+ "concurrency": 20,
+ "speeds": {
+  "9V45": 1.0,
+  "7763": 2.1
+ },
+ "n_runs": 6,
+ "cpu_hours": 1272.2,
+ "expected": {
+  "9V45": {
+   "waves": 18,
+   "wall_h": 364.19,
+   "runner_h": 363.3,
+   "per_wave": [
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 2.94,
+     "runner_h": 2.9
+    }
+   ],
+   "least_waves": 18
+  },
+  "7763": {
+   "waves": 36,
+   "wall_h": 764.35,
+   "runner_h": 762.6,
+   "per_wave": [
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 21.25,
+     "runner_h": 21.2
+    },
+    {
+     "jobs": 1,
+     "wall_h": 20.6,
+     "runner_h": 20.6
+    }
+   ],
+   "least_waves": 36
+  }
+ },
+ "alternatives": {
+  "1": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 363.3
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 762.6
+   }
+  },
+  "2": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 728.4
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 1528.7
+   }
+  },
+  "3": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 906.1
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 1901.8
+   }
+  },
+  "4": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1083.1
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2273.1
+   }
+  },
+  "5": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1185.5
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2488.1
+   }
+  },
+  "6": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "7": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "8": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "9": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "10": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "11": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "12": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "13": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "14": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "15": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "16": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "17": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "18": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "19": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  },
+  "20": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 364.19,
+    "runner_h": 1288.2
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 764.35,
+    "runner_h": 2704.1
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job": 1,
+   "est_cpu_h": 1272.21,
+   "n_runs": 6,
+   "waves": {
+    "9V45": 18,
+    "7763": 36
+   },
+   "runs": [
+    "r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-1.0",
+    "r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-1.0",
+    "r6c_vertical_parallel_saasbo_generous_s10",
+    "r6c_vertical_parallel_saasbo_generous_s7",
+    "r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-0.25",
+    "r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-0.25"
+   ]
+  }
+ ],
+ "runs": {
+  "r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-1.0": {
+   "experiment": "saas_max",
+   "est_cpu_s": 1294879,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (356.7 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 1 h a suggestion: switched {'flaime_al': {'n': 1159, 'day': 1464, 'predicted_h': 1.002}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-1.0": {
+   "experiment": "saas_max",
+   "est_cpu_s": 1294879,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (356.7 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 1 h a suggestion: switched {'flaime_al': {'n': 1159, 'day': 1464, 'predicted_h': 1.002}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s10": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s7": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s10_saas_max_h-0.25": {
+   "experiment": "saas_max",
+   "est_cpu_s": 364747,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (98.4 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.25 h a suggestion: switched {'flaime_al': {'n': 691, 'day': 1194, 'predicted_h': 0.25}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s7_saas_max_h-0.25": {
+   "experiment": "saas_max",
+   "est_cpu_s": 364747,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (98.4 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.25 h a suggestion: switched {'flaime_al': {'n': 691, 'day': 1194, 'predicted_h': 0.25}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  }
+ },
+ "note": "The six SAASBO runs that stopped on ORC (issue 557, checks/chol557/README.md), for BYU's supercomputer: the automated lab's SAASBO, seeds 7 and 10, at the switch's three thresholds (0.5 h, as in saas_orc.json; 0.25 h and 1 h, as in saas_max.json), five years, from day 0. All six raised numpy.linalg.LinAlgError (Matrix is not positive definite) in TinySAAS._factor, seed 10 at day 442.542 and seed 7 at day 600.708, the same at every threshold because the threshold acts only later. On this tree a kernel matrix that np.linalg.cholesky refuses is built again from direct differences and, if it still won't factor, jittered (1e-8, 1e-7, 1e-6 of its mean diagonal), each in the run's row (r6.r6c.r6f.campaigns.<campaign>.chol_retries); a run whose factorization succeeds the first time is unchanged bit for bit, so the other runs of saas_orc.json and saas_max.json still count. Each run keeps its experiment. Like the SAAS plans, CONSTRAINT=zen3 (NUTS draws come from JAX, which the GP check doesn't cover), MEM=16G, HOURS=21. Seconds: CPU seconds on the EPYC 9V45 that timed round 6, from round 6f's cost model, as in saas_orc.json and saas_max.json."
+}
