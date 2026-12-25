@@ -340,8 +340,8 @@ fitting over a run grows about as k⁴. Its five years end near 1,950 results:
 Past about 2,000 rows these are extrapolations of the fit-time law, but the conclusion holds: at the failure rates
 seen here, failures can't stay in the GP as rows. A separate success model is needed: a GP classifier on a
 subsample, a sparse variational GP, or a plain logistic model on the features, with the utility GP keeping only
-results as before. `FAILED_U = None` restores the old planners' behavior (failures left out) meanwhile. The table
-above assumes one row per result.
+results as before. `FAILED_U = None` restores the old planners' behavior (failures left out) meanwhile. The first cost
+table assumes one row per result.
 
 **Not yet: the networks.** `bofn3_ga` and `pkgfn3_ga` would replace the network arms of `arms`, `g_arms`,
 `g_arms_cap`, `decade_bofn3` and `decade_pkgfn3`. They should wait for pKGFN's fantasy-based KG (`partial_kgfn`) and
