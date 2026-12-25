@@ -116,12 +116,13 @@ class _Opt:
             self.log = _Logger(self)
             self.opt_rng = np.random.default_rng([int(self.seed), 591, 3 if self.al else 5])
             self.n_dec = 0
-            self.counts = dict(decisions=0, picks=0, polished=0, ga_only=0, none=0, evals=0)
+            self.counts = dict(decisions=0, picks=0, polished=0, ga_only=0, none=0, off_grid=0, evals=0)
 
     def _uniform(self, n, seed):
         self._setup_opt()
         Z = self.dom.sample_uniform(n, np.random.default_rng([int(seed), 591]))
-        return [self.dom.to_design(z) for z in Z]
+        G = [self.dom.to_grid(z) for z in Z]                      # on the lab's 0.001 wt% grid
+        return [self.dom.to_design(z if g is None else g) for z, g in zip(Z, G)]
 
     def _seeds(self, v, obs):
         """The GA's seeds: the best designs so far (by measured utility), then the soundest strong parts."""
@@ -198,6 +199,12 @@ class _Opt:
                 self.counts["none"] += 1
                 break
             self.counts["polished" if res["source"] == "ga+polish" else "ga_only"] += 1
+            zg = dom.to_grid(z)                       # the lab's 0.001 wt% grid, every limit still exact
+            if zg is None:
+                self.counts["off_grid"] += 1
+            else:
+                z = zg
+                res["value"] = float(acq(z[None])[0])
             parts = acq.parts(z[None])
             design = dom.to_design(z)
             mu, sd, le, c = (float(parts[k][0]) for k in ("mu", "sd", "log_ei", "cost"))

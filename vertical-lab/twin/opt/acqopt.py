@@ -298,6 +298,44 @@ class Domain:
                 break
         return z if not self.check_exact(z, relax) else None
 
+    def to_grid(self, z):
+        """The design with its amounts on the lab's grid, 0.001 wt% (``Campaign.design_id`` keeps a composition to three
+        decimals, and the lab makes the rounded alloy), still meeting every limit exactly. Each amount is rounded to the
+        nearest thousandth as the lab rounds it (Python's ``round``, so the lab's rounding leaves it alone). Rounding
+        is monotone, so a bound, the floor and every one-element or two-element rule that held still holds. Only a sum
+        can grow, by up to half a thousandth per element. A cap that rounding exceeded (by its exact excess, binary
+        rounding included) is met by lowering its largest member a thousandth at a time, skipping a member whose
+        lowering would break another limit. Process settings are left as they are (the lab keeps them as given). None if
+        that fails."""
+        z = np.array(z, float)
+        W = z[:self.E]
+        W[:] = [round(float(w), 3) for w in W]
+        for _ in range(32):
+            worst = None
+            for row, cap in zip(self.A, self.b):
+                idx = np.where(row != 0)[0]
+                ex = sum((Fraction(float(row[i])) * Fraction(float(W[i])) for i in idx), Fraction(0)) - \
+                    Fraction(float(cap))
+                if ex > 0:
+                    worst = (idx, ex)
+                    break
+            if worst is None:
+                break
+            idx, ex = worst
+            steps = max(1, math.ceil(float(ex) * 1000 - 1e-9))
+            for i in sorted(idx, key=lambda j: -W[j]):
+                if W[i] <= 0:
+                    continue
+                old = W[i]
+                W[i] = (int(round(old * 1000)) - steps) / 1000
+                bad = [b for b in self.check_exact(z) if b not in self.cap_labels]
+                if not bad:
+                    break
+                W[i] = old
+            else:
+                return None
+        return z if not self.check_exact(z) else None
+
     # ---------------------------------------------------------------------------------------- uniform samples
     def sample_uniform(self, n: int, rng, relax: bool = False, mask=None, tries: int = 400) -> np.ndarray:
         """n designs uniform on the feasible region: k uniform in ``k_range``, which elements uniform, then the

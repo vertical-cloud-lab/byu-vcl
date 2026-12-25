@@ -427,9 +427,11 @@ def make_policies(name, seed):
     from twin.opt import saas6
     from twin.opt import expert6
     from twin.opt import gpbo_ga                  # issue 591: the planners that optimize their acquisition
+    from twin.opt import net_ga
     return {k: (saas6.make(v, k, seed) if v in saas6.POLICIES else
                 expert6.make(v, k, seed) if v in expert6.POLICIES else
-                gpbo_ga.make(v, k, seed) if v in gpbo_ga.POLICIES else net6.make6(v, k, seed))
+                gpbo_ga.make(v, k, seed) if v in gpbo_ga.POLICIES else
+                net_ga.make(v, k, seed) if v in net_ga.POLICIES else net6.make6(v, k, seed))
             for k, v in pol_names(name).items()}
 
 

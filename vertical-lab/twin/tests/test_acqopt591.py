@@ -309,3 +309,52 @@ def test_old_planners_untouched():
     new = B6.make_policies("gpbo_ga", 0)
     assert isinstance(new["onr_cu"], gpbo_ga.GPBOGA) and new["onr_cu"].name == "gpbo_ga"
     assert "gpbo_ga" not in {c["policy"] for cfgs in B6.EXPERIMENTS.values() for c in cfgs}
+    from twin.opt import net6
+    from twin.opt import net_ga
+    assert type(B6.make_policies("bofn3", 0)["flaime_al"]) is net6.Net6
+    assert type(B6.make_policies("pkgfn3", 0)["onr_cu"]) is net6.PKGFN6
+    ga = B6.make_policies("pkgfn3_ga", 0)
+    assert isinstance(ga["onr_cu"], net_ga.PKGFN6GA) and ga["onr_cu"].acq == "kg"
+    assert isinstance(B6.make_policies("bofn3_ga", 0)["flaime_al"], net_ga.Net6GA)
+    assert not {"bofn3_ga", "pkgfn3_ga"} & {c["policy"] for cfgs in B6.EXPERIMENTS.values() for c in cfgs}
+
+
+def _at_caps(dom, z):
+    """z with every cap it can reach filled exactly (members scaled up to the cap), in thirds and sevenths, so that
+    the amounts are not on any decimal grid; None if it no longer meets the limits."""
+    z = z.copy()
+    for row, cap in zip(dom.A, dom.b):
+        idx = [i for i in np.where(row != 0)[0] if z[i] > 0]
+        s = z[idx].sum()
+        if not idx or s <= 0:
+            continue
+        f = min(cap / s, *(dom.hi[i] / z[i] for i in idx))
+        z[idx] = z[idx] * f
+    return dom.make_exact(z)
+
+
+@pytest.mark.parametrize("key", ["flaime_al", "onr_cu"])
+def test_to_grid_keeps_every_limit(key):
+    """The lab keeps a composition to 0.001 wt% (Campaign.design_id). to_grid puts a design there, and the rounded
+    design still meets every limit exactly, at the caps too (where plain rounding would break a sum), and the lab's
+    own rounding then leaves it alone."""
+    sp = spaces.SPACES[key]
+    dom = AO.Domain(sp)
+    rng = np.random.default_rng(591)
+    Z = dom.sample_uniform(300, rng)
+    capped = [c for c in (_at_caps(dom, z) for z in Z) if c is not None]
+    assert len(capped) > 100
+    broke = 0
+    for z in list(Z) + capped:
+        assert dom.check_exact(z) == []
+        plain = z.copy()
+        plain[:dom.E] = [round(float(w), 3) for w in z[:dom.E]]
+        broke += bool(dom.check_exact(plain))
+        g = dom.to_grid(z)
+        assert g is not None and dom.check_exact(g) == [] and sp.check(dom.to_design(g)) == []
+        assert all(round(float(w), 3) == w for w in g[:dom.E])
+        k = int(dom.counts(z)[0])                     # a cap's sum grows by at most half a thousandth a member
+        assert np.max(np.abs(g[:dom.E] - z[:dom.E])) <= 0.0005 + 0.001 * math.ceil(0.5 * k) + 1e-12
+        assert np.array_equal(g[dom.E:], z[dom.E:])
+        assert dom.counts(g)[0] == dom.counts(z)[0]
+    assert broke > 0                                  # plain rounding does break limits at the caps
