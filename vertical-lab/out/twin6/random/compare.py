@@ -16,7 +16,10 @@ funnel (tier 1b, round 6c's engine: round 6g's switches leave them as they were)
 conventional lab's GP-BO from round 6f on Actions), beside the same random-search rows: on the SAAS comparison's
 engine (round 6c's switches, round 6g's off) a random arm's rows are round 6g's, which ``rand6c`` checks on seeds 0 and
 1 (checks/stream_identity.md), so the 16 seeds of ``rand6g`` serve both. Each SAAS table keeps the seeds all three
-arms have, as compare_orc.py keeps the seeds its two have.
+arms have, as compare_orc.py keeps the seeds its two have. The random arms run the HPC stream at 1x, the planners at
+64x; random search does not read the stream, but its campaigns at 64x part from those at 1x (on seed 0, day 676 in the
+conventional lab and day 374 in the automated lab) because the stream shares the lab's id counter
+(checks/stream_divergence.md), so the random rows are another sample of the same random search.
 
 **Measures** (per campaign, per seed, the first five years): the first day a new alloy reaches T1, T2, T3 (round 6g's
 targets, twin/like6.py) and W5 (within 5 % of the oracle's best); the best new alloy by years two, three and five; the
@@ -405,7 +408,12 @@ def markdown(res, saas_ref, rows=None):
          "utility by the end of years two, three and five, feasible share is the median share of the new alloys tested by year five that passed the campaign's feasibility rule (one that fails it scores 0; the last section takes aluminum's rule apart), and the paired table sets each planner against random "
          "search seed by seed (two-sided sign test, ties dropped; days to a target that a seed never reached counted "
          "at the 1,826-day horizon). **Provisional:** BOFN, pKGFN, GP-BO and SAASBO scored a random candidate list "
-         "instead of optimizing their acquisition function (issue 591); a better search may move their rows.", ""]
+         "instead of optimizing their acquisition function (issue 591); a better search may move their rows. "
+         "**The stream's scale:** the random arms run the HPC stream at 1x and the planners at the grid's 64x. "
+         "Random search never reads the stream, but its campaign at 64x is not the same as at 1x: on seed 0 the "
+         "two part on day 676 (conventional lab) and day 374 (automated lab), because the stream shares the lab's id "
+         "counter (checks/stream_divergence.md). So the random rows are another sample of random search than 64x "
+         "would draw; whether the scale shifts its average is not yet tested.", ""]
     L += verdicts(res)
     for comp, title in (("round 6g", "Round 6g's comparison (its engine, generous stock, five years)"),
                         ("SAAS", f"The SAAS comparison (SAASBO and GP-BO as `out/twin6/saas/compare_orc.py` reads "

@@ -2,54 +2,54 @@
  "note": "Seconds of each random-search group (issue 592), for bench6.timings (``rand_costs``): cost.json beside this file.",
  "groups": {
   "r6g_vertical_parallel_random6_generous_hpc1": {
-   "seconds": 489.0,
-   "seconds_2y": 195.5,
-   "how": "measured: seed 0's five years at 1x on this runner, scaled by days"
+   "seconds": 916.0,
+   "seconds_2y": 366.2,
+   "how": "measured: the median of rand6g's 16 random6 runs at 1x on this runner, scaled by days"
   },
   "r6g_conventional_external_random6_generous_hpc1": {
-   "seconds": 106.0,
-   "seconds_2y": 42.4,
-   "how": "measured: seed 0's five years at 1x on this runner, scaled by days"
+   "seconds": 184.0,
+   "seconds_2y": 73.6,
+   "how": "measured: the median of rand6g's 16 random6 runs at 1x on this runner, scaled by days"
   },
   "r6g_vertical_parallel_sobol6_generous_hpc1": {
-   "seconds": 489.0,
-   "seconds_2y": 195.5,
-   "how": "measured: seed 0's five years at 1x on this runner, scaled by days"
+   "seconds": 916.0,
+   "seconds_2y": 366.2,
+   "how": "measured: the median of rand6g's 16 random6 runs at 1x on this runner, scaled by days"
   },
   "r6g_conventional_external_sobol6_generous_hpc1": {
-   "seconds": 106.0,
-   "seconds_2y": 42.4,
-   "how": "measured: seed 0's five years at 1x on this runner, scaled by days"
+   "seconds": 184.0,
+   "seconds_2y": 73.6,
+   "how": "measured: the median of rand6g's 16 random6 runs at 1x on this runner, scaled by days"
   },
   "r6g_vertical_parallel_random6_old_generous_hpc1": {
-   "seconds": 489.0,
-   "seconds_2y": 195.5,
-   "how": "measured: seed 0's five years at 1x on this runner, scaled by days"
+   "seconds": 916.0,
+   "seconds_2y": 366.2,
+   "how": "measured: the median of rand6g's 16 random6 runs at 1x on this runner, scaled by days"
   },
   "r6g_conventional_external_random6_old_generous_hpc1": {
-   "seconds": 106.0,
-   "seconds_2y": 42.4,
-   "how": "measured: seed 0's five years at 1x on this runner, scaled by days"
+   "seconds": 184.0,
+   "seconds_2y": 73.6,
+   "how": "measured: the median of rand6g's 16 random6 runs at 1x on this runner, scaled by days"
   },
   "r6c_vertical_parallel_random6_generous_hpc1": {
-   "seconds": 489.0,
-   "seconds_2y": 195.5,
-   "how": "measured: seed 0's five years at 1x on this runner, scaled by days"
+   "seconds": 916.0,
+   "seconds_2y": 366.2,
+   "how": "measured: the median of rand6g's 16 random6 runs at 1x on this runner, scaled by days"
   },
   "r6c_conventional_external_random6_generous_hpc1": {
-   "seconds": 106.0,
-   "seconds_2y": 42.4,
-   "how": "measured: seed 0's five years at 1x on this runner, scaled by days"
+   "seconds": 184.0,
+   "seconds_2y": 73.6,
+   "how": "measured: the median of rand6g's 16 random6 runs at 1x on this runner, scaled by days"
   },
   "r6g_vertical_parallel_random6_generous": {
-   "seconds": 3424.0,
-   "seconds_2y": 1368.8,
-   "how": "measured: seed 0's five years at 1x on this runner, scaled by days, plus the stream at 64x (1.6 s a simulated day at 64x)"
+   "seconds": 11036.7,
+   "seconds_2y": 4412.3,
+   "how": "measured: the median of rand6g's 16 random6 runs at 1x on this runner, scaled by days, plus the stream at 64x (5.5 s a simulated day at 64x)"
   },
   "r6g_conventional_external_random6_generous": {
-   "seconds": 3041.0,
-   "seconds_2y": 1215.7,
-   "how": "measured: seed 0's five years at 1x on this runner, scaled by days, plus the stream at 64x (1.6 s a simulated day at 64x)"
+   "seconds": 10304.7,
+   "seconds_2y": 4119.6,
+   "how": "measured: the median of rand6g's 16 random6 runs at 1x on this runner, scaled by days, plus the stream at 64x (5.5 s a simulated day at 64x)"
   }
  }
 }

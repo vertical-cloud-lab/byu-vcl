@@ -275,8 +275,10 @@ G_EXPERIMENTS = ("g_arms", "g_arms_cap", "g_dec_none", "g_dec_slow", "g_batch", 
 # (``random6_old``, Space.sample), each with the routine steps after the alloy (``Base2.advance2``)
 # They read nothing from the HPC stream (the simulated candidates only the funnel and the networks look at; its own
 # random stream, its CALPHAD deterministic), which is 97 % of a run's time, so they run with it at 1x (``hpc=1``, ids
-# ``..._hpc1``); ``rand6g_hpc64`` runs seed 0 at the grid's 64x to show the lab's rows do not change, and ``rand6c``
-# seeds 0-1 on the SAAS comparison's engine (out/twin6/random/checks/stream_identity.py)
+# ``..._hpc1``); ``rand6g_hpc64`` runs seed 0 at the grid's 64x to check the lab's rows do not change, and ``rand6c``
+# seeds 0-1 on the SAAS comparison's engine (out/twin6/random/checks/stream_identity.py). They do change at 64x: the
+# stream takes ids from the lab's counter and some step draws or orders by them, so seed 0's campaigns part on day 676
+# (conventional lab) and day 374 (automated lab) and are another sample (out/twin6/random/checks/stream_divergence.py)
 RAND_POLICIES = ("random6", "sobol6")
 RAND_OLD = ("random6_old",)
 RAND_HPC = 1

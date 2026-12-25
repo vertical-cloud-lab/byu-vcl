@@ -38,12 +38,20 @@ over the sign-off limit waiting for sign-off, as for BOFN and pKGFN.
 | `rand6g` | round 6g (`r6g_arms`'s) | both | `random6`, `sobol6` | 0-15 (`r6g_arms`'s 16) | the baseline for round 6g's and the SAAS comparison |
 | `rand6g_old` | round 6g | both | `random6_old` | 0-15 | the old sampler on campaigns |
 | `rand6c` | round 6c (the SAAS comparison's) | both | `random6` | 0-1 | the rows are the same as `rand6g`'s |
-| `rand6g_hpc64` | round 6g, HPC stream at 64x | both | `random6` | 0 | the rows are the same as at 1x |
+| `rand6g_hpc64` | round 6g, HPC stream at 64x | both | `random6` | 0 | whether the rows are the same as at 1x (they aren't) |
 
 Generous stock, five years (1,826 days), every engine switch as the arm it is compared with has it. Random search
-never reads the simulated HPC stream (97 % of a run's time at the grid's 64x), so its arms run the stream at 1x;
-[`checks/stream_identity.md`](checks/stream_identity.md) checks that seed 0's rows are the same at 64x, and that
-`rand6c`'s are the same as `rand6g`'s. Event logs are kept for every seed (`out/twin6/events/`). Costs:
+never reads the simulated HPC stream (97 % of a run's time at the grid's 64x), so its arms run the stream at 1x.
+That is not quite free. [`checks/stream_identity.md`](checks/stream_identity.md) finds `rand6c`'s rows the same as
+`rand6g`'s, but seed 0's rows at 64x are not the same as at 1x.
+[`checks/stream_divergence.md`](checks/stream_divergence.md) finds where they part: the event logs match booking for
+booking, ids aside, until day 676 in the conventional lab and day 374 in the automated lab. The stream takes its ids
+from the counter the lab's designs, lots, builds and deposits use, so every id is a different number at 64x, and
+some step draws or orders by those numbers (which one is not pinned down). After that the campaigns test different
+alloys: they are different samples of the same random search. On seed 0 the year-five bests moved by -0.031 to
++0.028, both ways. One seed a lab can't show whether the stream's scale shifts random search's average, so every
+comparison carries that caveat. Settling it takes `random6` at 64x on more seeds (about three hours a run on a
+4-vCPU runner beside three other runs), or finding the step and giving the stream ids of its own. Event logs are kept for every seed (`out/twin6/events/`). Costs:
 [`cost.json`](cost.json).
 
 ## Results
