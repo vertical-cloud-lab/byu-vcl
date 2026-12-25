@@ -322,6 +322,16 @@ def main(argv):
             o = json.loads((tdir / f"seed{int(s)}.json").read_text())
             T_seed = {t: {k: o["campaigns"][k][t] for k in o["campaigns"]} for t in ("T1", "T2", "oracle")}
         r = P7.run_stats(d, lab, pol, int(s), queue, T_seed, T_r6)
+        if r["status"] == "stopped":                     # paired7 reads round 7's log layout: refill from round 8's
+            r["partial"] = {}
+            for k in CAMPS:
+                f = d / f"logs_{lab}_{pol}_s{s}" / f"{k}_{pol}_s{s}" / "decisions.jsonl"
+                if f.exists():
+                    L = [json.loads(x) for x in open(f)]
+                    if L:
+                        r["partial"][k] = dict(day=L[-1]["day"], best_obs=L[-1].get("best_obs"), searches=len(L),
+                                               n_tested=(L[-1].get("n_q") or {}).get("ys"),
+                                               wall_s=float(sum(x.get("wall_s", 0.0) for x in L)))
         r["rec"] = rec_of(d, nm)
         r["think"] = think_of(d, nm)
         runs.append(r)
