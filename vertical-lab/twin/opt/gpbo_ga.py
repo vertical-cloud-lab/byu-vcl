@@ -14,8 +14,14 @@ What changes with it:
   EI at 1e-12, so once the GP is sure no design beats the best, every candidate scores 1e-12 per dollar and the pick
   is the cheapest; the log form still ranks them by their chance of improving.
 * **Every limit holds exactly**, the element count (``k_range``) included, which ``Space.check`` doesn't check and
-  ``perturb_design`` could break. The initial and space-filling designs come from ``Domain.sample_uniform`` (uniform
-  on the constrained region), not from ``Space.sample``'s scaled repairs.
+  ``perturb_design`` could break, and every pick is on the lab's 0.001 wt% grid (``Domain.to_grid``). The GA starts
+  from ``Domain.sample_uniform`` (uniform on the constrained region), not from ``Space.sample``'s scaled repairs.
+* **The start is the old planner's** (``OLD_START``): until the acquisition can rank designs (four results, not all
+  the same, the initial designs made), ``propose`` is the old planner's, so a paired run against it differs only in
+  the search. With every result 0, as in the automated lab's first months, the GP's EI carries no information; the
+  old planner's clamp then picks the cheapest, leanest design of its list, and uniform space-filling designs (the
+  other choice, ``OLD_START = False``) scored 0 for more than 280 days in seed 0, where the old start had a result to
+  learn from at day 154.
 * **The posterior** is ``acqopt.Post``, from the node's fitted numbers, with direct squared distances and jittered
   retries: issue 557's crash (``TinySAAS._factor``) can't happen here. PR 590's fix of the old SAASBO had not landed
   on ``claude/twin-round6`` when this was written; this planner doesn't need it.

@@ -112,8 +112,8 @@ class _NetGA:
     SET_TOP = 4
     GA_NET = dict(pop=64, gens=25, n_seed=12, polish_top=0, keep_log=False)
     K_FINAL = 16
-    GA_EVERY_H = 24.0
-    EMU_N = 500
+    GA_EVERY_H = 168.0             # a GA at most weekly (when the nodes have new data): 16 finalists a week
+    EMU_N = 256                    # the emulator's rows (a 500-row fit took about 100 s on a loaded runner)
 
     def _ga_setup(self):
         if getattr(self, "_ga_ready", False):
@@ -127,6 +127,8 @@ class _NetGA:
                   "set_polished", "atom_tried", "atom_polished"):
             self.counts[k] = 0
         self.ga_log = []
+        from twin.opt.gpbo_ga import _Logger
+        self._ga_logger = _Logger(self)              # TWIN_ACQOPT_LOG: ga_runs.jsonl, and each run's population
 
     # ------------------------------------------------------------------------------------------ settings, gradients
     def atomizer_settings(self, v, did, design):
@@ -247,7 +249,7 @@ class _NetGA:
         sims = [s for s in v["sims"] if s["kind"] == self.sim_kind and s["design"] in v["designs"]]
         if len(sims) < 30:
             return None
-        if self._emu is not None and len(sims) < 1.25 * self._emu_n:
+        if self._emu is not None and len(sims) < 2 * self._emu_n:
             return self._emu
         n = len(sims)
         idx = np.arange(n)
@@ -257,10 +259,11 @@ class _NetGA:
         F = np.array([_feat_comp(self.space, v["designs"][sims[i]["design"]]) for i in idx])
         Y = np.array([self.sim_of(v, sims[i]["design"]) for i in idx])
         if self._emu is None:
-            self._emu = [Node("gp", refit_every=100, max_n=None, seed=int(self.seed)) for _ in range(Y.shape[1])]
+            self._emu = [Node("gp", refit_every=self.EMU_N // 2, max_n=None, seed=int(self.seed))
+                         for _ in range(Y.shape[1])]
         led = getattr(self, "think", None)
         for j, nd in enumerate(self._emu):
-            nd.growth = 1.25
+            nd.growth = 2.0
             if led is not None:
                 nd.think = led                       # the emulator's fits are charged like the nodes' (round 6f)
             nd.fit(F, Y[:, j])
@@ -389,10 +392,14 @@ class _NetGA:
         self.counts["ga_finalists"] += len(out)
         self.counts["ga_evals"] += n_eval[0]
         wall = time.perf_counter() - t0
-        self.ga_log.append(dict(day=round(now / 24.0, 3), seed=gseed, n_eval=n_eval[0], wall_s=round(wall, 3),
-                                best=float(best), finalists=len(out), values=[round(x, 4) for x in top],
-                                emu_n=int(self._emu_n), nodes=list(key),
-                                gens=[(g["gen"], g.get("best"), g.get("n_feasible")) for g in r["log"]]))
+        rec = dict(day=round(now / 24.0, 3), seed=gseed, n_eval=n_eval[0], wall_s=round(wall, 3), best=float(best),
+                   finalists=len(out), values=[round(x, 4) for x in top], emu_n=int(self._emu_n), nodes=list(key),
+                   atom_std=bool(std), print_settings={k: bp[k] for k in bp if k not in ATOM},
+                   gens=[(g["gen"], g.get("best"), g.get("n_feasible")) for g in r["log"]],
+                   designs=[a["design"] for a in out])
+        self.ga_log.append(rec)
+        self._ga_logger.write(rec, dict(X=r["X"].astype(np.float32), F=r["F"].astype(np.float32),
+                                        CV=r["CV"].astype(np.float32)))
         led = getattr(self, "think", None)
         if led is not None:
             from twin.opt import think6
