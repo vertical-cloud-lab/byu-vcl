@@ -118,21 +118,39 @@ def report(rows, out=HERE / "paired"):
                 seen.add(nm)
                 L.append(f"- `{nm}`: tree {str(t)[:7]} at the start, commit {str(c)[:7]} at the end, dirty {d}")
     (out / "paired.md").write_text("\n".join(L) + "\n")
-    n = len(rows)
-    fig, axes = plt.subplots(1, n, figsize=(3.3 * n, 3.2), sharey=True, squeeze=False)
-    for ax, r in zip(axes[0], rows):
-        for cur, col, lab in zip(r["curves"], COLORS, NAMES):
+    arms = []                                               # columns: one per comparison; rows: one per campaign
+    for r in rows:
+        if (r["arm"], tuple(r["planners"])) not in arms:
+            arms.append((r["arm"], tuple(r["planners"])))
+    camps = sorted({r["campaign"] for r in rows}, key=lambda c: (c != "flaime_al", c))
+    lab_name = {"vertical": "automated lab", "conventional": "conventional lab"}
+    camp_name = {"flaime_al": "aluminum", "onr_cu": "copper"}
+    fig, axes = plt.subplots(len(camps), len(arms), figsize=(3.5 * len(arms), 2.8 * len(camps) + 0.6), sharey=True,
+                             squeeze=False)
+    for r in rows:
+        ax = axes[camps.index(r["campaign"])][arms.index((r["arm"], tuple(r["planners"])))]
+        curves = []
+        for cur in r["curves"]:
             xs = [0.0] + [x[0] for x in cur if x[0] <= r["day"]] + [r["day"]]
             ys = [0.0] + [x[2] for x in cur if x[0] <= r["day"]]
-            ys = ys + [ys[-1]]
-            ax.step(xs, ys, where="post", color=col, lw=2, label=lab)
-        ax.set_title(f"{r['arm']}, {r['campaign']}\n{' / '.join(r['planners'])}", fontsize=8, color=INK, loc="left")
+            curves.append((xs, ys + [ys[-1]]))
+        same = len(curves) > 1 and curves[0] == curves[1]          # e.g. the GA never started: draw new dashed on old
+        for i, ((xs, ys), col, lab) in enumerate(zip(curves, COLORS, NAMES)):
+            ax.step(xs, ys, where="post", color=col, lw=2, label=lab, ls=(0, (4, 3)) if same and i == 1 else "-")
+        if all(max(ys) <= 0 for _, ys in curves):
+            ax.text(0.5, 0.5, "no new alloy above 0 in any of the three", transform=ax.transAxes, ha="center",
+                    va="center", fontsize=7.5, color=INK2)
+        lab0 = r["arm"].split()[0]
+        ax.set_title(f"{lab_name.get(lab0, lab0)}, {camp_name.get(r['campaign'], r['campaign'])}\n"
+                     f"{' / '.join(r['planners'])}{' (old = new)' if same else ''}", fontsize=8, color=INK,
+                     loc="left")
         ax.set_xlabel("day", color=INK2, fontsize=8.5)
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.tick_params(colors=INK2, labelsize=8, length=0)
         for sp_ in ax.spines.values():
             sp_.set_visible(False)
-    axes[0][0].set_ylabel("best new alloy so far (utility)", color=INK2, fontsize=8.5)
+    for i in range(len(camps)):
+        axes[i][0].set_ylabel("best new alloy so far\n(true utility)", color=INK2, fontsize=8.5)
     axes[0][0].legend(frameon=False, fontsize=8, labelcolor=INK, loc="upper left")
     fig.suptitle("Paired campaigns: old search, new search and random search; one seed each, a check (simulated)",
                  x=0.01, ha="left", color=INK, fontsize=10)

@@ -1,6 +1,37 @@
 # Issue 591: planners that optimize their acquisition
 
-<!-- ANSWER -->
+**Short answer.** At 18 saved decision points of the automated lab (12 GP-BO, 6 SAASBO), the old search's own
+pick had a median 3.9× less EI per dollar than the best design any search found there: 13× for GP-BO and 2.2× for
+SAASBO. It was more than 2× short at 14 of the 18 points, and more than 1,000× short at 3. The GA with a gradient
+polish came within 1% at the median point (worst 2.3×). Every pick met every limit exactly, at about 4 s a search.
+Scored on the twin's truth, its picks were a little better: above 0 in 22% of repeats against 17%, mean utility
+0.149 against 0.119 (higher at 4 points, lower at 3, both 0 at 11).
+
+In the short paired campaigns (one seed each, a check), GP-BO's picks were not better, and the networks' were mixed:
+
+- Automated lab, first year, best new alloy (true utility): old `gpbo` 0.783, random search
+  0.520, and `gpbo_ga` before the incumbent fix 0.000. It tested
+  73 new alloys against 379 failed designs, and the lab made 6.2 powder
+  lots per alloy tested against 2.7 for the old `gpbo`.
+- `gpbo_ga` with the fix stopped at day 362 on a bug in my decision logger (fixed), so it has no true
+  utilities. Its log shows 89 new alloys tested against 320 failed designs, and a best
+  measured result above the references' (0.677 against 0.620).
+  That is better than before the fix, but it still started 4.6 designs per alloy tested,
+  against about 2.7 for the old planner.
+- The exact search also put the process settings at their limits: 80% of the settings it picked sat
+  within 5% of a bound, against 16% of the old planner's. With most results at 0 the GP is least
+  certain at the corners of the box, so EI peaks there. Toward those limits round 6c's `hetero` makes the twin's
+  parts and powder least reliable.
+- Whether the corners are what failed is not settled. The failures were not traced design by design. At the
+  frozen-model points, GA + polish picks with 53% of their settings at a bound scored no worse on the twin's truth.
+- The old list avoids the corners: its Sobol points and local moves around sound parts rarely reach them.
+- Conventional lab: the GA never started in two years, because the planner's own results were all 0.
+- Networks, conventional lab, one year: `bofn3_ga` reached 0.825 for aluminum against
+  0.766 for the old `bofn3` (random 0.738), and
+  0.397 for copper against 0.662.
+
+A success model in the acquisition, or a trust region for the settings, belongs before the full rerun. Without one, failures as GP rows would also make
+the rerun cost many times the plan ([below](#the-full-rerun-proposal-and-cost)). Everything is simulated.
 
 The twin's Bayesian-optimization planners used to pick their next alloy from a random list:
 
@@ -127,7 +158,7 @@ is the reference's EI per dollar over the search's. Five repeats per search, two
   favors the new search, weakly. GA + polish's picks scored above 0 in 22% of repeats (the old planner's own picks:
   17%; random search: 0% and 11%), mean 0.149 against 0.119. Point by point, the new pick scored higher at 4 points
   and lower at 3, and at the other 11 both scored 0: in the automated lab's first year most designs fail in the
-  truth. A high EI per dollar is a bet on improvement, so 18 points test direction, not size.
+  truth. A high EI per dollar is a bet on improvement, so 18 points test direction, not size. The paired check below shows the other side: run in the lab, the new search's designs fail far more often than the old list's.
 - **The distance rule** changed GA + polish's value by a median 0.000 in logs against the first pass without it
   ([`notaboo/`](notaboo/)). The old planner's own pick broke it at 1 of 18 points.
 - **This measures the search, on the old acquisition.** `gpbo_ga` now also counts the kriging believer's means in the
@@ -155,13 +186,47 @@ qNEI treats pending points. `test_a_decisions_picks_are_not_copies` holds both d
 How often a decision held two picks closer than 0.15 in the GP's inputs (amounts over bounds, settings on their unit
 range), measured by [`paired/batch_copies.py`](paired/batch_copies.py):
 
-<!-- COPYTABLE -->
+| Planner | Decisions | Two picks closer than 0.15 | Median smallest distance between picks | Polish kept | Results / failed / in flight, last decision |
+|---|---|---|---|---|---|
+| old `gpbo` (saved decision points, seeds 0 and 1) | 314 | 0.6% | 0.63 | – | – |
+| `gpbo_ga` before the fix | 648 | 2.9% | 3.00 | 1884 of 1944 | 73 / 379 / 3 (day 365) |
+| `gpbo_ga` | 610 | 1.8% | 2.66 | 1313 of 1830 | 89 / 320 / 2 (day 362) |
 
 With few results the GP's lengthscales are long (median 11–15), so every pair of designs looks alike to it: kernel
 correlation alone overstates copies early in a run.
-<!-- COPIES -->
 
-<!-- PAIRED -->
+Over the whole runs, measured from the decision logs:
+
+- Before the fix, all 19 close pairs fell in the GA's first 45 days (days 154–198, 31–50 results); none came later.
+- With the fix there were none until day 281. After that, 11 decisions held a pair whose compositions were
+  0.085–0.12 apart at nearly the same settings, just outside the 0.08 rule. They came in three bursts: days 281–283,
+  297–298 and 361–362, at 148–409 results. Not analyzed.
+
+Copies were a start-up problem, and not what decided the year: failures were (next section).
+
+## The short paired campaigns (a check, not a result)
+
+Each comparison is three rows of `bench6.simulate` with the same lab, stock (generous), seed (0) and round 6c switches, one planner each, read at the shorter run's last day. In the automated lab the new planner's row is `gpbo_ga` before the incumbent fix: the run with the fix stopped at day 362 without a row (below). One seed an arm can't rank planners: these show what the new planners do end to end in the twin. Full table, counters and row provenance: [`paired/paired.md`](paired/paired.md). Utilities are the twin's true values from each campaign's record. Everything is simulated.
+
+| Lab | Campaign | Day | Planners (old / new / random) | Best new alloy | New alloys tested | First above 0 (day) | Share above 0 |
+|---|---|---|---|---|---|---|---|
+| conventional | flaime_al | 730 | `gpbo` / `gpbo_ga` / `random_uniform` | 0.582 / 0.582 / 0.738 | 22 / 22 / 28 | 123.4 / 123.4 / 249.4 | 0.09 / 0.09 / 0.04 |
+| conventional | onr_cu | 730 | `gpbo` / `gpbo_ga` / `random_uniform` | 0.434 / 0.434 / 0.631 | 3 / 3 / 3 | 482.3 / 482.3 / 527.0 | 0.33 / 0.33 / 0.33 |
+| automated | flaime_al | 365 | `gpbo` / `gpbo_ga (old incumbent)` / `random_uniform` | 0.783 / 0.000 / 0.520 | 174 / 73 / 49 | 178.4 / – / 156.7 | 0.11 / 0.00 / 0.06 |
+| automated | onr_cu | 365 | `gpbo` / `gpbo_ga (old incumbent)` / `random_uniform` | 0.000 / 0.000 / 0.000 | 6 / 4 / 8 | – / – / – | 0.00 / 0.00 / 0.00 |
+| conventional | flaime_al | 365 | `bofn3` / `bofn3_ga` / `random_uniform` | 0.766 / 0.825 / 0.738 | 29 / 45 / 11 | 95.5 / 99.7 / 249.4 | 0.79 / 0.89 / 0.09 |
+| conventional | onr_cu | 365 | `bofn3` / `bofn3_ga` / `random_uniform` | 0.662 / 0.397 / 0.000 | 2 / 2 / 2 | 219.9 / 224.8 / – | 1.00 / 0.50 / 0.00 |
+
+![Paired campaigns](paired/paired.png)
+
+What they show:
+
+- **Automated lab: the new search's designs fail in the lab.** Before the incumbent fix, `gpbo_ga` found no new alloy above 0 in the year: 73 new alloys tested against 379 failed designs (best new alloy 0.000; old `gpbo` 0.783, random search 0.520). A failed design is one the lab started that never reached a test result. Per new alloy tested the lab made 6.2 powder lots, against 2.7 for the old `gpbo` and 8.1 for random search.
+- **The run with the fix stopped at day 362** of 365, on a bug in the decision logger (`np.stack` on GA generations of different sizes; now `stack_ragged`, tested), so it has no row and no true utilities, only its decision log. By then it had 89 new alloys tested against 320 failed designs (4.6 designs started per alloy tested, against 6.2 before the fix). Its best measured result (the planner's own score) rose above the references' 0.620 twice: 0.655 on day 185, 0.677 on day 302. Before the fix it never did. Better, then, but still 3.6 failed designs for every result.
+- **Where the new search goes: the settings' limits.** Of the process settings in `gpbo_ga`'s picks (three atomizer, five print), 80% sat within 5% of a bound (97% before the incumbent fix), against 16% in the old planner's picks at the saved decision points, about half at each end. With most results at 0 the GP's lengthscales are long and its uncertainty is largest at the corners of the box, so EI is too: the boundary over-exploration known from Siivola et al. 2018. In the twin, that is where failure is likeliest: round 6c's `hetero` (on in these runs) doubles part-to-part scatter at the limits of the process window, where porosity rises (lack of fusion at low energy density, keyholing at high), and widens the atomizer's usable-powder scatter toward its limits (`usable_edge`). This is a lead, not a finding: failures were not traced design by design. At the fixed-model study's points, GA + polish's picks also had 53% of their settings at a bound (the lists 16%), and there they scored no worse on the twin's truth (above 0 in 22% of repeats, the old list 20%), though that truth scores a made part and not the powder.
+- **Why the old list did better here.** Half of the old planner's 384 designs are local moves around its best results and around the *sound* parts it has made (`pool`, `sound_parents`); its settings come with those designs, Sobol points and local moves, which rarely reach a corner in eight dimensions. That keeps it among designs the lab can make. The GP of utility knows nothing of that: a failed design enters as utility 0, the same as a made alloy that scored 0, so an exact search keeps going where it hasn't been. Random search, on the whole region, fails even more often. Two fixes, neither done this session, and one of them should come before the full rerun: a separate success model in the acquisition, EI × P(made) (unknown constraints: Gelbart et al. 2014, Gardner et al. 2014), which learns that the corners fail; or a trust region for the settings around sound parts (TuRBO, Eriksson et al. 2019).
+- **Conventional lab: the GA never started in two years.** `gpbo_ga` keeps the old planner's start until its results differ (`OLD_START`), and they never did: at day 189 the planner held three results, all scored 0. The campaign record scores the day-123 alloy 0.451, on its true density (0.9957). The planner scores its own measured density, the lower of the Archimedes and section readings, against a hard 0.995 bar (`al_obs_utility`), the likely reason. The old planner sees the same, so the two rows are the same run.
+- **Networks: `bofn3_ga`, conventional lab, one year.** Aluminum 0.825 against the old `bofn3`'s 0.766 and random search's 0.738, with 45 new alloys tested against 29 and 89% of them above 0. Copper 0.397 against 0.662 (random search 0); two alloys each. The networks are not in the fixed-model study.
 
 ## Thinking time
 
@@ -188,17 +253,17 @@ another branch and were not run here.
 | 1 | Acquisition gap on frozen models, and time | Done for GP-BO and SAASBO; not done for the networks | [The fixed-model study](#the-fixed-model-study) |
 | 2 | Every design meets every limit exactly; element order changes nothing | Done | `check_exact` on every pick and finalist; tests for exact limits, order invariance, known optima with an element limit, the grid |
 | 3 | Rows equal the results in the view, no silent cap, new rows change the model | Partly | The new planners' GP keeps every row (tested). Round 6c already uncaps every network node (`uncap`). The CALPHAD emulator's 256 rows are a documented subsample (above). Rows held against the view at every decision: logged (`n_obs`, `n_failed`, `n_inflight`), not tested |
-| 4 | Failures and stopped tests reach the model | Partly | GP-BO and SAASBO learn a failed design as utility 0. Stopped (censored) tests are not handled; the networks are as before |
+| 4 | Failures and stopped tests reach the model | Partly | GP-BO and SAASBO learn a failed design as utility 0. The paired check shows that is not enough, and it is costly: see [the paired check](#the-short-paired-campaigns-a-check-not-a-result) and [the rerun](#the-full-rerun-proposal-and-cost). Stopped (censored) tests are not handled; the networks are as before |
 | 5 | Each row carries the settings it was made at | Partly | The networks' atomize rows use the lot's settings. No test here (PR 595 has one) |
 | 6 | Pending from the engine, by design id; a design with no work left is not pending | Done for GP-BO and SAASBO (tested) | Pending designs enter as kriging-believer rows, not fantasies. The networks use `v["pending"]` as before |
 | 7 | The utility ranks alloys as the reported score does | Not done | Copper's planners still aim at a different objective from the reported score (rank correlation 0.72–0.78 in the audit) |
 | 8 | No hidden truth | Not tested here | The new planners see only what the old ones see (`view()`). PR 595's sealed-truth test was not run on them |
-| 9 | Departures from the method listed; unit test against the reference; fallback rates | Partly | Departures: the kriging believer (with its means in the incumbent) instead of fantasies, EI per dollar, the old start, the distance rule. Log EI comes from BoTorch's helper, but there is no toy test against `qLogEI`, and no KG. Fallback rates: <!-- FALLBACK --> |
+| 9 | Departures from the method listed; unit test against the reference; fallback rates | Partly | Departures: the kriging believer (with its means in the incumbent) instead of fantasies, EI per dollar, the old start, the distance rule. Log EI comes from BoTorch's helper, but there is no toy test against `qLogEI`, and no KG. Fallback rates: for GP-BO, the gradient polish improved 1,313 of 1,830 picks in the automated-lab run to day 362 (1,884 of 1,944 before the fix); the rest kept the GA's own design. Before the fix no decision returned nothing and no pick fell off the grid (`none`, `off_grid`: 0); the fixed run's counters were lost with its row. `bofn3_ga` skipped its GA at 4 of 43 decisions for aluminum (6 of 22 for copper). Its print-settings polish was kept in 180 of 279 tries (539 of 540). For aluminum its atomizer-settings polish was never kept (0 of 1,024; copper 5 of 5): aluminum follows round 6g's `atomstd` rule, the standard settings unless another setting's mean less one standard deviation beats their mean, and no polished setting did |
 | 10 | Fixed base samples, repeated picks agree, log EI, a noise-aware incumbent | Partly | GP-BO's EI is analytic; SAASBO averages over its draws; the network value uses fixed common random numbers. Repeated searches agree: the median spread of GA + polish's value over five seeds is 0.013 in logs (1% of EI per dollar), against 0.16 for the old list (the study). Log EI: yes. The incumbent is the best measured result or believed mean, not noise-aware |
 | 11 | Same starts, start-up rule, settings freedom, thinking-time accounting and delays | Done, with one difference by design | Paired runs share the lab, stock, seed and start (the old planner's own), and thinking time is charged from a law. The new planners search the settings continuously, where the old ones tried 64 or 128: that is the difference under test |
 | 12 | Random search, 12 paired seeds, days to target censored at the horizon | Partly | Random search is in every table and figure. One seed an arm here (a hosted-runner check), not 12; the first day above 0 is reported, not days to target |
 | 13 | Reproduces from its seed, resumes from a checkpoint to the same row | Partly | Thinking time comes from a law, never the clock. Resuming was not tested for the new planners |
-| 14 | Each item a test that runs in seconds | Partly | 28 tests in `test_acqopt591.py`, about 3 minutes in all; items 3–5, 7, 8 and 13 have no test here |
+| 14 | Each item a test that runs in seconds | Partly | 30 tests in `test_acqopt591.py`, 32 s on an idle hosted runner (6 minutes while campaigns ran alongside); items 3–5, 7, 8 and 13 have no test here |
 
 ## Hand-written pieces and the built-in that should replace each
 
@@ -214,7 +279,7 @@ Sterling asked (07:48) for library built-ins wherever one fits.
 | TinyGP and TinySAAS themselves (the old planners' models, used unchanged) | Not touched in this branch | The same two BoTorch models |
 | `log_ei`, `LogEIPerCost`: analytic log EI (BoTorch's `_log_ei_helper`) minus log cost, averaged over draws | EI per dollar with the twin's cost line; BoTorch has no cost-weighted analytic log EI | `LogExpectedImprovement` or `qLogExpectedImprovement` on the model above, divided by the cost in a thin wrapper (only the cost stays custom). On a fully Bayesian model BoTorch averages over the MCMC draws itself |
 | The kriging believer: designs in flight and earlier picks enter as rows at the posterior mean | The old planners' rule, kept so the comparison isolates the search | `qLogNoisyExpectedImprovement` with `X_pending` (fantasized outcomes), the picks made in sequence by `optimize_acqf(..., sequential=True)` |
-| The incumbent is the best observed result | As the old planners | `qLogNoisyExpectedImprovement`'s noise-aware incumbent (the audit's item 10) |
+| The incumbent is the best observed result or the largest believed mean (`kb_incumbent`) | The kriging believer's definition, kept so picks in a batch aren't copies | `qLogNoisyExpectedImprovement`'s noise-aware incumbent (the audit's item 10) |
 | `Domain.sample_uniform`: the support drawn, then amounts by rejection in the polytope | The element count and the floor make the region a union of polytopes that no sampler covers | Within a support, BoTorch's `get_polytope_samples` (hit-and-run). The support draw and copper's disjunctions stay custom |
 | The GA's operators (`acqopt._ops`: add, drop and swap elements; blend amounts; project the floor and the count) on pymoo's `GA` | pymoo has no operators that keep an element count and a semicontinuous floor | pymoo's `MixedVariableGA` with an on/off variable per element plus amounts, or BoTorch's `optimize_acqf_mixed_alternating` with binary on/off variables |
 | `polish` | Already BoTorch's `optimize_acqf`; custom only in fixing the support and copper's rule sides | (none needed) |
@@ -229,7 +294,16 @@ Sterling asked (07:48) for library built-ins wherever one fits.
 No ORC jobs were started. CPU-hours below are on the reference machine (one AMD EPYC 9V45 core), as
 [`out/twin6/slices/`](../../slices/) counts them.
 
-**First: `saas` becomes `saas_ga`.** It keeps the same 16 seeds, both labs, generous stock and five years (round 6c),
+**Not yet.** The paired check found two things that should be fixed first:
+
+- the new GP-BO search's designs fail in the lab much more often than the old list's. It needs a success model in
+  the acquisition, or a trust region for the settings, and a paired check that shows the failures gone;
+- failures as GP rows would cost thousands of hours a run (below).
+
+Running `saas_ga` before both are fixed would spend about 3,750 h, or much more, measuring a search that is known to
+pick designs the lab can't make.
+
+**When they are fixed, `saas` becomes `saas_ga`.** It keeps the same 16 seeds, both labs, generous stock and five years (round 6c),
 with `gpbo_ga`, `saasbo_ga` and `random_uniform` in place of `gpbo` and `saasbo`: 96 runs in place of 64.
 `decade_saas` (48 runs, ten years) would follow the same way.
 
@@ -249,7 +323,25 @@ conventional one, and SAASBO's switch to the default GP at 898 results. Under th
 5% to `saas`'s 3,589 h, for about 3,750 h in all, nearly all of it the automated lab's SAASBO, which goes to ORC as
 `saas_orc` did.
 
-<!-- FAILCOST -->
+**Failures as GP rows would make the rerun far dearer.** `gpbo_ga` and `saasbo_ga` add every failed design
+to the GP at utility 0. In the paired automated-lab run that made 4.6× as many rows as results by day
+362 (320 failed, 89 results), and 6.2× before
+the fix. The automated GP-BO arm refits its GP every 4 new rows, and a fit costs about N³ (think6's `map_fit_s`), so
+fitting over a run grows about as k⁴. Its five years end near 1,950 results:
+
+| Rows per result (k) | GP fitting over a run, h (9V45) |
+|---|---|
+| 1 (as `saas`) | 32 |
+| 2 | 516 |
+| 3 | 2,608 |
+| 4.6 | 14,414 |
+| 6.2 | 47,568 |
+
+Past about 2,000 rows these are extrapolations of the fit-time law, but the conclusion holds: at the failure rates
+seen here, failures can't stay in the GP as rows. A separate success model is needed: a GP classifier on a
+subsample, a sparse variational GP, or a plain logistic model on the features, with the utility GP keeping only
+results as before. `FAILED_U = None` restores the old planners' behavior (failures left out) meanwhile. The table
+above assumes one row per result.
 
 **Not yet: the networks.** `bofn3_ga` and `pkgfn3_ga` would replace the network arms of `arms`, `g_arms`,
 `g_arms_cap`, `decade_bofn3` and `decade_pkgfn3`. They should wait for pKGFN's fantasy-based KG (`partial_kgfn`) and
@@ -267,19 +359,22 @@ rerun would cost about what the old arms do: 2.1 h a run in the conventional lab
 | `snap.py` | Runs an old planner in the twin and saves every second fresh decision: the fitted posterior, the designs in flight, the data, the cost line, the 384 designs it scored and its picks | |
 | `snaps/` | The saved decision points: the old planners' fitted models at intervals (345 files, three runs) | 22 MB |
 | `study.py` | The fixed-model study (`run`, `report`, `laws`) | |
-| `study.jsonl` | One row per decision point, method and repeat | <!-- SZ_JSONL --> |
+| `study.jsonl` | One row per decision point, method and repeat | 360KB |
 | `study.md`, `study_methods.png`, `study_points.png` | The study's report and figures | |
 | `laws.json` | The thinking-time law fitted to the study's timed searches | |
-| `logs/` | Repeat 0's GA log at each decision point: every generation's population, values and violations | <!-- SZ_LOGS --> |
+| `logs/` | Repeat 0's GA log at each decision point: every generation's population, values and violations | 3.5MB |
 | `notaboo/` | The study's first pass, before the distance rule | 3.7 MB |
 | `early/` | The first `gpbo_ga` run (one year) and the first `bofn3_ga` GA weeks, before the distance rule and the old start | 3.0 MB |
 | `paired.py` | The paired comparison: old, new and random search at the same day | |
 | `paired/run_row.py` | Makes one row of a paired campaign | |
-| `paired/rows/` | The paired campaigns' rows (`bench6.simulate` output, pickled) | <!-- SZ_ROWS --> |
-| `paired/logs/` | The new planners' decision logs in those runs (`TWIN_ACQOPT_LOG`): every decision's data, fitted posterior, cost line, GA generations, polish and picks | <!-- SZ_PLOGS --> |
+| `paired/rows/` | The paired campaigns' rows (`bench6.simulate` output, pickled) | 332KB |
+| `paired/logs/` | The new planners' decision logs in those runs (`TWIN_ACQOPT_LOG`): every decision's data, fitted posterior, cost line, GA generations, polish and picks | 7.9MB |
 | `paired/paired.md`, `paired.png`, `paired.json` | The paired comparison | |
+| `paired/batch_copies.py`, `batch_copies.json` | Copies in a batch, per run (above) | |
+| `paired/edge_share.json` | The share of picked settings within 5% of a bound: old planner, `gpbo_ga`, `gpbo_ga` before the fix | |
+| `paired/fixed_run_log.json`, `paired/logs/gpbo_ga_vert/traceback.txt` | The fixed automated run's state at day 362, and the logger's traceback that stopped it | |
 
-<!-- LARGER -->
+**Larger, not committed.** The paired runs' full decision logs were 45MB (`gpbo_ga` before the fix) and 58MB (`gpbo_ga`, the fixed run). Here each keeps its whole `decisions.jsonl` (xz-compressed): every decision's data counts, fitted hyperparameters, cost line, picks and work state. Of the per-decision snapshots (training rows, the believer's rows, the GA's elites), it keeps every 20th and the last one (every 5th for `bofn3_ga`). `run_row.py` with `TWIN_ACQOPT_LOG` remakes the full logs exactly. Nothing else was over the budget; this folder holds 41MB in all.
 
 ### How to remake
 

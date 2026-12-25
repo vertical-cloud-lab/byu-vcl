@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/acqopt591/paired/run_row.py", line 29, in <module>
+    out, tw = B6.simulate(cfg)
+              ~~~~~~~~~~~^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/bench6.py", line 494, in simulate
+    s = tw.run()
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/campaign.py", line 1375, in run
+    return self.run_async(verbose)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/round6.py", line 874, in run_async
+    acts = c.policy.propose(v, self.N_ASK) or []
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/round6b.py", line 801, in propose
+    return self.inner.propose(v, n_free)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/gpbo_ga.py", line 337, in propose
+    self._log_decision(v, X, y, Xp, post0, cost, seedZ, picks, logs, t_fit, wall, n_eval)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/gpbo_ga.py", line 403, in _log_decision
+    arr[f"pick{i}_pop_F"] = np.stack([g["F"] for g in lg])
+                            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/twin/lib/python3.14/site-packages/numpy/_core/shape_base.py", line 458, in stack
+    raise ValueError('all input arrays must have the same shape')
+ValueError: all input arrays must have the same shape

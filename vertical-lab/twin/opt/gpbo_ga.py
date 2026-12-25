@@ -14,9 +14,10 @@ What changes with it:
   flight, or an earlier pick, is treated as a result at the GP's mean, so the bar EI improves on is the best of the
   results and those means, as in Ginsbourger et al. (2010) and as BoTorch's qNEI treats pending points. The old
   planners kept the best result alone. Then a design the GP rates above it keeps an EI of about mean - best after it
-  is believed, and an exact search returns copies of it: in seed 0's automated run every decision's three picks had a
-  kernel correlation (the GP's own) of at least 0.995, where the old list's picks were about 0. The old list only
-  escaped this because it was random.
+  is believed, and an exact search returns copies of it. In seed 0's automated run the first eight decisions each
+  picked one design three times over (the same settings, compositions about 0.08 apart, kernel correlation at least
+  0.995); 19 of the year's 648 decisions had two picks closer than 0.15 in the GP's inputs, all in the GA's first 45
+  days. The old list's picks did at 0.6% of 314 saved decisions, because the list was random.
 * **Picks keep their distance** (net3's rule, ``D_TAKEN`` and ``D_BATCH``): a pick's composition features (amount
   over bound) sit at least 0.03 from every design tested or in flight and 0.08 from the decision's earlier picks, a
   constraint in the GA and a check on the polish and the grid. Seed 0's first run, with neither rule, picked one
@@ -102,10 +103,22 @@ def kb_incumbent(best_obs: float, mu_believed) -> float:
     results and of the means believed for designs in flight and earlier picks, since a believed design is treated as a
     result. BoTorch's qNEI does the same with pending points (they enter the improvement's max). The old planners kept
     the best measured result: then a design the GP rates above it keeps an EI of about mean - best after it is believed,
-    and an exact search returns copies of it. In seed 0's automated run every decision's three picks had a kernel
-    correlation of at least 0.995 (the old list's picks: about 0)."""
+    and an exact search returns copies of it (seed 0's automated run: two picks closer than 0.15 in the GP's inputs at
+    19 of 648 decisions, all in the first 45 days and every one of the first eight; the old list's picks, 0.6% of 314)."""
     mu = np.asarray(mu_believed, float).reshape(-1)
     return float(max(float(best_obs), float(mu.max()))) if mu.size else float(best_obs)
+
+
+def stack_ragged(arrs) -> np.ndarray:
+    """Stack per-generation arrays whose first axis may differ, padded with NaN to the longest. pymoo can return a
+    smaller population in a generation (duplicates eliminated), and a plain ``np.stack`` then stopped a logged run at
+    day 362 (issue 591's paired run)."""
+    arrs = [np.asarray(a, np.float64) for a in arrs]
+    n = max(a.shape[0] for a in arrs)
+    out = np.full((len(arrs), n) + arrs[0].shape[1:], np.nan)
+    for i, a in enumerate(arrs):
+        out[i, :a.shape[0]] = a
+    return out
 
 
 def _versions() -> dict:
@@ -399,11 +412,11 @@ class _Opt:
                 continue
             if "X" in lg[0]:
                 if self.log.full:
-                    arr[f"pick{i}_pop_X"] = np.stack([g["X"] for g in lg])
-                arr[f"pick{i}_pop_F"] = np.stack([g["F"] for g in lg])
-                arr[f"pick{i}_pop_CV"] = np.stack([g["CV"] for g in lg])
-                arr[f"pick{i}_elite_X"] = np.stack([g["X"][np.argsort(-np.where(g["CV"] <= 0, g["F"], -np.inf))[:8]]
-                                                    for g in lg])
+                    arr[f"pick{i}_pop_X"] = stack_ragged([g["X"] for g in lg])
+                arr[f"pick{i}_pop_F"] = stack_ragged([g["F"] for g in lg])
+                arr[f"pick{i}_pop_CV"] = stack_ragged([g["CV"] for g in lg])
+                arr[f"pick{i}_elite_X"] = stack_ragged([g["X"][np.argsort(-np.where(g["CV"] <= 0, g["F"], -np.inf))[:8]]
+                                                        for g in lg])
         self.log.write(rec, arr)
 
 

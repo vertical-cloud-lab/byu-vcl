@@ -499,3 +499,14 @@ def test_a_decisions_picks_are_not_copies():
         out[kb] = max(float(np.exp(-0.5 * np.sum(((A[i] - A[j]) / ls) ** 2))) for i in range(3) for j in range(i + 1, 3))
     assert out[False] > 0.95, out          # copies, to the GP
     assert out[True] < 0.8, out            # spread out
+
+
+def test_the_decision_log_stacks_generations_of_different_sizes():
+    """pymoo can return a smaller population in a generation; the logger pads it rather than stopping the run (a
+    logged paired run stopped at day 362 on a plain np.stack)."""
+    from twin.opt.gpbo_ga import stack_ragged
+    a = stack_ragged([np.ones(4), np.ones(3) * 2, np.ones(4) * 3])
+    assert a.shape == (3, 4)
+    assert np.isnan(a[1, 3]) and a[1, :3].tolist() == [2, 2, 2] and a[2].tolist() == [3, 3, 3, 3]
+    b = stack_ragged([np.zeros((8, 5)), np.zeros((6, 5))])
+    assert b.shape == (2, 8, 5) and np.isnan(b[1, 6:]).all() and (b[1, :6] == 0).all()
