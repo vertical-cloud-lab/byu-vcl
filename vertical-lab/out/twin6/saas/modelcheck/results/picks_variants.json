@@ -1,0 +1,2642 @@
+[
+ {
+  "dataset": "conventional_gpbo_s0_al",
+  "n": 10,
+  "best_true": 0.73336,
+  "n_inflight": 149,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "conventional_gpbo_s0_al",
+  "n": 25,
+  "best_true": 0.73297,
+  "n_inflight": 229,
+  "gp_ei_plugin": [
+   0.0,
+   0.70712,
+   0.72523
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.70712
+  ],
+  "gp_greedy": [
+   0.70712,
+   0.72523,
+   0.71686
+  ],
+  "gp_greedy_no_inflight": [
+   0.70712,
+   0.72523,
+   0.71686
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "conventional_gpbo_s0_al",
+  "n": 50,
+  "best_true": 0.73433,
+  "n_inflight": 242,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.69772
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.69772
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.69772
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.69772
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.69772
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.69772
+  ],
+  "saas_greedy": [
+   0.64206,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.64206,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.69772,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.69772
+  ]
+ },
+ {
+  "dataset": "conventional_saasbo_s1_al",
+  "n": 10,
+  "best_true": 0.69199,
+  "n_inflight": 51,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "conventional_saasbo_s1_al",
+  "n": 26,
+  "best_true": 0.59982,
+  "n_inflight": 60,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "conventional_saasbo_s1_al",
+  "n": 50,
+  "best_true": 0.7208,
+  "n_inflight": 96,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.53336
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.53336
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s0_al",
+  "n": 10,
+  "best_true": 0.66001,
+  "n_inflight": 39,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.62303
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.615,
+   0.62303
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s0_al",
+  "n": 25,
+  "best_true": 0.66047,
+  "n_inflight": 154,
+  "gp_ei_plugin": [
+   0.55852,
+   0.0,
+   0.60417
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.55852,
+   0.0,
+   0.60417
+  ],
+  "gp_greedy": [
+   0.63772,
+   0.0,
+   0.55852
+  ],
+  "gp_greedy_no_inflight": [
+   0.63772,
+   0.0,
+   0.55852
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.55852,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s0_al",
+  "n": 50,
+  "best_true": 0.69947,
+  "n_inflight": 158,
+  "gp_ei_plugin": [
+   0.62423,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.62423,
+   0.0
+  ],
+  "gp_greedy": [
+   0.62423,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.62423,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.62423,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.62423,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.16907,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.64356,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.64356,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.16907,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s0_al",
+  "n": 100,
+  "best_true": 0.70667,
+  "n_inflight": 140,
+  "gp_ei_plugin": [
+   0.0,
+   0.36778,
+   0.65425
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.65032,
+   0.65425
+  ],
+  "gp_greedy": [
+   0.65425,
+   0.65032,
+   0.65604
+  ],
+  "gp_greedy_no_inflight": [
+   0.65425,
+   0.65032,
+   0.65604
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.30639
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.30639,
+   0.65032,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.30639,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s0_al",
+  "n": 200,
+  "best_true": 0.7678,
+  "n_inflight": 442,
+  "gp_ei_plugin": [
+   0.73171,
+   0.73227,
+   0.67097
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.73171,
+   0.7258,
+   0.73227
+  ],
+  "gp_greedy": [
+   0.73227,
+   0.67097,
+   0.73171
+  ],
+  "gp_greedy_no_inflight": [
+   0.73227,
+   0.67097,
+   0.73171
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.7258,
+   0.0,
+   0.6492
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.7258,
+   0.6492
+  ],
+  "saas_greedy": [
+   0.0,
+   0.6492,
+   0.7258
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.6492,
+   0.67529
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s0_al",
+  "n": 400,
+  "best_true": 0.76659,
+  "n_inflight": 876,
+  "gp_ei_plugin": [
+   0.75061,
+   0.0,
+   0.67885
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.75061,
+   0.0,
+   0.67885
+  ],
+  "gp_greedy": [
+   0.75061,
+   0.67885,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.75061,
+   0.67885,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.67439,
+   0.67891,
+   0.71117
+  ],
+  "saas_greedy_no_inflight": [
+   0.67439,
+   0.67891,
+   0.71117
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s0_cu",
+  "n": 10,
+  "best_true": 0.70234,
+  "n_inflight": 19,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s0_cu",
+  "n": 25,
+  "best_true": 0.67256,
+  "n_inflight": 21,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s0_cu",
+  "n": 50,
+  "best_true": 0.69285,
+  "n_inflight": 66,
+  "gp_ei_plugin": [
+   0.66671,
+   0.6667,
+   0.66684
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.66671,
+   0.69285,
+   0.6667
+  ],
+  "gp_greedy": [
+   0.66671,
+   0.6667,
+   0.66684
+  ],
+  "gp_greedy_no_inflight": [
+   0.66671,
+   0.6667,
+   0.66684
+  ],
+  "gp_logei": [
+   0.66671,
+   0.69285,
+   0.6667
+  ],
+  "gp_logei_no_inflight": [
+   0.66671,
+   0.69285,
+   0.67669
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.65624,
+   0.58443
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.65849,
+   0.58443,
+   0.64837
+  ],
+  "saas_greedy": [
+   0.66684,
+   0.66059,
+   0.65892
+  ],
+  "saas_greedy_no_inflight": [
+   0.66684,
+   0.66059,
+   0.65892
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.58443,
+   0.65849,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s0_cu",
+  "n": 100,
+  "best_true": 0.72102,
+  "n_inflight": 86,
+  "gp_ei_plugin": [
+   0.67478,
+   0.69726,
+   0.66724
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.67478,
+   0.66724,
+   0.69726
+  ],
+  "gp_greedy": [
+   0.67478,
+   0.69726,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.67478,
+   0.69726,
+   0.0
+  ],
+  "gp_logei": [
+   0.69726,
+   0.66724,
+   0.67478
+  ],
+  "gp_logei_no_inflight": [
+   0.66724,
+   0.67478,
+   0.65546
+  ],
+  "saas_ei_plugin": [
+   0.67781,
+   0.61296,
+   0.6537
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.67781,
+   0.6537,
+   0.63095
+  ],
+  "saas_greedy": [
+   0.67781,
+   0.6537,
+   0.63095
+  ],
+  "saas_greedy_no_inflight": [
+   0.67781,
+   0.6537,
+   0.63095
+  ],
+  "saas_logei": [
+   0.67781,
+   0.61296,
+   0.6537
+  ],
+  "saas_logei_no_inflight": [
+   0.67781,
+   0.6537,
+   0.63095
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s0_cu",
+  "n": 200,
+  "best_true": 0.71259,
+  "n_inflight": 137,
+  "gp_ei_plugin": [
+   0.71228,
+   0.66382,
+   0.6718
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.6718,
+   0.71228,
+   0.66338
+  ],
+  "gp_greedy": [
+   0.66382,
+   0.71228,
+   0.68533
+  ],
+  "gp_greedy_no_inflight": [
+   0.66382,
+   0.71228,
+   0.68533
+  ],
+  "gp_logei": [
+   0.63553,
+   0.6718,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.63553,
+   0.0,
+   0.66721
+  ],
+  "saas_ei_plugin": [
+   0.67022,
+   0.67404,
+   0.71228
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.67022,
+   0.66721,
+   0.67404
+  ],
+  "saas_greedy": [
+   0.68533,
+   0.67404,
+   0.71228
+  ],
+  "saas_greedy_no_inflight": [
+   0.68533,
+   0.67404,
+   0.71228
+  ],
+  "saas_logei": [
+   0.67022,
+   0.0,
+   0.56411
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.67022,
+   0.56411
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s1_al",
+  "n": 10,
+  "best_true": 0.71146,
+  "n_inflight": 107,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s1_al",
+  "n": 25,
+  "best_true": 0.46686,
+  "n_inflight": 108,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s1_al",
+  "n": 50,
+  "best_true": 0.70073,
+  "n_inflight": 195,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.25457
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s1_al",
+  "n": 100,
+  "best_true": 0.69277,
+  "n_inflight": 210,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s1_al",
+  "n": 200,
+  "best_true": 0.75045,
+  "n_inflight": 269,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s1_al",
+  "n": 400,
+  "best_true": 0.74049,
+  "n_inflight": 1225,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s1_cu",
+  "n": 10,
+  "best_true": 0.72573,
+  "n_inflight": 20,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.5551
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s1_cu",
+  "n": 25,
+  "best_true": 0.57874,
+  "n_inflight": 27,
+  "gp_ei_plugin": [
+   0.41172,
+   0.0,
+   0.41034
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.41172
+  ],
+  "gp_greedy": [
+   0.41172,
+   0.3931,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.41172,
+   0.3931,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.44208,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.4687,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s1_cu",
+  "n": 50,
+  "best_true": 0.7216,
+  "n_inflight": 34,
+  "gp_ei_plugin": [
+   0.0,
+   0.41695,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.48784,
+   0.41695
+  ],
+  "gp_greedy": [
+   0.41695,
+   0.39338,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.41695,
+   0.39338,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.44899,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.58862
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.48784,
+   0.0,
+   0.45226
+  ],
+  "saas_greedy": [
+   0.52001,
+   0.48784,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.48784,
+   0.52001,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.58862
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.45226
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s1_cu",
+  "n": 100,
+  "best_true": 0.7162,
+  "n_inflight": 75,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_gpbo_s1_cu",
+  "n": 200,
+  "best_true": 0.74024,
+  "n_inflight": 154,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.65339
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.65339
+  ],
+  "gp_greedy": [
+   0.0,
+   0.65339,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.65339,
+   0.0
+  ],
+  "gp_logei": [
+   0.52011,
+   0.42227,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.42227,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s0_al",
+  "n": 10,
+  "best_true": 0.75636,
+  "n_inflight": 56,
+  "gp_ei_plugin": [
+   0.0,
+   0.63169,
+   0.65566
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.63169,
+   0.0,
+   0.75636
+  ],
+  "gp_greedy": [
+   0.63169,
+   0.62118,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.63169,
+   0.62118,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.63169,
+   0.65566
+  ],
+  "gp_logei_no_inflight": [
+   0.63169,
+   0.75636,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.64861,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.66044,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.65484
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.63169
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.65438,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s0_al",
+  "n": 25,
+  "best_true": 0.77939,
+  "n_inflight": 110,
+  "gp_ei_plugin": [
+   0.66553,
+   0.72706,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.66553,
+   0.66308,
+   0.72706
+  ],
+  "gp_greedy": [
+   0.66553,
+   0.0,
+   0.7549
+  ],
+  "gp_greedy_no_inflight": [
+   0.66553,
+   0.0,
+   0.7549
+  ],
+  "gp_logei": [
+   0.66553,
+   0.72706,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.66553,
+   0.66308,
+   0.72706
+  ],
+  "saas_ei_plugin": [
+   0.66553,
+   0.74621,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.74621,
+   0.74977
+  ],
+  "saas_greedy": [
+   0.74621,
+   0.66553,
+   0.74977
+  ],
+  "saas_greedy_no_inflight": [
+   0.74621,
+   0.74977,
+   0.66553
+  ],
+  "saas_logei": [
+   0.66553,
+   0.0,
+   0.74621
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.74621,
+   0.76606
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s0_al",
+  "n": 50,
+  "best_true": 0.78868,
+  "n_inflight": 156,
+  "gp_ei_plugin": [
+   0.77271,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.77271,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.77271,
+   0.78237
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.77271,
+   0.78237
+  ],
+  "gp_logei": [
+   0.77271,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.77271,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.77956,
+   0.78237
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.77956,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.77956,
+   0.0,
+   0.7752
+  ],
+  "saas_greedy_no_inflight": [
+   0.77956,
+   0.7752,
+   0.76184
+  ],
+  "saas_logei": [
+   0.0,
+   0.77956,
+   0.78237
+  ],
+  "saas_logei_no_inflight": [
+   0.77956,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s0_al",
+  "n": 100,
+  "best_true": 0.79011,
+  "n_inflight": 178,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.7588
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.7588
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.79011
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.79011,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.79011,
+   0.758
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.79011,
+   0.758
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.79011,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s0_al",
+  "n": 200,
+  "best_true": 0.79744,
+  "n_inflight": 495,
+  "gp_ei_plugin": [
+   0.0,
+   0.71006,
+   0.74863
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.74863,
+   0.0,
+   0.76235
+  ],
+  "gp_greedy_no_inflight": [
+   0.74863,
+   0.0,
+   0.76235
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.77328,
+   0.74863
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.74863,
+   0.77328
+  ],
+  "saas_greedy": [
+   0.77328,
+   0.76235,
+   0.74863
+  ],
+  "saas_greedy_no_inflight": [
+   0.77328,
+   0.76235,
+   0.74863
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s1_al",
+  "n": 10,
+  "best_true": 0.68774,
+  "n_inflight": 126,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s1_al",
+  "n": 25,
+  "best_true": 0.67734,
+  "n_inflight": 178,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.32729
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.32729
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.32953
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.38238,
+   0.34094
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.34094
+  ],
+  "saas_greedy": [
+   0.34094,
+   0.38238,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.34094,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.38238,
+   0.34094
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.38238
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s1_al",
+  "n": 50,
+  "best_true": 0.68534,
+  "n_inflight": 200,
+  "gp_ei_plugin": [
+   0.33696,
+   0.0,
+   0.32798
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.33696,
+   0.0,
+   0.32798
+  ],
+  "gp_greedy": [
+   0.33696,
+   0.32798,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.33696,
+   0.32798,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s1_al",
+  "n": 100,
+  "best_true": 0.59974,
+  "n_inflight": 235,
+  "gp_ei_plugin": [
+   0.53638,
+   0.55119,
+   0.55261
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.55119,
+   0.53638,
+   0.55261
+  ],
+  "gp_greedy": [
+   0.55119,
+   0.53638,
+   0.55261
+  ],
+  "gp_greedy_no_inflight": [
+   0.55119,
+   0.53638,
+   0.55261
+  ],
+  "gp_logei": [
+   0.53638,
+   0.55119,
+   0.55261
+  ],
+  "gp_logei_no_inflight": [
+   0.55119,
+   0.53638,
+   0.55261
+  ],
+  "saas_ei_plugin": [
+   0.51928,
+   0.53032,
+   0.55119
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.54342,
+   0.51928,
+   0.53952
+  ],
+  "saas_greedy": [
+   0.50967,
+   0.51928,
+   0.53952
+  ],
+  "saas_greedy_no_inflight": [
+   0.50967,
+   0.53952,
+   0.51928
+  ],
+  "saas_logei": [
+   0.51928,
+   0.53032,
+   0.55119
+  ],
+  "saas_logei_no_inflight": [
+   0.54342,
+   0.51928,
+   0.53952
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s1_al",
+  "n": 200,
+  "best_true": 0.78954,
+  "n_inflight": 288,
+  "gp_ei_plugin": [
+   0.76239,
+   0.71129,
+   0.73974
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.73974,
+   0.76239,
+   0.71129
+  ],
+  "gp_greedy": [
+   0.61148,
+   0.76239,
+   0.40443
+  ],
+  "gp_greedy_no_inflight": [
+   0.61148,
+   0.76239,
+   0.40443
+  ],
+  "gp_logei": [
+   0.71129,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.71129,
+   0.0,
+   0.76097
+  ],
+  "saas_ei_plugin": [
+   0.54261,
+   0.57627,
+   0.76239
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.54261,
+   0.57627,
+   0.76239
+  ],
+  "saas_greedy": [
+   0.54261,
+   0.57627,
+   0.56448
+  ],
+  "saas_greedy_no_inflight": [
+   0.54261,
+   0.57627,
+   0.56448
+  ],
+  "saas_logei": [
+   0.71129,
+   0.0,
+   0.45556
+  ],
+  "saas_logei_no_inflight": [
+   0.71129,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s1_cu",
+  "n": 10,
+  "best_true": 0.71027,
+  "n_inflight": 18,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.57149,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.57149,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "dataset": "vertical_saasbo_s1_cu",
+  "n": 25,
+  "best_true": 0.71035,
+  "n_inflight": 26,
+  "gp_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_ei_plugin_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gp_logei_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_ei_plugin_no_inflight": [
+   0.0,
+   0.33836,
+   0.0
+  ],
+  "saas_greedy": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_greedy_no_inflight": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saas_logei_no_inflight": [
+   0.0,
+   0.33836,
+   0.0
+  ]
+ }
+]

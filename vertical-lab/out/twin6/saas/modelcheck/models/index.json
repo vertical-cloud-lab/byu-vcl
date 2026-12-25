@@ -1,0 +1,1162 @@
+[
+ {
+  "file": "models/conventional_gpbo_s0_al/raw/n0010_gp.pt",
+  "bytes": 9415,
+  "dataset": "conventional_gpbo_s0_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 0.0,
+  "max_abs_sd": 6.377817420143963e-14
+ },
+ {
+  "file": "models/conventional_gpbo_s0_al/raw/n0010_saas.pt",
+  "bytes": 11509,
+  "dataset": "conventional_gpbo_s0_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.9112046472325788e-16,
+  "max_abs_sd": 1.9821164311172127e-13
+ },
+ {
+  "file": "models/conventional_gpbo_s0_al/raw/n0025_gp.pt",
+  "bytes": 12295,
+  "dataset": "conventional_gpbo_s0_al",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.584251889397148e-09,
+  "max_abs_sd": 7.890715228442424e-08
+ },
+ {
+  "file": "models/conventional_gpbo_s0_al/raw/n0025_saas.pt",
+  "bytes": 14389,
+  "dataset": "conventional_gpbo_s0_al",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 5.972220940009265e-09,
+  "max_abs_sd": 2.6185058489558433e-08
+ },
+ {
+  "file": "models/conventional_gpbo_s0_al/raw/n0050_gp.pt",
+  "bytes": 17095,
+  "dataset": "conventional_gpbo_s0_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.8495384335182052e-08,
+  "max_abs_sd": 3.461765429868535e-08
+ },
+ {
+  "file": "models/conventional_gpbo_s0_al/raw/n0050_saas.pt",
+  "bytes": 19189,
+  "dataset": "conventional_gpbo_s0_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 8.595625322627143e-09,
+  "max_abs_sd": 3.7456104051702965e-09
+ },
+ {
+  "file": "models/conventional_saasbo_s1_al/raw/n0010_gp.pt",
+  "bytes": 9415,
+  "dataset": "conventional_saasbo_s1_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.4563007369461367e-08,
+  "max_abs_sd": 6.357280654678554e-08
+ },
+ {
+  "file": "models/conventional_saasbo_s1_al/raw/n0010_saas.pt",
+  "bytes": 11509,
+  "dataset": "conventional_saasbo_s1_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 6.879577463259068e-09,
+  "max_abs_sd": 5.928429414048253e-09
+ },
+ {
+  "file": "models/conventional_saasbo_s1_al/raw/n0026_gp.pt",
+  "bytes": 12487,
+  "dataset": "conventional_saasbo_s1_al",
+  "features": "raw",
+  "n": 26,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.39200895532543e-08,
+  "max_abs_sd": 7.776823018890155e-08
+ },
+ {
+  "file": "models/conventional_saasbo_s1_al/raw/n0026_saas.pt",
+  "bytes": 14581,
+  "dataset": "conventional_saasbo_s1_al",
+  "features": "raw",
+  "n": 26,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 5.3368687247257185e-09,
+  "max_abs_sd": 6.5187654857412625e-09
+ },
+ {
+  "file": "models/conventional_saasbo_s1_al/raw/n0050_gp.pt",
+  "bytes": 17095,
+  "dataset": "conventional_saasbo_s1_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 7.801872481394412e-10,
+  "max_abs_sd": 7.347724967354807e-08
+ },
+ {
+  "file": "models/conventional_saasbo_s1_al/raw/n0050_saas.pt",
+  "bytes": 19189,
+  "dataset": "conventional_saasbo_s1_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 2.25488266947238e-09,
+  "max_abs_sd": 1.768040547300842e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/calphad/n0025_gp.pt",
+  "bytes": 12871,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "calphad",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 2.9376875099185185e-09,
+  "max_abs_sd": 3.004210988311051e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/calphad/n0025_saas.pt",
+  "bytes": 15157,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "calphad",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.3088937156346958e-09,
+  "max_abs_sd": 1.7820800390921931e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/calphad/n0050_gp.pt",
+  "bytes": 18055,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "calphad",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.129199941884984e-08,
+  "max_abs_sd": 2.2109897690469893e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/calphad/n0050_saas.pt",
+  "bytes": 20341,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "calphad",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.5618174531439877e-09,
+  "max_abs_sd": 2.2906884999951416e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/calphad/n0100_gp.pt",
+  "bytes": 28423,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "calphad",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 6.643334049538652e-09,
+  "max_abs_sd": 2.564852841224763e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/calphad/n0100_saas.pt",
+  "bytes": 30709,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "calphad",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 5.2684712148476365e-09,
+  "max_abs_sd": 2.9381321264843052e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/elem/n0025_gp.pt",
+  "bytes": 32135,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "elem",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 9.869852157784464e-10,
+  "max_abs_sd": 2.6915947387573524e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/elem/n0025_saas.pt",
+  "bytes": 43829,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "elem",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 2.5610056297864503e-09,
+  "max_abs_sd": 2.3985640834611743e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/elem/n0050_gp.pt",
+  "bytes": 53127,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "elem",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 2.5507806977742575e-09,
+  "max_abs_sd": 1.8082845887334997e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/elem/n0050_saas.pt",
+  "bytes": 64821,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "elem",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 2.2056323434327396e-09,
+  "max_abs_sd": 1.8969538440050115e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/elem/n0100_gp.pt",
+  "bytes": 95111,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "elem",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 4.548093207601411e-09,
+  "max_abs_sd": 2.470804777443547e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/elem/n0100_saas.pt",
+  "bytes": 106805,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "elem",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 4.575334222600702e-09,
+  "max_abs_sd": 2.940048760002867e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/featonly/n0025_gp.pt",
+  "bytes": 29255,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "featonly",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 8.009247154383559e-10,
+  "max_abs_sd": 2.51760867708839e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/featonly/n0025_saas.pt",
+  "bytes": 39413,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "featonly",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 3.509047497018969e-09,
+  "max_abs_sd": 2.9653245692262686e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/featonly/n0050_gp.pt",
+  "bytes": 47623,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "featonly",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.4132666703581265e-09,
+  "max_abs_sd": 1.3547016203263595e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/featonly/n0050_saas.pt",
+  "bytes": 57781,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "featonly",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 6.813246189452116e-09,
+  "max_abs_sd": 5.003952918691823e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/featonly/n0100_gp.pt",
+  "bytes": 84423,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "featonly",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.6033357974620799e-09,
+  "max_abs_sd": 2.6575482925395022e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/featonly/n0100_saas.pt",
+  "bytes": 94581,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "featonly",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 6.019486020747422e-09,
+  "max_abs_sd": 4.134563927338242e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0010_gp.pt",
+  "bytes": 9415,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.0537553496448027e-08,
+  "max_abs_sd": 3.2583454462331574e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0010_saas.pt",
+  "bytes": 11509,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 6.102097493965175e-09,
+  "max_abs_sd": 4.711635026577454e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0025_gp.pt",
+  "bytes": 12295,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 2.947504240680132e-09,
+  "max_abs_sd": 2.998668163778362e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0025_saas.pt",
+  "bytes": 14389,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 2.1036130615215143e-09,
+  "max_abs_sd": 2.3219523387352226e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0050_gp.pt",
+  "bytes": 17095,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.1312281111841571e-08,
+  "max_abs_sd": 2.210713923034291e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0050_saas.pt",
+  "bytes": 19189,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 8.106656457229633e-10,
+  "max_abs_sd": 2.0622098195755e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0100_gp.pt",
+  "bytes": 26695,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 7.051247197242816e-09,
+  "max_abs_sd": 2.5568256900587727e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0100_saas.pt",
+  "bytes": 28789,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.2533867277397803e-09,
+  "max_abs_sd": 7.917271838131512e-10
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0200_gp.pt",
+  "bytes": 45959,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 6.823704101766026e-10,
+  "max_abs_sd": 1.4897101635602539e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0200_saas.pt",
+  "bytes": 48053,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 4.3502185187449527e-10,
+  "max_abs_sd": 3.15182852039797e-10
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0400_gp.pt",
+  "bytes": 84359,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 400,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 8.891984232262118e-10,
+  "max_abs_sd": 9.857140659264019e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_al/raw/n0400_saas.pt",
+  "bytes": 86453,
+  "dataset": "vertical_gpbo_s0_al",
+  "features": "raw",
+  "n": 400,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.9242454446510848e-07,
+  "max_abs_sd": 3.1950358307144145e-05
+ },
+ {
+  "file": "models/vertical_gpbo_s0_cu/raw/n0010_gp.pt",
+  "bytes": 8583,
+  "dataset": "vertical_gpbo_s0_cu",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.7498735949139643e-07,
+  "max_abs_sd": 1.5432961583683458e-07
+ },
+ {
+  "file": "models/vertical_gpbo_s0_cu/raw/n0010_saas.pt",
+  "bytes": 9589,
+  "dataset": "vertical_gpbo_s0_cu",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 2.0869674877133093e-09,
+  "max_abs_sd": 1.6358079613087995e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_cu/raw/n0025_gp.pt",
+  "bytes": 10375,
+  "dataset": "vertical_gpbo_s0_cu",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 2.599842113815143e-08,
+  "max_abs_sd": 3.966491037010744e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_cu/raw/n0025_saas.pt",
+  "bytes": 11381,
+  "dataset": "vertical_gpbo_s0_cu",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.6016958315212548e-09,
+  "max_abs_sd": 1.4386030006141581e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_cu/raw/n0050_gp.pt",
+  "bytes": 13383,
+  "dataset": "vertical_gpbo_s0_cu",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.9232556269788148e-08,
+  "max_abs_sd": 3.543796120442089e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_cu/raw/n0050_saas.pt",
+  "bytes": 14389,
+  "dataset": "vertical_gpbo_s0_cu",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 6.1970394371613224e-09,
+  "max_abs_sd": 3.858584202154347e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_cu/raw/n0100_gp.pt",
+  "bytes": 19399,
+  "dataset": "vertical_gpbo_s0_cu",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 3.820834953982555e-09,
+  "max_abs_sd": 6.561032439567072e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_cu/raw/n0100_saas.pt",
+  "bytes": 20405,
+  "dataset": "vertical_gpbo_s0_cu",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 6.6589825598040164e-09,
+  "max_abs_sd": 6.290192255953286e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s0_cu/raw/n0200_gp.pt",
+  "bytes": 31431,
+  "dataset": "vertical_gpbo_s0_cu",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 2.5680954585105553e-09,
+  "max_abs_sd": 2.7302924476835244e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s0_cu/raw/n0200_saas.pt",
+  "bytes": 32437,
+  "dataset": "vertical_gpbo_s0_cu",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.0450617038415544e-09,
+  "max_abs_sd": 6.289220255695227e-10
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0010_gp.pt",
+  "bytes": 9415,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 5.461677232698747e-08,
+  "max_abs_sd": 8.778618623694889e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0010_saas.pt",
+  "bytes": 11509,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 2.418936162484897e-09,
+  "max_abs_sd": 1.2610150510600215e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0025_gp.pt",
+  "bytes": 12295,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 4.6010009843722166e-08,
+  "max_abs_sd": 1.118182686166147e-07
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0025_saas.pt",
+  "bytes": 14389,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 4.195943814622183e-09,
+  "max_abs_sd": 3.727798666974813e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0050_gp.pt",
+  "bytes": 17095,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.0629340463363945e-09,
+  "max_abs_sd": 4.8898052329438e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0050_saas.pt",
+  "bytes": 19189,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 4.31775815101787e-09,
+  "max_abs_sd": 4.178022980447921e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0100_gp.pt",
+  "bytes": 26695,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 8.457079724022432e-09,
+  "max_abs_sd": 7.593078494758619e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0100_saas.pt",
+  "bytes": 28789,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.1891047743683991e-08,
+  "max_abs_sd": 7.540164823158918e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0200_gp.pt",
+  "bytes": 45959,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 7.65072116770682e-10,
+  "max_abs_sd": 7.247719230329963e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0200_saas.pt",
+  "bytes": 48053,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 8.446540578077588e-09,
+  "max_abs_sd": 1.3634157780507625e-07
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0400_gp.pt",
+  "bytes": 84359,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 400,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.3004406440586536e-09,
+  "max_abs_sd": 5.6732877007359406e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s1_al/raw/n0400_saas.pt",
+  "bytes": 86453,
+  "dataset": "vertical_gpbo_s1_al",
+  "features": "raw",
+  "n": 400,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 6.498215564254561e-08,
+  "max_abs_sd": 5.051302143423836e-07
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/calphad/n0025_gp.pt",
+  "bytes": 11335,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "calphad",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.963401971560863e-08,
+  "max_abs_sd": 2.806658022658226e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/calphad/n0025_saas.pt",
+  "bytes": 12789,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "calphad",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.6341580311163284e-09,
+  "max_abs_sd": 6.6509499296874e-10
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/calphad/n0050_gp.pt",
+  "bytes": 15111,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "calphad",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.3061191739272004e-08,
+  "max_abs_sd": 3.20819895927027e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/calphad/n0050_saas.pt",
+  "bytes": 16565,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "calphad",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.3172288815255229e-09,
+  "max_abs_sd": 8.69049332496985e-10
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/calphad/n0100_gp.pt",
+  "bytes": 22727,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "calphad",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 7.465127960237794e-10,
+  "max_abs_sd": 2.7651315348542482e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/calphad/n0100_saas.pt",
+  "bytes": 24181,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "calphad",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 3.739640042077497e-09,
+  "max_abs_sd": 2.1419805651401447e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/elem/n0025_gp.pt",
+  "bytes": 28935,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "elem",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 2.3017221628673923e-08,
+  "max_abs_sd": 2.820843092443681e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/elem/n0025_saas.pt",
+  "bytes": 38965,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "elem",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.4891680111261962e-09,
+  "max_abs_sd": 8.146767982442071e-10
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/elem/n0050_gp.pt",
+  "bytes": 47111,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "elem",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.5604473158070675e-08,
+  "max_abs_sd": 3.2082944523281753e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/elem/n0050_saas.pt",
+  "bytes": 57141,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "elem",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.6047905226912462e-09,
+  "max_abs_sd": 8.098711701265415e-10
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/elem/n0100_gp.pt",
+  "bytes": 83527,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "elem",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.517743611345601e-09,
+  "max_abs_sd": 2.4534811265963796e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/elem/n0100_saas.pt",
+  "bytes": 93557,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "elem",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 3.668688131064357e-09,
+  "max_abs_sd": 2.159370543486361e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/featonly/n0025_gp.pt",
+  "bytes": 28039,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "featonly",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.477531180738012e-08,
+  "max_abs_sd": 2.755760486472525e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/featonly/n0025_saas.pt",
+  "bytes": 37621,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "featonly",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.575953978427691e-09,
+  "max_abs_sd": 8.05507827106311e-10
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/featonly/n0050_gp.pt",
+  "bytes": 45447,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "featonly",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.2214199096582945e-08,
+  "max_abs_sd": 2.994862596805703e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/featonly/n0050_saas.pt",
+  "bytes": 55029,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "featonly",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.4465125208751317e-09,
+  "max_abs_sd": 7.958399772522995e-10
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/featonly/n0100_gp.pt",
+  "bytes": 80263,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "featonly",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 2.5571399858703714e-09,
+  "max_abs_sd": 2.3142804200793066e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/featonly/n0100_saas.pt",
+  "bytes": 89845,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "featonly",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 3.541526627515168e-09,
+  "max_abs_sd": 2.1794814564213283e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/raw/n0010_gp.pt",
+  "bytes": 8583,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 8.420031533118433e-09,
+  "max_abs_sd": 2.2354390359635712e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/raw/n0010_saas.pt",
+  "bytes": 9589,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.1473263450412219e-09,
+  "max_abs_sd": 2.164035466296378e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/raw/n0025_gp.pt",
+  "bytes": 10375,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.3219239022865814e-08,
+  "max_abs_sd": 2.60615647118545e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/raw/n0025_saas.pt",
+  "bytes": 11381,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 2.0958019208983103e-09,
+  "max_abs_sd": 5.473877462414123e-10
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/raw/n0050_gp.pt",
+  "bytes": 13383,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.4256234401321954e-08,
+  "max_abs_sd": 3.2082372480868315e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/raw/n0050_saas.pt",
+  "bytes": 14389,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.6859771911903465e-09,
+  "max_abs_sd": 8.700027642749575e-10
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/raw/n0100_gp.pt",
+  "bytes": 19399,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 8.898264625134544e-10,
+  "max_abs_sd": 2.3984352170991485e-08
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/raw/n0100_saas.pt",
+  "bytes": 20405,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 3.755006527939031e-09,
+  "max_abs_sd": 2.1948061285081977e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/raw/n0200_gp.pt",
+  "bytes": 31431,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.0717884357802632e-09,
+  "max_abs_sd": 3.5373947937511474e-09
+ },
+ {
+  "file": "models/vertical_gpbo_s1_cu/raw/n0200_saas.pt",
+  "bytes": 32437,
+  "dataset": "vertical_gpbo_s1_cu",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 4.739004189069362e-10,
+  "max_abs_sd": 3.5038791312835826e-10
+ },
+ {
+  "file": "models/vertical_saasbo_s0_al/raw/n0010_gp.pt",
+  "bytes": 9415,
+  "dataset": "vertical_saasbo_s0_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 8.846341423285331e-09,
+  "max_abs_sd": 2.1517373965940223e-08
+ },
+ {
+  "file": "models/vertical_saasbo_s0_al/raw/n0010_saas.pt",
+  "bytes": 11509,
+  "dataset": "vertical_saasbo_s0_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 2.7315583128739718e-09,
+  "max_abs_sd": 3.0097231096259947e-09
+ },
+ {
+  "file": "models/vertical_saasbo_s0_al/raw/n0025_gp.pt",
+  "bytes": 12295,
+  "dataset": "vertical_saasbo_s0_al",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.825246087605592e-08,
+  "max_abs_sd": 4.485458132696962e-08
+ },
+ {
+  "file": "models/vertical_saasbo_s0_al/raw/n0025_saas.pt",
+  "bytes": 14389,
+  "dataset": "vertical_saasbo_s0_al",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 5.19359932837915e-09,
+  "max_abs_sd": 3.4867319448350642e-09
+ },
+ {
+  "file": "models/vertical_saasbo_s0_al/raw/n0050_gp.pt",
+  "bytes": 17095,
+  "dataset": "vertical_saasbo_s0_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.515589920231264e-08,
+  "max_abs_sd": 3.100589152094102e-08
+ },
+ {
+  "file": "models/vertical_saasbo_s0_al/raw/n0050_saas.pt",
+  "bytes": 19189,
+  "dataset": "vertical_saasbo_s0_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 6.681636133265556e-09,
+  "max_abs_sd": 3.845558385617842e-09
+ },
+ {
+  "file": "models/vertical_saasbo_s0_al/raw/n0100_gp.pt",
+  "bytes": 26695,
+  "dataset": "vertical_saasbo_s0_al",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 2.905577556333583e-09,
+  "max_abs_sd": 6.80525780172303e-09
+ },
+ {
+  "file": "models/vertical_saasbo_s0_al/raw/n0100_saas.pt",
+  "bytes": 28789,
+  "dataset": "vertical_saasbo_s0_al",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 5.5596862946760695e-09,
+  "max_abs_sd": 4.297721414858735e-09
+ },
+ {
+  "file": "models/vertical_saasbo_s0_al/raw/n0200_gp.pt",
+  "bytes": 45959,
+  "dataset": "vertical_saasbo_s0_al",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 5.566994087935484e-10,
+  "max_abs_sd": 6.388269191415219e-09
+ },
+ {
+  "file": "models/vertical_saasbo_s0_al/raw/n0200_saas.pt",
+  "bytes": 48053,
+  "dataset": "vertical_saasbo_s0_al",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 5.594750496218381e-10,
+  "max_abs_sd": 5.189720875264925e-10
+ },
+ {
+  "file": "models/vertical_saasbo_s1_al/raw/n0010_gp.pt",
+  "bytes": 9415,
+  "dataset": "vertical_saasbo_s1_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 0.0,
+  "max_abs_sd": 7.394631107183793e-14
+ },
+ {
+  "file": "models/vertical_saasbo_s1_al/raw/n0010_saas.pt",
+  "bytes": 11509,
+  "dataset": "vertical_saasbo_s1_al",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 3.761268501516339e-16,
+  "max_abs_sd": 2.2838653016941396e-13
+ },
+ {
+  "file": "models/vertical_saasbo_s1_al/raw/n0025_gp.pt",
+  "bytes": 12295,
+  "dataset": "vertical_saasbo_s1_al",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 2.3345604269198184e-09,
+  "max_abs_sd": 8.252697553112753e-10
+ },
+ {
+  "file": "models/vertical_saasbo_s1_al/raw/n0025_saas.pt",
+  "bytes": 14389,
+  "dataset": "vertical_saasbo_s1_al",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 2.192352410723686e-09,
+  "max_abs_sd": 2.667009366824624e-09
+ },
+ {
+  "file": "models/vertical_saasbo_s1_al/raw/n0050_gp.pt",
+  "bytes": 17095,
+  "dataset": "vertical_saasbo_s1_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 5.338750969086092e-10,
+  "max_abs_sd": 1.4750286631004528e-08
+ },
+ {
+  "file": "models/vertical_saasbo_s1_al/raw/n0050_saas.pt",
+  "bytes": 19189,
+  "dataset": "vertical_saasbo_s1_al",
+  "features": "raw",
+  "n": 50,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 5.3098954122532405e-09,
+  "max_abs_sd": 5.504848679086134e-08
+ },
+ {
+  "file": "models/vertical_saasbo_s1_al/raw/n0100_gp.pt",
+  "bytes": 26695,
+  "dataset": "vertical_saasbo_s1_al",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 1.4660788055786966e-08,
+  "max_abs_sd": 4.568351062543552e-08
+ },
+ {
+  "file": "models/vertical_saasbo_s1_al/raw/n0100_saas.pt",
+  "bytes": 28789,
+  "dataset": "vertical_saasbo_s1_al",
+  "features": "raw",
+  "n": 100,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 9.041635273820958e-09,
+  "max_abs_sd": 9.38657496985483e-08
+ },
+ {
+  "file": "models/vertical_saasbo_s1_al/raw/n0200_gp.pt",
+  "bytes": 45959,
+  "dataset": "vertical_saasbo_s1_al",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 3.438105439235173e-09,
+  "max_abs_sd": 2.0868247019301123e-08
+ },
+ {
+  "file": "models/vertical_saasbo_s1_al/raw/n0200_saas.pt",
+  "bytes": 48053,
+  "dataset": "vertical_saasbo_s1_al",
+  "features": "raw",
+  "n": 200,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 9.416544211049427e-10,
+  "max_abs_sd": 3.3750173489277557e-10
+ },
+ {
+  "file": "models/vertical_saasbo_s1_cu/raw/n0010_gp.pt",
+  "bytes": 8583,
+  "dataset": "vertical_saasbo_s1_cu",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 0.0,
+  "max_abs_sd": 1.103892849095909e-13
+ },
+ {
+  "file": "models/vertical_saasbo_s1_cu/raw/n0010_saas.pt",
+  "bytes": 9589,
+  "dataset": "vertical_saasbo_s1_cu",
+  "features": "raw",
+  "n": 10,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 2.5302689283983254e-15,
+  "max_abs_sd": 2.0056200218578402e-13
+ },
+ {
+  "file": "models/vertical_saasbo_s1_cu/raw/n0025_gp.pt",
+  "bytes": 10375,
+  "dataset": "vertical_saasbo_s1_cu",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SingleTaskGP",
+  "max_abs_mean": 5.7768980793460045e-08,
+  "max_abs_sd": 7.030244739136826e-08
+ },
+ {
+  "file": "models/vertical_saasbo_s1_cu/raw/n0025_saas.pt",
+  "bytes": 11381,
+  "dataset": "vertical_saasbo_s1_cu",
+  "features": "raw",
+  "n": 25,
+  "model_class": "SaasFullyBayesianSingleTaskGP",
+  "max_abs_mean": 1.7694032905524182e-09,
+  "max_abs_sd": 6.697242871324567e-08
+ }
+]
