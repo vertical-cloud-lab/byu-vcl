@@ -1219,8 +1219,13 @@ def main(a=None):
         KN["picksall_by_dataset"] = {}
         for ds in sorted({x["dataset"] for x in PA}, key=lambda d: (d.split("_")[-1], d)):
             xs = [x for x in PA if x["dataset"] == ds]
-            for m in ("gp", "saas"):
-                ys = [x for x in xs if m in x["models"]]
+            both = [x for x in xs if "gp" in x["models"] and "saas" in x["models"]]
+            variants = [("gp", "gp", [x for x in xs if "gp" in x["models"]])]
+            if both and len(both) < len(variants[0][2]):
+                # SAAS's picks only reach a smaller n: GP on the same decisions, for a like-for-like comparison
+                variants.append(("gp", "gp, SAAS's decisions", both))
+            variants.append(("saas", "saas", [x for x in xs if "saas" in x["models"]]))
+            for m, mlab, ys in variants:
                 if not ys:
                     continue
                 def cell(key, ys=ys, m=m):
@@ -1235,10 +1240,33 @@ def main(a=None):
                 keys = ("planner_rule_true_u", "planner_rule_no_inflight_true_u", "ei_plugin_true_u",
                         "ei_plugin_no_inflight_true_u", "logei_true_u", "greedy_true_u")
                 cells = [cell(k) for k in keys]
-                KN["picksall_by_dataset"][f"{ds} {m}"] = {k: c[1] for k, c in zip(keys, cells)}
-                md.append(f"| {ds} | {m} | {len(ys)} | {np.mean([max(x['true_u']) for x in ys]):.2f} | {plc} | "
+                KN["picksall_by_dataset"][f"{ds} {mlab}"] = {k: c[1] for k, c in zip(keys, cells)}
+                md.append(f"| {ds} | {mlab} | {len(ys)} | {np.mean([max(x['true_u']) for x in ys]):.2f} | {plc} | "
                           + " | ".join(c[0] for c in cells) + " |")
-    md = md[:1] + ["", "## Key numbers", "", "```json", json.dumps(KN, indent=1), "```", ""] + md[1:]
+    OL = json.loads((RES / "orc_logs.json").read_text()) if (RES / "orc_logs.json").exists() else {}
+    if OL:
+        md += ["", "## What each ORC run tested (`orclogs`, from the event logs alone)", "",
+               "For the first k demonstrated results of each campaign: the share with a true utility above 0, the "
+               "distinct designs among them with one, the share of the results since the previous k that repeat an "
+               "earlier design, the best true utility so far, and the day.", "",
+               "| run | campaign | k | true utility > 0 | distinct designs > 0 | repeats since previous k | best true | day |",
+               "|---|---|---:|---:|---:|---:|---:|---:|"]
+        for rid, rec in OL.items():
+            for key, v in rec.items():
+                for k, x in v["by_k"].items():
+                    md.append(f"| {rid} | {key} | {k} | {x['share_true_above_0']:.2f} | {x['distinct_designs_above_0']} | "
+                              f"{x['repeat_share_since_previous']:.2f} | {x['best_true']:.3f} | {x['day']:.0f} |")
+        summary["orc_logs"] = OL
+    def _r(o):
+        if isinstance(o, float):
+            return round(o, 4)
+        if isinstance(o, dict):
+            return {k: _r(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple)):
+            return [_r(v) for v in o]
+        return o
+    md += ["", "## Key numbers", "", "The aggregates the README quotes (also `key_numbers` in `summary.json`).", "",
+           "```json", json.dumps(_r(KN), indent=1, default=float), "```", ""]
     (HERE / "report.md").write_text("\n".join(md) + "\n")
     (HERE / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
     print("wrote report.md, summary.json and", len([f for f in figs if f]), "figures")

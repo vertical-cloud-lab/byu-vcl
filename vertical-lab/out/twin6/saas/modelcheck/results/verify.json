@@ -1,15 +1,65 @@
 {
- "r6c_vertical_parallel_gpbo_generous_s0": {
-  "event_log": "out/twin6/events/r6c_vertical_parallel_gpbo_generous_s0.json.xz",
+ "r6c_conventional_external_gpbo_generous_s0": {
+  "event_log": null,
+  "final": false,
+  "stopped": null,
+  "pin": null,
+  "campaigns": {}
+ },
+ "r6c_conventional_external_saasbo_generous_s1": {
+  "event_log": "out/twin6/events/r6c_conventional_external_saasbo_generous_s1.json.xz",
   "final": false,
   "stopped": null,
   "pin": null,
   "campaigns": {
    "flaime_al": {
-    "rows": 200,
+    "rows": 75,
+    "log_rows": 249,
+    "first_mismatch": 18,
+    "same_order_rows": 18,
+    "prefix_overlap": {
+     "10": 10,
+     "25": 21,
+     "50": 22
+    },
+    "max_abs_wt_diff": 4.726
+   },
+   "onr_cu": {
+    "rows": 7,
+    "log_rows": 17,
+    "first_mismatch": 3,
+    "same_order_rows": 3,
+    "prefix_overlap": {},
+    "max_abs_wt_diff": 11.733972
+   }
+  }
+ },
+ "r6c_vertical_parallel_gpbo_generous_s0": {
+  "event_log": "out/twin6/events/r6c_vertical_parallel_gpbo_generous_s0.json.xz",
+  "final": true,
+  "stopped": "targets reached at day 835.75",
+  "pin": null,
+  "campaigns": {
+   "flaime_al": {
+    "rows": 636,
     "log_rows": 1632,
     "first_mismatch": null,
-    "same_order_rows": 200,
+    "same_order_rows": 636,
+    "prefix_overlap": {
+     "10": 10,
+     "25": 25,
+     "50": 50,
+     "100": 100,
+     "200": 200,
+     "400": 400
+    },
+    "max_abs_wt_diff": 0.0005
+   },
+   "onr_cu": {
+    "rows": 226,
+    "log_rows": 613,
+    "first_mismatch": 58,
+    "same_order_rows": 58,
     "prefix_overlap": {
      "10": 10,
      "25": 25,
@@ -17,32 +67,36 @@
      "100": 100,
      "200": 200
     },
-    "max_abs_wt_diff": 0.000499
-   },
-   "onr_cu": {
-    "rows": 35,
-    "log_rows": 613,
-    "first_mismatch": null,
-    "same_order_rows": 35,
-    "prefix_overlap": {
-     "10": 10,
-     "25": 25
-    },
-    "max_abs_wt_diff": 0.000476
+    "max_abs_wt_diff": 0.000497
    }
   }
  },
  "r6c_vertical_parallel_gpbo_generous_s1": {
   "event_log": "out/twin6/events/r6c_vertical_parallel_gpbo_generous_s1.json.xz",
-  "final": false,
-  "stopped": null,
+  "final": true,
+  "stopped": "targets reached at day 805.12",
   "pin": null,
   "campaigns": {
    "flaime_al": {
-    "rows": 255,
+    "rows": 436,
     "log_rows": 2081,
     "first_mismatch": null,
-    "same_order_rows": 255,
+    "same_order_rows": 436,
+    "prefix_overlap": {
+     "10": 10,
+     "25": 25,
+     "50": 50,
+     "100": 100,
+     "200": 200,
+     "400": 400
+    },
+    "max_abs_wt_diff": 0.0005
+   },
+   "onr_cu": {
+    "rows": 226,
+    "log_rows": 931,
+    "first_mismatch": 66,
+    "same_order_rows": 66,
     "prefix_overlap": {
      "10": 10,
      "25": 25,
@@ -51,18 +105,6 @@
      "200": 200
     },
     "max_abs_wt_diff": 0.000499
-   },
-   "onr_cu": {
-    "rows": 50,
-    "log_rows": 931,
-    "first_mismatch": null,
-    "same_order_rows": 50,
-    "prefix_overlap": {
-     "10": 10,
-     "25": 25,
-     "50": 50
-    },
-    "max_abs_wt_diff": 0.000497
    }
   }
  },
@@ -73,50 +115,61 @@
   "pin": null,
   "campaigns": {
    "flaime_al": {
-    "rows": 25,
+    "rows": 225,
     "log_rows": 2217,
     "first_mismatch": 21,
     "same_order_rows": 21,
     "prefix_overlap": {
      "10": 10,
-     "25": 24
+     "25": 24,
+     "50": 31,
+     "100": 31,
+     "200": 31
     },
-    "max_abs_wt_diff": 0.000494
+    "max_abs_wt_diff": 7.137
    },
    "onr_cu": {
-    "rows": 0,
+    "rows": 19,
     "log_rows": 1012,
-    "first_mismatch": null,
-    "same_order_rows": 0,
-    "prefix_overlap": {},
-    "max_abs_wt_diff": 0.0
+    "first_mismatch": 3,
+    "same_order_rows": 3,
+    "prefix_overlap": {
+     "10": 6
+    },
+    "max_abs_wt_diff": 0.000252
    }
   }
  },
  "r6c_vertical_parallel_saasbo_generous_s1": {
   "event_log": "out/twin6/events/r6c_vertical_parallel_saasbo_generous_s1.json.xz",
-  "final": false,
-  "stopped": null,
+  "final": true,
+  "stopped": "targets reached at day 331.71",
   "pin": null,
   "campaigns": {
    "flaime_al": {
-    "rows": 25,
+    "rows": 226,
     "log_rows": 1417,
-    "first_mismatch": null,
-    "same_order_rows": 25,
+    "first_mismatch": 34,
+    "same_order_rows": 34,
     "prefix_overlap": {
      "10": 10,
-     "25": 25
+     "25": 25,
+     "50": 39,
+     "100": 39,
+     "200": 39
     },
-    "max_abs_wt_diff": 0.000497
+    "max_abs_wt_diff": 7.063904
    },
    "onr_cu": {
-    "rows": 0,
+    "rows": 33,
     "log_rows": 754,
-    "first_mismatch": null,
-    "same_order_rows": 0,
-    "prefix_overlap": {},
-    "max_abs_wt_diff": 0.0
+    "first_mismatch": 1,
+    "same_order_rows": 1,
+    "prefix_overlap": {
+     "10": 4,
+     "25": 16
+    },
+    "max_abs_wt_diff": 0.000486
    }
   }
  }

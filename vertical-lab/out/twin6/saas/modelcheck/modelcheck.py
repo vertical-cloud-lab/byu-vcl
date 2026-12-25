@@ -943,6 +943,15 @@ def cmd_export(a):
             print(q.relative_to(HERE), chk, flush=True)
     if out:
         print("largest mean difference", max(o["max_abs_mean"] for o in out), "sd", max(o["max_abs_sd"] for o in out))
+    # an index of every saved model, with its check against the numpy posterior (training rows and the next 25)
+    idx = []
+    for q in sorted((HERE / "models").glob("*/*/*.pt")):
+        d = torch.load(q, weights_only=False)
+        idx.append(dict(file=str(q.relative_to(HERE)), bytes=q.stat().st_size, dataset=d["dataset"],
+                        features=d["features"], n=d["n"], model_class=d["model_class"], **d["check_vs_numpy"]))
+    if idx:
+        (HERE / "models" / "index.json").write_text(json.dumps(idx, indent=1))
+        print(f"models/index.json: {len(idx)} models, {sum(x['bytes'] for x in idx) / 1e6:.1f} MB")
 
 
 def result_path(ds, fs, n):
@@ -1187,8 +1196,14 @@ def cmd_truth(a):
     build's scatter, as for the candidates), next to the utility the planner measured: how much of the measured
     values' variance no model of the design could explain."""
     paths = sorted(set(p for g in a.data for p in glob.glob(g)))
+    q = RESULTS / "truth_rows.json"
+    old = json.loads(q.read_text()) if q.exists() else {}
     out = {}
     for ds in datasets(paths):
+        prev = old.get(ds["name"])
+        if prev and prev.get("n") == len(ds["rows"]) and not getattr(a, "force", False):
+            out[ds["name"]] = prev                    # the same rows as last time: the oracle is deterministic
+            continue
         t0 = time.time()
         designs = [r["design"] for r in ds["rows"]]
         y = np.array([r["y"] for r in ds["rows"]], float)
@@ -1208,7 +1223,6 @@ def cmd_truth(a):
         print(f"{ds['name']}: {len(y)} rows, measured vs oracle RMSE {last['rmse_truth']:.3f}, unexplainable share "
               f"{last['unexplainable_share']:.2f}, zero share measured {last['zero_y']:.2f} / true "
               f"{last['zero_true']:.2f} ({rec['wall_s']:.0f} s)", flush=True)
-    q = RESULTS / "truth_rows.json"
     q.parent.mkdir(parents=True, exist_ok=True)
     q.write_text(json.dumps(out))
 
@@ -1375,6 +1389,44 @@ def cmd_picksall(a):
                 + f" ({rec['wall_s']:.0f} s)", flush=True)
 
 
+def cmd_orclogs(a):
+    """What each ORC run tested, from the committed event logs alone (``out/twin6/events/r6c_*.json.xz``): for the first
+    k demonstrated results of each campaign, the share with a true utility above 0, the distinct designs among them
+    that have one, the share that repeat an earlier design, the best true utility so far, and the day."""
+    out = {}
+    for ev in sorted((VL / "out" / "twin6" / "events").glob("r6c_*.json.xz")):
+        rid = ev.name.replace(".json.xz", "")
+        if "_saas_max_h" in rid:
+            continue
+        e = load_run(ev)
+        rec = {}
+        for key in ("flaime_al", "onr_cu"):
+            dem = sorted((x for x in e["results"] if x.get("type") == "demonstrated" and x["campaign"] == key),
+                         key=lambda x: x["t_h"])
+            ids = [int(x["design"]) for x in dem]
+            ut = np.array([x.get("u_true", np.nan) for x in dem], float)
+            seen, rep = set(), []
+            for i in ids:
+                rep.append(i in seen)
+                seen.add(i)
+            rep = np.array(rep, bool)
+            ks = {}
+            lo = 0
+            for k in (25, 50, 100, 200, 400):
+                if k > len(ids):
+                    break
+                ks[k] = dict(share_true_above_0=round(float(np.mean(ut[:k] > 0)), 3),
+                             distinct_designs_above_0=len({i for i, u in zip(ids[:k], ut[:k]) if u > 0}),
+                             repeat_share_since_previous=round(float(np.mean(rep[lo:k])), 3),
+                             best_true=round(float(np.nanmax(ut[:k])), 3), day=round(dem[k - 1]["t_h"] / 24, 1))
+                lo = k
+            rec[key] = dict(results=len(ids), first_six=ids[:6], by_k=ks)
+        out[rid] = rec
+        print(rid, {k: (v["results"], {kk: (vv["share_true_above_0"], vv["best_true"]) for kk, vv in v["by_k"].items()})
+                    for k, v in rec.items()}, flush=True)
+    (RESULTS / "orc_logs.json").write_text(json.dumps(out, indent=1))
+
+
 def cmd_verify(a):
     """Whether each regenerated campaign is the ORC run's: its rows' design ids, in order, against the committed event
     log's ``demonstrated`` results (``out/twin6/events/<run id>.json.xz``), and their compositions."""
@@ -1450,6 +1502,7 @@ def main(argv=None):
     lo_.add_argument("--anchors", type=int, default=3)
     tr_ = sub.add_parser("truth")
     tr_.add_argument("--data", nargs="+", default=[str(HERE / "data" / "*.json.xz")])
+    tr_.add_argument("--force", action="store_true")
     sub.add_parser("lgofixed")
     pa = sub.add_parser("picksall")
     pa.add_argument("--data", nargs="+", default=[str(HERE / "data" / "*.json.xz")])
@@ -1461,6 +1514,7 @@ def main(argv=None):
     pv.add_argument("--data", nargs="+", default=[str(HERE / "data" / "*.json.xz")])
     ve = sub.add_parser("verify")
     ve.add_argument("--data", nargs="+", default=[str(HERE / "data" / "*.json.xz")])
+    sub.add_parser("orclogs")
     ex = sub.add_parser("export")
     ex.add_argument("--force", action="store_true")
     rep = sub.add_parser("report")
@@ -1484,6 +1538,8 @@ def main(argv=None):
         cmd_picks2(a)
     elif a.cmd == "picksall":
         cmd_picksall(a)
+    elif a.cmd == "orclogs":
+        cmd_orclogs(a)
     elif a.cmd == "export":
         cmd_export(a)
     elif a.cmd == "report":
