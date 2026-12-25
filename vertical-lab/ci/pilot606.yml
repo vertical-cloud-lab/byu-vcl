@@ -72,6 +72,10 @@ env:
   OMP_NUM_THREADS: "1"
   OPENBLAS_NUM_THREADS: "1"
   MKL_NUM_THREADS: "1"
+  # a SAAS NUTS fit starts about 20 threads, and glibc gives each its own malloc arena (64 MB of address space
+  # apiece): saasbo7 hit the 3.5 GB address-space cap at its first fit while resident memory was 1.35 GB (PR 606,
+  # measure/conventional_saasbo7_s0). Two arenas take a fit's peak address space from 3.0 to 2.1 GB.
+  MALLOC_ARENA_MAX: "2"
 
 jobs:
   plan:
