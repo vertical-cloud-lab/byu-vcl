@@ -1,0 +1,6 @@
+conventional_bofn7_s0: fresh; stop at 3.0 h; switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True}
+confirm day 270 flaime_al: 156 (same lot), 113 (same lot), 141 (same lot)
+confirm day 300 flaime_al: 166 (same lot), 177 (same lot), 96 (same lot)
+flaime_al best_new 0.7612841631293613 tested 48
+onr_cu best_new 0.0 tested 1
+written conventional_bofn7_s0 cpu_run_s 3292.4 hook 35.2 {'VmPeak_MB': 1540.7, 'VmHWM_MB': 996.6, 'VmRSS_MB': 932.9}

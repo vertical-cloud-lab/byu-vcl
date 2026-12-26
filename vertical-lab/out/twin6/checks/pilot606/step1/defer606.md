@@ -6,5 +6,5 @@ Conventional lab, seed 0, aluminum, round 8's engine with every switch on. At ea
 |---|---|---|---|---|---|---|---|---|
 | `bofn7`, step 1 (no hold; issue 605's code + the two fixes) | 207.5417 | 0 / 0.00 / 23 / 22 | 0 / 0.00 / 33 / 30 | 1 / 0.00 / 42 / 37 | 3 / 0.00 / 51 / 42 | 7 / 0.00 / 60 / 47 | 14 / 0.60 / 79 / 52 | 23 / 0.78 / 98 / 56 |
 | `bofn7` with the hold (diag5, to day 240) | 112.5417 | 2 / 0.00 / 22 / 17 | 5 / 0.57 / 31 / 21 | 8 / 0.57 / 40 / 25 | 12 / 0.71 / 47 / 26 | 17 / 0.73 / 57 / 28 | – | – |
-| `bofn7` with the hold and the release (pilot606.py, full year) | (not finished) | | | | | | | |
+| `bofn7` with the hold and the release (pilot606.py, full year) | 112.5417 | 2 / 0.00 / 22 / 17 | 5 / 0.00 / 31 / 19 | 9 / 0.71 / 42 / 23 | 13 / 0.71 / 51 / 26 | 21 / 0.76 / 59 / 26 | 37 / 0.76 / 78 / 26 | 48 / 0.76 / 96 / 27 |
 | `gpbo7` (pilot606.py, full year) | 109.5417 | 2 / 0.00 / 22 / 17 | 4 / 0.38 / 31 / 24 | 9 / 0.38 / 40 / 26 | 12 / 0.73 / 49 / 30 | 18 / 0.73 / 59 / 36 | 33 / 0.79 / 80 / 42 | 47 / 0.80 / 102 / 44 |

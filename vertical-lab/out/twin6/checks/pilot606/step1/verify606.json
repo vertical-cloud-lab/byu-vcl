@@ -1,0 +1,129 @@
+{
+ "vertical_bofn7_s0": {
+  "day": 285.0,
+  "finished": false,
+  "stopped": null,
+  "oom": false,
+  "vm_hwm_mb": 1015.5,
+  "vm_peak_mb": 1554.9,
+  "cpu_h": 1.18,
+  "wall_h": 1.24,
+  "hwm_at": {
+   "100": 677,
+   "200": 828,
+   "250": 930,
+   "278": 1006
+  },
+  "counts": {
+   "flaime_al": {
+    "decisions": 119,
+    "picks": 357,
+    "reuse": 30,
+    "reuse_retry": 625,
+    "warm": 238,
+    "fit": 296,
+    "cond": 270,
+    "old_start": 517
+   },
+   "onr_cu": {
+    "decisions": 0,
+    "picks": 0,
+    "reuse": 0,
+    "fit": 0,
+    "cond": 0,
+    "old_start": 2175
+   }
+  },
+  "pruning": {
+   "flaime_al": {
+    "decisions": 119,
+    "tested_max": 140,
+    "kept_max": 35,
+    "kept_mean": 8.6,
+    "kept_all": 0,
+    "kept_max_after_day_260": 35,
+    "pend_kept_max": 42,
+    "search_wall_s_max": 79.5
+   }
+  },
+  "issue605": "out of memory at day 278 (the pruning fallback kept 129 tested designs; it fired in 52 of 170 searches)"
+ },
+ "conventional_bofn7_s0": {
+  "day": 365.0,
+  "finished": true,
+  "stopped": null,
+  "oom": false,
+  "vm_hwm_mb": 996.6,
+  "vm_peak_mb": 1540.7,
+  "cpu_h": 0.91,
+  "wall_h": 1.11,
+  "hwm_at": {
+   "100": 674,
+   "200": 826,
+   "250": 830,
+   "278": 847,
+   "300": 852,
+   "365": 884
+  },
+  "counts": {
+   "flaime_al": {
+    "decisions": 115,
+    "picks": 345,
+    "reuse": 31,
+    "reuse_retry": 4509,
+    "warm": 230,
+    "fit": 241,
+    "cond": 165,
+    "old_start": 323,
+    "confirm_rejected": {
+     "156:print:capacity": 576,
+     "113:print:capacity": 576,
+     "141:print:capacity": 576,
+     "177:print:capacity": 96,
+     "96:print:capacity": 146
+    }
+   },
+   "onr_cu": {
+    "decisions": 0,
+    "picks": 0,
+    "reuse": 0,
+    "fit": 0,
+    "cond": 0,
+    "old_start": 1791
+   }
+  },
+  "pruning": {
+   "flaime_al": {
+    "decisions": 115,
+    "tested_max": 63,
+    "kept_max": 19,
+    "kept_mean": 6.2,
+    "kept_all": 0,
+    "kept_max_after_day_260": 19,
+    "pend_kept_max": 20,
+    "search_wall_s_max": 48.3
+   }
+  },
+  "reprints": {
+   "flaime_al": {
+    "n": 25,
+    "n_tested": 16,
+    "best_true_multi_test": 0.761284
+   },
+   "onr_cu": {
+    "n": 3,
+    "n_tested": 0,
+    "best_true_multi_test": 0.0
+   }
+  },
+  "best_new": {
+   "flaime_al": 0.7613,
+   "onr_cu": 0.0
+  },
+  "n_new_alloys": {
+   "flaime_al": 48,
+   "onr_cu": 1
+  },
+  "issue605": "143 reprints chosen, 0 built"
+ }
+}

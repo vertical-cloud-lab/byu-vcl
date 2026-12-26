@@ -189,6 +189,116 @@
    }
   }
  },
+ "`bofn7` with the hold and the release (pilot606.py, full year)": {
+  "first_decision": 112.5417,
+  "at": {
+   "120": {
+    "day": 120.0,
+    "best_true": 0.0,
+    "recommended_true": 0.0,
+    "recommended_obs": 0.6240277229828067,
+    "n_tested": 2,
+    "n_started": 22,
+    "n_failed": 17,
+    "n_inflight": 2,
+    "n_lots": 22,
+    "failed_per_tested": 8.5,
+    "lots_per_tested": 11.0,
+    "bound_share": 0.08522727272727272,
+    "repeat_lot_share": 0.0
+   },
+   "150": {
+    "day": 150.0,
+    "best_true": 0.0,
+    "recommended_true": 0.0,
+    "recommended_obs": 0.6240277229828067,
+    "n_tested": 5,
+    "n_started": 31,
+    "n_failed": 19,
+    "n_inflight": 6,
+    "n_lots": 31,
+    "failed_per_tested": 3.8,
+    "lots_per_tested": 6.2,
+    "bound_share": 0.11693548387096774,
+    "repeat_lot_share": 0.0
+   },
+   "180": {
+    "day": 180.0,
+    "best_true": 0.7061,
+    "recommended_true": 0.706143,
+    "recommended_obs": 0.69521800227716,
+    "n_tested": 9,
+    "n_started": 42,
+    "n_failed": 23,
+    "n_inflight": 9,
+    "n_lots": 42,
+    "failed_per_tested": 2.5555555555555554,
+    "lots_per_tested": 4.666666666666667,
+    "bound_share": 0.15178571428571427,
+    "repeat_lot_share": 0.0
+   },
+   "210": {
+    "day": 210.0,
+    "best_true": 0.7061,
+    "recommended_true": 0.0,
+    "recommended_obs": 0.7375490814455723,
+    "n_tested": 13,
+    "n_started": 51,
+    "n_failed": 26,
+    "n_inflight": 11,
+    "n_lots": 51,
+    "failed_per_tested": 2.0,
+    "lots_per_tested": 3.923076923076923,
+    "bound_share": 0.15441176470588236,
+    "repeat_lot_share": 0.0
+   },
+   "240": {
+    "day": 240.0,
+    "best_true": 0.7612,
+    "recommended_true": 0.0,
+    "recommended_obs": 0.7375490814455723,
+    "n_tested": 21,
+    "n_started": 59,
+    "n_failed": 26,
+    "n_inflight": 11,
+    "n_lots": 59,
+    "failed_per_tested": 1.2380952380952381,
+    "lots_per_tested": 2.8095238095238093,
+    "bound_share": 0.15889830508474576,
+    "repeat_lot_share": 0.0
+   },
+   "300": {
+    "day": 300.0,
+    "best_true": 0.7613,
+    "recommended_true": 0.688694,
+    "recommended_obs": 0.8405233395047067,
+    "n_tested": 37,
+    "n_started": 78,
+    "n_failed": 26,
+    "n_inflight": 14,
+    "n_lots": 78,
+    "failed_per_tested": 0.7027027027027027,
+    "lots_per_tested": 2.108108108108108,
+    "bound_share": 0.16666666666666666,
+    "repeat_lot_share": 0.0
+   },
+   "365": {
+    "day": 365.0,
+    "best_true": 0.7613,
+    "recommended_true": 0.734472,
+    "recommended_obs": 0.7426999458509049,
+    "n_tested": 48,
+    "n_started": 96,
+    "n_failed": 27,
+    "n_inflight": 20,
+    "n_lots": 96,
+    "failed_per_tested": 0.5625,
+    "lots_per_tested": 2.0,
+    "bound_share": 0.17447916666666666,
+    "repeat_lot_share": 0.0
+   }
+  }
+ },
  "`gpbo7` (pilot606.py, full year)": {
   "first_decision": 109.5417,
   "at": {

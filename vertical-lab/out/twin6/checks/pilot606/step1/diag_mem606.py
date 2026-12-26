@@ -56,18 +56,65 @@ def _status():
     return out
 
 
+GRAPH_DAYS = {float(x) for x in os.environ.get("DIAG_GRAPH_DAYS", "").split(",") if x}
+
+
+def _graph_nodes(fn, cap=200000):
+    """Autograd nodes reachable from ``fn`` (a tensor's ``grad_fn``), up to ``cap``."""
+    seen, stack = set(), [fn]
+    while stack and len(seen) < cap:
+        f = stack.pop()
+        if f is None or id(f) in seen:
+            continue
+        seen.add(id(f))
+        stack.extend(g for g, _ in getattr(f, "next_functions", ()) if g is not None)
+    return len(seen)
+
+
+TM = [float(x) for x in os.environ.get("DIAG_TM", "").split(",") if x]     # tracemalloc from day TM[0] to TM[1]
+
+
+def _tm(day, rec):
+    """Allocations Python and numpy made from day TM[0] that are still alive at day TM[1], by where they were made."""
+    import tracemalloc
+    if day == TM[0]:
+        tracemalloc.start(25)
+    elif day == TM[1] and tracemalloc.is_tracing():
+        snap = tracemalloc.take_snapshot()
+        tot = sum(st.size for st in snap.statistics("filename"))
+        rec["tm_total_MB"] = round(tot / 2 ** 20, 1)
+        rec["tm_top"] = [dict(MB=round(st.size / 2 ** 20, 2), n=st.count,
+                              where=[f"{f.filename.split('site-packages/')[-1].split('vertical-lab/')[-1]}:{f.lineno}"
+                                     for f in list(st.traceback)[-10:]])
+                         for st in snap.statistics("traceback")[:15]]
+        tracemalloc.stop()
+
+
 def snapshot(day):
-    n_t = b_t = 0
+    n_t = b_t = n_g = 0
+    graphs = []
     for o in gc.get_objects():
         try:
             if isinstance(o, torch.Tensor):
                 n_t += 1
                 if not o.is_sparse:
                     b_t += o.element_size() * o.nelement()
+                if o.grad_fn is not None:
+                    n_g += 1
+                    if day in GRAPH_DAYS:
+                        graphs.append(o)
         except Exception:                                # noqa: BLE001
             pass
-    rec = dict(day=day, t=round(time.time(), 1), tensors=n_t, tensor_MB=round(b_t / 2 ** 20, 1),
+    rec = dict(day=day, t=round(time.time(), 1), tensors=n_t, tensor_MB=round(b_t / 2 ** 20, 1), graph_tensors=n_g,
                gc_objects=len(gc.get_objects()), **_status())
+    if TM:
+        _tm(day, rec)
+    if graphs:                                          # the live tensors that keep an autograd graph, and who holds them
+        out = []
+        for o in sorted(graphs, key=lambda t: -_graph_nodes(t.grad_fn))[:8]:
+            out.append(dict(shape=list(o.shape), grad_fn=type(o.grad_fn).__name__, nodes=_graph_nodes(o.grad_fn),
+                            held_by=_owner(o)[:8]))
+        rec["graphs"] = out
     if b_t > DUMP_MB * 2 ** 20 and not DUMPED:
         DUMPED.append(day)
         rec["dump"] = dump()
@@ -158,5 +205,7 @@ def run_async(self, *aa, **kw):
 
 R6.Twin6.run_async = run_async
 (OUT / f"{NAME}.malloc_env.json").write_text(json.dumps({k: v for k, v in os.environ.items() if k.startswith("MALLOC")}))
-sys.argv = ["run606.py", LAB, POLICY, str(SEED), str(DAYS), str(OUT)]
-runpy.run_path(str(Path(__file__).resolve().parents[1] / "run606.py"), run_name="__main__")
+# DIAG_SCRIPT=pilot606 replays the pilot's own job script (its switches, gpbo7_cal's fully Bayesian porosity model)
+SCRIPT = os.environ.get("DIAG_SCRIPT", "run606") + ".py"
+sys.argv = [SCRIPT, LAB, POLICY, str(SEED), str(DAYS), str(OUT)] + (["hours=50"] if SCRIPT == "pilot606.py" else [])
+runpy.run_path(str(Path(__file__).resolve().parents[1] / SCRIPT), run_name="__main__")
