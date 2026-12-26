@@ -9,7 +9,34 @@ Section 7's decision rule was committed before any pilot job ran
 
 ## In short
 
-*(SUMMARY_BLOCK: pending)*
+1. **`bofn7`'s two fixes work, and two more faults were found and fixed** (section 1). Pruning carried the automated
+   lab past day 278, and the conventional lab built 16 reprints (issue 605's seed 0: none). Each decision's acquisition objects
+   kept the network's cached factors alive, up to 633 MB of tensors, which killed the automated run at the cap after
+   day 329; `bofn7` now frees them. A start-up fault that needs round 8's engine switches delayed `bofn7`'s first
+   decision by about 90 days in both labs; holding its calculation requests until it first decides restores
+   `gpbo7`'s start. Through the pilot's own job script, under the same 3.5 GB cap, the automated lab reached day 294 at 1.7 GB of address space at most (the first run: out of memory after day 329 at 3.2 GB), with 39 reprints chosen; the conventional lab finished the year at 1.5 GB, with 31 chosen, 25 built and 16 tested.
+2. **The variants are arms** (section 2): `gpbo7_score`, `gpbo7_ei`, and `gpbo7_cal` from step 3. Round 8's "5 of 24"
+   came from three frozen points of round 7's run. At 19 points of round 8's own runs the full acquisition picked
+   feasible designs most often (37 of 76, against 35 and 25). Its misses come from the porosity model's optimism at
+   the designs the search picks (the optimizer's curse), not from multiplying uncertain constraints.
+3. **A fully Bayesian porosity model fixes the overconfidence** (section 3). BoTorch's `FullyBayesianSingleTaskGP`
+   takes the next 30 days' z sd from 1.53 to 1.10 and 95 % coverage from 0.76 to 0.87, and wins 13 of 14 windows.
+   Input warping is worse, and leave-one-out cannot see the problem. `gpbo7_cal` joins the pilot.
+4. **Confirmation is built** (section 4): the lab repeats its top three candidates on fixed days, by the same rule for
+   every arm, in lab time and money, and three recommendation rules are recorded. In the five finished
+   conventional-lab runs, 3 recommend an alloy whose true utility is 0 at day 365.
+5. **The oracle searches every setting** (section 5). No run of 100 beats it (the closest reaches 0.970 of it).
+   Targets are recomputed for seeds 0–7.
+6. **The pilot is ready and not dispatched** (section 6): 120 jobs, about 179 CPU-h, each one hosted-runner job,
+   resumable, with full logs kept. Its job script was run here end to end. The fully Bayesian arms (`saasbo7`,
+   `gpbo7_cal`) gain 70–100 MB with every decision, in torch's own memory rather than in any Python object, so a year
+   would not fit their 8 GB cap. The job script now saves such a run when it passes 60 % of its cap and carries it on
+   in a fresh process within the same job. In a test, the restarted run's picks matched the unbroken run's through
+   decision 21. After that, last-bit round-off changed some picks, so a restarted run is a valid run of its arm and
+   seed rather than a bit-identical copy (section 1).
+7. **The decision rule was committed before any pilot job** (section 7). The full rerun costs about 1,475–2,477 CPU-h for
+   three years and 4,138–7,967 for five, depending on the arms and seeds. The automated lab's model-based arms need ORC.
+   The longest single run is the automated lab's `gpbo7_cal`, at about 235 CPU-h for five years.
 
 ## Before dispatch
 
@@ -54,7 +81,7 @@ counted live tensors every simulated day ([`step1/diag_mem606.py`](step1/diag_me
 [`step1/mmap2/`](step1/mmap2/)) showed a sawtooth: 4.7 MB of tensors between decisions on day 229, 517 MB on day 235,
 633 MB on day 239, 35 MB on day 240. Grouped by shape and owner, they were (128, n, n) inverse Cholesky factors in
 the network's cached baseline samples (`NetModel._cache`), from several decisions at once. Each decision's acquisition
-objects outlived the decision and kept them alive until the garbage collector reached the cycle. Now
+objects outlived the decision and kept them alive, so several decisions' worth piled up before they were freed. Now
 `bofn7.BOFN7.RELEASE` (off by default, on in `pilot606.py`) frees every acquisition's BoTorch object and the
 network's caches when a decision ends. A test checks that the decision is unchanged and the caches are gone.
 
@@ -69,8 +96,14 @@ on the same engine. The cause is in the start-up, before any model decides
 - In this seed that order made lots too small to print: 9 of 15 usable lots before day 130 were under the 30 g a
   print needs, against 5 of 15 for `gpbo7`. Its first model decision came on day 207.5, against 109.5.
 
+**The automated lab had the same fault.** Its first `bofn7` run made its first model decision on day 227.8, against
+day 140.4 for round 8's `gpbo7` on the same seed, so it reached day 329 with only 117 decisions. Issue 605's paired
+runs were not affected (first decisions on days 109.5–122.4): the fault needs round 8's engine switches, under which
+the lab refuses start-up designs and each design keeps its own draws.
+
 The fix holds `bofn7`'s calculation requests until its network first decides (`bofn7.BOFN7.DEFER_SIMS`, on in
-`pilot606.py`; tested). The start-up is then `gpbo7`'s
+`pilot606.py`; tested). The start-up is then `gpbo7`'s: in the automated lab the first decision moves to day 140.5,
+and in the conventional lab
 ([`step1/defer606.md`](step1/defer606.md); new alloys tested / best true utility at each day):
 
 | Run | First model decision | Day 150 | Day 210 | Day 240 |
@@ -81,7 +114,17 @@ The fix holds `bofn7`'s calculation requests until its network first decides (`b
 
 ### The verification runs: the pilot's own job script, every switch on
 
-*(VERIFY_BLOCK: pending)*
+Both seed-0 runs again, now through the pilot's own job script (`pilot606.py`, as the workflow runs it): every round 8 switch on, the release and the hold, the same 3.5 GB address-space cap, `MALLOC_ARENA_MAX=2`, one thread ([`step1/verify606.md`](step1/verify606.md), from `step1_606.py verify`).
+
+| Run | Reached | Peak resident (VmHWM), MB | Peak address space (VmPeak), MB | CPU-h | Aluminum decisions | Tested designs, most / kept in the baseline, most |
+|---|---|---|---|---|---|---|
+| automated lab | day 294 (still running when this session ended) | 1151 (first run: 2664) | 1691 (first run: 3176) | 1.62 | 137 | 173 / 47 |
+| conventional lab | day 365 (finished) | 997 (first run: 1049) | 1541 (first run: 1570) | 0.91 | 115 | 63 / 19 |
+
+| Run | Reprints chosen | Turned away for capacity and put back (times) | Built on a lot printed before | Of those, tested | New alloys tested | Best true utility |
+|---|---|---|---|---|---|---|
+| automated lab | 39 | 801 | – | – | – | – |
+| conventional lab | 31 | 4509 | 25 | 16 | 48 | 0.7613 |
 
 **The fully Bayesian arms need more than 3.5 GB of address space.** `saasbo7`'s first measurement run died at its
 first fit (day 109) with `std::bad_alloc` at 3.5 GB while resident memory was 1.35 GB. A NUTS fit starts about 20
@@ -89,7 +132,13 @@ threads, and glibc gives each its own malloc arena. `MALLOC_ARENA_MAX=2` (now in
 address space from 3.0 to 2.1 GB. With it, `saasbo7` and both `gpbo7_cal` runs still stopped at 3.5 GB, on days 133,
 140 and 178, at 3.2–3.3 GB of address space and 2.6 GB resident
 ([`measure/*/crash_3p5GB*/`](measure/)). The pilot gives `saasbo7`, `gpbo7_cal` and `bofn7` 8 GB
-(`jobs606.MEM_KB`); a hosted runner has 16 GB and runs one job. *(FB_BLOCK: pending)*
+(`jobs606.MEM_KB`); a hosted runner has 16 GB and runs one job. At 8 GB the three runs were run again here. `conventional_saasbo7_s0` reached day 186 before I stopped it, at 5.6 GB of address space and 4.7 GB resident at most (past 3.5 GB from day 134); `conventional_gpbo7_cal_s0` reached day 163 before I stopped it, at 4.5 GB of address space and 3.6 GB resident at most (past 3.5 GB from day 141); `vertical_gpbo7_cal_s0` reached day 207 before I stopped it, at 4.6 GB of address space and 3.8 GB resident at most (past 3.5 GB from day 179).
+
+**The fully Bayesian arms leak, and a fresh process clears it.** Resident memory grew with every decision: `conventional_saasbo7_s0` from 1.71 GB after decision 1 (day 110) to 4.58 GB after decision 30 (day 186), 99 MB a decision; `conventional_gpbo7_cal_s0` from 1.44 GB after decision 1 (day 110) to 3.61 GB after decision 22 (day 163), 103 MB a decision; `vertical_gpbo7_cal_s0` from 1.40 GB after decision 1 (day 141) to 3.70 GB after decision 33 (day 207), 72 MB a decision. At that rate a year would not fit in 8 GB. No tensor visible to Python grows and none holds an autograd graph (census by [`step1/diag_mem606.py`](step1/diag_mem606.py), [`step1/mem_cal_1/`](step1/mem_cal_1/)). Tracing every Python and NumPy allocation across the day-123 decision found 89 MB still live, all of it the engine's own records ([`step1/mem_cal/`](step1/mem_cal/), `DIAG_TM=117,124`). The growth is therefore in torch's own memory. In isolation ([`step1/leak/`](step1/leak/)), each NUTS fit leaves about 14.5 MB more in use, at calib606's settings and at BoTorch's defaults alike, and repeated ensemble acquisitions leave nothing. That accounts for only part of the growth, so I did not chase the rest. Instead, `pilot606.py` now saves the run at a day's boundary once its address space passes 60 % of the cap (`mem_restart`, 4.7 GB of the 8 GB), and carries it on in a fresh process within the same job. The arms capped at 3.5 GB never come near their 2.1 GB threshold: the most any of them reached here is 1.6 GB.
+
+**A restart keeps the run's rules and random draws, but not every last bit.** In a test with the threshold lowered to 0.35 of the cap, the conventional `gpbo7_cal` restarted 3 times by day 168: on day 129 at 2.75 GB, down to 1.36 GB the next day; on day 144 at 2.76 GB, down to 1.42 GB the next day; on day 166 at 2.79 GB, down to 1.37 GB the next day. Over the 164 days both runs reached, its address space peaked at 2.81 GB, against 4.48 GB for the unbroken run. Through the first restart nothing changed. After the second, builds measured later differed in the last bits of their simulated measurements: log porosity by 4e-14 (from decision 15 on); observed utility by 2e-16 (from decision 21 on); yield strength (MPa) by 1e-13 (from decision 21 on), one or two units in the last place. At decision 22 the models were refit on those values, the fits came out slightly different, and 3 of that decision's 8 proposals differ. Every pick before decision 22, and the planners' counters on all 164 days, are identical to the unbroken run's. So a restarted run is a valid run of the same arm and seed, with the same rules and the same keyed random draws, but not a bit-identical copy of an unbroken one. A run on a different CPU type isn't either, and hosted runners vary. The likeliest source is state that a fresh process rebuilds slightly differently (a cache recomputed, or a set iterated in another order); I did not trace it. The 5-hour stop and resume uses the same save and load, so it can do the same; the earlier `gpbo7` resume test happened to stay bit-identical to day 175 (section 6). The comparison: [`step1/memstop/compare.json`](step1/memstop/compare.json), from [`step1/memstop606.py`](step1/memstop606.py).
+
+**At the pilot's own settings** (8 GB, restart at 60 %), the conventional `saasbo7` reached day 121 with 0 restarts. Its address space peaked at 2.73 GB, against 5.61 GB by day 186 without restarts ([`step1/memstop_saasbo7/`](step1/memstop_saasbo7/)).
 
 ## 2. Round 8's ablation variants as planners
 
@@ -152,7 +201,7 @@ The request named three possible causes. Checked by day and by constraint:
 design above the cap enters qLogNEI's incumbent at its uncapped utility. It happened in 2 of the 5 round 8 runs, early
 in the year (the automated lab's seed 0, days 140–235: an incumbent of 0.73 against a best observed of 0.07).
 Removing it did not raise feasibility (0 of 16 feasible picks against 3 of 16). It is left as it is, because fixing it
-changes every arm built on `bo7`; it is listed under "Before dispatch" below.
+changes every arm built on `bo7`; it is listed under "Before dispatch" at the top.
 
 Step 3 addresses the overconfidence. The fork's other suggestion, re-scoring the GA's best designs on fresh QMC draws
 late in the year, is not built.
@@ -322,24 +371,152 @@ runs made here, and for the variants at least `gpbo7`'s cost, since they run `gp
 | Lab | Arm | Year 1, a run: measured here | Year 1, a run: the budget (largest seed) | Budget's basis | Memory cap | 8 seeds |
 |---|---|---|---|---|---|---|
 | vertical | `gpbo7` | – | 1.99 | round 8 (cost8, warm, 3 seeds) | 3.5 GB | 16.0 |
-| vertical | `gpbo7_score` | 0.76 (this runner, projected from day 338) | 1.99 | gpbo7's budget (the same search) | 3.5 GB | 16.0 |
-| vertical | `gpbo7_ei` | 0.76 (this runner, projected from day 318) | 1.99 | gpbo7's budget (the same search) | 3.5 GB | 16.0 |
+| vertical | `gpbo7_score` | 0.80 (this runner, projected from day 341) | 1.99 | gpbo7's budget (the same search) | 3.5 GB | 16.0 |
+| vertical | `gpbo7_ei` | 0.83 (this runner, projected from day 326) | 1.99 | gpbo7's budget (the same search) | 3.5 GB | 16.0 |
 | vertical | `gpbo7_cal` | – | 3.42 | gpbo7's budget + NUTS refits of the porosity model | 8.0 GB | 27.3 |
-| vertical | `bofn7` | 0.84 (this runner, projected from day 176) | 4.38 | issue 605 (cost605, 1 seed, stopped at day 256) | 8.0 GB | 35.1 |
+| vertical | `bofn7` | 3.44 (this runner, projected from day 294) | 4.38 | PR 606, this runner, projected from day 294 | 8.0 GB | 35.1 |
 | vertical | `random_filtered` | – | 0.63 | round 8 (cost8, 4 seeds) | 3.5 GB | 5.1 |
 | vertical | `random_uniform` | – | 0.25 | round 8 (cost8, 4 seeds) | 3.5 GB | 2.0 |
 | conventional | `gpbo7` | 0.42 | 0.42 | PR 606, this runner | 3.5 GB | 3.4 |
 | conventional | `gpbo7_score` | 0.36 | 0.42 | gpbo7's budget (the same search) | 3.5 GB | 3.4 |
 | conventional | `gpbo7_ei` | 0.44 | 0.44 | PR 606, this runner | 3.5 GB | 3.5 |
 | conventional | `gpbo7_cal` | – | 0.60 | gpbo7's budget + NUTS refits of the porosity model | 8.0 GB | 4.8 |
-| conventional | `bofn7` | 0.52 | 1.16 | issue 605 (cost605, 2 seeds) | 8.0 GB | 9.3 |
+| conventional | `bofn7` | 0.92 | 0.92 | PR 606, this runner | 8.0 GB | 7.4 |
 | conventional | `random_filtered` | 0.41 | 0.41 | round 8 (cost8, 2 seeds) | 3.5 GB | 3.3 |
 | conventional | `random_uniform` | 0.27 | 0.27 | PR 606, this runner | 3.5 GB | 2.2 |
 | conventional | `saasbo7` | – | 4.20 | gpbo7's budget, its decisions x16 (round 7's saasbo7 search), + NUTS refits of all four models | 8.0 GB | 33.6 |
-| **all** | **120 jobs** | | | | | **181** |
+| **all** | **120 jobs** | | | | | **179** |
 
 Every job is one hosted-runner job: the largest budget is under the 5 hours after which a run saves and stops.
-The pilot's budget is about 181 CPU-h. A hosted runner runs one job, so a run has a whole CPU and its wall time is about its CPU time: the longest job is about 4.4 hours (vertical bofn7). At 20 jobs at once (for example, GitHub's Free plan) the 120 jobs take about 9 hours of wall time.
+The pilot's budget is about 179 CPU-h. A hosted runner runs one job, so a run has a whole CPU and its wall time is about its CPU time: the longest job is about 4.4 hours (vertical bofn7). At 20 jobs at once (for example, GitHub's Free plan) the 120 jobs take about 9 hours of wall time.
+
+<details><summary>The 120 jobs (<code>jobs606.py table</code>)</summary>
+
+| Job | Lab | Planner | Seed | Memory cap, GB | CPU-h (year 1) |
+|---|---|---|---|---|---|
+| `vertical_gpbo7_s0` | vertical | `gpbo7` | 0 | 3.5 | 1.99 |
+| `vertical_gpbo7_s1` | vertical | `gpbo7` | 1 | 3.5 | 1.99 |
+| `vertical_gpbo7_s2` | vertical | `gpbo7` | 2 | 3.5 | 1.99 |
+| `vertical_gpbo7_s3` | vertical | `gpbo7` | 3 | 3.5 | 1.99 |
+| `vertical_gpbo7_s4` | vertical | `gpbo7` | 4 | 3.5 | 1.99 |
+| `vertical_gpbo7_s5` | vertical | `gpbo7` | 5 | 3.5 | 1.99 |
+| `vertical_gpbo7_s6` | vertical | `gpbo7` | 6 | 3.5 | 1.99 |
+| `vertical_gpbo7_s7` | vertical | `gpbo7` | 7 | 3.5 | 1.99 |
+| `vertical_gpbo7_score_s0` | vertical | `gpbo7_score` | 0 | 3.5 | 1.99 |
+| `vertical_gpbo7_score_s1` | vertical | `gpbo7_score` | 1 | 3.5 | 1.99 |
+| `vertical_gpbo7_score_s2` | vertical | `gpbo7_score` | 2 | 3.5 | 1.99 |
+| `vertical_gpbo7_score_s3` | vertical | `gpbo7_score` | 3 | 3.5 | 1.99 |
+| `vertical_gpbo7_score_s4` | vertical | `gpbo7_score` | 4 | 3.5 | 1.99 |
+| `vertical_gpbo7_score_s5` | vertical | `gpbo7_score` | 5 | 3.5 | 1.99 |
+| `vertical_gpbo7_score_s6` | vertical | `gpbo7_score` | 6 | 3.5 | 1.99 |
+| `vertical_gpbo7_score_s7` | vertical | `gpbo7_score` | 7 | 3.5 | 1.99 |
+| `vertical_gpbo7_ei_s0` | vertical | `gpbo7_ei` | 0 | 3.5 | 1.99 |
+| `vertical_gpbo7_ei_s1` | vertical | `gpbo7_ei` | 1 | 3.5 | 1.99 |
+| `vertical_gpbo7_ei_s2` | vertical | `gpbo7_ei` | 2 | 3.5 | 1.99 |
+| `vertical_gpbo7_ei_s3` | vertical | `gpbo7_ei` | 3 | 3.5 | 1.99 |
+| `vertical_gpbo7_ei_s4` | vertical | `gpbo7_ei` | 4 | 3.5 | 1.99 |
+| `vertical_gpbo7_ei_s5` | vertical | `gpbo7_ei` | 5 | 3.5 | 1.99 |
+| `vertical_gpbo7_ei_s6` | vertical | `gpbo7_ei` | 6 | 3.5 | 1.99 |
+| `vertical_gpbo7_ei_s7` | vertical | `gpbo7_ei` | 7 | 3.5 | 1.99 |
+| `vertical_gpbo7_cal_s0` | vertical | `gpbo7_cal` | 0 | 8.0 | 3.42 |
+| `vertical_gpbo7_cal_s1` | vertical | `gpbo7_cal` | 1 | 8.0 | 3.42 |
+| `vertical_gpbo7_cal_s2` | vertical | `gpbo7_cal` | 2 | 8.0 | 3.42 |
+| `vertical_gpbo7_cal_s3` | vertical | `gpbo7_cal` | 3 | 8.0 | 3.42 |
+| `vertical_gpbo7_cal_s4` | vertical | `gpbo7_cal` | 4 | 8.0 | 3.42 |
+| `vertical_gpbo7_cal_s5` | vertical | `gpbo7_cal` | 5 | 8.0 | 3.42 |
+| `vertical_gpbo7_cal_s6` | vertical | `gpbo7_cal` | 6 | 8.0 | 3.42 |
+| `vertical_gpbo7_cal_s7` | vertical | `gpbo7_cal` | 7 | 8.0 | 3.42 |
+| `vertical_bofn7_s0` | vertical | `bofn7` | 0 | 8.0 | 4.38 |
+| `vertical_bofn7_s1` | vertical | `bofn7` | 1 | 8.0 | 4.38 |
+| `vertical_bofn7_s2` | vertical | `bofn7` | 2 | 8.0 | 4.38 |
+| `vertical_bofn7_s3` | vertical | `bofn7` | 3 | 8.0 | 4.38 |
+| `vertical_bofn7_s4` | vertical | `bofn7` | 4 | 8.0 | 4.38 |
+| `vertical_bofn7_s5` | vertical | `bofn7` | 5 | 8.0 | 4.38 |
+| `vertical_bofn7_s6` | vertical | `bofn7` | 6 | 8.0 | 4.38 |
+| `vertical_bofn7_s7` | vertical | `bofn7` | 7 | 8.0 | 4.38 |
+| `vertical_random_filtered_s0` | vertical | `random_filtered` | 0 | 3.5 | 0.63 |
+| `vertical_random_filtered_s1` | vertical | `random_filtered` | 1 | 3.5 | 0.63 |
+| `vertical_random_filtered_s2` | vertical | `random_filtered` | 2 | 3.5 | 0.63 |
+| `vertical_random_filtered_s3` | vertical | `random_filtered` | 3 | 3.5 | 0.63 |
+| `vertical_random_filtered_s4` | vertical | `random_filtered` | 4 | 3.5 | 0.63 |
+| `vertical_random_filtered_s5` | vertical | `random_filtered` | 5 | 3.5 | 0.63 |
+| `vertical_random_filtered_s6` | vertical | `random_filtered` | 6 | 3.5 | 0.63 |
+| `vertical_random_filtered_s7` | vertical | `random_filtered` | 7 | 3.5 | 0.63 |
+| `vertical_random_uniform_s0` | vertical | `random_uniform` | 0 | 3.5 | 0.25 |
+| `vertical_random_uniform_s1` | vertical | `random_uniform` | 1 | 3.5 | 0.25 |
+| `vertical_random_uniform_s2` | vertical | `random_uniform` | 2 | 3.5 | 0.25 |
+| `vertical_random_uniform_s3` | vertical | `random_uniform` | 3 | 3.5 | 0.25 |
+| `vertical_random_uniform_s4` | vertical | `random_uniform` | 4 | 3.5 | 0.25 |
+| `vertical_random_uniform_s5` | vertical | `random_uniform` | 5 | 3.5 | 0.25 |
+| `vertical_random_uniform_s6` | vertical | `random_uniform` | 6 | 3.5 | 0.25 |
+| `vertical_random_uniform_s7` | vertical | `random_uniform` | 7 | 3.5 | 0.25 |
+| `conventional_gpbo7_s0` | conventional | `gpbo7` | 0 | 3.5 | 0.42 |
+| `conventional_gpbo7_s1` | conventional | `gpbo7` | 1 | 3.5 | 0.42 |
+| `conventional_gpbo7_s2` | conventional | `gpbo7` | 2 | 3.5 | 0.42 |
+| `conventional_gpbo7_s3` | conventional | `gpbo7` | 3 | 3.5 | 0.42 |
+| `conventional_gpbo7_s4` | conventional | `gpbo7` | 4 | 3.5 | 0.42 |
+| `conventional_gpbo7_s5` | conventional | `gpbo7` | 5 | 3.5 | 0.42 |
+| `conventional_gpbo7_s6` | conventional | `gpbo7` | 6 | 3.5 | 0.42 |
+| `conventional_gpbo7_s7` | conventional | `gpbo7` | 7 | 3.5 | 0.42 |
+| `conventional_gpbo7_score_s0` | conventional | `gpbo7_score` | 0 | 3.5 | 0.42 |
+| `conventional_gpbo7_score_s1` | conventional | `gpbo7_score` | 1 | 3.5 | 0.42 |
+| `conventional_gpbo7_score_s2` | conventional | `gpbo7_score` | 2 | 3.5 | 0.42 |
+| `conventional_gpbo7_score_s3` | conventional | `gpbo7_score` | 3 | 3.5 | 0.42 |
+| `conventional_gpbo7_score_s4` | conventional | `gpbo7_score` | 4 | 3.5 | 0.42 |
+| `conventional_gpbo7_score_s5` | conventional | `gpbo7_score` | 5 | 3.5 | 0.42 |
+| `conventional_gpbo7_score_s6` | conventional | `gpbo7_score` | 6 | 3.5 | 0.42 |
+| `conventional_gpbo7_score_s7` | conventional | `gpbo7_score` | 7 | 3.5 | 0.42 |
+| `conventional_gpbo7_ei_s0` | conventional | `gpbo7_ei` | 0 | 3.5 | 0.44 |
+| `conventional_gpbo7_ei_s1` | conventional | `gpbo7_ei` | 1 | 3.5 | 0.44 |
+| `conventional_gpbo7_ei_s2` | conventional | `gpbo7_ei` | 2 | 3.5 | 0.44 |
+| `conventional_gpbo7_ei_s3` | conventional | `gpbo7_ei` | 3 | 3.5 | 0.44 |
+| `conventional_gpbo7_ei_s4` | conventional | `gpbo7_ei` | 4 | 3.5 | 0.44 |
+| `conventional_gpbo7_ei_s5` | conventional | `gpbo7_ei` | 5 | 3.5 | 0.44 |
+| `conventional_gpbo7_ei_s6` | conventional | `gpbo7_ei` | 6 | 3.5 | 0.44 |
+| `conventional_gpbo7_ei_s7` | conventional | `gpbo7_ei` | 7 | 3.5 | 0.44 |
+| `conventional_gpbo7_cal_s0` | conventional | `gpbo7_cal` | 0 | 8.0 | 0.6 |
+| `conventional_gpbo7_cal_s1` | conventional | `gpbo7_cal` | 1 | 8.0 | 0.6 |
+| `conventional_gpbo7_cal_s2` | conventional | `gpbo7_cal` | 2 | 8.0 | 0.6 |
+| `conventional_gpbo7_cal_s3` | conventional | `gpbo7_cal` | 3 | 8.0 | 0.6 |
+| `conventional_gpbo7_cal_s4` | conventional | `gpbo7_cal` | 4 | 8.0 | 0.6 |
+| `conventional_gpbo7_cal_s5` | conventional | `gpbo7_cal` | 5 | 8.0 | 0.6 |
+| `conventional_gpbo7_cal_s6` | conventional | `gpbo7_cal` | 6 | 8.0 | 0.6 |
+| `conventional_gpbo7_cal_s7` | conventional | `gpbo7_cal` | 7 | 8.0 | 0.6 |
+| `conventional_bofn7_s0` | conventional | `bofn7` | 0 | 8.0 | 0.92 |
+| `conventional_bofn7_s1` | conventional | `bofn7` | 1 | 8.0 | 0.92 |
+| `conventional_bofn7_s2` | conventional | `bofn7` | 2 | 8.0 | 0.92 |
+| `conventional_bofn7_s3` | conventional | `bofn7` | 3 | 8.0 | 0.92 |
+| `conventional_bofn7_s4` | conventional | `bofn7` | 4 | 8.0 | 0.92 |
+| `conventional_bofn7_s5` | conventional | `bofn7` | 5 | 8.0 | 0.92 |
+| `conventional_bofn7_s6` | conventional | `bofn7` | 6 | 8.0 | 0.92 |
+| `conventional_bofn7_s7` | conventional | `bofn7` | 7 | 8.0 | 0.92 |
+| `conventional_random_filtered_s0` | conventional | `random_filtered` | 0 | 3.5 | 0.41 |
+| `conventional_random_filtered_s1` | conventional | `random_filtered` | 1 | 3.5 | 0.41 |
+| `conventional_random_filtered_s2` | conventional | `random_filtered` | 2 | 3.5 | 0.41 |
+| `conventional_random_filtered_s3` | conventional | `random_filtered` | 3 | 3.5 | 0.41 |
+| `conventional_random_filtered_s4` | conventional | `random_filtered` | 4 | 3.5 | 0.41 |
+| `conventional_random_filtered_s5` | conventional | `random_filtered` | 5 | 3.5 | 0.41 |
+| `conventional_random_filtered_s6` | conventional | `random_filtered` | 6 | 3.5 | 0.41 |
+| `conventional_random_filtered_s7` | conventional | `random_filtered` | 7 | 3.5 | 0.41 |
+| `conventional_random_uniform_s0` | conventional | `random_uniform` | 0 | 3.5 | 0.27 |
+| `conventional_random_uniform_s1` | conventional | `random_uniform` | 1 | 3.5 | 0.27 |
+| `conventional_random_uniform_s2` | conventional | `random_uniform` | 2 | 3.5 | 0.27 |
+| `conventional_random_uniform_s3` | conventional | `random_uniform` | 3 | 3.5 | 0.27 |
+| `conventional_random_uniform_s4` | conventional | `random_uniform` | 4 | 3.5 | 0.27 |
+| `conventional_random_uniform_s5` | conventional | `random_uniform` | 5 | 3.5 | 0.27 |
+| `conventional_random_uniform_s6` | conventional | `random_uniform` | 6 | 3.5 | 0.27 |
+| `conventional_random_uniform_s7` | conventional | `random_uniform` | 7 | 3.5 | 0.27 |
+| `conventional_saasbo7_s0` | conventional | `saasbo7` | 0 | 8.0 | 4.2 |
+| `conventional_saasbo7_s1` | conventional | `saasbo7` | 1 | 8.0 | 4.2 |
+| `conventional_saasbo7_s2` | conventional | `saasbo7` | 2 | 8.0 | 4.2 |
+| `conventional_saasbo7_s3` | conventional | `saasbo7` | 3 | 8.0 | 4.2 |
+| `conventional_saasbo7_s4` | conventional | `saasbo7` | 4 | 8.0 | 4.2 |
+| `conventional_saasbo7_s5` | conventional | `saasbo7` | 5 | 8.0 | 4.2 |
+| `conventional_saasbo7_s6` | conventional | `saasbo7` | 6 | 8.0 | 4.2 |
+| `conventional_saasbo7_s7` | conventional | `saasbo7` | 7 | 8.0 | 4.2 |
+| **120 jobs** | | | | | **178.6** |
+
+</details>
 
 ### The job script ([`pilot606.py`](pilot606.py))
 
@@ -354,17 +531,25 @@ One run per job: `pilot606.py LAB ARM SEED 365 DIR hours=5.0`.
 - **Stopping and resuming.** A run still going 5 hours after its job started stops at the next simulated day's
   boundary and saves a checkpoint (`twin/ckpt6.py`: the twin, its planners, the hooks' state and every random state).
   It writes `status.json` and exits 3. The next job, given the same arguments and that file, carries on from that day.
+- **Restarting for memory.** At a day's boundary where the run's address space is past 60 % of its cap, the run is
+  saved the same way and carried on in a fresh process within the same job (`mem_restart`; each restart is logged in
+  `restarts.jsonl`). Only the fully Bayesian arms are expected to restart (section 1).
 - **Files.** A finished run writes its row, its trace (every design's lots, builds and tests, with the truth beside
   them), `rec.json` (all three recommendation rules at every date, plus the confirmations and what became of them),
   the memory and CPU log for every simulated day, the planners' decision logs and its console log. It then exits 0.
 
-**Resuming gives the same run.** A conventional `gpbo7` run was stopped at day 26 and resumed. To day 175 it matched
-an unbroken run in every row field, trace, confirmation and decision; only timings differed
-([`resume_test/compare.json`](resume_test/compare.json)).
+**Resuming gives the same run, up to round-off.** A conventional `gpbo7` run was stopped at day 26 and resumed. To
+day 175 it matched an unbroken run in every row field, trace, confirmation and decision; only timings differed
+([`resume_test/compare.json`](resume_test/compare.json)). A `gpbo7_cal` run restarted three times for memory matched its
+unbroken run's picks through decision 21. After that, last-bit differences in two simulated measurements changed 3 of
+the 8 proposals at decision 22 (section 1). A resumed run is a valid run of the same arm and seed, not always a
+bit-identical one.
 
 **Tested end to end here.** A 15-day `bofn7` job in the conventional lab ran through the script and recorded every
 switch. Every measurement run above is the job script itself, run as the workflow runs it (the job's own cap,
-`MALLOC_ARENA_MAX=2`, one thread): 15 runs, 5 of them a full year.
+`MALLOC_ARENA_MAX=2`, one thread): 13 runs in [`measure/`](measure/), 6 of them a full year (all in the
+conventional lab: `gpbo7`, its two variants, `bofn7` and both random searches), plus step 1's first `bofn7` runs in both
+labs ([`step1/`](step1/)) and the restart test ([`step1/memstop/`](step1/memstop/)).
 
 ### The workflow ([`ci/pilot606.yml`](../../../../ci/pilot606.yml), to be copied into `.github/workflows/`)
 
@@ -479,9 +664,12 @@ own fit times and round 7's MAP fit benchmark, and the engine's CPU each year as
   has no baseline), and their own runs here project lower, but those runs had 0.29 of a CPU.
 - `gpbo7_cal`: `gpbo7`'s plus the fully Bayesian porosity refits. A NUTS fit is taken as 19 times round 7's MAP fit at
   the same rows, the ratio of round 7's own NUTS fits at 100–327 rows, and grows like it, with the cube of the rows.
+  The fully Bayesian runs made here stopped with 16–27 rows in their models, too few to project from: a partial run
+  is projected only once every model has 30 rows.
 - `saasbo7`: `gpbo7`'s with its decisions ×16 (round 7: its search costs 5–16 times `gpbo7`'s, growing with rows),
   plus NUTS refits of all four models.
-- `bofn7`: issue 605's runs or the runs made here. The random arms: round 8's or the runs made here.
+- `bofn7`: a full year made here, once there is one; until then the larger of that run and issue 605's runs, which
+  searched with the pruning fallback since fixed. The random arms: round 8's or the runs made here.
 
 Every run made here has warm-started picks on (`WARM_GENS = 25`). A run of at most 5 CPU-h is one hosted-runner job;
 up to four chained jobs (20 h) can carry a run on through its checkpoints. Longer runs go to ORC as one batch job each.
@@ -492,14 +680,14 @@ up to four chained jobs (20 h) can carry a run on through its checkpoints. Longe
 | vertical | `gpbo7_score` | 25.6 (28.3) | ORC | 76.7 (82.2) | ORC |
 | vertical | `gpbo7_ei` | 25.6 (28.3) | ORC | 76.7 (82.2) | ORC |
 | vertical | `gpbo7_cal` | 57.5 (60.2) | ORC | 229.8 (235.4) | ORC |
-| vertical | `bofn7` | 23.9 (23.9) | ORC | 54.1 (54.1) | ORC |
+| vertical | `bofn7` | 48.6 (48.6) | ORC | 145.8 (145.8) | ORC |
 | vertical | `random_filtered` | 2.6 (3.1) | hosted, one job | 5.8 (7.0) | hosted, 2 chained jobs |
 | vertical | `random_uniform` | 0.7 (0.7) | hosted, one job | 1.2 (1.2) | hosted, one job |
 | conventional | `gpbo7` | 2.1 (2.1) | hosted, one job | 4.9 (4.9) | hosted, one job |
 | conventional | `gpbo7_score` | 2.1 (2.1) | hosted, one job | 4.9 (4.9) | hosted, one job |
 | conventional | `gpbo7_ei` | 2.6 (2.6) | hosted, one job | 6.0 (6.0) | hosted, 2 chained jobs |
 | conventional | `gpbo7_cal` | 2.5 (2.5) | hosted, one job | 5.9 (5.9) | hosted, 2 chained jobs |
-| conventional | `bofn7` | 4.6 (4.6) | hosted, one job | 7.8 (7.8) | hosted, 2 chained jobs |
+| conventional | `bofn7` | 6.3 (6.3) | hosted, 2 chained jobs | 17.6 (17.6) | hosted, 4 chained jobs |
 | conventional | `random_filtered` | 1.2 (1.2) | hosted, one job | 2.1 (2.3) | hosted, one job |
 | conventional | `random_uniform` | 0.8 (0.8) | hosted, one job | 1.4 (1.4) | hosted, one job |
 | conventional | `saasbo7` | 25.3 (25.3) | ORC | 65.1 (65.1) | ORC |
@@ -508,20 +696,21 @@ If every pilot arm went to the full rerun (CPU-hours, all seeds):
 
 | Years | Seeds | Hosted runners | ORC | Total |
 |---|---|---|---|---|
-| 3 | 12 | 230 | 2,202 | 2,432 |
-| 3 | 16 | 307 | 2,936 | 3,243 |
-| 5 | 12 | 479 | 6,949 | 7,428 |
-| 5 | 16 | 639 | 9,265 | 9,904 |
+| 3 | 12 | 250 | 2,499 | 2,748 |
+| 3 | 16 | 333 | 3,331 | 3,664 |
+| 5 | 12 | 596 | 8,049 | 8,645 |
+| 5 | 16 | 795 | 10,732 | 11,527 |
 
 Under rule 5 the automated lab takes at most three model-based arms besides the two random ones. With every arm in the conventional lab (all eight, `saasbo7` included), the whole rerun costs (CPU-hours):
 
 | Automated lab's three model-based arms | 3 years, 12 seeds | 3 years, 16 seeds | 5 years, 12 seeds | 5 years, 16 seeds |
 |---|---|---|---|---|
-| three MAP arms (e.g. `gpbo7`, `gpbo7_score`, `gpbo7_ei`) | 1,455 | 1,940 | 4,021 | 5,361 |
-| `gpbo7`, `gpbo7_score`, `bofn7` | 1,434 | 1,913 | 3,750 | 5,000 |
-| `gpbo7`, `gpbo7_score`, `gpbo7_cal` | 1,838 | 2,451 | 5,858 | 7,811 |
+| three MAP arms (e.g. `gpbo7`, `gpbo7_score`, `gpbo7_ei`) | 1,475 | 1,966 | 4,138 | 5,517 |
+| `gpbo7`, `gpbo7_score`, `bofn7` | 1,751 | 2,334 | 4,967 | 6,623 |
+| `gpbo7`, `gpbo7_score`, `gpbo7_cal` | 1,858 | 2,477 | 5,975 | 7,967 |
 
 **The longest single run** is the automated lab's `gpbo7_cal`: about 235 CPU-h for five years and 60 for three, one thread, so about 9.8 and 2.5 days of wall time on a dedicated core. It needs ORC, or rationed refits (section 3). Without `gpbo7_cal`, the longest is the automated lab's `gpbo7` family at 82 CPU-h for five years (3.4 days) and 28 for three.
 
-**The seed count** comes from the pilot (the rule above): 12 seeds if the pooled paired spread stays near 0.05,
-up to 16.
+**The seed count** comes from the pilot, by the rule above: the larger of B's and R's counts, capped at 16. At the
+spread seen so far B needs 11. R without confirmation would need hundreds, so the rerun takes 16 unless confirmation
+narrows R's spread a great deal. Both 12 and 16 are costed.

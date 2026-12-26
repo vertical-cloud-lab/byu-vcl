@@ -4,16 +4,19 @@
 
 | Run | Status, day | CPU-h (engine / decisions / hooks) | CPU per wall | Peak memory, MB (VmHWM / VmPeak) | 1 year | 3 years | 5 years |
 |---|---|---|---|---|---|---|---|
+| conventional_bofn7_s0/conventional_bofn7_s0 | done, 365 | 0.92 (0.32 / 0.60 / 0.01) | 0.82 | 996.6 / 1540.7 | 0.92 | 6.3 | 17.6 |
 | conventional_bofn7_s0_d175/conventional_bofn7_s0 | done, 175 | 0.12 (0.12 / 0.00 / 0.00) | 0.18 | 884.6 / 1431.4 | 0.26 | 0.8 | 1.3 |
+| conventional_gpbo7_cal_s0/conventional_gpbo7_cal_s0 | partial, 163 | 0.25 (0.11 / 0.14 / 0.00) | 0.41 | 3638.6 / 4480.2 | not projected (fewer than 30 rows at its last decision) | |  |
 | conventional_gpbo7_ei_s0/conventional_gpbo7_ei_s0 | done, 365 | 0.44 (0.26 / 0.17 / 0.01) | 0.22 | 838.3 / 1495.1 | 0.44 | 2.6 | 6.0 |
 | conventional_gpbo7_s0/conventional_gpbo7_s0 | done, 365 | 0.42 (0.26 / 0.15 / 0.01) | 0.23 | 844.9 / 1501.1 | 0.42 | 2.1 | 4.9 |
 | conventional_gpbo7_score_s0/conventional_gpbo7_score_s0 | done, 365 | 0.36 (0.26 / 0.09 / 0.01) | 0.23 | 858.2 / 1495.1 | 0.36 | 1.3 | 2.3 |
 | conventional_random_filtered_s0/conventional_random_filtered_s0 | done, 365 | 0.41 (0.40 / 0.00 / 0.01) | 0.24 | 817.4 / 1467.6 | 0.41 | 1.2 | 2.1 |
 | conventional_random_uniform_s0/conventional_random_uniform_s0 | done, 365 | 0.27 (0.26 / 0.00 / 0.01) | 0.21 | 832.8 / 1459.8 | 0.27 | 0.8 | 1.4 |
-| vertical_bofn7_s0/vertical_bofn7_s0 | partial, 176 | 0.20 (0.13 / 0.06 / 0.00) | 0.79 | 795.6 / 1340.2 | 0.84 | 6.8 | 18.5 |
-| vertical_gpbo7_ei_s0/vertical_gpbo7_ei_s0 | partial, 318 | 0.64 (0.31 / 0.33 / 0.00) | 0.32 | 895.7 / 1544.8 | 0.76 | 3.5 | 8.3 |
-| vertical_gpbo7_score_s0/vertical_gpbo7_score_s0 | partial, 338 | 0.65 (0.37 / 0.28 / 0.00) | 0.31 | 855.8 / 1504.3 | 0.76 | 5.8 | 14.5 |
-| step1/conventional_bofn7_s0 | done, 365 | 0.52 (0.27 / 0.26 / 0.00) | 0.84 | 1049.4 / 1570.4 | 0.52 | 2.8 | 6.5 |
+| conventional_saasbo7_s0/conventional_saasbo7_s0 | partial, 186 | 0.41 (0.11 / 0.30 / 0.00) | 0.36 | 4656.9 / 5609.7 | not projected (fewer than 30 rows at its last decision) | |  |
+| vertical_bofn7_s0/vertical_bofn7_s0 | partial, 294 | 1.62 (0.23 / 1.40 / 0.00) | 0.96 | 1151.2 / 1690.7 | 3.44 | 48.6 | 145.8 |
+| vertical_gpbo7_cal_s0/vertical_gpbo7_cal_s0 | partial, 207 | 0.35 (0.12 / 0.23 / 0.00) | 0.31 | 3780.8 / 4577.5 | not projected (fewer than 30 rows at its last decision) | |  |
+| vertical_gpbo7_ei_s0/vertical_gpbo7_ei_s0 | partial, 326 | 0.70 (0.33 / 0.37 / 0.00) | 0.31 | 941.2 / 1590.6 | 0.83 | 4.1 | 10.0 |
+| vertical_gpbo7_score_s0/vertical_gpbo7_score_s0 | partial, 341 | 0.68 (0.38 / 0.31 / 0.00) | 0.31 | 859.0 / 1507.4 | 0.80 | 7.0 | 18.0 |
 
 ## Round 8's `gpbo7` runs under both projections (cold: round 8 had no warm start)
 
@@ -29,7 +32,7 @@
 
 | Lab | Arm | Basis | 1 year | 3 years | 5 years |
 |---|---|---|---|---|---|
-| conventional | bofn7 | PR 606, this runner | 0.52 | 2.8 (2.8) | 6.5 (6.5) |
+| conventional | bofn7 | PR 606, this runner | 0.92 | 6.3 (6.3) | 17.6 (17.6) |
 | conventional | bofn7 | issue 605 (cost605, 2 seeds) | 1.16 | 4.6 (4.6) | 7.8 (7.8) |
 | conventional | gpbo7 | PR 606, this runner | 0.42 | 2.1 (2.1) | 4.9 (4.9) |
 | conventional | gpbo7 | round 8 (cost8, warm, 2 seeds) | 0.40 | 1.4 (1.4) | 2.6 (2.6) |
@@ -39,11 +42,11 @@
 | conventional | random_filtered | round 8 (cost8, 2 seeds) | 0.27 | 1.1 (1.1) | 2.1 (2.3) |
 | conventional | random_uniform | PR 606, this runner | 0.27 | 0.8 (0.8) | 1.4 (1.4) |
 | conventional | random_uniform | round 8 (cost8, 2 seeds) | 0.20 | 0.6 (0.6) | 1.0 (1.0) |
-| vertical | bofn7 | PR 606, this runner, projected from day 176 | 0.84 | 6.8 (6.8) | 18.5 (18.5) |
+| vertical | bofn7 | PR 606, this runner, projected from day 294 | 3.44 | 48.6 (48.6) | 145.8 (145.8) |
 | vertical | bofn7 | issue 605 (cost605, 1 seed, stopped at day 256) | 4.38 | 23.9 (23.9) | 54.1 (54.1) |
 | vertical | gpbo7 | round 8 (cost8, warm, 3 seeds) | 1.84 | 25.6 (28.3) | 76.7 (82.2) |
-| vertical | gpbo7_ei | PR 606, this runner, projected from day 318 | 0.76 | 3.5 (3.5) | 8.3 (8.3) |
-| vertical | gpbo7_score | PR 606, this runner, projected from day 338 | 0.76 | 5.8 (5.8) | 14.5 (14.5) |
+| vertical | gpbo7_ei | PR 606, this runner, projected from day 326 | 0.83 | 4.1 (4.1) | 10.0 (10.0) |
+| vertical | gpbo7_score | PR 606, this runner, projected from day 341 | 0.80 | 7.0 (7.0) | 18.0 (18.0) |
 | vertical | random_filtered | round 8 (cost8, 4 seeds) | 0.55 | 2.6 (3.1) | 5.8 (7.0) |
 | vertical | random_uniform | round 8 (cost8, 4 seeds) | 0.24 | 0.7 (0.7) | 1.2 (1.2) |
 
@@ -55,14 +58,14 @@
 | vertical | gpbo7_score | gpbo7's budget (the same search) | 25.6 (28.3) | 307 | 410 | ORC | 76.7 (82.2) | 920 | 1227 | ORC |
 | vertical | gpbo7_ei | gpbo7's budget (the same search) | 25.6 (28.3) | 307 | 410 | ORC | 76.7 (82.2) | 920 | 1227 | ORC |
 | vertical | gpbo7_cal | gpbo7's budget + NUTS refits of the porosity model | 57.5 (60.2) | 690 | 921 | ORC | 229.8 (235.4) | 2758 | 3677 | ORC |
-| vertical | bofn7 | issue 605 (cost605, 1 seed, stopped at day 256) | 23.9 (23.9) | 287 | 382 | ORC | 54.1 (54.1) | 649 | 866 | ORC |
+| vertical | bofn7 | PR 606, this runner, projected from day 294 | 48.6 (48.6) | 583 | 777 | ORC | 145.8 (145.8) | 1750 | 2333 | ORC |
 | vertical | random_filtered | round 8 (cost8, 4 seeds) | 2.6 (3.1) | 31 | 41 | hosted, one job | 5.8 (7.0) | 69 | 92 | hosted, 2 chained jobs |
 | vertical | random_uniform | round 8 (cost8, 4 seeds) | 0.7 (0.7) | 9 | 12 | hosted, one job | 1.2 (1.2) | 14 | 19 | hosted, one job |
 | conventional | gpbo7 | PR 606, this runner | 2.1 (2.1) | 25 | 33 | hosted, one job | 4.9 (4.9) | 58 | 78 | hosted, one job |
 | conventional | gpbo7_score | gpbo7's budget (the same search) | 2.1 (2.1) | 25 | 33 | hosted, one job | 4.9 (4.9) | 58 | 78 | hosted, one job |
 | conventional | gpbo7_ei | PR 606, this runner | 2.6 (2.6) | 31 | 41 | hosted, one job | 6.0 (6.0) | 72 | 96 | hosted, 2 chained jobs |
 | conventional | gpbo7_cal | gpbo7's budget + NUTS refits of the porosity model | 2.5 (2.5) | 30 | 39 | hosted, one job | 5.9 (5.9) | 71 | 95 | hosted, 2 chained jobs |
-| conventional | bofn7 | issue 605 (cost605, 2 seeds) | 4.6 (4.6) | 56 | 74 | hosted, one job | 7.8 (7.8) | 94 | 125 | hosted, 2 chained jobs |
+| conventional | bofn7 | PR 606, this runner | 6.3 (6.3) | 76 | 101 | hosted, 2 chained jobs | 17.6 (17.6) | 211 | 281 | hosted, 4 chained jobs |
 | conventional | random_filtered | round 8 (cost8, 2 seeds) | 1.2 (1.2) | 15 | 20 | hosted, one job | 2.1 (2.3) | 26 | 34 | hosted, one job |
 | conventional | random_uniform | PR 606, this runner | 0.8 (0.8) | 10 | 13 | hosted, one job | 1.4 (1.4) | 16 | 22 | hosted, one job |
 | conventional | saasbo7 | gpbo7's budget, its decisions x16 (round 7's saasbo7 search), + NUTS refits of all four models | 25.3 (25.3) | 304 | 405 | ORC | 65.1 (65.1) | 781 | 1041 | ORC |
@@ -71,17 +74,17 @@ Totals if every pilot arm went to the full rerun (CPU-hours):
 
 | Years | Seeds | Hosted runners | ORC |
 |---|---|---|---|
-| 3 | 12 | 230 | 2202 |
-| 3 | 16 | 307 | 2936 |
-| 5 | 12 | 479 | 6949 |
-| 5 | 16 | 639 | 9265 |
+| 3 | 12 | 250 | 2499 |
+| 3 | 16 | 333 | 3331 |
+| 5 | 12 | 596 | 8049 |
+| 5 | 16 | 795 | 10732 |
 
 Longest single run: vertical|gpbo7_cal at 235 CPU-h for five years (vertical|gpbo7_cal at 60 for three), one thread, so about as many hours of wall time on a dedicated core.
 
-vertical gpbo7_cal: a NUTS fit is taken as 19x round 7's MAP fit at the same rows (round 7's NUTS fits 19x at 100-327 rows; the larger); its refits add 1.4 CPU-h (1 year), 31.9 (3 years) and 153.1 (5 years) a run, from rows at day 365 of log_por 438.
+vertical gpbo7_cal: a NUTS fit is taken as 19x round 7's MAP fit at the same rows (its own fits 9x (median of 10), round 7's NUTS fits 19x at 100-327 rows; the larger); its refits add 1.4 CPU-h (1 year), 31.9 (3 years) and 153.1 (5 years) a run, from rows at day 365 of log_por 438.
 
-conventional gpbo7_cal: a NUTS fit is taken as 19x round 7's MAP fit at the same rows (round 7's NUTS fits 19x at 100-327 rows; the larger); its refits add 0.2 CPU-h (1 year), 0.4 (3 years) and 1.1 (5 years) a run, from rows at day 365 of log_por 80.
+conventional gpbo7_cal: a NUTS fit is taken as 19x round 7's MAP fit at the same rows (its own fits 12x (median of 5), round 7's NUTS fits 19x at 100-327 rows; the larger); its refits add 0.2 CPU-h (1 year), 0.4 (3 years) and 1.1 (5 years) a run, from rows at day 365 of log_por 80.
 
-conventional saasbo7: a NUTS fit is taken as 19x round 7's MAP fit at the same rows (round 7's NUTS fits 19x at 100-327 rows; the larger); its refits add 0.4 CPU-h (1 year), 0.9 (3 years) and 2.1 (5 years) a run, from rows at day 365 of ys 61, log_el 61, log_por 80, log_crack 80.
+conventional saasbo7: a NUTS fit is taken as 19x round 7's MAP fit at the same rows (its own fits 9x (median of 15), round 7's NUTS fits 19x at 100-327 rows; the larger); its refits add 0.4 CPU-h (1 year), 0.9 (3 years) and 2.1 (5 years) a run, from rows at day 365 of ys 61, log_el 61, log_por 80, log_crack 80.
 
 Method: each run's own CPU (engine, HPC stream, planner), one thread. The confirmation and recommendation hooks are timed apart (``cpu_hook_s``) and added back, since a pilot job pays for them. A run still going at the deadline is carried on to day 365 by issue 605's rule (``cost605.project``). Projected (issue 605's method, ``bofn605/cost605.py``): years 2-5 at year 1's last-60-day decision rate, a search's CPU growing as rows^b (b fitted on the run's own searches), every model refit at each 10 % growth in rows at the larger of the run's own fit times and round 7's MAP benchmark, the engine's CPU each year as in year 1. Every run made here has round 8's rerun switches on, warm-started later picks included (``WARM_GENS = 25``), so its projection is already the warm one. ``gpbo7`` in the automated lab and the random arms come from round 8's ``cost8`` (warm for ``gpbo7``), since no automated ``gpbo7`` year was run here. Hosted runners: a job is cut at 6 hours, and ``pilot606.py`` saves and stops at 5.0 (the workflow's ``hours=5.0``), so a run needing at most 5.0 CPU-h is one job. A longer run can be carried on job after job from its checkpoint (the workflow's ``resume_run_id``), one dispatch per 5.0 h; past about four links (20 h) that is better done on ORC, where one run is one batch job. A run that stopped without a status file (killed at its memory cap, or still going when this runs) is projected from its memory and CPU log (``NAME.mem.jsonl``) and decision logs if it reached day 150, and marked so. A step-1 run (``run606.py``, older code) is left out where a ``pilot606.py`` run of the same lab and arm exists.

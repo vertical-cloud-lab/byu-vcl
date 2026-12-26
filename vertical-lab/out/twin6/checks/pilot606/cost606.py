@@ -160,6 +160,7 @@ PILOT_ARMS = ("gpbo7", "gpbo7_score", "gpbo7_ei", "gpbo7_cal", "bofn7", "random_
 CONV_ONLY = ("saasbo7",)
 GPBO7_SEARCH = ("gpbo7_score", "gpbo7_ei")            # gpbo7's GA search over a different acquisition
 FB_KEYS = {"gpbo7_cal": ("log_por",), "saasbo7": ("ys", "log_el", "log_por", "log_crack")}
+SHORT_ROWS = 30                                       # a partial run below this many rows is not projected
 FB_GROW = {"log_por": 1.05}                           # round 8's REFIT_GROWTH_BY: porosity refit at every 5 % more rows
 
 
@@ -300,6 +301,12 @@ def main():
     for key, p in rep["runs"].items():
         if p["day"] < 150 and p["status"] != "done":
             continue                                    # too short to project from
+        if p["status"] != "done" and any((c or {}).get("rows_end", 0) < SHORT_ROWS for c in p["camps"].values()):
+            # a partial run whose models are still below 30 rows: issue 605's search exponent needs 10 decisions at 30
+            # rows or more, and a fit curve from a handful of NUTS fits at 15-30 rows extrapolates to nonsense (the
+            # automated lab's gpbo7_cal at day 207: exp(33) seconds a fit). The arm's other bases stand
+            p["too_short"] = f"fewer than {SHORT_ROWS} rows at its last decision"
+            continue
         if p["status"] == "done" and p["day"] < 364:
             continue                                    # a shortened test run (e.g. 175 days)
         here.setdefault((p["lab"], p["policy"]), []).append(p)
@@ -389,9 +396,10 @@ def main():
          "|---|---|---|---|---|---|---|---|"]
     for key, p in rep["runs"].items():
         dec = p["cpu_h"] - p["engine_h"]
+        proj = (f"{p['y1_h']:.2f} | {p['y3_h']:.1f} | {p['y5_h']:.1f}" if not p.get("too_short") else
+                f"not projected ({p['too_short']}) | | ")
         L.append(f"| {key} | {p['status']}, {p['day']:.0f} | {p['cpu_h'] + p['hook_h']:.2f} ({p['engine_h']:.2f} / {dec:.2f} / "
-                 f"{p['hook_h']:.2f}) | {p['cpu_per_wall']:.2f} | {p['vm_hwm_mb']} / {p['vm_peak_mb']} | {p['y1_h']:.2f} | "
-                 f"{p['y3_h']:.1f} | {p['y5_h']:.1f} |")
+                 f"{p['hook_h']:.2f}) | {p['cpu_per_wall']:.2f} | {p['vm_hwm_mb']} / {p['vm_peak_mb']} | {proj} |")
     L += ["", "## Round 8's `gpbo7` runs under both projections (cold: round 8 had no warm start)", "",
           "| Run | Year 1 CPU-h | 3 years: issue 605's rule / round 8's cost8 | 5 years: issue 605's rule / round 8's cost8 | cost8 warm, 3 / 5 years |",
           "|---|---|---|---|---|"]

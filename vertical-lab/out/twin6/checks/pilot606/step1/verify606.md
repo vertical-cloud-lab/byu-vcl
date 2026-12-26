@@ -4,19 +4,19 @@ Seed 0, `pilot606.py` (the pilot's own job script): round 8's engine with every 
 
 | Run | Reached | Peak resident (VmHWM), MB | Peak address space (VmPeak), MB | Resident at day 278, MB | CPU-h | Issue 605 |
 |---|---|---|---|---|---|---|
-| `vertical_bofn7_s0` | day 285 (running) | 1016 | 1555 | 1006 | 1.18 | out of memory at day 278 (the pruning fallback kept 129 tested designs; it fired in 52 of 170 searches) |
+| `vertical_bofn7_s0` | day 294 (running) | 1151 | 1691 | 1006 | 1.62 | out of memory at day 278 (the pruning fallback kept 129 tested designs; it fired in 52 of 170 searches) |
 | `conventional_bofn7_s0` | day 365 (finished) | 997 | 1541 | 847 | 0.91 | 143 reprints chosen, 0 built |
 
 **Pruning at every aluminum decision** (tested designs against those kept in the baseline):
 
 | Run | Decisions | Tested designs, most | Kept, most (after day 260) | Kept, mean | Decisions that kept every tested design (> 20) | Designs in flight kept, most | Longest decision, s |
 |---|---|---|---|---|---|---|---|
-| `vertical_bofn7_s0` | 119 | 140 | 35 (35) | 8.6 | 0 | 42 | 79.5 |
+| `vertical_bofn7_s0` | 137 | 173 | 47 (47) | 12.0 | 0 | 42 | 101.9 |
 | `conventional_bofn7_s0` | 115 | 63 | 19 (19) | 6.2 | 0 | 20 | 48.3 |
 
 **Reprints, aluminum**:
 
 | Run | Reprints chosen | Turned away for capacity and put back (times) | Built on a lot printed before | Of those, tested | Best true utility | New alloys tested |
 |---|---|---|---|---|---|---|
-| `vertical_bofn7_s0` | 30 | 625 | – | – | – | – |
+| `vertical_bofn7_s0` | 39 | 801 | – | – | – | – |
 | `conventional_bofn7_s0` | 31 | 4509 | 25 | 16 | 0.7613 | 48 |

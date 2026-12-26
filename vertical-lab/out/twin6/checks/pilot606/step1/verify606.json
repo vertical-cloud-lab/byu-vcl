@@ -1,13 +1,13 @@
 {
  "vertical_bofn7_s0": {
-  "day": 285.0,
+  "day": 294.0,
   "finished": false,
   "stopped": null,
   "oom": false,
-  "vm_hwm_mb": 1015.5,
-  "vm_peak_mb": 1554.9,
-  "cpu_h": 1.18,
-  "wall_h": 1.24,
+  "vm_hwm_mb": 1151.2,
+  "vm_peak_mb": 1690.7,
+  "cpu_h": 1.62,
+  "wall_h": 1.68,
   "hwm_at": {
    "100": 677,
    "200": 828,
@@ -16,13 +16,13 @@
   },
   "counts": {
    "flaime_al": {
-    "decisions": 119,
-    "picks": 357,
-    "reuse": 30,
-    "reuse_retry": 625,
-    "warm": 238,
-    "fit": 296,
-    "cond": 270,
+    "decisions": 137,
+    "picks": 411,
+    "reuse": 39,
+    "reuse_retry": 801,
+    "warm": 274,
+    "fit": 341,
+    "cond": 341,
     "old_start": 517
    },
    "onr_cu": {
@@ -31,19 +31,19 @@
     "reuse": 0,
     "fit": 0,
     "cond": 0,
-    "old_start": 2175
+    "old_start": 2389
    }
   },
   "pruning": {
    "flaime_al": {
-    "decisions": 119,
-    "tested_max": 140,
-    "kept_max": 35,
-    "kept_mean": 8.6,
+    "decisions": 137,
+    "tested_max": 173,
+    "kept_max": 47,
+    "kept_mean": 12.0,
     "kept_all": 0,
-    "kept_max_after_day_260": 35,
+    "kept_max_after_day_260": 47,
     "pend_kept_max": 42,
-    "search_wall_s_max": 79.5
+    "search_wall_s_max": 101.9
    }
   },
   "issue605": "out of memory at day 278 (the pruning fallback kept 129 tested designs; it fired in 52 of 170 searches)"

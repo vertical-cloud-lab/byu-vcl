@@ -27,16 +27,17 @@ boundary and save and restore every random state.
 **Checkpoints.** ``hours=H`` (default 5.4): a run still going H hours after this job started stops at its next
 simulated day's boundary and is saved to ``OUT_DIR/NAME.ckpt.xz`` (``twin/ckpt6.py``, cloudpickle of the twin, its
 planners, the hooks' state and every random state); the next job given the same arguments and that file carries on
-from that day, to the row an unbroken run gives. A stopped job writes ``NAME.status.json`` (``stopped``, the day) and
-exits 3; a finished one writes the row and exits 0.
+from that day (to the row an unbroken run gives in step 1's ``gpbo7`` test; up to round-off in general, see Memory). A
+stopped job writes ``NAME.status.json`` (``stopped``, the day) and exits 3; a finished one writes the row and exits 0.
 
 **Memory.** ``mem_restart=F`` (default 0.6): at a simulated day's boundary where the process's address space is past
 F of its cap (``ulimit -v``, which the workflow sets), the run is saved the same way and the job carries it on in a
 fresh process (``os.execv``, same arguments, the job's clock kept in ``P606_T_JOB``). The fully Bayesian arms
 (``saasbo7``, ``gpbo7_cal``) gain about 100-200 MB a decision that no Python object holds (step 1's census: no tensor
-and no Python allocation grows; torch's own memory does), and a fresh process starts clean. A run resumed from its
-checkpoint is the run an unbroken one gives, so this changes when it is saved, not what it does. ``mem_restart=0``
-turns it off.
+and no Python allocation grows; torch's own memory does), and a fresh process starts clean. A resumed run keeps its
+rules and keyed random draws, but not always every last bit: step 1's ``gpbo7_cal`` test (``step1/memstop606.py``)
+matched the unbroken run's picks through decision 21, and then last-bit differences in two simulated measurements
+changed 3 of the 8 proposals at decision 22. ``mem_restart=0`` turns it off.
 
 **Files** (``OUT_DIR``): ``NAME.row.pkl.xz`` (the row), ``NAME.trace.json.xz`` (every design: lots, runs, builds, tests
 and the truth beside them; round 7's trace), ``NAME.rec.json`` (both rules at every date, the confirmations sent and
