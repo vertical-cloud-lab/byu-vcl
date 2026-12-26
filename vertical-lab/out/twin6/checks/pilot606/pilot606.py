@@ -30,6 +30,14 @@ planners, the hooks' state and every random state); the next job given the same 
 from that day, to the row an unbroken run gives. A stopped job writes ``NAME.status.json`` (``stopped``, the day) and
 exits 3; a finished one writes the row and exits 0.
 
+**Memory.** ``mem_restart=F`` (default 0.6): at a simulated day's boundary where the process's address space is past
+F of its cap (``ulimit -v``, which the workflow sets), the run is saved the same way and the job carries it on in a
+fresh process (``os.execv``, same arguments, the job's clock kept in ``P606_T_JOB``). The fully Bayesian arms
+(``saasbo7``, ``gpbo7_cal``) gain about 100-200 MB a decision that no Python object holds (step 1's census: no tensor
+and no Python allocation grows; torch's own memory does), and a fresh process starts clean. A run resumed from its
+checkpoint is the run an unbroken one gives, so this changes when it is saved, not what it does. ``mem_restart=0``
+turns it off.
+
 **Files** (``OUT_DIR``): ``NAME.row.pkl.xz`` (the row), ``NAME.trace.json.xz`` (every design: lots, runs, builds, tests
 and the truth beside them; round 7's trace), ``NAME.rec.json`` (both rules at every date, the confirmations sent and
 what became of them), ``NAME.mem.jsonl`` (every simulated day: memory, CPU, the planners' counters), ``NAME.status.json``,
@@ -56,7 +64,9 @@ REC_DAYS = kv.pop("rec_days", None)                    # tests only: e.g. rec_da
 A7 = kv.pop("a7", "edge,lots,targets,ids,keyed,routes")
 os.environ["TWIN6_DAYS"] = str(DAYS)
 os.environ.setdefault("TWIN_ACQOPT_LOG", str(OUT / f"logs_{NAME}"))
-T_JOB = time.time()
+T_JOB = float(os.environ.get("P606_T_JOB") or time.time())     # kept across a memory restart (main)
+MEM_RESTART = float(kv.pop("mem_restart", "0.6"))
+RESTARTS = int(os.environ.get("P606_RESTARTS", "0"))
 import numpy as np                                      # noqa: E402
 import torch                                            # noqa: E402
 
@@ -111,7 +121,7 @@ def _status():
     try:
         for line in Path("/proc/self/status").read_text().splitlines():
             k = line.split(":")[0]
-            if k in ("VmRSS", "VmHWM", "VmPeak"):
+            if k in ("VmRSS", "VmHWM", "VmPeak", "VmSize"):
                 out[k + "_MB"] = round(int(line.split()[1]) / 1024.0, 1)
     except OSError:
         pass
@@ -170,6 +180,35 @@ def hooks(tw, g):
     S["hook_cpu"] += time.process_time() - t0
 
 
+_MEM = dict(stop=False, base_kb=None)
+
+
+def _cap_kb():
+    import resource
+    soft = resource.getrlimit(resource.RLIMIT_AS)[0]
+    return None if soft == resource.RLIM_INFINITY else soft / 1024.0
+
+
+def _vmsize_kb():
+    for line in Path("/proc/self/status").read_text().splitlines():
+        if line.startswith("VmSize:"):
+            return float(line.split()[1])
+    return 0.0
+
+
+def _mem_high(g):
+    """At a day's boundary: is the address space past ``MEM_RESTART`` of the cap, and grown since this process
+    started (so that a process whose own start is already that large is not restarted again and again)?"""
+    cap = _cap_kb()
+    if not MEM_RESTART or cap is None or g % 24.0:
+        return False
+    v = _vmsize_kb()
+    if _MEM["base_kb"] is None:                                   # this process's first boundary
+        _MEM["base_kb"] = v
+        return False
+    return v > MEM_RESTART * cap and v > _MEM["base_kb"] + 0.25 * MEM_RESTART * cap
+
+
 _run_async = R6.Twin6.run_async
 
 
@@ -178,7 +217,13 @@ def run_async(self, *aa, **kw):
 
     def stop(g):
         hooks(self, g)
-        return orig(g) if orig is not None else False
+        if orig is not None and orig(g):
+            return True
+        if orig is not None and RESTARTS < 200 and _mem_high(g):
+            _MEM.update(stop=True, day=g / 24.0, vmsize_mb=round(_vmsize_kb() / 1024.0, 1),
+                        cap_mb=round(_cap_kb() / 1024.0, 1))
+            return True
+        return False
 
     self._stop = stop
     try:
@@ -203,11 +248,28 @@ def main():
                   **(dict(a7=A7) if A7 not in ("", "none") else {}), **kv)
     stop_at = T_JOB + HOURS * 3600.0
     resumed = CKPT.exists()
-    print(f"{NAME}: {'resuming from ' + str(CKPT) if resumed else 'fresh'}; stop at {HOURS} h; switches {SWITCHES}",
-          flush=True)
+    print(f"{NAME}: {'resuming from ' + str(CKPT) if resumed else 'fresh'}; stop at {HOURS} h; memory restart at "
+          f"{MEM_RESTART:g} of the cap ({_cap_kb() and round(_cap_kb() / 1024.0)} MB; restarts so far {RESTARTS}); "
+          f"switches {SWITCHES}", flush=True)
     t0, c0 = time.time(), time.process_time()
     out, tw = B6.simulate(cfg, ckpt=str(CKPT), stop_at=stop_at)
     wall, cpu = time.time() - t0, time.process_time() - c0
+    if out is None and _MEM["stop"] and time.time() < stop_at - 600.0:
+        # saved for memory, with time left: carry on in a fresh process within this job (see Memory above)
+        info = tw
+        print(f"{NAME}: day {info['day']:g}: address space {_MEM['vmsize_mb']} MB of the {_MEM['cap_mb']} MB cap "
+              f"(over {MEM_RESTART:g}); saved ({info['bytes']} bytes, {wall:.0f} s in this process) and carried on in "
+              f"a fresh one (restart {RESTARTS + 1})", flush=True)
+        with (OUT / f"{NAME}.restarts.jsonl").open("a") as fh:
+            fh.write(json.dumps(dict(restart=RESTARTS + 1, day=info["day"], vmsize_mb=_MEM["vmsize_mb"],
+                                     cap_mb=_MEM["cap_mb"], bytes=info["bytes"], wall_s=round(wall, 1),
+                                     cpu_s=round(cpu, 1), job_wall_s=round(time.time() - T_JOB, 1),
+                                     **_status())) + "\n")
+        os.environ["P606_T_JOB"] = repr(T_JOB)
+        os.environ["P606_RESTARTS"] = str(RESTARTS + 1)
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os.execv(sys.executable, list(getattr(sys, "orig_argv", [sys.executable] + sys.argv)))
     if out is None:                                             # stopped and saved
         info = tw
         (OUT / f"{NAME}.status.json").write_text(json.dumps(dict(status="stopped", day=info["day"],
