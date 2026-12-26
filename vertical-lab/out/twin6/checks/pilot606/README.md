@@ -41,7 +41,7 @@ also recorded, for the report only; R is still the posterior mean rule.
    matched the first bit for bit (section 1).
 7. **The decision rule was committed before any pilot job** (section 7). The full rerun costs about 1,475–3,646 CPU-h for
    three years and 4,138–11,163 for five, depending on the arms and seeds. The automated lab's model-based arms need ORC.
-   The longest single run is the automated lab's `gpbo7_cal`, at about 430 CPU-h for five years.
+   The longest single run is the automated lab's `bofn7`, at about 430 CPU-h for five years.
 
 ## Before dispatch
 
