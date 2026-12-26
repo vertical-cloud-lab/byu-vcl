@@ -98,6 +98,9 @@ def main(argv=()):
                                search_wall_s_max=round(max(float(d.get("wall_s") or 0) for d in L), 1))
         r["pruning"] = kept
         tr_p = D / f"{name}.trace.json.xz"
+        if not tr_p.exists() and (D / f"{name}.ckpt_trace.json.xz").exists():
+            tr_p = D / f"{name}.ckpt_trace.json.xz"          # a stopped run: its trace read from the checkpoint
+            r["trace_from_checkpoint"] = True
         if tr_p.exists():
             tr = json.loads(lzma.open(tr_p, "rt").read())
             r["reprints"] = {k: P605.reprints(c) for k, c in tr["campaigns"].items()}

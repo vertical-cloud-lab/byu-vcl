@@ -360,7 +360,10 @@ def main():
                             **{f"y{Y}_max": Y * eng + sx * (g[f"y{Y}_max"] - Y * eng) + fbr[f"y{Y}_h"] for Y in YEARS})
                 bud[(lab, pol)] = pick([own, plus])
             elif pol == "bofn7":
-                bud[(lab, pol)] = pick([own, src.get((lab, pol, "issue 605"))])
+                # issue 605's runs searched with the pruning fallback that kept every tested design (fixed since), so
+                # they stand in only until a full year of the fixed planner has been run here
+                full = own is not None and "projected" not in own["label"]
+                bud[(lab, pol)] = pick([own] if full else [own, src.get((lab, pol, "issue 605"))])
             else:
                 bud[(lab, pol)] = pick([own, src.get((lab, pol, "round 8"))])
     tot = {}
