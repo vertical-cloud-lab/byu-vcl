@@ -27,7 +27,9 @@ polish, every limit exact, the lab's 0.001 wt% grid, net3's distances) and chang
   2014; Gardner et al. 2014), per dollar (the cost line of ``acqopt.CostModel``, the only custom piece).
 * **The mineral-burden cap** (``MBS_CAP``): the planner's utility is 0 above MBS 0.174 by a rule the lab knows
   (USGS prices and import reliance), and MBS is linear in the amounts, so it is a linear limit of the search, exact
-  like the others.
+  like the others. Since PR 606 the objective is 0 above it too (``Acq.MBS_ZERO``), so a tested design above the cap
+  (a reference such as Scalmalloy, the old start's, or random search's) is worth 0 to the incumbent and to the
+  recommendation, as in the planner's score; before, it counted at its uncapped utility.
 * **Refits at growing intervals** (``REFIT_GROWTH``): a model's hyperparameters are refitted when its rows have
   grown by 10 % since the last fit (and at the first ``REFIT_MIN`` rows); in between, new rows are added with
   ``condition_on_observations``, which keeps the hyperparameters and updates the posterior. The old planners refitted
@@ -83,6 +85,12 @@ CU_OUT = ("ys", "log_el", "log_rate", "log_por", "log_crack")
 AL_DENSE, CU_DENSE = 0.995, 0.99        # the planners' density bars (policies.al_obs_utility, cu_obs_utility)
 CRACK_FREE = 0.05                       # crack-free: crack density below 0.05 (policies2.Base2.observed)
 AL_MBS_MAX = 0.174                      # policies.al_obs_utility: 0 above this mineral-burden score
+# PR 606: ``Acq``'s objective is 0 above AL_MBS_MAX too. The search's own limit is checked in exact arithmetic
+# (``Domain.check_exact``), so a design the search keeps can sit on the limit, and summed in another order its MBS can
+# read a few 1e-17 above 0.174; this margin keeps such a design inside, as the search does. 1e-12 is far above the
+# round-off (under 1e-15 for 15 elements) and far below the distances that occur: of 4,332 aluminum designs tested in
+# 39 traces of round 8 and PR 606, the closest to the cap is 1.45e-6 from it (out/twin6/checks/pilot606/mbs/)
+AL_MBS_TOL = 1e-12
 PRINT_G, SCREEN_G = 30.0, 450.0         # powder a lot needs for its next step (policies2.Base2.advance2)
 
 # copper's corrosion term (issue 591 step 6). The reported score compares the long-term rate with wrought C71500's
@@ -589,11 +597,21 @@ class Acq:
     other outputs' samples are the same); ``models={SCORE: model}``: one model of the planner's utility itself in place
     of the quantity models, the objective that output and no constraints (the bar is inside the score);
     ``incumbent="best_f"``: BoTorch's ``qLogExpectedImprovement`` at ``best_f`` (the best observed utility) in place of
-    qLogNEI's noisy incumbent, with the same objective, constraints, sampler and designs in flight (``X_pending``)."""
+    qLogNEI's noisy incumbent, with the same objective, constraints, sampler and designs in flight (``X_pending``).
+
+    **The mineral-burden cap** (``MBS_ZERO``, PR 606): for aluminum the objective is 0 wherever the design's
+    mineral-burden score is above ``AL_MBS_MAX``, the rule of the planner's own score (``policies.al_obs_utility``)
+    and of the truth, computed from the amounts in X by ``usgs.mineral_burden``'s formula (``mbs_row``). The objective
+    is evaluated on every row BoTorch passes it, so the cap applies alike to the baseline (qLogNEI's incumbent), the
+    designs in flight (``X_pending``), the candidates, ``bofn7``'s reprints (its objective is this one) and the
+    recommendation rule (``recommend``, ``confirm606``), and with either set of models (the quantity models or the score
+    model ``SCORE``, which can smooth over the zeros its rows hold). Before it, a tested design above the cap counted at
+    its uncapped utility. ``MBS_ZERO = False`` only reproduces the runs made before the fix."""
 
     kind = "qlognei_made_per_usd"
     MC = 64
     PRUNE_PENDING = True
+    MBS_ZERO = True
 
     def __init__(self, campaign, models, base, pending, made, cost, dom, seed=0, ref_rate=9.0, mc=None,
                  use_made=True, constraints=True, incumbent="noisy", best_f=None):
@@ -615,28 +633,42 @@ class Acq:
         ix = {k: i for i, k in enumerate(names)}
         hi = torch.as_tensor(dom.hi, dtype=torch.double)
         crow = torch.as_tensor(cmdri_row(dom), dtype=torch.double)
+        mrow = torch.as_tensor(mbs_row(dom), dtype=torch.double)
+        cap = al and bool(self.MBS_ZERO)
         ni = dom.ix.get("Ni")
         ref_c = usgs.mineral_burden({"Al": 89.65, "Si": 10.0, "Mg": 0.35})["cmdri_log"]
 
+        def over_cap(X):
+            """Rows of X (unit coordinates, (..., d)) above the mineral-burden cap: MBS_lin = sum_i NIR_i (c_i / c_Al)
+            w_i / 100 > ``AL_MBS_MAX`` (``policies.al_obs_utility``'s rule; ``AL_MBS_TOL`` for round-off). (...)"""
+            return ((X[..., :dom.E] * hi) * mrow).sum(-1) > AL_MBS_MAX + AL_MBS_TOL
+
         def objective(Z, X=None):
-            if score:
-                return Z[..., 0]
-            ys = Z[..., ix["ys"]]
-            el = torch.exp(Z[..., ix["log_el"]])
             # a fully Bayesian model's samples carry its MCMC draws as a batch dimension just before q (``MCMC_DIM``),
-            # which X does not: the terms computed from X get that dimension too (saasbo7)
-            xb = (lambda t: t.unsqueeze(-2)) if Z.dim() == X.dim() + 2 else (lambda t: t)
-            if al:
-                w = X[..., :dom.E] * hi
-                cm = (w * crow).sum(-1)
-                dc = xb(_desir_t(1.5 * ref_c - cm, 0.0, 1.5 * ref_c))
-                u = (_desir_t(ys, 150.0, 400.0) * _desir_t(el, 2.0, 15.0) * dc).clamp_min(0.0) ** (1.0 / 3.0)
+            # which X does not: the terms computed from X get that dimension too (saasbo7, and gpbo7_cal's porosity)
+            xb = (lambda t: t.unsqueeze(-2)) if (X is not None and Z.dim() == X.dim() + 2) else (lambda t: t)
+            if score:
+                u = Z[..., 0]
             else:
-                rate = torch.exp(Z[..., ix["log_rate"]])
-                w_ni = xb(X[..., ni] * hi[ni])
-                u = (_desir_t(ys, 100.0, 400.0) * _desir_t(el, 5.0, 35.0)
-                     * _desir_t(3.0 * ref_rate - rate, 0.0, 2.5 * ref_rate)
-                     * _desir_t(30.0 - w_ni, 0.0, 30.0)).clamp_min(0.0) ** 0.25
+                ys = Z[..., ix["ys"]]
+                el = torch.exp(Z[..., ix["log_el"]])
+                if al:
+                    w = X[..., :dom.E] * hi
+                    cm = (w * crow).sum(-1)
+                    dc = xb(_desir_t(1.5 * ref_c - cm, 0.0, 1.5 * ref_c))
+                    u = (_desir_t(ys, 150.0, 400.0) * _desir_t(el, 2.0, 15.0) * dc).clamp_min(0.0) ** (1.0 / 3.0)
+                else:
+                    rate = torch.exp(Z[..., ix["log_rate"]])
+                    w_ni = xb(X[..., ni] * hi[ni])
+                    u = (_desir_t(ys, 100.0, 400.0) * _desir_t(el, 5.0, 35.0)
+                         * _desir_t(3.0 * ref_rate - rate, 0.0, 2.5 * ref_rate)
+                         * _desir_t(30.0 - w_ni, 0.0, 30.0)).clamp_min(0.0) ** 0.25
+            if cap:
+                # PR 606: 0 above the cap, as the planner's score and the truth give (``MBS_ZERO``). Rows under it keep
+                # their value bit for bit, so a decision with no row above the cap is the one made before the fix
+                if X is None:
+                    raise ValueError("the mineral-burden cap is computed from the designs: the objective needs X")
+                u = torch.where(xb(over_cap(X)), torch.zeros((), dtype=u.dtype), u)
             return u
 
         lp = math.log(1.0 - (AL_DENSE if al else CU_DENSE))
@@ -644,6 +676,7 @@ class Acq:
         cons = [lambda Z: Z[..., ix["log_por"]] - lp, lambda Z: Z[..., ix["log_crack"]] - lc] \
             if (constraints and not score) else []
         self.objective_fn, self.cons = objective, cons          # round 8: the recommendation rule (``recommend``)
+        self.over_cap = over_cap if cap else None               # PR 606: the cap's rule on unit rows (None: off)
         self.model = ModelListGP(*[models[k] for k in names])
         Xb = torch.as_tensor(np.asarray(base, float), dtype=torch.double).reshape(-1, dom.d)
         Xp = torch.as_tensor(np.asarray(pending, float), dtype=torch.double).reshape(-1, dom.d)

@@ -9,7 +9,8 @@ test its best candidates again before naming one. This module is that step, run 
   common models: gpbo7's quantity models (``bo7.Fit``: a BoTorch ``SingleTaskGP`` per measured quantity, a fresh MAP
   fit) fitted to the arm's own measurements that day (the planner's view, nothing hidden), scored by
   ``bo7.recommend``'s rule (the mean over 512 Sobol draws of the utility times every constraint met). An alloy
-  confirmed at an earlier date is not sent again; the next one down takes its place.
+  confirmed at an earlier date is not sent again; the next one down takes its place. An aluminum alloy above the
+  mineral-burden cap is never a candidate (``over_cap``, the planner's own rule: its utility is 0; PR 606).
 * **What.** The build of the candidate's best measured test, repeated exactly: a print on the same lot (all nine cube
   settings and the bars' place as before) if it holds the powder a print needs (``PRINT_G``), else on another lot of
   the same design that does, else a new lot of the design (atomized, then printed by the planner's own step, as any
@@ -111,10 +112,23 @@ def posterior_scores(key, models, Xb, dom, ref_rate, mc=MC, seed=0, q=QUANT):
     return mean, qv, pf
 
 
+def over_cap(key, comp) -> bool:
+    """PR 606: an aluminum composition above the mineral-burden cap, by the planner's own rule
+    (``policies.al_obs_utility``: ``usgs.mineral_burden(comp)["mbs_lin"] > 0.174``, utility 0). Copper has no such
+    rule."""
+    if key != "flaime_al":
+        return False
+    from twin import usgs
+    from twin.opt import bo7
+    return usgs.mineral_burden(comp)["mbs_lin"] > bo7.AL_MBS_MAX
+
+
 def rank(key, v, seed=0):
     """The common models fitted to a view and every new alloy tested, scored: ``{did: dict(mean, q, p_feas, n)}``
     (each a mean over the alloy's tested rows; ``n`` its tests), with what was fitted. None if a quantity has fewer
-    than 2 rows."""
+    than 2 rows. An alloy above the mineral-burden cap (``over_cap``) is neither recommended nor confirmed: its utility
+    is 0 by a rule the lab knows (PR 606). The objective already scores it 0; leaving it out also settles ties at 0. Its
+    rows still train the models."""
     from twin import spaces as SP
     from twin.opt import acqopt as AO
     from twin.opt import bo7
@@ -124,9 +138,11 @@ def rank(key, v, seed=0):
     refs = [{e: w.get(e, 0.0) for e in space.elements} for w in SP.REFERENCE[key].values()]
     comp = v["designs"]
     new = {d for d in set(dids) if not _is_ref(space, comp[d], refs)}
+    capped = {d for d in new if over_cap(key, comp[d])}
+    new -= capped
     names = bo7.AL_OUT if key == "flaime_al" else bo7.CU_OUT
     if not new or any(len(D.q[q][1]) < 2 for q in names):
-        return None, dict(rows={q: len(D.q[q][1]) for q in D.q}, n_new=len(new))
+        return None, dict(rows={q: len(D.q[q][1]) for q in D.q}, n_new=len(new), n_capped=len(capped))
     models = {}
     for i, q in enumerate(names):
         f = bo7.Fit(q, "gp", growth=0.0, n_min=1, seed=int(seed) * 31 + i)
@@ -140,7 +156,7 @@ def rank(key, v, seed=0):
             by.setdefault(did, []).append((a, b, c))
     out = {did: dict(mean=float(np.mean([x[0] for x in xs])), q=float(np.mean([x[1] for x in xs])),
                      p_feas=float(np.mean([x[2] for x in xs])), n=len(xs)) for did, xs in by.items()}
-    return out, dict(rows={q: len(D.q[q][1]) for q in D.q}, n_new=len(new))
+    return out, dict(rows={q: len(D.q[q][1]) for q in D.q}, n_new=len(new), n_capped=len(capped))
 
 
 def _rng_state():
