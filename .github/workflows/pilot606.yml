@@ -12,11 +12,11 @@
 #   1. checks out the branch, restores its own run directory from a previous dispatch (`resume_run_id`) if given,
 #   2. installs the pinned environment (Python 3.14.4, torch 2.15.0 CPU, out/twin6/requirements.txt, which now pins pymoo 0.6.2),
 #   3. skips itself if that directory already holds the run's row,
-#   4. runs `pilot606.py LAB POLICY SEED 365 DIR hours=5.0` under an address-space cap (3.5 GB; 8 GB for saasbo7,
+#   4. runs `pilot606.py LAB POLICY SEED 365 DIR hours=H` (`hours`, default 4.0) under an address-space cap (3.5 GB; 8 GB for saasbo7,
 #      gpbo7_cal and bofn7: jobs606.MEM_KB), one thread, with its
-#      console log saved in DIR: a run still going at 5 hours stops at its next simulated day and is saved to
-#      DIR/NAME.ckpt.xz, to be carried on by the next dispatch (the 35 minutes to the step's limit cover the last
-#      simulated day, which can take several minutes late in an automated-lab year, and the save),
+#      console log saved in DIR: a run still going at H hours stops at its next simulated day and is saved to
+#      DIR/NAME.ckpt.xz, to be carried on by the next dispatch (the 95 minutes to the step's limit cover the last
+#      simulated day, which can take 50 minutes late in an automated-lab year, and the save),
 #   5. uploads DIR (row, trace, recommendations and confirmations, memory log, decision logs, console logs and any
 #      checkpoint) as the artifact `pilot606-NAME`, kept 90 days.
 # A last job gathers every finished run into `pilot606-collected` (collected.json and status.json) and writes the
@@ -52,6 +52,11 @@ on:
         description: "Most jobs at once (empty: GitHub's limit)"
         required: false
         default: ""
+
+      hours:
+        description: "Hours after which a run stops at its next simulated day and is saved (one day can take 50 min in the automated lab; the step's limit is 5.6 h)"
+        required: false
+        default: "4.0"
 
 permissions:
   contents: read
@@ -108,7 +113,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.jobs != '[]'
     runs-on: ubuntu-latest
-    # a hosted job's limit is 6 h: set-up (about 5 min), 5 h of run, the last simulated day, the save and the upload
+    # a hosted job's limit is 6 h: set-up (about 5 min), `hours` of run, the last simulated day, the save and the upload
     timeout-minutes: 355
     strategy:
       fail-fast: false
@@ -118,6 +123,7 @@ jobs:
     env:
       JOB: ${{ matrix.job }}
       DIR: out/twin6/checks/pilot606/pilot/${{ matrix.job }}
+      HOURS: ${{ inputs.hours }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -140,7 +146,7 @@ jobs:
           python -m pip install -r out/twin6/requirements.txt
           nproc
           grep -m1 "model name" /proc/cpuinfo
-      - name: The run (pilot606.py, stopped and saved at 5 h if still going)
+      - name: The run (pilot606.py, stopped and saved at `hours` if still going)
         id: run
         timeout-minutes: 335
         working-directory: vertical-lab
@@ -152,7 +158,7 @@ jobs:
           read LAB POLICY SEED DAYS MEMKB < <(python out/twin6/checks/pilot606/jobs606.py spec "$JOB")
           log="$DIR/console_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.log"
           set +e
-          bash -c "ulimit -v $MEMKB; exec python out/twin6/checks/pilot606/pilot606.py $LAB $POLICY $SEED $DAYS $DIR hours=5.0" \
+          bash -c "ulimit -v $MEMKB; exec python out/twin6/checks/pilot606/pilot606.py $LAB $POLICY $SEED $DAYS $DIR hours=$HOURS" \
             > "$log" 2>&1
           rc=$?
           tail -n 20 "$log"
