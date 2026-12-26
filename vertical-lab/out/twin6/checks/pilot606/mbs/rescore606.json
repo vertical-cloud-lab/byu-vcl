@@ -1,0 +1,2572 @@
+[
+ {
+  "run": "measure/conventional_bofn7_s0/conventional_bofn7_s0",
+  "status": "done",
+  "day_end": 365,
+  "trace": "measure/conventional_bofn7_s0/conventional_bofn7_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 120.0,
+    "n_new": 2,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 150.0,
+    "n_new": 5,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.624,
+     "q": 0.6126,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.624,
+     "q": 0.6126,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": {
+     "design": 23,
+     "mbs": 0.01383,
+     "capped": false,
+     "mean": 0.0,
+     "q": 0.0,
+     "n": 2,
+     "true": 0.0
+    },
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 180.0,
+    "n_new": 9,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6237,
+     "q": 0.6107,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6237,
+     "q": 0.6107,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": {
+     "design": 23,
+     "mbs": 0.01383,
+     "capped": false,
+     "mean": 0.0,
+     "q": 0.0,
+     "n": 2,
+     "true": 0.0
+    },
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 210.0,
+    "n_new": 13,
+    "rec": {
+     "design": 113,
+     "mbs": 0.03446,
+     "capped": false,
+     "mean": 0.7431,
+     "q": 0.7322,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 113,
+     "mbs": 0.03446,
+     "capped": false,
+     "mean": 0.7431,
+     "q": 0.7322,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": {
+     "design": 109,
+     "mbs": 0.04991,
+     "capped": false,
+     "mean": 0.0325,
+     "q": 0.0,
+     "n": 2,
+     "true": 0.0
+    },
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 240.0,
+    "n_new": 20,
+    "rec": {
+     "design": 113,
+     "mbs": 0.03446,
+     "capped": false,
+     "mean": 0.7493,
+     "q": 0.7361,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 113,
+     "mbs": 0.03446,
+     "capped": false,
+     "mean": 0.7493,
+     "q": 0.7361,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": {
+     "design": 109,
+     "mbs": 0.04991,
+     "capped": false,
+     "mean": 0.0122,
+     "q": 0.0,
+     "n": 2,
+     "true": 0.0
+    },
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 270.0,
+    "n_new": 28,
+    "rec": {
+     "design": 156,
+     "mbs": 0.0412,
+     "capped": false,
+     "mean": 0.7864,
+     "q": 0.8061,
+     "n": 1,
+     "true": 0.7579
+    },
+    "rec_q": {
+     "design": 156,
+     "mbs": 0.0412,
+     "capped": false,
+     "mean": 0.7864,
+     "q": 0.8061,
+     "n": 1,
+     "true": 0.7579
+    },
+    "rec_conf": {
+     "design": 109,
+     "mbs": 0.04991,
+     "capped": false,
+     "mean": 0.3535,
+     "q": 0.0,
+     "n": 2,
+     "true": 0.0
+    },
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 300.0,
+    "n_new": 37,
+    "rec": {
+     "design": 166,
+     "mbs": 0.03889,
+     "capped": false,
+     "mean": 0.8147,
+     "q": 0.8072,
+     "n": 1,
+     "true": 0.7469
+    },
+    "rec_q": {
+     "design": 177,
+     "mbs": 0.03471,
+     "capped": false,
+     "mean": 0.7617,
+     "q": 0.8129,
+     "n": 1,
+     "true": 0.6887
+    },
+    "rec_conf": {
+     "design": 156,
+     "mbs": 0.0412,
+     "capped": false,
+     "mean": 0.7595,
+     "q": 0.7892,
+     "n": 3,
+     "true": 0.7592
+    },
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 330.0,
+    "n_new": 42,
+    "rec": {
+     "design": 154,
+     "mbs": 0.04243,
+     "capped": false,
+     "mean": 0.8266,
+     "q": 0.8388,
+     "n": 1,
+     "true": 0.761
+    },
+    "rec_q": {
+     "design": 154,
+     "mbs": 0.04243,
+     "capped": false,
+     "mean": 0.8266,
+     "q": 0.8388,
+     "n": 1,
+     "true": 0.761
+    },
+    "rec_conf": {
+     "design": 156,
+     "mbs": 0.0412,
+     "capped": false,
+     "mean": 0.7779,
+     "q": 0.7872,
+     "n": 3,
+     "true": 0.7592
+    },
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 365.0,
+    "n_new": 48,
+    "rec": {
+     "design": 166,
+     "mbs": 0.03889,
+     "capped": false,
+     "mean": 0.7608,
+     "q": 0.7279,
+     "n": 2,
+     "true": 0.747
+    },
+    "rec_q": {
+     "design": 166,
+     "mbs": 0.03889,
+     "capped": false,
+     "mean": 0.7608,
+     "q": 0.7279,
+     "n": 2,
+     "true": 0.747
+    },
+    "rec_conf": {
+     "design": 166,
+     "mbs": 0.03889,
+     "capped": false,
+     "mean": 0.7608,
+     "q": 0.7279,
+     "n": 2,
+     "true": 0.747
+    },
+    "top5_capped": [],
+    "changes": false
+   }
+  ],
+  "confirm": [
+   {
+    "day": 270.0,
+    "design": 156,
+    "mbs": 0.0412,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 270.0,
+    "design": 113,
+    "mbs": 0.03446,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 270.0,
+    "design": 141,
+    "mbs": 0.04363,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 166,
+    "mbs": 0.03889,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 177,
+    "mbs": 0.03471,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 96,
+    "mbs": 0.04531,
+    "capped": false,
+    "how": "same lot"
+   }
+  ],
+  "n_rec": 9,
+  "n_changed": 0,
+  "n_conf": 6,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "measure/conventional_bofn7_s0_d175/conventional_bofn7_s0",
+  "status": "done",
+  "day_end": 175,
+  "trace": "measure/conventional_bofn7_s0_d175/conventional_bofn7_s0.trace.json.xz",
+  "rec": [],
+  "confirm": [],
+  "n_rec": 0,
+  "n_changed": 0,
+  "n_conf": 0,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "measure/conventional_gpbo7_ei_s0/conventional_gpbo7_ei_s0",
+  "status": "done",
+  "day_end": 365,
+  "trace": "measure/conventional_gpbo7_ei_s0/conventional_gpbo7_ei_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 120.0,
+    "n_new": 2,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 150.0,
+    "n_new": 4,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.6117,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.6117,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 180.0,
+    "n_new": 7,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6265,
+     "q": 0.6145,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6265,
+     "q": 0.6145,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 210.0,
+    "n_new": 10,
+    "rec": {
+     "design": 101,
+     "mbs": 0.04082,
+     "capped": false,
+     "mean": 0.781,
+     "q": 0.7695,
+     "n": 1,
+     "true": 0.7306
+    },
+    "rec_q": {
+     "design": 101,
+     "mbs": 0.04082,
+     "capped": false,
+     "mean": 0.781,
+     "q": 0.7695,
+     "n": 1,
+     "true": 0.7306
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 240.0,
+    "n_new": 18,
+    "rec": {
+     "design": 101,
+     "mbs": 0.04082,
+     "capped": false,
+     "mean": 0.7831,
+     "q": 0.7692,
+     "n": 1,
+     "true": 0.7306
+    },
+    "rec_q": {
+     "design": 101,
+     "mbs": 0.04082,
+     "capped": false,
+     "mean": 0.7831,
+     "q": 0.7692,
+     "n": 1,
+     "true": 0.7306
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 270.0,
+    "n_new": 23,
+    "rec": {
+     "design": 101,
+     "mbs": 0.04082,
+     "capped": false,
+     "mean": 0.7726,
+     "q": 0.7565,
+     "n": 1,
+     "true": 0.7306
+    },
+    "rec_q": {
+     "design": 101,
+     "mbs": 0.04082,
+     "capped": false,
+     "mean": 0.7726,
+     "q": 0.7565,
+     "n": 1,
+     "true": 0.7306
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 300.0,
+    "n_new": 32,
+    "rec": {
+     "design": 101,
+     "mbs": 0.04082,
+     "capped": false,
+     "mean": 0.7598,
+     "q": 0.7432,
+     "n": 1,
+     "true": 0.7306
+    },
+    "rec_q": {
+     "design": 125,
+     "mbs": 0.04838,
+     "capped": false,
+     "mean": 0.7539,
+     "q": 0.7476,
+     "n": 1,
+     "true": 0.77
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 330.0,
+    "n_new": 37,
+    "rec": {
+     "design": 206,
+     "mbs": 0.05279,
+     "capped": false,
+     "mean": 0.7626,
+     "q": 0.7546,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 206,
+     "mbs": 0.05279,
+     "capped": false,
+     "mean": 0.7626,
+     "q": 0.7546,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 365.0,
+    "n_new": 42,
+    "rec": {
+     "design": 252,
+     "mbs": 0.05441,
+     "capped": false,
+     "mean": 0.7537,
+     "q": 0.711,
+     "n": 1,
+     "true": 0.7266
+    },
+    "rec_q": {
+     "design": 150,
+     "mbs": 0.04927,
+     "capped": false,
+     "mean": 0.7137,
+     "q": 0.7123,
+     "n": 1,
+     "true": 0.7286
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   }
+  ],
+  "confirm": [
+   {
+    "day": 300.0,
+    "design": 101,
+    "mbs": 0.04082,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 125,
+    "mbs": 0.04838,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 123,
+    "mbs": 0.05018,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 206,
+    "mbs": 0.05279,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 150,
+    "mbs": 0.04927,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 131,
+    "mbs": 0.04296,
+    "capped": false,
+    "how": "same lot"
+   }
+  ],
+  "n_rec": 9,
+  "n_changed": 0,
+  "n_conf": 6,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "measure/conventional_gpbo7_s0/conventional_gpbo7_s0",
+  "status": "done",
+  "day_end": 365,
+  "trace": "measure/conventional_gpbo7_s0/conventional_gpbo7_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 120.0,
+    "n_new": 2,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 150.0,
+    "n_new": 4,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.6111,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.6111,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 180.0,
+    "n_new": 9,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6235,
+     "q": 0.612,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6235,
+     "q": 0.612,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 210.0,
+    "n_new": 12,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6262,
+     "q": 0.6136,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6262,
+     "q": 0.6136,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 240.0,
+    "n_new": 15,
+    "rec": {
+     "design": 127,
+     "mbs": 0.07199,
+     "capped": false,
+     "mean": 0.6953,
+     "q": 0.6839,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 127,
+     "mbs": 0.07199,
+     "capped": false,
+     "mean": 0.6953,
+     "q": 0.6839,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 270.0,
+    "n_new": 25,
+    "rec": {
+     "design": 164,
+     "mbs": 0.05336,
+     "capped": false,
+     "mean": 0.8085,
+     "q": 0.7956,
+     "n": 1,
+     "true": 0.7529
+    },
+    "rec_q": {
+     "design": 164,
+     "mbs": 0.05336,
+     "capped": false,
+     "mean": 0.8085,
+     "q": 0.7956,
+     "n": 1,
+     "true": 0.7529
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 300.0,
+    "n_new": 33,
+    "rec": {
+     "design": 175,
+     "mbs": 0.04543,
+     "capped": false,
+     "mean": 0.9185,
+     "q": 0.9037,
+     "n": 1,
+     "true": 0.7874
+    },
+    "rec_q": {
+     "design": 175,
+     "mbs": 0.04543,
+     "capped": false,
+     "mean": 0.9185,
+     "q": 0.9037,
+     "n": 1,
+     "true": 0.7874
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 330.0,
+    "n_new": 41,
+    "rec": {
+     "design": 230,
+     "mbs": 0.03354,
+     "capped": false,
+     "mean": 0.8819,
+     "q": 0.8527,
+     "n": 1,
+     "true": 0.8033
+    },
+    "rec_q": {
+     "design": 230,
+     "mbs": 0.03354,
+     "capped": false,
+     "mean": 0.8819,
+     "q": 0.8527,
+     "n": 1,
+     "true": 0.8033
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 365.0,
+    "n_new": 47,
+    "rec": {
+     "design": 230,
+     "mbs": 0.03354,
+     "capped": false,
+     "mean": 0.823,
+     "q": 0.7806,
+     "n": 1,
+     "true": 0.8033
+    },
+    "rec_q": {
+     "design": 179,
+     "mbs": 0.03843,
+     "capped": false,
+     "mean": 0.8223,
+     "q": 0.7894,
+     "n": 2,
+     "true": 0.782
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   }
+  ],
+  "confirm": [
+   {
+    "day": 300.0,
+    "design": 175,
+    "mbs": 0.04543,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 179,
+    "mbs": 0.03843,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 185,
+    "mbs": 0.04355,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 230,
+    "mbs": 0.03354,
+    "capped": false,
+    "how": "new lot"
+   },
+   {
+    "day": 330.0,
+    "design": 208,
+    "mbs": 0.04389,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 214,
+    "mbs": 0.04455,
+    "capped": false,
+    "how": "new lot"
+   }
+  ],
+  "n_rec": 9,
+  "n_changed": 0,
+  "n_conf": 6,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "measure/conventional_gpbo7_score_s0/conventional_gpbo7_score_s0",
+  "status": "done",
+  "day_end": 365,
+  "trace": "measure/conventional_gpbo7_score_s0/conventional_gpbo7_score_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 120.0,
+    "n_new": 2,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 150.0,
+    "n_new": 3,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6236,
+     "q": 0.6003,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6236,
+     "q": 0.6003,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 180.0,
+    "n_new": 8,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6267,
+     "q": 0.612,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6267,
+     "q": 0.612,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 210.0,
+    "n_new": 9,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.0267,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.0267,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 240.0,
+    "n_new": 13,
+    "rec": {
+     "design": 119,
+     "mbs": 0.04812,
+     "capped": false,
+     "mean": 0.8598,
+     "q": 0.8529,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 119,
+     "mbs": 0.04812,
+     "capped": false,
+     "mean": 0.8598,
+     "q": 0.8529,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 270.0,
+    "n_new": 21,
+    "rec": {
+     "design": 119,
+     "mbs": 0.04812,
+     "capped": false,
+     "mean": 0.3292,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 119,
+     "mbs": 0.04812,
+     "capped": false,
+     "mean": 0.3292,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 300.0,
+    "n_new": 26,
+    "rec": {
+     "design": 119,
+     "mbs": 0.04812,
+     "capped": false,
+     "mean": 0.8054,
+     "q": 0.7899,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 119,
+     "mbs": 0.04812,
+     "capped": false,
+     "mean": 0.8054,
+     "q": 0.7899,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 330.0,
+    "n_new": 31,
+    "rec": {
+     "design": 200,
+     "mbs": 0.05025,
+     "capped": false,
+     "mean": 0.8178,
+     "q": 0.7757,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 200,
+     "mbs": 0.05025,
+     "capped": false,
+     "mean": 0.8178,
+     "q": 0.7757,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 365.0,
+    "n_new": 35,
+    "rec": {
+     "design": 200,
+     "mbs": 0.05025,
+     "capped": false,
+     "mean": 0.8055,
+     "q": 0.7662,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 200,
+     "mbs": 0.05025,
+     "capped": false,
+     "mean": 0.8055,
+     "q": 0.7662,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   }
+  ],
+  "confirm": [
+   {
+    "day": 300.0,
+    "design": 119,
+    "mbs": 0.04812,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 175,
+    "mbs": 0.05625,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 177,
+    "mbs": 0.05736,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 200,
+    "mbs": 0.05025,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 204,
+    "mbs": 0.05371,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 123,
+    "mbs": 0.0481,
+    "capped": false,
+    "how": "same lot"
+   }
+  ],
+  "n_rec": 9,
+  "n_changed": 0,
+  "n_conf": 6,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "measure/conventional_random_filtered_s0/conventional_random_filtered_s0",
+  "status": "done",
+  "day_end": 365,
+  "trace": "measure/conventional_random_filtered_s0/conventional_random_filtered_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 120.0,
+    "n_new": 3,
+    "rec": {
+     "design": 22,
+     "mbs": 0.08855,
+     "capped": false,
+     "mean": 0.3724,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 22,
+     "mbs": 0.08855,
+     "capped": false,
+     "mean": 0.3724,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 150.0,
+    "n_new": 4,
+    "rec": {
+     "design": 22,
+     "mbs": 0.08855,
+     "capped": false,
+     "mean": 0.381,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 22,
+     "mbs": 0.08855,
+     "capped": false,
+     "mean": 0.381,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     60
+    ],
+    "changes": false
+   },
+   {
+    "day": 180.0,
+    "n_new": 7,
+    "rec": {
+     "design": 22,
+     "mbs": 0.08855,
+     "capped": false,
+     "mean": 0.3409,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 22,
+     "mbs": 0.08855,
+     "capped": false,
+     "mean": 0.3409,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     60
+    ],
+    "changes": false
+   },
+   {
+    "day": 210.0,
+    "n_new": 9,
+    "rec": {
+     "design": 99,
+     "mbs": 0.45224,
+     "capped": true,
+     "mean": 0.5581,
+     "q": 0.5428,
+     "n": 1,
+     "true": 0.0,
+     "fixed": {
+      "design": 22,
+      "mean": 0.3857,
+      "q": 0.0,
+      "n": 1
+     },
+     "fixed_how": "first under the cap in the top five"
+    },
+    "rec_q": {
+     "design": 99,
+     "mbs": 0.45224,
+     "capped": true,
+     "mean": 0.5581,
+     "q": 0.5428,
+     "n": 1,
+     "true": 0.0,
+     "fixed_how": "not in the record"
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     99
+    ],
+    "changes": true
+   },
+   {
+    "day": 240.0,
+    "n_new": 14,
+    "rec": {
+     "design": 99,
+     "mbs": 0.45224,
+     "capped": true,
+     "mean": 0.5576,
+     "q": 0.546,
+     "n": 1,
+     "true": 0.0,
+     "fixed": {
+      "design": 120,
+      "mean": 0.5436,
+      "q": 0.5,
+      "n": 1
+     },
+     "fixed_how": "first under the cap in the top five"
+    },
+    "rec_q": {
+     "design": 99,
+     "mbs": 0.45224,
+     "capped": true,
+     "mean": 0.5576,
+     "q": 0.546,
+     "n": 1,
+     "true": 0.0,
+     "fixed_how": "not in the record"
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     99,
+     142
+    ],
+    "changes": true
+   },
+   {
+    "day": 270.0,
+    "n_new": 19,
+    "rec": {
+     "design": 99,
+     "mbs": 0.45224,
+     "capped": true,
+     "mean": 0.562,
+     "q": 0.5463,
+     "n": 1,
+     "true": 0.0,
+     "fixed": {
+      "design": 120,
+      "mean": 0.5418,
+      "q": 0.4981,
+      "n": 1
+     },
+     "fixed_how": "first under the cap in the top five"
+    },
+    "rec_q": {
+     "design": 99,
+     "mbs": 0.45224,
+     "capped": true,
+     "mean": 0.562,
+     "q": 0.5463,
+     "n": 1,
+     "true": 0.0,
+     "fixed_how": "not in the record"
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     99
+    ],
+    "changes": true
+   },
+   {
+    "day": 300.0,
+    "n_new": 23,
+    "rec": {
+     "design": 99,
+     "mbs": 0.45224,
+     "capped": true,
+     "mean": 0.5618,
+     "q": 0.5474,
+     "n": 1,
+     "true": 0.0,
+     "fixed": {
+      "design": 120,
+      "mean": 0.5314,
+      "q": 0.4869,
+      "n": 1
+     },
+     "fixed_how": "first under the cap in the top five"
+    },
+    "rec_q": {
+     "design": 99,
+     "mbs": 0.45224,
+     "capped": true,
+     "mean": 0.5618,
+     "q": 0.5474,
+     "n": 1,
+     "true": 0.0,
+     "fixed_how": "not in the record"
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     99
+    ],
+    "changes": true
+   },
+   {
+    "day": 330.0,
+    "n_new": 27,
+    "rec": {
+     "design": 120,
+     "mbs": 0.02547,
+     "capped": false,
+     "mean": 0.6098,
+     "q": 0.5771,
+     "n": 2,
+     "true": 0.6079
+    },
+    "rec_q": {
+     "design": 120,
+     "mbs": 0.02547,
+     "capped": false,
+     "mean": 0.6098,
+     "q": 0.5771,
+     "n": 2,
+     "true": 0.6079
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     99,
+     208
+    ],
+    "changes": false
+   },
+   {
+    "day": 365.0,
+    "n_new": 31,
+    "rec": {
+     "design": 99,
+     "mbs": 0.45224,
+     "capped": true,
+     "mean": 0.5789,
+     "q": 0.5442,
+     "n": 2,
+     "true": 0.0,
+     "fixed": {
+      "design": 120,
+      "mean": 0.5369,
+      "q": 0.2424,
+      "n": 2
+     },
+     "fixed_how": "first under the cap in the top five"
+    },
+    "rec_q": {
+     "design": 99,
+     "mbs": 0.45224,
+     "capped": true,
+     "mean": 0.5789,
+     "q": 0.5442,
+     "n": 2,
+     "true": 0.0,
+     "fixed_how": "not in the record"
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     99
+    ],
+    "changes": true
+   }
+  ],
+  "confirm": [
+   {
+    "day": 300.0,
+    "design": 99,
+    "mbs": 0.45224,
+    "capped": true,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 120,
+    "mbs": 0.02547,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 169,
+    "mbs": 0.07773,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 208,
+    "mbs": 0.4423,
+    "capped": true,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 22,
+    "mbs": 0.08855,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 150,
+    "mbs": 0.01221,
+    "capped": false,
+    "how": "new lot"
+   }
+  ],
+  "n_rec": 9,
+  "n_changed": 5,
+  "n_conf": 6,
+  "n_conf_capped": 2,
+  "n_top5_capped": 10
+ },
+ {
+  "run": "measure/conventional_random_uniform_s0/conventional_random_uniform_s0",
+  "status": "done",
+  "day_end": 365,
+  "trace": "measure/conventional_random_uniform_s0/conventional_random_uniform_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 150.0,
+    "n_new": 3,
+    "rec": {
+     "design": 32,
+     "mbs": 1.50229,
+     "capped": true,
+     "mean": 0.0007,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0,
+     "fixed": {
+      "design": 35,
+      "mean": 0.0,
+      "q": 0.0,
+      "n": 1
+     },
+     "fixed_how": "first under the cap in the top five"
+    },
+    "rec_q": {
+     "design": 32,
+     "mbs": 1.50229,
+     "capped": true,
+     "mean": 0.0007,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0,
+     "fixed_how": "not in the record"
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     32,
+     30
+    ],
+    "changes": true
+   },
+   {
+    "day": 180.0,
+    "n_new": 4,
+    "rec": {
+     "design": 32,
+     "mbs": 1.50229,
+     "capped": true,
+     "mean": 0.0007,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0,
+     "fixed": {
+      "design": 35,
+      "mean": 0.0,
+      "q": 0.0,
+      "n": 1
+     },
+     "fixed_how": "first under the cap in the top five"
+    },
+    "rec_q": {
+     "design": 32,
+     "mbs": 1.50229,
+     "capped": true,
+     "mean": 0.0007,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0,
+     "fixed_how": "not in the record"
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     32,
+     30,
+     83
+    ],
+    "changes": true
+   },
+   {
+    "day": 210.0,
+    "n_new": 4,
+    "rec": {
+     "design": 32,
+     "mbs": 1.50229,
+     "capped": true,
+     "mean": 0.0007,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0,
+     "fixed": {
+      "design": 35,
+      "mean": 0.0,
+      "q": 0.0,
+      "n": 1
+     },
+     "fixed_how": "first under the cap in the top five"
+    },
+    "rec_q": {
+     "design": 32,
+     "mbs": 1.50229,
+     "capped": true,
+     "mean": 0.0007,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0,
+     "fixed_how": "not in the record"
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     32,
+     30,
+     83
+    ],
+    "changes": true
+   },
+   {
+    "day": 240.0,
+    "n_new": 5,
+    "rec": {
+     "design": 32,
+     "mbs": 1.50229,
+     "capped": true,
+     "mean": 0.0007,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0,
+     "fixed": {
+      "design": 35,
+      "mean": 0.0,
+      "q": 0.0,
+      "n": 1
+     },
+     "fixed_how": "first under the cap in the top five"
+    },
+    "rec_q": {
+     "design": 32,
+     "mbs": 1.50229,
+     "capped": true,
+     "mean": 0.0007,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0,
+     "fixed_how": "not in the record"
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     32,
+     30,
+     83
+    ],
+    "changes": true
+   },
+   {
+    "day": 270.0,
+    "n_new": 8,
+    "rec": {
+     "design": 144,
+     "mbs": 0.09359,
+     "capped": false,
+     "mean": 0.6273,
+     "q": 0.5829,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 144,
+     "mbs": 0.09359,
+     "capped": false,
+     "mean": 0.6273,
+     "q": 0.5829,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     32,
+     30,
+     83
+    ],
+    "changes": false
+   },
+   {
+    "day": 300.0,
+    "n_new": 10,
+    "rec": {
+     "design": 144,
+     "mbs": 0.09359,
+     "capped": false,
+     "mean": 0.6279,
+     "q": 0.5889,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 144,
+     "mbs": 0.09359,
+     "capped": false,
+     "mean": 0.6279,
+     "q": 0.5889,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     32,
+     30
+    ],
+    "changes": false
+   },
+   {
+    "day": 330.0,
+    "n_new": 12,
+    "rec": {
+     "design": 163,
+     "mbs": 0.07701,
+     "capped": false,
+     "mean": 0.3012,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 163,
+     "mbs": 0.07701,
+     "capped": false,
+     "mean": 0.3012,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     32
+    ],
+    "changes": false
+   },
+   {
+    "day": 365.0,
+    "n_new": 14,
+    "rec": {
+     "design": 163,
+     "mbs": 0.07701,
+     "capped": false,
+     "mean": 0.311,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 163,
+     "mbs": 0.07701,
+     "capped": false,
+     "mean": 0.311,
+     "q": 0.0,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [
+     32
+    ],
+    "changes": false
+   }
+  ],
+  "confirm": [
+   {
+    "day": 300.0,
+    "design": 144,
+    "mbs": 0.09359,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 300.0,
+    "design": 163,
+    "mbs": 0.07701,
+    "capped": false,
+    "how": "new lot"
+   },
+   {
+    "day": 300.0,
+    "design": 32,
+    "mbs": 1.50229,
+    "capped": true,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 195,
+    "mbs": 0.01719,
+    "capped": false,
+    "how": "new lot"
+   },
+   {
+    "day": 330.0,
+    "design": 148,
+    "mbs": 0.00841,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 330.0,
+    "design": 35,
+    "mbs": 0.12614,
+    "capped": false,
+    "how": "same lot"
+   }
+  ],
+  "n_rec": 8,
+  "n_changed": 4,
+  "n_conf": 6,
+  "n_conf_capped": 1,
+  "n_top5_capped": 18
+ },
+ {
+  "run": "resume_test/A/conventional_gpbo7_s0",
+  "status": "done",
+  "day_end": 175,
+  "trace": "measure/conventional_gpbo7_s0/conventional_gpbo7_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 150.0,
+    "n_new": 4,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.624,
+     "q": 0.6112,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.624,
+     "q": 0.6112,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 175.0,
+    "n_new": 5,
+    "rec": {
+     "design": 55,
+     "mbs": 0.01655,
+     "capped": false,
+     "mean": 0.3036,
+     "q": 0.1945,
+     "n": 1,
+     "true": 0.3212
+    },
+    "rec_q": {
+     "design": 55,
+     "mbs": 0.01655,
+     "capped": false,
+     "mean": 0.3036,
+     "q": 0.1945,
+     "n": 1,
+     "true": 0.3212
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   }
+  ],
+  "confirm": [
+   {
+    "day": 150.0,
+    "design": 35,
+    "mbs": 0.05099,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 150.0,
+    "design": 55,
+    "mbs": 0.01655,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 150.0,
+    "design": 48,
+    "mbs": 0.01515,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 160.0,
+    "design": 23,
+    "mbs": 0.01383,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 160.0,
+    "design": 67,
+    "mbs": 0.03466,
+    "capped": false,
+    "how": "same lot"
+   }
+  ],
+  "n_rec": 2,
+  "n_changed": 0,
+  "n_conf": 5,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "resume_test/B/conventional_gpbo7_s0",
+  "status": "done",
+  "day_end": 175,
+  "trace": "measure/conventional_gpbo7_s0/conventional_gpbo7_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 150.0,
+    "n_new": 4,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.624,
+     "q": 0.6112,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.624,
+     "q": 0.6112,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 175.0,
+    "n_new": 5,
+    "rec": {
+     "design": 55,
+     "mbs": 0.01655,
+     "capped": false,
+     "mean": 0.3036,
+     "q": 0.1945,
+     "n": 1,
+     "true": 0.3212
+    },
+    "rec_q": {
+     "design": 55,
+     "mbs": 0.01655,
+     "capped": false,
+     "mean": 0.3036,
+     "q": 0.1945,
+     "n": 1,
+     "true": 0.3212
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   }
+  ],
+  "confirm": [
+   {
+    "day": 150.0,
+    "design": 35,
+    "mbs": 0.05099,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 150.0,
+    "design": 55,
+    "mbs": 0.01655,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 150.0,
+    "design": 48,
+    "mbs": 0.01515,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 160.0,
+    "design": 23,
+    "mbs": 0.01383,
+    "capped": false,
+    "how": "same lot"
+   },
+   {
+    "day": 160.0,
+    "design": 67,
+    "mbs": 0.03466,
+    "capped": false,
+    "how": "same lot"
+   }
+  ],
+  "n_rec": 2,
+  "n_changed": 0,
+  "n_conf": 5,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "step1/conventional_bofn7_s0",
+  "status": null,
+  "day_end": null,
+  "trace": "step1/conventional_bofn7_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 180.0,
+    "n_new": null,
+    "rec": {
+     "design": 85,
+     "mbs": 0.8319,
+     "capped": true,
+     "mean": 0.0,
+     "q": null,
+     "n": null,
+     "true": 0.0,
+     "fixed": null,
+     "fixed_how": "not in the record"
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [
+     85
+    ],
+    "changes": true
+   },
+   {
+    "day": 210.0,
+    "n_new": null,
+    "rec": {
+     "design": 85,
+     "mbs": 0.8319,
+     "capped": true,
+     "mean": 0.0,
+     "q": null,
+     "n": null,
+     "true": 0.0,
+     "fixed": null,
+     "fixed_how": "not in the record"
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [
+     85,
+     100,
+     105
+    ],
+    "changes": true
+   },
+   {
+    "day": 240.0,
+    "n_new": null,
+    "rec": {
+     "design": 85,
+     "mbs": 0.8319,
+     "capped": true,
+     "mean": 0.0,
+     "q": null,
+     "n": null,
+     "true": 0.0,
+     "fixed": null,
+     "fixed_how": "not in the record"
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [
+     85,
+     100,
+     102,
+     105,
+     107
+    ],
+    "changes": true
+   },
+   {
+    "day": 270.0,
+    "n_new": null,
+    "rec": {
+     "design": 139,
+     "mbs": 0.06206,
+     "capped": false,
+     "mean": 0.6438,
+     "q": null,
+     "n": null,
+     "true": 0.5966
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [
+     85
+    ],
+    "changes": false
+   },
+   {
+    "day": 300.0,
+    "n_new": null,
+    "rec": {
+     "design": 139,
+     "mbs": 0.06206,
+     "capped": false,
+     "mean": 0.6364,
+     "q": null,
+     "n": null,
+     "true": 0.5966
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 330.0,
+    "n_new": null,
+    "rec": {
+     "design": 139,
+     "mbs": 0.06206,
+     "capped": false,
+     "mean": 0.637,
+     "q": null,
+     "n": null,
+     "true": 0.5966
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 365.0,
+    "n_new": null,
+    "rec": {
+     "design": 246,
+     "mbs": 0.0461,
+     "capped": false,
+     "mean": 0.8264,
+     "q": null,
+     "n": null,
+     "true": 0.7757
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   }
+  ],
+  "confirm": [],
+  "n_rec": 7,
+  "n_changed": 3,
+  "n_conf": 0,
+  "n_conf_capped": 0,
+  "n_top5_capped": 10
+ },
+ {
+  "run": "step1/diag/conventional_bofn7_s0",
+  "status": null,
+  "day_end": null,
+  "trace": "step1/diag/conventional_bofn7_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 180.0,
+    "n_new": null,
+    "rec": {
+     "design": 85,
+     "mbs": 0.8319,
+     "capped": true,
+     "mean": 0.0,
+     "q": null,
+     "n": null,
+     "true": 0.0,
+     "fixed": null,
+     "fixed_how": "not in the record"
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [
+     85
+    ],
+    "changes": true
+   }
+  ],
+  "confirm": [],
+  "n_rec": 1,
+  "n_changed": 1,
+  "n_conf": 0,
+  "n_conf_capped": 0,
+  "n_top5_capped": 1
+ },
+ {
+  "run": "step1/diag2/conventional_bofn7_s0",
+  "status": null,
+  "day_end": null,
+  "trace": "step1/diag2/conventional_bofn7_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 180.0,
+    "n_new": null,
+    "rec": {
+     "design": 85,
+     "mbs": 0.8319,
+     "capped": true,
+     "mean": 0.0,
+     "q": null,
+     "n": null,
+     "true": 0.0,
+     "fixed": null,
+     "fixed_how": "not in the record"
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [
+     85
+    ],
+    "changes": true
+   }
+  ],
+  "confirm": [],
+  "n_rec": 1,
+  "n_changed": 1,
+  "n_conf": 0,
+  "n_conf_capped": 0,
+  "n_top5_capped": 1
+ },
+ {
+  "run": "step1/diag3/conventional_bofn7_s0",
+  "status": null,
+  "day_end": null,
+  "trace": "step1/diag3/conventional_bofn7_s0.trace.json.xz",
+  "rec": [],
+  "confirm": [],
+  "n_rec": 0,
+  "n_changed": 0,
+  "n_conf": 0,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "step1/diag4/conventional_gpbo7_s0",
+  "status": null,
+  "day_end": null,
+  "trace": "step1/diag4/conventional_gpbo7_s0.trace.json.xz",
+  "rec": [],
+  "confirm": [],
+  "n_rec": 0,
+  "n_changed": 0,
+  "n_conf": 0,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "step1/diag5/conventional_bofn7_s0",
+  "status": null,
+  "day_end": null,
+  "trace": "step1/diag5/conventional_bofn7_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 120.0,
+    "n_new": null,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": null,
+     "n": null,
+     "true": 0.0
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 150.0,
+    "n_new": null,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6244,
+     "q": null,
+     "n": null,
+     "true": 0.0
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 180.0,
+    "n_new": null,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6264,
+     "q": null,
+     "n": null,
+     "true": 0.0
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 210.0,
+    "n_new": null,
+    "rec": {
+     "design": 103,
+     "mbs": 0.02251,
+     "capped": false,
+     "mean": 0.806,
+     "q": null,
+     "n": null,
+     "true": 0.7078
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 240.0,
+    "n_new": null,
+    "rec": {
+     "design": 103,
+     "mbs": 0.02251,
+     "capped": false,
+     "mean": 0.7996,
+     "q": null,
+     "n": null,
+     "true": 0.7078
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   }
+  ],
+  "confirm": [],
+  "n_rec": 5,
+  "n_changed": 0,
+  "n_conf": 0,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "step1/mem_cal/conventional_gpbo7_cal_s0",
+  "status": "done",
+  "day_end": 124,
+  "trace": "step1/mem_cal/conventional_gpbo7_cal_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 120.0,
+    "n_new": 2,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   }
+  ],
+  "confirm": [],
+  "n_rec": 1,
+  "n_changed": 0,
+  "n_conf": 0,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "step1/mem_cal_2/conventional_gpbo7_cal_s0",
+  "status": "done",
+  "day_end": 124,
+  "trace": "step1/mem_cal_2/conventional_gpbo7_cal_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 120.0,
+    "n_new": 2,
+    "rec": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_q": {
+     "design": 35,
+     "mbs": 0.05099,
+     "capped": false,
+     "mean": 0.6239,
+     "q": 0.609,
+     "n": 1,
+     "true": 0.0
+    },
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   }
+  ],
+  "confirm": [],
+  "n_rec": 1,
+  "n_changed": 0,
+  "n_conf": 0,
+  "n_conf_capped": 0,
+  "n_top5_capped": 0
+ },
+ {
+  "run": "step1/mmap2/vertical_bofn7_s0",
+  "status": null,
+  "day_end": null,
+  "trace": "step1/mmap2/vertical_bofn7_s0.trace.json.xz",
+  "rec": [
+   {
+    "day": 150.0,
+    "n_new": null,
+    "rec": {
+     "design": 41,
+     "mbs": 0.01275,
+     "capped": false,
+     "mean": 0.5817,
+     "q": null,
+     "n": null,
+     "true": 0.4511
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 180.0,
+    "n_new": null,
+    "rec": {
+     "design": 41,
+     "mbs": 0.01275,
+     "capped": false,
+     "mean": 0.5817,
+     "q": null,
+     "n": null,
+     "true": 0.4511
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 210.0,
+    "n_new": null,
+    "rec": {
+     "design": 41,
+     "mbs": 0.01275,
+     "capped": false,
+     "mean": 0.5817,
+     "q": null,
+     "n": null,
+     "true": 0.4511
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [],
+    "changes": false
+   },
+   {
+    "day": 240.0,
+    "n_new": null,
+    "rec": {
+     "design": 227,
+     "mbs": 0.01438,
+     "capped": false,
+     "mean": 0.5642,
+     "q": null,
+     "n": null,
+     "true": 0.4972
+    },
+    "rec_q": null,
+    "rec_conf": null,
+    "top5_capped": [
+     148
+    ],
+    "changes": false
+   }
+  ],
+  "confirm": [],
+  "n_rec": 4,
+  "n_changed": 0,
+  "n_conf": 0,
+  "n_conf_capped": 0,
+  "n_top5_capped": 1
+ }
+]
