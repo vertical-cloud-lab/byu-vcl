@@ -1,0 +1,48 @@
+PR 606, the mineral-burden cap fix: twin/tests/test_mbs606.py (new), test_round7.py, test_round8.py, test_bofn7.py, test_arms606.py and test_acqopt591.py at 24d63da plus the working tree, 2026-12-26T04:39Z. One failure, test_round8.py::test_acquisition_ablation_switches_are_off_by_default_and_each_changes_its_own_part: its designs were drawn without the mineral-burden cap, so most scored the objective's floor after the fix; it now draws them from gpbo7's search region (with the cap) and passes (rerun at the end of this file).
+
+twin/tests/test_round8.py::test_acquisition_ablation_switches_are_off_by_default_and_each_changes_its_own_part
+  /tmp/venv606/lib/python3.14/site-packages/botorch/models/utils/assorted.py:279: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.4229], dtype=torch.float64), mean = tensor([0.7750], dtype=torch.float64)).Please consider scaling the input to zero mean and unit variance.
+    check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+
+twin/tests/test_round8.py::test_acquisition_ablation_switches_are_off_by_default_and_each_changes_its_own_part
+  /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/tests/test_round8.py:272: UserInputWarning: Using an input transform with `SingleTaskVariationalGP`. If this model is trained in minibatches, a input transform with learnable parameters would update its parameters for each minibatch, which is undesirable. If you do intend to train in minibatches, we recommend you not use a input transform and instead pre-transform your whole data set before fitting the model.
+    assert made.update(U, (U[:, dom.E + 1] < 0.6).astype(float)) == "fit"
+
+twin/tests/test_bofn7.py::test_bofn7_models_keep_every_row_and_condition_between_refits
+  /tmp/venv606/lib/python3.14/site-packages/botorch/models/utils/assorted.py:276: InputDataWarning: Data (input features) is not contained to the unit cube. Please consider min-max scaling the input data.
+    check_min_max_scaling(
+
+twin/tests/test_bofn7.py::test_bofn7_runs_on_a_view_with_no_campaign_behind_it
+twin/tests/test_bofn7.py::test_bofn7_releases_a_decisions_caches_without_changing_it
+twin/tests/test_bofn7.py::test_bofn7_releases_a_decisions_caches_without_changing_it
+twin/tests/test_bofn7.py::test_bofn7_resumes_from_a_pickle_to_the_same_picks
+twin/tests/test_bofn7.py::test_bofn7_takes_round8s_rerun_switches
+twin/tests/test_bofn7.py::test_bofn7_takes_round8s_rerun_switches
+  /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py:661: UserInputWarning: Using an input transform with `SingleTaskVariationalGP`. If this model is trained in minibatches, a input transform with learnable parameters would update its parameters for each minibatch, which is undesirable. If you do intend to train in minibatches, we recommend you not use a input transform and instead pre-transform your whole data set before fitting the model.
+    mw = self.made_m.update(np.array(D.made[0]) if D.made[0] else np.zeros((0, self.dom.d)), np.array(D.made[1]))
+
+twin/tests/test_arms606.py::test_gpbo7_score_decides_on_one_model_of_the_score
+  /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/arms606.py:121: UserInputWarning: Using an input transform with `SingleTaskVariationalGP`. If this model is trained in minibatches, a input transform with learnable parameters would update its parameters for each minibatch, which is undesirable. If you do intend to train in minibatches, we recommend you not use a input transform and instead pre-transform your whole data set before fitting the model.
+    mw = self.made_m.update(np.array(D.made[0]) if D.made[0] else np.zeros((0, self.dom.d)), np.array(D.made[1]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED twin/tests/test_round8.py::test_acquisition_ablation_switches_are_off_by_default_and_each_changes_its_own_part - AssertionError: assert ([] == []
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [] and np.True_ and np.float64(-49.73091540305424) > (np.float64(-49.74538961532861) + 2.0))
+ +  where np.True_ = <function all at 0x7f251ceb68f0>(array([ True,  True,  True,  True,  True,  True,  True,  True,  True,\n        True,  True,  True,  True,  True,  True,  True,  True,  True,\n        True,  True]))
+ +    where <function all at 0x7f251ceb68f0> = np.all
+ +    and   array([ True,  True,  True,  True,  True,  True,  True,  True,  True,\n        True,  True,  True,  True,  True,  True,  True,  True,  True,\n        True,  True]) = <ufunc 'isfinite'>(array([-13.39560518, -49.74272167, -49.73432963, -49.743674  ,\n       -49.7697956 , -49.7309154 , -49.7109321 , -49.86...-49.76547304, -49.70477732, -49.73855033, -50.96769576,\n       -49.76490575, -13.0319584 , -11.9598958 , -51.17672304]))
+ +      where <ufunc 'isfinite'> = np.isfinite
+ +  and   np.float64(-49.73091540305424) = <function median at 0x7f251ce91cf0>(array([-13.39560518, -49.743674  , -49.7309154 , -49.73880097,\n       -49.75656478, -13.71852269, -49.76547304, -13.0319584 ,\n       -11.9598958 ]))
+ +    where <function median at 0x7f251ce91cf0> = np.median
+ +  and   np.float64(-49.74538961532861) = <function median at 0x7f251ce91cf0>(array([-49.74272167, -49.73432963, -49.7697956 , -49.7109321 ,\n       -49.86318463, -49.74538962, -49.70477732, -49.73855033,\n       -50.96769576, -49.76490575, -51.17672304]))
+ +    where <function median at 0x7f251ce91cf0> = np.median
+1 failed, 111 passed, 1 skipped, 64 warnings in 376.29s (0:06:16)
+
+Rerun at 3e5f4f7b (the fix, the tests and test_round8's changed test as committed), 2026-12-26T04:51Z, with the workflow's environment (TWIN_PIN=portable, PYTHONHASHSEED=0, one thread, MALLOC_ARENA_MAX=2) under a 6 GB address-space cap, beside the campaigns: pytest twin/tests/test_mbs606.py twin/tests/test_round8.py. The one skip is test_round8.py::test_a7_random_search_is_the_same_campaign_at_1x_and_64x_stream (TWIN_SLOW=1).
+
+.................s............                                           [100%]
+29 passed, 1 skipped, 17 warnings in 304.76s (0:05:04)
+exit 0
