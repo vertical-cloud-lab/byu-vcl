@@ -1,0 +1,27 @@
+{
+ "status": "stopped",
+ "day": 144.0,
+ "bytes": 6920348,
+ "segments": [
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 0.0,
+   "cpu_seconds": 455.5,
+   "wall_seconds": 455.9,
+   "to_day": 129.0
+  },
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 129.0,
+   "cpu_seconds": 193.6,
+   "wall_seconds": 194.0,
+   "to_day": 144.0
+  }
+ ],
+ "job_wall_s": 197.6,
+ "job_cpu_s": 197.1,
+ "VmPeak_MB": 2837.2,
+ "VmSize_MB": 2766.6,
+ "VmHWM_MB": 2225.3,
+ "VmRSS_MB": 2155.1
+}
