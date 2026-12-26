@@ -1,0 +1,4 @@
+conventional_gpbo7_cal_s0: fresh; stop at 50.0 h; switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'cal': "log_por: FullyBayesianSingleTaskGP (Matern-5/2, BoTorch's dimension-scaled priors; hyperparameters sampled by NUTS, 128 warmup, 128 samples, thinning 8: 16 draws) in place of gpbo7's MAP SingleTaskGP; every other model gpbo7's. Chosen by next-30-day predictive checks on traced gpbo7 runs (out/twin6/checks/pilot606/calib/calib606.md)"}
+flaime_al best_new 0.0 tested 2
+onr_cu best_new 0.0 tested 0
+written conventional_gpbo7_cal_s0 cpu_run_s 1159.3 hook 9.1 {'VmPeak_MB': 3048.0, 'VmHWM_MB': 2441.9, 'VmRSS_MB': 2267.8}

@@ -1,0 +1,316 @@
+"""One job of PR 606's pilot: one run (lab, planner, seed), resumable from a checkpoint, with every round 8 switch on,
+the confirmation step and both recommendation rules, and full logs.
+
+    cd vertical-lab
+    python out/twin6/checks/pilot606/pilot606.py LAB POLICY SEED DAYS OUT_DIR [hours=H] [confirm=on|off] [opt=value ...]
+
+**The run.** ``bench6.simulate`` as round 8's ``run8.py`` runs it: round 6c, generous stock, the HPC stream at 64x,
+the automated lab (``vertical``) on the parallel plan and the conventional lab on the external one, and every switch:
+
+* the engine's ``a7=edge,lots,targets,ids,keyed,routes`` (round 7 and 8: scatter from the part's own settings, a
+  design keyed by composition and settings, each seed's own targets, the stream's own ids, every draw keyed to its
+  object, the queue rule by the route an action takes);
+* round 8's rerun switches: ``bo7._BO7.WARM_GENS = 25``, ``gpbo_ga._Opt.CU_LIQUIDUS_CAP = True`` and porosity refits
+  at 5 % growth (``REFIT_GROWTH_BY``, on ``bo7._BO7`` and ``bo7.RandomFiltered``); ``CU_CENSORED`` off;
+* ``bofn7`` and PR 606's arms registered (``bofn7.install``, ``arms606.install``), copper's open CALPHAD node with its
+  own error for every arm (``calphad7.install``).
+
+**The planners** (``POLICY``): ``gpbo7``, ``gpbo7_score``, ``gpbo7_ei``, ``gpbo7_cal``, ``bofn7``,
+``random_filtered``, ``random_uniform``, ``saasbo7``.
+
+**The lab's protocol, the same for every arm** (``twin/confirm606.py``): on days 300 and 330 the three new aluminum
+alloys with the largest posterior mean utility under the common models are built and tested again
+(``confirm=off`` skips it); on ``confirm606.REC_DAYS`` both recommendation rules are recorded (the largest posterior
+mean, and the largest 10th percentile), with the true utility of each for the report. The hooks run at the day's
+boundary and save and restore every random state.
+
+**Checkpoints.** ``hours=H`` (default 5.4): a run still going H hours after this job started stops at its next
+simulated day's boundary and is saved to ``OUT_DIR/NAME.ckpt.xz`` (``twin/ckpt6.py``, cloudpickle of the twin, its
+planners, the hooks' state and every random state); the next job given the same arguments and that file carries on
+from that day (to the row an unbroken run gives in step 1's ``gpbo7`` test; up to round-off in general, see Memory). A
+stopped job writes ``NAME.status.json`` (``stopped``, the day) and exits 3; a finished one writes the row and exits 0.
+
+**Memory.** ``mem_restart=F`` (default 0.6): at a simulated day's boundary where the process's address space is past
+F of its cap (``ulimit -v``, which the workflow sets), the run is saved the same way and the job carries it on in a
+fresh process (``os.execv``, same arguments, the job's clock kept in ``P606_T_JOB``). The fully Bayesian arms
+(``saasbo7``, ``gpbo7_cal``) gain about 100-200 MB a decision that no Python object holds (step 1's census: no tensor
+and no Python allocation grows; torch's own memory does), and a fresh process starts clean. A resumed run keeps its
+rules and keyed random draws, but not always every last bit: step 1's ``gpbo7_cal`` test (``step1/memstop606.py``)
+matched the unbroken run's picks through decision 21, and then last-bit differences in two simulated measurements
+changed 3 of the 8 proposals at decision 22. ``mem_restart=0`` turns it off.
+
+**Files** (``OUT_DIR``): ``NAME.row.pkl.xz`` (the row), ``NAME.trace.json.xz`` (every design: lots, runs, builds, tests
+and the truth beside them; round 7's trace), ``NAME.rec.json`` (both rules at every date, the confirmations sent and
+what became of them), ``NAME.mem.jsonl`` (every simulated day: memory, CPU, the planners' counters), ``NAME.status.json``,
+``logs_NAME/`` (the planners' decision logs, ``TWIN_ACQOPT_LOG``). The console log is the job's. Everything is
+simulated.
+"""
+import json
+import lzma
+import os
+import pickle
+import sys
+import time
+from pathlib import Path
+
+a = [x for x in sys.argv[1:] if not x.startswith("--") and "=" not in x]
+kv = dict(x.split("=", 1) for x in sys.argv[1:] if "=" in x and not x.startswith("--"))
+LAB, POLICY, SEED, DAYS, OUT = a[0], a[1], int(a[2]), int(a[3]), Path(a[4])
+OUT.mkdir(parents=True, exist_ok=True)
+NAME = f"{LAB}_{POLICY}_s{SEED}"
+HOURS = float(kv.pop("hours", "5.4"))
+CONFIRM = kv.pop("confirm", "on") == "on"
+CONF_DAYS = kv.pop("confirm_days", None)               # tests only: e.g. confirm_days=150,160 (aluminum)
+REC_DAYS = kv.pop("rec_days", None)                    # tests only: e.g. rec_days=150,175
+A7 = kv.pop("a7", "edge,lots,targets,ids,keyed,routes")
+os.environ["TWIN6_DAYS"] = str(DAYS)
+os.environ.setdefault("TWIN_ACQOPT_LOG", str(OUT / f"logs_{NAME}"))
+T_JOB = float(os.environ.get("P606_T_JOB") or time.time())     # kept across a memory restart (main)
+MEM_RESTART = float(kv.pop("mem_restart", "0.6"))
+RESTARTS = int(os.environ.get("P606_RESTARTS", "0"))
+import numpy as np                                      # noqa: E402
+import torch                                            # noqa: E402
+
+torch.set_num_threads(1)
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "acqopt591" / "round8"))
+sys.path.insert(0, ".")
+from twin import bench6 as B6                          # noqa: E402
+from twin import confirm606 as CF                      # noqa: E402
+from twin import round6 as R6                          # noqa: E402
+from twin.opt import arms606, bo7, bofn7, calphad7, gpbo_ga   # noqa: E402
+import trace8                                          # noqa: E402
+
+bofn7.install()
+arms606.install()
+calphad7.install()
+CF.install()
+if CONF_DAYS:
+    CF.DAYS = {"flaime_al": tuple(int(x) for x in CONF_DAYS.split(","))}
+elif LAB == "conventional":
+    # the conventional lab's repeats need longer: a print waits for the weekly shipment to the Utah printer and the
+    # bars go out to be tested. Of gpbo7_score's three repeats sent on day 330 (measure/), none was tested by day 365
+    # (one built, two never built), and both rules then named an alloy tested once whose true utility is 0. Days 270
+    # and 300 there, for every arm; 300 and 330 in the automated lab
+    CF.DAYS = {"flaime_al": (270, 300)}
+if REC_DAYS:
+    CF.REC_DAYS = tuple(int(x) for x in REC_DAYS.split(","))
+bo7._BO7.WARM_GENS = 25
+gpbo_ga._Opt.CU_LIQUIDUS_CAP = True
+bo7._BO7.REFIT_GROWTH_BY = {"log_por": 0.05}
+bo7.RandomFiltered.REFIT_GROWTH_BY = {"log_por": 0.05}
+# bofn7 asks for calculations only once its network decides, so that its old start is gpbo7's call for call (step 1:
+# one extra planner call on day 52 changed the conventional lab's whole start; bofn7.BOFN7.DEFER_SIMS)
+DEFER_SIMS = kv.pop("defer_sims", "1") == "1"
+bofn7.BOFN7.DEFER_SIMS = DEFER_SIMS
+# and frees each decision's acquisition and network caches when it ends (step 1: they piled up between decisions and
+# the automated lab's seed 0 died at the 3.5 GB cap after day 329; bofn7.BOFN7.RELEASE)
+bofn7.BOFN7.RELEASE = True
+SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log_por": 0.05}, CU_CENSORED=False,
+                confirm=dict(on=CONFIRM, days=CF.DAYS, top_k=CF.TOP_K, quant=CF.QUANT), calphad7=calphad7.installed(),
+                DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True)
+if POLICY == "gpbo7_cal":
+    from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
+    calib606.use_in_arms606()
+    SWITCHES["cal"] = arms606.CAL_NOTE
+MEM = OUT / f"{NAME}.mem.jsonl"
+CKPT = OUT / f"{NAME}.ckpt.xz"
+
+
+def _status():
+    out = {}
+    try:
+        for line in Path("/proc/self/status").read_text().splitlines():
+            k = line.split(":")[0]
+            if k in ("VmRSS", "VmHWM", "VmPeak", "VmSize"):
+                out[k + "_MB"] = round(int(line.split()[1]) / 1024.0, 1)
+    except OSError:
+        pass
+    return out
+
+
+def _counts(tw):
+    out = {}
+    for k, c in tw.campaigns.items():
+        cn = getattr(c.policy, "counts", None)
+        if isinstance(cn, dict):
+            out[k] = {x: cn[x] for x in ("decisions", "picks", "reuse", "reuse_retry", "warm", "fit", "cond",
+                                         "filt_calls", "old_start", "score_rows") if x in cn}
+        cr = getattr(c.policy, "confirm_rejected", None)
+        if cr:
+            out.setdefault(k, {})["confirm_rejected"] = dict(cr)
+    return out
+
+
+def hooks(tw, g):
+    """The lab's protocol at hour ``g`` (a day's boundary): the memory record, the confirmations, the
+    recommendations. State lives on the twin (``tw._p606``), so a resumed run carries it on."""
+    S = tw.__dict__.setdefault("_p606", dict(rec=[], conf=[], done={}, seen=[], hook_cpu=0.0))
+    if g % 24.0 or g in S["seen"]:
+        return
+    S["seen"].append(g)
+    t0 = time.process_time()
+    day = g / 24.0
+    with MEM.open("a") as fh:
+        fh.write(json.dumps(dict(day=day, wall_s=round(time.time() - T_JOB, 1), cpu_s=round(time.process_time(), 1),
+                                 **_status(), counts=_counts(tw))) + "\n")
+    st = CF._rng_state()
+    try:
+        if CONFIRM:
+            for k, days in CF.DAYS.items():
+                if k in tw.campaigns and int(day) in days and float(day) == int(day):
+                    done = set(S["done"].get(k, []))
+                    try:
+                        r = CF.confirm_now(tw.campaigns[k], g, done)
+                    except Exception as e:                       # noqa: BLE001 (reported, never stops the run)
+                        r = dict(day=day, campaign=k, error=repr(e))
+                    S["done"][k] = sorted(int(x) for x in done)
+                    S["conf"].append(r)
+                    print(f"confirm day {day:g} {k}: " + ", ".join(
+                        f"{s['design']} ({s.get('how') or s.get('skipped')})" for s in r.get("sent", [])), flush=True)
+        if int(day) in CF.REC_DAYS and float(day) == int(day):
+            out = {}
+            for k, c in tw.campaigns.items():
+                try:
+                    out[k] = CF.recommend(c, g)
+                except Exception as e:                           # noqa: BLE001
+                    out[k] = dict(day=day, error=repr(e))
+            S["rec"].append(out)
+    finally:
+        CF._set_rng_state(st)
+    S["hook_cpu"] += time.process_time() - t0
+
+
+_MEM = dict(stop=False, base_kb=None)
+
+
+def _cap_kb():
+    import resource
+    soft = resource.getrlimit(resource.RLIMIT_AS)[0]
+    return None if soft == resource.RLIM_INFINITY else soft / 1024.0
+
+
+def _vmsize_kb():
+    for line in Path("/proc/self/status").read_text().splitlines():
+        if line.startswith("VmSize:"):
+            return float(line.split()[1])
+    return 0.0
+
+
+def _mem_high(g):
+    """At a day's boundary: is the address space past ``MEM_RESTART`` of the cap, and grown since this process
+    started (so that a process whose own start is already that large is not restarted again and again)?"""
+    cap = _cap_kb()
+    if not MEM_RESTART or cap is None or g % 24.0:
+        return False
+    v = _vmsize_kb()
+    if _MEM["base_kb"] is None:                                   # this process's first boundary
+        _MEM["base_kb"] = v
+        return False
+    return v > MEM_RESTART * cap and v > _MEM["base_kb"] + 0.25 * MEM_RESTART * cap
+
+
+_run_async = R6.Twin6.run_async
+
+
+def run_async(self, *aa, **kw):
+    orig = self._stop
+
+    def stop(g):
+        hooks(self, g)
+        if orig is not None and orig(g):
+            return True
+        if orig is not None and RESTARTS < 200 and _mem_high(g):
+            _MEM.update(stop=True, day=g / 24.0, vmsize_mb=round(_vmsize_kb() / 1024.0, 1),
+                        cap_mb=round(_cap_kb() / 1024.0, 1))
+            return True
+        return False
+
+    self._stop = stop
+    try:
+        return _run_async(self, *aa, **kw)
+    finally:
+        self._stop = orig
+
+
+R6.Twin6.run_async = run_async
+
+
+def _r6f(tw):
+    try:
+        from twin import round6c as R6C
+        return R6C.report6f(tw) if (tw.r6c.get("uncap") or tw.r6c.get("think")) else None
+    except Exception as e:                                       # noqa: BLE001
+        return dict(error=repr(e))
+
+
+def main():
+    cfg = B6._cfg(LAB, "parallel" if LAB == "vertical" else "external", POLICY, "generous", SEED, r6c=True,
+                  **(dict(a7=A7) if A7 not in ("", "none") else {}), **kv)
+    stop_at = T_JOB + HOURS * 3600.0
+    resumed = CKPT.exists()
+    print(f"{NAME}: {'resuming from ' + str(CKPT) if resumed else 'fresh'}; stop at {HOURS} h; memory restart at "
+          f"{MEM_RESTART:g} of the cap ({_cap_kb() and round(_cap_kb() / 1024.0)} MB; restarts so far {RESTARTS}); "
+          f"switches {SWITCHES}", flush=True)
+    t0, c0 = time.time(), time.process_time()
+    out, tw = B6.simulate(cfg, ckpt=str(CKPT), stop_at=stop_at)
+    wall, cpu = time.time() - t0, time.process_time() - c0
+    if out is None and _MEM["stop"] and time.time() < stop_at - 600.0:
+        # saved for memory, with time left: carry on in a fresh process within this job (see Memory above)
+        info = tw
+        print(f"{NAME}: day {info['day']:g}: address space {_MEM['vmsize_mb']} MB of the {_MEM['cap_mb']} MB cap "
+              f"(over {MEM_RESTART:g}); saved ({info['bytes']} bytes, {wall:.0f} s in this process) and carried on in "
+              f"a fresh one (restart {RESTARTS + 1})", flush=True)
+        with (OUT / f"{NAME}.restarts.jsonl").open("a") as fh:
+            fh.write(json.dumps(dict(restart=RESTARTS + 1, day=info["day"], vmsize_mb=_MEM["vmsize_mb"],
+                                     cap_mb=_MEM["cap_mb"], bytes=info["bytes"], wall_s=round(wall, 1),
+                                     cpu_s=round(cpu, 1), job_wall_s=round(time.time() - T_JOB, 1),
+                                     **_status())) + "\n")
+        os.environ["P606_T_JOB"] = repr(T_JOB)
+        os.environ["P606_RESTARTS"] = str(RESTARTS + 1)
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os.execv(sys.executable, list(getattr(sys, "orig_argv", [sys.executable] + sys.argv)))
+    if out is None:                                             # stopped and saved
+        info = tw
+        (OUT / f"{NAME}.status.json").write_text(json.dumps(dict(status="stopped", day=info["day"],
+                                                                  bytes=info["bytes"], segments=info["segments"],
+                                                                  job_wall_s=round(wall, 1), job_cpu_s=round(cpu, 1),
+                                                                  **_status()), indent=1))
+        print(f"{NAME}: stopped at day {info['day']} and saved ({info['bytes']} bytes)", flush=True)
+        return 3
+    S = tw.__dict__.get("_p606", {})
+    for k, c in out["campaigns"].items():
+        print(k, "best_new", c["best_new"], "tested", c["n_new_alloys"], flush=True)
+    with lzma.open(OUT / f"{NAME}.row.pkl.xz", "wb") as fh:
+        pickle.dump(out, fh)
+    tr = dict(cfg=cfg, run_id=B6.run_id(cfg), timing=out.get("timing"), cpu_hook_s=round(S.get("hook_cpu", 0.0), 1),
+              keyed7=tw.keyed_report() if hasattr(tw, "keyed_report") else None, r6f=_r6f(tw), switches=SWITCHES,
+              campaigns={k: trace8.trace_campaign(c) for k, c in tw.campaigns.items()})
+    with lzma.open(OUT / f"{NAME}.trace.json.xz", "wt") as fh:
+        json.dump(tr, fh, default=str)
+    g_end = float(DAYS) * 24.0
+    outcome = {}
+    for k, c in tw.campaigns.items():
+        recs = [r for r in S.get("conf", []) if r.get("campaign") == k]
+        if recs:
+            try:
+                outcome[k] = CF.outcome(c, recs, g_end)
+            except Exception as e:                               # noqa: BLE001
+                outcome[k] = dict(error=repr(e))
+    cpu_run = sum(x["cpu_seconds"] for x in out["timing"].get("segments", [])) or out["timing"]["cpu_seconds"]
+    (OUT / f"{NAME}.rec.json").write_text(json.dumps(dict(name=NAME, cfg=cfg, switches=SWITCHES, rec=S.get("rec"),
+                                                          confirm=S.get("conf"), outcome=outcome,
+                                                          cpu_hook_s=round(S.get("hook_cpu", 0.0), 1),
+                                                          cpu_run_s=round(cpu_run, 1)), indent=1, default=str))
+    (OUT / f"{NAME}.status.json").write_text(json.dumps(dict(status="done", day=DAYS, timing=out.get("timing"),
+                                                              **_status()), indent=1))
+    print("written", NAME, "cpu_run_s", round(cpu_run, 1), "hook", round(S.get("hook_cpu", 0.0), 1), _status(),
+          flush=True)
+    if CKPT.exists():
+        CKPT.unlink()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

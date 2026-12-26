@@ -1,0 +1,6 @@
+conventional_random_uniform_s0: fresh; stop at 4.3 h; switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1'}
+confirm day 300 flaime_al: 144 (same lot), 163 (new lot), 32 (same lot)
+confirm day 330 flaime_al: 195 (new lot), 148 (same lot), 35 (same lot)
+flaime_al best_new 0.0 tested 14
+onr_cu best_new 0.47424921312956825 tested 4
+written conventional_random_uniform_s0 cpu_run_s 950.1 hook 23.2 {'VmPeak_MB': 1459.8, 'VmHWM_MB': 832.8, 'VmRSS_MB': 768.8}

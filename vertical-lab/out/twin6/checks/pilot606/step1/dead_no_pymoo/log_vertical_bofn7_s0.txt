@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "/home/runner/work/wt606a/vertical-lab/out/twin6/checks/pilot606/run606.py", line 127, in <module>
+    run8.main()
+    ~~~~~~~~~^^
+  File "/home/runner/work/wt606a/vertical-lab/out/twin6/checks/acqopt591/round8/run8.py", line 184, in main
+    out, tw = B6.simulate(cfg)
+              ~~~~~~~~~~~^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/out/twin6/checks/pilot606/run606.py", line 115, in simulate
+    out, tw = _simulate(cfg, *aa, **kw)
+              ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/bench6.py", line 496, in simulate
+    s = tw.run()
+  File "/home/runner/work/wt606a/vertical-lab/out/twin6/checks/acqopt591/round8/run8.py", line 180, in run
+    return run0(self, *aa, **kw)
+  File "/home/runner/work/wt606a/vertical-lab/twin/campaign.py", line 1375, in run
+    return self.run_async(verbose)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/round6.py", line 874, in run_async
+    acts = c.policy.propose(v, self.N_ASK) or []
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/round6b.py", line 807, in propose
+    return self.inner.propose(v, n_free)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/bofn7.py", line 762, in propose
+    acts = self._propose(v, n)
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/bofn7.py", line 832, in _propose
+    res = AO.optimize(acq, dom, seeds_i, seed=gseed, cfg=cfg, exclude=np.array(picked) if picked else None,
+                      taboo=taboo)
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/acqopt.py", line 1128, in optimize
+    ga = run_ga(acq, dom, seeds, seed, cfg, taboo=taboo)
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/acqopt.py", line 983, in run_ga
+    _pymoo()
+    ~~~~~~^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/acqopt.py", line 857, in _pymoo
+    from pymoo.config import Config
+ModuleNotFoundError: No module named 'pymoo'
+
+[NOTE from the step-5 oracle fork, 21:13:55 UTC] This run died at its first GA: pymoo was not in /tmp/venv606 (out/twin6/requirements.txt does not pin it). pymoo==0.6.2 (the version round 7/8/605 decision logs record) is now installed in /tmp/venv606. The run must be relaunched.

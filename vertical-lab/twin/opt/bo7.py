@@ -793,6 +793,12 @@ class _BO7(GG._Opt):
         what["made"] = mw
         return what
 
+    def acq_draws(self) -> int:
+        """Hyperparameter draws the acquisition carries, for its thinking time: 16 for saasbo7's fully Bayesian models
+        (NUTS at BoTorch's defaults keeps 16), 1 for MAP models. A hook so that an arm with one fully Bayesian model
+        among MAP ones (``arms606.GPBO7Cal``) is charged for the ensemble its acquisition becomes."""
+        return 16 if self.KIND == "saas" else 1
+
     def _charge_fit(self, what, n):
         led = getattr(self, "think", None)
         if led is None:
@@ -823,6 +829,11 @@ class _BO7(GG._Opt):
             self.counts["cens_rows"] = self.counts.get("cens_rows", 0) + info["n"]
             self.last_cens = dict(info, ids=[int(i) if isinstance(i, (int, np.integer)) else str(i) for i in cz[3]])
         return models
+
+    def acq_kw(self, D) -> dict:
+        """Extra keyword arguments of every ``Acq`` a decision builds (PR 606: ``arms606.GPBO7EI`` passes round 8's
+        ablation (d), ``incumbent="best_f"``). None for ``gpbo7``, so its acquisition is unchanged."""
+        return {}
 
     def cu_ref_rate(self, v):
         """Copper's reference rate and its scale (``cu_reference``); ``CU_RATE="r30"`` keeps the old rule."""
@@ -879,7 +890,8 @@ class _BO7(GG._Opt):
         models = self.acq_models(D)
         for i in range(self.N_PICK):
             acq = Acq(self.key, models, D.base, np.array(pend), self.made_m, cost,
-                      dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=getattr(D, 'cu_ref', (None, 9.0))[1], mc=self.MC)
+                      dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=getattr(D, 'cu_ref', (None, 9.0))[1], mc=self.MC,
+                      **self.acq_kw(D))
             gseed = int(self.opt_rng.integers(1 << 30))
             taboo = [(U_made, self.D_TAKEN), (dom.comp_u(np.array(picked)) if picked else np.zeros((0, dom.E)),
                                               self.D_BATCH)]
@@ -929,7 +941,7 @@ class _BO7(GG._Opt):
         if led is not None:
             from twin.opt import think6
             nrow = sum(len(D.q[k][0]) for k in D.q) // max(len(D.q), 1) + len(pend)
-            think6.charge(led, "acq", GG.opt_acq_s(nrow, n_ga, n_pol, 16 if self.KIND == "saas" else 1, n_search))
+            think6.charge(led, "acq", GG.opt_acq_s(nrow, n_ga, n_pol, self.acq_draws(), n_search))
         wall = time.perf_counter() - t0
         self._log7(v, D, Xp, what, picks, t_fit, wall)
         self.n_dec += 1

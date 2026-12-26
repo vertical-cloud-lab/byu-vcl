@@ -1,0 +1,200 @@
+r6c_conventional_external_bofn7_generous_s0_a7-edge,lots,targets,ids,keyed,routes 2479.0 s
+flaime_al best_new 0.729622647042167 tested 17
+onr_cu best_new 0.0 tested 0
+written conventional_bofn7_s0 cpu_run_s 1303.5 hook 17.7
+memory {'VmPeak_MB': 1569.2, 'VmSize_MB': 1505.2, 'VmHWM_MB': 1008.1, 'VmRSS_MB': 944.2}
+{"day": 45, "calls": 3, "empty": 0, "proposed": {"powder": 28}, "submitted": {"powder:ok": 1, "powder:capacity": 27}}
+{"day": 46, "calls": 2, "empty": 0, "proposed": {"powder": 17}, "submitted": {"powder:ok": 1, "powder:capacity": 16}}
+{"day": 47, "calls": 1, "empty": 0, "proposed": {"powder": 8}, "submitted": {"powder:capacity": 8}}
+{"day": 48, "calls": 1, "empty": 0, "proposed": {"powder": 8}, "submitted": {"powder:capacity": 8}}
+{"day": 49, "calls": 7, "empty": 0, "proposed": {"powder": 56}, "submitted": {"powder:capacity": 56}}
+{"day": 50, "calls": 10, "empty": 0, "proposed": {"powder": 76}, "submitted": {"powder:capacity": 75, "powder:ok": 1}}
+{"day": 51, "calls": 9, "empty": 0, "proposed": {"powder": 63}, "submitted": {"powder:capacity": 63}}
+{"day": 52, "calls": 2, "empty": 0, "proposed": {"powder": 14}, "submitted": {"powder:capacity": 14}}
+{"day": 53, "calls": 2, "empty": 0, "proposed": {"powder": 13}, "submitted": {"powder:ok": 1, "powder:capacity": 12}}
+{"day": 54, "calls": 1, "empty": 0, "proposed": {"powder": 6}, "submitted": {"powder:capacity": 6}}
+{"day": 55, "calls": 1, "empty": 0, "proposed": {"powder": 6}, "submitted": {"powder:capacity": 6}}
+{"day": 56, "calls": 8, "empty": 0, "proposed": {"powder": 48}, "submitted": {"powder:capacity": 48}}
+{"day": 57, "calls": 10, "empty": 0, "proposed": {"powder": 57}, "submitted": {"powder:capacity": 56, "powder:ok": 1}}
+{"day": 58, "calls": 9, "empty": 0, "proposed": {"powder": 45}, "submitted": {"powder:capacity": 45}}
+{"day": 59, "calls": 4, "empty": 0, "proposed": {"powder": 20}, "submitted": {"powder:capacity": 20}}
+{"day": 60, "calls": 2, "empty": 0, "proposed": {"powder": 10}, "submitted": {"powder:capacity": 10}}
+{"day": 61, "calls": 1, "empty": 0, "proposed": {"powder": 5}, "submitted": {"powder:capacity": 5}}
+{"day": 62, "calls": 1, "empty": 0, "proposed": {"powder": 5}, "submitted": {"powder:capacity": 5}}
+{"day": 63, "calls": 6, "empty": 0, "proposed": {"powder": 25}, "submitted": {"powder:ok": 1, "powder:capacity": 24}}
+{"day": 64, "calls": 9, "empty": 0, "proposed": {"powder": 30}, "submitted": {"powder:capacity": 29, "powder:ok": 1}}
+{"day": 65, "calls": 7, "empty": 0, "proposed": {"powder": 21}, "submitted": {"powder:capacity": 21}}
+{"day": 66, "calls": 4, "empty": 0, "proposed": {"powder": 12}, "submitted": {"powder:capacity": 12}}
+{"day": 67, "calls": 2, "empty": 0, "proposed": {"powder": 6}, "submitted": {"powder:capacity": 5, "powder:ok": 1}}
+{"day": 68, "calls": 1, "empty": 0, "proposed": {"powder": 2}, "submitted": {"powder:capacity": 2}}
+{"day": 69, "calls": 1, "empty": 0, "proposed": {"powder": 2}, "submitted": {"powder:capacity": 2}}
+{"day": 70, "calls": 9, "empty": 0, "proposed": {"powder": 18}, "submitted": {"powder:capacity": 14, "powder:ok": 4}}
+{"day": 71, "calls": 9, "empty": 0, "proposed": {"powder": 18}, "submitted": {"powder:capacity": 18}}
+{"day": 72, "calls": 11, "empty": 0, "proposed": {"powder": 22}, "submitted": {"powder:capacity": 22}}
+{"day": 73, "calls": 4, "empty": 0, "proposed": {"powder": 8, "print": 1}, "submitted": {"powder:capacity": 8, "print:capacity": 1}}
+{"day": 74, "calls": 5, "empty": 0, "proposed": {"print": 5, "powder": 10}, "submitted": {"print:capacity": 5, "powder:capacity": 10}}
+{"day": 75, "calls": 2, "empty": 0, "proposed": {"print": 2, "powder": 4}, "submitted": {"print:capacity": 2, "powder:capacity": 4}}
+{"day": 76, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:ok": 1, "powder:capacity": 2}}
+{"day": 77, "calls": 8, "empty": 0, "proposed": {"powder": 16}, "submitted": {"powder:capacity": 16}}
+{"day": 78, "calls": 10, "empty": 0, "proposed": {"powder": 20}, "submitted": {"powder:capacity": 20}}
+{"day": 79, "calls": 10, "empty": 0, "proposed": {"powder": 20}, "submitted": {"powder:capacity": 19, "powder:ok": 1}}
+{"day": 80, "calls": 9, "empty": 0, "proposed": {"powder": 18, "test": 1}, "submitted": {"powder:capacity": 18, "test:ok": 1}}
+{"day": 81, "calls": 4, "empty": 0, "proposed": {"powder": 8}, "submitted": {"powder:capacity": 8}}
+{"day": 82, "calls": 1, "empty": 0, "proposed": {"powder": 2}, "submitted": {"powder:capacity": 2}}
+{"day": 83, "calls": 1, "empty": 0, "proposed": {"powder": 2}, "submitted": {"powder:capacity": 2}}
+{"day": 84, "calls": 5, "empty": 0, "proposed": {"powder": 10, "print": 1}, "submitted": {"powder:capacity": 5, "print:ok": 1, "powder:ok": 5}}
+{"day": 85, "calls": 9, "empty": 0, "proposed": {"powder": 18}, "submitted": {"powder:capacity": 18}}
+{"day": 86, "calls": 10, "empty": 0, "proposed": {"powder": 20}, "submitted": {"powder:capacity": 20}}
+{"day": 87, "calls": 5, "empty": 0, "proposed": {"powder": 10}, "submitted": {"powder:capacity": 10}}
+{"day": 88, "calls": 6, "empty": 0, "proposed": {"powder": 12}, "submitted": {"powder:capacity": 12}}
+{"day": 89, "calls": 2, "empty": 0, "proposed": {"powder": 4}, "submitted": {"powder:capacity": 4}}
+{"day": 90, "calls": 1, "empty": 0, "proposed": {"powder": 2}, "submitted": {"powder:capacity": 2}}
+{"day": 91, "calls": 8, "empty": 0, "proposed": {"powder": 16}, "submitted": {"powder:capacity": 16}}
+{"day": 92, "calls": 10, "empty": 0, "proposed": {"powder": 20}, "submitted": {"powder:capacity": 20}}
+{"day": 93, "calls": 10, "empty": 0, "proposed": {"powder": 20, "print": 5, "test": 1}, "submitted": {"powder:capacity": 20, "print:capacity": 5, "test:ok": 1}}
+{"day": 94, "calls": 4, "empty": 0, "proposed": {"print": 4, "powder": 8}, "submitted": {"print:capacity": 4, "powder:capacity": 8}}
+{"day": 95, "calls": 3, "empty": 0, "proposed": {"print": 3, "powder": 6}, "submitted": {"print:capacity": 3, "powder:capacity": 6}}
+{"day": 96, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:capacity": 1, "powder:capacity": 2}}
+{"day": 97, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:ok": 1, "powder:capacity": 2}}
+{"day": 98, "calls": 7, "empty": 0, "proposed": {"powder": 14}, "submitted": {"powder:capacity": 13, "powder:ok": 1}}
+{"day": 99, "calls": 10, "empty": 0, "proposed": {"powder": 20}, "submitted": {"powder:capacity": 20}}
+{"day": 100, "calls": 4, "empty": 0, "proposed": {"powder": 8}, "submitted": {"powder:capacity": 8}}
+{"day": 101, "calls": 2, "empty": 0, "proposed": {"powder": 4, "print": 1}, "submitted": {"powder:capacity": 4, "print:capacity": 1}}
+{"day": 102, "calls": 6, "empty": 0, "proposed": {"print": 6, "powder": 12}, "submitted": {"print:capacity": 6, "powder:ok": 1, "powder:capacity": 11}}
+{"day": 103, "calls": 2, "empty": 0, "proposed": {"print": 2, "powder": 4}, "submitted": {"print:capacity": 2, "powder:capacity": 4}}
+{"day": 104, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:ok": 1, "powder:capacity": 2}}
+{"day": 105, "calls": 7, "empty": 0, "proposed": {"powder": 14}, "submitted": {"powder:capacity": 14}}
+{"day": 106, "calls": 7, "empty": 0, "proposed": {"powder": 14}, "submitted": {"powder:capacity": 14}}
+{"day": 107, "calls": 9, "empty": 0, "proposed": {"powder": 18, "print": 5, "test": 1}, "submitted": {"powder:capacity": 17, "powder:ok": 1, "print:capacity": 5, "test:ok": 1}}
+{"day": 108, "calls": 4, "empty": 0, "proposed": {"print": 4, "powder": 8}, "submitted": {"print:capacity": 4, "powder:capacity": 8}}
+{"day": 109, "calls": 4, "empty": 0, "proposed": {"print": 4, "powder": 8, "sim_open": 19}, "submitted": {"print:capacity": 4, "powder:capacity": 8, "sim_open:ok": 19}}
+{"day": 110, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:capacity": 1, "powder:capacity": 2}}
+{"day": 111, "calls": 1, "empty": 0, "proposed": {"print": 1, "powder": 2}, "submitted": {"print:ok": 1, "powder:capacity": 2}}
+{"day": 112, "calls": 7, "empty": 0, "proposed": {"powder": 15, "print+reuse": 4, "sim_open": 1}, "submitted": {"powder:capacity": 14, "print+reuse:ok": 1, "print+reuse:capacity": 3, "powder:ok": 1, "sim_open:ok": 1}}
+{"day": 113, "calls": 11, "empty": 0, "proposed": {"print+reuse": 11, "powder": 33}, "submitted": {"print+reuse:capacity": 11, "powder:capacity": 32, "powder:ok": 1}}
+{"day": 114, "calls": 10, "empty": 0, "proposed": {"print+reuse": 10, "powder": 30, "print": 4, "sim_open": 1}, "submitted": {"print+reuse:capacity": 10, "powder:capacity": 30, "print:capacity": 4, "sim_open:ok": 1}}
+{"day": 115, "calls": 2, "empty": 0, "proposed": {"print+reuse": 2, "print": 2, "powder": 6}, "submitted": {"print+reuse:capacity": 2, "print:capacity": 2, "powder:capacity": 6}}
+{"day": 116, "calls": 6, "empty": 0, "proposed": {"print+reuse": 6, "print": 10, "powder": 18, "sim_open": 1}, "submitted": {"print+reuse:capacity": 6, "print:capacity": 10, "powder:capacity": 18, "sim_open:ok": 1}}
+{"day": 117, "calls": 2, "empty": 0, "proposed": {"print+reuse": 2, "print": 4, "powder": 6}, "submitted": {"print+reuse:capacity": 2, "print:capacity": 4, "powder:capacity": 6}}
+{"day": 118, "calls": 1, "empty": 0, "proposed": {"print+reuse": 1, "print": 2, "powder": 3}, "submitted": {"print+reuse:ok": 1, "print:capacity": 2, "powder:capacity": 3}}
+{"day": 119, "calls": 10, "empty": 0, "proposed": {"print": 17, "powder": 19, "print+reuse": 8}, "submitted": {"print:capacity": 16, "powder:capacity": 15, "powder:ok": 4, "print+reuse:capacity": 8, "print:ok": 1}}
+{"day": 120, "calls": 10, "empty": 0, "proposed": {"print": 10, "print+reuse": 10, "powder": 10}, "submitted": {"print:capacity": 10, "print+reuse:capacity": 10, "powder:capacity": 10}}
+{"day": 121, "calls": 9, "empty": 0, "proposed": {"print": 14, "print+reuse": 9, "powder": 19, "sim_open": 1}, "submitted": {"print:capacity": 14, "print+reuse:capacity": 9, "powder:capacity": 19, "sim_open:ok": 1}}
+{"day": 122, "calls": 4, "empty": 0, "proposed": {"print": 8, "print+reuse": 4, "powder": 12}, "submitted": {"print:capacity": 8, "print+reuse:capacity": 4, "powder:capacity": 12}}
+{"day": 123, "calls": 5, "empty": 0, "proposed": {"print": 10, "print+reuse": 5, "powder": 15, "test": 1}, "submitted": {"print:capacity": 10, "print+reuse:capacity": 5, "powder:capacity": 15, "test:ok": 1}}
+{"day": 124, "calls": 1, "empty": 0, "proposed": {"print": 2, "print+reuse": 1, "powder": 3}, "submitted": {"print:capacity": 2, "print+reuse:capacity": 1, "powder:capacity": 3}}
+{"day": 125, "calls": 1, "empty": 0, "proposed": {"print": 2, "print+reuse": 1, "powder": 3}, "submitted": {"print:ok": 1, "print+reuse:ok": 1, "print:capacity": 1, "powder:capacity": 3}}
+{"day": 126, "calls": 9, "empty": 0, "proposed": {"print": 9, "powder": 27}, "submitted": {"print:capacity": 9, "powder:capacity": 27}}
+{"day": 127, "calls": 9, "empty": 0, "proposed": {"print": 3, "powder": 27}, "submitted": {"print:capacity": 2, "powder:capacity": 27, "print:ok": 1}}
+{"day": 128, "calls": 9, "empty": 0, "proposed": {"powder": 27}, "submitted": {"powder:capacity": 27}}
+{"day": 129, "calls": 9, "empty": 0, "proposed": {"powder": 27, "print": 8, "sim_open": 2}, "submitted": {"powder:capacity": 27, "print:capacity": 8, "sim_open:ok": 2}}
+{"day": 130, "calls": 6, "empty": 0, "proposed": {"print": 16, "powder": 18, "sim_open": 1}, "submitted": {"print:capacity": 16, "powder:capacity": 18, "sim_open:ok": 1}}
+{"day": 131, "calls": 2, "empty": 0, "proposed": {"print": 6, "powder": 6}, "submitted": {"print:capacity": 6, "powder:capacity": 6}}
+{"day": 132, "calls": 1, "empty": 0, "proposed": {"print": 3, "powder": 3}, "submitted": {"print:ok": 2, "print:capacity": 1, "powder:capacity": 3}}
+{"day": 133, "calls": 10, "empty": 0, "proposed": {"print": 10, "powder": 30, "test": 1}, "submitted": {"print:capacity": 10, "powder:capacity": 29, "powder:ok": 1, "test:ok": 1}}
+{"day": 134, "calls": 10, "empty": 0, "proposed": {"print": 3, "powder": 27, "print+reuse": 3}, "submitted": {"print:capacity": 2, "powder:capacity": 26, "print:ok": 1, "powder:ok": 1, "print+reuse:capacity": 3}}
+{"day": 135, "calls": 9, "empty": 0, "proposed": {"print+reuse": 9, "powder": 18}, "submitted": {"print+reuse:capacity": 9, "powder:capacity": 18}}
+{"day": 136, "calls": 9, "empty": 0, "proposed": {"print+reuse": 13, "powder": 18, "print": 4, "sim_open": 1}, "submitted": {"print+reuse:capacity": 13, "powder:capacity": 18, "print:capacity": 4, "sim_open:ok": 1}}
+{"day": 137, "calls": 7, "empty": 0, "proposed": {"print+reuse": 14, "print": 12, "powder": 18, "sim_open": 1}, "submitted": {"print+reuse:capacity": 14, "print:capacity": 12, "powder:ok": 1, "powder:capacity": 17, "sim_open:ok": 1}}
+{"day": 138, "calls": 1, "empty": 0, "proposed": {"print": 2, "print+reuse": 2, "powder": 3}, "submitted": {"print:capacity": 2, "print+reuse:capacity": 2, "powder:capacity": 3}}
+{"day": 139, "calls": 1, "empty": 0, "proposed": {"print+reuse": 2, "print": 2, "powder": 3}, "submitted": {"print+reuse:ok": 1, "print:ok": 1, "print+reuse:capacity": 1, "print:capacity": 1, "powder:capacity": 3}}
+{"day": 140, "calls": 11, "empty": 0, "proposed": {"print": 11, "print+reuse": 22, "powder": 23, "test": 1}, "submitted": {"print:capacity": 11, "print+reuse:capacity": 22, "powder:capacity": 20, "test:ok": 1, "powder:ok": 3}}
+{"day": 141, "calls": 10, "empty": 0, "proposed": {"print+reuse": 20, "print": 10, "powder": 20}, "submitted": {"print+reuse:capacity": 20, "print:capacity": 10, "powder:capacity": 20}}
+{"day": 142, "calls": 9, "empty": 0, "proposed": {"print+reuse": 18, "print": 17, "powder": 22, "sim_open": 2}, "submitted": {"print+reuse:capacity": 18, "print:capacity": 17, "powder:capacity": 22, "sim_open:ok": 2}}
+{"day": 143, "calls": 8, "empty": 0, "proposed": {"print": 24, "print+reuse": 16, "powder": 24}, "submitted": {"print:capacity": 24, "print+reuse:capacity": 16, "powder:capacity": 24}}
+{"day": 144, "calls": 4, "empty": 0, "proposed": {"print": 12, "print+reuse": 8, "powder": 12}, "submitted": {"print:capacity": 12, "print+reuse:capacity": 8, "powder:capacity": 12}}
+{"day": 145, "calls": 1, "empty": 0, "proposed": {"print": 3, "print+reuse": 2, "powder": 3}, "submitted": {"print:capacity": 3, "print+reuse:capacity": 2, "powder:capacity": 3}}
+{"day": 146, "calls": 1, "empty": 0, "proposed": {"print": 3, "print+reuse": 2, "powder": 3}, "submitted": {"print:ok": 2, "print+reuse:capacity": 2, "print:capacity": 1, "powder:capacity": 3}}
+{"day": 147, "calls": 9, "empty": 0, "proposed": {"print": 9, "print+reuse": 18, "powder": 27, "test": 1}, "submitted": {"print:capacity": 9, "print+reuse:capacity": 18, "powder:capacity": 27, "test:ok": 1}}
+{"day": 148, "calls": 9, "empty": 0, "proposed": {"print+reuse": 18, "print": 9, "powder": 27}, "submitted": {"print+reuse:capacity": 18, "print:capacity": 9, "powder:capacity": 27}}
+{"day": 149, "calls": 6, "empty": 0, "proposed": {"print": 11, "print+reuse": 17, "powder": 13, "sim_open": 1}, "submitted": {"print:capacity": 11, "print+reuse:capacity": 17, "powder:capacity": 13, "sim_open:ok": 1}}
+{"day": 150, "calls": 7, "empty": 0, "proposed": {"print+reuse": 21, "print": 14, "powder": 14}, "submitted": {"print+reuse:capacity": 21, "print:capacity": 14, "powder:capacity": 14}}
+{"day": 151, "calls": 7, "empty": 0, "proposed": {"print+reuse": 21, "print": 14, "powder": 19, "test": 1}, "submitted": {"print+reuse:capacity": 21, "print:capacity": 14, "powder:capacity": 19, "test:ok": 1}}
+{"day": 152, "calls": 2, "empty": 0, "proposed": {"print+reuse": 6, "print": 4, "powder": 6}, "submitted": {"print+reuse:capacity": 6, "print:capacity": 4, "powder:capacity": 6}}
+{"day": 153, "calls": 1, "empty": 0, "proposed": {"print+reuse": 3, "print": 2, "powder": 3}, "submitted": {"print+reuse:ok": 1, "print:ok": 2, "print+reuse:capacity": 2, "powder:capacity": 3}}
+{"day": 154, "calls": 9, "empty": 0, "proposed": {"print+reuse": 23, "powder": 22, "test": 1}, "submitted": {"print+reuse:capacity": 23, "powder:capacity": 22, "test:ok": 1}}
+{"day": 155, "calls": 9, "empty": 0, "proposed": {"print+reuse": 27, "powder": 12}, "submitted": {"print+reuse:capacity": 27, "powder:capacity": 11, "powder:ok": 1}}
+{"day": 156, "calls": 10, "empty": 0, "proposed": {"print+reuse": 30, "powder": 10}, "submitted": {"print+reuse:capacity": 30, "powder:capacity": 10}}
+{"day": 157, "calls": 8, "empty": 0, "proposed": {"print+reuse": 28, "powder": 12, "print": 4, "sim_open": 1}, "submitted": {"print+reuse:capacity": 28, "powder:capacity": 12, "print:capacity": 4, "sim_open:ok": 1}}
+{"day": 158, "calls": 5, "empty": 0, "proposed": {"print+reuse": 20, "print": 5, "powder": 11}, "submitted": {"print+reuse:capacity": 20, "print:capacity": 5, "powder:capacity": 10, "powder:ok": 1}}
+{"day": 159, "calls": 1, "empty": 0, "proposed": {"print+reuse": 4, "print": 1, "powder": 2}, "submitted": {"print+reuse:capacity": 4, "print:capacity": 1, "powder:capacity": 2}}
+{"day": 160, "calls": 1, "empty": 0, "proposed": {"print+reuse": 4, "print": 1, "powder": 2}, "submitted": {"print+reuse:ok": 2, "print+reuse:capacity": 2, "print:capacity": 1, "powder:capacity": 2}}
+{"day": 161, "calls": 10, "empty": 0, "proposed": {"print+reuse": 28, "print": 15, "powder": 20, "test": 2, "sim_open": 1}, "submitted": {"print+reuse:capacity": 28, "print:capacity": 15, "powder:capacity": 19, "powder:ok": 1, "test:ok": 2, "sim_open:ok": 1}}
+{"day": 162, "calls": 11, "empty": 0, "proposed": {"print": 22, "print+reuse": 33, "powder": 22}, "submitted": {"print:capacity": 22, "print+reuse:capacity": 33, "powder:capacity": 22}}
+{"day": 163, "calls": 10, "empty": 0, "proposed": {"print+reuse": 30, "print": 25, "powder": 27, "sim_open": 1}, "submitted": {"print+reuse:capacity": 30, "print:capacity": 25, "powder:capacity": 26, "powder:ok": 1, "sim_open:ok": 1}}
+{"day": 164, "calls": 9, "empty": 0, "proposed": {"print": 27, "print+reuse": 31, "powder": 20, "sim_open": 1}, "submitted": {"print:capacity": 27, "print+reuse:capacity": 31, "powder:capacity": 19, "powder:ok": 1, "sim_open:ok": 1}}
+{"day": 165, "calls": 8, "empty": 0, "proposed": {"print": 28, "print+reuse": 32, "powder": 16, "sim_open": 1}, "submitted": {"print:capacity": 28, "print+reuse:capacity": 32, "powder:capacity": 16, "sim_open:ok": 1}}
+{"day": 166, "calls": 2, "empty": 0, "proposed": {"print": 8, "print+reuse": 8, "powder": 6}, "submitted": {"print:capacity": 8, "print+reuse:capacity": 8, "powder:capacity": 6}}
+{"day": 167, "calls": 1, "empty": 0, "proposed": {"print": 4, "print+reuse": 4, "powder": 3}, "submitted": {"print:ok": 1, "print+reuse:ok": 1, "print:capacity": 3, "print+reuse:capacity": 3, "powder:capacity": 3}}
+{"day": 168, "calls": 6, "empty": 0, "proposed": {"print": 18, "print+reuse": 18, "powder": 18}, "submitted": {"print:capacity": 18, "print+reuse:capacity": 18, "powder:capacity": 18}}
+{"day": 169, "calls": 8, "empty": 0, "proposed": {"print": 18, "print+reuse": 24, "powder": 24}, "submitted": {"print:capacity": 17, "print+reuse:capacity": 24, "powder:capacity": 23, "print:ok": 1, "powder:ok": 1}}
+{"day": 170, "calls": 10, "empty": 0, "proposed": {"print": 25, "print+reuse": 30, "powder": 30, "sim_open": 1}, "submitted": {"print:capacity": 25, "print+reuse:capacity": 30, "powder:capacity": 30, "sim_open:ok": 1}}
+{"day": 171, "calls": 10, "empty": 0, "proposed": {"print": 30, "print+reuse": 30, "powder": 30}, "submitted": {"print:capacity": 30, "print+reuse:capacity": 30, "powder:capacity": 30}}
+{"day": 172, "calls": 4, "empty": 0, "proposed": {"print": 15, "print+reuse": 12, "powder": 12, "sim_open": 1}, "submitted": {"print:capacity": 15, "print+reuse:capacity": 12, "powder:capacity": 12, "sim_open:ok": 1}}
+{"day": 173, "calls": 1, "empty": 0, "proposed": {"print": 4, "print+reuse": 3, "powder": 3}, "submitted": {"print:capacity": 4, "print+reuse:capacity": 3, "powder:capacity": 3}}
+{"day": 174, "calls": 1, "empty": 0, "proposed": {"print+reuse": 3, "print": 4, "powder": 3}, "submitted": {"print+reuse:ok": 2, "print:capacity": 4, "print+reuse:capacity": 1, "powder:capacity": 3}}
+{"day": 175, "calls": 5, "empty": 0, "proposed": {"print": 20, "print+reuse": 5, "powder": 13, "test": 1}, "submitted": {"print:capacity": 20, "print+reuse:capacity": 5, "powder:capacity": 12, "test:ok": 1, "powder:ok": 1}}
+{"day": 176, "calls": 10, "empty": 0, "proposed": {"print": 32, "print+reuse": 10, "powder": 12}, "submitted": {"print:capacity": 31, "print+reuse:capacity": 10, "powder:capacity": 11, "print:ok": 1, "powder:ok": 1}}
+{"day": 177, "calls": 11, "empty": 0, "proposed": {"print": 33, "print+reuse": 11, "powder": 11}, "submitted": {"print:capacity": 33, "print+reuse:capacity": 11, "powder:capacity": 11}}
+{"day": 178, "calls": 8, "empty": 0, "proposed": {"print": 28, "print+reuse": 8, "powder": 16, "sim_open": 1}, "submitted": {"print:capacity": 28, "print+reuse:capacity": 8, "powder:capacity": 16, "sim_open:ok": 1}}
+{"day": 179, "calls": 7, "empty": 0, "proposed": {"print": 28, "print+reuse": 7, "powder": 21, "test": 1, "sim_open": 1}, "submitted": {"print:capacity": 28, "print+reuse:capacity": 7, "powder:capacity": 21, "test:ok": 1, "sim_open:ok": 1}}
+{"day": 180, "calls": 2, "empty": 0, "proposed": {"print": 8, "print+reuse": 2, "powder": 6}, "submitted": {"print:capacity": 8, "print+reuse:capacity": 2, "powder:capacity": 6}}
+{"day": 181, "calls": 1, "empty": 0, "proposed": {"print": 4, "print+reuse": 1, "powder": 3}, "submitted": {"print:ok": 2, "print+reuse:capacity": 1, "print:capacity": 2, "powder:capacity": 3}}
+{"day": 182, "calls": 10, "empty": 0, "proposed": {"print": 20, "print+reuse": 10, "powder": 30}, "submitted": {"print:capacity": 20, "print+reuse:capacity": 10, "powder:capacity": 28, "powder:ok": 2}}
+{"day": 183, "calls": 10, "empty": 0, "proposed": {"print": 20, "print+reuse": 10, "powder": 30}, "submitted": {"print:capacity": 20, "print+reuse:capacity": 10, "powder:capacity": 30}}
+{"day": 184, "calls": 7, "empty": 0, "proposed": {"print": 14, "print+reuse": 7, "powder": 21}, "submitted": {"print:capacity": 14, "print+reuse:capacity": 7, "powder:capacity": 21}}
+{"day": 185, "calls": 7, "empty": 0, "proposed": {"print+reuse": 7, "print": 14, "powder": 21}, "submitted": {"print+reuse:capacity": 7, "print:capacity": 14, "powder:capacity": 21}}
+{"day": 186, "calls": 5, "empty": 0, "proposed": {"print": 18, "print+reuse": 9, "powder": 8, "sim_open": 2}, "submitted": {"print:capacity": 18, "print+reuse:capacity": 9, "powder:capacity": 7, "powder:ok": 1, "sim_open:ok": 2}}
+{"day": 187, "calls": 1, "empty": 0, "proposed": {"print+reuse": 2, "print": 4, "powder": 1}, "submitted": {"print+reuse:capacity": 2, "print:capacity": 4, "powder:capacity": 1}}
+{"day": 188, "calls": 1, "empty": 0, "proposed": {"print+reuse": 2, "print": 4, "powder": 1}, "submitted": {"print+reuse:capacity": 2, "print:capacity": 4, "powder:capacity": 1}}
+{"day": 189, "calls": 9, "empty": 0, "proposed": {"print+reuse": 18, "print": 36, "powder": 16}, "submitted": {"print+reuse:capacity": 17, "print:capacity": 36, "powder:capacity": 15, "print+reuse:ok": 1, "powder:ok": 1}}
+{"day": 190, "calls": 9, "empty": 0, "proposed": {"print+reuse": 18, "print": 36, "powder": 18}, "submitted": {"print+reuse:capacity": 18, "print:capacity": 36, "powder:capacity": 18}}
+{"day": 191, "calls": 10, "empty": 0, "proposed": {"print+reuse": 20, "print": 40, "powder": 27}, "submitted": {"print+reuse:capacity": 20, "print:capacity": 40, "powder:capacity": 26, "powder:ok": 1}}
+{"day": 192, "calls": 8, "empty": 0, "proposed": {"print+reuse": 16, "print": 36, "powder": 24, "test": 2, "sim_open": 1}, "submitted": {"print+reuse:capacity": 16, "print:capacity": 36, "powder:capacity": 24, "test:ok": 2, "sim_open:ok": 1}}
+{"day": 193, "calls": 8, "empty": 0, "proposed": {"print+reuse": 20, "print": 44, "powder": 20, "sim_open": 1}, "submitted": {"print+reuse:capacity": 20, "print:capacity": 44, "powder:capacity": 20, "sim_open:ok": 1}}
+{"day": 194, "calls": 2, "empty": 0, "proposed": {"print+reuse": 6, "print": 12, "powder": 4}, "submitted": {"print+reuse:capacity": 6, "print:capacity": 12, "powder:capacity": 4}}
+{"day": 195, "calls": 1, "empty": 0, "proposed": {"print+reuse": 3, "print": 6, "powder": 2}, "submitted": {"print+reuse:ok": 1, "print:ok": 2, "print:capacity": 4, "print+reuse:capacity": 2, "powder:capacity": 2}}
+{"day": 196, "calls": 8, "empty": 0, "proposed": {"print+reuse": 16, "print": 36, "powder": 20, "sim_open": 1}, "submitted": {"print+reuse:capacity": 16, "print:capacity": 36, "powder:capacity": 20, "sim_open:ok": 1}}
+{"day": 197, "calls": 9, "empty": 0, "proposed": {"print+reuse": 18, "print": 45, "powder": 27}, "submitted": {"print+reuse:capacity": 18, "print:capacity": 45, "powder:capacity": 27}}
+{"day": 198, "calls": 5, "empty": 0, "proposed": {"print": 29, "print+reuse": 14, "powder": 11, "sim_open": 1}, "submitted": {"print:capacity": 29, "print+reuse:capacity": 14, "powder:capacity": 11, "sim_open:ok": 1}}
+{"day": 199, "calls": 5, "empty": 0, "proposed": {"print+reuse": 15, "print": 30, "powder": 14}, "submitted": {"print+reuse:capacity": 15, "print:capacity": 30, "powder:capacity": 14}}
+{"day": 200, "calls": 2, "empty": 0, "proposed": {"print+reuse": 6, "print": 12, "powder": 6}, "submitted": {"print+reuse:capacity": 6, "print:capacity": 12, "powder:capacity": 5, "powder:ok": 1}}
+{"day": 201, "calls": 1, "empty": 0, "proposed": {"print+reuse": 3, "print": 6, "powder": 3}, "submitted": {"print+reuse:capacity": 3, "print:capacity": 6, "powder:capacity": 3}}
+{"day": 202, "calls": 1, "empty": 0, "proposed": {"print+reuse": 3, "print": 6, "powder": 3}, "submitted": {"print+reuse:ok": 1, "print:capacity": 6, "print+reuse:capacity": 2, "powder:capacity": 3}}
+{"day": 203, "calls": 9, "empty": 0, "proposed": {"print+reuse": 18, "print": 54, "powder": 22, "test": 1}, "submitted": {"print+reuse:capacity": 18, "print:capacity": 54, "powder:capacity": 21, "test:ok": 1, "powder:ok": 1}}
+{"day": 204, "calls": 8, "empty": 0, "proposed": {"print": 48, "print+reuse": 16, "powder": 16}, "submitted": {"print:capacity": 48, "print+reuse:capacity": 16, "powder:capacity": 16}}
+{"day": 205, "calls": 7, "empty": 0, "proposed": {"print": 42, "print+reuse": 14, "powder": 14}, "submitted": {"print:capacity": 42, "print+reuse:capacity": 14, "powder:capacity": 14}}
+{"day": 206, "calls": 5, "empty": 0, "proposed": {"print+reuse": 10, "print": 30, "powder": 10}, "submitted": {"print+reuse:capacity": 10, "print:capacity": 30, "powder:capacity": 10}}
+{"day": 207, "calls": 6, "empty": 0, "proposed": {"print": 40, "print+reuse": 12, "powder": 17, "sim_open": 1}, "submitted": {"print:capacity": 40, "print+reuse:capacity": 12, "powder:ok": 1, "powder:capacity": 16, "sim_open:ok": 1}}
+{"day": 208, "calls": 2, "empty": 0, "proposed": {"print": 14, "print+reuse": 4, "powder": 6}, "submitted": {"print:capacity": 14, "print+reuse:capacity": 4, "powder:capacity": 6}}
+{"day": 209, "calls": 1, "empty": 0, "proposed": {"print": 7, "print+reuse": 2, "powder": 3}, "submitted": {"print:ok": 1, "print:capacity": 6, "print+reuse:capacity": 2, "powder:capacity": 3}}
+{"day": 210, "calls": 9, "empty": 0, "proposed": {"print": 54, "print+reuse": 18, "powder": 24}, "submitted": {"print:capacity": 54, "print+reuse:capacity": 18, "powder:capacity": 23, "powder:ok": 1}}
+{"day": 211, "calls": 10, "empty": 0, "proposed": {"print": 52, "print+reuse": 20, "powder": 24}, "submitted": {"print:capacity": 51, "print+reuse:capacity": 20, "powder:capacity": 22, "print:ok": 1, "powder:ok": 2}}
+{"day": 212, "calls": 11, "empty": 0, "proposed": {"print": 67, "print+reuse": 22, "powder": 33, "test": 1, "sim_open": 2}, "submitted": {"print:capacity": 67, "print+reuse:capacity": 22, "powder:capacity": 33, "test:ok": 1, "sim_open:ok": 2}}
+{"day": 213, "calls": 6, "empty": 0, "proposed": {"print+reuse": 12, "print": 44, "powder": 18, "sim_open": 1}, "submitted": {"print+reuse:capacity": 12, "print:capacity": 44, "powder:capacity": 18, "sim_open:ok": 1}}
+{"day": 214, "calls": 6, "empty": 0, "proposed": {"print+reuse": 12, "print": 48, "powder": 18, "test": 1}, "submitted": {"print+reuse:capacity": 12, "print:capacity": 48, "powder:capacity": 18, "test:ok": 1}}
+{"day": 215, "calls": 1, "empty": 0, "proposed": {"print+reuse": 2, "print": 8, "powder": 3}, "submitted": {"print+reuse:capacity": 2, "print:capacity": 8, "powder:capacity": 3}}
+{"day": 216, "calls": 1, "empty": 0, "proposed": {"print": 8, "print+reuse": 2, "powder": 3}, "submitted": {"print:ok": 1, "print:capacity": 7, "print+reuse:capacity": 2, "powder:capacity": 3}}
+{"day": 217, "calls": 8, "empty": 0, "proposed": {"print+reuse": 16, "print": 56, "powder": 24}, "submitted": {"print+reuse:capacity": 16, "print:capacity": 56, "powder:capacity": 24}}
+{"day": 218, "calls": 10, "empty": 0, "proposed": {"print+reuse": 13, "print": 70, "powder": 30}, "submitted": {"print+reuse:capacity": 12, "print:capacity": 70, "powder:capacity": 29, "print+reuse:ok": 1, "powder:ok": 1}}
+{"day": 219, "calls": 10, "empty": 0, "proposed": {"print": 70, "print+reuse": 10, "powder": 30}, "submitted": {"print:capacity": 70, "print+reuse:capacity": 10, "powder:capacity": 30}}
+{"day": 220, "calls": 9, "empty": 0, "proposed": {"print": 71, "print+reuse": 9, "powder": 27, "test": 1, "sim_open": 2}, "submitted": {"print:capacity": 71, "print+reuse:capacity": 9, "powder:capacity": 27, "test:ok": 1, "sim_open:ok": 2}}
+{"day": 221, "calls": 7, "empty": 0, "proposed": {"print": 63, "print+reuse": 7, "powder": 18}, "submitted": {"print:capacity": 63, "print+reuse:capacity": 7, "powder:capacity": 17, "powder:ok": 1}}
+{"day": 222, "calls": 2, "empty": 0, "proposed": {"print": 18, "print+reuse": 2, "powder": 4}, "submitted": {"print:capacity": 18, "print+reuse:capacity": 2, "powder:capacity": 4}}
+{"day": 223, "calls": 1, "empty": 0, "proposed": {"print": 9, "print+reuse": 1, "powder": 2}, "submitted": {"print:ok": 2, "print:capacity": 7, "print+reuse:capacity": 1, "powder:capacity": 2}}
+{"day": 224, "calls": 8, "empty": 0, "proposed": {"print": 56, "print+reuse": 8, "powder": 17}, "submitted": {"print:capacity": 56, "print+reuse:capacity": 8, "powder:capacity": 16, "powder:ok": 1}}
+{"day": 225, "calls": 10, "empty": 0, "proposed": {"print": 62, "print+reuse": 10, "powder": 24}, "submitted": {"print:capacity": 61, "print+reuse:capacity": 10, "powder:capacity": 23, "print:ok": 1, "powder:ok": 1}}
+{"day": 226, "calls": 10, "empty": 0, "proposed": {"print": 60, "print+reuse": 10, "powder": 30}, "submitted": {"print:capacity": 60, "print+reuse:capacity": 10, "powder:capacity": 30}}
+{"day": 227, "calls": 10, "empty": 0, "proposed": {"print": 75, "print+reuse": 10, "powder": 28, "test": 1, "sim_open": 3}, "submitted": {"print:capacity": 75, "print+reuse:capacity": 10, "powder:capacity": 27, "test:ok": 1, "sim_open:ok": 3, "powder:ok": 1}}
+{"day": 228, "calls": 8, "empty": 0, "proposed": {"print": 72, "print+reuse": 8, "powder": 21, "test": 1}, "submitted": {"print:capacity": 72, "print+reuse:capacity": 8, "powder:capacity": 21, "test:ok": 1}}
+{"day": 229, "calls": 2, "empty": 0, "proposed": {"print": 18, "print+reuse": 2, "powder": 6}, "submitted": {"print:capacity": 18, "print+reuse:capacity": 2, "powder:capacity": 6}}
+{"day": 230, "calls": 1, "empty": 0, "proposed": {"print": 9, "print+reuse": 1, "powder": 3}, "submitted": {"print:capacity": 9, "print+reuse:capacity": 1, "powder:capacity": 3}}
+{"day": 231, "calls": 7, "empty": 0, "proposed": {"print": 63, "print+reuse": 7, "powder": 21}, "submitted": {"print:capacity": 63, "print+reuse:capacity": 7, "powder:capacity": 21}}
+{"day": 232, "calls": 7, "empty": 0, "proposed": {"print": 58, "print+reuse": 7, "powder": 21}, "submitted": {"print:capacity": 57, "print+reuse:capacity": 7, "powder:capacity": 20, "print:ok": 1, "powder:ok": 1}}
+{"day": 233, "calls": 10, "empty": 0, "proposed": {"print": 80, "print+reuse": 10, "powder": 30}, "submitted": {"print:capacity": 80, "print+reuse:capacity": 10, "powder:capacity": 30}}
+{"day": 234, "calls": 8, "empty": 0, "proposed": {"print": 68, "print+reuse": 8, "powder": 24, "sim_open": 1}, "submitted": {"print:capacity": 68, "print+reuse:capacity": 8, "powder:capacity": 24, "sim_open:ok": 1}}
+{"day": 235, "calls": 6, "empty": 0, "proposed": {"print": 58, "print+reuse": 6, "powder": 18, "test": 1, "sim_open": 1}, "submitted": {"print:capacity": 58, "print+reuse:capacity": 6, "powder:capacity": 18, "test:ok": 1, "sim_open:ok": 1}}
+{"day": 236, "calls": 1, "empty": 0, "proposed": {"print": 10, "print+reuse": 1, "powder": 3}, "submitted": {"print:capacity": 10, "print+reuse:capacity": 1, "powder:capacity": 3}}
+{"day": 237, "calls": 1, "empty": 0, "proposed": {"print": 10, "print+reuse": 1, "powder": 3}, "submitted": {"print:ok": 1, "print:capacity": 9, "print+reuse:capacity": 1, "powder:capacity": 3}}
+{"day": 238, "calls": 5, "empty": 0, "proposed": {"print": 45, "print+reuse": 5, "powder": 15}, "submitted": {"print:capacity": 45, "print+reuse:capacity": 5, "powder:capacity": 15}}
+{"day": 239, "calls": 3, "empty": 0, "proposed": {"print": 26, "print+reuse": 3, "powder": 9}, "submitted": {"print:capacity": 25, "print+reuse:capacity": 3, "powder:capacity": 8, "print:ok": 1, "powder:ok": 1}}

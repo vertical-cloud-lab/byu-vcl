@@ -1,0 +1,7 @@
+4 onr_cu GA 0 0.78079 evals 3476
+4 onr_cu GA 1 0.78228 evals 5955
+4 onr_cu GA 2 0.78232 evals 8442
+4 onr_cu climb 0 0.78232 -> 0.78233
+4 onr_cu climb 1 0.72798 -> 0.77984
+4 onr_cu climb 2 0.65999 -> 0.77923
+done 4 onr_cu 0.78233 cpu 34.6 refs 9.4

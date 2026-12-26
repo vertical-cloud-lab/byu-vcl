@@ -1,0 +1,3077 @@
+{
+ "method": "(``search``), for one truth seed and campaign (the truth is the seed's; the lab plays no part):\n\n* the space is the planners' own (``acqopt.Domain``: every element bound, the 0.05 wt% floor, the element counts, the\n  caps and copper's rules, every atomizer and print or deposit setting between its limits);\n* a design's value is its true utility as ``oracle.true_utility`` scores it (the campaign's own score of a part made\n  from a lot atomized at the true liquidus plus the design's superheat), at the design's own settings, averaged over\n  ``K`` atomizer draws with common random numbers (the atomizer's draws move a design's utility by about 1e-5);\n* the search: ``acqopt``'s GA (the planners' own operators, every limit exact) restarted ``N_GA`` times, each seeded\n  with a different share of the starts (every finished run's best part at that seed, from every arm and lab of rounds\n  7 and 8 and issue 605, at its own settings; round 7's oracle design at its best setting; the reference alloys; the\n  best of ``N_RANDOM`` random designs with random settings), then a local climb from the best designs found\n  (``climb``: random moves of the amounts and settings that shrink when they stop paying, settings pushed to their\n  limits, elements switched off);\n* the targets as round 7 defines them: T1 the best reference alloy at its best settings (now searched the same way,\n  every setting free, the composition fixed), T2 halfway from T1 to the oracle.\n\nCopper's 1,250 degC liquidus cap (round 8's ``CU_LIQUIDUS_CAP``, a limit of the planners' search on the open CALPHAD\nnode) is not a limit here: an oracle without it is at least as high, which is what \"no run above it\" needs; the\nreport says whether each copper oracle sits under the cap.",
+ "seeds": {
+  "0": {
+   "flaime_al": {
+    "T1": 0.7779,
+    "oracle": 0.8977,
+    "T2": 0.8378,
+    "sota": "Al-Mn-Cr-Zr",
+    "references": {
+     "AlSi10Mg": {
+      "utility": 0.44435,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 245.1324,
+       "amplitude": 1.0,
+       "P_W": 178.2645,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Mn-Cr-Zr": {
+      "utility": 0.77788,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 243.4567,
+       "amplitude": 1.0,
+       "P_W": 199.7176,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Zr": {
+      "utility": 0.42435,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 232.0157,
+       "amplitude": 1.0,
+       "P_W": 235.9263,
+       "v_mm_s": 1374.8411,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 200.0
+      }
+     },
+     "Scalmalloy": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 122.1441,
+       "pour_mbar": 342.1577,
+       "amplitude": 0.8277,
+       "P_W": 195.7581,
+       "v_mm_s": 232.7599,
+       "h_um": 88.5907,
+       "t_um": 43.654,
+       "T0_C": 138.0143
+      }
+     }
+    },
+    "oracle_design": {
+     "Mn": 0.46834,
+     "Cr": 0.0,
+     "Zr": 0.46633,
+     "Mg": 0.05,
+     "Si": 0.0,
+     "Cu": 0.0,
+     "Ti": 0.0,
+     "Fe": 0.40739,
+     "Ni": 0.0,
+     "Ce": 0.0,
+     "Sc": 0.0,
+     "Li": 1.88187,
+     "Er": 0.10384,
+     "Zn": 0.0,
+     "Sn": 0.0,
+     "superheat_K": 111.70582,
+     "pour_mbar": 198.13988,
+     "amplitude": 1.0,
+     "P_W": 230.42888,
+     "v_mm_s": 2000.0,
+     "h_um": 60.0,
+     "t_um": 20.0,
+     "T0_C": 35.7282
+    },
+    "open_liquidus_C": null,
+    "old": {
+     "T1": 0.7723,
+     "oracle": 0.8714,
+     "T2": 0.8219,
+     "sota": "Al-Mn-Cr-Zr"
+    },
+    "best_run": {
+     "u": 0.8505,
+     "run": "round 8 vertical gpbo7"
+    },
+    "search": {
+     "evals": 15221,
+     "cpu_s": 36.4,
+     "references_cpu_s": 5.3,
+     "budget": {
+      "N_RANDOM": 2000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 60,
+      "CLIMB_STEPS": 600,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.89712,
+       "evals": 3839
+      },
+      {
+       "restart": 1,
+       "value": 0.89757,
+       "evals": 3839
+      },
+      {
+       "restart": 2,
+       "value": 0.89763,
+       "evals": 3838
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.89763,
+       "end": 0.89767
+      },
+      {
+       "start": 0.8975,
+       "end": 0.89764
+      },
+      {
+       "start": 0.85053,
+       "end": 0.86905
+      }
+     ]
+    }
+   },
+   "onr_cu": {
+    "T1": 0.5835,
+    "oracle": 0.7599,
+    "T2": 0.6717,
+    "sota": "C95800 NAB",
+    "references": {
+     "C71500 70-30 Cu-Ni": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 123.2973,
+       "pour_mbar": 110.8384,
+       "amplitude": 0.3,
+       "P_W": 1000.0,
+       "v_mm_min": 1180.4537,
+       "feed_g_min": 12.0
+      }
+     },
+     "C70600 90-10 Cu-Ni": {
+      "utility": 0.45503,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 200.0,
+       "v_mm_min": 1500.0,
+       "feed_g_min": 4.6204
+      }
+     },
+     "C95800 NAB": {
+      "utility": 0.58351,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 1000.0,
+       "v_mm_min": 200.0,
+       "feed_g_min": 4.1659
+      }
+     }
+    },
+    "oracle_design": {
+     "Ni": 7.00263,
+     "Al": 7.95994,
+     "Fe": 1.63993,
+     "Mn": 0.0,
+     "Cr": 0.0,
+     "Si": 0.0,
+     "Nb": 0.0,
+     "Ti": 0.12384,
+     "superheat_K": 50.1449,
+     "pour_mbar": 396.83608,
+     "amplitude": 0.30478,
+     "P_W": 200.0,
+     "v_mm_min": 1500.0,
+     "feed_g_min": 3.13225
+    },
+    "open_liquidus_C": 1106.2,
+    "old": {
+     "T1": 0.5692,
+     "oracle": 0.7577,
+     "T2": 0.6634,
+     "sota": "C95800 NAB"
+    },
+    "best_run": {
+     "u": 0.0,
+     "run": "round 7 conventional gpbo7"
+    },
+    "search": {
+     "evals": 12370,
+     "cpu_s": 41.6,
+     "references_cpu_s": 9.2,
+     "budget": {
+      "N_RANDOM": 2000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 60,
+      "CLIMB_STEPS": 600,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.7583,
+       "evals": 3840
+      },
+      {
+       "restart": 1,
+       "value": 0.7598,
+       "evals": 3839
+      },
+      {
+       "restart": 2,
+       "value": 0.75988,
+       "evals": 3838
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.75988,
+       "end": 0.75992
+      },
+      {
+       "start": 0.75814,
+       "end": 0.75985
+      },
+      {
+       "start": 0.68809,
+       "end": 0.7542
+      }
+     ]
+    }
+   }
+  },
+  "1": {
+   "flaime_al": {
+    "T1": 0.7425,
+    "oracle": 0.8896,
+    "T2": 0.816,
+    "sota": "Al-Mn-Cr-Zr",
+    "references": {
+     "AlSi10Mg": {
+      "utility": 0.44536,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 249.5047,
+       "amplitude": 1.0,
+       "P_W": 173.3117,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Mn-Cr-Zr": {
+      "utility": 0.74246,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 249.2732,
+       "amplitude": 1.0,
+       "P_W": 202.6359,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Zr": {
+      "utility": 0.42061,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 249.7625,
+       "amplitude": 1.0,
+       "P_W": 241.9224,
+       "v_mm_s": 1514.6898,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 200.0
+      }
+     },
+     "Scalmalloy": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 186.4254,
+       "pour_mbar": 400.0,
+       "amplitude": 0.7441,
+       "P_W": 328.7595,
+       "v_mm_s": 1799.2707,
+       "h_um": 124.8565,
+       "t_um": 23.3565,
+       "T0_C": 63.4344
+      }
+     }
+    },
+    "oracle_design": {
+     "Mn": 2.39196,
+     "Cr": 0.0,
+     "Zr": 0.0,
+     "Mg": 0.0,
+     "Si": 0.0,
+     "Cu": 0.0,
+     "Ti": 0.36229,
+     "Fe": 0.0,
+     "Ni": 0.0,
+     "Ce": 0.0,
+     "Sc": 0.0,
+     "Li": 1.06662,
+     "Er": 0.0,
+     "Zn": 0.0,
+     "Sn": 0.05,
+     "superheat_K": 132.85884,
+     "pour_mbar": 182.25467,
+     "amplitude": 1.0,
+     "P_W": 159.3338,
+     "v_mm_s": 2000.0,
+     "h_um": 60.0,
+     "t_um": 20.01497,
+     "T0_C": 200.0
+    },
+    "open_liquidus_C": null,
+    "old": {
+     "T1": 0.7375,
+     "oracle": 0.8252,
+     "T2": 0.7813,
+     "sota": "Al-Mn-Cr-Zr"
+    },
+    "best_run": {
+     "u": 0.8629,
+     "run": "issue 605 vertical gpbo7"
+    },
+    "search": {
+     "evals": 57330,
+     "cpu_s": 139.3,
+     "references_cpu_s": 11.6,
+     "budget": {
+      "N_RANDOM": 6000,
+      "N_GA": 4,
+      "GA_POP": 96,
+      "GA_GENS": 120,
+      "CLIMB_STEPS": 1500,
+      "TOP_CLIMB": 4,
+      "name": "big",
+      "references": {
+       "n_random": 600,
+       "steps": 1200
+      }
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.87015,
+       "evals": 11508
+      },
+      {
+       "restart": 1,
+       "value": 0.8705,
+       "evals": 11518
+      },
+      {
+       "restart": 2,
+       "value": 0.88917,
+       "evals": 11518
+      },
+      {
+       "restart": 3,
+       "value": 0.8895,
+       "evals": 11517
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.8895,
+       "end": 0.88964
+      },
+      {
+       "start": 0.8705,
+       "end": 0.87093
+      },
+      {
+       "start": 0.81672,
+       "end": 0.82411
+      },
+      {
+       "start": 0.81205,
+       "end": 0.86545
+      }
+     ]
+    }
+   },
+   "onr_cu": {
+    "T1": 0.5505,
+    "oracle": 0.7913,
+    "T2": 0.6709,
+    "sota": "C95800 NAB",
+    "references": {
+     "C71500 70-30 Cu-Ni": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 184.5687,
+       "amplitude": 0.6645,
+       "P_W": 252.9043,
+       "v_mm_min": 1364.0688,
+       "feed_g_min": 6.1312
+      }
+     },
+     "C70600 90-10 Cu-Ni": {
+      "utility": 0.37633,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 200.0,
+       "v_mm_min": 1500.0,
+       "feed_g_min": 4.7845
+      }
+     },
+     "C95800 NAB": {
+      "utility": 0.55048,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 1000.0,
+       "v_mm_min": 200.0,
+       "feed_g_min": 4.2431
+      }
+     }
+    },
+    "oracle_design": {
+     "Ni": 8.32442,
+     "Al": 6.80835,
+     "Fe": 1.70678,
+     "Mn": 0.48342,
+     "Cr": 0.0,
+     "Si": 0.0,
+     "Nb": 0.0,
+     "Ti": 0.5,
+     "superheat_K": 50.0,
+     "pour_mbar": 400.0,
+     "amplitude": 0.3,
+     "P_W": 200.0,
+     "v_mm_min": 1500.0,
+     "feed_g_min": 2.99324
+    },
+    "open_liquidus_C": 1115.5,
+    "old": {
+     "T1": 0.5429,
+     "oracle": 0.7886,
+     "T2": 0.6657,
+     "sota": "C95800 NAB"
+    },
+    "best_run": {
+     "u": 0.618,
+     "run": "round 8 vertical gpbo"
+    },
+    "search": {
+     "evals": 9593,
+     "cpu_s": 44.4,
+     "references_cpu_s": 8.3,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.78889,
+       "evals": 3200
+      },
+      {
+       "restart": 1,
+       "value": 0.78925,
+       "evals": 3199
+      },
+      {
+       "restart": 2,
+       "value": 0.79114,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.79114,
+       "end": 0.79128
+      },
+      {
+       "start": 0.77644,
+       "end": 0.78657
+      },
+      {
+       "start": 0.64579,
+       "end": 0.6896
+      }
+     ]
+    }
+   }
+  },
+  "2": {
+   "flaime_al": {
+    "T1": 0.7621,
+    "oracle": 0.883,
+    "T2": 0.8225,
+    "sota": "Al-Mn-Cr-Zr",
+    "references": {
+     "AlSi10Mg": {
+      "utility": 0.44004,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 232.158,
+       "amplitude": 1.0,
+       "P_W": 185.2812,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Mn-Cr-Zr": {
+      "utility": 0.76205,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 181.0794,
+       "amplitude": 1.0,
+       "P_W": 203.1506,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Zr": {
+      "utility": 0.53947,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 222.6557,
+       "amplitude": 1.0,
+       "P_W": 267.0672,
+       "v_mm_s": 1817.2125,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 200.0
+      }
+     },
+     "Scalmalloy": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 182.1926,
+       "pour_mbar": 338.0517,
+       "amplitude": 1.0,
+       "P_W": 100.2165,
+       "v_mm_s": 1004.9557,
+       "h_um": 114.7558,
+       "t_um": 33.2626,
+       "T0_C": 186.9625
+      }
+     }
+    },
+    "oracle_design": {
+     "Mn": 1.65474,
+     "Cr": 0.0,
+     "Zr": 0.67349,
+     "Mg": 0.0,
+     "Si": 0.0,
+     "Cu": 0.0,
+     "Ti": 0.0,
+     "Fe": 0.21418,
+     "Ni": 0.0,
+     "Ce": 0.0,
+     "Sc": 0.0,
+     "Li": 1.96293,
+     "Er": 0.0,
+     "Zn": 0.0,
+     "Sn": 0.0,
+     "superheat_K": 106.65762,
+     "pour_mbar": 211.58682,
+     "amplitude": 1.0,
+     "P_W": 229.93415,
+     "v_mm_s": 2000.0,
+     "h_um": 60.0,
+     "t_um": 20.0,
+     "T0_C": 47.71961
+    },
+    "open_liquidus_C": null,
+    "old": {
+     "T1": 0.7564,
+     "oracle": 0.8714,
+     "T2": 0.8139,
+     "sota": "Al-Mn-Cr-Zr"
+    },
+    "best_run": {
+     "u": 0.8332,
+     "run": "round 8 vertical gpbo7"
+    },
+    "search": {
+     "evals": 11702,
+     "cpu_s": 27.2,
+     "references_cpu_s": 5.2,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.88231,
+       "evals": 3199
+      },
+      {
+       "restart": 1,
+       "value": 0.88294,
+       "evals": 3198
+      },
+      {
+       "restart": 2,
+       "value": 0.88295,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.88295,
+       "end": 0.883
+      },
+      {
+       "start": 0.8823,
+       "end": 0.88289
+      },
+      {
+       "start": 0.85019,
+       "end": 0.88225
+      }
+     ]
+    }
+   },
+   "onr_cu": {
+    "T1": 0.608,
+    "oracle": 0.764,
+    "T2": 0.686,
+    "sota": "C95800 NAB",
+    "references": {
+     "C71500 70-30 Cu-Ni": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 74.6501,
+       "pour_mbar": 273.3364,
+       "amplitude": 0.6916,
+       "P_W": 966.1326,
+       "v_mm_min": 497.6554,
+       "feed_g_min": 12.0
+      }
+     },
+     "C70600 90-10 Cu-Ni": {
+      "utility": 0.42473,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 200.0,
+       "v_mm_min": 1500.0,
+       "feed_g_min": 4.9986
+      }
+     },
+     "C95800 NAB": {
+      "utility": 0.608,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 1000.0,
+       "v_mm_min": 200.0,
+       "feed_g_min": 3.9348
+      }
+     }
+    },
+    "oracle_design": {
+     "Ni": 7.08404,
+     "Al": 6.07213,
+     "Fe": 1.6245,
+     "Mn": 0.0,
+     "Cr": 0.0,
+     "Si": 0.0,
+     "Nb": 0.0,
+     "Ti": 0.30565,
+     "superheat_K": 50.0,
+     "pour_mbar": 400.0,
+     "amplitude": 0.3,
+     "P_W": 200.0,
+     "v_mm_min": 1500.0,
+     "feed_g_min": 3.35512
+    },
+    "open_liquidus_C": 1100.4,
+    "old": {
+     "T1": 0.5921,
+     "oracle": 0.7621,
+     "T2": 0.6771,
+     "sota": "C95800 NAB"
+    },
+    "best_run": {
+     "u": 0.281,
+     "run": "round 8 vertical gpbo7"
+    },
+    "search": {
+     "evals": 10026,
+     "cpu_s": 35.1,
+     "references_cpu_s": 9.2,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.76226,
+       "evals": 3200
+      },
+      {
+       "restart": 1,
+       "value": 0.76371,
+       "evals": 3199
+      },
+      {
+       "restart": 2,
+       "value": 0.76401,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.76401,
+       "end": 0.76402
+      },
+      {
+       "start": 0.71019,
+       "end": 0.76158
+      },
+      {
+       "start": 0.7036,
+       "end": 0.74905
+      }
+     ]
+    }
+   }
+  },
+  "3": {
+   "flaime_al": {
+    "T1": 0.842,
+    "oracle": 0.8998,
+    "T2": 0.8709,
+    "sota": "Al-Mn-Cr-Zr",
+    "references": {
+     "AlSi10Mg": {
+      "utility": 0.44506,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 246.4719,
+       "amplitude": 1.0,
+       "P_W": 184.2622,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Mn-Cr-Zr": {
+      "utility": 0.84201,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 249.9004,
+       "amplitude": 1.0,
+       "P_W": 207.6322,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Zr": {
+      "utility": 0.59252,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 222.0387,
+       "amplitude": 1.0,
+       "P_W": 227.9183,
+       "v_mm_s": 1397.1714,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 200.0
+      }
+     },
+     "Scalmalloy": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 99.7817,
+       "pour_mbar": 136.7244,
+       "amplitude": 0.4222,
+       "P_W": 252.5109,
+       "v_mm_s": 1519.3804,
+       "h_um": 60.0,
+       "t_um": 34.3855,
+       "T0_C": 64.581
+      }
+     }
+    },
+    "oracle_design": {
+     "Mn": 1.75448,
+     "Cr": 0.08242,
+     "Zr": 0.43937,
+     "Mg": 0.0,
+     "Si": 0.0,
+     "Cu": 0.0,
+     "Ti": 0.09485,
+     "Fe": 0.13461,
+     "Ni": 0.0,
+     "Ce": 0.0,
+     "Sc": 0.0,
+     "Li": 1.02915,
+     "Er": 0.08859,
+     "Zn": 0.0,
+     "Sn": 0.0,
+     "superheat_K": 50.0,
+     "pour_mbar": 201.57533,
+     "amplitude": 1.0,
+     "P_W": 214.61162,
+     "v_mm_s": 2000.0,
+     "h_um": 60.0,
+     "t_um": 20.0,
+     "T0_C": 38.88203
+    },
+    "open_liquidus_C": null,
+    "old": {
+     "T1": 0.837,
+     "oracle": 0.8989,
+     "T2": 0.8679,
+     "sota": "Al-Mn-Cr-Zr"
+    },
+    "best_run": {
+     "u": 0.8621,
+     "run": "round 7 vertical gpbo7"
+    },
+    "search": {
+     "evals": 11731,
+     "cpu_s": 27.3,
+     "references_cpu_s": 5.2,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.89273,
+       "evals": 3200
+      },
+      {
+       "restart": 1,
+       "value": 0.89353,
+       "evals": 3199
+      },
+      {
+       "restart": 2,
+       "value": 0.89866,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.89866,
+       "end": 0.89975
+      },
+      {
+       "start": 0.89353,
+       "end": 0.89374
+      },
+      {
+       "start": 0.89043,
+       "end": 0.89106
+      }
+     ]
+    }
+   },
+   "onr_cu": {
+    "T1": 0.655,
+    "oracle": 0.7777,
+    "T2": 0.7164,
+    "sota": "C95800 NAB",
+    "references": {
+     "C71500 70-30 Cu-Ni": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 141.1905,
+       "pour_mbar": 101.3149,
+       "amplitude": 0.3125,
+       "P_W": 200.0,
+       "v_mm_min": 200.0,
+       "feed_g_min": 7.6162
+      }
+     },
+     "C70600 90-10 Cu-Ni": {
+      "utility": 0.41999,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 200.0,
+       "v_mm_min": 1500.0,
+       "feed_g_min": 4.9802
+      }
+     },
+     "C95800 NAB": {
+      "utility": 0.65504,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 1000.0,
+       "v_mm_min": 200.0,
+       "feed_g_min": 4.129
+      }
+     }
+    },
+    "oracle_design": {
+     "Ni": 7.05003,
+     "Al": 7.95244,
+     "Fe": 1.65709,
+     "Mn": 0.0,
+     "Cr": 0.0,
+     "Si": 0.0,
+     "Nb": 0.0,
+     "Ti": 0.14836,
+     "superheat_K": 50.0,
+     "pour_mbar": 400.0,
+     "amplitude": 0.3,
+     "P_W": 200.0,
+     "v_mm_min": 1500.0,
+     "feed_g_min": 3.19871
+    },
+    "open_liquidus_C": 1108.3,
+    "old": {
+     "T1": 0.6435,
+     "oracle": 0.7748,
+     "T2": 0.7091,
+     "sota": "C95800 NAB"
+    },
+    "best_run": {
+     "u": 0.7346,
+     "run": "round 8 vertical gpbo7"
+    },
+    "search": {
+     "evals": 9405,
+     "cpu_s": 36.0,
+     "references_cpu_s": 8.3,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.7762,
+       "evals": 3200
+      },
+      {
+       "restart": 1,
+       "value": 0.77711,
+       "evals": 3199
+      },
+      {
+       "restart": 2,
+       "value": 0.77766,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.77766,
+       "end": 0.77768
+      },
+      {
+       "start": 0.73489,
+       "end": 0.77562
+      },
+      {
+       "start": 0.68513,
+       "end": 0.74806
+      }
+     ]
+    }
+   }
+  },
+  "4": {
+   "flaime_al": {
+    "T1": 0.7819,
+    "oracle": 0.8775,
+    "T2": 0.8297,
+    "sota": "Al-Mn-Cr-Zr",
+    "references": {
+     "AlSi10Mg": {
+      "utility": 0.45035,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 233.6901,
+       "amplitude": 1.0,
+       "P_W": 180.1953,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Mn-Cr-Zr": {
+      "utility": 0.78187,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 207.4462,
+       "amplitude": 1.0,
+       "P_W": 204.6706,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Zr": {
+      "utility": 0.57593,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 238.0659,
+       "amplitude": 1.0,
+       "P_W": 225.8863,
+       "v_mm_s": 1307.2997,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 200.0
+      }
+     },
+     "Scalmalloy": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 112.3677,
+       "pour_mbar": 400.0,
+       "amplitude": 0.9771,
+       "P_W": 400.0,
+       "v_mm_s": 406.7195,
+       "h_um": 71.4487,
+       "t_um": 40.5935,
+       "T0_C": 80.4738
+      }
+     }
+    },
+    "oracle_design": {
+     "Mn": 1.58092,
+     "Cr": 0.0698,
+     "Zr": 0.48078,
+     "Mg": 0.0,
+     "Si": 0.0,
+     "Cu": 0.0,
+     "Ti": 0.0,
+     "Fe": 0.5,
+     "Ni": 0.0,
+     "Ce": 0.0,
+     "Sc": 0.0,
+     "Li": 1.98784,
+     "Er": 0.0,
+     "Zn": 0.0,
+     "Sn": 0.09407,
+     "superheat_K": 83.16041,
+     "pour_mbar": 170.64941,
+     "amplitude": 1.0,
+     "P_W": 167.37708,
+     "v_mm_s": 2000.0,
+     "h_um": 60.0,
+     "t_um": 20.0,
+     "T0_C": 177.22325
+    },
+    "open_liquidus_C": null,
+    "old": null,
+    "best_run": null,
+    "search": {
+     "evals": 11651,
+     "cpu_s": 27.4,
+     "references_cpu_s": 5.5,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.87604,
+       "evals": 3200
+      },
+      {
+       "restart": 1,
+       "value": 0.87736,
+       "evals": 3199
+      },
+      {
+       "restart": 2,
+       "value": 0.87753,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.87753,
+       "end": 0.87755
+      },
+      {
+       "start": 0.87604,
+       "end": 0.87667
+      },
+      {
+       "start": 0.83899,
+       "end": 0.87613
+      }
+     ]
+    }
+   },
+   "onr_cu": {
+    "T1": 0.6138,
+    "oracle": 0.7823,
+    "T2": 0.698,
+    "sota": "C95800 NAB",
+    "references": {
+     "C71500 70-30 Cu-Ni": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 162.3221,
+       "pour_mbar": 358.1404,
+       "amplitude": 0.8945,
+       "P_W": 1000.0,
+       "v_mm_min": 455.9046,
+       "feed_g_min": 7.4222
+      }
+     },
+     "C70600 90-10 Cu-Ni": {
+      "utility": 0.42203,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 200.0,
+       "v_mm_min": 1500.0,
+       "feed_g_min": 4.6867
+      }
+     },
+     "C95800 NAB": {
+      "utility": 0.61376,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 396.0441,
+       "amplitude": 0.3,
+       "P_W": 1000.0,
+       "v_mm_min": 200.0,
+       "feed_g_min": 4.2117
+      }
+     }
+    },
+    "oracle_design": {
+     "Ni": 7.65881,
+     "Al": 7.79208,
+     "Fe": 1.72336,
+     "Mn": 0.0,
+     "Cr": 0.0,
+     "Si": 0.0,
+     "Nb": 0.0,
+     "Ti": 0.05,
+     "superheat_K": 50.0,
+     "pour_mbar": 400.0,
+     "amplitude": 0.3,
+     "P_W": 200.0,
+     "v_mm_min": 1500.0,
+     "feed_g_min": 3.09472
+    },
+    "open_liquidus_C": 1104.0,
+    "old": null,
+    "best_run": null,
+    "search": {
+     "evals": 9507,
+     "cpu_s": 34.6,
+     "references_cpu_s": 9.4,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.78079,
+       "evals": 3200
+      },
+      {
+       "restart": 1,
+       "value": 0.78228,
+       "evals": 3199
+      },
+      {
+       "restart": 2,
+       "value": 0.78232,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.78232,
+       "end": 0.78233
+      },
+      {
+       "start": 0.72798,
+       "end": 0.77984
+      },
+      {
+       "start": 0.65999,
+       "end": 0.77923
+      }
+     ]
+    }
+   }
+  },
+  "5": {
+   "flaime_al": {
+    "T1": 0.7505,
+    "oracle": 0.9142,
+    "T2": 0.8323,
+    "sota": "Al-Mn-Cr-Zr",
+    "references": {
+     "AlSi10Mg": {
+      "utility": 0.45196,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 248.9347,
+       "amplitude": 1.0,
+       "P_W": 187.1183,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Mn-Cr-Zr": {
+      "utility": 0.75048,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 240.6434,
+       "amplitude": 1.0,
+       "P_W": 199.0723,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Zr": {
+      "utility": 0.50853,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 233.9503,
+       "amplitude": 1.0,
+       "P_W": 237.5482,
+       "v_mm_s": 1492.4078,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 200.0
+      }
+     },
+     "Scalmalloy": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 182.8404,
+       "pour_mbar": 172.9586,
+       "amplitude": 0.7244,
+       "P_W": 250.6333,
+       "v_mm_s": 1576.447,
+       "h_um": 68.069,
+       "t_um": 55.0897,
+       "T0_C": 141.9524
+      }
+     }
+    },
+    "oracle_design": {
+     "Mn": 3.8516,
+     "Cr": 0.0,
+     "Zr": 0.0,
+     "Mg": 0.0,
+     "Si": 0.0,
+     "Cu": 0.0,
+     "Ti": 0.0,
+     "Fe": 0.36595,
+     "Ni": 0.0,
+     "Ce": 0.0,
+     "Sc": 0.0,
+     "Li": 0.84502,
+     "Er": 0.0,
+     "Zn": 0.0,
+     "Sn": 0.0,
+     "superheat_K": 250.0,
+     "pour_mbar": 215.11215,
+     "amplitude": 1.0,
+     "P_W": 130.00505,
+     "v_mm_s": 1928.45506,
+     "h_um": 60.0,
+     "t_um": 20.0,
+     "T0_C": 200.0
+    },
+    "open_liquidus_C": null,
+    "old": null,
+    "best_run": null,
+    "search": {
+     "evals": 11674,
+     "cpu_s": 28.9,
+     "references_cpu_s": 5.3,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.90766,
+       "evals": 3199
+      },
+      {
+       "restart": 1,
+       "value": 0.90784,
+       "evals": 3198
+      },
+      {
+       "restart": 2,
+       "value": 0.90802,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.90802,
+       "end": 0.9082
+      },
+      {
+       "start": 0.86603,
+       "end": 0.91421
+      },
+      {
+       "start": 0.81861,
+       "end": 0.86929
+      }
+     ]
+    }
+   },
+   "onr_cu": {
+    "T1": 0.5675,
+    "oracle": 0.7574,
+    "T2": 0.6624,
+    "sota": "C95800 NAB",
+    "references": {
+     "C71500 70-30 Cu-Ni": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 215.1853,
+       "pour_mbar": 114.6385,
+       "amplitude": 0.4202,
+       "P_W": 828.3465,
+       "v_mm_min": 1057.6506,
+       "feed_g_min": 9.3585
+      }
+     },
+     "C70600 90-10 Cu-Ni": {
+      "utility": 0.39383,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 200.0,
+       "v_mm_min": 1500.0,
+       "feed_g_min": 4.6559
+      }
+     },
+     "C95800 NAB": {
+      "utility": 0.56748,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 1000.0,
+       "v_mm_min": 200.0,
+       "feed_g_min": 4.1067
+      }
+     }
+    },
+    "oracle_design": {
+     "Ni": 8.67358,
+     "Al": 6.91168,
+     "Fe": 1.51541,
+     "Mn": 0.0,
+     "Cr": 0.0,
+     "Si": 0.0,
+     "Nb": 0.0,
+     "Ti": 0.43226,
+     "superheat_K": 50.0,
+     "pour_mbar": 211.85758,
+     "amplitude": 0.3,
+     "P_W": 200.0,
+     "v_mm_min": 1496.19511,
+     "feed_g_min": 3.34378
+    },
+    "open_liquidus_C": 1117.8,
+    "old": null,
+    "best_run": null,
+    "search": {
+     "evals": 9859,
+     "cpu_s": 52.5,
+     "references_cpu_s": 9.0,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.75544,
+       "evals": 3200
+      },
+      {
+       "restart": 1,
+       "value": 0.7556,
+       "evals": 3199
+      },
+      {
+       "restart": 2,
+       "value": 0.75577,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.75577,
+       "end": 0.7574
+      },
+      {
+       "start": 0.72286,
+       "end": 0.75307
+      },
+      {
+       "start": 0.67942,
+       "end": 0.74272
+      }
+     ]
+    }
+   }
+  },
+  "6": {
+   "flaime_al": {
+    "T1": 0.8209,
+    "oracle": 0.8933,
+    "T2": 0.8571,
+    "sota": "Al-Mn-Cr-Zr",
+    "references": {
+     "AlSi10Mg": {
+      "utility": 0.45184,
+      "proc": {
+       "superheat_K": 241.3461,
+       "pour_mbar": 243.4891,
+       "amplitude": 1.0,
+       "P_W": 184.2798,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Mn-Cr-Zr": {
+      "utility": 0.82092,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 248.0632,
+       "amplitude": 1.0,
+       "P_W": 199.8089,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Zr": {
+      "utility": 0.58196,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 247.0558,
+       "amplitude": 1.0,
+       "P_W": 251.0453,
+       "v_mm_s": 1662.2981,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 200.0
+      }
+     },
+     "Scalmalloy": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 253.1298,
+       "amplitude": 0.6109,
+       "P_W": 100.0,
+       "v_mm_s": 1647.2761,
+       "h_um": 144.6059,
+       "t_um": 35.9311,
+       "T0_C": 57.7468
+      }
+     }
+    },
+    "oracle_design": {
+     "Mn": 3.96711,
+     "Cr": 0.0,
+     "Zr": 0.0,
+     "Mg": 0.0,
+     "Si": 0.0,
+     "Cu": 0.0,
+     "Ti": 0.0,
+     "Fe": 0.49869,
+     "Ni": 0.0,
+     "Ce": 0.0,
+     "Sc": 0.0,
+     "Li": 0.53808,
+     "Er": 0.0,
+     "Zn": 0.0,
+     "Sn": 0.0,
+     "superheat_K": 230.44256,
+     "pour_mbar": 246.82466,
+     "amplitude": 1.0,
+     "P_W": 194.54115,
+     "v_mm_s": 2000.0,
+     "h_um": 60.0,
+     "t_um": 20.0,
+     "T0_C": 120.91446
+    },
+    "open_liquidus_C": null,
+    "old": null,
+    "best_run": null,
+    "search": {
+     "evals": 11654,
+     "cpu_s": 27.3,
+     "references_cpu_s": 5.2,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.8921,
+       "evals": 3200
+      },
+      {
+       "restart": 1,
+       "value": 0.89277,
+       "evals": 3199
+      },
+      {
+       "restart": 2,
+       "value": 0.89304,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.89304,
+       "end": 0.89327
+      },
+      {
+       "start": 0.84688,
+       "end": 0.88989
+      },
+      {
+       "start": 0.84006,
+       "end": 0.86551
+      }
+     ]
+    }
+   },
+   "onr_cu": {
+    "T1": 0.5855,
+    "oracle": 0.7826,
+    "T2": 0.684,
+    "sota": "C95800 NAB",
+    "references": {
+     "C71500 70-30 Cu-Ni": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 120.2684,
+       "pour_mbar": 100.0,
+       "amplitude": 0.4771,
+       "P_W": 254.0879,
+       "v_mm_min": 358.7447,
+       "feed_g_min": 6.6849
+      }
+     },
+     "C70600 90-10 Cu-Ni": {
+      "utility": 0.44398,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 200.0,
+       "v_mm_min": 1500.0,
+       "feed_g_min": 4.9462
+      }
+     },
+     "C95800 NAB": {
+      "utility": 0.58547,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 1000.0,
+       "v_mm_min": 200.0,
+       "feed_g_min": 4.2915
+      }
+     }
+    },
+    "oracle_design": {
+     "Ni": 9.05159,
+     "Al": 7.10075,
+     "Fe": 1.59042,
+     "Mn": 0.0,
+     "Cr": 0.0,
+     "Si": 0.0,
+     "Nb": 0.0,
+     "Ti": 0.48687,
+     "superheat_K": 50.0,
+     "pour_mbar": 400.0,
+     "amplitude": 0.3,
+     "P_W": 200.0,
+     "v_mm_min": 1500.0,
+     "feed_g_min": 2.91844
+    },
+    "open_liquidus_C": 1121.8,
+    "old": null,
+    "best_run": null,
+    "search": {
+     "evals": 9650,
+     "cpu_s": 38.3,
+     "references_cpu_s": 8.1,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.78103,
+       "evals": 3200
+      },
+      {
+       "restart": 1,
+       "value": 0.78245,
+       "evals": 3199
+      },
+      {
+       "restart": 2,
+       "value": 0.78258,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.78258,
+       "end": 0.78258
+      },
+      {
+       "start": 0.70808,
+       "end": 0.75376
+      },
+      {
+       "start": 0.67574,
+       "end": 0.75567
+      }
+     ]
+    }
+   }
+  },
+  "7": {
+   "flaime_al": {
+    "T1": 0.7613,
+    "oracle": 0.8895,
+    "T2": 0.8254,
+    "sota": "Al-Mn-Cr-Zr",
+    "references": {
+     "AlSi10Mg": {
+      "utility": 0.47725,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 245.033,
+       "amplitude": 1.0,
+       "P_W": 182.2769,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Mn-Cr-Zr": {
+      "utility": 0.76135,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 239.0894,
+       "amplitude": 1.0,
+       "P_W": 205.8481,
+       "v_mm_s": 2000.0,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 25.0
+      }
+     },
+     "Al-Zr": {
+      "utility": 0.57965,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 236.3884,
+       "amplitude": 1.0,
+       "P_W": 265.2544,
+       "v_mm_s": 1827.1962,
+       "h_um": 60.0,
+       "t_um": 20.0,
+       "T0_C": 200.0
+      }
+     },
+     "Scalmalloy": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 198.3091,
+       "pour_mbar": 280.7437,
+       "amplitude": 0.929,
+       "P_W": 352.3553,
+       "v_mm_s": 227.4354,
+       "h_um": 70.7575,
+       "t_um": 60.0,
+       "T0_C": 137.7487
+      }
+     }
+    },
+    "oracle_design": {
+     "Mn": 0.38944,
+     "Cr": 0.0,
+     "Zr": 0.48966,
+     "Mg": 0.0,
+     "Si": 0.0,
+     "Cu": 0.0,
+     "Ti": 0.09396,
+     "Fe": 0.35307,
+     "Ni": 0.0,
+     "Ce": 0.0,
+     "Sc": 0.0,
+     "Li": 2.0,
+     "Er": 0.0,
+     "Zn": 0.0,
+     "Sn": 0.0,
+     "superheat_K": 101.44992,
+     "pour_mbar": 195.62366,
+     "amplitude": 1.0,
+     "P_W": 205.86686,
+     "v_mm_s": 2000.0,
+     "h_um": 60.0,
+     "t_um": 20.0,
+     "T0_C": 108.65498
+    },
+    "open_liquidus_C": null,
+    "old": null,
+    "best_run": null,
+    "search": {
+     "evals": 11712,
+     "cpu_s": 26.3,
+     "references_cpu_s": 5.5,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.88875,
+       "evals": 3200
+      },
+      {
+       "restart": 1,
+       "value": 0.88928,
+       "evals": 3199
+      },
+      {
+       "restart": 2,
+       "value": 0.88943,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.88943,
+       "end": 0.88951
+      },
+      {
+       "start": 0.84664,
+       "end": 0.86844
+      },
+      {
+       "start": 0.82421,
+       "end": 0.86876
+      }
+     ]
+    }
+   },
+   "onr_cu": {
+    "T1": 0.5865,
+    "oracle": 0.7491,
+    "T2": 0.6678,
+    "sota": "C95800 NAB",
+    "references": {
+     "C71500 70-30 Cu-Ni": {
+      "utility": 0.0,
+      "proc": {
+       "superheat_K": 202.3693,
+       "pour_mbar": 312.5101,
+       "amplitude": 0.9507,
+       "P_W": 589.0706,
+       "v_mm_min": 641.3247,
+       "feed_g_min": 12.0
+      }
+     },
+     "C70600 90-10 Cu-Ni": {
+      "utility": 0.3846,
+      "proc": {
+       "superheat_K": 50.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 200.0,
+       "v_mm_min": 1500.0,
+       "feed_g_min": 4.9481
+      }
+     },
+     "C95800 NAB": {
+      "utility": 0.58651,
+      "proc": {
+       "superheat_K": 250.0,
+       "pour_mbar": 400.0,
+       "amplitude": 0.3,
+       "P_W": 1000.0,
+       "v_mm_min": 200.0,
+       "feed_g_min": 4.0281
+      }
+     }
+    },
+    "oracle_design": {
+     "Ni": 7.42384,
+     "Al": 8.07739,
+     "Fe": 3.05226,
+     "Mn": 1.00057,
+     "Cr": 0.0,
+     "Si": 0.0,
+     "Nb": 0.0,
+     "Ti": 0.38212,
+     "superheat_K": 50.0,
+     "pour_mbar": 400.0,
+     "amplitude": 0.3,
+     "P_W": 826.35871,
+     "v_mm_min": 559.98917,
+     "feed_g_min": 4.6123
+    },
+    "open_liquidus_C": 1128.2,
+    "old": null,
+    "best_run": null,
+    "search": {
+     "evals": 8807,
+     "cpu_s": 51.9,
+     "references_cpu_s": 8.5,
+     "budget": {
+      "N_RANDOM": 1000,
+      "N_GA": 3,
+      "GA_POP": 64,
+      "GA_GENS": 50,
+      "CLIMB_STEPS": 400,
+      "TOP_CLIMB": 3,
+      "name": "lean"
+     },
+     "ga": [
+      {
+       "restart": 0,
+       "value": 0.74829,
+       "evals": 3200
+      },
+      {
+       "restart": 1,
+       "value": 0.74896,
+       "evals": 3199
+      },
+      {
+       "restart": 2,
+       "value": 0.74904,
+       "evals": 3198
+      }
+     ],
+     "climbs": [
+      {
+       "start": 0.74904,
+       "end": 0.74909
+      },
+      {
+       "start": 0.72512,
+       "end": 0.74729
+      },
+      {
+       "start": 0.67652,
+       "end": 0.69233
+      }
+     ]
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "run": "round 7 conventional gpbo7 s0",
+   "campaign": "flaime_al",
+   "best": 0.7802,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8692
+  },
+  {
+   "run": "round 7 conventional gpbo s0",
+   "campaign": "flaime_al",
+   "best": 0.4511,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.5025
+  },
+  {
+   "run": "round 7 conventional random_uniform s0",
+   "campaign": "flaime_al",
+   "best": 0.7384,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8226
+  },
+  {
+   "run": "round 7 vertical gpbo7 s0",
+   "campaign": "flaime_al",
+   "best": 0.823,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.9168
+  },
+  {
+   "run": "round 7 vertical gpbo s0",
+   "campaign": "flaime_al",
+   "best": 0.6654,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.7412
+  },
+  {
+   "run": "round 7 vertical random_uniform s0",
+   "campaign": "flaime_al",
+   "best": 0.5202,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.5795
+  },
+  {
+   "run": "round 8 conventional gpbo7 s0",
+   "campaign": "flaime_al",
+   "best": 0.7842,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8736
+  },
+  {
+   "run": "round 8 conventional gpbo s0",
+   "campaign": "flaime_al",
+   "best": 0.0,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 conventional random_filtered s0",
+   "campaign": "flaime_al",
+   "best": 0.6652,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.7411
+  },
+  {
+   "run": "round 8 conventional random_uniform s0",
+   "campaign": "flaime_al",
+   "best": 0.0,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 vertical gpbo7 s0",
+   "campaign": "flaime_al",
+   "best": 0.8505,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.9475
+  },
+  {
+   "run": "round 8 vertical gpbo s0",
+   "campaign": "flaime_al",
+   "best": 0.6542,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.7287
+  },
+  {
+   "run": "round 8 vertical random_filtered s0",
+   "campaign": "flaime_al",
+   "best": 0.7655,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8528
+  },
+  {
+   "run": "round 8 vertical random_uniform s0",
+   "campaign": "flaime_al",
+   "best": 0.7482,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8335
+  },
+  {
+   "run": "issue 605 conventional bofn7 s0",
+   "campaign": "flaime_al",
+   "best": 0.7704,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8582
+  },
+  {
+   "run": "issue 605 conventional gpbo7 s0",
+   "campaign": "flaime_al",
+   "best": 0.7557,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8419
+  },
+  {
+   "run": "issue 605 conventional random_uniform s0",
+   "campaign": "flaime_al",
+   "best": 0.0,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "issue 605 vertical gpbo7 s0",
+   "campaign": "flaime_al",
+   "best": 0.835,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.9301
+  },
+  {
+   "run": "issue 605 vertical random_uniform s0",
+   "campaign": "flaime_al",
+   "best": 0.7483,
+   "oracle": 0.8977,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8336
+  },
+  {
+   "run": "round 7 conventional gpbo7 s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 conventional gpbo s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 conventional random_uniform s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 vertical gpbo7 s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 vertical gpbo s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 vertical random_uniform s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 conventional gpbo7 s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 conventional gpbo s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 conventional random_filtered s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 conventional random_uniform s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 vertical gpbo7 s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 vertical gpbo s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 vertical random_filtered s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 vertical random_uniform s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "issue 605 conventional bofn7 s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "issue 605 conventional gpbo7 s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "issue 605 conventional random_uniform s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "issue 605 vertical gpbo7 s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "issue 605 vertical random_uniform s0",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7599,
+   "old_oracle": 0.7577,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 conventional gpbo7 s1",
+   "campaign": "flaime_al",
+   "best": 0.7225,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8122
+  },
+  {
+   "run": "round 7 conventional gpbo s1",
+   "campaign": "flaime_al",
+   "best": 0.0,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 conventional random_uniform s1",
+   "campaign": "flaime_al",
+   "best": 0.6687,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.7516
+  },
+  {
+   "run": "round 7 vertical random_uniform s1",
+   "campaign": "flaime_al",
+   "best": 0.7196,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8088
+  },
+  {
+   "run": "round 8 conventional gpbo7 s1",
+   "campaign": "flaime_al",
+   "best": 0.7493,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8423
+  },
+  {
+   "run": "round 8 conventional gpbo s1",
+   "campaign": "flaime_al",
+   "best": 0.1757,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.1975
+  },
+  {
+   "run": "round 8 conventional random_filtered s1",
+   "campaign": "flaime_al",
+   "best": 0.5017,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.564
+  },
+  {
+   "run": "round 8 conventional random_uniform s1",
+   "campaign": "flaime_al",
+   "best": 0.0,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 vertical gpbo s1",
+   "campaign": "flaime_al",
+   "best": 0.6295,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.7076
+  },
+  {
+   "run": "round 8 vertical random_filtered s1",
+   "campaign": "flaime_al",
+   "best": 0.7854,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8828
+  },
+  {
+   "run": "round 8 vertical random_uniform s1",
+   "campaign": "flaime_al",
+   "best": 0.7518,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8451
+  },
+  {
+   "run": "issue 605 conventional bofn7 s1",
+   "campaign": "flaime_al",
+   "best": 0.7658,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8608
+  },
+  {
+   "run": "issue 605 conventional gpbo7 s1",
+   "campaign": "flaime_al",
+   "best": 0.7793,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.876
+  },
+  {
+   "run": "issue 605 conventional random_uniform s1",
+   "campaign": "flaime_al",
+   "best": 0.4335,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.4873
+  },
+  {
+   "run": "issue 605 vertical bofn7 s1",
+   "campaign": "flaime_al",
+   "best": 0.8167,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.918
+  },
+  {
+   "run": "issue 605 vertical gpbo7 s1",
+   "campaign": "flaime_al",
+   "best": 0.8629,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": true,
+   "ratio": 0.9699
+  },
+  {
+   "run": "issue 605 vertical random_uniform s1",
+   "campaign": "flaime_al",
+   "best": 0.7432,
+   "oracle": 0.8896,
+   "old_oracle": 0.8252,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8354
+  },
+  {
+   "run": "round 7 conventional gpbo7 s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 conventional gpbo s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 conventional random_uniform s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 vertical random_uniform s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 conventional gpbo7 s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 conventional gpbo s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 conventional random_filtered s1",
+   "campaign": "onr_cu",
+   "best": 0.3822,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.4831
+  },
+  {
+   "run": "round 8 conventional random_uniform s1",
+   "campaign": "onr_cu",
+   "best": 0.4212,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.5323
+  },
+  {
+   "run": "round 8 vertical gpbo s1",
+   "campaign": "onr_cu",
+   "best": 0.618,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.781
+  },
+  {
+   "run": "round 8 vertical random_filtered s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 vertical random_uniform s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "issue 605 conventional bofn7 s1",
+   "campaign": "onr_cu",
+   "best": 0.4174,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.5275
+  },
+  {
+   "run": "issue 605 conventional gpbo7 s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "issue 605 conventional random_uniform s1",
+   "campaign": "onr_cu",
+   "best": 0.4033,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.5096
+  },
+  {
+   "run": "issue 605 vertical bofn7 s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "issue 605 vertical gpbo7 s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "issue 605 vertical random_uniform s1",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7913,
+   "old_oracle": 0.7886,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 conventional gpbo s2",
+   "campaign": "flaime_al",
+   "best": 0.0,
+   "oracle": 0.883,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 conventional random_uniform s2",
+   "campaign": "flaime_al",
+   "best": 0.6217,
+   "oracle": 0.883,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.7041
+  },
+  {
+   "run": "round 7 vertical random_uniform s2",
+   "campaign": "flaime_al",
+   "best": 0.3869,
+   "oracle": 0.883,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.4381
+  },
+  {
+   "run": "round 8 vertical gpbo7 s2",
+   "campaign": "flaime_al",
+   "best": 0.8332,
+   "oracle": 0.883,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.9436
+  },
+  {
+   "run": "round 8 vertical gpbo s2",
+   "campaign": "flaime_al",
+   "best": 0.5184,
+   "oracle": 0.883,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.5871
+  },
+  {
+   "run": "round 8 vertical random_filtered s2",
+   "campaign": "flaime_al",
+   "best": 0.7838,
+   "oracle": 0.883,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8876
+  },
+  {
+   "run": "round 8 vertical random_uniform s2",
+   "campaign": "flaime_al",
+   "best": 0.5369,
+   "oracle": 0.883,
+   "old_oracle": 0.8714,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.608
+  },
+  {
+   "run": "round 7 conventional gpbo s2",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.764,
+   "old_oracle": 0.7621,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 conventional random_uniform s2",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.764,
+   "old_oracle": 0.7621,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 vertical random_uniform s2",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.764,
+   "old_oracle": 0.7621,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 vertical gpbo7 s2",
+   "campaign": "onr_cu",
+   "best": 0.281,
+   "oracle": 0.764,
+   "old_oracle": 0.7621,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.3678
+  },
+  {
+   "run": "round 8 vertical gpbo s2",
+   "campaign": "onr_cu",
+   "best": 0.281,
+   "oracle": 0.764,
+   "old_oracle": 0.7621,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.3678
+  },
+  {
+   "run": "round 8 vertical random_filtered s2",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.764,
+   "old_oracle": 0.7621,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 vertical random_uniform s2",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.764,
+   "old_oracle": 0.7621,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 7 vertical gpbo7 s3",
+   "campaign": "flaime_al",
+   "best": 0.8621,
+   "oracle": 0.8998,
+   "old_oracle": 0.8989,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.9581
+  },
+  {
+   "run": "round 7 vertical gpbo s3",
+   "campaign": "flaime_al",
+   "best": 0.7537,
+   "oracle": 0.8998,
+   "old_oracle": 0.8989,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8376
+  },
+  {
+   "run": "round 7 vertical random_uniform s3",
+   "campaign": "flaime_al",
+   "best": 0.6883,
+   "oracle": 0.8998,
+   "old_oracle": 0.8989,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.765
+  },
+  {
+   "run": "round 8 vertical gpbo7 s3",
+   "campaign": "flaime_al",
+   "best": 0.8446,
+   "oracle": 0.8998,
+   "old_oracle": 0.8989,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.9387
+  },
+  {
+   "run": "round 8 vertical gpbo s3",
+   "campaign": "flaime_al",
+   "best": 0.7054,
+   "oracle": 0.8998,
+   "old_oracle": 0.8989,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.784
+  },
+  {
+   "run": "round 8 vertical random_filtered s3",
+   "campaign": "flaime_al",
+   "best": 0.8161,
+   "oracle": 0.8998,
+   "old_oracle": 0.8989,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.907
+  },
+  {
+   "run": "round 8 vertical random_uniform s3",
+   "campaign": "flaime_al",
+   "best": 0.7055,
+   "oracle": 0.8998,
+   "old_oracle": 0.8989,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.7841
+  },
+  {
+   "run": "round 7 vertical gpbo7 s3",
+   "campaign": "onr_cu",
+   "best": 0.623,
+   "oracle": 0.7777,
+   "old_oracle": 0.7748,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.8011
+  },
+  {
+   "run": "round 7 vertical gpbo s3",
+   "campaign": "onr_cu",
+   "best": 0.3713,
+   "oracle": 0.7777,
+   "old_oracle": 0.7748,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.4775
+  },
+  {
+   "run": "round 7 vertical random_uniform s3",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7777,
+   "old_oracle": 0.7748,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 vertical gpbo7 s3",
+   "campaign": "onr_cu",
+   "best": 0.7346,
+   "oracle": 0.7777,
+   "old_oracle": 0.7748,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.9446
+  },
+  {
+   "run": "round 8 vertical gpbo s3",
+   "campaign": "onr_cu",
+   "best": 0.7044,
+   "oracle": 0.7777,
+   "old_oracle": 0.7748,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.9057
+  },
+  {
+   "run": "round 8 vertical random_filtered s3",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7777,
+   "old_oracle": 0.7748,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  },
+  {
+   "run": "round 8 vertical random_uniform s3",
+   "campaign": "onr_cu",
+   "best": 0.0,
+   "oracle": 0.7777,
+   "old_oracle": 0.7748,
+   "above": false,
+   "above_old": false,
+   "ratio": 0.0
+  }
+ ],
+ "stopped": {
+  "run": "vertical_gpbo7_s1",
+  "campaign": "flaime_al",
+  "seed": 1,
+  "snapshot": "d00212.npz",
+  "n_tested": 339,
+  "top": [
+   {
+    "measured": 0.9461,
+    "true_max_over_melts": 0.7854,
+    "true_at_design_superheat": 0.7836
+   },
+   {
+    "measured": 0.9176,
+    "true_max_over_melts": 0.7689,
+    "true_at_design_superheat": 0.0
+   },
+   {
+    "measured": 0.9113,
+    "true_max_over_melts": 0.7992,
+    "true_at_design_superheat": 0.7935
+   },
+   {
+    "measured": 0.9083,
+    "true_max_over_melts": 0.779,
+    "true_at_design_superheat": 0.7783
+   },
+   {
+    "measured": 0.9016,
+    "true_max_over_melts": 0.8174,
+    "true_at_design_superheat": 0.7891
+   },
+   {
+    "measured": 0.8997,
+    "true_max_over_melts": 0.7715,
+    "true_at_design_superheat": 0.7587
+   },
+   {
+    "measured": 0.8943,
+    "true_max_over_melts": 0.8074,
+    "true_at_design_superheat": 0.8061
+   },
+   {
+    "measured": 0.8883,
+    "true_max_over_melts": 0.8204,
+    "true_at_design_superheat": 0.8035
+   },
+   {
+    "measured": 0.8856,
+    "true_max_over_melts": 0.0,
+    "true_at_design_superheat": 0.0
+   },
+   {
+    "measured": 0.8738,
+    "true_max_over_melts": 0.764,
+    "true_at_design_superheat": 0.7613
+   },
+   {
+    "measured": 0.8735,
+    "true_max_over_melts": 0.7666,
+    "true_at_design_superheat": 0.766
+   },
+   {
+    "measured": 0.8673,
+    "true_max_over_melts": 0.7831,
+    "true_at_design_superheat": 0.7725
+   }
+  ],
+  "max_true": 0.8204
+ },
+ "n_above": 0,
+ "n_above_old": 1,
+ "max_ratio": 0.9699
+}

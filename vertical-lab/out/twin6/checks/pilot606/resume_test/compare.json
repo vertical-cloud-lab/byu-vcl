@@ -1,0 +1,10 @@
+{
+  "what": "pilot606.py, conventional lab, gpbo7, seed 0, 175 simulated days, confirmation on days 150 and 160, recommendations on days 150 and 175. A ran unbroken; B was stopped by its wall-clock limit at day 26 (hours=0.02, checkpoint 6.7 MB) and resumed from the checkpoint by the same command.",
+  "row_fields_equal": {"flaime_al": ["best_new", "n_new_alloys", "n_lots", "n_builds", "spent", "demonstrated", "curve_new", "policy_counts"], "onr_cu": ["best_new", "n_new_alloys", "n_lots", "n_builds", "spent", "demonstrated", "curve_new", "policy_counts"]},
+  "trace_designs_equal": true,
+  "rec_json_equal_except_cpu_s": true,
+  "confirmations_equal_except_cpu_s": true,
+  "decision_logs": "28 files each; every .npz array equal; decisions.jsonl differs only in timing fields (fit_log and made_log seconds, fit_s, wall_s)",
+  "cpu_seconds": {"A": 503.0, "B": 514.1, "B_segments": [56.1, 458.0]},
+  "VmPeak_MB": {"A": 1499.5, "B": 1500.4}
+}

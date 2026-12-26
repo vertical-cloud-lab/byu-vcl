@@ -1,0 +1,4 @@
+- 17:25 bofn7's four runs restarted after the sim-request fix (61696e8).
+- 18:08 backup of gpbo7, automated lab, seed 1 started (run605.py, deadline 20:40), since the original (trace_row.py, no deadline) might not reach day 365.
+- 18:40 vertical bofn7 runs reniced to -10, conventional bofn7 to -5 (they were the slowest arms).
+- 18:57 the original gpbo7, automated lab, seed 1 stopped (kill) at day 312.4: 52 days left at about 2 minutes a decision, so it could not finish; its backup reproduced it pick for pick over the first 10 decisions and stands in, at its own deadline day. All nine runs still needed set to the same priority (-5); the -10 runs had left the conventional gpbo7 runs (no deadline, so they must finish) about a tenth of a core.

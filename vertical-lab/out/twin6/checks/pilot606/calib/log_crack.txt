@@ -1,0 +1,4 @@
+fb           log_crack r7_vertical_s0     day   240 n  82 next  63: lpd -1.507 z -0.02/0.96 c68 0.68 c95 0.97 (23.9 s)
+fb           log_crack r7_vertical_s0     day   280 n 162 next 104: lpd -1.623 z -0.14/1.10 c68 0.51 c95 0.98 (26.6 s)
+matern_gamma log_crack r7_vertical_s0     day   240 n  82 next  63: lpd -1.672 z -0.32/0.85 c68 0.62 c95 1.00 (0.1 s)
+matern_gamma log_crack r7_vertical_s0     day   280 n 162 next 104: lpd -1.607 z -0.20/0.89 c68 0.65 c95 0.99 (0.1 s)

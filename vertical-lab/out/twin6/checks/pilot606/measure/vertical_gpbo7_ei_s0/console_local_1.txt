@@ -1,0 +1,2 @@
+vertical_gpbo7_ei_s0: fresh; stop at 4.3 h; switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1'}
+confirm day 300 flaime_al: 600 (same lot), 603 (same lot), 531 (same lot)

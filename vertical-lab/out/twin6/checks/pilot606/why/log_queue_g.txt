@@ -1,0 +1,4 @@
+conventional_gpbo7_s1 d231.542 full_capped s0 (dropped 4) true 0.000 (density+crack) P(dens) 0.72 P(crack) 0.99
+conventional_gpbo7_s1 d231.542 full_capped s1 (dropped 4) true 0.000 (density+crack) P(dens) 0.81 P(crack) 1.00
+conventional_gpbo7_s1 d231.542 full_capped s2 (dropped 4) true 0.000 (density+crack) P(dens) 0.70 P(crack) 0.98
+conventional_gpbo7_s1 d231.542 full_capped s3 (dropped 4) true 0.000 (density+crack) P(dens) 0.73 P(crack) 0.99

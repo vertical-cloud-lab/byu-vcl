@@ -1,0 +1,4 @@
+PR 606: twin/tests/test_arms606.py at f2994354 plus the working tree, 2026-12-25T22:02Z
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 10 warnings in 6.72s

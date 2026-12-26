@@ -1,0 +1,124 @@
+flaime_al 0 182 round 7 (paired runs) 0 -10.653160279922734 3.1
+flaime_al 0 182 round 7 (paired runs) 1 -10.628425755340341 2.4
+flaime_al 0 182 round 8 (merged code) 0 -10.641359280273338 2.7
+flaime_al 0 182 round 8 (merged code) 1 -10.631898782422066 2.8
+flaime_al 0 182 reference (8x) 0 -10.633329608007566 27.3
+Best log acquisition found by each search at each frozen point (mean over search seeds), its gap to the best any search found there, evaluations and CPU seconds a search:
+
+| Point | Baseline kept / tested | round 7 (paired runs): gap, evals, CPU s | round 8 (merged code): gap, evals, CPU s | reference (8x): gap, evals, CPU s |
+|---|---|---|---|---|
+| flaime_al s0 d182 | 3 / 13 | 0.012 (max 0.025), 1554, 2.8 | 0.008 (max 0.013), 3022, 2.8 | 0.005 (max 0.005), 25702, 27.2 |
+
+exit 0
+flaime_al 0 215 round 7 (paired runs) 0 -11.017929229313491 3.9
+flaime_al 0 215 round 7 (paired runs) 1 -10.972891154676386 2.9
+flaime_al 0 215 round 8 (merged code) 0 -10.993981360461031 3.8
+flaime_al 0 215 round 8 (merged code) 1 -10.980911198083058 3.8
+flaime_al 0 215 reference (8x) 0 -10.964814518500269 38.5
+flaime_al 0 245 round 7 (paired runs) 0 -11.611391938476803 4.6
+flaime_al 0 245 round 7 (paired runs) 1 -11.927962709447643 4.3
+flaime_al 0 245 round 8 (merged code) 0 -11.678222337740955 4.5
+flaime_al 0 245 round 8 (merged code) 1 -11.803483972299508 4.3
+flaime_al 0 245 reference (8x) 0 -11.606448971376928 42.9
+flaime_al 1 215 round 7 (paired runs) 0 -11.667586394933142 4.8
+flaime_al 1 215 round 7 (paired runs) 1 -11.732601117284204 4.4
+flaime_al 1 215 round 8 (merged code) 0 -11.558769269592892 3.7
+flaime_al 1 215 round 8 (merged code) 1 -11.844332424242804 3.7
+flaime_al 1 215 reference (8x) 0 -11.395169513122557 45.0
+flaime_al 1 246 round 7 (paired runs) 0 -9.695159131955567 3.2
+flaime_al 1 246 round 7 (paired runs) 1 -9.670729917338788 3.5
+flaime_al 1 246 round 8 (merged code) 0 -9.694192946077107 3.4
+flaime_al 1 246 round 8 (merged code) 1 -9.697950877439098 3.5
+flaime_al 1 246 reference (8x) 0 -9.665882862872767 31.8
+Best log acquisition found by each search at each frozen point (mean over search seeds), its gap to the best any search found there, evaluations and CPU seconds a search:
+
+| Point | Baseline kept / tested | round 7 (paired runs): gap, evals, CPU s | round 8 (merged code): gap, evals, CPU s | reference (8x): gap, evals, CPU s |
+|---|---|---|---|---|
+| flaime_al s0 d182 | 3 / 13 | 0.012 (max 0.025), 1554, 2.8 | 0.008 (max 0.013), 3022, 2.8 | 0.005 (max 0.005), 25702, 27.2 |
+| flaime_al s0 d215 | 4 / 20 | 0.031 (max 0.053), 1574, 3.4 | 0.023 (max 0.029), 3072, 3.8 | 0.000 (max 0.000), 26156, 38.5 |
+| flaime_al s0 d245 | 6 / 24 | 0.163 (max 0.322), 1598, 4.4 | 0.134 (max 0.197), 3082, 4.4 | 0.000 (max 0.000), 26019, 42.9 |
+| flaime_al s1 d215 | 2 / 21 | 0.305 (max 0.337), 1617, 4.6 | 0.306 (max 0.449), 3066, 3.7 | 0.000 (max 0.000), 27485, 45.0 |
+| flaime_al s1 d246 | 2 / 29 | 0.017 (max 0.029), 1568, 3.3 | 0.030 (max 0.032), 3041, 3.4 | 0.000 (max 0.000), 25391, 31.8 |
+
+flaime_al 0 302 round 7 (paired runs) 0 -12.67869423374669 4.9
+flaime_al 0 302 round 7 (paired runs) 1 -12.08448265130032 4.9
+flaime_al 0 302 round 8 (merged code) 0 -12.586766802488434 5.3
+flaime_al 0 302 round 8 (merged code) 1 -11.85850882412375 5.2
+flaime_al 0 302 reference (8x) 0 -11.479879657774603 42.2
+flaime_al 1 302 round 7 (paired runs) 0 -10.825436951118634 4.6
+flaime_al 1 302 round 7 (paired runs) 1 -10.995199063206433 4.2
+flaime_al 1 302 round 8 (merged code) 0 -11.369487730562497 5.4
+flaime_al 1 302 round 8 (merged code) 1 -10.963937081230121 5.2
+flaime_al 1 302 reference (8x) 0 -10.896858065080714 54.1
+Best log acquisition found by each search at each frozen point (mean over search seeds), its gap to the best any search found there, evaluations and CPU seconds a search:
+
+| Point | Baseline kept / tested | round 7 (paired runs): gap, evals, CPU s | round 8 (merged code): gap, evals, CPU s | reference (8x): gap, evals, CPU s |
+|---|---|---|---|---|
+| flaime_al s0 d182 | 3 / 13 | 0.012 (max 0.025), 1554, 2.8 | 0.008 (max 0.013), 3022, 2.8 | 0.005 (max 0.005), 25702, 27.2 |
+| flaime_al s0 d215 | 4 / 20 | 0.031 (max 0.053), 1574, 3.4 | 0.023 (max 0.029), 3072, 3.8 | 0.000 (max 0.000), 26156, 38.5 |
+| flaime_al s0 d245 | 6 / 24 | 0.163 (max 0.322), 1598, 4.4 | 0.134 (max 0.197), 3082, 4.4 | 0.000 (max 0.000), 26019, 42.9 |
+| flaime_al s1 d215 | 2 / 21 | 0.305 (max 0.337), 1617, 4.6 | 0.306 (max 0.449), 3066, 3.7 | 0.000 (max 0.000), 27485, 45.0 |
+| flaime_al s1 d246 | 2 / 29 | 0.017 (max 0.029), 1568, 3.3 | 0.030 (max 0.032), 3041, 3.4 | 0.000 (max 0.000), 25391, 31.8 |
+| flaime_al s0 d302 | 6 / 40 | 0.902 (max 1.199), 1606, 4.9 | 0.743 (max 1.107), 3066, 5.2 | 0.000 (max 0.000), 24237, 42.1 |
+| flaime_al s1 d302 | 5 / 41 | 0.085 (max 0.170), 1595, 4.4 | 0.341 (max 0.544), 3066, 5.3 | 0.071 (max 0.071), 25736, 54.1 |
+
+Best log acquisition found by each search at each frozen point (mean over search seeds), its gap to the best any search found there, evaluations and CPU seconds a search:
+
+| Point | Baseline kept / tested | round 7 (paired runs): gap, evals, CPU s | round 8 (merged code): gap, evals, CPU s | reference (8x): gap, evals, CPU s |
+|---|---|---|---|---|
+| flaime_al s0 d182 | 3 / 13 | 0.012 (max 0.025), 1554, 2.8 | 0.008 (max 0.013), 3022, 2.8 | 0.005 (max 0.005), 25702, 27.2 |
+| flaime_al s0 d215 | 4 / 20 | 0.031 (max 0.053), 1574, 3.4 | 0.023 (max 0.029), 3072, 3.8 | 0.000 (max 0.000), 26156, 38.5 |
+| flaime_al s0 d245 | 6 / 24 | 0.163 (max 0.322), 1598, 4.4 | 0.134 (max 0.197), 3082, 4.4 | 0.000 (max 0.000), 26019, 42.9 |
+| flaime_al s1 d215 | 2 / 21 | 0.305 (max 0.337), 1617, 4.6 | 0.306 (max 0.449), 3066, 3.7 | 0.000 (max 0.000), 27485, 45.0 |
+| flaime_al s1 d246 | 2 / 29 | 0.017 (max 0.029), 1568, 3.3 | 0.030 (max 0.032), 3041, 3.4 | 0.000 (max 0.000), 25391, 31.8 |
+| flaime_al s0 d302 | 6 / 40 | 0.902 (max 1.199), 1606, 4.9 | 0.743 (max 1.107), 3066, 5.2 | 0.000 (max 0.000), 24237, 42.1 |
+| flaime_al s1 d302 | 5 / 41 | 0.085 (max 0.170), 1595, 4.4 | 0.341 (max 0.544), 3066, 5.3 | 0.071 (max 0.071), 25736, 54.1 |
+
+Best log acquisition found by each search at each frozen point (mean over search seeds), its gap to the best any search found there, evaluations and CPU seconds a search:
+
+| Point | Baseline kept / tested | round 7 (paired runs): gap, evals, CPU s | round 8 (merged code): gap, evals, CPU s | reference (8x): gap, evals, CPU s |
+|---|---|---|---|---|
+| flaime_al s0 d182 | 3 / 13 | 0.012 (max 0.025), 1554, 2.8 | 0.008 (max 0.013), 3022, 2.8 | 0.005 (max 0.005), 25702, 27.2 |
+| flaime_al s0 d215 | 4 / 20 | 0.031 (max 0.053), 1574, 3.4 | 0.023 (max 0.029), 3072, 3.8 | 0.000 (max 0.000), 26156, 38.5 |
+| flaime_al s0 d245 | 6 / 24 | 0.163 (max 0.322), 1598, 4.4 | 0.134 (max 0.197), 3082, 4.4 | 0.000 (max 0.000), 26019, 42.9 |
+| flaime_al s1 d215 | 2 / 21 | 0.305 (max 0.337), 1617, 4.6 | 0.306 (max 0.449), 3066, 3.7 | 0.000 (max 0.000), 27485, 45.0 |
+| flaime_al s1 d246 | 2 / 29 | 0.017 (max 0.029), 1568, 3.3 | 0.030 (max 0.032), 3041, 3.4 | 0.000 (max 0.000), 25391, 31.8 |
+| flaime_al s0 d302 | 6 / 40 | 0.902 (max 1.199), 1606, 4.9 | 0.743 (max 1.107), 3066, 5.2 | 0.000 (max 0.000), 24237, 42.1 |
+| flaime_al s1 d302 | 5 / 41 | 0.085 (max 0.170), 1595, 4.4 | 0.341 (max 0.544), 3066, 5.3 | 0.071 (max 0.071), 25736, 54.1 |
+
+Best log acquisition found by each search at each frozen point (mean over search seeds), its gap to the best any search found there, evaluations and CPU seconds a search:
+
+| Point | Baseline kept / tested | round 7 (paired runs): gap, evals, CPU s | round 8 (merged code): gap, evals, CPU s | reference (8x): gap, evals, CPU s |
+|---|---|---|---|---|
+| flaime_al s0 d182 | 3 / 13 | 0.012 (max 0.025), 1554, 2.8 | 0.008 (max 0.013), 3022, 2.8 | 0.005 (max 0.005), 25702, 27.2 |
+| flaime_al s0 d215 | 4 / 20 | 0.031 (max 0.053), 1574, 3.4 | 0.023 (max 0.029), 3072, 3.8 | 0.000 (max 0.000), 26156, 38.5 |
+| flaime_al s0 d245 | 6 / 24 | 0.163 (max 0.322), 1598, 4.4 | 0.134 (max 0.197), 3082, 4.4 | 0.000 (max 0.000), 26019, 42.9 |
+| flaime_al s1 d215 | 2 / 21 | 0.305 (max 0.337), 1617, 4.6 | 0.306 (max 0.449), 3066, 3.7 | 0.000 (max 0.000), 27485, 45.0 |
+| flaime_al s1 d246 | 2 / 29 | 0.017 (max 0.029), 1568, 3.3 | 0.030 (max 0.032), 3041, 3.4 | 0.000 (max 0.000), 25391, 31.8 |
+| flaime_al s0 d302 | 6 / 40 | 0.902 (max 1.199), 1606, 4.9 | 0.743 (max 1.107), 3066, 5.2 | 0.000 (max 0.000), 24237, 42.1 |
+| flaime_al s1 d302 | 5 / 41 | 0.085 (max 0.170), 1595, 4.4 | 0.341 (max 0.544), 3066, 5.3 | 0.071 (max 0.071), 25736, 54.1 |
+
+Best log acquisition found by each search at each frozen point (mean over search seeds), its gap to the best any search found there, evaluations and CPU seconds a search:
+
+| Point | Baseline kept / tested | round 7 (paired runs): gap, evals, CPU s | round 8 (merged code): gap, evals, CPU s | reference (8x): gap, evals, CPU s |
+|---|---|---|---|---|
+| flaime_al s0 d182 | 3 / 13 | 0.012 (max 0.025), 1554, 2.8 | 0.008 (max 0.013), 3022, 2.8 | 0.005 (max 0.005), 25702, 27.2 |
+| flaime_al s0 d215 | 4 / 20 | 0.031 (max 0.053), 1574, 3.4 | 0.023 (max 0.029), 3072, 3.8 | 0.000 (max 0.000), 26156, 38.5 |
+| flaime_al s0 d245 | 6 / 24 | 0.163 (max 0.322), 1598, 4.4 | 0.134 (max 0.197), 3082, 4.4 | 0.000 (max 0.000), 26019, 42.9 |
+| flaime_al s1 d215 | 2 / 21 | 0.305 (max 0.337), 1617, 4.6 | 0.306 (max 0.449), 3066, 3.7 | 0.000 (max 0.000), 27485, 45.0 |
+| flaime_al s1 d246 | 2 / 29 | 0.017 (max 0.029), 1568, 3.3 | 0.030 (max 0.032), 3041, 3.4 | 0.000 (max 0.000), 25391, 31.8 |
+| flaime_al s0 d302 | 6 / 40 | 0.902 (max 1.199), 1606, 4.9 | 0.743 (max 1.107), 3066, 5.2 | 0.000 (max 0.000), 24237, 42.1 |
+| flaime_al s1 d302 | 5 / 41 | 0.085 (max 0.170), 1595, 4.4 | 0.341 (max 0.544), 3066, 5.3 | 0.071 (max 0.071), 25736, 54.1 |
+
+Best log acquisition found by each search at each frozen point (mean over search seeds), its gap to the best any search found there, evaluations and CPU seconds a search:
+
+| Point | Baseline kept / tested | round 7 (paired runs): gap, evals, CPU s | round 8 (merged code): gap, evals, CPU s | reference (8x): gap, evals, CPU s |
+|---|---|---|---|---|
+| flaime_al s0 d182 | 3 / 13 | 0.012 (max 0.025), 1554, 2.8 | 0.008 (max 0.013), 3022, 2.8 | 0.005 (max 0.005), 25702, 27.2 |
+| flaime_al s0 d215 | 4 / 20 | 0.031 (max 0.053), 1574, 3.4 | 0.023 (max 0.029), 3072, 3.8 | 0.000 (max 0.000), 26156, 38.5 |
+| flaime_al s0 d245 | 6 / 24 | 0.163 (max 0.322), 1598, 4.4 | 0.134 (max 0.197), 3082, 4.4 | 0.000 (max 0.000), 26019, 42.9 |
+| flaime_al s1 d215 | 2 / 21 | 0.305 (max 0.337), 1617, 4.6 | 0.306 (max 0.449), 3066, 3.7 | 0.000 (max 0.000), 27485, 45.0 |
+| flaime_al s1 d246 | 2 / 29 | 0.017 (max 0.029), 1568, 3.3 | 0.030 (max 0.032), 3041, 3.4 | 0.000 (max 0.000), 25391, 31.8 |
+| flaime_al s0 d302 | 6 / 40 | 0.902 (max 1.199), 1606, 4.9 | 0.743 (max 1.107), 3066, 5.2 | 0.000 (max 0.000), 24237, 42.1 |
+| flaime_al s1 d302 | 5 / 41 | 0.085 (max 0.170), 1595, 4.4 | 0.341 (max 0.544), 3066, 5.3 | 0.071 (max 0.071), 25736, 54.1 |
+

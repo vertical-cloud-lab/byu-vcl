@@ -1,0 +1,79 @@
+Traceback (most recent call last):
+  File "/home/runner/work/wt606a/vertical-lab/out/twin6/checks/pilot606/run606.py", line 127, in <module>
+    run8.main()
+    ~~~~~~~~~^^
+  File "/home/runner/work/wt606a/vertical-lab/out/twin6/checks/acqopt591/round8/run8.py", line 184, in main
+    out, tw = B6.simulate(cfg)
+              ~~~~~~~~~~~^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/out/twin6/checks/pilot606/run606.py", line 115, in simulate
+    out, tw = _simulate(cfg, *aa, **kw)
+              ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/bench6.py", line 496, in simulate
+    s = tw.run()
+  File "/home/runner/work/wt606a/vertical-lab/out/twin6/checks/acqopt591/round8/run8.py", line 180, in run
+    return run0(self, *aa, **kw)
+  File "/home/runner/work/wt606a/vertical-lab/twin/campaign.py", line 1375, in run
+    return self.run_async(verbose)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/round6.py", line 874, in run_async
+    acts = c.policy.propose(v, self.N_ASK) or []
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/round6b.py", line 807, in propose
+    return self.inner.propose(v, n_free)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/bofn7.py", line 762, in propose
+    acts = self._propose(v, n)
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/bofn7.py", line 851, in _propose
+    rcands = self.reuse_search(v, acq, lots) if rcands is None else self.reuse_rescore(acq, rcands, lots)
+             ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/bofn7.py", line 940, in reuse_search
+    per = acq.reuse_values(np.concatenate(C)).reshape(len(lots), -1)
+          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/bofn7.py", line 1131, in reuse_values
+    out[i:i + chunk] = (self._log_nei(X) - math.log(REUSE_USD)).numpy()
+                        ~~~~~~~~~~~~~^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/bofn7.py", line 1103, in _log_nei
+    return self.acqf(X.unsqueeze(-2))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/venv606/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/venv606/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp/venv606/lib/python3.14/site-packages/botorch/utils/transforms.py", line 400, in decorated
+    return method(cls, X, **kwargs)
+  File "/tmp/venv606/lib/python3.14/site-packages/botorch/utils/transforms.py", line 300, in decorated
+    output = method(acqf, X, *args, **kwargs)
+  File "/tmp/venv606/lib/python3.14/site-packages/botorch/acquisition/monte_carlo.py", line 289, in forward
+    non_reduced_acqval = self._non_reduced_forward(X=X)
+  File "/tmp/venv606/lib/python3.14/site-packages/botorch/acquisition/monte_carlo.py", line 302, in _non_reduced_forward
+    samples, obj = self._get_samples_and_objectives(X)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/tmp/venv606/lib/python3.14/site-packages/botorch/acquisition/logei.py", line 546, in _get_samples_and_objectives
+    samples_full = super().get_posterior_samples(posterior)
+  File "/tmp/venv606/lib/python3.14/site-packages/botorch/acquisition/acquisition.py", line 138, in get_posterior_samples
+    return self.sampler(posterior=posterior)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/venv606/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/venv606/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp/venv606/lib/python3.14/site-packages/botorch/sampling/normal.py", line 44, in forward
+    samples = posterior.rsample_from_base_samples(
+        sample_shape=self.sample_shape,
+    ...<2 lines>...
+        ),
+    )
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/bofn7.py", line 353, in rsample_from_base_samples
+    return self.net.sample(self.X, base_samples)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/bofn7.py", line 235, in sample
+    return self._sample_q1(X, eps, nB)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/bofn7.py", line 271, in _sample_q1
+    kZX = _rbf(Zs, part.Xs)                                     # (.., B, n)
+  File "/home/runner/work/wt606a/vertical-lab/twin/opt/bofn7.py", line 143, in _rbf
+    return (-0.5 * d2.clamp_min(0.0)).exp()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 16580608 bytes. Error code 12 (Cannot allocate memory)

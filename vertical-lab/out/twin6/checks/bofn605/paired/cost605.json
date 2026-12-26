@@ -1,0 +1,581 @@
+{
+ "runs": {
+  "conventional_bofn7_s0": {
+   "cpu_h": 1.1120833333333333,
+   "wall_h": 2.3309444444444445,
+   "end_day": 365.0,
+   "cpu_per_wall": 0.477,
+   "camps": {
+    "flaime_al": {
+     "decisions": 137,
+     "first_day": 109.5417,
+     "last_day": 364.4167,
+     "rate": 219.0,
+     "b": 0.0,
+     "late_search_cpu_s": 13.650607561014848,
+     "late_rows": 91.25,
+     "rows_end": 100.0,
+     "measured_h": 0.8240360577049122,
+     "measured_fit_h": 0.16678338391587422,
+     "fit_curve": [
+      -1.0040737153046184,
+      0.4493402543602567
+     ],
+     "fit_points": 186,
+     "y1_h": 0.8240360577049122,
+     "y1_parts_h": {
+      "measured": 0.8240360577049122,
+      "rest_of_year1": 0.0,
+      "years_after": 0.0
+     },
+     "y3_h": 2.5734049104632164,
+     "y3_parts_h": {
+      "measured": 0.8240360577049122,
+      "rest_of_year1": 0.0,
+      "years_after": 1.7493688527583044
+     },
+     "y5_h": 4.401852821590429,
+     "y5_parts_h": {
+      "measured": 0.8240360577049122,
+      "rest_of_year1": 0.0,
+      "years_after": 3.577816763885517
+     }
+    }
+   },
+   "engine_h": 0.28804727562842114,
+   "y1_h": 1.1120833333333333,
+   "y3_h": 3.43754673734848,
+   "y5_h": 5.842089199732535
+  },
+  "conventional_bofn7_s1": {
+   "cpu_h": 1.2153888888888889,
+   "wall_h": 2.4528333333333334,
+   "end_day": 365.0,
+   "cpu_per_wall": 0.496,
+   "camps": {
+    "flaime_al": {
+     "decisions": 137,
+     "first_day": 109.5417,
+     "last_day": 364.5417,
+     "rate": 188.58333333333334,
+     "b": 0.0,
+     "late_search_cpu_s": 18.410101909064267,
+     "late_rows": 91.7741935483871,
+     "rows_end": 102.0,
+     "measured_h": 0.9163509190152983,
+     "measured_fit_h": 0.1361091171176442,
+     "fit_curve": [
+      1.146654794975462,
+      0.0
+     ],
+     "fit_points": 190,
+     "y1_h": 0.9163509190152983,
+     "y1_parts_h": {
+      "measured": 0.9163509190152983,
+      "rest_of_year1": 0.0,
+      "years_after": 0.0
+     },
+     "y3_h": 2.931885318712448,
+     "y3_parts_h": {
+      "measured": 0.9163509190152983,
+      "rest_of_year1": 0.0,
+      "years_after": 2.0155343996971493
+     },
+     "y5_h": 5.042566861374398,
+     "y5_parts_h": {
+      "measured": 0.9163509190152983,
+      "rest_of_year1": 0.0,
+      "years_after": 4.1262159423591
+     }
+    },
+    "onr_cu": {
+     "decisions": 6,
+     "first_day": 333.5417,
+     "last_day": 358.5417,
+     "rate": 87.6,
+     "b": 0.5,
+     "late_search_cpu_s": 4.767756635938785,
+     "late_rows": 35.666666666666664,
+     "rows_end": 36.0,
+     "measured_h": 0.011125249976721301,
+     "measured_fit_h": 0.0031789889168233254,
+     "fit_curve": [
+      3.9385613046750954,
+      0.0
+     ],
+     "fit_points": 10,
+     "y1_h": 0.011125249976721301,
+     "y1_parts_h": {
+      "measured": 0.011125249976721301,
+      "rest_of_year1": 0.0,
+      "years_after": 0.0
+     },
+     "y3_h": 2.0629355614499674,
+     "y3_parts_h": {
+      "measured": 0.011125249976721301,
+      "rest_of_year1": 0.0,
+      "years_after": 2.051810311473246
+     },
+     "y5_h": 3.3123645690518155,
+     "y5_parts_h": {
+      "measured": 0.011125249976721301,
+      "rest_of_year1": 0.0,
+      "years_after": 3.301239319075094
+     }
+    }
+   },
+   "engine_h": 0.2879127198968693,
+   "y1_h": 1.2153888888888889,
+   "y3_h": 5.858559039853023,
+   "y5_h": 9.79449502991056
+  },
+  "conventional_gpbo7_s0": {
+   "cpu_h": 0.597111111111111,
+   "wall_h": 1.729888888888889,
+   "end_day": 365.0,
+   "cpu_per_wall": 0.345,
+   "camps": {
+    "flaime_al": {
+     "decisions": 99,
+     "first_day": 130.5417,
+     "last_day": 361.5417,
+     "rate": 170.33333333333334,
+     "b": 0.0,
+     "late_search_cpu_s": 5.76619553875375,
+     "late_rows": 62.82142857142857,
+     "rows_end": 70.0,
+     "measured_h": 0.29601489936198,
+     "measured_fit_h": 0.055563587841936615,
+     "fit_curve": [
+      1.8349304338512065,
+      0.0
+     ],
+     "fit_points": 36,
+     "y1_h": 0.29601489936198,
+     "y1_parts_h": {
+      "measured": 0.29601489936198,
+      "rest_of_year1": 0.0,
+      "years_after": 0.0
+     },
+     "y3_h": 0.9182363825804388,
+     "y3_parts_h": {
+      "measured": 0.29601489936198,
+      "rest_of_year1": 0.0,
+      "years_after": 0.6222214832184588
+     },
+     "y5_h": 1.5042844603909173,
+     "y5_parts_h": {
+      "measured": 0.29601489936198,
+      "rest_of_year1": 0.0,
+      "years_after": 1.2082695610289376
+     }
+    }
+   },
+   "engine_h": 0.30109621174913104,
+   "y1_h": 0.597111111111111,
+   "y3_h": 1.821525017827832,
+   "y5_h": 3.0097655191365726
+  },
+  "conventional_gpbo7_s1": {
+   "cpu_h": 0.5538888888888889,
+   "wall_h": 1.6603055555555557,
+   "end_day": 365.0,
+   "cpu_per_wall": 0.334,
+   "camps": {
+    "flaime_al": {
+     "decisions": 91,
+     "first_day": 165.5417,
+     "last_day": 364.4167,
+     "rate": 182.5,
+     "b": 0.0,
+     "late_search_cpu_s": 4.962696174845103,
+     "late_rows": 57.5,
+     "rows_end": 68.0,
+     "measured_h": 0.2610684956286865,
+     "measured_fit_h": 0.038124589879149864,
+     "fit_curve": [
+      6.54464736450288,
+      0.0
+     ],
+     "fit_points": 34,
+     "y1_h": 0.2610684956286865,
+     "y1_parts_h": {
+      "measured": 0.2610684956286865,
+      "rest_of_year1": 0.0,
+      "years_after": 0.0
+     },
+     "y3_h": 9.264925314151379,
+     "y3_parts_h": {
+      "measured": 0.2610684956286865,
+      "rest_of_year1": 0.0,
+      "years_after": 9.003856818522694
+     },
+     "y5_h": 13.632039641331172,
+     "y5_parts_h": {
+      "measured": 0.2610684956286865,
+      "rest_of_year1": 0.0,
+      "years_after": 13.370971145702486
+     }
+    },
+    "onr_cu": {
+     "decisions": 1,
+     "first_day": 361.5417,
+     "last_day": 361.5417,
+     "rate": 365.0,
+     "b": 0.5,
+     "late_search_cpu_s": 5.117224975322481,
+     "late_rows": 40.0,
+     "rows_end": 40.0,
+     "measured_h": 0.0019543323220662565,
+     "measured_fit_h": 0.0005328809400322341,
+     "fit_curve": null,
+     "fit_points": 2,
+     "y1_h": 0.0019543323220662565,
+     "y1_parts_h": {
+      "measured": 0.0019543323220662565,
+      "rest_of_year1": 0.0,
+      "years_after": 0.0
+     },
+     "y3_h": 1.4657279294550045,
+     "y3_parts_h": {
+      "measured": 0.0019543323220662565,
+      "rest_of_year1": 0.0,
+      "years_after": 1.4637735971329382
+     },
+     "y5_h": 3.543291362306466,
+     "y5_parts_h": {
+      "measured": 0.0019543323220662565,
+      "rest_of_year1": 0.0,
+      "years_after": 3.5413370299844
+     }
+    }
+   },
+   "engine_h": 0.2908660609381361,
+   "y1_h": 0.5538888888888889,
+   "y3_h": 11.603251426420792,
+   "y5_h": 18.62966130832832
+  },
+  "conventional_random_uniform_s0": {
+   "cpu_h": 0.2774166666666667,
+   "wall_h": 0.5071944444444445,
+   "end_day": 365.0,
+   "cpu_per_wall": 0.547,
+   "camps": {},
+   "engine_h": 0.2774166666666667,
+   "y1_h": 0.2774166666666667,
+   "y3_h": 0.8322500000000002,
+   "y5_h": 1.3870833333333334
+  },
+  "conventional_random_uniform_s1": {
+   "cpu_h": 0.2956944444444444,
+   "wall_h": 1.3039999999999998,
+   "end_day": 365.0,
+   "cpu_per_wall": 0.227,
+   "camps": {},
+   "engine_h": 0.2956944444444444,
+   "y1_h": 0.2956944444444444,
+   "y3_h": 0.8870833333333332,
+   "y5_h": 1.4784722222222222
+  },
+  "vertical_bofn7_s1": {
+   "cpu_h": 2.200277777777778,
+   "wall_h": 3.2632777777777777,
+   "end_day": 256.0,
+   "cpu_per_wall": 0.674,
+   "camps": {
+    "flaime_al": {
+     "decisions": 179,
+     "first_day": 121.6667,
+     "last_day": 255.0,
+     "rate": 705.6666666666666,
+     "b": 0.08815856399737579,
+     "late_search_cpu_s": 32.16468839492178,
+     "late_rows": 187.35344827586206,
+     "rows_end": 296.0,
+     "measured_h": 1.9709180450453136,
+     "measured_fit_h": 0.3661175842805557,
+     "fit_curve": [
+      0.4199264960863718,
+      0.09816275057539484
+     ],
+     "fit_points": 350,
+     "y1_h": 4.055072994304896,
+     "y1_parts_h": {
+      "measured": 1.9709180450453136,
+      "rest_of_year1": 2.084154949259583,
+      "years_after": 0.0
+     },
+     "y3_h": 22.897474701242817,
+     "y3_parts_h": {
+      "measured": 1.9709180450453136,
+      "rest_of_year1": 2.084154949259583,
+      "years_after": 18.84240170693792
+     },
+     "y5_h": 52.46520892534787,
+     "y5_parts_h": {
+      "measured": 1.9709180450453136,
+      "rest_of_year1": 2.084154949259583,
+      "years_after": 48.41013593104298
+     }
+    }
+   },
+   "engine_h": 0.22935973273246435,
+   "y1_h": 4.382089800739855,
+   "y3_h": 23.878525120547692,
+   "y5_h": 54.10029295752267
+  },
+  "vertical_gpbo7_s0": {
+   "cpu_h": 1.3071111111111111,
+   "wall_h": 2.787333333333333,
+   "end_day": 365.0,
+   "cpu_per_wall": 0.469,
+   "camps": {
+    "flaime_al": {
+     "decisions": 248,
+     "first_day": 140.5417,
+     "last_day": 364.7917,
+     "rate": 517.0833333333334,
+     "b": 1.1291536264711681,
+     "late_search_cpu_s": 36.667190420154675,
+     "late_rows": 302.6823529411765,
+     "rows_end": 381.0,
+     "measured_h": 1.1229211740501566,
+     "measured_fit_h": 0.08834800525746987,
+     "fit_curve": [
+      -4.882289306125501,
+      1.013803713088662
+     ],
+     "fit_points": 144,
+     "y1_h": 1.1229211740501566,
+     "y1_parts_h": {
+      "measured": 1.1229211740501566,
+      "rest_of_year1": 0.0,
+      "years_after": 0.0
+     },
+     "y3_h": 32.998113041759886,
+     "y3_parts_h": {
+      "measured": 1.1229211740501566,
+      "rest_of_year1": 0.0,
+      "years_after": 31.875191867709727
+     },
+     "y5_h": 104.20597852162543,
+     "y5_parts_h": {
+      "measured": 1.1229211740501566,
+      "rest_of_year1": 0.0,
+      "years_after": 103.08305734757528
+     }
+    },
+    "onr_cu": {
+     "decisions": 7,
+     "first_day": 358.4583,
+     "last_day": 364.4583,
+     "rate": 425.83333333333337,
+     "b": 0.5,
+     "late_search_cpu_s": 8.95149812872291,
+     "late_rows": 261.2857142857143,
+     "rows_end": 273.0,
+     "measured_h": 0.02161082815116001,
+     "measured_fit_h": 0.004205137345309912,
+     "fit_curve": null,
+     "fit_points": 4,
+     "y1_h": 0.02161082815116001,
+     "y1_parts_h": {
+      "measured": 0.02161082815116001,
+      "rest_of_year1": 0.0,
+      "years_after": 0.0
+     },
+     "y3_h": 3.4891859283288214,
+     "y3_parts_h": {
+      "measured": 0.02161082815116001,
+      "rest_of_year1": 0.0,
+      "years_after": 3.4675751001776614
+     },
+     "y5_h": 9.192560264683033,
+     "y5_parts_h": {
+      "measured": 0.02161082815116001,
+      "rest_of_year1": 0.0,
+      "years_after": 9.170949436531874
+     }
+    }
+   },
+   "engine_h": 0.16257910890979455,
+   "y1_h": 1.3071111111111111,
+   "y3_h": 36.97503629681809,
+   "y5_h": 114.21143433085744
+  },
+  "vertical_gpbo7_s1": {
+   "cpu_h": 1.601388888888889,
+   "wall_h": 2.537666666666667,
+   "end_day": 293.0,
+   "cpu_per_wall": 0.631,
+   "camps": {
+    "flaime_al": {
+     "decisions": 210,
+     "first_day": 161.4583,
+     "last_day": 292.4583,
+     "rate": 632.6666666666667,
+     "b": 0.3933057104472082,
+     "late_search_cpu_s": 20.168523952260305,
+     "late_rows": 329.8557692307692,
+     "rows_end": 439.0,
+     "measured_h": 1.2193306580544487,
+     "measured_fit_h": 0.14657646282127063,
+     "fit_curve": [
+      2.017111051804584,
+      0.0
+     ],
+     "fit_points": 118,
+     "y1_h": 2.1368444208576873,
+     "y1_parts_h": {
+      "measured": 1.2193306580544487,
+      "rest_of_year1": 0.9175137628032389,
+      "years_after": 0.0
+     },
+     "y3_h": 18.53548515757866,
+     "y3_parts_h": {
+      "measured": 1.2193306580544487,
+      "rest_of_year1": 0.9175137628032389,
+      "years_after": 16.39864073672097
+     },
+     "y5_h": 49.78956081768771,
+     "y5_parts_h": {
+      "measured": 1.2193306580544487,
+      "rest_of_year1": 0.9175137628032389,
+      "years_after": 47.65271639683002
+     }
+    }
+   },
+   "engine_h": 0.38205823083444024,
+   "y1_h": 2.6127872681429114,
+   "y3_h": 19.96331369943433,
+   "y5_h": 52.169275054113825
+  },
+  "vertical_random_uniform_s0": {
+   "cpu_h": 0.2503611111111111,
+   "wall_h": 0.25069444444444444,
+   "end_day": 365.0,
+   "cpu_per_wall": 0.999,
+   "camps": {},
+   "engine_h": 0.2503611111111111,
+   "y1_h": 0.2503611111111111,
+   "y3_h": 0.7510833333333333,
+   "y5_h": 1.2518055555555554
+  },
+  "vertical_random_uniform_s1": {
+   "cpu_h": 0.27322222222222226,
+   "wall_h": 0.2746388888888889,
+   "end_day": 365.0,
+   "cpu_per_wall": 0.995,
+   "camps": {},
+   "engine_h": 0.27322222222222226,
+   "y1_h": 0.27322222222222226,
+   "y3_h": 0.8196666666666668,
+   "y5_h": 1.3661111111111113
+  }
+ },
+ "per_lab": {
+  "vertical|bofn7": {
+   "seeds": 1,
+   "stopped": [
+    256.0
+   ],
+   "y1_per_run_h": 4.382089800739855,
+   "y1_x12_h": 52.585077608878265,
+   "y1_x16_h": 70.11343681183769,
+   "y3_per_run_h": 23.878525120547692,
+   "y3_x12_h": 286.5423014465723,
+   "y3_x16_h": 382.0564019287631,
+   "y5_per_run_h": 54.10029295752267,
+   "y5_x12_h": 649.203515490272,
+   "y5_x16_h": 865.6046873203627
+  },
+  "vertical|gpbo7": {
+   "seeds": 2,
+   "stopped": [
+    293.0
+   ],
+   "y1_per_run_h": 1.9599491896270114,
+   "y1_x12_h": 23.519390275524138,
+   "y1_x16_h": 31.359187034032182,
+   "y3_per_run_h": 28.46917499812621,
+   "y3_x12_h": 341.63009997751453,
+   "y3_x16_h": 455.50679997001936,
+   "y5_per_run_h": 83.19035469248564,
+   "y5_x12_h": 998.2842563098277,
+   "y5_x16_h": 1331.0456750797703
+  },
+  "vertical|random_uniform": {
+   "seeds": 2,
+   "stopped": [],
+   "y1_per_run_h": 0.26179166666666664,
+   "y1_x12_h": 3.1414999999999997,
+   "y1_x16_h": 4.188666666666666,
+   "y3_per_run_h": 0.785375,
+   "y3_x12_h": 9.4245,
+   "y3_x16_h": 12.566,
+   "y5_per_run_h": 1.3089583333333334,
+   "y5_x12_h": 15.707500000000001,
+   "y5_x16_h": 20.943333333333335
+  },
+  "conventional|bofn7": {
+   "seeds": 2,
+   "stopped": [],
+   "y1_per_run_h": 1.163736111111111,
+   "y1_x12_h": 13.964833333333333,
+   "y1_x16_h": 18.619777777777777,
+   "y3_per_run_h": 4.648052888600751,
+   "y3_x12_h": 55.77663466320901,
+   "y3_x16_h": 74.36884621761202,
+   "y5_per_run_h": 7.818292114821547,
+   "y5_x12_h": 93.81950537785858,
+   "y5_x16_h": 125.09267383714476
+  },
+  "conventional|gpbo7": {
+   "seeds": 2,
+   "stopped": [],
+   "y1_per_run_h": 0.5754999999999999,
+   "y1_x12_h": 6.905999999999999,
+   "y1_x16_h": 9.207999999999998,
+   "y3_per_run_h": 6.7123882221243125,
+   "y3_x12_h": 80.54865866549176,
+   "y3_x16_h": 107.398211553989,
+   "y5_per_run_h": 10.819713413732446,
+   "y5_x12_h": 129.83656096478936,
+   "y5_x16_h": 173.11541461971913
+  },
+  "conventional|random_uniform": {
+   "seeds": 2,
+   "stopped": [],
+   "y1_per_run_h": 0.28655555555555556,
+   "y1_x12_h": 3.4386666666666668,
+   "y1_x16_h": 4.584888888888889,
+   "y3_per_run_h": 0.8596666666666667,
+   "y3_x12_h": 10.316,
+   "y3_x16_h": 13.754666666666667,
+   "y5_per_run_h": 1.432777777777778,
+   "y5_x12_h": 17.193333333333335,
+   "y5_x16_h": 22.924444444444447
+  }
+ },
+ "totals": {
+  "bofn7|y1|x12": 66.5499109422116,
+  "bofn7|y1|x16": 88.73321458961547,
+  "bofn7|y3|x12": 342.3189361097813,
+  "bofn7|y3|x16": 456.4252481463751,
+  "bofn7|y5|x12": 743.0230208681306,
+  "bofn7|y5|x16": 990.6973611575074,
+  "gpbo7|y1|x12": 30.425390275524137,
+  "gpbo7|y1|x16": 40.56718703403218,
+  "gpbo7|y3|x12": 422.1787586430063,
+  "gpbo7|y3|x16": 562.9050115240084,
+  "gpbo7|y5|x12": 1128.1208172746171,
+  "gpbo7|y5|x16": 1504.1610896994894,
+  "random_uniform|y1|x12": 6.580166666666667,
+  "random_uniform|y1|x16": 8.773555555555555,
+  "random_uniform|y3|x12": 19.7405,
+  "random_uniform|y3|x16": 26.320666666666668,
+  "random_uniform|y5|x12": 32.90083333333334,
+  "random_uniform|y5|x16": 43.86777777777778
+ },
+ "method": "(``acqopt591/round7/cost7.py``), with the refit cost measured in the run itself rather than taken\nfrom a separate benchmark, and a run stopped before day 365 carried on to day 365 first:\n\n* a decision's CPU is its wall time times the run's CPU / wall (the runs shared the machine), split into its model\n  updates (``fit_s``) and its search (the rest);\n* a run that stopped at day D < 365 (``run605.py``'s deadline): decisions from D to 365 at the rate of its last 60\n  days, each at the last 60 days' mean search CPU grown as rows^b, rows growing in proportion to time; refits as below;\n  the engine's own CPU (the run's CPU less its decisions) times 365 / D;\n* years 2-5: decisions at year 1's last-60-day rate; rows grow in proportion to time (five times year 1's by year 5);\n  a search's CPU grows as rows^b, b fitted log-log on the run's own searches (rows >= 30, at least 0); every model\n  (``gpbo7``: one per measured quantity; ``bofn7``: one per node) is refit at every 10 % more rows, at the larger of\n  two fit times against rows: a log-log line through the run's own full refits (``fit_log``, which reach only year 1's\n  rows) and round 7's MAP fit benchmark (``acqopt591/round7/fitcost/fitcost.json``, 25-800 rows, past 800 extended\n  with its 400-800 slope), so that the Cholesky's growth past year 1's rows is not extrapolated from small fits;\n  conditioning in between (its cost is in the searches); the engine's own CPU each year as in year 1;\n* random search is the engine alone: year 1's CPU each year."
+}
