@@ -105,6 +105,12 @@ def main(argv=()):
             tr = json.loads(lzma.open(tr_p, "rt").read())
             r["reprints"] = {k: P605.reprints(c) for k, c in tr["campaigns"].items()}
         row_p = D / f"{name}.row.pkl.xz"
+        ck_p = D / f"{name}.ckpt_reprints.json"
+        if not row_p.exists() and ck_p.exists():                 # a stopped run: the row's measures at its checkpoint
+            ck = json.loads(ck_p.read_text())
+            if "best_new" in ck:
+                r["best_new"], r["n_new_alloys"] = ck["best_new"], ck["n_new_alloys"]
+                r["measures_from_checkpoint_day"] = ck.get("day")
         if row_p.exists():
             with lzma.open(row_p, "rb") as fh:
                 row = pickle.load(fh)
