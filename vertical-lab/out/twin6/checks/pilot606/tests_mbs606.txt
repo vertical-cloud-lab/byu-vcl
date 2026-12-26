@@ -46,3 +46,8 @@ Rerun at 3e5f4f7b (the fix, the tests and test_round8's changed test as committe
 .................s............                                           [100%]
 29 passed, 1 skipped, 17 warnings in 304.76s (0:05:04)
 exit 0
+
+The skipped test, run on its own with TWIN_SLOW=1 (same environment and cap, beside the campaigns), started 2026-12-26T04:51Z: pytest 'twin/tests/test_round8.py::test_a7_random_search_is_the_same_campaign_at_1x_and_64x_stream'.
+
+1 passed in 1418.18s (0:23:38)
+exit 0

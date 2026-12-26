@@ -107,6 +107,10 @@ def main(root):
          "`pilot606.py` with its own settings (every round 8 switch, the confirmations, both recommendation rules), "
          "through `run_mbs606.py`, which records qLogNEI's incumbent at each aluminum decision and changes nothing. "
          "`before`: the code before the fix (`b1696df`); `after`, `short`: the fix. Everything is simulated.", "",
+         "`before/conventional_bofn7_s0` was stopped at day 231 by the session's 30-minute limit on background "
+         "commands, so its record ends at day 228.5 and it has no recommendations. Its 61 decisions match "
+         "`measure/conventional_bofn7_s0` (`compare606.json`), whose recommendations are therefore the ones before the "
+         "fix, for the whole year: no alloy above the cap named on any of its 9 dates or repeated (6 repeats), and alloy 166 (0.747) at day 365.", "",
          "## The incumbent (aluminum's model decisions)", "",
          "| Run | Day reached | Decisions | With a design above the cap given | Modal incumbent above the cap | "
          "Any sample's incumbent above it | Mean share of samples | Largest objective of one |",

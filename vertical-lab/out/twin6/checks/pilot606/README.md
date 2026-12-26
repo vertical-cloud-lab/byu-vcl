@@ -11,6 +11,11 @@ to the protocol, made after the conventional lab's measurement runs and still be
 rather than 300 and 330, because a repeat sent on day 330 may not come back by day 365. A third recommendation rule is
 also recorded, for the report only; R is still the posterior mean rule.
 
+After Sterling approved the pilot, one fix went in first, also before any pilot job
+([`24d63da`](https://github.com/vertical-cloud-lab/byu-vcl/commit/24d63da)). The planners' objective and the
+recommendation now apply the mineral-burden cap that the planner's score and the truth already applied (section 8). The
+decision rule is unchanged.
+
 ## In short
 
 1. **`bofn7`'s two fixes work, and two more faults were found and fixed** (section 1). Pruning carried the automated
@@ -28,7 +33,8 @@ also recorded, for the report only; R is still the posterior mean rule.
    Input warping is worse, and leave-one-out cannot see the problem. `gpbo7_cal` joins the pilot.
 4. **Confirmation is built** (section 4): the lab repeats its top three candidates on fixed days, by the same rule for
    every arm, in lab time and money, and three recommendation rules are recorded. In the five finished
-   conventional-lab runs, 3 recommend an alloy whose true utility is 0 at day 365.
+   conventional-lab runs, 3 recommend an alloy whose true utility is 0 at day 365. With the mineral-burden cap fixed,
+   2 would (section 8).
 5. **The oracle searches every setting** (section 5). No run of 100 beats it (the closest reaches 0.970 of it).
    Targets are recomputed for seeds 0–7.
 6. **The pilot is ready and not dispatched** (section 6): 120 jobs, about 194 CPU-h, each one hosted-runner job
@@ -42,18 +48,25 @@ also recorded, for the report only; R is still the posterior mean rule.
 7. **The decision rule was committed before any pilot job** (section 7). The full rerun costs about 1,475–3,646 CPU-h for
    three years and 4,138–11,163 for five, depending on the arms and seeds. The automated lab's model-based arms need ORC.
    The longest single run is the automated lab's `bofn7`, at about 430 CPU-h for five years.
+8. **The mineral-burden cap is fixed, before any pilot job** (section 8). `bo7.Acq`'s objective, which every
+   model-based arm and the recommendation of every arm use, now gives 0 above MBS 0.174, as the planner's score and the
+   truth do. Before the fix, in the conventional lab's `gpbo7` seed 1, a tested design above the cap was the most
+   frequent incumbent at 34 of 109 decisions. The posterior mean rule named an alloy above the cap, true utility 0, on 8
+   of 9 dates, including day 365. After it, no run had such an incumbent or recommendation. Of the recommendations
+   already recorded, those on 14 of 77 dates named an alloy above the cap. Under the fixed rule, `random_filtered` seed
+   0's recommendation at day 365 goes from true utility 0 to 0.608. The pilot should run from `RUN_SHA`.
 
 ## Before dispatch
 
 1. **Copy the workflow into place.** [`ci/pilot606.yml`](../../../../ci/pilot606.yml) goes to
-   `.github/workflows/pilot606.yml`; the Claude app cannot write there.
-2. **Decide on the phantom incumbent** (section 2b). `bo7.Acq`'s objective has no mineral-burden cap, so a tested
-   design above the cap can enter qLogNEI's incumbent at its uncapped utility (2 of round 8's 5 runs, early in the
-   year). Fixing it changes every arm built on `bo7` (`gpbo7`, its variants, `saasbo7`), so it is left for you; the
-   pilot as prepared runs the code as it is.
-3. **Approve the arms and the rule** (sections 6 and 7). Then dispatch from the Actions tab, or
-   `gh workflow run pilot606.yml -f branch=claude/issue-605-20261225-1556`. The defaults run all 120 jobs.
-   Runs still going at 5 hours are saved; dispatch again with `resume_run_id` set until none is waiting.
+   `.github/workflows/pilot606.yml`; the Claude app cannot write there. The mineral-burden fix did not change it.
+2. **The mineral-burden cap is fixed** (section 8, [`24d63da`](https://github.com/vertical-cloud-lab/byu-vcl/commit/24d63da)).
+   It reaches every model-based arm (`gpbo7`, its variants, `saasbo7` and `bofn7`) and the recommendation of every arm,
+   random search included.
+3. **Dispatch from the commit checked here**, not the branch name, so that later pushes cannot change what runs:
+   `gh workflow run pilot606.yml -f branch=RUN_SHA` (the workflow passes `branch` to `actions/checkout`, which
+   takes a full commit SHA). The defaults run all 120 jobs. Runs still going at 5 hours are saved; dispatch again with
+   the same SHA and `resume_run_id` set until none is waiting.
 
 ## 1. `bofn7`'s two fixes, through a campaign
 
@@ -202,11 +215,12 @@ The request named three possible causes. Checked by day and by constraint:
   whichever its one fixed set of 128 draws favored. On other draws those picks lose a median of 20 log units; at every
   other point checked, at most 0.5.
 
-**A correctness bug found on the way, not the cause.** `bo7.Acq`'s objective has no mineral-burden cap, so a tested
-design above the cap enters qLogNEI's incumbent at its uncapped utility. It happened in 2 of the 5 round 8 runs, early
-in the year (the automated lab's seed 0, days 140–235: an incumbent of 0.73 against a best observed of 0.07).
-Removing it did not raise feasibility (0 of 16 feasible picks against 3 of 16). It is left as it is, because fixing it
-changes every arm built on `bo7`; it is listed under "Before dispatch" at the top.
+**A correctness bug found on the way, not the cause, and since fixed.** `bo7.Acq`'s objective had no mineral-burden
+cap, so a tested design above the cap entered qLogNEI's incumbent at its uncapped utility. It happened in 2 of the 5
+round 8 runs, early in the year (the automated lab's seed 0, days 140–235: an incumbent of 0.73 against a best observed
+of 0.07). Removing it did not raise feasibility (0 of 16 feasible picks against 3 of 16). It was fixed before any
+pilot job ([`24d63da`](https://github.com/vertical-cloud-lab/byu-vcl/commit/24d63da)), and the fix reached further
+than the incumbent (section 8).
 
 Step 3 addresses the overconfidence. The fork's other suggestion, re-scoring the GA's best designs on fresh QMC draws
 late in the year, is not built.
@@ -312,6 +326,9 @@ arm. The runs made here, one seed per arm, show the mechanism ([`confirm_report6
 
 At day 365, 3 of these 5 runs recommend an alloy whose true utility is 0, under either rule. These runs confirmed on
 days 300 and 330; they began before the conventional lab's dates moved to 270 and 300 and before the third rule.
+They also ran before the mineral-burden fix (section 8). Alloy 99 is above the cap (MBS 0.45), so its true utility is 0
+by definition. Scored again with the cap on the same data, both rules name alloy 120 (true utility 0.608) instead, and 2
+of the 5 runs recommend an alloy whose true utility is 0.
 
 **What the runs showed about timing.** In the conventional lab, a repeat sent on day 330 may not come back by day
 365. `gpbo7_score`'s three day-330 repeats did not: one was built but not tested, and two were never built while the
@@ -595,6 +612,11 @@ back to the JSON files and records the error.
 > Changed after this section was committed, before any pilot job
 > ([`7397c01`](https://github.com/vertical-cloud-lab/byu-vcl/commit/7397c01)): in the conventional lab the repeats go
 > out on days 270 and 300, not 300 and 330 (section 4). The text below is as committed.
+>
+> Also before any pilot job ([`24d63da`](https://github.com/vertical-cloud-lab/byu-vcl/commit/24d63da)), the
+> mineral-burden cap was fixed (section 8). The planners' objective and the recommendation now give 0 to an alloy
+> above the cap, as the planner's score and the truth always did, so the posterior mean rule can no longer recommend
+> or confirm one. R, B and the rule below are unchanged.
 
 ### What is measured
 
@@ -723,3 +745,203 @@ Under rule 5 the automated lab takes at most three model-based arms besides the 
 **The seed count** comes from the pilot, by the rule above: the larger of B's and R's counts, capped at 16. At the
 spread seen so far B needs 11. R without confirmation would need hundreds, so the rerun takes 16 unless confirmation
 narrows R's spread a great deal. Both 12 and 16 are costed.
+
+## 8. The mineral-burden cap, fixed before the pilot ([`mbs/`](mbs/))
+
+Sterling approved the pilot on PR 606 on one condition: the missing mineral-burden cap had to be fixed first, so that the
+pilot would not run with it. The fix is [`24d63da`](https://github.com/vertical-cloud-lab/byu-vcl/commit/24d63da), and
+no pilot job had run before it. Section 7's decision rule is as committed. Everything here is simulated.
+
+### What was wrong, and how far it reached
+
+An aluminum alloy's utility is 0 when its mineral-burden score is above 0.174. The score is
+MBS_lin = Σ NIR_i (c_i / c_Al) w_i / 100, from USGS import reliance and prices. The 0 holds in the planner's own score
+(`policies.al_obs_utility`) and in the truth (`campaign._al_score`: 10 % of Scalmalloy's 1.743). `gpbo7`'s search
+never proposes such a design (`MBS_CAP`), but `bo7.Acq`'s objective, which turns the models' samples into utility, left
+the cap out. A design above the cap that had been tested, or was in flight, counted at its uncapped utility.
+
+Such designs come from two places. One is the old start: its three reference alloys are under the cap, but its Sobol
+draws ignore it (4 of the first 5 in `gpbo7` seed 1 are above it). The other is random search, which draws without
+the cap by design. Of 4,332 aluminum designs tested in 39 recorded traces, 767 are above the cap.
+
+Each reading in the request holds:
+
+- **`bofn7`.** `BOFN7.objective` builds a `bo7.Acq` on stand-in models and takes its objective and constraints, so the
+  network's qLogNEI and its reprints had the same fault.
+- **The recommendation.** `confirm606.posterior_scores` scores alloys with `acq.objective_fn`, as `bo7.recommend` does.
+  It is behind every recorded recommendation rule and the choice of repeats. So for every arm, random search included,
+  an alloy above the cap could be recommended and confirmed. R is read from this rule.
+- **`gpbo7_score`.** It fits one GP to the observed score, which is already 0 above the cap, but the GP smooths over
+  that step. The cap now applies to its samples too.
+- **Copper has no such rule.** Its truth sets the utility to 0 only for density and cracks, which the objective already
+  enforces as constraints. Its one term computed from the composition, nickel, is already taken from the design.
+
+### The fix ([`twin/opt/bo7.py`](../../../../twin/opt/bo7.py), [`twin/confirm606.py`](../../../../twin/confirm606.py))
+
+- **The objective.** `Acq`'s aluminum objective is 0 wherever the design's MBS_lin is above 0.174. It uses the rule and
+  formula of the planner's score, computed from the amounts in X (`mbs_row`, with `usgs.mineral_burden`'s
+  coefficients). BoTorch evaluates the objective on every row it uses, so this one change covers the baseline (qLogNEI's
+  incumbent), the designs in flight, the candidates, `bofn7`'s reprints and the recommendation. It works the same with
+  the quantity models, the score model and the fully Bayesian models' extra sample dimension.
+- **Below the cap nothing changes.** Rows under the cap keep their value bit for bit, so a decision with no tested or
+  in-flight design above the cap is the one made before the fix.
+- **A margin for round-off.** The objective allows 1e-12 above 0.174. The search checks its cap in exact arithmetic, so
+  a design it accepts on the cap is never set to 0. The tested design closest to the cap is 1.45e-6 from it.
+- **The ranking.** `confirm606.rank` leaves alloys above the cap out, so no rule recommends or confirms one. Their tests
+  still train the models.
+- **The old objective is kept only for comparison.** `Acq.MBS_ZERO = False` restores it, only to reproduce earlier
+  runs. `pilot606.py`, `jobs606.py` and `ci/pilot606.yml` did not change.
+
+### Tests ([`twin/tests/test_mbs606.py`](../../../../twin/tests/test_mbs606.py), output in [`tests_mbs606.txt`](tests_mbs606.txt))
+
+- **The objective.** It equals `al_obs_utility` just below, at and just above the cap (1e-6 apart in MBS), on three
+  compositions and for ordinary and fully Bayesian sample shapes. The same holds for `gpbo7_score`'s score model and
+  for `bofn7`'s objective. Before the fix the objective gave the uncapped utility above the cap.
+- **The incumbent.** A tested or in-flight design above the cap, with an uncapped utility of 0.75, is never qLogNEI's
+  incumbent. This holds with MAP models, `gpbo7_cal`'s fully Bayesian porosity model and `saasbo7`'s fully Bayesian
+  models. Before the fix the same design was the incumbent.
+- **The recommendation.** `confirm606` never recommends (by any of the three rules) or confirms an alloy above the cap.
+  On the same data, the code before the fix did.
+- **Nothing else changes.** With no design above the cap, the acquisition values on 200 candidates are bitwise equal
+  with and without the cap, and the search picks the same design, with quantity models and with the score model.
+  Copper's objective is unchanged.
+
+The 14 new tests pass. So do the existing suites (`test_round7`, `test_round8`, `test_bofn7`, `test_arms606`,
+`test_acqopt591`), after one change to an existing test. Round 8's ablation test drew its designs from a region without
+the cap, so after the fix most of them scored the objective's floor and the test failed. It now draws them from
+`gpbo7`'s search region, as the planner does. The rerun of `test_mbs606.py` and `test_round8.py` as committed: 29
+passed, and 1 skipped: the slow random-search test, which runs only with `TWIN_SLOW=1`. Run on its own with it, it
+passed too.
+
+### Campaigns, before and after ([`mbs/mbs606.md`](mbs/mbs606.md))
+
+**How the runs were made.** Each run is `pilot606.py` with its own settings, run as the workflow runs it: the job's
+address-space cap, one thread and `MALLOC_ARENA_MAX=2`. *Before* is the code just before the fix
+([`b1696df`](https://github.com/vertical-cloud-lab/byu-vcl/commit/b1696df)) and *after* is the fix
+([`24d63da`](https://github.com/vertical-cloud-lab/byu-vcl/commit/24d63da)); all of them are in
+[`mbs/runs/`](mbs/runs/).
+
+**The recorder.** [`mbs/mbs_hook606.py`](mbs/mbs_hook606.py), installed by [`mbs/run_mbs606.py`](mbs/run_mbs606.py),
+reads the samples qLogNEI drew at each aluminum model decision for the designs it was given, and records the incumbent
+in each sample. It draws no random number and changes nothing. The pre-fix `bofn7` run with it made the same 61
+decisions as the measurement run made without it ([`mbs/compare606.json`](mbs/compare606.json)). That run covered days
+112.5–228.5; this session's 30-minute limit on background commands then stopped it, so its record ends there. That
+run's recommendations before the fix are the measurement run's, for the whole year.
+
+| Run (conventional lab) | Code | Model decisions | With a design above the cap given | Incumbent above the cap: most frequent / in any sample | Dates a rule named an alloy above the cap (posterior mean, 10th percentile, tested twice) | Repeats of an alloy above the cap | R at day 365 (alloy) | B |
+|---|---|---|---|---|---|---|---|---|
+| `gpbo7` seed 1 | before | 109 | 109 | 34 / 107 | 8, 5, 0 of 9 | 1 of 6 | 0.000 (60) | 0.784 |
+|  | after | 101 | 101 | 0 / 0 | 0, 0, 0 of 9 | 0 of 6 | 0.698 (196) | 0.764 |
+| `bofn7` seed 0 | before | 61 (to day 228.5) | 4 | 0 / 0 | 0, 0, 0 of 9 | 0 of 6 | 0.747 (166) | 0.761 |
+|  | after | 115 | 4 | 0 / 0 | 0, 0, 0 of 9 | 0 of 6 | 0.747 (166) | 0.761 |
+| `random_filtered` seed 0 | before | – (no model) | – | – | 4, 4, 0 of 9 | 1 of 6 | 0.608 (120) | 0.715 |
+|  | after | – (no model) | – | – | 0, 0, 0 of 9 | 0 of 6 | 0.677 (250) | 0.677 |
+
+For `bofn7`, "given" counts decisions at which a design above the cap stayed in its baseline after pruning; for the
+others, decisions at which one was tested or in flight. R and B are true utilities. `bofn7`'s recommendations before the
+fix are the measurement run's, whose decisions its recorded run matches.
+
+- **`gpbo7` seed 1, the request's phantom.** Before the fix, a tested design above the cap was the most frequent
+  incumbent at 34 decisions: 32 on days 144.5–273.5 and 2 on days 318.5–319.5. At those decisions it was the incumbent
+  in 45 % of the samples and raised the expected incumbent by 0.06 on average (up to 0.52). The recommendation fared
+  worse. From day 150 on, the posterior mean rule named alloy 60 on every date. Alloy 60 is above the cap, so its true
+  utility is 0. It was repeated on day 270, and R was 0. After the fix there was no such incumbent or recommendation,
+  and R was 0.698. B went from 0.784 to 0.764. With one seed, and decisions that differ from the first one on, that
+  difference says nothing about the fix.
+- **`bofn7` seed 0.** `bofn7` prunes its baseline harder, and before the fix a design above the cap stayed in it at 4
+  of the 61 recorded decisions (days 112.5–130.5). In some samples that design's objective reached 0.43, but in no
+  sample was it the best design meeting every constraint. The fixed run's picks differ from the pre-fix run's at only
+  2 of its 115 decisions: day 123.5, the first decision at which that design had a positive objective, and day 128.5,
+  the second. Every other decision is the same, and so are the year's repeats, recommendations, R (0.747, alloy 166)
+  and B (0.761). Neither run's recommendation ever named an alloy above the cap.
+- **`random_filtered` seed 0.** Random search has no incumbent, but it is scored by the same recommendation rule.
+  Before the fix, the posterior mean and 10th percentile rules named alloy 99 on days 210–300. Alloy 99 is above the
+  cap (MBS 0.45), so its true utility is 0. It was repeated on day 270. The rules moved to alloy 120 (0.608) only on
+  day 330, once 120's repeat had come back, and even then 120 led 99 by 0.0002 in posterior mean. Alloy 99's own
+  repeat later came out dense and crack-free, and scored 0 by the cap. After the fix no rule named an alloy above the
+  cap. Both runs made the same builds and tests until day 297.5, where the repeats first differ. From there the two
+  years part, and B went from 0.715 to 0.677 while R went from 0.608 to 0.677.
+- **Decisions with no design above the cap in play are unchanged.** In these runs a design above the cap was given to
+  the acquisition from the first model decision on, since the old start's Sobol draws ignore the cap. So the
+  campaigns cannot show this by themselves; the bit-for-bit test above does. `bofn7` comes closest. Its decisions on
+  days 112.5–122.5 match the pre-fix run's exactly. On those days the one design above the cap in its baseline had an
+  objective of 0 even before the fix. The first decision at which that design had a positive objective is the first
+  that differs. The short runs differ from the earlier measurement runs from their first model decision, at which a
+  design above the cap was already in play, so they add nothing to this check
+  ([`mbs/compare606.json`](mbs/compare606.json)).
+
+**Every other arm, past its first model decision.** These are the fixed code's runs, to day 150 in the automated lab
+and day 125 in the conventional lab:
+
+| Run (fixed code) | Day reached | First model decision | Model decisions | With a design above the cap given | Incumbent above the cap (any sample) | Dates a rule named an alloy above the cap | Errors |
+|---|---|---|---|---|---|---|---|
+| automated, `bofn7` | 150 (done) | 140.5 | 7 | 7 | 0 | 0 of 0 | 0 |
+| automated, `gpbo7` | 150 (done) | 140.4 | 5 | 5 | 0 | 0 of 0 | 0 |
+| automated, `gpbo7_score` | 150 (done) | 140.4 | 4 | 4 | 0 | 0 of 0 | 0 |
+| automated, `gpbo7_ei` | 150 (done) | 140.4 | 4 | 4 | – (best observed) | 0 of 0 | 0 |
+| automated, `gpbo7_cal` | 150 (done) | 140.4 | 4 | 4 | 0 | 0 of 0 | 0 |
+| automated, `random_filtered` | 150 (done) | – (no model) | – | – | – | 0 of 2 | 0 |
+| automated, `random_uniform` | 150 (done) | – (no model) | – | – | – | 0 of 2 | 0 |
+| conventional, `gpbo7_score` | 125 (done) | 109.5 | 6 | 5 | 0 | 0 of 1 | 0 |
+| conventional, `gpbo7_ei` | 125 (done) | 109.5 | 7 | 5 | – (best observed) | 0 of 1 | 0 |
+| conventional, `gpbo7_cal` | 125 (done) | 109.5 | 5 | 4 | 0 | 0 of 1 | 0 |
+| conventional, `saasbo7` | 125 (done) | 109.5 | 7 | 6 | 0 | 0 of 1 | 0 |
+| conventional, `random_uniform` | 125 (done) | – (no model) | – | – | – | 0 of 0 | 0 |
+
+Every run finished without an error, in the run or in the record. Every model-based run had a design above the cap in
+play from its first model decision, and none had one as the incumbent in any sample. `gpbo7_ei`'s incumbent is the best
+observed utility, which was already 0 above the cap. No rule named an alloy above the cap. In the automated lab the
+model-based arms had tested no new alloy by day 150, so their rules named nothing yet.
+
+### The recorded recommendations, scored again ([`mbs/rescore606.md`](mbs/rescore606.md))
+
+**The records.** The pilot-preparation runs recorded recommendations on 77 dates, in 18 runs counting step 1's
+diagnostic runs. On 14 of those dates a recorded rule named an alloy above the cap, and 3 of the 46 confirmations sent
+were repeats of one.
+
+**The fixed rule on the same data.** For the finished runs, each date's view was rebuilt from the trace and both rules
+were applied to it ([`mbs/rescore606.py`](mbs/rescore606.py) `exact`). The rebuild reproduces the recorded ranking: the
+same first choice on all 60 dates and the same top five on 57. Every change replaces an alloy above the cap, whose true
+utility is 0:
+
+| Run (conventional lab, seed 0) | Days | Rules | Recorded: alloy (MBS) | Fixed rule: alloy (true utility) |
+|---|---|---|---|---|
+| `random_filtered` | 210 | posterior mean, 10th percentile | 99 (0.45) | 22 (0) |
+| | 240–300 | posterior mean, 10th percentile | 99 | 120 (0.607) |
+| | 365 | all three | 99 | 120 (0.608) |
+| `random_uniform` | 150–240 | posterior mean, 10th percentile | 32 (1.50) | 35 (0) |
+| | 330, 365 | tested twice (not recorded then) | 32 | 144 (0) |
+| step 1's first `bofn7` run | 180–240 | posterior mean, 10th percentile | 85 (0.83) | none: no alloy under the cap tested yet |
+
+All other recorded recommendations stand. At day 365 `random_filtered`'s R goes from 0 to 0.608; its best tested alloy
+is 0.609. Section 4's count of runs recommending a true-0 alloy at day 365 goes from 3 of 5 to 2 of 5. This applies the
+rule to the recorded histories. With the fix in place from the start, the confirmations, and so the later histories,
+would have differed.
+
+### Ready to dispatch
+
+**Yes, from `RUN_SHA`.** The engine and the job script are as of the fix
+([`24d63da`](https://github.com/vertical-cloud-lab/byu-vcl/commit/24d63da)). Every later commit adds only tests,
+check scripts, records and this README; `git diff 24d63da RUN_SHA` touches nothing under `twin/` but `twin/tests/`, and
+nothing in `pilot606.py`, `jobs606.py` or `ci/`.
+
+- **The fix is at the source and tested.** The objective gives what the planner's score gives, and a design above the
+  cap can no longer be the incumbent, a repeat or the recommendation.
+- **It ran through the pilot's own job script.** That covered three full years and every other arm past its first model
+  decision, in both labs. No run failed. After the fix, no design above the cap was the incumbent in any sample, and no
+  rule recommended or repeated one.
+- **It costs nothing measurable.** `gpbo7` seed 1 took 1,341 CPU-s and 1.51 GB of address space at most, against 1,321
+  CPU-s and 1.52 GB before. `bofn7` seed 0 took 3,029 CPU-s and 1.52 GB, against 3,292 CPU-s and 1.54 GB for its
+  measurement run before the fix.
+- **The workflow did not change.** The copy of `ci/pilot606.yml` going to `main` is the one to use.
+
+**What would make me hold it:**
+
+- the workflow on `main` differing from `ci/pilot606.yml` at `RUN_SHA`;
+- a dispatch by branch name. A push between a run and its resume would then change the code under it.
+
+**One reading to settle before the results come in, not a reason to hold.** With the fix, a run whose tested new alloys
+are all above the cap recommends nothing: `rec` is None, as on three of step 1's early dates. Section 7 does not say
+what R is then. Reading it as 0, which is the true utility such a run's recommendation had before the fix, keeps the
+rule as committed. At day 365 it is unlikely to arise. Every finished run here had tested an alloy under the cap by day
+150, except step 1's first `bofn7` run, made before its start-up fault was fixed (section 1), which had by day 270.

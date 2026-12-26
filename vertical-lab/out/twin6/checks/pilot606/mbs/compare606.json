@@ -1,0 +1,255 @@
+[
+ {
+  "after": "mbs/runs/after/conventional_gpbo7_s1",
+  "before": "mbs/runs/before/conventional_gpbo7_s1",
+  "decisions_after": 101,
+  "decisions_before": 109,
+  "compared": 101,
+  "n_differing": 101,
+  "differing_days": [
+   123.5417,
+   128.5417,
+   130.5417,
+   134.4583,
+   136.5417,
+   140.5417,
+   142.5417,
+   144.5417,
+   147.5833,
+   148.5833,
+   150.5417,
+   151.5417,
+   154.5417,
+   156.5417,
+   158.5417,
+   161.375,
+   164.5417,
+   165.5417,
+   168.5417,
+   170.5417,
+   172.5417,
+   175.4167,
+   178.5417,
+   179.5417,
+   182.4583,
+   184.4583,
+   186.5417,
+   189.5417,
+   192.5417,
+   196.4583,
+   199.5417,
+   200.5417,
+   203.4167,
+   206.5417,
+   207.5417,
+   211.4167,
+   213.5417,
+   214.5417,
+   217.5417,
+   218.5833
+  ],
+  "first_differing": 0,
+  "first_differing_day": 123.5417,
+  "first_capped_given_day": 123.5417,
+  "identical_before_first_capped": true
+ },
+ {
+  "after": "mbs/runs/before/conventional_bofn7_s0",
+  "before": "measure/conventional_bofn7_s0/logs_conventional_bofn7_s0.tar.xz",
+  "decisions_after": 61,
+  "decisions_before": 115,
+  "compared": 61,
+  "n_differing": 0,
+  "differing_days": [],
+  "first_differing": null,
+  "first_differing_day": null,
+  "first_capped_given_day": 112.5417,
+  "identical_before_first_capped": true
+ },
+ {
+  "after": "mbs/runs/after/conventional_bofn7_s0",
+  "before": "measure/conventional_bofn7_s0/logs_conventional_bofn7_s0.tar.xz",
+  "decisions_after": 115,
+  "decisions_before": 115,
+  "compared": 115,
+  "n_differing": 2,
+  "differing_days": [
+   123.5417,
+   128.5417
+  ],
+  "first_differing": 8,
+  "first_differing_day": 123.5417,
+  "first_capped_given_day": 112.5417,
+  "identical_before_first_capped": true
+ },
+ {
+  "after": "mbs/runs/after/conventional_random_filtered_s0",
+  "before": "mbs/runs/before/conventional_random_filtered_s0",
+  "via": "trace (no decision log: random search)",
+  "events_after": 209,
+  "events_before": 212,
+  "first_differing_event": {
+   "after": [
+    297.542,
+    "build",
+    22,
+    214
+   ],
+   "before": [
+    298.542,
+    "build",
+    120,
+    215
+   ]
+  },
+  "first_differing_day": 297.542
+ },
+ {
+  "after": "mbs/runs/short/conventional_saasbo7_s0",
+  "before": "measure/conventional_saasbo7_s0/logs_conventional_saasbo7_s0.tar.xz",
+  "decisions_after": 7,
+  "decisions_before": 30,
+  "compared": 7,
+  "n_differing": 7,
+  "differing_days": [
+   109.5417,
+   112.5417,
+   113.5833,
+   115.5417,
+   119.5833,
+   121.5417,
+   123.5417
+  ],
+  "first_differing": 0,
+  "first_differing_day": 109.5417,
+  "first_capped_given_day": 109.5417,
+  "identical_before_first_capped": true
+ },
+ {
+  "after": "mbs/runs/short/conventional_gpbo7_cal_s0",
+  "before": "measure/conventional_gpbo7_cal_s0/logs_conventional_gpbo7_cal_s0.tar.xz",
+  "decisions_after": 5,
+  "decisions_before": 22,
+  "compared": 5,
+  "n_differing": 5,
+  "differing_days": [
+   109.5417,
+   112.5417,
+   115.5417,
+   119.4167,
+   123.5417
+  ],
+  "first_differing": 0,
+  "first_differing_day": 109.5417,
+  "first_capped_given_day": 109.5417,
+  "identical_before_first_capped": true
+ },
+ {
+  "after": "mbs/runs/short/conventional_gpbo7_score_s0",
+  "before": "measure/conventional_gpbo7_score_s0/logs_conventional_gpbo7_score_s0.tar.xz",
+  "decisions_after": 6,
+  "decisions_before": 116,
+  "compared": 6,
+  "n_differing": 6,
+  "differing_days": [
+   109.5417,
+   112.5417,
+   113.4167,
+   115.5417,
+   119.5417,
+   123.5417
+  ],
+  "first_differing": 0,
+  "first_differing_day": 109.5417,
+  "first_capped_given_day": 109.5417,
+  "identical_before_first_capped": true
+ },
+ {
+  "after": "mbs/runs/short/conventional_gpbo7_ei_s0",
+  "before": "measure/conventional_gpbo7_ei_s0/logs_conventional_gpbo7_ei_s0.tar.xz",
+  "decisions_after": 7,
+  "decisions_before": 104,
+  "compared": 7,
+  "n_differing": 0,
+  "differing_days": [],
+  "first_differing": null,
+  "first_differing_day": null,
+  "first_capped_given_day": 109.5417,
+  "identical_before_first_capped": true
+ },
+ {
+  "after": "mbs/runs/short/vertical_bofn7_s0",
+  "before": "measure/vertical_bofn7_s0/logs_vertical_bofn7_s0.tar.xz",
+  "decisions_after": 7,
+  "decisions_before": 171,
+  "compared": 7,
+  "n_differing": 7,
+  "differing_days": [
+   140.4583,
+   141.4583,
+   143.0417,
+   144.7917,
+   147.25,
+   148.5833,
+   149.5833
+  ],
+  "first_differing": 0,
+  "first_differing_day": 140.4583,
+  "first_capped_given_day": 140.4583,
+  "identical_before_first_capped": true
+ },
+ {
+  "after": "mbs/runs/short/vertical_gpbo7_cal_s0",
+  "before": "measure/vertical_gpbo7_cal_s0/logs_vertical_gpbo7_cal_s0.tar.xz",
+  "decisions_after": 4,
+  "decisions_before": 33,
+  "compared": 4,
+  "n_differing": 4,
+  "differing_days": [
+   140.4167,
+   141.4583,
+   143.0417,
+   148.5833
+  ],
+  "first_differing": 0,
+  "first_differing_day": 140.4167,
+  "first_capped_given_day": 140.4167,
+  "identical_before_first_capped": true
+ },
+ {
+  "after": "mbs/runs/short/vertical_gpbo7_score_s0",
+  "before": "measure/vertical_gpbo7_score_s0/logs_vertical_gpbo7_score_s0.tar.xz",
+  "decisions_after": 4,
+  "decisions_before": 189,
+  "compared": 4,
+  "n_differing": 4,
+  "differing_days": [
+   140.4167,
+   141.4583,
+   143.0417,
+   148.5833
+  ],
+  "first_differing": 0,
+  "first_differing_day": 140.4167,
+  "first_capped_given_day": 140.4167,
+  "identical_before_first_capped": true
+ },
+ {
+  "after": "mbs/runs/short/vertical_gpbo7_ei_s0",
+  "before": "measure/vertical_gpbo7_ei_s0/logs_vertical_gpbo7_ei_s0.tar.xz",
+  "decisions_after": 4,
+  "decisions_before": 186,
+  "compared": 4,
+  "n_differing": 4,
+  "differing_days": [
+   140.4167,
+   141.4583,
+   143.0417,
+   148.5833
+  ],
+  "first_differing": 0,
+  "first_differing_day": 140.4167,
+  "first_capped_given_day": 140.4167,
+  "identical_before_first_capped": true
+ }
+]
