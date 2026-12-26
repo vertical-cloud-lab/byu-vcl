@@ -48,13 +48,15 @@ decision rule is unchanged.
 7. **The decision rule was committed before any pilot job** (section 7). The full rerun costs about 1,475–3,646 CPU-h for
    three years and 4,138–11,163 for five, depending on the arms and seeds. The automated lab's model-based arms need ORC.
    The longest single run is the automated lab's `bofn7`, at about 430 CPU-h for five years.
-8. **The mineral-burden cap is fixed, before any pilot job** (section 8). `bo7.Acq`'s objective, which every
-   model-based arm and the recommendation of every arm use, now gives 0 above MBS 0.174, as the planner's score and the
-   truth do. Before the fix, in the conventional lab's `gpbo7` seed 1, a tested design above the cap was the most
-   frequent incumbent at 34 of 109 decisions. The posterior mean rule named an alloy above the cap, true utility 0, on 8
-   of 9 dates, including day 365. After it, no run had such an incumbent or recommendation. Of the recommendations
-   already recorded, those on 14 of 77 dates named an alloy above the cap. Under the fixed rule, `random_filtered` seed
-   0's recommendation at day 365 goes from true utility 0 to 0.608. The pilot should run from `RUN_SHA`.
+8. **The mineral-burden cap is fixed, before any pilot job** (section 8). `bo7.Acq`'s objective, which every model-based
+   arm and the recommendation of every arm use, now gives 0 above MBS 0.174, as the planner's score and the truth do.
+   Before the fix, in the conventional lab's `gpbo7` seed 1, a tested design above the cap was the most frequent
+   incumbent at 34 of 109 decisions. The posterior mean rule named an alloy above the cap, true utility 0, on 8 of 9
+   dates, including day 365. After it, no run had such an incumbent or recommendation. Of the recommendations already
+   recorded, those on 14 of 77 dates named an alloy above the cap. Under the fixed rule, `random_filtered` seed 0's
+   recommendation at day 365 goes from true utility 0 to 0.608. The pilot should run from
+   [`c061f9c`](https://github.com/vertical-cloud-lab/byu-vcl/commit/c061f9c) (in full
+   `c061f9cc937933bc55a50b1be9b6926f178f46ea`).
 
 ## Before dispatch
 
@@ -63,10 +65,15 @@ decision rule is unchanged.
 2. **The mineral-burden cap is fixed** (section 8, [`24d63da`](https://github.com/vertical-cloud-lab/byu-vcl/commit/24d63da)).
    It reaches every model-based arm (`gpbo7`, its variants, `saasbo7` and `bofn7`) and the recommendation of every arm,
    random search included.
-3. **Dispatch from the commit checked here**, not the branch name, so that later pushes cannot change what runs:
-   `gh workflow run pilot606.yml -f branch=RUN_SHA` (the workflow passes `branch` to `actions/checkout`, which
-   takes a full commit SHA). The defaults run all 120 jobs. Runs still going at 5 hours are saved; dispatch again with
-   the same SHA and `resume_run_id` set until none is waiting.
+3. **Dispatch from the commit checked here**, not the branch name, so that later pushes cannot change what runs. The
+   workflow passes `branch` to `actions/checkout`, which takes a full commit SHA:
+
+   ```
+   gh workflow run pilot606.yml -f branch=c061f9cc937933bc55a50b1be9b6926f178f46ea
+   ```
+
+   The defaults run all 120 jobs. Runs still going at 5 hours are saved; dispatch again with the same SHA and
+   `resume_run_id` set until none is waiting.
 
 ## 1. `bofn7`'s two fixes, through a campaign
 
@@ -920,10 +927,11 @@ would have differed.
 
 ### Ready to dispatch
 
-**Yes, from `RUN_SHA`.** The engine and the job script are as of the fix
-([`24d63da`](https://github.com/vertical-cloud-lab/byu-vcl/commit/24d63da)). Every later commit adds only tests,
-check scripts, records and this README; `git diff 24d63da RUN_SHA` touches nothing under `twin/` but `twin/tests/`, and
-nothing in `pilot606.py`, `jobs606.py` or `ci/`.
+**Yes, from [`c061f9c`](https://github.com/vertical-cloud-lab/byu-vcl/commit/c061f9c)**, in full
+`c061f9cc937933bc55a50b1be9b6926f178f46ea`. The commit after it only writes this SHA into the README. The engine and the
+job script are as of the fix ([`24d63da`](https://github.com/vertical-cloud-lab/byu-vcl/commit/24d63da)). Every later
+commit adds only tests, check scripts, records and this README; `git diff 24d63da c061f9c` touches nothing under `twin/`
+but `twin/tests/`, and nothing in `pilot606.py`, `jobs606.py` or `ci/`.
 
 - **The fix is at the source and tested.** The objective gives what the planner's score gives, and a design above the
   cap can no longer be the incumbent, a repeat or the recommendation.
@@ -937,7 +945,7 @@ nothing in `pilot606.py`, `jobs606.py` or `ci/`.
 
 **What would make me hold it:**
 
-- the workflow on `main` differing from `ci/pilot606.yml` at `RUN_SHA`;
+- the workflow on `main` differing from `ci/pilot606.yml` at `c061f9c`;
 - a dispatch by branch name. A push between a run and its resume would then change the code under it.
 
 **One reading to settle before the results come in, not a reason to hold.** With the fix, a run whose tested new alloys
