@@ -7,6 +7,8 @@ restart's address space before and after. Writes ``step1/memstop/compare.json``.
 
     cd vertical-lab
     python out/twin6/checks/pilot606/step1/memstop606.py
+    python out/twin6/checks/pilot606/step1/memstop606.py conventional_saasbo7_s0 step1/memstop_saasbo7 \
+        measure/conventional_saasbo7_s0          # saasbo7 at the pilot's own threshold (0.6 of 8 GB)
 """
 import json
 import sys
@@ -18,6 +20,8 @@ HERE = Path(__file__).resolve().parent
 NAME = "conventional_gpbo7_cal_s0"
 TEST = HERE / "memstop"
 REF = HERE.parent / "measure" / NAME
+if len(sys.argv) > 1:                       # another pair: memstop606.py NAME RESTARTED_DIR UNBROKEN_DIR (from step1/..)
+    NAME, TEST, REF = sys.argv[1], HERE.parent / sys.argv[2], HERE.parent / sys.argv[3]
 
 
 def _mem(d):
