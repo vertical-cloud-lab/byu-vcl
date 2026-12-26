@@ -5,7 +5,11 @@ decides which planners go into the full rerun: one simulated year, both labs, 8 
 and has **not** been dispatched. No ORC job has been started. Everything here is simulated.
 
 Section 7's decision rule was committed before any pilot job ran
-([`c22ef97`](https://github.com/vertical-cloud-lab/byu-vcl/commit/c22ef97)); later commits only add the cost.
+([`c22ef97`](https://github.com/vertical-cloud-lab/byu-vcl/commit/c22ef97)). Later commits add the cost and one change
+to the protocol, made after the conventional lab's measurement runs and still before any pilot job
+([`7397c01`](https://github.com/vertical-cloud-lab/byu-vcl/commit/7397c01)). That lab now confirms on days 270 and 300
+rather than 300 and 330, because a repeat sent on day 330 may not come back by day 365. A third recommendation rule is
+also recorded, for the report only; R is still the posterior mean rule.
 
 ## In short
 
@@ -14,7 +18,7 @@ Section 7's decision rule was committed before any pilot job ran
    kept the network's cached factors alive, up to 633 MB of tensors, which killed the automated run at the cap after
    day 329; `bofn7` now frees them. A start-up fault that needs round 8's engine switches delayed `bofn7`'s first
    decision by about 90 days in both labs; holding its calculation requests until it first decides restores
-   `gpbo7`'s start. Through the pilot's own job script, under the same 3.5 GB cap, the automated lab reached day 294 at 1.7 GB of address space at most (the first run: out of memory after day 329 at 3.2 GB), with 39 reprints chosen; the conventional lab finished the year at 1.5 GB, with 31 chosen, 25 built and 16 tested.
+   `gpbo7`'s start. Through the pilot's own job script, under the same 3.5 GB cap, the automated lab reached day 310 (stopped at its hours and saved) at 2.0 GB of address space at most (the first run: out of memory after day 329 at 3.2 GB), with 50 reprints chosen, 52 built and 35 of those tested; the conventional lab finished the year at 1.5 GB, with 31 chosen, 25 built and 16 tested.
 2. **The variants are arms** (section 2): `gpbo7_score`, `gpbo7_ei`, and `gpbo7_cal` from step 3. Round 8's "5 of 24"
    came from three frozen points of round 7's run. At 19 points of round 8's own runs the full acquisition picked
    feasible designs most often (37 of 76, against 35 and 25). Its misses come from the porosity model's optimism at
@@ -27,16 +31,17 @@ Section 7's decision rule was committed before any pilot job ran
    conventional-lab runs, 3 recommend an alloy whose true utility is 0 at day 365.
 5. **The oracle searches every setting** (section 5). No run of 100 beats it (the closest reaches 0.970 of it).
    Targets are recomputed for seeds 0–7.
-6. **The pilot is ready and not dispatched** (section 6): 120 jobs, about 179 CPU-h, each one hosted-runner job,
-   resumable, with full logs kept. Its job script was run here end to end. The fully Bayesian arms (`saasbo7`,
+6. **The pilot is ready and not dispatched** (section 6): 120 jobs, about 194 CPU-h, each one hosted-runner job
+   (the automated lab's `bofn7` may need a second, resumed from its checkpoint), with full logs kept. Its job script was run here end to end. The fully Bayesian arms (`saasbo7`,
    `gpbo7_cal`) gain 70–100 MB with every decision, in torch's own memory rather than in any Python object, so a year
    would not fit their 8 GB cap. The job script now saves such a run when it passes 60 % of its cap and carries it on
    in a fresh process within the same job. In a test, the restarted run's picks matched the unbroken run's through
    decision 21. After that, last-bit round-off changed some picks, so a restarted run is a valid run of its arm and
-   seed rather than a bit-identical copy (section 1).
-7. **The decision rule was committed before any pilot job** (section 7). The full rerun costs about 1,475–2,477 CPU-h for
-   three years and 4,138–7,967 for five, depending on the arms and seeds. The automated lab's model-based arms need ORC.
-   The longest single run is the automated lab's `gpbo7_cal`, at about 235 CPU-h for five years.
+   seed rather than a bit-identical copy. It is a reproducible one, though: a second run restarted on the same days
+   matched the first bit for bit (section 1).
+7. **The decision rule was committed before any pilot job** (section 7). The full rerun costs about 1,475–3,646 CPU-h for
+   three years and 4,138–11,163 for five, depending on the arms and seeds. The automated lab's model-based arms need ORC.
+   The longest single run is the automated lab's `gpbo7_cal`, at about 430 CPU-h for five years.
 
 ## Before dispatch
 
@@ -118,12 +123,12 @@ Both seed-0 runs again, now through the pilot's own job script (`pilot606.py`, a
 
 | Run | Reached | Peak resident (VmHWM), MB | Peak address space (VmPeak), MB | CPU-h | Aluminum decisions | Tested designs, most / kept in the baseline, most |
 |---|---|---|---|---|---|---|
-| automated lab | day 294 (still running when this session ended) | 1151 (first run: 2664) | 1691 (first run: 3176) | 1.62 | 137 | 173 / 47 |
+| automated lab | day 310 (stopped at its hours, saved) | 1412 (first run: 2664) | 1955 (first run: 3176) | 3.04 | 171 | 240 / 52 |
 | conventional lab | day 365 (finished) | 997 (first run: 1049) | 1541 (first run: 1570) | 0.91 | 115 | 63 / 19 |
 
 | Run | Reprints chosen | Turned away for capacity and put back (times) | Built on a lot printed before | Of those, tested | New alloys tested | Best true utility |
 |---|---|---|---|---|---|---|
-| automated lab | 39 | 801 | – | – | – | – |
+| automated lab | 50 | 1027 | 52 | 35 | 207 | 0.7818 |
 | conventional lab | 31 | 4509 | 25 | 16 | 48 | 0.7613 |
 
 **The fully Bayesian arms need more than 3.5 GB of address space.** `saasbo7`'s first measurement run died at its
@@ -136,9 +141,9 @@ address space from 3.0 to 2.1 GB. With it, `saasbo7` and both `gpbo7_cal` runs s
 
 **The fully Bayesian arms leak, and a fresh process clears it.** Resident memory grew with every decision: `conventional_saasbo7_s0` from 1.71 GB after decision 1 (day 110) to 4.58 GB after decision 30 (day 186), 99 MB a decision; `conventional_gpbo7_cal_s0` from 1.44 GB after decision 1 (day 110) to 3.61 GB after decision 22 (day 163), 103 MB a decision; `vertical_gpbo7_cal_s0` from 1.40 GB after decision 1 (day 141) to 3.70 GB after decision 33 (day 207), 72 MB a decision. At that rate a year would not fit in 8 GB. No tensor visible to Python grows and none holds an autograd graph (census by [`step1/diag_mem606.py`](step1/diag_mem606.py), [`step1/mem_cal_1/`](step1/mem_cal_1/)). Tracing every Python and NumPy allocation across the day-123 decision found 89 MB still live, all of it the engine's own records ([`step1/mem_cal/`](step1/mem_cal/), `DIAG_TM=117,124`). The growth is therefore in torch's own memory. In isolation ([`step1/leak/`](step1/leak/)), each NUTS fit leaves about 14.5 MB more in use, at calib606's settings and at BoTorch's defaults alike, and repeated ensemble acquisitions leave nothing. That accounts for only part of the growth, so I did not chase the rest. Instead, `pilot606.py` now saves the run at a day's boundary once its address space passes 60 % of the cap (`mem_restart`, 4.7 GB of the 8 GB), and carries it on in a fresh process within the same job. The arms capped at 3.5 GB never come near their 2.1 GB threshold: the most any of them reached here is 1.6 GB.
 
-**A restart keeps the run's rules and random draws, but not every last bit.** In a test with the threshold lowered to 0.35 of the cap, the conventional `gpbo7_cal` restarted 3 times by day 168: on day 129 at 2.75 GB, down to 1.36 GB the next day; on day 144 at 2.76 GB, down to 1.42 GB the next day; on day 166 at 2.79 GB, down to 1.37 GB the next day. Over the 164 days both runs reached, its address space peaked at 2.81 GB, against 4.48 GB for the unbroken run. Through the first restart nothing changed. After the second, builds measured later differed in the last bits of their simulated measurements: log porosity by 4e-14 (from decision 15 on); observed utility by 2e-16 (from decision 21 on); yield strength (MPa) by 1e-13 (from decision 21 on), one or two units in the last place. At decision 22 the models were refit on those values, the fits came out slightly different, and 3 of that decision's 8 proposals differ. Every pick before decision 22, and the planners' counters on all 164 days, are identical to the unbroken run's. So a restarted run is a valid run of the same arm and seed, with the same rules and the same keyed random draws, but not a bit-identical copy of an unbroken one. A run on a different CPU type isn't either, and hosted runners vary. The likeliest source is state that a fresh process rebuilds slightly differently (a cache recomputed, or a set iterated in another order); I did not trace it. The 5-hour stop and resume uses the same save and load, so it can do the same; the earlier `gpbo7` resume test happened to stay bit-identical to day 175 (section 6). The comparison: [`step1/memstop/compare.json`](step1/memstop/compare.json), from [`step1/memstop606.py`](step1/memstop606.py).
+**A restart keeps the run's rules and random draws, but not every last bit.** In a test with the threshold lowered to 0.35 of the cap, the conventional `gpbo7_cal` restarted 3 times by day 168: on day 129 at 2.75 GB, down to 1.36 GB the next day; on day 144 at 2.76 GB, down to 1.42 GB the next day; on day 166 at 2.79 GB, down to 1.37 GB the next day. Over the 164 days both runs reached, its address space peaked at 2.81 GB, against 4.48 GB for the unbroken run. Through the first restart nothing changed. After the second, builds measured later differed in the last bits of their simulated measurements: log porosity by 4e-14 (from decision 15 on); observed utility by 2e-16 (from decision 21 on); yield strength (MPa) by 1e-13 (from decision 21 on), one or two units in the last place. At decision 22 the models were refit on those values, the fits came out slightly different, and 3 of that decision's 8 proposals differ. Every pick before decision 22, and the planners' counters on all 164 days, are identical to the unbroken run's. So a restarted run is a valid run of the same arm and seed, with the same rules and the same keyed random draws, but not a bit-identical copy of an unbroken one. A run on a different CPU type isn't either, and hosted runners vary. The likeliest source is state that a fresh process rebuilds slightly differently (a cache recomputed, or a set iterated in another order); I did not trace it. The 5-hour stop and resume uses the same save and load, so it can do the same; the earlier `gpbo7` resume test happened to stay bit-identical to day 175 (section 6). The comparison: [`step1/memstop/compare.json`](step1/memstop/compare.json), from [`step1/memstop606.py`](step1/memstop606.py). **The difference is deterministic.** A second run of the same test, saved on the same days and carried on from its day-144 checkpoint, is bit-identical to the first in all 24 decisions both made. So a restarted run reproduces itself, and the pilot's runs stay repeatable as long as their restarts fall on the same days ([`step1/memstop_repeat/`](step1/memstop_repeat/)).
 
-**At the pilot's own settings** (8 GB, restart at 60 %), the conventional `saasbo7` reached day 121 with 0 restarts. Its address space peaked at 2.73 GB, against 5.61 GB by day 186 without restarts ([`step1/memstop_saasbo7/`](step1/memstop_saasbo7/)).
+**At the pilot's own settings** (8 GB, restart at 60 %), the conventional `saasbo7` reached day 341 (stopped at its hours and saved) with 3 restarts: on day 162 at 4.79 GB, 1.37 GB the next day; on day 201 at 4.81 GB, 1.37 GB the next day; on day 271 at 4.92 GB, 1.37 GB the next day. Its address space never passed 5.08 GB; the unbroken run had passed 5.6 GB by day 186 and was still growing ([`step1/memstop_saasbo7/`](step1/memstop_saasbo7/)). Against its unbroken 8 GB run (to day 186), every pick in all 30 decisions both made is identical; some data differ in the last bits ([`compare.json`](step1/memstop_saasbo7/compare.json)).
 
 ## 2. Round 8's ablation variants as planners
 
@@ -374,7 +379,7 @@ runs made here, and for the variants at least `gpbo7`'s cost, since they run `gp
 | vertical | `gpbo7_score` | 0.80 (this runner, projected from day 341) | 1.99 | gpbo7's budget (the same search) | 3.5 GB | 16.0 |
 | vertical | `gpbo7_ei` | 0.83 (this runner, projected from day 326) | 1.99 | gpbo7's budget (the same search) | 3.5 GB | 16.0 |
 | vertical | `gpbo7_cal` | – | 3.42 | gpbo7's budget + NUTS refits of the porosity model | 8.0 GB | 27.3 |
-| vertical | `bofn7` | 3.44 (this runner, projected from day 294) | 4.38 | PR 606, this runner, projected from day 294 | 8.0 GB | 35.1 |
+| vertical | `bofn7` | 6.26 (this runner, projected from day 310) | 6.26 | PR 606, this runner, projected from day 310 | 8.0 GB | 50.1 |
 | vertical | `random_filtered` | – | 0.63 | round 8 (cost8, 4 seeds) | 3.5 GB | 5.1 |
 | vertical | `random_uniform` | – | 0.25 | round 8 (cost8, 4 seeds) | 3.5 GB | 2.0 |
 | conventional | `gpbo7` | 0.42 | 0.42 | PR 606, this runner | 3.5 GB | 3.4 |
@@ -385,10 +390,10 @@ runs made here, and for the variants at least `gpbo7`'s cost, since they run `gp
 | conventional | `random_filtered` | 0.41 | 0.41 | round 8 (cost8, 2 seeds) | 3.5 GB | 3.3 |
 | conventional | `random_uniform` | 0.27 | 0.27 | PR 606, this runner | 3.5 GB | 2.2 |
 | conventional | `saasbo7` | – | 4.20 | gpbo7's budget, its decisions x16 (round 7's saasbo7 search), + NUTS refits of all four models | 8.0 GB | 33.6 |
-| **all** | **120 jobs** | | | | | **179** |
+| **all** | **120 jobs** | | | | | **194** |
 
 Every job is one hosted-runner job: the largest budget is under the 5 hours after which a run saves and stops.
-The pilot's budget is about 179 CPU-h. A hosted runner runs one job, so a run has a whole CPU and its wall time is about its CPU time: the longest job is about 4.4 hours (vertical bofn7). At 20 jobs at once (for example, GitHub's Free plan) the 120 jobs take about 9 hours of wall time.
+The pilot's budget is about 194 CPU-h. A hosted runner runs one job, so a run has a whole CPU and its wall time is about its CPU time: the longest job is about 6.3 hours (vertical bofn7). At 20 jobs at once (for example, GitHub's Free plan) the 120 jobs take about 10 hours of wall time. A check on the automated lab's `bofn7`: its verification run had used 3.0 CPU-h by day 310, its decisions growing dearer with the rows (about 10 CPU s a simulated day over days 140-200, 356 over its last 10). At that last pace, still rising, its year comes to at least 8.5 CPU-h, more than one 5-hour job, so the budget above, issue 605's, is low for it: its 8 pilot jobs will probably each need one resume (`resume_run_id`), and its three- and five-year costs are likely higher than projected.
 
 <details><summary>The 120 jobs (<code>jobs606.py table</code>)</summary>
 
@@ -426,14 +431,14 @@ The pilot's budget is about 179 CPU-h. A hosted runner runs one job, so a run ha
 | `vertical_gpbo7_cal_s5` | vertical | `gpbo7_cal` | 5 | 8.0 | 3.42 |
 | `vertical_gpbo7_cal_s6` | vertical | `gpbo7_cal` | 6 | 8.0 | 3.42 |
 | `vertical_gpbo7_cal_s7` | vertical | `gpbo7_cal` | 7 | 8.0 | 3.42 |
-| `vertical_bofn7_s0` | vertical | `bofn7` | 0 | 8.0 | 4.38 |
-| `vertical_bofn7_s1` | vertical | `bofn7` | 1 | 8.0 | 4.38 |
-| `vertical_bofn7_s2` | vertical | `bofn7` | 2 | 8.0 | 4.38 |
-| `vertical_bofn7_s3` | vertical | `bofn7` | 3 | 8.0 | 4.38 |
-| `vertical_bofn7_s4` | vertical | `bofn7` | 4 | 8.0 | 4.38 |
-| `vertical_bofn7_s5` | vertical | `bofn7` | 5 | 8.0 | 4.38 |
-| `vertical_bofn7_s6` | vertical | `bofn7` | 6 | 8.0 | 4.38 |
-| `vertical_bofn7_s7` | vertical | `bofn7` | 7 | 8.0 | 4.38 |
+| `vertical_bofn7_s0` | vertical | `bofn7` | 0 | 8.0 | 6.26 |
+| `vertical_bofn7_s1` | vertical | `bofn7` | 1 | 8.0 | 6.26 |
+| `vertical_bofn7_s2` | vertical | `bofn7` | 2 | 8.0 | 6.26 |
+| `vertical_bofn7_s3` | vertical | `bofn7` | 3 | 8.0 | 6.26 |
+| `vertical_bofn7_s4` | vertical | `bofn7` | 4 | 8.0 | 6.26 |
+| `vertical_bofn7_s5` | vertical | `bofn7` | 5 | 8.0 | 6.26 |
+| `vertical_bofn7_s6` | vertical | `bofn7` | 6 | 8.0 | 6.26 |
+| `vertical_bofn7_s7` | vertical | `bofn7` | 7 | 8.0 | 6.26 |
 | `vertical_random_filtered_s0` | vertical | `random_filtered` | 0 | 3.5 | 0.63 |
 | `vertical_random_filtered_s1` | vertical | `random_filtered` | 1 | 3.5 | 0.63 |
 | `vertical_random_filtered_s2` | vertical | `random_filtered` | 2 | 3.5 | 0.63 |
@@ -514,7 +519,7 @@ The pilot's budget is about 179 CPU-h. A hosted runner runs one job, so a run ha
 | `conventional_saasbo7_s5` | conventional | `saasbo7` | 5 | 8.0 | 4.2 |
 | `conventional_saasbo7_s6` | conventional | `saasbo7` | 6 | 8.0 | 4.2 |
 | `conventional_saasbo7_s7` | conventional | `saasbo7` | 7 | 8.0 | 4.2 |
-| **120 jobs** | | | | | **178.6** |
+| **120 jobs** | | | | | **193.7** |
 
 </details>
 
@@ -586,6 +591,10 @@ step needs torch to read rows, so that job installs the pinned environment; if a
 back to the JSON files and records the error.
 
 ## 7. The decision rule, written before the pilot runs
+
+> Changed after this section was committed, before any pilot job
+> ([`7397c01`](https://github.com/vertical-cloud-lab/byu-vcl/commit/7397c01)): in the conventional lab the repeats go
+> out on days 270 and 300, not 300 and 330 (section 4). The text below is as committed.
 
 ### What is measured
 
@@ -680,7 +689,7 @@ up to four chained jobs (20 h) can carry a run on through its checkpoints. Longe
 | vertical | `gpbo7_score` | 25.6 (28.3) | ORC | 76.7 (82.2) | ORC |
 | vertical | `gpbo7_ei` | 25.6 (28.3) | ORC | 76.7 (82.2) | ORC |
 | vertical | `gpbo7_cal` | 57.5 (60.2) | ORC | 229.8 (235.4) | ORC |
-| vertical | `bofn7` | 48.6 (48.6) | ORC | 145.8 (145.8) | ORC |
+| vertical | `bofn7` | 130.6 (130.6) | ORC | 429.6 (429.6) | ORC |
 | vertical | `random_filtered` | 2.6 (3.1) | hosted, one job | 5.8 (7.0) | hosted, 2 chained jobs |
 | vertical | `random_uniform` | 0.7 (0.7) | hosted, one job | 1.2 (1.2) | hosted, one job |
 | conventional | `gpbo7` | 2.1 (2.1) | hosted, one job | 4.9 (4.9) | hosted, one job |
@@ -696,20 +705,20 @@ If every pilot arm went to the full rerun (CPU-hours, all seeds):
 
 | Years | Seeds | Hosted runners | ORC | Total |
 |---|---|---|---|---|
-| 3 | 12 | 250 | 2,499 | 2,748 |
-| 3 | 16 | 333 | 3,331 | 3,664 |
-| 5 | 12 | 596 | 8,049 | 8,645 |
-| 5 | 16 | 795 | 10,732 | 11,527 |
+| 3 | 12 | 250 | 3,483 | 3,732 |
+| 3 | 16 | 333 | 4,644 | 4,976 |
+| 5 | 12 | 596 | 11,454 | 12,051 |
+| 5 | 16 | 795 | 15,273 | 16,067 |
 
 Under rule 5 the automated lab takes at most three model-based arms besides the two random ones. With every arm in the conventional lab (all eight, `saasbo7` included), the whole rerun costs (CPU-hours):
 
 | Automated lab's three model-based arms | 3 years, 12 seeds | 3 years, 16 seeds | 5 years, 12 seeds | 5 years, 16 seeds |
 |---|---|---|---|---|
 | three MAP arms (e.g. `gpbo7`, `gpbo7_score`, `gpbo7_ei`) | 1,475 | 1,966 | 4,138 | 5,517 |
-| `gpbo7`, `gpbo7_score`, `bofn7` | 1,751 | 2,334 | 4,967 | 6,623 |
+| `gpbo7`, `gpbo7_score`, `bofn7` | 2,735 | 3,646 | 8,372 | 11,163 |
 | `gpbo7`, `gpbo7_score`, `gpbo7_cal` | 1,858 | 2,477 | 5,975 | 7,967 |
 
-**The longest single run** is the automated lab's `gpbo7_cal`: about 235 CPU-h for five years and 60 for three, one thread, so about 9.8 and 2.5 days of wall time on a dedicated core. It needs ORC, or rationed refits (section 3). Without `gpbo7_cal`, the longest is the automated lab's `gpbo7` family at 82 CPU-h for five years (3.4 days) and 28 for three.
+**The longest single run** is the automated lab's `bofn7`: about 430 CPU-h for five years and 131 for three, one thread, so about 17.9 and 5.5 days of wall time on a dedicated core. 
 
 **The seed count** comes from the pilot, by the rule above: the larger of B's and R's counts, capped at 16. At the
 spread seen so far B needs 11. R without confirmation would need hundreds, so the rerun takes 16 unless confirmation

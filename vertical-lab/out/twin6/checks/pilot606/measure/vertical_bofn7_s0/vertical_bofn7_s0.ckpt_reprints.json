@@ -1,0 +1,32 @@
+{
+ "name": "vertical_bofn7_s0",
+ "day": 310.0,
+ "reprints": {
+  "flaime_al": {
+   "n": 52,
+   "n_tested": 35,
+   "best_true_multi_test": 0.779338
+  },
+  "onr_cu": {
+   "n": 1,
+   "n_tested": 0,
+   "best_true_multi_test": 0.0
+  }
+ },
+ "designs_with_tests": {
+  "flaime_al": 208,
+  "onr_cu": 0
+ },
+ "best_new": {
+  "flaime_al": 0.7818,
+  "onr_cu": 0.0
+ },
+ "n_new_alloys": {
+  "flaime_al": 207,
+  "onr_cu": 0
+ },
+ "n_new_demonstrated": {
+  "flaime_al": 238,
+  "onr_cu": 0
+ }
+}

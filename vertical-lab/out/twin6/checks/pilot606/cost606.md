@@ -13,7 +13,7 @@
 | conventional_random_filtered_s0/conventional_random_filtered_s0 | done, 365 | 0.41 (0.40 / 0.00 / 0.01) | 0.24 | 817.4 / 1467.6 | 0.41 | 1.2 | 2.1 |
 | conventional_random_uniform_s0/conventional_random_uniform_s0 | done, 365 | 0.27 (0.26 / 0.00 / 0.01) | 0.21 | 832.8 / 1459.8 | 0.27 | 0.8 | 1.4 |
 | conventional_saasbo7_s0/conventional_saasbo7_s0 | partial, 186 | 0.41 (0.11 / 0.30 / 0.00) | 0.36 | 4656.9 / 5609.7 | not projected (fewer than 30 rows at its last decision) | |  |
-| vertical_bofn7_s0/vertical_bofn7_s0 | partial, 294 | 1.62 (0.23 / 1.40 / 0.00) | 0.96 | 1151.2 / 1690.7 | 3.44 | 48.6 | 145.8 |
+| vertical_bofn7_s0/vertical_bofn7_s0 | stopped, 310 | 0.00 (0.00 / 0.00 / 0.00) | 1.00 | 1412.1 / 1955.4 | 6.26 | 130.6 | 429.6 |
 | vertical_gpbo7_cal_s0/vertical_gpbo7_cal_s0 | partial, 207 | 0.35 (0.12 / 0.23 / 0.00) | 0.31 | 3780.8 / 4577.5 | not projected (fewer than 30 rows at its last decision) | |  |
 | vertical_gpbo7_ei_s0/vertical_gpbo7_ei_s0 | partial, 326 | 0.70 (0.33 / 0.37 / 0.00) | 0.31 | 941.2 / 1590.6 | 0.83 | 4.1 | 10.0 |
 | vertical_gpbo7_score_s0/vertical_gpbo7_score_s0 | partial, 341 | 0.68 (0.38 / 0.31 / 0.00) | 0.31 | 859.0 / 1507.4 | 0.80 | 7.0 | 18.0 |
@@ -42,7 +42,7 @@
 | conventional | random_filtered | round 8 (cost8, 2 seeds) | 0.27 | 1.1 (1.1) | 2.1 (2.3) |
 | conventional | random_uniform | PR 606, this runner | 0.27 | 0.8 (0.8) | 1.4 (1.4) |
 | conventional | random_uniform | round 8 (cost8, 2 seeds) | 0.20 | 0.6 (0.6) | 1.0 (1.0) |
-| vertical | bofn7 | PR 606, this runner, projected from day 294 | 3.44 | 48.6 (48.6) | 145.8 (145.8) |
+| vertical | bofn7 | PR 606, this runner, projected from day 310 | 6.26 | 130.6 (130.6) | 429.6 (429.6) |
 | vertical | bofn7 | issue 605 (cost605, 1 seed, stopped at day 256) | 4.38 | 23.9 (23.9) | 54.1 (54.1) |
 | vertical | gpbo7 | round 8 (cost8, warm, 3 seeds) | 1.84 | 25.6 (28.3) | 76.7 (82.2) |
 | vertical | gpbo7_ei | PR 606, this runner, projected from day 326 | 0.83 | 4.1 (4.1) | 10.0 (10.0) |
@@ -58,7 +58,7 @@
 | vertical | gpbo7_score | gpbo7's budget (the same search) | 25.6 (28.3) | 307 | 410 | ORC | 76.7 (82.2) | 920 | 1227 | ORC |
 | vertical | gpbo7_ei | gpbo7's budget (the same search) | 25.6 (28.3) | 307 | 410 | ORC | 76.7 (82.2) | 920 | 1227 | ORC |
 | vertical | gpbo7_cal | gpbo7's budget + NUTS refits of the porosity model | 57.5 (60.2) | 690 | 921 | ORC | 229.8 (235.4) | 2758 | 3677 | ORC |
-| vertical | bofn7 | PR 606, this runner, projected from day 294 | 48.6 (48.6) | 583 | 777 | ORC | 145.8 (145.8) | 1750 | 2333 | ORC |
+| vertical | bofn7 | PR 606, this runner, projected from day 310 | 130.6 (130.6) | 1567 | 2089 | ORC | 429.6 (429.6) | 5155 | 6873 | ORC |
 | vertical | random_filtered | round 8 (cost8, 4 seeds) | 2.6 (3.1) | 31 | 41 | hosted, one job | 5.8 (7.0) | 69 | 92 | hosted, 2 chained jobs |
 | vertical | random_uniform | round 8 (cost8, 4 seeds) | 0.7 (0.7) | 9 | 12 | hosted, one job | 1.2 (1.2) | 14 | 19 | hosted, one job |
 | conventional | gpbo7 | PR 606, this runner | 2.1 (2.1) | 25 | 33 | hosted, one job | 4.9 (4.9) | 58 | 78 | hosted, one job |
@@ -74,12 +74,12 @@ Totals if every pilot arm went to the full rerun (CPU-hours):
 
 | Years | Seeds | Hosted runners | ORC |
 |---|---|---|---|
-| 3 | 12 | 250 | 2499 |
-| 3 | 16 | 333 | 3331 |
-| 5 | 12 | 596 | 8049 |
-| 5 | 16 | 795 | 10732 |
+| 3 | 12 | 250 | 3483 |
+| 3 | 16 | 333 | 4644 |
+| 5 | 12 | 596 | 11454 |
+| 5 | 16 | 795 | 15273 |
 
-Longest single run: vertical|gpbo7_cal at 235 CPU-h for five years (vertical|gpbo7_cal at 60 for three), one thread, so about as many hours of wall time on a dedicated core.
+Longest single run: vertical|bofn7 at 430 CPU-h for five years (vertical|bofn7 at 131 for three), one thread, so about as many hours of wall time on a dedicated core.
 
 vertical gpbo7_cal: a NUTS fit is taken as 19x round 7's MAP fit at the same rows (its own fits 9x (median of 10), round 7's NUTS fits 19x at 100-327 rows; the larger); its refits add 1.4 CPU-h (1 year), 31.9 (3 years) and 153.1 (5 years) a run, from rows at day 365 of log_por 438.
 
