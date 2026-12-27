@@ -157,10 +157,28 @@ jobs:
           fi
           read LAB POLICY SEED DAYS MEMKB < <(python out/twin6/checks/pilot606/jobs606.py spec "$JOB")
           log="$DIR/console_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.log"
+          # artifacts drop empty folders: a campaign whose planner had not decided yet loses its decision-log folder,
+          # and its first decision after a restore then raised FileNotFoundError
+          for c in flaime_al onr_cu; do mkdir -p "$DIR/logs_$JOB/${c}_${POLICY}_s${SEED}"; done
+          # Saved about hourly (pilot606.py stops at the next simulated day, exits 3 and is carried on here), until
+          # HOURS; a segment still going at 5.4 h is ended, which loses only the days since its last save.
+          t0=$(date +%s)
           set +e
-          bash -c "ulimit -v $MEMKB; exec python out/twin6/checks/pilot606/pilot606.py $LAB $POLICY $SEED $DAYS $DIR hours=$HOURS" \
-            > "$log" 2>&1
-          rc=$?
+          while :; do
+            el=$(( $(date +%s) - t0 ))
+            h=$(python -c "print(min(1.0, max(0.05, $HOURS - $el / 3600)))")
+            timeout -k 60 $(( 19440 - el )) bash -c "ulimit -v $MEMKB; exec python out/twin6/checks/pilot606/pilot606.py $LAB $POLICY $SEED $DAYS $DIR hours=$h" \
+              >> "$log" 2>&1
+            rc=$?
+            el=$(( $(date +%s) - t0 ))
+            if [ $rc -eq 124 ] || [ $rc -eq 137 ]; then
+              echo "$JOB: ended at the job's limit inside a simulated day; the last save stands" | tee -a "$log"
+              [ -f "$DIR/$JOB.ckpt.xz" ] && rc=3
+              break
+            fi
+            [ $rc -eq 3 ] || break
+            [ "$(python -c "print(int($el >= $HOURS * 3600 - 60))")" = 1 ] && break
+          done
           tail -n 20 "$log"
           echo "exit=$rc" >> "$GITHUB_OUTPUT"
           echo "$JOB: exit $rc" >> "$GITHUB_STEP_SUMMARY"
