@@ -63,7 +63,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: twin-pilot606-${{ inputs.branch }}
+  group: twin-pilot606-${{ inputs.branch }}-${{ inputs.only }}
   cancel-in-progress: false
 
 env:
@@ -160,13 +160,13 @@ jobs:
           # artifacts drop empty folders: a campaign whose planner had not decided yet loses its decision-log folder,
           # and its first decision after a restore then raised FileNotFoundError
           for c in flaime_al onr_cu; do mkdir -p "$DIR/logs_$JOB/${c}_${POLICY}_s${SEED}"; done
-          # Saved about hourly (pilot606.py stops at the next simulated day, exits 3 and is carried on here), until
+          # Saved after every simulated day or two, since one day can take hours (pilot606.py stops at the next simulated day, exits 3 and is carried on here), until
           # HOURS; a segment still going at 5.4 h is ended, which loses only the days since its last save.
           t0=$(date +%s)
           set +e
           while :; do
             el=$(( $(date +%s) - t0 ))
-            h=$(python -c "print(min(1.0, max(0.05, $HOURS - $el / 3600)))")
+            h=0.02
             timeout -k 60 $(( 19440 - el )) bash -c "ulimit -v $MEMKB; exec python out/twin6/checks/pilot606/pilot606.py $LAB $POLICY $SEED $DAYS $DIR hours=$h" \
               >> "$log" 2>&1
             rc=$?
