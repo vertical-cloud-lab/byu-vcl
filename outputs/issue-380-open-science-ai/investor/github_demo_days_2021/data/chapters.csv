@@ -1,0 +1,10 @@
+start_s,end_s,minutes,title,words_whisper,money_minutes
+0,220,3.7,Welcome and introductions,267,0
+220,532,5.2,Open source origins,962,0
+532,818,4.8,The role of a professional,909,0
+818,1241,7.0,Community and collaboration,1470,0
+1241,1876,10.6,Open source for business,2152,8
+1876,2266,6.5,Sustainable project growth,1177,1
+2266,2548,4.7,Selling open source to bosses,968,0
+2548,3520,16.2,Audience Q&A,3381,5
+3520,4439,15.3,Closing thoughts,3134,4

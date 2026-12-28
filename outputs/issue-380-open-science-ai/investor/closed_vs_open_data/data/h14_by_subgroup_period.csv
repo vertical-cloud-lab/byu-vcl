@@ -1,0 +1,25 @@
+group_label,period,hosts,blocking,share
+Commercial hubs hosting openly licensed content,2023-06,6,1,0.1667
+Commercial hubs hosting openly licensed content,2024-06,6,1,0.1667
+Commercial hubs hosting openly licensed content,2025-06,6,0,0.0
+Commercial hubs hosting openly licensed content,live,5,1,0.2
+Open data repositories and databases,2023-06,29,3,0.1034
+Open data repositories and databases,2024-06,30,5,0.1667
+Open data repositories and databases,2025-06,30,3,0.1
+Open data repositories and databases,live,28,4,0.1429
+Open knowledge commons,2023-06,9,1,0.1111
+Open knowledge commons,2024-06,9,0,0.0
+Open knowledge commons,2025-06,9,0,0.0
+Open knowledge commons,live,8,0,0.0
+Open-access publishers,2023-06,13,1,0.0769
+Open-access publishers,2024-06,14,1,0.0714
+Open-access publishers,2025-06,14,3,0.2143
+Open-access publishers,live,14,3,0.2143
+Preprint servers,2023-06,11,0,0.0
+Preprint servers,2024-06,11,1,0.0909
+Preprint servers,2025-06,11,5,0.4545
+Preprint servers,live,11,6,0.5455
+Subscription publishers and paid databases,2023-06,31,4,0.129
+Subscription publishers and paid databases,2024-06,32,18,0.5625
+Subscription publishers and paid databases,2025-06,33,23,0.697
+Subscription publishers and paid databases,live,33,23,0.697

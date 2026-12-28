@@ -1,0 +1,717 @@
+[
+  {
+    "company": "Asteromorph",
+    "data_class": "unclear",
+    "data_basis": "\"All supplementary materials are available on our Github Repository.\"",
+    "data_source": "https://arxiv.org/html/2508.17661v1",
+    "open_datasets": "Spacer supplementary research corpus: generated Statements (52 JSON files, 00.json–51.json), 158 paper-concept reconstructions described in the paper, and normalized embedding-analysis paragraphs. CC BY 4.0 at https://github.com/Asteromorph-Corp/Spacer/blob/main/LICENSE; data at https://github.com/Asteromorph-Corp/Spacer. This is a real company-released data corpus, not just code, but its modest scale makes “substantial” a boundary judgment. Abelio data/artifacts are CC BY-NC-ND 4.0 and do not qualify as open data.",
+    "open_weights": "yes",
+    "judgment": 1,
+    "evidence_notes": "Company attribution: the official company research page https://asteromorph.com/research/spacer-towards-engineered-scientific-inspiration describes the same Spacer system, and the company GitHub organisation links its homepage to asteromorph.com. The repository README says, verbatim, “This repository contains the supplementary materials for the technical report *Spacer: Towards Engineered Scientific Inspiration*.” It lists embeddings, reconstructing_papers, and results as data contents. The repository-wide LICENSE is the full Attribution 4.0 International legal text; this is a supplementary-materials/data repository rather than a code-only MIT licence. Paper https://arxiv.org/html/2508.17661v1 says “To view all 158 papers and their original & reconstructed thesis paragraphs, refer to our Github repository.” and “All supplementary materials are available on our Github Repository.” The results/statements directory contains 52 numbered JSON files. The actual 00.json file was retrieved and parsed: a concept string and rationale structure, 8,099 bytes. The 180,000 academic publications are INPUT literature, not an original Asteromorph dataset; they are not counted. The 52 generated statement files are original outputs but are modest, not a large wet-lab dataset. https://github.com/Asteromorph-Corp/abelio-1.0 explicitly separates code (PolyForm Noncommercial) and data/artifacts (CC BY-NC-ND 4.0); neither that data licence nor mere repository visibility establishes open data. No primary-source majority-open policy was located.",
+    "weights_source": "https://huggingface.co/Asteromorph/AsteroRank-Lepton",
+    "search_notes": "Searched company research and blog pages, company GitHub organisation and Spacer/Abelio repositories, Hugging Face company profile and API. Queries included Asteromorph proprietary data dataset open source; site.asteromorph.com proprietary data; Asteromorph Library data; and Asteromorph open data site:blog.asteromorph.com. The Library narrative found largely in third-party coverage was not treated as primary evidence for closed data. AsteroRank model card explicitly says “We release AsteroRank-Lepton, a 4B SOTA open-weights reranker for STEM and general search.” The API lists model-00001-of-00002.safetensors and model-00002-of-00002.safetensors at commit 5c146420bceaca3566617d7503ed1e43bc4570cb; licence CC BY-NC 4.0. Thus weights are publicly released, but noncommercial, not unrestricted open source. Stronger Drachma/Talent API availability is not counted as weights. Some GitHub API inventory calls returned 403, so repository pages/raw files were used instead.",
+    "judgment_reason": "Unclear, moderate confidence. The company demonstrably publishes some original generated research outputs under an open data-compatible licence, but the primary sources do not establish that most generated data are open by default, nor clearly identify a core proprietary data asset. Do not force either open or partial from one research release. Plausible alternate: partial if an independently documented proprietary core is established and the Spacer corpus passes the substantive-scale threshold; open only if a default-open policy is documented.",
+    "final_reason": "Spacer contains a modest CC BY 4.0 research corpus, but neither a most-data-open policy nor a clearly stated proprietary core dataset is established. Its size and the role of internally produced training labels make partial versus unclear a judgment."
+  },
+  {
+    "company": "Seismic Therapeutic",
+    "data_class": "closed",
+    "data_basis": "\"You will also serve as the steward of Seismic’s clinical and complex biomarker data, ensuring that data are organized, standardized, and linked to available biospecimens and external collaborations.\"",
+    "data_source": "https://seismictx.com/join-us/",
+    "open_datasets": "No qualifying substantial own open-licensed dataset found. The S-1117 paper reports data in the article and supplementary appendix, but its CC BY-NC-ND 4.0 article licence is not an open data licence. The 2023 protein-fitness recalibration paper links a GitHub analysis repository, but no explicit open DATA licence or substantial original Seismic-generated released dataset was verified.",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": "The direct company careers page https://seismictx.com/join-us/ contains the complete quoted stewardship sentence and describes multimodal data generation across preclinical and clinical programs, data standards, analysis and external collaborations. It is evidence of an internal data resource, not proof that every datum is secret. The company statement at https://seismictx.com/seismic-therapeutic-presents-data-demonstrating-key-capabilities-and-broad-utility-of-its-machine-learning-enabled-impact-platform-to-create-novel-biologic-medicines/ says “The Company has built proprietary machine learning algorithms to simultaneously improve developability, modulate function, and minimize immunogenicity to enable the accelerated creation of biotherapeutics.” Algorithms alone are not treated as data. The S-1117 company-authored paper, DOI 10.1073/pnas.2518366123, https://pmc.ncbi.nlm.nih.gov/articles/PMC13037855/, lists Seismic Therapeutic affiliation and states, verbatim, “Study data are included in the article and/or SI Appendix.” Its copyright notice explicitly identifies CC BY-NC-ND 4.0. This permits reading but restricts commercial reuse and derivatives, so does not qualify as an open dataset release. No separate open data repository or data-specific permissive licence was identified. The preprint Removing bias in sequence models of protein fitness, DOI 10.1101/2023.09.28.560044, says “Data and code is available on GitHub” and links https://github.com/ayshaw/recalibration. The repository README only states “code for Removing bias in sequence models of protein fitness”; no data-specific open licence was verified. Existing mutational-scan inputs discussed in that paper are not automatically company-generated data. Public posters and article figures are research disclosure, not proof of default-open data.",
+    "weights_source": "",
+    "search_notes": "Searched official platform, news and careers pages; company-authored S-1117 publication and bioRxiv recalibration paper, including availability sections and cited repository. Queries included Seismic Therapeutic datasets; training data; data in-house; data availability; github dataset license; proprietary datasets. Official /science/ and /publications/ paths were uninformative; platform and press-release pages were readable. GitHub search also returned an independent api-evangelist company profile, excluded as neither company-authored nor data. No company-released downloadable weight artifact or explicit statement ruling out releases was located; proprietary algorithm language is insufficient for weights=no. Therefore weights=unknown.",
+    "judgment_reason": "Closed, moderate-to-low confidence. Positive primary evidence identifies Seismic’s own clinical/complex biomarker data as a managed internal research resource, alongside a proprietary design platform; no substantial company-generated dataset with an explicit open data licence was found. This is not based on absence alone or on finances. Plausible alternate: unclear if internal clinical-data stewardship is judged insufficient to establish the required proprietary/in-house data asset.",
+    "final_reason": "A company recruitment page explicitly identifies Seismic clinical and complex biomarker data as an internally managed resource. I count this as an in-house asset, but an express proprietary-data policy is not stated; unclear is plausible."
+  },
+  {
+    "company": "Medra",
+    "data_class": "unclear",
+    "data_basis": "\"It analyzes the granular experimentation data and real-world experimental results, suggesting protocol optimizations for the Physical AI to execute.\"",
+    "data_source": "https://www.medra.ai/launch",
+    "open_datasets": "No qualifying company-released substantial open-licensed dataset found in the reviewed official material or medra-ai GitHub organisation. Laboratory data generation and use of NVIDIA open models are not releases of Medra data.",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": "At https://www.medra.ai/launch Medra says “Our Scientific AI learns.” and the exact following sentence is the table quotation. It also says “This type of granular experimentation data has never been captured at scale before.” At https://www.medra.ai/medra-lab-001 the company says “For the foundation model teams now building the next generation of models for biology, ML001 is a data foundry.” This is evidence of service/data generation, not a default publication licence or definite Medra ownership of client data. The homepage https://www.medra.ai/ describes capturing videos, metadata and sample actions. None of these pages presents a downloadable licensed dataset. The official launch https://www.medra.ai/ai-experimentalist says “Proprietary models, open-weight models, and scientific agents, including NVIDIA Nemotron open source models and NVIDIA BioNeMo Agent Toolkit, are accessible through integrations within the platform.” That sentence describes integrated third-party models and does not establish release of Medra model weights. medra-ai GitHub organisation was inspected; visible repositories primarily concern robotics software and forks, not substantial company-generated data. Investor descriptions calling data proprietary were discovered but deliberately not used as primary evidence for closed.",
+    "weights_source": "https://www.medra.ai/ai-experimentalist",
+    "search_notes": "Reviewed launch, ML001, AI Experimentalist, homepage and medra-ai GitHub organisation. Queries included Medra autonomous lab proprietary data open dataset; site.medra.ai dataset github huggingface publication; Medra data ownership; Medra proprietary datasets; Medra data availability. No company-authored research paper with a retrievable dataset availability statement was located in this targeted search. No proprietary training-data ownership policy was found. No actual Medra weight files or explicit company prohibition on releasing weights was found; third-party open-model integration is not counted. GitHub inventory API was blocked (403), so public organisation page and indexed repository descriptions were used.",
+    "judgment_reason": "Unclear, moderate-to-high confidence in this conservative coding. Official material establishes a data-generating, data-learning commercial platform, but does not sufficiently specify ownership, exclusivity, licensing or publication of the underlying generated data. Absence of an open dataset is not enough for closed. Plausible alternate: closed if a primary policy or paper establishes retained proprietary/in-house training data as a protected company asset.",
+    "final_reason": "Its launch page describes granular experimental data driving protocol optimization, but does not establish ownership or a company dataset-release policy. A service that uses customer laboratory data is not automatically a proprietary company-data business."
+  },
+  {
+    "company": "Earendil Labs",
+    "data_class": "unclear",
+    "data_basis": "\"Our platform generates high-quality sequences, predicts antibody properties, validates findings through experiments, and self-improves iteratively.\"",
+    "data_source": "https://www.earendil.bio/technology/",
+    "open_datasets": "No qualifying substantial own open-licensed dataset found. Helixon/OmegaFold is a real affiliate model/code release, not by itself an original open dataset. Public structural/protein databases used as model inputs do not qualify as Earendil-generated released data.",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": "Official company website resolved through search to https://earendil.bio/ and technology page https://www.earendil.bio/technology/. The short table quotation is from the technology page. That page lists human naïve antibody libraries, immune libraries, AI-designed libraries, screening/profiling, and closed-loop integration, but no downloadable data or data licence. The company-authored press release https://www.biospace.com/press-releases/earendil-labs-announces-research-collaboration-with-genentech-to-discover-and-develop-therapeutic-bispecific-antibodies-in-oncology explicitly says “By combining advanced machine learning, generative protein engineering, and high-throughput experimental techniques, Earendil Labs and its affiliate Helixon streamline drug discovery & research process with aim of significantly accelerating drug development.” It also calls the integrated framework proprietary. That establishes affiliation and platform ownership, but platform proprietariness is not automatically data proprietariness. The affiliate official repository https://github.com/HeliXonProtein/OmegaFold is Apache-2.0 and its README explicitly says “This command will download the weight” followed by https://helixon.s3.amazonaws.com/release1.pt and a local checkpoint destination. This is actual weight download evidence, unlike code/API access alone. https://huggingface.co/Helixon/OmegaFold has an Apache-2.0 metadata card but its API file listing itself only contains README and .gitattributes, so the GitHub-directed S3 artifact, not that empty model listing, is the decisive weight evidence. Neither inspected Helixon nor Earendil dataset search showed an original explicitly open-licensed substantial dataset. Model inference outputs from user-supplied sequences are not company dataset releases.",
+    "weights_source": "https://github.com/HeliXonProtein/OmegaFold ; Helixon is documented as an affiliate, not established as Earendil itself or an acquired predecessor. I therefore do not attribute its 2022 OmegaFold release directly to Earendil.",
+    "search_notes": "Searched Earendil official homepage/technology and news indexing, company-authored collaboration press release, Helixon aliases, HeliXonProtein/OmegaFold and verified Helixon Hugging Face profile/API. Queries included Earendil Labs dataset; Earendil Labs proprietary data; Earendil data availability; Helixon dataset license; site.earendil.bio data and proprietary. Unrelated Earendil software organisations and an unrelated named coding-trace dataset were excluded. No direct Earendil-branded public weights were found; weights=yes includes the explicitly documented affiliate Helixon and should be unknown under a direct-legal-entity-only convention. No financial value was used.",
+    "judgment_reason": "Unclear, moderate confidence. Primary material establishes an internally integrated AI/experimental discovery platform and proprietary framework, but does not clearly establish a proprietary data asset or a company-wide data publication policy. No substantial original explicitly open-licensed dataset was located. Plausible alternate: closed if primary evidence establishes the generated experimental corpus is retained as a proprietary/in-house data asset. The weights=yes finding is affiliate-scoped, not proof of an Earendil-branded direct release.",
+    "final_reason": "The experimental/design loop is documented, but ownership and default release of its core data are not clear. Affiliate Helixon released OmegaFold weights; I do not automatically attribute an affiliate release to Earendil itself."
+  },
+  {
+    "company": "Insilico Medicine",
+    "data_class": "partial",
+    "data_basis": "\"Insilico Medicine’s MMAI Gym is a training ground for LLMs that leverages Insilico Medicine’s proprietary data, reasoning datasets, and validated models to boost the LLM’s intelligence in drug discovery and development related tasks.\"",
+    "data_source": "https://insilico.com/mmai",
+    "open_datasets": "QUALIFYING: URSA benchmarking sets, specifically URSA-reaction-plausibility-bench-2026.csv: 1,000 model-predicted reactions hand-labelled by expert organic chemists, 500 plausible/500 implausible; Apache License 2.0 explicitly stated for the DATA release. https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets. Exclude re-hosted USPTO target inputs as evidence of original company generation. NONQUALIFYING: ChemCensor database (independent benchmarking/evaluation-only custom licence), CREED (CC BY-NC 4.0), LongevityBench (CC BY-NC 4.0), URSA-BBs (CC BY-NC-SA 4.0).",
+    "open_weights": "yes",
+    "judgment": 0,
+    "evidence_notes": "Primary proprietary-data evidence: https://insilico.com/mmai contains the table quotation. The same page identifies URSA-related retrosynthesis work and CREED among company publications. Company attribution is further direct in the insilicomedicine Hugging Face namespace, its company profile linked to insilico.com, and the company-authored papers DOI 10.48550/arXiv.2602.03554 and DOI 10.48550/arXiv.2607.04688. Dataset card https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets/raw/main/README.md explicitly states “This release is distributed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).” It describes the reaction plausibility file as 1,000 reactions predicted by models and hand-labelled by expert organic chemists (including the original card spelling “oragnic”). The actual CSV was retrieved at revision 42fd2f24df04e2b24836a3019342f396e06c1209 and parsed: 1,000 rows, columns reaction_smiles, expert_score, chemcensor_score, chemcensor_score_bin, 90,374 bytes. This is the decisive substantial original released data, not the much larger public USPTO inputs. Other files include company-curated medicinal targets but are not needed to support the classification. ChemCensor dataset card https://huggingface.co/datasets/insilicomedicine/chemcensor explicitly limits use to independent benchmarking/evaluation and says “Use in products, automated pipelines, training or fine-tuning of models, redistribution, or incorporation into operational workflows is not permitted without prior written permission from Insilico Medicine AI Limited.” Thus the publicly downloadable 6-GB database does NOT qualify. CREED and LongevityBench are substantial datasets but have noncommercial licences, not open data licences. LongevityBench also incorporates NHANES, GTEx, GEO and other public-source inputs subject to upstream conditions. All these are recorded but not conflated with the qualifying Apache-licensed expert labels. Precious3-GPT has explicit developer Insilico Medicine, CC BY-NC 4.0, and a real model.safetensors artifact at revision 198e4905c9b23ce83ccd04132dbd68bcb8215801. It establishes downloadable company weights but not unrestricted open-source licensing.",
+    "weights_source": "https://huggingface.co/insilicomedicine/precious3-gpt",
+    "search_notes": "Reviewed official company MMAI Gym and homepage, company Hugging Face profile/API datasets list and individual cards for URSA benchmarking sets, ChemCensor, CREED and LongevityBench, plus linked company-authored papers. Queries included Insilico Medicine open dataset license proprietary data and site.insilico.com proprietary data. Inspected actual data-release wording rather than relying on a software licence or site “open source” marketing. Hugging Face list showed five dataset repositories, including URSA-BBs with CC BY-NC-SA 4.0. Actual 1,000-row CSV readable and validated. Weight inventory verified safetensors rather than treating the hosted Pharma.AI API as weights; noncommercial licence caveat retained. nach0 is also downloadable but its card contains ambiguous research-only licence wording, so it is not the primary weights basis.",
+    "judgment_reason": "Partial, moderate-to-high confidence. Core proprietary data are explicitly stated by the company and at least one substantial, own expert-annotated data release has a clear open licence. The 1,000-reaction labelled benchmark is original value-added evaluation data, not merely a public-input training set. Plausible alternate: closed if the analysis requires newly generated wet-lab measurements and excludes substantial original expert-labelled benchmarks; the task as written does not impose that narrower condition. Open is not supported.",
+    "final_reason": "The company explicitly uses proprietary data. URSA contributes 1,000 newly expert-labelled reaction-plausibility examples under Apache 2.0. Other public Insilico datasets have noncommercial or evaluation-only restrictions and are not the basis of partial."
+  },
+  {
+    "company": "Lila Sciences",
+    "data_class": "partial",
+    "data_basis": "\"The data files in this directory are licensed under the Creative Commons Attribution 4.0 International License.\"",
+    "data_source": "https://raw.githubusercontent.com/fl97inc/lila_oer_manuscript/main/data/LICENSE",
+    "open_datasets": "QUALIFYING: Lila acidic oxygen-evolution-reaction catalyst experimental dataset, released with the manuscript AI-guided high-throughput discovery of iridium- and ruthenium-free palladium-oxide catalysts for durable acidic oxygen evolution. Data-specific CC BY 4.0; https://github.com/fl97inc/lila_oer_manuscript/tree/main/data and https://github.com/fl97inc/lila_oer_manuscript/blob/main/data/LICENSE. Actual oer_exp_data.csv contains 1,125 experimental rows. Additional LilaSciences/infinite-chats-scored (26,066 rows; ODC-By/CC BY 4.0 with own annotations) is a derivative public-input research release, not the decisive own wet-lab dataset. NoveltyBench judge prompts: 100 derivative rows, MIT, not decisive.",
+    "open_weights": "unknown",
+    "judgment": 0,
+    "evidence_notes": "Core proprietary evidence: https://www.lila.ai/news/inside-lilas-rna-discovery-engine says, verbatim, “Lila’s scientists have been training a frontier-scale scientific reasoning AI on not just published literature, but on a proprietary dataset of 950,000 RNA sequences that have been physically synthesized, tested in cells in Lila’s AI Science Factories (AISFs), and fed back into the model.” It also calls the database proprietary. The company-authored catalyst story https://www.lila.ai/news/how-an-ai-run-lab-cracked-open-green-hydrogens-catalyst-problem and manuscript DOI 10.48550/arXiv.2609.30133 establish company attribution and the experimental campaign. Repository https://github.com/fl97inc/lila_oer_manuscript is in the GitHub organisation named Lila Sciences, linked to lila.ai. The data-specific licence begins “Creative Commons Attribution 4.0 International (CC BY 4.0)” and “Copyright (c) 2026 Lila Sciences”; its exact licence-grant sentence is the table quotation. It explicitly says sharing/adaptation for any purpose, including commercially, is permitted with attribution and changes indicated. README independently distinguishes MIT code from CC BY 4.0 data. This avoids confusing a source-code licence with a data licence. The data directory has oer_exp_data.csv, fig_3a-d.parquet and multiple experiment/simulation figure CSVs. oer_exp_data.csv was retrieved and parsed as 1,125 rows and five columns (composition, target_elements, anneal_T, overpotential_cp1_600s_mean, xrf_total_molar_change); this is the substantial experimental data basis. fig_3a-d.parquet was also parsed: five nested measurement records, 331,074 bytes, not the full 2,942-catalyst campaign. Do not equate the 1,125 released table rows or five nested records with the entire campaign. Separate HF datasets https://huggingface.co/datasets/LilaSciences/infinite-chats-scored and https://huggingface.co/datasets/LilaSciences/novelty-bench-llm-judge document added company annotations over existing public prompts; first card licences additions under CC BY 4.0, retains upstream ODC-By/CC BY terms, while second uses MIT. They are documented supplementary positives but the experimental catalyst release alone establishes partial. Company use/post-training of NVIDIA open models or contribution of training code is not equivalent to release of a Lila checkpoint.",
+    "weights_source": "https://huggingface.co/LilaSciences",
+    "search_notes": "Searched official technology/news, proprietary RNA corpus, catalyst manuscript and company GitHub fl97inc data repository; verified data-specific licence and actual tables; inspected verified Hugging Face company profile and both datasets. Queries included Lila Sciences open dataset proprietary data; site.lila.ai open data; Lila Sciences dataset github zenodo; Lila Sciences weights huggingface. Excluded unrelated LILA.science wildlife datasets. No downloadable Lila-owned checkpoint was identified and no clear statement against releasing weights was found, so weights=unknown, not no. Dataset records at retrieval: infinite-chats-scored revision f6cc594391a4b6bfc55f20596680d56f33c8ad88; novelty-bench revision ecb6a5265c70e5208da6baeab839ed2f5767dc7e. GitHub licence-adding commit 2752e4086487299432a2b7e0765421db6478b75a is dated 2026-09-24.",
+    "judgment_reason": "Partial, high confidence. The company explicitly identifies its proprietary RNA experimental corpus, while a separate substantial company-generated catalyst dataset is openly licensed for data, independently of the MIT-licensed code. Plausible alternate: closed only if manuscript experimental tables are excluded as insufficiently substantial; 1,125 experimental rows and explicit company data licence make that less persuasive. Open is not supported because no majority/default-open policy is established.",
+    "final_reason": "The company describes a proprietary RNA dataset and separately releases substantial original catalyst experiments under an explicit data-specific CC BY 4.0 licence. I verified the catalyst data licence and a 1,125-row CSV; code has a separate MIT licence."
+  },
+  {
+    "company": "MegaRobo",
+    "data_class": "unclear",
+    "data_basis": "\"Poreva Open is initiated by Megarobo and validated at Megalaxy Lab.\"",
+    "data_source": "https://porevaopen.megalaxylab.com/",
+    "open_datasets": "None qualifying located.",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": [
+      {
+        "source": "https://megalaxylab.com/",
+        "quote": "Megalaxy Lab 为 AI 药物设计持续生成高质量实验数据。",
+        "interpretation": "Company-operated experimental-data generation service; translates to continuous generation of high-quality experimental data for AI drug design. Data delivery is not a general open licence."
+      },
+      {
+        "source": "https://porevaopen.megalaxylab.com/",
+        "quote": "2027 年 4 月公布验证结果。",
+        "interpretation": "Poreva Open plans over 10,000 designs; validation runs December 2026–April 2027. As of 2026-12-02 this is a prospective release, not an existing qualifying dataset. No explicit open DATA licence was found on the overview."
+      },
+      {
+        "dataset": "MegaKG",
+        "source": "https://www.biorxiv.org/content/10.1101/2024.03.27.586981v1.full",
+        "licence": "No explicit downloadable dataset licence established.",
+        "qualifies": false,
+        "attribution": "Authors have MegaRobo affiliations; paper states: The study was fully funded by MegaRobo Technologies Co., Ltd.",
+        "reason": "Knowledge graph integrates existing biomedical sources; no substantial original wet-lab data release or explicit data licence established. https://github.com/MegaKG exposes software projects, not an independently verified licensed MegaKG data deposit."
+      },
+      {
+        "dataset": "HTE reaction dataset for Towards global reaction feasibility and robustness prediction with high throughput data and bayesian deep learning",
+        "source": "https://zenodo.org/records/12920294",
+        "licence": "CC BY-NC 4.0 (noncommercial restriction; not an open data licence)",
+        "qualifies": false,
+        "attribution": "https://www.nature.com/articles/s41467-025-59812-0 includes MegaRobo CEO Y.H.; competing-interests statement identifies MegaRobo as HTE equipment provider and ChemLex as high-throughput synthesis company. Repository publisher is ChemLex, not MegaRobo.",
+        "reason": "Do not transfer ChemLex ownership or its BSD-3-Clause code licence to MegaRobo experimental data. Zenodo data licence is explicitly noncommercial."
+      }
+    ],
+    "weights_source": [],
+    "search_notes": "Searched MegaRobo/Megarobo/镁伽, Megalaxy Lab, Poreva Open, MegaKG, GitHub and associated reaction paper/Zenodo. Reviewed actual paper availability and dataset licence. No company-attributable downloadable model weights verified; this is unknown, not no. Website supplied as megarobo.tech resolved to the Chinese company homepage at megarobo.com.",
+    "judgment_reason": "No qualifying released company-generated open-data dataset was established. Primary sources demonstrate experimental-data generation and a planned open benchmark, but do not establish a company-wide proprietary-data asset policy. Absence alone does not establish closed. Plausible alternate: closed; partial only after an attributable, openly licensed experimental release is verified.",
+    "final_reason": "Megalaxy Lab generates experimental data, but public sources do not establish who owns the data or the company-wide policy. Poreva Open validation results are scheduled for April 2027, after this audit; a promise is not a completed release."
+  },
+  {
+    "company": "LabGenius",
+    "data_class": "closed",
+    "data_basis": "\"The datasets generated and/or analyzed during the current study are not publicly available due to commercial sensitivity.\"",
+    "data_source": "https://www.tandfonline.com/doi/full/10.1080/19420862.2025.2598093",
+    "open_datasets": "None qualifying located.",
+    "open_weights": "unknown",
+    "judgment": 0,
+    "evidence_notes": [
+      {
+        "source": "https://labgeniustx.com/technology/",
+        "quote": "Proprietary ML-grade experimental data build and refine predictive models, significantly increasing the number of antibodies evaluated.",
+        "interpretation": "Affirmative company statement that experimental data are a proprietary core asset, not merely proprietary software."
+      },
+      {
+        "source": "https://www.tandfonline.com/doi/full/10.1080/19420862.2025.2598093",
+        "quote": "Access to data may be considered upon reasonable request and subject to confidentiality agreements with the corresponding author, pending approval from LabGenius Therapeutics.",
+        "attribution": "All authors have been employees of LabGenius Therapeutics and are company shareholders.",
+        "interpretation": "The paper Engineering multispecific antibodies with complete killing selectivity through the closed-loop integration of machine learning and high-throughput experimentation provides the strongest direct restriction evidence. Availability on request or under confidentiality is excluded."
+      },
+      {
+        "source": "https://github.com/LabGenius",
+        "interpretation": "Reviewed organization repositories. Public projects include software and forks such as liminal-orm, wf-clone-validation, wf-amplicon, and a fork of Genentech walk-jump. A fork is not evidence of LabGenius-generated antibody data or LabGenius-owned pretrained weights."
+      }
+    ],
+    "weights_source": [
+      "https://github.com/LabGenius",
+      "https://www.tandfonline.com/doi/full/10.1080/19420862.2025.2598093"
+    ],
+    "search_notes": "Searched LabGenius datasets, Zenodo, GitHub, Bayesian-optimization antibody papers and data availability. Paper code-availability section says \"Code is not provided.\" This does not independently prove no weights have ever been released; company-level open_weights is unknown. Current website is labgeniustx.com, replacing the assigned labgeni.us.",
+    "judgment_reason": "Closed with high confidence: the company explicitly calls its experimental data proprietary, and a company-authored paper expressly withholds the generated datasets for commercial sensitivity. No substantial own open-licensed dataset was found. Plausible alternate: partial if an overlooked licensed experimental release exists.",
+    "final_reason": "Its company-authored antibody paper expressly withholds the generated datasets for commercial sensitivity, and its platform describes proprietary experimental data. Public software and a fork of another company’s repository are not own datasets."
+  },
+  {
+    "company": "Pinnacle Medicines",
+    "data_class": "unclear",
+    "data_basis": "\"PinFormatics marries custom cheminformatics with experimental and computational data streams, enabling seamless SAR analysis across sequence and chemical structure space, generating insights from historical data and accelerating design.\"",
+    "data_source": "https://www.pinnaclemedicines.com/science",
+    "open_datasets": "None qualifying located.",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": [
+      {
+        "source": "https://www.pinnaclemedicines.com/science",
+        "quote": "PinFormatics marries custom cheminformatics with experimental and computational data streams, enabling seamless SAR analysis across sequence and chemical structure space, generating insights from historical data and accelerating design.",
+        "interpretation": "PinFormatics uses experimental and historical data, but the statement does not identify ownership, accessibility or an explicit data licence."
+      },
+      {
+        "source": "https://www.pinnaclemedicines.com/",
+        "interpretation": "Resolved official company identity and website; distinguishes this oral-peptide startup from unrelated Pinnacle entities. Website describes AI/physics-based discovery, not an open-data business."
+      }
+    ],
+    "weights_source": [],
+    "search_notes": "Targeted exact-name searches for Pinnacle Medicines, PinSilico, PinFormatics, PinPoint, peptide datasets, publications, GitHub and data availability did not identify a relevant company-authored data-deposit paper or licensed own dataset. No public model-weight deposit or explicit company-wide nonrelease statement found, so unknown rather than no.",
+    "judgment_reason": "Unclear with moderate confidence: the primary science page describes experimental/computational data streams and a proprietary discovery platform, but does not state whether data themselves are proprietary, nor a release/default-openness policy. No qualifying dataset found; that absence cannot establish closed. Plausible alternate: closed.",
+    "final_reason": "PinFormatics integrates experimental and computational data streams, but the public page does not establish data ownership or openness. I found no qualifying release and did not infer closed merely from proprietary software or a commercial business."
+  },
+  {
+    "company": "Orbital Materials (Orbital Industries)",
+    "data_class": "partial",
+    "data_basis": "\"Our researchers harness this ability to reason over multiple constraints, leveraging our proprietary dataset that includes process, wet lab data, manufacturing, and performance factors.\"",
+    "data_source": "https://orbital-materials.webflow.io/",
+    "open_datasets": "MofasaDB | CC BY 4.0 | https://huggingface.co/datasets/Orbital-Materials/MofasaDB",
+    "open_weights": "yes",
+    "judgment": 0,
+    "evidence_notes": [
+      {
+        "source": "https://orbital-materials.webflow.io/",
+        "quote": "Our researchers harness this ability to reason over multiple constraints, leveraging our proprietary dataset that includes process, wet lab data, manufacturing, and performance factors.",
+        "interpretation": "Company-authored older homepage explicitly distinguishes its proprietary process, wet-lab, manufacturing and performance dataset. Current orbitalindustries.com emphasizes CurieOS; evidence may describe a historical materials-business state."
+      },
+      {
+        "source": "https://huggingface.co/datasets/Orbital-Materials/MofasaDB",
+        "quote": "The database contains unconditionally generated MOF structures from Mofasa, along with their geometry-relaxed counterparts.",
+        "interpretation": "Dataset card names files samples.db and relaxed.db, states over 200,000 generated structures, and has a dedicated License section specifying CC-BY-4.0. It explicitly distinguishes generated outputs from training on QMOF."
+      },
+      {
+        "source": "https://arxiv.org/html/2512.01756v1",
+        "interpretation": "Company-authored paper Mofasa: A Step Change in Metal-Organic Framework Generation releases MofasaDB; supports data generation and company attribution."
+      },
+      {
+        "source": "https://huggingface.co/Orbital-Materials",
+        "interpretation": "Company organization links orbitalmaterials.com and orbital-materials GitHub, and lists MofasaDB and OrbMol."
+      },
+      {
+        "source": "https://huggingface.co/Orbital-Materials/OrbMol",
+        "quote": "There are two model checkpoints available:",
+        "interpretation": "Model card lists actual downloadable checkpoints and Apache-2.0 model licence. This supports weights=yes independently of data classification."
+      }
+    ],
+    "weights_source": [
+      "https://huggingface.co/Orbital-Materials/OrbMol",
+      "https://huggingface.co/Orbital-Materials/OrbMol/tree/main",
+      "https://github.com/orbital-materials/orb-models/blob/main/orb_models/forcefield/pretrained.py"
+    ],
+    "search_notes": "Searched Orbital Materials/Orbital Industries, Orb, Orb-v3, Mofasa, datasets, Hugging Face and GitHub. Excluded public-input OMAT/MP/QMOF training datasets as company-generated releases. Verified MofasaDB dedicated DATA licence separately from Apache-2.0 model/code licence. Model loader contains explicit company-hosted .ckpt URLs, including orb-v3-conservative-omol-20250820.ckpt.",
+    "judgment_reason": "Partial with high confidence: explicit core proprietary dataset plus a substantial own generated dataset under an explicit open DATA licence. The MofasaDB output structures are newly generated by the company, not merely QMOF training inputs. No evidence that most generated data are open by default; open is not justified. Plausible alternate: unclear only if historical company-hosted proprietary-data wording is deemed insufficient for the renamed business.",
+    "final_reason": "The company describes a proprietary dataset and releases MofasaDB: more than 200,000 generated MOF structures under CC BY 4.0. Orb/OrbMol model releases are recorded separately."
+  },
+  {
+    "company": "Xellar Biosystems",
+    "data_class": "closed",
+    "data_basis": "\"At Xellar Biosystems, we recognize that the vast amount of biological and imaging data generated from our experiments requires advanced computational tools for efficient analysis and interpretation.\"",
+    "data_source": "https://xellarbio.com/technology/computation/",
+    "open_datasets": "None qualifying located.",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": [
+      {
+        "source": "https://xellarbio.com/technology/computation/",
+        "quote": "At Xellar Biosystems, we recognize that the vast amount of biological and imaging data generated from our experiments requires advanced computational tools for efficient analysis and interpretation.",
+        "interpretation": "Affirmative in-house experimental-data generation and analysis for drug-response and biomarker prediction; not inferred from failure to find repositories."
+      },
+      {
+        "source": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/advs.202516660",
+        "quote": "The data that support the findings of this study are available from the corresponding author upon reasonable request.",
+        "attribution": "Deep Learning-Powered Scalable Cancer Organ Chip for Cancer Precision Medicine: multiple authors, including Yu-Chieh Yuan, Jenna McCormack and Jingzhe Ma, are affiliated with Xellar Biosystems.",
+        "interpretation": "Actual data-availability statement is access-on-request, not a licensed public dataset. PDF/video supplements are not evidence of a substantial independently reusable dataset."
+      },
+      {
+        "source": "https://www.nature.com/articles/d42473-026-00290-3",
+        "quote": "“Our immediate goal is to generate an AI-ready dataset spanning 2,000 compounds, capturing how human tissues respond to diverse pharmacological perturbations,” says Bai.",
+        "interpretation": "Xellar partner content, expressly the partner’s responsibility, not independent Nature research. Prospective generation goal, without a released repository or data licence; does not qualify."
+      },
+      {
+        "source": "https://arxiv.org/html/2403.17615",
+        "dataset": "Grad-CAMO 3D Cell Painting study",
+        "attribution": "Vivek Gopalakrishnan, Jingzhe Ma and Zhiyong Xie list Xellar affiliations.",
+        "interpretation": "Paper uses company 3D imaging data. Linked https://github.com/eigenvivek/Grad-CAMO contains explanatory results and visualizations, but no verified substantial company 3D image deposit under an explicit data licence. Its public RxRx1 evaluation uses Recursion data, not Xellar data."
+      },
+      {
+        "source": "https://xellarbio.com/publications/",
+        "interpretation": "Reviewed company publication catalogue to locate direct papers, including organ-chip study and Grad-CAMO, rather than relying only on marketing claims."
+      }
+    ],
+    "weights_source": [
+      "https://github.com/eigenvivek/Grad-CAMO",
+      "https://arxiv.org/html/2403.17615"
+    ],
+    "search_notes": "Searched Xellar Biosystems/organ chip/Grad-CAMO, datasets, GitHub, data availability and licences; inspected principal full text, company publications and the linked repository. Deep-learning architecture and public code/results do not demonstrate downloadable Xellar-trained weights. No explicit blanket prohibition located; weights unknown.",
+    "judgment_reason": "Closed with moderate confidence: the company explicitly generates and exploits its own experimental biological/imaging data as its platform input, and its principal company-authored organ-chip study restricts supporting data to reasonable request. No substantial qualifying own open-licensed dataset was verified. Plausible alternate: unclear, because company-wide data ownership and licensing are not expressly specified.",
+    "final_reason": "The company explicitly exploits biological and imaging data generated by its experiments. A company-affiliated organ-chip paper makes data available only on reasonable request. This supports closed, though the company-wide policy is not explicit."
+  },
+  {
+    "company": "MindRank AI",
+    "data_class": "partial",
+    "data_basis": "\"Its proprietary Molecule Arts Platform (MAP) integrates biology, chemistry, computation, experimental evidence and clinical learning into a unified R&D system designed to support the discovery and development of new medicines.\"",
+    "data_source": "https://www.mindrank.ai/en/news/detail/170",
+    "open_datasets": "PharmaBench (52,482 ADMET entries, with newly extracted/standardized assay-condition annotations from 14,401 bioassays) | CC0 1.0 (Figshare deposit) | https://doi.org/10.6084/m9.figshare.25559469.v1 ; https://github.com/mindrank-ai/PharmaBench || PharmKG (jointly developed biomedical knowledge graph) | CC BY 4.0 | https://zenodo.org/records/4077338 ; https://github.com/MindRank-Biotech/PharmKG",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": {
+      "core": "Official English/Chinese MAP statement and internal clinical-trial dataset; https://www.mindrank.ai/en/news/detail/170 and https://www.mindrank.ai/zh-CN/news/detail/170 .",
+      "qualifying_resource": "Company-authored Scientific Data paper https://www.nature.com/articles/s41597-024-03793-0 describes a multi-agent system extracting previously unstructured assay conditions and expert-checked processing into 52,482 benchmark entries. Figshare API article 25559469 explicitly licenses release CC0. Company attribution is corroborated by https://www.mindrank.ai/zh-CN/news/detail/96 and the company GitHub repository.",
+      "boundary": "Partial versus closed is a material judgment about own data. I count the company-created, openly released assay-condition annotation/standardization dataset as its own value-added data resource, not a mere mirror, and do not impose a wet-lab-only condition absent from H16. If own data means exclusively company-generated underlying measurements, PharmaBench/PharmKG are excluded and closed is plausible. The company separately describes internal clinical-data accumulation.",
+      "additional": "PharmKG is jointly developed with MindRank and explicitly CC BY 4.0 on Zenodo. ChemSAM external archive/licence was not independently confirmed and is not needed for the positive classification."
+    },
+    "weights_source": [
+      "https://github.com/mindrank-ai/mppl",
+      "https://github.com/mindrank-ai/ChemSAM",
+      "https://github.com/mindrank-ai/PharmHGT",
+      "https://www.mindrank.ai/zh-CN/news/detail/178"
+    ],
+    "search_notes": "Searched company English/Chinese platform, clinical-data feedback, PharmaBench, PharmKG, ChemSAM, PharmHGT, MPPL, InteraFold-Chem, GitHub, Figshare and Zenodo. Inspected full papers and actual data licences. Do not mistake company wording open-sourced platform, API or third-party pretrained SAM/SciBERT for released MindRank weights. InteraFold-Chem announcement did not establish an accessible weight deposit. Financial information was not used.",
+    "judgment_reason": "Partial versus closed is a material judgment about own data. I count the company-created, openly released assay-condition annotation/standardization dataset as its own value-added data resource, not a mere mirror, and do not impose a wet-lab-only condition absent from H16. If own data means exclusively company-generated underlying measurements, PharmaBench/PharmKG are excluded and closed is plausible. The company separately describes internal clinical-data accumulation.",
+    "final_reason": "I count PharmaBench’s original extraction and standardization of assay-condition annotations as a substantial company-created data resource, rather than mere rehosting. Its CC0 benchmark and joint CC BY PharmKG coexist with internal clinical data. Excluding public-source-derived curation gives closed instead."
+  },
+  {
+    "company": "Latent Labs",
+    "data_class": "unclear",
+    "data_basis": "\"Users can keep and use the generated protein sequences via a non-exclusive license.\"",
+    "data_source": "https://www.latentlabs.com/latent-x/",
+    "open_datasets": "None qualifying located.",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": {
+      "policy_scope": "The quoted sentence concerns user outputs, not a public data licence and not a declaration that the company publishes its experimental data.",
+      "customer_confidentiality_quote": "All data is kept strictly confidential.",
+      "customer_data_quote": "Latent Labs will not use or share your data.",
+      "paper": "https://arxiv.org/html/2507.19375",
+      "paper_findings": "Latent-X reports company wet-lab macrocycle and mini-binder assays and public-input PDB/AlphaFold database training. The manuscript is CC BY-NC-SA 4.0, not an unrestricted open data licence. Public-input training sets do not qualify. No separately licensed substantial experimental-data deposit was located.",
+      "latest_reports": [
+        {
+          "url": "https://www.latentlabs.com/latent-x2/",
+          "report": "https://arxiv.org/html/2512.20263",
+          "finding": "Latent-X2 drug-like antibody and macrocycle results; technical report inspected for availability and external repositories."
+        },
+        {
+          "url": "https://www.latentlabs.com/latent-y/",
+          "report": "https://arxiv.org/html/2603.29727",
+          "finding": "Latent-Y agent report inspected; platform availability is not a weight release or open-data release."
+        }
+      ],
+      "current_terms": "https://docs.latentlabs.com/docs/user-license-agreement-1",
+      "identity_caution": "Search hits for github.com/latent-labs and huggingface.co/LatentLabs were not independently attributable to this protein-design company; no same-name account was counted."
+    },
+    "weights_source": "https://www.latentlabs.com/latent-x/",
+    "search_notes": "Searched company website and documentation, Latent-X/X2/Y company-authored technical reports, GitHub and Hugging Face identities, and dataset/weights/proprietary-data queries. Browser/API access alone was not counted as released weights. No direct statement of non-release was verified, so unknown rather than no.",
+    "judgment_reason": "Unclear, rather than closed: platform/customer confidentiality and proprietary models do not establish that company-owned data are a stated proprietary asset. No substantial company-released dataset with an explicit open data licence was verified. Plausible alternate: closed if independent evidence establishes an in-house proprietary data asset.",
+    "final_reason": "The platform grants customers rights to generated sequences, but this is not release of a substantial company dataset. Proprietary models and customer terms do not alone establish a proprietary company-data asset; the data class remains unclear."
+  },
+  {
+    "company": "Mirador Therapeutics",
+    "data_class": "closed",
+    "data_basis": "\"Our comprehensive database of curated, harmonized, high-quality public and private data, with integrated multiomics and clinical data, is the foundation of our engine.\"",
+    "data_source": "https://www.miradortx.com/science",
+    "open_datasets": "None qualifying located.",
+    "open_weights": "unknown",
+    "judgment": 0,
+    "evidence_notes": {
+      "asset_quote": "Mirador360™ houses one of the most extensive repositories of immune-mediated disease data and is continually expanding.",
+      "analytics_quote": "Advanced analytics, proprietary AI/ML models and supercharged deep-learning algorithms unlock hidden value from our database to deliver novel insights that inform smarter drug design.",
+      "launch_url": "https://www.miradortx.com/news/mirador-therapeutics-launches-accelerate-next-generation-precision-medicines-immune-mediated",
+      "launch_quote": "To accelerate development, Mirador utilizes Mirador360™, its proprietary precision development engine that leverages recent breakthroughs in human genetics and cutting-edge data science.",
+      "exclusions": "Use of external patient molecular profiles, public data, or licensed/partner data is not publication of a company-created dataset. Proprietary analytics alone would not establish closed; the positive database-as-foundation statement is the decisive additional evidence.",
+      "limits": "No company-authored data-release paper with a qualifying deposit was located in targeted searches. This is a bounded public-evidence assessment, not proof that no release exists."
+    },
+    "weights_source": "https://www.miradortx.com/science",
+    "search_notes": "Searched Mirador website science, launch/news and vision results; company-name combinations with dataset, licence, paper, GitHub, Zenodo, and open source. Found proprietary models but neither released weight files nor an explicit weight non-release statement; unknown. Financial information was not used.",
+    "judgment_reason": "Closed, moderate confidence: the company explicitly describes its integrated public/private database as a foundational in-house resource and its discovery engine as proprietary; targeted searches found no substantial own open-licensed data release. Plausible alternate: unclear if privately licensed inputs are not accepted as a company in-house data asset.",
+    "final_reason": "Mirador describes its integrated public/private, internally curated database as foundational to its discovery engine. I found no substantial own dataset released with an explicit open licence."
+  },
+  {
+    "company": "Evozyne",
+    "data_class": "partial",
+    "data_basis": "\"Every design cycle generates proprietary datasets that refine EvoGen.\"",
+    "data_source": "https://evozyne.com/platform/",
+    "open_datasets": "Dataset: Synthetic Manihot esculenta Rubisco activase proteins with increased thermotolerance identified via machine learning | CC BY 4.0 | https://doi.org/10.22002/kpejh-m5258 ; https://data.caltech.edu/records/kpejh-m5258 ; https://data.caltech.edu/records/kpejh-m5258/files/20251004_Data_table.csv?download=1",
+    "open_weights": "no",
+    "judgment": 0,
+    "evidence_notes": {
+      "paper_url": "https://www.micropublication.org/journals/biology/micropub-biology-001773/",
+      "paper_dataset_description": "Dataset containing sequence IDs, sequences, information on each sequence, and activity data used throughout manuscript.",
+      "company_publications_url": "https://evozyne.com/platform/science/",
+      "proprietary_asset_additional": "Proprietary, large-scale performance datasets",
+      "protvae_url": "https://www.pnas.org/doi/10.1073/pnas.2408737122",
+      "protvae_availability_quote": "The trained machine learning models and their outputs cannot be shared due to commercial and legal constraints.",
+      "protvae_exclusions": "The PNAS ProT-VAE training sequences are external JGI/Pfam/NCBI data; the BioNeMo framework is code, not company model weights. The PNAS paper is CC BY-NC-ND rather than a qualifying unrestricted data licence. Neither is used as the qualifying open dataset.",
+      "weights_scope": "The no finding is positive non-release evidence for the company ProT-VAE models in the 2025 paper; it is not an assertion that all third-party BioNeMo foundation-model weights are closed."
+    },
+    "weights_source": "https://www.pnas.org/doi/10.1073/pnas.2408737122#data-availability",
+    "search_notes": "Checked company platform and science/publications pages, official Evozyne GitHub search results, NVIDIA collaboration results, the 2025 PNAS availability statement, microPublication full text, and CaltechDATA deposit and actual CSV. The explicit CC BY 4.0 data deposit reverses a superficial closed reading based only on ProT-VAE.",
+    "judgment_reason": "Partial, high confidence: a directly attributed, substantial experimental protein dataset has an explicit repository-level CC BY 4.0 data licence, alongside an explicit proprietary-data feedback loop. Plausible alternate: closed only if the later Rubisco data release were excluded from scope; there is no positive basis for open-by-default.",
+    "final_reason": "Its platform expressly accumulates proprietary datasets, while its company-attributed Rubisco activase sequence/activity deposit is explicitly CC BY 4.0 and includes thousands of records, including engineered variants. The ProT-VAE paper separately states that trained models cannot be shared."
+  },
+  {
+    "company": "Osmo",
+    "data_class": "partial",
+    "data_basis": "\"This work is licensed under the Open Data Commons Open Database License (ODbL) v1.0.\"",
+    "data_source": "https://raw.githubusercontent.com/osmoai/taxonomy/main/LICENSE.md",
+    "open_datasets": "Principal Odor Map experimental human psychophysics, model predictions and embeddings (Lee et al. 2023, Data S1–S7) | CC BY 4.0 (explicitly for all repository datasets; code is separately Apache 2.0) | https://github.com/osmoai/publications/tree/main/lee_et_al_2023/data ; https://raw.githubusercontent.com/osmoai/publications/main/README.md || The Osmo Scent Taxonomy | Open Data Commons Open Database License 1.0 (ODbL-1.0) | https://github.com/osmoai/taxonomy ; https://raw.githubusercontent.com/osmoai/taxonomy/refs/heads/main/data/taxonomy.json ; https://raw.githubusercontent.com/osmoai/taxonomy/main/LICENSE.md",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": {
+      "company_url": "https://www.osmo.ai/",
+      "core_quote": "The foundation behind everything we build—from Osmo Studio to our enterprise solutions—Olfactory Intelligence (OI). Built on the world's largest interconnected scent dataset and the world's first olfactory world model, OI is transforming the fragrance industry while turning one of humanity's last uncharted senses into a new frontier for creativity, science, and digital innovation",
+      "proprietary_platform_quote": "Describe your ideal fragrance using text, images, or simply your imagination. Our proprietary Olfactory Intelligence—built in direct collaboration with master perfumers—generates unique formulas in real-time.",
+      "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/",
+      "paper_doi": "10.1126/science.ade4401",
+      "ownership_quote": "Google has signed a transfer of ownership of all relevant IP (data, code, models, patents) to this new company.",
+      "origin_quote": "The original work and funding for this manuscript was provided by Google Research.",
+      "data_license_quote": "All datasets in this repository are released under the CC BY 4.0 International\nlicense, which can be found here:\nhttps://creativecommons.org/licenses/by/4.0/legalcode.",
+      "identity_limitation_quote": "All material needed to critique and replicate this work will be made freely available, with the following exceptions as mandated by our agreement: ~45% of chemical structures used in the validation study.",
+      "weights_evidence": "The paper says the GNN implementation/training code is unavailable and releases only data and figure-reproduction code not requiring internal model state. It does not explicitly make a blanket model-weight non-release statement. No company-attributed trained checkpoint was verified; unknown rather than no.",
+      "exclusions": "GoodScents/Leffingwell training data and DREAM challenge inputs alone are not qualifying own data. No confusion with Meta OSMO emotion datasets or other same-name companies."
+    },
+    "weights_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/#S12",
+    "search_notes": "Checked current company site/blog/taxonomy, company GitHub publications and data directories, raw README and ODbL licence, Science paper via author manuscript, and targeted model-weight searches. Verified real CSV bytes rather than counting Git LFS pointer files as data.",
+    "judgment_reason": "Partial, high-to-moderate confidence: explicitly data-licensed experimental data and an own ODbL taxonomy coexist with a proprietary Olfactory Intelligence business. Not open-by-default. Plausible alternate: closed if pre-company transferred-IP data and curated vocabularies are both excluded from substantial own data.",
+    "final_reason": "I count the explicitly CC BY experimental odor-perception datasets and ODbL scent taxonomy. The paper documents transfer of relevant data ownership from Google to Osmo. The transfer, incomplete chemical identities and taxonomy substantiality are caveats; the larger proprietary scent system is not open by default."
+  },
+  {
+    "company": "Generate:Biomedicines",
+    "data_class": "partial",
+    "data_basis": "\"All experimental and computational results are available in the Supplementary Information and Extended Data Tables 1 and 2.\"",
+    "data_source": "https://www.nature.com/articles/s41586-023-06728-8#data-availability",
+    "open_datasets": "Chroma experimentally designed proteins: Split-GFP sequencing counts and solubility enrichment measurements | CC BY 4.0 (explicit Zenodo DATA licence) | https://zenodo.org/records/8285063 ; https://zenodo.org/records/8285063/files/Supplementary%20Information%20Split-GFP%20data.xlsx?download=1",
+    "open_weights": "yes",
+    "judgment": 0,
+    "evidence_notes": {
+      "proprietary_source": "https://generatebiomedicines.com/generative-biology/",
+      "proprietary_quote": "By training The Generate Platform™ on the entire compendium of protein structures and sequences found in nature—supplemented with proprietary experimental data—we can learn the generalizable rules by which a linear amino acid sequence encodes protein structure and function.",
+      "paper_title": "Illuminating protein space with a programmable generative model",
+      "paper_doi": "10.1038/s41586-023-06728-8",
+      "data_availability_also": "Experimental structures solved as part of this study were deposited under PDB accession codes 8TNM and 8TNO.",
+      "dataset_excluded": {
+        "name": "Chroma training, test, and validation sets",
+        "url": "https://zenodo.org/records/8285077",
+        "reason": "Only PDB identifiers and split labels for public input structures; not substantial company-generated experimental data."
+      },
+      "license_quote": "This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made.",
+      "publisher_supplement_license_context": "https://mts-common.nature.com/rj_forms/MPL_LTP_OA_CCBY_Nov_2012.pdf",
+      "weights_quote": "Chroma weights are freely available to academic researchers and non-profit entities who accept and agree to be bound under the terms of the Chroma Parameters License.",
+      "weights_download": "https://chroma-weights.generatebiomedicines.com/",
+      "weights_qualification": "Yes means actual downloadable pretrained weights exist, with API-key/licence acceptance, rather than an inference-only API. The custom licence limits eligibility and noncommercial use and prohibits redistribution. These are NOT fully open/unrestricted weights. If open_weights requires an open permissive weight licence rather than public academic availability, use no instead.",
+      "code_distinction": "Apache 2.0 applies to Chroma code, not the weights and not the experimental-data licence."
+    },
+    "weights_source": "https://github.com/generatebio/chroma#model-weights-license",
+    "search_notes": "Checked company generative-biology/platform and Chroma release, primary Nature paper data availability and licence, full supplement, Zenodo training split, and company GitHub weight licence. No financial figure used.",
+    "judgment_reason": "Partial, moderate confidence: proprietary experimental training data plus a substantial own experimental benchmark released as CC BY 4.0 article-associated data. Plausible alternate: closed if article-associated data licences are disallowed without a freestanding dataset-specific licence. The Chroma weight-release yes is availability, not unrestricted licensing.",
+    "final_reason": "Chroma has a substantial original split-GFP experimental-data deposit with an explicit CC BY 4.0 data licence. This is stronger than the separately released list of public PDB training identifiers. Its model weights use restrictive research terms, not the Apache code licence."
+  },
+  {
+    "company": "Healx",
+    "data_class": "partial",
+    "data_basis": "\"The Healx KG is built from several publicly available and proprietary data sources and internally curated data.\"",
+    "data_source": "https://www.nature.com/articles/s41467-024-50024-6",
+    "open_datasets": "Healx generated biological evidence-chain results and curated rules, Nature Communications Source Data workbook | CC BY 4.0 under the company-authored article and associated supplementary/source-data contribution; not an inference from the MIT software licence | https://www.nature.com/articles/s41467-024-50024-6#Sec24 ; https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-50024-6/MediaObjects/41467_2024_50024_MOESM4_ESM.xlsx",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": {
+      "company_platform": "https://healx.ai/healnet/",
+      "company_core_quote": "We bring together more than 50 sources of biology and chemistry data across 10,000 rare diseases, and enrich them with proprietary insights into rare disease biology.",
+      "paper_doi": "10.1038/s41467-024-50024-6",
+      "paper_title": "An experimentally validated approach to automated biological evidence generation in drug discovery using knowledge graphs",
+      "proprietary_asset_quote": "The data described in this paper producing all experimental results shown in “Results” were sourced from Healx’s proprietary Knowledge graph (Healx KG) which includes internally curated edges for rare diseases, compounds, and other entities.",
+      "availability_quote": "All rules shared in the supplementary files are from the full Healx KG.",
+      "graph_subrelease": {
+        "url": "https://github.com/healx/automated-biological-evidence-generation-in-drug-discovery",
+        "archive": "https://zenodo.org/records/10567080",
+        "version": "1.0.0",
+        "licence": "MIT software licence, copyright 2023 Healx; no explicit distinct DATA licence verified.",
+        "assessment": "Do not use MIT code licensing alone as proof that all included KG triples have an open data licence, especially given upstream restricted databases. The primary qualifying candidate is the CC BY source-data results workbook."
+      },
+      "additional_unqualified_deposit": {
+        "name": "Brain-specific gene expression changes in FXS mouse model after Sulindac or Ibudilast treatment",
+        "accession": "PRJNA1096445",
+        "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1096445",
+        "assessment": "Paper reports SRA deposition of own raw RNA-seq; public availability alone is not an explicit open data licence. Not used as qualifying data."
+      },
+      "licence_context": "Paper explicitly details commercial/restricted data sources including CTD, SIDER, DrugBank, KEGG, OMIM and Pharmaprojects. No claim is made that these inputs or the full KG are relicensed CC BY.",
+      "weights": "AnyBURL source and pipeline code are public and the README instructs users to train a model. No released pretrained company weight/checkpoint artifact or explicit blanket refusal to release weights was verified."
+    },
+    "weights_source": "https://github.com/healx/automated-biological-evidence-generation-in-drug-discovery",
+    "search_notes": "Checked company Healnet page, full company-authored 2024 paper including Data/Code availability and rights, supplementary PDF, actual 17-sheet Source Data workbook, GitHub README and MIT licence, and Zenodo archive. The example subgraph and public SRA deposit are separately flagged and not treated as automatically open data.",
+    "judgment_reason": "Partial, moderate-to-low confidence: explicit proprietary/internally curated core KG and a substantial released workbook of generated evidence chains under the article-associated CC BY 4.0 licence. Plausible alternate: closed under a stricter standalone-data-licence rule or if derived evidence-chain outputs are excluded. Full KG is not open.",
+    "final_reason": "The proprietary knowledge graph is not open. I count the substantial article-associated Source Data workbook of generated biological evidence chains and rules under CC BY 4.0. A narrower interpretation excluding derived outputs or requiring a separate workbook licence would give closed."
+  },
+  {
+    "company": "CHARM Therapeutics",
+    "data_class": "closed",
+    "data_basis": "\"For the purposes of this blogpost we have applied Boltz-2 affinity predictions to an internal target (“Target A”) that we described in our recent DragonFold-FEP manuscript.\"",
+    "data_source": "https://charmtx.com/dragon-a-top-performing-structure-prediction-model-for-small-molecule-discovery/",
+    "open_datasets": "None qualifying found. Candidate: paper-DragonFold-FEP, public FEP input files for PFKFB3; no explicit open DATA licence found. https://github.com/CHARM-Tx/paper-DragonFold-FEP",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": "Company attribution: the ChemRxiv paper lists CHARM Therapeutics authors and affiliation; DOI 10.26434/chemrxiv-2025-wv6z9-v2, version dated 16 March 2025. The exact basis sentence is preserved in multiple primary-paper search extracts in g4_searches.json. Direct PDF download returned HTTP 403, so a full independent examination of that paper's data-availability section was not possible. Company technology-team article https://charmtx.com/dragon-a-top-performing-structure-prediction-model-for-small-molecule-discovery/ says: \"Finetuning of production-level DragonFold models on specific data from discovery programs – triggerable by anyone (and toward any subselection of data) in the science team.\" The same article discusses an internal target (Target A) and program-specific experimental potency data. This supports the connection to internal discovery data. The public CHARM-Tx repository README says exactly: \"Input files for FEP calculations used by CHARM Tx.\" Its visible root contains PFKFB3 and README.md, with no licence file or separate data-licence grant found; this release is not qualifying merely because it is publicly downloadable. PDB and Runs-n-Poses are public external inputs/benchmarks, not company-generated open datasets. Company blog https://charmtx.com/integrating-dragonfold-with-fep-advancing-ai-driven-drug-discovery/ links the paper and calls DragonFold proprietary; model proprietariness is not itself treated as data evidence.",
+    "weights_source": "https://charmtx.com/dragon-a-top-performing-structure-prediction-model-for-small-molecule-discovery/ ; https://github.com/CHARM-Tx ; https://github.com/CHARM-Tx/paper-DragonFold-FEP . No downloadable DragonFold checkpoint was located. Public input files and software repositories do not demonstrate released weights. Proprietary platform wording alone is not sufficient for a definitive no.",
+    "search_notes": "Searched CHARM Therapeutics/DragonFold with proprietary data, structures, datasets, licence, GitHub, model release, and paper title plus data availability. Read two company technology articles, CHARM-Tx organisation and the paper repository/README; inspected primary-paper search excerpts. Searched targeted paper data availability; no qualifying open-data licence found. GitHub REST metadata endpoints returned HTTP 403; HTML and raw README were readable. This is a bounded search, not proof that no other dataset exists. No financial information was used.",
+    "judgment_reason": "Closed, with moderate confidence. The company-authored paper expressly identifies proprietary X-ray structure data used for model fine-tuning, and its website describes fine-tuning on discovery-program data. This is affirmative data-asset evidence, not an inference from a proprietary model alone. No substantial company-generated dataset with an explicit open data licence was found. Plausible alternate: unclear if the paper describes only an optional capability rather than the actual core data policy; partial would require a qualifying licensed release.",
+    "final_reason": "The company describes model adaptation to internal discovery-program data; the company-authored paper also discusses proprietary X-ray structures. Its public FEP input repository has no verified open data licence. The paper PDF was inaccessible, so the CSV uses a directly readable company sentence."
+  },
+  {
+    "company": "Anew Labs",
+    "data_class": "partial",
+    "data_basis": "\"To further validate the real-world applicability and robustness of AnewSampling, we extended our evaluation to an independent, internal dataset comprising 17 structurally diverse protein-ligand complexes (similarity: [0.06, 0.62]) derived from active drug discovery pipelines.\"",
+    "data_source": "https://www.biorxiv.org/content/10.64898/2026.03.10.710952v2.full",
+    "open_datasets": "AnewDPSA: Solvent-Conditioned Ensemble Representations for Regime-Aware Cyclic Peptide Permeability Prediction, version 1.0, 2026-09-02. Explicit data licence: Creative Commons Attribution 4.0 International (CC BY 4.0), Zenodo rights metadata. https://zenodo.org/records/22249744 ; https://doi.org/10.5281/zenodo.22249744 . Archive: https://zenodo.org/records/22249744/files/AnewDPSA_public_release.tar.gz?download=1 . Includes company-authored MD-derived features for roughly 2,473 training peptides and external validation, not merely redistributed public peptide labels.",
+    "open_weights": "yes",
+    "judgment": 1,
+    "evidence_notes": "Entity resolution: official website https://anewbt.com/ identifies Anew Labs and claims the AnewDPSA/AnewSampling/AnewOmni platforms. Zenodo dataset creators are Yiping Yu and Zhiye Guo; both have an affiliation explicitly including \"ByteDance AI Drug Discovery,Anew Therapeutics.\" The company research page https://anewbt.com/research/dpsa describes its own MD/ML study and links the company-affiliated paper DOI 10.64898/2026.01.06.697862. These links establish company attribution rather than assuming every ByteDance dataset belongs to the spin-off. Zenodo explicitly labels the record Dataset and CC BY 4.0; REST metadata licence id is cc-by-4.0. Downloaded 5,482,039-byte archive; MD5 f8156cab32a13f9f06b7cefd03e4f365 matches repository checksum. Inspected 48 archive members and read every CSV: main unnormalized MD feature table 2,470 rows x 106 columns; normalized table 2,473 x 214; external sets 6 and 38 rows. The 7,298-row CycPeptMPDB metadata table is an external-input resource and is NOT the qualifying contribution. The company-generated MD-derived descriptors are the qualifying data. Raw trajectories are expressly excluded from this deposit; README includes unfinished template text for licence and environment, so the verified licence is the Zenodo record-level CC BY 4.0, not an assumed MIT code grant. The discrepancy between 2,470 and 2,473 training rows is retained, not silently reconciled. The AnewSampling paper describes AnewSampling-DB as over 15 million conformations and 31,364 complexes and an internal 17-complex test set from active drug discovery; no open DATA licence/download was verified for those resources. Its paper licence is CC BY-NC and not a blanket open-data licence. AnewOmni full-text data availability lists public BioLiP2, CrossDocked2020, PDBbind, SIU, PepBench/ProtFrag and SAbDab, and a PCSK9 structure accession to be released; those are not counted as substantial own open data. Third-party HF repacks under Windsao/jck3114 are not company attribution. scPertBench standardizes external public perturbation datasets and scNext derives trajectories from public cells; neither is needed for the qualifying own-data finding.",
+    "weights_source": "https://anewbt.com/research/folding explicitly states: \"Except for model weights of Protenix-v2 which shall be closed source, other model weights, inference code, and training code are released under a permissive license (Apache 2.0), removing the access barrier around AlphaFold3 and correcting issues in its original implementation.\" Anew claims Protenix as part of its suite. Also https://github.com/bytedance/AnewOmni says: \"The trained model checkpoint (`model.ckpt`) is provided at [github release]\" and links https://github.com/bytedance/AnewOmni/releases/tag/init and the downloadable checkpoint. The project MIT licence was read at https://raw.githubusercontent.com/bytedance/AnewOmni/main/LICENSE . Yes means at least one released model, not all Anew models; Protenix-v2 is expressly an exception. No inference is drawn from the web demo alone.",
+    "search_notes": "Read official homepage and research pages for AnewSampling, AnewOmni, AnewDPSA, scNext, scPertBench, ImmunoSeq, AnewSynth, AnewFold/Protenix, AnewDesign and the drug-discovery engine; read full AnewSampling v2, AnewOmni v1 and Delta PSA v2 papers; reviewed AnewOmni repository, checkpoint release and licence. Searched AnewSampling-DB download/licence, AnewDPSA repository and DOI, and proprietary/in-house-data terms. Downloaded and checksum-validated AnewDPSA, rather than counting the abstract alone. The preregistration file was unavailable; no numerical substantialness cutoff was supplied, so thousands of independently MD-derived feature rows are judged substantial. No financial information was used.",
+    "judgment_reason": "Partial, with moderate confidence. Anew has a substantial explicitly open-licensed release of original molecular-dynamics-derived feature data, while its papers identify internal active-discovery data and a much larger in-house simulation database without a verified open-data release. Plausible alternate: unclear if internal research datasets are not accepted as evidence of a core retained/proprietary data asset. The public record does not establish that most generated data are open by default, so open is not justified.",
+    "final_reason": "A company-authored paper identifies internal active-program evaluation data, while AnewDPSA releases substantial original molecular-dynamics-derived features under an explicit CC BY 4.0 deposit licence. These computed features count; the pre-existing public peptide labels alone do not."
+  },
+  {
+    "company": "Chai Discovery",
+    "data_class": "closed",
+    "data_basis": "\"You will set the vision and execute scaling of Chai’s lab-in-the-loop data platform, working hand-in-hand with our science and research teams.\"",
+    "data_source": "https://jobs.ashbyhq.com/chaidiscovery/f9536a79-5e81-4d88-be04-8a654c5082d5",
+    "open_datasets": "None qualifying found. Chai-1 code and weights are Apache 2.0, but are not data. Chai-2 technical-report figures/tables and experimental validation do not establish a substantial separately open-licensed company dataset; its report is CC BY-NC 4.0. https://chaiassets.com/chai-2/paper/technical_report.pdf . https://huggingface.co/chaidiscovery lists no public datasets.",
+    "open_weights": "yes",
+    "judgment": 1,
+    "evidence_notes": "Company-authored primary job listing is titled Data Ops @ Chai Discovery and explains: \"Data is vital to training frontier AI models, testing research hypotheses, and supporting our partners.\" The basis sentence follows it. The listing is positive evidence of data generation and operational value, but does not expressly say the core data are proprietary or unavailable. https://www.chaidiscovery.com/news/introducing-chai-2 reports designs against 52 diverse protein targets and experimental binding results, but offers early access to the model, not a licensed data repository. Downloaded the complete Chai-2 technical report DOI 10.1101/2025.07.05.663018 from its company-hosted URL and extracted the full text with e14c.read. It includes detailed experimental methods and supplementary tables; no separate Data Availability section or explicit open data grant was located. Its CC BY-NC 4.0 preprint licence restricts commercial reuse and is not a qualifying open-data licence. The Chai-1 full report DOI 10.1101/2024.10.10.615955 describes public structural inputs and a weights/inference release, not an own open experimental dataset. The official Hugging Face organisation exposes a model but states no public datasets. The company release https://www.chaidiscovery.com/news/introducing-chai-1 explicitly distinguishes model weights from code; the current repository Apache licence and raw README were checked. Historical search results show the earlier non-commercial community licence; the current company page and repository, rather than that historical version, support weights=yes. Partner-owned proprietary data mentioned in partnership search hits were not treated as Chai-owned data.",
+    "weights_source": "https://www.chaidiscovery.com/news/introducing-chai-1 says exactly: \"We are also releasing the model weights and inference code as a software library under an Apache 2.0 License.\" Current repository https://github.com/chaidiscovery/chai-lab and https://raw.githubusercontent.com/chaidiscovery/chai-lab/main/LICENSE corroborate Apache 2.0. https://huggingface.co/chaidiscovery/chai-1 is the official model repository. Yes is for Chai-1; Chai-2 access announcements do not demonstrate downloadable Chai-2 weights.",
+    "search_notes": "Searched Chai Discovery own datasets, licence, Zenodo, Hugging Face, GitHub, proprietary data, data generation and Chai-2 data availability. Read both official launch pages, Chai-1 full report, downloaded/read Chai-2 complete technical report, current chai-lab README and licence, official HF model and organisation, and company-authored Data Ops vacancy. Explicitly excluded partner data, model files, code/API/demo access and paper non-commercial licensing. No financial information was used.",
+    "judgment_reason": "Closed versus unclear is a judgment. The company explicitly treats its own lab-in-the-loop data platform as vital to training frontier models and runs a data-generation program; I count this as the rubric’s in-house data asset. I found no qualifying substantial open-licensed company dataset. Requiring an express proprietary-data ownership statement instead gives unclear.",
+    "final_reason": "I count the explicitly important lab-in-the-loop data platform and data-generation program as an in-house data asset under H16. No substantial own dataset under an open licence was established. Requiring an explicit proprietary-data ownership statement would give unclear; Chai-1 weights do not change the data class."
+  },
+  {
+    "company": "Metaphore Biotechnologies",
+    "data_class": "closed",
+    "data_basis": "\"Metaphore starts with biology in living systems, using proprietary functional data and AI/ML to design antibodies with new capabilities.\"",
+    "data_source": "https://www.metaphorebio.com/",
+    "open_datasets": "None qualifying found. No attributable substantial dataset release with an explicit open DATA licence was located on the company website or in targeted paper/repository searches.",
+    "open_weights": "unknown",
+    "judgment": 0,
+    "evidence_notes": "The current company homepage provides the exact basis sentence and identifies a proprietary functional-data asset, not merely proprietary software or molecules. https://www.metaphorebio.com/science states: \"Instead of relying on static protein structures, Metaphore starts with functional data from living systems.\" It then explains that functional data include receptor activation, downstream signaling and gene transcription, and that AI/ML models interpret these data. It states: \"With each design cycle, our platform learns from new functional data, improving its ability to design antibodies for specific therapeutic actions.\" These are explicit in-house generation/use statements. Targeted searches for company-authored papers and data availability did not identify an attributable data release; no paper-derived open-data conclusion is asserted. Search hits for natural-language metaphor datasets are unrelated and excluded. Generic Flagship portfolio job listings naming other businesses were not used as company-specific evidence.",
+    "weights_source": "https://www.metaphorebio.com/ ; https://www.metaphorebio.com/science . These describe AI/ML-enabled antibody design but neither demonstrate released checkpoints nor clearly state that weights are not released. Targeted GitHub/Hugging Face searches found no verified official model-weight release; therefore unknown rather than no.",
+    "search_notes": "Read company homepage and science/platform page. Searched exact company name with dataset, data availability, publication, repository, GitHub, Hugging Face, Zenodo, figshare and proprietary data. No attributable company-authored paper with a qualifying data repository was surfaced. Avoided unrelated metaphor-language datasets, third-party job aggregation and generic Flagship disclosures. Negative search is supplementary to explicit proprietary-data evidence. No financial information was used.",
+    "judgment_reason": "Closed, with high confidence in the stated proprietary-data component and moderate confidence overall. The company explicitly identifies proprietary functional data from living systems as the foundation for antibody design. No qualifying own open dataset was found. Plausible alternate: partial if an unindexed company-attributable substantial openly licensed dataset exists; unclear if the website statement does not describe its current core data practice.",
+    "final_reason": "Its website directly states that proprietary functional data and machine learning drive antibody design. I found no substantial own dataset under an explicit open licence."
+  },
+  {
+    "company": "Nuritas",
+    "data_class": "closed",
+    "data_basis": "\"Over the last seven years, we have built a proprietary plant-based peptide library in our laboratories and computing power that’s amassed over six million peptides with potential benefits, not yet used in nutrition.\"",
+    "data_source": "https://www.nuritas.com/12-functional-food-beverage-trends/",
+    "open_datasets": "None substantial qualifying found. Candidate: Quantification of Peptides in Food Hydrolysate from Vicia faba (2025), article and supplementary material under CC BY 4.0, https://doi.org/10.3390/foods14071180 and https://www.mdpi.com/article/10.3390/foods14071180/s1 . This is a small three-peptide analytical-method study, not a substantial release of the company's peptide library. The 2021 anti-diabetic-peptide paper links Swiss-Prot public input data, not an own released dataset.",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": "The exact basis sentence is a quotation attributed on the company website to Dr Andrew Franklyn-Miller, its Chief Medical and Innovation Officer. It specifically identifies a proprietary library and in-house construction. Company homepage https://www.nuritas.com/ identifies Magnifier as the proprietary AI platform, but that software claim alone was not used to infer data closure. Scrutinized company-authored Biomedicines paper DOI 10.3390/biomedicines9030276 (2021), all authors employees of Nuritas. Its Data Availability Statement reads: \"Publicly available datasets were analyzed in this study.\" It then directs to https://www.uniprot.org/statistics/Swiss-Prot , an external public input, not a Nuritas data release. Scrutinized company-authored Foods paper DOI 10.3390/foods14071180 (2025), all authors Nuritas employees. Data Availability Statement: \"The original contributions presented in this study are included in the article/Supplementary Materials.\" The study quantifies three non-tryptic peptides, with calibration curves and small analytical-method tables; article/supplement CC BY 4.0 does not establish a substantial release of the proprietary peptide library. This is transparently recorded as a small potentially open own-data candidate rather than asserting no published company data of any kind. Other scholarly search hits where a Nuritas employee was only an editor/reviewer were not attributed to the company as released datasets.",
+    "weights_source": "https://www.nuritas.com/ ; https://www.mdpi.com/2227-9059/9/3/276 ; https://www.mdpi.com/2304-8158/14/7/1180 . No public Magnifier checkpoint or explicit statement of non-release was verified. Proprietary platform language is not enough for no; unknown is retained.",
+    "search_notes": "Resolved official site to nuritas.com. Searched proprietary peptide library, dataset, data availability, Zenodo, figshare, GitHub, Hugging Face and model weights; read company library statement, homepage and full 2021 and 2025 company-authored papers, including availability/conflict statements and supplementary-material descriptions. Explicitly excluded Swiss-Prot and other public-input datasets. No financial information was used.",
+    "judgment_reason": "Closed, with moderate-to-high confidence. Explicit company-site evidence identifies a proprietary multi-million-peptide library created in its laboratories; no substantial own open-licensed dataset was verified. Limited paper supplementary data were not equated with a substantial platform dataset. Plausible alternate: partial if small licensed paper/supplement tables are counted as substantial, or if a larger unlocated company dataset is documented.",
+    "final_reason": "A proprietary peptide library is a stated asset. A company-authored CC BY analytical paper includes a small study of three peptides, not a substantial library release. Calling that small supplement substantial would give partial; this is flagged."
+  },
+  {
+    "company": "Holyvolt",
+    "data_class": "closed",
+    "data_basis": "\"We combine AI with two decades of proprietary experimental knowledge and high-throughput physical laboratories to discover, test and validate new material science breakthroughs faster - beginning with battery chemistry.\"",
+    "data_source": "https://www.holyvolt.com/",
+    "open_datasets": "None qualifying found. The company describes a large in-house experimental battery database, but no substantial downloadable own dataset with an explicit open DATA licence was verified. Public technical explanations, patents and customer-facing services do not qualify.",
+    "open_weights": "unknown",
+    "judgment": 0,
+    "evidence_notes": "Company homepage gives the exact basis sentence and describes a repeated Predict/Make/Test/Learn loop. Exact supporting statements include \"Over 500K cells have been built and 165 million charge cycles tested under real conditions.\" and \"Every result adds to nearly two decades and 500TB of data.\" These are scientific/data-scale descriptions, not financial classification inputs. The page states that every experiment widens its lead, making the strategic data-asset role explicit. https://www.holyvolt.com/about/ states: \"Holyvolt’s 2026 acquisition of Wildcat created one platform to develop breakthroughs in materials science and battery manufacturing that will change how the world is powered.\" This supports searching Wildcat Discovery Technologies as part of the current company scope. Targeted Wildcat repository searches surfaced company technical explanations and commercial IP-licensing materials, not an explicit open-data grant. The terms licensing technology/IP, open-source AI algorithms, sharing data with customers and publishing figures do not imply an open licence over the experimental dataset.",
+    "weights_source": "https://www.holyvolt.com/ . AI predictions are described, but neither downloadable model checkpoints nor a definite policy against releasing weights was identified. GitHub/Hugging Face searches for Holyvolt and Wildcat did not locate a verified official weights release. Unknown, not no.",
+    "search_notes": "Read current Holyvolt company homepage and inspected official about-page search evidence. Searched Holyvolt and Wildcat Discovery Technologies with dataset, data licence, open data, GitHub, Hugging Face, Zenodo, figshare and data repository. Explicitly did not count academic battery datasets from unrelated organisations, customer-only data sharing, patents, articles, or open AI algorithms as company open data. No financial information was used.",
+    "judgment_reason": "Closed, with high confidence in the proprietary-data asset and moderate-to-high confidence overall. The company explicitly ties proprietary experimental knowledge and accumulated physical testing data to its discovery engine. No qualifying own open-licensed dataset was found. Plausible alternate: partial if Wildcat/Holyvolt has an unlocated substantial openly licensed experimental release; unclear if the current website does not accurately reflect group-level data policy.",
+    "final_reason": "The company explicitly combines proprietary experimental knowledge with high-throughput physical testing and accumulated internal battery data. I found no substantial own open-licensed data release, including under the acquired Wildcat identity."
+  },
+  {
+    "company": "Xaira Therapeutics",
+    "data_class": "closed",
+    "data_basis": "\"X-Design was built using a combination of public and proprietary data that we have expanded and improved over the past several years.\"",
+    "data_source": "https://www.xaira.com/news/de-novo-design-of-progressable-antibodies-to-therapeutic-targets",
+    "open_datasets": "No qualifying unrestricted open-data licence verified under the strict interpretation used here. Substantial own public release: X-Atlas/Orion, approximately eight million single cells, CC BY-NC-SA 4.0; https://huggingface.co/datasets/Xaira-Therapeutics/X-Atlas-Orion and https://doi.org/10.25452/figshare.plus.29190726. Excluded ONLY because of the NonCommercial restriction, not because of size, attribution, or lack of a licence. X-Atlas/Pisces, 25.6 million cells advertised, also CC BY-NC-SA 4.0, remains a coming-soon dataset card at https://huggingface.co/datasets/Xaira-Therapeutics/X-Atlas-Pisces.",
+    "open_weights": "no",
+    "judgment": 1,
+    "evidence_notes": "Company-authored X-Design post dated October 2, 2026 explicitly identifies proprietary data in a core therapeutic design system. Orion is emphatically a substantial company-generated dataset, not a public-input collection. The Hugging Face README says: \"The dataset is comprised of eight million HCT116 and HEK293T cells\" (excerpt). Its metadata states \"license: cc-by-nc-sa-4.0\". The Figshare record identifies \"Research Institution(s)\" as \"Xaira Therapeutics\", supplies ci.chu@xaira.com, and states that the authors are current or former Xaira/Foresite employees with an equity interest in Xaira. Figshare independently labels the DATA licence CC BY-NC-SA 4.0. DOI 10.1101/2025.06.11.659105 links the matching company-authored preprint. Pisces README explicitly says \"(Coming Soon) The following data will be uploaded to this dataset:\"; do not infer completed release from launch publicity. NC means NonCommercial and SA means ShareAlike. These are valuable licensed public releases, but not unrestricted open data under this audit assumption.",
+    "weights_source": "https://huggingface.co/Xaira-Therapeutics/X-Cell ; https://xaira-therapeutics.github.io/X-Cell/ ; https://huggingface.co/api/models/Xaira-Therapeutics/X-Cell",
+    "search_notes": "Searched company platform/news, X-Atlas licences, Figshare data, company Hugging Face datasets/models, and official X-Cell documentation. Exact weight evidence: \"Status: Model weights and inference code coming soon.\" Official documentation likewise says \"Model weights and inference code are coming soon.\" Hugging Face API lists only .gitattributes, README.md, and x-cell-overview.png, not checkpoints. This is affirmative non-release evidence for X-Cell, not an inference from code/API availability. Some third-party search results claim downloadable weights; primary live artefacts contradict them. Baker-lab/founder academic releases are not automatically attributed to Xaira. Search is not proof that every possible Xaira-associated model is closed.",
+    "judgment_reason": "Strict open-data reading: closed, with high-confidence positive proprietary-data evidence. IMPORTANT sensitivity: partial if the project counts openly downloadable NonCommercial Creative Commons data as open. The missing preregistration file prevents checking that convention. Not open-by-default: no evidence that most generated data are published.",
+    "final_reason": "Xaira has real, substantial public data: X-Atlas/Orion and Pisces. Their CC BY-NC-SA terms prohibit commercial reuse, so they do not satisfy my open-licence interpretation. Its internal/proprietary discovery data are explicit. X-Cell says weights are coming soon and contains no parameter file."
+  },
+  {
+    "company": "ChemLex",
+    "data_class": "closed",
+    "data_basis": "\"The HTE dataset generated in this study has been deposited in Zenodo at 10.5281/zenodo.12920294.\"",
+    "data_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12081921/",
+    "open_datasets": "Substantial own public HTE acid-amine coupling dataset: Chemlex_Acidamine_Wetlab_Data.xlsx, 11,669 distinct reactions; Zenodo v3 https://zenodo.org/records/17596563 (DOI 10.5281/zenodo.17596563), CC BY-NC 4.0. The paper cites v1 https://zenodo.org/records/12920294; repository README cites v2 https://zenodo.org/records/15401035; all three explicitly use CC BY-NC 4.0. Strictly excluded because of NonCommercial restriction. Same-named workbook also appears inside a BSD-3-Clause GitHub software repository, but data-specific BSD licensing is not explicit; see uncertainty.",
+    "open_weights": "yes",
+    "judgment": 1,
+    "evidence_notes": "Company approach page https://www.chemlex.com/our-approach.html positively describes internally collected training data: \"Robots in our wet lab conduct thousands of reactions daily and collect all the corresponding data, while our AI model of our dry lab gets trained with the internally collected data and autonomously makes further data collecting plans.\" This full supporting quote exceeds the 40-word basis limit, so the shorter exact paper sentence is used in data_basis. Nature Communications paper DOI 10.1038/s41467-025-59812-0 explicitly describes an in-house HTE platform and 11,669 reactions; competing interests name ten employees of ChemLex. Zenodo labels publisher \"ChemLex\" and creator Haowen Zhong, with data-specific CC BY-NC 4.0 licensing. The workbook is also verifiably present at https://github.com/Chemlex-AI/bayesian-reactivity-prediction/tree/main/data/wetlab. Root https://github.com/Chemlex-AI/bayesian-reactivity-prediction/blob/main/LICENSE is BSD 3-Clause, copyright Chemlex-AI, but uses software/source/binary language; README sends users to the NC-licensed complete wetlab data. I did not silently replace the explicit DATA licence with a software licence. Licensing scope may require author clarification. Public Suzuki HTE data in the repository are curated prior literature inputs, not ChemLex-generated qualifying data.",
+    "weights_source": "https://github.com/Chemlex-AI/bayesian-reactivity-prediction ; https://drive.google.com/drive/folders/1yAW-vPn8cIvr2b8iHesoaLLWM3BKA3kl?usp=drive_link",
+    "search_notes": "Searched official homepage/approach/products, Chemlex-AI repository, Nature/PMC paper Data availability and Code availability, all three Zenodo data versions, and linked model-download folder. README under Inference says \"You can download the trained models here.\" The linked public folder actually lists BNN_NUTS.npz (162.6 MB), alongside feature arrays, so yes records publicly downloadable trained parameters rather than code alone. Dedicated checkpoint licence was not verified; BSD software licence and CC BY-NC dataset licence must not be assumed to settle weight reuse rights. No model checkpoint needed downloading for the policy audit. GitHub tree API returned 403; ordinary repository pages remained readable.",
+    "judgment_reason": "Closed under the strict unrestricted-open-DATA-licence interpretation, but licence-sensitive and only moderate confidence. Plausible alternate: partial if CC BY-NC releases qualify, or if the blanket GitHub BSD licence is confirmed to apply independently to the included data. Do not label this company as having released no datasets.",
+    "final_reason": "Its substantial reaction experiments are publicly released with CC BY-NC data terms, while the code has BSD-3-Clause terms. I apply the data-specific restriction rather than assuming the software licence overrides it. A separately confirmed permissive grant over the data would change this to partial."
+  },
+  {
+    "company": "Network Bio",
+    "data_class": "closed",
+    "data_basis": "\"Other data are available from the corresponding authors upon request provided criteria for academic research use are met and data transfer agreements are in place.\"",
+    "data_source": "https://www.nature.com/articles/s42256-025-01148-x",
+    "open_datasets": "Substantial own public cfRNA expression matrices accompanying Exai-1: Datasets accompanying A multi-modal cell-free RNA language model for liquid biopsy applications, Zenodo v1.0.0 https://zenodo.org/records/16943244, DOI 10.5281/zenodo.16943244, CC BY-NC-ND 4.0. The 304.3 MB archive includes metadata.tsv.gz, smrna_matrix.tsv.gz, smrna_matrix_counts.tsv.gz, cfrna_with_added_noise.joblib, Exai-1_architecture.yaml and Exai-1_parameters.pt. Explicitly licensed, but NonCommercial/NoDerivatives restrictions do not qualify under the strict open-data assumption. Other clinical data require agreements/request.",
+    "open_weights": "yes",
+    "judgment": 1,
+    "evidence_notes": "Resolved official site as https://www.network.bio/. Company research blog https://networkbio.github.io/blog/ is signed by Mehran Karimzadeh and Hani Goodarzi and says: \"Trained on a large cfRNA dataset we generated ourselves, Exai-1 uses self-supervised learning across RNA sequence, structure, and abundance to create the first multiscale cfRNA foundation model.\" It states: \"Exai joined Network Bio in June 2026, and the architecture behind Exai-1 is being trained on multimodal patient data: tissue, blood, and longitudinal medical records from a network of leading academic medical centers, across cancer, immunology, and cardiometabolic disease.\" This establishes successor-company attribution rather than assuming that a founder academic paper is company output. Blog cites Nature Machine Intelligence DOI 10.1038/s42256-025-01148-x. The paper Data availability links the exact pretrained-model/matrix deposit and explicitly limits other data to approved academic requests with transfer agreements. Zenodo creator and copyright holder are Exai Bio Inc.; the DATA licence is CC BY-NC-ND 4.0, not the article or code licence. The paper states competing interests for Exai employees/cofounders. The current site describes harmonized patient tissue, paired blood, outcomes and molecular data as its core platform foundation.",
+    "weights_source": "https://www.nature.com/articles/s42256-025-01148-x#data-availability ; https://zenodo.org/records/16943244 ; https://github.com/exai-oss/exai-1",
+    "search_notes": "Searched Network Bio official platform and company GitHub blog, then followed the company-cited Exai-1 paper and scrutinized Data availability and Code availability. Zenodo file description explicitly lists Exai-1_parameters.pt and Exai-1_architecture.yaml; paper explicitly says \"The pretrained model and cfRNA expression matrices are available via Zenodo\" (excerpt). Thus yes means published pretrained parameters, albeit under restrictive CC BY-NC-ND, not an inference from the GPL-3.0 code repository. Distinguish earlier Exai-1 public checkpoint from Exai-2/Nexus models now under development; no broad claim that all current Network models are open. Public patient-data matrices are a real release, not access-on-request, but do not imply raw clinical data are open.",
+    "judgment_reason": "Closed under the strict open-data definition; positive evidence of company-generated core patient data and restricted academic-request access, not just a fruitless dataset search. Plausible alternate: partial if publicly downloadable CC BY-NC-ND data count as open and the acquired Exai release is credited to Network Bio. Acquisition attribution is strong but postdates the original release.",
+    "final_reason": "The acquired Exai-1 release includes actual cfRNA data and parameters under CC BY-NC-ND, and other data require academic criteria and transfer agreements. I credit the documented acquired-predecessor release but do not treat its restricted data as open."
+  },
+  {
+    "company": "Cambium",
+    "data_class": "closed",
+    "data_basis": "\"Our unified data layer connects AI-driven molecular design to real synthesis, testing, qualification and manufacturing data, so every program that runs through the system makes the next one faster.\"",
+    "data_source": "https://www.cambium-usa.com/",
+    "open_datasets": "No substantial Cambium-generated dataset with an explicit open DATA licence found. Public product/material technical data sheets are not an identified substantial open-licensed research dataset.",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": "The supplied materials-company website https://www.cambium-usa.com/ resolves to the current Cambium Biomaterials site, https://cambiumglobal.com/; this is not Cambium Networks, Cambium Assessment, or the unrelated Cambium AI market-research business. Exact basis is from the supplied URL current page. Current https://cambiumglobal.com/platform says: \"The loop captures what happens at every stage, from molecular design to production line to customer experience, and makes it available across the whole system.\" It further says: \"A qualification result informs the next formulation.\" and \"Production data feeds back into design.\" These establish in-house data accumulation and reuse as an asset; closed is not inferred from non-discovery alone. Platform describes synthesis/testing/qualification/manufacturing and in-house R&D centers. No evidence that data are published by default. Public technical data sheets and product catalogues lack an identified open-data licence in the evidence reviewed.",
+    "weights_source": "https://cambiumglobal.com/platform",
+    "search_notes": "Searched current and supplied company domains for data, proprietary, dataset, publications and recipes; searched company name plus materials, GitHub and Zenodo. Search hits are heavily contaminated by unrelated networking, educational-assessment and market-research firms; these were excluded. Looked for company-attributed research datasets and downloadable model parameters, not merely AI marketing. No primary positive checkpoint-release or explicit non-release statement found: unknown, not no. No financial quantity was used in classification.",
+    "judgment_reason": "Closed, moderate confidence: positive company evidence treats internally accumulated experimental/manufacturing data as a reusable platform asset, and targeted searches found no qualifying own open-licensed release. Plausible alternate: unclear, because the site does not publish a comprehensive data-sharing policy and does not expressly label the data layer proprietary.",
+    "final_reason": "The company describes an internal data layer spanning synthesis, testing, qualification and manufacturing that improves subsequent programs. I treat this as an in-house asset; an explicit proprietary-data statement is absent, so unclear is plausible."
+  },
+  {
+    "company": "Cradle",
+    "data_class": "closed",
+    "data_basis": "\"Your project builds on Cradle’s proprietary data foundation.\"",
+    "data_source": "https://www.cradle.bio/platform",
+    "open_datasets": "None substantial qualifying located. Small exception: Cradle EGFR Competition Follow Up, 12 antibody sequences/results on Proteinbase (Open Database License applies to platform; no collection-specific licence verified): https://proteinbase.com/collections/cradle-egfr-competition . Announced antibody NGS dataset not verified released. Company Hugging Face datasets are public-input derivatives.",
+    "open_weights": "yes",
+    "judgment": 1,
+    "evidence_notes": "Company platform explicitly says proprietary data foundation. Company lab page https://www.cradle.bio/lab explains own wetlab; its statement \"Because we don’t develop proprietary assets\" concerns therapeutic/product IP and open workflows, not proof of default open experimental DATA licensing. Company benchmarking post https://www.cradle.bio/blog/benchmarking-at-cradle explicitly refers to \"our rich and extensive collection of public and proprietary datasets\" (excerpt). Company whitepaper leads to CRADLE-1 preprint DOI 10.64898/2026.03.06.710001. Latest located version v3, posted October 16, 2026, full text https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3.full-text states under Data availability: \"All data generated internally by Cradle, for the results discussed here, will be open-sourced in a future publication.\" It points Section 2.1 to Proteinbase, whose collection explicitly attributes designs to Cradle but only lists 12 proteins and no licence. Article CC BY 4.0 is not automatically a licence for a separate unreleased dataset. https://www.cradle.bio/blog/antibody-ngs-data-initiative says \"We’ll handle the experiments and publish the resulting data for everyone to use and build upon.\" It solicits targets and does not link a completed licensed deposit. Current security policy preserves customers’ sequences/results/models separately, but customer confidentiality alone was not used as proof of company core-data policy.",
+    "weights_source": "https://huggingface.co/cradle-bio/tape-fluorescence-prediction-tape-fluorescence-evotuning-DistilProtBert ; https://huggingface.co/api/models/cradle-bio/tape-fluorescence-prediction-tape-fluorescence-evotuning-DistilProtBert",
+    "search_notes": "Searched company platform/lab/security/blog and NGS announcement, public Hugging Face organisation datasets AND models, Proteinbase and latest CRADLE-1 full-text availability statement. Positive weights evidence is an actual pytorch_model.bin in a verified cradle-bio organisation model repository, whose card labels Apache-2.0. Card says: \"This model is a fine-tuned version of thundaa/tape-fluorescence-evotuning-DistilProtBert on the cradle-bio/tape-fluorescence dataset.\" This is an older 2022 research fine-tune, not proof current CRADLE-1 commercial-platform weights are public. Deliberately did not confuse the organisation’s public-input datasets or source code with company-generated open data. Latest v3 was checked, not just the March v2.",
+    "judgment_reason": "Closed, moderately high confidence: explicit proprietary data foundation plus latest company paper says internal data will be open-sourced in a future publication. Plausible alternate: partial if the promised antibody dataset has been released under a qualifying data licence outside the located sources, or if a substantial licensed own collection beyond the 12 Proteinbase variants is documented.",
+    "final_reason": "The company explicitly identifies a proprietary data foundation. A small Proteinbase collection contains 12 antibody designs/results, and a broader antibody-data initiative is announced; neither establishes a substantial completed own open-data release. The later CRADLE-1 availability statement still promises internal data in a future publication."
+  },
+  {
+    "company": "Capable",
+    "data_class": "closed",
+    "data_basis": "\"We largely design, synthesize, and test on cells and animals in-house, then use the results to design the next generation.\"",
+    "data_source": "https://capable.com/progress/towards-autonomy",
+    "open_datasets": "No substantial company-generated dataset with an explicit open DATA licence found. Company progress articles display experimental result summaries/plots but do not identify a bulk licensed data deposit.",
+    "open_weights": "unknown",
+    "judgment": 1,
+    "evidence_notes": "Resolved identity through company-authored Capable Labs hiring page linking https://capable.com/; retained requested exact name \"Capable\". Company site team includes Isaak Freeman and Helena Rose. Main substantive primary source is November 23, 2026 company progress report, Towards Rapid & Autonomous Preclinical Discovery, signed by Steven Cao, Melissa Du, Elizabeth Zhang, Bo Hu and colleagues. It directly describes the internal design–synthesis–test–redesign loop. Additional exact evidence: \"In the past few months, we have collected over 60,000 hours of mouse data in our lab.\" Another sentence says \"Iris trained a model on our past purification runs to predict this property directly from the peptide's chemical structure and SAR, achieving an average error of 3% B in testing.\" This is positive in-house experimental-data/model-training evidence, not an assumption from absence. No dataset licence, bulk deposit, checkpoint or open-by-default commitment is identified in the progress report. Neither a plot nor a statement of AI model use is treated as an open dataset or open weights. The latest company account emphasizes peptides; nucleotide capability in the assignment was not independently confirmed.",
+    "weights_source": "https://capable.com/progress/towards-autonomy ; https://capable.com/",
+    "search_notes": "Searched exact name with peptide, nucleotide, automated lab, data, dataset, GitHub and weights; generic name produces considerable unrelated search noise. Identity anchored using https://jobs.ashbyhq.com/Capable/53cab694-10ce-45fe-abf8-905e4cb93b29, which links the company domain. Read official homepage and detailed latest technical progress post. Closed applies to in-house data as a stated discovery/model-training asset, with uncertainty about overall sharing policy. No affirmative public checkpoint release or explicit refusal found, so weights unknown rather than no. No financial figure used.",
+    "judgment_reason": "Closed, moderate confidence: company-authored progress report directly documents in-house generation/reuse of experimental results and training of specialized models from its past runs; targeted searches found no qualifying open-licensed own release. Plausible alternate: unclear, because it is an early company with no comprehensive public data-sharing policy; absence of a repository alone would not justify closed.",
+    "final_reason": "Its progress report explicitly describes in-house design, synthesis and testing, with results used to train the next generation. I treat that as an in-house asset, but an explicit comprehensive data-sharing policy is absent; unclear is plausible."
+  },
+  {
+    "company": "Outpace Bio",
+    "data_class": "unclear",
+    "data_basis": "\"Using advanced protein design software combined with our proprietary scripts that encode biological knowledge, the Outpace team can generate over 50,000 novel proteins in under three days.\"",
+    "data_source": "https://www.outpacebio.com/our-science",
+    "open_datasets": "OpenProteinSet (joint OpenFold consortium resource), CC BY 4.0: https://registry.opendata.aws/openfold/ ; https://www.nature.com/articles/s41592-024-02272-z . Outpace is a founding member and company-affiliated coauthor, but original data generation is attributed to academic collaborators and public-input processing; not established as Outpace-owned data. No qualifying independently attributable company dataset located; core company data policy remains unclear.",
+    "open_weights": "yes",
+    "judgment": 1,
+    "evidence_notes": "Primary science page states: “With decades of combined experience, our world-class protein design team has produced over one million custom proteins to date, including some that power cell therapies that are in clinical trials today.” It also states “Founding member of OpenFold” and “We helped establish the leading consortium for AI-powered protein research.” These are platform and consortium claims, not a data-release policy. The OpenFold paper https://www.nature.com/articles/s41592-024-02272-z names Brian Weitzner, Outpace Bio, in affiliations and states: “OpenProteinSet and OpenFold model parameters are hosted on the Registry of Open Data on AWS and can be accessed at https://registry.opendata.aws/openfold/.” Its next sentence is “Both are available under the permissive CC BY 4.0 license.” The AWS record describes multiple-sequence alignments and structural templates derived from public inputs. This excluded public-input training set is not counted as own open experimental data. The company GitHub https://github.com/outpace-bio shows forks of RFdiffusion, RFantibody, BindCraft and other academic software; forks do not establish company-generated datasets or own trained weights. The company-authored preprint “A Dynamically Regulated Designed IL-2 for Tumor-localized Signaling,” https://www.biorxiv.org/content/10.64898/2026.09.18.752703v1.full, describes experiments and extended figures; no explicit open data licence or substantial separately licensed dataset was identified in the inspected full text. Patents or proprietary software were not equated with proprietary data.",
+    "weights_source": "https://www.nature.com/articles/s41592-024-02272-z ; https://github.com/aqlaboratory/openfold ; https://registry.opendata.aws/openfold/",
+    "search_notes": "Searched company science/foundational research, company GitHub, Outpace Bio + dataset/Zenodo/GitHub/data availability/proprietary data, OpenFold publication and AWS resource, and the recent company IL-2 full preprint. Weight yes refers narrowly to coauthored consortium OpenFold parameters (CC BY 4.0), not the Outpace therapeutic-design stack. If the downstream definition requires exclusively company-origin models rather than attributed consortium co-releases, weights should be unknown. No financial figure informed this decision.",
+    "judgment_reason": "Unclear, with moderate confidence. The company documents proprietary scripts and extensive in-house protein generation, but this does not itself establish that a proprietary data corpus is a stated business asset. Absence of a qualifying release is insufficient for closed. Plausible alternate: closed if the generated experimental/design corpus is explicitly established as an in-house data asset; partial only if qualifying own data are verified.",
+    "final_reason": "The company is an OpenFold founding member and a company-affiliated coauthor, but OpenProteinSet generation is attributed to academic collaborators and public-input processing. Its proprietary scripts are not themselves proprietary data. The company’s own core-data policy remains unclear."
+  },
+  {
+    "company": "CuspAI",
+    "data_class": "partial",
+    "data_basis": "\"For ODAC25, CuspAI contributed new, synthetic MOF structures, designed by one of its proprietary generative AI models.\"",
+    "data_source": "https://cusp.ai/blog/opendac-2025-the-largest-open-dataset-for-direct-air-capture",
+    "open_datasets": "ODAC25 / Open Direct Air Capture 2025, joint CuspAI–Meta FAIR–academic release: dataset CC BY 4.0, explicitly distinct from the FAIR Chemistry model licence. Original: https://huggingface.co/facebook/ODAC25 ; company attribution: https://cusp.ai/blog/opendac-2025-the-largest-open-dataset-for-direct-air-capture ; paper: https://www.nature.com/articles/s44286-026-00445-5 . Public redistributed training split, CC BY 4.0: https://huggingface.co/datasets/colabfit/Open_Direct_Air_Capture_ODAC2025_Train_Full . Approximately 60 million DFT calculations across 15,000 MOFs; CuspAI generated 53,000 candidate frameworks and contributed 460 selected diverse frameworks with DFT calculations. Supporting code/data deposit: https://zenodo.org/records/21537519 (CC BY 4.0; not counted alone as the substantial dataset).",
+    "open_weights": "yes",
+    "judgment": 1,
+    "evidence_notes": "Company release states: “Rather than limiting the search to materials that have already been made in the lab, the model generated 53,000 candidate frameworks.” It continues: “From these, we selected the 460 that most increased the dataset’s diversity, and computed them with DFT.” This is a substantive new-data contribution, not merely use of public training data. The final paper lists CuspAI affiliations for Elias Moubarak, Pim de Haan, Sindy Löwe, Johann Brehmer and Max Welling; its Data availability states: “The ODAC25 dataset and model checkpoints are available at https://huggingface.co/facebook/ODAC25.” The repository explicitly says: “The ODAC25 dataset is provided under a CC-BY-4.0 License.” The company MaGe article https://cusp.ai/blog/introducing-mage-our-family-of-generative-models-for-materials-design-at-scale/ states: “The MaGe models are trained on CuspAI’s curated data mix of 8 million materials that pass strict quality and uniqueness filters.” Proprietary generator evidence is direct; proprietary ownership of the entire curated training mix is not established and is not assumed. Important access limitation: the original HF portal requests identity information and anonymous DATASET.md returned HTTP 401; it is not treated as verified ungated access. The ColabFit data-repository redistribution explicitly attributes ODAC25 authors, links the original, labels CC-BY-4.0, reports 54,620,287 configurations, and publicly exposes Parquet files without a request. Thus the classification does not rely only on an access-on-request portal. This is a repository redistribution, not evidence that ColabFit is company operated. FAIR Chemistry terms apply to model checkpoints, not to the separately labelled CC BY data.",
+    "weights_source": "https://www.nature.com/articles/s44286-026-00445-5 ; https://huggingface.co/facebook/ODAC25",
+    "search_notes": "Searched company homepage and scientific blog, ODAC25 preprint and final paper, HF dataset/model card, Zenodo supporting deposit, MaGe/kUPS/foundry pages, and public ColabFit redistribution. Weight yes records co-released eSEN ODAC25 baseline checkpoints, explicitly listed in the coauthored paper and original repository. These are gated and subject to FAIR Chemistry use restrictions, not unrestricted open-source weights. No released weights for CuspAI’s own proprietary MOF generator or MaGe were established. If unrestricted open-licensed weights are required, do not interpret yes as satisfying that legal definition. Access-gate uncertainty is material and retained. Financial information, including numbers appearing in page titles, was excluded from classification.",
+    "judgment_reason": "Partial, with moderate confidence. A substantial, newly computed, explicitly licensed joint dataset includes a documented company-generated contribution, alongside a proprietary generative platform and internally curated training mix. Plausible alternate: unclear if consortium contributions are not counted as company releases, if the public mirror is disallowed, or if explicit proprietary core-data ownership rather than proprietary generation/internal data curation is required. Not open: no most-data-open-by-default policy established.",
+    "final_reason": "CuspAI documents a concrete contribution of generated MOFs and new DFT calculations to joint ODAC25. The dataset is CC BY 4.0, separate from model terms. The original portal is gated, but a public ColabFit redistribution supplies the licensed data. Joint attribution and the proprietary-core boundary are flagged."
+  },
+  {
+    "company": "Enveda",
+    "data_class": "partial",
+    "data_basis": "\"At Enveda, we have trained a foundation model at the scale of the entire discipline, training on virtually all publicly available quality spectra combined with an equal number of proprietary spectra gathered on Enveda’s high-throughput profiling platform.\"",
+    "data_source": "https://enveda.com/prism-a-foundation-model-for-lifes-chemistry/",
+    "open_datasets": "Enveda-180, version v3, 13 July 2026: CC BY 4.0 data licence; 1,175,202 curated MS/MS spectra for 184,944 unique compounds, with retention time and collision cross section. Company-owned primary deposit https://zenodo.org/records/21346580 (DOI 10.5281/zenodo.21346580); public downloadable JSONL, MGF, MSP and Parquet, filtered and full variants. Original v1 https://doi.org/10.5281/zenodo.20436851 is superseded. Associated paper https://chemrxiv.org/doi/full/10.26434/chemrxiv.15004319/v1 ; company code https://github.com/enveda/enveda-180 has MIT code licensing, not the basis for the data-licence finding.",
+    "open_weights": "yes",
+    "judgment": 0,
+    "evidence_notes": "The PRISM company article explicitly contrasts public spectra and spectra gathered on Enveda’s proprietary high-throughput platform in the quoted basis. The Zenodo dataset record labels “Creative Commons Attribution 4.0 International” and “© 2026 Enveda”; all listed creators share the Enveda affiliation marker. Its technical description says: “Enveda-180 is a curated tandem-MS spectral library generated from high-throughput, pooled LC-MS/MS profiling of the Enamine HLL-200 hit-locator collection.” Purchased compounds are experimental inputs: the resulting LC-MS/MS, ion-mobility and retention measurements are newly generated company data, not merely a rehosted public-input training set. The v3 record reports 1,175,202 curated spectra and 184,944 compounds; earlier v1 counts differ, so the version is material. Public file listings include enveda-180-filtered.jsonl.gz (312.0 MB) and full library exports. Dataset release is not inferred from MIT code licensing or the ChemRxiv article licence. GrAFF-MS is separately attributable: company-authored blog https://enveda.webflow.io/posts/a-new-scalable-ml-model-for-accurate-prediction-of-small-molecule-mass-spectra and paper https://arxiv.org/html/2301.11419v1 identify work undertaken at Enveda by Michael Murphy with Kind, Healey and Butler. The author repository https://github.com/murphy17/graff-ms explicitly provides trained model weights and an inference command with lightning_logs/graff-ms/version_0/checkpoints/epoch=96-step=27257.ckpt. The repository says NIST-20 data are not included for licensing reasons; this is neither counted as own open data nor confused with Enveda-180.",
+    "weights_source": "https://github.com/murphy17/graff-ms ; https://arxiv.org/html/2301.11419v1 ; https://enveda.webflow.io/posts/a-new-scalable-ml-model-for-accurate-prediction-of-small-molecule-mass-spectra",
+    "search_notes": "Searched company PRISM/platform pages, Enveda GitHub, Enveda-180 paper and primary Zenodo deposit, data licences, PRISM/MS2Mol/GRAFF-MS model releases and Hugging Face. The yes refers to publicly supplied Enveda-attributed GrAFF-MS trained checkpoints, not PRISM or MS2Mol; an explicit permissive checkpoint licence was not identified, so yes describes availability, not unrestricted reuse. Third-party CASMI competition models and dataset mirrors were not credited as Enveda model releases. No financial figure informed this decision.",
+    "judgment_reason": "Partial, with high confidence. Direct company evidence of proprietary spectra coexists with a substantial company-generated spectral library carrying an explicit open DATA licence. Plausible alternate: closed only for an earlier observation date before the 2026 release; this audit uses 2 December 2026. Open is unsupported because no policy to release most generated spectra was established.",
+    "final_reason": "Its proprietary spectra coexist with Enveda-180 v3, a substantial company-generated experimental spectral library explicitly licensed CC BY 4.0 at the original deposit. The library’s third-party purchased compounds are experimental inputs, not pre-existing spectral data."
+  },
+  {
+    "company": "Isomorphic Labs",
+    "data_class": "partial",
+    "data_basis": "\"We are generating the data, training the AI models, developing the software, and laying down the physical infrastructure to make new medicines; taking these potential therapeutics all the way to patients in the clinic.\"",
+    "data_source": "https://www.isomorphiclabs.com/articles/building-a-new-path-to-make-medicines-with-ai",
+    "open_datasets": "AlphaFold 3 PoseBusters prediction dataset: 428 original predicted complexes and quality checks (1,712 PDB/SDF/CSV files); CC BY 4.0 under the company-coauthored Nature article/supplement, without a separate licence file in ZIP. https://www.nature.com/articles/s41586-024-07487-w#Sec22 ; https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-07487-w/MediaObjects/41586_2024_7487_MOESM3_ESM.zip . Joint Google DeepMind/Isomorphic release, not the third-party PDB inputs or AlphaFold Database.",
+    "open_weights": "yes",
+    "judgment": 1,
+    "evidence_notes": "Company strategy page states: “We develop the AI models, generate the data, discover new biology, and then will take those potential medicines to patients in the clinic.” It describes synthesis and testing of selected agent-designed compounds, refers to masked “Target D”, and says: “Our preclinical data is helping us to gear up for clinical developments.” This is positive in-house-data-as-capability evidence, not an inference from absence alone. IsoDDE report v2 DOI 10.5281/zenodo.19699685 was downloaded and read. It describes an “in-house PanDDA fragment soaking experiment”; its Zenodo release contains the technical-report PDF, licensed CC BY 4.0, not the underlying experimental corpus. AlphaFold 3 Nature paper https://www.nature.com/articles/s41586-024-07487-w states in Data availability: “All scientific datasets used to create training and evaluation inputs are freely available from public sources.” Those inputs are not own company releases. The company AF3 announcement https://www.isomorphiclabs.com/articles/alphafold-3-predicts-the-structure-and-interactions-of-all-of-lifes-molecules establishes joint Isomorphic/Google DeepMind attribution. Do not attribute the historic AlphaFold 2 database to Isomorphic just because the company links to it. The Virtual Biology Initiative announcement https://www.isomorphiclabs.com/articles/isomorphic-labs-joins-the-virtual-biology-initiative says the result “will be an open resource”; future intent without a released named dataset and explicit licence is not counted. No financial amount or financing status informed the classification. Lead adjudication: a second independent audit inspected the 122 MB AlphaFold 3 Supplementary Data ZIP and verified 428 PDB, 428 SDF, and 856 CSV files. The primary Nature page explicitly identifies these as AF3 predictions for the Posebusters benchmark and outputs of its checks. The paper documents Isomorphic core-contributor affiliation and the article CC BY 4.0 grant. I count these original computed coordinates/results as company-coauthored data, not public training inputs. No separate ZIP licence notice was located; this licensing/substantiality boundary is flagged.",
+    "weights_source": "https://github.com/google-deepmind/alphafold3 ; https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md ; https://www.isomorphiclabs.com/articles/alphafold-3-predicts-the-structure-and-interactions-of-all-of-lifes-molecules",
+    "search_notes": "Searched company scientific/strategy/technology pages and dataset releases, AF3 Nature Data availability, official GitHub and weight terms, IsoDDE Zenodo report and experiments, Virtual Biology Initiative announcement. The current official AF3 README provides the direct parameter download https://storage.googleapis.com/alphafold3/af3.bin.zst, so yes is actual publicly released weights, not the server/API or Apache code licence. Model terms expressly limit use to non-commercial organizations and forbid specified commercial/training uses: these are not unrestricted or open-source weights. IsoDDE weights were not found and remain unknown, not no. If open_weights is defined legally as unrestricted open licensing rather than public weight release, AF3 should instead be no under that narrower definition.",
+    "judgment_reason": "Partial versus closed is a material judgment: I count substantial original computational prediction outputs released as an article data supplement under CC BY 4.0, consistently with counting other computational datasets. A narrower definition requiring standalone dataset licensing, or excluding predictive outputs, gives closed. The core in-house drug-discovery data are not open by default.",
+    "final_reason": "I count the joint AlphaFold 3 prediction supplement: 428 newly predicted complexes and checks, in 1,712 verified files. It is attached to a CC BY 4.0 paper, but has no separate ZIP licence. Excluding computational prediction outputs or requiring a standalone data licence would give closed; public training structures and the AlphaFold Database are not counted."
+  },
+  {
+    "company": "Cartography Biosciences",
+    "data_class": "closed",
+    "data_basis": "\"To generate this high-quality data, we have developed proprietary methods that break apart complex tissues into individual cells without disrupting or damaging the underlying cellular biology.\"",
+    "data_source": "https://cartography.bio/our-platform/",
+    "open_datasets": "No qualifying substantial company-generated open-licensed dataset established. Company healthy/tumour cellular atlases are described as proprietary and not located as licensed releases. Academic PERFF-seq GSE262355 https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262355 is public but not demonstrated company-generated or explicitly open-DATA-licensed by the inspected paper; not counted.",
+    "open_weights": "unknown",
+    "judgment": 0,
+    "evidence_notes": "Primary platform page states: “Our healthy and tumor cell atlases contain tens of millions of cells spanning thousands of cell types and more than 50 tissue types.” It then explicitly calls this “that proprietary base of biologic data” and describes its use in target ranking. Company-authored review “Identifying optimal tumor-associated antigen combinations with single-cell genomics to enable multi-targeting therapies,” https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2024.1492782/full, identifies Cartography-employed authors (MN, JV, DK) and states: “The original contributions presented in the study are included in the article/supplementary material. Further inquiries can be directed to the corresponding author.” This is a conceptual review and article-level supporting content, not a substantial release of the proprietary atlas. “Transcript-specific enrichment enables profiling of rare cell states via single-cell RNA sequencing,” https://www.nature.com/articles/s41588-024-02036-7, has a public GEO deposit GSE262355 and analysis code https://github.com/clareaulab/perffseq_reproducibility, but Cartography occurs in founder/consultancy competing interests, not as a demonstrated company data-producing affiliation. The paper article licence is not automatically a dataset licence. Public GEO access alone therefore fails both required attribution and explicit data-licence checks.",
+    "weights_source": "",
+    "search_notes": "Searched company platform/home/about/partnerships, Cartography Biosciences + data availability/GEO/atlas/licence/GitHub, the company-authored Frontiers review, and a superficially company-linked Nature Genetics data-availability candidate. No downloadable company-trained checkpoint was verified; proprietary AI and software descriptions do not justify a weights no. Weights unknown reflects lack of decisive evidence, not a claim none exists. No financial figure informed this decision.",
+    "judgment_reason": "Closed, with high confidence in positive proprietary-data evidence and moderate confidence in search completeness. A substantial proprietary atlas is explicitly a platform asset, and no substantial own open-licensed dataset was established. Plausible alternate: partial if a company-attributed atlas or experiment dataset with explicit open licence is verified; unclear if the identified proprietary atlas is judged insufficiently specific about access policy.",
+    "final_reason": "Its cellular atlas is expressly described as a proprietary biological-data base used for target ranking. A public academic single-cell deposit involving a founder/consultant was not established as company-generated or openly data-licensed; it was not attributed to Cartography."
+  },
+  {
+    "company": "Character Biosciences",
+    "data_class": "closed",
+    "data_basis": "\"At Character Bio, we're leveraging proprietary longitudinal databases to characterize patient subtypes and discover genetic drivers of disease progression for more precise drug targeting.\"",
+    "data_source": "https://www.characterbio.com/",
+    "open_datasets": "No qualifying substantial company-generated open-licensed dataset established. Proprietary longitudinal patient databases / Character Arc are company resources; the AMD Progression Study interim-results booklet is public reporting, not a reusable open-licensed patient dataset.",
+    "open_weights": "unknown",
+    "judgment": 0,
+    "evidence_notes": "Primary homepage explicitly says it leverages “proprietary longitudinal databases” for patient subtypes and genetic drivers. The About page https://www.characterbio.com/about-character states: “Through Character Arc™, our proprietary disease intelligence system, we bring together longitudinal clinical information, retinal imaging, genetics and other biological data from thousands of patients to understand disease across the full arc of a patient’s journey.” The study page https://www.characterbio.com/amd-progression-study describes the company’s longitudinal genomic AMD study and links an interim-results PDF; it does not identify an open data licence or reusable deposited dataset. The company news/publications index https://www.characterbio.com/news?290d0994_page=1 was inspected for publications and ARVO presentation leads. No substantial open-licensed company dataset or public company model checkpoint was established. A search surfaced “Deep Learning-Based Detection of Reticular Pseudodrusen in Age-Related Macular Degeneration on Optical Coherence Tomography,” https://www.medrxiv.org/content/10.1101/2024.09.11.24312817v1.full, and https://github.com/uw-biomedical-ml/detectron2-rpd-yb. Full author affiliations do not establish Character company attribution; this is not credited to Character. Its data-sharing statement says clinical datasets are not publicly available or require collaboration agreements, which also fails the dataset criterion. This rejected candidate is not used as positive evidence about Character’s own data access or weights.",
+    "weights_source": "",
+    "search_notes": "Searched company homepage/about/approach, patient study and news/publications, Character Biosciences + data availability/GitHub/Hugging Face/Zenodo/genomics/open models. Patient consent, observational study participation and public abstracts were not equated with open data. Public code or an academic model without company attribution did not justify weights yes. No explicit company-wide anti-release evidence for weights was found, so unknown rather than no. No financial figure informed this decision.",
+    "judgment_reason": "Closed, with high confidence in the proprietary-data statement and moderate confidence in search completeness. The company directly calls its longitudinal databases proprietary and uses them for target discovery. Plausible alternate: partial if a substantial company-derived patient/summary dataset with explicit open licence is found; unclear if an unindexed release changes the observed evidence.",
+    "final_reason": "The company explicitly calls its longitudinal patient databases proprietary and combines clinical, retinal-imaging and genetic data. Public study summaries are not a licensed reusable dataset; I found no qualifying company release."
+  }
+]

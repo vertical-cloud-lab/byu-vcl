@@ -1,0 +1,9 @@
+measure,core_share_of_company_likes
+likes_primary,0.0992
+judgment_against_core,0.0419
+judgment_toward_core,0.2109
+hf_held_namespaces_as_hugging_face,0.0962
+downloads_30d,0.0883
+downloads_all_time,0.0483
+likes_ungated_datasets_only,0.0783
+likes_without_top_company_owner (nvidia),0.1145

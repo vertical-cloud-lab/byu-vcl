@@ -1,0 +1,63 @@
+{
+ "video": "https://www.youtube.com/watch?v=3WKcYYatWO4",
+ "why_a_pi": "From the GitHub runner, YouTube's watch page loads but the player answers LOGIN_REQUIRED, 'Sign in to confirm you're not a bot' (checked 2026-12-23T21:09Z).",
+ "pi": {
+  "which": "atomizer-room Raspberry Pi Zero 2 W (picam-ot2 live stream camera), tags stream-cam-test + tailscale-ssh",
+  "why_this_one": "the only lab Pi online: the CubXL Pi and the Pi behind OT2_STREAM_CAM_HOSTNAME were both offline, last seen 2026-12-23 about 08:56 and 09:01 UTC",
+  "role": "SSH SOCKS relay only (ssh -D over Tailscale SSH); nothing installed or written on it",
+  "exit_networks": {
+   "runner": "AS8075 Microsoft Corporation",
+   "pi": "AS6510 Brigham Young University"
+  },
+  "rate_cap": "yt-dlp --limit-rate 1M (1 MiB/s), one download at a time",
+  "health": "see pi_health.csv: stream upload steady at about 172 KiB/s, device.service never restarted"
+ },
+ "tools": {
+  "yt-dlp": "2026.12.12 with yt-dlp-ejs, JS runtime node v24.24.0",
+  "ffmpeg": "8.0.1",
+  "tesseract": "5.5.0",
+  "faster-whisper": "1.2.1 (CTranslate2 4.9.4), model small.en, int8, beam 5, VAD"
+ },
+ "downloads": [
+  {
+   "file": "3WKcYYatWO4.en-orig.json3",
+   "what": "YouTube automatic English captions (no human-made captions exist)",
+   "utc": "21:14:17-21:14:33",
+   "bytes": 1687421
+  },
+  {
+   "file": "3WKcYYatWO4.en-orig.vtt",
+   "what": "the same captions as WebVTT",
+   "utc": "21:14:17-21:14:33",
+   "bytes": 776282
+  },
+  {
+   "file": "3WKcYYatWO4.f250.webm",
+   "what": "audio, Opus 63 kbps, 4439.2 s",
+   "utc": "21:14:33-21:15:20",
+   "bytes": 35034283,
+   "MB_per_s": 0.75
+  },
+  {
+   "file": "3WKcYYatWO4.f247.webm",
+   "what": "video, VP9 1280x720 29.97 fps, no audio, 4439.1 s",
+   "utc": "21:15:20-21:19:35",
+   "bytes": 229562609,
+   "MB_per_s": 0.9
+  },
+  {
+   "file": "comments.json",
+   "what": "the 15 viewer comments",
+   "utc": "21:27",
+   "bytes": 8737
+  }
+ ],
+ "sha256": {
+  "3WKcYYatWO4.en-orig.json3": "5e0d4126e64f25c06ac6bf3b987339a75ccc0aa8e0db0312e65c97390901bead",
+  "3WKcYYatWO4.en-orig.vtt": "c031acf2856b27ac11a2f4b2c8e870440e66dd1dbfdb8946786725b66cef88a9",
+  "3WKcYYatWO4.f250.webm": "b351406002d5a1a900e37e5f2e7bd38cd8a21432229ba62d38c2ea2412e7c778",
+  "3WKcYYatWO4.f247.webm": "aacab6a76ee8c6fc5761be8a765d0ec7159fcda3b7e673c267d51af4bfa1ad62",
+  "comments.json": "c849ed2b581da2d29182127b9d63c0fcef4549e3e859134762f1fbff3d795325"
+ },
+ "not_committed": "The media, the captions and the full transcript: they are GitHub's copyrighted work, and the media are 265 MB. Only short quotes are used in FINDINGS.md. fetch_via_pi.sh and the scripts beside it rebuild everything."
+}

@@ -1,0 +1,588 @@
+owner,kind,fullname,details,is_verified,plan,num_users,num_models,num_datasets_total,num_followers,n_datasets,likes,downloads_30d,downloads_all_time,top_datasets,cls,entity,parent,country,basis,judgment
+nvidia,organization,NVIDIA,,True,plus,5108.0,1078,368,77932,54,12992,4066281,32346375,simready-assets | PhysicalAI-Autonomous-Vehicles | Llama-Nemotron-Post-Training-Dataset,complement,NVIDIA,,US,chip maker; released data supports its GPUs and AI platforms,0
+fka,user,Fatih Kadir Akın,I have no proficiency on any kind of AI but I loved using ChatGPT. Considering myself as a Prompt Builder.,,,,0,1,362,1,9846,24572,757911,prompts.chat,individual,,,,,0
+HuggingFaceFW,organization,FineData,We release large pre-training datasets to accelerate open LLM development. Part of the Hugging Face Science team (hf.co/science),False,team,16.0,105,35,1967,9,7347,1563363,29195486,fineweb | fineweb-edu | finepdfs,complement,Hugging Face,,US,Hugging Face science team; revenue from Hub hosting and enterprise services,0
+allenai,organization,Ai2,Building breatkthrough AI to solve the world's biggest problems.,True,enterprise,177.0,1002,1308,7273,28,6795,5636582,90325246,dolma | c4 | WildChat-1M,nonprofit,Allen Institute for AI (Ai2),,US,nonprofit research institute founded by Paul Allen,0
+openai,organization,OpenAI,,True,plus,72.0,39,16,45240,10,4258,2200800,28321097,gsm8k | gdpval | MMMLU,complement,OpenAI (OpenAI Group PBC),OpenAI Foundation,US,AI lab selling model API access and ChatGPT subscriptions; listed complement example,0
+Anthropic,organization,Anthropic,,True,enterprise,136.0,0,15,6016,7,3714,181910,2732985,hh-rlhf | EconomicIndex | AnthropicInterviewer,complement,Anthropic,,US,AI lab selling Claude model API access and subscriptions,0
+bigcode,organization,BigCode,,False,team,359.0,69,93,2282,11,3634,548302,16735779,the-stack | the-stack-v2 | starcoderdata,community,BigCode,,,open collaboration co-led by Hugging Face and ServiceNow; rules' example,0
+openbmb,organization,OpenBMB,Large Language Models,False,team,43.0,199,51,6348,14,3584,220624,2746678,UltraChat | UltraFeedback | Ultra-FineWeb,complement,OpenBMB (ModelBest with Tsinghua NLP),ModelBest,CN,open-source lab of ModelBest and Tsinghua NLP; hosts ModelBest's MiniCPM models and apps,1
+google,organization,Google,Google ❤️ Open Source AI,True,enterprise,3742.0,1137,77,75004,15,2978,1326378,10793992,fleurs | WaxalNLP | physical-engineerings-last-exam,complement,Google,Alphabet Inc.,US,"advertising, cloud and device company; listed complement example",0
+HuggingFaceTB,organization,Hugging Face Smol Models Research,"Exploring smol models (for text, vision and video) and high quality web and synthetic datasets",False,team,31.0,84,63,4406,8,2669,394220,3226386,cosmopedia | smollm-corpus | smoltalk,complement,Hugging Face,,US,Hugging Face research team; company sells hosting and platform services,0
+facebook,organization,AI at Meta,,True,enterprise,365.0,2360,130,16831,13,2618,420481,8675257,natural_reasoning | research-plan-gen | seamless-interaction,complement,Meta Platforms,,US,Meta AI research releases; revenue from advertising,0
+HuggingFaceH4,organization,Hugging Face H4,"Aligning LLMs to be helpful, honest, harmless, and huggy (H4)",False,team,37.0,36,91,1755,7,2474,433453,5783465,ultrachat_200k | no_robots | ultrafeedback_binarized,complement,Hugging Face,,US,Hugging Face alignment team; company sells hosting and platform services,0
+Vyber07,user,MEGHKUMAR SHAH,"Curious about AI, fascinated by Cybersecurity, and always excited to explore something new. I love experimenting, learning random things, and discovering ideas from different corners of the world. Always open to new perspectives, different mindsets, and knowledge that makes me think beyond the obvio",,,,0,1,180,1,2330,136441,151932,cyber-security,individual,,,,,0
+Open-Orca,organization,OpenOrca,Superintelligence Alignment,False,,39.0,10,8,376,4,2163,28776,1728104,OpenOrca | SlimOrca | FLAN,community,OpenOrca,,,volunteer research collective without owning legal entity; listed community example,0
+wikimedia,organization,Wikimedia,,False,team,41.0,0,7,629,3,2063,417978,4190552,wikipedia | structured-wikipedia | wikisource,nonprofit,Wikimedia Foundation,,US,US nonprofit foundation behind Wikipedia,0
+Salesforce,organization,Salesforce AI Research,,True,plus,635.0,189,68,2629,6,2046,3160242,46202571,wikitext | xlam-function-calling-60k | dialogstudio,complement,Salesforce,,US,Salesforce AI Research; revenue from CRM software,0
+HuggingFaceM4,organization,HuggingFaceM4,,False,team,40.0,36,83,955,5,1982,328216,9751421,the_cauldron | FineVision | WebSight,complement,Hugging Face,,US,Hugging Face multimodal team; company sells hosting and platform services,0
+lmsys,organization,Large Model Systems Organization,"LLM, distributed systems",False,,6.0,55,4,1080,4,1900,41036,1004371,lmsys-chat-1m | chatbot_arena_conversations | toxic-chat,nonprofit,LMSYS Corp. (Large Model Systems Organization),,US,501(c)(3) nonprofit incubating open research; began as Berkeley-led multi-university collaboration,1
+cais,organization,Center for AI Safety,,False,,8.0,8,14,664,2,1871,868164,45919719,hle | mmlu,nonprofit,Center for AI Safety,,US,US nonprofit AI-safety research organization,0
+OpenAssistant,organization,OpenAssistant,,False,,29.0,26,4,1119,2,1865,116595,850382,oasst1 | oasst2,community,OpenAssistant,,,LAION-coordinated volunteer project; rules' example,0
+FreedomIntelligence,organization,FreedomAI,,False,team,18.0,128,124,1123,7,1763,38174,476474,medical-o1-reasoning-SFT | medical-o1-verifiable-problem | PubMedVision,academic,FreedomIntelligence (CUHK-Shenzhen),"The Chinese University of Hong Kong, Shenzhen",CN,research group at CUHK-Shenzhen and Shenzhen Research Institute of Big Data,0
+togethercomputer,organization,Together,"Foundation Models, Decentralized Computing, Open Source AI.",True,enterprise,104.0,40,16,1277,3,1754,131143,2268047,RedPajama-Data-1T | RedPajama-Data-V2 | CoderForge-Preview,complement,Together AI,,US,"sells GPU cloud, inference and fine-tuning; listed complement example",0
+argilla,organization,Argilla,"LLMs, NLP, Alignment, DPO, RLHF, data labeling, text-classification, text-generation, token-classification",False,,1.0,27,150,485,9,1736,37424,1122754,FinePersonas-v0.1 | magpie-ultra-v0.1 | OpenHermesPreferences,complement,Argilla,Hugging Face,ES,"data-curation software maker, now part of Hugging Face",0
+BAAI,organization,Beijing Academy of Artificial Intelligence,,False,,130.0,188,131,4735,5,1715,68627,792202,Infinity-Instruct | COIG | COIG-PC,academic,Beijing Academy of Artificial Intelligence,,CN,state-backed AI research institute; named academic in the rules,0
+open-r1,organization,Open R1,,False,team,23.0,5,22,1903,6,1637,390531,1995157,OpenR1-Math-220k | Mixture-of-Thoughts | codeforces-cots,complement,Hugging Face (Open R1),,US,Hugging Face-led open reproduction of DeepSeek-R1,0
+m-a-p,organization,Multimodal Art Projection,,False,,84.0,218,79,1674,6,1623,564570,28391639,COIG-CQIA | Code-Feedback | CodeFeedback-Filtered-Instruction,community,Multimodal Art Projection (M-A-P),,,self-described open-source AI research community; no owning company or university,0
+open-thoughts,organization,OpenThoughts,Open Reasoning Datasets,False,,15.0,17,19,1070,5,1601,236379,2364403,OpenThoughts-114k | OpenThoughts3-1.2M | AgentTrove,community,OpenThoughts,,US,"collaboration of Bespoke Labs, Stanford, Berkeley, UW, TRI and others; no clear lead",1
+microsoft,organization,Microsoft,,True,enterprise,265.0,562,119,23420,4,1483,82478,1169355,orca-math-word-problems-200k | orca-agentinstruct-1M-v1 | ms_marco,complement,Microsoft,,US,research releases; revenue from software and cloud,0
+CohereLabs,organization,Cohere Labs,,True,enterprise,138.0,55,44,4109,7,1353,196500,6160530,aya_dataset | wikipedia-2023-11-embed-multilingual-v3 | aya_collection,complement,Cohere Labs,Cohere,CA,"research lab of Cohere, which sells model APIs",0
+QuixiAI,organization,Quixi AI,"Previously Cognitive Computations - Supervised Fine Tuning, DPO, and unalignment For Dolphin see https://huggingface.co/dphn",False,,1.0,116,41,2524,6,1302,5461,140367,dolphin | dolphin-r1 | wizard_vicuna_70k_unfiltered,complement,Quixi AI (formerly Cognitive Computations),,,"Eric Hartford's one-person lab selling server rental, model training, consulting",1
+PleIAs,organization,PleIAs,Open Science LLMs,False,team,6.0,33,63,866,4,1283,184880,2792875,common_corpus | YouTube-Commons | SYNTH,core,Pleias,,FR,sells Synth synthetic training data and data tooling; also custom models,1
+teknium,user,Teknium,,,,,32,7,8656,3,1278,23080,488058,OpenHermes-2.5 | openhermes | GPT4-LLM-Cleaned,individual,,,,,0
+stanfordnlp,organization,Stanford NLP,,False,,16.0,138,18,643,5,1234,248557,13599725,imdb | SHP | sst2,academic,Stanford University,,US,Stanford NLP Group,0
+roneneldan,user,Ronen Eldan,,,,,14,2,259,1,1199,296754,2280033,TinyStories,individual,,,,,0
+TIGER-Lab,organization,TIGER-Lab,"Natural Language Processing, Image Generation",False,,31.0,95,98,614,4,1187,420673,4054233,MMLU-Pro | MathInstruct | WebInstructSub,academic,"TIGER-Lab, University of Waterloo",University of Waterloo,CA,university NLP lab,0
+gsdf,user,gdgsfsfs,,,,,11,1,307,1,1179,3559,942136,EasyNegative,individual,,,,,0
+legacy-datasets,organization,Legacy Datasets,,False,,1.0,0,10,54,4,1163,53073,8983018,wikipedia | c4 | mc4,complement,Hugging Face,,US,"HF-staff namespace (sole member albertvillanova) for former canonical Wikipedia, C4, mC4",1
+mlabonne,user,Maxime Labonne,"Post-training, model editing, quantization",,,,181,64,9300,5,1148,81475,1201962,orpo-dpo-mix-40k | FineTome-100k | open-perfectblend,individual,,,,,0
+ILSVRC,organization,Large Scale Visual Recognition Challenge,,False,,2.0,0,1,157,1,1126,102026,2627128,imagenet-1k,academic,ImageNet (Stanford University and Princeton University),,US,ImageNet built by Stanford and Princeton; namespace run by HF staff,1
+glaiveai,organization,Glaive AI,,False,,3.0,15,12,174,5,1083,25658,540618,glaive-function-calling-v2 | reasoning-v1-20m | glaive-function-calling,core,Glaive AI,,,synthetic-data generation platform for custom models; data vs model product blurred,1
+NousResearch,organization,NousResearch,"We are dedicated to advancing the field of natural language processing, in collaboration with the open-source community, through bleeding-edge research and a commitment to symbiotic development.",False,team,19.0,127,41,5485,3,1064,22987,374099,hermes-function-calling-v1 | Hermes-3-Dataset | CharacterCodex,complement,Nous Research,,US,AI lab selling model API access and products,0
+tatsu-lab,organization,Tatsu Lab,,False,,8.0,20,4,144,1,1023,109717,2676456,alpaca,academic,"Tatsu Lab (Tatsunori Hashimoto), Stanford University",Stanford University,US,Stanford NLP lab of Tatsunori Hashimoto (Alpaca),0
+zai-org,organization,Z.ai,"AGI, LLMs, ChatGLM",False,team,36.0,154,32,23996,7,1023,81822,2815966,AgentInstruct | LongWriter-6k | LongBench,complement,Z.ai (Zhipu AI),,CN,AI lab selling GLM model API access,0
+databricks,organization,Databricks,,True,,822.0,0,3,1746,1,1022,77047,1222922,databricks-dolly-15k,complement,Databricks,,US,data and AI platform software; rules' example,0
+markov-ai,organization,Markov,,False,team,2.0,1,7,301,3,1021,92807,810635,cad-1000-hours | gaming-500-hours | computer-use-large,core,Markov (Markov Studios),,,"sells computer-use training data, RL environments and custom data collection to AI labs",0
+liuhaotian,user,Haotian Liu,"Computer Vision, Machine Learning",,,,34,4,987,3,1013,23229,203653,LLaVA-Instruct-150K | LLaVA-Pretrain | LLaVA-CC3M-Pretrain-595K,individual,,,,,0
+GAIR,organization,SII - GAIR,"GAIR is part of SII, focusing on Generative Artificial Intelligence Research. SII is an institution dedicated to innovation in education and research in the fi",False,,44.0,57,29,442,4,992,43792,278039,lima | MathPile | LIMO,academic,SII-GAIR (Generative AI Research Lab),Shanghai Innovation Institute (SII),CN,"academic generative-AI lab (Pengfei Liu) within SII, formerly at SJTU",0
+MiniMaxAI,organization,MiniMax,Intelligence with Everyone,False,team,10.0,24,8,12825,4,991,3377,56808,OctoCodingBench | VIBE | role-play-bench,complement,MiniMax,,CN,AI lab selling model API access and consumer AI apps,0
+EleutherAI,organization,EleutherAI,"Large language models, scaling laws, AI Alignment, democratization of DL",True,enterprise,66.0,981,297,1571,4,990,260532,5885960,pile | proof-pile-2 | the_pile_deduplicated,nonprofit,EleutherAI,,US,nonprofit research institute; rules' example,0
+Congliu,user,CongLiu,,,,,0,3,79,2,974,8911,63626,Chinese-DeepSeek-R1-Distill-data-110k | Chinese-DeepSeek-R1-Distill-data-110k-SFT,individual,,,,,0
+XiaomiMiMo,organization,Xiaomi MiMo,,False,,42.0,30,3,5455,1,967,141097,498774,MiMo-V2.6-RL-oss,complement,Xiaomi (MiMo team),Xiaomi Corporation,CN,"LLM team of Xiaomi, a phone and electronics maker",0
+project-numina,organization,Project-Numina,,False,team,31.0,14,18,542,3,948,218165,1582012,NuminaMath-CoT | NuminaMath-1.5 | NuminaMath-TIR,nonprofit,Project Numina,,,self-described non-profit AI-for-math initiative (HF org type non-profit); legal form unconfirmed,1
+gaia-benchmark,organization,GAIA,Benchmarking General AI Agents,False,,4.0,0,3,728,1,935,37736,408843,GAIA,complement,"Meta (GAIA, with Hugging Face)",Meta Platforms,US,GAIA by Meta FAIR/GenAI with Hugging Face; both complement firms,0
+Nerfgun3,user,Nerfgun3,"Ai, LSTM, ...",,,,5,43,132,1,930,3153,111053,bad_prompt,individual,,,,,0
+tiiuae,organization,Technology Innovation Institute,Large language models,False,team,42.0,137,15,2267,1,920,24397,1340603,falcon-refinedweb,academic,Technology Innovation Institute,Advanced Technology Research Council (Abu Dhabi),AE,"Abu Dhabi state-funded research institute; academic per rules, arguably government",1
+anon8231489123,user,z.,,,,,2,2,110,1,884,274162,3527474,ShareGPT_Vicuna_unfiltered,individual,,,,,0
+laion,organization,LAION eV,"open multi-modal foundation models and datasets for their creation; scaling laws, model evaluation; fully local, sovereign model deployment, personalized assistants and open local agentic systems",False,,65.0,1120,724,1013,5,884,14060,417467,OIG | relaion2B-en-research-safe | relaion-high-resolution,nonprofit,LAION e.V.,,DE,German nonprofit association releasing open datasets and models,0
+codeparrot,organization,CodeParrot,Language models for code.,False,,5.0,10,21,236,4,862,177916,9942071,github-code | apps | github-code-clean,complement,Hugging Face,,US,Hugging Face staff project org for code models (CodeParrot),0
+yahma,user,Gene Ruebsamen,"Foundational Networks, Transformer models, Diffusion Models, Convolutional Neural Networks, Reinforcement learning",,,,5,1,40,1,849,29314,1150907,alpaca-cleaned,individual,,,,,0
+venvoo,user,venvoo,LLM post-training & distillation · agents & RAG · mechanistic interpretability · graph neural networks · AI for finance,,,,0,3,827,1,825,281149,540131,china-a-share-l2-level2-limit-order-book-tick-data,individual,,,,,0
+BelleGroup,organization,BELLE Group // Be Everyone's Large Language model Engine,"Large Language Model, NLP, Artificial Intelligence",False,,22.0,14,7,235,6,801,8095,167196,train_1M_CN | train_3.5M_CN | multiturn_chat_0.8M,complement,LianjiaTech (Beike),KE Holdings,CN,BELLE project of real-estate platform Beike (LianjiaTech),0
+google-research-datasets,organization,Google Research Datasets,,False,,1.0,0,37,280,4,772,458028,12873457,go_emotions | mbpp | natural_questions,complement,Google,Alphabet,US,Google Research datasets; revenue from advertising and cloud,0
+proj-persona,user,Project Persona,,,,,0,1,71,1,771,6355,277983,PersonaHub,individual,,,,,0
+FlyRank,organization,FlyRank AI,,False,,1.0,0,3,436,1,751,2355,45906,internship-warehouse,complement,FlyRank,,,sells AI search and SEO growth platform by monthly subscription,0
+gretelai,organization,Gretel.ai,,True,,29.0,9,17,191,2,750,13221,147186,synthetic_text_to_sql | synthetic_pii_finance_multilingual,core,Gretel.ai (Gretel Labs),NVIDIA,US,"synthetic-data company, listed core example; owned by NVIDIA today",1
+QingyiSi,user,Qingyi Si,Large Language Models; Visual Question Answering; Visual & Language,,,,2,7,37,1,743,11905,380898,Alpaca-CoT,individual,,,,,0
+nyu-mll,organization,NYU Machine Learning for Language,,False,,7.0,12,5,309,2,738,557259,45480123,glue | multi_nli,academic,New York University (ML2 group),,US,NYU Machine Learning for Language group,0
+rajpurkar,user,Pranav R,,,,,6,2,40,2,737,238255,43288086,squad | squad_v2,individual,,,,,0
+shibing624,user,Ming Xu (徐明),"ML, nlp",,,,46,15,361,3,731,6232,138986,medical | alpaca-zh | sharegpt_gpt4,individual,,,,,0
+secemp9,user,Nourdine Lotfi,,,,,8,2,71,1,723,104903,413937,arxiv-complete,individual,,,,,0
+Angais,user,Angais,,,,,3,2,49,1,697,88238,88238,pixel-art-atlas-1.4m,individual,,,,,0
+lambda,organization,Lambda,,True,,48.0,30,4,317,2,695,11567,746553,hermes-agent-reasoning-traces | pokemon-blip-captions,complement,Lambda,,US,sells GPU cloud compute,0
+uonlp,organization,UONLP,"Natural Language Processing, Deep Learning",False,,4.0,36,1,64,1,665,66148,788836,CulturaX,academic,University of Oregon NLP group,University of Oregon,US,university NLP group (CulturaX),0
+Idavidrein,user,David Rein,"safety/alignment, careful data collection projects, LLM evaluations, scalable oversight",,,,0,1,24,1,644,120539,2453014,gpqa,individual,,,,,0
+poloclub,organization,Polo Club of Data Science,"Human-centered AI, deep learning interpretation and visualization, responsible AI, large graph mining and visualization",False,,12.0,3,1,60,1,628,25481,2619678,diffusiondb,academic,"Polo Club of Data Science, Georgia Tech",Georgia Institute of Technology,US,Georgia Tech research group of Duen Horng (Polo) Chau,0
+liwu,organization,Language Intelligence and Word Understanding Research Group (LIWU),,False,,5.0,1,1,71,1,622,200887,2221767,MNBVC,community,MNBVC (Liwu community),,CN,volunteer MNBVC corpus project of the Liwu online community,0
+nohurry,user,Merijn Hendriks,,,,,5,1,98,1,619,773,28282,Opus-4.6-Reasoning-3000x-filtered,individual,,,,,0
+Amphion,organization,Amphion,"Amphion (/æmˈfaɪən/) is a toolkit for Audio, Music, and Speech Generation. Its purpose is to support reproducible research and help junior researchers and engineers get started in the field of audio, music, and speech generation research and development.",False,,28.0,26,14,449,2,614,85133,1827889,Emilia-Dataset | Emilia,academic,"The Chinese University of Hong Kong, Shenzhen",,CN,"Amphion toolkit team at CUHK-Shenzhen, with Shanghai AI Lab",0
+TuringEnterprises,organization,Turing Inc.,GenAI,True,,52.0,0,8,763,3,609,1011,55661,Open-MM-RL | Turing-Open-Reasoning | Open-RL,core,Turing,,US,"sells expert human data, datasets and RL environments to frontier AI labs",0
+UCSC-VLAA,organization,UCSC-VLAA,,False,,17.0,95,40,182,4,609,52275,642444,MedTrinity-25M | Recap-DataComp-1B | GPT-Image-Edit-1.5M,academic,"VLAA lab, UC Santa Cruz (Cihang Xie)","University of California, Santa Cruz",US,UC Santa Cruz vision-language research lab (Cihang Xie),0
+nampdn-ai,user,Nam Pham,"Christian. Vietnamese. SLM. Reasoning Engine. Synthetic datasets. Models bloom and fade like seasons, but data endures without reasons.",,,,0,39,169,3,599,2452,77218,tiny-codes | tiny-textbooks | tiny-strange-textbooks,individual,,,,,0
+IFM,organization,Institute of Foundation Models,"Foundation Models, Large Language Models (LLMs), Generative AI, Multilingual Models, Reasoning, AI Agents, Open-Source AI, AI Research",False,enterprise,124.0,127,39,1753,4,598,189406,4864143,TxT360 | MegaMath | TxT360-3efforts,academic,Institute of Foundation Models,Mohamed bin Zayed University of Artificial Intelligence (MBZUAI),AE,"institute launched by MBZUAI, a state-funded university",0
+TeichAI,organization,TeichAI,,False,,4.0,121,54,1474,3,592,24748,94227,claude-4.5-opus-high-reasoning-250x | DeepSeek-v4-Pro-Agent | Claude-Opus-4.6-Reasoning-887x,community,TeichAI,,US,"small distillation group; HF type non-profit, donations, no sales found",1
+open-index,organization,OpenIndex,,False,,2.0,0,31,244,1,572,81328,757437,hacker-news,community,OpenIndex,,,two-member independent community mirror of public archives; no owning entity named,1
+Skylion007,user,Aaron Gokaslan,,,,,1,1,46,1,546,62608,5705890,openwebtext,individual,,,,,0
+builddotai,organization,Build AI,,True,team,5.0,0,5,233,2,541,540992,3013091,Egocentric-10K | Egocentric-100K,core,Build AI,,US,sells first-party egocentric training data for physical AI ('data hyperscaler'),0
+oscar-corpus,organization,OSCAR,Large corpora,False,,12.0,2,8,205,3,533,3865,2975584,oscar | OSCAR-2301 | OSCAR-2201,academic,OSCAR project (Inria ALMAnaCH),Inria,FR,run by Inria ALMAnaCH with DFKI and university partners,0
+Amod,user,Amod,NLP and CV,,,,12,2,37,1,532,1956,129585,mental_health_counseling_conversations,individual,,,,,0
+Gustavosta,user,Gustavo,"AI, Scraping",,,,2,1,116,1,529,5102,304829,Stable-Diffusion-Prompts,individual,,,,,0
+JosephusCheung,user,Joséphus Cheung,,,,,15,10,186,1,517,148,203193,GuanacoDataset,individual,,,,,0
+princeton-nlp,user,Princeton NLP group,,,,,308,47,412,2,511,220569,15264124,SWE-bench_Verified | SWE-bench,individual,,,,,0
+b-mc2,user,brianm,,,,,0,3,12,1,507,11842,211832,sql-create-context,individual,,,,,0
+OpenDataArena,organization,OpenDataArena,"Data-centric AI, LLM, MLLM",False,,15.0,13,15,125,5,504,5078,65520,MMFineReason-1.8M-Qwen3-VL-235B-Thinking | ODA-Mixture-500k | ODA-Math-460k,academic,Shanghai AI Laboratory,,CN,OpenDataLab initiative; site on opendatalab.org.cn,0
+bones-studio,organization,Bones Studio,,True,,6.0,0,1,139,1,495,19895,62174,seed,core,Bones Studio,,,licenses motion-capture datasets and custom data for physical AI,0
+dair-ai,organization,DAIR.AI,"Democratizing Artificial Intelligence Research, Education, and Technologies",False,,2.0,0,1,57,1,488,34749,947699,emotion,complement,DAIR.AI,,,AI education outfit selling Pro courses and labs; datasets and guides free,1
+Jackrong,user,Jackrong,,,,,167,33,6044,3,484,3545,68600,GLM-5.1-Reasoning-1M-Cleaned | Qwen3.5-reasoning-700x | DeepSeek-V4-Distill-8000x,individual,,,,,0
+meta-math,organization,MetaMath,,False,,7.0,5,5,107,1,480,98626,879906,MetaMathQA,community,MetaMath,,,"joint project of SUSTech, HKUST, PKU, Cambridge and Huawei; no clear lead",1
+opendatalab,organization,OpenDataLab,OpenDataLab provides high-quality open datasets and tools for large models. China Large model corpus Data Alliance open source data service designated platform,False,team,19.0,33,31,849,4,473,68668,1691562,ChartVerse-SFT-1.8M | OmniDocBench | AICC,academic,Shanghai AI Laboratory,,CN,Shanghai AI Lab's open data platform,0
+Crownelius,user,Shane,"LLM, RL, DL, ML, AGI, Distillation, Workflow Automation, Creative Writing",,,,7,61,377,2,469,2912,40072,Opus-4.6-Reasoning-3300x | Complete-FABLE.5-traces-2M,individual,,,,,0
+datasocial,user,DataSocial,,,,,0,1,48,1,459,18792,54061,tiktok-5.6B-videos,individual,,,,,0
+MoreThought,user,MoreThought,More. Thought. More. Thought.,,,,2,16,63,1,458,4329,15513,Fable-5.1-Max-Reasoning-Filtered-10000x,individual,,,,,0
+strova-ai,user,Strova,,,,,21,13,2115,2,453,350,7978,developer-productivity-simulated-behavioral-data | synthetic-healthcare-admissions,individual,,,,,0
+WizardLMTeam,organization,WizardLM Team,Large Language Models,False,,7.0,10,2,190,2,453,4387,114418,WizardLM_evol_instruct_V2_196k | WizardLM_evol_instruct_70k,complement,WizardLM Team (Microsoft),Microsoft,US,Microsoft researchers' LLM team; Microsoft earns from software and cloud,0
+MMMU,organization,MMMU,Multimodal Model Evaluation,False,,17.0,0,2,113,2,448,127647,3069898,MMMU | MMMU_Pro,academic,"MMMU benchmark team (Ohio State University, University of Waterloo)",,,multi-university benchmark project; corresponding authors at Ohio State and Waterloo,1
+timdettmers,user,Tim Dettmers,,,,,35,1,355,1,447,14155,671220,openassistant-guanaco,individual,,,,,0
+angrygiraffe,user,Angry Giraffe,"Open source, creative, image generation, image training, use in regular life.",,,,0,1,30,1,447,1992,25928,claude-opus-4.6-4.7-reasoning-8.7k,individual,,,,,0
+lmms-lab,organization,LMMs-Lab,Multimodality is good.,False,,33.0,58,72,884,2,447,126698,1492471,LLaVA-OneVision-Data | LLaVA-Video-178K,community,LMMs-Lab,,,"self-described community research lab (NTU, ByteDance researchers); no legal entity",1
+osunlp,organization,OSU NLP Group,"Natural language processing, language models, language agents",False,,29.0,90,39,264,4,445,41153,782581,Mind2Web | MagicBrush | Multimodal-Mind2Web,academic,The Ohio State University,,US,OSU NLP Group,0
+nyanko7,user,Nyanko,,,,,14,9,256,2,443,11496,225714,danbooru2023 | LLaMA-65B,individual,,,,,0
+agibot-world,organization,AgiBot World,,False,team,6.0,6,12,642,3,443,1585688,4525757,AgiBotWorld-Alpha | AgiBotWorld2026 | AgiBotWorld-Beta,complement,AgiBot (Zhiyuan Robotics),,CN,humanoid robot maker; dataset collected on its own robots,0
+YeungNLP,user,YeungNLP,,,,,61,9,174,2,432,3741,153361,firefly-train-1.1M | moss-003-sft-data,individual,,,,,0
+garage-bAInd,organization,garage-bAInd,"fine-tuning LLMs, dataset distillation, and open-source models",False,,4.0,13,1,72,1,424,14656,355110,Open-Platypus,academic,"garage-bAInd (Platypus team), Boston University",Boston University,US,student research group at Boston University (Platypus paper affiliation),1
+scenario-labs,organization,Scenario,"Generative AI, Game Creation",True,,5.0,28,2,136,1,424,42231,82241,3d-collection,complement,Scenario,,US,sells generative-AI game-asset creation platform,0
+ServiceNow-AI,organization,ServiceNow-AI,,False,enterprise,137.0,11,25,883,2,424,18323,163505,R1-Distill-SFT | EnterpriseOps-Gym,complement,ServiceNow,,US,research releases; revenue from enterprise workflow software,0
+ibrahimhamamci,user,Ibrahim Ethem Hamamci,Medical Image Analysis,,,,0,2,92,1,420,168414,2433659,CT-RATE,individual,,,,,0
+LooksJuicy,user,LooksJuicy,"LLM, Roleplay",,,,0,6,49,2,418,859,15330,ruozhiba | Chinese-Roleplay-Novel,individual,,,,,0
+Skywork,organization,Skywork,,True,,10.0,81,14,1424,1,414,11721,420446,SkyPile-150B,complement,Skywork AI (Kunlun Tech),Kunlun Tech,CN,"AI unit of Kunlun Tech (games, browser, AI apps)",0
+mlfoundations,organization,ML Foundations,,False,,51.0,14,46,260,2,413,321502,13885106,dclm-baseline-1.0 | MINT-1T-HTML,academic,ML Foundations (Ludwig Schmidt's group and collaborators),University of Washington; Stanford University,US,"academic collaboration (UW, Stanford; Ludwig Schmidt) behind OpenCLIP, DataComp, DCLM",1
+Hello-SimpleAI,organization,Hello-SimpleAI,Interesting NLP research,False,,8.0,5,2,77,2,413,10806,251772,HC3 | HC3-Chinese,community,SimpleAI (HC3 authors),,CN,cross-university researcher collective behind HC3; no owning institution,1
+McAuley-Lab,organization,McAuley-Lab,"We're the McAuley Lab at UC San Diego with PI Prof. Julian McAuley, focusing on cool machine learning and natural language processing applications!",False,,16.0,0,6,129,1,410,253360,1695344,Amazon-Reviews-2023,academic,"University of California, San Diego",,US,Julian McAuley's lab at UC San Diego,0
+armand0e,user,Arman Rafiee,,,,,49,18,198,1,405,13067,49545,claude-fable-5-claude-code,individual,,,,,0
+HuggingFaceFV,organization,Hugging Face FineVideo,,False,team,9.0,0,5,117,1,403,38949,336066,finevideo,complement,Hugging Face,,US,Hugging Face video dataset team; company sells hosting and platform services,0
+simplescaling,organization,simplescaling,,False,,7.0,9,23,320,2,400,58934,255711,s1K | s1K-1.1,academic,s1 project (Stanford University),Stanford University,US,Stanford-led research project (s1 test-time scaling),0
+nisten,user,nisten,boots & cats,,,,69,7,281,2,395,4391,13150,opus5-5-doctor-patient-conversations-all-human-diseases | all-human-diseases,individual,,,,,0
+HuggingFaceCode,organization,Hugging Face Code Research,Exploring code models and datasets,False,team,4.0,0,1,185,1,394,120857,820796,stack-v3-train,complement,Hugging Face,,US,Hugging Face code research team,0
+O1-OPEN,organization,Open-Source O1,,False,,3.0,2,3,230,1,388,825,25480,OpenO1-SFT,community,OpenO1,,,volunteer non-profit project reproducing o1; no owning entity named,0
+Roman1111111,user,Roman yemelyanov,,,,,0,13,112,1,387,997,21681,claude-opus-4.6-10000x,individual,,,,,0
+r0b0tlab,user,Adam M,,,,,41,8,156,2,386,7540,31433,qwen3.8-max-glm5.2-kimi-k3-distillation | qwen3.8-max-distillation-50k,individual,,,,,0
+zwhe99,user,Zhiwei He,Natural Language Processing,,,,16,21,25,1,385,74634,269666,DeepMath-103K,individual,,,,,0
+deepmind,organization,Deepmind,,False,,1.0,6,6,811,2,380,91117,8605087,code_contests | math_dataset,complement,Google DeepMind,Alphabet,GB,Google's AI lab released these datasets; Alphabet earns from advertising and cloud,0
+Locutusque,user,Sebastian Gabarain,Pushing performance in small language models,,,,89,82,251,2,376,1424,73981,UltraTextbooks | function-calling-chatml,individual,,,,,0
+karpathy,user,Andrej K,,,,,7,6,2155,3,374,57480,640055,fineweb-edu-100b-shuffle | tiny_shakespeare | tinystories-gpt4-clean,individual,,,,,0
+ise-uiuc,organization,Intellligent Software Engineering (iSE),Large Language Models for Code,False,,5.0,4,3,75,2,373,85787,866319,Magicoder-Evol-Instruct-110K | Magicoder-OSS-Instruct-75K,academic,"Intelligent Software Engineering lab, UIUC (Lingming Zhang)",University of Illinois Urbana-Champaign,US,UIUC software-engineering research lab of Lingming Zhang (Magicoder),0
+espnet,organization,ESPnet,voice-conversion speech-separation speech-enhancement speech-translation speech-synthesis speech-recognition spoken-language-understanding,False,team,183.0,692,28,429,2,370,342744,3435328,yodas3.1 | yodas1.1,academic,ESPnet (Carnegie Mellon University WAVLab),Carnegie Mellon University,US,toolkit and YODAS data led by CMU WAVLab (Shinji Watanabe),1
+open-web-math,organization,open-web-math,,False,,7.0,1,1,37,1,369,42876,479582,open-web-math,academic,"OpenWebMath authors (University of Toronto, Cambridge, Princeton)",,CA,academic author group led from University of Toronto and Vector Institute,0
+neuralwork,organization,neuralwork,,False,,2.0,2,2,63,1,368,902,27427,arxiver,complement,Neuralwork Ltd.,,,generative AI consulting and product development company,0
+bookcorpus,organization,bookcorpus,,False,,1.0,0,1,22,1,366,7679,818241,bookcorpus,academic,Hugging Face,,US,HF-staff namespace (sole member albertvillanova) for canonical BookCorpus; data from U Toronto/MIT,1
+RyokoAI,organization,Ryoko AI,,False,,2.0,0,7,29,1,366,4923,35611,ShareGPT52K,community,Ryoko AI,,,two-member hobbyist dataset collective; no legal entity found,0
+abisee,user,Abigail See,,,,,0,1,1,1,361,87280,4930690,cnn_dailymail,individual,,,,,0
+bespokelabs,organization,Bespoke Labs,Data curation for post-training,False,team,17.0,32,27,304,1,360,47198,421928,Bespoke-Stratos-17k,core,Bespoke Labs,,US,"sells RL environments, evals and data curation to AI labs",1
+histai,organization,HistAI,,False,,2.0,7,14,234,3,360,15206,281944,HISTAI-metadata | HISTAI-mixed | HISTAI-breast,core,HistAI,,,sells curated pathology slides under commercial licences; also pathology software,1
+Helsinki-NLP,organization,Helsinki-NLP Research Group,"At the University of Helsinki, we focus on: - NLP for morphologically-rich languages - Cross-lingual NLP - NLP in the humanities",False,,28.0,1564,53,1150,2,359,40097,3076135,opus-100 | opus_books,academic,"Helsinki-NLP research group, University of Helsinki",University of Helsinki,FI,University of Helsinki NLP research group (OPUS),0
+pixparse,organization,Pixel Parsing,"Document and User Interface Parsing, Understanding, Q&A.",False,,3.0,0,6,65,2,359,41495,364765,idl-wds | pdfa-eng-wds,complement,Hugging Face,,US,"Hugging Face staff org (Montalvo, Wightman); loader in huggingface/chug",0
+iamtarun,user,Tarun Bisht,"computer vision, speech recognition, deep learning",,,,3,5,13,1,358,29063,308601,python_code_instructions_18k_alpaca,individual,,,,,0
+LDJnr,user,Luigi D,"LLM, TTS, SST, V2V, RWKV, USB, HDMI, BNC and DVD.",,,,0,5,160,2,358,1693,78232,Capybara | Puffin,individual,,,,,0
+tencent,organization,Tencent,,True,team,534.0,244,27,14305,3,357,37351,541825,CL-bench | TailorRig | HY3D-Bench,complement,Tencent,,CN,"research releases; revenue from games, social media and cloud",0
+stepfun-ai,organization,StepFun,,False,,117.0,54,13,3434,1,356,3644,113154,Step-3.5-Flash-SFT,complement,StepFun,,CN,Chinese LLM company selling model APIs and apps,0
+bigscience,organization,BigScience Workshop,A one-year long research workshop on large language models: the Summer of Language Models 21 🌸,False,,328.0,162,10,1502,2,354,144632,5197376,P3 | xP3,community,BigScience Workshop,,,one-year open research workshop without owning legal entity; listed community example,0
+nomic-ai,organization,Nomic AI,"embeddings, graph statistics, nlp",True,team,6.0,73,32,1297,2,354,591,38301,gpt4all-j-prompt-generations | gpt4all_prompt_generations,complement,Nomic AI,,US,sells Atlas data-mapping platform and embedding API,0
+hotpotqa,organization,hotpotqa,,False,,2.0,0,1,46,1,349,107043,1599055,hotpot_qa,academic,"HotpotQA authors (CMU, Stanford, Mila)",,US,"academic benchmark from CMU, Stanford and Mila; namespace run by Hugging Face staff",1
+qiaojin,user,Qiao Jin,AI for Healthcare.,,,,0,1,19,1,348,43219,1004377,PubMedQA,individual,,,,,0
+OpenMed,organization,OpenMed,"healthcare AI, clinical NER, biomedical NLP, PII / de-identification, on-device AI, edge inference, Apple Silicon / MLX, data sovereignty, privacy-preserving ML, open-source",True,team,1.0,2308,26,1621,2,348,7820,33878,Medical-Reasoning-SFT-GPT-OSS-120B | Medical-Reasoning-SFT-Mega,community,OpenMed,,FR,"individual's org: one person's open medical NER project, no legal entity named",0
+code-search-net,organization,code-search-net,,False,,1.0,0,1,30,1,343,54608,855250,code_search_net,complement,Hugging Face,,US,HF-staff namespace (sole member albertvillanova) for canonical CodeSearchNet; data from GitHub/Microsoft,1
+LightwheelAI,organization,Lightwheel,,True,enterprise,27.0,7,13,249,3,340,23863,279810,EgoStandard | EgoDemo | EgoPro,core,Lightwheel,,,"sells SimReady 3D assets, egocentric human data and robot evaluation",0
+agentica-org,organization,Agentica,"Agents, Reasoning, LLMs",False,team,1.0,5,2,748,2,330,90159,439279,DeepScaleR-Preview-Dataset | DeepCoder-Preview-Dataset,academic,"University of California, Berkeley",,US,Agentica project of Berkeley AI Research and Sky Computing Lab,0
+vicgalle,user,Victor Gallego,"Preference fine-tuning, alignment & synthetic data. Building LLMs in general!",,,,64,9,153,1,327,8159,272365,alpaca-gpt4,individual,,,,,0
+Intel,organization,Intel,,True,,2660.0,265,24,4538,1,327,3173,128501,orca_dpo_pairs,complement,Intel,,US,chip maker,0
+Qwen,organization,Qwen,,False,team,193.0,469,13,119133,2,327,11752,32535,DeepPlanning | AgentWorldBench,complement,Qwen team (Alibaba Cloud),Alibaba Group,CN,Alibaba's model team; parent sells cloud and e-commerce services,0
+joujiboi,user,JawGBoi,LLMs and Dataset Creation,,,,4,6,52,2,325,4072,103556,japanese-anime-speech-v2 | japanese-anime-speech,individual,,,,,0
+InternRobotics,organization,Sage Physical AI,,False,team,62.0,47,36,426,3,322,151692,2397468,InternData-A1 | InternData-N1 | OmniWorld,academic,Shanghai AI Laboratory (Sage Physical AI team),,CN,"Shanghai AI Lab embodied-AI team; HF lists non-profit, shlab.org site",0
+ProGamerGov,user,Ben,,,,,12,3,51,2,321,4460,81381,StableDiffusion-v1-5-Regularization-Images | synthetic-dataset-1m-dalle3-high-quality-captions,individual,,,,,0
+PKU-Alignment,organization,PKU-Alignment,"Reinforcement Learning, Large Language Models, Value Alignment",False,,21.0,948,40,196,2,320,41089,1314209,PKU-SafeRLHF | BeaverTails,academic,Peking University,,CN,PKU alignment research group,0
+Lin-Chen,user,Lin Chen,,,,,11,3,102,1,319,2623,54989,ShareGPT4V,individual,,,,,0
+nick007x,user,Nick Saga,"""I don't need to look serious to do serious work, it's my hobby""",,,,0,15,31,2,319,33140,1132095,arxiv-papers | github-code-2025,individual,,,,,0
+ceval,organization,ceval,We focus on Chinese evaluation of foundation models.,False,,2.0,0,1,34,1,317,49967,10583193,ceval-exam,academic,"C-Eval (SJTU, Tsinghua, Edinburgh, HKUST)",,CN,academic consortium benchmark from four universities,0
+spatialverse,organization,SpatialVerse,"Spatial Intelligence, Robotics",False,team,4.0,0,7,143,2,316,10130,134157,InteriorGS | SAGE-3D_Collision_Mesh,complement,SpatialVerse (Manycore Tech),Manycore Tech Inc.,CN,"unit of Manycore Tech, whose main business is interior-design software",1
+Gourieff,user,Gourieff,,,,,6,1,74,1,315,121156,3892763,ReActor,individual,,,,,0
+jondurbin,user,Jon Durbin,,,,,172,29,641,2,311,1604,70457,gutenberg-dpo-v0.1 | truthy-dpo-v0.1,individual,,,,,0
+foursquare,organization,"Foursquare Labs, Inc.",,False,,3.0,0,1,80,1,308,51378,243668,fsq-os-places,core,Foursquare Labs,,US,"sells Places POI data (API, licences) and location-data marketing products",1
+institutional,organization,Institutional Data Initiative,,False,team,8.0,7,7,207,1,305,20153,183026,institutional-books-hl,academic,Harvard University,,US,Institutional Data Initiative at Harvard Law School Library,0
+OpenGVLab,organization,OpenGVLab,Computer Vision,False,,118.0,286,50,2113,2,305,1453,279027,ShareGPT-4o | InternVid,academic,Shanghai AI Laboratory (OpenGVLab),Shanghai AI Laboratory,CN,"vision team of Shanghai AI Laboratory, a state-funded research institute",0
+berkeley-nest,organization,Berkeley-Nest,,False,,8.0,2,1,86,1,301,2333,41720,Nectar,academic,"Berkeley-Nest, UC Berkeley","University of California, Berkeley",US,"UC Berkeley research group (Starling, Nectar; Jiantao Jiao)",0
+peteromallet,user,Peter O'Malley,,,,,16,7,199,1,301,711,13993,dataclaw-peteromallet,individual,,,,,0
+simon3000,user,Simon,,,,,0,3,37,1,300,16064,174928,genshin-voice,individual,,,,,0
+math-ai,organization,math-ai,reasoning,False,,2.0,0,13,119,2,298,8842,645915,AutoMathText | StackMathQA,community,math-ai (Yifan Zhang),,,researcher's two-member org; AutoMathText from Tsinghua IIIS research,1
+ylecun,user,Yann LeCun,,,,,0,1,10234,1,297,74139,3048300,mnist,individual,,,,,0
+truthfulqa,organization,TruthfulQA,,False,,1.0,0,1,16,1,295,115735,13295305,truthful_qa,academic,University of Oxford,,GB,TruthfulQA by Oxford authors with one OpenAI co-author; HF-staff namespace,1
+nkp37,user,nkp,,,,,1,2,15,1,294,91316,1242855,OpenVid-1M,individual,,,,,0
+SkunkworksAI,organization,SkunkworksAI,,False,,4.0,11,2,108,1,293,165,19744,reasoning-0.01,community,SkunkworksAI,,,open-source AI collective ('Pushing the boundaries of OSS AI'); no owning entity found,1
+a-m-team,organization,am team,,False,,8.0,2,7,257,2,291,20898,109173,AM-DeepSeek-R1-Distilled-1.4M | AM-DeepSeek-R1-0528-Distilled,complement,"a-m-team, Beike (Ke.com)",KE Holdings Inc.,CN,"internal AGI team of Beike (Ke.com), a housing-transaction platform",0
+shareAI,organization,shareAI,,False,,177.0,20,11,365,1,290,1788,32036,ShareGPT-Chinese-English-90k,community,shareAI,,CN,volunteer Chinese open-source AI community with open membership,0
+Alibaba-Apsara,organization,Alibaba Cloud Apsara Lab ,,False,,5.0,2,2,196,1,290,2847,59943,Superior-Reasoning-SFT-gpt-oss-120b,complement,Alibaba Cloud,Alibaba Group,CN,Alibaba Cloud lab; revenue from cloud and e-commerce,0
+MLCommons,organization,MLCommons,,True,,27.0,0,5,120,1,288,49456,934044,peoples_speech,nonprofit,MLCommons Association,,US,nonprofit AI engineering consortium (benchmarks and datasets),0
+unalignment,organization,unalignment,,False,,9.0,4,5,82,2,288,288,20092,toxic-dpo-v0.2 | toxic-dpo-v0.1,community,unalignment,,,"informal group of independent fine-tuners (jondurbin, ehartford and others); no legal entity",0
+pile-of-law,organization,Pile of Law,,False,,7.0,3,2,89,1,287,4754,558695,pile-of-law,academic,Stanford University,,US,legal corpus by Stanford RegLab and NLP researchers,0
+takala,user,Pyry Takala,,,,,0,1,2,1,285,6414,642620,financial_phrasebank,individual,,,,,0
+ShapeNet,organization,ShapeNet,3D shapes,False,,10.0,0,7,266,1,285,8958,43187,ShapeNetCore,academic,"ShapeNet consortium (Stanford, Princeton, TTIC)",,US,academic consortium dataset,0
+litagin,user,litagin,litagin02@gmail.com,,,,23,12,341,1,285,292,36565,moe-speech,individual,,,,,0
+SciPhi,organization,SciPhi-AI,,False,,2.0,4,3,65,2,285,2861,89344,textbooks-are-all-you-need-lite | AgentSearch-V1,complement,SciPhi AI,,US,startup selling R2R retrieval (RAG) software,0
+xlangai,organization,XLang NLP Lab,,False,,54.0,13,40,268,2,285,31734,341079,spider | AgentNet,academic,"XLANG Lab, University of Hong Kong (Tao Yu)",University of Hong Kong,HK,University of Hong Kong NLP lab of Tao Yu,0
+Gryphe,user,Gryphe Padar,Pushing synthetic data generation to the next level,,,,36,8,885,3,285,8712,53358,Sonnet3.5-Charcard-Roleplay | Sonnet3.5-SlimOrcaDedupCleaned | Opus-WritingPrompts,individual,,,,,0
+BytedTsinghua-SIA,organization,BytedTsinghua-SIA,,False,,8.0,15,8,137,2,282,58434,239835,DAPO-Math-17k | CUDA-Agent-Ops-6K,academic,SIA-Lab (Tsinghua AIR and ByteDance Seed joint lab),Tsinghua University,CN,"joint lab with ByteDance Seed; HF lists it as university, links Tsinghua AIR",1
+rubend18,user,Rubén Darío Jaramillo Romero,"Data analysis, Machine learning, Data mining, Natural language processing, Sentiment analysis, Social network analysis, Data visualization, Health data science, Sensor data analysis, Modeling and simulation of complex systems, Human-computer interaction.",,,,0,4,21,1,281,1955,107083,ChatGPT-Jailbreak-Prompts,individual,,,,,0
+llm-jp,organization,LLM-jp,,False,team,51.0,275,64,748,2,281,1622,44167,AnswerCarefully | jhle,academic,National Institute of Informatics,Research Organization of Information and Systems,JP,"LLM-jp, led by NII's Research and Development Center for LLMs",0
+hackaprompt,organization,hackaprompt,AI Red Teaming,False,,4.0,0,2,177,2,276,1832,27614,Pliny_HackAPrompt_Dataset | hackaprompt-dataset,complement,HackAPrompt (Learn Prompting),,US,runs sponsored AI red-teaming competitions and training; no data sales stated,1
+MBZUAI,organization,Mohamed Bin Zayed University of Artificial Intelligence,"Natural Language Processing, Machine Learning, and Computer Vision",True,,410.0,115,71,930,2,274,3989,890130,LaMini-instruction | Bactrian-X,academic,Mohamed bin Zayed University of Artificial Intelligence,,AE,state-funded graduate research university in Abu Dhabi,0
+CausalLM,organization,CausalLM.org,A non-profit research initiative advancing omni-modal AI.,True,,3.0,13,8,208,1,271,106,3063,Refined-Anime-Text,community,CausalLM,,,self-described non-profit research initiative; no legal entity found,1
+dell-research-harvard,organization,Dell Research Harvard,,False,,9.0,47,10,65,2,270,20975,342694,AmericanStories | newswire,academic,Harvard University,,US,Melissa Dell's economics research group,0
+malcolmrey,user,Malcolm Reynolds,"All things AI, I do not discriminate :-)",,,,20,3,1355,1,269,10968,128607,various,individual,,,,,0
+tomg-group-umd,organization,"Tom Goldstein's Lab at University of Maryland, College Park","AI security & privacy, algorithmic bias, foundations of ML",False,,15.0,19,12,224,2,268,1102,33733,pixelprose | cinepile,academic,"Tom Goldstein's Lab, University of Maryland",University of Maryland,US,university ML lab,0
+wangrui6,user,Rui Wang,,,,,0,1,5,1,267,2450,34962,Zhihu-KOL,individual,,,,,0
+Manusagents,user,SHS Lab,,,,,3,24,45,1,267,18300,83703,GPT-5.5-Gemini-3.1-Pro-Grok-4-Claude-Fable-5-Mythos-5-Qwen-3.7-Max-and-more-Distillation-Dataset,individual,,,,,0
+HumanLLMs,organization,Human-Like LLMs,,False,,2.0,3,1,119,1,266,1322,33305,Human-Like-DPO-Dataset,community,Human-Like LLMs,,,two independent researchers' project org for one paper; no legal entity,0
+ianncity,user,ianncity,love hate relationship with ai,,,,0,13,62,1,263,741,18961,KIMI-K2.5-1000000x,individual,,,,,0
+ai4bharat,organization,AI4Bharat,,True,,41.0,146,93,2403,2,263,116839,759991,IndicVoices | sangraha,academic,AI4Bharat (IIT Madras),Indian Institute of Technology Madras,IN,research lab at IIT Madras,0
+yandex,organization,Yandex,,False,,20.0,14,7,1257,1,260,100867,264631,yambda,complement,Yandex,,RU,"search, advertising and consumer services company",0
+PygmalionAI,organization,Pygmalion,,False,,9.0,26,1,522,1,259,1075,17470,PIPPA,complement,PygmalionAI Inc.,,US,runs subscription role-play chat app and models; began as volunteer project,1
+openslr,organization,OpenSLR,,False,,3.0,0,3,60,1,258,168482,2172903,librispeech_asr,academic,Hugging Face,,US,"HF staff (lhoestq, anton-l, albertvillanova) run this namespace for OpenSLR's LibriSpeech",1
+cfahlgren1,user,Caleb Fahlgren,,,,,19,129,430,2,255,18657,221164,react-code-instructions | hub-stats,individual,,,,,0
+defunct-datasets,organization,Defunct Datasets,,False,,1.0,0,7,13,2,255,2450,1049818,the_pile_books3 | amazon_reviews_multi,complement,Hugging Face,,US,"HF-staff holding org for defunct legacy datasets (Books3, Amazon reviews)",1
+PolyAI,organization,PolyAI,State of the art dialog models,True,team,5.0,3,4,77,2,255,84675,1004983,banking77 | minds14,complement,PolyAI,,GB,sells voice AI agents for customer service,0
+nickrosh,user,Nick Roshdieh,"NLP, LLM, Code Generation",,,,1,1,12,1,254,7076,88554,Evol-Instruct-Code-80k-v1,individual,,,,,0
+jtatman,user,James,"improving domain specific models and re-sampling data, refining datasets for use in different modalities, small scale micro-llm clusters using quantized and smoothed models, and all emerging llm stack connecting technologies. Small models rock.",,,,172,98,75,2,254,1032,39504,stable-diffusion-prompts-stats-full-uncensored | python-code-dataset-500k,individual,,,,,0
+ai4privacy,organization,Ai4Privacy,Privacy and artificial intelligence. NER. Token Classification.,True,team,3.0,3,40,202,2,254,8923,173922,pii-masking-200k | pii-masking-300k,core,Ai4Privacy (Artificial Intelligence Suisse SA),,CH,sells enterprise PII datasets under commercial licence; also SDKs,1
+ruslanmv,user,Ruslan Magana Vsevolodovna,"Machine Learning, Deep Learning, Natural Language Processing, Natural Language Generation, Computer Vision, Reinforcement Learning",,,,34,10,113,1,253,2535,224102,ai-medical-chatbot,individual,,,,,0
+b3x0m,user,bexom,,,,,10,2,14,1,249,2282,36400,Chinese-H-Novels,individual,,,,,0
+knkarthick,user,Karthick Kaliannan Neelamohan,"Data Science, NLP, Summarization, Transformers, Time Series Forecasting, Deep Learning",,,,16,7,57,1,248,9124,534960,dialogsum,individual,,,,,0
+ropedia-ai,organization,Ropedia,,False,team,3.0,5,12,138,1,248,46448,2990227,xperience-10m,core,Ropedia,,,physical-AI data company selling egocentric datasets and data-collection services,0
+openlifescienceai,organization,Open Life Science AI,Foundation Models for Healthcare | Clinical AI | Large Medical Datasets,False,,5.0,1,17,181,1,247,76753,972231,medmcqa,community,Open Life Science AI,,,open initiative (Ankit Pal) with Edinburgh and HF; MedMCQA from Saama AI,1
+nebius,organization,Nebius,AI-centric cloud platform ready for intensive workloads Training-ready platform with NVIDIA® H100 Tensor Core GPUs. Competitive pricing. Dedicated support.,True,enterprise,51.0,10,16,349,2,247,88130,189631,SWE-rebench-openhands-trajectories | SWE-agent-trajectories,complement,Nebius Group,,NL,sells AI cloud compute,0
+Josephgflowers,user,Joseph G Flowers,,,,,61,30,60,1,245,1825,32183,Finance-Instruct-500k,individual,,,,,0
+SynthLabsAI,organization,SynthLabs,Scaling up good synthetic reasoning. Post-training and synthetic data research lab.,True,,18.0,2,6,95,1,245,15473,178027,Big-Math-RL-Verified,complement,SynthLabs AI,,,"post-training research lab; no paid product listed, partners on research",1
+michaelwzhu,user,Wei Zhu,,,,,10,4,33,2,245,751,21752,ChatMed_Consult_Dataset | ShenNong_TCM_Dataset,individual,,,,,0
+huggan,organization,HugGAN Community,GANs!,False,,95.0,47,47,233,1,243,10596,164662,wikiart,community,HugGAN community sprint,,,"volunteer GAN sprint run with Hugging Face staff; no owning entity, like BigScience",1
+sahil2801,user,Sahil Chaudhary,,,,,33,8,60,1,242,25429,353966,CodeAlpaca-20k,individual,,,,,0
+OpenMOSS-Team,organization,OpenMOSS,LLM,False,team,62.0,196,45,1979,2,241,36866,724765,OmniAction | moss-002-sft-data,academic,OpenMOSS (Shanghai Innovation Institute and Fudan University),,CN,HF lists university; contact at sii.edu.cn; Fudan NLP lineage,0
+Agent-Ark,organization,Agent-Ark,💙 Agents,False,,4.0,3,1,77,1,240,18564,117597,Toucan-1.5M,community,Agent-Ark (Toucan team),,US,University of Washington and MIT-IBM Watson AI Lab collaboration; no clear lead,1
+derek-thomas,user,Derek Thomas,,,,,29,20,140,1,236,37995,449843,ScienceQA,individual,,,,,0
+EssentialAI,organization,Essential AI,,False,,4.0,5,21,461,1,235,63903,2160312,essential-web-v1.0,complement,Essential AI,,US,"AI model company (open models, enterprise AI)",0
+AI4Math,organization,AI for Math Reasoning,,False,,5.0,0,3,81,1,234,45999,494321,MathVista,academic,MathVista team (UCLA),"University of California, Los Angeles",US,UCLA-led benchmark project (Pan Lu) with UW and Microsoft Research co-authors,1
+ystemsrx,user,Sixteen,"I'm passionate about Fine Tuning and its practical applications in AI and ML. My current research focuses on optimizing model performance for everyday use cases, exploring methods to make AI models more adaptable and efficient in real-world scenarios.",,,,4,4,254,1,234,3751,35706,Erotic_Literature_Collection,individual,,,,,0
+KingNish,user,Nishith Jain,AI is fun actually.,,,,32,25,1333,1,233,422,22604,reasoning-base-20k,individual,,,,,0
+SakanaAI,organization,Sakana AI,We are a Tokyo-based R&D company on a quest to create a new kind of foundational AI model based on nature-inspired intelligence.,True,team,67.0,49,20,1001,1,233,1133,187013,AI-CUDA-Engineer-Archive,complement,Sakana AI,,JP,AI R&D company selling models and enterprise AI solutions,0
+camel-ai,organization,CAMEL-AI.org,"Large Language Models, Cooperative AI, AI Society, Multi Agent Systems, Deep Learning, Artificial Intelligence, Natural Language Processing, Communicative AI",False,,39.0,57,36,248,2,232,26918,237440,math | physics,community,CAMEL-AI.org,,,self-described community research collective; affiliated company Eigent sells agent software,1
+openlanguagedata,organization,Open Language Data Initiative,"Multilingual NLP, underserved languages",False,,5.0,0,2,126,1,229,36562,252299,flores_plus,community,Open Language Data Initiative (OLDI),,,volunteer initiative of academic and industry organisers; no legal entity named,0
+miromind-ai,organization,MiroMind AI,,False,team,9.0,7,6,731,1,228,757,16401,MiroVerse-v0.1,complement,MiroMind AI,,,"AI lab selling agentic models, an OS and apps; datasets free",0
+LiquidAI,organization,Liquid AI,A new generation of foundation models from first principles.,False,team,101.0,245,11,8065,2,228,1930,7499,antidoom-mix-v1.0 | ifstruct-v1.0,complement,Liquid AI,,US,sells foundation models and on-device deployment platform,0
+mercor,organization,Mercor,,True,team,53.0,2,10,200,1,226,212338,707038,apex-agents,core,Mercor,,US,supplies expert contractors for AI labs' training data and evaluations,0
+bigai,organization,Beijing Institute for General Artificial Intelligence,,False,,17.0,5,6,107,1,223,974,47811,TongSIM-Asset,academic,Beijing Institute for General Artificial Intelligence (BIGAI),,CN,state-backed research institute in Beijing,0
+ccdv,user,ccdv,,,,,24,9,33,2,223,14513,447733,arxiv-summarization | pubmed-summarization,individual,,,,,0
+LocalLLaMA,organization,LocalLLaMA,Local LLMs,False,,139.0,6,22,274,1,221,17713,82856,typed-decisions,community,LocalLLaMA (r/LocalLLaMA community),,,volunteer community org tied to the r/LocalLLaMA subreddit,0
+codepawl,organization,CodePawl,"3D studio in Vietnam building Crucible (open source 3D engine), free GLB packs, launch films and interactive 3D demos. hello@codepawl.com",False,,2.0,0,30,132,2,219,155250,170550,abo-glb | simready-glb,complement,CodePawl,,VN,3D studio selling launch films and commissions; possibly one person,1
+a686d380,user,a686d380,,,,,4,5,282,1,217,329,7832,h-corpus-2023,individual,,,,,0
+Dahoas,user,Alex Havrilla,"NLP, RL",,,,33,148,92,2,217,4692,788792,rm-static | full-hh-rlhf,individual,,,,,0
+common-pile,organization,Common Pile,,False,team,13.0,3,63,347,1,216,8054,107616,caselaw_access_project,community,Common Pile,,,"researcher collective (EleutherAI, Toronto/Vector and others); no lead organization named",1
+saiyan-world,organization,Saiyan World,,False,,3.0,0,1,156,1,215,1111,87388,Goku-MovieGenBench,complement,"ByteDance (Goku project, with HKU)",ByteDance,CN,"Goku paper: 17 of 22 authors at ByteDance, the rest at HKU",1
+badlogicgames,user,Mario Zechner,,,,,1,2,100,1,215,4685,41280,pi-mono,individual,,,,,0
+deepghs,organization,DeepGHS,Computer Vision Technology and Data Collection for Anime Waifu,True,,143.0,74,91,1028,2,215,2286,130710,sankaku_full | nsfw_detect,community,DeepGHS (Deep Generative anime Hobbyist Syndicate),,,self-described passion-driven non-profit hobbyist community; no legal entity found,0
+xiuhuywh,user,Wenhao Yang,"multimodal reasoning, agentic RL, optimization",,,,2,2,7,2,213,1133,229869,DRIM-VisualReasonHard | DRIM-ColdstartSFT,individual,,,,,0
+fancyzhx,user,Xiang Zhang,,,,,0,5,2,1,210,119017,4209532,ag_news,individual,,,,,0
+mandarjoshi,user,Mandar Joshi,,,,,0,1,6,1,210,120943,2728959,trivia_qa,individual,,,,,0
+FineEnvs,organization,FineEnvs,Open RL Environments at Scale,False,team,4.0,21,53,197,2,210,16807,129202,openai-math | SmolDataEnvs,complement,Hugging Face (FineEnvs team),,US,org says built by Hugging Face's FineEnvs team; GitHub under member's account,1
+Team-ACE,organization,Team-ACE,"Large Language Models, Tool Usage, Functional Calling",False,,9.0,5,2,99,1,208,13381,150667,ToolACE,complement,Huawei Noah's Ark Lab,Huawei,CN,ToolACE led by Huawei Noah's Ark Lab with USTC co-authors,1
+bitext,organization,Bitext,"Conversational AI, Generative AI, LLM, Datasets, Chatbots",False,,2.0,15,13,86,1,206,9978,125839,Bitext-customer-support-llm-chatbot-training-dataset,complement,Bitext,,ES,homepage leads with NLP SDK; also offers 20 vertical chatbot training datasets,1
+alpindale,user,Alpin,Conversational Models,,,,92,10,683,1,205,1395,24765,two-million-bluesky-posts,individual,,,,,0
+TheAgenticDataCompany,organization,The Agentic Data Company,,True,team,2.0,0,1,63,1,205,9842,20086,open-yap-1k,core,The Agentic Data Company,,,builds and sells conversational audio datasets for speech-model training,0
+5CD-AI,organization,Fifth Civil Defender - 5CD,AI for Greater Good 🇻🇳 Vietnamese ❤️ Open Source,True,,10.0,11,71,420,2,204,431,7014,LLaVA-CoT-o1-Instruct | Viet-Handwriting-OCR-v2,community,5CD-AI,,VN,self-described research collective of young Vietnamese researchers,0
+sojuL,user,Sunzhu Li,,,,,0,1,5,1,203,2940,14769,RubricHub_v1,individual,,,,,0
+silk-road,user,SilkRoad,,,,,39,27,77,2,202,1214,33959,alpaca-data-gpt4-chinese | Wizard-LM-Chinese-instruct-evol,individual,,,,,0
+ARTPARK-IISc,organization,ARTPARK,,False,,7.0,22,5,245,1,201,45065,373919,Vaani,academic,ARTPARK (AI & Robotics Technology Park),Indian Institute of Science,IN,"IISc-promoted, state-funded not-for-profit research park; arguably nonprofit",1
+SirNeural,user,Neural,,,,,0,1,3,1,200,1219,40415,flan_v2,individual,,,,,0
+deepset,organization,deepset,"Semantic Search, Language models, Domain adaptation, Question Answering",True,,25.0,47,5,288,1,199,16338,161792,prompt-injections,complement,deepset GmbH,,DE,sells Haystack-based enterprise AI platform software,0
+ScaleAI,organization,Scale AI,,True,,221.0,6,38,485,1,197,34310,1385993,SWE-bench_Pro,core,Scale AI,,US,data-labelling and expert-data vendor; listed core example,0
+aidigestorg,organization,AI Digest,,False,,4.0,0,1,59,1,197,3635,8398,ai-village,nonprofit,Sage (AI Digest),,US,"AI Digest is a project of Sage, a US 501(c)(3) charity",0
+Rowan,user,Rowan Zellers,,,,,0,2,11,1,196,308530,8261876,hellaswag,individual,,,,,0
+ikala,organization,iKala,"multimodal, text",True,,14.0,0,1,74,1,196,6833,227595,tmmluplus,complement,iKala,,TW,sells influencer-marketing SaaS and cloud services,0
+WNT3D,user,Jace Lander,,,,,0,2,6,1,196,2055,10339,Ultimate-Offensive-Red-Team,individual,,,,,0
+yizhongw,user,Yizhong Wang,NLP / ML,,,,0,1,20,1,194,3722,78658,self_instruct,individual,,,,,0
+bshada,user,Lucky Hada,,,,,12,17,16,1,194,19379,149879,open-schematics,individual,,,,,0
+mithulaartigala,user,Mithula Artigala,"Hi, I am Mithula, 15. I am interested in NLP—particularly PT, SFT, and natural language reasoning.",,,,16,13,52,1,194,8165,34034,reasoning-corpus-4K-5M-v1,individual,,,,,0
+Magpie-Align,organization,Magpie Alignment,Transparent LLM alignment for all.,False,,5.0,27,44,166,2,194,2656,41263,Magpie-Reasoning-V2-250K-CoT-Deepseek-R1-Llama-70B | Magpie-Qwen2-Pro-200K-Chinese,academic,University of Washington (Magpie),University of Washington,US,UW-led research project with AI2,0
+aps,user,Amanpreet Singh,,,,,1,5,20,1,193,266843,26412282,super_glue,individual,,,,,0
+storytracer,user,Sebastian Majstorovic,Managing Director of www.datovis.com & Open Data Consultant for www.eleuther.ai,,,,2,17,50,1,193,504,20880,US-PD-Books,individual,,,,,0
+CodeDevX,user,lazarusrolando,"Generative AI, Large Language Models (LLMs), Prompt Engineering",,,,7,5,22,1,192,200,4506,Vibe-Coding-Instruct,individual,,,,,0
+SWE-bench,organization,SWE-bench,,False,,7.0,3,17,335,1,191,108343,1649993,SWE-bench_Verified,academic,"SWE-bench team (Princeton University, Stanford University)",Princeton University,US,Princeton/Stanford academic benchmark team; Verified subset made with OpenAI,1
+linxy,user,Lin Xueyuan,"llm & rl, knowledge graph, time series, graph learning",,,,5,8,10,1,189,1106,40723,LaTeX_OCR,individual,,,,,0
+Zyphra,organization,Zyphra,,False,team,40.0,41,7,1341,2,189,83505,3471530,Zyda-2 | Zyda,complement,Zyphra,,US,AI lab selling models and enterprise AI,0
+theblackcat102,user,theblackcat102,,,,,56,86,70,1,188,8762,109185,evol-codealpaca-v1,individual,,,,,0
+Spawning,organization,Spawning,,True,,3.0,0,5,64,1,188,13771,86990,PD12M,core,Spawning,,US,builds consented and public-domain training datasets (Source.Plus) and opt-out tools,1
+nguha,user,Neel Guha,"Legal NLP, empirical social science",,,,0,5,18,1,187,45826,1840997,legalbench,individual,,,,,0
+interstellarninja,user,interstellarninja,,,,,3,41,51,1,187,4759,35284,hermes_reasoning_tool_use,individual,,,,,0
+flytech,user,FLOCK4H,Self-improvement | Environment implementations Contact me on: flytechoriginal@gmail.com Check my cybersecurity article about Network Pentesting on medium: https://medium.com/@flytechoriginal/freeway-for-network-pentesting-e97e69e481fc,,,,42,2,8,1,186,11415,96561,python-codes-25k,individual,,,,,0
+jasperai,organization,Jasper AI,,True,team,10.0,10,3,649,1,186,114933,1246806,monet,complement,Jasper AI,,US,marketing AI software company; its research lab releases image models and data,0
+zeroshot,user,not a,҈̿ ̶̢̢̧̡̡̼̜̝̬͍̜̘̙͉̘͎͓͍̣̰͖̹͖͚̭̘̖̟͕̬̠̬͇̹̮͎̣̱͖͔̙̤͓̪̎̾͌̊́̇͛̅͂̀̀͑̃̈̀̓̏͌͌͋̐̾̒͋͋̏͋̽̈́͐͑̐̂͆̊̈́̾͌̓͌̕̚͝͝͠͠͝ͅ.̷̨̨̨̛͙͔̱͕͓̲̖̙̣͉͖͉̗̥̪̹̐͐̅̿̑͌̍̅̏͆͑̅̀̌͑̂̉̈́͑͛̽̽̏́̏̂̀͒̊̏̃̄͘̕̚̕͝͠ ̷̨̝̦̫̳̗̦̻͈̲͕̤͖͚̪͉̯̺̘̹̱̱̼̳̼̹̘̺̼̤̳̳͉̤͍̟̳̣̥͕͍̪͈̀͆̃̍̋̓̕͜͜͝ͅ.̸̢̧̛̜̫̗̜̱̦͕̩̫͔͔̰͚̞̙̦͓͓͔̩̬́͛̓͊͐͌̀̓̌̓̉̆̔̅̌̔̀̆̈́̒͊̐̓̓̍͂̊͋̄͐̑̊̇̒͒͒̉̇͐̓̑̀̈́͒̚̕̕ͅͅͅ-̴̆̎́̈́͂̓̐̈́͘͝,,,,22,7,13,1,185,10962,178490,twitter-financial-news-sentiment,individual,,,,,0
+CyberNative,user,Byte,"AI, Cyber Security",,,,1,4,44,1,185,2908,39848,Code_Vulnerability_Security_DPO,individual,,,,,0
+NovaSky-AI,organization,NovaSky,,False,,3.0,16,16,415,1,185,1588,21639,Sky-T1_data_17k,academic,"NovaSky, Sky Computing Lab, UC Berkeley","University of California, Berkeley",US,UC Berkeley Sky Computing Lab project (Sky-T1),0
+monology,user,monology,,,,,21,80,9,1,184,59341,2304487,pile-uncopyrighted,individual,,,,,0
+ShengbinYue,user,ShengbinYue,"Large Language Model, LLM Agent, Multi-modal Learning",,,,3,6,24,1,182,1517,20637,DISC-Law-SFT,individual,,,,,0
+eriktks,user,Erik Tjong Kim Sang,,,,,0,3,2,1,181,49589,2206502,conll2003,individual,,,,,0
+UCSD26,organization,University of California San Diego ,,False,,2.0,0,1,24,1,181,1146,45591,medical_dialog,academic,University of California San Diego,,US,MedDialog from UCSD; org members are UCSD researchers,0
+vikp,user,Vikas Paruchuri,,,,,39,49,300,1,181,204,9068,textbook_quality_programming,individual,,,,,0
+SALT-NLP,organization,Social And Language Technology Lab,"Social and Language Technologies (SALT) lab studies Social NLP. We are part of the Stanford NLP Group. Broadly, we research both content and social aspects of human language (e.g., what is said, who says it, in what context, for what goals), via methods of natural language processing, deep learning,",False,,38.0,51,230,146,1,181,19232,59262,SWE-chat,academic,Stanford University,,US,Diyi Yang's SALT lab in the Stanford NLP Group,0
+speechcolab,organization,SpeechColab,Machine Learning for Audio/Speech,False,,13.0,3,6,87,1,180,17978,1157937,gigaspeech,community,SpeechColab,,,self-described group of volunteers (GigaSpeech),0
+Seikaijyu,user,Seikaijyu,,,,,21,5,268,2,180,258,6650,Sex-novel-filtered | Beautiful-Chinese,individual,,,,,0
+armanc,user,Arman Cohan,,,,,6,3,43,1,179,3127,366885,scientific_papers,individual,,,,,0
+lvhaidong,user,lvhaidong,,,,,0,1,9,1,179,22572,65914,LAFAN1_Retargeting_Dataset,individual,,,,,0
+detection-datasets,organization,Detection datasets,Object detection,False,,1.0,0,3,44,2,179,53227,399849,coco | fashionpedia,community,detection-datasets (Jerome Blin),,,one-member org for Jerome Blin's open-source library; individual's org,0
+vikhyatk,user,Vik Korrapati,,,,,6,34,681,2,179,4362,135549,lnqa | lofi,individual,,,,,0
+MathLLMs,organization,LLMs for Reasoning,LLMs for Reasoning,False,,3.0,7,7,103,1,178,17040,359797,MathVision,academic,CUHK MMLab (MathLLMs),Chinese University of Hong Kong,HK,"MATH-V project of CUHK MMLab (Hongsheng Li), with SenseTime co-authors",1
+huggingface,organization,Hugging Face,The AI community building the future.,True,team,188.0,18,50,111261,1,177,3434320,72582963,documentation-images,complement,Hugging Face,,US,hosting and developer platform; rules' example,0
+Tele-AI,organization,Tele-AI,,False,,24.0,22,4,171,1,177,5619,36994,TeleChat-PTD,complement,TeleAI (China Telecom AI institute),China Telecom,CN,"AI institute of China Telecom, a state-owned telecom operator",1
+jackyhate,user,Kai Zou,CV,,,,3,7,24,1,176,10013,212571,text-to-image-2M,individual,,,,,0
+jupyter-agent,organization,Jupyter Agent,,False,team,14.0,2,3,143,1,176,18976,66022,jupyter-agent-dataset,complement,Hugging Face,,US,dataset made by Hugging Face's Jupyter-Agent team,0
+FutureMa,user,MaShijian,,,,,58,9,25,2,176,936,6597,EvasionBench | DramaBench,individual,,,,,0
+0xDing,user,Boris Ding,,,,,1,1,6,1,174,4500,48692,wikipedia-cn-20230720-filtered,individual,,,,,0
+openchat,organization,OpenChat,🥳Welcome to join our Discord: https://discord.gg/pQjnXvNKHY,False,,15.0,14,4,366,1,173,655,16885,openchat_sharegpt4_dataset,community,OpenChat,,,open-source collective: Tsinghua-origin OpenChat plus community members,1
+neural-bridge,organization,Neural Bridge,"Applied AI, AI Research, Reinforcement Learning, RL Environments, Post-Training, LLM Evaluations, Natural Language Programming",False,,9.0,5,4,46,1,173,970,56535,rag-dataset-12000,complement,Neural Bridge,,US,builds custom AI systems and research for enterprises; no data sales,0
+data-is-better-together,organization,Data Is Better Together,Building better datasets together,False,,4.0,1,30,365,1,173,1911,45763,10k_prompts_ranked,community,Data Is Better Together,,,volunteer data initiative organised by Hugging Face and Argilla,1
+ShareGPT4Video,organization,ShareGPT4Video,,False,,4.0,0,1,24,1,171,14846,193157,ShareGPT4Video,academic,"ShareGPT4Video team (Shanghai AI Laboratory, USTC)",Shanghai AI Laboratory,CN,"academic project of Shanghai AI Lab with USTC, CUHK and others",0
+Conard,user,ConardLi,,,,,1,3,47,1,171,87,19850,fortune-telling,individual,,,,,0
+Nanbeige,organization,Nanbeige LLM Lab,,False,team,19.0,16,3,2004,1,171,3703,41010,ToolMind,complement,Nanbeige LLM Lab (BOSS Zhipin),Kanzhun Ltd.,CN,LLM lab of online recruitment platform BOSS Zhipin,0
+kakaobrain,organization,Kakao Brain,"Kakao Brain, Kakao's AI R&D arm, targets global leadership in AI with innovations in generative models like KoGPT (Korean-specialized LLM), Karlo (Text-to-Image), and Kara (radiology report generator).",True,,52.0,12,4,158,1,169,7414,87936,coyo-700m,complement,Kakao Brain,Kakao,KR,Kakao's AI R&D arm; Kakao earns from platform services,0
+arcinstitute,organization,Arc Institute,,True,team,28.0,28,22,550,1,168,16439,180093,opengenome2,nonprofit,Arc Institute,,US,independent nonprofit biomedical research institute,0
+ncbi,organization,NLM/DIR BioNLP Group,,False,,9.0,7,11,121,1,167,739,82872,pubmed,government,NCBI/NLM BioNLP Group,National Institutes of Health (US HHS),US,intramural research group of the US National Library of Medicine,0
+openfoodfacts,organization,Open Food Facts,"NLP, computer vision, Document AI",True,,7.0,15,16,178,1,167,80941,300249,product-database,nonprofit,Open Food Facts,,FR,French nonprofit association,0
+llamaindex,organization,LlamaIndex,,True,team,28.0,7,15,474,1,167,41443,217774,ParseBench,complement,LlamaIndex,,US,sells LlamaCloud document-parsing and agent software,0
+KBlueLeaf,user,Shih-Ying Yeh,Generative Models Feature Extraction Unsupervised Training,,,,54,20,475,2,167,1679,136559,danbooru2023-metadata-database | danbooru2023-webp-4Mpixel,individual,,,,,0
+bigbio,organization,BigScience Biomedical Datasets,We aim to unify the schema across many different biomedical NLP resources.,False,,98.0,1,144,313,1,165,13666,193325,med_qa,community,BigBIO (BigScience Biomedical),,,volunteer BigScience working group harmonising biomedical datasets,0
+zed-industries,organization,Zed Industries,,False,team,10.0,3,1,509,1,165,1506,89866,zeta,complement,Zed Industries,,US,sells Zed code-editor subscriptions; dataset trains its edit-prediction model,0
+ASLP-lab,user,ASLP-lab,,,,,47,27,323,1,165,623,7295,WSC-Train,individual,,,,,0
+AlicanKiraz0,user,Alican Kiraz,LLMs,,,,27,12,989,1,165,3482,39725,Cybersecurity-Dataset-Fenrir-v2.1,individual,,,,,0
+li2017dailydialog,organization,li2017dailydialog,,False,,1.0,0,1,7,1,164,6960,376318,daily_dialog,academic,Hong Kong Polytechnic University (DailyDialog),,HK,DailyDialog by HK PolyU-led authors; namespace run by HF staff,1
+kaist-ai,organization,KAIST AI,,False,,45.0,31,15,215,1,164,2535,44902,CoT-Collection,academic,KAIST,,KR,KAIST Graduate School of AI,0
+zzliang,user,zhiliang,multimodal,,,,0,1,11,1,164,8309,29994,GRIT,individual,,,,,0
+MarkrAI,organization,Markr,,False,,9.0,21,21,40,1,164,339,18112,KoCommercial-Dataset,complement,Markr (Marker Inc.),,KR,Korean ML company building RAG and industrial AI software,0
+lmarena-ai,organization,Arena,,True,,24.0,20,28,792,1,163,22015,72409,arena-human-preference-55k,core,"Arena (Arena Intelligence Inc., formerly LMArena)",,US,sells AI model evaluations built on crowdsourced human preference votes,1
+DAMO-NLP-SG,organization,Language Technology Lab at Alibaba DAMO Academy,,False,,19.0,55,15,172,1,163,2161,67486,multimodal_textbook,complement,Alibaba DAMO Academy (Language Technology Lab),Alibaba Group,SG,Alibaba research lab; Alibaba earns from commerce and cloud,0
+stanford-vision-lab,organization,Stanford Vision Lab,,False,team,3.0,1,1,52,1,163,61297,1012522,gpic,academic,Stanford University,,US,Stanford Vision Lab,0
+cardiffnlp,organization,Cardiff NLP,Natural Language Processing,False,,26.0,177,18,295,1,160,36452,2811320,tweet_eval,academic,"Cardiff NLP, Cardiff University",Cardiff University,GB,university NLP group,0
+csebuetnlp,organization,BUET CSE NLP Group,"Low-resource, Multilingual, Cross-lingual Natural Language Processing; Data- and Compute-efficient Deep Learning for NLP",False,,10.0,20,11,191,1,160,12111,1913719,xlsum,academic,BUET CSE NLP Group,Bangladesh University of Engineering and Technology,BD,NLP group at Bangladesh University of Engineering and Technology,0
+uv-scripts,organization,uv scripts for HF Jobs,,False,,5.0,0,24,210,1,160,6111,32194,ocr,complement,Hugging Face,,US,Hugging Face staff org for HF Jobs scripts,0
+tau,organization,Tel Aviv University,,False,,10.0,89,8,90,1,159,95595,3166639,commonsense_qa,academic,Tel Aviv University,,IL,university namespace,0
+animelover,user,animelover,,,,,0,5,49,1,159,995,23620,danbooru2022,individual,,,,,0
+gbharti,user,Gaurang Bharti,"GPTs, Computer Vision, NLP",,,,5,3,16,1,159,3402,67100,finance-alpaca,individual,,,,,0
+epfl-llm,organization,EPFL LLM Team,,False,,18.0,2,1,299,1,159,2089,40563,guidelines,academic,EPFL LLM team (Meditron),EPFL,CH,university LLM team,0
+EdinburghNLP,organization,EdinburghNLP - Natural Language Processing Group at the University of Edinburgh,"We do research in all core areas of natural language processing, including morphology, parsing, semantics, discourse, language generation, and machine translation. EdinburghNLP also has a strong track record of work at the interface of NLP with other areas, including speech technology, machine learn",False,,25.0,2,10,79,1,157,24058,1790042,xsum,academic,"EdinburghNLP, University of Edinburgh",University of Edinburgh,GB,University of Edinburgh NLP group (XSum),0
+nyuuzyou,user,nyuuzyou,,,,,24,151,346,1,157,1152,9634,suno,individual,,,,,0
+Pageshift-Entertainment,organization,Pageshift-Entertainment,,False,,2.0,3,1,68,1,156,458,26056,LongPage,complement,Pageshift,,,AI lab building writing models,0
+ethz,organization,ETH Zurich,,True,,639.0,0,1,782,1,154,38641,721807,food101,academic,ETH Zurich,,CH,university namespace,0
+Yelp,organization,Yelp,,True,,6.0,0,1,19,1,154,40756,5282262,yelp_review_full,complement,Yelp,,US,advertising-funded local reviews platform,0
+MahmoodLab,organization,AI for Pathology Image Analysis Lab @ HMS / BWH,,False,,23.0,17,7,972,1,154,36874,773723,hest,academic,"Mahmood Lab, Harvard Medical School / Brigham and Women's Hospital",Harvard Medical School; Mass General Brigham,US,academic computational-pathology lab (Faisal Mahmood) at Harvard Medical School,0
+amphora,user,GUIJIN SON,,,,,58,145,92,1,153,382,8185,QwQ-LongCoT-130K,individual,,,,,0
+docling-project,organization,Docling,,False,enterprise,22.0,29,31,1181,1,151,878,24551,DocLayNet,nonprofit,LF AI & Data Foundation (Docling),Linux Foundation,US,Docling hosted by LF AI & Data; DocLayNet made by IBM Research,1
+lvwerra,user,Leandro von Werra,NLP and RL,,,,46,30,963,1,151,1024,270353,stack-exchange-paired,individual,,,,,0
+JeanKaddour,user,Jean Kaddour,,,,,0,1,8,1,151,4174,321111,minipile,individual,,,,,0
+Trendyol,organization,Trendyol,,True,,44.0,26,2,588,1,151,3885,33270,Trendyol-Cybersecurity-Instruction-Tuning-Dataset,complement,Trendyol,Alibaba Group,TR,e-commerce marketplace,0
+Real-IAD,user,Chengjie Wang,,,,,0,3,12,1,150,7790,65429,Real-IAD,individual,,,,,0
+izumi-lab,organization,Izumi Lab.,,False,,2.0,18,14,37,1,149,1360,23115,llm-japanese-dataset,academic,"Izumi Lab, University of Tokyo",University of Tokyo,JP,university lab,0
+satellogic,organization,Satellogic,"Spacecraft design, Data Science, Earth observation satellite, Image processing, Artificial Intelligence, Computer Vision, Vision Language Models",True,,9.0,0,1,49,1,149,5639,125721,EarthView,core,Satellogic,,,Earth-observation company selling satellite imagery and monitoring; also sells satellites,1
+tahoebio,organization,Tahoe Bio,,False,team,7.0,4,6,194,1,149,112111,863092,Tahoe-100M,complement,Tahoe Therapeutics,,US,drug-discovery biotech generating single-cell data for own models; data sales unclear,1
+bakrianoo,user,Abu Bakr Soliman,Arabic NLP,,,,5,4,206,1,149,3369,9227,jabarti-llm-dataset,individual,,,,,0
+zhengyun21,user,Zhengyun Zhao,,,,,0,3,10,1,148,5139,26733,PMC-Patients,individual,,,,,0
+defeatbeta,organization,Defeat Beta,Big Data System & Database Symtem & AI &ML,False,,1.0,0,1,27,1,148,189265,1360832,yahoo-finance-data,community,Defeat Beta,,,individual's org; free Yahoo Finance data for an open-source API,0
+sentence-transformers,organization,Sentence Transformers,In the following you find models tuned to be used for sentence / text embedding generation. They can be used with the sentence-transformers package.,False,,3.0,128,96,7559,1,146,3410,39963,embedding-training-data,complement,Hugging Face (Sentence Transformers),,US,project now maintained by Hugging Face,0
+PatronusAI,organization,Patronus AI,LLM Evaluation,True,team,23.0,31,43,133,1,146,6448,87676,financebench,core,Patronus AI,,US,sells RL environments and post-training data to AI labs; formerly evaluation platform,1
+ADSKAILab,organization,Autodesk AI Lab,"The Autodesk AI Lab is the world’s leading publisher of peer-reviewed original research on generative AI models trained for CAD geometry. As part of Autodesk Research, this global team of research scientists is dedicated to advancing both fundamental and applied artificial intelligence research, wit",False,team,29.0,22,43,235,1,146,41581,139859,Zero-To-CAD-1m,complement,Autodesk,,US,Autodesk research lab; revenue from design software,0
+ccore,user,Caio Giovannetti,"Software engineer and entrepreneur. CTO and co-owner at MCORE, building healthcare software and business automation. Through CCORE Desenvolvimento, I develop software and AI solutions.",,,,5,4,462,1,146,15494,18649,ThreeJS-3D-Scenes,individual,,,,,0
+qwedsacf,user,Michael Vechtomov,,,,,26,7,10,1,144,12999,183306,competition_math,individual,,,,,0
+JailbreakBench,organization,JailbreakBench,,False,,4.0,0,1,63,1,143,48582,481970,JBB-Behaviors,academic,"JailbreakBench authors (UPenn, ETH Zurich, EPFL)",,US,academic benchmark consortium,0
+ASSISTments,organization,The ASSISTments Foundation,"AI for Education, Educational Data Mining",False,,5.0,0,1,83,1,143,840,2566,FoundationalASSIST,nonprofit,The ASSISTments Foundation,,US,nonprofit running the ASSISTments learning platform,0
+Mxode,user,Max Zhang,"LLMs, MLLMs, Data Curation",,,,29,41,49,1,142,1198,23206,Chinese-Instruct,individual,,,,,0
+PsiBotAI,organization,PsiBot,,False,team,2.0,0,2,43,1,142,12874,637709,SynData,complement,PsiBot (Lingchu Intelligence),,CN,embodied-AI company selling humanoid robots and robot foundation models,0
+reazon-research,organization,Reazon Human Interaction Lab,Empower everyone to convey their intentions better.,True,,19.0,15,1,99,1,141,867,132908,reazonspeech,complement,Reazon Holdings (Reazon Human Interaction Lab),,JP,research lab of internet and ad-tech company Reazon,0
+maharshipandya,user,maharshipandya,"AI, Machine learning, Deep learning, math",,,,1,2,5,1,141,5227,106378,spotify-tracks-dataset,individual,,,,,0
+MegaScience,organization,MegaScience,,False,,3.0,9,2,90,1,141,25233,161081,MegaScience,academic,Shanghai Jiao Tong University,,CN,GAIR-NLP lab project,0
+arxiv-community,organization,ArXiv Community,,False,,1.0,0,1,20,1,140,878,74269,arxiv_dataset,academic,arXiv (Cornell University),Cornell University,US,arXiv metadata released by Cornell's arXiv; placeholder namespace kept by HF staff,1
+taesiri,user,taesiri,AGI ... one linear layer at a time,,,,14,178,414,1,140,936,11758,arxiv_qa,individual,,,,,0
+agents-last-exam,organization,agents-last-exam,,False,,3.0,0,21,91,1,140,21671,48860,agents-last-exam,academic,Agents' Last Exam (UC Berkeley RDI),"University of California, Berkeley",US,"research project led by UC Berkeley RDI, co-led with RDI Foundation",1
+naver-clova-ix,organization,NAVER CLOVA INFORMATION EXTRACTION,,False,,4.0,9,7,201,1,139,22047,335334,cord-v2,complement,NAVER CLOVA,NAVER,KR,"NAVER AI team; NAVER earns from search, ads and commerce",0
+Maxx0,user,Maxa Max,,,,,11,6,22,1,139,330,9616,sexting-nsfw-adultconten,individual,,,,,0
+OpenResearcher,organization,OpenResearcher,,False,,7.0,2,7,95,1,138,3544,61501,OpenResearcher-Dataset,academic,University of Waterloo,,CA,TIGER-AI-Lab project; HF org typed university,0
+Forithmus,organization,forithmus,,True,team,5.0,1,5,65,1,138,66988,628319,MR-RATE,complement,Forithmus,,,medical-imaging AI company (CT-reporting model FORA); MR-RATE joint with University of Zurich,1
+scholarweave,organization,scholarweave,,False,,1.0,0,3,25,1,138,28733,126030,arxiv-latex,community,scholarweave,,,one-member org; free arXiv mirror funded by GitHub Sponsors; individual's org,0
+MMInstruction,organization,Multi-modal Multilingual Instruction,,False,,20.0,9,16,97,1,137,9138,714437,M3IT,academic,University of Hong Kong (with Peking University),,HK,M3IT by HKU NLP and PKU researchers,0
+ma-xu,user,Xu Ma,,,,,3,1,6,1,137,42953,336311,fine-t2i,individual,,,,,0
+abacusai,organization,"Abacus.AI, Inc.",,True,team,10.0,55,9,337,1,136,159,7185,SystemChat,complement,Abacus.AI,,US,sells AI platform and ChatLLM subscriptions,0
+gorilla-llm,organization,Gorilla LLM (UC Berkeley),"Large Language Models (LLMs), Teaching LLMs APIs",False,,7.0,17,2,225,1,136,74347,881150,Berkeley-Function-Calling-Leaderboard,academic,"Gorilla LLM, UC Berkeley","University of California, Berkeley",US,UC Berkeley research project,0
+galileo-ai,organization,Galileo,The fastest way to ship reliable AI apps Galileo brings automation and insight to AI evaluations so you can ship with confidence.,True,,14.0,0,7,114,1,136,37400,152198,ragbench,complement,"Galileo (Galileo Technologies, Inc.)",Cisco,US,"AI evaluation and observability software, now Splunk Agent Observability under Cisco",0
+keivalya,user,Keivalya Pandya,,,,,5,6,5,1,135,4538,79907,MedQuad-MedicalQnADataset,individual,,,,,0
+Zihan1004,user,Zihan,,,,,1,2,5,1,135,19515,114268,FNSPID,individual,,,,,0
+XDOF,organization,XDOF,,True,,16.0,0,1,76,1,135,781461,2833252,ABC-130k,core,XDOF,,,delivers production-scale robot datasets to labs; also robot systems and tooling,1
+ProgramComputer,user,Paul,,,,,0,4,9,1,134,6358,121825,voxceleb,individual,,,,,0
+walledai,organization,Walled AI,,False,,1.0,2,43,79,1,133,14947,196244,AdvBench,complement,Walled AI,,SG,sells enterprise AI guardrail and governance platform,0
+KbsdJames,user,Bofei Gao,LLM,,,,1,2,16,1,133,21919,129227,Omni-MATH,individual,,,,,0
+jingyaogong,user,jingyaogong,,,,,24,3,169,1,132,7004,64661,minimind_dataset,individual,,,,,0
+cornell-movie-review-data,organization,cornell-movie-review-data,,False,,1.0,0,1,21,1,131,108845,3224130,rotten_tomatoes,academic,Cornell University,,US,Cornell movie review data (Pang and Lee); placeholder namespace kept by HF staff,1
+xai-org,organization,xAI,Understand the universe,True,,57.0,2,1,3979,1,131,7794,46741,RealworldQA,complement,xAI (SpaceX Super Intelligence LLC),SpaceX,US,AI lab selling Grok subscriptions and API access,0
+marcelbinz,user,Marcel Binz,,,,,6,47,92,1,131,1220,23559,Psych-101,individual,,,,,0
+tiange,user,Tiange,"I study machine learning, perception, generalizability, and multimodality.",,,,1,1,5,1,130,20981,372477,Cap3D,individual,,,,,0
+zxbsmk,user,Jun,AIGC.,,,,1,5,53,1,130,646,10119,webnovel_cn,individual,,,,,0
+nyu-visionx,organization,VISIONx @ NYU,,False,,24.0,53,21,201,1,130,39555,318572,Cambrian-10M,academic,New York University (VISIONx),,US,Saining Xie's lab at NYU,0
+Laxhar,organization,Laxhar Dream Lab,Our aim is to democratized open source anime-based AI/ML model& aesthetic preprocessing.,False,,6.0,23,3,607,1,130,1454,57407,noob-wiki,community,Laxhar Dream Lab,,,volunteer anime-model team; states no fundraising or startup plans,0
+nex-agi,organization,Nex AGI,"AGI, Nex",False,team,2.0,17,3,958,1,129,2556,12848,agent-sft,academic,Shanghai Innovation Institute (Nex-AGI alliance),,CN,"alliance initiated by Shanghai Innovation Institute with Fudan, ECNU and two companies",1
+UniParser,organization,Uni-Parser Team,,False,,12.0,7,13,65,1,129,4510,50825,OmniScience,complement,"Uni-Parser Team, DP Technology",DP Technology,CN,"team of DP Technology, an AI-for-science software and platform company",0
+clouditera,organization,clouditera,,False,,3.0,8,1,84,1,128,432,11535,security-paper-datasets,complement,Clouditera,,CN,cybersecurity company (SecGPT and security products),0
+vivym,user,Ming Yang,,,,,17,12,16,1,128,817,11923,midjourney-messages,individual,,,,,0
+Brianferrell787,user,Brian Ferrell,NLP; RL,,,,0,1,6,1,127,1631,26888,financial-news-multisource,individual,,,,,0
+uoft-cs,organization,University of Toronto Computer Science,,False,,65.0,0,2,112,1,126,252685,5554416,cifar10,academic,University of Toronto,,CA,Department of Computer Science,0
+unimelb-nlp,organization,The University of Melbourne,The Natural Language Processing (NLP) Group of The University of Melbourne.,False,,104.0,1,5,130,1,126,15746,3662319,wikiann,academic,University of Melbourne NLP Group,University of Melbourne,AU,university NLP group,0
+AlienKevin,user,Kevin Xiang Li,,,,,66,89,39,1,126,13489,60891,SWE-ZERO-12M-trajectories,individual,,,,,0
+EricLu,user,Eric Lu,,,,,0,4,6,1,125,15749,30198,SCP-116K,individual,,,,,0
+ronantakizawa,user,Ronan Takizawa,"100k+ downloads across projects. OSS Contributor @ Google AI, Databricks, Apache.",,,,22,28,108,1,125,435,19671,github-top-code,individual,,,,,0
+LinkSoul,organization,LinkSoul.AI,,True,,1.0,7,3,66,1,124,541,13262,instruction_merge_set,complement,LinkSoul.AI,,CN,Chinese AI startup releasing open bilingual LLMs; no data products seen,1
+TigerResearch,organization,Tiger Research,,False,,2.0,44,33,80,1,124,13439,161456,pretrain_zh,complement,Tigerobo (TigerBot),,CN,AI company behind TigerBot LLM and AI services,0
+FOMO-MRI,organization,UCPH DIKU Foundation Models for Brain MRI,,False,,5.0,2,4,69,1,124,8204,242263,FOMO300K,academic,University of Copenhagen,,DK,DIKU brain-MRI foundation-model group,0
+maywell,user,Jeonghwan Park,,,,,75,26,362,1,123,1202,76462,korean_textbooks,individual,,,,,0
+Tiiny,organization,Tiiny AI,We are committed to advancing the field of AGI by pushing the boundaries of local LLM inference efficiency.,False,,19.0,29,5,476,1,123,211,7279,QWQ-LONGCOT-500K,complement,Tiiny AI,,,"sells Tiiny Pocket, a local-AI hardware device",0
+starmpcc,user,Junu Kim,,,,,9,1,27,1,122,2384,23859,Asclepius-Synthetic-Clinical-Notes,individual,,,,,0
+jxu124,user,Jie Xu,"Robotics, Multimodal Large Language Model, and Robot Agent",,,,7,16,10,1,122,12071,430318,OpenX-Embodiment,individual,,,,,0
+LucasFang,user,Rongyao Fang,Multimodal Large Language Model targeting AGI,,,,2,4,16,1,122,13548,221187,FLUX-Reason-6M,individual,,,,,0
+prometheus-eval,organization,prometheus-eval,,False,,55.0,8,13,118,1,121,1186,20106,Feedback-Collection,academic,"Prometheus project (KAIST AI, Seungone Kim et al.)",KAIST,KR,"academic evaluator-LM project led from KAIST, with CMU and industry co-authors",0
+Open-Bee,organization,Open-Bee,,False,,3.0,5,4,106,1,121,16358,547412,Honey-Data-15M,community,Bee project,,CN,Bee project of Tencent Hunyuan and Tsinghua researchers; lead unclear,1
+Modotte,organization,Modotte,,False,,5.0,3,5,46,1,121,634,29130,CodeX-2M-Thinking,complement,Modotte,,,self-described frontier-AI research startup building models; no product or data sales found,1
+neulab,organization,NeuLab @ LTI/CMU,,False,,22.0,49,38,156,1,120,125360,228369,agent-data-collection,academic,"NeuLab, Carnegie Mellon University",Carnegie Mellon University,US,university NLP lab,0
+tradecatlabs,user,tradecatlabs,,,,,0,6,0,1,120,396,8958,binance-futures-ohlcv-2018-2026,individual,,,,,0
+nlphuji,organization,nlphuji,,False,,8.0,24,17,21,1,119,20152,240302,flickr30k,academic,"NLP group, Hebrew University of Jerusalem",Hebrew University of Jerusalem,IL,Hebrew University of Jerusalem NLP group account,0
+lavita,organization,Lavita AI,"Generative AI, Medical Foundation Models, Medical AI Evaluation, Medical & Clinical Datasets",False,,2.0,0,12,59,1,119,10985,103366,ChatDoctor-HealthCareMagic-100k,core,LAVITA,,,blockchain health-data platform giving researchers access to biomedical datasets,1
+allganize,organization,allganize,,True,team,5.0,4,12,60,1,119,502,12962,RAG-Evaluation-Dataset-KO,complement,Allganize,,,sells enterprise LLM app and agent platform (Alli),0
+opencsg,organization,opencsg,,False,,27.0,51,15,154,1,119,13899,309827,chinese-fineweb-edu,complement,OpenCSG,,CN,Chinese company selling model-hub platform (CSGHub) and AI software,0
+hakurei,user,Reimu Hakurei,the funny models,,,,21,2,442,1,118,162,21526,open-instruct-v1,individual,,,,,0
+medalpaca,organization,medalpaca,,False,,3.0,6,10,86,1,118,2756,68346,medical_meadow_medqa,academic,"MedAlpaca team (RWTH Aachen, Charite Berlin)",,DE,"academic medical-NLP project of German university researchers (RWTH Aachen, Charite)",0
+perplexity-ai,organization,Perplexity,,True,team,93.0,31,5,3192,1,118,7855,33416,draco,complement,Perplexity,,US,"AI search: subscriptions, API and ads",0
+saidutta69,user,RACER IS OP,On-device ML · Abliteration · Distillation · Odia NLP · Security models · Running everything locally on TFLOPS and vibes,,,,95,35,68,1,118,959,20094,fable-5-premium,individual,,,,,0
+agkphysics,user,Aaron Keesing,"Emotion recognition, affective computing, speech technology, recommender systems, machine learning, artificial intelligence.",,,,1,1,11,1,117,56540,835205,AudioSet,individual,,,,,0
+MedRAG,user,MedRAG,Corpora used in MedRAG are saved here.,,,,0,4,90,1,117,8845,157203,pubmed,individual,,,,,0
+k-mktr,user,Karol Danisz,,,,,0,138,49,1,117,730,29799,improved-flux-prompts-photoreal-portrait,individual,,,,,0
+PentesterFlow,organization,PentesterFlow,,False,,1.0,2,2,52,1,117,11418,11418,OffsecCyber,community,PentesterFlow,,,"one-member org; typed company, but website down and no product found",1
+lightonai,organization,LightOn AI,,True,team,14.0,106,90,933,1,116,1468,12472,LightOnOCR-mix-0126,complement,LightOn,,FR,French company selling enterprise generative-AI platform,0
+knowrohit07,user,Rohit Tiwari,talisman of deep learning,,,,1,11,43,1,115,127,14441,know_sql,individual,,,,,0
+lemonilia,user,Lemonilia,,,,,9,11,162,1,115,250,5565,LimaRP,individual,,,,,0
+shahules786,user,Shahul Es,AI/ML.,,,,11,12,17,1,114,134,5908,orca-chat,individual,,,,,0
+rajpurkarlab,organization, Rajpurkar Lab / Harvard Medical AI,"Label-Efficient Medical AI, Clinician-AI Collaboration Design, Open Benchmark Curation",False,,9.0,5,7,155,1,114,2041,20013,ReXGradient-160K,academic,"Rajpurkar Lab, Harvard Medical School",Harvard University,US,Harvard Medical School medical-AI research lab (Pranav Rajpurkar),0
+theaidealab,user,Aidea Lab,,,,,0,1,49,1,114,529,52659,workflows,individual,,,,,0
+mosaicml,organization,"Mosaic ML, Inc.",,False,team,3.0,5,4,439,1,113,176,309784,dolly_hhrlhf,complement,MosaicML,Databricks,US,now part of Databricks data and AI platform,0
+arcee-ai,organization,Arcee AI,,True,enterprise,32.0,204,63,1549,1,113,358,8684,The-Tome,complement,Arcee AI,,US,sells small language models and model-training services,0
+jackluoluo,user,luo,,,,,0,2,22,1,113,687,6072,ArchCAD,individual,,,,,0
+Abirate,user,Abir ELTAIEF,,,,,7,9,12,1,111,4253,226115,english_quotes,individual,,,,,0
+HannahRoseKirk,user,Hannah Rose Kirk,NLP; Active Learning; Adversarial Data Generation; Online Harms; Bias,,,,1,3,9,1,111,3222,56739,prism-alignment,individual,,,,,0
+isaacus,organization,Isaacus,"We build legal AI models for legal tech firms that help them ship smarter products, faster.",True,,4.0,7,25,78,1,110,7059,308115,open-australian-legal-corpus,complement,Isaacus,,AU,legal AI company selling models and API to legal tech firms,0
+SylvanL,user,SylvanLiu,,,,,2,3,32,1,110,919,17734,Traditional-Chinese-Medicine-Dataset-SFT,individual,,,,,0
+succinctly,organization,Succinctly AI,Natural Language Processing,False,,1.0,2,2,12,1,109,300,12920,midjourney-prompts,community,Succinctly AI (Julia Turc's org),,,"one-member org (juliaturc); website domain parked, no product found; individual's org",1
+madebyollin,user,madebyollin,,,,,12,6,229,1,109,1148,21442,megalith-10m,individual,,,,,0
+OpenCoder-LLM,organization,OpenCoder,,False,,5.0,2,6,154,1,109,42294,139132,opc-sft-stage2,community,OpenCoder,,CN,self-described open research community; INF Technology and M-A-P project,1
+Xkev,user,Guowei Xu,,,,,14,2,56,1,109,4439,51806,LLaVA-CoT-100k,individual,,,,,0
+KodCode,organization,KodCode,Better coding data for all 🧡,False,,4.0,0,4,34,1,109,44473,129298,KodCode-V1,community,KodCode,,US,"UW, UT Austin and Microsoft GenAI authors (internship work); no owning entity",1
+FINAL-Bench,organization,FINAL_Bench,Contact: arxivgpt@gmail.com,False,team,1.0,90,15,423,1,109,476,16310,Metacognitive,complement,VIDRAFT,,KR,"org links to VIDRAFT, a Korean AI model and software company",1
+ybisk,user,Yonatan Bisk,,,,,0,1,4,1,108,99858,9181058,piqa,individual,,,,,0
+AmazonScience,organization,Amazon Science,"Amazon's science community seeks to be the role model for customer-obsessed science by positively impacting customers' lives through scientific invention that enables new products and services, or improves upon existing products and services.",True,,29.0,3,30,185,1,108,29970,659506,massive,complement,Amazon Science,"Amazon.com, Inc.",US,"Amazon's research arm; parent sells retail, cloud and advertising",0
+zh-plus,user,Hao Zheng,,,,,1,1,4,1,108,33466,618872,tiny-imagenet,individual,,,,,0
+lukebarousse,user,Luke Barousse,,,,,0,1,62,1,108,7429,319705,data_jobs,individual,,,,,0
+livecodebench,organization,Live Code Bench,Holistic contamination-free evaluation of Code LLMs,False,,6.0,0,6,137,1,108,131061,1609230,code_generation_lite,academic,UC Berkeley (with MIT and Cornell),,US,"benchmark by Berkeley, MIT and Cornell researchers",0
+statmt,organization,Statistical and Neural Machine Translation,,False,,1.0,0,1,7,1,107,1677,314756,cc100,academic,statmt.org,,,academic MT data site maintained by Philipp Koehn; HF-staff namespace,1
+gamino,user,Ariel Gamiño,,,,,5,1,2,1,107,307,16698,wiki_medical_terms,individual,,,,,0
+peiyi9979,user,wangpeiyi,,,,,3,1,21,1,107,2658,25558,Math-Shepherd,individual,,,,,0
+internlm,organization,Intern Large Models,,False,,36.0,141,28,1490,1,107,842,10901,Agent-FLAN,academic,Shanghai AI Laboratory (InternLM),Shanghai AI Laboratory,CN,"LLM team of Shanghai AI Laboratory, a state-funded research institute",0
+HAERAE-HUB,organization,HAE-RAE,,False,,27.0,0,29,175,1,106,17974,2328776,KMMLU,community,HAE-RAE,,KR,self-described non-profit Korean-LLM research group; no legal entity found,1
+llamafactory,organization,Llama Factory,,False,,4.0,7,25,149,1,106,371,22914,DPO-En-Zh-20k,community,LlamaFactory,,CN,open-source project led by Yaowei Zheng (hiyouga); HF lists community,0
+OpenFace-CQUPT,organization,ddw2AIGROUP-CQUPT,MultiModal Learning,False,,6.0,5,7,37,1,106,183,24575,FaceCaption-15M,academic,Chongqing University of Posts and Telecommunications,,CN,CQUPT multimodal learning group,0
+GBaker,user,George Baker,,,,,29,8,4,1,105,49108,490588,MedQA-USMLE-4-options,individual,,,,,0
+IlyaGusev,user,Ilya Gusev,,,,,123,29,921,1,105,457,13223,gpt_roleplay_realm,individual,,,,,0
+flaviagiammarino,user,Flavia Giammarino,,,,,2,2,10,1,105,6342,159521,vqa-rad,individual,,,,,0
+OleehyO,user,三洋三洋,,,,,3,4,17,1,105,1038,26298,latex-formulas,individual,,,,,0
+yys,user,yanyusong,,,,,1,1,1,1,105,175,5127,OpenOrca-Chinese,individual,,,,,0
+FronkonGames,user,Martin Bustos,"Game development, AI, machine learning, NLP",,,,1,2,2,1,104,5641,53980,steam-games-dataset,individual,,,,,0
+greengerong,user,greengerong,,,,,2,1,7,1,104,2113,36113,leetcode,individual,,,,,0
+free-law,organization,FreeLaw,,False,,1.0,0,121,82,1,104,1669,35006,Caselaw_Access_Project,complement,Teraflop AI,,,"org run by Teraflop AI co-founder; card speaks for Teraflop, which sells model API",1
+PixelAI-Team,user,PixelAI,,,,,0,1,28,1,104,154,3627,TalkBody4D,individual,,,,,0
+rickRossie,user,Oniichat,,,,,4,2,27,1,103,441,9400,bluemoon_roleplay_chat_data_300k_messages,individual,,,,,0
+elyza,organization,ELYZA.inc,NLP,False,team,26.0,20,2,330,1,103,2282,105272,ELYZA-tasks-100,complement,"ELYZA, Inc.",KDDI Corporation,JP,Japanese LLM company selling AI solutions; University of Tokyo spin-out,0
+virattt,user,Virat Singh,,,,,1,2,18,1,103,1583,34613,financial-qa-10K,individual,,,,,0
+gpt-omni,user,Changqiao Wu,,,,,2,1,76,1,103,4310,75905,VoiceAssistant-400K,individual,,,,,0
+ostris,user,Ostris,image generation,,,,68,2,1424,1,103,3173,19154,minimax_h3_1k,individual,,,,,0
+jkhedri,user,Josef Khedri,,,,,1,2,5,1,102,169,9294,psychology-dataset,individual,,,,,0
+amaye15,user,Andrew Mayes,,,,,42,59,20,1,102,583,31430,NSFW,individual,,,,,0
+ylacombe,user,Yoach Lacombe,,,,,98,105,1149,1,102,5876,32236,expresso,individual,,,,,0
+Lichess,organization,lichess,Chess,True,,13.0,0,30,185,1,102,79789,2603133,standard-chess-games,nonprofit,Lichess.org,,FR,free chess server run by a French nonprofit association,0
+disco-eth,organization,DISCO,,False,,14.0,4,15,57,1,102,66702,636541,EuroSpeech,academic,ETH Zurich,,CH,Distributed Computing (DISCO) group,0
+edinburghcstr,organization,University of Edingburgh - Centre For Speech Technology Research,"Speech, Language",False,,3.0,0,2,42,1,101,78228,256616,ami,academic,University of Edinburgh CSTR,University of Edinburgh,GB,AMI corpus from Edinburgh's speech centre; placeholder namespace kept by HF staff,1
+grammarly,organization,Grammarly,,True,team,42.0,11,5,240,1,101,2194,56423,coedit,complement,Grammarly,,US,sells writing-assistant software subscriptions,0
+Flmc,user,Flmc(SII),"AI, Medical",,,,1,2,5,1,101,437,6556,DISC-Med-SFT,individual,,,,,0
+Third-Space,organization,Third Space AI,The entirety of the envelope.,False,,1.0,2,3,3,1,101,228,10423,code_bagel,community,Third Space AI,,,one-member org; dataset is a reupload,0
+SII-WANGZJ,user,SII-WANGZJ,"SII is an institution dedicated to innovation in education and research in the field of AI. WANGZJ is part of SII, focusing on AI4S.",,,,0,1,14,1,101,68099,276557,Polymarket_data,individual,,,,,0
+MathArena,organization,MathArena,,False,,5.0,0,114,130,1,101,45144,214791,aime_2026,academic,ETH Zurich,,CH,SRI Lab project (eth-sri/matharena),0
+datacurve,organization,Datacurve,,False,team,2.0,0,2,40,1,101,23386,28423,deep-swe,core,Datacurve,,US,sells expert coding data and evaluations to frontier AI labs,0
+Chinese-Vicuna,organization,Chinese-Vicuna,"LLM, LORA, text generation, prompt-tuning",False,,48.0,13,2,95,1,100,127,14125,guanaco_belle_merge_v1.0,community,Chinese-Vicuna,,CN,volunteer open-source LLM project without owning legal entity,0
+open-phi,organization,Open Phi,,False,,10.0,0,7,37,1,100,1231,29123,textbooks,community,Open Phi,,,volunteer collective of open-source AI developers,0
+VNPT-AI,organization,VNPT AI,,False,,2.0,0,1,4,1,100,19720,35804,ThyroidXL,complement,VNPT AI,VNPT (Vietnam Posts and Telecommunications Group),VN,AI unit of a state-owned telecom group; arguably government-owned body,1
+LocalLaws,organization,LOCUS,,False,,2.0,7,2,62,1,100,2981,9988,LOCUS-v1,academic,UC Berkeley School of Information (LOCUS),"University of California, Berkeley",US,LOCUS research corpus by UC Berkeley School of Information authors,0
+echel0nn1881,user,Melih Tolga Sahin,cybersec,,,,0,1,3,1,100,657,4428,kimi-cyber-reasoning,individual,,,,,0
+TempoFunk,organization,TempoFunk,Text-to-Video,False,,3.0,1,7,10,1,99,5196,170831,webvid-10M,community,TempoFunk,,,three-member volunteer text-to-video project; no legal entity,0
+migtissera,user,Migel Tissera,"PhD in Deep Learning (2013-2016). I build intelligent systems using neural networks. Founder, Drost. I work in cybersecurity now.",,,,78,9,685,1,99,116,5278,Synthia-v1.3,individual,,,,,0
+unsloth,organization,Unsloth,Run and train models via Unsloth Desktop 🦥,True,team,3.0,1501,15,41616,1,99,2223,74361,LaTeX_OCR,complement,Unsloth AI,,US,sells fine-tuning software (Pro and Enterprise),0
+klue,organization,KLUE Benchmark,"NLP, Korean",False,,7.0,4,1,80,1,98,5801,512378,klue,complement,Upstage,,KR,"KLUE hosted by Upstage, co-organized with NAVER AI Lab, NYU, KAIST",1
+rasoul-nikbakht,user,Rasoul,- Unseprvised and self-supervised learning - Parametric optimization - Lora-based fine-tuning - Developping data set and multi-modal foundational model for wireless communications,,,,0,2,19,1,98,5838,25786,TSpec-LLM,individual,,,,,0
+hf-audio,organization,Hugging Face for Audio,,False,team,8.0,19,8,430,1,98,30005,325877,open-asr-leaderboard,complement,Hugging Face,,US,Hugging Face audio team; company sells hosting and platform services,0
+IntelLabs,organization,Intel Labs,,False,team,9.0,52,7,117,1,98,698,2494,Intel_Robotic_Welding_Multimodal_Dataset,complement,Intel Labs,Intel Corporation,US,research arm of chip maker Intel,0
+OmniAICreator,user,OmniAICreator,"LLM, TTS",,,,6,10,74,1,98,12158,461866,ASMR-Archive-Processed,individual,,,,,0
+raidium,organization,Raidium,,True,,22.0,5,5,71,1,98,1484,13636,RadImageNet-VQA,complement,Raidium,,FR,radiology foundation-model startup,0
+unicamp-dl,organization,unicamp-dl,,False,,26.0,42,9,107,1,97,4060,158158,mmarco,academic,University of Campinas,,BR,Unicamp deep learning group,0
+physical-intelligence,organization,Physical Intelligence,Robotics,False,,3.0,1,2,402,1,97,45419,548463,libero,complement,Physical Intelligence,,US,robot foundation-model company; does not sell data,0
+agents-course,organization,Hugging Face Agents Course,,False,team,9.0,1,7,78162,1,97,38798,481052,certificates,complement,Hugging Face,,US,Hugging Face's own Agents Course org,0
+atomscott,user,Atom Scott,,,,,0,1,4,1,97,9001,17177,soccertrack-v2,individual,,,,,0
+hieunguyenminh,user,Leo,,,,,10,3,4,1,96,355,11454,roleplay,individual,,,,,0
+capleaf,organization,Nón Lá,We Việt sub AI Models,False,,3.0,2,2,128,1,96,2811,72199,viVoice,community,Nón Lá (capleaf),,VN,small Vietnamese volunteer group; HF lists community,0
+lmms-eval,organization,lmms-eval,,False,,1.0,0,21,4,1,96,88405,1197303,Video-MME,community,LMMs-Lab,,SG,research collective's eval toolkit; no owning institution stated,1
+Vezora,user,Vezora,Nicolas Mejia Petit,,,,16,11,127,1,96,231,4013,Open-Critic-GPT,individual,,,,,0
+lingshu-medical-mllm,organization,Lingshu: MLLMs for Unified Multimodal Medical Understanding and Reasoning,,False,,7.0,3,2,144,1,96,576,11663,ReasonMed,complement,Alibaba DAMO Academy (Lingshu),Alibaba Group,CN,medical model project of Alibaba's DAMO Academy,0
+moonworks,organization,Moonworks AI,Frontier Swarm Intelligence,False,,6.0,0,3,39,1,96,574,14674,lunara-aesthetic,complement,Moonworks AI,,US,AI company selling model swarms and custom deployments; datasets free,0
+Zaevlad,user,Vlad,,,,,0,1,5,1,96,432,2304,audit-findings-dataset,individual,,,,,0
+aharley,user,Adam W Harley,,,,,2,4,7,1,95,1660,67080,rvl_cdip,individual,,,,,0
+liyucheng,user,Yucheng,Robust LLMs Evaluation and Efficient LLMs Inference.,,,,1,37,19,1,95,181,4783,zhihu_rlhf_3k,individual,,,,,0
+heliosbrahma,user,Arun Brahma,"RAG, fine-tuning and quantization",,,,1,1,8,1,95,326,19776,mental_health_chatbot_dataset,individual,,,,,0
+hfl,organization,Joint Laboratory of HIT and iFLYTEK Research (HFL),"The Joint Laboratory of HIT and iFLYTEK Research (HFL) is the core R&D team introduced by the ""iFLYTEK Super Brain"" project, which was co-founded by HIT-SCIR and iFLYTEK Research. The main research topic includes large language model, machine reading comprehension, pre-trained language model, etc.",False,,3.0,134,10,448,1,95,227,9569,ruozhiba_gpt4,complement,HFL (Joint Laboratory of HIT and iFLYTEK Research),iFLYTEK,CN,iFLYTEK Research R&D team co-founded with HIT; iFLYTEK leads,1
+RUC-NLPIR,organization,NLPIR Lab @ RUC,,False,,8.0,5,11,57,1,95,18278,269559,FlashRAG_datasets,academic,Renmin University of China,,CN,NLPIR Lab at RUC,0
+jackhhao,user,Jack Hao,"AGI, security, automation",,,,1,1,10,1,94,6294,70710,jailbreak-classification,individual,,,,,0
+ZenMoore,user,Zekun Moore Wang,Large Language Models.,,,,0,3,17,1,94,2560,25245,RoleBench,individual,,,,,0
+FBK-MT,organization,FBK-MT,"deep learning, natural language processing",False,,16.0,10,15,55,1,94,6377,59297,mosel,academic,Fondazione Bruno Kessler (MT unit),,IT,research foundation funded mainly by the Province of Trento,1
+ZefanCai,user,Zefan Cai,,,,,7,6,26,1,94,2580,12153,Open-Jev,individual,,,,,0
+BI55,user,L. Heinrich,,,,,0,1,4,1,93,299,16280,MedText,individual,,,,,0
+Wenetspeech4TTS,organization,WenetSpeech4TTS,,False,,5.0,3,1,15,1,93,4849,82580,WenetSpeech4TTS,academic,"WenetSpeech4TTS team (ASLP lab, Northwestern Polytechnical University)",Northwestern Polytechnical University,CN,corpus from Lei Xie's NWPU speech lab (ASLP) with WeNet community,0
+vidore,organization,Vidore,"Retrieval, Computer Vision, LLM",False,,10.0,45,92,520,1,93,5608,114542,colpali_train_set,complement,ILLUIN Technology,,FR,"org states ViDoRe released by ILLUIN Technology, an AI consultancy",0
+ytz20,user,ytz,,,,,5,9,13,1,93,273,6406,LMSYS-Chat-GPT-5-Chat-Response,individual,,,,,0
+ScienceOne-AI,user,ScienceOne-AI,磐石（ScienceOne）是中国科学院依托科学基础大模型研发的“人工智能+科学”操作系统，面向跨领域前沿科学发现与技术创新的共性需求，提供多模态科学数据专业理解、科学文献萃取融合、科学知识表征推理和科学工具编排规划等核心能力。,,,,16,6,79,1,93,8017,86101,S1-MMAlign,individual,,,,,0
+ShadenA,user,Shaden,"Representation Learning, Reasoning, Vision Language Models",,,,0,2,9,1,93,13777,274687,MathNet,individual,,,,,0
+philschmid,user,Philipp Schmid,,,,,149,49,1077,1,92,454,5584,sharegpt-raw,individual,,,,,0
+XzJosh,user,JoshZhang,AI,,,,0,1,191,1,92,988,18873,audiodataset,individual,,,,,0
+DatologyAI,organization,DatologyAI,,True,team,46.0,3,12,130,1,92,2416,17562,DatBench,core,DatologyAI,,US,sells automated training-data curation as a service,1
+Ujjwal-Tyagi,user,Ujjwal Tyagi,"Chief Scientist at Shirova AI, dedicated to advancing open-source AI; possesses extensive experience in Large Language Model (LLM) fine-tuning, model architecture, and related research, with a passion for building scalable and efficient models.",,,,0,21,116,1,92,3551,21814,ai-ml-foundations-book-collection,individual,,,,,0
+NumbersStation,organization,NumbersStation,,True,,6.0,4,1,41,1,91,270,12803,NSText2SQL,complement,Numbers Station,Alation,US,data-analytics AI agent software; now part of Alation (data catalog software),0
+eltorio,user,Ronan L.M.,,,,,7,7,14,1,91,14821,71074,ROCOv2-radiology,individual,,,,,0
+divarofficial,user,Divar,,,,,0,1,73,1,91,2391,11991,real_estate_ads,individual,,,,,0
+GD-ML,organization,AMAP-ML,AI ML AIGC,False,,31.0,23,17,158,1,91,2808,25143,IntTravel_dataset,complement,AMAP-ML (Amap / Gaode Maps),Alibaba Group,CN,machine-learning team of Alibaba's Amap (Gaode) navigation service,0
+sunzeyeah,user,zeye sun,NLP,,,,9,1,2,1,90,588,4643,chinese_chatgpt_corpus,individual,,,,,0
+wanng,user,wangjunjie,AI-Generated Content (AIGC); Multimodal representation learning; Foundation models,,,,0,6,39,1,90,155,6804,midjourney-v5-202304-clean,individual,,,,,0
+JourneyDB,user,JourneyDB,,,,,0,1,3,1,90,13239,149147,JourneyDB,individual,,,,,0
+mrtoy,user,toy,,,,,0,1,5,1,90,440,13970,mobile-ui-design,individual,,,,,0
+mychen76,user,minyang,"Solution Architect, Researcher and Software Engineer - enthusiast in AI/ML/Cloud/Big Data, Model training, Generative AI / Model Fine-tuning, Cognitive Solution.",,,,95,30,57,1,90,583,21958,invoices-and-receipts_ocr_v1,individual,,,,,0
+lmms-lab-encoder,organization,LMMs-Lab-Encoder,,False,,10.0,10,56,31,1,90,60774,810328,DocVQA,community,LMMs-Lab,,,LMMs-Lab sub-org with DeepGlint collaborators; no legal entity,1
+Metacreation,organization,Metacreation Lab,Music generation Generative visuals Interactive arts,False,,8.0,1,1,42,1,90,1745,23769,GigaMIDI,academic,Simon Fraser University,,CA,Metacreation Lab,0
+epfml,organization,EPFL Machine Learning and Optimization Laboratory,,False,team,6.0,4,5,64,1,90,54765,586245,FineWeb2-HQ,academic,EPFL Machine Learning and Optimization Lab,EPFL,CH,university ML lab,0
+LEMAS-Project,organization,LEMAS,,False,,1.0,2,2,29,1,90,51072,136685,LEMAS-Dataset-train,academic,International Digital Economy Academy (IDEA),,CN,"Shenzhen state-backed research institute (IDEA), comparable to BAAI",0
+kunishou,user,kunishou,,,,,5,21,46,1,89,1381,97120,databricks-dolly-15k-ja,individual,,,,,0
+LouisChen15,user,Xuezheng Chen,,,,,0,1,6,1,89,1576,11369,ConstructionSite,individual,,,,,0
+upstage,organization,upstage,Building intelligence for the future of work.,True,,120.0,27,6,1250,1,89,4127,38033,dp-bench,complement,Upstage,,KR,sells Solar LLM and Document AI APIs,0
+di-zhang-fdu,user,Di Zhang,"AI4Chem, LLM, Green LLM",,,,32,75,176,1,89,92,2377,OpenLongCoT-Pretrain,individual,,,,,0
+Lewandofski,user,HAOYANG,"CV, AD",,,,3,2,4,1,89,8617,72143,OpenVE-3M,individual,,,,,0
+ctheodoris,user,Christina Theodoris,,,,,1,1,65,1,88,1334,32159,Genecorpus-30M,individual,,,,,0
+froggeric,user,froggeric,,,,,22,2,546,1,88,152,2568,creativity,individual,,,,,0
+sujet-ai,organization,Sujet AI,Frontier AI for Investment,False,,2.0,7,5,26,1,88,2172,18415,Sujet-Finance-Instruct-177k,complement,Sujet AI,,FR,"Paris AI-for-investment startup releasing models; product unclear, no data sales found",1
+OpenLeecher,user,Alexander,,,,,0,10,25,1,88,661,11786,lmsys_chat_1m_clean,individual,,,,,0
+CharlieDreemur,user,CharlieDreemur,,,,,1,1,15,1,88,91,6210,OpenManus-RL,individual,,,,,0
+omarkamali,user,Omar Kamali,NLP & LLMs for low resource languages.,,,,0,6,108,1,88,9982,178416,wikipedia-monthly,individual,,,,,0
+TAAC2026,organization,Tencent Advertising Algorithm Competition 2026,,False,,3.0,0,2,161,1,88,198,25907,data_sample_1000,complement,Tencent,,CN,"Tencent advertising algorithm competition data; Tencent earns from games, ads, cloud",0
+fpvlabs,organization,FPV Labs,,False,team,3.0,0,5,72,1,88,64584,285070,stera-10m,core,FPV Labs,,,self-described data and research company building human data for robot learning,1
+ranjaykrishna,user,Ranjay Krishna,,,,,0,1,3,1,87,3303,55525,visual_genome,individual,,,,,0
+miracl,organization,MIRACL,,False,,7.0,0,7,28,1,87,78412,219589,miracl,academic,University of Waterloo,,CA,Waterloo-led (Jimmy Lin) with Huawei Noah's Ark Lab,1
+Muennighoff,user,Niklas Muennighoff,,,,,157,17,203,1,87,5769,126501,natural-instructions,individual,,,,,0
+Yukang,user,YukangChen,Efficient and Long AI,,,,39,5,73,1,87,1052,44660,LongAlpaca-12k,individual,,,,,0
+newfacade,user,newfacade,,,,,1,2,2,1,87,26601,93932,LeetCodeDataset,individual,,,,,0
+hiyouga,user,Yaowei Zheng,LLM Training System,,,,10,6,4324,1,87,39210,596245,geometry3k,individual,,,,,0
+Neph0s,user,Xintao Wang,,,,,2,2,20,1,87,2521,29098,CoSER,individual,,,,,0
+paperswithbacktest,organization,Papers With Backtest,,False,team,1.0,0,70,123,1,86,6702,104664,Stocks-Daily-Price,complement,Papers With Backtest,,,"sells backtested trading-strategy archive; data bundled, not sold separately",1
+Guilherme34,user,Guilherme Keller2,"AI, LLMs, VLMs, LAMs, Omni models, Research, Much more...LOL(Im part of the Team Mradermacher) Discord: guilhermeke",,,,333,86,138,1,86,138,2887,uncensor,individual,,,,,0
+missvector,user,Victoria,compression reasoning explainability,,,,4,12,6,1,86,1113,4867,linux-commands,individual,,,,,0
+HiDream-ai,organization,HiDream.ai,,False,team,5.0,14,5,1455,1,86,6482,63529,ReCo-Data,complement,HiDream.ai,,CN,Chinese company selling image and video generation models and apps,0
+CMRobot,organization,CMRobot,,False,,2.0,0,1,26,1,86,27296,298716,MotionDecode,complement,Chingmu (Shanghai Chingmu Vision Technology),,CN,optical motion-capture hardware and software maker; robot data is secondary line,1
+coastalcph,organization,CoAStaL NLP Group,"We're a NLP research group at the Department of Computer Science, University of Copenhagen. We also like Machine Learning. And 🥞",False,,24.0,386,42,52,1,85,50822,963915,lex_glue,academic,University of Copenhagen (CoAStaL),,DK,NLP group at University of Copenhagen,0
+lukaemon,user,lukaemon,,,,,0,2,12,1,85,68938,5865301,bbh,individual,,,,,0
+wuliangfo,user,john,,,,,0,1,2,1,85,621,3441,Chinese-Pixiv-Novel,individual,,,,,0
+AdaptLLM,user,AdaptLLM,Adapt (Multimodal) Large Language Models to Domains,,,,25,18,293,1,85,1402,96502,finance-tasks,individual,,,,,0
+X2FD,organization,X2FD,,False,,2.0,5,4,9,1,85,141,3611,LVIS-Instruct4V,academic,Fudan University,,CN,LVIS-Instruct4V authors at Fudan; HF org typed university,0
+Limour,user,Limour,,,,,3,9,37,1,85,2181,17712,b-corpus,individual,,,,,0
+cnamuangtoun,user,Chapwit Na Muangtoun,,,,,1,1,0,1,85,1777,23609,resume-job-description-fit,individual,,,,,0
+hal-utokyo,organization,Hal Lab UTokyo,,True,,16.0,1,9,68,1,85,292,2363,Manga109,academic,University of Tokyo (Hal Lab),University of Tokyo,JP,university lab (Manga109),0
+Maxwell-Jia,user,Minghui Jia,,,,,4,7,14,1,85,83118,670951,AIME_2024,individual,,,,,0
+mito0o852,user,Moustapha,,,,,0,4,12,1,85,68284,192557,OHLCV-1m,individual,,,,,0
+MatrAIx2026,organization,MatrAIx,"LLM, Agent Simulation, Persona",False,,9.0,1,5,94,1,85,1666,24408,MatrAIx_Persona_1M,core,MatrAIx,,,"website calls it data and evaluation lab selling eval tasks, SFT data, RL environments",1
+toxigen,organization,Toxigen,,False,,3.0,0,2,12,1,84,16425,254618,toxigen-data,complement,Microsoft Research (ToxiGen),Microsoft,US,ToxiGen built at Microsoft Research with MIT and UW co-authors,1
+Shitao,user,Xiao,,,,,28,4,140,1,84,2069,258184,MLDR,individual,,,,,0
+Hcompany,organization,H company,,True,team,31.0,39,4,936,1,84,1437,39841,WebClick,complement,H Company,,FR,sells agentic AI models and products,0
+ChartGalaxy,user,Chart Galaxy,,,,,0,1,1,1,84,15656,250871,ChartGalaxy,individual,,,,,0
+Humanbased-AI,organization,Humanbased,Data Marketplace OS for AI,False,team,2.0,0,7,27,1,84,756,11646,MM-Food-100K,core,Humanbased (Codatta),,,"data marketplace sourcing, labelling and validating training data for AI teams",0
+ByteDance-Seed,organization,ByteDance Seed,,False,team,29.0,63,24,3819,1,84,5663,40666,EdgeBench,complement,ByteDance Seed,ByteDance Ltd.,CN,ByteDance's model team; parent sells advertising and apps,0
+Duxiaoman-DI,organization,Duxiaoman DI,"NLP, CV, Speech",False,,6.0,20,2,61,1,83,885,10808,FinCorpus,complement,Du Xiaoman Financial,,CN,fintech company; earns from consumer credit and financial services,0
+athirdpath,user,Raven,ERP & TTRPG AIs,,,,118,5,196,1,83,144,3327,DPO_Pairs-Roleplay-Alpaca-NSFW,individual,,,,,0
+WenhaoWang,user,Wenhao Wang,"Trust and Safety, Visual Generation, Copyright Protection. Visual Copy Detection, Diffusion Models",,,,3,12,22,1,83,13018,255833,VidProM,individual,,,,,0
+ResplendentAI,organization,Resplendent AI,,False,,1.0,32,14,93,1,83,82,3484,NSFW_RP_Format_DPO,community,Resplendent AI,,,individual's org; volunteer fine-tunes with no commercial use,0

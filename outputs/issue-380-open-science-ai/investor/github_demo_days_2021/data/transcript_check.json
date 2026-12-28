@@ -1,0 +1,15 @@
+{
+ "reference": "YouTube automatic captions (en-orig)",
+ "hypothesis": "faster-whisper small.en",
+ "window_s": [
+  124,
+  4411
+ ],
+ "words_reference": 15086,
+ "words_hypothesis": 14438,
+ "word_disagreement_rate": 0.0872,
+ "substitutions": 361,
+ "deletions": 801,
+ "insertions": 153,
+ "note": "Neither transcript is ground truth. Most differences are fillers (um, uh) that Whisper drops, contractions and names (Jaoude, EddieHub)."
+}

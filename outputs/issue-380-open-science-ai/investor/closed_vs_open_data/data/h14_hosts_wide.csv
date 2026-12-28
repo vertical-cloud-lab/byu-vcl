@@ -1,0 +1,107 @@
+host,group,group_label,2023-06,2024-06,2025-06,live
+academic.oup.com,closed,Subscription publishers and paid databases,,,0.0,0.0
+aflowlib.org,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+alphafold.ebi.ac.uk,open,Open data repositories and databases,,,0.0,0.0
+archive.org,open,Open knowledge commons,0.0,0.0,0.0,0.0
+arxiv.org,open,Preprint servers,0.0,0.0,0.0,0.0
+asmedigitalcollection.asme.org,closed,Subscription publishers and paid databases,0.0,0.0,0.0,0.0
+catalog.data.gov,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+cds.climate.copernicus.eu,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+cellxgene.cziscience.com,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+chemrxiv.org,open,Preprint servers,0.0,0.0,0.0,1.0
+commoncrawl.org,open,Open knowledge commons,0.0,0.0,0.0,0.0
+commons.wikimedia.org,open,Open knowledge commons,0.0,0.0,0.0,0.0
+data.mendeley.com,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+datadryad.org,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+dataverse.harvard.edu,open,Open data repositories and databases,1.0,1.0,,
+eartharxiv.org,open,Preprint servers,0.0,0.0,0.0,0.0
+elifesciences.org,open,Open-access publishers,0.0,0.0,0.0,0.0
+en.wikipedia.org,open,Open knowledge commons,0.0,0.0,0.0,0.0
+engrxiv.org,open,Preprint servers,0.0,0.0,0.0,0.0
+europepmc.org,open,Open data repositories and databases,1.0,1.0,1.0,1.0
+f1000research.com,open,Open-access publishers,1.0,1.0,1.0,1.0
+figshare.com,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+genome.ucsc.edu,open,Open data repositories and databases,0.0,1.0,1.0,1.0
+github.com,hubs,Commercial hubs hosting openly licensed content,0.0,0.0,0.0,1.0
+gitlab.com,hubs,Commercial hubs hosting openly licensed content,0.0,0.0,0.0,0.0
+huggingface.co,hubs,Commercial hubs hosting openly licensed content,0.0,0.0,0.0,0.0
+ieeexplore.ieee.org,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+iopscience.iop.org,closed,Subscription publishers and paid databases,1.0,1.0,1.0,1.0
+jamanetwork.com,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+joss.theoj.org,open,Open-access publishers,0.0,0.0,0.0,0.0
+journals.aps.org,closed,Subscription publishers and paid databases,1.0,1.0,1.0,0.0
+journals.plos.org,open,Open-access publishers,0.0,0.0,0.0,0.0
+journals.sagepub.com,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+karger.com,closed,Subscription publishers and paid databases,0.0,0.0,0.0,0.0
+link.springer.com,closed,Subscription publishers and paid databases,0.0,0.0,1.0,1.0
+materialsproject.org,open,Open data repositories and databases,0.0,,,
+next-gen.materialsproject.org,open,Open data repositories and databases,0.0,0.0,0.0,
+nomad-lab.eu,open,Open data repositories and databases,,0.0,0.0,0.0
+onlinelibrary.wiley.com,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+openalex.org,open,Open data repositories and databases,,,,0.0
+openlibrary.org,open,Open knowledge commons,0.0,0.0,0.0,0.0
+openreview.net,open,Open-access publishers,0.0,0.0,0.0,0.0
+oqmd.org,open,Open data repositories and databases,1.0,1.0,1.0,1.0
+orcid.org,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+osf.io,open,Preprint servers,0.0,0.0,1.0,1.0
+ourworldindata.org,open,Open knowledge commons,0.0,0.0,0.0,0.0
+papers.ssrn.com,open,Preprint servers,0.0,1.0,1.0,1.0
+peerj.com,open,Open-access publishers,0.0,0.0,0.0,0.0
+physionet.org,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+pmc.ncbi.nlm.nih.gov,open,Open data repositories and databases,,1.0,0.0,0.0
+pubchem.ncbi.nlm.nih.gov,open,Open data repositories and databases,0.0,0.0,0.0,1.0
+publications.copernicus.org,open,Open-access publishers,0.0,0.0,0.0,0.0
+pubs.acs.org,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+pubs.aip.org,closed,Subscription publishers and paid databases,0.0,0.0,0.0,0.0
+pubs.rsc.org,closed,Subscription publishers and paid databases,0.0,0.0,0.0,0.0
+scipost.org,open,Open-access publishers,0.0,0.0,1.0,1.0
+stackoverflow.com,hubs,Commercial hubs hosting openly licensed content,1.0,1.0,0.0,
+string-db.org,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+www.academia.edu,closed,Subscription publishers and paid databases,1.0,1.0,1.0,1.0
+www.beilstein-journals.org,open,Open-access publishers,0.0,0.0,0.0,0.0
+www.biomedcentral.com,open,Open-access publishers,0.0,0.0,1.0,0.0
+www.biorxiv.org,open,Preprint servers,0.0,0.0,1.0,1.0
+www.cambridge.org,closed,Subscription publishers and paid databases,0.0,0.0,0.0,0.0
+www.cas.org,closed,Subscription publishers and paid databases,0.0,0.0,0.0,1.0
+www.ccdc.cam.ac.uk,closed,Subscription publishers and paid databases,0.0,0.0,0.0,0.0
+www.cell.com,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+www.crossref.org,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+www.crystallography.net,open,Open data repositories and databases,0.0,0.0,0.0,
+www.degruyterbrill.com,closed,Subscription publishers and paid databases,,0.0,1.0,1.0
+www.earthdata.nasa.gov,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+www.ebi.ac.uk,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+www.elsevier.com,closed,Subscription publishers and paid databases,0.0,1.0,1.0,0.0
+www.emerald.com,closed,Subscription publishers and paid databases,0.0,0.0,1.0,0.0
+www.ensembl.org,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+www.frontiersin.org,open,Open-access publishers,0.0,0.0,0.0,0.0
+www.gbif.org,open,Open data repositories and databases,0.0,0.0,0.0,
+www.gutenberg.org,open,Open knowledge commons,1.0,0.0,0.0,
+www.jmlr.org,open,Open-access publishers,0.0,0.0,0.0,0.0
+www.jstor.org,closed,Subscription publishers and paid databases,0.0,0.0,1.0,1.0
+www.kaggle.com,hubs,Commercial hubs hosting openly licensed content,0.0,0.0,0.0,0.0
+www.mdpi.com,open,Open-access publishers,0.0,0.0,0.0,0.0
+www.medrxiv.org,open,Preprint servers,0.0,0.0,0.0,0.0
+www.nature.com,closed,Subscription publishers and paid databases,0.0,0.0,1.0,1.0
+www.ncbi.nlm.nih.gov,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+www.ncei.noaa.gov,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+www.nejm.org,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+www.openstreetmap.org,open,Open knowledge commons,0.0,0.0,0.0,0.0
+www.preprints.org,open,Preprint servers,0.0,0.0,0.0,0.0
+www.protocols.io,hubs,Commercial hubs hosting openly licensed content,0.0,0.0,0.0,0.0
+www.rcsb.org,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+www.reaxys.com,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+www.researchgate.net,closed,Subscription publishers and paid databases,0.0,0.0,0.0,1.0
+www.researchsquare.com,open,Preprint servers,0.0,0.0,1.0,1.0
+www.scielo.org,open,Open-access publishers,,0.0,0.0,1.0
+www.science.org,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+www.sciencedirect.com,closed,Subscription publishers and paid databases,1.0,1.0,1.0,1.0
+www.scopus.com,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+www.semanticscholar.org,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+www.tandfonline.com,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+www.techrxiv.org,open,Preprint servers,0.0,0.0,1.0,1.0
+www.thelancet.com,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+www.thieme-connect.com,closed,Subscription publishers and paid databases,0.0,0.0,0.0,1.0
+www.uniprot.org,open,Open data repositories and databases,0.0,0.0,0.0,0.0
+www.wikidata.org,open,Open knowledge commons,0.0,0.0,0.0,0.0
+www.worldscientific.com,closed,Subscription publishers and paid databases,0.0,1.0,1.0,1.0
+zenodo.org,open,Open data repositories and databases,0.0,0.0,0.0,0.0

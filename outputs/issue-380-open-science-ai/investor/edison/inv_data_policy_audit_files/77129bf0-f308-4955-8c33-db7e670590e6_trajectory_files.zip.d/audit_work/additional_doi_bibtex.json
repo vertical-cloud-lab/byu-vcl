@@ -1,0 +1,38 @@
+[
+  [
+    "10.48550/arXiv.2508.17661",
+    "@misc{https://doi.org/10.48550/arxiv.2508.17661,\n  doi = {10.48550/ARXIV.2508.17661},\n  url = {https://arxiv.org/abs/2508.17661},\n  author = {Lee, Minhyeong and Hwang, Suyoung and Moon, Seunghyun and Nah, Geonho and Koh, Donghyun and Cho, Youngjun and Park, Johyun and Yoo, Hojin and Park, Jiho and Choi, Haneul and Moon, Sungbin and Hwang, Taehoon and Kim, Seungwon and Kim, Jaeyeong and Kim, Seongjun and Jung, Juneau},\n  keywords = {Artificial Intelligence (cs.AI), Machine Learning (cs.LG), Neural and Evolutionary Computing (cs.NE), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {Spacer: Towards Engineered Scientific Inspiration},\n  publisher = {arXiv},\n  year = {2025},\n  copyright = {Creative Commons Attribution Non Commercial No Derivatives 4.0 International}\n}"
+  ],
+  [
+    "10.1080/19420862.2025.2598093",
+    "@article{Grace_2025, title={Engineering multispecific antibodies with complete killing selectivity through the closed-loop integration of machine learning and high-throughput experimentation}, volume={17}, ISSN={1942-0870}, url={http://dx.doi.org/10.1080/19420862.2025.2598093}, DOI={10.1080/19420862.2025.2598093}, number={1}, journal={mAbs}, publisher={Informa UK Limited}, author={Grace, Justin and Colin, Pierre-Yves and Foxler, Dan and Haynes, Winston and Howsham, Catherine and Kassimatis, Leo and Mavrogonatou, Lida and Mighell, Rebecca and McClory, James and Mullin, Michael and Ogola, Tom and Townsend, Alex and Ravi, Sujata and Wossnig, Leo and van Heeke, Gino}, year={2025}, month=Dec }"
+  ],
+  [
+    "10.64898/2026.03.10.710952",
+    "@article{Wang_2026, title={Learning the All-Atom Equilibrium Distribution of Biomolecular Interactions at Scale}, url={http://dx.doi.org/10.64898/2026.03.10.710952}, DOI={10.64898/2026.03.10.710952}, publisher={openRxiv}, author={Wang, Yusong and Xu, Youjun and Li, Wentao and Yu, Haoyu and Tan, Wenjuan and Li, Shaoning and Huang, Qiaojing and Chen, Nanjun and Wu, Xuan and Wu, Qilong and Liu, Kai}, year={2026}, month=Mar }"
+  ],
+  [
+    "10.1038/s41467-025-59812-0",
+    "@article{Zhong_2025, title={Towards global reaction feasibility and robustness prediction with high throughput data and bayesian deep learning}, volume={16}, ISSN={2041-1723}, url={http://dx.doi.org/10.1038/s41467-025-59812-0}, DOI={10.1038/s41467-025-59812-0}, number={1}, journal={Nature Communications}, publisher={Springer Science and Business Media LLC}, author={Zhong, Haowen and Liu, Yilan and Sun, Haibin and Liu, Yuru and Zhang, Rentao and Li, Baochen and Yang, Yi and Huang, Yuqing and Yang, Fei and Mak, Frankie S. and Foo, Klement and Lin, Sen and Yu, Tianshu and Wang, Peng and Wang, Xiaoxue}, year={2025}, month=May }"
+  ],
+  [
+    "10.1038/s42256-025-01148-x",
+    "@article{Karimzadeh_2025, title={A multimodal cell-free RNA language model for liquid biopsy applications}, volume={7}, ISSN={2522-5839}, url={http://dx.doi.org/10.1038/s42256-025-01148-x}, DOI={10.1038/s42256-025-01148-x}, number={12}, journal={Nature Machine Intelligence}, publisher={Springer Science and Business Media LLC}, author={Karimzadeh, Mehran and Sababi, Aiden M. and Momen-Roknabadi, Amir and Chen, Nae-Chyun and Cavazos, Taylor B. and Sekhon, Sukh and Wang, Jieyang and Hanna, Rose and Huang, Alice and Nguyen, Dang and Chen, Selina and Lam, Ti and Chau, Kimberly H. and Hartwig, Anna and Fish, Lisa and Li, Helen and Behsaz, Babak and Hormozdiari, Fereydoun and Alipanahi, Babak and Goodarzi, Hani}, year={2025}, month=Dec, pages={1927–1938} }"
+  ],
+  [
+    "10.1038/s41592-024-02272-z",
+    "@article{Ahdritz_2024, title={OpenFold: retraining AlphaFold2 yields new insights into its learning mechanisms and capacity for generalization}, volume={21}, ISSN={1548-7105}, url={http://dx.doi.org/10.1038/s41592-024-02272-z}, DOI={10.1038/s41592-024-02272-z}, number={8}, journal={Nature Methods}, publisher={Springer Science and Business Media LLC}, author={Ahdritz, Gustaf and Bouatta, Nazim and Floristean, Christina and Kadyan, Sachin and Xia, Qinghui and Gerecke, William and O’Donnell, Timothy J. and Berenberg, Daniel and Fisk, Ian and Zanichelli, Niccolò and Zhang, Bo and Nowaczynski, Arkadiusz and Wang, Bei and Stepniewska-Dziubinska, Marta M. and Zhang, Shang and Ojewole, Adegoke and Guney, Murat Efe and Biderman, Stella and Watkins, Andrew M. and Ra, Stephen and Lorenzo, Pablo Ribalta and Nivon, Lucas and Weitzner, Brian and Ban, Yih-En Andrew and Chen, Shiyang and Zhang, Minjia and Li, Conglong and Song, Shuaiwen Leon and He, Yuxiong and Sorger, Peter K. and Mostaque, Emad and Zhang, Zhao and Bonneau, Richard and AlQuraishi, Mohammed}, year={2024}, month=May, pages={1514–1524} }"
+  ],
+  [
+    "10.1073/pnas.2408737122",
+    "@article{Sevgen_2025, title={ProT-VAE: Protein Transformer Variational AutoEncoder for functional protein design}, volume={122}, ISSN={1091-6490}, url={http://dx.doi.org/10.1073/pnas.2408737122}, DOI={10.1073/pnas.2408737122}, number={41}, journal={Proceedings of the National Academy of Sciences}, publisher={National Academy of Sciences}, author={Sevgen, Emre and Moller, Joshua and Lange, Adrian and Parker, John and Quigley, Sean and Mayer, Jeff and Srivastava, Poonam and Gayatri, Sitaram and Hosfield, David and Dilks, Clayton and Buchanan, Claire and Speltz, Thomas and Korshunova, Maria and Livne, Micha and Gill, Michelle and Ranganathan, Rama and Costa, Anthony B. and Ferguson, Andrew L.}, year={2025}, month=Oct }"
+  ],
+  [
+    "10.5281/zenodo.16943244",
+    "@misc{https://doi.org/10.5281/zenodo.16943244,\n  doi = {10.5281/ZENODO.16943244},\n  url = {https://zenodo.org/doi/10.5281/zenodo.16943244},\n  author = {{Exai Bio Inc.}},\n  title = {Datasets accompanying A multi-modal cell-free RNA language model for liquid biopsy applications},\n  publisher = {Zenodo},\n  year = {2025},\n  copyright = {Creative Commons Attribution Non Commercial No Derivatives 4.0 International}\n}"
+  ],
+  [
+    "10.5281/zenodo.12920294",
+    "@misc{https://doi.org/10.5281/zenodo.12920294,\n  doi = {10.5281/ZENODO.12920294},\n  url = {https://zenodo.org/doi/10.5281/zenodo.12920294},\n  author = {Zhong, Haowen},\n  title = {Data for Towards Global Feasibility Prediction and Robustness Estimation of Organic Chemical Reactions with High Throughput Experimentation Data and Bayesian Deep Learning},\n  publisher = {ChemLex},\n  year = {2024},\n  copyright = {Creative Commons Attribution Non Commercial 4.0 International}\n}"
+  ]
+]

@@ -1,0 +1,305 @@
+Model,Organization,Publication date,Domain,Task,Training dataset,Dataset size notes,Organization categorization,Country (of organization),Model accessibility,Open model weights?,Training code accessibility,Accessibility notes,Link,Notability criteria
+WeatherNext 3,"Google DeepMind,Google Research",2026-09-03,Earth science,Weather forecasting,ERA5,,"Industry,Industry","United States of America,United States of America",Hosted access (no API),No,,"""integrated across Search, Gemini, Maps, Google Maps Platform, and Cloud.""","https://arxiv.org/abs/2609.03582 
+
+https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-weathernext-3/ ","Significant use,Discretionary,SOTA improvement"
+OpenEvidence Darwin,OpenEvidence,2026-09-03,"Language,Medicine","Language modeling/generation,Question answering,Medical diagnosis",,,,,API access,No,,"Available by application only, citing dual-use concerns.",https://www.openevidence.com/blog/model-family,SOTA improvement
+EXAONE Path 2.0,LG AI Research,2025-07-09,"Vision,Medicine","Cancer diagnosis,Image classification,Medical diagnosis",Unspecified unreleased,"""EXAONE Path 2.0 is trained on 37,195 Formalin-Fixed, Paraffin-Embedded (FFPE) Hematoxylin and Eosin (H&E) stained WSIs. These WSIs generate 144,450 image-label pairs across 16 training tasks, with each WSI contributing multiple labels corresponding to different prediction objectives including cancer subtyping, tissue classification, and biomarker prediction.""
+
+""gigapixel scale""
+
+""In the first curriculum stage, we apply 256×256 DINO loss to the first-stage ViT and 1024×1024 DINO loss to the second-stage ViT""
+
+unknown number of epochs or training steps",Industry,South Korea,Open weights (non-commercial),Yes,Unreleased,"EXAONEPath AI Model License Agreement 1.0 - NC
+https://huggingface.co/LGAI-EXAONE/EXAONE-Path-2.0",https://arxiv.org/abs/2507.06639,SOTA improvement
+FGN,Google DeepMind,2025-06-12,Earth science,Weather forecasting,ERA5,,Industry,United States of America,Unreleased,No,Unreleased,,https://arxiv.org/abs/2506.10772v1,SOTA improvement
+CHAI-1,Chai discovery,2024-10-15,Biology,"Protein folding prediction,Protein-ligand contact prediction","PDB (Protein Data Bank), AlphaFold database (AFDB)",,Industry,United States of America,Open weights (non-commercial),Yes,Open (non-commercial),https://github.com/chaidiscovery/chai-lab?tab=License-1-ov-file,"https://www.chaidiscovery.com/blog/introducing-chai-1
+https://www.biorxiv.org/content/10.1101/2024.10.10.615955v2",SOTA improvement
+o1-preview,OpenAI,2024-09-12,"Language,Mathematics,Biology","Code generation,Language modeling/generation,Quantitative reasoning,Chat,Question answering,Translation",Unspecified unreleased,,Industry,United States of America,API access,No,Unreleased,,https://openai.com/index/introducing-openai-o1-preview/,"SOTA improvement,Significant use"
+Harrison.rad.1,Harrison.ai,2024-09-05,"Vision,Medicine,Language,Multimodal","Visual question answering,Medical diagnosis",Unspecified unreleased,,Industry,Australia,Unreleased,No,Unreleased,,https://harrison.ai/news/harrison-ai-launches-world-leading-ai-model-to-transform-healthcare/,SOTA improvement
+AlphaProteo,Google DeepMind,2024-09-05,Biology,"Protein generation,Proteins",PDB (Protein Data Bank),,Industry,United States of America,Unreleased,No,Unreleased,,https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaproteo-generates-novel-proteins-for-biology-and-health-research/AlphaProteo2024.pdf,Historical significance
+ESM3 (98B),"EvolutionaryScale,University of California (UC) Berkeley",2024-06-25,Biology,Protein generation,ESM3 Dataset, 771 billion tokens,"Industry,Academia","United States of America,United States of America",Unreleased,No,Unreleased,only small version released,https://www.evolutionaryscale.ai/blog/esm3-release ,Historical significance
+AlphaFold 3,"Google DeepMind,Isomorphic Labs",2024-05-08,Biology,"Protein folding prediction,Antibody property prediction,Protein-ligand contact prediction,RNA structure prediction,Protein interaction prediction",PDB (Protein Data Bank),"from https://www.biorxiv.org/content/10.1101/2024.11.19.624167v2.full.pdf
+""As a comparison AlphaFol3 trained a similar architecture for nearly 150k steps with a batch size of 256""
+
+from supplementary materials ""The model is trained with a batch size of 256""
+
+150000 steps * 256 sequences per batch * 384 tokens per batch [at initial training stage, Table 6, supplementary materials] = 14 745 600 000 tokens
+
+from supplementary materials Table 6 fine-tuning took exactly the same amount of GPU-hours -> the entire amount of training tokens is 14 745 600 000 * 2 = 29491200000
+","Industry,Industry","United States of America,United Kingdom",Open weights (non-commercial),Yes,Unreleased,"Inference code CC-BY-NC-SA 4.0
+weights - permissions given after approval (only non-commercial use)
+
+""AlphaFold 3 will be available as a non-commercial usage only server at https://www.alphafoldserver.com, with restrictions on allowed ligands and covalent modifications. Pseudocode describing the algorithms is available in the Supplementary Information. Code is not provided""",https://www.nature.com/articles/s41586-024-07487-w,SOTA improvement
+GenCast,Google DeepMind,2024-05-01,Earth science,Weather forecasting,ERA5,"Stage 1:  2 million training steps. batch size 32 
+Stage 2: 64 000 further training steps.  batch size 32 ",Industry,United States of America,Open weights (non-commercial),Yes,Open source,"Apache 2.0 for training and inference code
+https://github.com/google-deepmind/graphcast
+
+CC BY-NC-SA 4.0 for weights",https://arxiv.org/abs/2312.15796,SOTA improvement
+GNoME for crystal discovery,Google DeepMind,2023-11-29,Materials science,Crystal discovery,,"""Initial models are trained on a snapshot of the Materials Project from 2018 of approximately 69,000 materials""",Industry,United States of America,Unreleased,No,Unreleased,,https://www.nature.com/articles/s41586-023-06735-9,Historical significance
+GraphCast,Google DeepMind,2023-11-14,Earth science,Weather forecasting,ERA5,,Industry,United States of America,Open weights (non-commercial),Yes,Open source,"Apache 2 for training and inference code
+https://github.com/google-deepmind/graphcast
+
+CC BY-NC-SA 4.0 for weights","https://www.science.org/doi/epdf/10.1126/science.adi2336
+
+https://arxiv.org/abs/2212.12794",SOTA improvement
+RoseTTAFold All-Atom (RFAA),"University of Washington,Seoul National University,University of Sheffield",2023-10-09,Biology,"Protein folding prediction,Proteins","PDB (Protein Data Bank),Cambridge Structural Dataset","Datasets:
+121,800 + 112,546 + 12,689 = 247,035
+
+""All examples were cropped to have 256 tokens during the initial stages of training and 375 tokens during fine-tuning.""
+
+247035 * 256 =63,240,960 tokens","Academia,Academia,Academia","United States of America,South Korea,United Kingdom",Open weights (unrestricted),Yes,Open source,MIT-like license. inference code + training hyperparams: https://github.com/baker-laboratory/RoseTTAFold-All-Atom?tab=License-1-ov-file#readme,https://www.biorxiv.org/content/10.1101/2023.10.09.561603v1,SOTA improvement
+AlphaMissense,Google DeepMind,2023-09-22,Biology,"Protein pathogenicity prediction,Protein folding prediction,Proteins","MGnify,UniRef90","7800000 samples - size of training dataset (see Table S4 in supplementary materials)
++1,345,605 variants for fine-tuning (but less could be used)  see Table S1
+
+around 9000000 samples is quite confident estimation",Industry,United States of America,Unreleased,No,Open source,"Apache for code. weights not released
+https://github.com/google-deepmind/alphamissense",https://www.science.org/doi/10.1126/science.adg7492,SOTA improvement
+PeptideBERT,Carnegie Mellon University (CMU),2023-08-28,Biology,"Proteins,Protein property prediction",,"Pretraining:
+217,000,000 sequences × 100 residues = 2.17 × 10¹⁰ tokens
+
+Fine-tuning sequences:
+9,316 + 29,892 + 17,185 = 56,393 sequences
+56,393 × 100 residues = 5.64 × 10⁶ tokens
+
+Total tokens:
+2.17 × 10¹⁰ + 5.64 × 10⁶ ≈ 2.17 × 10¹⁰",Academia,United States of America,Open weights (unrestricted),Yes,Open source,"MIT (models, training, inference): https://github.com/ChakradharG/PeptideBERT ",https://arxiv.org/abs/2309.03099,SOTA improvement
+GGNN,"Westlake University,Tsinghua University,Toyota Technological Institute at Chicago",2023-08-05,Biology,"Proteins,Protein interaction prediction,Protein protein binding affinity prediction,Protein representation learning",,,"Academia,Academia,Academia","China,China,United States of America",Unreleased,No,Open source,"MIT license
+https://github.com/smiles724/GNN-Bottleneck",https://www.nature.com/articles/s42003-023-05133-1,SOTA improvement
+xTrimoPGLM -100B,"Tsinghua University,BioMap Research",2023-07-06,Biology,"Proteins,Protein or nucleotide language model (pLM/nLM),Protein generation",UniRef50,~24M protein sequences,"Academia,Industry","China,China",Unreleased,No,Unreleased,,https://www.biorxiv.org/content/10.1101/2023.07.05.547496v4,"SOTA improvement,Training cost"
+Pangu-Weather,Huawei,2023-07-05,Earth science,Weather forecasting,ERA5,"""We used a single point in time for both input and output. The time resolution
+of the ERA5 data is 1 h; in the training subset (1979–2017), there were
+as many as 341,880 time points, the amount of training data in one
+epoch... We fed all included weather variables, including 13 layers of upper-air
+variables and the surface variables""
+
+341,880 is the number of hours in ~40 years. But there's lots of data for each hour.",Industry,China,Open weights (non-commercial),Yes,Unreleased,"Models and code here: https://github.com/198808xc/Pangu-Weather 
+
+Commercial use forbidden","https://www.nature.com/articles/s41586-023-06185-3, https://www.huaweicloud.com/intl/en-us/news/20230707180809498.html,
+https://www.huawei.com/en/news/2023/7/pangu-ai-model-nature-publish",SOTA improvement
+HyenaDNA,"Stanford University,Harvard University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),University of Montreal / Université de Montréal",2023-06-27,Biology,Protein or nucleotide language model (pLM/nLM),Human Reference Genome (GRCh38/hg38),"Human genome is ~3.2B nucleotide pairs, 14 and X are ~101M and 154M respectively. Largest run sees 2T tokens, which implies ~679 epochs.","Academia,Academia,Academia,Academia","United States of America,United States of America,Canada,Canada",Open weights (restricted use),Yes,Open source,"BSD 3-Clause License for weights (prohibits others from using the name of the copyright holder)
+https://huggingface.co/LongSafari/hyenadna-large-1m-seqlen-hf
+
+training code: Apache 2.0
+https://github.com/HazyResearch/hyena-dna",https://arxiv.org/abs/2306.15794,SOTA improvement
+Med-PaLM 2,"Google Research,DeepMind",2023-05-16,"Medicine,Language",Question answering,MultiMedQA,"Dataset Count Mixture ratio
+MedQA 10,178 37.5%
+MedMCQA 182,822 37.5%
+LiveQA 10 3.9%
+MedicationQA 9 3.5%
+HealthSearchQA 45 17.6%
+
+MedMCQA (https://proceedings.mlr.press/v174/pal22a/pal22a.pdf, Table 2) has on average 12.77+ 2.69+67.52 = 82.98 tokens per datapoint","Industry,Industry","United States of America,United Kingdom",Unreleased,No,Unreleased,,https://arxiv.org/abs/2305.09617,SOTA improvement
+LEP-AD,"King Abdullah University of Science and Technology (KAUST),Karolinska Institute",2023-03-15,Biology,"Proteins,Protein interaction prediction,Drug discovery,Protein-ligand binding affinity prediction",,"Largest dataset appears to be STITCH, at 1244420 drug-target pairs.","Academia,Academia","Saudi Arabia,Sweden",Unreleased,No,Open (non-commercial),https://github.com/adaga06/LEP-AD unclear license,https://www.biorxiv.org/content/10.1101/2023.03.14.532563v1.full.pdf,SOTA improvement
+ProteinDT,"University of California (UC) Berkeley,California Institute of Technology,University of Toronto,University of Wisconsin Madison,Texas A&M,Nvidia,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",2023-02-09,"Biology,Language","Proteins,Protein representation learning,Protein generation,Protein design",UniProtKB,"Total amino acids: 197,000,000 residues
+
+Final calculation: 1.97 × 10⁸ datapoints
+
+Value = 197,000,000 = 1.97e8","Academia,Academia,Academia,Academia,Academia,Industry,Academia","United States of America,United States of America,Canada,United States of America,United States of America,United States of America,Canada",Open weights (unrestricted),Yes,Open source,"MIT license
+https://github.com/chao1224/ProteinDT",https://arxiv.org/abs/2302.04611,SOTA improvement
+Ankh_large,"Technical University of Munich,Columbia University",2023-01-16,Biology,"Protein generation,Proteins,Protein or nucleotide language model (pLM/nLM),Protein contact and distance prediction,Protein classification,Protein localization prediction,Protein fold classification",UniRef50,"Pretrained over UniRef50; 45M proteins and 14B amino acids, per Table 2
+
+952B tokens from Table 9 at:
+https://www.biorxiv.org/content/10.1101/2023.07.05.547496v1
+(This is total tokens over multiple epochs)","Academia,Academia","Germany,United States of America",Open weights (non-commercial),Yes,Unreleased,"cc non-commercial:
+https://github.com/agemagician/Ankh/blob/main/LICENSE.md
+
+cc-by-nc for weigths:
+https://huggingface.co/ElnaggarLab/ankh-large
+",https://arxiv.org/abs/2301.06568,SOTA improvement
+Nucleotide Transformer,"Nvidia,Technical University of Munich,InstaDeep",2023-01-15,Biology,"Protein or nucleotide language model (pLM/nLM),Nucleotide generation","Human Reference Genome (GRCh38/hg38),1000 Genomes Project","Largest dataset is the 1000 Genome dataset, with 3202 genomes for a total of 20.5 trillion nucleotides. However, for each dataset training was run until the model saw 300B tokens.","Industry,Academia,Industry","United States of America,Germany,United Kingdom",Open weights (non-commercial),Yes,Unreleased,"Attribution-NonCommercial-ShareAlike 4.0 International license
+https://github.com/instadeepai/nucleotide-transformer
+
+In this repository, you will find the following:
+
+Inference code for our models
+Pre-trained weights for all 9 NT models and 2 SegmentNT models
+Instructions for using the code and pre-trained models",https://www.biorxiv.org/content/10.1101/2023.01.11.523679v1.full.pdf,SOTA improvement
+CaLM,University of Oxford,2022-12-19,Biology,"Protein or nucleotide language model (pLM/nLM),Protein embedding,Protein property prediction,Protein localization prediction",European Nucleotide Archive (ENA),"""a dataset of 9M non-redundant and diverse cDNA sequences identified from whole-genome sequencing""
+
+""Gradients were accumulated to an effective batch size of 1,000 examples, or approximately 256,000 tokens. ""
+
+9000000*256000/1000=2304000000 tokens",Academia,United Kingdom,Unreleased,No,Open source,"BSD-3-Clause license
+https://github.com/oxpig/CaLM",https://www.biorxiv.org/content/10.1101/2022.12.15.519894v1.full.pdf,SOTA improvement
+TranceptEve,"University of Oxford,Harvard Medical School",2022-12-10,Biology,"Proteins,Protein pathogenicity prediction",ProteinGym,,"Academia,Academia","United Kingdom,United States of America",Unreleased,No,Unreleased,https://www.pascalnotin.com/publication/trancepteve/,https://www.biorxiv.org/content/10.1101/2022.12.07.519495v1,SOTA improvement
+Galactica,Meta AI,2022-11-16,"Language,Biology","Language modeling,Question answering,Mathematical reasoning,Medical diagnosis,Language modeling/generation",Galactica Corpus,"""Total dataset size = 106 billion tokens""",Industry,United States of America,Open weights (non-commercial),Yes,Unreleased,"cc-by-nc (non-commercial): https://huggingface.co/facebook/galactica-120b 
+
+repo but no training code: https://github.com/paperswithcode/galai/blob/main/README.md ",https://arxiv.org/abs/2211.09085,SOTA improvement
+GenSLM,"University of Chicago,Nvidia,Harvard University,Cerebras Systems,Technical University of Munich,California Institute of Technology",2022-10-11,Biology,Protein or nucleotide language model (pLM/nLM),"SARS-CoV-2 genome dataset,BV-BRC","110,000,000 sequences * 512 tokens/sequence = 56,320,000,000 tokens (5.6e10)","Academia,Industry,Academia,Industry,Academia,Academia","United States of America,United States of America,United States of America,United States of America,Germany,United States of America",Open weights (unrestricted),Yes,Open source,"MIT license
+https://github.com/ramanathanlab/genslm",https://www.biorxiv.org/content/biorxiv/early/2022/10/11/2022.10.10.511571.full.pdf,SOTA improvement
+DiffDock,Massachusetts Institute of Technology (MIT),2022-10-04,Biology,Proteins,PDB (Protein Data Bank),"""We employ the time-split of PDBBind proposed by Stark et al. [2022] with 17k complexes from 2018 or earlier for training/validation and 363 test structures from 2019 with no ligand overlap with the training complexes""",Academia,United States of America,Open weights (unrestricted),Yes,Open source,"MIT license
+https://github.com/gcorso/DiffDock","https://arxiv.org/abs/2210.01776, https://docs.nvidia.com/bionemo-framework/latest/models/diffdock.html",SOTA improvement
+OmegaPLM,"Massachusetts Institute of Technology (MIT),Westlake University",2022-07-22,Biology,"Proteins,Protein folding prediction",UniRef50,"Number of sequences: 35 x 10^6
+Sequence length: 512
+Total data points: 35 x 10^6 x 512 = 1.792 x 10^10 tokens
+
+First stage crop size: 256
+First stage data points: 35 x 10^6 x 256 = 8.96 x 10^9 tokens
+
+Additional structural data: ~110,000 sequences = 7.68 x 10^7 tokens
+
+Final estimate: 8.96 x 10^9 tokens","Academia,Academia","United States of America,China",Unreleased,No,Unreleased,,https://www.biorxiv.org/content/10.1101/2022.07.21.500999v1,Historical significance
+ESM2-15B,"Meta AI,New York University (NYU),Stanford University,Massachusetts Institute of Technology (MIT)",2022-07-21,Biology,"Proteins,Protein or nucleotide language model (pLM/nLM),Protein folding prediction",UniRef50,"Section A.1.1:
+""This allowed ESM-2 models to train on over 60M protein sequences.""
+
+Average protein sequence is 200 tokens, per https://epoch.ai/blog/biological-sequence-models-in-the-context-of-the-ai-directives#fn:4 
+60M * 200 = 12B tokens
+
+Epochs: 15B model used 270k steps at 3.2M token batch size
+270k * 3.2M / 12B = 72","Industry,Academia,Academia,Academia","United States of America,United States of America,United States of America,United States of America",Open weights (unrestricted),Yes,Unreleased,"MIT weights, CC BY 4.0 data
+https://github.com/facebookresearch/esm?tab=readme-ov-file#available-esmssd
+
+may just be inference code in the repo^","https://www.science.org/doi/abs/10.1126/science.ade2574
+https://www.biorxiv.org/content/10.1101/2022.07.20.500902v2",SOTA improvement
+ProGen2-xlarge,"Salesforce Research,Columbia University,Johns Hopkins University",2022-06-27,Biology,"Proteins,Protein generation,Protein or nucleotide language model (pLM/nLM)","UniRef90,BFD30",350B from Table 9 https://www.biorxiv.org/content/10.1101/2023.07.05.547496v1,"Industry,Academia,Academia","United States of America,United States of America,United States of America",Open weights (unrestricted),Yes,Unreleased,"BSD license (permissive)
+https://github.com/salesforce/progen?tab=BSD-3-Clause-1-ov-file#readme",https://arxiv.org/abs/2206.13517,SOTA improvement
+Tranception,"University of Oxford,Harvard Medical School,Cohere",2022-05-27,Biology,"Proteins,Protein pathogenicity prediction",UniRef100,"Total tokens = Number of Sequences × Average Sequence Length
+249,000,000 × 300 = 74,700,000,000 ≈ 7.5 × 10¹⁰ tokens","Academia,Academia,Industry","United Kingdom,United States of America,Canada",Open weights (unrestricted),Yes,Open source,"MIT license
+
+https://github.com/OATML-Markslab/Tranception
+
+https://huggingface.co/OATML-Markslab/Tranception_Large",https://arxiv.org/abs/2205.13760,SOTA improvement
+BERT-RBP,Waseda University,2022-04-07,Biology,"Proteins,Protein interaction prediction,RNA-Protein interaction prediction",RBPSuite,"RBPs: 154
+Sequences per RBP: 15,000
+Total sequences = 154 × 15,000 = 2,310,000
+Tokens per sequence = 34
+Total tokens = 2,310,000 × 34 = 78,540,000
+Final estimate: 7.8 × 10⁷ tokens",Academia,Japan,Open weights (non-commercial),Yes,Open (non-commercial),"No clear license: https://github.com/kkyamada/bert-rbp
+
+train script: https://github.com/kkyamada/bert-rbp/blob/master/examples/run_finetune.py 
+
+data also doesn't have a clear license: http://www.csbio.sjtu.edu.cn/bioinf/RBPsuite/dataset_new.html",https://academic.oup.com/bioinformaticsadvances/article/2/1/vbac023/6564689,SOTA improvement
+MegaSyn,Collaborations Pharmaceuticals,2022-03-07,Medicine,Drug discovery,ChEMBL,,Industry,United States of America,Hosted access (no API),No,Unreleased,"""We can use MegaSyn in fee for service work for you.
+We can provide an annual license for you to access this software on your own server.
+We provide maintenance and customization options.""
+https://www.collaborationspharma.com/megasyn",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9544280/,Historical significance
+FourCastNet,"Nvidia,NERSC, Lawrence Berkeley National Laboratory,University of Michigan,Rice University,California Institute of Technology,Purdue University",2022-02-22,Earth science,Weather forecasting,ERA5,""" The model is pre-trained using a cosine learning-rate schedule with a starting learning rate `1 for 80 epochs. Following the pre-training, the model is fine-tuned for a further 50 epochs""
+
+""The training dataset consists of
+54020 samples while the validation dataset contains 2920 samples""
+
+Global batch size 64
+Patch size p × p 8 × 8","Industry,Government,Academia,Academia,Academia,Academia","United States of America,United States of America,United States of America,United States of America,United States of America,United States of America",Unreleased,No,Unreleased,,https://arxiv.org/abs/2202.11214,SOTA improvement
+ProteinBERT,"Hebrew University of Jerusalem,Ben-Gurion University of the Negev,Deep Trading",2022-02-10,Biology,"Proteins,Protein generation,Protein representation learning",UniRef90,"Number of proteins: 106,000,000
+Average protein length: 300 amino acids
+
+Total unique tokens = 106,000,000 × 300 = 31,800,000,000 ≈ 3.2e10 tokens","Academia,Academia,Industry","Israel,Israel,United States of America",Open weights (unrestricted),Yes,Open source,"MIT license
+
+https://github.com/nadavbra/protein_bert",https://academic.oup.com/bioinformatics/article/38/8/2102/6502274,SOTA improvement
+OntoProtein,Zhejiang University (ZJU),2022-01-23,"Biology,Language","Proteins,Protein or nucleotide language model (pLM/nLM),Protein interaction prediction,Protein function prediction,Protein representation learning",ProteinKG25,"Data Summary:
+- Protein tokens: 488,000 × 300 = 1.464 × 10^8
+- GO term tokens: 612,483 × 20 = 1.224966 × 10^7
+- Knowledge graph triples: 4,990,097
+Total: (1.464 × 10^8 + 1.224966 × 10^7 + 4.99 × 10^6) ≈ 1.626 × 10^8 data points",Academia,China,Open weights (unrestricted),Yes,Open source,"MIT license
+https://github.com/zjunlp/OntoProtein
+
+unclear license
+https://huggingface.co/zjunlp/OntoProtein",https://openreview.net/pdf?id=yfe1VMYAXa4,SOTA improvement
+AbLang (heavy sequences),University of Oxford,2022-01-22,Biology,"Proteins,Antibody property prediction,Protein or nucleotide language model (pLM/nLM)",Observed Antibody Space (OAS) database,"Heavy Chain: 14,126,724 sequences × 160 residues = 2,260,275,840 datapoints
+Light Chain: 187,068 sequences × 160 residues = 29,930,880 datapoints
+Total: 2,260,275,840 + 29,930,880 = 2,290,206,720 datapoints (2.29B)",Academia,United Kingdom,Open weights (unrestricted),Yes,Unreleased," BSD-3-Clause license
+https://github.com/oxpig/AbLang
+
+AbLang is a python package",https://academic.oup.com/bioinformaticsadvances/article/2/1/vbac046/6609807,SOTA improvement
+Eve,"Harvard Medical School,University of Oxford",2021-10-27,Biology,"Protein pathogenicity prediction,Proteins",UniRef100,,"Academia,Academia","United States of America,United Kingdom",Unreleased,No,Open source,"The model code is available at https://github.com/OATML-Markslab/EVE
+MIT license",https://www.nature.com/articles/s41586-021-04043-8#change-history,SOTA improvement
+AlphaFold-Multimer,"Google DeepMind,DeepMind",2021-10-04,Biology,"Protein folding prediction,Proteins",PDB (Protein Data Bank),"See: https://www.rcsb.org/stats/growth/growth-released-structures for 2018
+
+""We train the model to convergence (approximately 10M samples, for 2 weeks) across 128 TPUv3 cores with a batch size of 1 per TPU core. Then we halve the learning rate and double the number of sequences fed into the MSA stack before running two separate fine-tuning stages (one further day of training each)""
+
+10000000/147328 ~ 68 epochs","Industry,Industry","United States of America,United Kingdom",Open weights (unrestricted),Yes,Unreleased,"While the AlphaFold code is licensed under the Apache 2.0 License, the AlphaFold parameters and CASP15 prediction data are made available under the terms of the CC BY 4.0 license
+
+https://github.com/google-deepmind/alphafold",https://www.biorxiv.org/content/10.1101/2021.10.04.463034v1,"Highly cited,SOTA improvement"
+DNABERT,Northeastern University,2021-08-15,Biology,Protein or nucleotide language model (pLM/nLM),Human Reference Genome (GRCh38/hg38),"The human genome is around 3 billion base pairs (https://useast.ensembl.org/Homo_sapiens/Info/Annotation).
+The authors use both non-overlapping sampling and random sampling from a human genome, though the source is unspecified.",Academia,United States of America,Open weights (unrestricted),Yes,Open source,"Apache 2.0, code and weights: https://github.com/jerryji1993/DNABERT",https://academic.oup.com/bioinformatics/article/37/15/2112/6128680,SOTA improvement
+Fold2Seq,"IBM,Texas A&M",2021-06-24,Biology,"Proteins,Protein generation,Protein inverse folding,Protein fold classification",CATH,"""Training set includes 45995 proteins belonging to a total of 971 folds""","Industry,Academia","United States of America,United States of America",Unreleased,No,Open source,"Apache 2.0 
+
+https://github.com/IBM/fold2seq",https://arxiv.org/abs/2106.13058,SOTA improvement
+MedBERT,"Peng Cheng Laboratory,University of Texas at Houston",2021-05-20,Medicine,"Medical diagnosis,Text classification,Prediction of hospital stay duration,Prediction of diabetic heart failure (DHF),Prediction of onset of pancreatic cancer (PaCa)",Cerner Health Facts,"data about 28M patients
+""Our pretraining cohort for Med-BERT is consisting of 28 million
+patients extracted from Cerner""","Academia,Academia","China,United States of America",Unreleased,No,Open source,"Apache 2
+https://github.com/ZhiGroup/Med-BERT
+training guide: https://github.com/ZhiGroup/Med-BERT/tree/master/Pretraining%20Code 
+
+""Initially we really hoped to share our models but unfortunately, the pre-trained models are no longer sharable. According to SBMI Data Service Office: ""Under the terms of our contracts with data vendors, we are not permitted to share any of the data utilized in our publications, as well as large models derived from those data.""",https://www.nature.com/articles/s41746-021-00455-y,SOTA improvement
+ProtT5-XL-U50,"Technical University of Munich,Med AI Technology,Nvidia,Oak Ridge National Laboratory,Google,Seoul National University",2021-05-04,Biology,"Proteins,Protein or nucleotide language model (pLM/nLM),Protein contact and distance prediction",UniRef50,,"Academia,Industry,Government,Industry,Academia","Germany,China,United States of America,United States of America,United States of America,South Korea",Open weights (non-commercial),Yes,Unreleased,"Academic Free License v3.0 License
+https://huggingface.co/Rostlab/prot_t5_xl_uniref50
+
+It seems that there is no training code here, only inference and fine-tuning
+https://github.com/agemagician/ProtTrans",https://www.biorxiv.org/content/10.1101/2020.07.12.199554v3.full.pdf,"Highly cited,SOTA improvement"
+ProtBERT-BFD,"Technical University of Munich,Nvidia,Seoul National University,Google,Oak Ridge National Laboratory,Med AI Technology",2021-05-04,Biology,"Proteins,Protein or nucleotide language model (pLM/nLM)",BFD (Big Fantastic Dataset),"""ProtBERT-BFD (420M parameters) saw around 27B proteins during pre-training"" 
+
+Table 1: BFD has 2122M proteins, 393B amino acids, 572 GB
+Suggests average amino acid length of 185
+
+Implies 27B * 185 = 5T amino acids seen in training
+
+However, Table 2 suggests number of tokens (amino acids) seen in training was:
+(512*32768*800k) + (2048*6144*200k) = 15.9T amino acids in training
+
+Geometric mean = 8.9T","Academia,Industry,Academia,Industry,Government","Germany,United States of America,South Korea,United States of America,United States of America,China",Open weights (unrestricted),Yes,Unreleased,"Licensed under the Academic Free License version 3.0
+
+The ProtTrans project is a open source project supported by various partner companies and research institutions. We are committed to share all our pre-trained models and knowledge. 
+https://github.com/agemagician/ProtTrans","https://www.biorxiv.org/content/10.1101/2020.07.12.199554v3 or 
+https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9477085",SOTA improvement
+MSA Transformer,"Facebook AI Research,University of California (UC) Berkeley,New York University (NYU)",2021-02-13,Biology,"Proteins,Protein or nucleotide language model (pLM/nLM),Protein contact and distance prediction,Protein folding prediction","UniRef50,UniRef30 (FKA UniClust30)","""We train an MSA Transformer model with 100M parameters on a large dataset (4.3 TB) of 26 million MSAs, with an average of 1192 sequences per MSA.""
+Average sequence is ~300 amino acids/tokens long.
+26 million * 1192 * 300 = 9.3T tokens","Industry,Academia,Academia","United States of America,France,United States of America,United States of America",Open weights (unrestricted),Yes,Unreleased,"MIT: https://github.com/facebookresearch/esm
+
+looks like no training code",https://proceedings.mlr.press/v139/rao21a/rao21a.pdf,SOTA improvement
+DLWP,"University of Washington,Microsoft Research",2021-02-09,Earth science,Weather forecasting,ERA5,,"Academia,Industry","United States of America,United States of America",Unreleased,No,Unreleased,,https://arxiv.org/abs/2102.05107,SOTA improvement
+ESM1b,"Facebook AI Research,New York University (NYU)",2020-12-15,Biology,"Proteins,Protein or nucleotide language model (pLM/nLM)",UniRef50,,"Industry,Academia","United States of America,France,United States of America",Open weights (unrestricted),Yes,Unreleased,MIT: https://github.com/facebookresearch/esm,https://www.pnas.org/doi/abs/10.1073/pnas.2016239118,"Highly cited,SOTA improvement"
+AlphaFold 2,DeepMind,2020-11-30,Biology,"Protein folding prediction,Proteins","PDB (Protein Data Bank),UniRef30 (FKA UniClust30),UniRef90,MGnify,BFD (Big Fantastic Dataset),UniProtKB","3 different types of input data to the network:
+(1) Amino acid sequence
+(2) Multiple sequence alignments (MSA) to sequences from evolutionarily related proteins
+(3) Template structures (3D atom coordinates of homologous structures), where available
+
+Training data is processed into the following two datasets that are sampled with different probabilities. 
+Supplementary Material, Section 1.2.4. Training data:
+""With 75% probability a training example comes from the self-distillation set (see subsection 1.3) and with 25% probability the training example is a known structure from the Protein Data Bank""
+
+Supplementary Material, Section 1.3 Self-distillation dataset:
+""This gives a final dataset of 355,993 sequences"". An initial model was used to predict structures for these sequences.
+
+PDB dataset size in 2020: https://www.rcsb.org/stats/growth/growth-released-structures
+172788
+
+Therefore, estimate for number of protein structures available for training (for which amino acid sequence, MSA and homologue template info is also available as input to network): 528781 [~530k]",Industry,United Kingdom,Open weights (unrestricted),Yes,Unreleased,"While the AlphaFold code is licensed under the Apache 2.0 License, the AlphaFold parameters and CASP15 prediction data are made available under the terms of the CC BY 4.0 license
+
+code in this repo is inference code:
+https://github.com/google-deepmind/alphafold",https://www.nature.com/articles/s41586-021-03819-2,"Historical significance,Highly cited,SOTA improvement"
+ProBERTa,"University of Illinois Urbana-Champaign (UIUC),Reed College",2020-09-01,Biology,"Proteins,Protein representation learning,Protein classification,Protein interaction prediction",UniProtKB/Swiss-Prot,"450k sequences * 129.6 tokens per sequence = 58,320,000 tokens","Academia,Academia","United States of America,United States of America",Open weights (non-commercial),Yes,Open (non-commercial),"no clear license
+https://github.com/annambiar/PRoBERTa",https://dl.acm.org/doi/10.1145/3388440.3412467,SOTA improvement
+Hopfield Networks (2020),"Johannes Kepler University Linz,Institute of Advanced Research in Artificial Intelligence,University of Oslo",2020-07-16,"Biology,Vision,Language,Medicine","Drug discovery,Language modeling,Object recognition,Cancer diagnosis","BACE,SIDER",,"Academia,Academia,Academia","Austria,Austria,Norway",Open weights (unrestricted),Yes,Unreleased,"copyleft-like license, derivative works must retain this license. code here:
+https://github.com/ml-jku/hopfield-layers/blob/master/LICENSE",https://arxiv.org/abs/2008.02217,SOTA improvement
+MetNet,Google,2020-03-24,Earth science,Weather forecasting,"MRMS,GOES-16","""we randomly extracted 13,717 test and validation samples and kept increasing the training set size
+until we observed no over-fitting at 1.72 million training samples""",Industry,United States of America,Unreleased,No,Unreleased,,https://arxiv.org/abs/2003.12140,SOTA improvement
+AlphaFold,DeepMind,2020-01-15,Biology,"Protein folding prediction,Proteins","PDB (Protein Data Bank),UniRef30 (FKA UniClust30)","Training Domains: 29,427
+Average Residues per Domain: 100
+Data Points per Domain: 100 × 100 = 10,000
+Total Data Points = 29,427 × 10,000 = 294,270,000 ≈ 3.0 × 10⁸",Industry,United Kingdom,Unreleased,No,Unreleased,,https://www.nature.com/articles/s41586-019-1923-7,"SOTA improvement,Highly cited"
+UDSMProt,Fraunhofer Heinrich Hertz Institute,2019-09-04,Biology,"Proteins,Protein or nucleotide language model (pLM/nLM),Enzyme function prediction","SwissProt,a subset of UniProtKB",560K proteins,Research collective,Germany,Open weights (unrestricted),Yes,Open source,"BSD license, models and code
+https://github.com/nstrodt/UDSMProt ",https://www.biorxiv.org/content/10.1101/704874v2.full.pdf,SOTA improvement
+trRosetta,"Nankai University,University of Washington,Tianjin University,Harvard University",2019-08-22,Biology,Protein folding prediction,PDB (Protein Data Bank),"""resulting in a set of 16,047 proteinchains with the average length of 250 amino acids ""
+
+16047*250 = 4011750
+
+""Each trainingepoch runs through the whole training set, and 100 epochs are performed intotal.""","Academia,Academia,Academia,Academia","China,United States of America,China,United States of America",Open weights (unrestricted),Yes,Open source,MIT license,https://www.pnas.org/doi/10.1073/pnas.1914677117,SOTA improvement
+RaptorX-Contact,Toyota Technological Institute at Chicago,2019-05-02,Biology,"Protein folding prediction,Proteins,Protein contact and distance prediction","PDB25 and UniProt,PDB (Protein Data Bank),UniProtKB","Calculation steps:
+1. Training proteins = 11,410 - 900 = 10,510 proteins
+2. Residue pairs per protein = (300 × 299)/2 = 44,850 pairs
+3. Total data points = 10,510 × 44,850 = 4.73 × 10⁸
+Final estimate ≈ 4.5 × 10⁸ data points",Academia,United States of America,Unreleased,No,Open (restricted use),"this license for code:
+https://github.com/j3xugit/RaptorX-Contact?tab=GPL-3.0-1-ov-file",https://www.biorxiv.org/content/biorxiv/early/2019/05/02/624460.full.pdf,SOTA improvement
+NetSurfP-2.0,"Technical University of Denmark,University of Copenhagen,Universidad Nacional de San Martín,AIMST University",2018-09-10,Biology,"Protein folding prediction,Protein property prediction",PDB (Protein Data Bank),"""A structural dataset consisting of 12,185 crystal structures was obtained from the Protein Data Bank (PDB) (23), culled and selected by the PISCES server (24) with 25% sequence similarity clustering threshold and a resolution of 2.5 Å or better. To avoid overfitting, any sequence that had more than 25% identity to any sequences in the test datasets (see “Evaluation” section for details) was removed, as well as peptide chains with less than 20 residues, leaving 10,837 sequences. Finally, we
+randomly selected 500 sequences (validation set) left out for early stopping and
+parameter optimization, leaving 10,337 sequences for training.""","Academia,Academia,Academia,Academia","Denmark,Denmark,Argentina,Malaysia",Hosted access (no API),No,Unreleased,"NetSurfP-2.0 is available both as a web-server, and as an independent software (http://www.cbs.dtu.dk/services/NetSurfP-2.0/). The web-server version accepts up to 4,000 sequences or 4,000,000 residues per job. ",https://www.biorxiv.org/content/10.1101/311209v3.full,SOTA improvement
+DeepLoc,"Technical University of Denmark,University of Copenhagen",2017-07-07,Biology,Protein localization prediction,DeepLoc,,"Academia,Academia","Denmark,Denmark",Hosted access (no API),No,Unreleased,The method is available as a web server at http://www.cbs.dtu.dk/services/DeepLoc. Example code is available at https://github.com/JJAlmagro/subcellular_localization. The dataset is available at http://www.cbs.dtu.dk/services/DeepLoc/data.php.,https://academic.oup.com/bioinformatics/article/33/21/3387/3931857,SOTA improvement
+SPIDER2,"Griffith University,University of Iowa,Dezhou University",2016-10-28,Biology,"Protein folding prediction,Proteins",Unspecified,"5,789 nonredundant, high resolution structure.
+Assuming ~200 residues per protein, 5,789 * 200 = 1,157,800 residues. Each residue has 12 associated features being predicted on.
+1,157,800 * 12 = 13,893,600","Academia,Academia,Academia","Australia,United States of America,China",Open weights (non-commercial),Yes,,"some kind of download, unclear license
+
+http://zhouyq-lab.szbl.ac.cn/download/",https://link.springer.com/protocol/10.1007/978-1-4939-6406-2_6,SOTA improvement
+Ceramic-MLP,Sapienza Università di Roma,1994-01-07,Materials science,Pattern classification,,"After the pre-processing phase, a training set of 80 patterns and a testing set of 64 patterns were available.",Academia,Italy,,,,,https://www.sciencedirect.com/science/article/abs/pii/S0921883108605506,Historical significance
+Cancer drug mechanism prediction,National Cancer Institute,1992-10-16,Medicine,Drug discovery,,,Government,United States of America,,,,,https://pubmed.ncbi.nlm.nih.gov/1411538/,Historical significance
+Golem,Alan Turing Institute,1992-10-01,Biology,Protein folding prediction,,Table 1,Government,United Kingdom,,,,,https://www.semanticscholar.org/paper/Protein-secondary-structure-prediction-using-Muggleton-King/9f744e48091a24b569435d070920e60db45f4fdc,"Historical significance,SOTA improvement"
+Decision tree adaline,Tokyo Medical and Dental University,1969-05-01,Medicine,Medical diagnosis,,40 positive and negative training examples (p. 2),Academia,Japan,,,,,https://pubmed.ncbi.nlm.nih.gov/5820353/,Historical significance
+Genetic algorithm,Institute for Advanced Study,1954-07-02,"Mathematics,Biology",Numerical simulation,,,Academia,United States of America,,,,,https://link.springer.com/article/10.1007/BF01556771,Historical significance

@@ -1,0 +1,1170 @@
+{
+ "H12": {
+  "run": true,
+  "n_datasets": 1000,
+  "n_owners": 587,
+  "orgs_unclassified": 0,
+  "likes_share_by_class": {
+   "academic": 0.1387,
+   "community": 0.0917,
+   "complement": 0.3636,
+   "core": 0.04,
+   "government": 0.0007,
+   "individual": 0.296,
+   "nonprofit": 0.0693
+  },
+  "core_share_of_company_likes": 0.0992,
+  "bootstrap_ci_95": [
+   0.0508,
+   0.1728
+  ],
+  "sensitivity": {
+   "likes_primary": 0.0992,
+   "judgment_against_core": 0.0419,
+   "judgment_toward_core": 0.2109,
+   "hf_held_namespaces_as_hugging_face": 0.0962,
+   "downloads_30d": 0.0883,
+   "downloads_all_time": 0.0483,
+   "likes_ungated_datasets_only": 0.0783,
+   "likes_without_top_company_owner (nvidia)": 0.1145
+  },
+  "licence_share_of_likes": {
+   "non-commercial or restricted": 0.0761,
+   "none stated": 0.1269,
+   "other": 0.1437,
+   "permits commercial use": 0.6533
+  },
+  "gated_share_of_likes": 0.147,
+  "verdict": "stands",
+  "top_core": [
+   {
+    "owner": "PleIAs",
+    "entity": "Pleias",
+    "likes": 1283,
+    "n_datasets": 4,
+    "basis": "sells Synth synthetic training data and data tooling; also custom models"
+   },
+   {
+    "owner": "glaiveai",
+    "entity": "Glaive AI",
+    "likes": 1083,
+    "n_datasets": 5,
+    "basis": "synthetic-data generation platform for custom models; data vs model product blurred"
+   },
+   {
+    "owner": "markov-ai",
+    "entity": "Markov (Markov Studios)",
+    "likes": 1021,
+    "n_datasets": 3,
+    "basis": "sells computer-use training data, RL environments and custom data collection to AI labs"
+   },
+   {
+    "owner": "gretelai",
+    "entity": "Gretel.ai (Gretel Labs)",
+    "likes": 750,
+    "n_datasets": 2,
+    "basis": "synthetic-data company, listed core example; owned by NVIDIA today"
+   },
+   {
+    "owner": "TuringEnterprises",
+    "entity": "Turing",
+    "likes": 609,
+    "n_datasets": 3,
+    "basis": "sells expert human data, datasets and RL environments to frontier AI labs"
+   },
+   {
+    "owner": "builddotai",
+    "entity": "Build AI",
+    "likes": 541,
+    "n_datasets": 2,
+    "basis": "sells first-party egocentric training data for physical AI ('data hyperscaler')"
+   },
+   {
+    "owner": "bones-studio",
+    "entity": "Bones Studio",
+    "likes": 495,
+    "n_datasets": 1,
+    "basis": "licenses motion-capture datasets and custom data for physical AI"
+   },
+   {
+    "owner": "bespokelabs",
+    "entity": "Bespoke Labs",
+    "likes": 360,
+    "n_datasets": 1,
+    "basis": "sells RL environments, evals and data curation to AI labs"
+   },
+   {
+    "owner": "histai",
+    "entity": "HistAI",
+    "likes": 360,
+    "n_datasets": 3,
+    "basis": "sells curated pathology slides under commercial licences; also pathology software"
+   },
+   {
+    "owner": "LightwheelAI",
+    "entity": "Lightwheel",
+    "likes": 340,
+    "n_datasets": 3,
+    "basis": "sells SimReady 3D assets, egocentric human data and robot evaluation"
+   },
+   {
+    "owner": "foursquare",
+    "entity": "Foursquare Labs",
+    "likes": 308,
+    "n_datasets": 1,
+    "basis": "sells Places POI data (API, licences) and location-data marketing products"
+   },
+   {
+    "owner": "ai4privacy",
+    "entity": "Ai4Privacy (Artificial Intelligence Suisse SA)",
+    "likes": 254,
+    "n_datasets": 2,
+    "basis": "sells enterprise PII datasets under commercial licence; also SDKs"
+   },
+   {
+    "owner": "ropedia-ai",
+    "entity": "Ropedia",
+    "likes": 248,
+    "n_datasets": 1,
+    "basis": "physical-AI data company selling egocentric datasets and data-collection services"
+   },
+   {
+    "owner": "mercor",
+    "entity": "Mercor",
+    "likes": 226,
+    "n_datasets": 1,
+    "basis": "supplies expert contractors for AI labs' training data and evaluations"
+   },
+   {
+    "owner": "TheAgenticDataCompany",
+    "entity": "The Agentic Data Company",
+    "likes": 205,
+    "n_datasets": 1,
+    "basis": "builds and sells conversational audio datasets for speech-model training"
+   }
+  ],
+  "top_complement": [
+   {
+    "owner": "nvidia",
+    "entity": "NVIDIA",
+    "parent": NaN,
+    "likes": 12992,
+    "n_datasets": 54
+   },
+   {
+    "owner": "HuggingFaceFW",
+    "entity": "Hugging Face",
+    "parent": NaN,
+    "likes": 7347,
+    "n_datasets": 9
+   },
+   {
+    "owner": "openai",
+    "entity": "OpenAI (OpenAI Group PBC)",
+    "parent": "OpenAI Foundation",
+    "likes": 4258,
+    "n_datasets": 10
+   },
+   {
+    "owner": "Anthropic",
+    "entity": "Anthropic",
+    "parent": NaN,
+    "likes": 3714,
+    "n_datasets": 7
+   },
+   {
+    "owner": "openbmb",
+    "entity": "OpenBMB (ModelBest with Tsinghua NLP)",
+    "parent": "ModelBest",
+    "likes": 3584,
+    "n_datasets": 14
+   },
+   {
+    "owner": "google",
+    "entity": "Google",
+    "parent": "Alphabet Inc.",
+    "likes": 2978,
+    "n_datasets": 15
+   },
+   {
+    "owner": "HuggingFaceTB",
+    "entity": "Hugging Face",
+    "parent": NaN,
+    "likes": 2669,
+    "n_datasets": 8
+   },
+   {
+    "owner": "facebook",
+    "entity": "Meta Platforms",
+    "parent": NaN,
+    "likes": 2618,
+    "n_datasets": 13
+   },
+   {
+    "owner": "HuggingFaceH4",
+    "entity": "Hugging Face",
+    "parent": NaN,
+    "likes": 2474,
+    "n_datasets": 7
+   },
+   {
+    "owner": "Salesforce",
+    "entity": "Salesforce",
+    "parent": NaN,
+    "likes": 2046,
+    "n_datasets": 6
+   },
+   {
+    "owner": "HuggingFaceM4",
+    "entity": "Hugging Face",
+    "parent": NaN,
+    "likes": 1982,
+    "n_datasets": 5
+   },
+   {
+    "owner": "togethercomputer",
+    "entity": "Together AI",
+    "parent": NaN,
+    "likes": 1754,
+    "n_datasets": 3
+   },
+   {
+    "owner": "argilla",
+    "entity": "Argilla",
+    "parent": "Hugging Face",
+    "likes": 1736,
+    "n_datasets": 9
+   },
+   {
+    "owner": "open-r1",
+    "entity": "Hugging Face (Open R1)",
+    "parent": NaN,
+    "likes": 1637,
+    "n_datasets": 6
+   },
+   {
+    "owner": "microsoft",
+    "entity": "Microsoft",
+    "parent": NaN,
+    "likes": 1483,
+    "n_datasets": 4
+   }
+  ],
+  "h7_comparison_core_share_software_stars": 0.595
+ },
+ "H14": {
+  "run": true,
+  "open_share_now": 0.2131,
+  "open_n_now": 61,
+  "open_paired_n": 56,
+  "open_change_since_2023_06": 0.1607,
+  "open_newly_blocking": [
+   "chemrxiv.org",
+   "genome.ucsc.edu",
+   "osf.io",
+   "papers.ssrn.com",
+   "pubchem.ncbi.nlm.nih.gov",
+   "scipost.org",
+   "www.biorxiv.org",
+   "www.researchsquare.com",
+   "www.techrxiv.org"
+  ],
+  "open_stopped_blocking": [],
+  "closed_share_now": 0.697,
+  "closed_n_now": 33,
+  "fisher_closed_vs_open_now": {
+   "table": [
+    [
+     23,
+     10
+    ],
+    [
+     13,
+     48
+    ]
+   ],
+   "odds_ratio": 8.492,
+   "p": 0.0
+  },
+  "by_group_period": {
+   "closed|2023-06": {
+    "hosts": 31,
+    "blocking": 4,
+    "share": 0.129
+   },
+   "closed|2024-06": {
+    "hosts": 32,
+    "blocking": 18,
+    "share": 0.5625
+   },
+   "closed|2025-06": {
+    "hosts": 33,
+    "blocking": 23,
+    "share": 0.697
+   },
+   "closed|live": {
+    "hosts": 33,
+    "blocking": 23,
+    "share": 0.697
+   },
+   "hubs|2023-06": {
+    "hosts": 6,
+    "blocking": 1,
+    "share": 0.1667
+   },
+   "hubs|2024-06": {
+    "hosts": 6,
+    "blocking": 1,
+    "share": 0.1667
+   },
+   "hubs|2025-06": {
+    "hosts": 6,
+    "blocking": 0,
+    "share": 0.0
+   },
+   "hubs|live": {
+    "hosts": 5,
+    "blocking": 1,
+    "share": 0.2
+   },
+   "open|2023-06": {
+    "hosts": 62,
+    "blocking": 5,
+    "share": 0.0806
+   },
+   "open|2024-06": {
+    "hosts": 64,
+    "blocking": 7,
+    "share": 0.1094
+   },
+   "open|2025-06": {
+    "hosts": 64,
+    "blocking": 11,
+    "share": 0.1719
+   },
+   "open|live": {
+    "hosts": 61,
+    "blocking": 13,
+    "share": 0.2131
+   }
+  },
+  "secondary_now": {
+   "any_training_deep_blocked": {
+    "closed": 0.697,
+    "hubs": 0.2,
+    "open": 0.2295
+   },
+   "any_training_partial": {
+    "closed": 0.0,
+    "hubs": 0.2,
+    "open": 0.0
+   },
+   "content_signal_ai_train_no": {
+    "closed": 0.0,
+    "hubs": 0.0,
+    "open": 0.0328
+   },
+   "answer_agents_blocked": {
+    "closed": 0.3636,
+    "hubs": 0.0,
+    "open": 0.1148
+   },
+   "search_engines_blocked": {
+    "closed": 0.0303,
+    "hubs": 0.0,
+    "open": 0.0
+   }
+  },
+  "per_crawler_now": {
+   "GPTBot": {
+    "closed": 0.636,
+    "hubs": 0.0,
+    "open": 0.18
+   },
+   "CCBot": {
+    "closed": 0.455,
+    "hubs": 0.0,
+    "open": 0.131
+   },
+   "ClaudeBot": {
+    "closed": 0.333,
+    "hubs": 0.0,
+    "open": 0.098
+   },
+   "anthropic-ai": {
+    "closed": 0.273,
+    "hubs": 0.0,
+    "open": 0.066
+   },
+   "Google-Extended": {
+    "closed": 0.515,
+    "hubs": 0.0,
+    "open": 0.098
+   },
+   "Applebot-Extended": {
+    "closed": 0.273,
+    "hubs": 0.0,
+    "open": 0.098
+   },
+   "Bytespider": {
+    "closed": 0.303,
+    "hubs": 0.2,
+    "open": 0.098
+   },
+   "Meta-ExternalAgent": {
+    "closed": 0.394,
+    "hubs": 0.0,
+    "open": 0.098
+   },
+   "cohere-ai": {
+    "closed": 0.242,
+    "hubs": 0.0,
+    "open": 0.082
+   }
+  },
+  "live_unreachable": [
+   "www.webofscience.com",
+   "next-gen.materialsproject.org",
+   "materialsproject.org",
+   "www.crystallography.net",
+   "dataverse.harvard.edu",
+   "www.gbif.org",
+   "www.gutenberg.org",
+   "stackoverflow.com"
+  ],
+  "verdict": "stands"
+ },
+ "H15": {
+  "run": true,
+  "n_rows": 44,
+  "n_in_frame_with_amount": 33,
+  "n_primary_rows_with_share": 15,
+  "n_licensors_with_share": 9,
+  "median_share": 0.044,
+  "picked": [
+   {
+    "licensor": "Dotdash Meredith (IAC; now People Inc)",
+    "amount_period": "per year from 2024 (partnership began May 2024)",
+    "share": 0.009
+   },
+   {
+    "licensor": "Tempus AI",
+    "amount_period": "as amended 2026-09: 2023-11-03 to 2029-11-03",
+    "share": 0.0155
+   },
+   {
+    "licensor": "GoPro",
+    "amount_period": "2026 Q2 (2026-04-01 to 2026-06-30)",
+    "share": 0.019
+   },
+   {
+    "licensor": "John Wiley & Sons",
+    "amount_period": "FY2026 (2025-05-01 to 2026-04-30)",
+    "share": 0.0293
+   },
+   {
+    "licensor": "Getty Images",
+    "amount_period": "FY2025 (calendar)",
+    "share": 0.044
+   },
+   {
+    "licensor": "Reddit",
+    "amount_period": "contracts signed January 2024, terms 2-3 years",
+    "share": 0.0625
+   },
+   {
+    "licensor": "Thomson Reuters (Reuters News segment)",
+    "amount_period": "2026 Q3 (2026-07-01 to 2026-09-30)",
+    "share": 0.0819
+   },
+   {
+    "licensor": "Taylor & Francis (Informa)",
+    "amount_period": "FY2024 (calendar)",
+    "share": 0.0841
+   },
+   {
+    "licensor": "Shutterstock",
+    "amount_period": "FY2023 (calendar)",
+    "share": 0.1189
+   }
+  ],
+  "median_share_by_type": {
+   "data_company": 0.0155,
+   "images_media": 0.044,
+   "news": 0.0454,
+   "platform": 0.0625,
+   "scholarly_publisher": 0.0567
+  },
+  "n_by_type": {
+   "images_media": 3,
+   "news": 2,
+   "scholarly_publisher": 2,
+   "platform": 1,
+   "data_company": 1
+  },
+  "sensitivity_group_revenue_for_divisions_median": 0.019,
+  "sensitivity_group_revenue_picked": [
+   {
+    "licensor": "Reddit",
+    "share_group": 0.0625
+   },
+   {
+    "licensor": "Tempus AI",
+    "share_group": 0.0155
+   },
+   {
+    "licensor": "GoPro",
+    "share_group": 0.019
+   },
+   {
+    "licensor": "Thomson Reuters (Reuters News segment)",
+    "share_group": 0.0104
+   },
+   {
+    "licensor": "Shutterstock",
+    "share_group": 0.1189
+   },
+   {
+    "licensor": "Taylor & Francis (Informa)",
+    "share_group": 0.0165
+   },
+   {
+    "licensor": "Dotdash Meredith (IAC; now People Inc)",
+    "share_group": 0.0042
+   },
+   {
+    "licensor": "Getty Images",
+    "share_group": 0.044
+   },
+   {
+    "licensor": "John Wiley & Sons",
+    "share_group": 0.0293
+   }
+  ],
+  "sensitivity_with_upper_bounds_median": 0.0538,
+  "n_with_upper_bounds": 12,
+  "sensitivity_with_upper_bounds_picked": [
+   {
+    "licensor": "Dotdash Meredith (IAC; now People Inc)",
+    "amount_period": "per year from 2024 (partnership began May 2024)",
+    "share": 0.009
+   },
+   {
+    "licensor": "Tempus AI",
+    "amount_period": "as amended 2026-09: 2023-11-03 to 2029-11-03",
+    "share": 0.0155
+   },
+   {
+    "licensor": "GoPro",
+    "amount_period": "2026 Q2 (2026-04-01 to 2026-06-30)",
+    "share": 0.019
+   },
+   {
+    "licensor": "John Wiley & Sons",
+    "amount_period": "FY2026 (2025-05-01 to 2026-04-30)",
+    "share": 0.0293
+   },
+   {
+    "licensor": "Wikimedia Foundation (Wikimedia Enterprise)",
+    "amount_period": "FY2024-25 (2024-07-01 to 2025-06-30)",
+    "share": 0.0398
+   },
+   {
+    "licensor": "Getty Images",
+    "amount_period": "FY2025 (calendar)",
+    "share": 0.044
+   },
+   {
+    "licensor": "Reddit",
+    "amount_period": "FY2025 (calendar)",
+    "share": 0.0636
+   },
+   {
+    "licensor": "Thomson Reuters (Reuters News segment)",
+    "amount_period": "2026 Q3 (2026-07-01 to 2026-09-30)",
+    "share": 0.0819
+   },
+   {
+    "licensor": "Taylor & Francis (Informa)",
+    "amount_period": "FY2024 (calendar)",
+    "share": 0.0841
+   },
+   {
+    "licensor": "Similarweb",
+    "amount_period": "2025 Q4 (2025-10-01 to 2025-12-31)",
+    "share": 0.11
+   },
+   {
+    "licensor": "Shutterstock",
+    "amount_period": "FY2025 (calendar)",
+    "share": 0.2053
+   },
+   {
+    "licensor": "CuriosityStream",
+    "amount_period": "FY2025 (calendar)",
+    "share": 0.4638
+   }
+  ],
+  "sensitivity_with_upper_bounds_deals_summed_median": 0.0657,
+  "sensitivity_with_upper_bounds_deals_summed": [
+   {
+    "licensor": "Wikimedia Foundation (Wikimedia Enterprise)",
+    "share": 0.0398
+   },
+   {
+    "licensor": "Similarweb",
+    "share": 0.11
+   },
+   {
+    "licensor": "GoPro",
+    "share": 0.019
+   },
+   {
+    "licensor": "Thomson Reuters (Reuters News segment)",
+    "share": 0.0819
+   },
+   {
+    "licensor": "Taylor & Francis (Informa)",
+    "share": 0.0841
+   },
+   {
+    "licensor": "Dotdash Meredith (IAC; now People Inc)",
+    "share": 0.009
+   },
+   {
+    "licensor": "Reddit",
+    "share": 0.0636
+   },
+   {
+    "licensor": "Getty Images",
+    "share": 0.044
+   },
+   {
+    "licensor": "CuriosityStream",
+    "share": 0.4638
+   },
+   {
+    "licensor": "Shutterstock",
+    "share": 0.2053
+   },
+   {
+    "licensor": "John Wiley & Sons",
+    "share": 0.0293
+   },
+   {
+    "licensor": "Tempus AI",
+    "share": 0.0679
+   }
+  ],
+  "sensitivity_latest_even_if_overlapping_median": 0.034,
+  "sensitivity_latest_even_if_overlapping_picked": [
+   {
+    "licensor": "Dotdash Meredith (IAC; now People Inc)",
+    "amount_period": "per year from 2024 (partnership began May 2024)",
+    "share": 0.009
+   },
+   {
+    "licensor": "Tempus AI",
+    "amount_period": "as amended 2026-09: 2023-11-03 to 2029-11-03",
+    "share": 0.0155
+   },
+   {
+    "licensor": "GoPro",
+    "amount_period": "2026 Q2 (2026-04-01 to 2026-06-30)",
+    "share": 0.019
+   },
+   {
+    "licensor": "John Wiley & Sons",
+    "amount_period": "FY2026 (2025-05-01 to 2026-04-30)",
+    "share": 0.0293
+   },
+   {
+    "licensor": "Getty Images",
+    "amount_period": "LTM to 2026-06-30 (2025-07-01 to 2026-06-30)",
+    "share": 0.034
+   },
+   {
+    "licensor": "Reddit",
+    "amount_period": "FY2024 (calendar), expected minimum",
+    "share": 0.0511
+   },
+   {
+    "licensor": "Thomson Reuters (Reuters News segment)",
+    "amount_period": "2026 Q3 (2026-07-01 to 2026-09-30)",
+    "share": 0.0819
+   },
+   {
+    "licensor": "Taylor & Francis (Informa)",
+    "amount_period": "FY2024 (calendar)",
+    "share": 0.0841
+   },
+   {
+    "licensor": "Shutterstock",
+    "amount_period": "FY2023 (calendar)",
+    "share": 0.1189
+   }
+  ],
+  "sensitivity_with_unnamed_source_figures_median": 0.0242,
+  "n_with_unnamed": 12,
+  "sensitivity_unknown_terms_over_3y_median": 0.044,
+  "sensitivity_all_primary_rows_median": 0.0293,
+  "max_share": [
+   {
+    "licensor": "Thomson Reuters (Reuters News segment)",
+    "share": 0.0819
+   },
+   {
+    "licensor": "Taylor & Francis (Informa)",
+    "share": 0.0841
+   },
+   {
+    "licensor": "Shutterstock",
+    "share": 0.1189
+   }
+  ],
+  "total_disclosed_annualized_usd": 409130666.6666667,
+  "verdict": "on the line"
+ },
+ "H16": {
+  "run": true,
+  "n_companies": 86,
+  "counts": {
+   "closed": 47,
+   "unclear": 28,
+   "partial": 11
+  },
+  "capital_by_class_usd": {
+   "closed": 7273400000.0,
+   "partial": 2662900000.0,
+   "unclear": 12144900000.0
+  },
+  "closed_share_of_capital": 0.3294,
+  "closed_share_without_top3": 0.524,
+  "top3": [
+   {
+    "company": "Isomorphic Labs",
+    "data_class": "unclear",
+    "capital": 7933000000
+   },
+   {
+    "company": "Xaira Therapeutics",
+    "data_class": "partial",
+    "capital": 1000000000
+   },
+   {
+    "company": "Generate:Biomedicines",
+    "data_class": "closed",
+    "capital": 805000000
+   }
+  ],
+  "closed_share_judgment_calls_to_partial": 0.1429,
+  "closed_share_of_companies": 0.5465,
+  "closed_share_excluding_unclear": 0.732,
+  "closed_share_unclear_as_closed": 0.8794,
+  "open_or_partial_share_of_capital": 0.1206,
+  "unclear_share_of_capital": 0.55,
+  "closed_share_excluding_unclear_without_top3": 0.7955,
+  "top10": [
+   {
+    "company": "Isomorphic Labs",
+    "data_class": "unclear",
+    "capital": 7933000000,
+    "judgment_call": 1
+   },
+   {
+    "company": "Xaira Therapeutics",
+    "data_class": "partial",
+    "capital": 1000000000,
+    "judgment_call": 1
+   },
+   {
+    "company": "Generate:Biomedicines",
+    "data_class": "closed",
+    "capital": 805000000,
+    "judgment_call": 1
+   },
+   {
+    "company": "Earendil Labs",
+    "data_class": "unclear",
+    "capital": 787000000,
+    "judgment_call": 0
+   },
+   {
+    "company": "Chai Discovery",
+    "data_class": "unclear",
+    "capital": 600000000,
+    "judgment_call": 1
+   },
+   {
+    "company": "MegaRobo",
+    "data_class": "closed",
+    "capital": 600000000,
+    "judgment_call": 1
+   },
+   {
+    "company": "CuspAI",
+    "data_class": "partial",
+    "capital": 580000000,
+    "judgment_call": 1
+   },
+   {
+    "company": "Lila Sciences",
+    "data_class": "closed",
+    "capital": 550000000,
+    "judgment_call": 1
+   },
+   {
+    "company": "Enveda",
+    "data_class": "closed",
+    "capital": 500000000,
+    "judgment_call": 0
+   },
+   {
+    "company": "Insilico Medicine",
+    "data_class": "partial",
+    "capital": 500000000,
+    "judgment_call": 1
+   }
+  ],
+  "open_weights_by_data_class": {
+   "no": {
+    "closed": 35,
+    "partial": 2,
+    "unclear": 9
+   },
+   "unknown": {
+    "closed": 8,
+    "partial": 1,
+    "unclear": 14
+   },
+   "yes": {
+    "closed": 4,
+    "partial": 8,
+    "unclear": 5
+   }
+  },
+  "open_or_partial_with_100m": [
+   {
+    "company": "Insilico Medicine",
+    "data_class": "partial",
+    "capital": 500000000
+   },
+   {
+    "company": "Xaira Therapeutics",
+    "data_class": "partial",
+    "capital": 1000000000
+   },
+   {
+    "company": "CuspAI",
+    "data_class": "partial",
+    "capital": 580000000
+   },
+   {
+    "company": "Deep Principle",
+    "data_class": "partial",
+    "capital": 142900000
+   },
+   {
+    "company": "DP Technology",
+    "data_class": "partial",
+    "capital": 114000000
+   }
+  ],
+  "by_half": {
+   "bio|closed": {
+    "companies": 38,
+    "capital": 5199500000.0
+   },
+   "bio|partial": {
+    "companies": 3,
+    "capital": 1542000000.0
+   },
+   "bio|unclear": {
+    "companies": 24,
+    "capital": 11878500000.0
+   },
+   "physical|closed": {
+    "companies": 9,
+    "capital": 2073900000.0
+   },
+   "physical|partial": {
+    "companies": 8,
+    "capital": 1120900000.0
+   },
+   "physical|unclear": {
+    "companies": 4,
+    "capital": 266400000.0
+   }
+  },
+  "verdict": "weakened"
+ },
+ "H17": {
+  "run": true,
+  "open_n": 24,
+  "open_n_with_budget": 16,
+  "open_median_bounds_if_blanks_lowest_or_highest": [
+   3637878.5,
+   12081739.0
+  ],
+  "open_n_blank": 8,
+  "open_gov_majority_share_ourresearch_as_philanthropy": 0.381,
+  "exploratory_open_real_growth": {
+   "n": 14,
+   "n_grew": 11,
+   "median": 0.3419
+  },
+  "open_median_budget_usd": 6205420.5,
+  "open_total_usd": 426541797.0,
+  "open_largest_funder_types": {
+   "government": 9,
+   "philanthropy": 7,
+   "members_fees": 4,
+   "unknown": 3,
+   "mixed": 1
+  },
+  "open_gov_majority_share": 0.4286,
+  "closed_n_with_revenue": 7,
+  "closed_total_revenue_usd": 11516394161.0,
+  "open_total_over_closed_total": 0.037,
+  "open_median_without_wikimedia": 6002728.0,
+  "verdict": "on the line"
+ },
+ "H13": {
+  "n_frame": 66,
+  "n_stated": 55,
+  "data_class_counts": {
+   "open only": 49,
+   "unstated": 11,
+   "uses closed": 6
+  },
+  "a_open_only_share": 0.8909,
+  "a_open_only_n": 49,
+  "b_industry_share_of_open_only": 0.6327,
+  "b_industry_n": 31,
+  "c_no_open_weights_share_of_industry_open_only": 0.4194,
+  "c_n_with_known_accessibility": 31,
+  "c_strict_not_unrestricted_share": 0.6452,
+  "sensitivity_a_unstated_as_closed": 0.7424,
+  "exploratory_a_2018_on": 0.8889,
+  "exploratory_n_2018_on": 54,
+  "verdict": "on the line",
+  "exploratory_industry_open_only_by_period": {
+   "2016-22": {
+    "n": 17,
+    "unrestricted": 10,
+    "any_open": 11
+   },
+   "2023-26": {
+    "n": 14,
+    "unrestricted": 1,
+    "any_open": 7
+   }
+  },
+  "exploratory_alphabet_share_of_industry_open_only": [
+   14,
+   31
+  ],
+  "exploratory_era5_models": [
+   {
+    "Model": "WeatherNext 3",
+    "Organization": "Google DeepMind,Google Research",
+    "Model accessibility": "Hosted access (no API)"
+   },
+   {
+    "Model": "FGN",
+    "Organization": "Google DeepMind",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "GenCast",
+    "Organization": "Google DeepMind",
+    "Model accessibility": "Open weights (non-commercial)"
+   },
+   {
+    "Model": "GraphCast",
+    "Organization": "Google DeepMind",
+    "Model accessibility": "Open weights (non-commercial)"
+   },
+   {
+    "Model": "Pangu-Weather",
+    "Organization": "Huawei",
+    "Model accessibility": "Open weights (non-commercial)"
+   },
+   {
+    "Model": "FourCastNet",
+    "Organization": "Nvidia,NERSC, Lawrence Berkeley National Laboratory,University of Michigan,Rice University,California Institute of Technology,Purdue University",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "DLWP",
+    "Organization": "University of Washington,Microsoft Research",
+    "Model accessibility": "Unreleased"
+   }
+  ],
+  "uses_closed_models": [
+   "EXAONE Path 2.0",
+   "o1-preview",
+   "Harrison.rad.1",
+   "RoseTTAFold All-Atom (RFAA)",
+   "Galactica",
+   "MedBERT"
+  ],
+  "industry_open_only_models": [
+   {
+    "Model": "WeatherNext 3",
+    "Organization": "Google DeepMind,Google Research",
+    "Model accessibility": "Hosted access (no API)"
+   },
+   {
+    "Model": "FGN",
+    "Organization": "Google DeepMind",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "CHAI-1",
+    "Organization": "Chai discovery",
+    "Model accessibility": "Open weights (non-commercial)"
+   },
+   {
+    "Model": "AlphaProteo",
+    "Organization": "Google DeepMind",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "ESM3 (98B)",
+    "Organization": "EvolutionaryScale,University of California (UC) Berkeley",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "AlphaFold 3",
+    "Organization": "Google DeepMind,Isomorphic Labs",
+    "Model accessibility": "Open weights (non-commercial)"
+   },
+   {
+    "Model": "GenCast",
+    "Organization": "Google DeepMind",
+    "Model accessibility": "Open weights (non-commercial)"
+   },
+   {
+    "Model": "GraphCast",
+    "Organization": "Google DeepMind",
+    "Model accessibility": "Open weights (non-commercial)"
+   },
+   {
+    "Model": "AlphaMissense",
+    "Organization": "Google DeepMind",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "xTrimoPGLM -100B",
+    "Organization": "Tsinghua University,BioMap Research",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "Pangu-Weather",
+    "Organization": "Huawei",
+    "Model accessibility": "Open weights (non-commercial)"
+   },
+   {
+    "Model": "Med-PaLM 2",
+    "Organization": "Google Research,DeepMind",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "ProteinDT",
+    "Organization": "University of California (UC) Berkeley,California Institute of Technology,University of Toronto,University of Wisconsin Madison,Texas A&M,Nvidia,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",
+    "Model accessibility": "Open weights (unrestricted)"
+   },
+   {
+    "Model": "Nucleotide Transformer",
+    "Organization": "Nvidia,Technical University of Munich,InstaDeep",
+    "Model accessibility": "Open weights (non-commercial)"
+   },
+   {
+    "Model": "GenSLM",
+    "Organization": "University of Chicago,Nvidia,Harvard University,Cerebras Systems,Technical University of Munich,California Institute of Technology",
+    "Model accessibility": "Open weights (unrestricted)"
+   },
+   {
+    "Model": "ESM2-15B",
+    "Organization": "Meta AI,New York University (NYU),Stanford University,Massachusetts Institute of Technology (MIT)",
+    "Model accessibility": "Open weights (unrestricted)"
+   },
+   {
+    "Model": "ProGen2-xlarge",
+    "Organization": "Salesforce Research,Columbia University,Johns Hopkins University",
+    "Model accessibility": "Open weights (unrestricted)"
+   },
+   {
+    "Model": "Tranception",
+    "Organization": "University of Oxford,Harvard Medical School,Cohere",
+    "Model accessibility": "Open weights (unrestricted)"
+   },
+   {
+    "Model": "MegaSyn",
+    "Organization": "Collaborations Pharmaceuticals",
+    "Model accessibility": "Hosted access (no API)"
+   },
+   {
+    "Model": "FourCastNet",
+    "Organization": "Nvidia,NERSC, Lawrence Berkeley National Laboratory,University of Michigan,Rice University,California Institute of Technology,Purdue University",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "ProteinBERT",
+    "Organization": "Hebrew University of Jerusalem,Ben-Gurion University of the Negev,Deep Trading",
+    "Model accessibility": "Open weights (unrestricted)"
+   },
+   {
+    "Model": "AlphaFold-Multimer",
+    "Organization": "Google DeepMind,DeepMind",
+    "Model accessibility": "Open weights (unrestricted)"
+   },
+   {
+    "Model": "Fold2Seq",
+    "Organization": "IBM,Texas A&M",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "ProtT5-XL-U50",
+    "Organization": "Technical University of Munich,Med AI Technology,Nvidia,Oak Ridge National Laboratory,Google,Seoul National University",
+    "Model accessibility": "Open weights (non-commercial)"
+   },
+   {
+    "Model": "ProtBERT-BFD",
+    "Organization": "Technical University of Munich,Nvidia,Seoul National University,Google,Oak Ridge National Laboratory,Med AI Technology",
+    "Model accessibility": "Open weights (unrestricted)"
+   },
+   {
+    "Model": "MSA Transformer",
+    "Organization": "Facebook AI Research,University of California (UC) Berkeley,New York University (NYU)",
+    "Model accessibility": "Open weights (unrestricted)"
+   },
+   {
+    "Model": "DLWP",
+    "Organization": "University of Washington,Microsoft Research",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "ESM1b",
+    "Organization": "Facebook AI Research,New York University (NYU)",
+    "Model accessibility": "Open weights (unrestricted)"
+   },
+   {
+    "Model": "AlphaFold 2",
+    "Organization": "DeepMind",
+    "Model accessibility": "Open weights (unrestricted)"
+   },
+   {
+    "Model": "MetNet",
+    "Organization": "Google",
+    "Model accessibility": "Unreleased"
+   },
+   {
+    "Model": "AlphaFold",
+    "Organization": "DeepMind",
+    "Model accessibility": "Unreleased"
+   }
+  ]
+ }
+}

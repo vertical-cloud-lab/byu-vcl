@@ -1,0 +1,9 @@
+cohort,companies,ever_1b,ever_1b_unknown,acquired,shut_down,with_disclosed_capital,share_ever_1b
+2014 or earlier,50,12,4,8,1,28,0.24
+2015-19,97,12,12,12,1,55,0.124
+2020-22,73,4,11,8,5,52,0.055
+2023-24,81,7,13,9,1,51,0.086
+2025-26,38,2,3,1,1,10,0.053
+subset: all,339,37,43,38,9,196,0.109
+subset: disclosed capital raised,196,36,29,25,6,196,0.184
+subset: raised $10M or more,129,36,24,17,1,129,0.279

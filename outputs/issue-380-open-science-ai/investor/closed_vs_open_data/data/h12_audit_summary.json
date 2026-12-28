@@ -1,0 +1,84 @@
+{
+ "n": 60,
+ "agree_n": 53,
+ "agree_share": 0.8833,
+ "cohen_kappa": 0.838,
+ "agree_sells_data_n": 59,
+ "cohen_kappa_sells_data": 0.9,
+ "ours_counts": {
+  "complement": 25,
+  "academic": 18,
+  "community": 10,
+  "core": 5,
+  "nonprofit": 2
+ },
+ "edison_counts": {
+  "complement": 24,
+  "academic": 15,
+  "community": 10,
+  "core": 6,
+  "nonprofit": 4,
+  "government": 1
+ },
+ "disagreements": [
+  {
+   "owner": "VNPT-AI",
+   "cls": "complement",
+   "edison_cls": "government",
+   "judgment": 1,
+   "edison_judgment": 0,
+   "likes": 100
+  },
+  {
+   "owner": "paperswithbacktest",
+   "cls": "complement",
+   "edison_cls": "core",
+   "judgment": 1,
+   "edison_judgment": 1,
+   "likes": 86
+  },
+  {
+   "owner": "LocalLaws",
+   "cls": "academic",
+   "edison_cls": "community",
+   "judgment": 0,
+   "edison_judgment": 1,
+   "likes": 100
+  },
+  {
+   "owner": "KodCode",
+   "cls": "community",
+   "edison_cls": "complement",
+   "judgment": 1,
+   "edison_judgment": 1,
+   "likes": 109
+  },
+  {
+   "owner": "HAERAE-HUB",
+   "cls": "community",
+   "edison_cls": "nonprofit",
+   "judgment": 1,
+   "edison_judgment": 1,
+   "likes": 106
+  },
+  {
+   "owner": "ARTPARK-IISc",
+   "cls": "academic",
+   "edison_cls": "nonprofit",
+   "judgment": 1,
+   "edison_judgment": 1,
+   "likes": 201
+  },
+  {
+   "owner": "mlfoundations",
+   "cls": "academic",
+   "edison_cls": "community",
+   "judgment": 1,
+   "edison_judgment": 1,
+   "likes": 413
+  }
+ ],
+ "disagreements_flagged_by_either": 7,
+ "h12_core_share_primary": 0.0992,
+ "h12_core_share_with_edison_classes_for_sample": 0.1001
+}

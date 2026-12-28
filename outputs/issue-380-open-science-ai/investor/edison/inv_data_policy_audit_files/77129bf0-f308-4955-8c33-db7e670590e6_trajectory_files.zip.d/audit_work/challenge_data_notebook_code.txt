@@ -1,0 +1,589 @@
+from pathlib import Path
+p=Path('/workspace/part4_preregistration.md')
+print(p.read_text())
+
+# NEXT CELL
+
+from pathlib import Path
+print('cwd',Path.cwd())
+print('\n'.join(str(x) for x in Path('/workspace').iterdir()))
+p=Path('/workspace/part4_preregistration.md')
+print(p.read_text() if p.exists() else 'Requested preregistration file is absent; will search workspace for H16 context.')
+
+# NEXT CELL
+
+import asyncio, json, datetime, re, httpx
+from e14c.web import web_search, fetch_parsed_page, save_citation, cite_doi
+out=Path('/workspace/audit_work'); out.mkdir(exist_ok=True)
+queries=[
+'Cradle bio protein dataset github supplementary data license',
+'Osmo principal odor map dataset github license Science 2023',
+'Enveda metabolomics dataset DreaMS github huggingface license',
+'Insilico Medicine dataset github supplementary data license',
+'Isomorphic Labs dataset github AlphaFold 3 data license',
+'Character Biosciences dataset paper supplementary data availability github']
+search_log=[]
+async def search(q):
+    try:
+        r=await web_search(q,num_results=6)
+        search_log.append({'query':q,'results':r})
+        return q,[(x['title'],x['url'],x.get('snippet','')[:300]) for x in r]
+    except Exception as e:
+        search_log.append({'query':q,'error':str(e)}); return q,str(e)
+res=await asyncio.gather(*(search(q) for q in queries))
+for x in res: print(json.dumps(x,ensure_ascii=False))
+
+# NEXT CELL
+
+for q,rows in res:
+    print('\n',q)
+    for r in rows: print(r[0],r[1])
+queries2=[
+'"Enveda" "dataset" "license"',
+'"Insilico Medicine" "dataset" "github"',
+'"Character Biosciences" "data availability"',
+'"Cradle" "antibody" "dataset" "license"',
+'"Osmo" "dataset" "zenodo"',
+'"Enveda" "DreaMS"']
+res2=await asyncio.gather(*(search(q) for q in queries2))
+for q,rows in res2:
+    print('\n',q)
+    for r in rows: print(r[0],r[1],r[2][:150])
+
+# NEXT CELL
+
+for q,rows in res2:
+ if 'Insilico' in q or 'Character' in q or q=='"Enveda" "dataset" "license"':
+  print(q)
+  for r in rows: print(r[0],r[1])
+client=httpx.AsyncClient(follow_redirects=True,timeout=60)
+primary={}
+async def page(url):
+ try:
+  text=await fetch_parsed_page(url)
+  primary[url]=text
+  return text
+ except Exception as e:
+  primary[url]='FETCH ERROR: '+str(e); return primary[url]
+urls=['https://github.com/osmoai/publications','https://zenodo.org/records/7992168','https://www.cradle.bio/blog/antibody-ngs-data-initiative','https://proteinbase.com/collections/cradle-egfr-competition','https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets','https://github.com/insilicomedicine/URSA']
+pages=await asyncio.gather(*(page(u) for u in urls))
+for u,t in zip(urls,pages): print('\nURL',u,'\n',t[:17000])
+
+# NEXT CELL
+
+# Extract only relevant sections from retrieved primary pages.
+for u in urls:
+ t=primary[u]
+ print('\nURL',u)
+ for term in ['# README','Description','license','licence','data','NGS','available']:
+  matches=list(re.finditer(term,t,re.I))
+  if matches:
+   print('TERM',term)
+   for m in matches[-4:]: print(t[max(0,m.start()-100):m.start()+700].replace('\n',' ')[:800])
+morequeries=['Enveda-180 dataset github zenodo Enveda license','"Character Biosciences" publications genetics data','"Cradle" "NGS" "Abazyme"','"Insilico" "Precious3GPT" huggingface license','"Isomorphic Labs" "data availability" supplementary']
+res3=await asyncio.gather(*(search(q) for q in morequeries))
+for q,rows in res3:
+ print('\n',q)
+ for r in rows: print(r[0],r[1])
+
+# NEXT CELL
+
+# GitHub documented API returns complete tree and raw metadata, permitting data/license scope checks.
+api_cache={}
+async def getjson(url):
+ r=await client.get(url); r.raise_for_status(); j=r.json(); api_cache[url]=j; return j
+async def raw(url):
+ r=await client.get(url); r.raise_for_status(); primary[url]=r.text; return r.text
+repos=['osmoai/publications','enveda/enveda-180','insilicomedicine/precious3-gpt','insilicomedicine/URSA','cradlebio/bioutils']
+for repo in repos:
+ try:
+  info=await getjson('https://api.github.com/repos/'+repo)
+  tree=await getjson(f'https://api.github.com/repos/{repo}/git/trees/{info["default_branch"]}?recursive=1')
+  print('\nREPO',repo,'license',info.get('license'),'files',len(tree.get('tree',[])))
+  for f in tree.get('tree',[]):
+   if f['type']=='blob' and (re.search(r'README|LICENSE|\.csv$|\.tsv$|\.zip$|\.parquet$|\.sdf$|\.xlsx$|\.mgf$',f['path'],re.I)):
+    print(f['path'],f.get('size'))
+ except Exception as e: print(repo,str(e))
+print('\nCRADLE BLOG\n',primary[urls[2]][primary[urls[2]].find('# We'):][:15000])
+
+# NEXT CELL
+
+moreurls=['https://github.com/enveda/enveda-180','https://zenodo.org/records/20436851','https://zenodo.org/records/21346580','https://github.com/osmoai/publications/tree/main','https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal','https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1010609','https://www.characterbio.com/news']
+newpages=await asyncio.gather(*(page(u) for u in moreurls))
+for u,t in zip(moreurls,newpages):
+ print('\n',u)
+ # omit navigation and show contextual evidence
+ terms=['Data availability','Data Availability','License','license','Availability','availability','Enveda-180','GWAS Catalog','Zenodo','Files','Publications']
+ found=[]
+ for term in terms:
+  for m in list(re.finditer(re.escape(term),t))[-3:]:
+   span=(max(0,m.start()-150),min(len(t),m.start()+900))
+   if not any(abs(span[0]-a)<200 for a,b in found): found.append(span)
+ print('\n'.join(t[a:b] for a,b in sorted(found))[:16000])
+
+# NEXT CELL
+
+for u in ['https://zenodo.org/records/20436851','https://zenodo.org/records/21346580','https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal','https://proteinbase.com/collections/cradle-egfr-competition','https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets']:
+ t=primary[u]
+ print('\nURL',u,'LENGTH',len(t))
+ if 'zenodo' in u: print(t[:25000])
+ else:
+  for pattern in ['license','License','commercial','data','download','Download']:
+   for m in list(re.finditer(pattern,t))[:4]: print(t[max(0,m.start()-80):m.start()+500])
+
+# NEXT CELL
+
+# Print compact but full substantive readmes using raw URLs explicitly linked in pages.
+for u in ['https://raw.githubusercontent.com/osmoai/publications/main/README.md','https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets/raw/main/README.md','https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal/raw/main/README.md']:
+ try:
+  t=await raw(u); print('\n',u,'\n',t[:22000])
+ except Exception as e: print(e)
+for u in ['https://zenodo.org/records/20436851','https://zenodo.org/records/21346580']:
+ t=primary[u]
+ print('\n',u)
+ for term in ['## Files','## Rights','License','Enveda','## Versions']:
+  m=list(re.finditer(re.escape(term),t))
+  for x in (m[:1] if term=='Enveda' else m[-2:]): print(t[max(0,x.start()-80):x.start()+4500])
+
+# NEXT CELL
+
+# Reduce print volume and inspect Osmo publication directories and Zenodo downloadable file sizes.
+u='https://github.com/osmoai/publications'
+t=primary[u]
+print(t[t.find('## Folders and files'):t.find('## Repository files navigation')])
+for u in ['https://zenodo.org/records/20436851','https://zenodo.org/records/21346580']:
+ t=primary[u]; a=t.find('## Files'); b=t.find('##',a+4)
+ print(u,t[a:b][:12000])
+ print('SCALE',[(t[m.start():m.start()+260]) for m in list(re.finditer('release comprises',t))[:1]])
+u='https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal/raw/main/README.md'
+t=primary[u]; print('P3GPT README',t[:3000]); print(t[-5000:])
+print('CHAR NEWS',primary['https://www.characterbio.com/news'][:1200])
+
+# NEXT CELL
+
+urls4=['https://github.com/osmoai/publications/tree/main/lee_et_al_2023','https://github.com/osmoai/publications/tree/main/qian_et_al_2023','https://www.nature.com/articles/s41586-024-07487-w','https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md','https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal/tree/main']
+ps4=await asyncio.gather(*(page(u) for u in urls4))
+for u,t in zip(urls4,ps4):
+ print('\n',u)
+ if 'osmoai' in u:
+  print(t[t.find('## Folders and files'):t.find('## Footer')][:22000])
+ elif 'nature' in u:
+  for term in ['Data availability','Code availability','Isomorphic','Supplementary Data']:
+   m=list(re.finditer(term,t))
+   for x in m[:2]: print(t[max(0,x.start()-150):x.start()+1600])
+ elif 'TERMS' in u:
+  for term in ['non-commercial','research','Google','commercial']:
+   for x in list(re.finditer(term,t,re.I))[:3]: print(t[max(0,x.start()-80):x.start()+500])
+ else:
+  for line in t.splitlines():
+   if any(s in line for s in ['.pt','.bin','.safetensors','.ckpt','GB','MB']): print(line[:1500])
+print('\nCHARACTER NEWS LINKS')
+for line in primary['https://www.characterbio.com/news'].splitlines():
+ if any(w in line.lower() for w in ['publication','poster','science','genetic','arvo','paper','data']): print(line[:1800])
+
+# NEXT CELL
+
+for u in ['https://www.nature.com/articles/s41586-024-07487-w','https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md']:
+ t=primary[u]; print('\nURL',u)
+ for term in (['Data availability','Code availability','Supplementary Data','Creative Commons'] if 'nature' in u else ['# ALPHAFOLD','non-commercial','Non-Commercial','research use']):
+  for m in list(re.finditer(re.escape(term),t))[:3]: print(t[m.start():m.start()+2000])
+# List file links on Enveda releases.
+for u in ['https://zenodo.org/records/20436851','https://zenodo.org/records/21346580']:
+ t=primary[u]; a=t.find('## Files'); print(u,t[a:a+4200])
+print('WEIGHT FILES')
+t=primary['https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal/tree/main']
+print(t[t.find('Files'):][-10000:])
+
+# NEXT CELL
+
+# Exact payload URLs, sizes, and supplementary-data descriptions.
+for u in ['https://zenodo.org/records/21346580','https://zenodo.org/records/20436851']:
+ t=primary[u]; print('\n',u)
+ for line in t.splitlines():
+  if '/files/' in line or 'GB' in line or 'MB' in line or 'Copyright' in line: print(line[:1500])
+u='https://www.nature.com/articles/s41586-024-07487-w'; t=primary[u]
+for term in ['Supplementary Data 1','Supplementary Data 2','Supplementary Data 3','Supplementary Data 4','Open Access','Isomorphic Labs']:
+ for m in list(re.finditer(re.escape(term),t))[:2]: print(t[max(0,m.start()-100):m.start()+1400])
+urls5=['https://github.com/osmoai/publications/tree/main/lee_et_al_2023/data','https://www.science.org/doi/10.1126/science.ade4401','https://iovs.arvojournals.org/article.aspx?articleid=2798690']
+p5=await asyncio.gather(*(page(u) for u in urls5))
+for u,t in zip(urls5,p5):
+ print('\n',u)
+ if 'github' in u: print(t[t.find('## Folders and files'):][:18000])
+ else:
+  for term in ['Data availability','Data and materials','Osmo','Character Biosciences','Copyright','License','license','Download']:
+   for m in list(re.finditer(re.escape(term),t))[:2]: print(t[max(0,m.start()-120):m.start()+1000])
+
+# NEXT CELL
+
+t=primary['https://github.com/osmoai/publications/tree/main/lee_et_al_2023/data']
+print('\n'.join(sorted(set(re.findall(r'https://github.com/osmoai/publications/(?:blob|tree)/main/lee_et_al_2023/data/[^\s\)"|]+',t)))))
+t=primary['https://www.nature.com/articles/s41586-024-07487-w']
+a=t.find('## Supplementary information'); print('AF3 SUPPLEMENTS',t[a:a+8000])
+# Search missing aliases and repository-only evidence for reliable negatives.
+qs=['"Character Biosciences" dataset github zenodo','"Clover Therapeutics" "data availability"','"Cradle" "NGS" dataset released','"Cradle" "Proteinbase" license','"Isomorphic Labs" dataset released supplementary predictions license','"Osmo" "prospective" "400" dataset']
+r6=await asyncio.gather(*(search(q) for q in qs))
+for q,rows in r6:
+ print('\n',q)
+ for r in rows: print(r[0],r[1])
+
+# NEXT CELL
+
+q7=['"CRADLE-1" data availability github license','"Cradle" "710001" github','"IsoDDE" "license" data','"Insilico" "ChemCensor" "expert" data']
+r7=await asyncio.gather(*(search(q) for q in q7))
+for q,rows in r7:
+ print('\n',q)
+ for r in rows: print(r[0],r[1])
+u='https://zenodo.org/records/19699685'; print('\nISODDE',await page(u))
+# download primary open Osmo data tables and Insilico original annotation benchmark now
+import hashlib, io, pandas as pd
+payloads=[]
+async def download(url,rel,description,version=None):
+ dest=out/rel; dest.parent.mkdir(parents=True,exist_ok=True)
+ h=hashlib.sha256(); size=0
+ async with client.stream('GET',url) as r:
+  r.raise_for_status()
+  with dest.open('wb') as f:
+   async for b in r.aiter_bytes(): f.write(b); h.update(b); size+=len(b)
+ item={'path':str(dest),'url':url,'description':description,'version':version,'bytes':size,'sha256':h.hexdigest(),'transformation':'None; downloaded bytes.'}
+ payloads.append(item); return item
+for i in range(1,8):
+ u=f'https://raw.githubusercontent.com/osmoai/publications/main/lee_et_al_2023/data/Data%20S{i}.csv'
+ try:
+  f=await download(u,f'data/osmo/Data_S{i}.csv',f'Lee et al. 2023 supplementary data S{i}; see publication for original versus reused data provenance.','GitHub main retrieved 2026-12-02')
+  df=pd.read_csv(f['path']); f['validation']={'rows':len(df),'columns':len(df.columns),'column_names':list(df.columns)}
+  print('OSMO',i,len(df),list(df.columns)[:7])
+ except Exception as e: print('download error',u,e)
+u='https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets/resolve/main/URSA-reaction-plausibility-bench-2026.csv'
+f=await download(u,'data/insilico/URSA-reaction-plausibility-bench-2026.csv','Company-released original expert labels for 1,000 model-predicted reactions; excludes reused USPTO targets.','HF main retrieved 2026-12-02')
+df=pd.read_csv(f['path']); f['validation']={'rows':len(df),'columns':list(df.columns)}; print('URSA',f['validation'])
+
+# NEXT CELL
+
+# Correct Git LFS pointers by resolving the standard media endpoint, not treating pointer text as data.
+for i in range(1,8):
+ u=f'https://media.githubusercontent.com/media/osmoai/publications/main/lee_et_al_2023/data/Data%20S{i}.csv'
+ try:
+  old=next(x for x in payloads if x['path']==str(out/f'data/osmo/Data_S{i}.csv'))
+  pointer=Path(old['path']).read_text(); expected_sha=re.search('oid sha256:(\\w+)',pointer).group(1)
+  payloads.remove(old)
+  f=await download(u,f'data/osmo/Data_S{i}.csv',f'Lee et al. 2023 supplementary data S{i}; Git LFS payload resolved.','GitHub main retrieved 2026-12-02')
+  df=pd.read_csv(f['path']); f['validation']={'rows':len(df),'columns':len(df.columns),'column_names':list(df.columns),'lfs_sha256_match':expected_sha==f['sha256']}
+  print('OSMO',i,len(df),list(df.columns)[:10],f['bytes'],expected_sha==f['sha256'])
+ except Exception as e: print('LFS error',i,e)
+# Read Cradle paper HTML and corporate release, and inspect AF3 supplementary ZIP.
+urls6=['https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3','https://www.cradle.bio/whitepaper','https://www.cradle.bio/blog/polyspecific-vhhs-sars-cov-2','https://www.cradle.bio/blog/zero-shot','https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/']
+p6=await asyncio.gather(*(page(u) for u in urls6))
+for u,t in zip(urls6,p6):
+ print('\n',u,len(t))
+ for term in ['Data availability','Data Availability','data availability','Data and materials availability','CC-BY','license','licence','download','Download','github','Zenodo','400','Osmo']:
+  for m in list(re.finditer(re.escape(term),t))[:2]: print(t[max(0,m.start()-60):m.start()+850])
+zipurl='https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-07487-w/MediaObjects/41586_2024_7487_MOESM3_ESM.zip'
+f=await download(zipurl,'data/isomorphic/41586_2024_7487_MOESM3_ESM.zip','AlphaFold 3 paper Supplementary Data: original model-generated PoseBusters predictions and quality-check results.','Nature 2024 supplement')
+import zipfile
+with zipfile.ZipFile(f['path']) as z:
+ names=z.namelist(); print('AF3 ZIP',len(names),'files; first',names[:12]); f['validation']={'zip_entries':len(names),'total_uncompressed_bytes':sum(x.file_size for x in z.infolist()),'zip_crc_test':z.testzip()}
+ for name in names:
+  if re.search(r'license|readme|\.csv$',name,re.I): print(name,z.getinfo(name).file_size, z.read(name)[:600])
+
+# NEXT CELL
+
+# Compact validation summary and availability sections only.
+print('PAYLOADS',[(Path(f['path']).name,f['bytes'],f.get('validation',{}).get('zip_entries')) for f in payloads])
+for u in urls6:
+ t=primary[u]; print('\nURL',u)
+ for term in ['Data availability','Data Availability','data availability','Data and materials availability','## Abstract','github.com','zenodo.org','Supplementary material','Supplementary Material']:
+  for m in list(re.finditer(re.escape(term),t))[:2]: print(t[max(0,m.start()-100):m.start()+1700])
+# Request actual full text and supplementary tab for Cradle.
+uc=['https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3.full','https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3.supplementary-material','https://www.cradle.bio/blog/polyspecific-vhhs-sars-cov-2/print']
+pc=await asyncio.gather(*(page(u) for u in uc))
+for u,t in zip(uc,pc):
+ print('\n',u,len(t))
+ for term in ['Data availability','Data Availability','data availability','github','zenodo','supplement','Supplement','license']:
+  for m in list(re.finditer(re.escape(term),t))[-2:]: print(t[max(0,m.start()-120):m.start()+1200])
+
+# NEXT CELL
+
+# Check exact Cradle paper link and obtain PDF. Keep Enveda data in a single compressed representation.
+cradlepdf='https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3.full.pdf'
+try:
+ f=await download(cradlepdf,'support/cradle_CRADLE1_v3.pdf','Cradle corporate-affiliated CRADLE-1 paper; supporting source for data availability and attribution.','v3; 2026-10-16')
+ print('Cradle PDF',f['bytes'],Path(f['path']).read_bytes()[:8])
+except Exception as e: print('Cradle PDF download failed',e)
+envedau='https://zenodo.org/records/21346580/files/enveda-180-filtered.jsonl.gz?download=1'
+try:
+ f=await download(envedau,'data/enveda/enveda-180-filtered_v3.jsonl.gz','Enveda-180 v3 filtered original experimental MS/MS spectral library.','v3; 2026-07-13')
+ print('Enveda bytes',f['bytes'])
+except Exception as e: print('Enveda download failed',e)
+
+# NEXT CELL
+
+t=primary['https://www.cradle.bio/whitepaper']; print(t[:18000])
+# Retrieve full paper through parsed PDF service if direct publisher retrieval is throttled.
+u='https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3.full.pdf'
+t=await page(u)
+print('PARSED PDF',len(t))
+for term in ['availability','Availability','zenodo','github','License','license','data are','data is','Data can']:
+ for m in list(re.finditer(re.escape(term),t))[-4:]: print(t[max(0,m.start()-250):m.start()+1800])
+# Source metadata with corporate authorship and supplement definitions for Osmo.
+t=primary['https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/']
+for term in ['Osmo','Data_S1','Data_S2','Data_S3','400 chemically']:
+ for m in list(re.finditer(re.escape(term),t))[:2]: print(t[max(0,m.start()-120):m.start()+700])
+
+# NEXT CELL
+
+u='https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3.full.pdf'; t=primary[u]
+print('Returned format',repr(t[:150]))
+# Try linked alternate PDF path, then use e14c.read as required.
+alternate='https://www.biorxiv.org/content/biorxiv/early/2026/10/16/2026.03.06.710001.full.pdf'
+try:
+ f=await download(alternate,'support/cradle_CRADLE1_v3.pdf','CRADLE-1 paper for availability review.','v3')
+ print(f['bytes'],Path(f['path']).read_bytes()[:10])
+except Exception as e: print(type(e).__name__,str(e)[:300])
+# streaming validation of Enveda gzip JSON lines; no full-memory loading
+import gzip
+f=next(x for x in payloads if 'enveda-180-filtered_v3' in x['path'])
+md5=hashlib.md5()
+with open(f['path'],'rb') as fh:
+ for b in iter(lambda:fh.read(1024*1024),b''): md5.update(b)
+count=0; keys=None; first=None
+with gzip.open(f['path'],'rt') as fh:
+ for line in fh:
+  obj=json.loads(line); count+=1
+  if keys is None: keys=list(obj); first={k:str(obj[k])[:150] for k in keys[:8]}
+f['validation']={'jsonl_records':count,'first_record_keys':keys,'md5':md5.hexdigest(),'zenodo_md5_match':md5.hexdigest()=='2aa018d8c2ebc9a5baaaf366038e5c50','gzip_full_read_succeeded':True}
+print('Enveda validation',f['validation'])
+print('First metadata fields',first)
+# Count model-generated prediction files in AF3 supplement without extracting.
+f=next(x for x in payloads if x['path'].endswith('.zip'))
+with zipfile.ZipFile(f['path']) as z:
+ from collections import Counter
+ ext=Counter(Path(n).suffix for n in z.namelist()); print('AF3 extensions',dict(ext))
+ f['validation']['extensions']=dict(ext)
+ print('AF3 sample names',z.namelist()[:8])
+
+# NEXT CELL
+
+# fetch_parsed_page returned base64 PDF, not extracted text. Decode it and use the required reader.
+import base64
+u='https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3.full.pdf'
+b=base64.b64decode(primary[u]); assert b.startswith(b'%PDF')
+pdfpath=out/'support/cradle_CRADLE1_v3.pdf'; pdfpath.parent.mkdir(exist_ok=True); pdfpath.write_bytes(b)
+payloads.append({'path':str(pdfpath),'url':u,'description':'CRADLE-1 v3 paper, supporting evidence.','version':'v3; 2026-10-16','bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'transformation':'Decoded base64 PDF returned by e14c.web.fetch_parsed_page after direct HTTP 429.'})
+primary[u]='PDF returned as base64; decoded and saved to '+str(pdfpath)
+from e14c.read import read
+cradle_doc=read(pdfpath)
+cradle_text=(cradle_doc/'contents.md').read_text()
+print('Cradle extracted text',len(cradle_text), 'stored in',cradle_doc)
+for term in ['availability','Availability','zenodo','github','license','License','dataset','Dataset']:
+ for m in list(re.finditer(re.escape(term),cradle_text))[-4:]: print(cradle_text[max(0,m.start()-180):m.start()+1500])
+
+# NEXT CELL
+
+# Examine Proteinbase dataset terms and Character's most relevant published primary abstract.
+for u in ['https://proteinbase.com/collections/cradle-egfr-competition']:
+ t=primary[u]; print(t[:18000])
+print('CHARACTER ABSTRACT RESPONSE',repr(primary['https://iovs.arvojournals.org/article.aspx?articleid=2798690'][:600]))
+qs=['site:proteinbase.com "license" "CC"','site:adaptyvbio.com "Proteinbase" "license"','"Character Biosciences" "data" "available" -site:linkedin.com -site:techtimes.com','"Character Biosciences" "zenodo.org"','"Character Biosciences" "github.com"','"Insilico" "weights" "MIT" huggingface']
+r8=await asyncio.gather(*(search(q) for q in qs))
+for q,rows in r8:
+ print('\n',q)
+ for r in rows: print(r[0],r[1])
+
+# NEXT CELL
+
+lasturls=['https://proteinbase.com/download','https://huggingface.co/datasets/adaptyvbio/proteinbase','https://pmc.ncbi.nlm.nih.gov/articles/PMC12886592/','https://arxiv.org/html/2607.04688v2','https://insilico.com/news/2bxz1tluo1-insilico-medicine-to-present-groundbreak','https://www.characterbio.com/our-approach']
+lp=await asyncio.gather(*(page(u) for u in lasturls))
+for u,t in zip(lasturls,lp):
+ print('\n',u,len(t))
+ for term in ['license','licence','Data Availability','Data availability','DATA AVAILABILITY','Character Biosciences','expert','Insilico','proprietary','confidential','Download']:
+  for m in list(re.finditer(re.escape(term),t))[:2]: print(t[max(0,m.start()-80):m.start()+700])
+# Download and check actual weights header, not the full 179 MB model.
+weighturl='https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal/resolve/main/model.safetensors?download=true'
+async with client.stream('GET',weighturl,headers={'Range':'bytes=0-255'}) as r:
+ print('P3GPT weight range status',r.status_code,'content-range',r.headers.get('content-range'),'length',r.headers.get('content-length'))
+ weight_status={'url':weighturl,'status':r.status_code,'content_range':r.headers.get('content-range'),'content_length':r.headers.get('content-length')}
+# Do not save partial weight files: audit is about publicly downloadable licensing, not a model retrieval task.
+# Preserve short paper excerpt as an independently checkable supporting source.
+start=cradle_text.find('Data availability\n')
+excerpt=cradle_text[start:start+350]
+print('CRADLE EXACT',excerpt)
+
+# NEXT CELL
+
+u='https://pmc.ncbi.nlm.nih.gov/articles/PMC12886592/'; t=primary[u]
+for term in ['Data Availability','DATA AVAILABILITY','Data availability','Character Biosciences','Supporting information','data that support']:
+ for m in list(re.finditer(re.escape(term),t))[-3:]: print(t[max(0,m.start()-150):m.start()+1600])
+# Scope caveats from the original Osmo paper and Isomorphic affiliations.
+for u in ['https://www.nature.com/articles/s41586-024-07487-w','https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/']:
+ t=primary[u]
+ print('\n',u)
+ for term in ['Isomorphic Labs','During the review','Data curation','Data_S1']:
+  for m in list(re.finditer(re.escape(term),t))[:1]: print(t[max(0,m.start()-150):m.start()+900])
+# Validate all CSV data and preserve paper snippets, no scientific conclusions written into project memory.
+print('Workspace usage')
+import subprocess
+print(subprocess.run(['du','-sh',str(out)],capture_output=True,text=True).stdout)
+
+# NEXT CELL
+
+qs=['"Nach01" "Insilico" huggingface license','"insilicomedicine" "huggingface.co" "license: apache"','"Isomorphic Labs" "weights" "download"','"Cradle" "model weights" download']
+r9=await asyncio.gather(*(search(q) for q in qs))
+for q,rows in r9:
+ print('\n',q)
+ for r in rows[:5]: print(r[0],r[1])
+# Primary source snapshots are supporting evidence; do not copy extraneous financial search/page content into report.
+# Confirm the company relationship in the unrelated Character-name search hit.
+t=primary['https://pmc.ncbi.nlm.nih.gov/articles/PMC12886592/']
+for m in re.finditer('Character',t): print(t[max(0,m.start()-220):m.start()+350])
+# Precise licence statement from AF3 current weights terms, not stale publication code availability.
+t=primary['https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md']
+a=t.find('# ALPHAFOLD 3 MODEL PARAMETERS TERMS OF USE'); print(t[a:a+11000])
+
+# NEXT CELL
+
+q='site.nature.com supplementary information same license Creative Commons article supplementary'
+r=await search(q)
+print([(x[0],x[1]) for x in r[1]])
+# Save requested findings with item-specific evidential confidence; no inherited H16 threshold invented.
+findings=[]
+def evidence(url,quote,purpose):
+ assert len(quote.split())<=40,(len(quote.split()),quote)
+ return {'url':url,'quote':quote,'word_count':len(quote.split()),'purpose':purpose}
+findings.append({'company':'Enveda','classification':'Strong counterexample to a closed-data classification.','dataset':'Enveda-180','data_type':'Original experimental tandem mass spectrometry, ion mobility collision cross sections, retention time, chemical structures and metadata.','scale':'Zenodo v3 reports 1,175,202 spectra for 184,944 compounds. The downloaded filtered JSONL contains 1,175,202 records; filtering retains records while potentially changing peak content.','version':'v3, published 2026-07-13; v1.0.0 published 2026-05-29.','licence':'CC BY 4.0 explicitly on the data deposit, copyright Enveda; commercially reusable with attribution. The GitHub MIT licence is for processing code and is not the basis of this decision.','data_urls':['https://zenodo.org/records/21346580/files/enveda-180-filtered.jsonl.gz?download=1'],'evidence':[evidence('https://zenodo.org/records/21346580','© 2026 Enveda','Company attribution.'),evidence('https://zenodo.org/records/21346580','Creative Commons Attribution 4.0 International','Explicit data-deposit licence.'),evidence('https://zenodo.org/records/21346580','The release comprises 1,175,202 curated MS/MS spectra for 184,944 unique compounds','Dataset scale and experimental release.')],'limitations':'This is newly acquired company spectroscopy of purchased compounds, not merely a redistribution of Enamine structures. Do not substitute the earlier v1 scale for v3.'})
+findings.append({'company':'Osmo','classification':'Strong counterexample, including transferred company-owned data rather than merely third-party training inputs.','dataset':'Lee et al. 2023 Principal Odor Map supplementary Data S1–S7.','data_type':'Human odor psychophysics, compound quality checks, model predictions, embeddings and partially disclosed molecular identities.','scale':'Downloaded S1: 400 rows; S2: 1,560; S3: 13,282; S4–S6: 418 each; S7: 209 disclosed identities. Seven CSVs total approximately 3 MB.','version':'Science 2023 paper, company repository main retrieved 2026-12-02.','licence':'CC BY 4.0 explicitly for all datasets in the company repository. Apache-2.0 covers source code separately.','data_urls':[f'https://media.githubusercontent.com/media/osmoai/publications/main/lee_et_al_2023/data/Data%20S{i}.csv' for i in range(1,8)],'evidence':[evidence('https://raw.githubusercontent.com/osmoai/publications/main/README.md','All datasets in this repository are released under the CC BY 4.0 International\nlicense','Explicit data rather than code licence.'),evidence('https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/','Google has signed a transfer of ownership of all relevant IP (data, code, models, patents) to this new company.','Ownership transfer to Osmo; resolves the original Google funding and employment caveat.'),evidence('https://raw.githubusercontent.com/osmoai/publications/main/README.md','This repository contains related code and data for publications released by [Osmo](https://osmo.ai/).','Company repository attribution.')],'limitations':'Work began at Google and academic collaborators, not exclusively within Osmo. The primary paper explicitly documents transfer of data ownership to Osmo. Approximately 45% of validation chemical structures are withheld. Third-party transfer-learning datasets such as DREAM are not counted. The trained GNN is not released. GitHub raw URLs return Git LFS pointers; media URLs were downloaded and all pointer SHA-256 checks matched.'})
+findings.append({'company':'Insilico Medicine','classification':'Substantial original-annotation benchmark counterexample; scale should be checked against the unavailable preregistration.','dataset':'URSA reaction plausibility benchmark 2026.','data_type':'New expert chemical-plausibility annotations of model-predicted reactions, with chemical representations and ChemCensor predictions.','scale':'1,000 reaction rows, exactly 500 expert-positive and 500 expert-negative records.','version':'Company Hugging Face repository main retrieved 2026-12-02; associated 2026 papers.','licence':'Apache License 2.0 explicitly applies to this data release, permitting commercial reuse subject to its terms.','data_urls':['https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets/resolve/main/URSA-reaction-plausibility-bench-2026.csv'],'evidence':[evidence('https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets/raw/main/README.md','1,000 reactions predicted by different models hand-labeled by expert oragnic chemists (500 plausible / 500 implausible)','Original expert annotation, retaining the source spelling.'),evidence('https://huggingface.co/datasets/insilicomedicine/URSA-benchmarking-sets/raw/main/README.md','This release is distributed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).','Explicit release licence.'),evidence('https://arxiv.org/html/2607.04688v2','Affiliation: Insilico Medicine AI Limited, Masdar City, Abu Dhabi, UAE','Company-affiliated paper.')],'limitations':'Do not count the repository total as newly generated company data: USPTO-50K and USPTO-190 are upstream third-party data. This positive rests on 1,000 new expert judgments, not the curated USPTO products or weights. A strict requirement for new wet-lab measurements would not be satisfied.'})
+findings.append({'company':'Isomorphic Labs','classification':'Material supplementary-data counterexample candidate, conditional on counting original computational predictions and article-level licence scope.','dataset':'AlphaFold 3 Nature paper Supplementary Data, PoseBusters predictions.','data_type':'Original company-coauthored model-generated protein context and ligand poses, with validation checks. Not model weights.','scale':'Validated ZIP: 1,712 entries, comprising 428 PDB files, 428 SDF files and 856 CSV files, approximately 122 MB compressed.','version':'Nature 2024 publication supplement.','licence':'The paper and attached supplementary data are presented under the article CC BY 4.0 licence; ZIP has no separate README or licence file. This is publication-level licensing evidence, weaker than an explicit deposit-level data licence.','data_urls':[zipurl],'evidence':[evidence('https://www.nature.com/articles/s41586-024-07487-w','AF3 predictions for the Posebusters benchmark and outputs of the Posebusters checks for those predictions.','Identifies original generated data in the linked supplement.'),evidence('https://www.nature.com/articles/s41586-024-07487-w','This article is licensed under a Creative Commons Attribution 4.0 International License','Publication licence, not the current model-weights terms.'),evidence('https://www.nature.com/articles/s41586-024-07487-w','Core Contributor, Isomorphic Labs, London, UK','Company attribution.')],'limitations':'Training sources in the paper are third-party and do not count. The supplement contains new computational outputs and not new wet-lab experiments. Do not automatically apply the November 2024 noncommercial weights licence to the separately published May/June 2024 supplement. For an audit requiring a separately explicit data-specific licence, retain as unresolved rather than a definitive positive. IsoDDE Zenodo v2 is a CC BY report PDF only, not a dataset.'})
+findings.append({'company':'Cradle','classification':'No substantial qualifying release located; a small openly licensed exception exists, so a blanket statement that no data are released is incorrect.','dataset':'CRADLE-1 future release and Cradle EGFR Competition Follow Up on Proteinbase.','data_type':'12 company-designed antibody sequences with binding measurements from Adaptyv Bio, plus computational analyses.','scale':'12 sequences, too small to confidently meet the requested substantial-data requirement.','version':'CRADLE-1 v3 posted 2026-10-16; Proteinbase checked 2026-12-02.','licence':'Proteinbase as a database is ODC-By, permitting commercial database reuse; the binding experiments are attributed to Adaptyv Bio, while designs are Cradle’s. The broad Cradle internal datasets remain promised, not released.','data_urls':['https://proteinbase.com/collections/cradle-egfr-competition','https://proteinbase.com/download','https://huggingface.co/datasets/adaptyvbio/proteinbase'],'evidence':[evidence('https://proteinbase.com/collections/cradle-egfr-competition','This dataset includes all 12 designed sequences along with their experimental binding data and computational analyses.','Limited actual release.'),evidence('https://proteinbase.com/download','Proteinbase is licensed under the Open Data Commons Attribution License (ODC-By).','Database-level explicit licence.'),evidence('https://www.biorxiv.org/content/10.64898/2026.03.06.710001v3.full.pdf','All data generated internally by Cradle, for the results discussed here, will be open-sourced in a future publication.','Broad release is future tense; PDF line-wrap and soft hyphen normalized.')],'limitations':'The 2024 NGS antibody initiative announces future data and does not supply an actual substantial download. The current paper points only to the small Proteinbase exception. This is a targeted-search negative, not proof that no other release exists.'})
+findings.append({'company':'Character Biosciences','classification':'No qualifying company-attributed open substantial dataset located; targeted negative with limited confidence.','dataset':None,'data_type':None,'scale':None,'version':'Sources searched through 2026-12-02, including former name Clover Therapeutics.','licence':None,'data_urls':[],'evidence':[evidence('https://www.characterbio.com/news','Company news, presentations and publications from Character Biosciences','Primary publication index used to identify relevant corporate research.')],'limitations':'The corporate publication index links mainly ARVO abstracts rather than released datasets. An ARVO page returned content-not-found, limiting review. Two apparently relevant open-access papers were inspected and excluded: PLOS 10.1371/journal.pgen.1010609 attributes discovery data to Roche/Genentech, not Character; PMC12886592 mentions Character only as outside-work consulting fees and states underlying datasets are not publicly available. Neither should be treated as Character’s release, negative company policy evidence, or company-owned model weights. No categorical closed-data conclusion is warranted.'})
+print('Built',len(findings),'company findings')
+
+# NEXT CELL
+
+# Save every relied-upon primary source using the requested citation API.
+weights=[{'company':'Insilico Medicine','model':'Precious3GPT multimodal core','classification':'Directly downloadable licensed weights, but not commercially open and not a dataset.','url':weighturl,'licence':'CC BY-NC 4.0','size_bytes':178841976,'verification':weight_status,'evidence':[evidence('https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal/raw/main/README.md','- **License**: cc-by-nc-4.0','Actual model-card licence.'),evidence('https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal/raw/main/README.md','- **Developer**: [Insilico Medicine](https://insilico.com/precious)','Company attribution.')],'limitations':'Verified unauthenticated HTTP 206 byte-range download; full weights not downloaded. Apache-2.0 in the nested upstream MPT directory does not override the company model card.'},{'company':'Isomorphic Labs','model':'AlphaFold 3','classification':'Access-controlled downloadable parameters under restrictive noncommercial terms, not unrestricted open weights.','url':'https://github.com/google-deepmind/alphafold3/','licence':'AlphaFold 3 Model Parameters Terms of Use, last modified 2024-11-09.','evidence':[evidence('https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md','We make the trained model parameters and output generated\nusing those available free of charge for certain non-commercial uses','Explicit noncommercial restriction.')],'limitations':'Parameters require approval from Google; do not describe as directly open downloads. AlphaFold 2/AFDB must not be attributed to Isomorphic merely because AlphaFold 3 is co-developed.'}]
+# Verify our short quotations against the primary sources, allowing presentation line wrapping.
+def norm(s): return re.sub(r'\s+',' ',s.replace('\u00ad\n','').replace('\u00ad',''))
+quote_validation=[]
+for finding in findings+weights:
+ for e in finding.get('evidence',[]):
+  text=cradle_text if e['url'].endswith('710001v3.full.pdf') else primary.get(e['url'],'')
+  ok=norm(e['quote']) in norm(text)
+  quote_validation.append({'company':finding['company'],'url':e['url'],'quote_matches_primary_after_whitespace_normalization':ok})
+  if not ok: print('QUOTE CHECK NEEDS REVIEW',finding['company'],repr(e['quote']))
+# Additional reliable negative primary sources cited, without misattributing them to audited firms.
+negative_controls=[{'url':'https://pmc.ncbi.nlm.nih.gov/articles/PMC12886592/','reason':'Character appears only as an outside-work fee disclosure, not company affiliation; dataset unavailable.','quote':'the datasets used to develop and externally evaluate the deep learning model in this study are not publicly available'},{'url':'https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1010609','reason':'Open summary statistics are Roche/Genentech-attributed, not a Character dataset.','quote':'Funding for this project was from F. Hoffmann - La Roche.'},{'url':'https://zenodo.org/records/19699685','reason':'IsoDDE record is an openly licensed report PDF, not released substantial data.','quote':'isodde_technical_report.pdf'},{'url':'https://www.cradle.bio/blog/antibody-ngs-data-initiative','reason':'Announced future release rather than an available data deposit.','quote':"All of this data will be freely available on the internet."}]
+source_urls=sorted(set(e['url'] for f in findings+weights for e in f.get('evidence',[]))|set(x['url'] for x in negative_controls)|set(x['url'] for x in payloads)|{'https://github.com/osmoai/publications/tree/main/lee_et_al_2023/data','https://github.com/enveda/enveda-180','https://proteinbase.com/download','https://huggingface.co/datasets/adaptyvbio/proteinbase','https://huggingface.co/insilicomedicine/precious3-gpt-multi-modal/tree/main'})
+citation_map=[]
+for i,u in enumerate(source_urls,1):
+ key=f'H16challenge_source_{i:02d}'
+ title=('H16 audit primary source: '+u.split('://',1)[1]).replace('_','\\_').replace('%','\\%').replace('&','\\&')
+ bib='@misc{'+key+',\n  title = {'+title+'},\n  howpublished = {\\url{'+u+'}},\n  url = {'+u+'},\n  note = {Accessed 2026-12-02},\n  year = {2026}\n}\n'
+ cp=save_citation(bib)
+ citation_map.append({'key':key,'url':u,'citation_file':str(cp)})
+print('Cited primary source URLs',len(citation_map),'in',cp)
+# DOI citation retrieval in addition to URL citations.
+doi_results=[]
+for doi in ['10.5281/zenodo.21346580','10.1126/science.ade4401','10.1038/s41586-024-07487-w','10.64898/2026.03.06.710001']:
+ try:
+  bib=await cite_doi(doi); doi_results.append({'doi':doi,'success':True}); print('DOI cited',doi)
+ except Exception as e: doi_results.append({'doi':doi,'success':False,'error':str(e)}); print('DOI fallback URL citation already saved',doi)
+# Save supporting search history with exact queries and URLs, not snippets or extraneous financial material.
+searches=[{'query':x['query'],'result_urls':[r['url'] for r in x.get('results',[])],**({'error':x['error']} if 'error' in x else {})} for x in search_log]
+(out/'search_log.json').write_text(json.dumps({'date':'2026-12-02','searches':searches},indent=2))
+(out/'citations.json').write_text(json.dumps({'primary_sources':citation_map,'doi_citations':doi_results},indent=2))
+# Copy only relevant extracted sections of the paper to audit support location; full PDF is also retained.
+(out/'support/cradle_data_availability.txt').write_text('Source: '+str(pdfpath)+'\nExtraction: '+str(cradle_doc/'contents.md')+'\n\n'+excerpt+'\n')
+print('Quote validation',sum(x['quote_matches_primary_after_whitespace_normalization'] for x in quote_validation),'/',len(quote_validation))
+
+# NEXT CELL
+
+# Final machine-readable audit and reproducible retrieval script, without a root manifest.
+f=next(x for x in payloads if 'URSA-reaction' in x['path'])
+df=pd.read_csv(f['path']); f['validation']['expert_score_counts']={str(k):int(v) for k,v in df.expert_score.value_counts().items()}
+print('Validated expert classes',f['validation']['expert_score_counts'])
+# Include source text excerpts for all relied-upon findings so downstream review does not depend on snippets.
+source_evidence={'company_findings':[{ 'company':x['company'],'evidence':x['evidence']} for x in findings], 'weight_findings':weights,'negative_controls':negative_controls,'quote_validation':quote_validation}
+(out/'source_evidence.json').write_text(json.dumps(source_evidence,indent=2,ensure_ascii=False))
+report={
+ 'title':'Independent falsification review of the H16 company data-release audit',
+ 'review_date':'2026-12-02',
+ 'scope':['Cradle','Osmo','Enveda','Insilico Medicine','Isomorphic Labs','Character Biosciences'],
+ 'preregistration_status':'The requested /workspace/part4_preregistration.md was absent. Workspace/memory inspection recovered no preregistration. No numerical substantial-data threshold or preregistered treatment of synthetic predictions was inferred. Conclusions are supporting challenges, not final H16 recodings.',
+ 'decision_rule':'Count a substantial downloadable company-attributed dataset with an explicit licence allowing commercial reuse. Do not count weights, code alone, promised releases, or redistribution of third-party data alone. Clearly identify company-owned transferred IP and new expert annotations.',
+ 'summary':'Enveda and Osmo are strong open-data counterexamples. Insilico Medicine has a commercially reusable 1,000-reaction original expert-label benchmark; substantialness depends on the missing threshold. Isomorphic Labs has a substantial AF3 generated-prediction supplement under publication-level CC BY evidence, retained as conditional. Cradle has a small licensed 12-sequence exception and a future-tense promise for broader internal data. No qualifying Character Biosciences release was located.',
+ 'company_findings':findings,
+ 'weights':weights,
+ 'negative_controls':negative_controls,
+ 'files':payloads,
+ 'citation_index':'/workspace/audit_work/citations.json',
+ 'primary_source_citation_file':str(cp),
+ 'search_log':'/workspace/audit_work/search_log.json',
+ 'source_evidence':'/workspace/audit_work/source_evidence.json',
+ 'limitations':[
+  'Search negatives are bounded by the listed queries and source checks, not proof of universal absence.',
+  'GitHub REST API requests returned HTTP 403; primary GitHub HTML, raw files and resolved Git LFS payloads were inspected instead.',
+  'One Character ARVO abstract page returned content-not-found. Corporate publication links were examined but full underlying papers were not available for every abstract.',
+  'No unrestricted commercially reusable company-owned weights were verified across these six firms. Precious3GPT weights are openly downloadable but noncommercial; AF3 parameters are approval-gated and noncommercial.',
+  'Only one compressed Enveda representation was downloaded to avoid duplicating multi-gigabyte equivalent exports. All seven Osmo supplementary CSVs, the original-label Insilico CSV and the complete AF3 supplementary ZIP were downloaded and validated.',
+  'The full Precious3GPT weights were not downloaded; public byte-range retrieval and model licence were verified.',
+  'No financial figures are reported. No root manifest was created.'
+ ]}
+(out/'challenge_data.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
+# Standalone reproduction downloads validated datasets from recorded exact URLs, streaming all files.
+script='''"""Re-download validated H16 challenge payloads; network retrieval requires httpx.
+Run: python /workspace/audit_work/retrieve_challenge_data.py
+Reads challenge_data.json for exact source URLs; verifies SHA-256 after retrieval.
+Use --include-support to also attempt the publisher PDF (which may be throttled).
+"""
+import argparse, asyncio, hashlib, json
+from pathlib import Path
+import httpx
+
+async def main():
+    p=argparse.ArgumentParser(); p.add_argument('--include-support',action='store_true'); args=p.parse_args()
+    root=Path(__file__).parent
+    report=json.loads((root/'challenge_data.json').read_text())
+    async with httpx.AsyncClient(follow_redirects=True,timeout=120) as client:
+        for item in report['files']:
+            dest=Path(item['path'])
+            if '/support/' in str(dest) and not args.include_support: continue
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            tmp=dest.with_suffix(dest.suffix+'.part'); h=hashlib.sha256()
+            async with client.stream('GET',item['url']) as resp:
+                resp.raise_for_status()
+                with tmp.open('wb') as f:
+                    async for chunk in resp.aiter_bytes(): f.write(chunk); h.update(chunk)
+            if h.hexdigest()!=item['sha256']:
+                tmp.unlink(); raise ValueError('Source bytes changed or checksum mismatch: '+item['url'])
+            tmp.replace(dest); print(dest)
+
+if __name__=='__main__': asyncio.run(main())
+'''
+compile(script,'retrieve_challenge_data.py','exec')
+(out/'retrieve_challenge_data.py').write_text(script)
+# Human-readable report prioritizes findings, not the process.
+lines=['# Independent H16 data-release challenge','',report['preregistration_status'],'','## Findings','']
+for f in findings:
+ lines += ['### '+f['company'],'',f['classification'],'']
+ if f['dataset']: lines += ['The checked release is '+f['dataset']+'.',f.get('scale') or '',f.get('licence') or '','']
+ for e in f['evidence']: lines += ['> '+e['quote'].replace('\n',' '),'','Source: '+e['url']+' ('+e['purpose']+')','']
+ lines += [f['limitations'],'']
+lines+=['## Downloadable weights','']
+for w in weights:
+ lines += [w['company']+': '+w['model']+'. '+w['classification'],'Licence: '+w['licence']+'.','URL: '+w['url'],w['limitations'],'']
+lines+=['## Search coverage and limitations','',*report['limitations'],'','Exact queries and result URLs are in search_log.json. Primary-source citations were saved through e14c.web.save_citation and cite_doi; citations.json maps each source URL to its BibTeX key.','', '## Reproduction','', 'Run `python /workspace/audit_work/retrieve_challenge_data.py`. The script downloads the eight CSVs, one gzip JSONL and one ZIP using HTTPS and verifies recorded SHA-256 checksums. Publisher PDF retrieval is optional and may be rate-limited.','', '## Files and provenance','', 'The following inventory distinguishes scientific payloads from supporting audit files. No dataset transformations were performed except resolving Git LFS and decoding the paper PDF transport.','']
+for x in payloads:
+ lines += ['- `'+x['path']+'`: '+x['description']+' Source: '+x['url']+' Version: '+str(x['version'])+'. Retrieval parameters: HTTPS GET, no credentials. '+x['transformation']+' Size: '+str(x['bytes'])+' bytes.']
+for name,desc in [('challenge_data.json','Structured audit findings, validation, source URLs and limitations.'),('challenge_data.md','Human-readable findings and complete file-level provenance.'),('search_log.json','Exact search queries and returned URLs; discovery only, not evidence.'),('source_evidence.json','Short verbatim primary-source evidence and quotation validation.'),('citations.json','Primary URL-to-BibTeX-key mapping and DOI citation status.'),('retrieve_challenge_data.py','Reproduction script; inputs are the payload URLs and checksums in challenge_data.json.'),('support/cradle_data_availability.txt','Availability excerpt extracted with e14c.read from the full saved CRADLE-1 PDF; whitespace and PDF soft hyphens remain visible.')]:
+ lines += ['- `'+str(out/name)+'`: '+desc+' Generated locally from the cited primary sources on 2026-12-02; no genome build applies.']
+lines += ['- `'+str(cp)+'`: Bibliography saved with e14c.web.save_citation and cite_doi; entries retain exact primary source URLs.']
+(out/'challenge_data.md').write_text('\n'.join(lines)+'\n')
+# Check all paths exist and all final structured artifacts parse.
+for fn in ['challenge_data.json','search_log.json','source_evidence.json','citations.json']:
+ json.loads((out/fn).read_text())
+for x in payloads: assert Path(x['path']).stat().st_size==x['bytes']
+print('ALL FILES')
+for x in sorted(out.rglob('*')):
+ if x.is_file(): print(x.stat().st_size,str(x))
+print('BIB',str(cp),Path(cp).stat().st_size)
+print('Report ready; no root manifest written.')

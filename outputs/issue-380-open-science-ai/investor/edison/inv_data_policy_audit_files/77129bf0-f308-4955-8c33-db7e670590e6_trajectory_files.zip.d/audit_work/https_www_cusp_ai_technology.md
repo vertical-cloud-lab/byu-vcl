@@ -1,0 +1,1 @@
+Failed to scrape https://www.cusp.ai/technology (HTTP 404). The website you target respond with an unexpected status code (>400) - The scrapped url: https://cusp.ai/technology respond with 404 - Not Found: . Hint: The page may not be accessible.

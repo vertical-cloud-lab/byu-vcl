@@ -1,0 +1,134 @@
+owner,entity,field,kind,old,new,source,pass_file
+deepseek-ai,DeepSeek,total_funding_usd,changed,7400000000.0,22400000000.0,https://siliconangle.com/2026/06/16/chinas-deepseek-reportedly-raises-7-4b-funding-50b-valuation/ | https://www.caixinglobal.com/2026-11-20/deepseek-closes-100-billion-yuan-funding-round-102506825.html,fourth_5.csv
+huggingface,Hugging Face,status,changed,private,acquired,,fourth_6.csv
+huggingface,Hugging Face,acquirer,filled,,Nvidia,,fourth_6.csv
+huggingface,Hugging Face,status_date,filled,,2026-09,,fourth_6.csv
+huggingface,Hugging Face,exit_value_usd,filled,,12930000000.0,https://www.galaxy.com/insights/research/nvidia-hugging-face-acquisition-open-weight-ai-models-inference-distribution | https://www.cnbc.com/2026/10/28/doj-questions-nvidias-12point9-billion-hugging-face-deal.html,fourth_6.csv
+huggingface,Hugging Face,peak_value_usd,changed,4500000000.0,12930000000.0,https://www.galaxy.com/insights/research/nvidia-hugging-face-acquisition-open-weight-ai-models-inference-distribution,fourth_6.csv
+anomalyco,Anomaly,ever_1b,changed,no,unknown,,fourth_8.csv
+n8n-io,n8n,last_valuation_usd,changed,2500000000.0,5200000000.0,https://tech.eu/2026/05/12/n8n-s-valuation-doubles-to-5-2bn-following-sap-strategic-investment/,fourth_6.csv
+n8n-io,n8n,peak_value_usd,changed,2500000000.0,5200000000.0,https://tech.eu/2026/05/12/n8n-s-valuation-doubles-to-5-2bn-following-sap-strategic-investment/,fourth_6.csv
+langflow-ai,Langflow (DataStax),ever_1b,filled,unknown,no,,fourth_8.csv
+tailwindlabs,Tailwind Labs,ever_1b,filled,unknown,no,,fourth_8.csv
+hashicorp,HashiCorp,peak_value_usd,changed,14000000000.0,15000000000.0,https://www.bloomberg.com/news/articles/2021-12-09/software-firm-hashicorp-climbs-in-debut-after-1-2-billion-ipo,fourth_1.csv
+grafana,Grafana Labs,last_valuation_usd,changed,6000000000.0,9000000000.0,https://siliconangle.com/2026/02/13/grafana-labs-reportedly-raising-funding-9b-valuation/,fourth_2.csv
+grafana,Grafana Labs,peak_value_usd,changed,6000000000.0,9000000000.0,https://siliconangle.com/2026/02/13/grafana-labs-reportedly-raising-funding-9b-valuation/,fourth_2.csv
+charmbracelet,Charm (Charmbracelet),total_funding_usd,changed,9500000.0,10000000.0,https://techcrunch.com/2023/11/02/charm-offensive-googles-gradient-backs-this-startup-to-bring-more-pizzazz-to-the-command-line/,fourth_4.csv
+supabase,Supabase,total_funding_usd,filled,,1150000000.0,https://techfundingnews.com/the-new-zealand-founder-who-couldnt-sell-his-idea-in-2014-just-raised-500m-at-10-5b-and-claude-code-is-his-biggest-customer/ | https://finance.yahoo.com/technology/ai/articles/supabase-announces-150m-funding-turso-130000054.html,fourth_1.csv
+OpenBMB,ModelBest,total_funding_usd,filled,,738300000.0,https://news.pedaily.cn/202607/566303.shtml,fourth_3.csv
+OpenBMB,ModelBest,last_valuation_usd,changed,2800000000.0,2953000000.0,https://news.pedaily.cn/202607/566303.shtml,fourth_3.csv
+OpenBMB,ModelBest,peak_value_usd,changed,2800000000.0,2953000000.0,https://news.pedaily.cn/202607/566303.shtml,fourth_3.csv
+redis,Redis Ltd.,total_funding_usd,changed,347000000.0,357000000.0,https://www.calcalistech.com/ctechnews/article/cyzy6sb6u,fourth_8.csv
+oven-sh,Oven (Bun),total_funding_usd,changed,7000000.0,26000000.0,https://bun.com/blog/bun-joins-anthropic,fourth_5.csv
+oven-sh,Oven (Bun),ever_1b,filled,unknown,no,,fourth_5.csv
+infiniflow,InfiniFlow,ever_1b,filled,unknown,no,,fourth_8.csv
+cheaper-inference,Cheaper Inference,status,changed,unknown,private,,fourth_7.csv
+vitejs,VoidZero,status,changed,private,acquired,,fourth_3.csv
+vitejs,VoidZero,acquirer,filled,,Cloudflare,,fourth_3.csv
+vitejs,VoidZero,status_date,filled,,2026-06,,fourth_3.csv
+elastic,Elastic N.V.,total_funding_usd,filled,,162000000.0,https://siliconangle.com/2018/10/04/elastic-sets-share-price-33-35-ahead-friday-ipo/,fourth_1.csv
+Fission-AI,Fission AI,ever_1b,filled,unknown,no,,fourth_3.csv
+unionlabs,Union Labs,total_funding_usd,filled,,16000000.0,https://finance.yahoo.com/news/union-labs-connector-blockchains-raises-002903500.html | https://web.archive.org/web/20260211182230/https://cryptorank.io/ico/union-labs,fourth_4.csv
+unionlabs,Union Labs,ever_1b,filled,unknown,no,,fourth_4.csv
+hpcaitech,HPC-AI Tech,ever_1b,changed,no,unknown,,fourth_8.csv
+zai-org,Z.ai (Zhipu AI),total_funding_usd,filled,,1179000000.0,https://www.cls.cn/detail/2235451,fourth_6.csv
+warpdotdev,Warp,ever_1b,changed,no,unknown,,fourth_3.csv
+commaai,comma.ai,total_funding_usd,filled,,18100000.0,https://techcrunch.com/2022/11/02/george-hotz-aka-geohot-is-leaving-comma-ai-for-a-lofty-ai-project/ | https://venturebeat.com/ai/comma-ai-launches-comma-two-a-999-kit-that-imbues-cars-with-assisted-driving-features,fourth_7.csv
+commaai,comma.ai,last_valuation_usd,filled,,20000000.0,https://electrek.co/2016/03/08/geohot-self-driving-car-startup/,fourth_7.csv
+commaai,comma.ai,peak_value_usd,filled,,20000000.0,https://electrek.co/2016/03/08/geohot-self-driving-car-startup/,fourth_7.csv
+commaai,comma.ai,ever_1b,filled,unknown,no,,fourth_7.csv
+BerriAI,BerriAI,total_funding_usd,filled,,1600000.0,https://economictimes.indiatimes.com/news/company/corporate-trends/berri-ai-co-founded-by-ishaan-jaffer-and-krrish-dholakia-set-to-secure-1-6-million-in-funding/articleshow/103052384.cms,fourth_5.csv
+twentyhq,Twenty.com PBC,total_funding_usd,changed,5000000.0,5500000.0,https://pasqualepillitteri.it/en/news/954/twenty-crm-open-source-salesforce-hubspot-alternative,fourth_5.csv
+odoo,Odoo SA,last_valuation_usd,changed,5260000000.0,8126000000.0,https://www.generalatlantic.com/media-article/general-atlantic-announces-close-of-further-investment-into-odoo-acquiring-additional-stake-from-wallonie-entreprendre/,fourth_1.csv
+odoo,Odoo SA,peak_value_usd,changed,5260000000.0,8126000000.0,https://www.generalatlantic.com/media-article/general-atlantic-announces-close-of-further-investment-into-odoo-acquiring-additional-stake-from-wallonie-entreprendre/,fourth_1.csv
+expo,Expo (650 Industries),total_funding_usd,filled,,45000000.0,https://expo.dev/blog/what-expo-s-series-b-funding-means-for-you,fourth_6.csv
+calcom,"Cal.com, Inc.",last_valuation_usd,changed,150000000.0,175000000.0,https://www.businessinsider.com/startups-most-likely-to-become-tech-next-unicorns-2025-1,fourth_5.csv
+calcom,"Cal.com, Inc.",peak_value_usd,changed,150000000.0,175000000.0,https://www.businessinsider.com/startups-most-likely-to-become-tech-next-unicorns-2025-1,fourth_5.csv
+payloadcms,Payload,total_funding_usd,filled,,4700000.0,https://techcrunch.com/2022/11/15/payload-raises-4-7m-for-its-developer-first-headless-cms/,fourth_1.csv
+payloadcms,Payload,ever_1b,filled,unknown,no,,fourth_1.csv
+ray-project,Anyscale,status,changed,private,acquired,,fourth_hand.csv
+ray-project,Anyscale,acquirer,filled,,Nscale,,fourth_hand.csv
+ray-project,Anyscale,status_date,filled,,2026-07,,fourth_hand.csv
+ray-project,Anyscale,exit_value_usd,filled,,1650000000.0,https://techcrunch.com/2026/07/30/nscale-buys-anyscale-as-it-seeks-to-own-more-of-the-ai-compute-stack/,fourth_hand.csv
+ray-project,Anyscale,last_valuation_usd,cleared,1000000000.0,,,fourth_hand.csv
+ray-project,Anyscale,peak_value_usd,changed,1000000000.0,1650000000.0,https://techcrunch.com/2026/07/30/nscale-buys-anyscale-as-it-seeks-to-own-more-of-the-ai-compute-stack/,fourth_hand.csv
+agno-agi,Agno,total_funding_usd,filled,,5404992.0,https://www.sec.gov/Archives/edgar/data/2035750/000203575024000001/xslFormDX01/primary_doc.xml,fourth_3.csv
+phaserjs,Phaser Studio Inc.,total_funding_usd,filled,,2000000.0,https://opencoreventures.com/insights/phaser-creator-richard-davey-launches-phaser-studio-to-modernize-browser-based-game-building/,fourth_5.csv
+pingcap,PingCAP,last_valuation_usd,filled,,3000000000.0,https://kr-asia.com/database-services-provider-pingcaps-valuation-surpasses-usd-3-billion-after-financing-led-by-sequoia-capital-and-gic,fourth_4.csv
+pingcap,PingCAP,peak_value_usd,filled,,3000000000.0,https://kr-asia.com/database-services-provider-pingcaps-valuation-surpasses-usd-3-billion-after-financing-led-by-sequoia-capital-and-gic,fourth_4.csv
+pingcap,PingCAP,ever_1b,filled,unknown,yes,,fourth_4.csv
+chakra-ui,Chakra Systems,status,changed,unknown,private,,fourth_3.csv
+novuhq,Novu,total_funding_usd,filled,,6600000.0,https://www.prnewswire.com/news-releases/novu-raises-6-6-million-to-build-open-source-notification-infrastructure-for-developers-301544623.html,fourth_1.csv
+mindsdb,MindsDB,total_funding_usd,filled,,46500000.0,https://www.prnewswire.com/news-releases/mindsdb-secures-funding-from-nvidia-to-make-ai-more-accessible-to-all-businesses-301895381.html,fourth_2.csv
+mindsdb,MindsDB,last_valuation_usd,filled,,160000000.0,https://www.businessinsider.com/how-mindsdb-became-hot-ai-startup-2023-6,fourth_2.csv
+mindsdb,MindsDB,peak_value_usd,filled,,160000000.0,https://www.businessinsider.com/how-mindsdb-became-hot-ai-startup-2023-6,fourth_2.csv
+mattermost,Mattermost,total_funding_usd,changed,70000000.0,73500000.0,https://www.businessinsider.com/mattermost-slack-microsoft-teams-open-source-y-combinator-2019-6,fourth_3.csv
+tailscale,Tailscale,last_valuation_usd,filled,,1450000000.0,https://betakit.com/corporate-vpn-startup-tailscale-secures-230-million-cad-series-c-on-back-of-surprising-growth/,fourth_4.csv
+tailscale,Tailscale,peak_value_usd,filled,,1450000000.0,https://betakit.com/corporate-vpn-startup-tailscale-secures-230-million-cad-series-c-on-back-of-surprising-growth/,fourth_4.csv
+tailscale,Tailscale,ever_1b,filled,unknown,yes,,fourth_4.csv
+ueberdosis,überdosis GmbH (Tiptap),total_funding_usd,filled,,2600000.0,https://tiptap.dev/blog/insights/tiptap-seriesseed,fourth_6.csv
+directus,Monospace Inc. (Directus),total_funding_usd,changed,7000000.0,8500000.0,https://techcrunch.com/2022/11/10/directus-wants-to-democratize-data-across-the-enterprise/,fourth_1.csv
+medusajs,Medusa,total_funding_usd,filled,,9000000.0,https://techcrunch.com/2022/07/15/medusa-shopify-open-source-e-commerce-javascript-developers/,fourth_6.csv
+medusajs,Medusa,ever_1b,filled,unknown,no,,fourth_6.csv
+qdrant,Qdrant,ever_1b,changed,no,unknown,,fourth_5.csv
+Pythagora-io,Pythagora,total_funding_usd,filled,,4000000.0,https://en.ain.ua/2024/05/15/pythagora-closes-a-4m-funding-round/,fourth_6.csv
+projectdiscovery,ProjectDiscovery,total_funding_usd,changed,26700000.0,28000000.0,https://techcrunch.com/2023/08/17/projectdiscovery-raises-25m-to-launch-a-cloud-version-of-its-threat-scanning-platform/,fourth_3.csv
+getzep,Zep,total_funding_usd,filled,,1803000.0,https://www.sec.gov/Archives/edgar/data/2006070/000200607023000001/primary_doc.xml,fourth_7.csv
+conductor-oss,Orkes,total_funding_usd,changed,29300000.0,89000000.0,https://www.bizjournals.com/sanjose/news/2026/04/28/orkes-60m-venture-capital-ai-software.html,fourth_1.csv
+conductor-oss,Orkes,ever_1b,changed,no,unknown,,fourth_1.csv
+linera-io,Linera,status,changed,private,shut_down,,fourth_4.csv
+linera-io,Linera,status_date,filled,,2026-09,,fourth_4.csv
+linera-io,Linera,total_funding_usd,filled,,12000000.0,https://www.coindesk.com/markets/2023/08/16/ex-meta-engineers-layer-1-blockchain-linera-riases-6m-in-new-funding | https://en.bloomingbit.io/feed/news/120649,fourth_4.csv
+linera-io,Linera,ever_1b,filled,unknown,no,,fourth_4.csv
+dream-num,DreamNum (Univer),ever_1b,filled,unknown,no,,fourth_1.csv
+netbirdio,NetBird,total_funding_usd,filled,,15410000.0,https://news.ycombinator.com/item?id=35818522 | https://tech.eu/2024/12/03/netbird-raises-4m-for-open-source-cybersecurity-platform/ | https://tech.eu/2026/01/13/netbird-announces-10m-series-a-to-expand-open-source-vpn-alternative/,fourth_5.csv
+greensock,GreenSock,ever_1b,filled,unknown,no,,fourth_6.csv
+e2b-dev,E2B,total_funding_usd,filled,,38000000.0,https://finance.yahoo.com/technology/ai/articles/e2b-gives-ai-agents-own-150000787.html,fourth_hand.csv
+e2b-dev,E2B,ever_1b,changed,no,unknown,,fourth_hand.csv
+better-auth,Better Auth,status,changed,private,acquired,,fourth_7.csv
+better-auth,Better Auth,acquirer,filled,,Vercel,,fourth_7.csv
+better-auth,Better Auth,status_date,filled,,2026-07,,fourth_7.csv
+modular,Modular Inc.,exit_value_usd,changed,4000000000.0,3920000000.0,https://qz.com/qualcomm-acquires-modular-ai-software-stock-deal-062426 | https://www.manufacturingdive.com/news/qualcomm-acquires-modular-AI-data-centers-semiconductors/823703/ | https://www.modular.com/blog/qualcomm-completes-acquisition-of-modular,fourth_6.csv
+modular,Modular Inc.,peak_value_usd,changed,4000000000.0,3920000000.0,https://qz.com/qualcomm-acquires-modular-ai-software-stock-deal-062426,fourth_6.csv
+labring,Sealos (labring),total_funding_usd,filled,,2837000.0,https://www.36kr.com/p/2272503008590343,fourth_3.csv
+labring,Sealos (labring),ever_1b,filled,unknown,no,,fourth_3.csv
+chroma-core,Chroma,status,changed,private,acquired,,fourth_4.csv
+chroma-core,Chroma,acquirer,filled,,Replit,,fourth_4.csv
+chroma-core,Chroma,status_date,filled,,2026-10,,fourth_4.csv
+chroma-core,Chroma,last_valuation_usd,cleared,75000000.0,,,fourth_4.csv
+trufflesecurity,Truffle Security,total_funding_usd,filled,,25000000.0,https://www.prnewswire.com/news-releases/truffle-security-raises-25-million-series-b-to-expand-nhi-security-302606933.html,fourth_1.csv
+invoke-ai,Invoke,total_funding_usd,filled,,3750000.0,https://www.01net.it/invoke-ai-raises-3-75-million-seed-funding-to-bring-artificial-intelligence-technology-to-the-creative-process/,fourth_2.csv
+BloopAI,Bloop AI,status,changed,unknown,shut_down,,fourth_8.csv
+BloopAI,Bloop AI,status_date,filled,,2026-04,,fourth_8.csv
+fingerprintjs,Fingerprint (FingerprintJS Inc.),total_funding_usd,filled,,77000000.0,https://www.livemint.com/companies/start-ups/fingerprint-raises-33-mn-in-series-c-funding-from-nexus-uncorrelated-ventures-11697622165175.html | https://pulse2.com/fingerprint-33-million-in-funding/,fourth_7.csv
+deepset-ai,deepset,total_funding_usd,changed,45600000.0,46000000.0,https://techcrunch.com/2023/08/09/deepset-secures-30m-to-expand-its-llm-focused-mlops-offerings/,fourth_5.csv
+apify,Apify,total_funding_usd,filled,,2982000.0,https://tech.eu/2024/04/15/prague-startup-apify-raises-eur28m-for-ai-data-mining/,fourth_5.csv
+browserbase,Browserbase,total_funding_usd,filled,,67500000.0,https://venturebeat.com/technology/exclusive-browserbase-launches-headless-browser-platform-that-lets-llms-automate-web-tasks | https://pulse2.com/browserbase-web-browser-automation-company-raises-21-million-series-a/ | https://siliconangle.com/2025/06/17/browserbase-reels-40m-browser-automation-tools/,fourth_6.csv
+browserbase,Browserbase,last_valuation_usd,filled,,300000000.0,https://siliconangle.com/2025/06/17/browserbase-reels-40m-browser-automation-tools/,fourth_6.csv
+browserbase,Browserbase,peak_value_usd,filled,,300000000.0,https://siliconangle.com/2025/06/17/browserbase-reels-40m-browser-automation-tools/,fourth_6.csv
+browserbase,Browserbase,ever_1b,filled,unknown,no,,fourth_6.csv
+black-forest-labs,Black Forest Labs,total_funding_usd,changed,331000000.0,450000000.0,https://www.eu-startups.com/2025/12/used-by-adobe-canva-and-meta-germanys-black-forest-labs-lands-e258-million-to-scale-its-visual-ai-platform/ | https://news.crunchbase.com/ai/image-generator-europe-unicorn-black-forest-labs-raise/,fourth_7.csv
+rancher,Rancher,exit_value_usd,filled,,600000000.0,https://siliconangle.com/2020/07/08/suse-acquires-rancher-labs-reported-600m-chases-1b-revenue-goal/,fourth_5.csv
+rancher,Rancher,peak_value_usd,filled,,600000000.0,https://siliconangle.com/2020/07/08/suse-acquires-rancher-labs-reported-600m-chases-1b-revenue-goal/,fourth_5.csv
+rancher,Rancher,ever_1b,filled,unknown,no,,fourth_5.csv
+clockworklabs,Clockwork Labs,total_funding_usd,filled,,26300000.0,https://mobidictum.com/clockwork-labs-raises-22m-for-bitcraft/,fourth_5.csv
+taosdata,TAOS Data (TDengine),total_funding_usd,filled,,57000000.0,https://letschuhai.com/wulianwangdashujupingtaitaosishujuwancheng4700wanmeiyuanblunrongzijingweizhongguolingtou,fourth_8.csv
+dolthub,DoltHub,total_funding_usd,filled,,20999955.0,https://www.sec.gov/Archives/edgar/data/1793409/000156761919020547/xslFormDX01/primary_doc.xml | https://www.sec.gov/Archives/edgar/data/1793409/000179340921000002/xslFormDX01/primary_doc.xml,fourth_6.csv
+temporalio,Temporal Technologies,total_funding_usd,filled,,1200000000.0,https://www.geekwire.com/2026/temporal-raises-550m-hits-12-55b-valuation-as-agentic-ai-wave-fuels-massive-growth/,fourth_4.csv
+gitlabhq,GitLab Inc.,peak_value_usd,changed,6000000000.0,14900000000.0,https://www.reuters.com/technology/coding-platform-gitlab-valued-1348-bln-shares-climb-debut-2021-10-14/,fourth_5.csv
+oxc-project,VoidZero,status,changed,private,acquired,,fourth_3.csv
+oxc-project,VoidZero,acquirer,filled,,Cloudflare,,fourth_3.csv
+oxc-project,VoidZero,status_date,filled,,2026-06,,fourth_3.csv
+comet-ml,Comet ML,ever_1b,changed,no,unknown,,fourth_1.csv
+chaitin,Chaitin Tech,total_funding_usd,filled,,210233024.0,https://finance.sina.cn/2024-08-22/detail-incknxxc8476858.d.html?oid= | https://finance.sina.com.cn/tech/roll/2026-01-29/doc-inhiyffv6659017.shtml,fourth_2.csv
+rome,Rome Tools,total_funding_usd,filled,,4500000.0,https://web.archive.org/web/20230203070952/https://rome.tools/blog/2021/05/04/announcing-rome-tools-inc/,fourth_1.csv
+openobserve,OpenObserve,total_funding_usd,changed,10000000.0,13600000.0,https://www.business-standard.com/article/companies/zincsearch-raises-3-6-mn-in-seed-funding-led-by-nexus-venture-partners-122052000561_1.html | https://openobserve.ai/blog/series-a-announcement/,fourth_3.csv
+nextflow-io,Seqera,total_funding_usd,filled,,27400000.0,https://seqera.io/news/,fourth_7.csv
+layabox,Layabox,total_funding_usd,filled,,32250000.0,https://www.36kr.com/newsflashes/3277119553537 | https://cloud.tencent.com/developer/article/2233317,fourth_5.csv
+TileDB-Inc,"TileDB, Inc.",total_funding_usd,changed,19000000.0,53000000.0,https://medium.com/tiledb/tiledb-raises-4-million-in-seed-funding-led-by-nexus-venture-partners-to-reshape-data-management-127cfa4ef9ac | https://tiledb.com/blog/tiledb-closes-15m-series-a-for-industry-s-first-universal-data-engine-2020-07-14 | https://www.dbta.com/Editorial/News-Flashes/TileDB-Raises-34M-Supercharging-its-Multi-Modal-Future-Proof-Database-160953.aspx,fourth_3.csv
+wntrblm,Winterbloom,status_date,filled,,2025-01,,fourth_7.csv
+hmislk,CareCode,status,changed,unknown,private,,fourth_3.csv
+neuromore,neuromore,status,changed,unknown,private,,fourth_4.csv
+WarpKVM,WarpKVM,status,changed,unknown,private,,fourth_3.csv
+mat3ra,Mat3ra,total_funding_usd,filled,,3000000.0,https://www.webwire.com/ViewPressRel.asp?aId=284867,fourth_1.csv
+Opentrons,Opentrons Labworks,total_funding_usd,filled,,301000000.0,https://tracxn.com/d/companies/opentrons/__iBZmMTpqyh4xP4516IOtWKGf0nxSZUnJIlO1S8Oq4RY/funding-and-investors | https://siliconangle.com/2026/10/29/science-robotics-startup-opentrons-raises-40m-to-standardize-laboratory-automation/,fourth_4.csv

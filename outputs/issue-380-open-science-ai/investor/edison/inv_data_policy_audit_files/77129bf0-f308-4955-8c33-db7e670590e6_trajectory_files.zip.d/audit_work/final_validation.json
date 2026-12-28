@@ -1,0 +1,43 @@
+{
+  "rows": 36,
+  "columns": [
+    "company",
+    "data_class",
+    "data_basis",
+    "data_source",
+    "open_datasets",
+    "open_weights",
+    "judgment"
+  ],
+  "all_quotes_verified": true,
+  "max_quote_words": 37,
+  "class_counts": {
+    "closed": 17,
+    "partial": 12,
+    "open": 0,
+    "unclear": 7
+  },
+  "weight_counts": {
+    "unknown": 21,
+    "yes": 13,
+    "no": 2
+  },
+  "judgment_flags": 24,
+  "files": [
+    {
+      "path": "/workspace/data_policy_audit.csv",
+      "bytes": 21641,
+      "sha256": "f2967b52ba2ed40a01bd4dd8448752fd8e8538b552c9d7fe3b51e3e9b5f82cca"
+    },
+    {
+      "path": "/workspace/data_policy_audit_notes.md",
+      "bytes": 37077,
+      "sha256": "84d89f8fa318525e3f983c2c1ef08832c60bf7a74d2e27f24d893eb946436e09"
+    },
+    {
+      "path": "/workspace/data_policy_audit_sources.bib",
+      "bytes": 30078,
+      "sha256": "b2971324402c96636f27fb7b46c7d203a6f5c19ad9dd581d53b4d924dafb250c"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  [
+    "https://huggingface.co/api/models?author=Xaira-Therapeutics",
+    200,
+    "[{\"_id\":\"69b4a690f99cb251157e4180\",\"id\":\"Xaira-Therapeutics/X-Cell\",\"likes\":18,\"trendingScore\":0,\"private\":false,\"downloads\":0,\"tags\":[\"biology\",\"single-cell\",\"perturbation-prediction\",\"diffusion-model\",\"genomics\",\"CRISPRi\",\"other\",\"en\",\"dataset:Xaira-Therapeutics/X-Atlas-Pisces\",\"license:cc-by-nc-sa-4.0\",\"region:us\"],\"pipeline_tag\":\"other\",\"createdAt\":\"2026-03-14T00:06:40.000Z\",\"modelId\":\"Xaira-Therapeutics/X-Cell\"}]"
+  ],
+  [
+    "https://huggingface.co/api/models?author=Orbital-Materials",
+    200,
+    "[{\"_id\":\"68aeb05dd65783109f8406f7\",\"id\":\"Orbital-Materials/OrbMol\",\"likes\":7,\"trendingScore\":0,\"private\":false,\"downloads\":0,\"tags\":[\"arxiv:2504.06231\",\"arxiv:2505.08762\",\"arxiv:2410.22570\",\"license:apache-2.0\",\"region:us\"],\"createdAt\":\"2025-08-27T07:14:37.000Z\",\"modelId\":\"Orbital-Materials/OrbMol\"},{\"_id\":\"69fc3123627c29ec22de86f8\",\"id\":\"Orbital-Materials/orbmol-v2\",\"likes\":5,\"trendingScore\":0,\"private\":false,\"downloads\":0,\"tags\":[\"arxiv:2504.06231\",\"arxiv:2505.08762\",\"region:us\"],\"createdAt\":\"2026-05-07T06:28:51.000Z\",\"modelId\":\"Orbital-Materials/orbmol-v2\"}]"
+  ],
+  [
+    "https://huggingface.co/api/models?author=osmoai",
+    200,
+    "[]"
+  ],
+  [
+    "https://huggingface.co/api/models?author=isomorphiclabs",
+    200,
+    "[]"
+  ],
+  [
+    "https://huggingface.co/api/models?author=Enveda",
+    200,
+    "[]"
+  ]
+]

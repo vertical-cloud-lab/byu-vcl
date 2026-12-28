@@ -1,0 +1,133 @@
+{
+  "scope": "Independent classification of the 60 supplied namespaces; current control takes precedence over original dataset authorship.",
+  "inputs": [
+    "audit_h12_sample.csv",
+    "classify_rules_data.md"
+  ],
+  "output_schema": "The seven columns explicitly requested by the user override the longer generic schema in the rules file.",
+  "financial_outcomes": "Funding, valuation and revenue were not used for classification. Financial-outcome passages were excluded from reviewed follow-up text.",
+  "search": "No web search used. Hugging Face profiles and directly linked primary pages only.",
+  "access_limitations": "The Markr website and SciPhi website failed; Jupyter Agent GitHub returned 404; OpenDataLab frontends yielded empty shells. Failed/non-substantive follow-ups were replaced where feasible. Product-mix and ownership inferences are flagged.",
+  "coding_decisions": [
+    {
+      "owners": [
+        "lmarena-ai"
+      ],
+      "class": "core",
+      "alternative": "complement",
+      "reason": "Current profile identifies Arena as a company, separate from its Berkeley/LMSYS origins. Evaluation is the likely commercial service; checked public pages do not establish the paid-product split."
+    },
+    {
+      "owners": [
+        "paperswithbacktest"
+      ],
+      "class": "core",
+      "alternative": "complement",
+      "reason": "Subscription bundles market datasets and a research/backtest archive; interpreted as paid research data, with ambiguity about platform versus data emphasis."
+    },
+    {
+      "owners": [
+        "spatialverse"
+      ],
+      "class": "complement",
+      "alternative": "core",
+      "reason": "Physical-data engine is explicitly developed by Manycore Tech. Classified by the controlling spatial-design software company rather than the data sub-brand."
+    },
+    {
+      "owners": [
+        "SynthLabsAI",
+        "MarkrAI",
+        "SciPhi"
+      ],
+      "class": "complement",
+      "alternative": "core",
+      "reason": "Model/post-training or retrieval/software businesses are more likely than data-service primacy. Public paid-product evidence is incomplete, and Markr/SciPhi sites were inaccessible."
+    },
+    {
+      "owners": [
+        "docling-project"
+      ],
+      "class": "nonprofit",
+      "alternative": "complement/community",
+      "reason": "Current website explicitly identifies Docling as a Series of LF Projects, LLC and displays Linux Foundation identity; this supersedes IBM provenance."
+    },
+    {
+      "owners": [
+        "HumanLLMs",
+        "LocalLaws",
+        "mlfoundations"
+      ],
+      "class": "community",
+      "alternative": "nonprofit/academic",
+      "reason": "Identifiable research projects or cross-institution collaborations, but owning legal institute or single institutional control not established."
+    },
+    {
+      "owners": [
+        "HAERAE-HUB"
+      ],
+      "class": "nonprofit",
+      "alternative": "community",
+      "reason": "Profile explicitly describes a nonprofit research lab, beyond the generic organization-type badge; independent legal status not verified."
+    },
+    {
+      "owners": [
+        "KodCode",
+        "klue"
+      ],
+      "class": "complement",
+      "alternative": "academic/community",
+      "reason": "KodCode names Microsoft GenAI and states lead authors worked there as interns; KLUE lists Upstage as host and universities as co-organizers. Applied clear-lead tie-breaker with judgment flags."
+    },
+    {
+      "owners": [
+        "pixparse",
+        "legacy-datasets",
+        "jupyter-agent",
+        "code-search-net"
+      ],
+      "class": "complement",
+      "alternative": "community/original-creator class",
+      "reason": "Inferred Hugging Face-controlled namespaces from maintainers, company project context and loading/code links; did not equate a dataset’s original authors with current Hub namespace control."
+    },
+    {
+      "owners": [
+        "LEMAS-Project"
+      ],
+      "class": "academic",
+      "alternative": "nonprofit",
+      "reason": "Project page names International Digital Economy Academy. Treated as academic research institute under the academic-institute rule."
+    },
+    {
+      "owners": [
+        "ARTPARK-IISc"
+      ],
+      "class": "nonprofit",
+      "alternative": "academic",
+      "reason": "Website explicitly identifies a distinct not-for-profit Section-8 company at IISc, not simply an internal university lab."
+    },
+    {
+      "owners": [
+        "VNPT-AI"
+      ],
+      "class": "government",
+      "alternative": "complement",
+      "reason": "Applied explicit government-owned-body rule to Vietnam’s state-owned VNPT, despite commercial products. State ownership is background knowledge; checked website establishes VNPT AI identity."
+    }
+  ],
+  "validation": {
+    "rows": 60,
+    "same_input_order": true,
+    "unique_owners": true,
+    "judgment_calls": 21,
+    "max_basis_words": 11,
+    "class_counts": {
+      "core": 6,
+      "complement": 24,
+      "nonprofit": 4,
+      "academic": 15,
+      "government": 1,
+      "community": 10,
+      "unknown": 0
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+ "id": "3WKcYYatWO4",
+ "title": "Why open source? Why would a company want to open source? Why would you? #DemoDays",
+ "channel": "GitHub",
+ "channel_id": "UC7c3Kb6jYCRj4JOHHZTxKsQ",
+ "channel_url": "https://www.youtube.com/channel/UC7c3Kb6jYCRj4JOHHZTxKsQ",
+ "uploader": "GitHub",
+ "upload_date": "20210416",
+ "duration": 4439,
+ "duration_string": "1:13:59",
+ "view_count": 3517,
+ "like_count": 94,
+ "comment_count": 15,
+ "categories": [
+  "Science & Technology"
+ ],
+ "tags": [
+  "git",
+  "github",
+  "programming",
+  "open source",
+  "software development",
+  "why open source",
+  "what is open source"
+ ],
+ "live_status": "not_live",
+ "availability": "public",
+ "description": "Whether you're someone looking to make their first contribution to open source, or you're on a dev team trying to improve the quality and time to ship of your code, this video is for you.\n\n@Eddie Jaoude  and Andrea Griffiths take us on an intense discussion about the major whys and hows of open source software, especially when you just want to get things done. More than just \"how do I contribute\" or \"how do I use open source\" the two of them really dig into the thoughts and processes that are necessary pre-requisites before contributing to or consuming software.\n\nIf you've been following along with Demo Days, we've primarily focused on deep dives into specific GitHub product features, but this time around we've switched things up to focus on the fundamentals of open source...but perhaps not in the way you might expect.\n\nIn these videos, we're going even further down this train of thought and talk about the best ways we know how to make open source a viable and effective partner... and help you ship even more amazing code than you thought possible.\n\nFor contributors:\n2:02 - Intros and start of program\n3:38 - Discussion start\n6:23 - First contributions\n9:23 - How can you do open source professionally? Why would companies embrace or run away from open source\n12:57 - Why is being welcoming so important to you? What difference does it make to the code?\n15:14 - The importance of checking assumptions and fresh 👀\n19:00 - How to get strong references for your work\n24:05 - How to get a job at company X?\n43:00 - Preventing burnout\n\nFor companies:\n20:51 - How and why should companies consume open source?\n24:35 - How to save time and money building an open source team\n28:43 - Using open source on purpose instead of by accident\n31:59 - How to open source sustainably?\n37:10 - How do I sell open source to my boss?\n44:23 - How can companies make money with open source?\n48:14 - When is the right time to open source a project? (+ keys to security)\n51:00 - \"But we're not a tech company.\" The future of work.\n54:06 - Is open source more or less secure than closed source?\n59:29 - How can open source be monetized?\n1:00:48 - It's not just about evaluating code quality\n1:05:01 - Shortening development cycles with open source\n1:08:35 - Non-code contributions\n\n 1:08:14 - Upcoming events\n\ntwitter: @eddiejaoude\ngithub: https://github.com/eddiejaoude\n \nGitHub Virtual Events: \nhttps://www.meetup.com/GitHub-Presente/\nhttps://www.meetup.com/GitHub-Africa/\nhttps://www.meetup.com/github-planeta/",
+ "chapters": [
+  {
+   "start_time": 0,
+   "title": "Welcome and introductions",
+   "end_time": 220
+  },
+  {
+   "start_time": 220,
+   "title": "Open source origins",
+   "end_time": 532
+  },
+  {
+   "start_time": 532,
+   "title": "The role of a professional",
+   "end_time": 818
+  },
+  {
+   "start_time": 818,
+   "title": "Community and collaboration",
+   "end_time": 1241
+  },
+  {
+   "start_time": 1241,
+   "title": "Open source for business",
+   "end_time": 1876
+  },
+  {
+   "start_time": 1876,
+   "title": "Sustainable project growth",
+   "end_time": 2266
+  },
+  {
+   "start_time": 2266,
+   "title": "Selling open source to bosses",
+   "end_time": 2548
+  },
+  {
+   "start_time": 2548,
+   "title": "Audience Q&A",
+   "end_time": 3520
+  },
+  {
+   "start_time": 3520,
+   "title": "Closing thoughts",
+   "end_time": 4439
+  }
+ ],
+ "webpage_url": "https://www.youtube.com/watch?v=3WKcYYatWO4",
+ "counts_fetched_utc": "2026-12-23T21:13Z",
+ "manual_subtitle_languages": [],
+ "auto_caption_languages_count": 157,
+ "formats_used": {
+  "250": {
+   "ext": "webm",
+   "vcodec": "none",
+   "acodec": "opus",
+   "width": null,
+   "height": null,
+   "fps": null,
+   "abr": 63.136,
+   "tbr": 63.136,
+   "filesize": 35034283
+  },
+  "247": {
+   "ext": "webm",
+   "vcodec": "vp9",
+   "acodec": "none",
+   "width": 1280,
+   "height": 720,
+   "fps": 30,
+   "abr": 0,
+   "tbr": 413.713,
+   "filesize": 229562609
+  }
+ },
+ "viewer_comments": [
+  {
+   "text": "HELLO TO ALL IN OUR DEVELOPERS WORLD!!!",
+   "likes": 0,
+   "is_reply": false,
+   "by_speaker": false
+  },
+  {
+   "text": "Good Demo. I'm going to join your Community Eddie.",
+   "likes": 0,
+   "is_reply": false,
+   "by_speaker": false
+  },
+  {
+   "text": "Hey, Eddie, I knew you on twitter. Now I also heard you on YouTube :)",
+   "likes": 0,
+   "is_reply": false,
+   "by_speaker": false
+  },
+  {
+   "text": "Awesome talk of you both ❤",
+   "likes": 0,
+   "is_reply": false,
+   "by_speaker": false
+  },
+  {
+   "text": "Help me",
+   "likes": 0,
+   "is_reply": false,
+   "by_speaker": false
+  },
+  {
+   "text": "Thanks. Really good conversation :-)",
+   "likes": 1,
+   "is_reply": false,
+   "by_speaker": false
+  },
+  {
+   "text": "Thank you!",
+   "likes": 0,
+   "is_reply": true,
+   "by_speaker": true
+  },
+  {
+   "text": "GitHub is Heaven for the coders. ❤️😊",
+   "likes": 3,
+   "is_reply": false,
+   "by_speaker": false
+  },
+  {
+   "text": "yep :)",
+   "likes": 0,
+   "is_reply": true,
+   "by_speaker": true
+  },
+  {
+   "text": "Yay! That is me! If you have any questions, let me know below...",
+   "likes": 11,
+   "is_reply": false,
+   "by_speaker": true
+  },
+  {
+   "text": "@Eddie Jaoude Great informative talk will ask in future if not understand anything. 👍❤",
+   "likes": 2,
+   "is_reply": true,
+   "by_speaker": false
+  },
+  {
+   "text": " @nevergiveup7985  thank you! Yes always ask, publicly is best because it will give you more information and different perspectives from the community :)",
+   "likes": 2,
+   "is_reply": true,
+   "by_speaker": true
+  },
+  {
+   "text": " @eddiejaoude  \nSure sir, thank you for your reply. I am really liked that you talk about open source and github.👍",
+   "likes": 1,
+   "is_reply": true,
+   "by_speaker": false
+  },
+  {
+   "text": "Hi  @Sabbatical-x8b  , what do you mean by adviser?",
+   "likes": 0,
+   "is_reply": true,
+   "by_speaker": true
+  },
+  {
+   "text": "Because, it's fun",
+   "likes": 2,
+   "is_reply": false,
+   "by_speaker": false
+  }
+ ]
+}
