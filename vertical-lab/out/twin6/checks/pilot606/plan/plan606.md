@@ -229,6 +229,15 @@ Run on saved states (checkpoints at days 120, 240 and 365 for 2 seeds of every a
 - **Feature importances** at the same days: inverse ARD lengthscales per input and model, and permutation importance
   on the held-out predictions. For SAASBO, the posterior of its inverse lengthscales; for BOFN, per node.
 
+**Tried on the pilot's saved data** ([`checks/checks606.md`](checks/checks606.md)): the parity and importance checks
+on the recommendation's models, for every finished run at days 120, 240 and 365. Against the lab's readings every
+model is calibrated by day 365: its 90 % intervals hold 0.88–0.95 of held-out readings. Against the truth, the crack
+model is not. For an unseen alloy only 51 % of true crack densities fall inside its 90 % interval at day 365 in the
+automated lab, because the readings miss sparse cracks. Part 2's crack model brings that to 83 %. So the benchmark
+reports each model's held-out calibration against the truth as well as against the readings.
+
+![held-out calibration, pilot](checks/fig_checks_calibration606.png)
+
 ## 9. Costs
 
 ### A run, by method, lab and horizon

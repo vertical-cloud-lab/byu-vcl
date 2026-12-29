@@ -1040,3 +1040,7 @@ checked on seeds 4–7. The truth is read only to score. Everything is simulated
     picks is verified.
 - **Figures:** mock-ups from the pilot, labeled as such: the best alloy against spend for every arm, and the four-way
   comparison.
+- **The model checks, tried on the pilot's saved data** ([`plan/checks/checks606.md`](plan/checks/checks606.md)).
+  Against the lab's readings every model is calibrated by day 365. Against the truth, the crack model is not: only 51 %
+  of true crack densities fall inside its 90 % interval for an unseen alloy in the automated lab at day 365, because
+  the readings miss sparse cracks. Part 2's crack model brings that to 83 %.
