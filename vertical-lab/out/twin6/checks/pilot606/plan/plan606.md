@@ -360,3 +360,13 @@ Sterling's decisions, each separate:
 4. Which version: recommended (about 18,700 CPU-h, mostly ORC) or cheaper (about 3,300).
 5. Whether to try the cost cuts in stage 0, and whether a capped GP may be used past year 1 in the automated lab.
 6. Then each stage's launch, one at a time. This session launched nothing.
+
+## 12. In plain language
+
+We want to know three things: which ways of choosing the next experiment find better alloys for the money and the
+time; how much of the gain comes from the automated lab itself rather than from the AI; and whether the answers hold
+when the computer screen that filters alloys is wrong. The plan runs every method many times, with the same start
+data and the same rules, on two simulated problems: the simple one from the MS&T talk and the full twin of both labs.
+We fix in advance which number counts most (the best alloy found within a year) and which seven comparisons we test,
+so the results can't be picked after the fact. It costs about 18,700 CPU-hours, mostly on ORC, in stages that are
+each worth having on their own, and nothing runs until Sterling approves each stage.

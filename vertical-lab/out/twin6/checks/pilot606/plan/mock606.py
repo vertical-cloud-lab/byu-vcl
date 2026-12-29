@@ -133,8 +133,9 @@ def fig_fourway(T, path, arm="gpbo7"):
                 got = [x for x in reach if x is not None]
                 txt = (f"reached its seed's T1 in {len(got)} of {len(rr)} runs"
                        + (f", median day {np.median(got):.0f}" if got else ""))
-                ax.text(0.02, 0.04, f"{arm} (standard BO), pilot, {len(rr)} seeds: {txt}", fontsize=7.5,
-                        color=INK, transform=ax.transAxes)
+                # lower right: by then the curves have risen, so only thin risers pass behind the text
+                ax.text(0.98, 0.03, f"{arm} (standard BO), pilot, {len(rr)} seeds:\n{txt}", fontsize=7.5,
+                        color=INK, transform=ax.transAxes, ha="right", va="bottom")
             ax.set_ylim(0, 100)
             ax.set_xlim(0, 365)
             if i == 0:
