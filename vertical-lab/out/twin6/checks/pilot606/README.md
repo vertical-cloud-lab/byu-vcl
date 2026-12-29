@@ -624,6 +624,13 @@ back to the JSON files and records the error.
 > mineral-burden cap was fixed (section 8). The planners' objective and the recommendation now give 0 to an alloy
 > above the cap, as the planner's score and the truth always did, so the posterior mean rule can no longer recommend
 > or confirm one. R, B and the rule below are unchanged.
+>
+> **Changed on 2026-12-29, after the pilot's results were seen** (Sterling, PR 606): **the pilot no longer decides
+> which methods are benchmarked. It is used to find and fix faults.** Applied as written, the rule would have sent
+> `gpbo7_cal` and `bofn7` to the automated lab with the two random arms, and dropped plain `gpbo7` there. In the
+> conventional lab it would have sent `gpbo7`, `gpbo7_cal`, `bofn7`, `saasbo7` and the two random arms. That outcome
+> is recorded in section 9 and [`results/results606.md`](results/results606.md) and is not used. The methods are set by
+> the benchmark plan, which keeps `gpbo7` in both labs. The text below is as committed.
 
 ### What is measured
 
@@ -953,3 +960,33 @@ are all above the cap recommends nothing: `rec` is None, as on three of step 1's
 what R is then. Reading it as 0, which is the true utility such a run's recommendation had before the fix, keeps the
 rule as committed. At day 365 it is unlikely to arise. Every finished run here had tested an alloy under the cap by day
 150, except step 1's first `bofn7` run, made before its start-up fault was fixed (section 1), which had by day 270.
+
+## 9. The pilot's results ([`results/results606.md`](results/results606.md))
+
+The pilot ran from `c061f9c` in `pilot606.yml`'s runs 51904188544 to 52504447820. **119 of its 120 runs have
+finished.** The last, `vertical_gpbo7_cal_s6`, was at day 359 and is being carried on by run 52562755416. Everything
+here is simulated.
+
+**What was committed.** [`results/runs/`](results/runs/) holds each finished run's row, recommendations, status,
+logs and the trace's tested designs: 21 MB, fetched by [`results/fetch606.py`](results/fetch606.py). The full traces
+and the planners' decision logs (1.7 GB) stay in the artifacts. Those expire 2027-03-26 to 2027-03-29
+([`results/artifacts606.json`](results/artifacts606.json)).
+
+**What it shows.** Numbers come from [`results/analyze606.py`](results/analyze606.py) and agree with Sterling's to three
+decimals.
+
+- **B, the best tested alloy, is 0.72–0.85 for every model-based arm except `gpbo7_score`.** Filtered random search
+  reaches 0.79 in the automated lab and 0.66 in the conventional one; uniform random search reaches 0.62 and 0.17.
+- **R, the recommendation, fails often.** 36 of the 119 day-365 recommendations have a true utility of 0. The other
+  83 average 0.73.
+  - Mean R is mostly an arm's failure rate, and its paired sd is 0.40. At that spread, 16 seeds detect a difference of
+    only 0.30.
+  - B's paired sd is 0.083, so 16 seeds detect 0.062.
+- **Section 7's rule, applied as written,** names `gpbo7_cal` the leader and keeps `bofn7`, plus `saasbo7` in the
+  conventional lab.
+  - It drops `gpbo7_score` and `gpbo7_ei` on B (`gpbo7_ei` by 0.0003).
+  - It drops plain `gpbo7` from the automated lab on R alone. On B, `gpbo7` is level with the leader.
+- **The rule is no longer used to choose methods** (section 7's dated note, 2026-12-29, made after seeing the pilot).
+  The pilot is used to find and fix faults, and the benchmark plan sets the methods.
+- **Cost.** The pilot used 509 CPU-h, 479 of them in the automated lab. A year of the automated lab's `gpbo7_cal`
+  averaged 33.5 CPU-h, against a pre-pilot budget of 3.4. Its `bofn7` averaged 23.9, against 6.3.
