@@ -434,7 +434,7 @@ Each pack lists everything in the manuscript, ESI and repository that rests on a
 ### P1 Powder dispensing module
 
 - **Team:** Chang, Gambhir, Ziskason, Nyeland; PI Vegge.
-- **In the manuscript:** Table 1 (row and link); Table 2 (S, S⁻, S⁻, S, S); §3 description and Figure 2; Table 3 (break-even wage $30/h); §5 (negative case); §6 defect list; Table 5 (◐◐◐●●; licence inconsistent); §8 (accuracy-for-modularity trade).
+- **In the manuscript:** Table 1 (row, link and, since 2026-12-29, the Zenodo DOI); Table 2 (S, S⁻, S⁻, S, S); §3 description and Figure 2; Table 3 (break-even wage $30/h); §5 (negative case); §6 defect list; Table 5 (◐◐◐●●; licence inconsistent); §8 (accuracy-for-modularity trade).
 - **Public record:** [`loppe35/PowderDispensing_and_Weighing_Module`](https://github.com/loppe35/PowderDispensing_and_Weighing_Module) (release v1.0.0, 2025-01-27), submodules `PowderDispenser_BuildFiles`, `PowderDispenser_FWSW` and `PowderDispenser_Data`; Zenodo [10.5281/zenodo.14746532](https://doi.org/10.5281/zenodo.14746532).
 - **Files here:** [`../figures/fig2-powder-dispensing-module.png`](../figures/fig2-powder-dispensing-module.png), with CAD renders in [`../figures/source/`](../figures/source/); ESI Notes S1 and S3; [`../audit/2026-10-10-projects-p1-p5.md`](../audit/2026-10-10-projects-p1-p5.md).
 
@@ -462,7 +462,7 @@ Each pack lists everything in the manuscript, ESI and repository that rests on a
 ### P5 DiSCO platform
 
 - **Team:** Siemenn, Aissi, Das (not an author; TB-2); PI Buonassisi.
-- **In the manuscript:** Table 1; Table 2 (C, C, C, —, S); §3 description and Figure 6 (most modules open source; the ten-precursor Archerfish unreleased); Table 3 ($73/h, the highest); §4, §5 and §6 (the strongest complication); §8 (hybrid commercial and custom); Table 5 (◐◐◐◐○); refs 21–24.
+- **In the manuscript:** Table 1 (since 2026-12-29 with the SDCNN Zenodo DOI, TB-4); Table 2 (C, C, C, —, S); §3 description and Figure 6 (most modules open source; the ten-precursor Archerfish unreleased); Table 3 ($73/h, the highest); §4, §5 and §6 (the strongest complication); §8 (hybrid commercial and custom); Table 5 (◐◐◐◐○); refs 21–24.
 - **Public record:** [`PV-Lab/Archerfish`](https://github.com/PV-Lab/Archerfish), [`PV-Lab/SDCNN`](https://github.com/PV-Lab/SDCNN), [`PV-Lab/Autocharacterization-Bandgap`](https://github.com/PV-Lab/Autocharacterization-Bandgap); `PV-Lab/DiSCO` (an empty placeholder, deliberately not cited); thesis [hdl 1721.1/165609](https://hdl.handle.net/1721.1/165609).
 - **Files here:** [`../figures/fig6-disco.png`](../figures/fig6-disco.png); ESI Notes S1 and S3; the P1–P5 audit.
 

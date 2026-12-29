@@ -337,6 +337,20 @@ Recomputed from Table 1. All ten, in hours: 0.5, 3, 10, 10, 10, 24, 30, 100, 300
 - The break-even median is $30/h with or without P10 (ESI Note S4 now says so).
 - If P3 is dropped, §5(b) now gives both medians: 27 h for the eight hardware projects, 24 h for all nine.
 
+### 10.3 DOIs in Table 1
+
+Every project DOI that exists is now in Table 1, given as the concept DOI, which resolves to the latest version. On 2026-12-29 each was resolved through doi.org and its Zenodo record read:
+
+| Project | DOI | Resolves | Minted from; creators | The project's own deposit? |
+| --- | --- | --- | --- | --- |
+| P1 (added) | 10.5281/zenodo.14746531, concept; one version, 14746532, 2025-01-27 | 200, to zenodo.org/records/14746532 | `loppe35/PowderDispensing_and_Weighing_Module` v1.0.0; Louie Lucas Bisgaard Nyeland | Yes: a P1 developer's release of the P1 repository (the team still confirms the repository, TV-1). Its design folders are empty (§6, Note S3) |
+| P5 (added) | 10.5281/zenodo.15556275, concept; one version, 15556276, 2025-05-30 | 200, to zenodo.org/records/15556276 | the fork `aleks-py/SDCNN` of `PV-Lab/SDCNN`, tag v05.2025; creator "Aleks" (GitHub profile: MIT) | Yes, for one module: it is the code DOI in the availability statement of the team's own paper, ref 23 (read 2026-10-10). That the account is Alexander E. Siemenn's is inferred; TB-4 confirms. Table 1 labels it "SDCNN only" |
+| P10 (already listed) | 10.5281/zenodo.15272617, concept; one version, 15272618, 2025-04-24 | 200, to zenodo.org/records/15272618 | IvoryOS; Wenyu Zhang, Jason Hein | Yes |
+
+No DOI exists for P2, P3, P4, P6, P7, P8 or P9, nor for Archerfish or Autocharacterization-Bandgap: Zenodo searches on 2026-12-29 for `"AC-SDL4/photo-reactor"`, `LEDbyXample`, `"science-jubilee"`, `"science_jubilee"`, `"ac-dev-lab"`, `"ac-training-lab"`, `"47332-student-excercises"`, `"PV-Lab/Archerfish"`, `"Autocharacterization-Bandgap"`, `"jubilee-sdl2"`, `"digital-pipette" AND AccelerationConsortium` and `"rolling ball viscometer"` returned nothing for any of them (the broader `"photo-reactor"` and `Archerfish` returned only unrelated records), matching the fuller searches of 2026-10-10 and 2026-11-27 in `audit/`. The Table 1 caption now says that the other seven projects have none, and that §6 and Note S3 say what each deposit contains, so that a listed DOI does not imply that the deposit holds the design.
+
+Not listed: two PV-Lab deposits found on 2026-10-10 for repositories that Table 1 does not cite (ASHE, 10.5281/zenodo.20585340; micro-scale bandgap mapping, 10.5281/zenodo.15794652). TB-4 asks whether they belong to DiSCO.
+
 ### 10.4 Script name
 
 `labor_cost_analysis.py` keeps its name.

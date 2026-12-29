@@ -80,7 +80,7 @@ A survey of attendees was administered during the Democratizing Self-Driving Lab
 
 ## Note S3. Evidence for the documentation self-audit (Table 5)
 
-**Method.** On 2026-10-10 we checked every project against its live public resources: repositories via the GitHub and GitLab APIs, documentation sites, Zenodo, Software Heritage, Crossref and OpenAlex. On 2026-11-27 we checked every resource again; nothing that bears on a score had changed. Scores use one rubric for all projects:
+**Method.** On 2026-10-10 we checked every project against its live public resources: repositories via the GitHub and GitLab APIs, documentation sites, Zenodo, Software Heritage, Crossref and OpenAlex. On 2026-11-27 we checked every resource again; nothing that bears on a score had changed. On 2026-12-29 we resolved the three projects' DOIs again (all three resolve) and searched Zenodo for new deposits of the other seven projects; there were none. Scores use one rubric for all projects:
 
 - **Procure:** a bill of materials with parts, quantities and sources (print files count for printed parts).
 - **Build:** assembly or fabrication instructions together with CAD or fabrication files.
@@ -143,7 +143,7 @@ Software-only projects are n/a (not applicable) for Procure and Build. The score
 ### P5 DiSCO platform
 
 - **Repositories:** github.com/PV-Lab/Archerfish (Apache-2.0), github.com/PV-Lab/SDCNN (MIT) and github.com/PV-Lab/Autocharacterization-Bandgap (MIT). github.com/PV-Lab/DiSCO exists but has been an empty placeholder since 2024-02-01.
-- **Deposits:** SDCNN only, Zenodo 10.5281/zenodo.15556275, which archives a fork.
+- **Deposits:** SDCNN only, Zenodo 10.5281/zenodo.15556275 (one version, 10.5281/zenodo.15556276, 2025-05-30), which archives the fork `aleks-py/SDCNN` (tag v05.2025) and is the code DOI given in the availability statement of ref 23. Table 1 lists it as P5's DOI for that module.
 - **Description:** the integrated platform is described only in a 2025 MIT doctoral thesis (hdl.handle.net/1721.1/165609). The platform uses Archerfish 4.0 (ten precursors), whose files have not been released; the repository holds Archerfish 1.0.
 
 | Capability | Score | Evidence |
