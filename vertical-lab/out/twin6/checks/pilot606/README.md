@@ -972,7 +972,7 @@ finished.** The last, `vertical_gpbo7_cal_s6`, was at day 359 and is being carri
 here is simulated.
 
 **What was committed.** [`results/runs/`](results/runs/) holds each finished run's row, recommendations, status,
-logs and the trace's tested designs: 21 MB, fetched by [`results/fetch606.py`](results/fetch606.py). The full traces
+logs and the trace's tested designs: 19 MB, fetched by [`results/fetch606.py`](results/fetch606.py). The full traces
 and the planners' decision logs (1.7 GB) stay in the artifacts. Those expire 2027-03-26 to 2027-03-29
 ([`results/artifacts606.json`](results/artifacts606.json)).
 

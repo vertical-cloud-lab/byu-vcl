@@ -16,7 +16,7 @@ Files:
 
 | What | Where |
 |---|---|
-| Each finished run's row, recommendations and confirmations, status, restarts, console logs, memory log, and the trace's tested designs (21 MB) | in git, [`runs/<job>/`](runs/) |
+| Each finished run's row, recommendations and confirmations, status, restarts, console logs, memory log, and the trace's tested designs (19 MB) | in git, [`runs/<job>/`](runs/) |
 | Which artifact each run came from: run id, artifact id, size, expiry | in git, [`artifacts606.json`](artifacts606.json) |
 | The full traces (164 MB; every proposal, about 95 % never made) and the planners' decision logs (`logs_NAME/`, 1.5 GB) | GitHub artifacts `pilot606-<job>` only |
 
