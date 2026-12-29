@@ -27,7 +27,7 @@ below reuses a name.
 | File | Portal designation | Replaces | Notes |
 | --- | --- | --- | --- |
 | [`cover-letter/cover-letter.docx`](cover-letter/cover-letter.docx) ([PDF](cover-letter/cover-letter.pdf)) | Cover letter field, or a file | Letter_to_Referees_BYU_letterhead_signed_fullpage.docx | **Draft.** Letterhead, editor's name, date, signature, and the bracketed authorship check. Says it goes in as a Perspective; declares the AI use and the authorship change. |
-| [`response/Response_to_Referees.pdf`](response/Response_to_Referees.pdf) | Response to Referees | (new) | 6 pages. Every page pointer checked against the manuscript PDF on 29 December. |
+| [`response/Response_to_Referees.pdf`](response/Response_to_Referees.pdf) | Letter to Referees | (new) | 6 pages. Every page pointer checked against the manuscript PDF on 29 December. "Letter to Referees" is the portal's designation for it; the original cover letter was filed under it too. |
 | [`manuscript/BO_Hackathon_Manuscript_Revised.pdf`](manuscript/BO_Hackathon_Manuscript_Revised.pdf) | Main Article | BO_Hackathon_Manuscript_Final.pdf | 26 pages, 0 unresolved references or citations. "Main Article" is the portal's name for the main file. |
 | [`manuscript/BO_Hackathon_Manuscript_Revised_marked_changes.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_marked_changes.pdf) | Revised manuscript with changes marked | (new) | 28 pages, latexdiff against the submitted source (`6d2c616`). The author list is typeset as it stands (latexdiff cannot mark it), so the two removals show only in the letters. |
 | [`manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source.zip`](manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source.zip) | LaTeX source files | (new) | Unzipped into an empty folder and compiled with plain `pdflatex`/`bibtex`: 26 pages, 0 errors, 0 unresolved. Needs TeX Live 2023 (see below). |
@@ -161,8 +161,9 @@ In roughly this order:
 10. **Summarization prompt and inputs (Mehrad Ansari)**, to archive with the raw outputs (the
     journal asks for LLM log files with inputs and outputs). Without them, say in the letter
     that the prompt was not kept.
-11. **Upload** the files in the table above, update the abstract in the form, check
-    ScholarOne's built PDF, and submit.
+11. **Upload** the files in the table above and delete the six original files the revision
+    carries over (the original manuscript and ESI still name both people), update the abstract
+    in the form, check ScholarOne's built PDF, and submit.
 
 Still open from 27 November, none blocking: Fig. 1 may need "Adapted from ref. 2 (CC BY 4.0)"
 in its caption; authors employed by Merck KGaA, which develops BayBE, under conflicts of
