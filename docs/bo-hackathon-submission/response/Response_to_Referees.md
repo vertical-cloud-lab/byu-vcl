@@ -251,7 +251,8 @@ Fixed on the project pages and in Table III (pages 7 and 8).
 > "ff", etc.).
 
 Fixed: the PDF now maps every glyph to Unicode and sets accented letters as single characters, so
-these names extract and copy correctly (Acknowledgements, page 21; the Project 3 heading, page 8).
+these names extract and copy correctly (Acknowledgements, pages 21 and 22; the Project 3 heading,
+page 8).
 The separate author contributions statement was regenerated and checked the same way.
 
 ### Data reviewer checklist

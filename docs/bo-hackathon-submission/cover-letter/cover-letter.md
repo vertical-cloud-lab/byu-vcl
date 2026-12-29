@@ -14,7 +14,9 @@ Dear Dr [name],
 
 **Revised manuscript DD-ART-06-2026-000353, "Bayesian Optimization Hackathon for Chemistry and Materials"**
 
-We submit a revised version of our manuscript for consideration in *Digital Discovery*. The
+We submit a revised version of our manuscript for consideration in *Digital Discovery*, now as
+a Perspective, the article type that best suits its synthesis of the projects, the lessons
+learned and the outlook. The
 four referees valued the open, reusable outputs of the AC-BO Hackathon 2024, and they asked
 above all for more synthesis: what the 45 projects reveal about Bayesian optimization in
 chemistry and materials, what running the event taught us, and where the field could go
@@ -63,19 +65,21 @@ scripts, and to check the references against Crossref. Claude,
 with Edison's literature agent, compiled the review of public records in Section VI, and
 faster-whisper transcribed the interview cited in Section V. The prompts and outputs are
 archived in the public hackathon repository. The authors reviewed all AI-generated content
-and take full responsibility for the article. The redactions in Figures 4 and 5 and the
+and take full responsibility for the manuscript. The redactions in Figures 4 and 5 and the
 label outlines in Figure 2 were made with deterministic image-processing scripts
 (pixelation and outlining); no generative tool was used to alter any image.
 
 **Data and code.** The project outputs are archived on Zenodo
-(https://doi.org/10.5281/zenodo.20496810). The scripts and archived outputs behind the
+(https://doi.org/10.5281/zenodo.25766339). The scripts and archived outputs behind the
 manuscript's own analyses are in the public hackathon repository
 (https://github.com/AC-BO-Hackathon/ac-bo-hackathon.github.io), which we will deposit on
 Zenodo with a DOI upon acceptance.
 
 With this letter we upload the revised manuscript (PDF and LaTeX source), the marked-up
 manuscript, the response to referees, the figures as separate high-resolution files, the
-table of contents entry, the updated ESI, and the updated author contributions statement.
+table of contents entry, the data availability statement, the revised ESI (now one document
+that includes ESI Tables S1 to S3), the updated author contributions statement, and
+biographies and photographs of the two corresponding authors.
 
 Sincerely,
 

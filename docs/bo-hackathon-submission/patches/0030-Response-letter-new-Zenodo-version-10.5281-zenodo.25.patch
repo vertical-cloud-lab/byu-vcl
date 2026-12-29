@@ -1,18 +1,29 @@
-From f996eafbf700321b8668c877bf9a4d5c337d4542 Mon Sep 17 00:00:00 2001
+From f2aa2be8d710f6d679dc095ad49da928a86d01fe Mon Sep 17 00:00:00 2001
 From: "claude[bot]" <41898282+claude[bot]@users.noreply.github.com>
 Date: Tue, 29 Dec 2026 19:32:09 +0000
 Subject: [PATCH 30/30] Response letter: new Zenodo version
- (10.5281/zenodo.25766339), project 22's repository, one ESI document
+ (10.5281/zenodo.25766339), project 22's repository, one ESI document;
+ Acknowledgements pointer is pages 21 and 22
 
 ---
- RESPONSE_TO_REVIEWERS.md | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ RESPONSE_TO_REVIEWERS.md | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/RESPONSE_TO_REVIEWERS.md b/RESPONSE_TO_REVIEWERS.md
-index 18fca13..ef1e9ab 100644
+index 18fca13..b80d457 100644
 --- a/RESPONSE_TO_REVIEWERS.md
 +++ b/RESPONSE_TO_REVIEWERS.md
-@@ -269,8 +269,13 @@ the raw AI-drafted summaries, are in the repository listed under Data availabili
+@@ -251,7 +251,8 @@ Fixed on the project pages and in Table III (pages 7 and 8).
+ > "ff", etc.).
+ 
+ Fixed: the PDF now maps every glyph to Unicode and sets accented letters as single characters, so
+-these names extract and copy correctly (Acknowledgements, page 21; the Project 3 heading, page 8).
++these names extract and copy correctly (Acknowledgements, pages 21 and 22; the Project 3 heading,
++page 8).
+ The separate author contributions statement was regenerated and checked the same way.
+ 
+ ### Data reviewer checklist
+@@ -269,8 +270,13 @@ the raw AI-drafted summaries, are in the repository listed under Data availabili
    added, duplicate entries merged, and preprints since published cited in their published form.
  - Table I's ninth-place entry is project 45 (it said 43); Table V was rechecked in November 2026;
    and Table III's link for project 15 now points to its own repository.
