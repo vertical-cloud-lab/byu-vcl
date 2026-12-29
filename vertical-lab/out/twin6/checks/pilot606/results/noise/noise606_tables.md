@@ -421,3 +421,16 @@ Runs replayed: 119; the recorded rule reproduced on 992 of 1003 dates. Chosen on
 |---|---|---|---|---|---|---|
 | recorded rule (V0), replayed | 0.394 | 0.296 | 0.236 | 0.202 | 125 | 33 |
 | V1 + V2 + V3 | 0.286 | 0.214 | 0.171 | 0.146 | 66 | 19 |
+
+**Exploratory, added after the results were read: the same selection rule run the other way round, chosen on seeds 4-7 and checked on seeds 0-3 (paired difference from the recorded rule, 90 % t-interval)**
+
+| Configuration | Seeds 4-7: R at 365 | monthly | Seeds 0-3: R at 365 |
+|---|---|---|---|
+| V2 + V3 **(chosen this way)** | 0.591 | 0.371 | 0.589 |
+| V1 + V2 + V3 | 0.584 | 0.366 | 0.621 |
+| V2 | 0.578 | 0.369 | 0.573 |
+| V3 | 0.576 | 0.356 | 0.507 |
+| V1 + V3 | 0.576 | 0.355 | 0.599 |
+| recorded rule (V0) | 0.560 | 0.355 | 0.460 |
+
+Chosen this way: V2 + V3. On seeds 0-3, R minus the recorded rule: +0.129 [+0.069, +0.188] (monthly +0.066 [+0.044, +0.088]).

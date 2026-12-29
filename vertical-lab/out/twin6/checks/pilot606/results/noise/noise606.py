@@ -119,9 +119,9 @@ def ci90(x):
     return dict(mean=m, lo=m - h, hi=m + h, n=n)
 
 
-def select(runs):
-    """The selection rule above, on seeds 0-3."""
-    S = [r for r in runs.values() if r["seed"] in SEL]
+def select(runs, seeds=SEL):
+    """The selection rule above, on seeds 0-3 (or, for the exploratory swap, on ``seeds``)."""
+    S = [r for r in runs.values() if r["seed"] in seeds]
     sc = {}
     for c in CONFIGS:
         M = [run_measures(r, c) for r in S]
@@ -409,6 +409,24 @@ def main():
     for nm, x in (("recorded rule (V0), replayed", sd0), (name(chosen), sd1)):
         L.append(f"| {nm} | {x['sd']:.3f} | {x['detect_16']:.3f} | {x['detect_24']:.3f} | {x['detect_32']:.3f} | "
                  f"{x['n_for_0_1']} | {x['n_for_0_2']} |")
+    # Exploratory, added after the results were read (2026-12-29): the same rule run the other way round, chosen on
+    # seeds 4-7 and checked on seeds 0-3, to see how stable the choice is.
+    sw, sc_sw = select(runs, CHK)
+    out["swap"] = dict(chosen=sw, chosen_name=name(sw), selection=sc_sw,
+                       check=dict(dR=paired(runs, sw, SEL), dRm=paired(runs, sw, SEL, meas="Rm")),
+                       chosen_on_its_selection=dict(dR=paired(runs, chosen, SEL)))
+    (HERE / "noise606.json").write_text(json.dumps(out, indent=1, default=str))
+    top = sorted((c for c in CONFIGS if c != BASE), key=lambda c: -sc_sw[c]["R"])[:5]
+    L += ["", "**Exploratory, added after the results were read: the same selection rule run the other way round, "
+          "chosen on seeds 4-7 and checked on seeds 0-3 (paired difference from the recorded rule, 90 % "
+          "t-interval)**", "", "| Configuration | Seeds 4-7: R at 365 | monthly | Seeds 0-3: R at 365 |",
+          "|---|---|---|---|"]
+    for c in top:
+        L.append(f"| {name(c)}{' **(chosen this way)**' if c == sw else ''} | {sc_sw[c]['R']:.3f} | "
+                 f"{sc_sw[c]['Rm']:.3f} | {sc[c]['R']:.3f} |")
+    L.append(f"| recorded rule (V0) | {sc_sw[BASE]['R']:.3f} | {sc_sw[BASE]['Rm']:.3f} | {sc[BASE]['R']:.3f} |")
+    L += ["", f"Chosen this way: {name(sw)}. On seeds 0-3, R minus the recorded rule: "
+          f"{ci_txt(out['swap']['check']['dR'])} (monthly {ci_txt(out['swap']['check']['dRm'])})."]
     (HERE / "noise606_tables.md").write_text("\n".join(L) + "\n")
     fig_configs(runs, sc, chosen, HERE / "fig_noise_configs606.png")
     fig_arms(runs, chosen, HERE / "fig_noise_arms606.png")

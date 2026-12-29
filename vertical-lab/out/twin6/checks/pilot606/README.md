@@ -1008,6 +1008,8 @@ checked on seeds 4–7. The truth is read only to score. Everything is simulated
 - **The rule chosen is V1 + V2 + V3**: observation noise in the score, the nine cubes' mean in the crack model, and
   the crack model's noise from each build's nine readings.
   - On the check seeds its effect on R is +0.024 [−0.035, +0.083]: a gain in R is not shown.
+  - Run the other way round (exploratory), the rule picks V2 + V3, which gains +0.129 [+0.069, +0.188] on seeds 0–3.
+    The nine-cube crack model is the part that holds both ways.
   - Its stated probabilities mean what they say: Brier score 0.217 → 0.137 on the check seeds.
   - Final recommendations that truly score 0 fall from 36 to 19 of 119 runs.
   - In the automated lab, R's paired sd between arms falls from 0.404 to 0.049.

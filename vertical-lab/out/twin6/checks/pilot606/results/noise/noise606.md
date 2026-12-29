@@ -25,7 +25,9 @@ Files:
 - **The rule chosen on seeds 0–3 is V1 + V2 + V3.** It scores with observation noise, puts the mean of the nine cubes
   in the crack model, and gives the crack model each build's noise from its nine readings. On the check seeds (4–7)
   its effect on R at day 365 is **+0.024 [−0.035, +0.083]** against the recorded rule, so **an effect on R is not
-  shown**. Across all seeds it is +0.093 [+0.049, +0.138], but that includes the seeds it was chosen on.
+  shown**. Across all seeds it is +0.093 [+0.049, +0.138], but that includes the seeds it was chosen on. Run the other
+  way round (exploratory), the rule picks V2 + V3, which gains +0.129 [+0.069, +0.188] on seeds 0–3. The nine-cube
+  crack model is the part of the choice that holds both ways.
 - **What it clearly fixes is the stated confidence.** Under the recorded rule the recommendations state on average a
   0.82 chance of passing, and 0.56 of their tested parts truly pass. Under V1 + V2 + V3 it is 0.67 against 0.64. The
   Brier score falls from 0.285 to 0.133 on all seeds, and from 0.217 to 0.137 on the check seeds. Final
@@ -172,6 +174,11 @@ is in [`noise606_tables.md`](noise606_tables.md).
 - **V4 makes few recommendations, but good ones.** It recommends on 258 of the 1,003 dates, and on none at day 365 in
   19 runs (26 with V2). The ones it makes are the best calibrated of any rule (Brier 0.098 on the check seeds), but a
   date with no recommendation scores 0, and that costs 0.21 in monthly R.
+- **Run the other way round** (exploratory, added after the results were read): chosen on seeds 4–7, the same rule
+  picks V2 + V3 (0.591 there, against V1 + V2 + V3's 0.584). On seeds 0–3 that gains +0.129 [+0.069, +0.188] over the
+  recorded rule (monthly +0.066 [+0.044, +0.088]). Both directions pick the nine-cube crack model with its own noise.
+  Adding V1 is a near-tie on R. What V1 adds is the end of the average overconfidence: on seeds 4–7 the mean stated
+  probability is 0.74 against 0.62 actual without it, and 0.66 against 0.62 with it (Brier score 0.164 and 0.137).
 
 ![Each configuration's mean R at day 365 on the selection and the check seeds](fig_noise_configs606.png)
 
@@ -264,8 +271,11 @@ To judge the rest takes new campaigns:
 benchmark stays comparable with this pilot:
 
 - **It was chosen by the rule written down beforehand.** Its gain in R on the check seeds is not shown
-  (+0.024 [−0.035, +0.083]), so the case for it rests on what it does show:
-  - its stated probabilities mean what they say (Brier score 0.137 against 0.217 on the check seeds);
+  (+0.024 [−0.035, +0.083]). Chosen the other way round, the rule picks V2 + V3 and gains +0.129 [+0.069, +0.188]
+  (exploratory). So the nine-cube crack model's gain holds in both directions, and V1 adds little to R either way.
+  Against the recorded rule, V1 + V2 + V3 clearly shows three things:
+  - its stated probabilities mean what they say (Brier score 0.137 against 0.217 on the check seeds). V2 + V3 does
+    most of that (0.164), and V1 removes the average overconfidence that is left;
   - fewer final recommendations truly score 0 (19 against 36 of 119 runs);
   - R becomes less noisy between seeds (paired sd 0.286 against 0.394), so the same number of seeds detects smaller
     differences.
