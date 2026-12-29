@@ -273,7 +273,9 @@ def summarize(out, final_only=True, excl_uniform=True):
     from collections import Counter
     c = Counter((f["cls"], f.get("truth")) for f in F)
     m = Counter(tuple(f.get("misread", [])) for f in F if f["cls"] == "measured pass")
-    nine = sum(1 for f in F if f["cls"] == "measured pass" and f.get("nine_cubes_flag_cracks"))
+    # of the failures whose cracks were misread, those the nine cubes' mean reading would have failed on cracks
+    nine = sum(1 for f in F if f["cls"] == "measured pass" and any("crack" in x for x in f.get("misread", []))
+               and f.get("nine_cubes_flag_cracks"))
     return len(F), c, m, nine
 
 

@@ -26,8 +26,9 @@ Files:
   in the crack model, and gives the crack model each build's noise from its nine readings. On the check seeds (4–7)
   its effect on R at day 365 is **+0.024 [−0.035, +0.083]** against the recorded rule, so **an effect on R is not
   shown**. Across all seeds it is +0.093 [+0.049, +0.138], but that includes the seeds it was chosen on. Run the other
-  way round (exploratory), the rule picks V2 + V3, which gains +0.129 [+0.069, +0.188] on seeds 0–3. The nine-cube
-  crack model is the part of the choice that holds both ways.
+  way round (exploratory), the rule picks V2 + V3, which gains +0.129 [+0.069, +0.188] on seeds 0–3. Both directions
+  choose the nine-cube crack model, but its gain is shown only on seeds 0–3 (on seeds 4–7, +0.032 [−0.024,
+  +0.087]).
 - **What it clearly fixes is the stated confidence.** Under the recorded rule the recommendations state on average a
   0.82 chance of passing, and 0.56 of their tested parts truly pass. Under V1 + V2 + V3 it is 0.67 against 0.64. The
   Brier score falls from 0.285 to 0.133 on all seeds, and from 0.217 to 0.137 on the check seeds. Final
@@ -87,8 +88,8 @@ build's reading against its truth):
 | log-mean of nine | 48.5 % | 0.5 % | 44.6 % | 0.4 % |
 | median of nine | 38.0 % | 3.6 % | 35.1 % | 2.8 % |
 
-The mean halves both errors. The log-mean and median pass more cracked parts than one reading does, because most
-sections read 0.
+The mean halves both errors. The log-mean passes more cracked parts than one reading does, because any section that
+reads 0 drags it down; the median passes about as many.
 
 **Build to build:** of 1,228 alloys tested in two or more builds, the truth differs between builds in 286 (23 %): one
 build passes and another fails. The lab's reading differs in 579 (47 %).
@@ -102,8 +103,8 @@ setting). `random_uniform` is left out (`causes606.summarize`).
 
 | Scope | Failed | Read as passing: cracks misread | both misread | density misread | Read as failing (model error) | Nine-cube mean would have read the cracks |
 |---|---|---|---|---|---|---|
-| final (day 365), 103 runs | 22 | 11 | 3 | 5 | 3 | 6 of 14 |
-| every date, 9 a run | 340 | 85 | 65 | 78 | 112 | 89 of 150 |
+| final (day 365), 103 runs | 22 | 11 | 3 | 5 | 3 | 5 of 14 |
+| every date, 9 a run | 340 | 85 | 65 | 78 | 112 | 85 of 150 |
 
 - **Measurement is the main cause at the final date:** 19 of the 22 failures had a build the lab read as passing.
   Cracks were misread in 14 of those 19, and in 11 they were the only reading at fault.
@@ -112,10 +113,10 @@ setting). `random_uniform` is left out (`causes606.summarize`).
 - **Almost every failure rests on one test:** 111 of the 112 model errors and 210 of the 228 measurement errors. That
   is Sterling's finding 4 from the other side.
 - **Build-to-build scatter can't make R exactly 0.** That needs every tested part to fail, but scatter does lower
-  R. Of the 34 final recommendations (recorded rule, `random_uniform` aside) tested in two or more builds, 26 truly
-  passed in every build (mean R 0.743) and 6 truly failed in every build. In only 2 did the builds differ (mean R
-  0.467). Scatter between builds is common (23 % of the alloys tested twice, section 2), but it rarely decides a final
-  pick.
+  R. Of the 34 final recommendations (the recorded rule as replayed, `random_uniform` aside) tested in two or more
+  builds, 26 truly passed in every build (mean R 0.743) and 6 truly failed in every build. In only 2 did the builds
+  differ (mean R 0.467). Scatter between builds is common (23 % of the alloys tested twice, section 2), but it rarely
+  decides a final pick.
 - **Measurement bias:** the crack reading's bias toward passing just above the bar (section 2) is the one cause
   no modeling choice can remove. The nine-cube mean reduces it; more sections or CT would remove it, and that is a
   question for the lab.
@@ -141,7 +142,7 @@ fits and 16 scorings on each date, took 3.2 CPU-h; a fit of all four model sets 
 **The selection rule, written down before any result was read** (`noise606.py`): the highest mean R at day 365 on
 seeds 0–3, every arm and both labs, with a date that has no recommendation scoring 0. Within 0.005 of the best, the
 higher monthly mean wins, then the configuration with fewer changes. The check is the paired difference from the
-recorded rule on seeds 4–7, run by run, with a 90 % t-interval. V1 + V2 + V3 won on seeds 0–3 by 0.018, so the
+recorded rule on seeds 4–7, run by run, with a 90 % t-interval. V1 + V2 + V3 won on seeds 0–3 by 0.019, so the
 tie-breaks were not needed.
 
 ### 4.1 Selection and check
@@ -166,14 +167,15 @@ is in [`noise606_tables.md`](noise606_tables.md).
   0.560 on seeds 4–7), so the gains on all seeds are mostly gains on the seeds the rule was chosen on. That is the
   reason to check on held-out seeds. The best configuration on the check seeds is V2 + V3 (+0.032), within noise of the
   chosen one.
-- **Each variant alone raised R on all seeds; none did by more than 0.02 on the check seeds alone.** V2, the nine
-  cubes, does the most for both R and calibration.
+- **V1, V2 and V3 each raised R on all seeds; none did by more than 0.02 on the check seeds alone.** Of the three,
+  V2, the nine cubes, does the most for both R and calibration. V4 alone lowered R.
 - **The gain comes from fewer failures.** R = 0 at day 365 falls from 36 to 19 of 119 runs on all seeds, and from 14 to
   11 of 59 on the check seeds (`random_uniform` aside, 22 to 8 of 103, and 8 to 6 of 51). Recommendations made that
   truly fail, over every date: 440 to 363 of 1,003.
 - **V4 makes few recommendations, but good ones.** It recommends on 258 of the 1,003 dates, and on none at day 365 in
-  19 runs (26 with V2). The ones it makes are the best calibrated of any rule (Brier 0.098 on the check seeds), but a
-  date with no recommendation scores 0, and that costs 0.21 in monthly R.
+  19 runs (26 with V2). The ones it makes are well calibrated (Brier 0.098 on the check seeds, and 0.089–0.096 for
+  its combinations, against the recorded rule's 0.217), but a date with no recommendation scores 0, and that costs
+  0.21 in monthly R.
 - **Run the other way round** (exploratory, added after the results were read): chosen on seeds 4–7, the same rule
   picks V2 + V3 (0.591 there, against V1 + V2 + V3's 0.584). On seeds 0–3 that gains +0.129 [+0.069, +0.188] over the
   recorded rule (monthly +0.066 [+0.044, +0.088]). Both directions pick the nine-cube crack model with its own noise.
@@ -272,7 +274,8 @@ benchmark stays comparable with this pilot:
 
 - **It was chosen by the rule written down beforehand.** Its gain in R on the check seeds is not shown
   (+0.024 [−0.035, +0.083]). Chosen the other way round, the rule picks V2 + V3 and gains +0.129 [+0.069, +0.188]
-  (exploratory). So the nine-cube crack model's gain holds in both directions, and V1 adds little to R either way.
+  (exploratory). So both directions choose the nine-cube crack model, though its gain is shown only on seeds 0–3
+  (+0.032 [−0.024, +0.087] on seeds 4–7), and V1 adds little to R either way.
   Against the recorded rule, V1 + V2 + V3 clearly shows three things:
   - its stated probabilities mean what they say (Brier score 0.137 against 0.217 on the check seeds). V2 + V3 does
     most of that (0.164), and V1 removes the average overconfidence that is left;

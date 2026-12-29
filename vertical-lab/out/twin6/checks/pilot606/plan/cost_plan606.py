@@ -104,7 +104,10 @@ def fit(per, rng, boot=2000):
     return b, float(lo), float(hi)
 
 
-def project(r, b, years, base, decides):
+def project(r, b, years, base, decides, cap=None):
+    """CPU-hours of a run to ``years``, the last day's CPU-hours, the test pace and the tests at the end. With
+    ``cap``, a decision's cost stops growing at ``cap`` rows (the capped-GP cut in the plan: a new method, not a
+    saving)."""
     c, n, dec = r["c"], r["n"], r["dec"]
     y1 = r["total_s"]
     n_end = max(n[366 - END:].mean(), 1.0)
@@ -120,6 +123,9 @@ def project(r, b, years, base, decides):
     else:
         c_end = c[366 - END:].mean()
         per_day = lambda m: c_end * (m / n_end) ** b
+    if cap is not None:
+        nd = np.minimum(nd, float(cap))
+        n_last = min(n_last, float(cap))
     extra = float(per_day(nd).sum()) if years > 1 else 0.0
     return (y1 + extra) / 3600.0, float(per_day(n_last)) / 3600.0, pace, n_last
 
@@ -153,6 +159,7 @@ def main():
             row[f"y{Y}_h_lo"] = float(np.mean([project(r, lo, Y, bb, decides)[0] for r in seeds.values()]))
             row[f"y{Y}_h_hi"] = float(np.mean([project(r, hi, Y, bb, decides)[0] for r in seeds.values()]))
             row[f"y{Y}_h_low_basis"] = float(np.mean([project(r, bd[0], Y, bb, decides)[0] for r in seeds.values()]))
+            row[f"y{Y}_h_cap500"] = float(np.mean([project(r, b, Y, bb, decides, cap=500)[0] for r in seeds.values()]))
             row[f"y{Y}_peak_day_h"] = float(np.mean([p[1] for p in P]))
             row[f"y{Y}_peak_day_h_max"] = float(np.max([p[1] for p in P]))
             row[f"y{Y}_tests"] = float(np.mean([p[3] for p in P]))

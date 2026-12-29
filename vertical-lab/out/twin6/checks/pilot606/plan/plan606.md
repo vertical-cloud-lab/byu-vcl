@@ -156,7 +156,8 @@ level the same measure is the best design found within the $100k.
 (V1 + V2 + V3; [`../results/noise/noise606.md`](../results/noise/noise606.md)). A date with no recommendation scores
 0. R is what a lab would actually hand over, so it is reported next to B everywhere, with the same comparisons and the
 same correction as a family of its own. Under part 2's rule it is nearly as steady as B in the automated lab, but not
-in the conventional lab, where a year's ~50 tests leave most recommendations resting on one test (section 7).
+in the conventional lab, where after a year's ~50 tests most arms still recommend a truly failing alloy in 1 or 2 of
+8 runs (section 7).
 
 **The main comparisons**, each paired by seed and named now (B at day 365):
 
@@ -289,7 +290,7 @@ previous stage's day-365 checkpoints, so a longer horizon costs only its extra y
 | **0. Prepare** | Part 2's rule in `confirm606` for every arm, with a test that it reproduces the replay's picks. The new arms (`tiered` with a proxy not taken from the truth, `expert`, `bofn7` without reuse, `pkgfn3_ga`, the authors' pKGFN adapter), each checked on round 8's engine. The screen switch, and a measurement of the pilot's node. The no-truth test. The portable pin moved before numpy. Checkpoints at days 120/240/365. A one-seed smoke year of each new arm. Any cost cut below, verified | the improved rule can re-score the pilot at once; the leak test and arm checks are needed whatever is run | about 200 (smoke years and the cost-cut check) | hosted, and ORC for the slow smoke years |
 | **1. MS&T level** | Every method that runs there, 20 seeds, κ = 0, 0.5 and 1, $100k: the talk's figure with paired intervals | the like-for-like successor of the talk's figure, in a day | about 85, plus the authors' pKGFN about 1,740 (850–2,700) | hosted; the authors' pKGFN on ORC |
 | **2. Twin, year 1** | Both labs, every method but the authors' pKGFN in the automated lab, 16 seeds; 2b: 16 more seeds in the conventional lab (section 7) | the main twin comparisons, and the four-way at day 365 | 3,630 (2b: 290) | hosted 690, ORC 2,940 |
-| **3. Conventional lab to year 5** | Every method to day 1,826, the ablations to day 1,095 | the conventional lab's own answer, and the four-way on days to target | 9,490 | mostly ORC |
+| **3. Conventional lab to year 5** | Every method but the authors' pKGFN to day 1,826, the ablations to day 1,095 | the conventional lab's own answer, and the four-way on days to target | 9,490 | mostly ORC |
 | **4. Automated lab to year 2** | The planners that can: random, tiered, researcher-led, `gpbo7`, `gpbo7_score`, `gpbo7_ei` | whether the ranking holds as the data doubles | 2,330 | mostly ORC |
 | **5. The screen right and wrong** | `tiered`, `expert`, `gpbo7`, `random_uniform`; year 1 automated, year 5 conventional | question 3 in the twin | 1,210 | mostly ORC |
 | *not planned* | The slow planners past year 1 in the automated lab, as they are | | 2 years for 16 seeds: `gpbo7_cal` 20,000, `bofn7` 10,000, `pkgfn3_ga` 15,000, `saasbo7` 41,000 | ORC, and only after a cost cut |
@@ -304,15 +305,16 @@ on one core. An automated year of `gpbo7_cal` is 17–60 CPU-h.
 | **Recommended** | stages 0–5 as above: 16 seeds, and 32 in the conventional lab's year 1 | **about 18,700** (twin 16,700; MS&T 85 + 1,740; stage 0 about 200) | about 1,600 | about 17,100 |
 | **Cheaper** | stage 0; the MS&T level with a 3-seed spot check of the authors' pKGFN at κ = 1; the twin's core methods (both random arms, tiered, researcher-led, `gpbo7`, SAASBO, BOFN with reuse) for year 1 in both labs (16 seeds, 32 in the conventional lab) and to year 3 in the conventional lab (16 seeds); no ablations or screen cases in the twin | **about 3,300** (twin 2,950; MS&T 85 + 90; stage 0 about 200) | about 700 | about 2,600 |
 
-The cheaper version's ORC share is mostly automated `bofn7` (24 CPU-h a run) and conventional SAASBO to year 3
-(60 a run). The pilot ran runs that long on hosted runners by chaining up to 15 jobs, so it can be done without ORC.
-It is slow to shepherd, though.
+The cheaper version's ORC share is mostly automated SAASBO in year 1 (about 67 CPU-h a run, estimated, since the
+pilot didn't run it there), then automated `bofn7` (24 a run) and conventional SAASBO to year 3 (60 a run). The
+pilot's longest run, 60 CPU-h, ran on hosted runners by chaining jobs, so most of this could run without ORC. It is
+slow to shepherd, though.
 
 ### Cutting the slow planners' cost without changing their picks
 
 What a decision costs in the automated lab at year end, from the pilot's counters: `gpbo7_cal` about 1,900 CPU s
 (n 400–600, 1.1 decisions a day), `bofn7` about 900, `gpbo7` about 200. The NUTS refits are probably a small part:
-`gpbo7_cal` refits under once a day, and a fit took 27 CPU s at the calibration windows' sizes (README section 2b).
+`gpbo7_cal` refits under once a day, and a fit took 27 CPU s at the calibration windows' sizes (README section 3).
 Most of it is the acquisition over the data, which for `gpbo7_cal` runs over 16 draws. A profile of a saved day-300
 state would settle it, and is stage 0's first step. The
 confirmation and recommendation hooks are under 0.15 CPU-h a run.
@@ -334,9 +336,9 @@ confirmation and recommendation hooks are under 0.15 CPU-h a run.
 
 **Cuts that change the picks are new methods, not savings.** Examples: a cap on the GP's rows, a sparse GP, fewer NUTS
 draws, fewer restarts. Each must be named, validated against the exact planner over year 1 (paired, 8 seeds), and
-used only for later years, labeled. A cap at 500 rows is the main lever. It holds a decision's cost at year 1's end,
-so five automated years of `gpbo7_cal` would cost about 1,050 CPU-h a run instead of 39,000, and `gpbo7` about 120
-instead of 3,400.
+used only for later years, labeled. A cap at 500 rows is the main lever. It holds a decision's cost near year 1's
+end, so five automated years of `gpbo7_cal` would cost about 1,200 CPU-h a run instead of 39,000, `bofn7` about 590
+instead of 12,900, and `gpbo7` about 130 instead of 3,400 (`cost_plan606.py`, `y5_h_cap500`).
 
 ## 10. Figures
 
@@ -351,7 +353,8 @@ The lab-against-planner figure is in section 3.
 
 Sterling's decisions, each separate:
 
-1. The method list and roles (section 2), including leaving the authors' pKGFN out of the automated lab.
+1. The method list and roles (section 2), including leaving the authors' pKGFN out of the automated lab, and
+   running SAASBO there for year 1 (about 67 CPU-h a run, estimated).
 2. The primary measure (B), the key secondary (R under part 2's rule) and the seven main comparisons (section 6), and
    the seeds: 16 in the automated lab, 32 in the conventional lab's year 1 (section 7). Or R as the primary measure,
    with the conventional lab's R comparisons judged at year 5 (section 7 gives its power).

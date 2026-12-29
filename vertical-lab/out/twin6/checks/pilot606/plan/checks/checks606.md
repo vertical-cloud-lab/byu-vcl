@@ -50,13 +50,13 @@ model's own uncertainty.
 builds an alloy, so the two checks differ only for the few alloys with repeats. The benchmark's confirmations add
 repeats, and the leave-one-alloy-out check is the one to report.
 
-**The feature importances are physically sensible, and the same in both labs** (inverse ARD lengthscales at day 365;
+**The feature importances are physically sensible, and nearly the same in both labs** (inverse ARD lengthscales at day 365;
 [`checks606_tables.md`](checks606_tables.md)):
 
 | Model | Top inputs |
 |---|---|
 | crack density | Si first, then Cu, Ce and Mg |
-| porosity | laser power, scan speed, hatch spacing, layer thickness (and Zn in the automated lab) |
+| porosity | laser power, scan speed and hatch spacing, then layer thickness; Zn ranks third in the automated lab and `pour_mbar` fourth in the conventional lab |
 | yield strength | Sc, Mn, Cu, Si |
 | elongation | Mn, then Cu, Si and Cr |
 
