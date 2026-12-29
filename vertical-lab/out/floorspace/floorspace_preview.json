@@ -1,0 +1,261 @@
+{
+ "file": "floorspace_preview.mp4",
+ "seconds": 138.5,
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "render_fps_3d": 15,
+ "lines": [
+  {
+   "id": "f1",
+   "t0": 0.8,
+   "t1": 5.98,
+   "text": "Forty-three instruments, laid out three ways. These are design layouts, not built labs."
+  },
+  {
+   "id": "f2",
+   "t0": 7.0,
+   "t1": 18.01,
+   "text": "First, a conventional materials lab, grouped by workflow: rooms for powder, the metal printers, the machine shop, the furnace and the SEM, and open benches for the rest."
+  },
+  {
+   "id": "f3",
+   "t0": 18.6,
+   "t1": 29.93,
+   "text": "Benches are thirty inches deep and aisles five feet wide, with service space behind every floor machine. Measured to its walls, it comes to 4,280 square feet."
+  },
+  {
+   "id": "f4",
+   "t0": 31.8,
+   "t1": 41.85,
+   "text": "Next, the same floor plan, automated. Mobile robots drive the routes people walked, with fixed arms, docking targets and sample racks at the stations."
+  },
+  {
+   "id": "f5",
+   "t0": 43.5,
+   "t1": 50.28,
+   "text": "The floor area stays the same. And a robot docked in a five-foot aisle leaves too little room for another to pass."
+  },
+  {
+   "id": "f6",
+   "t0": 51.6,
+   "t1": 57.42,
+   "text": "The vertical lab. Two Kardex Shuttles come in, and every benchtop instrument moves onto a tray."
+  },
+  {
+   "id": "f7",
+   "t0": 65.5,
+   "t1": 81.18,
+   "text": "The floor machines rearrange along one robot aisle, and the floor area falls to 3,145 square feet, with room for the safety rules: working space behind each Shuttle, and at least two meters wherever robots and people share an aisle."
+  },
+  {
+   "id": "f8",
+   "t0": 86.0,
+   "t1": 95.43,
+   "text": "Side by side, the vertical lab needs 27 percent less floor: 13.7 instruments per thousand square feet, against 10.0."
+  },
+  {
+   "id": "f11",
+   "t0": 96.0,
+   "t1": 112.49,
+   "text": "Laid out so robots can dock and pass, a flat lab needs 4,290 square feet. And by capacity, the Shuttles hold 45 trays: 14.3 tray positions per thousand square feet, against 7.1 laid out flat."
+  },
+  {
+   "id": "f9",
+   "t0": 113.1,
+   "t1": 127.05,
+   "text": "In the vertical lab, most of the floor goes to the floor machines, their clearances and the robot aisle, the same as in the flat layouts for robots. And the Shuttles stand 9.15 meters tall, so it needs a high bay."
+  },
+  {
+   "id": "f10",
+   "t0": 127.7,
+   "t1": 136.17,
+   "text": "For scale, Emerald Cloud Lab in South San Francisco held more than a hundred items of equipment in about 15,000 square feet."
+  }
+ ],
+ "phases": {
+  "conv": 0.0,
+  "flat": 31.0,
+  "vert": 51.0,
+  "plans": 83.0,
+  "end": 138.5
+ },
+ "rows": {
+  "conventional": {
+   "name": "conventional",
+   "title": "Conventional lab",
+   "length_m": 28.9,
+   "width_m": 13.76,
+   "area_m2": 397.6,
+   "area_sqft": 4280,
+   "instruments": 43,
+   "per_1000_sqft": 10.0,
+   "sqft_per_instrument": 100,
+   "positions": null,
+   "positions_used": null,
+   "positions_per_1000_sqft": null,
+   "machine_block_m2": null,
+   "benchtop_m2": null,
+   "docks": 0,
+   "arms": 0,
+   "chargers": 0,
+   "breakdown_m2": {
+    "floor machines": 47.2,
+    "benches, shelves and Shuttles": 28.0,
+    "service clearance": 66.2,
+    "aisles and corridor": 121.2,
+    "walls": 25.1,
+    "other floor": 110.7
+   },
+   "notes": [
+    "Zones along a 6 ft corridor; each zone's back row against its far wall, its front row against the corridor wall, a 5 ft aisle between them."
+   ],
+   "meta": null
+  },
+  "flat": {
+   "name": "flat",
+   "title": "Automated, same floor plan",
+   "length_m": 28.9,
+   "width_m": 13.76,
+   "area_m2": 397.6,
+   "area_sqft": 4280,
+   "instruments": 43,
+   "per_1000_sqft": 10.0,
+   "sqft_per_instrument": 100,
+   "positions": null,
+   "positions_used": null,
+   "positions_per_1000_sqft": null,
+   "machine_block_m2": null,
+   "benchtop_m2": null,
+   "docks": 24,
+   "arms": 5,
+   "chargers": 2,
+   "breakdown_m2": {
+    "floor machines": 47.9,
+    "benches, shelves and Shuttles": 28.0,
+    "service clearance": 66.2,
+    "aisles and corridor": 120.5,
+    "walls": 25.1,
+    "other floor": 110.7
+   },
+   "notes": [
+    "4 mobile manipulators; 24 docking targets; 5 fixed arms, each with a sample rack; 2 chargers. A docked MiR250 (580 mm wide) leaves 0.94 m of a 5 ft aisle: less than the 1.45 m one needs to drive by, so robots wait in the aisles.",
+    "Its robots dock in the people's 5 ft aisles, which are exit routes, where the safety batch's rule lets a robot pass but never stop (safety/egress-and-emergency-info.md \u00a73): it fails that rule too. Its area doesn't change."
+   ],
+   "meta": null
+  },
+  "robots": {
+   "name": "robots",
+   "title": "Automated, laid out for robots",
+   "length_m": 35.4,
+   "width_m": 11.26,
+   "area_m2": 398.6,
+   "area_sqft": 4290,
+   "instruments": 43,
+   "per_1000_sqft": 10.0,
+   "sqft_per_instrument": 100,
+   "positions": 18,
+   "positions_used": 18,
+   "positions_per_1000_sqft": 4.2,
+   "machine_block_m2": 241.5,
+   "benchtop_m2": 157.0,
+   "docks": 28,
+   "arms": 0,
+   "chargers": 3,
+   "breakdown_m2": {
+    "floor machines": 48.2,
+    "benches, shelves and Shuttles": 39.0,
+    "service clearance": 60.4,
+    "aisles and corridor": 176.6,
+    "walls": 15.1,
+    "other floor": 60.2
+   },
+   "notes": [
+    "18 tray-sized bench positions (18 with today's trays): 2 where the Shuttles stood, facing the MiR aisle; 16 in 4 rows of up to 4, 2 one-way 2.00 m MiR aisles with an 838 mm dock lane each side, cross-aisles at both ends; the floor machines as in the vertical lab."
+   ],
+   "meta": {
+    "modules": 2,
+    "rows": 4,
+    "per_row": 4,
+    "positions": 18,
+    "used": 18,
+    "north_row": 2,
+    "bench_block_m": [
+     13.8,
+     11.26
+    ],
+    "two_way": false,
+    "machine_block_m2": 241.5,
+    "aisle_mm": 2000.0
+   }
+  },
+  "vertical": {
+   "name": "vertical",
+   "title": "Vertical lab",
+   "length_m": 23.76,
+   "width_m": 12.3,
+   "area_m2": 292.2,
+   "area_sqft": 3145,
+   "instruments": 43,
+   "per_1000_sqft": 13.7,
+   "sqft_per_instrument": 73,
+   "positions": 45,
+   "positions_used": 18,
+   "positions_per_1000_sqft": 14.3,
+   "machine_block_m2": 241.5,
+   "benchtop_m2": 50.7,
+   "docks": 12,
+   "arms": 0,
+   "chargers": 3,
+   "breakdown_m2": {
+    "floor machines": 48.0,
+    "benches, shelves and Shuttles": 18.0,
+    "service clearance": 67.3,
+    "aisles and corridor": 71.1,
+    "walls": 11.6,
+    "other floor": 76.5
+   },
+   "notes": [
+    "North row: glovebox, atomizer, sieving cell, two Shuttles, LPBF. South row: two Instrons, three chargers, fume hood, DED, wire EDM, packaging. East end: EOS M 400-4 and Meltio cell (no MiR dock).",
+    "Behind each Shuttle 1,054 mm: its disconnect (140 mm) and 36 in of working space in front of it (NEC 110.26), where its lockout board stands too."
+   ],
+   "meta": null
+  }
+ },
+ "capacity": {
+  "trays": 45,
+  "in_use": 18,
+  "machine_block_m2": 241.5,
+  "same_capacity": {
+   "flat": {
+    "area_m2": 591.6,
+    "area_sqft": 6368,
+    "benchtop_m2": 350.1,
+    "positions_per_1000_sqft": 7.1
+   },
+   "vertical": {
+    "area_m2": 292.2,
+    "area_sqft": 3145,
+    "benchtop_m2": 50.7,
+    "positions_per_1000_sqft": 14.3
+   },
+   "flat_2way": {
+    "area_m2": 723.2,
+    "area_sqft": 7785,
+    "benchtop_m2": 481.7,
+    "positions_per_1000_sqft": 5.8
+   }
+  },
+  "percent": {
+   "vertical_vs_conventional": 27,
+   "vertical_vs_robots": 27,
+   "vertical_vs_robots_2way": 41,
+   "vertical_vs_flat_capacity": 51,
+   "vertical_vs_flat_capacity_2way": 60,
+   "flat_capacity_over_vertical": 2.02,
+   "bench_block_ratio_full": 6.9
+  }
+ }
+}
