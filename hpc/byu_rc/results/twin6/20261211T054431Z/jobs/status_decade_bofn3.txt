@@ -1,0 +1,8 @@
+plan decade_bofn3: commit dbcb303, 12 runs in 3 jobs (everything is simulated)
+| Job | Runs | Rows | Checkpoints | Last GP check | Staged |
+|---|---|---|---|---|---|
+| 1 | 4 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 4 waiting |
+| 2 | 4 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 4 waiting |
+| 3 | 4 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 4 waiting |
+
+0 of 12 runs have rows on ORC; jobs with runs left: 1-3

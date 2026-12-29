@@ -1,0 +1,26 @@
+plan tier2_orc: commit dbcb303, 224 runs in 21 jobs (everything is simulated)
+| Job | Runs | Rows | Checkpoints | Last GP check | Staged |
+|---|---|---|---|---|---|
+| 1 | 11 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 2 | 11 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 11 waiting |
+| 3 | 11 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 11 waiting |
+| 4 | 11 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 5 | 11 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 6 | 11 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 11 waiting |
+| 7 | 11 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 8 | 11 | 1 | 0 | match (AMD EPYC 7763 64-Core Processor) | 1 new, 10 waiting |
+| 9 | 11 | 1 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 10 | 11 | 1 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 11 | 11 | 1 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 12 | 10 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 10 waiting |
+| 13 | 10 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 14 | 10 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 10 waiting |
+| 15 | 11 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 16 | 11 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 17 | 11 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 18 | 10 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 10 waiting |
+| 19 | 10 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 20 | 10 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 10 waiting |
+| 21 | 10 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | 0 new, 10 waiting |
+
+4 of 224 runs have rows on ORC; jobs with runs left: 1-21

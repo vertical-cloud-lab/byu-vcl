@@ -1,0 +1,11 @@
+plan bound_max: commit dbcb303, 24 runs in 6 jobs (everything is simulated)
+| Job | Runs | Rows | Checkpoints | Last GP check | Staged |
+|---|---|---|---|---|---|
+| 1 | 4 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 2 | 4 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 3 | 4 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 4 | 4 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 5 | 4 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 6 | 4 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+
+0 of 24 runs have rows on ORC; jobs with runs left: 1-6

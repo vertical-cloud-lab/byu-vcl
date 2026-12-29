@@ -1,0 +1,5 @@
+saas6 cpu: task 6 (onr_cu, n = 500, 2 rep(s)) of array job 16274053 on m12-1-24, 1 CPU(s)
+model name	: AMD EPYC 7763 64-Core Processor
+onr_cu n=500 d=14 rep 0: wall 360.6 s, CPU 354.4 s, compile 17.9 s, step 0.355, depth 3.84 (max 5), leapfrog 3524, div 0
+onr_cu n=500 d=14 rep 1: wall 310.5 s, CPU 308.4 s, compile 17.7 s, step 0.317, depth 3.91 (max 4), leapfrog 3648, div 0
+rows in ~/vcl_hpc/saas6/out/timings.d/20261211T055752Z-m12-1-24-569409.jsonl

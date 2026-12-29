@@ -1,0 +1,21 @@
+plan tier4_orc: commit dbcb303, 128 runs in 16 jobs (everything is simulated)
+| Job | Runs | Rows | Checkpoints | Last GP check | Staged |
+|---|---|---|---|---|---|
+| 1 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 2 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 3 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 4 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 5 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 6 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 7 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 8 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 9 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 10 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 11 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 12 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 13 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 14 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 15 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+| 16 | 8 | 0 | 0 | match (AMD EPYC 7763 64-Core Processor) | - |
+
+0 of 128 runs have rows on ORC; jobs with runs left: 1-16

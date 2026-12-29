@@ -1,0 +1,12 @@
+saas6 gpu: task 1 (onr_cu, n = 300 400 500 600, 2 rep(s)) of array job 16274117 on m13l-2-2, 4 CPU(s)
+model name	: INTEL(R) XEON(R) PLATINUM 8562Y+
+NVIDIA L40S, 46068 MiB, 580.196.11
+onr_cu n=300 d=14 rep 0: wall 26.5 s, CPU 22.2 s, compile 13.3 s, step 0.31, depth 3.94 (max 5), leapfrog 3760, div 0
+onr_cu n=300 d=14 rep 1: wall 21.8 s, CPU 18.9 s, compile 10.9 s, step 0.36, depth 3.85 (max 5), leapfrog 3536, div 0
+onr_cu n=400 d=14 rep 0: wall 23.0 s, CPU 20.7 s, compile 12.7 s, step 0.335, depth 3.81 (max 4), leapfrog 3440, div 0
+onr_cu n=400 d=14 rep 1: wall 22.1 s, CPU 19.2 s, compile 11.7 s, step 0.417, depth 3.52 (max 5), leapfrog 2880, div 0
+onr_cu n=500 d=14 rep 0: wall 26.9 s, CPU 23.9 s, compile 13.9 s, step 0.364, depth 3.73 (max 5), leapfrog 3308, div 0
+onr_cu n=500 d=14 rep 1: wall 24.4 s, CPU 21.8 s, compile 10.8 s, step 0.345, depth 3.79 (max 5), leapfrog 3408, div 0
+onr_cu n=600 d=14 rep 0: wall 30.1 s, CPU 28.1 s, compile 13.6 s, step 0.343, depth 3.90 (max 4), leapfrog 3624, div 0
+onr_cu n=600 d=14 rep 1: wall 27.3 s, CPU 24.6 s, compile 10.8 s, step 0.305, depth 3.96 (max 4), leapfrog 3768, div 0
+rows in ~/vcl_hpc/saas6/out/timings.d/20261211T055440Z-m13l-2-2-133942.jsonl

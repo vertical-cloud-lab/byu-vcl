@@ -1,0 +1,12 @@
+saas6 gpu: task 0 (flaime_al, n = 300 400 500 600, 2 rep(s)) of array job 16274117 on m13l-2-1, 4 CPU(s)
+model name	: INTEL(R) XEON(R) PLATINUM 8562Y+
+NVIDIA L40S, 46068 MiB, 580.196.11
+flaime_al n=300 d=23 rep 0: wall 28.8 s, CPU 24.8 s, compile 13.4 s, step 0.302, depth 3.97 (max 4), leapfrog 3776, div 0
+flaime_al n=300 d=23 rep 1: wall 27.4 s, CPU 24.9 s, compile 10.6 s, step 0.236, depth 4.21 (max 5), leapfrog 4720, div 0
+flaime_al n=400 d=23 rep 0: wall 24.1 s, CPU 22.1 s, compile 12.3 s, step 0.359, depth 3.87 (max 5), leapfrog 3576, div 0
+flaime_al n=400 d=23 rep 1: wall 22.5 s, CPU 20.0 s, compile 10.5 s, step 0.363, depth 3.88 (max 5), leapfrog 3592, div 0
+flaime_al n=500 d=23 rep 0: wall 29.1 s, CPU 25.9 s, compile 14.2 s, step 0.335, depth 3.94 (max 4), leapfrog 3728, div 0
+flaime_al n=500 d=23 rep 1: wall 26.6 s, CPU 24.0 s, compile 10.7 s, step 0.295, depth 3.99 (max 4), leapfrog 3824, div 0
+flaime_al n=600 d=23 rep 0: wall 31.8 s, CPU 28.7 s, compile 14.2 s, step 0.435, depth 3.56 (max 5), leapfrog 2960, div 0
+flaime_al n=600 d=23 rep 1: wall 28.0 s, CPU 25.5 s, compile 10.9 s, step 0.44, depth 3.51 (max 5), leapfrog 2840, div 0
+rows in ~/vcl_hpc/saas6/out/timings.d/20261211T055346Z-m13l-2-1-1318605.jsonl

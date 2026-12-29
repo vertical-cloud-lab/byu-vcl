@@ -1,3 +1,6 @@
+> [!WARNING]
+> **WARNING: weak acquisition search.** The BO planners built on this code do not optimize their acquisition function. They score a short random list of designs (at most about 384) and take the best. Treat results from these planners as provisional, and do not copy this search into new work. Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 # Digital twin, round 3: physical capacity, asynchronous acquisition, interim readings, pKGFN, time to discovery
 
 Sterling, on PR 393 (2026-11-26): "Round 3 of the twin: remove the scheduling constraints that aren't physical, then
