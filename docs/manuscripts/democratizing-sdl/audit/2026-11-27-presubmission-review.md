@@ -31,3 +31,16 @@ A separate agent session read the manuscript, ESI and both letters as a demandin
 | 23 | should-fix | The audit method is only in the ESI; "● complete" overstates; some listed defects are visible to anyone | **Applied:** the Table 5 caption and Limitations say how scores were proposed and reviewed and that there was no second rater; ● defined as meeting the rubric; "Most of these are invisible to a developer working from their own copy" |
 | 24 | optional | Smaller overreach (commercial comparators, "every PI", "the parts are the cheap part", "routinely collects", "working systems", "falling", P3 praise, "usually hybrid", "validated metrology") | **Applied**, all |
 | 25 | optional | Typos and consistency ("$20 000", "χ", Note S1 typos and P6 heading, pipette naming, Figure 1 band wording, "replication numbers", reference order at P6, the 3-month conversion, Note S4's second rounding case, "sub-claims") | **Applied**, except: renaming `labor_cost_analysis.py` (it would break links and the British spelling is cosmetic; SGB-16), listing every DOI in Table 1 (SGB-16), and "rate-limiting step" vs "binding constraint" (deliberate: the first names the hypothesis, the second the mechanism) |
+
+## Decisions, 2026-12-29 (SGB-16 closed)
+
+Sterling decided every item flagged SGB-16 above. Details are in `revision-notes-v3.md` §10.
+
+| # | Decision |
+| --- | --- |
+| 1 | The §6 sentence stays as written. "Every project in Table 1 has a public repository at submission" is false while P3 has none, so it stays a must-fix before submission. Whether P3 stays is undecided; both versions of the text are kept (`revision-notes-v3.md` §5) |
+| 2, 4, 5, 7, 8, 17, 18 and the Limitations sentences | Approved as they stand: Claim 1's wording, the Table 2 re-scoring of P2, P4 and P9, the §6 pattern with Configure the weakest, P5's "most" modules, P8's licence footnote, the four Limitations sentences, and the disclosure about Lo *et al.* |
+| 12 | **Applied.** The Table 2 caption now gives an X criterion for each claim, or says why the sample cannot supply one (C2's first half). Checked against all ten projects: **one X, P8 on C3**, which was C |
+| 13 | **Applied.** The median rebuild time is reported for the nine hardware projects (24 h) beside all ten (17 h), with the reason. P10's C1 mark was not part of the decision and stays S: it meets the stated criterion, trivially, since software has no parts |
+| 20 | Not named in the decision. §6's new paragraph on P8 relies on §1's "documentation, and the support behind it" |
+| 25 | The script keeps its name, `labor_cost_analysis.py`. Every project DOI that exists is listed in Table 1, each checked to resolve and to be the project's own deposit |

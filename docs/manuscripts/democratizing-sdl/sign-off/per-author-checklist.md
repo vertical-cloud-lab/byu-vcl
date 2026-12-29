@@ -211,7 +211,7 @@ Acceleration Consortium, University of Toronto. Project P8.
   - commits to `AccelerationConsortium/ac-dev-lab` from the GitHub account `chasedamagician`: `89c7d8e` and `8a30bc8` (2024-08-28, time-synchronization scripts) and `cf143aa` (2024-09-03, the Science Jubilee adapter and pipette-case STLs);
   - the parts list posted as a Google Doc in forum thread [/t/236](https://accelerated-discovery.org/t/improvements-to-the-digital-pipette/236) (post 11, 2024-11-12).
 - **Confirm:** ALL-1 to ALL-7, and with SGB:
-  - ☐ SGB-7: the P8 row ($100, 3 h) and who the "several groups" that reproduced it are. Before publication, the parts list moves into the repository, the folder gets attribution to the CC BY 4.0 Digital Pipette, and a release is tagged for a DOI.
+  - ☐ SGB-7: the P8 row ($100, 3 h) and who the "several groups" that reproduced it are. Since 2026-12-29 those builds also carry Table 2's only X: P8 contradicts Claim 3, because more than one outside group built it while its procurement, building and configuration are not documented completely. Before publication, the parts list moves into the repository, the folder gets attribution to the CC BY 4.0 Digital Pipette, and a release is tagged for a DOI.
 
 ### 11. Jason E. Hein (JEH)
 

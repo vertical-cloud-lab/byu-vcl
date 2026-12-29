@@ -299,3 +299,52 @@ Precision and consistency fixes, applied without changing the argument:
 - typos in Note S1 and the abstract.
 
 Left open for Sterling (SGB-16): criteria for X in Table 2, the hardware-only median rebuild time (24 h), DOIs in Table 1, and the script's file name. *Decided on 2026-12-29; see §10.* New team item ALL-8 asks each team for the records that would turn three assertions into evidence: its reported difficulties (§7), a rough estimate of its development hours (§5), and any builds by outsiders (Table 2, C2).
+
+## 10. SGB-16 decided, 2026-12-29
+
+Sterling decided SGB-16 on PR #193 and asked for the edits on this branch. Nothing was sent to anyone, and no sign-off was chased.
+
+**Approved as they stand, with no text change:** Claim 1's "at the loaded rates of most people who build these systems"; the Table 2 re-scoring of P2, P4 and P9 (§9.4); §6's pattern restated from the counts, with Configure the weakest; P5's "most" modules; P8's licence footnote; the four Limitations sentences; the disclosure that two of us co-wrote Lo *et al.*
+
+### 10.1 What would contradict each claim (Table 2)
+
+The caption now gives an X criterion for each claim, or says why this sample cannot supply one. Sterling's starting points were C1, a break-even wage above $75/h, and C3, wide replication by outsiders despite poor documentation, with the instruction not to tune a criterion to avoid an X. None was adjusted after the projects were checked against it.
+
+| Claim | X if … | Result across the ten projects |
+| --- | --- | --- |
+| C1 cost | the break-even wage is above $75/h, so parts cost more than labour across the whole $25–75/h band | None. P5 is closest, at $73/h |
+| C2 replication | No single project can contradict it with these data: that would take a first build that cost less, labour included, than a commercial equivalent, and no project reported commercial prices. Its second half, that only a minority of projects are replicated, fails if most are | None. Three of ten report replication (P6, P8, P10); §5 now says so |
+| C3 documentation | more than one group outside the developers is reported to have built the design, although Table 5 finds none of procurement, building and configuration documented completely. "Wide" is read as more than one outside group, because replication is self-reported and uncounted; "poor" as no ● in the three capabilities a replicator needs before running the design | **P8, C → X.** Several outside groups by its developers' report; Procure, Build and Configure are all ◐ |
+| C4 skills | a team reported that programming or the underlying science, not mechanical or electrical work, was what held it up | None, on the collective report in §7, which each team confirms (ALL-8) |
+| C5 limits | a project offered a user-built substitute for what §8 says should be bought: work under hazardous conditions, or metrology that must be validated or traceable | None. P3 is presented as a Newtonian viscometer, not a rheometer |
+
+Text changed for the X: the Table 2 caption and P8's C3 mark; P8's *Evidence:* sentence; §1 ("complicate or contradict"); a §5 sentence on C2's test across the sample; §6, whose paragraph on the C3 complications now opens "One project contradicts this claim, and one complicates it"; the response letter (Point 2); the cover letter (point 2); the summary of changes; and the checklists (SGB-7, SGB-9, TV-3, the P8 pack).
+
+What follows from it, recorded where it will be acted on:
+
+- P8's X rests on its developers' report of builds by several groups. SGB-7 asks who they are. If fewer than two outside groups are confirmed, P8 goes back to C on C3.
+- The same rule now governs the conditional marks. If TV-3 reports builds of P4 by more than one outside group (course students included), P4 becomes X on C3, not C as the 2026-11-27 note said. The same applies to P1 and P3.
+- §6's paragraph on P8 relies on §1's "documentation, and the support behind it" (item 20 of the pre-submission read, a 2026-11-27 change that Sterling's decision did not name). It is what lets the hypothesis survive the X that Claim 3 takes.
+- P10's C1 mark stays S. It meets the stated criterion, trivially, because software has no parts (item 13 of the read). It was not part of the decision.
+
+### 10.2 Median rebuild time
+
+Recomputed from Table 1. All ten, in hours: 0.5, 3, 10, 10, 10, 24, 30, 100, 300, 480, median **17 h**. Without P10: median **24 h**. Both are now reported, with the reason (P10 is software, so its time is for integrating new hardware, not a rebuild), in the abstract, §1, §5, ESI Note S4 and the summary of changes. §4 and the letters never gave the median, so they did not change. The analysis script prints both medians; both CSVs still reproduce byte for byte.
+
+- Abstract, before: "Median rebuild time is 17 hours." After: "Median rebuild time is 24 hours for the nine hardware projects (17 including software)."
+- To stay within 250 words, two phrases were shortened without changing their meaning: "dominates the cost of a first build" became "dominates first-build cost", and "Before arguing any claim, we state" became "Before arguing, we state". The abstract is 249 words.
+- §5's counts ("eight of the ten … in 100 hours or less, and five in 10 hours or less") still include P10. For the nine hardware projects they are seven and four.
+- The break-even median is $30/h with or without P10 (ESI Note S4 now says so).
+- If P3 is dropped, §5(b) now gives both medians: 27 h for the eight hardware projects, 24 h for all nine.
+
+### 10.4 Script name
+
+`labor_cost_analysis.py` keeps its name.
+
+### 10.5 Figure 8
+
+No agent edits, crops or regenerates the image. Sterling cleans it by hand before submission (new item SGB-17): crop the logo strip, cover the logo on the pipette, relabel it "Pipette". A clean export from the P7 team is helpful, not required, and P7-2 now asks the team only to confirm that the schematic is current. Once the image is edited, the figure sentence in the Acknowledgements and the cover letter ("taken unaltered … apart from resizing") has to change; the replacement wording is in the SIGN-OFF note after the Acknowledgements. A hand-cleaned image stays at about 1842 px wide or less, under the 1960 px that 600 dpi at single-column width needs, so a source-resolution export from the team would still help at the revision stage, when the journal asks for 600 dpi TIFFs.
+
+### 10.6 P3 and the §6 sentence
+
+Unchanged. Whether P3 stays is undecided, so the `[TO SUPPLY]` placeholder and both versions of the text (§5(a) and §5(b)) stay. "Every project in Table 1 has a public repository at submission" is false while P3 has none, and it stays listed as a must-fix before submission: in the comment beside it in the manuscript, and in item 1 of `sign-off-checklist.md` §0.
