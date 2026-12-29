@@ -5,13 +5,13 @@ and Mehrad Ansari to approve or edit**, written 29 December 2026 from public sou
 (listed under each). At most 100 words each. The photos are placeholders.
 
 *Digital Discovery* does not require biographies for Perspectives, and sets no word limit for
-them; other RSC journals allow 100 words per author (Organic & Biomolecular Chemistry, and
-Chemical Science for Reviews). RSC's photo specification: 4 cm wide x 5 cm high for one
+them; Chemical Science allows 200 words for a Perspective biography and 100 for a Review's.
+RSC's photo specification: 4 cm wide x 5 cm high for one
 person, at least 600 dpi (so at least 945 x 1181 pixels), as TIFF, PDF or JPEG
 ([Digital Discovery author guidelines](https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/digital-discovery),
 checked 29 December 2026).
 
-`build/make_biographies.py` turns this file into
+`scripts/make_biographies.py` turns this file into
 [`Author_Biographies.docx`](Author_Biographies.docx) for upload.
 
 ## Sterling G. Baird

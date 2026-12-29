@@ -1,212 +1,247 @@
 # BO Hackathon manuscript: Digital Discovery revision (DD-ART-06-2026-000353)
 
-Prepared 27 November 2026 for [issue 185](https://github.com/vertical-cloud-lab/byu-vcl/issues/185).
-This folder holds the complete revised upload set, built from
+Prepared 27 November 2026 and updated 29 December 2026 for
+[issue 185](https://github.com/vertical-cloud-lab/byu-vcl/issues/185). This folder holds the
+complete revised upload set, built from
 [AC-BO-Hackathon PR 171](https://github.com/AC-BO-Hackathon/ac-bo-hackathon.github.io/pull/171)
-at `8321260` plus the patches in [`patches/`](patches/). It replaces the 8 October set
-(branch `claude/issue-185-20261008-2005`).
+at `8321260` plus the 30 patches in [`patches/`](patches/). It replaces the 27 November set
+(branch `claude/issue-185-20261127-1859`, `8e27023`), which replaced the 8 October set.
 
-## Where it stands
+## Where it stands (29 December 2026)
 
-**The revision has not been submitted**, as far as anything outside the portal shows:
-
-- Gage had not submitted it as of 8 October
-  ([PR 171](https://github.com/AC-BO-Hackathon/ac-bo-hackathon.github.io/pull/171#issuecomment-6049867211)),
-  and Sterling said on 13 October that he would take over the final submission. Nothing on
-  PR 171, its branches, this issue or the hackathon repository has changed since.
-- Crossref has no Digital Discovery record for the paper, and the ChemRxiv preprint
-  (10.26434/chemrxiv-2025-dzh5z) is still version 1 with 125 authors.
-- The editor's own decision letter, with the revision deadline, is not in any repository; only
-  the four referee reports are (AC-BO issue 170). Gage could still see the revision's file list
-  in the portal on 8 October. Whether the deadline has passed can only be checked in ScholarOne.
+- **Not submitted yet.** It goes in as a **Perspective**; the cover letter says so.
+- **New Zenodo version:** draft 25766339 of the AC-BO Hackathon 2024 record, with the reserved
+  DOI **10.5281/zenodo.25766339**, is not published, so the DOI does not resolve yet. Its
+  `ac-bo-hackathon-2024-all-projects.md` already leaves Jiale Shi and Dandan Tang out of project
+  22 (and its creators no longer include them); it still lists `project-22.zip`. The published
+  version, 10.5281/zenodo.20496810, still names both.
+- PR 171 is still at `8321260`.
+- The CRediT statement has been rebuilt and is handled separately, so it is not in this folder.
 
 ## Upload set
 
-Every file below is in this folder. "Replaces" refers to the six files of the original
-submission as listed in the portal on 8 October (screenshot in issue 185).
+"Replaces" refers to the six files of the original submission in the portal (screenshot in
+issue 185). The portal rejects a file with the same name as one already there, so no file
+below reuses a name.
 
 | File | Portal designation | Replaces | Notes |
 | --- | --- | --- | --- |
-| [`cover-letter/cover-letter.docx`](cover-letter/cover-letter.docx) ([PDF](cover-letter/cover-letter.pdf)) | Cover letter field, or a file | Letter_to_Referees_BYU_letterhead_signed_fullpage.docx | **Draft.** Put it on letterhead, fill in the editor's name and the date, sign. Declares the AI use and the authorship change, as RSC requires. |
-| [`response/Response_to_Referees.pdf`](response/Response_to_Referees.pdf) | Response to Referees | (new for the revision) | Every page pointer checked against the PDF below. Also paste or attach in the "Response to Decision Letter" step. |
-| [`manuscript/BO_Hackathon_Manuscript_Revised.pdf`](manuscript/BO_Hackathon_Manuscript_Revised.pdf) | Main Article | BO_Hackathon_Manuscript_Final.pdf | 26 pages, 0 unresolved references or citations. |
-| [`manuscript/BO_Hackathon_Manuscript_Revised_marked_changes.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_marked_changes.pdf) | Revised manuscript with changes marked | (new) | latexdiff against the submitted source (`6d2c616`). The author list is typeset as it stands (latexdiff cannot mark it), so the two removals show only in the cover letter. |
-| [`manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source.zip`](manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source.zip) | LaTeX source files | (new) | Compiles without shell-escape: tested by unzipping into an empty folder. Needs TeX Live 2023 (see below). |
-| [`figures/Fig1.tif`](figures/) to `Fig5.tif` | Figure | (new) | TIFF at 600 dpi or more at print width (8.3 cm for Fig. 1, 17.1 cm for the rest), transparency flattened onto white. Figs. 3 to 5 were upsampled to reach 600 dpi; Fig. 5's source screenshot is only 1660 px wide. |
-| Original ESI + [`esi/ESI_Tables_S1_to_S3_addendum.pdf`](esi/ESI_Tables_S1_to_S3_addendum.pdf) | Supplementary Information | ESI_AC-BO-Hackathon-2024-All-Projects.pdf | **Merge needed**: the original ESI is not in any repository. `pdfunite ESI_AC-BO-Hackathon-2024-All-Projects.pdf ESI_Tables_S1_to_S3_addendum.pdf ESI_revised.pdf`. The addendum holds Table S1 (categories), S2 (repository status) and S3 (the full URL behind every Table III link). If the original already numbers tables S1 to S3, renumber. |
-| [`toc/TOC_entry.tif`](toc/TOC_entry.tif) + [`toc/TOC_entry.docx`](toc/TOC_entry.docx) | Table of Contents Entry | TOC_entry.pdf | 8.0 x 2.7 cm at 600 dpi (the journal's maximum is 8 x 4 cm). The 202-character text is a draft; keep the June text if you prefer it (250 characters maximum). |
-| [`das/Data_Availability_Statement.docx`](das/Data_Availability_Statement.docx) | Data Availability Statement | Data_Availability_Statement.docx | The statement changed, so the old file is out of date. Same text as the manuscript. |
-| Author contributions (CRediT) without Jiale Shi and Dandan Tang | Other | Author_Contributions_CRediT.pdf | **Not built**: its source is in no repository. See blockers. |
+| [`cover-letter/cover-letter.docx`](cover-letter/cover-letter.docx) ([PDF](cover-letter/cover-letter.pdf)) | Cover letter field, or a file | Letter_to_Referees_BYU_letterhead_signed_fullpage.docx | **Draft.** Letterhead, editor's name, date, signature, and the bracketed authorship check. Says it goes in as a Perspective; declares the AI use and the authorship change. |
+| [`response/Response_to_Referees.pdf`](response/Response_to_Referees.pdf) | Response to Referees | (new) | 6 pages. Every page pointer checked against the manuscript PDF on 29 December. |
+| [`manuscript/BO_Hackathon_Manuscript_Revised.pdf`](manuscript/BO_Hackathon_Manuscript_Revised.pdf) | Main Article | BO_Hackathon_Manuscript_Final.pdf | 26 pages, 0 unresolved references or citations. "Main Article" is the portal's name for the main file. |
+| [`manuscript/BO_Hackathon_Manuscript_Revised_marked_changes.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_marked_changes.pdf) | Revised manuscript with changes marked | (new) | 28 pages, latexdiff against the submitted source (`6d2c616`). The author list is typeset as it stands (latexdiff cannot mark it), so the two removals show only in the letters. |
+| [`manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source.zip`](manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source.zip) | LaTeX source files | (new) | Unzipped into an empty folder and compiled with plain `pdflatex`/`bibtex`: 26 pages, 0 errors, 0 unresolved. Needs TeX Live 2023 (see below). |
+| [`figures/Fig1.tif`](figures/) to `Fig5.tif` | Figure | (new) | Unchanged since 27 November. TIFF at 600 dpi or more at print width. |
+| [`esi/ESI_AC-BO-Hackathon-2024-All-Projects_Revised.pdf`](esi/ESI_AC-BO-Hackathon-2024-All-Projects_Revised.pdf) | Supplementary Information | ESI_AC-BO-Hackathon-2024-All-Projects.pdf | **One complete ESI**, 20 pages: the Zenodo record's summary of all 45 projects (pages 1 to 14), then ESI Tables S1 (page 15), S2 (16) and S3 (18). `project-22.zip` left out (see the switch below). |
+| [`toc/TOC_entry_revised.tif`](toc/TOC_entry_revised.tif) + [`toc/TOC_entry_revised.docx`](toc/TOC_entry_revised.docx) | Table of Contents Entry | TOC_entry.pdf | Renamed only. 8.0 x 2.7 cm at 600 dpi; the 202-character text is in [`toc/TOC_text.txt`](toc/TOC_text.txt). |
+| [`das/Data_Availability_Statement_Revised.docx`](das/Data_Availability_Statement_Revised.docx) | Data Availability Statement | Data_Availability_Statement.docx | Generated from the manuscript's Data availability section, so the two match ([text](das/Data_Availability_Statement.txt)). |
+| [`biographies/Author_Biographies.docx`](biographies/Author_Biographies.docx) | Other (or as the editor asks) | (new) | **Draft** biographies of Sterling G. Baird and Mehrad Ansari, 99 words each, with marked photo placeholders. Sources in [`author-biographies.md`](biographies/author-biographies.md). |
+| CRediT statement | Other | Author_Contributions_CRediT.pdf | Rebuilt and handled separately. |
 
-## What changed since the 8 October set
+## What changed on 29 December
 
-The 8 October set was `8321260` as it stood. These changes are in [`patches/`](patches/)
-(apply on PR 171 with `git am --keep-cr`, since `process_spreadsheet.py` has CRLF line endings;
-see step 5 below), and every PDF above was rebuilt from them.
+1. **New Zenodo DOI.** 10.5281/zenodo.20496810 is now 10.5281/zenodo.25766339 in the
+   manuscript, both copies of the data availability statement, the cover letter, the response
+   letter and the ESI.
+2. **Project 22.** Its repository was private or removed when checked, and the link carried a
+   GitHub username. Table III, ESI Table S2 and ESI Table S3 now say "repository no longer
+   available" instead of linking it (one list in `process_spreadsheet.py` feeds all three), and
+   ESI Table S2 says why. In the ESI, project 22's team leads are Qianxiang Ai and Christoph
+   Griehl. The project, its summary and its video link stay. Section IV says 42 projects "had"
+   a repository rather than "link to" one, and the Table V caption likewise; the counts are
+   unchanged. The marked-up PDF shows the old GitHub icon as removed without its old link.
+3. **One complete ESI** (`latex/esi.tex`, built by `scripts/make_esi.sh` in the AC-BO
+   repository). Part 1 is `ac-bo-hackathon-2024-all-projects.md` from Zenodo draft 25766339,
+   copied unchanged into `latex/esi_all_projects.md` (md5 `95239c20d863e18364cd39f941a29d7f`, the
+   same as the draft's file; the draft itself was only read) and converted with pandoc. Part 2
+   is ESI Tables S1 to S3. The original ESI had no numbered tables, so nothing was renumbered.
+   - **The `project-22.zip` switch:** `PROJECT22_ZIP=1 scripts/make_esi.sh` keeps it in the file
+     listing and in project 22's entry, as in the draft; the default, `0`, leaves it out. Use
+     whichever matches the version you publish, and if it drops the zip, make the same edit to
+     the record's markdown so the ESI and the record agree.
+   - The build adds "GitHub: repository no longer available" to project 22's entry (every other
+     entry has a GitHub line) and fails if the markdown changes in a way it does not expect.
+4. **Perspective.** The cover letter says in one sentence that it goes in as a Perspective, and
+   says "manuscript" where it said "the article". Nothing else called it a Paper or an article
+   type. RSC's requirements are checked in the next section.
+5. **CRediT** is off the open items.
+6. **File names:** none of the three names the portal already holds is reused.
+7. **Checks:** every PDF, docx, figure and the source zip searched ([results](#search-results));
+   the zip compiled from an empty folder; every page pointer in the response letter rechecked
+   (one corrected: the Acknowledgements run onto page 22, where Özkan's name is); the 30 patches
+   applied to a fresh `8321260` checkout and reproduce the build tree exactly.
 
-1. **Referee 4, point 3 (datasets).** The fix written for AC-BO issue 176 (`0258d7a`) sat on an
-   unmerged branch, so the 8 October set still had the stopgap reply, which pointed to a
-   "future work section" that does not say what the reply claimed. Ported: thirteen summaries
-   name their data source, Section IV gains a data-provenance paragraph, and the reply now
-   points to them.
-2. **RSC's AI policy.** RSC requires generative-AI use to be declared in the cover letter and,
-   with model names, in the Acknowledgements when there is no methods section
+## RSC requirements for a Perspective
+
+From the [Digital Discovery author guidelines](https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/digital-discovery),
+checked 29 December 2026.
+
+| Requirement | What the guidelines say | This submission |
+| --- | --- | --- |
+| Article type | "Perspectives present an authoritative state-of-the-art account of a research field." Nothing says they are invited only, and nothing covers changing type at revision. | **Needs the editor.** The ID is an article ("ART") ID; ask the office to accept it as a Perspective. The ID may change. The 2023 LLM hackathon paper (reference 3, 53 authors) appeared in this journal as a Perspective (10.1039/D3DD00113J). |
+| Length | No limit for Perspectives (only Communications and Opinions have one). | About 12,700 words from the Introduction to Conflicts of interest, 8,500 of them the 45 project summaries; 26 pages; 113 references. Met, but long: Energy & Environmental Science, for one, asks for 5,000 to 10,000 words of text in a Perspective, and the editor could ask for the summaries to move to the ESI. |
+| Biographies | Not required by Digital Discovery, and no word limit. Photos "4 cm wide x 5 cm high (individual photograph)", "minimum 600 dpi", "TIFF, PDF or JPEG". | **Not met yet:** two drafts here, 99 words each (Chemical Science allows 200 words for a Perspective biography and 100 for a Review's); photos missing (at least 945 x 1181 px). |
+| Data availability | "A data availability statement (DAS) is required to be submitted alongside all articles." Journal rule: "Referees must have access to the code and data during the peer-review process." | Statement present, after Conflicts of interest. **Not met until the Zenodo version is published:** the reserved DOI does not resolve, so referees could not reach the code. |
+| Code DOIs | "DOIs for both the most recent and archived versions of the software or code" go in the DAS at acceptance. | Planned: the DAS promises a snapshot of the hackathon repository at acceptance. |
+| Abstract | "around 50 to 250 words" | 184 words. Met. |
+| TOC entry | Required at revision; at most 8 cm x 4 cm, TIFF at 600 dpi or more; text "1-2 sentences long, using a maximum of 250 characters". | 8.0 x 2.7 cm at 600 dpi; one sentence, 202 characters. Met. |
+| More than ten co-authors | The corresponding author must give the editor each co-author's contribution. | The CRediT statement, handled separately. |
+| AI and LLM use | Declare AI tools in the Acknowledgements; for LLMs give the model identifier and generation date, and "Provide log files that include the inputs and outputs used in their study." | Declared, with models and dates. **Inputs not archived:** the summarization prompt and transcripts (Mehrad). |
+| Corresponding authors | Two are allowed; name them on the first page and in the cover letter. A different present address goes in a footnote. | Both named. **Check:** Mehrad Ansari's own site says he moved to Lila Sciences in June 2025, but the manuscript gives only the Acceleration Consortium and a utoronto.ca address. |
+
+## Search results
+
+`scripts/search_upload_set.py` searched the text, the link targets and the metadata of every
+PDF, the XML of every docx, every file in the source zip, and (by OCR) every figure and image,
+for the two names (full names, initials and first names alone), the GitHub username behind
+project 22's old link (and Dandan Tang's handle and Jiale Shi's e-mail name), and the old DOI.
+Full output, with the context of every match: [`search-results.md`](search-results.md).
+
+| File | Jiale Shi | Dandan Tang | Username | Old DOI |
+| --- | --- | --- | --- | --- |
+| cover letter (docx and PDF) | 1 | 1 | 0 | 0 |
+| response letter | 1 | 1 | 0 | 0 |
+| manuscript PDF | 1 | 0 | 0 | 0 |
+| marked-up PDF | 1 | 0 | 0 | 3 |
+| source zip | 1 | 0 | 0 | 0 |
+| ESI, DAS, TOC, biographies, Figs. 1 to 5 | 0 | 0 | 0 | 0 |
+
+- **Cover letter and response letter:** the authorship notes, as intended.
+- **Manuscript, marked-up PDF and source zip, "J. Shi":** reference 3, Jablonka et al. 2023,
+  *14 examples of how LLMs can transform materials science and chemistry* (Digital Discovery),
+  lists Jiale Shi among that paper's authors. This is their published co-authorship of a cited
+  paper, not an authorship of this one, and was left as it is. If it should go, the entry's
+  author list in `latex/references.bib` could be shortened to "et al.", but references
+  elsewhere in the manuscript list every author.
+- **Marked-up PDF, old DOI:** the submitted version's sentence ("archived on Zenodo at
+  10.5281/zenodo.20496810"), shown as deleted, and its two link targets. That is what a
+  marked-up file is for; the revised text cites only the new DOI.
+- Yifeng (Oliver) Tang and Shi Xuan Leong are still in the manuscript and the ESI, and two
+  cited authors with similar first names (Jiale Y. Wang, Jialei Wang) were not counted.
+- Not in the upload set, but public: patches 0006 and 0020 (27 November) add the old project 22
+  rows with the username, and 0026 removes them, so the username is in `patches/`. The AC-BO
+  repository's project 22 page and registration CSV still name both people and link the
+  repository.
+
+## What still needs a person
+
+In roughly this order:
+
+1. **Publish the new Zenodo version (Sterling)** before submitting, so the DOI resolves and
+   referees can reach the code. Decide `project-22.zip` first: if the version keeps it, rebuild
+   the ESI with `PROJECT22_ZIP=1`; if it drops it, make the same edit to the record's markdown.
+2. **Check the revision is still open and ask about the type (Sterling).** In ScholarOne, find
+   DD-ART-06-2026-000353 and its due date (Gage submitted the original, so the draft may be in
+   his Author Center). Ask DigitalDiscovery-rsc@rsc.org to accept the revision as a Perspective.
+3. **Authorship change (Sterling).** Remove Jiale Shi and Dandan Tang in the portal's author
+   step, and send the e-mail in [`authorship-change-email.md`](authorship-change-email.md) with
+   their requests. RSC needs every author's agreement, and the office may send a form.
+4. **Biographies (Sterling, Mehrad Ansari).** Approve or edit the two drafts and supply the
+   photos (4 x 5 cm, 600 dpi or more). Mehrad: confirm your current affiliation; if you have
+   moved, add a present-address footnote and use a corresponding e-mail you still read.
+5. **Read and approve the AI statement (Sterling)** in the Acknowledgements and the cover
+   letter: the models, whether anyone checked the Table IV assignments by hand, and the dead
+   ChatGPT link in the abstract's source comment.
+6. **Cover letter (Sterling):** letterhead, editor's name, date, signature, and the bracketed
+   check in the authorship paragraph. Do not mention the invitation in the letter; RSC wants
+   that in the submission form only.
+7. **Participant spreadsheet (Sterling).** `AC-bo-hackathon-2024.csv` in the public AC-BO
+   repository holds 131 participants' e-mail and postal addresses, and the Data availability
+   statement sends referees to that repository.
+8. **Apply the patches to PR 171 (Sterling)**, so the repository matches what is uploaded. On
+   `copilot/address-dd-reviewer-feedback`:
+   `git am --keep-cr docs/bo-hackathon-submission/patches/*.patch`, then
+   `sed -i 's/Los Angles/Los Angeles/g; s/Departmentt/Department/' latex/authors-hardcoded.tex`
+   (two affiliation typos kept out of the patches, because that file's context lines carry
+   co-authors' personal e-mail addresses).
+9. **Decisions on project 22 (Sterling)**, none blocking: its video, linked from Table III and
+   ESI Table S3, is on Jiale Shi's own YouTube channel; the hackathon website's project 22 page,
+   which Table III's caption points to, still lists both people as team leads with their GitHub
+   handles and links the removed repository; and reference 3 above.
+10. **Summarization prompt and inputs (Mehrad Ansari)**, to archive with the raw outputs (the
+    journal asks for LLM log files with inputs and outputs). Without them, say in the letter
+    that the prompt was not kept.
+11. **Upload** the files in the table above, update the abstract in the form, check
+    ScholarOne's built PDF, and submit.
+
+Still open from 27 November, none blocking: Fig. 1 may need "Adapted from ref. 2 (CC BY 4.0)"
+in its caption; authors employed by Merck KGaA, which develops BayBE, under conflicts of
+interest; and a Zenodo snapshot of the AC-BO repository at acceptance.
+
+## Changes in the 27 November set
+
+The 8 October set was `8321260` as it stood. Patches 0001 to 0025 changed:
+
+1. **Referee 4, point 3 (datasets).** The fix for AC-BO issue 176 (`0258d7a`) sat on an
+   unmerged branch, so the 8 October reply pointed to a "future work section" that did not say
+   what it claimed. Ported: thirteen summaries name their data source, Section IV gains a
+   data-provenance paragraph, and the reply points to them.
+2. **RSC's AI policy.** Generative-AI use is declared in the cover letter and, with model
+   names, in the Acknowledgements
    ([author responsibilities](https://web.archive.org/web/20261013084246/https://www.rsc.org/publishing/journals/processes-and-policies/author-responsibilities)).
-   Nothing declared it, although Claude and Copilot drafted much of the revision, Edison
-   proposed the Table IV classification and Claude compiled the Section VI cohort review.
-   Drafted in both places for Sterling to check.
-3. **Numbers that changed with the author list.** Section VI said "126 paper co-authors";
-   recounted for the 124 current authors from the same evidence file: 73 students, 94 with a
-   visible output, 56 of the students (percentages unchanged: 59, 76, 77). Nine faculty moves
-   became eight (Toledo was Jiale Shi's).
-4. **References** (Crossref check, [`reference-check.md`](reference-check.md)). Three DOIs were
-   wrong (Szymanski 2023 resolved to a paper on the yeast interactome; Aldeghi 2022 and Graff
-   2021 did not resolve), seven author lists were wrong, four preprints have since been
-   published, 27 DOIs were missing, five works printed twice under two keys, BayBE was cited as
-   a GitHub repository although it now has a Digital Discovery paper, and two sentences cited
-   *Sustainable concrete via Bayesian optimization* for acquisition optimization where Ament et
-   al.'s *Unexpected improvements to expected improvement* was meant. All fixed.
+3. **Numbers that changed with the author list:** Section VI recounted for 124 authors (73
+   students, 94 with a visible output, 56 of the students; percentages unchanged); nine faculty
+   moves became eight.
+4. **References** checked against Crossref ([`reference-check.md`](reference-check.md)): three
+   wrong DOIs, seven wrong author lists, four preprints since published, 27 missing DOIs, five
+   duplicates, BayBE cited as its paper, and Ament et al. cited where *Sustainable concrete via
+   Bayesian optimization* had been cited by mistake.
 5. **Table III and Table V.** Table III linked project 15 to project 13's repository; links now
-   come from the project pages. Project 22's repository was deleted after July, so Table V is
-   now 19 MIT and 5 inaccessible, checked 27 November.
-6. **ESI Tables S2 and S3 (new).** S2 gives the license, README, dependency files and last push
-   of every project's repository: the documentation, dependency and maintenance part of
-   Referee 1's request that was still open, and the evidence for Referee 4's point 2. S3 prints
-   the full URL behind every link icon in Table III, for printed copies (Referee 4, minor 11);
-   the links that sat behind words in the Table II, Fig. 3 and Fig. 4 captions are now
-   printed URLs. Tracking parameters were stripped from the Table III links; one LinkedIn link carried
-   the sharer's member token.
-7. **Presentation:** Data availability now sits after Conflicts of interest with full URLs
-   (RSC's rule); the follow-up papers in Section VI are numbered references instead of opaque
-   links (Referee 4, minor 11); Gavel and the Crowd-BT model it implements are cited; the
-   summaries' generation date is given (January 2025); the abstract mentions the synthesis;
-   accented names (Özkan, Šošić, Lála) now extract correctly, which the ligature fix alone had
-   not done; Scientific lessons covers batch size and overhead, the two items on Referee 1's
-   list it had skipped.
-
-8. **Found by an independent second-round read** (a fresh agent reading the revision cold, as
-   the four referees and the editor), and fixed: Table I gave the ninth-place project as 43
-   (it is 45, as everywhere else, and this was already wrong in the submitted version); the
-   participants came from **five** continents, not four (Fig. 2 includes Algeria, Ghana and
-   Australia); project 43 also had no video, so seven projects, not six, and four summaries
-   lacked the no-video note Section III promises; Scientific lessons cited project 1 for "little
-   advantage over random search" although its BoTorch arm beat random (project 23 is the
-   case), and now ties each strength to a project and states the one direct noise test, which
-   the reply to Referee 3 points to; Section IV claimed mixed teams "appeared to be an asset",
-   which the reply to Referee 2 says was not measured; chemical formulas printed as
-   "Al_2O_3"; three summaries still had model phrasing ("not provided in the given context");
-   the hackathon definition quoted in the introduction had no source (it is GitHub's
-   hackathon guide); LinkedIn links in Table III carried a member tracking token; the reply to
-   Referee 4's consent question (point 13) did not answer it.
+   come from the project pages. Table V: 19 MIT and 5 inaccessible, checked 27 November.
+6. **ESI Tables S2 and S3 (new):** repository status per project (Referee 1's documentation,
+   dependency and maintenance request; Referee 4's point 2), and the full URL behind every
+   Table III icon (Referee 4, minor 11).
+7. **Presentation:** Data availability after Conflicts of interest with full URLs; follow-up
+   papers in Section VI as numbered references; Gavel and Crowd-BT cited; the summaries'
+   generation date; accented names extract correctly; Scientific lessons covers batch size and
+   overhead.
+8. **From an independent second-round read:** Table I's ninth place is project 45; five
+   continents, not four; seven projects without video; project 23, not 1, is the case of little
+   advantage over random search; mixed teams not claimed as an asset; formulas; model phrasing
+   in three summaries; the hackathon-definition quote sourced; LinkedIn tracking tokens removed;
+   the consent question (R4.13) answered.
 
 The full mapping from each referee point to the revision is in
 [`point-by-point-check.md`](point-by-point-check.md).
 
-## What Sterling or Gage has to do
-
-In this order:
-
-1. **Check the revision is still open (Sterling).** In ScholarOne (Digital Discovery Author
-   Center), find DD-ART-06-2026-000353 under "Revised Manuscripts in Draft" or "Manuscripts
-   with Decisions" and read the due date. Gage submitted the original, so the draft may be in
-   **his** Author Center: either he submits, or the editorial office moves it to Sterling. If
-   the deadline has passed, ask DigitalDiscovery-rsc@rsc.org to reopen it.
-2. **Authorship change (Sterling).** Send the e-mail in
-   [`authorship-change-email.md`](authorship-change-email.md) with the two authors' requests
-   attached, before uploading. RSC requires every author, including those removed, to agree,
-   and the office may send a form.
-3. **CRediT statement (Gage).** Regenerate `Author_Contributions_CRediT.pdf` without Jiale Shi
-   and Dandan Tang. Referee 4 reported mangled names in this file too ("Gri ths", "LÆla"), and
-   the response letter now says it was regenerated, so export with embedded fonts and check
-   that copying "Griffiths", "Özkan", "Šošić" and "Lála" out of the PDF works.
-4. **Read and approve the AI statement (Sterling)** in the Acknowledgements and the cover
-   letter. Confirm: the models (Claude Opus 5 and Fable 5 per the AC-BO workflow file, Claude
-   Opus 5.5 for this round, the Copilot coding agent, Edison), whether anyone checked the
-   Table IV assignments by hand (if so, add "and checked by the authors" to the ESI wording),
-   and what the
-   ChatGPT share link in the abstract's source comment was for (the link is dead; if ChatGPT
-   wrote text, add it to the statement).
-5. **Apply the patches to PR 171 (Sterling)**, so the repository matches what is uploaded. On
-   `copilot/address-dd-reviewer-feedback`:
-   `git am --keep-cr docs/bo-hackathon-submission/patches/*.patch`, then
-   `sed -i 's/Los Angles/Los Angeles/g; s/Departmentt/Department/' latex/authors-hardcoded.tex`
-   (two affiliation typos, kept out of the patches because that file's context lines carry
-   co-authors' personal e-mail addresses). Tested: the 25 patches plus that command reproduce
-   the tree the PDFs were built from, exactly. Or ask `@claude` on PR 171 to do it.
-6. **Fix the participant spreadsheet before reviewers follow the new link (Sterling).**
-   `AC-bo-hackathon-2024.csv` in the public AC-BO repository holds 131 participants' e-mail
-   addresses and postal addresses, and the Data availability statement now sends reviewers
-   to that repository. Table III only needs the project and link columns. Dropping the e-mail
-   and address columns takes minutes; whether to purge them from the history is a separate
-   call.
-7. **Merge the ESI (Gage or Sterling):** original ESI followed by the S1 to S3 addendum.
-8. **Cover letter (Sterling):** letterhead, editor's name, date, signature. Do not mention the
-   invitation in the letter; RSC wants that in the submission form only.
-9. **Upload** the files in the table above, update the abstract in the form (it changed), remove
-   the two authors in the author step if the system allows it, check ScholarOne's built PDF,
-   and submit.
-
-## Still open, with owners
-
-| Item | Owner | Blocks submission? |
-| --- | --- | --- |
-| Revision still open in ScholarOne, and whose account holds it | Sterling (Gage if the draft is his) | yes |
-| Editorial approval of the authorship change | Sterling; Jiale Shi and Dandan Tang may have to confirm | yes |
-| New CRediT statement | Gage | yes |
-| Approve the AI statement; ChatGPT link; who checked Table IV | Sterling | yes |
-| Participant e-mails and addresses in the public CSV | Sterling | should be done first |
-| Merge the original ESI with Tables S1 to S3 | Gage or Sterling | yes |
-| The summarization prompt (and transcripts if kept), to archive with the raw outputs. The journal's LLM policy asks for input and output logs, and Referee 4 raised reproducibility. Without it, say in the letter that the prompt was not retained | Mehrad Ansari | no, but the data reviewer may come back on it |
-| Fig. 1 is a DoE vs BO plot credited to ref. 2 (Baird and Sparks, STAR Protocols 2023, CC BY 4.0). If it is taken from that paper, add "Adapted from ref. 2 (CC BY 4.0)" to the caption | Sterling | no, but production will ask |
-| Project 22: Jiale Shi deleted the repository and withdrew; decide whether its summary and Table III row stay as they are | Sterling | no |
-| Zenodo snapshot of the AC-BO repository, DOI into Data availability | Sterling, at acceptance | no (journal requires it at acceptance) |
-| Competing interests: authors employed by Merck KGaA, which develops BayBE (discussed in the paper). The submission declared none; RSC may ask | Sterling | no |
-
 ## What referees may still come back on
 
-From the same independent read, not fixed because they need a decision or material only the
-authors have:
-
-1. **The summarization prompt and inputs.** Digital Discovery's LLM policy asks for input and
-   output logs. The outputs are archived; the prompt and transcripts are not (Mehrad).
+1. **The summarization prompt and inputs** (see item 10 above).
 2. **Classification criteria.** Table IV's categories were proposed by an AI agent and are not
    defined beyond "mature software"; the first-place project (23) and two projects that became
-   papers (15, 36) are "preliminary concept". Referee 1 may ask for definitions and who checked.
+   papers (15, 36) are "preliminary concept".
 3. **Consent and ethics beyond Figs. 4 and 5:** the per-person review in Section VI lives in a
    public GitHub comment; Fig. 3 contains third-party thumbnails and logos; Table III uses brand
-   icons; RSC figures should not carry logos.
-4. **Confidentiality:** the referee reports are quoted in full in public AC-BO issue 170, and
-   the AI statement says the prompts are those threads. Worth deciding whether that issue
-   should stay public before the editor reads the statement.
-5. **Counts that need a list:** "roughly 19 of the 45 projects" continued, and "6 of 45 (8 under
-   a broader definition)" used LLMs. Listing them in the ESI would close the question.
-6. **Affiliations:** a few duplicate institution names, ETH Zurich and EPFL merged in one, and a
-   DTU affiliation with an Athens address. Production will query them; Gage can fix them in
-   `latex/authors-hardcoded.tex`.
-
-## Realistic submission date
-
-**Friday 4 December 2026**, if ScholarOne still has the revision open and the editorial office
-approves the authorship change by e-mail. That leaves Monday to Wednesday for Gage's CRediT
-statement and the ESI merge and for Sterling to approve the AI statement and send the
-authorship e-mail, and Thursday to upload. If the deadline has lapsed and has to be reopened,
-add the office's turnaround: about **11 December**. If the office wants a signed form from all
-124 authors, expect January 2027, since RSC's offices slow down over the holidays.
+   icons.
+4. **Confidentiality:** the referee reports are quoted in full in public AC-BO issue 170.
+5. **Counts that need a list:** "roughly 19 of the 45 projects" continued, and "6 of 45 (8
+   under a broader definition)" used LLMs.
+6. **Affiliations:** duplicate institution names, ETH Zurich and EPFL merged in one, and a DTU
+   affiliation with an Athens address.
 
 ## How this was built
 
-- Manuscript, latexdiff and ESI: `texlive/texlive:TL2023-historic` in Docker, the same TeX Live
-  generation as every earlier build of this paper. TeX Live 2024 and 2025 cannot build it:
-  `revtex4-2` (2022/06/05, still the current release) replaces internals of the `array`
-  package that `array` v2.6 rewrote, so every table with array-style columns stops with
-  "Extra \or" (checked in both). The zip's README says so; on Overleaf, pick TeX Live 2023.
-- `latexmk -f` is still needed for the original 8321260 tree because three `.bib` entries carry
-  `language = {en}`; the patches fix the entries, so the build now exits cleanly.
-- Source zip: the two shell-escape pipes are replaced with their output; only the files the
-  build reads are included, so no participant spreadsheet, no `edison_output/` and no unused
-  `latex/authors.tex`, and the commented-out personal e-mail addresses in the author file are
-  dropped (only the two printed corresponding-author addresses remain). Unzipped into an
-  empty folder and compiled with plain `pdflatex`/`bibtex`: same 26 pages and the same text as
-  the manuscript PDF (one word breaks differently at a line end).
-- Figures: lossless TIFF (Deflate), RGB, white background, resolution tag set to the print width.
-- Response letter: `scripts/make_response_letter.sh` (pandoc), as before.
+- **Manuscript, latexdiff and ESI:** `texlive/texlive:TL2023-historic` in Docker. TeX Live 2024
+  and 2025 cannot build the manuscript: `revtex4-2` (2022/06/05, still current) replaces
+  internals of `array` that `array` v2.6 rewrote, so every table with array-style columns stops
+  with "Extra \or". The manuscript: `latexmk -pdf -shell-escape main.tex`. The marked-up PDF:
+  `scripts/make_latexdiff.sh`. The ESI: `scripts/make_esi.sh` (pandoc 3 for Part 1, on the
+  runner, then `pdflatex esi.tex` twice in the image).
+- **Source zip:** [`scripts/make_source_zip.sh`](scripts/make_source_zip.sh) lays out the source
+  with [`make_source_tree.py`](scripts/make_source_tree.py) (the two shell-escape pipes replaced
+  with their output; only the files the build reads; the commented-out personal e-mail
+  addresses dropped, leaving the two printed corresponding-author addresses), compiles it once
+  for `main.bbl`, zips it, then unzips it into an empty folder and compiles it there with plain
+  `pdflatex`/`bibtex`. The same script reproduces the 27 November zip exactly from the 27
+  November tree. The clean build has the same 26 pages and the same text as the manuscript PDF;
+  a few lines on pages 8 and 9 break differently, because TeX typesets the inlined text very
+  slightly differently from text read through a pipe.
+- **Response letter:** `scripts/make_response_letter.sh` in the AC-BO repository (pandoc), with
+  `pdflatex` in the same image.
+- **Cover letter:** [`scripts/make_cover_letter.sh`](scripts/make_cover_letter.sh) (pandoc).
+- **Data availability statement:** [`scripts/make_das.py`](scripts/make_das.py) takes the
+  section from `main.tex`.
+- **Biographies:** [`scripts/make_biographies.py`](scripts/make_biographies.py).
+- **Search:** [`scripts/search_upload_set.py`](scripts/search_upload_set.py).
+- **Figures:** lossless TIFF (Deflate), RGB, white background, resolution tag set to the print
+  width (27 November, unchanged).

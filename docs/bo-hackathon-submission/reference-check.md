@@ -256,6 +256,10 @@ The task describes inline `\href` links. In the snapshot those sentences now cit
 | current | anker_autonomous_2026 | "Autonomous synthesis of nanoparticles with target scattering patterns" / ACS Nano, 2026 | 10.1021/acsnano.5c15488: "Autonomous Synthesis of Nanoparticles with Target Scattering Patterns", ACS Nano, issued 2026, print 2026 | title matches; journal matches; year matches |
 | other DOI link in current main.tex | 10.5281/zenodo.20496810 | (no title in the sentence) | 10.5281/zenodo.20496810: "AC-BO Hackathon 2024 - All Projects", Zenodo, issued 2024 | resolves (DataCite record exists) |
 
+**29 December 2026:** main.tex now cites the new version of that record,
+10.5281/zenodo.25766339. That DOI is reserved on an unpublished Zenodo draft and resolves only
+once the version is published; the row above records the 27 November check.
+
 ## 10. Changes in the fixed bib files
 
 Only high-confidence, registry-backed changes to cited entries were applied; keys are unchanged and untouched entries are byte-identical (see `bib.diff`). The fixes are in the patch series (patch "References checked against Crossref and DataCite").
