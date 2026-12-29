@@ -269,8 +269,13 @@ the raw AI-drafted summaries, are in the repository listed under Data availabili
   added, duplicate entries merged, and preprints since published cited in their published form.
 - Table I's ninth-place entry is project 45 (it said 43); Table V was rechecked in November 2026;
   and Table III's link for project 15 now points to its own repository.
+- Project 22's repository is no longer available, so Table III (page 7) and ESI Tables S2 and S3
+  say so instead of linking it.
 - Project 43 also had no video, so Section III now counts seven such projects, and each of their
   summaries says so.
 - Participants came from five continents, not four: Fig. 2 includes Algeria, Ghana and Australia.
-- Data availability follows Conflicts of interest and lists the material behind each analysis
+- Data availability follows Conflicts of interest, lists the material behind each analysis, and
+  cites the new version of the Zenodo archive of the project code, 10.5281/zenodo.25766339
   (page 21).
+- The ESI is now a single document: the Zenodo record's summary of all 45 projects, followed by
+  ESI Tables S1 to S3.

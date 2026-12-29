@@ -1,0 +1,55 @@
+From 41376e3755bc63f2f6c1965aff2f01bdec02fd64 Mon Sep 17 00:00:00 2001
+From: "claude[bot]" <41898282+claude[bot]@users.noreply.github.com>
+Date: Tue, 29 Dec 2026 19:32:09 +0000
+Subject: [PATCH 29/30] latexdiff: unlink the baseline's GitHub icon where
+ Table III now says the repository is no longer available
+
+The marked-up PDF would otherwise keep the old project 22 URL, which named
+a former author's account, in a link annotation.
+---
+ scripts/make_latexdiff.sh | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/scripts/make_latexdiff.sh b/scripts/make_latexdiff.sh
+index c5377d9..85a5e69 100755
+--- a/scripts/make_latexdiff.sh
++++ b/scripts/make_latexdiff.sh
+@@ -132,6 +132,35 @@ PY
+ flatten "$OLD_TREE" "$BUILD/old-main.tex" 1
+ flatten "$REPO_ROOT" "$BUILD/new-main.tex" 0
+ 
++# Where Table III now says "repository no longer available" (project 22), the
++# baseline's GitHub icon is kept but unlinked, so the struck-out icon in the
++# marked-up PDF does not carry the old URL (it named a former author's account).
++python3 - "$BUILD/old-main.tex" "$BUILD/new-main.tex" <<'PY'
++import re
++import sys
++from pathlib import Path
++
++old_path = Path(sys.argv[1])
++old, new = old_path.read_text(encoding="utf-8"), Path(sys.argv[2]).read_text(encoding="utf-8")
++gone = set(re.findall(r"^(\d+) & .*repository no longer available.*$", new, re.MULTILINE))
++GH = re.compile(r"\\href\{https://github\.com/[^{}]*\}\{\\faGithub\}")
++count = 0
++
++
++def unlink(m):
++    global count
++    if m.group(1) not in gone:
++        return m.group(0)
++    row, n = GH.subn(r"\\faGithub", m.group(0))
++    count += n
++    return row
++
++
++old = re.sub(r"^(\d+) & .*$", unlink, old, flags=re.MULTILINE)
++old_path.write_text(old, encoding="utf-8")
++print(f"baseline: {count} GitHub link(s) unlinked for projects {sorted(gone, key=int)}")
++PY
++
+ echo "==> running latexdiff"
+ latexdiff --encoding=utf8 --append-safecmd="gls,Gls,cref,Cref,zenodolink,orcidlink" \
+     "$BUILD/old-main.tex" "$BUILD/new-main.tex" > "$BUILD/main-diff.tex"
+-- 
+2.56.1
+
