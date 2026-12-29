@@ -1,0 +1,235 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 150577.8,
+  "cpu_seconds": 150448.3,
+  "loadavg_start": [
+   1.28,
+   1.19,
+   1.13
+  ],
+  "loadavg_end": [
+   1.2,
+   1.18,
+   1.12
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 0.0,
+    "cpu_seconds": 14765.4,
+    "wall_seconds": 14788.2,
+    "to_day": 261.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 261.0,
+    "cpu_seconds": 15409.0,
+    "wall_seconds": 15414.2,
+    "to_day": 290.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 290.0,
+    "cpu_seconds": 14764.9,
+    "wall_seconds": 14769.4,
+    "to_day": 310.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 310.0,
+    "cpu_seconds": 3680.9,
+    "wall_seconds": 3682.3,
+    "to_day": 314.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 314.0,
+    "cpu_seconds": 4313.4,
+    "wall_seconds": 4315.0,
+    "to_day": 320.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 320.0,
+    "cpu_seconds": 5156.3,
+    "wall_seconds": 5158.4,
+    "to_day": 323.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 323.0,
+    "cpu_seconds": 2012.8,
+    "wall_seconds": 2013.6,
+    "to_day": 325.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 325.0,
+    "cpu_seconds": 4128.2,
+    "wall_seconds": 4131.7,
+    "to_day": 328.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 328.0,
+    "cpu_seconds": 6112.4,
+    "wall_seconds": 6119.6,
+    "to_day": 330.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 330.0,
+    "cpu_seconds": 4269.1,
+    "wall_seconds": 4273.3,
+    "to_day": 334.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 334.0,
+    "cpu_seconds": 4536.5,
+    "wall_seconds": 4541.9,
+    "to_day": 336.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 336.0,
+    "cpu_seconds": 3891.0,
+    "wall_seconds": 3894.9,
+    "to_day": 338.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 338.0,
+    "cpu_seconds": 4088.9,
+    "wall_seconds": 4093.3,
+    "to_day": 341.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 341.0,
+    "cpu_seconds": 2579.0,
+    "wall_seconds": 2581.8,
+    "to_day": 343.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 343.0,
+    "cpu_seconds": 4013.5,
+    "wall_seconds": 4015.1,
+    "to_day": 345.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 345.0,
+    "cpu_seconds": 3762.3,
+    "wall_seconds": 3764.1,
+    "to_day": 346.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 346.0,
+    "cpu_seconds": 5076.5,
+    "wall_seconds": 5078.9,
+    "to_day": 350.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 350.0,
+    "cpu_seconds": 5086.8,
+    "wall_seconds": 5089.6,
+    "to_day": 351.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 351.0,
+    "cpu_seconds": 13860.3,
+    "wall_seconds": 13867.3,
+    "to_day": 354.0
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 354.0,
+    "cpu_seconds": 10133.8,
+    "wall_seconds": 10148.2,
+    "to_day": 355.0
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 355.0,
+    "cpu_seconds": 5537.9,
+    "wall_seconds": 5546.2,
+    "to_day": 356.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 356.0,
+    "cpu_seconds": 2418.8,
+    "wall_seconds": 2422.5,
+    "to_day": 357.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 357.0,
+    "cpu_seconds": 1282.5,
+    "wall_seconds": 1284.6,
+    "to_day": 358.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 358.0,
+    "cpu_seconds": 1420.3,
+    "wall_seconds": 1422.3,
+    "to_day": 359.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 359.0,
+    "cpu_seconds": 1337.1,
+    "wall_seconds": 1338.8,
+    "to_day": 361.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 361.0,
+    "cpu_seconds": 1386.2,
+    "wall_seconds": 1388.6,
+    "to_day": 362.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 362.0,
+    "cpu_seconds": 2523.6,
+    "wall_seconds": 2528.7,
+    "to_day": 363.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 363.0,
+    "cpu_seconds": 1389.0,
+    "wall_seconds": 1391.2,
+    "to_day": 364.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 364.0,
+    "cpu_seconds": 1470.6,
+    "wall_seconds": 1472.7,
+    "to_day": 365.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 365.0,
+    "cpu_seconds": 41.3,
+    "wall_seconds": 41.4,
+    "to_day": 365.0
+   }
+  ]
+ },
+ "VmPeak_MB": 1632.1,
+ "VmSize_MB": 1568.1,
+ "VmHWM_MB": 1112.1,
+ "VmRSS_MB": 1048.4
+}

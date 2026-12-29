@@ -1,0 +1,60 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 4716.3,
+  "cpu_seconds": 5237.8,
+  "loadavg_start": [
+   1.31,
+   1.3,
+   1.27
+  ],
+  "loadavg_end": [
+   1.42,
+   1.29,
+   1.26
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 0.0,
+    "cpu_seconds": 680.0,
+    "wall_seconds": 591.7,
+    "to_day": 155.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 155.0,
+    "cpu_seconds": 729.3,
+    "wall_seconds": 621.8,
+    "to_day": 201.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 201.0,
+    "cpu_seconds": 1020.1,
+    "wall_seconds": 899.7,
+    "to_day": 256.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 256.0,
+    "cpu_seconds": 1149.8,
+    "wall_seconds": 1042.7,
+    "to_day": 302.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 302.0,
+    "cpu_seconds": 1658.6,
+    "wall_seconds": 1560.4,
+    "to_day": 365.0
+   }
+  ]
+ },
+ "VmPeak_MB": 4590.3,
+ "VmSize_MB": 4475.2,
+ "VmHWM_MB": 3751.4,
+ "VmRSS_MB": 3637.0
+}

@@ -1,0 +1,46 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 44775.6,
+  "cpu_seconds": 44747.1,
+  "loadavg_start": [
+   1.17,
+   0.45,
+   0.17
+  ],
+  "loadavg_end": [
+   1.1,
+   1.14,
+   1.11
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "from_day": 0.0,
+    "cpu_seconds": 18006.1,
+    "wall_seconds": 18014.0,
+    "to_day": 322.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "from_day": 322.0,
+    "cpu_seconds": 14512.3,
+    "wall_seconds": 14516.5,
+    "to_day": 341.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 341.0,
+    "cpu_seconds": 12228.7,
+    "wall_seconds": 12245.1,
+    "to_day": 365.0
+   }
+  ]
+ },
+ "VmPeak_MB": 2466.7,
+ "VmSize_MB": 2466.7,
+ "VmHWM_MB": 1953.0,
+ "VmRSS_MB": 1953.0
+}

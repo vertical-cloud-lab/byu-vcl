@@ -1,0 +1,2 @@
+{"restart": 1, "day": 346.0, "vmsize_mb": 2067.1, "cap_mb": 3418.0, "bytes": 22974452, "wall_s": 1992.1, "cpu_s": 1991.7, "job_wall_s": 1993.6, "VmPeak_MB": 2097.2, "VmSize_MB": 2097.2, "VmHWM_MB": 1586.5, "VmRSS_MB": 1586.5}
+{"restart": 2, "day": 365.0, "vmsize_mb": 2076.7, "cap_mb": 3418.0, "bytes": 26381844, "wall_s": 326.0, "cpu_s": 325.8, "job_wall_s": 2320.8, "VmPeak_MB": 2212.9, "VmSize_MB": 2036.4, "VmHWM_MB": 1695.5, "VmRSS_MB": 1521.1}
