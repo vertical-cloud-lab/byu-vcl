@@ -1,3 +1,9 @@
+# WARNING: weak acquisition search
+# The BO planners built on this code do not optimize their acquisition function. They score a
+# short random list of designs (at most about 384) and take the best.
+# Treat results from these planners as provisional, and do not copy this search into new work.
+# Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 """Round 6: round 3's BOFN and pKGFN (``net3``) without their money rules, and able to face a large simulated pool.
 
 * **No money rules.** ``can_start_new`` (more than $1,500 or $3,000 left) and copper's cap on blend screens

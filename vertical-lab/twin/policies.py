@@ -1,3 +1,9 @@
+# WARNING: weak acquisition search
+# The BO planners built on this code do not optimize their acquisition function. They score a
+# short random list of designs (at most about 384) and take the best.
+# Treat results from these planners as provisional, and do not copy this search into new work.
+# Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 """Baseline policies that exercise the twin. They are deliberately simple and transparent; the twin is the point.
 DAL's own BOFN/pKGFN implementations (benchmarks/bofn-prelim/bofn_alloy.py) can drive it through the same
 ``propose(view, n_free)`` interface (notes/twin.md, "Plugging in another optimizer").

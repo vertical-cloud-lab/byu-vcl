@@ -1,3 +1,9 @@
+# WARNING: weak acquisition search
+# The BO planners built on this code do not optimize their acquisition function. They score a
+# short random list of designs (at most about 384) and take the best.
+# Treat results from these planners as provisional, and do not copy this search into new work.
+# Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 """Round 3: BOFN and pKGFN on every node of every part, on the asynchronous engine (``Twin(mode="async")``).
 
 Round 2's BOFN (``policies2.BOFN``, ``BOFNBlend``) chose new designs by network expected improvement (EI) per dollar,
