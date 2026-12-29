@@ -102,6 +102,8 @@ figure here is the contributor's image as extracted from their file. Figure 9 wa
 downscaled, and Figure 1 is drawn by the analysis script. A crop of Figure 8 made with an AI
 tool for v3 was withdrawn on 2026-11-27 (see P7-2). Any further change to a contributed figure
 should be made by a person with ordinary software, or by the team from its own source file.
+For Figure 8 that is decided (2026-12-29): Sterling removes the logos and relabels the pipette by
+hand before submission (SGB-17); a clean export from the P7 team is welcome but not required.
 
 | Figure | File | Source |
 |---|---|---|
@@ -112,7 +114,7 @@ should be made by a person with ordinary software, or by the team from its own s
 | 5 | `fig5-color-mixing-bot.jpg` | DTU slide deck, 3302 × 2476 (beats the Word copy's 2500 × 1874) |
 | 6 | `fig6-disco.png` | Word source, 2048 × 579 |
 | 7 | `fig7-science-jubilee.png` | Word source, 2048 × 1012 |
-| **8** | `fig8-electrochemical-workflow.png` | **new**: the unaltered original from the Google Form figure set (1842 × 808), with its logo strip. The P7 team is asked for a clean export (P7-2) |
+| **8** | `fig8-electrochemical-workflow.png` | **new**: the unaltered original from the Google Form figure set (1842 × 808), with its logo strip. Sterling cleans it by hand before submission (SGB-17); the P7 team confirms the schematic (P7-2) |
 | 9 | `fig9-ivoryos.png` | downscaled from the 16039 × 6235 TIFF in `figures/source/` |
 
 `figures/source/` holds what is not used: the IvoryOS TIFF at full size, the DTU slide
@@ -138,8 +140,9 @@ Everything an agent can resolve has been resolved. What remains needs people, an
 owners in [`sign-off/README.md`](sign-off/README.md#who-still-has-to-do-what). It is led by the one
 item writing cannot fix: a work-in-progress repository for the rolling ball viscometer (P3, DTU), the
 only project with nothing public. The P1 and P7 teams need to confirm the files found for them. The
-P7 team also needs to supply a clean Figure 8, because RSC does not accept images altered with AI
-tools. No co-author had replied by 2026-11-27.
+P7 team confirms that the Figure 8 schematic is current; Sterling removes its logos by hand, since
+RSC does not accept images altered with AI tools. No co-author had replied by 2026-11-27. Sterling
+decided the open questions from the pre-submission read (SGB-16) on 2026-12-29.
 
 Check the manuscript after any edit:
 

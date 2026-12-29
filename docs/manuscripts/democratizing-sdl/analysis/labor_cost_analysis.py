@@ -56,6 +56,7 @@ class Project:
     bom_high: float
     hours: float
     note: str = ""
+    software: bool = False  # its time is for integrating new hardware, not a rebuild
 
     @property
     def bom(self) -> float:
@@ -80,7 +81,8 @@ class Project:
 #   - DiSCO's "3 months" is read as 12 weeks x 40 h = 480 h at one FTE.
 PROJECTS: tuple[Project, ...] = (
     Project("IvoryOS GUI control software", "IvoryOS", 0, 0, 0.5,
-            "reported 0-1 h per new hardware integration; midpoint used"),
+            "reported 0-1 h per new hardware integration; midpoint used",
+            software=True),
     Project("LEDbyXample modular photoreactor", "LEDbyXample", 80, 160, 24,
             "BOM range midpoint used"),
     Project("Public control of OpenFlexure microscope", "OpenFlexure control", 300, 300, 30,
@@ -245,7 +247,11 @@ def report(projects: list[Project]) -> None:
     print(f"- Median break-even wage: ${median(be):,.0f}/h")
     print(f"- Highest break-even wage: ${max(be):,.0f}/h ("
           f"{max(projects, key=lambda p: p.breakeven_wage).short})")
-    print(f"- Median replication time: {median(hrs):g} h")
+    hw = [p.hours for p in projects if not p.software]
+    print(f"- Median replication time, hardware projects only (n = {len(hw)}): "
+          f"{median(hw):g} h")
+    print(f"- Median replication time, all projects (n = {len(hrs)}): {median(hrs):g} h "
+          f"(the software project's time is for integrating new hardware, not a rebuild)")
     print(f"- Projects replicable in <= 100 h: "
           f"{sum(1 for h in hrs if h <= 100)} / {len(projects)}")
     print(f"- Replication time range: {min(hrs):g}-{max(hrs):g} h")

@@ -16,6 +16,6 @@ python labor_cost_analysis.py
 
 The only inputs are the self-reported cost-to-reproduce and time-to-reproduce figures in the paper's Table 1, which are hard-coded in `PROJECTS`. Ranges enter at their midpoint, and DiSCO's "3 months" is read as 480 h at 1 FTE. The break-even wage is `bom / hours` and does not depend on any assumed rate.
 
-On 2026-10-10 and again on 2026-11-27, a run from a clean copy reproduced both CSVs byte for byte.
+On 2026-10-10, 2026-11-27 and 2026-12-29, a run from a clean copy reproduced both CSVs byte for byte. Since 2026-12-29 the script also prints the median reproduction time for the nine hardware projects (24 h) beside the median for all ten (17 h): IvoryOS is software, so its time is for integrating new hardware, not a rebuild.
 
 `.zenodo.json` holds the metadata for archiving this folder on Zenodo at acceptance. Digital Discovery requires a DOI for custom code before publication; a GitHub link is enough while the paper is in review.

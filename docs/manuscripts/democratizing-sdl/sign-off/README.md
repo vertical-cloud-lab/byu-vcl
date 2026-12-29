@@ -33,7 +33,7 @@ State on 27 November 2026. No co-author has confirmed anything yet: no reply has
 | 1 | A public work-in-progress repository for **P3, the rolling ball viscometer**: CAD, BOM, code as it stands, licence, and a README saying "pre-release". Otherwise P3 comes out of the paper; the replacement text and numbers are drafted in [`../revision-notes-v3.md`](../revision-notes-v3.md) §5(b) | DTU team: Louie Lucas Bisgaard Nyeland, Jin Hyun Chang, Kshitij Gambhir, Rógvi Ziskason; escalation Tejs Vegge. Dropping P3 is Sterling's and Tejs's decision | TV-1 |
 | 2 | Confirmation that `loppe35/PowderDispensing_and_Weighing_Module` is **P1** | DTU team | TV-1 |
 | 3 | Confirmation that the two forks are **P7**'s files, ideally consolidated into one repository | Yang Cao, Ethan Rajkumar; escalation Jason E. Hein | P7-1 |
-| 4 | A clean **Figure 8**, exported by the team from its own file without AI tools: no logos, no proofing marks, at least 1960 px wide | P7 team | P7-2 |
+| 4 | A clean **Figure 8**, made without AI tools. Sterling removes the logo strip and the pipette logo and relabels it "Pipette" by hand (decided 2026-12-29), then updates the figure sentence in the Acknowledgements and cover letter. The P7 team confirms the schematic is current; a clean export from the team is helpful, not required | Sterling; P7 team | SGB-17, P7-2 |
 | 5 | The **survey ethics statement** for §2: the committee and its number, or a plain statement of how responses were collected | Brenden Pelkie, Lilo D. Pozzo | BP-3, LDP-1 |
 | 6 | Consent to each team's **Table 5 row** and to the **§6 deposit commitment** | every project team | TV-4/6, OM-3/5, TB-3/4, BP-8/9, P7-4/5, SGB-10/11, JEH-2/3 |
 | 7 | **Authorship**: Seth Leavitt's consent; whether Basita Das and Ilya Yakavets are added | Seth Leavitt; Tonio Buonassisi with Basita Das; the P7 team with Ilya Yakavets; Sterling | SL-1, TB-2, P7-3, SGB-5 |
@@ -43,7 +43,7 @@ State on 27 November 2026. No co-author has confirmed anything yet: no reply has
 ### Needed for the text as written, but not blocking on their own
 
 - Every team (ALL-8): the difficulties it reported, a rough estimate of original development hours, and any builds by outsiders. These turn §7, §5 and Table 2's C2 marks from assertions into evidence; a referee will ask.
-- Sterling: approve the changes made after the independent pre-submission read (SGB-16), and decide the open suggestions listed there.
+- ~~Sterling: approve the changes made after the independent pre-submission read (SGB-16), and decide the open suggestions listed there.~~ Done on 2026-12-29 ([`../revision-notes-v3.md`](../revision-notes-v3.md) §10).
 - Brenden Pelkie: the selection criterion (BP-1), the survey instrument and responses (BP-2; a fallback sentence is ready), whether the ChemRxiv text is what the editor read (BP-4), the "manifesto" (BP-5, with Lilo D. Pozzo).
 - Nadya Peek: the keynote paraphrase (NP-1); Sonya Vasquez's affiliation (NP-2).
 - Funding lines: Sterling for the AC and BYU authors (SGB-6), Tonio Buonassisi (TB-5), Brenden Pelkie and Nadya Peek for UW (BP-10, NP-3).
@@ -63,7 +63,7 @@ None of these blocks submission. Each one fixed before submission is recorded in
 
 ### At revision, after review (nothing needed now)
 
-- Figures as separate TIFF files at 600 dpi or more. Figure 4 (DTU original photograph) and Figure 8 (clean export) need new files; Figure 1 can be re-rendered from the script, and Figure 9 taken from the TIFF in `figures/source/`. Figure 7's Documentation panel shows a YouTube player logo, which the journal discourages.
+- Figures as separate TIFF files at 600 dpi or more. Figure 4 (DTU original photograph) and Figure 8 (Sterling's hand-cleaned file, or the team's clean export) need new files; Figure 1 can be re-rendered from the script, and Figure 9 taken from the TIFF in `figures/source/`. Figure 7's Documentation panel shows a YouTube player logo, which the journal discourages.
 - A table-of-contents graphic drawn by a co-author (SGB-15).
 - The response to the referees.
 - At acceptance: the Zenodo DOIs for the analysis code (SGB-4) and the archival deposits the teams committed to in §6.
@@ -74,7 +74,7 @@ Nothing outside the authors' control sets the date: the AI4X collection has clos
 
 | When | Step |
 | --- | --- |
-| Mon 30 Nov 2026 | Send the package, using the drafts in [`messages.md`](messages.md), with replies due **Mon 14 Dec**. Send the two blocking asks first: DTU (P3 repository) and P7 (file confirmation and a clean Figure 8). |
+| Mon 30 Nov 2026 | Send the package, using the drafts in [`messages.md`](messages.md), with replies due **Mon 14 Dec**. Send the two blocking asks first: DTU (P3 repository) and P7 (file confirmation; a clean Figure 8 is welcome but no longer needed, since 2026-12-29). |
 | Mon 7 Dec | Nudge the DTU and P7 teams if their items have not arrived. |
 | Mon 14 – Thu 17 Dec | Fold in corrections; rebuild the review copies; circulate the final PDF for explicit approval. |
 | **Fri 18 Dec (best case)** | Submit, if every blocking item and all 28 approvals are in. |

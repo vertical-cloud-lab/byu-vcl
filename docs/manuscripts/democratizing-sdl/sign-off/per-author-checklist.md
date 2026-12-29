@@ -94,7 +94,7 @@ Department of Mechanical Engineering, Brigham Young University; Acceleration Con
   - [`../audit/`](../audit/), the verification reports behind Table 5, with the exact searches behind every negative result;
   - [`../manuscript-v2.md`](../manuscript-v2.md), [`../manuscript-v3.md`](../manuscript-v3.md), [`../revision-notes-v3.md`](../revision-notes-v3.md), [`../response-to-decision-letter.md`](../response-to-decision-letter.md), [`../cover-letter.md`](../cover-letter.md);
   - the prompts behind the AI-assisted revision, in the public threads [#188](https://github.com/vertical-cloud-lab/byu-vcl/issues/188), [#190](https://github.com/vertical-cloud-lab/byu-vcl/pull/190) and [#193](https://github.com/vertical-cloud-lab/byu-vcl/pull/193).
-- **Confirm:** ALL-1 to ALL-7, ALL-8 for P8 and P9, and SGB-1 to SGB-16 ([`../sign-off-checklist.md`](../sign-off-checklist.md) §2). The ones only you can close:
+- **Confirm:** ALL-1 to ALL-7, ALL-8 for P8 and P9, and SGB-1 to SGB-17 ([`../sign-off-checklist.md`](../sign-off-checklist.md) §2). The ones only you can close:
   - ☐ SGB-1 and SGB-2, the corresponding-author line and the author order;
   - ☐ SGB-3, the generative-AI statement (the model list is now verified from the run logs);
   - ☐ SGB-4, minting the analysis DOI at acceptance;
@@ -104,7 +104,8 @@ Department of Mechanical Engineering, Brigham Young University; Acceleration Con
   - ☐ SGB-12 and SGB-13, submission logistics and venue route;
   - ☐ SGB-14, the co-organizers named in the Acknowledgements;
   - ☐ SGB-15 (at revision), a table-of-contents graphic drawn by a co-author.
-  - ☐ **SGB-16, the changes made after the independent pre-submission read** (Claim 1 wording, Table 2 re-scoring of P2, P4 and P9, the §6 pattern, four Limitations sentences), and the open suggestions listed in `../audit/2026-11-27-presubmission-review.md`.
+  - ☑ SGB-16, the changes made after the independent pre-submission read: **done 2026-12-29.** You approved them and decided the open suggestions (X criteria in Table 2, with one X, P8 on C3; both median rebuild times; every project DOI in Table 1; the script keeps its name). See [`../revision-notes-v3.md`](../revision-notes-v3.md) §10;
+  - ☐ **SGB-17, Figure 8 cleaned by hand before submission** (crop the logo strip, cover the pipette logo, relabel it "Pipette"; no AI tools), then the figure sentence in the Acknowledgements and cover letter.
 
 ### 3. Eunice Aissi
 
@@ -145,7 +146,7 @@ Acceleration Consortium, University of Toronto. Project P7.
   - [machineagency/jubilee#204](https://github.com/machineagency/jubilee/pull/204), which names Yang Cao as a supervisor of the RDE adapter work.
 - **Confirm:** ALL-1 to ALL-7, and for the P7 team:
   - ☐ **P7-1 (blocking):** that the two forks are P7's files, ideally consolidated into one work-in-progress repository; plus the P7 row ($20 K, 300 h);
-  - ☐ **P7-2 (needed before submission):** a clean export of Figure 8 from your own source file, made without AI tools: no logos or proofing marks, at least 1960 px wide;
+  - ☐ **P7-2:** that the Figure 8 schematic is current. Sterling will remove the logos by hand (SGB-17), so a clean export from your own source file is helpful but not required; if you send one, make it without AI tools, with no logos or proofing marks, at least 1960 px wide;
   - ☐ P7-3, Ilya Yakavets's authorship;
   - ☐ P7-4, the P7 row of Table 5;
   - ☐ P7-5, a deposit by publication.
@@ -477,12 +478,12 @@ Each pack lists everything in the manuscript, ESI and repository that rests on a
 - **Team:** Cao, Rajkumar, Yakavets (not an author; P7-3).
 - **In the manuscript:** Table 1 (two links); Table 2 (C, S⁻, S⁻, —, S); §3 description and Figure 8; Table 3 ($67/h); §5 (negative case); Table 5 (◐◐○○○).
 - **Public record:** [`ethraj2001/jubilee`](https://github.com/ethraj2001/jubilee) at `d5c5969`; [`cyrilcaoyang/jubilee-sdl2`](https://github.com/cyrilcaoyang/jubilee-sdl2) at `bc548db`; [machineagency/jubilee#204](https://github.com/machineagency/jubilee/pull/204).
-- **Files here:** [`../figures/fig8-electrochemical-workflow.png`](../figures/fig8-electrochemical-workflow.png), the unaltered original with its logo strip, until the team sends a clean export (P7-2); ESI Notes S1 and S3; the P6–P10 audit.
+- **Files here:** [`../figures/fig8-electrochemical-workflow.png`](../figures/fig8-electrochemical-workflow.png), the unaltered original with its logo strip, until Sterling cleans it by hand (SGB-17) or the team sends a clean export (P7-2); ESI Notes S1 and S3; the P6–P10 audit.
 
 ### P8 Digital pipette integration
 
 - **Team:** Hattrick, Baird.
-- **In the manuscript:** Table 1 (repository folder; the forum threads are no longer cited as documentation); Table 2 (S, S, C, —, —); §3; Table 3 ($33/h); §5 (the clearest positive case); §6 (spread with developer support rather than documentation); Table 5 (◐ throughout; licence footnoted, because the print files lack the CC BY attribution).
+- **In the manuscript:** Table 1 (repository folder; the forum threads are no longer cited as documentation); Table 2 (S, S, X, —, —: since 2026-12-29 the only X in the table, because several outside groups built it while its procurement, building and configuration are not documented completely; SGB-7 names the groups); §3; Table 3 ($33/h); §5 (the clearest positive case); §6 (contradicts Claim 3: spread with developer support rather than documentation); Table 5 (◐ throughout; licence footnoted, because the print files lack the CC BY attribution).
 - **Public record:** [`ac-dev-lab/src/ac_training_lab/picow/digital-pipette`](https://github.com/AccelerationConsortium/ac-dev-lab/tree/main/src/ac_training_lab/picow/digital-pipette); forum [/t/236](https://accelerated-discovery.org/t/improvements-to-the-digital-pipette/236).
 - **Files here:** ESI Notes S1 and S3; the P6–P10 audit.
 

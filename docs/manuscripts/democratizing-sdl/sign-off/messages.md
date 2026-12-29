@@ -80,7 +80,7 @@ The editor objected that P7 had no repository. Searching for this revision, we f
 
 Also:
 
-1. **Figure 8 (needed before submission).** The journal does not accept logos in figures, and RSC does not allow AI tools to edit submitted images, so we can't crop it ourselves. Could you export a clean version from your own slide, with ordinary software? It needs no logo strip, no red proofing underline, and a width of at least 1960 px. "Pipette" in place of "Opentrons" in the image avoids a brand-name query; the caption can keep the name. Please also confirm the schematic is still current.
+1. **Figure 8.** Please confirm the schematic is still current. The journal does not accept logos in figures, and RSC does not allow AI tools to edit submitted images, so I will crop the logo strip, cover the logo on the pipette and relabel it "Pipette" by hand; the caption keeps the brand name. If you would rather send a clean export from your own slide, made with ordinary software (no logo strip, no red proofing underline, at least 1960 px wide), we will use that instead, but it is not required.
 2. Is the P7 row ($20 K, 300 h) right?
 3. **Ilya Yakavets** is named as a P7 developer in Table 1 but is not in the author list. Was that intended? Please ask Ilya before we change anything.
 

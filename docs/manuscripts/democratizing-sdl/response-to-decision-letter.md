@@ -35,12 +35,12 @@ Thank you for your assessment of our Perspective and for the invitation to submi
 
 **Changes.**
 
-- **Table 2 (Section 3)** is a matrix of the ten projects against the five claims, marked *supports*, *supports as a negative case*, *complicates*, *contradicts* or *not informative*. Its caption gives the decision criteria, for example that for Claim 1 a project supports the claim if its break-even wage is below $50/h.
+- **Table 2 (Section 3)** is a matrix of the ten projects against the five claims, marked *supports*, *supports as a negative case*, *complicates*, *contradicts* or *not informative*. Its caption gives the decision criteria, including what would contradict each claim: for Claim 1, for example, a project supports the claim if its break-even wage is below $50/h and contradicts it if the wage is above $75/h. Where a claim cannot be contradicted project by project with these data (the first half of Claim 2), the caption says so. One project contradicts a claim: P8, on Claim 3.
 - **Every project description in Section 3 now ends with an explicit "Evidence:" sentence** saying which claims that project bears on and how. The original descriptions were self-contained vignettes that could have been deleted without changing the argument.
 - **Each claim section (Sections 4–8) names the projects that undermine it and discusses them.** We kept these projects rather than dropping them:
   - **Claim 1 (cost).** P5 (DiSCO) and P7 (electrochemical workflow) are the only projects whose parts outweigh labour at $50/h. We use them to argue that "low-cost SDLs" are really two populations, and that the frugal-twin framing covers only one of them.
   - **Claim 2 (replication).** P5 is valuable for its capability rather than for being replicated.
-  - **Claim 3 (documentation).** P8 spread to several groups with only forum threads and direct support from its developers as documentation.
+  - **Claim 3 (documentation).** P8 contradicts it: it spread to several groups with only forum threads and direct support from its developers as documentation. Section 6 says what that means for the claim.
   - **Claim 4 (skills).** P10 (IvoryOS) exists because programming *is* a barrier for some researchers.
 - **Documentation self-audit (Section 6, Table 5).** We score all ten projects against the five capabilities a replicator needs (procure, build, configure, run, troubleshoot) and a licence column. Every cell is tied to a public resource in Supplementary Note S3, so the audit can be checked.
 

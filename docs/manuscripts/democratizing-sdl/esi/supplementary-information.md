@@ -9,7 +9,7 @@ Contents
 - Note S3. Evidence for the documentation self-audit (Table 5)
 - Note S4. Labour-cost analysis: method, per-project values and full sensitivity sweep
 
-Files supplied with this ESI: `labor_cost_analysis.py`, `table1-derived.csv`, `sensitivity.csv` (also archived at Zenodo; see the Data availability statement).
+Files supplied with this ESI: `labor_cost_analysis.py`, `table1-derived.csv`, `sensitivity.csv` (also in the public repository named in the Data availability statement, to be archived on Zenodo at acceptance).
 
 ---
 
@@ -247,6 +247,8 @@ Software-only projects are n/a (not applicable) for Procure and Build. The score
 
 **Rounding.** Percentages and dollar amounts are rounded from the exact values, not from the three-decimal CSV, to the nearest integer; an exact half goes to the even neighbour (round-half-to-even, as in ISO 80000-1). The cases where this matters are a labour share of exactly 62.5% (P1, P3 and P4 at $50/h, and the median at $50/h), reported as 62%, and IvoryOS's labour cost at $25/h ($12.50), reported as $12.
 
+**Reproduction time.** The median reproduction time is 24 h for the nine hardware projects and 17 h for all ten, the midpoint of the fifth and sixth values (10 h and 24 h). P10 is software: its 0.5 h is the reported time to integrate a new piece of hardware, not a rebuild, so 24 h is the figure for rebuilding a design. Leaving P10 out does not move the median break-even wage, which is $30/h either way. The script prints both medians.
+
 **Per-project values** (from `table1-derived.csv`):
 
 | Project | BOM (USD) | Hours | Break-even wage (USD/h) | Labour @ $25 | @ $50 | @ $75 | Labour share @ $25 | @ $50 | @ $75 | Note |
@@ -279,4 +281,4 @@ Software-only projects are n/a (not applicable) for Procure and Build. The score
 | 125 | 10 / 10 | 81% | 82% |
 | 150 | 10 / 10 | 83% | 85% |
 
-**Reproducing.** `python labor_cost_analysis.py` (Python ≥ 3.9 with matplotlib) rewrites both CSV files and Figure 1. Re-running it from a clean copy on 2026-10-10 and again on 2026-11-27 (Python 3.14, matplotlib 3.11.2) reproduced both CSV files byte-for-byte.
+**Reproducing.** `python labor_cost_analysis.py` (Python ≥ 3.9 with matplotlib) rewrites both CSV files and Figure 1. Re-running it from a clean copy on 2026-10-10, on 2026-11-27 and on 2026-12-29 (Python 3.14, matplotlib 3.11.2) reproduced both CSV files byte-for-byte.

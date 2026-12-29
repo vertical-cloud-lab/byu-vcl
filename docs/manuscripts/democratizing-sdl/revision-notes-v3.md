@@ -27,7 +27,7 @@
 | Contributions | v1 statement + `[NEEDED]` | Per-author CRediT; RSC requires a per-author statement for papers with more than 10 authors |
 | Back matter | Data availability first | RSC order: contributions → conflicts → **Data availability** → Acknowledgements |
 | Generative-AI use | not disclosed | Disclosed in the Acknowledgements and the cover letter, in RSC's recommended wording |
-| Figure 8 | Recovered slide with UBC/UofT/AC logos | On 2026-10-10 the logo strip was cropped and a spell-check squiggle removed with an AI tool. **Withdrawn on 2026-11-27**: RSC does not allow AI-assisted tools to alter submitted images, so Figure 8 is the unaltered original again, and the P7 team is asked for a clean export (P7-2) |
+| Figure 8 | Recovered slide with UBC/UofT/AC logos | On 2026-10-10 the logo strip was cropped and a spell-check squiggle removed with an AI tool. **Withdrawn on 2026-11-27**: RSC does not allow AI-assisted tools to alter submitted images, so Figure 8 is the unaltered original again. Since 2026-12-29 Sterling removes the logos by hand before submission (SGB-17), and a clean export from the P7 team is welcome but not required (P7-2) |
 | References | 34 | 45 (renumbered in first-citation order by `tools/check_manuscript.py`): ref 6 corrected, ref 13 updated, 11 added (see §7) |
 
 **Factual corrections to v2:**
@@ -53,7 +53,7 @@ v2 had 18 `[NEEDED]` occurrences covering 12 distinct items, plus 4 author-list 
 | Table 1 P7 repository | **Found**: tool files and code public in two forks, never linked; now cited | P7-1 confirms, ideally consolidates |
 | Table 1 P8 archival deposit | **Repository folder found and cited**; DOI by publication | SGB-7 |
 | Figure 4 confirm | Kept; DTU approves the view | TV-2 |
-| Figure 8 confirm | Unaltered original restored 2026-11-27 (the AI-assisted crop was withdrawn); the P7 team exports a clean, logo-free version and confirms the schematic | P7-2 |
+| Figure 8 confirm | Unaltered original restored 2026-11-27 (the AI-assisted crop was withdrawn). Since 2026-12-29 Sterling cleans it by hand; the P7 team confirms the schematic, and a clean export from it is optional | SGB-17, P7-2 |
 | Table 5 verification and consent | **Verification done** 2026-10-10; 18 of the 48 scores changed from v2, every cell tied to evidence in Note S3 (§4 below); consent still per team | TV-4, OM-3, TB-3, BP-8, P7-4, SGB-10, JEH-2 |
 | §6 commitment sentence | **Rewritten** to separate "at submission" from "by publication", in line with the journal's code policy; every team still has to agree | per team |
 | §9 selection-criterion cross-reference | Resolved by the §2 sentence | BP-1 |
@@ -80,7 +80,7 @@ v2 marked P1, P3 and P7 as **X (contradicts)** on Claims 2 and 3. But v2's §5 t
 - states decision criteria in the caption. C1 is mechanical: S if the break-even wage is below $50/h, C if it is $50–75/h. For C2 and C3, an S requires that replication beyond the developers has been reported;
 - moves **P2 and P4 on C2 from S to "—"**, because nothing in the manuscript reports that either has been replicated. If OM-2 or TV-3 report replications, they go back to S, which is better evidence than v2 had.
 
-This leaves Table 2 without a single *X*. That is the honest result: the strongest counter-evidence in the sample (P5 and P7 on cost, P5 on replication, P8 on documentation, P10 on skills) *complicates* rather than refutes, and every one of those is discussed by name.
+*(Superseded on 2026-12-29, §10: once the caption said what would count as contradicting each claim, P8 earned an X on C3.)* This leaves Table 2 without a single *X*. That is the honest result: the strongest counter-evidence in the sample (P5 and P7 on cost, P5 on replication, P8 on documentation, P10 on skills) *complicates* rather than refutes, and every one of those is discussed by name.
 
 ## 4. Verification of the ten projects, 2026-10-10
 
@@ -149,7 +149,7 @@ v3's text already reflects the verified state: P1 and P7 have public files that 
 - Delete the P3 row from `PROJECTS` in `analysis/labor_cost_analysis.py` and re-run it.
 - Update every number in the abstract and §§1, 4 and 5 from the output. Computed on 2026-11-27 for nine projects:
   - unchanged: median break-even wage $30/h, maximum $73/h (DiSCO), the two projects above $50/h (P5, P7), the bill-of-materials range $100–35,000;
-  - **median rebuild time 17 h → 24 h** (abstract, §1, §5);
+  - **median rebuild time** (abstract, §1, §5, ESI Note S4, summary of changes): for the hardware projects, 24 h (nine) → **27 h** (eight); for all projects, 17 h (ten) → **24 h** (nine). Report both, as now, with the same reason (P10 is software, so its time is not a rebuild). Recomputed on 2026-12-29; the script prints both once the P3 row is deleted;
   - "eight of the ten in 100 hours or less" → **seven of the nine**; "five in 10 hours or less" → **four**;
   - Table 4: labour exceeds parts for 4/9 at $25/h (median share 45%), 7/9 at $50/h (62%) and 9/9 at $75/h (71%);
   - "ten projects" → "nine projects" throughout, including the title of Table 1 and the TOC text.
@@ -249,7 +249,7 @@ Sterling asked for every blocker to be re-checked against the live repositories 
 - **AI disclosure, model list.** The Actions logs' `modelUsage` records show that Claude Code also used Claude Haiku 4.5 (September) and Haiku 5.5 (October) for auxiliary steps. The Acknowledgements and cover letter now name them, and the period runs to November 2026.
 - **Timing of the P1 and P7 files** (response letter, Point 3). P7's files were public before the original submission; P1's release came after it, before the preprint. "Had in fact put files in public" did not say when.
 - **P3 in the response letter.** "Its developers are creating a work-in-progress repository" asserted something nobody has confirmed. It is now a placeholder with the two sentences to choose from at submission.
-- **No-P3 fallback numbers** computed and written into §5(b) above: the median rebuild time would move from 17 h to 24 h; the break-even median and maximum would not change.
+- **No-P3 fallback numbers** computed and written into §5(b) above: the median rebuild time would move from 17 h to 24 h; the break-even median and maximum would not change. *(2026-12-29: with both medians now reported, §5(b) gives both: hardware 24 h → 27 h, all projects 17 h → 24 h.)*
 - **Pronouns.** Several notes and one sentence of §6 used pronouns inferred from names. They now use names or neutral wording.
 - **Review copies.** Table column widths are set in the markdown separators so that the Word and PDF copies are readable; GitHub ignores them.
 
@@ -298,4 +298,4 @@ Precision and consistency fixes, applied without changing the argument:
 - the letters' four statements the manuscript did not support;
 - typos in Note S1 and the abstract.
 
-Left open for Sterling (SGB-16): criteria for X in Table 2, the hardware-only median rebuild time (24 h), DOIs in Table 1, and the script's file name. New team item ALL-8 asks each team for the records that would turn three assertions into evidence: its reported difficulties (§7), a rough estimate of its development hours (§5), and any builds by outsiders (Table 2, C2).
+Left open for Sterling (SGB-16): criteria for X in Table 2, the hardware-only median rebuild time (24 h), DOIs in Table 1, and the script's file name. *Decided on 2026-12-29; see §10.* New team item ALL-8 asks each team for the records that would turn three assertions into evidence: its reported difficulties (§7), a rough estimate of its development hours (§5), and any builds by outsiders (Table 2, C2).
