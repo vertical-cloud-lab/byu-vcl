@@ -234,8 +234,11 @@ smallest difference a paired t-test detects at 80 % power, two-sided 5 %, unadju
 | recorded rule (V0) | 0.394 | 0.296 | 0.236 | 0.202 | 125 | 33 |
 | V1 + V2 + V3 | 0.286 | 0.214 | 0.171 | 0.146 | 66 | 19 |
 
-The chosen rule makes R less noisy, but R stays a noisy measure: one alloy, one date, scored on the few parts tested.
-Part 3 uses these numbers to pick the primary measure and the number of seeds.
+Pooled over the labs, these numbers hide a large difference between them (part 3's
+[`seeds606.md`](../../plan/seeds606.md)). In the automated lab the chosen rule takes R's paired sd from 0.404 to
+0.049, because no run but uniform random's recommends a truly failing alloy at day 365 any more. In the conventional
+lab it barely moves (0.387 to 0.372): with about 50 tests in the year, most arms still recommend a truly failing alloy
+in 1 or 2 of 8 runs. Part 3 uses the per-lab numbers to pick the primary measure and the number of seeds.
 
 ## 5. What a replay shows, and what needs new campaigns
 

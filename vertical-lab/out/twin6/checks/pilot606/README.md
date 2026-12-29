@@ -1,5 +1,9 @@
 # PR 606: the pilot that chooses the full rerun's arms, prepared and not dispatched
 
+**Update, 2026-12-29: the pilot has run** (119 of its 120 runs finished). Its results are in section 9, how it
+handles noise in section 10, and the full benchmark's plan, for approval, in section 11. The rest of this file
+describes the pilot as prepared.
+
 Sterling asked on [PR 606](https://github.com/vertical-cloud-lab/byu-vcl/pull/606) (issue 605) for a pilot that
 decides which planners go into the full rerun: one simulated year, both labs, 8 paired seeds. The pilot is prepared
 and has **not** been dispatched. No ORC job has been started. Everything here is simulated.
@@ -990,3 +994,49 @@ decimals.
   The pilot is used to find and fix faults, and the benchmark plan sets the methods.
 - **Cost.** The pilot used 509 CPU-h, 479 of them in the automated lab. A year of the automated lab's `gpbo7_cal`
   averaged 33.5 CPU-h, against a pre-pilot budget of 3.4. Its `bofn7` averaged 23.9, against 6.3.
+
+## 10. How the pilot handles noise, tested on its data ([`results/noise/noise606.md`](results/noise/noise606.md))
+
+Sterling's five findings were checked, the causes of failed recommendations separated, and every final and monthly
+recommendation replayed under four ways of handling noise, alone and together. The rule was chosen on seeds 0–3 and
+checked on seeds 4–7. The truth is read only to score. Everything is simulated.
+
+- **All five findings hold**, with his counts.
+- **Most final recommendations that fail were read as passing.** One polished section misses sparse cracks, so one
+  reading passes about a third of the cubes that truly fail on cracks. 19 of the 22 final failures (`random_uniform`
+  aside) had a build the lab read as passing. Model error at a new setting is mostly an early-year problem.
+- **The rule chosen is V1 + V2 + V3**: observation noise in the score, the nine cubes' mean in the crack model, and
+  the crack model's noise from each build's nine readings.
+  - On the check seeds its effect on R is +0.024 [−0.035, +0.083]: a gain in R is not shown.
+  - Its stated probabilities mean what they say: Brier score 0.217 → 0.137 on the check seeds.
+  - Final recommendations that truly score 0 fall from 36 to 19 of 119 runs.
+  - In the automated lab, R's paired sd between arms falls from 0.404 to 0.049.
+- **It changes the picture of `gpbo7`.** Under the recorded rule it had the lowest R of the model-based arms, and
+  section 7's rule, applied in section 9, dropped it from the automated lab. Under V1 + V2 + V3 it has the highest.
+  Its recommendations were at fault, not its search.
+- **V4, two passing builds before an alloy can be recommended, lowers R** (it often has nothing to recommend) and is
+  dropped as a gate.
+- **A replay changes only the recommendation.** The fixes in the planners' own models and acquisitions need new
+  campaigns; the report lists which.
+
+## 11. The full benchmark, a plan for approval ([`plan/plan606.md`](plan/plan606.md))
+
+**A plan, not a launch: nothing has been dispatched.** Each stage needs Sterling's approval.
+
+- **Methods:** both random searches, the CALPHAD funnel (its copper proxy fixed first, since it reads the truth), a
+  researcher-led campaign, `gpbo7` (always kept) and its calibrated, score-only and EI ablations, SAASBO, BOFN with
+  and without powder reuse, and pKGFN: the authors' `partial_kgfn`, and the twin's own as a labeled stand-in.
+- **Design:** the four-way lab × planner comparison, with decision time charged on both sides; two levels (the MS&T
+  problem and the twin), with the screen right, half right and wrong.
+- **Measures:** B at day 365 is primary, with seven named comparisons, Holm-adjusted at a 10 % family-wise level. R
+  under section 10's rule is the key secondary. The rest is exploratory.
+- **Seeds:** 16 in the automated lab (B's paired sd 0.029: 0.026 detectable after the correction) and 32 in the
+  conventional lab's year 1 (0.155: 0.095 detectable), from [`plan/seeds606.py`](plan/seeds606.py).
+- **Cost, from the pilot's measured CPU:**
+  - In the automated lab a decision's CPU grows about as the square of the data.
+  - A year of `gpbo7_cal` is 33 CPU-h a run, three years about 6,300 and five about 39,000.
+  - Recommended: about 18,700 CPU-h, nearly all ORC. Cheaper: about 3,300.
+  - The slow planners past the automated lab's year 1 are priced but not planned until a cost cut that keeps their
+    picks is verified.
+- **Figures:** mock-ups from the pilot, labeled as such: the best alloy against spend for every arm, and the four-way
+  comparison.
