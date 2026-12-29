@@ -1,0 +1,56 @@
+# Random search as a baseline (issue 592)
+
+Every campaign comparison on the twin includes random search: uniform draws from the same constrained space the
+planners search, on the same lab, stock rule, horizon, seeds, engine switches and downstream steps. Rounds 1 to 3 had
+random and Sobol arms; rounds 4 to 6 dropped them. Everything here is simulated.
+
+## What random search is
+
+**The alloy and its process settings** ([`twin/uniform6.py`](../../../twin/uniform6.py)): one coordinate a dimension.
+Each alloying element is absent with probability 1/2, else uniform between the 0.05 wt% floor and its bound; the
+process settings are uniform in the planners' own encoding (log-uniform for the scan speeds). A draw that breaks any
+limit (the space's caps and rules, the base metal's minimum, the number of elements present) is thrown away whole,
+never rescaled. Aluminum allows 2 to 8 alloying elements (FLAIME's ternary to 9-component plan, a real constraint),
+copper 1 to 8 (Sterling on issue 591: no source for the old limit of 6). So every allowed design is equally likely
+given which elements are present, and nothing piles up on a cap.
+
+**The old sampler**, `Space.sample`, picks the number of elements first and then scales a design that breaks a cap
+back onto it. On 20,000 draws it puts 15 % of aluminum designs and 29 % of copper designs exactly on a cap or rule
+plane, against none for the new sampler, and it gives fewer elements per design (aluminum 5.0 against 6.3, copper 3.1
+against 3.6); [`sampler.md`](sampler.md) has the comparison element by element. It is kept, unchanged, as the arm
+`random6_old`, and it is still what every planner's candidate list draws from.
+
+**Every decision after the alloy is chosen** ([`twin/opt/random6.py`](../../../twin/opt/random6.py)) is the engine's
+routine rule, the one the heuristic and the conventional planner use, and none of it looks at the alloy: the powder
+is atomized at the design's own drawn settings; aluminum lots are printed at nine settings (the design's own and
+eight random moves around them) and sound builds are tensile tested; copper lots go to a small DED deposit at four
+settings, and the soundest block goes on to a large deposit and the tensile and immersion tests. A new alloy starts
+whenever the engine asks and capacity allows, at most four offered at a time. Who decides is the engine's rule for a
+program: the conventional lab's review windows and meetings, and in the automated lab the cell itself, with spends
+over the sign-off limit waiting for sign-off, as for BOFN and pKGFN.
+
+**Sobol** (`sobol6`) is the same distribution drawn from a scrambled Sobol sequence.
+
+## Runs
+
+| Experiment | Engine | Labs | Planners | Seeds | Why |
+|---|---|---|---|---|---|
+| `rand6g` | round 6g (`r6g_arms`'s) | both | `random6`, `sobol6` | 0-15 (`r6g_arms`'s 16) | the baseline for round 6g's and the SAAS comparison |
+| `rand6g_old` | round 6g | both | `random6_old` | 0-15 | the old sampler on campaigns |
+| `rand6c` | round 6c (the SAAS comparison's) | both | `random6` | 0-1 | the rows are the same as `rand6g`'s |
+| `rand6g_hpc64` | round 6g, HPC stream at 64x | both | `random6` | 0 | the rows are the same as at 1x |
+
+Generous stock, five years (1,826 days), every engine switch as the arm it is compared with has it. Random search
+never reads the simulated HPC stream (97 % of a run's time at the grid's 64x), so its arms run the stream at 1x;
+[`checks/stream_identity.md`](checks/stream_identity.md) checks that seed 0's rows are the same at 64x, and that
+`rand6c`'s are the same as `rand6g`'s. Event logs are kept for every seed (`out/twin6/events/`). Costs:
+[`cost.json`](cost.json).
+
+## Results
+
+- [`compare.md`](compare.md): every planner of round 6g's comparison and of the SAAS comparison beside random search,
+  and against it seed by seed (made by [`compare.py`](compare.py); figures by [`fig_random.py`](fig_random.py)).
+- Round 6g's table and figure: [`../checks/r6g/table6g.md`](../checks/r6g/table6g.md),
+  [`../checks/r6g/fig6g.png`](../checks/r6g/fig6g.png).
+- The BO planners' rows (BOFN, pKGFN, GP-BO, SAASBO) are **provisional**: their acquisition search scored a random
+  candidate list instead of optimizing (issue 591).

@@ -1,0 +1,132 @@
+[
+ {
+  "check": "stream scale: 64x against 1x",
+  "run": "r6g_vertical_parallel_random6_generous_s0",
+  "against": "r6g_vertical_parallel_random6_generous_s0_hpc1",
+  "status": "missing",
+  "have": [
+   "r6g_vertical_parallel_random6_generous_s0_hpc1"
+  ]
+ },
+ {
+  "check": "stream scale: 64x against 1x",
+  "run": "r6g_conventional_external_random6_generous_s0",
+  "against": "r6g_conventional_external_random6_generous_s0_hpc1",
+  "status": "missing",
+  "have": [
+   "r6g_conventional_external_random6_generous_s0_hpc1"
+  ]
+ },
+ {
+  "check": "engine: round 6c against round 6g",
+  "run": "r6c_vertical_parallel_random6_generous_s0_hpc1",
+  "against": "r6g_vertical_parallel_random6_generous_s0_hpc1",
+  "status": "same",
+  "expected": [
+   "r6/r6g"
+  ],
+  "n_expected": 1,
+  "differences": [],
+  "n_differences": 0,
+  "checked": [
+   "events/events (142,790 entries)",
+   "events/results (16,574 entries)",
+   "events/curves",
+   "events/round6",
+   "events/designs (flaime_al 2,730, onr_cu 2,002)",
+   "campaigns",
+   "gp",
+   "r4",
+   "r6",
+   "readouts"
+  ],
+  "seconds": [
+   1638.3,
+   1126.2
+  ]
+ },
+ {
+  "check": "engine: round 6c against round 6g",
+  "run": "r6c_conventional_external_random6_generous_s0_hpc1",
+  "against": "r6g_conventional_external_random6_generous_s0_hpc1",
+  "status": "same",
+  "expected": [
+   "r6/r6g"
+  ],
+  "n_expected": 1,
+  "differences": [],
+  "n_differences": 0,
+  "checked": [
+   "events/events (16,058 entries)",
+   "events/results (1,371 entries)",
+   "events/curves",
+   "events/round6",
+   "events/designs (flaime_al 593, onr_cu 118)",
+   "campaigns",
+   "gp",
+   "r4",
+   "r6",
+   "readouts"
+  ],
+  "seconds": [
+   315.8,
+   222.2
+  ]
+ },
+ {
+  "check": "engine: round 6c against round 6g",
+  "run": "r6c_vertical_parallel_random6_generous_s1_hpc1",
+  "against": "r6g_vertical_parallel_random6_generous_s1_hpc1",
+  "status": "same",
+  "expected": [
+   "r6/r6g"
+  ],
+  "n_expected": 1,
+  "differences": [],
+  "n_differences": 0,
+  "checked": [
+   "events/events (151,046 entries)",
+   "events/results (17,750 entries)",
+   "events/curves",
+   "events/round6",
+   "events/designs (flaime_al 2,785, onr_cu 2,170)",
+   "campaigns",
+   "gp",
+   "r4",
+   "r6",
+   "readouts"
+  ],
+  "seconds": [
+   1820.3,
+   1337.7
+  ]
+ },
+ {
+  "check": "engine: round 6c against round 6g",
+  "run": "r6c_conventional_external_random6_generous_s1_hpc1",
+  "against": "r6g_conventional_external_random6_generous_s1_hpc1",
+  "status": "same",
+  "expected": [
+   "r6/r6g"
+  ],
+  "n_expected": 1,
+  "differences": [],
+  "n_differences": 0,
+  "checked": [
+   "events/events (16,600 entries)",
+   "events/results (1,487 entries)",
+   "events/curves",
+   "events/round6",
+   "events/designs (flaime_al 603, onr_cu 118)",
+   "campaigns",
+   "gp",
+   "r4",
+   "r6",
+   "readouts"
+  ],
+  "seconds": [
+   309.9,
+   243.7
+  ]
+ }
+]

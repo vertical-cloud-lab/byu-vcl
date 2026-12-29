@@ -73,7 +73,8 @@ def test_grid():
     # five years, like the grid
     five = ("arms_pre", "arms", "g_arms", "g_arms_cap")
     for n, cs in E.items():
-        if n not in five and not n.startswith("decade") and n not in B6.SAAS_EXPERIMENTS:
+        if n not in five and not n.startswith("decade") and n not in B6.SAAS_EXPERIMENTS and \
+                n not in B6.RAND_EXPERIMENTS:                       # (random search, five years: test_random6.py)
             assert all(c["days"] == B6.SENS_DAYS and c["opts"].get("r6c") for c in cs), n
     assert all(c["days"] == B6.DAYS6C and c["opts"].get("r6c") for n in five[2:] for c in E[n])
     # round 6d: with the consumables' opening stock on the shelf at t = 0, pre60 is moot and leaves the grid

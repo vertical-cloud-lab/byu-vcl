@@ -106,6 +106,8 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6c conventional pkgfn3 3652 | 9 | 183 | 183 | 266 | - | 24 / 34 / 39 |
 | r6c conventional pkgfn3 3652 | 10 | 205 | 242 | 246 | 246 | 63 / 81 / 114 |
 | r6c conventional pkgfn3 3652 | 11 | 143 | 173 | 173 | 487 | 25 / 40 / 96 |
+| r6c conventional random6 1826 | 0 | 221 | 221 | - | - | 27 / 47 / 74 |
+| r6c conventional random6 1826 | 1 | 194 | - | - | - | 33 / 49 / 80 |
 | r6c vertical fast 730 | 0 | 85 | 123 | - | - | 126 /  /  |
 | r6c vertical fast 730 | 1 | 134 | 147 | 304 | - | 116 /  /  |
 | r6c vertical fast 730 | 2 | 60 | - | - | - | 128 /  /  |
@@ -150,6 +152,8 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6c vertical fast 3652 | 9 | 71 | 71 | 71 | - | 555 / 847 / 1511 |
 | r6c vertical fast 3652 | 10 | 61 | 99 | 317 | 477 | 549 / 1013 / 1727 |
 | r6c vertical fast 3652 | 11 | 66 | 66 | 219 | - | 634 / 1002 / 1679 |
+| r6c vertical random6 1826 | 0 | 218 | 218 | - | - | 111 / 178 / 298 |
+| r6c vertical random6 1826 | 1 | 173 | 1142 | - | - | 133 / 201 / 353 |
 | r6c vertical fast 730 | 0 | 344 | 348 | - | - | 187 /  /  |
 | r6c vertical fast 730 | 1 | 302 | 400 | - | - | 197 /  /  |
 | r6c vertical fast 730 | 2 | 357 | 358 | 484 | 645 | 213 /  /  |
@@ -166,27 +170,103 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6c vertical fast 730 | 13 | 259 | 259 | - | - | 241 /  /  |
 | r6c vertical fast 730 | 14 | 279 | 279 | - | - | 218 /  /  |
 | r6c vertical fast 730 | 15 | 276 | 280 | 280 | - | 224 /  /  |
-| r6g conventional bofn3 730 | 0 | 136 | 136 | 263 | 649 | 92 /  /  |
-| r6g conventional bofn3 730 | 1 | 185 | 185 | 402 | - | 54 /  /  |
-| r6g conventional bofn3 730 | 2 | 164 | 164 | 249 | 654 | 59 /  /  |
-| r6g conventional expert 730 | 0 | 77 | 351 | - | - | 184 /  /  |
-| r6g conventional expert 730 | 1 | 77 | 306 | - | - | 195 /  /  |
-| r6g conventional expert 730 | 2 | 64 | 611 | 618 | - | 183 /  /  |
-| r6g conventional expert 730 | 3 | 66 | 561 | 561 | - | 187 /  /  |
-| r6g conventional expert 730 | 4 | 85 | 389 | - | - | 195 /  /  |
-| r6g conventional expert 730 | 5 | 84 | 276 | - | - | 182 /  /  |
-| r6g conventional pkgfn3 730 | 0 | 147 | 147 | 243 | - | 85 /  /  |
-| r6g conventional pkgfn3 730 | 1 | 219 | 254 | 274 | 325 | 84 /  /  |
-| r6g conventional pkgfn3 730 | 2 | 129 | 196 | 277 | 449 | 78 /  /  |
-| r6g conventional pkgfn3 730 | 3 | 165 | 165 | 523 | 659 | 53 /  /  |
-| r6g conventional pkgfn3 730 | 4 | 140 | 140 | 151 | 308 | 76 /  /  |
-| r6g conventional pkgfn3 730 | 5 | 128 | 128 | 128 | 151 | 91 /  /  |
-| r6g vertical expert 730 | 0 | 75 | 249 | 389 | - | 229 /  /  |
-| r6g vertical expert 730 | 1 | 75 | 249 | - | - | 279 /  /  |
-| r6g vertical expert 730 | 2 | 63 | 334 | 347 | - | 209 /  /  |
-| r6g vertical expert 730 | 3 | 60 | 279 | 439 | - | 204 /  /  |
-| r6g vertical expert 730 | 4 | 71 | 331 | - | - | 284 /  /  |
-| r6g vertical expert 730 | 5 | 78 | 216 | 352 | - | 217 /  /  |
+| r6g conventional bofn3 1826 | 0 | 136 | 136 | 263 | 649 | 93 / 134 / 258 |
+| r6g conventional bofn3 1826 | 1 | 185 | 185 | 402 | 964 | 55 / 114 / 201 |
+| r6g conventional bofn3 1826 | 2 | 164 | 164 | 249 | 654 | 59 / 123 / 228 |
+| r6g conventional bofn3 1826 | 3 | 224 | 224 | 588 | 802 | 60 / 100 / 178 |
+| r6g conventional bofn3 1826 | 4 | 141 | 141 | 159 | 233 | 99 / 149 / 224 |
+| r6g conventional bofn3 1826 | 5 | 141 | 141 | 141 | 232 | 69 / 124 / 203 |
+| r6g conventional bofn3 1826 | 6 | 114 | 114 | 114 | 114 | 74 / 95 / 141 |
+| r6g conventional bofn3 1826 | 7 | 84 | 126 | 253 | - | 66 / 118 / 193 |
+| r6g conventional bofn3 1826 | 8 | 144 | 144 | 277 | - | 66 / 119 / 230 |
+| r6g conventional bofn3 1826 | 9 | 137 | 184 | 368 | - | 91 / 144 / 208 |
+| r6g conventional bofn3 1826 | 10 | 102 | 218 | 219 | 480 | 91 / 140 / 264 |
+| r6g conventional bofn3 1826 | 11 | 120 | 149 | 149 | 164 | 70 / 111 / 188 |
+| r6g conventional bofn3 1826 | 12 | 119 | 119 | 557 | 1110 | 46 / 75 / 179 |
+| r6g conventional bofn3 1826 | 13 | 136 | 158 | 158 | - | 85 / 130 / 243 |
+| r6g conventional bofn3 1826 | 14 | 155 | 155 | 207 | 863 | 72 / 115 / 207 |
+| r6g conventional bofn3 1826 | 15 | 113 | 113 | 113 | 180 | 116 / 174 / 300 |
+| r6g conventional expert 1826 | 0 | 77 | 351 | - | - | 184 / 200 / 200 |
+| r6g conventional expert 1826 | 1 | 77 | 306 | - | - | 196 / 279 / 279 |
+| r6g conventional expert 1826 | 2 | 64 | 611 | 618 | - | 184 / 206 / 206 |
+| r6g conventional expert 1826 | 3 | 66 | 561 | 561 | - | 190 / 195 / 195 |
+| r6g conventional expert 1826 | 4 | 85 | 389 | - | - | 197 / 197 / 197 |
+| r6g conventional expert 1826 | 5 | 84 | 276 | 779 | - | 183 / 299 / 427 |
+| r6g conventional expert 1826 | 6 | 79 | 274 | 821 | 855 | 190 / 297 / 355 |
+| r6g conventional expert 1826 | 7 | 64 | 575 | 575 | - | 193 / 283 / 285 |
+| r6g conventional expert 1826 | 8 | 92 | 347 | 589 | - | 176 / 228 / 228 |
+| r6g conventional expert 1826 | 9 | 95 | 407 | - | - | 177 / 214 / 214 |
+| r6g conventional expert 1826 | 10 | 85 | 106 | - | - | 154 / 154 / 154 |
+| r6g conventional expert 1826 | 11 | 56 | 93 | 197 | - | 184 / 214 / 214 |
+| r6g conventional expert 1826 | 12 | 58 | 445 | 610 | - | 195 / 286 / 291 |
+| r6g conventional expert 1826 | 13 | 66 | 361 | 382 | - | 192 / 207 / 207 |
+| r6g conventional expert 1826 | 14 | 113 | 270 | - | - | 187 / 220 / 220 |
+| r6g conventional expert 1826 | 15 | 63 | 294 | 294 | - | 159 / 159 / 159 |
+| r6g conventional pkgfn3 1826 | 0 | 147 | 147 | 243 | 742 | 85 / 135 / 210 |
+| r6g conventional pkgfn3 1826 | 1 | 219 | 254 | 274 | 345 | 106 / 133 / 194 |
+| r6g conventional pkgfn3 1826 | 2 | 129 | 199 | 301 | 1536 | 48 / 86 / 199 |
+| r6g conventional pkgfn3 1826 | 3 | 165 | 165 | 523 | 659 | 53 / 96 / 195 |
+| r6g conventional pkgfn3 1826 | 4 | 140 | 140 | 151 | 308 | 76 / 108 / 182 |
+| r6g conventional pkgfn3 1826 | 5 | 128 | 128 | 128 | 151 | 91 / 119 / 141 |
+| r6g conventional pkgfn3 1826 | 6 | 140 | 176 | 227 | 942 | 85 / 116 / 195 |
+| r6g conventional pkgfn3 1826 | 7 | 84 | 148 | 148 | 667 | 102 / 171 / 315 |
+| r6g conventional pkgfn3 1826 | 8 | 165 | 172 | 395 | - | 86 / 154 / 294 |
+| r6g conventional pkgfn3 1826 | 9 | 115 | 151 | 165 | - | 69 / 120 / 227 |
+| r6g conventional pkgfn3 1826 | 11 | 128 | 128 | 142 | 893 | 55 / 71 / 103 |
+| r6g conventional pkgfn3 1826 | 12 | 155 | 155 | 339 | 1004 | 48 / 107 / 189 |
+| r6g conventional pkgfn3 1826 | 13 | 128 | 128 | 128 | - | 97 / 134 / 200 |
+| r6g conventional pkgfn3 1826 | 14 | 164 | 292 | 351 | 1344 | 56 / 91 / 160 |
+| r6g conventional pkgfn3 1826 | 15 | 126 | 126 | 126 | 653 | 45 / 68 / 157 |
+| r6g conventional random6 1826 | 0 | 221 | 221 | - | - | 27 / 47 / 74 |
+| r6g conventional random6 1826 | 1 | 194 | - | - | - | 33 / 49 / 80 |
+| r6g conventional random6 1826 | 2 | 1215 | - | - | - | 26 / 44 / 73 |
+| r6g conventional random6 1826 | 3 | 88 | - | - | - | 23 / 33 / 60 |
+| r6g conventional random6 1826 | 4 | 765 | 1386 | - | - | 25 / 44 / 78 |
+| r6g conventional random6 1826 | 5 | 134 | 1610 | - | - | 35 / 50 / 91 |
+| r6g conventional random6 1826 | 6 | 1099 | - | - | - | 26 / 47 / 84 |
+| r6g conventional random6 1826 | 7 | - | - | - | - | 15 / 28 / 65 |
+| r6g conventional random6 1826 | 8 | 1338 | 1628 | - | - | 21 / 36 / 69 |
+| r6g conventional random6 1826 | 9 | 767 | 1299 | - | - | 21 / 36 / 63 |
+| r6g conventional random6 1826 | 10 | 927 | 927 | - | - | 26 / 40 / 72 |
+| r6g conventional random6 1826 | 11 | 1548 | - | - | - | 25 / 44 / 73 |
+| r6g conventional random6 1826 | 12 | 389 | 840 | 840 | - | 33 / 50 / 80 |
+| r6g conventional random6 1826 | 13 | 1440 | 1440 | - | - | 19 / 33 / 66 |
+| r6g conventional random6 1826 | 14 | 921 | 1348 | - | - | 24 / 42 / 76 |
+| r6g conventional random6 1826 | 15 | 1761 | - | - | - | 28 / 42 / 74 |
+| r6g conventional random6_old 1826 | 0 | 1383 | - | - | - | 21 / 34 / 72 |
+| r6g conventional random6_old 1826 | 1 | 1281 | - | - | - | 28 / 43 / 73 |
+| r6g vertical expert 1826 | 0 | 75 | 249 | 389 | - | 229 / 229 / 229 |
+| r6g vertical expert 1826 | 1 | 75 | 249 | - | - | 279 / 279 / 279 |
+| r6g vertical expert 1826 | 2 | 63 | 334 | 347 | - | 209 / 209 / 209 |
+| r6g vertical expert 1826 | 3 | 60 | 279 | 439 | - | 204 / 204 / 204 |
+| r6g vertical expert 1826 | 4 | 71 | 331 | - | - | 284 / 284 / 284 |
+| r6g vertical expert 1826 | 5 | 78 | 216 | 352 | - | 217 / 217 / 217 |
+| r6g vertical expert 1826 | 6 | 79 | 262 | 445 | - | 295 / 295 / 295 |
+| r6g vertical expert 1826 | 7 | 57 | 319 | 458 | - | 315 / 315 / 315 |
+| r6g vertical expert 1826 | 8 | 99 | 227 | 416 | - | 266 / 266 / 266 |
+| r6g vertical expert 1826 | 9 | 77 | 278 | 388 | - | 225 / 225 / 225 |
+| r6g vertical expert 1826 | 10 | 80 | 423 | - | - | 215 / 215 / 215 |
+| r6g vertical expert 1826 | 11 | 54 | 87 | 178 | - | 138 / 138 / 138 |
+| r6g vertical expert 1826 | 12 | 57 | 179 | 362 | 442 | 317 / 498 / 498 |
+| r6g vertical expert 1826 | 13 | 67 | 279 | 472 | - | 225 / 225 / 225 |
+| r6g vertical expert 1826 | 14 | 102 | 382 | - | - | 235 / 235 / 235 |
+| r6g vertical expert 1826 | 15 | 53 | 180 | 432 | - | 206 / 206 / 206 |
+| r6g vertical random6 1826 | 0 | 218 | 218 | - | - | 111 / 178 / 298 |
+| r6g vertical random6 1826 | 1 | 173 | 1142 | - | - | 133 / 201 / 353 |
+| r6g vertical random6 1826 | 2 | 321 | 758 | - | - | 116 / 191 / 332 |
+| r6g vertical random6 1826 | 3 | 81 | 569 | 639 | 639 | 128 / 192 / 325 |
+| r6g vertical random6 1826 | 4 | 320 | 457 | 842 | - | 108 / 181 / 351 |
+| r6g vertical random6 1826 | 5 | 282 | 1367 | - | - | 112 / 188 / 354 |
+| r6g vertical random6 1826 | 6 | 284 | 483 | 1731 | - | 164 / 236 / 400 |
+| r6g vertical random6 1826 | 7 | 405 | 731 | - | - | 95 / 168 / 329 |
+| r6g vertical random6 1826 | 8 | 259 | 388 | - | - | 120 / 184 / 336 |
+| r6g vertical random6 1826 | 9 | 267 | 267 | - | - | 99 / 149 / 288 |
+| r6g vertical random6 1826 | 10 | 265 | 348 | - | - | 103 / 164 / 300 |
+| r6g vertical random6 1826 | 11 | 412 | 942 | 1027 | - | 127 / 197 / 350 |
+| r6g vertical random6 1826 | 12 | 258 | 324 | 347 | - | 111 / 179 / 308 |
+| r6g vertical random6 1826 | 13 | 411 | 447 | - | - | 112 / 184 / 317 |
+| r6g vertical random6 1826 | 14 | 387 | 630 | - | - | 101 / 168 / 311 |
+| r6g vertical random6 1826 | 15 | 554 | 748 | - | - | 104 / 177 / 342 |
 
 ## onr_cu
 
@@ -292,6 +372,8 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6c conventional pkgfn3 3652 | 9 | 521 | 521 | - | - | 5 / 7 / 9 |
 | r6c conventional pkgfn3 3652 | 10 | 350 | 350 | - | - | 2 / 2 / 2 |
 | r6c conventional pkgfn3 3652 | 11 | 349 | 784 | - | - | 2 / 3 / 4 |
+| r6c conventional random6 1826 | 0 | - | - | - | - | 4 / 10 / 20 |
+| r6c conventional random6 1826 | 1 | - | - | - | - | 8 / 15 / 25 |
 | r6c vertical fast 730 | 0 | 215 | 215 | - | - | 6 /  /  |
 | r6c vertical fast 730 | 1 | 146 | 146 | - | - | 8 /  /  |
 | r6c vertical fast 730 | 2 | 216 | 216 | - | - | 8 /  /  |
@@ -336,6 +418,8 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6c vertical fast 3652 | 9 | 165 | 165 | 332 | 332 | 322 / 609 / 1176 |
 | r6c vertical fast 3652 | 10 | 168 | 313 | 669 | 823 | 354 / 637 / 1185 |
 | r6c vertical fast 3652 | 11 | 194 | 194 | 857 | 904 | 302 / 582 / 1145 |
+| r6c vertical random6 1826 | 0 | 407 | 579 | 1758 | - | 270 / 488 / 976 |
+| r6c vertical random6 1826 | 1 | 309 | 346 | 698 | 698 | 309 / 541 / 1055 |
 | r6c vertical fast 730 | 0 | 389 | 389 | 421 | 421 | 286 /  /  |
 | r6c vertical fast 730 | 1 | 338 | 338 | 387 | 435 | 309 /  /  |
 | r6c vertical fast 730 | 2 | 375 | 375 | 479 | 542 | 286 /  /  |
@@ -352,25 +436,101 @@ Main arms only (round 6c and 6g engines, generous stock, no sensitivity switch).
 | r6c vertical fast 730 | 13 | 300 | 300 | 407 | 463 | 338 /  /  |
 | r6c vertical fast 730 | 14 | 316 | 316 | 387 | - | 328 /  /  |
 | r6c vertical fast 730 | 15 | 306 | 318 | 374 | 440 | 341 /  /  |
-| r6g conventional bofn3 730 | 0 | 282 | 282 | - | - | 4 /  /  |
-| r6g conventional bofn3 730 | 1 | 551 | - | - | - | 5 /  /  |
-| r6g conventional bofn3 730 | 2 | 233 | 233 | 564 | - | 6 /  /  |
-| r6g conventional expert 730 | 0 | 725 | - | - | - | 6 /  /  |
-| r6g conventional expert 730 | 1 | - | - | - | - | 6 /  /  |
-| r6g conventional expert 730 | 2 | 672 | - | - | - | 7 /  /  |
-| r6g conventional expert 730 | 3 | 671 | - | - | - | 6 /  /  |
-| r6g conventional expert 730 | 4 | - | - | - | - | 8 /  /  |
-| r6g conventional expert 730 | 5 | - | - | - | - | 7 /  /  |
-| r6g conventional pkgfn3 730 | 0 | 387 | 671 | - | - | 4 /  /  |
-| r6g conventional pkgfn3 730 | 1 | 384 | 384 | - | - | 4 /  /  |
-| r6g conventional pkgfn3 730 | 2 | 264 | 264 | - | - | 3 /  /  |
-| r6g conventional pkgfn3 730 | 3 | 199 | 199 | - | - | 2 /  /  |
-| r6g conventional pkgfn3 730 | 4 | 491 | - | - | - | 7 /  /  |
-| r6g conventional pkgfn3 730 | 5 | 200 | 200 | - | - | 4 /  /  |
-| r6g vertical expert 730 | 0 | 365 | 409 | 451 | 451 | 77 /  /  |
-| r6g vertical expert 730 | 1 | 319 | 379 | 400 | 400 | 166 /  /  |
-| r6g vertical expert 730 | 2 | 369 | 369 | 466 | - | 81 /  /  |
-| r6g vertical expert 730 | 3 | 318 | 376 | 569 | 614 | 180 /  /  |
-| r6g vertical expert 730 | 4 | 344 | 429 | - | - | 106 /  /  |
-| r6g vertical expert 730 | 5 | 324 | 324 | 417 | 417 | 96 /  /  |
+| r6g conventional bofn3 1826 | 0 | 282 | 282 | - | - | 4 / 6 / 11 |
+| r6g conventional bofn3 1826 | 1 | 551 | 729 | - | - | 6 / 9 / 16 |
+| r6g conventional bofn3 1826 | 2 | 233 | 233 | 564 | 1311 | 6 / 9 / 15 |
+| r6g conventional bofn3 1826 | 3 | 255 | 255 | - | - | 5 / 10 / 12 |
+| r6g conventional bofn3 1826 | 4 | 848 | - | - | - | 1 / 2 / 5 |
+| r6g conventional bofn3 1826 | 5 | 190 | 190 | - | - | 1 / 1 / 1 |
+| r6g conventional bofn3 1826 | 6 | 325 | - | - | - | 1 / 1 / 2 |
+| r6g conventional bofn3 1826 | 7 | 260 | 260 | - | - | 2 / 3 / 3 |
+| r6g conventional bofn3 1826 | 8 | 248 | 248 | - | - | 1 / 1 / 1 |
+| r6g conventional bofn3 1826 | 9 | 291 | 291 | 352 | 465 | 6 / 9 / 10 |
+| r6g conventional bofn3 1826 | 10 | 1795 | - | - | - | 1 / 3 / 9 |
+| r6g conventional bofn3 1826 | 11 | 384 | 384 | - | - | 2 / 2 / 4 |
+| r6g conventional bofn3 1826 | 12 | 204 | 204 | - | - | 3 / 4 / 12 |
+| r6g conventional bofn3 1826 | 13 | 962 | 1064 | 1064 | 1064 | 1 / 3 / 7 |
+| r6g conventional bofn3 1826 | 14 | 256 | 315 | - | - | 4 / 5 / 5 |
+| r6g conventional bofn3 1826 | 15 | 706 | 871 | - | - | 7 / 11 / 11 |
+| r6g conventional expert 1826 | 0 | 725 | - | - | - | 6 / 11 / 22 |
+| r6g conventional expert 1826 | 1 | - | - | - | - | 6 / 12 / 24 |
+| r6g conventional expert 1826 | 2 | 672 | - | - | - | 7 / 12 / 21 |
+| r6g conventional expert 1826 | 3 | 671 | - | - | - | 7 / 12 / 21 |
+| r6g conventional expert 1826 | 4 | 1001 | - | - | - | 8 / 13 / 20 |
+| r6g conventional expert 1826 | 5 | 1522 | - | - | - | 8 / 13 / 22 |
+| r6g conventional expert 1826 | 6 | 1362 | - | - | - | 6 / 13 / 23 |
+| r6g conventional expert 1826 | 7 | 628 | - | - | - | 6 / 12 / 23 |
+| r6g conventional expert 1826 | 8 | 662 | - | - | - | 7 / 13 / 23 |
+| r6g conventional expert 1826 | 9 | - | - | - | - | 5 / 10 / 21 |
+| r6g conventional expert 1826 | 10 | 670 | - | - | - | 8 / 14 / 26 |
+| r6g conventional expert 1826 | 11 | 717 | - | - | - | 7 / 13 / 24 |
+| r6g conventional expert 1826 | 12 | 691 | 1804 | - | - | 7 / 11 / 23 |
+| r6g conventional expert 1826 | 13 | - | - | - | - | 6 / 12 / 20 |
+| r6g conventional expert 1826 | 14 | 721 | - | - | - | 5 / 10 / 21 |
+| r6g conventional expert 1826 | 15 | 552 | - | - | - | 7 / 11 / 22 |
+| r6g conventional pkgfn3 1826 | 0 | 387 | 671 | - | - | 4 / 5 / 6 |
+| r6g conventional pkgfn3 1826 | 1 | 361 | 361 | 1483 | - | 6 / 10 / 14 |
+| r6g conventional pkgfn3 1826 | 2 | 268 | 268 | - | - | 4 / 7 / 10 |
+| r6g conventional pkgfn3 1826 | 3 | 199 | 199 | - | - | 2 / 3 / 3 |
+| r6g conventional pkgfn3 1826 | 4 | 491 | 1336 | - | - | 7 / 12 / 18 |
+| r6g conventional pkgfn3 1826 | 5 | 200 | 200 | - | - | 4 / 5 / 5 |
+| r6g conventional pkgfn3 1826 | 6 | 454 | 555 | - | - | 3 / 3 / 4 |
+| r6g conventional pkgfn3 1826 | 7 | 263 | 263 | 1551 | - | 1 / 3 / 7 |
+| r6g conventional pkgfn3 1826 | 8 | 208 | 208 | - | - | 1 / 2 / 6 |
+| r6g conventional pkgfn3 1826 | 9 | 302 | 610 | - | - | 9 / 10 / 12 |
+| r6g conventional pkgfn3 1826 | 11 | 451 | - | - | - | 5 / 8 / 11 |
+| r6g conventional pkgfn3 1826 | 12 | 212 | 212 | - | - | 9 / 14 / 17 |
+| r6g conventional pkgfn3 1826 | 13 | 268 | 268 | - | - | 3 / 5 / 8 |
+| r6g conventional pkgfn3 1826 | 14 | 395 | 452 | - | - | 4 / 5 / 7 |
+| r6g conventional pkgfn3 1826 | 15 | - | - | - | - | 2 / 3 / 5 |
+| r6g conventional random6 1826 | 0 | - | - | - | - | 4 / 10 / 20 |
+| r6g conventional random6 1826 | 1 | - | - | - | - | 8 / 15 / 25 |
+| r6g conventional random6 1826 | 2 | 789 | 789 | - | - | 5 / 10 / 18 |
+| r6g conventional random6 1826 | 3 | 598 | - | - | - | 9 / 14 / 24 |
+| r6g conventional random6 1826 | 4 | 333 | 333 | - | - | 6 / 10 / 20 |
+| r6g conventional random6 1826 | 5 | 744 | - | - | - | 6 / 11 / 21 |
+| r6g conventional random6 1826 | 6 | - | - | - | - | 6 / 10 / 21 |
+| r6g conventional random6 1826 | 7 | - | - | - | - | 6 / 11 / 19 |
+| r6g conventional random6 1826 | 8 | 270 | 1095 | - | - | 5 / 7 / 14 |
+| r6g conventional random6 1826 | 9 | - | - | - | - | 8 / 12 / 22 |
+| r6g conventional random6 1826 | 10 | - | - | - | - | 6 / 9 / 19 |
+| r6g conventional random6 1826 | 11 | - | - | - | - | 5 / 12 / 17 |
+| r6g conventional random6 1826 | 12 | - | - | - | - | 4 / 7 / 16 |
+| r6g conventional random6 1826 | 13 | - | - | - | - | 6 / 11 / 17 |
+| r6g conventional random6 1826 | 14 | - | - | - | - | 9 / 14 / 24 |
+| r6g conventional random6 1826 | 15 | - | - | - | - | 6 / 10 / 22 |
+| r6g conventional random6_old 1826 | 0 | 591 | - | - | - | 10 / 16 / 23 |
+| r6g conventional random6_old 1826 | 1 | 512 | - | - | - | 6 / 11 / 23 |
+| r6g vertical expert 1826 | 0 | 365 | 409 | 451 | 451 | 77 / 77 / 77 |
+| r6g vertical expert 1826 | 1 | 319 | 379 | 400 | 400 | 166 / 166 / 166 |
+| r6g vertical expert 1826 | 2 | 369 | 369 | 466 | - | 81 / 81 / 81 |
+| r6g vertical expert 1826 | 3 | 318 | 376 | 569 | 614 | 181 / 188 / 188 |
+| r6g vertical expert 1826 | 4 | 344 | 429 | - | - | 106 / 106 / 106 |
+| r6g vertical expert 1826 | 5 | 324 | 324 | 417 | 417 | 96 / 96 / 96 |
+| r6g vertical expert 1826 | 6 | 463 | - | - | - | 22 / 22 / 22 |
+| r6g vertical expert 1826 | 7 | - | - | - | - | 28 / 28 / 28 |
+| r6g vertical expert 1826 | 8 | 416 | 506 | 620 | 620 | 197 / 245 / 245 |
+| r6g vertical expert 1826 | 9 | 372 | 394 | - | - | 141 / 141 / 141 |
+| r6g vertical expert 1826 | 10 | - | - | - | - | 26 / 26 / 26 |
+| r6g vertical expert 1826 | 11 | 318 | 326 | 533 | - | 179 / 179 / 179 |
+| r6g vertical expert 1826 | 12 | 253 | 320 | 428 | - | 130 / 130 / 130 |
+| r6g vertical expert 1826 | 13 | 275 | 323 | 365 | 365 | 122 / 122 / 122 |
+| r6g vertical expert 1826 | 14 | 270 | 309 | - | - | 79 / 79 / 79 |
+| r6g vertical expert 1826 | 15 | 283 | 394 | - | - | 115 / 115 / 115 |
+| r6g vertical random6 1826 | 0 | 407 | 579 | 1758 | - | 270 / 488 / 976 |
+| r6g vertical random6 1826 | 1 | 309 | 346 | 698 | 698 | 309 / 541 / 1055 |
+| r6g vertical random6 1826 | 2 | 365 | 365 | 1080 | 1080 | 263 / 510 / 1006 |
+| r6g vertical random6 1826 | 3 | 418 | 473 | 473 | 795 | 296 / 552 / 1031 |
+| r6g vertical random6 1826 | 4 | 267 | 267 | 565 | 565 | 304 / 547 / 1036 |
+| r6g vertical random6 1826 | 5 | 282 | 498 | - | - | 256 / 535 / 1016 |
+| r6g vertical random6 1826 | 6 | 500 | 631 | 1495 | 1495 | 198 / 450 / 932 |
+| r6g vertical random6 1826 | 7 | 351 | 351 | 1010 | 1010 | 291 / 527 / 1041 |
+| r6g vertical random6 1826 | 8 | 162 | 599 | 1020 | 1020 | 265 / 511 / 1020 |
+| r6g vertical random6 1826 | 9 | 407 | 407 | 407 | 407 | 277 / 525 / 1022 |
+| r6g vertical random6 1826 | 10 | 379 | 519 | 519 | - | 331 / 593 / 1089 |
+| r6g vertical random6 1826 | 11 | 366 | 580 | 666 | - | 305 / 533 / 1019 |
+| r6g vertical random6 1826 | 12 | 239 | 239 | 358 | 358 | 311 / 574 / 1057 |
+| r6g vertical random6 1826 | 13 | 285 | 288 | 288 | 800 | 297 / 551 / 1073 |
+| r6g vertical random6 1826 | 14 | 305 | 373 | - | - | 328 / 589 / 1063 |
+| r6g vertical random6 1826 | 15 | 323 | 414 | 1410 | 1410 | 306 / 560 / 1041 |
 
