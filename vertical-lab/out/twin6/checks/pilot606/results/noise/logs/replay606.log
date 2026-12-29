@@ -1,0 +1,1181 @@
+vertical_gpbo7_ei_s1 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_cal_s1 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_bofn7_s1 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_cal_s1 150 match 3.6s
+vertical_gpbo7_ei_s1 150 match 4.2s
+vertical_bofn7_s1 150 match 4.3s
+vertical_random_filtered_s6 120 match 5.1s
+vertical_bofn7_s1 180 match 4.9s
+vertical_random_filtered_s6 150 match 4.3s
+vertical_gpbo7_cal_s1 180 match 7.3s
+vertical_gpbo7_ei_s1 180 match 6.7s
+vertical_random_filtered_s6 180 match 5.9s
+vertical_gpbo7_ei_s1 210 match 5.0s
+vertical_bofn7_s1 210 NO MATCH 6.8s
+vertical_gpbo7_cal_s1 210 match 8.4s
+vertical_random_filtered_s6 210 match 6.9s
+vertical_gpbo7_ei_s1 240 match 8.2s
+vertical_bofn7_s1 240 match 9.4s
+vertical_gpbo7_cal_s1 240 match 12.7s
+vertical_random_filtered_s6 240 match 16.0s
+vertical_bofn7_s1 270 match 16.8s
+vertical_gpbo7_ei_s1 270 match 21.0s
+vertical_gpbo7_cal_s1 270 match 20.9s
+vertical_random_filtered_s6 270 match 17.4s
+vertical_bofn7_s1 300 match 32.8s
+vertical_gpbo7_ei_s1 300 match 30.4s
+vertical_gpbo7_cal_s1 300 match 41.1s
+vertical_random_filtered_s6 300 match 51.2s
+vertical_gpbo7_ei_s1 330 match 52.7s
+vertical_bofn7_s1 330 match 63.0s
+vertical_gpbo7_cal_s1 330 match 67.8s
+vertical_random_filtered_s6 330 match 109.6s
+vertical_gpbo7_ei_s1 365 match 118.4s
+done vertical_gpbo7_ei_s1
+vertical_random_filtered_s4 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_random_filtered_s4 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_random_filtered_s4 180 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_random_filtered_s4 210 match 11.5s
+vertical_random_filtered_s4 240 match 19.4s
+vertical_bofn7_s1 365 match 144.6s
+done vertical_bofn7_s1
+vertical_gpbo7_s1 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_s1 150 match 3.9s
+vertical_gpbo7_s1 180 match 7.7s
+vertical_random_filtered_s4 270 match 22.2s
+vertical_gpbo7_cal_s1 365 match 144.5s
+done vertical_gpbo7_cal_s1
+vertical_gpbo7_score_s1 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_s1 210 match 14.8s
+vertical_gpbo7_score_s1 150 match 6.7s
+vertical_gpbo7_score_s1 180 match 7.1s
+vertical_random_filtered_s4 300 match 27.8s
+vertical_gpbo7_s1 240 match 19.1s
+vertical_gpbo7_score_s1 210 match 12.7s
+vertical_gpbo7_score_s1 240 match 18.9s
+vertical_gpbo7_s1 270 match 32.5s
+vertical_random_filtered_s6 365 match 147.5s
+done vertical_random_filtered_s6
+vertical_gpbo7_ei_s6 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_ei_s6 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_ei_s6 180 match 3.9s
+vertical_gpbo7_ei_s6 210 match 4.6s
+vertical_gpbo7_ei_s6 240 match 7.6s
+vertical_gpbo7_score_s1 270 match 32.7s
+vertical_gpbo7_ei_s6 270 match 16.1s
+vertical_random_filtered_s4 330 match 70.7s
+vertical_gpbo7_s1 300 match 48.7s
+vertical_gpbo7_ei_s6 300 match 30.2s
+vertical_gpbo7_score_s1 300 match 46.9s
+vertical_gpbo7_ei_s6 330 match 59.3s
+vertical_gpbo7_score_s1 330 match 64.8s
+vertical_gpbo7_s1 330 match 99.4s
+vertical_random_filtered_s4 365 match 129.5s
+done vertical_random_filtered_s4
+vertical_random_filtered_s1 120 match 6.6s
+vertical_random_filtered_s1 150 match 6.2s
+vertical_random_filtered_s1 180 match 9.5s
+vertical_random_filtered_s1 210 match 15.9s
+vertical_gpbo7_ei_s6 365 match 102.8s
+done vertical_gpbo7_ei_s6
+vertical_random_filtered_s1 240 match 20.6s
+vertical_bofn7_s3 120 match 3.1s
+vertical_bofn7_s3 150 match 3.7s
+vertical_bofn7_s3 180 match 4.7s
+vertical_gpbo7_score_s1 365 match 109.1s
+done vertical_gpbo7_score_s1
+vertical_bofn7_s3 210 match 8.2s
+vertical_bofn7_s4 120 match 5.4s
+vertical_bofn7_s4 150 match 5.8s
+vertical_random_filtered_s1 270 match 29.7s
+vertical_gpbo7_s1 365 match 112.2s
+done vertical_gpbo7_s1
+vertical_gpbo7_s6 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_s6 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_bofn7_s3 240 match 13.5s
+vertical_gpbo7_s6 180 match 3.5s
+vertical_bofn7_s4 180 match 8.6s
+vertical_gpbo7_s6 210 match 4.5s
+vertical_bofn7_s4 210 match 10.0s
+vertical_bofn7_s3 270 match 15.4s
+vertical_gpbo7_s6 240 match 11.0s
+vertical_bofn7_s4 240 match 14.2s
+vertical_gpbo7_s6 270 match 12.9s
+vertical_random_filtered_s1 300 match 40.6s
+vertical_bofn7_s3 300 match 31.8s
+vertical_bofn7_s4 270 match 24.2s
+vertical_gpbo7_s6 300 match 26.8s
+vertical_bofn7_s4 300 match 43.1s
+vertical_bofn7_s3 330 match 54.8s
+vertical_gpbo7_s6 330 match 45.9s
+vertical_random_filtered_s1 330 match 69.9s
+vertical_bofn7_s4 330 NO MATCH 59.1s
+vertical_gpbo7_s6 365 match 96.7s
+done vertical_gpbo7_s6
+vertical_bofn7_s6 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_bofn7_s6 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_bofn7_s6 180 match 3.9s
+vertical_random_filtered_s1 365 match 101.5s
+done vertical_random_filtered_s1
+vertical_gpbo7_score_s6 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_score_s6 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_bofn7_s6 210 match 4.8s
+vertical_bofn7_s3 365 match 110.4s
+done vertical_bofn7_s3
+vertical_gpbo7_score_s6 180 match 3.6s
+vertical_gpbo7_score_s6 210 match 4.7s
+vertical_gpbo7_score_s3 120 match 2.7s
+vertical_gpbo7_score_s3 150 match 2.7s
+vertical_bofn7_s6 240 match 9.4s
+vertical_gpbo7_score_s3 180 match 6.7s
+vertical_gpbo7_score_s6 240 match 11.1s
+vertical_bofn7_s6 270 NO MATCH 11.7s
+vertical_gpbo7_score_s3 210 match 9.5s
+vertical_bofn7_s4 365 match 92.7s
+done vertical_bofn7_s4
+vertical_gpbo7_score_s6 270 match 20.0s
+vertical_gpbo7_score_s3 240 match 12.5s
+vertical_gpbo7_cal_s3 120 match 2.8s
+vertical_gpbo7_cal_s3 150 match 2.6s
+vertical_gpbo7_cal_s3 180 match 7.4s
+vertical_bofn7_s6 300 match 29.0s
+vertical_gpbo7_score_s3 270 match 16.1s
+vertical_gpbo7_cal_s3 210 NO MATCH 10.4s
+vertical_gpbo7_score_s6 300 match 26.6s
+vertical_gpbo7_cal_s3 240 match 13.7s
+vertical_gpbo7_score_s3 300 match 25.7s
+vertical_gpbo7_cal_s3 270 match 22.1s
+vertical_bofn7_s6 330 match 63.8s
+vertical_gpbo7_cal_s3 300 match 25.7s
+vertical_gpbo7_score_s3 330 match 45.3s
+vertical_gpbo7_score_s6 330 match 71.3s
+vertical_gpbo7_cal_s3 330 match 45.6s
+vertical_gpbo7_score_s3 365 match 94.1s
+done vertical_gpbo7_score_s3
+vertical_bofn7_s6 365 match 108.8s
+done vertical_bofn7_s6
+vertical_gpbo7_ei_s2 120 match 3.8s
+vertical_gpbo7_ei_s3 120 match 2.4s
+vertical_gpbo7_ei_s2 150 match 4.0s
+vertical_gpbo7_ei_s3 150 match 3.1s
+vertical_gpbo7_cal_s3 365 match 64.9s
+done vertical_gpbo7_cal_s3
+vertical_gpbo7_ei_s3 180 match 5.5s
+vertical_gpbo7_ei_s2 180 match 7.9s
+vertical_bofn7_s2 120 match 4.9s
+vertical_gpbo7_ei_s3 210 match 5.9s
+vertical_bofn7_s2 150 match 5.2s
+vertical_gpbo7_ei_s2 210 match 8.6s
+vertical_gpbo7_ei_s3 240 match 9.7s
+vertical_bofn7_s2 180 match 8.2s
+vertical_gpbo7_score_s6 365 match 119.2s
+done vertical_gpbo7_score_s6
+vertical_gpbo7_ei_s2 240 match 12.8s
+vertical_bofn7_s2 210 match 8.0s
+vertical_gpbo7_s4 120 match 5.3s
+vertical_gpbo7_s4 150 match 4.6s
+vertical_gpbo7_ei_s3 270 match 15.5s
+vertical_bofn7_s2 240 match 8.1s
+vertical_gpbo7_ei_s2 270 match 11.2s
+vertical_gpbo7_s4 180 match 5.8s
+vertical_bofn7_s2 270 match 10.1s
+vertical_gpbo7_s4 210 match 6.9s
+vertical_gpbo7_s4 240 match 8.6s
+vertical_bofn7_s2 300 match 16.8s
+vertical_gpbo7_s4 270 match 9.0s
+vertical_gpbo7_ei_s2 300 match 28.4s
+vertical_gpbo7_ei_s3 300 match 33.5s
+vertical_gpbo7_s4 300 match 19.0s
+vertical_gpbo7_ei_s2 330 match 37.1s
+vertical_bofn7_s2 330 match 41.5s
+vertical_gpbo7_s4 330 match 26.7s
+vertical_gpbo7_ei_s3 330 match 53.6s
+vertical_gpbo7_s4 365 match 41.1s
+done vertical_gpbo7_s4
+vertical_gpbo7_ei_s4 120 match 4.0s
+vertical_gpbo7_ei_s4 150 match 4.9s
+vertical_gpbo7_ei_s4 180 match 4.8s
+vertical_bofn7_s2 365 match 67.6s
+done vertical_bofn7_s2
+vertical_gpbo7_ei_s4 210 match 12.2s
+vertical_random_filtered_s2 120 match 6.8s
+vertical_gpbo7_ei_s2 365 match 89.3s
+done vertical_gpbo7_ei_s2
+vertical_gpbo7_ei_s4 240 match 13.2s
+vertical_random_filtered_s2 150 match 10.8s
+vertical_random_uniform_s1 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_ei_s3 365 match 73.8s
+done vertical_gpbo7_ei_s3
+vertical_random_uniform_s1 150 match 4.0s
+vertical_random_filtered_s2 180 match 8.5s
+vertical_random_uniform_s1 180 match 3.7s
+vertical_gpbo7_cal_s4 120 match 4.6s
+vertical_gpbo7_ei_s4 270 match 12.9s
+vertical_gpbo7_cal_s4 150 match 5.4s
+vertical_random_filtered_s2 210 match 8.7s
+vertical_random_uniform_s1 210 match 11.1s
+vertical_gpbo7_cal_s4 180 match 8.7s
+vertical_random_filtered_s2 240 match 11.4s
+vertical_gpbo7_cal_s4 210 match 9.0s
+vertical_random_uniform_s1 240 match 13.0s
+vertical_gpbo7_ei_s4 300 match 24.4s
+vertical_gpbo7_cal_s4 240 match 6.8s
+vertical_random_filtered_s2 270 match 16.1s
+vertical_random_uniform_s1 270 match 12.1s
+vertical_gpbo7_cal_s4 270 match 12.3s
+vertical_random_uniform_s1 300 match 18.1s
+vertical_random_filtered_s2 300 match 22.3s
+vertical_gpbo7_cal_s4 300 match 19.2s
+vertical_gpbo7_ei_s4 330 match 36.0s
+vertical_random_uniform_s1 330 match 20.4s
+vertical_random_filtered_s2 330 match 26.5s
+vertical_gpbo7_cal_s4 330 match 30.3s
+vertical_random_uniform_s1 365 match 28.1s
+done vertical_random_uniform_s1
+vertical_random_uniform_s6 120 match 4.1s
+vertical_random_uniform_s6 150 match 3.0s
+vertical_random_uniform_s6 180 match 4.7s
+vertical_random_uniform_s6 210 match 5.9s
+vertical_gpbo7_ei_s4 365 match 66.0s
+done vertical_gpbo7_ei_s4
+vertical_random_uniform_s6 240 match 11.3s
+vertical_gpbo7_s3 120 match 2.7s
+vertical_gpbo7_s3 150 match 2.5s
+vertical_gpbo7_cal_s4 365 match 48.4s
+done vertical_gpbo7_cal_s4
+vertical_gpbo7_s3 180 match 4.8s
+vertical_gpbo7_score_s4 120 match 4.5s
+vertical_random_uniform_s6 270 match 15.0s
+vertical_gpbo7_s3 210 match 7.5s
+vertical_gpbo7_score_s4 150 match 4.5s
+vertical_random_filtered_s2 365 match 69.0s
+done vertical_random_filtered_s2
+vertical_gpbo7_s3 240 match 7.5s
+vertical_gpbo7_score_s4 180 match 6.1s
+vertical_gpbo7_cal_s2 120 match 3.8s
+vertical_random_uniform_s6 300 match 11.5s
+vertical_gpbo7_cal_s2 150 match 5.3s
+vertical_gpbo7_score_s4 210 match 7.3s
+vertical_gpbo7_s3 270 match 12.0s
+vertical_gpbo7_cal_s2 180 match 8.7s
+vertical_gpbo7_score_s4 240 match 8.9s
+vertical_random_uniform_s6 330 match 17.7s
+vertical_gpbo7_cal_s2 210 match 8.9s
+vertical_gpbo7_s3 300 match 16.3s
+vertical_gpbo7_score_s4 270 match 12.3s
+vertical_gpbo7_cal_s2 240 match 5.4s
+vertical_gpbo7_cal_s2 270 match 6.8s
+vertical_gpbo7_score_s4 300 match 15.9s
+vertical_gpbo7_cal_s2 300 match 15.2s
+vertical_random_uniform_s6 365 match 32.6s
+done vertical_random_uniform_s6
+vertical_gpbo7_s3 330 match 27.5s
+vertical_gpbo7_s2 120 match 4.0s
+vertical_gpbo7_s2 150 match 4.8s
+vertical_gpbo7_s2 180 match 6.3s
+vertical_gpbo7_s2 210 match 4.7s
+vertical_gpbo7_cal_s2 330 match 26.2s
+vertical_gpbo7_s2 240 match 6.2s
+vertical_gpbo7_score_s4 330 match 39.7s
+vertical_gpbo7_s2 270 match 15.4s
+vertical_gpbo7_s3 365 match 48.7s
+done vertical_gpbo7_s3
+vertical_bofn7_s5 120 match 6.3s
+vertical_bofn7_s5 150 match 4.4s
+vertical_gpbo7_cal_s2 365 match 42.7s
+done vertical_gpbo7_cal_s2
+vertical_bofn7_s5 180 match 6.4s
+vertical_gpbo7_s2 300 match 27.2s
+vertical_random_filtered_s3 120 match 6.5s
+vertical_bofn7_s5 210 match 6.9s
+vertical_random_filtered_s3 150 match 4.7s
+vertical_bofn7_s5 240 match 6.7s
+vertical_random_filtered_s3 180 match 7.7s
+vertical_bofn7_s5 270 match 6.1s
+vertical_gpbo7_score_s4 365 match 64.5s
+done vertical_gpbo7_score_s4
+vertical_gpbo7_cal_s0 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_cal_s0 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_bofn7_s5 300 match 10.0s
+vertical_random_filtered_s3 210 match 14.5s
+vertical_gpbo7_cal_s0 180 match 8.5s
+vertical_gpbo7_s2 330 NO MATCH 39.2s
+vertical_gpbo7_cal_s0 210 match 7.2s
+vertical_random_filtered_s3 240 match 14.5s
+vertical_gpbo7_cal_s0 240 match 7.3s
+vertical_bofn7_s5 330 match 22.5s
+vertical_gpbo7_cal_s0 270 match 7.4s
+vertical_random_filtered_s3 270 match 20.9s
+vertical_gpbo7_cal_s0 300 match 21.6s
+vertical_bofn7_s5 365 match 45.7s
+done vertical_bofn7_s5
+vertical_random_filtered_s3 300 match 31.6s
+vertical_bofn7_s7 120 match 3.2s
+vertical_bofn7_s7 150 match 3.1s
+vertical_bofn7_s7 180 match 4.7s
+vertical_gpbo7_cal_s0 330 match 31.9s
+vertical_gpbo7_s2 365 match 80.7s
+done vertical_gpbo7_s2
+vertical_bofn7_s7 210 match 10.0s
+vertical_gpbo7_s0 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_s0 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_bofn7_s7 240 match 7.8s
+vertical_gpbo7_s0 180 match 7.2s
+vertical_bofn7_s7 270 match 8.5s
+vertical_random_filtered_s3 330 match 38.3s
+vertical_gpbo7_s0 210 match 8.2s
+vertical_gpbo7_s0 240 match 12.8s
+vertical_gpbo7_cal_s0 365 match 41.7s
+done vertical_gpbo7_cal_s0
+vertical_bofn7_s7 300 match 15.6s
+vertical_bofn7_s0 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_bofn7_s0 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_s0 270 match 10.3s
+vertical_bofn7_s0 180 match 7.2s
+vertical_bofn7_s0 210 match 8.2s
+vertical_gpbo7_s0 300 match 14.3s
+vertical_bofn7_s0 240 match 10.6s
+vertical_bofn7_s7 330 match 33.0s
+vertical_bofn7_s0 270 match 11.7s
+vertical_random_filtered_s3 365 match 63.1s
+done vertical_random_filtered_s3
+vertical_gpbo7_ei_s0 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_ei_s0 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_s0 330 match 29.7s
+vertical_bofn7_s0 300 match 15.2s
+vertical_gpbo7_ei_s0 180 match 7.4s
+vertical_gpbo7_ei_s0 210 match 8.7s
+vertical_bofn7_s7 365 match 35.4s
+done vertical_bofn7_s7
+vertical_gpbo7_ei_s0 240 match 5.1s
+vertical_gpbo7_score_s2 120 match 3.9s
+vertical_gpbo7_score_s2 150 match 3.7s
+vertical_bofn7_s0 330 match 23.8s
+vertical_gpbo7_ei_s0 270 match 7.7s
+vertical_gpbo7_score_s2 180 match 6.5s
+vertical_gpbo7_ei_s0 300 match 10.4s
+vertical_gpbo7_score_s2 210 match 5.4s
+vertical_gpbo7_score_s2 240 match 9.6s
+vertical_gpbo7_s0 365 match 48.3s
+done vertical_gpbo7_s0
+vertical_random_uniform_s3 120 match 3.0s
+vertical_gpbo7_ei_s0 330 match 18.9s
+vertical_random_uniform_s3 150 match 2.6s
+vertical_gpbo7_score_s2 270 match 10.1s
+vertical_random_uniform_s3 180 match 4.6s
+vertical_random_uniform_s3 210 match 6.7s
+vertical_gpbo7_score_s2 300 match 16.4s
+vertical_bofn7_s0 365 match 48.1s
+done vertical_bofn7_s0
+vertical_random_uniform_s3 240 match 11.0s
+vertical_gpbo7_ei_s5 120 match 5.3s
+vertical_gpbo7_ei_s5 150 match 6.2s
+vertical_random_uniform_s3 270 match 10.6s
+vertical_gpbo7_ei_s0 365 match 33.5s
+done vertical_gpbo7_ei_s0
+vertical_gpbo7_ei_s5 180 match 7.1s
+vertical_gpbo7_cal_s5 120 match 5.3s
+vertical_gpbo7_score_s2 330 NO MATCH 24.0s
+vertical_random_uniform_s3 300 match 12.0s
+vertical_gpbo7_cal_s5 150 match 5.1s
+vertical_gpbo7_ei_s5 210 match 7.8s
+vertical_gpbo7_cal_s5 180 match 6.5s
+vertical_gpbo7_ei_s5 240 match 8.6s
+vertical_gpbo7_cal_s5 210 match 6.2s
+vertical_random_uniform_s3 330 match 14.3s
+vertical_gpbo7_ei_s5 270 match 5.6s
+vertical_gpbo7_cal_s5 240 match 6.2s
+vertical_gpbo7_ei_s5 300 match 8.6s
+vertical_gpbo7_cal_s5 270 match 10.9s
+vertical_gpbo7_score_s2 365 match 35.2s
+done vertical_gpbo7_score_s2
+vertical_random_uniform_s3 365 match 23.2s
+done vertical_random_uniform_s3
+vertical_gpbo7_cal_s7 120 match 3.0s
+vertical_gpbo7_cal_s5 300 match 8.7s
+vertical_gpbo7_cal_s7 150 match 2.6s
+vertical_gpbo7_score_s5 120 match 3.4s
+vertical_gpbo7_ei_s5 330 match 17.5s
+vertical_gpbo7_cal_s7 180 match 4.9s
+vertical_gpbo7_score_s5 150 match 7.1s
+vertical_gpbo7_cal_s7 210 match 7.0s
+vertical_gpbo7_cal_s5 330 match 16.1s
+vertical_gpbo7_score_s5 180 match 8.7s
+vertical_gpbo7_cal_s7 240 match 8.7s
+vertical_gpbo7_score_s5 210 match 11.4s
+vertical_gpbo7_cal_s7 270 match 10.9s
+vertical_gpbo7_ei_s5 365 match 33.7s
+done vertical_gpbo7_ei_s5
+vertical_gpbo7_score_s5 240 match 9.0s
+vertical_random_uniform_s2 120 match 4.1s
+vertical_gpbo7_cal_s5 365 match 27.5s
+done vertical_gpbo7_cal_s5
+vertical_gpbo7_score_s5 270 match 4.8s
+vertical_gpbo7_cal_s7 300 match 12.9s
+vertical_gpbo7_score_s0 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_gpbo7_score_s0 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_random_uniform_s2 150 match 5.1s
+vertical_gpbo7_score_s0 180 match 5.1s
+vertical_gpbo7_score_s0 210 match 4.8s
+vertical_random_uniform_s2 180 match 7.4s
+vertical_gpbo7_score_s5 300 match 13.1s
+vertical_random_uniform_s2 210 match 5.6s
+vertical_gpbo7_cal_s7 330 match 18.7s
+vertical_gpbo7_score_s0 240 match 12.2s
+vertical_random_uniform_s2 240 match 7.6s
+vertical_gpbo7_score_s5 330 match 14.7s
+vertical_gpbo7_score_s0 270 match 10.5s
+vertical_random_uniform_s2 270 match 12.1s
+vertical_gpbo7_score_s0 300 match 10.5s
+vertical_gpbo7_cal_s7 365 match 29.6s
+done vertical_gpbo7_cal_s7
+vertical_random_uniform_s4 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_random_uniform_s4 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_random_uniform_s2 300 match 16.3s
+vertical_gpbo7_score_s5 365 match 27.2s
+done vertical_gpbo7_score_s5
+vertical_random_uniform_s4 180 match 4.8s
+vertical_gpbo7_score_s0 330 match 16.1s
+vertical_random_uniform_s4 210 match 4.5s
+vertical_random_filtered_s5 120 match 4.0s
+vertical_random_filtered_s5 150 match 6.5s
+vertical_random_uniform_s2 330 match 15.7s
+vertical_random_uniform_s4 240 match 9.4s
+vertical_random_filtered_s5 180 match 9.1s
+vertical_random_uniform_s4 270 match 12.2s
+vertical_random_filtered_s5 210 match 10.4s
+vertical_random_uniform_s2 365 match 20.7s
+done vertical_random_uniform_s2
+vertical_gpbo7_score_s0 365 match 32.1s
+done vertical_gpbo7_score_s0
+vertical_gpbo7_ei_s7 120 match 2.9s
+vertical_random_filtered_s7 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_random_uniform_s4 300 match 14.6s
+vertical_random_filtered_s5 240 match 10.9s
+vertical_gpbo7_ei_s7 150 match 3.9s
+vertical_random_filtered_s7 150 match 5.0s
+vertical_gpbo7_ei_s7 180 match 4.8s
+vertical_random_filtered_s7 180 match 4.7s
+vertical_random_uniform_s4 330 match 8.0s
+vertical_gpbo7_ei_s7 210 match 5.7s
+vertical_random_filtered_s7 210 match 5.5s
+vertical_random_filtered_s5 270 match 13.9s
+vertical_random_uniform_s4 365 match 10.7s
+done vertical_random_uniform_s4
+vertical_gpbo7_ei_s7 240 match 7.2s
+vertical_random_filtered_s7 240 match 8.1s
+vertical_gpbo7_s5 120 match 3.8s
+vertical_gpbo7_ei_s7 270 match 5.9s
+vertical_random_filtered_s5 300 match 14.0s
+vertical_gpbo7_s5 150 match 5.1s
+vertical_gpbo7_ei_s7 300 match 7.1s
+vertical_gpbo7_s5 180 NO MATCH 4.4s
+vertical_random_filtered_s7 270 match 13.1s
+vertical_gpbo7_s5 210 match 6.3s
+vertical_gpbo7_ei_s7 330 match 13.3s
+vertical_gpbo7_s5 240 match 7.6s
+vertical_random_filtered_s7 300 match 15.8s
+vertical_random_filtered_s5 330 match 21.9s
+vertical_gpbo7_s5 270 match 5.6s
+vertical_gpbo7_ei_s7 365 match 19.5s
+done vertical_gpbo7_ei_s7
+vertical_gpbo7_s5 300 match 11.8s
+vertical_random_filtered_s7 330 match 18.9s
+vertical_random_filtered_s0 120 match 3.5s
+vertical_random_filtered_s0 150 match 5.5s
+vertical_gpbo7_s5 330 match 14.9s
+vertical_random_filtered_s0 180 match 5.8s
+vertical_random_filtered_s5 365 match 33.7s
+done vertical_random_filtered_s5
+vertical_random_filtered_s0 210 match 6.6s
+vertical_gpbo7_score_s7 120 match 3.1s
+vertical_gpbo7_score_s7 150 match 2.5s
+vertical_random_filtered_s7 365 match 25.8s
+done vertical_random_filtered_s7
+vertical_gpbo7_score_s7 180 match 4.4s
+vertical_random_filtered_s0 240 match 11.0s
+vertical_gpbo7_s7 120 match 2.7s
+vertical_gpbo7_s7 150 match 2.5s
+vertical_gpbo7_s5 365 match 22.5s
+done vertical_gpbo7_s5
+vertical_gpbo7_score_s7 210 match 8.0s
+vertical_gpbo7_s7 180 match 6.3s
+vertical_random_uniform_s0 120 match 4.3s
+vertical_gpbo7_score_s7 240 match 5.3s
+vertical_random_filtered_s0 270 match 12.4s
+vertical_random_uniform_s0 150 match 4.0s
+vertical_gpbo7_s7 210 match 5.9s
+vertical_gpbo7_score_s7 270 match 8.0s
+vertical_random_uniform_s0 180 match 5.6s
+vertical_gpbo7_s7 240 match 7.6s
+vertical_random_filtered_s0 300 match 10.6s
+vertical_random_uniform_s0 210 match 5.1s
+vertical_gpbo7_score_s7 300 match 10.3s
+vertical_gpbo7_s7 270 match 8.2s
+vertical_random_uniform_s0 240 match 7.4s
+vertical_random_filtered_s0 330 match 12.3s
+vertical_gpbo7_s7 300 match 8.7s
+vertical_random_uniform_s0 270 match 10.9s
+vertical_gpbo7_score_s7 330 match 18.0s
+vertical_gpbo7_s7 330 match 11.4s
+vertical_random_uniform_s0 300 match 14.1s
+vertical_random_filtered_s0 365 match 25.4s
+done vertical_random_filtered_s0
+vertical_random_uniform_s5 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_random_uniform_s5 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+vertical_random_uniform_s5 180 match 4.1s
+vertical_gpbo7_score_s7 365 match 20.2s
+done vertical_gpbo7_score_s7
+vertical_gpbo7_s7 365 NO MATCH 18.7s
+done vertical_gpbo7_s7
+vertical_random_uniform_s5 210 match 2.9s
+vertical_random_uniform_s0 330 match 14.3s
+vertical_random_uniform_s7 120 match 2.2s
+vertical_random_uniform_s5 240 match 3.3s
+vertical_random_uniform_s7 150 match 3.0s
+conventional_random_filtered_s6 120 match 4.1s
+vertical_random_uniform_s7 180 match 4.4s
+conventional_random_filtered_s6 150 match 4.6s
+vertical_random_uniform_s5 270 match 7.7s
+vertical_random_uniform_s0 365 match 11.1s
+done vertical_random_uniform_s0
+vertical_random_uniform_s7 210 match 5.2s
+conventional_random_filtered_s6 180 match 6.4s
+conventional_bofn7_s3 120 match 4.4s
+vertical_random_uniform_s7 240 match 5.3s
+vertical_random_uniform_s5 300 match 9.6s
+conventional_bofn7_s3 150 match 6.1s
+conventional_random_filtered_s6 210 match 8.5s
+vertical_random_uniform_s7 270 match 8.0s
+vertical_random_uniform_s5 330 match 8.6s
+conventional_bofn7_s3 180 match 8.0s
+conventional_random_filtered_s6 240 match 8.5s
+vertical_random_uniform_s7 300 match 10.2s
+conventional_bofn7_s3 210 match 6.1s
+vertical_random_uniform_s5 365 match 11.0s
+done vertical_random_uniform_s5
+conventional_random_filtered_s6 270 match 9.8s
+conventional_bofn7_s3 240 match 4.9s
+conventional_random_filtered_s1 120 match 3.5s
+vertical_random_uniform_s7 330 match 11.6s
+conventional_bofn7_s3 270 match 6.2s
+conventional_random_filtered_s6 300 match 7.0s
+conventional_random_filtered_s1 150 match 4.9s
+conventional_bofn7_s3 300 match 4.2s
+conventional_random_filtered_s1 180 match 7.4s
+conventional_random_filtered_s6 330 match 8.9s
+vertical_random_uniform_s7 365 match 10.3s
+done vertical_random_uniform_s7
+conventional_bofn7_s3 330 match 6.5s
+conventional_bofn7_s3 365 match 4.8s
+done conventional_bofn7_s3
+conventional_gpbo7_ei_s4 120 match 5.1s
+conventional_random_filtered_s1 210 match 9.3s
+conventional_random_filtered_s6 365 match 9.4s
+done conventional_random_filtered_s6
+conventional_gpbo7_score_s3 120 match 4.2s
+conventional_gpbo7_ei_s4 150 match 5.7s
+conventional_bofn7_s2 120 match 2.7s
+conventional_random_filtered_s1 240 match 7.4s
+conventional_bofn7_s2 150 match 4.0s
+conventional_gpbo7_score_s3 150 match 5.9s
+conventional_gpbo7_ei_s4 180 match 5.8s
+conventional_bofn7_s2 180 match 5.4s
+conventional_random_filtered_s1 270 match 8.2s
+conventional_gpbo7_score_s3 180 match 6.6s
+conventional_gpbo7_ei_s4 210 match 7.3s
+conventional_bofn7_s2 210 match 7.4s
+conventional_gpbo7_score_s3 210 match 6.7s
+conventional_gpbo7_ei_s4 240 match 5.7s
+conventional_random_filtered_s1 300 match 8.7s
+conventional_gpbo7_ei_s4 270 match 4.3s
+conventional_bofn7_s2 240 match 7.1s
+conventional_gpbo7_score_s3 240 match 8.1s
+conventional_random_filtered_s1 330 match 7.9s
+conventional_gpbo7_ei_s4 300 match 7.0s
+conventional_bofn7_s2 270 match 8.8s
+conventional_gpbo7_score_s3 270 match 8.3s
+conventional_gpbo7_ei_s4 330 match 4.6s
+conventional_random_filtered_s1 365 match 8.7s
+done conventional_random_filtered_s1
+conventional_gpbo7_ei_s4 365 match 4.8s
+done conventional_gpbo7_ei_s4
+conventional_gpbo7_ei_s2 120 match 2.7s
+conventional_gpbo7_score_s3 300 match 6.5s
+conventional_random_filtered_s5 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_bofn7_s2 300 match 8.1s
+conventional_gpbo7_ei_s2 150 match 3.8s
+conventional_random_filtered_s5 150 match 4.4s
+conventional_gpbo7_score_s3 330 match 5.4s
+conventional_bofn7_s2 330 match 6.0s
+conventional_gpbo7_ei_s2 180 match 5.9s
+conventional_random_filtered_s5 180 match 5.2s
+conventional_bofn7_s2 365 match 5.5s
+done conventional_bofn7_s2
+conventional_gpbo7_score_s3 365 match 7.8s
+done conventional_gpbo7_score_s3
+conventional_random_filtered_s5 210 match 5.1s
+conventional_gpbo7_ei_s2 210 match 8.3s
+conventional_gpbo7_ei_s3 120 match 3.7s
+conventional_gpbo7_cal_s3 120 match 5.7s
+conventional_random_filtered_s5 240 match 7.4s
+conventional_gpbo7_ei_s3 150 match 5.4s
+conventional_gpbo7_cal_s3 150 match 5.8s
+conventional_gpbo7_ei_s2 240 match 9.5s
+conventional_random_filtered_s5 270 match 6.2s
+conventional_gpbo7_cal_s3 180 match 6.6s
+conventional_gpbo7_ei_s3 180 match 7.8s
+conventional_random_filtered_s5 300 match 7.0s
+conventional_gpbo7_ei_s2 270 match 8.8s
+conventional_gpbo7_ei_s3 210 match 5.3s
+conventional_random_filtered_s5 330 match 4.9s
+conventional_gpbo7_cal_s3 210 match 9.4s
+conventional_gpbo7_ei_s2 300 match 7.1s
+conventional_gpbo7_ei_s3 240 match 5.9s
+conventional_random_filtered_s5 365 match 5.5s
+done conventional_random_filtered_s5
+conventional_gpbo7_cal_s3 240 match 6.8s
+conventional_gpbo7_ei_s3 270 match 5.3s
+conventional_gpbo7_ei_s2 330 match 8.0s
+conventional_bofn7_s4 120 match 5.6s
+conventional_gpbo7_cal_s3 270 match 6.5s
+conventional_gpbo7_ei_s3 300 match 6.7s
+conventional_bofn7_s4 150 match 5.2s
+conventional_gpbo7_ei_s2 365 match 8.0s
+done conventional_gpbo7_ei_s2
+conventional_gpbo7_cal_s3 300 match 6.8s
+conventional_gpbo7_ei_s3 330 match 6.8s
+conventional_gpbo7_score_s1 120 match 3.1s
+conventional_bofn7_s4 180 match 6.8s
+conventional_gpbo7_cal_s3 330 match 4.8s
+conventional_gpbo7_score_s1 150 match 3.0s
+conventional_gpbo7_ei_s3 365 match 7.5s
+done conventional_gpbo7_ei_s3
+conventional_gpbo7_cal_s3 365 match 4.6s
+done conventional_gpbo7_cal_s3
+conventional_bofn7_s4 210 match 5.9s
+conventional_random_filtered_s3 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_score_s1 180 match 6.5s
+conventional_bofn7_s4 240 match 4.1s
+conventional_gpbo7_cal_s4 120 match 5.5s
+conventional_random_filtered_s3 150 match 4.6s
+conventional_bofn7_s4 270 match 3.7s
+conventional_gpbo7_score_s1 210 match 6.7s
+conventional_gpbo7_cal_s4 150 match 5.8s
+conventional_random_filtered_s3 180 match 5.9s
+conventional_bofn7_s4 300 match 4.0s
+conventional_gpbo7_score_s1 240 match 5.6s
+conventional_random_filtered_s3 210 match 4.6s
+conventional_bofn7_s4 330 match 4.1s
+conventional_gpbo7_cal_s4 180 match 5.0s
+conventional_bofn7_s4 365 match 4.3s
+done conventional_bofn7_s4
+conventional_gpbo7_score_s1 270 match 6.4s
+conventional_gpbo7_cal_s4 210 match 6.7s
+conventional_random_filtered_s3 240 match 7.7s
+conventional_gpbo7_cal_s1 120 match 3.0s
+conventional_gpbo7_score_s1 300 match 6.5s
+conventional_gpbo7_cal_s1 150 match 3.1s
+conventional_gpbo7_cal_s4 240 match 5.3s
+conventional_gpbo7_score_s1 330 match 5.9s
+conventional_random_filtered_s3 270 match 10.2s
+conventional_gpbo7_cal_s1 180 match 6.6s
+conventional_gpbo7_cal_s4 270 match 7.2s
+conventional_gpbo7_score_s1 365 match 6.4s
+done conventional_gpbo7_score_s1
+conventional_gpbo7_cal_s4 300 match 6.2s
+conventional_random_filtered_s3 300 match 7.8s
+conventional_gpbo7_cal_s1 210 match 8.4s
+conventional_gpbo7_cal_s4 330 match 3.8s
+conventional_random_filtered_s0 120 match 4.3s
+conventional_random_filtered_s3 330 match 6.7s
+conventional_gpbo7_cal_s4 365 match 4.4s
+done conventional_gpbo7_cal_s4
+conventional_random_filtered_s0 150 match 5.5s
+conventional_gpbo7_cal_s1 240 match 9.2s
+conventional_saasbo7_s2 120 match 2.5s
+conventional_random_filtered_s3 365 match 7.2s
+done conventional_random_filtered_s3
+conventional_random_filtered_s0 180 match 5.1s
+conventional_saasbo7_s2 150 match 4.0s
+conventional_saasbo7_s3 120 match 3.8s
+conventional_gpbo7_cal_s1 270 match 9.3s
+conventional_random_filtered_s0 210 match 6.6s
+conventional_saasbo7_s2 180 match 6.5s
+conventional_saasbo7_s3 150 match 6.1s
+conventional_gpbo7_cal_s1 300 match 7.6s
+conventional_saasbo7_s2 210 match 6.8s
+conventional_random_filtered_s0 240 match 8.5s
+conventional_saasbo7_s3 180 match 6.0s
+conventional_gpbo7_cal_s1 330 match 6.0s
+conventional_random_filtered_s0 270 match 8.6s
+conventional_saasbo7_s2 240 match 9.0s
+conventional_gpbo7_cal_s1 365 match 6.1s
+done conventional_gpbo7_cal_s1
+conventional_saasbo7_s3 210 match 9.2s
+conventional_gpbo7_s5 120 match 3.3s
+conventional_saasbo7_s2 270 NO MATCH 7.6s
+conventional_random_filtered_s0 300 match 7.9s
+conventional_saasbo7_s3 240 match 7.7s
+conventional_gpbo7_s5 150 match 5.4s
+conventional_saasbo7_s2 300 match 6.0s
+conventional_random_filtered_s0 330 match 8.5s
+conventional_saasbo7_s3 270 match 7.9s
+conventional_gpbo7_s5 180 match 6.4s
+conventional_saasbo7_s2 330 match 7.0s
+conventional_saasbo7_s3 300 match 6.2s
+conventional_random_filtered_s0 365 match 7.7s
+done conventional_random_filtered_s0
+conventional_gpbo7_s5 210 match 7.0s
+conventional_saasbo7_s2 365 match 6.7s
+done conventional_saasbo7_s2
+conventional_saasbo7_s3 330 match 4.5s
+conventional_bofn7_s1 120 match 3.0s
+conventional_bofn7_s1 150 match 2.3s
+conventional_gpbo7_s5 240 match 6.5s
+conventional_gpbo7_s3 120 match 3.7s
+conventional_saasbo7_s3 365 match 4.5s
+done conventional_saasbo7_s3
+conventional_gpbo7_s5 270 match 3.8s
+conventional_bofn7_s1 180 match 6.6s
+conventional_gpbo7_s4 120 match 4.1s
+conventional_gpbo7_s3 150 match 6.8s
+conventional_gpbo7_s5 300 match 4.9s
+conventional_gpbo7_s4 150 match 3.8s
+conventional_gpbo7_s5 330 match 3.9s
+conventional_bofn7_s1 210 match 7.4s
+conventional_gpbo7_s3 180 match 5.5s
+conventional_gpbo7_s5 365 match 4.0s
+done conventional_gpbo7_s5
+conventional_gpbo7_s4 180 match 7.4s
+conventional_gpbo7_s3 210 match 7.1s
+conventional_gpbo7_cal_s5 120 match 3.7s
+conventional_bofn7_s1 240 match 10.2s
+conventional_gpbo7_s4 210 match 7.6s
+conventional_gpbo7_s3 240 match 7.2s
+conventional_gpbo7_cal_s5 150 match 6.1s
+conventional_gpbo7_s4 240 match 4.5s
+conventional_bofn7_s1 270 match 8.8s
+conventional_gpbo7_s3 270 match 5.4s
+conventional_gpbo7_cal_s5 180 match 7.4s
+conventional_gpbo7_s4 270 match 5.2s
+conventional_gpbo7_s3 300 match 4.5s
+conventional_gpbo7_s4 300 match 5.8s
+conventional_bofn7_s1 300 match 9.3s
+conventional_gpbo7_s3 330 match 4.3s
+conventional_gpbo7_cal_s5 210 match 8.3s
+conventional_gpbo7_s4 330 match 4.2s
+conventional_gpbo7_s3 365 match 4.1s
+done conventional_gpbo7_s3
+conventional_bofn7_s1 330 match 8.6s
+conventional_random_filtered_s7 120 match 3.0s
+conventional_gpbo7_s4 365 match 5.2s
+done conventional_gpbo7_s4
+conventional_random_filtered_s2 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_cal_s5 240 match 9.7s
+conventional_random_filtered_s7 150 match 3.1s
+conventional_bofn7_s1 365 match 6.9s
+done conventional_bofn7_s1
+conventional_random_filtered_s7 180 match 3.8s
+conventional_random_filtered_s2 150 match 5.3s
+conventional_random_uniform_s7 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_cal_s5 270 match 8.2s
+conventional_random_filtered_s2 180 match 5.9s
+conventional_random_filtered_s7 210 match 6.6s
+conventional_random_uniform_s7 150 match 5.6s
+conventional_random_uniform_s7 180 match 5.6s
+conventional_gpbo7_cal_s5 300 match 8.7s
+conventional_random_filtered_s2 210 match 6.8s
+conventional_random_filtered_s7 240 match 6.5s
+conventional_random_uniform_s7 210 match 5.3s
+conventional_gpbo7_cal_s5 330 match 5.2s
+conventional_random_filtered_s2 240 match 7.1s
+conventional_random_filtered_s7 270 match 8.0s
+conventional_gpbo7_cal_s5 365 match 5.7s
+done conventional_gpbo7_cal_s5
+conventional_random_uniform_s7 240 match 5.8s
+conventional_random_filtered_s2 270 match 7.2s
+conventional_random_filtered_s7 300 match 7.7s
+conventional_gpbo7_score_s5 120 match 4.0s
+conventional_random_uniform_s7 270 match 7.4s
+conventional_random_filtered_s2 300 match 6.1s
+conventional_gpbo7_score_s5 150 match 4.8s
+conventional_random_filtered_s7 330 match 6.2s
+conventional_random_uniform_s7 300 match 5.4s
+conventional_random_filtered_s2 330 match 6.2s
+conventional_random_uniform_s7 330 match 4.6s
+conventional_gpbo7_score_s5 180 match 7.3s
+conventional_random_filtered_s7 365 match 7.8s
+done conventional_random_filtered_s7
+conventional_random_uniform_s7 365 match 5.1s
+done conventional_random_uniform_s7
+conventional_gpbo7_ei_s1 120 match 3.0s
+conventional_random_filtered_s2 365 match 8.3s
+done conventional_random_filtered_s2
+conventional_gpbo7_score_s5 210 match 7.9s
+conventional_gpbo7_ei_s1 150 match 2.3s
+conventional_gpbo7_s1 120 match 3.0s
+conventional_saasbo7_s5 120 match 3.9s
+conventional_gpbo7_s1 150 match 3.0s
+conventional_gpbo7_ei_s1 180 match 4.7s
+conventional_gpbo7_score_s5 240 match 9.0s
+conventional_saasbo7_s5 150 match 4.7s
+conventional_gpbo7_s1 180 match 4.4s
+conventional_gpbo7_ei_s1 210 match 6.9s
+conventional_gpbo7_score_s5 270 match 5.1s
+conventional_gpbo7_s1 210 match 6.5s
+conventional_saasbo7_s5 180 match 6.9s
+conventional_gpbo7_ei_s1 240 match 7.1s
+conventional_gpbo7_score_s5 300 match 5.4s
+conventional_gpbo7_s1 240 match 7.0s
+conventional_gpbo7_score_s5 330 match 4.4s
+conventional_saasbo7_s5 210 match 9.0s
+conventional_gpbo7_ei_s1 270 match 8.6s
+conventional_gpbo7_score_s5 365 match 4.4s
+done conventional_gpbo7_score_s5
+conventional_gpbo7_s1 270 match 8.5s
+conventional_saasbo7_s5 240 match 7.2s
+conventional_gpbo7_ei_s1 300 match 6.1s
+conventional_bofn7_s5 120 match 4.9s
+conventional_saasbo7_s5 270 match 7.6s
+conventional_bofn7_s5 150 match 5.0s
+conventional_gpbo7_s1 300 match 8.9s
+conventional_gpbo7_ei_s1 330 match 6.1s
+conventional_gpbo7_s1 330 match 6.3s
+conventional_bofn7_s5 180 match 6.6s
+conventional_gpbo7_ei_s1 365 match 6.8s
+done conventional_gpbo7_ei_s1
+conventional_saasbo7_s5 300 match 7.8s
+conventional_saasbo7_s5 330 match 4.7s
+conventional_gpbo7_s1 365 match 6.3s
+done conventional_gpbo7_s1
+conventional_gpbo7_score_s4 120 match 5.3s
+conventional_gpbo7_s7 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_s7 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_bofn7_s5 210 match 8.7s
+conventional_saasbo7_s5 365 match 4.7s
+done conventional_saasbo7_s5
+conventional_gpbo7_s7 180 match 3.7s
+conventional_gpbo7_score_s4 150 match 5.6s
+conventional_gpbo7_s2 120 match 2.2s
+conventional_gpbo7_s7 210 match 3.6s
+conventional_bofn7_s5 240 match 8.6s
+conventional_gpbo7_score_s4 180 match 4.9s
+conventional_gpbo7_s2 150 match 4.2s
+conventional_gpbo7_s7 240 match 5.5s
+conventional_bofn7_s5 270 match 6.8s
+conventional_gpbo7_score_s4 210 match 6.1s
+conventional_gpbo7_s2 180 match 5.8s
+conventional_gpbo7_s7 270 match 4.9s
+conventional_gpbo7_score_s4 240 match 6.4s
+conventional_bofn7_s5 300 match 6.7s
+conventional_gpbo7_s2 210 match 7.5s
+conventional_gpbo7_s7 300 match 7.1s
+conventional_bofn7_s5 330 match 4.8s
+conventional_gpbo7_score_s4 270 match 8.1s
+conventional_gpbo7_s7 330 match 5.8s
+conventional_bofn7_s5 365 NO MATCH 5.1s
+done conventional_bofn7_s5
+conventional_gpbo7_s2 240 match 10.2s
+conventional_gpbo7_score_s6 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_score_s6 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_s7 365 match 5.7s
+done conventional_gpbo7_s7
+conventional_gpbo7_score_s6 180 match 2.8s
+conventional_gpbo7_score_s4 300 match 6.6s
+conventional_random_filtered_s4 120 match 2.8s
+conventional_gpbo7_score_s6 210 match 3.8s
+conventional_gpbo7_s2 270 match 7.1s
+conventional_gpbo7_score_s4 330 match 5.2s
+conventional_random_filtered_s4 150 match 2.8s
+conventional_gpbo7_score_s6 240 match 4.6s
+conventional_gpbo7_score_s4 365 match 4.3s
+done conventional_gpbo7_score_s4
+conventional_gpbo7_s2 300 match 5.9s
+conventional_random_filtered_s4 180 match 5.0s
+conventional_gpbo7_score_s6 270 match 3.9s
+conventional_gpbo7_cal_s2 120 match 3.0s
+conventional_gpbo7_s2 330 match 5.8s
+conventional_random_filtered_s4 210 match 5.6s
+conventional_gpbo7_score_s6 300 match 4.9s
+conventional_gpbo7_cal_s2 150 match 5.0s
+conventional_gpbo7_s2 365 match 5.4s
+done conventional_gpbo7_s2
+conventional_gpbo7_score_s6 330 match 5.1s
+conventional_random_filtered_s4 240 match 6.6s
+conventional_bofn7_s0 120 match 2.3s
+conventional_gpbo7_cal_s2 180 match 6.8s
+conventional_bofn7_s0 150 match 3.7s
+conventional_gpbo7_score_s6 365 match 7.0s
+done conventional_gpbo7_score_s6
+conventional_saasbo7_s7 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_saasbo7_s7 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_random_filtered_s4 270 match 7.6s
+conventional_bofn7_s0 180 match 5.2s
+conventional_gpbo7_cal_s2 210 match 8.2s
+conventional_saasbo7_s7 180 match 3.9s
+conventional_random_filtered_s4 300 match 7.5s
+conventional_saasbo7_s7 210 match 4.3s
+conventional_bofn7_s0 210 match 7.2s
+conventional_saasbo7_s7 240 match 5.2s
+conventional_gpbo7_cal_s2 240 match 10.3s
+conventional_random_filtered_s4 330 match 6.0s
+conventional_bofn7_s0 240 match 4.6s
+conventional_saasbo7_s7 270 match 6.9s
+conventional_random_filtered_s4 365 match 6.8s
+done conventional_random_filtered_s4
+conventional_bofn7_s0 270 match 5.8s
+conventional_gpbo7_ei_s7 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_ei_s7 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_cal_s2 270 match 9.8s
+conventional_saasbo7_s7 300 match 4.3s
+conventional_gpbo7_ei_s7 180 match 3.9s
+conventional_bofn7_s0 300 match 6.2s
+conventional_saasbo7_s7 330 match 3.5s
+conventional_gpbo7_cal_s2 300 match 5.8s
+conventional_gpbo7_ei_s7 210 match 3.3s
+conventional_saasbo7_s7 365 match 3.9s
+done conventional_saasbo7_s7
+conventional_bofn7_s0 330 match 5.2s
+conventional_gpbo7_cal_s2 330 match 5.2s
+conventional_gpbo7_ei_s7 240 match 5.0s
+conventional_bofn7_s0 365 match 6.1s
+done conventional_bofn7_s0
+conventional_saasbo7_s4 120 match 4.7s
+conventional_gpbo7_cal_s2 365 match 5.0s
+done conventional_gpbo7_cal_s2
+conventional_gpbo7_ei_s7 270 match 6.0s
+conventional_saasbo7_s4 150 match 4.5s
+conventional_saasbo7_s1 120 match 3.0s
+conventional_gpbo7_ei_s5 120 match 3.5s
+conventional_saasbo7_s1 150 match 3.2s
+conventional_gpbo7_ei_s7 300 match 6.6s
+conventional_saasbo7_s4 180 match 5.4s
+conventional_gpbo7_ei_s5 150 match 3.7s
+conventional_saasbo7_s1 180 match 6.2s
+conventional_gpbo7_ei_s5 180 match 4.3s
+conventional_gpbo7_ei_s7 330 match 8.1s
+conventional_saasbo7_s4 210 match 7.9s
+conventional_gpbo7_ei_s5 210 match 3.7s
+conventional_saasbo7_s1 210 match 6.8s
+conventional_gpbo7_ei_s5 240 match 4.5s
+conventional_gpbo7_ei_s7 365 match 6.8s
+done conventional_gpbo7_ei_s7
+conventional_gpbo7_ei_s5 270 match 3.6s
+conventional_saasbo7_s4 240 match 9.3s
+conventional_gpbo7_score_s2 120 match 2.2s
+conventional_saasbo7_s1 240 match 7.6s
+conventional_gpbo7_score_s2 150 match 2.9s
+conventional_gpbo7_ei_s5 300 match 5.0s
+conventional_gpbo7_ei_s5 330 match 3.6s
+conventional_gpbo7_score_s2 180 match 5.8s
+conventional_saasbo7_s4 270 match 10.5s
+conventional_saasbo7_s1 270 match 11.0s
+conventional_gpbo7_ei_s5 365 match 5.9s
+done conventional_gpbo7_ei_s5
+conventional_gpbo7_cal_s6 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_cal_s6 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_score_s2 210 match 6.0s
+conventional_gpbo7_cal_s6 180 match 3.0s
+conventional_saasbo7_s4 300 match 8.6s
+conventional_saasbo7_s1 300 match 8.5s
+conventional_gpbo7_score_s2 240 match 5.8s
+conventional_gpbo7_cal_s6 210 match 3.8s
+conventional_saasbo7_s4 330 match 6.0s
+conventional_gpbo7_cal_s6 240 match 4.7s
+conventional_saasbo7_s1 330 match 6.8s
+conventional_gpbo7_score_s2 270 match 6.2s
+conventional_saasbo7_s4 365 match 5.7s
+done conventional_saasbo7_s4
+conventional_bofn7_s7 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_bofn7_s7 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_cal_s6 270 match 5.7s
+conventional_saasbo7_s1 365 match 6.3s
+done conventional_saasbo7_s1
+conventional_gpbo7_score_s2 300 match 7.5s
+conventional_bofn7_s7 180 match 3.8s
+conventional_saasbo7_s0 120 match 2.3s
+conventional_gpbo7_cal_s6 300 match 5.5s
+conventional_gpbo7_score_s2 330 match 5.0s
+conventional_saasbo7_s0 150 match 2.7s
+conventional_bofn7_s7 210 match 4.8s
+conventional_gpbo7_cal_s6 330 match 4.3s
+conventional_saasbo7_s0 180 match 4.4s
+conventional_gpbo7_score_s2 365 match 5.2s
+done conventional_gpbo7_score_s2
+conventional_bofn7_s7 240 match 4.4s
+conventional_bofn7_s6 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_bofn7_s6 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_cal_s6 365 match 5.4s
+done conventional_gpbo7_cal_s6
+conventional_gpbo7_score_s7 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_score_s7 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_bofn7_s6 180 match 2.8s
+conventional_bofn7_s7 270 match 4.9s
+conventional_saasbo7_s0 210 match 5.8s
+conventional_gpbo7_score_s7 180 match 3.7s
+conventional_bofn7_s6 210 match 3.8s
+conventional_bofn7_s7 300 match 5.5s
+conventional_gpbo7_score_s7 210 match 3.6s
+conventional_saasbo7_s0 240 match 6.8s
+conventional_bofn7_s6 240 match 4.6s
+conventional_bofn7_s7 330 match 5.8s
+conventional_gpbo7_score_s7 240 match 4.9s
+conventional_bofn7_s6 270 match 4.8s
+conventional_saasbo7_s0 270 match 8.4s
+conventional_bofn7_s7 365 match 4.7s
+done conventional_bofn7_s7
+conventional_bofn7_s6 300 match 3.9s
+conventional_gpbo7_score_s7 270 match 5.2s
+conventional_gpbo7_cal_s0 120 match 2.3s
+conventional_gpbo7_score_s7 300 match 3.7s
+conventional_bofn7_s6 330 match 4.2s
+conventional_saasbo7_s0 300 match 5.5s
+conventional_gpbo7_score_s7 330 match 3.8s
+conventional_gpbo7_cal_s0 150 match 4.2s
+conventional_bofn7_s6 365 match 4.2s
+done conventional_bofn7_s6
+conventional_saasbo7_s0 330 match 5.5s
+conventional_gpbo7_score_s7 365 match 3.9s
+done conventional_gpbo7_score_s7
+conventional_gpbo7_score_s0 120 match 2.3s
+done conventional_gpbo7_s0
+conventional_gpbo7_cal_s0 180 match 6.7s
+conventional_gpbo7_cal_s7 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_cal_s7 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_score_s0 150 match 3.2s
+conventional_saasbo7_s0 365 match 5.6s
+done conventional_saasbo7_s0
+conventional_gpbo7_s6 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_s6 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_cal_s7 180 match 3.8s
+conventional_gpbo7_score_s0 180 match 3.8s
+conventional_gpbo7_s6 180 match 2.9s
+conventional_gpbo7_cal_s7 210 match 3.4s
+conventional_gpbo7_cal_s0 210 match 8.1s
+conventional_gpbo7_s6 210 match 3.9s
+conventional_gpbo7_score_s0 210 match 5.7s
+conventional_gpbo7_score_s0 240 match 3.5s
+conventional_gpbo7_cal_s7 240 match 6.7s
+conventional_gpbo7_s6 240 match 4.7s
+conventional_gpbo7_cal_s0 240 match 7.1s
+conventional_gpbo7_score_s0 270 match 4.0s
+conventional_gpbo7_s6 270 match 5.6s
+conventional_gpbo7_cal_s7 270 match 8.0s
+conventional_gpbo7_score_s0 300 match 5.0s
+conventional_gpbo7_cal_s0 270 match 9.7s
+conventional_gpbo7_s6 300 match 5.2s
+conventional_gpbo7_score_s0 330 match 3.4s
+conventional_gpbo7_s6 330 match 4.4s
+conventional_gpbo7_cal_s7 300 match 7.8s
+conventional_gpbo7_score_s0 365 match 3.8s
+done conventional_gpbo7_score_s0
+conventional_gpbo7_cal_s0 300 match 5.9s
+conventional_saasbo7_s6 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_saasbo7_s6 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_s6 365 match 5.1s
+done conventional_gpbo7_s6
+conventional_saasbo7_s6 180 match 2.8s
+conventional_gpbo7_cal_s0 330 match 5.0s
+conventional_gpbo7_cal_s7 330 match 6.9s
+conventional_saasbo7_s6 210 match 3.8s
+conventional_gpbo7_cal_s0 365 NO MATCH 3.6s
+done conventional_gpbo7_cal_s0
+conventional_random_uniform_s1 120 match 2.9s
+conventional_random_uniform_s1 150 match 1.5s
+conventional_gpbo7_cal_s7 365 match 6.4s
+done conventional_gpbo7_cal_s7
+conventional_saasbo7_s6 240 match 4.7s
+conventional_gpbo7_ei_s0 120 match 2.3s
+conventional_random_uniform_s1 180 match 3.0s
+conventional_gpbo7_ei_s6 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_ei_s6 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_ei_s0 150 match 3.2s
+conventional_gpbo7_ei_s6 180 match 2.8s
+conventional_random_uniform_s1 210 match 4.3s
+conventional_saasbo7_s6 270 match 5.1s
+conventional_gpbo7_ei_s0 180 match 3.5s
+conventional_gpbo7_ei_s6 210 match 3.9s
+conventional_saasbo7_s6 300 match 4.2s
+conventional_random_uniform_s1 240 match 5.0s
+conventional_gpbo7_ei_s0 210 match 3.3s
+conventional_gpbo7_ei_s6 240 match 4.6s
+conventional_saasbo7_s6 330 match 4.3s
+conventional_random_uniform_s1 270 match 5.1s
+conventional_gpbo7_ei_s0 240 match 4.8s
+conventional_gpbo7_ei_s6 270 match 5.2s
+conventional_saasbo7_s6 365 match 4.6s
+done conventional_saasbo7_s6
+conventional_random_uniform_s1 300 match 3.8s
+conventional_random_uniform_s6 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_random_uniform_s6 150 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_random_uniform_s6 180 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_random_uniform_s6 210 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_random_uniform_s6 240 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_random_uniform_s6 270 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_gpbo7_ei_s0 270 match 6.0s
+conventional_gpbo7_ei_s6 300 match 3.9s
+conventional_random_uniform_s1 330 match 4.4s
+conventional_gpbo7_ei_s0 300 match 4.5s
+conventional_random_uniform_s6 300 match 6.2s
+conventional_gpbo7_ei_s6 330 match 4.8s
+conventional_gpbo7_ei_s0 330 match 3.2s
+conventional_random_uniform_s1 365 match 5.6s
+done conventional_random_uniform_s1
+conventional_random_uniform_s6 330 match 4.8s
+conventional_gpbo7_ei_s6 365 match 4.5s
+done conventional_gpbo7_ei_s6
+conventional_gpbo7_ei_s0 365 match 3.1s
+done conventional_gpbo7_ei_s0
+conventional_random_uniform_s4 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_random_uniform_s2 120 match 4.4s
+conventional_random_uniform_s4 150 match 3.2s
+conventional_random_uniform_s6 365 match 5.5s
+done conventional_random_uniform_s6
+conventional_random_uniform_s5 120 match 2.9s
+conventional_random_uniform_s0 120 fewer than 2 rows of a quantity, or no new alloy tested 0.0s
+conventional_random_uniform_s2 150 match 3.7s
+conventional_random_uniform_s5 150 match 2.5s
+conventional_random_uniform_s4 180 match 3.2s
+conventional_random_uniform_s0 150 match 3.2s
+conventional_random_uniform_s5 180 match 3.5s
+conventional_random_uniform_s4 210 match 3.6s
+conventional_random_uniform_s2 180 match 4.9s
+conventional_random_uniform_s0 180 match 3.7s
+conventional_random_uniform_s5 210 match 3.8s
+conventional_random_uniform_s4 240 match 4.6s
+conventional_random_uniform_s0 210 match 4.0s
+conventional_random_uniform_s2 210 match 6.0s
+conventional_random_uniform_s5 240 match 3.8s
+conventional_random_uniform_s4 270 match 4.9s
+conventional_random_uniform_s0 240 match 4.0s
+conventional_random_uniform_s5 270 match 4.8s
+conventional_random_uniform_s2 240 match 6.6s
+conventional_random_uniform_s4 300 match 3.8s
+conventional_random_uniform_s5 300 match 3.8s
+conventional_random_uniform_s0 270 match 6.0s
+conventional_random_uniform_s4 330 match 4.3s
+conventional_random_uniform_s5 330 match 3.8s
+conventional_random_uniform_s2 270 match 6.8s
+conventional_random_uniform_s0 300 match 4.2s
+conventional_random_uniform_s4 365 match 3.9s
+done conventional_random_uniform_s4
+conventional_random_uniform_s5 365 match 3.7s
+done conventional_random_uniform_s5
+conventional_random_uniform_s0 330 match 3.4s
+conventional_random_uniform_s2 300 match 4.9s
+conventional_random_uniform_s3 120 match 1.6s
+conventional_random_uniform_s3 150 match 0.9s
+conventional_random_uniform_s0 365 match 4.1s
+done conventional_random_uniform_s0
+conventional_random_uniform_s3 180 match 1.7s
+conventional_random_uniform_s2 330 match 4.6s
+conventional_random_uniform_s3 210 match 1.5s
+conventional_random_uniform_s3 240 match 2.0s
+conventional_random_uniform_s2 365 match 4.1s
+done conventional_random_uniform_s2
+conventional_random_uniform_s3 270 match 2.8s
+conventional_random_uniform_s3 300 match 2.1s
+conventional_random_uniform_s3 330 match 2.4s
+conventional_random_uniform_s3 365 match 2.4s
+done conventional_random_uniform_s3

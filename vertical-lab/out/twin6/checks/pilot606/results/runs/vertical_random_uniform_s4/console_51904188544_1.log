@@ -1,0 +1,6 @@
+vertical_random_uniform_s4: fresh; stop at 5.0 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True}
+confirm day 300 flaime_al: 20 (new lot), 581 (same lot), 553 (new lot)
+confirm day 330 flaime_al: 954 (new lot), 371 (same lot), 748 (same lot)
+flaime_al best_new 0.571503422385654 tested 54
+onr_cu best_new 0.0 tested 47
+written vertical_random_uniform_s4 cpu_run_s 689.5 hook 70.8 {'VmPeak_MB': 1805.0, 'VmSize_MB': 1741.0, 'VmHWM_MB': 1277.6, 'VmRSS_MB': 1214.2}
