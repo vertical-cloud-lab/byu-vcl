@@ -31,7 +31,7 @@ of motion. (An earlier upload, [Z5VczXiXVxE](https://www.youtube.com/watch?v=Z5V
 The machine, the cup, the Dixon clamp, the support, the pedestal and the stand are DAL's own models at
 [`2698066`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/26980662d55a4c7c794f384936fc301b4589c432/atomizer-collection-cup),
 from its `scene_v.py`. The tool path is DAL's (`robot/catalog/clamp_ur.py`, `out/clamp_ur_path.json`, option
-`dixon_L2`). UR's URDF chain matches DAL's DH kinematics to 1e-13 mm on all 55 of DAL's solved poses, so the joint
+`dixon_L2`). UR's URDF chain matches DAL's DH kinematics to under 0.0001 mm (and 1e-15 in rotation) on all 55 of DAL's solved poses, so the joint
 angles mean the same thing in both.
 
 ### Problems found before rendering

@@ -9,7 +9,7 @@ YET" (the arm changes configuration between the lever and the pot, and again bet
 * **The arm** is the UR10e from Universal Robots' ROS 2 description and **the gripper** the Robotiq 2F-85 from
   PickNik's ros2_robotiq_gripper (both BSD-3-Clause), through byu-vcl's ``vertical-lab/ur_arm.py`` at 0f56c89,
   which fetches the meshes at pinned commits and checks their sha256. UR's URDF chain matches DAL's DH kinematics to
-  1e-13 mm on all 55 of DAL's solved poses, so DAL's joint angles mean the same thing here.
+  under 0.0001 mm (and 1e-15 in rotation) on all 55 of DAL's solved poses, so DAL's joint angles mean the same thing here.
 * **The machine, the cup, the clamp, the support, the pedestal and the stand** are DAL's own models
   (``atomizer-collection-cup/robot/catalog/video/scene_v.py`` and the CAD it tessellates, at 2698066).
 * **The path** is DAL's planned tool path (``robot/catalog/clamp_ur.py``'s frames, ``out/clamp_ur_path.json``):
