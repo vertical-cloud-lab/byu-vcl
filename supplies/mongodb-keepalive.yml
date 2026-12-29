@@ -1,0 +1,41 @@
+# MongoDB keep-alive: once a week, connect to the Atlas cluster behind MONGODB_URI and count the lab
+# supplies, so the free (M0) cluster never goes 30 days without a connection. Atlas pauses a free
+# cluster after 30 days with zero connections. A paused cluster refuses every connection (even its
+# mongodb+srv name stops resolving) until someone with access to the Atlas project resumes it, and
+# then nobody can read or change the supplies list. The cluster was found paused on 2026-12-03.
+#
+# This file is in supplies/ because the Claude GitHub App can't write to .github/workflows/. To turn
+# it on, a person copies it to .github/workflows/mongodb-keepalive.yml and commits it.
+#
+# It can't resume a cluster that is already paused: resume it in Atlas first (Clusters -> Resume).
+# Uses the repo secrets MONGODB_URI and MONGODB_DATABASE, which claude.yml already reads, and only
+# reads. supplies.py strips the cluster's host names from its errors, since this log is public. If a
+# run fails, GitHub e-mails whoever last changed the cron line, which is the warning to resume the
+# cluster. GitHub pauses schedules in a public repo after 60 days without activity: if that happens,
+# re-enable it from the Actions tab.
+
+name: MongoDB keep-alive
+
+on:
+  schedule:
+    - cron: "41 15 * * 1"  # Mondays at 15:41 UTC (08:41 MST, 09:41 MDT)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pymongo
+        run: python -m pip install pymongo
+
+      - name: Connect and count the supplies
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          MONGODB_DATABASE: ${{ secrets.MONGODB_DATABASE }}
+        run: python supplies/supplies.py ping
