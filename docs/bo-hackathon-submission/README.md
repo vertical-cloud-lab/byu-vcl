@@ -1,10 +1,11 @@
 # BO Hackathon manuscript: Digital Discovery revision (DD-ART-06-2026-000353)
 
-Prepared 27 November 2026 and updated 29 December 2026 for
+Prepared 27 November 2026 and updated 29 and 30 December 2026 for
 [issue 185](https://github.com/vertical-cloud-lab/byu-vcl/issues/185). This folder holds the
 complete revised upload set, built from
 [AC-BO-Hackathon PR 171](https://github.com/AC-BO-Hackathon/ac-bo-hackathon.github.io/pull/171)
-at `8321260` plus the 30 patches in [`patches/`](patches/). It replaces the 27 November set
+at `8321260` plus the patches in [`patches/`](patches/) (0001 to 0030 are now applied on PR 171, at
+`9c09b44`; 0031 onward apply on top of `9c09b44`). It replaces the 27 November set
 (branch `claude/issue-185-20261127-1859`, `8e27023`), which replaced the 8 October set.
 
 ## Where it stands (29 December 2026)
@@ -27,7 +28,7 @@ below reuses a name.
 | File | Portal designation | Replaces | Notes |
 | --- | --- | --- | --- |
 | [`cover-letter/cover-letter.docx`](cover-letter/cover-letter.docx) ([PDF](cover-letter/cover-letter.pdf)) | Cover letter field, or a file | Letter_to_Referees_BYU_letterhead_signed_fullpage.docx | **Draft.** Letterhead, editor's name, date, signature, and the bracketed authorship check. Says it goes in as a Perspective; declares the AI use and the authorship change. |
-| [`response/Response_to_Referees.pdf`](response/Response_to_Referees.pdf) | Letter to Referees | (new) | 6 pages. Every page pointer checked against the manuscript PDF on 29 December. "Letter to Referees" is the portal's designation for it; the original cover letter was filed under it too. |
+| [`response/Response_to_Referees_v2.pdf`](response/Response_to_Referees_v2.pdf) | Letter to Referees | Response_to_Referees.pdf (uploaded 29 December) | 6 pages. The 29 December letter without the authorship line under Other changes (the author change is in the cover letter only); otherwise the same text. Every page pointer rechecked against the manuscript PDF on 29 December. "Letter to Referees" is the portal's designation for it; the original cover letter was filed under it too. |
 | [`manuscript/BO_Hackathon_Manuscript_Revised.pdf`](manuscript/BO_Hackathon_Manuscript_Revised.pdf) | Main Article | BO_Hackathon_Manuscript_Final.pdf | 26 pages, 0 unresolved references or citations. "Main Article" is the portal's name for the main file. |
 | [`manuscript/BO_Hackathon_Manuscript_Revised_marked_changes.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_marked_changes.pdf) | Revised manuscript with changes marked | (new) | 28 pages, latexdiff against the submitted source (`6d2c616`). The author list is typeset as it stands (latexdiff cannot mark it), so the two removals show only in the letters. |
 | [`manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source.zip`](manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source.zip) | LaTeX source files | (new) | Unzipped into an empty folder and compiled with plain `pdflatex`/`bibtex`: 26 pages, 0 errors, 0 unresolved. Needs TeX Live 2023 (see below). |
@@ -37,6 +38,17 @@ below reuses a name.
 | [`das/Data_Availability_Statement_Revised.docx`](das/Data_Availability_Statement_Revised.docx) | Data Availability Statement | Data_Availability_Statement.docx | Generated from the manuscript's Data availability section, so the two match ([text](das/Data_Availability_Statement.txt)). |
 | [`biographies/Author_Biographies.docx`](biographies/Author_Biographies.docx) | Other (or as the editor asks) | (new) | **Draft** biographies of Sterling G. Baird and Mehrad Ansari, 99 words each, with marked photo placeholders. Sources in [`author-biographies.md`](biographies/author-biographies.md). |
 | CRediT statement | Other | Author_Contributions_CRediT.pdf | Rebuilt and handled separately. |
+
+## What changed after the 29 December upload
+
+1. **Response letter, v2.** The line "At their request, [the two former authors] are no longer
+   authors" under Other changes is gone, with nothing in its place: the author change belongs in
+   the cover letter only. Rebuilt with [`scripts/make_response_letter.sh`](scripts/make_response_letter.sh)
+   (the AC-BO build, with pdflatex in the TeX Live 2023 image); the only change in the PDF's text is
+   the deleted line, and every page pointer still matches the manuscript.
+   [Patch 0031](patches/) makes the same change to `RESPONSE_TO_REVIEWERS.md` and
+   `RESPONSE_TO_REVIEWERS.pdf` on PR 171 at `9c09b44` (tested: it applies cleanly and gives a PDF
+   identical to `Response_to_Referees_v2.pdf`).
 
 ## What changed on 29 December
 
@@ -100,13 +112,13 @@ Full output, with the context of every match: [`search-results.md`](search-resul
 | File | Jiale Shi | Dandan Tang | Username | Old DOI |
 | --- | --- | --- | --- | --- |
 | cover letter (docx and PDF) | 1 | 1 | 0 | 0 |
-| response letter | 1 | 1 | 0 | 0 |
+| response letter (v2) | 0 | 0 | 0 | 0 |
 | manuscript PDF | 1 | 0 | 0 | 0 |
 | marked-up PDF | 1 | 0 | 0 | 3 |
 | source zip | 1 | 0 | 0 | 0 |
 | ESI, DAS, TOC, biographies, Figs. 1 to 5 | 0 | 0 | 0 | 0 |
 
-- **Cover letter and response letter:** the authorship notes, as intended.
+- **Cover letter:** the authorship note, as intended. The response letter no longer names them (v2).
 - **Manuscript, marked-up PDF and source zip, "J. Shi":** reference 3, Jablonka et al. 2023,
   *14 examples of how LLMs can transform materials science and chemistry* (Digital Discovery),
   lists Jiale Shi among that paper's authors. This is their published co-authorship of a cited
@@ -148,9 +160,10 @@ In roughly this order:
 7. **Participant spreadsheet (Sterling).** `AC-bo-hackathon-2024.csv` in the public AC-BO
    repository holds 131 participants' e-mail and postal addresses, and the Data availability
    statement sends referees to that repository.
-8. **Apply the patches to PR 171 (Sterling)**, so the repository matches what is uploaded. On
-   `copilot/address-dd-reviewer-feedback`:
-   `git am --keep-cr docs/bo-hackathon-submission/patches/*.patch`, then
+8. **Apply the new patches to PR 171 (Sterling)**, so the repository matches what is uploaded.
+   0001 to 0030 and the two-typo fix below are already on `copilot/address-dd-reviewer-feedback`
+   (`9c09b44`). On top of it: `git am --keep-cr docs/bo-hackathon-submission/patches/003[1-9]-*.patch`.
+   For a fresh `8321260` checkout instead: `git am --keep-cr` on 0001 to 0030, then
    `sed -i 's/Los Angles/Los Angeles/g; s/Departmentt/Department/' latex/authors-hardcoded.tex`
    (two affiliation typos kept out of the patches, because that file's context lines carry
    co-authors' personal e-mail addresses).
