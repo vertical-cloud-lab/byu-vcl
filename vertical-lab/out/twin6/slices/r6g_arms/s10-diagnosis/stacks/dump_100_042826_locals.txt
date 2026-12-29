@@ -1,0 +1,314 @@
+# 2026-12-24T04:28:26Z cpu_s=6030.2 rss_gb=3.98
+Process 4426: /usr/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=9, pipe_handle=13) --multiprocessing-fork
+Python v3.14.4 (/usr/bin/python3.14)
+
+Thread 4426 (active): "MainThread"
+    _psd_safe_cholesky (linear_operator/utils/cholesky.py:21)
+        Arguments:
+            A: <Tensor at 0x7f12f38d5cd0>
+            out: None
+            jitter: None
+            max_tries: None
+    psd_safe_cholesky (linear_operator/utils/cholesky.py:68)
+        Arguments:
+            A: <Tensor at 0x7f12f38d5cd0>
+            upper: False
+            out: None
+            jitter: None
+            max_tries: None
+    LinearOperator._cholesky (linear_operator/operators/_linear_operator.py:527)
+        Arguments:
+            self: <AddedDiagLinearOperator at 0x7f12bd616d00>
+            upper: False
+        Locals:
+            TriangularLinearOperator: 0
+            evaluated_kern_mat: <AddedDiagLinearOperator at 0x7f12bd615cc0>
+            evaluated_mat: <Tensor at 0x7f12f38d5cd0>
+    _cached.<locals>.g (linear_operator/utils/memoize.py:60)
+        Arguments:
+            self: <AddedDiagLinearOperator at 0x7f12bd616d00>
+        Locals:
+            args: ()
+            kwargs: {"upper": False}
+            cache_name: "cholesky"
+            kwargs_pkl: <bytes at 0x237763c0>
+    LinearOperator.cholesky (linear_operator/operators/_linear_operator.py:1312)
+        Arguments:
+            self: <AddedDiagLinearOperator at 0x7f12bd616d00>
+            upper: False
+    LinearOperator.root_inv_decomposition (linear_operator/operators/_linear_operator.py:2246)
+        Arguments:
+            self: <AddedDiagLinearOperator at 0x7f12bd616d00>
+            initial_vectors: None
+            test_vectors: None
+            method: "cholesky"
+        Locals:
+            RootLinearOperator: 0
+            TriangularLinearOperator: 0
+    _cached.<locals>.g (linear_operator/utils/memoize.py:60)
+        Arguments:
+            self: <AddedDiagLinearOperator at 0x7f12bd616d00>
+        Locals:
+            args: ()
+            kwargs: {}
+            cache_name: "root_inv_decomposition"
+            kwargs_pkl: <bytes at 0x23776390>
+    DefaultPredictionStrategy.covar_cache (gpytorch/models/exact_prediction_strategies.py:268)
+        Arguments:
+            self: <DefaultPredictionStrategy at 0x7f12f7328cd0>
+        Locals:
+            train_train_covar: <AddedDiagLinearOperator at 0x7f12bd616d00>
+    _cached.<locals>.g (gpytorch/utils/memoize.py:61)
+        Arguments:
+            self: <DefaultPredictionStrategy at 0x7f12f7328cd0>
+        Locals:
+            args: ()
+            kwargs: {}
+            cache_name: "covar_cache"
+            kwargs_pkl: <bytes at 0x23776360>
+    DefaultPredictionStrategy.exact_predictive_covar (gpytorch/models/exact_prediction_strategies.py:464)
+        Arguments:
+            self: <DefaultPredictionStrategy at 0x7f12f7328cd0>
+            test_test_covar: <Tensor at 0x7f1273744950>
+            test_train_covar: <Tensor at 0x7f1273744450>
+    DefaultPredictionStrategy.exact_prediction (gpytorch/models/exact_prediction_strategies.py:368)
+        Arguments:
+            self: <DefaultPredictionStrategy at 0x7f12f7328cd0>
+            test_mean: <Tensor at 0x7f12758e4fd0>
+            test_test_covar: <Tensor at 0x7f1273744950>
+            test_train_covar: <Tensor at 0x7f1273744450>
+    ExactGP.__call__ (gpytorch/models/exact_gp.py:325)
+        Arguments:
+            self: <SingleTaskGP at 0x7f130488d810>
+        Locals:
+            args: (<Tensor at 0x7f12bd1ad3d0>)
+            kwargs: {}
+            train_inputs: [<Tensor at 0x7f12f76785d0>]
+            inputs: [<Tensor at 0x7f12bd1ad3d0>]
+            train_output: <MultivariateNormal at 0x7f12f7329950>
+            test_mean: <Tensor at 0x7f12758e4fd0>
+            test_test_covar: <DenseLinearOperator at 0x7f12f36723c0>
+            test_train_covar: <DenseLinearOperator at 0x7f12f3672270>
+            batch_shape: ()
+            test_shape: (64)
+            posterior_class: 0
+    BatchedMultiOutputGPyTorchModel.posterior (botorch/models/gpytorch.py:585)
+        Arguments:
+            self: <SingleTaskGP at 0x7f130488d810>
+            X: <Tensor at 0x7f12bd1ad3d0>
+            output_indices: None
+            observation_noise: False
+            posterior_transform: None
+    Node._predict (twin/opt/gp.py:149)
+        Arguments:
+            self: <Node at 0x7f12fb5d4cd0>
+            X: <numpy.ndarray at 0x7f12f52312f0>
+        Locals:
+            Xt: <Tensor at 0x7f12bd1ad3d0>
+    Node.predict (twin/opt/gp.py:142)
+        Arguments:
+            self: <Node at 0x7f12fb5d4cd0>
+            X: <numpy.ndarray at 0x7f12f52304b0>
+        Locals:
+            c: 64
+            i: 0
+    BOFN.p_sound (twin/opt/policies2.py:751)
+        Arguments:
+            self: <PKGFN6 at 0x7f1301d35010>
+            v: {"key": "flaime_al", "now_h": 42349, "budget_left": inf, "spent": 1027851.8489917153, ...}
+            did: 3088744
+            params_list: [{"superheat_K": 61.65707173885862, "pour_mbar": 339.53677510013125, "amplitude": 0.853005593564848, ...}, {...}, {...}, ...]
+            lot: 3099323
+        Locals:
+            norm: <norm_gen at 0x7f12753170e0>
+            sf: <numpy.ndarray at 0x7f12f3a44bd0>
+            node: "print"
+            comp: <numpy.ndarray at 0x7f12f5230270>
+            pf: <numpy.ndarray at 0x7f12f5230f90>
+            extra: []
+            X: <numpy.ndarray at 0x7f12f52304b0>
+    BOFN._settings (twin/opt/policies2.py:766)
+        Arguments:
+            self: <PKGFN6 at 0x7f1301d35010>
+            v: {"key": "flaime_al", "now_h": 42349, "budget_left": inf, "spent": 1027851.8489917153, ...}
+            lid: 3099323
+            n_out: 9
+            scale: 0.1
+        Locals:
+            L: {"id": 3099323, "design": 3088744, ...}
+            did: 3088744
+            base: {"superheat_K": 61.65707173885862, "pour_mbar": 339.53677510013125, "amplitude": 0.853005593564848, ...}
+            trial: [{"superheat_K": 61.65707173885862, "pour_mbar": 339.53677510013125, "amplitude": 0.853005593564848, ...}, {...}, {...}, ...]
+    BOFN.print_action (twin/opt/policies2.py:772)
+        Arguments:
+            self: <PKGFN6 at 0x7f1301d35010>
+            v: {"key": "flaime_al", "now_h": 42349, "budget_left": inf, "spent": 1027851.8489917153, ...}
+            lid: 3099323
+    Net3._cands_al (twin/opt/net3.py:475)
+        Arguments:
+            self: <cell at 0x7f12747dbdf0>
+            v: {"key": "flaime_al", "now_h": 42349, "budget_left": inf, "spent": 1027851.8489917153, ...}
+            P: {("build", 7166370): <set at 0x7f12f41f1a80>, ("design", 7196605): <set at 0x7f12f41f1460>, ...}
+            pi: {"sieve": 0.05, "tensile": 0.05, "hardness": 0.05, "edm": 0.05, "psd": 0.05, "prep": 0.05, "shop": 0.05, ...}
+            best: 0.8633718072254314
+        Locals:
+            C: []
+            tested: <set at 0x7f12f7326420>
+            kg: True
+            prs: []
+            lid: 3099323
+            L: {"id": 3099323, "design": 3088744, ...}
+            bl: [{"id": 3153091, "lot": 3099323, "design": 3088744, "measured": [...], "bars_at": 0, "t": 18589}]
+    Net3._candidates (twin/opt/net3.py:364)
+        Arguments:
+            self: <PKGFN6 at 0x7f1301d35010>
+            v: {"key": "flaime_al", "now_h": 42349, "budget_left": inf, "spent": 1027851.8489917153, ...}
+            P: {("build", 7166370): <set at 0x7f12f41f1a80>, ("design", 7196605): <set at 0x7f12f41f1460>, ...}
+        Locals:
+            best: 0.8633718072254314
+            pi: {"sieve": 0.05, "tensile": 0.05, "hardness": 0.05, "edm": 0.05, "psd": 0.05, "prep": 0.05, "shop": 0.05, ...}
+    _Six._candidates (twin/opt/net6.py:90)
+        Arguments:
+            self: <PKGFN6 at 0x7f1301d35010>
+            v: {"key": "flaime_al", "now_h": 42349, "budget_left": inf, "spent": 1027851.8489917153, ...}
+            P: {("build", 7166370): <set at 0x7f12f41f1a80>, ("design", 7196605): <set at 0x7f12f41f1460>, ...}
+    Net3.propose (twin/opt/net3.py:344)
+        Arguments:
+            self: <PKGFN6 at 0x7f1301d35010>
+            v: {"key": "flaime_al", "now_h": 42349, "budget_left": inf, "spent": 1027851.8489917153, ...}
+            n: 24
+        Locals:
+            P: {("build", 7166370): <set at 0x7f12f41f1a80>, ("design", 7196605): <set at 0x7f12f41f1460>, ...}
+            out: []
+            arts: (550, 443, 0, 239, 0)
+            key: (550, 443, 0, 239, 0, 8745, 0)
+            now: 42349
+    SeedGate.propose (twin/round6b.py:801)
+        Arguments:
+            self: <SeedGate at 0x7f1301d341a0>
+            v: {"key": "flaime_al", "now_h": 42349, "budget_left": inf, "spent": 1027851.8489917153, ...}
+            n_free: 24
+    Twin6.run_async (twin/round6.py:874)
+        Arguments:
+            self: <cell at 0x7f1300bf7e80>
+            verbose: False
+        Locals:
+            F: <Facility6c at 0x7f13061a3230>
+            ends: [42350, 42351.20907477713, 42361.20907477713, 42366.20907477713, 42369, 42370.95907477713, 42371, 42372.20907477713, ...]
+            k: "flaime_al"
+            dirty: {"flaime_al": False, "onr_cu": False}
+            last: {"flaime_al": 42349, "onr_cu": 42349}
+            keys: ["flaime_al", "onr_cu"]
+            held: {"flaime_al": {"review": [], "meeting": []}, "onr_cu": {"review": [], "meeting": []}}
+            step: 42349
+            thk: {"flaime_al": None, "onr_cu": None}
+            r: <Resource4 at 0x7f1305bb01d0>
+            tot_b: 360000
+            start: 0
+            flush: <function at 0x7f1305adc720>
+            tr: 42308.43415960603
+            _: 2063
+            p: {"type": "pip", "key": ("build", 7083587), "design": 7011343, "measured": {"ys_MPa": 399.878437455904, ...}, ...}
+            c: <Campaign6c at 0x7f13061a3e00>
+            cls: "meeting"
+            L: []
+            sp: 1024118.6036926298
+            nd: 239
+            d: {"t_h": 42105.6, "spent": 1022980.5557103691, "u": 0, "design": 7015170, "ys": 246.31010968280248, ...}
+            freed: True
+            order: ["onr_cu", "flaime_al"]
+            D: {"spent": 1027851.85, "asked": 4, "proposed": 40, "held": 3, "pending": 8, "st": {"capacity": 40}}
+            v: {"key": "flaime_al", "now_h": 42349, "budget_left": inf, "spent": 1027851.8489917153, ...}
+            led: {"s": 44541.30713330147, "fit_s": 9989.70133036288, "rebuild_s": 3030.9713588432155, "nuts_s": 0, ...}
+            s0: 44508.572884950154
+            acts: [{"kind": "small_ded", "lot": 162821, ...}, {"kind": "small_ded", "lot": 229375, ...}, {"kind": "small_ded", ...}, ...]
+            now: 42349
+            s_h: 0
+    Twin.run (twin/campaign.py:1375)
+        Arguments:
+            self: <Twin6g at 0x7f13062d56a0>
+            verbose: False
+    simulate (twin/bench6.py:490)
+        Arguments:
+            cfg: {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, "days": 1826, ...}
+            ckpt: <PosixPath at 0x7f1325b70f90>
+            stop_at: 1798099175.2595472
+            stop_day: None
+        Locals:
+            torch: <module at 0x7f1320931a30>
+            ckpt6: <module at 0x7f1320933a10>
+            R: <module at 0x7f1325b86ed0>
+            C: <module at 0x7f1320933b00>
+            R6: <module at 0x7f1306277ab0>
+            SP: <module at 0x7f130641be20>
+            STATS: {"fits": 22, "fit_s": 72.55409359931946, "nuts": 0, "nuts_s": 0}
+            rid: "r6g_conventional_external_pkgfn3_generous_s10"
+            days: 1826
+            saas6: <module at 0x7f13062fcdb0>
+            st: {"run_id": "r6g_conventional_external_pkgfn3_generous_s10", "days": 1826, "tw": <Twin6g at 0x7f13062d56a0>, ...}
+            tw: <Twin6g at 0x7f13062d56a0>
+            specs: {"flaime_al": <Spec at 0x7f12bdcaa490>, "onr_cu": <Spec at 0x7f12bdcc1940>}
+            pols: {"flaime_al": <PKGFN6 at 0x7f1301d35010>, "onr_cu": <PKGFN6 at 0x7f12bdca8a50>}
+            code0: {"commit": "26ded0c885d57c2649ec729e3070f8816133c699", "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7", ...}
+            rng0: <Tensor at 0x7f1272ddbbd0>
+            segments: [{"cpu": "AMD EPYC 9V45 96-Core Processor", "from_day": 0, "cpu_seconds": 18489.1, "wall_seconds": 18739, ...}]
+            k: <cell at 0x7f132091de70>
+            fits0: {"fits": -178, "nuts_s": 0, "fit_s": -12521.302183628082, "nuts": 0}
+            t0: 1798080470.5318885
+            c0: 15.21076727
+            load0: (0.75341796875, 0.58837890625, 0.318359375)
+            _stop: <function at 0x7f12fb5d3ab0>
+    run_one (twin/bench6.py:637)
+        Arguments:
+            cfg: {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, "days": 1826, ...}
+            name: "g_arms"
+            stop_at: 1798099175.2595472
+        Locals:
+            rid: "r6g_conventional_external_pkgfn3_generous_s10"
+            ck: <PosixPath at 0x7f1325b70f90>
+    _safe (twin/bench6.py:652)
+        Arguments:
+            args: ("g_arms", {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, ...}, ...)
+        Locals:
+            name: "g_arms"
+            cfg: {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, "days": 1826, ...}
+            stop_at: 1798099175.2595472
+    _process_worker (concurrent/futures/process.py:254)
+        Arguments:
+            call_queue: <_SafeQueue at 0x7f1325af2f90>
+            result_queue: <SimpleQueue at 0x7f1320ae5fd0>
+            initializer: None
+            initargs: ()
+            max_tasks: 1
+        Locals:
+            num_tasks: 1
+            exit_pid: 4426
+            call_item: <_CallItem at 0x7f1325c301a0>
+    BaseProcess.run (multiprocessing/process.py:108)
+        Arguments:
+            self: <SpawnProcess at 0x7f1325af2e40>
+    BaseProcess._bootstrap (multiprocessing/process.py:320)
+        Arguments:
+            self: <SpawnProcess at 0x7f1325af2e40>
+            parent_sentinel: 3
+        Locals:
+            util: <module at 0x7f1325cea9d0>
+            context: <module at 0x7f1325dbe250>
+    _main (multiprocessing/spawn.py:135)
+        Arguments:
+            fd: 13
+            parent_sentinel: 3
+        Locals:
+            from_parent: <_io.BufferedReader at 0x7f1325daa6c0>
+            preparation_data: {"log_to_stderr": False, "authkey": <AuthenticationString at 0x7f1325b70e50>, "name": "SpawnProcess-1", ...}
+            self: <SpawnProcess at 0x7f1325af2e40>
+    spawn_main (multiprocessing/spawn.py:122)
+        Arguments:
+            pipe_handle: 13
+            parent_pid: None
+            tracker_fd: 9
+        Locals:
+            fd: 13
+            parent_sentinel: 3
+            resource_tracker: <module at 0x7f1325cea340>
+    <module> (<string>:1)

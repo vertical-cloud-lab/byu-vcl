@@ -1,0 +1,122 @@
+{
+ "what": "Checks round 6g's plans in out/twin6/slices/ the way the workflow and orc.sh will use them, without running anything.",
+ "twin_tree": "b44b98b",
+ "ok": true,
+ "union": {
+  "experiments": [
+   "g_arms",
+   "g_arms_cap",
+   "g_batch",
+   "g_dec_none",
+   "g_dec_slow",
+   "g_decide"
+  ],
+  "runs": 352,
+  "each_in_one_plan": true
+ },
+ "plans": {
+  "r6g_arms": {
+   "experiments": [
+    "g_arms"
+   ],
+   "where": "light",
+   "hours": 5.2,
+   "n_runs": 64,
+   "cpu_hours": 91.3,
+   "jobs": 12,
+   "twin_tree": "b44b98b",
+   "commit": "01a5ba8",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "ok": true
+  },
+  "r6g_arms_orc": {
+   "experiments": [
+    "g_arms"
+   ],
+   "where": "heavy",
+   "hours": 19.0,
+   "n_runs": 32,
+   "cpu_hours": 27688.6,
+   "jobs": 8,
+   "twin_tree": "b44b98b",
+   "commit": "01a5ba8",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 53,
+    "7763": 112
+   },
+   "ok": true
+  },
+  "r6g_arms_cap": {
+   "experiments": [
+    "g_arms_cap"
+   ],
+   "where": null,
+   "hours": 5.2,
+   "n_runs": 32,
+   "cpu_hours": 1417.3,
+   "jobs": 8,
+   "twin_tree": "b44b98b",
+   "commit": "01a5ba8",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 10,
+    "7763": 21
+   },
+   "ok": true
+  },
+  "r6g_sens": {
+   "experiments": [
+    "g_dec_none",
+    "g_dec_slow",
+    "g_batch",
+    "g_decide"
+   ],
+   "where": null,
+   "hours": 5.2,
+   "n_runs": 224,
+   "cpu_hours": 103.0,
+   "jobs": 18,
+   "twin_tree": "b44b98b",
+   "commit": "01a5ba8",
+   "tree_is_head": true,
+   "twin_dirty": false,
+   "check_tree": true,
+   "jobs_ok": true,
+   "ids_ok": true,
+   "ids_equal_experiments": true,
+   "each_once": true,
+   "none_folded": true,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "ok": true
+  }
+ }
+}

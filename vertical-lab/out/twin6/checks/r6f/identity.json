@@ -1,0 +1,37 @@
+{
+ "what": "round 6f's switches (uncap, think) off: round 6c's short GP-check runs against round 6e's reference",
+ "reference": "out/twin6/checks/gpcheck_r6c.json",
+ "runs": {
+  "automated_bofn3_r6c": {
+   "same": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": 304.5,
+   "n_results": 462,
+   "n_bookings": 4806
+  },
+  "conventional_bofn3_r6c": {
+   "same": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": 129.7,
+   "n_results": 141,
+   "n_bookings": 1876
+  },
+  "conventional_pkgfn3_r6c": {
+   "same": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": 132.9,
+   "n_results": 141,
+   "n_bookings": 1968
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,383 @@
+{
+ "what": "twin/gpcheck6.py: the kernel probe and short BOFN and pKGFN runs under TWIN_PIN=portable; sha256 of each probe group, and of each run's row, event log and GP state",
+ "pin": "portable",
+ "env": {
+  "python": "3.14.4",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "avx512": true,
+  "pin": "portable",
+  "pin_late": false,
+  "hash_pinned": true,
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cpu",
+  "botorch": "0.18.1",
+  "gpytorch": "1.15.2",
+  "linear_operator": "0.6.1",
+  "blas": [
+   {
+    "api": "openblas",
+    "version": "0.3.31.dev",
+    "arch": "Haswell",
+    "threads": 1
+   },
+   {
+    "api": "openmp",
+    "version": null,
+    "arch": null,
+    "threads": 1
+   },
+   {
+    "api": "openblas",
+    "version": "0.3.34.237.2",
+    "arch": "Haswell",
+    "threads": 1
+   }
+  ],
+  "torch_cpu": "AVX2",
+  "torch_threads": 1,
+  "cpu_vendor": "AuthenticAMD",
+  "glibc": "glibc-2.43",
+  "numpy_simd": {
+   "baseline": [
+    "X86_V2"
+   ],
+   "enabled": [
+    "X86_V3"
+   ],
+   "off": [
+    "X86_V4",
+    "AVX512_ICL",
+    "AVX512_SPR"
+   ]
+  },
+  "pin_env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "COMPATIBLE",
+   "MKL_DYNAMIC": "FALSE",
+   "MKL_ENABLE_INSTRUCTIONS": "AVX2",
+   "MKL_NUM_THREADS": "1",
+   "NPY_DISABLE_CPU_FEATURES": "X86_V4,AVX512_ICL,AVX512_SPR",
+   "NPY_ENABLE_CPU_FEATURES": null,
+   "OMP_DYNAMIC": "FALSE",
+   "OMP_NUM_THREADS": "1",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OPENBLAS_CORETYPE": "Haswell",
+   "OPENBLAS_L2_SIZE": "256",
+   "OPENBLAS_NUM_THREADS": "1",
+   "PYTHONHASHSEED": "0"
+  },
+  "mkl": {
+   "version": "oneMKL 2024.0 Update 2 Product build 20240605",
+   "branch": "Intel(R) Architecture processors",
+   "cnr": "COMPATIBLE",
+   "threads": 1
+  }
+ },
+ "problems": [],
+ "code": {
+  "commit": "4b9ebe90db6886c9af1943479b55eebb8d9d87ba",
+  "twin_tree": "619127a99b1b87baae07c952d61d7f83116c9273",
+  "twin_dirty": false
+ },
+ "probe": {
+  "gp_fit": "69d9348c8ce9c6d47332e50cde0d1cf5631c1127e8654c18439e4dace2ae2985",
+  "numpy_blas": "e4f7b9afd421d4c5c42b61287a8ed93ee521b9db5dc7ff8d752d5ffe866a0e40",
+  "numpy_math": "77f46d64266b12cd59842695e3258a9ce4bc230504d548dff5154b6dfe2fd77f",
+  "numpy_reduce": "007eb7cd461c79d11f67c2c6ccbb1ede6ff3f97f6f31f9ce79560561f1e46d84",
+  "scipy": "81db52e4e22b43851363bc252e31be8bac0301e615d9e74a0f8086f0c4624871",
+  "torch_blas": "8f887b2e2a4771e4bf0535a238f780a511121aec3903e117df6cc9a130e69bac",
+  "torch_math": "ddb6e49ff850454dbb64ca3ce8fe0b0bb245fdbefe0468c0c050f32983f91378"
+ },
+ "probe_seconds": 15.2,
+ "errors": {},
+ "runs": {
+  "conventional_bofn3": {
+   "run_id": "r6_conventional_external_bofn3_lean_s0_hpc4",
+   "days": 220,
+   "engine": "twin.bench6",
+   "row": "f7794ffc98cb076ec7bbdd0407580b8e5d0fe4301c743f68d56f113472c28743",
+   "log": "0788aa0940954f95ff6afe19f1686c167ff1f811e8ea3d519d3ce3fa85428daf",
+   "gp": "f7bed992e516a0fb16a489ecbe93e41c1a243c9ed13f17b72bf58cec871ffb86",
+   "gp_nodes_fitted": {
+    "flaime_al": 3,
+    "onr_cu": 4
+   },
+   "gp_fits": 9,
+   "n_bookings": 1346,
+   "n_results": 75,
+   "torch_rng_used": false,
+   "seconds": 55.2
+  },
+  "conventional_pkgfn3": {
+   "run_id": "r6_conventional_external_pkgfn3_lean_s0_hpc4",
+   "days": 220,
+   "engine": "twin.bench6",
+   "row": "36e9235f65fac87b38aad1f5bd2d56e28066a5515ff6dc7b70776ff08586c8e0",
+   "log": "b12b0aae065ae61acfdddaa31a841761dc49ec491c6bcdbd08e9c45336023201",
+   "gp": "f7bed992e516a0fb16a489ecbe93e41c1a243c9ed13f17b72bf58cec871ffb86",
+   "gp_nodes_fitted": {
+    "flaime_al": 3,
+    "onr_cu": 4
+   },
+   "gp_fits": 9,
+   "n_bookings": 1346,
+   "n_results": 75,
+   "torch_rng_used": false,
+   "seconds": 55.9
+  },
+  "automated_bofn3": {
+   "run_id": "r6_vertical_parallel_bofn3_reorder_s0_hpc4",
+   "days": 200,
+   "engine": "twin.bench6",
+   "row": "5c09d4bcf8ab53e741d241e75833e3cd518003f665e2d2a706db83a5e14eec94",
+   "log": "99ab4b0d9b838fb244de62ca6ae3f9de1d010cae241d69c932b7b0776193936d",
+   "gp": "b77c825438a85f8e456789f73fc5c9fa12546d6ae7f51c2eef34fea9f1a7f551",
+   "gp_nodes_fitted": {
+    "flaime_al": 3,
+    "onr_cu": 4
+   },
+   "gp_fits": 12,
+   "n_bookings": 1568,
+   "n_results": 571,
+   "torch_rng_used": false,
+   "seconds": 55.1
+  }
+ },
+ "runs_dec4": {
+  "conventional_bofn3_dec4": {
+   "run_id": "r6b_conventional_external_bofn3_lean_s0_hpc4",
+   "days": 290,
+   "engine": "twin.bench6",
+   "row": "75839546fda1d1fe3ca1b900b45871348f6edbf51d7bc79efb09056b6a24ff54",
+   "log": "cd2551bee66aa1239c08a97ddb369c94b6edc636849d43a2288ea87cb3d5d952",
+   "gp": "c40a51fe5b9bf9fc8df88cd6b4c24d09de5ab018f19c3cd8af9eea4c103d26a8",
+   "gp_nodes_fitted": {
+    "flaime_al": 3,
+    "onr_cu": 4
+   },
+   "gp_fits": 10,
+   "n_bookings": 1556,
+   "n_results": 81,
+   "torch_rng_used": false,
+   "seconds": 60.6
+  },
+  "conventional_pkgfn3_dec4": {
+   "run_id": "r6b_conventional_external_pkgfn3_lean_s0_hpc4",
+   "days": 290,
+   "engine": "twin.bench6",
+   "row": "356a46bb1330aea3ce431ba38bc87ac0f21cec5f58afa9e1f43166b9a215112b",
+   "log": "1b090244540a073c035cac80bd409fb5470858d9ee87846c53fa568903d3cc03",
+   "gp": "c40a51fe5b9bf9fc8df88cd6b4c24d09de5ab018f19c3cd8af9eea4c103d26a8",
+   "gp_nodes_fitted": {
+    "flaime_al": 3,
+    "onr_cu": 4
+   },
+   "gp_fits": 10,
+   "n_bookings": 1556,
+   "n_results": 81,
+   "torch_rng_used": false,
+   "seconds": 60.0
+  },
+  "automated_bofn3_dec4": {
+   "run_id": "r6b_vertical_parallel_bofn3_reorder_s0_hpc4",
+   "days": 270,
+   "engine": "twin.bench6",
+   "row": "bb431950bbb574375de6ceb6455c1f0d842c9236846ef49fa2c4a3f172bd3551",
+   "log": "d9bf6069f5c8e083cc1ca13e71902c9e405cf69a870d86b6449b4b17702c9862",
+   "gp": "46134fd1bee1c4ab2e1352848aba50dd021f811c3abfc5a02765ad449cd79892",
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 5
+   },
+   "gp_fits": 23,
+   "n_bookings": 3868,
+   "n_results": 276,
+   "torch_rng_used": false,
+   "seconds": 106.1
+  }
+ },
+ "runs_r6c": {
+  "conventional_bofn3_r6c": {
+   "run_id": "r6c_conventional_external_bofn3_generous_s0_hpc4",
+   "days": 290,
+   "engine": "twin.bench6",
+   "row": "90398948f1a80fc008102d4e5944afd8abc81cd8d200ad829e58a056b87705e3",
+   "log": "47ce4a1cd1af25c01c2d5d93ebc8fd3034ed18d06707440c77a7305769f1bb1c",
+   "gp": "15f35593cc117bdfa3ef57f54a25fd23982766e7d87e45885667286d1cc5b64f",
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 10
+   },
+   "gp_fits": 31,
+   "n_bookings": 1986,
+   "n_results": 155,
+   "torch_rng_used": false,
+   "seconds": 88.9
+  },
+  "conventional_pkgfn3_r6c": {
+   "run_id": "r6c_conventional_external_pkgfn3_generous_s0_hpc4",
+   "days": 290,
+   "engine": "twin.bench6",
+   "row": "995cbc8fbcffcdf35574bc1869904b41c87e462ae668fb605e1d1913e5832398",
+   "log": "d8f5da3d8ccc54d26c44a7bd9a942394723180f9cbced1ef7ac6531112e8a17a",
+   "gp": "6c3cdbae134aeb4a4e328249d2a775e76ff8e54fdfd1210cc9b5fecb464c75c1",
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 10
+   },
+   "gp_fits": 31,
+   "n_bookings": 1938,
+   "n_results": 144,
+   "torch_rng_used": false,
+   "seconds": 89.0
+  },
+  "automated_bofn3_r6c": {
+   "run_id": "r6c_vertical_parallel_bofn3_generous_s0_hpc4",
+   "days": 270,
+   "engine": "twin.bench6",
+   "row": "b3cb9db99f4fda122217ea4be9466cd3b47a1f99973b8491cbb0a45e167fabdd",
+   "log": "8e037ce1b20fc721cdfee5b93e9ed99ec5eb671a4af802f64ee2636c0b573cf3",
+   "gp": "9814de4a4df0aba24c164209b77cf82c368485fea7e57d0c8859841277982af7",
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 2
+   },
+   "gp_fits": 60,
+   "n_bookings": 6162,
+   "n_results": 512,
+   "torch_rng_used": false,
+   "seconds": 186.0
+  }
+ },
+ "engine": "twin.bench6",
+ "late": {
+  "automated_bofn3_late": {
+   "run_id": "r6_vertical_parallel_bofn3_reorder_s0",
+   "from_day": 300,
+   "to_day": 302.0,
+   "engine": "twin.bench6",
+   "log": "52c2d11eee4e7836ca533eb4f84af5b7c586e1849fab456c4e6ba26a7cbc7b9b",
+   "gp": "92dbb709a35f605766fd0933c37d83c069fcac9bd83f7a78390b770808b03c0b",
+   "net": "d6232e77e6a355d1db5d3232fb0afa24a0d303ca4d62c6c94b456af7da156370",
+   "n_bookings": 19344,
+   "n_results": 587,
+   "new_listed": {
+    "flaime_al": 8,
+    "onr_cu": 8
+   },
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 10
+   },
+   "predict_calls": 2852,
+   "calls_over_chunk": 208,
+   "seconds": 26.5
+  },
+  "automated_pkgfn3_late": {
+   "run_id": "r6_vertical_parallel_pkgfn3_reorder_s0",
+   "from_day": 300,
+   "to_day": 302.0,
+   "engine": "twin.bench6",
+   "log": "4bfef7bc43772a687b690cc3df4d66e06beff55f006e9afb59e1cb3ee8b2dd0c",
+   "gp": "7f03239031f422a3e0f371f12ba655b3607d7e2f892e7e0b02aa75350efee6c3",
+   "net": "a719b24cf4e04df733b732a2e68b2e492eff2d92591bd750577d8464963a025a",
+   "n_bookings": 6526,
+   "n_results": 687,
+   "new_listed": {
+    "flaime_al": 8,
+    "onr_cu": 8
+   },
+   "gp_nodes_fitted": {
+    "flaime_al": 10,
+    "onr_cu": 10
+   },
+   "predict_calls": 5377,
+   "calls_over_chunk": 242,
+   "seconds": 22.2
+  }
+ },
+ "seconds": 304.1,
+ "compared_with": [
+  "out/twin6/checks/gpcheck.json",
+  "out/twin6/checks/gpcheck_dec4.json",
+  "out/twin6/checks/gpcheck_r6c.json"
+ ],
+ "comparison": {
+  "probe": {
+   "gp_fit": true,
+   "numpy_blas": true,
+   "numpy_math": true,
+   "numpy_reduce": true,
+   "scipy": true,
+   "torch_blas": true,
+   "torch_math": true
+  },
+  "runs": {
+   "conventional_bofn3": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "conventional_pkgfn3": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "automated_bofn3": {
+    "row": true,
+    "log": true,
+    "gp": true
+   }
+  },
+  "runs_dec4": {
+   "conventional_bofn3_dec4": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "conventional_pkgfn3_dec4": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "automated_bofn3_dec4": {
+    "row": true,
+    "log": true,
+    "gp": true
+   }
+  },
+  "runs_r6c": {
+   "conventional_bofn3_r6c": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "conventional_pkgfn3_r6c": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "automated_bofn3_r6c": {
+    "row": true,
+    "log": true,
+    "gp": true
+   }
+  },
+  "engine_same": true,
+  "late": {
+   "automated_bofn3_late": {
+    "log": true,
+    "gp": true,
+    "net": true
+   },
+   "automated_pkgfn3_late": {
+    "log": true,
+    "gp": true,
+    "net": true
+   }
+  },
+  "versions_differ": {},
+  "match": true
+ }
+}

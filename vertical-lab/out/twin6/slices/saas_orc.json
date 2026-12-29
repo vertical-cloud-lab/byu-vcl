@@ -1,0 +1,739 @@
+{
+ "name": "saas_orc",
+ "what": "round 6's compute plan 'saas_orc': the runs of saas packed into 6 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 22`, a wave at a time, a run still going at 22 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
+ "made_by": "python -m twin.bench6 plan saas --name saas_orc --jobs 6 --where heavy",
+ "where": "heavy",
+ "twin_tree": "619127a99b1b87baae07c952d61d7f83116c9273",
+ "commit": "54b34a1aa32ce1a6c7af5a6b9fa1d531311e8253",
+ "twin_dirty": false,
+ "hours": 22.0,
+ "workers": 4,
+ "overhead_h": 0.25,
+ "concurrency": 20,
+ "speeds": {
+  "9V45": 1.0,
+  "7763": 2.1
+ },
+ "n_runs": 48,
+ "cpu_hours": 3568.7,
+ "expected": {
+  "9V45": {
+   "waves": 8,
+   "wall_h": 177.1,
+   "runner_h": 1062.6,
+   "per_wave": [
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 21.35,
+     "runner_h": 128.1
+    }
+   ],
+   "least_waves": 8
+  },
+  "7763": {
+   "waves": 17,
+   "wall_h": 371.96,
+   "runner_h": 2231.7,
+   "per_wave": [
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 22.25,
+     "runner_h": 133.5
+    },
+    {
+     "jobs": 6,
+     "wall_h": 15.96,
+     "runner_h": 95.7
+    }
+   ],
+   "least_waves": 17
+  }
+ },
+ "alternatives": {
+  "3": {
+   "9V45": {
+    "waves": 16,
+    "wall_h": 354.2,
+    "runner_h": 1063.3
+   },
+   "7763": {
+    "waves": 34,
+    "wall_h": 743.91,
+    "runner_h": 2233.4
+   }
+  },
+  "4": {
+   "9V45": {
+    "waves": 11,
+    "wall_h": 225.79,
+    "runner_h": 903.2
+   },
+   "7763": {
+    "waves": 22,
+    "wall_h": 473.89,
+    "runner_h": 1895.6
+   }
+  },
+  "5": {
+   "9V45": {
+    "waves": 9,
+    "wall_h": 188.14,
+    "runner_h": 935.4
+   },
+   "7763": {
+    "waves": 18,
+    "wall_h": 394.88,
+    "runner_h": 1963.2
+   }
+  },
+  "6": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 1062.6
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 2231.7
+   }
+  },
+  "7": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 1240.0
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 2604.5
+   }
+  },
+  "8": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 1416.8
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 2975.7
+   }
+  },
+  "9": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 1593.5
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 3346.8
+   }
+  },
+  "10": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 1771.0
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 3719.6
+   }
+  },
+  "11": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 1948.4
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 4092.3
+   }
+  },
+  "12": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 2125.2
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 4463.5
+   }
+  },
+  "13": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 2301.9
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 4834.6
+   }
+  },
+  "14": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 2479.4
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 5207.4
+   }
+  },
+  "15": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 2656.8
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 5580.2
+   }
+  },
+  "16": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 2833.6
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 5951.3
+   }
+  },
+  "17": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 2908.7
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 6109.0
+   }
+  },
+  "18": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 2984.2
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 6267.3
+   }
+  },
+  "19": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 3059.6
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 6425.7
+   }
+  },
+  "20": {
+   "9V45": {
+    "waves": 8,
+    "wall_h": 177.1,
+    "runner_h": 3028.4
+   },
+   "7763": {
+    "waves": 17,
+    "wall_h": 371.96,
+    "runner_h": 6359.0
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job": 1,
+   "est_cpu_h": 594.83,
+   "n_runs": 7,
+   "waves": {
+    "9V45": 8,
+    "7763": 17
+   },
+   "runs": [
+    "r6c_vertical_parallel_saasbo_generous_s0",
+    "r6c_vertical_parallel_saasbo_generous_s14",
+    "r6c_vertical_parallel_saasbo_generous_s6",
+    "r6c_vertical_parallel_gpbo_generous_s4",
+    "r6c_conventional_external_saasbo_generous_s0",
+    "r6c_conventional_external_saasbo_generous_s14",
+    "r6c_conventional_external_saasbo_generous_s6"
+   ]
+  },
+  {
+   "job": 2,
+   "est_cpu_h": 594.83,
+   "n_runs": 7,
+   "waves": {
+    "9V45": 8,
+    "7763": 17
+   },
+   "runs": [
+    "r6c_vertical_parallel_saasbo_generous_s1",
+    "r6c_vertical_parallel_saasbo_generous_s15",
+    "r6c_vertical_parallel_saasbo_generous_s7",
+    "r6c_vertical_parallel_gpbo_generous_s5",
+    "r6c_conventional_external_saasbo_generous_s1",
+    "r6c_conventional_external_saasbo_generous_s15",
+    "r6c_conventional_external_saasbo_generous_s7"
+   ]
+  },
+  {
+   "job": 3,
+   "est_cpu_h": 594.83,
+   "n_runs": 7,
+   "waves": {
+    "9V45": 8,
+    "7763": 17
+   },
+   "runs": [
+    "r6c_vertical_parallel_saasbo_generous_s10",
+    "r6c_vertical_parallel_saasbo_generous_s2",
+    "r6c_vertical_parallel_saasbo_generous_s8",
+    "r6c_vertical_parallel_gpbo_generous_s6",
+    "r6c_conventional_external_saasbo_generous_s10",
+    "r6c_conventional_external_saasbo_generous_s2",
+    "r6c_conventional_external_saasbo_generous_s8"
+   ]
+  },
+  {
+   "job": 4,
+   "est_cpu_h": 594.83,
+   "n_runs": 7,
+   "waves": {
+    "9V45": 8,
+    "7763": 17
+   },
+   "runs": [
+    "r6c_vertical_parallel_saasbo_generous_s11",
+    "r6c_vertical_parallel_saasbo_generous_s3",
+    "r6c_vertical_parallel_saasbo_generous_s9",
+    "r6c_vertical_parallel_gpbo_generous_s7",
+    "r6c_conventional_external_saasbo_generous_s11",
+    "r6c_conventional_external_saasbo_generous_s3",
+    "r6c_conventional_external_saasbo_generous_s9"
+   ]
+  },
+  {
+   "job": 5,
+   "est_cpu_h": 594.68,
+   "n_runs": 10,
+   "waves": {
+    "9V45": 8,
+    "7763": 17
+   },
+   "runs": [
+    "r6c_vertical_parallel_saasbo_generous_s12",
+    "r6c_vertical_parallel_saasbo_generous_s4",
+    "r6c_vertical_parallel_gpbo_generous_s0",
+    "r6c_vertical_parallel_gpbo_generous_s10",
+    "r6c_vertical_parallel_gpbo_generous_s12",
+    "r6c_vertical_parallel_gpbo_generous_s14",
+    "r6c_vertical_parallel_gpbo_generous_s2",
+    "r6c_vertical_parallel_gpbo_generous_s8",
+    "r6c_conventional_external_saasbo_generous_s12",
+    "r6c_conventional_external_saasbo_generous_s4"
+   ]
+  },
+  {
+   "job": 6,
+   "est_cpu_h": 594.68,
+   "n_runs": 10,
+   "waves": {
+    "9V45": 8,
+    "7763": 17
+   },
+   "runs": [
+    "r6c_vertical_parallel_saasbo_generous_s13",
+    "r6c_vertical_parallel_saasbo_generous_s5",
+    "r6c_vertical_parallel_gpbo_generous_s1",
+    "r6c_vertical_parallel_gpbo_generous_s11",
+    "r6c_vertical_parallel_gpbo_generous_s13",
+    "r6c_vertical_parallel_gpbo_generous_s15",
+    "r6c_vertical_parallel_gpbo_generous_s3",
+    "r6c_vertical_parallel_gpbo_generous_s9",
+    "r6c_conventional_external_saasbo_generous_s13",
+    "r6c_conventional_external_saasbo_generous_s5"
+   ]
+  }
+ ],
+ "runs": {
+  "r6c_vertical_parallel_saasbo_generous_s0": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s1": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s10": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s11": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s12": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s13": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s14": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s15": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s2": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s3": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s4": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s5": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s6": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s7": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s8": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_saasbo_generous_s9": {
+   "experiment": "saas",
+   "est_cpu_s": 630355,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (172.1 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); SAAS until 0.5 h a suggestion: switched {'flaime_al': {'n': 898, 'day': 1295, 'predicted_h': 0.501}, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s0": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s1": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s10": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s11": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s12": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s13": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s14": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s15": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s2": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s3": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s4": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s5": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s6": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s7": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s8": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_vertical_parallel_gpbo_generous_s9": {
+   "experiment": "saas",
+   "est_cpu_s": 133735,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept GP-BO run of this lab (1826 days), its CPU less its GP fits'), 5.8 CPU s a day, plus the GP's work uncapped at think6's laws (34.2 h; results from round 6c's GP-BO arm itself (1 run(s) kept in out/twin6/saas/runs/)); seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s0": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s1": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s10": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s11": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s12": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s13": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s14": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s15": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s2": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s3": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s4": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s5": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s6": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s7": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s8": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  },
+  "r6c_conventional_external_saasbo_generous_s9": {
+   "experiment": "saas",
+   "est_cpu_s": 38866,
+   "how": "round 6f's cost model (twin/opt/think6_cost.py): the engine (the kept SAASBO run of this lab (730 days), its CPU less its NUTS fits'), 1.1 CPU s a day, plus the GP's work uncapped at think6's laws (10.2 h; results from round 6c's pilot (out/twin6/checks/r6c/pilot_rows.jsonl.xz: the fast arm, five years, seeds 0 and 1, HPC scale 1), until a five-year GP-BO run is kept); SAAS until 0.5 h a suggestion: switched {'flaime_al': None, 'onr_cu': None}; seconds_high: 1.5x (the optimizer's evaluations past their median)"
+  }
+ },
+ "note": "The SAAS comparison's heavy part, for BYU's supercomputer (round 6f, notes 17 and slices/README.md), its runs too slow for 5.2-hour waves: every GP keeps all its rows, so the automated lab's GP arms grow GPs of thousands of rows (minutes to hours a decision late in a run, and a network's memory past a hosted runner's 16 GB), and BOFN-SAAS runs a NUTS chain for each output of its SAAS nodes at every decision that brings them rows. A wave here is one Slurm task of orc.sh's twin_slices.sbatch, TIME=24:00:00 and the plan's hours as HOURS (round 6f, notes 17.10: below TIME by the GP check, the last simulated day, which late in an uncapped run takes hours, and the save), each job's next task carrying its runs on from the checkpoints in its own worktree; 7763 is Zen 3, the family of ORC's m12 nodes (CONSTRAINT=zen3), whose own speed isn't measured. The automated lab's GP-BO and both labs' SAASBO (its NUTS draws come from JAX, which the GP check doesn't cover, so each run stays on one CPU family: CONSTRAINT=zen3), 16 seeds (48 runs), five years, read at two, three and five years, SAASBO's GP switching to the default GP once a suggestion would take more than 0.5 h (the automated lab's aluminum in year four; the conventional lab's never in five years); every Dec 4 switch and every round 6c switch (used, hetero, stock, consum, round 6e's cold, and round 6f's uncap and think: every GP keeps all its rows, and a suggestion's computing time on the reference machine holds back its actions) on, the supply limit off. Seconds: CPU seconds on the EPYC 9V45 that timed round 6 (left.md). To two years as tier 1b's estimates were: the Dec 4 notes' factor on a heuristic or funnel run's work less its HPC stream (checks/dec4_pilot.json), BOFN and pKGFN taken as 1. Round 6c's, 6d's and 6e's own factor, measured for the heuristic and funnel at two years (round 6c's in checks/r6c/pilot_6c/pilot_summary.json: 1.07 automated, 1.17 conventional; round 6d's, with the consumables stocked too, in checks/r6c/pilot_6d/pilot_summary.json, timed alone in checks/r6d/retime.md: 1.01 automated, 1.24 conventional; round 6e's, with the consumables sized from the lab's own use and the lab learning from cold melts, against round 6d's engine on the same runner, in checks/r6c/pilot_summary.json: 1.16 automated, 1.02 conventional), is not applied, and BOFN's and pKGFN's is not measured: a run still going at a wave's end is carried on by checkpoint. Round 6f (notes 17): every GP keeps all its rows and a suggestion's computing time is simulated time; a run of a GP arm (BOFN, pKGFN, GP-BO, SAASBO) is its round 6e estimate plus the GP work the cap left out, or, for GP-BO and SAASBO, the SAAS cost model's engine plus its GP work uncapped (twin/opt/think6_cost.py, checks/r6f/cost6f.md), priced by think6's laws in seconds on the reference machine (one core of an EPYC 9V74, round 6's pin), taken as the 9V45's. 7763: 2.1 x slower for the same code (checks/batch.md). Overhead: set-up, the GP check (tier 1's, round 6b's and round 6c's references; round 6c's re-written on round 6f's engine) and uploads, 0.25 h a job. Wall-clock: the jobs of a wave at once, plus the time between a wave's end and the next dispatch, not counted. Everything is simulated."
+}

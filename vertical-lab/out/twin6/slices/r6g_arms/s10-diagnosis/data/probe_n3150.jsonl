@@ -1,0 +1,7 @@
+{"ev": "data", "node": "flaime_al:print[0] (checkpoint)", "n": 3150, "d": 24, "src": "ckpt_print0_n3150.pkl", "t": 1798081534.34}
+{"ev": "eval", "how": "default (CG and Lanczos above 800 rows)", "i": 0, "s": 27.995, "loss": 22.834809429362252, "grad_norm": 3063.348193644256, "t": 1798081562.34}
+{"ev": "eval", "how": "default (CG and Lanczos above 800 rows)", "i": 1, "s": 28.424, "loss": 22.834809429362252, "grad_norm": 3063.348193644256, "t": 1798081590.77}
+{"ev": "evals_done", "how": "default (CG and Lanczos above 800 rows)", "loss_spread": 0.0, "n": 3150, "t": 1798081590.77}
+{"ev": "eval", "how": "Cholesky forced", "i": 0, "s": 22.136, "loss": 22.834809429362252, "grad_norm": 3063.348193644256, "t": 1798081612.91}
+{"ev": "eval", "how": "Cholesky forced", "i": 1, "s": 27.634, "loss": 22.834809429362252, "grad_norm": 3063.348193644256, "t": 1798081640.54}
+{"ev": "evals_done", "how": "Cholesky forced", "loss_spread": 0.0, "n": 3150, "t": 1798081640.54}

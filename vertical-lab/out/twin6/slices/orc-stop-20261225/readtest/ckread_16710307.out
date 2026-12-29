@@ -1,0 +1,26 @@
+node m12-1-10,  AMD EPYC 7763 64-Core Processor
+== tier1b_orc job 8 r6c_vertical_parallel_pkgfn3_generous_s15 day 1149.0 (371004312 B): copy sha256 matches
+{"run_id": "r6c_vertical_parallel_pkgfn3_generous_s15", "day": 1149.0, "load_s": 31.4, "seconds": 31.6} {"730": {"campaigns": {"flaime_al": {"best_new": 0.8144, "n_new_alloys": 186, "spend": 1354392.0}, "onr_cu": {"best_new": 0.6757, "n_new_alloys": 6, "spend": 40805736.22}}, "lab_spend": 5175507.19}, "1096": {"campaigns": {"flaime_al": {"best_new": 0.8144, "n_new_alloys": 305, "spend": 1593860.7}, "onr_cu": {"best_new": 0.6757, "n_new_alloys": 6, "spend": 41252889.59}}, "lab_spend": 5909339.36}} {"flaime_al": {"T1": 115.692, "T2": 186.672, "T3": 186.672}, "onr_cu": {"T1": 274.843, "T2": 274.843, "T3": null}} {}
+Elapsed (wall clock) time (h:mm:ss or m:ss): 0:35.83
+Maximum resident set size (kbytes): 2951440
+== bound_max job 5 r6c_vertical_parallel_bofn3_generous_s2_bound_h-0.25 day 1189.0 (315013996 B): copy sha256 matches
+{"run_id": "r6c_vertical_parallel_bofn3_generous_s2_bound_h-0.25", "day": 1189.0, "load_s": 24.5, "seconds": 24.6} {"730": {"campaigns": {"flaime_al": {"best_new": 0.8348, "n_new_alloys": 185, "spend": 1148740.87}, "onr_cu": {"best_new": 0.6776, "n_new_alloys": 5, "spend": 6070659.36}}, "lab_spend": 5264370.63}, "1096": {"campaigns": {"flaime_al": {"best_new": 0.8348, "n_new_alloys": 212, "spend": 1433369.68}, "onr_cu": {"best_new": 0.7287, "n_new_alloys": 11, "spend": 7865577.03}}, "lab_spend": 5998171.9}} {"flaime_al": {"T1": 182.65, "T2": 182.65, "T3": 182.65}, "onr_cu": {"T1": 289.034, "T2": 289.034, "T3": 978.092}} {}
+Elapsed (wall clock) time (h:mm:ss or m:ss): 0:28.53
+Maximum resident set size (kbytes): 2860808
+== decade_pkgfn3 job 2 r6c_vertical_parallel_pkgfn3_generous_s10_d3652 day 1134.0 (372626472 B): copy sha256 matches
+{"run_id": "r6c_vertical_parallel_pkgfn3_generous_s10_d3652", "day": 1134.0, "load_s": 28.7, "seconds": 28.8} {"730": {"campaigns": {"flaime_al": {"best_new": 0.8547, "n_new_alloys": 187, "spend": 1094775.35}, "onr_cu": {"best_new": 0.7204, "n_new_alloys": 60, "spend": 6571318.38}}, "lab_spend": 5110537.67}, "1096": {"campaigns": {"flaime_al": {"best_new": 0.8547, "n_new_alloys": 271, "spend": 1575568.8}, "onr_cu": {"best_new": 0.7204, "n_new_alloys": 60, "spend": 9993708.81}}, "lab_spend": 5838099.84}} {"flaime_al": {"T1": 193.65, "T2": 196.746, "T3": 205.578}, "onr_cu": {"T1": 296.099, "T2": 309.178, "T3": 313.841}} {}
+Elapsed (wall clock) time (h:mm:ss or m:ss): 0:32.83
+Maximum resident set size (kbytes): 3032936
+== decade_bofn3 job 3 r6c_vertical_parallel_bofn3_generous_s11_d3652 day 1156.0 (341111040 B): copy sha256 matches
+{"run_id": "r6c_vertical_parallel_bofn3_generous_s11_d3652", "day": 1156.0, "load_s": 26.1, "seconds": 26.2} {"730": {"campaigns": {"flaime_al": {"best_new": 0.8662, "n_new_alloys": 156, "spend": 1105225.52}, "onr_cu": {"best_new": 0.7531, "n_new_alloys": 18, "spend": 5899197.58}}, "lab_spend": 5259445.46}, "1096": {"campaigns": {"flaime_al": {"best_new": 0.8662, "n_new_alloys": 186, "spend": 1408467.26}, "onr_cu": {"best_new": 0.7531, "n_new_alloys": 19, "spend": 9006669.94}}, "lab_spend": 5992579.63}} {"flaime_al": {"T1": 226.4, "T2": 238.394, "T3": 255.688}, "onr_cu": {"T1": 321.443, "T2": 330.31, "T3": 431.091}} {}
+Elapsed (wall clock) time (h:mm:ss or m:ss): 0:29.53
+Maximum resident set size (kbytes): 2895216
+== saas_orc job 4 r6c_conventional_external_saasbo_generous_s11 day 1167.0 (13431372 B): copy sha256 matches
+{"run_id": "r6c_conventional_external_saasbo_generous_s11", "day": 1167.0, "load_s": 16.1, "seconds": 16.2} {"730": {"campaigns": {"flaime_al": {"best_new": 0.5342, "n_new_alloys": 73, "spend": 345535.02}, "onr_cu": {"best_new": 0.3545, "n_new_alloys": 4, "spend": 210596.28}}, "lab_spend": 238711.87}, "1096": {"campaigns": {"flaime_al": {"best_new": 0.5889, "n_new_alloys": 117, "spend": 510053.19}, "onr_cu": {"best_new": 0.3545, "n_new_alloys": 6, "spend": 227682.88}}, "lab_spend": 355076.39}} {"flaime_al": {"T1": 574.4, "T2": null, "T3": null}, "onr_cu": {"T1": null, "T2": null, "T3": null}} {"found": true, "all_match": true}
+Elapsed (wall clock) time (h:mm:ss or m:ss): 0:17.87
+Maximum resident set size (kbytes): 841224
+== saas_max job 4 r6c_vertical_parallel_saasbo_generous_s1_saas_max_h-0.25 day 1181.0 (23617004 B): copy sha256 matches
+{"run_id": "r6c_vertical_parallel_saasbo_generous_s1_saas_max_h-0.25", "day": 1181.0, "load_s": 16.7, "seconds": 16.8} {"730": {"campaigns": {"flaime_al": {"best_new": 0.8061, "n_new_alloys": 737, "spend": 1727719.64}, "onr_cu": {"best_new": 0.7238, "n_new_alloys": 205, "spend": 2347615.52}}, "lab_spend": 5156714.39}, "1096": {"campaigns": {"flaime_al": {"best_new": 0.8061, "n_new_alloys": 925, "spend": 2431909.68}, "onr_cu": {"best_new": 0.7391, "n_new_alloys": 370, "spend": 3113505.78}}, "lab_spend": 5822238.05}} {"flaime_al": {"T1": 223.576, "T2": 400.942, "T3": 457.709}, "onr_cu": {"T1": 356.228, "T2": 356.228, "T3": 500.096}} {"found": true, "all_match": true}
+Elapsed (wall clock) time (h:mm:ss or m:ss): 0:19.18
+Maximum resident set size (kbytes): 1094948
+done

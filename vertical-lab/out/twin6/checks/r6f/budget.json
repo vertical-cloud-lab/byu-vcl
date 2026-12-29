@@ -1,0 +1,365 @@
+{
+ "what": "Round 6f's compute budget: the 17 plans as cut, by where they run, with the memory each ORC task asks for.",
+ "plans": [
+  {
+   "plan": "tier1b",
+   "where": "Actions",
+   "runnable": true,
+   "runs": 64,
+   "cpu_hours": 76.4,
+   "jobs": 16,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 1.87,
+    "7763": 3.65
+   },
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "tier2",
+   "where": "Actions",
+   "runnable": true,
+   "runs": 352,
+   "cpu_hours": 89.0,
+   "jobs": 20,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 1.39,
+    "7763": 2.65
+   },
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "tier3",
+   "where": "Actions",
+   "runnable": true,
+   "runs": 32,
+   "cpu_hours": 11.6,
+   "jobs": 8,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 0.61,
+    "7763": 1.01
+   },
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "tier4",
+   "where": "Actions",
+   "runnable": true,
+   "runs": 160,
+   "cpu_hours": 66.0,
+   "jobs": 20,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 1.13,
+    "7763": 2.11
+   },
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "tier5",
+   "where": "Actions",
+   "runnable": true,
+   "runs": 64,
+   "cpu_hours": 93.0,
+   "jobs": 16,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 1.86,
+    "7763": 3.62
+   },
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "decade",
+   "where": "Actions",
+   "runnable": true,
+   "runs": 48,
+   "cpu_hours": 179.3,
+   "jobs": 8,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 2,
+    "7763": 3
+   },
+   "wall_h": {
+    "9V45": 6.79,
+    "7763": 13.97
+   },
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "saas",
+   "where": "Actions",
+   "runnable": true,
+   "runs": 16,
+   "cpu_hours": 20.4,
+   "jobs": 4,
+   "hours": 5.2,
+   "waves": {
+    "9V45": 1,
+    "7763": 1
+   },
+   "wall_h": {
+    "9V45": 1.53,
+    "7763": 2.93
+   },
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "tier1b_orc",
+   "where": "ORC",
+   "runnable": true,
+   "runs": 32,
+   "cpu_hours": 27688.6,
+   "jobs": 8,
+   "hours": 19.0,
+   "waves": {
+    "9V45": 53,
+    "7763": 112
+   },
+   "wall_h": {
+    "9V45": 1018.22,
+    "7763": 2138.45
+   },
+   "mem": "192G",
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "tier2_orc",
+   "where": "ORC",
+   "runnable": true,
+   "runs": 224,
+   "cpu_hours": 11784.2,
+   "jobs": 20,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 8,
+    "7763": 16
+   },
+   "wall_h": {
+    "9V45": 168.82,
+    "7763": 354.31
+   },
+   "mem": "48G",
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "tier3_orc",
+   "where": "ORC",
+   "runnable": true,
+   "runs": 64,
+   "cpu_hours": 3480.1,
+   "jobs": 16,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 4,
+    "7763": 7
+   },
+   "wall_h": {
+    "9V45": 68.53,
+    "7763": 143.57
+   },
+   "mem": "48G",
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "tier4_orc",
+   "where": "ORC",
+   "runnable": true,
+   "runs": 128,
+   "cpu_hours": 6960.2,
+   "jobs": 16,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 5,
+    "7763": 11
+   },
+   "wall_h": {
+    "9V45": 110.0,
+    "7763": 231.13
+   },
+   "mem": "48G",
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "tier5_orc",
+   "where": "ORC",
+   "runnable": true,
+   "runs": 32,
+   "cpu_hours": 1772.4,
+   "jobs": 8,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 4,
+    "7763": 7
+   },
+   "wall_h": {
+    "9V45": 69.54,
+    "7763": 145.69
+   },
+   "mem": "48G",
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "saas_orc",
+   "where": "ORC",
+   "runnable": true,
+   "runs": 48,
+   "cpu_hours": 3568.7,
+   "jobs": 6,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 8,
+    "7763": 17
+   },
+   "wall_h": {
+    "9V45": 177.1,
+    "7763": 371.96
+   },
+   "mem": "16G",
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "saas_max",
+   "where": "ORC",
+   "runnable": true,
+   "runs": 24,
+   "cpu_hours": 5532.1,
+   "jobs": 4,
+   "hours": 21.0,
+   "waves": {
+    "9V45": 18,
+    "7763": 36
+   },
+   "wall_h": {
+    "9V45": 364.19,
+    "7763": 764.35
+   },
+   "mem": "16G",
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "saas_bofn",
+   "where": "ORC",
+   "runnable": true,
+   "runs": 12,
+   "cpu_hours": 1244.5,
+   "jobs": 3,
+   "hours": 22.0,
+   "waves": {
+    "9V45": 5,
+    "7763": 10
+   },
+   "wall_h": {
+    "9V45": 104.96,
+    "7763": 220.29
+   },
+   "mem": "16G",
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "decade_pkgfn3",
+   "where": "ORC",
+   "runnable": false,
+   "runs": 12,
+   "cpu_hours": 108589.8,
+   "jobs": 3,
+   "hours": 23.0,
+   "waves": {
+    "9V45": 394,
+    "7763": 827
+   },
+   "wall_h": {
+    "9V45": 9147.65,
+    "7763": 19209.96
+   },
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  },
+  {
+   "plan": "decade_bofn3",
+   "where": "ORC",
+   "runnable": false,
+   "runs": 12,
+   "cpu_hours": 85253.1,
+   "jobs": 3,
+   "hours": 23.0,
+   "waves": {
+    "9V45": 309,
+    "7763": 649
+   },
+   "wall_h": {
+    "9V45": 7181.67,
+    "7763": 15081.54
+   },
+   "mem": null,
+   "twin_tree": "619127a",
+   "commit": "54b34a1"
+  }
+ ],
+ "totals": {
+  "Actions": {
+   "plans": 7,
+   "runs": 736,
+   "cpu_hours": 535.7,
+   "jobs": 92
+  },
+  "ORC": {
+   "plans": 8,
+   "runs": 564,
+   "cpu_hours": 62030.8,
+   "jobs": 81
+  },
+  "ORC, not runnable as cut": {
+   "plans": 2,
+   "runs": 24,
+   "cpu_hours": 193842.9,
+   "jobs": 6
+  }
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "campaign": "twin round 6g on ORC (PR 427): plan r6g_arms job 3, its one run left, finished unchanged (option (a) of out/twin6/slices/r6g_arms/s10-diagnosis.md). Everything is simulated.",
+ "session": "PR 427, Actions run 51694073321 (the ORC session), 2026-12-25; ORC folder ~/vcl_hpc/runs/427-51694073321",
+ "plan": "r6g_arms",
+ "job": 3,
+ "runs": [
+  "r6g_conventional_external_pkgfn3_generous_s10"
+ ],
+ "runs_with_rows_already": [
+  "r6g_conventional_external_pkgfn3_generous_s8",
+  "r6g_conventional_external_expert_generous_s10",
+  "r6g_conventional_external_expert_generous_s14",
+  "r6g_conventional_external_expert_generous_s4",
+  "r6g_vertical_parallel_expert_generous_s14"
+ ],
+ "plan_file": {
+  "path": "out/twin6/slices/r6g_arms.json",
+  "sha256": "88e73b923e9138e1bd453958b0e5f1420c231fbf5fcee42ccaa39bf79ea459fa"
+ },
+ "commit": "d32e7aef94e1e0c501d611b41dd4269e752ace50",
+ "branch": "claude/twin-round6",
+ "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7",
+ "hours": 46.0,
+ "workers": 4,
+ "orc_scripts": {
+  "commit": "3d670d3d26c6d63ce5166f0469291b352a94a8ea",
+  "note": "PR 559's head 0ca68fe (TWIN_SIF) plus 51f36de (twin_keep.sh): the scripts the ORC cron lines run, in this session's own worktree",
+  "sha256": {
+   "hpc/byu_rc/orc.sh": "bb0a867ac6f440bd20560011e00395c28ae2637bcb79006d02fb0c240016aa3e",
+   "hpc/byu_rc/twin_slices.sbatch": "973bbc104183da745a9848d8b91644deda96e586853cd0333dab43ad6a24caaf",
+   "hpc/byu_rc/twin_orc.py": "4fa2f1f5f896800a38d8f35dca8011a10cad1bd112f9a434d95e2d0c5153428a",
+   "hpc/byu_rc/twin_keep.sh": "6633542e8cb0718557c5caa2aee1206bae0e1a208eaaa861fb25452f4448f3af"
+  }
+ },
+ "image": {
+  "name": "twin6-ubuntu26.04-amd64v3.sif",
+  "sha256": "0bf25689307853300e81ba71de48b88623cdf95b2777fdba09997ce02aa88165",
+  "bytes": 46854144,
+  "os": "Ubuntu 26.04.1 LTS",
+  "glibc": "Ubuntu GLIBC 2.43-2ubuntu2.7 (amd64v3)",
+  "git": "2.53.0",
+  "where": "~/vcl_hpc/apps/ on ORC only (orc.sh setup twin-sif makes it from pinned digests, PR 559)"
+ },
+ "command": {
+  "prepare": "scripts/prep.sh: the plan's first-submit layout of orc.sh submit twin, with only job 3's worktree",
+  "submit": "scripts/submit_job3.sh: sbatch --job-name=twin6-r6g_arms --array=3 --time=48:00:00 --cpus-per-task=4 --mem=64G --qos=normal --constraint=zen3 --exclude=m12-2-25 --export=ALL,PLAN_FILE=...,PLAN_NAME=r6g_arms,TWIN_DIR=...,TWIN_HOURS=46,TWIN_ENV=twin6,TWIN_SIF=...,ORC_HERE=... hpc/byu_rc/twin_slices.sbatch",
+  "task": "hpc/byu_rc/twin_slices.sbatch, its Python steps in the image: ci/twin_slices.py check-tree; python -m twin.gpcheck6; python -m twin.bench6 ids <job 3's six ids> --slice r6g_arms-3 --workers 4 --hours 46; ci/twin_slices.py manifest"
+ },
+ "env_lock": {
+  "sha256": "8995ecd5cb921697be43045c86a4724966d9d63e3cb33016783d5cc956033981",
+  "of": "envlock/SHA256SUMS",
+  "files": {
+   "apptainer-version.txt": {
+    "bytes": 24,
+    "sha256": "98b88d84808549f9d02260c82025df67c4353ef798ac3c3617f75619b034f2e9"
+   },
+   "conda-explicit.txt": {
+    "bytes": 1935,
+    "sha256": "e0bc85435aa2ad6f915256ddf203df31bd37683d179d704be37d71ac6dfc00ec"
+   },
+   "conda-version.txt": {
+    "bytes": 13,
+    "sha256": "d86ac2fd0a65439be59021cc289b2b25858c9f45cc1e3f4bb2153600feb7e145"
+   },
+   "image-glibc.txt": {
+    "bytes": 40,
+    "sha256": "e7610c3cf2fdf1777012e8f3a3a0358feb13b776f0cb2a0b1b0c08ba9f94712f"
+   },
+   "image-os.txt": {
+    "bytes": 410,
+    "sha256": "cf72627ff81aef345d0a9f3807eb80f1035e0f80fe2932d12d94efc02fd68104"
+   },
+   "image.sha256": {
+    "bytes": 96,
+    "sha256": "7af13d827db5294ad9b62ef312440487e4f9789bff71a2b5b8a9de30e8d7e13a"
+   },
+   "inputs.sha256": {
+    "bytes": 1159,
+    "sha256": "5745de05c1f581c875395365d56f2de64915729b0d3dd63b0d4186743968cc52"
+   },
+   "modules.txt": {
+    "bytes": 118,
+    "sha256": "6ba69495f81a527af3526074f590ef3818bd87fdef9782f49ea9db6135ed4024"
+   },
+   "pip-freeze.txt": {
+    "bytes": 1139,
+    "sha256": "3772ad323c4b2a300f8de90349c13ee91baf566ec305faf58377582c55adcf01"
+   },
+   "python.txt": {
+    "bytes": 78,
+    "sha256": "4010a72bc6bd4a4d9331620efc0bc2f45408c7a32117d178b5c2e17a4d0b9857"
+   }
+  },
+  "note": "committed under envlock/ on 2026-12-25 by ORC session 427-51741765495: the repo's .gitignore leaves out any folder named env/, so the env/ copies listed before were never committed; the 11 files fetched from ORC ~/vcl_hpc/runs/427-51694073321/provenance/env/ match the sha256 values recorded here"
+ },
+ "inputs": [
+  {
+   "path": "jobs/job-3/vertical-lab/out/twin6/checkpoints/r6g_conventional_external_pkgfn3_generous_s10.ckpt.xz",
+   "kind": "checkpoint",
+   "bytes": 382328044,
+   "sha256": "836c15da0bbd38b834d6dd44b7023e91b1c62037c281064ed9327c033491ca3c",
+   "state": "simulated day 1446.0 (hour 34,704), saved by the plan's first wave (workflow run 50393888486, an EPYC 9V45; s10-diagnosis.md, section 2)",
+   "source": "artifact ckpt-r6g_arms-3 (id 17723080551) of workflow run 51414486147; the identical file is artifact 17730012499 of run 51476124881",
+   "copied_utc": "2026-12-25T00:41:51Z",
+   "sha256_on_runner_and_orc": "match",
+   "kept_on_orc": "twin6/r6g_arms/keep/ckpt/job-3/r6g_conventional_external_pkgfn3_generous_s10/20261225T004151Z.ckpt.xz"
+  }
+ ],
+ "slurm": [
+  {
+   "slurm_job": "16699322_3",
+   "raw_id": "16699322",
+   "state": "COMPLETED",
+   "partition": "m12",
+   "node": "m12-1-5",
+   "constraint": "zen3",
+   "exclude": "m12-2-25",
+   "qos": "normal",
+   "cpus": 4,
+   "req_mem": "64G",
+   "time_limit": "2-00:00:00",
+   "submit_utc": "2026-12-25T00:43:31Z",
+   "start_utc": "2026-12-25T00:43:31Z",
+   "end_utc": "2026-12-25T09:27:14Z",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "log": "~/vcl_hpc/runs/427-51694073321/logs/twin6-r6g_arms_16699322_3.out (final copy in logs/)",
+   "exit_code": "0:0",
+   "elapsed": "08:43:43",
+   "total_cpu": "08:48:32",
+   "max_rss": "10047004K (batch step, about 10.3 GB)",
+   "checked": "sacct, 2026-12-25 by ORC session 427-51741765495 (PR 427, Actions run 51741765495)"
+  }
+ ],
+ "gpcheck": {
+  "file": "gpcheck_job3_m12-1-5.json",
+  "match": true,
+  "engine_same": true,
+  "versions_differ": {},
+  "pin": "portable",
+  "seconds": 469.8,
+  "problems": [],
+  "glibc": "glibc-2.43",
+  "probe": {
+   "gp_fit": true,
+   "numpy_blas": true,
+   "numpy_math": true,
+   "numpy_reduce": true,
+   "scipy": true,
+   "torch_blas": true,
+   "torch_math": true
+  }
+ },
+ "progress": [
+  {
+   "utc": "2026-12-25T00:55:45Z",
+   "worker_cpu_s": 207.1,
+   "rss_gb": 2.826,
+   "hour": 35163,
+   "day": 1465.13,
+   "where": "the HPC stream (Twin6._stream_tick)"
+  },
+  {
+   "utc": "2026-12-25T00:57:24Z",
+   "worker_cpu_s": 306.1,
+   "rss_gb": 2.398,
+   "hour": 35365,
+   "day": 1473.54,
+   "where": "a small GP hyperparameter fit (L-BFGS-B)"
+  },
+  {
+   "utc": "2026-12-25T00:58:56Z",
+   "worker_cpu_s": 397.0,
+   "rss_gb": 2.732,
+   "hour": 35538,
+   "day": 1480.75,
+   "where": "the HPC stream (Twin6._stream_tick)"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/twin6/runs/g_arms.slice-r6g_arms-3.jsonl",
+   "kind": "row (line 6 of 6)",
+   "bytes": 2451242,
+   "sha256": "a85ac3083b600ad6d6e3e54820496079640cdd7a63591bab6d007f9738a495ec",
+   "row_sha256": "aaab0b74cc677ccfb3853c3e730e7bec117bb0fe8690e070a139ced5af29fa5b",
+   "result": {
+    "flaime_al": 0.8665,
+    "onr_cu": 0.6177
+   },
+   "days_run": 1826,
+   "seconds": 49611.2,
+   "note": "bench6 printed: Al 0.867 Cu 0.618 (49611.2 s; 30898 s in), i.e. 30,898 s in this task"
+  },
+  {
+   "path": "events/r6g_conventional_external_pkgfn3_generous_s10.json.xz",
+   "kind": "event log",
+   "bytes": 290868,
+   "sha256": "4929e179c310ad88fe583177e842617d60bb9de521edd172661529d1e92481d6",
+   "raw_sha256": "954d1f025df980936933842edd8038a141f6282de9be98cf90c8d8fc5524b4cc",
+   "where": "not in the repo (the plan keeps event logs of seeds 0 and 1 only: events_kept false); ORC ~/vcl_hpc/runs/427-51694073321/twin6/r6g_arms/stage/rows-r6g_arms-3/events/, and the fetch tarball below; Box and OneDrive copies: see orc-stop-20261225/transfer/"
+  },
+  {
+   "path": "out/twin6/slices/r6g_arms/job-3/gpcheck.json",
+   "kind": "task record",
+   "bytes": 10236,
+   "sha256": "3dc8c1215d75bd2065795c884e8951d62e95fbbbb0cabbb730a8ca546f3d014a"
+  },
+  {
+   "path": "out/twin6/slices/r6g_arms/job-3/ids.log",
+   "kind": "task record",
+   "bytes": 163,
+   "sha256": "e2a42c5e20cac951078bcc59955af683da5e767de4a30e9e5408ed79256ac4ca"
+  },
+  {
+   "path": "out/twin6/slices/r6g_arms/job-3/manifest.json",
+   "kind": "task record",
+   "bytes": 571,
+   "sha256": "f19ccc0fbdd17c77cadbb80cd8c26d90b06db87eb0ffe6883a9d1fe0644b82b9"
+  },
+  {
+   "path": "fetch/twin-20261225T094524Z.tar.gz",
+   "kind": "orc.sh pack output (scrubbed: 0 files with a mention)",
+   "bytes": 712753,
+   "sha256": "6639e7d0863c7240a0eee9572b215eae255905763d83a7672418f85676a6c921",
+   "where": "ORC ~/vcl_hpc/runs/427-51694073321/fetch/; folded with ci/twin_slices.py fold ... orc-20261225T094524Z"
+  },
+  {
+   "path": "logs/twin6-r6g_arms_16699322_3.out",
+   "kind": "Slurm log, final",
+   "bytes": 3160,
+   "sha256": "3a95dcc08c07baedb7e14da8df627f754d1e3aba9db58c5cb8d8d4aae7bd4271"
+  }
+ ],
+ "outputs_note": "fetched and folded on 2026-12-25 by ORC session 427-51741765495: status.md says 64 of 64 runs have rows. The run finished at 09:27 UTC, before the 10:00-16:30 UTC window inferred at 02:42 UTC"
+}

@@ -1,0 +1,150 @@
+{
+ "what": "JAX's caches and the twin's NUTS fits (jax_cache.py), on this job's runner (AMD EPYC 9V74), 2026-12-09",
+ "memory": {
+  "note": "one CPU each, beside a pilot run on the same core (the seconds are noisy); start 298 MB",
+  "keep": [
+   {
+    "n": 20,
+    "rss_mb": 1360,
+    "wall_s": 12.633,
+    "compile_s": 12.211
+   },
+   {
+    "n": 24,
+    "rss_mb": 1598,
+    "wall_s": 8.633,
+    "compile_s": 8.687
+   },
+   {
+    "n": 28,
+    "rss_mb": 1819,
+    "wall_s": 8.606,
+    "compile_s": 8.536
+   },
+   {
+    "n": 32,
+    "rss_mb": 2036,
+    "wall_s": 8.956,
+    "compile_s": 8.873
+   },
+   {
+    "n": 36,
+    "rss_mb": 2265,
+    "wall_s": 9.718,
+    "compile_s": 9.843
+   },
+   {
+    "n": 40,
+    "rss_mb": 2485,
+    "wall_s": 9.506,
+    "compile_s": 9.576
+   },
+   {
+    "n": 44,
+    "rss_mb": 2698,
+    "wall_s": 9.344,
+    "compile_s": 9.448
+   },
+   {
+    "n": 48,
+    "rss_mb": 2917,
+    "wall_s": 9.107,
+    "compile_s": 9.088
+   },
+   {
+    "n": 52,
+    "rss_mb": 3136,
+    "wall_s": 9.571,
+    "compile_s": 9.515
+   },
+   {
+    "n": 56,
+    "rss_mb": 3355,
+    "wall_s": 9.624,
+    "compile_s": 9.488
+   }
+  ],
+  "clear": [
+   {
+    "n": 20,
+    "rss_mb": 1356,
+    "wall_s": 12.191,
+    "compile_s": 11.824
+   },
+   {
+    "n": 24,
+    "rss_mb": 1383,
+    "wall_s": 11.793,
+    "compile_s": 11.681
+   },
+   {
+    "n": 28,
+    "rss_mb": 1384,
+    "wall_s": 12.036,
+    "compile_s": 11.849
+   },
+   {
+    "n": 32,
+    "rss_mb": 1382,
+    "wall_s": 11.819,
+    "compile_s": 11.629
+   },
+   {
+    "n": 36,
+    "rss_mb": 1400,
+    "wall_s": 12.679,
+    "compile_s": 12.626
+   },
+   {
+    "n": 40,
+    "rss_mb": 1401,
+    "wall_s": 13.288,
+    "compile_s": 13.257
+   },
+   {
+    "n": 44,
+    "rss_mb": 1402,
+    "wall_s": 12.948,
+    "compile_s": 12.832
+   },
+   {
+    "n": 48,
+    "rss_mb": 1402,
+    "wall_s": 13.456,
+    "compile_s": 13.337
+   },
+   {
+    "n": 52,
+    "rss_mb": 1403,
+    "wall_s": 12.934,
+    "compile_s": 12.677
+   },
+   {
+    "n": 56,
+    "rss_mb": 1406,
+    "wall_s": 13.022,
+    "compile_s": 12.745
+   }
+  ],
+  "mb_a_fit": {
+   "keep": 221.7,
+   "clear": 5.6
+  }
+ },
+ "same": {
+  "note": "four fits, the last repeating the second (n = 24, seed 24), each in its own interpreter on its own CPU",
+  "keep": [
+   "8075c514901b9276",
+   "aa97611ba0f1aa09",
+   "3cd2f897c6748795",
+   "aa97611ba0f1aa09"
+  ],
+  "clear": [
+   "8075c514901b9276",
+   "aa97611ba0f1aa09",
+   "3cd2f897c6748795",
+   "aa97611ba0f1aa09"
+  ],
+  "identical": true
+ }
+}

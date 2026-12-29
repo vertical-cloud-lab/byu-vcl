@@ -1,0 +1,9 @@
+{"ev": "data", "node": "flaime_al:print[0]", "n": 4095, "d": 24, "src": "flaime_al_print0_n4095.pkl", "t": 1798088005.01}
+{"ev": "eval", "how": "default (CG and Lanczos above 800 rows)", "i": 0, "s": 34.871, "loss": 24.01343371590725, "grad_norm": 3240.8550777866412, "t": 1798088039.89}
+{"ev": "eval", "how": "default (CG and Lanczos above 800 rows)", "i": 1, "s": 34.471, "loss": 24.01343371590725, "grad_norm": 3240.8550777866412, "t": 1798088074.36}
+{"ev": "eval", "how": "default (CG and Lanczos above 800 rows)", "i": 2, "s": 34.067, "loss": 24.01343371590725, "grad_norm": 3240.8550777866412, "t": 1798088108.43}
+{"ev": "evals_done", "how": "default (CG and Lanczos above 800 rows)", "loss_spread": 0.0, "n": 4095, "t": 1798088108.43}
+{"ev": "eval", "how": "Cholesky forced", "i": 0, "s": 34.366, "loss": 24.01343371590725, "grad_norm": 3240.8550777866412, "t": 1798088142.8}
+{"ev": "eval", "how": "Cholesky forced", "i": 1, "s": 34.335, "loss": 24.01343371590725, "grad_norm": 3240.8550777866412, "t": 1798088177.13}
+{"ev": "eval", "how": "Cholesky forced", "i": 2, "s": 34.795, "loss": 24.01343371590725, "grad_norm": 3240.8550777866412, "t": 1798088211.93}
+{"ev": "evals_done", "how": "Cholesky forced", "loss_spread": 0.0, "n": 4095, "t": 1798088211.93}

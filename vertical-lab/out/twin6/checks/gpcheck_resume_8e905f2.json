@@ -1,0 +1,155 @@
+{
+ "check": "gpcheck6 resume",
+ "match": true,
+ "runs": {
+  "conventional_bofn3": {
+   "stopped_at_day": 110.0,
+   "checkpoint_bytes": 727400,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    30.6,
+    42.3
+   ]
+  },
+  "conventional_pkgfn3": {
+   "stopped_at_day": 110.0,
+   "checkpoint_bytes": 727492,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    31.3,
+    46.7
+   ]
+  },
+  "automated_bofn3": {
+   "stopped_at_day": 100.0,
+   "checkpoint_bytes": 838924,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    23.2,
+    55.9
+   ]
+  },
+  "automated_bofn3_late": {
+   "stopped_at_day": 301.0,
+   "checkpoint_bytes": 13188916,
+   "match": {
+    "log": true,
+    "gp": true,
+    "net": true
+   },
+   "seconds": [
+    17.5,
+    20.2
+   ]
+  },
+  "automated_pkgfn3_late": {
+   "stopped_at_day": 301.0,
+   "checkpoint_bytes": 10847564,
+   "match": {
+    "log": true,
+    "gp": true,
+    "net": true
+   },
+   "seconds": [
+    14.4,
+    17.4
+   ]
+  },
+  "conventional_bofn3_dec4": {
+   "stopped_at_day": 145.0,
+   "checkpoint_bytes": 850092,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    30.5,
+    57.9
+   ]
+  },
+  "conventional_pkgfn3_dec4": {
+   "stopped_at_day": 145.0,
+   "checkpoint_bytes": 850092,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    31.8,
+    58.9
+   ]
+  },
+  "automated_bofn3_dec4": {
+   "stopped_at_day": 135.0,
+   "checkpoint_bytes": 820496,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    35.2,
+    129.7
+   ]
+  },
+  "conventional_bofn3_r6c": {
+   "stopped_at_day": 145.0,
+   "checkpoint_bytes": 1184576,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    43.9,
+    90.0
+   ]
+  },
+  "conventional_pkgfn3_r6c": {
+   "stopped_at_day": 145.0,
+   "checkpoint_bytes": 1184488,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    43.5,
+    92.5
+   ]
+  },
+  "automated_bofn3_r6c": {
+   "stopped_at_day": 135.0,
+   "checkpoint_bytes": 1880456,
+   "match": {
+    "row": true,
+    "log": true,
+    "gp": true
+   },
+   "seconds": [
+    55.9,
+    312.1
+   ]
+  }
+ },
+ "seconds": 1315.8,
+ "compared_with": [
+  "out/twin6/checks/gpcheck.json",
+  "out/twin6/checks/gpcheck_dec4.json",
+  "out/twin6/checks/gpcheck_r6c.json"
+ ]
+}

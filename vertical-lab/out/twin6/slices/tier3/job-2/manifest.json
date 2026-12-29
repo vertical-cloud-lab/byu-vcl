@@ -1,0 +1,15 @@
+{
+ "plan": "tier3",
+ "job": 2,
+ "slice": "tier3-2",
+ "runs": {
+  "r6c_vertical_parallel_fast_generous_s0_noused_d730": "row",
+  "r6c_vertical_parallel_fast_generous_s13_noused_d730": "row",
+  "r6c_vertical_parallel_fast_generous_s2_noused_d730": "row",
+  "r6c_vertical_parallel_fast_generous_s6_noused_d730": "row"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 4,
+ "n_waiting": 0
+}

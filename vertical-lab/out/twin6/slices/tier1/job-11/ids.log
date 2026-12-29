@@ -1,0 +1,7 @@
+12 ids, 6 already done, 6 to run (4 carried on from a checkpoint)
+  arms r6_vertical_parallel_fast_reorder_s4: Al 0.702 Cu 0.746 (1917.4 s; 672 s in)
+  arms r6_vertical_parallel_fast_lean_s4: Al 0.693 Cu 0.755 (2138.9 s; 728 s in)
+  arms r6_conventional_external_fast_lean_s4: Al 0.678 Cu 0.464 (1141.3 s; 1817 s in)
+  arms r6_conventional_external_fast_reorder_s4: Al 0.518 Cu 0.464 (1114.2 s; 1846 s in)
+  arms r6_vertical_parallel_pkgfn3_lean_s4: Al 0.806 Cu 0.773 (64971.1 s; 8487 s in)
+  arms r6_vertical_parallel_bofn3_lean_s4: Al 0.849 Cu 0.767 (71611.1 s; 15151 s in)

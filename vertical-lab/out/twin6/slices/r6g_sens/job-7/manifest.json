@@ -1,0 +1,24 @@
+{
+ "plan": "r6g_sens",
+ "job": 7,
+ "slice": "r6g_sens-7",
+ "runs": {
+  "r6g_conventional_external_pkgfn3_generous_s12_dec-none_d730": "row",
+  "r6g_conventional_external_pkgfn3_generous_s6_dec-none_d730": "row",
+  "r6g_conventional_external_bofn3_generous_s1_dec-none_d730": "row",
+  "r6g_conventional_external_expert_generous_s0_dec-none_d730": "row",
+  "r6g_conventional_external_expert_generous_s10_xdecide-0_d730": "row",
+  "r6g_conventional_external_expert_generous_s12_dec-slow_d730": "row",
+  "r6g_conventional_external_expert_generous_s15_xdecide-8_d730": "row",
+  "r6g_conventional_external_expert_generous_s4_xbatch-8_d730": "row",
+  "r6g_conventional_external_expert_generous_s8_dec-none_d730": "row",
+  "r6g_vertical_parallel_expert_generous_s10_xdecide-0_d730": "row",
+  "r6g_vertical_parallel_expert_generous_s14_dec-slow_d730": "row",
+  "r6g_vertical_parallel_expert_generous_s2_xdecide-8_d730": "row",
+  "r6g_vertical_parallel_expert_generous_s6_xbatch-8_d730": "row"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 13,
+ "n_waiting": 0
+}

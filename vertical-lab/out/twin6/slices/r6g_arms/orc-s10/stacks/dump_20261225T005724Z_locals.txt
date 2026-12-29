@@ -1,0 +1,386 @@
+# 2026-12-25T00:57:24Z cpu_s=306.1 rss_gb=2.398 node=m12-1-5 job=16699322
+Process 421885: ~/.conda/envs/twin6/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=8, pipe_handle=12) --multiprocessing-fork
+Python v3.14.4 (~/.conda/envs/twin6/bin/python3.14)
+
+Thread 421885 (active): "MainThread"
+    _engine_run_backward (torch/autograd/graph.py:1113)
+        Arguments:
+            t_outputs: (<Tensor at 0x7f6f96d85050>)
+        Locals:
+            args: ((<Tensor at 0x7f6f98f22450>), False, False, ())
+            kwargs: {"allow_unreachable": True, "accumulate_grad": True}
+            attach_logging_hooks: False
+    backward (torch/autograd/__init__.py:395)
+        Arguments:
+            tensors: (<Tensor at 0x7f6f96d85050>)
+            grad_tensors: None
+            retain_graph: False
+            create_graph: False
+            grad_variables: None
+            inputs: None
+        Locals:
+            inputs_tuple: ()
+            t_tensors: (<Tensor at 0x7f6f96d85050>)
+            t_inputs: ()
+            overridable_args: (<Tensor at 0x7f6f96d85050>)
+            grad_tensors_: (<Tensor at 0x7f6f98f22450>)
+    Tensor.backward (torch/_tensor.py:623)
+        Arguments:
+            self: <Tensor at 0x7f6f96d85050>
+            gradient: None
+            retain_graph: None
+            create_graph: False
+            inputs: None
+    ForwardBackwardClosure.__call__ (botorch/optim/closures/core.py:45)
+        Arguments:
+            self: <ForwardBackwardClosure at 0x7f6fe0e7d6d0>
+        Locals:
+            kwargs: {}
+            value: <Tensor at 0x7f6f96d85050>
+    NdarrayOptimizationClosure.__call__ (botorch/optim/closures/core.py:82)
+        Arguments:
+            self: <NdarrayOptimizationClosure at 0x7f6fe0e7d1d0>
+            state: <numpy.ndarray at 0x7f6f9700f090>
+        Locals:
+            kwargs: {}
+    MemoizeJac._compute_if_needed (scipy/optimize/_optimize.py:74)
+        Arguments:
+            self: <MemoizeJac at 0x7f6fe0e7c550>
+            x: <numpy.ndarray at 0x7f6f9700f090>
+        Locals:
+            args: ()
+    MemoizeJac.__call__ (scipy/optimize/_optimize.py:80)
+        Arguments:
+            self: <MemoizeJac at 0x7f6fe0e7c550>
+            x: <numpy.ndarray at 0x7f6f9700f090>
+        Locals:
+            args: ()
+    _ScalarFunctionWrapper.__call__ (scipy/_lib/_util.py:544)
+        Arguments:
+            self: <_ScalarFunctionWrapper at 0x7f6fe0e7c2d0>
+            x: <numpy.ndarray at 0x7f6f9700f3f0>
+    ScalarFunction._update_fun (scipy/optimize/_differentiable_functions.py:362)
+        Arguments:
+            self: <ScalarFunction at 0x7f6fe0e7c410>
+    ScalarFunction.fun_and_grad (scipy/optimize/_differentiable_functions.py:412)
+        Arguments:
+            self: <ScalarFunction at 0x7f6fe0e7c410>
+            x: <numpy.ndarray at 0x7f6f9700efd0>
+    _minimize_lbfgsb (scipy/optimize/_lbfgsb_py.py:420)
+        Arguments:
+            fun: <MemoizeJac at 0x7f6fe0e7c550>
+            x0: <numpy.ndarray at 0x7f6f9700f510>
+            args: ()
+            jac: <method at 0x7f7027a9e4c0>
+            bounds: <numpy.ndarray at 0x7f6f9700f330>
+            maxcor: 10
+            ftol: 0.000000002220446049250313
+            gtol: 0.00001
+            eps: 0.00000001
+            maxfun: 15000
+            maxiter: 15000
+            callback: None
+            maxls: 20
+            finite_diff_rel_step: None
+            workers: None
+        Locals:
+            unknown_options: {}
+            m: 10
+            pgtol: 0.00001
+            factr: 10000000
+            n: 22
+            sf: <ScalarFunction at 0x7f6fe0e7c410>
+            func_and_grad: <method at 0x7f702758c600>
+            int_dtype: 0
+            nbd: <numpy.ndarray at 0x7f6f9700f8d0>
+            low_bnd: <numpy.ndarray at 0x7f6f9700ee50>
+            upper_bnd: <numpy.ndarray at 0x7f6f9700ef10>
+            bounds_map: {(-inf, inf): 0, (1, inf): 1, (1, 1): 2, (-inf, 1): 3}
+            i: 21
+            L: 1
+            U: inf
+            x: <numpy.ndarray at 0x7f6f9700efd0>
+            f: 1.4114746105224631
+            g: <numpy.ndarray at 0x7f6f9700f030>
+            wa: <numpy.ndarray at 0x7f6f9700f0f0>
+            iwa: <numpy.ndarray at 0x7f6f9700f1b0>
+            task: <numpy.ndarray at 0x7f6f9700f210>
+            ln_task: <numpy.ndarray at 0x7f6f9700f270>
+            lsave: <numpy.ndarray at 0x7f6f9700f2d0>
+            isave: <numpy.ndarray at 0x7f6f9700f390>
+            dsave: <numpy.ndarray at 0x7f6f9700f150>
+            n_iterations: 250
+            intermediate_result: {"x": <numpy.ndarray at 0x7f6f9700efd0>, "fun": 1.4114746105224631}
+    minimize (scipy/optimize/_minimize.py:784)
+        Arguments:
+            fun: <MemoizeJac at 0x7f6fe0e7c550>
+            x0: <numpy.ndarray at 0x7f6f9700eb50>
+            args: ()
+            method: "L-BFGS-B"
+            jac: <method at 0x7f7027a9e4c0>
+            hess: None
+            hessp: None
+            bounds: [(0.00009999999747378752, None), (None, None), (0.02500000037252903, None), (0.02500000037252903, None), (...), (...), ...]
+            constraints: []
+            tol: None
+            callback: None
+            options: {}
+        Locals:
+            meth: "l-bfgs-b"
+            remove_vars: 0
+            i_fixed: <numpy.ndarray at 0x7f6f9700ef70>
+            fd_needed: False
+    minimize_with_timeout (botorch/optim/utils/timeout.py:86)
+        Arguments:
+            fun: <NdarrayOptimizationClosure at 0x7f6fe0e7d1d0>
+            x0: <numpy.ndarray at 0x7f6f9700eb50>
+            args: ()
+            method: "L-BFGS-B"
+            jac: True
+            hess: None
+            hessp: None
+            bounds: <numpy.ndarray at 0x7f6f9700edf0>
+            constraints: ()
+            tol: None
+            callback: <cell at 0x7f702643b0d0>
+            options: None
+            timeout_sec: <cell at 0x7f7025c83c10>
+        Locals:
+            wrapped_callback: None
+    scipy_minimize (botorch/optim/core.py:115)
+        Arguments:
+            closure: <ForwardBackwardClosure at 0x7f6fe0e7d6d0>
+            parameters: <cell at 0x7f702643a710>
+            bounds: {"likelihood.noise_covar.raw_noise": (<Tensor at 0x7f6f98eaa550>, <Tensor at 0x7f701e7b8250>), ...}
+            callback: <cell at 0x7f6fe094e500>
+            x0: None
+            method: "L-BFGS-B"
+            options: None
+            timeout_sec: None
+        Locals:
+            bounds_np: <numpy.ndarray at 0x7f6f9700edf0>
+            wrapped_callback: None
+    fit_gpytorch_mll_scipy (botorch/optim/fit.py:124)
+        Arguments:
+            mll: <ExactMarginalLogLikelihood at 0x7f6fe0e7ca50>
+            parameters: {"likelihood.noise_covar.raw_noise": <Parameter at 0x7f6f97943890>, ...}
+            bounds: {"likelihood.noise_covar.raw_noise": (<Tensor at 0x7f6f98eaa550>, <Tensor at 0x7f701e7b8250>), ...}
+            closure: <ForwardBackwardClosure at 0x7f6fe0e7d6d0>
+            closure_kwargs: None
+            method: "L-BFGS-B"
+            options: None
+            callback: None
+            timeout_sec: None
+        Locals:
+            BatchedMultiOutputGPyTorchModel: 0
+            model: <SingleTaskGP at 0x7f6fe0e7d090>
+            _parameters: {"likelihood.noise_covar.raw_noise": <Parameter at 0x7f6f97943890>, ...}
+            _bounds: {"likelihood.noise_covar.raw_noise": (<Tensor at 0x7f6f98eaa550>, <Tensor at 0x7f701e7b8250>), ...}
+    _fit_fallback (botorch/fit.py:241)
+        Arguments:
+            mll: <ExactMarginalLogLikelihood at 0x7f6fe0e7ca50>
+        Locals:
+            closure: None
+            optimizer: <function at 0x7f6f980da6c0>
+            closure_kwargs: None
+            optimizer_kwargs: {}
+            max_attempts: 5
+            pick_best_of_all_attempts: False
+            warning_handler: <functools.partial at 0x7f6f985d3400>
+            caught_exception_types: (0)
+            ignore: {}
+            params_nograd: None
+            ckpt_nograd: None
+            ckpt: {...}
+            best_mll: -inf
+            best_state_dict: None
+            attempt: 1
+            warning_list: []
+    fit_gpytorch_mll (botorch/fit.py:141)
+        Arguments:
+            mll: <ExactMarginalLogLikelihood at 0x7f6fe0e7ca50>
+            closure: None
+            optimizer: None
+            closure_kwargs: None
+            optimizer_kwargs: None
+        Locals:
+            kwargs: {}
+    Node.fit (twin/opt/gp.py:109)
+        Arguments:
+            self: <Node at 0x7f7029489160>
+            X: <numpy.ndarray at 0x7f6f9700e670>
+            y: <numpy.ndarray at 0x7f6f9700e610>
+            rng: None
+        Locals:
+            ok: <numpy.ndarray at 0x7f6f9700e2b0>
+            Xt: <Tensor at 0x7f70262030d0>
+            Yt: <Tensor at 0x7f6f98e9f9d0>
+            need_fit: True
+            t0: 1798160230.525077
+            m: <SingleTaskGP at 0x7f6fe0e7d090>
+            SingleTaskGP: 0
+            fit_gpytorch_mll: <function at 0x7f6f980dac40>
+            ExactMarginalLogLikelihood: 0
+    BOFN.fit (twin/opt/policies2.py:648)
+        Arguments:
+            self: <PKGFN6 at 0x7f7029489400>
+            v: {"key": "flaime_al", "now_h": 35365, "budget_left": inf, "spent": 849606.1111334407, ...}
+        Locals:
+            D: {...}
+            k: "atomize"
+            X: [<numpy.ndarray at 0x7f701ac54150>, <numpy.ndarray at 0x7f701ac55830>, <numpy.ndarray at 0x7f701ac54a50>, ...]
+            Ys: [...]
+            n: 454
+            Xa: <numpy.ndarray at 0x7f6f9720bc90>
+            node: <Node at 0x7f7029489160>
+            y: [0.08898841792902373, 0, 0.058806946840392844, 0, 0, 0.13426309642369794, 0.11944835160823593, 0.1249837434303176, 0, ...]
+    Net3._candidates (twin/opt/net3.py:361)
+        Arguments:
+            self: <PKGFN6 at 0x7f7029489400>
+            v: {"key": "flaime_al", "now_h": 35365, "budget_left": inf, "spent": 849606.1111334407, ...}
+            P: {("lot", 5880895): <set at 0x7f701e77aea0>, ("build", 5933296): <set at 0x7f701e77b920>, ...}
+    _Six._candidates (twin/opt/net6.py:90)
+        Arguments:
+            self: <PKGFN6 at 0x7f7029489400>
+            v: {"key": "flaime_al", "now_h": 35365, "budget_left": inf, "spent": 849606.1111334407, ...}
+            P: {("lot", 5880895): <set at 0x7f701e77aea0>, ("build", 5933296): <set at 0x7f701e77b920>, ...}
+    Net3.propose (twin/opt/net3.py:344)
+        Arguments:
+            self: <PKGFN6 at 0x7f7029489400>
+            v: {"key": "flaime_al", "now_h": 35365, "budget_left": inf, "spent": 849606.1111334407, ...}
+            n: 24
+        Locals:
+            P: {("lot", 5880895): <set at 0x7f701e77aea0>, ("build", 5933296): <set at 0x7f701e77b920>, ...}
+            out: []
+            arts: (461, 356, 0, 198, 0)
+            key: (461, 356, 0, 198, 0, 8655, 0)
+            now: 35365
+    SeedGate.propose (twin/round6b.py:801)
+        Arguments:
+            self: <SeedGate at 0x7f7029488590>
+            v: {"key": "flaime_al", "now_h": 35365, "budget_left": inf, "spent": 849606.1111334407, ...}
+            n_free: 24
+    Twin6.run_async (twin/round6.py:874)
+        Arguments:
+            self: <cell at 0x7f7029625ed0>
+            verbose: False
+        Locals:
+            F: <Facility6c at 0x7f702942b620>
+            ends: [35365.5, 35385, 35365.75, 35480.5, 35405.35661883983, 35366.5, 35368, 35505, 35480.6, 35473.20907477713, 35457, ...]
+            k: "flaime_al"
+            dirty: {"flaime_al": False, "onr_cu": False}
+            last: {"flaime_al": 35365, "onr_cu": 35365}
+            keys: ["flaime_al", "onr_cu"]
+            held: {...}
+            step: 35365
+            thk: {"flaime_al": None, "onr_cu": None}
+            r: <Resource4 at 0x7f7029455610>
+            tot_b: 360000
+            start: 0
+            flush: <function at 0x7f7029487e20>
+            tr: 35358.914017604155
+            _: 1711
+            p: {"type": "lot", "id": 5999013, "design": 5994021, ...}
+            c: <Campaign6c at 0x7f70294882f0>
+            cls: "meeting"
+            L: [(35294.60026454684, 349433.04243255046, ...)]
+            sp: 849606.1111334407
+            nd: 198
+            d: {"t_h": 35031.6, "spent": 844880.0086732212, "u": 0, "design": 5837755, "ys": 301.8076691919193, ...}
+            freed: True
+            order: ["onr_cu", "flaime_al"]
+            D: {"spent": 849606.11, "asked": 3, "proposed": 39, "held": 3, "pending": 8, "st": {"capacity": 15, "kanban": 24}}
+            v: {"key": "flaime_al", "now_h": 35365, "budget_left": inf, "spent": 849606.1111334407, ...}
+            led: {"s": 28539.871346573153, "fit_s": 9967.172256254225, "rebuild_s": 1317.4399951371934, "nuts_s": 0, ...}
+            s0: 28539.871346573153
+            acts: [{"kind": "small_ded", "lot": 162821, ...}, {"kind": "small_ded", "lot": 229375, ...}, {"kind": "small_ded", ...}, ...]
+            now: 35365
+            s_h: 0
+    Twin.run (twin/campaign.py:1375)
+        Arguments:
+            self: <Twin6g at 0x7f702954cc20>
+            verbose: False
+    simulate (twin/bench6.py:490)
+        Arguments:
+            cfg: {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, "days": 1826, ...}
+            ckpt: <PosixPath at 0x7f7048c0a6c0>
+            stop_at: 1798325525.1827826
+            stop_day: None
+        Locals:
+            torch: <module at 0x7f704394c720>
+            ckpt6: <module at 0x7f704394e6b0>
+            R: <module at 0x7f7048c47100>
+            C: <module at 0x7f704394e7a0>
+            R6: <module at 0x7f7029507330>
+            SP: <module at 0x7f70296b7740>
+            STATS: {"fits": 1, "fit_s": 0.6627824306488037, "nuts": 0, "nuts_s": 0}
+            rid: "r6g_conventional_external_pkgfn3_generous_s10"
+            days: 1826
+            saas6: <module at 0x7f7029590630>
+            st: {"run_id": "r6g_conventional_external_pkgfn3_generous_s10", "days": 1826, "tw": <Twin6g at 0x7f702954cc20>, ...}
+            tw: <Twin6g at 0x7f702954cc20>
+            specs: {"flaime_al": <Spec at 0x7f701e7a2850>, "onr_cu": <Spec at 0x7f701e7ae3f0>}
+            pols: {"flaime_al": <PKGFN6 at 0x7f7029489400>, "onr_cu": <PKGFN6 at 0x7f701e7a0e10>}
+            code0: {"commit": "26ded0c885d57c2649ec729e3070f8816133c699", "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7", ...}
+            rng0: <Tensor at 0x7f6f96271250>
+            segments: [{"cpu": "AMD EPYC 9V45 96-Core Processor", "from_day": 0, "cpu_seconds": 18489.1, "wall_seconds": 18739, ...}]
+            k: <cell at 0x7f7043b82fb0>
+            fits0: {"fits": -178, "nuts_s": 0, "fit_s": -12521.302183628082, "nuts": 0}
+            t0: 1798159948.0768893
+            c0: 14.915048026
+            load0: (66.70361328125, 69.2900390625, 73.35205078125)
+            _stop: <function at 0x7f701e6f5c70>
+    run_one (twin/bench6.py:637)
+        Arguments:
+            cfg: {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, "days": 1826, ...}
+            name: "g_arms"
+            stop_at: 1798325525.1827826
+        Locals:
+            rid: "r6g_conventional_external_pkgfn3_generous_s10"
+            ck: <PosixPath at 0x7f7048c0a6c0>
+    _safe (twin/bench6.py:652)
+        Arguments:
+            args: ("g_arms", {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, ...}, ...)
+        Locals:
+            name: "g_arms"
+            cfg: {"lab": "conventional", "plan": "external", "policy": "pkgfn3", "stock": "generous", "seed": 10, "days": 1826, ...}
+            stop_at: 1798325525.1827826
+    _process_worker (concurrent/futures/process.py:254)
+        Arguments:
+            call_queue: <_SafeQueue at 0x7f7048bbaf90>
+            result_queue: <SimpleQueue at 0x7f7043af1fd0>
+            initializer: None
+            initargs: ()
+            max_tasks: 1
+        Locals:
+            num_tasks: 1
+            exit_pid: 421885
+            call_item: <_CallItem at 0x7f7048d1c1a0>
+    BaseProcess.run (multiprocessing/process.py:108)
+        Arguments:
+            self: <SpawnProcess at 0x7f7048bbae40>
+    BaseProcess._bootstrap (multiprocessing/process.py:320)
+        Arguments:
+            self: <SpawnProcess at 0x7f7048bbae40>
+            parent_sentinel: 3
+        Locals:
+            util: <module at 0x7f7048dd3970>
+            context: <module at 0x7f7048e9ecf0>
+    _main (multiprocessing/spawn.py:135)
+        Arguments:
+            fd: 12
+            parent_sentinel: 3
+        Locals:
+            from_parent: <_io.BufferedReader at 0x7f7048e97270>
+            preparation_data: {"log_to_stderr": False, "authkey": <AuthenticationString at 0x7f7048c0a4a0>, "name": "SpawnProcess-1", ...}
+            self: <SpawnProcess at 0x7f7048bbae40>
+    spawn_main (multiprocessing/spawn.py:122)
+        Arguments:
+            pipe_handle: 12
+            parent_pid: None
+            tracker_fd: 8
+        Locals:
+            fd: 12
+            parent_sentinel: 3
+            resource_tracker: <module at 0x7f7048bc0680>
+    <module> (<string>:1)

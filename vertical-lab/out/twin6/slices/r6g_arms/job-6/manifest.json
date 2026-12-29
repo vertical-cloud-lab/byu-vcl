@@ -1,0 +1,16 @@
+{
+ "plan": "r6g_arms",
+ "job": 6,
+ "slice": "r6g_arms-6",
+ "runs": {
+  "r6g_conventional_external_pkgfn3_generous_s13": "row",
+  "r6g_conventional_external_bofn3_generous_s1": "row",
+  "r6g_conventional_external_bofn3_generous_s3": "row",
+  "r6g_conventional_external_expert_generous_s7": "row",
+  "r6g_vertical_parallel_expert_generous_s7": "row"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 5,
+ "n_waiting": 0
+}

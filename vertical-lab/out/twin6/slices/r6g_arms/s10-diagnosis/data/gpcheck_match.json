@@ -1,0 +1,1119 @@
+{
+ "by_cpu": {
+  "Intel(R) Xeon(R) 6975P-C": [
+   0,
+   19
+  ],
+  "Intel(R) Xeon(R) 6973P-C": [
+   0,
+   3
+  ],
+  "AMD EPYC 7763 64-Core Processor": [
+   24,
+   0
+  ],
+  "AMD EPYC 9V74 80-Core Processor": [
+   21,
+   0
+  ],
+  "AMD EPYC 9V45 96-Core Processor": [
+   24,
+   0
+  ],
+  "INTEL(R) XEON(R) PLATINUM 8573C": [
+   0,
+   17
+  ],
+  "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz": [
+   0,
+   2
+  ]
+ },
+ "rows": [
+  {
+   "file": "out/twin6/slices/r6g_arms/job-1/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-10/gpcheck.json",
+   "commit": "468f4dc8",
+   "cpu": "Intel(R) Xeon(R) 6973P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-10/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-11/gpcheck.json",
+   "commit": "4bae5c0d",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-11/gpcheck.json",
+   "commit": "9c53e281",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-11/gpcheck.json",
+   "commit": "0b7f596a",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-11/gpcheck.json",
+   "commit": "fa55051a",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-11/gpcheck.json",
+   "commit": "468f4dc8",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-11/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-12/gpcheck.json",
+   "commit": "9c53e281",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-12/gpcheck.json",
+   "commit": "0b7f596a",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-12/gpcheck.json",
+   "commit": "fa55051a",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-12/gpcheck.json",
+   "commit": "468f4dc8",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-12/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-2/gpcheck.json",
+   "commit": "468f4dc8",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-2/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-3/gpcheck.json",
+   "commit": "74366ccb",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-3/gpcheck.json",
+   "commit": "4bae5c0d",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-3/gpcheck.json",
+   "commit": "9c53e281",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-3/gpcheck.json",
+   "commit": "0b7f596a",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-3/gpcheck.json",
+   "commit": "fa55051a",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-3/gpcheck.json",
+   "commit": "468f4dc8",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-3/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-4/gpcheck.json",
+   "commit": "468f4dc8",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-4/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-5/gpcheck.json",
+   "commit": "fa55051a",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-5/gpcheck.json",
+   "commit": "468f4dc8",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-5/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-6/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-7/gpcheck.json",
+   "commit": "fa55051a",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-7/gpcheck.json",
+   "commit": "468f4dc8",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-7/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-8/gpcheck.json",
+   "commit": "468f4dc8",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-8/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-9/gpcheck.json",
+   "commit": "468f4dc8",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms/job-9/gpcheck.json",
+   "commit": "d00aca30",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-1/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-1/gpcheck.json",
+   "commit": "0b301569",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-1/gpcheck.json",
+   "commit": "7aee267f",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-1/gpcheck.json",
+   "commit": "ca58176b",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-1/gpcheck.json",
+   "commit": "10abc6d8",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-1/gpcheck.json",
+   "commit": "d56a9398",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-1/gpcheck.json",
+   "commit": "708d7013",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-2/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-2/gpcheck.json",
+   "commit": "0b301569",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-2/gpcheck.json",
+   "commit": "7aee267f",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-2/gpcheck.json",
+   "commit": "ca58176b",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-2/gpcheck.json",
+   "commit": "10abc6d8",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-2/gpcheck.json",
+   "commit": "d56a9398",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-2/gpcheck.json",
+   "commit": "708d7013",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-3/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-3/gpcheck.json",
+   "commit": "0b301569",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-3/gpcheck.json",
+   "commit": "7aee267f",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-3/gpcheck.json",
+   "commit": "ca58176b",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-3/gpcheck.json",
+   "commit": "10abc6d8",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-3/gpcheck.json",
+   "commit": "d56a9398",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-3/gpcheck.json",
+   "commit": "708d7013",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-4/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-4/gpcheck.json",
+   "commit": "0b301569",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-4/gpcheck.json",
+   "commit": "7aee267f",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-4/gpcheck.json",
+   "commit": "ca58176b",
+   "cpu": "Intel(R) Xeon(R) 6973P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-4/gpcheck.json",
+   "commit": "10abc6d8",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-4/gpcheck.json",
+   "commit": "d56a9398",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-4/gpcheck.json",
+   "commit": "708d7013",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-5/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-5/gpcheck.json",
+   "commit": "0b301569",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-5/gpcheck.json",
+   "commit": "7aee267f",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-5/gpcheck.json",
+   "commit": "ca58176b",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-5/gpcheck.json",
+   "commit": "10abc6d8",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-5/gpcheck.json",
+   "commit": "d56a9398",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-5/gpcheck.json",
+   "commit": "708d7013",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-6/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-6/gpcheck.json",
+   "commit": "0b301569",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-6/gpcheck.json",
+   "commit": "7aee267f",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-6/gpcheck.json",
+   "commit": "ca58176b",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-6/gpcheck.json",
+   "commit": "10abc6d8",
+   "cpu": "Intel(R) Xeon(R) 6973P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-6/gpcheck.json",
+   "commit": "d56a9398",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-6/gpcheck.json",
+   "commit": "708d7013",
+   "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-7/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-7/gpcheck.json",
+   "commit": "0b301569",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-7/gpcheck.json",
+   "commit": "7aee267f",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-7/gpcheck.json",
+   "commit": "ca58176b",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-7/gpcheck.json",
+   "commit": "10abc6d8",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-7/gpcheck.json",
+   "commit": "d56a9398",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-7/gpcheck.json",
+   "commit": "708d7013",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-8/gpcheck.json",
+   "commit": "18030f39",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-8/gpcheck.json",
+   "commit": "0b301569",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-8/gpcheck.json",
+   "commit": "7aee267f",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-8/gpcheck.json",
+   "commit": "ca58176b",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-8/gpcheck.json",
+   "commit": "10abc6d8",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-8/gpcheck.json",
+   "commit": "d56a9398",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_arms_cap/job-8/gpcheck.json",
+   "commit": "708d7013",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-1/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-10/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-11/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-12/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-13/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-14/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-15/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-16/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-17/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-18/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-2/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-3/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-4/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-5/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-6/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-7/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "match": true,
+   "differed": [],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-8/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  },
+  {
+   "file": "out/twin6/slices/r6g_sens/job-9/gpcheck.json",
+   "commit": "d3fa62ea",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "match": false,
+   "differed": [
+    "probe.torch_blas",
+    "probe.torch_math",
+    "runs_r6c.conventional_bofn3_r6c.gp",
+    "match"
+   ],
+   "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7"
+  }
+ ]
+}

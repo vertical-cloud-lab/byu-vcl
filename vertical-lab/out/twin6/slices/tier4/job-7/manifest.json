@@ -1,0 +1,19 @@
+{
+ "plan": "tier4",
+ "job": 7,
+ "slice": "tier4-7",
+ "runs": {
+  "r6c_conventional_external_pkgfn3_generous_s12_dec-none_d730": "row",
+  "r6c_conventional_external_pkgfn3_generous_s7_dec-none_d730": "row",
+  "r6c_conventional_external_bofn3_generous_s5_dec-none_d730": "row",
+  "r6c_vertical_parallel_fast_generous_s11_dec-none_d730": "row",
+  "r6c_vertical_parallel_fast_generous_s15_dec-none_d730": "row",
+  "r6c_vertical_parallel_fast_generous_s5_dec-none_d730": "row",
+  "r6c_conventional_external_fast_generous_s10_dec-none_d730": "row",
+  "r6c_conventional_external_fast_generous_s3_dec-none_d730": "row"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 8,
+ "n_waiting": 0
+}

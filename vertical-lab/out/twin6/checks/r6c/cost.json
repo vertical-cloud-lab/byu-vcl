@@ -1,0 +1,102 @@
+{
+ "what": "Round 6c: what a day past two years costs, from tier 1's own rows (runs/arms_pre.jsonl.xz).",
+ "made_by": "python out/twin6/checks/r6c/cost.py",
+ "rows": "twin6/runs/arms_pre.jsonl.xz",
+ "min_from_day": 560,
+ "min_days": 20,
+ "slow": {
+  "7763": 2.1
+ },
+ "arms": {
+  "fast/vertical/reorder": {
+   "n": 16,
+   "seconds_2y_median": 1703.6,
+   "seconds_2y_p75": 1785.0
+  },
+  "fast/vertical/lean": {
+   "n": 16,
+   "seconds_2y_median": 1903.0,
+   "seconds_2y_p75": 2020.0
+  },
+  "fast/conventional/reorder": {
+   "n": 16,
+   "seconds_2y_median": 1197.5,
+   "seconds_2y_p75": 1496.4
+  },
+  "fast/conventional/lean": {
+   "n": 16,
+   "seconds_2y_median": 1396.1,
+   "seconds_2y_p75": 1582.4
+  },
+  "bofn3/vertical/reorder": {
+   "n": 16,
+   "seconds_2y_median": 29358.3,
+   "seconds_2y_p75": 35589.8,
+   "late_n": 19,
+   "late_rate_median": 120.1,
+   "late_rate_p75": 135.5,
+   "late_rate_max": 282.3
+  },
+  "bofn3/vertical/lean": {
+   "n": 16,
+   "seconds_2y_median": 46919.6,
+   "seconds_2y_p75": 49989.7,
+   "late_n": 24,
+   "late_rate_median": 155.2,
+   "late_rate_p75": 202.6,
+   "late_rate_max": 338.1
+  },
+  "bofn3/conventional/reorder": {
+   "n": 16,
+   "seconds_2y_median": 1923.3,
+   "seconds_2y_p75": 1945.7
+  },
+  "bofn3/conventional/lean": {
+   "n": 16,
+   "seconds_2y_median": 1796.7,
+   "seconds_2y_p75": 1832.0
+  },
+  "pkgfn3/vertical/reorder": {
+   "n": 16,
+   "seconds_2y_median": 26396.0,
+   "seconds_2y_p75": 28437.9,
+   "late_n": 13,
+   "late_rate_median": 122.2,
+   "late_rate_p75": 147.6,
+   "late_rate_max": 216.4
+  },
+  "pkgfn3/vertical/lean": {
+   "n": 16,
+   "seconds_2y_median": 25601.1,
+   "seconds_2y_p75": 34547.3,
+   "late_n": 17,
+   "late_rate_median": 97.9,
+   "late_rate_p75": 153.2,
+   "late_rate_max": 486.7
+  },
+  "pkgfn3/conventional/reorder": {
+   "n": 16,
+   "seconds_2y_median": 2018.3,
+   "seconds_2y_p75": 2029.7
+  },
+  "pkgfn3/conventional/lean": {
+   "n": 16,
+   "seconds_2y_median": 1823.0,
+   "seconds_2y_p75": 1892.6
+  }
+ },
+ "late_rate": {
+  "bofn3/vertical": {
+   "n": 43,
+   "median": 130.7,
+   "p75": 175.8,
+   "max": 338.1
+  },
+  "pkgfn3/vertical": {
+   "n": 30,
+   "median": 101.8,
+   "p75": 147.6,
+   "max": 486.7
+  }
+ }
+}

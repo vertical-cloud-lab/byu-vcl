@@ -1,0 +1,15 @@
+{
+ "plan": "tier1b",
+ "job": 7,
+ "slice": "tier1b-7",
+ "runs": {
+  "r6c_conventional_external_pkgfn3_generous_s14": "row",
+  "r6c_conventional_external_bofn3_generous_s14": "row",
+  "r6c_vertical_parallel_fast_generous_s14": "row",
+  "r6c_conventional_external_fast_generous_s14": "row"
+ },
+ "checkpoints": {},
+ "errors": [],
+ "n_rows": 4,
+ "n_waiting": 0
+}

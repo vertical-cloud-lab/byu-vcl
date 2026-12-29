@@ -1,0 +1,36 @@
+# Round 6 plan `tier4`: status after workflow run 48692198551
+
+160 of 160 runs have rows (160 new in this wave); 0 are waiting on a checkpoint and 0 have neither. Everything is simulated.
+
+## Files
+
+* rows-tier4-1: atom.slice-tier4-1.jsonl: 4 new rows (4 in the file)
+* rows-tier4-1: dec_none.slice-tier4-1.jsonl: 4 new rows (4 in the file)
+* rows-tier4-10: atom.slice-tier4-10.jsonl: 3 new rows (3 in the file)
+* rows-tier4-10: dec_slow.slice-tier4-10.jsonl: 5 new rows (5 in the file)
+* rows-tier4-11: dec_none.slice-tier4-11.jsonl: 8 new rows (8 in the file)
+* rows-tier4-12: dec_slow.slice-tier4-12.jsonl: 8 new rows (8 in the file)
+* rows-tier4-13: atom.slice-tier4-13.jsonl: 2 new rows (2 in the file)
+* rows-tier4-13: dec_none.slice-tier4-13.jsonl: 6 new rows (6 in the file)
+* rows-tier4-14: atom.slice-tier4-14.jsonl: 2 new rows (2 in the file)
+* rows-tier4-14: dec_slow.slice-tier4-14.jsonl: 6 new rows (6 in the file)
+* rows-tier4-15: dec_none.slice-tier4-15.jsonl: 8 new rows (8 in the file)
+* rows-tier4-16: dec_slow.slice-tier4-16.jsonl: 8 new rows (8 in the file)
+* rows-tier4-17: atom.slice-tier4-17.jsonl: 4 new rows (4 in the file)
+* rows-tier4-17: dec_none.slice-tier4-17.jsonl: 4 new rows (4 in the file)
+* rows-tier4-18: atom.slice-tier4-18.jsonl: 4 new rows (4 in the file)
+* rows-tier4-18: dec_slow.slice-tier4-18.jsonl: 4 new rows (4 in the file)
+* rows-tier4-19: dec_none.slice-tier4-19.jsonl: 8 new rows (8 in the file)
+* rows-tier4-2: atom.slice-tier4-2.jsonl: 4 new rows (4 in the file)
+* rows-tier4-2: dec_slow.slice-tier4-2.jsonl: 4 new rows (4 in the file)
+* rows-tier4-20: dec_slow.slice-tier4-20.jsonl: 8 new rows (8 in the file)
+* rows-tier4-3: dec_none.slice-tier4-3.jsonl: 8 new rows (8 in the file)
+* rows-tier4-4: dec_slow.slice-tier4-4.jsonl: 8 new rows (8 in the file)
+* rows-tier4-5: atom.slice-tier4-5.jsonl: 3 new rows (3 in the file)
+* rows-tier4-5: dec_none.slice-tier4-5.jsonl: 5 new rows (5 in the file)
+* rows-tier4-6: atom.slice-tier4-6.jsonl: 3 new rows (3 in the file)
+* rows-tier4-6: dec_slow.slice-tier4-6.jsonl: 5 new rows (5 in the file)
+* rows-tier4-7: dec_none.slice-tier4-7.jsonl: 8 new rows (8 in the file)
+* rows-tier4-8: dec_slow.slice-tier4-8.jsonl: 8 new rows (8 in the file)
+* rows-tier4-9: atom.slice-tier4-9.jsonl: 3 new rows (3 in the file)
+* rows-tier4-9: dec_none.slice-tier4-9.jsonl: 5 new rows (5 in the file)

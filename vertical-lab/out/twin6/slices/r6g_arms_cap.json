@@ -1,0 +1,683 @@
+{
+ "name": "r6g_arms_cap",
+ "what": "round 6's compute plan 'r6g_arms_cap': the runs of g_arms_cap packed into 8 jobs by LPT on their estimated CPU seconds (twin/bench6.py plan); each job is one runner working through its run ids with `ids --hours 5.2`, a wave at a time, a run still going at 5.2 h carried on by the same job of the next wave from its checkpoint. Everything is simulated.",
+ "made_by": "python -m twin.bench6 plan g_arms_cap --name r6g_arms_cap --jobs 8",
+ "where": null,
+ "twin_tree": "b44b98b1c39b12b0e731aeeda126565a20e217c7",
+ "commit": "01a5ba8190ad87d01a4093f2abf6b49cff3df2d1",
+ "twin_dirty": false,
+ "hours": 5.2,
+ "workers": 4,
+ "overhead_h": 0.25,
+ "concurrency": 20,
+ "speeds": {
+  "9V45": 1.0,
+  "7763": 2.1
+ },
+ "n_runs": 32,
+ "cpu_hours": 1417.3,
+ "expected": {
+  "9V45": {
+   "waves": 10,
+   "wall_h": 52.06,
+   "runner_h": 416.4,
+   "per_wave": [
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 3.01,
+     "runner_h": 24.0
+    }
+   ],
+   "least_waves": 10
+  },
+  "7763": {
+   "waves": 21,
+   "wall_h": 109.32,
+   "runner_h": 874.5,
+   "per_wave": [
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 5.45,
+     "runner_h": 43.6
+    },
+    {
+     "jobs": 8,
+     "wall_h": 0.32,
+     "runner_h": 2.5
+    }
+   ],
+   "least_waves": 21
+  }
+ },
+ "alternatives": {
+  "4": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 93.08,
+    "runner_h": 372.3
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 195.02,
+    "runner_h": 780.1
+   }
+  },
+  "5": {
+   "9V45": {
+    "waves": 18,
+    "wall_h": 93.08,
+    "runner_h": 464.5
+   },
+   "7763": {
+    "waves": 36,
+    "wall_h": 195.02,
+    "runner_h": 973.3
+   }
+  },
+  "6": {
+   "9V45": {
+    "waves": 16,
+    "wall_h": 82.05,
+    "runner_h": 492.3
+   },
+   "7763": {
+    "waves": 32,
+    "wall_h": 171.9,
+    "runner_h": 1031.4
+   }
+  },
+  "7": {
+   "9V45": {
+    "waves": 16,
+    "wall_h": 82.05,
+    "runner_h": 483.9
+   },
+   "7763": {
+    "waves": 32,
+    "wall_h": 171.9,
+    "runner_h": 1014.6
+   }
+  },
+  "8": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 416.4
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 874.5
+   }
+  },
+  "9": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 469.0
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 984.9
+   }
+  },
+  "10": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 520.6
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 1093.2
+   }
+  },
+  "11": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 573.1
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 1203.5
+   }
+  },
+  "12": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 624.7
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 1311.8
+   }
+  },
+  "13": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 677.2
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 1422.1
+   }
+  },
+  "14": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 728.8
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 1530.5
+   }
+  },
+  "15": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 781.3
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 1640.8
+   }
+  },
+  "16": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 832.9
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 1749.1
+   }
+  },
+  "17": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 874.3
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 1835.8
+   }
+  },
+  "18": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 914.9
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 1921.0
+   }
+  },
+  "19": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 955.6
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 2006.2
+   }
+  },
+  "20": {
+   "9V45": {
+    "waves": 10,
+    "wall_h": 52.06,
+    "runner_h": 997.0
+   },
+   "7763": {
+    "waves": 21,
+    "wall_h": 109.32,
+    "runner_h": 2092.9
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job": 1,
+   "est_cpu_h": 177.16,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 10,
+    "7763": 21
+   },
+   "runs": [
+    "r6g_vertical_parallel_bofn3_generous_s0_no6c-uncap",
+    "r6g_vertical_parallel_bofn3_generous_s2_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s0_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s2_no6c-uncap"
+   ]
+  },
+  {
+   "job": 2,
+   "est_cpu_h": 177.16,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 10,
+    "7763": 21
+   },
+   "runs": [
+    "r6g_vertical_parallel_bofn3_generous_s10_no6c-uncap",
+    "r6g_vertical_parallel_bofn3_generous_s3_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s10_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s3_no6c-uncap"
+   ]
+  },
+  {
+   "job": 3,
+   "est_cpu_h": 177.16,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 10,
+    "7763": 21
+   },
+   "runs": [
+    "r6g_vertical_parallel_bofn3_generous_s11_no6c-uncap",
+    "r6g_vertical_parallel_bofn3_generous_s4_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s11_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s4_no6c-uncap"
+   ]
+  },
+  {
+   "job": 4,
+   "est_cpu_h": 177.16,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 10,
+    "7763": 21
+   },
+   "runs": [
+    "r6g_vertical_parallel_bofn3_generous_s12_no6c-uncap",
+    "r6g_vertical_parallel_bofn3_generous_s5_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s12_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s5_no6c-uncap"
+   ]
+  },
+  {
+   "job": 5,
+   "est_cpu_h": 177.16,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 10,
+    "7763": 21
+   },
+   "runs": [
+    "r6g_vertical_parallel_bofn3_generous_s13_no6c-uncap",
+    "r6g_vertical_parallel_bofn3_generous_s6_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s13_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s6_no6c-uncap"
+   ]
+  },
+  {
+   "job": 6,
+   "est_cpu_h": 177.16,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 10,
+    "7763": 21
+   },
+   "runs": [
+    "r6g_vertical_parallel_bofn3_generous_s14_no6c-uncap",
+    "r6g_vertical_parallel_bofn3_generous_s7_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s14_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s7_no6c-uncap"
+   ]
+  },
+  {
+   "job": 7,
+   "est_cpu_h": 177.16,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 10,
+    "7763": 21
+   },
+   "runs": [
+    "r6g_vertical_parallel_bofn3_generous_s15_no6c-uncap",
+    "r6g_vertical_parallel_bofn3_generous_s8_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s15_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s8_no6c-uncap"
+   ]
+  },
+  {
+   "job": 8,
+   "est_cpu_h": 177.16,
+   "n_runs": 4,
+   "waves": {
+    "9V45": 10,
+    "7763": 21
+   },
+   "runs": [
+    "r6g_vertical_parallel_bofn3_generous_s1_no6c-uncap",
+    "r6g_vertical_parallel_bofn3_generous_s9_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s1_no6c-uncap",
+    "r6g_vertical_parallel_pkgfn3_generous_s9_no6c-uncap"
+   ]
+  }
+ ],
+ "runs": {
+  "r6g_vertical_parallel_bofn3_generous_s0_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s10_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s11_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s12_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s13_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s14_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s15_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s1_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s2_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s3_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s4_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s5_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s6_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s7_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s8_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_bofn3_generous_s9_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 178402,
+   "how": "tier 1's own two-year runs of the automated lab's bofn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (130.7 CPU-s a day; its 75th percentile, 175.8, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s0_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s10_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s11_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s12_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s13_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s14_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s15_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s1_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s2_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s3_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s4_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s5_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s6_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s7_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s8_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  },
+  "r6g_vertical_parallel_pkgfn3_generous_s9_no6c-uncap": {
+   "experiment": "g_arms_cap",
+   "est_cpu_s": 140484,
+   "how": "tier 1's own two-year runs of the automated lab's pkgfn3, capped (arms_pre, reorder stock: median and largest CPU seconds), then 1096 days at tier 1's late rate (101.8 CPU-s a day; its 75th percentile, 147.6, for seconds_high: checks/r6c/cost.json)"
+  }
+ },
+ "note": "Round 6g's 2 x 2, the fallback for its heavy part, on Actions: the automated lab's BOFN and pKGFN with round 6g's switches and their GPs capped as before round 6f (r6c=no-uncap: 600 rows a GP, the newest half and a random half of the rest; a suggestion's computing time still charged), 16 seeds (32 runs), five years, read at two, three and five years; ids r6g_..._no6c-uncap; otherwise every Dec 4 switch and every round 6c switch on (used, hetero, stock, consum, cold, uncap, think), round 6g's keepsim and atomstd on (a candidate a network policy chose keeps its open-CALPHAD result; an aluminum network keeps the atomizer's standard settings unless its GP is confident of better ones, and counts powder as usable at what a print needs: twin/round6g.py), the supply limit off; ids r6g_.... Seconds: out/twin6/checks/r6g/cost6g.json (cost6g.py there): the conventional planner from its two-year pilots on this runner scaled by days; the conventional lab's BOFN and pKGFN from tier 1b's own rows or their two-year pilots with every round 6g switch on, the larger, times 1.25; the automated lab's uncapped networks from round 6f's cost model (checks/r6f/cost6f.json; atomstd's extra prints may make it low); their capped fallback from tier 1's own capped two-year runs plus tier 1's late rate a day. A run longer than a wave is carried on by checkpoint. Overhead 0.25 h a job (set-up, the GP check, uploads). 7763: 2.1 x slower for the same code (checks/batch.md). Everything is simulated."
+}

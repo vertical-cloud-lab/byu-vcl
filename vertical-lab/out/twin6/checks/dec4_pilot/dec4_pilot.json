@@ -1,0 +1,333 @@
+{
+ "what": "Round 6b's Dec 4 pilot: what each note changes, on cheap runs. Reads pilot.jsonl (run_batch.py's rows), writes\ndec4_pilot.json and dec4_pilot.md beside it and the time factor the grid plans with (../dec4_pilot.json).",
+ "n_rows": 20,
+ "arms": {
+  "vertical|lean|off": {
+   "seeds": [
+    0,
+    1
+   ],
+   "cpu": 84.0,
+   "flaime_al": {
+    "best_new": 0.584261632899159,
+    "t1_day": 162.245,
+    "t1_seeds": 2,
+    "t2_day": 9999.0,
+    "t2_seeds": 0,
+    "n_new": 214.0,
+    "spent": 371177.36,
+    "n_lots": 531.0
+   },
+   "onr_cu": {
+    "best_new": 0.5186294731634037,
+    "t1_day": 354.17,
+    "t1_seeds": 1,
+    "t2_day": 5176.585,
+    "t2_seeds": 1,
+    "n_new": 6.0,
+    "spent": 232120.45,
+    "n_lots": 26.5
+   }
+  },
+  "vertical|lean|all on": {
+   "seeds": [
+    0,
+    1
+   ],
+   "cpu": 80.1,
+   "flaime_al": {
+    "best_new": 0.6905339133340518,
+    "t1_day": 167.025,
+    "t1_seeds": 2,
+    "t2_day": 274.4385,
+    "t2_seeds": 2,
+    "n_new": 174.5,
+    "spent": 357124.585,
+    "n_lots": 472.5
+   },
+   "onr_cu": {
+    "best_new": 0.32609329785588104,
+    "t1_day": 341.735,
+    "t1_seeds": 1,
+    "t2_day": 9999.0,
+    "t2_seeds": 0,
+    "n_new": 6.5,
+    "spent": 284597.475,
+    "n_lots": 29.5
+   }
+  },
+  "vertical|reorder|off": {
+   "seeds": [
+    0,
+    1
+   ],
+   "cpu": 79.25,
+   "flaime_al": {
+    "best_new": 0.6376160094132417,
+    "t1_day": 98.65,
+    "t1_seeds": 2,
+    "t2_day": 5136.336,
+    "t2_seeds": 1,
+    "n_new": 276.0,
+    "spent": 522324.75,
+    "n_lots": 568.5
+   },
+   "onr_cu": {
+    "best_new": 0.6910514082999748,
+    "t1_day": 339.91549999999995,
+    "t1_seeds": 2,
+    "t2_day": 339.91549999999995,
+    "t2_seeds": 2,
+    "n_new": 15.0,
+    "spent": 538634.56,
+    "n_lots": 80.5
+   }
+  },
+  "vertical|reorder|all on": {
+   "seeds": [
+    0,
+    1
+   ],
+   "cpu": 80.95,
+   "flaime_al": {
+    "best_new": 0.5959921941637223,
+    "t1_day": 158.15,
+    "t1_seeds": 2,
+    "t2_day": 9999.0,
+    "t2_seeds": 0,
+    "n_new": 244.5,
+    "spent": 525526.45,
+    "n_lots": 508.5
+   },
+   "onr_cu": {
+    "best_new": 0.5242894647288618,
+    "t1_day": 327.575,
+    "t1_seeds": 1,
+    "t2_day": 9999.0,
+    "t2_seeds": 0,
+    "n_new": 19.0,
+    "spent": 644589.47,
+    "n_lots": 80.0
+   }
+  },
+  "vertical|reorder|failures only": {
+   "seeds": [
+    0
+   ],
+   "cpu": 66.9,
+   "flaime_al": {
+    "best_new": 0.7028130287879513,
+    "t1_day": 84.4,
+    "t1_seeds": 1,
+    "t2_day": 115.65,
+    "t2_seeds": 1,
+    "n_new": 224,
+    "spent": 465143.91,
+    "n_lots": 472
+   },
+   "onr_cu": {
+    "best_new": 0.5886495176547883,
+    "t1_day": 361.417,
+    "t1_seeds": 1,
+    "t2_day": 9999,
+    "t2_seeds": 0,
+    "n_new": 6,
+    "spent": 358582.62,
+    "n_lots": 57
+   }
+  },
+  "vertical|reorder|seeding only": {
+   "seeds": [
+    0
+   ],
+   "cpu": 45.6,
+   "flaime_al": {
+    "best_new": 0.622163282254562,
+    "t1_day": 136.4,
+    "t1_seeds": 1,
+    "t2_day": 9999,
+    "t2_seeds": 0,
+    "n_new": 216,
+    "spent": 410320.87,
+    "n_lots": 455
+   },
+   "onr_cu": {
+    "best_new": 0.4197771387504258,
+    "t1_day": null,
+    "t1_seeds": 0,
+    "t2_day": 9999,
+    "t2_seeds": 0,
+    "n_new": 3,
+    "spent": 400439.73,
+    "n_lots": 47
+   }
+  },
+  "vertical|reorder|noise only": {
+   "seeds": [
+    0
+   ],
+   "cpu": 49.1,
+   "flaime_al": {
+    "best_new": 0.6140085788294841,
+    "t1_day": 56.65,
+    "t1_seeds": 1,
+    "t2_day": 9999,
+    "t2_seeds": 0,
+    "n_new": 219,
+    "spent": 472559.23,
+    "n_lots": 534
+   },
+   "onr_cu": {
+    "best_new": 0.6896669740754949,
+    "t1_day": 357.977,
+    "t1_seeds": 1,
+    "t2_day": 357.977,
+    "t2_seeds": 1,
+    "n_new": 9,
+    "spent": 653235.26,
+    "n_lots": 49
+   }
+  },
+  "vertical|reorder|queue only": {
+   "seeds": [
+    0
+   ],
+   "cpu": 56.3,
+   "flaime_al": {
+    "best_new": 0.5611596636882323,
+    "t1_day": 56.65,
+    "t1_seeds": 1,
+    "t2_day": 9999,
+    "t2_seeds": 0,
+    "n_new": 218,
+    "spent": 496567.42,
+    "n_lots": 499
+   },
+   "onr_cu": {
+    "best_new": 0.41336477817886835,
+    "t1_day": null,
+    "t1_seeds": 0,
+    "t2_day": 9999,
+    "t2_seeds": 0,
+    "n_new": 3,
+    "spent": 386820.46,
+    "n_lots": 63
+   }
+  },
+  "conventional|lean|off": {
+   "seeds": [
+    0,
+    1
+   ],
+   "cpu": 28.25,
+   "flaime_al": {
+    "best_new": 0.5231661442814525,
+    "t1_day": 147.9,
+    "t1_seeds": 2,
+    "t2_day": 9999.0,
+    "t2_seeds": 0,
+    "n_new": 36.5,
+    "spent": 104431.04000000001,
+    "n_lots": 85.0
+   },
+   "onr_cu": {
+    "best_new": 0.18327158814921404,
+    "t1_day": null,
+    "t1_seeds": 0,
+    "t2_day": 9999.0,
+    "t2_seeds": 0,
+    "n_new": 1.5,
+    "spent": 67891.14499999999,
+    "n_lots": 15.5
+   }
+  },
+  "conventional|lean|all on": {
+   "seeds": [
+    0,
+    1
+   ],
+   "cpu": 28.15,
+   "flaime_al": {
+    "best_new": 0.5186792869786887,
+    "t1_day": 212.9835,
+    "t1_seeds": 2,
+    "t2_day": 9999.0,
+    "t2_seeds": 0,
+    "n_new": 22.5,
+    "spent": 84399.99,
+    "n_lots": 67.5
+   },
+   "onr_cu": {
+    "best_new": 0.26023195208579564,
+    "t1_day": null,
+    "t1_seeds": 0,
+    "t2_day": 9999.0,
+    "t2_seeds": 0,
+    "n_new": 2.0,
+    "spent": 66250.89,
+    "n_lots": 13.5
+   }
+  },
+  "conventional|reorder|off": {
+   "seeds": [
+    0,
+    1
+   ],
+   "cpu": 32.05,
+   "flaime_al": {
+    "best_new": 0.6823868807668148,
+    "t1_day": 160.59050000000002,
+    "t1_seeds": 2,
+    "t2_day": 186.9625,
+    "t2_seeds": 2,
+    "n_new": 49.5,
+    "spent": 154067.22999999998,
+    "n_lots": 110.0
+   },
+   "onr_cu": {
+    "best_new": 0.33508470735561324,
+    "t1_day": null,
+    "t1_seeds": 0,
+    "t2_day": 9999.0,
+    "t2_seeds": 0,
+    "n_new": 3.0,
+    "spent": 95661.525,
+    "n_lots": 17.5
+   }
+  },
+  "conventional|reorder|all on": {
+   "seeds": [
+    0,
+    1
+   ],
+   "cpu": 28.9,
+   "flaime_al": {
+    "best_new": 0.5395235290542485,
+    "t1_day": 159.948,
+    "t1_seeds": 2,
+    "t2_day": 9999.0,
+    "t2_seeds": 0,
+    "n_new": 43.5,
+    "spent": 160919.16,
+    "n_lots": 96.5
+   },
+   "onr_cu": {
+    "best_new": 0.4749517898274964,
+    "t1_day": null,
+    "t1_seeds": 0,
+    "t2_day": 9999.0,
+    "t2_seeds": 0,
+    "n_new": 2.0,
+    "spent": 84934.70999999999,
+    "n_lots": 17.0
+   }
+  }
+ },
+ "time_factor": {
+  "fast": {
+   "vertical": 1.023,
+   "conventional": 0.922
+  }
+ },
+ "time_factor_note": "CPU seconds with all five switches over the same run's without, median over the paired one-year runs, heuristic and funnel at HPC scale 1; bench6.timings applies it to a run's work less the HPC stream (which the notes don't change). BOFN and pKGFN not measured on two-year runs: taken as 1"
+}
