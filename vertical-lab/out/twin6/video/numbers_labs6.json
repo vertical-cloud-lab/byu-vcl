@@ -1,0 +1,1183 @@
+{
+ "round": 6,
+ "basis": {
+  "tier": "1",
+  "words": "tier 1's (the baseline: twin tree e3d828c, every Dec 4 switch off, the queue without an end), to be replaced by tier 1b's",
+  "short": "tier 1's baseline, which tier 1b replaces"
+ },
+ "targets": {
+  "T1": {
+   "flaime_al": 0.4232,
+   "onr_cu": 0.5559
+  },
+  "T2": {
+   "flaime_al": 0.6393,
+   "onr_cu": 0.6565
+  },
+  "T3": {
+   "flaime_al": 0.7474,
+   "onr_cu": 0.7069
+  }
+ },
+ "labs": {
+  "n_seeds": 16,
+  "names": {
+   "fast": {
+    "flaime_al": "heuristic",
+    "onr_cu": "funnel"
+   },
+   "bofn3": {
+    "flaime_al": "BOFN",
+    "onr_cu": "BOFN"
+   },
+   "pkgfn3": {
+    "flaime_al": "pKGFN",
+    "onr_cu": "pKGFN"
+   }
+  },
+  "cells": {
+   "flaime_al": {
+    "T1": {
+     "fast": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 16,
+       "lo": 0.7046095598674869,
+       "hi": 1.4809919404835707,
+       "kind": "factor",
+       "af": 1.06957298262705,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 16,
+       "lo": 0.846309151754847,
+       "hi": 1.5158247422680413,
+       "kind": "factor",
+       "af": 1.0678559463986599,
+       "v": "unclear"
+      }
+     },
+     "bofn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 16,
+       "lo": 0.9903639043192382,
+       "hi": 1.5803460736989263,
+       "kind": "factor",
+       "af": 1.177304964539007,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 14,
+       "lo": 1.230199289332984,
+       "hi": 2.070296369238588,
+       "kind": "factor",
+       "af": 1.8830503672384107,
+       "v": "sooner"
+      }
+     },
+     "pkgfn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 16,
+       "lo": 0.9442755825734549,
+       "hi": 1.5472032098182678,
+       "kind": "factor",
+       "af": 1.1120162932790223,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 15,
+       "lo": 1.089881305002605,
+       "hi": 2.045794202845071,
+       "kind": "factor",
+       "af": 1.504742803714304,
+       "v": "sooner"
+      }
+     }
+    },
+    "T2": {
+     "fast": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 15,
+       "hit_ref": 12,
+       "lo": 0.848727425538291,
+       "hi": 2.2631747186865576,
+       "kind": "factor",
+       "af": 1.6196219328243155,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 8,
+       "lo": 1.4622836155384162,
+       "hi": Infinity,
+       "kind": "factor",
+       "af": 1.7998371390007473,
+       "v": "sooner"
+      }
+     },
+     "bofn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 16,
+       "lo": 0.9944616868873498,
+       "hi": 1.9878419452887537,
+       "kind": "factor",
+       "af": 1.3558763931104356,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 12,
+       "lo": 1.5551238163597714,
+       "hi": 2.2490618531214372,
+       "kind": "factor",
+       "af": 1.8830503672384107,
+       "v": "sooner"
+      }
+     },
+     "pkgfn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 15,
+       "lo": 0.8845018791461026,
+       "hi": 1.7173454543846693,
+       "kind": "factor",
+       "af": 1.1945136135402488,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 10,
+       "lo": 1.4916528992864546,
+       "hi": Infinity,
+       "kind": "factor",
+       "af": 1.7302708651354326,
+       "v": "sooner"
+      }
+     }
+    },
+    "T3": {
+     "fast": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 2,
+       "hit_ref": 1,
+       "lo": NaN,
+       "hi": NaN,
+       "kind": "none",
+       "af": null,
+       "v": "neither"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 0,
+       "hit_ref": 1,
+       "lo": NaN,
+       "hi": NaN,
+       "kind": "none",
+       "af": null,
+       "v": "neither"
+      }
+     },
+     "bofn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 11,
+       "lo": 1.4782921317537492,
+       "hi": Infinity,
+       "kind": "factor",
+       "af": 1.8921349254480435,
+       "v": "sooner"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 9,
+       "lo": 1.4670259648030506,
+       "hi": Infinity,
+       "kind": "factor",
+       "af": 1.8277003415399629,
+       "v": "sooner"
+      }
+     },
+     "pkgfn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 10,
+       "lo": 1.4396980607471164,
+       "hi": Infinity,
+       "kind": "factor",
+       "af": 2.079054038222729,
+       "v": "sooner"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 4,
+       "lo": Infinity,
+       "hi": Infinity,
+       "kind": "at_least",
+       "af": 2.267461002776863,
+       "v": "sooner"
+      }
+     }
+    }
+   },
+   "onr_cu": {
+    "T1": {
+     "fast": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 13,
+       "lo": 0.7863796363189203,
+       "hi": 1.6765029128302873,
+       "kind": "factor",
+       "af": 1.3583926838027445,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 13,
+       "lo": 1.1934124896882865,
+       "hi": 2.2782841628959276,
+       "kind": "factor",
+       "af": 1.5258898512605013,
+       "v": "sooner"
+      }
+     },
+     "bofn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 14,
+       "lo": 0.8730848034225482,
+       "hi": 1.5444279810825312,
+       "kind": "factor",
+       "af": 1.1264641991407665,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 15,
+       "lo": 1.0050132071043736,
+       "hi": 1.5786037925339387,
+       "kind": "factor",
+       "af": 1.1651065960418476,
+       "v": "sooner"
+      }
+     },
+     "pkgfn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 13,
+       "lo": 0.8626419497603415,
+       "hi": 1.473748729719934,
+       "kind": "factor",
+       "af": 1.0074170059278027,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 13,
+       "lo": 0.9642566272359782,
+       "hi": 1.7155686826373435,
+       "kind": "factor",
+       "af": 1.2104104668639653,
+       "v": "unclear"
+      }
+     }
+    },
+    "T2": {
+     "fast": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 9,
+       "lo": 0.9655017905214384,
+       "hi": Infinity,
+       "kind": "factor",
+       "af": 1.6776360198677498,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 7,
+       "lo": 1.4125848733333801,
+       "hi": Infinity,
+       "kind": "at_least",
+       "af": 2.4476438912843763,
+       "v": "sooner"
+      }
+     },
+     "bofn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 10,
+       "lo": 0.8820764917966115,
+       "hi": Infinity,
+       "kind": "factor",
+       "af": 1.3499159057370975,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 10,
+       "lo": 1.1121515492557148,
+       "hi": Infinity,
+       "kind": "factor",
+       "af": 1.3899085794655412,
+       "v": "sooner"
+      }
+     },
+     "pkgfn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 10,
+       "lo": 0.8522229008965773,
+       "hi": Infinity,
+       "kind": "factor",
+       "af": 1.3655170867773225,
+       "v": "unclear"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 12,
+       "lo": 1.0332822026284687,
+       "hi": 1.8701011056892631,
+       "kind": "factor",
+       "af": 1.4358689704520582,
+       "v": "sooner"
+      }
+     }
+    },
+    "T3": {
+     "fast": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 3,
+       "lo": Infinity,
+       "hi": Infinity,
+       "kind": "at_least",
+       "af": 2.2261662976719787,
+       "v": "sooner"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 1,
+       "lo": Infinity,
+       "hi": Infinity,
+       "kind": "at_least",
+       "af": 1.9261417007039654,
+       "v": "sooner"
+      }
+     },
+     "bofn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 11,
+       "hit_ref": 2,
+       "lo": Infinity,
+       "hi": Infinity,
+       "kind": "at_least",
+       "af": 1.3174469682477234,
+       "v": "sooner"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 16,
+       "hit_ref": 2,
+       "lo": Infinity,
+       "hi": Infinity,
+       "kind": "at_least",
+       "af": 1.7454719349632375,
+       "v": "sooner"
+      }
+     },
+     "pkgfn3": {
+      "stocked": {
+       "n": 16,
+       "hit_new": 11,
+       "hit_ref": 3,
+       "lo": Infinity,
+       "hi": Infinity,
+       "kind": "at_least",
+       "af": 1.3502240817089028,
+       "v": "sooner"
+      },
+      "lean": {
+       "n": 16,
+       "hit_new": 13,
+       "hit_ref": 3,
+       "lo": Infinity,
+       "hi": Infinity,
+       "kind": "at_least",
+       "af": 1.4555373225690034,
+       "v": "sooner"
+      }
+     }
+    }
+   }
+  },
+  "count": {
+   "stocked": {
+    "T12": {
+     "cells": 12,
+     "sooner": 0,
+     "unclear": 12,
+     "later": 0,
+     "neither": 0
+    },
+    "T3": {
+     "cells": 6,
+     "sooner": 5,
+     "unclear": 0,
+     "later": 0,
+     "neither": 1
+    }
+   },
+   "lean": {
+    "T12": {
+     "cells": 12,
+     "sooner": 10,
+     "unclear": 2,
+     "later": 0,
+     "neither": 0
+    },
+    "T3": {
+     "cells": 6,
+     "sooner": 5,
+     "unclear": 0,
+     "later": 0,
+     "neither": 1
+    }
+   }
+  },
+  "words": {
+   "rest": "Where it isn't clearly sooner, the interval includes one; in the grey cells neither lab got there in half its seeds."
+  }
+ },
+ "shared": {
+  "n_roles": 26,
+  "auto_extra": [
+   "robot"
+  ],
+  "bind_pct": 70.0,
+  "auto": [
+   {
+    "role": "utah_mxlab",
+    "peak": 0.9314161970713628,
+    "station_peak": 0.949,
+    "binds": true
+   },
+   {
+    "role": "atomizer",
+    "peak": 0.8686415525114155,
+    "station_peak": 0.869,
+    "binds": true
+   },
+   {
+    "role": "operator",
+    "peak": 0.8042901789942231,
+    "station_peak": 0.804,
+    "binds": true
+   },
+   {
+    "role": "ames",
+    "peak": 0.5907534246575344,
+    "station_peak": 0.5907534246575344,
+    "binds": false
+   },
+   {
+    "role": "mines_x2",
+    "peak": 0.5342465753424657,
+    "station_peak": 0.5342465753424657,
+    "binds": false
+   },
+   {
+    "role": "doser",
+    "peak": 0.3501584671900887,
+    "station_peak": 0.3501584671900887,
+    "binds": false
+   },
+   {
+    "role": "prep",
+    "peak": 0.3343653365842056,
+    "station_peak": 0.3343653365842056,
+    "binds": false
+   },
+   {
+    "role": "immersion",
+    "peak": 0.27400601693302895,
+    "station_peak": 0.27400601693302895,
+    "binds": false
+   },
+   {
+    "role": "valimet",
+    "peak": 0.2684931506849315,
+    "station_peak": 0.2684931506849315,
+    "binds": false
+   },
+   {
+    "role": "byu_sem",
+    "peak": 0.22461123334919134,
+    "station_peak": 0.22461123334919134,
+    "binds": false
+   },
+   {
+    "role": "cubxl",
+    "peak": 0.2108904109589041,
+    "station_peak": 0.2108904109589041,
+    "binds": false
+   },
+   {
+    "role": "shop",
+    "peak": 0.18714322372686024,
+    "station_peak": 0.18714322372686024,
+    "binds": false
+   },
+   {
+    "role": "utah_midi",
+    "peak": 0.16285094227021077,
+    "station_peak": 0.16285094227021077,
+    "binds": false
+   },
+   {
+    "role": "robot",
+    "peak": 0.13093321917808218,
+    "station_peak": 0.13093321917808218,
+    "binds": false
+   },
+   {
+    "role": "pip",
+    "peak": 0.09036231362097533,
+    "station_peak": 0.09036231362097533,
+    "binds": false
+   },
+   {
+    "role": "sieve",
+    "peak": 0.07738556147806673,
+    "station_peak": 0.07738556147806673,
+    "binds": false
+   },
+   {
+    "role": "lpbf_3dpt",
+    "peak": 0.06853173837545824,
+    "station_peak": 0.06853173837545824,
+    "binds": false
+   },
+   {
+    "role": "hardness",
+    "peak": 0.05861035078873444,
+    "station_peak": 0.05861035078873444,
+    "binds": false
+   },
+   {
+    "role": "edm",
+    "peak": 0.04803986890441549,
+    "station_peak": 0.04803986890441549,
+    "binds": false
+   },
+   {
+    "role": "psd",
+    "peak": 0.025735161708564446,
+    "station_peak": 0.025735161708564446,
+    "binds": false
+   },
+   {
+    "role": "furnace",
+    "peak": 0.015301356419017776,
+    "station_peak": 0.015301356419017776,
+    "binds": false
+   },
+   {
+    "role": "byu_icpms",
+    "peak": 0.013746235367655419,
+    "station_peak": 0.013746235367655419,
+    "binds": false
+   },
+   {
+    "role": "tensile",
+    "peak": 0.011339497845608667,
+    "station_peak": 0.011339497845608667,
+    "binds": false
+   },
+   {
+    "role": "density",
+    "peak": 0.009708366347331273,
+    "station_peak": 0.009708366347331273,
+    "binds": false
+   },
+   {
+    "role": "nsl",
+    "peak": 1.0654438212781915e-06,
+    "station_peak": 1.0654438212781915e-06,
+    "binds": false
+   },
+   {
+    "role": "tensile_hot",
+    "peak": 0.0,
+    "station_peak": 0.0,
+    "binds": false
+   },
+   {
+    "role": "xrd",
+    "peak": 0.0,
+    "station_peak": 0.0,
+    "binds": false
+   }
+  ],
+  "conv": [
+   {
+    "role": "mines_x2",
+    "peak": 0.9260273972602737,
+    "station_peak": 0.926,
+    "binds": true
+   },
+   {
+    "role": "utah_mxlab",
+    "peak": 0.883846427529803,
+    "station_peak": 0.884,
+    "binds": true
+   },
+   {
+    "role": "atomizer",
+    "peak": 0.8566839278864596,
+    "station_peak": 0.857,
+    "binds": true
+   },
+   {
+    "role": "ames",
+    "peak": 0.49697355845810764,
+    "station_peak": 0.49697355845810764,
+    "binds": false
+   },
+   {
+    "role": "utah_midi",
+    "peak": 0.25544137286989277,
+    "station_peak": 0.25544137286989277,
+    "binds": false
+   },
+   {
+    "role": "valimet",
+    "peak": 0.24931506849315072,
+    "station_peak": 0.24931506849315072,
+    "binds": false
+   },
+   {
+    "role": "operator",
+    "peak": 0.20847736528080316,
+    "station_peak": 0.20847736528080316,
+    "binds": false
+   },
+   {
+    "role": "doser",
+    "peak": 0.12636379133992495,
+    "station_peak": 0.12636379133992495,
+    "binds": false
+   },
+   {
+    "role": "lpbf_3dpt",
+    "peak": 0.09966720302525339,
+    "station_peak": 0.09966720302525339,
+    "binds": false
+   },
+   {
+    "role": "shop",
+    "peak": 0.09066016024548243,
+    "station_peak": 0.09066016024548243,
+    "binds": false
+   },
+   {
+    "role": "sieve",
+    "peak": 0.048041680872826446,
+    "station_peak": 0.048041680872826446,
+    "binds": false
+   },
+   {
+    "role": "byu_sem",
+    "peak": 0.025890726218888504,
+    "station_peak": 0.025890726218888504,
+    "binds": false
+   },
+   {
+    "role": "prep",
+    "peak": 0.01632820490964882,
+    "station_peak": 0.01632820490964882,
+    "binds": false
+   },
+   {
+    "role": "immersion",
+    "peak": 0.016247859589041094,
+    "station_peak": 0.016247859589041094,
+    "binds": false
+   },
+   {
+    "role": "psd",
+    "peak": 0.016099130583020798,
+    "station_peak": 0.016099130583020798,
+    "binds": false
+   },
+   {
+    "role": "edm",
+    "peak": 0.010260398908966925,
+    "station_peak": 0.010260398908966925,
+    "binds": false
+   },
+   {
+    "role": "tensile",
+    "peak": 0.006328844186839411,
+    "station_peak": 0.006328844186839411,
+    "binds": false
+   },
+   {
+    "role": "furnace",
+    "peak": 0.005886552025400073,
+    "station_peak": 0.005886552025400073,
+    "binds": false
+   },
+   {
+    "role": "pip",
+    "peak": 0.005540402318445277,
+    "station_peak": 0.005540402318445277,
+    "binds": false
+   },
+   {
+    "role": "density",
+    "peak": 0.004847852028639617,
+    "station_peak": 0.004847852028639617,
+    "binds": false
+   },
+   {
+    "role": "hardness",
+    "peak": 0.0034520968291851346,
+    "station_peak": 0.0034520968291851346,
+    "binds": false
+   },
+   {
+    "role": "cubxl",
+    "peak": 0.0013356164383561643,
+    "station_peak": 0.0013356164383561643,
+    "binds": false
+   },
+   {
+    "role": "byu_icpms",
+    "peak": 0.0002727582679849983,
+    "station_peak": 0.0002727582679849983,
+    "binds": false
+   },
+   {
+    "role": "nsl",
+    "peak": 0.0,
+    "station_peak": 0.0,
+    "binds": false
+   },
+   {
+    "role": "tensile_hot",
+    "peak": 0.0,
+    "station_peak": 0.0,
+    "binds": false
+   },
+   {
+    "role": "xrd",
+    "peak": 0.0,
+    "station_peak": 0.0,
+    "binds": false
+   }
+  ],
+  "auto_binds": [
+   "utah_mxlab",
+   "atomizer",
+   "operator"
+  ],
+  "conv_binds": [
+   "mines_x2",
+   "utah_mxlab",
+   "atomizer"
+  ],
+  "binds_any": {
+   "vertical": [
+    "ames",
+    "atomizer",
+    "immersion",
+    "operator",
+    "utah_mxlab"
+   ],
+   "conventional": [
+    "atomizer",
+    "mines_x2",
+    "utah_midi",
+    "utah_mxlab"
+   ]
+  },
+  "auto_words": "the MX-Lab DED, the atomizer and the operators",
+  "conv_words": "Mines' X2 sessions, the MX-Lab DED and the atomizer"
+ },
+ "money": {
+  "horizon": 730.0,
+  "auto": {
+   "days": [
+    91.0,
+    182.0,
+    273.0,
+    364.0,
+    455.0,
+    546.0,
+    637.0,
+    728.0,
+    730.0
+   ],
+   "cats": {
+    "stock": [
+     104029.485,
+     114416.70999999999,
+     571972.1950000001,
+     1700238.815,
+     2087155.79,
+     2525881.5900000003,
+     3555618.765,
+     3870817.455,
+     3870817.455
+    ],
+    "consumables": [
+     267.5,
+     1301.6,
+     86764.06999999999,
+     227583.185,
+     345468.935,
+     521829.39,
+     664958.92,
+     754972.25,
+     758927.8600000001
+    ],
+    "partners_services": [
+     3437.595,
+     9565.875,
+     14690.635,
+     15433.380000000001,
+     16677.68,
+     36621.82000000001,
+     79589.975,
+     112337.0,
+     112337.0
+    ],
+    "stages": [
+     0.0,
+     0.0,
+     26290.735,
+     27623.015000000003,
+     52341.65,
+     60552.705,
+     91779.29500000001,
+     105162.31,
+     105251.33
+    ],
+    "capital_new": [
+     2394199.0,
+     3956449.0,
+     4157699.0,
+     4157699.0,
+     4157699.0,
+     4157699.0,
+     4157699.0,
+     4157699.0,
+     4157699.0
+    ],
+    "capital_used": [
+     67690.0,
+     67690.0,
+     67690.0,
+     67690.0,
+     67690.0,
+     67690.0,
+     67690.0,
+     67690.0,
+     67690.0
+    ],
+    "facility": [
+     452492.41000000003,
+     512606.70999999996,
+     610625.12,
+     715521.6799999999,
+     822385.915,
+     929440.5349999999,
+     1036495.155,
+     1143549.775,
+     1145902.625
+    ],
+    "labour": [
+     37296.100000000006,
+     79489.73000000001,
+     136150.87,
+     210335.315,
+     285802.095,
+     362409.805,
+     437365.05,
+     513708.47,
+     515743.83499999996
+    ]
+   },
+   "camp_end": 4724360.886984934,
+   "lab_end": 5887035.46,
+   "capital_end": 4225389.0
+  },
+  "conv": {
+   "days": [
+    91.0,
+    182.0,
+    273.0,
+    364.0,
+    455.0,
+    546.0,
+    637.0,
+    728.0,
+    730.0
+   ],
+   "cats": {
+    "stock": [
+     89414.98000000001,
+     98135.125,
+     106474.55,
+     117783.91,
+     134279.08,
+     142402.335,
+     154216.08500000002,
+     165339.34000000003,
+     166575.71000000002
+    ],
+    "consumables": [
+     335.0,
+     887.5,
+     1577.5,
+     2180.0,
+     2967.5,
+     3680.0,
+     4530.0,
+     5152.5,
+     5152.5
+    ],
+    "partners_services": [
+     4917.889999999999,
+     13253.61,
+     23498.519999999997,
+     32294.75,
+     40692.455,
+     50023.95,
+     62226.335,
+     72467.905,
+     72479.87
+    ],
+    "stages": [
+     0.0,
+     0.0,
+     213.195,
+     27064.010000000002,
+     41673.055,
+     61539.70999999999,
+     80744.70999999999,
+     115559.38999999998,
+     115559.38999999998
+    ],
+    "capital_new": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "capital_used": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "facility": [
+     12232.41,
+     24464.81,
+     36697.22,
+     48929.63,
+     61162.04,
+     73394.44,
+     85626.85,
+     97859.26,
+     98128.1
+    ],
+    "labour": [
+     8785.195,
+     21062.940000000002,
+     34557.255000000005,
+     48001.34,
+     61834.985,
+     74776.38500000001,
+     89317.63500000001,
+     103301.225,
+     104074.19
+    ]
+   },
+   "camp_end": 347776.3406469885,
+   "lab_end": 202202.29,
+   "capital_end": 0.0
+  },
+  "per_alloy": {
+   "auto": {
+    "flaime_al": 18707.424380670847,
+    "onr_cu": 104166.30753630519
+   },
+   "conv": {
+    "flaime_al": 27454.767683003513,
+    "onr_cu": 51127.71282704457
+   }
+  },
+  "limited": false,
+  "alloys": {
+   "auto": {
+    "flaime_al": 108.5625,
+    "onr_cu": 48.0
+   },
+   "conv": {
+    "flaime_al": 17.375,
+    "onr_cu": 4.5625
+   }
+  }
+ },
+ "idle": {
+  "auto": {
+   "groups": {
+    "flaime_al|atomizer": {
+     "WIP limit": 110.2,
+     "capacity": 78.1,
+     "policy waiting": 2.9
+    },
+    "flaime_al|fab": {
+     "capacity": 284.5,
+     "WIP limit": 135.1,
+     "policy waiting": 2.6
+    },
+    "onr_cu|atomizer": {
+     "capacity": 154.2,
+     "sign-off": 59.5,
+     "policy waiting": 3.4,
+     "WIP limit": 0.2
+    },
+    "onr_cu|fab": {
+     "capacity": 233.3,
+     "sign-off": 8.8,
+     "policy waiting": 1.8
+    }
+   },
+   "share": {
+    "WIP limit": 0.22845710031639682,
+    "capacity": 0.6980271729015447,
+    "policy waiting": 0.009957193374278804,
+    "sign-off": 0.06355853340777964
+   },
+   "order": [
+    "capacity",
+    "WIP limit",
+    "sign-off",
+    "policy waiting"
+   ],
+   "words": "a busy station, person or crucible, the limit on work in progress and a person's sign-off",
+   "money": 0.0
+  },
+  "conv": {
+   "groups": {
+    "flaime_al|atomizer": {
+     "WIP limit": 122.6,
+     "capacity": 12.3,
+     "policy waiting": 2.6,
+     "decision": 0.2
+    },
+    "flaime_al|fab": {
+     "capacity": 455.5,
+     "WIP limit": 162.3,
+     "policy waiting": 2.8,
+     "decision": 0.6
+    },
+    "onr_cu|atomizer": {
+     "capacity": 388.6,
+     "policy waiting": 1.5,
+     "decision": 0.1
+    },
+    "onr_cu|fab": {
+     "capacity": 692.5,
+     "policy waiting": 1.7,
+     "decision": 0.3
+    }
+   },
+   "share": {
+    "WIP limit": 0.15453460620525059,
+    "capacity": 0.8401497070948145,
+    "policy waiting": 0.0046647862876979815,
+    "decision": 0.0006509004122369277
+   },
+   "order": [
+    "capacity",
+    "WIP limit",
+    "policy waiting",
+    "decision"
+   ],
+   "words": "a busy station, person or crucible and the limit on work in progress",
+   "money": 0.0
+  },
+  "no_money": true,
+  "money_words": "Neither ever waits for money."
+ },
+ "later": {
+  "decisions": {
+   "ready": false,
+   "source": "like6.json decisions_sensitivity"
+  },
+  "decisions_words": "not run yet; it needs a later tier's arms with longer and shorter windows",
+  "lookback": {
+   "ready": true,
+   "unavoidable_auto": 193.13,
+   "unavoidable_conv": 194.01999999999998,
+   "source": "like6.json lookback (twin/like6.py lookback)"
+  }
+ },
+ "arms": {
+  "auto": "r6_vertical_parallel_bofn3_reorder",
+  "conv": "r6_conventional_external_bofn3_reorder"
+ },
+ "src": "out/twin6/like6.json (twin.like6)"
+}

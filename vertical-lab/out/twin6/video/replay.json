@@ -1,0 +1,5358 @@
+{
+ "round": 6,
+ "arm": "r6_vertical_parallel_bofn3_reorder",
+ "conv_arm": "r6_conventional_external_bofn3_reorder",
+ "seed": 6,
+ "n_seeds": 16,
+ "n_seeds_conv": 16,
+ "median_seed": {
+  "seed": 6,
+  "score": 0.27,
+  "labs": [
+   "auto",
+   "conv"
+  ],
+  "events": "out/twin6/events/r6_vertical_parallel_bofn3_reorder_s6.json.xz",
+  "days": {
+   "auto|flaime_al|T1": 197.4,
+   "auto|flaime_al|T2": 197.4,
+   "auto|onr_cu|T1": 310.366,
+   "auto|onr_cu|T2": 310.366,
+   "conv|flaime_al|T1": 239.65,
+   "conv|flaime_al|T2": 248.431,
+   "conv|onr_cu|T1": 311.296,
+   "conv|onr_cu|T2": 311.296
+  },
+  "medians": {
+   "auto|flaime_al|T1": 200.50400000000002,
+   "auto|flaime_al|T2": 200.50400000000002,
+   "auto|onr_cu|T1": 310.08849999999995,
+   "auto|onr_cu|T2": 310.389,
+   "conv|flaime_al|T1": 233.4,
+   "conv|flaime_al|T2": 270.525,
+   "conv|onr_cu|T1": 361.44399999999996,
+   "conv|onr_cu|T2": 426.81050000000005
+  },
+  "iqr": {
+   "auto|flaime_al|T1": 58.936499999999995,
+   "auto|flaime_al|T2": 76.95174999999998,
+   "auto|onr_cu|T1": 91.90999999999997,
+   "auto|onr_cu|T2": 85.84174999999999,
+   "conv|flaime_al|T1": 78.56249999999997,
+   "conv|flaime_al|T2": 176.47399999999996,
+   "conv|onr_cu|T1": 207.15575,
+   "conv|onr_cu|T2": 428.20875
+  },
+  "table": [
+   {
+    "seed": 6,
+    "score": 0.27,
+    "dist": {
+     "auto|flaime_al|T1": 0.053,
+     "auto|flaime_al|T2": 0.04,
+     "auto|onr_cu|T1": 0.003,
+     "auto|onr_cu|T2": 0.0,
+     "conv|flaime_al|T1": 0.08,
+     "conv|flaime_al|T2": 0.125,
+     "conv|onr_cu|T1": 0.242,
+     "conv|onr_cu|T2": 0.27
+    }
+   },
+   {
+    "seed": 9,
+    "score": 0.436,
+    "dist": {
+     "auto|flaime_al|T1": 0.34,
+     "auto|flaime_al|T2": 0.26,
+     "auto|onr_cu|T1": 0.003,
+     "auto|onr_cu|T2": 0.007,
+     "conv|flaime_al|T1": 0.436,
+     "conv|flaime_al|T2": 0.016,
+     "conv|onr_cu|T1": 0.426,
+     "conv|onr_cu|T2": 0.359
+    }
+   },
+   {
+    "seed": 1,
+    "score": 0.708,
+    "dist": {
+     "auto|flaime_al|T1": 0.373,
+     "auto|flaime_al|T2": 0.235,
+     "auto|onr_cu|T1": 0.065,
+     "auto|onr_cu|T2": 0.155,
+     "conv|flaime_al|T1": 0.191,
+     "conv|flaime_al|T2": 0.295,
+     "conv|onr_cu|T1": 0.441,
+     "conv|onr_cu|T2": 0.708
+    }
+   },
+   {
+    "seed": 15,
+    "score": 1.02,
+    "dist": {
+     "auto|flaime_al|T1": 0.613,
+     "auto|flaime_al|T2": 0.183,
+     "auto|onr_cu|T1": 0.235,
+     "auto|onr_cu|T2": 0.126,
+     "conv|flaime_al|T1": 0.013,
+     "conv|flaime_al|T2": 1.02,
+     "conv|onr_cu|T1": 0.353,
+     "conv|onr_cu|T2": 0.018
+    }
+   },
+   {
+    "seed": 13,
+    "score": 1.093,
+    "dist": {
+     "auto|flaime_al|T1": 0.477,
+     "auto|flaime_al|T2": 0.365,
+     "auto|onr_cu|T1": 0.661,
+     "auto|onr_cu|T2": 0.711,
+     "conv|flaime_al|T1": 1.093,
+     "conv|flaime_al|T2": 0.424,
+     "conv|onr_cu|T1": 0.437,
+     "conv|onr_cu|T2": 0.364
+    }
+   },
+   {
+    "seed": 11,
+    "score": 1.159,
+    "dist": {
+     "auto|flaime_al|T1": 0.45,
+     "auto|flaime_al|T2": 0.675,
+     "auto|onr_cu|T1": 1.056,
+     "auto|onr_cu|T2": 1.159,
+     "conv|flaime_al|T1": 0.191,
+     "conv|flaime_al|T2": 0.295,
+     "conv|onr_cu|T1": 0.06,
+     "conv|onr_cu|T2": 0.708
+    }
+   },
+   {
+    "seed": 12,
+    "score": 1.171,
+    "dist": {
+     "auto|flaime_al|T1": 0.326,
+     "auto|flaime_al|T2": 0.25,
+     "auto|onr_cu|T1": 0.467,
+     "auto|onr_cu|T2": 0.504,
+     "conv|flaime_al|T1": 1.171,
+     "conv|flaime_al|T2": 0.732,
+     "conv|onr_cu|T1": 0.167,
+     "conv|onr_cu|T2": 0.072
+    }
+   },
+   {
+    "seed": 5,
+    "score": 1.226,
+    "dist": {
+     "auto|flaime_al|T1": 0.761,
+     "auto|flaime_al|T2": 0.404,
+     "auto|onr_cu|T1": 0.455,
+     "auto|onr_cu|T2": 0.491,
+     "conv|flaime_al|T1": 0.509,
+     "conv|flaime_al|T2": 0.437,
+     "conv|onr_cu|T1": 1.226,
+     "conv|onr_cu|T2": 0.708
+    }
+   },
+   {
+    "seed": 10,
+    "score": 1.386,
+    "dist": {
+     "auto|flaime_al|T1": 1.24,
+     "auto|flaime_al|T2": 0.95,
+     "auto|onr_cu|T1": 1.19,
+     "auto|onr_cu|T2": 0.39,
+     "conv|flaime_al|T1": 0.075,
+     "conv|flaime_al|T2": 0.176,
+     "conv|onr_cu|T1": 1.386,
+     "conv|onr_cu|T2": 0.708
+    }
+   },
+   {
+    "seed": 0,
+    "score": 1.659,
+    "dist": {
+     "auto|flaime_al|T1": 0.053,
+     "auto|flaime_al|T2": 0.04,
+     "auto|onr_cu|T1": 1.553,
+     "auto|onr_cu|T2": 1.659,
+     "conv|flaime_al|T1": 0.013,
+     "conv|flaime_al|T2": 0.016,
+     "conv|onr_cu|T1": 0.538,
+     "conv|onr_cu|T2": 0.413
+    }
+   },
+   {
+    "seed": 3,
+    "score": 1.779,
+    "dist": {
+     "auto|flaime_al|T1": 0.999,
+     "auto|flaime_al|T2": 0.375,
+     "auto|onr_cu|T1": 0.312,
+     "auto|onr_cu|T2": 0.241,
+     "conv|flaime_al|T1": 0.56,
+     "conv|flaime_al|T2": 0.039,
+     "conv|onr_cu|T1": 1.779,
+     "conv|onr_cu|T2": 0.708
+    }
+   },
+   {
+    "seed": 8,
+    "score": 1.779,
+    "dist": {
+     "auto|flaime_al|T1": 0.527,
+     "auto|flaime_al|T2": 0.652,
+     "auto|onr_cu|T1": 0.37,
+     "auto|onr_cu|T2": 0.393,
+     "conv|flaime_al|T1": 0.255,
+     "conv|flaime_al|T2": 0.324,
+     "conv|onr_cu|T1": 1.779,
+     "conv|onr_cu|T2": 0.708
+    }
+   },
+   {
+    "seed": 7,
+    "score": 1.871,
+    "dist": {
+     "auto|flaime_al|T1": 0.829,
+     "auto|flaime_al|T2": 0.635,
+     "auto|onr_cu|T1": 0.004,
+     "auto|onr_cu|T2": 0.0,
+     "conv|flaime_al|T1": 1.871,
+     "conv|flaime_al|T2": 0.776,
+     "conv|onr_cu|T1": 0.278,
+     "conv|onr_cu|T2": 0.018
+    }
+   },
+   {
+    "seed": 4,
+    "score": 1.903,
+    "dist": {
+     "auto|flaime_al|T1": 0.349,
+     "auto|flaime_al|T2": 1.137,
+     "auto|onr_cu|T1": 1.376,
+     "auto|onr_cu|T2": 1.903,
+     "conv|flaime_al|T1": 1.492,
+     "conv|flaime_al|T2": 0.749,
+     "conv|onr_cu|T1": 0.215,
+     "conv|onr_cu|T2": 0.256
+    }
+   },
+   {
+    "seed": 14,
+    "score": 2.024,
+    "dist": {
+     "auto|flaime_al|T1": 0.355,
+     "auto|flaime_al|T2": 0.626,
+     "auto|onr_cu|T1": 0.538,
+     "auto|onr_cu|T2": 0.579,
+     "conv|flaime_al|T1": 2.024,
+     "conv|flaime_al|T2": 0.691,
+     "conv|onr_cu|T1": 0.06,
+     "conv|onr_cu|T2": 0.578
+    }
+   },
+   {
+    "seed": 2,
+    "score": 2.574,
+    "dist": {
+     "auto|flaime_al|T1": 0.886,
+     "auto|flaime_al|T2": 0.679,
+     "auto|onr_cu|T1": 2.09,
+     "auto|onr_cu|T2": 2.308,
+     "conv|flaime_al|T1": 2.574,
+     "conv|flaime_al|T2": 1.801,
+     "conv|onr_cu|T1": 0.501,
+     "conv|onr_cu|T2": 0.395
+    }
+   }
+  ]
+ },
+ "is_median_seed": true,
+ "targets": {
+  "T1": {
+   "flaime_al": 0.4232,
+   "onr_cu": 0.5559
+  },
+  "T2": {
+   "flaime_al": 0.6393,
+   "onr_cu": 0.6565
+  },
+  "T3": {
+   "flaime_al": 0.7474,
+   "onr_cu": 0.7069
+  }
+ },
+ "policy": "bofn3",
+ "seed_rule": "The replay seed: the one seed near the median for both labs and both campaigns together. For each lab (the replayed arm, and the conventional lab's arm with the same policy and stock rule), each campaign and targets T1 and T2, a seed's distance is how far its day to the target (730 if never) is from that arm's median, in interquartile ranges over seeds (at least 7 days). The seed whose largest distance of the eight is smallest is picked; ties go to the lower seed. Round 5 used the automated arm alone. A replay never changes seed: both labs and both campaigns are replayed on this one.",
+ "seed_source": "out/twin6/like6.json replay.pick, checked against twin.like6.median_seed",
+ "basis": {
+  "tier": "1",
+  "words": "tier 1's (the baseline: twin tree e3d828c, every Dec 4 switch off, the queue without an end), to be replaced by tier 1b's",
+  "experiment": "arms_pre",
+  "twin_trees": [
+   "e3d828c"
+  ]
+ },
+ "stock": "reorder",
+ "policy_words": "time-aware BOFN",
+ "stock_words": "stocked",
+ "auto": {
+  "run_id": "r6_vertical_parallel_bofn3_reorder_s6",
+  "events": "out/twin6/events/r6_vertical_parallel_bofn3_reorder_s6.json.xz",
+  "cfg": {
+   "lab": "vertical",
+   "plan": "parallel",
+   "policy": "bofn3",
+   "stock": "reorder",
+   "seed": 6,
+   "days": 730,
+   "opts": {
+    "lab": "vertical",
+    "decisions": "nominal",
+    "atom": "derived",
+    "used": true,
+    "hpc": {
+     "scale": 64
+    }
+   }
+  },
+  "campaigns": {
+   "flaime_al": {
+    "budget": null,
+    "spent": 438165.81,
+    "best_new": 0.798116405132526,
+    "curve_new": [
+     [
+      113.687,
+      54738.13,
+      0.0
+     ],
+     [
+      134.4,
+      55052.71,
+      0.0
+     ],
+     [
+      197.4,
+      72169.85,
+      0.6781
+     ],
+     [
+      253.611,
+      152091.02,
+      0.6964
+     ],
+     [
+      258.624,
+      174413.32,
+      0.6964
+     ],
+     [
+      258.992,
+      174649.68,
+      0.6964
+     ],
+     [
+      272.48,
+      214046.96,
+      0.6964
+     ],
+     [
+      275.223,
+      245633.88,
+      0.6964
+     ],
+     [
+      275.672,
+      245779.45,
+      0.6964
+     ],
+     [
+      276.092,
+      245941.1,
+      0.7701
+     ],
+     [
+      281.358,
+      286934.61,
+      0.7701
+     ],
+     [
+      283.211,
+      287797.9,
+      0.7981
+     ],
+     [
+      284.4,
+      288750.08,
+      0.7981
+     ],
+     [
+      285.082,
+      289393.63,
+      0.7981
+     ],
+     [
+      285.205,
+      289455.12,
+      0.7981
+     ],
+     [
+      285.704,
+      289762.4,
+      0.7981
+     ],
+     [
+      286.702,
+      289969.48,
+      0.7981
+     ],
+     [
+      287.783,
+      291626.92,
+      0.7981
+     ],
+     [
+      289.077,
+      292149.31,
+      0.7981
+     ],
+     [
+      290.075,
+      293085.68,
+      0.7981
+     ],
+     [
+      290.562,
+      293790.62,
+      0.7981
+     ],
+     [
+      290.574,
+      293790.62,
+      0.7981
+     ],
+     [
+      290.948,
+      297227.53,
+      0.7981
+     ],
+     [
+      291.672,
+      297786.9,
+      0.7981
+     ],
+     [
+      292.072,
+      303554.26,
+      0.7981
+     ],
+     [
+      292.321,
+      303861.64,
+      0.7981
+     ],
+     [
+      295.821,
+      306413.81,
+      0.7981
+     ],
+     [
+      296.562,
+      306981.69,
+      0.7981
+     ],
+     [
+      296.779,
+      307043.2,
+      0.7981
+     ],
+     [
+      297.634,
+      307188.81,
+      0.7981
+     ],
+     [
+      298.562,
+      307342.48,
+      0.7981
+     ],
+     [
+      299.445,
+      307549.6,
+      0.7981
+     ],
+     [
+      302.567,
+      307918.65,
+      0.7981
+     ],
+     [
+      302.778,
+      307918.65,
+      0.7981
+     ],
+     [
+      303.951,
+      308279.52,
+      0.7981
+     ],
+     [
+      309.944,
+      310268.31,
+      0.7981
+     ],
+     [
+      324.593,
+      311655.64,
+      0.7981
+     ],
+     [
+      324.944,
+      311801.3,
+      0.7981
+     ],
+     [
+      342.194,
+      312359.04,
+      0.7981
+     ],
+     [
+      704.606,
+      433146.67,
+      0.7981
+     ],
+     [
+      707.483,
+      438165.81,
+      0.7981
+     ]
+    ],
+    "spend_curve": [
+     [
+      0,
+      29170.85
+     ],
+     [
+      7,
+      36301.86
+     ],
+     [
+      14,
+      36301.86
+     ],
+     [
+      21,
+      36301.86
+     ],
+     [
+      28,
+      36301.86
+     ],
+     [
+      35,
+      36301.86
+     ],
+     [
+      42,
+      36324.44
+     ],
+     [
+      49,
+      43661.72
+     ],
+     [
+      56,
+      43661.72
+     ],
+     [
+      63,
+      43661.72
+     ],
+     [
+      70,
+      48021.17
+     ],
+     [
+      77,
+      48066.5
+     ],
+     [
+      84,
+      48111.81
+     ],
+     [
+      91,
+      48157.13
+     ],
+     [
+      98,
+      48179.82
+     ],
+     [
+      105,
+      49009.48
+     ],
+     [
+      112,
+      50535.96
+     ],
+     [
+      119,
+      54831.63
+     ],
+     [
+      126,
+      54831.63
+     ],
+     [
+      133,
+      55052.71
+     ],
+     [
+      140,
+      55861.92
+     ],
+     [
+      147,
+      55861.92
+     ],
+     [
+      154,
+      55861.92
+     ],
+     [
+      161,
+      56002.5
+     ],
+     [
+      168,
+      56002.5
+     ],
+     [
+      175,
+      62610.69
+     ],
+     [
+      182,
+      62610.69
+     ],
+     [
+      189,
+      71353.31
+     ],
+     [
+      196,
+      72024.45
+     ],
+     [
+      203,
+      82569.88
+     ],
+     [
+      210,
+      100219.72
+     ],
+     [
+      217,
+      132549.64
+     ],
+     [
+      224,
+      132907.86
+     ],
+     [
+      231,
+      149898.31
+     ],
+     [
+      238,
+      149898.31
+     ],
+     [
+      245,
+      150059.45
+     ],
+     [
+      252,
+      151945.51
+     ],
+     [
+      259,
+      174649.68
+     ],
+     [
+      266,
+      191392.28
+     ],
+     [
+      273,
+      221053.6
+     ],
+     [
+      280,
+      286727.55
+     ],
+     [
+      287,
+      291465.18
+     ],
+     [
+      294,
+      305807.14
+     ],
+     [
+      301,
+      307549.6
+     ],
+     [
+      308,
+      308441.5
+     ],
+     [
+      315,
+      310268.31
+     ],
+     [
+      322,
+      311070.67
+     ],
+     [
+      329,
+      311801.3
+     ],
+     [
+      336,
+      311963.62
+     ],
+     [
+      343,
+      312359.04
+     ],
+     [
+      350,
+      312519.01
+     ],
+     [
+      357,
+      319837.74
+     ],
+     [
+      364,
+      413728.16
+     ],
+     [
+      371,
+      413728.16
+     ],
+     [
+      378,
+      413891.03
+     ],
+     [
+      385,
+      413891.03
+     ],
+     [
+      392,
+      413891.03
+     ],
+     [
+      399,
+      413891.03
+     ],
+     [
+      406,
+      415532.18
+     ],
+     [
+      413,
+      417384.2
+     ],
+     [
+      420,
+      418855.4
+     ],
+     [
+      427,
+      421070.44
+     ],
+     [
+      434,
+      421234.05
+     ],
+     [
+      441,
+      427653.17
+     ],
+     [
+      448,
+      427653.17
+     ],
+     [
+      455,
+      427653.17
+     ],
+     [
+      462,
+      427653.17
+     ],
+     [
+      469,
+      427653.17
+     ],
+     [
+      476,
+      427653.17
+     ],
+     [
+      483,
+      427653.17
+     ],
+     [
+      490,
+      427653.17
+     ],
+     [
+      497,
+      427653.17
+     ],
+     [
+      504,
+      427653.17
+     ],
+     [
+      511,
+      427653.17
+     ],
+     [
+      518,
+      427653.17
+     ],
+     [
+      525,
+      427653.17
+     ],
+     [
+      532,
+      427653.17
+     ],
+     [
+      539,
+      427653.17
+     ],
+     [
+      546,
+      427653.17
+     ],
+     [
+      553,
+      427653.17
+     ],
+     [
+      560,
+      427653.17
+     ],
+     [
+      567,
+      427653.17
+     ],
+     [
+      574,
+      427653.17
+     ],
+     [
+      581,
+      427653.17
+     ],
+     [
+      588,
+      427653.17
+     ],
+     [
+      595,
+      427653.17
+     ],
+     [
+      602,
+      427653.17
+     ],
+     [
+      609,
+      427653.17
+     ],
+     [
+      616,
+      427653.17
+     ],
+     [
+      623,
+      427653.17
+     ],
+     [
+      630,
+      427653.17
+     ],
+     [
+      637,
+      427653.17
+     ],
+     [
+      644,
+      427653.17
+     ],
+     [
+      651,
+      427653.17
+     ],
+     [
+      658,
+      431028.94
+     ],
+     [
+      665,
+      431028.94
+     ],
+     [
+      672,
+      431028.94
+     ],
+     [
+      679,
+      431028.94
+     ],
+     [
+      686,
+      431028.94
+     ],
+     [
+      693,
+      431028.94
+     ],
+     [
+      700,
+      431554.95
+     ],
+     [
+      707,
+      438165.81
+     ],
+     [
+      714,
+      438165.81
+     ],
+     [
+      721,
+      438165.81
+     ],
+     [
+      728,
+      438165.81
+     ],
+     [
+      735,
+      438165.81
+     ]
+    ],
+    "spend_by": {
+     "order": 409036.95,
+     "print": 19908.28,
+     "test": 6274.55,
+     "section": 1475.99,
+     "pip": 859.26,
+     "powder": 610.77,
+     "sim_open": 0.0
+    },
+    "counters": {
+     "designed": 2990321,
+     "lots_made": 1211,
+     "alloys_made": 1211,
+     "alloys_printed": 77,
+     "builds_or_deposits": 81,
+     "alloys_tested": 41,
+     "tests": 41
+    },
+    "days": {
+     "T1": {
+      "day": 197.4,
+      "hit": true
+     },
+     "T2": {
+      "day": 197.4,
+      "hit": true
+     }
+    },
+    "idle": {
+     "atomizer": [
+      {
+       "start_d": 3,
+       "end_d": 21,
+       "days": 18,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 13,
+        "capacity": 5
+       },
+       "could_start": true,
+       "days_asked": 18,
+       "days_nothing_proposed": 0,
+       "pending_median": 6.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 213,
+       "end_d": 224,
+       "days": 11,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 11
+       },
+       "could_start": true,
+       "days_asked": 11,
+       "days_nothing_proposed": 0,
+       "pending_median": 34.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 230,
+       "end_d": 238,
+       "days": 8,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 8
+       },
+       "could_start": true,
+       "days_asked": 8,
+       "days_nothing_proposed": 0,
+       "pending_median": 53.0,
+       "station_busy_frac": 0.113,
+       "flag": false
+      },
+      {
+       "start_d": 438,
+       "end_d": 456,
+       "days": 18,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 12,
+        "capacity": 6
+       },
+       "could_start": true,
+       "days_asked": 18,
+       "days_nothing_proposed": 0,
+       "pending_median": 74.0,
+       "station_busy_frac": 0.217,
+       "flag": false
+      },
+      {
+       "start_d": 497,
+       "end_d": 515,
+       "days": 18,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 18
+       },
+       "could_start": false,
+       "days_asked": 18,
+       "days_nothing_proposed": 0,
+       "pending_median": 0.0,
+       "station_busy_frac": 0.976,
+       "flag": false
+      },
+      {
+       "start_d": 516,
+       "end_d": 539,
+       "days": 23,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 23
+       },
+       "could_start": false,
+       "days_asked": 23,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.894,
+       "flag": false
+      },
+      {
+       "start_d": 541,
+       "end_d": 565,
+       "days": 24,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 24
+       },
+       "could_start": false,
+       "days_asked": 24,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.755,
+       "flag": false
+      },
+      {
+       "start_d": 566,
+       "end_d": 583,
+       "days": 17,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 17
+       },
+       "could_start": false,
+       "days_asked": 17,
+       "days_nothing_proposed": 0,
+       "pending_median": 0.0,
+       "station_busy_frac": 0.888,
+       "flag": false
+      },
+      {
+       "start_d": 591,
+       "end_d": 611,
+       "days": 20,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 20
+       },
+       "could_start": false,
+       "days_asked": 20,
+       "days_nothing_proposed": 0,
+       "pending_median": 0.0,
+       "station_busy_frac": 0.842,
+       "flag": false
+      },
+      {
+       "start_d": 614,
+       "end_d": 649,
+       "days": 35,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 35
+       },
+       "could_start": false,
+       "days_asked": 35,
+       "days_nothing_proposed": 0,
+       "pending_median": 0.0,
+       "station_busy_frac": 0.983,
+       "flag": false
+      },
+      {
+       "start_d": 659,
+       "end_d": 684,
+       "days": 25,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 25
+       },
+       "could_start": false,
+       "days_asked": 25,
+       "days_nothing_proposed": 0,
+       "pending_median": 69.0,
+       "station_busy_frac": 0.997,
+       "flag": false
+      }
+     ],
+     "fab": [
+      {
+       "start_d": 0,
+       "end_d": 107,
+       "days": 107,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 67,
+        "WIP limit": 40
+       },
+       "could_start": true,
+       "days_asked": 107,
+       "days_nothing_proposed": 0,
+       "pending_median": 6.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 115,
+       "end_d": 141,
+       "days": 26,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 26
+       },
+       "could_start": true,
+       "days_asked": 26,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 142,
+       "end_d": 190,
+       "days": 48,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 48
+       },
+       "could_start": true,
+       "days_asked": 48,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 197,
+       "end_d": 204,
+       "days": 7,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 7
+       },
+       "could_start": true,
+       "days_asked": 7,
+       "days_nothing_proposed": 0,
+       "pending_median": 5.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 205,
+       "end_d": 242,
+       "days": 37,
+       "cause": "WIP limit",
+       "causes": {
+        "capacity": 13,
+        "WIP limit": 24
+       },
+       "could_start": true,
+       "days_asked": 37,
+       "days_nothing_proposed": 0,
+       "pending_median": 41.0,
+       "station_busy_frac": 0.011,
+       "flag": false
+      },
+      {
+       "start_d": 324,
+       "end_d": 332,
+       "days": 8,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 8
+       },
+       "could_start": true,
+       "days_asked": 8,
+       "days_nothing_proposed": 0,
+       "pending_median": 47.0,
+       "station_busy_frac": 0.011,
+       "flag": false
+      },
+      {
+       "start_d": 333,
+       "end_d": 341,
+       "days": 8,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 8
+       },
+       "could_start": true,
+       "days_asked": 8,
+       "days_nothing_proposed": 0,
+       "pending_median": 5.5,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 342,
+       "end_d": 351,
+       "days": 9,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 9
+       },
+       "could_start": true,
+       "days_asked": 9,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 361,
+       "end_d": 374,
+       "days": 13,
+       "cause": "WIP limit",
+       "causes": {
+        "capacity": 5,
+        "WIP limit": 8
+       },
+       "could_start": true,
+       "days_asked": 13,
+       "days_nothing_proposed": 0,
+       "pending_median": 73.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 375,
+       "end_d": 423,
+       "days": 48,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 42,
+        "WIP limit": 6
+       },
+       "could_start": true,
+       "days_asked": 48,
+       "days_nothing_proposed": 0,
+       "pending_median": 36.5,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 431,
+       "end_d": 446,
+       "days": 15,
+       "cause": "WIP limit",
+       "causes": {
+        "capacity": 6,
+        "WIP limit": 9
+       },
+       "could_start": true,
+       "days_asked": 15,
+       "days_nothing_proposed": 0,
+       "pending_median": 74.0,
+       "station_busy_frac": 0.012,
+       "flag": false
+      },
+      {
+       "start_d": 452,
+       "end_d": 464,
+       "days": 12,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 12
+       },
+       "could_start": true,
+       "days_asked": 12,
+       "days_nothing_proposed": 0,
+       "pending_median": 73.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 465,
+       "end_d": 485,
+       "days": 20,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 20
+       },
+       "could_start": true,
+       "days_asked": 20,
+       "days_nothing_proposed": 0,
+       "pending_median": 25.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 486,
+       "end_d": 547,
+       "days": 61,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 61
+       },
+       "could_start": true,
+       "days_asked": 61,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 557,
+       "end_d": 652,
+       "days": 95,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 95
+       },
+       "could_start": true,
+       "days_asked": 95,
+       "days_nothing_proposed": 0,
+       "pending_median": 0.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 662,
+       "end_d": 693,
+       "days": 31,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 31
+       },
+       "could_start": true,
+       "days_asked": 31,
+       "days_nothing_proposed": 0,
+       "pending_median": 69.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 701,
+       "end_d": 731,
+       "days": 30,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 30
+       },
+       "could_start": true,
+       "days_asked": 30,
+       "days_nothing_proposed": 0,
+       "pending_median": 55.5,
+       "station_busy_frac": 0.0,
+       "flag": false
+      }
+     ]
+    },
+    "hpc": {
+     "evaluated": 89707520,
+     "seen": 2990218
+    },
+    "stock": {
+     "mode": "reorder",
+     "n_charges": 1341,
+     "n_stockouts": 683,
+     "n_capped": 0,
+     "n_stockouts_wait_gt1d": 639,
+     "days_waited": 6426.31,
+     "wait_mean_d": 9.41,
+     "wait_p90_d": 18.86,
+     "n_stockouts_first90": 17,
+     "n_stockouts_after90": 666,
+     "days_waited_after90": 6067.41,
+     "n_episodes": 73,
+     "charges_short_frac": 0.5093,
+     "stock_usd": 409036.95,
+     "bought_usd": 409036.95,
+     "left_usd": 91515.35,
+     "n_orders": 146
+    }
+   },
+   "onr_cu": {
+    "budget": null,
+    "spent": 2524826.65,
+    "best_new": 0.7471332209577479,
+    "curve_new": [
+     [
+      225.619,
+      67111.22,
+      0.4445
+     ],
+     [
+      310.366,
+      70060.12,
+      0.6795
+     ],
+     [
+      367.995,
+      72107.79,
+      0.6795
+     ],
+     [
+      527.936,
+      1924149.5,
+      0.6795
+     ],
+     [
+      528.023,
+      1924269.5,
+      0.6795
+     ],
+     [
+      529.327,
+      1925939.8,
+      0.6795
+     ],
+     [
+      529.474,
+      1925939.8,
+      0.6795
+     ],
+     [
+      529.902,
+      1926459.32,
+      0.6795
+     ],
+     [
+      531.257,
+      1928102.5,
+      0.6795
+     ],
+     [
+      533.83,
+      1930162.0,
+      0.6795
+     ],
+     [
+      541.218,
+      1935937.3,
+      0.6795
+     ],
+     [
+      544.287,
+      1949396.27,
+      0.6795
+     ],
+     [
+      544.763,
+      1949864.48,
+      0.6795
+     ],
+     [
+      547.304,
+      1956859.02,
+      0.6795
+     ],
+     [
+      554.102,
+      1968209.77,
+      0.7069
+     ],
+     [
+      554.413,
+      1968288.35,
+      0.7069
+     ],
+     [
+      554.56,
+      1968319.27,
+      0.7069
+     ],
+     [
+      554.816,
+      1968556.22,
+      0.7069
+     ],
+     [
+      562.164,
+      1982976.29,
+      0.7069
+     ],
+     [
+      562.303,
+      1983023.97,
+      0.7069
+     ],
+     [
+      564.355,
+      1984198.18,
+      0.7117
+     ],
+     [
+      566.844,
+      1986278.64,
+      0.7117
+     ],
+     [
+      568.23,
+      1987349.23,
+      0.7117
+     ],
+     [
+      572.469,
+      2011441.11,
+      0.7117
+     ],
+     [
+      575.398,
+      2016189.66,
+      0.7117
+     ],
+     [
+      575.564,
+      2016220.62,
+      0.7117
+     ],
+     [
+      576.323,
+      2016990.11,
+      0.7332
+     ],
+     [
+      585.895,
+      2029855.55,
+      0.7332
+     ],
+     [
+      586.631,
+      2029984.67,
+      0.7332
+     ],
+     [
+      589.151,
+      2030153.16,
+      0.7332
+     ],
+     [
+      590.131,
+      2030437.14,
+      0.7332
+     ],
+     [
+      603.136,
+      2044848.43,
+      0.7332
+     ],
+     [
+      610.076,
+      2080465.03,
+      0.7332
+     ],
+     [
+      610.958,
+      2080654.8,
+      0.7332
+     ],
+     [
+      612.108,
+      2081195.43,
+      0.7332
+     ],
+     [
+      613.458,
+      2081545.03,
+      0.7332
+     ],
+     [
+      628.095,
+      2099623.5,
+      0.7332
+     ],
+     [
+      628.892,
+      2100243.03,
+      0.7332
+     ],
+     [
+      638.459,
+      2114002.58,
+      0.7332
+     ],
+     [
+      638.543,
+      2114162.38,
+      0.7332
+     ],
+     [
+      648.713,
+      2147057.81,
+      0.7332
+     ],
+     [
+      652.482,
+      2211832.15,
+      0.7332
+     ],
+     [
+      652.901,
+      2214180.38,
+      0.7332
+     ],
+     [
+      652.972,
+      2214180.38,
+      0.7332
+     ],
+     [
+      675.365,
+      2408807.97,
+      0.7332
+     ],
+     [
+      677.592,
+      2410334.18,
+      0.7332
+     ],
+     [
+      688.686,
+      2415829.25,
+      0.7332
+     ],
+     [
+      690.364,
+      2416309.25,
+      0.7332
+     ],
+     [
+      695.542,
+      2418817.17,
+      0.7332
+     ],
+     [
+      704.379,
+      2465152.81,
+      0.7332
+     ],
+     [
+      705.134,
+      2465392.81,
+      0.7332
+     ],
+     [
+      705.217,
+      2465392.81,
+      0.7332
+     ],
+     [
+      708.388,
+      2466823.64,
+      0.7332
+     ],
+     [
+      708.397,
+      2466823.64,
+      0.7332
+     ],
+     [
+      715.238,
+      2469915.65,
+      0.7332
+     ],
+     [
+      716.245,
+      2470275.65,
+      0.7332
+     ],
+     [
+      718.039,
+      2470875.65,
+      0.7332
+     ],
+     [
+      724.251,
+      2483873.56,
+      0.7471
+     ],
+     [
+      724.353,
+      2483873.56,
+      0.7471
+     ],
+     [
+      725.382,
+      2484263.72,
+      0.7471
+     ],
+     [
+      725.803,
+      2484396.91,
+      0.7471
+     ],
+     [
+      726.033,
+      2484493.28,
+      0.7471
+     ],
+     [
+      726.122,
+      2484493.28,
+      0.7471
+     ],
+     [
+      726.161,
+      2484493.28,
+      0.7471
+     ]
+    ],
+    "spend_curve": [
+     [
+      0,
+      37302.96
+     ],
+     [
+      7,
+      63097.1
+     ],
+     [
+      14,
+      63097.1
+     ],
+     [
+      21,
+      63392.58
+     ],
+     [
+      28,
+      63392.58
+     ],
+     [
+      35,
+      63392.58
+     ],
+     [
+      42,
+      63392.58
+     ],
+     [
+      49,
+      63392.58
+     ],
+     [
+      56,
+      63392.58
+     ],
+     [
+      63,
+      63392.58
+     ],
+     [
+      70,
+      63392.58
+     ],
+     [
+      77,
+      63689.38
+     ],
+     [
+      84,
+      63689.38
+     ],
+     [
+      91,
+      63689.38
+     ],
+     [
+      98,
+      63689.38
+     ],
+     [
+      105,
+      64016.97
+     ],
+     [
+      112,
+      64067.32
+     ],
+     [
+      119,
+      64067.32
+     ],
+     [
+      126,
+      64067.32
+     ],
+     [
+      133,
+      64067.32
+     ],
+     [
+      140,
+      64486.34
+     ],
+     [
+      147,
+      64486.34
+     ],
+     [
+      154,
+      64516.58
+     ],
+     [
+      161,
+      64516.58
+     ],
+     [
+      168,
+      64668.61
+     ],
+     [
+      175,
+      64668.61
+     ],
+     [
+      182,
+      65090.07
+     ],
+     [
+      189,
+      66383.79
+     ],
+     [
+      196,
+      66559.18
+     ],
+     [
+      203,
+      66559.18
+     ],
+     [
+      210,
+      66559.18
+     ],
+     [
+      217,
+      66889.54
+     ],
+     [
+      224,
+      67111.22
+     ],
+     [
+      231,
+      67111.22
+     ],
+     [
+      238,
+      67264.09
+     ],
+     [
+      245,
+      67264.09
+     ],
+     [
+      252,
+      67685.61
+     ],
+     [
+      259,
+      67685.61
+     ],
+     [
+      266,
+      67685.61
+     ],
+     [
+      273,
+      69236.26
+     ],
+     [
+      280,
+      69414.89
+     ],
+     [
+      287,
+      69414.89
+     ],
+     [
+      294,
+      69568.42
+     ],
+     [
+      301,
+      69901.03
+     ],
+     [
+      308,
+      70029.61
+     ],
+     [
+      315,
+      70060.12
+     ],
+     [
+      322,
+      70060.12
+     ],
+     [
+      329,
+      71330.76
+     ],
+     [
+      336,
+      71509.53
+     ],
+     [
+      343,
+      71933.06
+     ],
+     [
+      350,
+      71933.06
+     ],
+     [
+      357,
+      71933.06
+     ],
+     [
+      364,
+      72107.79
+     ],
+     [
+      371,
+      72107.79
+     ],
+     [
+      378,
+      72107.79
+     ],
+     [
+      385,
+      72107.79
+     ],
+     [
+      392,
+      72442.68
+     ],
+     [
+      399,
+      72442.68
+     ],
+     [
+      406,
+      72628.36
+     ],
+     [
+      413,
+      72628.36
+     ],
+     [
+      420,
+      72628.36
+     ],
+     [
+      427,
+      154497.36
+     ],
+     [
+      434,
+      226177.19
+     ],
+     [
+      441,
+      433666.63
+     ],
+     [
+      448,
+      645739.71
+     ],
+     [
+      455,
+      739357.47
+     ],
+     [
+      462,
+      1368899.83
+     ],
+     [
+      469,
+      1369996.13
+     ],
+     [
+      476,
+      1371715.63
+     ],
+     [
+      483,
+      1648067.4
+     ],
+     [
+      490,
+      1659103.18
+     ],
+     [
+      497,
+      1880942.0
+     ],
+     [
+      504,
+      1898117.78
+     ],
+     [
+      511,
+      1901696.05
+     ],
+     [
+      518,
+      1915409.2
+     ],
+     [
+      525,
+      1920837.76
+     ],
+     [
+      532,
+      1928738.67
+     ],
+     [
+      539,
+      1933576.24
+     ],
+     [
+      546,
+      1952028.77
+     ],
+     [
+      553,
+      1962255.76
+     ],
+     [
+      560,
+      1982179.46
+     ],
+     [
+      567,
+      1986395.78
+     ],
+     [
+      574,
+      2013094.18
+     ],
+     [
+      581,
+      2029361.19
+     ],
+     [
+      588,
+      2029984.67
+     ],
+     [
+      595,
+      2032533.25
+     ],
+     [
+      602,
+      2044307.4
+     ],
+     [
+      609,
+      2080043.09
+     ],
+     [
+      616,
+      2083617.97
+     ],
+     [
+      623,
+      2092719.85
+     ],
+     [
+      630,
+      2102172.56
+     ],
+     [
+      637,
+      2107900.24
+     ],
+     [
+      644,
+      2140516.42
+     ],
+     [
+      651,
+      2211590.52
+     ],
+     [
+      658,
+      2399379.59
+     ],
+     [
+      665,
+      2401249.09
+     ],
+     [
+      672,
+      2404030.56
+     ],
+     [
+      679,
+      2408264.09
+     ],
+     [
+      686,
+      2412357.95
+     ],
+     [
+      693,
+      2415811.81
+     ],
+     [
+      700,
+      2419184.53
+     ],
+     [
+      707,
+      2465206.38
+     ],
+     [
+      714,
+      2468621.49
+     ],
+     [
+      721,
+      2481548.69
+     ],
+     [
+      728,
+      2485100.33
+     ],
+     [
+      735,
+      2524826.65
+     ]
+    ],
+    "spend_by": {
+     "order": 2124935.43,
+     "blend_ded": 229698.61,
+     "blown_large": 65345.36,
+     "tensile": 40800.0,
+     "pip": 22259.42,
+     "corrosion": 22197.09,
+     "immersion": 18162.1,
+     "blown_small": 770.0,
+     "NSL": 613.44,
+     "powder": 45.21,
+     "sim_open": 0.0
+    },
+    "counters": {
+     "designed": 2816474,
+     "lots_made": 466,
+     "alloys_made": 1269,
+     "alloys_printed": 1269,
+     "builds_or_deposits": 1613,
+     "alloys_tested": 64,
+     "tests": 64
+    },
+    "days": {
+     "T1": {
+      "day": 310.366,
+      "hit": true
+     },
+     "T2": {
+      "day": 310.366,
+      "hit": true
+     }
+    },
+    "idle": {
+     "atomizer": [
+      {
+       "start_d": 0,
+       "end_d": 32,
+       "days": 32,
+       "cause": "capacity",
+       "causes": {
+        "sign-off": 1,
+        "capacity": 31
+       },
+       "could_start": true,
+       "days_asked": 32,
+       "days_nothing_proposed": 0,
+       "pending_median": 5.0,
+       "station_busy_frac": 0.03,
+       "flag": false
+      },
+      {
+       "start_d": 68,
+       "end_d": 123,
+       "days": 55,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 53,
+        "sign-off": 2
+       },
+       "could_start": true,
+       "days_asked": 55,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.059,
+       "flag": false
+      },
+      {
+       "start_d": 166,
+       "end_d": 232,
+       "days": 66,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 65,
+        "sign-off": 1
+       },
+       "could_start": true,
+       "days_asked": 66,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.191,
+       "flag": false
+      },
+      {
+       "start_d": 234,
+       "end_d": 286,
+       "days": 52,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 50,
+        "sign-off": 2
+       },
+       "could_start": false,
+       "days_asked": 52,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.64,
+       "flag": false
+      },
+      {
+       "start_d": 288,
+       "end_d": 403,
+       "days": 115,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 113,
+        "sign-off": 2
+       },
+       "could_start": false,
+       "days_asked": 115,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.823,
+       "flag": false
+      },
+      {
+       "start_d": 404,
+       "end_d": 435,
+       "days": 31,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 25,
+        "policy waiting (results in flight)": 2,
+        "sign-off": 4
+       },
+       "could_start": false,
+       "days_asked": 31,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.679,
+       "flag": false
+      },
+      {
+       "start_d": 436,
+       "end_d": 443,
+       "days": 7,
+       "cause": "sign-off",
+       "causes": {
+        "sign-off": 7
+       },
+       "could_start": true,
+       "days_asked": 7,
+       "days_nothing_proposed": 0,
+       "pending_median": 423.0,
+       "station_busy_frac": 0.189,
+       "flag": false
+      },
+      {
+       "start_d": 445,
+       "end_d": 452,
+       "days": 7,
+       "cause": "sign-off",
+       "causes": {
+        "sign-off": 4,
+        "capacity": 3
+       },
+       "could_start": true,
+       "days_asked": 7,
+       "days_nothing_proposed": 0,
+       "pending_median": 405.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 650,
+       "end_d": 657,
+       "days": 7,
+       "cause": "sign-off",
+       "causes": {
+        "sign-off": 7
+       },
+       "could_start": false,
+       "days_asked": 7,
+       "days_nothing_proposed": 0,
+       "pending_median": 128.0,
+       "station_busy_frac": 0.627,
+       "flag": false
+      },
+      {
+       "start_d": 691,
+       "end_d": 700,
+       "days": 9,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 9
+       },
+       "could_start": false,
+       "days_asked": 9,
+       "days_nothing_proposed": 0,
+       "pending_median": 359.0,
+       "station_busy_frac": 1.0,
+       "flag": false
+      }
+     ],
+     "fab": [
+      {
+       "start_d": 0,
+       "end_d": 15,
+       "days": 15,
+       "cause": "capacity",
+       "causes": {
+        "sign-off": 1,
+        "capacity": 14
+       },
+       "could_start": false,
+       "days_asked": 15,
+       "days_nothing_proposed": 0,
+       "pending_median": 5.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 16,
+       "end_d": 71,
+       "days": 55,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 55
+       },
+       "could_start": true,
+       "days_asked": 55,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 72,
+       "end_d": 106,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": false,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 107,
+       "end_d": 148,
+       "days": 41,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 39,
+        "sign-off": 2
+       },
+       "could_start": true,
+       "days_asked": 41,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 149,
+       "end_d": 183,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": false,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 184,
+       "end_d": 191,
+       "days": 7,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 7
+       },
+       "could_start": false,
+       "days_asked": 7,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 192,
+       "end_d": 218,
+       "days": 26,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 26
+       },
+       "could_start": false,
+       "days_asked": 26,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 219,
+       "end_d": 267,
+       "days": 48,
+       "cause": "capacity",
+       "causes": {
+        "sign-off": 1,
+        "capacity": 47
+       },
+       "could_start": true,
+       "days_asked": 48,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 268,
+       "end_d": 275,
+       "days": 7,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 5,
+        "sign-off": 2
+       },
+       "could_start": false,
+       "days_asked": 7,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 276,
+       "end_d": 309,
+       "days": 33,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 33
+       },
+       "could_start": false,
+       "days_asked": 33,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 310,
+       "end_d": 331,
+       "days": 21,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 21
+       },
+       "could_start": false,
+       "days_asked": 21,
+       "days_nothing_proposed": 0,
+       "pending_median": 0.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 332,
+       "end_d": 358,
+       "days": 26,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 26
+       },
+       "could_start": false,
+       "days_asked": 26,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 359,
+       "end_d": 400,
+       "days": 41,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 41
+       },
+       "could_start": true,
+       "days_asked": 41,
+       "days_nothing_proposed": 0,
+       "pending_median": 0.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 401,
+       "end_d": 408,
+       "days": 7,
+       "cause": "capacity",
+       "causes": {
+        "sign-off": 2,
+        "capacity": 5
+       },
+       "could_start": false,
+       "days_asked": 7,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      }
+     ]
+    },
+    "hpc": {
+     "evaluated": 89707520,
+     "seen": 2816416
+    },
+    "stock": {
+     "mode": "reorder",
+     "n_charges": 2345,
+     "n_stockouts": 1417,
+     "n_capped": 0,
+     "n_stockouts_wait_gt1d": 1325,
+     "days_waited": 11580.4,
+     "wait_mean_d": 8.17,
+     "wait_p90_d": 19.22,
+     "n_stockouts_first90": 5,
+     "n_stockouts_after90": 1412,
+     "days_waited_after90": 11315.39,
+     "n_episodes": 146,
+     "charges_short_frac": 0.6043,
+     "stock_usd": 2124935.43,
+     "bought_usd": 2124935.43,
+     "left_usd": 758888.63,
+     "n_orders": 217
+    }
+   }
+  },
+  "build": {
+   "cameras": {
+    "capex": 18900.0,
+    "order_h": 0.0,
+    "arrive_h": 540.5,
+    "install_h": 1559.5,
+    "commission_h": 1559.5,
+    "online_h": 1559.5,
+    "used": false,
+    "source": "assumed"
+   },
+   "carvera": {
+    "capex": 5799.0,
+    "order_h": 0.0,
+    "arrive_h": 548.7,
+    "install_h": 1559.5,
+    "commission_h": 1559.5,
+    "online_h": 1559.5,
+    "used": false,
+    "source": "assumed"
+   },
+   "chamber": {
+    "capex": 50000.0,
+    "order_h": 0.0,
+    "arrive_h": 1792.9,
+    "install_h": 1792.9,
+    "commission_h": 1792.9,
+    "online_h": 1960.9,
+    "used": false,
+    "source": "assumed"
+   },
+   "couplings": {
+    "capex": 56000.0,
+    "order_h": 0.0,
+    "arrive_h": 1062.7,
+    "install_h": 1559.5,
+    "commission_h": 1727.5,
+    "online_h": 1895.5,
+    "used": false,
+    "source": "CombiTac docks: assumed"
+   },
+   "doser": {
+    "capex": 50000.0,
+    "order_h": 0.0,
+    "arrive_h": 2715.7,
+    "install_h": 2715.7,
+    "commission_h": 2883.7,
+    "online_h": 3387.7,
+    "used": false,
+    "source": "multi-doser carousel: assumed"
+   },
+   "ebsd": {
+    "capex": 120000.0,
+    "order_h": 0.0,
+    "arrive_h": 3083.5,
+    "install_h": 3083.5,
+    "commission_h": 3251.5,
+    "online_h": 3587.5,
+    "used": false,
+    "source": "assumed"
+   },
+   "edm": {
+    "capex": 46690.0,
+    "order_h": 0.0,
+    "arrive_h": 914.4,
+    "install_h": 1559.5,
+    "commission_h": 1895.5,
+    "online_h": 2735.5,
+    "used": true,
+    "source": "assumed"
+   },
+   "eds": {
+    "capex": 55000.0,
+    "order_h": 0.0,
+    "arrive_h": 2326.0,
+    "install_h": 2326.0,
+    "commission_h": 2326.0,
+    "online_h": 2494.0,
+    "used": false,
+    "source": "assumed"
+   },
+   "floor_unit": {
+    "capex": 155000.0,
+    "order_h": 0.0,
+    "arrive_h": 1412.8,
+    "install_h": 1559.5,
+    "commission_h": 1727.5,
+    "online_h": 2063.5,
+    "used": false,
+    "source": "assumed"
+   },
+   "furnaces": {
+    "capex": 40000.0,
+    "order_h": 0.0,
+    "arrive_h": 990.5,
+    "install_h": 1559.5,
+    "commission_h": 1559.5,
+    "online_h": 1727.5,
+    "used": false,
+    "source": "assumed"
+   },
+   "glovebox": {
+    "capex": 55000.0,
+    "order_h": 0.0,
+    "arrive_h": 1517.1,
+    "install_h": 1559.5,
+    "commission_h": 1727.5,
+    "online_h": 1895.5,
+    "used": false,
+    "source": "assumed"
+   },
+   "hardness": {
+    "capex": 70000.0,
+    "order_h": 0.0,
+    "arrive_h": 1397.7,
+    "install_h": 1559.5,
+    "commission_h": 1559.5,
+    "online_h": 1727.5,
+    "used": false,
+    "source": "assumed"
+   },
+   "hoods": {
+    "capex": 70000.0,
+    "order_h": 0.0,
+    "arrive_h": 2028.5,
+    "install_h": 2028.5,
+    "commission_h": 2196.5,
+    "online_h": 2196.5,
+    "used": false,
+    "source": "assumed"
+   },
+   "icpms": {
+    "capex": 260000.0,
+    "order_h": 0.0,
+    "arrive_h": 1894.4,
+    "install_h": 1894.4,
+    "commission_h": 2062.4,
+    "online_h": 2566.4,
+    "used": false,
+    "source": "assumed"
+   },
+   "instron": {
+    "capex": 38500.0,
+    "order_h": 0.0,
+    "arrive_h": 1700.8,
+    "install_h": 1700.8,
+    "commission_h": 2036.8,
+    "online_h": 2624.8,
+    "used": true,
+    "source": "assumed"
+   },
+   "machining": {
+    "capex": 275000.0,
+    "order_h": 0.0,
+    "arrive_h": 3035.2,
+    "install_h": 3035.2,
+    "commission_h": 3371.2,
+    "online_h": 4043.2,
+    "used": false,
+    "source": "PR 373's cell: assumed"
+   },
+   "mastersizer": {
+    "capex": 110000.0,
+    "order_h": 0.0,
+    "arrive_h": 1606.6,
+    "install_h": 1606.6,
+    "commission_h": 1774.6,
+    "online_h": 1942.6,
+    "used": false,
+    "source": "assumed"
+   },
+   "midi": {
+    "capex": 700000.0,
+    "order_h": 0.0,
+    "arrive_h": 3285.3,
+    "install_h": 3285.3,
+    "commission_h": 3621.3,
+    "online_h": 4629.3,
+    "used": false,
+    "source": "Aconity's lead not found; comparable LPBF machines 12-16 weeks (Xact Metal 12, DAL #133; AO Metal A30 12-16, DAL PR 245 lpbf-options.md L62): the top of that; commissioning with Aconity's acceptance test and parameter qualification, assumed"
+   },
+   "mxlab": {
+    "capex": 300000.0,
+    "order_h": 0.0,
+    "arrive_h": 8599.9,
+    "install_h": 8599.9,
+    "commission_h": 8935.9,
+    "online_h": 9943.9,
+    "used": false,
+    "source": "InssTek's lead not found (installation and training included, DAL PR 245 ded-options.md L198): assumed, made in Korea"
+   },
+   "nanoindenter": {
+    "capex": 250000.0,
+    "order_h": 0.0,
+    "arrive_h": 2080.4,
+    "install_h": 2080.4,
+    "commission_h": 2248.4,
+    "online_h": 2584.4,
+    "used": false,
+    "source": "assumed"
+   },
+   "pip": {
+    "capex": 130000.0,
+    "order_h": 0.0,
+    "arrive_h": 1880.4,
+    "install_h": 1880.4,
+    "commission_h": 1880.4,
+    "online_h": 2048.4,
+    "used": false,
+    "source": "assumed"
+   },
+   "polish": {
+    "capex": 55000.0,
+    "order_h": 0.0,
+    "arrive_h": 1010.3,
+    "install_h": 1559.5,
+    "commission_h": 1727.5,
+    "online_h": 1895.5,
+    "used": false,
+    "source": "assumed (BYU already has an MX400 and PX500, ONR YIP field 10 L22)"
+   },
+   "sem": {
+    "capex": 100000.0,
+    "order_h": 0.0,
+    "arrive_h": 1332.4,
+    "install_h": 1559.5,
+    "commission_h": 1727.5,
+    "online_h": 1895.5,
+    "used": false,
+    "source": "assumed"
+   },
+   "services": {
+    "capex": 450000.0,
+    "order_h": 0.0,
+    "arrive_h": 1559.5,
+    "install_h": 1559.5,
+    "commission_h": 1559.5,
+    "online_h": 1559.5,
+    "used": false,
+    "source": "stand-in (Sterling, PR 400, 2026-11-27): the facility is ready between day 60 and day 100, drawn per seed from a uniform distribution; round 4's room took about four months (the atomizer room's 16 weeks)"
+   },
+   "shuttle": {
+    "capex": 420000.0,
+    "order_h": 0.0,
+    "arrive_h": 1980.7,
+    "install_h": 1980.7,
+    "commission_h": 2316.7,
+    "online_h": 2652.7,
+    "used": false,
+    "source": "Kardex QuickShip 4-6 weeks for standard sizes, custom longer (PR 331 build_our_own_vlm.md L76): 12 weeks for two 9 m Shuttles, assumed"
+   },
+   "sieve_cell": {
+    "capex": 60000.0,
+    "order_h": 0.0,
+    "arrive_h": 2058.9,
+    "install_h": 2058.9,
+    "commission_h": 2226.9,
+    "online_h": 2562.9,
+    "used": false,
+    "source": "assumed"
+   },
+   "units": {
+    "capex": 280000.0,
+    "order_h": 0.0,
+    "arrive_h": 2467.0,
+    "install_h": 2467.0,
+    "commission_h": 2635.0,
+    "online_h": 3307.0,
+    "used": false,
+    "source": "MiR250 + UR12e x2: assumed"
+   },
+   "ups": {
+    "capex": 22000.0,
+    "order_h": 0.0,
+    "arrive_h": 713.0,
+    "install_h": 1559.5,
+    "commission_h": 1559.5,
+    "online_h": 1559.5,
+    "used": false,
+    "source": "assumed"
+   },
+   "vhx": {
+    "capex": 190000.0,
+    "order_h": 0.0,
+    "arrive_h": 865.4,
+    "install_h": 1559.5,
+    "commission_h": 1559.5,
+    "online_h": 1727.5,
+    "used": false,
+    "source": "assumed"
+   },
+   "xrd": {
+    "capex": 105000.0,
+    "order_h": 0.0,
+    "arrive_h": 1726.1,
+    "install_h": 1726.1,
+    "commission_h": 1894.1,
+    "online_h": 2062.1,
+    "used": false,
+    "source": "assumed"
+   },
+   "xrf": {
+    "capex": 120000.0,
+    "order_h": 0.0,
+    "arrive_h": 1680.7,
+    "install_h": 1680.7,
+    "commission_h": 1848.7,
+    "online_h": 2520.7,
+    "used": false,
+    "source": "set-up 3-4 weeks (BYU's WDXRF, VCL PR 95 c-4972202625), applied here"
+   },
+   "zwick": {
+    "capex": 35000.0,
+    "order_h": 0.0,
+    "arrive_h": 1957.5,
+    "install_h": 1957.5,
+    "commission_h": 2125.5,
+    "online_h": 2293.5,
+    "used": false,
+    "source": "assumed"
+   }
+  },
+  "station_online": {
+   "utah_midi@vcl": 4629.3,
+   "utah_mxlab@vcl": 9943.9,
+   "edm@vcl": 2735.5,
+   "byu_sem@vcl": 2494.0,
+   "byu_icpms@vcl": 2566.4,
+   "density@vcl": 1727.5,
+   "tensile@vcl": 2624.8,
+   "tensile_hot@vcl": 2624.8,
+   "sieve@vcl": 2562.9,
+   "psd@vcl": 1942.6,
+   "doser@vcl": 3387.7,
+   "shop@vcl": 4043.2,
+   "xrd@vcl": 2062.1,
+   "xrf@vcl": 2520.7,
+   "prep@vcl": 1895.5,
+   "hardness@vcl": 1727.5,
+   "nanoindent@vcl": 2584.4,
+   "pip@vcl": 2048.4,
+   "furnace@vcl": 1727.5
+  },
+  "cell_h": 4651.032980981734,
+  "full_h": 9943.945499329448,
+  "room_h": 1559.4976469294932,
+  "atom": {
+   "switch_h": 4651.032980981734,
+   "cycle": {
+    "flaime_al": null,
+    "onr_cu": null,
+    "changeover_h": 1.5
+   },
+   "runs": 3879,
+   "runs_by": {
+    "flaime_al": 2426,
+    "onr_cu": 1453
+   }
+  },
+  "used": {
+   "edm": {
+    "name": "FANUC ROBOCUT wire EDM",
+    "fault": false,
+    "usd_saved": 183310.0
+   },
+   "instron": {
+    "name": "Instron 68FM-100 floor frame with grips and extensometer",
+    "fault": true,
+    "usd_saved": 136500.0
+   }
+  },
+  "money": {
+   "limited": false
+  },
+  "hpc": {
+   "cores": 256,
+   "per_day": null,
+   "add_per_day": 4096.0,
+   "keep": 8192
+  },
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "commit": "24395debb1ed066af756d29528ebade9374f7243"
+ },
+ "conv": {
+  "run_id": "r6_conventional_external_bofn3_reorder_s6",
+  "events": "out/twin6/events/r6_conventional_external_bofn3_reorder_s6.json.xz",
+  "cfg": {
+   "lab": "conventional",
+   "plan": "external",
+   "policy": "bofn3",
+   "stock": "reorder",
+   "seed": 6,
+   "days": 730,
+   "opts": {
+    "lab": "conventional",
+    "decisions": "nominal",
+    "atom": "derived",
+    "used": true,
+    "hpc": {
+     "scale": 64
+    }
+   }
+  },
+  "campaigns": {
+   "flaime_al": {
+    "budget": null,
+    "spent": 153190.12,
+    "best_new": 0.7805073328330121,
+    "curve_new": [
+     [
+      63.525,
+      27174.47,
+      0.0
+     ],
+     [
+      99.4,
+      33884.72,
+      0.0
+     ],
+     [
+      130.4,
+      56748.16,
+      0.0
+     ],
+     [
+      130.65,
+      56748.16,
+      0.0
+     ],
+     [
+      239.65,
+      78719.66,
+      0.5639
+     ],
+     [
+      240.421,
+      78719.66,
+      0.5639
+     ],
+     [
+      248.431,
+      83892.72,
+      0.7091
+     ],
+     [
+      256.4,
+      84211.81,
+      0.7496
+     ],
+     [
+      263.4,
+      85394.02,
+      0.7496
+     ],
+     [
+      284.4,
+      89893.73,
+      0.7496
+     ],
+     [
+      294.65,
+      93170.44,
+      0.7496
+     ],
+     [
+      304.4,
+      93536.6,
+      0.7805
+     ],
+     [
+      381.525,
+      101406.99,
+      0.7805
+     ],
+     [
+      381.65,
+      101406.99,
+      0.7805
+     ],
+     [
+      409.4,
+      109615.4,
+      0.7805
+     ],
+     [
+      444.4,
+      110651.99,
+      0.7805
+     ],
+     [
+      457.468,
+      112844.31,
+      0.7805
+     ],
+     [
+      477.4,
+      116430.12,
+      0.7805
+     ],
+     [
+      515.4,
+      127073.0,
+      0.7805
+     ],
+     [
+      529.4,
+      127349.56,
+      0.7805
+     ],
+     [
+      689.4,
+      146920.63,
+      0.7805
+     ],
+     [
+      711.4,
+      150583.71,
+      0.7805
+     ]
+    ],
+    "spend_curve": [
+     [
+      0,
+      12079.55
+     ],
+     [
+      7,
+      19838.8
+     ],
+     [
+      14,
+      21627.84
+     ],
+     [
+      21,
+      21627.84
+     ],
+     [
+      28,
+      21627.84
+     ],
+     [
+      35,
+      21627.84
+     ],
+     [
+      42,
+      21673.01
+     ],
+     [
+      49,
+      22857.2
+     ],
+     [
+      56,
+      26903.73
+     ],
+     [
+      63,
+      27174.47
+     ],
+     [
+      70,
+      31046.31
+     ],
+     [
+      77,
+      31091.59
+     ],
+     [
+      84,
+      32279.12
+     ],
+     [
+      91,
+      32347.12
+     ],
+     [
+      98,
+      32738.99
+     ],
+     [
+      105,
+      38578.96
+     ],
+     [
+      112,
+      44179.06
+     ],
+     [
+      119,
+      56204.99
+     ],
+     [
+      126,
+      56204.99
+     ],
+     [
+      133,
+      57602.4
+     ],
+     [
+      140,
+      59334.63
+     ],
+     [
+      147,
+      59448.54
+     ],
+     [
+      154,
+      59448.54
+     ],
+     [
+      161,
+      59619.01
+     ],
+     [
+      168,
+      59641.82
+     ],
+     [
+      175,
+      60544.61
+     ],
+     [
+      182,
+      60613.11
+     ],
+     [
+      189,
+      60658.8
+     ],
+     [
+      196,
+      60858.72
+     ],
+     [
+      203,
+      62512.57
+     ],
+     [
+      210,
+      66222.68
+     ],
+     [
+      217,
+      67105.66
+     ],
+     [
+      224,
+      68532.17
+     ],
+     [
+      231,
+      72447.22
+     ],
+     [
+      238,
+      75768.8
+     ],
+     [
+      245,
+      83619.69
+     ],
+     [
+      252,
+      83892.72
+     ],
+     [
+      259,
+      85097.81
+     ],
+     [
+      266,
+      86412.14
+     ],
+     [
+      273,
+      87737.6
+     ],
+     [
+      280,
+      89341.48
+     ],
+     [
+      287,
+      90235.81
+     ],
+     [
+      294,
+      93170.44
+     ],
+     [
+      301,
+      93239.75
+     ],
+     [
+      308,
+      93582.84
+     ],
+     [
+      315,
+      94309.54
+     ],
+     [
+      322,
+      94332.68
+     ],
+     [
+      329,
+      94332.68
+     ],
+     [
+      336,
+      95201.1
+     ],
+     [
+      343,
+      96069.59
+     ],
+     [
+      350,
+      96115.89
+     ],
+     [
+      357,
+      96162.22
+     ],
+     [
+      364,
+      98041.59
+     ],
+     [
+      371,
+      100857.6
+     ],
+     [
+      378,
+      100857.6
+     ],
+     [
+      385,
+      101406.99
+     ],
+     [
+      392,
+      104195.61
+     ],
+     [
+      399,
+      106734.39
+     ],
+     [
+      406,
+      106827.62
+     ],
+     [
+      413,
+      109615.4
+     ],
+     [
+      420,
+      109638.69
+     ],
+     [
+      427,
+      109661.97
+     ],
+     [
+      434,
+      110353.17
+     ],
+     [
+      441,
+      110353.17
+     ],
+     [
+      448,
+      111551.65
+     ],
+     [
+      455,
+      112475.23
+     ],
+     [
+      462,
+      113190.7
+     ],
+     [
+      469,
+      113214.07
+     ],
+     [
+      476,
+      116107.44
+     ],
+     [
+      483,
+      119427.26
+     ],
+     [
+      490,
+      120329.57
+     ],
+     [
+      497,
+      121681.99
+     ],
+     [
+      504,
+      123793.87
+     ],
+     [
+      511,
+      124188.37
+     ],
+     [
+      518,
+      127073.0
+     ],
+     [
+      525,
+      127073.0
+     ],
+     [
+      532,
+      127349.56
+     ],
+     [
+      539,
+      127349.56
+     ],
+     [
+      546,
+      127349.56
+     ],
+     [
+      553,
+      128232.93
+     ],
+     [
+      560,
+      129164.32
+     ],
+     [
+      567,
+      129187.88
+     ],
+     [
+      574,
+      129429.91
+     ],
+     [
+      581,
+      129500.65
+     ],
+     [
+      588,
+      130308.22
+     ],
+     [
+      595,
+      131265.86
+     ],
+     [
+      602,
+      131289.49
+     ],
+     [
+      609,
+      131818.93
+     ],
+     [
+      616,
+      132778.19
+     ],
+     [
+      623,
+      133195.81
+     ],
+     [
+      630,
+      136919.86
+     ],
+     [
+      637,
+      140940.69
+     ],
+     [
+      644,
+      141157.2
+     ],
+     [
+      651,
+      141204.64
+     ],
+     [
+      658,
+      141204.64
+     ],
+     [
+      665,
+      141204.64
+     ],
+     [
+      672,
+      142144.59
+     ],
+     [
+      679,
+      143872.46
+     ],
+     [
+      686,
+      146266.18
+     ],
+     [
+      693,
+      148334.06
+     ],
+     [
+      700,
+      148855.74
+     ],
+     [
+      707,
+      149952.23
+     ],
+     [
+      714,
+      150607.55
+     ],
+     [
+      721,
+      150858.39
+     ],
+     [
+      728,
+      153142.27
+     ],
+     [
+      735,
+      153190.12
+     ]
+    ],
+    "spend_by": {
+     "order": 88445.99,
+     "print": 45519.91,
+     "pip": 6145.22,
+     "test": 6033.04,
+     "powder": 5291.84,
+     "section": 1754.12,
+     "sim_open": 0.0
+    },
+    "counters": {
+     "designed": 2990312,
+     "lots_made": 222,
+     "alloys_made": 222,
+     "alloys_printed": 49,
+     "builds_or_deposits": 49,
+     "alloys_tested": 22,
+     "tests": 22
+    },
+    "days": {
+     "T1": {
+      "day": 239.65,
+      "hit": true
+     },
+     "T2": {
+      "day": 248.431,
+      "hit": true
+     }
+    },
+    "idle": {
+     "atomizer": [
+      {
+       "start_d": 3,
+       "end_d": 21,
+       "days": 18,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 14,
+        "capacity": 4
+       },
+       "could_start": true,
+       "days_asked": 18,
+       "days_nothing_proposed": 0,
+       "pending_median": 6.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 115,
+       "end_d": 126,
+       "days": 11,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 9,
+        "capacity": 2
+       },
+       "could_start": true,
+       "days_asked": 11,
+       "days_nothing_proposed": 0,
+       "pending_median": 8.0,
+       "station_busy_frac": 0.038,
+       "flag": false
+      },
+      {
+       "start_d": 297,
+       "end_d": 322,
+       "days": 25,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 23,
+        "capacity": 2
+       },
+       "could_start": true,
+       "days_asked": 25,
+       "days_nothing_proposed": 0,
+       "pending_median": 7.0,
+       "station_busy_frac": 0.039,
+       "flag": false
+      },
+      {
+       "start_d": 367,
+       "end_d": 378,
+       "days": 11,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 11
+       },
+       "could_start": true,
+       "days_asked": 11,
+       "days_nothing_proposed": 0,
+       "pending_median": 7.0,
+       "station_busy_frac": 0.038,
+       "flag": false
+      },
+      {
+       "start_d": 401,
+       "end_d": 421,
+       "days": 20,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 13,
+        "capacity": 7
+       },
+       "could_start": true,
+       "days_asked": 20,
+       "days_nothing_proposed": 0,
+       "pending_median": 10.5,
+       "station_busy_frac": 0.007,
+       "flag": false
+      },
+      {
+       "start_d": 479,
+       "end_d": 497,
+       "days": 18,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 18
+       },
+       "could_start": true,
+       "days_asked": 18,
+       "days_nothing_proposed": 0,
+       "pending_median": 6.0,
+       "station_busy_frac": 0.008,
+       "flag": false
+      },
+      {
+       "start_d": 633,
+       "end_d": 646,
+       "days": 13,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 13
+       },
+       "could_start": true,
+       "days_asked": 13,
+       "days_nothing_proposed": 0,
+       "pending_median": 7.0,
+       "station_busy_frac": 0.042,
+       "flag": false
+      }
+     ],
+     "fab": [
+      {
+       "start_d": 0,
+       "end_d": 43,
+       "days": 43,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 28,
+        "WIP limit": 15
+       },
+       "could_start": true,
+       "days_asked": 43,
+       "days_nothing_proposed": 0,
+       "pending_median": 6.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 44,
+       "end_d": 78,
+       "days": 34,
+       "cause": "WIP limit",
+       "causes": {
+        "capacity": 11,
+        "WIP limit": 23
+       },
+       "could_start": true,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 6.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 79,
+       "end_d": 99,
+       "days": 20,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 17,
+        "WIP limit": 3
+       },
+       "could_start": true,
+       "days_asked": 20,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 107,
+       "end_d": 134,
+       "days": 27,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 17,
+        "WIP limit": 10
+       },
+       "could_start": true,
+       "days_asked": 27,
+       "days_nothing_proposed": 0,
+       "pending_median": 6.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 142,
+       "end_d": 176,
+       "days": 34,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 23,
+        "capacity": 11
+       },
+       "could_start": true,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 177,
+       "end_d": 204,
+       "days": 27,
+       "cause": "capacity",
+       "causes": {
+        "WIP limit": 6,
+        "capacity": 21
+       },
+       "could_start": true,
+       "days_asked": 27,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 206,
+       "end_d": 218,
+       "days": 12,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 12
+       },
+       "could_start": true,
+       "days_asked": 12,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 249,
+       "end_d": 260,
+       "days": 11,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 11
+       },
+       "could_start": true,
+       "days_asked": 11,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 268,
+       "end_d": 283,
+       "days": 15,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 15
+       },
+       "could_start": true,
+       "days_asked": 15,
+       "days_nothing_proposed": 0,
+       "pending_median": 6.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 284,
+       "end_d": 295,
+       "days": 11,
+       "cause": "WIP limit",
+       "causes": {
+        "capacity": 5,
+        "WIP limit": 6
+       },
+       "could_start": true,
+       "days_asked": 11,
+       "days_nothing_proposed": 0,
+       "pending_median": 5.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 303,
+       "end_d": 337,
+       "days": 34,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 17,
+        "capacity": 17
+       },
+       "could_start": true,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 9.5,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 339,
+       "end_d": 365,
+       "days": 26,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 21,
+        "WIP limit": 5
+       },
+       "could_start": true,
+       "days_asked": 26,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 366,
+       "end_d": 387,
+       "days": 21,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 12,
+        "capacity": 9
+       },
+       "could_start": true,
+       "days_asked": 21,
+       "days_nothing_proposed": 0,
+       "pending_median": 7.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 395,
+       "end_d": 428,
+       "days": 33,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 17,
+        "capacity": 16
+       },
+       "could_start": true,
+       "days_asked": 33,
+       "days_nothing_proposed": 0,
+       "pending_median": 11.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 436,
+       "end_d": 444,
+       "days": 8,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 8
+       },
+       "could_start": false,
+       "days_asked": 8,
+       "days_nothing_proposed": 0,
+       "pending_median": 5.5,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 450,
+       "end_d": 457,
+       "days": 7,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 6,
+        "WIP limit": 1
+       },
+       "could_start": false,
+       "days_asked": 7,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 458,
+       "end_d": 484,
+       "days": 26,
+       "cause": "capacity",
+       "causes": {
+        "WIP limit": 7,
+        "capacity": 19
+       },
+       "could_start": true,
+       "days_asked": 26,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.5,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 485,
+       "end_d": 505,
+       "days": 20,
+       "cause": "WIP limit",
+       "causes": {
+        "WIP limit": 16,
+        "capacity": 4
+       },
+       "could_start": true,
+       "days_asked": 20,
+       "days_nothing_proposed": 0,
+       "pending_median": 10.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 506,
+       "end_d": 547,
+       "days": 41,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 32,
+        "WIP limit": 9
+       },
+       "could_start": true,
+       "days_asked": 41,
+       "days_nothing_proposed": 0,
+       "pending_median": 12.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 562,
+       "end_d": 596,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": true,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 597,
+       "end_d": 617,
+       "days": 20,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 20
+       },
+       "could_start": true,
+       "days_asked": 20,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 625,
+       "end_d": 673,
+       "days": 48,
+       "cause": "capacity",
+       "causes": {
+        "WIP limit": 15,
+        "capacity": 33
+       },
+       "could_start": true,
+       "days_asked": 48,
+       "days_nothing_proposed": 0,
+       "pending_median": 6.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 696,
+       "end_d": 708,
+       "days": 12,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 12
+       },
+       "could_start": true,
+       "days_asked": 12,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 709,
+       "end_d": 731,
+       "days": 22,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 19,
+        "WIP limit": 2,
+        "decision time": 1
+       },
+       "could_start": true,
+       "days_asked": 21,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      }
+     ]
+    },
+    "hpc": {
+     "evaluated": 89707520,
+     "seen": 2990220
+    },
+    "stock": {
+     "mode": "reorder",
+     "n_charges": 277,
+     "n_stockouts": 77,
+     "n_capped": 0,
+     "n_stockouts_wait_gt1d": 77,
+     "days_waited": 1203.91,
+     "wait_mean_d": 15.64,
+     "wait_p90_d": 29.98,
+     "n_stockouts_first90": 14,
+     "n_stockouts_after90": 63,
+     "days_waited_after90": 988.64,
+     "n_episodes": 27,
+     "charges_short_frac": 0.278,
+     "stock_usd": 88445.99,
+     "bought_usd": 88445.99,
+     "left_usd": 24184.76,
+     "n_orders": 104
+    }
+   },
+   "onr_cu": {
+    "budget": null,
+    "spent": 119207.97,
+    "best_new": 0.6834851322347272,
+    "curve_new": [
+     [
+      184.483,
+      62005.59,
+      0.1297
+     ],
+     [
+      311.296,
+      69909.26,
+      0.6835
+     ],
+     [
+      370.472,
+      75471.02,
+      0.6835
+     ],
+     [
+      538.785,
+      101425.51,
+      0.6835
+     ]
+    ],
+    "spend_curve": [
+     [
+      0,
+      52248.55
+     ],
+     [
+      7,
+      52708.93
+     ],
+     [
+      14,
+      52708.93
+     ],
+     [
+      21,
+      53004.45
+     ],
+     [
+      28,
+      53004.45
+     ],
+     [
+      35,
+      53004.45
+     ],
+     [
+      42,
+      53004.45
+     ],
+     [
+      49,
+      56547.38
+     ],
+     [
+      56,
+      56547.38
+     ],
+     [
+      63,
+      56843.86
+     ],
+     [
+      70,
+      56843.86
+     ],
+     [
+      77,
+      56843.86
+     ],
+     [
+      84,
+      56843.86
+     ],
+     [
+      91,
+      56843.86
+     ],
+     [
+      98,
+      57237.58
+     ],
+     [
+      105,
+      57237.58
+     ],
+     [
+      112,
+      57237.58
+     ],
+     [
+      119,
+      57237.58
+     ],
+     [
+      126,
+      57365.07
+     ],
+     [
+      133,
+      57516.62
+     ],
+     [
+      140,
+      59275.61
+     ],
+     [
+      147,
+      59564.08
+     ],
+     [
+      154,
+      61345.73
+     ],
+     [
+      161,
+      61497.62
+     ],
+     [
+      168,
+      61796.52
+     ],
+     [
+      175,
+      61796.52
+     ],
+     [
+      182,
+      61982.68
+     ],
+     [
+      189,
+      62005.59
+     ],
+     [
+      196,
+      63625.3
+     ],
+     [
+      203,
+      64364.89
+     ],
+     [
+      210,
+      64364.89
+     ],
+     [
+      217,
+      64364.89
+     ],
+     [
+      224,
+      64364.89
+     ],
+     [
+      231,
+      64387.81
+     ],
+     [
+      238,
+      64841.28
+     ],
+     [
+      245,
+      64841.28
+     ],
+     [
+      252,
+      66834.85
+     ],
+     [
+      259,
+      66834.85
+     ],
+     [
+      266,
+      67126.14
+     ],
+     [
+      273,
+      67577.5
+     ],
+     [
+      280,
+      67577.5
+     ],
+     [
+      287,
+      68888.01
+     ],
+     [
+      294,
+      69041.54
+     ],
+     [
+      301,
+      69607.04
+     ],
+     [
+      308,
+      69909.26
+     ],
+     [
+      315,
+      71541.74
+     ],
+     [
+      322,
+      71541.74
+     ],
+     [
+      329,
+      71988.58
+     ],
+     [
+      336,
+      72723.41
+     ],
+     [
+      343,
+      74600.0
+     ],
+     [
+      350,
+      74903.1
+     ],
+     [
+      357,
+      74903.1
+     ],
+     [
+      364,
+      75090.46
+     ],
+     [
+      371,
+      75471.02
+     ],
+     [
+      378,
+      78230.53
+     ],
+     [
+      385,
+      78828.55
+     ],
+     [
+      392,
+      78978.55
+     ],
+     [
+      399,
+      78978.55
+     ],
+     [
+      406,
+      97168.81
+     ],
+     [
+      413,
+      97323.84
+     ],
+     [
+      420,
+      97323.84
+     ],
+     [
+      427,
+      97323.84
+     ],
+     [
+      434,
+      97629.02
+     ],
+     [
+      441,
+      97629.02
+     ],
+     [
+      448,
+      97652.41
+     ],
+     [
+      455,
+      97807.96
+     ],
+     [
+      462,
+      97807.96
+     ],
+     [
+      469,
+      97807.96
+     ],
+     [
+      476,
+      97807.96
+     ],
+     [
+      483,
+      97807.96
+     ],
+     [
+      490,
+      100231.81
+     ],
+     [
+      497,
+      100985.42
+     ],
+     [
+      504,
+      100985.42
+     ],
+     [
+      511,
+      101237.03
+     ],
+     [
+      518,
+      101237.03
+     ],
+     [
+      525,
+      101425.51
+     ],
+     [
+      532,
+      101425.51
+     ],
+     [
+      539,
+      101425.51
+     ],
+     [
+      546,
+      102935.09
+     ],
+     [
+      553,
+      103390.01
+     ],
+     [
+      560,
+      104112.99
+     ],
+     [
+      567,
+      104112.99
+     ],
+     [
+      574,
+      104421.54
+     ],
+     [
+      581,
+      104421.54
+     ],
+     [
+      588,
+      105415.34
+     ],
+     [
+      595,
+      105802.41
+     ],
+     [
+      602,
+      107816.24
+     ],
+     [
+      609,
+      108115.85
+     ],
+     [
+      616,
+      108265.85
+     ],
+     [
+      623,
+      108265.85
+     ],
+     [
+      630,
+      110011.24
+     ],
+     [
+      637,
+      110011.24
+     ],
+     [
+      644,
+      110321.54
+     ],
+     [
+      651,
+      110321.54
+     ],
+     [
+      658,
+      111844.87
+     ],
+     [
+      665,
+      113108.29
+     ],
+     [
+      672,
+      114026.13
+     ],
+     [
+      679,
+      114337.24
+     ],
+     [
+      686,
+      114337.24
+     ],
+     [
+      693,
+      114337.24
+     ],
+     [
+      700,
+      119049.2
+     ],
+     [
+      707,
+      119207.97
+     ],
+     [
+      714,
+      119207.97
+     ],
+     [
+      721,
+      119207.97
+     ],
+     [
+      728,
+      119207.97
+     ],
+     [
+      735,
+      119207.97
+     ]
+    ],
+    "spend_by": {
+     "order": 86800.14,
+     "blown_large": 16078.66,
+     "blend_ded": 6447.84,
+     "pip": 4537.61,
+     "NSL": 2170.27,
+     "tensile": 1080.0,
+     "immersion": 1018.95,
+     "corrosion": 611.21,
+     "powder": 463.3,
+     "sim_open": 0.0
+    },
+    "counters": {
+     "designed": 2817445,
+     "lots_made": 17,
+     "alloys_made": 20,
+     "alloys_printed": 17,
+     "builds_or_deposits": 26,
+     "alloys_tested": 4,
+     "tests": 4
+    },
+    "days": {
+     "T1": {
+      "day": 311.296,
+      "hit": true
+     },
+     "T2": {
+      "day": 311.296,
+      "hit": true
+     }
+    },
+    "idle": {
+     "atomizer": [
+      {
+       "start_d": 0,
+       "end_d": 46,
+       "days": 46,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 46
+       },
+       "could_start": true,
+       "days_asked": 46,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.043,
+       "flag": false
+      },
+      {
+       "start_d": 166,
+       "end_d": 179,
+       "days": 13,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 13
+       },
+       "could_start": true,
+       "days_asked": 13,
+       "days_nothing_proposed": 0,
+       "pending_median": 7.0,
+       "station_busy_frac": 0.064,
+       "flag": false
+      },
+      {
+       "start_d": 187,
+       "end_d": 200,
+       "days": 13,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 13
+       },
+       "could_start": true,
+       "days_asked": 13,
+       "days_nothing_proposed": 0,
+       "pending_median": 6.0,
+       "station_busy_frac": 0.08,
+       "flag": false
+      },
+      {
+       "start_d": 229,
+       "end_d": 263,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": true,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.074,
+       "flag": false
+      },
+      {
+       "start_d": 285,
+       "end_d": 298,
+       "days": 13,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 13
+       },
+       "could_start": true,
+       "days_asked": 13,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.066,
+       "flag": false
+      },
+      {
+       "start_d": 320,
+       "end_d": 354,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": true,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.077,
+       "flag": false
+      },
+      {
+       "start_d": 404,
+       "end_d": 424,
+       "days": 20,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 20
+       },
+       "could_start": true,
+       "days_asked": 20,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.018,
+       "flag": false
+      },
+      {
+       "start_d": 446,
+       "end_d": 459,
+       "days": 13,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 13
+       },
+       "could_start": true,
+       "days_asked": 13,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.073,
+       "flag": false
+      },
+      {
+       "start_d": 481,
+       "end_d": 515,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": true,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.042,
+       "flag": false
+      },
+      {
+       "start_d": 530,
+       "end_d": 543,
+       "days": 13,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 13
+       },
+       "could_start": true,
+       "days_asked": 13,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.064,
+       "flag": false
+      },
+      {
+       "start_d": 544,
+       "end_d": 599,
+       "days": 55,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 55
+       },
+       "could_start": true,
+       "days_asked": 55,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.061,
+       "flag": false
+      },
+      {
+       "start_d": 621,
+       "end_d": 634,
+       "days": 13,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 13
+       },
+       "could_start": true,
+       "days_asked": 13,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.08,
+       "flag": false
+      },
+      {
+       "start_d": 656,
+       "end_d": 676,
+       "days": 20,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 20
+       },
+       "could_start": true,
+       "days_asked": 20,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.084,
+       "flag": false
+      },
+      {
+       "start_d": 698,
+       "end_d": 711,
+       "days": 13,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 13
+       },
+       "could_start": true,
+       "days_asked": 13,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.066,
+       "flag": false
+      }
+     ],
+     "fab": [
+      {
+       "start_d": 0,
+       "end_d": 15,
+       "days": 15,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 15
+       },
+       "could_start": false,
+       "days_asked": 15,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 16,
+       "end_d": 57,
+       "days": 41,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 41
+       },
+       "could_start": true,
+       "days_asked": 41,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 58,
+       "end_d": 92,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": false,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 8.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 93,
+       "end_d": 127,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": false,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 7.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 128,
+       "end_d": 142,
+       "days": 14,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 14
+       },
+       "could_start": false,
+       "days_asked": 14,
+       "days_nothing_proposed": 0,
+       "pending_median": 7.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 143,
+       "end_d": 162,
+       "days": 19,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 19
+       },
+       "could_start": false,
+       "days_asked": 19,
+       "days_nothing_proposed": 0,
+       "pending_median": 7.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 163,
+       "end_d": 197,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": false,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 6.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 199,
+       "end_d": 232,
+       "days": 33,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 33
+       },
+       "could_start": false,
+       "days_asked": 33,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 233,
+       "end_d": 261,
+       "days": 28,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 28
+       },
+       "could_start": false,
+       "days_asked": 28,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 268,
+       "end_d": 302,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": false,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 303,
+       "end_d": 324,
+       "days": 21,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 21
+       },
+       "could_start": false,
+       "days_asked": 21,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 325,
+       "end_d": 337,
+       "days": 12,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 12
+       },
+       "could_start": false,
+       "days_asked": 12,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 338,
+       "end_d": 372,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": false,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 373,
+       "end_d": 380,
+       "days": 7,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 7
+       },
+       "could_start": false,
+       "days_asked": 7,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 381,
+       "end_d": 421,
+       "days": 40,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 40
+       },
+       "could_start": true,
+       "days_asked": 40,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 422,
+       "end_d": 436,
+       "days": 14,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 14
+       },
+       "could_start": false,
+       "days_asked": 14,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 437,
+       "end_d": 456,
+       "days": 19,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 19
+       },
+       "could_start": false,
+       "days_asked": 19,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 457,
+       "end_d": 491,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": false,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 493,
+       "end_d": 526,
+       "days": 33,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 33
+       },
+       "could_start": false,
+       "days_asked": 33,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 527,
+       "end_d": 548,
+       "days": 21,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 21
+       },
+       "could_start": false,
+       "days_asked": 21,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 549,
+       "end_d": 561,
+       "days": 12,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 12
+       },
+       "could_start": false,
+       "days_asked": 12,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 562,
+       "end_d": 596,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": false,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 597,
+       "end_d": 604,
+       "days": 7,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 7
+       },
+       "could_start": false,
+       "days_asked": 7,
+       "days_nothing_proposed": 0,
+       "pending_median": 4.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 605,
+       "end_d": 638,
+       "days": 33,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 33
+       },
+       "could_start": false,
+       "days_asked": 33,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 639,
+       "end_d": 660,
+       "days": 21,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 21
+       },
+       "could_start": false,
+       "days_asked": 21,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 661,
+       "end_d": 673,
+       "days": 12,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 12
+       },
+       "could_start": false,
+       "days_asked": 12,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 674,
+       "end_d": 708,
+       "days": 34,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 34
+       },
+       "could_start": false,
+       "days_asked": 34,
+       "days_nothing_proposed": 0,
+       "pending_median": 3.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 709,
+       "end_d": 716,
+       "days": 7,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 7
+       },
+       "could_start": false,
+       "days_asked": 7,
+       "days_nothing_proposed": 0,
+       "pending_median": 2.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      },
+      {
+       "start_d": 717,
+       "end_d": 731,
+       "days": 14,
+       "cause": "capacity",
+       "causes": {
+        "capacity": 13,
+        "policy waiting (results in flight)": 1
+       },
+       "could_start": false,
+       "days_asked": 13,
+       "days_nothing_proposed": 0,
+       "pending_median": 1.0,
+       "station_busy_frac": 0.0,
+       "flag": false
+      }
+     ]
+    },
+    "hpc": {
+     "evaluated": 89707520,
+     "seen": 2817432
+    },
+    "stock": {
+     "mode": "reorder",
+     "n_charges": 46,
+     "n_stockouts": 25,
+     "n_capped": 0,
+     "n_stockouts_wait_gt1d": 25,
+     "days_waited": 459.56,
+     "wait_mean_d": 18.38,
+     "wait_p90_d": 41.81,
+     "n_stockouts_first90": 11,
+     "n_stockouts_after90": 14,
+     "days_waited_after90": 103.6,
+     "n_episodes": 35,
+     "charges_short_frac": 0.5435,
+     "stock_usd": 86800.14,
+     "bought_usd": 86800.14,
+     "left_usd": 13053.92,
+     "n_orders": 82
+    }
+   }
+  },
+  "build": {},
+  "station_online": {},
+  "cell_h": null,
+  "full_h": null,
+  "room_h": null,
+  "atom": {
+   "switch_h": null,
+   "cycle": {
+    "flaime_al": null,
+    "onr_cu": null,
+    "changeover_h": 1.5
+   },
+   "runs": 548,
+   "runs_by": {
+    "flaime_al": 448,
+    "onr_cu": 100
+   }
+  },
+  "used": {},
+  "money": {
+   "limited": false
+  },
+  "hpc": {
+   "cores": 256,
+   "per_day": null,
+   "add_per_day": 4096.0,
+   "keep": 8192
+  },
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "commit": "24395debb1ed066af756d29528ebade9374f7243"
+ },
+ "arm_stats": {
+  "auto|flaime_al|T1": {
+   "n": 16,
+   "hit": 16,
+   "median": 197.4
+  },
+  "auto|flaime_al|T2": {
+   "n": 16,
+   "hit": 16,
+   "median": 197.4
+  },
+  "auto|onr_cu|T1": {
+   "n": 16,
+   "hit": 16,
+   "median": 309.811
+  },
+  "auto|onr_cu|T2": {
+   "n": 16,
+   "hit": 16,
+   "median": 310.366
+  },
+  "conv|flaime_al|T1": {
+   "n": 16,
+   "hit": 16,
+   "median": 232.4
+  },
+  "conv|flaime_al|T2": {
+   "n": 16,
+   "hit": 16,
+   "median": 267.65
+  },
+  "conv|onr_cu|T1": {
+   "n": 16,
+   "hit": 14,
+   "median": 348.991
+  },
+  "conv|onr_cu|T2": {
+   "n": 16,
+   "hit": 10,
+   "median": 418.968
+  }
+ },
+ "horizon_days": 730.0
+}

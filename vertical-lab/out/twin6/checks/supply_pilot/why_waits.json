@@ -1,0 +1,372 @@
+{
+ "what": "every stock wait of the supply pilot's four runs (pilot.jsonl), by where the charge was drawn and what set its wait; waits in days. Everything is simulated.",
+ "runs": [
+  {
+   "run_id": "r6b_vertical_parallel_fast_lean_s0_hpc1_d365",
+   "lab": "vertical",
+   "supply": 0.0,
+   "n_stockouts": {
+    "flaime_al": 1165,
+    "onr_cu": 145
+   },
+   "by": {
+    "flaime_al": {
+     "lot charge, a fresh order": {
+      "n": 345,
+      "over_28d": 282,
+      "over_56d": 178,
+      "over_90d": 82,
+      "max_d": 313.1
+     },
+     "lot charge, an open order": {
+      "n": 357,
+      "over_28d": 153,
+      "over_56d": 121,
+      "over_90d": 37,
+      "max_d": 143.1
+     },
+     "print (build plate), a fresh order": {
+      "n": 360,
+      "over_28d": 96,
+      "over_56d": 6,
+      "over_90d": 0,
+      "max_d": 64.3
+     },
+     "redo cup, a fresh order": {
+      "n": 35,
+      "over_28d": 23,
+      "over_56d": 8,
+      "over_90d": 3,
+      "max_d": 124.6
+     },
+     "redo cup, an open order": {
+      "n": 68,
+      "over_28d": 17,
+      "over_56d": 7,
+      "over_90d": 1,
+      "max_d": 96.4
+     }
+    },
+    "onr_cu": {
+     "lot charge, a fresh order": {
+      "n": 103,
+      "over_28d": 102,
+      "over_56d": 85,
+      "over_90d": 43,
+      "max_d": 346.0
+     },
+     "lot charge, an open order": {
+      "n": 3,
+      "over_28d": 3,
+      "over_56d": 3,
+      "over_90d": 3,
+      "max_d": 124.3
+     },
+     "redo cup, a fresh order": {
+      "n": 13,
+      "over_28d": 13,
+      "over_56d": 10,
+      "over_90d": 4,
+      "max_d": 231.9
+     },
+     "redo cup, an open order": {
+      "n": 11,
+      "over_28d": 10,
+      "over_56d": 3,
+      "over_90d": 0,
+      "max_d": 76.4
+     },
+     "small DED (substrates), a fresh order": {
+      "n": 15,
+      "over_28d": 1,
+      "over_56d": 0,
+      "over_90d": 0,
+      "max_d": 36.2
+     }
+    }
+   },
+   "fresh_over_90d_set_by": {
+    "flaime_al": {
+     "cc_plate": 79,
+     "crucible_coated": 3,
+     "si_lump": 1,
+     "al_zr10": 1,
+     "al_cr20": 1
+    },
+    "onr_cu": {
+     "cc_plate": 30,
+     "bn_nozzle": 16,
+     "mn_flake": 1
+    }
+   }
+  },
+  {
+   "run_id": "r6b_vertical_parallel_fast_lean_s0_hpc1_supply28_d365",
+   "lab": "vertical",
+   "supply": 28.0,
+   "n_stockouts": {
+    "flaime_al": 294,
+    "onr_cu": 62
+   },
+   "by": {
+    "flaime_al": {
+     "lot charge, a fresh order": {
+      "n": 107,
+      "over_28d": 97,
+      "over_56d": 57,
+      "over_90d": 27,
+      "max_d": 220.8
+     },
+     "lot charge, an open order": {
+      "n": 103,
+      "over_28d": 10,
+      "over_56d": 0,
+      "over_90d": 0,
+      "max_d": 55.7
+     },
+     "print (build plate), a fresh order": {
+      "n": 59,
+      "over_28d": 14,
+      "over_56d": 1,
+      "over_90d": 0,
+      "max_d": 65.3
+     },
+     "redo cup, a fresh order": {
+      "n": 10,
+      "over_28d": 9,
+      "over_56d": 4,
+      "over_90d": 2,
+      "max_d": 103.8
+     },
+     "redo cup, an open order": {
+      "n": 15,
+      "over_28d": 1,
+      "over_56d": 0,
+      "over_90d": 0,
+      "max_d": 30.6
+     }
+    },
+    "onr_cu": {
+     "lot charge, a fresh order": {
+      "n": 38,
+      "over_28d": 38,
+      "over_56d": 34,
+      "over_90d": 18,
+      "max_d": 226.5
+     },
+     "redo cup, a fresh order": {
+      "n": 7,
+      "over_28d": 6,
+      "over_56d": 6,
+      "over_90d": 3,
+      "max_d": 276.9
+     },
+     "redo cup, an open order": {
+      "n": 5,
+      "over_28d": 5,
+      "over_56d": 3,
+      "over_90d": 0,
+      "max_d": 63.0
+     },
+     "small DED (substrates), a fresh order": {
+      "n": 12,
+      "over_28d": 1,
+      "over_56d": 0,
+      "over_90d": 0,
+      "max_d": 37.6
+     }
+    }
+   },
+   "fresh_over_90d_set_by": {
+    "onr_cu": {
+     "cc_plate": 12,
+     "bn_nozzle": 9
+    },
+    "flaime_al": {
+     "cc_plate": 29
+    }
+   }
+  },
+  {
+   "run_id": "r6b_conventional_external_fast_lean_s0_hpc1_d365",
+   "lab": "conventional",
+   "supply": 0.0,
+   "n_stockouts": {
+    "flaime_al": 133,
+    "onr_cu": 34
+   },
+   "by": {
+    "flaime_al": {
+     "lot charge, a fresh order": {
+      "n": 34,
+      "over_28d": 30,
+      "over_56d": 22,
+      "over_90d": 9,
+      "max_d": 179.4
+     },
+     "lot charge, an open order": {
+      "n": 48,
+      "over_28d": 32,
+      "over_56d": 16,
+      "over_90d": 7,
+      "max_d": 168.3
+     },
+     "print (build plate), a fresh order": {
+      "n": 40,
+      "over_28d": 7,
+      "over_56d": 0,
+      "over_90d": 0,
+      "max_d": 51.5
+     },
+     "redo cup, a fresh order": {
+      "n": 5,
+      "over_28d": 3,
+      "over_56d": 1,
+      "over_90d": 0,
+      "max_d": 70.2
+     },
+     "redo cup, an open order": {
+      "n": 6,
+      "over_28d": 2,
+      "over_56d": 1,
+      "over_90d": 0,
+      "max_d": 76.1
+     }
+    },
+    "onr_cu": {
+     "lot charge, a fresh order": {
+      "n": 24,
+      "over_28d": 24,
+      "over_56d": 19,
+      "over_90d": 11,
+      "max_d": 276.9
+     },
+     "lot charge, an open order": {
+      "n": 3,
+      "over_28d": 3,
+      "over_56d": 3,
+      "over_90d": 2,
+      "max_d": 120.2
+     },
+     "redo cup, a fresh order": {
+      "n": 2,
+      "over_28d": 2,
+      "over_56d": 2,
+      "over_90d": 1,
+      "max_d": 218.0
+     },
+     "redo cup, an open order": {
+      "n": 2,
+      "over_28d": 2,
+      "over_56d": 2,
+      "over_90d": 1,
+      "max_d": 176.1
+     },
+     "small DED (substrates), a fresh order": {
+      "n": 3,
+      "over_28d": 0,
+      "over_56d": 0,
+      "over_90d": 0,
+      "max_d": 8.1
+     }
+    }
+   },
+   "fresh_over_90d_set_by": {
+    "flaime_al": {
+     "cc_plate": 9
+    },
+    "onr_cu": {
+     "bn_nozzle": 7,
+     "cc_plate": 5
+    }
+   }
+  },
+  {
+   "run_id": "r6b_conventional_external_fast_lean_s0_hpc1_supply28_d365",
+   "lab": "conventional",
+   "supply": 28.0,
+   "n_stockouts": {
+    "flaime_al": 137,
+    "onr_cu": 24
+   },
+   "by": {
+    "flaime_al": {
+     "lot charge, a fresh order": {
+      "n": 40,
+      "over_28d": 34,
+      "over_56d": 23,
+      "over_90d": 11,
+      "max_d": 248.6
+     },
+     "lot charge, an open order": {
+      "n": 40,
+      "over_28d": 10,
+      "over_56d": 0,
+      "over_90d": 0,
+      "max_d": 34.7
+     },
+     "print (build plate), a fresh order": {
+      "n": 50,
+      "over_28d": 8,
+      "over_56d": 0,
+      "over_90d": 0,
+      "max_d": 55.0
+     },
+     "redo cup, a fresh order": {
+      "n": 1,
+      "over_28d": 1,
+      "over_56d": 1,
+      "over_90d": 1,
+      "max_d": 100.2
+     },
+     "redo cup, an open order": {
+      "n": 6,
+      "over_28d": 1,
+      "over_56d": 1,
+      "over_90d": 0,
+      "max_d": 66.5
+     }
+    },
+    "onr_cu": {
+     "lot charge, a fresh order": {
+      "n": 19,
+      "over_28d": 19,
+      "over_56d": 12,
+      "over_90d": 5,
+      "max_d": 197.4
+     },
+     "redo cup, a fresh order": {
+      "n": 2,
+      "over_28d": 2,
+      "over_56d": 2,
+      "over_90d": 2,
+      "max_d": 100.9
+     },
+     "redo cup, an open order": {
+      "n": 1,
+      "over_28d": 1,
+      "over_56d": 0,
+      "over_90d": 0,
+      "max_d": 55.8
+     },
+     "small DED (substrates), a fresh order": {
+      "n": 2,
+      "over_28d": 0,
+      "over_56d": 0,
+      "over_90d": 0,
+      "max_d": 7.9
+     }
+    }
+   },
+   "fresh_over_90d_set_by": {
+    "onr_cu": {
+     "cc_plate": 4,
+     "bn_nozzle": 3
+    },
+    "flaime_al": {
+     "cc_plate": 12
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "about": "The lab comparison and the takeaway of the two-year cut from round 6 on (twin/video/figs6_labs.py). One entry per line, in order: id; seg (labs or takeaway); part (the card that starts with this line); text; src. Every number is a placeholder {path|format} into figs6_labs.numbers() (out/twin<R>/video/numbers_labs6.json); formats: d, w (in words), s (words from numbers()), usd (dollars in words). Every worded verdict is computed (figs6_labs.verdict and numbers()), so the lines hold for any round's rows.",
+ "lines": [
+  {
+   "id": "lab1",
+   "seg": "labs",
+   "part": "like",
+   "text": "Now the lab comparison, like for like: the same policy in both labs, on the same {labs.n_seeds|d} seeds. Each cell is the conventional lab's median day over the automated lab's, with its interval. Above one, the automated lab got there sooner.",
+   "src": "like card: the grid of T1, T2 and T3 by policy, both stocked and both lean (like6.json four_way)"
+  },
+  {
+   "id": "lab2",
+   "seg": "labs",
+   "text": "With both labs stocked, the automated lab is clearly sooner in {labs.count.stocked.T12.sooner|w} of the {labs.count.stocked.T12.cells|w} cells for the first two targets, and in {labs.count.stocked.T3.sooner|w} of {labs.count.stocked.T3.cells|w} for the third.",
+   "src": "like card: the stocked rows (figs6_labs.verdict: sooner only when the whole interval is above 1)"
+  },
+  {
+   "id": "lab3",
+   "seg": "labs",
+   "text": "With both ordering metal as they go: {labs.count.lean.T12.sooner|w} of {labs.count.lean.T12.cells|w}, and {labs.count.lean.T3.sooner|w} of {labs.count.lean.T3.cells|w}. {labs.words.rest|s}",
+   "src": "like card: the lean rows, and the key"
+  },
+  {
+   "id": "sh1",
+   "seg": "labs",
+   "part": "shared",
+   "text": "The two labs share more than the atomizer: {shared.n_roles|w} station roles, from the partners' sessions to the SEM, the immersion tanks and the people, and the automated lab's robot cell besides. A role binds when its busiest quarter is over {shared.bind_pct|d} percent busy.",
+   "src": "shared card: every role's busiest quarter in each lab (like6.json arms.<arm>.shared; notes 13.6)"
+  },
+  {
+   "id": "sh2",
+   "seg": "labs",
+   "text": "With BOFN and both stocked, the automated lab is bound by {shared.auto_words|s}. The conventional lab is bound by {shared.conv_words|s}.",
+   "src": "shared card: the binding roles of the replayed arms, and of any arm below"
+  },
+  {
+   "id": "mon1",
+   "seg": "labs",
+   "part": "money",
+   "text": "Money is tracked, not limited, in both labs, and nothing tells a lab to stop. By day {money.horizon|d}, with BOFN and both stocked, the automated lab's campaigns have spent {money.auto.camp_end|usd}, and the lab itself {money.auto.lab_end|usd}, most of it equipment. The conventional lab's campaigns spent {money.conv.camp_end|usd}.",
+   "src": "money card: each lab's cumulative spending by category (like6.json arms.<arm>.spend), no budget line"
+  },
+  {
+   "id": "mon2",
+   "seg": "labs",
+   "text": "With fixed costs from the day each item is online, a new aluminium alloy costs about {money.per_alloy.auto.flaime_al|usd} in the automated lab and {money.per_alloy.conv.flaime_al|usd} in the conventional lab. A copper alloy, {money.per_alloy.auto.onr_cu|usd} and {money.per_alloy.conv.onr_cu|usd}.",
+   "src": "money card: per new alloy (like6.json economics.arms.<arm>.<campaign>.per_alloy_median)"
+  },
+  {
+   "id": "why1",
+   "seg": "labs",
+   "part": "idle",
+   "text": "Why each lab waits. At its pacing stations, the automated lab's idle days are mostly {idle.auto.words|s}; the conventional lab's, {idle.conv.words|s}. {idle.money_words|s}",
+   "src": "idle card: idle days by cause at the pacing stations (like6.json arms.<arm>.idle; notes 13.7)"
+  },
+  {
+   "id": "later1",
+   "seg": "labs",
+   "part": "later",
+   "text": "Two parts are placeholders until later tiers. How much the people's decision windows matter: {later.decisions_words|s}. And the purchasing look-back: with BOFN and both stocked, about {later.lookback.unavoidable_auto|d} item-weeks of shortage in the automated lab could not be avoided by any order placed on day zero, and {later.lookback.unavoidable_conv|d} in the conventional lab.",
+   "src": "later card: the two placeholders (like6.json decisions_sensitivity, not there yet; lookback)"
+  },
+  {
+   "id": "take1",
+   "seg": "takeaway",
+   "text": "So, from {basis.short|s}. Like for like and both stocked, the automated lab was clearly sooner in {labs.count.stocked.T12.sooner|w} of {labs.count.stocked.T12.cells|w} cells to the first two targets, and {labs.count.stocked.T3.sooner|w} of {labs.count.stocked.T3.cells|w} to the third.",
+   "src": "takeaway, first block"
+  },
+  {
+   "id": "take2",
+   "seg": "takeaway",
+   "text": "What binds is stations and people: in the automated lab, {shared.auto_words|s}. {idle.money_words|s}",
+   "src": "takeaway, second block"
+  },
+  {
+   "id": "take3",
+   "seg": "takeaway",
+   "text": "Money is tracked, not limited. Per new aluminium alloy, with fixed costs, about {money.per_alloy.auto.flaime_al|usd} in the automated lab and {money.per_alloy.conv.flaime_al|usd} in the conventional lab.",
+   "src": "takeaway, third block"
+  }
+ ]
+}

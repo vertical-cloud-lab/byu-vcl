@@ -1,0 +1,373 @@
+{
+ "what": "the supply limit (twin/round6b.py SUPPLY) on one seed: heuristic + funnel, lean stock, seed 0, 365 days, HPC scale 1, all five Dec 4 switches on; off = no supply limit, on = supply=28 (an open order more than 28 days out, or the item's quoted lead if longer, holds a lot or a blend screen back). Everything is simulated.",
+ "runs": [
+  {
+   "run_id": "r6b_vertical_parallel_fast_lean_s0_hpc1_supply28_d365",
+   "lab": "vertical",
+   "supply": 28.0,
+   "cpu": 23.3,
+   "supply_on": true,
+   "campaigns": {
+    "flaime_al": {
+     "best_new": 0.46092219500243314,
+     "n_lots": 81,
+     "n_builds": 54,
+     "n_new_alloys": 29,
+     "to_T": {
+      "T1": 287.442,
+      "T2": null
+     },
+     "own_usd": {
+      "stock": 52000.39,
+      "consumables": 20606.46,
+      "partners_services": 4189.14,
+      "stages": 0
+     },
+     "stock": {
+      "n_charges": 301,
+      "n_stockouts": 294,
+      "wait_mean_d": 40.3,
+      "wait_p90_d": 86.79,
+      "days_waited": 11847.25,
+      "waits_over_28d": 131,
+      "waits_over_90d": 29,
+      "longest_wait_d": 220.82,
+      "longest_admitted_d": 348.08,
+      "longest_items": [
+       "al_bar_hp",
+       "argon",
+       "cc_plate",
+       "crucible_coated",
+       "mg_turnings",
+       "si_lump"
+      ]
+     },
+     "latest_start_after_end_d": 206.2,
+     "bookings_past_end": 2036,
+     "queue_refused": {},
+     "supply_refused": {
+      "powder": 3697
+     }
+    },
+    "onr_cu": {
+     "best_new": 0.6949592576837667,
+     "n_lots": 16,
+     "n_builds": 26,
+     "n_new_alloys": 4,
+     "to_T": {
+      "T1": 363.562,
+      "T2": 363.562
+     },
+     "own_usd": {
+      "stock": 82945.69,
+      "consumables": 8378.19,
+      "partners_services": 3066.84,
+      "stages": 728.51
+     },
+     "stock": {
+      "n_charges": 77,
+      "n_stockouts": 62,
+      "wait_mean_d": 75.27,
+      "wait_p90_d": 132.3,
+      "days_waited": 4666.8,
+      "waits_over_28d": 50,
+      "waits_over_90d": 21,
+      "longest_wait_d": 276.91,
+      "longest_admitted_d": 268.85,
+      "longest_items": [
+       "bn_nozzle",
+       "cc_plate"
+      ]
+     },
+     "latest_start_after_end_d": 236.2,
+     "bookings_past_end": 410,
+     "queue_refused": {},
+     "supply_refused": {
+      "powder": 1874
+     }
+    }
+   },
+   "twin_tree": "5b03845fcdbb5a5d91fb27c979f755bdb8b55c5b",
+   "twin_dirty": false
+  },
+  {
+   "run_id": "r6b_vertical_parallel_fast_lean_s0_hpc1_d365",
+   "lab": "vertical",
+   "supply": 0.0,
+   "cpu": 37.3,
+   "supply_on": false,
+   "campaigns": {
+    "flaime_al": {
+     "best_new": 0.7028147631100133,
+     "n_lots": 419,
+     "n_builds": 291,
+     "n_new_alloys": 147,
+     "to_T": {
+      "T1": 182.65,
+      "T2": 191.644
+     },
+     "own_usd": {
+      "stock": 207996.05,
+      "consumables": 101998.57,
+      "partners_services": 11493.28,
+      "stages": 0
+     },
+     "stock": {
+      "n_charges": 1171,
+      "n_stockouts": 1165,
+      "wait_mean_d": 40.19,
+      "wait_p90_d": 91.65,
+      "days_waited": 46825.0,
+      "waits_over_28d": 571,
+      "waits_over_90d": 123,
+      "longest_wait_d": 313.15,
+      "longest_admitted_d": 351.08,
+      "longest_items": [
+       "al_bar_hp",
+       "argon",
+       "cc_plate",
+       "crucible_coated",
+       "si_lump"
+      ]
+     },
+     "latest_start_after_end_d": 299.7,
+     "bookings_past_end": 4906,
+     "queue_refused": {},
+     "supply_refused": {}
+    },
+    "onr_cu": {
+     "best_new": 0.0,
+     "n_lots": 23,
+     "n_builds": 30,
+     "n_new_alloys": 2,
+     "to_T": {
+      "T1": null,
+      "T2": null
+     },
+     "own_usd": {
+      "stock": 224045.46,
+      "consumables": 8465.8,
+      "partners_services": 4905.18,
+      "stages": 0
+     },
+     "stock": {
+      "n_charges": 165,
+      "n_stockouts": 145,
+      "wait_mean_d": 81.83,
+      "wait_p90_d": 144.3,
+      "days_waited": 11865.11,
+      "waits_over_28d": 129,
+      "waits_over_90d": 50,
+      "longest_wait_d": 346.0,
+      "longest_admitted_d": 316.42,
+      "longest_items": [
+       "al_shot",
+       "argon",
+       "bn_nozzle",
+       "cc_plate",
+       "crucible_coated",
+       "cu_ofe_bar",
+       "fe_powder",
+       "ni_pellet"
+      ]
+     },
+     "latest_start_after_end_d": 298.2,
+     "bookings_past_end": 1486,
+     "queue_refused": {
+      "small_ded": 22
+     },
+     "supply_refused": {}
+    }
+   },
+   "twin_tree": "5b03845fcdbb5a5d91fb27c979f755bdb8b55c5b",
+   "twin_dirty": false
+  },
+  {
+   "run_id": "r6b_conventional_external_fast_lean_s0_hpc1_d365",
+   "lab": "conventional",
+   "supply": 0.0,
+   "cpu": 15.2,
+   "supply_on": false,
+   "campaigns": {
+    "flaime_al": {
+     "best_new": 0.5276780738936858,
+     "n_lots": 65,
+     "n_builds": 35,
+     "n_new_alloys": 24,
+     "to_T": {
+      "T1": 176.442,
+      "T2": null
+     },
+     "own_usd": {
+      "stock": 20030.12,
+      "consumables": 4080.0,
+      "partners_services": 53754.84,
+      "stages": 0
+     },
+     "stock": {
+      "n_charges": 142,
+      "n_stockouts": 133,
+      "wait_mean_d": 45.64,
+      "wait_p90_d": 93.95,
+      "days_waited": 6070.26,
+      "waits_over_28d": 74,
+      "waits_over_90d": 16,
+      "longest_wait_d": 179.41,
+      "longest_admitted_d": 355.25,
+      "longest_items": [
+       "al_bar_hp",
+       "argon",
+       "cc_plate",
+       "crucible_coated",
+       "si_lump"
+      ]
+     },
+     "latest_start_after_end_d": 175.3,
+     "bookings_past_end": 358,
+     "queue_refused": {
+      "powder": 19
+     },
+     "supply_refused": {}
+    },
+    "onr_cu": {
+     "best_new": 0.0,
+     "n_lots": 14,
+     "n_builds": 7,
+     "n_new_alloys": 1,
+     "to_T": {
+      "T1": null,
+      "T2": null
+     },
+     "own_usd": {
+      "stock": 55481.29,
+      "consumables": 255.0,
+      "partners_services": 8724.89,
+      "stages": 0
+     },
+     "stock": {
+      "n_charges": 39,
+      "n_stockouts": 34,
+      "wait_mean_d": 93.09,
+      "wait_p90_d": 163.78,
+      "days_waited": 3165.19,
+      "waits_over_28d": 31,
+      "waits_over_90d": 15,
+      "longest_wait_d": 276.91,
+      "longest_admitted_d": 108.46,
+      "longest_items": [
+       "al_shot",
+       "argon",
+       "bn_nozzle",
+       "cc_plate",
+       "crucible_coated",
+       "cu_ofe_bar"
+      ]
+     },
+     "latest_start_after_end_d": 139.4,
+     "bookings_past_end": 192,
+     "queue_refused": {},
+     "supply_refused": {}
+    }
+   },
+   "twin_tree": "5b03845fcdbb5a5d91fb27c979f755bdb8b55c5b",
+   "twin_dirty": false
+  },
+  {
+   "run_id": "r6b_conventional_external_fast_lean_s0_hpc1_supply28_d365",
+   "lab": "conventional",
+   "supply": 28.0,
+   "cpu": 12.3,
+   "supply_on": true,
+   "campaigns": {
+    "flaime_al": {
+     "best_new": 0.5276765381933413,
+     "n_lots": 70,
+     "n_builds": 41,
+     "n_new_alloys": 26,
+     "to_T": {
+      "T1": 185.4,
+      "T2": null
+     },
+     "own_usd": {
+      "stock": 20266.46,
+      "consumables": 4800.0,
+      "partners_services": 72848.14,
+      "stages": 0
+     },
+     "stock": {
+      "n_charges": 145,
+      "n_stockouts": 137,
+      "wait_mean_d": 38.8,
+      "wait_p90_d": 86.19,
+      "days_waited": 5315.61,
+      "waits_over_28d": 54,
+      "waits_over_90d": 12,
+      "longest_wait_d": 248.56,
+      "longest_admitted_d": 154.54,
+      "longest_items": [
+       "al_ni20",
+       "argon",
+       "cc_plate",
+       "crucible_coated",
+       "si_lump"
+      ]
+     },
+     "latest_start_after_end_d": 114.3,
+     "bookings_past_end": 270,
+     "queue_refused": {
+      "print": 14
+     },
+     "supply_refused": {
+      "powder": 216
+     }
+    },
+    "onr_cu": {
+     "best_new": 0.3664322187271218,
+     "n_lots": 15,
+     "n_builds": 7,
+     "n_new_alloys": 1,
+     "to_T": {
+      "T1": null,
+      "T2": null
+     },
+     "own_usd": {
+      "stock": 38787.73,
+      "consumables": 255.0,
+      "partners_services": 6992.24,
+      "stages": 0
+     },
+     "stock": {
+      "n_charges": 30,
+      "n_stockouts": 24,
+      "wait_mean_d": 72.4,
+      "wait_p90_d": 111.37,
+      "days_waited": 1737.61,
+      "waits_over_28d": 22,
+      "waits_over_90d": 7,
+      "longest_wait_d": 197.42,
+      "longest_admitted_d": 231.38,
+      "longest_items": [
+       "al_shot",
+       "argon",
+       "bn_nozzle",
+       "cc_plate",
+       "crucible_coated",
+       "cu_ofe_bar",
+       "fe_powder",
+       "ni_pellet"
+      ]
+     },
+     "latest_start_after_end_d": 76.3,
+     "bookings_past_end": 58,
+     "queue_refused": {},
+     "supply_refused": {
+      "powder": 441
+     }
+    }
+   },
+   "twin_tree": "5b03845fcdbb5a5d91fb27c979f755bdb8b55c5b",
+   "twin_dirty": false
+  }
+ ],
+ "table_md": "# The supply limit: a one-seed pilot\n\nMade by `run_pilot.py` beside this file (the rows are `pilot.jsonl`; twin tree 5b03845). The heuristic (aluminium) and funnel (copper), **lean stock**, seed 0, one year at HPC scale 1, all five Dec 4 switches on (round 6b, as tier 1b runs), without and with the supply limit (`supply=28`, twin/round6b.py `SUPPLY`). Each cell is without \u2192 with. One seed of the cheap policies is a preview, not a result. Everything is simulated.\n\n| Lab | Campaign | Charges that waited for stock, > 28 d / > 90 d | Longest wait, d (day charged) | Latest booking, days after the year | First target (T1), day | Higher target (T2), day | Lots | New alloys tested | Own spend | Refused by the limit |\n|---|---|---|---|---|---|---|---|---|---|---|\n| automated | aluminium | 571 / 123 \u2192 131 / 29 | 313 (351) \u2192 221 (348) | 300 \u2192 206 | 183 \u2192 287 | 192 \u2192 not in the year | 419 \u2192 81 | 147 \u2192 29 | $321k \u2192 $77k | 3697 |\n| automated | copper | 129 / 50 \u2192 50 / 21 | 346 (316) \u2192 277 (269) | 298 \u2192 236 | not in the year \u2192 364 | not in the year \u2192 364 | 23 \u2192 16 | 2 \u2192 4 | $237k \u2192 $94k | 1874 |\n| conventional | aluminium | 74 / 16 \u2192 54 / 12 | 179 (355) \u2192 249 (155) | 175 \u2192 114 | 176 \u2192 185 | not in the year \u2192 not in the year | 65 \u2192 70 | 24 \u2192 26 | $78k \u2192 $98k | 216 |\n| conventional | copper | 31 / 15 \u2192 22 / 7 | 277 (108) \u2192 197 (231) | 139 \u2192 76 | not in the year \u2192 not in the year | not in the year \u2192 not in the year | 14 \u2192 15 | 1 \u2192 1 | $64k \u2192 $46k | 441 |\n\n**Where the waits over 90 days come from** (`why_waits.py`, `why_waits.json`: the same four runs, every charge that waited labelled by where it was drawn and by what set its wait).\n\n| Lab | Campaign | Lots behind an open order | Lots on their own fresh order | Redo cups | Longest a lot waited behind an open order, d |\n|---|---|---|---|---|---|\n| automated | aluminium | 37 \u2192 0 | 82 \u2192 27 | 4 \u2192 2 | 143 \u2192 56 |\n| automated | copper | 3 \u2192 0 | 43 \u2192 18 | 4 \u2192 3 | 124 \u2192 - |\n| conventional | aluminium | 7 \u2192 0 | 9 \u2192 11 | 0 \u2192 1 | 168 \u2192 35 |\n| conventional | copper | 2 \u2192 0 | 11 \u2192 5 | 2 \u2192 2 | 120 \u2192 - |\n\n**What it changes.** The limit does what it says for a lot that would queue behind an order already open:\nwith it, no lot waits more than 56 days for metal that is on order (the atomizer plates' quoted lead; without it, up\nto 143 days in the automated lab and 168 in the conventional one), and the policies are told \"capacity\" 216 to 3,697\ntimes a campaign instead. Charges that wait more than 90 days fall by half or more in three of the four campaigns,\nand the latest booking comes 61 to 94 days earlier. It does not end waits of months. Every wait over 90 days that is\nleft is set by a fresh order, the lab's own new order at a random lead, which the limit never refuses (mostly the\natomizer plates, quoted at 56 days with a geometric spread of 1.8, and copper's hBN nozzles), or by a redo's new cup\nafter a failed run, which it does not probe. So the year still books work 76 to 236 days past its end.\n\nIn the automated lab it costs aluminium most of its year: 419 lots become 81, 147 new alloys tested become 29, and\nthe first target comes on day 287 instead of 183 while the higher one (day 192 without the limit) is not reached.\nWithout the limit, 702 of that campaign's lot charges waited for stock and enough of them still ran in the year to\nreach both targets. Round 5's lean rule (`Stores.ensure`), which the limit's probe mirrors, readies a charge at the\nearliest open order's arrival even when earlier charges have spoken for that order, which is generous to the run\nwithout the limit. Copper reaches both targets on day 364 with the limit and neither without: one day from the end,\non one seed. The conventional lab barely moves: aluminium makes 65 lots, then 70, and its first target comes on day\n176, then 185; copper makes 14, then 15, and reaches no target either way.\n\nCPU seconds: automated on 23; automated off 37; conventional off 15; conventional on 12."
+}

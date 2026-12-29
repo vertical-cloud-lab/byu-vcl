@@ -1,0 +1,30 @@
+{
+ "own": {
+  "lines": 9,
+  "figures": 19
+ },
+ "replay": {
+  "seed": 6,
+  "is_median_seed": true,
+  "counters": "end on the rows' own"
+ },
+ "figs5_intro": {
+  "checked": 21
+ },
+ "figs6_labs": {
+  "checked": 37
+ },
+ "experiments": {
+  "checked": 27
+ },
+ "floorspace_cut": {
+  "checked": 17
+ },
+ "no_limit": {
+  "frames": 448,
+  "step_s": 3.0,
+  "strings_on_screen": 2615,
+  "lines_spoken": 83,
+  "limit_phrases": 0
+ }
+}

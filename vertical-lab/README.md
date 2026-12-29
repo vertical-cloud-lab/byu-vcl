@@ -22,7 +22,9 @@ BoTorch policies (GP-BO, SAASBO, BOFN), the conventional lab, DAL #256's schedul
 self-contained in [`twin/`](twin/README.md), with its outputs in `out/twin/` and `out/twin2/`. A video segment on floor
 space ([`notes/twin_floorspace.md`](notes/twin_floorspace.md), `twin/video/floorspace*.py`) lays the same equipment out
 four ways (a conventional materials lab, the same plan automated, a flat lab laid out for robots, and the vertical lab)
-and measures each one's area, and lays the Shuttles' tray capacity (45 trays) out flat for the same comparison.
+and measures each one's area, with the safety batch's two floor rules (working space behind the Shuttles, 2.0 m aisles
+where robots and people share them), and lays the Shuttles' tray capacity (45 trays) out flat for the same comparison; a cut of
+it with no on-screen text but the layouts' names (`twin/video/floorspace_textfree.py`) comes narrated and silent.
 
 ## Round 15: everything brought together, one lab in every clip, re-rendered at 720p (2026-11-23)
 

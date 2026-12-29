@@ -367,7 +367,93 @@
     "uploaded": "2026-11-27T07:48:42Z",
     "title": "Floor space: four labs, the same equipment, and the same capacity (preview)",
     "privacy": "unlisted",
+    "notified_subscribers": false,
+    "superseded_by": "XFzvSJ7Flh8",
+    "superseded_why": "the safety batch's floor rules (PR 318's hand-off, 2026-12-01): the vertical lab 27 % smaller, not 29 %"
+   },
+   {
+    "id": "XFzvSJ7Flh8",
+    "sha256": "496139ef8ef08258ec1807e677e43162a35d7ef89f97037a5e26c89fc6ea6eb4",
+    "bytes": 35038250,
+    "commit": "ac9aee6",
+    "uploaded": "2026-12-01T12:50:16Z",
+    "title": "Floor space: four labs, the same equipment, and the same capacity (preview)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "superseded_by": "4eB_JigNl6Y",
+    "superseded_why": "built again with the current f7 (Sterling, PR 406, 2026-12-05), which says the areas have room for the safety rules, as the text-free cut s4WpdMcxdis does; the same picture"
+   },
+   {
+    "id": "4eB_JigNl6Y",
+    "sha256": "33102def67215f10618288f5c4980be516998eabc886a72bd83e8ca7dfedbd4b",
+    "bytes": 35264681,
+    "commit": "1188880",
+    "uploaded": "2026-12-05T18:07:29Z",
+    "title": "Floor space: four labs, the same equipment, and the same capacity (preview)",
+    "privacy": "unlisted",
     "notified_subscribers": false
+   }
+  ],
+  "floorspace/floorspace_textfree.mp4": [
+   {
+    "id": "48jN5vFpz6w",
+    "sha256": "1b6065ce3d8aef86b3f718ec0ac0f3d2d3c22ac04690e6939fe86cb48f27b611",
+    "bytes": 32542791,
+    "commit": "f0d7171",
+    "uploaded": "2026-11-30T15:48:55Z",
+    "title": "Floor space: four labs, the same equipment and the same capacity (labels only, narrated)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "superseded_by": "_3i0YrG4JXQ",
+    "superseded_why": "the safety batch's floor rules (PR 318's hand-off, 2026-12-01): the vertical lab 27 % smaller, not 29 %"
+   },
+   {
+    "id": "_3i0YrG4JXQ",
+    "sha256": "41654a6f31e5c6410539f799c416a7d3720b8b4abb65196d0354cde6680b60f9",
+    "bytes": 32504687,
+    "commit": "ac9aee6",
+    "uploaded": "2026-12-01T12:50:34Z",
+    "title": "Floor space: four labs, the same equipment and the same capacity (labels only, narrated)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "superseded_by": "s4WpdMcxdis",
+    "superseded_why": "f7 now says the areas have room for the safety rules (Sterling, PR 406, 2026-12-01): working space behind each Shuttle, and at least two meters wherever robots and people share an aisle; the picture is the same stream"
+   },
+   {
+    "id": "s4WpdMcxdis",
+    "sha256": "f47ed7e2f7ce3f2c5440a0202dbc83081e5e6a12acc6f8f2cab97517b64e373d",
+    "bytes": 32708557,
+    "commit": "5ec7f10",
+    "uploaded": "2026-12-01T13:24:08Z",
+    "title": "Floor space: four labs, the same equipment and the same capacity (labels only, narrated)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "description_stale": "links XFzvSJ7Flh8 as the version with the numbers on screen; the current one is 4eB_JigNl6Y. The upload token can't edit descriptions"
+   }
+  ],
+  "floorspace/floorspace_textfree_silent.mp4": [
+   {
+    "id": "GzBlGIG0HOI",
+    "sha256": "d117cb8f7960629445f5a7c2e3416b081868944e6194642a90d86fb2d44483a0",
+    "bytes": 30132177,
+    "commit": "f0d7171",
+    "uploaded": "2026-11-30T15:49:02Z",
+    "title": "Floor space: four labs, the same equipment and the same capacity (labels only, silent)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "superseded_by": "q-FbOyCOH5g",
+    "superseded_why": "the safety batch's floor rules (PR 318's hand-off, 2026-12-01): the vertical lab 27 % smaller, not 29 %"
+   },
+   {
+    "id": "q-FbOyCOH5g",
+    "sha256": "e3526e37a3f4b636f573a5a46bdca2983ac6e5d342f2e063f4c6a3cfc044e2c9",
+    "bytes": 30074434,
+    "commit": "ac9aee6",
+    "uploaded": "2026-12-01T12:50:39Z",
+    "title": "Floor space: four labs, the same equipment and the same capacity (labels only, silent)",
+    "privacy": "unlisted",
+    "notified_subscribers": false,
+    "description_stale": "links _3i0YrG4JXQ as its narrated cut and XFzvSJ7Flh8 as the version with the numbers on screen; the current ones are s4WpdMcxdis and 4eB_JigNl6Y. The upload token can't edit descriptions"
    }
   ],
   "instruments/cubxl_corrosion.mp4": [

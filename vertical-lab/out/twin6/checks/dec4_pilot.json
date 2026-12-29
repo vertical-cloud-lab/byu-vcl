@@ -1,0 +1,10 @@
+{
+ "time_factor": {
+  "fast": {
+   "vertical": 1.023,
+   "conventional": 0.922
+  }
+ },
+ "note": "CPU seconds with all five switches over the same run's without, median over the paired one-year runs, heuristic and funnel at HPC scale 1; bench6.timings applies it to a run's work less the HPC stream (which the notes don't change). BOFN and pKGFN not measured on two-year runs: taken as 1",
+ "source": "out/twin6/checks/dec4_pilot/ (summarize.py)"
+}
