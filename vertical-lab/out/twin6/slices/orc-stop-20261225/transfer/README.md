@@ -101,8 +101,8 @@ superseded twin6 saves out of home once `orcquota` shows home at 1,400 GB or mor
 1.9 TiB cap, and crossing it would have ORC move files. Home was at 1,115.9 GB and 1,457,268 files (of 2,000,000) at
 15:51 UTC. The first four packs (`pack7a`–`pack7d`, 146.7 GB) went to this session's folder in home, which took home
 to 1,262.7 GB. The other nine (511.6 GB) went to this session's folder in the archive area (Lustre, a 20 TiB quota
-with about 1 TiB used), each linked from the home folder so the fetcher reads the same paths. Home's file count rose
-by fewer than 200.
+of which 0.94 TiB was used before), each linked from the home folder so the fetcher reads the same paths. This session
+added fewer than 200 files to home.
 
 **Packing.** `inventory.sbatch` (job `16908815`, 16:01–16:03 UTC) listed 6,298 files, 888.2 GB. [`lists7/`](lists7/)
 names each pack's saves, one `arc<TAB>sha256` a line, taken from `saves_copy_status.csv`'s only-on-ORC rows.
@@ -123,12 +123,12 @@ about 3 GB of saves a minute; with up to five packs at once, all 13 were done in
 | `pack7f` (`16909103`) | priority 4, part 1 of 8 | archive | 21 | 59.953 | 94 | 21 |
 | `pack7g` (`16909631`) | priority 4, part 2 | archive | 21 | 59.898 | 100 | 21 |
 | `pack7h` (`16909632`) | priority 4, part 3 | archive | 20 | 59.852 | 100 | 20 |
-| `pack7i` (`16909971`) | priority 4, part 4 | archive | 22 | 59.882 | 99 | 15 |
-| `pack7j` (`16909972`) | priority 4, part 5 | archive | 22 | 59.790 | 106 | 0 |
-| `pack7k` (`16910218`) | priority 4, part 6 | archive | 22 | 59.759 | 96 | 0 |
-| `pack7l` (`16910219`) | priority 4, part 7 | archive | 21 | 59.980 | 102 | 0 |
-| `pack7m` (`16910220`) | priority 4, part 8 | archive | 16 | 45.989 | 73 | 0 |
-| **total** | | | 264 | 658.340 | 1,174 | 176 |
+| `pack7i` (`16909971`) | priority 4, part 4 | archive | 22 | 59.882 | 99 | 22 |
+| `pack7j` (`16909972`) | priority 4, part 5 | archive | 22 | 59.790 | 106 | 22 |
+| `pack7k` (`16910218`) | priority 4, part 6 | archive | 22 | 59.759 | 96 | 22 |
+| `pack7l` (`16910219`) | priority 4, part 7 | archive | 21 | 59.980 | 102 | 21 |
+| `pack7m` (`16910220`) | priority 4, part 8 | archive | 16 | 45.989 | 73 | 16 |
+| **total** | | | 264 | 658.340 | 1,174 | 264 |
 
 Each pack's own `MANIFEST.csv` goes to Box as well (SHA-1 checked), as `pack7x-<stamp>.MANIFEST.csv`, once all its
 bundles are kept. The ledgers here are `pack7a.MANIFEST.csv`–`pack7m.MANIFEST.csv`, filled from the upload records
@@ -144,21 +144,21 @@ that name (`kept as pack7h.<name>: …`), and `ledger.py` accepts it for the pac
 Start later pack jobs at least a second apart so that each gets a stamp of its own.
 
 **Measured.** Runner → Box: three upload workers (a headless Chromium each) took bundles from one queue in pack
-order, 58 MB/s in all on average from 16:23 to 18:21 UTC (42–73 MB/s in any 15 minutes), about 207 GB an hour: 184 files, 408.1 GB, every one SHA-1 checked. Each upload costs about 28 s on top of its bytes, and one worker moves 24–29 MB/s, so `pack7e`'s many
+order, 58 MB/s in all on average from 16:23 to 19:33 UTC (42–73 MB/s in any 15 minutes), about 208 GB an hour: 277 files, 658.3 GB, every one SHA-1 checked. Each upload costs about 28 s on top of its bytes, and one worker moves 24–29 MB/s, so `pack7e`'s many
 small bundles went slower. The three kept the runner's 4 CPUs busy (load about 4), so no fourth was added. Packing
 on ORC and `scp` to the runner (4 streams) kept ahead of the upload throughout: the fetcher spent most of the session
 waiting for room on the runner's disk.
 
-**At 18:25 UTC.** Box holds 176 of the 264 bundles and 8 of the 13 manifests.
+**At 19:34 UTC, the end of the copy.** Box holds 264 of the 264 bundles and 13 of the 13 manifests.
 
 | Priority | What | Copied (Box kept) | Only on ORC |
 | --- | --- | --- | --- |
 | 1 | each run's newest save | 134 (58.7 GB) | 0 (0.0 GB) |
 | 2 | each finished tier2–5 run's newest | 353 (147.9 GB) | 0 (0.0 GB) |
 | 3 | four evenly spaced saves a run | 479 (178.2 GB) | 0 (0.0 GB) |
-| 4 | the rest | 607 (251.5 GB) | 418 (250.9 GB) |
+| 4 | the rest | 1,025 (502.3 GB) | 0 (0.0 GB) |
 
-Still only on ORC: priority 4, 418 saves, 250.9 GB. ORC home: 1,262.7 GB as `orcquota` reports it (of 2.0 TiB), 1,457,440 files of 2,000,000 (72.9%).
+None is only on ORC: every save kept on ORC (the 1,990 of the 16:00 UTC keepcheck, and r6g_arms's one) now has a copy on Box whose SHA-1 matches. ORC home: 1,266.8 GB as `orcquota` reports it (of 2.0 TiB), 1,477,071 files of 2,000,000 (73.9%) at 19:35 UTC, against 1,115.9 GB and 1,457,268 files at 15:51 UTC: this session's 146.7 GB in home, and other jobs' files. This session's bundles stay on ORC, 146.7 GB in its home folder (`pack7a`–`pack7d`) and 511.6 GB in its archive-area folder (`pack7e`–`pack7m`), and 427-51741765495's folder is unchanged at 229.5 GB. Removing any of them is Sterling's call. No twin6 task was queued or running at the end, so there are no newer saves.
 
 ## Zenodo
 
@@ -180,6 +180,9 @@ session re-wraps those saves from the Box-kept bundles (or packs them afresh on 
 run's artifact. A dispatch with the same title opens a new version of the record, and the earlier files carry over.
 
 ## Continuing (next session)
+
+Since 19:34 UTC on 30 December no kept save is only on ORC, so the steps below are for saves made later (if twin6
+tasks run again) or a second copy. The Zenodo batches are separate (above).
 
 With the 30 December tools (Box only, in `../scripts/`):
 
