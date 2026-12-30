@@ -88,7 +88,7 @@ def cmd_collect(a) -> None:
             if len(batch) < 100:
                 break
             page += 1
-    meta, n = [], 0
+    meta, n, todo = [], 0, []
     for repo in sorted(repos):
         page, arts = 1, []
         while True:
@@ -103,45 +103,59 @@ def cmd_collect(a) -> None:
                 continue
             if art["id"] in seen:
                 continue
-            if a.limit and n >= a.limit:
-                break
-            run = (art.get("workflow_run") or {}).get("id")
-            try:
-                z = zipfile.ZipFile(io.BytesIO(gh_api(f"repos/{repo}/actions/artifacts/{art['id']}/zip", raw=True)))
-            except Exception as e:
-                print(f"{repo} artifact {art['id']}: download failed ({type(e).__name__})")
+            todo.append((art["expires_at"], repo, art))
+    # What GitHub deletes soonest goes first, across all repos, so a limit never starves a repo.
+    todo.sort(key=lambda x: (x[0], x[1], x[2]["id"]))
+    for _, repo, art in todo:
+        if a.limit and n >= a.limit:
+            break
+        name, run = art["name"], (art.get("workflow_run") or {}).get("id")
+        try:
+            z = zipfile.ZipFile(io.BytesIO(gh_api(f"repos/{repo}/actions/artifacts/{art['id']}/zip", raw=True)))
+        except Exception as e:
+            print(f"{repo} artifact {art['id']}: download failed ({type(e).__name__})")
+            continue
+        jsons = [i for i in z.namelist() if i.endswith(".json")]
+        ages = [i for i in z.namelist() if i.endswith(".json.age")]
+        if jsons:
+            body = z.read(jsons[0])
+        elif ages:
+            # Public repos upload the execution file encrypted to the lab's age key (claude.yml).
+            if not a.age_identity:
+                print(f"{repo} artifact {art['id']}: encrypted, and no --age-identity; skipped")
                 continue
-            jsons = [i for i in z.namelist() if i.endswith(".json")]
-            ages = [i for i in z.namelist() if i.endswith(".json.age")]
-            if jsons:
-                body = z.read(jsons[0])
-            elif ages:
-                # Public repos upload the execution file encrypted to the lab's age key (claude.yml).
-                if not a.age_identity:
-                    print(f"{repo} artifact {art['id']}: encrypted, and no --age-identity; skipped")
-                    continue
-                r = subprocess.run([os.environ.get("AGE_BIN", "age"), "-d", "-i", a.age_identity],
-                                   input=z.read(ages[0]), capture_output=True)
-                if r.returncode:
-                    print(f"{repo} artifact {art['id']}: could not decrypt; skipped")
-                    continue
-                body = r.stdout
-            else:
+            r = subprocess.run([os.environ.get("AGE_BIN", "age"), "-d", "-i", a.age_identity],
+                               input=z.read(ages[0]), capture_output=True)
+            if r.returncode:
+                print(f"{repo} artifact {art['id']}: could not decrypt; skipped")
                 continue
-            stem = f"{repo.replace('/', '__')}__{run}__{art['id']}"
-            (out / f"{stem}.json").write_bytes(body)
-            info = {}
-            try:
-                info = gh_api(f"repos/{repo}/actions/runs/{run}")
-            except Exception:
-                pass
-            meta.append({"file": f"{stem}.jsonl", "repo": repo, "run_id": run, "artifact_id": art["id"],
-                         "artifact": name, "workflow": info.get("name"), "event": info.get("event"),
-                         "run_url": info.get("html_url") or f"https://github.com/{repo}/actions/runs/{run}",
-                         "started_at": info.get("run_started_at") or art["created_at"]})
-            n += 1
-    (out / "collected.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"collected {n} new transcripts from {len(repos)} public repos")
+            body = r.stdout
+        else:
+            continue
+        stem = f"{repo.replace('/', '__')}__{run}__{art['id']}"
+        (out / f"{stem}.json").write_bytes(body)
+        info = {}
+        try:
+            info = gh_api(f"repos/{repo}/actions/runs/{run}")
+        except Exception:
+            pass
+        m = {"file": f"{stem}.jsonl", "repo": repo, "run_id": run, "artifact_id": art["id"],
+             "artifact": name, "workflow": info.get("name"), "event": info.get("event"),
+             "run_url": info.get("html_url") or f"https://github.com/{repo}/actions/runs/{run}",
+             "started_at": info.get("run_started_at") or art["created_at"]}
+        if a.reduced:
+            # Reduce at once and drop the raw file, so any number of transcripts fits on the runner.
+            m = _reduce_to(out / f"{stem}.json", m, pathlib.Path(a.reduced))
+            (out / f"{stem}.json").unlink()
+            if m is None:
+                continue
+        meta.append(m)
+        n += 1
+    if a.reduced:
+        _write_reduced_meta(meta, pathlib.Path(a.reduced))
+    else:
+        (out / "collected.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"collected {n} of {len(todo)} new transcripts from {len(repos)} public repos")
     if a.github_output:
         with open(a.github_output, "a") as fh:
             fh.write(f"count={n}\n")
@@ -206,23 +220,30 @@ def reduce_one(src: pathlib.Path) -> tuple[list[dict], dict]:
     return ev, stats
 
 
+def _reduce_to(src: pathlib.Path, m: dict, out: pathlib.Path) -> dict | None:
+    """Write src's reduced transcript to out; return its metadata, or None if it can't be parsed."""
+    out.mkdir(parents=True, exist_ok=True)
+    try:
+        ev, stats = reduce_one(src)
+    except Exception as e:
+        print(f"{m['file']}: could not parse ({type(e).__name__}); skipped")
+        return None
+    with (out / m["file"]).open("w", encoding="utf-8") as fh:
+        for e in ev:
+            fh.write(json.dumps(e, ensure_ascii=False) + "\n")
+    m.update(stats, raw_bytes=src.stat().st_size, archived_bytes=(out / m["file"]).stat().st_size)
+    return m
+
+
 def cmd_reduce(a) -> None:
     raw, out = pathlib.Path(a.raw), pathlib.Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
     meta = json.loads((raw / "collected.json").read_text())
-    kept = []
-    for m in meta:
-        src = raw / m["file"].replace(".jsonl", ".json")
-        try:
-            ev, stats = reduce_one(src)
-        except Exception as e:
-            print(f"{m['file']}: could not parse ({type(e).__name__}); skipped")
-            continue
-        with (out / m["file"]).open("w", encoding="utf-8") as fh:
-            for e in ev:
-                fh.write(json.dumps(e, ensure_ascii=False) + "\n")
-        m.update(stats, raw_bytes=src.stat().st_size, archived_bytes=(out / m["file"]).stat().st_size)
-        kept.append(m)
+    kept = [_reduce_to(raw / m["file"].replace(".jsonl", ".json"), m, out) for m in meta]
+    _write_reduced_meta([m for m in kept if m], out)
+
+
+def _write_reduced_meta(kept: list, out: pathlib.Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
     (out / "meta.json").write_text(json.dumps(kept, indent=2), encoding="utf-8")
     tot_raw = sum(m["raw_bytes"] for m in kept)
     tot = sum(m["archived_bytes"] for m in kept)
@@ -706,6 +727,7 @@ def main() -> None:
     p.add_argument("--sources", help=f"space-separated owners and/or owner/repo (default {DEFAULT_SOURCES!r})")
     p.add_argument("--github-output")
     p.add_argument("--age-identity", help="age identity file, to decrypt artifacts that public repos upload encrypted")
+    p.add_argument("--reduced", help="also reduce each transcript into this folder as it arrives, keeping no raw copy")
     p.add_argument("--limit", type=int, default=0); p.set_defaults(f=cmd_collect)
     p = sp.add_parser("reduce"); p.add_argument("--raw", required=True); p.add_argument("--out", required=True)
     p.set_defaults(f=cmd_reduce)
