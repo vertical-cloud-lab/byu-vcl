@@ -1,0 +1,756 @@
+{
+ "159": [
+  {
+   "sha": "8e196c4bd14407040a5977cd2403735a9e82dd71",
+   "author": "mehradans92",
+   "date": "2025-01-14T22:30:41Z",
+   "committer": "mehradans92",
+   "message": "added few vid summaries"
+  },
+  {
+   "sha": "99d6af9a89ea21b17102cfbf694f297f40e3dd50",
+   "author": "mehradans92",
+   "date": "2025-01-16T03:52:09Z",
+   "committer": "mehradans92",
+   "message": "made the prompt more technical"
+  },
+  {
+   "sha": "cea14245991b7e405e563441258e7e3b79faaccf",
+   "author": "mehradans92",
+   "date": "2025-01-16T05:30:33Z",
+   "committer": "mehradans92",
+   "message": "switched to sonnet"
+  },
+  {
+   "sha": "a8f8042947dbfa673018a343a1026df20749be8e",
+   "author": "mehradans92",
+   "date": "2025-01-16T15:53:54Z",
+   "committer": "mehradans92",
+   "message": "processed all projects"
+  }
+ ],
+ "161": [
+  {
+   "sha": "5b976948e6d79b729b7b3b265bc39e432e0f0223",
+   "author": "Copilot",
+   "date": "2025-05-28T05:09:45Z",
+   "committer": "Copilot",
+   "message": "Initial plan for issue"
+  },
+  {
+   "sha": "e0a45e2248b5f363ecd6162d13951b24a3096fb4",
+   "author": "Copilot",
+   "date": "2025-05-28T05:18:58Z",
+   "committer": "Copilot",
+   "message": "Add project references to references.bib\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "2f2a504609994396782da169c4b862a86effb6bc",
+   "author": "Copilot",
+   "date": "2025-05-28T20:49:55Z",
+   "committer": "Copilot",
+   "message": "Add source project comments to references.bib and update JSON summaries for projects 21-22\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "d0c87a883ff5c71da6eee502cd05d40c1fbd9096",
+   "author": "Copilot",
+   "date": "2025-05-28T20:52:59Z",
+   "committer": "Copilot",
+   "message": "Add references and citations for projects 24, 25, 27, 35\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "24ddba7f69a4a7199987f3ddf6ea3b8bcef9c01a",
+   "author": "Copilot",
+   "date": "2025-05-28T20:54:55Z",
+   "committer": "Copilot",
+   "message": "Add references and citations for projects 36, 39, 44\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "95ef427e1dc48103007c949312d46a46e2edc111",
+   "author": "Copilot",
+   "date": "2025-05-28T22:12:18Z",
+   "committer": "Copilot",
+   "message": "Fix LaTeX compilation issues and generate PDF\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "7f53479f76f3cddfa331bac8d548776544d3ef53",
+   "author": "Copilot",
+   "date": "2025-05-28T23:10:06Z",
+   "committer": "Copilot",
+   "message": "Restore Python script calls in main.tex and successfully generate PDF\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "b071ce72ef03965e23463dfc037a15c47ee62766",
+   "author": "Copilot",
+   "date": "2025-05-28T23:25:14Z",
+   "committer": "Copilot",
+   "message": "Add compiled PDF to repository for review\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "327bcd32280ae72c2b0a2de0305a4f9797660127",
+   "author": "Copilot",
+   "date": "2025-05-28T23:31:22Z",
+   "committer": "Copilot",
+   "message": "Move main.pdf to copilot-main.pdf and restore gitignore\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "8cadbb07b357772f2fb563c55f5724a830e567f1",
+   "author": "Copilot",
+   "date": "2025-05-29T00:03:50Z",
+   "committer": "Copilot",
+   "message": "Generate latexdiff PDF showing changes from baseline\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "7654052e2031b618e4709daf09ec181270f5cf23",
+   "author": "Copilot",
+   "date": "2025-05-29T00:25:52Z",
+   "committer": "Copilot",
+   "message": "Fix bibliography and project summary duplication issues\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "4e2406dac7ba5b36bafcabb13cb89c68290e1fcf",
+   "author": "Copilot",
+   "date": "2025-05-29T01:46:26Z",
+   "committer": "Copilot",
+   "message": "Clean up generated files and update gitignore for LaTeX auxiliary files\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "e9e384c8cb95c18416161c25785256a78bcb12c0",
+   "author": "Copilot",
+   "date": "2025-05-29T02:17:26Z",
+   "committer": "Copilot",
+   "message": "Fix latexdiff PDF bibliography compilation\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "cbc6e62b5241228cc071d78ca3a019bcd39b4bfa",
+   "author": "Copilot",
+   "date": "2025-05-29T03:53:47Z",
+   "committer": "Copilot",
+   "message": "Fix latexdiff to properly show citation differences\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "50e49ae73cb55c5de0f709695e1de459f912b428",
+   "author": "Copilot",
+   "date": "2025-05-29T04:08:18Z",
+   "committer": "Copilot",
+   "message": "Fix latexdiff PDF to show proper bibliography and differences\n\nCo-authored-by: sgbaird <45469701+sgbaird@users.noreply.github.com>"
+  }
+ ],
+ "164": [
+  {
+   "sha": "cc37153933a8461b7edfae2bbef60d8601182907",
+   "author": "Copilot",
+   "date": "2026-05-29T06:01:54Z",
+   "committer": "web-flow",
+   "message": "Initial plan"
+  },
+  {
+   "sha": "277d6d3cd67a36ef21c0ff2800694953a696c79c",
+   "author": "Copilot",
+   "date": "2026-05-29T06:16:11Z",
+   "committer": "web-flow",
+   "message": "Add graphical abstract for Digital Discovery submission"
+  },
+  {
+   "sha": "a98d3510ddc05697c2d782c79ff7b5df9e146824",
+   "author": "Copilot",
+   "date": "2026-05-29T06:17:20Z",
+   "committer": "web-flow",
+   "message": "Use numerically stable solve for GP posterior"
+  },
+  {
+   "sha": "b92b379a103115c3bd01676a7ee9effb26d9b7e4",
+   "author": "Copilot",
+   "date": "2026-05-29T06:33:40Z",
+   "committer": "web-flow",
+   "message": "Use Ax GP surrogate, drop datapoints, note DD guideline compliance"
+  }
+ ],
+ "166": [
+  {
+   "sha": "ede9d642d99a44ceafc7d5aed1aee68a3cb54fee",
+   "author": "Copilot",
+   "date": "2026-05-29T07:06:11Z",
+   "committer": "web-flow",
+   "message": "Initial plan"
+  },
+  {
+   "sha": "9d5e5381413e23fdab3bc4497350aafc2b4e8ebe",
+   "author": "Copilot",
+   "date": "2026-05-29T07:09:00Z",
+   "committer": "web-flow",
+   "message": "Add Gage Erickson as 3rd author; update Sterling Baird affiliation/email"
+  },
+  {
+   "sha": "ca958672ec68fdcdec7d5f88a833c5c2e5d98f26",
+   "author": "Copilot",
+   "date": "2026-05-31T04:04:13Z",
+   "committer": "web-flow",
+   "message": "Update Crabtree address to 265 CTB; fix math-mode caret escaping; recompile PDFs"
+  },
+  {
+   "sha": "2ccf67b406a62f385e2c7767a42954fd16fb917b",
+   "author": "Copilot",
+   "date": "2026-06-01T19:16:53Z",
+   "committer": "web-flow",
+   "message": "Add Zenodo DOI (Data Availability section) and recompile PDFs"
+  },
+  {
+   "sha": "e4e9ec9badf9936991b76fcda7f334abe11b7bfa",
+   "author": "Copilot",
+   "date": "2026-06-04T15:54:45Z",
+   "committer": "web-flow",
+   "message": "Add Conflicts of interest statement before Acknowledgements"
+  },
+  {
+   "sha": "fc3b4d8c90e8073646f4e09b55775f8153ea5cef",
+   "author": "Copilot",
+   "date": "2026-06-04T16:03:16Z",
+   "committer": "web-flow",
+   "message": "Recompile manuscript PDFs with Conflicts of interest section"
+  },
+  {
+   "sha": "e190ce6896cc766e3b683222af1202d08db713a1",
+   "author": "Copilot",
+   "date": "2026-06-08T17:18:30Z",
+   "committer": "web-flow",
+   "message": "Add Wieczorek funding ack and CORDATA acknowledgement; recompile PDFs"
+  }
+ ],
+ "168": [
+  {
+   "sha": "f55033351666cc479c7b1386a7d038c9dabb7d07",
+   "author": "Copilot",
+   "date": "2026-06-01T23:17:11Z",
+   "committer": "web-flow",
+   "message": "Initial plan"
+  },
+  {
+   "sha": "47dda1fcf9dccbb72b4f597fa6ffb8c32b43849b",
+   "author": "Copilot",
+   "date": "2026-06-01T23:27:21Z",
+   "committer": "web-flow",
+   "message": "Add Edison reviewer-suggestion + literature query script"
+  },
+  {
+   "sha": "9802beb3c8f79846959ae1f05f12aa57d983051d",
+   "author": "Copilot",
+   "date": "2026-06-01T23:28:48Z",
+   "committer": "web-flow",
+   "message": "Address review: timeout-disable edge case and spelling"
+  },
+  {
+   "sha": "f3a95d7aedaa7dc6c3ad3dfef074056a78042547",
+   "author": "sgbaird",
+   "date": "2026-06-06T04:45:07Z",
+   "committer": "web-flow",
+   "message": "Add Edison Scientific usage instructions\n\nAdded instructions for using Edison Scientific API and client."
+  },
+  {
+   "sha": "78e0e53c3cf2552df2c0cf78b466c4a03063abda",
+   "author": "Copilot",
+   "date": "2026-06-06T05:07:24Z",
+   "committer": "web-flow",
+   "message": "Run Edison jobs: add reviewer suggestions + literature review results"
+  }
+ ],
+ "169": [
+  {
+   "sha": "1d79c5377407f4c5df52222eed659922e066c5ba",
+   "author": "sgbaird",
+   "date": "2026-07-30T19:36:07Z",
+   "committer": "sgbaird",
+   "message": "\"Claude PR Assistant workflow\""
+  },
+  {
+   "sha": "8d77f9f86136367f49fa892379b7d02806a95cec",
+   "author": "sgbaird",
+   "date": "2026-07-30T19:37:35Z",
+   "committer": "web-flow",
+   "message": "Update Claude workflow with timeout and environment variables"
+  }
+ ],
+ "171": [
+  {
+   "sha": "bc793915e019855b63f2ab71ce996301cf41f5a4",
+   "author": "Copilot",
+   "date": "2026-07-30T20:16:25Z",
+   "committer": "web-flow",
+   "message": "Initial plan"
+  },
+  {
+   "sha": "d8ec223593fd8d0f5410d2b474f19a0f956bbed5",
+   "author": "Copilot",
+   "date": "2026-07-30T20:24:46Z",
+   "committer": "web-flow",
+   "message": "Submit Edison literature/analysis jobs for revision synthesis"
+  },
+  {
+   "sha": "0b748ad5a83482bb3ae74cbb45a914652278c777",
+   "author": "Copilot",
+   "date": "2026-07-30T20:36:40Z",
+   "committer": "web-flow",
+   "message": "Add summaries for 6 no-video projects; complete Table 1; clarify Key Findings methodology"
+  },
+  {
+   "sha": "8961d06626407ddc40abef843649e5faaa0d2aa5",
+   "author": "Copilot",
+   "date": "2026-07-30T20:43:49Z",
+   "committer": "web-flow",
+   "message": "Fix winners table (P3 title, prize footnote), project-page repo links, and add repository license analysis"
+  },
+  {
+   "sha": "691c6c71794e185ea9987027b9658e6ba94f6ec9",
+   "author": "Copilot",
+   "date": "2026-07-30T21:06:28Z",
+   "committer": "web-flow",
+   "message": "Add synthesis/lessons/future-opportunities sections, classification+license tables, fix Table 1 ordering and Fig 3 caption"
+  },
+  {
+   "sha": "f5b2be752802e48024825dfe7135610c650bd216",
+   "author": "github-actions[bot]",
+   "date": "2026-07-31T00:22:05Z",
+   "committer": "github-actions[bot]",
+   "message": "Redact participant names in Figs 4-5, fix Fig 2 label contrast and Table 1 pagination, add response-to-reviewers\n\nAddresses the remaining Digital Discovery reviewer items on this branch.\n\nFigures (R4.6, R4.13):\n- scripts/fix_manuscript_figures.py regenerates three figures from the\n  committed originals: a backing plate behind the world-map inset labels so\n  the black text is legible over the map, and pixelation of participant\n  display names in the Gather Town keynote room and the poster room.\n  Co-author names (who consented) and project/room labels are retained.\n  Captions updated to state the redaction and its reason.\n\nTable 1 (R4.7):\n- Set the longtable in \\footnotesize and move the caption/label into\n  \\endfirsthead. Previously the caption sat in \\endhead, so it repeated on\n  every page (making \\label{tab:projects} multiply defined) and the table\n  spilled onto a page carrying only the closing rule. Verified in the\n  compiled PDF: entries 1-39 on the first page, 40-45 on the second, no\n  empty page.\n\nreferences.bib:\n- Remove seven duplicate entries that made bibtex abort before resolving\n  citations. All citations and cross-references now resolve.\n\nAlso adds RESPONSE_TO_REVIEWERS.md (addressed to the referees, quoting each\ncomment with the reply interspersed), latex/SUBMITTED_BASELINE.txt and\nscripts/make_latexdiff.sh for the marked-up diff against the submitted\nversion, and CLAUDE.md notes on the manuscript build.\n\nVerified R4.13c in the recompiled PDF: Lala, Ozkan, Sosic, Griffiths and\nWatchorn now extract with correct glyphs.\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "5043eb70b5cfcc31b9fee6f5111ac7a146db63f7",
+   "author": "github-actions[bot]",
+   "date": "2026-07-31T00:23:09Z",
+   "committer": "github-actions[bot]",
+   "message": "Regenerate latexdiff PDF against the submitted version\n\nscripts/make_latexdiff.sh now drives the pdflatex/bibtex passes directly\nrather than through latexmk: \\bibliography{} uses repo-root-relative paths\nwhile bibtex runs from the output directory, so BIBINPUTS has to be set\nexplicitly or every citation comes out undefined.\n\ncopilot-main-diff.pdf is the result (27 pages, 0 unresolved references or\ncitations), marking all changes relative to 6d2c616 -- the manuscript source\nas submitted, per latex/SUBMITTED_BASELINE.txt.\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "250b3e4fd0a8001d8f18426db8b7ec8903cd00a9",
+   "author": "github-actions[bot]",
+   "date": "2026-07-31T00:24:17Z",
+   "committer": "github-actions[bot]",
+   "message": "Use the compiled table numbers (IV, V) in the response to reviewers\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "4aafea9c78b14e6e082455467f502cd9b6724494",
+   "author": "claude[bot]",
+   "date": "2026-07-31T04:27:50Z",
+   "committer": "claude[bot]",
+   "message": "Redact Fig 4 names per label instead of in blocks; recompile\n\nFig 4 used a 28 px dilation and a 26 px mosaic, which smeared over the\nseating and avatars around each label.  Switch to the per-label approach\nalready used for Fig 5: find the near-white glyphs as connected\ncomponents, join them horizontally into one run per label, and mosaic\nonly that run's tight bounding box.  The redaction now touches 3.0% of\nthe figure instead of 7.8%; all 38 name labels are covered (no\nnear-white pixels remain in the plenary panel) and the room itself is\nuntouched.\n\nAlso make the Key Findings methods sentence match what the pipeline\nactually did: the summarizer consumed the YouTube speech transcript, so\nsay the transcript was retrieved rather than that we transcribed the\naudio.\n\nRecompiled copilot-main-fixed.pdf (24 pp) and copilot-main-diff.pdf\n(27 pp); 0 unresolved refs/citations in both.\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "c3048681b3a4adea5b9f583a23464451d24d0633",
+   "author": "claude[bot]",
+   "date": "2026-08-12T18:52:12Z",
+   "committer": "claude[bot]",
+   "message": "Fig 2: white text stroke instead of a backing plate\n\nRegenerate world_map_readable.png from the unmodified world_map.png. The\nglyphs of the panel titles, the y-axis frequency numbers, and the x-axis\ncategory labels are found as connected components inside the label bands,\ntheir ink coverage is grown by 9 px into a halo, the halo is painted white,\nand the original ink is re-composited on top. The map underneath is left\nvisible instead of being covered by a semi-opaque plate.\n\nRecompile both PDFs (24 pp / 27 pp, 0 unresolved refs and citations).\n\nCo-authored-by: Gage Erickson <256197599+gage-erickson@users.noreply.github.com>"
+  },
+  {
+   "sha": "f3ee7b18885f4578b7fb22daa82048bef45254fd",
+   "author": "github-actions[bot]",
+   "date": "2026-08-12T19:26:14Z",
+   "committer": "github-actions[bot]",
+   "message": "Fig 2: outline only the glyphs, in pure white\n\nThe previous stroke computed ink coverage over a 12 px neighbourhood of each\nglyph, so two things went wrong where the panel titles sit over the ocean:\nthe background itself (luminance ~150) was picked up at low opacity and\nre-composited as a gray ring, and any map ink inside that neighbourhood --\ncoastline, dashed country borders -- was inked and given a white outline of\nits own. Coverage now comes from the accepted glyph components alone, the\nhalo is opaque white with no feathering, and components are sized against\nthe median glyph of their own band so specks of map ink are rejected.\n\nThe Antarctic coastline runs into the left panel's \"0\" tick label and on to\nthe axis spine, which made the three one component and produced the white\npatch over Antarctica. The y-axis bands now stop short of the spine, an\nover-wide component is trimmed back to the span of its dense columns, and\nthe few coastline pixels that touch the digit are excluded explicitly.\n\nFigures 4 and 5 are byte-identical. The manuscript has not been recompiled.\n\nCo-authored-by: Gage Erickson <256197599+gage-erickson@users.noreply.github.com>"
+  },
+  {
+   "sha": "a83f9bf5421a3ed321984b4d25804289c956495b",
+   "author": "github-actions[bot]",
+   "date": "2026-08-12T20:44:26Z",
+   "committer": "github-actions[bot]",
+   "message": "Fig 2: outline the map-inset labels from their typography\n\nThe panel titles, the Frequency axis labels and the y-axis tick numbers are\nknown strings set in DejaVu Sans, so re-set each one, fit it to the image by\ncross-correlation and snap each glyph onto its ink; the letterform then defines\nthe halo.  Tracing dark pixels could not separate a character from a map line\nrunning through it, which left the \"o\" of both \"Distribution\" labels, the\n\"r\" of the right panel's \"Frequency\" and several i-dots unoutlined, gave a\nhalo to a country-border dot above the \"n\" of \"Distribution\", and kept a\nstub of the Antarctic coastline inside the left panel's \"0\".\n\nThe x-axis category labels sit on the white Antarctic band and are still\ntraced, but the width-based trim that the \"0\"/Antarctica collision needed is\ngone, so the left leg of the \"M\" in \"Mexico\" is no longer cut.\n\nFigs 4 and 5 regenerate byte-identical.\n\nCo-authored-by: Gage Erickson <256197599+gage-erickson@users.noreply.github.com>"
+  },
+  {
+   "sha": "cd2ace7fecea6f54f992db0de18f01446e3c5a6d",
+   "author": "github-actions[bot]",
+   "date": "2026-08-12T22:16:26Z",
+   "committer": "github-actions[bot]",
+   "message": "Group Figs 2-5, move winners table after the summaries, recompile\n\n- Fig 2 caption: drop the sentence describing the white outline\n- Figs 4/5: shorten the redaction disclosure to the wording already used\n  for the blurring in Fig 3\n- Declare the four full-width figures consecutively and \\clearpage before\n  the project listing, so Figs 2-5 occupy two packed float pages and the\n  listing follows beneath them\n- Relax the float fractions and make \\@fpsep/\\@dblfpsep rigid: the default\n  'plus 2fil' pushed co-located floats to opposite ends of a float page\n- Project-number column set flush left instead of centred\n- Winners table moved after Project 45's summary; the asterisk footnote is\n  folded into the caption and the marker dropped from the header\n- Drop the \\clearpage after the winners table, which left half a page blank\n- make_latexdiff.sh: unwrap \\href inside \\subsection* in both trees, so the\n  45 unchanged project headings no longer show as struck out and re-inserted\n\nCo-authored-by: Gage Erickson <256197599+gage-erickson@users.noreply.github.com>"
+  },
+  {
+   "sha": "5a3ef040a9698cda4f6b22c216231e8f7b8fe7a0",
+   "author": "github-actions[bot]",
+   "date": "2026-08-12T23:17:12Z",
+   "committer": "github-actions[bot]",
+   "message": "Fig 4 caption: 'Some participant display names have been pixelated'\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "fbaf674e62c4cf338a71a09cad0e21738fead2cb",
+   "author": "github-actions[bot]",
+   "date": "2026-08-12T23:17:41Z",
+   "committer": "github-actions[bot]",
+   "message": "CLAUDE.md: record that the manuscript build needs latexmk -f\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "780cdd127610ee82c21f16f586011f097676dbcd",
+   "author": "github-actions[bot]",
+   "date": "2026-08-13T10:56:58Z",
+   "committer": "github-actions[bot]",
+   "message": "Rewrite the six no-video project summaries from repository evidence\n\nProjects 14, 23 and 34 published working code; their summaries now report\nthe methods and measured results read directly out of the notebooks, stored\noutputs, result figures and (for 34) the showcase poster. Projects 19, 29\nand 42 published no code at all, so their summaries state the intended\nscope and say plainly that no results exist -- and 29 and 42 move from\n'application demonstration' to 'preliminary concept' in Table IV, since a\nproject with no artifact cannot be a demonstration.\n\nAlso record in the manuscript that a missing video tracked the post-event\nsubmission step rather than project quality: judging happened live at the\nclosing showcase, and the first- and second-place projects are among the six.\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "43bd117f7d0c3edefaa9c4b2cd80b1b4f4e46a52",
+   "author": "github-actions[bot]",
+   "date": "2026-08-19T22:30:14Z",
+   "committer": "github-actions[bot]",
+   "message": "Update author list and recompile manuscript PDFs\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+  },
+  {
+   "sha": "826b6f26077acd1e96d1b694fc5445a0c3f9441f",
+   "author": "github-actions[bot]",
+   "date": "2026-08-20T20:31:47Z",
+   "committer": "github-actions[bot]",
+   "message": "Address the 101 review-video feedback points: terse response letter, trimmed synthesis, table moves, dash sweep\n\nResponse letter rewritten in the dictated style (no thank-yous, no dashes,\nabout-100-character replies pointing at manuscript sections). Manuscript:\nSection III preamble trimmed, proposal-stage entries cut to a few lines,\nSections IV.A/IV.B collapsed and trimmed with the dictated caveat, topic\ndistribution and organizer lesson added, license table restructured to\nresolve all 45 projects, classification table narrowed with per-project\nassignments moved to a new ESI page, rankings table moved next to the\ncommunity-judging paragraph with the Gavel pairwise question quoted, LLM\nsurrogate claim neutralized, BO GUI references added, em/en dashes swept.\nlatexdiff now relocates baseline floats so caption edits render in place.\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+  },
+  {
+   "sha": "320aba164dd1419298df385f7df9c398fead024b",
+   "author": "github-actions[bot]",
+   "date": "2026-08-20T20:32:27Z",
+   "committer": "github-actions[bot]",
+   "message": "Rebuild latexdiff with relocated topics table\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+  },
+  {
+   "sha": "b91709026afa0d1981a14d1a8e4237ea28e95978",
+   "author": "github-actions[bot]",
+   "date": "2026-09-23T19:43:02Z",
+   "committer": "github-actions[bot]",
+   "message": "Point every reviewer reply at a manuscript section, paragraph, and page\n\nEach reply in RESPONSE_TO_REVIEWERS.md now cites the revised manuscript\nby section number and name, the paragraph within it, and the page in\ncopilot-main-fixed.pdf (23-page build at 320aba1), verified against the\ncompiled PDF text rather than the LaTeX source.\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+  },
+  {
+   "sha": "a4ef317c738ef4e6dc74d370ab7834d6257986b8",
+   "author": "github-actions[bot]",
+   "date": "2026-09-23T19:46:35Z",
+   "committer": "github-actions[bot]",
+   "message": "Ground Organizational lessons in the recorded Kalinin-group interview\n\nThe Mic-hackathon 2024 preparation series includes a 27 minute video\ninterview with Sterling Baird on how the BO hackathon was designed and\nrun. Lessons Learned now draws on it: deliberately open-ended scoping,\nGitHub Classroom as a shared baseline plus the real-world-task on-ramp,\nseeding the project list through one-on-one outreach, the six week\nannouncement timeline, consulting the LLM hackathon organizers, and the\nsingle-channel Slack pain point, with a dedicated channel added to the\nwould-change list. Adds the interview and the Mic-hackathon 2024 report\nto references.bib, archives the automated transcript, and recompiles\nboth PDFs (24 pages each, 0 unresolved references or citations).\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+  },
+  {
+   "sha": "aa4255b98186e24ccf76637b7c6f0849acac2d3d",
+   "author": "sgbaird",
+   "date": "2026-09-23T20:39:57Z",
+   "committer": "sgbaird",
+   "message": "Revise text for clarity and consistency in the manuscript, including updates on project descriptions and organizational lessons learned."
+  },
+  {
+   "sha": "796e6ab19a5d8c6442d5a116abb03b1d06d3ed2f",
+   "author": "sgbaird",
+   "date": "2026-09-23T20:52:12Z",
+   "committer": "sgbaird",
+   "message": "Merge branch 'copilot/address-dd-reviewer-feedback' of https://github.com/AC-BO-Hackathon/ac-bo-hackathon.github.io into copilot/address-dd-reviewer-feedback\n\n# Conflicts:\n#\tmain.tex"
+  },
+  {
+   "sha": "e26de1628529648051255c0e0cad44136d5b2e45",
+   "author": "sgbaird",
+   "date": "2026-09-23T21:15:02Z",
+   "committer": "sgbaird",
+   "message": "Revise responses to reviewer comments for clarity and completeness; add new references and enhance sections on post-hackathon outcomes and future opportunities."
+  },
+  {
+   "sha": "3a2ee1c4403506303041f6657794496c559d63bf",
+   "author": "github-actions[bot]",
+   "date": "2026-09-23T21:30:02Z",
+   "committer": "github-actions[bot]",
+   "message": "Recompile manuscript and latexdiff with the latest edits; add response letter PDF\n\nThe Post-hackathon Outcomes section, the reworked Organizational lessons,\nand the new agentic-BO reference now appear in both compiled PDFs. The\nresponse letter's pointers are updated for the renumbering (Future\nOpportunities is now Section VII, Acknowledgements moved to page 21) and\nthe letter is rendered to RESPONSE_TO_REVIEWERS.pdf via pandoc.\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+  },
+  {
+   "sha": "26eb392db6499c8c4b179ab94cad0112aa992c58",
+   "author": "github-actions[bot]",
+   "date": "2026-09-24T21:15:40Z",
+   "committer": "github-actions[bot]",
+   "message": "Restyle the reviewer-response PDF like a markdown preview\n\nReferee quotes now render in muted gray behind a light gray left bar,\nreferee headings are underlined, and the build is reproducible via\nscripts/make_response_letter.sh with the styling in\nlatex/response_letter_style.tex.\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+  },
+  {
+   "sha": "83212607e5e556f0228c23f70a867e05b9089fca",
+   "author": "github-actions[bot]",
+   "date": "2026-09-25T03:01:13Z",
+   "committer": "github-actions[bot]",
+   "message": "Trim the response letter opening: drop the preamble sentences and the rule before Referee 1\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>\nCo-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+  },
+  {
+   "sha": "f2fa6b0a6abf68ad76325b8766a05582859b479b",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:07:47Z",
+   "committer": "github-actions[bot]",
+   "message": "Port the per-project data provenance from claude/issue-176 (0258d7a) onto the revision branch\n\nReferee 4 point 3: each flagged summary (6, 15, 19, 20, 21, 29, 30, 31,\n36, 37, 40, 42, 45) states its data source; Cross-Project Synthesis gains\nthe data-provenance paragraph; seven supporting references. The branch was\nbuilt on a4ef317 and never merged, so the Oct 8 upload set lacked it.\nAlso fixes a missing space in the project 37 summary."
+  },
+  {
+   "sha": "990019f2c9e0f47580bfae89f2f35179c317ca53",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:17:06Z",
+   "committer": "github-actions[bot]",
+   "message": "Revision fixes: AI-use statement, data availability per RSC, 124-author outcome counts, cited follow-up papers\n\n- Acknowledgements: declare the generative AI tools used (models, purposes,\n  where prompts and outputs are archived), as RSC policy requires when\n  there is no methods section.\n- Data availability: titled and placed after Conflicts of interest as RSC\n  asks, full https://doi.org URL, and the repository material behind the\n  analyses (scripts, raw and edited AI summaries, agent outputs).\n- Post-hackathon Outcomes: recount the cohort statistics for the 124\n  current co-authors (73 students, 94 with outputs, 56 students with\n  outputs; percentages unchanged) and eight faculty moves.\n- Section VI follow-up papers and the review record become numbered\n  references instead of opaque hyperlinks (Referee 4, minor 11).\n- Section II: cite Gavel and the Crowd-BT model it implements.\n- Section III: generation date of the AI-drafted summaries (January 2025)."
+  },
+  {
+   "sha": "ff5e5904dcfcb02edae6a32f6faeaa2c344f5032",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:22:40Z",
+   "committer": "github-actions[bot]",
+   "message": "Response letter: R4.3 reply for the ported dataset work, R4.5 model/date/archive, hyperlink and ligature notes, page pointers for the 26-page build; ESI Table S1 states how categories were assigned"
+  },
+  {
+   "sha": "5f86db124bbb6895896b8588a3e89afa225a2b05",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:24:29Z",
+   "committer": "github-actions[bot]",
+   "message": "References: merge five duplicate entries, cite Ament et al. NeurIPS 2023 for acquisition optimization\n\n- Five works were in both .bib files under different keys and printed twice\n  (Shahriari 2016, BayBE, Altamirano 2023, Lin 2022, Ramakrishnan 2014); the\n  project summaries now cite the main-text keys.\n- Sections V.B and VII cited 'Sustainable concrete via Bayesian\n  optimization' for acquisition optimization and scalable hypervolume\n  acquisitions; the intended work is Ament et al., 'Unexpected improvements\n  to expected improvement for Bayesian optimization' (NeurIPS 2023), which\n  introduces LogEI and qLogNEHVI. Project 12 still cites the concrete paper\n  for its dataset.\n- Section IV: 42 projects link to a code repository (4 of them inaccessible),\n  not 42 public repositories."
+  },
+  {
+   "sha": "c22c201cb4f9ed04ab37af7898cfb4d87eb0ca4c",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:26:06Z",
+   "committer": "github-actions[bot]",
+   "message": "Table III takes repository links from the project pages; V.B notes batch size and overhead\n\n- process_spreadsheet.py now prefers each project page's github field over\n  the registration spreadsheet. The spreadsheet linked project 15 to project\n  13's repository (jakobzeitler/interpretable-BO); its page and the summary\n  name janweinreich/best_batchers. No other project changes. Both repos have\n  no license file, so Table V is unaffected.\n- Scientific lessons gains one sentence on batch size (project 15) and\n  computational overhead (project 37), two limitations Referee 1 listed."
+  },
+  {
+   "sha": "e21dbb4238130f22d88183b463ba49e3bb626a80",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:30:03Z",
+   "committer": "github-actions[bot]",
+   "message": "ESI Table S2: per-project repository status (license, README, dependency files, last push), checked 27 Nov 2026\n\nReferee 1 asked for documentation, dependency status and maintenance per\nproject; Referee 4 (point 2) listed repositories without module\nrequirements. scripts/repo_status.py records them for the repository each\nproject links from Table III; outputs/repo_status.json is the raw result.\n\nThe check also updates Table V: project 22's repository\n([name removed]/BO-EMD-Materials, MIT in July) has since been removed, so the\ntally is 19 MIT and 5 inaccessible. Section IV reports the README,\ndependency-file and last-update counts."
+  },
+  {
+   "sha": "71c2787addcfc0188c547b622073ca469319018b",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:30:59Z",
+   "committer": "github-actions[bot]",
+   "message": "Abstract: one sentence on the new synthesis, lessons, outcomes and outlook"
+  },
+  {
+   "sha": "453ab7f5c071b58b6aff2e479094363df0cb1dab",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:33:59Z",
+   "committer": "github-actions[bot]",
+   "message": "Section IV: count unique repositories (36; projects 30 and 31 share one)"
+  },
+  {
+   "sha": "788e69576fbd2a30073b716c634cabc8f250e7c7",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:35:19Z",
+   "committer": "github-actions[bot]",
+   "message": "T1 font encoding with Latin Modern so accented author names extract and copy as single characters\n\nReferee 4 (minor 13) reported mangled names. The glyph-to-Unicode maps fixed\nthe ligatures (Griffiths, Jeffrey), but under OT1 accented letters were still\nbuilt from a separate accent glyph and extracted as '¨Ozkan', 'ˇSoˇsi´c',\n'L´ala'. With T1 and Latin Modern they extract as Özkan, Šošić and Lála.\nPagination is unchanged."
+  },
+  {
+   "sha": "4d82258b39896081d3f3e6fa8ee60008cbb0e32f",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:36:30Z",
+   "committer": "github-actions[bot]",
+   "message": "Response letter: page pointers for the 27-page build; ESI Table S2 in the R1 and R4.2 replies; font fix in the ligature reply"
+  },
+  {
+   "sha": "0b9b2ad9e5d8afc8eb0ecd65714e4da9d4589f51",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:40:34Z",
+   "committer": "github-actions[bot]",
+   "message": "References checked against Crossref and DataCite: wrong DOIs, wrong author lists, published versions\n\nCorrections backed by the registry record (full audit in byu-vcl\ndocs/bo-hackathon-submission/reference-check.md):\n- Wrong DOI: Szymanski 2023 (resolved to a yeast interactome paper),\n  Aldeghi 2022 and Graff 2021 (did not resolve).\n- Wrong author lists: Szymanski 2023, Aldeghi 2022, Johansen 2024,\n  Leeman 2024, Judge 2024, Sabanza-Gil 2025, scikit-optimize.\n- Preprints now published: Ansari and White (Digital Discovery 2024),\n  Sabanza-Gil (Nat. Comput. Sci. 2025), Valentine (Soft Matter 2025),\n  Rankovic (GOLLuM, now Nat. Mach. Intell. 2026); Adachi 2024 is AISTATS,\n  not NeurIPS; Maus and GAUCHE years and pages.\n- 27 missing DOIs added (Crossref title, author and year all matching).\n- language = {en} becomes {english}, so the build no longer needs\n  latexmk -f; one non-ASCII initial escaped so BibTeX does not split it."
+  },
+  {
+   "sha": "e693c28c9d048ba3e311cac92d5196c57f754219",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:42:23Z",
+   "committer": "github-actions[bot]",
+   "message": "Response letter: Other changes section (authorship, AI statement, references, Table III/V, data availability)"
+  },
+  {
+   "sha": "976949b767715d0c18e379142a3cadbbcb51a66d",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:43:45Z",
+   "committer": "github-actions[bot]",
+   "message": "References: arXiv numbers printed for arXiv-only entries (RSC style); Kristiadi 2024 is ICML 2024"
+  },
+  {
+   "sha": "909a0e97ed8a1ab665c54b6c6bc64a98dae49941",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:44:52Z",
+   "committer": "github-actions[bot]",
+   "message": "References: RDKit and Ax cited as software (they were typed as journal articles)"
+  },
+  {
+   "sha": "2faed12d8d55f85398588ecd742c16f35e44d54f",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:47:26Z",
+   "committer": "github-actions[bot]",
+   "message": "References: BayBE cited as its Digital Discovery 2025 paper; Diemar 2025 full title and author names per Crossref; drop a duplicated volume"
+  },
+  {
+   "sha": "38a4b3ef9dccabc94f1d607c36ee64560f319355",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T19:48:53Z",
+   "committer": "github-actions[bot]",
+   "message": "AI statement: add Claude Opus 5.5 (used for this round of revisions and the Crossref check)"
+  },
+  {
+   "sha": "8672b3c11aa9c41e5b05fc7736a080f87d39cafd",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T20:20:02Z",
+   "committer": "github-actions[bot]",
+   "message": "Consistency and wording fixes from an independent second-round read\n\n- Table I: ninth place is project 45 (General Optimizers), not 43 (the\n  awesome list); sixth place uses project 9's title as in Table III.\n- Abstract: 139 participants, as in the introduction and Fig. 2.\n- Project 43 also had no video: Section III and V.A count seven, and the\n  summaries of 19, 29, 42 and 43 now carry the no-video note Section III\n  promises.\n- Scientific lessons: the strengths are tied to projects; project 1's\n  BoTorch arm beat random search, so the 'little advantage over random'\n  example is project 23; the one direct noise test (project 23, 15 of 16)\n  is stated, which the reply to Referee 3 points to.\n- Section IV no longer claims mixed-expertise teams were an asset here;\n  it cites other hackathons and says this was not measured.\n- Future Opportunities: BayBE and BoFire are libraries, cited apart from\n  the graphical interfaces.\n- Summaries: chemical formulas print as subscripts (underscores were\n  escaped inside math), leftover model phrasing removed (36, 31, 27),\n  Aldeghi not 'Ali', Suzuki-Miyaura, ten missing spaces, 'Mutagenesis';\n  the carbon-capture claim no longer cites a perovskite solar-cell paper.\n- Table III: tracking parameters stripped from LinkedIn, X and YouTube\n  links (one LinkedIn link carried the sharer's member token).\n- AI statement: model identifiers and dates; the no-video summaries.\n- Fig. 1 caption, Acknowledgements grammar, two affiliation typos.\n- Response letter: R1.4 wording, R3 question 1 and R4 point 13 (consent)\n  answered directly; pointers for the 26-page build."
+  },
+  {
+   "sha": "930e8c6dcd744b5382f77740c8fbb3116d86d4a4",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T20:22:01Z",
+   "committer": "github-actions[bot]",
+   "message": "Cite the source of the hackathon definition quote (GitHub's hackathon guide); V.B no longer claims DoE baselines no project ran"
+  },
+  {
+   "sha": "8c20cd8df3ad898bd912602b2a66e6e8e9b399ae",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T20:22:23Z",
+   "committer": "github-actions[bot]",
+   "message": "Five continents, not four (Fig. 2 lists Algeria, Ghana and Australia)"
+  },
+  {
+   "sha": "3ebfe1268eb3fbd0d26ba167ef94ef0e1ed7d39d",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T20:25:41Z",
+   "committer": "github-actions[bot]",
+   "message": "ESI Table S3: the full URL behind every link icon in Table III (Referee 4, minor 11)"
+  },
+  {
+   "sha": "96eb7df52a25f90c4accc362a0a4ba7b4accee0d",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T20:27:18Z",
+   "committer": "github-actions[bot]",
+   "message": "Future Opportunities: 'about one in six' instead of 'large share'; DAS points to ESI Tables S1 to S3"
+  },
+  {
+   "sha": "1833a7cd3d58fd209e8ca3fd26517847403daa0a",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T20:29:33Z",
+   "committer": "github-actions[bot]",
+   "message": "Visible URLs instead of links behind text in Section II, Table II and the Fig. 3 and 4 captions (Referee 4, minor 11); letter pointers for the 27-page build"
+  },
+  {
+   "sha": "ad590f1871d4111439d55b2ea425742b9b2169a6",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T20:29:44Z",
+   "committer": "github-actions[bot]",
+   "message": "Response letter: minor 11 reply mentions the printed URLs"
+  },
+  {
+   "sha": "f5fccbb1f09cc1849a8e63cdf69df5156159c6bb",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T20:31:05Z",
+   "committer": "github-actions[bot]",
+   "message": "Section II refers to the Fig. 4 caption for the recordings instead of an inline URL (keeps page 4 from being left nearly empty); letter pointers for the 26-page build"
+  },
+  {
+   "sha": "ea6c36b41ca506cda1bae85eefc11e61389990d4",
+   "author": "github-actions[bot]",
+   "date": "2026-11-27T20:32:20Z",
+   "committer": "github-actions[bot]",
+   "message": "Reference note: keep GitHub capitalized"
+  },
+  {
+   "sha": "9c2a195abfe62c069033946fad68a5988e25f14b",
+   "author": "github-actions[bot]",
+   "date": "2026-12-29T19:26:37Z",
+   "committer": "github-actions[bot]",
+   "message": "Project 22: Table III and ESI Tables S2 and S3 say the repository is no longer available instead of linking it\n\nThe repository was private or removed when checked in November 2026, and\nits link carried a former author's GitHub username. process_spreadsheet.py\nholds the list (REPOSITORY_NO_LONGER_AVAILABLE); repo_status.py and\nesi_links_table.py pick the text up from the table. Section IV and the\nTable V caption now say the projects 'had' repositories rather than\n'link to' them, since Table III no longer links this one; the counts are\nunchanged (5 inaccessible)."
+  },
+  {
+   "sha": "73114d1b8d7bc072164f0aa76770f6ff3c7c5f36",
+   "author": "github-actions[bot]",
+   "date": "2026-12-29T19:26:37Z",
+   "committer": "github-actions[bot]",
+   "message": "Data availability: the new Zenodo version, 10.5281/zenodo.25766339\n\nThe new version of the AC-BO Hackathon 2024 record drops [name removed] and\n[name removed] as creators and from the project 22 entry. Its DOI is reserved\nand resolves once the version is published."
+  },
+  {
+   "sha": "a254f8275edd66fa0389db34de3fba6d18f665ec",
+   "author": "github-actions[bot]",
+   "date": "2026-12-29T19:29:23Z",
+   "committer": "github-actions[bot]",
+   "message": "Complete ESI in one PDF: the Zenodo record's summary of all projects, then Tables S1 to S3\n\nThe original ESI was a PDF of ac-bo-hackathon-2024-all-projects.md from the\nZenodo record and had no numbered tables; Tables S1 to S3 were a separate\naddendum. latex/esi.tex now builds both parts into one document\n(scripts/make_esi.sh). latex/esi_all_projects.md is the file from the new\nversion, 10.5281/zenodo.25766339, unchanged; scripts/esi_all_projects.py\nadds project 22's 'GitHub: repository no longer available' line and, unless\nPROJECT22_ZIP=1, leaves project-22.zip out, since whether the new version\nkeeps it is undecided. The tables moved to latex/esi_tables.tex, which\nesi_classification.tex still builds on its own. Table S1 points to Data\navailability in the main text; Table S2 says why project 22 is not linked."
+  },
+  {
+   "sha": "bec2378f4d4e5f6f74a828aebecb729742f59da0",
+   "author": "github-actions[bot]",
+   "date": "2026-12-29T19:32:09Z",
+   "committer": "github-actions[bot]",
+   "message": "latexdiff: unlink the baseline's GitHub icon where Table III now says the repository is no longer available\n\nThe marked-up PDF would otherwise keep the old project 22 URL, which named\na former author's account, in a link annotation."
+  },
+  {
+   "sha": "28d2783c60d42cd7f060d41f2861b22255d2f68d",
+   "author": "github-actions[bot]",
+   "date": "2026-12-29T19:32:09Z",
+   "committer": "github-actions[bot]",
+   "message": "Response letter: new Zenodo version (10.5281/zenodo.25766339), project 22's repository, one ESI document; Acknowledgements pointer is pages 21 and 22"
+  },
+  {
+   "sha": "1bb174a5cf1b50fae076a5fac70bf90bee28f39d",
+   "author": "github-actions[bot]",
+   "date": "2026-12-29T20:06:40Z",
+   "committer": "github-actions[bot]",
+   "message": "Fix two affiliation typos in the author list (Los Angeles, Department)\n\nThe two-typo sed from the upload set README, kept out of the patches\nbecause the file's context lines carry co-authors' e-mail addresses.\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  },
+  {
+   "sha": "1fecc48d0016c4048bf685a17e8b016f7cff28e0",
+   "author": "github-actions[bot]",
+   "date": "2026-12-29T20:12:52Z",
+   "committer": "github-actions[bot]",
+   "message": "Delete the unused latex/authors.tex\n\nIt held the 2023 LLM hackathon paper's author list and nothing includes\nit (main.tex only has it as a commented-out \\input), so\nlatex/authors-hardcoded.tex (124 authors) is now the only author file.\nmain.tex is left as is so it still matches the uploaded source.\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  },
+  {
+   "sha": "9c09b44659aef8f2c0e6e1e9925fffd52f4c8171",
+   "author": "github-actions[bot]",
+   "date": "2026-12-29T20:16:16Z",
+   "committer": "github-actions[bot]",
+   "message": "Replace the stale PDFs with the ones uploaded to the journal\n\nThe committed PDFs predated the 30 patches and still cited the old Zenodo\nDOI. These are byte-for-byte copies of the upload set (byu-vcl d74d11a),\nwhich was built from this tree:\n\n- copilot-main-fixed.pdf: BO_Hackathon_Manuscript_Revised.pdf (26 pages)\n- copilot-main-diff.pdf: BO_Hackathon_Manuscript_Revised_marked_changes.pdf\n- RESPONSE_TO_REVIEWERS.pdf: Response_to_Referees.pdf\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  }
+ ],
+ "175": [
+  {
+   "sha": "f06da908a0278946e0bf2c7c1ab0b2e4ef3b873e",
+   "author": "github-actions[bot]",
+   "date": "2026-08-19T21:16:06Z",
+   "committer": "github-actions[bot]",
+   "message": "Add participant roster and Edison trajectory task id for issue #172 before/after analysis\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>"
+  },
+  {
+   "sha": "7e2aca6f86c9dc9f87f1e556bf356c1ac490f70b",
+   "author": "github-actions[bot]",
+   "date": "2026-08-19T21:54:02Z",
+   "committer": "github-actions[bot]",
+   "message": "Add before/after trajectory analysis for the 126 hackathon co-authors\n\nPer-person April 2024 vs August 2026 snapshots (trajectories.json), external\nhackathon mentions sweep (hackathon_mentions.json), Edison literature scan,\nstudent outcome figure, and synthesis report for issue #172.\n\nCo-authored-by: Sterling G. Baird <45469701+sgbaird@users.noreply.github.com>"
+  }
+ ],
+ "177": [
+  {
+   "sha": "444a8381d7b3f389b5f3048b3abb47433265af1a",
+   "author": "sgbaird",
+   "date": "2026-09-26T15:04:30Z",
+   "committer": "sgbaird",
+   "message": "Claude workflow: claude.yml on claude-opus + GitHub token re-mint\n\n- .github/workflows/claude.yml\n- CLAUDE.md\n- scripts/refresh_github_app_token.py\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  }
+ ],
+ "178": [
+  {
+   "sha": "9ddcbc132f5479bb23c487746f41cd13e542b1cb",
+   "author": "sgbaird",
+   "date": "2026-09-26T17:07:51Z",
+   "committer": "sgbaird",
+   "message": "claude.yml: resolve PRIMARY_MODEL for a bare @claude\n\nA bare @claude has no model part, so PRIMARY_MODEL reached the CLI\nunresolved as \"claude-opus\", which it rejects. Resolve it like a tag so\nit becomes the alias \"opus\".\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  }
+ ],
+ "179": [
+  {
+   "sha": "4749a4e2d62135bd7f4dd3b3534bc91d825d175b",
+   "author": "sgbaird",
+   "date": "2026-11-14T00:48:39Z",
+   "committer": "sgbaird",
+   "message": "Let @claude run Python on PRs the Claude app opened\n\nclaude-code-action v1.0.273 added restrict_untrusted_prs (default true). It\ndenies python, pip, uv, node, bash and similar commands on PRs whose author\nlacks write access, and counts every bot as such, so @claude runs on\nclaude[bot]'s own PRs lost Python. Turn it off only when the PR author is\nclaude[bot]; PRs from anyone else keep the guard.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01M9ry6DefkG3sKKJ9kMxYZv"
+  }
+ ],
+ "180": [
+  {
+   "sha": "b75d277b0d5efa52a0d2d3eca138428f4475ff30",
+   "author": "sgbaird",
+   "date": "2026-11-24T21:36:24Z",
+   "committer": "sgbaird",
+   "message": "Let a run started on a PR open a new PR on a new claude/* branch\n\nclaude-code-action's push wrapper only updates the branch a run started on, so a\nrun on an open PR can't open a separate PR, and sessions now decline to go around\nit. Add scripts/push_new_branch.sh, which only creates new claude/* branches\n(refuses other names and existing branches, never overwrites), and a CLAUDE.md\nsection authorizing it plus gh pr create. Same change as\nvertical-cloud-lab/byu-vcl PR 381, tested there on PRs 382 and 384.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  }
+ ],
+ "182": [
+  {
+   "sha": "7edb903b08cfa6742eb4eb2240559d45d3ed5466",
+   "author": "sgbaird",
+   "date": "2026-12-29T19:40:14Z",
+   "committer": "sgbaird",
+   "message": "Update the project 22 page: team list and repository link\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+  }
+ ]
+}
