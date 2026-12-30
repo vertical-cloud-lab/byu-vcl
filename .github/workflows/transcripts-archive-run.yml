@@ -51,6 +51,7 @@ jobs:
       actions: read
     outputs:
       count: ${{ steps.collect.outputs.count }}
+      shards: ${{ steps.collect.outputs.shards }}
     env:
       ZENODO_BASE_URL: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets.ZENODO_BASE_URL || secrets.ZENODO_SANDBOX_BASE_URL }}
       ZENODO_TOKEN: ${{ vars.TRANSCRIPTS_ZENODO_TARGET == 'production' && secrets[inputs.production_token_secret] || secrets.ZENODO_SANDBOX_API_TOKEN }}
@@ -120,8 +121,14 @@ jobs:
   review:
     needs: collect
     if: needs.collect.outputs.count != '0'
+    # Up to four jobs, each on its own Claude seat: one seat's 5-hour limit covers about 30 batches.
+    # A job that fails leaves its transcripts out; the next run collects them again.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.collect.outputs.shards) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 340   # four batches at a time; none starts after 280 min, and those left are retried
+    timeout-minutes: 340   # two batches at a time; none starts after 280 min, and those left are retried
     permissions:
       contents: read
     env:
@@ -139,6 +146,11 @@ jobs:
         with:
           name: review-${{ inputs.name }}
           path: _review
+
+      - name: Keep this job's share
+        run: >-
+          python3 transcripts-archive/transcripts.py shard --dir _review/red
+          --shard ${{ matrix.shard }} --of ${{ strategy.job-total }}
 
       # Same seat pool and same probe as claude.yml (copied verbatim, with
       # MODEL set from this workflow's env).
@@ -167,6 +179,7 @@ jobs:
           TOK_PENGUIN: ${{ secrets.CLAUDE_TOKEN_PENGUIN }}
           MODEL: ${{ env.REVIEW_MODEL }}
           SKIP_SEATS: ""
+          SHARD: ${{ matrix.shard }}
         run: |
           cat > "$RUNNER_TEMP/pick_seat.py" <<'PY'
           import json, os, re, subprocess, tempfile
@@ -184,7 +197,7 @@ jobs:
           preferred =[x for x in os.environ.get("CLAUDE_TOKEN_PREFERRED", "").split() if x in seats]
           rest = [x for x in seats if x not in preferred]
           if rest:
-              k = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) % len(rest)
+              k = (int(os.environ.get("GITHUB_RUN_NUMBER", "0")) * 4 + int(os.environ.get("SHARD", "0"))) % len(rest)
               rest = rest[k:] + rest[:k]
           skip = set(os.environ.get("SKIP_SEATS", "").split())
           order = [x for x in preferred + rest if x not in skip]
@@ -267,7 +280,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           command -v claude >/dev/null || npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
-          python3 transcripts-archive/review_batches.py --dir _review --batch-mb 8 \
+          python3 transcripts-archive/review_batches.py --dir _review --batch-mb 8 --workers 2 \
             --model "$REVIEW_MODEL" --effort "$REVIEW_EFFORT"
 
       # Apply here, in the same job, and delete the edit list: in a public repo an uploaded
@@ -289,7 +302,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: approved-${{ inputs.name }}
+          name: approved-${{ inputs.name }}-${{ matrix.shard }}
           path: _approved
           if-no-files-found: warn
           retention-days: 3
@@ -314,8 +327,15 @@ jobs:
       - run: pip install --quiet "requests>=2.32"
       - uses: actions/download-artifact@v4
         with:
-          name: approved-${{ inputs.name }}
-          path: ${{ runner.temp }}/approved
+          pattern: approved-${{ inputs.name }}-*
+          path: ${{ runner.temp }}/parts
+      - name: Join the review jobs' results
+        run: |
+          # A single match is unpacked without its own folder; give it one.
+          if [ -d "$RUNNER_TEMP/parts/red" ]; then
+            mkdir "$RUNNER_TEMP/one" && mv "$RUNNER_TEMP/parts" "$RUNNER_TEMP/one/review-1" && mv "$RUNNER_TEMP/one" "$RUNNER_TEMP/parts"
+          fi
+          python transcripts-archive/transcripts.py merge --src "$RUNNER_TEMP/parts" --out "$RUNNER_TEMP/approved"
       - name: Read the verdict
         id: verdict
         shell: python
