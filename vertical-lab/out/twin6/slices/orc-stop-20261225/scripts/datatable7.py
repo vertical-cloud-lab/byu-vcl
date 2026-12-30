@@ -19,4 +19,4 @@ for a in sys.argv[1:]:
     for i, x in enumerate((len(b), gb, len(sv), len(kept), len(only), ogb)): T[i] += x
     print(f"| `{label}` | {what} | {where} | {len(b)} | {gb:.1f} | {len(sv)} | `{ms}…` | {len(kept)}/{len(b)} | "
           f"{len(only)}{f' ({ogb:.1f} GB)' if only else ''} |")
-print(f"| **total** | | | {T[0]} | {T[1]:.1f} | {T[2]} | | {T[3]}/{T[0]} | {T[4]}{f' ({T[5]:.1f} GB)' if T[4] else ''} |")
+print(f"| **total** | | | {T[0]} | {T[1]:.1f} | {T[2]:,} | | {T[3]}/{T[0]} | {T[4]}{f' ({T[5]:.1f} GB)' if T[4] else ''} |")
