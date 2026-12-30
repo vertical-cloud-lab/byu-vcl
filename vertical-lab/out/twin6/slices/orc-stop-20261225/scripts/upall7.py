@@ -3,7 +3,9 @@ pack order, with N workers taking bundles from one queue (427-51741765495's upq.
 a worker idle). A bundle counts as kept when Box's SHA-1 of the stored file equals the local file's (orc_upload2.py
 records both); its runner copy is then deleted. When a pack is fetched ("fetched all" in its fetch.log) and every bundle
 its MANIFEST.csv lists is kept, its MANIFEST.csv goes to Box as <pack>-<stamp>.MANIFEST.csv. A file that fails three
-times is left for a later session. Records: /tmp/up/g<pack>_box<worker>.jsonl (orc_upload2.py's lines).
+times is left for a later session. Records: /tmp/up/g<pack>_box<worker>.jsonl (orc_upload2.py's lines); a pack's
+bundles count as kept only from its own records. ROOT/rename.txt lists "<pack> <bundle>" pairs whose bundle name
+another pack also has (pack7g and pack7h were packed in the same second): those go to Box as <pack>.<bundle>.
   python upall7.py ROOT pack7a,pack7b,... NWORKERS"""
 import csv, glob, json, os, re, subprocess, sys, threading, time
 root, packs, nw = sys.argv[1], sys.argv[2].split(","), int(sys.argv[3])
@@ -20,13 +22,19 @@ def unclaim(path):
     try: os.remove(path + ".claim")
     except FileNotFoundError: pass
 def claimed(path): return os.path.exists(path + ".claim")
-def kept_names():
+RENAME = set()     # (pack, bundle) pairs whose name another pack's bundle also has: uploaded as <pack>.<bundle>
+if os.path.exists(f"{root}/rename.txt"):
+    RENAME = {tuple(ln.split()[:2]) for ln in open(f"{root}/rename.txt") if ln.strip()}
+def kept_names(p):
+    """the names Box holds with a matching SHA-1, from pack p's own upload records only (pack7g and pack7h were packed
+    in the same second, so 19 of their bundle names are the same), with a "<pack>." upload prefix taken off"""
     ok = set()
-    for p in glob.glob("/tmp/up/g7*_box*.jsonl"):
-        for ln in open(p):
+    for f in glob.glob(f"/tmp/up/g{p.replace('pack', '')}_box*.jsonl"):
+        for ln in open(f):
             try: r = json.loads(ln)
             except ValueError: continue
-            if r.get("service") == "box" and r.get("hash_match"): ok.add(r["name"])
+            if r.get("service") == "box" and r.get("hash_match"):
+                n = r["name"]; ok.add(n[len(p) + 1:] if n.startswith(p + ".") else n)
     return ok
 def pack_state(p, kept):
     d = f"{root}/{p}"
@@ -44,8 +52,9 @@ def pack_state(p, kept):
             if not os.path.exists(man): subprocess.run(["cp", f"{d}/MANIFEST.csv", man])
     return fetched, failed, here, names, man
 def next_job():
-    kept = kept_names(); all_done = True
+    all_done = True
     for p in packs:
+        kept = kept_names(p)
         fetched, failed, here, names, man = pack_state(p, kept)
         for f in here:
             path = f"{root}/{p}/bundles/{f}"
@@ -61,11 +70,21 @@ def next_job():
             all_done = all_done and tries.get(man, 0) >= 3 and not claimed(man)
     return "DONE" if all_done else None
 def prune():
-    kept = kept_names()
     for p in packs:
+        kept = kept_names(p)
         for f in glob.glob(f"{root}/{p}/bundles/*.tar.zst"):
             if os.path.basename(f) in kept and not claimed(f):
-                os.remove(f); print(f"pruned runner copy {os.path.basename(f)}", flush=True)
+                os.remove(f); print(f"pruned runner copy {p}/{os.path.basename(f)}", flush=True)
+                link = f"{root}/{p}/boxname/{p}.{os.path.basename(f)}"
+                if os.path.exists(link): os.remove(link)
+def upload_path(p, path):
+    """the path to upload: a hard link named <pack>.<bundle> when another pack has a bundle of the same name"""
+    b = os.path.basename(path)
+    if (p, b) not in RENAME: return path
+    os.makedirs(f"{root}/{p}/boxname", exist_ok=True)
+    link = f"{root}/{p}/boxname/{p}.{b}"
+    if not os.path.exists(link): os.link(path, link)
+    return link
 def worker(w):
     global stop
     while not stop:
@@ -78,14 +97,14 @@ def worker(w):
         p, path = j
         out = f"/tmp/up/g{p.replace('pack', '')}_box{TAG}{w}.jsonl"
         t0 = time.time()
-        subprocess.run(UP + [out, "3e9", path], env=dict(os.environ, UP_WATCH="1"))
+        subprocess.run(UP + [out, "3e9", upload_path(p, path) if path.endswith(".tar.zst") else path], env=dict(os.environ, UP_WATCH="1"))
         with lock:
             unclaim(path); prune()
         print(f"worker {w}: {os.path.basename(path)} {os.path.getsize(path)/1e9 if os.path.exists(path) else 0:.2f} GB left on disk, {time.time()-t0:.0f} s", flush=True)
 ts = [threading.Thread(target=worker, args=(w,)) for w in range(nw)]
 for t in ts: t.start()
 for t in ts: t.join()
-kept = kept_names()
 for p in packs:
+    kept = kept_names(p)
     fetched, failed, here, names, man = pack_state(p, kept)
     print(f"{p}: fetched={fetched} failed={failed} bundles kept {len(names & kept)}/{len(names)} manifest kept={bool(man) and os.path.basename(man) in kept}", flush=True)

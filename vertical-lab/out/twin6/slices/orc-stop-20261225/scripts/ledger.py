@@ -3,8 +3,11 @@ is marked kept on Box when Box's reported SHA-1 of the stored file equals the lo
 equals the manifest's), and on OneDrive when OneDrive's reported size equals the file's (no hash comes back
 through the request link). Writes OUT.csv and prints a summary.
   python ledger.py PACK_MANIFEST.csv OUT.csv UPLOAD.jsonl [...]"""
-import csv, json, sys
+import csv, json, os, sys
 man, out = sys.argv[1], sys.argv[2]
+# a bundle uploaded as "<pack>.<bundle>" (because another pack has a bundle of the same name) counts for <bundle> when
+# <pack> is the name of the folder that holds PACK_MANIFEST.csv
+label = os.path.basename(os.path.dirname(os.path.abspath(man)))
 best = {}
 for p in sys.argv[3:]:
     for ln in open(p):
@@ -12,10 +15,12 @@ for p in sys.argv[3:]:
         ok = r.get("hash_match") if r["service"] == "box" else r.get("size_match")
         if not ok:
             continue
-        k = (r["service"], r["name"])
+        nm = r["name"]; alias = nm.startswith(label + ".")
+        k = (r["service"], nm[len(label) + 1:] if alias else nm)
         if k in best: continue
         if r["service"] == "box":
-            v = f"kept: SHA-1 {r['sha1']} matches, sha256 {r['sha256'][:16]}… ({r.get('utc', '')})"
+            v = (f"kept{' as ' + nm if alias else ''}: SHA-1 {r['sha1']} matches, sha256 {r['sha256'][:16]}… "
+                 f"({r.get('utc', '')})")
         else:
             v = f"size-checked: {r['bytes']} bytes match; local quickXorHash {r.get('quickXorHash', '')} ({r.get('utc', '')})"
         best[k] = (v, r["sha256"])
