@@ -279,7 +279,7 @@ def new_session(**kw):
 
 
 def prompt_record(rec, item, text_override=None):
-    """The exact prompt text from an item, with its first revision if it was edited."""
+    """The prompt text from an item, with its first revision if it was edited."""
     revs = rec.revisions(item)
     final = text_override if text_override is not None else item_text(item)
     first = None

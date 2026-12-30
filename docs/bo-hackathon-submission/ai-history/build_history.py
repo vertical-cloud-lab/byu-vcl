@@ -7,7 +7,7 @@ Reads the cleaned records (see sessions.py and clean.py) and writes, in this fol
   zenodo/ESI_AI_History_Outputs.html      companion file: every prompt and posted output in full
   zenodo/ESI_AI_History_Outputs.jsonl     the same, one JSON object per session
   zenodo/sessions.csv                     the session table as data
-  zenodo/prompts.jsonl                    the exact prompt text of every session (for the checks)
+  zenodo/prompts.jsonl                    the prompt text of every session (for the checks)
   data/counts.json                        the counts quoted in the summary
   figures/*.svg                           the figures
 
@@ -697,7 +697,7 @@ def build_main_html(sessions, recs, c, values, texts):
         out.append(session_row(s))
     out.append("</tbody></table></section>")
     # prompts by thread
-    out.append('<h2 id="sec-prompts">3. Prompts word for word, by thread</h2>')
+    out.append('<h2 id="sec-prompts">3. Prompts, by thread</h2>')
     out.append(fill(texts["prompts_intro"], values))
     groups = defaultdict(list)
     for s in sessions:
@@ -749,14 +749,14 @@ def build_companion(sessions, recs, values, summaries):
         "<p>Companion to the ESI file <i>History of the AI prompts and posted outputs</i> of the paper "
         "&ldquo;Bayesian Optimization Hackathon for Chemistry and Materials&rdquo; (Digital "
         "Discovery, DD-ART-06-2026-000353, revised). Section A has one section per session, with the anchor of "
-        "its row number (for example <code>#S001</code>): the prompt exactly as recorded, then every output the "
-        "tool posted, exactly as recorded (for Claude Code the final text of its progress comment, for the Copilot "
+        "its row number (for example <code>#S001</code>): the prompt, then every output the tool posted (for "
+        "Claude Code the final text of its progress comment, for the Copilot "
         "coding agent its replies and the description of any pull request it opened, for Copilot code review the "
         "review and its comments, for Edison the answer file, and for the January 2025 summarization script the "
         "summary files it wrote). Section B gives each project summary twice: the raw output of January 2025 and "
         "the edited text the manuscript prints, with the commits that changed it. {{n_sessions}} sessions; "
         "{{output_mchars}} million characters of output.</p>"
-        "<p>Every item is reproduced as it appears in the thread export of the Zenodo record for this paper "
+        "<p>Every item is taken from the thread export of the Zenodo record for this paper "
         "(version DOI {{record_doi}}, file {{record_file}}), fetched from GitHub on {{build_date}}. Sessions and "
         "passages that concerned only paper administration, journal uploads or repository settings are not "
         "included. Credentials, e-mail addresses and private links are removed.</p>", values))
@@ -896,7 +896,7 @@ def main():
         "first_date": min(s["date"] for s in sessions if s["date"]),
         "last_date": max(s["date"] for s in sessions if s["date"]),
         # rows kept as a row only hold REPLACED_TEXT in place of the prompt, so they are not counted
-        "n_prompts_verbatim": sum(1 for s in sessions if s["prompt_text"] and s["prompt_text"] != S.clean.REPLACED_TEXT),
+        "n_prompts_given": sum(1 for s in sessions if s["prompt_text"] and s["prompt_text"] != S.clean.REPLACED_TEXT),
         "n_local_claude": sum(1 for s in sessions if s["tool_label"] == "Claude Code CLI (commits only)"),
         "n_req_notfound": len(notfound),
         "req_notfound_rows": ", ".join(s["sid"] for s in notfound) or "none",

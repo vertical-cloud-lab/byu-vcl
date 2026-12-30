@@ -42,7 +42,7 @@ Upload the files of [`ai-history/zenodo/`](ai-history/zenodo/) as they are:
 | `github-threads.jsonl` | The cleaned threads of both repositories in one file: AC-BO 159 to 168 and 170 to 176, byu-vcl 185 and 186 (631 records, conversation-archive format). |
 | `ESI_AI_History.pdf` | The SI, 41 pages. |
 | `ESI_AI_History_Outputs.html`, `ESI_AI_History_Outputs.jsonl` | The companion file. |
-| `sessions.csv`, `prompts.jsonl` | The session table and the exact prompts. |
+| `sessions.csv`, `prompts.jsonl` | The session table and the prompts. |
 | `README.md` | What the files are, and how to look an item up. |
 
 Lookup, tested on the local file:
