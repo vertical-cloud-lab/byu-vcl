@@ -119,7 +119,8 @@ def main():
             approved += 1
             for e in edits:
                 if isinstance(e, dict):
-                    all_edits.append(e)
+                    # Which transcripts this reviewer read: if the edit matches nothing, they are held back.
+                    all_edits.append({**e, "batch": sorted(names)})
             for h in holds:
                 if isinstance(h, dict) and h.get("file"):
                     all_holds.append(h)

@@ -395,6 +395,45 @@ def _scan_file(p: pathlib.Path) -> tuple[dict, list]:
     return counts, contexts
 
 
+def _is_jsonl(t: str) -> bool:
+    try:
+        for line in t.split("\n"):
+            if line.strip():
+                json.loads(line)
+        return True
+    except ValueError:
+        return False
+
+
+def _redact_decoded(t: str, sec: str, mark: str):
+    """Redact a gitleaks secret whose ends cut through a JSON escape (it stops at the backslash of a
+    \\n, say), by replacing it inside the decoded strings. Returns None if it can't be found there."""
+    try:
+        dec = json.loads(f'"{sec.rstrip(chr(92))}"')
+    except ValueError:
+        return None
+    if len(dec) < 6:
+        return None
+    hit = False
+
+    def walk(v):
+        nonlocal hit
+        if isinstance(v, str):
+            hit |= dec in v
+            return v.replace(dec, mark)
+        if isinstance(v, list):
+            return [walk(x) for x in v]
+        if isinstance(v, dict):
+            return {walk(k): walk(x) for k, x in v.items()}
+        return v
+
+    enc = json.dumps(dec, ensure_ascii=False)[1:-1]
+    lines = [json.dumps(walk(json.loads(x)), ensure_ascii=False) if enc in x or dec in x else x
+             for x in t.split("\n")]
+    new = "\n".join(lines)
+    return new if hit and enc not in new and dec not in new else None
+
+
 def _apply_gitleaks(d: pathlib.Path, report_path: str) -> dict:
     """Redact every secret a gitleaks report found (gitleaks' ~220 maintained service rules).
 
@@ -420,20 +459,20 @@ def _apply_gitleaks(d: pathlib.Path, report_path: str) -> dict:
         counts = {}
         for rule, sec in sorted(items, key=lambda x: -len(x[1])):
             forms = {sec, json.dumps(sec, ensure_ascii=False)[1:-1]}
-            hit = False
+            mark, new = f"[REDACTED gitleaks {rule}]", t
             for s in forms:
-                if s and s in t:
-                    t = t.replace(s, f"[REDACTED gitleaks {rule}]")
-                    hit = True
+                if s:
+                    new = new.replace(s, mark)
+            hit = new != t
+            if hit and not _is_jsonl(new):
+                new = _redact_decoded(t, sec, mark) or new   # still broken: held back below
+            t = new
             if hit:
                 counts[f"gitleaks:{rule}"] = counts.get(f"gitleaks:{rule}", 0) + 1
         # A replacement must leave every line valid JSON; otherwise hold the transcript back.
-        try:
-            for line in t.split("\n"):
-                if line.strip():
-                    json.loads(line)
+        if _is_jsonl(t):
             p.write_text(t, encoding="utf-8")
-        except ValueError:
+        else:
             p.unlink()
             print(f"{name}: a gitleaks redaction broke the JSON; holding that transcript back")
             counts["held (gitleaks)"] = 1
@@ -515,7 +554,14 @@ def cmd_apply(a) -> None:
         p = d / pathlib.Path(name).name
         if p.exists():
             p.unlink()
-    applied = missed = covered = 0
+    applied = missed = covered = on_held = 0
+
+    def hold(name, why):
+        (d / name).unlink(missing_ok=True)
+        held.add(name)
+        print(f"{why} {name}; holding that transcript back")
+
+    known = {p.name for p in d.glob("*.jsonl")} | held
     edits = [e for e in (edits if isinstance(edits, list) else [])
              if isinstance(e, dict) and isinstance(e.get("find"), str) and len(e["find"]) >= 4]
     # Longest first, so a string inside a longer one is redacted with it. Its own edit then finds
@@ -524,6 +570,11 @@ def cmd_apply(a) -> None:
     done = {}
     for e in edits:
         named = bool(e.get("file")) and e["file"] != "*"
+        if named and pathlib.Path(e["file"]).name in held:
+            on_held += 1   # that transcript isn't being published anyway
+            continue
+        if named and pathlib.Path(e["file"]).name not in known:
+            named = False   # a mistyped file name: look for the string everywhere instead
         targets = [d / pathlib.Path(e["file"]).name] if named else sorted(d.glob("*.jsonl"))
         reason = re.sub(r"[^\w .,'-]", "", str(e.get("reason") or "review"))[:60]
         find = e["find"]
@@ -554,17 +605,17 @@ def cmd_apply(a) -> None:
                     hit = True
                     done.setdefault(p.name, []).extend(used)
                 except ValueError:
-                    pass
-            elif named and any(n and n in o for n in needles for o in done.get(p.name, [])):
-                covered += 1
-                hit = True
-                continue
-            if not hit and named:
-                # An edit the code can't apply means a string the review wanted gone may still be
-                # there: hold the whole transcript back rather than publish it.
-                p.unlink()
-                held.add(p.name)
-                print(f"review edit not found in {p.name}; holding that transcript back")
+                    hold(p.name, "a review edit broke the JSON in")
+        if not hit and any(n and n in o for n in needles for t in targets for o in done.get(t.name, [])):
+            covered += 1
+            hit = True
+        if not hit:
+            # An edit the code can't apply means a string the review wanted gone may still be there:
+            # hold back the transcript it names, or, if it names none, all those its reviewer read.
+            where = [t.name for t in targets] if named else (e.get("batch") or [t.name for t in targets])
+            for name in where:
+                if name not in held:
+                    hold(name, "review edit not found in")
         applied += hit
         missed += not hit
     # The final scan must find nothing new: everything it would catch is already replaced.
@@ -585,7 +636,8 @@ def cmd_apply(a) -> None:
     meta = [m for m in meta if m["file"] not in held]
     (d / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(f"held back {len(held)} transcript(s); applied {applied - covered} review edit(s), "
-          f"{covered} already covered by a longer one, {missed} not found")
+          f"{covered} already covered by a longer one, {missed} not found, "
+          f"{on_held} for transcripts already held back")
     if leftovers:
         die(f"the final scan still redacted items in {len(leftovers)} file(s): {leftovers}")
 
