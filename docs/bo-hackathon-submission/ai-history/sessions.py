@@ -811,7 +811,7 @@ def attach_commits(s, commits, prefix_index, heads):
                     and branches and lo <= ts(row["author_date"]) <= hi and on_branch(c)),
                    key=lambda c: ts(commits[c]["author_date"]))
     s["branches"] = sorted(branches)
-    s["commits"] = sorted(set(named) | set(found), key=lambda c: ts(commits[c]["author_date"]))
+    s["commits"] = sorted(set(named) | set(found), key=lambda c: (ts(commits[c]["author_date"]), c))
     extra = [c for c in found if c not in named]
     if extra:
         s["commits_source"] = "branch"
@@ -887,7 +887,7 @@ def build_sessions(recs, commits, heads, edison_path, summaries_path, runs_path=
             more = [c for c, row in commits.items() if row["repo"] == ACBO and row["subject"] == clean.REPLACED_TEXT
                     and t0 <= ts(row["author_date"]) <= last + timedelta(minutes=2)]
             if more:
-                s["commits"] = sorted(set(s["commits"]) | set(more), key=lambda c: ts(commits[c]["author_date"]))
+                s["commits"] = sorted(set(s["commits"]) | set(more), key=lambda c: (ts(commits[c]["author_date"]), c))
                 s["notes"].append(f"{len(more)} of its commits are on the AC-BO revision branch (PR #171), attributed "
                                   f"by author (claude[bot]) and time")
 

@@ -743,7 +743,7 @@ def build_companion(sessions, recs, values, summaries):
     out.append("<h1>ESI companion file: every AI prompt and posted output in full</h1>")
     out.append(fill(
         "<p>Companion to the ESI file <i>History of the AI prompts and posted outputs</i> of the paper "
-        "&ldquo;Bayesian Optimization Hackathon for Chemistry and Materials: lessons learned&rdquo; (Digital "
+        "&ldquo;Bayesian Optimization Hackathon for Chemistry and Materials&rdquo; (Digital "
         "Discovery, DD-ART-06-2026-000353, revised). Section A has one section per session, with the anchor of "
         "its row number (for example <code>#S001</code>): the prompt exactly as recorded, then every output the "
         "tool posted, exactly as recorded (for Claude Code the final text of its progress comment, for the Copilot "

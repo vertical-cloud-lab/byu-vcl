@@ -25,7 +25,7 @@ Status: **done**; **partly** (answered, but a referee could reasonably ask for m
 | --- | --- | --- | --- |
 | Meta-analysis: commonalities and differences between teams | Last paragraph of Section IV | p. 19 | done |
 | Does prior expertise affect outcomes? | Not measured. The text used to say mixed teams "appeared to be an asset"; it now cites other hackathons for that and says it was not measured here, matching the reply | p. 19 | done (as a stated limitation) |
-| Follow-up studies, ultimate gain | Section VI: continuation trail for about 19 projects, cohort statistics recounted for the 124 current co-authors, career moves; now with numbered references | VI, p. 20 | done |
+| Follow-up studies, ultimate gain | Section VI: continuation trail for about 19 projects, cohort statistics for the 124 co-authors, career moves; now with numbered references | VI, p. 20 | done |
 | Reflective component, lessons learned | Section V | pp. 19 to 20 | done |
 
 ## Referee 3

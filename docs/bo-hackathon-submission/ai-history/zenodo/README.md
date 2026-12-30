@@ -2,7 +2,7 @@
 
 Version DOI: [10.5281/zenodo.25774361](https://doi.org/10.5281/zenodo.25774361)
 
-These files go with the paper "Bayesian Optimization Hackathon for Chemistry and Materials: lessons learned"
+These files go with the paper "Bayesian Optimization Hackathon for Chemistry and Materials"
 (Digital Discovery, manuscript DD-ART-06-2026-000353, revised). They list each request made to an AI tool for the
 paper, word for word, with what the tool posted in reply. They record prompts and posted outputs, not complete
 session logs. Sessions and passages that concerned only paper administration, journal uploads or repository
