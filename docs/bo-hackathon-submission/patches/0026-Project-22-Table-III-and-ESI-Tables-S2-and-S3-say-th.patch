@@ -1,0 +1,179 @@
+From ca312fd5afdb7391527117448a94656ac5f6948f Mon Sep 17 00:00:00 2001
+From: "claude[bot]" <41898282+claude[bot]@users.noreply.github.com>
+Date: Tue, 29 Dec 2026 19:26:37 +0000
+Subject: [PATCH 26/30] Project 22: Table III and ESI Tables S2 and S3 say the
+ repository is no longer available instead of linking it
+
+The repository was private or removed when checked in November 2026, and
+its link carried a former author's GitHub username. process_spreadsheet.py
+holds the list (REPOSITORY_NO_LONGER_AVAILABLE); repo_status.py and
+esi_links_table.py pick the text up from the table. Section IV and the
+Table V caption now say the projects 'had' repositories rather than
+'link to' them, since Table III no longer links this one; the counts are
+unchanged (5 inaccessible).
+---
+ latex/esi_links_table.tex             |  2 +-
+ latex/esi_repo_status_table.tex       |  2 +-
+ main.tex                              |  4 ++--
+ outputs/repo_status.json              |  5 ++---
+ python_scripts/process_spreadsheet.py | 11 ++++++++++-
+ scripts/esi_links_table.py            |  5 ++++-
+ scripts/repo_status.py                | 17 +++++++++++++----
+ 7 files changed, 33 insertions(+), 13 deletions(-)
+
+diff --git a/latex/esi_links_table.tex b/latex/esi_links_table.tex
+index 295f88a..0b6b829 100644
+--- a/latex/esi_links_table.tex
++++ b/latex/esi_links_table.tex
+@@ -19,7 +19,7 @@
+ 19 & none \\
+ 20 & GitHub: \url{https://github.com/AC-BO-Hackathon/project-optimystics} \newline LinkedIn: \url{https://www.linkedin.com/posts/ilya-yakavets_closed-loop-optimization-of-hydrogel-formulations-activity-7239817503994957824-ZRVk} \newline Video: \url{https://youtu.be/Qbvq7uolQr8} \\
+ 21 & GitHub: \url{https://github.com/AC-BO-Hackathon/project-The_OSU_ChemEs} \newline Video: \url{https://www.youtube.com/watch?v=uYXAe3sRUSo} \\
+-22 & GitHub: \url{https://github.com/shijiale0609/BO-EMD-Materials} \newline Video: \url{https://www.youtube.com/watch?v=I179UR8P054} \\
++22 & GitHub: repository no longer available \newline Video: \url{https://www.youtube.com/watch?v=I179UR8P054} \\
+ 23 & GitHub: \url{https://github.com/AC-BO-Hackathon/project-noisy-nerds} \\
+ 24 & GitHub: \url{https://github.com/AndySAnker/ScattBO} \newline X/Twitter: \url{https://x.com/SodeAndy/status/1773474538631651769} \newline Video: \url{https://github.com/AndySAnker/ScattBO/tree/main/presentation} \\
+ 25 & GitHub: \url{https://github.com/alxfgh/BO-De-Novo-Drug-Design-Docking} \newline Video: \url{https://www.youtube.com/watch?v=nVtTYXxG7i4} \\
+diff --git a/latex/esi_repo_status_table.tex b/latex/esi_repo_status_table.tex
+index 66efa9e..9e1a970 100644
+--- a/latex/esi_repo_status_table.tex
++++ b/latex/esi_repo_status_table.tex
+@@ -19,7 +19,7 @@
+ 19 & no repository (proposal stage) & \multicolumn{4}{l}{} \\
+ 20 & \path{AC-BO-Hackathon/project-optimystics} & none & yes & pyproject.toml, requirements.txt, setup.cfg & 2024-03 \\
+ 21 & \path{AC-BO-Hackathon/project-The_OSU_ChemEs} & \multicolumn{4}{l}{private or removed when checked} \\
+-22 & \path{shijiale0609/BO-EMD-Materials} & \multicolumn{4}{l}{private or removed when checked} \\
++22 & repository no longer available & \multicolumn{4}{l}{private or removed when checked} \\
+ 23 & \path{AC-BO-Hackathon/project-noisy-nerds} & none & yes & pyproject.toml, requirements.txt, setup.cfg & 2024-04 \\
+ 24 & \path{AndySAnker/ScattBO} & Apache-2.0 & yes & pyproject.toml, requirements.txt, setup.cfg & 2024-11 \\
+ 25 & \path{alxfgh/BO-De-Novo-Drug-Design-Docking} & MIT & yes & environment.yml, pyproject.toml & 2024-03 \\
+diff --git a/main.tex b/main.tex
+index d3698a9..9305cc2 100644
+--- a/main.tex
++++ b/main.tex
+@@ -493,11 +493,11 @@ Mature software & 3 & 7\% \\
+ \end{tabular}
+ \end{table}
+ 
+-We also assessed code availability, licensing, documentation, and dependencies. Of the 45 projects, 42 link to a code repository; \cref{tab:licenses} tallies license status per project. Explicit licenses are overwhelmingly permissive (19 MIT, 4 Apache-2.0); 12 projects provide no license file, and 5 link to repositories that were private or removed when checked in November 2026. Of the 36 repositories still public (projects 30 and 31 share one), 34 have a README, but only 23 declare their dependencies in a standard file such as requirements.txt, environment.yml, or pyproject.toml, and only 3 have been updated since January 2025; per-project details are in ESI Table S2. Most outputs are therefore reusable starting points rather than maintained tools~\cite{nolte_what_2020}. The tabulation scripts are available in the hackathon repository (see Data availability).
++We also assessed code availability, licensing, documentation, and dependencies. Of the 45 projects, 42 had a code repository; \cref{tab:licenses} tallies license status per project. Explicit licenses are overwhelmingly permissive (19 MIT, 4 Apache-2.0); 12 projects provide no license file, and 5 had repositories that were private or removed when checked in November 2026. Of the 36 repositories still public (projects 30 and 31 share one), 34 have a README, but only 23 declare their dependencies in a standard file such as requirements.txt, environment.yml, or pyproject.toml, and only 3 have been updated since January 2025; per-project details are in ESI Table S2. Most outputs are therefore reusable starting points rather than maintained tools~\cite{nolte_what_2020}. The tabulation scripts are available in the hackathon repository (see Data availability).
+ 
+ \begin{table}[tbp]
+ \centering
+-\caption{License status of the code repositories linked from \cref{tab:projects}, checked in November 2026 and tallied per project so that all 45 projects are accounted for; projects sharing a repository share its license. The CC0-1.0 repository carries its dedication in a form the GitHub API does not auto-classify. ``No license file'' indicates a public repository lacking a license; ``inaccessible'' indicates a private or removed repository.}
++\caption{License status of the projects' code repositories (\cref{tab:projects}), checked in November 2026 and tallied per project so that all 45 projects are accounted for; projects sharing a repository share its license. The CC0-1.0 repository carries its dedication in a form the GitHub API does not auto-classify. ``No license file'' indicates a public repository lacking a license; ``inaccessible'' indicates a private or removed repository.}
+ \label{tab:licenses}
+ \begin{tabular}{l c}
+ \toprule
+diff --git a/outputs/repo_status.json b/outputs/repo_status.json
+index b221147..444363d 100644
+--- a/outputs/repo_status.json
++++ b/outputs/repo_status.json
+@@ -234,9 +234,8 @@
+   },
+   {
+    "project": 22,
+-   "repo": "shijiale0609/BO-EMD-Materials",
+-   "status": "inaccessible",
+-   "error": "gh: Not Found (HTTP 404)"
++   "repo": null,
++   "status": "no longer available"
+   },
+   {
+    "project": 23,
+diff --git a/python_scripts/process_spreadsheet.py b/python_scripts/process_spreadsheet.py
+index 0bfd484..3a85e00 100644
+--- a/python_scripts/process_spreadsheet.py
++++ b/python_scripts/process_spreadsheet.py
+@@ -77,6 +77,13 @@ def project_page_repos():
+ 
+ page_repos = project_page_repos()
+ 
++# Projects whose repository is no longer available.  Table III says so in
++# place of the GitHub link, and ESI Tables S2 and S3 (scripts/repo_status.py,
++# scripts/esi_links_table.py) pick this text up from the table.  Project 22's
++# repository was private or removed when checked in November 2026.
++REPOSITORY_NO_LONGER_AVAILABLE = {"22"}
++NO_LONGER_AVAILABLE_TEXT = "repository no longer available"
++
+ def project_sort_key(row):
+     """Sort by numeric project number so the table is always ordered 1..N."""
+     try:
+@@ -107,7 +114,9 @@ try:
+             video_link = tidy_link(clean_url(row["Link to Video (if recorded)"]))
+ 
+             links = []
+-            if github_repo:
++            if str(project_num).strip() in REPOSITORY_NO_LONGER_AVAILABLE:
++                links.append(NO_LONGER_AVAILABLE_TEXT)
++            elif github_repo:
+                 links.append(f"\\href{{{github_repo}}}{{\\faGithub}}")
+             if social_media:
+                 links.append(
+diff --git a/scripts/esi_links_table.py b/scripts/esi_links_table.py
+index 30286e7..7ebf152 100644
+--- a/scripts/esi_links_table.py
++++ b/scripts/esi_links_table.py
+@@ -20,7 +20,10 @@ for line in out.splitlines():
+         continue
+     labels = {"faGithub": "GitHub", "faVideo": "Video", "faLinkedin": "LinkedIn", "faTwitter": "X/Twitter"}
+     links = re.findall(r"\\href\{([^}]*)\}\{\\(fa\w+)\}", m.group(2))
+-    cell = " \\newline ".join(f"{labels.get(icon, icon)}: \\url{{{url}}}" for url, icon in links) or "none"
++    cells = [f"{labels.get(icon, icon)}: \\url{{{url}}}" for url, icon in links]
++    if "repository no longer available" in m.group(2):
++        cells.insert(0, "GitHub: repository no longer available")
++    cell = " \\newline ".join(cells) or "none"
+     rows.append(f"{m.group(1)} & {cell} \\\\")
+ (ROOT / "latex" / "esi_links_table.tex").write_text("\n".join(rows) + "\n", encoding="utf-8")
+ print(f"{len(rows)} projects")
+diff --git a/scripts/repo_status.py b/scripts/repo_status.py
+index 184f97c..57fc4a2 100644
+--- a/scripts/repo_status.py
++++ b/scripts/repo_status.py
+@@ -45,15 +45,22 @@ def project_repos():
+         m = re.match(r"(\d+) & .*? & (.*)\\\\$", line.strip())
+         if m:
+             g = re.search(r"\\href\{https://github\.com/([\w.-]+/[\w.-]+?)(?:\.git)?/?\}\{\\faGithub\}", m.group(2))
+-            repos[int(m.group(1))] = g.group(1) if g else None
++            if g:
++                repos[int(m.group(1))] = g.group(1)
++            elif "repository no longer available" in m.group(2):
++                repos[int(m.group(1))] = ""  # Table III says so instead of linking it
++            else:
++                repos[int(m.group(1))] = None
+     return repos
+ 
+ 
+ def collect():
+     rows = []
+     for n, slug in sorted(project_repos().items()):
+-        rec = {"project": n, "repo": slug}
+-        if not slug:
++        rec = {"project": n, "repo": slug or None}
++        if slug == "":
++            rec["status"] = "no longer available"
++        elif not slug:
+             rec["status"] = "no repository"
+         else:
+             meta, err = gh(f"repos/{slug}")
+@@ -94,6 +101,8 @@ def table(data):
+             )
+         elif r["status"] == "inaccessible":
+             lines.append(f"{r['project']} & \\path{{{r['repo']}}} & \\multicolumn{{4}}{{l}}{{private or removed when checked}} \\\\")
++        elif r["status"] == "no longer available":
++            lines.append(f"{r['project']} & repository no longer available & \\multicolumn{{4}}{{l}}{{private or removed when checked}} \\\\")
+         else:
+             lines.append(f"{r['project']} & no repository (proposal stage) & \\multicolumn{{4}}{{l}}{{}} \\\\")
+     TEX_OUT.write_text("\n".join(lines) + "\n")
+@@ -104,7 +113,7 @@ if __name__ == "__main__":
+     table(data)
+     pub = [r for r in data["projects"] if r["status"] == "public"]
+     print(f"checked {data['checked']}: {len(pub)} public, "
+-          f"{sum(r['status'] == 'inaccessible' for r in data['projects'])} inaccessible, "
++          f"{sum(r['status'] in ('inaccessible', 'no longer available') for r in data['projects'])} inaccessible, "
+           f"{sum(r['status'] == 'no repository' for r in data['projects'])} without a repository; "
+           f"README {sum(r['readme'] for r in pub)}, dependency file {sum(bool(r['dependency_files']) for r in pub)}, "
+           f"pushed since 2025 {sum(r['pushed_at'] >= '2025-01-01' for r in pub)}")
+-- 
+2.56.1
+
