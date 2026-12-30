@@ -545,6 +545,10 @@ def prompt_block(s, rec):
     fu = s["followup"]
     checked = (f'{esc(fu["user"])} on {esc(fu["date"])}: “{esc(fu["text"])}” ({link(fu["url"], short_gh(fu["url"]))})'
                if fu else "not recorded")
+    if fu and fu["next_sid"] and fu["text"] == S.clean.REPLACED_TEXT:
+        # the next comment is the prompt of a session kept as a row only: name it, don't quote the placeholder
+        checked = (f'{esc(fu["user"])} on {esc(fu["date"])}: next request {link("#p-" + fu["next_sid"], fu["next_sid"])}, '
+                   f'text not reproduced ({link(fu["url"], short_gh(fu["url"]))})')
     e = s.get("edison") or {}
     if not fu and s["thread"] is None:
         checked = ("no thread of its own; submitted during " + link("#p-" + e["parent_sid"], e["parent_sid"])
