@@ -88,7 +88,7 @@ def cmd_collect(a) -> None:
             if len(batch) < 100:
                 break
             page += 1
-    meta, n = [], 0
+    meta, n, todo = [], 0, []
     for repo in sorted(repos):
         page, arts = 1, []
         while True:
@@ -103,48 +103,64 @@ def cmd_collect(a) -> None:
                 continue
             if art["id"] in seen:
                 continue
-            if a.limit and n >= a.limit:
-                break
-            run = (art.get("workflow_run") or {}).get("id")
-            try:
-                z = zipfile.ZipFile(io.BytesIO(gh_api(f"repos/{repo}/actions/artifacts/{art['id']}/zip", raw=True)))
-            except Exception as e:
-                print(f"{repo} artifact {art['id']}: download failed ({type(e).__name__})")
+            todo.append((art["expires_at"], repo, art))
+    # What GitHub deletes soonest goes first, across all repos, so a limit never starves a repo.
+    todo.sort(key=lambda x: (x[0], x[1], x[2]["id"]))
+    for _, repo, art in todo:
+        if a.limit and n >= a.limit:
+            break
+        name, run = art["name"], (art.get("workflow_run") or {}).get("id")
+        try:
+            z = zipfile.ZipFile(io.BytesIO(gh_api(f"repos/{repo}/actions/artifacts/{art['id']}/zip", raw=True)))
+        except Exception as e:
+            print(f"{repo} artifact {art['id']}: download failed ({type(e).__name__})")
+            continue
+        jsons = [i for i in z.namelist() if i.endswith(".json")]
+        ages = [i for i in z.namelist() if i.endswith(".json.age")]
+        if jsons:
+            body = z.read(jsons[0])
+        elif ages:
+            # Public repos upload the execution file encrypted to the lab's age key (claude.yml).
+            if not a.age_identity:
+                print(f"{repo} artifact {art['id']}: encrypted, and no --age-identity; skipped")
                 continue
-            jsons = [i for i in z.namelist() if i.endswith(".json")]
-            ages = [i for i in z.namelist() if i.endswith(".json.age")]
-            if jsons:
-                body = z.read(jsons[0])
-            elif ages:
-                # Public repos upload the execution file encrypted to the lab's age key (claude.yml).
-                if not a.age_identity:
-                    print(f"{repo} artifact {art['id']}: encrypted, and no --age-identity; skipped")
-                    continue
-                r = subprocess.run([os.environ.get("AGE_BIN", "age"), "-d", "-i", a.age_identity],
-                                   input=z.read(ages[0]), capture_output=True)
-                if r.returncode:
-                    print(f"{repo} artifact {art['id']}: could not decrypt; skipped")
-                    continue
-                body = r.stdout
-            else:
+            r = subprocess.run([os.environ.get("AGE_BIN", "age"), "-d", "-i", a.age_identity],
+                               input=z.read(ages[0]), capture_output=True)
+            if r.returncode:
+                print(f"{repo} artifact {art['id']}: could not decrypt; skipped")
                 continue
-            stem = f"{repo.replace('/', '__')}__{run}__{art['id']}"
-            (out / f"{stem}.json").write_bytes(body)
-            info = {}
-            try:
-                info = gh_api(f"repos/{repo}/actions/runs/{run}")
-            except Exception:
-                pass
-            meta.append({"file": f"{stem}.jsonl", "repo": repo, "run_id": run, "artifact_id": art["id"],
-                         "artifact": name, "workflow": info.get("name"), "event": info.get("event"),
-                         "run_url": info.get("html_url") or f"https://github.com/{repo}/actions/runs/{run}",
-                         "started_at": info.get("run_started_at") or art["created_at"]})
-            n += 1
-    (out / "collected.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"collected {n} new transcripts from {len(repos)} public repos")
+            body = r.stdout
+        else:
+            continue
+        stem = f"{repo.replace('/', '__')}__{run}__{art['id']}"
+        (out / f"{stem}.json").write_bytes(body)
+        info = {}
+        try:
+            info = gh_api(f"repos/{repo}/actions/runs/{run}")
+        except Exception:
+            pass
+        m = {"file": f"{stem}.jsonl", "repo": repo, "run_id": run, "artifact_id": art["id"],
+             "artifact": name, "workflow": info.get("name"), "event": info.get("event"),
+             "run_url": info.get("html_url") or f"https://github.com/{repo}/actions/runs/{run}",
+             "started_at": info.get("run_started_at") or art["created_at"]}
+        if a.reduced:
+            # Reduce at once and drop the raw file, so any number of transcripts fits on the runner.
+            m = _reduce_to(out / f"{stem}.json", m, pathlib.Path(a.reduced))
+            (out / f"{stem}.json").unlink()
+            if m is None:
+                continue
+        meta.append(m)
+        n += 1
+    if a.reduced:
+        _write_reduced_meta(meta, pathlib.Path(a.reduced))
+    else:
+        (out / "collected.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"collected {n} of {len(todo)} new transcripts from {len(repos)} public repos")
     if a.github_output:
         with open(a.github_output, "a") as fh:
             fh.write(f"count={n}\n")
+            # Review jobs to run: one per 20 transcripts, at most 4, each on its own Claude seat.
+            fh.write(f"shards={json.dumps(list(range(1, min(4, max(1, math.ceil(n / 20))) + 1)))}\n")
 
 
 # --------------------------------------------------------------------------- reduce
@@ -206,23 +222,30 @@ def reduce_one(src: pathlib.Path) -> tuple[list[dict], dict]:
     return ev, stats
 
 
+def _reduce_to(src: pathlib.Path, m: dict, out: pathlib.Path) -> dict | None:
+    """Write src's reduced transcript to out; return its metadata, or None if it can't be parsed."""
+    out.mkdir(parents=True, exist_ok=True)
+    try:
+        ev, stats = reduce_one(src)
+    except Exception as e:
+        print(f"{m['file']}: could not parse ({type(e).__name__}); skipped")
+        return None
+    with (out / m["file"]).open("w", encoding="utf-8") as fh:
+        for e in ev:
+            fh.write(json.dumps(e, ensure_ascii=False) + "\n")
+    m.update(stats, raw_bytes=src.stat().st_size, archived_bytes=(out / m["file"]).stat().st_size)
+    return m
+
+
 def cmd_reduce(a) -> None:
     raw, out = pathlib.Path(a.raw), pathlib.Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
     meta = json.loads((raw / "collected.json").read_text())
-    kept = []
-    for m in meta:
-        src = raw / m["file"].replace(".jsonl", ".json")
-        try:
-            ev, stats = reduce_one(src)
-        except Exception as e:
-            print(f"{m['file']}: could not parse ({type(e).__name__}); skipped")
-            continue
-        with (out / m["file"]).open("w", encoding="utf-8") as fh:
-            for e in ev:
-                fh.write(json.dumps(e, ensure_ascii=False) + "\n")
-        m.update(stats, raw_bytes=src.stat().st_size, archived_bytes=(out / m["file"]).stat().st_size)
-        kept.append(m)
+    kept = [_reduce_to(raw / m["file"].replace(".jsonl", ".json"), m, out) for m in meta]
+    _write_reduced_meta([m for m in kept if m], out)
+
+
+def _write_reduced_meta(kept: list, out: pathlib.Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
     (out / "meta.json").write_text(json.dumps(kept, indent=2), encoding="utf-8")
     tot_raw = sum(m["raw_bytes"] for m in kept)
     tot = sum(m["archived_bytes"] for m in kept)
@@ -372,6 +395,45 @@ def _scan_file(p: pathlib.Path) -> tuple[dict, list]:
     return counts, contexts
 
 
+def _is_jsonl(t: str) -> bool:
+    try:
+        for line in t.split("\n"):
+            if line.strip():
+                json.loads(line)
+        return True
+    except ValueError:
+        return False
+
+
+def _redact_decoded(t: str, sec: str, mark: str):
+    """Redact a gitleaks secret whose ends cut through a JSON escape (it stops at the backslash of a
+    \\n, say), by replacing it inside the decoded strings. Returns None if it can't be found there."""
+    try:
+        dec = json.loads(f'"{sec.rstrip(chr(92))}"')
+    except ValueError:
+        return None
+    if len(dec) < 6:
+        return None
+    hit = False
+
+    def walk(v):
+        nonlocal hit
+        if isinstance(v, str):
+            hit |= dec in v
+            return v.replace(dec, mark)
+        if isinstance(v, list):
+            return [walk(x) for x in v]
+        if isinstance(v, dict):
+            return {walk(k): walk(x) for k, x in v.items()}
+        return v
+
+    enc = json.dumps(dec, ensure_ascii=False)[1:-1]
+    lines = [json.dumps(walk(json.loads(x)), ensure_ascii=False) if enc in x or dec in x else x
+             for x in t.split("\n")]
+    new = "\n".join(lines)
+    return new if hit and enc not in new and dec not in new else None
+
+
 def _apply_gitleaks(d: pathlib.Path, report_path: str) -> dict:
     """Redact every secret a gitleaks report found (gitleaks' ~220 maintained service rules).
 
@@ -397,20 +459,20 @@ def _apply_gitleaks(d: pathlib.Path, report_path: str) -> dict:
         counts = {}
         for rule, sec in sorted(items, key=lambda x: -len(x[1])):
             forms = {sec, json.dumps(sec, ensure_ascii=False)[1:-1]}
-            hit = False
+            mark, new = f"[REDACTED gitleaks {rule}]", t
             for s in forms:
-                if s and s in t:
-                    t = t.replace(s, f"[REDACTED gitleaks {rule}]")
-                    hit = True
+                if s:
+                    new = new.replace(s, mark)
+            hit = new != t
+            if hit and not _is_jsonl(new):
+                new = _redact_decoded(t, sec, mark) or new   # still broken: held back below
+            t = new
             if hit:
                 counts[f"gitleaks:{rule}"] = counts.get(f"gitleaks:{rule}", 0) + 1
         # A replacement must leave every line valid JSON; otherwise hold the transcript back.
-        try:
-            for line in t.split("\n"):
-                if line.strip():
-                    json.loads(line)
+        if _is_jsonl(t):
             p.write_text(t, encoding="utf-8")
-        except ValueError:
+        else:
             p.unlink()
             print(f"{name}: a gitleaks redaction broke the JSON; holding that transcript back")
             counts["held (gitleaks)"] = 1
@@ -442,6 +504,47 @@ def cmd_scan(a) -> None:
     print(f"redacted {total} item(s) in {len(report)} of {len(list(d.glob('*.jsonl')))} transcripts")
 
 
+def cmd_shard(a) -> None:
+    """Keep only this review job's share of the transcripts (every --of-th one, in collection order)."""
+    d = pathlib.Path(a.dir)
+    meta = json.loads((d / "meta.json").read_text())
+    mine = meta[a.shard - 1::a.of]
+    names = {m["file"] for m in mine}
+    for p in d.glob("*.jsonl"):
+        if p.name not in names:
+            p.unlink()
+    (d / "meta.json").write_text(json.dumps(mine, indent=2), encoding="utf-8")
+    print(f"review job {a.shard} of {a.of}: {len(mine)} of {len(meta)} transcripts")
+
+
+def cmd_merge(a) -> None:
+    """Join the review jobs' approved folders (--src/*/) into --out. A job with no "publish" verdict adds nothing."""
+    out = pathlib.Path(a.out)
+    (out / "red").mkdir(parents=True, exist_ok=True)
+    meta, summaries, ok = [], [], 0
+    for s in sorted(p for p in pathlib.Path(a.src).iterdir() if p.is_dir()):
+        try:
+            v = json.loads((s / "verdict.json").read_text(encoding="utf-8"))
+            part = json.loads((s / "red" / "meta.json").read_text(encoding="utf-8"))
+        except Exception as e:
+            print(f"{s.name}: no usable result ({type(e).__name__}); left out")
+            continue
+        if v.get("publish") is not True:
+            print(f"{s.name}: not approved; left out")
+            continue
+        for m in part:
+            shutil.copy2(s / "red" / m["file"], out / "red" / m["file"])
+        meta += part
+        ok += 1
+        summaries.append(f"{s.name}: {str(v.get('summary', ''))[:1500]}")
+        if (s / "prev-index.json").exists():
+            shutil.copy2(s / "prev-index.json", out / "prev-index.json")
+        print(f"{s.name}: {len(part)} transcripts")
+    (out / "red" / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    (out / "verdict.json").write_text(json.dumps({"publish": ok > 0, "summary": " ".join(summaries)}, indent=2),
+                                      encoding="utf-8")
+
+
 def cmd_apply(a) -> None:
     d = pathlib.Path(a.dir)
     edits = json.loads(pathlib.Path(a.edits).read_text()) if a.edits and pathlib.Path(a.edits).exists() else []
@@ -451,11 +554,27 @@ def cmd_apply(a) -> None:
         p = d / pathlib.Path(name).name
         if p.exists():
             p.unlink()
-    applied = missed = 0
-    for e in edits if isinstance(edits, list) else []:
-        if not isinstance(e, dict) or not isinstance(e.get("find"), str) or len(e["find"]) < 4:
-            continue
+    applied = missed = covered = on_held = 0
+
+    def hold(name, why):
+        (d / name).unlink(missing_ok=True)
+        held.add(name)
+        print(f"{why} {name}; holding that transcript back")
+
+    known = {p.name for p in d.glob("*.jsonl")} | held
+    edits = [e for e in (edits if isinstance(edits, list) else [])
+             if isinstance(e, dict) and isinstance(e.get("find"), str) and len(e["find"]) >= 4]
+    # Longest first, so a string inside a longer one is redacted with it. Its own edit then finds
+    # nothing, which is not a miss: `done` holds the strings already replaced in each file.
+    edits.sort(key=lambda e: -len(e["find"]))
+    done = {}
+    for e in edits:
         named = bool(e.get("file")) and e["file"] != "*"
+        if named and pathlib.Path(e["file"]).name in held:
+            on_held += 1   # that transcript isn't being published anyway
+            continue
+        if named and pathlib.Path(e["file"]).name not in known:
+            named = False   # a mistyped file name: look for the string everywhere instead
         targets = [d / pathlib.Path(e["file"]).name] if named else sorted(d.glob("*.jsonl"))
         reason = re.sub(r"[^\w .,'-]", "", str(e.get("reason") or "review"))[:60]
         find = e["find"]
@@ -472,9 +591,11 @@ def cmd_apply(a) -> None:
                 continue
             t = p.read_text(encoding="utf-8")
             new = t
+            used = []
             for n in sorted(needles, key=len, reverse=True):
                 if n and n in new:
                     new = new.replace(n, f"[REDACTED by review: {reason}]")
+                    used.append(n)
             if new != t:
                 try:   # a replacement must leave every line valid JSON
                     for line in new.split("\n"):
@@ -482,26 +603,41 @@ def cmd_apply(a) -> None:
                             json.loads(line)
                     p.write_text(new, encoding="utf-8")
                     hit = True
+                    done.setdefault(p.name, []).extend(used)
                 except ValueError:
-                    pass
-            if not hit and named:
-                # An edit the code can't apply means a string the review wanted gone may still be
-                # there: hold the whole transcript back rather than publish it.
-                p.unlink()
-                held.add(p.name)
-                print(f"review edit not found in {p.name}; holding that transcript back")
+                    hold(p.name, "a review edit broke the JSON in")
+        if not hit and any(n and n in o for n in needles for t in targets for o in done.get(t.name, [])):
+            covered += 1
+            hit = True
+        if not hit:
+            # An edit the code can't apply means a string the review wanted gone may still be there:
+            # hold back the transcript it names, or, if it names none, all those its reviewer read.
+            where = [t.name for t in targets] if named else (e.get("batch") or [t.name for t in targets])
+            for name in where:
+                if name not in held:
+                    hold(name, "review edit not found in")
         applied += hit
         missed += not hit
-    meta = json.loads((d / "meta.json").read_text())
-    meta = [m for m in meta if m["file"] not in held]
-    (d / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     # The final scan must find nothing new: everything it would catch is already replaced.
     leftovers = {}
     for p in sorted(d.glob("*.jsonl")):
         counts, _ = _scan_file(p)
         if counts:
             leftovers[p.name] = counts
-    print(f"held back {len(held)} transcript(s); applied {applied} review edit(s), {missed} not found")
+    if a.edits:
+        # In the review job, hold back just those transcripts; one must not cost the others their week.
+        # In the publish job (no edits), anything found here still stops the run.
+        for name, counts in leftovers.items():
+            (d / name).unlink()
+            held.add(name)
+            print(f"the final scan still found {counts} in {name}; holding that transcript back")
+        leftovers = {}
+    meta = json.loads((d / "meta.json").read_text())
+    meta = [m for m in meta if m["file"] not in held]
+    (d / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"held back {len(held)} transcript(s); applied {applied - covered} review edit(s), "
+          f"{covered} already covered by a longer one, {missed} not found, "
+          f"{on_held} for transcripts already held back")
     if leftovers:
         die(f"the final scan still redacted items in {len(leftovers)} file(s): {leftovers}")
 
@@ -706,6 +842,7 @@ def main() -> None:
     p.add_argument("--sources", help=f"space-separated owners and/or owner/repo (default {DEFAULT_SOURCES!r})")
     p.add_argument("--github-output")
     p.add_argument("--age-identity", help="age identity file, to decrypt artifacts that public repos upload encrypted")
+    p.add_argument("--reduced", help="also reduce each transcript into this folder as it arrives, keeping no raw copy")
     p.add_argument("--limit", type=int, default=0); p.set_defaults(f=cmd_collect)
     p = sp.add_parser("reduce"); p.add_argument("--raw", required=True); p.add_argument("--out", required=True)
     p.set_defaults(f=cmd_reduce)
@@ -714,6 +851,10 @@ def main() -> None:
     p.set_defaults(f=cmd_scan)
     p = sp.add_parser("apply"); p.add_argument("--dir", required=True); p.add_argument("--edits")
     p.add_argument("--holds"); p.set_defaults(f=cmd_apply)
+    p = sp.add_parser("shard"); p.add_argument("--dir", required=True); p.add_argument("--shard", type=int, required=True)
+    p.add_argument("--of", type=int, required=True); p.set_defaults(f=cmd_shard)
+    p = sp.add_parser("merge"); p.add_argument("--src", required=True); p.add_argument("--out", required=True)
+    p.set_defaults(f=cmd_merge)
     p = sp.add_parser("bundle"); p.add_argument("--dir", required=True); p.add_argument("--out", required=True)
     p.add_argument("--index"); p.add_argument("--label"); p.set_defaults(f=cmd_bundle)
     p = sp.add_parser("publish"); p.add_argument("--bundle-dir", required=True)
