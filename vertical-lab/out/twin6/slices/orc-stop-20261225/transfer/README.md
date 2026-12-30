@@ -1,8 +1,12 @@
-# Copying the twin6 raw data off ORC (PR 427, ORC session 427-51741765495, 25 December 2026)
+# Copying the twin6 raw data off ORC (PR 427: ORC session 427-51741765495 on 25 December 2026, and 427-52681185319 on 30 December)
 
 Built on PR 566's `twin_archive.py` (inventory, scrubbed per-job `tar.zst` bundles of at most 5 GB, a `PROVENANCE.json`
-a job, `MANIFEST.csv`) and CLAUDE.md's "ORC provenance and archiving". Nothing on ORC was deleted or changed: the
-packs read the plans and write only to this session's folder, `~/vcl_hpc/runs/427-51741765495/`.
+a job, `MANIFEST.csv`) and CLAUDE.md's "ORC provenance and archiving". Nothing on ORC was deleted, moved or changed:
+the packs read the plans and write only to each session's own folder, `~/vcl_hpc/runs/427-51741765495/` and
+`~/vcl_hpc/runs/427-52681185319/` (the second also has a folder in ORC's archive area,
+`archive:vcl_hpc/runs/427-52681185319/`). The sections down to "Ledgers here" are the 25 December copy, to Box and
+OneDrive; the 30 December copy, to Box only, has
+[its own section](#30-december-2026-the-older-saves-box-only-orc-session-427-52681185319).
 
 ## Rules used
 
@@ -73,7 +77,88 @@ evenly spaced saves a run, and 4 the rest:
 Every copied save's bundled copy traces to the kept save by sha256 (`orc_sha256`; 0 mismatches).
 
 Saves made after 11:43 UTC (the running `saas_max`, `saas_orc` and `bound_max` tasks' final saves, tonight) aren't
-in it yet: rerun `keepcheck.py` and `resume_list.py` first.
+in it yet: rerun `keepcheck.py` and `resume_list.py` first. (The 30 December session did, and the file now holds them;
+the table above is as of 25 December.)
+
+## 30 December 2026: the older saves, Box only (ORC session 427-52681185319)
+
+Sterling asked for the saves still only on ORC, in this order: those made after 11:43 UTC on 25 December, then
+priority 3, then priority 4. **Box only** this time (`BOX_ORC_UPLOAD_LINK`), so the whole uplink goes there:
+OneDrive is skipped for these saves, his choice for this copy in place of the usual pair. A save still counts as
+copied only when Box's SHA-1 matches. Nothing on ORC deleted or moved, the earlier pack folders included; the plans'
+folders stay read-only; other people's and other sessions' jobs left alone. No simulations, and nothing published.
+
+**Keepcheck at 16:00 UTC** ([`../saves_20261230T1600Z.csv`](../saves_20261230T1600Z.csv),
+[`../keep_20261230T1600Z.json`](../keep_20261230T1600Z.json)): 1,990 kept saves in the 11 plans, 0 size mismatches,
+0 problems, every live checkpoint kept, and no twin6 task queued or running. 34 saves are new since 11:43 UTC on
+25 December (17.0 GB): `bound_max` 24, `saas_max` 8 and `saas_orc` 2, one a run, each its run's newest, saved from
+11:50 UTC on 25 December to 00:13 UTC on 26 December. None of the earlier saves is gone. Since 25 December ORC's keep
+sweep has moved most saves from home to the archive area (1,554 of the 1,990 are there now, 436 in home). The
+inventory finds them in either place, and the manifests write those paths as `archive:<path>`.
+
+**Home and the keep sweep's 1,400 GB.** The keep sweep (`twin_keep.sh --all`, cron every 10 minutes) moves
+superseded twin6 saves out of home once `orcquota` shows home at 1,400 GB or more. That is tighter than Sterling's
+1.9 TiB cap, and crossing it would have ORC move files. Home was at 1,115.9 GB and 1,457,268 files (of 2,000,000) at
+15:51 UTC. The first four packs (`pack7a`–`pack7d`, 146.7 GB) went to this session's folder in home, which took home
+to 1,262.7 GB. The other nine (511.6 GB) went to this session's folder in the archive area (Lustre, a 20 TiB quota
+with about 1 TiB used), each linked from the home folder so the fetcher reads the same paths. Home's file count rose
+by fewer than 200.
+
+**Packing.** `inventory.sbatch` (job `16908815`, 16:01–16:03 UTC) listed 6,298 files, 888.2 GB. [`lists7/`](lists7/)
+names each pack's saves, one `arc<TAB>sha256` a line, taken from `saves_copy_status.csv`'s only-on-ORC rows.
+`select_saves.py`'s new `list` mode checks that every listed save is in the inventory and that its sha256 on ORC is
+keep/index.tsv's; all 1,174 were. `pack7a` is the 34 new saves; `pack7b`–`pack7e` are priority 3, by plan;
+`pack7f`–`pack7m` are priority 4. For those, each run's remaining saves are taken in van der Corput order (the middle
+one, then the quarter points, and so on) and dealt round-robin across runs, so every pack thins every run evenly and
+a copy cut off partway still covers every run. `pack7.sbatch` packs on one m12 node (32 CPUs, 320 GB, 30 workers) at
+about 3 GB of saves a minute; with up to five packs at once, all 13 were done in 77 minutes (16:04–17:22 UTC).
+
+| Pack (ORC job) | What | On ORC in | Bundles | GB | Saves | Box kept (SHA-1) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `pack7a` (`16908958`) | the 34 saves made after 11:43 UTC on 25 Dec (priority 1) | home | 11 | 16.997 | 34 | 11 |
+| `pack7b` (`16908959`) | priority 3: `tier1b_orc` | home | 16 | 51.643 | 96 | 16 |
+| `pack7c` (`16909464`) | priority 3: `bound_max` | home | 12 | 38.909 | 72 | 12 |
+| `pack7d` (`16909465`) | priority 3: `decade_bofn3` and `decade_pkgfn3` | home | 12 | 39.188 | 72 | 12 |
+| `pack7e` (`16909829`) | priority 3: `tier2_orc`–`tier5_orc` | archive | 48 | 46.500 | 130 | 48 |
+| `pack7f` (`16909103`) | priority 4, part 1 of 8 | archive | 21 | 59.953 | 94 | 21 |
+| `pack7g` (`16909631`) | priority 4, part 2 | archive | 21 | 59.898 | 100 | 21 |
+| `pack7h` (`16909632`) | priority 4, part 3 | archive | 20 | 59.852 | 100 | 20 |
+| `pack7i` (`16909971`) | priority 4, part 4 | archive | 22 | 59.882 | 99 | 15 |
+| `pack7j` (`16909972`) | priority 4, part 5 | archive | 22 | 59.790 | 106 | 0 |
+| `pack7k` (`16910218`) | priority 4, part 6 | archive | 22 | 59.759 | 96 | 0 |
+| `pack7l` (`16910219`) | priority 4, part 7 | archive | 21 | 59.980 | 102 | 0 |
+| `pack7m` (`16910220`) | priority 4, part 8 | archive | 16 | 45.989 | 73 | 0 |
+| **total** | | | 264 | 658.340 | 1,174 | 176 |
+
+Each pack's own `MANIFEST.csv` goes to Box as well (SHA-1 checked), as `pack7x-<stamp>.MANIFEST.csv`, once all its
+bundles are kept. The ledgers here are `pack7a.MANIFEST.csv`–`pack7m.MANIFEST.csv`, filled from the upload records
+`uploads/g7*_box*.jsonl`; their `onedrive` column is empty.
+
+**`pack7g` and `pack7h` started in the same second,** so 19 of their bundle names are the same
+(`<plan>-job-<n>.20261230T163338Z.tar.zst`). The uploader first tracked bundles by name alone, so it took 17 of
+`pack7h`'s for the `pack7g` bundles of the same name already on Box and deleted the runner's copies before uploading
+them. Neither Box nor ORC was touched, and the ledgers, which match each pack's own records by sha256, never showed
+them as kept. Now a pack's bundles count as kept only from its own upload records (`upall7.py`), the 17 were fetched
+from ORC again, and `pack7h`'s 19 same-named bundles went to Box as `pack7h.<name>`. The ledger's `box` column gives
+that name (`kept as pack7h.<name>: …`), and `ledger.py` accepts it for the pack whose folder holds the manifest.
+Start later pack jobs at least a second apart so that each gets a stamp of its own.
+
+**Measured.** Runner → Box: three upload workers (a headless Chromium each) took bundles from one queue in pack
+order, 58 MB/s in all on average from 16:23 to 18:21 UTC (42–73 MB/s in any 15 minutes), about 207 GB an hour: 184 files, 408.1 GB, every one SHA-1 checked. Each upload costs about 28 s on top of its bytes, and one worker moves 24–29 MB/s, so `pack7e`'s many
+small bundles went slower. The three kept the runner's 4 CPUs busy (load about 4), so no fourth was added. Packing
+on ORC and `scp` to the runner (4 streams) kept ahead of the upload throughout: the fetcher spent most of the session
+waiting for room on the runner's disk.
+
+**At 18:25 UTC.** Box holds 176 of the 264 bundles and 8 of the 13 manifests.
+
+| Priority | What | Copied (Box kept) | Only on ORC |
+| --- | --- | --- | --- |
+| 1 | each run's newest save | 134 (58.7 GB) | 0 (0.0 GB) |
+| 2 | each finished tier2–5 run's newest | 353 (147.9 GB) | 0 (0.0 GB) |
+| 3 | four evenly spaced saves a run | 479 (178.2 GB) | 0 (0.0 GB) |
+| 4 | the rest | 607 (251.5 GB) | 418 (250.9 GB) |
+
+Still only on ORC: priority 4, 418 saves, 250.9 GB. ORC home: 1,262.7 GB as `orcquota` reports it (of 2.0 TiB), 1,457,440 files of 2,000,000 (72.9%).
 
 ## Zenodo
 
@@ -96,6 +181,30 @@ run's artifact. A dispatch with the same title opens a new version of the record
 
 ## Continuing (next session)
 
+With the 30 December tools (Box only, in `../scripts/`):
+
+1. On ORC, in a new session folder, copy `env/` from an earlier session's folder, and `keepcheck.py`,
+   `resume_list.py`, `ledger.py`, `select_saves.py`, `inventory.sbatch` and `pack7.sbatch` (point `S` and `A` in the
+   two `.sbatch` files at the new folder). Rerun `keepcheck.py`, then `resume_list.py` with its CSV, so that
+   `saves_copy_status.csv` lists any newer saves.
+2. Write each pack's saves as `arc<TAB>sha256` lines, like `lists7/`, run `inventory.sbatch`, then for each pack
+   `sbatch --parsable --export=ALL,OUT=<pack>,LIST=lists/<pack>.tsv,OUTROOT=archive,PW=30 pack7.sbatch`.
+   `OUTROOT=archive` writes the bundles to the archive area, which keeps home below the keep sweep's 1,400 GB; check
+   home's size and file count (`orcquota`) before each pack anyway.
+3. On the runner, `fetch7.py` copies each pack's bundles as they're packed, pack by pack (write the pack's Slurm log
+   name to `ROOT/<pack>/joblog` when you submit it), and `upall7.py` uploads them to Box with N workers sharing one
+   queue, deleting the runner's copy once Box's SHA-1 matches. `start7.sh fetch` and `start7.sh up 2` start them in
+   the background, and `UP_TAG=b start7.sh up 1` adds a third worker as a second instance; Playwright's Python is
+   expected at `/tmp/pwenv`. Edit the pack lists in `start7.sh` and `hourly7.sh` for new pack names.
+4. `hourly7.sh "<message>"` fills the ledgers (`ledger.py`), rebuilds `saves_copy_status.csv` (`resume_list.py`), and
+   commits and pushes; run it every hour.
+5. Never delete or move anything on ORC. The pack folders (`pack1`–`pack6` and `pack3a`–`pack3g` in
+   427-51741765495's folder; `pack7a`–`pack7d` in 427-52681185319's folder in home and `pack7e`–`pack7m` in its
+   folder in the archive area) are derived copies of files that stay where they are, and removing them is
+   Sterling's call.
+
+With the 25 December tools (Box and OneDrive together):
+
 1. `select_saves.py IN.json OUT.json after <pack manifests> -- <plans>` picks each run's saves newer than those
    already packed (use it only for plans whose every run is in those manifests); `spaced K` picks K evenly spaced
    saves a run; `newest` the newest. Then
@@ -113,3 +222,5 @@ run's artifact. A dispatch with the same title opens a new version of the record
 5. Never delete anything on ORC. The pack folders there (`pack1`–`pack6` and `pack3a`–`pack3g`; this session's folder was
    229.5 GB at 11:43 UTC, almost all of it the bundles) are derived copies of files that stay where they are, and
    removing them is Sterling's call.
+6. `select_saves.py`'s `list FILE` mode (added 30 December) packs exactly the saves a list names, one
+   `arc<TAB>sha256` a line, and refuses if any is missing from the inventory or its sha256 differs.
