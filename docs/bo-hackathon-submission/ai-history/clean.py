@@ -92,7 +92,10 @@ SURNAME_ENTRIES = (re.compile(r", (?P<n>[A-Z][a-z]+) \(Toledo\)"), re.compile(r"
 
 PRIVATE = re.compile(
     r"https?://(?:www\.)?(?:overleaf\.com/(?:project|read|\d)|[a-z0-9-]+\.slack\.com/|app\.slack\.com/"
-    r"|[a-z0-9-]*\.?zoom\.us/[jw]/)|(?:sgbaird/byu-finances|me-en-372-machine-design-private)", re.I)
+    r"|[a-z0-9-]*\.?zoom\.us/[jw]/)", re.I)
+# Private GitHub repositories, as digests (like the names) of an "owner/name" or a bare repository name, so that
+# this file does not name them either.
+PRIVATE_REPOS = {"137fdec9fcc2600e", "8875831a983e97db"}
 OLD_MARKERS = re.compile(r"(?i)name removed|link removed")
 
 
@@ -262,10 +265,26 @@ def cut_passages(s: str, patterns: list[str], counts: dict | None = None) -> str
     return "".join(out + held)
 
 
+def private_repos(s: str) -> list[str]:
+    """The private repositories (PRIVATE_REPOS) that s names, as written in s."""
+    found = set()
+    for seg in re.findall(r"[A-Za-z0-9._/-]+", s):
+        parts = [p for p in seg.split("/") if p]
+        for i, p in enumerate(parts):
+            if digest(p) in PRIVATE_REPOS:
+                found.add(p)
+            if i + 1 < len(parts) and digest(p + "/" + parts[i + 1]) in PRIVATE_REPOS:
+                found.add(p + "/" + parts[i + 1])
+    return sorted(found)
+
+
 def cut_private(s: str, counts: dict | None = None) -> str:
-    if not isinstance(s, str) or not PRIVATE.search(s):
+    if not isinstance(s, str):
         return s
-    return cut_passages(s, [PRIVATE.pattern], counts)
+    repos = private_repos(s)
+    if not PRIVATE.search(s) and not repos:
+        return s
+    return cut_passages(s, [PRIVATE.pattern] + [re.escape(r) for r in repos], counts)
 
 
 def text(s: str, patterns: list[str] | None = None, counts: dict | None = None) -> str:

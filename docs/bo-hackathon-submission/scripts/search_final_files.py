@@ -18,6 +18,7 @@ XML part, and images inside by OCR; zip, every member; TIFF and PNG, OCR; text f
 patch's binary hunks are skipped (the PDFs they carry are searched as files).
 """
 import bisect
+import json
 import re
 import subprocess
 import sys
@@ -91,10 +92,52 @@ def parts(path):
         yield from lines_of("", text)
 
 
+COMPANION = "ESI_AI_History_Outputs"
+ITEM_ROW, NODE_ID = {}, {}     # item id or Edison task id -> session row; edit record's node id -> record id
+
+
+def load_rows():
+    """Fill ITEM_ROW from the companion file (each row's prompt items and outputs) and NODE_ID from the thread
+    export, so that a hit in a data file can be given its session row."""
+    for line in Path(f"ai-history/zenodo/{COMPANION}.jsonl").read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        for it in (r.get("prompt_items") or []) + (r.get("outputs") or []) if r.get("row") else []:
+            if it.get("id") is not None:
+                ITEM_ROW.setdefault(str(it["id"]), r["row"])
+    for line in Path("ai-history/zenodo/github-threads.jsonl").read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        if r.get("kind") != "edit" and r.get("node_id") and r.get("id") is not None:
+            NODE_ID[r["node_id"]] = str(r["id"])
+
+
 def row_of(path, where, text):
-    """For a JSONL or CSV line, the session row it belongs to, if it names one."""
+    """For a JSONL or CSV line, the session row it belongs to; for a line that is not part of a session, what it is
+    (a project summary, or the thread of a record that no row holds)."""
     m = re.search(r'"row": "(S\d{3})"|^(S\d{3}),|"sid": "(S\d{3})"', text)
-    return next((g for g in (m.groups() if m else ()) if g), "")
+    row = next((g for g in (m.groups() if m else ()) if g), "")
+    if row or not text.startswith("{"):
+        return row
+    try:
+        r = json.loads(text)
+    except ValueError:
+        return ""
+    if "project_summary" in r:
+        ps = r["project_summary"]
+        return f"summary of project {ps.get('project_number')} ({ps.get('kind')})"
+    if "task_id" in r:
+        return ITEM_ROW.get(str(r["task_id"]), "")
+    if "kind" in r and "repo" in r:
+        rid = str(r["id"]) if r.get("id") is not None else NODE_ID.get(r.get("node_id"), "")
+        return ITEM_ROW.get(rid) or f"no row ({'AC-BO' if r['repo'] == clean.ACBO else 'byu-vcl'} #{r.get('number')})"
+    return ""
+
+
+def html_row(text, pos):
+    """In the companion HTML, the session (#Snnn) or project summary (#project-n) section that pos is in."""
+    best, at = "", -1
+    for m in re.finditer(r'id="(S\d{3}|project-\d+)"', text[:pos]):
+        best, at = m.group(1), m.start()
+    return best.replace("project-", "summary of project ") if at >= 0 else ""
 
 
 def mask(ctx):
@@ -131,6 +174,7 @@ def name_hits(text):
 
 
 def main():
+    load_rows()
     files = sorted(p for p in Path(".").rglob("*") if p.is_file()
                    and p.suffix.lower() in (".pdf", ".docx", ".zip", ".tif", ".tiff", ".png") + TEXT
                    and "build" not in p.parts and "__pycache__" not in p.parts and p.name != "search-results.md")
@@ -148,6 +192,8 @@ def main():
                     return label, row_of(f, label, text)
                 k = bisect.bisect_right(starts, pos) - 1
                 line = text[starts[k]:text.find("\n", starts[k]) if text.find("\n", starts[k]) >= 0 else len(text)]
+                if (label or f.name).endswith(COMPANION + ".html"):
+                    return f"{label} line {k + 1}".strip(), html_row(text, pos)
                 return f"{label} line {k + 1}".strip(), row_of(f, label, line)
             for kind, ctx, pos in name_hits(text):
                 key = "search terms in code" if f.name in CODE else kind
@@ -174,7 +220,7 @@ def main():
         print(f"## {k} ({len(v)})\n")
         if k.startswith("phrase") or k == "search terms in code":
             for f, where, row, ctx in v:
-                print(f"- `{f}`{', ' + where.strip() if where.strip() else ''}{', row ' + row if row else ''}: "
+                print(f"- `{f}`{', ' + where.strip() if where.strip() else ''}{(', row ' + row if row.startswith('S') else ', ' + row) if row else ''}: "
                       f"...{mask(ctx).strip().replace('|', '/')}...")
         else:
             places = {}

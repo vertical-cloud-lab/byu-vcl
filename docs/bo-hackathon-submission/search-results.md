@@ -16,79 +16,79 @@ Written by `scripts/search_final_files.py`: 63 files in `docs/bo-hackathon-submi
 
 | File | Line, page or member | Row | Hits |
 | --- | --- | --- | --- |
-| `ai-history/data/edison-tasks.jsonl` | line 1 |  | 16 |
-| `ai-history/data/edison-tasks.jsonl` | line 3 |  | 6 |
-| `ai-history/data/edison-tasks.jsonl` | line 4 |  | 5 |
-| `ai-history/data/edison-tasks.jsonl` | line 7 |  | 8 |
-| `ai-history/data/edison-tasks.jsonl` | line 8 |  | 4 |
-| `ai-history/data/edison-tasks.jsonl` | line 9 |  | 8 |
-| `ai-history/data/edison-tasks.jsonl` | line 14 |  | 10 |
-| `ai-history/data/edison-tasks.jsonl` | line 15 |  | 16 |
-| `ai-history/data/edison-tasks.jsonl` | line 16 |  | 20 |
-| `ai-history/data/edison-tasks.jsonl` | line 17 |  | 28 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1115 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1160 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1162 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1164 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1166 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1168 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1170 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1184 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1931 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1933 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1969 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2114 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2120 |  | 1 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2148 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3259 |  | 1 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3288 |  | 1 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3304 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3306 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3314 |  | 1 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3318 |  | 1 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3510 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3583 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3866 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3868 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3870 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3872 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4833 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4864 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4868 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4870 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4872 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4891 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4951 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4953 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4955 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4957 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4963 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4965 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4967 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5063 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5065 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5067 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5069 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5071 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5073 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5075 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5085 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5087 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5117 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5310 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5312 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5314 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5316 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5318 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5320 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5332 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5334 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5338 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5340 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5342 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5346 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5348 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5352 |  | 2 |
+| `ai-history/data/edison-tasks.jsonl` | line 1 | S030 | 16 |
+| `ai-history/data/edison-tasks.jsonl` | line 3 | S036 | 6 |
+| `ai-history/data/edison-tasks.jsonl` | line 4 | S037 | 5 |
+| `ai-history/data/edison-tasks.jsonl` | line 7 | S051 | 8 |
+| `ai-history/data/edison-tasks.jsonl` | line 8 | S053 | 4 |
+| `ai-history/data/edison-tasks.jsonl` | line 9 | S054 | 8 |
+| `ai-history/data/edison-tasks.jsonl` | line 14 | S061 | 10 |
+| `ai-history/data/edison-tasks.jsonl` | line 15 | S062 | 16 |
+| `ai-history/data/edison-tasks.jsonl` | line 16 | S063 | 20 |
+| `ai-history/data/edison-tasks.jsonl` | line 17 | S064 | 28 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1115 | S030 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1160 | S030 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1162 | S030 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1164 | S030 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1166 | S030 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1168 | S030 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1170 | S030 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1184 | S030 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1931 | S036 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1933 | S036 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1969 | S036 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2114 | S037 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2120 | S037 | 1 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2148 | S037 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3259 | S051 | 1 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3288 | S051 | 1 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3304 | S051 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3306 | S051 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3314 | S051 | 1 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3318 | S051 | 1 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3510 | S053 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3583 | S053 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3866 | S054 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3868 | S054 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3870 | S054 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 3872 | S054 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4833 | S061 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4864 | S061 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4868 | S061 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4870 | S061 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4872 | S061 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4891 | S062 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4951 | S062 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4953 | S062 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4955 | S062 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4957 | S062 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4963 | S062 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4965 | S062 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 4967 | S062 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5063 | S063 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5065 | S063 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5067 | S063 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5069 | S063 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5071 | S063 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5073 | S063 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5075 | S063 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5085 | S063 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5087 | S063 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5117 | S063 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5310 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5312 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5314 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5316 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5318 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5320 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5332 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5334 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5338 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5340 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5342 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5346 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5348 | S064 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 5352 | S064 | 2 |
 | `ai-history/zenodo/ESI_AI_History_Outputs.jsonl` | line 30 | S030 | 16 |
 | `ai-history/zenodo/ESI_AI_History_Outputs.jsonl` | line 36 | S036 | 6 |
 | `ai-history/zenodo/ESI_AI_History_Outputs.jsonl` | line 37 | S037 | 5 |
@@ -101,69 +101,69 @@ Written by `scripts/search_final_files.py`: 63 files in `docs/bo-hackathon-submi
 | `ai-history/zenodo/ESI_AI_History_Outputs.jsonl` | line 64 | S064 | 28 |
 | `esi/ESI_AC-BO-Hackathon-2024-All-Projects_Revised.pdf` | page 5 |  | 1 |
 | `esi/ESI_AC-BO-Hackathon-2024-All-Projects_Revised.pdf` | page 12 |  | 1 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1115 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1160 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1162 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1164 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1166 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1168 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1170 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1184 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1931 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1933 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1969 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2114 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2120 |  | 1 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2148 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3259 |  | 1 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3288 |  | 1 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3304 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3306 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3314 |  | 1 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3318 |  | 1 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3510 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3583 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3866 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3868 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3870 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3872 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4833 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4864 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4868 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4870 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4872 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4891 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4951 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4953 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4955 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4957 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4963 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4965 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4967 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5063 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5065 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5067 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5069 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5071 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5073 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5075 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5085 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5087 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5117 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5310 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5312 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5314 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5316 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5318 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5320 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5332 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5334 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5338 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5340 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5342 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5346 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5348 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5352 |  | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1115 | S030 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1160 | S030 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1162 | S030 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1164 | S030 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1166 | S030 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1168 | S030 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1170 | S030 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1184 | S030 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1931 | S036 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1933 | S036 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1969 | S036 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2114 | S037 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2120 | S037 | 1 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2148 | S037 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3259 | S051 | 1 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3288 | S051 | 1 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3304 | S051 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3306 | S051 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3314 | S051 | 1 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3318 | S051 | 1 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3510 | S053 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3583 | S053 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3866 | S054 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3868 | S054 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3870 | S054 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 3872 | S054 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4833 | S061 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4864 | S061 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4868 | S061 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4870 | S061 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4872 | S061 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4891 | S062 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4951 | S062 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4953 | S062 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4955 | S062 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4957 | S062 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4963 | S062 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4965 | S062 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 4967 | S062 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5063 | S063 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5065 | S063 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5067 | S063 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5069 | S063 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5071 | S063 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5073 | S063 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5075 | S063 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5085 | S063 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5087 | S063 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5117 | S063 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5310 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5312 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5314 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5316 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5318 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5320 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5332 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5334 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5338 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5340 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5342 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5346 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5348 | S064 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 5352 | S064 | 2 |
 | `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.jsonl line 30 | S030 | 16 |
 | `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.jsonl line 36 | S036 | 6 |
 | `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.jsonl line 37 | S037 | 5 |
@@ -196,26 +196,26 @@ Written by `scripts/search_final_files.py`: 63 files in `docs/bo-hackathon-submi
 
 ## phrase: author list (100)
 
-- `ai-history/data/edison-tasks.jsonl`, line 2: ...r": "I read the manuscript and screened candidate reviewers against the visible author list and affiliations in the PDF. Below is a ranked list of 15 potential reviewers f...
-- `ai-history/data/edison-tasks.jsonl`, line 2: ...rials. I explicitly excluded apparent conflicts of interest from the manuscript author list, same-institution candidates, and a few very likely close-collaborator cases.\n...
-- `ai-history/data/edison-tasks.jsonl`, line 2: ...e respected across BO theory and practice, but not obviously entangled with the author list. His BO book also makes him a good judge of the manuscript’s tutorial, benchmar...
-- `ai-history/data/edison-tasks.jsonl`, line 2: ...rest explicitly excluded\n\nI excluded these categories based on the manuscript author list and affiliations visible in the PDF:\n\n- **All manuscript co-authors**: this i...
-- `ai-history/data/edison-tasks.jsonl`, line 2: ...recommend them.\n  - **Berend Smit** — excluded because **EPFL** appears in the author list.\n  - **John Gregoire** — excluded because **Caltech** appears in the author li...
-- `ai-history/data/edison-tasks.jsonl`, line 2: ...thor list.\n  - **John Gregoire** — excluded because **Caltech** appears in the author list.\n  - **Sergei Kalinin** — excluded because **University of Tennessee** appears...
-- `ai-history/data/edison-tasks.jsonl`, line 2: ...*Sergei Kalinin** — excluded because **University of Tennessee** appears in the author list.\n\n## Notes and limitations\n\n- I used the manuscript PDF itself to identify...
-- `ai-history/data/edison-tasks.jsonl`, line 2: ...iority, breadth across BO and self-driving labs, and apparent distance from the author list.\n- Treated **same institution as any manuscript author** as a hard exclusion c...
-- `ai-history/data/edison-tasks.jsonl`, line 2: ...found no direct co-authorship or same-institution conflict from the manuscript author list; editors may still prefer him slightly lower if they want more distance from co...
-- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 510: ...xisting style - Preserved all original citations including DOIs, URLs, and full author lists  These references were collected from various project descriptions where teams...
-- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1193: ...<pre>I read the manuscript and screened candidate reviewers against the visible author list and affiliations in the PDF. Below is a ranked list of 15 potential reviewers f...
-- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1193: ...rials. I explicitly excluded apparent conflicts of interest from the manuscript author list, same-institution candidates, and a few very likely close-collaborator cases....
-- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1217: ...e respected across BO theory and practice, but not obviously entangled with the author list. His BO book also makes him a good judge of the manuscript’s tutorial, benchmar...
-- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1230: ...terest explicitly excluded  I excluded these categories based on the manuscript author list and affiliations visible in the PDF:  - **All manuscript co-authors**: this inc...
-- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1238: ...recommend them.   - **Berend Smit** — excluded because **EPFL** appears in the author list.   - **John Gregoire** — excluded because **Caltech** appears in the author lis...
-- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1239: ...uthor list.   - **John Gregoire** — excluded because **Caltech** appears in the author list.   - **Sergei Kalinin** — excluded because **University of Tennessee** appears...
-- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1240: ...*Sergei Kalinin** — excluded because **University of Tennessee** appears in the author list.  ## Notes and limitations  - I used the manuscript PDF itself to identify co-a...
-- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1250: ...iority, breadth across BO and self-driving labs, and apparent distance from the author list. - Treated **same institution as any manuscript author** as a hard exclusion cr...
-- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1255: ...found no direct co-authorship or same-institution conflict from the manuscript author list; editors may still prefer him slightly lower if they want more distance from co...
-- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 3124: ...(R2&#x27;s follow-up question; &quot;no longitudinal survey was run&quot;), 126-author list, 45 project pages, registration CSV - [x] Build participant roster (171 unique...
+- `ai-history/data/edison-tasks.jsonl`, line 2, row S031: ...r": "I read the manuscript and screened candidate reviewers against the visible author list and affiliations in the PDF. Below is a ranked list of 15 potential reviewers f...
+- `ai-history/data/edison-tasks.jsonl`, line 2, row S031: ...rials. I explicitly excluded apparent conflicts of interest from the manuscript author list, same-institution candidates, and a few very likely close-collaborator cases.\n...
+- `ai-history/data/edison-tasks.jsonl`, line 2, row S031: ...e respected across BO theory and practice, but not obviously entangled with the author list. His BO book also makes him a good judge of the manuscript’s tutorial, benchmar...
+- `ai-history/data/edison-tasks.jsonl`, line 2, row S031: ...rest explicitly excluded\n\nI excluded these categories based on the manuscript author list and affiliations visible in the PDF:\n\n- **All manuscript co-authors**: this i...
+- `ai-history/data/edison-tasks.jsonl`, line 2, row S031: ...recommend them.\n  - **Berend Smit** — excluded because **EPFL** appears in the author list.\n  - **John Gregoire** — excluded because **Caltech** appears in the author li...
+- `ai-history/data/edison-tasks.jsonl`, line 2, row S031: ...thor list.\n  - **John Gregoire** — excluded because **Caltech** appears in the author list.\n  - **Sergei Kalinin** — excluded because **University of Tennessee** appears...
+- `ai-history/data/edison-tasks.jsonl`, line 2, row S031: ...*Sergei Kalinin** — excluded because **University of Tennessee** appears in the author list.\n\n## Notes and limitations\n\n- I used the manuscript PDF itself to identify...
+- `ai-history/data/edison-tasks.jsonl`, line 2, row S031: ...iority, breadth across BO and self-driving labs, and apparent distance from the author list.\n- Treated **same institution as any manuscript author** as a hard exclusion c...
+- `ai-history/data/edison-tasks.jsonl`, line 2, row S031: ...found no direct co-authorship or same-institution conflict from the manuscript author list; editors may still prefer him slightly lower if they want more distance from co...
+- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 510, row S005: ...xisting style - Preserved all original citations including DOIs, URLs, and full author lists  These references were collected from various project descriptions where teams...
+- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1193, row S031: ...<pre>I read the manuscript and screened candidate reviewers against the visible author list and affiliations in the PDF. Below is a ranked list of 15 potential reviewers f...
+- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1193, row S031: ...rials. I explicitly excluded apparent conflicts of interest from the manuscript author list, same-institution candidates, and a few very likely close-collaborator cases....
+- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1217, row S031: ...e respected across BO theory and practice, but not obviously entangled with the author list. His BO book also makes him a good judge of the manuscript’s tutorial, benchmar...
+- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1230, row S031: ...terest explicitly excluded  I excluded these categories based on the manuscript author list and affiliations visible in the PDF:  - **All manuscript co-authors**: this inc...
+- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1238, row S031: ...recommend them.   - **Berend Smit** — excluded because **EPFL** appears in the author list.   - **John Gregoire** — excluded because **Caltech** appears in the author lis...
+- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1239, row S031: ...uthor list.   - **John Gregoire** — excluded because **Caltech** appears in the author list.   - **Sergei Kalinin** — excluded because **University of Tennessee** appears...
+- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1240, row S031: ...*Sergei Kalinin** — excluded because **University of Tennessee** appears in the author list.  ## Notes and limitations  - I used the manuscript PDF itself to identify co-a...
+- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1250, row S031: ...iority, breadth across BO and self-driving labs, and apparent distance from the author list. - Treated **same institution as any manuscript author** as a hard exclusion cr...
+- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 1255, row S031: ...found no direct co-authorship or same-institution conflict from the manuscript author list; editors may still prefer him slightly lower if they want more distance from co...
+- `ai-history/zenodo/ESI_AI_History_Outputs.html`, line 3124, row S049: ...(R2&#x27;s follow-up question; &quot;no longitudinal survey was run&quot;), 126-author list, 45 project pages, registration CSV - [x] Build participant roster (171 unique...
 - `ai-history/zenodo/ESI_AI_History_Outputs.jsonl`, line 5, row S005: ...isting style\n- Preserved all original citations including DOIs, URLs, and full author lists\n\nThese references were collected from various project descriptions where tea...
 - `ai-history/zenodo/ESI_AI_History_Outputs.jsonl`, line 31, row S031: ...t": "I read the manuscript and screened candidate reviewers against the visible author list and affiliations in the PDF. Below is a ranked list of 15 potential reviewers f...
 - `ai-history/zenodo/ESI_AI_History_Outputs.jsonl`, line 31, row S031: ...rials. I explicitly excluded apparent conflicts of interest from the manuscript author list, same-institution candidates, and a few very likely close-collaborator cases.\n...
@@ -227,27 +227,27 @@ Written by `scripts/search_final_files.py`: 63 files in `docs/bo-hackathon-submi
 - `ai-history/zenodo/ESI_AI_History_Outputs.jsonl`, line 31, row S031: ...iority, breadth across BO and self-driving labs, and apparent distance from the author list.\n- Treated **same institution as any manuscript author** as a hard exclusion c...
 - `ai-history/zenodo/ESI_AI_History_Outputs.jsonl`, line 31, row S031: ...found no direct co-authorship or same-institution conflict from the manuscript author list; editors may still prefer him slightly lower if they want more distance from co...
 - `ai-history/zenodo/ESI_AI_History_Outputs.jsonl`, line 49, row S049: ...171 comments (R2's follow-up question; \"no longitudinal survey was run\"), 126-author list, 45 project pages, registration CSV\n- [x] Build participant roster (171 unique...
-- `ai-history/zenodo/github-threads.jsonl`, line 9: ...isting style\n- Preserved all original citations including DOIs, URLs, and full author lists\n\nThese references were collected from various project descriptions where tea...
-- `ai-history/zenodo/github-threads.jsonl`, line 96: ...ft: 4px;\" />\n\n- [ ] Read all comments on #171 via `gh api`\n- [ ] Extract co-author list from the manuscript\n- [ ] Launch Edison Scientific literature search\n- [ ] Se...
-- `ai-history/zenodo/github-threads.jsonl`, line 98: ...ged this issue against \"synthesize the scientific lessons\")\n- [x] Extract co-author list from `latex/authors-hardcoded.tex` — **126 authors**\n- [ ] Launch Edison Scien...
-- `ai-history/zenodo/github-threads.jsonl`, line 99: ...n #171 (context: R2 asked whether any follow-up study exists)\n- [x] Extract co-author list — **126 authors** in `latex/authors-hardcoded.tex`\n- [x] Launch Edison Scienti...
-- `ai-history/zenodo/github-threads.jsonl`, line 100: ...t trajectories, especially students.\n\n- [ ] Gather context: PR #171 comments, author list, project pages, registration CSV\n- [ ] Build participant roster with \"at hack...
-- `ai-history/zenodo/github-threads.jsonl`, line 106: ...: PR #171 comments (R2 follow-up question, \"no longitudinal survey was run\"), author list (126 authors), 45 project pages, registration CSV (150 sign-ups)\n- [x] Build p...
-- `ai-history/zenodo/github-threads.jsonl`, line 111: ...171 comments (R2's follow-up question; \"no longitudinal survey was run\"), 126-author list, 45 project pages, registration CSV\n- [x] Build participant roster (171 unique...
-- `ai-history/zenodo/github-threads.jsonl`, line 112: ...171 comments (R2's follow-up question; \"no longitudinal survey was run\"), 126-author list, 45 project pages, registration CSV\n- [x] Build participant roster (171 unique...
-- `ai-history/zenodo/github-threads.jsonl`, line 174: ...isting style\n- Preserved all original citations including DOIs, URLs, and full author lists\n\nThese references were collected from various project descriptions where tea...
-- `ai-history/zenodo/github-threads.jsonl`, line 547: ...171 comments (R2's follow-up question; \"no longitudinal survey was run\"), 126-author list, 45 project pages, registration CSV\n- [x] Build participant roster (171 unique...
-- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 510: ...xisting style - Preserved all original citations including DOIs, URLs, and full author lists  These references were collected from various project descriptions where teams...
-- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1193: ...<pre>I read the manuscript and screened candidate reviewers against the visible author list and affiliations in the PDF. Below is a ranked list of 15 potential reviewers f...
-- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1193: ...rials. I explicitly excluded apparent conflicts of interest from the manuscript author list, same-institution candidates, and a few very likely close-collaborator cases....
-- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1217: ...e respected across BO theory and practice, but not obviously entangled with the author list. His BO book also makes him a good judge of the manuscript’s tutorial, benchmar...
-- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1230: ...terest explicitly excluded  I excluded these categories based on the manuscript author list and affiliations visible in the PDF:  - **All manuscript co-authors**: this inc...
-- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1238: ...recommend them.   - **Berend Smit** — excluded because **EPFL** appears in the author list.   - **John Gregoire** — excluded because **Caltech** appears in the author lis...
-- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1239: ...uthor list.   - **John Gregoire** — excluded because **Caltech** appears in the author list.   - **Sergei Kalinin** — excluded because **University of Tennessee** appears...
-- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1240: ...*Sergei Kalinin** — excluded because **University of Tennessee** appears in the author list.  ## Notes and limitations  - I used the manuscript PDF itself to identify co-a...
-- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1250: ...iority, breadth across BO and self-driving labs, and apparent distance from the author list. - Treated **same institution as any manuscript author** as a hard exclusion cr...
-- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1255: ...found no direct co-authorship or same-institution conflict from the manuscript author list; editors may still prefer him slightly lower if they want more distance from co...
-- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 3124: ...(R2&#x27;s follow-up question; &quot;no longitudinal survey was run&quot;), 126-author list, 45 project pages, registration CSV - [x] Build participant roster (171 unique...
+- `ai-history/zenodo/github-threads.jsonl`, line 9, row S005: ...isting style\n- Preserved all original citations including DOIs, URLs, and full author lists\n\nThese references were collected from various project descriptions where tea...
+- `ai-history/zenodo/github-threads.jsonl`, line 96, row S048: ...ft: 4px;\" />\n\n- [ ] Read all comments on #171 via `gh api`\n- [ ] Extract co-author list from the manuscript\n- [ ] Launch Edison Scientific literature search\n- [ ] Se...
+- `ai-history/zenodo/github-threads.jsonl`, line 98, row S048: ...ged this issue against \"synthesize the scientific lessons\")\n- [x] Extract co-author list from `latex/authors-hardcoded.tex` — **126 authors**\n- [ ] Launch Edison Scien...
+- `ai-history/zenodo/github-threads.jsonl`, line 99, row S048: ...n #171 (context: R2 asked whether any follow-up study exists)\n- [x] Extract co-author list — **126 authors** in `latex/authors-hardcoded.tex`\n- [x] Launch Edison Scienti...
+- `ai-history/zenodo/github-threads.jsonl`, line 100, row S049: ...t trajectories, especially students.\n\n- [ ] Gather context: PR #171 comments, author list, project pages, registration CSV\n- [ ] Build participant roster with \"at hack...
+- `ai-history/zenodo/github-threads.jsonl`, line 106, row S049: ...: PR #171 comments (R2 follow-up question, \"no longitudinal survey was run\"), author list (126 authors), 45 project pages, registration CSV (150 sign-ups)\n- [x] Build p...
+- `ai-history/zenodo/github-threads.jsonl`, line 111, row S049: ...171 comments (R2's follow-up question; \"no longitudinal survey was run\"), 126-author list, 45 project pages, registration CSV\n- [x] Build participant roster (171 unique...
+- `ai-history/zenodo/github-threads.jsonl`, line 112, row S049: ...171 comments (R2's follow-up question; \"no longitudinal survey was run\"), 126-author list, 45 project pages, registration CSV\n- [x] Build participant roster (171 unique...
+- `ai-history/zenodo/github-threads.jsonl`, line 174, row S005: ...isting style\n- Preserved all original citations including DOIs, URLs, and full author lists\n\nThese references were collected from various project descriptions where tea...
+- `ai-history/zenodo/github-threads.jsonl`, line 547, row S049: ...171 comments (R2's follow-up question; \"no longitudinal survey was run\"), 126-author list, 45 project pages, registration CSV\n- [x] Build participant roster (171 unique...
+- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 510, row S005: ...xisting style - Preserved all original citations including DOIs, URLs, and full author lists  These references were collected from various project descriptions where teams...
+- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1193, row S031: ...<pre>I read the manuscript and screened candidate reviewers against the visible author list and affiliations in the PDF. Below is a ranked list of 15 potential reviewers f...
+- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1193, row S031: ...rials. I explicitly excluded apparent conflicts of interest from the manuscript author list, same-institution candidates, and a few very likely close-collaborator cases....
+- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1217, row S031: ...e respected across BO theory and practice, but not obviously entangled with the author list. His BO book also makes him a good judge of the manuscript’s tutorial, benchmar...
+- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1230, row S031: ...terest explicitly excluded  I excluded these categories based on the manuscript author list and affiliations visible in the PDF:  - **All manuscript co-authors**: this inc...
+- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1238, row S031: ...recommend them.   - **Berend Smit** — excluded because **EPFL** appears in the author list.   - **John Gregoire** — excluded because **Caltech** appears in the author lis...
+- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1239, row S031: ...uthor list.   - **John Gregoire** — excluded because **Caltech** appears in the author list.   - **Sergei Kalinin** — excluded because **University of Tennessee** appears...
+- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1240, row S031: ...*Sergei Kalinin** — excluded because **University of Tennessee** appears in the author list.  ## Notes and limitations  - I used the manuscript PDF itself to identify co-a...
+- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1250, row S031: ...iority, breadth across BO and self-driving labs, and apparent distance from the author list. - Treated **same institution as any manuscript author** as a hard exclusion cr...
+- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 1255, row S031: ...found no direct co-authorship or same-institution conflict from the manuscript author list; editors may still prefer him slightly lower if they want more distance from co...
+- `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.html line 3124, row S049: ...(R2&#x27;s follow-up question; &quot;no longitudinal survey was run&quot;), 126-author list, 45 project pages, registration CSV - [x] Build participant roster (171 unique...
 - `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.jsonl line 5, row S005: ...isting style\n- Preserved all original citations including DOIs, URLs, and full author lists\n\nThese references were collected from various project descriptions where tea...
 - `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.jsonl line 31, row S031: ...t": "I read the manuscript and screened candidate reviewers against the visible author list and affiliations in the PDF. Below is a ranked list of 15 potential reviewers f...
 - `esi/ESI_AI_History_Outputs.zip`, ESI_AI_History_Outputs.jsonl line 31, row S031: ...rials. I explicitly excluded apparent conflicts of interest from the manuscript author list, same-institution candidates, and a few very likely close-collaborator cases.\n...
@@ -301,20 +301,20 @@ Written by `scripts/search_final_files.py`: 63 files in `docs/bo-hackathon-submi
 
 | File | Line, page or member | Row | Hits |
 | --- | --- | --- | --- |
-| `ai-history/data/edison-tasks.jsonl` | line 1 |  | 2 |
-| `ai-history/data/edison-tasks.jsonl` | line 5 |  | 7 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1128 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2315 |  | 1 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2354 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2356 |  | 2 |
-| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2358 |  | 2 |
+| `ai-history/data/edison-tasks.jsonl` | line 1 | S030 | 2 |
+| `ai-history/data/edison-tasks.jsonl` | line 5 | S038 | 7 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 1128 | S030 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2315 | S038 | 1 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2354 | S038 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2356 | S038 | 2 |
+| `ai-history/zenodo/ESI_AI_History_Outputs.html` | line 2358 | S038 | 2 |
 | `ai-history/zenodo/ESI_AI_History_Outputs.jsonl` | line 30 | S030 | 2 |
 | `ai-history/zenodo/ESI_AI_History_Outputs.jsonl` | line 38 | S038 | 7 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1128 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2315 |  | 1 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2354 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2356 |  | 2 |
-| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2358 |  | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 1128 | S030 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2315 | S038 | 1 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2354 | S038 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2356 | S038 | 2 |
+| `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.html line 2358 | S038 | 2 |
 | `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.jsonl line 30 | S030 | 2 |
 | `esi/ESI_AI_History_Outputs.zip` | ESI_AI_History_Outputs.jsonl line 38 | S038 | 7 |
 | `manuscript/BO_Hackathon_Manuscript_Revised_marked_changes_v3.pdf` | page 24 |  | 1 |
@@ -323,23 +323,23 @@ Written by `scripts/search_final_files.py`: 63 files in `docs/bo-hackathon-submi
 ## search terms in code (18)
 
 - `ai-history/clean.py`, line 21: ...isted name token is left anywhere outside a kept context, or if an old marker ("name removed", "link removed") is present. """ from __future__ import annotations  import ha...
-- `ai-history/clean.py`, line 96: ...nances/me-en-372-machine-design-private)", re.I) OLD_MARKERS = re.compile(r"(?i)name removed/link removed")   def digest(token: str) -> str:     return hashlib.sha256((SALT...
+- `ai-history/clean.py`, line 99: ...REPOS = {"137fdec9fcc2600e", "8875831a983e97db"} OLD_MARKERS = re.compile(r"(?i)name removed/link removed")   def digest(token: str) -> str:     return hashlib.sha256((SALT...
 - `ai-history/clean.py`, line 21: ...is left anywhere outside a kept context, or if an old marker ("name removed", "link removed") is present. """ from __future__ import annotations  import hashlib import re...
-- `ai-history/clean.py`, line 96: ...372-machine-design-private)", re.I) OLD_MARKERS = re.compile(r"(?i)name removed/link removed")   def digest(token: str) -> str:     return hashlib.sha256((SALT + token.lowe...
+- `ai-history/clean.py`, line 99: ...fdec9fcc2600e", "8875831a983e97db"} OLD_MARKERS = re.compile(r"(?i)name removed/link removed")   def digest(token: str) -> str:     return hashlib.sha256((SALT + token.lowe...
 - `ai-history/clean.py`, line 13: ...OMITTED. Neighboring cut blocks share one marker. - Entries in lists of people (author lists quoted in Edison answers, participant and project-lead lists) whose   name tok...
 - `ai-history/clean.py`, line 68: ...up the address of Crabtree"],     4546438640: ["title", r"^Updates the paper's author list", r"^- \*\*New author\*\*", r"^```tex\n\\author",                  r"^- \[[ x]\...
 - `ai-history/clean.py`, line 73: ...056111: [r"^2\. On the credit statement"],     5361018691: [r"^26\. Checked the author list", r"project 42 team vs author list",                  r"Project 42's team membe...
 - `ai-history/clean.py`, line 73: ...ment"],     5361018691: [r"^26\. Checked the author list", r"project 42 team vs author list",                  r"Project 42's team members are not co-authors"],     582215...
 - `scripts/search_final_files.py`, line 3: ...istory/zenodo/) included, for the terms of the name search and for the phrases "name removed", "link removed", "author list", "co-author" next to "remov" and "asked to be"....
-- `scripts/search_final_files.py`, line 34: ...olve().parents[1] / "ai-history")) import clean  # noqa: E402  PHRASES = {     "name removed": re.compile(r"name\s+removed", re.I),     "link removed": re.compile(r"link\s+...
+- `scripts/search_final_files.py`, line 35: ...olve().parents[1] / "ai-history")) import clean  # noqa: E402  PHRASES = {     "name removed": re.compile(r"name\s+removed", re.I),     "link removed": re.compile(r"link\s+...
 - `scripts/search_final_files.py`, line 3: ...included, for the terms of the name search and for the phrases "name removed", "link removed", "author list", "co-author" next to "remov" and "asked to be". Prints Markdown...
-- `scripts/search_final_files.py`, line 35: ...E402  PHRASES = {     "name removed": re.compile(r"name\s+removed", re.I),     "link removed": re.compile(r"link\s+removed", re.I),     "author list": re.compile(r"author\s...
+- `scripts/search_final_files.py`, line 36: ...E402  PHRASES = {     "name removed": re.compile(r"name\s+removed", re.I),     "link removed": re.compile(r"link\s+removed", re.I),     "author list": re.compile(r"author\s...
 - `scripts/search_final_files.py`, line 3: ...e terms of the name search and for the phrases "name removed", "link removed", "author list", "co-author" next to "remov" and "asked to be". Prints Markdown (saved as sear...
-- `scripts/search_final_files.py`, line 36: ...+removed", re.I),     "link removed": re.compile(r"link\s+removed", re.I),     "author list": re.compile(r"author\s+list", re.I),     "co-author next to remov": re.compile...
+- `scripts/search_final_files.py`, line 37: ...+removed", re.I),     "link removed": re.compile(r"link\s+removed", re.I),     "author list": re.compile(r"author\s+list", re.I),     "co-author next to remov": re.compile...
 - `scripts/search_final_files.py`, line 3: ...y/zenodo/) included, for the terms of the name search and for the phrases "name removed", "link removed", "author list", "co-author" next to "remov" and "asked to be". Prints Markdown (saved as search-results.md...
-- `scripts/search_final_files.py`, line 37: ...\s+removed", re.I),     "author list": re.compile(r"author\s+list", re.I),     "co-author next to remov": re.compile(r"co-?authors?\b.{0,60}\bremov/\bremov\w*.{0,60}\bco-?authors?\b",...
+- `scripts/search_final_files.py`, line 38: ...\s+removed", re.I),     "author list": re.compile(r"author\s+list", re.I),     "co-author next to remov": re.compile(r"co-?authors?\b.{0,60}\bremov/\bremov\w*.{0,60}\bco-?authors?\b",...
 - `scripts/search_final_files.py`, line 4: ..."name removed", "link removed", "author list", "co-author" next to "remov" and "asked to be". Prints Markdown (saved as search-results.md).  Usage, from docs/bo-hackathon-...
-- `scripts/search_final_files.py`, line 38: ...authors?\b.{0,60}\bremov/\bremov\w*.{0,60}\bco-?authors?\b", re.I / re.S),     "asked to be": re.compile(r"asked\s+to\s+be", re.I), } CODE = {"clean.py", "check_history.py...
+- `scripts/search_final_files.py`, line 39: ...authors?\b.{0,60}\bremov/\bremov\w*.{0,60}\bco-?authors?\b", re.I / re.S),     "asked to be": re.compile(r"asked\s+to\s+be", re.I), } CODE = {"clean.py", "check_history.py...
 
 ## surname token (6)
 
