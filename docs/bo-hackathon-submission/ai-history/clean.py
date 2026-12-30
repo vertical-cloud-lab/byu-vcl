@@ -16,9 +16,14 @@ gitleaks, which write [REDACTED ...] markers), so that every output is built fro
   can be reversed by trying words, so this is not a secret). KEEP_DIGESTS are the n-grams of other people with
   similar names, and CITATION_CONTEXT marks a published citation (reference 3 of the manuscript), which stay.
 - Private links (Overleaf projects, Slack, Zoom meetings and private GitHub repositories) are cut as a passage.
+- Light edits for privacy and consistency (edit_text, last in text()), with no marker: TRIMS moves the start of a
+  reply to an anchor (the text cut is held only as a digest), AUTHOR_COUNT gives the paper's author count and the
+  figures derived from it as they are for the current author list, and SENTENCES_CUT cuts sentences (in one case
+  the clause that gives the figure) whose figures were computed over an earlier author list and cannot be
+  recomputed. So the prompts and outputs are as recorded, lightly edited for privacy and consistency.
 
-assert_clean() fails if a listed name token is left anywhere outside a kept context, or if an old marker
-("name removed", "link removed") is present.
+assert_clean() fails if a listed name token is left anywhere outside a kept context, if an old marker ("name
+removed", "link removed") is present, or if text that a light edit replaces is left.
 """
 from __future__ import annotations
 
@@ -97,6 +102,99 @@ PRIVATE = re.compile(
 # this file does not name them either.
 PRIVATE_REPOS = {"137fdec9fcc2600e", "8875831a983e97db"}
 OLD_MARKERS = re.compile(r"(?i)name removed|link removed")
+
+# Light edits. They run last in text(), so every output, every revision in an edit record and every data file
+# shows the same text, and they leave text they have already edited as it is.
+# TRIMS: anchor -> digest() of the text that stood between the line's quote prefix ("> ") and the anchor. That
+# text is cut, with no marker, so the reply starts at the anchor. Only the digest is kept here.
+TRIMS = {"Apply blurring to the names for the large group image": "55de9a2015d729bf"}
+# SENTENCES_CUT: figures computed over the author list of August 2026 that cannot be recomputed exactly for the
+# current one. In the follow-on search reply on AC-BO #172, the arXiv sweep's totals (edison_output/followon/
+# arxiv_fulltext_sweep.json gives them only in all, not per author), each sentence cut with the sentence after it,
+# which refers back to it. In the Edison answer of task 3ca67d53, "at least 20 of the 27 authors with traceable
+# activity": the 27 are the rows of the answer's own table, which has lost one, and the 20 are Edison's count, which
+# no file lists. That figure is the clause after the dash, so the clause is cut and the sentence, which opens the
+# answer's "First, ... Second, ..." list of patterns, stays.
+SENTENCES_CUT = (
+    re.compile(r" To make the negative result solid rather than a failure to look: for each of the 12[46] co-authors"
+               r" I pulled every arXiv submission since [^\n]*? One hit credits this event; the other three are the "
+               r"2023, 2024 and 2025 LLM hackathon papers\."),
+    re.compile(r"Scholar blocks automated access, so the \"look at scholar profiles of all co-authors\" part was done by"
+               r" proxy: OpenAlex author records plus the 374-paper arXiv full-text sweep\. That covers preprints and "
+               r"indexed articles, and misses theses, talks and patents\. "),
+    re.compile(r"—at least 20 of the 27 authors with traceable activity published directly in the BO/active "
+               r"learning/SDL space within two years of the hackathon(?=\.)"),
+)
+# AUTHOR_COUNT: the paper has 124 authors. Figures derived from the count are the manuscript's (Section VI: 73 of 124
+# were students, 59%; 94 of 124 have a later output, 76%; 56 of 73 students, 77%) or, where the manuscript gives
+# none, recomputed from trajectories.json (AC-BO 7e2aca6) for the current author list: by degree 58 PhD, 8 master's,
+# 5 undergraduate, 2 ambiguous (73); confidence 86 high, 32 medium, 6 low (124); 8 faculty or group-leader posts,
+# which is also the number of names the list gives. The 19 co-authors who mention the hackathon publicly are 19 for
+# the current list too. check_history.py recomputes them all. Other uses of 126 (a journal volume, a commit count,
+# ids) are not touched. Longer patterns first.
+AUTHOR_COUNT = (
+    (re.compile(r"\b74 of the 126 co-authors \(59 percent\) were students at hackathon time: 59 PhD, 8 master's, "
+                r"5 undergrad, 2 ambiguous\."),
+     "73 of the 124 co-authors (59 percent) were students at hackathon time: 58 PhD, 8 master's, 5 undergrad, "
+     "2 ambiguous."),
+    (re.compile(r"\b96 of 126 \(76 percent\)"), "94 of 124 (76 percent)"),
+    (re.compile(r"\bFor the students it is 57 of 74 \(77 percent\)"), "For the students it is 56 of 73 (77 percent)"),
+    (re.compile(r"\b88 of 126 records are high confidence, 32 medium, 6 low\b"),
+     "86 of 124 records are high confidence, 32 medium, 6 low"),
+    (re.compile(r"(?m)^- 9 cohort members took faculty or group-leader posts since the event:"),
+     "- 8 cohort members took faculty or group-leader posts since the event:"),
+    (re.compile(r"%20126%20hackathon%20paper%20co-authors"), "%20124%20hackathon%20paper%20co-authors"),
+    (re.compile(r"\b126 per-person before/after records\b"), "124 per-person before/after records"),
+    (re.compile(r"\bsnapshots for all 126,"), "snapshots for all 124,"),
+    (re.compile(r"\b126(?= (?:hackathon )?(?:paper )?co-authors\b| authors\b|-author list\b)"), "124"),
+)
+# Left behind if a light edit did not apply (assert_clean): the author count of August 2026 and the cut sentences.
+EDIT_LEFTOVERS = re.compile(
+    r"\b126(?= (?:hackathon )?(?:paper )?co-authors\b| authors\b|-author list\b| per-person\b)|%20126%20hackathon"
+    r"|\b(?:74|96|88) of (?:the )?126\b|\b57 of 74\b|^- 9 cohort members took|400 unique papers|374-paper"
+    r"|\b20 of the 27 authors\b", re.M)
+
+
+def trim(s: str) -> str:
+    for anchor, dg in TRIMS.items():
+        if anchor not in s:
+            continue
+        lines = s.split("\n")
+        for i, line in enumerate(lines):
+            at = line.find(anchor)
+            if at > 0:
+                pre = re.match(r"(?:>[ \t]?)*", line).group(0)
+                if at > len(pre) and digest(line[len(pre):at]) == dg:
+                    lines[i] = pre + line[at:]
+        s = "\n".join(lines)
+    return s
+
+
+def trim_leftovers(s: str) -> list[str]:
+    """Lines that still hold a trimmed opening before its anchor (described by the anchor, not quoted)."""
+    out = []
+    for anchor, dg in TRIMS.items():
+        for line in s.split("\n") if anchor in s else []:
+            at = line.find(anchor)
+            pre = re.match(r"(?:>[ \t]?)*", line).group(0)
+            if at > len(pre) and digest(line[len(pre):at]) == dg:
+                out.append(f"text before {anchor[:14]!r}")
+    return out
+
+
+def edit_text(s: str, counts: dict | None = None) -> str:
+    """The light edits: TRIMS, SENTENCES_CUT and AUTHOR_COUNT, in that order."""
+    if not isinstance(s, str) or not s:
+        return s
+    counts = counts if counts is not None else {}
+    t = trim(s)
+    for rx in SENTENCES_CUT:
+        t = rx.sub("", t)
+    for rx, rep in AUTHOR_COUNT:
+        t = rx.sub(rep, t)
+    if t != s:
+        counts["light edit"] = counts.get("light edit", 0) + 1
+    return t
 
 
 def digest(token: str) -> str:
@@ -288,12 +386,12 @@ def cut_private(s: str, counts: dict | None = None) -> str:
 
 
 def text(s: str, patterns: list[str] | None = None, counts: dict | None = None) -> str:
-    """Every rule for one string: passages, private links, list entries."""
+    """Every rule for one string: passages, private links, list entries, light edits."""
     if not isinstance(s, str) or not s:
         return s
     s = cut_passages(s, patterns or [], counts)
     s = cut_private(s, counts)
-    return drop_entries(s, counts)
+    return edit_text(drop_entries(s, counts), counts)
 
 
 def record(r: dict, node_rules: dict, counts: dict | None = None) -> dict:
@@ -359,8 +457,11 @@ def strings(obj):
 
 
 def leftovers(s: str) -> list[str]:
-    """Listed name tokens still in s outside a kept context or a published citation, and old markers."""
+    """Listed name tokens still in s outside a kept context or a published citation, old markers, and text that a
+    light edit replaces."""
     found = [m.group(0) for m in OLD_MARKERS.finditer(s)]
+    found += [f"author count or cut sentence: {m.group(0)!r}" for m in EDIT_LEFTOVERS.finditer(s)]
+    found += trim_leftovers(s)
     toks = _tokens(s)
     for i, (a, b, d) in enumerate(toks):
         if d in GIVEN | HANDLE and not _kept(s, toks, i) and not _cited(s, a, b):
