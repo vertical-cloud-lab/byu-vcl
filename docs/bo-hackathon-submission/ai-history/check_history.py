@@ -10,12 +10,20 @@ fetched, for the Edison queries and the summaries (default /tmp/acbo). Run build
 check reads a GitHub token from GH_TOKEN (read-only use) and never prints it.
 
 1. Coverage: every request to a tool and every posted reply in the sources has a row, or is left out by clean.py.
-2. Prompt text: every prompt equals its source, apart from the marked omissions and the list entries clean.py
-   leaves out; so does every Edison query, and the ESI shows each Edison query exactly.
+2. Prompt text: every prompt equals its source, apart from the marked omissions, the list entries clean.py leaves
+   out and clean.py's light edits; so does every Edison query, and the ESI shows each Edison query as the files give
+   it.
 3. Links: every GitHub link the builder wrote has an expected form, and a random sample resolves live.
 4. GPT-4o: no text of the January 2025 GPT-4o drafts is in the edited summaries the manuscript prints.
-5. Cleaning: no listed name or old marker is left in the outputs (clean.assert_clean); the search of every final
-   file is in ../search-results.md.
+5. Cleaning: no listed name, old marker or text a light edit replaces is left in the outputs (clean.leftovers);
+   the search of every final file is in ../search-results.md, and that of the Zenodo folder and the ESI zip for the
+   light edits in ../search-results-zenodo.md.
+6. Author count: the figures derived from the paper's author count, recomputed from trajectories.json (AC-BO
+   7e2aca6) for the current author list, against the manuscript's Section VI (in the source zip) and the cleaned
+   reply that gives them.
+
+Items in RAW_DIR created after the thread export was captured (its "captured" time) are not counted: the export
+keeps its capture, and clean.py's rules are applied to it again in place (export_threads.py reclean).
 """
 import ast
 import csv
@@ -28,6 +36,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+import zipfile
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -148,11 +157,16 @@ def main():
             miss[label] += 1
             missing.append(f"{label}: {what}")
 
+    captured = max(r.get("captured") or "" for r in export)
+    later = Counter()
     for short, recs in raw.items():
         items = latest(recs)
         for (kind, iid), r in sorted(items.items(), key=lambda kv: S.item_time(kv[1])):
             n = r.get("number")
             where = f"{short} #{n} {kind} {iid}"
+            if (kind, iid) not in in_export and (S.item_time(r) or "") > captured:
+                later[f"{short} #{n}"] += 1
+                continue
             if (kind, iid) not in in_export:
                 if is_request(r) or r.get("user") in TOOL_USERS:
                     seen["left out by clean.py (paper administration, journal uploads or repository settings)"] += 1
@@ -171,6 +185,9 @@ def main():
                 tick("pull request opened by a tool", (kind, iid) in in_outputs, where)
         for e in recs:
             if e["kind"] == "event" and e.get("event") == "copilot_work_started":
+                if ("event", e["id"]) not in in_export and (e.get("created_at") or "") > captured:
+                    later[f"{short} #{e.get('number')}"] += 1
+                    continue
                 if ("event", e["id"]) not in in_export:
                     seen["left out by clean.py (paper administration, journal uploads or repository settings)"] += 1
                     continue
@@ -198,7 +215,9 @@ def main():
             "counted in their own line.", "",
             "| Source item | Found | Without a row |", "| --- | --- | --- |"]
     out += [f"| {k} | {n} | {miss.get(k, 0)} |" for k, n in seen.items()]
-    out += ["", "Items without a row: " + ("; ".join(missing) if missing else "none") + ".", ""]
+    out += ["", "Items without a row: " + ("; ".join(missing) if missing else "none") + ".", "",
+            f"The thread export was captured on {captured}. Items in the sources created after that are not counted"
+            + (": " + ", ".join(f"{k} {v}" for k, v in sorted(later.items())) if later else ": none") + ".", ""]
 
     allrecs = S.read_jsonl(os.path.join(raw_dir, "acbo-all.jsonl"))
     old = [r for r in allrecs if (r.get("number") or 10 ** 6) < 159 and r["kind"] not in ("event", "edit", "reactions")]
@@ -212,8 +231,8 @@ def main():
 
     # ------------------------------------------------------------------ 2. prompt text
     src = {**latest(raw["AC-BO"]), **latest(raw["byu-vcl"])}
-    n = same = marked = entries = first_n = first_ok = 0
-    bad, markers, replaced, entry_rows = [], Counter(), [], []
+    n = same = marked = entries = light = first_n = first_ok = 0
+    bad, markers, replaced, entry_rows, light_rows = [], Counter(), [], [], []
     for p in prompts:
         if not p["items"]:
             continue
@@ -235,13 +254,17 @@ def main():
         elif same_apart_from_markers(p["prompt"], clean.drop_entries(text)):
             entries += 1
             entry_rows.append(p["row"])
+        elif same_apart_from_markers(p["prompt"], clean.edit_text(clean.drop_entries(text))):
+            light += 1
+            light_rows.append(p["row"])
         else:
             bad.append(p["row"])
         if p["prompt_as_first_posted"] is not None:
             first_n += 1
             pool = raw["AC-BO"] + raw["byu-vcl"]
             t0 = first_revision(pool, r)
-            if t0 is not None and same_apart_from_markers(p["prompt_as_first_posted"], clean.drop_entries(t0)):
+            if t0 is not None and any(same_apart_from_markers(p["prompt_as_first_posted"], c)
+                                      for c in (clean.drop_entries(t0), clean.edit_text(clean.drop_entries(t0)))):
                 first_ok += 1
             else:
                 bad.append(f"{p['row']} (text as first posted)")
@@ -254,7 +277,9 @@ def main():
             f"{n} prompts compared with their source item as fetched from GitHub, before any cleaning: "
             f"{same} identical, {marked} identical apart from the marked omissions and `[REDACTED ...]` markers, "
             f"{entries} identical apart from those and the list entries clean.py leaves out"
-            + (f" ({', '.join(entry_rows)})" if entry_rows else "") + f", {len(bad)} different"
+            + (f" ({', '.join(entry_rows)})" if entry_rows else "")
+            + f", {light} identical apart from those and clean.py's light edits"
+            + (f" ({', '.join(light_rows)})" if light_rows else "") + f", {len(bad)} different"
             + (f" ({', '.join(bad)})" if bad else "") + ". "
             + (f"Rows {' and '.join(replaced)} hold \"{clean.REPLACED_TEXT}\" in place of the prompt and are not "
                "compared. " if replaced else "")
@@ -299,10 +324,11 @@ def main():
         if html.escape(q) in page:
             e_shown += 1
         else:
-            e_bad.append(f"{t['task_id'][:8]} (not shown exactly in the ESI)")
+            e_bad.append(f"{t['task_id'][:8]} (not shown in the ESI as the files give it)")
     out += [f"Edison queries: {e_n} tasks have a query in their files; {e_ok} match the committed file they were read "
             "from (the answer file's `Question:` line, as Edison recorded it, or a string in the script that sent the "
-            f"task), apart from marked omissions and markers, and the ESI shows {e_shown} of {e_n} exactly. "
+            f"task), apart from marked omissions and markers, and the ESI shows {e_shown} of {e_n} as the files "
+            "give them. "
             + (f"Of the matches, {', '.join(e_entries)} also {'differs' if len(e_entries) == 1 else 'differ'} by a "
                "list entry clean.py leaves out (a project lead and repository in a list of projects). "
                if e_entries else "")
@@ -472,10 +498,74 @@ def main():
     omitted = sum(len(re.findall(re.escape(clean.OMITTED), t)) for t in clean.strings(export))
     out += ["## 5. Cleaning", "",
             f"`clean.leftovers` on the thread export, the companion file, the prompts, the Edison tasks, the "
-            f"summaries, the ESI page, the session table and the commit list: {len(left)} listed name tokens or old "
-            "markers left" + (": " + "; ".join(left[:10]) if left else "") + ". "
+            f"summaries, the ESI page, the session table and the commit list: {len(left)} listed name tokens, old "
+            "markers or texts that a light edit replaces left" + (": " + "; ".join(left[:10]) if left else "") + ". "
             f"The thread export holds {len(export)} records, with `{clean.OMITTED}` {omitted} times (edit records "
-            "included). The search of every final file, with each hit explained, is in `../search-results.md`.", ""]
+            "included). The search of every final file, with each hit explained, is in `../search-results.md`, and "
+            "the search of the Zenodo folder and the ESI zip for the light edits in `../search-results-zenodo.md`.", ""]
+
+    # ------------------------------------------------------------------ 6. author count
+    traj = json.loads(subprocess.run(
+        ["git", "-C", acbo_repo, "show", "7e2aca6:outputs/participant_trajectories/trajectories.json"],
+        capture_output=True, text=True, check=True).stdout)["records"]
+    cur = [r for r in traj if not clean.name_spans(r["name"])]
+    st = [r for r in cur if r["student_2024"] is True]
+    deg = Counter(r["stage_2024"] for r in st)
+    phd, ms, ug = deg["phd_student"], deg["masters_student"], deg["undergrad"]
+    later_out = [r for r in cur if r["bo_after"]]
+    st_out = [r for r in st if r["bo_after"]]
+    conf = Counter(r["confidence"] for r in cur)
+    ment = sum(1 for r in cur if r["hackathon_mention"])
+    post = re.compile(r"(?i)\bto (?:an? )?(?:independent )?(?:assistant professor|associate professor|professor"
+                      r"|group leader)")
+    fac = sum(1 for r in cur if post.search(r["transition"] or ""))
+
+    def pct(a, b):
+        return round(100 * a / b)
+
+    expected = [
+        f"{len(st)} of the {len(cur)} co-authors ({pct(len(st), len(cur))} percent) were students at hackathon time: "
+        f"{phd} PhD, {ms} master's, {ug} undergrad, {len(st) - phd - ms - ug} ambiguous.",
+        f"{len(later_out)} of {len(cur)} ({pct(len(later_out), len(cur))} percent) have at least one post-April-2024",
+        f"For the students it is {len(st_out)} of {len(st)} ({pct(len(st_out), len(st))} percent)",
+        f"{conf['high']} of {len(cur)} records are high confidence, {conf['medium']} medium, {conf['low']} low",
+        f"- {fac} cohort members took faculty or group-leader posts since the event:",
+        f"{ment} co-authors explicitly mention the hackathon publicly",
+        f"{len(cur)} per-person before/after records",
+    ]
+    reply = next(r["body"] for r in export if r.get("id") == 5348017006 and r["kind"] == "issue_comment")
+    m = re.search(r"^- (\d+) cohort members took faculty or group-leader posts since the event: (.+)$", reply, re.M)
+    listed = len(re.findall(r"\([^)]*\)", m.group(2))) if m else None
+    zpath = os.path.join(HERE, "..", "manuscript", "BO_Hackathon_Manuscript_Revised_LaTeX_source_v3.zip")
+    tex = zipfile.ZipFile(zpath).read("main.tex").decode("utf-8")
+    ms6 = re.search(r"Of the (\d+) paper co-authors, (\d+) \((\d+)\\%\) were students[^.]*?(\d+) \((\d+)\\%\) had a "
+                    r"publicly visible[^.]*?including (\d+) of the (\d+) students \((\d+)\\%\)", tex)
+    got = tuple(int(x) for x in ms6.groups()) if ms6 else None
+    want = (len(cur), len(st), pct(len(st), len(cur)), len(later_out), pct(len(later_out), len(cur)), len(st_out),
+            len(st), pct(len(st_out), len(st)))
+    edison = next(t for t in S.read_jsonl(os.path.join(data, "edison-tasks.jsonl")) if t["task_id"].startswith("3ca67d53"))
+    rows_ed = [ln for ln in edison["answer"].split("\n") if ln.startswith("|") and not re.match(r"\|\s*-", ln)]
+    out += ["## 6. Author count", "",
+            f"`trajectories.json` (AC-BO 7e2aca6) holds {len(traj)} records, one per author of August 2026. Leaving "
+            f"out the records of the people who are no longer authors (by `clean.name_spans`) leaves {len(cur)}, the "
+            f"paper's author count. Recomputed for those {len(cur)}: {len(st)} were students in April 2024 "
+            f"({pct(len(st), len(cur))}%: {phd} PhD, {ms} master's, {ug} undergraduate, {len(st) - phd - ms - ug} "
+            f"other), {len(later_out)} have a later output ({pct(len(later_out), len(cur))}%), {len(st_out)} of the "
+            f"{len(st)} students do ({pct(len(st_out), len(st))}%), confidence {conf['high']} high, {conf['medium']} "
+            f"medium and {conf['low']} low ({sum(conf.values())}), {fac} moved to a faculty or group-leader post, and "
+            f"{ment} mention the hackathon publicly.", "",
+            "The manuscript's Section VI (`main.tex` in the source zip) gives "
+            + (f"{got[0]} co-authors, {got[1]} students ({got[2]}%), {got[3]} with a later output ({got[4]}%) and "
+               f"{got[5]} of {got[6]} students ({got[7]}%): " if got else "no such sentence: ")
+            + ("**the same.**" if got == want else "**different.**"), "",
+            "The cleaned reply of the participant-trajectory session (AC-BO #172, comment 5348017006) states: "
+            + "; ".join(f"\"{e}\" {'yes' if e in reply else '**no**'}" for e in expected) + ". "
+            + (f"Its list of faculty and group-leader posts says {m.group(1)} and names {listed}"
+               + (" (**the same**)." if m and str(listed) == m.group(1) == str(fac) else " (**different**).")
+               if m else "Its list of faculty and group-leader posts was not found."), "",
+            f"The Edison answer of task 3ca67d53 states the author count as {'124' if ' 124 co-authors' in edison['answer'] else 'something else'}"
+            f", and its table of authors with traceable activity has {len(rows_ed) - 1} rows, with no count of them "
+            "in the text.", ""]
     print("\n".join(out))
 
 

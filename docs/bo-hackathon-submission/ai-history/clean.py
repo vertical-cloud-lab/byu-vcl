@@ -28,6 +28,7 @@ removed", "link removed") is present, or if text that a light edit replaces is l
 from __future__ import annotations
 
 import hashlib
+import html
 import re
 
 OMITTED = "[passage omitted: paper administration]"
@@ -108,6 +109,11 @@ OLD_MARKERS = re.compile(r"(?i)name removed|link removed")
 # TRIMS: anchor -> digest() of the text that stood between the line's quote prefix ("> ") and the anchor. That
 # text is cut, with no marker, so the reply starts at the anchor. Only the digest is kept here.
 TRIMS = {"Apply blurring to the names for the large group image": "55de9a2015d729bf"}
+# CUT_WORDS: the words of each TRIMS cut, as digest() of the lowercased words joined by single spaces, with their
+# number, so that leftovers() and scripts/search_zenodo_files.py find them in any spacing or punctuation, with
+# straight or curly apostrophes and with HTML or JSON escapes, without this file spelling them.
+CUT_WORDS = {"10d3bad1eb9da12b": 5}
+WORD = re.compile(r"[a-z0-9]+(?:'[a-z0-9]+)*")
 # SENTENCES_CUT: figures computed over the author list of August 2026 that cannot be recomputed exactly for the
 # current one. In the follow-on search reply on AC-BO #172, the arXiv sweep's totals (edison_output/followon/
 # arxiv_fulltext_sweep.json gives them only in all, not per author), each sentence cut with the sentence after it,
@@ -180,6 +186,22 @@ def trim_leftovers(s: str) -> list[str]:
             if at > len(pre) and digest(line[len(pre):at]) == dg:
                 out.append(f"text before {anchor[:14]!r}")
     return out
+
+
+def normalized_words(s: str) -> list[str]:
+    """The words of s, lowercased, after HTML and JSON escapes are undone and curly apostrophes made straight. The
+    JSON escapes are undone in raw text too (a JSONL file read as text), where \\n would join two words."""
+    s = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), s)
+    s = re.sub(r"\\[nrt]", " ", s).replace('\\"', '"').replace("\\/", "/")
+    s = html.unescape(s)
+    s = s.replace("\\'", "'").replace("\u2019", "'").replace("\u2018", "'").replace("\u02bc", "'")
+    return WORD.findall(s.lower())
+
+
+def word_hits(s: str, digests: dict) -> int:
+    """How many times a run of words whose digest is in digests (digest -> number of words) occurs in s."""
+    ws = normalized_words(s)
+    return sum(1 for dg, n in digests.items() for i in range(len(ws) - n + 1) if digest(" ".join(ws[i:i + n])) == dg)
 
 
 def edit_text(s: str, counts: dict | None = None) -> str:
@@ -462,6 +484,7 @@ def leftovers(s: str) -> list[str]:
     found = [m.group(0) for m in OLD_MARKERS.finditer(s)]
     found += [f"author count or cut sentence: {m.group(0)!r}" for m in EDIT_LEFTOVERS.finditer(s)]
     found += trim_leftovers(s)
+    found += ["the words cut from the start of a reply"] * word_hits(s, CUT_WORDS)
     toks = _tokens(s)
     for i, (a, b, d) in enumerate(toks):
         if d in GIVEN | HANDLE and not _kept(s, toks, i) and not _cited(s, a, b):
