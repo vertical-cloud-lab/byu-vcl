@@ -3,6 +3,8 @@
 
   export_threads.py collect RAW_DIR        GitHub API -> RAW_DIR/*.jsonl, uncleaned (keep it outside the repo)
   export_threads.py clean RAW_DIR OUT.jsonl  -> one JSONL file, the cleaned threads of both repositories
+  export_threads.py reclean OUT.jsonl        apply clean.py again to an existing export, in place, keeping its
+                                             capture (for a change to clean.py's rules without a new capture)
 
 Records are built by conversations-archive/conversations.py: collect() for the AC-BO repository (the whole
 repository is read; the threads in ACBO_THREADS are kept) and its record builders for the byu-vcl threads in
@@ -104,6 +106,14 @@ def cmd_collect(raw: pathlib.Path) -> None:
     print(f"AC-BO: {len(recs)} records in all, {len(kept)} kept ({len(prs)} pull requests); byu-vcl: {len(byu)}")
 
 
+def write_export(out: pathlib.Path, recs: list[dict]) -> None:
+    recs.sort(key=lambda r: (r["repo"] != clean.ACBO, r.get("number") or 0, r.get("created_at") or r.get("edited_at") or "",
+                             r["kind"], str(r.get("id") or r.get("node_id"))))
+    with open(out, "w", encoding="utf-8") as fh:
+        for r in recs:
+            fh.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
+
+
 def cmd_clean(raw: pathlib.Path, out: pathlib.Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     report, recs = {}, []
@@ -115,13 +125,20 @@ def cmd_clean(raw: pathlib.Path, out: pathlib.Path) -> None:
     counts = {}
     recs = clean.records(recs, counts)
     clean.assert_clean(recs)
-    recs.sort(key=lambda r: (r["repo"] != clean.ACBO, r.get("number") or 0, r.get("created_at") or r.get("edited_at") or "",
-                             r["kind"], str(r.get("id") or r.get("node_id"))))
-    with open(out, "w", encoding="utf-8") as fh:
-        for r in recs:
-            fh.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
+    write_export(out, recs)
     report["clean.py"] = counts
     print(json.dumps(report, indent=1, sort_keys=True))
+    print(f"{out}: {len(recs)} records")
+
+
+def cmd_reclean(out: pathlib.Path) -> None:
+    """clean.py's rules applied to the export again. They leave clean text unchanged, so only a new or changed rule
+    changes a record; the capture time and every other field stay as they were."""
+    counts = {}
+    recs = clean.records(read_jsonl(out), counts)
+    clean.assert_clean(recs)
+    write_export(out, recs)
+    print(json.dumps({"clean.py": counts}, indent=1, sort_keys=True))
     print(f"{out}: {len(recs)} records")
 
 
@@ -130,5 +147,7 @@ if __name__ == "__main__":
         cmd_collect(pathlib.Path(sys.argv[2]))
     elif sys.argv[1:2] == ["clean"]:
         cmd_clean(pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3]))
+    elif sys.argv[1:2] == ["reclean"]:
+        cmd_reclean(pathlib.Path(sys.argv[2]))
     else:
         sys.exit(__doc__)

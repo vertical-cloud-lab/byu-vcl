@@ -2,7 +2,7 @@
 <div class="authors">For: Bayesian Optimization Hackathon for Chemistry and Materials (<i>Digital Discovery</i>, manuscript DD-ART-06-2026-000353, revised)</div>
 <div class="affil">Prepared for the authors of the paper. Built on {{build_date}} from the public records listed below.</div>
 
-<p>This file lists every request the public record holds that was made to an AI tool for this paper, word for word, with what the tool posted in reply and what the record shows a person did next. It is laid out as an AI use statement, with one entry per interaction: the tool and its version, the prompt as written, the output, what a person changed or checked, and why the output was accepted or rejected. Table 1 shows where each of those five items is in this file. It covers January 2025, when the project summaries were drafted, to the revision of December 2026.</p>
+<p>This file lists every request the public record holds that was made to an AI tool for this paper, with what the tool posted in reply and what the record shows a person did next. The prompts and outputs are given as recorded, lightly edited for privacy and consistency. It is laid out as an AI use statement, with one entry per interaction: the tool and its version, the prompt, the output, what a person changed or checked, and why the output was accepted or rejected. Table 1 shows where each of those five items is in this file. It covers January 2025, when the project summaries were drafted, to the revision of December 2026.</p>
 
 <p><b>This is a history of prompts and posted outputs, not a set of complete session logs.</b> A Claude Code session reads files, runs commands and reasons before it posts a reply; those transcripts are not in a public archive. The GitHub Copilot coding agent's session logs were not archived. The January 2025 summarization script left only its output files. What is here is what was posted on the GitHub issues and pull requests, the Edison Scientific task files and the commits. Some of the work also ran in private repositories, which this file does not cover or link. Section 5 lists what is missing.</p>
 
@@ -13,7 +13,7 @@
 <thead><tr><th>AI use statement item</th><th>Where it is in this file</th></tr></thead>
 <tbody>
 <tr><td>Tool and its version</td><td>Tables 2 and 3; the "Tool, model" column of the session table (Section 2)</td></tr>
-<tr><td>Prompt, word for word</td><td>Section 3, grouped by issue or pull request; the companion file</td></tr>
+<tr><td>Prompt</td><td>Section 3, grouped by issue or pull request; the companion file</td></tr>
 <tr><td>Output that was used</td><td>"Result" and "What came of it" columns (Section 2); every posted output in full in the companion file (Section 4)</td></tr>
 <tr><td>What a person changed or checked, and how</td><td>"Next recorded comment by a person" (Sections 2 and 3), and whether the session's commits reached AC-BO main or the revision branch; otherwise "not recorded"</td></tr>
 <tr><td>Why the output was accepted or rejected</td><td>Only where a later comment by a person says so, quoted in Section 3; otherwise "not recorded", for the authors to fill in</td></tr>
@@ -40,13 +40,13 @@
 <pre>curl -sL https://zenodo.org/api/records/25774361/files/github-threads.jsonl/content | jq -c 'select(.id == 5348222241 and .kind != "event") | {kind, url, user, created_at, body}'</pre>
 <p>Replace <code>5348222241</code> with the id. A body that was edited also has <code>edit</code> records, one per revision, under the same <code>node_id</code>. Edison tasks and the summarization script's output are repository files, linked at the commit that added them.</p>
 
-<div class="box"><b>Counts at a glance.</b> {{n_sessions}} sessions from {{first_date}} to {{last_date}}: {{n_tool_claude_code}} with Claude Code, {{n_tool_github_copilot}} with GitHub Copilot, {{n_tool_edison_scientific}} with Edison Scientific and {{n_tool_llm_summarization_script}} commits of the January 2025 summarization script. {{n_prompts_verbatim}} sessions have a prompt in the record, given here word for word; the posted outputs run to {{output_mchars}} million characters. {{n_with_commits}} sessions made commits, and in {{n_kept}} of them at least one commit reached AC-BO main or the revision branch. For {{n_no_followup}} sessions on a thread, the thread holds no later comment by a person.</div>
+<div class="box"><b>Counts at a glance.</b> {{n_sessions}} sessions from {{first_date}} to {{last_date}}: {{n_tool_claude_code}} with Claude Code, {{n_tool_github_copilot}} with GitHub Copilot, {{n_tool_edison_scientific}} with Edison Scientific and {{n_tool_llm_summarization_script}} commits of the January 2025 summarization script. {{n_prompts_given}} sessions have a prompt in the record, given in Section 3; the posted outputs run to {{output_mchars}} million characters. {{n_with_commits}} sessions made commits, and in {{n_kept}} of them at least one commit reached AC-BO main or the revision branch. For {{n_no_followup}} sessions on a thread, the thread holds no later comment by a person.</div>
 
 <div class="toc" id="toc">
 <b>Contents</b>
 <div><a href="#sec-summary">1. Summary and history</a><span class="pg" data-for="sec-summary"></span></div>
 <div><a href="#sec-table">2. Session table</a><span class="pg" data-for="sec-table"></span></div>
-<div><a href="#sec-prompts">3. Prompts word for word, by thread</a><span class="pg" data-for="sec-prompts"></span></div>
+<div><a href="#sec-prompts">3. Prompts, by thread</a><span class="pg" data-for="sec-prompts"></span></div>
 <div><a href="#sec-outputs">4. Outputs in full (companion file)</a><span class="pg" data-for="sec-outputs"></span></div>
 <div><a href="#sec-missing">5. What is missing</a><span class="pg" data-for="sec-missing"></span></div>
 </div>

@@ -8,8 +8,9 @@ used, so this folder has no cover letter.
 ## What changed in v3
 
 - **AI history (ESI).** Sessions and passages that concerned only paper administration, journal uploads or
-  repository settings are not included (rules in [`ai-history/clean.py`](ai-history/clean.py)). 77 rows; every
-  count and the figure are recomputed. Every permalink points to one Zenodo record, version DOI
+  repository settings are not included, and the prompts and outputs are as recorded, lightly edited for privacy and
+  consistency (rules in [`ai-history/clean.py`](ai-history/clean.py)). 77 rows; every count and the figure are
+  recomputed. Every permalink points to one Zenodo record, version DOI
   10.5281/zenodo.25774361 (reserved, unpublished until its files are checked).
 - **Zenodo folder.** [`ai-history/zenodo/`](ai-history/zenodo/) holds the record's files, ready to upload (see
   below). The lookup command was tested against the local file.
@@ -42,7 +43,7 @@ Upload the files of [`ai-history/zenodo/`](ai-history/zenodo/) as they are:
 | `github-threads.jsonl` | The cleaned threads of both repositories in one file: AC-BO 159 to 168 and 170 to 176, byu-vcl 185 and 186 (631 records, conversation-archive format). |
 | `ESI_AI_History.pdf` | The SI, 41 pages. |
 | `ESI_AI_History_Outputs.html`, `ESI_AI_History_Outputs.jsonl` | The companion file. |
-| `sessions.csv`, `prompts.jsonl` | The session table and the exact prompts. |
+| `sessions.csv`, `prompts.jsonl` | The session table and the prompts. |
 | `README.md` | What the files are, and how to look an item up. |
 
 Lookup, tested on the local file:
@@ -108,16 +109,23 @@ PR 171 at `9c09b44`.
 
 - [`ai-history/checks.md`](ai-history/checks.md): coverage (every request and reply in the threads has a row or
   is left out by `clean.py`), prompt text against the uncleaned source, the Edison queries against their files,
-  40 random links checked live (40 of 40 pass), the GPT-4o check, and `clean.leftovers` on every output.
+  40 random links checked live (40 of 40 pass), the GPT-4o check, `clean.leftovers` on every output, and the
+  figures derived from the author count, recomputed from `trajectories.json` and checked against the manuscript.
 - [`search-results.md`](search-results.md): every final file in this folder, the Zenodo folder included,
   searched for the name terms of `clean.py` and the phrases given in the request on issue 185, with each hit
   listed by file and line, page or row (name hits without their text).
-- The SI PDF was read page by page: no layout problems, and four text fixes (pages 1, 5, 34 and 41).
+- [`search-results-zenodo.md`](search-results-zenodo.md): every file in `ai-history/zenodo/` and every member of
+  the ESI zip, searched for the terms of the request of 30 December on issue 185, with each hit explained by file
+  and row.
+- The SI PDF was read page by page: no layout problems, and four text fixes (pages 1, 5, 34 and 41). The pages
+  that changed on 30 December (1, 2, 3, 7, 13, 22, 26 and 40) were read again: no layout problems, and every page
+  starts and ends where it did.
 
 ## How this was built
 
 - **Threads:** `ai-history/export_threads.py collect` (GitHub API, conversation-archive tools) then `clean`, which
-  runs the archive's own redaction and `clean.py` and writes `zenodo/github-threads.jsonl`.
+  runs the archive's own redaction and `clean.py` and writes `zenodo/github-threads.jsonl`. After a change to
+  `clean.py`, `export_threads.py reclean` and `export_commits.py reclean` apply it to the existing files in place.
   `export_edison.py`, `export_commits.py` and `export_summaries.py` read an AC-BO clone with every branch.
 - **SI:** `sessions.py` turns the records into sessions; `build_history.py` writes the HTML, the companion file,
   the figure and the data files; `make_pdf.sh` prints the PDF with headless Chrome (PyMuPDF in a virtual
@@ -130,4 +138,5 @@ PR 171 at `9c09b44`.
   [`scripts/make_das.py`](scripts/make_das.py). **Response letter:**
   [`scripts/make_response_letter.sh`](scripts/make_response_letter.sh). **Biographies:**
   [`scripts/make_biographies.py`](scripts/make_biographies.py). **Search:**
-  [`scripts/search_final_files.py`](scripts/search_final_files.py).
+  [`scripts/search_final_files.py`](scripts/search_final_files.py) and
+  [`scripts/search_zenodo_files.py`](scripts/search_zenodo_files.py).

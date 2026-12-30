@@ -2,6 +2,9 @@
 """Export the commits the AI history needs, with their AI trailers, to data/commits.tsv.
 
   python3 -I export_commits.py AC-BO-CLONE BYU-VCL-CLONE data/commits.tsv
+  python3 -I export_commits.py reclean data/commits.tsv   apply clean.py again to the names, subjects and
+                                                          trailers of an existing list, in place (for a change
+                                                          to clean.py's rules without a new export)
 
 AC-BO-Hackathon/ac-bo-hackathon.github.io: every commit since 1 January 2025 on every branch, with whether it is
 in the history of main and of the revision branch (PR 171, copilot/address-dd-reviewer-feedback). byu-vcl: the
@@ -96,5 +99,24 @@ def main(acbo, byu, out):
     print(f"AC-BO: {n} commits on {len(acbo_br)} branches; byu-vcl: {m} commits on {len(b_br)} issue 185 branches")
 
 
+def reclean(path):
+    """clean.py's rules applied again to the author, committer, subject and co-author columns. They leave clean
+    text unchanged, so only a new or changed rule changes a row."""
+    lines = open(path, encoding="utf-8", newline="").read().split("\n")
+    out, n = lines[:1], 0
+    for line in lines[1:]:
+        f = line.split("\t")
+        if len(f) > 7:
+            new = f[:3] + [cl.text(x).replace("\t", " ").replace("\n", " ") for x in f[3:7]] + f[7:]
+            n += new != f
+            line = "\t".join(new)
+        out.append(line)
+    open(path, "w", encoding="utf-8", newline="").write("\n".join(out))
+    print(f"{path}: {n} rows changed")
+
+
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    if sys.argv[1:2] == ["reclean"]:
+        reclean(sys.argv[2])
+    else:
+        main(*sys.argv[1:4])

@@ -177,7 +177,7 @@ def main():
     load_rows()
     files = sorted(p for p in Path(".").rglob("*") if p.is_file()
                    and p.suffix.lower() in (".pdf", ".docx", ".zip", ".tif", ".tiff", ".png") + TEXT
-                   and "build" not in p.parts and "__pycache__" not in p.parts and p.name != "search-results.md")
+                   and "build" not in p.parts and "__pycache__" not in p.parts and not p.name.startswith("search-results"))
     groups = {}
     per_file = []
     for f in files:

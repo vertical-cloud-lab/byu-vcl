@@ -21,17 +21,19 @@ Each source item that is a request to a tool or a reply from one, and whether a 
 
 Items without a row: none.
 
+The thread export was captured on 2026-12-30T01:18:15Z. Items in the sources created after that are not counted: byu-vcl #185 3.
+
 AC-BO threads 1 to 158 (the 2024 hackathon's project pages and discussions): 158 threads, 348 issues, pull requests, discussions and comments. 0 of them mention `@claude` or `@copilot` outside code, and 0 are by Claude or Copilot.
 
 ## 2. Prompt text
 
-51 prompts compared with their source item as fetched from GitHub, before any cleaning: 50 identical, 1 identical apart from the marked omissions and `[REDACTED ...]` markers, 0 identical apart from those and the list entries clean.py leaves out, 0 different. Rows S076 and S077 hold "text not reproduced; the session was mainly journal upload preparation" in place of the prompt and are not compared. 0 prompts were edited after posting; the text as first posted matches the first revision in the record in 0 of 0.
+51 prompts compared with their source item as fetched from GitHub, before any cleaning: 48 identical, 1 identical apart from the marked omissions and `[REDACTED ...]` markers, 0 identical apart from those and the list entries clean.py leaves out, 2 identical apart from those and clean.py's light edits (S033, S035), 0 different. Rows S076 and S077 hold "text not reproduced; the session was mainly journal upload preparation" in place of the prompt and are not compared. 0 prompts were edited after posting; the text as first posted matches the first revision in the record in 0 of 0.
 
 Markers in the prompts: `[passage omitted: paper administration]` 2, `[REDACTED e-mail address]` 1.
 
 24 rows have no prompt item in the record, so there is no text to compare: LLM summarization script (run locally (outputs committed)) S001, S002, S003, S004; GitHub Copilot (coding agent) S010, S016; GitHub Copilot (code review) S022; Edison Scientific (LITERATURE_HIGH) S030, S036, S037, S038, S051, S054, S056, S057, S058, S062, S063, S064; Edison Scientific (ANALYSIS) S031, S039; Edison Scientific (LITERATURE) S053, S055; Edison Scientific (job not recorded) S061. Their requests are described from the files, commits or timeline instead.
 
-Edison queries: 16 tasks have a query in their files; 16 match the committed file they were read from (the answer file's `Question:` line, as Edison recorded it, or a string in the script that sent the task), apart from marked omissions and markers, and the ESI shows 16 of 16 exactly. Of the matches, fbb0650a also differs by a list entry clean.py leaves out (a project lead and repository in a list of projects). No query in the files: 3ca67d53. No problems.
+Edison queries: 16 tasks have a query in their files; 16 match the committed file they were read from (the answer file's `Question:` line, as Edison recorded it, or a string in the script that sent the task), apart from marked omissions and markers, and the ESI shows 16 of 16 as the files give them. Of the matches, fbb0650a also differs by a list entry clean.py leaves out (a project lead and repository in a list of projects). No query in the files: 3ca67d53. No problems.
 
 ## 3. Links
 
@@ -100,5 +102,15 @@ The same test on the drafts of the next two commits, 99d6af9 ("made the prompt m
 
 ## 5. Cleaning
 
-`clean.leftovers` on the thread export, the companion file, the prompts, the Edison tasks, the summaries, the ESI page, the session table and the commit list: 0 listed name tokens or old markers left. The thread export holds 631 records, with `[passage omitted: paper administration]` 39 times (edit records included). The search of every final file, with each hit explained, is in `../search-results.md`.
+`clean.leftovers` on the thread export, the companion file, the prompts, the Edison tasks, the summaries, the ESI page, the session table and the commit list: 0 listed name tokens, old markers or texts that a light edit replaces left. The thread export holds 631 records, with `[passage omitted: paper administration]` 39 times (edit records included). The search of every final file, with each hit explained, is in `../search-results.md`, and the search of the Zenodo folder and the ESI zip for the light edits in `../search-results-zenodo.md`.
+
+## 6. Author count
+
+`trajectories.json` (AC-BO 7e2aca6) holds 126 records, one per author of August 2026. Leaving out the records of the people who are no longer authors (by `clean.name_spans`) leaves 124, the paper's author count. Recomputed for those 124: 73 were students in April 2024 (59%: 58 PhD, 8 master's, 5 undergraduate, 2 other), 94 have a later output (76%), 56 of the 73 students do (77%), confidence 86 high, 32 medium and 6 low (124), 8 moved to a faculty or group-leader post, and 19 mention the hackathon publicly.
+
+The manuscript's Section VI (`main.tex` in the source zip) gives 124 co-authors, 73 students (59%), 94 with a later output (76%) and 56 of 73 students (77%): **the same.**
+
+The cleaned reply of the participant-trajectory session (AC-BO #172, comment 5348017006) states: "73 of the 124 co-authors (59 percent) were students at hackathon time: 58 PhD, 8 master's, 5 undergrad, 2 ambiguous." yes; "94 of 124 (76 percent) have at least one post-April-2024" yes; "For the students it is 56 of 73 (77 percent)" yes; "86 of 124 records are high confidence, 32 medium, 6 low" yes; "- 8 cohort members took faculty or group-leader posts since the event:" yes; "19 co-authors explicitly mention the hackathon publicly" yes; "124 per-person before/after records" yes. Its list of faculty and group-leader posts says 8 and names 8 (**the same**).
+
+The Edison answer of task 3ca67d53 states the author count as 124, and its table of authors with traceable activity has 26 rows, with no count of them in the text.
 
