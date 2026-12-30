@@ -1,0 +1,312 @@
+{
+ "by_handle": {
+  "gage-erickson": 6,
+  "mehradans92": 4,
+  "sgbaird": 67
+ },
+ "by_model": [
+  [
+   "GitHub Copilot",
+   "not recorded",
+   22
+  ],
+  [
+   "Edison Scientific",
+   "job LITERATURE_HIGH",
+   12
+  ],
+  [
+   "Claude Code",
+   "Claude Fable 5",
+   10
+  ],
+  [
+   "Claude Code",
+   "claude-opus-5 (workflow file)",
+   9
+  ],
+  [
+   "Claude Code",
+   "claude-fable-5 (workflow file)",
+   7
+  ],
+  [
+   "GitHub Copilot",
+   "Claude Opus 4.8 (selector)",
+   5
+  ],
+  [
+   "Edison Scientific",
+   "job ANALYSIS",
+   2
+  ],
+  [
+   "Edison Scientific",
+   "job LITERATURE",
+   2
+  ],
+  [
+   "LLM summarization script",
+   "GPT-4o",
+   1
+  ],
+  [
+   "LLM summarization script",
+   "not recorded",
+   1
+  ],
+  [
+   "LLM summarization script",
+   "Claude Sonnet (version not given)",
+   1
+  ],
+  [
+   "LLM summarization script",
+   "claude-3-5-sonnet-20240620",
+   1
+  ],
+  [
+   "Claude Code",
+   "requested: opus (max effort) (selector)",
+   1
+  ],
+  [
+   "Edison Scientific",
+   "job not recorded",
+   1
+  ],
+  [
+   "Claude Code",
+   "claude-opus-5-5 (run log)",
+   1
+  ],
+  [
+   "Claude Code",
+   "Claude Opus 5.5",
+   1
+  ]
+ ],
+ "by_month_tool": {
+  "2025-01": {
+   "LLM summarization script": 4
+  },
+  "2025-05": {
+   "GitHub Copilot": 14
+  },
+  "2026-05": {
+   "GitHub Copilot": 5
+  },
+  "2026-06": {
+   "Edison Scientific": 2,
+   "GitHub Copilot": 7
+  },
+  "2026-07": {
+   "Claude Code": 4,
+   "Edison Scientific": 4,
+   "GitHub Copilot": 1
+  },
+  "2026-08": {
+   "Claude Code": 17,
+   "Edison Scientific": 11
+  },
+  "2026-09": {
+   "Claude Code": 6
+  },
+  "2026-11": {
+   "Claude Code": 1
+  },
+  "2026-12": {
+   "Claude Code": 1
+  }
+ },
+ "by_person_tool": {
+  "G. Erickson": {
+   "Claude Code": 4,
+   "GitHub Copilot": 2
+  },
+  "M. Ansari": {
+   "LLM summarization script": 4
+  },
+  "S. G. Baird": {
+   "Claude Code": 25,
+   "Edison Scientific": 17,
+   "GitHub Copilot": 25
+  }
+ },
+ "by_status": [
+  [
+   "Copilot coding agent",
+   "finished",
+   23
+  ],
+  [
+   "Claude Code Action",
+   "finished",
+   22
+  ],
+  [
+   "Edison",
+   "answer file committed",
+   17
+  ],
+  [
+   "Claude Code Action",
+   "error",
+   5
+  ],
+  [
+   "Summarization script (run locally)",
+   "outputs committed; prompt not recorded",
+   4
+  ],
+  [
+   "Copilot coding agent",
+   "no work session or reply recorded",
+   2
+  ],
+  [
+   "Copilot coding agent",
+   "failed",
+   1
+  ],
+  [
+   "Copilot code review",
+   "review posted",
+   1
+  ],
+  [
+   "Claude Code Action",
+   "reply still marked as in progress",
+   1
+  ],
+  [
+   "Claude Code Action",
+   "reply posted (no run-status line)",
+   1
+  ]
+ ],
+ "by_tool": {
+  "Claude Code": 29,
+  "Edison Scientific": 17,
+  "GitHub Copilot": 27,
+  "LLM summarization script": 4
+ },
+ "by_tool_label": {
+  "Claude Code Action": 29,
+  "Copilot code review": 1,
+  "Copilot coding agent": 26,
+  "Edison": 17,
+  "Summarization script (run locally)": 4
+ },
+ "kept": 39,
+ "n_sessions": 77,
+ "no_followup": 11,
+ "no_thread": 17,
+ "output_chars": 977252,
+ "prompt_chars": 80317,
+ "values": {
+  "build_date": "2026-12-30",
+  "first_date": "2025-01-14",
+  "last_date": "2026-12-29",
+  "n_acbo_items": 115,
+  "n_claude_code_action": 29,
+  "n_claude_code_action_error": 5,
+  "n_claude_code_action_finished": 22,
+  "n_claude_code_action_reply_posted_no_run_status_line": 1,
+  "n_claude_code_action_reply_still_marked_as_in_progress": 1,
+  "n_claude_commits": 80,
+  "n_claude_commits_no_trailer": 61,
+  "n_claude_error": 5,
+  "n_claude_inprogress": 1,
+  "n_claude_noreply": 0,
+  "n_claude_nostatus": 1,
+  "n_comment_deleted": 0,
+  "n_commits_acbo": 126,
+  "n_commits_byu": 20,
+  "n_copilot_code_review": 1,
+  "n_copilot_code_review_review_posted": 1,
+  "n_copilot_coding_agent": 26,
+  "n_copilot_coding_agent_failed": 1,
+  "n_copilot_coding_agent_finished": 23,
+  "n_copilot_coding_agent_no_work_session_or_reply_recorded": 2,
+  "n_copilot_failed": 1,
+  "n_copilot_nofinish": 0,
+  "n_copilot_nowork": 2,
+  "n_copilot_opus48": 5,
+  "n_edison": 17,
+  "n_edison_answer_file_committed": 17,
+  "n_edison_noanswer": 0,
+  "n_edison_noquery": 1,
+  "n_edison_nr": 0,
+  "n_edit_records": 173,
+  "n_kept": 39,
+  "n_local_claude": 0,
+  "n_model_nr": 24,
+  "n_model_runlog": 1,
+  "n_model_workflow": 16,
+  "n_no_followup": 11,
+  "n_no_thread": 17,
+  "n_prompts_verbatim": 67,
+  "n_records": 631,
+  "n_replaced": 2,
+  "n_req_notfound": 2,
+  "n_sessions": 77,
+  "n_summarization_script_run_locally": 4,
+  "n_summarization_script_run_locally_outputs_committed_prompt_not_recorded": 4,
+  "n_summary_edited": 45,
+  "n_summary_raw": 57,
+  "n_tool_claude_code": 29,
+  "n_tool_edison_scientific": 17,
+  "n_tool_github_copilot": 27,
+  "n_tool_llm_summarization_script": 4,
+  "n_with_commits": 46,
+  "opus_alias_row": "S059",
+  "output_mchars": "1.0",
+  "p1_baird": 0,
+  "p1_claude": 0,
+  "p1_copilot": 0,
+  "p1_edison": 0,
+  "p1_n": 4,
+  "p1_others": 4,
+  "p1_people": "M. Ansari 4",
+  "p1_script": 4,
+  "p2_baird": 14,
+  "p2_claude": 0,
+  "p2_copilot": 14,
+  "p2_edison": 0,
+  "p2_n": 14,
+  "p2_others": 0,
+  "p2_people": "S. G. Baird 14",
+  "p2_script": 0,
+  "p3_baird": 12,
+  "p3_claude": 0,
+  "p3_copilot": 12,
+  "p3_edison": 2,
+  "p3_n": 14,
+  "p3_others": 2,
+  "p3_people": "S. G. Baird 12, G. Erickson 2",
+  "p3_script": 0,
+  "p4_baird": 39,
+  "p4_claude": 27,
+  "p4_copilot": 1,
+  "p4_edison": 15,
+  "p4_n": 43,
+  "p4_others": 4,
+  "p4_people": "S. G. Baird 39, G. Erickson 4",
+  "p4_script": 0,
+  "p5_baird": 2,
+  "p5_claude": 2,
+  "p5_copilot": 0,
+  "p5_edison": 0,
+  "p5_n": 2,
+  "p5_others": 0,
+  "p5_people": "S. G. Baird 2",
+  "p5_script": 0,
+  "prompt_kchars": "80",
+  "record_doi": "10.5281/zenodo.25774361",
+  "record_file": "github-threads.jsonl",
+  "replaced_rows": "S076 and S077",
+  "req_notfound_rows": "S010, S016"
+ },
+ "with_commits": 46
+}
