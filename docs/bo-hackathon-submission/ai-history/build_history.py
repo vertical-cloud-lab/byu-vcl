@@ -1015,7 +1015,7 @@ def main():
     with open(os.path.join(data, "prompts.jsonl"), "w", encoding="utf-8") as fh:
         for s in sessions:
             fh.write(json.dumps({
-                "row": s["sid"], "key": s["key"], "repo": s["repo"],
+                "row": s["sid"], "session": s["key"], "repo": s["repo"],
                 "items": [{"kind": it["kind"], "id": it["id"], "source": it.get("source", "")}
                           for it in s["prompt_items"]],
                 "prompt": s["prompt_text"], "prompt_as_first_posted": s["prompt_first_text"],

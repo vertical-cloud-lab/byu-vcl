@@ -63,8 +63,11 @@ literature search and proposed the project classification. Anthropic's Claude (C
 agent helped draft and edit revised text, the response to referees and the figure-processing
 scripts, and to check the references against Crossref. Claude,
 with Edison's literature agent, compiled the review of public records in Section VI, and
-faster-whisper transcribed the interview cited in Section V. The prompts and outputs are
-archived in the public hackathon repository. The authors reviewed all AI-generated content
+faster-whisper transcribed the interview cited in Section V. A new ESI file, *History of the
+AI prompts and posted outputs*, lists every prompt in the public GitHub record word for word,
+with what each tool posted in reply in full in a companion file; it is a history of prompts
+and posted outputs, not complete session logs, and it does not include the January 2025
+summarization prompt, which is not in the hackathon repository. The authors reviewed all AI-generated content
 and take full responsibility for the manuscript. The redactions in Figures 4 and 5 and the
 label outlines in Figure 2 were made with deterministic image-processing scripts
 (pixelation and outlining); no generative tool was used to alter any image.
@@ -78,7 +81,8 @@ Zenodo with a DOI upon acceptance.
 With this letter we upload the revised manuscript (PDF and LaTeX source), the marked-up
 manuscript, the response to referees, the figures as separate high-resolution files, the
 table of contents entry, the data availability statement, the revised ESI (now one document
-that includes ESI Tables S1 to S3), the updated author contributions statement, and
+that includes ESI Tables S1 to S3), the new ESI file on the AI prompts and posted outputs with
+its companion file, the updated author contributions statement, and
 biographies and photographs of the two corresponding authors.
 
 Sincerely,
