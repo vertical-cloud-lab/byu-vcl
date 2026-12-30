@@ -447,6 +447,16 @@ def main():
             "| Project | GPT-4o draft | 6-word runs shared with the edited text only through the GPT-4o draft "
             "| 4-word runs of that kind |", "| --- | --- | --- | --- |"] + rows4 + [
             "", "Four-word runs of that kind are common technical phrases, not sentences carried over.", ""]
+    # The second-round drafts (99d6af9) record no model and came before the switch to Sonnet, so they may also be
+    # GPT-4o; the third round (cea1424) is the first Sonnet round. The same test on both:
+    later = []
+    for c in ("99d6af9", "cea1424"):
+        n6 = sum(len((grams(words(t), 6) & grams(words(edited.get(pn)), 6)) - grams(words(final.get(pn)), 6))
+                 for pn, t in raw_by.get(c, {}).items())
+        later.append(f"{c} ({len(raw_by.get(c, {}))} drafts): {n6}")
+    out += ["The same test on the drafts of the next two commits, 99d6af9 (\"made the prompt more technical\"; its "
+            "model is not recorded, and it came before the switch to Sonnet) and cea1424 (\"switched to sonnet\"), "
+            "gives these counts of six-word runs: " + "; ".join(later) + ".", ""]
 
     # ------------------------------------------------------------------ 5. cleaning
     outputs = [export, S.read_jsonl(os.path.join(zen, "ESI_AI_History_Outputs.jsonl")), prompts,

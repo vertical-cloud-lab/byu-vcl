@@ -24,7 +24,7 @@ used, so this folder has no cover letter.
 | [`response/Response_to_Referees_v2.pdf`](response/Response_to_Referees_v2.pdf) | Letter to Referees | 6 pages, unchanged. Its page pointers were rechecked against the v3 manuscript: only pages 21 to 26 move, and the pointers to pages 21 and 22 (Section VII, Data availability, the AI statement) still hold. It refers to no cover letter. Source: [`response/Response_to_Referees.md`](response/Response_to_Referees.md). |
 | [`manuscript/BO_Hackathon_Manuscript_Revised_v3.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_v3.pdf) | Main Article | 26 pages, 0 unresolved references or citations. |
 | [`manuscript/BO_Hackathon_Manuscript_Revised_marked_changes_v3.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_marked_changes_v3.pdf) | Revised manuscript with changes marked | 28 pages, latexdiff against the submitted source (`6d2c616`), 0 unresolved. |
-| [`manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source_v3.zip`](manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source_v3.zip) | LaTeX source files | Unzipped into an empty folder and compiled with plain `pdflatex`/`bibtex`: 26 pages, 0 errors, 0 unresolved. Needs TeX Live 2023. |
+| [`manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source_v3.zip`](manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source_v3.zip) | LaTeX source files | Unzipped into an empty folder and compiled with plain `pdflatex`/`bibtex`: 26 pages, 0 errors, 0 unresolved. Its text is that of the v3 PDF, except that one line falls at the foot of page 8 instead of the top of page 9. Needs TeX Live 2023. |
 | [`esi/ESI_AC-BO-Hackathon-2024-All-Projects_Revised.pdf`](esi/ESI_AC-BO-Hackathon-2024-All-Projects_Revised.pdf) | Electronic Supplementary Information | The project ESI, unchanged. |
 | [`esi/ESI_AI_History.pdf`](esi/ESI_AI_History.pdf) | Electronic Supplementary Information | *History of the AI prompts and posted outputs*, 41 pages (a copy of `ai-history/zenodo/ESI_AI_History.pdf`). |
 | [`esi/ESI_AI_History_Outputs.zip`](esi/ESI_AI_History_Outputs.zip) | Electronic Supplementary Information | Its companion file (HTML and JSONL), zipped. |
@@ -82,7 +82,7 @@ The record behind each model (SI Section 1.5 and Table 3; rows are those of the 
 
 | Model | Evidence |
 | --- | --- |
-| GPT-4o | AC-BO PR 159's description ("Generated few summaries with gpt-4o"), for commit `8e196c4` (row 1). [`checks.md`](ai-history/checks.md) Section 4: no run of six or more words reaches the edited summaries only through a GPT-4o draft. |
+| GPT-4o | AC-BO PR 159's description ("Generated few summaries with gpt-4o"), for commit `8e196c4` (row 1). [`checks.md`](ai-history/checks.md) Section 4: no run of six or more words reaches the edited summaries only through a GPT-4o draft, and the same holds for the next two rounds of drafts (`99d6af9`, whose model is not recorded, and `cea1424`). |
 | claude-3-5-sonnet-20240620, temperature 0.3 | The manuscript's Section III; commit `cea1424` ("switched to sonnet", row 3) before `a8f8042` (row 4). Section III's wording is unchanged and still matches. |
 | Claude Opus 4.8 | The `@copilot+claude-opus-4.8` selector in rows 20, 23, 25, 28 and 32 (graphical abstract, PR 164; front matter, PR 166), May and June 2026. All of these commits reached AC-BO main. |
 | claude-opus-5 | The AC-BO Claude workflow file at `37a8c78` (31 July 2026, "Change model from claude-fable-5 to claude-opus-5"), which passes `--model claude-opus-5`; it is the head commit of the runs of rows 40 to 48 (31 July to 19 August 2026). No commit trailer, reply or pull request text names it, and those run logs have expired (HTTP 410). Evidence in [`ai-history/data/workflow-runs.json`](ai-history/data/workflow-runs.json). |
@@ -112,7 +112,7 @@ PR 171 at `9c09b44`.
 - [`search-results.md`](search-results.md): every final file in this folder, the Zenodo folder included,
   searched for the name terms of `clean.py` and the phrases given in the request on issue 185, with each hit
   listed by file and line, page or row (name hits without their text).
-- The SI PDF was read page by page.
+- The SI PDF was read page by page: no layout problems, and four text fixes (pages 1, 5, 34 and 41).
 
 ## How this was built
 

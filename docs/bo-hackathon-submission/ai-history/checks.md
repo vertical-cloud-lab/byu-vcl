@@ -96,6 +96,8 @@ The first drafts (commit 8e196c4, made with GPT-4o according to the description 
 
 Four-word runs of that kind are common technical phrases, not sentences carried over.
 
+The same test on the drafts of the next two commits, 99d6af9 ("made the prompt more technical"; its model is not recorded, and it came before the switch to Sonnet) and cea1424 ("switched to sonnet"), gives these counts of six-word runs: 99d6af9 (4 drafts): 0; cea1424 (4 drafts): 0.
+
 ## 5. Cleaning
 
 `clean.leftovers` on the thread export, the companion file, the prompts, the Edison tasks, the summaries, the ESI page, the session table and the commit list: 0 listed name tokens or old markers left. The thread export holds 631 records, with `[passage omitted: paper administration]` 39 times (edit records included). The search of every final file, with each hit explained, is in `../search-results.md`.
