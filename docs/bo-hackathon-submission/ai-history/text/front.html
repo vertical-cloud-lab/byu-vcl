@@ -1,0 +1,52 @@
+<h1 id="sec-title">Electronic Supplementary Information: History of the AI prompts and posted outputs behind this paper</h1>
+<div class="authors">For: Bayesian Optimization Hackathon for Chemistry and Materials (<i>Digital Discovery</i>, manuscript DD-ART-06-2026-000353, revised)</div>
+<div class="affil">Prepared for the authors of the paper. Built on {{build_date}} from the public records listed below.</div>
+
+<p>This file lists every request the public record holds that was made to an AI tool for this paper, word for word, with what the tool posted in reply and what the record shows a person did next. It is laid out as an AI use statement, with one entry per interaction: the tool and its version, the prompt as written, the output, what a person changed or checked, and why the output was accepted or rejected. Table 1 shows where each of those five items is in this file. It covers January 2025, when the project summaries were drafted, to the revision of December 2026.</p>
+
+<p><b>This is a history of prompts and posted outputs, not a set of complete session logs.</b> A Claude Code session reads files, runs commands and reasons before it posts a reply; those transcripts are not in a public archive. The GitHub Copilot coding agent's session logs were not archived. The January 2025 summarization script left only its output files, and one local Claude Code session left only its commit. What is here is what was posted on the GitHub issues and pull requests, the Edison Scientific task files and the commits. Some of the work also ran in private repositories, which this file does not cover or link. Section 5 lists what is missing.</p>
+
+<p>Sessions and passages that concerned only paper administration, journal uploads or repository settings are not included.</p>
+
+<p class="small"><b>Table 1.</b> The five items of an AI use statement, and where each one is in this file.</p>
+<table class="counts">
+<thead><tr><th>AI use statement item</th><th>Where it is in this file</th></tr></thead>
+<tbody>
+<tr><td>Tool and its version</td><td>Tables 2 and 3; the "Tool, model" column of the session table (Section 2)</td></tr>
+<tr><td>Prompt, word for word</td><td>Section 3, grouped by issue or pull request; the companion file</td></tr>
+<tr><td>Output that was used</td><td>"Result" and "What came of it" columns (Section 2); every posted output in full in the companion file (Section 4)</td></tr>
+<tr><td>What a person changed or checked, and how</td><td>"Next recorded comment by a person" (Sections 2 and 3), and whether the session's commits reached AC-BO main or the revision branch; otherwise "not recorded"</td></tr>
+<tr><td>Why the output was accepted or rejected</td><td>Only where a later comment by a person says so, quoted in Section 3; otherwise "not recorded", for the authors to fill in</td></tr>
+</tbody></table>
+
+<h3>Sources</h3>
+<p>Every file named here is in the Zenodo record for this paper, version DOI <a href="https://doi.org/{{record_doi}}">{{record_doi}}</a>, except the repository files, which are linked at their commits.</p>
+<ul>
+<li><b>The hackathon repository,</b> <a href="https://github.com/AC-BO-Hackathon/ac-bo-hackathon.github.io">AC-BO-Hackathon/ac-bo-hackathon.github.io</a> ("AC-BO" below): issues and pull requests 159 to 168 and 170 to 176, with their comments, reviews, timeline events and edit histories. Threads 2 to 158 are the participants' project pages from 2024 and hold no request to an AI tool.</li>
+<li><b>The lab repository,</b> <a href="https://github.com/vertical-cloud-lab/byu-vcl">vertical-cloud-lab/byu-vcl</a>: issue 185 and pull request 186, where the manuscript's review videos were annotated and the revision was prepared.</li>
+<li>Both were fetched from the GitHub API on {{build_date}} with the byu-vcl conversation archive's own tools and written, in that archive's JSONL format, to one file, <code>{{record_file}}</code> ({{n_records}} records; {{n_acbo_items}} AC-BO issues, pull requests, comments and reviews). The archive's own pass replaces e-mail addresses, credentials and share links with <code>[REDACTED …]</code> markers.</li>
+<li><b>The Edison Scientific task files</b> on every AC-BO branch (<code>edison_output/</code> and <code>outputs/participant_trajectories/</code>): each task's query, as the script that sent it or the answer file records it, and its answer.</li>
+<li><b>The commits</b> of every AC-BO branch since January 2025 ({{n_commits_acbo}}) and of the byu-vcl issue 185 branches of the sessions listed here ({{n_commits_byu}}), for the model named in each commit's <code>Co-Authored-By</code> trailer and for whether a session's commits reached AC-BO main or the revision branch (AC-BO PR #171, whose head the manuscript was built from).</li>
+<li><b>The workflow runs</b> of the Claude Code sessions whose commits name no model: the Claude workflow file (<code>.github/workflows/claude.yml</code>) at the head commit of each run, which sets the model Claude Code runs with, and the run's log where GitHub still keeps it.</li>
+<li><b>The project summary files:</b> the {{n_summary_raw}} files the January 2025 commits of AC-BO PR #159 added or changed (<code>project_video_summaries/</code>), and the {{n_summary_edited}} edited files the manuscript prints (<code>_projects/json_summaries/</code> at commit 9c09b44).</li>
+</ul>
+
+<h3>What counts as a session</h3>
+<p>A session is one request to one tool and what that tool posted in reply. For Claude Code run as a GitHub Action, the request is a comment or new issue containing <code>@claude</code>, and the reply is the single progress comment the run rewrites as it works; the final text is used. For the GitHub Copilot coding agent, the request is a comment, review or issue that mentions <code>@copilot</code> or is assigned to Copilot, and the session is the work period GitHub records on the pull request's timeline, with Copilot's replies and the pull request description it writes. A Copilot code review is a review GitHub posts when Copilot is asked to review a pull request. An Edison task is one query and its answer. Each January 2025 commit of the summarization script is one session. Replies are matched to requests by thread, time and the user a Claude reply names, and by the start of the prompt that a Copilot reply quotes. A session's commits are those its bot account pushed during the session: named in its reply, or found on the session's own branch.</p>
+<p>Rows {{replaced_rows}} were mainly journal upload preparation but also changed the manuscript. They are kept as a row each, with "text not reproduced; the session was mainly journal upload preparation" in place of the prompt and the output, and with the commits of theirs that changed the manuscript, the ESI, the figures or the response letter, listed by hash.</p>
+
+<h3 id="sec-lookup">Links and permalinks</h3>
+<p>Each session has a direct GitHub link to the request (a comment link ends in <code>#issuecomment-</code> and the record id, a review comment in <code>#discussion_r</code>, a review in <code>#pullrequestreview-</code>). Zenodo cannot link to a single comment, so the permalink of an item is the record's version DOI, the file name and the record <code>id</code>, which is the number at the end of the GitHub link. In the session table the permalink column gives the id alone; the DOI and file are always {{record_doi}} and <code>{{record_file}}</code>. To look an item up (needs <code>curl</code> and <code>jq</code>):</p>
+<pre>curl -sL https://zenodo.org/api/records/25774361/files/github-threads.jsonl/content | jq -c 'select(.id == 5348222241 and .kind != "event") | {kind, url, user, created_at, body}'</pre>
+<p>Replace <code>5348222241</code> with the id. A body that was edited also has <code>edit</code> records, one per revision, under the same <code>node_id</code>. Edison tasks and the summarization script's output are repository files, linked at the commit that added them.</p>
+
+<div class="box"><b>Counts at a glance.</b> {{n_sessions}} sessions from {{first_date}} to {{last_date}}: {{n_tool_claude_code}} with Claude Code, {{n_tool_github_copilot}} with GitHub Copilot, {{n_tool_edison_scientific}} with Edison Scientific and {{n_tool_llm_summarization_script}} commits of the January 2025 summarization script. {{n_prompts_verbatim}} sessions have a prompt in the record, given here word for word; the posted outputs run to {{output_mchars}} million characters. {{n_with_commits}} sessions made commits, and in {{n_kept}} of them at least one commit reached AC-BO main or the revision branch. For {{n_no_followup}} sessions on a thread, the thread holds no later comment by a person.</div>
+
+<div class="toc" id="toc">
+<b>Contents</b>
+<div><a href="#sec-summary">1. Summary and history</a><span class="pg" data-for="sec-summary"></span></div>
+<div><a href="#sec-table">2. Session table</a><span class="pg" data-for="sec-table"></span></div>
+<div><a href="#sec-prompts">3. Prompts word for word, by thread</a><span class="pg" data-for="sec-prompts"></span></div>
+<div><a href="#sec-outputs">4. Outputs in full (companion file)</a><span class="pg" data-for="sec-outputs"></span></div>
+<div><a href="#sec-missing">5. What is missing</a><span class="pg" data-for="sec-missing"></span></div>
+</div>

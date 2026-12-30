@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Print build/ai-history.html (written by build_history.py) to ESI_AI_History.pdf
-# Adapted from vertical-cloud-lab/tensegrity-optimization PR 151 (jmi/ai-history/make_pdf.sh).
+# Print build/ai-history.html (written by build_history.py) to zenodo/ESI_AI_History.pdf
 # with headless Chrome, in two passes: the first finds the page of each
 # section, the second prints the table of contents with those page numbers.
+# Adapted from vertical-cloud-lab/tensegrity-optimization PR 151 (jmi/ai-history/make_pdf.sh).
 #
-# Usage, from the repository root: bash docs/bo-hackathon-submission/ai-history/make_pdf.sh
+# Usage: bash docs/bo-hackathon-submission/ai-history/make_pdf.sh
 # Needs Google Chrome (or Chromium) and a Python with PyMuPDF; set PYTHON to
 # choose the interpreter (default: python3).
 set -euo pipefail
@@ -34,7 +34,7 @@ open(f"{here}/build/ai-history.final.html", "w", encoding="utf-8", newline="").w
 print("section pages:", pages, "of", doc.page_count)
 EOF
 print "$here/build/ai-history.final.html" "$tmp/pass2.pdf"
-"$py" -I - "$tmp/pass1.pdf" "$tmp/pass2.pdf" "$here/ESI_AI_History.pdf" <<'EOF'
+"$py" -I - "$tmp/pass1.pdf" "$tmp/pass2.pdf" "$here/zenodo/ESI_AI_History.pdf" <<'EOF'
 import sys, pymupdf
 a, b, out = sys.argv[1:4]
 na, nb = pymupdf.open(a).page_count, pymupdf.open(b).page_count
@@ -53,13 +53,13 @@ print(f"{out}: {nb} pages")
 EOF
 rm -rf "$tmp"
 
-# The upload-set copies: the PDF, and the companion file (HTML and JSONL) zipped with fixed file times so
-# that the same build gives the same zip.
-cp ESI_AI_History.pdf ../esi/ESI_AI_History.pdf
+# The ESI copies for the journal: the PDF, and the companion file (HTML and JSONL) zipped with fixed file
+# times so that the same build gives the same zip.
+cp "$here/zenodo/ESI_AI_History.pdf" "$here/../esi/ESI_AI_History.pdf"
 ztmp=$(mktemp -d)
-cp ESI_AI_History_Outputs.html ESI_AI_History_Outputs.jsonl "$ztmp"/
+cp "$here/zenodo/ESI_AI_History_Outputs.html" "$here/zenodo/ESI_AI_History_Outputs.jsonl" "$ztmp"/
 touch -d 2026-12-30T00:00:00Z "$ztmp"/ESI_AI_History_Outputs.*
 (cd "$ztmp" && TZ=UTC zip -X -9 -q outputs.zip ESI_AI_History_Outputs.html ESI_AI_History_Outputs.jsonl)
-mv "$ztmp/outputs.zip" ../esi/ESI_AI_History_Outputs.zip
+mv "$ztmp/outputs.zip" "$here/../esi/ESI_AI_History_Outputs.zip"
 rm -rf "$ztmp"
 echo "copied to ../esi/: ESI_AI_History.pdf, ESI_AI_History_Outputs.zip"

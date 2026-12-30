@@ -766,7 +766,7 @@ def build_companion(sessions, recs, values, summaries):
         out.append(f'<div class="meta">{esc(th)} · {link(s["prompt_url"], "request on GitHub")} · '
                    f'permalink: {esc(s["permalink"] or "none")} · status: {esc(s["status"])}'
                    + (f' · runs: {", ".join(esc(r) for r in s["run_ids"])}' if s["run_ids"] else "")
-                   + (f' · commits: {", ".join(link(S.gh(s["repo"]) + "/commit/" + c, c[:7]) for c in s["commits"])}'
+                   + (f' · commits: {", ".join(link(S.gh(S_commits.get(c, {}).get("repo") or s["repo"]) + "/commit/" + c, c[:7]) for c in s["commits"])}'
                       if s["commits"] else "") + "</div>")
         if s["prompt_first_text"] is not None:
             out.append(f"<h3>Prompt as first posted</h3><pre>{esc(s['prompt_first_text'])}</pre>")
@@ -917,6 +917,9 @@ def main():
         "n_model_workflow": sum(1 for s in sessions if s["model_source"] == "workflow file"),
         "n_model_runlog": sum(1 for s in sessions if s["model_source"] == "run log"),
         "n_replaced": sum(1 for s in sessions if s.get("replaced")),
+        "replaced_rows": " and ".join(s["sid"] for s in sessions if s.get("replaced")),
+        "opus_alias_row": ", ".join(s["sid"] for s in sessions if s["model_source"] == "selector"
+                                    and s["model"].startswith("requested: opus")),
         "n_copilot_opus48": sum(1 for s in sessions if s["tool"] == "GitHub Copilot" and s["model"] == "Claude Opus 4.8"),
         "n_acbo_items": sum(1 for r in recs[S.ACBO].items.values()),
         "n_summary_raw": sum(1 for r in summaries if r["kind"] == "raw"),

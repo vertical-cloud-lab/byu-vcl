@@ -9,7 +9,7 @@ gitleaks, which write [REDACTED ...] markers), so that every output is built fro
 - REPLACED: sessions that also changed the manuscript are kept as a table row, with REPLACED_TEXT in place of
   their prompt and output; their edit history is left out.
 - PASSAGES: blocks of a kept text (a paragraph, list item, table row or fenced code block) cut whole and marked
-  OMITTED. Neighbouring cut blocks share one marker.
+  OMITTED. Neighboring cut blocks share one marker.
 - Entries in lists of people (author lists quoted in Edison answers, participant and project-lead lists) whose
   name tokens are in NAME_DIGESTS are left out, with no marker. NAME_DIGESTS holds salted SHA-256 digests of
   lowercased name tokens, which keeps the names out of the text of this repository (a digest of a common token
@@ -61,14 +61,18 @@ REPLACED_IDS = set(REPLACED) | set(REPLACED.values())
 OMIT_COMMIT_MESSAGE = ("9d5e538",)
 
 # Blocks cut from kept texts, by record id (comments, reviews, issues and pull requests; edits follow their
-# record's node id) and a pattern that the block must match. "title" cuts the title too.
+# record's node id) and a pattern that the block must match. "title" cuts the title too, and the titles in the
+# thread's "renamed" events.
 PASSAGES: dict[int, list[str]] = {
     4546437858: ["title", r"^Non-corresponding\.", r"^Gage Erickson, Department", r"^Look up the address of Crabtree"],
-    4546438640: ["title", r"^Updates the paper's author list", r"^- \*\*New author\*\*", r"^```tex\n\\author"],
+    4546438640: ["title", r"^Updates the paper's author list", r"^- \*\*New author\*\*", r"^```tex\n\\author",
+                 r"^- \[[ x]\] Add Gage Erickson as 3rd author", r"<issue_title>Add Gage Erickson"],
     4396332438: [r"^This PR updates the active LaTeX author metadata", r"^- Adds Gage Erickson as a non-corresponding"],
     5803020035: [r"credit statement needs to be updated"],
     5803056111: [r"^2\. On the credit statement"],
-    5361018691: [r"^26\. Checked the author list"],
+    5361018691: [r"^26\. Checked the author list", r"project 42 team vs author list",
+                 r"Project 42's team members are not co-authors"],
+    5822152724: [r"the CRediT update plus source zip"],
 }
 
 SALT = "bo-ai-history|"
@@ -245,7 +249,7 @@ def cut_passages(s: str, patterns: list[str], counts: dict | None = None) -> str
         if any(p != "title" and re.search(p, b.strip(), re.M) for p in patterns):
             counts["passage omitted"] = counts.get("passage omitted", 0) + 1
             if last_cut:
-                held = []                                   # one marker for neighbouring cut blocks
+                held = []                                   # one marker for neighboring cut blocks
                 if not b.endswith("\n") and out[-1].endswith("\n"):
                     out[-1] = out[-1][:-1]
             else:
@@ -310,12 +314,17 @@ def records(recs: list[dict], counts: dict | None = None) -> list[dict]:
     dropped_nodes |= {r.get("node_id") for r in kept_parents if r.get("id") in REPLACED_IDS}
     dropped_nodes.discard(None)
     node_rules = {r.get("node_id"): PASSAGES[r["id"]] for r in kept_parents if r.get("id") in PASSAGES}
+    title_cut = {(r.get("repo"), r.get("number")) for r in kept_parents if "title" in PASSAGES.get(r.get("id"), [])}
     out = []
     for r in recs:
         if not keep(r, dropped_nodes):
             counts["record left out"] = counts.get("record left out", 0) + 1
             continue
-        out.append(record(r, node_rules, counts))
+        c = record(r, node_rules, counts)
+        if c.get("rename") and (c.get("repo"), c.get("number")) in title_cut:
+            c["rename"] = {"from": OMITTED, "to": OMITTED}
+            counts["passage omitted"] = counts.get("passage omitted", 0) + 1
+        out.append(c)
     return out
 
 
