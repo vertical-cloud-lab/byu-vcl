@@ -15,6 +15,8 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 
 def batches(files, limit):
@@ -47,18 +49,29 @@ def main():
     ap.add_argument("--effort", default="high")
     ap.add_argument("--max-turns", default="120")
     ap.add_argument("--timeout-min", type=int, default=45)
+    ap.add_argument("--workers", type=int, default=4, help="sessions at once")
+    ap.add_argument("--deadline-min", type=int, default=280,
+                    help="start no session after this; the batches left over are held back and retried")
     a = ap.parse_args()
 
     d = pathlib.Path(a.dir)
-    files = sorted((d / "red").glob("*.jsonl"))
     findings = load(d / "findings.json", {})
     meta = load(d / "red" / "meta.json", [])
+    # In collection order: the transcripts GitHub deletes soonest are reviewed first.
+    rank = {m.get("file"): i for i, m in enumerate(meta)}
+    files = sorted((d / "red").glob("*.jsonl"), key=lambda f: (rank.get(f.name, len(rank)), f.name))
     groups = batches(files, int(a.batch_mb * 1e6))
     run_url = os.environ.get("RUN_URL", "")
     all_edits, all_holds, summaries, approved = [], [], [], 0
-    print(f"{len(files)} transcripts in {len(groups)} batch(es) of up to {a.batch_mb:g} MB")
+    print(f"{len(files)} transcripts in {len(groups)} batch(es) of up to {a.batch_mb:g} MB, {a.workers} at once",
+          flush=True)
+    stop = time.monotonic() + a.deadline_min * 60
 
-    for i, group in enumerate(groups, 1):
+    def review(i, group):
+        """Run one batch's session; return (verdict, edits, holds)."""
+        if time.monotonic() > stop:
+            print(f"batch {i}: {len(group)} transcripts, not started (out of time)", flush=True)
+            return {}, [], []
         bd = d / f"batch-{i}"
         (bd / "red").mkdir(parents=True, exist_ok=True)
         names = {f.name for f in group}
@@ -89,16 +102,25 @@ def main():
                 r = {}
             print(f"batch {i}: {len(group)} transcripts, session {r.get('subtype', '?')}, "
                   f"{r.get('num_turns', '?')} turns, {round((r.get('duration_ms') or 0) / 1000)} s, "
-                  f"error={r.get('is_error')}, exit {p.returncode}")
+                  f"error={r.get('is_error')}, exit {p.returncode}", flush=True)
         except subprocess.TimeoutExpired:
-            print(f"batch {i}: {len(group)} transcripts, session timed out after {a.timeout_min} min")
-        v = load(bd / "verdict.json", {})
+            print(f"batch {i}: {len(group)} transcripts, session timed out after {a.timeout_min} min", flush=True)
+        res = load(bd / "verdict.json", {}), load(bd / "edits.json", []), load(bd / "holds.json", [])
+        # The batch's edit list names the sensitive strings; don't leave copies around.
+        shutil.rmtree(bd, ignore_errors=True)
+        return res
+
+    with ThreadPoolExecutor(max_workers=a.workers) as ex:
+        results = list(ex.map(review, range(1, len(groups) + 1), groups))
+
+    for i, (group, (v, edits, holds)) in enumerate(zip(groups, results), 1):
+        names = {f.name for f in group}
         if v.get("publish") is True:
             approved += 1
-            for e in load(bd / "edits.json", []):
+            for e in edits:
                 if isinstance(e, dict):
                     all_edits.append(e)
-            for h in load(bd / "holds.json", []):
+            for h in holds:
                 if isinstance(h, dict) and h.get("file"):
                     all_holds.append(h)
             summaries.append(f"Batch {i}: {str(v.get('summary', ''))[:1500]}")
@@ -107,8 +129,6 @@ def main():
             all_holds += [{"file": n, "reason": f"batch {i}: {why}"} for n in sorted(names)]
             summaries.append(f"Batch {i}: held back ({why}); its {len(names)} transcripts will be retried next week."
                              + (f" {str(v.get('summary', ''))[:800]}" if v else ""))
-        # The batch's edit list names the sensitive strings; don't leave copies around.
-        shutil.rmtree(bd, ignore_errors=True)
 
     (d / "edits.json").write_text(json.dumps(all_edits, indent=2, ensure_ascii=False), encoding="utf-8")
     (d / "holds.json").write_text(json.dumps(all_holds, indent=2), encoding="utf-8")

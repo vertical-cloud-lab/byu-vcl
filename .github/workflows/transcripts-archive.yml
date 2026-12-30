@@ -35,8 +35,8 @@ on:
         type: boolean
         default: false
       limit:
-        description: At most this many transcripts per archive (0 = all new ones)
-        default: "150"
+        description: At most this many transcripts per archive (0 = all new ones, soonest to expire first)
+        default: "0"
 
 permissions:
   contents: read
@@ -55,7 +55,7 @@ jobs:
       sources: "vertical-cloud-lab"
       communities: "vcl"
       dry_run: ${{ inputs.dry_run || false }}
-      limit: ${{ inputs.limit || '150' }}   # scheduled runs: 150, so a backlog drains over a few weeks
+      limit: ${{ inputs.limit || '0' }}   # scheduled runs: every new transcript
 
   aurora:
     if: ${{ github.event_name == 'schedule' || inputs.archive == 'all' || inputs.archive == 'aurora' }}
@@ -73,4 +73,4 @@ jobs:
       production_token_secret: ZENODO_AURORA_API_TOKEN
       funding_html: 'AURORA is funded by the U.S. National Science Foundation, award <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2607535">2607535</a>.'
       dry_run: ${{ inputs.dry_run || false }}
-      limit: ${{ inputs.limit || '150' }}   # scheduled runs: 150, so a backlog drains over a few weeks
+      limit: ${{ inputs.limit || '0' }}   # scheduled runs: every new transcript

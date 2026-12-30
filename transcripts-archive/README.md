@@ -30,7 +30,8 @@ only from `main`. Its public half is `CLAUDE_TRANSCRIPT_AGE_RECIPIENT` (and the 
 repo's `claude.yml`); Sterling keeps the private key. Otherwise the job uses only the Claude seats
 and the Zenodo tokens the MongoDB backup already uses.
 
-1. **collect** fetches the record's `index.json`, downloads artifacts not yet in it, and cuts each
+1. **collect** fetches the record's `index.json`, downloads every artifact not yet in it (all repos, those
+   GitHub deletes soonest first), and cuts each
    ~20 MB transcript to about 1.5 MB: prompts, replies, thinking, every tool call, and the first
    4,000 and last 1,000 characters of each tool result. It then redacts by pattern: tokens in each
    service's own format, private keys, credentials in URLs and assignments, e-mail and IP

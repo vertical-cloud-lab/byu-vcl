@@ -44,7 +44,7 @@ env:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     environment: transcripts-archive
     permissions:
       contents: read
@@ -98,9 +98,9 @@ jobs:
           fi
           unset AGE_IDENTITY
           python $T collect --out "$RUNNER_TEMP/raw" --index "$RUNNER_TEMP/prev/index.json" \
-            --sources "$TRANSCRIPT_SOURCES" --limit "$LIMIT" --github-output "$GITHUB_OUTPUT" "${id_args[@]}"
+            --sources "$TRANSCRIPT_SOURCES" --limit "$LIMIT" --reduced "$RUNNER_TEMP/review/red" \
+            --github-output "$GITHUB_OUTPUT" "${id_args[@]}"
           rm -f "$RUNNER_TEMP/age-identity.txt"
-          python $T reduce --raw "$RUNNER_TEMP/raw" --out "$RUNNER_TEMP/review/red"
           # gitleaks first (its report holds the secrets, so it stays in $RUNNER_TEMP, never uploaded),
           # then our own patterns.
           gitleaks dir "$RUNNER_TEMP/review/red" --report-format json --report-path "$RUNNER_TEMP/gitleaks.json" \
@@ -121,7 +121,7 @@ jobs:
     needs: collect
     if: needs.collect.outputs.count != '0'
     runs-on: ubuntu-latest
-    timeout-minutes: 340   # batches run one after another; the first run has a backlog
+    timeout-minutes: 340   # four batches at a time; none starts after 280 min, and those left are retried
     permissions:
       contents: read
     env:
@@ -298,7 +298,7 @@ jobs:
     needs: [collect, review]
     if: ${{ !cancelled() && needs.collect.outputs.count != '0' && !inputs.dry_run }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     permissions:
       contents: read
     env:
