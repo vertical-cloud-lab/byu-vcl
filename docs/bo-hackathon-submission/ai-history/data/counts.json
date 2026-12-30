@@ -1,0 +1,324 @@
+{
+ "by_handle": {
+  "gage-erickson": 8,
+  "mehradans92": 4,
+  "sgbaird": 73
+ },
+ "by_model": [
+  [
+   "GitHub Copilot",
+   "not recorded",
+   22
+  ],
+  [
+   "Claude Code",
+   "not recorded",
+   20
+  ],
+  [
+   "Edison Scientific",
+   "job LITERATURE_HIGH",
+   12
+  ],
+  [
+   "Claude Code",
+   "Claude Fable 5",
+   11
+  ],
+  [
+   "GitHub Copilot",
+   "Claude Opus 4.8 (selector)",
+   5
+  ],
+  [
+   "Claude Code",
+   "Claude Opus 5.5",
+   4
+  ],
+  [
+   "Edison Scientific",
+   "job ANALYSIS",
+   2
+  ],
+  [
+   "Edison Scientific",
+   "job LITERATURE",
+   2
+  ],
+  [
+   "LLM summarization script",
+   "GPT-4o",
+   1
+  ],
+  [
+   "LLM summarization script",
+   "not recorded",
+   1
+  ],
+  [
+   "LLM summarization script",
+   "Claude Sonnet (version not given)",
+   1
+  ],
+  [
+   "LLM summarization script",
+   "claude-3-5-sonnet-20240620",
+   1
+  ],
+  [
+   "Claude Code",
+   "requested: opus (max effort) (selector)",
+   1
+  ],
+  [
+   "Edison Scientific",
+   "job not recorded",
+   1
+  ],
+  [
+   "Claude Code",
+   "Claude Opus 5.6",
+   1
+  ]
+ ],
+ "by_month_tool": {
+  "2025-01": {
+   "LLM summarization script": 4
+  },
+  "2025-05": {
+   "GitHub Copilot": 14
+  },
+  "2026-05": {
+   "GitHub Copilot": 5
+  },
+  "2026-06": {
+   "Edison Scientific": 2,
+   "GitHub Copilot": 7
+  },
+  "2026-07": {
+   "Claude Code": 4,
+   "Edison Scientific": 4,
+   "GitHub Copilot": 1
+  },
+  "2026-08": {
+   "Claude Code": 18,
+   "Edison Scientific": 11
+  },
+  "2026-09": {
+   "Claude Code": 6
+  },
+  "2026-10": {
+   "Claude Code": 3
+  },
+  "2026-11": {
+   "Claude Code": 1
+  },
+  "2026-12": {
+   "Claude Code": 5
+  }
+ },
+ "by_person_tool": {
+  "G. Erickson": {
+   "Claude Code": 6,
+   "GitHub Copilot": 2
+  },
+  "M. Ansari": {
+   "LLM summarization script": 4
+  },
+  "S. G. Baird": {
+   "Claude Code": 31,
+   "Edison Scientific": 17,
+   "GitHub Copilot": 25
+  }
+ },
+ "by_status": [
+  [
+   "Claude Code Action",
+   "finished",
+   26
+  ],
+  [
+   "Copilot coding agent",
+   "finished",
+   23
+  ],
+  [
+   "Edison",
+   "answer file committed",
+   17
+  ],
+  [
+   "Claude Code Action",
+   "error",
+   6
+  ],
+  [
+   "Summarization script (run locally)",
+   "outputs committed; prompt not recorded",
+   4
+  ],
+  [
+   "Copilot coding agent",
+   "no work session or reply recorded",
+   2
+  ],
+  [
+   "Claude Code Action",
+   "reply still marked as in progress",
+   2
+  ],
+  [
+   "Claude Code Action",
+   "reply posted (no run-status line)",
+   2
+  ],
+  [
+   "Copilot coding agent",
+   "failed",
+   1
+  ],
+  [
+   "Copilot code review",
+   "review posted",
+   1
+  ],
+  [
+   "Claude Code CLI (commits only)",
+   "commits only",
+   1
+  ]
+ ],
+ "by_tool": {
+  "Claude Code": 37,
+  "Edison Scientific": 17,
+  "GitHub Copilot": 27,
+  "LLM summarization script": 4
+ },
+ "by_tool_label": {
+  "Claude Code Action": 36,
+  "Claude Code CLI (commits only)": 1,
+  "Copilot code review": 1,
+  "Copilot coding agent": 26,
+  "Edison": 17,
+  "Summarization script (run locally)": 4
+ },
+ "kept": 41,
+ "n_sessions": 85,
+ "no_followup": 13,
+ "no_thread": 18,
+ "output_chars": 1029336,
+ "pending": 55,
+ "prompt_chars": 93510,
+ "values": {
+  "archive_concept_doi": "10.5281/zenodo.25418322",
+  "archive_doi": "10.5281/zenodo.25657410",
+  "archive_file": "conversations-2026.jsonl.gz",
+  "build_date": "2026-12-30",
+  "excluded_commits": "4aab3a4, 9ddcbc1, b75d277, b988e49",
+  "excluded_threads": "AC-BO #169 (adds the Claude workflow to the repository; the description is the installer's template text); AC-BO #177 (changes the Claude workflow (model alias, token re-mint); tooling, not the paper); AC-BO #178 (changes the Claude workflow (model for a bare @claude); tooling, not the paper); AC-BO #179 (changes the Claude workflow (Python on PRs the Claude app opened); tooling, not the paper); AC-BO #180 (changes the Claude workflow (new PR from a run on a PR); tooling, not the paper)",
+  "first_byu_pending_date": "2026-12-29",
+  "first_date": "2025-01-14",
+  "last_date": "2026-12-29",
+  "n_acbo_items": 129,
+  "n_byu_pending_items": 5,
+  "n_claude_code_action": 36,
+  "n_claude_code_action_error": 6,
+  "n_claude_code_action_finished": 26,
+  "n_claude_code_action_reply_posted_no_run_status_line": 2,
+  "n_claude_code_action_reply_still_marked_as_in_progress": 2,
+  "n_claude_code_cli_commits_only": 1,
+  "n_claude_code_cli_commits_only_commits_only": 1,
+  "n_claude_commits": 90,
+  "n_claude_commits_no_trailer": 62,
+  "n_claude_error": 6,
+  "n_claude_inprogress": 2,
+  "n_claude_noreply": 0,
+  "n_claude_nostatus": 2,
+  "n_comment_deleted": 0,
+  "n_commits_acbo": 1151,
+  "n_commits_byu": 26,
+  "n_copilot_code_review": 1,
+  "n_copilot_code_review_review_posted": 1,
+  "n_copilot_coding_agent": 26,
+  "n_copilot_coding_agent_failed": 1,
+  "n_copilot_coding_agent_finished": 23,
+  "n_copilot_coding_agent_no_work_session_or_reply_recorded": 2,
+  "n_copilot_failed": 1,
+  "n_copilot_nofinish": 0,
+  "n_copilot_nowork": 2,
+  "n_copilot_opus48": 5,
+  "n_edison": 17,
+  "n_edison_answer_file_committed": 17,
+  "n_edison_noanswer": 0,
+  "n_edison_noquery": 1,
+  "n_edison_nr": 0,
+  "n_edit_records": 233,
+  "n_kept": 41,
+  "n_local_claude": 1,
+  "n_model_nr": 44,
+  "n_no_followup": 13,
+  "n_no_thread": 18,
+  "n_pending": 55,
+  "n_pending_items": 134,
+  "n_prompts_verbatim": 76,
+  "n_removed_acbo": 28,
+  "n_removed_byu": 83,
+  "n_removed_email": 30,
+  "n_removed_names_archive": 24,
+  "n_req_notfound": 2,
+  "n_sessions": 85,
+  "n_summarization_script_run_locally": 4,
+  "n_summarization_script_run_locally_outputs_committed_prompt_not_recorded": 4,
+  "n_summary_edited": 45,
+  "n_summary_raw": 57,
+  "n_tool_claude_code": 37,
+  "n_tool_edison_scientific": 17,
+  "n_tool_github_copilot": 27,
+  "n_tool_llm_summarization_script": 4,
+  "n_with_commits": 51,
+  "output_mchars": "1.0",
+  "p1_baird": 0,
+  "p1_claude": 0,
+  "p1_copilot": 0,
+  "p1_edison": 0,
+  "p1_n": 4,
+  "p1_others": 4,
+  "p1_people": "M. Ansari 4",
+  "p1_script": 4,
+  "p2_baird": 14,
+  "p2_claude": 0,
+  "p2_copilot": 14,
+  "p2_edison": 0,
+  "p2_n": 14,
+  "p2_others": 0,
+  "p2_people": "S. G. Baird 14",
+  "p2_script": 0,
+  "p3_baird": 12,
+  "p3_claude": 0,
+  "p3_copilot": 12,
+  "p3_edison": 2,
+  "p3_n": 14,
+  "p3_others": 2,
+  "p3_people": "S. G. Baird 12, G. Erickson 2",
+  "p3_script": 0,
+  "p4_baird": 40,
+  "p4_claude": 28,
+  "p4_copilot": 1,
+  "p4_edison": 15,
+  "p4_n": 44,
+  "p4_others": 4,
+  "p4_people": "S. G. Baird 40, G. Erickson 4",
+  "p4_script": 0,
+  "p5_baird": 7,
+  "p5_claude": 9,
+  "p5_copilot": 0,
+  "p5_edison": 0,
+  "p5_n": 9,
+  "p5_others": 2,
+  "p5_people": "S. G. Baird 7, G. Erickson 2",
+  "p5_script": 0,
+  "prompt_kchars": "94",
+  "req_notfound_rows": "S010, S016"
+ },
+ "with_commits": 51
+}

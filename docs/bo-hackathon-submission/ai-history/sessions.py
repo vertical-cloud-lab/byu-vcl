@@ -29,7 +29,7 @@ SHORT = {ACBO: "AC-BO", BYU: "byu-vcl"}
 ARCHIVE_DOI = "10.5281/zenodo.25657410"          # byu-vcl conversations, version 2026-12-26
 ARCHIVE_CONCEPT_DOI = "10.5281/zenodo.25418322"
 ARCHIVE_FILE = "conversations-2026.jsonl.gz"
-ARCHIVE_MD5 = "62d1d1f1b0c2d33fa3f0ec41a1d39b1e"   # checked in build_history.py; a warning only
+ARCHIVE_MD5 = "d8d3b032b26e14172e13d0273fd84ca3"   # checked in build_history.py; a warning only
 BYU_THREADS = (113, 185, 186, 612)
 # The Claude workflow reached AC-BO with PR #169, merged 2026-07-30T19:39:10Z. byu-vcl had it long before.
 CLAUDE_WORKFLOW_ADDED = {ACBO: "2026-07-30T19:39:10Z", BYU: ""}
@@ -157,7 +157,7 @@ class Records:
             self.events_by_thread[n].sort(key=lambda e: (e["created_at"], e["id"]))
 
     def _add(self, r):
-        redact.record(r, self.redactions)
+        r = redact.record(r, self.redactions)
         kind = r["kind"]
         if kind in ITEM_KINDS:
             key = (kind, r["id"])
