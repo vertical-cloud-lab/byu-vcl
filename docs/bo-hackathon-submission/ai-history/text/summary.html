@@ -1,12 +1,12 @@
 <h2 id="sec-summary">1. Summary and history</h2>
 
 <h3>1.1 Counts from the record</h3>
-<p>Every number in this section is computed from the records by <code>build_history.py</code> and stored in <code>data/counts.json</code>. Table 2 lists the tools and access routes; Table 3 the models; Table 4 the sessions per month; Table 5 who asked. Figures 1 and 2 plot Tables 4 and 5.</p>
+<p>Every number in this section is computed from the records by <code>build_history.py</code> and stored in <code>data/counts.json</code>. Figure 1 plots Table 4.</p>
 
-<p class="small"><b>Table 2.</b> Sessions by tool and access route. "With commits" counts sessions that made at least one commit; "commits kept" counts those with at least one commit in AC-BO main, the revision branch (AC-BO PR #171) or the upload-set branch (byu-vcl PR #612). Claude Code ran as the GitHub Action <code>anthropics/claude-code-action</code>, started by an <code>@claude</code> comment, except one local session known from its commit.</p>
+<p class="small"><b>Table 2.</b> Sessions by tool and access route. "With commits": sessions that made at least one commit; "commits kept": those with a commit in AC-BO main, the revision branch (AC-BO PR #171) or the upload-set branch (byu-vcl PR #612). Claude Code ran as the GitHub Action <code>anthropics/claude-code-action</code>, started by an <code>@claude</code> comment, except one local session known from its commits.</p>
 {{table_tools}}
 
-<p class="small"><b>Table 3.</b> Sessions by model, as the record gives it. A Claude Code model comes from the trailers of the session's own commits, or from an <code>@claude+model</code> selector in the prompt; a Copilot model from the <code>@copilot+model</code> selector; an Edison model is its job name; a January 2025 model from the pull request's description, the commit message or the manuscript (see the row notes).</p>
+<p class="small"><b>Table 3.</b> Sessions by model, as the record gives it: for Claude Code, the trailers of the session's commits or an <code>@claude+model</code> selector; for Copilot, the <code>@copilot+model</code> selector; for Edison, the job name; for January 2025, the pull request, the commit message or the manuscript (see the row notes).</p>
 {{table_models}}
 
 <figure><img src="../figures/sessions-by-month.svg" alt="Stacked bars of AI sessions per month by tool">
@@ -15,10 +15,7 @@
 <p class="small"><b>Table 4.</b> Sessions per month (UTC), by tool.</p>
 {{table_months}}
 
-<figure><img src="../figures/sessions-by-person.svg" alt="Horizontal stacked bars of AI sessions per person by tool">
-<figcaption><b>Figure 2.</b> Sessions by the person who asked, by tool (data in Table 5). An Edison task counts for the person who asked the session it was submitted during; the summarization script's commits count for the person who ran it.</figcaption></figure>
-
-<p class="small"><b>Table 5.</b> Sessions by the person who asked, with the GitHub handles behind each name and the sessions per handle.</p>
+<p class="small"><b>Table 5.</b> Sessions by the person who asked, with the GitHub handles behind each name and the sessions per handle. An Edison task counts for the person who asked the session it was submitted during; the summarization script's commits count for the person who ran it.</p>
 {{table_people}}
 
 {{history}}

@@ -11,6 +11,10 @@ phone numbers and share links, by pattern and gitleaks):
 2. Private links: Overleaf projects, Slack, Zoom meetings, and GitHub repositories that are private
    (PRIVATE_REPOS, checked through the GitHub API on 30 December 2026) become [link removed].
 3. Contact details the archive's patterns miss: postal addresses (POSTAL) become [contact details removed].
+   POSTAL is empty: every postal address in the exported threads (checked 30 December 2026) is an
+   institutional one printed in the paper's affiliations (BYU, University of Toronto), so none is removed.
+   E-mail addresses, share links and credentials are removed by the conversation archive's own patterns,
+   which write [REDACTED ...] markers.
 """
 from __future__ import annotations
 

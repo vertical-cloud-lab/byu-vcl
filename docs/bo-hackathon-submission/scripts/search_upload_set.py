@@ -12,9 +12,15 @@ What is searched, per file type:
   footnotes, document properties); images inside are OCRed.
 - zip: every member. Text files are searched as text; images are OCRed.
 - TIFF and PNG figures: OCR (tesseract).
+- Text files (md, txt, html, json, jsonl, csv, tsv, svg) and gzip files (decompressed), including the AI
+  history in ai-history/ (30 December). Not searched: this script's own output, and code (the redaction
+  and search scripts have to name what they look for).
 Line breaks and hyphenation are joined before matching, so a name split
-across two lines is still found.
+across two lines is still found. A match inside a published citation's author list (the 2023 LLM
+hackathon paper, Jablonka et al., which the manuscript cites as reference 3 and which Edison's answers
+quote) is counted in its own column, as kept.
 """
+import gzip
 import io
 import re
 import subprocess
@@ -109,14 +115,23 @@ def parts(path):
     elif suf in (".tif", ".tiff", ".png"):
         yield "OCR", ocr(path.read_bytes(), suf)
         yield "bytes", path.read_bytes().decode("latin-1")
+    elif suf == ".gz":
+        yield "text (decompressed)", gzip.decompress(path.read_bytes()).decode("utf-8", "replace")
+    elif suf in TEXT:
+        yield "text", path.read_text(encoding="utf-8", errors="replace")
+
+
+TEXT = (".md", ".txt", ".html", ".json", ".jsonl", ".csv", ".tsv", ".svg")
+CITED = re.compile(r"Schwarting")   # the neighbor of that name in the cited paper's author list
 
 
 files = sorted(p for p in Path(".").rglob("*")
-               if p.suffix.lower() in (".pdf", ".docx", ".zip", ".tif", ".tiff")
-               and "patches" not in p.parts)
+               if p.suffix.lower() in (".pdf", ".docx", ".zip", ".tif", ".tiff", ".gz") + TEXT
+               and "patches" not in p.parts and "build" not in p.parts and p.name != "search-results.md")
 rows, keep_rows = [], []
 for f in files:
     found = {k: [] for k in TERMS}
+    cited = []
     kept = {k: 0 for k in KEEP}
     look = {k: 0 for k in LOOKALIKES}
     for part, text in parts(f):
@@ -124,16 +139,21 @@ for f in files:
         for k, pat in TERMS.items():
             for m in re.finditer(pat, t, re.I):
                 ctx = t[max(0, m.start() - 70): m.end() + 70].strip()
+                if k.startswith("Jiale") and CITED.search(t[max(0, m.start() - 300): m.end() + 300]):
+                    cited.append(f"{part}: ...{ctx}...")
+                    continue
                 found[k].append(f"{part}: ...{ctx}...")
         for k, pat in KEEP.items():
             kept[k] += len(re.findall(pat, t, re.I))
         for k, pat in LOOKALIKES.items():
             look[k] += len(re.findall(pat, t))
+    found["published citation (kept)"] = cited
     rows.append((f, found))
     keep_rows.append((f, {**kept, **look}))
 
-print("| File | " + " | ".join(TERMS) + " |")
-print("| --- | " + " | ".join("---" for _ in TERMS) + " |")
+COLS = list(TERMS) + ["published citation (kept)"]
+print("| File | " + " | ".join(COLS) + " |")
+print("| --- | " + " | ".join("---" for _ in COLS) + " |")
 for f, found in rows:
     print(f"| `{f}` | " + " | ".join(str(len(v)) for v in found.values()) + " |")
 print()
@@ -141,6 +161,8 @@ print("### Every match, with context\n")
 any_hit = False
 for f, found in rows:
     for k, hits in found.items():
+        if k == "published citation (kept)":
+            continue
         for h in hits:
             any_hit = True
             h = h.replace("|", "/")

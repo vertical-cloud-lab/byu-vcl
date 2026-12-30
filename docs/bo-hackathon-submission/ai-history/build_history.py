@@ -377,7 +377,7 @@ def figures(sessions, outdir):
     months = sorted({s["month"] for s in sessions})
     data = {t: [sum(1 for s in sessions if s["month"] == m and s["tool"] == t) for m in months]
             for t in TOOLS}
-    fig, ax = plt.subplots(figsize=(6.5, 2.7))
+    fig, ax = plt.subplots(figsize=(6.5, 2.05))
     bottom = [0] * len(months)
     x = range(len(months))
     for t in TOOLS:
@@ -399,32 +399,6 @@ def figures(sessions, outdir):
               borderaxespad=0.2)
     fig.tight_layout()
     fig.savefig(os.path.join(outdir, "sessions-by-month.svg"), metadata={"Date": None})
-    plt.close(fig)
-
-    people = Counter()
-    for s in sessions:
-        people[s["person"] or s["requester"] or "not recorded"] += 1
-    order = [p for p, _ in people.most_common()]
-    fig, ax = plt.subplots(figsize=(6.5, 0.28 * len(order) + 0.7))
-    left = [0] * len(order)
-    y = list(range(len(order)))[::-1]
-    for t in TOOLS:
-        vals = [sum(1 for s in sessions if (s["person"] or s["requester"] or "not recorded") == p
-                    and s["tool"] == t) for p in order]
-        ax.barh(y, vals, left=left, color=TOOL_COLOR[t], height=0.66, edgecolor="white",
-                linewidth=1.0, label=t)
-        left = [a + b for a, b in zip(left, vals)]
-    for yy, tot in zip(y, left):
-        ax.text(tot + 0.5, yy, str(tot), va="center", fontsize=7, color="#191919")
-    ax.set_yticks(y, order)
-    ax.set_xlabel("Sessions")
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.xaxis.grid(True, color="#e6e6e6", linewidth=0.6)
-    ax.set_axisbelow(True)
-    ax.set_xlim(0, max(left) * 1.12)
-    ax.legend(frameon=False, ncol=2, loc="lower right", fontsize=7.5)
-    fig.tight_layout()
-    fig.savefig(os.path.join(outdir, "sessions-by-person.svg"), metadata={"Date": None})
     plt.close(fig)
 
 
@@ -529,14 +503,15 @@ PRE_COLS = 108      # characters of 7.4 pt DejaVu Sans Mono that fit the text wi
 
 
 def pre(text):
-    """A <pre> block; hard-wrapped text slightly wider than the box is set smaller so
-    its lines do not wrap raggedly. The text itself is unchanged."""
+    """A <pre> block; hard-wrapped text slightly wider than the box (up to 125 characters) is set
+    smaller so its lines do not wrap raggedly; wider text keeps the normal size and wraps. The text
+    itself is unchanged."""
     lines = sorted(len(x) for x in text.split("\n") if x.strip())
     style = ""
     if lines:
         wide = lines[-1] if lines[-1] <= 150 else lines[int(len(lines) * 0.9)]
-        if PRE_COLS < wide <= 150:
-            style = f' style="font-size: {max(5.4, 7.4 * PRE_COLS / wide):.2f}pt"'
+        if PRE_COLS < wide <= 125:
+            style = f' style="font-size: {7.4 * PRE_COLS / wide:.2f}pt"'
     return f"<pre{style}>{esc(text)}</pre>"
 
 
@@ -612,7 +587,7 @@ code { font-size: 0.86em; }
 .authors { margin: 0 0 2pt; } .affil { font-size: 9.5pt; color: #333; margin-bottom: 12pt; }
 .toc { font-size: 10pt; margin: 6pt 0 10pt; } .toc div { margin: 1pt 0; }
 .toc .pg { float: right; }
-table.counts { border-collapse: collapse; font-size: 8.5pt; margin: 4pt 0 10pt; }
+table.counts { border-collapse: collapse; font-size: 8.5pt; margin: 4pt 0 10pt; break-inside: avoid; }
 table.counts th, table.counts td { border-bottom: 0.5pt solid #bbb; padding: 1.5pt 6pt; text-align: left;
   vertical-align: top; }
 table.counts .num { text-align: right; }
@@ -641,8 +616,8 @@ pre { font-size: 7.4pt; line-height: 1.28; white-space: pre-wrap; overflow-wrap:
 .pnote, .pout { font-size: 8pt; margin-top: 2pt; }
 .pout { color: #222; }
 .box { border: 0.6pt solid #999; padding: 5pt 8pt; margin: 6pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
-ul { margin: 0 0 7pt 0; padding-left: 16pt; } li { margin: 0 0 3pt; text-align: justify; }
-.small { font-size: 9pt; }
+ul { margin: 0 0 7pt 0; padding-left: 16pt; } li { margin: 0 0 3pt; text-align: left; }
+.small { font-size: 9pt; } p.small:has(+ table) { break-after: avoid; }
 """
 
 
@@ -658,10 +633,15 @@ def counts_tables(c, sessions):
                 f"<td class=num><b>{c['kept']}</b></td></tr></tbody></table>")
     t1 = "".join(rows)
 
-    rows = ["<table class=\"counts\"><thead><tr><th>Tool</th><th>Model (and where the record gives it)</th>"
+    rows = ["<table class=\"counts\"><thead><tr><th>Tool</th><th>Model as the record gives it (sessions)</th>"
             "<th class=num>Sessions</th></tr></thead><tbody>"]
-    for (tool, model), n in sorted(c["by_model"].items(), key=lambda kv: (TOOLS.index(kv[0][0]), -kv[1])):
-        rows.append(f"<tr><td>{esc(tool)}</td><td>{esc(model)}</td><td class=num>{n}</td></tr>")
+    by_tool = defaultdict(list)
+    for (tool, model), n in c["by_model"].items():
+        by_tool[tool].append((model, n))
+    for tool in [t for t in TOOLS if t in by_tool]:
+        ms = sorted(by_tool[tool], key=lambda mn: (-mn[1], mn[0]))
+        cell = "; ".join(f"{esc(m)} ({n})" for m, n in ms)
+        rows.append(f"<tr><td>{esc(tool)}</td><td>{cell}</td><td class=num>{sum(n for _, n in ms)}</td></tr>")
     rows.append("</tbody></table>")
     t2 = "".join(rows)
 

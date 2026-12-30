@@ -52,3 +52,14 @@ doc.save(out, garbage=3, deflate=True)
 print(f"{out}: {nb} pages")
 EOF
 rm -rf "$tmp"
+
+# The upload-set copies: the PDF, and the companion file (HTML and JSONL) zipped with fixed file times so
+# that the same build gives the same zip.
+cp ESI_AI_History.pdf ../esi/ESI_AI_History.pdf
+ztmp=$(mktemp -d)
+cp ESI_AI_History_Outputs.html ESI_AI_History_Outputs.jsonl "$ztmp"/
+touch -d 2026-12-30T00:00:00Z "$ztmp"/ESI_AI_History_Outputs.*
+(cd "$ztmp" && TZ=UTC zip -X -9 -q outputs.zip ESI_AI_History_Outputs.html ESI_AI_History_Outputs.jsonl)
+mv "$ztmp/outputs.zip" ../esi/ESI_AI_History_Outputs.zip
+rm -rf "$ztmp"
+echo "copied to ../esi/: ESI_AI_History.pdf, ESI_AI_History_Outputs.zip"
