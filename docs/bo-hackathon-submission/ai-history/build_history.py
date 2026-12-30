@@ -895,7 +895,8 @@ def main():
     values.update({
         "first_date": min(s["date"] for s in sessions if s["date"]),
         "last_date": max(s["date"] for s in sessions if s["date"]),
-        "n_prompts_verbatim": sum(1 for s in sessions if s["prompt_text"]),
+        # rows kept as a row only hold REPLACED_TEXT in place of the prompt, so they are not counted
+        "n_prompts_verbatim": sum(1 for s in sessions if s["prompt_text"] and s["prompt_text"] != S.clean.REPLACED_TEXT),
         "n_local_claude": sum(1 for s in sessions if s["tool_label"] == "Claude Code CLI (commits only)"),
         "n_req_notfound": len(notfound),
         "req_notfound_rows": ", ".join(s["sid"] for s in notfound) or "none",
