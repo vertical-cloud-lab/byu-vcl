@@ -567,15 +567,23 @@ def cmd_apply(a) -> None:
                 print(f"review edit not found in {p.name}; holding that transcript back")
         applied += hit
         missed += not hit
-    meta = json.loads((d / "meta.json").read_text())
-    meta = [m for m in meta if m["file"] not in held]
-    (d / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     # The final scan must find nothing new: everything it would catch is already replaced.
     leftovers = {}
     for p in sorted(d.glob("*.jsonl")):
         counts, _ = _scan_file(p)
         if counts:
             leftovers[p.name] = counts
+    if a.edits:
+        # In the review job, hold back just those transcripts; one must not cost the others their week.
+        # In the publish job (no edits), anything found here still stops the run.
+        for name, counts in leftovers.items():
+            (d / name).unlink()
+            held.add(name)
+            print(f"the final scan still found {counts} in {name}; holding that transcript back")
+        leftovers = {}
+    meta = json.loads((d / "meta.json").read_text())
+    meta = [m for m in meta if m["file"] not in held]
+    (d / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(f"held back {len(held)} transcript(s); applied {applied - covered} review edit(s), "
           f"{covered} already covered by a longer one, {missed} not found")
     if leftovers:
