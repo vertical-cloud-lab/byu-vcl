@@ -8,7 +8,7 @@ at `8321260` plus the patches in [`patches/`](patches/) (0001 to 0030 are now ap
 `9c09b44`; 0031 onward apply on top of `9c09b44`). It replaces the 27 November set
 (branch `claude/issue-185-20261127-1859`, `8e27023`), which replaced the 8 October set.
 
-## Where it stands (29 December 2026)
+## Where it stands (30 December 2026)
 
 - **Not submitted yet.** It goes in as a **Perspective**; the cover letter says so.
 - **New Zenodo version:** draft 25766339 of the AC-BO Hackathon 2024 record, with the reserved
@@ -16,7 +16,7 @@ at `8321260` plus the patches in [`patches/`](patches/) (0001 to 0030 are now ap
   `ac-bo-hackathon-2024-all-projects.md` already leaves Jiale Shi and Dandan Tang out of project
   22 (and its creators no longer include them); it still lists `project-22.zip`. The published
   version, 10.5281/zenodo.20496810, still names both.
-- PR 171 is still at `8321260`.
+- PR 171 is at `9c09b44`. Patches 0031 and 0032 (this round) apply on top of it and are not applied yet.
 - The CRediT statement has been rebuilt and is handled separately, so it is not in this folder.
 
 ## Upload set
@@ -27,15 +27,17 @@ below reuses a name.
 
 | File | Portal designation | Replaces | Notes |
 | --- | --- | --- | --- |
-| [`cover-letter/cover-letter.docx`](cover-letter/cover-letter.docx) ([PDF](cover-letter/cover-letter.pdf)) | Cover letter field, or a file | Letter_to_Referees_BYU_letterhead_signed_fullpage.docx | **Draft.** Letterhead, editor's name, date, signature, and the bracketed authorship check. Says it goes in as a Perspective; declares the AI use and the authorship change. |
+| [`cover-letter/cover-letter_v2.docx`](cover-letter/cover-letter_v2.docx) ([PDF](cover-letter/cover-letter_v2.pdf)) | Cover letter field, or a file | Letter_to_Referees_BYU_letterhead_signed_fullpage.docx (and cover-letter.docx, 29 December set) | **Draft.** Letterhead, editor's name, date, signature, and the bracketed authorship check. Says it goes in as a Perspective; declares the AI use and the authorship change. v2: says where the AI prompts and outputs are (the new ESI file) and lists that file in the upload. |
 | [`response/Response_to_Referees_v2.pdf`](response/Response_to_Referees_v2.pdf) | Letter to Referees | Response_to_Referees.pdf (uploaded 29 December) | 6 pages. The 29 December letter without the authorship line under Other changes (the author change is in the cover letter only); otherwise the same text. Every page pointer rechecked against the manuscript PDF on 29 December. "Letter to Referees" is the portal's designation for it; the original cover letter was filed under it too. |
-| [`manuscript/BO_Hackathon_Manuscript_Revised.pdf`](manuscript/BO_Hackathon_Manuscript_Revised.pdf) | Main Article | BO_Hackathon_Manuscript_Final.pdf | 26 pages, 0 unresolved references or citations. "Main Article" is the portal's name for the main file. |
-| [`manuscript/BO_Hackathon_Manuscript_Revised_marked_changes.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_marked_changes.pdf) | Revised manuscript with changes marked | (new) | 28 pages, latexdiff against the submitted source (`6d2c616`). The author list is typeset as it stands (latexdiff cannot mark it), so the two removals show only in the letters. |
-| [`manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source.zip`](manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source.zip) | LaTeX source files | (new) | Unzipped into an empty folder and compiled with plain `pdflatex`/`bibtex`: 26 pages, 0 errors, 0 unresolved. Needs TeX Live 2023 (see below). |
+| [`manuscript/BO_Hackathon_Manuscript_Revised_v2.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_v2.pdf) | Main Article | BO_Hackathon_Manuscript_Final.pdf (and BO_Hackathon_Manuscript_Revised.pdf, 29 December set) | 26 pages, 0 unresolved references or citations. v2: the AI statement and the Data availability section point to the new ESI file; only pages 21 to 26 move, and every page pointer in the response letter still holds. "Main Article" is the portal's name for the main file. |
+| [`manuscript/BO_Hackathon_Manuscript_Revised_marked_changes_v2.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_marked_changes_v2.pdf) | Revised manuscript with changes marked | (BO_Hackathon_Manuscript_Revised_marked_changes.pdf, 29 December set) | 28 pages, latexdiff against the submitted source (`6d2c616`). The author list is typeset as it stands (latexdiff cannot mark it), so the two removals show only in the cover letter. |
+| [`manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source_v2.zip`](manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source_v2.zip) | LaTeX source files | (BO_Hackathon_Manuscript_Revised_LaTeX_source.zip, 29 December set) | Unzipped into an empty folder and compiled with plain `pdflatex`/`bibtex`: 26 pages, 0 errors, 0 unresolved. Needs TeX Live 2023 (see below). |
 | [`figures/Fig1.tif`](figures/) to `Fig5.tif` | Figure | (new) | Unchanged since 27 November. TIFF at 600 dpi or more at print width. |
 | [`esi/ESI_AC-BO-Hackathon-2024-All-Projects_Revised.pdf`](esi/ESI_AC-BO-Hackathon-2024-All-Projects_Revised.pdf) | Supplementary Information | ESI_AC-BO-Hackathon-2024-All-Projects.pdf | **One complete ESI**, 20 pages: the Zenodo record's summary of all 45 projects (pages 1 to 14), then ESI Tables S1 (page 15), S2 (16) and S3 (18). `project-22.zip` left out (see the switch below). |
+| [`esi/ESI_AI_History.pdf`](esi/ESI_AI_History.pdf) | Supplementary Information | (new) | **New ESI file, 45 pages:** *History of the AI prompts and posted outputs behind this paper*. Summary with counts by tool, model, month and person (Section 1, three pages), a table of all 85 sessions with links (Section 2), the 76 prompts word for word (Section 3), and what is missing (Section 5). Built by [`ai-history/`](ai-history/); see below. |
+| [`esi/ESI_AI_History_Outputs.zip`](esi/ESI_AI_History_Outputs.zip) | Supplementary Information | (new) | The companion file: every posted output in full, as HTML and as JSONL (1.0 million characters), linked from each table row. A file of its own because the outputs are long. |
 | [`toc/TOC_entry_revised.tif`](toc/TOC_entry_revised.tif) + [`toc/TOC_entry_revised.docx`](toc/TOC_entry_revised.docx) | Table of Contents Entry | TOC_entry.pdf | Renamed only. 8.0 x 2.7 cm at 600 dpi; the 202-character text is in [`toc/TOC_text.txt`](toc/TOC_text.txt). |
-| [`das/Data_Availability_Statement_Revised.docx`](das/Data_Availability_Statement_Revised.docx) | Data Availability Statement | Data_Availability_Statement.docx | Generated from the manuscript's Data availability section, so the two match ([text](das/Data_Availability_Statement.txt)). |
+| [`das/Data_Availability_Statement_Revised_v2.docx`](das/Data_Availability_Statement_Revised_v2.docx) | Data Availability Statement | Data_Availability_Statement.docx (and Data_Availability_Statement_Revised.docx, 29 December set) | Generated from the manuscript's Data availability section, so the two match ([text](das/Data_Availability_Statement_v2.txt)). v2: one sentence added on where the AI prompts and outputs are. |
 | [`biographies/Author_Biographies.docx`](biographies/Author_Biographies.docx) | Other (or as the editor asks) | (new) | **Draft** biographies of Sterling G. Baird and Mehrad Ansari, 99 words each, with marked photo placeholders. Sources in [`author-biographies.md`](biographies/author-biographies.md). |
 | CRediT statement | Other | Author_Contributions_CRediT.pdf | Rebuilt and handled separately. |
 
@@ -49,6 +51,50 @@ below reuses a name.
    [Patch 0031](patches/) makes the same change to `RESPONSE_TO_REVIEWERS.md` and
    `RESPONSE_TO_REVIEWERS.pdf` on PR 171 at `9c09b44` (tested: it applies cleanly and gives a PDF
    identical to `Response_to_Referees_v2.pdf`).
+2. **New ESI file: the history of the AI prompts and posted outputs** ([`esi/ESI_AI_History.pdf`](esi/ESI_AI_History.pdf),
+   45 pages, with the companion file [`esi/ESI_AI_History_Outputs.zip`](esi/ESI_AI_History_Outputs.zip)).
+   It covers 85 sessions from January 2025 to 29 December 2026: 37 with Claude Code (36 through the
+   GitHub Action, 1 local), 27 with GitHub Copilot (26 coding agent, 1 code review), 17 Edison
+   Scientific tasks and 4 commits of the January 2025 summarization script. Sources: every AC-BO
+   thread (159 to 182 hold the requests; 1 to 158 hold none), byu-vcl issues 113 and 185 and PRs
+   186 and 612, the Edison task files, the raw and edited project summaries, and the commit history of
+   both repositories. The table and the prompts are generated from these records by committed
+   scripts in [`ai-history/`](ai-history/) (layout and build reused from tensegrity-optimization
+   PR 151). Where the record shows no check, change, acceptance or rejection by a person, the table
+   says "not recorded". It calls itself a history of prompts and posted outputs, not complete
+   session logs, and says once that the names, handles, e-mail name and repository links of the two
+   people who asked to be taken off the paper are replaced with `[name removed]` or `[link removed]`
+   (in the ESI, the companion file and the AC-BO export), and that e-mail addresses, share links and
+   private-repository links are removed. Work in private repositories is mentioned in one sentence,
+   without a link.
+   - **Permalinks:** byu-vcl items up to 19 December cite the byu-vcl conversation record,
+     version DOI 10.5281/zenodo.25657410. The AC-BO threads are in no Zenodo record, so they were
+     exported in the same JSONL format
+     ([`ai-history/data/acbo-conversations.jsonl.gz`](ai-history/data/acbo-conversations.jsonl.gz),
+     129 issues, pull requests, comments and reviews, with their events and edit history) and their 55
+     permalinks say "pending". No Zenodo record was created.
+3. **Manuscript, DAS and cover letter, v2.** The AI statement said the prompts and outputs were
+   "archived in the public hackathon repository"; it now points to the new ESI file and says it is
+   not a set of complete session logs and lacks the January 2025 summarization prompt. The Data
+   availability section and the DAS gain one sentence pointing to the same file; the cover letter
+   says the same and lists the new file. Rebuilt with `_v2` names. [Patch 0032](patches/) makes the
+   `main.tex` change on PR 171, with the rebuilt `copilot-main-fixed.pdf` and
+   `copilot-main-diff.pdf` (tested on a fresh `9c09b44` with 0031: both apply cleanly, and the
+   three PDFs they carry are byte-identical to the v2 manuscript, marked-up copy and response letter).
+4. **Files changed for the upload** (all with new names): `response/Response_to_Referees_v2.pdf`,
+   `manuscript/BO_Hackathon_Manuscript_Revised_v2.pdf`,
+   `manuscript/BO_Hackathon_Manuscript_Revised_marked_changes_v2.pdf`,
+   `manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source_v2.zip`,
+   `das/Data_Availability_Statement_Revised_v2.docx`, `cover-letter/cover-letter_v2.docx` (and its
+   PDF), and the two new files `esi/ESI_AI_History.pdf` and `esi/ESI_AI_History_Outputs.zip`.
+   Unchanged: Figs. 1 to 5, the project ESI, the TOC entry and the biographies.
+5. **Checks** ([`ai-history/checks.md`](ai-history/checks.md), written by
+   [`check_history.py`](ai-history/check_history.py)): every request to a tool and every reply in
+   the sources has a row (0 missing); all 60 prompts with a source item match it, 5 of them apart
+   from marked removals; all 16 Edison queries match the committed files they came from; all 1,040
+   GitHub links the builder wrote have an expected form, and 40 drawn at random pass a live test
+   (page and API). The name search below covers every changed file. The ESI was read page by
+   page for layout.
 
 ## What changed on 29 December
 
@@ -104,36 +150,47 @@ checked 29 December 2026.
 ## Search results
 
 `scripts/search_upload_set.py` searched the text, the link targets and the metadata of every
-PDF, the XML of every docx, every file in the source zip, and (by OCR) every figure and image,
-for the two names (full names, initials and first names alone), the GitHub username behind
-project 22's old link (and Dandan Tang's handle and Jiale Shi's e-mail name), and the old DOI.
-Full output, with the context of every match: [`search-results.md`](search-results.md).
+PDF, the XML of every docx, every file in the source zip and the ESI companion zip, every text,
+JSON, CSV, TSV, SVG and gzip file (so the AI-history ESI, its companion file, the AC-BO export and
+every data file), and (by OCR) every figure and image, for the two names (full names, initials and
+first names alone), the GitHub username behind project 22's old link (and Dandan Tang's handle and
+Jiale Shi's e-mail name), and the old DOI. Run on 30 December after the last build. Full output,
+with the context of every match: [`search-results.md`](search-results.md).
 
-| File | Jiale Shi | Dandan Tang | Username | Old DOI |
-| --- | --- | --- | --- | --- |
-| cover letter (docx and PDF) | 1 | 1 | 0 | 0 |
-| response letter (v2) | 0 | 0 | 0 | 0 |
-| manuscript PDF | 1 | 0 | 0 | 0 |
-| marked-up PDF | 1 | 0 | 0 | 3 |
-| source zip | 1 | 0 | 0 | 0 |
-| ESI, DAS, TOC, biographies, Figs. 1 to 5 | 0 | 0 | 0 | 0 |
+| File | Jiale Shi | Dandan Tang | Username | Old DOI | Published citation (kept) |
+| --- | --- | --- | --- | --- | --- |
+| cover letter v2 (docx and PDF) | 1 | 1 | 0 | 0 | 0 |
+| response letter v2 | 0 | 0 | 0 | 0 | 0 |
+| manuscript PDF v2 | 0 | 0 | 0 | 0 | 1 |
+| marked-up PDF v2 | 0 | 0 | 0 | 3 | 1 |
+| source zip v2 | 0 | 0 | 0 | 0 | 1 |
+| AI-history ESI PDF | 0 | 0 | 0 | 4 | 0 |
+| AI-history companion (zip: HTML and JSONL) | 0 | 0 | 0 | 12 | 10 |
+| AI-history exports and data files | 0 | 0 | 0 | 20 | 5 |
+| project ESI, DAS v2, TOC, biographies, Figs. 1 to 5 | 0 | 0 | 0 | 0 | 0 |
 
 - **Cover letter:** the authorship note, as intended. The response letter no longer names them (v2).
-- **Manuscript, marked-up PDF and source zip, "J. Shi":** reference 3, Jablonka et al. 2023,
-  *14 examples of how LLMs can transform materials science and chemistry* (Digital Discovery),
-  lists Jiale Shi among that paper's authors. This is their published co-authorship of a cited
-  paper, not an authorship of this one, and was left as it is. If it should go, the entry's
-  author list in `latex/references.bib` could be shortened to "et al.", but references
-  elsewhere in the manuscript list every author.
+- **Published citation (kept):** reference 3, Jablonka et al. 2023, *14 examples of how LLMs can
+  transform materials science and chemistry* (Digital Discovery), lists Jiale Shi among that
+  paper's authors. It is in the manuscript, the marked-up PDF and the source zip, and in five Edison
+  answers that cite it (the companion file and `edison-tasks.jsonl`). This is their published
+  co-authorship of a cited paper, not an authorship of this one, and was left as it is. If it
+  should go, the entry's author list in `latex/references.bib` could be shortened to "et al.", but
+  references elsewhere in the manuscript list every author.
 - **Marked-up PDF, old DOI:** the submitted version's sentence ("archived on Zenodo at
   10.5281/zenodo.20496810"), shown as deleted, and its two link targets. That is what a
   marked-up file is for; the revised text cites only the new DOI.
-- Yifeng (Oliver) Tang and Shi Xuan Leong are still in the manuscript and the ESI, and two
-  cited authors with similar first names (Jiale Y. Wang, Jialei Wang) were not counted.
-- Not in the upload set, but public: patches 0006 and 0020 (27 November) add the old project 22
-  rows with the username, and 0026 removes them, so the username is in `patches/`. The AC-BO
-  repository's project 22 page and registration CSV still name both people and link the
-  repository.
+- **AI-history files, old DOI:** prompts and outputs that added the old DOI in June 2026 or
+  replaced it on 29 December, quoted as posted. The published version of that record still names
+  both people, so a reader who follows the DOI will find them; it is the hackathon's record, not
+  their link, so it was kept. Say if it should become `[link removed]`.
+- Yifeng (Oliver) Tang and Shi Xuan Leong are still in the manuscript, the ESI and the AI history,
+  and two cited authors with similar first names (Jiale Y. Wang, Jialei Wang) were not counted.
+- Not in the upload set: this README (7 and 4) and `authorship-change-email.md` (1 and 1) name
+  them, for the authorship change. Patches 0006 and 0020 (27 November) add the old project 22 rows
+  with the username, and 0026 removes them, so the username is in `patches/`; patch 0031's
+  deleted line names both. The AC-BO repository's project 22 page and registration CSV still name
+  both people and link the repository.
 
 ## What still needs a person
 
@@ -153,30 +210,50 @@ In roughly this order:
    moved, add a present-address footnote and use a corresponding e-mail you still read.
 5. **Read and approve the AI statement (Sterling)** in the Acknowledgements and the cover
    letter: the models, whether anyone checked the Table IV assignments by hand, and the dead
-   ChatGPT link in the abstract's source comment.
-6. **Cover letter (Sterling):** letterhead, editor's name, date, signature, and the bracketed
+   ChatGPT link in the abstract's source comment. Section 1.5 of the new AI-history ESI lists where
+   the record and the statement differ: GPT-4o (the first five summary drafts, per PR #159),
+   Claude Opus 4.8 (five Copilot requests in May and June 2026) and Claude Opus 5.6 (the local
+   project 22 session) are in the record but not in the statement; claude-opus-5, which the
+   statement names, is in no record (byu-vcl row S059 asked for "opus" with no version); and 44
+   sessions have no model in the record.
+6. **AI-history rows that need an author (Sterling, Mehrad Ansari, Gage Erickson).** Every "not
+   recorded" in the ESI's session table is for the authors to fill in; none was guessed. The rows
+   that most need it: S001 to S004 (the January 2025 summaries: prompt, script and the model of
+   the second commit); S010 and S016 (Copilot work periods on PR #161 with no request in the
+   record); S024 and S026 (Gage's requests to Copilot that got no reply); S035 and S047 (the six
+   summaries of projects without a video, by Copilot and then by Claude); S051 (the Edison
+   participant-trajectory task, whose files hold no query); S020, S023, S025, S028 and S032 (the
+   Claude Opus 4.8 selector requests, against the AI statement); S083 (the local Opus 5.6 session);
+   and S060 and S085 (replies still marked in progress; S085 is this session).
+7. **Zenodo record for the AC-BO threads (Sterling), optional.** The export is ready in the byu-vcl
+   conversation archive's format ([`ai-history/data/acbo-conversations.jsonl.gz`](ai-history/data/acbo-conversations.jsonl.gz),
+   names removed). Once a record holds it, put its DOI in `ai-history/sessions.py` and rebuild,
+   and the 55 "pending" permalinks become real ones. Nothing was created or published.
+8. **Cover letter (Sterling):** letterhead, editor's name, date, signature, and the bracketed
    check in the authorship paragraph. Do not mention the invitation in the letter; RSC wants
    that in the submission form only.
-7. **Participant spreadsheet (Sterling).** `AC-bo-hackathon-2024.csv` in the public AC-BO
+9. **Participant spreadsheet (Sterling).** `AC-bo-hackathon-2024.csv` in the public AC-BO
    repository holds 131 participants' e-mail and postal addresses, and the Data availability
    statement sends referees to that repository.
-8. **Apply the new patches to PR 171 (Sterling)**, so the repository matches what is uploaded.
+10. **Apply the new patches to PR 171 (Sterling)**, so the repository matches what is uploaded.
    0001 to 0030 and the two-typo fix below are already on `copilot/address-dd-reviewer-feedback`
    (`9c09b44`). On top of it: `git am --keep-cr docs/bo-hackathon-submission/patches/003[1-9]-*.patch`.
    For a fresh `8321260` checkout instead: `git am --keep-cr` on 0001 to 0030, then
    `sed -i 's/Los Angles/Los Angeles/g; s/Departmentt/Department/' latex/authors-hardcoded.tex`
    (two affiliation typos kept out of the patches, because that file's context lines carry
    co-authors' personal e-mail addresses).
-9. **Decisions on project 22 (Sterling)**, none blocking: its video, linked from Table III and
+11. **Decisions on project 22 (Sterling)**, none blocking: its video, linked from Table III and
    ESI Table S3, is on Jiale Shi's own YouTube channel; the hackathon website's project 22 page,
    which Table III's caption points to, still lists both people as team leads with their GitHub
    handles and links the removed repository; and reference 3 above.
-10. **Summarization prompt and inputs (Mehrad Ansari)**, to archive with the raw outputs (the
+12. **Summarization prompt and inputs (Mehrad Ansari)**, to archive with the raw outputs (the
     journal asks for LLM log files with inputs and outputs). Without them, say in the letter
-    that the prompt was not kept.
-11. **Upload** the files in the table above and delete the six original files the revision
-    carries over (the original manuscript and ESI still name both people), update the abstract
-    in the form, check ScholarOne's built PDF, and submit.
+    that the prompt was not kept. The AI statement and the new ESI already say it is not in the
+    hackathon repository; if it turns up, add it and rebuild the ESI.
+13. **Upload** the files in the table above and delete the six original files the revision
+    carries over (the original manuscript and ESI still name both people), and the 29 December
+    files that the v2 files replace. Update the abstract in the form, check ScholarOne's built
+    PDF, and submit.
 
 Still open from 27 November, none blocking: Fig. 1 may need "Adapted from ref. 2 (CC BY 4.0)"
 in its caption; authors employed by Merck KGaA, which develops BayBE, under conflicts of
@@ -220,7 +297,7 @@ The full mapping from each referee point to the revision is in
 
 ## What referees may still come back on
 
-1. **The summarization prompt and inputs** (see item 10 above).
+1. **The summarization prompt and inputs** (see item 12 above).
 2. **Classification criteria.** Table IV's categories were proposed by an AI agent and are not
    defined beyond "mature software"; the first-place project (23) and two projects that became
    papers (15, 36) are "preliminary concept".
@@ -257,5 +334,16 @@ The full mapping from each referee point to the revision is in
   section from `main.tex`.
 - **Biographies:** [`scripts/make_biographies.py`](scripts/make_biographies.py).
 - **Search:** [`scripts/search_upload_set.py`](scripts/search_upload_set.py).
+- **AI-history ESI** ([`ai-history/`](ai-history/), from tensegrity-optimization PR 151's layout):
+  `export_threads.py` fetches the threads through the GitHub API into the conversation archive's
+  JSONL format, with [`redact.py`](ai-history/redact.py) removing the two names and the private
+  links; `export_edison.py`, `export_commits.py` and `export_summaries.py` read the AC-BO clone
+  (every branch); [`sessions.py`](ai-history/sessions.py) turns the records into sessions;
+  [`build_history.py`](ai-history/build_history.py) writes the HTML, the companion file, the
+  figure and the data files (`sessions.csv`, `prompts.jsonl`, `counts.json`); `make_pdf.sh`
+  prints the PDF with headless Chrome and writes the upload copies in `esi/`; and
+  [`check_history.py`](ai-history/check_history.py) writes [`checks.md`](ai-history/checks.md).
+  The byu-vcl record is read from the Zenodo file (version 10.5281/zenodo.25657410,
+  md5 `d8d3b032b26e14172e13d0273fd84ca3`).
 - **Figures:** lossless TIFF (Deflate), RGB, white background, resolution tag set to the print
   width (27 November, unchanged).
