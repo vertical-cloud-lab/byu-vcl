@@ -35,7 +35,7 @@ import redact  # noqa: E402
 ACBO = "AC-BO-Hackathon/ac-bo-hackathon.github.io"
 BYU = "vertical-cloud-lab/byu-vcl"
 # AC-BO threads 159 to 182 are every thread opened after the 2024 event (the 2024 ones, 2 to 158, are the
-# participants' project-page pull requests; none asks an AI tool for anything, which build_ai_history.py checks).
+# participants' project-page pull requests; none asks an AI tool for anything, which check_history.py checks).
 ACBO_THREADS = set(range(159, 183))
 # byu-vcl threads that worked on this paper (search of byu-vcl for the paper's names; see the SI's coverage list).
 BYU_THREADS = [113, 185, 186, 612]

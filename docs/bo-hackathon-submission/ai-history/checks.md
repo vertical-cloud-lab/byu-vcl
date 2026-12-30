@@ -83,3 +83,7 @@ Live test of 40 distinct links drawn at random (seed 20261230): the page answers
 | https://github.com/AC-BO-Hackathon/ac-bo-hackathon.github.io/pull/164 | yes | pull request 200 | 200 |
 | https://github.com/AC-BO-Hackathon/ac-bo-hackathon.github.io/commit/4e2406dac7ba5b36bafcabb13cb89c68290e1fcf | yes | commit 200 | 200 |
 
+## 4. Bare surnames
+
+316 places in the ESI, the companion file and the exports hold "Shi" or "Tang" as a word. All but those listed here belong to a name that stays (Shi Xuan Leong, Yifeng (Oliver) Tang, the published author list of reference 3) or to the sentence that says so. None is left over.
+

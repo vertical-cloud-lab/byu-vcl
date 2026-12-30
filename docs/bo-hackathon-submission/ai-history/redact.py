@@ -40,14 +40,24 @@ CITATION_CONTEXT = re.compile(r"Jablonka|D3DD00113J|14 examples of how|jablonka2
 CONTEXT_CHARS = 300
 IN_AUTHOR_LIST = re.compile(r"(?:,\s*|\band\s+|\{\s*)$")
 AFTER_IN_LIST = re.compile(r"^(?:\s*,|\s+and\b|\s*\})")
+# Full names in given-name-first order go first, so that in a list such as "Yifeng Tang, Dandan Tang" the
+# surname-first form below cannot match across two people ("Tang, Dandan") and cut into the other name.
+PERSON_FULL = re.compile(
+    r"(?i)" + _B + r"(?:Jiale" + _SP + r"Shi|Shi" + _SP + r"Jiale|Dandan" + _SP + r"Tang|Dandan" + _SP +
+    r"Tal|Tang" + _SP + r"Dandan)" + _E)
 PERSON_NAME = re.compile(
-    r"(?i)" + _B + r"(?:Shi,\s*Jiale|Jiale" + _SP + r"Shi|Shi" + _SP + r"Jiale|Dandan" + _SP + r"Tang|Dandan" + _SP +
-    r"Tal|Tang" + _SP + r"Dandan|Tang,\s*Dandan)" + _E +
-    r"|(?<!Wang, )" + _B + r"Jiale(?!i|\s+Y\.)" + _E +
+    r"(?i)" + _B + r"(?:Shi,\s*Jiale|Tang,\s*Dandan)" + _E +
+    # a "Jiale Shi" still here after PERSON_FULL is a published citation it kept, so its first name stays too
+    r"|(?<!Wang, )" + _B + r"Jiale(?!i|\s+Y\.|" + _SP + r"Shi" + _E + r")" + _E +
     r"|" + _B + r"Dandan" + _E +
     r"|@?" + _B + r"(?:" + _H + r")" + r"(?![A-Za-z0-9])" +
     r"|" + _B + r"Shi,\s*J\.(?!\s*X)|" + _B + r"J\.\s*Shi" + _E + r"|" + _B + r"Tang,\s*D\.|" + _B + r"D\.\s*Tang" + _E)
 CITED = re.compile(r"Shi,\s*Jiale|Jiale\s+Shi|Shi,\s*J\.|J\.\s*Shi")
+# The surname alone, where the text makes clear which of the two is meant (every bare "Shi" and "Tang" in the
+# exported threads and Edison answers was read on 30 December 2026): a list of the cohort's new posts with
+# affiliations, and a list of participants by surname. Other bare surnames there are other people or
+# published citations.
+SURNAME_ONLY = re.compile(r"(?<![A-Za-z])Shi \(Toledo\)|(?<=Sudhakar, )Shi(?=, and others)")
 
 PRIVATE_HOSTS = re.compile(
     r"https?://(?:www\.)?(?:overleaf\.com/(?:project|read|\d)[^\s)\]>\"'`|]*|[a-z0-9-]+\.slack\.com/[^\s)\]>\"'`|]*"
@@ -99,7 +109,9 @@ def text(s: str, counts: dict | None = None) -> str:
             return m.group(0)
         bump("former author: name or handle")
         return NAME
+    s = PERSON_FULL.sub(name, s)
     s = PERSON_NAME.sub(name, s)
+    s = SURNAME_ONLY.sub(name, s)
     for rx in POSTAL:
         def post(m):
             bump("postal address")

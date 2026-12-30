@@ -874,7 +874,8 @@ def main():
     for s in sessions:
         if s["key"] == f"byu-vcl-issue_comment-{THIS_SESSION_PROMPT}":
             s["notes"].append("this is the session that built this file; its reply was still being written when "
-                              "the records were fetched")
+                              "the records were fetched, so only the commits up to then are listed; the later ones "
+                              "are on the upload-set branch (byu-vcl PR #612)")
     derive(sessions, recs, commits, heads)
     c = counts(sessions, recs)
 

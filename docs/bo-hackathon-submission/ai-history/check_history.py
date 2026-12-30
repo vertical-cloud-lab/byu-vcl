@@ -14,9 +14,11 @@ queries (default /tmp/acbo). Run build_history.py first. The live link check rea
 2. Prompt text: every prompt equals its source, apart from the marked removals; so does every Edison query, and the
    ESI shows each Edison query exactly.
 3. Links: every GitHub link the builder wrote has an expected form, and a random sample resolves live.
+4. Bare surnames: every "Shi" or "Tang" left in the ESI, the companion file and the exports belongs to a kept name.
 """
 import ast
 import csv
+import gzip
 import html
 import json
 import os
@@ -386,6 +388,29 @@ def main():
             "| Link | Pass | GitHub API | Page |", "| --- | --- | --- | --- |"]
     out += [f"| {u} | {'yes' if ok else '**no**'} | {how} | {page} |" for u, ok, how, page in results]
     out.append("")
+
+    # ------------------------------------------------------------------ 4. bare surnames
+    kept = re.compile(r"Shi Xuan|Leong, Shi|Yifeng \(Oliver\) Tang|Yifeng Oliver Tang|Yifeng Tang|Tang, Yifeng"
+                      r"|Jiale Shi|Shi, J\.|Shi, Jiale|The only \\?\"Shi\\?\" and \\?\"Tang\\?\" left")
+    texts = {"ESI (HTML)": open(os.path.join(HERE, "build/ai-history.html"), encoding="utf-8").read(),
+             "companion (JSONL)": open(os.path.join(HERE, "ESI_AI_History_Outputs.jsonl"), encoding="utf-8").read()}
+    for name in ("acbo-conversations.jsonl.gz", "byu-vcl-threads.jsonl.gz"):
+        texts[name] = gzip.open(os.path.join(data, name), "rt", encoding="utf-8").read()
+    for name in ("edison-tasks.jsonl", "summaries.jsonl", "commits.tsv", "sessions.csv", "prompts.jsonl"):
+        texts[name] = open(os.path.join(data, name), encoding="utf-8").read()
+    bare, total = [], 0
+    for name, t in texts.items():
+        for m in re.finditer(r"(?<![A-Za-z])(?:Shi|Tang)(?![A-Za-z])", t):
+            total += 1
+            win = t[max(0, m.start() - 30):m.end() + 30]
+            if any(k.start() <= m.start() - max(0, m.start() - 30) < k.end() for k in kept.finditer(win)):
+                continue
+            bare.append(f"{name}: …{win.replace(chr(10), ' ')}…")
+    out += ["## 4. Bare surnames", "",
+            f"{total} places in the ESI, the companion file and the exports hold \"Shi\" or \"Tang\" as a word. All "
+            "but those listed here belong to a name that stays (Shi Xuan Leong, Yifeng (Oliver) Tang, the published "
+            "author list of reference 3) or to the sentence that says so. "
+            + (f"Left to read ({len(bare)}): " + "; ".join(bare) if bare else "None is left over.") + "", ""]
     print("\n".join(out))
 
 

@@ -65,8 +65,10 @@ below reuses a name.
    session logs, and says once that the names, handles, e-mail name and repository links of the two
    people who asked to be taken off the paper are replaced with `[name removed]` or `[link removed]`
    (in the ESI, the companion file and the AC-BO export), and that e-mail addresses, share links and
-   private-repository links are removed. Work in private repositories is mentioned in one sentence,
-   without a link.
+   private-repository links are removed. A surname alone is removed where the text makes clear which
+   of the two is meant (a list of the cohort's new posts, a list of participants by surname);
+   `check_history.py` lists every bare "Shi" and "Tang" left, and all belong to people who stay.
+   Work in private repositories is mentioned in one sentence, without a link.
    - **Permalinks:** byu-vcl items up to 19 December cite the byu-vcl conversation record,
      version DOI 10.5281/zenodo.25657410. The AC-BO threads are in no Zenodo record, so they were
      exported in the same JSONL format
@@ -93,8 +95,8 @@ below reuses a name.
    the sources has a row (0 missing); all 60 prompts with a source item match it, 5 of them apart
    from marked removals; all 16 Edison queries match the committed files they came from; all 1,040
    GitHub links the builder wrote have an expected form, and 40 drawn at random pass a live test
-   (page and API). The name search below covers every changed file. The ESI was read page by
-   page for layout.
+   (page and API); no bare "Shi" or "Tang" is left that is not a kept name. The name search below
+   covers every changed file. The ESI was read page by page for layout.
 
 ## What changed on 29 December
 
@@ -186,7 +188,7 @@ with the context of every match: [`search-results.md`](search-results.md).
   their link, so it was kept. Say if it should become `[link removed]`.
 - Yifeng (Oliver) Tang and Shi Xuan Leong are still in the manuscript, the ESI and the AI history,
   and two cited authors with similar first names (Jiale Y. Wang, Jialei Wang) were not counted.
-- Not in the upload set: this README (7 and 4) and `authorship-change-email.md` (1 and 1) name
+- Not in the upload set: this README (6 and 4) and `authorship-change-email.md` (1 and 1) name
   them, for the authorship change. Patches 0006 and 0020 (27 November) add the old project 22 rows
   with the username, and 0026 removes them, so the username is in `patches/`; patch 0031's
   deleted line names both. The AC-BO repository's project 22 page and registration CSV still name
