@@ -1,0 +1,77 @@
+tests	2026-12-31T05:09:21Z	2026-12-31T05:23:55Z	failure
+plan	2026-12-31T05:09:21Z	2026-12-31T05:10:03Z	success
+run (paired_conv-07, conventional_saasbo7_s6 conventional_saasbo7_pn_s6, conventional_saasbo7_s6,...	2026-12-31T05:34:16Z	2026-12-31T05:54:05Z	success
+run (paired_conv-03, conventional_saasbo7_s2 conventional_saasbo7_pn_s2, conventional_saasbo7_s2,...	2026-12-31T05:10:07Z	2026-12-31T05:57:48Z	success
+run (paired_conv-04, conventional_saasbo7_s3 conventional_saasbo7_pn_s3, conventional_saasbo7_s3,...	2026-12-31T05:24:17Z	2026-12-31T06:16:21Z	success
+run (paired_conv-16, conventional_gpbo7_cal_s7 conventional_gpbo7_cal_pn_s7, conventional_gpbo7_c...	2026-12-31T05:10:06Z	2026-12-31T05:43:39Z	success
+run (paired_conv-01, conventional_saasbo7_s0 conventional_saasbo7_pn_s0, conventional_saasbo7_s0,...	2026-12-31T05:10:10Z	2026-12-31T05:37:33Z	success
+run (paired_conv-06, conventional_saasbo7_s5 conventional_saasbo7_pn_s5, conventional_saasbo7_s5,...	2026-12-31T05:10:10Z	2026-12-31T05:42:45Z	success
+run (paired_conv-24, conventional_bofn7_s7 conventional_bofn7_pn_s7, conventional_bofn7_s7, conve...	2026-12-31T05:26:59Z	2026-12-31T06:08:34Z	success
+run (paired_conv-15, conventional_gpbo7_cal_s6 conventional_gpbo7_cal_pn_s6, conventional_gpbo7_c...	2026-12-31T05:10:10Z	2026-12-31T05:24:09Z	success
+run (paired_conv-32, conventional_gpbo7_ei_s7 conventional_gpbo7_ei_pn_s7, conventional_gpbo7_ei_...	2026-12-31T05:10:12Z	2026-12-31T05:35:45Z	success
+run (paired_conv-26, conventional_gpbo7_ei_s1 conventional_gpbo7_ei_pn_s1, conventional_gpbo7_ei_...	2026-12-31T05:10:10Z	2026-12-31T05:23:34Z	success
+run (paired_conv-28, conventional_gpbo7_ei_s3 conventional_gpbo7_ei_pn_s3, conventional_gpbo7_ei_...	2026-12-31T05:10:12Z	2026-12-31T05:36:10Z	success
+run (paired_conv-20, conventional_bofn7_s3 conventional_bofn7_pn_s3, conventional_bofn7_s3, conve...	2026-12-31T05:41:56Z	2026-12-31T06:30:47Z	success
+run (paired_conv-12, conventional_gpbo7_cal_s3 conventional_gpbo7_cal_pn_s3, conventional_gpbo7_c...	2026-12-31T05:33:34Z	2026-12-31T06:01:38Z	success
+run (paired_conv-05, conventional_saasbo7_s4 conventional_saasbo7_pn_s4, conventional_saasbo7_s4,...	2026-12-31T05:10:18Z	2026-12-31T05:46:05Z	success
+run (paired_conv-35, conventional_gpbo7_s2 conventional_gpbo7_pn_s2, conventional_gpbo7_s2, conve...	2026-12-31T05:10:11Z	2026-12-31T05:42:06Z	success
+run (paired_conv-17, conventional_bofn7_s0 conventional_bofn7_pn_s0, conventional_bofn7_s0, conve...	2026-12-31T05:10:10Z	2026-12-31T05:40:02Z	success
+run (paired_conv-25, conventional_gpbo7_ei_s0 conventional_gpbo7_ei_pn_s0, conventional_gpbo7_ei_...	2026-12-31T05:42:12Z	2026-12-31T06:06:23Z	success
+run (paired_conv-29, conventional_gpbo7_ei_s4 conventional_gpbo7_ei_pn_s4, conventional_gpbo7_ei_...	2026-12-31T05:10:11Z	2026-12-31T05:37:34Z	success
+run (paired_conv-13, conventional_gpbo7_cal_s4 conventional_gpbo7_cal_pn_s4, conventional_gpbo7_c...	2026-12-31T05:10:11Z	2026-12-31T05:45:38Z	success
+run (paired_conv-31, conventional_gpbo7_ei_s6 conventional_gpbo7_ei_pn_s6, conventional_gpbo7_ei_...	2026-12-31T05:24:02Z	2026-12-31T05:39:02Z	success
+run (paired_conv-23, conventional_bofn7_s6 conventional_bofn7_pn_s6, conventional_bofn7_s6, conve...	2026-12-31T05:10:10Z	2026-12-31T05:34:10Z	success
+run (paired_conv-21, conventional_bofn7_s4 conventional_bofn7_pn_s4, conventional_bofn7_s4, conve...	2026-12-31T05:10:12Z	2026-12-31T06:02:10Z	success
+run (paired_conv-22, conventional_bofn7_s5 conventional_bofn7_pn_s5, conventional_bofn7_s5, conve...	2026-12-31T05:10:10Z	2026-12-31T05:41:14Z	success
+run (paired_conv-30, conventional_gpbo7_ei_s5 conventional_gpbo7_ei_pn_s5, conventional_gpbo7_ei_...	2026-12-31T05:23:40Z	2026-12-31T05:42:31Z	success
+run (paired_conv-33, conventional_gpbo7_s0 conventional_gpbo7_pn_s0, conventional_gpbo7_s0, conve...	2026-12-31T05:37:40Z	2026-12-31T06:03:44Z	success
+run (paired_conv-18, conventional_bofn7_s1 conventional_bofn7_pn_s1, conventional_bofn7_s1, conve...	2026-12-31T05:10:06Z	2026-12-31T05:58:17Z	success
+run (paired_conv-19, conventional_bofn7_s2 conventional_bofn7_pn_s2, conventional_bofn7_s2, conve...	2026-12-31T05:37:41Z	2026-12-31T06:23:39Z	failure
+run (paired_conv-39, conventional_gpbo7_s6 conventional_gpbo7_pn_s6, conventional_gpbo7_s6, conve...	2026-12-31T05:10:15Z	2026-12-31T05:26:31Z	success
+run (paired_conv-36, conventional_gpbo7_s3 conventional_gpbo7_pn_s3, conventional_gpbo7_s3, conve...	2026-12-31T05:24:07Z	2026-12-31T05:47:37Z	success
+run (paired_conv-14, conventional_gpbo7_cal_s5 conventional_gpbo7_cal_pn_s5, conventional_gpbo7_c...	2026-12-31T05:44:54Z	2026-12-31T06:26:45Z	success
+run (paired_conv-27, conventional_gpbo7_ei_s2 conventional_gpbo7_ei_pn_s2, conventional_gpbo7_ei_...	2026-12-31T05:28:07Z	2026-12-31T05:43:13Z	success
+run (paired_conv-08, conventional_saasbo7_s7 conventional_saasbo7_pn_s7, conventional_saasbo7_s7,...	2026-12-31T05:10:11Z	2026-12-31T05:51:14Z	success
+run (paired_conv-37, conventional_gpbo7_s4 conventional_gpbo7_pn_s4, conventional_gpbo7_s4, conve...	2026-12-31T05:24:37Z	2026-12-31T06:04:14Z	success
+run (paired_conv-41, conventional_random_filtered_s0 conventional_random_filtered_pn_s0, conventi...	2026-12-31T05:36:16Z	2026-12-31T05:52:19Z	success
+run (paired_conv-02, conventional_saasbo7_s1 conventional_saasbo7_pn_s1, conventional_saasbo7_s1,...	2026-12-31T05:10:12Z	2026-12-31T06:01:19Z	success
+run (paired_conv-11, conventional_gpbo7_cal_s2 conventional_gpbo7_cal_pn_s2, conventional_gpbo7_c...	2026-12-31T05:45:56Z	2026-12-31T06:04:04Z	success
+run (paired_conv-34, conventional_gpbo7_s1 conventional_gpbo7_pn_s1, conventional_gpbo7_s1, conve...	2026-12-31T05:35:51Z	2026-12-31T05:58:57Z	success
+run (paired_auto-06, vertical_gpbo7_score_s1 vertical_gpbo7_score_pn_s1, vertical_gpbo7_score_s1,...	2026-12-31T05:23:01Z	2026-12-31T06:17:03Z	success
+run (paired_conv-56, conventional_gpbo7_score_s7 conventional_gpbo7_score_pn_s7, conventional_gpb...	2026-12-31T05:10:22Z	2026-12-31T05:24:01Z	success
+run (paired_conv-40, conventional_gpbo7_s7 conventional_gpbo7_pn_s7, conventional_gpbo7_s7, conve...	2026-12-31T05:18:48Z	2026-12-31T05:44:47Z	success
+run (paired_auto-03, vertical_gpbo7_s2 vertical_gpbo7_pn_s2, vertical_gpbo7_s2, vertical_gpbo7_pn...	2026-12-31T05:28:17Z	2026-12-31T07:31:21Z	success
+run (paired_auto-04, vertical_gpbo7_s3 vertical_gpbo7_pn_s3, vertical_gpbo7_s3, vertical_gpbo7_pn...	2026-12-31T05:13:54Z	2026-12-31T07:45:25Z	success
+run (paired_conv-09, conventional_gpbo7_cal_s0 conventional_gpbo7_cal_pn_s0, conventional_gpbo7_c...	2026-12-31T05:43:20Z	2026-12-31T06:09:31Z	success
+run (paired_auto-05, vertical_gpbo7_score_s0 vertical_gpbo7_score_pn_s0, vertical_gpbo7_score_s0,...	2026-12-31T05:41:21Z	2026-12-31T06:22:01Z	success
+run (paired_conv-44, conventional_random_filtered_s3 conventional_random_filtered_pn_s3, conventi...	2026-12-31T05:12:30Z	2026-12-31T05:32:48Z	success
+run (paired_conv-53, conventional_gpbo7_score_s4 conventional_gpbo7_score_pn_s4, conventional_gpb...	2026-12-31T05:10:11Z	2026-12-31T05:27:07Z	success
+run (paired_conv-43, conventional_random_filtered_s2 conventional_random_filtered_pn_s2, conventi...	2026-12-31T05:10:11Z	2026-12-31T05:26:51Z	success
+run (paired_conv-47, conventional_random_filtered_s6 conventional_random_filtered_pn_s6, conventi...	2026-12-31T05:10:10Z	2026-12-31T05:27:51Z	success
+run (paired_conv-46, conventional_random_filtered_s5 conventional_random_filtered_pn_s5, conventi...	2026-12-31T05:27:15Z	2026-12-31T05:46:26Z	success
+run (paired_auto-01, vertical_gpbo7_s0 vertical_gpbo7_pn_s0, vertical_gpbo7_s0, vertical_gpbo7_pn...	2026-12-31T05:11:37Z	2026-12-31T06:40:04Z	success
+run (paired_conv-49, conventional_gpbo7_score_s0 conventional_gpbo7_score_pn_s0, conventional_gpb...	2026-12-31T05:22:35Z	2026-12-31T05:46:10Z	success
+run (paired_conv-48, conventional_random_filtered_s7 conventional_random_filtered_pn_s7, conventi...	2026-12-31T05:10:10Z	2026-12-31T05:28:11Z	success
+run (paired_auto-08, vertical_gpbo7_score_s3 vertical_gpbo7_score_pn_s3, vertical_gpbo7_score_s3,...	2026-12-31T05:10:10Z	2026-12-31T05:59:12Z	success
+run (paired_conv-52, conventional_gpbo7_score_s3 conventional_gpbo7_score_pn_s3, conventional_gpb...	2026-12-31T05:39:09Z	2026-12-31T06:03:14Z	success
+run (paired_conv-45, conventional_random_filtered_s4 conventional_random_filtered_pn_s4, conventi...	2026-12-31T05:32:55Z	2026-12-31T05:54:56Z	success
+run (paired_conv-55, conventional_gpbo7_score_s6 conventional_gpbo7_score_pn_s6, conventional_gpb...	2026-12-31T05:42:47Z	2026-12-31T05:52:23Z	success
+run (paired_auto-02, vertical_gpbo7_s1 vertical_gpbo7_pn_s1, vertical_gpbo7_s1, vertical_gpbo7_pn...	2026-12-31T05:26:50Z	2026-12-31T07:30:33Z	success
+run (paired_conv-51, conventional_gpbo7_score_s2 conventional_gpbo7_score_pn_s2, conventional_gpb...	2026-12-31T05:23:01Z	2026-12-31T05:41:46Z	success
+run (paired_conv-50, conventional_gpbo7_score_s1 conventional_gpbo7_score_pn_s1, conventional_gpb...	2026-12-31T05:27:58Z	2026-12-31T05:45:50Z	success
+run (paired_auto-07, vertical_gpbo7_score_s2 vertical_gpbo7_score_pn_s2, vertical_gpbo7_score_s2,...	2026-12-31T05:42:39Z	2026-12-31T06:43:38Z	success
+run (paired_conv-10, conventional_gpbo7_cal_s1 conventional_gpbo7_cal_pn_s1, conventional_gpbo7_c...	2026-12-31T05:45:46Z	2026-12-31T06:11:53Z	success
+run (paired_conv-54, conventional_gpbo7_score_s5 conventional_gpbo7_score_pn_s5, conventional_gpb...	2026-12-31T05:40:09Z	2026-12-31T05:59:07Z	success
+run (paired_conv-42, conventional_random_filtered_s1 conventional_random_filtered_pn_s1, conventi...	2026-12-31T05:46:11Z	2026-12-31T05:58:15Z	success
+run (paired_conv-38, conventional_gpbo7_s5 conventional_gpbo7_pn_s5, conventional_gpbo7_s5, conve...	2026-12-31T05:43:42Z	2026-12-31T06:19:55Z	success
+run (paired_auto-12, vertical_gpbo7_ei_s3 vertical_gpbo7_ei_pn_s3, vertical_gpbo7_ei_s3, vertical...	2026-12-31T05:46:17Z	2026-12-31T06:47:17Z	success
+run (paired_auto-10, vertical_gpbo7_ei_s1 vertical_gpbo7_ei_pn_s1, vertical_gpbo7_ei_s1, vertical...	2026-12-31T05:51:21Z	2026-12-31T07:00:03Z	success
+run (paired_auto-09, vertical_gpbo7_ei_s0 vertical_gpbo7_ei_pn_s0, vertical_gpbo7_ei_s0, vertical...	2026-12-31T05:53:14Z	2026-12-31T06:46:10Z	success
+run (paired_auto-14, vertical_random_filtered_s1 vertical_random_filtered_pn_s1, vertical_random_...	2026-12-31T05:46:33Z	2026-12-31T06:24:32Z	success
+run (paired_auto-11, vertical_gpbo7_ei_s2 vertical_gpbo7_ei_pn_s2, vertical_gpbo7_ei_s2, vertical...	2026-12-31T05:47:49Z	2026-12-31T06:49:20Z	success
+run (paired_auto-16, vertical_random_filtered_s3 vertical_random_filtered_pn_s3, vertical_random_...	2026-12-31T05:52:25Z	2026-12-31T06:29:16Z	success
+run (paired_auto-15, vertical_random_filtered_s2 vertical_random_filtered_pn_s2, vertical_random_...	2026-12-31T05:52:30Z	2026-12-31T06:31:35Z	success
+run (cutcheck-01, vertical_gpbo7_s0_cf vertical_gpbo7_s0_nf, vertical_gpbo7_s0_cf, vertical_gpbo7...	2026-12-31T05:55:04Z	2026-12-31T07:29:07Z	success
+run (cutcheck-02, vertical_gpbo7_cal_s0_d240_cf vertical_gpbo7_cal_s0_d240_nf, vertical_gpbo7_cal...	2026-12-31T05:54:12Z	2026-12-31T06:40:39Z	success
+run (paired_auto-13, vertical_random_filtered_s0 vertical_random_filtered_pn_s0, vertical_random_...	2026-12-31T05:55:14Z	2026-12-31T06:39:12Z	success
+collect	2026-12-31T07:45:32Z	2026-12-31T07:45:38Z	success

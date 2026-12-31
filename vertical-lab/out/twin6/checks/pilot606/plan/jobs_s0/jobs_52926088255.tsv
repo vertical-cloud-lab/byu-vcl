@@ -1,0 +1,11 @@
+plan	2026-12-31T07:47:39Z	2026-12-31T07:48:24Z	success
+tests	2026-12-31T07:47:33Z	2026-12-31T07:47:33Z	skipped
+run (paired_auto_slow-04, vertical_bofn7_s3_d240 vertical_bofn7_pn_s3_d240, vertical_bofn7_s3_d24...	2026-12-31T07:48:31Z	2026-12-31T08:22:27Z	success
+run (paired_auto_slow-01, vertical_bofn7_s0_d240 vertical_bofn7_pn_s0_d240, vertical_bofn7_s0_d24...	2026-12-31T07:48:46Z	2026-12-31T08:13:12Z	success
+run (paired_auto_slow-02, vertical_bofn7_s1_d240 vertical_bofn7_pn_s1_d240, vertical_bofn7_s1_d24...	2026-12-31T07:48:31Z	2026-12-31T08:43:53Z	success
+run (paired_auto_slow-03, vertical_bofn7_s2_d240 vertical_bofn7_pn_s2_d240, vertical_bofn7_s2_d24...	2026-12-31T07:48:33Z	2026-12-31T08:34:17Z	success
+run (paired_auto_slow-05, vertical_gpbo7_cal_s0_d240 vertical_gpbo7_cal_pn_s0_d240, vertical_gpbo...	2026-12-31T07:48:32Z	2026-12-31T08:14:22Z	success
+run (paired_auto_slow-08, vertical_gpbo7_cal_s3_d240 vertical_gpbo7_cal_pn_s3_d240, vertical_gpbo...	2026-12-31T07:48:31Z	2026-12-31T08:43:31Z	failure
+run (paired_auto_slow-07, vertical_gpbo7_cal_s2_d240 vertical_gpbo7_cal_pn_s2_d240, vertical_gpbo...	2026-12-31T07:48:31Z	2026-12-31T08:13:57Z	success
+run (paired_auto_slow-06, vertical_gpbo7_cal_s1_d240 vertical_gpbo7_cal_pn_s1_d240, vertical_gpbo...	2026-12-31T07:48:31Z	2026-12-31T08:17:43Z	success
+collect	2026-12-31T08:44:01Z	2026-12-31T08:44:06Z	success

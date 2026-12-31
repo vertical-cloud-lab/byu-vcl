@@ -16,8 +16,8 @@ S0 = HERE.parent
 NOTE = {
     "random_filtered": "**fault 2**: both variants drew from a region without the mineral-burden cap; fixed, so "
                        "these rows no longer describe the arm",
-    "gpbo7": "fault 5: CPU high by up to 16 % (the cut's fallback); B and R unaffected",
-    "gpbo7_score": "fault 5: CPU high (the cut's fallback); B and R unaffected",
+    "gpbo7": "fault 5: CPU high, by 16 % in the one pair measured (the cut's fallback); B and R from BoTorch's path either way",
+    "gpbo7_score": "fault 5: CPU high (the cut's fallback); B and R from BoTorch's path either way",
     ("conventional", "bofn7"): "fault 3: the old-noise run of seed 2 raised at day 322, so 7 pairs",
 }
 
@@ -58,9 +58,10 @@ def main():
           "+0.575]). The automated lab's differences are small (B within ±0.03 for every planner).", "",
           "## 2. The speed cut", "",
           "[`../slow/cutcheck_s0.md`](../slow/cutcheck_s0.md): each pair ran in one job on one CPU model. "
-          "`gpbo7_cal` 0.44 against 0.77 CPU-h (-43 %), the same tested designs, B and R; `gpbo7` 1.49 against 1.28 "
-          "(+16 %), because the cut never engaged for it (fault 5, fixed). It really saves time for the fully "
-          "Bayesian planners, and is worth keeping on.", "",
+          "`gpbo7_cal` to day 240 (the pair's length) 0.44 against 0.77 CPU-h (-43 %), the same tested designs, B "
+          "and R; `gpbo7` over a year 1.49 against 1.28 (+16 %), because the cut never engaged for it (fault 5, "
+          "fixed). One pair each. It really saves time for the fully Bayesian planners, at least to day 240, and is "
+          "worth keeping on; the late days, where most of their CPU falls, are still to be checked.", "",
           "## 3. The pilot on days and dollars to T90 (looked at after the fact; old noise handling)", "",
           "[`pilot_bofn_t90_s0.md`](pilot_bofn_t90_s0.md): BOFN minus standard BO, automated lab -3 days [-27, +20] "
           "and +$36k [-57, +128]; conventional lab +11 days [-7, +29] and +$30k [-6, +65]. No BOFN advantage on the "

@@ -6,22 +6,34 @@ used so far against the 285 approved.
 
 **Year 1, a run.** Stage 0 ran every arm with the code stage 2 would run (the noise fixes, round 8's engine, the
 speed cut, two runs a hosted runner), so its measured CPU is the price where it ran the whole year: the mean over its
-seeds of the new noise handling (``noise=fixed``), the range its lowest to its highest run. Corrections and gaps:
+seeds of the new noise handling (``noise=fixed``), the range a 90 % t-interval of that mean (one run: half to twice
+it). Where stage 0 did not run the whole year the range is a judgment range, given with its reasons below; it is not
+an interval. Corrections and gaps:
 
 * ``gpbo7`` and ``gpbo7_score``: stage 0's runs carry the speed cut's fallback (fault 5, stage0/faults/faults_s0.md),
-  measured at +16 % for ``gpbo7`` on one CPU; the price divides by 1.16, the high end is the slowest measured run.
-* Automated ``gpbo7_cal``, ``bofn7`` and ``bofn7_noreuse`` ran to day 240 in stage 0. Days 241 to 365 are the
-  pilot's own CPU for those days (mean over its seeds, ``cpu606.json``) times a ratio: for ``bofn7`` (no speed cut)
-  stage 0's CPU to day 240 over the pilot's, the range the pilot's own spread of 365-day over 240-day CPU; for
-  ``gpbo7_cal`` (the cut saves more as the data grow) a range from stage 0's ratio to day 240 (0.44, no further
-  saving: the high end) to the ratio the pilot's ``vertical_gpbo7_cal_s6`` measured over days 358 to 365 with the cut
-  (0.95 CPU-h against the pilot's 5.54 mean for those days: the low end), the price their geometric mean.
+  measured at +16 % in one automated ``gpbo7`` pair on one CPU (``stage0/slow/cutcheck_s0.json``) and applied to both
+  labs and both planners; the price and the low end divide by it, the high end does not.
+* Automated ``gpbo7_cal``, ``bofn7`` and ``bofn7_noreuse`` ran to day 240 in stage 0, and days 241 to 365 hold 96 to
+  97 % of their year's CPU in the pilot. Those days are the pilot's own CPU for them (mean over its seeds,
+  ``cpu606.json``) times a ratio. Stage 0's CPU to day 240 was about half the pilot's, for planners with the cut and
+  without it (automated ``gpbo7``, no cut: 1.79 against 3.52 CPU-h a year), and that drop is not traced (both
+  workflows ran one thread), so nothing says it lasts past day 240. So:
+  - ``bofn7`` (no cut): the price uses stage 0's ratio to day 240 (its mean run over the pilot's), the low end its
+    lowest run's ratio, and the high end its highest run's, at least 1, the pilot's own late days (the drop does not
+    last).
+  - ``bofn7_noreuse`` (one run): its own ratio for the price, and ``bofn7``'s range.
+  - ``gpbo7_cal`` (the cut saves more as the data grow): the low end is the ratio of the pilot's seed 6's days 358 to
+    365 with the cut (0.95 CPU-h) to the other seven seeds' mean for the same days without it (5.54): a ratio across
+    seeds, not one seed's. The high end is the cut's own saving measured to day 240 on one CPU (0.57,
+    ``cutcheck_s0.json``), with no drop. The price is their geometric mean. The late-day base includes seed 6 (52.8
+    CPU-h, the costliest, finished in stage 0 and so missing from ``cpu606.json``): its run's CPU less the other
+    seeds' mean to day 240.
 * Automated ``saasbo7`` never ran in the automated lab: the plan's basis, 2.0 times ``gpbo7_cal`` (a NUTS refit of all
   four models), low end 1.6 times (stage 0's conventional ratio of the two).
 * ``pkgfn3_ga``: stage 0's runs printed nothing (fault 1), so they are not a price. The fixed code's check runs
   (stage0/faults/fault1/runs/, one seed, with the diagnostic log on a shared runner) are: the conventional lab's year
-  is its price; in the automated lab it reached day 240 at 0.77 times ``bofn7``'s CPU, and round 6f put pKGFN at
-  1.4-1.5 times BOFN late in the year, so ``bofn7``'s price, the range 0.77 times its low to twice its high.
+  is its price; in the automated lab it reached day 240 at about 0.76 times ``bofn7``'s CPU, and round 6f put pKGFN
+  at 1.4-1.5 times BOFN late in the year, so ``bofn7``'s price, the range that ratio times its low to twice its high.
 * ``random_uniform`` was not in stage 0: the pilot's measured year.
 
 **Stages.** As the plan has them (``totals606.stages``): the full version is stage 2 (every method but the authors'
@@ -33,7 +45,11 @@ of its own.
 **Wall time.** Hosted: stage 0 ran up to 57 jobs at once (five dispatches, 2026-12-31), two runs a job, so a stage
 takes at least its CPU-hours over 2 x 40 to 2 x 57 run slots, and at least its longest run, chained in 5-hour jobs
 (each link a re-dispatch). ORC: one batch job a run, so its longest run, if the cluster runs them all at once, plus
-the queue. Everything is simulated.
+the queue. In the split (runs over 20 CPU-h on ORC), the hosted side is the hosted runs' own CPU.
+
+**Used so far.** Stage 0's runs' own CPU (their rows), and the hosted jobs' time from the five dispatches' job lists
+(``jobs_s0/``, from the GitHub API: each job's start and end), each job holding one runner of 4 vCPUs on 2 cores.
+Everything is simulated.
 """
 import json
 import lzma
@@ -51,8 +67,11 @@ import totals606 as TT                                    # noqa: E402
 
 LABS = ("vertical", "conventional")
 LAB = {"vertical": "automated", "conventional": "conventional"}
-CUT_FALLBACK = 1.16                                       # fault 5: gpbo7's measured cost of the cut's fallback
-CAL_LATE_RATIO = 0.95 / 5.54                              # s6's days 358-365 with the cut / the pilot's mean uncut
+CUT = {x["planner"]: x["cf"]["cpu_s"] / x["nf"]["cpu_s"]          # with the cut over without, one pair each
+       for x in json.loads((PILOT / "stage0" / "slow" / "cutcheck_s0.json").read_text())}
+CUT_FALLBACK = CUT["gpbo7"]                               # fault 5: gpbo7's cost of the cut's fallback (1.16)
+CAL_CUT_240 = CUT["gpbo7_cal"]                            # gpbo7_cal's saving from the cut to day 240 (0.57)
+CAL_LATE_RATIO = 0.95 / 5.54                              # seed 6's days 358-365 with the cut / the other seeds' uncut
 HOSTED_SLOTS = (2 * 40, 2 * 57)                           # run slots: jobs at once x two runs a job
 JOB_H = 5.0                                               # a hosted job's CPU-hours before it saves and stops
 
@@ -96,6 +115,40 @@ def pilot_days(lab, arm):
     return rows
 
 
+def pilot_late(lab, arm):
+    """The pilot's mean CPU-hours over days 241 to 365 and to day 240, and its runs' year totals, with any run
+    ``cpu606.json`` lacks (the pilot's ``vertical_gpbo7_cal_s6``, finished in stage 0) from its row's CPU less the
+    other runs' mean to day 240."""
+    P = pilot_days(lab, arm)
+    p240 = float(np.mean([d[:241].sum() for d in P])) / 3600
+    late = [float(d[241:].sum()) / 3600 for d in P]
+    tot = [float(d.sum()) / 3600 for d in P]
+    have = {k for k in json.loads((HERE / "cpu606.json").read_text())}
+    for rd in sorted((PILOT / "results" / "runs").glob(f"{lab}_{arm}_s*")):
+        if rd.name in have or not rd.name[len(f"{lab}_{arm}_s"):].isdigit():
+            continue
+        rec = rd / f"{rd.name}.rec.json"
+        if rec.exists():
+            h = (json.loads(rec.read_text()).get("cpu_run_s") or 0.0) / 3600
+            late.append(h - p240)
+            tot.append(h)
+    return p240, float(np.mean(late)), tot
+
+
+def runner_hours():
+    """Hosted runner-hours of the five dispatches (``jobs_s0/``: job name, start, end, outcome)."""
+    from datetime import datetime
+    h, n = 0.0, 0
+    for p in sorted((HERE / "jobs_s0").glob("jobs_*.tsv")):
+        for line in p.read_text().splitlines():
+            x = line.split("\t")
+            if len(x) >= 3 and x[1] and x[2]:
+                a, b = (datetime.fromisoformat(t.replace("Z", "+00:00")) for t in x[1:3])
+                h += (b - a).total_seconds() / 3600
+                n += 1
+    return h, n
+
+
 def _tci(x):
     """90 % t-interval of a mean (a run's price); one run: half to twice it."""
     x = np.asarray(x, float)
@@ -135,34 +188,38 @@ def year1(S, lab, arm):
         lo, hi = _tci(m)
         if arm in ("gpbo7", "gpbo7_score"):
             return (float(np.mean(m)) / CUT_FALLBACK, lo / CUT_FALLBACK, hi, max(m),
-                    f"stage 0, {len(m)} runs, less the cut's fallback (/1.16; high end not)")
+                    f"stage 0, {len(m)} runs, less the cut's fallback (/{CUT_FALLBACK:.2f}, one automated `gpbo7` "
+                    f"pair; high end not)")
         return float(np.mean(m)), lo, hi, max(m), f"stage 0, {len(m)} run{'s' if len(m) > 1 else ''}"
     m240 = S.get((lab, arm, "fixed", 240))
     if m240 and lab == "vertical":
         ref = "bofn7" if arm == "bofn7_noreuse" else arm
-        P = pilot_days(lab, ref)
-        p240 = float(np.mean([d[:241].sum() for d in P])) / 3600
-        plate = float(np.mean([d[241:].sum() for d in P])) / 3600
-        spread = max(d.sum() for d in P) / float(np.mean([d.sum() for d in P]))     # a run's high over the mean
+        p240, plate, tot = pilot_late(lab, ref)
+        spread = max(tot) / float(np.mean(tot))                 # a run's high over the mean
         s240 = float(np.mean(m240))
         if arm == "gpbo7_cal":
-            r_hi, r_lo = s240 / p240, CAL_LATE_RATIO
+            r_lo, r_hi = CAL_LATE_RATIO, max(s240 / p240, CAL_CUT_240)
             r = math.sqrt(r_hi * r_lo)
             price = s240 + r * plate
             return (price, s240 + r_lo * plate, s240 + r_hi * plate, (s240 + r_hi * plate) * spread,
-                    f"stage 0 to day 240 ({len(m240)} runs), then the pilot's days 241-365 x{r:.2f} (x{r_lo:.2f} "
-                    f"to x{r_hi:.2f}: how much more the cut saves late)")
-        rs = [x / p240 for x in m240]
+                    f"stage 0 to day 240 ({len(m240)} runs), then the pilot's days 241-365 ({len(tot)} seeds, "
+                    f"{plate:.1f} CPU-h) x{r:.2f}; range x{r_lo:.2f} (the cut late, across seeds) to x{r_hi:.2f} "
+                    f"(the cut's saving to day 240 only)")
+        b_rs = [x / p240 for x in S[(lab, "bofn7", "fixed", 240)]]
         r = s240 / p240
         price = s240 + r * plate
-        if arm == "bofn7_noreuse":                      # one run: up to `bofn7`'s own price (the plan's basis)
-            b = year1(S, lab, "bofn7")
-            return (price, price, max(price, b[0]), max(price, b[0]) * spread,
-                    f"stage 0 to day 240 (1 run), then the pilot's `bofn7` days 241-365 x{r:.2f}; high end "
-                    f"`bofn7`'s price (the same models)")
-        return (price, s240 + min(rs) * plate, s240 + max(rs) * plate, price * spread,
+        r_top = max(1.0, max(b_rs))
+        lo, hi = s240 + min(b_rs) * plate, s240 + r_top * plate
+        if arm == "bofn7_noreuse":
+            return (price, min(lo, price), hi, hi * spread,
+                    f"stage 0 to day 240 (1 run), then the pilot's `bofn7` days 241-365 x{r:.2f}; range "
+                    f"`bofn7`'s lowest ratio, x{min(b_rs):.2f}, to x{r_top:.2f} (its highest, or the pilot's late "
+                    f"days)")
+        return (price, lo, hi, hi * spread,
                 f"stage 0 to day 240 ({len(m240)} run{'s' if len(m240) > 1 else ''}), then the pilot's days 241-365 "
-                f"x{r:.2f} (x{min(rs):.2f} to x{max(rs):.2f}, stage 0's runs against the pilot's to day 240)")
+                f"({plate:.1f} CPU-h) x{r:.2f}, stage 0 over the pilot to day 240; range x{min(b_rs):.2f} to "
+                f"x{r_top:.2f} (its lowest and highest runs, and at least x1, the pilot's late days: the drop not "
+                f"lasting)")
     P = pilot_days(lab, arm)
     if P:
         t = [d.sum() / 3600 for d in P]
@@ -266,18 +323,24 @@ def main():
         lng = s_["longest_hi"]
         links = math.ceil(lng / JOB_H)
         host_long = max(y[3] for k, y in Y1.items() if where(y[3]) == "hosted")
+        host_bulk = sum(x["hosted"] for x in V) / HOSTED_SLOTS[0]
+        hl = math.ceil(host_long / JOB_H)
         L.append(f"| {label} | {s_['h']:,.0f} ({s_['lo']:,.0f} to {s_['hi']:,.0f}) | the bulk in {bulk[0]:.0f} to "
                  f"{bulk[1]:.0f} h; the longest run {lng:.0f} CPU-h, {links} links of 5 h: {_days(lng)} | "
-                 f"hosted {_days(max(host_long, bulk[1]))} ({math.ceil(host_long / JOB_H)} link{"s" if math.ceil(host_long / JOB_H) > 1 else ""} at most); ORC's "
-                 f"longest about {lng:.0f} h plus the queue | about {lng:.0f} h ({lng / 24:.1f} days) plus the "
-                 f"queue |")
+                 f"hosted: its own {sum(x['hosted'] for x in V):,.0f} CPU-h in about {host_bulk:.0f} h, its longest "
+                 f"run {host_long:.0f} CPU-h ({hl} link{'s' if hl > 1 else ''}): {_days(max(host_long, host_bulk))}; "
+                 f"ORC's longest about {lng:.0f} h plus the queue | about {lng:.0f} h ({lng / 24:.1f} days) plus "
+                 f"the queue |")
     s0, n0 = all_s0_cpu()
-    L += ["", f"**Stage 0's own CPU** (every run, the crash to its last record): {s0:.1f} CPU-h over {n0} runs.", ""]
+    rh, nj = runner_hours()
+    L += ["", f"**Stage 0's own CPU** (every run, the crash to its last record): {s0:.1f} CPU-h over {n0} runs. "
+          f"**Hosted jobs' time**, the five dispatches (`jobs_s0/`, the MS&T level's included): {rh:.1f} "
+          f"runner-hours over {nj} jobs, each a runner of 4 vCPUs on 2 cores ({2 * rh:.0f} core-hours).", ""]
     (HERE / "costs_s0.md").write_text("\n".join(L) + "\n")
     (HERE / "costs_s0.json").write_text(json.dumps(dict(
         year1={f"{k[0]}|{k[1]}": dict(h=v[0], lo=v[1], hi=v[2], run_hi=v[3], basis=v[4], where=where(v[3]))
                for k, v in Y1.items()},
-        stages=res, summary=summary, stage0_cpu_h=s0, stage0_runs=n0), indent=1) + "\n")
+        stages=res, summary=summary, stage0_cpu_h=s0, stage0_runs=n0, runner_hours=rh, jobs=nj), indent=1) + "\n")
     print("\n".join(L))
 
 

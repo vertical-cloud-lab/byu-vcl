@@ -1,0 +1,31 @@
+plan	2026-12-31T05:05:54Z	2026-12-31T05:06:43Z	success
+run (tiered_k1_s0-19)	2026-12-31T05:06:51Z	2026-12-31T05:24:30Z	success
+run (tiered_k0.5_s0-19)	2026-12-31T05:06:51Z	2026-12-31T05:18:41Z	success
+run (tiered_k0_s0-19)	2026-12-31T05:07:07Z	2026-12-31T05:22:55Z	success
+run (ei_k0_s0-19)	2026-12-31T05:06:52Z	2026-12-31T05:13:48Z	success
+run (saasbo_k0_s0-19)	2026-12-31T05:06:52Z	2026-12-31T06:24:05Z	success
+run (ei_k1_s0-19)	2026-12-31T05:06:52Z	2026-12-31T05:11:30Z	success
+run (ei_k0.5_s0-19)	2026-12-31T05:06:56Z	2026-12-31T05:12:23Z	success
+run (eifn_k1_s0-19)	2026-12-31T05:06:52Z	2026-12-31T05:27:49Z	success
+run (eifn_k0_s0-19)	2026-12-31T05:06:51Z	2026-12-31T05:22:27Z	success
+run (bofn_reuse_k0_s0-10)	2026-12-31T05:06:47Z	2026-12-31T06:01:11Z	success
+run (bofn_reuse_k0.5_s11-19)	2026-12-31T05:06:52Z	2026-12-31T06:20:18Z	success
+run (eifn_k0.5_s0-19)	2026-12-31T05:06:51Z	2026-12-31T05:22:54Z	success
+run (saasbo_k0.5_s0-19)	2026-12-31T05:06:52Z	2026-12-31T06:20:19Z	success
+run (pkgfn_twin_k0_s0-7)	2026-12-31T05:06:52Z	2026-12-31T07:29:45Z	success
+run (bofn_reuse_k0_s11-19)	2026-12-31T05:07:06Z	2026-12-31T05:55:37Z	success
+run (pkgfn_twin_k0.5_s8-11)	2026-12-31T05:06:52Z	2026-12-31T05:55:07Z	success
+run (pkgfn_twin_k0.5_s0-3)	2026-12-31T05:06:55Z	2026-12-31T06:04:38Z	success
+run (pkgfn_twin_k0_s8-15)	2026-12-31T05:06:52Z	2026-12-31T07:28:15Z	success
+run (pkgfn_twin_k0_s16-19)	2026-12-31T05:07:02Z	2026-12-31T06:03:03Z	success
+run (bofn_reuse_k0.5_s0-10)	2026-12-31T05:06:56Z	2026-12-31T06:10:10Z	success
+run (saasbo_k1_s0-19)	2026-12-31T05:06:51Z	2026-12-31T06:07:29Z	success
+run (pkgfn_twin_k0.5_s12-15)	2026-12-31T05:06:52Z	2026-12-31T06:44:18Z	success
+run (pkgfn_twin_k1_s0-3)	2026-12-31T05:06:51Z	2026-12-31T05:53:07Z	success
+run (pkgfn_twin_k1_s4-7)	2026-12-31T05:06:48Z	2026-12-31T06:45:43Z	success
+run (pkgfn_twin_k0.5_s4-7)	2026-12-31T05:06:51Z	2026-12-31T06:11:53Z	success
+run (pkgfn_twin_k1_s8-11)	2026-12-31T05:06:50Z	2026-12-31T05:57:34Z	success
+run (pkgfn_twin_k1_s16-19)	2026-12-31T05:06:52Z	2026-12-31T06:23:58Z	success
+run (pkgfn_twin_k0.5_s16-19)	2026-12-31T05:07:00Z	2026-12-31T06:01:45Z	success
+run (pkgfn_twin_k1_s12-15)	2026-12-31T05:06:59Z	2026-12-31T06:11:30Z	success
+collect	2026-12-31T07:29:52Z	2026-12-31T07:31:17Z	success

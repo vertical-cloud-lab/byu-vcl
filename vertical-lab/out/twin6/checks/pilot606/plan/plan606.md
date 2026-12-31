@@ -23,8 +23,9 @@ ORC job starts. Everything is simulated.
 >
 > 6. **Stage 0's faults fixed and stage 2 re-priced, 2026-12-31, after stage 0 and the MS&T level ran** (section 9,
 >    *Re-priced from stage 0*; [`../stage0/faults/faults_s0.md`](../stage0/faults/faults_s0.md)). Stage 2 is now about
->    1,642 CPU-h in full or 991 cheaper, from stage 0's measured CPU, with the authors' pKGFN on a line of
->    its own. About 168 of the 285 approved CPU-hours are used.
+>    1,737 CPU-h in full (907 to 3,329) or 1,055 cheaper (530 to 1,662), from stage 0's measured CPU, with the
+>    authors' pKGFN on a line of its own; most of it is extrapolated past day 240. About 170 of the 285 approved
+>    CPU-hours are used counting the runs' CPU, about 185 counting the hosted runners' time.
 >
 > Before these changes, sections 6 and 7 were as in commit `633ce6f`.
 
@@ -478,6 +479,8 @@ counted yet:
   one) and kept every pick it was checked on, though mostly on small data. Most of automated `gpbo7_cal`'s and SAASBO's
   CPU is in their last 65 days, so their year-1 runs (33 and an estimated 67 CPU-h each, most of stage 2's ORC share)
   could fall several-fold. Stage 0's `cutcheck` group measures it over a whole run before any price counts on it.
+  *(2026-12-31: it did so for `gpbo7`, where the cut never engaged, and for `gpbo7_cal` only to day 240; see
+  *Re-priced from stage 0*.)*
 - **The pin.** These prices are unpinned (the pilot's pin took no effect). A conventional-lab run costs the same
   pinned (measured), but the automated lab's late decisions are large matrix products that run 2 to 5 times slower
   pinned. Stage 2's automated share is about 3,500 of its 4,076 (conventional 576), so pinning it would bring stage 2
@@ -689,28 +692,34 @@ the code stage 2 would run (the noise fixes, round 8's engine, the speed cut, tw
 ran a whole year its CPU is the price. The earlier prices in this section, from the pilot, are kept for the record.
 Everything is simulated.
 
-**CPU-hours used so far, against the 285 approved** (2026-12-31, about 10:00 UTC):
+**CPU-hours used so far, against the 285 approved** (2026-12-31, about 10:40 UTC). Two ways to count, since the
+approval doesn't say which: the runs' own CPU, as Sterling's count of the rows does, or the hosted runners' time, each
+job holding a runner of 4 vCPUs on 2 cores, which takes in tests, setup and idle time.
 
-| What | CPU-h | Source |
-|---|---|---|
-| Stage 0 on hosted runners: the runs' own CPU (180 runs; the crash to its last record) | 93.2 | `../stage0/results/runs/` |
-| The MS&T level on hosted runners: the runs' own CPU (317 runs) | 26.2 | `../msnt/results/`, files added in 72d57f9 |
-| Hosted runners' time for those five dispatches | 80.2 runner-hours (2 cores each) | the runs' job times |
-| **Hosted, as Sterling counts it** (the runs, tests, setup and one lost machine) | **about 145** | his note on PR 606 |
-| Earlier sessions' runners (to 05:05 UTC 17.2, of which about 7 for the MS&T level; 06:30 session 1.6) | 18.8 | this section, *Stage 0* |
-| This session's checks of the fixes (the reruns of faults 1 to 3, the filter replays, two capped `random_filtered` runs, tests) | about 4 | `../stage0/faults/` |
-| **Total** | **about 168 of 285** | about 117 left |
+| What | The runs' CPU | Runner time | Source |
+|---|---|---|---|
+| Stage 0 on hosted runners (180 runs; the crash to its last record) | 93.2 | | `../stage0/results/runs/` |
+| The MS&T level on hosted runners (317 runs) | 26.2 | | `../msnt/results/`, files added in 72d57f9 |
+| **The five hosted dispatches, as Sterling counts them** (the rows' CPU, about 125, plus his allowance for tests, setup and one lost machine; the unit is his) | **about 145** | | his note on PR 606 |
+| The five hosted dispatches' runner time: 80.2 runner-hours over 141 jobs, 2 cores each | | **160 core-hours** | [`jobs_s0/`](jobs_s0/) (the GitHub API's job start and end times), `reprice_s0.py` |
+| Earlier sessions' runners (to 05:05 UTC 17.2, of which about 7 for the MS&T level; 06:30 session 1.6) | 18.8 | 18.8 | this section, *Stage 0* |
+| This session's checks of the fixes (the reruns of faults 1 to 3, the filter replays, two capped `random_filtered` runs, checkpoint scans, tests) | about 5.5 | about 4.5 (2.2 hours on 2 cores) | `../stage0/faults/` |
+| **Total** | **about 170 of 285** (about 115 left) | **about 185 of 285** (about 100 left) | |
 
-**A run, year 1, re-priced** (CPU-h a run, mean; the range bounds the mean; *estimated* where stage 0 didn't run the
-year):
+Sterling's 145 may already include the MS&T runs the earlier session ran (his 32 CPU-h for the MS&T level against
+the 26.2 on hosted runners here), so the first total may be about 6 high.
+
+**A run, year 1, re-priced** (CPU-h a run, mean; for measured prices the range is a 90 % interval of the mean, for
+*extrapolated* and *estimated* ones a judgment range whose reasons `reprice_s0.py` gives; revised at about 10:40 UTC
+after the independent review):
 
 | Method | Automated lab | Conventional lab | Basis |
 |---|---|---|---|
 | standard BO (`gpbo7`) | 1.5 (1.3 to 2.1) | 0.34 | stage 0, less the cut's fallback (fault 5) |
-| standard BO, calibrated (`gpbo7_cal`) | 9.3 (6.0 to 14.7), *extrapolated* | 0.43 | automated: stage 0 to day 240, then the pilot's late days times the cut's saving |
-| SAASBO | 18.6 (9.6 to 29.4), *estimated* | 0.68 | automated: 1.6 to 2 times `gpbo7_cal` |
-| BOFN with powder reuse | 16.8 (7.6 to 25.2), *extrapolated* | 0.60 | automated: stage 0 to day 240, then the pilot's late days |
-| BOFN without reuse | 9.0 (9.0 to 16.8), *extrapolated* | 0.37 | one run each |
+| standard BO, calibrated (`gpbo7_cal`) | 11.3 (6.4 to 20.3), *extrapolated* | 0.43 | automated: stage 0 to day 240, then the pilot's late days (8 seeds) times 0.17 (the cut's saving late, a ratio across seeds) to 0.57 (its saving to day 240 only) |
+| SAASBO | 22.6 (10.2 to 40.6), *estimated* | 0.68 | automated: 1.6 to 2 times `gpbo7_cal` |
+| BOFN with powder reuse | 16.8 (7.6 to 25.2), *extrapolated* | 0.60 | automated: stage 0 to day 240, then the pilot's late days times stage 0's ratio to day 240 (0.71; its runs 0.31 to 1.08) |
+| BOFN without reuse | 9.0 (7.4 to 24.9), *extrapolated* | 0.37 | one run each; automated with BOFN's range |
 | pKGFN, the twin's own | 16.8 (5.8 to 50.3), *estimated* | 0.66, *one check run* | stage 0's runs printed nothing (fault 1); fault 1's check runs: conventional measured, automated as BOFN (its day-240 CPU 0.76 times BOFN's, round 6f's laws 1.4 to 1.5 times late) |
 | score only, EI | 0.67, 0.86 | 0.21, 0.29 | stage 0 |
 | feasible-only, uniform random | 0.58, 0.18 | 0.24, 0.15 | stage 0; uniform from the pilot |
@@ -721,16 +730,19 @@ The pilot's prices for a year in the automated lab were 33 (`gpbo7_cal`), 67 (SA
 CPU, more on the late days); the rest is not traced here: stage 0's automated `gpbo7`, which never took the cut,
 cost 1.8 CPU-h a year against the pilot's 3.5 for the same planner (its old-noise variant 1.8 too), on other runner
 CPUs and after stage 0's engine and job-script changes. The automated lab's `gpbo7_cal`, SAASBO, BOFN and pKGFN for days 241 to 365 are the least certain prices here: stage 0
-didn't run those days, and a check that would settle it (one automated `gpbo7_cal` and one `bofn7` carried on from
-their day-240 checkpoints, about 25 CPU-h) fits in what is left of the 285.
+didn't run those days, which hold 96 to 97 % of these planners' year in the pilot, so about 1,500 of the full
+version's 1,737 CPU-h are extrapolated. Stage 0's CPU to day 240 was about half the pilot's, with the cut and without
+it, and nothing says that drop lasts past day 240, so the high ends now allow for it not lasting. A check that would
+settle it (one automated `gpbo7_cal` and one `bofn7` carried on from their day-240 checkpoints, about 25 CPU-h) fits
+in what is left of the 285, and should come before the full price is relied on.
 
 **Stage 2, year 1, re-priced** (the authors' pKGFN is a line of its own, below; both versions keep standard BO and
 both random searches in every lab):
 
 | Version | What | Runs | CPU-h | Range | Hosted / ORC (runs over 20 CPU-h at their high end on ORC) | Wall time |
 |---|---|---|---|---|---|---|
-| **Full** | 2, 2b and 2c as in *Stages* above: every method but the authors' pKGFN in both labs, 16 seeds; 32 in the conventional lab and 32 for the four main methods in the automated lab | 640 | **1,642** | 917 to 2,930 | 242 / 1,400 | hosted only: about 4 to 5 days (the longest run, an automated pKGFN at its high end, 59 CPU-h, is 12 chained 5-hour jobs); split: about 2 days hosted and 2.5 days on ORC plus the queue |
-| **Cheaper** | the core methods (both random searches, tiered, researcher-led, standard BO, SAASBO, BOFN with reuse), the same seeds | 400 | **991** | 520 to 1,482 | 154 / 837 | hosted only: about 3 to 5 days (longest: automated SAASBO at its high end, 53 CPU-h); split: about 1 to 2 days hosted and 2.2 days on ORC plus the queue |
+| **Full** | 2, 2b and 2c as in *Stages* above: every method but the authors' pKGFN in both labs, 16 seeds; 32 in the conventional lab and 32 for the four main methods in the automated lab | 640 | **1,737** | 907 to 3,329 | 242 / 1,496 | hosted only: about 5 to 8 days (the longest run, an automated pKGFN at its high end, 88 CPU-h, is 18 chained 5-hour jobs); split: about 1 day hosted, and on ORC the longest run, about 88 h (3.7 days), plus the queue |
+| **Cheaper** | the core methods (both random searches, tiered, researcher-led, standard BO, SAASBO, BOFN with reuse), the same seeds | 400 | **1,055** | 530 to 1,662 | 154 / 901 | hosted only: about 4 to 6 days (longest: automated SAASBO at its high end, 68 CPU-h, 14 links); split: about 1 day hosted, and about 68 h (2.8 days) on ORC plus the queue |
 
 Before stage 0, stage 2 was priced at 4,076 CPU-h with the authors' pKGFN (about 3,670 without it; the cheaper
 version's stage 2 about 2,070), from the pilot's CPU, uncut. Hosted wall time assumes 40 to 57 jobs at once (stage 0
@@ -768,7 +780,7 @@ were approved on 2026-12-30):
    planners.
 4. Which version: recommended (about 19,100 CPU-h, mostly ORC) or cheaper (about 3,800). Stage 2 alone is about
    4,100. **Re-priced from stage 0 on 2026-12-31** (section 9, *Re-priced from stage 0*): stage 2 is about
-   1,642 CPU-h in full (917 to 2,930) or 991 cheaper (520 to 1,482),
+   1,737 CPU-h in full (907 to 3,329) or 1,055 cheaper (530 to 1,662), most of it extrapolated past day 240,
    without the authors' pKGFN, which is priced on its own line; stages 3 to 5 are still at the pilot's prices.
 5. **New:** the pin for stage 2 and later. Unpinned, a run's rows depend on its runner's CPU model but each
    comparison is across seeds anyway; pinned, every row repeats on any CPU, at about 3 times the automated lab's CPU
@@ -776,9 +788,11 @@ were approved on 2026-12-30):
 6. **New:** the speed cut (`fast=1`) for stage 2 and later, once stage 0's `cutcheck` runs confirm it over a full
    year. It kept the picks in all 31 decisions it was checked on (5 at day 359, 26 in short runs on small data) and
    could take most of the cost out of the automated lab's slow planners. **Checked on 2026-12-31**
-   ([`../stage0/slow/cutcheck_s0.md`](../stage0/slow/cutcheck_s0.md)): over a whole run on one CPU model, the same
-   tested designs, B and R with and without it; `gpbo7_cal` 43 % cheaper to day 240. It never engaged for `gpbo7` and
-   `gpbo7_score` and cost them up to 16 %; they now stay on BoTorch's own path (fault 5). Recommended: keep it on.
+   ([`../stage0/slow/cutcheck_s0.md`](../stage0/slow/cutcheck_s0.md)): one pair each on one CPU model. Where the cut
+   engaged, `gpbo7_cal` to day 240, it was 43 % cheaper with the same tested designs, B and R; days 241 to 365, where
+   most of that planner's CPU falls, were not checked. In the year-long `gpbo7` pair it never engaged, and the
+   fallback cost 16 % in that pair; `gpbo7` and `gpbo7_score` now stay on BoTorch's own path (fault 5). Recommended:
+   keep it on, and check it late in the year in the 25 CPU-h continuation above.
 7. The authors' pKGFN at the MS&T level: all 60 runs (850 to 2,700 CPU-h on ORC) or a 3-seed spot check at κ = 1
    (about 90).
 8. Whether a capped GP may be used past year 1 in the automated lab.

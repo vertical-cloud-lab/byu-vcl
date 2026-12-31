@@ -10,7 +10,9 @@ intervals, exact sign-flip p-values).
 
 **In brief, all 600 runs.**
 
-- **Spend to T90, the main measure here: BOFN with powder reuse is ahead of standard BO at every κ.** It reaches T90
+- **Spend to T90, the plan's main measure since the pilot: BOFN with powder reuse is ahead of standard BO at every
+  κ.** This level's own rule 1 (below) names B, the talk's measure, and its summary led with B until review 2 (the
+  earlier status block says so), so read spend to T90 here as chosen after some of these runs were seen. It reaches T90
   by $100k in 17, 11 and 15 of 20 seeds at κ = 0, 0.5 and 1, against Ax's 0, 6 and 10, and its restricted mean spend
   to T90 is lower by $29.4k (21.2 to 37.6; p = 1.5e-5), $20.7k (11.4 to 30.1; p = 0.0015) and $26.2k (11.5 to 41.0;
   p = 0.007).
@@ -19,7 +21,10 @@ intervals, exact sign-flip p-values).
   The gap narrows as κ grows, where the CALPHAD screen misses more of the cracking.
 - **Reuse matters where the screen is informative.** BOFN without reuse (ablation) reaches T90 in 12, 7 and 15 of 20
   (with reuse 17, 11 and 15) and is $19.2k, $9.6k and $25.8k ahead of Ax on spend to T90 (intervals clear of zero
-  at every κ).
+  at every κ). Directly, reuse minus no reuse, paired by seed: spend to T90 -$10.2k (-18.8 to -1.6; p = 0.055),
+  -$11.1k (-18.1 to -4.1; p = 0.013) and -$0.4k (-5.6 to +4.8; p = 0.90) at κ = 0, 0.5 and 1, and B at $100k +10.0,
+  +7.9 and +1.7 points ([`analysis/reuse_t90.txt`](analysis/reuse_t90.txt), added after the independent review). So
+  reuse helps at κ = 0 and 0.5 and makes no difference at κ = 1.
 - **The other model-based methods are not ahead of Ax.** Plain EI (ablation) is within $5k of Ax on spend to T90 at
   every κ. SAASBO is behind on B at $100k by 9.5, 15.7 and 18.4 points. The hand-written pKGFN stand-in (not the
   authors' method) is level to behind: -5.4, -4.7 and -0.1 points, T90 in 2, 2 and 5 of 20.

@@ -61,7 +61,8 @@ def main():
                   "(`jobs_s0.py`, `cutcheck`). One seed a planner: a measurement, not an interval. Everything is "
                   "simulated.", "",
                   "| Planner | Days | CPU model | CPU-h with the cuts / without | Ratio | B: with / without | "
-                  "R: with / without | Tested designs the same, in order | fast606 calls: cut / fell back / checked |",
+                  "R: with / without | Tested designs the same, in order | fast606 calls: cut / fell back / BoTorch's path "
+                  "run beside it (first calls and checks) / checked |",
                   "|---|---|---|---|---|---|---|---|---|"]
     for pol, base in PAIRS:
         H = 240.0 if base.endswith("_d240") else 365.0
@@ -72,7 +73,8 @@ def main():
                  f"{cf['cpu_s'] / 3600:.2f} / {nf['cpu_s'] / 3600:.2f} | {cf['cpu_s'] / nf['cpu_s']:.2f} | "
                  f"{cf['B']:.4f} / {nf['B']:.4f} | {cf['R']:.4f} / {nf['R']:.4f} | "
                  f"{'yes' if same else 'no'} ({cf['n_tested']} / {nf['n_tested']}) | "
-                 f"{f.get('fast', 0):,} / {f.get('fallback', 0):,} / {f.get('slow', 0):,} |")
+                 f"{f.get('fast', 0):,} / {f.get('fallback', 0):,} / {f.get('slow', 0):,} / "
+                 f"{f.get('checked', 0):,} |")
         segs = []
         for a, b in zip(cf["segs"], nf["segs"]):
             segs.append(dict(days=f"{a['from_day']:g}-{a['to_day']:g} / {b['from_day']:g}-{b['to_day']:g}",
@@ -85,10 +87,13 @@ def main():
     g, c = out[0], out[1]
     L += ["", "**Reading.** Within each pair the CPU model is the same, so the runners' differing CPUs do not explain "
           "the difference. `gpbo7_cal` (a fully Bayesian porosity model) takes the cut on every call and saves "
-          f"{1 - c['cf']['cpu_s'] / c['nf']['cpu_s']:.0%} of its CPU, with the same tested designs, B and R. "
+          f"{1 - c['cf']['cpu_s'] / c['nf']['cpu_s']:.0%} of its CPU to day 240, the pair's length, with the same "
+          "tested designs, B and R; days 241 to 365, where most of its CPU falls in a year, were not checked. "
           "`gpbo7` (MAP models only) never takes it: every call raised inside the cut and fell back to BoTorch's own "
           "path, 8 candidates a call instead of the 256 it is scored in without the cuts, so the cut cost it "
-          f"{g['cf']['cpu_s'] / g['nf']['cpu_s'] - 1:.0%} more CPU, again with the same designs, B and R. "
+          f"{g['cf']['cpu_s'] / g['nf']['cpu_s'] - 1:.0%} more CPU in this one pair, with the same designs, B and R "
+          "over the year. The fallback scores 8 candidates a call instead of 256, which can move the last bits, so "
+          "other runs' picks are not guaranteed to match exactly, only to come from the same method. "
           "The same held across stage 0: `gpbo7` and `gpbo7_score` took the cut on 0 calls in every run, `gpbo7_cal` "
           "and `saasbo7` on every call (`saasbo7`'s checks sent 20 acquisitions BoTorch's way). Fixed on "
           "2026-12-31: the cut is now given only to acquisitions with a fully Bayesian model "
