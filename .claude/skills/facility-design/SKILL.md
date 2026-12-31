@@ -20,7 +20,7 @@ Copy this into the round's tracking note and tick it off:
 - [ ] 2. Update the single source (layout file, models), never an output by hand
 - [ ] 3. Regenerate every output from it; search the rest for the old state
 - [ ] 4. Run every check; record numbers, not just pass/fail
-- [ ] 5. Write the round note: what changed, what each point became, what's open
+- [ ] 5. Write the round note, a page or two: decisions needed first, then changes, then what's open
 ```
 
 ### 1. Start from real equipment and constraints
@@ -65,6 +65,9 @@ Turn each requirement and each vague comment into a check with a threshold and a
 
 ### 4. Make each round reviewable
 
+- Size the round for the meeting that reviews it. Put the decisions you need from people first, then what
+  changed, then what's open, and link the detail instead of pasting it. Change only what the feedback or a
+  failed check calls for; list anything else you would change as a proposal.
 - Give reviewers fixed handles: numbered items, a grid on the plan, chapters and a running clock on a video.
   Feedback can then point at an item or a timestamp, and you can find the exact frame it means.
 - Show what changed: before-and-after views of the same spot from the same viewpoint, and a list of what
