@@ -1,0 +1,28 @@
+05:14:33 start tiered kappa=1 seed=8 budget=100000 host_cpu='AMD EPYC 9V74 80-Core Processor' pid=2414
+05:14:33 tiered k1 s8 it  1 full  $   6440 best -0.0336 logNEI -3.70 bound 1/3 0.5s
+05:14:34 tiered k1 s8 it  2 full  $  10640 best 0.2203 logNEI -4.21 bound 3/3 0.5s
+05:14:35 tiered k1 s8 it  3 full  $  14840 best 0.2203 logNEI -4.47 bound 3/3 0.8s
+05:14:36 tiered k1 s8 it  4 full  $  19040 best 0.2203 logNEI -4.43 bound 2/3 0.9s
+05:14:37 tiered k1 s8 it  5 reuse $  21740 best 0.2203 logNEI -5.63 bound 1/2 1.1s
+05:14:38 tiered k1 s8 it  6 full  $  25940 best 0.2203 logNEI -5.72 bound 3/3 1.1s
+05:14:39 tiered k1 s8 it  7 full  $  30140 best 0.2203 logNEI -7.13 bound 3/3 1.1s
+05:14:40 tiered k1 s8 it  8 full  $  34340 best 0.2203 logNEI -7.27 bound 3/3 1.4s
+05:14:42 tiered k1 s8 it  9 reuse $  37040 best 0.2203 logNEI -7.76 bound 1/2 1.4s
+05:14:43 tiered k1 s8 it 10 full  $  41240 best 0.2203 logNEI -5.80 bound 1/3 1.7s
+05:14:45 tiered k1 s8 it 11 reuse $  43940 best 0.2203 logNEI -6.33 bound 1/2 1.4s
+05:14:47 tiered k1 s8 it 12 reuse $  46640 best 0.2203 logNEI -7.12 bound 2/2 1.8s
+05:14:48 tiered k1 s8 it 13 reuse $  49340 best 0.2203 logNEI -7.25 bound 1/2 1.7s
+05:14:50 tiered k1 s8 it 14 reuse $  52040 best 0.2203 logNEI -7.51 bound 2/2 1.6s
+05:14:52 tiered k1 s8 it 15 full  $  56240 best 0.3259 logNEI -9.91 bound 2/3 1.8s
+05:14:54 tiered k1 s8 it 16 full  $  60440 best 0.3343 logNEI -4.65 bound 2/3 1.9s
+05:14:56 tiered k1 s8 it 17 full  $  64640 best 0.3343 logNEI -6.58 bound 2/3 2.1s
+05:14:58 tiered k1 s8 it 18 full  $  68840 best 0.3343 logNEI -6.82 bound 1/3 2.0s
+05:15:00 tiered k1 s8 it 19 reuse $  71540 best 0.3343 logNEI -7.15 bound 2/2 2.1s
+05:15:02 tiered k1 s8 it 20 full  $  75740 best 0.4285 logNEI -7.74 bound 1/3 2.3s
+05:15:05 tiered k1 s8 it 21 full  $  79940 best 0.4285 logNEI -4.24 bound 1/3 2.7s
+05:15:08 tiered k1 s8 it 22 full  $  84140 best 0.4304 logNEI -5.07 bound 1/3 3.5s
+05:15:12 tiered k1 s8 it 23 full  $  88340 best 0.4566 logNEI -5.66 bound 1/3 3.8s
+05:15:16 tiered k1 s8 it 24 reuse $  91040 best 0.4566 logNEI -5.81 bound 1/2 3.9s
+05:15:20 tiered k1 s8 it 25 full  $  95240 best 0.4566 logNEI -6.61 bound 0/3 3.5s
+05:15:22 tiered k1 s8 it 26 reuse $  97940 best 0.4566 logNEI -7.00 bound 0/2 2.8s
+05:15:22 done tiered kappa=1 seed=8: final best 0.4566 spent $97940 cpu 49.7s wall 49.7s

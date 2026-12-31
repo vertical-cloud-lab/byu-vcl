@@ -1,0 +1,46 @@
+{
+ "status": "done",
+ "day": 240,
+ "timing": {
+  "wall_seconds": 2632.3,
+  "cpu_seconds": 2780.3,
+  "loadavg_start": [
+   1.22,
+   1.51,
+   1.8
+  ],
+  "loadavg_end": [
+   1.31,
+   1.36,
+   1.56
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 0.0,
+    "cpu_seconds": 995.0,
+    "wall_seconds": 949.3,
+    "to_day": 189.0
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 189.0,
+    "cpu_seconds": 1058.5,
+    "wall_seconds": 1019.9,
+    "to_day": 220.0
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 220.0,
+    "cpu_seconds": 726.8,
+    "wall_seconds": 663.1,
+    "to_day": 240.0
+   }
+  ]
+ },
+ "VmPeak_MB": 4878.1,
+ "VmSize_MB": 4746.3,
+ "VmHWM_MB": 4099.2,
+ "VmRSS_MB": 3968.8
+}

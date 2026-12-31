@@ -1,0 +1,53 @@
+{
+ "status": "done",
+ "day": 240,
+ "timing": {
+  "wall_seconds": 962.5,
+  "cpu_seconds": 1075.1,
+  "loadavg_start": [
+   2.64,
+   2.58,
+   1.59
+  ],
+  "loadavg_end": [
+   1.84,
+   2.4,
+   1.74
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 0.0,
+    "cpu_seconds": 357.4,
+    "wall_seconds": 333.6,
+    "to_day": 191.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 191.0,
+    "cpu_seconds": 235.4,
+    "wall_seconds": 216.8,
+    "to_day": 211.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 211.0,
+    "cpu_seconds": 246.8,
+    "wall_seconds": 210.9,
+    "to_day": 227.0
+   },
+   {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "from_day": 227.0,
+    "cpu_seconds": 235.5,
+    "wall_seconds": 201.2,
+    "to_day": 240.0
+   }
+  ]
+ },
+ "VmPeak_MB": 4451.4,
+ "VmSize_MB": 4135.4,
+ "VmHWM_MB": 3646.8,
+ "VmRSS_MB": 3332.0
+}

@@ -1,0 +1,9 @@
+vertical_random_filtered_s3: fresh; stop at 4.5 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [365], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'off'}
+confirm day 300 flaime_al: 734 (same lot), 498 (same lot), 815 (same lot)
+confirm day 330 flaime_al: 1085 (same lot), 978 (same lot), 1006 (same lot)
+vertical_random_filtered_s3: day 362: address space 2055.1 MB of the 3418.0 MB cap (over 0.6); saved (26907392 bytes, 2008 s in this process) and carried on in a fresh one (restart 1)
+vertical_random_filtered_s3: resuming from out/twin6/checks/pilot606/stage0/runs/vertical_random_filtered_s3/vertical_random_filtered_s3.ckpt.xz; stop at 4.5 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 1); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [365], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'off'}
+flaime_al best_new 0.8160286306382192 tested 357
+onr_cu best_new 0.0 tested 66
+written vertical_random_filtered_s3 cpu_run_s 2071.1 hook 187.2 {'VmPeak_MB': 1742.5, 'VmSize_MB': 1678.5, 'VmHWM_MB': 1231.1, 'VmRSS_MB': 1167.3}
+vertical_random_filtered_s3: kept the finished state at day 365 (27584892 bytes)

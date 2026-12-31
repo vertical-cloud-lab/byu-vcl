@@ -1,0 +1,20 @@
+05:08:13 skip /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s0.json (exists)
+05:08:48 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s1.json cpu 32.2s wall 32.2s
+05:09:26 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s2.json cpu 35.0s wall 35.0s
+05:10:02 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s3.json cpu 33.3s wall 33.3s
+05:10:39 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s4.json cpu 33.9s wall 33.9s
+05:11:05 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s5.json cpu 21.9s wall 21.9s
+05:11:44 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s6.json cpu 36.3s wall 36.3s
+05:12:14 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s7.json cpu 27.1s wall 27.1s
+05:12:52 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s8.json cpu 34.5s wall 34.5s
+05:13:26 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s9.json cpu 31.5s wall 31.5s
+05:13:59 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s10.json cpu 30.3s wall 30.3s
+05:14:32 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s11.json cpu 30.4s wall 30.4s
+05:15:03 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s12.json cpu 28.5s wall 28.6s
+05:15:34 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s13.json cpu 28.3s wall 28.3s
+05:15:56 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s14.json cpu 18.4s wall 18.5s
+05:16:27 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s15.json cpu 29.3s wall 29.3s
+05:16:55 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s16.json cpu 25.0s wall 25.0s
+05:17:23 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s17.json cpu 25.6s wall 25.6s
+05:18:04 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s18.json cpu 37.9s wall 37.9s
+05:18:37 done /home/runner/work/_temp/out/tiered_k0.5_s0-19/results/k0.5/tiered_s19.json cpu 29.6s wall 29.6s

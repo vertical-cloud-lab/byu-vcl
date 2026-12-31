@@ -1,0 +1,256 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 6757.1,
+  "cpu_seconds": 6756.3,
+  "loadavg_start": [
+   2.17,
+   2.1,
+   2.02
+  ],
+  "loadavg_end": [
+   2.17,
+   2.1,
+   2.02
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 0.0,
+    "cpu_seconds": 163.4,
+    "wall_seconds": 163.5,
+    "to_day": 120.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 120.0,
+    "cpu_seconds": 218.6,
+    "wall_seconds": 218.6,
+    "to_day": 167.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 167.0,
+    "cpu_seconds": 224.1,
+    "wall_seconds": 224.1,
+    "to_day": 191.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 191.0,
+    "cpu_seconds": 579.3,
+    "wall_seconds": 579.3,
+    "to_day": 237.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 237.0,
+    "cpu_seconds": 92.1,
+    "wall_seconds": 92.1,
+    "to_day": 240.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 240.0,
+    "cpu_seconds": 216.9,
+    "wall_seconds": 216.9,
+    "to_day": 250.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 250.0,
+    "cpu_seconds": 297.9,
+    "wall_seconds": 297.9,
+    "to_day": 266.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 266.0,
+    "cpu_seconds": 103.8,
+    "wall_seconds": 103.8,
+    "to_day": 272.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 272.0,
+    "cpu_seconds": 99.5,
+    "wall_seconds": 99.6,
+    "to_day": 277.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 277.0,
+    "cpu_seconds": 213.6,
+    "wall_seconds": 213.7,
+    "to_day": 282.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 282.0,
+    "cpu_seconds": 134.8,
+    "wall_seconds": 134.9,
+    "to_day": 286.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 286.0,
+    "cpu_seconds": 159.1,
+    "wall_seconds": 159.1,
+    "to_day": 292.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 292.0,
+    "cpu_seconds": 149.0,
+    "wall_seconds": 149.1,
+    "to_day": 297.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 297.0,
+    "cpu_seconds": 140.4,
+    "wall_seconds": 140.4,
+    "to_day": 301.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 301.0,
+    "cpu_seconds": 152.3,
+    "wall_seconds": 152.3,
+    "to_day": 304.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 304.0,
+    "cpu_seconds": 166.0,
+    "wall_seconds": 166.0,
+    "to_day": 308.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 308.0,
+    "cpu_seconds": 146.2,
+    "wall_seconds": 146.2,
+    "to_day": 312.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 312.0,
+    "cpu_seconds": 156.4,
+    "wall_seconds": 156.5,
+    "to_day": 317.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 317.0,
+    "cpu_seconds": 220.3,
+    "wall_seconds": 220.3,
+    "to_day": 320.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 320.0,
+    "cpu_seconds": 181.2,
+    "wall_seconds": 181.3,
+    "to_day": 324.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 324.0,
+    "cpu_seconds": 296.9,
+    "wall_seconds": 296.9,
+    "to_day": 329.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 329.0,
+    "cpu_seconds": 317.1,
+    "wall_seconds": 317.1,
+    "to_day": 332.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 332.0,
+    "cpu_seconds": 209.4,
+    "wall_seconds": 209.4,
+    "to_day": 336.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 336.0,
+    "cpu_seconds": 200.0,
+    "wall_seconds": 200.0,
+    "to_day": 339.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 339.0,
+    "cpu_seconds": 200.4,
+    "wall_seconds": 200.4,
+    "to_day": 342.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 342.0,
+    "cpu_seconds": 258.3,
+    "wall_seconds": 258.3,
+    "to_day": 346.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 346.0,
+    "cpu_seconds": 249.6,
+    "wall_seconds": 249.7,
+    "to_day": 350.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 350.0,
+    "cpu_seconds": 201.4,
+    "wall_seconds": 201.4,
+    "to_day": 354.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 354.0,
+    "cpu_seconds": 225.2,
+    "wall_seconds": 225.2,
+    "to_day": 356.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 356.0,
+    "cpu_seconds": 220.1,
+    "wall_seconds": 220.1,
+    "to_day": 359.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 359.0,
+    "cpu_seconds": 262.1,
+    "wall_seconds": 262.1,
+    "to_day": 362.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 362.0,
+    "cpu_seconds": 300.7,
+    "wall_seconds": 300.7,
+    "to_day": 365.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 365.0,
+    "cpu_seconds": 0.2,
+    "wall_seconds": 0.2,
+    "to_day": 365.0
+   }
+  ]
+ },
+ "VmPeak_MB": 1588.1,
+ "VmSize_MB": 1524.1,
+ "VmHWM_MB": 1041.0,
+ "VmRSS_MB": 977.2
+}

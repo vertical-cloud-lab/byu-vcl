@@ -1,0 +1,39 @@
+{
+ "status": "done",
+ "day": 240,
+ "timing": {
+  "wall_seconds": 1308.4,
+  "cpu_seconds": 1308.3,
+  "loadavg_start": [
+   1.92,
+   1.03,
+   0.43
+  ],
+  "loadavg_end": [
+   1.0,
+   1.28,
+   1.25
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 0.0,
+    "cpu_seconds": 141.6,
+    "wall_seconds": 141.6,
+    "to_day": 120.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 120.0,
+    "cpu_seconds": 1166.7,
+    "wall_seconds": 1166.8,
+    "to_day": 240.0
+   }
+  ]
+ },
+ "VmPeak_MB": 1634.9,
+ "VmSize_MB": 1566.8,
+ "VmHWM_MB": 1125.2,
+ "VmRSS_MB": 1056.9
+}

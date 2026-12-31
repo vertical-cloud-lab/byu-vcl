@@ -1,0 +1,20 @@
+05:08:45 skip /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s0.json (exists)
+05:08:56 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s1.json cpu 7.8s wall 7.8s
+05:09:07 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s2.json cpu 8.7s wall 8.7s
+05:09:18 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s3.json cpu 8.6s wall 8.6s
+05:09:28 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s4.json cpu 7.5s wall 7.5s
+05:09:39 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s5.json cpu 8.3s wall 8.3s
+05:09:51 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s6.json cpu 8.9s wall 8.9s
+05:10:00 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s7.json cpu 7.0s wall 7.0s
+05:10:10 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s8.json cpu 6.9s wall 6.9s
+05:10:21 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s9.json cpu 8.4s wall 8.4s
+05:10:32 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s10.json cpu 8.5s wall 8.5s
+05:10:44 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s11.json cpu 9.3s wall 9.3s
+05:10:56 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s12.json cpu 9.4s wall 9.4s
+05:11:07 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s13.json cpu 8.9s wall 8.9s
+05:11:19 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s14.json cpu 8.7s wall 8.7s
+05:11:30 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s15.json cpu 8.7s wall 8.7s
+05:11:42 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s16.json cpu 9.0s wall 9.0s
+05:11:54 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s17.json cpu 9.1s wall 9.1s
+05:12:05 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s18.json cpu 8.9s wall 8.9s
+05:12:17 done /home/runner/work/_temp/out/ei_k0.5_s0-19/results/k0.5/ei_s19.json cpu 9.5s wall 9.5s

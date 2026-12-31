@@ -1,0 +1,2 @@
+vertical_bofn7_s1_d240 skip
+vertical_bofn7_pn_s1_d240 skip

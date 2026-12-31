@@ -1,0 +1,6 @@
+conventional_random_filtered_pn_s3: fresh; stop at 4.5 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'pilot', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'off'}
+confirm day 270 flaime_al: 169 (same lot), 148 (same lot), 102 (same lot)
+confirm day 300 flaime_al: 192 (same lot), 180 (new lot), 187 (same lot)
+flaime_al best_new 0.639411426231336 tested 26
+onr_cu best_new 0.0 tested 2
+written conventional_random_filtered_pn_s3 cpu_run_s 1074.1 hook 48.4 {'VmPeak_MB': 1469.7, 'VmSize_MB': 1405.7, 'VmHWM_MB': 954.2, 'VmRSS_MB': 890.5}

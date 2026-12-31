@@ -1,0 +1,15 @@
+vertical_tiered_s0_scrhalf: fresh; stop at 4.5 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1, screen half (arms_s0-2)', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [120, 240, 365], 'save_every': 1.0, 'screen': 'half', 'pin_late': False, 'fast': True, 'pin': 'off'}
+proxy_s0 flaime_al s0: day 63.542: 1 start designs read, no fit yet (needs 3)
+vertical_tiered_s0_scrhalf: kept the state at day 120 (7037104 bytes)
+proxy_s0 onr_cu s0: day 123.583: 1 start designs read, no fit yet (needs 3)
+proxy_s0 onr_cu s0: day 193.5: 2 start designs read, no fit yet (needs 3)
+vertical_tiered_s0_scrhalf: kept the state at day 240 (7273132 bytes)
+proxy_s0 onr_cu s0: day 249.458: 3 start designs read, fitted (alpha 1, leave-one-out rmse 182.3 MPa) {"b0":198.288,"k":{"Ni":-0.8481,"Al":9.3186,"Fe":12.2516,"Mn":2.4481},"designs":[0,1,2]}
+confirm day 300 flaime_al: 715 (same lot), 661 (same lot), 78 (same lot)
+proxy_s0 onr_cu s0: day 302.833: 4 start designs read, fitted (alpha 1, leave-one-out rmse 157.1 MPa) {"b0":155.19,"k":{"Ni":-0.0387,"Al":8.3427,"Fe":18.3138,"Mn":5.6664},"designs":[0,1,2,3]}
+proxy_s0 onr_cu s0: day 326.958: 5 start designs read, fitted (alpha 1, leave-one-out rmse 135.3 MPa) {"b0":148.938,"k":{"Ni":0.1037,"Al":8.8423,"Fe":17.7081,"Mn":6.1213,"Nb":-14.4007},"designs":[0,1,2,3,5]}
+confirm day 330 flaime_al: 896 (same lot), 840 (same lot), 633 (same lot)
+flaime_al best_new 0.619900452106642 tested 73
+onr_cu best_new 0.434156195150055 tested 9
+written vertical_tiered_s0_scrhalf cpu_run_s 808.6 hook 54.4 {'VmPeak_MB': 1622.6, 'VmSize_MB': 1558.6, 'VmHWM_MB': 1088.9, 'VmRSS_MB': 1025.3}
+vertical_tiered_s0_scrhalf: kept the finished state at day 365 (8345212 bytes)

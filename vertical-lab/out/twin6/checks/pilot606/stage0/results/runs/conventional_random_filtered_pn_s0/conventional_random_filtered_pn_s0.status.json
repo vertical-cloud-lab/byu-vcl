@@ -1,0 +1,46 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 810.0,
+  "cpu_seconds": 809.9,
+  "loadavg_start": [
+   2.2,
+   1.87,
+   1.05
+  ],
+  "loadavg_end": [
+   2.07,
+   2.05,
+   1.38
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "from_day": 0.0,
+    "cpu_seconds": 215.8,
+    "wall_seconds": 215.8,
+    "to_day": 120.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "from_day": 120.0,
+    "cpu_seconds": 281.7,
+    "wall_seconds": 281.8,
+    "to_day": 240.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "from_day": 240.0,
+    "cpu_seconds": 312.4,
+    "wall_seconds": 312.4,
+    "to_day": 365.0
+   }
+  ]
+ },
+ "VmPeak_MB": 1553.5,
+ "VmSize_MB": 1489.5,
+ "VmHWM_MB": 1031.8,
+ "VmRSS_MB": 968.0
+}

@@ -1,0 +1,20 @@
+05:08:34 skip /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s0.json (exists)
+05:12:19 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s1.json cpu 317.6s wall 221.9s
+05:16:13 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s2.json cpu 324.3s wall 227.3s
+05:20:18 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s3.json cpu 339.5s wall 237.3s
+05:24:22 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s4.json cpu 335.6s wall 235.9s
+05:28:24 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s5.json cpu 334.8s wall 235.1s
+05:32:22 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s6.json cpu 326.6s wall 230.8s
+05:36:12 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s7.json cpu 320.1s wall 222.4s
+05:40:03 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s8.json cpu 320.6s wall 223.9s
+05:44:04 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s9.json cpu 331.1s wall 233.9s
+05:47:55 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s10.json cpu 319.6s wall 223.1s
+05:51:59 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s11.json cpu 335.0s wall 237.7s
+05:55:55 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s12.json cpu 326.2s wall 228.4s
+05:59:51 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s13.json cpu 326.6s wall 228.3s
+06:04:05 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s14.json cpu 348.7s wall 247.1s
+06:08:07 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s15.json cpu 336.4s wall 235.0s
+06:12:03 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s16.json cpu 324.1s wall 227.2s
+06:15:56 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s17.json cpu 321.5s wall 225.4s
+06:20:03 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s18.json cpu 336.8s wall 240.2s
+06:23:57 done /home/runner/work/_temp/out/saasbo_k0_s0-19/results/k0/saasbo_s19.json cpu 323.3s wall 226.4s

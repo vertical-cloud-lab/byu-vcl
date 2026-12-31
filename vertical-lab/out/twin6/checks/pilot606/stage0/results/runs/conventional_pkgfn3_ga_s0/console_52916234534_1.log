@@ -1,0 +1,10 @@
+conventional_pkgfn3_ga_s0: fresh; stop at 4.5 h; memory restart at 0.6 of the cap (7812 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [120, 240, 365], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'off'}
+proxy_s0 flaime_al s0: day 81.542: 1 start designs read, no fit yet (needs 3)
+conventional_pkgfn3_ga_s0: kept the state at day 120 (8791400 bytes)
+conventional_pkgfn3_ga_s0: kept the state at day 240 (8911388 bytes)
+confirm day 270 flaime_al: 
+confirm day 300 flaime_al: 
+flaime_al best_new 0.0 tested 0
+onr_cu best_new 0.0 tested 0
+written conventional_pkgfn3_ga_s0 cpu_run_s 544.4 hook 0.2 {'VmPeak_MB': 1599.3, 'VmSize_MB': 1535.3, 'VmHWM_MB': 1072.0, 'VmRSS_MB': 1008.3}
+conventional_pkgfn3_ga_s0: kept the finished state at day 365 (8912044 bytes)

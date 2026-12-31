@@ -1,0 +1,20 @@
+05:08:47 skip /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s0.json (exists)
+05:09:32 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s1.json cpu 42.2s wall 42.2s
+05:10:18 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s2.json cpu 42.6s wall 42.6s
+05:10:59 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s3.json cpu 38.7s wall 38.7s
+05:11:48 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s4.json cpu 45.5s wall 45.5s
+05:12:36 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s5.json cpu 45.8s wall 45.8s
+05:13:24 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s6.json cpu 45.2s wall 45.2s
+05:14:07 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s7.json cpu 39.6s wall 39.7s
+05:14:47 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s8.json cpu 36.8s wall 36.8s
+05:15:13 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s9.json cpu 23.9s wall 23.9s
+05:15:56 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s10.json cpu 39.2s wall 39.2s
+05:16:41 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s11.json cpu 42.6s wall 42.7s
+05:17:17 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s12.json cpu 32.7s wall 32.7s
+05:18:01 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s13.json cpu 41.5s wall 41.5s
+05:18:55 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s14.json cpu 51.3s wall 51.3s
+05:19:40 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s15.json cpu 41.3s wall 41.3s
+05:20:23 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s16.json cpu 40.5s wall 40.5s
+05:21:07 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s17.json cpu 40.9s wall 40.9s
+05:22:03 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s18.json cpu 53.2s wall 53.2s
+05:22:50 done /home/runner/work/_temp/out/tiered_k0_s0-19/results/k0/tiered_s19.json cpu 43.4s wall 43.4s

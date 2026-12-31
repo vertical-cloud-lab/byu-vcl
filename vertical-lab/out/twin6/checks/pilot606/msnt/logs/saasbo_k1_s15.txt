@@ -1,0 +1,25 @@
+05:52:27 start saasbo kappa=1 seed=15 budget=100000 host_cpu='AMD EPYC 9V74 80-Core Processor' pid=3238
+05:52:35 saasbo k1 s15 it  1 $   4210 y -0.2222 best -0.0223 logNEI -1.97 bound 5 fit 10.5s acq 1.3s
+05:52:41 saasbo k1 s15 it  2 $   8420 y -0.0804 best -0.0223 logNEI -3.01 bound 4 fit 7.3s acq 1.5s
+05:52:47 saasbo k1 s15 it  3 $  12630 y -0.0142 best -0.0142 logNEI -3.12 bound 5 fit 7.3s acq 1.5s
+05:52:54 saasbo k1 s15 it  4 $  16840 y -0.3379 best -0.0142 logNEI -3.34 bound 6 fit 7.5s acq 1.5s
+05:53:00 saasbo k1 s15 it  5 $  21050 y -0.0814 best -0.0142 logNEI -2.88 bound 4 fit 7.6s acq 1.6s
+05:53:07 saasbo k1 s15 it  6 $  25260 y -0.0875 best -0.0142 logNEI -3.25 bound 4 fit 7.8s acq 1.6s
+05:53:14 saasbo k1 s15 it  7 $  29470 y -0.0245 best -0.0142 logNEI -3.53 bound 5 fit 7.8s acq 1.7s
+05:53:20 saasbo k1 s15 it  8 $  33680 y -0.0275 best -0.0142 logNEI -3.87 bound 4 fit 7.8s acq 1.6s
+05:53:27 saasbo k1 s15 it  9 $  37880 y -0.0063 best -0.0063 logNEI -3.99 bound 6 fit 8.0s acq 1.5s
+05:53:34 saasbo k1 s15 it 10 $  42090 y -0.0618 best -0.0063 logNEI -3.74 bound 3 fit 8.0s acq 1.8s
+05:53:42 saasbo k1 s15 it 11 $  46300 y -0.0750 best -0.0063 logNEI -4.59 bound 6 fit 8.4s acq 1.7s
+05:53:49 saasbo k1 s15 it 12 $  50510 y -0.3068 best -0.0063 logNEI -4.23 bound 4 fit 8.9s acq 1.7s
+05:53:57 saasbo k1 s15 it 13 $  54720 y 0.1764 best 0.1764 logNEI -4.08 bound 4 fit 9.0s acq 1.8s
+05:54:04 saasbo k1 s15 it 14 $  58930 y -0.0171 best 0.1764 logNEI -3.70 bound 7 fit 9.2s acq 1.3s
+05:54:12 saasbo k1 s15 it 15 $  63140 y 0.1109 best 0.1764 logNEI -3.92 bound 7 fit 10.0s acq 1.5s
+05:54:20 saasbo k1 s15 it 16 $  67350 y 0.0481 best 0.1764 logNEI -4.38 bound 3 fit 9.2s acq 1.8s
+05:54:28 saasbo k1 s15 it 17 $  71550 y 0.0240 best 0.1764 logNEI -4.91 bound 7 fit 9.1s acq 1.4s
+05:54:36 saasbo k1 s15 it 18 $  75760 y 0.1021 best 0.1764 logNEI -5.43 bound 5 fit 9.1s acq 1.6s
+05:54:44 saasbo k1 s15 it 19 $  79960 y 0.0000 best 0.1764 logNEI -5.46 bound 7 fit 9.2s acq 1.4s
+05:54:52 saasbo k1 s15 it 20 $  84170 y 0.0414 best 0.1764 logNEI -5.72 bound 6 fit 9.2s acq 1.7s
+05:55:00 saasbo k1 s15 it 21 $  88370 y 0.0382 best 0.1764 logNEI -5.86 bound 6 fit 9.6s acq 1.6s
+05:55:08 saasbo k1 s15 it 22 $  92580 y 0.0777 best 0.1764 logNEI -6.41 bound 5 fit 9.9s acq 1.8s
+05:55:16 saasbo k1 s15 it 23 $  96790 y -0.0584 best 0.1764 logNEI -6.34 bound 6 fit 9.9s acq 1.7s
+05:55:16 done saasbo kappa=1 seed=15: final best 0.1764 spent $96790 cpu 237.0s wall 169.6s

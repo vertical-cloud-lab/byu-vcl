@@ -1,0 +1,20 @@
+05:08:41 skip /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s0.json (exists)
+05:09:24 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s1.json cpu 40.0s wall 40.0s
+05:10:07 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s2.json cpu 39.2s wall 39.2s
+05:10:50 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s3.json cpu 40.2s wall 40.2s
+05:11:30 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s4.json cpu 37.6s wall 37.6s
+05:12:17 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s5.json cpu 43.5s wall 43.5s
+05:12:58 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s6.json cpu 38.1s wall 38.1s
+05:13:40 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s7.json cpu 38.4s wall 38.4s
+05:14:25 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s8.json cpu 41.9s wall 41.9s
+05:15:09 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s9.json cpu 41.6s wall 41.6s
+05:15:52 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s10.json cpu 40.0s wall 40.0s
+05:16:38 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s11.json cpu 42.6s wall 42.6s
+05:17:24 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s12.json cpu 42.8s wall 42.8s
+05:18:08 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s13.json cpu 41.0s wall 41.0s
+05:18:55 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s14.json cpu 43.9s wall 43.9s
+05:19:37 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s15.json cpu 39.4s wall 39.5s
+05:20:15 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s16.json cpu 34.9s wall 34.9s
+05:20:57 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s17.json cpu 38.4s wall 38.4s
+05:21:38 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s18.json cpu 38.5s wall 38.5s
+05:22:24 done /home/runner/work/_temp/out/eifn_k0_s0-19/results/k0/eifn_s19.json cpu 42.5s wall 42.5s

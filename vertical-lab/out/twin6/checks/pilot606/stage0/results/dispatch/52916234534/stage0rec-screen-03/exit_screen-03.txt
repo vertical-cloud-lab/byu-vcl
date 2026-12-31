@@ -1,0 +1,2 @@
+conventional_tiered_s0_scrhalf 0
+conventional_tiered_s0_scrright 0

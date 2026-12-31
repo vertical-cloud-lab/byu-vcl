@@ -1,0 +1,50 @@
+{
+ "vertical_bofn7_noreuse_s0_d240": {
+  "status": "done"
+ },
+ "vertical_pkgfn3_ga_s0_d240": {
+  "status": "done"
+ },
+ "conventional_bofn7_noreuse_s0": {
+  "status": "done"
+ },
+ "conventional_pkgfn3_ga_s0": {
+  "status": "done"
+ },
+ "conventional_expert_s0": {
+  "status": "done"
+ },
+ "vertical_tiered_s0": {
+  "status": "done"
+ },
+ "conventional_tiered_s0": {
+  "status": "done"
+ },
+ "vertical_expert_s0": {
+  "status": "done"
+ },
+ "vertical_tiered_s0_scrhalf": {
+  "status": "done"
+ },
+ "vertical_tiered_s0_scrright": {
+  "status": "done"
+ },
+ "vertical_tiered_s0_scrwrong": {
+  "status": "done"
+ },
+ "vertical_tiered_s0_scrwrong_extreme": {
+  "status": "done"
+ },
+ "conventional_tiered_s0_scrhalf": {
+  "status": "done"
+ },
+ "conventional_tiered_s0_scrright": {
+  "status": "done"
+ },
+ "conventional_tiered_s0_scrwrong": {
+  "status": "done"
+ },
+ "conventional_tiered_s0_scrwrong_extreme": {
+  "status": "done"
+ }
+}

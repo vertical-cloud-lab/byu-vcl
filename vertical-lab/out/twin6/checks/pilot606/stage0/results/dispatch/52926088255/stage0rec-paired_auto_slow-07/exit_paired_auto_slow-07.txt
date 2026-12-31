@@ -1,0 +1,2 @@
+vertical_gpbo7_cal_s2_d240 0
+vertical_gpbo7_cal_pn_s2_d240 0

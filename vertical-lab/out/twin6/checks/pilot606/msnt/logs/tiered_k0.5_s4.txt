@@ -1,0 +1,25 @@
+05:10:05 start tiered kappa=0.5 seed=4 budget=100000 host_cpu='AMD EPYC 9V45 96-Core Processor' pid=2320
+05:10:06 tiered k0.5 s4 it  1 full  $   6440 best 0.0492 logNEI -5.70 bound 3/3 0.3s
+05:10:06 tiered k0.5 s4 it  2 full  $  10640 best 0.0492 logNEI -4.60 bound 3/3 0.5s
+05:10:07 tiered k0.5 s4 it  3 full  $  14840 best 0.0492 logNEI -4.36 bound 2/3 0.6s
+05:10:08 tiered k0.5 s4 it  4 full  $  19040 best 0.0492 logNEI -4.30 bound 3/3 0.7s
+05:10:08 tiered k0.5 s4 it  5 full  $  23240 best 0.1176 logNEI -4.94 bound 2/3 0.7s
+05:10:09 tiered k0.5 s4 it  6 full  $  27440 best 0.1176 logNEI -4.45 bound 3/3 0.7s
+05:10:10 tiered k0.5 s4 it  7 full  $  31640 best 0.1626 logNEI -3.80 bound 2/3 0.9s
+05:10:11 tiered k0.5 s4 it  8 full  $  35840 best 0.1626 logNEI -4.79 bound 1/3 1.0s
+05:10:12 tiered k0.5 s4 it  9 full  $  40040 best 0.2624 logNEI -5.39 bound 1/3 1.0s
+05:10:13 tiered k0.5 s4 it 10 full  $  44240 best 0.2729 logNEI -5.00 bound 0/3 1.2s
+05:10:15 tiered k0.5 s4 it 11 full  $  48440 best 0.2729 logNEI -4.77 bound 0/3 1.4s
+05:10:16 tiered k0.5 s4 it 12 full  $  52640 best 0.2729 logNEI -5.04 bound 0/3 1.7s
+05:10:18 tiered k0.5 s4 it 13 full  $  56840 best 0.2729 logNEI -5.16 bound 0/3 1.9s
+05:10:20 tiered k0.5 s4 it 14 full  $  61040 best 0.2729 logNEI -5.26 bound 0/3 2.0s
+05:10:22 tiered k0.5 s4 it 15 full  $  65240 best 0.2729 logNEI -5.69 bound 0/3 2.0s
+05:10:24 tiered k0.5 s4 it 16 full  $  69440 best 0.2729 logNEI -5.95 bound 1/3 1.9s
+05:10:26 tiered k0.5 s4 it 17 full  $  73640 best 0.2729 logNEI -6.58 bound 0/3 2.1s
+05:10:28 tiered k0.5 s4 it 18 full  $  77840 best 0.2729 logNEI -7.12 bound 0/3 2.0s
+05:10:30 tiered k0.5 s4 it 19 full  $  82040 best 0.2729 logNEI -7.28 bound 1/3 1.9s
+05:10:32 tiered k0.5 s4 it 20 full  $  86240 best 0.2729 logNEI -7.22 bound 0/3 2.2s
+05:10:35 tiered k0.5 s4 it 21 full  $  90440 best 0.2729 logNEI -7.36 bound 0/3 2.5s
+05:10:37 tiered k0.5 s4 it 22 full  $  94640 best 0.2729 logNEI -7.41 bound 0/3 2.4s
+05:10:39 tiered k0.5 s4 it 23 full  $  98840 best 0.2729 logNEI -7.86 bound 0/3 2.2s
+05:10:39 done tiered kappa=0.5 seed=4: final best 0.2729 spent $98840 cpu 33.9s wall 33.9s

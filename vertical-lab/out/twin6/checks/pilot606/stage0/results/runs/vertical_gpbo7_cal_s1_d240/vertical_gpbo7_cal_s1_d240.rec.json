@@ -1,0 +1,502 @@
+{
+ "name": "vertical_gpbo7_cal_s1_d240",
+ "cfg": {
+  "lab": "vertical",
+  "plan": "parallel",
+  "policy": "gpbo7_cal",
+  "stock": "generous",
+  "seed": 1,
+  "days": 1826,
+  "opts": {
+   "lab": "vertical",
+   "decisions": "nominal",
+   "atom": "derived",
+   "used": true,
+   "hpc": {
+    "scale": 64
+   },
+   "dec4": true,
+   "r6c": true,
+   "a7": "edge,lots,targets,ids,keyed,routes"
+  }
+ },
+ "switches": {
+  "a7": "edge,lots,targets,ids,keyed,routes",
+  "WARM_GENS": 25,
+  "CU_LIQUIDUS_CAP": true,
+  "REFIT_GROWTH_BY": {
+   "log_por": 0.05
+  },
+  "CU_CENSORED": false,
+  "confirm": {
+   "on": true,
+   "days": {
+    "flaime_al": [
+     300,
+     330
+    ]
+   },
+   "top_k": 3,
+   "quant": 0.1
+  },
+  "calphad7": "calphad7-1",
+  "DEFER_SIMS": true,
+  "BOFN7_RELEASE": true,
+  "noise": "fixed",
+  "rule": "part2",
+  "legacy": false,
+  "inday": true,
+  "keep": [
+   120,
+   240,
+   240
+  ],
+  "save_every": 1.0,
+  "screen": "pilot",
+  "pin_late": false,
+  "fast": true,
+  "pin": "off",
+  "cal": "log_por: FullyBayesianSingleTaskGP (Matern-5/2, BoTorch's dimension-scaled priors; hyperparameters sampled by NUTS, 128 warmup, 128 samples, thinning 8: 16 draws) in place of gpbo7's MAP SingleTaskGP; every other model gpbo7's. Chosen by next-30-day predictive checks on traced gpbo7 runs (out/twin6/checks/pilot606/calib/calib606.md)"
+ },
+ "rec": [
+  {
+   "flaime_al": {
+    "day": 120.0,
+    "best_true": 0.407,
+    "rows": {
+     "ys": 3,
+     "log_el": 3,
+     "log_por": 4,
+     "log_crack": 4
+    },
+    "n_new": 0,
+    "n_capped": 2,
+    "rule": "part2",
+    "rec_v0": null,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   },
+   "onr_cu": {
+    "day": 120.0,
+    "best_true": 0.3118,
+    "rows": {
+     "ys": 1,
+     "log_el": 1,
+     "log_rate": 1,
+     "log_por": 9,
+     "log_crack": 9
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 150.0,
+    "best_true": 0.407,
+    "rows": {
+     "ys": 8,
+     "log_el": 8,
+     "log_por": 11,
+     "log_crack": 11
+    },
+    "n_new": 5,
+    "n_capped": 2,
+    "rule": "part2",
+    "rec_v0": {
+     "design": 44,
+     "mean": 0.0,
+     "p_feas": 0.0,
+     "n": 1,
+     "true": 0.0,
+     "true_parts": [
+      0.0
+     ]
+    },
+    "rec_conf": null,
+    "rec": {
+     "design": 49,
+     "mean": 0.0009,
+     "q": 0.0,
+     "p_feas": 0.1367,
+     "n": 1,
+     "true": 0.0,
+     "true_parts": [
+      0.0
+     ]
+    },
+    "rec_q": {
+     "design": 49,
+     "mean": 0.0009,
+     "q": 0.0,
+     "p_feas": 0.1367,
+     "n": 1,
+     "true": 0.0,
+     "true_parts": [
+      0.0
+     ]
+    },
+    "top5": [
+     [
+      49,
+      0.0009,
+      0.0,
+      1
+     ],
+     [
+      44,
+      0.0,
+      0.0,
+      1
+     ],
+     [
+      51,
+      0.0,
+      0.0,
+      1
+     ],
+     [
+      55,
+      0.0,
+      0.0,
+      1
+     ],
+     [
+      59,
+      0.0,
+      0.0,
+      1
+     ]
+    ],
+    "cpu_s": 1.95
+   },
+   "onr_cu": {
+    "day": 150.0,
+    "best_true": 0.3118,
+    "rows": {
+     "ys": 1,
+     "log_el": 1,
+     "log_rate": 1,
+     "log_por": 13,
+     "log_crack": 13
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 180.0,
+    "best_true": 0.7077,
+    "rows": {
+     "ys": 24,
+     "log_el": 24,
+     "log_por": 33,
+     "log_crack": 33
+    },
+    "n_new": 21,
+    "n_capped": 2,
+    "rule": "part2",
+    "rec_v0": {
+     "design": 127,
+     "mean": 0.6496,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.6517,
+     "true_parts": [
+      0.6517
+     ]
+    },
+    "rec_conf": null,
+    "rec": {
+     "design": 131,
+     "mean": 0.6174,
+     "q": 0.6044,
+     "p_feas": 0.9961,
+     "n": 1,
+     "true": 0.6984,
+     "true_parts": [
+      0.6984
+     ]
+    },
+    "rec_q": {
+     "design": 117,
+     "mean": 0.6161,
+     "q": 0.6048,
+     "p_feas": 0.9844,
+     "n": 1,
+     "true": 0.0,
+     "true_parts": [
+      0.0
+     ]
+    },
+    "top5": [
+     [
+      131,
+      0.6174,
+      0.6044,
+      1
+     ],
+     [
+      117,
+      0.6161,
+      0.6048,
+      1
+     ],
+     [
+      88,
+      0.5443,
+      0.5592,
+      1
+     ],
+     [
+      129,
+      0.5427,
+      0.5244,
+      1
+     ],
+     [
+      127,
+      0.444,
+      0.0,
+      1
+     ]
+    ],
+    "cpu_s": 4.71
+   },
+   "onr_cu": {
+    "day": 180.0,
+    "best_true": 0.3118,
+    "rows": {
+     "ys": 1,
+     "log_el": 1,
+     "log_rate": 1,
+     "log_por": 18,
+     "log_crack": 18
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 210.0,
+    "best_true": 0.7811,
+    "rows": {
+     "ys": 105,
+     "log_el": 105,
+     "log_por": 129,
+     "log_crack": 129
+    },
+    "n_new": 102,
+    "n_capped": 2,
+    "rule": "part2",
+    "rec_v0": {
+     "design": 291,
+     "mean": 0.7387,
+     "p_feas": 0.9922,
+     "n": 1,
+     "true": 0.7385,
+     "true_parts": [
+      0.7385
+     ]
+    },
+    "rec_conf": null,
+    "rec": {
+     "design": 427,
+     "mean": 0.5878,
+     "q": 0.0,
+     "p_feas": 0.8125,
+     "n": 1,
+     "true": 0.7407,
+     "true_parts": [
+      0.7407
+     ]
+    },
+    "rec_q": {
+     "design": 427,
+     "mean": 0.5878,
+     "q": 0.0,
+     "p_feas": 0.8125,
+     "n": 1,
+     "true": 0.7407,
+     "true_parts": [
+      0.7407
+     ]
+    },
+    "top5": [
+     [
+      427,
+      0.5878,
+      0.0,
+      1
+     ],
+     [
+      370,
+      0.578,
+      0.0,
+      1
+     ],
+     [
+      433,
+      0.5697,
+      0.0,
+      1
+     ],
+     [
+      424,
+      0.5635,
+      0.0,
+      1
+     ],
+     [
+      345,
+      0.5577,
+      0.0,
+      1
+     ]
+    ],
+    "cpu_s": 5.04
+   },
+   "onr_cu": {
+    "day": 210.0,
+    "best_true": 0.5178,
+    "rows": {
+     "ys": 2,
+     "log_el": 2,
+     "log_rate": 2,
+     "log_por": 19,
+     "log_crack": 19
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 240.0,
+    "best_true": 0.8195,
+    "rows": {
+     "ys": 192,
+     "log_el": 192,
+     "log_por": 225,
+     "log_crack": 225
+    },
+    "n_new": 189,
+    "n_capped": 2,
+    "rule": "part2",
+    "rec_v0": {
+     "design": 685,
+     "mean": 0.7908,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.7111,
+     "true_parts": [
+      0.7111
+     ]
+    },
+    "rec_conf": null,
+    "rec": {
+     "design": 685,
+     "mean": 0.681,
+     "q": 0.0,
+     "p_feas": 0.8633,
+     "n": 1,
+     "true": 0.7111,
+     "true_parts": [
+      0.7111
+     ]
+    },
+    "rec_q": {
+     "design": 440,
+     "mean": 0.6504,
+     "q": 0.5686,
+     "p_feas": 0.916,
+     "n": 1,
+     "true": 0.7403,
+     "true_parts": [
+      0.7403
+     ]
+    },
+    "top5": [
+     [
+      685,
+      0.681,
+      0.0,
+      1
+     ],
+     [
+      440,
+      0.6504,
+      0.5686,
+      1
+     ],
+     [
+      527,
+      0.6462,
+      0.0,
+      1
+     ],
+     [
+      438,
+      0.6272,
+      0.0,
+      1
+     ],
+     [
+      556,
+      0.5879,
+      0.0,
+      1
+     ]
+    ],
+    "cpu_s": 7.33
+   },
+   "onr_cu": {
+    "day": 240.0,
+    "best_true": 0.5178,
+    "rows": {
+     "ys": 2,
+     "log_el": 2,
+     "log_rate": 2,
+     "log_por": 23,
+     "log_crack": 23
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  }
+ ],
+ "confirm": [],
+ "outcome": {},
+ "cpu_hook_s": 19.1,
+ "cpu_run_s": 1789.5
+}
