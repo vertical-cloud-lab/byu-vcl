@@ -1,51 +1,60 @@
-# PR 606's pilot of the digital twin: one simulated year, both labs, 8 paired seeds, round 8's engine with every
-# switch on, on plain GitHub-hosted runners. No Claude, no secrets beyond GITHUB_TOKEN. Everything it runs is
-# simulated. Started by hand only (workflow_dispatch); nothing starts it on its own.
+# PR 606's MS&T level: the MS&T talk's benchmark (digital-alloy-lab benchmarks/bofn-prelim, with PRs 652 and 656)
+# for every method that runs there, 20 paired seeds, kappa = 0, 0.5 and 1, $100k of new spend, on plain
+# GitHub-hosted runners. No Claude, no secrets beyond GITHUB_TOKEN. Everything it runs is simulated. Started by
+# hand only (workflow_dispatch); nothing starts it on its own.
 #
-# To install: copy this file to .github/workflows/pilot606.yml (the Claude app can't write there).
+# To install: copy this file to .github/workflows/msnt606.yml (the Claude app can't write there).
 #
-# Jobs (vertical-lab/out/twin6/checks/pilot606/jobs606.py): in both labs gpbo7, gpbo7_score, gpbo7_ei, gpbo7_cal,
-# bofn7, random_filtered and random_uniform, and saasbo7 in the conventional lab only, seeds 0-7: 120 runs, one run a
-# job. `arms` replaces the list (saasbo7 always runs in the conventional lab only); `only` names single jobs.
+# Jobs (vertical-lab/out/twin6/checks/pilot606/msnt/jobs_msnt606.py): one method at one kappa over a chunk of seeds,
+# sized from the per-run CPU measured in PR 606's session so that each job plans at most 4 CPU-hours at 1.5 times
+# that rate. Methods: random, random_feasible, researcher, ax_bo, tiered, ei, saasbo, eifn, bofn_reuse, pkgfn_twin
+# (the hand-written pKGFN stand-in, not the authors' code). The authors' pKGFN is not here: it needs ORC.
 #
 # Each job:
-#   1. checks out the branch, restores its own run directory from a previous dispatch (`resume_run_id`) if given,
-#   2. installs the pinned environment (Python 3.14.4, torch 2.15.0 CPU, out/twin6/requirements.txt, which now pins pymoo 0.6.2),
-#   3. skips itself if that directory already holds the run's row,
-#   4. runs `pilot606.py LAB POLICY SEED 365 DIR hours=5.0` under an address-space cap (3.5 GB; 8 GB for saasbo7,
-#      gpbo7_cal and bofn7: jobs606.MEM_KB), one thread, with its
-#      console log saved in DIR: a run still going at 5 hours stops at its next simulated day and is saved to
-#      DIR/NAME.ckpt.xz, to be carried on by the next dispatch (the 35 minutes to the step's limit cover the last
-#      simulated day, which can take several minutes late in an automated-lab year, and the save),
-#   5. uploads DIR (row, trace, recommendations and confirmations, memory log, decision logs, console logs and any
-#      checkpoint) as the artifact `pilot606-NAME`, kept 90 days.
-# A last job gathers every finished run into `pilot606-collected` (collected.json and status.json) and writes the
-# runs still waiting on a checkpoint to the run's summary. Dispatch again with `resume_run_id` set to this run's id
-# until none waits. Nothing is committed: a later session fetches the artifacts and commits them.
+#   1. checks out the branch; the runs committed there (msnt/results) are skipped,
+#   2. restores every run finished by a previous dispatch (`resume_run_id`), whatever job ran it,
+#   3. installs the pinned environment (Python 3.14.4, torch 2.16.0 CPU, msnt/requirements.txt: Ax 1.4.0,
+#      BoTorch 0.19.0, JAX/NumPyro for SAASBO),
+#   4. runs `src/msnt606/run_msnt.py` over its seeds, one thread, under an address-space cap (4 GB; 8 GB for SAASBO),
+#      writing each run's JSON when the run ends and starting no new run late in the job (jobs_msnt606.py spec),
+#   5. uploads its results and every console log as the artifact `msnt606-NAME`, kept 90 days.
+# A last job gathers every finished run (this dispatch's, the restored ones and the committed ones) into
+# `msnt606-collected`: collected.json, status.json and the analysis (figures and tables, analyze_msnt606.py).
+# Dispatch again with `resume_run_id` set to this run's id until every run is done. Nothing is committed: a later
+# session fetches the artifacts and commits them.
+#
+# Dispatch (after copying this file to .github/workflows/):
+#   gh workflow run msnt606.yml -R vertical-cloud-lab/byu-vcl -f branch=claude/issue-605-20261225-1556
+# and, to carry on a dispatch that stopped early:
+#   gh workflow run msnt606.yml -R vertical-cloud-lab/byu-vcl -f branch=claude/issue-605-20261225-1556 -f resume_run_id=<id>
 
-name: twin pilot 606
+name: MS&T level 606
 
 on:
   workflow_dispatch:
     inputs:
       branch:
-        description: "Branch to run (its vertical-lab/twin is the engine)"
+        description: "Branch to run (its vertical-lab/out/twin6/checks/pilot606/msnt is the code)"
         required: true
         default: claude/issue-605-20261225-1556
-      arms:
-        description: "Planners, comma-separated (empty: the pilot's seven in both labs and saasbo7; saasbo7 runs in the conventional lab only)"
+      methods:
+        description: "Methods, comma-separated (empty: all ten in jobs_msnt606.METHODS)"
         required: false
         default: ""
-      seeds:
-        description: "Seeds, e.g. 0-7 or 0,1"
+      kappas:
+        description: "kappa values, comma-separated"
         required: false
-        default: "0-7"
+        default: "0,0.5,1"
+      seeds:
+        description: "Seeds, e.g. 0-19 or 0,1"
+        required: false
+        default: "0-19"
       only:
-        description: "Only these jobs, comma-separated names like vertical_gpbo7_s0 (empty: all)"
+        description: "Only these jobs, comma-separated names like saasbo_k1_s0-4 (empty: all)"
         required: false
         default: ""
       resume_run_id:
-        description: "A previous dispatch's run id, to carry on its stopped runs and skip its finished ones"
+        description: "A previous dispatch's run id, to skip the runs it finished"
         required: false
         default: ""
       max_parallel:
@@ -58,13 +67,11 @@ permissions:
   actions: read
 
 concurrency:
-  group: twin-pilot606-${{ inputs.branch }}
+  group: msnt606-${{ inputs.branch }}
   cancel-in-progress: false
 
 env:
   PYTHON_VERSION: "3.14.4"
-  # round 6's pin (twin/repro.py): rows that reproduce on any of the hosted runners' CPU models
-  TWIN_PIN: portable
   PYTHONHASHSEED: "0"
   PIP_TIMEOUT: "600"
   PIP_RETRIES: "2"
@@ -72,10 +79,14 @@ env:
   OMP_NUM_THREADS: "1"
   OPENBLAS_NUM_THREADS: "1"
   MKL_NUM_THREADS: "1"
-  # a SAAS NUTS fit starts about 20 threads, and glibc gives each its own malloc arena (64 MB of address space
-  # apiece): saasbo7 hit the 3.5 GB address-space cap at its first fit while resident memory was 1.35 GB (PR 606,
-  # measure/conventional_saasbo7_s0). Two arenas take a fit's peak address space from 3.0 to 2.1 GB.
+  NUMEXPR_NUM_THREADS: "1"
+  XLA_FLAGS: "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
+  # threads each get a malloc arena (64 MB of address space apiece); two keep the address space near what is used
   MALLOC_ARENA_MAX: "2"
+  MSNT: out/twin6/checks/pilot606/msnt
+  # empty for the benchmark; a local smoke test of this file's steps set "--budget 9000" (run_msnt.py then never
+  # treats a short run as a finished $100k run, and the analysis leaves short runs out)
+  MSNT_EXTRA_ARGS: ""
 
 jobs:
   plan:
@@ -87,30 +98,31 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branch }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - name: The jobs
+      - name: Python 3.14.4, the image's own (setup-python has no 3.14.4 for Ubuntu 26.04; as in the deployed pilot606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The jobs (leaving out jobs whose runs are all committed)
         id: plan
         working-directory: vertical-lab
         env:
-          ARMS: ${{ inputs.arms }}
+          METHODS: ${{ inputs.methods }}
+          KAPPAS: ${{ inputs.kappas }}
           SEEDS: ${{ inputs.seeds }}
           ONLY: ${{ inputs.only }}
         run: |
-          args=(--seeds "$SEEDS")
-          [ -n "$ARMS" ] && args+=(--arms "$ARMS")
+          args=(--seeds "$SEEDS" --kappas "$KAPPAS" --results "$MSNT/results")
+          [ -n "$METHODS" ] && args+=(--methods "$METHODS")
           [ -n "$ONLY" ] && args+=(--only "$ONLY")
-          jobs=$(python out/twin6/checks/pilot606/jobs606.py list "${args[@]}")
+          jobs=$(python "$MSNT/jobs_msnt606.py" list "${args[@]}")
           echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
           echo "Jobs: $jobs" >> "$GITHUB_STEP_SUMMARY"
+          python "$MSNT/jobs_msnt606.py" table --results "$MSNT/results" >> "$GITHUB_STEP_SUMMARY"
 
   run:
     needs: plan
     if: needs.plan.outputs.jobs != '[]'
     runs-on: ubuntu-latest
-    # a hosted job's limit is 6 h: set-up (about 5 min), 5 h of run, the last simulated day, the save and the upload
-    timeout-minutes: 355
+    # a hosted job's limit is 6 h: set-up (about 5 min), at most 5 h of runs (no run starts late), the upload
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       max-parallel: ${{ inputs.max_parallel != '' && fromJSON(inputs.max_parallel) || 256 }}
@@ -118,117 +130,141 @@ jobs:
         job: ${{ fromJSON(needs.plan.outputs.jobs) }}
     env:
       JOB: ${{ matrix.job }}
-      DIR: out/twin6/checks/pilot606/pilot/${{ matrix.job }}
+      SEEDS_IN: ${{ inputs.seeds }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branch }}
-      - name: Restore this run's directory from the previous dispatch
+      - name: Restore the runs a previous dispatch finished
         if: inputs.resume_run_id != ''
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: pilot606-${{ matrix.job }}
-          path: vertical-lab/${{ env.DIR }}
+          pattern: msnt606-*
+          path: ${{ runner.temp }}/previous
           run-id: ${{ inputs.resume_run_id }}
           github-token: ${{ github.token }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          cache: pip
-          cache-dependency-path: vertical-lab/out/twin6/requirements.txt
+      - name: Put the restored runs beside the committed ones
+        if: inputs.resume_run_id != ''
+        working-directory: vertical-lab
+        run: |
+          n=0
+          for f in "$RUNNER_TEMP"/previous/msnt606-*/results/k*/*.json; do
+            [ -f "$f" ] || continue
+            k=$(basename "$(dirname "$f")")
+            mkdir -p "$MSNT/results/$k"
+            [ -f "$MSNT/results/$k/$(basename "$f")" ] || { cp "$f" "$MSNT/results/$k/"; n=$((n+1)); }
+          done
+          echo "restored $n runs"
+      - name: Python 3.14.4, the image's own (setup-python has no 3.14.4 for Ubuntu 26.04; as in the deployed pilot606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
       - name: The pinned environment
         working-directory: vertical-lab
         run: |
-          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
-          pip install -r out/twin6/requirements.txt
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.16.0+cpu
+          python -m pip install -r "$MSNT/requirements.txt"
+          python -c "import torch, botorch, gpytorch, ax, jax, numpyro; print(torch.__version__, botorch.__version__, gpytorch.__version__, ax.__version__, jax.__version__, numpyro.__version__)"
           nproc
           grep -m1 "model name" /proc/cpuinfo
-      - name: The run (pilot606.py, stopped and saved at 5 h if still going)
+      - name: The runs (run_msnt.py over the job's seeds, each run in a process of its own; no new run after the job's stop time)
         id: run
-        timeout-minutes: 335
+        timeout-minutes: 320
         working-directory: vertical-lab
         run: |
-          mkdir -p "$DIR"
-          if [ -f "$DIR/$JOB.row.pkl.xz" ]; then
-            echo "already done"; echo "exit=0" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          read LAB POLICY SEED DAYS MEMKB < <(python out/twin6/checks/pilot606/jobs606.py spec "$JOB")
-          log="$DIR/console_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.log"
+          read METHOD KAPPA SEEDS MEMKB STOP < <(python "$MSNT/jobs_msnt606.py" spec "$JOB" --seeds "$SEEDS_IN")
+          out="$RUNNER_TEMP/out/$JOB"
+          mkdir -p "$out/results" "$out/logs"
+          # this job's runs go to its own directory; the committed and restored runs are copied in first so they skip
+          cp -r "$MSNT/results/." "$out/results/" 2>/dev/null || true
+          find "$out/results" -name '*.json' > "$RUNNER_TEMP/before.txt"
+          log="$out/logs/console_${JOB}_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.txt"  # .txt: the repository ignores *.log
           set +e
-          bash -c "ulimit -v $MEMKB; exec python out/twin6/checks/pilot606/pilot606.py $LAB $POLICY $SEED $DAYS $DIR hours=5.0" \
-            > "$log" 2>&1
+          bash -c "ulimit -v $MEMKB; exec python $MSNT/src/msnt606/run_msnt.py --methods $METHOD --kappas $KAPPA --seeds $SEEDS \
+            --out $out/results --logs $out/logs --stop-after-s $STOP --process-per-run $MSNT_EXTRA_ARGS" > "$log" 2>&1
+          # --process-per-run (2026-12-31): SAASBO's memory grew from run to run in one process (its second and
+          # third runs ran out under a 6 GB cap); each run in a fresh process under the cap is what was tested
           rc=$?
-          tail -n 20 "$log"
+          set -e
+          # keep only what this job ran in its artifact
+          find "$out/results" -name '*.json' | sort > "$RUNNER_TEMP/after.txt"
+          comm -23 "$RUNNER_TEMP/after.txt" <(sort "$RUNNER_TEMP/before.txt") > "$RUNNER_TEMP/new.txt"
+          mkdir -p "$RUNNER_TEMP/art/$JOB/results"
+          while read -r f; do
+            k=$(basename "$(dirname "$f")"); mkdir -p "$RUNNER_TEMP/art/$JOB/results/$k"; cp "$f" "$RUNNER_TEMP/art/$JOB/results/$k/"
+          done < "$RUNNER_TEMP/new.txt"
+          cp -r "$out/logs" "$RUNNER_TEMP/art/$JOB/"
+          grep -v '\[INFO' "$log" | tail -n 30
           echo "exit=$rc" >> "$GITHUB_OUTPUT"
-          echo "$JOB: exit $rc" >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload the run's directory (row, trace, recommendations, logs, checkpoint)
+          echo "$JOB: exit $rc, $(wc -l < "$RUNNER_TEMP/new.txt") new runs" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the job's runs and console logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pilot606-${{ matrix.job }}
-          path: vertical-lab/${{ env.DIR }}/
+          name: msnt606-${{ matrix.job }}
+          path: ${{ runner.temp }}/art/${{ matrix.job }}/
           if-no-files-found: warn
           retention-days: 90
           compression-level: 6
           overwrite: true
-      - name: Fail if the run raised (exit 3 is a run stopped and saved, to be carried on)
-        if: steps.run.outputs.exit != '0' && steps.run.outputs.exit != '3'
+      - name: Fail if a run raised
+        if: steps.run.outputs.exit != '0'
         run: |
-          echo "pilot606.py exited ${{ steps.run.outputs.exit }}"
+          echo "run_msnt.py exited ${{ steps.run.outputs.exit }}"
           exit 1
 
   collect:
     needs: [plan, run]
-    if: always() && needs.plan.result == 'success' && needs.plan.outputs.jobs != '[]'
+    if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branch }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          cache: pip
-          cache-dependency-path: vertical-lab/out/twin6/requirements.txt
-      - name: The pinned environment (the rows unpickle against torch)
-        working-directory: vertical-lab
-        run: |
-          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
-          pip install -r out/twin6/requirements.txt
+      - name: Python 3.14.4, the image's own (setup-python has no 3.14.4 for Ubuntu 26.04; as in the deployed pilot606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The analysis's packages (numpy, matplotlib; no torch)
+        run: python -m pip install numpy==2.5.5 matplotlib==3.11.2
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          pattern: pilot606-*
-          path: ${{ runner.temp }}/pilot
-      - name: Gather the finished runs; list the ones waiting on a checkpoint
+          pattern: msnt606-*
+          path: ${{ runner.temp }}/jobs
+      - name: Restore the runs a previous dispatch finished
+        if: inputs.resume_run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: msnt606-*
+          path: ${{ runner.temp }}/previous
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+      - name: Gather every finished run (committed, restored, this dispatch's); status, collection, analysis
         working-directory: vertical-lab
         run: |
-          mkdir -p "$RUNNER_TEMP/collected"
-          for d in "$RUNNER_TEMP"/pilot/pilot606-*; do
-            [ -d "$d" ] || continue
-            n=${d##*/pilot606-}
-            mkdir -p "$RUNNER_TEMP/runs/$n"
-            cp -r "$d"/. "$RUNNER_TEMP/runs/$n/"
+          all="$RUNNER_TEMP/all"
+          mkdir -p "$all/results" "$RUNNER_TEMP/collected"
+          cp -r "$MSNT/results/." "$all/results/" 2>/dev/null || true
+          for f in "$RUNNER_TEMP"/previous/msnt606-*/results/k*/*.json "$RUNNER_TEMP"/jobs/msnt606-*/results/k*/*.json; do
+            [ -f "$f" ] || continue
+            k=$(basename "$(dirname "$f")"); mkdir -p "$all/results/$k"; cp "$f" "$all/results/$k/"
           done
-          python out/twin6/checks/pilot606/jobs606.py status "$RUNNER_TEMP/runs" > "$RUNNER_TEMP/collected/status.json"
-          python out/twin6/checks/pilot606/jobs606.py collect "$RUNNER_TEMP/runs" "$RUNNER_TEMP/collected/collected.json"
+          python "$MSNT/jobs_msnt606.py" status "$all/results" > "$RUNNER_TEMP/collected/status.json"
+          python "$MSNT/jobs_msnt606.py" collect "$all/results" "$RUNNER_TEMP/collected/collected.json"
+          python "$MSNT/analyze_msnt606.py" --results "$all/results" --out "$RUNNER_TEMP/collected/analysis" \
+            > "$RUNNER_TEMP/collected/analysis.txt" 2>&1 || echo "analysis failed (see analysis.txt)"
           python - "$RUNNER_TEMP/collected/status.json" >> "$GITHUB_STEP_SUMMARY" <<'EOF'
           import json, sys
           st = json.load(open(sys.argv[1]))
-          done = sorted(k for k, v in st.items() if v.get("status") == "done")
-          stopped = {k: v.get("day") for k, v in st.items() if v.get("status") == "stopped"}
-          other = sorted(k for k, v in st.items() if v.get("status") not in ("done", "stopped"))
-          print(f"**Finished:** {len(done)}  \n**Waiting on a checkpoint:** {len(stopped)}  \n**Neither:** {len(other)}")
-          for k, d in sorted(stopped.items()):
-              print(f"- `{k}` stopped at day {d}")
-          for k in other:
-              print(f"- `{k}`: no row and no checkpoint")
+          done = [k for k, v in st.items() if v["status"] == "done"]
+          missing = sorted(k for k, v in st.items() if v["status"] != "done")
+          print(f"**Finished runs:** {len(done)} of {len(st)}  ")
+          if missing:
+              print(f"**Missing:** {len(missing)}: " + ", ".join(f"`{k}`" for k in missing[:200]))
           EOF
       - uses: actions/upload-artifact@v4
         with:
-          name: pilot606-collected
+          name: msnt606-collected
           path: ${{ runner.temp }}/collected/
           retention-days: 90
           overwrite: true
