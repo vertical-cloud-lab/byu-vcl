@@ -177,19 +177,19 @@
    "where": "hosted"
   },
   "vertical|pkgfn3_ga": {
-   "h": 25.246577137512524,
-   "lo": 7.617145989870318,
+   "h": 16.83105142500835,
+   "lo": 5.791173426775473,
    "hi": 50.333052676434576,
    "run_hi": 58.9297087159793,
-   "basis": "estimated: `bofn7` x1.5 (x1.0 to x2.0); stage 0's rows printed nothing (fault 1)",
+   "basis": "`bofn7`'s price: fault 1's check run reached day 240 in 0.45 CPU-h, x0.76 `bofn7`'s, and round 6f put pKGFN at 1.4-1.5x BOFN late in the year; range x0.76 `bofn7`'s low to x2 its high",
    "where": "ORC"
   },
   "conventional|pkgfn3_ga": {
-   "h": 0.7166083333333334,
+   "h": 0.6603333333333333,
    "lo": 0.48654244602050645,
    "hi": 1.415609552403432,
    "run_hi": 1.5469444444444445,
-   "basis": "estimated: `bofn7` x1.2 (x1.0 to x2.0); stage 0's rows printed nothing (fault 1)",
+   "basis": "fault 1's check run (1 run, fixed code, 0.66 CPU-h); range `bofn7`'s low to twice its high",
    "where": "hosted"
   }
  },
@@ -198,21 +198,21 @@
    {
     "stage": "2. twin, year 1, both labs (the authors' pKGFN in the conventional lab only)",
     "runs": 384,
-    "h": 1402.1740951816162,
-    "lo": 741.637745844053,
+    "h": 1266.6252837815493,
+    "lo": 712.4221848345355,
     "hi": 2375.8639779367045,
     "longest_hi": 58.9297087159793,
-    "hosted": 136.88749578544062,
-    "orc": 1265.2865993961752
+    "hosted": 135.9870957854406,
+    "orc": 1130.6381879961084
    },
    {
     "stage": "2b. twin, conventional lab's year 1 at 16 more seeds (32 in all; seeds606.py)",
     "runs": 192,
-    "h": 69.76145363984675,
+    "h": 68.86105363984674,
     "lo": 51.55608018738507,
     "hi": 102.83278964806236,
     "longest_hi": 1.5469444444444445,
-    "hosted": 69.76145363984675,
+    "hosted": 68.86105363984674,
     "orc": 0.0
    },
    {
@@ -262,8 +262,8 @@
  "summary": {
   "Full": {
    "runs": 640,
-   "h": 1777.980528709719,
-   "lo": 945.7468161758684,
+   "h": 1641.5313173096522,
+   "lo": 916.531255166351,
    "hi": 2930.212814502722,
    "longest_hi": 58.9297087159793
   },

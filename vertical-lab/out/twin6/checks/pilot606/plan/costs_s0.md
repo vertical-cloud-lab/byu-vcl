@@ -26,17 +26,17 @@ Written by `reprice_s0.py`. **Re-priced on 2026-12-31 from stage 0's measured CP
 | BOFN with powder reuse (`bofn7`) | conventional | 0.60 | 0.49 to 0.71 | 0.8 | hosted | stage 0, 8 runs |
 | BOFN without powder reuse (`bofn7_noreuse`) | automated | 9.04 | 9.04 to 16.83 | 29.5 | ORC | stage 0 to day 240 (1 run), then the pilot's `bofn7` days 241-365 x0.38; high end `bofn7`'s price (the same models) |
 | BOFN without powder reuse (`bofn7_noreuse`) | conventional | 0.37 | 0.19 to 0.74 | 0.4 | hosted | stage 0, 1 run |
-| pKGFN (the twin's own, network KG) (`pkgfn3_ga`) | automated | 25.25 | 7.62 to 50.33 | 58.9 | ORC | estimated: `bofn7` x1.5 (x1.0 to x2.0); stage 0's rows printed nothing (fault 1) |
-| pKGFN (the twin's own, network KG) (`pkgfn3_ga`) | conventional | 0.72 | 0.49 to 1.42 | 1.5 | hosted | estimated: `bofn7` x1.2 (x1.0 to x2.0); stage 0's rows printed nothing (fault 1) |
+| pKGFN (the twin's own, network KG) (`pkgfn3_ga`) | automated | 16.83 | 5.79 to 50.33 | 58.9 | ORC | `bofn7`'s price: fault 1's check run reached day 240 in 0.45 CPU-h, x0.76 `bofn7`'s, and round 6f put pKGFN at 1.4-1.5x BOFN late in the year; range x0.76 `bofn7`'s low to x2 its high |
+| pKGFN (the twin's own, network KG) (`pkgfn3_ga`) | conventional | 0.66 | 0.49 to 1.42 | 1.5 | hosted | fault 1's check run (1 run, fixed code, 0.66 CPU-h); range `bofn7`'s low to twice its high |
 
 **Stage 2 (year 1), re-priced.** The authors' pKGFN is not in these totals (its own line, plan606.md section 9). CPU-hours; the range sums each method's range of the mean over its runs (the extrapolations and estimates dominate it). Hosted and ORC: where each run would go by its high end.
 
 | Version | Stage | Runs | CPU-h | Range | Hosted / ORC | Longest run, CPU-h (high end) |
 |---|---|---|---|---|---|---|
-| Full | 2. twin, year 1, both labs (the authors' pKGFN in the conventional lab only) | 384 | 1,402 | 742 to 2,376 | 137 / 1,265 | 58.9 |
-| Full | 2b. twin, conventional lab's year 1 at 16 more seeds (32 in all; seeds606.py) | 192 | 70 | 52 to 103 | 70 / 0 | 1.5 |
+| Full | 2. twin, year 1, both labs (the authors' pKGFN in the conventional lab only) | 384 | 1,267 | 712 to 2,376 | 136 / 1,131 | 58.9 |
+| Full | 2b. twin, conventional lab's year 1 at 16 more seeds (32 in all; seeds606.py) | 192 | 69 | 52 to 103 | 69 / 0 | 1.5 |
 | Full | 2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31) | 64 | 306 | 153 to 452 | 37 / 269 | 29.5 |
-| **Full, all of stage 2** | | **640** | **1,778** | **946 to 2,930** | 243 / 1,535 | 58.9 |
+| **Full, all of stage 2** | | **640** | **1,642** | **917 to 2,930** | 242 / 1,400 | 58.9 |
 | Cheaper | 2. twin, year 1, both labs (core methods) | 224 | 648 | 338 to 981 | 80 / 568 | 52.6 |
 | Cheaper | 2b. twin, conventional lab's year 1 at 16 more seeds (core methods; 32 in all) | 112 | 38 | 29 to 50 | 38 / 0 | 1.0 |
 | Cheaper | 2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31) | 64 | 306 | 153 to 452 | 37 / 269 | 29.5 |
@@ -46,7 +46,7 @@ Written by `reprice_s0.py`. **Re-priced on 2026-12-31 from stage 0's measured CP
 
 | Version | CPU-h | Hosted only: wall time | Hosted, with runs over 20 CPU-h on ORC | ORC only, all at once |
 |---|---|---|---|---|
-| Full | 1,778 (946 to 2,930) | the bulk in 16 to 22 h; the longest run 59 CPU-h, 12 links of 5 h: about 4 to 5 days | hosted about 2 days (1 link at most); ORC's longest about 59 h plus the queue | about 59 h (2.5 days) plus the queue |
+| Full | 1,642 (917 to 2,930) | the bulk in 14 to 21 h; the longest run 59 CPU-h, 12 links of 5 h: about 4 to 5 days | hosted about 2 days (1 link at most); ORC's longest about 59 h plus the queue | about 59 h (2.5 days) plus the queue |
 | Cheaper | 991 (520 to 1,482) | the bulk in 9 to 12 h; the longest run 53 CPU-h, 11 links of 5 h: about 3 to 5 days | hosted about 1 to 2 days (1 link at most); ORC's longest about 53 h plus the queue | about 53 h (2.2 days) plus the queue |
 
 **Stage 0's own CPU** (every run, the crash to its last record): 93.2 CPU-h over 180 runs.

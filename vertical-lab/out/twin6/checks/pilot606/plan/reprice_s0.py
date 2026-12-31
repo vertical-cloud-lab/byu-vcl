@@ -18,8 +18,10 @@ seeds of the new noise handling (``noise=fixed``), the range its lowest to its h
   (0.95 CPU-h against the pilot's 5.54 mean for those days: the low end), the price their geometric mean.
 * Automated ``saasbo7`` never ran in the automated lab: the plan's basis, 2.0 times ``gpbo7_cal`` (a NUTS refit of all
   four models), low end 1.6 times (stage 0's conventional ratio of the two).
-* ``pkgfn3_ga``: stage 0's runs printed nothing (fault 1), so they are not a price; the plan's basis, 1.5 times
-  ``bofn7`` (automated) and 1.2 times (conventional), the range 1.0 to 2.0 times.
+* ``pkgfn3_ga``: stage 0's runs printed nothing (fault 1), so they are not a price. The fixed code's check runs
+  (stage0/faults/fault1/runs/, one seed, with the diagnostic log on a shared runner) are: the conventional lab's year
+  is its price; in the automated lab it reached day 240 at 0.77 times ``bofn7``'s CPU, and round 6f put pKGFN at
+  1.4-1.5 times BOFN late in the year, so ``bofn7``'s price, the range 0.77 times its low to twice its high.
 * ``random_uniform`` was not in stage 0: the pilot's measured year.
 
 **Stages.** As the plan has them (``totals606.stages``): the full version is stage 2 (every method but the authors'
@@ -110,10 +112,22 @@ def year1(S, lab, arm):
     end places a run (hosted or ORC) and sets the wall time."""
     m = S.get((lab, arm, "fixed", 365))
     if arm in ("pkgfn3_ga",):
+        # stage 0's rows printed nothing (fault 1); the fixed code's check runs (seed 0, with the diagnostic log, on
+        # this session's shared runner, so if anything high) are the measurement: conventional to day 365, automated
+        # to day 240
         b, lo, hi, run_hi, _ = year1(S, lab, "bofn7")
-        f = 1.5 if lab == "vertical" else 1.2
-        return (b * f, lo * 1.0, hi * 2.0, run_hi * 2.0,
-                f"estimated: `bofn7` x{f} (x1.0 to x2.0); stage 0's rows printed nothing (fault 1)")
+        name = "conventional_pkgfn3_ga_s0" if lab == "conventional" else "vertical_pkgfn3_ga_s0_d240"
+        mx = S0RUNS.parent.parent / "faults" / "fault1" / "runs" / name / f"{name}.mem.jsonl.xz"
+        L_ = [json.loads(x) for x in lzma.open(mx, "rt").read().splitlines() if x.strip()]
+        h = L_[-1]["cpu_s"] / 3600
+        if lab == "conventional":
+            return (h, lo, 2.0 * hi, 2.0 * run_hi,
+                    f"fault 1's check run (1 run, fixed code, {h:.2f} CPU-h); range `bofn7`'s low to twice its high")
+        b240 = float(np.mean(S[(lab, "bofn7", "fixed", 240)]))
+        r = h / b240
+        return (b, r * lo, 2.0 * hi, 2.0 * run_hi,
+                f"`bofn7`'s price: fault 1's check run reached day 240 in {h:.2f} CPU-h, x{r:.2f} `bofn7`'s, and "
+                f"round 6f put pKGFN at 1.4-1.5x BOFN late in the year; range x{r:.2f} `bofn7`'s low to x2 its high")
     if arm == "saasbo7" and lab == "vertical":
         b, lo, hi, run_hi, _ = year1(S, lab, "gpbo7_cal")
         return b * 2.0, lo * 1.6, hi * 2.0, run_hi * 2.0, "estimated: `gpbo7_cal` x2.0 (x1.6 to x2.0); never run here"

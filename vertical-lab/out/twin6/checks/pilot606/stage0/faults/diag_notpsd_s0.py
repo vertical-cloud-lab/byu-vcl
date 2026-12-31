@@ -25,10 +25,21 @@ from twin.opt import bofn7                                # noqa: E402
 
 _orig = bofn7._chol
 N = [0, 0]
+_init = bofn7._GPPart.__init__
+
+
+def _part_init(self, gp):
+    """The part as bofn7 builds it, keeping the fitted noise too (to rebuild K and its factor in the analysis)."""
+    _init(self, gp)
+    self._noise = gp.likelihood.noise.detach().reshape(-1).clone()
+
+
+bofn7._GPPart.__init__ = _part_init
 
 
 def _part_state(part):
-    return {k: getattr(part, k) for k in ("ls", "Xs", "c", "alpha", "Kinv", "lo", "rng", "ym", "ysd", "n")}
+    return {k: getattr(part, k) for k in ("ls", "Xs", "c", "alpha", "Kinv", "lo", "rng", "ym", "ysd", "n", "_noise")
+            if hasattr(part, k)}
 
 
 def _chol(C):
