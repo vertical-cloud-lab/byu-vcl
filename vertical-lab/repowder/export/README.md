@@ -88,7 +88,7 @@ Readings still open are marked `"open": true` in `dims`:
 - The height, written 6.603 m and probably 1.603 m.
 - What the rails' 460 and 205 mm were measured to.
 - Which side the red switch is on.
-- What the 33.64 and 63 mm tapes are.
+- What the 33.64, 63 and 20 mm tapes on the couplings are (across or along).
 - The flange's OD: 74.0 by tape, 75.89 by calipers.
 - Which point of the lid knob was measured.
 - What the door's 30 cm radius was measured to.

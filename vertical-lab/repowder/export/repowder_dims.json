@@ -2632,7 +2632,8 @@
   "couplings.fitting_d": {
    "value": 20.0,
    "status": "measured",
-   "source": "audrey_photos B3"
+   "source": "audrey_photos B3 (its length or its diameter: DAL's question 3; drawn as both)",
+   "open": true
   },
   "couplings.hose_d": {
    "value": 18.0,

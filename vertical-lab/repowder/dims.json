@@ -38,7 +38,7 @@
   "couplings.deg": {"value": 0.0, "status": "measured", "source": "audrey (item 1): right of Mark A"},
   "couplings.body_d": {"value": 33.64, "status": "measured", "source": "audrey_photos B2 (probably the coupling body's diameter)", "open": true},
   "couplings.bottom_below_face": {"value": 63.0, "status": "measured", "source": "audrey_photos B1 (probably the KF face down to the coupling's metal bottom)", "open": true},
-  "couplings.fitting_d": {"value": 20.0, "status": "measured", "source": "audrey_photos B3"},
+  "couplings.fitting_d": {"value": 20.0, "status": "measured", "source": "audrey_photos B3 (its length or its diameter: DAL's question 3; drawn as both)", "open": true},
   "couplings.hose_d": {"value": 18.0, "status": "measured", "source": "audrey_photos B4"},
   "couplings.loop_far_r": {"value": 166.0, "status": "measured", "source": "audrey_photos A1: the axis to the hose loop's far leg"},
   "couplings.stub_z": {"value": 320.0, "status": "measured", "source": "fitted to Audrey's photo A (check_fit.py: the elbow's height that fits the other nine picks best, 6.3 px RMS; was 300, assumed)", "note": "a photo fit, not a tape: +-10 mm"},
