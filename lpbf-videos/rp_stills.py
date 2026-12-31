@@ -10,7 +10,9 @@ units, the charge station), with the lift home under the container (lpbfvid.powd
 lines where a checkout has no add_lift). Arm 1 stands at video 4a's container stop with its gripper on the
 container's valve lever, as beat 7 takes it (video4a_powder.LEVER_END), unless --no-arm. Audrey's keep-out right of
 the couplings is drawn as a see-through orange box (its Mark A numbers, the same for both models: Mark A is model
-(288, 0, 0) in each), unless --no-zone. Writes one PNG per view into the folder given; nothing else is saved.
+(288, 0, 0) in each), unless --no-zone. --video-views adds three of the videos' own shots with the rePowder in them
+(video 2's last, video 4a's two at the container), drawn as the video draws them, without the box. Writes one PNG per
+view into the folder given; nothing else is saved.
 """
 from __future__ import annotations
 
@@ -99,7 +101,23 @@ VIEWS = {
     # the left rail and its front foot, from the front left, low
     "rails": (cam((-760, -900, 330), (-20, 200, 110)), 40.0),
 }
-for name, (c, fov) in VIEWS.items():
+# the videos' own cameras (world frame) with the rePowder in shot, to judge how much of the change a viewer would see.
+# These draw it as that video does: no keep-out box; arm 1 and the lift (ours, video 4's) only in video 4a's
+VIDEO_VIEWS = {
+    "v2_back": ([(3900.0, -1500.0, 2300.0), (1750.0, -1550.0, 1000.0), (0, 0, 1)], 42.0, False),   # video 2, CAM_BACK0
+    "v4a_cont": ([(3050.0, -1600.0, 1050.0), (2330.0, -880.0, 380.0), (0, 0, 1)], 42.0, True),    # video 4a, C_CONT
+    "v4a_cont_lo": ([(2750.0, -1500.0, 600.0), (2300.0, -800.0, 300.0), (0, 0, 1)], 40.0, True),  # video 4a, C_CONT_LO
+}
+V4_NAMES = [n for n, g in sc.group_of.items()
+            if g == "arm1" or g.startswith(("arm1_", "arm1ur_", "v4a:"))]
+ZONE_NAMES = [n for n, g in sc.group_of.items() if g == "stills:zone"]
+ALL_VIEWS = {k: (c, fov, None) for k, (c, fov) in VIEWS.items()}
+if "--video-views" in sys.argv:
+    ALL_VIEWS.update(VIDEO_VIEWS)
+for name, (c, fov, v4_shown) in ALL_VIEWS.items():
+    if v4_shown is not None:                                # a video's view: as the video draws it
+        sc.show(V4_NAMES, 1.0 if v4_shown else 0.0)
+        sc.show(ZONE_NAMES, 0.0)
     sc.cam, sc.view_angle = c, fov
     try:
         room.cutaway(eye=c[0])

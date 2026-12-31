@@ -50,6 +50,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lpbfvid import base, stage, robots, atomizer, powdercan, chargestation, chargeflow, furnace   # noqa: E402
 from lpbfvid import keepout                                                                          # noqa: E402
+from lpbfvid import graspcheck                                                                       # noqa: E402
 from lpbfvid import places as PL                                                                     # noqa: E402
 from lpbfvid.base import R, S, T, window                                                             # noqa: E402
 
@@ -197,6 +198,8 @@ def main():
     a1 = robots.MobileArm(sc, "arm1", stage.PARK[0])
     robots.MobileArm(sc, "arm2", powdercan.A2_WAIT)                  # on its charger all through this half
     rb = a1.rb
+    # with the audit: does every grasp close on its part (lpbfvid.graspcheck: the audit allows the touch, never asks)
+    gc = graspcheck.GraspCheck(sc) if os.environ.get("ARM_AUDIT") else None
     cs.carrier(a1)
     cradle_local = np.array([AA.CRADLE_AT[0], AA.CRADLE_AT[1], P.AMR_TOP - 20.0])
     ring = pv.Disc(center=(0, 0, 0), inner=powdercan.RADIUS + 3.0, outer=powdercan.RADIUS + 12.0, normal=(0, 0, 1),
@@ -281,6 +284,8 @@ def main():
         sc.save()
         if ko is not None:
             ko.save(NAME)
+        if gc is not None:
+            gc.save(NAME)
         for n, label, t in marks:
             print(f"  {n}  {t:6.1f} s  {label}")
         print("assumed or simplified:")

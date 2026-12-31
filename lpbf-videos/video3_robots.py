@@ -399,7 +399,7 @@ def movie():
     # PR 318's rePowder and the charge station inside the enclosure, as videos 4a and 4b draw them (lpbfvid.machines)
     S = stage.build(sc, skip_stations=("atomizer", "doser"))
     room = S.room
-    machines.add(sc, room)
+    atom, _ = machines.add(sc, room)
     v3_chargers.add(sc)
     # for the audit (collide), as in videos 4a and 4b: the doorways' strip curtains are vinyl and bend round what
     # passes (drawn rigid, swung about their tops); and a unit on its charger stands over the charger's floor plate and
@@ -409,6 +409,11 @@ def movie():
     corridor = v3_chargers.corridor(sc, room)
     a1 = robots.MobileArm(sc, "arm1", C1)
     a2 = robots.MobileArm(sc, "arm2", C2)
+    ko = None
+    if os.environ.get("ARM_AUDIT"):          # Audrey's keep-out right of the rePowder's couplings, as in videos 4a and 4b
+        from lpbfvid import keepout
+        ko = keepout.KeepOut(sc, atom, units=("arm1", "arm2"))
+        sc.frame_hooks.append(ko)
     tracks, marks = plan(sc, room, a1, a2)
     print("marks:", {k: round(v, 1) for k, v in marks.items()}, flush=True)
 
@@ -555,6 +560,8 @@ def movie():
         sc.pl.close()
         return
     sc.save()
+    if ko is not None:
+        ko.save(name)
 
 
 def join(n):

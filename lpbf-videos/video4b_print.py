@@ -305,6 +305,9 @@ def main():
     # ------------------------------------------------------------------------------------------ the arms
     a1 = robots.MobileArm(sc, "arm1", A1_START)
     a2 = robots.MobileArm(sc, "arm2", DOCK2)             # at its work spot while the cabinet's rack is laid out
+    if os.environ.get("ARM_AUDIT"):          # does every grasp close on its part (the audit allows the touch, never asks)
+        from lpbfvid import graspcheck
+        sc.graspcheck = graspcheck.GraspCheck(sc)
     if dressing:
         dress_arm1(sc, a1, *dressing)
     rb = a2.rb
@@ -1632,6 +1635,8 @@ def finish(sc, marks):
         sc.save()
     if getattr(sc, "keepout", None) is not None:
         sc.keepout.save(sc.name)
+    if getattr(sc, "graspcheck", None) is not None:
+        sc.graspcheck.save(sc.name)
     print("\nbeats:")
     for n, label, t in marks:
         print(f"  {n:2d}  {t:6.1f} s  {label}")
