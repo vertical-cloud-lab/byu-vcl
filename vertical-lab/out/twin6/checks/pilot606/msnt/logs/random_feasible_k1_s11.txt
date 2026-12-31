@@ -1,0 +1,24 @@
+00:51:52 start random_feasible kappa=1 seed=11 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=8535
+00:51:52 random_feasible k1 s11 $   4220 y -0.1166 best 0.5819 draws 2 rejected 1
+00:51:52 random_feasible k1 s11 $   8440 y -0.2279 best 0.5819 draws 4 rejected 2
+00:51:52 random_feasible k1 s11 $  13250 y -0.1609 best 0.5819 draws 65 rejected 62
+00:51:52 random_feasible k1 s11 $  17580 y 0.1051 best 0.5819 draws 78 rejected 74
+00:51:52 random_feasible k1 s11 $  21810 y -0.0210 best 0.5819 draws 81 rejected 76
+00:51:52 random_feasible k1 s11 $  26430 y -0.0727 best 0.5819 draws 123 rejected 117
+00:51:52 random_feasible k1 s11 $  30740 y 0.2247 best 0.5819 draws 134 rejected 127
+00:51:52 random_feasible k1 s11 $  34950 y 0.0396 best 0.5819 draws 135 rejected 127
+00:51:52 random_feasible k1 s11 $  39260 y 0.2361 best 0.5819 draws 146 rejected 137
+00:51:52 random_feasible k1 s11 $  43490 y -0.3154 best 0.5819 draws 149 rejected 139
+00:51:52 random_feasible k1 s11 $  47840 y -0.1901 best 0.5819 draws 164 rejected 153
+00:51:52 random_feasible k1 s11 $  52080 y -0.1566 best 0.5819 draws 168 rejected 156
+00:51:53 random_feasible k1 s11 $  56290 y -0.1062 best 0.5819 draws 169 rejected 156
+00:51:53 random_feasible k1 s11 $  60580 y -0.2515 best 0.5819 draws 178 rejected 164
+00:51:53 random_feasible k1 s11 $  64990 y -0.0470 best 0.5819 draws 199 rejected 184
+00:51:53 random_feasible k1 s11 $  69260 y 0.2503 best 0.5819 draws 206 rejected 190
+00:51:53 random_feasible k1 s11 $  73980 y -0.0796 best 0.5819 draws 258 rejected 241
+00:51:53 random_feasible k1 s11 $  78640 y -0.2401 best 0.5819 draws 304 rejected 286
+00:51:53 random_feasible k1 s11 $  82920 y 0.1752 best 0.5819 draws 312 rejected 293
+00:51:53 random_feasible k1 s11 $  87130 y -0.0317 best 0.5819 draws 313 rejected 293
+00:51:53 random_feasible k1 s11 $  91530 y 0.1233 best 0.5819 draws 333 rejected 312
+00:51:53 random_feasible k1 s11 $  95890 y -0.2752 best 0.5819 draws 349 rejected 327
+00:51:53 done random_feasible kappa=1 seed=11: final best 0.5819 spent $95890 cpu 0.1s wall 0.4s

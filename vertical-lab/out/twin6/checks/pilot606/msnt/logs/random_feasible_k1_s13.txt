@@ -1,0 +1,25 @@
+00:51:53 start random_feasible kappa=1 seed=13 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=8535
+00:51:53 random_feasible k1 s13 $   4260 y -0.2022 best 0.4609 draws 6 rejected 5
+00:51:53 random_feasible k1 s13 $   8580 y -0.2740 best 0.4609 draws 18 rejected 16
+00:51:53 random_feasible k1 s13 $  12840 y -0.1659 best 0.4609 draws 24 rejected 21
+00:51:53 random_feasible k1 s13 $  17080 y 0.1760 best 0.4609 draws 28 rejected 24
+00:51:53 random_feasible k1 s13 $  21340 y -0.2878 best 0.4609 draws 34 rejected 29
+00:51:53 random_feasible k1 s13 $  25870 y 0.3109 best 0.4609 draws 67 rejected 61
+00:51:53 random_feasible k1 s13 $  30110 y -0.2006 best 0.4609 draws 71 rejected 64
+00:51:53 random_feasible k1 s13 $  34570 y 0.0995 best 0.4609 draws 97 rejected 89
+00:51:53 random_feasible k1 s13 $  38880 y -0.1146 best 0.4609 draws 108 rejected 99
+00:51:53 random_feasible k1 s13 $  43170 y -0.1250 best 0.4609 draws 117 rejected 107
+00:51:53 random_feasible k1 s13 $  47400 y 0.1039 best 0.4609 draws 120 rejected 109
+00:51:53 random_feasible k1 s13 $  51610 y -0.1594 best 0.4609 draws 121 rejected 109
+00:51:53 random_feasible k1 s13 $  55920 y -0.1117 best 0.4609 draws 132 rejected 119
+00:51:53 random_feasible k1 s13 $  60590 y 0.0925 best 0.4609 draws 179 rejected 165
+00:51:53 random_feasible k1 s13 $  64890 y 0.1111 best 0.4609 draws 189 rejected 174
+00:51:53 random_feasible k1 s13 $  69150 y 0.1413 best 0.4609 draws 195 rejected 179
+00:51:53 random_feasible k1 s13 $  73400 y -0.2408 best 0.4609 draws 200 rejected 183
+00:51:53 random_feasible k1 s13 $  77730 y 0.1869 best 0.4609 draws 213 rejected 195
+00:51:53 random_feasible k1 s13 $  81990 y -0.2420 best 0.4609 draws 219 rejected 200
+00:51:53 random_feasible k1 s13 $  86300 y -0.2687 best 0.4609 draws 230 rejected 210
+00:51:53 random_feasible k1 s13 $  90710 y -0.1243 best 0.4609 draws 251 rejected 230
+00:51:53 random_feasible k1 s13 $  94940 y 0.1719 best 0.4609 draws 254 rejected 232
+00:51:53 random_feasible k1 s13 $  99190 y -0.0422 best 0.4609 draws 259 rejected 236
+00:51:53 done random_feasible kappa=1 seed=13: final best 0.4609 spent $99190 cpu 0.1s wall 0.3s

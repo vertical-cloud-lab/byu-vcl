@@ -902,6 +902,12 @@
      "n_runs": 208
     },
     {
+     "stage": "2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31)",
+     "hosted": 68.60605555555556,
+     "orc": 381.87294444444444,
+     "n_runs": 64
+    },
+    {
      "stage": "3a. twin, conventional lab to year 5 (every method but the ablations)",
      "hosted": 49.80997065790857,
      "orc": 8713.681712920597,
@@ -943,6 +949,12 @@
      "n_runs": 112
     },
     {
+     "stage": "2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31)",
+     "hosted": 68.60605555555556,
+     "orc": 381.87294444444444,
+     "n_runs": 64
+    },
+    {
      "stage": "3. twin, conventional lab to year 3 (core methods)",
      "hosted": 389.89812688461654,
      "orc": 938.403799054503,
@@ -950,5 +962,11 @@
     }
    ]
   }
+ },
+ "topup": {
+  "stage": "3c (if needed). conventional lab, seeds 16-31 of standard BO, BOFN, the researchers and feasible-only random from year 1 to year 5",
+  "hosted": 26.156494556049463,
+  "orc": 1784.9770841187826,
+  "n_runs": 64
  }
 }

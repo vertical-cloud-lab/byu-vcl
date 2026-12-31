@@ -4,6 +4,10 @@
 handles noise in section 10, and the full benchmark's plan, for approval, in section 11. The rest of this file
 describes the pilot as prepared.
 
+**Update, 2026-12-31: stage 0 and the MS&T level** (section 12). Sterling approved two changes to the plan, stage 0
+and the fast part of stage 1, about 285 CPU-h on hosted runners. Section 12 says what ran here, what it cost, and what
+is left for the two workflows in `ci/`.
+
 Sterling asked on [PR 606](https://github.com/vertical-cloud-lab/byu-vcl/pull/606) (issue 605) for a pilot that
 decides which planners go into the full rerun: one simulated year, both labs, 8 paired seeds. The pilot is prepared
 and has **not** been dispatched. No ORC job has been started. Everything here is simulated.
@@ -1047,3 +1051,28 @@ checked on seeds 4–7. The truth is read only to score. Everything is simulated
   Against the lab's readings every model is calibrated by day 365. Against the truth, the crack model is not: only 51 %
   of true crack densities fall inside its 90 % interval for an unseen alloy in the automated lab at day 365, because
   the readings miss sparse cracks. Part 2's crack model brings that to 83 %.
+
+## 12. Stage 0 and the MS&T level, 2026-12-31 ([`plan/plan606.md`](plan/plan606.md) section 9)
+
+Sterling approved on 2026-12-30 two changes to the plan, stage 0, and the MS&T level without the authors' pKGFN: about
+285 CPU-h on GitHub-hosted runners (about 200 for stage 0, about 85 for the MS&T level). Nothing else. Both changes are
+marked in the plan as made after seeing the pilot. Everything is simulated.
+
+- **Change 1, noise inside the planners** (plan section 2, *Noise inside the planners*;
+  [`twin/opt/noisefix606.py`](../../../../twin/opt/noisefix606.py)). Every model-based planner now chooses what to
+  build with part 2's crack model (each build's nine-cube mean, with its own known noise and a learned extra) and
+  judges feasibility for a new build's scatter. The pilot's version is the labeled ablation `noise=pilot` (`_pn`).
+  Each cube's own print settings are saved in the trace. On the pilot's saved data, 30 days ahead and against the
+  truth, the new crack model is far better calibrated ([`stage0/models/models_s0.md`](stage0/models/models_s0.md)).
+- **Change 2, days and dollars to a fixed target** (plan sections 6 and 7; [`plan/reach/`](plan/reach/)). T90, 90 % of
+  each seed's oracle, scored on the truth, misses counted. The seeds were re-estimated: 32 automated seeds for the
+  main comparisons' four methods.
+- **Stage 0** ([`stage0/`](stage0/)): part 2's rule in every arm and its replay test; the new arms; the copper proxy no
+  longer from the truth and a test that no planner can read the truth; the screen switch; the pin before numpy;
+  checkpoints and saves inside a day; the slow planners' cost cut (`fast=1`, the same picks at 27 times less CPU a
+  decision on the pilot's stuck day); the pilot's stuck run carried on; an independent review, whose 11 faults were
+  fixed. The rest is [`ci/stage0_606.yml`](../../../../ci/stage0_606.yml): 178 runs, about 146 CPU-h.
+- **The MS&T level** ([`msnt/msnt606.md`](msnt/msnt606.md)): the talk's benchmark with every method, 20 seeds,
+  κ = 0, 0.5 and 1. 264 of its 600 runs ran here, plus BOFN with reuse at κ = 1; the rest is
+  [`ci/msnt606.yml`](../../../../ci/msnt606.yml), about 53 CPU-h.
+- **New prices** (plan section 9, *Totals*): stage 2 about 4,076 CPU-h; recommended about 19,100; cheaper about 3,800.

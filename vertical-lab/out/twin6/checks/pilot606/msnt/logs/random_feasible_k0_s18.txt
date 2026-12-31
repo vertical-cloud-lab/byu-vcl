@@ -1,0 +1,24 @@
+00:51:40 start random_feasible kappa=0 seed=18 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=8535
+00:51:40 random_feasible k0 s18 $   4250 y 0.0185 best 0.2113 draws 5 rejected 4
+00:51:40 random_feasible k0 s18 $   8700 y -0.1918 best 0.2113 draws 30 rejected 28
+00:51:40 random_feasible k0 s18 $  13030 y -0.1167 best 0.2113 draws 43 rejected 40
+00:51:40 random_feasible k0 s18 $  17340 y -0.3032 best 0.2113 draws 54 rejected 50
+00:51:40 random_feasible k0 s18 $  21610 y 0.0871 best 0.2113 draws 61 rejected 56
+00:51:40 random_feasible k0 s18 $  25910 y -0.0888 best 0.2113 draws 71 rejected 65
+00:51:40 random_feasible k0 s18 $  30250 y -0.0926 best 0.2113 draws 85 rejected 78
+00:51:40 random_feasible k0 s18 $  34660 y -0.0379 best 0.2113 draws 106 rejected 98
+00:51:40 random_feasible k0 s18 $  39020 y -0.2116 best 0.2113 draws 122 rejected 113
+00:51:40 random_feasible k0 s18 $  43800 y 0.1301 best 0.2113 draws 180 rejected 170
+00:51:40 random_feasible k0 s18 $  48020 y 0.1868 best 0.2113 draws 182 rejected 171
+00:51:40 random_feasible k0 s18 $  52530 y 0.0081 best 0.2113 draws 213 rejected 201
+00:51:40 random_feasible k0 s18 $  57220 y -0.0784 best 0.2113 draws 262 rejected 249
+00:51:40 random_feasible k0 s18 $  61430 y 0.2689 best 0.2689 draws 263 rejected 249
+00:51:40 random_feasible k0 s18 $  66190 y -0.1518 best 0.2689 draws 319 rejected 304
+00:51:40 random_feasible k0 s18 $  70430 y -0.1737 best 0.2689 draws 323 rejected 307
+00:51:40 random_feasible k0 s18 $  74760 y -0.0531 best 0.2689 draws 336 rejected 319
+00:51:40 random_feasible k0 s18 $  79390 y -0.1254 best 0.2689 draws 379 rejected 361
+00:51:40 random_feasible k0 s18 $  83730 y -0.1730 best 0.2689 draws 393 rejected 374
+00:51:40 random_feasible k0 s18 $  88090 y 0.0384 best 0.2689 draws 409 rejected 389
+00:51:40 random_feasible k0 s18 $  92320 y -0.2770 best 0.2689 draws 412 rejected 391
+00:51:40 random_feasible k0 s18 $  96570 y -0.0944 best 0.2689 draws 417 rejected 395
+00:51:40 done random_feasible kappa=0 seed=18: final best 0.2689 spent $96570 cpu 0.1s wall 0.4s

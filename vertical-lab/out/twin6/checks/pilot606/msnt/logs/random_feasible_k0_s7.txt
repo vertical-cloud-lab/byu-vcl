@@ -1,0 +1,24 @@
+00:51:36 start random_feasible kappa=0 seed=7 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=8535
+00:51:36 random_feasible k0 s7 $   4220 y 0.3628 best 0.3628 draws 2 rejected 1
+00:51:36 random_feasible k0 s7 $   9070 y -0.0936 best 0.3628 draws 67 rejected 65
+00:51:36 random_feasible k0 s7 $  13310 y -0.0206 best 0.3628 draws 71 rejected 68
+00:51:36 random_feasible k0 s7 $  17610 y 0.0790 best 0.3628 draws 81 rejected 77
+00:51:36 random_feasible k0 s7 $  22040 y -0.0517 best 0.3628 draws 104 rejected 99
+00:51:36 random_feasible k0 s7 $  26380 y -0.2281 best 0.3628 draws 118 rejected 112
+00:51:36 random_feasible k0 s7 $  30650 y -0.2721 best 0.3628 draws 125 rejected 118
+00:51:36 random_feasible k0 s7 $  35130 y -0.1427 best 0.3628 draws 153 rejected 145
+00:51:36 random_feasible k0 s7 $  39700 y -0.1809 best 0.3628 draws 190 rejected 181
+00:51:36 random_feasible k0 s7 $  44130 y -0.0869 best 0.3628 draws 213 rejected 203
+00:51:36 random_feasible k0 s7 $  48580 y -0.1106 best 0.3628 draws 238 rejected 227
+00:51:36 random_feasible k0 s7 $  52840 y -0.1483 best 0.3628 draws 244 rejected 232
+00:51:36 random_feasible k0 s7 $  57120 y -0.3121 best 0.3628 draws 252 rejected 239
+00:51:36 random_feasible k0 s7 $  61490 y -0.0834 best 0.3628 draws 269 rejected 255
+00:51:36 random_feasible k0 s7 $  65720 y 0.1290 best 0.3628 draws 272 rejected 257
+00:51:36 random_feasible k0 s7 $  70370 y -0.1326 best 0.3628 draws 317 rejected 301
+00:51:36 random_feasible k0 s7 $  74890 y -0.1175 best 0.3628 draws 349 rejected 332
+00:51:36 random_feasible k0 s7 $  79100 y -0.1459 best 0.3628 draws 350 rejected 332
+00:51:36 random_feasible k0 s7 $  83380 y -0.1199 best 0.3628 draws 358 rejected 339
+00:51:36 random_feasible k0 s7 $  87740 y 0.0285 best 0.3628 draws 374 rejected 354
+00:51:36 random_feasible k0 s7 $  91950 y -0.0176 best 0.3628 draws 375 rejected 354
+00:51:36 random_feasible k0 s7 $  96200 y -0.1967 best 0.3628 draws 380 rejected 358
+00:51:36 done random_feasible kappa=0 seed=7: final best 0.3628 spent $96200 cpu 0.1s wall 0.4s

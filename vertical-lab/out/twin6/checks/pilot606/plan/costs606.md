@@ -37,11 +37,12 @@ CPU-hours a run (mean over the pilot's seeds; the high end of the exponent's 90 
 |---|---|---|---|---|
 | 2. twin, year 1, both labs (the authors' pKGFN in the conventional lab only) | 400 | 397 | 2,941 | 3,338 |
 | 2b. twin, conventional lab's year 1 at 16 more seeds (32 in all; seeds606.py) | 208 | 288 | 0 | 288 |
+| 2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31) | 64 | 69 | 382 | 450 |
 | 3a. twin, conventional lab to year 5 (every method but the ablations) | 128 | 50 | 8,714 | 8,763 |
 | 3b. twin, conventional lab's ablations to year 3 | 64 | 326 | 403 | 729 |
 | 4. twin, automated lab to year 2 (the planners that can) | 112 | 152 | 2,180 | 2,332 |
 | 5. twin, screen right and wrong (year 1 automated, year 5 conventional) | 256 | 217 | 991 | 1,208 |
-| **all twin stages** | | **1,430** | **15,229** | **16,659** |
+| **all twin stages** | | **1,499** | **15,611** | **17,110** |
 
 **Cheaper version, 16 seeds: CPU-hours by stage**
 
@@ -49,5 +50,12 @@ CPU-hours a run (mean over the pilot's seeds; the high end of the exponent's 90 
 |---|---|---|---|---|
 | 2. twin, year 1, both labs (core methods) | 224 | 122 | 1,452 | 1,573 |
 | 2b. twin, conventional lab's year 1 at 16 more seeds (core methods; 32 in all) | 112 | 46 | 0 | 46 |
+| 2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31) | 64 | 69 | 382 | 450 |
 | 3. twin, conventional lab to year 3 (core methods) | 112 | 390 | 938 | 1,328 |
-| **all twin stages** | | **557** | **2,390** | **2,947** |
+| **all twin stages** | | **626** | **2,772** | **3,398** |
+
+**Priced apart, only if stage 3's first seeds call for it** (changed on 2026-12-31):
+
+| Stage | Runs | Hosted runners | ORC | Total |
+|---|---|---|---|---|
+| 3c (if needed). conventional lab, seeds 16-31 of standard BO, BOFN, the researchers and feasible-only random from year 1 to year 5 | 64 | 26 | 1,785 | 1,811 |

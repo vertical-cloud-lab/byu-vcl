@@ -1,7 +1,24 @@
 # PR 606: the full benchmark, a plan for approval
 
-**This is a plan for Sterling to approve, not a launch.** Nothing here has been run beyond the pilot. Every stage
-below needs his go-ahead before any hosted or ORC job starts. Everything is simulated.
+**This is a plan for Sterling to approve, not a launch.** Every stage below needs his go-ahead before any hosted or
+ORC job starts. Everything is simulated.
+
+> **Changed on 2026-12-31, after seeing the pilot.** On 2026-12-30 Sterling approved two changes to this plan, stage 0,
+> and the fast part of stage 1 (the MS&T level without the authors' pKGFN), about 285 CPU-h on GitHub-hosted runners.
+> He has approved nothing else. The changes, each marked where it is made:
+>
+> 1. **Noise inside the planners** (section 2, *Noise inside the planners*). Every model-based planner now chooses
+>    what to build with part 2's crack model (the nine cubes' mean, with each build's own noise) and judges
+>    feasibility for a new build's scatter. The pilot's version stays as a labeled ablation.
+> 2. **Days and dollars to a fixed target as the primary measure** (sections 6 and 7). The target is T90, 90 % of
+>    each seed's oracle, and B and R become companions. The pilot says days and dollars don't separate the three
+>    leading planners in the automated lab either, and they are noisier than B. Seeds were re-estimated: 32 in the
+>    automated lab for the four methods in the main comparisons.
+> 3. **Stage 0 and the MS&T level** (section 9, *Stage 0, 2026-12-31* and *The MS&T level, 2026-12-31*): what ran,
+>    what it cost, and what is left for hosted runners, with the workflow inputs.
+> 4. **New prices** (section 9, *Totals*): stage 2, and the recommended and cheaper versions.
+>
+> Before these changes, sections 6 and 7 were as in commit `633ce6f`.
 
 It follows the MS&T benchmark (digital-alloy-lab `benchmarks/bofn-prelim`, the talk's figure, rerun in its PRs 652 and
 656: eight methods, 20 seeds, one $100k budget) and extends it to the twin. The costs come from the pilot's measured CPU
@@ -18,18 +35,23 @@ figures are drawn from the pilot's runs by [`mock606.py`](mock606.py).
   time are part of the run.
 - **What it answers.** Which planners find better alloys for the money and the time; how much of the gain comes from
   the automated lab and how much from the AI planner; and whether the answers hold when the CALPHAD screen is wrong.
-- **How it's judged.** One primary measure, B, the best alloy found by day 365. Seven comparisons are named in advance,
-  with a correction for testing seven things at once. The recommended alloy, R, under part 2's rule is reported
-  beside it. Everything else is labeled exploratory.
-- **Seeds.** 16 in the automated lab, enough to see a difference of 0.03 in B. 32 in the conventional lab, where a
-  year is only about 50 tests and the results vary more.
-- **Cost.** About 18,700 CPU-hours as recommended, nearly all on ORC, or about 3,300 for a cheaper core. It comes in
-  stages, each useful alone, and each launched only with Sterling's approval. Two things are priced but not planned:
-  the slow planners beyond year 1 in the automated lab, which would take tens of thousands of CPU-hours because a
-  decision's cost grows about as the square of the data, and the authors' pKGFN in the automated lab, about 730
-  CPU-hours a run for one year.
-- **Before anything runs** (stage 0): fix the screening funnel's copper proxy, which reads the truth; put part 2's
-  recommendation rule in every method; and add a test that no planner sees the truth.
+- **How it's judged** (changed on 2026-12-31). The primary measure is the days and the dollars each method takes to
+  reach a fixed target, T90 (90 % of each seed's best possible alloy), scored on the truth, with runs that never reach
+  it counted. B, the best alloy by day 365, and R, the recommended alloy under part 2's rule, are companions. The
+  comparisons are named in advance (section 6), with a correction for testing several things at once. Everything else
+  is labeled exploratory.
+- **Seeds** (changed on 2026-12-31). 32 in the automated lab for the four methods in the main comparisons and 16 for
+  the rest; 32 in the conventional lab, where a year is only about 50 tests. Days and dollars to T90 are noisier than
+  B (section 7).
+- **Cost** (changed on 2026-12-31). About 19,100 CPU-hours as recommended, nearly all on ORC, or about 3,800 for a
+  cheaper core. Stage 2, year 1 in both labs with every method, is about 4,100. It comes in stages, each useful
+  alone, and each launched only with Sterling's approval. Two things are priced but not planned: the slow planners
+  beyond year 1 in the automated lab, and the authors' pKGFN in the automated lab, about 730 CPU-hours a run for one
+  year.
+- **Stage 0 and the MS&T level** (approved 2026-12-30, run 2026-12-31, section 9): the planners now use the noise
+  fixes inside their own choices; no planner can read the truth (a test fails if one can); the new methods are in; a
+  speed cut makes the slowest planner's late decisions about 27 times cheaper with the same picks; and the pilot's
+  stuck run is finished. The rest runs on hosted runners from two workflow files, with their inputs given below.
 
 ## 1. What it asks, at two levels
 
@@ -83,6 +105,49 @@ one part of standard BO; it is reported apart from the methods.
 So the plan runs it at the MS&T level (60 runs, 850–2,700 CPU-h on ORC), and in the twin's conventional lab for year
 1. In the automated lab it stays priced but unrun, unless the MS&T level shows it competitive. The twin's own
 `pkgfn3_ga` stands in there, labeled as a different implementation.
+
+### Noise inside the planners
+
+**Changed on 2026-12-31, after seeing the pilot (Sterling's change 1).** In the pilot every planner chose what to build
+with the one-cube crack model, and part 2's noise fixes ([`../results/noise/noise606.md`](../results/noise/noise606.md))
+reached only the lab's final recommendation. Now every model-based planner uses them inside its own models and
+acquisition ([`twin/opt/noisefix606.py`](../../../../../twin/opt/noisefix606.py), whose docstring has the details):
+
+- **V2, the nine cubes:** one crack row a build, the log of the mean of its nine cubes' readings, not the bars cube
+  alone. The lab's own pass of a build reads the same mean.
+- **V3, each build's own noise:** each crack row carries the known variance of its mean, from its nine replicates,
+  and the model learns an extra noise on top (the scatter between builds).
+- **V1, a new build's scatter in feasibility:** the density bar and the crack rule are applied to what a *new build*
+  would measure, the model's latent sample plus a draw of its noise, not to the latent mean.
+
+| Arm | Crack model | How its acquisition treats the noise |
+|---|---|---|
+| `gpbo7`, `gpbo7_ei` | V2 + V3 | qLogNEI (`gpbo7_ei`: qLogEI at the best measured utility), BoTorch's own, with V1 in its two constraints. qLogNEI's baseline is the noisy incumbents, as built in |
+| `gpbo7_cal` | V2 + V3 | as `gpbo7`, with each NUTS draw's own porosity noise in V1 |
+| `saasbo7` | V2, with SAAS's own learned noise | BoTorch's fully Bayesian SAAS GP takes a learned noise or a fixed one, not both, so it gets no V3; V1 with each draw's noise |
+| `gpbo7_score` | none (one GP of the score) | V2 in the score it models (a build passes on its nine-cube mean); V1 and V3 don't apply |
+| `bofn7`, `bofn7_noreuse` | the crack node V2 + V3 | the network's qLogNEI with V1 on the porosity and crack nodes; reprints valued by the same acquisition |
+| `random_filtered` | V2 + V3 | its filter keeps a draw if the chance a new build is made, dense and crack-free is at least 0.5 each (V1: the predictive probability) |
+| `random_uniform`, `tiered`, `expert` | no models | unchanged |
+| `pkgfn3_ga` | its own GP code: one learned noise per node, not part 2's crack model | its own network KG on the latent posterior; stage 0 did not change it (section 9, *Stage 0*) |
+
+Copper takes V1 only (each of its deposit's blocks is already a row). **Built-ins first:** BoTorch's
+`FixedNoiseGaussianLikelihood` (with `learn_additional_noise`) for V3, and its qLogNEI/qLogEI and constraint
+handling. Two custom pieces, one line of reason each: BoTorch 0.18 has no heteroskedastic GP, so the likelihood is
+built by hand and handed to `SingleTaskGP`; and `posterior(X, observation_noise=True)` can't add noise to some outputs
+of a model list and not others (the utility's outputs must stay latent), so V1's noise draws are added inside the
+constraints, from fixed seeded draws shared by every candidate, as BoTorch's base samples are (since the review of
+2026-12-31, a candidate's draws are independent of the baseline points' draws; they had shared the first point's).
+
+What V1 does to each bar (from the review): for porosity, a new build's scatter is the model's whole noise; for
+crack, only the learned extra between builds (median sd about 0.11 on the log scale), since a build's own reading
+noise is in V3 and the lab now passes a build on its nine cubes' mean. So V1 widens porosity's feasibility more than
+crack's.
+
+**The pilot's version stays as a labeled ablation:** `pilot606.py ... noise=pilot` (run names `_pn`). Stage 0's
+paired check runs both versions under part 2's recommendation rule, so they differ only in the planners' noise
+handling. Each build's nine cubes' own print settings are now saved in the trace (`all_params`), so all nine can be
+used for porosity later. The lab's recommendation uses part 2's rule (V1 + V2 + V3) in both versions.
 
 ## 3. Lab against planner
 
@@ -147,75 +212,129 @@ Differences that remain, stated in every report:
 
 ## 6. Measures, fixed before the benchmark runs
 
-**Primary measure: B**, the true utility of the best new alloy each method has tested by day 365, in each lab. A run
-that tests no new alloy scores 0. B measures the search, which is where the methods differ, and it is what the talk's
-figure plots (the best so far against spend). It is also the steadiest measure in the pilot (section 7). At the MS&T
-level the same measure is the best design found within the $100k.
+**Changed on 2026-12-31, after seeing the pilot** ([`reach/target606.md`](reach/target606.md)). The primary measure
+was B. By day 365 in the automated lab `gpbo7`, `gpbo7_cal` and `bofn7` all have a mean B of about 0.85, so B at one
+year can't separate them, and the talk's claim was about reaching a good alloy for less. The target below was fixed
+from each seed's oracle and reference alloys before any method's days or dollars were computed.
 
-**Key secondary measure: R**, the true utility of the alloy each method recommends at day 365, under part 2's rule
-(V1 + V2 + V3; [`../results/noise/noise606.md`](../results/noise/noise606.md)). A date with no recommendation scores
-0. R is what a lab would actually hand over, so it is reported next to B everywhere, with the same comparisons and the
-same correction as a family of its own. Under part 2's rule it is nearly as steady as B in the automated lab, but not
-in the conventional lab, where after a year's ~50 tests most arms still recommend a truly failing alloy in 1 or 2 of
-8 runs (section 7).
+**The target, T90: 90 % of each seed's oracle** (step 5's, [`../oracle/oracle606.md`](../oracle/oracle606.md); no run
+reaches it). It is the same value in both labs and for every method. It is the same share of the best possible alloy
+in every seed, and above the best reference alloy in 6 of the pilot's 8. A run reaches T90 with the first new alloy
+whose **true** utility, the twin's score of the tested part, is at or above it. The lab's reading never counts: in the
+pilot it would have credited 37 of 55 automated runs earlier than the truth did, or with an alloy that never truly
+reached T90.
 
-**The main comparisons**, each paired by seed and named now (B at day 365):
+**Primary measures: days and dollars to T90.**
+
+- **Days**: when the result of the test that reached T90 came back. A run that hasn't reached T90 by the horizon scores
+  the horizon (the restricted mean).
+- **Dollars**: the campaign's direct spend by then (stock, consumables, partners and services, the opening stock
+  included; the row's `spend_to_target` definition). A run that hasn't reached T90 by the horizon scores the lab's cap.
+  The cap is the largest spend at the horizon among all that lab's runs, every method pooled, rounded up to the next
+  $0.1M: in the pilot's year 1, $1.4M automated and $0.3M conventional. (Each run's own spend would make a method that
+  spends little and finds nothing look cheap.)
+- **Horizons**: day 365 in the automated lab. Day 1,826 in the conventional lab (stage 3): it takes about five years
+  to run the automated lab's year of tests (section 3), and in its first year 55 of the pilot's 64 runs never reached
+  T90. If stage 3 is not run, comparisons 2, 4 and 6 are judged on B at day 365 instead, and the primary family is the
+  seven tests left.
+- Reported beside each: the share of runs that reached T90, the median days and dollars, and the share reached
+  against days and against dollars.
+- **At the MS&T level**, which has no time, the same rule gives the new spend to reach 90 % of the problem's optimum,
+  with a run that never gets there within the $100k scoring $100k, and the best design found within the $100k as its
+  companion. That level's target was not checked against data here.
+
+**Companions: B and R.** B is the true utility of the best new alloy tested by day 365; a run that tests none scores
+0. R is the true utility of the alloy recommended at day 365 under part 2's rule (V1 + V2 + V3;
+[`../results/noise/noise606.md`](../results/noise/noise606.md)); a date with no recommendation scores 0. Each is
+reported for the same seven comparisons, as a family of its own with the same correction. B is the conventional lab's
+measure at year 1, and its main result until stage 3 reports.
+
+**The main comparisons**, each paired by seed:
 
 1. and 2. BOFN with powder reuse against standard BO, in each lab (the talk's claim);
 3. and 4. standard BO against the researcher-led campaign, in each lab;
 5. and 6. standard BO against feasible-only random, in each lab (does modeling beat a smart random search?);
-7. the automated lab with standard BO against the conventional lab with researchers (the lab's case).
+7. the automated lab with standard BO against the conventional lab with researchers (the lab's case), at day 365 in
+   both labs.
 
-That is seven comparisons. Each gets a Holm-adjusted p-value at a 10 % family-wise level and a simultaneous 90 %
-interval (Bonferroni: 98.6 % each).
+Days for all seven and dollars for the six within a lab make 13 tests. Each gets a Holm-adjusted p-value at a 10 %
+family-wise level and a simultaneous 90 % interval (Bonferroni: 99.2 % each). Comparison 7's dollars are exploratory:
+direct dollars leave out the automated lab's capital, its opening stock (about $470k) is a stocking choice, and the cap
+would score a conventional run that misses T90 at more than five times what that lab spends in a year.
+
+**Comparison 1 is also read for equivalence.** In the pilot `bofn7` reached T90 3 days sooner than `gpbo7` on average
+(90 % interval: 27 days sooner to 20 days later), for $36k more (−$57k to +$128k). At 32 seeds a paired two one-sided
+test at 90 % shows equivalence within ±19 to ±29 days and ±$73k to ±$163k with 80 % power, if the two are truly equal.
+Sterling fixes the margins before stage 2; ±30 days and ±$150k would fit.
 
 **Everything else is exploratory**, reported with plain 90 % paired intervals and labeled exploratory:
 
-- B and R at the longer horizons (the conventional lab's day 1,826, the automated lab's day 730);
-- the best and recommended alloys against days and dollars;
-- days and dollars to T1 and T2, counting runs that never get there (restricted mean to the horizon, and the share
-  that got there);
+- days and dollars to T85, T95, T1 (the best reference alloy) and T2 (halfway from T1 to the oracle);
+- days and dollars to T90 at the other horizons (the conventional lab's day 365, the automated lab's day 730);
+- dollars with the lab's fixed costs (capital, facility, labor), and comparison 7's dollars;
+- B and R at the longer horizons, and the best and recommended alloys against days and dollars;
 - the share of recommendations that truly fail;
 - calibration (stated against actual pass rate);
-- the ablations, the screen cases, copper, and every other method pair.
+- the ablations, the screen cases, copper (in the pilot's year, 7 of 55 automated runs and none of 64 conventional runs
+  reached T90), and every other method pair.
 
 ## 7. Seeds
 
-From the pilot's spread ([`seeds606.py`](seeds606.py) → [`seeds606.md`](seeds606.md)): the paired sd of each measure
-between arms in each lab (every pair of arms but `random_uniform`), and the smallest paired difference detectable at
-80 % power. "Main" is after the Bonferroni correction over the seven main comparisons at a 10 % family-wise level;
-Holm is never less powerful. The lab-against-lab row is the automated against the conventional lab's `gpbo7`, the
-nearest the pilot has to comparison 7.
+**Re-estimated on 2026-12-31 for the new measure** ([`reach/target606.py`](reach/target606.py) →
+[`reach/target606.md`](reach/target606.md)), the way [`seeds606.py`](seeds606.py) estimated B's: the paired sd in
+each lab over every pair of arms but `random_uniform`. The table gives the smallest paired difference detectable at 80
+% power. "Corrected" is Bonferroni over the 13 primary tests at a 10 % family-wise level (0.77 % each); for B and R it
+is over their own seven (1.43 % each). Holm is never less powerful. The lab-against-lab row is the automated against
+the conventional lab's `gpbo7`, the nearest the pilot has to comparison 7.
 
-| Measure | Lab | Paired sd | 16 seeds: unadjusted / main | 24 seeds | 32 seeds |
+| Measure | Lab | Paired sd | 16 seeds: unadjusted / corrected | 24 seeds | 32 seeds |
 |---|---|---|---|---|---|
-| **B** | automated | 0.029 | 0.021 / **0.026** | 0.017 / 0.021 | 0.015 / 0.017 |
-| **B** | conventional | 0.155 | 0.116 / 0.142 | 0.092 / 0.111 | 0.079 / **0.095** |
-| **B** | lab against lab | 0.063 | 0.047 / **0.058** | 0.038 / 0.045 | 0.032 / 0.039 |
-| R, part 2's rule | automated | 0.049 | 0.037 / **0.045** | 0.029 / 0.035 | 0.025 / 0.030 |
-| R, part 2's rule | conventional | 0.372 | 0.279 / 0.341 | 0.222 / 0.267 | 0.190 / 0.227 |
-| R, the pilot's recorded rule | automated | 0.404 | 0.302 / 0.370 | 0.241 / 0.290 | 0.206 / 0.247 |
-| R, the pilot's recorded rule | conventional | 0.387 | 0.290 / 0.355 | 0.231 / 0.279 | 0.198 / 0.237 |
+| **days to T90** | automated | 54 d | 40 / **53** d | 32 / 42 d | 27 / **35** d |
+| **dollars to T90** | automated | $307k | $230k / **$306k** | $183k / $239k | $157k / **$202k** |
+| **days to T90** | lab against lab, day 365 | 70 d | 52 / 69 d | 42 / 54 d | 36 / **46** d |
+| days to T90, year 1 (too censored) | conventional | 54 d | 41 / 54 d | 32 / 42 d | 28 / 36 d |
+| dollars to T90, year 1 (too censored) | conventional | $52k | $39k / $52k | $31k / $40k | $27k / $34k |
+| B (companion) | automated | 0.029 | 0.021 / 0.026 | 0.017 / 0.021 | 0.015 / 0.017 |
+| B (companion) | conventional | 0.155 | 0.116 / 0.142 | 0.092 / 0.111 | 0.079 / 0.095 |
+| B (companion) | lab against lab | 0.063 | 0.047 / 0.058 | 0.038 / 0.045 | 0.032 / 0.039 |
+| R, part 2's rule (companion) | automated | 0.049 | 0.037 / 0.045 | 0.029 / 0.035 | 0.025 / 0.030 |
+| R, part 2's rule (companion) | conventional | 0.372 | 0.279 / 0.341 | 0.222 / 0.267 | 0.190 / 0.227 |
 
-For scale, the pilot's own paired differences in B (8 seeds, 90 % t-interval): in the automated lab `bofn7` minus
-`gpbo7` +0.001 [−0.006, +0.008] and `gpbo7` minus `random_filtered` +0.059 [+0.037, +0.081]; in the conventional lab
-−0.043 [−0.080, −0.005] and +0.131 [+0.042, +0.219].
+For scale, the pilot's own paired differences in days and dollars to T90 (8 seeds, 90 % t-interval):
 
-**Recommended: 16 seeds in the automated lab and 32 in the conventional lab.** Seeds 0–15 run in both labs, so
-comparison 7 pairs 16; seeds 16–31 run in the conventional lab only.
+- automated, `bofn7` minus `gpbo7`: −3 days [−27, +20] and +$36k [−57, +128] (B: +0.001);
+- automated, `gpbo7` minus `random_filtered`: −51 days [−85, −18] and −$420k [−675, −165] (B: +0.059);
+- lab against lab, `gpbo7`: −68 days [−114, −21] (B: +0.063);
+- conventional, year 1: `bofn7` minus `gpbo7` +11 days [−7, +29]; `gpbo7` minus `random_filtered` −38 days [−85, +9]
+  (B: −0.043 and +0.131).
 
-- **The automated lab:** 16 seeds detect a difference of 0.026 in B after the correction, and 0.045 in R. That is
-  enough to settle the main comparisons, including "no real difference".
-- **The conventional lab:** B varies five times as much, since a year there is only about 50 tests. 32 seeds detect
-  0.095 after the correction, about the size of the pilot's `gpbo7` against `random_filtered` gap. The 16 extra seeds
-  cost about 290 CPU-h, since a conventional year is cheap (stage 2b, section 9). The longer horizons keep 16 seeds.
-- **Part 2's rule is what makes R usable.** Under the pilot's recorded rule, R's paired sd is 0.40 in the automated
-  lab, so 16 seeds would detect only 0.37. Under part 2's rule no automated run but uniform random's recommends a
-  truly failing alloy at day 365, and the sd falls to 0.049. The conventional lab's barely falls (0.387 to 0.372): most
-  of its arms still recommend a truly failing alloy in 1 or 2 of 8 runs, with about 50 tests in the year to go on.
-- **R as the primary measure instead** would work in the automated lab at 16 seeds (0.045 after the correction). In
-  the conventional lab at year 1 even 32 seeds detect only 0.23, so its R comparisons would have to be judged at year 5
-  (stage 3). R's spread there is unknown until stage 3's first seeds report.
+**Recommended: in the automated lab, 32 seeds for the four methods in comparisons 1, 3, 5 and 7, and 16 for the
+others. In the conventional lab, 32 seeds at year 1 as before, and 16 to year 5, topped up to 32 if stage 3's first
+seeds call for it.**
+
+- **The automated lab.** 32 seeds detect 35 days and $202k after the correction. In the pilot, standard BO beat
+  feasible-only random by 51 days and $420k. Two strong planners vary less (`bofn7` against `gpbo7`: sd 35 days and
+  $138k), so between them 32 seeds detect about 23 days and $91k. At 16 seeds the figures are 53 days and $306k. The
+  16 extra seeds of standard BO, BOFN, the researchers and feasible-only random cost about 450 CPU-h, mostly
+  BOFN's (24 a run, ORC).
+- **The conventional lab.** In a year there, days and dollars to T90 are too censored to be primary: only 9 of the
+  pilot's 64 runs reached T90, and six of its eight methods did so in at most one of eight runs. So comparisons 2, 4
+  and 6 are judged at day 1,826, with stage 3's 16 seeds. The pilot can't estimate the spread there. If the
+  conventional lab's fifth year looks like the automated lab's first, as their test counts suggest, 16 seeds would
+  detect about 265 days and 32 about 175 (15 % and 10 % of the horizon, as in the automated lab). Re-estimate after
+  stage 3's first 16 seeds, from the pooled paired sd, which doesn't say which method leads. If needed, carry seeds
+  16–31 of the four methods in comparisons 2, 4 and 6 to year 5: about 1,800 CPU-h more, mostly BOFN's 81 a run. Year
+  1 keeps 32 seeds (stage 2b), for B and for comparison 7.
+- **The lab against lab.** Comparison 7 pairs 32 seeds: standard BO's 32 in the automated lab against the
+  researchers' 32 in the conventional lab's year 1. That detects 46 days after the correction. In the pilot, the
+  automated lab's `gpbo7` reached T90 68 days before the conventional lab's.
+- **Days and dollars answer the talk's question; they don't buy power.** For every main comparison the pilot can
+  stand in for, B needs as few seeds as days or dollars, or fewer. To detect the pilot's own difference at 5 %,
+  standard BO against feasible-only random takes 5 seeds on B against 10 on days and 9 on dollars in the automated
+  lab, and 11 against 29 and 18 in the conventional lab's year 1. The lab against lab takes 10 on B and 11 on days.
+  **Nor do days and dollars separate the three planners B couldn't**: `bofn7` and `gpbo7_cal` each reached T90 within
+  3 days and $36k of `gpbo7` on average. What they add is the answer in days and dollars and, at 32 seeds, equivalence
+  within about a month.
 
 ## 8. Checks on the methods
 
@@ -287,9 +406,9 @@ previous stage's day-365 checkpoints, so a longer horizon costs only its extra y
 
 | Stage | What | Why it stands alone | CPU-h (recommended) | Where |
 |---|---|---|---|---|
-| **0. Prepare** | Part 2's rule in `confirm606` for every arm, with a test that it reproduces the replay's picks. The new arms (`tiered` with a proxy not taken from the truth, `expert`, `bofn7` without reuse, `pkgfn3_ga`, the authors' pKGFN adapter), each checked on round 8's engine. The screen switch, and a measurement of the pilot's node. The no-truth test. The portable pin moved before numpy. Checkpoints at days 120/240/365. A one-seed smoke year of each new arm. Any cost cut below, verified | the improved rule can re-score the pilot at once; the leak test and arm checks are needed whatever is run | about 200 (smoke years and the cost-cut check) | hosted, and ORC for the slow smoke years |
-| **1. MS&T level** | Every method that runs there, 20 seeds, κ = 0, 0.5 and 1, $100k: the talk's figure with paired intervals | the like-for-like successor of the talk's figure, in a day | about 85, plus the authors' pKGFN about 1,740 (850–2,700) | hosted; the authors' pKGFN on ORC |
-| **2. Twin, year 1** | Both labs, every method but the authors' pKGFN in the automated lab, 16 seeds; 2b: 16 more seeds in the conventional lab (section 7) | the main twin comparisons, and the four-way at day 365 | 3,630 (2b: 290) | hosted 690, ORC 2,940 |
+| **0. Prepare** | Part 2's rule in `confirm606` for every arm, with a test that it reproduces the replay's picks. The noise fixes inside the planners (change 1), checked on the pilot's saved data, and a paired check of old against new. The new arms (`tiered` with a proxy not taken from the truth, `expert`, `bofn7` without reuse, `pkgfn3_ga`, the authors' pKGFN adapter), each checked on round 8's engine. The screen switch, and a measurement of the pilot's node. The no-truth test. The portable pin moved before numpy. Checkpoints at days 120/240/365, and saves inside a day. The slow planners' cost cut, verified | the improved rule can re-score the pilot at once; the leak test and arm checks are needed whatever is run | **approved 2026-12-30**, about 200. Run here about 15; the rest about 150 (from the pilot's CPU; up to 270) in `ci/stage0_606.yml` (*Stage 0, 2026-12-31* below) | hosted |
+| **1. MS&T level** | Every method that runs there, 20 seeds, κ = 0, 0.5 and 1, $100k: the talk's figure with paired intervals | the like-for-like successor of the talk's figure, in a day | **approved 2026-12-30 without the authors' pKGFN**, about 85. Run here about 6; the rest about 53 in `ci/msnt606.yml`. The authors' pKGFN about 1,740 (850–2,700), not approved | hosted; the authors' pKGFN on ORC |
+| **2. Twin, year 1** | Both labs, every method but the authors' pKGFN in the automated lab, 16 seeds; 2b: 16 more seeds in the conventional lab; 2c: 16 more automated seeds for the four methods in the main comparisons (sections 6 and 7, changed on 2026-12-31) | the main twin comparisons, and the four-way at day 365 | **4,076** (2: 3,338; 2b: 288; 2c: 450), from the pilot's CPU, unpinned and without the speed cut (re-priced on 2026-12-31) | hosted 754, ORC 3,323 |
 | **3. Conventional lab to year 5** | Every method but the authors' pKGFN to day 1,826, the ablations to day 1,095 | the conventional lab's own answer, and the four-way on days to target | 9,490 | mostly ORC |
 | **4. Automated lab to year 2** | The planners that can: random, tiered, researcher-led, `gpbo7`, `gpbo7_score`, `gpbo7_ei` | whether the ranking holds as the data doubles | 2,330 | mostly ORC |
 | **5. The screen right and wrong** | `tiered`, `expert`, `gpbo7`, `random_uniform`; year 1 automated, year 5 conventional | question 3 in the twin | 1,210 | mostly ORC |
@@ -302,15 +421,158 @@ on one core. An automated year of `gpbo7_cal` is 17–60 CPU-h.
 
 | Version | What | CPU-h | Hosted | ORC |
 |---|---|---|---|---|
-| **Recommended** | stages 0–5 as above: 16 seeds, and 32 in the conventional lab's year 1 | **about 18,700** (twin 16,700; MS&T 85 + 1,740; stage 0 about 200) | about 1,600 | about 17,100 |
-| **Cheaper** | stage 0; the MS&T level with a 3-seed spot check of the authors' pKGFN at κ = 1; the twin's core methods (both random arms, tiered, researcher-led, `gpbo7`, SAASBO, BOFN with reuse) for year 1 in both labs (16 seeds, 32 in the conventional lab) and to year 3 in the conventional lab (16 seeds); no ablations or screen cases in the twin | **about 3,300** (twin 2,950; MS&T 85 + 90; stage 0 about 200) | about 700 | about 2,600 |
+| **Recommended** | stages 0–5 as above: 16 seeds, 32 in the conventional lab's year 1 and 32 in the automated lab's year 1 for the four main methods | **about 19,100** (twin 17,110; MS&T 85 + 1,740; stage 0 about 200) | about 1,800 | about 17,350 |
+| **Cheaper** | stage 0; the MS&T level with a 3-seed spot check of the authors' pKGFN at κ = 1; the twin's core methods (both random arms, tiered, researcher-led, `gpbo7`, SAASBO, BOFN with reuse) for year 1 in both labs (16 seeds, 32 in the conventional lab, and 32 in the automated lab for the main comparisons' methods) and to year 3 in the conventional lab (16 seeds); no ablations or screen cases in the twin | **about 3,800** (twin 3,398; MS&T 85 + 90; stage 0 about 200) | about 900 | about 2,860 |
+| *Priced apart* | 3c: the conventional lab's main comparisons at 32 seeds to year 5, only if stage 3's first 16 seeds call for it (section 7) | 1,811 | 26 | 1,785 |
+
+**Re-priced on 2026-12-31** ([`totals606.py`](totals606.py)). Before, the totals were about 18,700 and 3,300; the
+change is the 32 automated seeds for the main comparisons (2c, +450). Three things move these prices, none of them
+counted yet:
+
+- **The speed cut** (`fast=1`, *Cutting the slow planners' cost* below) makes a `gpbo7`-family decision at the
+  automated lab's year end about 27 times cheaper with the same picks. Most of automated `gpbo7_cal`'s and SAASBO's
+  CPU is in their last 65 days, so their year-1 runs (33 and an estimated 67 CPU-h each, most of stage 2's ORC share)
+  could fall several-fold. Stage 0's `cutcheck` group measures it over a whole run before any price counts on it.
+- **The pin.** These prices are unpinned (the pilot's pin took no effect). A conventional-lab run costs the same
+  pinned (measured), but the automated lab's late decisions are large matrix products that run 2 to 5 times slower
+  pinned. Stage 2's automated share is about 3,500 of its 4,076 (conventional 576), so pinning it would bring stage 2
+  to about 7,600 to 18,000, about 11,000 at 3 times.
+- **Packing.** Two runs a 2-core hosted runner keep each run at the pilot's speed; four would inflate each run's CPU
+  clock about 1.6-fold through hyper-threading.
 
 The cheaper version's ORC share is mostly automated SAASBO in year 1 (about 67 CPU-h a run, estimated, since the
 pilot didn't run it there), then automated `bofn7` (24 a run) and conventional SAASBO to year 3 (60 a run). The
 pilot's longest run, 60 CPU-h, ran on hosted runners by chaining jobs, so most of this could run without ORC. It is
 slow to shepherd, though.
 
+### Stage 0, 2026-12-31
+
+**Added on 2026-12-31.** Sterling approved stage 0 on 2026-12-30, about 200 CPU-h on hosted runners. What this
+session did on its own runner, and what is left for [`ci/stage0_606.yml`](../../../../../ci/stage0_606.yml):
+
+| Item | State | Where |
+|---|---|---|
+| Part 2's recommendation rule in every arm, and a test that it reproduces the replay's picks | done: 17 of 17 tests pass, the replay's picks on five saved dates | `twin/confirm606.py`, `twin/tests/test_noisefix606.py`, [`../stage0/tests_noisefix606_replay.txt`](../stage0/tests_noisefix606_replay.txt) |
+| The noise fixes inside the planners (change 1), the pilot's version kept as an ablation | done; smoke runs of `gpbo7` (both labs), `bofn7`, `random_filtered`, `gpbo7_cal` and `saasbo7` (conventional) ran clean, and each decision log shows the new noise handling | section 2; `twin/opt/noisefix606.py`; [`../stage0/smoke/`](../stage0/smoke/) |
+| The new models on the pilot's saved data, 30 days ahead, against the truth | done (below) | [`../stage0/models/models_s0.md`](../stage0/models/models_s0.md) |
+| The paired check of old against new | in the workflow: every model-based planner in the conventional lab, 8 seeds; the automated lab's `gpbo7`, `gpbo7_score`, `gpbo7_ei` and `random_filtered` for a year and `gpbo7_cal` and `bofn7` to day 240, 4 seeds | [`../stage0/jobs_s0.py`](../stage0/jobs_s0.py), [`../stage0/paired_s0.py`](../stage0/paired_s0.py) |
+| `tiered`'s copper proxy no longer from the truth, and a test that fails if any planner can read a truth field | done: the proxy has its own error (lognormal, sigma 0.4, its own seed stream; the old one stays as `tiered_truthproxy`); planners see a sealed view; the test fails on the old code and passes on the new (its three slow cases are in the workflow's tests job) | `twin/opt/arms_s0.py`, `twin/policies.py`, `twin/tests/test_no_truth.py`, [`../stage0/arms/`](../stage0/arms/) |
+| The new arms on round 8's engine, with short smoke runs | done: `tiered`, `expert`, `bofn7_noreuse`, `pkgfn3_ga`, 23 tests; short conventional smoke runs (their gates hold the planners back from a model decision in a short run); a year of each in the workflow's `new_arms` | `twin/opt/arms_s0.py`, `twin/tests/test_arms_s0.py` |
+| The authors' pKGFN adapter, tested on a few decisions | done, on frozen decisions only; not campaign-ready (it raises unless `PKGFN_AUTHORS_TRY=1`) and not scheduled | `twin/opt/pkgfn_authors_s0.py`, `twin/opt/vendor_pkgfn/` (frazier-lab/partial_kgfn at `501924b`, MIT) |
+| The screen switch, and the share of the truly best designs the pilot's node passes | done: of the truly best tenth of designs, the pilot's node passes 80 % in aluminum (60–90 % over seeds) and 95 % in copper (86–100 %); right 100 % and 99 %, half 50 % and 50 %, wrong 0 % | [`../stage0/arms/screen_s0.md`](../stage0/arms/screen_s0.md), [`half_s0.md`](../stage0/arms/half_s0.md) |
+| The portable pin before numpy | done (not with `legacy=1`); its cost measured (above) | `pilot606.py`, [`../stage0/pin/`](../stage0/pin/) |
+| Checkpoints at days 120, 240 and 365; saves inside a day; an hourly save | done; a run stopped at day 112.5 and carried on, and one saved 13 times, each match the unbroken run bit for bit | `pilot606.py`, [`../stage0/cmp_inday_s0.txt`](../stage0/cmp_inday_s0.txt), [`../stage0/savetest/`](../stage0/savetest/) |
+| The slow planners' cost: profile, then the cuts that keep the picks | done (above) | [`../stage0/slow/`](../stage0/slow/), `twin/opt/fast606.py` |
+| The pilot's `vertical_gpbo7_cal_s6` | running here (since 02:22 UTC): carried on from the pilot's day-358 save with `legacy=1 inday=1 fast=1`; every decision so far the same picks as the pilot's own attempts | [`../stage0/finish/`](../stage0/finish/) |
+| An independent review of the stage-0 code | done: 11 faults found and fixed before any hosted run, among them a crash the finish job would have hit at its first decision and the workflow's Python set-up | [`../stage0/review/review1_s0.md`](../stage0/review/review1_s0.md) |
+
+**The new models on the pilot's saved data.** Each model was refitted at days 150, 240 and 330 of the pilot's runs and asked about the
+builds that came back in the next 30 days, judged against the truth. In the automated lab (1,252 held-out builds so
+far; seeds 0-3), the pilot's planners' crack model, the latent probability from the bars cube, said a build would be
+crack-free with probability 0.998 or more for 479 builds, of which 73 % were; its Brier score was 0.263 and its 90 %
+intervals held the truth 57 % of the time. Stage 0's model (V2 + V3 with a new build's scatter, V1) scored 0.166, held
+the truth 88 % of the time, and of the 46 builds it put at 0.998 or more, 96 % were crack-free. In the conventional
+lab (1,374 builds, 168 run-dates): 0.241 against 0.179, and coverage 0.66 against 0.79. V1 also fixed the automated
+lab's porosity intervals (coverage 0.76 to 0.96) but hardly the conventional lab's (0.72 to 0.75), an open point:
+the conventional lab's porosity model is still overconfident.
+
+**What `pkgfn3_ga` does with noise.** It is the twin's own network knowledge-gradient code, with one learned noise per
+node on a latent posterior. Stage 0 did not give it part 2's crack model: its nodes are its own GPs, and fitting V2 +
+V3 into them is a change to the method, not a fix. It is a stand-in for the authors' pKGFN, labeled so.
+
+**What is left, and how to start it.** Install [`ci/stage0_606.yml`](../../../../../ci/stage0_606.yml) as
+`.github/workflows/stage0_606.yml`, then dispatch on branch `claude/issue-605-20261225-1556`:
+
+1. `groups=selftest` (a few minutes): two 30-day runs to try the machinery on hosted runners.
+2. All inputs at their defaults (`groups` empty, `pin=off`, `fast=1`, `hours=4.5`, `tests=true`): 178 runs in 89
+   jobs, two runs a job, plus the tests job. About 146 CPU-h from the pilot's CPU (266 if every run cost as much as
+   the pilot's costliest seed); the speed cut should bring it lower.
+3. Again with `resume_run_id` set to the previous dispatch's run id, until its summary says nothing is waiting.
+
+With this session's runner (about 15 CPU-h of stage-0 work, helpers included), stage 0 comes to about 160 of the
+approved 200 CPU-h. `pin=portable` would make it about 320; I recommend unpinned for stage 0, since every compared
+pair shares a runner.
+
+### The MS&T level, 2026-12-31
+
+**Added on 2026-12-31.** Approved on 2026-12-30 without the authors' pKGFN, about 85 CPU-h. The talk's benchmark
+(digital-alloy-lab `benchmarks/bofn-prelim`, with PR 652's and PR 656's code at heads `a14314c` and `b9c08a0`; nothing
+was posted there) is copied into [`../msnt/`](../msnt/), with the commits in [`../msnt/SOURCES.md`](../msnt/SOURCES.md)
+and the full report in [`../msnt/msnt606.md`](../msnt/msnt606.md). Every method that runs there, 20 paired seeds,
+κ = 0, 0.5 and 1, $100k of new spend. Uniform random, feasible-only random (new), standard BO in Ax, SAASBO (new),
+tiered screening, a researcher-led method (new), plain EI, BOFN with and without powder reuse, and the twin's
+hand-written pKGFN, labeled everywhere as a different implementation from the authors'. **The authors' pKGFN is not
+run:** about 326 CPU s a step in PR 656 with its search cut down, 14 to 44 CPU-h a run, 850 to 2,700 CPU-h for 60
+runs, on ORC. It needs Sterling's approval.
+
+**Where it stands.** 264 of the 600 runs ran here: all 20 seeds at every κ of uniform random, feasible-only random,
+the researcher-led method and Ax; 11 seeds of plain EI at κ = 1; one seed of each other method at each κ that fit. BOFN
+with reuse at κ = 1, seeds 1 to 19, is running here now so that BOFN against standard BO has paired seeds. About 2.3
+CPU-h so far.
+
+![best alloy against spend, every method, each kappa](../msnt/analysis/fig_best_vs_spend.png)
+
+**Compared with the talk and the PRs.** Uniform random repeats PR 656's runs and the talk's stored runs purchase for
+purchase, so the problem, its starting data and its seeds are the talk's. Standard BO (Ax, 20 seeds) ends at 64, 74
+and 83 % of the optimum at κ = 0, 0.5 and 1, against PR 656's 57, 73 and 82 % and the talk's 84 % at κ = 1 (the
+talk's was a hand-written EI). Model-based runs don't repeat seed for seed across machines (1 of 61 identical to the
+PRs' committed run of the same code and seed; floating point on different processors, amplified by BO), so the
+comparison with the PRs is between distributions over seeds. Against Ax, on 20 paired seeds: uniform random ends 27,
+21 and 15 points behind, feasible-only random 11, 24 and 31 behind, the researcher-led method level at κ = 0 after
+leading by 42 points at $25k, and 11 and 26 behind at κ = 0.5 and 1. Both screen-bound methods gain when the screen
+is right (κ = 0) and lose when it misses the nucleant's effect (κ = 1).
+
+**BOFN against standard BO.** Not yet settled here. The same code's runs in PR 656, scored by this level's rules, put BOFN
+with powder reuse ahead of Ax at every κ: by 8.8 points of the optimum at $100k at κ = 1 (90 % interval 1.3 to 16.4;
+20 seeds; p = 0.044), 17.6 at κ = 0.5 and 34.6 at κ = 0 (8 and 9 seeds). This level's 20 paired seeds at every κ are
+to confirm that or not.
+
+**Two things weren't blind**, as the report says: the researcher-led method's rules were revised after its first
+results (its first version started from the best starting alloy, which fails the screen in 18 to 19 of 20 seeds, and
+so never left it), and the targets T80 and T90 were chosen after reading the PRs' tables, before any model-based run
+here.
+
+**What is left, and how to start it.** Install [`ci/msnt606.yml`](../../../../../ci/msnt606.yml) as
+`.github/workflows/msnt606.yml`, then dispatch on branch `claude/issue-605-20261225-1556` with the defaults
+(`methods` empty: all ten; `kappas` `0,0.5,1`; `seeds` `0-19`), and again with `resume_run_id` until every run is
+done. The workflow skips the runs committed in `msnt/results`. 31 jobs, 336 runs, about 53 CPU-h expected (no job over 2.6), fewer once this session's own BOFN
+runs are committed. With this session's runs, the level comes to about 60 of the 85 CPU-h approved.
+
 ### Cutting the slow planners' cost without changing their picks
+
+**Measured on 2026-12-31** ([`../stage0/slow/slow606.md`](../stage0/slow/slow606.md)). The pilot's stuck run,
+automated `gpbo7_cal` seed 6, is slow, not endless: day 359 holds 8 planner searches of 2,258 to 4,000 CPU s each.
+97.7 % of a search is the genetic search's acquisition calls, and 84 % is the fully Bayesian porosity model's
+posterior, computed for all 219 baseline rows when the acquisition needs only the candidate's. The cut (`fast=1`,
+[`twin/opt/fast606.py`](../../../../../twin/opt/fast606.py)) computes the candidate's rows alone, from GPyTorch's own
+caches, and scores 64 candidates a call. It is exact in algebra and differs in round-off (about 1e-13 relative). Its
+checks, all passed:
+
+- 15 of 15 picks the same designs on saved day-359 states, bit for bit; a decision 27 times cheaper (4,837 to 178 CPU s);
+- the pilot's own run carried on with it from day 358 (`legacy=1 fast=1`): the five decisions the pilot's stuck
+  attempts had logged (days 359.17 to 359.33) were the same picks, bit for bit (at one of them the pilot's two attempts,
+  on different runners, disagreed with each other, and it matched one), at 194 to 432 s a decision on a loaded runner
+  against 2,258 to 4,000;
+- whole runs with and without it: conventional `gpbo7_cal` to day 130, 8 of 8 decisions the same picks and the row
+  identical, at half the decision time; automated `gpbo7` to day 160, 10 of 10 and the row identical
+  ([`../stage0/cut/`](../stage0/cut/));
+- each acquisition checks itself against BoTorch's own path at its first call and falls back if they differ.
+
+Stage 0's `cutcheck` group compares it over a full automated `gpbo7` year and `gpbo7_cal` to day 240 before any
+price counts on it. About 76 % of a cut decision is BoTorch's pruning of the baseline, which the cut leaves alone.
+Measured and not taken: the pin's cost (next), caching repeated candidates (4,510 of 4,533 are distinct), and skipping
+BoTorch's second pruning (not exact).
+
+**The pin's cost** (measured 2026-12-31). The portable pin (twin/repro.py: MKL's CPU-independent branch, numpy's AVX2
+kernels, OpenBLAS's Haswell kernels with a fixed cache size) never took effect in the pilot, which imported numpy
+first. Stage 0's job script now applies it before numpy when `TWIN_PIN=portable`. On this session's AMD EPYC 7763 it
+makes large matrix products 2 to 5 times slower (posterior products 4.97 against 19.08 GFLOP/s; pruning's sampling
+5.61 against 28.59; Cholesky 4.08 against 8.68). A whole conventional `gpbo7` run to day 130 cost the same pinned and
+unpinned (625 and 630 CPU s, side by side; the picks differed from the fourth decision, the row didn't), since its
+matrices are small. So the pin is a choice of reproducibility on any CPU against about 3 times the automated lab's
+CPU, and stage 0's workflow defaults to unpinned, as the pilot ran in effect (`pin` input).
+
+**Before 2026-12-31**, this section read:
 
 What a decision costs in the automated lab at year end, from the pilot's counters: `gpbo7_cal` about 1,900 CPU s
 (n 400–600, 1.1 decisions a day), `bofn7` about 900, `gpbo7` about 200. The NUTS refits are probably a small part:
@@ -351,25 +613,39 @@ The lab-against-planner figure is in section 3.
 
 ## 11. What needs approval
 
-Sterling's decisions, each separate:
+Sterling's decisions, each separate (updated on 2026-12-31; stage 0 and the MS&T level without the authors' pKGFN
+were approved on 2026-12-30):
 
 1. The method list and roles (section 2), including leaving the authors' pKGFN out of the automated lab, and
    running SAASBO there for year 1 (about 67 CPU-h a run, estimated).
-2. The primary measure (B), the key secondary (R under part 2's rule) and the seven main comparisons (section 6), and
-   the seeds: 16 in the automated lab, 32 in the conventional lab's year 1 (section 7). Or R as the primary measure,
-   with the conventional lab's R comparisons judged at year 5 (section 7 gives its power).
+2. The primary measure, now days and dollars to T90 with B and R as companions, the main comparisons (section 6),
+   and the seeds: 32 in the automated lab for the four main methods and 16 for the rest, 32 in the conventional
+   lab's year 1 (section 7). Changed after seeing the pilot.
 3. The horizons: year 1 for both labs, year 5 for the conventional lab, year 2 for the automated lab's cheaper
    planners.
-4. Which version: recommended (about 18,700 CPU-h, mostly ORC) or cheaper (about 3,300).
-5. Whether to try the cost cuts in stage 0, and whether a capped GP may be used past year 1 in the automated lab.
-6. Then each stage's launch, one at a time. This session launched nothing.
+4. Which version: recommended (about 19,100 CPU-h, mostly ORC) or cheaper (about 3,800). Stage 2 alone is about
+   4,100.
+5. **New:** the pin for stage 2 and later. Unpinned, a run's rows depend on its runner's CPU model but each
+   comparison is across seeds anyway; pinned, every row repeats on any CPU, at about 3 times the automated lab's CPU
+   (stage 2 about 11,000 instead of 4,100). Stage 0 runs unpinned.
+6. **New:** the speed cut (`fast=1`) for stage 2 and later, once stage 0's `cutcheck` runs confirm it over a full
+   year. It keeps the picks to round-off and could take most of the cost out of the automated lab's slow planners.
+7. The authors' pKGFN at the MS&T level: all 60 runs (850 to 2,700 CPU-h on ORC) or a 3-seed spot check at κ = 1
+   (about 90).
+8. Whether a capped GP may be used past year 1 in the automated lab.
+9. Then each stage's launch, one at a time. This session launched nothing on GitHub: stage 0's and the MS&T level's
+   remaining runs wait for their two workflow files to be installed and dispatched.
 
 ## 12. In plain language
 
-We want to know three things: which ways of choosing the next experiment find better alloys for the money and the
-time; how much of the gain comes from the automated lab itself rather than from the AI; and whether the answers hold
+We want to know three things: which ways of choosing the next experiment find a good alloy soonest and for the least
+money; how much of the gain comes from the automated lab itself rather than from the AI; and whether the answers hold
 when the computer screen that filters alloys is wrong. The plan runs every method many times, with the same start
 data and the same rules, on two simulated problems: the simple one from the MS&T talk and the full twin of both labs.
-We fix in advance which number counts most (the best alloy found within a year) and which seven comparisons we test,
-so the results can't be picked after the fact. It costs about 18,700 CPU-hours, mostly on ORC, in stages that are
-each worth having on their own, and nothing runs until Sterling approves each stage.
+Since the pilot, the main yardstick is how many days and dollars a method needs to reach a good alloy (90 % of the
+best possible), because by the end of a year the three leading methods all reach about the same alloy. The planners
+now judge their own experiments with the better crack model the pilot's analysis found, and a test makes sure none of
+them can peek at the simulated truth. The preparation stage and the quick MS&T comparison are approved and partly
+done; the rest of them is ready to start from two workflow files. The whole benchmark would cost about 19,100
+CPU-hours, mostly on ORC, in stages that are each worth having on their own, and nothing more runs until Sterling
+approves each stage.

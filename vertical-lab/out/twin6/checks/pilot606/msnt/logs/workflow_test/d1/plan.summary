@@ -1,0 +1,37 @@
+Jobs: ["saasbo_k0_s0-19"]
+| Job | Method | kappa | Seeds | Runs left | Expected CPU-h (left) | Plan CPU-h with the safety factor |
+|---|---|---|---|---|---|---|
+| `tiered_k0_s0-19` | tiered | 0 | 0-19 | 19 | 0.61 | 0.91 |
+| `tiered_k0.5_s0-19` | tiered | 0.5 | 0-19 | 19 | 0.60 | 0.90 |
+| `tiered_k1_s0-19` | tiered | 1 | 0-19 | 19 | 0.56 | 0.85 |
+| `ei_k0_s0-19` | ei | 0 | 0-19 | 19 | 0.11 | 0.17 |
+| `ei_k0.5_s0-19` | ei | 0.5 | 0-19 | 19 | 0.12 | 0.18 |
+| `ei_k1_s0-19` | ei | 1 | 0-19 | 9 | 0.06 | 0.09 |
+| `saasbo_k0_s0-19` | saasbo | 0 | 0-19 | 19 | 2.52 | 3.78 |
+| `saasbo_k0.5_s0-19` | saasbo | 0.5 | 0-19 | 19 | 2.39 | 3.59 |
+| `saasbo_k1_s0-19` | saasbo | 1 | 0-19 | 19 | 2.44 | 3.67 |
+| `eifn_k0_s0-19` | eifn | 0 | 0-19 | 19 | 0.45 | 0.67 |
+| `eifn_k0.5_s0-19` | eifn | 0.5 | 0-19 | 19 | 0.48 | 0.72 |
+| `eifn_k1_s0-19` | eifn | 1 | 0-19 | 19 | 0.51 | 0.76 |
+| `bofn_reuse_k0_s0-10` | bofn_reuse | 0 | 0-10 | 11 | 2.61 | 3.91 |
+| `bofn_reuse_k0_s11-19` | bofn_reuse | 0 | 11-19 | 9 | 2.13 | 3.20 |
+| `bofn_reuse_k0.5_s0-10` | bofn_reuse | 0.5 | 0-10 | 11 | 2.61 | 3.91 |
+| `bofn_reuse_k0.5_s11-19` | bofn_reuse | 0.5 | 11-19 | 9 | 2.13 | 3.20 |
+| `bofn_reuse_k1_s0-10` | bofn_reuse | 1 | 0-10 | 10 | 2.37 | 3.56 |
+| `bofn_reuse_k1_s11-19` | bofn_reuse | 1 | 11-19 | 9 | 2.13 | 3.20 |
+| `pkgfn_twin_k0_s0-7` | pkgfn_twin | 0 | 0-7 | 8 | 2.61 | 3.92 |
+| `pkgfn_twin_k0_s8-15` | pkgfn_twin | 0 | 8-15 | 8 | 2.61 | 3.92 |
+| `pkgfn_twin_k0_s16-19` | pkgfn_twin | 0 | 16-19 | 4 | 1.31 | 1.96 |
+| `pkgfn_twin_k0.5_s0-3` | pkgfn_twin | 0.5 | 0-3 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k0.5_s4-7` | pkgfn_twin | 0.5 | 4-7 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k0.5_s8-11` | pkgfn_twin | 0.5 | 8-11 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k0.5_s12-15` | pkgfn_twin | 0.5 | 12-15 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k0.5_s16-19` | pkgfn_twin | 0.5 | 16-19 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k1_s0-3` | pkgfn_twin | 1 | 0-3 | 3 | 1.63 | 2.45 |
+| `pkgfn_twin_k1_s4-7` | pkgfn_twin | 1 | 4-7 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k1_s8-11` | pkgfn_twin | 1 | 8-11 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k1_s12-15` | pkgfn_twin | 1 | 12-15 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k1_s16-19` | pkgfn_twin | 1 | 16-19 | 4 | 2.18 | 3.26 |
+| **total** | | | | | **52.6** | 78.9 |
+
+31 jobs.

@@ -6,8 +6,15 @@ version and a cheaper one. Reads ``cost_plan606.json`` (the pilot's arms: year 1
 
 Where a run goes: a hosted GitHub runner if it needs at most 20 CPU-h and no simulated day over 1 CPU-h (up to four
 chained 5-hour jobs; the pilot chained up to 15 for its slowest runs, which works but is slow to shepherd); otherwise
-BYU's ORC, where a run is one batch job. A day over about 5 CPU-h can't run on hosted runners at all as the code
-stands, since a job stops only at a day's boundary. Everything is simulated.
+BYU's ORC, where a run is one batch job. Before stage 0 a day over about 5 CPU-h couldn't run on hosted runners at
+all, since a job stopped only at a day's boundary; stage 0's job script saves inside a day (``inday=1``), so such runs
+are now only slow to shepherd there, not impossible, and the rule is kept as a matter of shepherding.
+
+**Changed on 2026-12-31, after the pilot** (``reach/target606.md``): the recommended and cheaper versions add stage
+2c, 16 more automated-lab seeds (32 in all) of the four methods in the main comparisons 1, 3, 5 and 7 (standard BO,
+BOFN with reuse, the researcher-led campaign and feasible-only random), for days and dollars to T90. The top-up of the
+conventional lab's comparisons 2, 4 and 6 to 32 seeds at year 5 is priced apart (``TOPUP``), since it runs only if
+stage 3's first seeds call for it. Everything is simulated.
 """
 import json
 from pathlib import Path
@@ -109,6 +116,19 @@ def where(h, peak):
     return "ORC"
 
 
+# Changed on 2026-12-31 (reach/target606.md): the four methods in comparisons 1, 3, 5 and 7 at 32 seeds in the automated
+# lab's year 1, for days and dollars to T90
+MAIN4 = ("gpbo7", "bofn7", "expert", "random_filtered")
+STAGE_2C = dict(stage="2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 "
+                      "and 7 (32 in all; changed 2026-12-31)",
+                runs=[("vertical", a, 1) for a in MAIN4], seeds=16)
+# Priced apart: seeds 16-31 of the conventional lab's comparisons 2, 4 and 6 to year 5, only if stage 3's first 16
+# seeds call for it (reach/target606.md)
+TOPUP = dict(stage="3c (if needed). conventional lab, seeds 16-31 of standard BO, BOFN, the researchers and "
+                   "feasible-only random from year 1 to year 5",
+             runs=[("conventional", a, 5) for a in MAIN4], from_year=1, seeds=16)
+
+
 # The plan's stages: (name, level, what runs). Twin runs carry on from the previous stage's day-365 checkpoints, so a
 # longer horizon costs only its extra years.
 def stages(version):
@@ -123,6 +143,7 @@ def stages(version):
         S.append(dict(stage="2b. twin, conventional lab's year 1 at 16 more seeds (32 in all; seeds606.py)",
                       runs=[("conventional", a, 1) for a in twin] + [("conventional", "pkgfn_authors", 1)],
                       seeds=16))
+        S.append(STAGE_2C)
         S.append(dict(stage="3a. twin, conventional lab to year 5 (every method but the ablations)",
                       runs=[("conventional", a, 5) for a in main5], from_year=1))
         S.append(dict(stage="3b. twin, conventional lab's ablations to year 3",
@@ -138,6 +159,7 @@ def stages(version):
                       runs=[(lab, a, 1) for lab in LABS for a in core]))
         S.append(dict(stage="2b. twin, conventional lab's year 1 at 16 more seeds (core methods; 32 in all)",
                       runs=[("conventional", a, 1) for a in core], seeds=16))
+        S.append(STAGE_2C)
         S.append(dict(stage="3. twin, conventional lab to year 3 (core methods)",
                       runs=[("conventional", a, 3) for a in core], from_year=1))
     return S
@@ -155,22 +177,25 @@ def main():
                                                          where=where(c[0], c[2]))
             rows.append(r)
     out = dict(rows=rows, versions={})
+
+    def price(st, seeds):
+        hosted = orc = 0.0
+        for lab, arm, Y in st["runs"]:
+            c = cost(C, lab, arm, Y)
+            prev = cost(C, lab, arm, st["from_year"]) if st.get("from_year") else None
+            h = c[0] - (prev[0] if prev else 0.0)
+            h *= st.get("seeds", seeds) * st.get("cases", 1)
+            if where(c[0], c[2]) == "hosted":
+                hosted += h
+            else:
+                orc += h
+        return dict(stage=st["stage"], hosted=hosted, orc=orc, n_runs=len(st["runs"]) *
+                    st.get("seeds", seeds) * st.get("cases", 1))
+
     for version, seeds in (("recommended", 16), ("cheaper", 16)):
-        V = []
-        for st in stages(version):
-            hosted = orc = 0.0
-            for lab, arm, Y in st["runs"]:
-                c = cost(C, lab, arm, Y)
-                prev = cost(C, lab, arm, st["from_year"]) if st.get("from_year") else None
-                h = c[0] - (prev[0] if prev else 0.0)
-                h *= st.get("seeds", seeds) * st.get("cases", 1)
-                if where(c[0], c[2]) == "hosted":
-                    hosted += h
-                else:
-                    orc += h
-            V.append(dict(stage=st["stage"], hosted=hosted, orc=orc, n_runs=len(st["runs"]) *
-                          st.get("seeds", seeds) * st.get("cases", 1)))
+        V = [price(st, seeds) for st in stages(version)]
         out["versions"][version] = dict(seeds=seeds, stages=V)
+    out["topup"] = price(TOPUP, 16)
     (HERE / "totals606.json").write_text(json.dumps(out, indent=1))
     md = ["# PR 606: what the full benchmark costs (generated by `totals606.py`)", "",
           "CPU-hours a run (mean over the pilot's seeds; the high end of the exponent's 90 % interval in brackets for "
@@ -206,6 +231,10 @@ def main():
             th += s["hosted"]
             to += s["orc"]
         md.append(f"| **all twin stages** | | **{th:,.0f}** | **{to:,.0f}** | **{th + to:,.0f}** |")
+    t = out["topup"]
+    md += ["", "**Priced apart, only if stage 3's first seeds call for it** (changed on 2026-12-31):", "",
+           "| Stage | Runs | Hosted runners | ORC | Total |", "|---|---|---|---|---|",
+           f"| {t['stage']} | {t['n_runs']} | {t['hosted']:,.0f} | {t['orc']:,.0f} | {t['hosted'] + t['orc']:,.0f} |"]
     (HERE / "costs606.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 

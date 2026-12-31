@@ -1,0 +1,3 @@
+02:42:06 done /tmp/msnt-jobtest/d1/out/saasbo_k0_s0-19/results/k0/saasbo_s1.json cpu 34.3s wall 44.4s
+
+--- stderr ---

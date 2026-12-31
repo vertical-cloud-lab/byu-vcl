@@ -1,0 +1,10 @@
+02:49:35 start bofn_reuse kappa=1 seed=1 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=34970
+02:49:53 bofn_reuse k1 s1 it  1 full  $   4210 best 0.1160 logEI -2.57 bound 3/7 17.0s
+02:50:08 bofn_reuse k1 s1 it  2 full  $   8420 best 0.1160 logEI -4.05 bound 3/7 15.0s
+02:50:24 bofn_reuse k1 s1 it  3 full  $  12630 best 0.1160 logEI -4.32 bound 3/7 16.5s
+02:50:53 bofn_reuse k1 s1 it  4 reuse $  15330 best 0.1160 logEI -3.65 bound 0/2 28.3s
+02:51:16 bofn_reuse k1 s1 it  5 full  $  19540 best 0.1160 logEI -3.49 bound 2/7 23.3s
+02:51:40 bofn_reuse k1 s1 it  6 full  $  23750 best 0.2351 logEI -3.55 bound 1/7 23.5s
+02:52:02 bofn_reuse k1 s1 it  7 full  $  27960 best 0.3437 logEI -4.27 bound 1/7 22.4s
+02:52:43 bofn_reuse k1 s1 it  8 full  $  32170 best 0.3648 logEI -3.57 bound 1/7 40.7s
+02:53:17 bofn_reuse k1 s1 it  9 reuse $  34870 best 0.3648 logEI -5.23 bound 1/2 34.0s

@@ -1,0 +1,25 @@
+01:48:06 start ax_bo kappa=1 seed=0 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=27311
+01:48:06 ax k1 s0 it  1 $   4210 y 0.0215 best 0.2282 rec 0.2282 node Sobol bound 0 0.1s
+01:48:08 ax k1 s0 it  2 $   8420 y -0.0116 best 0.2282 rec 0.2282 node MBM bound 1 1.6s
+01:48:10 ax k1 s0 it  3 $  12630 y -0.0941 best 0.2282 rec 0.2282 node MBM bound 0 2.1s
+01:48:12 ax k1 s0 it  4 $  16840 y 0.0616 best 0.2282 rec 0.2282 node MBM bound 2 1.6s
+01:48:14 ax k1 s0 it  5 $  21050 y 0.0305 best 0.2282 rec 0.2282 node MBM bound 1 2.5s
+01:48:17 ax k1 s0 it  6 $  25260 y 0.3851 best 0.3851 rec 0.3851 node MBM bound 1 2.0s
+01:48:18 ax k1 s0 it  7 $  29470 y 0.5167 best 0.5167 rec 0.3851 node MBM bound 1 1.6s
+01:48:21 ax k1 s0 it  8 $  33680 y 0.4896 best 0.5167 rec 0.5167 node MBM bound 1 2.7s
+01:48:24 ax k1 s0 it  9 $  37890 y 0.4461 best 0.5167 rec 0.5167 node MBM bound 1 2.3s
+01:48:27 ax k1 s0 it 10 $  42100 y 0.1446 best 0.5167 rec 0.5167 node MBM bound 2 2.4s
+01:48:29 ax k1 s0 it 11 $  46310 y 0.5628 best 0.5628 rec 0.5167 node MBM bound 2 2.4s
+01:48:31 ax k1 s0 it 12 $  50520 y 0.0301 best 0.5628 rec 0.5628 node MBM bound 2 1.8s
+01:48:33 ax k1 s0 it 13 $  54730 y 0.5401 best 0.5628 rec 0.5628 node MBM bound 3 2.0s
+01:48:36 ax k1 s0 it 14 $  58940 y 0.4764 best 0.5628 rec 0.5628 node MBM bound 2 2.5s
+01:48:39 ax k1 s0 it 15 $  63150 y 0.5296 best 0.5628 rec 0.5628 node MBM bound 2 3.0s
+01:48:42 ax k1 s0 it 16 $  67360 y 0.3885 best 0.5628 rec 0.5628 node MBM bound 2 2.3s
+01:48:47 ax k1 s0 it 17 $  71570 y 0.4945 best 0.5628 rec 0.5628 node MBM bound 2 4.2s
+01:48:50 ax k1 s0 it 18 $  75780 y 0.5326 best 0.5628 rec 0.5628 node MBM bound 2 2.6s
+01:48:54 ax k1 s0 it 19 $  79990 y 0.5332 best 0.5628 rec 0.5628 node MBM bound 2 4.1s
+01:48:57 ax k1 s0 it 20 $  84200 y 0.4980 best 0.5628 rec 0.5628 node MBM bound 3 2.9s
+01:49:02 ax k1 s0 it 21 $  88410 y 0.5849 best 0.5849 rec 0.5296 node MBM bound 2 4.7s
+01:49:06 ax k1 s0 it 22 $  92620 y 0.5044 best 0.5849 rec 0.5849 node MBM bound 2 2.9s
+01:49:09 ax k1 s0 it 23 $  96830 y 0.5904 best 0.5904 rec 0.5849 node MBM bound 2 3.2s
+01:49:09 done ax_bo kappa=1 seed=0: final best 0.5904 spent $96830 cpu 30.6s wall 63.5s

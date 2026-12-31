@@ -1,0 +1,430 @@
+# PR 606, MS&T level: the talk's benchmark with every method (partial)
+
+**Status (2026-12-31, about 03:00 UTC): partial; the rest is a workflow ready to dispatch.** Run here: all 60 runs
+(20 seeds at κ = 0, 0.5 and 1) of uniform random, feasible-only random, the researcher-led method and standard BO
+(Ax); 11 seeds of plain EI at κ = 1; and seed 0 of every other method at every κ that fit (tiered screening, plain EI,
+SAASBO and BOFN without reuse at all three; BOFN with reuse and the pKGFN stand-in at κ = 1 only). That is 264 of the
+600 runs, 2.0 CPU-hours of runs and about 2.3 with everything else this session ran. The other 336 runs, about 53
+CPU-hours expected, are 31 jobs of a workflow ([below](#the-workflow-for-the-rest)), which brings the level to about
+55 of the ~85 CPU-hours approved. The plan allowed about 8 CPU-hours here; three other workers on this runner held
+this session's two slots to about 2 (wall time ran 2-2.5 times CPU time for most of the session). The authors' pKGFN
+is not run ([below](#not-run-the-authors-pkgfn): 850-2,700 CPU-hours, ORC). Figures and tables mark a method
+"partial" until it has 20 seeds at every κ.
+
+**In brief.**
+
+- **The benchmark is the talk's problem exactly:** uniform random repeats PR 656's 44 runs and the talk's 20 purchase
+  for purchase, and standard BO (Ax, 20 seeds at each κ) ends close to PR 656's: 64, 74 and 83 % of the optimum at
+  $100k at κ = 0, 0.5 and 1, against PR 656's 57, 73 and 82 % (12, 12 and 20 seeds).
+- **BOFN against standard BO is not yet tested here** (one seed of BOFN with reuse, at κ = 1). The same code's runs
+  in PR 656, scored by this level's rules, put BOFN with reuse ahead of Ax at every κ (by 8.8 points at $100k at
+  κ = 1, 20 seeds, p = 0.044; by 17.6 and 34.6 at κ = 0.5 and 0, 8-9 seeds). The workflow's 20 paired seeds at every
+  κ decide it.
+- **Against Ax, 20 paired seeds (pre-registered):** uniform random ends 27, 21 and 15 points behind at κ = 0, 0.5 and
+  1 (every p < 0.01); feasible-only random 11, 24 and 31 behind; the researcher-led method is level at κ = 0 (+1.6,
+  p = 0.76) after leading by 42 points at $25k, and 11 and 26 behind at κ = 0.5 and 1.
+- **Both screen-bound methods follow the screen.** Feasible-only random gains 16 points over uniform random when the
+  screen is right (κ = 0) and loses 16 when it misses the nucleant's effect (κ = 1), like tiered screening in the PRs.
+- **SAASBO** (one seed per κ) ended at 71, 83 and 62 % of the optimum, below Ax on the same seed at every κ (by 10,
+  6 and 23 points). Its proposals sat on the box's bounds far more often than Ax's (3.0-4.2 of 7 coordinates a step,
+  against 1.4-1.7): with this few points its sparsity prior keeps the model smooth across the box.
+
+Everything here is simulated. The problem is the MS&T talk's benchmark in
+[vertical-cloud-lab/digital-alloy-lab](https://github.com/vertical-cloud-lab/digital-alloy-lab)
+(`benchmarks/bofn-prelim/bofn_alloy.py`), copied with PR 652's and PR 656's code (see [SOURCES.md](SOURCES.md) for
+commits, paths and the one change). Seven inputs (four composition fractions, the atomizer setting, laser power and
+scan speed), a CALPHAD → atomize → print → tensile network, and an objective of strength less 0.3 times a known
+critical-mineral burden. A stage costs $10 (CALPHAD), $1,500 (atomize), $2,500 (print) or $200 (tensile test): a new
+alloy through all four is $4,210, a new powder lot of a simulated composition $4,200, a reprint of an existing lot
+and its test $2,700. κ is how strongly the nucleant suppresses hot cracking in printing, which the CALPHAD screen
+can't see (κ = 0: the screen is exactly right; κ = 1: it misses the full effect). Every method starts each seed from
+the same data (CALPHAD on 32 compositions and five alloys made and tested, sunk) and has $100k of new spend. There is
+no noise, so the best alloy found is the best true value.
+
+## Rules fixed before the results
+
+Written into [`analyze_msnt606.py`](analyze_msnt606.py) before it first ran, and not changed after:
+
+1. *B*, the measure: the true objective of the best alloy printed and tensile-tested so far, as a percentage of each
+   κ's known optimum ([`optimum606.json`](optimum606.json): 0.4848, 0.5307 and 0.6937 at κ = 0, 0.5 and 1, the
+   normalizer PRs 652 and 656 use), against new spend from $0 to $100k on a $250 grid. The starting data are sunk.
+2. The figure: per κ, every method's mean over seeds with a 90 % t-interval of the mean. A method with fewer than 20
+   seeds is labeled "partial".
+3. Targets: T80 and T90, 80 % and 90 % of each κ's optimum. Not 95 %: in PRs 652 and 656 almost no method's mean
+   reaches 95 % by $100k, so a 95 % target would say little about spend.
+4. Spend to a target, per run: the new spend at which its best tested alloy first reaches the target (0 if the
+   starting data already do). A run that never reaches it counts at $100k: the restricted mean spend to $100k, given
+   with the share of runs that reach the target.
+5. Paired differences against standard BO (Ax), on the seeds both have: B at $25k, $50k and $100k and the restricted
+   mean spend to T80 and T90, each with a 90 % paired t-interval, the share of seeds won and lost, and a two-sided
+   exact sign-flip permutation p-value. All exploratory: the plan's correction for multiple comparisons is for the
+   twin's seven named comparisons, not this level.
+
+Two things were not blind, and are said here so they can be weighed:
+
+- **The researcher-led rules were revised after their first results were seen.** The first version took the best
+  starting alloy as its base whether or not the screen passed it. The best starting alloy fails the screen in 18-19
+  of the 20 seeds at each κ, and a one-factor step from a screen-failing composition nearly always fails it too, so
+  in most seeds the first version never left its starting composition and only tuned the process (κ = 0 seeds 1-5:
+  23-36 compositions screened out, no new alloy made). Its mean B at $100k was 28 %, 48 % and 72 % at κ = 0, 0.5 and 1. The
+  revision ([`planners_new.py`](src/msnt606/planners_new.py), `run_researcher`) starts from the best tested alloy the
+  screen passes and works through known screen-passing systems first, as round 6g's `expert` does. It was written to
+  fix that fault, not tuned on results, but it was adopted after they were seen. Only the revision's runs are kept.
+- **T80 and T90 were chosen after reading the PRs' tables** (rule 3), though before any model-based run here.
+
+## Methods and where each stands
+
+| Method (file name) | Code | Required | Run here: seeds at κ = 0 / 0.5 / 1 | Left for the workflow: jobs, runs, expected CPU-h |
+|---|---|---|---|---|
+| Uniform random (`random`) | PR 656 `random_stored.py` (the stored `policies.run('random')`) | required | 20 / 20 / 20 | none (all 60 done here) |
+| Feasible-only random (`random_feasible`) | new (`planners_new.py`) | required | 20 / 20 / 20 | none (all 60 done here) |
+| Tiered CALPHAD screening (`tiered`) | PR 656 `tiered_lib.py` | no | 1 / 1 / 1 | 3 jobs, 57 runs, 1.8 CPU-h |
+| Researcher-led, one factor at a time (`researcher`) | new (`planners_new.py`) | no | 20 / 20 / 20 | none (all 60 done here) |
+| Standard BO (Ax 1.4.0 defaults) (`ax_bo`) | PR 656 `ax_standard_bo.py` | required | 20 / 20 / 20 | none (all 60 done here) |
+| Plain EI (`ei`) | PR 652 `policies_opt.py`, `ei_nofloor` | no | 1 / 1 / 11 | 3 jobs, 47 runs, 0.3 CPU-h |
+| SAASBO (`saasbo`) | new (`planners_new.py`) | required | 1 / 1 / 1 | 3 jobs, 57 runs, 7.4 CPU-h |
+| BOFN without reuse (full pipeline) (`eifn`) | PR 656 `bofn_reuse.py`, `reuse=False` | no | 1 / 1 / 1 | 3 jobs, 57 runs, 1.4 CPU-h |
+| BOFN with powder reuse (`bofn_reuse`) | PR 656 `bofn_reuse.py` | no | 0 / 0 / 1 | 6 jobs, 59 runs, 14.0 CPU-h |
+| pKGFN, the twin's hand-written stand-in (not the authors') (`pkgfn_twin`) | PR 652 `policies_opt.py`, `pkgfn` | no | 0 / 0 / 1 | 13 jobs, 59 runs, 27.7 CPU-h |
+| pKGFN, the authors' code | PR 656 `pkgfn_authors.py` + `frazier-lab/partial_kgfn` `501924b` | no | not run | not in the workflow: 850-2,700 CPU-h for 60 runs (ORC) |
+
+"Required" marks the methods the brief said must be present. Code and commits for each are in
+[SOURCES.md](SOURCES.md); the new planners' rules are in the docstring of
+[`src/msnt606/planners_new.py`](src/msnt606/planners_new.py).
+
+## Results so far
+
+![Best alloy against new spend, every method, one panel per kappa](analysis/fig_best_vs_spend.png)
+
+*Best alloy printed and tested so far, as % of each κ's optimum, against new spend. Lines are means over seeds, bands
+90 % t-intervals of the mean (none for a single seed). The legend gives each method's seeds at κ = 0 / 0.5 / 1; a
+method with fewer than 20 at any κ is marked "partial". Dotted lines: T80 and T90. Below zero: no alloy yet better
+than a failed one (a failed alloy's utility is negative).*
+
+B, the best alloy tested so far, as % of the optimum: mean over seeds (90 % t-interval):
+
+| Method | κ | Seeds | B at $25k | B at $50k | B at $100k | Reach T80 / T90 by $100k |
+|---|---|---|---|---|---|---|
+| Uniform random | 0 | 20 | 20 (9-30) | 25 (15-35) | 37 (29-46) | 0 % / 0 % |
+| Uniform random | 0.5 | 20 | 37 (26-48) | 44 (35-53) | 53 (45-62) | 10 % / 0 % |
+| Uniform random | 1 | 20 | 52 (43-62) | 61 (54-68) | 68 (65-72) | 15 % / 0 % |
+| Feasible-only random | 0 | 20 | 22 (11-33) | 34 (24-45) | 53 (45-62) | 5 % / 0 % |
+| Feasible-only random | 0.5 | 20 | 25 (14-36) | 35 (25-45) | 51 (43-59) | 0 % / 0 % |
+| Feasible-only random | 1 | 20 | 40 (28-51) | 44 (34-54) | 52 (44-60) | 10 % / 0 % |
+| Tiered CALPHAD screening | 0 | 1 | 42 | 86 | 86 | 100 % / 0 % |
+| Tiered CALPHAD screening | 0.5 | 1 | 85 | 85 | 85 | 100 % / 0 % |
+| Tiered CALPHAD screening | 1 | 1 | 33 | 66 | 66 | 0 % / 0 % |
+| Researcher-led | 0 | 20 | 51 (44-59) | 62 (55-70) | 66 (59-73) | 25 % / 5 % |
+| Researcher-led | 0.5 | 20 | 49 (42-56) | 59 (53-66) | 63 (57-70) | 15 % / 0 % |
+| Researcher-led | 1 | 20 | 51 (43-58) | 55 (48-62) | 57 (51-63) | 10 % / 0 % |
+| Standard BO (Ax) | 0 | 20 | 9 (2-16) | 33 (23-43) | 64 (57-71) | 30 % / 0 % |
+| Standard BO (Ax) | 0.5 | 20 | 30 (19-40) | 49 (39-60) | 74 (66-83) | 60 % / 30 % |
+| Standard BO (Ax) | 1 | 20 | 48 (36-60) | 64 (54-74) | 83 (76-91) | 80 % / 50 % |
+| Plain EI | 0 | 1 | 29 | 83 | 93 | 100 % / 100 % |
+| Plain EI | 0.5 | 1 | 59 | 77 | 86 | 100 % / 0 % |
+| Plain EI | 1 | 11 | 47 (30-64) | 60 (42-78) | 73 (56-89) | 64 % / 45 % |
+| SAASBO | 0 | 1 | 29 | 29 | 71 | 0 % / 0 % |
+| SAASBO | 0.5 | 1 | 42 | 42 | 83 | 100 % / 0 % |
+| SAASBO | 1 | 1 | 33 | 62 | 62 | 0 % / 0 % |
+| BOFN without reuse | 0 | 1 | 59 | 87 | 97 | 100 % / 100 % |
+| BOFN without reuse | 0.5 | 1 | 47 | 73 | 88 | 100 % / 0 % |
+| BOFN without reuse | 1 | 1 | 39 | 91 | 97 | 100 % / 100 % |
+| BOFN with powder reuse | 1 | 1 | 77 | 93 | 100 | 100 % / 100 % |
+| pKGFN stand-in (not the authors') | 1 | 1 | 78 | 78 | 85 | 100 % / 0 % |
+
+Full tables (spend to T80 and T90, every κ) are in [`analysis/tables.md`](analysis/tables.md).
+
+**Paired against standard BO (Ax), the pre-registered comparison.** There are 20 pairs at every κ for uniform
+random, feasible-only random and the researcher-led method, and 11 at κ = 1 for plain EI. Method minus Ax, B at $100k
+in points of the optimum (90 % paired t-interval; share of seeds better / worse; sign-flip p), from
+[`analysis/tables.md`](analysis/tables.md):
+
+| Method | κ = 0 | κ = 0.5 | κ = 1 |
+|---|---|---|---|
+| Uniform random | -27.2 (-37.8 to -16.7); 10 / 90 %; p = 0.0005 | -21.2 (-31.9 to -10.5); 15 / 85 %; p = 0.003 | -14.8 (-23.4 to -6.2); 15 / 85 %; p = 0.009 |
+| Feasible-only random | -10.8 (-22.6 to 1.0); 35 / 65 %; p = 0.13 | -23.5 (-36.0 to -10.9); 20 / 80 %; p = 0.005 | -31.1 (-42.0 to -20.1); 10 / 90 %; p = 0.0002 |
+| Researcher-led | +1.6 (-7.1 to 10.2); 50 / 50 %; p = 0.76 | -11.2 (-20.3 to -2.0); 30 / 70 %; p = 0.05 | -26.3 (-34.1 to -18.5); 5 / 95 %; p < 0.0001 |
+| Plain EI | (1 pair) | (1 pair) | -3.3 (-10.1 to 3.4), 11 pairs; 45 / 55 %; p = 0.38 |
+
+The researcher-led method leads Ax early wherever the screen is anywhere near right: by 42.2 points at $25k at κ = 0
+(34.6 to 49.8) and 19.4 at κ = 0.5 (10.7 to 28.1); Ax overtakes it by $100k. Every other method has one pair so far,
+which the figure below shows but which tests nothing.
+
+![Paired differences against Ax at $100k](analysis/fig_paired_vs_ax.png)
+
+*Method minus Ax at $100k on the seeds both have, points of the optimum, with a 90 % paired t-interval (exploratory).
+A dot without a bar is a single pair.*
+
+## Compared with the talk's figure and PRs 652 and 656
+
+**Same code, same problem.** Uniform random repeats PR 656's re-run and the talk's stored runs purchase for purchase
+(PR 656: 12, 12 and 20 runs at κ = 0, 0.5 and 1; the talk: 20 at κ = 1; all identical, [`analysis/repro606.md`](analysis/repro606.md)),
+so the copied benchmark, its starting data and its seeds are the ones the talk and the PRs used. The model-based
+methods don't repeat seed for seed across machines: of 61 model-based runs compared with a committed run of the same code and
+seed, one is identical (an Ax run at κ = 0). The others depart from the committed run somewhere between their 1st
+and 12th purchase: BOFN with reuse at κ = 1, seed 0 makes the same six purchases, then its seventh alloy scores 0.5335 against 0.5343, and the two
+runs end at 99.9 % and 97.4 % of the optimum. Both sides used one thread. The package versions are the same (PR 656's
+runs record them); they don't record their CPU, and the likeliest cause is floating-point differences between
+processors, which BO amplifies once two proposals differ in the fourth decimal. So this level is comparable with the
+PRs as distributions over seeds, not run by run.
+
+**At $100k, % of the optimum (mean over seeds; seeds in parentheses).** "Talk" is the talk's stored, hand-written
+planners; "PRs" is the same code as here, run by PR 652 or 656 (scored by this level's rules in
+[`analysis/ref_tables.md`](analysis/ref_tables.md)); "here" is this level so far.
+
+| Method | Talk: κ = 0 / 0.5 / 1 | PRs, same code: κ = 0 / 0.5 / 1 | Here: κ = 0 / 0.5 / 1 |
+|---|---|---|---|
+| Uniform random | – / – / 68 (20) | 36 (12) / 52 (12) / 68 (20) | 37 (20) / 53 (20) / 68 (20) |
+| Feasible-only random | – / – / – | – / – / – | 53 (20) / 51 (20) / 52 (20) |
+| Tiered CALPHAD screening | 85 (12) / 78 (12) / 63 (20) | 79 (12) / 72 (12) / 65 (20) | 86 (1) / 85 (1) / 66 (1) |
+| Researcher-led | – / – / – | – / – / – | 66 (20) / 63 (20) / 57 (20) |
+| Standard BO (Ax) | 71 (12) / 78 (12) / 84 (20) | 57 (12) / 73 (12) / 82 (20) | 64 (20) / 74 (20) / 83 (20) |
+| Plain EI | – / – / – | 74 (4) / – / 80 (20) | 93 (1) / 86 (1) / 73 (11) |
+| SAASBO | – / – / – | – / – / – | 71 (1) / 83 (1) / 62 (1) |
+| BOFN without reuse | 79 (12) / 87 (12) / 86 (20) | – / – / – | 97 (1) / 88 (1) / 97 (1) |
+| BOFN with powder reuse | 86 (8) / 87 (8) / 90 (20) | 92 (9) / 95 (8) / 91 (20) | – / – / 100 (1) |
+| pKGFN stand-in (not the authors') | 57 (12) / 66 (12) / 84 (20) | 54 (8) / – / 84 (20) | – / – / 85 (1) |
+
+Talk: the stored runs behind the MS&T talk's figure and its README's tables. Its "standard BO" was the hand-written EI
+(with the output-scale floor), its "BOFN, full pipeline" and pKGFN the hand-written planners, so those cells are the
+nearest method rather than the same code. PRs: PR 656's library code for Ax, tiered, BOFN with reuse and random; PR
+652's optimized hand-written searches for plain EI (`ei_nofloor`) and the pKGFN stand-in. PR 652's hand-written
+full-pipeline BOFN (`eifn`, other code than here) ended at 89 % (12 seeds) and 88 % (20) at κ = 0 and 1.
+
+**The talk's figure.** Its κ = 1 means at $100k were BOFN with powder reuse 90 %, BOFN full pipeline 86 %, pKGFN 84 %,
+standard BO 84 %, random 68 % and tiered screening 63 % (20 seeds). Its standard BO was the hand-written EI; Ax's
+defaults give 82 % (PR 656) and PR 652's optimized EI 80 % without its output-scale floor (73 % with it), so the
+talk's 84 % was not low. The ordering BOFN with reuse > standard BO ≈ pKGFN stand-in > random > tiered at κ = 1 holds in
+every version so far. Here, with 20 seeds, uniform random (68 %) and Ax (83 %) at κ = 1 sit where
+the talk's random and standard BO did; tiered screening's one seed (66 %) is at PR 652's ceiling for it (63.5 % on
+average, 57-68.5 % by seed). The single seeds of BOFN with reuse (100 %), BOFN without reuse (97 %) and the pKGFN
+stand-in (85 %) are in the range of the talk's means, and say nothing about their order.
+
+**BOFN against standard BO.** This level has one seed of BOFN with reuse (κ = 1: 99.9 % against Ax's 85.1 %
+on the same seed) and one seed per κ of BOFN without reuse (97, 88 and 97 %, against Ax's 80, 89 and 85 % on those
+seeds), so it can't test the question yet. The same code's runs in PR 656, scored by this level's rules, put BOFN with
+powder reuse ahead of Ax at every κ: at $100k by 8.8 points at κ = 1 (90 % interval 1.3 to 16.4; better on 15 of 20
+seeds; p = 0.044), 17.6 at κ = 0.5 (8 pairs; 2.0 to 33.3; p = 0.039) and 34.6 at κ = 0 (9 pairs; 21.4 to 47.8; 9 of 9;
+p = 0.004), and at κ = 1 it reaches T90 sooner (restricted mean $25k less; p = 0.005). Those are the numbers this
+level's 20 paired seeds at every κ are to confirm or not; PR 656 had only 8-12 seeds at κ = 0 and 0.5, and none of
+BOFN without reuse in the library version. The pKGFN stand-in (PR 652, 20 seeds at κ = 1) starts faster than Ax
+(16.1 points ahead at $25k; 8.0 to 24.3) and ends level (1.7 at $100k; -6.6 to 9.9; p = 0.73). Tiered screening is
+17.3 points behind Ax at κ = 1 (p = 0.002) and 21.7 ahead at κ = 0 (12 pairs; p = 0.044), where its screen is right:
+PR 652 showed the screen caps it at 63.5 % of the optimum at κ = 1 (82.1 % at κ = 0.5, 87.3 % at κ = 0).
+
+**The new methods.** Their pairing with Ax is above. One more pairing, exploratory and not pre-registered, is with
+uniform random on the same seeds and starting data (20 pairs; B at $100k, points of the optimum, 90 % paired
+t-interval, sign-flip p):
+
+| Method minus uniform random | κ = 0 | κ = 0.5 | κ = 1 |
+|---|---|---|---|
+| Feasible-only random | +16.4 (5.9 to 27.0), p = 0.014 | -2.3 (-12.3 to 7.7), p = 0.7 | -16.3 (-22.3 to -10.3), worse on 20 of 20, p = 0.0001 |
+| Researcher-led | +28.8 (18.1 to 39.5), better on 18 of 20, p = 0.0002 | +10.0 (-0.6 to 20.7), p = 0.12 | -11.5 (-18.9 to -4.1), p = 0.012 |
+
+Both follow the screen. Restricting random search to what the screen passes helps when the screen is right (κ = 0)
+and costs 16 points when it misses the nucleant's effect (κ = 1), where the best alloys are among those it rejects:
+the same cap PR 652 measured for tiered screening. The researcher-led method is the fastest starter when the screen
+is right: at $25k it is 42.2 points ahead of Ax at κ = 0 (34.6 to 49.8) and level with PR 656's runs of BOFN with reuse
+on the same seeds (+4.7; -7.2 to 16.6; 9 pairs), but by $100k Ax has caught up (+1.6) and those BOFN runs are 31.5
+points ahead (9 of 9). At κ = 1 it ends below uniform random. SAASBO, with one seed per κ, ended at 71, 83 and 62 % of the optimum, 10,
+6 and 23 points below Ax on the same seeds. Its proposals sat on the box's bounds far more often than Ax's (3.0, 3.8
+and 4.2 of 7 coordinates a step on average at κ = 0, 0.5 and 1, against 1.4, 1.4 and 1.7 for Ax), and its fitted
+inverse length scales stayed between 0.2 and 4.2 on inputs scaled to [0, 1] (length scales of 0.24 and longer), so
+its model is smooth across the box and the acquisition's maximum often lands on a face or a corner. With 5 to 28
+points in 7 dimensions that is what its sparsity prior does, not a fault found in the code, but it may make SAASBO a
+poor fit for this budget; 20 seeds will say.
+
+## CPU per run
+
+CPU seconds of one run: `time.process_time()` of the run's process for that run alone (one thread), on this
+session's runner (AMD EPYC 7763, 4 vCPUs, 16 GB). Until about 02:10 UTC the runner was shared with three other
+workers (load average 12-13), so wall time ran 2-2.5 times CPU time; after that the load fell to about 4 and wall
+time equaled CPU time. The PRs' column is wall seconds per run on their own runners, for comparison. Where a method was not
+timed at a κ here the workflow plans with an estimate, marked "est" (the basis is in `jobs_msnt606.py`).
+
+| Method | κ | Runs here | CPU s per run here: mean (min-max) | Wall s here: mean | Process's peak resident MB | PR's wall s per run: median (runs; source) | Workflow plans with (CPU s) |
+|---|---|---|---|---|---|---|---|
+| Uniform random | 0 | 20 | 12 (10-14) | 23 | 751 | 20 (12; PR 656 `random_stored`) | 12 |
+| Uniform random | 0.5 | 20 | 12 (11-14) | 29 | 752 | 16 (12; PR 656 `random_stored`) | 12 |
+| Uniform random | 1 | 20 | 12 (11-15) | 36 | 752 | 14 (20; PR 656 `random_stored`) | 12 |
+| Feasible-only random | 0 | 20 | 0 (0-0) | 0 | 752 | – | 1 |
+| Feasible-only random | 0.5 | 20 | 0 (0-0) | 0 | 752 | – | 1 |
+| Feasible-only random | 1 | 20 | 0 (0-0) | 0 | 752 | – | 1 |
+| Researcher-led | 0 | 20 | 0 (0-0) | 0 | 677 | – | 1 |
+| Researcher-led | 0.5 | 20 | 0 (0-0) | 0 | 677 | – | 1 |
+| Researcher-led | 1 | 20 | 0 (0-0) | 0 | 677 | – | 1 |
+| Standard BO (Ax) | 0 | 20 | 26 (20-33) | 51 | 718 | 38 (12; PR 656 `ax_ei`) | 26 |
+| Standard BO (Ax) | 0.5 | 20 | 25 (17-31) | 35 | 722 | 41 (12; PR 656 `ax_ei`) | 25 |
+| Standard BO (Ax) | 1 | 20 | 23 (13-31) | 24 | 725 | 29 (20; PR 656 `ax_ei`) | 23 |
+| Tiered CALPHAD screening | 0 | 1 | 115 | 261 | 719 | 134 (12; PR 656 `tiered_lib`) | 115 |
+| Tiered CALPHAD screening | 0.5 | 1 | 114 | 264 | 718 | 104 (12; PR 656 `tiered_lib`) | 114 |
+| Tiered CALPHAD screening | 1 | 1 | 107 | 179 | 718 | 109 (20; PR 656 `tiered_lib`) | 107 |
+| Plain EI | 0 | 1 | 21 | 26 | 710 | 15 (4; PR 652 `ei_nofloor`) | 21 |
+| Plain EI | 0.5 | 1 | 23 | 38 | 709 | – | 23 |
+| Plain EI | 1 | 11 | 23 (18-27) | 52 | 732 | 41 (20; PR 652 `ei_nofloor`) | 23 |
+| SAASBO | 0 | 1 | 478 | 868 | 4609 | – | 478 |
+| SAASBO | 0.5 | 1 | 453 | 829 | 4606 | – | 453 |
+| SAASBO | 1 | 1 | 463 | 945 | 4542 | – | 463 |
+| BOFN without reuse | 0 | 1 | 85 | 89 | 910 | 65 (12; PR 652 `eifn`, other code) | 85 |
+| BOFN without reuse | 0.5 | 1 | 91 | 97 | 906 | – | 91 |
+| BOFN without reuse | 1 | 1 | 95 | 184 | 891 | 125 (20; PR 652 `eifn`, other code) | 96 |
+| BOFN with powder reuse | 0 | 0 | – | – | – | 765 (9; PR 656 `bofn_reuse_lib`) | 854 (est) |
+| BOFN with powder reuse | 0.5 | 0 | – | – | – | 799 (8; PR 656 `bofn_reuse_lib`) | 854 (est) |
+| BOFN with powder reuse | 1 | 1 | 854 | 1965 | 927 | 785 (20; PR 656 `bofn_reuse_lib`) | 854 |
+| pKGFN stand-in (not the authors') | 0 | 0 | – | – | – | 2063 (8; PR 652 `pkgfn`) | 1175 (est) |
+| pKGFN stand-in (not the authors') | 0.5 | 0 | – | – | – | – | 1958 (est) |
+| pKGFN stand-in (not the authors') | 1 | 1 | 1957 | 4693 | 842 | 3438 (20; PR 652 `pkgfn`) | 1958 |
+
+- **pKGFN stand-in:** 1,958 CPU-s (33 CPU-minutes) at κ = 1, inside PR 652's 25-40 CPU-minutes a run. It is the
+  costliest method in the workflow (28 of its 53 CPU-hours).
+- **BOFN with reuse costs 9 times BOFN without it** (854 against 96 CPU-s at κ = 1): the reuse option searches each
+  existing powder lot separately (`optimize_acqf_mixed`, one fixed-feature set per lot), and the lots accumulate.
+  Its timing at κ = 0 and 0.5 and the pKGFN stand-in's are estimates: the runs that would have measured them didn't
+  fit before this session's deadline. PR 656's wall times for BOFN with reuse are the same at every κ (765-799 s).
+- **SAASBO** took 453-478 CPU-s a run, nearly all of it the NUTS fit (12-22 CPU-s a step). Its peak resident memory
+  was 4.5 GB, and it stays under its 8 GB address-space cap only with `MALLOC_ARENA_MAX=2` ([ENV.md](ENV.md)).
+- `eifn`'s log lines say `bofn_reuse`: it is the same code (`bofn_reuse.py` with `reuse=False`), whose log names
+  itself; its result files say `eifn`.
+
+## The workflow for the rest
+
+[`vertical-lab/ci/msnt606.yml`](../../../../../ci/msnt606.yml), modeled on `ci/pilot606.yml`: started by hand only
+(`workflow_dispatch`), plain GitHub-hosted runners (`ubuntu-latest`), no secrets beyond `GITHUB_TOKEN`. **A person has
+to copy it to `.github/workflows/msnt606.yml` first** (the Claude app can't write there), and this directory's
+results must be committed on the branch, since the workflow skips the runs it finds there.
+
+- `plan` lists the jobs with runs still to do ([`jobs_msnt606.py`](jobs_msnt606.py) `list`) and writes the job table
+  to the run's summary.
+- `run` is a matrix, one job per method, κ and chunk of seeds, each sized so that it plans at most 4 CPU-hours at 1.5
+  times the CPU per run measured here (so at the measured rate it needs at most 2.7). It installs the pinned
+  environment (Python 3.14.4, `torch==2.16.0+cpu` from PyTorch's CPU index, then `requirements.txt`), restores the
+  runs a previous dispatch finished if `resume_run_id` is set, and runs `src/msnt606/run_msnt.py` over its seeds in one
+  single-threaded process under an address-space cap (4 GB; 8 GB with `MALLOC_ARENA_MAX=2` for SAASBO). Each run's
+  JSON is written when that run ends; no run starts after 5 hours less 1.5 runs; finished runs are skipped. It
+  uploads its new runs and every console log as `msnt606-<job>`, kept 90 days, and fails if a run raised.
+- `collect` merges the committed, restored and new runs, writes `status.json` and `collected.json`, runs
+  `analyze_msnt606.py`, and uploads all of it as `msnt606-collected`. Nothing is committed: a later session
+  fetches the artifacts and commits them.
+
+Dispatch:
+
+```bash
+gh workflow run msnt606.yml -R vertical-cloud-lab/byu-vcl -f branch=claude/issue-605-20261225-1556
+# if any job stopped early, carry on from that dispatch (its finished runs are restored and skipped):
+gh workflow run msnt606.yml -R vertical-cloud-lab/byu-vcl -f branch=claude/issue-605-20261225-1556 -f resume_run_id=<run id>
+```
+
+| Input | Default | What it does |
+|---|---|---|
+| `branch` | `claude/issue-605-20261225-1556` | the branch whose `msnt/` code and committed results are used |
+| `methods` | empty: all ten | a comma-separated subset of `random, random_feasible, researcher, ax_bo, tiered, ei, saasbo, eifn, bofn_reuse, pkgfn_twin` |
+| `kappas` | `0,0.5,1` | |
+| `seeds` | `0-19` | a job runs only these of its seeds |
+| `only` | empty | named jobs only, e.g. `saasbo_k1_s0-19` |
+| `resume_run_id` | empty | a previous dispatch's run id: its finished runs are restored and skipped |
+| `max_parallel` | empty: GitHub's limit | most jobs at once |
+
+The jobs a full dispatch runs now (`jobs_msnt606.py table --results msnt/results`), with the runs committed here skipped:
+
+| Job | Method | kappa | Seeds | Runs left | Expected CPU-h (left) | Plan CPU-h with the safety factor |
+|---|---|---|---|---|---|---|
+| `tiered_k0_s0-19` | tiered | 0 | 0-19 | 19 | 0.61 | 0.91 |
+| `tiered_k0.5_s0-19` | tiered | 0.5 | 0-19 | 19 | 0.60 | 0.90 |
+| `tiered_k1_s0-19` | tiered | 1 | 0-19 | 19 | 0.56 | 0.85 |
+| `ei_k0_s0-19` | ei | 0 | 0-19 | 19 | 0.11 | 0.17 |
+| `ei_k0.5_s0-19` | ei | 0.5 | 0-19 | 19 | 0.12 | 0.18 |
+| `ei_k1_s0-19` | ei | 1 | 0-19 | 9 | 0.06 | 0.09 |
+| `saasbo_k0_s0-19` | saasbo | 0 | 0-19 | 19 | 2.52 | 3.78 |
+| `saasbo_k0.5_s0-19` | saasbo | 0.5 | 0-19 | 19 | 2.39 | 3.59 |
+| `saasbo_k1_s0-19` | saasbo | 1 | 0-19 | 19 | 2.44 | 3.67 |
+| `eifn_k0_s0-19` | eifn | 0 | 0-19 | 19 | 0.45 | 0.67 |
+| `eifn_k0.5_s0-19` | eifn | 0.5 | 0-19 | 19 | 0.48 | 0.72 |
+| `eifn_k1_s0-19` | eifn | 1 | 0-19 | 19 | 0.51 | 0.76 |
+| `bofn_reuse_k0_s0-10` | bofn_reuse | 0 | 0-10 | 11 | 2.61 | 3.91 |
+| `bofn_reuse_k0_s11-19` | bofn_reuse | 0 | 11-19 | 9 | 2.13 | 3.20 |
+| `bofn_reuse_k0.5_s0-10` | bofn_reuse | 0.5 | 0-10 | 11 | 2.61 | 3.91 |
+| `bofn_reuse_k0.5_s11-19` | bofn_reuse | 0.5 | 11-19 | 9 | 2.13 | 3.20 |
+| `bofn_reuse_k1_s0-10` | bofn_reuse | 1 | 0-10 | 10 | 2.37 | 3.56 |
+| `bofn_reuse_k1_s11-19` | bofn_reuse | 1 | 11-19 | 9 | 2.13 | 3.20 |
+| `pkgfn_twin_k0_s0-7` | pkgfn_twin | 0 | 0-7 | 8 | 2.61 | 3.92 |
+| `pkgfn_twin_k0_s8-15` | pkgfn_twin | 0 | 8-15 | 8 | 2.61 | 3.92 |
+| `pkgfn_twin_k0_s16-19` | pkgfn_twin | 0 | 16-19 | 4 | 1.31 | 1.96 |
+| `pkgfn_twin_k0.5_s0-3` | pkgfn_twin | 0.5 | 0-3 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k0.5_s4-7` | pkgfn_twin | 0.5 | 4-7 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k0.5_s8-11` | pkgfn_twin | 0.5 | 8-11 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k0.5_s12-15` | pkgfn_twin | 0.5 | 12-15 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k0.5_s16-19` | pkgfn_twin | 0.5 | 16-19 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k1_s0-3` | pkgfn_twin | 1 | 0-3 | 3 | 1.63 | 2.45 |
+| `pkgfn_twin_k1_s4-7` | pkgfn_twin | 1 | 4-7 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k1_s8-11` | pkgfn_twin | 1 | 8-11 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k1_s12-15` | pkgfn_twin | 1 | 12-15 | 4 | 2.18 | 3.26 |
+| `pkgfn_twin_k1_s16-19` | pkgfn_twin | 1 | 16-19 | 4 | 2.18 | 3.26 |
+| **total** | | | | | **52.6** | 78.9 |
+
+31 jobs.
+
+Expected: **52.6 CPU-hours** for 336 runs in 31 jobs, each job at most 2.6 CPU-hours at the measured rate (at most
+3.9 at 1.5 times it, inside a hosted job's 6 hours). The pKGFN stand-in is half of it (28 CPU-hours, 13 jobs),
+BOFN with reuse a quarter (14) and SAASBO 7.4. With this session's 2.3 the level comes to about 55 of the ~85
+CPU-hours approved, so every method fits; if the hosted runners turn out 1.5 times slower, about 81. Each job also
+spends a few minutes installing the environment (about 2 runner-hours over the 31 jobs).
+
+**Tested here end to end on a one-run grid** ([`src/msnt606/test_workflow_local.py`](src/msnt606/test_workflow_local.py);
+logs in [`logs/workflow_test/`](logs/workflow_test/)). Each step's own script ran with the workflow's environment
+variables on a copy of this directory, for the job `saasbo_k0_s0-19` with `seeds` = 1 and a $9k budget
+(`MSNT_EXTRA_ARGS="--budget 9000"`: a short run never counts as finished, and the analysis leaves it out). The first
+dispatch planned that one job, ran SAASBO's seed 1 under the job's 8 GB cap (34.3 CPU-s), put the run's JSON and both
+console logs in the artifact, and the collect step gathered the 264 runs committed here and that one into
+`collected.json`, `status.json` (264 of 600 finished) and the analysis, which leaves the short run out. A second dispatch resuming from the first one's artifact restored that run, skipped it (0 new runs; the
+artifact held the console log only) and collected again. What the test could not cover are the steps that are
+GitHub's own actions (checkout, setup-python, artifact upload and download, mimicked by copying directories) and the
+install (`torch==2.16.0+cpu` from PyTorch's CPU index, then `requirements.txt`, which pins every package this
+session's environment has).
+
+## Not run: the authors' pKGFN
+
+The authors' code (`frazier-lab/partial_kgfn` at `501924b9568f834920e9e5502135107d3be85a02` through PR 656's
+`library-reference/pkgfn_authors.py` and `upstream.patch`) was not copied or run. It needs its own Python 3.9
+environment (BoTorch 0.8.4), and by PR 656's measurement takes about 326 CPU-s a step with its search cut to 2
+restarts from 16 raw samples: 14-44 CPU-hours a run, about 850-2,700 CPU-hours for the 60 runs (20 seeds at three
+κ), and at the authors' own search settings at least 310 CPU-hours a run. That is ORC's scale, not a hosted runner's:
+a hosted job stops at 6 hours, so one run would need 3-8 chained jobs with a checkpoint between them, which PR 656's
+adapter doesn't have. In PR 656 its three κ = 1 runs stopped at $30.5k, $4.7k and $8.8k of the $100k. The
+`pkgfn_twin` method here is the twin's own hand-written stand-in (PR 652's search on `bofn_alloy.Network`), which PR
+656 found computes the value of a step differently; it is labeled as such everywhere and is not evidence about the
+authors' method.
+
+## CPU-hours used here
+
+About **2.3 CPU-hours**, all on this session's runner:
+
+| What | CPU-h |
+|---|---|
+| The 264 runs kept in `results/` (sum of their `cpu_s`) | 2.03 |
+| The smoke test of all ten methods at a $12k budget | 0.07 |
+| SAASBO's failed first run at κ = 1 (9 steps, out of memory under the 6 GB cap) and the SAAS memory tests | about 0.1 |
+| The researcher-led method's first version (60 runs) and the revision's test | under 0.01 |
+| The workflow's local test, run twice (each: one SAASBO run at $9k, two dispatches, two analyses) | 0.03 |
+| Analyses, checks, process start-ups the queue skipped through, the environment's install | about 0.1 |
+
+Nothing ran anywhere else: no workflow was dispatched and no ORC or HPC job started.
+
+## Files
+
+| Path (under `msnt/` unless shown) | What |
+|---|---|
+| `msnt606.md` | this report |
+| [`SOURCES.md`](SOURCES.md) | where the copied code comes from (repository, both PRs' head commits, paths, git blobs), the one change, which code each method runs |
+| [`ENV.md`](ENV.md), [`requirements.txt`](requirements.txt) | the separate environment's exact versions, and what cost time building it |
+| `src/bofn-prelim/` | the copied benchmark and planners (PRs 652 and 656) |
+| `src/msnt606/planners_new.py` | the new planners: feasible-only random, researcher-led, SAASBO |
+| `src/msnt606/run_msnt.py` | the runner (one JSON per run, resumable, CPU seconds per run) |
+| `src/msnt606/run_here.sh`, `run_queue_here.sh`, `queue_here.txt` | what this session ran, in what order (timeline in `run_here.sh`) |
+| `results/k<kappa>/<method>_s<seed>.json` | one file per finished run: every purchase, the best tested alloy after it, CPU and wall seconds, versions, source commits |
+| `logs/` | every run's console log (`<method>_k<kappa>_s<seed>.txt`; `saasbo_k1_s0.txt` and `ax_bo_k0_s0.txt` also hold the failed and the discarded attempt), the two slots' consoles (`console_slotA.txt`, `console_slotB.txt`), the environment's install log (`venv_install.txt`), and the workflow test's logs (`workflow_test/`). Logs are `.txt` because the repository ignores `*.log` |
+| `analysis/` | `fig_best_vs_spend.png`, `fig_paired_vs_ax.png`, `tables.md`, `summary.json` (this level's runs); `ref_tables.md`, `ref_summary.json` (PRs 652 and 656's runs by the same rules); `repro606.md` |
+| [`analyze_msnt606.py`](analyze_msnt606.py) | figures and tables; the rules are in its docstring |
+| [`check_repro_msnt606.py`](check_repro_msnt606.py), [`fetch_ref_msnt606.py`](fetch_ref_msnt606.py) | the reproduction check against the PRs' committed runs, and the script that reads those runs from a digital-alloy-lab clone |
+| [`jobs_msnt606.py`](jobs_msnt606.py) | the workflow's job list, a job's spec, status, collection |
+| [`optimum606.json`](optimum606.json) | each κ's optimum |
+| [`vertical-lab/ci/msnt606.yml`](../../../../../ci/msnt606.yml) | the workflow (to be copied to `.github/workflows/` by a person) |
