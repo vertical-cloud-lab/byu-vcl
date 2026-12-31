@@ -1068,8 +1068,9 @@ marked in the plan as made after seeing the pilot. Everything is simulated.
   build with part 2's crack model (each build's nine-cube mean, with its own known noise and a learned extra) and
   judges feasibility for a new build's scatter. The pilot's version is the labeled ablation `noise=pilot` (`_pn`).
   Each cube's own print settings are saved in the trace. On the pilot's saved data, 30 days ahead and against the
-  truth, the new crack model is better calibrated in both labs ([`stage0/models/models_s0.md`](stage0/models/models_s0.md);
-  the automated lab from one seed so far).
+  truth, the new crack model is better calibrated in both labs ([`stage0/models/models_s0.md`](stage0/models/models_s0.md)):
+  in the automated lab its Brier score is 0.157 against the pilot's 0.213, though most of the gain in its intervals'
+  coverage comes from allowing for a new build's scatter alone.
 - **Change 2, days and dollars to a fixed target** (plan sections 6 and 7; [`plan/reach/`](plan/reach/)). T90, 90 % of
   each seed's oracle, scored on the truth, misses counted. The seeds were re-estimated: 32 automated seeds for the
   main comparisons' four methods.

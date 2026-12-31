@@ -482,16 +482,17 @@ session did on its own runner, and what is left for [`ci/stage0_606.yml`](../../
 | An independent review of the stage-0 code | done: 11 faults found and fixed before any hosted run, among them a crash the finish job would have hit at its first decision and the workflow's Python set-up | [`../stage0/review/review1_s0.md`](../stage0/review/review1_s0.md) |
 
 **The new models on the pilot's saved data.** Each model was refitted at days 150, 240 and 330 of the pilot's runs and asked about the
-builds that came back in the next 30 days, judged against the truth. In the automated lab (1,252 held-out builds from
-one seed, seed 1: 6 runs and 17 run-dates; the other automated seeds were not finished), the pilot's planners' crack
-model, the latent probability from the bars cube, put 479 builds in its top bin (0.99 to 1.00, mean 0.998), of which
-73 % were crack-free; its Brier score was 0.263 and its 90 % intervals held the truth 57 % of the time. Stage 0's model
-(V2 + V3 with a new build's scatter, V1) scored 0.166, held the truth 88 % of the time, and of the 46 builds in its top
-bin, 96 % were crack-free. There, the coverage gain is V1's alone: the pilot's model with V1 added holds the truth 92 %
-of the time (Brier 0.210); V2 + V3 add the rest of the Brier gain. In the conventional lab (1,374 builds, 168
-run-dates), where V2 + V3 carry most of the gain: Brier 0.241 against 0.179 (the pilot's model with V1, 0.237), and
-coverage 0.66 against 0.79 (with V1, 0.73). One automated seed is thin evidence (review 2). V1 also fixed the automated
-lab's porosity intervals (coverage 0.76 to 0.96) but hardly the conventional lab's (0.72 to 0.75), an open point:
+builds that came back in the next 30 days, judged against the truth. In the automated lab (4,508 held-out builds from
+seeds 0-3: 24 runs and 72 run-dates), the pilot's planners' crack model, the latent probability from the bars cube,
+put 1,348 builds in its top bin (0.99 to 1.00, mean 0.998), of which 83 % were crack-free; its Brier score was 0.213
+and its 90 % intervals held the truth 67 % of the time. Stage 0's model (V2 + V3 with a new build's scatter, V1)
+scored 0.157, held the truth 90 % of the time, and of the 242 builds in its top bin, 98 % were crack-free. There, most
+of the coverage gain is V1's alone: the pilot's model with V1 added holds the truth 92 % of the time (Brier 0.190);
+V2 + V3 add the rest of the Brier gain. In the conventional lab (1,374 builds, 168 run-dates), where V2 + V3 carry most
+of the gain: Brier 0.241 against 0.179 (the pilot's model with V1, 0.237), and coverage 0.66 against 0.79 (with V1,
+0.73). (Until 04:15 UTC this paragraph had the automated lab from one seed, which review 2 flagged; the other three
+seeds finished then and the conclusions held.) V1 also fixed the automated
+lab's porosity intervals (coverage 0.82 to 0.94) but hardly the conventional lab's (0.72 to 0.75), an open point:
 the conventional lab's porosity model is still overconfident.
 
 **What `pkgfn3_ga` does with noise.** It is the twin's own network knowledge-gradient code, with one learned noise per
