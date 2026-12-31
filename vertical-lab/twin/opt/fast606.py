@@ -265,6 +265,21 @@ def _get_samples_and_objectives(self, X):
     return s1, o1
 
 
+def has_ensemble(acqf):
+    """Whether an acquisition's models include a fully Bayesian (ensemble) one, the case ``rows`` is for. A list of
+    MAP models alone (``gpbo7``, ``gpbo7_score``) is left on BoTorch's own path, as without the cuts: in stage 0
+    (2026-12-31, stage0/slow/cutcheck_s0.md) ``_fast_samples`` raised on every one of their calls (0 fast, 6,976
+    fallbacks in ``vertical_gpbo7_s0_cf``'s first segment alone), and the fallback scored their candidates 8 a call
+    rather than the 256 ``bo7.Acq`` gives a MAP list, so the cut cost ``gpbo7`` 16 % more CPU on one CPU (1.49
+    against 1.28 CPU-h over a year) for the same picks."""
+    from botorch.utils.transforms import is_ensemble
+    m = getattr(acqf, "model", None)
+    if m is None:
+        return False
+    models = getattr(m, "models", None)
+    return any(is_ensemble(mm) for mm in models) if models is not None else bool(is_ensemble(m))
+
+
 # ------------------------------------------------------------------------------------------------ install
 def install(cuts=None):
     """Install the named cuts (default: all of ``CUTS``). Returns the list installed."""
@@ -281,7 +296,7 @@ def install(cuts=None):
 
     def acq_init(self, *a, **kw):
         _ORIG["acq_init"](self, *a, **kw)
-        if "rows" in on and hasattr(self, "acqf"):
+        if "rows" in on and hasattr(self, "acqf") and has_ensemble(self.acqf):
             self.acqf._fast606 = True
         if "chunk" in on and "rows" in on and self.chunk < CHUNK:
             self.chunk = CHUNK

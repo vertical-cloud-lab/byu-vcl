@@ -85,3 +85,14 @@ def test_a_mismatch_goes_botorchs_way(rows, monkeypatch):
         v2 = a(Xc)
     assert fast606.STATS["mismatch"] == 1 and a._fast606 is False
     assert torch.allclose(v1, v0, rtol=1e-12, atol=1e-12) and torch.equal(v1, v2)
+
+
+def test_map_only_lists_stay_on_botorchs_path():
+    """Stage 0's cut check (2026-12-31): a list of MAP models alone (gpbo7, gpbo7_score) is not given the cut, which
+    raised on every one of their calls and fell back at 8 candidates a call; a list with a fully Bayesian model is."""
+    from botorch.models import ModelListGP, SingleTaskGP
+    model, X = _models()
+    assert fast606.has_ensemble(_acq(model, X))
+    Y = X.sin().sum(-1, keepdim=True)
+    maps = ModelListGP(SingleTaskGP(X, Y), SingleTaskGP(X, -Y)).eval()
+    assert not fast606.has_ensemble(_acq(maps, X))

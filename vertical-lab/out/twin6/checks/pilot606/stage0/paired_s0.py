@@ -63,6 +63,10 @@ def load_run(d: Path):
     out = dict(name=name, **p, status=st.get("status", "none"), day=st.get("day"))
     row_p = d / f"{name}.row.pkl.xz"
     if not row_p.exists():
+        memx = d / f"{name}.mem.jsonl.xz"
+        if memx.exists():
+            lines = [json.loads(x) for x in lzma.open(memx, "rt").read().splitlines() if x.strip()]
+            out["mem_day"] = lines[-1].get("day") if lines else None
         return out
     with lzma.open(row_p, "rb") as fh:
         row = pickle.load(fh)
@@ -92,7 +96,10 @@ def load_run(d: Path):
         txt = mem.read_text() if mem.exists() else lzma.open(memx, "rt").read()
         lines = [json.loads(x) for x in txt.splitlines() if x.strip()]
         cnt = (lines[-1].get("counts") or {}).get(KEY, {}) if lines else {}
-        out["decisions"] = cnt.get("decisions")
+        out["mem_day"] = lines[-1].get("day") if lines else None
+        # the random arms count filter calls, not decisions (``bo7.RandomFiltered``: ``filt_calls``; stage 0 flagged
+        # every random_filtered run as never deciding before this, 2026-12-31)
+        out["decisions"] = (cnt.get("decisions") or 0) + (cnt.get("filt_calls") or 0) if cnt else None
     return out
 
 
@@ -111,14 +118,21 @@ MEASURES = (("B", -1), ("days", +1), ("usd", +1), ("R", -1), ("fail", +1))
 
 def main(argv):
     root = Path(argv[0]) if argv else HERE / "results" / "runs"
-    runs = [r for r in (load_run(d) for d in sorted(p for p in root.iterdir() if p.is_dir())) if r]
+    dirs = sorted(p for p in root.iterdir() if p.is_dir())
+    runs = [r for r in (load_run(d) for d in dirs) if r]
+    other = [d.name for d in dirs if parse(d.name) is None]
     by = {(r["lab"], r["arm"], r["seed"], float(r.get("H") or r["hz"] or 365), r["screen"], r["variant"]): r
           for r in runs}
     groups = sorted({k[:2] + (k[3],) for k in by if k[5] == "fixed" and k[4] == "pilot"})
     res, flags = [], []
     for r in runs:
         if r["status"] != "done":
-            flags.append(f"`{r['name']}`: {r['status']}" + (f" at day {r['day']}" if r.get("day") else ""))
+            if r["status"] == "none":                     # no status file: it raised (the console log has why)
+                last = r.get("mem_day")
+                flags.append(f"`{r['name']}`: raised before finishing" + (f" (its last memory record: day {last:g})" if last else "")
+                             + "; see stage0/faults/faults_s0.md")
+            else:
+                flags.append(f"`{r['name']}`: {r['status']}" + (f" at day {r['day']}" if r.get("day") else ""))
         elif r.get("decisions") == 0 and r["arm"] not in ("random_uniform",):
             flags.append(f"`{r['name']}`: no decisions by its horizon")
     for lab, arm, days in groups:
@@ -157,7 +171,9 @@ def main(argv):
          "dollars to T90 (90 % of the seed's oracle; misses count at the horizon and the lab's cap). R: the true "
          "utility of part 2's recommendation at the horizon. Fail: the share of tested new alloys whose true utility "
          "is 0. Everything is simulated.", "",
-         f"{len(runs)} runs read from `{root}`; {sum(r['status'] == 'done' for r in runs)} finished.", "",
+         f"{len(runs)} runs read from `{root}`; {sum(r['status'] == 'done' for r in runs)} finished. Not in this "
+         f"table: {len(other)} runs whose names are not a pair's ({', '.join(f'`{n}`' for n in other)}; the speed "
+         "cut's check is `cutcheck_s0.md`).", "",
          "| Lab | Planner | Day | Seeds | B: new / old / diff [90 %] | Days to T90: diff [90 %] | $k to T90: diff [90 %] "
          "| R: diff [90 %] | Fail share: new / old | Reached T90: new / old | CPU-h a run: new / old |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
