@@ -4,10 +4,10 @@ Written by `reprice_s0.py`. **Re-priced on 2026-12-31 from stage 0's measured CP
 
 | Method | Lab | Year 1, CPU-h a run | Range of the mean | A run, high end | Where (a run over 20 CPU-h goes to ORC) | Basis |
 |---|---|---|---|---|---|---|
-| uniform random (`random_uniform`) | automated | 0.18 | 0.14 to 0.22 | 0.3 | hosted | the pilot, 8 runs (not in stage 0) |
-| uniform random (`random_uniform`) | conventional | 0.15 | 0.13 to 0.17 | 0.2 | hosted | the pilot, 8 runs (not in stage 0) |
-| feasible-only random (`random_filtered`) | automated | 0.58 | 0.56 to 0.60 | 0.6 | hosted | stage 0, 4 runs |
-| feasible-only random (`random_filtered`) | conventional | 0.24 | 0.22 to 0.27 | 0.3 | hosted | stage 0, 8 runs |
+| uniform random (`random_uniform`) | automated | 0.38 | 0.14 to 0.73 | 0.9 | hosted | the pilot, 8 runs (not in stage 0); x2.1 for the cap (fault 2's check runs, x3.3 on a runner 1.56 times slower; range x1 to x3.3) |
+| uniform random (`random_uniform`) | conventional | 0.32 | 0.13 to 0.58 | 0.7 | hosted | the pilot, 8 runs (not in stage 0); x2.1 for the cap (fault 2's check runs, x3.3 on a runner 1.56 times slower; range x1 to x3.3) |
+| feasible-only random (`random_filtered`) | automated | 1.24 | 0.56 to 2.01 | 2.0 | hosted | stage 0, 4 runs; x2.1 for the cap (fault 2's check runs, x3.3 on a runner 1.56 times slower; range x1 to x3.3) |
+| feasible-only random (`random_filtered`) | conventional | 0.51 | 0.22 to 0.88 | 1.0 | hosted | stage 0, 8 runs; x2.1 for the cap (fault 2's check runs, x3.3 on a runner 1.56 times slower; range x1 to x3.3) |
 | tiered CALPHAD screening (`tiered`) | automated | 0.18 | 0.09 to 0.37 | 0.2 | hosted | stage 0, 1 run |
 | tiered CALPHAD screening (`tiered`) | conventional | 0.17 | 0.09 to 0.35 | 0.2 | hosted | stage 0, 1 run |
 | researcher-led campaign (`expert`) | automated | 0.17 | 0.09 to 0.35 | 0.2 | hosted | stage 0, 1 run |
@@ -33,21 +33,21 @@ Written by `reprice_s0.py`. **Re-priced on 2026-12-31 from stage 0's measured CP
 
 | Version | Stage | Runs | CPU-h | Range | Hosted / ORC | Longest run, CPU-h (high end) |
 |---|---|---|---|---|---|---|
-| Full | 2. twin, year 1, both labs (the authors' pKGFN in the conventional lab only) | 384 | 1,362 | 692 to 2,775 | 136 / 1,227 | 88.1 |
-| Full | 2b. twin, conventional lab's year 1 at 16 more seeds (32 in all; seeds606.py) | 192 | 69 | 52 to 103 | 69 / 0 | 1.5 |
-| Full | 2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31) | 64 | 306 | 153 to 452 | 37 / 269 | 44.1 |
-| **Full, all of stage 2** | | **640** | **1,737** | **896 to 3,329** | 242 / 1,496 | 88.1 |
-| Cheaper | 2. twin, year 1, both labs (core methods) | 224 | 712 | 349 to 1,161 | 80 / 631 | 67.8 |
-| Cheaper | 2b. twin, conventional lab's year 1 at 16 more seeds (core methods; 32 in all) | 112 | 38 | 29 to 50 | 38 / 0 | 1.0 |
-| Cheaper | 2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31) | 64 | 306 | 153 to 452 | 37 / 269 | 44.1 |
-| **Cheaper, all of stage 2** | | **400** | **1,055** | **530 to 1,662** | 154 / 901 | 67.8 |
+| Full | 2. twin, year 1, both labs (the authors' pKGFN in the conventional lab only) | 384 | 1,383 | 692 to 2,822 | 157 / 1,227 | 88.1 |
+| Full | 2b. twin, conventional lab's year 1 at 16 more seeds (32 in all; seeds606.py) | 192 | 76 | 52 to 119 | 76 / 0 | 1.5 |
+| Full | 2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31) | 64 | 317 | 153 to 474 | 47 / 269 | 44.1 |
+| **Full, all of stage 2** | | **640** | **1,776** | **896 to 3,415** | 280 / 1,496 | 88.1 |
+| Cheaper | 2. twin, year 1, both labs (core methods) | 224 | 732 | 349 to 1,208 | 101 / 631 | 67.8 |
+| Cheaper | 2b. twin, conventional lab's year 1 at 16 more seeds (core methods; 32 in all) | 112 | 45 | 29 to 66 | 45 / 0 | 1.0 |
+| Cheaper | 2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31) | 64 | 317 | 153 to 474 | 47 / 269 | 44.1 |
+| **Cheaper, all of stage 2** | | **400** | **1,094** | **530 to 1,748** | 193 / 901 | 67.8 |
 
 **Wall time.** Hosted runners: the CPU over the run slots (2 runs a job x 40 to 57 jobs at once, as stage 0 saw), but never less than the longest run, which runs as a chain of 5-hour jobs, each link a re-dispatch (a person, or a scheduled dispatch, has to start it). ORC: one batch job a run; if all start at once, the longest run, plus the queue. The long runs are the automated lab's model-based planners with fully Bayesian or network models (`gpbo7_cal`, SAASBO, BOFN, pKGFN).
 
 | Version | CPU-h | Hosted only: wall time | Hosted, with runs over 20 CPU-h on ORC | ORC only, all at once |
 |---|---|---|---|---|
-| Full | 1,737 (896 to 3,329) | the bulk in 15 to 22 h; the longest run 88 CPU-h, 18 links of 5 h: about 5 to 8 days | hosted: its own 242 CPU-h in about 3 h, its longest run 2 CPU-h (1 link): about 1 day; ORC's longest about 88 h plus the queue | about 88 h (3.7 days) plus the queue |
-| Cheaper | 1,055 (530 to 1,662) | the bulk in 9 to 13 h; the longest run 68 CPU-h, 14 links of 5 h: about 4 to 6 days | hosted: its own 154 CPU-h in about 2 h, its longest run 2 CPU-h (1 link): about 1 day; ORC's longest about 68 h plus the queue | about 68 h (2.8 days) plus the queue |
+| Full | 1,776 (896 to 3,415) | the bulk in 16 to 22 h; the longest run 88 CPU-h, 18 links of 5 h: about 5 to 8 days | hosted: its own 280 CPU-h in about 3 h, its longest run 2 CPU-h (1 link): about 1 day; ORC's longest about 88 h plus the queue | about 88 h (3.7 days) plus the queue |
+| Cheaper | 1,094 (530 to 1,748) | the bulk in 10 to 14 h; the longest run 68 CPU-h, 14 links of 5 h: about 4 to 6 days | hosted: its own 193 CPU-h in about 2 h, its longest run 2 CPU-h (1 link): about 1 day; ORC's longest about 68 h plus the queue | about 68 h (2.8 days) plus the queue |
 
 **Stage 0's own CPU** (every run, the crash to its last record): 93.2 CPU-h over 180 runs. **Hosted jobs' time**, the five dispatches (`jobs_s0/`, the MS&T level's included): 80.2 runner-hours over 141 jobs, each a runner of 4 vCPUs on 2 cores (160 core-hours).
 

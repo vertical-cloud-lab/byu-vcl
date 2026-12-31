@@ -35,6 +35,10 @@ an interval. Corrections and gaps:
   is its price; in the automated lab it reached day 240 at about 0.76 times ``bofn7``'s CPU, and round 6f put pKGFN
   at 1.4-1.5 times BOFN late in the year, so ``bofn7``'s price, the range that ratio times its low to twice its high.
 * ``random_uniform`` was not in stage 0: the pilot's measured year.
+* Both random arms now search the capped region (fault 2), which stage 0's rows did not. Fault 2's capped check runs
+  (seed 0, both variants, this session) cost 3.3 times seed 0's uncapped rows, on a runner that ran the same ``bofn7``
+  run to day 322 1.56 times slower than its hosted runner (fault 3's rerun from day 0). So their prices are times the
+  ratio of the two, about 2.1, the low end the uncapped measurement and the high end times the raw 3.3.
 
 **Stages.** As the plan has them (``totals606.stages``): the full version is stage 2 (every method but the authors'
 pKGFN, both labs, 16 seeds), 2b (16 more conventional seeds) and 2c (16 more automated seeds for the four methods in
@@ -135,6 +139,28 @@ def pilot_late(lab, arm):
     return p240, float(np.mean(late)), tot
 
 
+def _cpu_at(path, day):
+    best = None
+    for x in lzma.open(path, "rt").read().splitlines():
+        if x.strip():
+            d = json.loads(x)
+            if d.get("day") is not None and d["day"] <= day:
+                best = d
+    return best["cpu_s"] / 3600
+
+
+def cap_factor():
+    """(factor, raw, runner): the random arms' CPU with the cap over without, corrected for the runner the check runs
+    shared (fault 2's check runs; fault 3's rerun from day 0 against the same run on its hosted runner)."""
+    F = PILOT / "stage0" / "faults"
+    cap = json.loads((F / "fault2" / "capped_s0.json").read_text())
+    unc = json.loads((F / "fault2" / "uncapped_s0.json").read_text())
+    raw = float(np.mean([cap[k]["cpu_h"] / unc[k]["cpu_h"] for k in cap]))
+    runner = _cpu_at(F / "fault3" / "rerun_from_d0.mem.jsonl.xz", 322) / _cpu_at(
+        S0RUNS / "conventional_bofn7_pn_s2" / "conventional_bofn7_pn_s2.mem.jsonl.xz", 322)
+    return raw / runner, raw, runner
+
+
 def runner_hours():
     """Hosted runner-hours of the five dispatches (``jobs_s0/``: job name, start, end, outcome)."""
     from datetime import datetime
@@ -160,6 +186,16 @@ def _tci(x):
 
 
 def year1(S, lab, arm):
+    y = _year1(S, lab, arm)
+    if y is None or arm not in ("random_filtered", "random_uniform"):
+        return y
+    f, raw, runner = cap_factor()
+    return (y[0] * f, y[1], y[2] * raw, y[3] * raw,
+            f"{y[4]}; x{f:.1f} for the cap (fault 2's check runs, x{raw:.1f} on a runner {runner:.2f} times slower; "
+            f"range x1 to x{raw:.1f})")
+
+
+def _year1(S, lab, arm):
     """(price, low, high, a run's high end, basis), CPU-hours a run in year 1. Low and high bound the mean price (its
     90 % t-interval where stage 0 measured the year; the extrapolation's or estimate's range otherwise); a run's high
     end places a run (hosted or ORC) and sets the wall time."""

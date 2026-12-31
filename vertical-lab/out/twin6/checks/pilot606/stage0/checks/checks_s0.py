@@ -19,6 +19,7 @@ NOTE = {
     "gpbo7": "fault 5: CPU high, by 16 % in the one pair measured (the cut's fallback); B and R from BoTorch's path either way",
     "gpbo7_score": "fault 5: CPU high (the cut's fallback); B and R from BoTorch's path either way",
     ("conventional", "bofn7"): "fault 3: the old-noise run of seed 2 raised at day 322; its rerun with the fix, from day 315, completes the 8th pair",
+    ("vertical", "bofn7"): "fault 3: the old-noise run of seed 3 refit `ys` and `log_el` on a constant crack column for its first 17 decisions; the fix changes it, so that pair no longer describes the arm",
 }
 
 

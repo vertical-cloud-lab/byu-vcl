@@ -10,9 +10,9 @@ run. Everything is simulated.
 |---|---|---|---|---|
 | 1. `pkgfn3_ga` tested no new alloys | A bug: on round 8's engine its lots could not find the CALPHAD result they were chosen by, so none was offered for printing | `net6._Six.sim_of` falls back to the composition, then to the planner's memory of the result or, if the result had already left the view, of its features | `twin/tests/test_faults_s0.py` (5) | `conventional_pkgfn3_ga_s0`, `vertical_pkgfn3_ga_s0_d240` |
 | 2. `random_filtered` worse with the new noise handling | The random arms searched without aluminum's mineral-burden cap, which every model-based planner's search region has (`pkgfn3_ga` screens over-cap alloys out instead) | `gpbo_ga.RandomUniform.MBS_CAP`: the cap is added to both random arms | `twin/tests/test_faults_s0.py` (3) | all 24 `random_filtered` rows (both labs, both variants); the pilot's 32 random-arm rows |
-| 3. `NotPSDError` in `bofn7` | Copper's first `ys` fit had a crack column that was the floor on every row; its range was clamped to 1e-6, sampled crack values landed about 1e7 lengthscales away, and the kernel's distances lost every digit. Not round-off: jitter was already the library's, up to 1e-3 | `bofn7.NodeFit._bounds`: BoTorch's own `Normalize` rule for such a column, bounds [0, 1] (`FLAT_AS_IS`) | `twin/tests/test_faults_s0.py` (2) | none finished; the crashed `conventional_bofn7_pn_s2` is replaced by its rerun |
-| 4. The replay test failed on another CPU | CPU-dependent BLAS kernels in the GP fits move the stated mean by about 1e-3 | Tolerance 2e-3 on the mean, 3/512 on `p_feas`; the pick check stays exact | `test_noisefix606.py` | none (a test only) |
-| 5. The speed cut cost `gpbo7` 16 % | The cut raised on every call of a planner with MAP models only and fell back at 8 candidates a call | `fast606.has_ensemble`: the cut only for fully Bayesian models | `test_fast606.py` | none in B or R; the CPU times of `gpbo7` and `gpbo7_score` |
+| 3. `NotPSDError` in `bofn7` | Copper's first `ys` fit had a crack column that was the floor on every row; its range was clamped to 1e-6, sampled crack values landed about 1e7 lengthscales away, and the kernel's distances lost every digit. Not round-off: jitter was already the library's, up to 1e-3 | `bofn7.NodeFit._bounds`: BoTorch's own `Normalize` rule for such a column, bounds [0, 1] (`FLAT_AS_IS`) | `twin/tests/test_faults_s0.py` (2) | `vertical_bofn7_pn_s3_d240`, whose first 17 decisions refit on a constant crack column without crashing; the crashed `conventional_bofn7_pn_s2` is replaced by its rerun |
+| 4. The replay test failed on another CPU | Consistent with CPU-dependent BLAS kernels in the GP fits moving the stated mean (up to 1.4e-3 on the hosted runner; shown for 1 of the 2 cases) | Tolerance 2e-3 on the mean, 3/512 on `p_feas`; the pick check stays exact, and part 2's configuration must be the nearest | `test_noisefix606.py` | none (a test only) |
+| 5. The speed cut cost `gpbo7` 16 % | The cut raised on every call of a planner with MAP models only and fell back at 8 candidates a call | `fast606.has_ensemble`: the cut only for fully Bayesian models | `test_fast606.py` | their CPU times (`gpbo7`, `gpbo7_score`); B and R come from BoTorch's path either way, and the one pair checked had the same picks |
 
 ## Fault 1: `pkgfn3_ga` tested no new alloys
 
@@ -141,25 +141,37 @@ range of an input dimension is smaller than `min_range`, that input dimension wi
 equivalent to using bounds of `[0, 1]` for this dimension, and helps avoid division by zero errors and related
 numerical issues"), but applies it only to bounds it learns itself, and `bofn7` passes its own. `_bounds` now applies
 the same rule: a parent column whose rows span less than 1e-6 gets bounds [0, 1], so its values stay on their own
-scale. Every other column's bounds are as before. `NodeFit.FLAT_AS_IS = False` gives the old rule.
+scale. Every other column's bounds are as before. `NodeFit.FLAT_AS_IS = False` gives the old rule. The threshold is
+the 1e-6 the old clamp used, not BoTorch's default `min_range` of 1e-8; either catches a column that is exactly
+constant, the case that occurs. A column whose range is just above 1e-6 would still be stretched by up to about 1e6
+and could lose digits in `_rbf`; computing the distances centered, as gpytorch does, would remove that too (the
+smallest eigenvalue of the failing matrix becomes +0.031), but it would move every run by round-off, so it is left
+for a decision before stage 2.
 
 **Test.** `test_faults_s0.py`: a constant parent column gets [0, 1] and the other columns are unchanged; on a node like
 copper's `ys` (a constant crack column, sampled crack values well away from it, each design twice in the baseline),
 the baseline covariance's smallest eigenvalue is round-off and `_chol` factors it. With the old rule the same node's
 covariance has a smallest eigenvalue below -0.01 and `_chol` raises `NotPSDError`, so the test catches the fault.
 
-**Can the new noise handling hit it?** Yes, though less often. `ys` and `log_el` are plain `NodeFit`s in both versions,
-and the fault needs every row of a fit to share a parent value. Under the new handling the crack parent is the mean
-of a build's nine cubes, so a constant column needs every cube of every build in the fit to read no cracks. That
-happens: at day 365, aluminum's `ys` rows sat exactly at the floor 1 or 2 times in 4 of the 8 new-variant
-conventional runs (and on 30 or 31 of 54 or 55 rows in the old variant's). Copper's network had rows in 4 of the 11
-conventional runs by day 365 (`fault3/cu_rows.json`). The fix covers both versions.
+**Can the new noise handling hit it?** Yes. `ys` and `log_el` are plain `NodeFit`s in both versions, and the fault needs
+every row of a fit to share a parent value. Under the new handling the crack parent is the mean of a build's nine
+cubes, so a constant column needs every cube of every build in the fit to read no cracks. That happens: at day 365,
+aluminum's `ys` rows sat exactly at the floor 1 or 2 times in 4 of the 8 new-variant conventional runs, against 30 or
+31 of 54 or 55 rows in the old variant's two runs with checkpoints, so for aluminum it looks rarer. For copper, where
+the crash happened, too few runs had rows to compare (rows in 4 of the 11 conventional runs by day 365,
+`fault3/cu_rows.json`). Both flat cases in stage 0 (below) were in old-noise runs. The fix covers both versions.
 
-**Which runs it touches** (`flatfits_s0.py`, `fault3/flatfits.json`): each node's log lists its refits, and a refit on
-k rows saw the node's first k rows. Across every saved `bofn7` run, the 11 conventional runs to day 365 and the 7
-automated runs to day 240 (both noise variants and `bofn7_noreuse`, both campaigns), no node was ever refit with a
-constant parent column, so every refit's bounds, and every finished stage-0 `bofn7` row, are the same under the fix.
-Only the crashed run changes. The pilot's `bofn7` rows were not checked; their checkpoints are not here.
+**Which runs it touches.** First from the 18 runs whose checkpoints were kept (`flatfits_s0.py`, `fault3/flatfits.json`:
+each node's log lists its refits, and a refit on k rows saw the node's first k rows, since `bo7.Fit.update` refits
+whenever earlier rows change): no flat refit. The independent review pointed out that this left 7 of the 25 finished
+`bofn7`-family runs unchecked, all old-noise. So all 26 were checked again from their per-decision dumps
+(`flatdumps_s0.py`, `fault3/flatdumps.json`; each dump holds every node's training rows at that decision, every
+decision is dumped, and a model is fitted from 2 rows). Two runs refit on a constant crack column:
+`conventional_bofn7_pn_s2` (copper's `ys`, `log_el` and `log_rate`, its 3 decisions before the crash) and
+**`vertical_bofn7_pn_s3_d240`** (aluminum's `ys` and `log_el`, its first 17 of 115 decisions, on 3 to 5 rows). The
+second never crashed, but under the fix those refits get other bounds, so **its row no longer describes the arm**. The
+other 24 runs never refit on a constant column, so their rows are the same under the fix. The pilot's `bofn7` rows
+were not checked; their dumps are not here.
 
 **Rerun** of `conventional_bofn7_pn_s2` with the fix, from its day-315 checkpoint (the fix changes nothing before:
 copper had no rows and no aluminum node refit on a constant column) reached day 365 with no error: B 0.741, R 0.717,

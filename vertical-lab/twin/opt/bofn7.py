@@ -412,7 +412,8 @@ class NodeFit(B7.Fit):
     builds were all the gauge's floor, log(0.01), so ``ys``'s ``log_crack`` column was constant. Its range was
     clamped to 1e-6 and a sampled crack value then sat about 1e7 lengthscales away, where ``_rbf``'s expansion loses
     every digit and the baseline covariance stopped being positive definite (``NotPSDError`` at day 322 of
-    ``conventional_bofn7_pn_s2``). ``FLAT_AS_IS = False`` restores the clamp, for replays of earlier runs."""
+    ``conventional_bofn7_pn_s2``). ``FLAT_AS_IS = False`` restores the clamp, for replays of earlier runs. The threshold is
+    the old clamp's 1e-6 rather than BoTorch's default ``min_range`` of 1e-8; both catch an exactly constant column."""
 
     MIN_RANGE = 1e-6
     FLAT_AS_IS = True
