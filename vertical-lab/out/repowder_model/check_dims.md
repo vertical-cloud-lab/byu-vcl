@@ -24,6 +24,6 @@
 | `couplings.hose_low_z` | - | - | - | - | 5.62 | - | the hoses' lowest point (they reach the floor) |
 | `tower.cable_low_z` | 620 | measured | - | - | 620.11 | 0.11 | the tower cable's lowest point (as the scenes draw it) |
 | `lid.knob_gap` | - | - | 24.31 | - | 24.31 | - | the reading's point to the drawn knob's surface |
-| `lid.knob_ball_dz` | - | - | 40.92 | - | 40.92 | - | the drawn knob ball's centre above the reading |
+| `lid.knob_ball_dz` | - | - | 40.92 | - | 40.92 | - | the drawn knob ball's center above the reading |
 | `door.swing_r` | 300 (open) | measured | 268.27 | -31.73 | 268.27 | -31.73 | the door's farthest point from its hinge, in plan |
 | `machine.height` | 1603 (open) | measured | 1600 | -3 | 1600 | -3 | the machine's top (the cabinet's) |

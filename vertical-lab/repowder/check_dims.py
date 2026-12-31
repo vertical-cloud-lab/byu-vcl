@@ -131,7 +131,7 @@ def measure(M) -> dict:
     d = kn.distance(cq.Vertex.makeVertex(*k)) if hasattr(kn, "distance") else None
     put("lid.knob_gap", d, "the reading's point to the drawn knob's surface")
     c = M.knob_centre()
-    put("lid.knob_ball_dz", c[2] - 1405.0, "the drawn knob ball's centre above the reading")
+    put("lid.knob_ball_dz", c[2] - 1405.0, "the drawn knob ball's center above the reading")
     hx, hy = M.DOOR_HINGE
     dv = np.array([[v.X, v.Y] for v in P["door"].shape.Vertices()])
     put("door.swing_r", np.hypot(dv[:, 0] - hx, dv[:, 1] - hy).max(), "the door's farthest point from its hinge, in plan")

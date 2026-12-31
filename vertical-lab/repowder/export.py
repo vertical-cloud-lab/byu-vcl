@@ -6,7 +6,7 @@ Mark A (the floor under the cone's axis) as the origin. See export/README.md for
         repowder_cup.step       the optional cup (the videos' clamp, container and splash plate on the measured joint)
         repowder_room.step      the surroundings: floor, mat, walkway line, walls, ceiling, outlet, red switch
         repowder_zones.step     keep-out volumes from the readings (the handles' sweep, the cone's swing-out circle)
-        repowder.glb            all four as top-level nodes (machine, cup, room, zones), glTF's metres and +Y up
+        repowder.glb            all four as top-level nodes (machine, cup, room, zones), glTF's meters and +Y up
         repowder_dims.json      dims.json, every part (group, status, color, box) and joint, the transforms
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ sys.path.insert(0, str(HERE))
 import model as M  # noqa: E402
 
 OUT = HERE / "export"
-# Mark A's frame from the model's: subtract MARK_A. glTF from Mark A's (metres, +Y up, +Z towards the operator).
+# Mark A's frame from the model's: subtract MARK_A. glTF from Mark A's (meters, +Y up, +Z towards the operator).
 A_FROM_MODEL = np.eye(4)
 A_FROM_MODEL[:3, 3] = -M.MARK_A
 MODEL_FROM_A = np.linalg.inv(A_FROM_MODEL)
@@ -128,7 +128,7 @@ def main():
             "model_from_mark_a": MODEL_FROM_A.round(6).tolist(),
             "mark_a_from_model": A_FROM_MODEL.round(6).tolist(),
             "gltf_from_mark_a": GLTF_FROM_A.tolist(),
-            "gltf_note": "repowder.glb follows glTF: metres, +Y up, +Z towards the operator (Mark A's -y). Its root node "
+            "gltf_note": "repowder.glb follows glTF: meters, +Y up, +Z towards the operator (Mark A's -y). Its root node "
                          "'repowder' carries gltf_from_mark_a, so glTF loaders that apply node transforms (three.js, "
                          "Blender, trimesh's Scene.dump) give glTF coordinates; the meshes inside are in Mark A's mm.",
         },

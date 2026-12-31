@@ -62,3 +62,85 @@ the cone's axis at x = 288 (`CHUTE_X`, from the videos). So a point in Mark A's 
   3 mm.
 - **Two disagreements are listed, not hidden.** The lid's back (y 160, fitted to the videos) against the measured
   cabinet front (148). The rails' x against the videos' cabinet, whose sides weren't measured.
+
+## After the refinement
+
+Steps 2 to 6 are on this branch. The dimensions are in [`repowder/dims.json`](../repowder/dims.json), one entry per
+dimension with its value, status (measured, video, vendor or assumed), source, and `open: true` where the reading is
+still in question. `model.py` reads it, so the next readings are an edit to that file. Each part carries a status too
+(`model.part_status`): measured, partly measured, or from the videos.
+
+**Every reading on the built geometry** ([`repowder/check_dims.py`](../repowder/check_dims.py),
+`out/repowder_model/check_dims.md`): every reading now agrees to 0.5 mm, except the feet lane (665 against 670: the
+maker's Ø40 feet on the rails' center lines) and the three readings that were not changed (lid knob, door swing,
+height; rows 15, 16 and 18).
+
+| Reading | Value | Before | Now |
+|---|---|---|---|
+| KF face | 246 | 294 | 246 |
+| Chamber underside | 425 | 420 | 425 |
+| Cabinet front / underside | 148 / 134 | 165 / 175 | 148 / 134 |
+| Rails' inside faces | -460 / +205 | -368 / +306 | -460 / +205 |
+| Rails' top / bottom / front end | 134 / 92 / +4 | 175 / 110 / -150 | 134 / 92 / +4 |
+| Handles: drop below the underside | 90 | none | 90 (to z 335) |
+| Couplings: edge from the axis / body / below the face | 65.97 / 33.64 / 63 | none | 65.97 / 33.64 / 63 |
+| Hose loop's far leg | 166 | none | 166.1 |
+| Side port | 0°, Dec 4's Ø15.6 out to 48.3 | none | 0°, 48.3 |
+| Tower cable's lowest point | 620 | none | 620.1 |
+| Feet lane | 670 | 664 | 665 |
+| Lid knob, door swing, height | rows 15, 16, 18 | unchanged | unchanged |
+
+**Re-registration** ([`repowder/check_fit.py`](../repowder/check_fit.py), `out/repowder_model/check_fit.json`):
+
+- The seven training-video frames in `refs/repowder/`, camera alone fitted to each: mean RMS 19.34 px before,
+  19.35 px now. Only `t1_1813` moved (15.08 to 15.13 px). The refinement changed the bottom of the machine, which
+  these frames barely show, so the fit to the videos held.
+- Audrey's photo A (`refs/repowder_photos/a_8176.jpg`, downsized to 1050 x 1400), camera pose fitted with the lens
+  fixed at a phone's 26 mm equivalent (f 1050 px): **32.2 px RMS on 7 picks before, 6.3 px on 10 now.** Before, the
+  worst were the flange's back tick (60 px), the right front foot (44 px) and Mark A itself (31 px). Now the worst is the
+  coupling's bottom (15 px). One of the ten picks is not independent: the height of the couplings' elbow, which no
+  reading gives, was fitted to this photo (z 320, scanned from 240 to 335; it was 300, assumed, which gives 24 px).
+- The other four photos were not registered. 8177 and 8180 are close-ups of one coupling and one rail's front end,
+  8178 shows only the floor under the machine (Mark A and the tapes, all on one plane), and 8182 is the room from
+  across it, which would need its own picks on the cabinet and the room. That is the next check to add.
+
+**The parts that move** ([`repowder/check_motion.py`](../repowder/check_motion.py), FCL meshes, 31 steps per joint,
+the stack riding the door as the scenes draw it): the same 11 contacts during a sweep before and now, all in joints
+this refinement didn't touch (the furnace latch's lever, its loop swung alone, and the door clamps swung alone through
+180°). The two new joints, the cone's toggle latches opened to 90°, hit nothing: the closest part is the cone itself at
+6.7 mm, and with the cup on, the videos' valve handle at 64.5 mm. New contacts at rest: the cabinet against the lid's back
+and the furnace's extension (below), and the parts mounted on the cone.
+
+**Loading** ([`repowder/test_loads.py`](../repowder/test_loads.py)): this PR's scenes (`atom_base.build`, 333
+actors, every joint driven), `lab._repowder`, `instruments_repowder.repowder` and twelve `atom_*`/`alloy_*` modules
+load, and so does PR 488's `lpbfvid/atomizer.py` (its `Atomizer` at PR 488's `f26817e`, in a subprocess). The names
+they use are unchanged.
+
+**Export** ([`repowder/export/`](../repowder/export/)): STEP for the machine, the cup, the room and the keep-outs, one
+GLB with all four, and `repowder_dims.json`, in Mark A's frame, with the transform to this model's frame and to glTF's.
+Its README says how to load them at a fixed commit.
+
+**Listed, not hidden**
+
+1. The lid's back (y 160) and the furnace's extension, fitted to the videos, overlap the measured cabinet front (148)
+   by 12 and 6 mm. Either the cabinet's front steps back at the furnace's height, or the videos' depth is off.
+2. The measured rails sit about 96 mm left of the videos' cabinet, whose sides were not measured, so the frame is no
+   longer centered under it.
+3. The videos' airlock valve under the outlet conflicts with the measured spigot and side port. It is kept for the
+   scenes (`VIDEO_ONLY`) and left out of the export.
+4. The cone's frame plate (280 wide, assumed) reaches 78 mm past the chamber's round end, which is from the videos.
+   DAL's model puts the round end 120 mm further right.
+5. The door swing: 300 read, 268 drawn (what the 30 cm was measured to is open).
+6. The lid knob: within the readings' whole centimeters of the drawn knob's surface, 41 mm below its ball's center.
+   Which point was taped is open.
+7. The flange's OD: Audrey's 74.0 (and DAL's 73.7) against Gage's 75.89 by calipers. The model keeps 75.89, marked open.
+
+**Still needs a person**
+
+- The open readings: the height (6.603 m as written; 1.603?), which faces the 460 and 205 were taped to, which side
+  the red switch is on, the 33.64 and 63 tapes on the couplings, the flange's OD, which point of the lid knob was taped,
+  what the door's 30 cm was measured to, the mat's edges, and the ceiling.
+- Readings that would close the listed disagreements: the cabinet's front at the furnace's height, the cabinet's
+  sides (x), how far right the chamber's round end reaches, the handles' x, and whether (and which way) the cone
+  swings out.
+- The hoses' route beyond the measured far leg, and the tower cable's route, are assumed.

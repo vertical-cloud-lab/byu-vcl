@@ -32,15 +32,15 @@ p_model = p_markA + (288, 0, 0)        # model_from_mark_a in repowder_dims.json
 p_markA = p_model - (288, 0, 0)        # mark_a_from_model
 ```
 
-**The GLB** follows glTF: metres, +Y up, +Z towards the operator. The meshes inside are in Mark A's millimetres, and the
+**The GLB** follows glTF: meters, +Y up, +Z towards the operator. The meshes inside are in Mark A's millimeters, and the
 root node `repowder` carries the conversion (`gltf_from_mark_a`):
 
 ```
 (X, Y, Z)_glTF = (x, z, -y)_markA / 1000
 ```
 
-three.js, Blender and `trimesh` apply node transforms, so they show the machine upright at metre scale. A Python user who
-wants Mark A's millimetres can take each geometry without its node transforms, or apply the inverse.
+three.js, Blender and `trimesh` apply node transforms, so they show the machine upright at meter scale. A Python user who
+wants Mark A's millimeters can take each geometry without its node transforms, or apply the inverse.
 
 ## Loading it from another repo, at a fixed commit
 

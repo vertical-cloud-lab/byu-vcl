@@ -83,7 +83,7 @@
     1.0
    ]
   ],
-  "gltf_note": "repowder.glb follows glTF: metres, +Y up, +Z towards the operator (Mark A's -y). Its root node 'repowder' carries gltf_from_mark_a, so glTF loaders that apply node transforms (three.js, Blender, trimesh's Scene.dump) give glTF coordinates; the meshes inside are in Mark A's mm."
+  "gltf_note": "repowder.glb follows glTF: meters, +Y up, +Z towards the operator (Mark A's -y). Its root node 'repowder' carries gltf_from_mark_a, so glTF loaders that apply node transforms (three.js, Blender, trimesh's Scene.dump) give glTF coordinates; the meshes inside are in Mark A's mm."
  },
  "groups": {
   "machine": [

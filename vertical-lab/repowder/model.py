@@ -111,7 +111,9 @@ HOOD_Z0, HOOD_H1, HOOD_H2 = BODY_TOP, 55.0, 126.0
 # (T4 1:53, 2:28, 5:08: open, it stands up behind the furnace). Fitted with register.py.
 LID = dict(r=140.0, r1=45.0, ext=160.0, h1=55.0, h2=126.0, wall=5.0, hinge_off=14.0, latch_x=72.0, latch_len=156.0, cabinet_x=192.0)
 # ext 160 (was 190, #327's fit): turned onto the machine (LID_TURN_DEG), the lid's square side faces the blue cabinet,
-# whose face is at y = 165; 190 put the lid and the housing 25 mm into it
+# whose face the videos put at y = 165; 190 put the lid and the housing 25 mm into it. Audrey measured that face at
+# 148 (Dec 29), so the lid's back (160) and the housing now overlap it by 12 and 6 mm: listed in
+# notes/repowder_readings.md, not hidden by moving either
 HOOD_R0, HOOD_R1 = LID["r"], LID["r1"]
 LID_OPEN_DEG, LATCH_OPEN_DEG, BOLT_TRAVEL = 105.0, 150.0, 60.0
 # the latch, third pass (notes/repowder_refine.md, T4 5:29.5-5:41): the lever pivots at its TOP, on a base plate
