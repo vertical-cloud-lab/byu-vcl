@@ -6,7 +6,8 @@ Everything is simulated.
    result filed under it, and the stream's pool had dropped the result it was chosen by (``net6._Six.sim_of``).
 2. The random arms drew from a region without aluminum's mineral-burden cap, which every model-based planner's region
    has (``gpbo_ga.RandomUniform.MBS_CAP``).
-3. ``bofn7``'s network sampler raised ``NotPSDError`` on a baseline covariance (``bofn7._chol``)."""
+3. ``bofn7``'s network sampler raised ``NotPSDError`` on a baseline covariance (``bofn7._chol``): a node's parent column
+   was the same on every row and its range was clamped to 1e-6 (``bofn7.NodeFit.FLAT_AS_IS``)."""
 import sys
 import warnings
 from pathlib import Path
@@ -62,6 +63,29 @@ def test_fault1_lab_design_finds_the_result_it_was_chosen_by():
     assert f1 is not None and np.array_equal(f1, f0)
 
 
+def test_fault1_chosen_from_cached_features_after_the_stream_dropped_the_result():
+    """The review's case (2026-12-31): the planner read ``STREAM``'s result (``sim_of`` cached its features), the
+    stream then dropped the result, and the planner chose the design from the cached features and made powder of it.
+    ``admitted`` finds no result to remember, so it must remember the features, and the lab's design ``LAB`` must find
+    them. Before this the automated check run left one lot unprintable from day 123 on."""
+    p = _pkgfn()
+    comp = _comp(Mg=0.731, Zr=0.402)
+    v0 = _view([dict(kind="sim_open", design=STREAM, out=OUT, stream=True)], {STREAM: comp})
+    f0 = p.sim_of(v0, STREAM)                                 # read and cached while the result is in the view
+    v1 = _view([], {STREAM: comp}, rev=1)                     # the stream drops the result; the design is still held
+    assert np.array_equal(p.sim_of(v1, STREAM), f0)           # chosen from the cached features
+    design = dict(comp, superheat_K=250.0, pour_mbar=100.0, amplitude=0.3)
+    p.admitted(dict(kind="powder", design=design, runs=2, _did=STREAM))
+    assert "_sim_mem" not in p.__dict__                       # no result was left to remember
+    f1 = p.sim_of(_view([], {LAB: comp}, rev=2), LAB)
+    assert f1 is not None and np.array_equal(f1, f0)
+    q = _pkgfn()                                              # another composition is not found
+    q.sim_of(v0, STREAM)
+    q.sim_of(v1, STREAM)
+    q.admitted(dict(kind="powder", design=design, runs=2, _did=STREAM))
+    assert q.sim_of(_view([], {LAB: _comp(Mg=0.732, Zr=0.402)}, rev=2), LAB) is None
+
+
 def test_fault1_without_the_fix_nothing_is_found():
     """The same view to a planner that never chose the design (the fault as it was): no result, so no print."""
     p = _pkgfn()
@@ -90,7 +114,7 @@ def test_fault1_round6_ids_unchanged():
     v = _view([dict(kind="sim_open", design=STREAM, out=OUT, stream=True)], {STREAM: comp})
     f = p.sim_of(v, STREAM)
     assert np.allclose(f, [min(1.3 * OUT["kou_K"] / 500, 2), (OUT["liquidus_C"] - 600) / 300])
-    assert "_six_comp" not in p.__dict__ and "_sim_mem" not in p.__dict__
+    assert "_six_comp" not in p.__dict__ and "_sim_mem" not in p.__dict__ and "_sf_mem" not in p.__dict__
 
 
 # ================================================================================================== fault 2
@@ -140,3 +164,56 @@ def test_fault2_a_resumed_planner_keeps_its_region():
     n = len(p.dom.cap_labels)
     p._setup_opt()
     assert len(p.dom.cap_labels) == n
+
+
+# ================================================================================================== fault 3
+def _flat_node(seed=0, n=40, nu=4, Q=18, S=64):
+    """A node like ``ys`` at day 322 of ``conventional_bofn7_pn_s2``: its ``log_crack`` parent is the gauge's floor,
+    log(0.01), on every row, and the baseline's sampled crack values lie well away from it. Each design appears twice,
+    as a design can in a baseline. Returns the fit and the baseline's posterior covariance, as ``_build_cache`` takes
+    it."""
+    import torch
+    from twin.opt import bofn7 as BF
+    g = np.random.default_rng(seed)
+    U, por, crack = g.random((n, nu)), g.normal(-3.0, 1.5, n), np.full(n, np.log(0.01))
+    X = torch.tensor(np.column_stack([U, por, crack]))
+    Y = torch.tensor((U @ g.random(nu) + 0.2 * por + 0.05 * g.normal(size=n))[:, None])
+    f = BF.NodeFit("ys", nu, seed=seed)
+    f.update(X, Y)
+    part = BF._GPPart(f.model)
+    Zu = torch.tensor(g.random((Q // 2, nu))).repeat(2, 1).expand(S, Q, nu)
+    Zp = torch.tensor(g.normal(-3.0, 1.5, (Q // 2, 1))).repeat(2, 1).expand(S, Q, 1)
+    Zc = torch.tensor(g.uniform(-7.6, 2.27, (S, Q // 2, 1))).repeat(1, 2, 1)
+    _, cov = part.mean_cov(part.scaled(torch.cat([Zu, Zp, Zc], -1)))
+    return f, cov
+
+
+def test_fault3_a_constant_parent_column_is_left_unnormalized():
+    import torch
+    from twin.opt import bofn7 as BF
+    f = BF.NodeFit("ys", 2)
+    X = torch.tensor([[0.1, 0.9, -3.0, np.log(0.01)], [0.5, 0.2, -1.0, np.log(0.01)], [0.7, 0.4, -2.0, np.log(0.01)]],
+                     dtype=torch.double)
+    b = f._bounds(X)
+    assert b[:, :2].tolist() == [[0.0, 0.0], [1.0, 1.0]]                  # the unit columns, as before
+    assert b[:, 2].tolist() == pytest.approx([-3.2, -0.8])               # a parent with a range: widened by a tenth
+    assert b[:, 3].tolist() == [0.0, 1.0]                                # the constant one: BoTorch's [0, 1]
+
+
+def test_fault3_the_baseline_covariance_factors(monkeypatch):
+    import torch
+    from linear_operator.utils.errors import NotPSDError
+    from twin.opt import bofn7 as BF
+    for seed in range(2):
+        f, cov = _flat_node(seed)
+        assert float(f.bounds[1, -1] - f.bounds[0, -1]) == 1.0
+        assert torch.linalg.eigvalsh(cov).min().item() > -1e-10
+        BF._chol(cov)                                                     # no NotPSDError
+    # the old rule (range clamped to 1e-6) on the same node: the covariance is wrong by far more than the 1e-3 of
+    # jitter ``_chol`` allows, so the test catches the fault
+    monkeypatch.setattr(BF.NodeFit, "FLAT_AS_IS", False)
+    f, cov = _flat_node(0)
+    assert float(f.bounds[1, -1] - f.bounds[0, -1]) < 1e-6
+    assert torch.linalg.eigvalsh(cov).min().item() < -1e-2
+    with pytest.raises(NotPSDError):
+        BF._chol(cov)

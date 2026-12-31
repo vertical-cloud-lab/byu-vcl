@@ -403,7 +403,19 @@ class _NetLogNEI(qLogNoisyExpectedImprovement):
 class NodeFit(B7.Fit):
     """``bo7.Fit`` (BoTorch's ``SingleTaskGP``, refitted at 10 % growth, ``condition_on_observations`` in between) for
     a network node. Its inputs are the design's unit columns, in [0, 1], then its parents' values on their own scales;
-    ``Normalize`` takes their bounds from the rows at each refit, widened by a tenth of their range."""
+    ``Normalize`` takes their bounds from the rows at each refit, widened by a tenth of their range.
+
+    A parent column whose rows span less than ``MIN_RANGE`` is left as it is, bounds [0, 1]. That is BoTorch's own
+    rule for such a column (``Normalize(min_range=...)``: "that input dimension will not be normalized ... helps
+    avoid division by zero errors and related numerical issues"), which BoTorch applies only to bounds it learns
+    itself, not to bounds passed in as here. Fault 3 (PR 606, 2026-12-31): the crack readings of the tensile-tested
+    builds were all the gauge's floor, log(0.01), so ``ys``'s ``log_crack`` column was constant. Its range was
+    clamped to 1e-6 and a sampled crack value then sat about 1e7 lengthscales away, where ``_rbf``'s expansion loses
+    every digit and the baseline covariance stopped being positive definite (``NotPSDError`` at day 322 of
+    ``conventional_bofn7_pn_s2``). ``FLAT_AS_IS = False`` restores the clamp, for replays of earlier runs."""
+
+    MIN_RANGE = 1e-6
+    FLAT_AS_IS = True
 
     def __init__(self, name, n_unit, growth=0.10, n_min=8, seed=0):
         super().__init__(name, "gp", growth, n_min, seed)
@@ -422,10 +434,14 @@ class NodeFit(B7.Fit):
         d = X.shape[1]
         lo, hi = torch.zeros(d, dtype=torch.double), torch.ones(d, dtype=torch.double)
         if d > self.n_unit:
-            P = X[:, self.n_unit:]
+            P = torch.as_tensor(X[:, self.n_unit:], dtype=torch.double)
             a, b = P.min(0).values, P.max(0).values
-            w = (b - a).clamp_min(1e-6)
-            lo[self.n_unit:], hi[self.n_unit:] = a - 0.1 * w, b + 0.1 * w
+            w = (b - a).clamp_min(self.MIN_RANGE)
+            pl, ph = a - 0.1 * w, b + 0.1 * w
+            if self.FLAT_AS_IS:
+                flat = (b - a) < self.MIN_RANGE
+                pl, ph = torch.where(flat, 0.0, pl), torch.where(flat, 1.0, ph)
+            lo[self.n_unit:], hi[self.n_unit:] = pl, ph
         return torch.stack([lo, hi])
 
     def _fit(self, X, Y):

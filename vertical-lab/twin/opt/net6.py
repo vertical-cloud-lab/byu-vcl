@@ -243,7 +243,10 @@ class _Six:
         if o is None:
             o = self._sim_by_comp(v, did)
         if o is None:
-            return None
+            f = self._feat_by_comp(v, did)
+            if f is not None:
+                self._sf[did] = f
+            return f
         f = (np.array([min(1.3 * o["kou_K"] / 500, 2), (o["liquidus_C"] - 600) / 300]) if self.al else
              np.array([o["freezing_range_K"] / 200, o["beta_900"], o["kappa_700"] * 5,
                        (o["liquidus_C"] - 1000) / 300]))
@@ -276,13 +279,29 @@ class _Six:
     def admitted(self, a):
         """Stage 0 (PR 606, 2026-12-31): remember the open result of the design a new powder or DED screen was chosen
         by (``_did``), keyed by its composition, so that the lab's own design made from it finds it after the stream
-        drops it (``sim_of``). The planner's own result, read when it chose the design; nothing else."""
+        drops it (``sim_of``). The planner's own result, read when it chose the design; nothing else. If the result has
+        already left the view, the features ``sim_of`` cached for the design when it was read are remembered instead."""
         did, d = a.get("_did"), a.get("design")
         if did is not None and isinstance(d, dict) and a.get("kind") in ("powder", "blend_ded"):
+            k = self._comp_key(d)
             o = self._six.get(did)
             if o is not None:
-                self.__dict__.setdefault("_sim_mem", {}).setdefault(self._comp_key(d), o)
+                self.__dict__.setdefault("_sim_mem", {}).setdefault(k, o)
+            else:
+                # the design was chosen by the features ``sim_of`` cached while its result was still in the view, and
+                # the stream has since dropped the result (the independent review, 2026-12-31: the automated check
+                # run's one lot never offered from day 123): remember those features instead
+                f = self._sf.get(did)
+                if f is not None:
+                    self.__dict__.setdefault("_sf_mem", {}).setdefault(k, f)
         return super().admitted(a)
+
+    def _feat_by_comp(self, v, did):
+        """``sim_of``'s last fallback: the features remembered for ``did``'s composition (``admitted``), else None."""
+        mem = self.__dict__.get("_sf_mem")
+        if not mem or did not in v["designs"]:
+            return None
+        return mem.get(self._comp_key(v["designs"][did]))
 
     def _prescreen(self, v, free):
         px = self._px

@@ -96,3 +96,35 @@ def test_map_only_lists_stay_on_botorchs_path():
     Y = X.sin().sum(-1, keepdim=True)
     maps = ModelListGP(SingleTaskGP(X, Y), SingleTaskGP(X, -Y)).eval()
     assert not fast606.has_ensemble(_acq(maps, X))
+
+
+def test_install_gives_the_cut_to_ensembles_only(monkeypatch):
+    """The wiring itself (the independent review, 2026-12-31: no test built ``bo7.Acq`` with the cut installed). With
+    ``rows`` and ``chunk`` installed, an acquisition on MAP models alone keeps BoTorch's path and its 256 a call; one
+    with a fully Bayesian model in the list gets the cut and ``CHUNK`` a call."""
+    import numpy as np
+    from botorch.acquisition.logei import qLogNoisyExpectedImprovement as QN
+    from botorch.models import SingleTaskGP
+    from botorch.models.fully_bayesian import FullyBayesianSingleTaskGP
+    from twin import spaces as SP
+    from twin.opt import acqopt as AO
+    from twin.opt import bo7
+    monkeypatch.setattr(bo7.Acq, "__init__", bo7.Acq.__init__)                  # put back after the test
+    monkeypatch.setattr(QN, "_get_samples_and_objectives", QN._get_samples_and_objectives)
+    fast606.install(["rows", "chunk"])
+    dom = AO.Domain(SP.SPACES["onr_cu"])
+    g = torch.Generator().manual_seed(0)
+    X = torch.rand(8, dom.d, dtype=torch.double, generator=g)
+    maps = {k: SingleTaskGP(X, torch.rand(8, 1, dtype=torch.double, generator=g)).eval() for k in bo7.CU_OUT}
+    args = (X[:2].numpy(), np.zeros((0, dom.d)), bo7.MadeModel([0]), None, dom)
+    a = bo7.Acq("onr_cu", maps, *args, mc=4)
+    assert not getattr(a.acqf, "_fast606", False) and a.chunk == 256
+    k0 = list(bo7.CU_OUT)[0]
+    fb = FullyBayesianSingleTaskGP(X, torch.rand(8, 1, dtype=torch.double, generator=g))
+    draws = 4
+    fb.load_mcmc_samples(dict(lengthscale=0.3 + torch.rand(draws, 1, dom.d, generator=g, dtype=torch.double),
+                              outputscale=1.0 + torch.rand(draws, generator=g, dtype=torch.double),
+                              mean=0.1 * torch.randn(draws, generator=g, dtype=torch.double),
+                              noise=1e-3 + 1e-2 * torch.rand(draws, generator=g, dtype=torch.double)))
+    b = bo7.Acq("onr_cu", dict(maps, **{k0: fb.eval()}), *args, mc=4)
+    assert b.acqf._fast606 is True and b.chunk == fast606.CHUNK

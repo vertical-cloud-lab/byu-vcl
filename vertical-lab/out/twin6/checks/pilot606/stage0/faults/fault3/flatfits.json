@@ -1,0 +1,1033 @@
+{
+ "conventional_bofn7_pn_s2.d315.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 80,
+    "refits": 14,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 80,
+    "refits": 14,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 70,
+    "refits": 30,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 70,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 48,
+    "refits": 17,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 48,
+    "refits": 17,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "conventional_bofn7_pn_s0.d365.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 84,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 84,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 82,
+    "refits": 36,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 82,
+    "refits": 24,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 55,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 55,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "conventional_bofn7_pn_s1.d365.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 90,
+    "refits": 14,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 90,
+    "refits": 14,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 82,
+    "refits": 29,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 82,
+    "refits": 18,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 54,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 54,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_ox": {
+    "rows": 17,
+    "refits": 5,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_sat": {
+    "rows": 17,
+    "refits": 5,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_por": {
+    "rows": 37,
+    "refits": 3,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_crack": {
+    "rows": 37,
+    "refits": 3,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:ys": {
+    "rows": 4,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_el": {
+    "rows": 4,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_rate": {
+    "rows": 4,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "conventional_bofn7_s0.d365.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 82,
+    "refits": 18,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 82,
+    "refits": 18,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 88,
+    "refits": 33,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 88,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 63,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 63,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "conventional_bofn7_s1.d365.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 94,
+    "refits": 15,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 94,
+    "refits": 15,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 87,
+    "refits": 32,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 87,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 66,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 66,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_ox": {
+    "rows": 18,
+    "refits": 4,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_sat": {
+    "rows": 18,
+    "refits": 4,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_por": {
+    "rows": 37,
+    "refits": 3,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_crack": {
+    "rows": 37,
+    "refits": 3,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:ys": {
+    "rows": 4,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_el": {
+    "rows": 4,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_rate": {
+    "rows": 4,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "conventional_bofn7_s2.d365.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 91,
+    "refits": 15,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 91,
+    "refits": 15,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 79,
+    "refits": 33,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 79,
+    "refits": 20,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 63,
+    "refits": 17,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 63,
+    "refits": 17,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "conventional_bofn7_s3.d365.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 92,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 92,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 85,
+    "refits": 36,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 85,
+    "refits": 24,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 63,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 63,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "conventional_bofn7_s4.d365.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 83,
+    "refits": 20,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 83,
+    "refits": 20,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 94,
+    "refits": 39,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 94,
+    "refits": 27,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 70,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 70,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "conventional_bofn7_s5.d365.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 86,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 86,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 85,
+    "refits": 35,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 85,
+    "refits": 23,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 62,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 62,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "conventional_bofn7_s6.d365.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 95,
+    "refits": 7,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 95,
+    "refits": 7,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 55,
+    "refits": 16,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 55,
+    "refits": 10,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 20,
+    "refits": 11,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 20,
+    "refits": 11,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_ox": {
+    "rows": 19,
+    "refits": 3,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_sat": {
+    "rows": 19,
+    "refits": 3,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_por": {
+    "rows": 41,
+    "refits": 3,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_crack": {
+    "rows": 41,
+    "refits": 3,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:ys": {
+    "rows": 4,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_el": {
+    "rows": 4,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_rate": {
+    "rows": 4,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "conventional_bofn7_s7.d365.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 86,
+    "refits": 10,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 86,
+    "refits": 10,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 67,
+    "refits": 26,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 67,
+    "refits": 15,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 28,
+    "refits": 12,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 28,
+    "refits": 12,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "conventional_bofn7_noreuse_s0.d365.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 87,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 87,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 71,
+    "refits": 33,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 71,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 58,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 58,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_ox": {
+    "rows": 17,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_sat": {
+    "rows": 17,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_por": {
+    "rows": 31,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_crack": {
+    "rows": 31,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:ys": {
+    "rows": 3,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_el": {
+    "rows": 3,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_rate": {
+    "rows": 3,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "vertical_bofn7_noreuse_s0_d240.d240.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 90,
+    "refits": 13,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 90,
+    "refits": 13,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 77,
+    "refits": 29,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 77,
+    "refits": 18,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 50,
+    "refits": 18,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 50,
+    "refits": 18,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "vertical_bofn7_pn_s0_d240.d240.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 98,
+    "refits": 14,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 98,
+    "refits": 14,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 86,
+    "refits": 29,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 86,
+    "refits": 19,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 42,
+    "refits": 17,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 42,
+    "refits": 17,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "vertical_bofn7_pn_s1_d240.d240.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 219,
+    "refits": 26,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 219,
+    "refits": 26,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 220,
+    "refits": 48,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 220,
+    "refits": 31,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 185,
+    "refits": 32,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 185,
+    "refits": 32,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_ox": {
+    "rows": 18,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_sat": {
+    "rows": 18,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_por": {
+    "rows": 27,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_crack": {
+    "rows": 27,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:ys": {
+    "rows": 3,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_el": {
+    "rows": 3,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_rate": {
+    "rows": 3,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "vertical_bofn7_s0_d240.d240.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 86,
+    "refits": 12,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 86,
+    "refits": 12,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 67,
+    "refits": 25,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 67,
+    "refits": 17,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 42,
+    "refits": 18,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 42,
+    "refits": 18,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "vertical_bofn7_s1_d240.d240.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 237,
+    "refits": 26,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 237,
+    "refits": 26,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 225,
+    "refits": 45,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 225,
+    "refits": 31,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 180,
+    "refits": 33,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 180,
+    "refits": 33,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_ox": {
+    "rows": 15,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:p_sat": {
+    "rows": 15,
+    "refits": 2,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_por": {
+    "rows": 23,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_crack": {
+    "rows": 23,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:ys": {
+    "rows": 3,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_el": {
+    "rows": 3,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "onr_cu:log_rate": {
+    "rows": 3,
+    "refits": 1,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "vertical_bofn7_s2_d240.d240.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 122,
+    "refits": 17,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 122,
+    "refits": 17,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 137,
+    "refits": 36,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 137,
+    "refits": 22,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 76,
+    "refits": 30,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 76,
+    "refits": 30,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ },
+ "vertical_bofn7_s3_d240.d240.ckpt.xz": {
+  "nodes": {
+   "flaime_al:p_ox": {
+    "rows": 165,
+    "refits": 18,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:p_sat": {
+    "rows": 165,
+    "refits": 18,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_por": {
+    "rows": 167,
+    "refits": 33,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_crack": {
+    "rows": 167,
+    "refits": 21,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:ys": {
+    "rows": 130,
+    "refits": 29,
+    "flat_refits": [],
+    "flat_now": false
+   },
+   "flaime_al:log_el": {
+    "rows": 130,
+    "refits": 29,
+    "flat_refits": [],
+    "flat_now": false
+   }
+  },
+  "flat": {}
+ }
+}
