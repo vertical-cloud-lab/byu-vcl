@@ -53,9 +53,10 @@ figures are drawn from the pilot's runs by [`mock606.py`](mock606.py).
   says what it can't see); the new methods are in; a speed cut makes the slowest planner's late decisions many times
   cheaper (about 27 times at day 359, against an estimate of the uncut decision) and kept every pick it was checked
   on; and the pilot's stuck run is finished: carried on with the cut, it reached day 365, so the pilot has all 120 runs.
-  At the MS&T level (279 of its 600 runs so far), BOFN with powder reuse is ahead of standard BO at κ = 1 on 16
-  paired seeds (12.5 points of the optimum at $100k, as in the talk and PR 656; $34k less spend to reach 90 % of it,
-  as in PR 656, whose runs used the same code and seeds).
+  At the MS&T level (283 of its 600 runs so far; BOFN with powder reuse against standard BO on 20 paired seeds at
+  κ = 1), BOFN reaches 90 % of the optimum for $26.2k less (p = 0.007), as in PR 656's runs of the same code and seeds; at
+  $100k the means match the talk and PR 656 (90 against 83 %), but the paired gap, 7.0 points (-2.1 to 16.1), is not
+  clear of zero.
   The rest runs on hosted runners from two workflow files, with their inputs given below. An independent review's findings, and what changed for them, are in section 9.
 
 ## 1. What it asks, at two levels
@@ -424,7 +425,7 @@ previous stage's day-365 checkpoints, so a longer horizon costs only its extra y
 | Stage | What | Why it stands alone | CPU-h (recommended) | Where |
 |---|---|---|---|---|
 | **0. Prepare** | Part 2's rule in `confirm606` for every arm, with a test that it reproduces the replay's picks. The noise fixes inside the planners (change 1), checked on the pilot's saved data, and a paired check of old against new. The new arms (`tiered` with a proxy no longer the truth's exact one, `expert`, `bofn7` without reuse, `pkgfn3_ga`, the authors' pKGFN adapter), each checked on round 8's engine. The screen switch, and a measurement of the pilot's node. The no-truth test. The portable pin moved before numpy. Checkpoints at days 120/240/365, and saves inside a day. The slow planners' cost cut, verified | the improved rule can re-score the pilot at once; the leak test and arm checks are needed whatever is run | **approved 2026-12-30**, about 200. Run here about 15; the rest about 150 (from the pilot's CPU; up to 270) in `ci/stage0_606.yml` (*Stage 0, 2026-12-31* below) | hosted |
-| **1. MS&T level** | Every method that runs there, 20 seeds, κ = 0, 0.5 and 1, $100k: the talk's figure with paired intervals | the like-for-like successor of the talk's figure, in a day | **approved 2026-12-30 without the authors' pKGFN**, about 85. Run here about 6; the rest about 49 in `ci/msnt606.yml`. The authors' pKGFN about 1,740 (850–2,700), not approved | hosted; the authors' pKGFN on ORC |
+| **1. MS&T level** | Every method that runs there, 20 seeds, κ = 0, 0.5 and 1, $100k: the talk's figure with paired intervals | the like-for-like successor of the talk's figure, in a day | **approved 2026-12-30 without the authors' pKGFN**, about 85. Run here about 7; the rest about 48 in `ci/msnt606.yml`. The authors' pKGFN about 1,740 (850–2,700), not approved | hosted; the authors' pKGFN on ORC |
 | **2. Twin, year 1** | Both labs, every method but the authors' pKGFN in the automated lab, 16 seeds; 2b: 16 more seeds in the conventional lab; 2c: 16 more automated seeds for the four methods in the main comparisons (sections 6 and 7, changed on 2026-12-31) | the main twin comparisons, and the four-way at day 365 | **4,076** (2: 3,338; 2b: 288; 2c: 450), from the pilot's CPU, unpinned and without the speed cut (re-priced on 2026-12-31) | hosted 754, ORC 3,323 |
 | **3. Conventional lab to year 5** | Every method but the authors' pKGFN to day 1,826, the ablations to day 1,095 | the conventional lab's own answer, and the four-way on days to target | 9,490 | mostly ORC |
 | **4. Automated lab to year 2** | The planners that can: random, tiered, researcher-led, `gpbo7`, `gpbo7_score`, `gpbo7_ei` | whether the ranking holds as the data doubles | 2,330 | mostly ORC |
@@ -511,12 +512,12 @@ V3 into them is a change to the method, not a fix. It is a stand-in for the auth
    the pilot's costliest seed); the speed cut should bring it lower.
 3. Again with `resume_run_id` set to the previous dispatch's run id, until its summary says nothing is waiting.
 
-With this session's runner (16.3 busy CPU-h in all at 04:36 UTC, helpers included: about 6 for the MS&T level and
-about 10.5 for stage 0), stage 0 comes to about 157 of the approved 200 CPU-h. **Staying inside the 285 approved
-even at worst** (updated 04:35 UTC): expected, this runner's 16.3 plus stage 0's 146 plus the MS&T workflow's 49 is
-about 212; if every run cost as much as the pilot's costliest seed, 16.3 + 266 + 74 = about 356. Dispatching every
-group but `paired_auto_slow` first (192.9 CPU-h at worst) alongside the MS&T workflow (73.5 at worst) keeps the
-total under 285 whatever happens; then `paired_auto_slow` (23.8 expected, 73.2 at worst) once the first jobs' CPU is
+With this session's runner (17.2 busy CPU-h in all at 05:05 UTC, helpers included: about 7 for the MS&T level and
+about 10.6 for stage 0), stage 0 comes to about 157 of the approved 200 CPU-h. **Staying inside the 285 approved
+even at worst** (updated 05:05 UTC): expected, this runner's 17.2 plus stage 0's 146 plus the MS&T workflow's 48 is
+about 212; if every run cost as much as the pilot's costliest seed, 17.2 + 266 + 72 = about 355. Dispatching every
+group but `paired_auto_slow` first (192.9 CPU-h at worst) alongside the MS&T workflow (72.1 at worst) keeps the
+total under 285 whatever happens (282); then `paired_auto_slow` (23.8 expected, 73.2 at worst) once the first jobs' CPU is
 known. `pin=portable` would make it about 320; I recommend unpinned for stage 0, since every compared
 pair shares a runner.
 
@@ -532,10 +533,10 @@ hand-written pKGFN, labeled everywhere as a different implementation from the au
 run:** about 326 CPU s a step in PR 656 with its search cut down, 14 to 44 CPU-h a run, 850 to 2,700 CPU-h for 60
 runs, on ORC. It needs Sterling's approval.
 
-**Where it stands** (04:35 UTC). 279 of the 600 runs ran here: all 20 seeds at every κ of uniform random,
-feasible-only random, the researcher-led method and Ax; 16 seeds of BOFN with powder reuse at κ = 1 (0-14 and 16;
-time ran out for the other four); 11 seeds of plain EI at κ = 1; one seed of each other method at each κ that fit.
-SAASBO's seed-0 runs were re-run with each fit's own random key (review 2, finding 9f). About 5.8 CPU-h so far.
+**Where it stands** (05:05 UTC). 283 of the 600 runs ran here: all 20 seeds at every κ of uniform random,
+feasible-only random, the researcher-led method and Ax; all 20 seeds of BOFN with powder reuse at κ = 1; 11 seeds of
+plain EI at κ = 1; one seed of each other method at each κ that fit. SAASBO's seed-0 runs were re-run with each fit's
+own random key (review 2, finding 9f). About 6.6 CPU-h so far.
 
 ![best alloy against spend, every method, each kappa](../msnt/analysis/fig_best_vs_spend.png)
 
@@ -549,15 +550,16 @@ comparison with the PRs is between distributions over seeds. Against Ax, on 20 p
 leading by 42 points at $25k, and 11 and 26 behind at κ = 0.5 and 1. Both screen-bound methods gain when the screen
 is right (κ = 0) and lose when it misses the nucleant's effect (κ = 1).
 
-**BOFN against standard BO.** At κ = 1, BOFN with powder reuse is ahead of Ax on 16 paired seeds: 12.5 points of the
-optimum at $100k (90 % paired interval 4.6 to 20.3; better on 14 of 16 seeds; p = 0.002), and $34.0k less spend to
-reach 90 % of the optimum (18.1 to 49.8; p = 0.003), which it reaches in 13 of the 16 seeds against Ax's 8. One seed
-(8: Ax 22 % of the optimum, BOFN 93 %) carries much of the mean; without it, 8.6 points (4.3 to 12.8; p = 0.004).
-That is the same direction and about the same size as the same code's runs in PR 656 (8.8 points at κ = 1, 1.3 to
-16.4, 20 seeds, p = 0.044; $25k less to 90 %), which are not independent of these (same code, seeds and starting
-data; its seed 8 has the same gap), and as the talk's figure at $100k (90 % against 84 %, not paired; the talk gives
-no spend to a target). κ = 0 and 0.5 are the workflow's; PR 656 had BOFN ahead there too (34.6 and 17.6 points at
-κ = 0 and 0.5, 9 and 8 seeds). All exploratory, as the
+**BOFN against standard BO.** At κ = 1, on 20 paired seeds, BOFN with powder reuse reaches 90 % of the optimum
+for $26.2k less than Ax (11.5 to 41.0; p = 0.007), in 15 of the 20 seeds against Ax's 10, and leads at $25k and $50k
+(12.0 and 12.8 points of the optimum; p = 0.01 and 0.002). At $100k the means are where the talk and PR 656 had them
+(BOFN 90 %, Ax 83 %), but the paired gap, 7.0 points (-2.1 to 16.1; better on 16 of 20; p = 0.22), is not clear of
+zero: two seeds on which one method stalled pull it both ways (seed 8: Ax 22 %, BOFN 93 %; seed 15: Ax 93 %, BOFN
+32 %). PR 656's runs of the same code and seeds (not independent of these) had 8.8 points at $100k (1.3 to 16.4;
+p = 0.044) and $25k less to 90 %; the talk's figure had 90 % against 84 % at $100k, not paired, and no spend to a
+target. κ = 0 and 0.5 are the workflow's; PR 656 had BOFN ahead there too (34.6 and 17.6 points at κ = 0 and 0.5,
+9 and 8 seeds). On 16 seeds (04:35 UTC) the $100k gap was 12.5 points (4.6 to 20.3); the last four seeds, run
+from 04:45 to 04:58 UTC, changed that. All exploratory, as the
 level's rules say.
 
 ![spend to reach the targets, every method, each kappa](../msnt/analysis/fig_reach_vs_spend.png)
@@ -570,8 +572,8 @@ here.
 **What is left, and how to start it.** Install [`ci/msnt606.yml`](../../../../../ci/msnt606.yml) as
 `.github/workflows/msnt606.yml`, then dispatch on branch `claude/issue-605-20261225-1556` with the defaults
 (`methods` empty: all ten; `kappas` `0,0.5,1`; `seeds` `0-19`), and again with `resume_run_id` until every run is
-done. The workflow skips the runs committed in `msnt/results`: 30 jobs, 321 runs, about 49 CPU-h expected (no job
-over 2.6; about 74 at 1.5 times the measured rate). Each run now starts in a process of its own, since SAASBO's
+done. The workflow skips the runs committed in `msnt/results`: 29 jobs, 317 runs, about 48 CPU-h expected (no job
+over 2.6; about 72 at 1.5 times the measured rate). Each run now starts in a process of its own, since SAASBO's
 memory grew from run to run in one process (found and fixed 2026-12-31, tested on the workflow's own step scripts).
 With this session's runs, the level comes to about 55 of the 85 CPU-h approved. (Corrected 04:35 UTC, review 2's
 finding 9h: the earlier 53 CPU-h counted this session's BOFN runs a second time.)
@@ -700,8 +702,9 @@ now judge their own experiments with the better crack model the pilot's analysis
 of them holds or asks for the simulated truth while deciding. An independent review found that one hand-written rule
 of thumb, used by two of the methods, is still built from the truth's own numbers with some error added; that is now
 said everywhere and is a choice for Sterling. The preparation stage and the quick MS&T comparison are approved and partly
-done; the rest of them is ready to start from two workflow files. On the MS&T problem so far (16 of 20 paired runs,
-with the nucleant strong), BOFN with powder reuse found better alloys than standard Bayesian optimization for the
-same money, as the talk's figure showed, and reached 90 % of the best possible for about $34k less. The whole benchmark would cost about 19,100
+done; the rest of them is ready to start from two workflow files. On the MS&T problem so far (20 paired runs, with the nucleant strong), BOFN with powder reuse
+reached 90 % of the best possible for about $26k less than standard Bayesian optimization. By the end of the $100k
+budget its average was where the talk's figure had it, but standard BO had closed enough of the gap that 20 runs
+can't tell the two apart there. The whole benchmark would cost about 19,100
 CPU-hours, mostly on ORC, in stages that are each worth having on their own, and nothing more runs until Sterling
 approves each stage.

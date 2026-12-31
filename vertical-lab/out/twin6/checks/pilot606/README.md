@@ -1082,10 +1082,10 @@ marked in the plan as made after seeing the pilot. Everything is simulated.
   independent reviews, whose faults were fixed or are stated ([`stage0/review/`](stage0/review/)). The rest is
   [`ci/stage0_606.yml`](../../../../ci/stage0_606.yml): 178 runs, about 146 CPU-h.
 - **The MS&T level** ([`msnt/msnt606.md`](msnt/msnt606.md)): the talk's benchmark with every method, 20 seeds,
-  κ = 0, 0.5 and 1. 279 of its 600 runs ran here, among them 16 seeds of BOFN with reuse at κ = 1, which ends ahead
-  of standard BO (Ax) on the same seeds: 12.5 points of the optimum at $100k (90 % interval 4.6 to 20.3; 14 of 16)
-  and $34k less to reach 90 % of it, as in PR 656's runs of the same code and seeds (the talk's figure showed the
-  first, at $100k). The rest is
-  [`ci/msnt606.yml`](../../../../ci/msnt606.yml): 30 jobs, 321 runs, about 49 CPU-h. Each run now starts in its own
+  κ = 0, 0.5 and 1. 283 of its 600 runs ran here, among them all 20 seeds of BOFN with reuse at κ = 1. Against
+  standard BO (Ax) on the same seeds it reaches 90 % of the optimum for $26.2k less (p = 0.007), as in PR 656's runs of
+  the same code and seeds; at $100k the means match the talk's figure (90 against 83 %), but the paired gap,
+  7.0 points (-2.1 to 16.1; 16 of 20 seeds better), is not clear of zero. The rest is
+  [`ci/msnt606.yml`](../../../../ci/msnt606.yml): 29 jobs, 317 runs, about 48 CPU-h. Each run now starts in its own
   process (SAASBO's memory grew from run to run in one process).
 - **New prices** (plan section 9, *Totals*): stage 2 about 4,076 CPU-h; recommended about 19,100; cheaper about 3,800.

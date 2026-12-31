@@ -27,7 +27,7 @@ claim was.
 | 9e | MS&T: 63.5 % at κ = 1 is the tiered shortlist's cap, not the screen's; a design the screen passes reaches 70.2 % | low | **Fixed**, re-measured: 70.3, 90.7 and 99.2 % at κ = 1, 0.5 and 0 ([`../../msnt/analysis/screen_cap606.txt`](../../msnt/analysis/screen_cap606.txt)) |
 | 9f | MS&T: SAASBO's NUTS fit always used seed 0 whatever the run's seed (BoTorch 0.19 samples with NumPyro, which ignores torch's seed) | low (not a bias between methods) | **Fixed**: each fit gets its own key, and the seed-0 runs were re-run (04:27 UTC): 76, 78 and 67 % of the optimum at κ = 0, 0.5 and 1, against 71, 83 and 62 % with key 0 (kept in `msnt/results/superseded_key0/`). Re-running them also found that SAASBO's memory grows from run to run in one process, so the workflow now starts each run in its own process (`run_msnt.py --process-per-run`). The twin's `saasbo7` had the same fault (`twin/opt/bo7.py`; `gpbo7_cal` was already seeded): fixed from stage 0 on (`bo7.SAAS_SEEDED`, set by `arms_s0.install`); `legacy=1` runs keep the pilot's key 0 |
 | 9g | MS&T: nothing tests this level for truth reads; the planners are handed the truth object, though none uses it to decide | low | **Stated** in `msnt606.md` |
-| 9h | MS&T: the plan counted this session's 19 BOFN runs twice (in "run here" and in the workflow's 53 CPU-h), about 4.5 CPU-h | low | **Fixed** (04:35 UTC): 15 more BOFN runs finished here and are committed (16 seeds at κ = 1; time ran out for 4), and the workflow's job table was re-made from the committed results: 30 jobs, 321 runs, 49.0 CPU-h expected |
+| 9h | MS&T: the plan counted this session's 19 BOFN runs twice (in "run here" and in the workflow's 53 CPU-h), about 4.5 CPU-h | low | **Fixed** (04:35 UTC): 15 more BOFN runs finished here and are committed (16 seeds at κ = 1; time ran out for 4), and the workflow's job table was re-made from the committed results: 30 jobs, 321 runs, 49.0 CPU-h expected. By 05:05 UTC the last four seeds had run here too: 29 jobs, 317 runs, 48.1 CPU-h |
 
 What it checked and found sound: the sealed view closes the object-reference paths, and `estimate`/`load` read prices
 and schedules only; only the expert has `bind`, and its CALPHAD node holds just the key and seed; copper's liquidus
@@ -56,3 +56,10 @@ in `msnt606.md`, the plan and the README:
    22.4 %, BOFN 92.9 %). Now said where the agreement is claimed.
 5. SAASBO's bound counts were compared with Ax on the same seed without saying so; over Ax's 20 seeds the averages
    are 2.6, 2.5 and 1.9, not 1.4-1.7. Now both are given, and "far more often" is "more often".
+
+The check covered the 16-seed numbers. Seeds 15 and 17-19 then ran here too (04:45-04:58 UTC), and since 05:05 the text gives the 20
+seeds' numbers, computed by the analysis and cross-checked with the checker's own script, copied here as
+[`check20_bofn.py`](../../msnt/analysis/check20_bofn.py) (its output: [`check20_bofn.txt`](../../msnt/analysis/check20_bofn.txt)).
+**The $100k result changed:** on 20 seeds the gap is +7.0 (-2.1 to 16.1) points (better on 16 of 20; p = 0.22), not clear of
+zero, because BOFN stalled on seed 15 (32 % of the optimum against Ax's 93 %). Spend to T90 still favors BOFN
+($26.2k less; p = 0.007). The report, the plan and the README now say so.
