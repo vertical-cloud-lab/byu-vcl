@@ -7,6 +7,8 @@ exists is skipped, so a killed job resumes at the next unfinished cell. Each cel
 logs/<method>_k<kappa>_s<seed>.txt (.txt: the repository ignores *.log); this process prints one line per cell. CPU seconds are this process's
 (time.process_time, all threads) for the cell alone; run one thread (OMP_NUM_THREADS=1 etc.).
 
+With --process-per-run (the workflow's setting) each cell runs in a child process of its own instead.
+
 The planners are the copied bofn-prelim code (../bofn-prelim, see SOURCES.md) and the new ones in planners_new.py.
 """
 
@@ -160,6 +162,28 @@ def _run_claimed(method, kappa, seed, path, log_dir, budget):
     return path, (cpu, wall)
 
 
+def _per_process(a):
+    """--process-per-run: the same cells, order and stop rule as main's loop, each cell `run_msnt.py` in a child process
+    (which inherits this one's limits, e.g. the workflow's `ulimit -v`, as a limit of its own). Exit 1 if any child
+    failed, as main does."""
+    import subprocess
+
+    cells = ([(m, k, s) for m in a.methods for k in a.kappas for s in parse_seeds(a.seeds)] if a.order == "method-kappa-seed"
+             else [(m, k, s) for k in a.kappas for m in a.methods for s in parse_seeds(a.seeds)])
+    t_start, n_fail = time.time(), 0
+    for m, k, s in cells:
+        if a.stop_after_s is not None and time.time() - t_start > a.stop_after_s:
+            print(f"{time.strftime('%H:%M:%S')} stop: --stop-after-s {a.stop_after_s:.0f} reached; later cells left for a resume", flush=True)
+            break
+        cmd = [sys.executable, str(Path(__file__).resolve()), "--methods", m, "--kappas", f"{k:g}", "--seeds", str(s),
+               "--budget", repr(a.budget), "--out", a.out, "--logs", a.logs]
+        rc = subprocess.run(cmd).returncode
+        if rc != 0:
+            n_fail += 1
+            print(f"{time.strftime('%H:%M:%S')} FAIL {m} k{k:g} s{s}: its process exited {rc}", flush=True)
+    return 1 if n_fail else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--methods", nargs="+", required=True, choices=list(METHODS))
@@ -171,7 +195,14 @@ def main(argv=None):
     ap.add_argument("--order", choices=["method-kappa-seed", "kappa-method-seed"], default="method-kappa-seed",
                     help="method-kappa-seed finishes all seeds of a method and kappa before the next")
     ap.add_argument("--stop-after-s", type=float, default=None, help="start no new cell after this many seconds")
+    ap.add_argument("--process-per-run", action="store_true",
+                    help="run each cell in a child process of its own (ci/msnt606.yml does): SAASBO's address space "
+                         "grows from run to run in one process, and its second and third runs in one process ran out "
+                         "of memory under a 6 GB cap (2026-12-31); a fresh process starts each run from the same "
+                         "memory as a single run (peak 4.5-5.2 GB)")
     a = ap.parse_args(argv)
+    if a.process_per_run:
+        return _per_process(a)
     warnings.filterwarnings("ignore")
     import logging
 

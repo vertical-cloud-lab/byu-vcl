@@ -166,7 +166,7 @@ jobs:
           python -c "import torch, botorch, gpytorch, ax, jax, numpyro; print(torch.__version__, botorch.__version__, gpytorch.__version__, ax.__version__, jax.__version__, numpyro.__version__)"
           nproc
           grep -m1 "model name" /proc/cpuinfo
-      - name: The runs (run_msnt.py over the job's seeds; no new run after the job's stop time)
+      - name: The runs (run_msnt.py over the job's seeds, each run in a process of its own; no new run after the job's stop time)
         id: run
         timeout-minutes: 320
         working-directory: vertical-lab
@@ -180,7 +180,9 @@ jobs:
           log="$out/logs/console_${JOB}_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.txt"  # .txt: the repository ignores *.log
           set +e
           bash -c "ulimit -v $MEMKB; exec python $MSNT/src/msnt606/run_msnt.py --methods $METHOD --kappas $KAPPA --seeds $SEEDS \
-            --out $out/results --logs $out/logs --stop-after-s $STOP $MSNT_EXTRA_ARGS" > "$log" 2>&1
+            --out $out/results --logs $out/logs --stop-after-s $STOP --process-per-run $MSNT_EXTRA_ARGS" > "$log" 2>&1
+          # --process-per-run (2026-12-31): SAASBO's memory grew from run to run in one process (its second and
+          # third runs ran out under a 6 GB cap); each run in a fresh process under the cap is what was tested
           rc=$?
           set -e
           # keep only what this job ran in its artifact

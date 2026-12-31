@@ -1,0 +1,35 @@
+== d1 plan: exit 0
+
+plan output: jobs=["saasbo_k0_s0-19"]
+== d1 run: exit 0
+04:22:30 done /tmp/msnt-jobtest/d1/out/saasbo_k0_s0-19/results/k0/saasbo_s1.json cpu 35.9s wall 33.4s
+04:23:08 done /tmp/msnt-jobtest/d1/out/saasbo_k0_s0-19/results/k0/saasbo_s2.json cpu 35.2s wall 31.8s
+
+run output: exit=0
+artifact files: ['logs/console_saasbo_k0_s0-19_d1_1.txt', 'logs/saasbo_k0_s1.txt', 'logs/saasbo_k0_s2.txt', 'results/k0/saasbo_s1.json', 'results/k0/saasbo_s2.json']
+== d1 collect: exit 0
+277 runs -> /tmp/msnt-jobtest/d1/collected/collected.json
+
+275 runs; tables, figures and summary in /tmp/msnt-jobtest/d1/collected/analysis
+
+status: done 275 of 600
+collected files: ['analysis.txt', 'analysis/fig_best_vs_spend.png', 'analysis/fig_paired_vs_ax.png', 'analysis/fig_reach_vs_spend.png', 'analysis/summary.json', 'analysis/tables.md', 'collected.json', 'status.json']
+== d2 plan: exit 0
+
+plan output: jobs=["saasbo_k0_s0-19"]
+== d2 restore: exit 0
+restored 2 runs
+
+== d2 run: exit 0
+04:23:22 skip /tmp/msnt-jobtest/d2/out/saasbo_k0_s0-19/results/k0/saasbo_s1.json (exists)
+04:23:28 skip /tmp/msnt-jobtest/d2/out/saasbo_k0_s0-19/results/k0/saasbo_s2.json (exists)
+
+run output: exit=0
+artifact files: ['logs/console_saasbo_k0_s0-19_d2_1.txt']
+== d2 collect: exit 0
+277 runs -> /tmp/msnt-jobtest/d2/collected/collected.json
+
+275 runs; tables, figures and summary in /tmp/msnt-jobtest/d2/collected/analysis
+
+status: done 275 of 600
+collected files: ['analysis.txt', 'analysis/fig_best_vs_spend.png', 'analysis/fig_paired_vs_ax.png', 'analysis/fig_reach_vs_spend.png', 'analysis/summary.json', 'analysis/tables.md', 'collected.json', 'status.json']

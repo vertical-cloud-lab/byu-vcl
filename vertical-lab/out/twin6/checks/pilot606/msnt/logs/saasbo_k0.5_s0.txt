@@ -1,0 +1,92 @@
+03:50:13 start saasbo kappa=0.5 seed=0 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=39557
+03:50:33 saasbo k0.5 s0 it  1 $   4210 y -0.0587 best 0.2040 logNEI -1.75 bound 6 fit 6.4s acq 2.6s
+03:50:52 saasbo k0.5 s0 it  2 $   8420 y -0.0181 best 0.2040 logNEI -2.84 bound 5 fit 6.5s acq 2.7s
+03:51:12 saasbo k0.5 s0 it  3 $  12630 y -0.0333 best 0.2040 logNEI -2.62 bound 4 fit 6.8s acq 2.8s
+03:51:33 saasbo k0.5 s0 it  4 $  16840 y -0.3815 best 0.2040 logNEI -3.08 bound 4 fit 6.8s acq 2.7s
+03:51:52 saasbo k0.5 s0 it  5 $  21050 y -0.0224 best 0.2040 logNEI -3.02 bound 2 fit 6.8s acq 2.7s
+03:52:12 saasbo k0.5 s0 it  6 $  25260 y -0.0302 best 0.2040 logNEI -3.42 bound 5 fit 6.7s acq 2.7s
+03:52:34 saasbo k0.5 s0 it  7 $  29470 y 0.0052 best 0.2040 logNEI -3.74 bound 3 fit 6.8s acq 4.1s
+03:52:57 saasbo k0.5 s0 it  8 $  33680 y -0.2098 best 0.2040 logNEI -4.02 bound 5 fit 6.7s acq 3.5s
+03:53:21 saasbo k0.5 s0 it  9 $  37890 y -0.0947 best 0.2040 logNEI -4.01 bound 2 fit 6.9s acq 4.0s
+03:53:44 saasbo k0.5 s0 it 10 $  42100 y -0.1198 best 0.2040 logNEI -3.81 bound 0 fit 7.0s acq 3.6s
+03:54:05 saasbo k0.5 s0 it 11 $  46310 y -0.1872 best 0.2040 logNEI -4.16 bound 5 fit 7.3s acq 2.6s
+03:54:29 saasbo k0.5 s0 it 12 $  50520 y 0.0692 best 0.2040 logNEI -4.23 bound 7 fit 8.1s acq 3.2s
+03:54:53 saasbo k0.5 s0 it 13 $  54730 y 0.1664 best 0.2040 logNEI -4.87 bound 7 fit 8.3s acq 2.8s
+03:55:16 saasbo k0.5 s0 it 14 $  58940 y -0.0662 best 0.2040 logNEI -4.78 bound 6 fit 8.1s acq 2.9s
+03:55:35 saasbo k0.5 s0 it 15 $  63150 y -0.0031 best 0.2040 logNEI -5.36 bound 7 fit 8.2s acq 2.6s
+03:55:53 saasbo k0.5 s0 it 16 $  67360 y 0.1729 best 0.2040 logNEI -5.11 bound 0 fit 7.8s acq 3.5s
+Traceback (most recent call last):
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/run_msnt.py", line 196, in main
+    path, t = run_cell(m, k, s, out_dir, log_dir, a.budget)
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/run_msnt.py", line 124, in run_cell
+    return _run_claimed(method, kappa, seed, path, log_dir, budget)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/run_msnt.py", line 143, in _run_claimed
+    res = fn(kappa, seed, budget, log)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/planners_new.py", line 311, in run_saasbo
+    x, v = optimize_acqf(acq, bounds=bounds, q=1, num_restarts=SAAS["num_restarts"], raw_samples=SAAS["raw_samples"],
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         options={"init_batch_limit": SAAS["init_batch_limit"]})
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/optimize.py", line 846, in optimize_acqf
+    return _optimize_acqf(opt_inputs=opt_acqf_inputs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/optimize.py", line 869, in _optimize_acqf
+    return _optimize_acqf_batch(opt_inputs=opt_inputs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/optimize.py", line 392, in _optimize_acqf_batch
+    generated_initial_conditions = opt_inputs.get_ic_generator()(
+        acq_function=opt_inputs.acq_function,
+    ...<8 lines>...
+        **opt_inputs.ic_gen_kwargs,
+    )
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/initializers.py", line 456, in gen_batch_initial_conditions
+    acq_function(x_.to(device=device)).cpu()
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/transforms.py", line 403, in decorated
+    return method(cls, X, **kwargs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/transforms.py", line 300, in decorated
+    output = method(acqf, X, *args, **kwargs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/acquisition/monte_carlo.py", line 290, in forward
+    return self._sample_reduction(self._q_reduction(non_reduced_acqval))
+                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 355, in fatmax
+    return _inf_max_helper(max_fun=max_fun, x=x, dim=dim, keepdim=keepdim)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 185, in _inf_max_helper
+    M_no_inf + max_fun(y_no_inf, dim=dim, keepdim=True),
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 353, in max_fun
+    return tau * _pareto(-x / tau, alpha=alpha).sum(dim=dim, keepdim=keepdim).log()
+                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 490, in _pareto
+    return (beta_0 / (beta_0 + beta_1 * x + x.square())).pow(alpha)
+                      ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+RuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 8388608 bytes. Error code 12 (Cannot allocate memory)
+04:17:25 start saasbo kappa=0.5 seed=0 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=42606
+04:17:40 saasbo k0.5 s0 it  1 $   4210 y -0.0587 best 0.2040 logNEI -1.75 bound 6 fit 16.4s acq 2.0s
+04:17:51 saasbo k0.5 s0 it  2 $   8420 y -0.0181 best 0.2040 logNEI -2.84 bound 5 fit 10.8s acq 2.1s
+04:18:01 saasbo k0.5 s0 it  3 $  12630 y -0.0333 best 0.2040 logNEI -2.62 bound 4 fit 10.6s acq 2.2s
+04:18:12 saasbo k0.5 s0 it  4 $  16840 y -0.3815 best 0.2040 logNEI -3.08 bound 4 fit 11.6s acq 2.1s
+04:18:23 saasbo k0.5 s0 it  5 $  21050 y -0.0224 best 0.2040 logNEI -3.02 bound 2 fit 11.3s acq 2.1s
+04:18:35 saasbo k0.5 s0 it  6 $  25260 y -0.0302 best 0.2040 logNEI -3.42 bound 5 fit 11.7s acq 2.1s
+04:18:46 saasbo k0.5 s0 it  7 $  29470 y 0.0052 best 0.2040 logNEI -3.74 bound 3 fit 11.1s acq 3.0s
+04:18:58 saasbo k0.5 s0 it  8 $  33680 y -0.2098 best 0.2040 logNEI -4.02 bound 5 fit 11.5s acq 2.8s
+04:19:14 saasbo k0.5 s0 it  9 $  37890 y -0.0947 best 0.2040 logNEI -4.01 bound 2 fit 14.0s acq 4.0s
+04:19:27 saasbo k0.5 s0 it 10 $  42100 y -0.1198 best 0.2040 logNEI -3.81 bound 0 fit 12.1s acq 2.7s
+04:19:39 saasbo k0.5 s0 it 11 $  46310 y -0.1872 best 0.2040 logNEI -4.16 bound 5 fit 13.0s acq 2.1s
+04:19:57 saasbo k0.5 s0 it 12 $  50520 y 0.0692 best 0.2040 logNEI -4.23 bound 7 fit 16.5s acq 3.4s
+04:20:13 saasbo k0.5 s0 it 13 $  54730 y 0.1664 best 0.2040 logNEI -4.87 bound 7 fit 16.8s acq 2.5s
+04:20:32 saasbo k0.5 s0 it 14 $  58940 y -0.0662 best 0.2040 logNEI -4.78 bound 6 fit 17.4s acq 3.0s
+04:20:48 saasbo k0.5 s0 it 15 $  63150 y -0.0031 best 0.2040 logNEI -5.36 bound 7 fit 17.3s acq 2.1s
+04:21:06 saasbo k0.5 s0 it 16 $  67360 y 0.1729 best 0.2040 logNEI -5.11 bound 0 fit 18.0s acq 3.5s
+04:21:24 saasbo k0.5 s0 it 17 $  71570 y -0.0176 best 0.2040 logNEI -4.97 bound 4 fit 18.2s acq 3.5s
+04:21:43 saasbo k0.5 s0 it 18 $  75780 y -0.0216 best 0.2040 logNEI -5.18 bound 2 fit 17.2s acq 3.4s
+04:22:04 saasbo k0.5 s0 it 19 $  79990 y 0.4128 best 0.4128 logNEI -5.24 bound 2 fit 16.3s acq 4.3s
+04:22:32 saasbo k0.5 s0 it 20 $  84200 y 0.3155 best 0.4128 logNEI -4.26 bound 3 fit 19.1s acq 3.0s
+04:22:59 saasbo k0.5 s0 it 21 $  88410 y -0.0874 best 0.4128 logNEI -4.06 bound 3 fit 19.4s acq 3.5s
+04:23:24 saasbo k0.5 s0 it 22 $  92620 y 0.1597 best 0.4128 logNEI -3.85 bound 3 fit 19.5s acq 2.9s
+04:23:46 saasbo k0.5 s0 it 23 $  96830 y 0.0674 best 0.4128 logNEI -4.59 bound 4 fit 20.0s acq 3.0s
+04:23:46 done saasbo kappa=0.5 seed=0: final best 0.4128 spent $96830 cpu 415.3s wall 381.1s

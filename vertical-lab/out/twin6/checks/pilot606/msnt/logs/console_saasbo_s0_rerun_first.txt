@@ -1,0 +1,120 @@
+03:50:13 done /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/results/k0/saasbo_s0.json cpu 468.4s wall 1066.7s
+03:56:06 FAIL saasbo k0.5 s0
+Traceback (most recent call last):
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/run_msnt.py", line 196, in main
+    path, t = run_cell(m, k, s, out_dir, log_dir, a.budget)
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/run_msnt.py", line 124, in run_cell
+    return _run_claimed(method, kappa, seed, path, log_dir, budget)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/run_msnt.py", line 143, in _run_claimed
+    res = fn(kappa, seed, budget, log)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/planners_new.py", line 311, in run_saasbo
+    x, v = optimize_acqf(acq, bounds=bounds, q=1, num_restarts=SAAS["num_restarts"], raw_samples=SAAS["raw_samples"],
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         options={"init_batch_limit": SAAS["init_batch_limit"]})
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/optimize.py", line 846, in optimize_acqf
+    return _optimize_acqf(opt_inputs=opt_acqf_inputs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/optimize.py", line 869, in _optimize_acqf
+    return _optimize_acqf_batch(opt_inputs=opt_inputs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/optimize.py", line 392, in _optimize_acqf_batch
+    generated_initial_conditions = opt_inputs.get_ic_generator()(
+        acq_function=opt_inputs.acq_function,
+    ...<8 lines>...
+        **opt_inputs.ic_gen_kwargs,
+    )
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/initializers.py", line 456, in gen_batch_initial_conditions
+    acq_function(x_.to(device=device)).cpu()
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/transforms.py", line 403, in decorated
+    return method(cls, X, **kwargs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/transforms.py", line 300, in decorated
+    output = method(acqf, X, *args, **kwargs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/acquisition/monte_carlo.py", line 290, in forward
+    return self._sample_reduction(self._q_reduction(non_reduced_acqval))
+                                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 355, in fatmax
+    return _inf_max_helper(max_fun=max_fun, x=x, dim=dim, keepdim=keepdim)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 185, in _inf_max_helper
+    M_no_inf + max_fun(y_no_inf, dim=dim, keepdim=True),
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 353, in max_fun
+    return tau * _pareto(-x / tau, alpha=alpha).sum(dim=dim, keepdim=keepdim).log()
+                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 490, in _pareto
+    return (beta_0 / (beta_0 + beta_1 * x + x.square())).pow(alpha)
+                      ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+RuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 8388608 bytes. Error code 12 (Cannot allocate memory)
+
+03:56:45 FAIL saasbo k1 s0
+Traceback (most recent call last):
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/run_msnt.py", line 196, in main
+    path, t = run_cell(m, k, s, out_dir, log_dir, a.budget)
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/run_msnt.py", line 124, in run_cell
+    return _run_claimed(method, kappa, seed, path, log_dir, budget)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/run_msnt.py", line 143, in _run_claimed
+    res = fn(kappa, seed, budget, log)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/src/msnt606/planners_new.py", line 311, in run_saasbo
+    x, v = optimize_acqf(acq, bounds=bounds, q=1, num_restarts=SAAS["num_restarts"], raw_samples=SAAS["raw_samples"],
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         options={"init_batch_limit": SAAS["init_batch_limit"]})
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/optimize.py", line 846, in optimize_acqf
+    return _optimize_acqf(opt_inputs=opt_acqf_inputs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/optimize.py", line 869, in _optimize_acqf
+    return _optimize_acqf_batch(opt_inputs=opt_inputs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/optimize.py", line 392, in _optimize_acqf_batch
+    generated_initial_conditions = opt_inputs.get_ic_generator()(
+        acq_function=opt_inputs.acq_function,
+    ...<8 lines>...
+        **opt_inputs.ic_gen_kwargs,
+    )
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/optim/initializers.py", line 456, in gen_batch_initial_conditions
+    acq_function(x_.to(device=device)).cpu()
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/transforms.py", line 403, in decorated
+    return method(cls, X, **kwargs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/transforms.py", line 300, in decorated
+    output = method(acqf, X, *args, **kwargs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/acquisition/monte_carlo.py", line 289, in forward
+    non_reduced_acqval = self._non_reduced_forward(X=X)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/acquisition/monte_carlo.py", line 304, in _non_reduced_forward
+    acqval = self._sample_forward(obj)  # ``sample_sample x batch_shape x q``
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/acquisition/logei.py", line 403, in _sample_forward
+    return _log_improvement(
+        Y=obj,
+    ...<2 lines>...
+        fat=_is_fat_utility(self._fat),
+    )
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/acquisition/logei.py", line 746, in _log_improvement
+    return log_soft_clamp(Z, tau=tau)  # ~ ((Y - best_f) / Y_std).clamp(0)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 304, in log_fatplus
+    return fatplus(x, tau=tau).log()
+           ~~~~~~~^^^^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 325, in fatplus
+    return tau * _fatplus(x / tau)
+                 ~~~~~~~~^^^^^^^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 323, in _fatplus
+    return softplus(x) + alpha * cauchy(x)
+                                 ~~~~~~^^^
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/botorch/utils/safe_math.py", line 463, in cauchy
+    return 1 / (1 + x.square())
+           ~~^~~~~~~~~~~~~~~~~~
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/torch/_tensor.py", line 39, in wrapped
+    return f(self, *args, **kwargs)
+  File "/tmp/msnt-venv/lib/python3.14/site-packages/torch/_tensor.py", line 1153, in __rdiv__
+    return self.reciprocal() * other
+           ~~~~~~~~~~~~~~~~~~^~~~~~~
+RuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 8388608 bytes. Error code 12 (Cannot allocate memory)
+

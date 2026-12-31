@@ -1,0 +1,2 @@
+04:22:30 done /tmp/msnt-jobtest/d1/out/saasbo_k0_s0-19/results/k0/saasbo_s1.json cpu 35.9s wall 33.4s
+04:23:08 done /tmp/msnt-jobtest/d1/out/saasbo_k0_s0-19/results/k0/saasbo_s2.json cpu 35.2s wall 31.8s
