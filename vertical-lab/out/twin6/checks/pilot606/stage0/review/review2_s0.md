@@ -39,3 +39,20 @@ runs. At the MS&T level every method gets the same starting data, $100k budget, 
 
 Tests after these changes: `test_noisefix606` (17), `test_fast606` (2) and `test_arms_s0` (24, one new) all pass,
 43 of 43 ([`../tests_after_review2.txt`](../tests_after_review2.txt)).
+
+**A third, narrower check (2026-12-31, 04:37-04:43 UTC)**, by an independent agent working from the files and
+the data: every number in the MS&T level's new BOFN and SAASBO text, recomputed from the run files. No number was
+wrong (BOFN minus Ax at κ = 1: +12.46 points at $100k, 4.61 to 20.30, 14 of 16, p = 0.0018; without seed 8, 8.59; the
+T80 and T90 spends; 279 runs; 321 left in 30 jobs, 49.06 CPU-h). The 16 seeds were taken in order and stopped by
+elapsed time only, and both methods had the same budget, starting data and seeds. Five wording problems, all fixed
+in `msnt606.md`, the plan and the README:
+
+1. The plan listed PR 656's κ = 0 and 0.5 gaps in the wrong order (34.6 points is κ = 0, 17.6 is κ = 0.5).
+2. "On seed 8 no starting alloy is any good" implied an explanation the data don't support: seeds 4, 7 and 16 start
+   lower and Ax still ends at 71, 41 and 85 % on them.
+3. "Agree with the talk ... in the spend to reach 90 %": the talk gives no spend to a target, and its standard BO
+   was a hand-written EI, not Ax. Now only the $100k result is said to agree with the talk.
+4. PR 656's agreement is not independent: same code, seeds and starting data (its seed 8 has the same gap: Ax
+   22.4 %, BOFN 92.9 %). Now said where the agreement is claimed.
+5. SAASBO's bound counts were compared with Ax on the same seed without saying so; over Ax's 20 seeds the averages
+   are 2.6, 2.5 and 1.9, not 1.4-1.7. Now both are given, and "far more often" is "more often".

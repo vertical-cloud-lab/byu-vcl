@@ -31,7 +31,9 @@ is not run ([below](#not-run-the-authors-pkgfn): 850-2,700 CPU-hours, ORC). Figu
   against Ax's 8, with a restricted mean spend to T90 $34.0k lower (18.1 to 49.8; p = 0.003). One seed carries much
   of the mean (seed 8: Ax 22 % of the optimum, BOFN 93 %); without it the gap is 8.6 points (4.3 to 12.8; p = 0.004).
   That matches PR 656's runs of the same code in direction and size (8.8 points, 1.3 to 16.4, 20 seeds, p = 0.044;
-  T90 $25k sooner) and the talk's figure (90 % against standard BO's 84 %, not paired). (Added 04:35 UTC.)
+  T90 $25k sooner), which are not independent of these (same code, seeds and starting data; its seed 8 has the same
+  gap), and the talk's figure at $100k (90 % against its hand-written standard BO's 84 %, not paired; it gives no
+  spend to a target). (Added 04:35 UTC; reworded after an independent check at 04:45.)
 - **Against Ax, 20 paired seeds (comparisons planned before the runs; see the rules below):** uniform random ends 27, 21 and 15 points behind at κ = 0, 0.5 and
   1 (every p < 0.01); feasible-only random 11, 24 and 31 behind; the researcher-led method is level at κ = 0 (+1.6,
   p = 0.76) after leading by 42 points at $25k, and 11 and 26 behind at κ = 0.5 and 1.
@@ -39,9 +41,9 @@ is not run ([below](#not-run-the-authors-pkgfn): 850-2,700 CPU-hours, ORC). Figu
   screen is right (κ = 0) and loses 16 when it misses the nucleant's effect (κ = 1), like tiered screening in the PRs.
 - **SAASBO** (one seed per κ, re-run on 2026-12-31 with each NUTS fit's own random key; review 2, finding 9f) ended
   at 76, 78 and 67 % of the optimum, below Ax on the same seed at every κ (by 5, 11 and 18 points). The runs it
-  replaces, with key 0 at every fit, ended at 71, 83 and 62 %. Its proposals sat on the box's bounds far more often
-  than Ax's (3.0-4.0 of 7 coordinates a step, against 1.4-1.7): with this few points its sparsity prior keeps the
-  model smooth across the box.
+  replaces, with key 0 at every fit, ended at 71, 83 and 62 %. Its proposals sat on the box's bounds more often
+  than Ax's on the same seed (3.0-4.0 of 7 coordinates a step, against 1.4-1.7; Ax's 20 seeds average 1.9-2.6):
+  with this few points its sparsity prior keeps the model smooth across the box.
 
 Everything here is simulated. The problem is the MS&T talk's benchmark in
 [vertical-cloud-lab/digital-alloy-lab](https://github.com/vertical-cloud-lab/digital-alloy-lab)
@@ -232,16 +234,18 @@ means, and say nothing about their order.
 spend checked: 12.9 points of the optimum at $25k (90 % paired interval 3.8 to 22.0), 15.7 at $50k (8.8 to 22.7) and
 12.5 at $100k (4.6 to 20.3; better on 14 of 16 seeds, worse on 2; p = 0.002). It needs $17.4k less to reach T80
 (5.2 to 29.7; p = 0.019) and $34.0k less to reach T90 (18.1 to 49.8; p = 0.003), and reaches T90 by $100k in 13 of
-the 16 seeds against Ax's 8. One seed carries much of the mean at $100k: on seed 8 no starting alloy is any good
-(the best is at -7 % of the optimum), and Ax's run ends at 22 % against BOFN's 93 %. Without it the gap is 8.6 points
+the 16 seeds against Ax's 8. One seed carries much of the mean at $100k: on seed 8 Ax's run ends at 22 % of the
+optimum against BOFN's 93 % (its starting data are poor, -7 % at best, but seeds 4, 7 and 16 start lower and Ax ends
+at 71, 41 and 85 % on them, so that is no explanation). Without it the gap is 8.6 points
 (4.3 to 12.8; 15 pairs; p = 0.004). The 16 seeds are 0-14 and 16 because this session's time ran out, not because of
 their results; 15 and 17-19 are left for the workflow. The same code's runs in PR 656, scored by this level's rules,
 came out the same way and about the same size: 8.8 points at $100k at κ = 1 (1.3 to 16.4; better on 15 of 20 seeds;
 p = 0.044) and $25k less to T90 (p = 0.005), and also 17.6 points at κ = 0.5 (8 pairs; 2.0 to 33.3; p = 0.039) and
-34.6 at κ = 0 (9 pairs; 21.4 to 47.8; 9 of 9; p = 0.004). The talk's figure had BOFN with reuse 6 points above its
-standard BO at κ = 1 (90 % against 84 %, not paired). So, at κ = 1, new runs here agree with the talk and PR 656 that
-BOFN with powder reuse beats standard BO, both in the best alloy at $100k and in the spend to reach 90 % of the
-optimum. κ = 0 and 0.5 are not tested here until the workflow runs them, and none of this is corrected for multiple
+34.6 at κ = 0 (9 pairs; 21.4 to 47.8; 9 of 9; p = 0.004). PR 656's runs are not independent of these: same code, seeds and starting data (its seed 8 has the same gap: Ax 22.4 %, BOFN 92.9 %), run on other machines, where model-based runs don't repeat purchase for purchase. The talk's figure had BOFN with
+reuse 6 points above its standard BO at κ = 1 (90 % against 84 %, not paired; its standard BO was a hand-written EI,
+not Ax, and it gives no spend to a target). So, at κ = 1, the runs here agree with the talk and PR 656 that BOFN with
+powder reuse ends with a better alloy than standard BO at $100k, and with PR 656 that it reaches 90 % of the optimum
+for less. κ = 0 and 0.5 are not tested here until the workflow runs them, and none of this is corrected for multiple
 comparisons (rule 5: exploratory). BOFN without reuse has one seed per κ here (97, 88 and 97 %, against Ax's 80, 89
 and 85 % on those seeds); PR 656 had none of it in the library version. The pKGFN stand-in (PR 652, 20 seeds at κ = 1) starts faster than Ax
 (16.1 points ahead at $25k; 8.0 to 24.3) and ends level (1.7 at $100k; -6.6 to 9.9; p = 0.73). Tiered screening is
@@ -267,8 +271,9 @@ on the same seeds (+4.7; -7.2 to 16.6; 9 pairs), but by $100k Ax has caught up (
 points ahead (9 of 9). At κ = 1 it ends below uniform random. SAASBO, with one seed per κ (re-run with each NUTS
 fit's own random key), ended at 76, 78 and 67 % of the optimum, 5, 11 and 18 points below Ax on the same seeds; the
 runs with key 0 at every fit had ended at 71, 83 and 62 % (kept in `results/superseded_key0/`, not analyzed). Its
-proposals sat on the box's bounds far more often than Ax's (4.0, 3.9 and 3.0 of 7 coordinates a step on average at
-κ = 0, 0.5 and 1, against 1.4, 1.4 and 1.7 for Ax; 3.0, 3.8 and 4.2 in the key-0 runs). In the key-0 runs its fitted
+proposals sat on the box's bounds more often than Ax's (4.0, 3.9 and 3.0 of 7 coordinates a step on average at
+κ = 0, 0.5 and 1, against 1.4, 1.4 and 1.7 for Ax on the same seed and 2.6, 2.5 and 1.9 over Ax's 20 seeds; 3.0,
+3.8 and 4.2 in the key-0 runs). In the key-0 runs its fitted
 inverse length scales stayed between 0.2 and 4.2 on inputs scaled to [0, 1] (length scales of 0.24 and longer), so
 its model is smooth across the box and the acquisition's maximum often lands on a face or a corner. With 5 to 28
 points in 7 dimensions that is what its sparsity prior does, not a fault found in the code, but it may make SAASBO a
@@ -410,7 +415,7 @@ The jobs a full dispatch runs now (`jobs_msnt606.py table --results msnt/results
 30 jobs.
 
 Expected: **49.0 CPU-hours** for 321 runs in 30 jobs, each job at most 2.6 CPU-hours at the measured rate (at most
-3.9 at 1.5 times it, inside a hosted job's 6 hours). The pKGFN stand-in is more than half of it (27.8 CPU-hours, 13
+3.9 at 1.5 times it, inside a hosted job's 6 hours). The pKGFN stand-in is more than half of it (27.7 CPU-hours, 13
 jobs), BOFN with reuse 10.4 (5 jobs; planned at seed 0's 854 CPU-s a run, above the 16 seeds' mean of 724) and SAASBO
 7.4. With this session's 5.8 the level comes to about 55 of the ~85 CPU-hours approved, so every method fits; if the
 hosted runners turn out 1.5 times slower, about 79. Each job also spends a few minutes installing the environment

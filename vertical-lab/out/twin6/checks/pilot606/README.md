@@ -1084,7 +1084,8 @@ marked in the plan as made after seeing the pilot. Everything is simulated.
 - **The MS&T level** ([`msnt/msnt606.md`](msnt/msnt606.md)): the talk's benchmark with every method, 20 seeds,
   κ = 0, 0.5 and 1. 279 of its 600 runs ran here, among them 16 seeds of BOFN with reuse at κ = 1, which ends ahead
   of standard BO (Ax) on the same seeds: 12.5 points of the optimum at $100k (90 % interval 4.6 to 20.3; 14 of 16)
-  and $34k less to reach 90 % of it, as in the talk and PR 656. The rest is
+  and $34k less to reach 90 % of it, as in PR 656's runs of the same code and seeds (the talk's figure showed the
+  first, at $100k). The rest is
   [`ci/msnt606.yml`](../../../../ci/msnt606.yml): 30 jobs, 321 runs, about 49 CPU-h. Each run now starts in its own
   process (SAASBO's memory grew from run to run in one process).
 - **New prices** (plan section 9, *Totals*): stage 2 about 4,076 CPU-h; recommended about 19,100; cheaper about 3,800.

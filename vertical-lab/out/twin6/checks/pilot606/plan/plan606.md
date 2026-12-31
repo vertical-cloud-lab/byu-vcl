@@ -54,7 +54,8 @@ figures are drawn from the pilot's runs by [`mock606.py`](mock606.py).
   cheaper (about 27 times at day 359, against an estimate of the uncut decision) and kept every pick it was checked
   on; and the pilot's stuck run is finished: carried on with the cut, it reached day 365, so the pilot has all 120 runs.
   At the MS&T level (279 of its 600 runs so far), BOFN with powder reuse is ahead of standard BO at κ = 1 on 16
-  paired seeds (12.5 points of the optimum at $100k; $34k less spend to reach 90 % of it), as in the talk and PR 656.
+  paired seeds (12.5 points of the optimum at $100k, as in the talk and PR 656; $34k less spend to reach 90 % of it,
+  as in PR 656, whose runs used the same code and seeds).
   The rest runs on hosted runners from two workflow files, with their inputs given below. An independent review's findings, and what changed for them, are in section 9.
 
 ## 1. What it asks, at two levels
@@ -551,10 +552,12 @@ is right (κ = 0) and lose when it misses the nucleant's effect (κ = 1).
 **BOFN against standard BO.** At κ = 1, BOFN with powder reuse is ahead of Ax on 16 paired seeds: 12.5 points of the
 optimum at $100k (90 % paired interval 4.6 to 20.3; better on 14 of 16 seeds; p = 0.002), and $34.0k less spend to
 reach 90 % of the optimum (18.1 to 49.8; p = 0.003), which it reaches in 13 of the 16 seeds against Ax's 8. One seed
-(8, where no starting alloy is any good) carries much of the mean; without it, 8.6 points (4.3 to 12.8; p = 0.004).
+(8: Ax 22 % of the optimum, BOFN 93 %) carries much of the mean; without it, 8.6 points (4.3 to 12.8; p = 0.004).
 That is the same direction and about the same size as the same code's runs in PR 656 (8.8 points at κ = 1, 1.3 to
-16.4, 20 seeds, p = 0.044; $25k less to 90 %) and the talk's figure (90 % against 84 %, not paired). κ = 0 and 0.5
-are the workflow's; PR 656 had BOFN ahead there too (17.6 and 34.6 points, 8 and 9 seeds). All exploratory, as the
+16.4, 20 seeds, p = 0.044; $25k less to 90 %), which are not independent of these (same code, seeds and starting
+data; its seed 8 has the same gap), and as the talk's figure at $100k (90 % against 84 %, not paired; the talk gives
+no spend to a target). κ = 0 and 0.5 are the workflow's; PR 656 had BOFN ahead there too (34.6 and 17.6 points at
+κ = 0 and 0.5, 9 and 8 seeds). All exploratory, as the
 level's rules say.
 
 ![spend to reach the targets, every method, each kappa](../msnt/analysis/fig_reach_vs_spend.png)
@@ -699,6 +702,6 @@ of thumb, used by two of the methods, is still built from the truth's own number
 said everywhere and is a choice for Sterling. The preparation stage and the quick MS&T comparison are approved and partly
 done; the rest of them is ready to start from two workflow files. On the MS&T problem so far (16 of 20 paired runs,
 with the nucleant strong), BOFN with powder reuse found better alloys than standard Bayesian optimization for the
-same money and reached 90 % of the best possible for about $34k less, as the talk's figure suggested. The whole benchmark would cost about 19,100
+same money, as the talk's figure showed, and reached 90 % of the best possible for about $34k less. The whole benchmark would cost about 19,100
 CPU-hours, mostly on ORC, in stages that are each worth having on their own, and nothing more runs until Sterling
 approves each stage.
