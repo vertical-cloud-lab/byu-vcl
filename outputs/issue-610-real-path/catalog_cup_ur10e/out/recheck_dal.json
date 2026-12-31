@@ -1,0 +1,141 @@
+{
+ "machine": "dal",
+ "repowder_sha": null,
+ "wrist1_chamber": {
+  "frame90": 4.1,
+  "step2": [
+   4.1,
+   "chamber (estimated)",
+   90
+  ]
+ },
+ "repowder_fixes": {},
+ "dal_sha": "26980662d55a4c7c794f384936fc301b4589c432",
+ "byu_sha": "0f56c8944e328acdd63046c8fb85291b8838a203",
+ "base_dal_frame": [
+  -450.0,
+  -1050.0,
+  162.0
+ ],
+ "stand_center_dal_frame": [
+  -1200.0,
+  -1050.0
+ ],
+ "frames": 912,
+ "problems": [
+  {
+   "kind": "collision",
+   "where": "10.60-12.37 s (frames 318-370), Reach in under the pot's flange",
+   "what": "g_right_inner_knuckle touches clamp fixed half and bracket",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "near miss",
+   "where": "frame 90 (3.0 s), backing off and the joint move",
+   "what": "wrist1 comes within 4.1 mm of the chamber (estimated)",
+   "fixed": "not changed; flagged because it is under 5 mm"
+  },
+  {
+   "kind": "near miss",
+   "where": "frame 792 (26.4 s), the carry",
+   "what": "g_camera comes within 1.8 mm of the stand 0",
+   "fixed": "not changed; flagged because it is under 5 mm"
+  },
+  {
+   "kind": "near miss",
+   "where": "frame 822 (27.4 s), letting go",
+   "what": "g_camera comes within 1.4 mm of the stand 0",
+   "fixed": "not changed; flagged because it is under 5 mm"
+  }
+ ],
+ "clearance_mm": {
+  "1 arm links": {
+   "mm": 16.4,
+   "body": "wrist2",
+   "to": "chamber (estimated)",
+   "frame": 0
+  },
+  "1 changer, gripper and camera": {
+   "mm": 1.0,
+   "body": "g_left_finger_tip",
+   "to": "clamp lever",
+   "frame": 0
+  },
+  "2 arm links": {
+   "mm": 4.1,
+   "body": "wrist1",
+   "to": "chamber (estimated)",
+   "frame": 90
+  },
+  "2 changer, gripper and camera": {
+   "mm": 1.0,
+   "body": "g_left_finger_tip",
+   "to": "clamp lever",
+   "frame": 60
+  },
+  "3 arm links": {
+   "mm": 91.2,
+   "body": "wrist1",
+   "to": "latch grip -1",
+   "frame": 327
+  },
+  "3 changer, gripper and camera": {
+   "mm": 0.0,
+   "body": "g_right_inner_knuckle",
+   "to": "clamp fixed half and bracket",
+   "frame": 318
+  },
+  "4 arm links": {
+   "mm": 91.2,
+   "body": "wrist1",
+   "to": "latch grip -1",
+   "frame": 351
+  },
+  "4 changer, gripper and camera": {
+   "mm": 0.0,
+   "body": "g_right_inner_knuckle",
+   "to": "clamp fixed half and bracket",
+   "frame": 351
+  },
+  "4 held pot": {
+   "mm": 0.0,
+   "body": "pot",
+   "to": "support: slide plate (UHMW)",
+   "frame": 459
+  },
+  "5 arm links": {
+   "mm": 84.5,
+   "body": "wrist3",
+   "to": "stand 0",
+   "frame": 792
+  },
+  "5 changer, gripper and camera": {
+   "mm": 1.8,
+   "body": "g_camera",
+   "to": "stand 0",
+   "frame": 792
+  },
+  "5 held pot": {
+   "mm": 12.0,
+   "body": "pot",
+   "to": "clamp lever",
+   "frame": 525
+  },
+  "6 arm links": {
+   "mm": 84.3,
+   "body": "wrist3",
+   "to": "stand 0",
+   "frame": 795
+  },
+  "6 changer, gripper and camera": {
+   "mm": 1.4,
+   "body": "g_camera",
+   "to": "stand 0",
+   "frame": 822
+  }
+ },
+ "n_hit_frames": 53,
+ "zones_moving": {},
+ "fixed_parts": [],
+ "seconds": 21.2
+}

@@ -12,6 +12,8 @@
 
 ## The redo: the catalog cup's pot out, with the real UR10e and 2F-85
 
+> **The base is ruled out (2026-12-31).** The clip's path is planned from DAL's base, 1050 mm in front of Mark A. Nothing fixed may stand more than 400 mm in front of Mark A (the walkway; Audrey, F1, Dec 29). The clip shows a real planned path, but from a base we can't use. [`catalog_cup_ur10e/out/recheck.md`](catalog_cup_ur10e/out/recheck.md) checks the same path against the measured atomizer (byu-vcl `e80a925`) and the stay-out zones, and lists what a new plan needs once the base is chosen.
+
 **On YouTube (unlisted): [TlDdd4KYk0o](https://www.youtube.com/watch?v=TlDdd4KYk0o)**, 37 s: a 6 s title card, then 30.4 s
 of motion. (An earlier upload, [Z5VczXiXVxE](https://www.youtube.com/watch?v=Z5VczXiXVxE), is the same clip with "centre" on screen; it can be deleted.) It redoes the middle of digital-alloy-lab PR 647's
 [cgjIHmbLaeo](https://www.youtube.com/watch?v=cgjIHmbLaeo), from the clamp standing open to the pot set in the stand.
@@ -66,10 +68,13 @@ pip install pyvista python-fcl cadquery scipy pillow imageio imageio-ffmpeg
 cd outputs/issue-610-real-path/catalog_cup_ur10e
 python redo.py fetch                          # DAL at 2698066 (sparse) and ur_arm.py at 0f56c89 (sha256 checked)
 python redo.py plan                           # about 4 min: out/plan.npz, out/checks.json, out/checks.md
+REDO_MACHINE=dal python redo.py recheck       # the plan against DAL's older machine: out/recheck_dal.json
+python redo.py recheck                        # and against the measured atomizer: out/recheck_repowder.json
+xvfb-run -a python redo.py stills             # before and after: out/recheck_*.png
 xvfb-run -a python redo.py render 0:456       # and 456:912 on another display; PNGs to $REDO_FRAMES
 python redo.py encode                         # out/catalog_cup_ur10e_real.mp4, out/contact_sheet.png
 python redo.py upload                         # unlisted; out/youtube.json
 ```
 
-`redo.py` re-solves, plans and checks; `render.py` draws, encodes and uploads. Four render processes at once failed on
+`redo.py` re-solves, plans and checks; `render.py` draws, encodes and uploads. The machine is the measured rePowder at `REPOWDER_SHA` (one line to change), and the arm's base is one setting, `BASE_MARK_A` (or `REDO_BASE=x,y,z`), in Mark A's frame. Four render processes at once failed on
 the runner (the fourth display's OpenGL context), so use two or three.

@@ -1,5 +1,7 @@
 # Checks before rendering: the catalog cup's pot out, real arm and gripper
 
+> **This path is planned from a base we can't use.** The arm stands where DAL planned it, 450 mm left of the cone's axis and **1050 mm in front of Mark A**. Nothing fixed may stand more than 400 mm in front of Mark A (the walkway; Audrey, F1, Dec 29), so this base is ruled out. The clip shows a real planned path, but from that base. How the same path fares against the measured atomizer is in [`recheck.md`](recheck.md).
+
 Written by `redo.py plan` from DAL at `2698066` and byu-vcl's `ur_arm.py` at `0f56c89`. 912 frames (30.4 s at 30 fps), every one checked with FCL on the drawn meshes: the arm against itself, the arm, changer, gripper and camera against everything else, the held pot against everything but what it rests on, joint limits, reach and the pot's tilt. Clearances are on every third frame.
 
 ## Problems found

@@ -81,7 +81,7 @@ class Scene:
         import pyvista as pv
         ua, S, SB, CU = Rd.mods()
         self.pv = pv
-        c = S.cell()
+        c = Rd.cell(S)
         self.R = Rd.Robot(ua, c["base"])
         self.pl = pv.Plotter(off_screen=True, window_size=size)
         self.pl.set_background("white")
@@ -292,3 +292,122 @@ def upload():
     (OUT / "youtube.json").write_text(json.dumps(dict(id=vid, url=f"https://www.youtube.com/watch?v={vid}",
                                                       title=title, description=desc, privacy="unlisted"), indent=1))
     print("uploaded", vid)
+
+
+# ------------------------------------------------------------------------------------------------ before and after
+ZONE_COL = {"never": (0.85, 0.10, 0.10), "fixed": (0.95, 0.35, 0.30), "in use": (0.95, 0.75, 0.10),
+            "if it swings": (0.95, 0.50, 0.10)}
+
+
+def _zone_meshes():
+    import pyvista as pv
+    out = []
+    for zn, (kind, g, rule) in Rd.zones().items():
+        if kind == "box":
+            x0, x1, y0, y1, z0, z1 = g
+            if rule == "fixed":                       # the walkway: a thin slab on the floor, not a 2.7 m wall
+                z1 = z0 + 40.0
+                x0, x1, y0 = max(x0, -2600.0), min(x1, 1400.0), max(y0, -1900.0)
+            if rule == "never":
+                x1 = min(x1, 900.0)
+            m = pv.Box((x0, x1, y0, y1, z0, z1))
+        else:
+            r, z0, z1 = g
+            m = pv.Cylinder(center=(0, 0, (z0 + z1) / 2), direction=(0, 0, 1), radius=r, height=z1 - z0,
+                            resolution=64)
+        out.append((zn, m, ZONE_COL[rule], 0.10 if rule == "fixed" else 0.16))
+    return out
+
+
+def stills():
+    """Before (DAL's older machine) and after (the measured rePowder, with the zones), at the frames the recheck is
+    about: the whole cell, wrist 1 at the chamber, and the grasp. Needs out/recheck_dal.json and
+    out/recheck_repowder.json (redo.py recheck, run with REDO_MACHINE=dal and without). -> out/recheck_*.png"""
+    from PIL import Image, ImageDraw
+    z = np.load(OUT / "plan.npz")
+    tcp = z["tcp"]
+    res = {m: json.loads((OUT / f"recheck_{m}.json").read_text()) for m in ("dal", "repowder")}
+    w, h = 800, 520
+    imgs = {}
+    for mach in ("dal", "repowder"):
+        Rd.MACHINE = mach
+        sc = Scene((w, h))
+        zact = []
+        if mach != "dal":
+            for zn, m, col, op in _zone_meshes():
+                zact.append(sc.pl.add_mesh(m, color=col, opacity=op, smooth_shading=False))
+        hits = {}
+        for p in res[mach]["problems"]:
+            m = re.search(r"frames (\d+)-(\d+)", p["where"])
+            m2 = re.match(r"(\S+) touches (.+)$", p["what"])
+            if p["kind"].endswith("collision") and m and m2:
+                for i in range(int(m.group(1)), int(m.group(2)) + 1):
+                    hits.setdefault(i, set()).update({m2.group(1), m2.group(2)})
+        P90 = sc.R.poses(z["q"][90], float(z["gap"][90]))
+        f90 = P90["wrist1"][:3, 3]
+        f330 = np.asarray(tcp[330], float)
+        f237 = np.asarray(tcp[237], float)
+        views = {
+            "wide": (700, (np.array([1500.0, -3000.0, 1500.0]), np.array([-560.0, -620.0, -60.0])), 34.0),
+            "wrist1": (90, (f90 + np.array([0.80, -0.45, 0.40]) * 1100.0, f90), 30.0),
+            "zone": (237, (f237 + np.array([-0.35, -0.85, 0.40]) * 1500.0, f237 + np.array([-60.0, 0.0, 0.0])), 32.0),
+            "grasp": (330, (f330 + np.array([0.70, -0.62, 0.36]) * 950.0, f330 + np.array([60.0, 0.0, -40.0])), 30.0),
+        }
+        for v, (i, cam, ang) in views.items():
+            for a in zact:
+                a.SetVisibility(v != "grasp")         # the grasp is seen from the right, through the zone: hide it
+            imgs[(mach, v)] = sc.frame(z, i, cam, hits, tcp, angle=ang)[:, :, :3].copy()
+        sc.pl.close()
+    f_t, f_s = _font(20, True), _font(15)
+    notes = notes_for(res)
+    for v in ("wide", "wrist1", "zone", "grasp"):
+        sheet = Image.new("RGB", (2 * w + 12, h + 96), "white")
+        d = ImageDraw.Draw(sheet)
+        for k, mach in enumerate(("dal", "repowder")):
+            x = k * (w + 12)
+            sheet.paste(Image.fromarray(imgs[(mach, v)]), (x, 66))
+            head = ("Before: DAL's older machine (2698066)" if mach == "dal" else
+                    f"After: the measured rePowder ({Rd.REPOWDER_SHA[:7]}), with the zones")
+            d.text((x + 10, 8), head, font=f_t, fill=(20, 20, 20))
+            d.text((x + 10, 36), notes[(mach, v)], font=f_s, fill=(70, 70, 70))
+        d.text((10, h + 72), notes[("caption", v)], font=f_s, fill=(90, 90, 90))
+        sheet.save(OUT / f"recheck_{v}.png")
+        print("wrote", OUT / f"recheck_{v}.png")
+
+
+def notes_for(res):
+    """One line per image: the numbers the recheck found there."""
+    def cl(m, key):
+        c = res[m]["clearance_mm"].get(key)
+        return f"{c['mm']} mm, {c['body']} to {c['to']}" if c else "-"
+
+    def zone(name):
+        return res["repowder"]["zones_moving"].get(name, {})
+
+    def nhit(m):
+        return sum(1 for p in res[m]["problems"] if p["kind"].endswith("collision") and "frames" in p["where"])
+
+    so = zone("stay-out zone right of the couplings (Audrey, Dec 30)")
+    b = res["repowder"].get("base_mark_a", [None, None, None])
+    return {
+        ("dal", "wide"): f"Frame 700, the carry. Base 1050 mm in front of the cone's axis. {nhit('dal')} collision run(s).",
+        ("repowder", "wide"): f"Same path and base. Red slab: the walkway, past 400 mm. {nhit('repowder')} collision run(s).",
+        ("caption", "wide"): f"The pedestal (base at x {b[0]:.0f}, y {b[1]:.0f}, z {b[2]:.0f} mm from Mark A) and the stand "
+                             "stand in the walkway: the base is ruled out, whatever the checks say.",
+        ("dal", "wrist1"): f"Frame 90, backing off the lever. Wrist 1 to DAL's estimated chamber: "
+                           f"{res['dal']['wrist1_chamber']['frame90']} mm",
+        ("repowder", "wrist1"): f"Same frame. Wrist 1 to the measured chamber: "
+                                f"{res['repowder']['wrist1_chamber']['frame90']} mm (step 2's least: "
+                                f"{res['repowder']['wrist1_chamber']['step2'][0]} mm)",
+        ("caption", "wrist1"): "DAL's chamber was an estimated box; the measured one has its front at y -120 and its "
+                               "underside 179 mm above the KF face.",
+        ("dal", "zone"): "Frame 237, the planned joint move: it comes down right of the cone. Nothing there.",
+        ("repowder", "zone"): f"Same frame, inside the stay-out zone: frames {so.get('first')}-{so.get('last')}, up to "
+                              f"{so.get('deepest_mm')} mm in",
+        ("caption", "zone"): "Red box: Audrey's stay-out zone, everything right of the couplings (x > 66 mm) down to the "
+                             "floor. Yellow: the handles' sweep. The RRT-Connect move was planned before the zone existed.",
+        ("dal", "grasp"): f"Frame 330, the reach-in. Gripper: {cl('dal', '3 changer, gripper and camera')}",
+        ("repowder", "grasp"): f"Same frame: unchanged. Gripper: {cl('repowder', '3 changer, gripper and camera')}",
+        ("caption", "grasp"): "Red: the collision both checks find, the 2F-85's right inner knuckle on the clamp's fixed "
+                              "half and bracket (frames 318-370). The grasp has to change. (Zones hidden in this view.)",
+    }

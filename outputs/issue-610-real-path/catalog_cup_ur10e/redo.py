@@ -30,8 +30,19 @@ Approximate, and labeled so on screen: the tool changer (DAL's 30 mm "WINGMAN cl
 D405's bracket (``ur_arm``'s layout), the clamp's lever, latch and hinge sizes (DAL's estimates; the makers don't
 publish them), the stand's nests (drawn for DAL's video), and the room's schematic boxes.
 
-    python redo.py fetch                       # DAL at 2698066 (sparse) and ur_arm.py at 0f56c89, into .cache/
+**The measured atomizer (2026-12-31).** The machine round the cone is now byu-vcl's refined rePowder model
+(``vertical-lab/repowder/model.py`` at ``REPOWDER_SHA``, the one line to change for a newer version), built from
+Audrey Christiansen's Dec 29-30 readings, with the room (the 400 mm walkway line, the mat) and three zones: Audrey's
+stay-out zone right of the couplings, the handles' sweep and the cone's swing-out circle. ``REDO_MACHINE=dal`` brings
+back DAL's older machine for comparison. The arm's base is one setting, ``BASE_MARK_A`` (or ``REDO_BASE=x,y,z``), in
+Mark A's frame. **The clip's path was planned from DAL's base, 1050 mm in front of Mark A, which is ruled out:** nothing
+fixed may stand more than 400 mm in front (Audrey, F1). ``recheck`` checks the existing path (``out/plan.npz``) against
+whichever machine is set, without planning again.
+
+    python redo.py fetch                       # DAL at 2698066 (sparse), ur_arm.py at 0f56c89, rePowder at REPOWDER_SHA
     python redo.py plan                        # -> out/plan.npz, out/checks.json, out/checks.md
+    python redo.py recheck                     # the existing plan against the machine set -> out/recheck_<machine>.json
+    xvfb-run -a python redo.py stills          # before and after images -> out/recheck_*.png
     xvfb-run -a python redo.py render [a:b]    # PNG frames -> /tmp/redo_frames
     python redo.py encode                      # -> out/catalog_cup_ur10e_real.mp4, out/contact_sheet.png
     python redo.py upload                      # unlisted, with the problems in the description
@@ -61,6 +72,30 @@ UR_ARM_SHA256 = "49a459eec93703c936e9fe58edda53489abc9325a558629a45cf2f91f6050ab
 DAL = Path(os.environ.get("DAL_DIR", CACHE / "dal")) / "atomizer-collection-cup"
 ORIGINAL = "cgjIHmbLaeo"
 
+# The measured atomizer: byu-vcl PR 318's rePowder model. Pinned here only, so a newer version is a one-line change.
+REPOWDER_SHA = "e80a9256e319b5fd753796754903086a032157b9"     # 2026-12-31: refined with Audrey's Dec 29 readings
+REPOWDER = CACHE / "repowder" / REPOWDER_SHA
+# Known errors in the model at REPOWDER_SHA, put right here until the model has them (each is skipped once it does):
+REPOWDER_FIXES = {
+    # Audrey, Dec 30: the 166 mm is to the hose's near side, so the loop's far leg spans 166-184 (center 175)
+    "couplings.loop_far_r": 175.0,
+}
+MACHINE = os.environ.get("REDO_MACHINE", "repowder")          # "dal": DAL's older machine at DAL_SHA, for comparison
+# The arm's base (the UR10e's base frame), mm in Mark A's frame: x to the operator's right, y back into the machine,
+# z up from the concrete. DAL's planned base, 450 left and 1050 in front, is RULED OUT: nothing fixed may stand more
+# than 400 mm in front of Mark A (the walkway; Audrey, F1, Dec 29). It stays here only because the clip's path was
+# planned from it. The 406 (not DAL's 400) keeps that path where it was on the cup: the measured KF face is 246 mm up,
+# not DAL's 240. The new base waits on a floor measurement (F1); set it here, or REDO_BASE=x,y,z, then plan again.
+BASE_MARK_A = (-450.0, -1050.0, 406.0)
+if os.environ.get("REDO_BASE"):
+    BASE_MARK_A = tuple(float(v) for v in os.environ["REDO_BASE"].split(","))
+WALKWAY_Y = -400.0                    # Mark A: nothing fixed in front of this (Audrey, F1)
+# Audrey's stay-out zone (Dec 30): everything right of the couplings, from their closest edge (65.97 mm right of the
+# axis, on the 0 deg line) down to the floor. The readings give its left edge and its bottom; the rest is this script's
+# reading of "everything": out to the right wall, from the walkway line back to the cabinet's front, up to the
+# chamber's underside. (x0, x1, y0, y1, z0, z1), Mark A.
+STAY_OUT_RIGHT = (65.97, 1730.0, WALKWAY_Y, 148.0, 0.0, 425.0)
+
 FPS = 30
 CHANGER_H, CHANGER_R = 30.0, 31.5     # DAL params_r.CHANGER (30 mm); ISO 9409-1-50-4-M6 flange, 63 mm across
 GAP_OPEN, GAP_LEVER, GAP_POT = 85.0, 10.0, 76.2   # mm between the pads: open; round the lever's tip; on the 3 in tube
@@ -68,6 +103,9 @@ TILT_MAX = 5.0                        # deg: the open pot's axis from vertical, 
 STEP_DEG = 1.0                        # joint-move edges are checked at this step
 OPOT = "pot"
 LEAF = "support: alarm thermocouple's leaf (spring steel)"   # DAL draws it in one pose, pressed by the pot
+PLATE_OK = ("support: slide plate (UHMW)", "support: post with V stop (6061)",     # the pot slides on these
+            "support: alarm thermocouple's leaf (spring steel)", "clamp fixed half and bracket")
+NEST_OK = ("stand 1", "stand 2", "stand 3", "stand 4", "stand 0")                 # and lands in these
 
 
 # ------------------------------------------------------------------------------------------------ sources
@@ -92,7 +130,13 @@ def fetch():
         run("git", "sparse-checkout", "set", "--no-cone", "/atomizer-collection-cup/",
             "!/atomizer-collection-cup/edison/", "!/atomizer-collection-cup/analysis/out/thermal/")
         run("git", "checkout", "-q", DAL_SHA)
-    print("sources ready:", f, dal)
+    REPOWDER.mkdir(parents=True, exist_ok=True)
+    for fn in ("model.py", "dims.json"):         # the live model, so a dimension can be put right (REPOWDER_FIXES)
+        p = REPOWDER / fn
+        if not p.exists():
+            url = f"https://raw.githubusercontent.com/vertical-cloud-lab/byu-vcl/{REPOWDER_SHA}/vertical-lab/repowder/{fn}"
+            p.write_bytes(urllib.request.urlopen(url, timeout=60).read())
+    print("sources ready:", f, dal, REPOWDER)
 
 
 def _paths():
@@ -192,27 +236,183 @@ class Robot:
         return self.ua.ik("ur10e", Tb, self.wrap(seed), tcp_mm=0.0)
 
 
+# ------------------------------------------------------------------------------------------------ the measured atomizer
+def kf_mid_mark_a():
+    """Height (mm above the concrete) of the KF joint's mid-plane, z = 0 in DAL's frame: the measured KF face (246) less
+    half the clamped centering ring, as DAL's params.py has it (DAL's own face was 240, so its floor is at -238)."""
+    _paths()
+    import params as P
+    return repowder_model().dim("cone.kf_face_z") - P.JOINT.ring_thk / 2
+
+
+def dal_from_mark_a(p):
+    """A point in Mark A's frame -> DAL's machine frame (same axes; z = 0 at the joint's mid-plane, on the cone's axis)."""
+    return np.asarray(p, float) - np.array([0.0, 0.0, kf_mid_mark_a()])
+
+
+_RP = {}
+
+
+def repowder_model():
+    """byu-vcl's rePowder model at REPOWDER_SHA, with REPOWDER_FIXES put right. Returns the module."""
+    if "M" in _RP:
+        return _RP["M"]
+    if not (REPOWDER / "model.py").exists():
+        raise SystemExit("run `python redo.py fetch` first (the rePowder model at REPOWDER_SHA)")
+    sys.path.insert(0, str(REPOWDER))
+    import model as M
+    sys.path.remove(str(REPOWDER))
+    _RP["fixed"] = {}
+    for k, v in REPOWDER_FIXES.items():
+        was = M.DIMS[k]["value"]
+        if was != v:
+            M.DIMS[k]["value"] = v
+            _RP["fixed"][k] = (was, v)
+    _RP["M"] = M
+    return M
+
+
+def repowder_meshes():
+    """[(name, PolyData in DAL's frame, color, opacity, group, status)] for the machine (cup off), the room and the
+    model's two zones, tessellated once into .cache/repowder/<sha>/meshes-<fixes>/."""
+    import pyvista as pv
+    M = repowder_model()
+    key = hashlib.sha1(json.dumps(sorted(_RP["fixed"].items())).encode()).hexdigest()[:8]
+    d = REPOWDER / f"meshes-{key}"
+    idx = d / "index.json"
+    dz = kf_mid_mark_a()
+    if not idx.exists():
+        d.mkdir(parents=True, exist_ok=True)
+        items = []
+        for k, p in enumerate(M.parts(cup=False, room=True, zones=True)):
+            m = M.tess(p.shape, p.tol)
+            if m is None:
+                continue
+            m = m.translate((-float(M.MARK_A[0]), -float(M.MARK_A[1]), -float(M.MARK_A[2]) - dz), inplace=False)
+            fn = f"p{k:03d}.vtp"
+            m.save(str(d / fn))
+            items.append([p.name, fn, [float(c) for c in p.color[:3]], float(p.opacity), p.group,
+                          M.part_status(p.name)])
+        idx.write_text(json.dumps(items))
+    return [(n, pv.read(str(d / fn)), tuple(c), op, g, st) for n, fn, c, op, g, st in json.loads(idx.read_text())]
+
+
+def cell(S):
+    """The fixed cell (DAL's frame, mm): the arm's base from BASE_MARK_A, and the pot stand where DAL's rule puts it
+    from the base (750 mm further left, its nests' floor 150 mm under the base's top). With REDO_MACHINE=dal, DAL's own
+    cell (robot/out/ur_path.json), as the clip was planned."""
+    c = S.cell()
+    if MACHINE == "dal":
+        return c
+    b = dal_from_mark_a(BASE_MARK_A)
+    c["base"] = [float(v) for v in b]
+    c["stand_center"] = [float(b[0]) - 750.0, float(b[1])]
+    c["nest_z"] = float(b[2]) - 150.0
+    return c
+
+
+def floor_z(S):
+    """The floor in DAL's frame: the concrete under the measured KF face, or DAL's own (-238)."""
+    return S.ZF if MACHINE == "dal" else -kf_mid_mark_a()
+
+
+def pedestal_meshes(S, c):
+    """DAL's pedestal (scene_v.pedestal_meshes: a 450 mm foot plate, a 200 mm column, a 240 mm top plate), standing on
+    this machine's floor under the base."""
+    import pyvista as pv
+    bx, by, bz = c["base"]
+    zf = floor_z(S)
+    return [pv.Box((bx - 225, bx + 225, by - 225, by + 225, zf, zf + 20)),
+            pv.Box((bx - 100, bx + 100, by - 100, by + 100, zf + 20, bz - 20)),
+            pv.Box((bx - 120, bx + 120, by - 120, by + 120, bz - 20, bz))]
+
+
+def zones():
+    """{name: (kind, geometry in DAL's frame, rule)}: the volumes the arm and the fixed parts are checked against
+    besides the solids. kind "box": (x0, x1, y0, y1, z0, z1); "cyl": (r, z0, z1) about the cone's axis. rule: "never"
+    (no part of the arm, the pot or a fixed part), "fixed" (nothing fixed; the arm may pass), "in use" (nothing fixed,
+    and the arm keeps out while a person works the handles), "if it swings" (only matters if the cone swings out,
+    which is open)."""
+    if MACHINE == "dal":
+        return {}
+    M = repowder_model()
+    dz = kf_mid_mark_a()
+    x0, x1, y0, y1, z0, z1 = STAY_OUT_RIGHT
+    reach = M.dim("chamber.depth") / 2 + M.dim("handles.clear_beyond")
+    fy = M.dim("chamber.front_y")
+    kf, under = M.dim("cone.kf_face_z"), M.dim("chamber.underside_z")
+    return {
+        "stay-out zone right of the couplings (Audrey, Dec 30)": ("box", (x0, x1, y0, y1, z0 - dz, z1 - dz), "never"),
+        "walkway, more than 400 mm in front of Mark A (Audrey, F1)":
+            ("box", (-3685.0, 1730.0, -3000.0, WALKWAY_Y, -dz, 2743.0 - dz), "fixed"),
+        "handles' sweep when a person works them (x +-300)":
+            ("box", (-reach, reach, fy - 40.0, fy + 40.0, kf - dz, under - dz), "in use"),
+        "cone's swing-out circle (r 111), if it swings":
+            ("cyl", (M.dim("cone.swing_clear_r"), -dz, kf - dz), "if it swings"),
+    }
+
+
+def zone_sdf(kind, g, V):
+    """Signed distance (mm) of the points V (N x 3) to a zone, at the point deepest in or nearest: negative is inside
+    (how far in), positive is the clearance. From the mesh's vertices: exact for a box's flat faces against a part's
+    flat faces, within the tessellation's sag elsewhere."""
+    if kind == "box":
+        lo, hi = np.array(g[0::2]), np.array(g[1::2])
+        d = np.maximum(lo - V, V - hi)
+        out = np.linalg.norm(np.maximum(d, 0.0), axis=1)
+        inside = np.minimum(d.max(axis=1), 0.0)
+        s = np.where(out > 0, out, inside)
+    else:
+        r, z0, z1 = g
+        dr = np.hypot(V[:, 0], V[:, 1]) - r
+        dzz = np.maximum(z0 - V[:, 2], V[:, 2] - z1)
+        d = np.column_stack([dr, dzz])
+        out = np.linalg.norm(np.maximum(d, 0.0), axis=1)
+        s = np.where(out > 0, out, np.minimum(d.max(axis=1), 0.0))
+    return float(s.min())
+
+
+DRAW_ONLY = ("floor", "room: room_floor", "room: room_walkway_line", "room: room_mark_a")
+
+
 # ------------------------------------------------------------------------------------------------ the scene
 def static_scene(S, SB):
     """[(name, mesh, color, opacity, approximate?)] of everything that doesn't move in this stretch: the machine,
-    the room's boxes, the adapter, the support, the clamp (open, its free half swung clear), the pedestal, the stand
-    and the clean pot waiting in it."""
+    the room, the adapter, the support, the clamp (open, its free half swung clear), the pedestal, the stand and the
+    clean pot waiting in it. The machine and the room are the measured rePowder (REPOWDER_SHA), or with
+    REDO_MACHINE=dal, DAL's older machine and its room's estimated boxes."""
     import pyvista as pv
     M = S.meshes()
-    c = S.cell()
+    c = cell(S)
     out = []
-    for n, m, col in M["world"]:
-        if n.startswith(("chamber", "blue cabinet")):
-            continue
-        op = 0.35 if n.startswith("base rail") else 0.55 if n.startswith(("cone outlet", "joint")) else 0.45
-        out.append((n, m, col, op, False))
-    for n, m, col, op in S.room_meshes():
-        out.append((n, m, col, min(op, 0.35), True))
+    if MACHINE == "dal":
+        for n, m, col in M["world"]:
+            if n.startswith(("chamber", "blue cabinet")):
+                continue
+            op = 0.35 if n.startswith("base rail") else 0.55 if n.startswith(("cone outlet", "joint")) else 0.45
+            out.append((n, m, col, op, False))
+        for n, m, col, op in S.room_meshes():
+            out.append((n, m, col, min(op, 0.35), True))
+    else:
+        for n, m, col in M["world"]:                # DAL's KF joint hardware stays: it is the cup's, not the machine's
+            if n.startswith("joint"):
+                out.append((n, m, col, 0.55, False))
+        for n, m, col, op, g, st in repowder_meshes():
+            if g == "zones":
+                continue                             # drawn by the stills from zones(), checked by zone_sdf()
+            if g == "room":
+                if n in ("room_walls", "room_ceiling"):
+                    continue                         # far off; the stills would only see their backs
+                out.append(("room: " + n, m, col, 0.9 if n != "room_mat" else 0.75, st not in ("measured",)))
+                continue
+            near = n in ("chute", "cone_couplings", "cone_hoses") or n.startswith("cone_latch")
+            op = 0.6 if near else 0.3 if n in ("chamber", "cabinet", "base_frame", "feet") else 0.22
+            out.append(("atomizer: " + n, m, col, op, st not in ("measured",)))
     for n, m, col in M["adapter"]:
         out.append((n, m, col, 0.8, False))
     for n, m, col in M["support"]:
         out.append((n, m, col, 0.95, False))
-    for k, m in enumerate(S.pedestal_meshes(c)):
+    for k, m in enumerate(pedestal_meshes(S, c)):
         out.append((f"pedestal {k}", m, S.GRAY, 0.95, False))
     for k, m in enumerate(S.stand_meshes(c)):
         out.append((f"stand {k}", m, S.GRAY, 0.95, k > 0))
@@ -223,7 +423,7 @@ def static_scene(S, SB):
     out.append(("clamp free half (swung clear)", dm["free"], S.HIGHLIGHT, 1.0, approx))
     out.append(("clamp lever", dm["lever"], (0.78, 0.33, 0.05), 1.0, approx))
     out.append(("clamp latch link", dm["link"], (0.25, 0.25, 0.28), 1.0, approx))
-    out.append(("floor", pv.Plane(center=(-450, -700, S.ZF - 0.6), direction=(0, 0, 1), i_size=3800,
+    out.append(("floor", pv.Plane(center=(-450, -700, floor_z(S) - 0.6), direction=(0, 0, 1), i_size=3800,
                                   j_size=2800).triangulate(), (0.91, 0.91, 0.89), 1.0, False))
     return out
 
@@ -248,13 +448,16 @@ class Checker:
         self.statics, self.gid, self._keep = {}, {}, []
         objs = []
         for n, m, *_ in statics:
-            if n == "floor":
+            if n in DRAW_ONLY:
                 continue
             g = self._bvh(m)
             o = fcl.CollisionObject(g, fcl.Transform())
             self._keep.append(g)
             self.gid[id(g)] = n
             self.statics[n] = o
+            b = m.bounds
+            self.sbox = getattr(self, "sbox", {})
+            self.sbox[n] = (np.array(b[0::2]), np.array(b[1::2]))
             objs.append(o)
         self.mgr = fcl.DynamicAABBTreeCollisionManager()
         self.mgr.registerObjects(objs)
@@ -307,15 +510,23 @@ class Checker:
                     names.add(n)
         return names
 
-    def clearance(self, o, ignore=()):
-        """Smallest distance (mm) from o to any static except ignore, and to which."""
+    def clearance(self, o, ignore=(), box=None):
+        """Smallest distance (mm) from o to any static except ignore, and to which. box: o's world bounds (lo, hi),
+        to visit the statics nearest first and stop once their bounding boxes are farther than the best found."""
         fcl = self.fcl
         best = (1e9, None)
-        for n, s in self.statics.items():
+        order = [(0.0, n) for n in self.statics]
+        if box is not None:
+            lo, hi = box
+            order = sorted((float(np.linalg.norm(np.maximum(0.0, np.maximum(b[0] - hi, lo - b[1])))), n)
+                           for n, b in self.sbox.items())
+        for gap, n in order:
             if n in ignore:
                 continue
+            if gap > best[0]:
+                break
             res = fcl.DistanceResult()
-            d = fcl.distance(o, s, fcl.DistanceRequest(), res)
+            d = fcl.distance(o, self.statics[n], fcl.DistanceRequest(), res)
             if d < best[0]:
                 best = (float(d), n)
         return best
@@ -455,7 +666,7 @@ def tilt_deg(T):
 def plan():
     ua, S, SB, CU = mods()
     t0 = time.time()
-    c = S.cell()
+    c = cell(S)
     base = np.array(c["base"], float)
     R = Robot(ua, base)
     P = SB.solved()
@@ -583,13 +794,12 @@ def plan():
         add(1, q, GAP_OPEN + (GAP_POT - GAP_OPEN) * ease(k / (0.8 * FPS - 1)), pot0, False,
             ("Close on the tube", "The pads stop at its 76.2 mm"), 3, finger_ok=True)
     cap4 = ("Slide it 160 mm out on the plate, then lift it 100 mm", "DAL's planned tool points, the real tool's IK")
-    plate_ok = ("support: slide plate (UHMW)", "support: post with V stop (6061)",
-                "support: alarm thermocouple's leaf (spring steel)", "clamp fixed half and bracket")
+    plate_ok = PLATE_OK
     q = line(pts_pot[0:7], 3.6, GAP_POT, cap4, 4, True, q, pot_at_grip=pot0, Tg=Tg, pot_ok=plate_ok)
     q = line(pts_pot[6:11], 2.2, GAP_POT, cap4, 4, True, q, pot_at_grip=pot0, Tg=Tg)
     cap5 = ("Carry it out, up, round the base and into the stand",
             "Same arm configuration as the lift: the original's second cross-fade isn't needed")
-    nest_ok = ("stand 1", "stand 2", "stand 3", "stand 4", "stand 0")
+    nest_ok = NEST_OK
     q = line(pts_carry, 9.0, GAP_POT, cap5, 5, True, q, pot_at_grip=pot0, Tg=Tg)
     for f_ in fr[-int(1.2 * FPS):]:
         f_["pot_ok"] = list(nest_ok)                 # the pot lands in the nest at the end of the carry
@@ -742,9 +952,26 @@ def add_near_misses(res):
     return res
 
 
+def base_note():
+    x, y = (-450.0, -1050.0) if MACHINE == "dal" else BASE_MARK_A[:2]
+    side = "left" if x < 0 else "right"
+    return (f"> **This path is planned from a base we can't use.** The arm stands {abs(x):.0f} mm {side} of the cone's "
+            f"axis and **{-y:.0f} mm in front of Mark A**. Nothing fixed may stand more than {-WALKWAY_Y:.0f} mm in "
+            "front of Mark A (the walkway; Audrey, F1, Dec 29), so this base is ruled out. The clip shows a real "
+            "planned path, but from that base. How the same path fares against the measured atomizer is in "
+            "[`recheck.md`](recheck.md).")
+
+
+def base_ruled_out():
+    """True while the base (or its pedestal's 450 mm foot) stands past the walkway line."""
+    return MACHINE == "dal" or BASE_MARK_A[1] - 225.0 < WALKWAY_Y
+
+
 def write_md(res):
-    L = ["# Checks before rendering: the catalog cup's pot out, real arm and gripper", "",
-         f"Written by `redo.py plan` from DAL at `{res['dal_sha'][:7]}` and byu-vcl's `ur_arm.py` at "
+    L = ["# Checks before rendering: the catalog cup's pot out, real arm and gripper", ""]
+    if base_ruled_out():
+        L += [base_note(), ""]
+    L += [f"Written by `redo.py plan` from DAL at `{res['dal_sha'][:7]}` and byu-vcl's `ur_arm.py` at "
          f"`{res['byu_sha'][:7]}`. {res['frames']} frames ({res['seconds']} s at {res['fps']} fps), every one "
          "checked with FCL on the drawn meshes: the arm against itself, the arm, changer, gripper and camera against "
          "everything else, the held pot against everything but what it rests on, joint limits, reach and the pot's "
@@ -762,12 +989,218 @@ def write_md(res):
     (OUT / "checks.md").write_text("\n".join(L) + "\n")
 
 
+# ------------------------------------------------------------------------------------------------ recheck
+def frame_flags(z):
+    """plan()'s per-frame pot_ok and finger_ok, which plan.npz doesn't keep, from its steps and captions: the slide's
+    first 3.6 s rest the pot on the plate, the carry's last 1.2 s and all of step 6 on the stand, and the fingers
+    close on the tube (step 3's last 0.8 s) and open round it (step 6's first 0.8 s)."""
+    step = z["step"]
+    n = len(step)
+    cap = [str(s).split("\t")[0] for s in z["label"]]
+    pot_ok, finger_ok = [()] * n, [False] * n
+    idx = {s: [i for i in range(n) if step[i] == s] for s in range(1, 7)}
+    for i in idx[4][:int(3.6 * FPS)]:
+        pot_ok[i] = PLATE_OK
+    for i in idx[5][-int(1.2 * FPS):] + idx[6]:
+        pot_ok[i] = NEST_OK
+    for i in idx[6][:int(0.8 * FPS)]:
+        finger_ok[i] = True
+    for i in range(n):
+        if cap[i] == "Close on the tube":
+            finger_ok[i] = True
+    return pot_ok, finger_ok
+
+
+def recheck():
+    """The existing path (out/plan.npz) checked again, frame by frame and without planning, against the machine set
+    (REDO_MACHINE) and the base set (BASE_MARK_A): the same FCL checks as plan(), the zones, and the fixed parts
+    (support, clamp, pedestal, stand) against the zones and the machine. -> out/recheck_<machine>.json"""
+    import fcl
+    import pyvista as pv
+    ua, S, SB, CU = mods()
+    t0 = time.time()
+    z = np.load(OUT / "plan.npz")
+    n = len(z["q"])
+    pot_ok, finger_ok = frame_flags(z)
+    c = cell(S)
+    R = Robot(ua, np.array(c["base"], float))
+    statics = static_scene(S, SB)
+    pot = pot_meshes(S)
+    chk = Checker(statics, R, pot)
+    Z = zones()
+    # 1. the plan's own checks, every frame
+    hits = []
+    for i in range(n):
+        Tpot = None if np.isnan(z["pot"][i]).any() else z["pot"][i]
+        for p in chk.frame(z["q"][i], float(z["gap"][i]), pot_T=Tpot, held=bool(z["held"][i]), pot_ok=pot_ok[i],
+                           finger_ok=finger_ok[i]):
+            hits.append((i, p))
+    runs = []
+    for i, p in hits:
+        if runs and runs[-1]["what"] == p and runs[-1]["last"] >= i - 1:
+            runs[-1]["last"] = i
+        else:
+            runs.append(dict(what=p, first=i, last=i))
+    labels = [str(s).split("\t") for s in z["label"]]
+    problems = []
+    for r_ in runs:
+        k, a, b = r_["what"]
+        problems.append(dict(kind="collision" if k == "hit" else "self-collision",
+                             where=f"{r_['first'] / FPS:.2f}-{(r_['last'] + 1) / FPS:.2f} s (frames {r_['first']}-"
+                                   f"{r_['last']}), {labels[r_['first']][0]}", what=f"{a} touches {b}",
+                             fixed="not fixed"))
+    # 2. clearances, every 3rd frame, as plan() has them
+    clear = {}
+    groups = {"arm links": [k for k in R.LINKS if k not in ("base", "shoulder")],
+              "changer, gripper and camera": ["changer"] + [k for k in chk.bodies if k.startswith("g_")]}
+    Vb = {k: np.unique(np.asarray(pv.merge([m for m, _, _ in items]).points, float).round(2), axis=0)
+          for k, items in R.meshes().items()}
+    Vpot = np.unique(np.asarray(pv.merge([m for _, m, _ in pot]).points, float).round(2), axis=0)
+
+    def wbox(V, T):
+        W = V @ T[:3, :3].T + T[:3, 3]
+        return W.min(axis=0), W.max(axis=0)
+
+    for i in range(0, n, 3):
+        P_ = R.poses(z["q"][i], float(z["gap"][i]))
+        for k, o in chk.bodies.items():
+            chk._set(o, P_[k])
+        st = int(z["step"][i])
+        for gname, keys in groups.items():
+            for k in keys:
+                d, n_ = chk.clearance(chk.bodies[k], box=wbox(Vb[k], P_[k]))
+                cur = clear.get((st, gname))
+                if cur is None or d < cur[0]:
+                    clear[(st, gname)] = (d, k, n_, i)
+        if z["held"][i]:
+            chk._set(chk.pot, z["pot"][i])
+            d, n_ = chk.clearance(chk.pot, set(pot_ok[i]), box=wbox(Vpot, z["pot"][i]))
+            cur = clear.get((st, "held pot"))
+            if cur is None or d < cur[0]:
+                clear[(st, "held pot")] = (d, "pot", n_, i)
+    # the clip's 4.1 mm near miss: wrist 1 and the chamber, at frame 90 and over all of step 2
+    chamber = [nm for nm in chk.statics if nm in ("chamber (estimated)", "chamber's round end", "atomizer: chamber")]
+    wc = dict(frame90=1e9, step2=(1e9, None, None))
+    for i in range(n):
+        if int(z["step"][i]) != 2:
+            continue
+        P_ = R.poses(z["q"][i], float(z["gap"][i]))
+        chk._set(chk.bodies["wrist1"], P_["wrist1"])
+        for nm in chamber:
+            d = float(fcl.distance(chk.bodies["wrist1"], chk.statics[nm], fcl.DistanceRequest(), fcl.DistanceResult()))
+            if i == 90:
+                wc["frame90"] = min(wc["frame90"], round(d, 1))
+            if d < wc["step2"][0]:
+                wc["step2"] = (round(d, 1), nm, i)
+    res = dict(machine=MACHINE, repowder_sha=REPOWDER_SHA if MACHINE != "dal" else None, wrist1_chamber=wc,
+               repowder_fixes={k: list(v) for k, v in _RP.get("fixed", {}).items()}, dal_sha=DAL_SHA, byu_sha=BYU_SHA,
+               base_dal_frame=[round(v, 2) for v in c["base"]], stand_center_dal_frame=c["stand_center"],
+               frames=n, problems=problems,
+               clearance_mm={f"{s} {g}": dict(mm=round(v[0], 1), body=v[1], to=v[2], frame=v[3])
+                             for (s, g), v in sorted(clear.items())},
+               n_hit_frames=len({i for i, _ in hits}))
+    if MACHINE != "dal":
+        res["base_mark_a"] = list(BASE_MARK_A)
+        res["kf_mid_mark_a"] = kf_mid_mark_a()
+    add_near_misses(res)
+    for p in res["problems"]:
+        if p["kind"] == "near miss":
+            p["fixed"] = "not changed; flagged because it is under 5 mm"
+    # 3. the zones: the arm, the gripper and the pot, every frame (from their meshes' vertices)
+    zres = {}
+    for zn, (kind, g, rule) in Z.items():
+        worst = (1e9, None, None)
+        inside = []
+        for i in range(n):
+            P_ = R.poses(z["q"][i], float(z["gap"][i]))
+            fr_min = (1e9, None)
+            for k, V in Vb.items():
+                s_ = zone_sdf(kind, g, V @ P_[k][:3, :3].T + P_[k][:3, 3])
+                if s_ < fr_min[0]:
+                    fr_min = (s_, k)
+            if z["held"][i]:
+                T = z["pot"][i]
+                s_ = zone_sdf(kind, g, Vpot @ T[:3, :3].T + T[:3, 3])
+                if s_ < fr_min[0]:
+                    fr_min = (s_, "pot")
+            if fr_min[0] < worst[0]:
+                worst = (fr_min[0], fr_min[1], i)
+            if fr_min[0] < 0:
+                inside.append((i, fr_min[1], fr_min[0]))
+        zr = dict(rule=rule, min_mm=round(worst[0], 1), body=worst[1], frame=worst[2], frames_inside=len(inside))
+        if rule == "fixed" and inside:               # the walkway: the arm's farthest reach in front of Mark A
+            far = (0.0, None, None)
+            for i in range(0, n, 3):
+                P_ = R.poses(z["q"][i], float(z["gap"][i]))
+                for k, V in Vb.items():
+                    y = float((V @ P_[k][:3, :3].T + P_[k][:3, 3])[:, 1].min())
+                    if -y > far[0]:
+                        far = (-y, k, i)
+            zr.update(reach_front_mm=round(far[0], 1), reach_body=far[1], reach_frame=far[2])
+        if inside:
+            zr["first"], zr["last"] = inside[0][0], inside[-1][0]
+            zr["bodies_inside"] = sorted({b for _, b, _ in inside})
+            zr["deepest_mm"] = round(-min(s for _, _, s in inside), 1)
+        zres[zn] = zr
+        if inside and rule == "never":
+            res["problems"].append(dict(kind="stay-out zone", where=f"{inside[0][0] / FPS:.2f}-"
+                                        f"{(inside[-1][0] + 1) / FPS:.2f} s (frames {inside[0][0]}-{inside[-1][0]}), "
+                                        f"{labels[inside[0][0]][0]}",
+                                        what=f"{', '.join(zr['bodies_inside'])} enter the {zn}, up to "
+                                             f"{zr['deepest_mm']} mm in", fixed="not fixed"))
+    res["zones_moving"] = zres
+    # 4. the fixed parts: against the zones and the machine
+    fixed_names = [nm for nm, *_ in statics if not nm.startswith(("atomizer: ", "room: ")) and nm not in DRAW_ONLY]
+    fixed = {nm: m for nm, m, *_ in statics if nm in fixed_names}
+    fixed["pot, seated"] = pv.merge([m.transform(z["pot"][0], inplace=False) for _, m, _ in pot])
+    fres = []
+    for zn, (kind, g, rule) in Z.items():
+        for nm, m in fixed.items():
+            V = np.asarray(m.points, float)
+            s_ = zone_sdf(kind, g, V)
+            if s_ < 0:
+                fr_ = dict(part=nm, zone=zn, rule=rule, in_mm=round(-s_, 1))
+                what = f"{nm} stands {-s_:.1f} mm inside the {zn}"
+                if rule == "fixed":                  # the walkway: how far in front of Mark A, not how deep in the slab
+                    fr_.update(front_mm=[round(-float(V[:, 1].max()), 1), round(-float(V[:, 1].min()), 1)])
+                    what = (f"{nm} stands {fr_['front_mm'][0]:.0f}-{fr_['front_mm'][1]:.0f} mm in front of Mark A "
+                            f"(the line is at {-WALKWAY_Y:.0f})")
+                fres.append(fr_)
+                if rule != "if it swings":           # the swing-out circle is a question (does it swing?), listed
+                    res["problems"].append(dict(kind="fixed part in a zone", where=nm, what=what, fixed="not fixed"))
+    meant = ("joint", "P109688", "upper gasket", "pot, seated")       # the cup on the cone: meant to touch
+    machine = {nm: o for nm, o in chk.statics.items() if nm.startswith(("atomizer: ", "room: "))}
+    for nm, m in fixed.items():
+        o = fcl.CollisionObject(chk._bvh(m), fcl.Transform())
+        for mn, mo in machine.items():
+            if nm.startswith(meant) and mn == "atomizer: chute":
+                continue
+            r_ = fcl.CollisionResult()
+            if fcl.collide(o, mo, fcl.CollisionRequest(), r_):
+                fres.append(dict(part=nm, touches=mn))
+                res["problems"].append(dict(kind="fixed part collision", where=nm, what=f"{nm} touches {mn}",
+                                            fixed="not fixed"))
+    res["fixed_parts"] = fres
+    res["seconds"] = round(time.time() - t0, 1)
+    OUT.mkdir(exist_ok=True)
+    (OUT / f"recheck_{MACHINE}.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps({k: res[k] for k in ("machine", "n_hit_frames", "seconds")}))
+    for p in res["problems"]:
+        print("PROBLEM:", p)
+    for zn, zr in zres.items():
+        print("ZONE:", zn, zr)
+    for f_ in fres:
+        print("FIXED:", f_)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "plan"
     if cmd == "fetch":
         fetch()
     elif cmd == "plan":
         plan()
+    elif cmd == "recheck":
+        recheck()
     else:
         import render
         getattr(render, cmd)(*sys.argv[2:])

@@ -1,0 +1,448 @@
+{
+ "machine": "repowder",
+ "repowder_sha": "e80a9256e319b5fd753796754903086a032157b9",
+ "wrist1_chamber": {
+  "frame90": 244.3,
+  "step2": [
+   193.7,
+   "atomizer: chamber",
+   236
+  ]
+ },
+ "repowder_fixes": {
+  "couplings.loop_far_r": [
+   166.0,
+   175.0
+  ]
+ },
+ "dal_sha": "26980662d55a4c7c794f384936fc301b4589c432",
+ "byu_sha": "0f56c8944e328acdd63046c8fb85291b8838a203",
+ "base_dal_frame": [
+  -450.0,
+  -1050.0,
+  162.0
+ ],
+ "stand_center_dal_frame": [
+  -1200.0,
+  -1050.0
+ ],
+ "frames": 912,
+ "problems": [
+  {
+   "kind": "collision",
+   "where": "10.60-12.37 s (frames 318-370), Reach in under the pot's flange",
+   "what": "g_right_inner_knuckle touches clamp fixed half and bracket",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "near miss",
+   "where": "frame 792 (26.4 s), the carry",
+   "what": "g_camera comes within 1.8 mm of the stand 0",
+   "fixed": "not changed; flagged because it is under 5 mm"
+  },
+  {
+   "kind": "near miss",
+   "where": "frame 822 (27.4 s), letting go",
+   "what": "g_camera comes within 1.4 mm of the stand 0",
+   "fixed": "not changed; flagged because it is under 5 mm"
+  },
+  {
+   "kind": "stay-out zone",
+   "where": "7.50-8.37 s (frames 225-250), Joint move to the pot, planned and checked",
+   "what": "g_camera, g_right_finger, wrist2 enter the stay-out zone right of the couplings (Audrey, Dec 30), up to 180.3 mm in",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "fixed part in a zone",
+   "where": "support: slide plate (UHMW)",
+   "what": "support: slide plate (UHMW) stands 14.0 mm inside the stay-out zone right of the couplings (Audrey, Dec 30)",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "fixed part in a zone",
+   "where": "support: post with V stop (6061)",
+   "what": "support: post with V stop (6061) stands 14.0 mm inside the stay-out zone right of the couplings (Audrey, Dec 30)",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "fixed part in a zone",
+   "where": "pedestal 0",
+   "what": "pedestal 0 stands 825-1275 mm in front of Mark A (the line is at 400)",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "fixed part in a zone",
+   "where": "pedestal 1",
+   "what": "pedestal 1 stands 950-1150 mm in front of Mark A (the line is at 400)",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "fixed part in a zone",
+   "where": "pedestal 2",
+   "what": "pedestal 2 stands 930-1170 mm in front of Mark A (the line is at 400)",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "fixed part in a zone",
+   "where": "stand 0",
+   "what": "stand 0 stands 850-1250 mm in front of Mark A (the line is at 400)",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "fixed part in a zone",
+   "where": "stand 1",
+   "what": "stand 1 stands 1069-1201 mm in front of Mark A (the line is at 400)",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "fixed part in a zone",
+   "where": "stand 2",
+   "what": "stand 2 stands 899-1031 mm in front of Mark A (the line is at 400)",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "fixed part in a zone",
+   "where": "stand 3",
+   "what": "stand 3 stands 1020-1080 mm in front of Mark A (the line is at 400)",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "fixed part collision",
+   "where": "support: slide plate (UHMW)",
+   "what": "support: slide plate (UHMW) touches room: room_mat",
+   "fixed": "not fixed"
+  },
+  {
+   "kind": "fixed part collision",
+   "where": "support: post with V stop (6061)",
+   "what": "support: post with V stop (6061) touches atomizer: cone_hoses",
+   "fixed": "not fixed"
+  }
+ ],
+ "clearance_mm": {
+  "1 arm links": {
+   "mm": 74.5,
+   "body": "wrist3",
+   "to": "atomizer: cabinet",
+   "frame": 0
+  },
+  "1 changer, gripper and camera": {
+   "mm": 1.0,
+   "body": "g_left_finger_tip",
+   "to": "clamp lever",
+   "frame": 0
+  },
+  "2 arm links": {
+   "mm": 44.3,
+   "body": "wrist3",
+   "to": "room: room_mat",
+   "frame": 258
+  },
+  "2 changer, gripper and camera": {
+   "mm": 1.0,
+   "body": "g_left_finger_tip",
+   "to": "clamp lever",
+   "frame": 60
+  },
+  "3 arm links": {
+   "mm": 44.1,
+   "body": "wrist3",
+   "to": "room: room_mat",
+   "frame": 324
+  },
+  "3 changer, gripper and camera": {
+   "mm": 0.0,
+   "body": "g_right_inner_knuckle",
+   "to": "clamp fixed half and bracket",
+   "frame": 318
+  },
+  "4 arm links": {
+   "mm": 44.1,
+   "body": "wrist3",
+   "to": "room: room_mat",
+   "frame": 351
+  },
+  "4 changer, gripper and camera": {
+   "mm": 0.0,
+   "body": "g_right_inner_knuckle",
+   "to": "clamp fixed half and bracket",
+   "frame": 351
+  },
+  "4 held pot": {
+   "mm": 0.0,
+   "body": "pot",
+   "to": "support: slide plate (UHMW)",
+   "frame": 459
+  },
+  "5 arm links": {
+   "mm": 84.5,
+   "body": "wrist3",
+   "to": "stand 0",
+   "frame": 792
+  },
+  "5 changer, gripper and camera": {
+   "mm": 1.8,
+   "body": "g_camera",
+   "to": "stand 0",
+   "frame": 792
+  },
+  "5 held pot": {
+   "mm": 12.0,
+   "body": "pot",
+   "to": "clamp lever",
+   "frame": 525
+  },
+  "6 arm links": {
+   "mm": 84.3,
+   "body": "wrist3",
+   "to": "stand 0",
+   "frame": 795
+  },
+  "6 changer, gripper and camera": {
+   "mm": 1.4,
+   "body": "g_camera",
+   "to": "stand 0",
+   "frame": 822
+  }
+ },
+ "n_hit_frames": 53,
+ "base_mark_a": [
+  -450.0,
+  -1050.0,
+  406.0
+ ],
+ "kf_mid_mark_a": 244.0,
+ "zones_moving": {
+  "stay-out zone right of the couplings (Audrey, Dec 30)": {
+   "rule": "never",
+   "min_mm": -180.3,
+   "body": "g_right_finger",
+   "frame": 237,
+   "frames_inside": 26,
+   "first": 225,
+   "last": 250,
+   "bodies_inside": [
+    "g_camera",
+    "g_right_finger",
+    "wrist2"
+   ],
+   "deepest_mm": 180.3
+  },
+  "walkway, more than 400 mm in front of Mark A (Audrey, F1)": {
+   "rule": "fixed",
+   "min_mm": -855.4,
+   "body": "upper_arm",
+   "frame": 746,
+   "frames_inside": 912,
+   "reach_front_mm": 1320.0,
+   "reach_body": "upper_arm",
+   "reach_frame": 747,
+   "first": 0,
+   "last": 911,
+   "bodies_inside": [
+    "forearm",
+    "shoulder",
+    "upper_arm"
+   ],
+   "deepest_mm": 855.4
+  },
+  "handles' sweep when a person works them (x +-300)": {
+   "rule": "in use",
+   "min_mm": -40.0,
+   "body": "g_left_knuckle",
+   "frame": 233,
+   "frames_inside": 31,
+   "first": 228,
+   "last": 543,
+   "bodies_inside": [
+    "g_base",
+    "g_camera",
+    "g_left_inner_knuckle",
+    "g_left_knuckle",
+    "g_right_inner_knuckle"
+   ],
+   "deepest_mm": 40.0
+  },
+  "cone's swing-out circle (r 111), if it swings": {
+   "rule": "if it swings",
+   "min_mm": -110.8,
+   "body": "g_right_finger_tip",
+   "frame": 389,
+   "frames_inside": 310,
+   "first": 239,
+   "last": 548,
+   "bodies_inside": [
+    "g_left_finger",
+    "g_left_finger_tip",
+    "g_right_finger_tip",
+    "pot"
+   ],
+   "deepest_mm": 110.8
+  }
+ },
+ "fixed_parts": [
+  {
+   "part": "support: slide plate (UHMW)",
+   "zone": "stay-out zone right of the couplings (Audrey, Dec 30)",
+   "rule": "never",
+   "in_mm": 14.0
+  },
+  {
+   "part": "support: post with V stop (6061)",
+   "zone": "stay-out zone right of the couplings (Audrey, Dec 30)",
+   "rule": "never",
+   "in_mm": 14.0
+  },
+  {
+   "part": "pedestal 0",
+   "zone": "walkway, more than 400 mm in front of Mark A (Audrey, F1)",
+   "rule": "fixed",
+   "in_mm": 20.0,
+   "front_mm": [
+    825.0,
+    1275.0
+   ]
+  },
+  {
+   "part": "pedestal 1",
+   "zone": "walkway, more than 400 mm in front of Mark A (Audrey, F1)",
+   "rule": "fixed",
+   "in_mm": 386.0,
+   "front_mm": [
+    950.0,
+    1150.0
+   ]
+  },
+  {
+   "part": "pedestal 2",
+   "zone": "walkway, more than 400 mm in front of Mark A (Audrey, F1)",
+   "rule": "fixed",
+   "in_mm": 406.0,
+   "front_mm": [
+    930.0,
+    1170.0
+   ]
+  },
+  {
+   "part": "stand 0",
+   "zone": "walkway, more than 400 mm in front of Mark A (Audrey, F1)",
+   "rule": "fixed",
+   "in_mm": 256.0,
+   "front_mm": [
+    850.0,
+    1250.0
+   ]
+  },
+  {
+   "part": "stand 1",
+   "zone": "walkway, more than 400 mm in front of Mark A (Audrey, F1)",
+   "rule": "fixed",
+   "in_mm": 259.0,
+   "front_mm": [
+    1069.0,
+    1201.0
+   ]
+  },
+  {
+   "part": "stand 2",
+   "zone": "walkway, more than 400 mm in front of Mark A (Audrey, F1)",
+   "rule": "fixed",
+   "in_mm": 259.0,
+   "front_mm": [
+    899.0,
+    1031.0
+   ]
+  },
+  {
+   "part": "stand 3",
+   "zone": "walkway, more than 400 mm in front of Mark A (Audrey, F1)",
+   "rule": "fixed",
+   "in_mm": 244.0,
+   "front_mm": [
+    1020.0,
+    1080.0
+   ]
+  },
+  {
+   "part": "joint: centring ring",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 6.0
+  },
+  {
+   "part": "joint: O-ring (FKM)",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 4.0
+  },
+  {
+   "part": "joint: over-pressure ring",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 3.9
+  },
+  {
+   "part": "joint: KF clamp",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 13.0
+  },
+  {
+   "part": "P109688 adapter (KF-50 to 3 in TC)",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 74.5
+  },
+  {
+   "part": "support: slide plate (UHMW)",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 15.1
+  },
+  {
+   "part": "support: post with V stop (6061)",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 71.4
+  },
+  {
+   "part": "support: clamp bracket (6061)",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 53.6
+  },
+  {
+   "part": "support: alarm thermocouple's leaf (spring steel)",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 23.0
+  },
+  {
+   "part": "clamp fixed half and bracket",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 63.8
+  },
+  {
+   "part": "clamp free half (swung clear)",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 55.1
+  },
+  {
+   "part": "pot, seated",
+   "zone": "cone's swing-out circle (r 111), if it swings",
+   "rule": "if it swings",
+   "in_mm": 74.5
+  },
+  {
+   "part": "support: slide plate (UHMW)",
+   "touches": "room: room_mat"
+  },
+  {
+   "part": "support: post with V stop (6061)",
+   "touches": "atomizer: cone_hoses"
+  }
+ ],
+ "seconds": 78.6
+}
