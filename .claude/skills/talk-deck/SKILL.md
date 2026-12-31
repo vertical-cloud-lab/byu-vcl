@@ -17,7 +17,9 @@ storyboard and generate every version of the deck from it, so the slides, notes 
 - **Let the picture fill the slide, and redraw it at slide size.** Shrinking a paper figure shrinks its labels;
   keep every label, axis and caption at 24 pt or more, and show only the panels the claim needs.
 - **Trace every number to its source,** and recount it if the source covers only part of what the slide
-  claims. Mark what is real: if a deck mixes measured, designed and simulated work, tag each picture.
+  claims. If no source gives a number or fact the slide needs, leave a marked gap for the speaker ("N = ?"),
+  not an estimate: on a slide, an estimate reads as a result. Mark what is real: if a deck mixes measured,
+  designed and simulated work, tag each picture.
 - **State a caveat once, plainly.** Repeated hedging drains a talk; dropping a needed caveat misleads. Keep a
   failure if it teaches something: what went wrong, what changed, what happens now.
 - **Builds only where order matters.** Start videos on a click, so the speaker sets the pace.

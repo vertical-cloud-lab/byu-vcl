@@ -19,7 +19,8 @@ did, and why the result can be believed. Build the clip around those three thing
 - **Quote exactly and show the cuts.** Copy prompts and replies verbatim and mark every cut with "…". A tidied
   prompt or an invented step makes the whole clip untrustworthy once someone checks it against the thread.
 - **Show real time, compressed openly.** Keep a real clock on screen and label the speed or the time skipped
-  ("×30", "skipping 2 h"), so a two-minute wait and a two-hour one don't look alike. Time is where clips
+  ("×30", "skipping 2 h"), so a two-minute wait and a two-hour one don't look alike. Skip between beats, never
+  while a message types, so every message appears when the clock shows the time on it. Time is where clips
   mislead most easily.
 - **Size text for the back of the room.** In a full-screen 1080p clip on a 13.33 in slide, 2 px ≈ 1 pt, so
   nothing under 48 px (24 pt). That holds about a third of a typical thread: choose the lines that carry
