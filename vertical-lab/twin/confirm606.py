@@ -23,6 +23,16 @@ test its best candidates again before naming one. This module is that step, run 
   percentile) of the same posterior utility: a guard against the winner's curse, since a constrained utility's 10th
   percentile is 0 unless the models give the alloy at least a 90 % chance of passing every rule.
 
+**Part 2's rule** (stage 0, 2026-12-31; ``RULE = "part2"``, which the benchmark's job script sets; the library default
+``"pilot"`` reproduces the pilot's runs). PR 606's part 2 (``out/twin6/checks/pilot606/results/noise/``) replayed this
+rule on the pilot's saved data and chose V1 + V2 + V3 on seeds 0-3: the crack model on each build's nine-cube mean
+with each build's known variance and a learned extra noise (``noisefix606.fit_fixed``), the other quantity models as
+before, and every candidate scored on the predictive distribution of a new measurement (each model's noise added to
+the posterior draws; the crack model's per row: the row's own variance plus the learned extra), not the latent value.
+``rank`` uses it for aluminum, so both the confirmations and the recommendations follow it, for every arm. The pilot's
+rule is recorded beside it (``rec_v0``). Copper keeps the pilot's rule (part 2 studied aluminum; a copper deposit's
+blocks are each a row already).
+
 Copper has no confirmation step: a copper confirmation is a second large deposit (1–2 kg of powder, usually a new
 atomization) and a 30-day immersion, and in one simulated year most arms test 0–3 copper alloys in the conventional lab
 (round 8). Copper's recommendations are reported by both rules without it.
@@ -39,6 +49,7 @@ import time
 import numpy as np
 
 DAYS = {"flaime_al": (300, 330)}       # confirmation dates, per campaign (simulated days)
+RULE = "pilot"                          # "part2": part 2's rule for aluminum (stage 0); "pilot": the pilot's
 TOP_K = 3
 QUANT = 0.10                            # the low quantile of the posterior utility
 MC = 512
@@ -79,10 +90,12 @@ def rows_with_designs(key, v, dom):
     return D, dids
 
 
-def posterior_scores(key, models, Xb, dom, ref_rate, mc=MC, seed=0, q=QUANT):
+def posterior_scores(key, models, Xb, dom, ref_rate, mc=MC, seed=0, q=QUANT, noise=None):
     """At each tested row (unit coordinates): the posterior mean of the utility with the density bar and crack rule as
     hard constraints (``bo7.recommend``'s rule, the same objective, constraints and Sobol draws), and its ``q``
-    quantile over the same draws."""
+    quantile over the same draws. ``noise`` (rows x outputs, variances in the outputs' units; part 2's V1): the draws
+    are of a new measurement, the posterior's plus each output's noise (``NormalQMCEngine`` draws, seed + 7717, as
+    part 2's ``replay606.scores``)."""
     import warnings
     import torch
     from botorch.sampling import SobolQMCNormalSampler
@@ -95,12 +108,20 @@ def posterior_scores(key, models, Xb, dom, ref_rate, mc=MC, seed=0, q=QUANT):
                   dom, seed=seed, ref_rate=ref_rate, mc=8)
     X = torch.as_tensor(Xb, dtype=torch.double)
     mean, qv, pf = np.empty(len(Xb)), np.empty(len(Xb)), np.empty(len(Xb))
+    Z = NV = None
+    if noise is not None:
+        from botorch.sampling.qmc import NormalQMCEngine
+        m_out = len(bo7.AL_OUT if key == "flaime_al" else bo7.CU_OUT)
+        Z = NormalQMCEngine(d=m_out, seed=int(seed) + 7717).draw(int(mc)).to(torch.double)      # (mc, m)
+        NV = torch.as_tensor(np.asarray(noise, float), dtype=torch.double)                     # (n, m)
     with torch.no_grad(), warnings.catch_warnings():
         warnings.simplefilter("ignore")
         sampler = SobolQMCNormalSampler(sample_shape=torch.Size([int(mc)]), seed=int(seed))
         for i in range(0, len(Xb), 64):
             x = X[i:i + 64].unsqueeze(-2)
             S = sampler(acq.model.posterior(x))
+            if Z is not None:
+                S = S + NV[i:i + 64].sqrt()[None, :, None, :] * Z[:, None, None, :]
             u = acq.objective_fn(S, x)
             feas = torch.ones_like(u)
             for c in acq.cons:
@@ -123,12 +144,16 @@ def over_cap(key, comp) -> bool:
     return usgs.mineral_burden(comp)["mbs_lin"] > bo7.AL_MBS_MAX
 
 
-def rank(key, v, seed=0):
+def rank(key, v, seed=0, rule=None):
     """The common models fitted to a view and every new alloy tested, scored: ``{did: dict(mean, q, p_feas, n)}``
     (each a mean over the alloy's tested rows; ``n`` its tests), with what was fitted. None if a quantity has fewer
     than 2 rows. An alloy above the mineral-burden cap (``over_cap``) is neither recommended nor confirmed: its utility
     is 0 by a rule the lab knows (PR 606). The objective already scores it 0; leaving it out also settles ties at 0. Its
-    rows still train the models."""
+    rows still train the models. ``rule`` (default ``RULE``): ``"part2"`` scores aluminum by part 2's rule (the module
+    docstring), ``"pilot"`` by the pilot's."""
+    rule = RULE if rule is None else rule
+    if rule == "part2" and key == "flaime_al":
+        return rank_part2(key, v, seed=seed)
     from twin import spaces as SP
     from twin.opt import acqopt as AO
     from twin.opt import bo7
@@ -159,6 +184,61 @@ def rank(key, v, seed=0):
     return out, dict(rows={q: len(D.q[q][1]) for q in D.q}, n_new=len(new), n_capped=len(capped))
 
 
+def rank_part2(key, v, seed=0):
+    """``rank`` by part 2's rule, V1 + V2 + V3 (aluminum): ``bo7.data_al(nine=True)``'s rows (the crack row each
+    build's nine-cube mean, with its known variance), the yield, elongation and porosity models as the pilot's rule
+    fits them, the crack model by ``noisefix606.fit_fixed``, and every tested row scored on the predictive distribution
+    of a new measurement: each model's learned noise, and the crack model's row variance plus its learned extra (part
+    2's ``replay606.one_date``, its ``V23|obs``)."""
+    from twin import spaces as SP
+    from twin.opt import acqopt as AO
+    from twin.opt import bo7
+    from twin.opt import noisefix606 as NF
+    space = SP.SPACES[key]
+    dom = AO.Domain(space)
+    D = bo7.data_al(None, v, dom, nine=True)
+    tested = {t["build"] for t in v["tests"] if t.get("build") is not None}
+    bids_all = list(v["builds"].keys())
+    bids_t = [b for b in bids_all if b in tested]
+    dids = [v["builds"][b]["design"] for b in bids_t]
+    assert len(dids) == len(D.base), (len(dids), len(D.base))
+    refs = [{e: w.get(e, 0.0) for e in space.elements} for w in SP.REFERENCE[key].values()]
+    comp = v["designs"]
+    new = {d for d in set(dids) if not _is_ref(space, comp[d], refs)}
+    capped = {d for d in new if over_cap(key, comp[d])}
+    new -= capped
+    info = dict(rows={q: len(D.q[q][1]) for q in D.q}, n_new=len(new), n_capped=len(capped), rule="part2")
+    if not new or any(len(D.q[q][1]) < 2 for q in bo7.AL_OUT):
+        return None, info
+    models = {}
+    for i, q in enumerate(bo7.AL_OUT):
+        if q == "log_crack":
+            models[q] = NF.fit_fixed(D.q[q][0], D.q[q][1], D.yvar[q], int(seed) * 31 + i)
+        else:
+            f = bo7.Fit(q, "gp", growth=0.0, n_min=1, seed=int(seed) * 31 + i)
+            f.update(np.array(D.q[q][0]), np.array(D.q[q][1]))
+            models[q] = f.model
+    pos = {b: k for k, b in enumerate(bids_all)}
+    ix = np.array([pos[b] for b in bids_t], dtype=int)
+    var9 = np.asarray(D.yvar["log_crack"], float)
+    nz = np.zeros((len(bids_t), len(bo7.AL_OUT)))
+    for k, q in enumerate(bo7.AL_OUT):
+        m = models[q]
+        sd2 = float(m.outcome_transform.stdvs.reshape(-1)[0]) ** 2
+        if q == "log_crack":
+            nz[:, k] = var9[ix] + float(m.likelihood.second_noise_covar.noise.reshape(-1)[0]) * sd2
+        else:
+            nz[:, k] = float(m.likelihood.noise.reshape(-1)[0]) * sd2
+    m_, qv, pf = posterior_scores(key, models, np.array(D.base), dom, bo7.CU_REF_STATED, noise=nz)
+    by = {}
+    for did, a, b, c in zip(dids, m_, qv, pf):
+        if did in new:
+            by.setdefault(did, []).append((a, b, c))
+    out = {did: dict(mean=float(np.mean([x[0] for x in xs])), q=float(np.mean([x[1] for x in xs])),
+                     p_feas=float(np.mean([x[2] for x in xs])), n=len(xs)) for did, xs in by.items()}
+    return out, info
+
+
 def _rng_state():
     import torch
     return torch.get_rng_state(), np.random.get_state(), random.getstate()
@@ -183,9 +263,23 @@ def recommend(c, g, seed=None):
     the report only)."""
     t0 = time.process_time()
     v = c.view(g)
-    sc, info = rank(c.key, v, seed=int(c.spec.seed) if seed is None else seed)
+    sd = int(c.spec.seed) if seed is None else seed
+    sc, info = rank(c.key, v, seed=sd)
     dem = [d for d in c.demonstrated if d["t_h"] <= g + 1e-9 and not d.get("ref")]
     out = dict(day=round(g / 24.0, 3), best_true=round(max((float(d["u"]) for d in dem), default=0.0), 4), **info)
+    if RULE == "part2" and c.key == "flaime_al":
+        # the pilot's rule beside part 2's, for the comparison with the pilot's runs (it decides nothing)
+        try:
+            s0, _ = rank(c.key, v, seed=sd, rule="pilot")
+            if s0:
+                b0 = max(s0, key=lambda d: (s0[d]["mean"], -d))
+                tm, parts = _true(c, b0, g)
+                out["rec_v0"] = dict(design=int(b0), mean=round(s0[b0]["mean"], 4), p_feas=round(s0[b0]["p_feas"], 4),
+                                     n=s0[b0]["n"], true=tm, true_parts=parts)
+            else:
+                out["rec_v0"] = None
+        except Exception as e:                               # noqa: BLE001 (reported, never stops the run)
+            out["rec_v0"] = dict(error=repr(e))
     if not sc:
         out.update(rec=None, rec_q=None, rec_conf=None, why="fewer than 2 rows of a quantity, or no new alloy tested")
     else:
@@ -208,12 +302,17 @@ def recommend(c, g, seed=None):
     return out
 
 
-def _measured_u(v, B, t):
+def _measured_u(v, B, t, nine=None):
+    """A tested build's utility as the lab read it: the bars cube's density and, under part 2's rule (``nine``,
+    default ``RULE == "part2"``), the nine cubes' mean crack reading (V2), else the bars cube's."""
     from twin import policies as P1
+    from twin.opt import noisefix606 as NF
     m = B["measured"][int(B.get("bars_at", 0))]
     tm = t["measured"]
+    nine = (RULE == "part2") if nine is None else nine
+    crack = NF.nine_cubes(B)["mean"] if nine else float(m["crack_density"])
     return P1.al_obs_utility(tm["ys_MPa"], tm["el_pct"], v["designs"][B["design"]], float(m["rel_density"]),
-                             float(m["crack_density"]) < 0.05)
+                             crack < 0.05)
 
 
 def confirm_action(v, did, pol):

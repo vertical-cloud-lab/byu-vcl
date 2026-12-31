@@ -57,8 +57,22 @@ a = [x for x in sys.argv[1:] if not x.startswith("--") and "=" not in x]
 kv = dict(x.split("=", 1) for x in sys.argv[1:] if "=" in x and not x.startswith("--"))
 LAB, POLICY, SEED, DAYS, OUT = a[0], a[1], int(a[2]), int(a[3]), Path(a[4])
 OUT.mkdir(parents=True, exist_ok=True)
-NAME = f"{LAB}_{POLICY}_s{SEED}"
+# stage 0 (2026-12-31; README "Stage 0"): ``legacy=1`` runs exactly as the pilot did (its import order, its noise
+# handling and recommendation rule), to finish a pilot run; otherwise the planners' noise is ``noise=fixed`` (V1 + V2 +
+# V3 inside every model-based planner, ``twin/opt/noisefix606.py``) or ``noise=pilot`` (the pilot's, the labeled
+# ablation, whose run name gains ``_pn``), and the lab's recommendation is part 2's rule (``rule=part2``) or the
+# pilot's (``rule=pilot``)
+LEGACY = kv.pop("legacy", "0") == "1"
+NOISE = kv.pop("noise", "pilot" if LEGACY else "fixed")
+RULE = kv.pop("rule", "pilot" if LEGACY else "part2")
+NAME = kv.pop("name", None) or (f"{LAB}_{POLICY}_s{SEED}" if (NOISE == "fixed" or LEGACY) else
+                                f"{LAB}_{POLICY}_pn_s{SEED}")
 HOURS = float(kv.pop("hours", "5.4"))
+# stage 0: a run past its hours may stop at any hour's step of a simulated day, not only at a day's boundary (``inday``;
+# the pilot's ``vertical_gpbo7_cal_s6`` lost six 5.4-hour jobs inside day 359), and ``keep=120,240,365`` keeps the
+# run's state at those days (``NAME.dDAY.ckpt.xz``: resumable checkpoints, the last one the year's end)
+INDAY = kv.pop("inday", "0" if LEGACY else "1") == "1"
+KEEP = tuple(int(x) for x in kv.pop("keep", "").split(",") if x.strip())
 CONFIRM = kv.pop("confirm", "on") == "on"
 CONF_DAYS = kv.pop("confirm_days", None)               # tests only: e.g. confirm_days=150,160 (aluminum)
 REC_DAYS = kv.pop("rec_days", None)                    # tests only: e.g. rec_days=150,175
@@ -68,23 +82,43 @@ os.environ.setdefault("TWIN_ACQOPT_LOG", str(OUT / f"logs_{NAME}"))
 T_JOB = float(os.environ.get("P606_T_JOB") or time.time())     # kept across a memory restart (main)
 MEM_RESTART = float(kv.pop("mem_restart", "0.6"))
 RESTARTS = int(os.environ.get("P606_RESTARTS", "0"))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "acqopt591" / "round8"))
+sys.path.insert(0, ".")
+# stage 0 (2026-12-31): the portable pin before numpy loads. Importing the ``twin`` package sets it (twin/repro.py:
+# numpy's CPU dispatch, MKL's branch, one thread), which takes effect only if numpy and torch are not yet imported. The
+# pilot imported them first (``repro.STATE["late"]`` was True), so its rows depend on the CPU model (plan606.md,
+# section 5)
+if not LEGACY:
+    import twin                                         # noqa: E402,F401
 import numpy as np                                      # noqa: E402
 import torch                                            # noqa: E402
 
 torch.set_num_threads(1)
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "acqopt591" / "round8"))
-sys.path.insert(0, ".")
 from twin import bench6 as B6                          # noqa: E402
 from twin import confirm606 as CF                      # noqa: E402
 from twin import round6 as R6                          # noqa: E402
 from twin.opt import arms606, bo7, bofn7, calphad7, gpbo_ga   # noqa: E402
+from twin.opt import noisefix606                       # noqa: E402
 import trace8                                          # noqa: E402
+
+noisefix606.set_mode(NOISE)
+CF.RULE = RULE
 
 bofn7.install()
 arms606.install()
 calphad7.install()
 CF.install()
+# stage 0's new arms and the screen switch (twin/opt/arms_s0.py), when present
+SCREEN = kv.pop("screen", "pilot")
+try:
+    from twin.opt import arms_s0                         # noqa: E402
+except ImportError:                                      # pragma: no cover (before stage 0's arms exist)
+    arms_s0 = None
+if arms_s0 is not None:
+    arms_s0.install(screen=SCREEN)
+elif SCREEN != "pilot":
+    raise SystemExit(f"screen={SCREEN} needs twin/opt/arms_s0.py")
 if CONF_DAYS:
     CF.DAYS = {"flaime_al": tuple(int(x) for x in CONF_DAYS.split(","))}
 elif LAB == "conventional":
@@ -108,7 +142,8 @@ bofn7.BOFN7.DEFER_SIMS = DEFER_SIMS
 bofn7.BOFN7.RELEASE = True
 SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log_por": 0.05}, CU_CENSORED=False,
                 confirm=dict(on=CONFIRM, days=CF.DAYS, top_k=CF.TOP_K, quant=CF.QUANT), calphad7=calphad7.installed(),
-                DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True)
+                DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True, noise=NOISE, rule=RULE, legacy=LEGACY, inday=INDAY,
+                keep=list(KEEP), screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"))
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
     calib606.use_in_arms606()
@@ -182,6 +217,7 @@ def hooks(tw, g):
 
 
 _MEM = dict(stop=False, base_kb=None)
+_RUN = dict(stop_at=None, snap=None, kept=set())     # stage 0: the job's deadline, a ``keep`` stop due, the days kept
 
 
 def _cap_kb():
@@ -215,11 +251,18 @@ _run_async = R6.Twin6.run_async
 
 def run_async(self, *aa, **kw):
     orig = self._stop
+    g0 = float((self._loop or {}).get("g", 0.0))
 
     def stop(g):
         hooks(self, g)
+        if orig is not None and KEEP and g > g0 and not g % 24.0 and int(g // 24) in KEEP and \
+                int(g // 24) not in _RUN["kept"]:
+            _RUN["snap"] = int(g // 24)                          # stop here, keep a copy, carry on (main)
+            return True
         if orig is not None and orig(g):
             return True
+        if orig is not None and INDAY and g > g0 and _RUN["stop_at"] is not None and time.time() >= _RUN["stop_at"]:
+            return True                                          # inside a simulated day: saved at this hour's step
         if orig is not None and RESTARTS < 200 and _mem_high(g):
             _MEM.update(stop=True, day=g / 24.0, vmsize_mb=round(_vmsize_kb() / 1024.0, 1),
                         cap_mb=round(_cap_kb() / 1024.0, 1))
@@ -248,12 +291,26 @@ def main():
     cfg = B6._cfg(LAB, "parallel" if LAB == "vertical" else "external", POLICY, "generous", SEED, r6c=True,
                   **(dict(a7=A7) if A7 not in ("", "none") else {}), **kv)
     stop_at = T_JOB + HOURS * 3600.0
+    _RUN["stop_at"] = stop_at
+    _RUN["kept"] = {int(p.name.split(".d")[-1].split(".")[0]) for p in OUT.glob(f"{NAME}.d*.ckpt.xz")}
     resumed = CKPT.exists()
     print(f"{NAME}: {'resuming from ' + str(CKPT) if resumed else 'fresh'}; stop at {HOURS} h; memory restart at "
           f"{MEM_RESTART:g} of the cap ({_cap_kb() and round(_cap_kb() / 1024.0)} MB; restarts so far {RESTARTS}); "
           f"switches {SWITCHES}", flush=True)
     t0, c0 = time.time(), time.process_time()
-    out, tw = B6.simulate(cfg, ckpt=str(CKPT), stop_at=stop_at)
+    while True:
+        _RUN["snap"] = None
+        out, tw = B6.simulate(cfg, ckpt=str(CKPT), stop_at=stop_at)
+        if out is None and _RUN["snap"] is not None:
+            # a day in ``keep``: the saved state is copied and the run carries on from it in this process (a resumed
+            # run is the same run: twin/ckpt6.py)
+            import shutil
+            day = _RUN["snap"]
+            shutil.copyfile(CKPT, OUT / f"{NAME}.d{day}.ckpt.xz")
+            _RUN["kept"].add(day)
+            print(f"{NAME}: kept the state at day {day} ({tw['bytes']} bytes)", flush=True)
+            continue
+        break
     wall, cpu = time.time() - t0, time.process_time() - c0
     if out is None and _MEM["stop"] and time.time() < stop_at - 600.0:
         # saved for memory, with time left: carry on in a fresh process within this job (see Memory above)
@@ -307,6 +364,11 @@ def main():
                                                               **_status()), indent=1))
     print("written", NAME, "cpu_run_s", round(cpu_run, 1), "hook", round(S.get("hook_cpu", 0.0), 1), _status(),
           flush=True)
+    if DAYS in KEEP and DAYS not in _RUN["kept"]:
+        # the year's end: the finished twin, for the checks on saved states (not resumable: the run is over)
+        from twin import ckpt6
+        n = ckpt6.save(str(OUT / f"{NAME}.d{DAYS}.ckpt.xz"), dict(run_id=B6.run_id(cfg), days=DAYS, tw=tw, final=True))
+        print(f"{NAME}: kept the finished state at day {DAYS} ({n} bytes)", flush=True)
     if CKPT.exists():
         CKPT.unlink()
     return 0

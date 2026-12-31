@@ -233,8 +233,16 @@ def _z(dom, design, proc=None):
     return z
 
 
-def data_al(pol, v, dom) -> Data:
+def data_al(pol, v, dom, nine: bool | None = None) -> Data:
+    """Aluminum's rows. ``nine`` (stage 0, ``noisefix606``; None: the planner's own mode, or the module's): the crack
+    rows are each build's nine-cube mean (V2) with its known variance in ``D.yvar["log_crack"]`` (V3), and a build's
+    pass (``D.obs``) reads that mean; off, the bars cube alone, as the pilot ran."""
+    from twin.opt import noisefix606 as NF
+    if nine is None:
+        nine = NF.fixed(pol)
     D = Data(AL_OUT)
+    D.nine = bool(nine)
+    D.yvar = {"log_crack": []} if nine else {}
     lots = v["lots"]
     for lid, L in lots.items():
         if L.get("gas"):
@@ -257,7 +265,14 @@ def data_al(pol, v, dom) -> Data:
         D.q["log_por"][0].append(x)
         D.q["log_por"][1].append(math.log(max(1.0 - rho, LOG_POR_FLOOR)))
         D.q["log_crack"][0].append(x)
-        D.q["log_crack"][1].append(math.log(max(float(m["crack_density"]), 0.0) + CRACK_OFF))
+        if nine:
+            c9 = NF.nine_cubes(B)
+            D.q["log_crack"][1].append(c9["y"])
+            D.yvar["log_crack"].append(c9["var"])
+            crack = c9["mean"]
+        else:
+            D.q["log_crack"][1].append(math.log(max(float(m["crack_density"]), 0.0) + CRACK_OFF))
+            crack = float(m["crack_density"])
         t = tested.get(bid)
         if t is not None:
             tm = t["measured"]
@@ -267,7 +282,7 @@ def data_al(pol, v, dom) -> Data:
             D.q["log_el"][1].append(math.log(max(float(tm["el_pct"]), EL_FLOOR)))
             D.base.append(x)
             D.obs.append(P1.al_obs_utility(tm["ys_MPa"], tm["el_pct"], v["designs"][B["design"]], rho,
-                                           float(m["crack_density"]) < CRACK_FREE))
+                                           crack < CRACK_FREE))
     return D
 
 
@@ -614,7 +629,7 @@ class Acq:
     MBS_ZERO = True
 
     def __init__(self, campaign, models, base, pending, made, cost, dom, seed=0, ref_rate=9.0, mc=None,
-                 use_made=True, constraints=True, incumbent="noisy", best_f=None):
+                 use_made=True, constraints=True, incumbent="noisy", best_f=None, scatter=False):
         torch = _t()
         from botorch.acquisition.logei import qLogNoisyExpectedImprovement
         from botorch.acquisition.objective import GenericMCObjective
@@ -675,6 +690,12 @@ class Acq:
         lc = math.log(CRACK_FREE + CRACK_OFF)
         cons = [lambda Z: Z[..., ix["log_por"]] - lp, lambda Z: Z[..., ix["log_crack"]] - lc] \
             if (constraints and not score) else []
+        if cons and scatter:
+            # stage 0 (``noisefix606``, V1): the bars apply to a new build, the latent sample plus a draw of the model's
+            # noise (the porosity model's, the crack model's learned extra), from fixed draws shared by every candidate
+            from twin.opt import noisefix606 as NF
+            cons = NF.scatter_cons(al, models, ix, seed=int(seed) % (1 << 30))
+        self.scatter = NF.scatter_info(cons) if (cons and scatter) else None
         self.objective_fn, self.cons = objective, cons          # round 8: the recommendation rule (``recommend``)
         self.over_cap = over_cap if cap else None               # PR 606: the cap's rule on unit rows (None: off)
         self.model = ModelListGP(*[models[k] for k in names])
@@ -785,8 +806,15 @@ class _BO7(GG._Opt):
             if self.al and self.MBS_CAP:
                 add_cap(self.dom, mbs_row(self.dom), AL_MBS_MAX, f"MBS <= {AL_MBS_MAX}")
             names = AL_OUT if self.al else CU_OUT
+            from twin.opt import noisefix606 as NF
+            self.noise_mode = NF.MODE                         # stage 0: read once, kept (and checkpointed)
             self.fits = {k: Fit(k, self.KIND, (self.REFIT_GROWTH_BY or {}).get(k, self.REFIT_GROWTH), self.REFIT_MIN,
                                 seed=int(self.seed) * 31 + i) for i, k in enumerate(names)}
+            if self.al and NF.fixed(self) and self.KIND == "gp":
+                # V2 + V3: the crack model on each build's nine-cube mean with its known variance and a learned extra
+                # (a fully Bayesian SAAS model can't take both; saasbo7 keeps its own learned noise on V2's rows)
+                f = self.fits["log_crack"]
+                self.fits["log_crack"] = NF.FixedNoiseFit(f.name, "gp", f.growth, f.n_min, seed=f.seed)
             self.made_m = MadeModel(list(range(self.dom.E + 3)), self.REFIT_GROWTH, seed=int(self.seed))
             self.counts.update(fit=0, cond=0, rebuild=0, made_fit=0)
         self.node = getattr(self, "node", None)
@@ -806,13 +834,21 @@ class _BO7(GG._Opt):
     def data(self, v) -> Data:
         return data_al(self, v, self.dom) if self.al else data_cu(self, v, self.dom)
 
+    def scatter_on(self) -> bool:
+        """Stage 0's V1: the acquisition's bars apply to a new build (``noisefix606``)."""
+        from twin.opt import noisefix606 as NF
+        return NF.fixed(self)
+
     def update_models(self, D: Data):
         what = {}
         for k, f in self.fits.items():
             X, Y = D.q[k]
             if not len(X):
                 return None
-            w = f.update(np.array(X), np.array(Y))
+            if (getattr(D, "yvar", None) or {}).get(k) is not None and hasattr(f, "V"):
+                w = f.update(np.array(X), np.array(Y), np.array(D.yvar[k]))      # V3: each row's known variance
+            else:
+                w = f.update(np.array(X), np.array(Y))
             what[k] = w
             if w in ("fit", "cond", "rebuild"):
                 self.counts[w] += 1
@@ -924,7 +960,7 @@ class _BO7(GG._Opt):
         for i in range(self.N_PICK):
             acq = Acq(self.key, models, D.base, np.array(pend), self.made_m, cost,
                       dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=getattr(D, 'cu_ref', (None, 9.0))[1], mc=self.MC,
-                      **self.acq_kw(D))
+                      scatter=self.scatter_on(), **self.acq_kw(D))
             gseed = int(self.opt_rng.integers(1 << 30))
             taboo = [(U_made, self.D_TAKEN), (dom.comp_u(np.array(picked)) if picked else np.zeros((0, dom.E)),
                                               self.D_BATCH)]
@@ -937,6 +973,7 @@ class _BO7(GG._Opt):
             res = AO.optimize(acq, dom, seeds_i, seed=gseed, cfg=cfg, exclude=np.array(picked) if picked else None,
                               taboo=taboo)
             last_pop = res.get("pop")
+            self._last_scatter = getattr(acq, "scatter", None)
             n_eval += acq.n_eval
             n_search += 1
             n_ga += res.get("ga_acq_evals", 0)
@@ -984,7 +1021,8 @@ class _BO7(GG._Opt):
         self.last_decision = dict(day=round(v["now_h"] / 24.0, 4), n_base=len(D.base), n_q={k: len(D.q[k][0]) for k in D.q},
                                   n_lots=len(D.made[1]), n_fail_lots=int(sum(1 for y in D.made[1] if y < 0.5)),
                                   pending=int(len(Xp)), what=what, picks=picks, fit_s=round(t_fit, 4),
-                                  wall_s=round(wall, 4), cu_ref=getattr(D, "cu_ref", None))
+                                  wall_s=round(wall, 4), cu_ref=getattr(D, "cu_ref", None),
+                                  noise=getattr(self, "noise_mode", "pilot"), scatter=getattr(self, "_last_scatter", None))
         if self.CU_CENSORED and not self.al:                  # round 8: the censored rows this decision used
             self.last_decision["cens"] = getattr(self, "last_cens", None)
         if not self.log.on:
@@ -1041,8 +1079,13 @@ class RandomFiltered(GG.RandomUniform):
         first = getattr(self, "dom", None) is None
         super()._setup_opt()
         if first:
+            from twin.opt import noisefix606 as NF
+            self.noise_mode = NF.MODE                         # stage 0: read once, kept
             self.fits = {k: Fit(k, "gp", (self.REFIT_GROWTH_BY or {}).get(k, self.REFIT_GROWTH), self.REFIT_MIN,
                                 seed=int(self.seed) * 31 + i) for i, k in enumerate(("log_por", "log_crack"))}
+            if self.al and NF.fixed(self):                    # V2 + V3, as gpbo7's
+                f = self.fits["log_crack"]
+                self.fits["log_crack"] = NF.FixedNoiseFit(f.name, "gp", f.growth, f.n_min, seed=f.seed)
             self.made_m = MadeModel(list(range(self.dom.E + 3)), self.REFIT_GROWTH, seed=int(self.seed))
             self.counts.update(filt_calls=0, filt_cands=0, filt_kept=0, filt_short=0, filt_models=0)
 
@@ -1051,7 +1094,9 @@ class RandomFiltered(GG.RandomUniform):
         measurements in view ``v``."""
         torch = _t()
         from torch.distributions import Normal
-        D = data_al(None, v, self.dom) if self.al else data_cu(None, v, self.dom)
+        from twin.opt import noisefix606 as NF
+        on = NF.fixed(self)
+        D = data_al(None, v, self.dom, nine=on) if self.al else data_cu(None, v, self.dom)
         X = torch.as_tensor(self.dom.to_unit(np.asarray(Z, float)), dtype=torch.double)
         P = np.ones((len(Z), 3))
         with warnings.catch_warnings():
@@ -1062,7 +1107,10 @@ class RandomFiltered(GG.RandomUniform):
             for j, k in enumerate(("log_por", "log_crack")):
                 Xk, Yk = D.q[k]
                 if len(Xk) >= 2:
-                    self.fits[k].update(np.array(Xk), np.array(Yk))
+                    if (getattr(D, "yvar", None) or {}).get(k) is not None and hasattr(self.fits[k], "V"):
+                        self.fits[k].update(np.array(Xk), np.array(Yk), np.array(D.yvar[k]))
+                    else:
+                        self.fits[k].update(np.array(Xk), np.array(Yk))
                     live.append((j, k))
         with torch.no_grad(), warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -1072,7 +1120,10 @@ class RandomFiltered(GG.RandomUniform):
             for j, k in live:
                 f = self.fits[k]
                 post = f.model.posterior(X)
-                mu, sd = post.mean.reshape(-1), post.variance.clamp_min(1e-12).sqrt().reshape(-1)
+                var = post.variance.clamp_min(1e-12).reshape(-1)
+                if on:                                        # V1: a new build's probability of meeting the bar
+                    var = var + NF.new_build_var(f.model).reshape(-1)[0]
+                mu, sd = post.mean.reshape(-1), var.sqrt()
                 P[:, j + 1] = Normal(0.0, 1.0).cdf((bars[k] - mu) / sd).numpy()
                 self.counts["filt_models"] += 1
         return P

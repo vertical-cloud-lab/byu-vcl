@@ -156,8 +156,13 @@ class _GPPart:
         self.Xs = gp.train_inputs[0].detach() / self.ls                    # transformed inputs over the lengthscale
         y = gp.train_targets.detach()
         self.c = gp.mean_module.constant.detach().reshape(-1)[0]
-        noise = gp.likelihood.noise.detach().reshape(-1)[0]
-        K = _rbf(self.Xs, self.Xs) + noise * torch.eye(len(y), dtype=y.dtype)
+        noise = gp.likelihood.noise.detach().reshape(-1)
+        if noise.numel() == len(y) and len(y) > 1:
+            # stage 0 (``noisefix606``, V3): a fixed-noise likelihood's noise is each row's known variance plus the
+            # learned extra, one value a row (gpytorch's ``FixedNoiseGaussianLikelihood.noise``)
+            K = _rbf(self.Xs, self.Xs) + torch.diag(noise.to(y.dtype))
+        else:
+            K = _rbf(self.Xs, self.Xs) + noise[0] * torch.eye(len(y), dtype=y.dtype)
         L = psd_safe_cholesky(K)
         self.alpha = torch.cholesky_solve((y - self.c).unsqueeze(-1), L).squeeze(-1)
         self.Kinv = torch.cholesky_inverse(L)
@@ -428,6 +433,36 @@ class NodeFit(B7.Fit):
         return super()._fit(X, Y)
 
 
+class NodeFitFixed(NodeFit):
+    """Stage 0 (``noisefix606``, V2 + V3): the crack node with each row's known variance (its build's nine cubes)
+    and a learned extra noise, ``NodeFit``'s inputs and bounds and ``FixedNoiseFit``'s fitting, conditioning and
+    rebuild. ``update(X, Y, V)``."""
+
+    def __init__(self, name, n_unit, growth=0.10, n_min=8, seed=0):
+        super().__init__(name, n_unit, growth, n_min, seed)
+        self.V = None
+        self._V = None
+
+    def _new(self, X, Y):
+        from botorch.models import SingleTaskGP
+        from botorch.models.transforms import Normalize, Standardize
+        from twin.opt import noisefix606 as NF
+        d = X.shape[1]
+        if self.bounds is None or self.bounds.shape[1] != d:
+            self.bounds = self._bounds(X)
+        m0 = NF.fixed_noise_gp(X, Y, self._V)            # the likelihood (known variances, learned extra)
+        return SingleTaskGP(X, Y, likelihood=m0.likelihood, input_transform=Normalize(d, bounds=self.bounds),
+                            outcome_transform=Standardize(1))
+
+    def update(self, X, Y, V=None):
+        from twin.opt import noisefix606 as NF
+        return NF.FixedNoiseFit.update(self, X, Y, V)
+
+    def _rebuild(self, X, Y):
+        from twin.opt import noisefix606 as NF
+        return NF.FixedNoiseFit._rebuild(self, X, Y)
+
+
 # ================================================================================================== the data
 class NetData:
     """What the planner has measured, as each node's rows ``rows[node] = (U, Pa, Y)``: the design's unit vectors
@@ -439,6 +474,7 @@ class NetData:
         self.rows = {nd.name: ([], [], []) for nd in nodes}
         self.D = D
         self.skipped = {nd.name: 0 for nd in nodes}
+        self.yvar = {}                  # stage 0 (V3): a node's rows' known variances, in its rows' order
 
     def add(self, name, u, par, y):
         U, Pa, Y = self.rows[name]
@@ -479,6 +515,11 @@ class BOFN7(B7._BO7, P3.GPBO3):
             self.nfits = {nd.name: NodeFit(nd.name, len(nd.cols), grow.get(nd.name, self.REFIT_GROWTH), self.REFIT_MIN,
                                            seed=int(self.seed) * 31 + 100 + i)
                           for i, nd in enumerate(self.nodes)}
+            from twin.opt import noisefix606 as NF
+            if self.al and NF.fixed(self):
+                # stage 0 (V2 + V3): the crack node on each build's nine-cube mean, with its known variance
+                f = self.nfits["log_crack"]
+                self.nfits["log_crack"] = NodeFitFixed(f.name, f.n_unit, f.growth, f.n_min, seed=f.seed)
             self.counts.update(reuse=0, reuse_cands=0, sims_asked=0, sims_rejected=0, net_skipped=0)
             self._sim_req = set()           # compositions whose open calculation this planner asked for
             self._lot_snap, self._build_snap, self._dep_snap = {}, {}, {}
@@ -575,6 +616,8 @@ class BOFN7(B7._BO7, P3.GPBO3):
         return N
 
     def _data_al(self, v, N, cal, powder):
+        from twin.opt import noisefix606 as NF
+        nine = NF.fixed(self)
         dom, sp, lots = self.dom, self.space, v["lots"]
         tested = {t["build"]: t for t in v["tests"] if t.get("build") is not None}
         for bid, B in v["builds"].items():
@@ -589,12 +632,18 @@ class BOFN7(B7._BO7, P3.GPBO3):
                 self._build_snap[bid] = powder(B["lot"]) if B["lot"] in lots else None
             pw = self._build_snap[bid]
             lp = math.log(max(1.0 - float(m["rel_density"]), B7.LOG_POR_FLOOR))
-            lc = math.log(max(float(m["crack_density"]), 0.0) + B7.CRACK_OFF)
+            if nine:                                      # stage 0 (V2): the build's nine-cube mean, and its variance
+                c9 = NF.nine_cubes(B)
+                lc = c9["y"]
+            else:
+                lc = math.log(max(float(m["crack_density"]), 0.0) + B7.CRACK_OFF)
             if ck not in cal or pw is None:
                 N.skipped["log_por"] += 1
             else:
                 N.add("log_por", u, cal[ck] + pw, lp)
                 N.add("log_crack", u, cal[ck] + pw, lc)
+                if nine:
+                    N.yvar.setdefault("log_crack", []).append(c9["var"])
             t = tested.get(bid)
             if t is None:
                 continue
@@ -652,7 +701,11 @@ class BOFN7(B7._BO7, P3.GPBO3):
             X, Y = N.arrays(nd)
             if len(X) < 2:
                 return None
-            w = self.nfits[nd.name].update(X, Y)
+            f = self.nfits[nd.name]
+            if nd.name in N.yvar and hasattr(f, "V"):
+                w = f.update(X, Y, np.array(N.yvar[nd.name]))          # stage 0 (V3)
+            else:
+                w = f.update(X, Y)
             what[nd.name] = w
             if w in ("fit", "cond", "rebuild"):
                 self.counts[w] += 1
@@ -837,6 +890,15 @@ class BOFN7(B7._BO7, P3.GPBO3):
         seedZ = self._seeds(v, obs)
         obj, cons = self.objective(getattr(D, "cu_ref", (None, 9.0))[1])
         net = self.network()
+        self._last_scatter = None
+        if self.scatter_on():
+            # stage 0 (``noisefix606``, V1): the bars apply to a new build, the node's latent sample plus a draw of its
+            # noise (the porosity node's; the crack node's learned extra), from draws fixed for the decision
+            from twin.opt import noisefix606 as NF
+            ix = {k: i for i, k in enumerate(self.out)}
+            cons = NF.scatter_cons(self.al, {k: self.nfits[k].model for k in ("log_por", "log_crack")}, ix,
+                                   seed=int(self.seed) * 7 + int(self.n_dec))
+            self._last_scatter = NF.scatter_info(cons)
         n0 = len(acts)
         picked, picks, pend_new = [], [], []
         n_eval = n_ga = n_pol = n_search = 0
@@ -1044,7 +1106,8 @@ class BOFN7(B7._BO7, P3.GPBO3):
                                   n_fail_lots=int(sum(1 for y in D.made[1] if y < 0.5)), pending=int(len(Xp)),
                                   n_base_kept=acq.n_base_kept, n_pend_kept=acq.n_pend, what=what, picks=picks,
                                   fit_s=round(t_fit, 4), wall_s=round(wall, 4), cu_ref=getattr(D, "cu_ref", None),
-                                  n_ga=int(n_ga), n_pol=int(n_pol), think_draws=self.think_draws())
+                                  n_ga=int(n_ga), n_pol=int(n_pol), think_draws=self.think_draws(),
+                                  noise=getattr(self, "noise_mode", "pilot"), scatter=getattr(self, "_last_scatter", None))
         if not self.log.on:
             return
         rec = dict(campaign=self.key, policy=self.name, seed=int(self.seed), **self.last_decision,
