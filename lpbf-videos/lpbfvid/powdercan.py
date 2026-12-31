@@ -12,7 +12,10 @@ It is PR 318's own part: the `container` and `container_handle` meshes of `verti
 The can's frame: millimetres, z up, origin at the centre of its base; the lever's bar runs along +x at
 y = -94, z = 215, and is taken at its outer end (68, -94, 215), level, from the -y side and 15 degrees from the
 right, fingers closing vertically. PR 318 notes that the lever is the valve's handle, not a lifting point: a
-stand-in there, and so here.
+stand-in there, and so here. These are the can's own, so they hold wherever the model hangs it: since PR 318's
+refinement of 2026-12-31 the cup hangs 50 mm lower, on the measured KF joint (lpbfvid.atomizer: base at model z 10).
+
+The lift under the container (add_lift) is ours and invented: videos 4a and 4b draw it from here.
 
 video4a ends by setting the rePowder's container down at HANDOFF (on the printer's bench in the enclosure layout,
 on the island's top in the old one), lever toward the aisle (yaw HANDOFF_YAW about z); the second half of the cycle
@@ -24,17 +27,17 @@ import math
 
 import numpy as np
 
-from . import base, stage
-from .base import R, T
+from . import atomizer, base, stage
+from .base import R, S, T
 
 import alloy_atomize as AA        # noqa: E402  (PR 318)
 import props as P                 # noqa: E402
 
 M = AA.M
-BASE_AT = np.array([M.CHUTE_X, 0.0, M.CONT_Z[0]])        # the container's base centre in the rePowder's frame
+BASE_AT = atomizer.CONT_BASE                              # the container's base centre in the rePowder's frame (z 10)
 RADIUS = float(M.CONT_R)                                  # 65 mm
-HEIGHT = 228.0                                            # base to the top of its valve (model z 60..288)
-HANDLE = np.array([356.0, -94.0, 275.0]) - BASE_AT        # (68, -94, 215): the lever's outer end, can frame
+HEIGHT = 228.0                                            # base to the top of its valve (model z 10..238)
+HANDLE = atomizer.HANDLE_ON_CAN                           # (68, -94, 215): the lever's outer end, can frame
 APPROACH = np.array([math.sin(math.radians(-15.0)), math.cos(math.radians(-15.0)), 0.0])   # the tool's z, can frame
 GRIP = AA.GRIP_HANDLE                                     # 2F-85 closure on the 12 mm bar
 OPEN = AA.GRIP_CUP                                        # opened only this far near the machine (PR 318)
@@ -107,7 +110,7 @@ def add_can(sc, group: str, powder: float = 1.0, parent: str | None = None) -> d
 
 
 # the valve's stem, can frame: the lever turns about the can's y axis through it (model.py's boss, PR 318's
-# atom_container.LEVER_PIVOT (CHUTE_X, -94, 275) less BASE_AT)
+# atom_container.LEVER_PIVOT, (CHUTE_X, -94, 275) less the base's z 60 before the cup moved down 50 mm)
 STEM = np.array([0.0, -94.0, 215.0])
 
 
@@ -129,3 +132,46 @@ def grasp(Tcan: np.ndarray, back: float = 0.0, shut: bool = False, yaw: float = 
     a = np.array([math.sin(math.radians(yaw)), math.cos(math.radians(yaw)), 0.0])
     p = (Tcan @ np.r_[h, 1.0])[:3]
     return P.tcp_frame(p, Tcan[:3, :3] @ a, 0.0 if shut else 90.0) @ T((0.0, 0.0, -float(back)))
+
+
+# ------------------------------------------------------------------------------------------ the lift (ours, invented)
+# A platform on a screw column, on a carriage that rolls out to the front on a pair of floor rails, under the
+# container's spot (video4a_powder.py's NOTES say why it is there and that nothing documents one). Its sizes keep it left
+# of Audrey's keep-out, 65.97 mm right of the cone's axis (lpbfvid.atomizer.KEEP_OUT): the carriage 116 mm wide, the
+# rails 40-56 mm either side of the axis, the platform 60 mm in radius under the 65 mm container. Before 2026-12-31 the
+# carriage was 190 mm wide, the rails at 52-68 and the platform 70 mm, which reached 29, 2 and 4 mm into it.
+LIFT_R = 60.0                     # the platform's radius
+LIFT_OUT = 235.0                  # how far the carriage rolls out to the front, clear of the chamber
+LIFT_HALF_W = 58.0                # the carriage's half-width (x)
+LIFT_RAILS = (40.0, 56.0)         # each rail's inner and outer edge, from the axis
+
+
+def add_lift(sc, parent, cb, z_top=None):
+    """The lift, home under the container's spot: its carriage and rails on the floor under world point `cb` (the
+    container's base centre as it hangs, lpbfvid.atomizer.Atomizer.container_base()), its platform's top at world z
+    `z_top` (default: 1 mm under the container's base). Groups "v4a:lift" (the carriage, rolling out along -y),
+    "v4a:rails", "v4a:lift col" and "v4a:lift top". Returns lift(z_top, out=0.0), which raises or lowers the platform's
+    top to world z `z_top` (the column grows with it) and rolls the carriage `out` mm to the front."""
+    import pyvista as pv
+    w, (r0, r1) = LIFT_HALF_W, LIFT_RAILS
+    plate = pv.Box(bounds=(-w, w, -95, 95, 3.0, 13.0)).triangulate()
+    rails = pv.Box(bounds=(-r1, -r0, -LIFT_OUT - 110, 110, 0.0, 2.0)).triangulate().merge(
+        pv.Box(bounds=(r0, r1, -LIFT_OUT - 110, 110, 0.0, 2.0)).triangulate())
+    column = pv.Cylinder(center=(0, 0, 0.5), direction=(0, 0, 1), radius=16.0, height=1.0, resolution=24).triangulate()
+    platform = pv.Cylinder(center=(0, 0, -6.0), direction=(0, 0, 1), radius=LIFT_R, height=12.0,
+                           resolution=48).triangulate()
+    sc.add("v4a/lift rails", rails, (0.55, 0.57, 0.60), "v4a:rails", specular=0.4)
+    sc.add("v4a/lift plate", plate, (0.30, 0.32, 0.36), "v4a:lift", specular=0.3)
+    sc.add("v4a/lift column", column, (0.62, 0.64, 0.68), "v4a:lift col", specular=0.5)
+    sc.add("v4a/lift platform", platform, (0.30, 0.32, 0.36), "v4a:lift top", specular=0.3)
+    sc.parent["v4a:lift"] = sc.parent["v4a:rails"] = parent
+    x, y = float(cb[0]), float(cb[1])
+    sc.gmat["v4a:lift"] = sc.gmat["v4a:rails"] = T((x, y, 0.0))
+    sc.parent["v4a:lift col"] = sc.parent["v4a:lift top"] = "v4a:lift"
+
+    def lift(z, out=0.0):
+        sc.gmat["v4a:lift"] = T((x, y - out, 0.0))
+        sc.gmat["v4a:lift top"] = T((0, 0, z))
+        sc.gmat["v4a:lift col"] = T((0, 0, 13.0)) @ S((1.0, 1.0, max(z - 25.0, 1.0)))
+    lift(float(cb[2]) - 1.0 if z_top is None else z_top)
+    return lift

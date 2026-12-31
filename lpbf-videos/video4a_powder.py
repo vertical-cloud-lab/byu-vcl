@@ -49,6 +49,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lpbfvid import base, stage, robots, atomizer, powdercan, chargestation, chargeflow, furnace   # noqa: E402
+from lpbfvid import keepout                                                                          # noqa: E402
 from lpbfvid import places as PL                                                                     # noqa: E402
 from lpbfvid.base import R, S, T, window                                                             # noqa: E402
 
@@ -93,9 +94,11 @@ NOTES = [
     "container's valve ('pull down and move')\", T2 53:39): its red lever pulled down a quarter turn about the stem. "
     "Which way is shut is PR 318's assumption, not documented; video 4b follows the same one.",
     "The lift under the container is invented: nothing in the repos, AMAZEMET's documents or DAL's SOPs has one (a "
-    "platform on a screw column, on a pair of floor rails). It takes the container's weight before arm 1 pulls the "
+    "platform on a screw column, on a pair of floor rails; lpbfvid.powdercan.add_lift, sized to stay left of Audrey's "
+    "keep-out right of the cone's couplings). It takes the container's weight before arm 1 pulls the "
     "flange clamp's front half off by the lug on its front (the two halves drawn linked), then lowers it 20 mm off the "
-    "outlet, rolls it 235 mm out to the front, clear of the chamber, and raises it 768 mm, so one arm can take it off. "
+    "outlet, rolls it 235 mm out to the front, clear of the chamber, and raises it 818 mm (its platform's top to z "
+    "808, where it raised it to before the cup moved down 50 mm onto the measured joint), so one arm can take it off. "
     "PR 318 holds the weight with a second arm and a fork instead, which it never animated clear of collisions, and "
     "DAL's SOP has a person hold it (\"heavier than it looks\"). Any lower, and every IK branch at the container puts "
     "arm 1's forearm in its own cabinet; the arm takes it by its valve's lever (PR 318's stand-in for a lifting "
@@ -135,15 +138,23 @@ TURN_OUT = (2700.0, -1620.0)                 # where it turns to back out throug
 A2_BEND = (3050.0, -1750.0)                  # video 4b's arm 2 path through the channel, backwards
 A1_BACK = (3600.0, -2274.0)
 A1_END = powdercan.A1_END                    # video 4b starts arm 1 here
-LIFT_R = 70.0                                # the lift's platform under the container (ours)
+LIFT_R = powdercan.LIFT_R                    # the lift's platform under the container (ours: powdercan.add_lift)
 LIFT_DROP = 20.0                             # how far it lowers the container off the outlet
-LIFT_OUT = 235.0                             # then rolls it out to the front on its rails, clear of the chamber
-LIFT_UP = 768.0                              # and raises it, for the arm: lower, every IK branch at the lever puts
-                                             # the forearm in the arm's own cabinet (700 with the lever open; shut,
-                                             # it hangs 68 mm lower)
+LIFT_OUT = powdercan.LIFT_OUT                # then rolls it out to the front on its rails, clear of the chamber
+LIFT_TOP = 808.0                             # and raises its platform's top to this world z, for the arm: lower, every
+                                             # IK branch at the lever puts the forearm in the arm's own cabinet (with
+                                             # the lever open it was 60 mm lower; shut, the lever hangs 68 mm lower).
+                                             # It was 768 mm of travel from the cup's old height (the container's base
+                                             # at z 60); since PR 318's e80a925 the base hangs at z 10, so it is 818
 TAKE_YAW = 20.0                              # the lever taken 20 deg off square (from the front right) for the same reason
 CLAMP_PULL = 40.0                            # alloy_atomize.flange_clamp: each half moves 40 mm
-LEVER_END = (M.CHUTE_X + 70.0, -94.0, 275.0)  # where the arm takes the valve's lever (PR 318's atom_container.LEVER_END)
+# where the arm takes the valve's lever, on the container's own frame, so it follows the cup down (z 225 at e80a925).
+# PR 318's atom_container.LEVER_END takes it 70 mm out from the stem; since e80a925 that puts the gripper's fingers 24.6
+# mm into Audrey's keep-out right of the cone's couplings (they reached 90.5 mm right of the axis), and, the cup 50 mm
+# lower, the lever's end comes down to z 155 when shut, where every IK branch that follows it puts wrist 1 and the
+# forearm on the floor. LEVER_R mm out keeps the fingers left of the zone and the end higher (z 225 - LEVER_R, shut)
+LEVER_R = float(os.environ.get("V4A_LEVER_R", "36"))
+LEVER_END = tuple(atomizer.CONT_BASE + (LEVER_R, -94.0, 215.0))
 CRADLE2 = powdercan.CRADLE2                  # a second cradle on arm 1's cabinet (MiR-local), for the clean container
 CLEAN_YAW = 40.0                             # turned in it so the arm takes its lever from the cabinet's +x, -y corner
                                              # (not over the Class D unit, nor past the full one's lever), with the
@@ -160,6 +171,10 @@ def main():
     sc.soft = set(getattr(sc, "soft", ())) | {n for n in sc.actors if "/strip/" in n}
     atom = atomizer.Atomizer(sc, room)
     W = atom.W
+    ko = None
+    if os.environ.get("ARM_AUDIT"):          # Audrey's keep-out right of the cone's couplings, beside the audit
+        ko = keepout.KeepOut(sc, atom, units=("arm1", "arm2"), extra=("v4a:lift", "v4a:rails"))
+        sc.frame_hooks.append(ko)
     A_AT = furnace.a_at_world()
     assert abs(A_AT[0] - 2652.3) < 1 and abs(A_AT[1] + 1288.4) < 1, A_AT
     cs = chargestation.Station(sc, room.group)
@@ -204,7 +219,7 @@ def main():
     CAN = atom.container_group
     can0 = sc.gmat[CAN].copy()
     # its valve's lever as a group of its own riding on it, so it can turn (PR 318's "atc lever"); the container's frame
-    # is the model's, so the lever turns about the stem at model (CHUTE_X, -94, 275)
+    # is the model's, so the lever turns about the stem at model (CHUTE_X, -94, 225) (powdercan.STEM above its base)
     LEV = "v4a:lever"
     for n in [n for n in sc.actors if n in ("container_handle", "container_handle#cut", "w:container_handle")]:
         sc.group_of[n] = LEV
@@ -217,29 +232,12 @@ def main():
         """The lever's turn in the container's (the model's) frame: 0 open, 1 shut (powdercan.lever)."""
         return T(powdercan.BASE_AT) @ powdercan.lever(c) @ T(-powdercan.BASE_AT)
 
-    # ---- the lift under the container (ours): a base plate, a screw column and a platform just under its bottom
+    # ---- the lift under the container (ours, powdercan.add_lift): a carriage on floor rails, a screw column and a
+    # platform just under its bottom; lift(z_top, out) raises the platform's top to world z_top, the carriage rolled
+    # `out` mm to the front
     cb = atom.container_base()
     lift_top0 = float(cb[2]) - 1.0
-    plate = pv.Box(bounds=(-95, 95, -95, 95, 3.0, 13.0)).triangulate()
-    rails = pv.Box(bounds=(-68, -52, -LIFT_OUT - 110, 110, 0.0, 2.0)).triangulate().merge(
-        pv.Box(bounds=(52, 68, -LIFT_OUT - 110, 110, 0.0, 2.0)).triangulate())
-    column = pv.Cylinder(center=(0, 0, 0.5), direction=(0, 0, 1), radius=16.0, height=1.0, resolution=24).triangulate()
-    platform = pv.Cylinder(center=(0, 0, -6.0), direction=(0, 0, 1), radius=LIFT_R, height=12.0,
-                           resolution=48).triangulate()
-    sc.add("v4a/lift rails", rails, (0.55, 0.57, 0.60), "v4a:rails", specular=0.4)
-    sc.add("v4a/lift plate", plate, (0.30, 0.32, 0.36), "v4a:lift", specular=0.3)
-    sc.add("v4a/lift column", column, (0.62, 0.64, 0.68), "v4a:lift col", specular=0.5)
-    sc.add("v4a/lift platform", platform, (0.30, 0.32, 0.36), "v4a:lift top", specular=0.3)
-    sc.parent["v4a:lift"] = sc.parent["v4a:rails"] = room.group
-    sc.gmat["v4a:lift"] = sc.gmat["v4a:rails"] = T((float(cb[0]), float(cb[1]), 0.0))
-    sc.parent["v4a:lift col"] = sc.parent["v4a:lift top"] = "v4a:lift"
-
-    def lift(z_top, out=0.0):
-        """The platform's top at world z_top (the column grows with it), the lift rolled `out` mm to the front."""
-        sc.gmat["v4a:lift"] = T((float(cb[0]), float(cb[1]) - out, 0.0))
-        sc.gmat["v4a:lift top"] = T((0, 0, z_top))
-        sc.gmat["v4a:lift col"] = T((0, 0, 13.0)) @ S((1.0, 1.0, max(z_top - 25.0, 1.0)))
-    lift(lift_top0)
+    lift = powdercan.add_lift(sc, room.group, cb, lift_top0)
 
     # ---------------------------------------------------------------------------------------- helpers
     def mark(label):
@@ -267,6 +265,8 @@ def main():
 
     def finish():
         sc.save()
+        if ko is not None:
+            ko.save(NAME)
         for n, label, t in marks:
             print(f"  {n}  {t:6.1f} s  {label}")
         print("assumed or simplified:")
@@ -530,6 +530,8 @@ def main():
     step(1.3, rb.joint_to(q1=robots.PARK))
 
     # the lift lowers it off the outlet, rolls it out to the front, clear of the chamber, and raises it to the arm
+    lift_up = LIFT_TOP - (z0 - LIFT_DROP)           # 818 mm at e80a925 (768 with the cup 50 mm higher)
+
     def lower(u):
         dz = LIFT_DROP * u
         lift(z0 - dz)
@@ -538,7 +540,7 @@ def main():
 
     def out(u):
         y = LIFT_OUT * window(u, 0.0, 0.4)
-        z = LIFT_UP * window(u, 0.4, 1.0)
+        z = lift_up * window(u, 0.4, 1.0)
         lift(z0 - LIFT_DROP + z, y)
         sc.gmat[CAN] = T((0, -y, -LIFT_DROP + z)) @ can0
     step(3.4, out, hold=0.2, cam=C_CONT, fov=42.0)
@@ -578,7 +580,7 @@ def main():
 
     # the lift lowers it, rolls it in under the outlet and raises it into the open clamp
     def back_in(u):
-        z = LIFT_UP * (1.0 - window(u, 0.0, 0.6))
+        z = lift_up * (1.0 - window(u, 0.0, 0.6))
         y = LIFT_OUT * (1.0 - window(u, 0.6, 1.0))
         lift(z0 - LIFT_DROP + z, y)
     step(3.0, back_in, hold=0.1, cam=C_CONT_LO, fov=40.0)

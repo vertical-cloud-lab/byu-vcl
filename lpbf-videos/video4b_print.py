@@ -284,6 +284,10 @@ def main():
             dressing = dress_enclosure(sc, room, atomizer)
         except Exception as e:
             print(f"video4b: enclosure dressing failed ({e!r})", flush=True)
+    if dressing is not None and os.environ.get("ARM_AUDIT"):   # Audrey's keep-out right of the rePowder's couplings
+        from lpbfvid import keepout
+        sc.keepout = keepout.KeepOut(sc, dressing[0], units=("arm1", "arm2"), extra=("v4a:lift", "v4a:rails"))
+        sc.frame_hooks.append(sc.keepout)
 
     def pw(p):
         return (PF @ np.r_[np.asarray(p, float), 1.0])[:3]
@@ -1487,25 +1491,9 @@ def dress_enclosure(sc, room, atomizer):
     theirs), its cups gone (they went into the furnace in video4a). The loose items that stood in the MiRs' way are
     moved by the shared set (stage.AISLE_PROPS)."""
     atom = atomizer.Atomizer(sc, room, effects=False)     # the container on and clamped, its lever up: valve open
-    # video4a's lift under the container's spot (ours; copied from video4a_powder.py, not imported): back home, its
-    # platform's top 1 mm under where the container's base hung
-    cb = atom.container_base()
-    plate = pv.Box(bounds=(-95, 95, -95, 95, 3.0, 13.0)).triangulate()
-    rails = pv.Box(bounds=(-68, -52, -V4A_LIFT_OUT - 110, 110, 0.0, 2.0)).triangulate().merge(
-        pv.Box(bounds=(52, 68, -V4A_LIFT_OUT - 110, 110, 0.0, 2.0)).triangulate())
-    column = pv.Cylinder(center=(0, 0, 0.5), direction=(0, 0, 1), radius=16.0, height=1.0, resolution=24).triangulate()
-    platform = pv.Cylinder(center=(0, 0, -6.0), direction=(0, 0, 1), radius=V4A_LIFT_R, height=12.0,
-                           resolution=48).triangulate()
-    sc.add("v4a/lift rails", rails, (0.55, 0.57, 0.60), "v4a:rails", specular=0.4)
-    sc.add("v4a/lift plate", plate, (0.30, 0.32, 0.36), "v4a:lift", specular=0.3)
-    sc.add("v4a/lift column", column, (0.62, 0.64, 0.68), "v4a:lift col", specular=0.5)
-    sc.add("v4a/lift platform", platform, (0.30, 0.32, 0.36), "v4a:lift top", specular=0.3)
-    sc.parent["v4a:lift"] = sc.parent["v4a:rails"] = room.group
-    sc.gmat["v4a:lift"] = sc.gmat["v4a:rails"] = T((float(cb[0]), float(cb[1]), 0.0))
-    sc.parent["v4a:lift col"] = sc.parent["v4a:lift top"] = "v4a:lift"
-    z_top = float(cb[2]) - 1.0
-    sc.gmat["v4a:lift top"] = T((0, 0, z_top))
-    sc.gmat["v4a:lift col"] = T((0, 0, 13.0)) @ S((1.0, 1.0, max(z_top - 25.0, 1.0)))
+    # video4a's lift under the container's spot (ours, invented; powdercan.add_lift, as video4a draws it): back home,
+    # its platform's top 1 mm under where the container's base hangs
+    powdercan.add_lift(sc, room.group, atom.container_base())
     cs = None
     try:
         cs = chargestation.Station(sc, room.group, cups=False)
@@ -1513,8 +1501,6 @@ def dress_enclosure(sc, room, atomizer):
         print(f"video4b: the charge station did not load ({e!r}); its tables stand empty", flush=True)
     return atom, cs
 
-
-V4A_LIFT_R, V4A_LIFT_OUT = 70.0, 235.0          # video4a_powder.LIFT_R and LIFT_OUT
 
 
 def dress_arm1(sc, a1, atom, cs):
@@ -1644,6 +1630,8 @@ def finish(sc, marks):
         sc.pl.close()
     else:
         sc.save()
+    if getattr(sc, "keepout", None) is not None:
+        sc.keepout.save(sc.name)
     print("\nbeats:")
     for n, label, t in marks:
         print(f"  {n:2d}  {t:6.1f} s  {label}")
