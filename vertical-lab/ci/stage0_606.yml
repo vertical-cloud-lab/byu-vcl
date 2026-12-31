@@ -146,11 +146,11 @@ jobs:
         id: plan
         working-directory: vertical-lab
         env:
-          GROUPS: ${{ inputs.groups }}
+          RUN_GROUPS: ${{ inputs.groups }}
           ONLY: ${{ inputs.only }}
         run: |
           args=()
-          [ -n "$GROUPS" ] && args+=(--groups "$GROUPS")
+          [ -n "$RUN_GROUPS" ] && args+=(--groups "$RUN_GROUPS")
           [ -n "$ONLY" ] && args+=(--only "$ONLY")
           packs=$(python out/twin6/checks/pilot606/stage0/jobs_s0.py packs "${args[@]}")
           echo "packs=$packs" >> "$GITHUB_OUTPUT"
