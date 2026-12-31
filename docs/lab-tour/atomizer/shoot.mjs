@@ -1,4 +1,4 @@
-// Stills of the labelled scene (scene/index.html, main.js) from given views, for the atomizer station's before/after:
+// Stills of the labeled scene (scene/index.html, main.js) from given views, for the atomizer station's before/after:
 //   node atomizer/shoot.mjs "mode=overview&cam=5.6,3.4,3.9&look=3.55,0.6,1.05&fov=50&labels=0" out.png ["<query>" out2.png ...]
 // Env BOXES=file.json also writes every object's world box (window.BOXES) from the first view, for overlap checks.
 import { chromium } from 'playwright-core';

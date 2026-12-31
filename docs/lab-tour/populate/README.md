@@ -68,8 +68,9 @@ CAD and mesh files, 3,272 of them distinct. The scene reuses these:
 | A&D HR-100A balance, two GL45 media bottles, four 20 mL vials | lab-models labware, from vendor drawings | [`lab-models/exports/labware`](https://github.com/vertical-cloud-lab/byu-vcl/tree/claude/issue-199-20260915-0846/lab-models/exports/labware) |
 | Powder doser | powder-doser's full assembly (auger, servos, mounting plate) | [powder-doser `cad/full-assembly`](https://github.com/vertical-cloud-lab/powder-doser/tree/claude/issue-165-20261001-1931/cad/full-assembly) |
 | AprilTag cube collar | robot-arms' printed tag cube, white and black parts | [robot-arms `AprilTags/Tag Cubes`](https://github.com/vertical-cloud-lab/robot-arms/tree/claude/issue-76-20261114-0436/PiPER%20Sandbox%20Scripts/AprilTags/Tag%20Cubes/print) |
+| AMAZEMET rePowder (since 31 December) | byu-vcl's refined model, with Audrey's readings at the machine, made light by [`build_repowder.py`](build_repowder.py) (the machine only: 60 parts, 31.7k triangles) and placed by Mark A, with the mat and the walkway line ([`../atomizer/`](../atomizer/README.md)) | [`vertical-lab/repowder/export`](https://github.com/vertical-cloud-lab/byu-vcl/tree/e80a925/vertical-lab/repowder/export), at `REPOWDER_COMMIT` in [`build_assets.py`](build_assets.py) |
 
-The OT-2 (in its cardboard blackout), the H2D and the rePowder used to be those CAD files too. They are now built
+The OT-2 (in its cardboard blackout) and the H2D used to be those CAD files too, and so did the rePowder before its parametric stand-in and then the refined model. The OT-2 and the H2D are now built
 to the walk's frames at the CAD's envelope size, because the STEP approximations had the wrong colours and
 proportions. 37 more objects use the lab-tour's earlier models ([`../scene/models.js`](../scene/models.js)): the
 enclosure, the PiPER cell, cabinets, the vacuum, monitors, PC towers and so on. The other 260 are new parametric

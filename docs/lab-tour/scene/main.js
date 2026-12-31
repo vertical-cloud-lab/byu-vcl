@@ -201,7 +201,7 @@ function legendHTML() {
   return used.map((a) => `<span style="display:inline-block;width:26px;height:26px;border-radius:13px;background:${areaColor(a)};vertical-align:-3px;margin:0 10px 0 26px"></span>${AREAS[a].name}`).join('');
 }
 
-// ?cam=x,h,y&look=x,h,y&fov=deg (plan metres, h up) renders the same view from any pose, for a close-up of one station
+// ?cam=x,h,y&look=x,h,y&fov=deg (plan meters, h up) renders the same view from any pose, for a close-up of one station
 // (atomizer/README.md); labels=0 leaves out the callouts and titles
 function renderOverview() {
   if (Q.has('cam')) {

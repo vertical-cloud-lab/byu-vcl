@@ -24,7 +24,7 @@ const v2 = (x, y) => new THREE.Vector2(x, y);
 // ------------------------------------------------------------------ the floor at the rePowder, from the refined model
 // The sidecar (../populate/assets/repowder_refined.json, written by ../populate/build_repowder.py from the export at the
 // commit build_assets.py pins) carries Audrey's readings in Mark A's frame: mm, x to the operator's right, y back into
-// the machine, z up. Each builder below draws in that frame turned into the item's (X = x, Y = z, Z = -y, metres), so
+// the machine, z up. Each builder below draws in that frame turned into the item's (X = x, Y = z, Z = -y, meters), so
 // the item stands at Mark A and faces the operator like the machine (facing 'down' = the machine's front to page-down).
 const SIDECARS = new Map();
 function sidecar(url) {

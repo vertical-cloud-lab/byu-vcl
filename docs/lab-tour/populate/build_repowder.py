@@ -30,7 +30,7 @@ SEALED = ['crucible', 'nozzle_holder', 'nozzle', 'nozzle_white', 'graphite_seal'
           'side_insulation', 'top_insulation', 'coil', 'oring', 'sealing_rod', 'rod_adapter', 'holder_arm', 'lever_clevis',
           'lever_pin', 'lift_post', 'thermocouple', 'tc_plug', 'slug0', 'slug1', 'slug2', 'slug3', 'plate', 'connector',
           'upper_sonotrode', 'catch_bowl']
-THIN = 1500            # parts with more triangles than this are simplified, to about a quarter (never under THIN)
+THIN = 2000            # parts with more triangles than this (the hoses, the tower cable) are thinned to about a quarter, never under THIN
 LOOP_SHIFT = 9.0       # mm: the far leg's center from 166 to 175
 
 

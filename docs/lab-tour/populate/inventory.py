@@ -154,7 +154,7 @@ add(g, 'Atomizer enclosure, 17 × 10.3 ft, at least 10.5 ft tall', kind='enclosu
 #   are placed from that face, and the 0.37 m the walk sees between them and the blue cabinet comes back at 5.415.
 # - y 1.15 m: the refined model's back wall, which it assumes from the nearest outlet (F5: 1.15 m back, on the back wall
 #   in photo E5); Audrey couldn't use the wall itself for cords. The parametric model before stood against the wall.
-# The old walk-fit centre was x 3.33 (t0309_B, t0310_B, t0349_B), 0.37 m left of where the box centre is now.
+# The old walk-fit center was x 3.33 (t0309_B, t0310_B, t0349_B), 0.37 m left of where the box center is now.
 MARK_A = (3.685, 1.150)
 SIDECAR = '../populate/assets/repowder_refined.json'
 add(g, 'AMAZEMET rePowder ultrasonic atomizer', glb='repowder_refined.glb', origin=True, x=MARK_A[0], y=MARK_A[1], src='repowder', label=True, seq=-9,
