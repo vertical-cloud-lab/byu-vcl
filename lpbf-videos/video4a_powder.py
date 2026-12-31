@@ -96,9 +96,12 @@ NOTES = [
     "The lift under the container is invented: nothing in the repos, AMAZEMET's documents or DAL's SOPs has one (a "
     "platform on a screw column, on a pair of floor rails; lpbfvid.powdercan.add_lift, sized to stay left of Audrey's "
     "keep-out right of the cone's couplings). It takes the container's weight before arm 1 pulls the "
-    "flange clamp's front half off by the lug on its front (the two halves drawn linked), then lowers it 20 mm off the "
-    "outlet, rolls it 235 mm out to the front, clear of the chamber, and raises it 818 mm (its platform's top to z "
-    "808, where it raised it to before the cup moved down 50 mm onto the measured joint), so one arm can take it off. "
+    "flange clamp's front half off by the lug on its front (the two halves drawn linked), then lowers it 3 mm off the "
+    "joint's centering ring (DAL's figure), rolls it 235 mm out to the front, clear of the chamber, and raises it 801 "
+    "mm (its platform's top to z 808, where it raised it to before the cup moved down 50 mm onto the measured joint), so "
+    "one arm can take it off. Since PR 318's measured model (e80a925) the container hangs 10 mm above the floor, which "
+    "leaves no room for the lift's 10 mm carriage and 12 mm platform under it: the audit's movers check lists the "
+    "container in them as it is lowered, and how the container should come off is for a person to decide. "
     "PR 318 holds the weight with a second arm and a fork instead, which it never animated clear of collisions, and "
     "DAL's SOP has a person hold it (\"heavier than it looks\"). Any lower, and every IK branch at the container puts "
     "arm 1's forearm in its own cabinet; the arm takes it by its valve's lever (PR 318's stand-in for a lifting "
@@ -132,20 +135,26 @@ DOOR_E_Y = -2481.0                           # the page-right doorway, heading 1
 IN_X = 3850.0                                # in through it to here (as video 4b's arm 2)
 BEND_IN = (3000.0, -1700.0)                  # diagonally up between the bench's end and the doser's table
 PIVOT = (2200.0, -1620.0)                    # the aisle below the furnace: the diagonal on to A_AT starts here
-CONT_STOP = (PIVOT[0], PIVOT[1], 0.0)        # and the arm works the container from here, heading 0 (no stop nearer
-                                             # the heat exchanger fits a MiR250 between it and the printer's bench)
+CONT_DY = float(os.environ.get("V4A_CONT_DY", "0"))
+CONT_STOP = (PIVOT[0], PIVOT[1] + CONT_DY, 0.0)   # and the arm works the container from here, heading 0 (no stop
+                                             # nearer the heat exchanger fits a MiR250 between it and the printer's
+                                             # bench)
 TURN_OUT = (2700.0, -1620.0)                 # where it turns to back out through the channel (33 mm off the bench)
 A2_BEND = (3050.0, -1750.0)                  # video 4b's arm 2 path through the channel, backwards
 A1_BACK = (3600.0, -2274.0)
 A1_END = powdercan.A1_END                    # video 4b starts arm 1 here
 LIFT_R = powdercan.LIFT_R                    # the lift's platform under the container (ours: powdercan.add_lift)
-LIFT_DROP = 20.0                             # how far it lowers the container off the outlet
+LIFT_DROP = 3.0                              # how far it lowers the container off the outlet: off the KF joint's
+                                             # centering ring (digital-alloy-lab readings.md, change 2: "the 3 mm drop").
+                                             # It was 20; since PR 318's e80a925 the container's base hangs 10 mm above
+                                             # the floor, so 20 would put it into the floor
 LIFT_OUT = powdercan.LIFT_OUT                # then rolls it out to the front on its rails, clear of the chamber
 LIFT_TOP = 808.0                             # and raises its platform's top to this world z, for the arm: lower, every
                                              # IK branch at the lever puts the forearm in the arm's own cabinet (with
                                              # the lever open it was 60 mm lower; shut, the lever hangs 68 mm lower).
-                                             # It was 768 mm of travel from the cup's old height (the container's base
-                                             # at z 60); since PR 318's e80a925 the base hangs at z 10, so it is 818
+                                             # It was 768 mm of travel after a 20 mm drop from the cup's old height
+                                             # (the container's base at z 60); since PR 318's e80a925 the base hangs at
+                                             # z 10, so it is 801 after the 3 mm drop
 TAKE_YAW = 20.0                              # the lever taken 20 deg off square (from the front right) for the same reason
 CLAMP_PULL = 40.0                            # alloy_atomize.flange_clamp: each half moves 40 mm
 # where the arm takes the valve's lever, on the container's own frame, so it follows the cup down (z 225 at e80a925).
@@ -154,6 +163,11 @@ CLAMP_PULL = 40.0                            # alloy_atomize.flange_clamp: each 
 # lower, the lever's end comes down to z 155 when shut, where every IK branch that follows it puts wrist 1 and the
 # forearm on the floor. LEVER_R mm out keeps the fingers left of the zone and the end higher (z 225 - LEVER_R, shut)
 LEVER_R = float(os.environ.get("V4A_LEVER_R", "36"))
+# the joint move in ends this far in front of the lever, then the tool goes straight in: one joint move all the way
+# swung the fingers through the space under the chamber right of the couplings (4 frames, up to 179 mm in), and from
+# 180 or 260 mm in front the arm folds into its own cabinet to get there. From 150 the planner's branch also keeps the
+# forearm off the MiR when the lever is shut and the clamp's lug taken, 50 mm lower than before (0 of 1931 frames)
+LEVER_VIA = float(os.environ.get("V4A_LEVER_VIA", "150"))
 LEVER_END = tuple(atomizer.CONT_BASE + (LEVER_R, -94.0, 215.0))
 CRADLE2 = powdercan.CRADLE2                  # a second cradle on arm 1's cabinet (MiR-local), for the clean container
 CLEAN_YAW = 40.0                             # turned in it so the arm takes its lever from the cabinet's +x, -y corner
@@ -474,7 +488,7 @@ def main():
     # ======================================================================================== 7. the container
     if mark("the valve shut, the container off by one arm and a lift, a clean one on; out to the printer's bench"):
         return finish()
-    drive([PIVOT], end_heading=0.0, reverse_first=True, speedup=1.8, cam=C_CONT, fov=42.0, hold=0.2)
+    drive([CONT_STOP[:2]], end_heading=0.0, reverse_first=True, speedup=1.8, cam=C_CONT, fov=42.0, hold=0.2)
     # the valve shut first, while the container still hangs on the outlet (PR 318's atom_container step 6, from DAL's
     # SOP: "close the container's valve ('pull down and move')", T2 53:39; shut, it keeps the argon in the container):
     # the lever taken at its end from the front, the fingers across the bar, and pulled down a quarter turn about the
@@ -485,8 +499,10 @@ def main():
     def lever_pose(c):
         return Wk @ lever_m(c) @ np.linalg.inv(Wk) @ lev_g0
     lev_open, lev_shut = AL.LT.close_for_gap(24.8), AL.LT.close_for_gap(12.8)
-    step(1.6, RB.both(rb.joint_to(Tw=lever_pose(0.0) @ T((0, 0, -90))), rb.grip_to(lev_open)), cam=C_CONT_LO,
+    # in from the front: a joint move to LEVER_VIA mm in front of the lever, then straight in (see LEVER_VIA)
+    step(1.2, RB.both(rb.joint_to(Tw=lever_pose(0.0) @ T((0, 0, -LEVER_VIA))), rb.grip_to(lev_open)), cam=C_CONT_LO,
          fov=40.0, hold=0.05)
+    step(0.6, rb.line_to(lever_pose(0.0) @ T((0, 0, -90))))
     step(0.7, rb.line_to(lever_pose(0.0)))
     G(lev_shut, 0.3)
     rb.events.append((sc.n, "grasp", LEV, CAN))
@@ -530,7 +546,7 @@ def main():
     step(1.3, rb.joint_to(q1=robots.PARK))
 
     # the lift lowers it off the outlet, rolls it out to the front, clear of the chamber, and raises it to the arm
-    lift_up = LIFT_TOP - (z0 - LIFT_DROP)           # 818 mm at e80a925 (768 with the cup 50 mm higher)
+    lift_up = LIFT_TOP - (z0 - LIFT_DROP)           # 801 mm at e80a925 (768 with the cup 50 mm higher, a 20 mm drop)
 
     def lower(u):
         dz = LIFT_DROP * u
