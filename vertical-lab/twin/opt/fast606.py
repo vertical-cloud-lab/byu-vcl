@@ -39,8 +39,8 @@ operations differs. GPyTorch centers each kernel block on the mean of its first 
 (``(nb q) x n_train`` by ``n_train x r`` per draw, rather than one training-sized matrix broadcast over the
 candidates), so a value also moves in the last bits with the other candidates of its call. Measured at day 359
 (slow606.md): on 16 designs the log acquisition differs from BoTorch's by at most 2.6e-12 at 8 a call and 2.4e-11 at
-64 a call (values -54 to -68: under 4e-13 relative), and the 12 picks of four decisions were the same designs, bit for
-bit, as the run's own without the cuts.
+64 a call (values -54 to -68: under 4e-13 relative), and the 15 picks of five decisions were the same designs, bit for
+bit, as the run's own without the cuts (slow606.md section 4; this said 12 of four until review 2).
 
 Two pieces inside it are exact reuse (bit-identical to the same computation done the long way): the base samples,
 which BoTorch expands over the candidates, are reshaped once per acquisition; and **the MAP models' rows are solved

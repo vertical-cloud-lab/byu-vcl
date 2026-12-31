@@ -50,7 +50,8 @@ later dispatch restores, skips or carries on each run whatever pack it lands in.
 **CPU-hours.** Each job's estimate is the pilot's measured CPU to that day for the same (lab, planner), mean and largest
 of 8 seeds (``PILOT_CPU_H``, from ``results/runs/*/NAME.mem.jsonl.xz``), with the noise fixes assumed to cost the same;
 the new arms' are the plan's estimates (``plan/costs606.md``). The pilot's runs were unpinned in effect and uncut, so
-these are the estimates for ``pin=off``; fast606's cuts only lower them (by how much, the ``cutcheck`` runs measure).
+these are the estimates for ``pin=off``; fast606's cuts should lower the slow planners' late days a lot, though a short
+run can cost a little more with them (review 2; by how much over a year, the ``cutcheck`` runs measure).
 With ``pin=portable``, multiply by ``PIN_FACTOR`` (the conventional lab measured on this session's runner, stage0/pin/;
 the automated lab's from slow606.md's matrix products).
 """
@@ -276,8 +277,8 @@ def main(argv):
         print(f"| **all** | **{tot[0]}** | **{tot[1]}** | **{tot[2]:.1f}** | **{tot[3]:.1f}** |")
         pa = sum((j["cpu_h"] or 0.0) * PIN_FACTOR[j["lab"]] for j in J)
         pb = sum((j["cpu_h_max"] or 0.0) * PIN_FACTOR[j["lab"]] for j in J)
-        print(f"\nFor ``pin=off`` (the default), at the pilot's speed of one run a core; fast606's cuts only lower "
-              f"these. With ``pin=portable``, about {pa:.0f} to {pb:.0f} CPU-h (the automated lab's runs about "
+        print(f"\nFor ``pin=off`` (the default), at the pilot's speed of one run a core; fast606's cuts should lower "
+              f"these (the slow planners' late days most). With ``pin=portable``, about {pa:.0f} to {pb:.0f} CPU-h (the automated lab's runs about "
               f"{PIN_FACTOR['vertical']:g} times as costly, the conventional lab's the same).")
         if kv.get("runs"):
             print("\n| Run | Group | Lab | Planner | Seed | Days | Options | CPU-h (mean / largest) |\n|---|---|---|---|---|---|---|---|")

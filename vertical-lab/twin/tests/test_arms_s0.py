@@ -1,5 +1,5 @@
 """PR 606 stage 0: the new arms, the sealed view and the CALPHAD screen switch (``twin/opt/arms_s0.py``), and the
-funnel's proxy not taken from the truth (``twin/policies.py``: ``proxy_factors``, ``mis_proxy``). Each test runs in
+funnel's proxy, no longer the truth's exact coefficients (``twin/policies.py``: ``proxy_factors``, ``mis_proxy``). Each test runs in
 seconds; no twin is run. Run this file in its own process: ``install`` patches the engine for the rest of it.
 Everything is simulated."""
 import pickle
@@ -307,3 +307,25 @@ def test_sealed_lazy_design_maps():
     del arms_s0._LABS[tok]
     c2 = pickle.loads(ckpt6.dumps(c))
     assert arms_s0._LABS[tok] is c2 and c2._vd._tok == tok
+
+
+def test_observed_reads_the_nine_cubes_when_fixed():
+    """Review 2, finding 8: a planner whose noise mode is "fixed" judges a build crack-free on its nine-cube mean (as
+    the lab's pass does), "pilot" on the bars cube alone. One build: the bars cube reads 0.0 cracks per mm^2, the
+    other eight 0.2 (mean 0.178, above the 0.05 rule)."""
+    from twin.opt import noisefix606 as NF
+    from twin.opt import policies2 as P2
+    comp = {"Al": 96.0, "Mg": 4.0}
+    cubes = [dict(rel_density=0.998, crack_density=0.0 if i == 0 else 0.2) for i in range(9)]
+    v = dict(tests=[dict(build="b1", design="d1", measured=dict(ys_MPa=300.0, el_pct=10.0))],
+             builds=dict(b1=dict(measured=cubes, bars_at=0)), designs=dict(d1=comp))
+    assert NF.nine_cubes(v["builds"]["b1"])["mean"] > 0.05
+    got = {}
+    for mode in ("pilot", "fixed"):
+        obj = P2.Base2.__new__(P2.Base2)
+        obj.al, obj.noise_mode = True, mode
+        got[mode] = P2.Base2.observed(obj, v)[0][1]
+    ok = P1.al_obs_utility(300.0, 10.0, comp, 0.998, True)
+    bad = P1.al_obs_utility(300.0, 10.0, comp, 0.998, False)
+    assert ok != bad
+    assert got["pilot"] == ok and got["fixed"] == bad

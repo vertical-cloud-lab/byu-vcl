@@ -13,6 +13,13 @@ is not run ([below](#not-run-the-authors-pkgfn): 850-2,700 CPU-hours, ORC). Figu
 
 **In brief.**
 
+- **Spend to T90, the plan's primary measure for this level (plan section 6), separates methods only where some
+  reach it.** By $100k, Ax reaches T90 (90 % of the optimum) in 0, 6 and 10 of 20 seeds at κ = 0, 0.5 and 1;
+  uniform random, feasible-only random and the researcher-led method in at most 1 of 20 at any κ. At κ = 1 that
+  puts each of the three $14.8k behind Ax in restricted mean spend (90 % interval 6.9 to 22.8; p = 0.002). At
+  κ = 0 almost every run counts as a miss at $100k, so the measure says nothing there. B at $100k, the talk's
+  measure, is the companion in the rest of this summary. (Added on 2026-12-31 after review 2: this summary first
+  led with B.)
 - **The benchmark is the talk's problem exactly:** uniform random repeats PR 656's 44 runs and the talk's 20 purchase
   for purchase, and standard BO (Ax, 20 seeds at each κ) ends close to PR 656's: 64, 74 and 83 % of the optimum at
   $100k at κ = 0, 0.5 and 1, against PR 656's 57, 73 and 82 % (12, 12 and 20 seeds).
@@ -20,7 +27,7 @@ is not run ([below](#not-run-the-authors-pkgfn): 850-2,700 CPU-hours, ORC). Figu
   in PR 656, scored by this level's rules, put BOFN with reuse ahead of Ax at every κ (by 8.8 points at $100k at
   κ = 1, 20 seeds, p = 0.044; by 17.6 and 34.6 at κ = 0.5 and 0, 8-9 seeds). The workflow's 20 paired seeds at every
   κ decide it.
-- **Against Ax, 20 paired seeds (pre-registered):** uniform random ends 27, 21 and 15 points behind at κ = 0, 0.5 and
+- **Against Ax, 20 paired seeds (comparisons planned before the runs; see the rules below):** uniform random ends 27, 21 and 15 points behind at κ = 0, 0.5 and
   1 (every p < 0.01); feasible-only random 11, 24 and 31 behind; the researcher-led method is level at κ = 0 (+1.6,
   p = 0.76) after leading by 42 points at $25k, and 11 and 26 behind at κ = 0.5 and 1.
 - **Both screen-bound methods follow the screen.** Feasible-only random gains 16 points over uniform random when the
@@ -41,9 +48,10 @@ can't see (κ = 0: the screen is exactly right; κ = 1: it misses the full effec
 the same data (CALPHAD on 32 compositions and five alloys made and tested, sunk) and has $100k of new spend. There is
 no noise, so the best alloy found is the best true value.
 
-## Rules fixed before the results
+## Rules set before the results
 
-Written into [`analyze_msnt606.py`](analyze_msnt606.py) before it first ran, and not changed after:
+Written into [`analyze_msnt606.py`](analyze_msnt606.py) before it first ran, and not changed after. The script was
+committed with the results (commit `110e185`), so the order can't be checked from the history (review 2):
 
 1. *B*, the measure: the true objective of the best alloy printed and tensile-tested so far, as a percentage of each
    κ's known optimum ([`optimum606.json`](optimum606.json): 0.4848, 0.5307 and 0.6937 at κ = 0, 0.5 and 1, the
@@ -71,6 +79,10 @@ Two things were not blind, and are said here so they can be weighed:
   screen passes and works through known screen-passing systems first, as round 6g's `expert` does. It was written to
   fix that fault, not tuned on results, but it was adopted after they were seen. Only the revision's runs are kept.
 - **T80 and T90 were chosen after reading the PRs' tables** (rule 3), though before any model-based run here.
+
+**Nothing here tests the planners for truth reads.** As in the PRs' code, every planner is handed the truth object
+with its starting data (`initial()`), and none reads it to decide (checked by reading, review 2); unlike the
+twin, this level has no test that would fail if one did.
 
 ## Methods and where each stands
 
@@ -134,7 +146,7 @@ B, the best alloy tested so far, as % of the optimum: mean over seeds (90 % t-in
 
 Full tables (spend to T80 and T90, every κ) are in [`analysis/tables.md`](analysis/tables.md).
 
-**Paired against standard BO (Ax), the pre-registered comparison.** There are 20 pairs at every κ for uniform
+**Paired against standard BO (Ax), the planned comparison.** There are 20 pairs at every κ for uniform
 random, feasible-only random and the researcher-led method, and 11 at κ = 1 for plain EI. Method minus Ax, B at $100k
 in points of the optimum (90 % paired t-interval; share of seeds better / worse; sign-flip p), from
 [`analysis/tables.md`](analysis/tables.md):
@@ -210,20 +222,22 @@ level's 20 paired seeds at every κ are to confirm or not; PR 656 had only 8-12 
 BOFN without reuse in the library version. The pKGFN stand-in (PR 652, 20 seeds at κ = 1) starts faster than Ax
 (16.1 points ahead at $25k; 8.0 to 24.3) and ends level (1.7 at $100k; -6.6 to 9.9; p = 0.73). Tiered screening is
 17.3 points behind Ax at κ = 1 (p = 0.002) and 21.7 ahead at κ = 0 (12 pairs; p = 0.044), where its screen is right:
-PR 652 showed the screen caps it at 63.5 % of the optimum at κ = 1 (82.1 % at κ = 0.5, 87.3 % at κ = 0).
+PR 652 showed its shortlist caps it at 63.5 % of the optimum at κ = 1 (82.1 % at κ = 0.5, 87.3 % at κ = 0). The
+best design the screen itself passes reaches 70.3, 90.7 and 99.2 % ([`analysis/screen_cap606.txt`](analysis/screen_cap606.txt);
+corrected 2026-12-31, review 2: this report and the plan had given 63.5 % as the screen's cap).
 
-**The new methods.** Their pairing with Ax is above. One more pairing, exploratory and not pre-registered, is with
+**The new methods.** Their pairing with Ax is above. One more pairing, exploratory and not planned, is with
 uniform random on the same seeds and starting data (20 pairs; B at $100k, points of the optimum, 90 % paired
 t-interval, sign-flip p):
 
 | Method minus uniform random | κ = 0 | κ = 0.5 | κ = 1 |
 |---|---|---|---|
-| Feasible-only random | +16.4 (5.9 to 27.0), p = 0.014 | -2.3 (-12.3 to 7.7), p = 0.7 | -16.3 (-22.3 to -10.3), worse on 20 of 20, p = 0.0001 |
+| Feasible-only random | +16.4 (5.9 to 27.0), p = 0.014 | -2.3 (-12.3 to 7.7), p = 0.7 | -16.3 (-22.3 to -10.3), worse on 14 of 20 and tied on 6, p = 0.0001 |
 | Researcher-led | +28.8 (18.1 to 39.5), better on 18 of 20, p = 0.0002 | +10.0 (-0.6 to 20.7), p = 0.12 | -11.5 (-18.9 to -4.1), p = 0.012 |
 
 Both follow the screen. Restricting random search to what the screen passes helps when the screen is right (κ = 0)
 and costs 16 points when it misses the nucleant's effect (κ = 1), where the best alloys are among those it rejects:
-the same cap PR 652 measured for tiered screening. The researcher-led method is the fastest starter when the screen
+the screen's own cap (the best design it passes reaches 70.3 % of the optimum at κ = 1). The researcher-led method is the fastest starter when the screen
 is right: at $25k it is 42.2 points ahead of Ax at κ = 0 (34.6 to 49.8) and level with PR 656's runs of BOFN with reuse
 on the same seeds (+4.7; -7.2 to 16.6; 9 pairs), but by $100k Ax has caught up (+1.6) and those BOFN runs are 31.5
 points ahead (9 of 9). At κ = 1 it ends below uniform random. SAASBO, with one seed per κ, ended at 71, 83 and 62 % of the optimum, 10,

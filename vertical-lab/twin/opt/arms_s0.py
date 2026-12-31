@@ -8,9 +8,11 @@ sections 2, 4, 5 and 9).
 
 * ``tiered``: the CALPHAD funnel as round 3 runs it on the asynchronous engine (``policies3.Tiered3``: 256 designs
   screened at once on the open node, the passing ones made best first, then the next 24 down the ranking), ranking by a
-  proxy **not taken from the truth**: ``policies.mis_proxy`` with ``policies.proxy_factors(seed)``, round 2's
-  ``tiered_mis`` error (every strengthening coefficient, aluminum's and copper's, off by its own lognormal factor, sigma
-  0.4, drawn per seed from a stream of its own). The plain funnel's proxy held the hidden truth's own coefficients
+  proxy **no longer the truth's exact coefficients**: ``policies.mis_proxy`` with ``policies.proxy_factors(seed)``,
+  round 2's ``tiered_mis`` error (every strengthening coefficient, aluminum's and copper's, off by its own lognormal
+  factor, sigma 0.4, drawn per seed from a stream of its own). It is still centered on the truth (median factor 1, the
+  truth's functional form, unperturbed penalties): it ranks designs almost as the truth's coefficients do (median
+  Spearman 0.96; review 2, stage0/review/proxy_corr_s0.txt), a prior no other method gets (plan606.md section 5). The plain funnel's proxy held the hidden truth's own coefficients
   (aluminum: ``truth_al.H_SS``; copper: 14 MPa per wt% Al, 2.6 Ni, 6 Mn). The screened designs are the old funnel's,
   draw for draw; only the order they are made in moves. The old funnel stays reachable as ``tiered_truthproxy`` (the
   engine's own ``Tiered3``, unchanged), for reproducing old rows; without ``install`` the engine's name ``tiered`` is
@@ -259,7 +261,7 @@ def _tiered(key, seed, fixed=True):
     if not fixed:
         return P3.Async(P3.Tiered3(key, seed), "tiered_truthproxy")      # the engine's funnel, unchanged
     inner = _tiered_cls()(key, seed)
-    inner.proxy_f = P1.proxy_factors(seed)                # the proxy not taken from the truth (policies.mis_proxy)
+    inner.proxy_f = P1.proxy_factors(seed)                # the truth's coefficients with error (policies.mis_proxy)
     return P3.Async(inner, "tiered")
 
 
@@ -487,6 +489,8 @@ def _engine_fixes():
     from twin import round6c as R6C
     if not hasattr(R6C, "bisect"):
         R6C.bisect = bisect
+    from twin.opt import bo7 as B7
+    B7.SAAS_SEEDED = True                 # saasbo7's NUTS chains get their own keys (bo7.SAAS_SEEDED; review 2)
 
 
 def installed() -> dict:

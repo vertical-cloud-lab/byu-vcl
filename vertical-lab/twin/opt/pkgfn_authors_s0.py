@@ -119,6 +119,9 @@ from botorch.utils.objective import apply_constraints  # noqa: E402
 
 GROUPS = ("C", "P", "R", "T")
 UNAVAILABLE = 1e15                 # a group with no action: a cost above any budget (the authors' budget check skips it)
+C_FLOOR_USD = 1.0                  # the CALPHAD step's least cost: the engine prices the open node at $0, and the
+#                                    authors divide each value by its cost, so $0 would make it win every time
+#                                    (review 2, finding 7); $1 is what the frozen check used
 EFFORT = os.environ.get("PKGFN_EFFORT", "reduced")
 PRESETS = {"authors": {}, "reduced": {"kg": (2, 16), "ts": (10, 100)}}
 INIT_CHUNK = int(os.environ.get("PKGFN_INIT_CHUNK", 8))
@@ -489,7 +492,8 @@ class PKGFNAuthors(BF.BOFN7):
         cost = AO.CostModel.from_view(self, v, dom, self.opt_rng)
         inv = self._inventory(v, N, inflight, acts)
         # node costs: the group's cost on its first node, 0 on the others (the authors sum a group's node costs)
-        gcost = {"C": float(v["estimate"](dict(kind="sim_open", design=dict(self.proc0)))) if self._est_ok(v) else 1.0}
+        gcost = {"C": max(C_FLOOR_USD, float(v["estimate"](dict(kind="sim_open", design=dict(self.proc0))))
+                          if self._est_ok(v) else 1.0)}
         Zp = [dom.from_design(dict(dict(zip(self.space.elements, k)), **self.proc0)) for k in inv["P"][1]]
         gcost["P"] = float(np.median(cost(np.array(Zp)))) if Zp else UNAVAILABLE
         gcost["R"] = BF.REUSE_USD if (self.al and inv["R"][0]) else UNAVAILABLE

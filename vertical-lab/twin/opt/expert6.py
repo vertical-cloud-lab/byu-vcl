@@ -258,6 +258,9 @@ class Expert(P2.Heuristic):
         if not self._bound:
             raise RuntimeError("the expert planner runs in round 6g's twin (opts r6g), which binds its meeting window "
                                "and its CALPHAD model")
+        if not hasattr(self, "noise_mode"):        # stage 0: the noise mode, read once and kept (bo7's rule), so
+            from twin.opt import noisefix606 as NF  # ``observed`` judges crack-free as the lab's pass does
+            self.noise_mode = NF.MODE
         self.advance2(v)
         acts = self.take(n)
         now = v["now_h"]

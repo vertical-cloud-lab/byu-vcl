@@ -49,9 +49,11 @@ figures are drawn from the pilot's runs by [`mock606.py`](mock606.py).
   beyond year 1 in the automated lab, and the authors' pKGFN in the automated lab, about 730 CPU-hours a run for one
   year.
 - **Stage 0 and the MS&T level** (approved 2026-12-30, run 2026-12-31, section 9): the planners now use the noise
-  fixes inside their own choices; no planner can read the truth (a test fails if one can); the new methods are in; a
-  speed cut makes the slowest planner's late decisions about 27 times cheaper with the same picks; and the pilot's
-  stuck run is finished. The rest runs on hosted runners from two workflow files, with their inputs given below.
+  fixes inside their own choices; a test fails if a planner holds the truth or calls it while deciding (section 9
+  says what it can't see); the new methods are in; a speed cut makes the slowest planner's late decisions many times
+  cheaper (about 27 times at day 359, against an estimate of the uncut decision) and kept every pick it was checked
+  on; and the pilot's stuck run is running again with the cut (by 03:30 UTC at day 361.7 of 365, every decision the pilot had logged the same picks). The rest runs on hosted runners from two workflow files, with their
+  inputs given below. An independent review's findings, and what changed for them, are in section 9.
 
 ## 1. What it asks, at two levels
 
@@ -78,8 +80,8 @@ one part of standard BO; it is reported apart from the methods.
 | Method | Role | MS&T level | Twin arm | Ready? | Notes |
 |---|---|---|---|---|---|
 | Uniform random | baseline | `random` | `random_uniform` | yes | |
-| Feasible-only random | baseline | random among the designs the CALPHAD screen passes (the problem has no other way to fail) | `random_filtered` (draws kept only if the planner's own models give P(made), P(density bar) and P(crack-free) ≥ 0.5) | twin yes; MS&T new, a few lines | the two levels' versions differ, since only the twin has failures to filter |
-| Tiered CALPHAD screening | baseline | `tiered_lib.py` (PR 656) | `tiered` | needs a round 8 check | **fix first:** the plain funnel's copper proxy reads the truth's own coefficients (`twin/policies.py`, `TieredMis`'s docstring). Use a proxy not taken from the truth (`tiered_mis`'s lognormal error, or published coefficients) |
+| Feasible-only random | baseline | random among the designs the CALPHAD screen passes (the only check before building; density also depends on laser settings the screen doesn't see) | `random_filtered` (draws kept only if the planner's own models give P(made), P(density bar) and P(crack-free) ≥ 0.5) | twin yes; MS&T new, a few lines | the two levels' versions differ, since only the twin has failures to filter |
+| Tiered CALPHAD screening | baseline | `tiered_lib.py` (PR 656) | `tiered` | needs a round 8 check | **fix first:** the plain funnel's copper proxy reads the truth's own coefficients (`twin/policies.py`, `TieredMis`'s docstring). Use a proxy not taken from the truth (`tiered_mis`'s lognormal error, or published coefficients). *2026-12-31:* stage 0 took the lognormal error, which is still centered on the truth (review 2; section 5's differences and decision 10) |
 | Researcher-led campaign | baseline | new: one factor at a time from the best known alloy, with the screen (round 6g's rules without time) | `expert` (round 6g: known systems first, one factor at a time, the screen, batches at the weekly meeting, `decide_h` hours a composition) | needs a round 8 check | its decision time is the lab's; see section 3 |
 | Standard BO | **primary** | Ax (`ax_standard_bo.py`, PR 656) | `gpbo7` | yes | always kept |
 | Standard BO, calibrated | ablation | not applicable (no noise to calibrate) | `gpbo7_cal` (fully Bayesian porosity) | yes | |
@@ -176,11 +178,15 @@ Mock-up from the pilot (the AI-planned column only; the pilot ran no researcher-
 ## 4. The screen right, half right and wrong
 
 - **MS&T level:** κ = 0, 0.5 and 1 already make the screen right, half right and wrong (the truth's freezing range is
-  f(1 − 0.85κ g/(g + 0.12)); the screen sees only f). At κ = 1 the best design the screen passes reaches 63.5 % of the
-  optimum. Every method, 20 seeds at each κ.
+  f(1 − 0.85κ g/(g + 0.12)); the screen sees only f). At κ = 1 the best design the screen passes reaches 70.3 % of the
+  optimum, and the tiered funnel's shortlist 63.5 % (this line said 63.5 % for the screen until review 2 corrected it
+  on 2026-12-31; `../msnt/analysis/screen_cap606.txt`). Every method, 20 seeds at each κ.
 - **Twin:** a new switch for the open CALPHAD node's gate quantities (Kou's index, liquidus, freezing range, β):
   *right*, the truth's own values; *the pilot's node*, as now; *wrong*, a systematic error that fails the truly best
-  region. Stage 0 measures what share of each seed's truly top-decile designs the pilot's node passes, which says
+  region. As built in stage 0 it fails far more than that: it passes none of the designs with positive true utility,
+  in all 16 seed × alloy cells (review 2), so `tiered` and `expert` can make nothing of value under it. That is an
+  extreme case, unlike the MS&T level's κ = 1, where the screen still passes designs at 70 % of the optimum; a milder
+  wrong screen is part of decision 10 in section 11, before stage 5 spends on it. Stage 0 measures what share of each seed's truly top-decile designs the pilot's node passes, which says
   whether it is the "half right" case or needs one made. The screen drives `tiered` and `expert`, and copper's
   liquidus cap in every planner, so the right and wrong cases run for `tiered`, `expert`, `gpbo7` and
   `random_uniform` (the references).
@@ -199,10 +205,15 @@ The same for every method:
 - **thinking time:** section 3's rule;
 - **recommendation:** part 2's rule, for every method at every date;
 - **what nobody sees:** no planner reads the truth, the oracle or a hidden value. The truth is read only to score.
-  Stage 0 adds a test that fails if any planner's inputs hold a truth field, and fixes `tiered`'s copper proxy.
+  Stage 0 adds a test that fails if a planner holds a truth field or calls the truth while deciding (section 9 lists
+  what it can't see), and gives `tiered`'s proxy its own error (below: still centered on the truth).
 
 Differences that remain, stated in every report:
 
+- `tiered` and `pkgfn3_ga` rank designs by a hand-written strength proxy whose coefficients are the truth's own, each
+  off by a lognormal factor drawn per seed (σ 0.4): centered on the truth, it ranks random designs almost as the
+  truth's coefficients do (median Spearman 0.96; 20 to 22 of the top 24 the same; review 2, 2026-12-31). `pkgfn3_ga`
+  uses it at every decision to choose which designs its network scores. No other method gets this prior;
 - random search and the screen don't learn from the start data;
 - the researchers' time is office hours, the AI's is around the clock;
 - the authors' pKGFN searches with 2 restarts and 16 raw samples, against their 70 and 700;
@@ -406,7 +417,7 @@ previous stage's day-365 checkpoints, so a longer horizon costs only its extra y
 
 | Stage | What | Why it stands alone | CPU-h (recommended) | Where |
 |---|---|---|---|---|
-| **0. Prepare** | Part 2's rule in `confirm606` for every arm, with a test that it reproduces the replay's picks. The noise fixes inside the planners (change 1), checked on the pilot's saved data, and a paired check of old against new. The new arms (`tiered` with a proxy not taken from the truth, `expert`, `bofn7` without reuse, `pkgfn3_ga`, the authors' pKGFN adapter), each checked on round 8's engine. The screen switch, and a measurement of the pilot's node. The no-truth test. The portable pin moved before numpy. Checkpoints at days 120/240/365, and saves inside a day. The slow planners' cost cut, verified | the improved rule can re-score the pilot at once; the leak test and arm checks are needed whatever is run | **approved 2026-12-30**, about 200. Run here about 15; the rest about 150 (from the pilot's CPU; up to 270) in `ci/stage0_606.yml` (*Stage 0, 2026-12-31* below) | hosted |
+| **0. Prepare** | Part 2's rule in `confirm606` for every arm, with a test that it reproduces the replay's picks. The noise fixes inside the planners (change 1), checked on the pilot's saved data, and a paired check of old against new. The new arms (`tiered` with a proxy no longer the truth's exact one, `expert`, `bofn7` without reuse, `pkgfn3_ga`, the authors' pKGFN adapter), each checked on round 8's engine. The screen switch, and a measurement of the pilot's node. The no-truth test. The portable pin moved before numpy. Checkpoints at days 120/240/365, and saves inside a day. The slow planners' cost cut, verified | the improved rule can re-score the pilot at once; the leak test and arm checks are needed whatever is run | **approved 2026-12-30**, about 200. Run here about 15; the rest about 150 (from the pilot's CPU; up to 270) in `ci/stage0_606.yml` (*Stage 0, 2026-12-31* below) | hosted |
 | **1. MS&T level** | Every method that runs there, 20 seeds, κ = 0, 0.5 and 1, $100k: the talk's figure with paired intervals | the like-for-like successor of the talk's figure, in a day | **approved 2026-12-30 without the authors' pKGFN**, about 85. Run here about 6; the rest about 53 in `ci/msnt606.yml`. The authors' pKGFN about 1,740 (850–2,700), not approved | hosted; the authors' pKGFN on ORC |
 | **2. Twin, year 1** | Both labs, every method but the authors' pKGFN in the automated lab, 16 seeds; 2b: 16 more seeds in the conventional lab; 2c: 16 more automated seeds for the four methods in the main comparisons (sections 6 and 7, changed on 2026-12-31) | the main twin comparisons, and the four-way at day 365 | **4,076** (2: 3,338; 2b: 288; 2c: 450), from the pilot's CPU, unpinned and without the speed cut (re-priced on 2026-12-31) | hosted 754, ORC 3,323 |
 | **3. Conventional lab to year 5** | Every method but the authors' pKGFN to day 1,826, the ablations to day 1,095 | the conventional lab's own answer, and the four-way on days to target | 9,490 | mostly ORC |
@@ -430,7 +441,8 @@ change is the 32 automated seeds for the main comparisons (2c, +450). Three thin
 counted yet:
 
 - **The speed cut** (`fast=1`, *Cutting the slow planners' cost* below) makes a `gpbo7`-family decision at the
-  automated lab's year end about 27 times cheaper with the same picks. Most of automated `gpbo7_cal`'s and SAASBO's
+  automated lab's year end many times cheaper (about 27 times in the decision timed, against an estimate of the uncut
+  one) and kept every pick it was checked on, though mostly on small data. Most of automated `gpbo7_cal`'s and SAASBO's
   CPU is in their last 65 days, so their year-1 runs (33 and an estimated 67 CPU-h each, most of stage 2's ORC share)
   could fall several-fold. Stage 0's `cutcheck` group measures it over a whole run before any price counts on it.
 - **The pin.** These prices are unpinned (the pilot's pin took no effect). A conventional-lab run costs the same
@@ -456,10 +468,10 @@ session did on its own runner, and what is left for [`ci/stage0_606.yml`](../../
 | The noise fixes inside the planners (change 1), the pilot's version kept as an ablation | done; smoke runs of `gpbo7` (both labs), `bofn7`, `random_filtered`, `gpbo7_cal` and `saasbo7` (conventional) ran clean, and each decision log shows the new noise handling | section 2; `twin/opt/noisefix606.py`; [`../stage0/smoke/`](../stage0/smoke/) |
 | The new models on the pilot's saved data, 30 days ahead, against the truth | done (below) | [`../stage0/models/models_s0.md`](../stage0/models/models_s0.md) |
 | The paired check of old against new | in the workflow: every model-based planner in the conventional lab, 8 seeds; the automated lab's `gpbo7`, `gpbo7_score`, `gpbo7_ei` and `random_filtered` for a year and `gpbo7_cal` and `bofn7` to day 240, 4 seeds | [`../stage0/jobs_s0.py`](../stage0/jobs_s0.py), [`../stage0/paired_s0.py`](../stage0/paired_s0.py) |
-| `tiered`'s copper proxy no longer from the truth, and a test that fails if any planner can read a truth field | done: the proxy has its own error (lognormal, sigma 0.4, its own seed stream; the old one stays as `tiered_truthproxy`); planners see a sealed view; the test fails on the old code and passes on the new (its three slow cases are in the workflow's tests job) | `twin/opt/arms_s0.py`, `twin/policies.py`, `twin/tests/test_no_truth.py`, [`../stage0/arms/`](../stage0/arms/) |
+| `tiered`'s copper proxy no longer from the truth, and a test that fails if any planner can read a truth field | **in part.** The proxy is no longer the truth's exact coefficients (the old one stays as `tiered_truthproxy`), but each coefficient is the truth's times a lognormal factor (σ 0.4, its own seed stream), so it is centered on the truth and ranks designs almost as the truth's coefficients do (median Spearman 0.96; review 2, [`proxy_corr_s0.txt`](../stage0/review/proxy_corr_s0.txt)). A proxy independent of the truth is decision 10. Planners see a sealed view. The test fails on the old code. On the new, the model-based arms' decisions on an informative aluminum view: 7 of 10 passed, and the other 3 failed on two faults since fixed (the test's scan crashed on JAX arrays; the pKGFN adapter divided by a $0 cost) and are being rerun, as is every arm's six-day campaign. It checks what a planner holds and which truth methods it calls while deciding. It can't see a planner read the hidden records' data directly while deciding, or module-level state imported on purpose (`arms_s0._LABS` reaches the campaign); no planner does either, checked by reading (review 2) | `twin/opt/arms_s0.py`, `twin/policies.py`, `twin/tests/test_no_truth.py`, [`../stage0/arms/`](../stage0/arms/) |
 | The new arms on round 8's engine, with short smoke runs | done: `tiered`, `expert`, `bofn7_noreuse`, `pkgfn3_ga`, 23 tests; short conventional smoke runs (their gates hold the planners back from a model decision in a short run); a year of each in the workflow's `new_arms` | `twin/opt/arms_s0.py`, `twin/tests/test_arms_s0.py` |
 | The authors' pKGFN adapter, tested on a few decisions | done, on frozen decisions only; not campaign-ready (it raises unless `PKGFN_AUTHORS_TRY=1`) and not scheduled | `twin/opt/pkgfn_authors_s0.py`, `twin/opt/vendor_pkgfn/` (frazier-lab/partial_kgfn at `501924b`, MIT) |
-| The screen switch, and the share of the truly best designs the pilot's node passes | done: of the truly best tenth of designs, the pilot's node passes 80 % in aluminum (60–90 % over seeds) and 95 % in copper (86–100 %); right 100 % and 99 %, half 50 % and 50 %, wrong 0 % | [`../stage0/arms/screen_s0.md`](../stage0/arms/screen_s0.md), [`half_s0.md`](../stage0/arms/half_s0.md) |
+| The screen switch, and the share of the truly best designs the pilot's node passes | done: of the truly best tenth of designs, the pilot's node passes 80 % in aluminum (60–90 % over seeds) and 95 % in copper (86–100 %); right 100 % and 99 %; half 50 % and 50 % (by construction: its factor was fitted to give 50 % on these samples); wrong 0 %, and none of the designs with any positive true utility (an extreme case; section 4) | [`../stage0/arms/screen_s0.md`](../stage0/arms/screen_s0.md), [`half_s0.md`](../stage0/arms/half_s0.md) |
 | The portable pin before numpy | done (not with `legacy=1`); its cost measured (above) | `pilot606.py`, [`../stage0/pin/`](../stage0/pin/) |
 | Checkpoints at days 120, 240 and 365; saves inside a day; an hourly save | done; a run stopped at day 112.5 and carried on, and one saved 13 times, each match the unbroken run bit for bit | `pilot606.py`, [`../stage0/cmp_inday_s0.txt`](../stage0/cmp_inday_s0.txt), [`../stage0/savetest/`](../stage0/savetest/) |
 | The slow planners' cost: profile, then the cuts that keep the picks | done (above) | [`../stage0/slow/`](../stage0/slow/), `twin/opt/fast606.py` |
@@ -467,12 +479,15 @@ session did on its own runner, and what is left for [`ci/stage0_606.yml`](../../
 | An independent review of the stage-0 code | done: 11 faults found and fixed before any hosted run, among them a crash the finish job would have hit at its first decision and the workflow's Python set-up | [`../stage0/review/review1_s0.md`](../stage0/review/review1_s0.md) |
 
 **The new models on the pilot's saved data.** Each model was refitted at days 150, 240 and 330 of the pilot's runs and asked about the
-builds that came back in the next 30 days, judged against the truth. In the automated lab (1,252 held-out builds so
-far; seeds 0-3), the pilot's planners' crack model, the latent probability from the bars cube, said a build would be
-crack-free with probability 0.998 or more for 479 builds, of which 73 % were; its Brier score was 0.263 and its 90 %
-intervals held the truth 57 % of the time. Stage 0's model (V2 + V3 with a new build's scatter, V1) scored 0.166, held
-the truth 88 % of the time, and of the 46 builds it put at 0.998 or more, 96 % were crack-free. In the conventional
-lab (1,374 builds, 168 run-dates): 0.241 against 0.179, and coverage 0.66 against 0.79. V1 also fixed the automated
+builds that came back in the next 30 days, judged against the truth. In the automated lab (1,252 held-out builds from
+one seed, seed 1: 6 runs and 17 run-dates; the other automated seeds were not finished), the pilot's planners' crack
+model, the latent probability from the bars cube, put 479 builds in its top bin (0.99 to 1.00, mean 0.998), of which
+73 % were crack-free; its Brier score was 0.263 and its 90 % intervals held the truth 57 % of the time. Stage 0's model
+(V2 + V3 with a new build's scatter, V1) scored 0.166, held the truth 88 % of the time, and of the 46 builds in its top
+bin, 96 % were crack-free. There, the coverage gain is V1's alone: the pilot's model with V1 added holds the truth 92 %
+of the time (Brier 0.210); V2 + V3 add the rest of the Brier gain. In the conventional lab (1,374 builds, 168
+run-dates), where V2 + V3 carry most of the gain: Brier 0.241 against 0.179 (the pilot's model with V1, 0.237), and
+coverage 0.66 against 0.79 (with V1, 0.73). One automated seed is thin evidence (review 2). V1 also fixed the automated
 lab's porosity intervals (coverage 0.76 to 0.96) but hardly the conventional lab's (0.72 to 0.75), an open point:
 the conventional lab's porosity model is still overconfident.
 
@@ -548,14 +563,18 @@ posterior, computed for all 219 baseline rows when the acquisition needs only th
 caches, and scores 64 candidates a call. It is exact in algebra and differs in round-off (about 1e-13 relative). Its
 checks, all passed:
 
-- 15 of 15 picks the same designs on saved day-359 states, bit for bit; a decision 27 times cheaper (4,837 to 178 CPU s);
+- 15 of 15 picks the same designs on saved day-359 states, bit for bit; a decision about 27 times cheaper (178 CPU s
+  measured, against 4,837 estimated for the uncut decision on the same runner; slow606.md);
 - the pilot's own run carried on with it from day 358 (`legacy=1 fast=1`): the five decisions the pilot's stuck
   attempts had logged (days 359.17 to 359.33) were the same picks, bit for bit (at one of them the pilot's two attempts,
   on different runners, disagreed with each other, and it matched one), at 194 to 432 s a decision on a loaded runner
   against 2,258 to 4,000;
 - whole runs with and without it: conventional `gpbo7_cal` to day 130, 8 of 8 decisions the same picks and the row
-  identical, at half the decision time; automated `gpbo7` to day 160, 10 of 10 and the row identical
-  ([`../stage0/cut/`](../stage0/cut/));
+  identical, at half the decision time; automated `gpbo7` to day 160, 10 of 10 and the row identical; conventional
+  `saasbo7` to day 130, 8 of 8 and the row identical ([`../stage0/cut/`](../stage0/cut/)). These are small-data
+  decisions (3-row baselines, no new alloy found), so they test the cut's plumbing more than its round-off; changes
+  of this size can flip a pick here (the pin flipped one at a fourth decision), and the cut does not always lower a
+  short run's CPU (automated `gpbo7` to day 160: 746.8 CPU s with it, 680.7 without; review 2);
 - each acquisition checks itself against BoTorch's own path at its first call and falls back if they differ.
 
 Stage 0's `cutcheck` group compares it over a full automated `gpbo7` year and `gpbo7_cal` to day 240 before any
@@ -629,12 +648,22 @@ were approved on 2026-12-30):
    comparison is across seeds anyway; pinned, every row repeats on any CPU, at about 3 times the automated lab's CPU
    (stage 2 about 11,000 instead of 4,100). Stage 0 runs unpinned.
 6. **New:** the speed cut (`fast=1`) for stage 2 and later, once stage 0's `cutcheck` runs confirm it over a full
-   year. It keeps the picks to round-off and could take most of the cost out of the automated lab's slow planners.
+   year. It kept the picks in all 31 decisions it was checked on (5 at day 359, 26 in short runs on small data) and
+   could take most of the cost out of the automated lab's slow planners.
 7. The authors' pKGFN at the MS&T level: all 60 runs (850 to 2,700 CPU-h on ORC) or a 3-seed spot check at κ = 1
    (about 90).
 8. Whether a capped GP may be used past year 1 in the automated lab.
 9. Then each stage's launch, one at a time. This session launched nothing on GitHub: stage 0's and the MS&T level's
    remaining runs wait for their two workflow files to be installed and dispatched.
+10. **New (review 2, 2026-12-31):** two choices about the funnel before stage 1 or 5 counts on it.
+    - *Its strength proxy.* Stage 0's is the truth's own coefficients with lognormal error, so on average it knows the
+      truth, which no other method does. Keep it and state it (as now); or give it published coefficients, which
+      someone would have to choose; or fit it to the start data, a change to the method. Decided before stage 0's
+      workflow is dispatched, either costs nothing extra; after, it means re-running `tiered`'s and `pkgfn3_ga`'s
+      stage-0 runs (at most about 5 CPU-h).
+    - *The wrong screen.* As built it passes nothing of value, so `tiered` and `expert` can't make anything worth
+      having under it and stage 5 would mostly measure that. A milder one, failing about half of the truly best designs
+      as κ = 1 does at the MS&T level, would cost nothing extra to build: `half_s0.py` already finds such factors.
 
 ## 12. In plain language
 
@@ -644,8 +673,10 @@ when the computer screen that filters alloys is wrong. The plan runs every metho
 data and the same rules, on two simulated problems: the simple one from the MS&T talk and the full twin of both labs.
 Since the pilot, the main yardstick is how many days and dollars a method needs to reach a good alloy (90 % of the
 best possible), because by the end of a year the three leading methods all reach about the same alloy. The planners
-now judge their own experiments with the better crack model the pilot's analysis found, and a test makes sure none of
-them can peek at the simulated truth. The preparation stage and the quick MS&T comparison are approved and partly
+now judge their own experiments with the better crack model the pilot's analysis found, and a test checks that none
+of them holds or asks for the simulated truth while deciding. An independent review found that one hand-written rule
+of thumb, used by two of the methods, is still built from the truth's own numbers with some error added; that is now
+said everywhere and is a choice for Sterling. The preparation stage and the quick MS&T comparison are approved and partly
 done; the rest of them is ready to start from two workflow files. The whole benchmark would cost about 19,100
 CPU-hours, mostly on ORC, in stages that are each worth having on their own, and nothing more runs until Sterling
 approves each stage.

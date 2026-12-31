@@ -408,6 +408,11 @@ def censored_model(model, X, bound, sd):
 
 
 # ================================================================================================== the models
+
+SAAS_SEEDED = False     # saasbo7's NUTS key: False, JAX key 0 at every fit (the pilot); True (stage 0's arms_s0.install),
+#                         seed*7919 + n_fit, the fit's own
+
+
 class Fit:
     """One measured quantity's model, refitted at growing intervals and conditioned on new rows in between.
 
@@ -446,7 +451,11 @@ class Fit:
             warnings.simplefilter("ignore")
             if self.kind == "saas":
                 from botorch.fit import fit_fully_bayesian_model_nuts
-                fit_fully_bayesian_model_nuts(m, disable_progbar=True)
+                # NUTS runs in NumPyro, which ignores torch's seed above: without ``seed`` every chain, in every run,
+                # starts from JAX key 0 (the pilot's saasbo7). Stage 0 (``arms_s0.install``) sets SAAS_SEEDED, so each
+                # chain gets this fit's own key, as gpbo7_cal's do (calib606._FitNUTS); review 2, 2026-12-31.
+                kw = dict(seed=int(self.seed * 7919 + self.n_fit) % (1 << 31)) if SAAS_SEEDED else {}
+                fit_fully_bayesian_model_nuts(m, disable_progbar=True, **kw)
             else:
                 from botorch.fit import fit_gpytorch_mll
                 from gpytorch.mlls import ExactMarginalLogLikelihood

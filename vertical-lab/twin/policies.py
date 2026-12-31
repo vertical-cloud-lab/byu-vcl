@@ -189,13 +189,15 @@ class Random(Base):
         return acts[:n]
 
 
-# Stage 0 (PR 606, 2026-12-31): a proxy not taken from the truth. ``Tiered.proxy`` below holds the hidden truth's own
+# Stage 0 (PR 606, 2026-12-31): a proxy not the truth's own. ``Tiered.proxy`` below holds the hidden truth's own
 # coefficients (aluminum: truth_al.H_SS, MPa per wt%^0.75; copper: 14 MPa per wt% Al, 2.6 Ni and 6 Mn, from
 # truth_cu.CuTruth.strength), which no real screen would know. ``mis_proxy`` is TieredMis's proxy (round 2's copper
 # investigation): every strengthening coefficient, aluminum's and copper's, off by its own lognormal factor (sigma 0.4,
 # a factor of 1.5 at one sigma), drawn per seed by ``proxy_factors`` from a stream of its own. A planner with
 # ``proxy_f`` set to ``proxy_factors(seed)`` ranks by it (stage 0's ``tiered`` and ``pkgfn3_ga``,
 # twin/opt/arms_s0.py); one without it (every older arm) ranks as before, so old rows reproduce.
+# Review 2 (2026-12-31): with median factor 1 it is still centered on the truth and ranks designs almost as the truth's
+# coefficients do (median Spearman 0.96, stage0/review/proxy_corr_s0.txt); plan606.md states it as a difference.
 PROXY_SIGMA = 0.4
 PROXY_KEYS = ("Al", "Ni", "Mn", "Mg", "Cu", "Zn", "Si", "Cr", "Li", "Fe", "Ti", "Zr", "Sc", "Er", "Ce", "Sn",
               "ppt_Sc", "ppt_Zr")
@@ -227,7 +229,7 @@ class Tiered(Base):
     N_SCREEN = 256
     KEEP = 24
     sim_kind = "sim_open"           # "sim_tc": screen with Thermo-Calc instead ($10 a call)
-    proxy_f = None                  # stage 0: ``proxy_factors(seed)`` ranks by the proxy not taken from the truth
+    proxy_f = None                  # stage 0: ``proxy_factors(seed)`` ranks by the truth's coefficients with error
 
     def __init__(self, key, seed=0):
         super().__init__(key, seed)

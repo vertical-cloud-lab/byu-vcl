@@ -1063,15 +1063,18 @@ marked in the plan as made after seeing the pilot. Everything is simulated.
   build with part 2's crack model (each build's nine-cube mean, with its own known noise and a learned extra) and
   judges feasibility for a new build's scatter. The pilot's version is the labeled ablation `noise=pilot` (`_pn`).
   Each cube's own print settings are saved in the trace. On the pilot's saved data, 30 days ahead and against the
-  truth, the new crack model is far better calibrated ([`stage0/models/models_s0.md`](stage0/models/models_s0.md)).
+  truth, the new crack model is better calibrated in both labs ([`stage0/models/models_s0.md`](stage0/models/models_s0.md);
+  the automated lab from one seed so far).
 - **Change 2, days and dollars to a fixed target** (plan sections 6 and 7; [`plan/reach/`](plan/reach/)). T90, 90 % of
   each seed's oracle, scored on the truth, misses counted. The seeds were re-estimated: 32 automated seeds for the
   main comparisons' four methods.
-- **Stage 0** ([`stage0/`](stage0/)): part 2's rule in every arm and its replay test; the new arms; the copper proxy no
-  longer from the truth and a test that no planner can read the truth; the screen switch; the pin before numpy;
-  checkpoints and saves inside a day; the slow planners' cost cut (`fast=1`, the same picks at 27 times less CPU a
-  decision on the pilot's stuck day); the pilot's stuck run carried on; an independent review, whose 11 faults were
-  fixed. The rest is [`ci/stage0_606.yml`](../../../../ci/stage0_606.yml): 178 runs, about 146 CPU-h.
+- **Stage 0** ([`stage0/`](stage0/)): part 2's rule in every arm and its replay test; the new arms; the copper proxy
+  no longer the truth's exact coefficients (but still centered on them: review 2) and a test that fails if a planner
+  holds the truth or calls it while deciding; the screen switch; the pin before numpy; checkpoints and saves inside a
+  day; the slow planners' cost cut (`fast=1`: the same picks in all 31 decisions checked, about 27 times less CPU a
+  decision on the pilot's stuck day against an estimate of the uncut one); the pilot's stuck run carried on; two
+  independent reviews, whose faults were fixed or are stated ([`stage0/review/`](stage0/review/)). The rest is
+  [`ci/stage0_606.yml`](../../../../ci/stage0_606.yml): 178 runs, about 146 CPU-h.
 - **The MS&T level** ([`msnt/msnt606.md`](msnt/msnt606.md)): the talk's benchmark with every method, 20 seeds,
   κ = 0, 0.5 and 1. 264 of its 600 runs ran here, plus BOFN with reuse at κ = 1; the rest is
   [`ci/msnt606.yml`](../../../../ci/msnt606.yml), about 53 CPU-h.

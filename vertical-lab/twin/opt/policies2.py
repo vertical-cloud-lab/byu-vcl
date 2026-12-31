@@ -210,13 +210,19 @@ class Base2(P1.Base):
     def observed(self, v):
         rows = []
         if self.al:
+            # stage 0 (noisefix606 V2): a planner whose noise mode is "fixed" judges crack-free on the build's
+            # nine-cube mean, as the lab's own pass does; "pilot" (and every planner saved before stage 0), the bars
+            # cube alone (review 2, finding 8: the researcher-led planner picked its next base on one cube)
+            from twin.opt import noisefix606 as NF
+            nine = NF.fixed(self)
             for t in v["tests"]:
                 B = v["builds"].get(t["build"]) if t["build"] else None
                 m = B["measured"][B["bars_at"]] if B else dict(rel_density=t["measured"].get("rel_density", 0.996),
                                                                 crack_density=0.0)
+                crack = NF.nine_cubes(B)["mean"] if (B and nine) else m["crack_density"]
                 comp = v["designs"][t["design"]]
                 rows.append((t["design"], P1.al_obs_utility(t["measured"]["ys_MPa"], t["measured"]["el_pct"], comp,
-                                                            m["rel_density"], m["crack_density"] < 0.05)))
+                                                            m["rel_density"], crack < 0.05)))
         else:
             for did, D in v["deposits"].items():
                 if D["mode"] == "blown_large" and isinstance(D.get("tensile"), dict) and \

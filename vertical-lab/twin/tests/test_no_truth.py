@@ -157,6 +157,8 @@ class Scan:
             o, p, dpt = stack.pop()
             if id(o) in seen or isinstance(o, LEAF) or dpt > max_depth:
                 continue
+            if type(o).__module__.split(".")[0] in ("jax", "jaxlib"):
+                continue                                     # a JAX array (a NUTS chain's samples): numbers only
             seen.add(id(o))
             n += 1
             if n > self.MAX_NODES:
@@ -206,8 +208,13 @@ class Scan:
                 if isinstance(d, dict):
                     kids += [(x, f"{p}.{k}") for k, x in d.items()]
                 for s in getattr(type(o), "__slots__", ()) or ():
-                    if isinstance(s, str) and hasattr(o, s):
-                        kids.append((getattr(o, s), f"{p}.{s}"))
+                    if not isinstance(s, str) or s in ("__weakref__", "__dict__"):
+                        continue
+                    try:                                     # a slot left empty, or a descriptor of a C type
+                        x = getattr(o, s)
+                    except (AttributeError, TypeError):
+                        continue
+                    kids.append((x, f"{p}.{s}"))
             stack.extend((x, q, dpt + 1) for x, q in kids)
         return self
 

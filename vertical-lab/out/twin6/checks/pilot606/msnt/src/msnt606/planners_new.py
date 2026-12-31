@@ -12,7 +12,9 @@ Three planners are new here, each a few dozen lines:
   random search's own stream (`torch.rand(7)` from a generator seeded 3000 + seed); each draw's composition is
   run on CALPHAD ($10, paid) and kept only if its freezing-range index is at most the screen's 0.25
   (`policies.F_SAFE`), the same criterion tiered screening uses. A kept draw is atomized, printed and tested.
-  The problem has no other way for a design to fail, so this is the whole filter.
+  The screen is the only check a planner can run before building, so this is the whole filter. It is not the
+  only way to fail: density also depends on a window of laser settings the screen doesn't see
+  (`bofn_alloy.py`, node `rho`), so a kept draw can still print poorly (review 2, 2026-12-31).
 * `run_researcher`: one factor at a time, with the screen. The rules are round 6g's `expert` (byu-vcl
   `twin/opt/expert6.py`) without time, inside what the screen passes: known systems first (the tested starting
   alloys the screen passes, then the strongest screen-passing compositions already simulated, ranked as the funnel
@@ -300,8 +302,10 @@ def run_saasbo(kappa, seed, budget=100_000.0, log=print):
         Y = torch.tensor([v for _, v in d.full]).double().unsqueeze(-1)
         torch.manual_seed(100_000 * seed + it)
         gp = SaasFullyBayesianSingleTaskGP(train_X=X, train_Y=Y, outcome_transform=Standardize(m=1))
+        # BoTorch 0.19 samples with NumPyro, which ignores torch's seed and uses its own (default 0, the same key at
+        # every fit and in every seed); pass this fit's own (review 2, finding 9f; seed 0 re-run after the fix)
         fit_fully_bayesian_model_nuts(gp, warmup_steps=SAAS["warmup_steps"], num_samples=SAAS["num_samples"],
-                                      thinning=SAAS["thinning"], disable_progbar=True)
+                                      thinning=SAAS["thinning"], disable_progbar=True, seed=100_000 * seed + it)
         t_fit = time.process_time() - t0
         acq = qLogNoisyExpectedImprovement(model=gp, X_baseline=X, prune_baseline=True)
         x, v = optimize_acqf(acq, bounds=bounds, q=1, num_restarts=SAAS["num_restarts"], raw_samples=SAAS["raw_samples"],

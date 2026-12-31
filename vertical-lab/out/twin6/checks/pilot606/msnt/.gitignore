@@ -1,0 +1,2 @@
+# a run's lock while it runs (run_msnt.py): never commit one, or the workflow skips that run
+logs/.claim_*
