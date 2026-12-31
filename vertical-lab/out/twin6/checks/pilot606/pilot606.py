@@ -73,6 +73,7 @@ HOURS = float(kv.pop("hours", "5.4"))
 # run's state at those days (``NAME.dDAY.ckpt.xz``: resumable checkpoints, the last one the year's end)
 INDAY = kv.pop("inday", "0" if LEGACY else "1") == "1"
 KEEP = tuple(int(x) for x in kv.pop("keep", "").split(",") if x.strip())
+STOP_H = float(kv.pop("stop_h", "nan"))                # tests only: stop (and save) at the first step at this hour
 CONFIRM = kv.pop("confirm", "on") == "on"
 CONF_DAYS = kv.pop("confirm_days", None)               # tests only: e.g. confirm_days=150,160 (aluminum)
 REC_DAYS = kv.pop("rec_days", None)                    # tests only: e.g. rec_days=150,175
@@ -263,6 +264,8 @@ def run_async(self, *aa, **kw):
             return True
         if orig is not None and INDAY and g > g0 and _RUN["stop_at"] is not None and time.time() >= _RUN["stop_at"]:
             return True                                          # inside a simulated day: saved at this hour's step
+        if orig is not None and g > g0 and g >= STOP_H:          # tests: a stop at a given hour (NaN: never)
+            return True
         if orig is not None and RESTARTS < 200 and _mem_high(g):
             _MEM.update(stop=True, day=g / 24.0, vmsize_mb=round(_vmsize_kb() / 1024.0, 1),
                         cap_mb=round(_cap_kb() / 1024.0, 1))
