@@ -28,10 +28,11 @@ numpy, saving inside a simulated day, the kept checkpoints). The groups:
   ``vertical_gpbo7_s0`` and ``vertical_gpbo7_cal_s0_d240`` with the cuts (``_cf``, ``fast=1``) and without (``_nf``,
   ``fast=0``), each pair in one job so that both run on one CPU model, to compare decision by decision and to measure
   the saving on the late days.
-* ``finish`` (only when named: the session is finishing it on its own runner, stage0/finish/):
+* ``finish`` (only when named; not needed: the session finished it on its own runner on 2026-12-31, stage0/finish/):
   the pilot's last run, ``vertical_gpbo7_cal_s6``, carried on from its day-358 checkpoint (the pilot's artifact
   ``pilot606-vertical_gpbo7_cal_s6`` in run 52771220842) exactly as the pilot ran it (``legacy=1``), with stage 0's
-  saving inside a day and fast606's cuts (``inday=1 fast=1``, slow606.md: about 1 CPU-h instead of 12 to 30).
+  saving inside a day and fast606's cuts (``inday=1 fast=1``, slow606.md: about 1 CPU-h instead of 12 to 30). It
+  reached day 365 in about 0.95 CPU-h of new work (its status, last two segments).
 * ``selftest`` (only when named): two 30-day runs, to try the workflow (restore, stop, carry on, skip) for pennies.
 
 **Switches every run gets from the dispatch.** ``fast=1`` (fast606's cuts: exact in algebra, picks kept, slow606.md)

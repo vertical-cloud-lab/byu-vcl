@@ -52,7 +52,7 @@ figures are drawn from the pilot's runs by [`mock606.py`](mock606.py).
   fixes inside their own choices; a test fails if a planner holds the truth or calls it while deciding (section 9
   says what it can't see); the new methods are in; a speed cut makes the slowest planner's late decisions many times
   cheaper (about 27 times at day 359, against an estimate of the uncut decision) and kept every pick it was checked
-  on; and the pilot's stuck run is running again with the cut (by 03:30 UTC at day 361.7 of 365, every decision the pilot had logged the same picks). The rest runs on hosted runners from two workflow files, with their
+  on; and the pilot's stuck run is finished: carried on with the cut, it reached day 365, so the pilot has all 120 runs. The rest runs on hosted runners from two workflow files, with their
   inputs given below. An independent review's findings, and what changed for them, are in section 9.
 
 ## 1. What it asks, at two levels
@@ -478,7 +478,7 @@ session did on its own runner, and what is left for [`ci/stage0_606.yml`](../../
 | The portable pin before numpy | done (not with `legacy=1`); its cost measured (above) | `pilot606.py`, [`../stage0/pin/`](../stage0/pin/) |
 | Checkpoints at days 120, 240 and 365; saves inside a day; an hourly save | done; a run stopped at day 112.5 and carried on, and one saved 13 times, each match the unbroken run bit for bit | `pilot606.py`, [`../stage0/cmp_inday_s0.txt`](../stage0/cmp_inday_s0.txt), [`../stage0/savetest/`](../stage0/savetest/) |
 | The slow planners' cost: profile, then the cuts that keep the picks | done (above) | [`../stage0/slow/`](../stage0/slow/), `twin/opt/fast606.py` |
-| The pilot's `vertical_gpbo7_cal_s6` | running here (since 02:22 UTC): carried on from the pilot's day-358 save with `legacy=1 inday=1 fast=1`; every decision so far the same picks as the pilot's own attempts | [`../stage0/finish/`](../stage0/finish/) |
+| The pilot's `vertical_gpbo7_cal_s6` | **done** (03:45 UTC): carried on from the pilot's day-358 save with `legacy=1 inday=1 fast=1`, it reached day 365 in 13 decisions at 194 to 688 s each (the pilot's: 2,258 to 4,000). Every decision the pilot's attempts had logged came out with the same picks; at the one where its two attempts disagreed, it matched one. The pilot's tables are regenerated with all 120 runs, and one close call changed (`gpbo7_ei`, [`../results/results606.md`](../results/results606.md)) | [`../stage0/finish/`](../stage0/finish/) |
 | An independent review of the stage-0 code | done: 11 faults found and fixed before any hosted run, among them a crash the finish job would have hit at its first decision and the workflow's Python set-up | [`../stage0/review/review1_s0.md`](../stage0/review/review1_s0.md) |
 
 **The new models on the pilot's saved data.** Each model was refitted at days 150, 240 and 330 of the pilot's runs and asked about the
@@ -571,7 +571,7 @@ checks, all passed:
 - the pilot's own run carried on with it from day 358 (`legacy=1 fast=1`): the five decisions the pilot's stuck
   attempts had logged (days 359.17 to 359.33) were the same picks, bit for bit (at one of them the pilot's two attempts,
   on different runners, disagreed with each other, and it matched one), at 194 to 432 s a decision on a loaded runner
-  against 2,258 to 4,000;
+  against 2,258 to 4,000; it went on to day 365 (13 decisions, 194 to 688 s each);
 - whole runs with and without it: conventional `gpbo7_cal` to day 130, 8 of 8 decisions the same picks and the row
   identical, at half the decision time; automated `gpbo7` to day 160, 10 of 10 and the row identical; conventional
   `saasbo7` to day 130, 8 of 8 and the row identical ([`../stage0/cut/`](../stage0/cut/)). These are small-data
