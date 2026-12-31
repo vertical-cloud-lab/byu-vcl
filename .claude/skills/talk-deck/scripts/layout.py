@@ -136,13 +136,15 @@ def title_slide(s):
 
 
 def numbers_slide(s):
-    els = []
-    for i, it in enumerate(items(s.get("onscreen"))):
-        m = re.match(r"([\d,.]+)\s+(.*)", it)
+    """onscreen "42 runs · 97.4 % dense · 10x fewer": each number (with a %, x, × or °C attached) over its label."""
+    els, its = [], items(s.get("onscreen"))
+    cw = (W - 2 * M) / max(1, len(its))
+    for i, it in enumerate(its):
+        m = re.match(r"([~<>≈]?[\d,.]+\s?(?:%|×|x|°C|K)?)\s+(.*)", it)
         num, lab = (m.group(1), m.group(2)) if m else (it, "")
-        x = M + i * 600
-        els.append(text([num], (x, 400, 600, 160), size=120, align="c", valign="b", font="display", name=f"num-{i}"))
-        els.append(text([lab], (x + 40, 580, 520, 130), size=48, align="c", color=INK2, name=f"label-{i}"))
+        x = M + i * cw
+        els.append(text([num], (x, 400, cw, 160), size=120, align="c", valign="b", font="display", name=f"num-{i}"))
+        els.append(text([lab], (x + 20, 580, cw - 40, 130), size=48, align="c", color=INK2, name=f"label-{i}"))
     return els
 
 

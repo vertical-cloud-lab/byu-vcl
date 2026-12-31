@@ -131,6 +131,7 @@
       h = h.replace(/\*\*([^*]*)(\*\*|$)/g, (m, a) => `<b>${a}</b>`);
       h = h.replace(/(^|\s)(@[A-Za-z0-9_+:.-]+)(?=\s|$)/g, (m, sp, at) => `${sp}<span class="mention">${at}</span>`);
       h = h.replace(/…/g, '<span class="cut">…</span>');
+      h = h.replace(/\n/g, "<br>");
       for (const mk of marks) {
         const e = E.esc(mk.text), u = E.p(curT, mk.t0, mk.dur || 0.8);
         if (u > 0 && h.includes(e)) h = h.replace(e, `<span style="background:linear-gradient(transparent 52%, rgba(255,226,122,.95) 52%) no-repeat;background-size:${(u * 100).toFixed(1)}% 100%">${e}</span>`);
@@ -177,11 +178,16 @@
     const frame = document.getElementById("frame");
     const S = { cfg, frame, fns: [], duration: cfg.duration, lazy: [], waits: [] };
     S.on = (fn) => (S.fns.push(fn), fn);
+    // S.late: updaters that place something from where other elements are drawn at t (the hero composer flying to
+    // its card while the camera moves), so they run after every S.on updater, never off last frame's layout.
+    S.late = [];
+    S.onLate = (fn) => (S.late.push(fn), fn);
     // A frame can push promises (e.g. img.decode()) onto S.waits; render then
     // returns a promise the renderer awaits before taking the screenshot.
     S.render = (t) => {
       if (S.lazy.length) { S.lazy.forEach((f) => f()); S.lazy = []; }
       for (const f of S.fns) f(t);
+      for (const f of S.late) f(t);
       if (S.waits.length) { const w = S.waits; S.waits = []; return Promise.all(w); }
     };
 
@@ -208,7 +214,7 @@
     S.thread = E.h("div", "thread", null, S.viewport);
     S.side = E.h("div", "side", null, frame);
     if (S.compact) S.side.style.display = "none";
-    // compact: centre the thread column unless the scene places it (cfg.threadX)
+    // compact: center the thread column unless the scene places it (cfg.threadX)
     if (S.compact) S.viewport.style.left = (cfg.threadX ?? 395) + "px";
     return S;
   };
@@ -226,7 +232,7 @@
   };
 
   // A person's comment, typed live. Options: who, role, avatar, color, when,
-  // text, t0 (typing starts), cps, hero {s, until, dur}, react ("👀"), seed.
+  // text, t0 (typing starts), cps, hero {s, until, dur}, react ("👀 1", if the record has it), btn, seed.
   E.human = (S, o) => {
     const item = E.h("div", "item", null, S.thread);
     const card = E.h("div", "card composer", null, item);
@@ -234,9 +240,11 @@
     const bd = E.h("div", "bd", null, card);
     const txt = E.h("div", "", null, bd);
     const btnrow = E.h("div", "btnrow", null, card);
-    E.h("span", "btn", "Comment", btnrow);
+    E.h("span", "btn", o.btn || "Comment", btnrow);   // o.btn: e.g. "Submit new issue"
     const reacts = E.h("div", "reactions", null, item);
-    const rx = E.h("span", "reaction", o.react || "👀 1", reacts);
+    // o.react: a reaction pill shown after posting (e.g. "👀 1"), only if the record has one
+    const rx = E.h("span", "reaction", o.react || "", reacts);
+    if (!o.react) reacts.style.display = "none";
 
     const targets = [txt];
     let hero = null;
@@ -252,6 +260,16 @@
     const ty = E.typer(targets, o.text, o.t0, o.cps || 22, o.seed || 7, { pauses: o.pauses, marks: o.marks });
     const submit = o.submit ?? ty.end + 0.6;
     item.__submit = submit; item.__typedEnd = ty.end; item.__ty = ty;
+    // The box holds the finished text's height from the start, as a comment box does, so the composer (and the hero
+    // centred on it, and everything under it in the thread) never moves while the text is typed. Measured on the
+    // first frame, after the fonts have loaded (S.lazy runs then).
+    S.lazy.push(() => {
+      for (const el of targets) {
+        el.innerHTML = ty.fmt(o.text) + '<span class="caret"></span>';
+        el.style.minHeight = el.offsetHeight + "px";
+        el.innerHTML = "";
+      }
+    });
 
     S.on((t) => {
       ty.update(t, t < submit);
@@ -264,10 +282,10 @@
     });
 
     if (hero) {
-      // Hero: the composer sits enlarged at frame centre while typing, then
+      // Hero: the composer sits enlarged at frame center while typing, then
       // flies into its real place in the thread.
       const hs = o.hero.s || 1.35, until = o.hero.until ?? submit + 0.4, dur = o.hero.dur || 0.9;
-      S.on((t) => {
+      S.onLate((t) => {
         const r0 = card.getBoundingClientRect(), fr = S.frame.getBoundingClientRect();
         const sc = fr.width / 1920;
         const tx = (r0.left - fr.left) / sc, ty0 = (r0.top - fr.top) / sc;
@@ -312,28 +330,33 @@
 
   // The agent's tracking comment: working spinner + live checklist, then the
   // "finished" line and the answer streaming in.
-  // o: { kind: 'claude'|'copilot', who, when, t0, doneAt, finished, steps:[{text,a,c}],
-  //      answer (html), streamAt, wps, foot }
+  // o: { kind: 'claude'|'copilot' or any name, who, avatar (text or svg), color, working, when, t0, doneAt,
+  //      finished, steps:[{text,a,c}], answer (html), streamAt, wps, foot }
   E.agent = (S, o) => {
     const item = E.h("div", "item", null, S.thread);
     const card = E.h("div", "card", null, item);
     const kind = o.kind || "claude";
-    header(card, { who: o.who || (kind === "claude" ? "claude" : "Copilot"), role: "agent", agent: kind,
-      avatar: E.icon[kind], when: o.when });
+    const who = o.who || (kind === "claude" ? "claude" : kind === "copilot" ? "Copilot" : kind);
+    header(card, { who, role: "agent", agent: E.icon[kind] ? kind : "agent", color: o.color,
+      avatar: o.avatar ?? E.icon[kind] ?? who.slice(0, 1).toUpperCase(), when: o.when });
     const bd = E.h("div", "bd", null, card);
     const status = E.h("div", "status", null, bd);
     const spin = E.h("span", "spin", null, status);
     const stTxt = E.h("span", "", "", status);
-    const working = o.working || (kind === "claude" ? "Claude is working…" : "Copilot is working…");
-    E.h("div", "rule", null, bd);
+    const working = o.working || `${who === "claude" ? "Claude" : who} is working…`;
+    const rule = E.h("div", "rule", null, bd);
+    if (!(o.steps || []).length) rule.style.display = "none";
     const ul = E.h("ul", "check", null, bd);
-    const steps = (o.steps || []).map((s) => {
+    // a step {cut: true, a} is a "…" row marking checklist lines the scene leaves out; it never ticks
+    const rows = (o.steps || []).map((s) => {
+      if (s.cut) return { ...s, li: E.h("li", "cutrow", "…", ul) };
       const li = E.h("li", "", null, ul);
       const box = E.h("span", "box", null, li);
       const tick = E.h("span", "tick", "✓", box);
       E.h("span", "txt", s.text, li);
       return { ...s, li, box, tick };
     });
+    const steps = rows.filter((s) => !s.cut), cuts = rows.filter((s) => s.cut);
     const ans = E.h("div", "answer", o.answer || "", bd);
     const st = E.streamer(ans, o.streamAt ?? o.doneAt + 0.4, o.wps || 14);
     let foot = null;
@@ -362,8 +385,12 @@
         setStyle(s.box, "background", on > 0 ? `rgba(47,125,79,${on})` : "#fff");
         setStyle(s.box, "borderColor", on > 0.5 ? "var(--ok)" : "#B9B7AE");
         setStyle(s.tick, "transform", `scale(${on})`);
-        setStyle(s.li, "fontWeight", t >= s.a && t < s.c ? "600" : "400");
+        // the step in progress is drawn heavier: from a until it ticks (s.busy = [t0, t1] overrides), never after the
+        // agent has finished. A stroke, not font-weight, so the line never re-wraps and the layout stays fixed.
+        const [b0, b1] = s.busy || [s.a, Math.min(s.c ?? Infinity, o.doneAt)];
+        setStyle(s.li, "webkitTextStroke", t >= b0 && t < b1 ? "1.1px currentColor" : "0px currentColor");
       }
+      for (const s of cuts) setStyle(s.li, "opacity", String(E.p(t, s.a, 0.35)));
       st.reveal(t);
       if (foot) setStyle(foot, "opacity", String(E.p(t, st.end, 0.5)));
       if (grow) {
@@ -374,7 +401,7 @@
         const below = (el, pad) => (el.getBoundingClientRect().bottom - top) / sc + pad;
         const done = t >= st.end + (foot ? 0.2 : 0);
         let shown = null;   // before the reply streams: down to the last checklist step that has appeared
-        for (const st0 of steps) if (t >= st0.a) shown = st0.li;
+        for (const st0 of rows) if (t >= st0.a) shown = st0.li;
         const b = done ? H : last ? below(last.el, 26) : below(shown || status, 26);
         const cut = Math.max(0, H - Math.min(H, b));
         setStyle(card, "clipPath", cut > 1 ? `inset(0 0 ${cut.toFixed(1)}px 0 round 0 0 22px 22px)` : "none");
@@ -579,7 +606,7 @@
   // and pass dir: "../frames/run" (relative to engine/stage.html), n: the number of files.
   // o: {x, y, w, h, dir, n, t0, t1, fps}
   // o.t0/o.t1: on screen; o.play: when frame 1 starts playing (default t0), holding frame 1
-  // before and the last frame after. o.dim greys the tile while it isn't playing.
+  // before and the last frame after. o.dim grays the tile while it isn't playing.
   // o.audio = {src, srcAt, from, to}: the source file's audio from..to (seconds in src), where
   // srcAt is the source time of frame 1 (the -ss the frames were cut at). It is
   // recorded as a cue for narration/mix.py, placed so the sound stays in sync with the frames.
@@ -661,7 +688,7 @@
   // ---------- task labels (compact stages) ----------
   // A task from the prompt, drawn on or right under the evidence it refers to; its box ticks at tc.
   // o: {x, y, w, label, icon, t0, t1, tc, parent (an element to attach to; x/y are then inside it), z, on}
-  // o.on = [a, c]: the label turns the agent colour while the agent works on it (a <= t < c).
+  // o.on = [a, c]: the label turns the agent color while the agent works on it (a <= t < c).
   E.task = (S, o) => {
     const el = E.h("div", "task", `<span class="box"><span class="tick">✓</span></span>${o.icon ? `<span class="ic">${o.icon}</span>` : ""}<span class="tx">${o.label}</span>`, o.parent || S.frame);
     el.style.cssText += `left:${o.x ?? 0}px;top:${o.y ?? 0}px;${o.w ? `width:${o.w}px;` : ""}z-index:${o.z ?? 8}`;
@@ -703,7 +730,7 @@
       mk.style.left = x + "px";
       return { ...m, mk, ml, x };
     });
-    // place labels centred on their marks, nudging right to avoid overlaps
+    // place labels centered on their marks, nudging right to avoid overlaps
     S.lazy.push(() => {
       let prevRight = -Infinity;
       for (const m of [...marks].sort((a, b) => a.x - b.x)) {
@@ -724,7 +751,8 @@
       let txt, bg, fg;
       if (k > 86400 * 0.5) { txt = "⏭ skipping ahead"; bg = "#EADFF5"; fg = "#5B3A8A"; }
       else if (k > 1.6) {
-        const nice = [2, 3, 5, 10, 15, 20, 30, 40, 60, 90, 120, 180, 240, 300, 600, 900, 1200, 1800, 3600];
+        // label steps no more than ~1.5x apart, so a scene can run a stretch at exactly the speed it shows
+        const nice = [2, 3, 5, 10, 15, 20, 30, 40, 60, 90, 120, 180, 240, 300, 400, 500, 600, 900, 1200, 1800, 2400, 3600];
         const kk = nice.reduce((a, b) => (Math.abs(b - k) < Math.abs(a - k) ? b : a));
         txt = `⏩ ${kk}× speed`; bg = "#F7E2D8"; fg = "var(--agent)";
       } else if (k > 0.05) { txt = "▶ real time"; bg = "#E7E6E0"; fg = "var(--muted)"; }

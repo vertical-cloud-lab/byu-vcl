@@ -20,9 +20,10 @@
   --hl: #FFE27A;
   --hl-soft: #FFF3C2;
   --link: #2457B3;
-  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  --mono: "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+  /* Segoe first (Windows), then Noto (Linux renderers have no Segoe; system-ui there is whatever fontconfig picks) */
+  --sans: "Segoe UI Variable Text", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  --display: "Segoe UI Variable Display", "Segoe UI", "Noto Sans Display", "Noto Sans", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "Cascadia Code", Consolas, "Noto Sans Mono", "DejaVu Sans Mono", monospace;
   --emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji";
 }
 * { box-sizing: border-box; }
@@ -97,6 +98,7 @@ html, body { margin: 0; background: #111; }
   position: relative; background: #fff; }
 .check .box .tick { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 32px; font-weight: 900; }
 .check .txt { color: var(--ink); }
+.check li.cutrow { color: var(--faint); letter-spacing: .08em; padding-left: 60px; line-height: .75; margin: -10px 0 8px; }
 
 .answer h3 { font-family: var(--display); font-size: 60px; line-height: 1.14; margin: 4px 0 18px; font-weight: 650; }
 .answer p { margin: 0 0 18px; }

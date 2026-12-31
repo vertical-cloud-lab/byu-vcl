@@ -148,7 +148,7 @@ def main() -> None:
     ap.add_argument("--stills", default="", help="comma-separated times: write PNGs instead of video")
     ap.add_argument("--names", default="roles", choices=["roles", "handles"])
     ap.add_argument("--variant", default="", help="a scene's other layout, passed as ?variant= (e.g. full); the output gets a -<variant> suffix")
-    ap.add_argument("--bg", default="", help='stage background colour, e.g. "#FFFFFF" (default: engine.css --bg, #F5F4EF)')
+    ap.add_argument("--bg", default="", help='stage background color, e.g. "#FFFFFF" (default: engine.css --bg, #F5F4EF)')
     ap.add_argument("--out", default=str(ROOT / "out"))
     ap.add_argument("--check", action="store_true", help="only run the clipped-text check (no video)")
     ap.add_argument("--every", type=float, default=0.2, help="--check: seconds between sampled frames")
