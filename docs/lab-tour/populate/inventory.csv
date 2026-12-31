@@ -19,7 +19,7 @@ led-strip--enclosure-ceiling--1,"LED strip, enclosure ceiling (1)",fixtures,2.13
 led-strip--enclosure-ceiling--2,"LED strip, enclosure ceiling (2)",fixtures,2.134,2.103,3.15,bin,lab-tour model,,
 whiteboard--robot-arm-workflow--on-cb158,"Whiteboard ""Robot Arm Workflow"" on CB158, above the balance table",fixtures,2.612,6.52,1.05,wallBoard,lab-tour model,,
 atomizer-enclosure--17---10-3-ft--at-lea,"Atomizer enclosure, 17 × 10.3 ft, at least 10.5 ft tall",enclosure,2.6,1.57,0.0,enclosure,lab-tour model,,"t0281_A, t0321_A"
-amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,3.33,0.503,0.0,repowder,new model,,"t0317_A, t0317_B, t0341_A: blue cabinet with its touchscreen, the stainless housing and hopper in front; size from lab-models repowder.step; where: t0309_B, t0310_B (cylinders, pump) and t0349_B (drops)"
+amazemet-repowder-ultrasonic-atomizer,AMAZEMET rePowder ultrasonic atomizer,enclosure,3.685,1.15,0.0,repowder_refined.glb,"refined rePowder model (byu-vcl vertical-lab/repowder/export, e80a925)",,"refined model at Mark A (Audrey's readings, Dec 29: left wall 3.685 m; outlet 1.15 m back); t0317_A, t0317_B, t0341_A show it from the front: blue cabinet, stainless chamber and furnace, the HMI on its arm"
 argon-cylinder-1--5n---brass-regulator,"Argon cylinder 1 (5N), brass regulator",enclosure,4.36,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A, t0309_B"
 argon-cylinder-2--5n---orange-top-regula,"Argon cylinder 2 (5N), orange-top regulator",enclosure,4.63,0.2,0.0,cylinder,new model,,"t0309_A, t0309_B"
 gas-cylinder-3--maroon--teal-cap,"Gas cylinder 3, maroon, teal cap",enclosure,4.9,0.2,0.0,cylinder,new model,,"t0293_A, t0309_A, t0309_B"
@@ -53,7 +53,8 @@ hoses-and-cables-from-the-heat-exchanger,Hoses and cables from the heat exchange
 open-carton-beside-the-heat-exchanger,Open carton beside the heat exchanger,enclosure,1.0,1.25,0.0,box,new model,,"t0313_B, t0317_B"
 red-office-chair,Red office chair,enclosure,0.975,1.219,0.0,officeChair,new model,,"t0313_A, t0317_A"
 powder-storage-cabinet--steel,Powder storage cabinet (steel),enclosure,0.259,1.28,0.0,cabinet,lab-tour model,,"t0353_A, t0357_A"
-rubber-floor-mat,Rubber floor mat,enclosure,3.33,1.402,0.0,floorMatTile,new model,,10/01 frame; in front of the atomizer (t0313_B)
+antistatic-floor-mat--8-86-mm---edges-es,"Antistatic floor mat (8.86 mm), edges estimated",enclosure,3.685,1.15,0.0,repowderMat,"refined rePowder model (byu-vcl vertical-lab/repowder/export, e80a925)",yes,"Audrey (item 2): 8.86 mm thick, from Mark A forward; the edges are the refined model's (room.mat, open); t0313_B shows a dark mat there"
+walkway-line-400-mm-in-front-of-mark-a--,"Walkway line 400 mm in front of Mark A, and Mark A",enclosure,3.685,1.15,0.0,repowderWalkway,"refined rePowder model (byu-vcl vertical-lab/repowder/export, e80a925)",,"Audrey (F1): nothing fixed may stand more than 400 mm in front of Mark A; wall to wall as in the refined model, clipped to the tour's walls"
 vacuum-pump-box,Vacuum pump box,enclosure,4.03,0.3,0.0,crate,lab-tour model,,"t0297_B, t0309_B: on the floor between the atomizer and the cylinders"
 big-grey-trash-can-with-liner,Big grey trash can with liner,enclosure,4.59,1.341,0.0,trashCan,new model,,"t0301_A, t0309_A"
 black-backpack,Black backpack,enclosure,4.286,0.975,0.0,backpack,new model,,"t0297_A, t0309_A"

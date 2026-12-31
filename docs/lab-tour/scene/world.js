@@ -21,6 +21,63 @@ export const FACING = { down: 0, right: Math.PI / 2, up: Math.PI, left: -Math.PI
 export const BUILDERS = { ...MD.BUILDERS, ...ASSET_BUILDERS, ...CLUTTER, ...EQUIPMENT, ...FURNITURE, ...ROOMKIT };   // later modules win (benchScale: equipment's, pineTable: furniture's)
 const v2 = (x, y) => new THREE.Vector2(x, y);
 
+// ------------------------------------------------------------------ the floor at the rePowder, from the refined model
+// The sidecar (../populate/assets/repowder_refined.json, written by ../populate/build_repowder.py from the export at the
+// commit build_assets.py pins) carries Audrey's readings in Mark A's frame: mm, x to the operator's right, y back into
+// the machine, z up. Each builder below draws in that frame turned into the item's (X = x, Y = z, Z = -y, metres), so
+// the item stands at Mark A and faces the operator like the machine (facing 'down' = the machine's front to page-down).
+const SIDECARS = new Map();
+function sidecar(url) {
+  if (!SIDECARS.has(url)) SIDECARS.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status} (run populate/build_assets.py)`); return r.json(); }));
+  return SIDECARS.get(url);
+}
+const mm = (v) => v / 1000;
+// a box from Mark A mm bounds [x0, x1, y0, y1, z0, z1]
+function markABox(b, material) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(mm(b[1] - b[0]), mm(b[5] - b[4]), mm(b[3] - b[2])), material);
+  m.position.set(mm(b[0] + b[1]) / 2, mm(b[4] + b[5]) / 2, -mm(b[2] + b[3]) / 2);
+  m.castShadow = false; m.receiveShadow = true;
+  return m;
+}
+// dashes along a closed outline (Mark A mm, [[x, y], ...]) at height z: thin raised strips, which read at any distance
+// (lines are 1 px in WebGL). dashed = the outline is estimated, as everywhere in the tour.
+function dashedOutline(pts, z, material, { dash = 90, gap = 60, w = 22, h = 1.6 } = {}) {
+  const g = new THREE.Group();
+  for (let i = 0; i < pts.length; i++) {
+    const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length];
+    const len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len;
+    for (let s = 0; s < len - 1; s += dash + gap) {
+      const e = Math.min(len, s + dash), c = (s + e) / 2;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(mm(e - s), mm(h), mm(w)), material);
+      m.position.set(mm(ax + ux * c), mm(z + h / 2), -mm(ay + uy * c));
+      m.rotation.y = Math.atan2(uy, ux);
+      g.add(m);
+    }
+  }
+  return g;
+}
+const MARK_A_KINDS = {
+  // the antistatic mat, 8.86 mm thick (measured); where its edges are is assumed (open), so they are drawn dashed
+  repowderMat(sc, { color = '#3f444b' } = {}) {
+    const g = new THREE.Group();
+    const [x0, x1, y0, y1] = sc.dims['room.mat'].value, t = sc.dims['room.mat_t'].value;
+    g.add(markABox([x0, x1, y0, y1, 0, t], new THREE.MeshStandardMaterial({ color, roughness: 0.92, metalness: 0 })));
+    g.add(dashedOutline([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], t, new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 0.6 })));
+    return g;
+  },
+  // the walkway line, 400 mm in front of Mark A (measured): nothing fixed may stand beyond it. x0/x1 (mm from Mark A)
+  // clip it to the tour's own walls; Mark A itself, the taped mark on the bare concrete under the cone's axis
+  repowderWalkway(sc, { x0 = sc.dims['room.wall_left_x'].value, x1 = sc.dims['room.wall_right_x'].value } = {}) {
+    const g = new THREE.Group();
+    const y = sc.dims['room.walkway_y'].value, lb = sc.room_parts_box.room_walkway_line, wd = lb[3] - lb[2];
+    const t = sc.dims['room.mat_t'].value + 1.5;   // it crosses the mat: sit just above it
+    g.add(markABox([x0, x1, y - wd, y, 0.5, t], new THREE.MeshStandardMaterial({ color: '#d91f1a', roughness: 0.55 })));
+    const mb = sc.room_parts_box.room_mark_a, tape = new THREE.MeshStandardMaterial({ color: '#ede3b8', roughness: 0.6 });
+    g.add(markABox([mb[0], mb[1], -11, 11, 0.2, 1.4], tape), markABox([-11, 11, mb[2], mb[3], 0.2, 1.4], tape));
+    return g;
+  },
+};
+
 // merge: one mesh per material per object (much faster in SwiftShader); merge = false keeps the meshes as built
 export async function createWorld(scene, { merge = true, inventoryUrl = '../populate/inventory.json' } = {}) {
   // ------------------------------------------------------------------ the empty room (walls, floor, doors, built-ins)
@@ -175,7 +232,7 @@ export async function createWorld(scene, { merge = true, inventoryUrl = '../popu
         bb = new THREE.Box3().setFromObject(holder);
       } else if (it.scale) { raw.scale.multiplyScalar(it.scale); holder.updateMatrixWorld(true); bb = new THREE.Box3().setFromObject(holder); }
       const c = bb.getCenter(new THREE.Vector3());
-      raw.position.x -= c.x; raw.position.z -= c.z; raw.position.y -= bb.min.y;
+      if (!it.origin) { raw.position.x -= c.x; raw.position.z -= c.z; raw.position.y -= bb.min.y; }   // origin: keep the GLB's own (Mark A for the rePowder)
       const tints = it.tint ? (typeof it.tint === 'string' ? { '*': it.tint } : it.tint) : null;
       raw.traverse((o) => {
         if (!o.isMesh) return;
@@ -189,6 +246,8 @@ export async function createWorld(scene, { merge = true, inventoryUrl = '../popu
       obj = holder;
     } else if (it.kind === 'enclosure') {
       obj = buildEnclosure();
+    } else if (MARK_A_KINDS[it.kind]) {
+      obj = MARK_A_KINDS[it.kind](await sidecar(it.sidecar), it.opts || {});
     } else {
       const f = BUILDERS[it.kind];
       if (!f) { console.error('no builder', it.kind, it.id); obj = new THREE.Group(); } else obj = f(it.opts || {});

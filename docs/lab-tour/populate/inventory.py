@@ -17,6 +17,10 @@ import csv
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_assets import REPOWDER_COMMIT   # noqa: E402  the refined rePowder's commit, pinned there and only there
 
 F = 0.3048
 W, L = 25.78 * F, 31.38 * F
@@ -33,6 +37,8 @@ SRC = {
     'piper': dict(cad=True, label='robot-arms PiPER twin meshes', url='https://github.com/vertical-cloud-lab/robot-arms/tree/claude/issue-76-20261114-0436/PiPER%20Sandbox%20Scripts/Digital%20Twin/assets/piper'),
     'arms_tag': dict(cad=True, label='robot-arms AprilTag cube print', url='https://github.com/vertical-cloud-lab/robot-arms/tree/claude/issue-76-20261114-0436/PiPER%20Sandbox%20Scripts/AprilTags/Tag%20Cubes'),
     'doser': dict(cad=True, label='powder-doser CAD', url='https://github.com/vertical-cloud-lab/powder-doser/tree/claude/issue-165-20261001-1931/cad/full-assembly'),
+    'repowder': dict(cad=True, label=f'refined rePowder model (byu-vcl vertical-lab/repowder/export, {REPOWDER_COMMIT[:7]})',
+                     url=f'https://github.com/vertical-cloud-lab/byu-vcl/tree/{REPOWDER_COMMIT}/vertical-lab/repowder/export'),
     'tour': dict(cad=False, label='lab-tour model', url='../scene/models.js'),
     'new': dict(cad=False, label='new model', url='../scene/assets.js'),
 }
@@ -139,10 +145,21 @@ add(g, 'Atomizer enclosure, 17 × 10.3 ft, at least 10.5 ft tall', kind='enclosu
 # 0.19 m short of the corner with the sink-side face, the blue cabinet's right side is 0.37 m left of the first cylinder
 # (t0310_B), and its left side is 0.78 m right of the copper drop (t0349_B, block courses of 8 in as the ruler). Until
 # 3 December the atomizer stood 1.1 m further left, in front of the drops, from the 10/01 frame and the 14 ft enclosure.
-ATOM_X = 3.33
-add(g, 'AMAZEMET rePowder ultrasonic atomizer', kind='repowder', opts=dict(w=1.058, h=1.59, d=0.835), x=ATOM_X, y=1.65 * F, src='new', label=True, seq=-9,
-    ev='t0317_A, t0317_B, t0341_A: blue cabinet with its touchscreen, the stainless housing and hopper in front; size from lab-models repowder.step; '
-       'where: t0309_B, t0310_B (cylinders, pump) and t0349_B (drops)')
+# Since 31 December the rePowder is the refined model (byu-vcl vertical-lab/repowder/export at REPOWDER_COMMIT: Audrey's
+# readings at the machine of Dec 29, the Dec 4 calipers, AMAZEMET's videos for the rest), made light by build_repowder.py
+# and placed by its own origin, Mark A: the floor under the cone's axis. Mark A in the room (../atomizer/README.md):
+# - x 3.685 m: Audrey's reading to the left wall (F2), the page-left block wall at x = 0. Her 1.73 m to the right wall
+#   would put the sink-side face at 5.415 m, where the tour has 5.20 (and the electrical shorts 5.48): the walls stay,
+#   so in the tour the machine is 1.515 m from that face. The walk agrees once the enclosure is longer: the cylinders
+#   are placed from that face, and the 0.37 m the walk sees between them and the blue cabinet comes back at 5.415.
+# - y 1.15 m: the refined model's back wall, which it assumes from the nearest outlet (F5: 1.15 m back, on the back wall
+#   in photo E5); Audrey couldn't use the wall itself for cords. The parametric model before stood against the wall.
+# The old walk-fit centre was x 3.33 (t0309_B, t0310_B, t0349_B), 0.37 m left of where the box centre is now.
+MARK_A = (3.685, 1.150)
+SIDECAR = '../populate/assets/repowder_refined.json'
+add(g, 'AMAZEMET rePowder ultrasonic atomizer', glb='repowder_refined.glb', origin=True, x=MARK_A[0], y=MARK_A[1], src='repowder', label=True, seq=-9,
+    ev="refined model at Mark A (Audrey's readings, Dec 29: left wall 3.685 m; outlet 1.15 m back); "
+       't0317_A, t0317_B, t0341_A show it from the front: blue cabinet, stainless chamber and furnace, the HMI on its arm')
 add(g, 'Argon cylinder 1 (5N), brass regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#1f2b5c', cap='#c9a54a', shoulder='#8a4b2c'), x=4.36, y=0.2, label=True, seq=-8, ev='t0293_A, t0309_A, t0309_B')
 add(g, 'Argon cylinder 2 (5N), orange-top regulator', kind='cylinder', opts=dict(d=0.23, h=1.45, body='#22306a', cap='#e8772e', shoulder='#7a3f2c'), x=4.63, y=0.2, seq=-8, ev='t0309_A, t0309_B')
 add(g, 'Gas cylinder 3, maroon, teal cap', kind='cylinder', opts=dict(d=0.23, h=1.42, body='#22306a', cap='#2a8a8a', shoulder='#5a2a2a'), x=4.90, y=0.2, seq=-8, ev='t0293_A, t0309_A, t0309_B')
@@ -182,7 +199,15 @@ add(g, 'Hoses and cables from the heat exchanger to the drops', kind='cableCoil'
 add(g, 'Open carton beside the heat exchanger', **B(0.45, 0.35, 0.3, open=True), x=1.0, y=1.25, rot=-20, ev='t0313_B, t0317_B')
 add(g, 'Red office chair', kind='officeChair', opts=dict(seat='#a61e24', back='#1f2226'), x=3.2 * F, y=4.0 * F, rot=160, ev='t0313_A, t0317_A')
 add(g, 'Powder storage cabinet (steel)', kind='cabinet', opts=dict(w=0.91, d=0.51, h=1.9), x=0.85 * F, y=4.2 * F, facing='right', src='tour', label=True, ev='t0353_A, t0357_A')
-add(g, 'Rubber floor mat', kind='floorMatTile', opts=dict(w=0.9, d=1.2, color='#3f444b'), x=ATOM_X, y=4.6 * F, ev='10/01 frame; in front of the atomizer (t0313_B)')
+# the floor at the rePowder, drawn from the sidecar in Mark A's frame (world.js): the mat (8.86 mm, measured; its edges
+# are the refined model's assumption, so dashed), the walkway line and Mark A (measured). The keep-out zones under the
+# cone (and Audrey's stay-out right of the couplings) are in the sidecar, not drawn: too small for the room's views
+add(g, 'Antistatic floor mat (8.86 mm), edges estimated', kind='repowderMat', sidecar=SIDECAR, x=MARK_A[0], y=MARK_A[1], src='repowder', est=True,
+    ev="Audrey (item 2): 8.86 mm thick, from Mark A forward; the edges are the refined model's (room.mat, open); t0313_B shows a dark mat there")
+add(g, 'Walkway line 400 mm in front of Mark A, and Mark A', kind='repowderWalkway', sidecar=SIDECAR, x=MARK_A[0], y=MARK_A[1], src='repowder',
+    opts=dict(x0=round(-MARK_A[0] * 1000), x1=round((BX - MARK_A[0]) * 1000)),
+    ev="Audrey (F1): nothing fixed may stand more than 400 mm in front of Mark A; wall to wall as in the refined model, clipped to the tour's walls")
+
 add(g, 'Vacuum pump box', kind='crate', opts=dict(w=0.3, d=0.22, h=0.2, m='grey'), x=4.03, y=0.3, src='tour', ev='t0297_B, t0309_B: on the floor between the atomizer and the cylinders')
 add(g, 'Big grey trash can with liner', kind='trashCan', opts=dict(d=0.56, h=0.69, color='#6b7076'), x=12.0 * F + DX, y=4.4 * F, ev='t0301_A, t0309_A')
 add(g, 'Black backpack', kind='backpack', x=11.0 * F + DX, y=3.2 * F, rot=20, ev='t0297_A, t0309_A')

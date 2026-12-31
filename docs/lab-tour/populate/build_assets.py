@@ -13,6 +13,10 @@ Opentrons' own GitHub, as byu-vcl's lab-models does, and the lab's own CAD from 
 | piper_rest.glb | robot-arms Digital Twin assets/piper/*.stl (MuJoCo Menagerie, MIT) | build_piper.py, the twin's DH table |
 | full_assembly_165.glb | powder-doser cad/full-assembly | copied (mm, Y-up) |
 | tag_collar.glb | robot-arms AprilTags/Tag Cubes/print/A_collar_{white,black}.stl | trimesh, two colours, mm to m |
+| repowder_refined.glb, .json | byu-vcl vertical-lab/repowder/export (the rePowder refined with Audrey's Dec 29 readings) | build_repowder.py (machine only, light; needs fast-simplification) |
+
+The refined rePowder's commit is pinned in one place, REPOWDER_COMMIT below: to move to a newer version of the model,
+change that line and run this again (then node render.mjs overview plan).
 """
 import hashlib
 import os
@@ -27,6 +31,10 @@ RAW = 'https://raw.githubusercontent.com'
 LAB = f'{RAW}/vertical-cloud-lab/byu-vcl/7fc56b609dcdca21ca1e1fb01e0fad7bee82b6eb/lab-models/exports'
 ARMS = f'{RAW}/vertical-cloud-lab/robot-arms/2600668dba8986f879d2a9ac199e927bc2dde8c9/PiPER%20Sandbox%20Scripts'
 DOSER = f'{RAW}/vertical-cloud-lab/powder-doser/7f5b3b779e1d036f001c0cbf9f979721139b904d/cad/full-assembly/assembly'
+# the refined rePowder (byu-vcl PR 318's model, refined 2026-12-31 with Audrey's readings at the machine): the ONE place
+# its commit is pinned. inventory.py and the README read it from here; the scene reads it from the sidecar JSON.
+REPOWDER_COMMIT = 'e80a9256e319b5fd753796754903086a032157b9'
+REPOWDER = f'{RAW}/vertical-cloud-lab/byu-vcl/{REPOWDER_COMMIT}/vertical-lab/repowder/export'
 OT2 = (f'{RAW}/Opentrons/ot2/ef9ede131ed1d64daf9a0df5b2140a0a8e56b632/reference-model/STEP/OT-2%20Reference%20Model%20Detailed.STEP',
        'f8bf145b878683337ec0f89b74668bd7e350d674777762fab9befbcd014b42d4')
 
@@ -71,6 +79,10 @@ def main():
         sc.add_geometry(m, node_name=part, geom_name=part)
     sc.export(os.path.join(OUT, 'tag_collar.glb'))
     print('piper_rest, full_assembly_165, tag_collar')
+    rp = REPOWDER_COMMIT[:7]
+    subprocess.run([sys.executable, os.path.join(HERE, 'build_repowder.py'), get(f'{REPOWDER}/repowder.glb', f'repowder_{rp}.glb'),
+                    get(f'{REPOWDER}/repowder_dims.json', f'repowder_dims_{rp}.json'), os.path.join(OUT, 'repowder_refined.glb'),
+                    os.path.join(OUT, 'repowder_refined.json'), REPOWDER_COMMIT], check=True)
 
 
 if __name__ == '__main__':

@@ -201,11 +201,18 @@ function legendHTML() {
   return used.map((a) => `<span style="display:inline-block;width:26px;height:26px;border-radius:13px;background:${areaColor(a)};vertical-align:-3px;margin:0 10px 0 26px"></span>${AREAS[a].name}`).join('');
 }
 
+// ?cam=x,h,y&look=x,h,y&fov=deg (plan metres, h up) renders the same view from any pose, for a close-up of one station
+// (atomizer/README.md); labels=0 leaves out the callouts and titles
 function renderOverview() {
-  overviewCamera();
+  if (Q.has('cam')) {
+    const c = Q.get('cam').split(',').map(Number), l = (Q.get('look') || '0,0,0').split(',').map(Number);
+    persp.fov = Number(Q.get('fov') || 40); persp.updateProjectionMatrix();
+    persp.position.set(c[0], c[1], c[2]); persp.lookAt(l[0], l[1], l[2]);
+  } else overviewCamera();
   updateCutaway(persp.position);
   setCloset(1);   // CB158 as an outline, so the arm cell behind it stays in view
   draw();
+  if (Q.get('labels') === '0') return;
   closetLabel(persp, 1, { y: 0.15, minX: META.overview.xL + 16 });
   div('title', META.title);
   div('subtitle', META.subtitle);
@@ -234,6 +241,22 @@ function renderPlan() {
     const b = s.box, a = px(b.min.x, b.min.z), c = px(b.max.x, b.max.z);
     el('rect', { x: Math.min(a.x, c.x), y: Math.min(a.y, c.y), width: Math.abs(c.x - a.x), height: Math.abs(c.y - a.y), fill: 'none',
       stroke: areaColor(s.area), 'stroke-width': 4, 'stroke-dasharray': s.est ? '12 8' : 'none', rx: 4 });
+  }
+  // the floor at the atomizer (world.js, from the refined model): the mat's edges are estimated, so dashed; the walkway
+  // line, 400 mm in front of Mark A, named above it
+  for (const x of ITEMS) {
+    if (x.it.kind !== 'repowderMat' && x.it.kind !== 'repowderWalkway') continue;
+    const b = bounds(x.g), a = px(b.min.x, b.min.z), c = px(b.max.x, b.max.z);
+    if (x.it.kind === 'repowderMat') {
+      el('rect', { x: Math.min(a.x, c.x), y: Math.min(a.y, c.y), width: Math.abs(c.x - a.x), height: Math.abs(c.y - a.y), fill: 'none',
+        stroke: '#f8fafc', 'stroke-width': 2.5, 'stroke-dasharray': '9 7' });
+      const t = el('text', { x: Math.min(a.x, c.x) + 8, y: Math.max(a.y, c.y) - 9, fill: '#f8fafc', 'font-size': 20, 'font-weight': 700 });
+      t.textContent = '≈ mat';
+    } else {
+      const p = px(1.55, b.max.z);
+      const t = el('text', { x: p.x, y: p.y - 9, fill: '#b91c1c', 'font-size': 20, 'font-weight': 800 });
+      t.textContent = 'walkway line';
+    }
   }
   // enclosure outline
   if (ENCLOSURE) {

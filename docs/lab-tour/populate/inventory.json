@@ -666,26 +666,22 @@
    "id": "amazemet-repowder-ultrasonic-atomizer",
    "name": "AMAZEMET rePowder ultrasonic atomizer",
    "group": "enclosure",
-   "x": 3.33,
-   "y": 0.503,
+   "x": 3.685,
+   "y": 1.15,
    "elev": 0.0,
    "facing": "down",
    "rot": 0,
    "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
+    "cad": true,
+    "label": "refined rePowder model (byu-vcl vertical-lab/repowder/export, e80a925)",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/e80a9256e319b5fd753796754903086a032157b9/vertical-lab/repowder/export"
    },
-   "ev": "t0317_A, t0317_B, t0341_A: blue cabinet with its touchscreen, the stainless housing and hopper in front; size from lab-models repowder.step; where: t0309_B, t0310_B (cylinders, pump) and t0349_B (drops)",
+   "ev": "refined model at Mark A (Audrey's readings, Dec 29: left wall 3.685 m; outlet 1.15 m back); t0317_A, t0317_B, t0341_A show it from the front: blue cabinet, stainless chamber and furnace, the HMI on its arm",
    "est": false,
    "label": true,
    "wall": false,
-   "kind": "repowder",
-   "opts": {
-    "w": 1.058,
-    "h": 1.59,
-    "d": 0.835
-   },
+   "glb": "../populate/assets/repowder_refined.glb",
+   "origin": true,
    "seq": -9,
    "short": "rePowder atomizer"
   },
@@ -1554,29 +1550,50 @@
    "short": "Powder cabinet"
   },
   {
-   "id": "rubber-floor-mat",
-   "name": "Rubber floor mat",
+   "id": "antistatic-floor-mat--8-86-mm---edges-es",
+   "name": "Antistatic floor mat (8.86 mm), edges estimated",
    "group": "enclosure",
-   "x": 3.33,
-   "y": 1.402,
+   "x": 3.685,
+   "y": 1.15,
    "elev": 0.0,
    "facing": "down",
    "rot": 0,
    "source": {
-    "cad": false,
-    "label": "new model",
-    "url": "../scene/assets.js"
+    "cad": true,
+    "label": "refined rePowder model (byu-vcl vertical-lab/repowder/export, e80a925)",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/e80a9256e319b5fd753796754903086a032157b9/vertical-lab/repowder/export"
    },
-   "ev": "10/01 frame; in front of the atomizer (t0313_B)",
+   "ev": "Audrey (item 2): 8.86 mm thick, from Mark A forward; the edges are the refined model's (room.mat, open); t0313_B shows a dark mat there",
+   "est": true,
+   "label": false,
+   "wall": false,
+   "kind": "repowderMat",
+   "sidecar": "../populate/assets/repowder_refined.json"
+  },
+  {
+   "id": "walkway-line-400-mm-in-front-of-mark-a--",
+   "name": "Walkway line 400 mm in front of Mark A, and Mark A",
+   "group": "enclosure",
+   "x": 3.685,
+   "y": 1.15,
+   "elev": 0.0,
+   "facing": "down",
+   "rot": 0,
+   "source": {
+    "cad": true,
+    "label": "refined rePowder model (byu-vcl vertical-lab/repowder/export, e80a925)",
+    "url": "https://github.com/vertical-cloud-lab/byu-vcl/tree/e80a9256e319b5fd753796754903086a032157b9/vertical-lab/repowder/export"
+   },
+   "ev": "Audrey (F1): nothing fixed may stand more than 400 mm in front of Mark A; wall to wall as in the refined model, clipped to the tour's walls",
    "est": false,
    "label": false,
    "wall": false,
-   "kind": "floorMatTile",
+   "kind": "repowderWalkway",
    "opts": {
-    "w": 0.9,
-    "d": 1.2,
-    "color": "#3f444b"
-   }
+    "x0": -3685,
+    "x1": 1515
+   },
+   "sidecar": "../populate/assets/repowder_refined.json"
   },
   {
    "id": "vacuum-pump-box",

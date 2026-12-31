@@ -179,10 +179,10 @@ export const TOUR = {
 export const META = {
   title: 'BYU Vertical Cloud Lab · CB154',
   subtitle: 'As walked on 30 November 2026 (true scale)',
-  overviewFoot: '<b>≈</b> dashed = position estimated · walls and enclosure cut away · CB158 is a closet, not the lab',
+  overviewFoot: '<b>≈</b> dashed = position estimated · walls and enclosure cut away · CB158 is a closet, not the lab · red = the atomizer\'s walkway line',
   planTitle: 'CB154 floor plan',
   planSubtitle: '25.78 × 31.38 ft · walked 30 Nov 2026',
-  planFoot: 'solid = position from the walk · dashed = estimated',
+  planFoot: 'solid = position from the walk or measured · dashed = estimated · red = the atomizer\'s walkway line',
   tourTitle: 'BYU Vertical Cloud Lab',
   tourIntro: 'A tour of CB154 · as filmed on 30 November 2026',
   tourOutro: 'github.com/vertical-cloud-lab',
