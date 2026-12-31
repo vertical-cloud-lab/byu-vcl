@@ -8,12 +8,18 @@ sections 2, 4, 5 and 9).
 
 * ``tiered``: the CALPHAD funnel as round 3 runs it on the asynchronous engine (``policies3.Tiered3``: 256 designs
   screened at once on the open node, the passing ones made best first, then the next 24 down the ranking), ranking by a
-  proxy **no longer the truth's exact coefficients**: ``policies.mis_proxy`` with ``policies.proxy_factors(seed)``,
-  round 2's ``tiered_mis`` error (every strengthening coefficient, aluminum's and copper's, off by its own lognormal
-  factor, sigma 0.4, drawn per seed from a stream of its own). It is still centered on the truth (median factor 1, the
-  truth's functional form, unperturbed penalties): it ranks designs almost as the truth's coefficients do (median
-  Spearman 0.96; review 2, stage0/review/proxy_corr_s0.txt), a prior no other method gets (plan606.md section 5). The plain funnel's proxy held the hidden truth's own coefficients
-  (aluminum: ``truth_al.H_SS``; copper: 14 MPa per wt% Al, 2.6 Ni, 6 Mn). The screened designs are the old funnel's,
+  strength proxy **fitted to the lab's start data** (decision 10, Sterling, 2026-12-31; ``twin/opt/proxy_s0.py``,
+  ``TieredFit``). It first makes the old start's eight designs, the start every model-based arm makes (the reference
+  alloys and five Sobol designs), with its 256 calculations as before; its proxy is a ridge regression of the lab's
+  own strength readings of those eight on composition, linear per wt%, refitted as readings come back. Until three of
+  them have a reading there is no proxy, and the funnel makes the designs its screen passes in a random order (a
+  stream of its own); at the first fit it ranks every passing design not yet made. The start data rarely support a
+  fit: in the pilot's ``gpbo7`` runs at most 3 of the 8 aluminum start designs were ever read, in 4 of 16 lab-seeds
+  (``stage0/proxy/proxy_s0.md``). The plain funnel's proxy held the hidden truth's own coefficients (aluminum:
+  ``truth_al.H_SS``; copper: 14 MPa per wt% Al, 2.6 Ni, 6 Mn); stage 0's first fix multiplied them by lognormal
+  factors (``policies.mis_proxy`` with ``proxy_factors(seed)``, sigma 0.4), which still ranked designs as the truth's
+  coefficients do (median Spearman 0.96; review 2, stage0/review/proxy_corr_s0.txt). That version is kept only as the
+  labeled upper bound ``tiered_knowstruth`` ("knows the truth on average"). The screened designs are the old funnel's,
   draw for draw; only the order they are made in moves. The old funnel stays reachable as ``tiered_truthproxy`` (the
   engine's own ``Tiered3``, unchanged), for reproducing old rows; without ``install`` the engine's name ``tiered`` is
   still the old one. Stage 0's funnel also gates its screen by the planners' search limits (``inside``, plan606.md
@@ -32,8 +38,12 @@ sections 2, 4, 5 and 9).
   the limits' two.
 * ``bofn7_noreuse``: ``bofn7`` with powder reuse off (``REUSE = False``); nothing else differs.
 * ``pkgfn3_ga``: ``net_ga``'s ``pkgfn3_ga`` (round 6's pKGFN with issue 591's searches; not the authors' method), with
-  the same proxy fix: its prior before the network can run and its pool's prescreen rank by ``Tiered.proxy``, which
-  read the truth's coefficients. The old one is ``pkgfn3_ga_truthproxy``.
+  the same proxy fix (``PKGFN3GAFit``): its prior before the network can run and its pool's prescreen rank by
+  ``Tiered.proxy``, which read the truth's coefficients and now is the proxy fitted to the start data (0 for every
+  design until three start designs are read: the screen and the prior's random factor alone). Its seeds are the old
+  start's eight designs (round 6's networks made the three reference alloys alone), so that its proxy learns from the
+  same start as the funnel's. ``pkgfn3_ga_knowstruth`` is the version before decision 10 (the upper bound) and
+  ``pkgfn3_ga_truthproxy`` the old one.
 * ``pkgfn_authors``: the authors' ``partial_kgfn`` (Buathong et al., ICML 2024, commit 501924b, vendored in
   ``twin/opt/vendor_pkgfn``) through ``propose(view, n_free)`` (``twin/opt/pkgfn_authors_s0.py``). **Not ready for a
   campaign**: building it raises unless ``PKGFN_AUTHORS_TRY=1`` (``make``'s note).
@@ -88,8 +98,8 @@ import weakref
 
 import numpy as np
 
-POLICIES = ("tiered", "tiered_truthproxy", "expert", "bofn7_noreuse", "pkgfn3_ga", "pkgfn3_ga_truthproxy",
-            "pkgfn_authors")
+POLICIES = ("tiered", "tiered_knowstruth", "tiered_truthproxy", "expert", "bofn7_noreuse", "pkgfn3_ga",
+            "pkgfn3_ga_knowstruth", "pkgfn3_ga_truthproxy", "pkgfn_authors")
 SCREENS = ("right", "pilot", "half", "wrong")
 # ``half``: the truth's crack-gate quantities times this factor (aluminum's effective Kou index; copper's freezing range
 # and beta), calibrated so that the node passes about half of each seed's truly top-decile designs on seeds 0-7
@@ -255,13 +265,62 @@ def _tiered_cls():
     return _TIERED["cls"]
 
 
-def _tiered(key, seed, fixed=True):
+_TFIT = {}
+
+
+def _tiered_fit_cls():
+    """Stage 0's ``tiered`` (decision 10): ``TieredS0`` that makes the old start's eight designs first and ranks its
+    shortlist by the proxy fitted to their strength readings (``proxy_s0``); until those can support a fit, the designs
+    its screen passes in a random order."""
+    if "cls" not in _TFIT:
+        base = _tiered_cls()
+
+        class TieredFit(base):
+            name = "tiered"
+
+            def propose(self, v, n):
+                fp = self.proxy_fit
+                acts = []
+                if not self.screened:
+                    # the old start's designs first (the model-based arms' start, proxy_s0.start_designs), with the
+                    # screen's 256 calculations as before; a separate stream orders the shortlist until the fit, so
+                    # the screened designs are the old funnel's, draw for draw
+                    acts = [dict(self.powder_action(dict(d)), _acq_kind="start: the old start's designs (proxy_s0)")
+                            for d in fp.designs]
+                    self._order_rng = np.random.default_rng(92_000 + fp.seed)
+                    self._ranked = False
+                if fp.update(v) and fp.fitted and getattr(self, "_shortlisted", False) and not self._ranked:
+                    self._shortlisted = False       # the first fit: rank every passing design not yet made
+                return acts + super().propose(v, n)
+
+            def _shortlist(self, v):
+                if self.proxy_fit.fitted:
+                    self._ranked = True
+                    return super()._shortlist(v)    # policies.Tiered._shortlist: by Tiered.proxy, the fitted proxy
+                self._ranked = False
+                ok = [s["design"] for s in v["sims"]
+                      if s["kind"] == self.sim_kind and self.passes(s["out"], v["designs"][s["design"]])]
+                self._order_rng.shuffle(ok)
+                return ok[:self.KEEP] or [s["design"] for s in v["sims"][:self.KEEP]]
+
+        _TFIT["cls"] = _module_class(TieredFit)
+    return _TFIT["cls"]
+
+
+def _tiered(key, seed, mode="fit"):
+    """``fit``: stage 0's ``tiered``; ``knowstruth``: the version before decision 10, kept as a labeled upper bound;
+    ``truthproxy``: the engine's own funnel (the truth's exact coefficients), for old rows."""
     from twin import policies as P1
     from twin.opt import policies3 as P3
-    if not fixed:
+    from twin.opt import proxy_s0
+    if mode == "truthproxy":
         return P3.Async(P3.Tiered3(key, seed), "tiered_truthproxy")      # the engine's funnel, unchanged
-    inner = _tiered_cls()(key, seed)
-    inner.proxy_f = P1.proxy_factors(seed)                # the truth's coefficients with error (policies.mis_proxy)
+    if mode == "knowstruth":
+        inner = _tiered_cls()(key, seed)
+        inner.proxy_f = P1.proxy_factors(seed)            # the truth's coefficients with error (policies.mis_proxy)
+        return P3.Async(inner, "tiered_knowstruth")
+    inner = _tiered_fit_cls()(key, seed)
+    inner.proxy_fit = proxy_s0.Proxy(key, seed)
     return P3.Async(inner, "tiered")
 
 
@@ -311,8 +370,36 @@ def _module_class(cls):
     return cls
 
 
+_PKG = {}
+
+
+def _pkgfn_fit_cls():
+    """Stage 0's ``pkgfn3_ga`` (decision 10): ``net_ga``'s ``pkgfn3_ga`` whose seeds are the old start's eight designs
+    (round 6's networks made the three reference alloys first; now the same eight as every model-based arm) and whose
+    prior and prescreen (``policies.Tiered.proxy``) rank by the proxy fitted to their strength readings
+    (``proxy_s0``); until those can support a fit, by the screen alone."""
+    if "cls" not in _PKG:
+        from twin.opt import net_ga
+
+        class PKGFN3GAFit(net_ga.PKGFN6GA):
+            def reference_seeds(self):
+                return [dict(d) for d in self.proxy_fit.designs]
+
+            def seed_label(self):
+                return "seed: the old start (the reference alloys, then Sobol designs; proxy_s0)"
+
+            def propose(self, v, n):
+                if self.proxy_fit.update(v):
+                    self._px = {}                   # net6's prescreen keeps each design's proxy value: drop them
+                return super().propose(v, n)
+
+        _PKG["cls"] = _module_class(PKGFN3GAFit)
+    return _PKG["cls"]
+
+
 def __getattr__(name):
-    makers = {"TieredS0": _tiered_cls, "ExpertS0": _expert_cls, "BOFN7NoReuse": _bofn7_noreuse_cls}
+    makers = {"TieredS0": _tiered_cls, "ExpertS0": _expert_cls, "BOFN7NoReuse": _bofn7_noreuse_cls,
+              "TieredFit": _tiered_fit_cls, "PKGFN3GAFit": _pkgfn_fit_cls}
     if name in makers:
         return makers[name]()
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
@@ -320,22 +407,29 @@ def __getattr__(name):
 
 def make(name, key, seed, crucible=None):
     if name == "tiered":
-        return _tiered(key, seed, True)
+        return _tiered(key, seed, "fit")
+    if name == "tiered_knowstruth":
+        return _tiered(key, seed, "knowstruth")
     if name == "tiered_truthproxy":
-        return _tiered(key, seed, False)
+        return _tiered(key, seed, "truthproxy")
     if name == "expert":
         from twin.opt import expert6
         return expert6.AsyncExpert(_expert_cls()(key, seed, crucible), "expert")
     if name == "bofn7_noreuse":
         return _bofn7_noreuse_cls()(key, seed, crucible)
-    if name in ("pkgfn3_ga", "pkgfn3_ga_truthproxy"):
+    if name == "pkgfn3_ga":
+        from twin.opt import proxy_s0
+        p = _pkgfn_fit_cls()(key, seed, crucible)         # as net_ga.make builds it
+        p.name, p.acq, p.denom = "pkgfn3_ga", "kg", "time"
+        p.proxy_fit = proxy_s0.Proxy(key, seed)
+        return p
+    if name in ("pkgfn3_ga_knowstruth", "pkgfn3_ga_truthproxy"):
         from twin import policies as P1
         from twin.opt import net_ga
         p = net_ga.make("pkgfn3_ga", key, seed, crucible)
-        if name == "pkgfn3_ga":
+        if name == "pkgfn3_ga_knowstruth":
             p.proxy_f = P1.proxy_factors(seed)            # its prior and prescreen call Tiered.proxy(self, ...)
-        else:
-            p.name = "pkgfn3_ga_truthproxy"
+        p.name = name
         return p
     if name == "pkgfn_authors":
         if os.environ.get("PKGFN_AUTHORS_TRY", "") in ("", "0"):

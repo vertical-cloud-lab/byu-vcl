@@ -1,5 +1,7 @@
 """PR 606 stage 0: the new arms, the sealed view and the CALPHAD screen switch (``twin/opt/arms_s0.py``), and the
-funnel's proxy, no longer the truth's exact coefficients (``twin/policies.py``: ``proxy_factors``, ``mis_proxy``). Each test runs in
+funnel's proxy, no longer the truth's exact coefficients (``twin/policies.py``: ``proxy_factors``, ``mis_proxy``; since
+decision 10 that version is the labeled upper bound ``*_knowstruth``, and ``tiered`` and ``pkgfn3_ga`` rank by a proxy
+fitted to the start data, tested in ``test_proxy_s0.py``). Each test runs in
 seconds; no twin is run. Run this file in its own process: ``install`` patches the engine for the rest of it.
 Everything is simulated."""
 import pickle
@@ -39,12 +41,14 @@ def _pilot_screen():
 # ------------------------------------------------------------------------------------------------- the proxy
 @pytest.mark.parametrize("key", KEYS)
 def test_fixed_proxy_is_tiered_mis(key):
-    """Stage 0's ``tiered`` ranks by round 2's ``tiered_mis`` proxy: the same factors, the same numbers."""
+    """``tiered_knowstruth`` (stage 0's ``tiered`` before decision 10, kept as the labeled upper bound "knows the truth
+    on average") ranks by round 2's ``tiered_mis`` proxy: the same factors, the same numbers. Stage 0's ``tiered`` now
+    ranks by the proxy fitted to the start data (``test_proxy_s0.py``)."""
     rng = np.random.default_rng(0)
     for seed in range(4):
         m = P1.TieredMis(key, seed)
         assert P1.proxy_factors(seed) == m.f
-        p = arms_s0.make("tiered", key, seed).inner
+        p = arms_s0.make("tiered_knowstruth", key, seed).inner
         assert p.proxy_f == m.f
         old = P1.Tiered(key, seed)
         moved = could = 0
@@ -178,8 +182,10 @@ def test_bofn7_noreuse():
 
 
 def test_pkgfn3_ga_proxy():
-    p = arms_s0.make("pkgfn3_ga", "flaime_al", 2)
-    assert p.proxy_f == P1.proxy_factors(2)
+    p = arms_s0.make("pkgfn3_ga_knowstruth", "flaime_al", 2)
+    assert p.proxy_f == P1.proxy_factors(2) and p.name == "pkgfn3_ga_knowstruth"
+    f = arms_s0.make("pkgfn3_ga", "flaime_al", 2)                  # decision 10: the fitted proxy
+    assert getattr(f, "proxy_f", None) is None and f.proxy_fit is not None and f.name == "pkgfn3_ga"
     q = arms_s0.make("pkgfn3_ga_truthproxy", "flaime_al", 2)
     assert getattr(q, "proxy_f", None) is None and q.name == "pkgfn3_ga_truthproxy"
 
@@ -193,6 +199,8 @@ def test_install_registers_once():
     arms_s0.install("pilot")
     assert bench6.make_policies is f and R6C.Twin6c._s0_expert
     pols = bench6.make_policies("tiered", 0)
+    assert all(p.inner.proxy_f is None and p.inner.proxy_fit.seed == 0 for p in pols.values())
+    pols = bench6.make_policies("tiered_knowstruth", 0)
     assert all(p.inner.proxy_f == P1.proxy_factors(0) for p in pols.values())
     pols = bench6.make_policies("expert", 0)
     assert all(isinstance(p.inner, Expert) and type(p.inner).__name__ == "ExpertS0" for p in pols.values())
@@ -260,7 +268,7 @@ def test_tiered_and_expert_keep_inside_the_limits():
 def test_stage0_planners_checkpoint_by_reference():
     """A checkpoint (cloudpickle) saves stage 0's planner classes by reference: a restored run gets this module's."""
     from twin import ckpt6
-    for name in ("tiered", "expert", "bofn7_noreuse"):
+    for name in ("tiered", "tiered_knowstruth", "expert", "bofn7_noreuse", "pkgfn3_ga"):
         p = arms_s0.make(name, "onr_cu", 1)
         q = pickle.loads(ckpt6.dumps(p))
         assert type(getattr(q, "inner", q)) is type(getattr(p, "inner", p))

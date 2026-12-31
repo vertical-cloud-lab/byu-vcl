@@ -198,6 +198,8 @@ class Random(Base):
 # twin/opt/arms_s0.py); one without it (every older arm) ranks as before, so old rows reproduce.
 # Review 2 (2026-12-31): with median factor 1 it is still centered on the truth and ranks designs almost as the truth's
 # coefficients do (median Spearman 0.96, stage0/review/proxy_corr_s0.txt); plan606.md states it as a difference.
+# Decision 10 (Sterling, 2026-12-31): stage 0's ``tiered`` and ``pkgfn3_ga`` now rank by a proxy fitted to the start
+# data (``proxy_fit``, twin/opt/proxy_s0.py); this one survives only as the labeled upper bound ``*_knowstruth``.
 PROXY_SIGMA = 0.4
 PROXY_KEYS = ("Al", "Ni", "Mn", "Mg", "Cu", "Zn", "Si", "Cr", "Li", "Fe", "Ti", "Zr", "Sc", "Er", "Ce", "Sn",
               "ppt_Sc", "ppt_Zr")
@@ -230,6 +232,7 @@ class Tiered(Base):
     KEEP = 24
     sim_kind = "sim_open"           # "sim_tc": screen with Thermo-Calc instead ($10 a call)
     proxy_f = None                  # stage 0: ``proxy_factors(seed)`` ranks by the truth's coefficients with error
+    proxy_fit = None                # stage 0, decision 10: a ``proxy_s0.Proxy``, fitted to the start data
 
     def __init__(self, key, seed=0):
         super().__init__(key, seed)
@@ -237,6 +240,10 @@ class Tiered(Base):
         self.shortlist = []
 
     def proxy(self, comp, out):
+        fp = getattr(self, "proxy_fit", None)   # stage 0, decision 10 (twin/opt/proxy_s0.py): the lab's start data;
+        if fp is not None:                      # 0 for every design until they can support a fit
+            x = fp.value(comp, out)
+            return 0.0 if x is None else float(x)
         f = getattr(self, "proxy_f", None)      # stage 0 (see ``mis_proxy``); None: the old proxy, the truth's own
         if f is not None:
             return mis_proxy(self.al, f, comp, out)

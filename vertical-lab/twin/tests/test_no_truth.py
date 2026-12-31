@@ -26,7 +26,10 @@ Every arm the pilot and stage 0 run is built and run in round 8's engine as the 
    fails if they are the truth's own (aluminum: ``truth_al.H_SS``; copper: ``CuTruth.strength``'s solid-solution
    coefficients, read off the truth by probing it): three or more of aluminum's within 1 %, or two or more of copper's.
    Checks 1 and 2 can't see a number copied into a planner's code, which is how the plain funnel's proxy held the
-   truth; this one can.
+   truth; this one can. It can't see the same numbers with noise on them (stage 0's first fix, the truth's
+   coefficients times lognormal factors, now the labeled upper bound ``*_knowstruth``): ``test_proxy_s0.py``'s
+   ``follows_data`` can, and fails any proxy, with or without noise, that doesn't follow the lab's own readings
+   (decision 10, 2026-12-31: ``tiered`` and ``pkgfn3_ga`` now rank by a proxy fitted to the start data).
 
 ``test_detects_the_old_funnel`` runs the same checks on the old funnel (``tiered_truthproxy``, the engine's ``tiered``)
 and the old ``pkgfn3_ga`` and requires them to fail. In six days the model-based arms decide only by their start (the
@@ -653,7 +656,10 @@ def test_detects_an_unsealed_lazy_map():
 
 
 def test_proxy_probe():
-    """Check 3 on the proxies themselves: the old proxy is the truth's, stage 0's is not, for seeds 0-15."""
+    """Check 3 on the proxies themselves: the old proxy is the truth's, and stage 0's first fix (the truth's
+    coefficients times lognormal factors, now ``*_knowstruth``) passes it for seeds 0-15: the 1 % probe can't see
+    coefficients with noise on them. ``test_proxy_s0.py`` catches that version (decision 10); the fitted proxy that
+    replaced it is checked here too."""
     from twin import policies as P1
     tc = truth_coefficients()
     assert tc["onr_cu"]["Al"] == pytest.approx(14.0) and tc["onr_cu"]["Ni"] == pytest.approx(2.6)
@@ -664,3 +670,11 @@ def test_proxy_probe():
             o = types.SimpleNamespace(al=al, proxy_f=P1.proxy_factors(s))
             r = proxy_leaks(P1.Tiered.proxy, o, al, tc)
             assert not r["leak"], (s, al, r["same"])
+        from twin.opt import proxy_s0                         # the fitted proxy, before and after a fit
+        key = "flaime_al" if al else "onr_cu"
+        fp = proxy_s0.Proxy(key, 0)
+        o = types.SimpleNamespace(al=al, proxy_f=None, proxy_fit=fp)
+        assert not proxy_leaks(P1.Tiered.proxy, o, al, tc)["leak"]
+        sp = __import__("twin.spaces", fromlist=["SPACES"]).SPACES[key]
+        fp.model = proxy_s0.fit(key, [(sp.composition(d), 150.0 + 7.0 * i) for i, d in enumerate(fp.designs)])
+        assert fp.fitted and not proxy_leaks(P1.Tiered.proxy, o, al, tc)["leak"]
