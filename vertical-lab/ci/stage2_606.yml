@@ -15,10 +15,12 @@
 # How to run it (stage2/README.md):
 #   1. groups=selftest, release empty, chain=1: a few minutes; check the summary counts, the artifacts and the
 #      chained second dispatch (it should plan nothing and stop).
-#   2. groups=wave1, chain=12, release=stage2-606-data: the first wave, carried to its year's end by its own chain.
-#      Every dispatch's summary applies the stop rules; any that holds stops the chain.
-#   3. A person reads the wave's verdict and summary. Then groups empty (everything), resume_run_id = the wave's last
-#      dispatch, chain=25: the wave's finished runs are skipped, the rest run.
+#   2. groups=wave1, chain=0, release=stage2-606-data, with the chosen version, pin and fast: the first wave, one
+#      dispatch of about 5 hours (the tests job runs with it). Its summary applies the stop rules.
+#   3. A person reads the wave's verdict and summary (if a rule holds: fix, runs=fresh=NAME,... and dispatch the wave
+#      again). Then groups empty (everything), resume_run_id = the wave's dispatch, chain=25, the same version, pin
+#      and release: the wave's finished runs are skipped, its stopped runs carry on with the rest, and each dispatch
+#      starts the next until nothing is left, a dispatch moves nothing on, or a stop rule holds.
 # Every dispatch of a campaign must name the same version and pin: the ledger refuses another version, run_pack_s2.sh
 # another pin (pin-mismatch).
 #
