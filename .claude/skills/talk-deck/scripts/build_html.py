@@ -74,8 +74,8 @@ def el_html(e):
         if e["kind"] == "clip":
             attr = common(e) + f' data-play="{e["play"]}"' + (' data-appear="1"' if e.get("appear") else "")
             return (f'<div class="media clipbox"{attr} style="{st}"><video class="clip" src="media/{e["file"]}" preload="auto" playsinline '
-                    f'style="object-fit:{fit}"{"" if e["audio"] else " muted"}></video><img class="poster" src="media/{e["poster"]}" style="object-fit:{fit}"></div>')
-        return f'<div class="media"{common(e)} style="{st}"><img src="media/{e["file"]}" style="object-fit:{fit}"></div>'
+                    f'style="object-fit:{fit}"{"" if e["audio"] else " muted"}></video><img class="poster" src="media/{e["poster"]}" alt="{E(e.get("alt", ""))}" style="object-fit:{fit}"></div>')
+        return f'<div class="media"{common(e)} style="{st}"><img src="media/{e["file"]}" alt="{E(e.get("alt", ""))}" style="object-fit:{fit}"></div>'
     if t == "rect":
         st = box_css(e["box"]) + f";background:{e.get('fill', 'none')}"
         if e.get("line"):

@@ -25,7 +25,8 @@
     {
      "path": "assets/chart.png",
      "kind": "image",
-     "fit": "contain"
+     "fit": "contain",
+     "alt": "Bar chart: setup time fell from 56 minutes to 19 after scripting (invented data)"
     }
    ],
    "say": "Most of the time went into retyping settings, so we scripted that part first."

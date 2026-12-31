@@ -111,7 +111,7 @@ def media_el(s, k, m, box, fit=None, **kw):
     if not f:
         return None
     return {"t": "media", "key": key(s, k), "file": f["file"], "poster": f.get("poster"), "kind": f["kind"], "audio": f.get("audio", False),
-            "seconds": f.get("seconds"), "box": box, "fit": fit or m.get("fit", "contain"), **kw}
+            "seconds": f.get("seconds"), "box": box, "fit": fit or m.get("fit", "contain"), "alt": m.get("alt", ""), **kw}
 
 
 def all_clips(s):

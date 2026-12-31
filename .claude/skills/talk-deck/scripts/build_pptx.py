@@ -164,6 +164,8 @@ def add_media(sl, e, k):
         pic.crop_left = pic.crop_right = cw / 2
         pic.crop_top = pic.crop_bottom = ch / 2
     pic.name = name_of(e, k)
+    if e.get("alt"):   # alt text, read by screen readers and kept in exported PDFs
+        pic._element.nvPicPr.cNvPr.set("descr", e["alt"])
     return pic
 
 
