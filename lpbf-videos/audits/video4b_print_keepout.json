@@ -1,0 +1,27 @@
+{
+ "clip": "video4b_print",
+ "frames_checked": 6441,
+ "frames_in_zone": 0,
+ "runs": [],
+ "fps": 30,
+ "zone_mark_a": {
+  "x": [
+   65.97,
+   342.0
+  ],
+  "y": [
+   -120.0,
+   148.0
+  ],
+  "z": [
+   0.0,
+   331.0
+  ]
+ },
+ "zone": "Audrey's keep-out (digital-alloy-lab readings.md, change 4, Dec 30): everything right of the cone's water couplings, from the couplings down to the floor, from 65.97 mm right of the cone's axis; its depth, from the chamber's front face to the cabinet's front (the space under the chamber where the couplings and hoses hang), is our reading (lpbfvid.atomizer.KEEP_OUT)",
+ "strict_y0": -400.0,
+ "frames_in_strict_zone": 0,
+ "strict_runs": [],
+ "watched": "every part of the arm units arm1, arm2 and what they carry, and v4a:lift, v4a:rails",
+ "method": "a frame counts when a vertex of a watched mesh is inside the box; depth_mm is how far the deepest such vertex is right of the zone's left face (x 65.97 in Mark A's frame)"
+}

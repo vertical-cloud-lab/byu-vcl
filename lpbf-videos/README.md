@@ -14,7 +14,8 @@ Nothing is modelled twice. Everything on screen comes from three other branches,
 
 | Source | What it gives | Pin |
 | --- | --- | --- |
-| byu-vcl PR 318, `vertical-lab/` | the PyVista scene framework, the UR12e on its MiR250 with its cameras and Class D extinguisher, the rePowder atomizer, the multi-doser | `3b1c730` |
+| byu-vcl PR 318, `vertical-lab/` | the PyVista scene framework, the UR12e on its MiR250 with its cameras and Class D extinguisher, the multi-doser | `3b1c730` |
+| byu-vcl PR 318, `vertical-lab/repowder/model.py` and `dims.json` | the rePowder atomizer, from measurements at the machine, laid over the tree above (`RP_SHA` in `fetch_sources.sh`; see [PR 318's measured rePowder](#pr-318s-measured-repowder-2026-12-31)) | `e80a925` |
 | byu-vcl PR 441, `docs/lab-tour/` | the true-scale CB154 room, its stations and props | `afa65c6` (kept: see [PR 441's new room](#pr-441s-new-room-not-taken-yet)) |
 | digital-alloy-lab PR 266, `desktop-lpbf/` | the printer's CadQuery model (`cad/lpbf_low.py`) and its own build animation (`cad/render_build.py`, version 4) | `61c286c` |
 
@@ -272,12 +273,14 @@ own section below.
   latches the lid. Only the machines move themselves: the doser's shuttle, the press, and the lift below.
 - **The container** (reworked 2026-12-05, below). A lift under it (invented: nothing in the repos, AMAZEMET's
   documents or DAL's SOPs has one; PR 318's own container step holds the weight with a second arm and was never
-  animated clear of collisions, and DAL's SOP has a person hold it) takes its weight. Arm 1 pulls the clamp's front half open by the 16 mm lug on
-  its front, with the fingers closing across the lug; closing on its height hits the chamber and the valve lever. The
-  lift then lowers the container 20 mm, rolls it 235 mm out on floor rails, clear of the chamber, and raises it
-  768 mm. Any lower, and every IK branch at the container puts the arm's forearm in its own cabinet. No MiR250 stop
-  nearer the container fits between the rePowder and the printer's bench. The arm takes the container by its valve lever,
-  PR 318's stand-in for a lifting point, and stands it on the cradle on its cabinet.
+  animated clear of collisions, and DAL's SOP has a person hold it) takes its weight. Arm 1 pulls the clamp's front
+  half open by the 16 mm lug on its front, with the fingers closing across the lug; closing on its height hits the
+  chamber and the valve lever. The lift then lowers the container 20 mm, rolls it 235 mm out on floor rails, clear of
+  the chamber, and raises it 768 mm (3 mm and 801 mm since PR 318's measured model:
+  [below](#pr-318s-measured-repowder-2026-12-31)). Any lower, and every IK branch at the container puts the arm's
+  forearm in its own cabinet. No MiR250 stop nearer the container fits between the rePowder and the printer's bench.
+  The arm takes the container by its valve lever, PR 318's stand-in for a lifting point, and stands it on the cradle
+  on its cabinet.
 - **The dose didn't render.** The falling powder was drawn as points, which the Unreal cook turns into 0.8 mm grains.
   It is now a thin mesh column with a few grains (`chargestation.stream`).
 - **The atomizer model with cameras and screens.** DAL PR 189's camera units and displays (`atom_cams`) are on the
@@ -459,6 +462,8 @@ without drawing. The reports are in [`audits/`](audits/).
 | 4a | 12,285 | 0 | 0 | the valve and the clean container, the pin and the lid's knob reached by their own branches; see [Video 4](#video-4-reworked-after-the-review-on-pr-488-2026-12-03) |
 | 4b | 6441 | 149 | 0 | the reservoir's way back, the rim wiper, the door's handle; what is left is listed in [Video 4b](#video-4b) |
 
+On PR 318's measured rePowder these counts change for video 4a: see [below](#pr-318s-measured-repowder-2026-12-31).
+
 **Video 1** draws on DAL PR 266's own stage, which PR 318's audit can't see, so its stage-2 record is replayed frame by
 frame into `collide.Movers` (`python -m lpbfvid.audit_record out/record/v1_<chapter>`). The machining's own contacts
 are sorted out first, by the labels the record now carries: the cutter in the stock it removes, the cutter's side past
@@ -485,6 +490,151 @@ of the guard and the rack's side panel.
 
 **Video 3: 0 frames.** The strips as in video 2; the chargers' floor plate and sprung contacts are soft (they sit under
 the MiR250's skirt, which PR 318 draws down to the floor); three joint moves are planned round the MiR250's camera mast.
+
+## PR 318's measured rePowder (2026-12-31)
+
+The rePowder is now PR 318's model refined with Audrey's readings at the machine
+([PR 318's summary](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-8238872463)). `fetch_sources.sh`
+lays `vertical-lab/repowder/model.py` and `dims.json` from `e80a925` over the PR 318 tree at `3b1c730`, so the arm,
+the MiR250, the multi-doser and the audit stay as they were. `RP_SHA` there is the one line to change for a newer
+model, and the mesh cache is keyed on the model's own hash. `dims.json` marks every dimension measured, video, vendor
+or assumed. Its origin is Mark A, the floor under the cone's axis, which is x 288 in the model's own frame.
+
+**What changed on screen** (`lpbfvid/atomizer.py`):
+
+- **New measured parts.**
+  - The cone (spigot, flange, side port, funnel and frame plate), with its KF face at z 246.
+  - Two toggle latches on the cone, the water couplings with their two Ø18 hoses down to the floor, and the tower's
+    cable.
+  - The base frame. Its rails are 92 to 134 mm high and now start 4 mm behind the axis; they used to start 150 mm in
+    front of it.
+  - The blue cabinet. Its front is 17 mm further forward (y 148) and its underside is 41 mm lower.
+- **The cup is lower.** The cup is still the videos' model (the clamp, the container with its own valve and lever, and
+  the splash plate), but it sits 50 mm lower, on the measured joint. The container's base is at z 10, 10 mm above the
+  floor.
+- **The videos' airlock valve is hidden.** That is the valve between the cone and the clamp (PR 318's `VIDEO_ONLY`).
+  The measured cone has none, and PR 318's export leaves it out.
+- **One correction to PR 318's numbers** (`atomizer.DIM_FIXES`, also in the cache key). The hose loop's far leg spans
+  166 to 184 mm from the axis, so its centre is 175 mm. `dims.json` has 166.
+- **`FOOT_C` is kept**, so the cone's axis stays where videos 2 to 4 have it. Centring on the measured feet instead
+  would move the machine 96.5 mm right and 77 mm forward, and every arm path at the machine would move with it.
+- **What hangs on the cup moved down with it.**
+  - The arm now takes the container's lever on the container's own frame (`atomizer.HANDLE_ON_CAN`). `HANDLE` is
+    (356, −94, 225), 50 mm lower.
+  - `powdercan` puts its container on that same base.
+  - The lift under the container is now one function, `powdercan.add_lift`, shared by videos 4a and 4b. It is
+    narrower than before: a carriage of ±58 mm, rails at 40 to 56 mm and a platform of radius 60. That keeps it left
+    of the keep-out.
+
+**Audrey's keep-out.** Audrey asked that nothing go right of the couplings, from 66 mm out and down to the floor
+(DAL `atomizer-collection-cup/robot/readings.md`, branch `claude/issue-646-20261223-1913`).
+
+- `atomizer.KEEP_OUT` reads that as a box in Mark A's frame:
+  - x 65.97 (the couplings' edge) to 342 (the cabinet's right side);
+  - y −120 (the chamber's front) to 148 (the cabinet's front);
+  - z 0 to 331 (the couplings' top).
+- `lpbfvid/keepout.py` checks that box on every frame of videos 3, 4a and 4b under `ARM_AUDIT=1`. It tests every
+  vertex of both units (the MiR250, its cabinet, the arm, the gripper and what it carries), and of the lift. It writes
+  `<video>_keepout.json`.
+- It also counts a stricter reading, which carries the box forward to the walkway line (y −400) and so takes in the
+  floor in front of the chamber.
+
+**Grasps.** PR 318's audit lets the gripper touch the part it is taking, but it never checks that it does. A grasp
+planned on a part that has since moved closes on air and still passes. `lpbfvid/graspcheck.py` closes that gap. At
+every grasp an arm records, it measures the shortest distance to the part the grasp names from whatever takes it: the
+gripper, the meshes drawn on its fingers (video 4b's plate fingers), what the arm holds, and a tool let go of in the
+same frame (PR 318's tong hands its hold to the cup it shuts on). More than 2 mm counts as a miss, and the results go
+to `<video>_grasps.json`.
+
+**Video 4a's container beat had to be re-planned.**
+
+- On the new model, the old moves collided in 154 of the 1925 frames from beat 7 on. Wrist 1 and the forearm hit the
+  floor and the lift's rails while the arm worked the lever, because the lever's end is now 50 mm lower.
+- The fingers also went 25 mm into the keep-out. The arm took the lever 70 mm out from its stem, so the fingers
+  reached Mark A x 90.
+- Three changes fix it:
+  - The arm now takes the lever 36 mm from its stem (`LEVER_R`).
+  - Its joint move ends 150 mm in front of the lever, and it goes straight in from there (`LEVER_VIA`). Ending 180 or
+    260 mm in front folds the arm into its own cabinet.
+  - The lift lowers the container 3 mm off the joint (DAL's figure). The old 20 mm would now put it into the floor.
+
+| Video (`ARM_AUDIT=1`, every frame at 30 frames/s, PR 318 at `e80a925`) | Frames | Arms | Movers | Keep-out | Strict keep-out (to y −400) | Grasps more than 2 mm off |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 | 3099 | no arms | 0 | not checked (no arms) | not checked | – (no arms) |
+| 3 | 2941 | 0 | 0 | 0 | 0 | none (no grasps) |
+| 4a | 12,299 | 0 (three paths fixed, below) | 95, in 5 runs: the lid's back (72) and the container in the lift (23), below | 0 | 562 | 0 of 89 (largest gap 0.4 mm) |
+| 4b | 6441 | 149, the same 45 runs as before ([Video 4b](#video-4b)) | 0 | 0 | 0 | 2 of 15: both overflow jars, taken 18 mm off their fins (beat 10, not from this change) |
+
+**What the audits found on the new model.** Videos 2, 3 and 4b come out exactly as before. Video 4a had arm contacts
+in three places, and all three are fixed:
+
+- **Beat 7, the container's lever:** 154 frames (above).
+- **Beat 3, the charge:** frames 3043 to 3047 before the fix. The fingers opened during the joint move to a plug at
+  the rack, but the move was planned and checked with them as they were, so the right finger went 0.3 mm into the
+  cabinet and into its right side door. They now open first (`chargeflow.ChargeFlow.layer2`).
+- **Beat 5, the furnace:** frames 7302 to 7354 before the fix. PR 318's latch work opens the fingers fully to let the
+  latch's loop fall, and the left finger went 0.3 mm into the cabinet's front and stayed there while the arm backed
+  out. The fingers now open only as far as they did coming onto the loop (`furnace.Furnace.unclamp`, `LET_GO`).
+
+Both grazes came from the measured cabinet front, at y 148, which is 17 mm further forward than in the videos' model.
+Two contacts are left, and neither is an arm path:
+
+- **The lid's back goes 12 mm into the cabinet's front as the lid shuts** (movers, 72 frames). This is PR 318's own
+  item 1: the lid comes from the videos and the cabinet front from the readings, and they overlap by 12 mm.
+- **The container runs into the lift and the clamp** (movers, 23 frames). As it is lowered 3 mm and rolled out, the
+  container, its powder and the splash plate go up to 6 mm into the lift's carriage and column and into the clamp's
+  front half. The lift does not fit (see "Still needs a person" below).
+
+**Before and after.** These are made with `rp_stills.py`. The left side is PR 318 at `3b1c730` and the right side is
+`e80a925`. The orange box is the keep-out. Arm 1 stands at video 4a's container stop with its fingers on the lever.
+
+![rePowder before and after: front right, cup](previews/rp_e80a925_compare_1.jpg)
+![rePowder before and after: right, rails](previews/rp_e80a925_compare_2.jpg)
+
+The next sheet uses three of the videos' own shots (`rp_stills.py --video-views`), drawn the way the videos draw
+them:
+
+![rePowder before and after in the videos' shots](previews/rp_e80a925_compare_3.jpg)
+
+**Finished videos that show the old rePowder.** Everything rendered before this change does: videos 2, 3, 4a and 4b
+(video 1 has no rePowder). That covers ORC's Unreal renders of 2026-12-09, the 2026-12-05 stage-1 previews, and the
+2026-12-05 bundles in the dataset's `unreal/` folder. How much the change shows:
+
+- **4a: clearly.** Beat 7 works the cup in close-up (C_CONT and C_CONT_LO, above).
+  - The cup hangs 50 mm higher, on the videos' outlet, with the airlock valve.
+  - The couplings, the hoses and the frame plate are missing.
+  - The base frame is black and starts in front of the axis.
+  - The arm takes the lever further out.
+  - Beats 5 and 6, the furnace, change little: PR 318 left the furnace, its lid and its latch as they were (the
+    crucible's datum is still z 1219.2), though the cabinet behind them is 17 mm further forward.
+- **4b: barely.** The rePowder only shows at room scale, across the aisle from the printer, and the container handed
+  over is the same.
+- **2 and 3: barely.** The rePowder is only a backdrop at room scale. Video 2's last shot comes closest, and even there
+  the cup is out of frame and the change is a few pixels at the bottom edge.
+
+**Still needs a person.**
+
+- **The lift does not fit.** On the measured joint, PR 318's container hangs only 10 mm above the floor. The lift needs
+  about 25 mm under it (a 10 mm carriage and a 12 mm platform), so the container runs into it (above). A 3 mm drop
+  also leaves the splash plate in the clamp's front half as the lift rolls out; the old 20 mm cleared the clamp but
+  would now put the container into the floor. The lift is our own invention, so how the container should come off is
+  a design question. Three options:
+  - a support from the side (PR 318's fork);
+  - a shallower carriage in a recess in the floor;
+  - DAL's catalog cup, which leaves 23 mm under its cap for a 15.1 mm plate that slides out to the left.
+- **The keep-out's depth.** This change reads Audrey's zone as the space under the chamber (y −120 to 148). Under the
+  stricter reading, out to the walkway line (y −400), video 4a is inside it for 562 of its 12,299 frames. Arm 1's
+  MiR250 crosses it four times as it drives in and between the stops. The gripper and wrist reach into it while they
+  work the container's lever and the clamp's lug from the front right, in front of the chamber.
+  Taking the container from the left or the front only would mean a new container stop, and no stop nearer the heat
+  exchanger fits ([above](#video-4-reworked-after-the-review-on-pr-488-2026-12-03)).
+- **The cabinet's front at the furnace's height.** The lid's 12 mm overlap is the videos' lid against the measured
+  cabinet front (y 148). PR 318 asks for that reading. Once it is in `dims.json`, moving `RP_SHA` and running the
+  audits again shows whether the overlap goes away.
+- **`FOOT_C`.** Either keep the axis where the videos have it (this change does), or centre on the measured feet and
+  re-plan every arm path at the machine.
+- **Re-rendering.** Decide whether to re-render 4a, and 2, 3 and 4b to match. Each would need recording again, then
+  cooking and packing (see [Stage 2](#stage-2)). Nothing has been re-rendered or uploaded.
 
 ## Assumptions
 

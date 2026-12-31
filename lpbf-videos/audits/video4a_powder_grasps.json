@@ -1,0 +1,1433 @@
+{
+ "clip": "video4a_powder",
+ "grasps": 89,
+ "misses": 0,
+ "tol_mm": 2.0,
+ "rows": [
+  {
+   "frame": 612,
+   "seconds": 20.4,
+   "arm": "arm1ur",
+   "part": "cup0",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup0/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    2705.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 1449,
+   "seconds": 48.3,
+   "arm": "arm1ur",
+   "part": "cup0",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup0/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1138.0
+   ]
+  },
+  {
+   "frame": 1610,
+   "seconds": 53.67,
+   "arm": "arm1ur",
+   "part": "cup1",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "cup1/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    2745.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 1711,
+   "seconds": 57.03,
+   "arm": "arm1ur",
+   "part": "cup1",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "cup1/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1138.0
+   ]
+  },
+  {
+   "frame": 1740,
+   "seconds": 58.0,
+   "arm": "arm1ur",
+   "part": "cup2",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "cup2/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    2785.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 1841,
+   "seconds": 61.37,
+   "arm": "arm1ur",
+   "part": "cup2",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup2/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1138.0
+   ]
+  },
+  {
+   "frame": 1870,
+   "seconds": 62.33,
+   "arm": "arm1ur",
+   "part": "cup3",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup3/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    2825.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 1971,
+   "seconds": 65.7,
+   "arm": "arm1ur",
+   "part": "cup3",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup3/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1138.0
+   ]
+  },
+  {
+   "frame": 2059,
+   "seconds": 68.63,
+   "arm": "arm1ur",
+   "part": "cup0",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup0/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    2705.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 2896,
+   "seconds": 96.53,
+   "arm": "arm1ur",
+   "part": "cup0",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup0/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1138.0
+   ]
+  },
+  {
+   "frame": 3086,
+   "seconds": 102.87,
+   "arm": "arm1ur",
+   "part": "plug0",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "plug0/whole",
+   "part_meshes": 2,
+   "tcp_world": [
+    2705.0,
+    -514.0,
+    810.5
+   ]
+  },
+  {
+   "frame": 3239,
+   "seconds": 107.97,
+   "arm": "arm1ur",
+   "part": "cup0",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup0/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    2705.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 3455,
+   "seconds": 115.17,
+   "arm": "arm1ur",
+   "part": "vp_punch",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vpress/punch",
+   "part_meshes": 2,
+   "tcp_world": [
+    3395.0,
+    -564.0,
+    1019.0
+   ]
+  },
+  {
+   "frame": 3977,
+   "seconds": 132.57,
+   "arm": "arm1ur",
+   "part": "vp_punch",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vpress/punch",
+   "part_meshes": 2,
+   "tcp_world": [
+    3179.0,
+    -550.0,
+    1134.5
+   ]
+  },
+  {
+   "frame": 4178,
+   "seconds": 139.27,
+   "arm": "arm1ur",
+   "part": "cup0",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup0/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    3179.0,
+    -550.0,
+    1155.5
+   ]
+  },
+  {
+   "frame": 4788,
+   "seconds": 159.6,
+   "arm": "arm1ur",
+   "part": "cup0",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "cup0/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1145.5
+   ]
+  },
+  {
+   "frame": 4973,
+   "seconds": 165.77,
+   "arm": "arm1ur",
+   "part": "vp_wand",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vp_wand/wand",
+   "part_meshes": 2,
+   "tcp_world": [
+    3285.0,
+    -564.0,
+    1089.0
+   ]
+  },
+  {
+   "frame": 5263,
+   "seconds": 175.43,
+   "arm": "arm1ur",
+   "part": "cup1",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup1/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    2745.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 5364,
+   "seconds": 178.8,
+   "arm": "arm1ur",
+   "part": "cup1",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup1/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1138.0
+   ]
+  },
+  {
+   "frame": 5392,
+   "seconds": 179.73,
+   "arm": "arm1ur",
+   "part": "plug1",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "plug1/whole",
+   "part_meshes": 2,
+   "tcp_world": [
+    2745.0,
+    -514.0,
+    810.5
+   ]
+  },
+  {
+   "frame": 5413,
+   "seconds": 180.43,
+   "arm": "arm1ur",
+   "part": "cup1",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup1/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    2745.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 5445,
+   "seconds": 181.5,
+   "arm": "arm1ur",
+   "part": "vp_punch",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vpress/punch",
+   "part_meshes": 2,
+   "tcp_world": [
+    3395.0,
+    -564.0,
+    1019.0
+   ]
+  },
+  {
+   "frame": 5520,
+   "seconds": 184.0,
+   "arm": "arm1ur",
+   "part": "vp_punch",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vpress/punch",
+   "part_meshes": 2,
+   "tcp_world": [
+    3179.0,
+    -550.0,
+    1134.5
+   ]
+  },
+  {
+   "frame": 5548,
+   "seconds": 184.93,
+   "arm": "arm1ur",
+   "part": "cup1",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup1/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    3179.0,
+    -550.0,
+    1155.5
+   ]
+  },
+  {
+   "frame": 5634,
+   "seconds": 187.8,
+   "arm": "arm1ur",
+   "part": "cup1",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "cup1/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1145.5
+   ]
+  },
+  {
+   "frame": 5661,
+   "seconds": 188.7,
+   "arm": "arm1ur",
+   "part": "vp_wand",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vp_wand/wand",
+   "part_meshes": 2,
+   "tcp_world": [
+    3285.0,
+    -564.0,
+    1089.0
+   ]
+  },
+  {
+   "frame": 5709,
+   "seconds": 190.3,
+   "arm": "arm1ur",
+   "part": "cup2",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup2/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    2785.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 5810,
+   "seconds": 193.67,
+   "arm": "arm1ur",
+   "part": "cup2",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup2/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1138.0
+   ]
+  },
+  {
+   "frame": 5838,
+   "seconds": 194.6,
+   "arm": "arm1ur",
+   "part": "plug2",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "plug2/whole",
+   "part_meshes": 2,
+   "tcp_world": [
+    2785.0,
+    -514.0,
+    810.5
+   ]
+  },
+  {
+   "frame": 5859,
+   "seconds": 195.3,
+   "arm": "arm1ur",
+   "part": "cup2",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup2/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    2785.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 5891,
+   "seconds": 196.37,
+   "arm": "arm1ur",
+   "part": "vp_punch",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vpress/punch",
+   "part_meshes": 2,
+   "tcp_world": [
+    3395.0,
+    -564.0,
+    1019.0
+   ]
+  },
+  {
+   "frame": 5966,
+   "seconds": 198.87,
+   "arm": "arm1ur",
+   "part": "vp_punch",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vpress/punch",
+   "part_meshes": 2,
+   "tcp_world": [
+    3179.0,
+    -550.0,
+    1134.5
+   ]
+  },
+  {
+   "frame": 5994,
+   "seconds": 199.8,
+   "arm": "arm1ur",
+   "part": "cup2",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup2/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    3179.0,
+    -550.0,
+    1155.5
+   ]
+  },
+  {
+   "frame": 6080,
+   "seconds": 202.67,
+   "arm": "arm1ur",
+   "part": "cup2",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "cup2/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1145.5
+   ]
+  },
+  {
+   "frame": 6107,
+   "seconds": 203.57,
+   "arm": "arm1ur",
+   "part": "vp_wand",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vp_wand/wand",
+   "part_meshes": 2,
+   "tcp_world": [
+    3285.0,
+    -564.0,
+    1089.0
+   ]
+  },
+  {
+   "frame": 6155,
+   "seconds": 205.17,
+   "arm": "arm1ur",
+   "part": "cup3",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup3/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    2825.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 6256,
+   "seconds": 208.53,
+   "arm": "arm1ur",
+   "part": "cup3",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup3/whole",
+   "part_meshes": 1,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1138.0
+   ]
+  },
+  {
+   "frame": 6284,
+   "seconds": 209.47,
+   "arm": "arm1ur",
+   "part": "plug3",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "plug3/whole",
+   "part_meshes": 2,
+   "tcp_world": [
+    2825.0,
+    -514.0,
+    810.5
+   ]
+  },
+  {
+   "frame": 6305,
+   "seconds": 210.17,
+   "arm": "arm1ur",
+   "part": "cup3",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup3/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    2825.0,
+    -550.0,
+    813.0
+   ]
+  },
+  {
+   "frame": 6337,
+   "seconds": 211.23,
+   "arm": "arm1ur",
+   "part": "vp_punch",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vpress/punch",
+   "part_meshes": 2,
+   "tcp_world": [
+    3395.0,
+    -564.0,
+    1019.0
+   ]
+  },
+  {
+   "frame": 6412,
+   "seconds": 213.73,
+   "arm": "arm1ur",
+   "part": "vp_punch",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vpress/punch",
+   "part_meshes": 2,
+   "tcp_world": [
+    3179.0,
+    -550.0,
+    1134.5
+   ]
+  },
+  {
+   "frame": 6440,
+   "seconds": 214.67,
+   "arm": "arm1ur",
+   "part": "cup3",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "cup3/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    3179.0,
+    -550.0,
+    1155.5
+   ]
+  },
+  {
+   "frame": 6526,
+   "seconds": 217.53,
+   "arm": "arm1ur",
+   "part": "cup3",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "cup3/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    3730.0,
+    -993.4,
+    1145.5
+   ]
+  },
+  {
+   "frame": 6553,
+   "seconds": 218.43,
+   "arm": "arm1ur",
+   "part": "vp_wand",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "vp_wand/wand",
+   "part_meshes": 2,
+   "tcp_world": [
+    3285.0,
+    -564.0,
+    1089.0
+   ]
+  },
+  {
+   "frame": 6824,
+   "seconds": 227.47,
+   "arm": "arm1ur",
+   "part": "rp:latch_lever",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "atl latch_lever",
+   "part_meshes": 2,
+   "tcp_world": [
+    2157.3,
+    -656.4,
+    1222.0
+   ]
+  },
+  {
+   "frame": 6968,
+   "seconds": 232.27,
+   "arm": "arm1ur",
+   "part": "rp:latch_lever",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "atl latch_lever",
+   "part_meshes": 2,
+   "tcp_world": [
+    2248.4,
+    -656.4,
+    1280.3
+   ]
+  },
+  {
+   "frame": 7016,
+   "seconds": 233.87,
+   "arm": "arm1ur",
+   "part": "rp:latch_lever",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "atl latch_lever",
+   "part_meshes": 2,
+   "tcp_world": [
+    2227.6,
+    -656.4,
+    1252.4
+   ]
+  },
+  {
+   "frame": 7168,
+   "seconds": 238.93,
+   "arm": "arm1ur",
+   "part": "rp:latch_loop",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "atl latch_loop",
+   "part_meshes": 1,
+   "tcp_world": [
+    2158.3,
+    -656.4,
+    1356.0
+   ]
+  },
+  {
+   "frame": 7225,
+   "seconds": 240.83,
+   "arm": "arm1ur",
+   "part": "rp:latch_loop",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "atl latch_loop",
+   "part_meshes": 1,
+   "tcp_world": [
+    2160.2,
+    -656.4,
+    1364.5
+   ]
+  },
+  {
+   "frame": 7300,
+   "seconds": 243.33,
+   "arm": "arm1ur",
+   "part": "rp:latch_loop",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "atl latch_loop",
+   "part_meshes": 1,
+   "tcp_world": [
+    2165.5,
+    -656.4,
+    1350.9
+   ]
+  },
+  {
+   "frame": 7511,
+   "seconds": 250.37,
+   "arm": "arm1ur",
+   "part": "rp:knob",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "w:hood_knob",
+   "part_meshes": 3,
+   "tcp_world": [
+    2136.0,
+    -742.4,
+    1449.1
+   ]
+  },
+  {
+   "frame": 7625,
+   "seconds": 254.17,
+   "arm": "arm1ur",
+   "part": "rp:knob",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "w:hood_knob",
+   "part_meshes": 3,
+   "tcp_world": [
+    1679.1,
+    -742.4,
+    1603.5
+   ]
+  },
+  {
+   "frame": 7771,
+   "seconds": 259.03,
+   "arm": "arm1ur",
+   "part": "safety_pin",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "crucible pin grip",
+   "part_meshes": 3,
+   "tcp_world": [
+    2002.3,
+    -752.4,
+    1397.0
+   ]
+  },
+  {
+   "frame": 7998,
+   "seconds": 266.6,
+   "arm": "arm1ur",
+   "part": "rp:arm",
+   "gap_mm": 0.1,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "holder_arm",
+   "part_meshes": 1,
+   "tcp_world": [
+    2042.3,
+    -728.4,
+    1397.0
+   ]
+  },
+  {
+   "frame": 8174,
+   "seconds": 272.47,
+   "arm": "arm1ur",
+   "part": "tong",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "tong_b handle",
+   "part_meshes": 12,
+   "tcp_world": [
+    2271.3,
+    -1258.4,
+    844.0
+   ]
+  },
+  {
+   "frame": 8296,
+   "seconds": 276.53,
+   "arm": "arm1ur",
+   "part": "cup0",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "tong_a jaw",
+   "nearest": "cup0/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    2322.3,
+    -1483.4,
+    1032.5
+   ]
+  },
+  {
+   "frame": 8407,
+   "seconds": 280.23,
+   "arm": "arm1ur",
+   "part": "tong",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "tong_b pin hole",
+   "part_meshes": 15,
+   "tcp_world": [
+    1972.4,
+    -707.5,
+    1548.2
+   ]
+  },
+  {
+   "frame": 8431,
+   "seconds": 281.03,
+   "arm": "arm1ur",
+   "part": "cup0",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "tong_a jaw",
+   "nearest": "cup0/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    1975.1,
+    -709.4,
+    1502.8
+   ]
+  },
+  {
+   "frame": 8475,
+   "seconds": 282.5,
+   "arm": "arm1ur",
+   "part": "tong",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "tong_b pin hole",
+   "part_meshes": 15,
+   "tcp_world": [
+    1988.0,
+    -718.4,
+    1466.2
+   ]
+  },
+  {
+   "frame": 8591,
+   "seconds": 286.37,
+   "arm": "arm1ur",
+   "part": "cup1",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "tong_a jaw",
+   "nearest": "cup1/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    2322.3,
+    -1393.4,
+    1032.5
+   ]
+  },
+  {
+   "frame": 8658,
+   "seconds": 288.6,
+   "arm": "arm1ur",
+   "part": "tong",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "tong_b pin hole",
+   "part_meshes": 15,
+   "tcp_world": [
+    2014.8,
+    -694.2,
+    1548.2
+   ]
+  },
+  {
+   "frame": 8672,
+   "seconds": 289.07,
+   "arm": "arm1ur",
+   "part": "cup1",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "tong_a jaw",
+   "nearest": "cup1/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    2013.7,
+    -697.2,
+    1502.8
+   ]
+  },
+  {
+   "frame": 8699,
+   "seconds": 289.97,
+   "arm": "arm1ur",
+   "part": "tong",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "tong_b pin hole",
+   "part_meshes": 15,
+   "tcp_world": [
+    2008.3,
+    -712.0,
+    1466.2
+   ]
+  },
+  {
+   "frame": 8783,
+   "seconds": 292.77,
+   "arm": "arm1ur",
+   "part": "cup2",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "tong_a jaw",
+   "nearest": "cup2/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    2322.3,
+    -1303.4,
+    1032.5
+   ]
+  },
+  {
+   "frame": 8850,
+   "seconds": 295.0,
+   "arm": "arm1ur",
+   "part": "tong",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "tong_b pin hole",
+   "part_meshes": 15,
+   "tcp_world": [
+    1974.4,
+    -751.9,
+    1548.2
+   ]
+  },
+  {
+   "frame": 8864,
+   "seconds": 295.47,
+   "arm": "arm1ur",
+   "part": "cup2",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "tong_a jaw",
+   "nearest": "cup2/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    1976.9,
+    -749.8,
+    1502.8
+   ]
+  },
+  {
+   "frame": 8891,
+   "seconds": 296.37,
+   "arm": "arm1ur",
+   "part": "tong",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "tong_b pin hole",
+   "part_meshes": 15,
+   "tcp_world": [
+    1989.0,
+    -739.6,
+    1466.2
+   ]
+  },
+  {
+   "frame": 8975,
+   "seconds": 299.17,
+   "arm": "arm1ur",
+   "part": "cup3",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "tong_b jaw",
+   "nearest": "cup3/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    2322.3,
+    -1213.4,
+    1032.5
+   ]
+  },
+  {
+   "frame": 9042,
+   "seconds": 301.4,
+   "arm": "arm1ur",
+   "part": "tong",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "tong_b pin hole",
+   "part_meshes": 15,
+   "tcp_world": [
+    2017.7,
+    -761.5,
+    1548.2
+   ]
+  },
+  {
+   "frame": 9056,
+   "seconds": 301.87,
+   "arm": "arm1ur",
+   "part": "cup3",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "tong_b jaw",
+   "nearest": "cup3/whole",
+   "part_meshes": 3,
+   "tcp_world": [
+    2016.4,
+    -758.5,
+    1502.8
+   ]
+  },
+  {
+   "frame": 9083,
+   "seconds": 302.77,
+   "arm": "arm1ur",
+   "part": "tong",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "tong_b pin hole",
+   "part_meshes": 15,
+   "tcp_world": [
+    2009.7,
+    -744.2,
+    1466.2
+   ]
+  },
+  {
+   "frame": 9288,
+   "seconds": 309.6,
+   "arm": "arm1ur",
+   "part": "rp:arm",
+   "gap_mm": 0.1,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "holder_arm",
+   "part_meshes": 1,
+   "tcp_world": [
+    2120.6,
+    -728.4,
+    1468.7
+   ]
+  },
+  {
+   "frame": 9445,
+   "seconds": 314.83,
+   "arm": "arm1ur",
+   "part": "safety_pin",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "crucible pin grip",
+   "part_meshes": 3,
+   "tcp_world": [
+    2997.3,
+    -1120.4,
+    890.0
+   ]
+  },
+  {
+   "frame": 9672,
+   "seconds": 322.4,
+   "arm": "arm1ur",
+   "part": "rp:knob",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "w:hood_knob",
+   "part_meshes": 3,
+   "tcp_world": [
+    1679.1,
+    -742.4,
+    1603.5
+   ]
+  },
+  {
+   "frame": 9780,
+   "seconds": 326.0,
+   "arm": "arm1ur",
+   "part": "rp:knob",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "w:hood_knob",
+   "part_meshes": 3,
+   "tcp_world": [
+    2136.0,
+    -742.4,
+    1449.1
+   ]
+  },
+  {
+   "frame": 9966,
+   "seconds": 332.2,
+   "arm": "arm1ur",
+   "part": "rp:latch_loop",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "atl latch_loop",
+   "part_meshes": 1,
+   "tcp_world": [
+    2166.9,
+    -656.4,
+    1300.1
+   ]
+  },
+  {
+   "frame": 10065,
+   "seconds": 335.5,
+   "arm": "arm1ur",
+   "part": "rp:latch_loop",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "atl latch_loop",
+   "part_meshes": 1,
+   "tcp_world": [
+    2186.1,
+    -656.4,
+    1360.6
+   ]
+  },
+  {
+   "frame": 10140,
+   "seconds": 338.0,
+   "arm": "arm1ur",
+   "part": "rp:latch_loop",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "arm1ur/gr/right_finger_tip/0",
+   "nearest": "atl latch_loop",
+   "part_meshes": 1,
+   "tcp_world": [
+    2165.8,
+    -656.4,
+    1351.8
+   ]
+  },
+  {
+   "frame": 10282,
+   "seconds": 342.73,
+   "arm": "arm1ur",
+   "part": "rp:latch_lever",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "atl latch_lever",
+   "part_meshes": 2,
+   "tcp_world": [
+    2227.6,
+    -656.4,
+    1252.4
+   ]
+  },
+  {
+   "frame": 10435,
+   "seconds": 347.83,
+   "arm": "arm1ur",
+   "part": "rp:latch_lever",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "atl latch_lever",
+   "part_meshes": 2,
+   "tcp_world": [
+    2157.3,
+    -656.4,
+    1222.0
+   ]
+  },
+  {
+   "frame": 11480,
+   "seconds": 382.67,
+   "arm": "arm1ur",
+   "part": "v4a:lever",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "arm1ur/gr/left_finger_tip/0",
+   "nearest": "w:container_handle",
+   "part_meshes": 1,
+   "tcp_world": [
+    2326.3,
+    -822.4,
+    225.0
+   ]
+  },
+  {
+   "frame": 11528,
+   "seconds": 384.27,
+   "arm": "arm1ur",
+   "part": "v4a:lever",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "w:container_handle",
+   "part_meshes": 1,
+   "tcp_world": [
+    2290.3,
+    -822.4,
+    189.0
+   ]
+  },
+  {
+   "frame": 11666,
+   "seconds": 388.87,
+   "arm": "arm1ur",
+   "part": "rp:flange_clamp",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "flange_clamp",
+   "part_meshes": 1,
+   "tcp_world": [
+    2290.3,
+    -823.4,
+    244.0
+   ]
+  },
+  {
+   "frame": 11989,
+   "seconds": 399.63,
+   "arm": "arm1ur",
+   "part": "rp:container",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "w:container_handle",
+   "part_meshes": 9,
+   "tcp_world": [
+    2290.3,
+    -1057.4,
+    955.0
+   ]
+  },
+  {
+   "frame": 12192,
+   "seconds": 406.4,
+   "arm": "arm1ur",
+   "part": "v4a:clean",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "v4a:clean/handle",
+   "part_meshes": 2,
+   "tcp_world": [
+    2350.4,
+    -1862.0,
+    950.0
+   ]
+  },
+  {
+   "frame": 12554,
+   "seconds": 418.47,
+   "arm": "arm1ur",
+   "part": "rp:flange_clamp",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "arm1ur/gr/right_finger_tip/0",
+   "nearest": "flange_clamp",
+   "part_meshes": 1,
+   "tcp_world": [
+    2290.3,
+    -863.4,
+    244.0
+   ]
+  },
+  {
+   "frame": 12691,
+   "seconds": 423.03,
+   "arm": "arm1ur",
+   "part": "v4a:clean lever",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "right_finger_tip",
+   "nearest": "v4a:clean/handle",
+   "part_meshes": 1,
+   "tcp_world": [
+    2290.3,
+    -822.4,
+    189.0
+   ]
+  },
+  {
+   "frame": 12736,
+   "seconds": 424.53,
+   "arm": "arm1ur",
+   "part": "v4a:clean lever",
+   "gap_mm": 0.4,
+   "miss": false,
+   "taken_with": "arm1ur/gr/left_finger_tip/0",
+   "nearest": "v4a:clean/handle",
+   "part_meshes": 1,
+   "tcp_world": [
+    2326.3,
+    -822.4,
+    225.0
+   ]
+  },
+  {
+   "frame": 13130,
+   "seconds": 437.67,
+   "arm": "arm1ur",
+   "part": "rp:container",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "w:container_handle",
+   "part_meshes": 9,
+   "tcp_world": [
+    3486.0,
+    -1720.0,
+    930.0
+   ]
+  }
+ ],
+ "method": "at each grasp an arm records (robot.Robot.events), the shortest FCL distance from what the arm takes things with (the gripper's parts at the arm's joints and closing, the meshes drawn on the gripper's groups, what it holds, and a tool it let go of in the same frame) to the visible meshes of the group the grasp names and its sub-groups; more than tol_mm is a miss (the gripper closes on air)"
+}

@@ -1,0 +1,249 @@
+{
+ "clip": "video4b_print",
+ "grasps": 15,
+ "misses": 2,
+ "tol_mm": 2.0,
+ "rows": [
+  {
+   "frame": 730,
+   "seconds": 24.33,
+   "arm": "arm2ur",
+   "part": "lpbf:process:fix:cartridge",
+   "gap_mm": 0.2,
+   "miss": false,
+   "taken_with": "arm2ur/gr/right_finger_tip/0",
+   "nearest": "lpbf/125 Reservoir M pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)",
+   "part_meshes": 6,
+   "tcp_world": [
+    1690.0,
+    -2499.4,
+    1322.0
+   ]
+  },
+  {
+   "frame": 973,
+   "seconds": 32.43,
+   "arm": "arm2ur",
+   "part": "can",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "can/handle",
+   "part_meshes": 2,
+   "tcp_world": [
+    2790.0,
+    -2706.0,
+    1004.0
+   ]
+  },
+  {
+   "frame": 1324,
+   "seconds": 44.13,
+   "arm": "arm2ur",
+   "part": "can",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "can/handle",
+   "part_meshes": 2,
+   "tcp_world": [
+    2713.0,
+    -2036.0,
+    1085.5
+   ]
+  },
+  {
+   "frame": 1597,
+   "seconds": 53.23,
+   "arm": "arm2ur",
+   "part": "lpbf:process:fix:cartridge",
+   "gap_mm": 0.2,
+   "miss": false,
+   "taken_with": "left_finger_tip",
+   "nearest": "lpbf/125 Reservoir M pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)",
+   "part_meshes": 6,
+   "tcp_world": [
+    2760.0,
+    -2014.4,
+    942.0
+   ]
+  },
+  {
+   "frame": 3497,
+   "seconds": 116.57,
+   "arm": "arm2ur",
+   "part": "v4b:plateA",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "v4b/cap left_finger_tip",
+   "nearest": "v4b/plateA",
+   "part_meshes": 3,
+   "tcp_world": [
+    1600.0,
+    -2589.4,
+    1117.0
+   ]
+  },
+  {
+   "frame": 3541,
+   "seconds": 118.03,
+   "arm": "arm2ur",
+   "part": "v4b:plateA",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "v4b/cap left_finger_tip",
+   "nearest": "v4b/plateA",
+   "part_meshes": 3,
+   "tcp_world": [
+    1600.0,
+    -2589.4,
+    1117.0
+   ]
+  },
+  {
+   "frame": 3585,
+   "seconds": 119.5,
+   "arm": "arm2ur",
+   "part": "v4b:plateA",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "v4b/cap left_finger_tip",
+   "nearest": "v4b/plateA",
+   "part_meshes": 3,
+   "tcp_world": [
+    1600.0,
+    -2589.4,
+    1117.0
+   ]
+  },
+  {
+   "frame": 3629,
+   "seconds": 120.97,
+   "arm": "arm2ur",
+   "part": "v4b:plateA",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "v4b/cap left_finger_tip",
+   "nearest": "v4b/plateA",
+   "part_meshes": 3,
+   "tcp_world": [
+    1600.0,
+    -2589.4,
+    1117.0
+   ]
+  },
+  {
+   "frame": 3898,
+   "seconds": 129.93,
+   "arm": "arm2ur",
+   "part": "v4b:brush",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "v4b/cap left_finger_tip",
+   "nearest": "v4b/brush plate",
+   "part_meshes": 3,
+   "tcp_world": [
+    2370.0,
+    -1860.0,
+    869.0
+   ]
+  },
+  {
+   "frame": 4657,
+   "seconds": 155.23,
+   "arm": "arm2ur",
+   "part": "v4b:plateB",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "v4b/cap left_finger_tip",
+   "nearest": "v4b/plateB",
+   "part_meshes": 2,
+   "tcp_world": [
+    1745.0,
+    -1805.0,
+    858.0
+   ]
+  },
+  {
+   "frame": 4821,
+   "seconds": 160.7,
+   "arm": "arm2ur",
+   "part": "v4b:plateB",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "v4b/cap left_finger_tip",
+   "nearest": "v4b/plateB",
+   "part_meshes": 2,
+   "tcp_world": [
+    1600.0,
+    -2589.4,
+    1117.0
+   ]
+  },
+  {
+   "frame": 4865,
+   "seconds": 162.17,
+   "arm": "arm2ur",
+   "part": "v4b:plateB",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "v4b/cap left_finger_tip",
+   "nearest": "v4b/plateB",
+   "part_meshes": 2,
+   "tcp_world": [
+    1600.0,
+    -2589.4,
+    1117.0
+   ]
+  },
+  {
+   "frame": 4909,
+   "seconds": 163.63,
+   "arm": "arm2ur",
+   "part": "v4b:plateB",
+   "gap_mm": 0.0,
+   "miss": false,
+   "taken_with": "v4b/cap left_finger_tip",
+   "nearest": "v4b/plateB",
+   "part_meshes": 2,
+   "tcp_world": [
+    1600.0,
+    -2589.4,
+    1117.0
+   ]
+  },
+  {
+   "frame": 5500,
+   "seconds": 183.33,
+   "arm": "arm2ur",
+   "part": "v4b:jarA",
+   "gap_mm": 18.2,
+   "miss": true,
+   "taken_with": "left_finger_tip",
+   "nearest": "v4b/jarA fin",
+   "part_meshes": 3,
+   "tcp_world": [
+    1479.0,
+    -2561.4,
+    974.0
+   ]
+  },
+  {
+   "frame": 5665,
+   "seconds": 188.83,
+   "arm": "arm2ur",
+   "part": "v4b:jarB",
+   "gap_mm": 18.2,
+   "miss": true,
+   "taken_with": "left_finger_tip",
+   "nearest": "v4b/jarB fin",
+   "part_meshes": 3,
+   "tcp_world": [
+    1987.0,
+    -1658.0,
+    842.0
+   ]
+  }
+ ],
+ "method": "at each grasp an arm records (robot.Robot.events), the shortest FCL distance from what the arm takes things with (the gripper's parts at the arm's joints and closing, the meshes drawn on the gripper's groups, what it holds, and a tool it let go of in the same frame) to the visible meshes of the group the grasp names and its sub-groups; more than tol_mm is a miss (the gripper closes on air)"
+}
