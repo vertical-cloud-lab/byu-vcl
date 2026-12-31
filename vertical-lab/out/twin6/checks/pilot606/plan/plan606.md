@@ -890,8 +890,9 @@ were approved on 2026-12-30):
    open, cost 0.06 times as much. It kept the picks wherever it was checked: the same tested designs, B and R in the
    `cutcheck` pair to day 240 ([`../stage0/slow/cutcheck_s0.md`](../stage0/slow/cutcheck_s0.md)), and all 31 decisions
    checked before that. Since fault 5 it engages only for fully Bayesian models, and every acquisition checks itself
-   against BoTorch's own path: the full-year runs had no mismatch, and in stage 2 one would stop the chain (stop rule
-   6). Without it, `gpbo7_cal` and SAASBO would cost about ten times more in the automated lab.
+   against BoTorch's own path. A disagreement sends that acquisition back to BoTorch's path for good, so it can't
+   change a pick. The full-year runs had none, and stage 2's summary lists any. Without it, `gpbo7_cal` and SAASBO
+   would cost about ten times more in the automated lab.
 7. The authors' pKGFN at the MS&T level: all 60 runs (850 to 2,700 CPU-h on ORC) or a 3-seed spot check at κ = 1
    (about 90).
 8. Whether a capped GP may be used past year 1 in the automated lab.

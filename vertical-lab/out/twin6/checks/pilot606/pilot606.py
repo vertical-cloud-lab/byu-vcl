@@ -337,6 +337,19 @@ def _fast_log(stopped):
         print(f"{NAME}: fast606 counters not written: {e!r}", flush=True)
 
 
+def _write_status(state, info, wall, cpu):
+    """``NAME.status.json``, written whole or not at all (a temporary file, then a rename): ``stopped`` with the day of
+    the newest save. Written at every save, not only when the job stops the run itself, so a run its job ends from
+    outside (stage 2's step limit, ``run_pack_s2.sh``) is still recorded at its last save, not as never started or at
+    an older link's day (stage 2's review, 2026-12-31)."""
+    p = OUT / f"{NAME}.status.json"
+    tmp = p.with_name(p.name + ".tmp")
+    tmp.write_text(json.dumps(dict(status=state, day=info["day"], bytes=info.get("bytes"),
+                                   segments=info.get("segments"), job_wall_s=round(wall, 1), job_cpu_s=round(cpu, 1),
+                                   **_status()), indent=1))
+    os.replace(tmp, p)
+
+
 def main():
     cfg = B6._cfg(LAB, "parallel" if LAB == "vertical" else "external", POLICY, "generous", SEED, r6c=True,
                   **(dict(a7=A7) if A7 not in ("", "none") else {}), **kv)
@@ -354,6 +367,7 @@ def main():
         out, tw = B6.simulate(cfg, ckpt=str(CKPT), stop_at=stop_at)
         if out is None and _RUN["snap"] == "save":
             _RUN["saved_t"] = time.time()
+            _write_status("stopped", tw, time.time() - t0, time.process_time() - c0)
             print(f"{NAME}: saved at day {tw['day']} ({tw['bytes']} bytes) and carried on", flush=True)
             continue
         if out is None and _RUN["snap"] is not None:
@@ -364,6 +378,7 @@ def main():
             day = _RUN["snap"]
             shutil.copyfile(CKPT, OUT / f"{NAME}.d{day}.ckpt.xz")
             _RUN["kept"].add(day)
+            _write_status("stopped", tw, time.time() - t0, time.process_time() - c0)
             print(f"{NAME}: kept the state at day {day} ({tw['bytes']} bytes)", flush=True)
             continue
         break
@@ -380,6 +395,7 @@ def main():
                                      cap_mb=_MEM["cap_mb"], bytes=info["bytes"], wall_s=round(wall, 1),
                                      cpu_s=round(cpu, 1), job_wall_s=round(time.time() - T_JOB, 1),
                                      **_status())) + "\n")
+        _write_status("stopped", info, wall, cpu)
         os.environ["P606_T_JOB"] = repr(T_JOB)
         os.environ["P606_RESTARTS"] = str(RESTARTS + 1)
         sys.stdout.flush()
@@ -387,16 +403,14 @@ def main():
         os.execv(sys.executable, list(getattr(sys, "orig_argv", [sys.executable] + sys.argv)))
     if out is None:                                             # stopped and saved
         info = tw
-        (OUT / f"{NAME}.status.json").write_text(json.dumps(dict(status="stopped", day=info["day"],
-                                                                  bytes=info["bytes"], segments=info["segments"],
-                                                                  job_wall_s=round(wall, 1), job_cpu_s=round(cpu, 1),
-                                                                  **_status()), indent=1))
+        _write_status("stopped", info, wall, cpu)
         print(f"{NAME}: stopped at day {info['day']} and saved ({info['bytes']} bytes)", flush=True)
         return 3
     S = tw.__dict__.get("_p606", {})
     for k, c in out["campaigns"].items():
         print(k, "best_new", c["best_new"], "tested", c["n_new_alloys"], flush=True)
-    with lzma.open(OUT / f"{NAME}.row.pkl.xz", "wb") as fh:
+    row_tmp = OUT / f"{NAME}.row.pkl.xz.part"
+    with lzma.open(row_tmp, "wb") as fh:
         pickle.dump(out, fh)
     tr = dict(cfg=cfg, run_id=B6.run_id(cfg), timing=out.get("timing"), cpu_hook_s=round(S.get("hook_cpu", 0.0), 1),
               keyed7=tw.keyed_report() if hasattr(tw, "keyed_report") else None, r6f=_r6f(tw), switches=SWITCHES,
@@ -417,8 +431,12 @@ def main():
                                                           confirm=S.get("conf"), outcome=outcome,
                                                           cpu_hook_s=round(S.get("hook_cpu", 0.0), 1),
                                                           cpu_run_s=round(cpu_run, 1)), indent=1, default=str))
-    (OUT / f"{NAME}.status.json").write_text(json.dumps(dict(status="done", day=DAYS, timing=out.get("timing"),
-                                                              **_status()), indent=1))
+    # the row is the mark of a finished run (jobs606.status, run_pack_s2.sh): renamed into place last, whole, after
+    # the files that describe it (stage 2's review, 2026-12-31)
+    os.replace(row_tmp, OUT / f"{NAME}.row.pkl.xz")
+    st_tmp = OUT / f"{NAME}.status.json.tmp"
+    st_tmp.write_text(json.dumps(dict(status="done", day=DAYS, timing=out.get("timing"), **_status()), indent=1))
+    os.replace(st_tmp, OUT / f"{NAME}.status.json")
     print("written", NAME, "cpu_run_s", round(cpu_run, 1), "hook", round(S.get("hook_cpu", 0.0), 1), _status(),
           flush=True)
     if MODELS_EVERY and not (OUT / f"{NAME}.models.d{DAYS:03d}.pt.xz").exists():

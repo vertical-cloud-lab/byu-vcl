@@ -10,7 +10,7 @@ here is simulated.
 | [`../../../../../ci/stage2_606.yml`](../../../../../ci/stage2_606.yml) | The workflow. To install it, copy it to `.github/workflows/stage2_606.yml` (the Claude app can't write there) |
 | [`jobs_s2.py`](jobs_s2.py) | The job list, the packs, each run's arguments, the ledger, the summary and the stop rules |
 | [`run_pack_s2.sh`](run_pack_s2.sh) | One job's work: restore each run, skip it if finished, otherwise run it and save it at the time limit |
-| [`test_stage2.py`](test_stage2.py) | 8 tests of the above, without running the twin |
+| [`test_stage2.py`](test_stage2.py) | 9 tests of the above, without running the twin |
 | [`../models606.py`](../models606.py) | The planners' fitted models, saved every 30 simulated days (`pilot606.py models=30`) |
 | [`analysis_s2.md`](analysis_s2.md) | The analysis, fixed before any stage-2 run |
 
@@ -43,30 +43,43 @@ job's `hours` (4.5). Seeds 0 and 1 also keep their states at days 120, 240 and 3
 ## How to run it, once approved
 
 1. **Install** `ci/stage2_606.yml` as `.github/workflows/stage2_606.yml`.
-2. **Selftest**: `groups=selftest`, `chain=1`. This takes a few minutes. It should show 2 finished runs, their
-   artifacts, and a second dispatch that plans nothing and stops.
+2. **Selftest**: `groups=selftest`, `chain=4`, `tuning="hours=0.02 max_parallel=40 tests=0"`. This takes about half an
+   hour. Its two 20-day runs stop after about a minute and are carried on by the chain's next dispatches, so the
+   restores, the ledger and `gh workflow run` are tried before the campaign needs them. The last summary should
+   show 2 finished runs, and the last dispatch should plan nothing and start nothing.
 3. **The first wave**: `groups=wave1`, `chain=0`, `release=stage2-606-data`, plus the chosen `version`, `pin` and
    `fast`. It is one dispatch of about 5 hours. The tests job (about 2 CPU-h) runs with it.
 4. **Read the wave's verdict** (the dispatch summary, and `verdict.md` in its `stage2-ledger` artifact). If a stop rule
-   holds, fix the fault, restart the affected runs with `runs=fresh=NAME,...` (or `fresh=failed`), and dispatch the
-   wave again.
+   holds, fix the fault, then dispatch the wave again with `runs="fresh=NAME,... commit=SHA"` (or `fresh=failed`):
+   the affected runs restart from day 0 on the fixed commit. A finding read and accepted is acknowledged with
+   `runs=ack=NAME,...` instead.
 5. **The rest**: groups empty (everything), `resume_run_id` set to the wave's dispatch, `chain=25`, and the same
    version, pin and release. The ledger skips the wave's finished runs and carries its stopped runs on with
    everything else. Each dispatch starts the next until nothing is left, until a dispatch moves nothing on, or until a
    stop rule holds.
 
 Every dispatch of a campaign must name the same version and pin. The ledger refuses another version, and
-`run_pack_s2.sh` refuses another pin (pin-mismatch). To resume a broken chain by hand, dispatch again with
-`resume_run_id` set to the last dispatch that finished.
+`run_pack_s2.sh` refuses another pin (pin-mismatch; to change a run's pin, restart it with `fresh=`).
+
+- **One commit for the whole campaign.** Every job of every dispatch runs the branch's head as of the first
+  dispatch's plan, which the ledger keeps. A push to the branch mid-campaign changes nothing. `runs=commit=SHA`
+  moves the campaign to another commit, after a fix, and the ledger records when.
+- **Resuming by hand.** To resume a broken chain, dispatch again with `resume_run_id` set to the last dispatch that
+  finished. A cancelled dispatch records nothing and starts nothing, so resume from the one before it.
+- **Don't re-run a dispatch** whose `next` job already started the next one: two chains would run side by side.
 
 ## How it carries a run from dispatch to dispatch
 
 - **Checkpoints.** A run saves every hour of wall time and at the job's `hours`, inside a simulated day if need be.
-  A job that GitHub loses therefore costs at most an hour of that run.
+  A job that GitHub loses therefore costs at most an hour of that run. Each save also records the run's day
+  (`NAME.status.json`, written whole), so a run whose job ended it from outside is carried on from its last save.
+  A finished run's row is written last, whole, after the files that describe it.
 - **Resuming.** Each dispatch reads the previous dispatch's ledger (artifact `stage2-ledger`). Each run restores from
   the dispatch whose artifact holds its newest directory (the ledger's `where`), not just the one before. So a run
-  that a dispatch lost carries on from its last good save. If a run can't be restored, it is refused rather than
-  restarted from day 0.
+  that a dispatch lost carries on from its last good save. If a run's newest directory can't be had (an artifact
+  lost or expired), the run is not restarted from day 0: the next dispatch tries the save before it, and a second
+  failure stops the chain. A pack uploads its records only if both of its run directories were uploaded. Otherwise
+  its runs count as missing and keep their last good source.
 - **Skipping finished runs.** A finished run is never planned again. If its directory turns up in a pack, it is
   skipped.
 - **The summary counts every run of the campaign**, planned or not: finished, stopped and saved, failed (raised),
@@ -75,11 +88,17 @@ Every dispatch of a campaign must name the same version and pin. The ledger refu
   twice is a stop rule.
 - **At most 256 jobs a dispatch** (GitHub's limit on a matrix), the runs with the most CPU left first. The rest wait
   for the next dispatch.
-- **Tested here** (2026-12-31, this session's runner, with a stand-in for `gh` serving artifacts from a folder): two
-  selftest runs stopped and saved; on a fresh directory they were restored and finished; one run's records were
-  dropped to imitate a lost job, and the next dispatch carried it on from the older dispatch's save; a finished run
-  was skipped; the ledger, summary and stop rules came out as expected; a fourth plan was empty. The workflow itself
-  can only be tried on GitHub, which the selftest in step 2 does. It passes `actionlint`.
+- **Tested here** (2026-12-31, this session's runner, with a stand-in for `gh` serving artifacts from a folder):
+  - First version: two selftest runs stopped and saved; on a fresh directory they were restored and finished; one
+    run's records were dropped to imitate a lost job, and the next dispatch carried it on from the older
+    dispatch's save; a finished run was skipped; a fourth plan was empty.
+  - After the review's fixes, with restores by artifact id: five dispatches carried the two runs to the end, each in
+    a fresh directory. One run's newest artifact was deleted: the next dispatch recorded it as not restored and the
+    one after carried it on from the save before. The final summary counted 2 finished, and no stop rule held.
+  - Rows: both runs' rows matched the same runs made unbroken in every field but timings, options and the
+    environment. So did a 60-day run killed from outside at day 15 (status at its last save) and then resumed.
+  - The workflow itself can only be tried on GitHub, which the selftest in step 2 does. It passes `actionlint` (the
+    shell checked by `shellcheck` too).
 
 ## What is kept, and how big it is
 
@@ -129,19 +148,48 @@ past about day 300, which is past where stage 0's faults showed up.
 **What would stop the rest.** Any one of these holds the chain until a person has read it
 (`jobs_s2.py verdict`, in each dispatch's summary):
 
-1. A run raised, was refused, or went missing in two dispatches; or the tests job failed (rule 8).
+1. A run raised, was refused, went missing in two dispatches, or could not be restored in two; or the tests job
+   failed (rule 8).
 2. A model-based planner made no aluminum decision by day 200 in the automated lab, or by the year's end in the
    conventional one. Stage 0's runs made their first decision by days 103 to 141 and 61 to 239.
 3. A finished run tested no new aluminum alloy (fault 1's sign), or its row can't be read.
-4. A finished run tested an alloy over the mineral-burden cap (fault 2's sign).
-5. A run's peak address space passed 90 % of its cap, or it needed more than 20 memory restarts.
-6. A `NotPSDError` or a Python traceback appeared in a console log (fault 3's sign), or the speed cut disagreed with
-   BoTorch's own path in any acquisition.
+4. A finished run of an arm with no old start (both random searches, `expert`) tested an alloy over the
+   mineral-burden cap (fault 2's sign).
+   - The other arms first make the old planner's start, which is not capped and is the same for all of them within a
+     seed. In stage 0 every such run of a lab and seed tested the same over-cap designs (conventional seed 1: designs
+     49, 54, 60 and 66), and the planners' own score gives them 0.
+   - For those arms the rule holds only for over-cap designs that no other such run of the lab and seed tested, once
+     two others have finished. The old start's are listed as notes.
+5. A run's peak address space passed 90 % of its cap (stage 0's highest was 88 %, an automated `gpbo7`), or it needed
+   more than 100 memory restarts (stage 0's most was 30).
+6. A `NotPSDError` or a Python traceback appeared in a console log (fault 3's sign).
+   - A speed-cut check that disagrees with BoTorch's own path is listed as a note, not a stop: it sends that
+     acquisition back to BoTorch's path for good, so it can't change a pick. Stage 0's conventional `saasbo7` seeds 1
+     and 6 had 15 and 2, and the full-year runs none.
 7. A run's CPU passed twice its method's high end (`../plan/costs_s0.md`). For a stopped slow run past day 240, the
-   year is projected from the full-year check's curve.
+   year is projected from the full-year check's curve, interpolated between its days.
 
-Once a person has read a finding and accepted it, `runs=ack=NAME,...` drops that run's findings, and the
-acknowledgment is carried down the chain.
+Once a person has read a finding and accepted it, `runs=ack=NAME,...` acknowledges the rules holding for that run at
+that moment. The ledger keeps them, so they don't stop later dispatches, while a new rule for the same run still does.
+
+## Reviewed before any run
+
+An independent review of the workflow and its scripts (2026-12-31, read-only, run in this session) found the
+problems below before anything ran. Each was checked against the code and fixed, with tests (`test_stage2.py`, now 9)
+and the trials above:
+
+| Finding | Fix |
+|---|---|
+| A run that its job ended from outside (the step limit) had no status of that link, so the ledger counted it missing and restarted it from day 0, or kept an older link's day | `pilot606.py` records the day at every save, written whole; the ledger also treats exit 3 as stopped |
+| Stop rule 4 would have held for most model-based runs: the old start's over-cap designs, shared within a seed | the rule as above (arms with no old start; for the others only designs no other run of the seed tested) |
+| Rule 7 projected the year with a step curve, up to 2.35 times too high just before days 300 and 330; rules 5 and 6 would have stopped on stage 0's normal runs | interpolated; 100 restarts; mismatches as notes |
+| Cancelling a dispatch didn't stop the chain | `collect`, `publish` and `next` don't run after a cancel |
+| A run whose artifact failed to upload, or expired, was stuck for good | records only with both directories uploaded; the save before is tried; a second failure stops |
+| The selftest never tried the chain | it runs short links now (step 2) |
+| Every job ran the branch's current head, so a push mid-campaign changed runs in flight | one commit for the campaign, kept in the ledger |
+| `publish` downloaded each run by name, listing all artifacts each time, which could pass GITHUB_TOKEN's 1,000 calls an hour | one listing, then downloads by id, retried; restores find an artifact by name in one call |
+| Acknowledgments lived only in the input | kept in the ledger, by rule |
+| Smaller ones: `chain` and `hours` unchecked; a `fresh=` run could fall past the 256-job cut; an empty record file crashed the ledger; `left` ignored `only=`; a run ended while writing its last files could count as done | checked (chain 0 to 60, hours at most 4.75); fresh runs first; such files skipped; `only=` counted; the row written last |
 
 ## Choices, each with one recommendation
 
@@ -173,8 +221,9 @@ acknowledgment is carried down the chain.
     it; its last 125 days cost 0.06 times as much.
   - It kept the picks wherever it was checked: the same tested designs, B and R in the cut-check pair to day 240, and
     all 31 decisions checked before that.
-  - Since fault 5 it engages only for fully Bayesian models, and every acquisition checks itself against BoTorch's
-    own path (stop rule 6 counts mismatches; the full-year runs had none).
+  - Since fault 5 it engages only for fully Bayesian models. Every acquisition checks itself against BoTorch's own
+    path at its first call, and a disagreement sends it back to that path for good. The full-year runs had none;
+    the summary lists any as notes.
   - Without it, `gpbo7_cal` and SAASBO would cost about ten times more in the automated lab.
 
 ## Wall time

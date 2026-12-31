@@ -66,6 +66,12 @@ TWIN12 = ("random_uniform", "random_filtered", "tiered", "expert", "gpbo7", "gpb
 CORE7 = ("random_uniform", "random_filtered", "tiered", "expert", "gpbo7", "saasbo7", "bofn7")
 MAIN4 = ("gpbo7", "bofn7", "expert", "random_filtered")
 MODEL_BASED = ("gpbo7", "gpbo7_cal", "gpbo7_score", "gpbo7_ei", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
+# the arms with no old start: every design they test is their own, inside the mineral-burden cap since fault 2. The
+# others first make the old planner's start (``OLD_START``; ``tiered`` and ``pkgfn3_ga`` its eight designs), which is
+# not capped and is the same for all of them within a seed: in stage 0 every such arm of a lab and seed tested the same
+# over-cap designs (e.g. conventional seed 1: designs 49, 54, 60 and 66), and the planners' own score gives them 0
+NO_OLD_START = ("random_uniform", "random_filtered", "expert")
+RESTARTS_MAX = 100                                   # stage 0's automated gpbo7 needed up to 30 memory restarts a year
 DAYS = 365
 MAP_KB, FB_KB = 3500000, 8000000                     # jobs606.MEM_KB: a run's address-space cap
 BIG_KB = ("gpbo7_cal", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
@@ -190,8 +196,10 @@ def select(version="full", groups=None, only=None, ledger=None, fresh=()):
 def packs(J, ledger=None, fresh=()):
     """Runs two a job: the most CPU left first, a lab and method's runs together, at most ``MAX_PACKS`` jobs; each
     member's artifact source (``from``: NAME=RUN_ID, the dispatch holding its newest directory) for run_pack_s2.sh."""
-    order = sorted(J, key=lambda j: (-(j["cpu_h"] if j["name"] in fresh else remaining(j, ledger)), j["lab"],
-                                     j["policy"], j["seed"]))
+    order = sorted(J, key=lambda j: (j["name"] not in fresh, -(j["cpu_h"] if j["name"] in fresh else
+                                                                remaining(j, ledger)), j["lab"], j["policy"], j["seed"]))
+    if len([j for j in J if j["name"] in fresh]) > MAX_PACKS * SLOTS:
+        raise SystemExit(f"more than {MAX_PACKS * SLOTS} runs to restart (fresh=): split them over dispatches")
     rows, cur = [], []
     for j in order:
         cur.append(j)
@@ -289,7 +297,8 @@ def checks(d):
                     first.setdefault(int(x["design"]), x)
                 r["new_al"] = c.get("n_new_alloys")
                 r["B"] = c.get("best_new")
-                r["over_cap"] = sum(float(x.get("mbs") or 0.0) > lim for x in first.values())
+                over = sorted(d_ for d_, x in first.items() if float(x.get("mbs") or 0.0) > lim)
+                r["over_cap"], r["over_cap_ids"] = len(over), over
             except Exception as e:                       # noqa: BLE001 (recorded; the verdict counts it)
                 r["row_error"] = repr(e)
         out[name] = r
@@ -299,10 +308,12 @@ def checks(d):
 def _merge_dir(rec_dir):
     """The records a dispatch's packs uploaded (stage2rec-*): status, exits and checks by run."""
     st, ex, ck = {}, {}, {}
-    for f in sorted(Path(rec_dir).glob("status_*.json")):
-        st.update(json.loads(f.read_text()))
-    for f in sorted(Path(rec_dir).glob("checks_*.json")):
-        ck.update(json.loads(f.read_text()))
+    for pat, into in (("status_*.json", st), ("checks_*.json", ck)):
+        for f in sorted(Path(rec_dir).glob(pat)):
+            try:
+                into.update(json.loads(f.read_text()))
+            except (ValueError, OSError) as e:          # an empty or cut file: that pack's runs count without it
+                print(f"skipped {f.name}: {e!r}", file=sys.stderr)
     for f in sorted(Path(rec_dir).glob("exit_*.txt")):
         for line in f.read_text().splitlines():
             if line.strip():
@@ -311,20 +322,37 @@ def _merge_dir(rec_dir):
     return st, ex, ck
 
 
-def ledger(old, rec_dir, run_id, planned, version, fresh=()):
+def _older_source(r, bad):
+    """The dispatch holding a run's save before ``bad`` (its history: the newest earlier entry that left it stopped or
+    done somewhere else), for a run whose newest directory could not be restored; None: start again from day 0."""
+    for rid, state, _day in reversed(r.get("history") or []):
+        if rid != bad and state in ("stopped", "done"):
+            return rid
+    return None
+
+
+def ledger(old, rec_dir, run_id, planned, version, fresh=(), commit=None, ack=()):
     """The new ledger: the old one, with every run this dispatch planned updated from the records that came back.
-    A planned run with no record at all is ``missing`` (GitHub lost its job or runner) and keeps its last good source."""
+    A planned run with no record at all is ``missing`` (GitHub lost its job or runner) and keeps its last good source.
+    ``commit``: the code the campaign runs (the first dispatch's, kept; a change is recorded). ``ack``: runs whose
+    stop-rule findings a person has read: the rules holding for them now are recorded and left out from then on, while
+    a new rule for the same run still stops the chain."""
     L = old or dict(version=version, runs={}, dispatches=[])
     if L.get("version") not in (None, version):
         raise SystemExit(f"ledger version {L['version']} is not {version}")
     L["version"] = version
     L["dispatches"] = list(L.get("dispatches") or []) + [str(run_id)]
+    if commit:
+        if L.get("commit") not in (None, commit):
+            L.setdefault("commits", []).append([str(run_id), commit])
+        L["commit"] = commit
     st, ex, ck = _merge_dir(rec_dir)
     for name in planned:
         r = L["runs"].setdefault(name, dict(state="none", day=0.0, where=None, cpu_h=0.0, history=[]))
         if name in fresh:                                # restarted from day 0: its old CPU and states don't carry
-            r.update(cpu_h=0.0, day=0.0, where=None, missing=0)
+            r.update(cpu_h=0.0, day=0.0, where=None, missing=0, restore_errors=0)
             r.pop("checks", None)
+            (L.get("acks") or {}).pop(name, None)
             r["history"].append([str(run_id), "fresh", 0.0])
         s, rc, c = st.get(name), ex.get(name), ck.get(name, {})
         if s is None and rc is None:
@@ -334,13 +362,19 @@ def ledger(old, rec_dir, run_id, planned, version, fresh=()):
             r["state"] = "refused"
             r["why"] = rc
         elif rc == "restore-error":
+            # its newest directory could not be had (an artifact lost or expired): the next dispatch tries the save
+            # before it; a second failure stops the chain (rule 1)
             r["state"] = "restore-error"
+            r["restore_errors"] = r.get("restore_errors", 0) + 1
+            r["where"] = _older_source(r, r.get("where"))
         elif rc not in (None, "0", "3", "skip"):
             r["state"] = "failed"
             r["why"] = f"exit {rc}"
             r["where"] = str(run_id)                     # the failed run's directory, for diagnosis
         else:
             state = (s or {}).get("status") or c.get("state") or "none"
+            if rc == "3" and state != "done":
+                state = "stopped"                        # run_pack_s2.sh says 3 only with a checkpoint on disk
             r["state"] = "done" if state == "done" else ("stopped" if state == "stopped" else "missing")
             if r["state"] == "missing":
                 r["missing"] = r.get("missing", 0) + 1
@@ -353,6 +387,11 @@ def ledger(old, rec_dir, run_id, planned, version, fresh=()):
         if c and (s is not None or rc is not None):     # a lost job's run has no records of this dispatch
             r["checks"] = c
         r["history"].append([str(run_id), r["state"], r.get("day")])
+    if ack:
+        A = L.setdefault("acks", {})
+        now = verdict(L)
+        for name in ack:
+            A[name] = sorted(set(A.get(name, [])) | {rule for rule, n, _ in now if n == name})
     return L
 
 
@@ -390,6 +429,7 @@ def verdict(L, tests="none", ack=()):
     """The stop rules (README.md, *The first wave*): any that holds stops the chain for a person to look. Returns the
     list of (rule, run, detail). Runs a person has read and accepted (``ack``) are left out."""
     bad = []
+    acked = L.get("acks") or {}
     for name, r in sorted(L["runs"].items()):
         if name in ack:
             continue
@@ -402,6 +442,9 @@ def verdict(L, tests="none", ack=()):
             bad.append(("1 refused", name, r.get("why")))
         if r["state"] == "missing" and r.get("missing", 0) >= 2:
             bad.append(("1 missing twice", name, f"{r['missing']} dispatches"))
+        if r.get("restore_errors", 0) >= 2:
+            bad.append(("1 could not restore twice", name, f"{r['restore_errors']} dispatches; next from "
+                                                           f"{r.get('where') or 'day 0'}"))
         # stage 0's model-based runs made their first aluminum decision by day 103-141 in the automated lab and
         # 61-239 in the conventional one (after the old start's designs); none by day 200, or by the year's end,
         # means the planner never took over
@@ -415,32 +458,75 @@ def verdict(L, tests="none", ack=()):
                 bad.append(("3 row unreadable", name, c["row_error"]))
             elif not c.get("new_al"):
                 bad.append(("3 no new alloys", name, "no new aluminum alloy tested in the year (fault 1's sign)"))
-            if c.get("over_cap"):
+            if c.get("over_cap") and pol in NO_OLD_START:
                 bad.append(("4 over the cap", name, f"{c['over_cap']} tested alloys over the mineral-burden cap"))
+            elif c.get("over_cap_ids") and pol not in NO_OLD_START:
+                # the old start's over-cap designs are shared by every arm that makes it: flag only designs that no
+                # other finished such run of the lab and seed tested, once at least two others can be compared
+                seed = _seed(name)
+                peers = [p for n2, p in L["runs"].items() if n2 != name and (p.get("checks") or {}).get("state") == "done"
+                         and p["checks"].get("lab") == lab and p["checks"].get("policy") not in (None,) + NO_OLD_START
+                         and _seed(n2) == seed]
+                if len(peers) >= 2:
+                    shared = set().union(*[set(p["checks"].get("over_cap_ids") or []) for p in peers])
+                    own = sorted(set(c["over_cap_ids"]) - shared)
+                    if own:
+                        bad.append(("4 over the cap", name, f"tested {len(own)} alloys over the mineral-burden cap "
+                                                            f"that no other planner of seed {seed} tested (designs "
+                                                            f"{', '.join(map(str, own[:8]))}): not the shared old start"))
         if c.get("peak_mb") and c.get("cap_mb") and c["peak_mb"] > 0.9 * c["cap_mb"]:
             bad.append(("5 memory", name, f"peak {c['peak_mb']:.0f} of {c['cap_mb']:.0f} MB"))
-        if (c.get("restarts") or 0) > 20:
+        if (c.get("restarts") or 0) > RESTARTS_MAX:
             bad.append(("5 memory", name, f"{c['restarts']} memory restarts"))
         w = c.get("warnings") or {}
         if w.get("notpsd") or w.get("traceback"):
             bad.append(("6 errors in the log", name, f"NotPSDError {w.get('notpsd', 0)}, tracebacks {w.get('traceback', 0)}"))
-        if (c.get("fast") or {}).get("mismatch"):
-            bad.append(("6 speed cut mismatch", name, f"{c['fast']['mismatch']} acquisitions disagreed with BoTorch's path"))
         if year and pol and lab and c.get("cpu_h") is not None:
             price, hi = PRICE.get((lab, pol), (None, None))
             if hi:
                 proj = c["cpu_h"]
                 day = c.get("day") or 0.0
                 if c.get("state") != "done" and pol in CURVE_OF and day >= 240:
-                    cur = CURVE[CURVE_OF[pol]]
-                    f = max(v for dd, v in cur.items() if dd <= day)
-                    proj = c["cpu_h"] / f
+                    proj = c["cpu_h"] / curve_at(CURVE[CURVE_OF[pol]], day)
                 if c["cpu_h"] > 2 * hi or (day >= 240 and proj > 2 * hi):
                     bad.append(("7 cost", name, f"{c['cpu_h']:.1f} CPU-h by day {day:g}, the year projected at "
                                                 f"{proj:.1f} against a run's high end of {hi:.1f}"))
     if tests == "failed":
         bad.append(("8 tests", "tests job", "failed"))
-    return bad
+    return [b for b in bad if b[0] not in acked.get(b[1], ())]
+
+
+def _seed(name):
+    """A run's seed from its name (``LAB_POLICY_sSEED``, with ``_dDAYS`` for a short run)."""
+    m = re.search(r"_s(\d+)(?:_d\d+)?$", name)
+    return int(m.group(1)) if m else None
+
+
+def curve_at(cur, day):
+    """The share of a year's CPU spent by ``day``, interpolated linearly between the curve's days."""
+    pts = sorted(cur.items())
+    if day <= pts[0][0]:
+        return pts[0][1] * day / pts[0][0] if day > 0 else pts[0][1]
+    for (d0, v0), (d1, v1) in zip(pts, pts[1:]):
+        if day <= d1:
+            return v0 + (v1 - v0) * (day - d0) / (d1 - d0)
+    return 1.0
+
+
+def notes(L):
+    """What the summary lists without stopping the chain: the speed cut's mismatches (each sent that acquisition back
+    to BoTorch's own path for good, so no pick changed; stage 0's conventional saasbo7 seeds 1 and 6 had 15 and 2) and
+    the old start's over-cap designs, by run."""
+    out = []
+    for name, r in sorted(L["runs"].items()):
+        c = r.get("checks") or {}
+        m = (c.get("fast") or {}).get("mismatch")
+        if m:
+            out.append(f"- `{name}`: {m} acquisitions went back to BoTorch's own path (a speed-cut check disagreed)")
+        if c.get("over_cap_ids") and c.get("policy") not in NO_OLD_START:
+            out.append(f"- `{name}`: {len(c['over_cap_ids'])} old-start designs over the mineral-burden cap tested "
+                       f"(designs {', '.join(map(str, c['over_cap_ids'][:8]))})")
+    return out
 
 
 def progress(old, new):
@@ -517,7 +603,8 @@ def main(argv):
         old = _load_ledger(pos[0])
         planned = json.loads(Path(pos[3]).read_text())
         new = ledger(old, pos[1], pos[2], planned, version, fresh_names(
-            tuple(x for x in (kv.get("fresh") or "").split(",") if x), old))
+            tuple(x for x in (kv.get("fresh") or "").split(",") if x), old), commit=kv.get("commit") or None,
+            ack=tuple(x for x in (kv.get("ack") or "").split(",") if x))
         Path(pos[4]).write_text(json.dumps(new, indent=1, default=str))
         print("ledger", pos[4], len(new["runs"]), "runs")
     elif cmd == "summary":
@@ -533,6 +620,10 @@ def main(argv):
                 print(f"- rule {rule}: `{n}`: {why}")
         else:
             print("**Stop rules: none holds.**")
+        nt = notes(L2)
+        if nt:
+            print("\n**Noted, not a stop:**\n")
+            print("\n".join(nt))
         sys.exit(1 if bad else 0)
     elif cmd == "progress":
         sys.exit(0 if progress(_load_ledger(pos[0]), json.loads(Path(pos[1]).read_text())) else 1)

@@ -13,17 +13,23 @@
 # selftest (only when named: two 20-day runs to try the machinery).
 #
 # How to run it (stage2/README.md):
-#   1. groups=selftest, release empty, chain=1: a few minutes; check the summary counts, the artifacts and the
-#      chained second dispatch (it should plan nothing and stop).
+#   1. groups=selftest, release empty, chain=4, tuning="hours=0.02 max_parallel=40 tests=0": about half an hour. Its
+#      two 20-day runs stop after about a minute and are carried on by the chain's next dispatches, which tries the
+#      restores, the ledger and `gh workflow run` before the campaign does. Check the summaries (2 finished at the end)
+#      and the artifacts; the last dispatch plans nothing and starts nothing.
 #   2. groups=wave1, chain=0, release=stage2-606-data, with the chosen version, pin and fast: the first wave, one
 #      dispatch of about 5 hours (the tests job runs with it). Its summary applies the stop rules.
-#   3. A person reads the wave's verdict and summary (if a rule holds: fix, runs=fresh=NAME,... and dispatch the wave
-#      again). Then groups empty (everything), resume_run_id = the wave's dispatch, chain=25, the same version, pin
-#      and release: the wave's finished runs are skipped, its stopped runs carry on with the rest, and each dispatch
-#      starts the next until nothing is left, a dispatch moves nothing on, or a stop rule holds.
+#   3. A person reads the wave's verdict and summary (if a rule holds: fix, runs="fresh=NAME,... commit=SHA" and dispatch
+#      the wave again; or runs=ack=NAME,... for findings read and accepted). Then groups empty (everything),
+#      resume_run_id = the wave's dispatch, chain=25, the same version, pin and release: the wave's finished runs are
+#      skipped, its stopped runs carry on with the rest, and each dispatch starts the next until nothing is left, a
+#      dispatch moves nothing on, or a stop rule holds.
 # Every dispatch of a campaign must name the same version and pin: the ledger refuses another version, run_pack_s2.sh
-# another pin (pin-mismatch).
-#
+# another pin (pin-mismatch; to change it, restart those runs with fresh=). Every job of every dispatch runs one commit:
+# the branch's head when the first dispatch planned, kept in the ledger, so pushes to the branch mid-campaign change
+# nothing (runs=commit=SHA moves the campaign, after a fix). A cancelled dispatch records nothing and starts nothing:
+# resume from the dispatch before it. Don't re-run a dispatch whose `next` job already started the next one (two
+# chains would run); dispatch again with resume_run_id instead.
 # Each dispatch:
 #   plan     reads the previous dispatch's ledger (artifact stage2-ledger of resume_run_id; none on a first dispatch),
 #            and plans every selected run not done, failed or refused, the most CPU left first, two a job, at most 256
@@ -38,12 +44,15 @@
 #            120, 240, 365) and any checkpoint to carry on. Each pack also uploads stage2rec-PACK (status, exits,
 #            checks, collected records; no checkpoints).
 #   tests    first dispatch only (tuning tests=1): the slow no-truth test and stage 0's and stage 2's tests.
-#   collect  merges the packs' records into the ledger: done, stopped, failed (raised), refused, could not restore,
-#            missing (planned, nothing came back: a lost runner), not started. Writes the counts and the stop rules'
-#            verdict to the summary and uploads stage2-ledger (ledger.json, summary.md, verdict.md).
+#   collect  merges the packs' records into the ledger: done, stopped, failed (raised), refused, could not restore
+#            (the next dispatch tries the save before), missing (planned, nothing came back: a lost runner, or a run
+#            directory that failed to upload, whose pack then uploads no records), not started. Records the commit
+#            and the acknowledgments (by rule: a new finding for the same run still stops). Writes the counts and the
+#            stop rules' verdict to the summary and uploads stage2-ledger (ledger.json, summary.md, verdict.md).
 #   publish  (input `release` set) adds the runs finished or failed in this dispatch to that release, as tar files
-#            under 2 GB, with the ledger, so that they outlast the artifacts' 90 days. Only this job can write
-#            (contents: write), and it runs no code from the branch.
+#            under 2 GB, with the ledger, so that they outlast the artifacts' 90 days (one listing of the artifacts,
+#            then one download each by id, retried). Only this job can write (contents: write), and it runs no code
+#            from the branch.
 #   next     (input `chain` above 0) starts the next dispatch with resume_run_id = this one and chain - 1, if runs are
 #            left, this dispatch moved at least one on, and no stop rule holds. Only this job can dispatch
 #            (actions: write), and it runs no code from the branch. The next dispatch waits for this one to end
@@ -93,11 +102,11 @@ on:
         required: false
         default: ""
       runs:
-        description: "Optional, space-separated: only=NAME,... (just these runs) fresh=NAME,...|failed (restart from day 0 after a fix; this dispatch only) ack=NAME,... (stop-rule findings read and accepted; carried down the chain)"
+        description: "Optional, space-separated: only=NAME,... (just these runs) fresh=NAME,...|failed (restart from day 0 after a fix; this dispatch only) ack=NAME,... (the findings holding for these runs now are read and accepted; kept in the ledger) commit=SHA (move the campaign to another commit, after a fix)"
         required: false
         default: ""
       tuning:
-        description: "Space-separated: hours (of running a job before a run is saved), max_parallel (jobs at once), tests (1: the tests job on a first dispatch)"
+        description: "Space-separated: hours (of running a job before a run is saved; at most 4.75), max_parallel (jobs at once), tests (1: the tests job on a first dispatch)"
         required: false
         default: "hours=4.5 max_parallel=40 tests=1"
 
@@ -130,6 +139,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       packs: ${{ steps.plan.outputs.packs }}
+      sha: ${{ steps.sha.outputs.sha }}
       only: ${{ steps.opts.outputs.only }}
       fresh: ${{ steps.opts.outputs.fresh }}
       ack: ${{ steps.opts.outputs.ack }}
@@ -142,11 +152,13 @@ jobs:
         env:
           RUNS: ${{ inputs.runs }}
           TUNING: ${{ inputs.tuning }}
+          CHAIN: ${{ inputs.chain }}
         run: |
-          only=""; fresh=""; ack=""; hours=4.5; maxp=40; tests=1
+          only=""; fresh=""; ack=""; commit=""; hours=4.5; maxp=40; tests=1
           for kv in $RUNS $TUNING; do
             case "$kv" in
               only=*) only=${kv#only=};; fresh=*) fresh=${kv#fresh=};; ack=*) ack=${kv#ack=};;
+              commit=*) commit=${kv#commit=};;
               hours=*) hours=${kv#hours=};; max_parallel=*) maxp=${kv#max_parallel=};; tests=*) tests=${kv#tests=};;
               *) echo "unknown option $kv"; exit 1;;
             esac
@@ -154,14 +166,14 @@ jobs:
           for x in "$only" "$fresh" "$ack"; do
             [[ "$x" =~ ^[A-Za-z0-9_,]*$ ]] || { echo "bad run list: $x"; exit 1; }
           done
+          [[ -z "$commit" || "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "commit= takes a full 40-character SHA"; exit 1; }
           [[ "$hours" =~ ^[0-9]+(\.[0-9]+)?$ && "$maxp" =~ ^[0-9]+$ && "$tests" =~ ^[01]$ ]] || { echo "bad tuning"; exit 1; }
-          { echo "only=$only"; echo "fresh=$fresh"; echo "ack=$ack"; echo "hours=$hours"
+          # a run's step ends at hours + 50 min and must fit in the step's 335 minutes; max_parallel 1 to 256
+          awk -v h="$hours" -v m="$maxp" 'BEGIN { exit !(h > 0 && h <= 4.75 && m >= 1 && m <= 256) }' ||
+            { echo "hours must be above 0 and at most 4.75, max_parallel 1 to 256"; exit 1; }
+          [[ "$CHAIN" =~ ^[0-9]+$ ]] && [ "$CHAIN" -le 60 ] || { echo "chain: a whole number, 0 to 60"; exit 1; }
+          { echo "only=$only"; echo "fresh=$fresh"; echo "ack=$ack"; echo "commit=$commit"; echo "hours=$hours"
             echo "max_parallel=$maxp"; echo "tests=$tests"; } >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.branch }}
-      - name: Python 3.14.4, the image's own (as in stage0_606.yml)
-        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
       - name: The previous dispatch's ledger
         if: inputs.resume_run_id != ''
         env:
@@ -171,6 +183,28 @@ jobs:
           # a resumed dispatch without its ledger must not start the campaign over: fail instead
           gh run download "$RESUME_RUN_ID" -R "$GITHUB_REPOSITORY" -n stage2-ledger -D "$RUNNER_TEMP/prev"
           test -s "$RUNNER_TEMP/prev/ledger.json"
+      - name: The campaign's commit (the first dispatch's branch head, kept in the ledger; runs commit=SHA moves it)
+        id: sha
+        env:
+          BRANCH: ${{ inputs.branch }}
+          COMMIT: ${{ steps.opts.outputs.commit }}
+        run: |
+          # every job of every dispatch runs this one commit, so a push to the branch mid-campaign changes nothing
+          sha="$COMMIT"
+          if [ -z "$sha" ] && [ -s "$RUNNER_TEMP/prev/ledger.json" ]; then
+            sha=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1])).get("commit") or "")' "$RUNNER_TEMP/prev/ledger.json")
+          fi
+          if [ -z "$sha" ]; then
+            sha=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" "refs/heads/$BRANCH" | cut -f1)
+          fi
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "no commit for branch $BRANCH"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Code: commit \`$sha\` (branch $BRANCH)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.sha.outputs.sha }}
+      - name: Python 3.14.4, the image's own (as in stage0_606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
       - name: The packs
         id: plan
         working-directory: vertical-lab
@@ -212,7 +246,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.branch }}
+          ref: ${{ needs.plan.outputs.sha }}
       - name: Python 3.14.4, the image's own (as in stage0_606.yml)
         run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
       - name: The pinned environment
@@ -242,6 +276,7 @@ jobs:
           python $S2/jobs_s2.py collect "$ROOT" "$RUNNER_TEMP/rec/collected_${{ matrix.pack }}.json"
           cp "$ROOT/pack_exit.txt" "$RUNNER_TEMP/rec/exit_${{ matrix.pack }}.txt"
       - name: Upload run 1's directory
+        id: up1
         if: always() && matrix.m1 != ''
         uses: actions/upload-artifact@v4
         with:
@@ -252,6 +287,7 @@ jobs:
           compression-level: 6
           overwrite: true
       - name: Upload run 2's directory
+        id: up2
         if: always() && matrix.m2 != ''
         uses: actions/upload-artifact@v4
         with:
@@ -261,8 +297,10 @@ jobs:
           retention-days: 90
           compression-level: 6
           overwrite: true
-      - name: Upload the pack's records (no checkpoints)
-        if: always()
+      - name: Upload the pack's records (no checkpoints), only if both run directories were uploaded
+        # without them the ledger would point the runs at artifacts that don't exist; with no records they count as
+        # missing and carry on from their last good save
+        if: always() && steps.up1.outcome != 'failure' && steps.up2.outcome != 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: stage2rec-${{ matrix.pack }}
@@ -284,7 +322,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.branch }}
+          ref: ${{ needs.plan.outputs.sha }}
       - name: Python 3.14.4, the image's own (as in stage0_606.yml)
         run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
       - name: The pinned environment
@@ -318,7 +356,8 @@ jobs:
 
   collect:
     needs: [plan, run, tests]
-    if: always() && needs.plan.result == 'success' && needs.plan.outputs.packs != '[]'
+    # not after a cancel: a cancelled dispatch records nothing and starts nothing (resume from the one before it)
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.packs != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -328,7 +367,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.branch }}
+          ref: ${{ needs.plan.outputs.sha }}
       - name: Python 3.14.4, the image's own (as in stage0_606.yml)
         run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
       - uses: actions/download-artifact@v4
@@ -349,13 +388,15 @@ jobs:
           RUN_GROUPS: ${{ inputs.groups }}
           FRESH: ${{ needs.plan.outputs.fresh }}
           ACK: ${{ needs.plan.outputs.ack }}
+          ONLY: ${{ needs.plan.outputs.only }}
+          SHA: ${{ needs.plan.outputs.sha }}
           TESTS: ${{ needs.tests.result == 'failure' && 'failed' || (needs.tests.result == 'success' && 'ok' || 'none') }}
         run: |
           mkdir -p "$RUNNER_TEMP/ledger"
           prev="$RUNNER_TEMP/plan/ledger_prev.json"; [ -s "$prev" ] || prev=-
           g=(); [ -n "$RUN_GROUPS" ] && g=(--groups "$RUN_GROUPS")
           python $S2/jobs_s2.py ledger "$prev" "$RUNNER_TEMP/rec" "$GITHUB_RUN_ID" "$RUNNER_TEMP/plan/planned.json" \
-            "$RUNNER_TEMP/ledger/ledger.json" --version "$VERSION" --fresh "$FRESH"
+            "$RUNNER_TEMP/ledger/ledger.json" --version "$VERSION" --fresh "$FRESH" --commit "$SHA" --ack "$ACK"
           python $S2/jobs_s2.py summary "$RUNNER_TEMP/ledger/ledger.json" "${g[@]}" | tee "$RUNNER_TEMP/ledger/summary.md" >> "$GITHUB_STEP_SUMMARY"
           echo >> "$GITHUB_STEP_SUMMARY"
           if python $S2/jobs_s2.py verdict "$RUNNER_TEMP/ledger/ledger.json" --tests "$TESTS" --ack "$ACK" > "$RUNNER_TEMP/ledger/verdict.md"; then
@@ -369,7 +410,8 @@ jobs:
           else
             echo "progress=no" >> "$GITHUB_OUTPUT"
           fi
-          left=$(python $S2/jobs_s2.py names --version "$VERSION" "${g[@]}" --ledger "$RUNNER_TEMP/ledger/ledger.json" \
+          o=(); [ -n "$ONLY" ] && o=(--only "$ONLY")
+          left=$(python $S2/jobs_s2.py names --version "$VERSION" "${g[@]}" "${o[@]}" --ledger "$RUNNER_TEMP/ledger/ledger.json" \
                  | python -c 'import json, sys; print(len(json.load(sys.stdin)))')
           echo "left=$left" >> "$GITHUB_OUTPUT"
           python - "$RUNNER_TEMP/ledger/ledger.json" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/ledger/publish.txt" <<'EOF'
@@ -388,8 +430,8 @@ jobs:
           overwrite: true
 
   publish:
-    needs: collect
-    if: always() && needs.collect.result == 'success' && inputs.release != ''
+    needs: [plan, collect]
+    if: ${{ !cancelled() && needs.collect.result == 'success' && inputs.release != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
@@ -404,12 +446,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.release }}
-          BRANCH: ${{ inputs.branch }}
+          SHA: ${{ needs.plan.outputs.sha }}
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
           if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target "$BRANCH" \
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target "$SHA" \
               --title "PR 606 stage 2 data (simulated)" \
               --notes "Finished and failed runs of PR 606's stage 2, added by each dispatch of stage2_606.yml (one tar file or more a dispatch, each run's whole directory), with each dispatch's ledger. Everything is simulated."
           fi
@@ -425,22 +467,45 @@ jobs:
               k=$((k + 1)); size=0
             fi
           }
+          # one listing of this dispatch's artifacts, then one call to download each by id, retried (a `gh run
+          # download` by name lists them all again each time: hundreds of runs would pass GITHUB_TOKEN's 1,000
+          # calls an hour)
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" \
+            -q '.artifacts[] | select(.expired | not) | "\(.name)\t\(.id)"' > artifacts.tsv
+          get() {
+            local id try
+            id=$(awk -F'\t' -v n="stage2-$1" '$1 == n { print $2 }' artifacts.tsv | tail -n 1)
+            [ -n "$id" ] || { echo "no artifact stage2-$1"; return 1; }
+            for try in 1 2 3 4; do
+              rm -rf "bundle/$1" a.zip
+              if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > a.zip && mkdir -p "bundle/$1" &&
+                 unzip -q -o a.zip -d "bundle/$1"; then
+                rm -f a.zip; return 0
+              fi
+              sleep $((30 * try))
+            done
+            return 1
+          }
+          lost=0
           while read -r NAME; do
             [ -n "$NAME" ] || continue
-            gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n "stage2-$NAME" -D "bundle/$NAME"
+            if ! get "$NAME"; then
+              lost=$((lost + 1)); echo "- not added to the release: $NAME" >> "$GITHUB_STEP_SUMMARY"; continue
+            fi
             size=$((size + $(du -sb "bundle/$NAME" | cut -f1)))
             # release files must be under 2 GiB each
             if [ "$size" -gt 1800000000 ]; then flush; fi
           done < ledger/publish.txt
           flush
           echo "release $TAG: $((k - 1)) tar file(s) from this dispatch" >> "$GITHUB_STEP_SUMMARY"
+          [ "$lost" -eq 0 ] || { echo "$lost runs could not be added to the release"; exit 1; }
 
   next:
     needs: [plan, collect, publish]
     if: >-
-      always() && needs.collect.result == 'success' && inputs.chain != '' && inputs.chain != '0' &&
+      ${{ !cancelled() && needs.collect.result == 'success' && inputs.chain != '' && inputs.chain != '0' &&
       needs.collect.outputs.verdict == 'ok' && needs.collect.outputs.progress == 'yes' &&
-      needs.collect.outputs.left != '0' && needs.publish.result != 'failure'
+      needs.collect.outputs.left != '0' && needs.publish.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -460,12 +525,12 @@ jobs:
           PIN: ${{ inputs.pin }}
           FAST: ${{ inputs.fast }}
           RELEASE: ${{ inputs.release }}
-          ACK: ${{ needs.plan.outputs.ack }}
         run: |
           set -euo pipefail
           n=$((CHAIN - 1))
-          # fresh= applies to one dispatch only; only= and ack= carry down the chain
-          runs=""; [ -n "$ONLY" ] && runs="only=$ONLY"; [ -n "$ACK" ] && runs="$runs ack=$ACK"
+          # fresh= applies to one dispatch only; only= carries down the chain; acknowledgments and the commit are in
+          # the ledger (an ack covers the findings holding when it was given, so it must not be given again)
+          runs=""; [ -n "$ONLY" ] && runs="only=$ONLY"
           gh workflow run stage2_606.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
             -f branch="$BRANCH" -f version="$VERSION" -f groups="$RUN_GROUPS" -f resume_run_id="$GITHUB_RUN_ID" \
             -f chain="$n" -f pin="$PIN" -f fast="$FAST" -f release="$RELEASE" -f runs="$runs" \

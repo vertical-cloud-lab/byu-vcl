@@ -6,9 +6,10 @@
 #
 # For each run NAME, in ROOT/NAME:
 #   1. restore: if SOURCES names a dispatch for it (the ledger's ``where``: the dispatch whose artifact stage2-NAME holds
-#      its newest directory), that artifact, with gh, GH_TOKEN and GITHUB_REPOSITORY. A download that fails for any
-#      reason but a missing artifact is retried and then refuses the run (restore-error), so that a passing network
-#      fault can't restart a run from day 0; a missing artifact also refuses it, since the ledger said it was there;
+#      its newest directory), that artifact, with gh api (found by name, downloaded by id), GH_TOKEN and
+#      GITHUB_REPOSITORY. A download that fails is retried and then refuses the run (restore-error), so that a passing
+#      network fault can't restart a run from day 0; a missing artifact also refuses it, since the ledger said it was
+#      there (the ledger then points the run at its save before that one);
 #   2. skip it if the directory holds the run's row (finished);
 #   3. otherwise run pilot606.py LAB POLICY SEED DAYS ROOT/NAME hours=HOURS OPTS (jobs_s2.py spec NAME) under its
 #      address-space cap (ulimit -v), one thread, its console log in the directory (one file a job, so every link's log
@@ -36,15 +37,20 @@ for NAME in "$@"; do
   if [ -n "$RID" ] && [ ! -e "$D/$NAME.row.pkl.xz" ] && [ ! -e "$D/$NAME.ckpt.xz" ]; then
     got=""
     for try in 1 2 3; do
-      rm -rf "$D.restore"
-      if gh run download "$RID" -R "$GITHUB_REPOSITORY" -n "stage2-$NAME" -D "$D.restore" > "$D.restore.err" 2>&1; then
-        got=yes; break
-      fi
-      if grep -qi "no artifact matches\|no valid artifacts\|not found" "$D.restore.err"; then
-        got=none; break
+      rm -rf "$D.restore" "$D.restore.zip"; mkdir -p "$D.restore"; : > "$D.restore.err"
+      # one call finds the artifact by name in that dispatch and one downloads it (`gh run download` lists all of a
+      # dispatch's artifacts first, several calls each time, against GITHUB_TOKEN's 1,000 an hour: stage 2's review)
+      if aid=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RID/artifacts?name=stage2-$NAME" \
+                 -q '[.artifacts[] | select(.expired | not)][0].id // ""' 2>> "$D.restore.err"); then
+        if [ -z "$aid" ]; then got=none; break; fi
+        if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$D.restore.zip" 2>> "$D.restore.err" &&
+           unzip -q -o "$D.restore.zip" -d "$D.restore" >> "$D.restore.err" 2>&1; then
+          got=yes; break
+        fi
       fi
       sleep $((20 * try))
     done
+    rm -f "$D.restore.zip"
     if [ "$got" = yes ]; then
       cp -r "$D.restore"/. "$D"/ && echo "$NAME: restored from run $RID"
     else
@@ -90,7 +96,7 @@ for i in "${!pids[@]}"; do
   rm -f "$ROOT/$n/.exit"
   echo "$n $rc" >> "$ROOT/pack_exit.txt"
   echo "== $n: exit $rc"
-  tail -n 5 "$ROOT/$n"/console_"${GITHUB_RUN_ID:-local}"_"${GITHUB_RUN_ATTEMPT:-1}".log
+  tail -n 5 "$ROOT/$n/console_${GITHUB_RUN_ID:-local}_${GITHUB_RUN_ATTEMPT:-1}.log"
 done
 cat "$ROOT/pack_exit.txt"
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then

@@ -496,6 +496,9 @@ def main():
     for version in ("recommended", "cheaper"):
         st = [s for s in TT.stages(version) if s["stage"].startswith("2")]
         res[version] = price(st, Y1)
+        for s_ in res[version]:         # totals606's label predates the authors' pKGFN getting its own line
+            s_["stage"] = s_["stage"].replace(" (the authors' pKGFN in the conventional lab only)",
+                                              " (not the authors' pKGFN, priced on its own line)")
     L += ["", "**Stage 2 (year 1), re-priced.** The authors' pKGFN is not in these totals (its own line, plan606.md "
           "section 9). CPU-hours; the range sums each method's range of the mean over its runs.", "",
           "| Version | Stage | Runs | CPU-h | Range | Longest run, CPU-h (high end) |", "|---|---|---|---|---|---|"]
@@ -516,7 +519,7 @@ def main():
                  f"{longest:.1f} |")
     L += ["", f"**Wall time on GitHub-hosted runners alone** (no ORC). Every run fits: the longest is a chain of "
           f"{LINK_H:g}-hour links, each saving a checkpoint the next one resumes, and stage 2's workflow "
-          "(`../ci/stage2_606.yml`, input `chain`) re-dispatches itself until nothing is left or a dispatch makes no "
+          "(`vertical-lab/ci/stage2_606.yml`, input `chain`) re-dispatches itself until nothing is left or a dispatch makes no "
           f"progress. Assumed: {JOBS_AT_ONCE[0]} or {JOBS_AT_ONCE[1]} jobs at once (stage 0 reached 57; other work "
           f"shares the organization's runners), two runs a job, {RATE:g} CPU-hour a run per hour, {JOB_SETUP_H:g} h of "
           f"set-up a job and {DISPATCH_GAP_H:g} h between dispatches, at most {MAX_PACKS} jobs a dispatch, the runs "

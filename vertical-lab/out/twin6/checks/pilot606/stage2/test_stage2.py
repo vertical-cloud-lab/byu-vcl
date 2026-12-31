@@ -127,21 +127,114 @@ def test_the_stop_rules():
     cases = {
         "2 no decisions": dict(ok, decisions={"flaime_al": {"decisions": 0, "day": 365.0}}),
         "3 no new alloys": dict(ok, new_al=0),
-        "4 over the cap": dict(ok, over_cap=2),
         "5 memory": dict(ok, peak_mb=3300.0),
         "6 errors in the log": dict(ok, warnings={"notpsd": 1}),
-        "6 speed cut mismatch": dict(ok, fast={"fallback": 0, "mismatch": 1}),
         "7 cost": dict(ok, cpu_h=5.0),                                  # over twice a run's high end (2.0)
     }
     for rule, c in cases.items():
         got = {r[0] for r in S2.verdict(L("vertical_gpbo7_s0", **c))}
         assert got == {rule}, (rule, got)
+    # memory restarts: stage 0's automated gpbo7 needed up to 30 in a year, which is no fault
+    assert S2.verdict(L("vertical_gpbo7_s0", **dict(ok, restarts=30))) == []
+    assert {r[0] for r in S2.verdict(L("vertical_gpbo7_s0", **dict(ok, restarts=101)))} == {"5 memory"}
+    # a speed-cut mismatch sends that acquisition back to BoTorch's own path, so no pick changes: noted, not a stop
+    mm = L("vertical_gpbo7_s0", **dict(ok, fast={"fallback": 0, "mismatch": 15}))
+    assert S2.verdict(mm) == [] and "BoTorch's own path" in " ".join(S2.notes(mm))
+    # rule 4 (fault 2's sign) for an arm with no old start: any tested alloy over the cap
+    rf = dict(ok, policy="random_filtered", cpu_h=0.5, decisions={}, over_cap=2, over_cap_ids=[3, 9])
+    assert {r[0] for r in S2.verdict(L("vertical_random_filtered_s0", **rf))} == {"4 over the cap"}
     # a stopped slow run is projected over its year from the full-year check's curve: bofn7 at day 300 with 4 CPU-h
     # is on course for about 20 (its high end is 37); with 16 it is on course for about 79, over twice that
     slow = dict(ok, policy="bofn7", state="stopped", day=300.0, new_al=None)
     assert S2.verdict(L("vertical_bofn7_s0", **dict(slow, cpu_h=4.0))) == []
     assert {r[0] for r in S2.verdict(L("vertical_bofn7_s0", **dict(slow, cpu_h=16.0)))} == {"7 cost"}
     assert {r[0] for r in S2.verdict({"runs": {}}, tests="failed")} == {"8 tests"}
+
+
+def test_the_reviews_fixes(tmp_path):
+    """Stage 2's review (2026-12-31): a run its job ended from outside, an artifact that can't be restored, the
+    campaign's commit, acknowledgments by rule, the old start's over-cap designs, the cost curve, fresh runs first, and
+    a record file that can't be read."""
+    # a run ended by the step limit after a save: exit 3 (run_pack_s2.sh, with its checkpoint) and no status file of
+    # this link: stopped here, carried on from this dispatch, not missing or restarted from day 0
+    rec = _records(tmp_path, "p001", status={}, exits={"vertical_bofn7_s5": "3"},
+                   checks={"vertical_bofn7_s5": {"state": "none", "day": 0.0}})
+    L = S2.ledger(None, rec, "111", ["vertical_bofn7_s5"], "full", commit="a" * 40)
+    r = L["runs"]["vertical_bofn7_s5"]
+    assert r["state"] == "stopped" and r["where"] == "111" and L["commit"] == "a" * 40
+    # its artifact can't be had in the next dispatch: the one after tries the save before it (none: day 0), and a
+    # second failure stops the chain
+    d2 = tmp_path / "d2"
+    d2.mkdir()
+    L2 = S2.ledger(L, _records(d2, "p001", exits={"vertical_bofn7_s5": "restore-error"}), "222",
+                   ["vertical_bofn7_s5"], "full", commit="a" * 40)
+    r = L2["runs"]["vertical_bofn7_s5"]
+    assert r["state"] == "restore-error" and r["where"] is None and r["restore_errors"] == 1
+    assert "1 could not restore twice" not in {x[0] for x in S2.verdict(L2)}
+    d3 = tmp_path / "d3"
+    d3.mkdir()
+    L3 = S2.ledger(L2, _records(d3, "p001", status={"vertical_bofn7_s5": {"status": "stopped", "day": 90.0}},
+                                exits={"vertical_bofn7_s5": "3"}), "333", ["vertical_bofn7_s5"], "full",
+                   commit="b" * 40)
+    assert L3["runs"]["vertical_bofn7_s5"]["where"] == "333" and L3["commits"] == [["333", "b" * 40]]
+    d4 = tmp_path / "d4"
+    d4.mkdir()
+    L4 = S2.ledger(L3, _records(d4, "p001", exits={"vertical_bofn7_s5": "restore-error"}), "444",
+                   ["vertical_bofn7_s5"], "full")
+    assert L4["runs"]["vertical_bofn7_s5"]["where"] == "111"          # the save before 333's
+    d5 = tmp_path / "d5"
+    d5.mkdir()
+    L5 = S2.ledger(L4, _records(d5, "p001", exits={"vertical_bofn7_s5": "restore-error"}), "555",
+                   ["vertical_bofn7_s5"], "full")
+    assert "1 could not restore twice" in {x[0] for x in S2.verdict(L5)}
+
+    # acknowledgments are kept in the ledger by rule: a new rule for the same run still stops the chain
+    ok = dict(lab="vertical", policy="gpbo7", state="done", day=365.0, cpu_h=1.5, peak_mb=3300.0, cap_mb=3417.0,
+              restarts=0, decisions={"flaime_al": {"decisions": 280, "day": 365.0}}, warnings={}, new_al=400,
+              over_cap=0)
+    d6 = tmp_path / "d6"
+    d6.mkdir()
+    La = S2.ledger(None, _records(d6, "p001", status={"vertical_gpbo7_s0": {"status": "done"}},
+                                  exits={"vertical_gpbo7_s0": "0"}, checks={"vertical_gpbo7_s0": ok}),
+                   "666", ["vertical_gpbo7_s0"], "full", ack=("vertical_gpbo7_s0",))
+    assert La["acks"] == {"vertical_gpbo7_s0": ["5 memory"]} and S2.verdict(La) == []
+    La["runs"]["vertical_gpbo7_s0"]["checks"]["warnings"] = {"traceback": 1}
+    assert {x[0] for x in S2.verdict(La)} == {"6 errors in the log"}
+
+    # the old start's over-cap designs are shared within a lab and seed: flagged only if no other such run tested them
+    def run(pol, ids, seed=1):
+        return {"state": "done", "checks": dict(ok, policy=pol, peak_mb=2000.0, over_cap=len(ids), over_cap_ids=ids)}
+    Lo = {"version": "full", "runs": {"conventional_gpbo7_s1": run("gpbo7", [49, 54, 60, 66]),
+                                      "conventional_bofn7_s1": run("bofn7", [49, 54, 60, 66]),
+                                      "conventional_saasbo7_s1": run("saasbo7", [49, 54, 60, 66, 71])}}
+    for r_ in Lo["runs"].values():
+        r_["checks"].update(lab="conventional", cpu_h=0.3)
+    got = S2.verdict(Lo)
+    assert [(x[0], x[1]) for x in got] == [("4 over the cap", "conventional_saasbo7_s1")] and "71" in got[0][2]
+    assert len(S2.notes(Lo)) == 3
+    del Lo["runs"]["conventional_bofn7_s1"]                              # one peer: can't tell, so not a stop
+    assert S2.verdict(Lo) == []
+
+    # the cost curve is interpolated: a bofn7 run on course to 0.9 of its high end doesn't trip just before day 300
+    hi = S2.PRICE[("vertical", "bofn7")][1]
+    for day in (299.0, 300.0, 301.0):
+        c = dict(ok, policy="bofn7", state="stopped", day=day, peak_mb=2000.0, new_al=None,
+                 cpu_h=0.9 * hi * S2.curve_at(S2.CURVE["bofn7"], day))
+        assert S2.verdict({"runs": {"vertical_bofn7_s0": {"state": "stopped", "checks": c}}}) == [], day
+    assert abs(S2.curve_at(S2.CURVE["bofn7"], 285.0) - (0.0858 + 0.2035) / 2) < 1e-12
+
+    # fresh runs come first, so the cut at 256 packs can't drop them
+    fresh = {"conventional_expert_s0"}
+    P = S2.packs(S2.select("full", fresh=fresh), None, fresh)
+    assert P[0]["m1"] == "conventional_expert_s0"
+
+    # an empty record file is skipped: its pack's runs count from their exits
+    d7 = tmp_path / "d7"
+    d7.mkdir()
+    rec7 = _records(d7, "p001", exits={"conventional_gpbo7_s0": "0"})
+    (rec7 / "status_p002.json").write_text("")
+    st, ex, ck = S2._merge_dir(rec7)
+    assert ex == {"conventional_gpbo7_s0": "0"}
 
 
 def test_progress_needs_a_run_moved_on():

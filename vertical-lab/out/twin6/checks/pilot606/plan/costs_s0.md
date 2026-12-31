@@ -33,7 +33,7 @@ Written by `reprice_s0.py`. **Re-priced on 2026-12-31, evening, after the checks
 
 | Version | Stage | Runs | CPU-h | Range | Longest run, CPU-h (high end) |
 |---|---|---|---|---|---|
-| Full | 2. twin, year 1, both labs (the authors' pKGFN in the conventional lab only) | 384 | 970 | 494 to 2,326 | 74.1 |
+| Full | 2. twin, year 1, both labs (not the authors' pKGFN, priced on its own line) | 384 | 970 | 494 to 2,326 | 74.1 |
 | Full | 2b. twin, conventional lab's year 1 at 16 more seeds (32 in all; seeds606.py) | 192 | 72 | 53 to 107 | 1.5 |
 | Full | 2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31) | 64 | 310 | 172 to 503 | 37.0 |
 | **Full, all of stage 2** | | **640** | **1,351** | **719 to 2,935** | 74.1 |
@@ -42,7 +42,7 @@ Written by `reprice_s0.py`. **Re-priced on 2026-12-31, evening, after the checks
 | Cheaper | 2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31) | 64 | 310 | 172 to 503 | 37.0 |
 | **Cheaper, all of stage 2** | | **400** | **808** | **454 to 1,384** | 37.0 |
 
-**Wall time on GitHub-hosted runners alone** (no ORC). Every run fits: the longest is a chain of 4.5-hour links, each saving a checkpoint the next one resumes, and stage 2's workflow (`../ci/stage2_606.yml`, input `chain`) re-dispatches itself until nothing is left or a dispatch makes no progress. Assumed: 20 or 40 jobs at once (stage 0 reached 57; other work shares the organization's runners), two runs a job, 1 CPU-hour a run per hour, 0.15 h of set-up a job and 0.25 h between dispatches, at most 256 jobs a dispatch, the runs with the most left first. *At the prices*: every run at its method's price, but one run a method and lab at a run's high end; *at the high ends*: every run at the high end of its price's range, the same tail. Simulated dispatch by dispatch (`simulate`); queue waits, lost runners and reruns come on top.
+**Wall time on GitHub-hosted runners alone** (no ORC). Every run fits: the longest is a chain of 4.5-hour links, each saving a checkpoint the next one resumes, and stage 2's workflow (`vertical-lab/ci/stage2_606.yml`, input `chain`) re-dispatches itself until nothing is left or a dispatch makes no progress. Assumed: 20 or 40 jobs at once (stage 0 reached 57; other work shares the organization's runners), two runs a job, 1 CPU-hour a run per hour, 0.15 h of set-up a job and 0.25 h between dispatches, at most 256 jobs a dispatch, the runs with the most left first. *At the prices*: every run at its method's price, but one run a method and lab at a run's high end; *at the high ends*: every run at the high end of its price's range, the same tail. Simulated dispatch by dispatch (`simulate`); queue waits, lost runners and reruns come on top.
 
 | Version | CPU-h | 20 jobs at once: at the prices | at the high ends | 40 jobs at once: at the prices | at the high ends | Longest run (high end) |
 |---|---|---|---|---|---|---|

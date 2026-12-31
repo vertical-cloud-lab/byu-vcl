@@ -196,7 +196,7 @@
  "stages": {
   "recommended": [
    {
-    "stage": "2. twin, year 1, both labs (the authors' pKGFN in the conventional lab only)",
+    "stage": "2. twin, year 1, both labs (not the authors' pKGFN, priced on its own line)",
     "runs": 384,
     "h": 969.8134326950801,
     "lo": 494.2172411850262,
