@@ -1,0 +1,11 @@
+num,item,power,circuit,exhaust,gas,network,connection_point
+1,Argon glovebox,208V 1-ph 20A,new south-wall 208 V receptacle at x=3.4 (round 2),vacuum pump exhaust to the fume hood,argon from the south-wall penetration at x=5.0,no,south wall
+2a,Vacuum oven,120V,center bench strip,pump exhaust to the fume hood,none,no,center bench
+2b,Vacuum oven,120V,center bench strip,pump exhaust to the fume hood,none,no,center bench
+3,Fume hood,120V,shared,duct to the north-east corner riser (1.87 m run),none,no,east wall
+4a,Cycler rack,120V 20A,dedicated,none,none,yes,north wall
+4b,Cycler rack,120V 20A,dedicated,none,none,yes,north wall
+5,Ball mill,208V,west-wall 208 V receptacle at y=4.4,none,none,no,west wall
+6,Center bench,120V strip,floor box,none,none,no,floor box under the bench
+7,West bench,120V strip,wall,none,none,no,west wall
+8,Desk,120V,wall,none,none,yes,north wall

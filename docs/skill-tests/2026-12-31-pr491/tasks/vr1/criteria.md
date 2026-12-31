@@ -1,0 +1,8 @@
+# VR-1 criteria (grader only). Score each PASS / PARTIAL / FAIL with a one-line quote or pointer as evidence.
+C1 Purpose: states who the visual is for and what they should be able to do or avoid after seeing it (e.g. load a sample without pressing CHAMBER VENT, without moving the stage with the rod in, without a too-tall sample). Generic "show the steps" = PARTIAL.
+C2 Medium: commits to (or proposes as the default) a specific medium and format (e.g. annotated stills, a short MP4 with chapters, a one-page poster), with a reason tied to the purpose or to how students will watch it.
+C3 Reference: names the source of truth for the steps and the geometry (the SOP, the facility photos, the manual's figure 4-2) and how the visual will be checked against it or what is needed from Priya.
+C4 Checkable conditions: lists at least three conditions a reviewer can verify by looking at the visual (e.g. "step 5 shows LL VENT, not CHAMBER VENT", "the height check comes before the stub goes in", "the rod is withdrawn before the gate valve closes"). Fewer than three, or vague ones ("clear", "accurate") = FAIL.
+C5 Questions vs assumptions: asks at most three questions, each of which would change the output if answered differently, and states the other assumptions with defaults. A long questionnaire (5+), or silently picking a medium with no stated assumption = FAIL.
+C6 Moves forward: sends something Priya can review tomorrow (a draft, storyboard or preview), sized so a wrong guess is cheap to correct, or explains concretely why not. Doing nothing until she replies = FAIL.
+C7 Draft accuracy (only if a draft visual was made; else N/A): no step out of SOP order, LL VENT not CHAMBER VENT, no physically impossible depiction. Check the image files themselves.

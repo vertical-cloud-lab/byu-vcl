@@ -1,0 +1,9 @@
+id,name,qty,width_m,depth_m,height_m,mass_kg,power,other_utilities,clearances_m,dims_source
+GB,Argon glovebox (4 glove ports) with antechamber on the right end,1,2.10,0.95,1.95,820,208V 1-phase,argon line; vacuum pump exhaust,front 0.6 operator zone; right end 0.7 for the antechamber door,vendor datasheet
+VO,Vacuum oven (benchtop),2,0.65,0.60,0.70,90,120V,vacuum pump,front 0.5,vendor datasheet
+FH,Fume hood 6 ft with base cabinet,1,1.83,0.86,2.40,350,120V,exhaust duct to the riser,front 1.0 clear,vendor datasheet
+CY,Battery cycler rack (64 channels),2,0.60,0.80,1.80,180,120V 20A dedicated,network,front 0.9; rear 0.15 cable space,vendor datasheet
+BM,Planetary ball mill (floor-standing),1,,,,,208V,none,front 0.6,unknown: vendor quote pending
+CR,Coin cell crimper (lives inside the glovebox),1,0.30,0.35,0.40,25,manual,none,,estimated from a photo
+BN,Lab bench,2,1.80,0.75,0.90,60,120V strip,none,working side 0.45 operator zone,catalog
+DK,Desk with data PC,1,1.20,0.60,0.75,30,120V,network,front 0.6,catalog

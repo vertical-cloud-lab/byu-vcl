@@ -1,0 +1,7 @@
+Perovskite film deposition (from our group SOP, section 3.2)
+- Substrate: 25 x 25 mm ITO glass, UV-ozone cleaned 15 min.
+- Dispense 50 uL precursor solution onto the static substrate.
+- Step 1: 1000 rpm for 10 s (ramp 200 rpm/s).
+- Step 2: 5000 rpm for 30 s (ramp 2000 rpm/s).
+- 150 uL chlorobenzene (antisolvent) dripped onto the spinning substrate 15 s before the end of step 2.
+- Anneal on a hot plate at 100 C for 10 min (after spin coating).

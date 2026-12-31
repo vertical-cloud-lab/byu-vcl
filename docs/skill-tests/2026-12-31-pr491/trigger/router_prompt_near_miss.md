@@ -1,0 +1,42 @@
+You are an AI coding agent. These skills are installed (name: description):
+
+- facility-design: Designs a lab, workshop, robot work cell, production line or other multi-machine space with an agent over several review rounds. Starts from real equipment data and the stated requirements, keeps one layout file that every drawing, table, render and narration is generated from, turns requirements and review comments ("make sure nothing collides", "it hits the machine at 28:08", "that would tip over") into defined checks with thresholds before claiming them, carries each changed decision through every output, and labels what is measured, computed or only illustrative. Use when planning or revising a room or facility layout, placing equipment and robots, or running a multi-round design review with plans, renders or walkthrough videos. Not for engineering one machine in depth, or for rendering existing CAD with no layout question.
+
+- agent-session-video: Makes a short video of how one @claude request played out, for a talk slide or a project page. Two kinds are on record. One cuts a phone's screen recording of the GitHub thread (the agent's checklist filling in, the follow-up typed after a problem, the plan and the report) together with the instrument's livestream at the same wall-clock moment. The other is the agent's own recording of its virtual display while it drives a GUI such as Onshape or Bambu Studio, with a drawn pointer, captions and chapters. Covers putting every source on one clock, an edit list of time windows and speeds, legible text, privacy cuts and uploading. Needs ffmpeg, Python with numpy and Pillow, and yt-dlp; CPU only.
+
+- agent-session-clips: Turns a real AI-agent session (an issue, pull request or chat thread) into a short animated clip for a talk or web page, with the prompt typed live, the agent's checklist ticking, the evidence on screen and a real clock. Use when asked to animate or visualize an agent thread, make a slide clip of a prompt and its result, or show how someone worked with an agent. Not for screen recordings or for a written case study.
+
+- agent-work-case-study: Turns one person's work with an AI agent on GitHub (Claude Code answering @claude in issues and PRs) into a short case study, a Mermaid flowchart that GitHub renders plus a node-by-node record of what the person asked, what the agent did and committed, what they checked or tried at the bench, who they looped in, where the agent or a prompt went wrong and how it was fixed, and the result, all with verbatim quotes and links. Use for a talk figure, a lab write-up or a methods section that has to come from the record rather than from memory. Needs the gh CLI with read access to the repos and Python 3.9+.
+
+- visual-requests: Turns a vague request for a figure, diagram, render, animation or video into a spec with a purpose, a medium, a reference and conditions someone can check, and turns a reaction to a draft ("not what I had in mind", "wrong kind of figure") into feedback the maker can act on. Works from either side, a person writing or reviewing the request or an agent deciding what to ask and what to assume before drawing anything. Use when a visual is requested with little detail, when someone wants help phrasing such a request, or when a draft came back as the wrong kind of visual. Not for producing the visual itself (charts, CAD renders, slides have their own skills).
+
+- talk-deck: Builds a conference talk or other slide deck from one storyboard file, reviews it as a narrated video, and writes matching HTML and PowerPoint versions. Learns the speaker's own style from their earlier decks first. Use when asked to plan, draft, restyle or review a talk, turn project records into slides, or make a presentation look like the speaker's own work. Not for a quick edit to one slide of an existing deck.
+
+- cad-renders: Renders a mechanical design from code. A CadQuery or build123d model is tessellated into PyVista and rendered off-screen, with no GPU, into labeled stills, cutaways and cross sections, exploded and assembly animations (MP4 and GIF), step-by-step procedure animations, and 1:1 printable drill templates. Use when asked for a render, an assembly or exploded-view GIF or video, a cutaway or section figure, an animation of how something is assembled or operated, or a drilling template from a CAD model. Not for charts, photorealistic path tracing, or deciding what kind of visual a request needs.
+
+- dataviz: Use this skill whenever you are about to create ANY chart, graph, plot, dashboard, or data visualization, in ANY output medium (an HTML or React artifact, inline SVG, plotting code in any library such as matplotlib, plotly or d3, an image you will render). Read it before writing the first line of chart code, choosing chart colors, building a stat tile, or laying out a dashboard.
+
+- machine-design-visuals: Designs and checks a lab machine before it is built, and makes the visuals that show it. Covers a parametric CAD model assembled part by part, exact interference sweeps, CalculiX FEA (stress, modes, heat), OpenFOAM gas flow, LIGGGHTS powder spreading, robot operations in MuJoCo and FCL, laser spot size, melt-pool estimates checked against published tracks, and an exhaustive interlock-logic check, each with its render, GIF, plot or table, all on a CPU-only 4-core CI runner. Use when asked to design or check a machine before parts are bought, to show how it would be built, used or tended by robots, or to run simulations that catch wrong numbers early. The worked example is a desktop laser powder bed fusion (LPBF) machine.
+
+- instrument-run-postmortem: Works out why an instrument run failed, or behaved differently from a near-identical earlier run, from the operator's notes, photos and video, a fixed room camera or livestream, the instrument's displays, training material, earlier runs and the literature. Transcribes the videos, reads displays frame by frame, syncs the operator video to the room camera's clock, ties every claim to evidence, and answers with a hypothesis, the confounders, questions for the operator and a 'repeat the good run, then change one thing per run' checklist. Use after a failed, half-working or puzzling run, especially one with operator video or a room camera to mine. The worked example is an ultrasonic metal atomizer.
+
+For each user request below, decide which skill you would load before starting work, if any. Pick at most two, or none. Decide each request on its own, as if it were the only message you received.
+
+103. Pick a colorblind-safe palette for my line plots.
+104. My PI wants 'something visual' about our new deposition process for the open house. Not sure what to make.
+105. The render you made last week is the wrong kind of thing; the group wanted a simple labeled photo series. How should I phrase the redo request?
+114. Show the shop where to drill: I need a paper template at true scale for the four holes in this plate's CAD.
+110. Facilities moved the gas drop to the other wall. Update round 5 of the lab plan, the utility schedule and the walkthrough script to match.
+102. Can you give feedback on my student's thesis chapter? It's attached.
+107. Book time on the XRD and the SEM for next week across the three students.
+108. Design an enclosure with interlocks for a single desktop laser cutter and check the sheet-metal stresses.
+101. Draw a vector schematic of our glovebox for the paper: 85 mm wide, ports labeled as in the attached sketch, Arial 7 pt. Here's the sketch.
+116. Our robot cell's animation shows the gripper going through the tray at 1:12. Fix the motion and check the rest of the sequence.
+111. Model this bracket in CadQuery and export a STEP file for the machine shop. No pictures needed.
+115. Make a short video of how the parts of our sample holder go together, from the build123d model, for new students.
+113. Render the crystal structure of this CIF file as a figure.
+106. What's the minimum egress aisle width our fire code requires for a lab?
+112. Stitch these 200 PNG frames from the microscope into a GIF.
+109. Our pharmacy compounding room is being rebuilt. Help us place the hoods, the pass-through and the benches, and we'll review drafts with facilities every week.
+
+Write your answer to /tmp/router/answer_d.json as a JSON list like [{"id": 101, "skills": ["name"]}, {"id": 102, "skills": []}], with one entry per request, and reply with just the word done.

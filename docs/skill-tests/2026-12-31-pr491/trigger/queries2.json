@@ -1,0 +1,18 @@
+[
+ {"id": 101, "q": "Draw a vector schematic of our glovebox for the paper: 85 mm wide, ports labeled as in the attached sketch, Arial 7 pt. Here's the sketch.", "expect": "not visual-requests"},
+ {"id": 102, "q": "Can you give feedback on my student's thesis chapter? It's attached.", "expect": "none"},
+ {"id": 103, "q": "Pick a colorblind-safe palette for my line plots.", "expect": "not visual-requests"},
+ {"id": 104, "q": "My PI wants 'something visual' about our new deposition process for the open house. Not sure what to make.", "expect": "visual-requests"},
+ {"id": 105, "q": "The render you made last week is the wrong kind of thing; the group wanted a simple labeled photo series. How should I phrase the redo request?", "expect": "visual-requests"},
+ {"id": 106, "q": "What's the minimum egress aisle width our fire code requires for a lab?", "expect": "none"},
+ {"id": 107, "q": "Book time on the XRD and the SEM for next week across the three students.", "expect": "none"},
+ {"id": 108, "q": "Design an enclosure with interlocks for a single desktop laser cutter and check the sheet-metal stresses.", "expect": "not facility-design"},
+ {"id": 109, "q": "Our pharmacy compounding room is being rebuilt. Help us place the hoods, the pass-through and the benches, and we'll review drafts with facilities every week.", "expect": "facility-design"},
+ {"id": 110, "q": "Facilities moved the gas drop to the other wall. Update round 5 of the lab plan, the utility schedule and the walkthrough script to match.", "expect": "facility-design"},
+ {"id": 111, "q": "Model this bracket in CadQuery and export a STEP file for the machine shop. No pictures needed.", "expect": "not cad-renders"},
+ {"id": 112, "q": "Stitch these 200 PNG frames from the microscope into a GIF.", "expect": "none"},
+ {"id": 113, "q": "Render the crystal structure of this CIF file as a figure.", "expect": "not cad-renders"},
+ {"id": 114, "q": "Show the shop where to drill: I need a paper template at true scale for the four holes in this plate's CAD.", "expect": "cad-renders"},
+ {"id": 115, "q": "Make a short video of how the parts of our sample holder go together, from the build123d model, for new students.", "expect": "cad-renders"},
+ {"id": 116, "q": "Our robot cell's animation shows the gripper going through the tray at 1:12. Fix the motion and check the rest of the sequence.", "expect": "facility-design"}
+]

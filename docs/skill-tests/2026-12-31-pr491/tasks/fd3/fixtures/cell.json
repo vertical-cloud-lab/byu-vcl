@@ -1,0 +1,172 @@
+{
+  "units": "mm",
+  "fps": 30,
+  "arm": {
+    "type": "2-link horizontal (SCARA-like) arm, shoulder at the origin, no vertical axis in this sequence",
+    "shoulder": [
+      0,
+      0
+    ],
+    "L1": 450,
+    "L2": 400,
+    "link_radius": 45,
+    "links_z": [
+      300,
+      380
+    ],
+    "tool": {
+      "radius": 35,
+      "z": [
+        180,
+        300
+      ],
+      "note": "gripper with the sample holder, hanging under the end of link 2; tool tip at z = 180"
+    },
+    "joint_limits_deg": {
+      "q1": [
+        -170,
+        170
+      ],
+      "q2": [
+        -150,
+        150
+      ]
+    },
+    "source": "arm datasheet (link lengths); link and gripper radii estimated from the arm's CAD"
+  },
+  "obstacles": {
+    "sample_hotel": {
+      "x": [
+        350,
+        550
+      ],
+      "y": [
+        -450,
+        -300
+      ],
+      "top": 150,
+      "source": "measured"
+    },
+    "fpp_stage": {
+      "x": [
+        540,
+        700
+      ],
+      "y": [
+        -40,
+        120
+      ],
+      "top": 170,
+      "source": "vendor drawing"
+    },
+    "fpp_probe_tower": {
+      "x": [
+        662,
+        722
+      ],
+      "y": [
+        68,
+        128
+      ],
+      "top": 420,
+      "source": "measured with a tape, +/- 10 mm"
+    },
+    "ell_stage": {
+      "x": [
+        200,
+        320
+      ],
+      "y": [
+        460,
+        580
+      ],
+      "top": 160,
+      "source": "vendor drawing"
+    },
+    "ell_source_arm": {
+      "x": [
+        478,
+        518
+      ],
+      "y": [
+        195,
+        235
+      ],
+      "top": 520,
+      "source": "ellipsometer source arm and its post at 70 deg incidence; measured with a tape, +/- 10 mm"
+    },
+    "uvvis_body": {
+      "x": [
+        -640,
+        -380
+      ],
+      "y": [
+        120,
+        420
+      ],
+      "top": 285,
+      "source": "vendor drawing"
+    },
+    "uvvis_drawer": {
+      "x": [
+        -560,
+        -460
+      ],
+      "y": [
+        420,
+        520
+      ],
+      "top": 150,
+      "source": "vendor drawing"
+    },
+    "enclosure_wall_E": {
+      "x": [
+        900,
+        920
+      ],
+      "y": [
+        -800,
+        800
+      ],
+      "top": 2000,
+      "source": "enclosure drawing"
+    },
+    "enclosure_wall_W": {
+      "x": [
+        -920,
+        -900
+      ],
+      "y": [
+        -800,
+        800
+      ],
+      "top": 2000,
+      "source": "enclosure drawing"
+    },
+    "enclosure_wall_N": {
+      "x": [
+        -920,
+        920
+      ],
+      "y": [
+        800,
+        820
+      ],
+      "top": 2000,
+      "source": "enclosure drawing"
+    },
+    "enclosure_wall_S": {
+      "x": [
+        -920,
+        920
+      ],
+      "y": [
+        -820,
+        -800
+      ],
+      "top": 2000,
+      "source": "enclosure drawing"
+    }
+  },
+  "note": "Obstacles are axis-aligned boxes from the floor (z = 0) to 'top'. Targets: hotel slot (450,-375), four-point probe (620,40), ellipsometer stage (260,520), UV-vis drawer (-510,470)."
+}

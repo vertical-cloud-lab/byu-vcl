@@ -1,0 +1,14 @@
+t_s,q1_deg,q2_deg,label
+0,-41.81,90.40,home
+3,-41.81,90.40,home
+9,-82.80,93.09,pick from hotel slot 3
+12,-82.80,93.09,pick from hotel slot 3
+19,-36.28,86.26,place on four-point probe
+33,-36.28,86.26,four-point probe done
+47,20.09,93.90,place on ellipsometer stage
+58,20.09,93.90,ellipsometer done
+70,104.34,70.78,place in UV-vis drawer
+82,104.34,70.78,UV-vis done
+94,-82.80,93.09,return to hotel slot 3
+97,-82.80,93.09,return to hotel slot 3
+102,-41.81,90.40,home
