@@ -127,24 +127,31 @@ Further checks:
 - readings of designs outside the start are ignored;
 - the start designs are `gpbo7`'s.
 
-There are 23 tests, all passing. `test_arms_s0.py`'s proxy tests were updated for the new names (24 pass).
+There are 23 tests, all passing. `test_arms_s0.py`'s proxy tests were updated for the new names (24 passed then;
+26 with part 2's screen tests, below).
 
 ## Smoke runs (part 3)
 
 Through stage 0's job script with its options (`fast=1`, noise fixed, the portable pin, the pilot's 3.5 GB cap), one
 process each ([`smoke_proxy.sh`](smoke_proxy.sh); console logs, memory and status in [`logs/`](logs/)). Every run
-ended with exit status 0.
+ended with exit status 0. CPU s is the process's user time from `/usr/bin/time`. A design is "made" when it has its
+first powder lot.
+
+*Corrected after the first report:* the table's first version had the three seed-4 runs' CPU seconds in the wrong
+rows (their total was right), and its "10 more designs" for `conventional_pkgfn3_ga_s4_d110` also counted three
+designs still waiting for powder on day 110.
 
 | Run | CPU s | What it shows |
 |---|---|---|
 | `conventional_tiered_s1_d160` | 383 | the eight start designs made in both alloys; one aluminum start design read by day 56.6, one copper by 116.5: no fit, the random-order path |
 | `vertical_tiered_s1_d160` | 356 | the same; copper's second reading on day 159.3 |
 | `conventional_pkgfn3_ga_s1_d120` | 342 | its seeds are the eight start designs; one aluminum reading by day 60.5 |
-| `conventional_tiered_s4_d110` | 565 | the first fit on day 70.6 (3 designs, the largest penalty, a flat fit: the mineral-burden ranking); 13 more funnel designs made after it |
-| `vertical_tiered_s4_d110` | 518 | the first fit on day 63.4, the same three designs and the same kind of fit |
-| `conventional_pkgfn3_ga_s4_d110` | 548 | its first fit on day 81.5; 10 more designs made after it |
+| `conventional_tiered_s4_d110` | 518 | the first fit on day 70.6 (3 designs, the largest penalty, a flat fit: the mineral-burden ranking); 13 more designs made after it by day 110 |
+| `vertical_tiered_s4_d110` | 548 | the first fit on day 63.4, the same three designs and the same kind of fit; 15 more designs made after it by day 110 |
+| `conventional_pkgfn3_ga_s4_d110` | 565 | its first fit on day 81.5; 7 more designs made after it by day 110 |
 | `conventional_tiered_s1_d45_wrong` | 195 | the new `wrong` screen in a campaign (`calphad7-1, screen wrong (arms_s0-2)`) |
 | `vertical_tiered_s1_d45_wrong_extreme` | 190 | `wrong_extreme` in a campaign |
+| `vertical_pkgfn3_ga_s4_d100` | 184 | its first fit on day 87.7, the same three designs and the same kind of fit; 4 more designs made after it by day 100 (added after the first report, so that `pkgfn3_ga` has a smoke run in the automated lab too, where `new_arms` runs it) |
 
 In copper, the start's eight designs hold the atomizer for most of the first half-year (in the conventional lab 6 of
 the 8 had a lot by day 160), as they do for every model-based arm. The funnel no longer starts its shortlist on day 1.
@@ -193,9 +200,9 @@ round-off across CPUs. The previous session's runner passed them.
 
 ## CPU
 
-About 1.5 CPU-h on this session's runner, all of it inside the 285 approved:
+About 1.6 CPU-h on this session's runner, all of it inside the 285 approved:
 
-- the smoke runs: 0.86;
+- the smoke runs: 0.91 (0.86, then 0.05 for the automated lab's `pkgfn3_ga` run);
 - the same-run check: 0.23;
 - the design samples and reports: 0.15;
 - tests and the rest: about 0.25.
