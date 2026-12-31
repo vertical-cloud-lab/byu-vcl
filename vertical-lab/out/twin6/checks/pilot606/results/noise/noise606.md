@@ -1,5 +1,9 @@
 # PR 606's pilot, part 2: how noise is handled, tested on the saved data
 
+<!-- uncapped606 -->
+> **Marked on 2026-12-31:** the pilot's random searches (`random_filtered`, `random_uniform`) drew their designs from a region without aluminum's mineral-burden cap, which every other arm's region has (stage 0's fault 2, [`faults_s0.md`](../../stage0/faults/faults_s0.md)). They were not rerun. Wherever this report's tables show them, they are marked † *uncapped*; stage 0's and stage 2's random searches have the cap. Text written before this note refers to the uncapped versions too.
+
+
 Sterling asked how the pilot handles noise. This report checks his five findings, separates the causes of failed
 recommendations, and replays every final and monthly recommendation under four ways of handling noise. Each variant
 is tried alone and in every combination. The rule is chosen on seeds 0–3 and checked on seeds 4–7. Everything is
@@ -45,7 +49,7 @@ Files:
 | 1 | One noise level per quantity model | **Yes.** Each quantity's model is a BoTorch `SingleTaskGP` with the default homoskedastic `GaussianLikelihood`, so one learned noise level covers every design | `twin/opt/bo7.py` `Fit`; `twin/confirm606.py` `rank` |
 | 2 | `bo7.recommend` averages over the latent posterior, without build-to-build scatter | **Yes.** The score is the posterior mean of utility × hard constraints over 512 Sobol draws of the latent function. A new build's scatter (the models' noise) never enters | `confirm606.posterior_scores` |
 | 3 | `data_al` trains on one cube per build (`bars_at`), although up to nine are measured | **Yes.** `B["measured"][bars_at]`, the cube the tensile bars are cut from, is the build's only row | `bo7.Data` / `data_al` |
-| 4 | Of 81 final recommendations with stated feasibility ≥ 0.99, 16 are truly 0; 68 of the 103 rest on one test | **Yes**, exactly: 81 and 16; 68 of 103 (the 103 are every run but `random_uniform`'s) | `results606.md` |
+| 4 | Of 81 final recommendations with stated feasibility ≥ 0.99, 16 are truly 0; 68 of the 103 rest on one test | **Yes**, exactly: 81 and 16; 68 of 103 (the 103 are every run but `random_uniform` †'s) | `results606.md` |
 | 5 | In the repeats, measured pass/fail disagreed with the truth in 180 of 542 | **Yes**, counting the first build tested after each repeat was sent: 65 read as passing but truly fail, 115 read as failing but truly pass. Over every build of a repeated design it is 192 of 574 | `causes606.json` `repeats` |
 
 ## 2. What the measurement does
@@ -197,8 +201,8 @@ alone, are in [`noise606_tables.md`](noise606_tables.md).
 | `gpbo7_ei` | 16 | 0.524 → 0.693 | **+0.169 [+0.029, +0.309]** | **+0.094 [+0.051, +0.136]** | 5 → 1 | 0.917 → 0.585 | 0.735 → 0.733 |
 | `bofn7` | 16 | 0.590 → 0.713 | +0.123 [−0.026, +0.273] | +0.047 [−0.001, +0.096] | 3 → 1 | 0.926 → 0.717 | 0.768 → 0.819 |
 | `saasbo7` | 8 | 0.765 → 0.646 | −0.119 [−0.304, +0.065] | +0.002 [−0.128, +0.132] | 0 → 1 | 0.893 → 0.676 | 0.787 → 0.735 |
-| `random_filtered` | 16 | 0.644 → 0.662 | +0.018 [−0.051, +0.087] | **+0.051 [+0.010, +0.092]** | 1 → 0 | 0.785 → 0.526 | 0.599 → 0.613 |
-| `random_uniform` | 16 | 0.076 → 0.183 | **+0.106 [+0.005, +0.208]** | +0.002 [−0.035, +0.039] | 14 → 11 | 0.468 → 0.231 | 0.315 → 0.231 |
+| `random_filtered` † | 16 | 0.644 → 0.662 | +0.018 [−0.051, +0.087] | **+0.051 [+0.010, +0.092]** | 1 → 0 | 0.785 → 0.526 | 0.599 → 0.613 |
+| `random_uniform` † | 16 | 0.076 → 0.183 | **+0.106 [+0.005, +0.208]** | +0.002 [−0.035, +0.039] | 14 → 11 | 0.468 → 0.231 | 0.315 → 0.231 |
 
 - **The rule changes the ranking.** Under the recorded rule `gpbo7` had the lowest R of the model-based arms, and part
   1 dropped it from the automated lab on that. Under V1 + V2 + V3 it has the highest (0.731; automated lab 0.800,

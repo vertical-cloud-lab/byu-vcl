@@ -1,5 +1,9 @@
 # PR 606's pilot: the results
 
+<!-- uncapped606 -->
+> **Marked on 2026-12-31:** the pilot's random searches (`random_filtered`, `random_uniform`) drew their designs from a region without aluminum's mineral-burden cap, which every other arm's region has (stage 0's fault 2, [`faults_s0.md`](../stage0/faults/faults_s0.md)). They were not rerun. Wherever this report's tables show them, they are marked † *uncapped*; stage 0's and stage 2's random searches have the cap. Text written before this note refers to the uncapped versions too.
+
+
 The pilot ran 120 runs: one simulated year each, both labs, 8 paired seeds, round 8's engine with every switch on, from
 commit `c061f9c`. **All 120 have finished.** The 120th, `vertical_gpbo7_cal_s6`, stuck at day 359 in the pilot's own
 jobs, was carried on from its day-358 save in stage 0 with the speed cut and reached day 365 on 2026-12-31
@@ -62,16 +66,16 @@ recommendation named an alloy (no `rec` was None).
 | automated | `gpbo7_score` | 8 | 0.723 [0.702, 0.745] | 0.781 [0.770, 0.792] | 0 | 5 | 0.724 | 0.644 | 348 | 0.368 | 1.2 (0.5–2.1) | 1.0 (1) | 0 | 1.7 |
 | automated | `gpbo7_ei` | 8 | 0.707 [0.513, 0.900] | 0.834 [0.815, 0.853] | 1 | 7 | 0.602 | 0.480 | 403 | 0.413 | 1.0 (0.5–1.4) | 1.0 (1) | 2 | 2.2 |
 | automated | `bofn7` | 8 | 0.723 [0.526, 0.920] | 0.853 [0.838, 0.868] | 1 | 4 | 0.723 | 0.819 | 417 | 0.402 | 23.9 (11.8–41.9) | 6.1 (11) | 0 | 2.6 |
-| automated | `random_filtered` | 8 | 0.729 [0.695, 0.763] | 0.793 [0.769, 0.817] | 0 | 2 | 0.735 | 0.539 | 365 | 0.000 | 0.7 (0.4–1.1) | 1.0 (1) | 7 | 2.1 |
-| automated | `random_uniform` | 8 | 0.071 [-0.064, 0.207] | 0.616 [0.540, 0.692] | 7 | 4 | 0.142 | 0.071 | 67 | 0.054 | 0.2 (0.1–0.3) | 1.0 (1) | 0 | 1.4 |
+| automated | `random_filtered` † | 8 | 0.729 [0.695, 0.763] | 0.793 [0.769, 0.817] | 0 | 2 | 0.735 | 0.539 | 365 | 0.000 | 0.7 (0.4–1.1) | 1.0 (1) | 7 | 2.1 |
+| automated | `random_uniform` † | 8 | 0.071 [-0.064, 0.207] | 0.616 [0.540, 0.692] | 7 | 4 | 0.142 | 0.071 | 67 | 0.054 | 0.2 (0.1–0.3) | 1.0 (1) | 0 | 1.4 |
 | conventional | `gpbo7` | 8 | 0.285 [0.020, 0.551] | 0.789 [0.756, 0.822] | 5 | 7 | 0.286 | 0.470 | 47 | 0.112 | 0.3 (0.2–0.4) | 1.0 (1) | 0 | 1.4 |
 | conventional | `gpbo7_cal` | 8 | 0.549 [0.318, 0.781] | 0.754 [0.708, 0.799] | 2 | 6 | 0.555 | 0.537 | 44 | 0.000 | 0.7 (0.4–1.0) | 1.0 (1) | 15 | 4.9 |
 | conventional | `gpbo7_score` | 8 | 0.435 [0.239, 0.631] | 0.534 [0.371, 0.697] | 2 | 6 | 0.430 | 0.334 | 37 | 0.062 | 0.2 (0.1–0.3) | 1.0 (1) | 0 | 1.3 |
 | conventional | `gpbo7_ei` | 8 | 0.341 [0.095, 0.587] | 0.718 [0.664, 0.773] | 4 | 3 | 0.305 | 0.380 | 42 | 0.046 | 0.3 (0.2–0.4) | 1.0 (1) | 0 | 1.3 |
 | conventional | `bofn7` | 8 | 0.455 [0.252, 0.657] | 0.746 [0.691, 0.802] | 2 | 4 | 0.684 | 0.383 | 43 | 0.021 | 0.6 (0.4–0.9) | 1.0 (1) | 0 | 1.4 |
 | conventional | `saasbo7` | 8 | 0.765 [0.732, 0.799] | 0.794 [0.768, 0.821] | 0 | 7 | 0.587 | 0.534 | 49 | 0.166 | 1.2 (0.6–1.6) | 1.0 (1) | 33 | 5.1 |
-| conventional | `random_filtered` | 8 | 0.559 [0.390, 0.728] | 0.658 [0.591, 0.726] | 1 | 5 | 0.559 | 0.402 | 33 | 0.109 | 0.3 (0.2–0.3) | 1.0 (1) | 0 | 1.3 |
-| conventional | `random_uniform` | 8 | 0.081 [-0.073, 0.235] | 0.166 [-0.040, 0.372] | 7 | 4 | 0.081 | 0.166 | 12 | 0.186 | 0.2 (0.1–0.2) | 1.0 (1) | 0 | 1.3 |
+| conventional | `random_filtered` † | 8 | 0.559 [0.390, 0.728] | 0.658 [0.591, 0.726] | 1 | 5 | 0.559 | 0.402 | 33 | 0.109 | 0.3 (0.2–0.3) | 1.0 (1) | 0 | 1.3 |
+| conventional | `random_uniform` † | 8 | 0.081 [-0.073, 0.235] | 0.166 [-0.040, 0.372] | 7 | 4 | 0.081 | 0.166 | 12 | 0.186 | 0.2 (0.1–0.2) | 1.0 (1) | 0 | 1.3 |
 
 `rec_q` is the 10th-percentile rule and `rec_conf` the best posterior mean among alloys tested twice; every run had
 an alloy tested twice by day 365. A t-interval can reach below 0 although a utility cannot.
@@ -141,8 +145,8 @@ interval lies below 0. Pairs are in brackets.
 
 | Lab | Goes | Dropped |
 |---|---|---|
-| automated | `gpbo7_cal` (leader), `bofn7`, `random_filtered`, `random_uniform` | `gpbo7` (shown worse on R, pooled), `gpbo7_score` (on B), `gpbo7_ei` (on B) |
-| conventional | `gpbo7` (rule 4 keeps it), `gpbo7_cal`, `bofn7`, `saasbo7`, `random_filtered`, `random_uniform` | `gpbo7_score` (on B), `gpbo7_ei` (on B) |
+| automated | `gpbo7_cal` (leader), `bofn7`, `random_filtered` †, `random_uniform` † | `gpbo7` (shown worse on R, pooled), `gpbo7_score` (on B), `gpbo7_ei` (on B) |
+| conventional | `gpbo7` (rule 4 keeps it), `gpbo7_cal`, `bofn7`, `saasbo7`, `random_filtered` †, `random_uniform` † | `gpbo7_score` (on B), `gpbo7_ei` (on B) |
 
 Rule 5's cap of three model-based arms in the automated lab does not bind: two pass there.
 

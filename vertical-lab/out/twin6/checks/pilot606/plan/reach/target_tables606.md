@@ -1,3 +1,5 @@
+† uncapped: the pilot's random searches drew from a region without aluminum's mineral-burden cap, which every other arm's region has (fault 2, found by stage 0 and fixed on 2026-12-31; stage 0's and stage 2's random searches have the cap). Not rerun, so not like for like with the other arms.
+
 ### The targets, per seed (aluminum; from oracle606.json only)
 
 | Seed | Oracle | T85 | **T90** | T95 | T1, best reference (share of the oracle) | T2 (share) | T90 above T1? |
@@ -20,16 +22,16 @@
 | automated | `gpbo7_score` | 8 | 1/8 (censoring dominates) | 360 [350, 370] | never [never, never] | 1316 [1157, 1475] | never [never, never] | 0.781 |
 | automated | `gpbo7_ei` | 8 | 7/8 | 291 [250, 331] | 290 [220, 341] | 806 [625, 988] | 706 [605, 932] | 0.834 |
 | automated | `bofn7` | 8 | 8/8 | 256 [216, 295] | 237 [228, 307] | 684 [610, 758] | 654 [626, 765] | 0.853 |
-| automated | `random_filtered` | 8 | 4/8 | 310 [270, 351] | 280 [240, never] | 1068 [815, 1322] | 945 [590, never] | 0.793 |
-| automated | `random_uniform` | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 1400 [1400, 1400] | never [never, never] | 0.616 |
+| automated | `random_filtered` † | 8 | 4/8 | 310 [270, 351] | 280 [240, never] | 1068 [815, 1322] | 945 [590, never] | 0.793 |
+| automated | `random_uniform` † | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 1400 [1400, 1400] | never [never, never] | 0.616 |
 | conventional | `gpbo7` | 8 | 3/8 | 327 [280, 374] | never [296, never] | 250 [202, 298] | never [175, never] | 0.789 |
 | conventional | `gpbo7_cal` | 8 | 1/8 (censoring dominates) | 336 [282, 391] | never [never, never] | 277 [233, 321] | never [never, never] | 0.754 |
 | conventional | `gpbo7_score` | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 300 [300, 300] | never [never, never] | 0.534 |
 | conventional | `gpbo7_ei` | 8 | 1/8 (censoring dominates) | 362 [356, 368] | never [never, never] | 291 [275, 308] | never [never, never] | 0.718 |
 | conventional | `bofn7` | 8 | 1/8 (censoring dominates) | 338 [287, 389] | never [never, never] | 280 [241, 318] | never [never, never] | 0.746 |
 | conventional | `saasbo7` | 8 | 3/8 | 340 [299, 380] | never [343, never] | 260 [220, 300] | never [207, never] | 0.794 |
-| conventional | `random_filtered` | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 300 [300, 300] | never [never, never] | 0.658 |
-| conventional | `random_uniform` | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 300 [300, 300] | never [never, never] | 0.166 |
+| conventional | `random_filtered` † | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 300 [300, 300] | never [never, never] | 0.658 |
+| conventional | `random_uniform` † | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 300 [300, 300] | never [never, never] | 0.166 |
 
 Median: the day (or dollars) by which half the runs had reached T90, where the curve crosses 50 %. Its interval is distribution-free, from order statistics (8 runs: the 2nd and 7th, 93 % coverage; 7 runs: the 1st and 7th, 98 %). "never": not reached by day 365. Restricted means: 90 % t-intervals, which can pass the horizon or the cap.
 
@@ -74,16 +76,16 @@ Seeds: how many paired seeds a two-sided t-test needs for 80 % power against the
 
 | Target | Lab | Runs reaching by day 365 (all arms) | Arms reaching in at most 2 runs | Days: paired sd | 16 / 32 seeds | Dollars: paired sd | 16 / 32 seeds |
 |---|---|---|---|---|---|---|---|
-| T90 (main) | automated | 36/56 | `gpbo7_score`, `random_uniform` | 53 d | 53 / 35 d | $304k | $303k / $200k |
-| T90 (main) | conventional | 9/64 | `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `random_filtered`, `random_uniform` | 54 d | 54 / 36 d | $52k | $52k / $34k |
-| T85 | automated | 44/56 | `random_uniform` | 43 d | 43 / 28 d | $271k | $270k / $179k |
-| T85 | conventional | 25/64 | `gpbo7_score`, `gpbo7_ei`, `random_filtered`, `random_uniform` | 79 d | 78 / 52 d | $73k | $73k / $48k |
-| T95 | automated | 19/56 | `gpbo7_score`, `random_filtered`, `random_uniform` | 47 d | 47 / 31 d | $278k | $277k / $183k |
-| T95 | conventional | 1/64 | `gpbo7`, `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `saasbo7`, `random_filtered`, `random_uniform` | 37 d | 36 / 24 d | $32k | $32k / $21k |
-| T1 | automated | 40/56 | `random_uniform` | 63 d | 62 / 41 d | $301k | $300k / $198k |
-| T1 | conventional | 23/64 | `gpbo7_score`, `random_filtered`, `random_uniform` | 73 d | 73 / 48 d | $69k | $69k / $46k |
-| T2 | automated | 23/56 | `gpbo7_score`, `random_filtered`, `random_uniform` | 51 d | 51 / 34 d | $300k | $299k / $197k |
-| T2 | conventional | 4/64 | `gpbo7`, `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `saasbo7`, `random_filtered`, `random_uniform` | 37 d | 36 / 24 d | $40k | $40k / $26k |
+| T90 (main) | automated | 36/56 | `gpbo7_score`, `random_uniform` † | 53 d | 53 / 35 d | $304k | $303k / $200k |
+| T90 (main) | conventional | 9/64 | `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `random_filtered` †, `random_uniform` † | 54 d | 54 / 36 d | $52k | $52k / $34k |
+| T85 | automated | 44/56 | `random_uniform` † | 43 d | 43 / 28 d | $271k | $270k / $179k |
+| T85 | conventional | 25/64 | `gpbo7_score`, `gpbo7_ei`, `random_filtered` †, `random_uniform` † | 79 d | 78 / 52 d | $73k | $73k / $48k |
+| T95 | automated | 19/56 | `gpbo7_score`, `random_filtered` †, `random_uniform` † | 47 d | 47 / 31 d | $278k | $277k / $183k |
+| T95 | conventional | 1/64 | `gpbo7`, `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `saasbo7`, `random_filtered` †, `random_uniform` † | 37 d | 36 / 24 d | $32k | $32k / $21k |
+| T1 | automated | 40/56 | `random_uniform` † | 63 d | 62 / 41 d | $301k | $300k / $198k |
+| T1 | conventional | 23/64 | `gpbo7_score`, `random_filtered` †, `random_uniform` † | 73 d | 73 / 48 d | $69k | $69k / $46k |
+| T2 | automated | 23/56 | `gpbo7_score`, `random_filtered` †, `random_uniform` † | 51 d | 51 / 34 d | $300k | $299k / $197k |
+| T2 | conventional | 4/64 | `gpbo7`, `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `saasbo7`, `random_filtered` †, `random_uniform` † | 37 d | 36 / 24 d | $40k | $40k / $26k |
 
 ### Had the lab's own readings been used (aluminum, T90; the trace's observed utility of each test)
 
@@ -101,13 +103,13 @@ Seeds: how many paired seeds a two-sided t-test needs for 80 % power against the
 | automated | `gpbo7_score` | 1/8 | 1/8 | 0/8 | 4/8 | 1/8 |
 | automated | `gpbo7_ei` | 3/8 | 1/8 | 0/8 | 4/8 | 1/8 |
 | automated | `bofn7` | 2/8 | 1/8 | 0/8 | 5/8 | 1/8 |
-| automated | `random_filtered` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
-| automated | `random_uniform` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| automated | `random_filtered` † | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| automated | `random_uniform` † | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `gpbo7` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `gpbo7_cal` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `gpbo7_score` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `gpbo7_ei` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `bofn7` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `saasbo7` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
-| conventional | `random_filtered` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
-| conventional | `random_uniform` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| conventional | `random_filtered` † | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| conventional | `random_uniform` † | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |

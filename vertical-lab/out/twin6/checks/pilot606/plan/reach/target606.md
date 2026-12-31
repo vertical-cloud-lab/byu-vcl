@@ -1,5 +1,9 @@
 # PR 606 plan: days and dollars to a fixed target as the main measure
 
+<!-- uncapped606 -->
+> **Marked on 2026-12-31:** the pilot's random searches (`random_filtered`, `random_uniform`) drew their designs from a region without aluminum's mineral-burden cap, which every other arm's region has (stage 0's fault 2, [`faults_s0.md`](../../stage0/faults/faults_s0.md)). They were not rerun. Wherever this report's tables show them, they are marked † *uncapped*; stage 0's and stage 2's random searches have the cap. Text written before this note refers to the uncapped versions too.
+
+
 **Updated on 2026-12-31: the pilot's 120th run is in.** `vertical_gpbo7_cal_s6` finished in stage 0 ([`../../stage0/finish/`](../../stage0/finish/)), and
 [`target606.py`](target606.py) was rerun, so its tables ([`target_tables606.md`](target_tables606.md)), `target606.json` and the figure now
 cover all 120 runs. The text below quotes the 119-run numbers; the changes are small. In the automated lab: T90 is
@@ -134,16 +138,16 @@ rows' rounding.
 | automated | `gpbo7_score` | 8 | 1/8 (censoring dominates) | 360 [350, 370] | never [never, never] | 1316 [1157, 1475] | never [never, never] | 0.781 |
 | automated | `gpbo7_ei` | 8 | 7/8 | 291 [250, 331] | 290 [220, 341] | 806 [625, 988] | 706 [605, 932] | 0.834 |
 | automated | `bofn7` | 8 | 8/8 | 256 [216, 295] | 237 [228, 307] | 684 [610, 758] | 654 [626, 765] | 0.853 |
-| automated | `random_filtered` | 8 | 4/8 | 310 [270, 351] | 280 [240, never] | 1068 [815, 1322] | 945 [590, never] | 0.793 |
-| automated | `random_uniform` | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 1400 [1400, 1400] | never [never, never] | 0.616 |
+| automated | `random_filtered` † | 8 | 4/8 | 310 [270, 351] | 280 [240, never] | 1068 [815, 1322] | 945 [590, never] | 0.793 |
+| automated | `random_uniform` † | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 1400 [1400, 1400] | never [never, never] | 0.616 |
 | conventional | `gpbo7` | 8 | 3/8 | 327 [280, 374] | never [296, never] | 250 [202, 298] | never [175, never] | 0.789 |
 | conventional | `gpbo7_cal` | 8 | 1/8 (censoring dominates) | 336 [282, 391] | never [never, never] | 277 [233, 321] | never [never, never] | 0.754 |
 | conventional | `gpbo7_score` | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 300 [300, 300] | never [never, never] | 0.534 |
 | conventional | `gpbo7_ei` | 8 | 1/8 (censoring dominates) | 362 [356, 368] | never [never, never] | 291 [275, 308] | never [never, never] | 0.718 |
 | conventional | `bofn7` | 8 | 1/8 (censoring dominates) | 338 [287, 389] | never [never, never] | 280 [241, 318] | never [never, never] | 0.746 |
 | conventional | `saasbo7` | 8 | 3/8 | 340 [299, 380] | never [343, never] | 260 [220, 300] | never [207, never] | 0.794 |
-| conventional | `random_filtered` | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 300 [300, 300] | never [never, never] | 0.658 |
-| conventional | `random_uniform` | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 300 [300, 300] | never [never, never] | 0.166 |
+| conventional | `random_filtered` † | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 300 [300, 300] | never [never, never] | 0.658 |
+| conventional | `random_uniform` † | 8 | 0/8 (censoring dominates) | 365 [365, 365] | never [never, never] | 300 [300, 300] | never [never, never] | 0.166 |
 
 Median: the day (or dollars) by which half the runs had reached T90, where the curve crosses 50 %. Its interval is distribution-free, from order statistics (8 runs: the 2nd and 7th, 93 % coverage; 7 runs: the 1st and 7th, 98 %). "never": not reached by day 365. Restricted means: 90 % t-intervals, which can pass the horizon or the cap.
 
@@ -200,8 +204,8 @@ Seeds: how many paired seeds a two-sided t-test needs for 80 % power against the
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | automated | `bofn7` minus `gpbo7` | -3 [-27, +20] (35) | 801 / 1106 / 1255 | ±19 d | +36 [-57, +128] (138) | 120 / 166 / 189 | +0 [+0, +0] | +0.001 [-0.006, +0.008] (0.011) | 1456 / >2000 / >2000 |
 | 2 | conventional | `bofn7` minus `gpbo7` | +11 [-7, +29] (27) | 48 / 66 / 75 | ±14 d | +30 [-6, +65] (53) | 27 / 38 / 43 | -25 [-56, +6] | -0.043 [-0.080, -0.005] (0.056) | 16 / 23 / 26 |
-| 5 | automated | `gpbo7` minus `random_filtered` | -51 [-85, -18] (50) | 10 / 14 / 16 | ±27 d | -420 [-675, -165] (381) | 9 / 13 / 14 | +50 [+14, +86] | +0.059 [+0.037, +0.081] (0.033) | 5 / 7 / 8 |
-| 6 | conventional | `gpbo7` minus `random_filtered` | -38 [-85, +9] (70) | 29 / 40 / 46 | ±37 d | -50 [-98, -2] (72) | 18 / 26 / 29 | +38 [+3, +72] | +0.131 [+0.042, +0.219] (0.133) | 11 / 15 / 17 |
+| 5 | automated | `gpbo7` minus `random_filtered` † | -51 [-85, -18] (50) | 10 / 14 / 16 | ±27 d | -420 [-675, -165] (381) | 9 / 13 / 14 | +50 [+14, +86] | +0.059 [+0.037, +0.081] (0.033) | 5 / 7 / 8 |
+| 6 | conventional | `gpbo7` minus `random_filtered` † | -38 [-85, +9] (70) | 29 / 40 / 46 | ±37 d | -50 [-98, -2] (72) | 18 / 26 / 29 | +38 [+3, +72] | +0.131 [+0.042, +0.219] (0.133) | 11 / 15 / 17 |
 | expl. | automated | `gpbo7_cal` minus `gpbo7` (n 7) | -3 [-23, +16] (27) | 479 / 662 / 751 | ±14 d | -2 [-88, +85] (118) | >2000 / >2000 / >2000 | +0 [+0, +0] | +0.005 [-0.009, +0.019] (0.019) | 104 / 143 / 162 |
 | expl. | automated | `bofn7` minus `gpbo7_cal` (n 7) | +0 [-34, +35] (47) | >2000 / >2000 / >2000 | ±25 d | +35 [-86, +156] (165) | 176 / 243 / 276 | +0 [+0, +0] | -0.005 [-0.016, +0.007] (0.016) | 100 / 139 / 157 |
 | expl. | conventional | `gpbo7_cal` minus `gpbo7` | +9 [-11, +29] (30) | 83 / 115 / 131 | ±16 d | +27 [-10, +64] (55) | 35 / 48 / 55 | -25 [-56, +6] | -0.035 [-0.073, +0.003] (0.057) | 23 / 32 / 36 |
@@ -232,16 +236,16 @@ What the pilot says, comparison by comparison:
 
 | Target | Lab | Runs reaching by day 365 (all arms) | Arms reaching in at most 2 runs | Days: paired sd | 16 / 32 seeds | Dollars: paired sd | 16 / 32 seeds |
 |---|---|---|---|---|---|---|---|
-| T90 (main) | automated | 35/55 | `gpbo7_score`, `random_uniform` | 54 d | 53 / 35 d | $307k | $306k / $202k |
-| T90 (main) | conventional | 9/64 | `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `random_filtered`, `random_uniform` | 54 d | 54 / 36 d | $52k | $52k / $34k |
-| T85 | automated | 43/55 | `random_uniform` | 43 d | 43 / 28 d | $272k | $271k / $179k |
-| T85 | conventional | 25/64 | `gpbo7_score`, `gpbo7_ei`, `random_filtered`, `random_uniform` | 79 d | 78 / 52 d | $73k | $73k / $48k |
-| T95 | automated | 18/55 | `gpbo7_score`, `random_filtered`, `random_uniform` | 46 d | 46 / 31 d | $281k | $280k / $185k |
-| T95 | conventional | 1/64 | `gpbo7`, `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `saasbo7`, `random_filtered`, `random_uniform` | 37 d | 36 / 24 d | $32k | $32k / $21k |
-| T1 | automated | 39/55 | `random_uniform` | 63 d | 63 / 41 d | $301k | $300k / $198k |
-| T1 | conventional | 23/64 | `gpbo7_score`, `random_filtered`, `random_uniform` | 73 d | 73 / 48 d | $69k | $69k / $46k |
-| T2 | automated | 23/55 | `gpbo7_score`, `random_filtered`, `random_uniform` | 49 d | 49 / 32 d | $284k | $283k / $187k |
-| T2 | conventional | 4/64 | `gpbo7`, `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `saasbo7`, `random_filtered`, `random_uniform` | 37 d | 36 / 24 d | $40k | $40k / $26k |
+| T90 (main) | automated | 35/55 | `gpbo7_score`, `random_uniform` † | 54 d | 53 / 35 d | $307k | $306k / $202k |
+| T90 (main) | conventional | 9/64 | `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `random_filtered` †, `random_uniform` † | 54 d | 54 / 36 d | $52k | $52k / $34k |
+| T85 | automated | 43/55 | `random_uniform` † | 43 d | 43 / 28 d | $272k | $271k / $179k |
+| T85 | conventional | 25/64 | `gpbo7_score`, `gpbo7_ei`, `random_filtered` †, `random_uniform` † | 79 d | 78 / 52 d | $73k | $73k / $48k |
+| T95 | automated | 18/55 | `gpbo7_score`, `random_filtered` †, `random_uniform` † | 46 d | 46 / 31 d | $281k | $280k / $185k |
+| T95 | conventional | 1/64 | `gpbo7`, `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `saasbo7`, `random_filtered` †, `random_uniform` † | 37 d | 36 / 24 d | $32k | $32k / $21k |
+| T1 | automated | 39/55 | `random_uniform` † | 63 d | 63 / 41 d | $301k | $300k / $198k |
+| T1 | conventional | 23/64 | `gpbo7_score`, `random_filtered` †, `random_uniform` † | 73 d | 73 / 48 d | $69k | $69k / $46k |
+| T2 | automated | 23/55 | `gpbo7_score`, `random_filtered` †, `random_uniform` † | 49 d | 49 / 32 d | $284k | $283k / $187k |
+| T2 | conventional | 4/64 | `gpbo7`, `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `saasbo7`, `random_filtered` †, `random_uniform` † | 37 d | 36 / 24 d | $40k | $40k / $26k |
 
 The other targets don't change the picture. T85 and T1 are reached more often in the conventional lab (25 and 23 of
 64), but T85 is not a discovery in 6 of the 8 seeds, and T1's difficulty varies with the seed. T95 and T2 are almost
@@ -273,16 +277,16 @@ The lab's readings are what a lab would believe; the benchmark scores what is tr
 | automated | `gpbo7_score` | 1/8 | 1/8 | 0/8 | 4/8 | 1/8 |
 | automated | `gpbo7_ei` | 3/8 | 1/8 | 0/8 | 4/8 | 1/8 |
 | automated | `bofn7` | 2/8 | 1/8 | 0/8 | 5/8 | 1/8 |
-| automated | `random_filtered` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
-| automated | `random_uniform` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| automated | `random_filtered` † | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| automated | `random_uniform` † | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `gpbo7` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `gpbo7_cal` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `gpbo7_score` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `gpbo7_ei` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `bofn7` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | conventional | `saasbo7` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
-| conventional | `random_filtered` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
-| conventional | `random_uniform` | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| conventional | `random_filtered` † | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| conventional | `random_uniform` † | 0/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 
 Copper is the secondary campaign, with few tests in a year. In the automated lab 7 of 55 runs reach T90 and 22 of 55
 reach T1; in the conventional lab no run reaches any target. Its days and dollars are reported, exploratory, at the

@@ -345,7 +345,7 @@ def fig_reach(S, cap, path, camp=KEY, tn=MAIN):
                 xs = np.array([(x["day"] if axis == "days" else x["usd"]) if x["reached"] else np.inf for x in rr])
                 share = (xs[None, :] <= grid[:, None]).mean(1)
                 k = int(sum(x["reached"] for x in rr))
-                ax.step(gx, share, where="post", color=A.COL[a], lw=2, label=f"{a} ({k}/{len(rr)})", zorder=3)
+                ax.step(gx, share, where="post", color=A.COL[a], lw=2, label=f"{A.disp(a)} ({k}/{len(rr)})", zorder=3)
             ax.set_ylim(-0.03, 1.05)
             ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
             ax.set_yticklabels(["0", "25 %", "50 %", "75 %", "100 %"])
@@ -364,7 +364,7 @@ def fig_reach(S, cap, path, camp=KEY, tn=MAIN):
             if j == 1:
                 ax.legend(fontsize=8, frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1.0),
                           title="arm (runs that reached\nT90 by day 365)", title_fontsize=8, alignment="left")
-    fig.suptitle("PILOT, 8 SEEDS, SIMULATED (PR 606; automated gpbo7_cal: 7 seeds). Share of runs that had reached "
+    fig.suptitle("PILOT, 8 SEEDS, SIMULATED (PR 606; uncapped: no mineral-burden cap, fault 2). Share of runs that had reached "
                  "T90, the seed's 90 % of the oracle:\nthe first new aluminum alloy whose TRUE utility (not the lab's "
                  "reading) is at or above it, by the day its test result came back and the dollars spent by then",
                  fontsize=9, color=A.INK2, x=0.01, ha="left")
@@ -409,7 +409,7 @@ def tables(R):
             s = sm[k]
             rd, ru, md, mu = s["rmean_days"], s["rmean_usd"], s["median_days"], s["median_usd"]
             flag = " (censoring dominates)" if s["reached"] <= s["n"] / 4 else ""
-            L.append(f"| {LAB_NAME[lab]} | `{a}` | {s['n']} | {s['reached']}/{s['n']}{flag} | "
+            L.append(f"| {LAB_NAME[lab]} | {A.cell(a)} | {s['n']} | {s['reached']}/{s['n']}{flag} | "
                      f"{rd[0]:.0f} [{rd[1]:.0f}, {rd[2]:.0f}] | {fmt_days(md[0])} [{fmt_days(md[1])}, "
                      f"{fmt_days(md[2])}] | {ru[0] / 1e3:.0f} [{ru[1] / 1e3:.0f}, {ru[2] / 1e3:.0f}] | "
                      f"{fmt_k(mu[0])} [{fmt_k(mu[1])}, {fmt_k(mu[2])}] | {s['B'][0]:.3f} |")
@@ -479,7 +479,7 @@ def tables(R):
             low = [k.split("|")[1] for k in ks if sm2[k]["reached"] <= 2]
             dd, uu = N2[f"days_s|{LAB_NAME[lab]}"], N2[f"usd_s|{LAB_NAME[lab]}"]
             L.append(f"| {tn}{' (main)' if tn == MAIN else ''} | {LAB_NAME[lab]} | {nr}/{nt} | "
-                     f"{', '.join(f'`{a}`' for a in low) or '–'} | {dd['sd']:.0f} d | "
+                     f"{', '.join(A.cell(a) for a in low) or '–'} | {dd['sd']:.0f} d | "
                      f"{dd['detect_both'][16]:.0f} / {dd['detect_both'][32]:.0f} d | ${uu['sd'] / 1e3:.0f}k | "
                      f"${uu['detect_both'][16] / 1e3:.0f}k / ${uu['detect_both'][32] / 1e3:.0f}k |")
     L += [""]
@@ -507,7 +507,7 @@ def tables(R):
             for tn in ("T85", "T90", "T95", "T1", "T2"):
                 s = R["summary"][f"{CU}|{tn}"][k]
                 cells.append(f"{s['reached']}/{s['n']}")
-            L.append(f"| {LAB_NAME[lab]} | `{a}` | " + " | ".join(cells) + " |")
+            L.append(f"| {LAB_NAME[lab]} | {A.cell(a)} | " + " | ".join(cells) + " |")
     return L
 
 
@@ -585,6 +585,7 @@ def main():
                  for (lab, arm, s) in sorted(S[(KEY, MAIN)])}
     fig_reach(S, cap[KEY], HERE / "fig_target_reach606.png")
     L = tables(R)
+    L = [A.UNC_NOTE, ""] + L                              # the pilot's random searches: uncapped (fault 2)
     (HERE / "target_tables606.md").write_text("\n".join(L) + "\n")
     R["cpu_seconds"] = round(time.process_time() - c0, 1)
     (HERE / "target606.json").write_text(json.dumps(clean(R), indent=1))

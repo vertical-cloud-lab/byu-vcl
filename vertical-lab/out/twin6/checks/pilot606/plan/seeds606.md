@@ -1,3 +1,7 @@
+
+<!-- uncapped606 -->
+> **Marked on 2026-12-31:** the pilot's random searches (`random_filtered`, `random_uniform`) drew their designs from a region without aluminum's mineral-burden cap, which every other arm's region has (stage 0's fault 2, [`faults_s0.md`](../stage0/faults/faults_s0.md)). They were not rerun. Wherever this report's tables show them, they are marked † *uncapped*; stage 0's and stage 2's random searches have the cap. Text written before this note refers to the uncapped versions too.
+
 **The paired sd of each measure between arms in the pilot (each lab: every pair of arms but `random_uniform`; lab against lab: automated against conventional `gpbo7` at the same seed), and the smallest difference detectable at 80 % power: unadjusted at two-sided 5 %, and for the 7 main comparisons at a 10% family-wise level (Bonferroni, each at 1.43 %)**
 
 | Measure | Scope | Paired sd | 8 seeds (the pilot) | 16 seeds | 24 | 32 | 16 seeds, main comparisons | 24 | 32 | Seeds for 0.05 (unadjusted / main) | for 0.1 | for 0.2 |
@@ -24,6 +28,6 @@
 | Comparison | B | R, part 2's rule |
 |---|---|---|
 | automated: bofn7 minus gpbo7 | +0.001 [-0.006, +0.008] (n 8) | -0.002 [-0.030, +0.026] (n 8) |
-| automated: gpbo7 minus random_filtered | +0.059 [+0.037, +0.081] (n 8) | +0.065 [+0.035, +0.096] (n 8) |
+| automated: gpbo7 minus random_filtered † | +0.059 [+0.037, +0.081] (n 8) | +0.065 [+0.035, +0.096] (n 8) |
 | conventional: bofn7 minus gpbo7 | -0.043 [-0.080, -0.005] (n 8) | -0.035 [-0.297, +0.226] (n 8) |
-| conventional: gpbo7 minus random_filtered | +0.131 [+0.042, +0.219] (n 8) | +0.073 [-0.140, +0.287] (n 8) |
+| conventional: gpbo7 minus random_filtered † | +0.131 [+0.042, +0.219] (n 8) | +0.073 [-0.140, +0.287] (n 8) |

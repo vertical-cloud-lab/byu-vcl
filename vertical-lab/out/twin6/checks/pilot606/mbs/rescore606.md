@@ -1,5 +1,9 @@
 # The recorded recommendations, scored again by the fixed rule (PR 606)
 
+<!-- uncapped606 -->
+> **Marked on 2026-12-31:** the pilot's random searches (`random_filtered`, `random_uniform`) drew their designs from a region without aluminum's mineral-burden cap, which every other arm's region has (stage 0's fault 2, [`faults_s0.md`](../stage0/faults/faults_s0.md)). They were not rerun. Wherever this report's tables show them, they are marked † *uncapped*; stage 0's and stage 2's random searches have the cap. Text written before this note refers to the uncapped versions too.
+
+
 Every recommendation (posterior mean `rec`, 10th percentile `rec_q`, tested twice `rec_conf`) and confirmation recorded for aluminum in the pilot-preparation runs, against the mineral-burden cap (MBS 0.174, `confirm606.over_cap`). A recommendation under the cap stands exactly as recorded under the fixed rule (see `rescore606.py`). Everything is simulated.
 
 | Run | Status | Dates | Recommendations above the cap (any rule) | Top-five entries above the cap | Confirmations sent | above the cap |

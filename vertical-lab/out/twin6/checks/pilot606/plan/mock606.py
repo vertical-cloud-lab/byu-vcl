@@ -71,7 +71,7 @@ def fig_spend(T, path):
             Y = np.array([pct(r, A.step_on(new_spend_curve(r), grid, 1)) for r in T[(lab, a)].values()])
             m, lo, up = band(Y)
             ax.fill_between(grid / 1e3, lo, up, color=A.COL[a], alpha=0.10, lw=0)
-            ax.plot(grid / 1e3, m, color=A.COL[a], lw=2, label=a)
+            ax.plot(grid / 1e3, m, color=A.COL[a], lw=2, label=A.disp(a))     # the random searches: uncapped
             ends.append((m[-1], a))
         t1 = np.mean([100 * ORACLE[str(s)][A.KEY]["T1"] / ORACLE[str(s)][A.KEY]["oracle"] for s in range(8)])
         t1_line = ax.axhline(t1, color=INK2, lw=1, ls="--")
@@ -80,12 +80,13 @@ def fig_spend(T, path):
         ax.set_xlabel("new spend since the start, $k (to the smallest total among the lab's runs)", fontsize=8,
                       color=INK2)
         ax.set_ylabel("best new alloy demonstrated, % of the seed's optimum", fontsize=8, color=INK2)
-        ax.set_title(f"{A.LAB_NAME[lab]} lab: {len(arms)} pilot arms, 8 seeds"
-                     + (" (gpbo7_cal 7)" if lab == "vertical" else ""), fontsize=8.5, color=INK, loc="left")
+        ns = sorted({len(T[(lab, a)]) for a in arms})
+        ax.set_title(f"{A.LAB_NAME[lab]} lab: {len(arms)} pilot arms, {'-'.join(str(n) for n in ns)} seeds",
+                     fontsize=8.5, color=INK, loc="left")
         h, l = ax.get_legend_handles_labels()
-        order = [l.index(a) for _, a in sorted(ends, reverse=True)]
+        order = [l.index(A.disp(a)) for _, a in sorted(ends, reverse=True)]
         ax.legend([h[i] for i in order] + [t1_line],
-                  [f"{l[i]}  {dict((a, e) for e, a in ends)[l[i]]:.0f} %" for i in order]
+                  [f"{l[i]}  {dict((A.disp(a), e) for e, a in ends)[l[i]]:.0f} %" for i in order]
                   + [f"best known alloy (T1)  {t1:.0f} %"],
                   fontsize=7, frameon=False, labelspacing=0.25, handlelength=1.8,
                   title="at the right edge, % of the optimum", title_fontsize=7,
@@ -94,7 +95,8 @@ def fig_spend(T, path):
                      dict(loc="upper left", bbox_to_anchor=(0.0, 0.84))))
     fig.suptitle("PILOT DATA, MOCK-UP (simulated, one year): the benchmark's headline figure. Line: mean over seeds; "
                  "band: 90 % t-interval. The benchmark adds tiered screening, the researcher-led campaign, BOFN "
-                 "without reuse, pKGFN and SAASBO in the automated lab, 16+ seeds and longer horizons.",
+                 "without reuse, pKGFN and SAASBO in the automated lab, 16+ seeds and longer horizons. Uncapped: the "
+                 "pilot's random searches lacked the mineral-burden cap (fault 2); the benchmark's have it.",
                  fontsize=8, color=INK2, x=0.01, ha="left", wrap=True)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
     fig.savefig(path, dpi=150)

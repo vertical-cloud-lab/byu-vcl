@@ -1,5 +1,9 @@
 # PR 606: the pilot that chooses the full rerun's arms, prepared and not dispatched
 
+<!-- uncapped606 -->
+> **Marked on 2026-12-31:** the pilot's random searches (`random_filtered`, `random_uniform`) drew their designs from a region without aluminum's mineral-burden cap, which every other arm's region has (stage 0's fault 2, [`faults_s0.md`](stage0/faults/faults_s0.md)). They were not rerun. Wherever this report's tables show them, they are marked † *uncapped*; stage 0's and stage 2's random searches have the cap. Text written before this note refers to the uncapped versions too.
+
+
 **Update, 2026-12-29: the pilot has run** (119 of its 120 runs finished then; the 120th finished in stage 0 on
 2026-12-31). Its results are in section 9, how it
 handles noise in section 10, and the full benchmark's plan, for approval, in section 11. The rest of this file
@@ -337,8 +341,8 @@ arm. The runs made here, one seed per arm, show the mechanism ([`confirm_report6
 | `gpbo7` | 0.804 | 230 (0.803) | 179 (0.782) |
 | `gpbo7_ei` | 0.770 | 252 (0.727) | 150 (0.729) |
 | `gpbo7_score` | 0.761 | 200 (**0**) | 200 (**0**) |
-| `random_filtered` | 0.609 | 99 (**0**) | 99 (**0**) |
-| `random_uniform` | 0 | 163 (**0**) | 163 (**0**) |
+| `random_filtered` † | 0.609 | 99 (**0**) | 99 (**0**) |
+| `random_uniform` † | 0 | 163 (**0**) | 163 (**0**) |
 
 At day 365, 3 of these 5 runs recommend an alloy whose true utility is 0, under either rule. These runs confirmed on
 days 300 and 330; they began before the conventional lab's dates moved to 270 and 300 and before the third rule.
@@ -413,15 +417,15 @@ runs made here, and for the variants at least `gpbo7`'s cost, since they run `gp
 | vertical | `gpbo7_ei` | 0.83 (this runner, projected from day 326) | 1.99 | gpbo7's budget (the same search) | 3.5 GB | 16.0 |
 | vertical | `gpbo7_cal` | – | 3.42 | gpbo7's budget + NUTS refits of the porosity model | 8.0 GB | 27.3 |
 | vertical | `bofn7` | 6.26 (this runner, projected from day 310) | 6.26 | PR 606, this runner, projected from day 310 | 8.0 GB | 50.1 |
-| vertical | `random_filtered` | – | 0.63 | round 8 (cost8, 4 seeds) | 3.5 GB | 5.1 |
-| vertical | `random_uniform` | – | 0.25 | round 8 (cost8, 4 seeds) | 3.5 GB | 2.0 |
+| vertical | `random_filtered` † | – | 0.63 | round 8 (cost8, 4 seeds) | 3.5 GB | 5.1 |
+| vertical | `random_uniform` † | – | 0.25 | round 8 (cost8, 4 seeds) | 3.5 GB | 2.0 |
 | conventional | `gpbo7` | 0.42 | 0.42 | PR 606, this runner | 3.5 GB | 3.4 |
 | conventional | `gpbo7_score` | 0.36 | 0.42 | gpbo7's budget (the same search) | 3.5 GB | 3.4 |
 | conventional | `gpbo7_ei` | 0.44 | 0.44 | PR 606, this runner | 3.5 GB | 3.5 |
 | conventional | `gpbo7_cal` | – | 0.60 | gpbo7's budget + NUTS refits of the porosity model | 8.0 GB | 4.8 |
 | conventional | `bofn7` | 0.92 | 0.92 | PR 606, this runner | 8.0 GB | 7.4 |
-| conventional | `random_filtered` | 0.41 | 0.41 | round 8 (cost8, 2 seeds) | 3.5 GB | 3.3 |
-| conventional | `random_uniform` | 0.27 | 0.27 | PR 606, this runner | 3.5 GB | 2.2 |
+| conventional | `random_filtered` † | 0.41 | 0.41 | round 8 (cost8, 2 seeds) | 3.5 GB | 3.3 |
+| conventional | `random_uniform` † | 0.27 | 0.27 | PR 606, this runner | 3.5 GB | 2.2 |
 | conventional | `saasbo7` | – | 4.20 | gpbo7's budget, its decisions x16 (round 7's saasbo7 search), + NUTS refits of all four models | 8.0 GB | 33.6 |
 | **all** | **120 jobs** | | | | | **194** |
 
@@ -472,22 +476,22 @@ The pilot's budget is about 194 CPU-h. A hosted runner runs one job, so a run ha
 | `vertical_bofn7_s5` | vertical | `bofn7` | 5 | 8.0 | 6.26 |
 | `vertical_bofn7_s6` | vertical | `bofn7` | 6 | 8.0 | 6.26 |
 | `vertical_bofn7_s7` | vertical | `bofn7` | 7 | 8.0 | 6.26 |
-| `vertical_random_filtered_s0` | vertical | `random_filtered` | 0 | 3.5 | 0.63 |
-| `vertical_random_filtered_s1` | vertical | `random_filtered` | 1 | 3.5 | 0.63 |
-| `vertical_random_filtered_s2` | vertical | `random_filtered` | 2 | 3.5 | 0.63 |
-| `vertical_random_filtered_s3` | vertical | `random_filtered` | 3 | 3.5 | 0.63 |
-| `vertical_random_filtered_s4` | vertical | `random_filtered` | 4 | 3.5 | 0.63 |
-| `vertical_random_filtered_s5` | vertical | `random_filtered` | 5 | 3.5 | 0.63 |
-| `vertical_random_filtered_s6` | vertical | `random_filtered` | 6 | 3.5 | 0.63 |
-| `vertical_random_filtered_s7` | vertical | `random_filtered` | 7 | 3.5 | 0.63 |
-| `vertical_random_uniform_s0` | vertical | `random_uniform` | 0 | 3.5 | 0.25 |
-| `vertical_random_uniform_s1` | vertical | `random_uniform` | 1 | 3.5 | 0.25 |
-| `vertical_random_uniform_s2` | vertical | `random_uniform` | 2 | 3.5 | 0.25 |
-| `vertical_random_uniform_s3` | vertical | `random_uniform` | 3 | 3.5 | 0.25 |
-| `vertical_random_uniform_s4` | vertical | `random_uniform` | 4 | 3.5 | 0.25 |
-| `vertical_random_uniform_s5` | vertical | `random_uniform` | 5 | 3.5 | 0.25 |
-| `vertical_random_uniform_s6` | vertical | `random_uniform` | 6 | 3.5 | 0.25 |
-| `vertical_random_uniform_s7` | vertical | `random_uniform` | 7 | 3.5 | 0.25 |
+| `vertical_random_filtered_s0` | vertical | `random_filtered` † | 0 | 3.5 | 0.63 |
+| `vertical_random_filtered_s1` | vertical | `random_filtered` † | 1 | 3.5 | 0.63 |
+| `vertical_random_filtered_s2` | vertical | `random_filtered` † | 2 | 3.5 | 0.63 |
+| `vertical_random_filtered_s3` | vertical | `random_filtered` † | 3 | 3.5 | 0.63 |
+| `vertical_random_filtered_s4` | vertical | `random_filtered` † | 4 | 3.5 | 0.63 |
+| `vertical_random_filtered_s5` | vertical | `random_filtered` † | 5 | 3.5 | 0.63 |
+| `vertical_random_filtered_s6` | vertical | `random_filtered` † | 6 | 3.5 | 0.63 |
+| `vertical_random_filtered_s7` | vertical | `random_filtered` † | 7 | 3.5 | 0.63 |
+| `vertical_random_uniform_s0` | vertical | `random_uniform` † | 0 | 3.5 | 0.25 |
+| `vertical_random_uniform_s1` | vertical | `random_uniform` † | 1 | 3.5 | 0.25 |
+| `vertical_random_uniform_s2` | vertical | `random_uniform` † | 2 | 3.5 | 0.25 |
+| `vertical_random_uniform_s3` | vertical | `random_uniform` † | 3 | 3.5 | 0.25 |
+| `vertical_random_uniform_s4` | vertical | `random_uniform` † | 4 | 3.5 | 0.25 |
+| `vertical_random_uniform_s5` | vertical | `random_uniform` † | 5 | 3.5 | 0.25 |
+| `vertical_random_uniform_s6` | vertical | `random_uniform` † | 6 | 3.5 | 0.25 |
+| `vertical_random_uniform_s7` | vertical | `random_uniform` † | 7 | 3.5 | 0.25 |
 | `conventional_gpbo7_s0` | conventional | `gpbo7` | 0 | 3.5 | 0.42 |
 | `conventional_gpbo7_s1` | conventional | `gpbo7` | 1 | 3.5 | 0.42 |
 | `conventional_gpbo7_s2` | conventional | `gpbo7` | 2 | 3.5 | 0.42 |
@@ -528,22 +532,22 @@ The pilot's budget is about 194 CPU-h. A hosted runner runs one job, so a run ha
 | `conventional_bofn7_s5` | conventional | `bofn7` | 5 | 8.0 | 0.92 |
 | `conventional_bofn7_s6` | conventional | `bofn7` | 6 | 8.0 | 0.92 |
 | `conventional_bofn7_s7` | conventional | `bofn7` | 7 | 8.0 | 0.92 |
-| `conventional_random_filtered_s0` | conventional | `random_filtered` | 0 | 3.5 | 0.41 |
-| `conventional_random_filtered_s1` | conventional | `random_filtered` | 1 | 3.5 | 0.41 |
-| `conventional_random_filtered_s2` | conventional | `random_filtered` | 2 | 3.5 | 0.41 |
-| `conventional_random_filtered_s3` | conventional | `random_filtered` | 3 | 3.5 | 0.41 |
-| `conventional_random_filtered_s4` | conventional | `random_filtered` | 4 | 3.5 | 0.41 |
-| `conventional_random_filtered_s5` | conventional | `random_filtered` | 5 | 3.5 | 0.41 |
-| `conventional_random_filtered_s6` | conventional | `random_filtered` | 6 | 3.5 | 0.41 |
-| `conventional_random_filtered_s7` | conventional | `random_filtered` | 7 | 3.5 | 0.41 |
-| `conventional_random_uniform_s0` | conventional | `random_uniform` | 0 | 3.5 | 0.27 |
-| `conventional_random_uniform_s1` | conventional | `random_uniform` | 1 | 3.5 | 0.27 |
-| `conventional_random_uniform_s2` | conventional | `random_uniform` | 2 | 3.5 | 0.27 |
-| `conventional_random_uniform_s3` | conventional | `random_uniform` | 3 | 3.5 | 0.27 |
-| `conventional_random_uniform_s4` | conventional | `random_uniform` | 4 | 3.5 | 0.27 |
-| `conventional_random_uniform_s5` | conventional | `random_uniform` | 5 | 3.5 | 0.27 |
-| `conventional_random_uniform_s6` | conventional | `random_uniform` | 6 | 3.5 | 0.27 |
-| `conventional_random_uniform_s7` | conventional | `random_uniform` | 7 | 3.5 | 0.27 |
+| `conventional_random_filtered_s0` | conventional | `random_filtered` † | 0 | 3.5 | 0.41 |
+| `conventional_random_filtered_s1` | conventional | `random_filtered` † | 1 | 3.5 | 0.41 |
+| `conventional_random_filtered_s2` | conventional | `random_filtered` † | 2 | 3.5 | 0.41 |
+| `conventional_random_filtered_s3` | conventional | `random_filtered` † | 3 | 3.5 | 0.41 |
+| `conventional_random_filtered_s4` | conventional | `random_filtered` † | 4 | 3.5 | 0.41 |
+| `conventional_random_filtered_s5` | conventional | `random_filtered` † | 5 | 3.5 | 0.41 |
+| `conventional_random_filtered_s6` | conventional | `random_filtered` † | 6 | 3.5 | 0.41 |
+| `conventional_random_filtered_s7` | conventional | `random_filtered` † | 7 | 3.5 | 0.41 |
+| `conventional_random_uniform_s0` | conventional | `random_uniform` † | 0 | 3.5 | 0.27 |
+| `conventional_random_uniform_s1` | conventional | `random_uniform` † | 1 | 3.5 | 0.27 |
+| `conventional_random_uniform_s2` | conventional | `random_uniform` † | 2 | 3.5 | 0.27 |
+| `conventional_random_uniform_s3` | conventional | `random_uniform` † | 3 | 3.5 | 0.27 |
+| `conventional_random_uniform_s4` | conventional | `random_uniform` † | 4 | 3.5 | 0.27 |
+| `conventional_random_uniform_s5` | conventional | `random_uniform` † | 5 | 3.5 | 0.27 |
+| `conventional_random_uniform_s6` | conventional | `random_uniform` † | 6 | 3.5 | 0.27 |
+| `conventional_random_uniform_s7` | conventional | `random_uniform` † | 7 | 3.5 | 0.27 |
 | `conventional_saasbo7_s0` | conventional | `saasbo7` | 0 | 8.0 | 4.2 |
 | `conventional_saasbo7_s1` | conventional | `saasbo7` | 1 | 8.0 | 4.2 |
 | `conventional_saasbo7_s2` | conventional | `saasbo7` | 2 | 8.0 | 4.2 |
@@ -735,15 +739,15 @@ up to four chained jobs (20 h) can carry a run on through its checkpoints. Longe
 | vertical | `gpbo7_ei` | 25.6 (28.3) | ORC | 76.7 (82.2) | ORC |
 | vertical | `gpbo7_cal` | 57.5 (60.2) | ORC | 229.8 (235.4) | ORC |
 | vertical | `bofn7` | 130.6 (130.6) | ORC | 429.6 (429.6) | ORC |
-| vertical | `random_filtered` | 2.6 (3.1) | hosted, one job | 5.8 (7.0) | hosted, 2 chained jobs |
-| vertical | `random_uniform` | 0.7 (0.7) | hosted, one job | 1.2 (1.2) | hosted, one job |
+| vertical | `random_filtered` † | 2.6 (3.1) | hosted, one job | 5.8 (7.0) | hosted, 2 chained jobs |
+| vertical | `random_uniform` † | 0.7 (0.7) | hosted, one job | 1.2 (1.2) | hosted, one job |
 | conventional | `gpbo7` | 2.1 (2.1) | hosted, one job | 4.9 (4.9) | hosted, one job |
 | conventional | `gpbo7_score` | 2.1 (2.1) | hosted, one job | 4.9 (4.9) | hosted, one job |
 | conventional | `gpbo7_ei` | 2.6 (2.6) | hosted, one job | 6.0 (6.0) | hosted, 2 chained jobs |
 | conventional | `gpbo7_cal` | 2.5 (2.5) | hosted, one job | 5.9 (5.9) | hosted, 2 chained jobs |
 | conventional | `bofn7` | 6.3 (6.3) | hosted, 2 chained jobs | 17.6 (17.6) | hosted, 4 chained jobs |
-| conventional | `random_filtered` | 1.2 (1.2) | hosted, one job | 2.1 (2.3) | hosted, one job |
-| conventional | `random_uniform` | 0.8 (0.8) | hosted, one job | 1.4 (1.4) | hosted, one job |
+| conventional | `random_filtered` † | 1.2 (1.2) | hosted, one job | 2.1 (2.3) | hosted, one job |
+| conventional | `random_uniform` † | 0.8 (0.8) | hosted, one job | 1.4 (1.4) | hosted, one job |
 | conventional | `saasbo7` | 25.3 (25.3) | ORC | 65.1 (65.1) | ORC |
 
 If every pilot arm went to the full rerun (CPU-hours, all seeds):
@@ -857,7 +861,7 @@ run's recommendations before the fix are the measurement run's, for the whole ye
 |  | after | 101 | 101 | 0 / 0 | 0, 0, 0 of 9 | 0 of 6 | 0.698 (196) | 0.764 |
 | `bofn7` seed 0 | before | 61 (to day 228.5) | 4 | 0 / 0 | 0, 0, 0 of 9 | 0 of 6 | 0.747 (166) | 0.761 |
 |  | after | 115 | 4 | 0 / 0 | 0, 0, 0 of 9 | 0 of 6 | 0.747 (166) | 0.761 |
-| `random_filtered` seed 0 | before | – (no model) | – | – | 4, 4, 0 of 9 | 1 of 6 | 0.608 (120) | 0.715 |
+| `random_filtered` † seed 0 | before | – (no model) | – | – | 4, 4, 0 of 9 | 1 of 6 | 0.608 (120) | 0.715 |
 |  | after | – (no model) | – | – | 0, 0, 0 of 9 | 0 of 6 | 0.677 (250) | 0.677 |
 
 For `bofn7`, "given" counts decisions at which a design above the cap stayed in its baseline after pruning; for the
@@ -903,13 +907,13 @@ and day 125 in the conventional lab:
 | automated, `gpbo7_score` | 150 (done) | 140.4 | 4 | 4 | 0 | 0 of 0 | 0 |
 | automated, `gpbo7_ei` | 150 (done) | 140.4 | 4 | 4 | – (best observed) | 0 of 0 | 0 |
 | automated, `gpbo7_cal` | 150 (done) | 140.4 | 4 | 4 | 0 | 0 of 0 | 0 |
-| automated, `random_filtered` | 150 (done) | – (no model) | – | – | – | 0 of 2 | 0 |
-| automated, `random_uniform` | 150 (done) | – (no model) | – | – | – | 0 of 2 | 0 |
+| automated, `random_filtered` † | 150 (done) | – (no model) | – | – | – | 0 of 2 | 0 |
+| automated, `random_uniform` † | 150 (done) | – (no model) | – | – | – | 0 of 2 | 0 |
 | conventional, `gpbo7_score` | 125 (done) | 109.5 | 6 | 5 | 0 | 0 of 1 | 0 |
 | conventional, `gpbo7_ei` | 125 (done) | 109.5 | 7 | 5 | – (best observed) | 0 of 1 | 0 |
 | conventional, `gpbo7_cal` | 125 (done) | 109.5 | 5 | 4 | 0 | 0 of 1 | 0 |
 | conventional, `saasbo7` | 125 (done) | 109.5 | 7 | 6 | 0 | 0 of 1 | 0 |
-| conventional, `random_uniform` | 125 (done) | – (no model) | – | – | – | 0 of 0 | 0 |
+| conventional, `random_uniform` † | 125 (done) | – (no model) | – | – | – | 0 of 0 | 0 |
 
 Every run finished without an error, in the run or in the record. Every model-based run had a design above the cap in
 play from its first model decision, and none had one as the incumbent in any sample. `gpbo7_ei`'s incumbent is the best
@@ -929,10 +933,10 @@ utility is 0:
 
 | Run (conventional lab, seed 0) | Days | Rules | Recorded: alloy (MBS) | Fixed rule: alloy (true utility) |
 |---|---|---|---|---|
-| `random_filtered` | 210 | posterior mean, 10th percentile | 99 (0.45) | 22 (0) |
+| `random_filtered` † | 210 | posterior mean, 10th percentile | 99 (0.45) | 22 (0) |
 | | 240–300 | posterior mean, 10th percentile | 99 | 120 (0.607) |
 | | 365 | all three | 99 | 120 (0.608) |
-| `random_uniform` | 150–240 | posterior mean, 10th percentile | 32 (1.50) | 35 (0) |
+| `random_uniform` † | 150–240 | posterior mean, 10th percentile | 32 (1.50) | 35 (0) |
 | | 330, 365 | tested twice (not recorded then) | 32 | 144 (0) |
 | step 1's first `bofn7` run | 180–240 | posterior mean, 10th percentile | 85 (0.83) | none: no alloy under the cap tested yet |
 
