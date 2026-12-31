@@ -1,0 +1,64 @@
+# The rePowder model against Audrey's Dec 29 readings
+
+Sterling asked on [PR 318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318) (2026-12-31) to refine this PR's
+rePowder model (`repowder/model.py`) with Audrey Christiansen's Dec 29 measurements at the machine, and to export it for
+the other projects. This note is step 1: every reading against the model as it stood before the refinement
+(commit `0f56c89`).
+
+**Sources**, all in vertical-cloud-lab/digital-alloy-lab, PR 647's branch at `9f93493`, folder
+`atomizer-collection-cup/`:
+- `robot/readings.md` and `robot/readings.py`: the readings and the open questions.
+- `robot/photo_readings_2026-12-29.md`: what each taped number in the five photos is. The photos are in the zip on
+  [this comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/647#issuecomment-8206314163).
+- `robot/scene3d.py`: DAL's simpler model, in Mark A's frame.
+- `dims/` and `cad/parts.py`: the cone, its flange and the side port, by calipers on Dec 4.
+
+**Frames.** The readings are from Mark A, the floor under the cone's axis: x to the operator's right, y back into the
+machine, z up from the floor, mm. This model has the same axes with its origin on the floor under the furnace axis, and
+the cone's axis at x = 288 (`CHUTE_X`, from the videos). So a point in Mark A's frame is the model's point with
+288 mm taken off x: `x_A = x_model - 288`, `y_A = y_model`, `z_A = z_model`. Every model value below is converted.
+
+## Every reading against the model
+
+"Model" is the model before this refinement; the difference is model minus reading.
+
+| # | What | Reading (Mark A frame, mm) | Model | Difference | What to change |
+|---|---|---|---|---|---|
+| 1 | **Cone height**: floor to the KF face | 246 (2a; the joint's mid-plane 244); Dec 4 used 240, a photo 244 | No KF cone. The videos' outlet: a short cone 330-420, a valve 300-330, the flange clamp 288-300 (joint at 294), the airlock container 60-288 | joint +50 (294 against 244); the cone's bottom +84 (330 against 246) | Draw the measured cone (Dec 4 calipers) with its KF face at 246 and its top under the chamber at 425, in place of the videos' short cone. The videos' valve, clamp and container become the cup: optional, and off, as now |
+| 2 | Cone flange OD | 74.0, 73.71, 73.7 at 0°, 60°, 120° (Audrey) | none (the videos' clamp ring, 128 across) | - | Draw the KF-50 flange at 75.89 (Gage's calipers, Dec 4), bore 48.88, neck 55.2, spigot 40. Audrey's 74.0 is 2 mm under: listed (perhaps a chord) |
+| 3 | Chamber's underside | 425 (179 above the KF face) | 420 (`CH_BOTTOM`) | -5 | Raise the underside to 425, the 45° slope with it |
+| 4 | Chamber's front face | y -120 | -120 | 0 | none |
+| 5 | Underside's width | 240 | 240 front to back (y -120..120). Left to right the flat bottom is 120 (x -58..+62), then the 45° slope rises to the left | 0 front to back; -120 left to right | none, read as front to back. Which way it was measured is a question |
+| 6 | Handles under the chamber | hang 90 below the underside (to 335, 89 above the KF face); in use they need 180 beyond the underside's edges, left and right (about x ±300) | none (the green handle in the model is the videos' airlock valve, at 308-322) | - | Add the cone frame's two toggle latches with green grips, hanging to 335, each with a joint that swings it out. Their shape and x ±95 are DAL's design numbers |
+| 7 | Blue cabinet's front | y 148 | 165 | +17 | Move to 148. The lid's back (videos, y 160) then reaches 12 mm into it: listed, not hidden |
+| 8 | Blue cabinet's underside | 134 | 175 | +41 | Lower to 134, on the rails' top; its top stays at 1600 |
+| 9 | Base rails, left and right | 460 left, 205 right of the axis (which face is open; the 670 mm "inside to inside" tape fits inside faces) | centers -388, +326 (inside faces -368, +306) | inside faces +92 and +101: the base frame is about 96 mm right of the readings | Move the rails and feet left to inside faces at -460 and +205. The cabinet keeps the videos' x, so the frame is no longer centered under it: listed |
+| 10 | Base rails, heights | top 134, bottom 92 | 175, 110 | +41, +18 | 92-134 |
+| 11 | Base rails' front end | y +4 (C1: 144 from the cabinet's face) | -150 | -154 | Front ends at +4, with the front feet under them (photo C), not at y -90 |
+| 12 | Lane between the front feet | 670 inside to inside | 664 (Ø50 feet at the maker's 714 centers) | -6 | none: agrees |
+| 13 | Water couplings | closest edge 65.97 from the axis on the 0° line (right); body Ø33.64; 63 from the KF face down to the coupling's metal (B1, probably), so its bottom at 183; a 20 mm fitting; Ø18 hose; the loop's far leg 166 from the axis (A1); the hoses reach the floor | none (the model's water lines run from the heat exchanger to the cabinet's right side) | - | Add the jacket's stub, elbow and coupling, and two hoses looping to the floor on the 0° side |
+| 14 | Side port's angle | 0° (right), with the couplings | none (DAL's design had about 140°) | - | Add the Ø15.6 side port at 0°: underside 12.4 above the KF face, out to 48.3 from the axis (Dec 4) |
+| 15 | Lid knob | 98 cm above the underside, 7 cm back from the front face, 18 cm left of A: (-180, -50, 1405) | ball's center (-153, -10, 1446); its nearest surface (-167, -39, 1412) | center +27, +40, +41; nearest surface +13, +11, +7 | none: the videos' knob is within the readings' whole centimeters of its nearest surface. Which point was measured is a question. DAL's "58 mm high near the top" used an older conversion of this model (1463) |
+| 16 | Side door | hinged on its back edge, swings on a radius of about 300 | hinged on its back edge at (-423, +128); 246 from the hinge to its front edge, 268 to its ears | -54 to the edge, -32 to the ears | none: the door's 236 width is fitted to the videos. Listed: what the 30 cm was measured to |
+| 17 | Ultrasonic tower's cable | lowest point 620 | no cable; the air line to the stack's cover sags to 635 at x -646 | +15 | Add the tower's cable, sagging to 620 (its route assumed) |
+| 18 | Atomizer's height | "6.603 m" as written, probably 1.603 (open) | 1600 (the cabinet's top: the maker's envelope) | -3 | none |
+| 19 | Ceiling | about 1.14 m above the atomizer's top: 2.74 m if the height is 1.603 | none | - | Surroundings: the ceiling at 2743 (open with row 18) |
+| 20 | Walls | left 3.685 m, right 1.73 m; the one behind has too many cords to use | none | - | Surroundings: walls at x -3685 and +1730; the back wall at about y 1150 (the outlet's reading) |
+| 21 | Mat | antistatic, 8.86 thick; the photos show Mark A on bare concrete, the mat's edge in front and to the right | none (a floor slab only) | - | Surroundings: the mat, its edges estimated from the photos (open) |
+| 22 | Walkway | nothing fixed more than 400 in front of A | none | - | Surroundings: the line at y -400 |
+| 23 | Nearest power outlet | 1.15 m back, 1.1 m left, 0.4 m up | none | - | Surroundings: (-1100, 1150, 400) |
+| 24 | Big red switch | about 0.97 m back, 1.2 m left, 0.51 m up (the side is open) | the cabinet's main switch (yellow plate, red handle, from the videos) at (232, 151, 1100) | a different object | Surroundings: a red switch at (-1200, 970, 510), its side open. The cabinet's switch stays |
+| 25 | Cone's swing-out path | nothing within 111 of A; direction not given | none | - | Recorded as a keep-clear circle; no joint until it is known whether the cone swings out |
+| 26 | Touchscreen | "not installed yet" (photo E6 shows a screen) | the HMI on its arm at the cabinet's right front, (512, 40, 1450) | - | none: kept from the videos; open |
+| 27 | KF face level | mostly level | level | 0 | none |
+
+## What the comparison says
+
+- **The bottom of the machine was wrong in four places**: the outlet (the videos' airlock stack instead of the
+  measured cone), the cabinet's underside (41 mm high), the base rails (about 96 mm right, 154 mm too far forward,
+  41 mm high at the top) and the couplings and hoses (missing).
+- **The upper machine mostly holds.** The chamber's front and underside are within 5 mm. The lid knob is within the
+  readings' whole centimeters of its nearest surface, and the height (if 1.603 m) agrees with the cabinet's top to
+  3 mm.
+- **Two disagreements are listed, not hidden.** The lid's back (y 160, fitted to the videos) against the measured
+  cabinet front (148). The rails' x against the videos' cabinet, whose sides weren't measured.
