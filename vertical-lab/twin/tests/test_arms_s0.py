@@ -124,7 +124,9 @@ def test_screen_switch_patches_and_restores():
     assert calphad7.installed().endswith(f"screen right ({arms_s0.VERSION})")
     arms_s0.set_screen("wrong")
     assert AO.cu_liquidus_open is pilot_cap                   # the liquidus stays the pilot's under ``wrong``
-    assert "screen wrong" in calphad7.installed()
+    assert "screen wrong (arms_s0-2)" in calphad7.installed()
+    arms_s0.set_screen("wrong_extreme")
+    assert AO.cu_liquidus_open is pilot_cap and "screen wrong_extreme" in calphad7.installed()
     arms_s0.set_screen("pilot")
     now = (truth_al.AlTruth.sim_open, truth_cu.CuTruth.sim_open, AO.cu_liquidus_open)
     assert now == (pilot_al, pilot_cu, pilot_cap)
@@ -134,13 +136,42 @@ def test_screen_switch_patches_and_restores():
 
 
 @pytest.mark.parametrize("key", KEYS)
-def test_wrong_screen_inverts_the_crack_gate(key):
-    """``wrong`` fails every composition the truth's crack gate passes, and passes every one it fails."""
+def test_wrong_screen_scales_the_open_nodes_error(key):
+    """``wrong`` (decision 10): the truth's crack-gate quantities plus ``WRONG[key]`` times the pilot's node's error in
+    them, clipped to their ranges; the liquidus is the pilot's; with a factor of 1 it is the pilot's node."""
+    c = arms_s0.WRONG[key]
+    assert c == {"flaime_al": 2.71, "onr_cu": 15.0}[key]                 # stage0/arms/wrong_s0.md
+    moved = 0
+    for seed in (0, 5):
+        for comp in _comps(key, 30, seed):
+            t, p = arms_s0.true_gates(key, comp), arms_s0.pilot_node(key, seed, comp)
+            w = arms_s0.screened(key, seed, comp, "wrong")
+            assert w["liquidus_C"] == p["liquidus_C"]
+            one = arms_s0.wrong_gates(key, seed, comp, factor=1.0)
+            if key == "flaime_al":
+                assert w["kou_K"] == pytest.approx(max(t["kou_K"] + c * (p["kou_K"] - t["kou_K"]), 0.0), abs=1e-9)
+                assert one["kou_K"] == pytest.approx(max(p["kou_K"], 0.0), abs=1e-9)
+                moved += abs(w["kou_K"] - p["kou_K"]) > 1e-6
+            else:
+                f = max(t["freezing_range_K"] + c * (p["freezing_range_K"] - t["freezing_range_K"]), 0.0)
+                b = float(np.clip(t["beta_900"] + c * (p["beta_900"] - t["beta_900"]), 0.0, 1.0))
+                assert w["freezing_range_K"] == pytest.approx(f, abs=1e-9)
+                assert w["beta_900"] == pytest.approx(b, abs=1e-12)
+                assert w["solidus_C"] == pytest.approx(w["liquidus_C"] - f, abs=1e-9)
+                assert one["freezing_range_K"] == pytest.approx(max(p["freezing_range_K"], 0.0), abs=1e-9)
+                moved += abs(w["freezing_range_K"] - p["freezing_range_K"]) > 1e-6
+    assert moved > 0
+
+
+@pytest.mark.parametrize("key", KEYS)
+def test_wrong_extreme_screen_inverts_the_crack_gate(key):
+    """``wrong_extreme`` (stage 0's ``wrong`` before decision 10) fails every composition the truth's crack gate
+    passes, and passes every one it fails."""
     gate = (lambda o: 1.3 * o["kou_K"] < 250) if key == "flaime_al" else \
         (lambda o: o["freezing_range_K"] < 110 and o["beta_900"] < 0.3)
     n_ok = 0
     for c in _comps(key, 60):
-        right, wrong = arms_s0.screened(key, 0, c, "right"), arms_s0.screened(key, 0, c, "wrong")
+        right, wrong = arms_s0.screened(key, 0, c, "right"), arms_s0.screened(key, 0, c, "wrong_extreme")
         if key == "flaime_al":
             assert gate(right) != gate(wrong) or abs(1.3 * right["kou_K"] - 250) < 1e-9
         elif gate(right):

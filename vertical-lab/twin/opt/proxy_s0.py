@@ -29,8 +29,9 @@ prior and prescreen rank by the screen alone.
 **The model** (``fit``), chosen before any fit was looked at and not tuned afterward: yield strength linear in each
 alloying element's amount, ``ys = b0 + sum_e k_e * w_e`` (MPa per wt%), the additive form in which strengthening by
 alloying additions is commonly tabulated per wt% for dilute aluminum and copper alloys (e.g. Hatch, ed., *Aluminum:
-Properties and Physical Metallurgy*, ASM, 1984), with an L2 penalty (ridge regression, scikit-learn's ``RidgeCV``). Not the
-twin's own form (``w ** 0.75`` and ``sqrt`` terms) and no coefficient of it: every ``k_e`` comes from the start data.
+Properties and Physical Metallurgy*, ASM, 1984), with an L2 penalty (ridge regression, scikit-learn's ``RidgeCV``).
+Not the twin's own form (``w ** 0.75`` and ``sqrt`` terms) and no coefficient of it: every ``k_e`` comes from the start
+data.
 Each element's amount is scaled by its upper limit in the search space (the planners' own unit scaling), so one penalty
 treats every element alike; the penalty is chosen from a fixed grid (``ALPHAS``, 10^-3 to 10^3) by leave-one-design-out
 error on the start data themselves (``RidgeCV``'s efficient leave-one-out). One row a design: the mean of its

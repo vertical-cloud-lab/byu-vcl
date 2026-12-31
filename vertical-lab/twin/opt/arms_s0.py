@@ -75,18 +75,30 @@ search (``acqopt.cu_liquidus_open``):
   (``stage0/arms/half_s0.md``: per seed 20-70 % for aluminum, 33-71 % for copper). The liquidus stays the pilot's.
   Aluminum's factor is large because its best designs sit far below the gate (their median effective index is 38 K,
   the gate 192 K).
-* ``wrong``: wrong by construction. The truth's own crack-gate quantities reflected about the gate (aluminum: Kou's
-  index ``k`` -> ``2 x 250 / 1.3 - k``, with ``k`` the effective index above; copper: the freezing range ``f`` ->
-  ``220 - f`` and beta ``b`` -> ``0.6 - b``, clipped to [0, 1]). A composition the truth calls crack-resistant reads as
-  failing the gate and one it calls crack-prone as passing, so every truly sound alloy, the truly best region
-  included, fails the screen. The liquidus stays the pilot's (reflecting it about 1,250 degC would leave copper almost
-  no space, and it sets the atomizer's melt), so copper's cap is the pilot's and ``gpbo7`` and random search see no
-  change under ``wrong``.
+* ``wrong`` (decision 10, Sterling, 2026-12-31; the default wrong case): a database worse than the open one. Each
+  crack-gate quantity is the truth's own plus ``WRONG[key]`` times the pilot's node's error in it (aluminum: Kou's
+  index against the truth's effective one, x 2.71; copper: the freezing range and beta, x 15, clipped to their ranges),
+  so the node keeps the open database's errors, their sign and their pattern over the compositions, made that many
+  times larger. The factor is the one, on a grid of 0.01, whose mean share over seeds 0-7 of the truly top-decile
+  designs passed is closest to one half (``stage0/arms/wrong_s0.md``: per seed 30-70 % for aluminum, 36-62 % for
+  copper), chosen from samples of designs without running any planner. Unlike ``half``, it is wrong both ways: of
+  what it passes, 17 % (aluminum) and 30 % (copper) fail the truth's own crack gate (``half``: none), and it passes
+  41 % and 57 % of the sample (``half``: 23 % and 29 %). Copper's factor is large because its open node is close to
+  right (it passes 95 % of the top decile). The liquidus stays the pilot's.
+* ``wrong_extreme``: stage 0's ``wrong`` before decision 10, kept as the extreme case. The truth's own crack-gate
+  quantities reflected about the gate (aluminum: Kou's index ``k`` -> ``2 x 250 / 1.3 - k``, with ``k`` the
+  effective index above; copper: the freezing range ``f`` -> ``220 - f`` and beta ``b`` -> ``0.6 - b``, clipped to
+  [0, 1]). A composition the truth calls crack-resistant reads as failing the gate and one it calls crack-prone as
+  passing, so every truly sound alloy, the truly best region included, fails the screen: it passes none of the
+  designs with a positive true utility, in either alloy. The liquidus stays the pilot's (reflecting it about 1,250
+  degC would leave copper almost no space, and it sets the atomizer's melt), so copper's cap is the pilot's and
+  ``gpbo7`` and random search see no change under either wrong screen.
 
 Every planner sees the same node: the switch patches ``AlTruth.sim_open``, ``CuTruth.sim_open`` (the engine's
 calculations, and the atomizer's melt setting, ``Campaign.believed_liquidus``), the expert's ``open_node`` and, for
-``right``, ``acqopt.cu_liquidus_open``. ``right`` and ``wrong`` read the truth by design: they are the experimenter's
-counterfactual screens, not planners' information, so the no-truth test (``tests/test_no_truth.py``) runs ``pilot``.
+``right``, ``acqopt.cu_liquidus_open``. ``right``, ``half`` and both wrong screens read the truth by design: they are
+the experimenter's counterfactual screens, not planners' information, so the no-truth test (``tests/test_no_truth.py``)
+runs ``pilot``.
 ``calphad7.installed()`` records the screen in the run's files. Everything is simulated.
 """
 from __future__ import annotations
@@ -100,12 +112,17 @@ import numpy as np
 
 POLICIES = ("tiered", "tiered_knowstruth", "tiered_truthproxy", "expert", "bofn7_noreuse", "pkgfn3_ga",
             "pkgfn3_ga_knowstruth", "pkgfn3_ga_truthproxy", "pkgfn_authors")
-SCREENS = ("right", "pilot", "half", "wrong")
+SCREENS = ("right", "pilot", "half", "wrong", "wrong_extreme")
 # ``half``: the truth's crack-gate quantities times this factor (aluminum's effective Kou index; copper's freezing range
 # and beta), calibrated so that the node passes about half of each seed's truly top-decile designs on seeds 0-7
 # (out/twin6/checks/pilot606/stage0/arms/half_s0.py and half_s0.md)
 HALF = {"flaime_al": 4.77, "onr_cu": 2.00}
-VERSION = "arms_s0-1"
+# ``wrong`` (decision 10, second half; Sterling, 2026-12-31): the open node's own error in each crack-gate quantity
+# times this factor, added to the truth's value (a database this many times as wrong as the open one), calibrated so
+# that the node passes about half of each seed's truly top-decile designs on seeds 0-7, without running any planner
+# (out/twin6/checks/pilot606/stage0/arms/wrong_s0.py and wrong_s0.md). The old ``wrong`` is ``wrong_extreme``
+WRONG = {"flaime_al": 2.71, "onr_cu": 15.0}
+VERSION = "arms_s0-2"            # 2: decision 10 (the fitted proxy; ``wrong`` milder, the old one ``wrong_extreme``)
 STATE = dict(screen="pilot")
 
 AL_KOU_GATE = 250.0 / 1.3        # policies.Tiered.passes: 1.3 x Kou's index < 250
@@ -150,8 +167,23 @@ def true_gates(key: str, comp: dict, kappa: float = TWIN_KAPPA) -> dict:
     return dict(liquidus_C=t["liquidus_C"], freezing_range_K=t["freezing_range_K"], beta_900=t["beta_900"])
 
 
-def wrong_gates(key: str, comp: dict, kappa: float = TWIN_KAPPA) -> dict:
-    """``wrong``: the truth's crack-gate quantities reflected about the gate (the module docstring)."""
+def wrong_gates(key: str, seed: int, comp: dict, kappa: float = TWIN_KAPPA, factor: float | None = None,
+                pilot: dict | None = None) -> dict:
+    """``wrong``: the truth's crack-gate quantities plus ``WRONG[key]`` times the pilot's node's error in them
+    (aluminum: Kou's index against the truth's effective one; copper: the freezing range and beta), clipped to their
+    ranges; the liquidus stays the pilot's (the module docstring)."""
+    c = float(WRONG[key] if factor is None else factor)
+    t = true_gates(key, comp, kappa)
+    p = pilot_node(key, seed, comp) if pilot is None else pilot
+    if key == "flaime_al":
+        return dict(kou_K=max(t["kou_K"] + c * (p["kou_K"] - t["kou_K"]), 0.0))
+    return dict(freezing_range_K=max(t["freezing_range_K"] + c * (p["freezing_range_K"] - t["freezing_range_K"]), 0.0),
+                beta_900=float(np.clip(t["beta_900"] + c * (p["beta_900"] - t["beta_900"]), 0.0, 1.0)))
+
+
+def extreme_gates(key: str, comp: dict, kappa: float = TWIN_KAPPA) -> dict:
+    """``wrong_extreme`` (stage 0's ``wrong`` until decision 10): the truth's crack-gate quantities reflected about the
+    gate (the module docstring)."""
     t = true_gates(key, comp, kappa)
     if key == "flaime_al":
         return dict(kou_K=max(2.0 * AL_KOU_GATE - t["kou_K"], 0.0))
@@ -180,7 +212,9 @@ def screened(key: str, seed: int, comp: dict, screen: str | None = None, kappa: 
         out.update({k: t[k] for k in (("kou_K", "liquidus_C", "freezing_range_K") if key == "flaime_al" else
                                       ("liquidus_C", "freezing_range_K", "beta_900"))})
     elif screen == "wrong":
-        out.update(wrong_gates(key, comp, kappa))
+        out.update(wrong_gates(key, seed, comp, kappa, pilot=dict(out)))
+    elif screen == "wrong_extreme":
+        out.update(extreme_gates(key, comp, kappa))
     elif screen == "half":
         out.update(half_gates(key, comp, kappa))
     else:

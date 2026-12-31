@@ -22,8 +22,11 @@ numpy, saving inside a simulated day, the kept checkpoints). The groups:
   CPU-h, and most of it is the last 65 days), seeds 0-3.
 * ``new_arms``: a one-seed smoke run of each of stage 0's new arms: a year in the conventional lab; in the automated
   lab a year for ``tiered`` and ``expert`` and day 240 for ``bofn7_noreuse`` and ``pkgfn3_ga``.
-* ``screen``: the screen switch's right, half and wrong cases (``screen=right|half|wrong``) for ``tiered``, one seed,
-  both labs (the pilot's node is ``new_arms``' ``tiered`` run).
+* ``screen``: the screen switch's right, half and wrong cases and the extreme one
+  (``screen=right|half|wrong|wrong_extreme``) for ``tiered``, one seed, both labs (the pilot's node is ``new_arms``'
+  ``tiered`` run). Decision 10 (2026-12-31): ``wrong`` is now the milder one, failing about half of the truly best
+  designs (``arms_s0.WRONG``, stage0/arms/wrong_s0.md), and the old ``wrong`` runs as ``wrong_extreme``; ``tiered``
+  ranks by the proxy fitted to the start data (stage0/proxy/proxy_s0.md).
 * ``cutcheck``: fast606's cuts against BoTorch's own path over a long run, in the automated lab where they matter:
   ``vertical_gpbo7_s0`` and ``vertical_gpbo7_cal_s0_d240`` with the cuts (``_cf``, ``fast=1``) and without (``_nf``,
   ``fast=0``), each pair in one job so that both run on one CPU model, to compare decision by decision and to measure
@@ -164,7 +167,7 @@ def all_jobs():
             days = 240 if (lab == "vertical" and pol in ("bofn7_noreuse", "pkgfn3_ga")) else 365
             out.append(_job("new_arms", lab, pol, 0, days))
     for lab in ("conventional", "vertical"):
-        for scr in ("right", "half", "wrong"):
+        for scr in ("right", "half", "wrong", "wrong_extreme"):
             out.append(_job("screen", lab, "tiered", 0, 365, screen=scr,
                             cpu=NEW_CPU_H[(lab, "tiered")][365]))
     for pol, days in (("gpbo7", 365), ("gpbo7_cal", 240)):
